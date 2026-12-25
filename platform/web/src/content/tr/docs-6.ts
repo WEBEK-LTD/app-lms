@@ -233,14 +233,14 @@ Uygulamanızın **Paket** sayfasındaki **Neye ödüyorsunuz** bölümü, uygula
 
 ## Dört paket
 
-- **Starter**: Google Play, Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps için Android uygulaması, bir içerik kaynağı, bir dil ve en fazla 1.000 uygulama kullanıcısı.
-- **Growth**: App Store için iOS uygulaması, üç dil, uygulamada kartla ödemeler, çevrimdışı mod, otomatik yeniden derlemeler ve en fazla 10.000 uygulama kullanıcısı ekler.
+- **Starter**: Google Play, Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps için Android uygulaması ve bir içerik kaynağı.
+- **Growth**: App Store için iOS uygulaması, daha fazla uygulama kullanıcısı ve dil, uygulamada kartla ödemeler, çevrimdışı mod ve otomatik yeniden derlemeler ekler.
 - **Pro**: sınırsız uygulama kullanıcısı, tüm diller ve sohbet ekler; öncelikli destekle.
 - **Business**: Pro'daki her şey, size özel bir hesap yöneticisi ve istek üzerine özel özelliklerle.
 
 "Sizin için yayınlıyoruz" her pakette var: uygulamanızı ve her güncellemeyi Google Play'de, Growth'tan itibaren App Store'da da biz yayınlarız. Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps, hesabınızı orada bağladığınızda her güncellemeyi kendiliğinden alır.
 
-Uygulama kullanıcısı sınırları, bizim barındırdığımız uygulamalara giriş yapan kişileri sayar. WordPress sitenizdeki uygulamalar kullanıcılarını sitenizde, sınırsız olarak tutar. Güncel fiyatlar ve tam karşılaştırma için [fiyatlandırma sayfasına](/pricing) bakın.
+Uygulama kullanıcısı sınırları, bizim barındırdığımız uygulamalara giriş yapan kişileri sayar. WordPress sitenizdeki uygulamalar kullanıcılarını sitenizde, sınırsız olarak tutar. Her paketin sayıları (uygulama kullanıcıları, diller, medya alanı), güncel fiyatlar ve tam karşılaştırma için [fiyatlandırma sayfasına](/pricing) bakın.
 
 ## Yallapp Studio paketleri
 

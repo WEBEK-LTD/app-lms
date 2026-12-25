@@ -92,7 +92,7 @@
   },
   "News": {
    "name": "Haberler",
-   "description": "Haber ve blog uygulamaları için makaleler ve kategoriler. Salt okunurdur ve okumak ücretsizdir: ücretli içerik yoktur. WordPress, sitenin yayımlanmış yazılarını sunar (özel veya parola korumalı yazıları asla sunmaz); barındırılan API ise Yallapp panelinde yazılan ya da sitenin RSS veya Atom akışından okunan makaleleri sunar. Bir makalenin gövdesi, ders içeriği gibi işlenir (`render_mode`, gömülü içerik yer tutucularıyla `html`, `embeds`).",
+   "description": "Haber ve blog uygulamaları için makaleler ve kategoriler. Salt okunurdur ve okumak ücretsizdir: ücretli içerik yoktur. WordPress, sitenin yayınlanmış yazılarını sunar (özel veya parola korumalı yazıları asla sunmaz); barındırılan API ise Yallapp panelinde yazılan ya da sitenin RSS veya Atom akışından okunan makaleleri sunar. Bir makalenin gövdesi, ders içeriği gibi işlenir (`render_mode`, gömülü içerik yer tutucularıyla `html`, `embeds`).",
    "source": "dca38b06"
   },
   "Events": {
@@ -162,17 +162,17 @@
   },
   "Teachers": {
    "name": "Öğretmenler",
-   "description": "Yallapp'in barındırılan API'si üzerinde çok sayıda öğretmeni olan akademiler (`Config.instructors`). Her kurs akademinin öğretmenlerinden birine ait olabilir (`CourseSummary.instructor.id` öğretmenin kimliğidir; akademinin kendi kursu için 0). Öğrenciler öğretmenlere göz atar, bir öğretmenin kursları ve değerlendirmeleriyle birlikte sayfasını açar, bir öğretmeni takip eder (öğretmenin yeni bir kursu yayımlandığında bildirim alır) ve öğretmenin kurslarından birinde öğrenci olduklarında öğretmeni puanlar. Akademi başvurulara izin verdiğinde (`InstructorsConfig.applications`), oturum açmış bir kişi öğretmenlik için başvurabilir ve akademinin yanıtını bekler. Öğretmenlerin payları akademiye aittir: Yallapp herhangi bir pay belirlemez.",
+   "description": "Yallapp'in barındırılan API'si üzerinde çok sayıda öğretmeni olan akademiler (`Config.instructors`). Her kurs akademinin öğretmenlerinden birine ait olabilir (`CourseSummary.instructor.id` öğretmenin kimliğidir; akademinin kendi kursu için 0). Öğrenciler öğretmenlere göz atar, bir öğretmenin kursları ve değerlendirmeleriyle birlikte sayfasını açar, bir öğretmeni takip eder (öğretmenin yeni bir kursu yayınlandığında bildirim alır) ve öğretmenin kurslarından birinde öğrenci olduklarında öğretmeni puanlar. Akademi başvurulara izin verdiğinde (`InstructorsConfig.applications`), oturum açmış bir kişi öğretmenlik için başvurabilir ve akademinin yanıtını bekler. Öğretmenlerin payları akademiye aittir: Yallapp herhangi bir pay belirlemez.",
    "source": "29ca3de4"
   },
   "Teacher": {
    "name": "Öğretmen",
-   "description": "Öğretmenin ekranları. Öğretmen, akademinin panelin Öğretmenler sayfasında cep telefonu numarasıyla (veya yalnızca e-postayla oturum açılan uygulamalarda e-postayla) eklediği ya da başvurusunu onayladığı kişidir; bu numarayla oturum açan kişi o öğretmendir (`User.roles` içinde `teacher` bulunur). Buradaki her uç nokta başka herkese ve akademinin askıya aldığı öğretmenlere `not_teacher` (403) yanıtını verir. Öğretmen kurslar oluşturur (başlık, açıklama, fiyat, seviye), bölümler ve dersler ekler (telefondan gönderilen bir video veya PDF ya da bir video adresi) ve kursu incelemeye gönderir; akademi kursu yayımlar veya bir notla geri gönderir. Yayımlanmış bir kursa eklenen dersler hemen yayına girer. Öğretmen, öğrencilerinin sorularını `POST /questions/{question_id}/answers` üzerinden yanıtlar (yanıtın yazarında `instructor` true olur) ve kurslarının satışlarını ve kendi payını görür.",
+   "description": "Öğretmenin ekranları. Öğretmen, akademinin panelin Öğretmenler sayfasında cep telefonu numarasıyla (veya yalnızca e-postayla oturum açılan uygulamalarda e-postayla) eklediği ya da başvurusunu onayladığı kişidir; bu numarayla oturum açan kişi o öğretmendir (`User.roles` içinde `teacher` bulunur). Buradaki her uç nokta başka herkese ve akademinin askıya aldığı öğretmenlere `not_teacher` (403) yanıtını verir. Öğretmen kurslar oluşturur (başlık, açıklama, fiyat, seviye), bölümler ve dersler ekler (telefondan gönderilen bir video veya PDF ya da bir video adresi) ve kursu incelemeye gönderir; akademi kursu yayınlar veya bir notla geri gönderir. Yayınlanmış bir kursa eklenen dersler hemen yayına girer. Öğretmen, öğrencilerinin sorularını `POST /questions/{question_id}/answers` üzerinden yanıtlar (yanıtın yazarında `instructor` true olur) ve kurslarının satışlarını ve kendi payını görür.",
    "source": "32acc22e"
   },
   "School": {
    "name": "Okul",
-   "description": "Yallapp'in barındırılan API'si üzerinde, bir okulun öğrencileri ve velileri için uygulaması. Okul, öğrencilerini, velilerini ve öğretmenlerini panelde ekler (cep telefonu numarasıyla veya yalnızca e-postayla oturum açılan uygulamalarda e-postayla), her veliyi çocuklarına bağlar ve öğrencileri sınıflara yerleştirir. Bir öğrencinin numarasıyla oturum açan kişi o öğrencidir; bir velinin numarasıyla açan kişi o velidir (`User.roles` içinde `student` veya `parent` bulunur). `GET /school/me`, kişinin kimleri görebileceğini listeler: öğrenci kendisini, veli çocuklarının her birini. Her `/school/students/{student_id}` uç noktası, kişinin göremeyeceği bir öğrenci için `not_found` (404), okulun eklemediği herkese ise `not_school_member` (403) yanıtını verir. Öğrenci ders programını, devam durumunu, ödevlerini (ve teslim eder), notlarını, yaklaşan sınavlarını ve ücretlerini görür; veli aynı bilgileri her çocuğu için görür ve ücretleri okulun kendi ödeme sayfası üzerinden kartla öder. Her tutar okula aittir: Yallapp herhangi bir tutar belirlemez. Herkes okulun takvimini, yayımlandıktan sonra sınav programını ve her öğrencinin davranış kaydını görür. Mağaza inceleme hesabı (uygulama oturum açma ayarlarındaki inceleme numarası veya e-postası ile sabit kodu), ilk kez oturum açtığında örnek verilerden oluşan bir sınıfın öğrencisi, o öğrencinin velisi ve sınıfın öğretmeni olur (okulun personeli varsa bir personel üyesi de olur).",
+   "description": "Yallapp'in barındırılan API'si üzerinde, bir okulun öğrencileri ve velileri için uygulaması. Okul, öğrencilerini, velilerini ve öğretmenlerini panelde ekler (cep telefonu numarasıyla veya yalnızca e-postayla oturum açılan uygulamalarda e-postayla), her veliyi çocuklarına bağlar ve öğrencileri sınıflara yerleştirir. Bir öğrencinin numarasıyla oturum açan kişi o öğrencidir; bir velinin numarasıyla açan kişi o velidir (`User.roles` içinde `student` veya `parent` bulunur). `GET /school/me`, kişinin kimleri görebileceğini listeler: öğrenci kendisini, veli çocuklarının her birini. Her `/school/students/{student_id}` uç noktası, kişinin göremeyeceği bir öğrenci için `not_found` (404), okulun eklemediği herkese ise `not_school_member` (403) yanıtını verir. Öğrenci ders programını, devam durumunu, ödevlerini (ve teslim eder), notlarını, yaklaşan sınavlarını ve ücretlerini görür; veli aynı bilgileri her çocuğu için görür ve ücretleri okulun kendi ödeme sayfası üzerinden kartla öder. Her tutar okula aittir: Yallapp herhangi bir tutar belirlemez. Herkes okulun takvimini, yayınlandıktan sonra sınav programını ve her öğrencinin davranış kaydını görür. Mağaza inceleme hesabı (uygulama oturum açma ayarlarındaki inceleme numarası veya e-postası ile sabit kodu), ilk kez oturum açtığında örnek verilerden oluşan bir sınıfın öğrencisi, o öğrencinin velisi ve sınıfın öğretmeni olur (okulun personeli varsa bir personel üyesi de olur).",
    "source": "9a2b3eba"
   },
   "Classroom": {
@@ -197,7 +197,7 @@
   },
   "University": {
    "name": "Üniversite",
-   "description": "Üniversite modundaki okullar (`SchoolConfig.university`): fakülteler, bölümler ve programlar; her dönem derslerin şubeleri, öğretim elemanı, kontenjanı ve haftalık dersleriyle birlikte. Öğrenci, dönemin kaydı açıkken uygulamadan kaydolur (kontenjan kalmış olmalı, dersler çakışmamalı, ön koşullar geçilmiş olmalı ve programın dönem başına kredisine uyulmalıdır; üniversitede bekleme listesi varsa dolu bir şube bekleme listesine alır), kaydını danışmanına (bir öğretim elemanı) gönderir; danışman kaydı onaylar veya geri gönderir; bir şube, dönemin ders bırakma tarihine kadar bırakılabilir. Öğretim elemanları her dersin yoklamasını alır, üniversitenin not ölçeğine göre notları verir ve bir şubenin sonuçlarını yayımlar; öğrenci her dönemin not ortalamasını (GPA), genel not ortalamasını (krediyle ağırlıklı; bir dersin son denemesi sayılır), transkriptini (PDF olarak da) ve programının öğretim planını görür. Veli, çocuğuyla ilgili kısmı salt okunur olarak görür. Okul bir üniversite değilse uç noktalar `not_university` (404) yanıtını verir.",
+   "description": "Üniversite modundaki okullar (`SchoolConfig.university`): fakülteler, bölümler ve programlar; her dönem derslerin şubeleri, öğretim elemanı, kontenjanı ve haftalık dersleriyle birlikte. Öğrenci, dönemin kaydı açıkken uygulamadan kaydolur (kontenjan kalmış olmalı, dersler çakışmamalı, ön koşullar geçilmiş olmalı ve programın dönem başına kredisine uyulmalıdır; üniversitede bekleme listesi varsa dolu bir şube bekleme listesine alır), kaydını danışmanına (bir öğretim elemanı) gönderir; danışman kaydı onaylar veya geri gönderir; bir şube, dönemin ders bırakma tarihine kadar bırakılabilir. Öğretim elemanları her dersin yoklamasını alır, üniversitenin not ölçeğine göre notları verir ve bir şubenin sonuçlarını yayınlar; öğrenci her dönemin not ortalamasını (GPA), genel not ortalamasını (krediyle ağırlıklı; bir dersin son denemesi sayılır), transkriptini (PDF olarak da) ve programının öğretim planını görür. Veli, çocuğuyla ilgili kısmı salt okunur olarak görür. Okul bir üniversite değilse uç noktalar `not_university` (404) yanıtını verir.",
    "source": "ca2aa085"
   },
   "Bookings": {
@@ -249,7 +249,7 @@
   },
   "getPages": {
    "summary": "Alt sekmeleri ve sayfa listesini al",
-   "description": "Hesap sahibinin panelde yayımladığı gezinme ve sayfalar. Henüz hiçbir şey yayımlanmamışsa sunucu, uygulama türü için sitenin içeriğinden oluşturulan varsayılan sayfaları ve sekmeleri gönderir; böylece yanıt her zaman eksiksiz bir gezinme olur. Sayfa desteği olmayan sunucular (eski eklentiler) 404 döndürür; uygulama bu durumda yerleşik sekmelerini ve `/home` uç noktasını kullanır.\n\nVarsayılan sayfalar, istekte bulunan uygulamanın türü olan `app_type` değerine göre belirlenir; böylece ilk başlatmadan itibaren uygulamanın ekranlarıyla uyumlu olur. Bu değer yoksa sunucu, hesap sahibinin panelde seçtiği türü, o da yoksa sitenin eklentilerinden yapılan bir tahmini kullanır. Yayımlanmış sayfalar buna bağlı değildir.\n\nHiçbir şey değişmediğinde 304 almak için son `version` değeriyle birlikte `If-None-Match` gönderin.",
+   "description": "Hesap sahibinin panelde yayınladığı gezinme ve sayfalar. Henüz hiçbir şey yayınlanmamışsa sunucu, uygulama türü için sitenin içeriğinden oluşturulan varsayılan sayfaları ve sekmeleri gönderir; böylece yanıt her zaman eksiksiz bir gezinme olur. Sayfa desteği olmayan sunucular (eski eklentiler) 404 döndürür; uygulama bu durumda yerleşik sekmelerini ve `/home` uç noktasını kullanır.\n\nVarsayılan sayfalar, istekte bulunan uygulamanın türü olan `app_type` değerine göre belirlenir; böylece ilk başlatmadan itibaren uygulamanın ekranlarıyla uyumlu olur. Bu değer yoksa sunucu, hesap sahibinin panelde seçtiği türü, o da yoksa sitenin eklentilerinden yapılan bir tahmini kullanır. Yayınlanmış sayfalar buna bağlı değildir.\n\nHiçbir şey değişmediğinde 304 almak için son `version` değeriyle birlikte `If-None-Match` gönderin.",
    "source": "7819380c"
   },
   "getPage": {
@@ -259,7 +259,7 @@
   },
   "sendFormAnswers": {
    "summary": "Bir form bloğunun yanıtlarını e-postayla gönder",
-   "description": "`send_to` değeri `email` olan bir `form` bloğu için: sunucu yanıtları yayımlanmış bloğa göre denetler (bildiği her alan, doldurulmuş zorunlu alanlar, geçerli görünen bir e-posta veya telefon, seçenekleri arasından bir seçim, her biri en fazla 2000 karakter) ve bunları işletmeye e-postayla gönderir: barındırılan API uygulamanın destek e-postasına (yoksa hesap sahibininkine), eklenti ise Yallapp'tan aldığı destek e-postasına (yoksa sitenin yönetici e-postasına) gönderir. Oturum açmış bir kişinin belirteciyle gönderildiğinde, kişinin adı ve e-postası yanıtlarla birlikte gider. `send_to` değeri `chat` olan bir form ise uygulama tarafından bunun yerine bir sohbet mesajı olarak gönderilir (`POST /chat/conversations/{conversation_id}/messages`); bunun için kişinin oturum açmış olması gerekir. Tek bir adresten dakikada en fazla 5, günde en fazla 30 yanıt; yalnızca denetimlerden geçen yanıtlar sayılır.",
+   "description": "`send_to` değeri `email` olan bir `form` bloğu için: sunucu yanıtları yayınlanmış bloğa göre denetler (bildiği her alan, doldurulmuş zorunlu alanlar, geçerli görünen bir e-posta veya telefon, seçenekleri arasından bir seçim, her biri en fazla 2000 karakter) ve bunları işletmeye e-postayla gönderir: barındırılan API uygulamanın destek e-postasına (yoksa hesap sahibininkine), eklenti ise Yallapp'tan aldığı destek e-postasına (yoksa sitenin yönetici e-postasına) gönderir. Oturum açmış bir kişinin belirteciyle gönderildiğinde, kişinin adı ve e-postası yanıtlarla birlikte gider. `send_to` değeri `chat` olan bir form ise uygulama tarafından bunun yerine bir sohbet mesajı olarak gönderilir (`POST /chat/conversations/{conversation_id}/messages`); bunun için kişinin oturum açmış olması gerekir. Tek bir adresten dakikada en fazla 5, günde en fazla 30 yanıt; yalnızca denetimlerden geçen yanıtlar sayılır.",
    "source": "c23224f3"
   },
   "requestOtp": {
@@ -369,7 +369,7 @@
   },
   "listCourses": {
    "summary": "Kursları listele",
-   "description": "Yayımlanmış kurslar. Özel bir kurs (WordPress'in, LMS'nin bir kursu kataloğundan gizlemek için kullandığı Özel görünürlüğü) hiçbir zaman listelenmez, öğrencilerine bile: öğrenciler onu `GET /me/courses` içinde bulur.",
+   "description": "Yayınlanmış kurslar. Özel bir kurs (WordPress'in, LMS'nin bir kursu kataloğundan gizlemek için kullandığı Özel görünürlüğü) hiçbir zaman listelenmez, öğrencilerine bile: öğrenciler onu `GET /me/courses` içinde bulur.",
    "source": "c33277e5"
   },
   "getCourse": {
@@ -379,7 +379,7 @@
   },
   "listBundles": {
    "summary": "Kurs paketlerini listele",
-   "description": "Yallapp'ta yönetilen kurslar: akademinin paketleri (akademinin belirlediği tek bir fiyata birlikte satılan birden fazla kurs), akademinin sıralamasıyla. Yalnızca en az iki yayımlanmış kurs içeren paketler listelenir (`features.bundles`). Diğer kaynaklarda 404.",
+   "description": "Yallapp'ta yönetilen kurslar: akademinin paketleri (akademinin belirlediği tek bir fiyata birlikte satılan birden fazla kurs), akademinin sıralamasıyla. Yalnızca en az iki yayınlanmış kurs içeren paketler listelenir (`features.bundles`). Diğer kaynaklarda 404.",
    "source": "f832a703"
   },
   "getBundle": {
@@ -794,7 +794,7 @@
   },
   "listProducts": {
    "summary": "Ürünleri listele",
-   "description": "Mağazanın gösterdiği yayımlanmış ürünler (katalog görünürlüğü \"shop\" veya \"shop and search\"; `search` verildiğinde \"search\").",
+   "description": "Mağazanın gösterdiği yayınlanmış ürünler (katalog görünürlüğü \"shop\" veya \"shop and search\"; `search` verildiğinde \"search\").",
    "source": "bd53949a"
   },
   "getProduct": {
@@ -934,7 +934,7 @@
   },
   "searchListings": {
    "summary": "İlanlarda ara",
-   "description": "Filtrelerle eşleşen yayımlanmış ilanlar. Oturum açmış uygulama kullanıcıları her ilanda `favorited` alır.",
+   "description": "Filtrelerle eşleşen yayınlanmış ilanlar. Oturum açmış uygulama kullanıcıları her ilanda `favorited` alır.",
    "source": "c98378a2"
   },
   "getListing": {
@@ -984,32 +984,32 @@
   },
   "listNewsCategories": {
    "summary": "Makale kategorilerini listele",
-   "description": "Yayımlanmış makalesi olan kategoriler, sitenin kendi sırasıyla.",
+   "description": "Yayınlanmış makalesi olan kategoriler, sitenin kendi sırasıyla.",
    "source": "bf858a7f"
   },
   "listArticles": {
    "summary": "Makaleleri listele",
-   "description": "Yayımlanmış makaleler, en yeniden başlayarak (veya `ids` sırasıyla).",
+   "description": "Yayınlanmış makaleler, en yeniden başlayarak (veya `ids` sırasıyla).",
    "source": "5024a9b8"
   },
   "getArticle": {
    "summary": "Bir makaleyi getir",
-   "description": "Gövdesiyle birlikte yayımlanmış bir makale; bir dersin içeriği gibi işlenir.",
+   "description": "Gövdesiyle birlikte yayınlanmış bir makale; bir dersin içeriği gibi işlenir.",
    "source": "81b757e6"
   },
   "getEventFilters": {
    "summary": "Etkinlik listesinin sunduğu filtreleri getir",
-   "description": "Yaklaşan yayımlanmış etkinliklerin kategorileri, her birindeki etkinlik sayısıyla, ve yaklaşan ilk ve son etkinliğin günleri; listenin filtreleri ve takvim için.",
+   "description": "Yaklaşan yayınlanmış etkinliklerin kategorileri, her birindeki etkinlik sayısıyla, ve yaklaşan ilk ve son etkinliğin günleri; listenin filtreleri ve takvim için.",
    "source": "aa3c0c7a"
   },
   "listEvents": {
    "summary": "Etkinlikleri listele",
-   "description": "Yayımlanmış etkinlikler, en yakın olandan başlayarak. `from` olmadan henüz sona ermemiş etkinlikler; iptal edilen bir etkinlik, sona ereceği zamana kadar `status: cancelled` ile listede kalır. `from` ve `to`, `EventsConfig.time_zone` saat dilimindeki günlerdir ve ikisi de dâhildir.",
+   "description": "Yayınlanmış etkinlikler, en yakın olandan başlayarak. `from` olmadan henüz sona ermemiş etkinlikler; iptal edilen bir etkinlik, sona ereceği zamana kadar `status: cancelled` ile listede kalır. `from` ve `to`, `EventsConfig.time_zone` saat dilimindeki günlerdir ve ikisi de dâhildir.",
    "source": "f84419af"
   },
   "getEvent": {
    "summary": "Bir etkinliği getir",
-   "description": "Açıklaması (bir dersin içeriği gibi işlenir), resimleri, mekânı, bilet türleri ve her bilet türünün düğmesinin bu platformda ne yaptığı (`TicketType.action`) ile birlikte yayımlanmış bir etkinlik. Çevrim içi bağlantı yalnızca bileti olan kişilere gönderilir. Oturum açmış uygulama kullanıcıları `my_tickets` alır.",
+   "description": "Açıklaması (bir dersin içeriği gibi işlenir), resimleri, mekânı, bilet türleri ve her bilet türünün düğmesinin bu platformda ne yaptığı (`TicketType.action`) ile birlikte yayınlanmış bir etkinlik. Çevrim içi bağlantı yalnızca bileti olan kişilere gönderilir. Oturum açmış uygulama kullanıcıları `my_tickets` alır.",
    "source": "77e162a0"
   },
   "registerForEvent": {
@@ -1654,7 +1654,7 @@
   },
   "followTeacher": {
    "summary": "Bir öğretmeni takip etme",
-   "description": "Öğretmenin yeni bir kursu yayımlandığında öğrenci bir bildirim (`new_course`) alır. WordPress'te de, herhangi bir kursun öğretmeni için (`Instructor.following`).",
+   "description": "Öğretmenin yeni bir kursu yayınlandığında öğrenci bir bildirim (`new_course`) alır. WordPress'te de, herhangi bir kursun öğretmeni için (`Instructor.following`).",
    "source": "a017c47d"
   },
   "unfollowTeacher": {
@@ -1709,7 +1709,7 @@
   },
   "updateTeacherCourse": {
    "summary": "Taslak veya geri gönderilmiş bir kursu değiştirme",
-   "description": "Yalnızca `draft` veya `returned` durumundaki bir kurs (aksi halde `not_editable`, 409); yayımlanmış kursları akademi değiştirir.",
+   "description": "Yalnızca `draft` veya `returned` durumundaki bir kurs (aksi halde `not_editable`, 409); yayınlanmış kursları akademi değiştirir.",
    "source": "9b9765ff"
   },
   "submitTeacherCourse": {
@@ -1724,12 +1724,12 @@
   },
   "addTeacherLesson": {
    "summary": "Ders ekleme",
-   "description": "Kursun bölümlerinden birinde bir ders: bir video (bir videonun tamamlanmış yüklemesinin `upload_id` değeri veya `video_url`, bir YouTube, Vimeo ya da https video adresi), bir PDF (bir PDF'in `upload_id` değeri, derse eklenir) veya yalnızca metin. Yüklemeler akademinin Medya kütüphanesine gider ve depolama alanından düşülür. Yayımlanmış bir kursta ders hemen yayına girer (ve kursu takip eden öğrencilere, her yeni derste olduğu gibi bildirilir). Kurs `in_review` durumundayken yapılamaz (`not_editable`, 409).",
+   "description": "Kursun bölümlerinden birinde bir ders: bir video (bir videonun tamamlanmış yüklemesinin `upload_id` değeri veya `video_url`, bir YouTube, Vimeo ya da https video adresi), bir PDF (bir PDF'in `upload_id` değeri, derse eklenir) veya yalnızca metin. Yüklemeler akademinin Medya kütüphanesine gider ve depolama alanından düşülür. Yayınlanmış bir kursta ders hemen yayına girer (ve kursu takip eden öğrencilere, her yeni derste olduğu gibi bildirilir). Kurs `in_review` durumundayken yapılamaz (`not_editable`, 409).",
    "source": "25245466"
   },
   "deleteTeacherLesson": {
    "summary": "Ders kaldırma",
-   "description": "Yalnızca `draft` veya `returned` durumundaki bir kurstan (`not_editable`, 409); yayımlanmış kursların derslerini akademi kaldırır.",
+   "description": "Yalnızca `draft` veya `returned` durumundaki bir kurstan (`not_editable`, 409); yayınlanmış kursların derslerini akademi kaldırır.",
    "source": "18667e70"
   },
   "startTeacherUpload": {
@@ -1829,12 +1829,12 @@
   },
   "getSchoolCalendar": {
    "summary": "Kişi için okulun takvimi",
-   "description": "`from` ile `to` arasındaki etkinlikler, tatiller ve aralar (o gün okul yok) ve sınav günleri (varsayılan olarak bu ay ve sonraki haftalar, en fazla 120 gün), programın yayımlanmış sınavlarıyla birlikte: herkesinkiler, kişinin öğrencilerinin sınıf düzeyine ve sınıfına ait olanlar (öğretmen için: kendi sınıflarınınkiler) ve okulda çalışanlar için personelinkiler. `student_id` ile yalnızca kişinin öğrencilerinden biri (velinin çocuğu); başka herkes için `not_found` (404).",
+   "description": "`from` ile `to` arasındaki etkinlikler, tatiller ve aralar (o gün okul yok) ve sınav günleri (varsayılan olarak bu ay ve sonraki haftalar, en fazla 120 gün), programın yayınlanmış sınavlarıyla birlikte: herkesinkiler, kişinin öğrencilerinin sınıf düzeyine ve sınıfına ait olanlar (öğretmen için: kendi sınıflarınınkiler) ve okulda çalışanlar için personelinkiler. `student_id` ile yalnızca kişinin öğrencilerinden biri (velinin çocuğu); başka herkes için `not_found` (404).",
    "source": "fc826ee0"
   },
   "listStudentExams": {
    "summary": "Öğrencinin sınav programı",
-   "description": "Öğrencinin sınıfının veya sınıf düzeyinin yayımlanmış sınavları: yaklaşanlar (en yakın önce) ve yapılmış son 50 sınav (en son önce). Sınavlar yayımlandığında ve her sınavdan önceki gün öğrenci ve velileri bir bildirim (`school_exam`) alır.",
+   "description": "Öğrencinin sınıfının veya sınıf düzeyinin yayınlanmış sınavları: yaklaşanlar (en yakın önce) ve yapılmış son 50 sınav (en son önce). Sınavlar yayınlandığında ve her sınavdan önceki gün öğrenci ve velileri bir bildirim (`school_exam`) alır.",
    "source": "9df74532"
   },
   "getStudentBehaviour": {
@@ -2014,7 +2014,7 @@
   },
   "listClassroomExams": {
    "summary": "Öğretmenin sınıflarının sınavları",
-   "description": "Öğretmenin sınıflarının (veya `class_id` sınıfının) yayımlanmış sınavları, yaklaşan ve yapılmış olanlar, öğrencilerin gördüğü şekliyle.",
+   "description": "Öğretmenin sınıflarının (veya `class_id` sınıfının) yayınlanmış sınavları, yaklaşan ve yapılmış olanlar, öğrencilerin gördüğü şekliyle.",
    "source": "085a6d09"
   },
   "listBehaviourCategories": {
@@ -2219,7 +2219,7 @@
   },
   "getUniResults": {
    "summary": "Döneme göre sonuçlar, her dönemin not ortalaması ve genel not ortalaması",
-   "description": "Yalnızca sonuçları yayımlanmış şubelerin notları.",
+   "description": "Yalnızca sonuçları yayınlanmış şubelerin notları.",
    "source": "847e30b8"
   },
   "getUniTranscript": {
@@ -2258,7 +2258,7 @@
    "source": "84883b9b"
   },
   "publishSectionResults": {
-   "summary": "Şubenin sonuçlarını yayımla",
+   "summary": "Şubenin sonuçlarını yayınla",
    "description": "Not verilmiş öğrencileri (ve velileri) notlarını görür ve bilgilendirilir (`uni_results`). Hiç not yoksa `nothing_graded` (409).",
    "source": "a0f8b650"
   },
@@ -2384,12 +2384,12 @@
   },
   "refreshLicense": {
    "summary": "Lisansı şimdi kontrol et",
-   "description": "Hesap sahibi, eklentinin lisans durumundan okuduğu bir şeyi (uygulama türü, kişilerin nasıl oturum açtığı, plan) kaydettikten veya uygulamanın sayfalarını yayımladıktan birkaç saniye sonra Yallapp platformu tarafından gönderilir. Eklenti bunun üzerine lisansını platformla kontrol eder ve yayımlanan sayfaları getirir; bunu kendiliğinden de günde iki kez ve her 15 dakikada bir yapar. Bu istekteki hiçbir şeye güvenmez: yalnızca şimdi sorması gerektiğini öğrenir.\n\nİstek, iki tarafın da bildiği sitenin lisans anahtarıyla imzalanır: `signature`, `yallapp-license-refresh:<timestamp>` değerinin, büyük harfli lisans anahtarıyla (`YALL-XXXX-XXXX-XXXX`) anahtarlanmış küçük harfli hex HMAC-SHA256 değeridir. Eklenti hatalı imzayı, lisans anahtarı olmayan bir siteyi ve kendi saatinden 5 dakikadan fazla sapan bir zaman damgasını reddeder (`invalid_signature`, 401). En fazla 30 saniyede bir kontrol eder: bir öncekinden sonraki 30 saniye içinde gelen bir uyarı 429 alır ve eklenti 30 saniye dolduğunda bir kez kontrol eder; böylece son değişiklik yine de ulaşır. Bakım sırasında ve uygulama API'si duraklatılmışken de erişilebilir; böylece yenilenen veya yeniden etkinleştirilen bir plan siteye ulaşır.",
+   "description": "Hesap sahibi, eklentinin lisans durumundan okuduğu bir şeyi (uygulama türü, kişilerin nasıl oturum açtığı, plan) kaydettikten veya uygulamanın sayfalarını yayınladıktan birkaç saniye sonra Yallapp platformu tarafından gönderilir. Eklenti bunun üzerine lisansını platformla kontrol eder ve yayınlanan sayfaları getirir; bunu kendiliğinden de günde iki kez ve her 15 dakikada bir yapar. Bu istekteki hiçbir şeye güvenmez: yalnızca şimdi sorması gerektiğini öğrenir.\n\nİstek, iki tarafın da bildiği sitenin lisans anahtarıyla imzalanır: `signature`, `yallapp-license-refresh:<timestamp>` değerinin, büyük harfli lisans anahtarıyla (`YALL-XXXX-XXXX-XXXX`) anahtarlanmış küçük harfli hex HMAC-SHA256 değeridir. Eklenti hatalı imzayı, lisans anahtarı olmayan bir siteyi ve kendi saatinden 5 dakikadan fazla sapan bir zaman damgasını reddeder (`invalid_signature`, 401). En fazla 30 saniyede bir kontrol eder: bir öncekinden sonraki 30 saniye içinde gelen bir uyarı 429 alır ve eklenti 30 saniye dolduğunda bir kez kontrol eder; böylece son değişiklik yine de ulaşır. Bakım sırasında ve uygulama API'si duraklatılmışken de erişilebilir; böylece yenilenen veya yeniden etkinleştirilen bir plan siteye ulaşır.",
    "source": "d10b6b7a"
   },
   "resolveLink": {
    "summary": "Sitenin bir sayfasının uygulamadaki karşılığı",
-   "description": "Uygulama, kendisini açan site adresinin ne olduğunu sorar: bir kurs, bir ders, bir ürün, bir ürün kategorisi, bir yazı veya rezervasyon formu içeren bir sayfa. Adres başka bir şeyse (ana sayfa, bir sayfa, sepet, bir hesap sayfası, başka bir site) `kind` null olur: uygulama bu durumda adresi uygulama içi tarayıcısında açar. Yalnızca herkese açık, yayımlanmış öğeler adlandırılır. Yallapp eklentisi tarafından sunulur; barındırılan API 404 yanıtını verir (bağlantıları her zaman `<base>/<kind>/<id>` biçimindedir), bu uç noktadan önce yayımlanmış eklentiler de öyle: uygulama bu durumda da uygulama içi tarayıcıyı açar.",
+   "description": "Uygulama, kendisini açan site adresinin ne olduğunu sorar: bir kurs, bir ders, bir ürün, bir ürün kategorisi, bir yazı veya rezervasyon formu içeren bir sayfa. Adres başka bir şeyse (ana sayfa, bir sayfa, sepet, bir hesap sayfası, başka bir site) `kind` null olur: uygulama bu durumda adresi uygulama içi tarayıcısında açar. Yalnızca herkese açık, yayınlanmış öğeler adlandırılır. Yallapp eklentisi tarafından sunulur; barındırılan API 404 yanıtını verir (bağlantıları her zaman `<base>/<kind>/<id>` biçimindedir), bu uç noktadan önce yayınlanmış eklentiler de öyle: uygulama bu durumda da uygulama içi tarayıcıyı açar.",
    "source": "4b8f3d98"
   },
   "sendCrashReports": {

@@ -286,7 +286,7 @@ export const CONTENT_PAGES: ContentPage[] = [
       compareText: "What you often get elsewhere, next to what every Yallapp app does.",
       stepsTitle: STEPS_TITLE,
       plansTitle: "A plan for every app",
-      plansText: "Start with Android, add iOS when you're ready, and let us publish your apps for you when you'd rather not do it yourself.",
+      plansText: "Start with Android and add iOS when you're ready. On every plan we publish your app for you, in your own name.",
     },
   },
   {
@@ -332,7 +332,7 @@ export const CONTENT_PAGES: ContentPage[] = [
   headerPage("pricing", "Pricing", "/pricing", {
     eyebrow: "Pricing",
     title: "A plan for every app",
-    intro: "Start with Android, grow into iOS, and let us publish for you when you are ready. Each app has its own plan. Pay by card in your dashboard, or arrange it with our team on WhatsApp.",
+    intro: "Start with Android, grow into iOS, and we publish your app for you on every plan. Each app has its own plan. Pay by card in your dashboard, or arrange it with our team on WhatsApp.",
   }),
   {
     key: "faq",

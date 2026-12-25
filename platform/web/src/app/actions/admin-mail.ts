@@ -358,7 +358,8 @@ export async function createMailCampaignAction(source: string): Promise<MailActi
     name = def.name;
     // 124 A template written in Arabic or Turkish starts the campaign in that language.
     defaultLang = def.lang ?? "en";
-    contents = { [defaultLang]: templateContent(def, appUrl()) };
+    const shown = def.id.startsWith("new_year") ? await (await import("@/site/occasions/new-year-load")).newYearMailChoices(now) : undefined;
+    contents = { [defaultLang]: templateContent(def, appUrl(), shown) };
   } else if (source.startsWith("saved:")) {
     const template = await store.getMailTemplate(source.slice(6));
     if (!template) return { ok: false, error: "That template isn't there." };

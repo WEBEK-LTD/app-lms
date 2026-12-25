@@ -357,7 +357,7 @@ export const OTHER_WORDS: Partial<Record<DashKey, Partial<Record<Lang, string>>>
   "delivery.workHubHint": {
     en: "An app for couriers, coming to Google Play and the App Store: you build and publish nothing for them. They see your name and logo and only your jobs.",
     ar: "تطبيق للمناديب في طريقه إلى Google Play وApp Store: لا تنشئ لهم شيئًا ولا تنشره. يرون اسمك وشعارك ومهامك فقط.",
-    tr: "Kuryeler için bir uygulama; Google Play'e ve App Store'a geliyor: onlar için hiçbir şey derlemez ve yayımlamazsınız. Adınızı, logonuzu ve yalnızca sizin işlerinizi görürler.",
+    tr: "Kuryeler için bir uygulama; Google Play'e ve App Store'a geliyor: onlar için hiçbir şey derlemez ve yayınlamazsınız. Adınızı, logonuzu ve yalnızca sizin işlerinizi görürler.",
   },
 
   // The account: what is kept and where they sign in, without our name or our address.

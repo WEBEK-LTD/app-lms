@@ -3,7 +3,7 @@ import type { OccasionText } from "@/site/occasions/types";
 import { BLACK_FRIDAY_AR } from "./ar";
 import { BLACK_FRIDAY_EN } from "./en";
 import { BLACK_FRIDAY_TR } from "./tr";
-import type { ByChoices, NewYearText, ShownChoices } from "@/site/occasions/new-year-types";
+import { byChoices, type ByChoices, type NewYearText, type ShownChoices } from "@/site/occasions/new-year-types";
 import { newYearAr } from "./new-year-ar";
 import { newYearEn } from "./new-year-en";
 import { newYearTr } from "./new-year-tr";
@@ -20,5 +20,5 @@ const NEW_YEAR_COPY: Record<Lang, (by: ByChoices) => NewYearText> = { en: newYea
 
 /** 299.8 `shown`: the choices the words speak of; the page passes what it shows. */
 export function newYearCopyFor(lang: Lang, shown: ShownChoices = "both"): NewYearText {
-  return NEW_YEAR_COPY[lang]((both, year, lifetime = year) => (shown === "both" ? both : shown === "12" ? year : lifetime));
+  return NEW_YEAR_COPY[lang](byChoices(shown));
 }

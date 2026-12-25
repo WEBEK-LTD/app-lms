@@ -313,6 +313,12 @@ describe("293 the plans' other words", () => {
     expect(plansWith({ starter: { ...kept, tagline: "Small and simple" } }).starter.tagline).toBe("Small and simple");
   });
 
+  it("299.7 shows Pro's tagline of today where the one from when only Pro was published for its clients was kept", () => {
+    const { pro } = plansWith({ pro: { ...planSettingOf(PLAN_INFO.pro), tagline: "We publish your apps for you" } });
+    for (const lang of LANGS) expect(planFor(lang, pro).tagline, lang).toBe(planFor(lang, PLAN_INFO.pro).tagline);
+    expect(LANGS.map((lang) => planFor(lang, pro).tagline)).toEqual(["For busy apps, with no limit on users", "للتطبيقات النشطة، بلا حد للمستخدمين", "Yoğun uygulamalar için, kullanıcı sınırı olmadan"]);
+  });
+
   it("has Starter's page templates in Arabic and Turkish", () => {
     const plan = plansWith({ starter: { ...planSettingOf(PLAN_INFO.starter), highlights: ["Ready-made page templates"] } }).starter;
     expect(LANGS.map((lang) => planFor(lang, plan).highlights[0])).toEqual(["Ready-made page templates", "قوالب صفحات جاهزة", "Hazır sayfa şablonları"]);

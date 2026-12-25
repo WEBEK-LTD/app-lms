@@ -331,7 +331,7 @@ Kendi API'nizdeki bir uygulama iki ayarı da o API'den alır: API'nizin \`/confi
 
 **Çökmesiz oturumlar**, son 30 günde çökmeden biten uygulama oturumlarının oranıdır. Bir oturum, uygulamanın açılışından itibaren bir kez çalışmasıdır. Sayılan oturum sayısı altında görünür. %99'un üstü iyidir.
 
-Rakamlar uygulamanın kendisinden gelir ve insanlar uygulamanızın Kararlılık sayfası eklendikten sonra derlenen bir sürümünü kullandıkça görünür: başlamak için yeni bir sürüm derleyip yayınlayın ([Bir güncelleme yayımlayın](/docs/updates)). O zamana kadar sayfa henüz veri olmadığını söyler.
+Rakamlar uygulamanın kendisinden gelir ve insanlar uygulamanızın Kararlılık sayfası eklendikten sonra derlenen bir sürümünü kullandıkça görünür: başlamak için yeni bir sürüm derleyip yayınlayın ([Bir güncelleme yayınlayın](/docs/updates)). O zamana kadar sayfa henüz veri olmadığını söyler.
 
 ## En sık sorunlar
 

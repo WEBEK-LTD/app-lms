@@ -304,6 +304,20 @@ describe("114 templates", () => {
     }
   });
 
+  it("299.8 New Year's email speaks of only the code whose choice the page shows", () => {
+    for (const id of ["new_year", "new_year_ar", "new_year_tr"]) {
+      const def = MAIL_TEMPLATES.find((t) => t.id === id)!;
+      for (const [shown, code, other, percent] of [["12", "NEWYEAR20", "NEWYEAR40", 40], ["lifetime", "NEWYEAR40", "NEWYEAR20", 20]] as const) {
+        const c = templateContent(def, BASE, shown);
+        expect(c.doc!.blocks.filter((b) => b.type === "coupon").map((b) => b.code), id).toEqual([code]);
+        const words = JSON.stringify([c.preview, c.doc]);
+        expect(words, id).toContain(code);
+        expect(words, id).not.toContain(other);
+        expect(words, id).not.toMatch(new RegExp(`${percent}%|%${percent}`));
+      }
+    }
+  });
+
   it("a template's ids are new each time it's used", () => {
     const def = MAIL_TEMPLATES[0]!;
     expect(templateContent(def, BASE).doc!.blocks[0]!.id).not.toBe(templateContent(def, BASE).doc!.blocks[0]!.id);

@@ -93,7 +93,7 @@ Sağlayıcınızı seçin ve anahtarlarını yapıştırın:
 - iyzico: iyzico üye işyeri panelinde Settings altındaki API anahtarınız ve gizli anahtarınız. Fiyatlar TRY, USD veya EUR.
 - Kashier: Kashier panelinde Integrate now altındaki Merchant ID, ödeme API anahtarı ve gizli anahtar. Fiyatlar EGP, USD veya EUR.
 - Fawaterk: Fawaterk panelinde Integrations altındaki API anahtarınız. Fiyatlar EGP, USD, SAR, AED veya EUR.
-- Stripe: Developers › API keys altındaki yayımlanabilir anahtar ve gizli anahtar. Ardından sayfanın gösterdiği adresle bir webhook uç noktası ekleyin ve imzalama sırrını yapıştırın; böylece Stripe bir ödeme geçtiği anda Yallapp'a haber verir. Fiyatlar TRY, USD, EUR, EGP, SAR veya AED.
+- Stripe: Developers › API keys altındaki yayınlanabilir anahtar ve gizli anahtar. Ardından sayfanın gösterdiği adresle bir webhook uç noktası ekleyin ve imzalama sırrını yapıştırın; böylece Stripe bir ödeme geçtiği anda Yallapp'a haber verir. Fiyatlar TRY, USD, EUR, EGP, SAR veya AED.
 - PayPal: PayPal Developer Dashboard'da oluşturduğunuz bir REST uygulamasının Client ID ve Secret değerleri. Fiyatlar USD veya EUR; müşteriler PayPal hesaplarıyla ya da PayPal sayfasında kartla öder.
 
 Fiyatlarınızı sağlayıcınızın kabul ettiği bir para biriminde belirleyin: eşleşmediklerinde sayfa sizi uyarır.
@@ -565,7 +565,7 @@ Rehber: [Teslimat günleri, hediyeler ve flaş indirimler](/docs/delivery-and-of
         options: [
           { en: "It charges a small test payment", ar: "يخصم دفعة تجريبية صغيرة", tr: "Küçük bir test ödemesi alır" },
           { en: "It checks your keys, mode, currency and webhook without charging anything", ar: "يفحص مفاتيحك والوضع والعملة والـ Webhook دون خصم أي مبلغ", tr: "Hiç ücret almadan anahtarlarınızı, modu, para birimini ve webhook'u kontrol eder" },
-          { en: "It publishes your app", ar: "ينشر تطبيقك", tr: "Uygulamanızı yayımlar" },
+          { en: "It publishes your app", ar: "ينشر تطبيقك", tr: "Uygulamanızı yayınlar" },
         ],
         answer: 1,
       },
@@ -1146,11 +1146,11 @@ Müşteriler siparişlerini gelip de alabilir ya da ileri bir zaman için sipari
 
 ![Çok satıcılı bir uygulamada kuryeler](/community/starter/multi-vendor-couriers.jpg)
 
-Çok satıcılı bir uygulamada kuryeleriniz, adınız ve logonuzla, müşteri uygulamanızın yanında derlenip yayımlanan kendi kurye uygulamanızda çalışır. İşlerini **Kurye işleri**'nde, nerede olduklarını **Canlı harita**'da izleyin; fiyatlar ve takip **Teslimat ayarları**'ndadır.
+Çok satıcılı bir uygulamada kuryeleriniz, adınız ve logonuzla, müşteri uygulamanızın yanında derlenip yayınlanan kendi kurye uygulamanızda çalışır. İşlerini **Kurye işleri**'nde, nerede olduklarını **Canlı harita**'da izleyin; fiyatlar ve takip **Teslimat ayarları**'ndadır.
 
 ## Yallapp Courier
 
-Yallapp Courier, Yallapp'ın kuryeler için kendi uygulamasıdır; Yallapp Studio'da yapılmış, müşterilerin gönderi yolladığı teslimat şirketleri içindir. Böyle bir projede **Teslimat ayarları**'nı açın ve **Kuryeleriniz nerede çalışır** altında **Yallapp Courier'da**'yı seçin. Kuryeleriniz için hiçbir şey derlemez ve yayımlamazsınız; onlar adınızı, logonuzu ve yalnızca sizin işlerinizi görür. Google Play'e ve App Store'a geliyor.
+Yallapp Courier, Yallapp'ın kuryeler için kendi uygulamasıdır; Yallapp Studio'da yapılmış, müşterilerin gönderi yolladığı teslimat şirketleri içindir. Böyle bir projede **Teslimat ayarları**'nı açın ve **Kuryeleriniz nerede çalışır** altında **Yallapp Courier'da**'yı seçin. Kuryeleriniz için hiçbir şey derlemez ve yayınlamazsınız; onlar adınızı, logonuzu ve yalnızca sizin işlerinizi görür. Google Play'e ve App Store'a geliyor.
 
 ![Bir teslimat şirketinin projesinde kuryeler](/community/starter/delivery-couriers.jpg)
 
@@ -1434,7 +1434,7 @@ Her Studio paketinde ve Starter dışındaki her normal pakette bulunur. Bir ma�
 
 ## Basit bir plan
 
-1. Öğrenciler uygulamanızı tanısın diye önce bir ya da iki ücretsiz kurs yayımlayın.
+1. Öğrenciler uygulamanızı tanısın diye önce bir ya da iki ücretsiz kurs yayınlayın.
 2. Kart ödeme sağlayıcınızı bağlayın ve ücretli kurslarınızı fiyatlandırın.
 3. iPhone öğrencilerinin uygulama içinde satın almasını istiyorsanız **Uygulama içi satın alma**'yı açın.
 
@@ -1523,7 +1523,7 @@ Guide: [Yallapp Studio](/docs/yallapp-studio).`,
 
 ## Bir kurs nasıl yapılır
 
-Eğitmenlerin uygulamada profilleri, kursları ve her kursun bölümleri ile dersleri için kendi sekmeleri vardır: bir video bağlantısı, yüklenmiş bir video ya da PDF veya metin. Bir kurs hazır olduğunda incelemeye gönderirler. **İncelenecek kurslar**'da onu yayımlarsınız ya da eğitmenin okuyacağı bir notla geri gönderirsiniz. Eğitmenler öğrencilerinin sorularını kendi adlarıyla yanıtlar ve bu ayki, geçen ayki ve bu yılki kazançlarını görür.
+Eğitmenlerin uygulamada profilleri, kursları ve her kursun bölümleri ile dersleri için kendi sekmeleri vardır: bir video bağlantısı, yüklenmiş bir video ya da PDF veya metin. Bir kurs hazır olduğunda incelemeye gönderirler. **İncelenecek kurslar**'da onu yayınlarsınız ya da eğitmenin okuyacağı bir notla geri gönderirsiniz. Eğitmenler öğrencilerinin sorularını kendi adlarıyla yanıtlar ve bu ayki, geçen ayki ve bu yılki kazançlarını görür.
 
 ## Dökümler
 
@@ -1539,7 +1539,7 @@ Eğitmenler, öğrenci uygulamasının yanında, uygulamanızın adı ve ardınd
 
 ## İyi bir başlangıç
 
-- İlk kurslarını yayımlamadan önce her eğitmenin payını kararlaştırın.
+- İlk kurslarını yayınlamadan önce her eğitmenin payını kararlaştırın.
 - Eğitmenler ne göndereceklerini bilsin diye **İncelenecek kurslar**'da neleri kontrol ettiğinizi yazın.
 - Eğitmenlerinize ödeme yapmadan önce her ay **Eğitmen dökümleri**'ni okuyun.
 
@@ -1747,8 +1747,8 @@ Rehber: [Yallapp Studio](/docs/yallapp-studio).`,
           tr: "Çok eğitmenli bir akademide bir eğitmenin incelemeye gönderdiği kursa ne olur?",
         },
         options: [
-          { en: "It's published at once", ar: "تُنشر فورًا", tr: "Hemen yayımlanır" },
-          { en: "You publish it, or return it with a note, on Courses to review", ar: "تنشرها أو تعيدها مع ملاحظة في «دورات للمراجعة»", tr: "İncelenecek kurslar'da onu yayımlar ya da bir notla geri gönderirsiniz" },
+          { en: "It's published at once", ar: "تُنشر فورًا", tr: "Hemen yayınlanır" },
+          { en: "You publish it, or return it with a note, on Courses to review", ar: "تنشرها أو تعيدها مع ملاحظة في «دورات للمراجعة»", tr: "İncelenecek kurslar'da onu yayınlar ya da bir notla geri gönderirsiniz" },
           { en: "It's deleted", ar: "تُحذف", tr: "Silinir" },
         ],
         answer: 1,
