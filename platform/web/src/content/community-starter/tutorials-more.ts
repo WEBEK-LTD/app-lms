@@ -279,7 +279,7 @@ Studio'nun demoları arasından Rawaq Academy'yi seçin ve **Bu uygulamayla baş
 
 ## 2. Projenizde neler var
 
-Genel bakış projenin türünü söyler: web sitesi olmayan, çok eğitmenli bir akademi. **Akademiniz** altında menüde **Kurslar**, **Paketler**, **Eğitmenler**, **İncelenecek kurslar**, **Eğitmen dökümleri**, Sorular, Değerlendirmeler ve **Siparişler** bulunur; öğrencileriniz **Öğrenciler** altındadır. Demonun eğitmenleri ve kursları örnek kayıtlardır: kendi kayıtlarınız girince **Tüm örnek verileri kaldır** onları kaldırır. Çok eğitmenli akademiler henüz planınızda yoksa her şeyi yine de hazırlayabilirsiniz; plana dahil olduklarında uygulama eğitmenlerini gösterir.
+Genel bakış projenin türünü söyler: web sitesi olmayan, çok eğitmenli bir akademi. **Akademiniz** altında menüde **Kurslar**, **Paketler**, **Eğitmenler**, **İncelenecek kurslar**, **Eğitmen dökümleri**, Sorular, Değerlendirmeler ve **Siparişler** bulunur; öğrencileriniz **Öğrenciler** altındadır. Demonun eğitmenleri ve kursları örnek kayıtlardır: kendi kayıtlarınız girince **Tüm örnek verileri kaldır** onları kaldırır. Çok eğitmenli akademiler henüz Yallapp paketinizde yoksa her şeyi yine de hazırlayabilirsiniz; pakete dahil olduklarında uygulama eğitmenlerini gösterir.
 
 ![Projeye genel bakış](/community/starter/teachers-project.jpg)
 
@@ -459,7 +459,7 @@ Bir otelin sayfasında her oda türü için **Oda ekle**'yi seçin: büyüklüğ
 
 ![Seyahat ayarları](/community/starter/travel-travel-settings.jpg)
 
-Seyahat, Studio'nun planlarında plan plan seçilir: her şeyi önceden hazırlayabilirsiniz, seyahat planınıza dahil olduğunda uygulama rezervasyon almaya başlar. Bir otelin kendi rezervasyon sistemini ya da canlı bir uçuş sağlayıcısını bağlamak yakında geliyor.
+Seyahat, Studio'nun paketlerinde paketten pakete değişir: her şeyi önceden hazırlayabilirsiniz, seyahat paketinize dahil olduğunda uygulama rezervasyon almaya başlar. Bir otelin kendi rezervasyon sistemini ya da canlı bir uçuş sağlayıcısını bağlamak yakında geliyor.
 
 Rehberler: [Seyahat: oteller ve uçuşlar](/docs/travel), [Yallapp Studio](/docs/yallapp-studio) ve [Hazır bölümler, şablonlar ve Studio'nun demoları](/docs/studio-templates).`,
     },
@@ -657,7 +657,7 @@ On the start page for Studio, or in Studio's **New project**, **Shops by type** 
 - **Beauty & care**: Cosmetics (Velours).
 - **Home & living**: Furniture (Rukn), Home decor (Sakan) and Crochet & handmade (Ghurza).
 - **Kids & toys**: Kids' clothes and Toys (Toot).
-- **Shopping & stores**: Electronics (Madar), Mobiles (Nova) and Computers & gaming (Nawah), beside Studio's flower shop and multi-vendor market.
+- **Shopping & stores**: Electronics (Madar), Mobiles (Nova) and Computers & gaming (Nawah), beside Studio's flower shop and multi-vendor app.
 
 ## 2. Pick a look and make it yours
 
@@ -705,7 +705,7 @@ Guides: [Ready sections, templates and Studio's demos](/docs/studio-templates), 
 - **الجمال والعناية**: مستحضرات تجميل (Velours).
 - **البيت والمعيشة**: أثاث (Rukn) وديكور البيت (Sakan) وكروشيه وشغل يدوي (Ghurza).
 - **الأطفال والألعاب**: ملابس أطفال وألعاب (Toot).
-- **التسوّق والمتاجر**: إلكترونيات (Madar) وموبايلات (Nova) وكمبيوتر وجيمنج (Nawah)، إلى جانب متجر الورد والسوق متعدد البائعين في Studio.
+- **التسوّق والمتاجر**: إلكترونيات (Madar) وموبايلات (Nova) وكمبيوتر وجيمنج (Nawah)، إلى جانب متجر الورد والتطبيق متعدد المتاجر في Studio.
 
 ## 2. اختر مظهرًا واجعله لك
 
@@ -753,7 +753,7 @@ Studio'nun başlangıç sayfasında ya da Studio'da **Yeni proje** içinde **Tü
 - **Güzellik ve bakım**: Kozmetik (Velours).
 - **Ev ve yaşam**: Mobilya (Rukn), Ev dekorasyonu (Sakan) ve Tığ işi ve el yapımı (Ghurza).
 - **Çocuk ve oyuncak**: Çocuk giyim ve Oyuncak (Toot).
-- **Alışveriş ve mağazalar**: Elektronik (Madar), Telefon (Nova) ve Bilgisayar ve oyun (Nawah); yanlarında Studio'nun çiçekçisi ve çok satıcılı pazarı.
+- **Alışveriş ve mağazalar**: Elektronik (Madar), Telefon (Nova) ve Bilgisayar ve oyun (Nawah); yanlarında Studio'nun çiçekçisi ve çok satıcılı uygulaması.
 
 ## 2. Bir görünüm seçin ve kendinize uyarlayın
 
@@ -1121,7 +1121,7 @@ WordPress yönetiminde Plugins › Add New Plugin › Upload Plugin'e gidin, .zi
 
 ## 5. Lisansınızı etkinleştirin
 
-WordPress yönetim menüsünde bir Yallapp öğesi belirir. Anahtarınızı **Lisans ve eklenti**'den kopyalayın (YALL-XXXX-XXXX-XXXX gibi görünür), oraya yapıştırın ve Activate'i seçin. Eklenti planınız ve yenileme tarihinizle Active gösterir; paneliniz de bağlı web sitesini gösterir. Bir lisans aynı anda bir web sitesinde çalışır: yeni bir alan adına geçmek için lisansı eski sitede devre dışı bırakın ya da **Lisans ve eklenti**'den serbest bırakın, sonra yeni sitede etkinleştirin.
+WordPress yönetim menüsünde bir Yallapp öğesi belirir. Anahtarınızı **Lisans ve eklenti**'den kopyalayın (YALL-XXXX-XXXX-XXXX gibi görünür), oraya yapıştırın ve Activate'i seçin. Eklenti paketiniz ve yenileme tarihinizle Active gösterir; paneliniz de bağlı web sitesini gösterir. Bir lisans aynı anda bir web sitesinde çalışır: yeni bir alan adına geçmek için lisansı eski sitede devre dışı bırakın ya da **Lisans ve eklenti**'den serbest bırakın, sonra yeni sitede etkinleştirin.
 
 ## 6. Eklentinin bulduklarını kontrol edin
 
@@ -1393,7 +1393,7 @@ Studio مجاني للمصمّمين، ولا تحتاج إلى تطبيق أو 
 
 ## 1. Tasarımcı olun
 
-Studio tasarımcılar için ücretsizdir; şablon tasarlamak için kendinize ait bir uygulamaya ya da plana ihtiyacınız yoktur (kendi uygulamanızı yayınlamak yine bir plan gerektirir). Studio Market'te, panelinizden ya da web sitesinden **Tasarımcı ol**'u seçin: alıcıların gördüğü adınız, adresiniz, ödeme aldığınız ülke ve Yallapp'ın %25 payı dahil Studio Market tasarımcı koşulları. Panelde **Tasarımcı alanı**'nız açılır.
+Studio tasarımcılar için ücretsizdir; şablon tasarlamak için kendinize ait bir uygulamaya ya da pakete ihtiyacınız yoktur (kendi uygulamanızı yayınlamak yine bir paket gerektirir). Studio Market'te, panelinizden ya da web sitesinden **Tasarımcı ol**'u seçin: alıcıların gördüğü adınız, adresiniz, ödeme aldığınız ülke ve Yallapp'ın %25 payı dahil Studio Market tasarımcı koşulları. Panelde **Tasarımcı alanı**'nız açılır.
 
 ![Panelde Studio Market](/community/starter/market-market.jpg)
 

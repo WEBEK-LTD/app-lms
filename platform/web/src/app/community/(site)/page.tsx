@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { siteContext } from "@/components/community/site/context";
 import { Composer as AskBox, Feed, Hero, Rail } from "@/components/community/site/feed";
@@ -11,6 +12,9 @@ import { CM_WORDS2 } from "@/components/community/site/words2";
 
 const TABS = ["for_you", "latest", "following"] as const;
 type Tab = (typeof TABS)[number];
+
+/** 299.9 One address for search engines, whatever language the link followed asked for (`?lang=`). */
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /** 231–232 The Community's home: the hero, stories, the post composer, and the feed (posts and questions mixed: For you, Latest, Following), with the rail. */
 export default async function CommunityHome({ searchParams }: { searchParams: Promise<{ tab?: string; cursor?: string; error?: string; pending?: string; done?: string }> }) {
