@@ -398,7 +398,8 @@ test("295.13 the pages of a person's own screens show a sample of them, in the p
     const seen: string[] = [];
     for (const name of await demo.getByRole("navigation").getByRole("button").all()) {
       await name.click();
-      await expect(demo.locator("[data-studio-node], [data-studio-screen]").first()).toBeVisible();
+      // A page Studio draws nothing of its own on starts with an empty piece, the app's screen under it.
+      await expect(demo.locator("[data-studio-node], [data-studio-screen]").filter({ visible: true }).first()).toBeVisible();
       expect(await demo.innerText()).not.toMatch(nobodys);
       for (const el of await demo.locator("[data-studio-screen-sample]").all()) seen.push((await el.getAttribute("data-studio-screen-sample"))!);
     }
