@@ -364,7 +364,7 @@ describe("269 SEO bot's plan", () => {
     expect(plan(facts, { keywords })).toEqual([]);
   });
 
-  it("brings in a Search Console query the page ranks for, then a competitors' phrase from the gap, one keyword a page", () => {
+  it("brings in a Search Console query the page ranks for, one keyword a page; 299.1 never a competitors' phrase from the gap", () => {
     const facts = [
       seoPage({ path: "/solutions/restaurant", title: "Restaurant app builder · Yallapp" }),
       seoPage({ path: "/features", title: "Features of the mobile app builder · Yallapp" }),
@@ -384,16 +384,14 @@ describe("269 SEO bot's plan", () => {
     });
     expect(plan(facts, { keywords })).toEqual([
       { path: "/solutions/restaurant", lang: "en", field: "title", value: "Restaurant app builder – Food ordering app · Yallapp", before: "Restaurant app builder · Yallapp", reason: "keyword_gsc", keyword: "food ordering app" },
-      // The title has no room: the description leads with it.
-      {
-        path: "/features",
-        lang: "en",
-        field: "description",
-        value: `Push notifications: ${facts[1]!.description}`,
-        before: facts[1]!.description,
-        reason: "keyword_gap",
-        keyword: "push notifications",
-      },
+    ]);
+  });
+
+  it("leads the description with a searched phrase when the title has no room for it", () => {
+    const facts = [seoPage({ path: "/features", title: "Features of the mobile app builder · Yallapp" })];
+    const keywords = keywordData({ gsc: [{ query: "push notifications", path: "/features", lang: "en", clicks: 2, impressions: 90, ctr: 0.02, position: 11 }] });
+    expect(plan(facts, { keywords })).toEqual([
+      { path: "/features", lang: "en", field: "description", value: `Push notifications: ${facts[0]!.description}`, before: facts[0]!.description, reason: "keyword_gsc", keyword: "push notifications" },
     ]);
   });
 

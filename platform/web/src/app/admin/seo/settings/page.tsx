@@ -160,7 +160,9 @@ export default async function SeoSettingsPage() {
           <li>A long text is cut at a word or the end of a sentence, never inside a word or a brand name, and never leaving a comma or an &quot;and&quot; at the end.</li>
           <li>A short title gets the page&apos;s keyword; a missing or short description is written from the page&apos;s own first paragraph.</li>
           <li>Two pages with the same title get what tells them apart (a template&apos;s designer or kind, a guide&apos;s section); the language&apos;s name only as the last resort.</li>
-          <li>A keyword a page ranks for without saying it, or one competitors use that none of our pages targets, goes into the title or description of the page that fits it best, when the lengths still hold.</li>
+          <li>A keyword a page ranks for (Search Console) without saying it, or its focus keyword, goes into its title or description, when the lengths still hold.</li>
+          <li>The competitors&apos; words stay a list for you on Keywords: the bot never writes one on its own.</li>
+          <li>Before it changes anything, the bot takes back its own texts that are out of date: made from words the page no longer has, or holding a competitor&apos;s words.</li>
           <li>Never the dashboard, sign-in, payment or noindex pages; never company registration details; English, Arabic and Turkish each on their own.</li>
           <li>Every change is logged with an undo; a text the team undid is left alone from then on.</li>
           <li>A page the team locked, or whose texts the team set in Pages, is never changed by the bot.</li>

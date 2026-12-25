@@ -8,7 +8,7 @@ import type { OccasionText } from "@/site/occasions/types";
 export const BLACK_FRIDAY_TR: OccasionText = {
   navName: "Kara Cuma",
   meta: {
-    title: "Kara Cuma {year}: tüm Yallapp paketlerinde %{percent} indirim",
+    title: "Kara Cuma {year}: tüm paketlerde %{percent} indirim",
     titleOver: "Yallapp'te Kara Cuma {year}: kampanya sona erdi",
     description: "{code} koduyla Yallapp paketlerinde %{percent} indirim, {days}: Android ve iOS uygulamanız, aylık ya da yıllık, kodu kullandığınız ödemede.",
     descriptionUpcoming: "{days} tarihlerinde: bir kodla Yallapp paketlerinde %{percent} indirim, Android ve iOS uygulamanız için, aylık ya da yıllık. Neler aldığınızı ve koşulları görün.",

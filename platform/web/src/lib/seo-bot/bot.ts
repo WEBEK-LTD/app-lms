@@ -17,6 +17,7 @@ import { defaultSeoSiteSettings, settingsFromRows, type SeoAutomationSetting } f
 import type { SpeedFetch } from "./speed";
 import { linksStep, rankingsStep, reportStep, speedStep } from "./stages";
 import { searchSuggestions } from "./suggest";
+import { squash } from "./text";
 import type { SeoChange, SeoOverride, SeoPageFacts, SeoRun, SeoRunListItem, SeoRunProgress, SeoRunSummary } from "./types";
 
 /**
@@ -114,12 +115,16 @@ export function pathsToRebuild(changed: readonly { path: string; lang: Lang }[])
   return [...new Set(changed.map((c) => localePath(c.lang, c.path)))];
 }
 
-/** Fields the team undid or set by hand (the bot leaves them alone), and the pages that have a keyword from the bot already. */
+/** The bot's changes its rules and its own clean-up read: the newest. */
+const HISTORY = 1000;
+
+/** Fields the team undid or set by hand (the bot leaves them alone; 299.1 not the ones it took back itself), and the pages that have a keyword from the bot already. */
 async function history(store: DataStore): Promise<{ blocked: Set<string>; keyworded: Set<string> }> {
-  const recent = await store.listSeoChanges({ offset: 0, limit: 1000 });
+  const recent = await store.listSeoChanges({ offset: 0, limit: HISTORY });
   const blocked = new Set<string>();
   const keyworded = new Set<string>();
   for (const change of recent.items) {
+    if (change.undoneAt && change.undoneBy === BOT_ACTOR) continue;
     if (change.undoneAt || change.runId === null) blocked.add(blockKey(change.lang, change.path, change.field));
     else if (change.reason === "keyword_gsc" || change.reason === "keyword_gap" || change.reason === "keyword_focus") keyworded.add(overrideKey(change.lang, change.path));
   }
@@ -144,6 +149,62 @@ export function changeSummary(change: Pick<SeoChange, "path" | "lang" | "field" 
     keyword_focus: `given its focus keyword "${change.keyword ?? ""}"`,
   };
   return `${FIELD_LABEL[change.field]} of ${where} ${why[change.reason]}`;
+}
+
+/**
+ * 299.1 Why a text the bot wrote no longer stands: it carries a competitor's
+ * phrase (it wrote those until 25 December 2026), or it was made from a text
+ * of the page's own that has changed since, and hides the new one (a longer
+ * title written in code, an offer that ended). Null: it stands.
+ */
+export function outdated(change: Pick<SeoChange, "reason" | "field" | "beforeValue" | "beforeText">, page: Pick<SeoPageFacts, "builtInTitle" | "builtInDescription"> | undefined): string | null {
+  if (change.reason === "keyword_gap") return "a competitor's words";
+  if (!page || change.beforeValue !== null || (change.field !== "title" && change.field !== "description")) return null;
+  const own = squash(change.field === "title" ? page.builtInTitle : page.builtInDescription).slice(0, 500);
+  return own && squash(change.beforeText).slice(0, 500) !== own ? "made from the page's older text" : null;
+}
+
+/** 299.1 Takes the bot's own outdated texts back, before it plans: the newest standing change of each field first, until one that stands. A page the team set or locked is left alone. */
+async function takeBack(store: DataStore, run: SeoRun, left: () => number, now: Date): Promise<{ taken: SeoChange[]; done: boolean }> {
+  const pages = new Map((run.facts ?? []).map((f) => [overrideKey(f.lang, f.path), f]));
+  const taken: SeoChange[] = [];
+  const settled = new Set<string>();
+  for (const change of (await store.listSeoChanges({ offset: 0, limit: HISTORY })).items) {
+    if (change.undoneAt) continue;
+    const field = blockKey(change.lang, change.path, change.field);
+    if (settled.has(field)) continue;
+    // Short of time: the next call goes on with the rest (at least one a call, so a run always moves on).
+    if (taken.length && left() < SAVE_MARGIN_MS * 2) return { taken, done: false };
+    const why = change.runId === null ? null : outdated(change, pages.get(overrideKey(change.lang, change.path)));
+    const current = why ? await store.getSeoOverride(change.path, change.lang) : null;
+    // A text that changed again since, or the team's own: left as it is.
+    if (!why || !current || current.source === "team" || current.locked || !(await undoSeoChange(store, change.id, BOT_ACTOR, now)).ok) {
+      settled.add(field);
+      continue;
+    }
+    taken.push(change);
+    await auditEntry(store, change, now, `Took back ${why}: ${changeSummary(change)}`, change.afterText, change.beforeValue ?? "(the page's own text)");
+  }
+  return { taken, done: true };
+}
+
+/** One row in the audit log for a text the bot changed or took back; a row that didn't save never stops the bot. */
+async function auditEntry(store: DataStore, change: Pick<SeoChange, "path" | "lang" | "field">, now: Date, summary: string, before: string, after: string): Promise<void> {
+  try {
+    await store.createAuditEntry({
+      at: now,
+      actorId: null,
+      actorEmail: BOT_ACTOR,
+      action: "seo.bot_change",
+      targetType: "seo_page",
+      targetId: overrideKey(change.lang, change.path).slice(0, 64),
+      clientId: null,
+      summary: summary.slice(0, 500),
+      changes: { before: { [change.field]: before }, after: { [change.field]: after } },
+    });
+  } catch (error) {
+    console.error("[seo] audit entry", error instanceof Error ? error.message : String(error));
+  }
 }
 
 /** Writes the planned changes: each override, its log row and its audit entry. */
@@ -179,21 +240,7 @@ async function applyChanges(store: DataStore, run: SeoRun, planned: readonly Pla
       undoneBy: null,
     });
     written.push(change);
-    try {
-      await store.createAuditEntry({
-        at: now,
-        actorId: null,
-        actorEmail: BOT_ACTOR,
-        action: "seo.bot_change",
-        targetType: "seo_page",
-        targetId: overrideKey(plan.lang, plan.path).slice(0, 64),
-        clientId: null,
-        summary: changeSummary(change).slice(0, 500),
-        changes: { before: { [plan.field]: plan.before }, after: { [plan.field]: plan.value } },
-      });
-    } catch (error) {
-      console.error("[seo] audit entry", error instanceof Error ? error.message : String(error));
-    }
+    await auditEntry(store, plan, now, changeSummary(change), plan.before, plan.value);
   }
   return written;
 }
@@ -253,7 +300,8 @@ export async function stepSeoBot(deps: SeoBotDeps, options: { trigger: SeoRun["t
         const done = await keywordStep(deps, current, setting, left, now());
         if (!done) break;
       } else if (current.stage === "apply") {
-        await applyStep(deps, current, setting, automation, now());
+        const done = await applyStep(deps, current, setting, automation, left, now());
+        if (!done) break;
       } else if (current.stage === "links") {
         const done = await linksStep(deps, current, setting, left, now(), automation);
         if (!done) break;
@@ -392,27 +440,36 @@ async function keywordStep(deps: SeoBotDeps, run: SeoRun, setting: Awaited<Retur
   return true;
 }
 
-/** (3) The changes (none while paused), then the audit again. */
-async function applyStep(deps: SeoBotDeps, run: SeoRun, setting: Awaited<ReturnType<typeof seoBotSetting>>, automation: SeoAutomationSetting, now: Date): Promise<void> {
+/** (3) The changes (none while paused), then the audit again. True when done. */
+async function applyStep(deps: SeoBotDeps, run: SeoRun, setting: Awaited<ReturnType<typeof seoBotSetting>>, automation: SeoAutomationSetting, left: () => number, now: Date): Promise<boolean> {
   const { store } = deps;
-  const overrides = new Map((await store.listSeoOverrides()).map((o) => [overrideKey(o.lang, o.path), o]));
-  const facts = withOverrides(run.facts ?? [], overrides);
+  const rebuild = (changed: readonly SeoChange[]) => {
+    if (!changed.length) return;
+    clearSeoOverrideCache();
+    try {
+      deps.revalidate?.(pathsToRebuild(changed));
+    } catch (error) {
+      console.error("[seo] revalidate", error instanceof Error ? error.message : String(error));
+    }
+  };
   run.summary.paused = setting.paused;
   if (setting.paused) {
     run.summary.notes.push("Paused: nothing was changed.");
   } else {
+    // 299.1 Its own outdated texts first, so the pages' own words are what it works from.
+    const { taken, done } = await takeBack(store, run, left, now);
+    rebuild(taken);
+    if (taken.length) run.summary.notes.push(`Took back ${taken.length} of its own older texts: those pages show their own words again.`);
+    if (!done) return false;
+    const overrides = new Map((await store.listSeoOverrides()).map((o) => [overrideKey(o.lang, o.path), o]));
+    const facts = withOverrides(run.facts ?? [], overrides);
     const { blocked, keyworded } = await history(store);
     // 280 Only what Admin › SEO › Settings › Automation lets it change on its own.
     const planned = planChanges({ facts, overrides, keywords: run.keywords, blocked, keyworded, maxChanges: setting.maxChanges, allow: (change) => automationAllows(change, automation) });
     const written = await applyChanges(store, run, planned, now);
     run.summary.changes = written.length;
-    if (written.length) {
-      clearSeoOverrideCache();
-      try {
-        deps.revalidate?.(pathsToRebuild(written));
-      } catch (error) {
-        console.error("[seo] revalidate", error instanceof Error ? error.message : String(error));
-      }
+    rebuild(written);
+    if (written.length || taken.length) {
       const after = withOverrides(run.facts ?? [], new Map((await store.listSeoOverrides()).map((o) => [overrideKey(o.lang, o.path), o])));
       run.audit = runAudit(after, now);
       run.summary.issues = run.audit.issues.length;
@@ -421,6 +478,7 @@ async function applyStep(deps: SeoBotDeps, run: SeoRun, setting: Awaited<ReturnT
   }
   // 277 Then the links, the speed, Search Console by day and the week's report.
   run.stage = "links";
+  return true;
 }
 
 /**

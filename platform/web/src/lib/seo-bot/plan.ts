@@ -29,10 +29,13 @@ import type { SeoChangeReason, SeoField, SeoGscRow, SeoKeywordData, SeoOverride,
  * 269 What the SEO bot changes, worked out from the pages' facts (with the
  * overrides already applied), the keywords and the history: first what's
  * wrong (missing, too long, too short), then duplicates within a language,
- * then keywords (Search Console's queries a page ranks for without saying
- * them, then the competitors' phrases none of our pages targets). Each
- * change keeps the length rules; a field the team undid, or set by hand,
- * is left alone.
+ * then keywords (the team's focus keywords, then Search Console's queries a
+ * page ranks for without saying them). Each change keeps the length rules; a
+ * field the team undid, or set by hand, is left alone.
+ * 299.1 The competitors' phrases none of our pages targets stay a list for
+ * the team (Admin › SEO › Keywords): cut out of other people's headings, they
+ * read as nonsense in a title ("Screen protection – Iphone apps", "Real estate
+ * apps – Send us message"), so the bot never writes one on its own.
  */
 
 export interface PlannedChange {
@@ -184,12 +187,6 @@ export function planChanges(input: PlanInput): PlannedChange[] {
   for (const row of queries) {
     const page = work.get(`${row.lang}:${row.path}`);
     if (page) tryKeyword(page, row.query, "keyword_gsc");
-  }
-  let gapChanges = 0;
-  for (const gap of input.keywords?.gap ?? []) {
-    if (gapChanges >= 10 || !gap.path || textLength(gap.keyword) > 40) continue;
-    const page = work.get(`${gap.lang}:${gap.path}`);
-    if (page && tryKeyword(page, gap.keyword, "keyword_gap")) gapChanges += 1;
   }
 
   return changes.sort((a, b) => ORDER[a.reason] - ORDER[b.reason]).slice(0, Math.max(0, input.maxChanges));

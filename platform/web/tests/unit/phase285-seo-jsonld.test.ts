@@ -39,7 +39,7 @@ describe("285 Search titles long enough", () => {
     }
   });
 
-  it("leave no page of the site with a title too short, and add no other title issue", async () => {
+  it("leave no page of the site with a title too short or (299.1) too long, and add no other title issue", async () => {
     const store = new MemoryStore();
     const facts = [];
     for (const page of await sitemapPages(store, BASE, NOW)) {
@@ -48,6 +48,8 @@ describe("285 Search titles long enough", () => {
     }
     const issues = runAudit(facts, NOW).issues;
     expect(issues.filter((i) => i.type === "title_short").map((i) => `${i.lang}${i.path}`)).toEqual([]);
+    // 299.1 A title too long is cut by the SEO bot at a word, which can leave half a sentence ("kendi mobil uygulamanızı").
+    expect(issues.filter((i) => i.type === "title_long").map((i) => `${i.lang}${i.path}`)).toEqual([]);
     expect(issues.filter((i) => i.type === "title_duplicate").map((i) => `${i.lang}${i.path}`)).toEqual([]);
     // A search title is what the page's <title> says.
     const team = facts.find((f) => f.lang === "ar" && f.path === "/docs/team")!;
