@@ -29,7 +29,7 @@
     "fzstd": "0.1.1",
     "jose": "6.2.13",
     "libphonenumber-js": "1.13.15",
-    "mysql2": "3.24.6",
+    "mysql2": "3.26.6",
     "next": "16.4.5",
     "nodemailer": "10.2.1",
     "pdfkit": "0.20.2",
@@ -37,7 +37,7 @@
     "react-dom": "19.3.1",
     "server-only": "0.0.1",
     "simple-icons": "16.35.0",
-    "undici": "7.30.0",
+    "undici": "7.30.5",
     "zod": "4.6.7"
   },
   "devDependencies": {
