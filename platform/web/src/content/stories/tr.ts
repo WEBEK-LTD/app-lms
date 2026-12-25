@@ -533,7 +533,7 @@ export const STORIES_TR: StoryCopy = {
       systems: [
         {
           name: "Müşteri uygulaması",
-          title: "Gönder, fiyatı gör, izle",
+          title: "Gönderin, fiyatı görün, izleyin",
           text: "Şirketle paket gönderen dükkânlar ve kişiler için.",
           features: [
             ["Paket gönderme", "Hizmet, alış, bırakış, alıcı ve paket."],
@@ -1134,7 +1134,7 @@ export const STORIES_TR: StoryCopy = {
         },
       ],
       bundleTitle: "Bir uygulama, paneliniz ve varsa mağazanız",
-      bundleText: "Müşteri uygulaması tek bir Studio projesinden dükkânın adıyla yapılır ve yayımlanır. Ürünleri Yallapp'ten ya da dükkânın kendi platformundan gelir.",
+      bundleText: "Müşteri uygulaması tek bir Studio projesinden dükkânın adıyla yapılır ve yayınlanır. Ürünleri Yallapp'ten ya da dükkânın kendi platformundan gelir.",
       bundleNodes: [
         ["Leqaa", "Müşteriler, Android ve iPhone'da"],
         ["Yallapp Studio", "Dükkân: görünümü, teslimatı, kart mesajları ve teklifleri"],
@@ -1378,7 +1378,7 @@ export const STORIES_TR: StoryCopy = {
         }
       ],
       bundleTitle: "Tek uygulama, paneliniz ve varsa mağazanız",
-      bundleText: "Müşterilerin uygulaması tek bir Studio projesinden mağazanın adıyla yapılır ve yayımlanır. Ürünleri Yallapp'ten ya da mağazanın kendi platformundan gelir.",
+      bundleText: "Müşterilerin uygulaması tek bir Studio projesinden mağazanın adıyla yapılır ve yayınlanır. Ürünleri Yallapp'ten ya da mağazanın kendi platformundan gelir.",
       bundleNodes: [
         [
           "Lujain",
@@ -1557,7 +1557,7 @@ export const STORIES_TR: StoryCopy = {
         }
       ],
       bundleTitle: "Tek uygulama, paneliniz ve varsa mağazanız",
-      bundleText: "Müşteri uygulaması tek bir Studio projesinden mağazanın adıyla yapılır ve yayımlanır. Ürünleri Yallapp'ten ya da mağazanın kendi platformundan gelir.",
+      bundleText: "Müşteri uygulaması tek bir Studio projesinden mağazanın adıyla yapılır ve yayınlanır. Ürünleri Yallapp'ten ya da mağazanın kendi platformundan gelir.",
       bundleNodes: [
         ["Velours", "Müşteriler, Android ve iPhone'da"],
         ["Yallapp Studio", "Mağaza: görünümü, kategorileri, tonları ve fırsatları"],
@@ -1797,7 +1797,7 @@ export const STORIES_TR: StoryCopy = {
         }
       ],
       bundleTitle: "Tek uygulama, paneliniz ve varsa mağazanız",
-      bundleText: "Müşteri uygulaması tek bir Studio projesinden mağazanın adıyla yapılır ve yayımlanır. Ürünleri Yallapp'ten ya da mağazanın kendi platformundan gelir.",
+      bundleText: "Müşteri uygulaması tek bir Studio projesinden mağazanın adıyla yapılır ve yayınlanır. Ürünleri Yallapp'ten ya da mağazanın kendi platformundan gelir.",
       bundleNodes: [
         [
           "Toota",
@@ -2038,7 +2038,7 @@ export const STORIES_TR: StoryCopy = {
         }
       ],
       bundleTitle: "Tek uygulama, paneliniz ve varsa mağazanız",
-      bundleText: "Ebeveynlerin uygulaması tek bir Studio projesinden mağazanın adıyla yapılıp yayımlanır. Oyuncakları Yallapp'ten ya da mağazanın kendi platformundan gelir.",
+      bundleText: "Ebeveynlerin uygulaması tek bir Studio projesinden mağazanın adıyla yapılıp yayınlanır. Oyuncakları Yallapp'ten ya da mağazanın kendi platformundan gelir.",
       bundleNodes: [
         [
           "Toot",
@@ -2202,7 +2202,7 @@ export const STORIES_TR: StoryCopy = {
         }
       ],
       bundleTitle: "Tek uygulama, paneliniz ve varsa mağazanız",
-      bundleText: "Müşterilerin uygulaması tek bir Studio projesinden mağazanın adıyla oluşturulup yayımlanır. Ürünleri Yallapp'ten ya da mağazanın kendi platformundan gelir.",
+      bundleText: "Müşterilerin uygulaması tek bir Studio projesinden mağazanın adıyla oluşturulup yayınlanır. Ürünleri Yallapp'ten ya da mağazanın kendi platformundan gelir.",
       bundleNodes: [
         ["Ghurza", "Müşteriler, Android ve iPhone'da"],
         ["Yallapp Studio", "Mağaza: görünümü, parçaları, özel siparişleri ve atölyeleri"],
@@ -2734,7 +2734,7 @@ export const STORIES_TR: StoryCopy = {
         }
       ],
       bundleTitle: "Tek uygulama, paneliniz ve varsa mağazanız",
-      bundleText: "Müşterilerin uygulaması tek bir Studio projesinden mağazanın adıyla oluşturulup yayımlanır. Ürünleri Yallapp'ten ya da mağazanın kendi platformundan gelir.",
+      bundleText: "Müşterilerin uygulaması tek bir Studio projesinden mağazanın adıyla oluşturulup yayınlanır. Ürünleri Yallapp'ten ya da mağazanın kendi platformundan gelir.",
       bundleNodes: [
         ["Madar", "Müşteriler, Android ve iPhone'da"],
         ["Yallapp Studio", "Mağaza: görünümü, özellikleri, fiyatları ve takas"],
@@ -3047,7 +3047,7 @@ export const STORIES_TR: StoryCopy = {
         },
       ],
       bundleTitle: "Tek uygulama, paneliniz ve varsa mağazanız",
-      bundleText: "Müşteri uygulaması tek bir Studio projesinden mağazanın adıyla kurulur ve yayımlanır. Ürünleri Yallapp'ten ya da mağazanın kendi platformundan gelir.",
+      bundleText: "Müşteri uygulaması tek bir Studio projesinden mağazanın adıyla kurulur ve yayınlanır. Ürünleri Yallapp'ten ya da mağazanın kendi platformundan gelir.",
       bundleNodes: [
         ["Nawah", "Müşteriler, Android ve iPhone'da"],
         ["Yallapp Studio", "Mağaza: görünümü, kategorileri, özellikleri ve toplayıcısı"],
@@ -3137,7 +3137,7 @@ export const STORIES_TR: StoryCopy = {
       systems: [
         {
           name: "Müşteri uygulaması",
-          title: "Al, kirala, sat ya da sor",
+          title: "Almak, kiralamak, satmak ya da sormak için",
           text: "Bir galeriye girecek herkes için, galerinin kendi adıyla tek bir uygulama.",
           features: [
             ["Sıfır, ikinci el ve kiralık", "Her araç fotoğrafları, özellikleri, fiyatı ve stok numarasıyla."],
