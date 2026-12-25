@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Icon } from "@/components/icon";
 import { MarketingPage, Section } from "@/components/marketing";
-import { DUO_SLUG, COMPARE_TEXT, DUO_TABLE, DUO_TEXT, cellOf, competitor, leadOver, tablesFor, type Competitor, type CompetitorId } from "@/lib/compare";
+import { DUO_SLUG, COMPARE_TEXT, DUO_TABLE, DUO_TEXT, competitor, leadOver, leadRows } from "@/lib/compare";
 import { formatNumber, type Lang } from "@/i18n";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 import { redirectOrNotFound } from "@/lib/seo-bot/redirects";
-import { Ctas, fill, Hero, Mark, OthersNav, Sources, TableSection } from "./compare-sections";
+import { Ctas, fill, Hero, OthersNav, PairTable, Sources, TableSection } from "./compare-sections";
 import { ProductPageView } from "./product-frame";
 
 /**
@@ -44,15 +44,6 @@ export async function ComparePage({ lang }: { lang: Lang }) {
   return <ProductPageView page="compare" lang={lang} />;
 }
 
-/** The rows a competitor's page leads with: what Yallapp has and their site doesn't list. */
-function wins(c: Competitor): { label: Record<Lang, string>; id: string }[] {
-  const out: { label: Record<Lang, string>; id: string }[] = [];
-  for (const { categories } of tablesFor(c)) {
-    for (const cat of categories) for (const row of cat.rows) if (row.yallapp.mark === "yes" && cellOf(row, c.id as CompetitorId).mark !== "yes") out.push({ id: `${cat.id}-${row.id}`, label: row.label });
-  }
-  return out;
-}
-
 /** /compare/<competitor> and /compare/regular-vs-studio. */
 export async function CompareOnePage({ lang, name }: { lang: Lang; name: string }) {
   if (name === DUO_SLUG) return <DuoPage lang={lang} />;
@@ -60,7 +51,7 @@ export async function CompareOnePage({ lang, name }: { lang: Lang; name: string 
   if (!c) return redirectOrNotFound(lang, `/compare/${name}`, { kept: true });
   const m = COMPARE_TEXT[lang];
   const lead = leadOver(c);
-  const list = wins(c);
+  const list = leadRows(c);
   return (
     <MarketingPage
       current="compare"
@@ -149,39 +140,15 @@ function DuoPage({ lang }: { lang: Lang }) {
           {DUO_TABLE.map((category) => (
             <div key={category.id} className="flex flex-col gap-4 rounded-[24px] border border-line bg-white p-4 sm:p-6" data-compare-category={category.id}>
               <h3 className="m-0 text-[20px] font-extrabold tracking-[-0.3px]">{category.title[lang]}</h3>
-              <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-                <table className="w-full min-w-[560px] border-separate border-spacing-0 text-start">
-                  <caption className="sr-only">{category.title[lang]}</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col" className="w-[30%] border-b border-line-soft pb-3 text-start text-xs font-bold tracking-[0.6px] text-muted uppercase">
-                        {m.feature}
-                      </th>
-                      <th scope="col" className="border-b border-line-soft px-3 pb-3 text-start text-[15px] font-extrabold text-midnight">
-                        {d.regular}
-                      </th>
-                      <th scope="col" className="rounded-t-2xl border-b border-line-soft bg-midnight px-3 pt-3 pb-3 text-start text-[15px] font-extrabold text-white">
-                        {d.studio}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {category.rows.map((row) => (
-                      <tr key={row.id} data-compare-row={row.id}>
-                        <th scope="row" className="border-b border-line-soft py-3.5 pe-3 text-start align-top text-[15px] font-semibold text-ink-2">
-                          {row.label[lang]}
-                        </th>
-                        <td className="border-b border-line-soft px-3 py-3.5 align-top">
-                          <Mark cell={row.regular} lang={lang} />
-                        </td>
-                        <td className="border-b border-line-soft bg-ivory px-3 py-3.5 align-top">
-                          <Mark cell={row.studio} lang={lang} strong />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <PairTable
+                lang={lang}
+                title={category.title[lang]}
+                columns={[
+                  { id: "regular", name: d.regular },
+                  { id: "studio", name: d.studio, marked: true },
+                ]}
+                rows={category.rows.map((row) => ({ id: row.id, label: row.label[lang], cells: [row.regular, row.studio] }))}
+              />
             </div>
           ))}
         </div>
