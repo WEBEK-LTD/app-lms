@@ -1,4 +1,7 @@
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { UsageSection } from "@/app/dashboard/license/usage";
+import { dashboardTextFor } from "@/lib/dashboard-lang";
 import { planUsage, usageLevel } from "@/lib/billing/usage";
 import { PLAN_INFO } from "@/lib/plans";
 
@@ -20,5 +23,13 @@ describe("94.1 the plan's limits and what the app uses", () => {
     expect(usageLevel({ key: "app_users", used: 800, limit: 1000 })).toBe("near");
     expect(usageLevel({ key: "languages", used: 1, limit: 1 })).toBe("full");
     expect(usageLevel({ key: "storage", used: 5, limit: null })).toBe("ok");
+  });
+
+  it("298 keeps each size in its own order inside an Arabic sentence", () => {
+    const said = (lang: "ar" | "en") =>
+      renderToStaticMarkup(UsageSection({ text: dashboardTextFor(lang), intro: "", rows: [{ key: "storage", used: 0, limit: 20 * 1024 ** 3 }], analyticsMonths: undefined, included: [], more: [], apps: [] }));
+    // Without the two marks a browser shows "GB من 20 B 0".
+    expect(said("ar")).toContain("<bdi>\u20660 B\u2069 من \u206620 GB\u2069</bdi>");
+    expect(said("en")).toContain("<bdi>0 B of 20 GB</bdi>");
   });
 });

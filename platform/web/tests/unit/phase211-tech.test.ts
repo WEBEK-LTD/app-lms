@@ -239,6 +239,14 @@ describe("211 on the hosted API, a shop's own products", () => {
     expect(withSpecs.items.find((p) => p.name === "Zenra X1")!.specs).toHaveLength(3);
   });
 
+  it("295.9 writes the spec line in the app's language, as the specs are, and in the owner's words without a translation", async () => {
+    const made = await store.createCatalogProduct(product({ name: "Buds Lite", categoryIds: [cats.accessories!], specs: [spec("Battery", "Up to 40 hours"), spec("Weight", "250 g")], translations: { ar: { words: { "Up to 40 hours": "حتى 40 ساعة" } } } }), NOW);
+    const line = async (lang?: string) => ((await call("GET", "/store/products/{product_id}", { path: `/store/products/${made.id}`, ...(lang ? { lang } : {}) })).body as { spec_line: string }).spec_line;
+    expect(await line("ar")).toBe("حتى 40 ساعة · 250 g");
+    expect(await line("tr")).toBe("Up to 40 hours · 250 g");
+    expect(await line()).toBe("Up to 40 hours · 250 g");
+  });
+
   it("filters the shop by a spec and counts a spec's values", async () => {
     const ram = (await call("GET", "/store/products", { query: { spec: "ram", spec_value: "8 gb" } })).body as { items: { name: string }[] };
     expect(ram.items.map((p) => p.name)).toEqual(["Zenra X1"]);

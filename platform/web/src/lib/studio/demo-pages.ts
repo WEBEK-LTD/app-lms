@@ -9,6 +9,8 @@ import { designedDemoPage, designedOwnPages, designedTabs } from "./demo-designs
 import type { SectionContext, SectionWord } from "./sections";
 import { translating } from "./demo-templates";
 
+export { isSignOut } from "./signed-in";
+
 /**
  * 120 Templates = demos, every page of them: a Studio demo's tabs after its
  * home each open a Studio page drawn around the tab's screen (its list of
@@ -197,11 +199,6 @@ export function accountSignOut(ctx: Pick<SectionContext, "w" | "lang" | "newId">
     text_align: "center",
     margin: { top: 16, end: 16, bottom: 16, start: 16 },
   };
-}
-
-/** 167 Whether [node] is a Sign out element. */
-export function isSignOut(node: StudioNode): boolean {
-  return node.action?.type === "sign_out";
 }
 
 /**

@@ -55,6 +55,9 @@ export function communityPath(pathname: string): string {
   return pathname === "/" ? "/community" : `/community${pathname}`;
 }
 
+/** 297.4 The icons a browser asks for by itself, which are an agency's own at its address (app/api/agency-icon), not the public folder's. */
+const AGENCY_ICONS: Record<string, string> = { "/favicon.ico": "/api/agency-icon/48", "/apple-touch-icon.png": "/api/agency-icon/180" };
+
 /**
  * 69.12 The signed-in pages (the dashboard, the admin) and the sign-in forms
  * limit scripts to this request's nonce: an injected script can't run there.
@@ -78,6 +81,8 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   const forwarded = trustedForwardedHost(request.headers);
   const agencyHost = forwarded !== null && !isCommunityHost(forwarded);
   if (agencyHost) {
+    const icon = AGENCY_ICONS[request.nextUrl.pathname];
+    if (icon) return NextResponse.rewrite(new URL(icon, request.url), { request: { headers } });
     const to = agencyHostRedirect(request.nextUrl.pathname);
     if (to) return NextResponse.redirect(new URL(to, request.url), 307);
     // 92.14 What its pages load goes on as at our address, with its own headers (next.config.ts): this policy would keep the app preview out of its frame.
@@ -108,9 +113,9 @@ export const config = {
       has: [{ type: "host", value: "community\\.(?:yallapp\\.com\\.tr|localhost)" }],
     },
     // 231 The same pages through our reverse proxy, which names the host in X-Yallapp-Host
-    // (believed only with its secret; a visitor's own is dropped above).
+    // (believed only with its secret; a visitor's own is dropped above). 297.4 /favicon.ico too: an agency's address has its agency's.
     {
-      source: "/((?!api/|_next/|favicon\\.ico|robots\\.txt).*)",
+      source: "/((?!api/|_next/|robots\\.txt).*)",
       has: [{ type: "header", key: "x-yallapp-host" }],
     },
   ],

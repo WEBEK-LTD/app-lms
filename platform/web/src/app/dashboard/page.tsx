@@ -593,7 +593,8 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
             ) : (
               <>
                 {state === "expired" || (license && daysLeft <= 14 && !renewing) ? (
-                <Link href="/dashboard/license#renew" className={`${btn.primary} h-10 px-4 text-sm`}>
+                // 298 A plan still running: the top of the page says what there is to do (renew it, or bring its subscription back).
+                <Link href={state === "expired" || scheduled ? "/dashboard/license#renew" : "/dashboard/license#subscription"} className={`${btn.primary} h-10 px-4 text-sm`}>
                   {t("overview.renew")}
                 </Link>
               ) : null}

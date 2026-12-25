@@ -41,7 +41,7 @@ async function handle(request: Request, { params }: RouteContext<"/api/owner/v1/
       media: getMediaStorage(),
       mail: (key, to, values, app) => sendTemplate(key, to, values, { app }),
       guestMail: async (app, to, mail) => sendAppMail(await getStore(), app, { to, ...mail }),
-      teamMail: (to, values, lang) => sendTemplate("team_invitation", to, values, { lang }),
+      teamMail: (to, values, lang, brand) => sendTemplate("team_invitation", to, values, { lang, brand }),
       staffMail: (to, values) => sendTemplate("account_manager_call", to, values),
       chatPushes,
       refreshSites: refreshSitesSoon,

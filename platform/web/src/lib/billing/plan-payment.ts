@@ -12,14 +12,14 @@ import { paymentMonthsOf, periodLabel, type PeriodKey } from "./periods";
 import { applyPaidAddon } from "../addons/payment";
 import type { AppAddon } from "../addons/types";
 import { getPlans } from "../settings/platform";
-import { couponClaimLimits, CouponUsedUpError, redemptionOf, type CouponCheck } from "./coupons";
+import { couponClaimLimits, CouponUsedUpError, PENDING_HOLD_MS, redemptionOf, type CouponCheck } from "./coupons";
 import { BUNDLE_ONE_USE_ERROR } from "../occasions";
 import { currentPlanId, paidPeriods, planChangeFor, type PlanChange } from "./plan-change";
 import type { StorageRenewal } from "../media/packs";
 import { chargedPrice, formatAmount, shownOf, sumOffers, type Money, type Offer } from "./prices";
 import { creditTopUp, linkAgencyPayment, topUpPayment } from "../agencies/ledger";
 import { recordedPayment, takeUpDelivery } from "./delivery";
-import { afterPlanPaid, readNewSubscription, recordSubscription, renewsBy, stopReplacedAddonRenewals } from "./subscriptions";
+import { afterPlanPaid, couponRenewal, readNewSubscription, recordSubscription, renewsBy, stopReplacedAddonRenewals } from "./subscriptions";
 import { paypalPlanFor } from "./paypal-plans";
 import type { Agency } from "../data/types";
 
@@ -147,16 +147,25 @@ export async function startPlanPayment(
   const name = `Yallapp ${plan.name} (${periodLabel(period).toLowerCase()})`;
   const planCents = offer.charged.cents;
   const { returnUrl, webhookUrl } = deps.callbackUrls(token);
-  // 291.4 Renewed by Stripe (291.5 or PayPal, monthly and yearly) each period until stopped; a coupon's price or an agency's payment is for one period.
-  const recurring = renewsBy(account.provider, payment.months, { coupon: Boolean(coupon), agency: Boolean(deps.agency) })
-    ? {
-        months: payment.months,
-        paypalPlanId:
-          account.provider === "paypal"
-            ? await paypalPlanFor(deps.store, account, { item: `plan-${plan.id}`, name, months: payment.months, cents: payment.amountCents, currency: payment.currency }, { fetcher: deps.fetcher, urls: deps.urls, now: deps.now })
-            : null,
-      }
-    : null;
+  // 291.4 Renewed by Stripe (291.5 or PayPal, monthly and yearly) each period until stopped; an agency's payment is for one period.
+  // 298 With a coupon this period is lowered, and the ones after it cost the full price; one that takes the whole plan renews nothing.
+  const after = couponRenewal(coupon, payment.amountCents);
+  const recurring =
+    renewsBy(account.provider, payment.months, { agency: Boolean(deps.agency) }) && (after || !coupon)
+      ? {
+          months: payment.months,
+          after,
+          paypalPlanId:
+            account.provider === "paypal"
+              ? await paypalPlanFor(
+                  deps.store,
+                  account,
+                  { item: `plan-${plan.id}`, name, months: payment.months, cents: after?.amountCents ?? payment.amountCents, firstCents: after ? payment.amountCents : null, currency: payment.currency },
+                  { fetcher: deps.fetcher, urls: deps.urls, now: deps.now },
+                )
+              : null,
+        }
+      : null;
   // 37 The payment is recorded once the provider has started it, with the provider's reference to read it back.
   const started = await startCheckout(
     account,
@@ -183,6 +192,8 @@ export async function startPlanPayment(
       webhookUrl,
       iyzico: { conversationId: `plan-${payment.id}`, basketId: payment.id, shipping: false },
       recurring,
+      // 298 A coupon's use is held for an hour: its page can't be paid after that, when the coupon may be on another one.
+      pageExpiresAt: coupon ? new Date(deps.now.getTime() + PENDING_HOLD_MS) : null,
     },
     { fetcher: deps.fetcher, urls: deps.urls },
   );
@@ -272,6 +283,7 @@ function confirmPlanPayment(deps: CompleteDeps) {
       currency: payment.currency,
       providerRef: deps.providerRef ?? payment.providerRef ?? null,
       ...(deps.iyzicoToken ? { iyzico: { token: deps.iyzicoToken, conversationId: `plan-${payment.id}`, basketId: payment.id } } : {}),
+      between: { from: new Date(payment.createdAt.getTime() - 86_400_000), to: deps.now },
     },
     { fetcher: deps.fetcher, urls: deps.urls },
   );

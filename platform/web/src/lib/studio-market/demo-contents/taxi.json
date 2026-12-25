@@ -1,0 +1,32 @@
+{
+ "en": {
+  "items": {
+   "vehicle_types": [
+    {"id":"4","title":"Taxi","subtitle":"Everyday taxis with four seats","imageUrl":"/design-pictures/art-car-yellow.png"},
+    {"id":"5","title":"Comfort","subtitle":"Newer cars with more room","imageUrl":"/design-pictures/art-car-dark.png"},
+    {"id":"6","title":"XL","subtitle":"Six seats for the family and the luggage"}
+   ]
+  },
+  "lists": {"vehicle_types":["4","5","6"]}
+ },
+ "ar": {
+  "items": {
+   "vehicle_types": [
+    {"id":"4","title":"تاكسي","subtitle":"سيارات أجرة يومية بأربعة مقاعد","imageUrl":"/design-pictures/art-car-yellow.png"},
+    {"id":"5","title":"مريحة","subtitle":"سيارات أحدث بمساحة أكبر","imageUrl":"/design-pictures/art-car-dark.png"},
+    {"id":"6","title":"XL","subtitle":"ستة مقاعد للعائلة والأمتعة"}
+   ]
+  },
+  "lists": {"vehicle_types":["4","5","6"]}
+ },
+ "tr": {
+  "items": {
+   "vehicle_types": [
+    {"id":"4","title":"Taksi","subtitle":"Dört koltuklu günlük taksiler","imageUrl":"/design-pictures/art-car-yellow.png"},
+    {"id":"5","title":"Konfor","subtitle":"Daha yeni ve geniş araçlar","imageUrl":"/design-pictures/art-car-dark.png"},
+    {"id":"6","title":"XL","subtitle":"Aile ve bagaj için altı koltuk"}
+   ]
+  },
+  "lists": {"vehicle_types":["4","5","6"]}
+ }
+}

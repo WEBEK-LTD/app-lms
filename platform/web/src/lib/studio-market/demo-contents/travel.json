@@ -1,0 +1,77 @@
+{
+ "en": {
+  "items": {
+   "hotels": [
+    {"id":"1","title":"Safra Bay Resort","subtitle":"Seminyak, Bali","imageUrl":"/travel-photos/room.jpg","price":"$168","badge":"Only with us"},
+    {"id":"2","title":"Safra Skyline Hotel","subtitle":"Downtown, Dubai","imageUrl":"/travel-photos/skyline.jpg","price":"$134"},
+    {"id":"3","title":"Safra Old Town House","subtitle":"Sultanahmet, Istanbul","imageUrl":"/travel-photos/city.jpg","price":"$96"},
+    {"id":"4","title":"Safra Caldera Suites","subtitle":"Oia, Santorini","imageUrl":"/travel-photos/oia.jpg","price":"$262"}
+   ]
+  },
+  "lists": {"hotels":["1","2","3","4"]},
+  "rows": {
+   "flights": [
+    {"id":"2","title":"Cairo – Istanbul","subtitle":"06:30 · 2h 10m · Direct","price":"$141"},
+    {"id":"4","title":"Cairo – Santorini","subtitle":"08:40 · 4h 25m · 1 stop · ATH","price":"$297"},
+    {"id":"1","title":"Cairo – Dubai","subtitle":"10:15 · 3h 25m · Direct","price":"$221"},
+    {"id":"3","title":"Istanbul – Cairo","subtitle":"18:40 · 2h 5m · Direct","price":"$136"},
+    {"id":"6","title":"Dubai – Cairo","subtitle":"17:30 · 3h 40m · Direct","price":"$161"},
+    {"id":"8","title":"Bali – Cairo","subtitle":"23:15 · 12h 0m · 1 stop · DXB","price":"$430"}
+   ],
+   "rooms": [
+    {"id":"1","title":"Deluxe Ocean View · King","imageUrl":"/travel-photos/room.jpg","price":"$168"},
+    {"id":"2","title":"Garden Suite · private pool","imageUrl":"/travel-photos/beach.jpg","price":"$240"}
+   ]
+  }
+ },
+ "ar": {
+  "items": {
+   "hotels": [
+    {"id":"1","title":"Safra Bay Resort","subtitle":"سيمينياك، بالي","imageUrl":"/travel-photos/room.jpg","price":"$168","badge":"لدينا فقط"},
+    {"id":"2","title":"Safra Skyline Hotel","subtitle":"وسط المدينة، دبي","imageUrl":"/travel-photos/skyline.jpg","price":"$134"},
+    {"id":"3","title":"Safra Old Town House","subtitle":"السلطان أحمد، إسطنبول","imageUrl":"/travel-photos/city.jpg","price":"$96"},
+    {"id":"4","title":"Safra Caldera Suites","subtitle":"أويا، سانتوريني","imageUrl":"/travel-photos/oia.jpg","price":"$262"}
+   ]
+  },
+  "lists": {"hotels":["1","2","3","4"]},
+  "rows": {
+   "flights": [
+    {"id":"2","title":"القاهرة – إسطنبول","subtitle":"06:30 · 2 س 10 د · مباشرة","price":"$141"},
+    {"id":"4","title":"القاهرة – سانتوريني","subtitle":"08:40 · 4 س 25 د · توقف واحد · ATH","price":"$297"},
+    {"id":"1","title":"القاهرة – دبي","subtitle":"10:15 · 3 س 25 د · مباشرة","price":"$221"},
+    {"id":"3","title":"إسطنبول – القاهرة","subtitle":"18:40 · 2 س 5 د · مباشرة","price":"$136"},
+    {"id":"6","title":"دبي – القاهرة","subtitle":"17:30 · 3 س 40 د · مباشرة","price":"$161"},
+    {"id":"8","title":"بالي – القاهرة","subtitle":"23:15 · 12 س 0 د · توقف واحد · DXB","price":"$430"}
+   ],
+   "rooms": [
+    {"id":"1","title":"ديلوكس بإطلالة على البحر · سرير كبير","imageUrl":"/travel-photos/room.jpg","price":"$168"},
+    {"id":"2","title":"جناح الحديقة · مسبح خاص","imageUrl":"/travel-photos/beach.jpg","price":"$240"}
+   ]
+  }
+ },
+ "tr": {
+  "items": {
+   "hotels": [
+    {"id":"1","title":"Safra Bay Resort","subtitle":"Seminyak, Bali","imageUrl":"/travel-photos/room.jpg","price":"$168","badge":"Yalnızca bizde"},
+    {"id":"2","title":"Safra Skyline Hotel","subtitle":"Downtown, Dubai","imageUrl":"/travel-photos/skyline.jpg","price":"$134"},
+    {"id":"3","title":"Safra Old Town House","subtitle":"Sultanahmet, İstanbul","imageUrl":"/travel-photos/city.jpg","price":"$96"},
+    {"id":"4","title":"Safra Caldera Suites","subtitle":"Oia, Santorini","imageUrl":"/travel-photos/oia.jpg","price":"$262"}
+   ]
+  },
+  "lists": {"hotels":["1","2","3","4"]},
+  "rows": {
+   "flights": [
+    {"id":"2","title":"Kahire – İstanbul","subtitle":"06:30 · 2 sa 10 dk · Aktarmasız","price":"$141"},
+    {"id":"4","title":"Kahire – Santorini","subtitle":"08:40 · 4 sa 25 dk · 1 aktarma · ATH","price":"$297"},
+    {"id":"1","title":"Kahire – Dubai","subtitle":"10:15 · 3 sa 25 dk · Aktarmasız","price":"$221"},
+    {"id":"3","title":"İstanbul – Kahire","subtitle":"18:40 · 2 sa 5 dk · Aktarmasız","price":"$136"},
+    {"id":"6","title":"Dubai – Kahire","subtitle":"17:30 · 3 sa 40 dk · Aktarmasız","price":"$161"},
+    {"id":"8","title":"Bali – Kahire","subtitle":"23:15 · 12 sa 0 dk · 1 aktarma · DXB","price":"$430"}
+   ],
+   "rooms": [
+    {"id":"1","title":"Deluxe, okyanus manzaralı · King yatak","imageUrl":"/travel-photos/room.jpg","price":"$168"},
+    {"id":"2","title":"Bahçe süiti · özel havuz","imageUrl":"/travel-photos/beach.jpg","price":"$240"}
+   ]
+  }
+ }
+}

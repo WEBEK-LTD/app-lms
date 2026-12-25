@@ -29,8 +29,11 @@ import { LIVE_STATUS_WORDS_EN, LiveStatusCard, type LiveStatusWords } from "./li
 import { scrimCss, toneStyle } from "@/lib/studio/scrim";
 import { SCHOOL_WORDS_EN, SchoolCard, type SchoolWords } from "./school";
 import type { ScreenDrawing } from "@/lib/studio/screen-drawing";
-import { screenEntries } from "@/lib/studio/screen-entries";
+// 295.9 What a list shows, and a page around one of the app's screens outside the editor.
+import { listCount, listEntries } from "@/lib/studio/list-entries";
+import { plainScreen, type PlainScreen } from "@/lib/studio/plain-screens";
 import { AppScreen } from "./app-screens";
+import { PlainScreenDrawing } from "./plain-screen";
 import { CourseScreenDrawing } from "./course-screens";
 // 128 The cover layouts and the live elements.
 import { Cover } from "./covers";
@@ -174,6 +177,8 @@ export interface ScreenPartInfo {
   words: { drawnLook: string; drawnOwn: string; open: string; hint: string };
   /** 127 What the screen lists, the project's own entries (else its samples): shown in place of grey rows. */
   entries?: PickableEntry[];
+  /** 295.9 Outside the editor (the market's phones), what the screen shows without a drawing of its own; `name` is then the page's own, in the phone's language. */
+  plain?: PlainScreen;
 }
 
 const SHADOWS: Record<string, string> = {
@@ -306,7 +311,8 @@ export function StudioView(givenProps: ViewProps) {
       {page.header ? <Header header={page.header} {...props} under={overCover ? { scrolled: scrolledUnder, background: bg } : undefined} /> : null}
       <div style={{ flex: "1 1 auto", display: "flex", flexDirection: "column", paddingTop: belowBar ? 30 : undefined }} data-studio-below-bar={belowBar ? "" : undefined}>
         <Node node={page.body} parentDir="column" {...props} />
-        {page.screen ? <ScreenPart {...props} /> : null}
+        {/* 295.9 A product page made of its elements is all there is of it; the editor alone says where the app's own would be. */}
+        {page.screen && (props.screenPart || page.screen !== "product" || !page.body.children?.length) ? <ScreenPart {...props} background={bg} /> : null}
       </div>
       {showTabs ? <Tabs {...props} /> : null}
       {/* 129 The premium elements' keyframes. */}
@@ -760,6 +766,8 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
   const { node, dark, editing, lang, defaultLang, look, parentDir } = props;
   // 107.2 A hidden element shows only in the editor, faded.
   if (node.hidden && !editing) return null;
+  // 295.9 A shop with nothing to filter by: the app leaves its filters out (the editor shows sample sizes to design with).
+  if (node.type === "listing_filters" && !editing && !props.pickable.commerce?.listingFilter) return null;
   const overlay = node.overlay ? tint(node.overlay.color, node.overlay.opacity) : null;
   const scrim = node.scrim ? scrimCss(node.scrim, isRtl(lang)) : null;
   const decoration = [node.font?.underline ? "underline" : "", node.font?.strike ? "line-through" : ""].filter(Boolean).join(" ");
@@ -1124,16 +1132,23 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         // 208 The category menu: every main category a row of cards.
         if (n.style === "rows") return <CategoryMenuCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} color={color} />;
         // 208 The main categories only, as the app draws them (the menu's rows hold the sub-categories).
-        const cats = ((n.source ? p.pickable.categories[n.source] : undefined) ?? []).filter((c) => !c.parent_id);
-        const names = cats.length ? cats.slice(0, 6).map((c) => c.name) : ["[1]", "[2]", "[3]"];
+        const cats = ((n.source ? p.pickable.categories[n.source] : undefined) ?? []).filter((c) => !c.parent_id).slice(0, 6);
+        const names = cats.length ? cats.map((c) => c.name) : ["[1]", "[2]", "[3]"];
         // 112.4 Tiles, pictures in a grid, or round pictures in a row; a category without a picture shows a colour.
         const shades = dark ? ["#2A2742", "#33304F", "#3B3858"] : ["#F3E3C3", "#E8EEF6", "#F6E3E7"];
+        // 295.9 Its photo, as the app shows it.
+        const photo = (i: number) =>
+          cats[i]?.image_url ? (
+            // eslint-disable-next-line @next/next/no-img-element -- the category's own picture, as the app shows it
+            <img src={cats[i].image_url} alt="" loading={editing ? undefined : "lazy"} draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+          ) : null;
         if (n.style === "pictures" || n.style === "tiles")
           return (
             <span data-studio-categories={n.style} style={{ display: "grid", gridTemplateColumns: `repeat(${n.style === "pictures" ? (n.columns ?? 2) : 2}, minmax(0, 1fr))`, gap: 10 }}>
               {names.map((name, i) => (
                 <span key={i} style={{ position: "relative", borderRadius: 14, background: shades[i % 3], aspectRatio: n.style === "pictures" ? "1 / 1" : undefined, padding: n.style === "tiles" ? 14 : 0, overflow: "hidden", display: "flex", alignItems: "flex-end" }}>
-                  <span style={n.style === "pictures" ? { width: "100%", padding: "18px 10px 8px", background: "linear-gradient(transparent, rgba(0,0,0,0.55))", color: "#FFFFFF", fontWeight: 700, fontSize: 13 } : { fontWeight: 700, fontSize: 14 }}>{name}</span>
+                  {n.style === "pictures" ? photo(i) : null}
+                  <span style={n.style === "pictures" ? { position: "relative", width: "100%", padding: "18px 10px 8px", background: "linear-gradient(transparent, rgba(0,0,0,0.55))", color: "#FFFFFF", fontWeight: 700, fontSize: 13 } : { fontWeight: 700, fontSize: 14 }}>{name}</span>
                 </span>
               ))}
             </span>
@@ -1143,7 +1158,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
             <span data-studio-categories="circles" style={{ display: "flex", gap: 12, overflow: "hidden" }}>
               {names.map((name, i) => (
                 <span key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, flex: "0 0 auto", width: 68 }}>
-                  <span style={{ width: 64, height: 64, borderRadius: "50%", background: shades[i % 3], border: `2px solid ${i === 0 ? look.brand : "transparent"}` }} />
+                  <span style={{ position: "relative", overflow: "hidden", width: 64, height: 64, borderRadius: "50%", background: shades[i % 3], border: cats[i]?.image_url ? undefined : `2px solid ${i === 0 ? look.brand : "transparent"}` }}>{photo(i)}</span>
                   <span style={{ fontSize: 11, fontWeight: 600, textAlign: "center", maxWidth: 68, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{name}</span>
                 </span>
               ))}
@@ -1330,9 +1345,8 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
   function Items(p: ViewProps & { node: StudioNode }) {
     const n = p.node;
     // The project's entries; while it has none, the samples its kind gets (never a numbered box when there are some).
-    const own = (n.source ? p.pickable.items[n.source] : undefined) ?? [];
-    const entries = own.length ? own : samplesInOrder((n.source ? (p.pickable.samples?.[lang] ?? p.pickable.samples?.en)?.[n.source] : undefined) ?? [], n.query?.sort);
-    const count = Math.max(1, Math.min(n.query?.limit ?? 4, 6));
+    const entries = listEntries(p.pickable, n.source, n.query, lang);
+    const count = listCount(n.query);
     const shown: PickableEntry[] = entries.length ? entries.slice(0, count) : Array.from({ length: count }, (_, i) => ({ id: String(i), title: `[${i + 1}]`, price: p.words.price }));
     const layout = n.layout ?? "grid";
     const wrap: CSSProperties =
@@ -1356,7 +1370,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       <span style={wrap}>
         {shown.map((entry, i) =>
           n.card ? (
-            <span key={entry.id} style={layout === "carousel" ? { flex: "0 0 60%" } : quickAdd ? { display: "flex", flexDirection: "column" } : undefined}>
+            <span key={entry.id} style={layout === "carousel" ? { flex: `0 0 ${typeof n.card.width === "number" ? n.card.width : 160}px` } : quickAdd ? { display: "flex", flexDirection: "column" } : undefined}>
               <CardOf {...p} node={n.card} entry={{ id: entry.id, title: entry.title, price: entry.price ?? "", subtitle: entry.subtitle ?? "", imageUrl: entry.imageUrl ?? null, badge: entry.badge ?? "", rating: entry.rating ?? null, sale: entry.sale ?? null, tag: entry.tag ?? null, enrolled: entry.enrolled === true, line: entry.line ?? null, offer: entry.offer ?? null, groupPrice: entry.groupPrice ?? null }} />
               {quickAdd ? addButton : null}
             </span>
@@ -1365,7 +1379,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
               <span style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", height: layout === "list" ? 56 : 74, width: layout === "list" ? 56 : "auto", flex: "none", borderRadius: 10, overflow: "hidden", background: shades[i % shades.length] }}>
                 {entry.imageUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element -- the entry's own picture, as the app's card shows it
-                  <img src={entry.imageUrl} alt="" draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                  <img src={entry.imageUrl} alt="" loading={editing ? undefined : "lazy"} draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                 ) : entries.length ? (
                   <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 24, color: dark ? "rgba(185,181,202,0.45)" : "rgba(94,91,112,0.45)" }}>
                     image
@@ -1407,13 +1421,6 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       list
     );
   }
-}
-
-/** 295.7 The samples in the order a list by price asks for, as the app's list has them (a showroom's cars by the day under Rent); samples without `amount` as they are. */
-function samplesInOrder(samples: PickableEntry[], sort: string | undefined): PickableEntry[] {
-  if ((sort !== "price_asc" && sort !== "price_desc") || samples.some((s) => typeof s.amount !== "number")) return samples;
-  const dir = sort === "price_asc" ? 1 : -1;
-  return [...samples].sort((a, b) => (a.amount! - b.amount!) * dir);
 }
 
 /** An items element's card for one entry: its bound elements show the entry. */
@@ -1494,14 +1501,15 @@ function Placeholder({ icon, text, dark, map }: { icon: string; text: string; da
  * click selects nothing and a drop lands at the end of the page's
  * elements; on the pointer, a note says so, with the way to its look.
  * Without a drawing yet: the screen's name, that the app draws it, and
- * the way to its look when Studio › Screens has one; 295.7 outside the
- * editor its rows alone.
+ * the way to its look when Studio › Screens has one; 295.9 outside the
+ * editor what it lists (plain-screen.tsx), never its id in the code.
  */
-function ScreenPart(props: ViewProps) {
+function ScreenPart(props: ViewProps & { background: string }) {
   const { page, dark, lang, look, pickable } = props;
-  // 295.7 Outside the editor nothing names the screen: what it lists, else its rows alone, never its id in the code.
-  const part: ScreenPartInfo = props.screenPart ?? { name: "", drawing: null, looksHref: null, words: { drawnLook: "", drawnOwn: "", open: "", hint: "" }, entries: page.screen ? screenEntries(page.screen, pickable, lang) : [] };
+  const part: ScreenPartInfo = props.screenPart ?? { name: "", drawing: null, looksHref: null, words: { drawnLook: "", drawnOwn: "", open: "", hint: "" }, plain: plainScreen(page.screen ?? "") };
   const [hover, setHover] = useState(false);
+  if (!part.drawing && part.plain)
+    return <PlainScreenDrawing screen={part.plain} title={part.name} pickable={pickable} dark={dark} background={props.background} lang={lang} brand={look.brand} search={props.words.search} top={page.header || page.body.children?.length ? 0 : 30} />;
   const link = (onDark: boolean) =>
     part.looksHref ? (
     <a

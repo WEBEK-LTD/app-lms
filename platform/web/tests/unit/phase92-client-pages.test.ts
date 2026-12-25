@@ -1,14 +1,19 @@
-import { createElement, type ReactElement } from "react";
-import { renderToReadableStream } from "react-dom/server";
+import { createElement, type ComponentProps, type ReactElement } from "react";
+import { renderToReadableStream, renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { ProjectNav } from "@/app/studio/project/project-nav";
+import { DashboardI18n } from "@/components/dashboard-i18n";
 import { activateClient } from "@/lib/admin/clients";
+import { agencyTabIcon } from "@/lib/agencies/head";
 import { addAgencyClient } from "@/lib/agencies/service";
+import type { DashBrand } from "@/lib/agencies/words";
 import { newApp } from "@/lib/app/setup";
 import { registerClient } from "@/lib/auth/accounts";
 import { beginTwoStepSetup } from "@/lib/auth/two-step";
 import { getVisitorContact } from "@/lib/contact";
 import { MemoryStore } from "@/lib/data/memory";
 import type { AgencyBrand, App, Client } from "@/lib/data/types";
+import { browserWords, dashboardTextFor } from "@/lib/dashboard-words";
 import { appState } from "@/lib/license/status";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { OWNER_ACCESS } from "@/lib/team/permissions";
@@ -206,5 +211,54 @@ describe("92.14 a client's pages, drawn whole", () => {
     expect(await issuer("white label", true)).toBe("Yallapp");
     expect(await issuer("agency")).toBe("Yallapp");
     expect(await issuer("ours")).toBe("Yallapp");
+  });
+
+  it("297.4 the preview opened on a phone or sent to the team is at the agency's address, and at ours for everyone else", async () => {
+    vi.stubEnv("APP_URL", "https://yallapp.test");
+    /** Where the Preview page's QR code and link lead. */
+    const onPage = async () => {
+      const html = await draw({ path: "/dashboard/preview", load: () => import("@/app/dashboard/preview/page") });
+      return [/data-qr="([^"]+)"/.exec(html)![1]!, /data-preview-share[\s\S]*?<input[^>]* value="([^"]+)"/.exec(html)![1]!];
+    };
+    /** Where the two behind the phone button of Studio's editor lead. */
+    const inEditor = async () => {
+      state.path = "/studio/editor";
+      const { default: page } = await import("@/app/studio/editor/page");
+      const drawn = (await page({ searchParams: Promise.resolve({}), params: Promise.resolve({}) })) as ReactElement<{ children: ReactElement<{ shareUrl: string; phoneQr: ReactElement<{ value: string }> }>[] }>;
+      const { shareUrl, phoneQr } = drawn.props.children[0]!.props;
+      return [phoneQr.props.value, shareUrl];
+    };
+    try {
+      for (const whose of ["ours", "agency", "white label"] as const) {
+        for (const address of [null, "apps.nile.test"]) {
+          for (const [kind, links] of [["shop", onPage], ["studio", inEditor]] as const) {
+            await world(kind, whose);
+            const agency = (await state.store.listAgencies())[0]!;
+            if (address) await state.store.setAgencyAddress(agency.id, { domain: address }, NOW);
+            if (address) await state.store.updateAgency(agency.id, { domainLive: true }, NOW);
+            const base = whose === "white label" && address ? `https://${address}` : "https://yallapp.test";
+            const found = await links();
+            expect(found.map((link) => link.split("?")[0]), `${kind}, ${whose}, ${address}`).toEqual([`${base}/preview-app/index.html`, `${base}/preview-app/index.html`]);
+          }
+        }
+      }
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("297.4 Studio's rail has the icon of the agency's tab for its clients, and ours for everyone else", () => {
+    state.path = "/studio/project";
+    /** The picture on top of the rail, drawn with the words of a client of `brand`. */
+    const mark = (brand: DashBrand | null) => {
+      const nav = createElement(ProjectNav, { label: "Project", menuLabel: "Menu", closeLabel: "Close", groups: [], more: [], appName: "Nour", home: { href: "/studio", label: "Your projects" } });
+      const props: ComponentProps<typeof DashboardI18n> = { ...browserWords(dashboardTextFor("en", brand)), children: nav };
+      return /class="sc-mark"[^>]*><img src="([^"]+)"/.exec(renderToStaticMarkup(createElement(DashboardI18n, props)))![1]!;
+    };
+    const nile: DashBrand = { name: "Nile Apps", supportWhatsapp: "201001112222", logoUrl: null, colour: "#0A7C66" };
+    expect(mark(nile)).toBe(agencyTabIcon(nile));
+    // Its logo is as wide as its words: the rail keeps the letter.
+    expect(mark({ ...nile, logoUrl: "/api/v1/assets/logo" })).toBe(agencyTabIcon(nile));
+    expect(mark(null)).toBe("/brand/yallapp-icon-dark-rounded.svg");
   });
 });

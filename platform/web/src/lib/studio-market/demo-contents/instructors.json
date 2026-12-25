@@ -1,0 +1,86 @@
+{
+ "en": {
+  "items": {
+   "courses": [
+    {"id":"5","title":"UX Design Fundamentals","imageUrl":"/stories/academy/academy-phone.jpg","price":"E£920","subtitle":"Deniz Kaya","tag":"Design"},
+    {"id":"13","title":"Product Photography with Your Phone","imageUrl":"/stories/academy/academy-breakfast.jpg","price":"E£565","subtitle":"Emre Aydın","tag":"Design"},
+    {"id":"20","title":"Excel for Small Business Owners","imageUrl":"/stories/academy/academy-graduation.jpg","price":"Free","subtitle":"Omar Farouk","tag":"Business"},
+    {"id":"27","title":"Social Media Marketing That Sells","imageUrl":"/stories/academy/academy-evening.jpg","price":"E£700","subtitle":"Yasmin Adel","tag":"Business"},
+    {"id":"33","title":"Everyday English Conversation","imageUrl":"/stories/academy/academy-graduation.jpg","price":"E£410","subtitle":"Hannah Clarke","tag":"Languages"},
+    {"id":"40","title":"Python for Data Analysis","imageUrl":"/stories/academy/academy-desk.jpg","price":"E£1,010","subtitle":"Mert Şahin","tag":"Technology"},
+    {"id":"47","title":"Arabic for Beginners","imageUrl":"/stories/academy/academy-live.jpg","price":"E£475","subtitle":"Salma Nasser","tag":"Languages"},
+    {"id":"51","title":"Start Your Own Small Business","imageUrl":"/stories/academy/academy-desk.jpg","price":"E£630","subtitle":"Omar Farouk","tag":"Business"}
+   ]
+  },
+  "lists": {"courses|popular":["5","13","20","27","33","40"],"courses":["5","13","20","27","33","40","47","51"]},
+  "categories": {
+   "courses": [{"id":"1","name":"Design"},{"id":"2","name":"Business"},{"id":"3","name":"Languages"},{"id":"4","name":"Technology"}]
+  },
+  "rows": {
+   "teachers": [
+    {"id":"1","title":"Deniz Kaya","subtitle":"UX design · Prototyping"},
+    {"id":"2","title":"Hannah Clarke","subtitle":"English · Speaking"},
+    {"id":"5","title":"Emre Aydın","subtitle":"Photography · Product photos"},
+    {"id":"6","title":"Mert Şahin","subtitle":"Python · Data analysis"},
+    {"id":"3","title":"Omar Farouk","subtitle":"Excel · Small business"},
+    {"id":"7","title":"Salma Nasser","subtitle":"Arabic · Beginners"}
+   ]
+  }
+ },
+ "ar": {
+  "items": {
+   "courses": [
+    {"id":"5","title":"أساسيات تصميم تجربة المستخدم","imageUrl":"/stories/academy/academy-phone.jpg","price":"E£920","subtitle":"دنيز كايا","tag":"التصميم"},
+    {"id":"13","title":"تصوير المنتجات بهاتفك","imageUrl":"/stories/academy/academy-breakfast.jpg","price":"E£565","subtitle":"إمره آيدن","tag":"التصميم"},
+    {"id":"20","title":"إكسل لأصحاب المشاريع الصغيرة","imageUrl":"/stories/academy/academy-graduation.jpg","price":"مجاني","subtitle":"عمر فاروق","tag":"الأعمال"},
+    {"id":"27","title":"تسويق عبر وسائل التواصل يحقق المبيعات","imageUrl":"/stories/academy/academy-evening.jpg","price":"E£700","subtitle":"ياسمين عادل","tag":"الأعمال"},
+    {"id":"33","title":"محادثة إنجليزية يومية","imageUrl":"/stories/academy/academy-graduation.jpg","price":"E£410","subtitle":"هانا كلارك","tag":"اللغات"},
+    {"id":"40","title":"بايثون لتحليل البيانات","imageUrl":"/stories/academy/academy-desk.jpg","price":"E£1,010","subtitle":"ميرت شاهين","tag":"التقنية"},
+    {"id":"47","title":"العربية للمبتدئين","imageUrl":"/stories/academy/academy-live.jpg","price":"E£475","subtitle":"سلمى ناصر","tag":"اللغات"},
+    {"id":"51","title":"ابدأ مشروعك الصغير","imageUrl":"/stories/academy/academy-desk.jpg","price":"E£630","subtitle":"عمر فاروق","tag":"الأعمال"}
+   ]
+  },
+  "lists": {"courses|popular":["5","13","20","27","33","40"],"courses":["5","13","20","27","33","40","47","51"]},
+  "categories": {
+   "courses": [{"id":"1","name":"التصميم"},{"id":"2","name":"الأعمال"},{"id":"3","name":"اللغات"},{"id":"4","name":"التقنية"}]
+  },
+  "rows": {
+   "teachers": [
+    {"id":"1","title":"دنيز كايا","subtitle":"تصميم تجربة المستخدم · النماذج الأولية"},
+    {"id":"2","title":"هانا كلارك","subtitle":"الإنجليزية · المحادثة"},
+    {"id":"5","title":"إمره آيدن","subtitle":"التصوير · صور المنتجات"},
+    {"id":"6","title":"ميرت شاهين","subtitle":"بايثون · تحليل البيانات"},
+    {"id":"3","title":"عمر فاروق","subtitle":"إكسل · المشروعات الصغيرة"},
+    {"id":"7","title":"سلمى ناصر","subtitle":"العربية · للمبتدئين"}
+   ]
+  }
+ },
+ "tr": {
+  "items": {
+   "courses": [
+    {"id":"5","title":"Kullanıcı Deneyimi Tasarımının Temelleri","imageUrl":"/stories/academy/academy-phone.jpg","price":"E£920","subtitle":"Deniz Kaya","tag":"Tasarım"},
+    {"id":"13","title":"Telefonla Ürün Fotoğrafçılığı","imageUrl":"/stories/academy/academy-breakfast.jpg","price":"E£565","subtitle":"Emre Aydın","tag":"Tasarım"},
+    {"id":"20","title":"Küçük İşletmeler için Excel","imageUrl":"/stories/academy/academy-graduation.jpg","price":"Ücretsiz","subtitle":"Omar Farouk","tag":"İş dünyası"},
+    {"id":"27","title":"Satış Getiren Sosyal Medya Pazarlaması","imageUrl":"/stories/academy/academy-evening.jpg","price":"E£700","subtitle":"Yasmin Adel","tag":"İş dünyası"},
+    {"id":"33","title":"Günlük İngilizce Konuşma","imageUrl":"/stories/academy/academy-graduation.jpg","price":"E£410","subtitle":"Hannah Clarke","tag":"Diller"},
+    {"id":"40","title":"Veri Analizi için Python","imageUrl":"/stories/academy/academy-desk.jpg","price":"E£1,010","subtitle":"Mert Şahin","tag":"Teknoloji"},
+    {"id":"47","title":"Yeni Başlayanlar için Arapça","imageUrl":"/stories/academy/academy-live.jpg","price":"E£475","subtitle":"Salma Nasser","tag":"Diller"},
+    {"id":"51","title":"Kendi Küçük İşletmeni Kur","imageUrl":"/stories/academy/academy-desk.jpg","price":"E£630","subtitle":"Omar Farouk","tag":"İş dünyası"}
+   ]
+  },
+  "lists": {"courses|popular":["5","13","20","27","33","40"],"courses":["5","13","20","27","33","40","47","51"]},
+  "categories": {
+   "courses": [{"id":"1","name":"Tasarım"},{"id":"2","name":"İş dünyası"},{"id":"3","name":"Diller"},{"id":"4","name":"Teknoloji"}]
+  },
+  "rows": {
+   "teachers": [
+    {"id":"1","title":"Deniz Kaya","subtitle":"UX tasarımı · Prototipleme"},
+    {"id":"2","title":"Hannah Clarke","subtitle":"İngilizce · Konuşma"},
+    {"id":"5","title":"Emre Aydın","subtitle":"Fotoğrafçılık · Ürün fotoğrafları"},
+    {"id":"6","title":"Mert Şahin","subtitle":"Python · Veri analizi"},
+    {"id":"3","title":"Omar Farouk","subtitle":"Excel · Küçük işletme"},
+    {"id":"7","title":"Salma Nasser","subtitle":"Arapça · Başlangıç"}
+   ]
+  }
+ }
+}

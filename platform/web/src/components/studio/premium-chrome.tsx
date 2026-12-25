@@ -3,7 +3,7 @@ import type { StudioHeader } from "@/lib/pages/types";
 import type { SystemLook, SystemScreenKey } from "@/lib/studio/premium-chrome";
 import type { SettingsLook } from "@/lib/studio/screens";
 import { chromeWords, type ChromeWords } from "@/lib/studio/premium-chrome-words";
-import { alpha, appPalette, mix } from "./app-screens";
+import { alpha, appPalette, contrast, luminance, mix } from "./app-screens";
 import { canvasPage, type PageColours } from "@/lib/studio/page-colours";
 
 /**
@@ -71,6 +71,9 @@ export interface PremiumHeaderProps {
   tag?: ReactNode;
 }
 
+/** 180.19 The darkest a cover's shade is under its words, which the app reads the owner's colour against. */
+const SHADE = "#0E1424";
+
 /** 130.20 A premium page header on the canvas, open as the page starts. */
 export function PremiumHeader(props: PremiumHeaderProps) {
   const { header, dark, rtl } = props;
@@ -80,8 +83,10 @@ export function PremiumHeader(props: PremiumHeaderProps) {
   const page = canvasPage(dark, props.pageColours);
   const own = dark ? (header.dark_background ?? header.background) : header.background;
   const ownInk = dark ? (header.dark_color ?? header.color) : header.color;
-  const onColour = style === "photo" || style === "brand";
-  const ink = ownInk ?? (onColour ? "#FFFFFF" : dark ? "#F4EFE6" : "#0E0D24");
+  // 178 White buttons over a photo and on the brand's colour, but in the page's ink on a light colour the owner gave it (a white back and bell on cream are unseen).
+  const onColour = style === "brand" && own ? luminance(own) < 0.4 : style === "photo" || style === "brand" || (style === "petal" && Boolean(header.image_url));
+  // 180.19 The words over it are white too, unless the owner's colour reads on its dark shade (a navy title over a photo doesn't).
+  const ink = (onColour && ownInk && contrast(ownInk, SHADE) < 3 ? null : ownInk) ?? (onColour ? "#FFFFFF" : dark ? "#F4EFE6" : "#0E0D24");
   const muted = onColour ? "rgba(255,255,255,0.82)" : alpha(ink, 0.62);
   const buttons = (header.buttons ?? []).filter((b) => b !== "menu");
   const lead: string[] = [...(props.back ? ["back"] : []), ...((header.buttons ?? []).includes("menu") ? ["menu"] : [])];
@@ -186,8 +191,8 @@ export function PremiumHeader(props: PremiumHeaderProps) {
     // 131.21 The petal: a soft wash of the main and second colours (or the photo under a soft shade), the wordmark in the middle,
     // its line under it, a fine floral line and a curved petal edge at the foot.
     const base = own ?? page;
-    const onPhoto = Boolean(header.image_url);
-    const pInk = onPhoto ? "#FFFFFF" : ink;
+    const onPhoto = onColour;
+    const pInk = ink;
     const wash = onPhoto
       ? `linear-gradient(180deg, rgba(0,0,0,0.30), rgba(0,0,0,0.46)), url("${header.image_url}") center / cover no-repeat`
       : `radial-gradient(130% 95% at 50% -10%, ${alpha(p.primary, dark ? 0.36 : 0.2)}, transparent 62%), radial-gradient(70% 60% at 100% 0%, ${alpha(accent, dark ? 0.26 : 0.2)}, transparent 70%), ${base}`;

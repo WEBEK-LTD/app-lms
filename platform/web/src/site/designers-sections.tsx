@@ -14,8 +14,8 @@ import { getStore } from "@/lib/data";
 import { kindNameFor } from "@/lib/marketing-lang";
 import { designersBase } from "@/lib/studio-market/designer-page";
 import { publicDesigner, publicDesignerSlugs } from "@/lib/studio-market/designer-public";
+import { phonesFor } from "@/lib/studio-market/phones";
 import { MARKET_PATH, templatePath } from "@/lib/studio-market/public";
-import { sampleEntries } from "@/lib/studio/sample-entries";
 import { designersText } from "./designers-text";
 import { marketCatalogFor } from "./templates-words";
 import type { PageSection, PageSectionProps } from "./marketing-frame";
@@ -61,11 +61,13 @@ function noDesigner(editing: boolean | undefined) {
   return editing ? <p className="mk-muted mk-in m-0 py-10 text-[15px]">No designer has a published template yet; their page shows here once one does.</p> : null;
 }
 
-/** Studio Market's look around the sections: its words, its phones and its two looks with the website's light and dark. */
-export function MarketWrap({ lang, now, children }: { lang: Lang; now: Date; children: ReactNode }) {
+/** Studio Market's look around the sections: its words, what the phones of the designer's templates show (295.9) and its two looks with the website's light and dark. */
+export async function MarketWrap({ lang, now, params, children }: { lang: Lang; now: Date; params?: PageSectionProps["params"]; children: ReactNode }) {
+  const page = await shownDesigner(lang, params);
+  const phones = await phonesFor([{ views: page?.cards.map((c) => c.cover) ?? [] }], now);
   return (
     <DashboardI18n lang={lang} messages={marketCatalogFor(lang)} knownEnglish={{}}>
-      <MarketPhones pickable={{ items: {}, categories: {}, samples: sampleEntries(now) }}>{children}</MarketPhones>
+      <MarketPhones phones={phones}>{children}</MarketPhones>
     </DashboardI18n>
   );
 }

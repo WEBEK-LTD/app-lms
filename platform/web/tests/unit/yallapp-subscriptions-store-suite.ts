@@ -141,6 +141,24 @@ export function yallappSubscriptionsStoreSuite(store: () => DataStore, { atOnce 
     expect(found.filter((x) => x.clientId === client.id).map((x) => x.id)).toEqual([sooner.id, soon.id]);
   });
 
+  it("298 lists the ones about to be charged more than their first payment, in their first period only", async () => {
+    const { s, client, app, payment } = await clientWithPayment();
+    const base = { clientId: client.id, appId: app.id, firstPaymentId: payment.id };
+    // Paid $20 with a coupon, $40 from the next period on.
+    const coupon = subscriptionOf(base, { amountCents: 4000, createdAt: at(-26 * 24), currentPeriodEnd: at(5 * 24) });
+    const sameAmount = subscriptionOf(base, { amountCents: 2000, createdAt: at(-26 * 24), currentPeriodEnd: at(5 * 24) });
+    // Its second month: it was charged in full already.
+    const second = subscriptionOf(base, { amountCents: 4000, createdAt: at(-57 * 24), currentPeriodEnd: at(5 * 24) });
+    const half = subscriptionOf(base, { amountCents: 4000, months: 6, createdAt: at(-180 * 24), currentPeriodEnd: at(4 * 24) });
+    const stopped = subscriptionOf(base, { amountCents: 4000, createdAt: at(-26 * 24), currentPeriodEnd: at(5 * 24), cancelAtPeriodEnd: true });
+    const unknown = subscriptionOf({ ...base, firstPaymentId: randomUUID() }, { amountCents: 4000, createdAt: at(-26 * 24), currentPeriodEnd: at(5 * 24) });
+    for (const sub of [coupon, sameAmount, second, half, stopped, unknown]) await s.createYallappSubscription(sub);
+    const mine = async (raised?: boolean) =>
+      (await s.listYallappSubscriptionsRenewing({ from: NOW, to: at(168), months: [1, 6], raised, limit: 100 })).filter((x) => x.clientId === client.id).map((x) => x.id);
+    expect(await mine(true)).toEqual([half.id, coupon.id]);
+    expect((await mine()).sort()).toEqual([coupon.id, sameAmount.id, second.id, half.id, unknown.id].sort());
+  });
+
   it("records a renewal's payment once per period", async () => {
     const { s, client, app, payment } = await clientWithPayment();
     const sub = subscriptionOf({ clientId: client.id, appId: app.id, firstPaymentId: payment.id });

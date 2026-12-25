@@ -469,7 +469,7 @@ export interface DataStore {
   listClientsByIds(ids: string[]): Promise<Client[]>;
   getClientByUserId(userId: string): Promise<Client | null>;
   updateClient(id: string, patch: ClientPatch, now: Date): Promise<void>;
-  /** The newest first, at most the newest 500 on MySQL. `ids`: only the accounts with these ids, however old they are. */
+  /** Every account that matches, the newest first. `ids`: only the accounts with these ids. */
   listClients(input: { filter: ClientFilter; query?: string; ids?: string[]; now: Date }): Promise<ClientRow[]>;
 
   // 92 Agencies
@@ -979,8 +979,13 @@ export interface DataStore {
    * suspended, or their app is deleted or in another account.
    */
   listYallappSubscriptionsToStop(input: { askedBefore: Date; limit: number }): Promise<YallappSubscription[]>;
-  /** 291 Active subscriptions not stopped, of these months, whose paid period ends between `from` and `to`: soonest first. */
-  listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; limit: number }): Promise<YallappSubscription[]>;
+  /**
+   * 291 Active subscriptions not stopped, of these months, whose paid period
+   * ends between `from` and `to`: soonest first. 298 `raised`: only the ones
+   * in their first period that cost less than what they renew for (a coupon's
+   * price).
+   */
+  listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; raised?: boolean; limit: number }): Promise<YallappSubscription[]>;
   /** Newest first; one client's, one app's, or everyone's. */
   listPlanPayments(input: {
     clientId?: string;
@@ -3021,7 +3026,7 @@ export interface DataStore {
   listPrimeGifts(clientId: string): Promise<PrimeGift[]>;
   savePrimeGift(gift: PrimeGift): Promise<void>;
   deletePrimeGift(appId: string): Promise<boolean>;
-  /** Takes a push (an item's alert on a day, a person's brief on a day) once: false when it was taken already. */
+  /** Takes a push (an item's alert on a day, a person's brief on a day), 298 or an email no notice marks as sent (lib/billing/subscriptions.ts), once: false when it was taken already. Kept for 3 days. */
   claimPrimeSend(key: string, now: Date): Promise<boolean>;
   /** Taken pushes from before then go. How many. */
   deletePrimeSendsBefore(before: Date): Promise<number>;

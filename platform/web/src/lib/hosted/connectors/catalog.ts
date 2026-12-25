@@ -421,8 +421,8 @@ export class CatalogConnector implements Connector {
       addon: Boolean(p.addon),
       // 210 Its line on a card: the days it takes to make, else its size in cm ("W 220 × D 95 × H 82 cm"); null for neither.
       subtitle: productLine(p, this.lang),
-      // 211 Its main specs on one line ("256 GB · 6.7″ OLED · 5G"); null: none.
-      spec_line: specLine(p.specs ?? null),
+      // 211 Its main specs on one line ("256 GB · 6.7″ OLED · 5G"), 295.9 in the app's language as its specs are; null: none.
+      spec_line: specLine((p.specs ?? []).map((x) => translatedSpec(p, this.lang, x))),
       ...(this.withSpecs ? { specs: (p.specs ?? []).map((x) => translatedSpec(p, this.lang, specJson(x, this.lang))) } : {}),
       // 289 The boutique that sells it (null: the store's own), in an app with boutiques.
       ...(this.vendors.size > 0 ? { vendor: productVendorJson(p, this.vendors, this.deps.assetUrl) } : {}),

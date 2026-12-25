@@ -1,3 +1,4 @@
+import type { Lang } from "@/i18n/config";
 import { assetUrl } from "../assets";
 import { agencyAddressDomain } from "../env";
 import { agencyPage } from "./host-pages";
@@ -111,25 +112,45 @@ export async function clientOfRecipient(store: DataStore, to: string): Promise<C
   return user ? store.getClientByUserId(user.id) : null;
 }
 
-/** The brand of an email's recipient: the owner of an account under a white-labelled agency; null otherwise. */
-export async function brandForRecipient(store: DataStore, to: string): Promise<ClientBrand | null> {
-  return clientBrand(store, await clientOfRecipient(store, to));
+/**
+ * The brand of an email's recipient: the owner of an account under a
+ * white-labelled agency, 297.4 or someone without one who works on the teams
+ * of such an agency's clients only; null otherwise (on a team of ours too,
+ * they know Yallapp). `owned` is their own account, once looked for.
+ */
+export async function brandForRecipient(store: DataStore, to: string, owned?: Client | null): Promise<ClientBrand | null> {
+  const client = owned === undefined ? await clientOfRecipient(store, to) : owned;
+  if (client) return clientBrand(store, client);
+  const user = await store.getUserByEmail(to.trim().toLowerCase());
+  const teams = user ? await store.listTeamsOfUser(user.id) : [];
+  const first = teams[0]?.client;
+  return first && teams.every((team) => team.client.agencyId === first.agencyId) ? clientBrand(store, first) : null;
 }
 
 /** Our signature as the templates end with it, before its values are in: our name, our website and numbers, and one line more (292 the company that runs Yallapp; its city before). */
 const OUR_SIGNATURE = /Yallapp\nhttps:\/\/yallapp\.com\.tr · WhatsApp \{\{yallapp_whatsapp\}\}(?:\n[^\n]+)?/;
 
+/** 297.4 Our website named in a sentence ("signing in to yallapp.com.tr"), with what Turkish joins to it; not a link's address, nor an email's. */
+const OUR_WEBSITE = /(?<![\w./@-])yallapp\.com\.tr(?:['’]ye)?(?![\w/-])/g;
+/** What an agency's client reads there: where it signs in, the agency's address, else the dashboard. */
+const THEIR_WEBSITE: Record<Lang, (address: string | null) => string> = {
+  en: (address) => address ?? "the dashboard",
+  ar: (address) => address ?? "لوحة التحكم",
+  tr: (address) => (address ? `${address} adresine` : "panele"),
+};
+
 /**
  * 292.9 A template's words for a client of this agency: the agency's own
- * signature (its name, its address, where it helps) in place of ours, and its
- * email or number wherever the words give Yallapp's.
+ * signature (its name, its address, where it helps) in place of ours, its
+ * email or number wherever the words give Yallapp's, and 297.4 its address
+ * where they name our website.
  */
-export function agencyMailWords(body: string, brand: ClientBrand): { body: string; values: Record<string, string> } {
+export function agencyMailWords(body: string, brand: ClientBrand, lang: Lang = "en"): { body: string; values: Record<string, string> } {
   const number = brand.supportWhatsapp ? `+${brand.supportWhatsapp}` : null;
   const whatsapp = number ?? brand.supportEmail ?? "";
   const help = [brand.address ? `https://${brand.address}` : null, number ? `WhatsApp ${number}` : null, brand.supportEmail].filter(Boolean).join(" · ");
   return {
-    body: body.replace(OUR_SIGNATURE, "{{agency_signature}}"),
+    body: body.replace(OUR_SIGNATURE, "{{agency_signature}}").replace(OUR_WEBSITE, () => THEIR_WEBSITE[lang](brand.address)),
     values: {
       agency_signature: `${brand.name}\n${help}`,
       yallapp_whatsapp: whatsapp,
@@ -159,6 +180,9 @@ export function movedLinks(baseUrl: string, address: string | null): (value: str
   return (value) => value.replace(pattern, (url: string, path: string) => (agencyPage(path.split(/[?#]/)[0]!) ? `https://${address}${path}` : url));
 }
 
+/** Our name in an email's words. 297.4 Our apps keep theirs, the one they have in the phones' stores, as in the dashboard (words.ts KEPT). */
+const OUR_NAME = /\bYallapp\b(?! (?:Business|Courier)\b)/g;
+
 /**
  * An email to a white-labelled client in its agency's name: "Yallapp" in
  * its words becomes the agency's name (addresses are lower case and stay),
@@ -168,7 +192,7 @@ export function movedLinks(baseUrl: string, address: string | null): (value: str
 export function rebrandMail<M extends { subject: string; text: string; html?: string }>(mail: M, brand: ClientBrand, baseUrl: string): M {
   const base = baseUrl.replace(/\/+$/, "");
   const links = movedLinks(base, brand.address);
-  const words = (value: string) => links(value).replace(/\bYallapp\b/g, brand.name);
+  const words = (value: string) => links(value).replace(OUR_NAME, () => brand.name);
   const logos = [`${base}/email/yallapp-logo.png`, `${base}/email/yallapp-logo-reversed.png`];
   let html = mail.html !== undefined ? links(mail.html) : undefined;
   if (html) {
@@ -176,7 +200,7 @@ export function rebrandMail<M extends { subject: string; text: string; html?: st
     const name = `<span style="font-weight:700;font-size:20px;color:${brand.colour}">${escapeHtml(brand.name)}</span>`;
     html = html.replace(/<img\b[^>]*\bsrc="([^"]+)"[^>]*>/gi, (tag: string, src: string) => (logos.includes(src) ? (brand.logoUrl ? tag.replace(src, brand.logoUrl) : name) : tag));
     // Text outside the tags only: an attribute's address keeps its own words.
-    html = html.replace(/>([^<]*)</g, (_, inner: string) => `>${inner.replace(/\bYallapp\b/g, escapeHtml(brand.name))}<`);
+    html = html.replace(/>([^<]*)</g, (_, inner: string) => `>${inner.replace(OUR_NAME, () => escapeHtml(brand.name))}<`);
   }
   return { ...mail, subject: words(mail.subject), text: words(mail.text), ...(html !== undefined ? { html } : {}) };
 }

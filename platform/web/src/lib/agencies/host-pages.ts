@@ -6,8 +6,15 @@
  * in there (proxy.ts), and our emails' links to these pages go to the
  * agency's address (brand.ts rebrandMail). Free of server imports: the proxy
  * uses it too.
+ *
+ * 297.2 The first group stands alone (signing in also in our site's Arabic
+ * and Turkish addresses): below it is nothing, and our site's own "page not
+ * found" says our name, so such an address goes to signing in too. In the
+ * second, the dashboard, Studio, the first steps and the agency's panel say
+ * by themselves that a page isn't there, in their frame.
  */
-export const AGENCY_PAGE = /^\/(?:(?:ar|tr)\/)?(?:sign-in|forgot-password|reset-password|dashboard|studio|pending|start|team\/join|agency|link-community|contracts\/sign|get\/[^/]+)(?:\/|$)/;
+export const AGENCY_PAGE =
+  /^\/(?:(?:(?:ar|tr)\/)?(?:sign-in(?:\/code)?|forgot-password|reset-password)|pending|team\/join|link-community|(?:dashboard|studio|start|agency|contracts\/sign|get\/[^/]+)(?:\/.*)?)\/?$/;
 
 export const agencyPage = (pathname: string): boolean => AGENCY_PAGE.test(pathname);
 

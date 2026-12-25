@@ -11,7 +11,7 @@ import type { sendPush } from "../hosted/push";
 import type { RefundDeps } from "../refunds/service";
 import type { WooSiteDeps } from "../selling/woo-paid-orders";
 import type { TeamAccess, TeamPermission } from "../team/permissions";
-import type { Business } from "../team/service";
+import type { Business, TeamMail } from "../team/service";
 
 /**
  * 58 The Owner API's plumbing: what a handler gets, what it answers, and
@@ -35,7 +35,7 @@ export interface OwnerDeps {
   /** 175 A guest customer's order emails (cancelled, the delivery's stages), in the app's name; none: guests aren't emailed. */
   guestMail?: GuestMailer;
   /** 60 The `team_invitation` email (lib/email/send.ts sendTemplate). */
-  teamMail?: (to: string, values: Record<string, string>, lang: Lang) => Promise<unknown>;
+  teamMail?: TeamMail;
   /** 125 The `account_manager_call` email to the account manager (Yallapp's team, English). */
   staffMail?: (to: string, values: Record<string, string>) => Promise<unknown>;
   /** Pushes to the app's own users (the kitchen's steps, inquiry replies, notifications); tests pass a fake. */

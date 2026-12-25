@@ -50,6 +50,11 @@
    "description": "Yallapp'te yönetilen kursların canlı dersleri, toplantı bağlantıları ve kayıtlarıyla birlikte.",
    "source": "9c884b6c"
   },
+  "Courses": {
+   "name": "Kurslar",
+   "description": "Yallapp'te yönetilen kursların öğrenme yolları, öğrencinin puanları, rozetleri ve bir kursun liderlik tablosundaki yeri ile kendi notları ve yer imleri.",
+   "source": "e359d142"
+  },
   "Commerce": {
    "name": "Ticaret",
    "description": "Ücretsiz kayıt, ödeme sayfasına yönlendirme ve öğrencinin siparişleri.",
@@ -123,7 +128,7 @@
   "Market": {
    "name": "Pazar yeri",
    "description": "Pazar yeri: tek bir uygulamada birçok restoran, süpermarket ve mağaza (planında `market` özelliği bulunan, `marketplace` türünde bir Yallapp Studio projesi; yukarıdaki yemek teslimatını genişletir). Satıcılar üç türdendir (`restaurant`, `grocery`, `shop`); restoranların menüleri, marketlerin ve mağazaların ise reyonları, koridorları ve bazıları ağırlıkla satılan ürünleri vardır. Uygulama kullanıcısı satıcıları bulur (`GET /market/vendors`, `GET /market/search`), tek bir satıcının sepetini doldurur, sipariş vermeden önce fiyatın her kalemini görür (`POST /market/quote`: ürünlerin indirim öncesi ve sonrası fiyatları, kupon, kulüp indirimi, teslimat, vergiler, cüzdan) ve hemen veya daha sonrası için, teslimatlı veya gelip almak üzere sipariş verir; nakit, kart, Apple Pay veya Google Pay ile (`MarketConfig.payment`) ya da kısmen cüzdandan öder. Her satıcı teslimatı kimin yapacağını seçer: uygulamanın kuryeleri (sipariş haritada takip edilir) veya kendi sürücüleri (aşamalarına göre takip edilir; sürücü kurye uygulamasını kullandığında haritada). Her tutar `MarketConfig.currency` cinsindendir; o para biriminin ondalık basamak sayısıyla (`MarketConfig.currency_decimals`) ondalık bir dize olarak ve biçimlendirilmiş olarak verilir. Satıcılar uygulama kullanıcılarına, uygulama kullanıcıları da satıcılara hiçbir zaman ulaşmaz: hiçbir satıcının telefonu, e-postası veya sohbeti asla gösterilmez ve destek uygulama sahibine aittir (Sohbet grubu ve buradaki şikâyetler). Bir sipariş için, verildiği andan teslim edilmesinden 48 saat sonrasına kadar şikâyet açılabilir; şikâyete uygulama sahibinin destek ekibi karar verir.",
-   "source": "8e4c1aa9"
+   "source": "06187265"
   },
   "Vendor": {
    "name": "Satıcı",
@@ -511,6 +516,61 @@
    "summary": "Öğrencinin kurslarının canlı dersleri",
    "description": "`upcoming` (varsayılan) yaklaşan ve şu anda devam eden dersleri en yakın olandan başlayarak verir; `past` sona erenleri en yeniden başlayarak verir. Erişimi sona eren kurslar dahil edilmez.",
    "source": "258936d3"
+  },
+  "listLearningPaths": {
+   "summary": "Akademinin öğrenme yolları",
+   "description": "Yallapp'te yönetilen, art arda alınan kurslar; her biri oturum açmış öğrencinin ilerlemesiyle birlikte (ziyaretçiler için boş). Sırayla alınan bir yolda (`in_order`), öğrencinin kayıtlı olmadığı bir kurs kendisinden önceki kursu bekler (`locked`; kayıt olma isteği `prerequisites_not_met` döndürür).",
+   "source": "95080645"
+  },
+  "getLearningPath": {
+   "summary": "Öğrencinin ilerlemesiyle birlikte bir öğrenme yolu",
+   "description": null,
+   "source": "87ffa118"
+  },
+  "getMyAchievements": {
+   "summary": "Öğrencinin puanları, serisi ve rozetleri",
+   "description": "Akademi puanları ve rozetleri açtığında (`features.gamification`; aksi halde `feature_disabled` 403). Puanlar: tamamlanan her ders için 10, geçilen her sınav için en fazla 20 (en iyi puanına göre), yapılan her ödev için en fazla 20 (notuna göre) ve bir başka öğrenme gününü izleyen her gün için 5 (seri). `streak_days`, süren seridir (bugüne veya düne kadar, akademinin saat diliminde). Kazanılmış olsun olmasın her rozet, Material Symbols simgesiyle birlikte döndürülür.",
+   "source": "b26ab3d2"
+  },
+  "getCourseLeaderboard": {
+   "summary": "Bir kursun liderlik tablosu",
+   "description": "Kursun öğrencileri (`scope=cohort` ile oturum açmış öğrencinin grubu), kurstaki puanlarına göre: ilk 20 kişi ve öğrencinin kendi satırı; yalnızca ad ve soyadının baş harfiyle. Kursun öğrencileri ve öğretmeni içindir; akademi puanları ve rozetleri açmadıysa `feature_disabled` (403).",
+   "source": "79b67ced"
+  },
+  "listCourseNotes": {
+   "summary": "Öğrencinin bir kurstaki notları ve yer imleri",
+   "description": "Yalnızca kendisininkiler, kursun ders sırasıyla. Kursa kayıtlı öğrenciler içindir.",
+   "source": "e69efe81"
+  },
+  "listLessonNotes": {
+   "summary": "Öğrencinin bir dersteki notları",
+   "description": "Yalnızca öğrencinin kendisi görür, en eskisi önce; derse yer imi ekleyip eklemediğiyle birlikte.",
+   "source": "a9dfb67b"
+  },
+  "addLessonNote": {
+   "summary": "Bir derse not yaz",
+   "description": "En fazla 2000 karakter ve isteğe bağlı olarak videoda yazıldığı yer (`position_seconds`); bir ders için en fazla 100 not (`too_many_notes` 409).",
+   "source": "4a1e4109"
+  },
+  "bookmarkLesson": {
+   "summary": "Bir derse yer imi ekle",
+   "description": null,
+   "source": "2b94fdea"
+  },
+  "unbookmarkLesson": {
+   "summary": "Bir dersin yer imini kaldır",
+   "description": null,
+   "source": "6ba788f1"
+  },
+  "editLessonNote": {
+   "summary": "Bir notu değiştir",
+   "description": "Yalnızca öğrencinin kendi notu (başkasının notu 404 döndürür).",
+   "source": "7a75b068"
+  },
+  "deleteLessonNote": {
+   "summary": "Bir notu sil",
+   "description": null,
+   "source": "ba4f4dc5"
   },
   "createCheckoutLink": {
    "summary": "Tek kullanımlık, oturum açılmış bir ödeme bağlantısı alma",

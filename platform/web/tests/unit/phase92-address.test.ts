@@ -123,6 +123,16 @@ describe("92.9 our proxy at an agency's address", () => {
     expect(forged.headers.get("x-middleware-request-x-yallapp-host")).toBeNull();
   });
 
+  it("297.2 sends an address below a page that stands alone to signing in, and leaves the areas to say a page isn't there", () => {
+    for (const path of ["/sign-in/code", "/ar/sign-in/code", "/link-community", "/dashboard/nope", "/studio/nope", "/studio/project/nope/x", "/start/nope/x", "/agency/nope", "/contracts/sign/abc", "/contracts/sign/abc/pdf", "/get/cairo-cafe/qr.svg"]) {
+      expect(agencyHostRedirect(path), path).toBeNull();
+    }
+    for (const path of ["/sign-in/nope", "/sign-in/code/nope", "/forgot-password/nope", "/reset-password/nope", "/pending/nope", "/team/join/a/b", "/link-community/nope", "/admin/nope"]) expect(agencyHostRedirect(path), path).toBe("/sign-in");
+    // Our site's Arabic and Turkish addresses have the signing in only.
+    for (const path of ["/ar/dashboard", "/ar/dashboard/nope", "/ar/sign-in/nope", "/ar/studio", "/ar/pending", "/ar/start"]) expect(agencyHostRedirect(path), path).toBe("/ar/sign-in");
+    expect(agencyHostRedirect("/tr/dashboard/nope")).toBe("/tr/sign-in");
+  });
+
   // 92.14 A client's dashboard, Studio and first app there load and open these too (tests/unit/phase92-client-links.test.ts finds each one in the code).
   const FILES = [
     "/preview-app/index.html",

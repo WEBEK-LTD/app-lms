@@ -1,6 +1,7 @@
 import type { Pickable, PickableEntry } from "@/lib/hosted/pages/pickable";
 import { STUDIO_PRODUCT_LOOKS, type StudioNode, type StudioProductType } from "@/lib/pages/types";
 import { APP_WORDS, type AppWordsLang } from "@/lib/studio/app-words";
+import { entriesOf } from "@/lib/studio/list-entries";
 
 /**
  * 228 Studio's canvas for the product page's elements (lib/pages/types.ts
@@ -30,7 +31,7 @@ export interface CanvasProduct {
 /** The product the canvas shows: the shop's first, with the others' photos after its own, else a sample. */
 export function canvasProduct(pickable: Pickable, lang: string): CanvasProduct {
   const w = wordsOf(lang);
-  const own = (pickable.items.products ?? []).filter((e) => e.title);
+  const own = entriesOf(pickable, "products").filter((e) => e.title);
   const samples = pickable.samples?.[lang]?.products ?? pickable.samples?.en?.products ?? [];
   const list: PickableEntry[] = own.length ? own : samples;
   const first = list[0];

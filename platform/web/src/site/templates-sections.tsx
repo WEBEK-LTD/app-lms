@@ -11,7 +11,7 @@ import { Countdown } from "@/components/studio-market/countdown";
 import { DesignerAvatar, PriceTagView, RatingLine, TemplateCardView, WasPrice } from "@/components/studio-market/parts";
 import { MarketPhones, PageThumb, TemplatePhone } from "@/components/studio-market/phone";
 import { RatingList } from "@/components/studio-market/ratings";
-import { DemoButton, PageChips, PlanPicker, TemplateDemo, TemplateStage, type DemoPage } from "@/components/studio-market/template-view";
+import { DemoButton, PageChips, PlanPicker, TemplateDemo, TemplateStage } from "@/components/studio-market/template-view";
 import { formatDate, formatList, formatMessage, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { getBlobStore } from "@/lib/blobs";
@@ -19,18 +19,18 @@ import { getStore } from "@/lib/data";
 import { kindNameFor } from "@/lib/marketing-lang";
 import { breadcrumbLd, siteUrl } from "@/lib/seo";
 import { fillItem } from "@/lib/site-editor/templates";
-import { automaticDiscounts, coverView, designerChip, filterCards, flashStrip, marketCatalog, pageName, phoneName, readMarketQuery, type MarketQuery, type TemplateCard } from "@/lib/studio-market/catalog";
+import { automaticDiscounts, coverView, designerChip, filterCards, flashStrip, marketCatalog, pageViews, readMarketQuery, type MarketQuery, type TemplateCard } from "@/lib/studio-market/catalog";
 import { designerPath, designersBase, publicProfile } from "@/lib/studio-market/designer-page";
 import { templateRatings } from "@/lib/studio-market/designer-public";
 import { marketPrice } from "@/lib/studio-market/discounts";
 import { templateKinds } from "@/lib/studio-market/kinds";
 import { knowLines, planChoices, planPrices, priceWords, soonestFlashEnd } from "@/lib/studio-market/listing";
+import { phonesFor } from "@/lib/studio-market/phones";
 import { safePhotoUrl } from "@/lib/studio-market/photo-url";
 import { continueHref, MARKET_PATH, marketItemListLd, marketNextPath, publicTemplate, templatePath, templateProductLd } from "@/lib/studio-market/public";
 import { versionDesign } from "@/lib/studio-market/snapshot";
 import { templateText } from "@/lib/studio-market/templates";
 import { titleDir } from "@/lib/studio-market/title-dir";
-import { sampleEntries } from "@/lib/studio/sample-entries";
 import { ratingWords } from "./designers";
 import { designersText } from "./designers-text";
 import type { PageSection, PageSectionProps } from "./marketing-frame";
@@ -59,7 +59,7 @@ function localCards(cards: readonly TemplateCard[], lang: Lang): TemplateCard[] 
   return cards.map((card) => ({ ...card, kinds: card.kinds.map((kind) => ({ ...kind, name: kindNameFor(lang, kind.name) })) }));
 }
 
-/** The market's parts in the page's language, with the samples the phones' lists show. */
+/** The market's parts in the page's language. */
 function MarketWords({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
     <DashboardI18n lang={lang} messages={marketCatalogFor(lang)} knownEnglish={{}}>
@@ -523,12 +523,13 @@ export function TemplatesOwners({ lang, w }: PageSectionProps) {
   );
 }
 
-/** The market's frame: the website's chrome, its structured data, and the market's own dark page with its phones' samples. */
+/** The market's frame: the website's chrome, its structured data, and the market's own dark page with what its phones show (295.9). */
 export async function TemplatesFrame({ lang, now = new Date(), canvas, children }: FrameProps) {
   const x = templatesText(lang);
   const base = siteUrl();
   const { cards } = await marketOf(lang, now.getTime());
   const ld = marketItemListLd(base, lang, x.eyebrow, filterCards(cards, readMarketQuery({})));
+  const phones = await phonesFor([{ views: cards.map((c) => c.cover) }], now);
   return (
     <Chrome lang={lang} canvas={canvas}>
       {canvas ? null : (
@@ -538,7 +539,7 @@ export async function TemplatesFrame({ lang, now = new Date(), canvas, children 
         </>
       )}
       <MarketWords lang={lang}>
-        <MarketPhones pickable={{ items: {}, categories: {}, samples: sampleEntries(now) }}>
+        <MarketPhones phones={phones}>
           <div className="mk mk-bare pb-14 md:pb-24" data-public-market="">
             {children}
           </div>
@@ -575,14 +576,16 @@ export const templateData = cache(async (lang: Lang, slug: string, at: number) =
   // 106.14 The designer's photo and line once the team approved them; the buyers' ratings with the designer's answers.
   const profile = publicProfile(designer);
   const { ratings, stats } = await templateRatings(store, template, text.title);
-  const pages: DemoPage[] = file.pages.flatMap((p) => {
-    const view = coverView(version.cover ? { ...version.cover, page: p.studio } : { page: p.studio, lang: file.languages.default, font: file.look?.font ?? "Cairo", brand: file.look?.primary_color ?? "#0E0D24", accent: file.look?.secondary_color ?? null, tabs: file.look?.tabs ?? [] }, version.languages, lang, phoneName(template, lang));
-    return view ? [{ slug: p.slug, title: pageName(p, lang), view }] : [];
-  });
+  const pages = pageViews(template, version, file, lang);
   const languages = version.languages.filter((l): l is "en" | "ar" | "tr" => l === "en" || l === "ar" || l === "tr");
-  const others = designerTemplates.filter((o) => o.id !== template.id).slice(0, 3);
-  const otherVersions = await store.listMarketTemplateVersions(others.flatMap((o) => (o.currentVersionId ? [o.currentVersionId] : [])));
-  return { template, designer, version, file, text, kinds, paid, words, rows, flashEnd, used, chip, designerTemplates, profile, ratings, stats, pages, languages, others, otherVersions };
+  // The designer's next templates, each with its cover.
+  const next = designerTemplates.filter((o) => o.id !== template.id).slice(0, 3);
+  const nextVersions = await store.listMarketTemplateVersions(next.flatMap((o) => (o.currentVersionId ? [o.currentVersionId] : [])));
+  const others = next.map((o) => {
+    const ov = nextVersions.find((one) => one.id === o.currentVersionId);
+    return { template: o, cover: ov ? coverView(o, ov, lang) : null };
+  });
+  return { template, designer, version, file, text, kinds, paid, words, rows, flashEnd, used, chip, designerTemplates, profile, ratings, stats, pages, languages, others };
 });
 
 async function templateOf({ lang, item, now = new Date() }: Pick<PageSectionProps, "lang" | "item" | "now">) {
@@ -666,7 +669,7 @@ export async function TemplateDetails(props: PageSectionProps) {
   const x = templatesText(lang);
   const t = marketT(lang);
   const lp = (path: string) => localePath(lang, path);
-  const { template, designer, version, text, kinds, paid, words, rows, flashEnd, chip, designerTemplates, profile, ratings, stats, languages, others, otherVersions } = data;
+  const { template, designer, version, text, kinds, paid, words, rows, flashEnd, chip, designerTemplates, profile, ratings, stats, languages, others } = data;
   const designerHref = chip.page ? lp(designerPath(designer.slug)) : `${lp(MARKET_PATH)}?designer=${designer.slug}`;
   const names = languages.map((l) => x.languageNames[l]);
 
@@ -821,10 +824,8 @@ export async function TemplateDetails(props: PageSectionProps) {
                 </p>
               ) : null}
               <div className="flex flex-wrap items-center gap-2.5">
-                {others.map((o) => {
-                  const ov = otherVersions.find((one) => one.id === o.currentVersionId);
+                {others.map(({ template: o, cover }) => {
                   const title = templateText(o, lang).title;
-                  const cover = ov ? coverView(ov.cover, ov.languages, lang, phoneName(o, lang)) : null;
                   return (
                     <Link key={o.id} href={lp(templatePath(o.slug))} className="flex items-center gap-2 rounded-full border border-[var(--mk-hair)] py-1.5 ps-1.5 pe-3 text-[var(--mk-ink)] no-underline hover:border-[var(--mk-ink)] hover:text-[var(--mk-ink)]">
                       <span className="block h-9 w-[26px] flex-none overflow-hidden rounded-md">{cover ? <PageThumb view={cover} width={26} height={36} /> : null}</span>
@@ -865,7 +866,8 @@ export async function TemplateFrame({ lang, item, now = new Date(), canvas, demo
   const t = marketT(lang);
   const x = templatesText(lang);
   const base = siteUrl();
-  const { template, designer, file, text, kinds, paid, rows, stats, pages, languages } = data;
+  const { template, designer, file, text, kinds, paid, rows, stats, pages, languages, others } = data;
+  const inLanguages = languages.length ? languages : [file.languages.default];
   const ld = templateProductLd(base, lang, {
     slug: template.slug,
     title: text.title,
@@ -876,6 +878,8 @@ export async function TemplateFrame({ lang, item, now = new Date(), canvas, demo
     plans: paid.map((p, i) => ({ period: p.period, cents: p.cents, flashEndsAt: p.flashEndsAt, name: rows[i]!.name })),
     rating: stats,
   });
+  // Its own pages in every language they can be shown in; the designer's other templates in the page's.
+  const phones = await phonesFor([{ views: pages.map((p) => p.view), langs: inLanguages }, { views: others.map((o) => o.cover) }], now);
   return (
     <Chrome lang={lang} canvas={canvas}>
       {canvas ? null : (
@@ -894,7 +898,7 @@ export async function TemplateFrame({ lang, item, now = new Date(), canvas, demo
         </>
       )}
       <MarketWords lang={lang}>
-        <TemplateDemo pages={pages} languages={languages.length ? languages : [file.languages.default]} samples={{ items: {}, categories: {}, samples: sampleEntries(now) }} mine={[]} startOpen={demo === "1"} title={text.title}>
+        <TemplateDemo pages={pages} languages={inLanguages} phones={phones} mine={[]} startOpen={demo === "1"} title={text.title}>
           <div className="mk mk-bare" data-public-template={template.slug}>
             {children}
           </div>

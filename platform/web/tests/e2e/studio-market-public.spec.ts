@@ -345,3 +345,38 @@ test("295.7 the templates that are no demo's look: the car showroom's five and M
   for (const s of [...showroom, "maarad-many-boutiques-one-shop"]) for (const prefix of ["", "/ar", "/tr"]) expect(sitemap).toContain(`${prefix}/templates/${s}</loc>`);
   expect(problems).toEqual([]);
 });
+
+test("295.9 a template's phones show the demo it is made from: its products with their photos and prices, in the phone's language, and never a numbered box", async ({ browser }) => {
+  const empty = /\[\d+\]|\[Price\]|\[السعر\]|\[Fiyat\]|Add a picture|أضف صورة|Resim ekleyin/;
+  const v = await page(browser);
+  await v.goto("/templates/lujain-lujain-the-boutique");
+  const stage = v.locator("[data-stage]");
+  await expect(stage.getByText("Striped shirt dress", { exact: true }).first()).toBeVisible();
+  await expect(stage.getByText("SAR 790", { exact: true }).first()).toBeVisible();
+  await expect(stage.locator('img[src*="clothes-photos"]').first()).toBeVisible();
+  // Its shop and its cart list the shop's products under their own drawing of the app's screens.
+  await expect(stage.locator('[data-studio-screen-entries="6"]')).toHaveCount(1);
+  await expect(stage.locator('[data-studio-screen-entries="3"]')).toHaveCount(1);
+  expect(await stage.innerText()).not.toMatch(empty);
+  // The phones' own language, whatever the page's.
+  await v.getByRole("button", { name: "عربي", exact: true }).click();
+  await expect(stage.getByText("فستان قميص مخطّط", { exact: true }).first()).toBeVisible();
+  expect(await stage.innerText()).not.toMatch(empty);
+  // The demo: every page of it.
+  await v.getByRole("button", { name: "Try the demo" }).first().click();
+  const demo = v.getByRole("dialog");
+  for (const name of await demo.getByRole("navigation").getByRole("button").all()) {
+    await name.click();
+    await expect(demo.locator("[data-studio-screen-placeholder]")).toHaveCount(0);
+    expect(await demo.innerText()).not.toMatch(empty);
+  }
+  await v.keyboard.press("Escape");
+
+  // Safra's hotels, and every template of Yallapp's in Arabic.
+  await v.goto("/tr/templates/safra-cover-story");
+  await expect(v.locator("[data-stage]").getByText("Safra Bay Resort", { exact: true }).first()).toBeVisible();
+  await v.goto("/ar/designers/yallapp");
+  await expect(v.locator("[data-template-card] [data-studio-node]").first()).toBeVisible();
+  expect(await v.locator("main").innerText()).not.toMatch(empty);
+  expect(problems).toEqual([]);
+});

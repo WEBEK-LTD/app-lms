@@ -22,7 +22,8 @@ import { draftLayout, layoutPlaceholders, loadLayout, lookAndLanguages } from "@
 import { appLanguageName } from "@/lib/i18n/language-names";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { richText } from "@/i18n/rich";
-import { ourPages } from "@/lib/agencies/current";
+import { publicBase } from "@/lib/agencies/brand";
+import { currentBrand, ourPages } from "@/lib/agencies/current";
 import { pagesText } from "@/components/pages-text";
 import { draftPreviewSupported, missingSteps, previewContentSource, previewWaitingFor } from "@/lib/preview/config";
 import { wordpressPluginConnected } from "@/lib/preview/service";
@@ -86,9 +87,11 @@ export default async function PreviewPage({ searchParams }: PageProps<"/dashboar
           },
         ]
       : undefined;
-  const phoneUrl = `${appUrl()}${path}`;
+  // 297.4 Opened on a phone or sent to someone: at a white-labelled agency's address for its clients.
+  const base = publicBase(await currentBrand(), appUrl());
+  const phoneUrl = `${base}${path}`;
   // 132.71 A longer-lived link of the same kind (signed, read-only, ending on its own), to send to teammates.
-  const shareUrl = `${appUrl()}${previewAppPath(createPreviewToken({ appId: app.id, draft }, previewKey(signingSecret()), now, SHARE_DAYS * 86_400))}`;
+  const shareUrl = `${base}${previewAppPath(createPreviewToken({ appId: app.id, draft }, previewKey(signingSecret()), now, SHARE_DAYS * 86_400))}`;
   const missing = missingSteps(app, planId, plans);
   // 174.5 A Studio project's texts still the template's [placeholders] (in the draft, what Publish sends): the app leaves them out until written.
   const studioDraft = studio ? (await loadLayout(store, app, now)).draft : null;

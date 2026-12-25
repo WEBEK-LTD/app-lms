@@ -150,7 +150,7 @@ function ProductCard({ e, accent, dark, wide }: { e: SaleEntry; accent: string; 
       <span style={{ position: "relative", display: "block", aspectRatio: "1 / 1", borderRadius: 10, overflow: "hidden", background: dark ? "#33304F" : "#F6E3E7" }}>
         {e.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element -- the product's own picture, as the app shows it
-          <img src={e.imageUrl} alt="" draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+          <img src={e.imageUrl} alt="" loading="lazy" draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
         ) : null}
         <span style={{ position: "absolute", top: 6, insetInlineStart: 6, background: accent, color: "#FFFFFF", fontSize: 10, fontWeight: 800, padding: "2px 7px", borderRadius: 999 }}>−{e.percentOff}%</span>
       </span>

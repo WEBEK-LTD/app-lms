@@ -1,0 +1,56 @@
+{
+ "en": {
+  "items": {
+   "restaurants": [
+    {"id":"4","title":"Bab El Sharq Grill","subtitle":"Grill · Egyptian","imageUrl":"/demo-photos/cover-grill.jpg"},
+    {"id":"5","title":"Nile Pizza Co.","subtitle":"Pizza","imageUrl":"/demo-photos/cover-pizza.jpg"},
+    {"id":"6","title":"Zad Market","subtitle":"The neighbourhood supermarket in Mohandessin: fruit and vegetables by the kilo, dairy, bread, pantry and home.","imageUrl":"/demo-photos/cover-market.jpg"}
+   ]
+  },
+  "lists": {"restaurants":["4","5","6"]},
+  "rows": {
+   "dishes": [
+    {"id":"2","title":"Mixed grill","imageUrl":"/demo-photos/mixed-grill.jpg","price":"E£320"},
+    {"id":"6","title":"Kofta","imageUrl":"/demo-photos/kofta.jpg","price":"E£190"},
+    {"id":"10","title":"Shish tawook","imageUrl":"/demo-photos/shish-tawook.jpg","price":"E£170"},
+    {"id":"12","title":"Kofta sandwich","imageUrl":"/demo-photos/kofta.jpg","price":"E£75"}
+   ]
+  }
+ },
+ "ar": {
+  "items": {
+   "restaurants": [
+    {"id":"4","title":"باب الشرق جريل","subtitle":"مشويات · مصري","imageUrl":"/demo-photos/cover-grill.jpg"},
+    {"id":"5","title":"نايل بيتزا","subtitle":"بيتزا","imageUrl":"/demo-photos/cover-pizza.jpg"},
+    {"id":"6","title":"زاد ماركت","subtitle":"سوبرماركت الحي في المهندسين: فواكه وخضروات بالكيلو، وألبان وخبز ومؤن ومستلزمات المنزل.","imageUrl":"/demo-photos/cover-market.jpg"}
+   ]
+  },
+  "lists": {"restaurants":["4","5","6"]},
+  "rows": {
+   "dishes": [
+    {"id":"2","title":"مشويات مشكّلة","imageUrl":"/demo-photos/mixed-grill.jpg","price":"E£320"},
+    {"id":"6","title":"كفتة","imageUrl":"/demo-photos/kofta.jpg","price":"E£190"},
+    {"id":"10","title":"شيش طاووق","imageUrl":"/demo-photos/shish-tawook.jpg","price":"E£170"},
+    {"id":"12","title":"ساندويتش كفتة","imageUrl":"/demo-photos/kofta.jpg","price":"E£75"}
+   ]
+  }
+ },
+ "tr": {
+  "items": {
+   "restaurants": [
+    {"id":"4","title":"Bab El Sharq Grill","subtitle":"Izgara · Mısır mutfağı","imageUrl":"/demo-photos/cover-grill.jpg"},
+    {"id":"5","title":"Nile Pizza Co.","subtitle":"Pizza","imageUrl":"/demo-photos/cover-pizza.jpg"},
+    {"id":"6","title":"Zad Market","subtitle":"Mohandessin'de mahallenin marketi: kiloyla meyve ve sebze, süt ürünleri, ekmek, kiler ve ev ürünleri.","imageUrl":"/demo-photos/cover-market.jpg"}
+   ]
+  },
+  "lists": {"restaurants":["4","5","6"]},
+  "rows": {
+   "dishes": [
+    {"id":"2","title":"Karışık ızgara","imageUrl":"/demo-photos/mixed-grill.jpg","price":"E£320"},
+    {"id":"6","title":"Köfte","imageUrl":"/demo-photos/kofta.jpg","price":"E£190"},
+    {"id":"10","title":"Şiş tavuk","imageUrl":"/demo-photos/shish-tawook.jpg","price":"E£170"},
+    {"id":"12","title":"Köfte sandviç","imageUrl":"/demo-photos/kofta.jpg","price":"E£75"}
+   ]
+  }
+ }
+}

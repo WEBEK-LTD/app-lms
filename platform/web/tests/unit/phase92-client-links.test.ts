@@ -21,7 +21,7 @@ const CLIENT = ["dashboard", "studio", "pending", "start"];
 const NOT_CLIENT = /^(site\/|components\/(site-chrome|site-pixels)\.tsx$|components\/community\/|app\/actions\/)/;
 /** The folders of src/app that aren't our website's: the signed-in pages, the clients' apps' own pages and papers, and routes. */
 const NOT_WEBSITE = new Set(
-  "(auth) [lang] a actions admin agency api confirm-email connect contracts dashboard fee-receipts fonts get give join link-community m media oauth partner pay pending r receipts shop site-editor-canvas start studio team unsubscribe".split(" "),
+  "(auth) (missing) [lang] a actions admin agency api confirm-email connect contracts dashboard fee-receipts fonts get give join link-community m media oauth partner pay pending r receipts shop site-editor-canvas start studio team unsubscribe".split(" "),
 );
 
 const listAll = (dir: string): string[] => readdirSync(dir).flatMap((name) => (statSync(join(dir, name)).isDirectory() ? listAll(join(dir, name)) : [join(dir, name)]));

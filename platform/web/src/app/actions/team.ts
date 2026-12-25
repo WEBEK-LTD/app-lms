@@ -40,7 +40,7 @@ function teamDeps(store: TeamDeps["store"]): TeamDeps {
     store,
     now: new Date(),
     baseUrl: appUrl(),
-    mail: (to, values, lang) => sendTemplate("team_invitation", to, values, { lang }),
+    mail: (to, values, lang, brand) => sendTemplate("team_invitation", to, values, { lang, brand }),
     words: (lang: Lang) => {
       const t = getDashT(lang);
       return { role: (role) => t(`team.roles.${role}`), date: (date) => formatDate(lang, date, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) };

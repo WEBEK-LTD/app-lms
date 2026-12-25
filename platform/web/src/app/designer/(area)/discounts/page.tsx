@@ -12,8 +12,8 @@ import { getStore } from "@/lib/data";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { sellerTemplates } from "@/lib/studio-market/catalog";
 import { discountState } from "@/lib/studio-market/discounts";
+import { phonesFor } from "@/lib/studio-market/phones";
 import { formatUsd, ltr, offeredPlans } from "@/lib/studio-market/plans";
-import { sampleEntries } from "@/lib/studio/sample-entries";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("marketDiscounts.title") };
@@ -44,8 +44,9 @@ export default async function DesignerDiscountsPage() {
   };
   const th = "border-b border-[var(--mk-hair2)] bg-[var(--mk-mat)] px-4 py-3 text-start text-[13px] font-semibold text-muted";
 
+  const phones = await phonesFor([{ views: paid.map((r) => r.cover) }], now);
   return (
-    <MarketPhones pickable={{ items: {}, categories: {}, samples: sampleEntries(now) }}>
+    <MarketPhones phones={phones}>
       <MarketHeader eyebrow={t("studioMarket.designerArea")} title={t("marketDiscounts.title")} lead={t("marketDiscounts.lead")} />
       {paid.length ? (
         <section className="mk-panel overflow-x-auto">

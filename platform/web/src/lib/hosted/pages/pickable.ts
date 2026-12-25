@@ -65,7 +65,14 @@ export interface PickableEntry {
   specs?: { key: string | null; label: string; value: string }[];
   /** 295.7 A sample's price as a number, so a list by price shows the samples in its order (a showroom's cars by the day are its cheapest). */
   amount?: number | null;
+  /** 295.9 Only for what an element names (a flash sale's products beside a shop's own): in no list, and never the product page's product. */
+  aside?: true;
 }
+
+/** 295.9 What the app's screens show that no list has, a row each (`Pickable.rows`). */
+export type ScreenRows = "dishes" | "rooms" | "flights" | "teachers" | "parts";
+/** An entry in such a row: with an icon where it has no picture. */
+export type ScreenRow = PickableEntry & { icon?: string };
 
 /** 131 A store's flash sales, coupons shown in the app and card messages, for Studio's inspector and canvas. */
 export interface PickableCommerce {
@@ -88,6 +95,8 @@ export interface PickableCommerce {
   listingFilter?: { name: string; values: { label: string; swatch: string | null }[] } | null;
   /** 289 The store's boutiques open now, in the owner's order, as the `boutiques` element draws them. */
   boutiques?: { id: number; name: string; logo: string | null; cover: string | null; area: string | null; rating: number | null }[];
+  /** 295.9 How many products have each value of a spec, the most first, where the products here aren't the whole shop's (the market's phones); missing, they are counted. */
+  specCounts?: Partial<Record<string, [value: string, count: number][]>>;
 }
 
 /** Entries and categories the page editor offers to pick from. */
@@ -95,6 +104,13 @@ export interface Pickable {
   items: Partial<Record<ItemSource, PickableEntry[]>>;
   /** 208 With the main category a sub-category is in, and its photo (the category menu's rows). */
   categories: Partial<Record<ItemSource, { id: string; name: string; parent_id?: string; image_url?: string }[]>>;
+  /**
+   * 295.9 The entries each list of the pages gives, in its order, by what it asks (lib/studio/list-entries.ts `listKey`): the market's
+   * phones, whose content knows its lists' answers (lib/studio-market/phone-contents.ts). Missing, a list shows the entries as they come.
+   */
+  lists?: Partial<Record<string, string[]>>;
+  /** 295.9 What the app's screens show that no list has (a restaurant's dishes, a hotel's rooms), for a page drawn around one in the market's phones. */
+  rows?: Partial<Record<ScreenRows, ScreenRow[]>>;
   /** Studio's canvas: the samples a list shows while it has no entries of its own, by language (lib/studio/sample-entries.ts); never offered to pick. */
   samples?: Partial<Record<string, Partial<Record<ItemSource, PickableEntry[]>>>>;
   /** 131 A store's flash sales, coupons and card messages. */
@@ -114,11 +130,11 @@ export interface Pickable {
 }
 
 /** 110 The cards the app shows for a source the platform fills (lib/hosted/pages/sources.ts), by entry. */
-async function cardsOf(app: App, source: ItemSource, store: DataStore, now: Date): Promise<Map<string, PickableEntry>> {
+async function cardsOf(app: App, source: ItemSource, store: DataStore, now: Date, lang: string | null): Promise<Map<string, PickableEntry>> {
   const resolver = itemResolver(source);
   if (!resolver) return new Map();
   try {
-    const cards = await resolver({ appId: app.id, userId: null, lang: "en", store, now }, { limit: 50, category_id: null, featured: false, sort: "newest", ids: [] });
+    const cards = await resolver({ appId: app.id, userId: null, lang: lang ?? "en", store, now }, { limit: 50, category_id: null, featured: false, sort: "newest", ids: [] });
     return new Map(cards.map((c) => [c.id, { id: c.id, title: c.title, subtitle: c.subtitle ?? null, imageUrl: c.image_url ?? null, price: c.price_label ?? null, badge: c.badge ?? null, rating: c.rating ?? null }]));
   } catch {
     return new Map();
@@ -167,14 +183,14 @@ function saleFacts(value: unknown): PickableEntry["sale"] {
 }
 
 /** 131 A store's flash sales, the coupons it shows in the app and its card messages in each language. */
-export async function pickableCommerce(store: DataStore, app: App, now: Date): Promise<PickableCommerce | undefined> {
+export async function pickableCommerce(store: DataStore, app: App, now: Date, lang: string | null = null): Promise<PickableCommerce | undefined> {
   if (app.appType !== "store") return undefined;
   const [sales, coupons, occasions, languages] = await Promise.all([store.listFlashSales(app.id), store.listCatalogCoupons(app.id), giftOccasionsOf(store, app, now), appLanguagesOf(store, app)]);
   const currency = catalogSettings(app).currency;
   return {
     flashSales: listedSales(sales, now).map((s) => ({
       id: s.id,
-      title: s.title,
+      title: (lang && s.titles?.[lang]) || s.title,
       startsAt: s.startsAt.toISOString(),
       endsAt: s.endsAt.toISOString(),
       percentOff: s.discount.kind === "percent" ? s.discount.percent : null,
@@ -192,7 +208,7 @@ export async function pickableCommerce(store: DataStore, app: App, now: Date): P
     samplePrices: { was: formatCents(50_000, currency as CatalogCurrency), now: formatCents(40_000, currency as CatalogCurrency) },
     bouquet: bouquetOf(app) !== null,
     // 208 The size chart the `size_chart` element shows (Store › Delivery & offers › Clothes).
-    sizeChart: sizeChartJson(fashionOf(app)?.sizeChart ?? null, null),
+    sizeChart: sizeChartJson(fashionOf(app)?.sizeChart ?? null, lang),
     // 210 The delivery days and times the `delivery_slots` element shows.
     deliverySlots: (() => {
       const d = app.catalogSettings?.delivery;
@@ -202,16 +218,16 @@ export async function pickableCommerce(store: DataStore, app: App, now: Date): P
     tradeIn: tradeInJson(techOf(app)?.tradeIn ?? null),
     pcBuilder: techOf(app)?.pcBuilder ? { parts: techOf(app)!.pcBuilder!.steps.map((s) => s.part) } : null,
     // 212 What the listing filters show, for Yallapp's own products.
-    listingFilter: app.connector?.kind === "catalog" ? firstFilter(facetsJson((await store.listCatalogProducts(app.id)).filter((p) => p.active && !p.addon), currency as CatalogCurrency, null)) : null,
+    listingFilter: app.connector?.kind === "catalog" ? firstFilter(facetsJson((await store.listCatalogProducts(app.id)).filter((p) => p.active && !p.addon), currency as CatalogCurrency, lang)) : null,
     // 289 What the boutiques element shows, for Yallapp's own catalog.
     boutiques: app.connector?.kind === "catalog" ? (await listBoutiques(store, app.id)).filter(boutiqueOpen).map((v) => vendorJson(v, 0, assetUrl)).map(({ id, name, logo, cover, area, rating }) => ({ id, name, logo, cover, area, rating })) : [],
   };
 }
 
 
-async function items(connector: Connector, path: string[], now: Date): Promise<Record<string, unknown>[]> {
+async function items(connector: Connector, path: string[], now: Date, lang: string | null): Promise<Record<string, unknown>[]> {
   try {
-    const result = await connector.handle({ method: "GET", path, query: new URLSearchParams({ per_page: "50", platform: "android", with_specs: "1" }), body: undefined, user: null, now });
+    const result = await connector.handle({ method: "GET", path, query: new URLSearchParams({ per_page: "50", platform: "android", with_specs: "1" }), body: undefined, user: null, now, lang });
     const list = (result?.status === 200 ? (result.body as { items?: unknown })?.items : null) ?? [];
     return Array.isArray(list) ? (list as Record<string, unknown>[]) : [];
   } catch {
@@ -231,16 +247,17 @@ export function ownApiBase(app: Pick<App, "backend" | "siteUrl" | "apiBaseUrl"> 
 /**
  * The courses, products, services or listings and their categories, read the way the
  * app reads them: from the connected platform on the hosted API, or from the
- * client's WordPress site or own API.
+ * client's WordPress site or own API. 295.9 With a `lang`, as the app shows them in
+ * it (a shop's names and size chart in Arabic); without one, in their own words.
  */
 export async function pickableContent(
   app: App,
-  deps: { store: DataStore; key: Buffer; assetUrl: (id: string) => string; platformUrl: string; readList?: typeof readApiList },
+  deps: { store: DataStore; key: Buffer; assetUrl: (id: string) => string; platformUrl: string; readList?: typeof readApiList; lang?: string },
   now: Date,
 ): Promise<Pickable> {
   const content = await pickableOwn(app, deps, now);
   // 131 A store's flash sales, coupons shown in the app and card messages (Yallapp keeps them for every source).
-  const commerce = await pickableCommerce(deps.store, app, now).catch(() => undefined);
+  const commerce = await pickableCommerce(deps.store, app, now, deps.lang ?? null).catch(() => undefined);
   // 157 The shop's categories for the template's lists of them, so the canvas draws them as the app does.
   const shopCategories = await pickableShopCategories(app, deps, now).catch(() => null);
   // 179.7 A school's news and an academy's teachers, for the template's ticker and faculty on the canvas.
@@ -266,9 +283,10 @@ async function pickableShopCategories(app: App, deps: { store: DataStore; key: B
 
 async function pickableOwn(
   app: App,
-  deps: { store: DataStore; key: Buffer; assetUrl: (id: string) => string; platformUrl: string; readList?: typeof readApiList },
+  deps: { store: DataStore; key: Buffer; assetUrl: (id: string) => string; platformUrl: string; readList?: typeof readApiList; lang?: string },
   now: Date,
 ): Promise<Pickable> {
+  const lang = deps.lang ?? null;
   const out: Pickable = { items: {}, categories: {} };
   const base = ownApiBase(app);
   if (base) return ownApiPickable(app, base, deps.readList ?? readApiList);
@@ -320,7 +338,7 @@ async function pickableOwn(
     // Studio's canvas draws each entry as the app's card: its picture, line, price and badge.
     const list = out.items[engine.source];
     if (list?.length) {
-      const cards = await cardsOf(app, engine.source, deps.store, now);
+      const cards = await cardsOf(app, engine.source, deps.store, now, lang);
       out.items[engine.source] = list.map((e) => ({ ...cards.get(e.id), ...e }));
     }
     return out;
@@ -328,8 +346,8 @@ async function pickableOwn(
   const connector = connectorFor(app, deps.key, { store: deps.store, assetUrl: deps.assetUrl, platformUrl: deps.platformUrl });
   if (!connector) return out;
   const { read, source } = engine;
-  out.items[source] = (await items(connector, read.items.split("/"), now)).map((x) => ({ id: String(x.id), title: String(x[read.title] ?? ""), ...cardFacts(x) }));
-  out.categories[source] = (await items(connector, read.categories.split("/"), now)).map((c) => ({
+  out.items[source] = (await items(connector, read.items.split("/"), now, lang)).map((x) => ({ id: String(x.id), title: String(x[read.title] ?? ""), ...cardFacts(x) }));
+  out.categories[source] = (await items(connector, read.categories.split("/"), now, lang)).map((c) => ({
     id: String(c.id),
     name: String(c.name ?? ""),
     // 208 The category menu draws the sub-categories in their main one's row, with their photos.

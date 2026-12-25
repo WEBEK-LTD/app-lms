@@ -12,6 +12,7 @@ import { pushPlanPayment } from "../owner/push";
 import { pushOwnerSafely } from "../owner/push-env";
 import { settleOtherPurchase, settlePlanRecord } from "../payments/settle";
 import { getPlans, yallappAccountFor } from "../settings/platform";
+import { isLifetimeEnd } from "./periods";
 import { sendPlanPaidMail } from "./plan-mail";
 import { deliverPaidPlanPayment, type DeliveredPlanPayment } from "./plan-payment";
 import { formatAmount } from "./prices";
@@ -52,7 +53,7 @@ export async function sendRenewalFailedMail(store: DataStore, subscription: Yall
   if (!client || !user) return;
   const app = subscription.appId ? await store.getAppById(subscription.appId) : null;
   const lang = emailLangOf(user);
-  const planUrl = renewalsUrl(appUrl(), subscription.appId);
+  const planUrl = renewalsUrl(appUrl(), subscription.appId, subscription.purpose);
   await sendTemplate(
     "renewal_failed",
     user.email,
@@ -68,7 +69,7 @@ export async function sendRenewalFailedMail(store: DataStore, subscription: Yall
   );
 }
 
-/** 291 A renewal of 12, 24 or 36 months in 7 days: the client's email with the day, the amount and the page to stop it or change the card. */
+/** 291 A renewal of 12, 24 or 36 months in 7 days, 298 or the first one at the full price after a coupon's: the client's email with the day, the amount and the page to stop it or change the card. */
 export async function sendRenewalSoonMail(store: DataStore, subscription: YallappSubscription): Promise<void> {
   const client = await store.getClientById(subscription.clientId);
   const user = client ? await store.getUserById(client.userId) : null;
@@ -85,7 +86,29 @@ export async function sendRenewalSoonMail(store: DataStore, subscription: Yallap
       amount: formatAmount(subscription.amountCents, subscription.currency),
       renew_date: renewalDate(subscription.currentPeriodEnd),
       provider: subscription.provider === "stripe" ? "Stripe" : "PayPal",
-      plan_url: renewalsUrl(appUrl(), subscription.appId),
+      plan_url: renewalsUrl(appUrl(), subscription.appId, subscription.purpose),
+    },
+    { lang },
+  );
+}
+
+/** 298 A subscription cancelled on the dashboard: the client's email, to keep, that nothing more is charged and until when what they paid for runs. */
+export async function sendSubscriptionCancelledMail(store: DataStore, subscription: YallappSubscription, until: Date | null): Promise<void> {
+  const client = await store.getClientById(subscription.clientId);
+  const user = client ? await store.getUserById(client.userId) : null;
+  if (!client || !user) return;
+  const app = subscription.appId ? await store.getAppById(subscription.appId) : null;
+  const lang = emailLangOf(user);
+  await sendTemplate(
+    "subscription_cancelled",
+    user.email,
+    {
+      name: user.name,
+      app_name: app ? appLabel(app) : "Yallapp",
+      item: await itemOf(store, subscription, lang),
+      provider: subscription.provider === "stripe" ? "Stripe" : "PayPal",
+      until_line: until && !isLifetimeEnd(until) ? `${getDashT(lang)("addons.email.runsUntil", { date: renewalDate(until) })}\n\n` : "",
+      plan_url: renewalsUrl(appUrl(), subscription.appId, subscription.purpose),
     },
     { lang },
   );

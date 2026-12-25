@@ -35,6 +35,8 @@ export type RenewalState =
 export interface RenewalRow {
   subscription: YallappSubscription;
   state: RenewalState;
+  /** 298 The end of what the app has of it, whether it renews or not; null when nothing is left. */
+  until: Date | null;
 }
 
 const isStopped = (s: Pick<YallappSubscription, "status" | "cancelAtPeriodEnd">) => s.cancelAtPeriodEnd || s.status === "canceled";
@@ -55,10 +57,10 @@ export function planRunsUntil(license: License | null, plan: Plan | null, now: D
 export function renewalRows(subscriptions: YallappSubscription[], app: { license: License | null; addons: AppAddon[] }, now: Date): RenewalRow[] {
   const sameThing = (a: YallappSubscription, b: YallappSubscription) => a.purpose === b.purpose && (a.purpose === "plan" ? a.plan === b.plan : a.appAddonId !== null && a.appAddonId === b.appAddonId);
   const running = Boolean(app.license && app.license.expiresAt.getTime() > now.getTime());
-  const state = (s: YallappSubscription): RenewalState => {
+  const endOf = (s: YallappSubscription): Date | null =>
+    s.purpose === "plan" ? planRunsUntil(app.license, s.plan, now) : (app.addons.find((a) => a.id === s.appAddonId && addonRunning(a, now))?.activeUntil ?? null);
+  const state = (s: YallappSubscription, until: Date | null): RenewalState => {
     if (isStopped(s)) {
-      const addon = s.purpose === "addon" ? app.addons.find((a) => a.id === s.appAddonId && addonRunning(a, now)) : undefined;
-      const until = s.purpose === "plan" ? planRunsUntil(app.license, s.plan, now) : (addon?.activeUntil ?? null);
       // Another subscription renews the same thing, or the app is on another plan now.
       const replaced = subscriptions.some((other) => other.id !== s.id && sameThing(other, s) && !isStopped(other) && !other.stopAskedAt) || (s.purpose === "plan" && running && !until);
       return { kind: "stopped", until, replaced };
@@ -68,7 +70,10 @@ export function renewalRows(subscriptions: YallappSubscription[], app: { license
     if (s.status === "past_due") return { kind: "failed", payUrl: s.payUrl };
     return { kind: "renews", on: s.currentPeriodEnd && s.currentPeriodEnd.getTime() > now.getTime() ? s.currentPeriodEnd : null };
   };
-  return subscriptions.map((subscription) => ({ subscription, state: state(subscription) }));
+  return subscriptions.map((subscription) => {
+    const until = endOf(subscription);
+    return { subscription, state: state(subscription, until), until };
+  });
 }
 
 /**

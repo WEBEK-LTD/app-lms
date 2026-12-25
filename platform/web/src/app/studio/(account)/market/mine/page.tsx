@@ -20,7 +20,7 @@ import { formatList } from "@/i18n";
 import { buyerLicences, type LicenceRow, type LicenceState } from "@/lib/studio-market/catalog";
 import { titleDir } from "@/lib/studio-market/title-dir";
 import { appKindId, templateFits } from "@/lib/studio-market/kinds";
-import { sampleEntries } from "@/lib/studio/sample-entries";
+import { phonesFor } from "@/lib/studio-market/phones";
 import { en as words } from "@/i18n/dashboard/studio-market";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -275,8 +275,9 @@ export default async function MyTemplatesPage({ searchParams }: PageProps<"/stud
   const moveFrom = moving?.app ?? null;
   const moveTargets = moving && moveFrom ? context.apps.filter((a) => a.id !== moveFrom.id && appKindId(a) === appKindId(moveFrom) && templateFits(moving.template, a)) : [];
 
+  const phones = await phonesFor([{ views: shown.map((r) => r.card.cover) }], now);
   return (
-    <MarketPhones pickable={{ items: {}, categories: {}, samples: sampleEntries(now) }}>
+    <MarketPhones phones={phones}>
       <div className="mk mk-page flex flex-col gap-6">
         {header}
         {done ? <Notice tone="success" icon="check_circle" role="status">{done}</Notice> : null}

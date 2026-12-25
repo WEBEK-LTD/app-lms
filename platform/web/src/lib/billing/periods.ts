@@ -113,6 +113,18 @@ export function renewingPeriodEnd(end: Date, months: number, now: Date): Date {
   return covered.getTime() > end.getTime() ? covered : end;
 }
 
+/**
+ * 298 When Stripe or PayPal charges again for a period paid now: its own
+ * length from today, whatever time the plan or add-on has left (none of it is
+ * lost: each payment adds its own). `ahead`: that day comes before what the
+ * app will have (`until`) ends, by more than the few days a renewing one runs
+ * past its period, so it's told before paying.
+ */
+export function nextCharge(months: number, until: Date | null, now: Date): { on: Date; ahead: boolean } {
+  const on = periodEnd(null, months, now);
+  return { on, ahead: until !== null && until.getTime() > on.getTime() + RENEWAL_GRACE_DAYS * 86_400_000 };
+}
+
 // The words, in English: the website, the admin and the receipts' rows.
 
 const LABEL: Record<PeriodKey, string> = { "1": "1 month", "6": "6 months", "12": "1 year", "24": "2 years", "36": "3 years", lifetime: "Lifetime" };

@@ -2709,7 +2709,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "What happens when my plan ends?",
-        a: "A plan paid by card, or monthly or yearly with PayPal, renews on its own each period until you stop renewing in your dashboard; once stopped, it runs to the end of what you paid for. Any other plan you renew from your dashboard: a payment adds its period to the end of your current plan, so no days are lost. If the plan isn't renewed, the license becomes inactive and new builds stop.",
+        a: "A plan paid by card, or monthly or yearly with PayPal, renews on its own each period until you cancel it in your dashboard; once cancelled, it runs to the end of what you paid for. Any other plan you renew from your dashboard: a payment adds its period to the end of your current plan, so no days are lost. If the plan isn't renewed, the license becomes inactive and new builds stop.",
       },
       {
         q: "Can I upload my own videos and pictures?",

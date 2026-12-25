@@ -105,6 +105,14 @@ export function houseTemplateOf(templateId: string): HouseTemplate | null {
   return houseById().get(templateId) ?? null;
 }
 
+/** 295.9 The templates of their own whose content isn't the demo's they are shown with: Maarad's boutiques, which /start makes with it. */
+const OWN_CONTENT: readonly string[] = ["clothes_maarad"];
+
+/** 295.9 Whose content a template's phones show (phones.ts): its demo's, or its own. */
+export function houseContent(t: HouseTemplate): string {
+  return OWN_CONTENT.includes(t.id) ? t.id : t.demo;
+}
+
 // ——— The design: the project /start makes from the template ———
 
 /** A demo's languages as a project started from it has them: its own, its first the main one. */

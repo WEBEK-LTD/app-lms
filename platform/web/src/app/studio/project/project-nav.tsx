@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useDashT } from "@/components/dashboard-i18n";
+import { useDashBrand, useDashT } from "@/components/dashboard-i18n";
+import { agencyTabIcon } from "@/lib/agencies/head";
 import { CommandPalette, type PaletteItem } from "./command-palette";
 
 export interface ProjectNavItem {
@@ -161,6 +162,7 @@ export function ProjectNav({
   help?: ReactNode;
 }) {
   const t = useDashT();
+  const brand = useDashBrand();
   const path = usePathname();
   const step = useSearchParams().get("step");
   const wide = useWide();
@@ -281,8 +283,9 @@ export function ProjectNav({
       <nav aria-label={label} className="sc-side">
         <div className="sc-rail">
           <Link href={home.href} className="sc-mark" aria-label={home.label} title={home.label}>
+            {/* 297.4 A white-labelled agency's client sees the agency's icon, the one of its tab. */}
             {/* eslint-disable-next-line @next/next/no-img-element -- The brand's own small SVG. */}
-            <img src="/brand/yallapp-icon-dark-rounded.svg" alt="" width={40} height={40} />
+            <img src={brand ? agencyTabIcon(brand) : "/brand/yallapp-icon-dark-rounded.svg"} alt="" width={40} height={40} />
           </Link>
           {startItems.length ? <ul>{startItems.map((item) => startLink(item))}</ul> : null}
           {startItems.length && rest.length ? <span aria-hidden="true" className="sc-rdiv" /> : null}

@@ -84,7 +84,7 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
   const viaAgency = context.client.agencyId ? (await store.getAgency(context.client.agencyId))?.status === "active" : false;
   const accounts = suspended || viaAgency || !contextCan(context, "billing") ? [] : await yallappPlanAccounts(store, encryptionKey(), context.user);
   const [plans, view, switches] = await Promise.all([getPlans(store), priceView(store, context.client), getSwitches(store)]);
-  const ways = accounts.map((a) => chooserWay(a.provider, cardPlanOptions(plans, switches, a.provider, view), text)).filter((w) => Object.keys(w.offers).length);
+  const ways = accounts.map((a) => chooserWay(a.provider, cardPlanOptions(plans, switches, a.provider, view), text, { plans, view, now: new Date() })).filter((w) => Object.keys(w.offers).length);
   const payable = ways.length > 0;
   const extras = payable ? ((await platformSetting(store, "planExtras"))?.value ?? null) : null;
   const effective = payable ? plansIn(lang, await effectivePlans(store)) : plans;

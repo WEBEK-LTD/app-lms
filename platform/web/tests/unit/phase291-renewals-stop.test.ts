@@ -341,7 +341,7 @@ describe("291 a renewal of a year or more is told 7 days before", () => {
     expect(first.mailed.map((s) => s.providerRef).sort()).toEqual(["sub_2y", "sub_year"]);
     const notices = await store.listOwnerNotices({ clientId: seed.client.id, appId: seed.appA.id, open: true, limit: 20 });
     const yearNotice = notices.find((n) => n.dedupeKey.includes(yearly.id))!;
-    expect(yearNotice).toMatchObject({ kind: "renewal_soon", linkUrl: `https://yallapp.test/dashboard/open?app=${seed.appA.id}&to=renewals` });
+    expect(yearNotice).toMatchObject({ kind: "renewal_soon", linkUrl: `https://yallapp.test/dashboard/open?app=${seed.appA.id}&to=subscription` });
     expect(yearNotice.title).toContain(new Date(days(7)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }));
     expect(yearNotice.body).toContain("$290");
     expect(yearNotice.emailedAt).not.toBeNull();

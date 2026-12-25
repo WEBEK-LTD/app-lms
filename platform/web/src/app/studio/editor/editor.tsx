@@ -44,7 +44,7 @@ import { automaticSize, backToAutomatic, byHand, sizedByHand } from "@/lib/studi
 import { DESIGN_FILE_EXTENSION, LOOK_COLOURS, designPages, designSection, fontsIn, picturesIn, readDesignFile, withoutFonts, withPictures, writeDesignFile, type DesignFile, type DesignFileFont, type DesignFilePicture, type DesignKind } from "@/lib/studio/design-file";
 import { applyWholeDesign, demoProjectLook, designName, designPageCount, designsFor, isNewDesign, makeDesign } from "@/lib/studio/designs";
 import type { OwnDesignView } from "@/lib/studio/own-designs";
-import { canvasWords, type CanvasWords } from "./canvas-words";
+import { canvasWords, type CanvasWords } from "@/lib/studio/canvas-words";
 import { DesignsGallery, type GalleryDesign } from "./designs-gallery";
 import { PublishHistory } from "./publish-history";
 import { TextStylesPanel } from "./text-styles-panel";

@@ -131,6 +131,8 @@ export const en = {
   notFoundTitle: "This page isn't here",
   notFoundText: "It may have been deleted, or the link is old. Everything else is in the menu.",
   notFoundBack: "Back to the overview",
+  // 297.2 The same while choosing an app, where there is no menu.
+  notFoundStart: "The link may be old. Choose your app again from the start.",
   // 132.71 Share the preview.
   shareTitle: "Share the preview",
   shareText: "Anyone with this link sees the app as it is here, only to look at, for {days} days: send it to your team. What you save shows there too.",
@@ -282,6 +284,7 @@ export const ar: Messages = {
   notFoundTitle: "الصفحة دي مش موجودة",
   notFoundText: "يمكن اتمسحت، أو اللينك قديم. كل حاجة تانية موجودة في القايمة.",
   notFoundBack: "ارجع للنظرة العامة",
+  notFoundStart: "يمكن اللينك قديم. اختار تطبيقك من الأول.",
   shareTitle: "شارك المعاينة",
   shareText: "أي حد معاه اللينك ده هيشوف التطبيق زي ما هو هنا، للفرجة بس، لمدة {days} أيام: ابعته لفريقك. اللي بتحفظه بيظهر فيه كمان.",
   shareLink: "اللينك اللي هتشاركه",
@@ -427,6 +430,7 @@ export const tr: Messages = {
   notFoundTitle: "Bu sayfa burada değil",
   notFoundText: "Silinmiş ya da bağlantı eski olabilir. Geri kalan her şey menüde.",
   notFoundBack: "Genel bakışa dön",
+  notFoundStart: "Bağlantı eski olabilir. Uygulamanızı baştan seçin.",
   shareTitle: "Önizlemeyi paylaşın",
   shareText: "Bu bağlantıya sahip herkes uygulamayı burada olduğu gibi, yalnızca bakmak için, {days} gün boyunca görür: ekibinize gönderin. Kaydettikleriniz orada da görünür.",
   shareLink: "Paylaşılacak bağlantı",

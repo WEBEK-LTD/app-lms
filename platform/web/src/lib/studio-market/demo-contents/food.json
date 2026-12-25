@@ -1,0 +1,56 @@
+{
+ "en": {
+  "items": {
+   "restaurants": [
+    {"id":"1","title":"Sahara Grill","subtitle":"Grill","imageUrl":"/demo-photos/cover-grill.jpg","badge":"★ 4.6"},
+    {"id":"2","title":"Forno Zamalek","subtitle":"Pizza · Desserts","imageUrl":"/demo-photos/cover-pizza.jpg","badge":"★ 4.8"},
+    {"id":"3","title":"Bayt El Koshary","subtitle":"Egyptian · Desserts","imageUrl":"/demo-photos/alexandrian-liver.jpg","badge":"★ 4.7"}
+   ]
+  },
+  "lists": {"restaurants":["1","2","3"]},
+  "rows": {
+   "dishes": [
+    {"id":"2","title":"Mixed grill","imageUrl":"/demo-photos/mixed-grill.jpg","price":"E£240"},
+    {"id":"7","title":"Kofta","imageUrl":"/demo-photos/kofta.jpg","price":"E£190"},
+    {"id":"11","title":"Shish tawook","imageUrl":"/demo-photos/shish-tawook.jpg","price":"E£150"},
+    {"id":"13","title":"Baba ghanoush","imageUrl":"/demo-photos/baba-ghanoush.jpg","price":"E£35"}
+   ]
+  }
+ },
+ "ar": {
+  "items": {
+   "restaurants": [
+    {"id":"1","title":"صحارى جريل","subtitle":"مشويات","imageUrl":"/demo-photos/cover-grill.jpg","badge":"★ 4.6"},
+    {"id":"2","title":"فورنو الزمالك","subtitle":"بيتزا · حلويات","imageUrl":"/demo-photos/cover-pizza.jpg","badge":"★ 4.8"},
+    {"id":"3","title":"بيت الكشري","subtitle":"مصري · حلويات","imageUrl":"/demo-photos/alexandrian-liver.jpg","badge":"★ 4.7"}
+   ]
+  },
+  "lists": {"restaurants":["1","2","3"]},
+  "rows": {
+   "dishes": [
+    {"id":"2","title":"مشويات مشكّلة","imageUrl":"/demo-photos/mixed-grill.jpg","price":"E£240"},
+    {"id":"7","title":"كفتة","imageUrl":"/demo-photos/kofta.jpg","price":"E£190"},
+    {"id":"11","title":"شيش طاووق","imageUrl":"/demo-photos/shish-tawook.jpg","price":"E£150"},
+    {"id":"13","title":"بابا غنوج","imageUrl":"/demo-photos/baba-ghanoush.jpg","price":"E£35"}
+   ]
+  }
+ },
+ "tr": {
+  "items": {
+   "restaurants": [
+    {"id":"1","title":"Sahara Grill","subtitle":"Izgara","imageUrl":"/demo-photos/cover-grill.jpg","badge":"★ 4.6"},
+    {"id":"2","title":"Forno Zamalek","subtitle":"Pizza · Tatlılar","imageUrl":"/demo-photos/cover-pizza.jpg","badge":"★ 4.8"},
+    {"id":"3","title":"Bayt El Koshary","subtitle":"Mısır mutfağı · Tatlılar","imageUrl":"/demo-photos/alexandrian-liver.jpg","badge":"★ 4.7"}
+   ]
+  },
+  "lists": {"restaurants":["1","2","3"]},
+  "rows": {
+   "dishes": [
+    {"id":"2","title":"Karışık ızgara","imageUrl":"/demo-photos/mixed-grill.jpg","price":"E£240"},
+    {"id":"7","title":"Köfte","imageUrl":"/demo-photos/kofta.jpg","price":"E£190"},
+    {"id":"11","title":"Şiş tavuk","imageUrl":"/demo-photos/shish-tawook.jpg","price":"E£150"},
+    {"id":"13","title":"Babagannuş","imageUrl":"/demo-photos/baba-ghanoush.jpg","price":"E£35"}
+   ]
+  }
+ }
+}

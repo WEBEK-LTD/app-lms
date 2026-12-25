@@ -531,7 +531,11 @@ const SCHOOL_ROW_TABLES = {
 export class MysqlStore implements DataStore {
   private db: Db;
 
-  constructor(pool: mysql.Pool) {
+  /** `clientsARound`: the accounts `listClients` reads at once, each round with their apps, plans and latest builds. */
+  constructor(
+    pool: mysql.Pool,
+    private readonly clientsARound = 500,
+  ) {
     this.db = drizzle({ client: pool, schema, mode: "default" });
   }
 
@@ -900,30 +904,45 @@ export class MysqlStore implements DataStore {
     if (input.ids?.length === 0) return [];
     const query = input.query?.trim();
     const pattern = query ? `%${query.replace(/[\\%_]/g, (c) => `\\${c}`)}%` : null;
-    const base = await this.run((db) =>
-      db
-        .select({ client: schema.clients, user: schema.users })
-        .from(schema.clients)
-        .innerJoin(schema.users, eq(schema.users.id, schema.clients.userId))
-        .where(
-          and(
-            input.ids ? inArray(schema.clients.id, input.ids) : undefined,
-            // 121 An account active from the start waits for activation too while it has no plan: the state is read below.
-            input.filter === "pending" ? ne(schema.clients.status, "suspended") : undefined,
-            input.filter === "active" || input.filter === "expired" ? eq(schema.clients.status, "active") : undefined,
-            pattern
-              ? or(
-                  like(schema.users.name, pattern),
-                  like(schema.users.email, pattern),
-                  like(schema.clients.whatsapp, pattern),
-                  like(schema.clients.siteUrl, pattern),
-                )
-              : undefined,
-          ),
-        )
-        .orderBy(desc(schema.clients.createdAt))
-        .limit(input.ids?.length ?? 500),
-    );
+    const { createdAt, id } = schema.clients;
+    const rows: ClientRow[] = [];
+    // 297.1 In rounds, until there are no more: an announcement, a campaign or a search has to reach the oldest account too.
+    let last: { createdAt: Date; id: string } | null = null;
+    for (;;) {
+      const after: { createdAt: Date; id: string } | null = last;
+      const base: { client: Client; user: User }[] = await this.run((db) =>
+        db
+          .select({ client: schema.clients, user: schema.users })
+          .from(schema.clients)
+          .innerJoin(schema.users, eq(schema.users.id, schema.clients.userId))
+          .where(
+            and(
+              input.ids ? inArray(id, input.ids) : undefined,
+              // 121 An account active from the start waits for activation too while it has no plan: the state is read below.
+              input.filter === "pending" ? ne(schema.clients.status, "suspended") : undefined,
+              input.filter === "active" || input.filter === "expired" ? eq(schema.clients.status, "active") : undefined,
+              pattern
+                ? or(
+                    like(schema.users.name, pattern),
+                    like(schema.users.email, pattern),
+                    like(schema.clients.whatsapp, pattern),
+                    like(schema.clients.siteUrl, pattern),
+                  )
+                : undefined,
+              after ? or(lt(createdAt, after.createdAt), and(eq(createdAt, after.createdAt), lt(id, after.id))) : undefined,
+            ),
+          )
+          .orderBy(desc(createdAt), desc(id))
+          .limit(this.clientsARound),
+      );
+      rows.push(...(await this.clientRows(base, input)));
+      if (base.length < this.clientsARound) return rows;
+      last = base[base.length - 1]!.client;
+    }
+  }
+
+  /** Accounts with their apps, each app's plan and latest build, in the order given; without those of another state than the filter's. */
+  private async clientRows(base: { client: Client; user: User }[], input: { filter: ClientFilter; now: Date }): Promise<ClientRow[]> {
     if (base.length === 0) return [];
     const ids = base.map((row) => row.client.id);
     const [appRows, licenseRows] = await Promise.all([
@@ -4043,13 +4062,21 @@ export class MysqlStore implements DataStore {
     )) as YallappSubscription[];
   }
 
-  async listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; limit: number }): Promise<YallappSubscription[]> {
+  async listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; raised?: boolean; limit: number }): Promise<YallappSubscription[]> {
     const t = schema.yallappSubscriptions;
+    const first = schema.planPayments;
+    // Its first period ends within its months (and a few days: a month has up to 31).
+    const raised = input.raised
+      ? and(
+          sql`${t.currentPeriodEnd} <= DATE_ADD(${t.createdAt}, INTERVAL (${t.months} * 31 + 3) DAY)`,
+          sql`EXISTS (SELECT 1 FROM ${first} WHERE ${first.id} = ${t.firstPaymentId} AND ${first.amountCents} < ${t.amountCents})`,
+        )
+      : undefined;
     return (await this.run((db) =>
       db
         .select()
         .from(t)
-        .where(and(eq(t.status, "active"), eq(t.cancelAtPeriodEnd, false), inArray(t.months, input.months as PeriodMonths[]), gt(t.currentPeriodEnd, input.from), lte(t.currentPeriodEnd, input.to)))
+        .where(and(eq(t.status, "active"), eq(t.cancelAtPeriodEnd, false), inArray(t.months, input.months as PeriodMonths[]), gt(t.currentPeriodEnd, input.from), lte(t.currentPeriodEnd, input.to), raised))
         .orderBy(asc(t.currentPeriodEnd))
         .limit(input.limit),
     )) as YallappSubscription[];

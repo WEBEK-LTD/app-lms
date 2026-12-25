@@ -227,7 +227,8 @@ describe("295.7 on the market", () => {
       const { look, defaultLang } = cards.find((c) => c.id === v.templateId)!.cover!;
       for (const p of v.file.pages) {
         const html = renderToStaticMarkup(createElement(StudioView, { page: p.studio, lang: "tr", defaultLang, dark: false, look, pickable, words }));
-        if (p.studio.screen) expect(html, `${v.id} ${p.slug}`).not.toContain(`>${p.studio.screen}<`);
+        // (An icon may have the screen's name, as the settings' does.)
+        if (p.studio.screen) expect(html.replace(/<span class="material-symbols-rounded"[^>]*>[^<]*<\/span>/g, ""), `${v.id} ${p.slug}`).not.toContain(`>${p.studio.screen}<`);
         // The Cars page lists cars, and Saved the ones a person kept.
         if (p.studio.screen === "showroom_cars" || p.studio.screen === "showroom_saved") expect(html, `${v.id} ${p.slug}`).toContain('data-studio-screen-entries="6"');
       }

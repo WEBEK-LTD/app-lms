@@ -43,7 +43,9 @@ export function UsageSection({
   apps: AccountAppRow[];
 }) {
   const { t, num, lang } = text;
-  const amount = (row: UsageRow, value: number) => (row.key === "storage" ? formatBytes(value) : num(value));
+  // A size keeps its own order inside an Arabic sentence: "0 B من 20 GB", never "GB من 20 B 0".
+  const size = (bytes: number) => (lang === "ar" ? `\u2066${formatBytes(bytes)}\u2069` : formatBytes(bytes));
+  const amount = (row: UsageRow, value: number) => (row.key === "storage" ? size(value) : num(value));
   // 132.134 The premium kit: one card, the limits as figures with their bars, what's included and the account's apps folded.
   return (
     <section aria-labelledby="h-usage" className={`${kit.card} flex min-w-0 flex-col gap-6 p-5 sm:p-8`}>

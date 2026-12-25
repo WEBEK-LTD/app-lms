@@ -4879,7 +4879,7 @@ export type OwnerNoticeKind =
   | "addon_ends_7"
   // 134 A connected store's payment in the app whose order the platform refused (one per payment).
   | "store_order_attention"
-  // 291 A plan or add-on of 12, 24 or 36 months renews on its own in 7 days (`renewal_soon:<subscription>:<period end>`).
+  // 291 A plan or add-on of 12, 24 or 36 months renews on its own in 7 days, 298 or a shorter one for the first time in full after a coupon (`renewal_soon:<subscription>:<period end>`).
   | "renewal_soon";
 
 export interface OwnerNotice {

@@ -447,6 +447,8 @@ test("101 the client picks a header and its buttons, and the app gets them", asy
 });
 
 test("103R the team offers a Studio plan; the client makes a Studio project apart from the regular apps, designs it and publishes it", async () => {
+  // The longest of them all: about 50 s on a quiet machine, a little under a test's usual minute.
+  test.setTimeout(120_000);
   // 103R.2 Studio's plans are their own family, offered when the team turns them on.
   await admin.goto("/admin/plans?family=studio");
   await expect(admin.locator('[data-studio-plan="studio_1"]')).toContainText("Not offered");
