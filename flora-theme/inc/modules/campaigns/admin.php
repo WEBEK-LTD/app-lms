@@ -476,7 +476,7 @@ function yf_cmp_admin_assets( $view, $tab ) {
 		}
 		$data['words']   += yf_cmp_screen_words() + yf_cmp_import_words();
 		$data['plurals'] += yf_cmp_screen_plurals() + yf_cmp_import_plurals();
-		$data['icons']    = yf_cmp_icons( array( 'x', 'search', 'check', 'triangle-alert', 'circle-check', 'info', 'arrow-left', 'arrow-right', 'bar-chart', 'bookmark', 'clipboard-list', 'click', 'clock', 'copy', 'download', 'ellipsis', 'file-up', 'folder', 'folder-plus', 'layout-dashboard', 'leave', 'list', 'mail', 'mail-open', 'mail-send', 'palette', 'pause', 'pencil', 'play', 'plus', 'refresh-cw', 'repeat-event', 'send-later', 'shopping-bag', 'smartphone', 'trash-2', 'type', 'user-plus', 'users' ) );
+		$data['icons']    = yf_cmp_icons( array( 'x', 'search', 'check', 'triangle-alert', 'circle-check', 'info', 'arrow-left', 'arrow-right', 'bar-chart', 'bookmark', 'clipboard-list', 'click', 'clock', 'copy', 'download', 'ellipsis', 'file-up', 'folder', 'folder-plus', 'laptop', 'leave', 'list', 'mail', 'mail-open', 'mail-send', 'palette', 'pause', 'pencil', 'play', 'plus', 'refresh-cw', 'repeat-event', 'send-later', 'shopping-bag', 'smartphone', 'trash-2', 'type', 'user-plus', 'users' ) );
 		wp_enqueue_script( 'yf-admin-campaigns', yf_asset( 'js/admin-campaigns.js' ), array( 'yf-mail-import' ), YF_VERSION, true );
 	}
 	wp_add_inline_script( 'yf-mail-kit', 'window.yfCmp=' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES ) . ';', 'before' );
@@ -643,10 +643,12 @@ function yf_cmp_screen_words() {
 		/* translators: %s: name of the email */
 		'delete_email'       => __( 'Delete “%s”?', 'yalla-flora' ),
 		'delete_draft'       => __( 'This draft goes away for good.', 'yalla-flora' ),
-		'delete_sent'        => __( 'Its results go away too. The people who received it keep the email, and its links keep working only as long as it exists.', 'yalla-flora' ),
+		'delete_sent'        => __( 'Its results go away too. The people who received it keep the email, but its links will only open your home page.', 'yalla-flora' ),
 		'stop_title'         => __( 'Stop this email?', 'yalla-flora' ),
 		/* translators: 1: how many received it, 2: how many are left */
 		'stop_text'          => __( '%1$s people already have it. The other %2$s will not receive it, and it cannot be started again.', 'yalla-flora' ),
+		/* translators: 1: how many have it, 2: how many were meant to */
+		'stopped_at'         => __( 'stopped at %1$s of %2$s', 'yalla-flora' ),
 		/* translators: 1: name of the email, 2: how many people */
 		'sent_all'           => __( '“%1$s” has reached %2$s people.', 'yalla-flora' ),
 		'every_week'         => __( 'Every week', 'yalla-flora' ),

@@ -67,6 +67,7 @@
 .yc-nums div{display:grid;gap:4px;align-content:start}
 .yc-nums dt{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .yc-nums dd{margin:0;font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.yc-nums dd small{color:var(--mut);font-size:12.5px;font-weight:600}
 .yc-nums .yc-bar{block-size:4px}
 .yc-leaves{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:var(--mut);font-size:13px}
 .yc-leaves b{color:var(--ink);font-size:16px;font-weight:700}
@@ -359,7 +360,8 @@ button.yc-person{cursor:pointer}button.yc-person:hover b,.yc-person a:hover b{te
  .yc-plot{overflow-x:auto;overflow-y:hidden;padding-inline-start:36px;scrollbar-width:none}
  .yc-flower{flex:0 0 62px}.yc-lineat{inset-inline-start:36px}
  .yc-way{flex-direction:column;text-align:center;align-items:center}
- .yc-tiles{grid-template-columns:1fr 1fr}
+ .yc-tiles{grid-template-columns:1fr 1fr}.yc-tiles>:last-child:nth-child(odd){grid-column:1/-1}
+ .yc-time>header .yl-h2{flex-basis:100%}.yc-time>header .yl-btn{margin-inline-start:auto}
  .yc-tile b{font-size:28px}
  .yc-pair{grid-template-columns:1fr}
  .yc-looks:not(.is-side){flex-wrap:nowrap;overflow-x:auto;margin-inline:-28px;padding-inline:28px;scrollbar-width:none;max-inline-size:100vw}

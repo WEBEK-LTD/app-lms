@@ -120,13 +120,14 @@ function yf_cmp_unsub_flower( array $s ) {
 		for ( $n = 0; $n < $r[0]; $n++ ) {
 			++$i;
 			$a    = $r[2] + 360 / $r[0] * $n + ( $dice( $i, 1 ) - 0.5 ) * 12;
+			$base = yf_cmp_unsub_shade( $r[3], $s['accent'] );
 			$out .= sprintf(
 				'<i style="--a:%.1Fdeg;--s:%.3F;--c:%s;--k:%s;--x:%.1Fvw;--u:%.1Fvh;--t:%ddeg;--d:%.2Fs;--l:%.2Fs"><b></b></i>',
 				$a,
 				$r[1] * ( 0.94 + 0.12 * $dice( $i, 2 ) ),
-				$r[3],
-				yf_cmp_unsub_shade( $r[3] ),
-				( $dice( $i, 3 ) - 0.5 ) * 64,
+				yf_cmp_unsub_over( $r[3], $base ),
+				$base,
+				( $dice( $i, 3 ) - 0.5 ) * 54,
 				$dice( $i, 4 ) * 7,
 				(int) ( ( $dice( $i, 5 ) - 0.5 ) * 620 ),
 				0.15 + ( 4 - $k ) * 0.1 + $dice( $i, 6 ) * 2.2,
@@ -140,18 +141,46 @@ function yf_cmp_unsub_flower( array $s ) {
 		$q     = 4.5 * sqrt( $n + 0.7 );
 		$dots .= sprintf( '<circle cx="%.1F" cy="%.1F" r="%.1F"/>', 40 + $q * cos( $t ), 40 + $q * sin( $t ), 2.7 - $n * 0.034 );
 	}
-	return '<div class="stem"></div><div class="f">' . $out . '<svg viewBox="0 0 80 80">' . $dots . '</svg></div>';
+	$cup = '';
+	for ( $n = 0; $n < 5; $n++ ) { // What holds the petals: seen once they are gone.
+		$cup .= '<g transform="rotate(' . ( 72 * $n + 20 ) . ' 40 40)"><path d="M40 40C27 31 27 11 41 -4C52 12 52 31 40 40Z"/><path class="rib" d="M40 34C39 22 40 10 41 1"/></g>';
+	}
+	return '<div class="stem"></div><div class="f">' . $out . '<svg viewBox="0 0 80 80" overflow="visible"><defs><radialGradient id="dome" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#eef0b4"/><stop offset=".62" stop-color="#c6d492"/><stop offset="1" stop-color="#93ad74"/></radialGradient></defs><g class="cup">' . $cup . '<circle cx="40" cy="40" r="25" fill="url(#dome)"/></g><g class="dots">' . $dots . '</g></svg></div>';
 }
 
 /**
- * The shade a petal has at its base: its own colour, deeper and warmer.
+ * The shade a petal has at its base: its own colour, on its way to the accent.
  *
- * @param string $hex Colour.
+ * @param string $hex    Colour of the petal.
+ * @param string $accent Accent.
  * @return string #rrggbb.
  */
-function yf_cmp_unsub_shade( $hex ) {
+function yf_cmp_unsub_shade( $hex, $accent ) {
+	$p = yf_cmp_rgb( $hex );
+	$c = yf_cmp_rgb( yf_cmp_mix( $hex, $accent, 66 ) );
+	foreach ( $c as $i => $v ) {
+		$c[ $i ] = (int) min( $p[ $i ], $v * 0.93 ); // Never lighter than the petal itself.
+	}
+	return sprintf( '#%02x%02x%02x', $c[0], $c[1], $c[2] );
+}
+
+/**
+ * The colour to lay over a base so that both together give the petal's own.
+ * The page blends base, colour and the grey petal with "screen" and
+ * "hard-light": the grey then runs from the base, through the petal's
+ * colour, to white.
+ *
+ * @param string $hex  Colour wanted.
+ * @param string $base Base.
+ * @return string #rrggbb.
+ */
+function yf_cmp_unsub_over( $hex, $base ) {
 	$c = yf_cmp_rgb( $hex );
-	return sprintf( '#%02x%02x%02x', (int) ( $c[0] * 0.6 + 30 ), (int) ( $c[1] * 0.52 + 6 ), (int) ( $c[2] * 0.55 + 16 ) );
+	$b = yf_cmp_rgb( $base );
+	foreach ( $c as $i => $v ) {
+		$c[ $i ] = (int) round( max( 0, $v - $b[ $i ] ) / max( 1, 255 - $b[ $i ] ) * 255 );
+	}
+	return sprintf( '#%02x%02x%02x', $c[0], $c[1], $c[2] );
 }
 
 /**
@@ -228,8 +257,10 @@ body{margin:0;min-height:100vh;overflow-x:hidden;color:<?php echo $on['ink']; ?>
 .sky{position:absolute;inset:0;min-height:100vh;overflow:hidden;background:radial-gradient(circle at var(--cx) var(--cy),<?php echo $s['paper']; ?>,transparent min(74vh,62vw)),linear-gradient(180deg,transparent 72%,<?php echo $s['tint']; ?>66)}
 .f{position:absolute;left:var(--cx);top:var(--cy);width:0;height:0}
 .f i{position:absolute;width:calc(var(--f)*var(--s));height:calc(var(--f)*var(--s));left:calc(var(--f)*var(--s)*-.507);top:calc(var(--f)*var(--s)*-.87);transform-origin:50.7% 87%;transform:rotate(var(--a))}
-.f b{display:block;width:100%;height:100%;background:linear-gradient(var(--k),var(--k)),var(--c) url(<?php echo $pic; ?>) .35% .5%/408% 306%;background-blend-mode:lighten,hard-light;-webkit-mask:url(<?php echo $pic; ?>) 0 0/400% 300%;mask:url(<?php echo $pic; ?>) 0 0/400% 300%}
+.f b{display:block;width:100%;height:100%;background:linear-gradient(var(--k),var(--k)),var(--c) url(<?php echo $pic; ?>) .35% .5%/408% 306%;background-blend-mode:screen,hard-light;-webkit-mask:url(<?php echo $pic; ?>) 0 0/400% 300%;mask:url(<?php echo $pic; ?>) 0 0/400% 300%}
 .f svg{position:absolute;width:calc(var(--f)*.17);left:calc(var(--f)*-.085);top:calc(var(--f)*-.085);fill:<?php echo yf_cmp_mix( $s['petal'][1], '#ffcf6b', 62 ); ?>}
+.cup{display:none}.cup path{fill:#7fa873}.cup .rib{fill:none;stroke:#a9c79a;stroke-width:1.1;stroke-linecap:round}
+.left .cup{display:inline;transform-origin:50% 50%}.left .dots{fill:#f0b548}
 .stem{position:absolute;left:var(--cx);top:var(--cy);width:max(5px,calc(var(--f)*.012));height:120vh;margin-inline-start:-3px;background:linear-gradient(90deg,#6f9a6a,#a9c79a 45%,#5d8560);border-radius:9px;transform-origin:50% 0;transform:rotate(<?php echo $s['rtl'] ? '-2.5' : '2.5'; ?>deg)}
 .w{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;gap:40px;width:min(52vw,760px);padding:clamp(24px,4.4vw,64px) clamp(24px,5vw,84px)}
 .shop{align-self:flex-start;color:inherit;font:<?php echo (int) $s['tb']; ?> 17px/1.3 <?php echo $s['tf']; ?>;text-decoration:none}
@@ -254,6 +285,9 @@ button:active,.go:active{transform:none}
 .shop{position:absolute;top:18px;inset-inline-start:24px}
 .do{gap:10px 22px}
 .stem{-webkit-mask:linear-gradient(#000 min(50vw,29vh),transparent min(72vw,42vh));mask:linear-gradient(#000 min(50vw,29vh),transparent min(72vw,42vh))}
+.left .w{padding-top:calc(var(--cy) + 76px);padding-bottom:max(150px,21vh)}
+.left .stem{-webkit-mask:linear-gradient(#000 40px,transparent 21vh);mask:linear-gradient(#000 40px,transparent 21vh)}
+.left .f i{transform:translate(var(--x),calc(var(--floor) - var(--u)*.6 + 3vh)) rotate(calc(var(--a) + var(--t))) scale(.72)}
 }
 @media (prefers-reduced-motion:no-preference){
 .w>div>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}.w p{animation-delay:.08s}.w .do{animation-delay:.16s}
@@ -263,6 +297,7 @@ button:active,.go:active{transform:none}
 .left.now .f i{animation:fall var(--l) cubic-bezier(.45,.05,.6,.98) backwards;animation-delay:var(--d)}
 .left.now .f b{animation:turn var(--l) ease-in-out backwards;animation-delay:var(--d)}
 .left:not(.now) .f i,.left:not(.now) .f b{animation:none}
+.left.now .cup{animation:cup 1s 2.1s cubic-bezier(.2,.8,.2,1) backwards}
 .back .f i{animation:home calc(var(--l)*.72) cubic-bezier(.3,.1,.2,1) backwards;animation-delay:calc((1 - var(--s))*.9s)}
 }
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
@@ -271,6 +306,7 @@ button:active,.go:active{transform:none}
 @keyframes sway{from{transform:rotate(-1.4deg) scale(.985)}to{transform:rotate(1.6deg) scale(1.02)}}
 @keyframes fall{0%{transform:rotate(var(--a))}14%{transform:translateY(-1.2vh) rotate(calc(var(--a) + 5deg))}46%{transform:translate(calc(var(--x)*.72),calc(var(--floor)*.34)) rotate(calc(var(--a) + var(--t)*.5))}}
 @keyframes turn{0%{transform:none}30%{transform:rotateY(64deg) rotateX(14deg)}58%{transform:rotateY(-46deg) rotateX(38deg)}80%{transform:rotateY(22deg) rotateX(30deg)}}
+@keyframes cup{from{opacity:0;transform:scale(.55) rotate(-24deg)}}
 @keyframes home{from{transform:translate(var(--x),calc(var(--floor) - var(--u) - 2vh)) rotate(calc(var(--a) + var(--t)))}55%{transform:translate(calc(var(--x)*.4),calc(var(--floor)*.2)) rotate(calc(var(--a) + var(--t)*.35))}}
 </style>
 </head>

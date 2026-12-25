@@ -366,7 +366,7 @@
 					body.appendChild(h('dl', { cls: 'yc-nums' }, [
 						figure(t('opened'), K.percent(n.opened, n.sent), n.opened, n.sent),
 						figure(t('clicked'), K.percent(n.clicked, n.sent), n.clicked, n.sent),
-						n.orders ? h('div', {}, [h('dt', { text: tn('orders', n.orders) }), h('dd', { text: n.revenue || num(n.orders) })]) : h('div', {}, [h('dt', { text: t('delivered') }), h('dd', { text: num(n.sent) })])
+						n.orders ? h('div', {}, [h('dt', { text: tn('orders', n.orders) }), h('dd', { text: n.revenue || num(n.orders) })]) : h('div', {}, [h('dt', { text: t('delivered') }), h('dd', {}, [num(n.sent), n.status === 'canceled' && n.total > n.sent ? h('small', { text: ' / ' + num(n.total) }) : null])])
 					]));
 				}
 			};
@@ -598,7 +598,7 @@
 			} }, [icon('ellipsis', 18)]);
 			K.add(K.empty(head), [
 				h('a', { cls: 'yc-back', href: K.safeUrl(C.urls.list) }, [icon('arrow-left', 17), t('all_emails')]),
-				h('div', { cls: 'yc-title' }, [h('h1', { cls: 'yl-h1', text: c.name }), h('div', { cls: 'yc-tags' }, [pill(c), c.repeats ? h('span', { cls: 'yl-tag' }, [icon('repeat-event', 14), t('every_' + c.repeats)]) : null]), h('p', { cls: 'yl-mut', text: [c.when, c.who].filter(Boolean).join(' · ') })]),
+				h('div', { cls: 'yc-title' }, [h('h1', { cls: 'yl-h1', text: c.name }), h('div', { cls: 'yc-tags' }, [pill(c), c.repeats ? h('span', { cls: 'yl-tag' }, [icon('repeat-event', 14), t('every_' + c.repeats)]) : null]), h('p', { cls: 'yl-mut', text: [c.when, c.who, c.status === 'canceled' && c.total > c.sent ? t('stopped_at', num(c.sent), num(c.total)) : ''].filter(Boolean).join(' · ') })]),
 				h('div', { cls: 'yc-row' }, [
 					c.status === 'sending' ? h('button', { type: 'button', cls: 'yl-btn', onclick: function () {
 						d2.act('pause');

@@ -373,7 +373,7 @@
 	}
 
 	function people() {
-		var a = S.audience, src = null, seq = 0, box = h('div', { cls: 'ys-wrap' }), left = h('div', { cls: 'ys-main' }), sun = sunflower(), big = h('b', { cls: 'ys-big', text: '0' }), word = h('span'), facts = h('ul', { cls: 'ys-facts' }), some = h('div', { cls: 'ys-some' }), side, was = 0;
+		var a = S.audience, src = null, seq = 0, box = h('div', { cls: 'ys-wrap' }), left = h('div', { cls: 'ys-main' }), sun = sunflower(), big = h('b', { cls: 'ys-big', text: '0' }), word = h('span'), whom = h('em', { dir: 'auto' }), facts = h('ul', { cls: 'ys-facts' }), some = h('div', { cls: 'ys-some' }), side, was = 0;
 
 		function has(w) {
 			return a.who.indexOf(w) > -1;
@@ -417,6 +417,7 @@
 			K.countUp(big, r.n, null, was);
 			was = r.n;
 			word.textContent = tn('receive', r.n);
+			whom.textContent = r.says || '';
 			sun.grow(r.n, langs);
 			if (keys.length > 1) {
 				keys.forEach(function (l, i) {
@@ -721,7 +722,7 @@
 			}, K.wrong);
 		}
 
-		side = h('aside', { cls: 'ys-aside ys-count', 'aria-live': 'polite' }, [sun, h('div', { cls: 'ys-total' }, [big, word]), facts, some, h('button', { type: 'button', cls: 'yl-btn brand lg wide', onclick: function () {
+		side = h('aside', { cls: 'ys-aside ys-count', 'aria-live': 'polite' }, [sun, h('div', { cls: 'ys-total' }, [big, word, whom]), facts, some, h('button', { type: 'button', cls: 'yl-btn brand lg wide', onclick: function () {
 			step('send');
 		} }, [h('span', { text: t('to_send') }), icon('arrow-right', 18)])]);
 		word.textContent = tn('receive', 0);
