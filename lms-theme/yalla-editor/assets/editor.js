@@ -17,7 +17,7 @@
   var DEFS = B.defs, CON = DEFS.__container;
   var DEV = { d: '', t: '__t', m: '__m' };
   var S = {
-    data: clone(B.data), sel: null, device: 'd', view: 'widgets', tab: 'content', open: {},
+    data: tidy(clone(B.data)), sel: null, device: 'd', view: 'widgets', tab: 'content', open: {},
     dirty: false, undo: [], redo: [], saving: false, drag: null, frame: null, doc: null, nav: false,
     history: B.history || [], status: B.post.status, title: B.post.title
   };
@@ -52,6 +52,28 @@
     return h('button', { type: 'button', cls: 'ye-ib' + (cls ? ' ' + cls : ''), 'aria-label': label, title: label, onclick: fn }, [ui(icon)]);
   }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  /* PHP writes an empty map as []. Settings put on such a list are dropped when
+   * the page is sent back, so every tree that comes in gets real maps. */
+  function tidy(data) {
+    (function walk(list) {
+      (Array.isArray(list) ? list : []).forEach(function (n) {
+        if (!n || typeof n !== 'object') return;
+        if (!n.s || Array.isArray(n.s)) n.s = {};
+        Object.keys(n.s).forEach(function (k) {
+          if (Array.isArray(n.s[k])) n.s[k] = n.s[k].map(function (r) { return Array.isArray(r) && !r.length ? {} : r; });
+        });
+        if (n.c) walk(n.c);
+      });
+    })(data && data.els);
+    if (data && Array.isArray(data.page)) data.page = {};
+    return data;
+  }
+  // A tree in one line, to compare two: the order of the settings and the empty ones do not count.
+  function gist(v) {
+    if (Array.isArray(v)) return '[' + v.map(gist).join() + ']';
+    if (!v || typeof v !== 'object') return JSON.stringify(String(v));
+    return '{' + Object.keys(v).filter(function (k) { return k === 'c' || k === 's' || !blank(v[k]); }).sort().map(function (k) { return k + ':' + gist(v[k]); }).join() + '}';
+  }
   function uid() { uidN++; return (Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 5) + uidN.toString(36)).slice(0, 10); }
   function blank(v) { return v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length) || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length); }
   function api(method, path, body) {
@@ -669,6 +691,7 @@
     var raw = storeGet('yalla-editor-clip'), node;
     try { node = JSON.parse(raw || 'null'); } catch (e) { node = null; }
     if (!node || (node.t !== 'c' && !DEFS[node.w])) return;
+    tidy({ els: [node] });
     node = reid(node);
     var f = S.sel && find(S.sel);
     if (f && f.node.t === 'c' && node.t === 'w') insert(node, f.node, f.node.c.length);
@@ -1893,7 +1916,7 @@
       wrap.appendChild(h('div', { cls: 'ye-hist' }, [
         h('span', {}, [h('strong', { text: v.when }), h('small', { cls: 'ye-mut', text: v.who })]),
         h('button', { type: 'button', cls: 'ye-btn', text: __('Open', 'yalla'), onclick: function () {
-          api('GET', 'history/item', { post: B.post.id, i: v.i }).then(function (d) { remember(); S.data = d; S.sel = null; renderAll(); say(__('That version is on the page. Save to keep it.', 'yalla')); }).catch(function (e) { say((e && e.message) || __('Not found.', 'yalla'), true); });
+          api('GET', 'history/item', { post: B.post.id, i: v.i }).then(function (d) { remember(); S.data = tidy(d); S.sel = null; renderAll(); say(__('That version is on the page. Save to keep it.', 'yalla')); }).catch(function (e) { say((e && e.message) || __('Not found.', 'yalla'), true); });
         } })
       ]));
     });
@@ -2078,14 +2101,20 @@
     saveBtn.disabled = true; draftBtn.disabled = true;
     say(__('Saving…', 'yalla'), false, true);
     saveBtn.classList.add('is-busy');
+    var sent = JSON.stringify([S.data, S.title]);
     api('POST', 'save', { post: B.post.id, data: S.data, status: st || '', title: S.title }).then(function (r) {
       S.saving = false; saveBtn.disabled = false; draftBtn.disabled = false; saveBtn.classList.remove('is-busy');
       S.status = r.status || S.status; S.history = r.history || S.history; B.post.built = true;
       if (r.link) B.post.link = r.link;
-      // Ids the server changed (rare) come back in the data.
-      var before = JSON.stringify(S.data.els), after = JSON.stringify(r.data && r.data.els);
-      if (r.data && before !== after) { S.data = r.data; renderAll(); }
-      dirty(false); saveLabel();
+      // What the server changed (rare: an id, a value it cleaned) comes back in the data, and the panel is
+      // drawn again on it. Words written while it was saving stay, and still have to be saved.
+      var same = JSON.stringify([S.data, S.title]) === sent;
+      if (r.data && same && gist(tidy(r.data).els) !== gist(S.data.els)) {
+        S.data = r.data;
+        if (S.sel && !find(S.sel)) S.sel = null;
+        renderAll(); panel();
+      }
+      dirty(!same); saveLabel();
       say(st === 'draft' ? __('Draft saved.', 'yalla') : (S.status === 'publish' ? __('Saved. The page is live.', 'yalla') : __('Saved.', 'yalla')));
       if (S.view === 'history') panel();
     }).catch(function (e) {
