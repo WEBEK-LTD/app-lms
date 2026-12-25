@@ -53,11 +53,11 @@ export interface PremiumProps {
   editing: boolean;
 }
 
-/** The premium cards' colours as the app has them (`PremiumTones`): from its palette, by night the template's own cards' too. */
-export function tones(props: Pick<PremiumProps, "dark" | "brand" | "accent" | "pageColours">) {
+/** The premium cards' colours as the app has them (`PremiumTones`): from its palette, by night the template's own cards' too; the words in the element's own colour where it has one, its small print quieter. */
+export function tones(props: Pick<PremiumProps, "dark" | "brand" | "accent" | "pageColours" | "color">) {
   const { dark } = props;
   const p = appPalette(dark, props.brand, props.accent ?? null, props.pageColours);
-  return { card: p.surface, edge: p.border, ink: p.text, muted: p.textSecondary, track: dark ? "rgba(255,255,255,0.12)" : "rgba(14,13,36,0.08)", gold: p.star, accent: p.accent };
+  return { card: p.surface, edge: p.border, ink: props.color ?? p.text, muted: props.color ? alpha(props.color, 0.7) : p.textSecondary, track: dark ? "rgba(255,255,255,0.12)" : "rgba(14,13,36,0.08)", gold: p.star, accent: p.accent };
 }
 
 /** A soft, wide shadow for the premium cards. */

@@ -37,7 +37,7 @@ class _PremiumPricingState extends ConsumerState<PremiumPricing> {
   Widget build(BuildContext context) {
     final node = widget.node;
     final premium = node.premium;
-    final tones = PremiumTones.of(context, dark: widget.dark);
+    final tones = PremiumTones.of(context, dark: widget.dark, node: node);
     final l10n = context.l10n;
     final switchable = premium?.yearly ?? false;
     final yearly = switchable && _yearly;

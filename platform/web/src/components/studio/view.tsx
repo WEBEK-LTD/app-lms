@@ -272,6 +272,9 @@ function withSchoolData(props: ViewProps, news: readonly string[] | undefined, f
   return body === props.page.body ? props : { ...props, page: { ...props.page, body } };
 }
 
+/** 295.10 The app's cards, lines and words in this look, for the parts drawn without a design of their own. */
+const paletteOf = (look: StudioLook, dark: boolean) => appPalette(dark, look.brand, look.accent ?? null, look.pageColours);
+
 export function StudioView(givenProps: ViewProps) {
   // 165 The story elements from Dashboard › Stories show its stories, as the app does now.
   const storied = withDashboardStories(givenProps.page, givenProps.pickable?.stories, givenProps.lang, givenProps.defaultLang, new Date());
@@ -513,9 +516,7 @@ function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
             ? dark
               ? "rgba(20,24,22,0.55)"
               : "rgba(255,255,255,0.6)"
-            : dark
-              ? "#22203A"
-              : "#FFFFFF");
+            : paletteOf(look, dark).surface);
   const labels = style.labels ?? "always";
   const middleOf = tabs.length % 2 === 1 && tabs.length >= 3 ? (tabs.length - 1) / 2 : -1;
   // 131.22 The petal: the middle tab is always its raised bloom, as the notch's button.
@@ -1140,7 +1141,8 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         const cats = ((n.source ? p.pickable.categories[n.source] : undefined) ?? []).filter((c) => !c.parent_id).slice(0, 6);
         const names = cats.length ? cats.map((c) => c.name) : ["[1]", "[2]", "[3]"];
         // 112.4 Tiles, pictures in a grid, or round pictures in a row; a category without a picture shows a colour.
-        const shades = dark ? ["#2A2742", "#33304F", "#3B3858"] : ["#F3E3C3", "#E8EEF6", "#F6E3E7"];
+        const app = paletteOf(look, dark);
+        const shades = app.placeholders;
         // 295.9 Its photo, as the app shows it.
         const photo = (i: number) =>
           cats[i]?.image_url ? (
@@ -1151,7 +1153,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
           return (
             <span data-studio-categories={n.style} style={{ display: "grid", gridTemplateColumns: `repeat(${n.style === "pictures" ? (n.columns ?? 2) : 2}, minmax(0, 1fr))`, gap: 10 }}>
               {names.map((name, i) => (
-                <span key={i} style={{ position: "relative", borderRadius: 14, background: shades[i % 3], aspectRatio: n.style === "pictures" ? "1 / 1" : undefined, padding: n.style === "tiles" ? 14 : 0, overflow: "hidden", display: "flex", alignItems: "flex-end" }}>
+                <span key={i} style={{ position: "relative", borderRadius: 14, background: shades[i % shades.length], aspectRatio: n.style === "pictures" ? "1 / 1" : undefined, padding: n.style === "tiles" ? 14 : 0, overflow: "hidden", display: "flex", alignItems: "flex-end" }}>
                   {n.style === "pictures" ? photo(i) : null}
                   <span style={n.style === "pictures" ? { position: "relative", width: "100%", padding: "18px 10px 8px", background: "linear-gradient(transparent, rgba(0,0,0,0.55))", color: "#FFFFFF", fontWeight: 700, fontSize: 13 } : { fontWeight: 700, fontSize: 14 }}>{name}</span>
                 </span>
@@ -1163,17 +1165,18 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
             <span data-studio-categories="circles" style={{ display: "flex", gap: 12, overflow: "hidden" }}>
               {names.map((name, i) => (
                 <span key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, flex: "0 0 auto", width: 68 }}>
-                  <span style={{ position: "relative", overflow: "hidden", width: 64, height: 64, borderRadius: "50%", background: shades[i % 3], border: cats[i]?.image_url ? undefined : `2px solid ${i === 0 ? look.brand : "transparent"}` }}>{photo(i)}</span>
+                  <span style={{ position: "relative", overflow: "hidden", width: 64, height: 64, borderRadius: "50%", background: shades[i % shades.length] }}>{photo(i)}</span>
                   <span style={{ fontSize: 11, fontWeight: 600, textAlign: "center", maxWidth: 68, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{name}</span>
                 </span>
               ))}
             </span>
           );
         return (
-          <span style={{ display: "flex", gap: 6, fontSize: 12, overflow: "hidden" }}>
+          <span data-studio-categories="chips" style={{ display: "flex", gap: 8, overflow: "hidden" }}>
             {names.map((name, i) => (
-              <span key={i} style={{ background: i === 0 ? look.brand : dark ? "#2A2742" : "#EFE8D8", color: i === 0 ? inkOn(look.brand) : undefined, padding: "5px 12px", borderRadius: 999, fontWeight: i === 0 ? 700 : 400, whiteSpace: "nowrap" }}>
-                {name}
+              // The app's chip for a place to go to: a card's colour with a hairline, none of them chosen.
+              <span key={i} style={{ flex: "0 0 auto", display: "inline-flex", alignItems: "center", height: 40, boxSizing: "border-box", padding: "0 16px", borderRadius: 999, border: `1px solid ${app.border}`, background: app.surface, color: app.text, fontSize: 14, whiteSpace: "nowrap" }}>
+                <bdi>{name}</bdi>
               </span>
             ))}
           </span>
@@ -1181,18 +1184,20 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       }
       case "items":
         return Items(p);
-      case "form":
+      case "form": {
+        const app = paletteOf(look, dark);
         return (
           <span style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {(n.form?.fields ?? []).map((f) => (
               <span key={f.id} style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 12 }}>
                 {f.label}
-                <span style={{ height: 34, borderRadius: 10, border: "1px solid rgba(94,91,112,0.35)", background: dark ? "#22203A" : "#FFFFFF" }} />
+                <span style={{ height: 34, borderRadius: 10, border: `1px solid ${app.border}`, background: app.surface }} />
               </span>
             ))}
             <span style={{ height: 40, borderRadius: 12, background: look.brand, color: inkOn(look.brand), display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14 }}>{n.form?.submit_label ?? p.words.send}</span>
           </span>
         );
+      }
     }
   }
 
@@ -1360,7 +1365,8 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         : layout === "carousel"
           ? { display: "flex", gap: n.gap ?? 10, overflow: "hidden" }
           : { display: "flex", flexDirection: "column", gap: n.gap ?? 10 };
-    const shades = dark ? ["#3A3020", "#1E3A2E", "#2A2840", "#3A2434"] : ["#F2E3C9", "#D7EBE2", "#E6E3EF", "#EEDDE8"];
+    const app = paletteOf(look, dark);
+    const shades = app.placeholders;
     // 131 A sale's chip in the owner's colour for it, else the app's second colour, as the app draws it.
     const saleColour = n.sale_badge?.color ?? look.accent ?? "#FF5A1F";
     // 193 Add to cart under each product's card, as the app draws it on Leqaa's looks.
@@ -1382,7 +1388,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
               {quickAdd ? addButton : null}
             </span>
           ) : (
-            <span key={entry.id} data-studio-entry={entry.id} style={{ background: dark ? "#22203A" : "#FFFFFF", borderRadius: 14, padding: 8, boxShadow: "0 2px 6px rgba(20,54,31,0.08)", display: layout === "list" ? "flex" : "block", gap: 8, minWidth: 0, ...(layout === "carousel" ? { flex: "0 0 60%" } : {}) }}>
+            <span key={entry.id} data-studio-entry={entry.id} style={{ background: app.surface, borderRadius: 14, padding: 8, boxShadow: "0 2px 6px rgba(20,54,31,0.08)", display: layout === "list" ? "flex" : "block", gap: 8, minWidth: 0, ...(layout === "carousel" ? { flex: "0 0 60%" } : {}) }}>
               <span style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", height: layout === "list" ? 56 : 74, width: layout === "list" ? 56 : "auto", flex: "none", borderRadius: 10, overflow: "hidden", background: shades[i % shades.length] }}>
                 {entry.imageUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element -- the entry's own picture, as the app's card shows it
@@ -1404,7 +1410,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
                 <span style={{ display: "block", fontSize: 12, fontWeight: 700, marginTop: layout === "list" ? 0 : 6, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{entry.title}</span>
                 {entry.sale ? (
                   <span style={{ display: "flex", gap: 5, alignItems: "baseline", fontSize: 11 }}>
-                    <span style={{ fontWeight: 800, color: n.sale_badge?.color ? readableOn(n.sale_badge.color, dark ? "#22203A" : "#FFFFFF") : undefined }}>{entry.sale.now}</span>
+                    <span style={{ fontWeight: 800, color: n.sale_badge?.color ? readableOn(n.sale_badge.color, app.surface) : undefined }}>{entry.sale.now}</span>
                     <span style={{ textDecoration: "line-through", opacity: 0.55 }}>{entry.sale.was}</span>
                   </span>
                 ) : entry.price || entry.subtitle ? (

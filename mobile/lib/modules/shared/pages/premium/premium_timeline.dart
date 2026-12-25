@@ -31,7 +31,7 @@ class PremiumTimeline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tones = PremiumTones.of(context, dark: dark);
+    final tones = PremiumTones.of(context, dark: dark, node: node);
     final o = node.premium ?? const StudioPremium();
     final entries = node.entries;
     final active = activeStep ?? entries.indexWhere((e) => e.highlight);

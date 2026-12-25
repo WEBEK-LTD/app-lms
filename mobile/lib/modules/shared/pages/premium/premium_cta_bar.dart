@@ -19,15 +19,13 @@ class PremiumCtaBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tones = PremiumTones.of(context, dark: dark);
+    final tones = PremiumTones.of(context, dark: dark, node: node);
     final brand =
         parseHexColor(
           dark ? (node.darkBackground ?? node.background) : node.background,
         ) ??
         tones.brand;
-    final ink =
-        parseHexColor(dark ? (node.darkColor ?? node.color) : node.color) ??
-        tones.ink;
+    final ink = tones.ink;
     // 295.10 Its words read on a white or a yellow button too.
     final onBrand = inkOn(brand);
     final label = node.title ?? '';

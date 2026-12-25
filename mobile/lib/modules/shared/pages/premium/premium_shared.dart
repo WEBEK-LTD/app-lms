@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/api/models/models.dart';
 import '../../../../core/theme/palette.dart';
 
 /// 129.11–129.20 What Studio's premium elements share in the app (their
@@ -22,13 +23,23 @@ class PremiumTones {
     required this.dark,
   });
 
-  factory PremiumTones.of(BuildContext context, {required bool dark}) {
+  /// 295.10 With [node], in the element's own colour where it has one: its
+  /// words in it, its small print quieter (white steps on a dark tile, by
+  /// day too).
+  factory PremiumTones.of(
+    BuildContext context, {
+    required bool dark,
+    StudioNode? node,
+  }) {
     final p = context.palette;
+    final own = parseHexColor(
+      dark ? (node?.darkColor ?? node?.color) : node?.color,
+    );
     return PremiumTones(
       card: p.surface,
       edge: p.border,
-      ink: p.text,
-      muted: p.textSecondary,
+      ink: own ?? p.text,
+      muted: own?.withValues(alpha: 0.7) ?? p.textSecondary,
       track: dark ? const Color(0x1FFFFFFF) : const Color(0x140E0D24),
       gold: p.star,
       brand: p.primary,

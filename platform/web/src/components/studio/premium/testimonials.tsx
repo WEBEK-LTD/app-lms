@@ -10,7 +10,8 @@ import { CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
  */
 export function Testimonials(p: PremiumProps) {
   const { node, dark, brand, lang, defaultLang } = p;
-  const t = tones(p);
+  // A quote is on a card of its own: in the app's words' colour.
+  const t = tones({ ...p, color: undefined });
   const stacked = node.testimonials?.style === "stacked";
   const entries = node.entries ?? [];
   const radius = node.radius ?? 22;
@@ -27,7 +28,7 @@ export function Testimonials(p: PremiumProps) {
           const name = entryText(e, "title", lang, defaultLang);
           const stars = Math.round(e.value ?? 5);
           return (
-            <span key={i} style={{ flex: stacked ? "none" : "0 0 84%", scrollSnapAlign: "start", display: "flex", flexDirection: "column", gap: 12, padding: 18, borderRadius: radius, background: t.card, border: `1px solid ${t.edge}`, boxShadow: dark ? undefined : CARD_SHADOW, color: p.color ?? t.ink, position: "relative" }}>
+            <span key={i} style={{ flex: stacked ? "none" : "0 0 84%", scrollSnapAlign: "start", display: "flex", flexDirection: "column", gap: 12, padding: 18, borderRadius: radius, background: t.card, border: `1px solid ${t.edge}`, boxShadow: dark ? undefined : CARD_SHADOW, color: t.ink, position: "relative" }}>
               <Icon name="format_quote" size={40} fill color={brand} style={{ position: "absolute", top: 10, insetInlineEnd: 14, opacity: 0.16 }} />
               <span role="img" aria-label={`${stars} / 5`} style={{ display: "flex", gap: 2 }}>
                 {[0, 1, 2, 3, 4].map((s) => (

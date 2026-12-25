@@ -2693,8 +2693,8 @@
         "background": "#09090A",
         "scrim": {
          "color": "#09090A",
-         "from": 0.2,
-         "middle": 0.52,
+         "from": 0.46,
+         "middle": 0.6,
          "at": 34,
          "to": 0.86
         },

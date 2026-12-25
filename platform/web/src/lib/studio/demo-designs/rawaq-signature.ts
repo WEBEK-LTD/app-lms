@@ -141,15 +141,14 @@ function photoCourseCard(ctx: SectionContext, size: { width: number | "fill"; he
     radius: 22,
     background: SHADE,
     children: [
-      { id: id(), type: "image", bind: "image", width: "fill", height: size.height, radius: 22, scrim: { color: "#000000", from: 0.05, middle: 0.1, at: 45, to: 0.65 } },
+      { id: id(), type: "image", bind: "image", width: "fill", height: size.height, radius: 22, scrim: { color: SHADE, from: 0.06, middle: 0.4, at: 42, to: 0.86 } },
       {
         id: id(),
         type: "column",
         height: size.height,
-        align: "between",
+        align: "end",
         padding: pad(10, 10),
         children: [
-          { id: id(), type: "text", bind: "badge", self_align: "start", font: { size: 11, weight: 800, letter_spacing: 0.8, uppercase: true }, padding: pad(4, 10), radius: 12, background: GOLD, color: "#1E2E25" },
           {
             id: id(),
             type: "row",
@@ -173,6 +172,8 @@ function photoCourseCard(ctx: SectionContext, size: { width: number | "fill"; he
           },
         ],
       },
+      // Its badge in the corner; the label stays at the photo's foot without one.
+      { id: id(), type: "text", bind: "badge", font: { size: 11, weight: 800, letter_spacing: 0.8, uppercase: true }, padding: pad(4, 10), radius: 12, background: GOLD, color: "#1E2E25", place: { x: 6, y: 8 } },
     ],
   };
 }
@@ -209,7 +210,7 @@ export function rawaqFacultyHome(ctx: SectionContext): StudioPage {
           ken_burns: true,
           height: 190,
           background: SHADE,
-          scrim: { color: SHADE, from: 0.25, middle: 0.1, at: 40, to: 0.82 },
+          scrim: { color: SHADE, from: 0.5, middle: 0.2, at: 44, to: 0.86 },
           align: "between",
           padding: { top: 14, end: 16, bottom: 6, start: 16 },
           children: [

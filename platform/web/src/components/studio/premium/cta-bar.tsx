@@ -46,7 +46,7 @@ export function CtaBar(p: PremiumProps) {
         borderStartStartRadius: node.radius ?? 22,
         borderStartEndRadius: node.radius ?? 22,
         boxShadow: card ? "0 14px 32px rgba(14,13,36,0.14)" : "0 -10px 28px rgba(14,13,36,0.10)",
-        color: p.color ?? t.ink,
+        color: t.ink,
       }}
     >
       {lead ? (

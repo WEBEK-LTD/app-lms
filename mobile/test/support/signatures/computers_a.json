@@ -2867,9 +2867,9 @@
         "background": "#080A10",
         "scrim": {
          "color": "#080A10",
-         "from": 0.24,
-         "middle": 0.56,
-         "at": 36,
+         "from": 0.46,
+         "middle": 0.6,
+         "at": 34,
          "to": 0.9
         },
         "align": "end",

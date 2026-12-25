@@ -35,6 +35,14 @@ export interface SignatureInk {
 
 export const sides = (top: number, end: number, bottom: number, start: number): StudioSides => ({ top, end, bottom, start });
 
+/** A hero card as the shop page's low banner: its words fill it to the top, so its shade starts there (a pale photo's kicker, 295.10). */
+export const lowBanner = (card: StudioNode): StudioNode => ({
+  ...card,
+  height: 160,
+  margin: sides(6, 16, 6, 16),
+  ...(card.scrim ? { scrim: { ...card.scrim, from: 0.46, middle: 0.6, at: 34 } } : {}),
+});
+
 /** A text in the look's ink by day and by night (`muted` for the quieter one). */
 export function inked(ctx: SectionContext, k: SignatureInk, text: string, font: StudioFont, extra: Partial<StudioNode> & { muted?: boolean; accent?: boolean } = {}): StudioNode {
   const { muted, accent, ...rest } = extra;

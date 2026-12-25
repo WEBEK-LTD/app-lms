@@ -46,7 +46,7 @@ export function Stats(p: PremiumProps) {
                 <Icon name={e.icon} size={20} fill color={tone} rtl={lang === "ar"} />
               </span>
             ) : null}
-            <bdi style={{ fontSize: size, lineHeight: 1, fontWeight: node.font?.weight ?? 900, letterSpacing: big ? -1.5 : -0.5, color: p.color ?? (e.highlight ? tone : t.ink), fontVariantNumeric: "tabular-nums" }}>
+            <bdi style={{ fontSize: size, lineHeight: 1, fontWeight: node.font?.weight ?? 900, letterSpacing: big ? -1.5 : -0.5, color: e.highlight ? tone : t.ink, fontVariantNumeric: "tabular-nums" }}>
               {big ? <span style={small}>{entryText(e, "prefix", lang, defaultLang)}</span> : entryText(e, "prefix", lang, defaultLang)}
               {statNumber(e.value ?? 0)}
               {big ? <span style={small}>{entryText(e, "suffix", lang, defaultLang)}</span> : entryText(e, "suffix", lang, defaultLang)}

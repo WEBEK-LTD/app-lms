@@ -70,7 +70,7 @@ class PremiumBento extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tones = PremiumTones.of(context, dark: dark);
+    final tones = PremiumTones.of(context, dark: dark, node: node);
     final rowHeight = node.premium?.rowHeight ?? 112.0;
     final glass = node.premium?.glassCaptions ?? false;
     final columns = node.columns.clamp(1, 4);

@@ -307,12 +307,12 @@ function woodBand(ctx: SectionContext, margin = sides(34, 20, 0, 20)): StudioNod
     radius: 6,
     padding: sides(18, 18, 18, 18),
     margin,
-    gradient: { from: "#C99B6E", to: "#A8784E", angle: 135 },
-    background: "#B98A5E",
+    gradient: { from: "#AE7E54", to: "#8A613C", angle: 135 },
+    background: "#9C7048",
     dark_background: "#4A3626",
     children: [
       { id: id(), type: "icon", icon: "yard", icon_size: 32, color: "#FFF8EE", dark_color: "#FFF8EE" },
-      { id: id(), type: "column", width: "fill", gap: 4, children: [say(ctx, "tyMoWood", font(16.5, 500, { line_height: 1.35 }), { color: "#FFF8EE", dark_color: "#FFF8EE", max_lines: 2 }), say(ctx, "tyMoWoodLine", font(12, 400), { color: "#FFF1E0", dark_color: "#E9D8C4", max_lines: 2 })] },
+      { id: id(), type: "column", width: "fill", gap: 4, children: [say(ctx, "tyMoWood", font(16.5, 500, { line_height: 1.35 }), { color: "#FFF8EE", dark_color: "#FFF8EE", max_lines: 2 }), say(ctx, "tyMoWoodLine", font(12, 400), { color: "#FFF1E0", dark_color: "#FFF1E0", max_lines: 2 })] },
     ],
   };
 }

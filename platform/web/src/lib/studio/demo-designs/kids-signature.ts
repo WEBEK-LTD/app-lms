@@ -2,7 +2,7 @@ import type { Action, LayoutTab, StudioEntry, StudioFont, StudioNode, StudioPage
 import type { SectionContext, SectionInfo, SectionWord } from "../sections";
 import { idOf, screen } from "./parts";
 import { signatureScreens, type SignatureDesign } from "./signature";
-import { inked, sides, sigEntry, sigImage, sigPhoto, sigTexts, signatureBar, signatureHeader, type SignatureInk } from "./food-signature-parts";
+import { inked, lowBanner, sides, sigEntry, sigImage, sigPhoto, sigTexts, signatureBar, signatureHeader, type SignatureInk } from "./food-signature-parts";
 
 /**
  * 209 Toota (توتة), Studio's kids' clothes type (lib/studio/shop-types.ts):
@@ -1163,7 +1163,7 @@ export function kidsSizeGuidePage(ctx: SectionContext, l: Look): StudioPage {
 function shopTop(ctx: SectionContext, l: Look): StudioNode[] {
   return [
     { id: idOf(ctx)(), type: "categories", name: ctx.w("kdCategories"), source: "products", padding: sides(4, 12, 4, 12) },
-    { ...heroCard(ctx, l, l.look === "a" ? "summer-outfit" : "plaid-jacket", "kdEditKicker", "kdEditTitle", "kdShopSets"), height: 160, margin: sides(6, 16, 6, 16) },
+    lowBanner(heroCard(ctx, l, l.look === "a" ? "summer-outfit" : "plaid-jacket", "kdEditKicker", "kdEditTitle", "kdShopSets")),
   ];
 }
 

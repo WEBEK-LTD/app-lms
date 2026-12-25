@@ -23,7 +23,7 @@ export function Pricing(p: PremiumProps) {
       ) : null}
       {(node.entries ?? []).map((e, i) => {
         const hot = e.highlight === true;
-        const ink = hot ? inkOn(mix(brand, t.accent, 0.5)) : (p.color ?? t.ink);
+        const ink = hot ? inkOn(mix(brand, t.accent, 0.5)) : t.ink;
         const price = planPrice(e.price, node.pricing);
         const features = entryText(e, "text", lang, defaultLang)
           .split("\n")

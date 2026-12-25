@@ -33,7 +33,7 @@ export function ProfileCard(p: PremiumProps & { front: ReactNode }) {
   const background = (dark ? (node.dark_background ?? node.background) : node.background) ?? t.card;
   const pad = node.padding ?? {};
   return (
-    <span data-studio-profile-card="" style={{ display: "flex", flexDirection: "column", borderRadius: node.radius ?? 26, overflow: "hidden", background, border: `1px solid ${t.edge}`, boxShadow: dark ? undefined : CARD_SHADOW, color: p.color ?? t.ink }}>
+    <span data-studio-profile-card="" style={{ display: "flex", flexDirection: "column", borderRadius: node.radius ?? 26, overflow: "hidden", background, border: `1px solid ${t.edge}`, boxShadow: dark ? undefined : CARD_SHADOW, color: t.ink }}>
       <span style={{ position: "relative", height: 120, background: `linear-gradient(135deg, ${brand}, ${t.accent})` }}>
         {cover ? (
           // eslint-disable-next-line @next/next/no-img-element -- the owner's photo, drawn as the app draws it

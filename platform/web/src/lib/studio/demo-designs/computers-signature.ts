@@ -3,7 +3,7 @@ import type { SectionContext, SectionInfo, SectionWord } from "../sections";
 import { installmentsTag } from "../installments";
 import { idOf, screen } from "./parts";
 import { signatureScreens, type SignatureDesign } from "./signature";
-import { inked, sides, sigEntry, sigPhoto, sigTexts, signatureBar, signatureHeader, type SignatureInk } from "./food-signature-parts";
+import { inked, lowBanner, sides, sigEntry, sigPhoto, sigTexts, signatureBar, signatureHeader, type SignatureInk } from "./food-signature-parts";
 import { clothesTabs } from "./clothes-signature";
 
 /**
@@ -1036,7 +1036,7 @@ function shopTop(ctx: SectionContext, l: Look): StudioNode[] {
   return [
     { id: idOf(ctx)(), type: "categories", name: ctx.w("pcCategories"), source: "products", padding: sides(4, 12, 4, 12) },
     specFilter(ctx, l, "gpu", null, sides(4, 16, 4, 16)),
-    { ...heroCard(ctx, l, l.look === "a" ? "setup-purple" : "desk-terrarium", "pcHeroKicker2", "pcHeroTitle2", "pcHeroLine2", "pcDiscover"), height: 160, margin: sides(6, 16, 6, 16) },
+    lowBanner(heroCard(ctx, l, l.look === "a" ? "setup-purple" : "desk-terrarium", "pcHeroKicker2", "pcHeroTitle2", "pcHeroLine2", "pcDiscover")),
   ];
 }
 

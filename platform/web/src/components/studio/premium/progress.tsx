@@ -61,7 +61,7 @@ export function Progress(p: PremiumProps) {
                   {node.progress?.knob && value > 0 ? <circle data-studio-progress-knob="" cx={c + r * Math.cos(end + Math.PI / 2)} cy={c + r * Math.sin(end + Math.PI / 2)} r={stroke * 0.9 + 2} fill={dark ? "#1D1B2C" : "#FFFFFF"} stroke={e.gradient?.to ?? e.color ?? brand} strokeWidth={3} /> : null}
                 </svg>
                 {e.image_url ? null : (
-                  <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: Math.max(13, size * 0.22), color: p.color ?? t.ink }}>
+                  <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: Math.max(13, size * 0.22), color: t.ink }}>
                     {e.icon ? <Icon name={e.icon} size={Math.max(16, size * 0.34)} color={e.color ?? brand} rtl={rtl} /> : <bdi>{Math.round(value)}%</bdi>}
                   </span>
                 )}
@@ -82,7 +82,7 @@ export function Progress(p: PremiumProps) {
           const done = (value / 100) * count;
           return (
             <span key={i} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              {entryText(e, "title", lang, defaultLang) ? <span style={{ fontSize: 13, fontWeight: 700, color: p.color ?? t.ink }}>{entryText(e, "title", lang, defaultLang)}</span> : null}
+              {entryText(e, "title", lang, defaultLang) ? <span style={{ fontSize: 13, fontWeight: 700, color: t.ink }}>{entryText(e, "title", lang, defaultLang)}</span> : null}
               <span style={{ display: "flex", gap: 4 }}>
                 {Array.from({ length: count }, (_, k) => {
                   const share = Math.max(0, Math.min(1, done - k));
@@ -106,7 +106,7 @@ export function Progress(p: PremiumProps) {
         const height = node.progress?.stroke ?? 10;
         return (
           <span key={i} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <span style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: 700, color: p.color ?? t.ink }}>
+            <span style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: 700, color: t.ink }}>
               <span>{entryText(e, "title", lang, defaultLang)}</span>
               <bdi style={{ color: t.muted }}>{Math.round(value)}%</bdi>
             </span>

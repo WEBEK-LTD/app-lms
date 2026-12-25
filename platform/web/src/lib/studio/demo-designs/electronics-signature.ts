@@ -3,7 +3,7 @@ import type { SectionContext, SectionInfo, SectionWord } from "../sections";
 import { installmentsTag } from "../installments";
 import { idOf, screen } from "./parts";
 import { signatureScreens, type SignatureDesign } from "./signature";
-import { inked, sides, sigEntry, sigPhoto, sigTexts, signatureBar, signatureHeader, type SignatureInk } from "./food-signature-parts";
+import { inked, lowBanner, sides, sigEntry, sigPhoto, sigTexts, signatureBar, signatureHeader, type SignatureInk } from "./food-signature-parts";
 import { clothesTabs } from "./clothes-signature";
 
 /**
@@ -1032,7 +1032,7 @@ export function comparePage(ctx: SectionContext, l: Look): StudioPage {
 function shopTop(ctx: SectionContext, l: Look): StudioNode[] {
   return [
     { id: idOf(ctx)(), type: "categories", name: ctx.w("elCategories"), source: "products", padding: sides(4, 12, 4, 12) },
-    { ...heroCard(ctx, l, l.look === "a" ? "w-laptop-chart" : "w-gamepad-hands", "elEditKicker", "elEditTitle", "elShopEdit"), height: 160, margin: sides(6, 16, 6, 16) },
+    lowBanner(heroCard(ctx, l, l.look === "a" ? "w-laptop-chart" : "w-gamepad-hands", "elEditKicker", "elEditTitle", "elShopEdit")),
   ];
 }
 

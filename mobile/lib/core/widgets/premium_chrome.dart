@@ -149,7 +149,7 @@ abstract final class ChromeTones {
     if (look == SystemLook.glass) {
       return BoxDecoration(
         color: p.isDark
-            ? const Color(0xFF24223F).withValues(alpha: 0.62)
+            ? p.segment.withValues(alpha: 0.62)
             : Colors.white.withValues(alpha: 0.66),
         borderRadius: BorderRadius.circular(radius),
         border: Border.all(
@@ -289,7 +289,7 @@ class ChromeGlassButton extends StatelessWidget {
                   color: onColour
                       ? Colors.white.withValues(alpha: 0.20)
                       : p.isDark
-                      ? const Color(0xFF24223F).withValues(alpha: 0.66)
+                      ? p.segment.withValues(alpha: 0.66)
                       : Colors.white.withValues(alpha: 0.78),
                   shape: CircleBorder(
                     side: BorderSide(
@@ -595,7 +595,7 @@ class ChromeHeaderBar extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Color(0x61000000),
+                  Color(0x85000000),
                   Color(0x0D000000),
                   Color(0x9E000000),
                 ],
@@ -1357,7 +1357,7 @@ class ChromeSearchPill extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         key: const ValueKey('chrome-search'),
-        color: p.isDark ? const Color(0xFF24223F) : Colors.white,
+        color: p.isDark ? p.segment : Colors.white,
         shape: StadiumBorder(
           side: BorderSide(
             color: p.isDark

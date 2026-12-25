@@ -406,7 +406,8 @@ class CourseGlass extends StatelessWidget {
   final double radius;
   final EdgeInsetsGeometry padding;
 
-  /// Over a photo (white glass) rather than over the page.
+  /// Over a photo (smoked glass, so that white words read on a pale cover
+  /// too) rather than over the page.
   final bool onDark;
   final double blur;
 
@@ -414,7 +415,7 @@ class CourseGlass extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final tint = onDark
-        ? Colors.white.withValues(alpha: 0.16)
+        ? BrandColors.midnight.withValues(alpha: 0.38)
         : p.surface.withValues(alpha: p.isDark ? 0.62 : 0.74);
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),

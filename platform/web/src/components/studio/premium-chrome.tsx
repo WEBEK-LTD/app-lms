@@ -29,7 +29,7 @@ function Icon({ name, size = 21, color, fill, flip }: { name: string; size?: num
 }
 
 /** A round glass button: on the page frosted in its colour, over a photo or the brand white glass; the bell with its dot. */
-export function GlassButton({ name, onColour, dark, accent, dot, rtl }: { name: string; onColour: boolean; dark: boolean; accent: string; dot?: boolean; rtl?: boolean }) {
+export function GlassButton({ name, onColour, dark, accent, dot, rtl, segment }: { name: string; onColour: boolean; dark: boolean; accent: string; dot?: boolean; rtl?: boolean; /** The app's darker card by night, which the button is made of. */ segment: string }) {
   const style: CSSProperties = {
     position: "relative",
     width: 38,
@@ -41,7 +41,7 @@ export function GlassButton({ name, onColour, dark, accent, dot, rtl }: { name: 
     justifyContent: "center",
     backdropFilter: "blur(16px) saturate(1.4)",
     WebkitBackdropFilter: "blur(16px) saturate(1.4)",
-    background: onColour ? "rgba(255,255,255,0.20)" : dark ? "rgba(36,34,63,0.62)" : "rgba(255,255,255,0.72)",
+    background: onColour ? "rgba(255,255,255,0.20)" : dark ? alpha(segment, 0.66) : "rgba(255,255,255,0.78)",
     border: `1px solid ${onColour ? "rgba(255,255,255,0.34)" : dark ? "rgba(255,255,255,0.10)" : "rgba(14,13,36,0.07)"}`,
     boxShadow: onColour ? "none" : dark ? "0 6px 16px rgba(0,0,0,0.30)" : "0 6px 16px rgba(14,13,36,0.08)",
     color: onColour ? "#FFFFFF" : dark ? "#F4EFE6" : "#0E0D24",
@@ -49,7 +49,7 @@ export function GlassButton({ name, onColour, dark, accent, dot, rtl }: { name: 
   return (
     <span style={style} data-chrome-button={name}>
       <Icon name={ICONS[name] ?? name} size={20} flip={name === "back" && rtl} />
-      {dot ? <span data-chrome-dot="" style={{ position: "absolute", top: 8, insetInlineEnd: 9, width: 8, height: 8, borderRadius: 4, background: accent, boxShadow: `0 0 0 2px ${onColour ? "rgba(0,0,0,0.25)" : dark ? "#24223F" : "#FFFFFF"}` }} /> : null}
+      {dot ? <span data-chrome-dot="" style={{ position: "absolute", top: 8, insetInlineEnd: 9, width: 8, height: 8, borderRadius: 4, background: accent, boxShadow: `0 0 0 2px ${onColour ? "rgba(0,0,0,0.25)" : dark ? segment : "#FFFFFF"}` }} /> : null}
     </span>
   );
 }
@@ -92,7 +92,7 @@ export function PremiumHeader(props: PremiumHeaderProps) {
   const muted = onColour ? "rgba(255,255,255,0.82)" : alpha(ink, 0.62);
   const buttons = (header.buttons ?? []).filter((b) => b !== "menu");
   const lead: string[] = [...(props.back ? ["back"] : []), ...((header.buttons ?? []).includes("menu") ? ["menu"] : [])];
-  const glass = (name: string) => <GlassButton key={name} name={name} onColour={onColour} dark={dark} accent={accent} dot={name === "notifications"} rtl={rtl} />;
+  const glass = (name: string) => <GlassButton key={name} name={name} onColour={onColour} dark={dark} accent={accent} dot={name === "notifications"} rtl={rtl} segment={p.segment} />;
   const row = (middle: ReactNode = <span style={{ flex: 1 }} />) => (
     <div style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 40 }}>
       {lead.map(glass)}
@@ -137,7 +137,7 @@ export function PremiumHeader(props: PremiumHeaderProps) {
     const cover = header.image_url ? `url("${header.image_url}") center / cover no-repeat` : `linear-gradient(135deg, ${mix(p.primary, "#000000", 0.25)}, ${p.primary} 55%, ${accent})`;
     body = (
       <div style={{ position: "relative", height: 232, background: cover, borderEndStartRadius: 26, borderEndEndRadius: 26, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-        <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.05) 38%, rgba(0,0,0,0.62) 100%)" }} />
+        <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.05) 38%, rgba(0,0,0,0.62) 100%)" }} />
         <div style={{ position: "relative", padding: "34px 14px 0" }}>{row()}</div>
         <div style={{ position: "relative", marginTop: "auto", padding: "0 18px 18px", display: "flex", flexDirection: "column" }}>
           {line ? <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: alpha(mix(accent, "#FFFFFF", 0.35), 0.95), marginBottom: 4 }}>{props.subtitle}</span> : null}
@@ -199,7 +199,7 @@ export function PremiumHeader(props: PremiumHeaderProps) {
       ? `linear-gradient(180deg, rgba(0,0,0,0.30), rgba(0,0,0,0.46)), url("${header.image_url}") center / cover no-repeat`
       : `radial-gradient(130% 95% at 50% -10%, ${alpha(p.primary, dark ? 0.36 : 0.2)}, transparent 62%), radial-gradient(70% 60% at 100% 0%, ${alpha(accent, dark ? 0.26 : 0.2)}, transparent 70%), ${base}`;
     const hair = <span style={{ flex: 1, height: 1, background: onPhoto ? "rgba(255,255,255,0.45)" : alpha(pInk, 0.16) }} />;
-    const petalGlass = (name: string) => <GlassButton key={name} name={name} onColour={onPhoto} dark={dark} accent={accent} dot={name === "notifications"} rtl={rtl} />;
+    const petalGlass = (name: string) => <GlassButton key={name} name={name} onColour={onPhoto} dark={dark} accent={accent} dot={name === "notifications"} rtl={rtl} segment={p.segment} />;
     body = (
       <div style={{ position: "relative", paddingBottom: 22 }}>
         <div style={{ position: "relative", padding: "34px 14px 14px", background: wash, display: "flex", flexDirection: "column", alignItems: "stretch", gap: 6, overflow: "hidden" }}>
@@ -246,7 +246,7 @@ export function PremiumHeader(props: PremiumHeaderProps) {
             {big(26)}
           </span>,
         )}
-        <span style={{ display: "flex", alignItems: "center", gap: 8, height: 46, borderRadius: 23, padding: "0 16px", background: dark ? "rgba(36,34,63,0.7)" : "#FFFFFF", border: `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(14,13,36,0.08)"}`, boxShadow: dark ? "none" : "0 6px 18px rgba(14,13,36,0.06)", color: alpha(ink, 0.55), fontSize: 14.5 }}>
+        <span style={{ display: "flex", alignItems: "center", gap: 8, height: 46, borderRadius: 23, padding: "0 16px", background: dark ? p.segment : "#FFFFFF", border: `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(14,13,36,0.08)"}`, boxShadow: dark ? "none" : "0 6px 18px rgba(14,13,36,0.06)", color: alpha(ink, 0.55), fontSize: 14.5 }}>
           <Icon name="search" size={20} color={p.primary} />
           {props.searchWord}
         </span>
@@ -282,7 +282,7 @@ function tint(t: Tone, i: number): string {
 function cardStyle(t: Tone): CSSProperties {
   // 131.23 The petal: soft white cards with a rose-tinted hairline and a warm shadow; by night the plum surface.
   if (t.look === "petal") return { background: t.p.surface, borderRadius: 24, border: `1px solid ${alpha(t.p.primary, t.p.dark ? 0.22 : 0.1)}`, boxShadow: t.p.dark ? "0 10px 26px rgba(0,0,0,0.35)" : `0 12px 28px ${alpha(t.p.primary, 0.1)}` };
-  if (t.look === "glass") return { background: t.p.dark ? "rgba(36,34,63,0.55)" : "rgba(255,255,255,0.62)", backdropFilter: "blur(18px) saturate(1.4)", WebkitBackdropFilter: "blur(18px) saturate(1.4)", border: `1px solid ${t.p.dark ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0.8)"}`, borderRadius: 22, boxShadow: t.p.dark ? "0 10px 26px rgba(0,0,0,0.35)" : "0 10px 26px rgba(14,13,36,0.08)" };
+  if (t.look === "glass") return { background: t.p.dark ? alpha(t.p.segment, 0.62) : "rgba(255,255,255,0.66)", backdropFilter: "blur(18px) saturate(1.4)", WebkitBackdropFilter: "blur(18px) saturate(1.4)", border: `1px solid ${t.p.dark ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0.8)"}`, borderRadius: 22, boxShadow: t.p.dark ? "0 10px 26px rgba(0,0,0,0.35)" : "0 10px 26px rgba(14,13,36,0.08)" };
   return { background: t.p.surface, borderRadius: 22, border: `1px solid ${t.p.dark ? t.p.border : "rgba(14,13,36,0.05)"}`, boxShadow: t.p.dark ? "none" : "0 8px 22px rgba(14,13,36,0.06)" };
 }
 
@@ -351,7 +351,7 @@ function ProfileHero({ t, image, quick }: { t: Tone; image: string | null; quick
       </span>
       <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
         <b style={{ fontSize: 20, fontWeight: 800, color: onColour ? "#FFFFFF" : p.text }}>{w.sampleName}</b>
-        <span dir="ltr" style={{ fontSize: 13, color: onColour ? "rgba(255,255,255,0.8)" : p.textSecondary, textAlign: t.rtl ? "right" : "left" }}>
+        <span dir="ltr" style={{ fontSize: 13, color: onColour ? "rgba(255,255,255,0.9)" : p.textSecondary, textAlign: t.rtl ? "right" : "left" }}>
           {w.samplePhone}
         </span>
       </span>

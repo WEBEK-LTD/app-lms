@@ -166,7 +166,8 @@ function Tag({ label, bg, color, icon }: { label: string; bg: string; color: str
 
 const glass = (radius: number, dark = true): CSSProperties => ({
   borderRadius: radius,
-  background: dark ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.74)",
+  // 295.10 Smoked over a photo: white words on white glass are unread on a pale cover.
+  background: dark ? "rgba(14,13,36,.38)" : "rgba(255,255,255,.74)",
   border: "0.8px solid rgba(255,255,255,.28)",
   backdropFilter: "blur(16px)",
   WebkitBackdropFilter: "blur(16px)",

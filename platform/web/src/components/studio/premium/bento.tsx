@@ -24,7 +24,7 @@ export function Bento(p: PremiumProps) {
         const filled = !!photo || !!e.gradient;
         // 295.10 White over a photo's shade; over a gradient what reads on it (nearer its end, where the words sit).
         const over = photo || !e.gradient ? "#FFFFFF" : inkOn(mix(e.gradient.from, e.gradient.to, 0.7));
-        const ink = filled ? over : (p.color ?? t.ink);
+        const ink = filled ? over : t.ink;
         const chipColour = e.color ?? t.accent;
         const label = entryText(e, "label", lang, defaultLang);
         const chip = entryText(e, "subtitle", lang, defaultLang);

@@ -68,7 +68,7 @@ function Steps(p: PremiumProps) {
         {entries.map((e, i) => (
           <span key={i} aria-current={i === active ? "step" : undefined} style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
             <span style={{ height: 4, borderRadius: 2, background: done(i) ? brand : t.track, opacity: done(i) && i !== active ? 0.55 : 1 }} />
-            <span style={{ display: "flex", alignItems: "flex-start", gap: 5, fontSize: 13, lineHeight: 1.25, fontWeight: 700, color: p.color ?? t.ink }}>
+            <span style={{ display: "flex", alignItems: "flex-start", gap: 5, fontSize: 13, lineHeight: 1.25, fontWeight: 700, color: t.ink }}>
               {e.icon ? <Icon name={e.icon} size={16} color={done(i) ? brand : t.muted} rtl={rtl} /> : null}
               <span style={{ minWidth: 0, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", overflowWrap: "anywhere" }}>{entryText(e, "title", lang, defaultLang)}</span>
             </span>
@@ -87,7 +87,7 @@ function Steps(p: PremiumProps) {
               {i < entries.length - 1 ? <span style={{ flex: "1 1 auto", height: 2, background: done(i + 1) ? brand : t.track, marginInline: 4 }} /> : null}
             </span>
             <span style={{ fontSize: 11, color: t.muted, ...date }}>{entryText(e, "subtitle", lang, defaultLang)}</span>
-            <b style={{ fontSize: 14, color: p.color ?? t.ink, paddingInlineEnd: 8 }}>{entryText(e, "title", lang, defaultLang)}</b>
+            <b style={{ fontSize: 14, color: t.ink, paddingInlineEnd: 8 }}>{entryText(e, "title", lang, defaultLang)}</b>
             <span style={{ fontSize: 12, color: t.muted, paddingInlineEnd: 8 }}>{entryText(e, "text", lang, defaultLang)}</span>
           </span>
         ))}
@@ -105,7 +105,7 @@ function Steps(p: PremiumProps) {
             {card && chip ? (
               <span style={{ alignSelf: "flex-start", padding: "3px 10px", borderRadius: 999, background: alpha(brand, 0.14), color: brand, fontSize: 11, fontWeight: 800, letterSpacing: 1 }}>{chip}</span>
             ) : null}
-            <b style={{ fontSize: card ? 18 : 15, color: p.color ?? t.ink }}>{entryText(e, "title", lang, defaultLang)}</b>
+            <b style={{ fontSize: card ? 18 : 15, color: t.ink }}>{entryText(e, "title", lang, defaultLang)}</b>
             {card && e.value !== undefined && e.value !== null ? (
               <span style={{ height: 5, borderRadius: 3, background: t.track, overflow: "hidden", margin: "4px 0" }}>
                 <span style={{ display: "block", height: "100%", width: `${share}%`, background: brand }} />

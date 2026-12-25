@@ -373,10 +373,10 @@
         "background": "#0E221B",
         "scrim": {
          "color": "#0E221B",
-         "from": 0.25,
-         "middle": 0.1,
-         "at": 40,
-         "to": 0.82
+         "from": 0.5,
+         "middle": 0.2,
+         "at": 44,
+         "to": 0.86
         },
         "align": "between",
         "padding": {
@@ -1063,18 +1063,18 @@
            "height": 136,
            "radius": 22,
            "scrim": {
-            "color": "#000000",
-            "from": 0.05,
-            "middle": 0.1,
-            "at": 45,
-            "to": 0.65
+            "color": "#0E221B",
+            "from": 0.06,
+            "middle": 0.4,
+            "at": 42,
+            "to": 0.86
            }
           },
           {
            "id": "sig-45",
            "type": "column",
            "height": 136,
-           "align": "between",
+           "align": "end",
            "padding": {
             "top": 10,
             "end": 10,
@@ -1084,27 +1084,6 @@
            "children": [
             {
              "id": "sig-46",
-             "type": "text",
-             "bind": "badge",
-             "self_align": "start",
-             "font": {
-              "size": 11,
-              "weight": 800,
-              "letter_spacing": 0.8,
-              "uppercase": true
-             },
-             "padding": {
-              "top": 4,
-              "end": 10,
-              "bottom": 4,
-              "start": 10
-             },
-             "radius": 12,
-             "background": "#F2B544",
-             "color": "#1E2E25"
-            },
-            {
-             "id": "sig-47",
              "type": "row",
              "cross": "center",
              "gap": 8,
@@ -1121,12 +1100,12 @@
              },
              "children": [
               {
-               "id": "sig-48",
+               "id": "sig-47",
                "type": "column",
                "width": "fill",
                "children": [
                 {
-                 "id": "sig-49",
+                 "id": "sig-48",
                  "type": "text",
                  "bind": "title",
                  "max_lines": 1,
@@ -1137,7 +1116,7 @@
                  }
                 },
                 {
-                 "id": "sig-50",
+                 "id": "sig-49",
                  "type": "text",
                  "bind": "subtitle",
                  "max_lines": 1,
@@ -1150,7 +1129,7 @@
                ]
               },
               {
-               "id": "sig-51",
+               "id": "sig-50",
                "type": "text",
                "bind": "price",
                "color": "#F2B544",
@@ -1162,6 +1141,30 @@
              ]
             }
            ]
+          },
+          {
+           "id": "sig-51",
+           "type": "text",
+           "bind": "badge",
+           "font": {
+            "size": 11,
+            "weight": 800,
+            "letter_spacing": 0.8,
+            "uppercase": true
+           },
+           "padding": {
+            "top": 4,
+            "end": 10,
+            "bottom": 4,
+            "start": 10
+           },
+           "radius": 12,
+           "background": "#F2B544",
+           "color": "#1E2E25",
+           "place": {
+            "x": 6,
+            "y": 8
+           }
           }
          ]
         }

@@ -26,7 +26,7 @@ class PremiumStats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tones = PremiumTones.of(context, dark: dark);
+    final tones = PremiumTones.of(context, dark: dark, node: node);
     final cards = node.premium?.cards ?? false;
     final dividers = node.premium?.dividers ?? false;
     final entries = node.entries;

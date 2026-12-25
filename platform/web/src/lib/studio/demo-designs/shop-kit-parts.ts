@@ -138,12 +138,12 @@ export function kitHeroCard(ctx: SectionContext, l: KitLook, card: { photo: stri
     height,
     radius: l.radius + 4,
     background: shade,
-    scrim: { color: "#000000", from: 0.08, middle: 0.46, at: 38, to: 0.78 },
+    scrim: { color: "#000000", ...(height < 200 ? { from: 0.4, middle: 0.56, at: 34 } : { from: 0.08, middle: 0.46, at: 38 }), to: 0.78 },
     align: "end",
     padding: sides(16, 18, 16, 18),
     action: shop,
     children: [
-      say(ctx, l, card.kicker, { size: 11.5, weight: 600, letter_spacing: 0.4 }, { ...white, opacity: 0.9, max_lines: 1 }),
+      say(ctx, l, card.kicker, { size: 11.5, weight: 600, letter_spacing: 0.4 }, { ...white, max_lines: 1 }),
       say(ctx, l, card.title, face(l, 24, { line_height: 1.15 }), { ...white, max_lines: 2, margin: sides(4, 0, 0, 0) }),
       ...(card.line ? [say(ctx, l, card.line, { size: 12.5 }, { ...white, opacity: 0.88, max_lines: 1, margin: sides(4, 0, 0, 0) })] : []),
       {
