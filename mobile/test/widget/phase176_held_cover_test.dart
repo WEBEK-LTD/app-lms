@@ -103,6 +103,15 @@ void main() {
     return problems;
   }
 
+  /// The dish's name on two lines, as an owner may write it: the template's
+  /// own is one word in Arabic since 295.16.
+  Map<String, dynamic> twoLines() {
+    final page = jsonEncode(served(home(), 'ar'));
+    expect(page, contains('"مشاوي."'));
+    return jsonDecode(page.replaceAll('"مشاوي."', r'"مشويات\nمشكّلة."'))
+        as Map<String, dynamic>;
+  }
+
   for (final width in [360.0, 412.0]) {
     testWidgets(
       'in Arabic at 1.3 on a $width-point phone: the hero fits its slide',
@@ -112,6 +121,7 @@ void main() {
           width: width,
           scale: 1.3,
           lang: 'ar',
+          studio: twoLines(),
         );
         expect(problems.where((p) => p.contains('overflowed')), isEmpty);
         // The dish is still there, on the open slide.
