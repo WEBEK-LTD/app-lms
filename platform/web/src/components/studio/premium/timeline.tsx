@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { journeyEntryIndex, orderJourneyStep, SAMPLE_JOURNEY_ORDER } from "@/lib/studio/order-journey";
 import { entryText } from "@/lib/studio/premium-content";
 import { alpha, inkOn } from "../inks";
+import { Lines } from "../lines";
 import { CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
 
 const MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
@@ -52,14 +53,14 @@ function Steps(p: PremiumProps) {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: done(i) ? brand : t.card,
+        background: done(i) ? brand : t.spot,
         border: done(i) ? undefined : `2px solid ${t.track}`,
         boxShadow: i === active ? `0 0 0 6px ${alpha(brand, 0.18)}` : undefined,
         color: inkOn(brand),
         zIndex: 1,
       }}
     >
-      {done(i) ? <Icon name={i === active ? (icon ?? "radio_button_checked") : "check"} size={16} rtl={rtl} /> : icon ? <Icon name={icon} size={14} color={t.onCard.muted} rtl={rtl} /> : null}
+      {done(i) ? <Icon name={i === active ? (icon ?? "radio_button_checked") : "check"} size={16} rtl={rtl} /> : icon ? <Icon name={icon} size={14} color={t.muted} rtl={rtl} /> : null}
     </span>
   );
   if (o.style === "bars")
@@ -70,7 +71,9 @@ function Steps(p: PremiumProps) {
             <span style={{ height: 4, borderRadius: 2, background: done(i) ? brand : t.track, opacity: done(i) && i !== active ? 0.55 : 1 }} />
             <span style={{ display: "flex", alignItems: "flex-start", gap: 5, fontSize: 13, lineHeight: 1.25, fontWeight: 700, color: t.ink }}>
               {e.icon ? <Icon name={e.icon} size={16} color={done(i) ? brand : t.muted} rtl={rtl} /> : null}
-              <span style={{ minWidth: 0, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", overflowWrap: "anywhere" }}>{entryText(e, "title", lang, defaultLang)}</span>
+              <Lines lines={2} style={{ minWidth: 0, overflowWrap: "anywhere" }}>
+                {entryText(e, "title", lang, defaultLang)}
+              </Lines>
             </span>
             <span style={{ fontSize: 11, color: t.muted, ...date }}>{entryText(e, "subtitle", lang, defaultLang)}</span>
           </span>

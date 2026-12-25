@@ -40,7 +40,8 @@ export const lowBanner = (card: StudioNode): StudioNode => ({
   ...card,
   height: 160,
   margin: sides(6, 16, 6, 16),
-  ...(card.scrim ? { scrim: { ...card.scrim, from: 0.46, middle: 0.6, at: 34 } } : {}),
+  // A pale shade, under dark words, has to be thicker over a photo's dark parts.
+  ...(card.scrim ? { scrim: { ...card.scrim, ...(parseInt(card.scrim.color.slice(1, 3), 16) > 128 ? { from: 0.72, middle: 0.84 } : { from: 0.46, middle: 0.6 }), at: 34 } } : {}),
 });
 
 /** A text in the look's ink by day and by night (`muted` for the quieter one). */

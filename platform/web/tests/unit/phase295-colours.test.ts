@@ -6,13 +6,16 @@ import { alpha, contrast } from "@/components/studio/inks";
 import { COMMERCE_WORDS_EN, FlashSaleCanvas } from "@/components/studio/commerce";
 import { PREMIUM_WORDS_EN, PremiumElement } from "@/components/studio/premium";
 import { ProductPartCanvas } from "@/components/studio/product-page";
+import { PlainScreenDrawing } from "@/components/studio/plain-screen";
 import { SpecWords } from "@/components/studio/spec-words";
+import { StudioView } from "@/components/studio/view";
 import type { Pickable } from "@/lib/hosted/pages/pickable";
 import { STUDIO_PRODUCT_LOOKS, STUDIO_PRODUCT_TYPES, type StudioNode } from "@/lib/pages/types";
 import { choiceWordsIn } from "@/lib/demo/choice-words";
 import { factWordsIn } from "@/lib/demo/fact-words";
 import { measureIn } from "@/lib/demo/measures";
 import { houseVersions } from "@/lib/studio-market/house";
+import { plainScreen } from "@/lib/studio/plain-screens";
 import { allNodes } from "@/lib/studio/tree";
 
 /**
@@ -213,5 +216,55 @@ describe("295.10 a premium element in its own colour (the app's: mobile/test/wid
       // By night too: a dark colour is lost on the night's cards.
       expect(inkOf(drawn(node, "#1B4332", true), title), title).toBe(appPalette(true, "#1D2B4F", "#B3261E").text);
     }
+  });
+
+  it("a step not reached yet: the card's colour, or a quiet shade of a light colour of its own", () => {
+    /** The round spots' fills, in the order of the steps. */
+    const spots = (html: string) => [...html.matchAll(/width:26px;height:26px;[^"]*?background:([^;"]+)/g)].map((m) => m[1]);
+    expect(spots(drawn(steps, "#FFFFFF"))).toEqual(["#1D2B4F", "#1D2B4F", alpha("#FFFFFF", 0.14)]);
+    expect(spots(drawn(steps, "#1B4332"))).toEqual(["#1D2B4F", "#1D2B4F", day.surface]);
+    expect(spots(drawn(steps, null))).toEqual(["#1D2B4F", "#1D2B4F", day.surface]);
+  });
+
+  it("a frosted badge: dark glass under light words of its own", () => {
+    const badge = { type: "badge_text", text: "Live now", badge: { style: "glass" } } as Partial<StudioNode>;
+    expect(drawn(badge, "#FFFFFF")).toContain("background:rgba(20,18,32,0.42)");
+    expect(drawn(badge, "#1B4332")).toContain("background:rgba(255,255,255,0.55)");
+    expect(drawn(badge, null)).toContain("background:rgba(255,255,255,0.55)");
+  });
+});
+
+describe("295.10 a page's layers and cards, as the app draws them", () => {
+  const words = { price: "Price", addPicture: "Add a picture", addVideo: "Add a video", send: "Send", search: "Search", days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds", copy: "Copy" };
+  const page = (body: Partial<StudioNode>) =>
+    renderToStaticMarkup(
+      createElement(StudioView, { page: { body: { id: "root", ...body } as StudioNode, show_tabs: false }, lang: "en", defaultLang: "en", dark: false, look: { name: "Tooti", logoUrl: null, brand: "#1D2B4F", accent: "#E8B04B", font: "Cairo", tabs: [], activeTab: null }, pickable: shop, words }),
+    );
+  const styleOf = (html: string, id: string) => new RegExp(`style="([^"]*)" data-studio-node="${id}"`).exec(html)?.[1] ?? "";
+
+  it("a layer put at a spot lies under those after it, over those before", () => {
+    const cloud = { id: "cloud", type: "column", place: { x: 0, y: 100 }, width: 150, height: 150 };
+    const hello = { id: "hello", type: "text", text: "Hi! I'm Tooti." };
+    const bell = { id: "bell", type: "icon", icon: "notifications", place: { x: 100, y: 0 } };
+    const html = page({ type: "stack", children: [cloud, hello, bell] as unknown as StudioNode[] });
+    expect(styleOf(html, "cloud")).toContain("position:absolute");
+    expect(styleOf(html, "cloud")).not.toContain("z-index");
+    expect(styleOf(html, "bell")).toContain("z-index:1");
+  });
+
+  it("a card around a premium element keeps its round corners, and nothing is cut at them", () => {
+    const html = page({ type: "column", children: [{ id: "steps", type: "timeline", background: "#161C27", radius: 22, entries: [{ title: "Placed" }] }] as unknown as StudioNode[] });
+    expect(styleOf(html, "steps")).toContain("border-radius:22px");
+    expect(styleOf(html, "steps")).not.toContain("overflow");
+  });
+});
+
+describe("295.10 the cart's drawing", () => {
+  it("has the price of the choice made, never from – to", () => {
+    const pickable = { ...shop, items: { products: [{ id: "p", title: "ZENRA X1 Pro", price: "SAR 4,899 – SAR 6,399" }] } } as unknown as Pickable;
+    const drawn = (screen: string) => renderToStaticMarkup(createElement(PlainScreenDrawing, { screen: plainScreen(screen, "store"), pickable, dark: false, background: "#FFFFFF", lang: "en", brand: "#1D2B4F", search: "Search", top: 0 }));
+    expect(drawn("cart")).toContain(">SAR 4,899<");
+    expect(drawn("cart")).not.toContain("6,399");
+    expect(drawn("favorites")).toContain("SAR 4,899 – SAR 6,399");
   });
 });

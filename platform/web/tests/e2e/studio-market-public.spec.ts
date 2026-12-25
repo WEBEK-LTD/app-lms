@@ -388,3 +388,26 @@ test("295.9 a template's phones show the demo it is made from: its products with
   expect(await v.locator("main").innerText()).not.toMatch(empty);
   expect(problems).toEqual([]);
 });
+
+test("295.10 a title that fits is drawn whole, its letters' feet too; only a text with more lines than it may show is cut", async ({ browser }) => {
+  const v = await page(browser);
+  await v.goto("/ar/templates/leqaa-rose-hour");
+  const stage = v.locator("[data-stage]");
+  const title = stage.locator("[data-studio-node] > span").filter({ hasText: "تهانينا والزهور في أوجها." }).first();
+  await expect(title).toHaveCSS("overflow", "visible");
+  /** The texts with a most of lines: drawn whole, cut, and the ones drawn whole though they have more. */
+  const texts = () =>
+    stage.evaluate((el) => {
+      const all = [...el.querySelectorAll<HTMLElement>('[data-studio-node] > span[style*="line-clamp"]')].map((t) => {
+        const { overflow, lineHeight } = getComputedStyle(t);
+        return { whole: overflow === "visible", more: t.scrollHeight - t.clientHeight > 0.6 * parseFloat(lineHeight) };
+      });
+      return { whole: all.filter((t) => t.whole).length > 10, wrong: all.filter((t) => t.whole === t.more).length };
+    });
+  await expect.poll(texts).toEqual({ whole: true, wrong: 0 });
+  // A product's long name on its card's one line still ends in "…".
+  await v.goto("/templates/toota-toota-soft-pastels");
+  await expect(stage.locator("[data-studio-node]").first()).toBeVisible();
+  await expect.poll(texts).toEqual({ whole: true, wrong: 0 });
+  expect(problems).toEqual([]);
+});

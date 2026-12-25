@@ -87,9 +87,12 @@ class PremiumBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: switch (style) {
           StudioBadgeStyle.pill => tone.withValues(alpha: 0.14),
-          StudioBadgeStyle.glass => Colors.white.withValues(
-            alpha: dark ? 0.12 : 0.55,
-          ),
+          // 295.10 Dark glass under light words of the element's own (white
+          // on a pale photo).
+          StudioBadgeStyle.glass =>
+            own != null && own.computeLuminance() > 0.5
+                ? const Color(0x6B141220)
+                : Colors.white.withValues(alpha: dark ? 0.12 : 0.55),
           _ => null,
         },
         gradient: style == StudioBadgeStyle.gradient ? gradient : null,

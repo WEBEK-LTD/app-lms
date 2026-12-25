@@ -48,7 +48,7 @@ class PremiumTimeline extends StatelessWidget {
       width: 26,
       height: 26,
       decoration: BoxDecoration(
-        color: done(i) ? tones.brand : tones.card,
+        color: done(i) ? tones.brand : tones.spot,
         shape: BoxShape.circle,
         border: done(i) ? null : Border.all(color: tones.track, width: 2),
         boxShadow: i == active
@@ -72,7 +72,7 @@ class PremiumTimeline extends StatelessWidget {
             )
           : icon == null
           ? null
-          : Icon(symbolByName(icon), size: 14, color: tones.onCard.muted),
+          : Icon(symbolByName(icon), size: 14, color: tones.muted),
     );
 
     TextStyle date(int i, {double size = 12}) => TextStyle(

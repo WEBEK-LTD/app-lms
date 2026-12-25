@@ -59,7 +59,9 @@ export interface PremiumProps {
  * element's own colour where it has one, its small print and its lines
  * quieter. `onCard`: the same for what is written on `card`, in the
  * element's colour only where it reads there (white meant for the dark page
- * behind would be lost on a white card).
+ * behind would be lost on a white card). `spot`: a round spot of the
+ * element (a step not reached yet), the card's colour or a quiet shade of
+ * the element's own on a dark tile by day.
  */
 export function tones(props: Pick<PremiumProps, "dark" | "brand" | "accent" | "pageColours" | "color">) {
   const { dark, color } = props;
@@ -74,7 +76,8 @@ export function tones(props: Pick<PremiumProps, "dark" | "brand" | "accent" | "p
     accent: p.accent,
   });
   const own = inked(color);
-  return { ...own, onCard: color && contrast(color, p.surface) < 3 ? inked(null) : own };
+  const reads = !color || contrast(color, p.surface) >= 3;
+  return { ...own, onCard: reads ? own : inked(null), spot: reads ? own.card : own.track };
 }
 
 /** A soft, wide shadow for the premium cards. */

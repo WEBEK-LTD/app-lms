@@ -44,9 +44,14 @@ class PremiumTones {
   /// The same for what is written on [card]: the element's own colour only
   /// where it reads there (white meant for the dark page behind would be
   /// lost on a white card), else the app's.
-  PremiumTones get onCard => contrastRatio(ink, card) >= 3
-      ? this
-      : PremiumTones._(_palette, null, dark);
+  PremiumTones get onCard =>
+      _readsOnCard ? this : PremiumTones._(_palette, null, dark);
+
+  /// A round spot of the element (a step not reached yet): the card's
+  /// colour, or a quiet shade of the element's own on a dark tile by day.
+  Color get spot => _readsOnCard ? card : track;
+
+  bool get _readsOnCard => contrastRatio(ink, card) >= 3;
 
   /// A soft, wide shadow under the cards by day; none by night.
   List<BoxShadow> get shadow => dark

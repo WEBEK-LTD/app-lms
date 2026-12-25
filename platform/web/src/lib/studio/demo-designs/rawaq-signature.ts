@@ -151,23 +151,24 @@ function photoCourseCard(ctx: SectionContext, size: { width: number | "fill"; he
         children: [
           {
             id: id(),
-            type: "row",
-            cross: "center",
-            gap: 8,
+            // 295.10 Its name over the label's whole width, on two lines; its teacher and price under it (beside the price a name was cut to "UX …").
+            type: "column",
+            gap: 3,
             radius: 16,
             padding: pad(8, 12),
             surface: { glass: 16, tint: 0.22 },
             children: [
+              { id: id(), type: "text", bind: "title", max_lines: 2, color: "#FFFFFF", font: { size: 14, weight: 800, line_height: 1.25 } },
               {
                 id: id(),
-                type: "column",
-                width: "fill",
+                type: "row",
+                cross: "center",
+                gap: 8,
                 children: [
-                  { id: id(), type: "text", bind: "title", max_lines: 1, color: "#FFFFFF", font: { size: 14, weight: 800 } },
-                  { id: id(), type: "text", bind: "subtitle", max_lines: 1, color: "#FFFFFF", opacity: 0.85, font: { size: 12 } },
+                  { id: id(), type: "text", bind: "subtitle", width: "fill", max_lines: 1, color: "#FFFFFF", opacity: 0.85, font: { size: 12 } },
+                  { id: id(), type: "text", bind: "price", color: priceColor, font: { size: 15, weight: 800 } },
                 ],
               },
-              { id: id(), type: "text", bind: "price", color: priceColor, font: { size: 16, weight: 800 } },
             ],
           },
         ],

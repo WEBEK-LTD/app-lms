@@ -3334,8 +3334,8 @@
         "background": "#EFE6DB",
         "scrim": {
          "color": "#F7F2EC",
-         "from": 0.46,
-         "middle": 0.6,
+         "from": 0.72,
+         "middle": 0.84,
          "at": 34,
          "to": 0.95
         },

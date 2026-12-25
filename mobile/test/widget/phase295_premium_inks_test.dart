@@ -10,7 +10,8 @@ import '../support/test_app.dart';
 /// 295.10 Studio's premium elements in their own colour: white on a page
 /// that is dark by day too, the words outside a card in it, and those on the
 /// app's own white cards in the app's, where white would be lost; a colour
-/// that reads on the card is kept on it.
+/// that reads on the card is kept on it. A step not reached yet and a
+/// frosted badge follow it too.
 void main() {
   const steps = [
     {'title': 'Placed', 'subtitle': '09:10'},
@@ -65,6 +66,13 @@ void main() {
         {'title': 'Weekly boxes', 'text': 'Pause any week'},
       ],
     },
+    {
+      'id': 'badge',
+      'type': 'badge_text',
+      'text': 'Live now',
+      'color': color,
+      'badge': {'style': 'glass'},
+    },
   ];
 
   Future<AppPalette> open(WidgetTester tester, String color) async {
@@ -116,6 +124,20 @@ void main() {
   Color? inkOf(WidgetTester tester, String words) =>
       tester.widget<Text>(find.text(words)).style?.color;
 
+  Color? filled(WidgetTester tester, Finder box) =>
+      (tester.widget<Container>(box).decoration! as BoxDecoration).color;
+
+  /// The last step, not reached yet: its round spot and the icon in it.
+  Finder spot() => find.byKey(const ValueKey('premium-step-steps-2'));
+  Color? spotIcon(WidgetTester tester) => tester
+      .widget<Icon>(find.descendant(of: spot(), matching: find.byType(Icon)))
+      .color;
+
+  /// The frosted badge around its words.
+  Finder glass() => find
+      .ancestor(of: find.text('Live now'), matching: find.byType(Container))
+      .first;
+
   testWidgets('white: on the dark page in it, on a white card in the app\'s', (
     tester,
   ) async {
@@ -134,6 +156,11 @@ void main() {
     for (final words in ['Karim is close', 'On the road', 'Minute by minute']) {
       expect(inkOf(tester, words), p.textSecondary, reason: words);
     }
+    // No white spot on the dark page for a step not reached yet, and dark
+    // glass under white words.
+    expect(filled(tester, spot()), white.withValues(alpha: 0.14));
+    expect(spotIcon(tester), white.withValues(alpha: 0.7));
+    expect(filled(tester, glass()), const Color(0x6B141220));
   });
 
   testWidgets('a colour that reads on the card stays on it', (tester) async {
@@ -143,6 +170,12 @@ void main() {
       expect(inkOf(tester, words), green, reason: words);
     }
     expect(inkOf(tester, 'On the road'), green.withValues(alpha: 0.7));
+    expect(filled(tester, spot()), const Color(0xFFFFFFFF));
+    expect(spotIcon(tester), green.withValues(alpha: 0.7));
+    expect(
+      filled(tester, glass()),
+      const Color(0xFFFFFFFF).withValues(alpha: 0.55),
+    );
   });
 
   testWidgets('without a colour of its own, the app\'s words', (tester) async {

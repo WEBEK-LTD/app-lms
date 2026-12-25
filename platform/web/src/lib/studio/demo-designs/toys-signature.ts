@@ -639,7 +639,7 @@ function giftAssistant(ctx: SectionContext, l: Look): StudioNode[] {
           height: 132,
           radius: 0,
           background: B_TILE.day,
-          scrim: { color: "#0B0D12", from: 0, middle: 0.1, at: 45, to: 0.6 },
+          scrim: { color: "#0B0D12", from: 0, middle: 0.4, at: 40, to: 0.74 },
           align: "end",
           padding: sides(14, 16, 14, 16),
           children: [say(ctx, l, "tyGiftBKicker", { size: 12, weight: 600 }, { ...onPhoto, max_lines: 1 }), say(ctx, l, "tyGiftBTitle", face(l, 20, { weight: 600 }), { ...onPhoto, max_lines: 2, margin: sides(4, 0, 0, 0) })],

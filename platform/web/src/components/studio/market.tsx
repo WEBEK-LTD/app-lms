@@ -4,6 +4,7 @@ import { canvasData, dartHash, fill, ltrRun, marketCount, marketSamples, marketW
 import type { PageColours } from "@/lib/studio/page-colours";
 import { appPalette } from "./app-screens";
 import { inkOn, luminance } from "./inks";
+import { Lines } from "./lines";
 
 /**
  * A `market` element on the editor's canvas: the marketplace section the
@@ -54,7 +55,6 @@ interface Ctx {
   card: { radius: number | null; shows: (fact: "offer" | "rating" | "time" | "fee" | "min_order") => boolean };
 }
 
-const clamp = (lines: number): CSSProperties => ({ display: "-webkit-box", WebkitLineClamp: lines, WebkitBoxOrient: "vertical", overflow: "hidden" });
 const oneLine: CSSProperties = { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 };
 const scrollRow = (height: number, gap: number): CSSProperties => ({ display: "flex", gap, height, overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", paddingInline: 16, boxSizing: "border-box" });
 
@@ -276,7 +276,7 @@ function KindTile({ kind, large, index, c }: { kind: MarketCanvasKind; large: bo
           ) : null}
           <div style={{ position: "relative", height: "100%", boxSizing: "border-box", padding: 14, display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
             <div style={{ maxWidth: "100%" }}>{name}</div>
-            {subtitle ? <div style={{ ...clamp(2), marginTop: 2, width: 110, fontSize: 12.5, lineHeight: 1.25, fontWeight: 600, color: p.textSecondary }}>{subtitle}</div> : null}
+            {subtitle ? <Lines as="div" lines={2} style={{ marginTop: 2, width: 110, fontSize: 12.5, lineHeight: 1.25, fontWeight: 600, color: p.textSecondary }}>{subtitle}</Lines> : null}
             <span style={{ marginTop: "auto", width: 30, height: 30, borderRadius: "50%", background: p.surface, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <Icon name="chevron_right" size={17} color={p.text} flip={c.rtl} />
             </span>
@@ -327,8 +327,8 @@ function OfferCard({ offer, c }: { offer: MarketCanvasOffer; c: Ctx }) {
         </span>
       </span>
       <div style={{ position: "relative", height: "100%", boxSizing: "border-box", paddingBlock: 14, paddingInlineStart: 18, paddingInlineEnd: 112, display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
-        <div style={{ ...clamp(2), fontSize: 22, lineHeight: 1.05, fontWeight: 900, letterSpacing: -0.6, color: "#FFFFFF" }}>{offer.title}</div>
-        <div style={{ ...clamp(2), marginTop: 6, fontSize: 12.5, lineHeight: 1.3, fontWeight: 600, color: "rgba(255,255,255,0.88)" }}>{offer.text}</div>
+        <Lines as="div" lines={2} style={{ fontSize: 22, lineHeight: 1.05, fontWeight: 900, letterSpacing: -0.6, color: "#FFFFFF" }}>{offer.title}</Lines>
+        <Lines as="div" lines={2} style={{ marginTop: 6, fontSize: 12.5, lineHeight: 1.3, fontWeight: 600, color: "rgba(255,255,255,0.88)" }}>{offer.text}</Lines>
         <span style={{ marginTop: "auto" }}>
           {offer.code ? (
             <span style={{ display: "inline-block", background: "#FFFFFF", borderRadius: 10, padding: "5px 10px", fontSize: 12, fontWeight: 800, letterSpacing: 0.6, color: to }}>{fill(c.w.code, { code: ltrRun(offer.code, c.lang) })}</span>

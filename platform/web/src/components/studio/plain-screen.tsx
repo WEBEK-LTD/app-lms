@@ -65,8 +65,11 @@ export function PlainScreenDrawing({ screen, title, pickable, dark, background, 
       )}
     </span>
   );
+  // 295.10 In the cart one price: the choice made, never "from – to".
+  const one = screen.look === "rows" && screen.from === "products";
   const price = (e: PickableEntry, size: number) => {
-    const now = e.sale?.now ?? e.price;
+    const all = e.sale?.now ?? e.price;
+    const now = one ? all?.split(" – ")[0] : all;
     return now ? (
       <span style={{ display: "inline-flex", alignItems: "baseline", gap: 6, minWidth: 0 }}>
         <span style={{ fontSize: size, fontWeight: 800, color: ink, whiteSpace: "nowrap" }}>{now}</span>

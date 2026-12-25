@@ -34,6 +34,7 @@ import { listCount, listEntries } from "@/lib/studio/list-entries";
 import { plainScreen, type PlainScreen } from "@/lib/studio/plain-screens";
 import { AppScreen, appPalette } from "./app-screens";
 import { contrast, inkOn, luminance, readableOn } from "./inks";
+import { Lines } from "./lines";
 import { PlainScreenDrawing } from "./plain-screen";
 import { CourseScreenDrawing } from "./course-screens";
 // 128 The cover layouts and the live elements.
@@ -762,6 +763,8 @@ const STACK_AT: Record<string, CSSProperties["alignSelf"]> = { start: "start", c
 /** 124.6 An element on a layer: whether it is the layer's first, and the layer's alignment. */
 interface InStack {
   first: boolean;
+  /** 295.10 A layer of the stack comes after it. */
+  under: boolean;
   cross: StudioNode["cross"];
 }
 
@@ -821,11 +824,12 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
   if (node.type === "photo_hero" || node.type === "map_header" || node.type === "video_hero" || node.type === "parallax_banner") {
     for (const key of ["height", "paddingTop", "paddingBottom", "paddingInlineStart", "paddingInlineEnd", "background", "backgroundImage", "borderRadius", "overflow", "flexShrink"] as const) delete style[key];
   }
-  // ——— 129.11–129.20 The premium elements draw their own cards and corners; a layout's premium card style. ———
+  // ——— 129.11–129.20 The premium elements' own cards and corners; a layout's premium card style. ———
   if (isPremiumContent(node.type)) {
-    for (const key of ["borderRadius", "overflow"] as const) delete style[key];
+    // 295.10 A card around one of them has its corners, as in the app; nothing is cut at them (a tile's shadow, the ring of the step now).
+    delete style.overflow;
     if (node.type === "profile_card" || node.type === "cta_bar" || node.type === "badge_text") {
-      for (const key of ["background", "backgroundImage", "paddingTop", "paddingBottom", "paddingInlineStart", "paddingInlineEnd", "border", "boxShadow"] as const) delete style[key];
+      for (const key of ["borderRadius", "background", "backgroundImage", "paddingTop", "paddingBottom", "paddingInlineStart", "paddingInlineEnd", "border", "boxShadow"] as const) delete style[key];
     }
     // 129.20 The bar stays at the foot of the page while it scrolls, above the tabs.
     if (node.type === "cta_bar") Object.assign(style, { position: "sticky", bottom: 0, zIndex: 3 });
@@ -846,10 +850,11 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
     const across = spans ? "stretch" : node.self_align ? ITEMS[node.self_align] : node.width === "hug" || typeof node.width === "number" ? at : "stretch";
     Object.assign(style, { gridArea: "1 / 1", justifySelf: fills ? "stretch" : across, alignSelf: fills ? "stretch" : at });
   }
-  // 112.4 A spot on a picture: the point at the same share of it sits there, as the app's alignment does.
+  // 112.4 A spot on a picture: the point at the same share of it sits there, as the app's alignment does; 295.10 under
+  // the layers after it, as the app's (Tooti's cloud covered the first letters of its hello).
   if (parentDir === "stack" && node.place) {
     const { x, y } = node.place;
-    Object.assign(style, { position: "absolute", insetInlineStart: `${x}%`, top: `${y}%`, transform: `translate(${isRtl(lang) ? x : -x}%, ${-y}%)${node.rotation ? ` rotate(${node.rotation}deg)` : ""}`, zIndex: 1 });
+    Object.assign(style, { position: "absolute", insetInlineStart: `${x}%`, top: `${y}%`, transform: `translate(${isRtl(lang) ? x : -x}%, ${-y}%)${node.rotation ? ` rotate(${node.rotation}deg)` : ""}`, zIndex: props.inStack?.under ? undefined : 1 });
   }
   if (parentDir === "slider") Object.assign(style, { scrollSnapAlign: "start", flex: "0 0 auto" });
   // 112.4 A slider's height (or shape) is its slides'; the dots go under them.
@@ -1045,7 +1050,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         );
       case "text":
         // 124.6 Its lines at most, the rest cut off as the app does (a line clamp needs the box).
-        return <span style={{ display: n.max_lines ? "-webkit-box" : "block", WebkitBoxOrient: n.max_lines ? "vertical" : undefined, whiteSpace: "pre-wrap", WebkitLineClamp: n.max_lines ?? undefined, overflow: n.max_lines ? "hidden" : undefined }}>{text}</span>;
+        return n.max_lines ? <Lines lines={n.max_lines}>{text}</Lines> : <span style={{ display: "block", whiteSpace: "pre-wrap" }}>{text}</span>;
       case "button":
         return (
           <span style={{ display: "flex", alignItems: "center", justifyContent: n.text_align === "start" ? "flex-start" : n.text_align === "end" ? "flex-end" : "center", gap: 8, height: "100%", flexDirection: n.icon_position === "start" ? "row" : "row-reverse", minHeight: 40, paddingInline: n.padding ? 0 : 16 }}>
@@ -1234,7 +1239,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       if (n.type === "tabs" && i !== shownTab) return;
       if (oneSlide >= 0 && i !== oneSlide) return;
       const width = n.type === "slider" ? { width: `${100 / (n.per_view ?? 1)}%` } : {};
-      const view = <Node {...p} node={child} parentDir={dir} rowGivesWay={dir === "row" ? givesWay : null} inStack={dir === "stack" ? { first: i === 0, cross: n.cross } : undefined} />;
+      const view = <Node {...p} node={child} parentDir={dir} rowGivesWay={dir === "row" ? givesWay : null} inStack={dir === "stack" ? { first: i === 0, under: kids.slice(i + 1).some((k) => !k.place), cross: n.cross } : undefined} />;
       out.push(
         n.type === "accordion" ? (
           <div key={child.id} style={{ display: "flex", flexDirection: "column", borderBottom: "1px solid rgba(127,127,127,0.25)", paddingBottom: 4 }}>

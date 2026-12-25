@@ -119,7 +119,7 @@ function photoTile(ctx: SectionContext, photo: string, kicker: SectionWord, titl
     height,
     radius: TILE_RADIUS,
     background: "#0A0F1C",
-    scrim: { color: "#05070B", from: 0, middle: 0.18, at: 50, to: 0.84 },
+    scrim: { color: "#05070B", from: 0, middle: 0.46, at: 46, to: 0.88 },
     align: "end",
     padding: sides(14, 14, 14, 14),
     action,

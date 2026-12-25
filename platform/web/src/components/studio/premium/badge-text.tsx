@@ -1,6 +1,6 @@
 import { brandGradient } from "@/lib/studio/premium-content";
 import { own } from "./own";
-import { alpha, inkOn, mix } from "../inks";
+import { alpha, inkOn, luminance, mix } from "../inks";
 import { Icon, tones, type PremiumProps } from "./shared";
 
 /**
@@ -30,7 +30,13 @@ export function BadgeText(p: PremiumProps) {
       : style === "gradient"
         ? { backgroundImage: `linear-gradient(${g.angle}deg, ${g.from}, ${g.to})`, color: inkOn(mix(g.from, g.to, 0.5)), boxShadow: `0 6px 16px ${alpha(g.from, 0.3)}` }
         : style === "glass"
-          ? { background: dark ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.55)", backdropFilter: "blur(12px)", border: "1px solid rgba(255,255,255,0.45)", color: p.color ?? t.ink }
+          ? {
+              // 295.10 Dark glass under light words of the element's own (white on a pale photo).
+              background: p.color && luminance(p.color) > 0.5 ? "rgba(20,18,32,0.42)" : dark ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.55)",
+              backdropFilter: "blur(12px)",
+              border: "1px solid rgba(255,255,255,0.45)",
+              color: p.color ?? t.ink,
+            }
           : { background: alpha(tone, 0.14), color: tone };
   return (
     <span data-studio-badge={style} style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 999, fontSize: node.font?.size ?? 12, fontWeight: node.font?.weight ?? 800, whiteSpace: "nowrap", ...look }}>
