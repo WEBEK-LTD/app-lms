@@ -331,8 +331,8 @@ export const TR_MARKETING: MarketingTranslation = {
       appsTitle: "Yemek teslimatı uygulamaları",
       apps: "yemek teslimatı uygulamaları",
       app: "yemek teslimatı uygulaması",
-      demo: "yemek teslimatı demosu",
-      demoApp: "yemek teslimatı demo uygulaması",
+      demo: "yemek teslimatı demosunu",
+      demoApp: "yemek teslimatı demo uygulamamızı",
       summary: "Restoranlar, menüleri, siparişler ve kuryeler, tek bir yemek teslimatı uygulamasında.",
       audience: "Yemek teslimatı şirketleri ve teslimat yapan restoran grupları için.",
       sources: ["Web sitesi olmadan: restoranlar, menüler, kuryeler ve siparişler Yallapp Studio'da yönetilir"],
@@ -373,8 +373,8 @@ export const TR_MARKETING: MarketingTranslation = {
       appsTitle: "Çok satıcılı uygulamalar",
       apps: "çok satıcılı uygulamalar",
       app: "çok satıcılı uygulama",
-      demo: "restoran ve market demo uygulaması",
-      demoApp: "restoran ve market demo uygulaması",
+      demo: "restoran ve market demosunu",
+      demoApp: "restoran ve market demo uygulamamızı",
       summary: "Restoranlar, süpermarketler ve dükkânlar tek bir teslimat uygulamasında, her birinin kendi paneliyle ve sizin adınızla.",
       audience: "Her ülkede ve her para biriminde, birçok restoran, süpermarket ve dükkân için teslimat uygulaması işleten şirketler için.",
       sources: ["Web sitesi olmadan: işletmeler, menüler, kataloglar, kuryeler ve siparişler Yallapp Studio'da ve işletmelerin kendi panelinde yönetilir"],
@@ -421,8 +421,8 @@ export const TR_MARKETING: MarketingTranslation = {
       appsTitle: "Yolculuk ve taksi uygulamaları",
       apps: "yolculuk ve taksi uygulamaları",
       app: "yolculuk uygulaması",
-      demo: "yolculuk demosu",
-      demoApp: "yolculuk demo uygulaması",
+      demo: "yolculuk demosunu",
+      demoApp: "yolculuk demo uygulamamızı",
       summary: "Yolcular haritada yolculuk ister, sürücüler alır ve ikisi de canlı takip eder.",
       audience: "Yolcu taşıma ve taksi şirketleri için.",
       sources: ["Web sitesi olmadan: araç türleri, ücretler, sürücüler ve yolculuklar Yallapp Studio'da yönetilir"],
@@ -464,8 +464,8 @@ export const TR_MARKETING: MarketingTranslation = {
       appsTitle: "Okul uygulamaları",
       apps: "okul uygulamaları",
       app: "okul uygulaması",
-      demo: "okul demosu",
-      demoApp: "okul demo uygulaması",
+      demo: "okul demosunu",
+      demoApp: "okul demo uygulamamızı",
       summary: "Ders programı, ödevler, devam, veliler ve öğretmenler, okulunuzun uygulamasında.",
       audience: "Öğrencileri, velileri, öğretmenleri ve personeliyle okullar için.",
       sources: ["Web sitesi olmadan: sınıflar, kişiler ve okul günü Yallapp Studio'da yönetilir"],
@@ -508,8 +508,8 @@ export const TR_MARKETING: MarketingTranslation = {
       appsTitle: "Üniversite uygulamaları",
       apps: "üniversite uygulamaları",
       app: "üniversite uygulaması",
-      demo: "okul demosu",
-      demoApp: "okul demo uygulaması",
+      demo: "okul demosunu",
+      demoApp: "okul demo uygulamamızı",
       summary: "Fakülteler, programlar, ders kaydı ve dönem sonuçları, üniversitenizin uygulamasında.",
       audience: "Üniversiteler, yüksekokullar ve enstitüler için.",
       sources: ["Web sitesi olmadan: fakülteler, programlar, dersler ve dönemler Yallapp Studio'da yönetilir"],
@@ -551,8 +551,8 @@ export const TR_MARKETING: MarketingTranslation = {
       appsTitle: "Çok öğretmenli akademi uygulamaları",
       apps: "çok öğretmenli akademi uygulamaları",
       app: "çok öğretmenli akademi uygulaması",
-      demo: "akademi demosu",
-      demoApp: "akademi demo uygulaması",
+      demo: "akademi demosunu",
+      demoApp: "akademi demo uygulamamızı",
       summary: "Birçok öğretmen, kursları ve öğrencileri, tek bir akademi uygulamasında.",
       audience: "Birçok öğretmenle çalışan akademiler ve eğitim merkezleri için.",
       sources: ["Web sitesi olmadan: öğretmenler, kurslar ve payları Yallapp Studio'da yönetilir"],
@@ -595,8 +595,8 @@ export const TR_MARKETING: MarketingTranslation = {
       appsTitle: "Otomobil galerisi uygulamaları",
       apps: "otomobil galerisi uygulamaları",
       app: "otomobil galerisi uygulaması",
-      demo: "galeri demosu",
-      demoApp: "galeri demo uygulaması",
+      demo: "galeri demosunu",
+      demoApp: "galeri demo uygulamamızı",
       summary: "Satılık sıfır ve ikinci el araçlar, uygulamada ödenen kiralık araçlar, test sürüşleri ve size teklif edilen araçlar.",
       audience: "Otomobil galerileri ve bayiler, ikinci el araç galerileri ve araç kiralama ofisleri için.",
       sources: ["Web sitesi olmadan: araçlar, kiralamalar ve galerinin ayarları Yallapp Studio'da yönetilir"],
@@ -641,8 +641,8 @@ export const TR_MARKETING: MarketingTranslation = {
       appsTitle: "Teslimat uygulamaları",
       apps: "teslimat uygulamaları",
       app: "teslimat uygulaması",
-      demo: "teslimat demosu",
-      demoApp: "teslimat demo uygulaması",
+      demo: "teslimat demosunu",
+      demoApp: "teslimat demo uygulamamızı",
       summary: "Gönderilen, haritada canlı izlenen ve teslim edilen paketler; kuryeleriniz için bir uygulamayla.",
       audience: "Teslimat ve kurye şirketleri ile kendi siparişlerini teslim eden mağazalar için.",
       sources: ["Web sitesi olmadan: hizmetler, fiyatlar, kuryeler ve gönderiler Yallapp Studio'da yönetilir"],
@@ -989,8 +989,8 @@ export const TR_MARKETING: MarketingTranslation = {
       appsTitle: "Hizmet ve şirket uygulamaları",
       apps: "hizmet ve şirket uygulamaları",
       app: "hizmet şirketi uygulaması",
-      demo: "Hizmet şirketi demo uygulaması",
-      demoApp: "hizmet şirketi demo uygulaması",
+      demo: "hizmet şirketi demosunu",
+      demoApp: "hizmet şirketi demo uygulamamızı",
       summary: "Hizmetleriniz, ekibiniz ve kampanyalarınız, uygulamadan randevuyla.",
       audience: "Temizlik ve tamir şirketleri, ev ve güzellik hizmetleri, danışmanlıklar, ajanslar ve diğer hizmet işletmeleri için.",
       sources: [
@@ -1091,11 +1091,11 @@ export const TR_MARKETING: MarketingTranslation = {
       highlights: [
         {
           title: "Cebinizde bir ön sayfa",
-          text: "Manşetler, en son haberler ve her bölüm için bir sıra; yayımladığınız her şeyde arama.",
+          text: "Manşetler, en son haberler ve her bölüm için bir sıra; yayınladığınız her şeyde arama.",
         },
         {
           title: "Son dakika haberleri",
-          text: "Önemli haberleri okurlarınızın telefonlarına gönderin: yeni WordPress yazıları için otomatik olarak ya da panelde yayımlarken tek bir işaretle.",
+          text: "Önemli haberleri okurlarınızın telefonlarına gönderin: yeni WordPress yazıları için otomatik olarak ya da panelde yayınlarken tek bir işaretle.",
         },
         {
           title: "Doğru görünen haberler",
@@ -1113,8 +1113,8 @@ export const TR_MARKETING: MarketingTranslation = {
         "Son dakika haberlerini bildirim olarak alma",
       ],
       forYou: [
-        "WordPress'te ya da akışı olan herhangi bir sitede yayımlamaya devam edin veya panelde yazın",
-        "Web sitesi yok: taslaklar, görseller, bölümler, yayımlama ve yayından kaldırma",
+        "WordPress'te ya da akışı olan herhangi bir sitede yayınlamaya devam edin veya panelde yazın",
+        "Web sitesi yok: taslaklar, görseller, bölümler, yayınlama ve yayından kaldırma",
         "Haberlerin yazarını ve tarihini gösterip göstermeyeceğini seçin",
         "Okumak ücretsizdir: kurulacak ödeme duvarı veya uygulama içi satın alma yok",
       ],
@@ -1198,7 +1198,7 @@ export const TR_MARKETING: MarketingTranslation = {
       ],
       forYou: [
         "Hedefi, önerilen tutarları ve bitiş tarihi olan kampanyalar yazın",
-        "Kampanyaları yayımlayın, kapatın ve öne çıkarın",
+        "Kampanyaları yayınlayın, kapatın ve öne çıkarın",
         "Tüm bağışları görün ve tablo olarak dışa aktarın",
         "Herkesin ne bağışladığıyla bir bağışçı listesi",
       ],
@@ -1221,7 +1221,7 @@ export const TR_MARKETING: MarketingTranslation = {
         Amelia: { text: "Hizmetler, çalışanlar, boş saatler ve randevular." },
         BookingPress: { text: "Hizmetler, boş saatler ve randevular." },
         LatePoint: { text: "Hizmetler, çalışanlar, boş saatler ve randevular." },
-        "WordPress posts": { name: "WordPress yazıları", text: "Görselleri, kategorileri ve yazarlarıyla yayımlanmış yazılar ve her yeni yazı için bir bildirim." },
+        "WordPress posts": { name: "WordPress yazıları", text: "Görselleri, kategorileri ve yazarlarıyla yayınlanmış yazılar ve her yeni yazı için bir bildirim." },
       },
     },
     platforms: {
@@ -1250,7 +1250,7 @@ export const TR_MARKETING: MarketingTranslation = {
         "Courses in Yallapp": { name: "Yallapp'te kurslar", text: "Video ve metinli kurslar, bölümler ve dersler; ücretsiz ve ücretli kurslar." },
         "Services in Yallapp": { name: "Yallapp'te hizmetler", text: "Hizmetler, ekip, çalışma saatleri, izin günleri ve randevu kuralları. Klinikler doktor profilleri ve ön bilgi formu ekler." },
         "Listings in Yallapp": { name: "Yallapp'te ilanlar", text: "Fotoğrafları, özellikleri, harita konumu ve mesajlarıyla mülkler." },
-        "Articles in Yallapp": { name: "Yallapp'te haberler", text: "Görselli ve bölümlü haberler; hazır olduğunuzda yayımlanır, son dakika haberleriyle." },
+        "Articles in Yallapp": { name: "Yallapp'te haberler", text: "Görselli ve bölümlü haberler; hazır olduğunuzda yayınlanır, son dakika haberleriyle." },
         "Events in Yallapp": { name: "Yallapp'te etkinlikler", text: "Bilet türleri, ücretsiz kayıtlar, ücretli biletler, katılımcılar ve kapıda giriş kontrolüyle etkinlikler." },
         "Campaigns in Yallapp": { name: "Yallapp'te kampanyalar", text: "Hedefi ve ilerlemesi olan kampanyalar, kendi iyzico, Kashier, Fawaterk, Stripe veya PayPal hesabınıza bağışlar, makbuzlar ve bağışçı listesi." },
       },
@@ -1259,8 +1259,8 @@ export const TR_MARKETING: MarketingTranslation = {
       title: "Sizin getirdiğiniz hesaplar",
       text: "Uygulamalarınız kendi hesaplarınızda çalışır; böylece müşterileriniz, ödemeleriniz ve mağaza sayfalarınız sizin kalır.",
       items: {
-        "Google Play Console": { text: "Kendi geliştirici hesabınızla yayımlanan Android uygulamanız." },
-        "App Store Connect": { text: "Kendi Apple Developer hesabınızla yayımlanan iOS uygulamanız." },
+        "Google Play Console": { text: "Kendi geliştirici hesabınızla yayınlanan Android uygulamanız." },
+        "App Store Connect": { text: "Kendi Apple Developer hesabınızla yayınlanan iOS uygulamanız." },
         "Samsung Galaxy Store": { text: "Kendi satıcı hesabınızla her Samsung Galaxy telefonda Android uygulamanız." },
         "Huawei AppGallery": { text: "Huawei Push Kit üzerinden anlık bildirimlerle Huawei telefonlar için Android uygulamanız." },
         "Xiaomi GetApps": { text: "Kendi geliştirici hesabınızla Xiaomi, Redmi ve POCO telefonlarda Android uygulamanız." },
@@ -1276,7 +1276,7 @@ export const TR_MARKETING: MarketingTranslation = {
   features: {
     brand: {
       title: "Markanız, görünümünüz",
-      text: "Uygulamanız adınızı, logonuzu ve renklerinizi taşır ve kendi geliştirici hesaplarınızla yayımlanır.",
+      text: "Uygulamanız adınızı, logonuzu ve renklerinizi taşır ve kendi geliştirici hesaplarınızla yayınlanır.",
       features: [
         {
           title: "Üç şablon",
@@ -1294,15 +1294,15 @@ export const TR_MARKETING: MarketingTranslation = {
           details: ["Açık, koyu veya telefona göre", "İzin verirseniz insanlar değiştirebilir", "Her şablon iki modu da destekler"],
         },
         {
-          title: "Kendi uygulamanız olarak yayımlanır",
-          text: `Android ve iOS uygulamalarınız ${STORES} üzerinde kendi hesaplarınızla yayımlanır.`,
+          title: "Kendi uygulamanız olarak yayınlanır",
+          text: `Android ve iOS uygulamalarınız ${STORES} üzerinde kendi hesaplarınızla yayınlanır.`,
           details: ["Kendi paket adınız ve bundle ID'niz", "Kendi mağaza başlığınız, açıklamalarınız ve ekran görüntüleriniz", "İndirmeye hazır Android imzalama anahtarınız"],
         },
       ],
     },
     pages: {
       title: "Yeni derleme olmadan sayfalar ve görünüm",
-      text: "Uygulamanızın ekranlarını panelde bir site oluşturucu gibi kurun. Yayımlayın; uygulama bir sonraki açılışta güncellenir.",
+      text: "Uygulamanızın ekranlarını panelde bir site oluşturucu gibi kurun. Yayınlayın; uygulama bir sonraki açılışta güncellenir.",
       features: [
         {
           title: "Sürükle-bırak sayfalar",
@@ -1315,9 +1315,9 @@ export const TR_MARKETING: MarketingTranslation = {
           ],
         },
         {
-          title: "Taslaklar ve yayımlama",
-          text: "Çalışırken değişiklikleriniz taslak olarak kaydedilir. Hazır olduğunuzda yayımlayın ya da taslağı silin.",
-          details: ["Düzenledikçe taslak kaydedilir", "Tek tıkla yayımlama", "İstediğiniz an yayımlanmış sayfalara dönün"],
+          title: "Taslaklar ve yayınlama",
+          text: "Çalışırken değişiklikleriniz taslak olarak kaydedilir. Hazır olduğunuzda yayınlayın ya da taslağı silin.",
+          details: ["Düzenledikçe taslak kaydedilir", "Tek tıkla yayınlama", "İstediğiniz an yayınlanmış sayfalara dönün"],
         },
       ],
     },
@@ -1422,8 +1422,8 @@ export const TR_MARKETING: MarketingTranslation = {
       ],
     },
     builds: {
-      title: "Derleme, imzalama ve yayımlama",
-      text: `Uygulamalarınızı ${STORES} için derler, imzalar ve paketleriz. İndirip rehberlerimizi izleyin ya da ${PUBLISHED}'da sizin için biz yayımlayalım.`,
+      title: "Derleme, imzalama ve yayınlama",
+      text: `Uygulamalarınızı ${STORES} için derler, imzalar ve paketleriz. İndirip rehberlerimizi izleyin ya da ${PUBLISHED}'da sizin için biz yayınlayalım.`,
       features: [
         {
           title: "İhtiyacınız olan her dosya",
@@ -1457,7 +1457,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           title: "Yallapp Courier",
-          text: "Yallapp'ın kuryeler için kendi uygulaması: teslimat şirketi onu Teslimat ayarları'ndan seçer ve kuryeleri için derleyip yayımlayacağı bir uygulaması olmaz.",
+          text: "Yallapp'in kuryeler için kendi uygulaması: teslimat şirketi onu Teslimat ayarları'ndan seçer ve kuryeleri için derleyip yayınlayacağı bir uygulaması olmaz.",
           details: [
             "Kuryenin teslimat yaptığı tüm şirketler için tek giriş",
             "Görevde ve görev dışı, bekleyen işler ve her işin adımları",
@@ -1505,7 +1505,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           title: "Çok öğretmenli akademiler",
-          text: "Öğretmenler kurslarını siz inceledikten sonra yayımlar; her birinin payını siz belirlersiniz, istediğiniz dönem için hesap dökümleriyle.",
+          text: "Öğretmenler kurslarını siz inceledikten sonra yayınlar; her birinin payını siz belirlersiniz, istediğiniz dönem için hesap dökümleriyle.",
           details: ["Öğrenciler öğretmenleri takip eder ve puanlar", "Öğretmenlik başvuruları ve sizin cevabınız", "Birlikte bir paket olarak satılan birkaç kurs"],
         },
       ],
@@ -1524,8 +1524,8 @@ export const TR_MARKETING: MarketingTranslation = {
     },
     {
       topic: "Uygulama kimin",
-      typical: "Bazen oluşturucunun hesabıyla yayımlanır",
-      yallapp: "Beş uygulama mağazasının hepsinde kendi hesaplarınızla yayımlanır; imzalama anahtarınızı indirebilirsiniz",
+      typical: "Bazen oluşturucunun hesabıyla yayınlanır",
+      yallapp: "Beş uygulama mağazasının hepsinde kendi hesaplarınızla yayınlanır; imzalama anahtarınızı indirebilirsiniz",
     },
     {
       topic: "Uygulamayı değiştirmek",
@@ -1584,10 +1584,10 @@ export const TR_MARKETING: MarketingTranslation = {
       details: ["Mağaza başlığı ve açıklamalar", "Telefon ve iPhone ekran görüntüleri", "Anlık bildirimler: Yallapp kurar ya da kendi Firebase projenizle"],
     },
     {
-      title: "Derleyin ve yayımlayın",
-      short: "Uygulamalarınızı indirin ya da sizin için biz yayımlayalım.",
-      text: "Uygulamanın paketi seçilip kurulum tamamlanınca uygulamalarınız derlenir. İndirip rehberlerimizle yayımlayın ya da sizin için biz yayımlayalım.",
-      details: ["Her pakette: her yeni sürümü Google Play'de, iOS uygulamanız varsa App Store'da da sizin için biz yayımlarız", "Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps: hesabınızı bir kez bağlayın, her yeni sürüm oraya kendiliğinden gitsin; ya da dosyalarınızı indirip adım adım rehberleri izleyin"],
+      title: "Derleyin ve yayınlayın",
+      short: "Uygulamalarınızı indirin ya da sizin için biz yayınlayalım.",
+      text: "Uygulamanın paketi seçilip kurulum tamamlanınca uygulamalarınız derlenir. İndirip rehberlerimizle yayınlayın ya da sizin için biz yayınlayalım.",
+      details: ["Her pakette: her yeni sürümü Google Play'de, iOS uygulamanız varsa App Store'da da sizin için biz yayınlarız", "Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps: hesabınızı bir kez bağlayın, her yeni sürüm oraya kendiliğinden gitsin; ya da dosyalarınızı indirip adım adım rehberleri izleyin"],
     },
   ],
   requirements: [
@@ -1604,7 +1604,7 @@ export const TR_MARKETING: MarketingTranslation = {
       items: [
         {
           q: "Yallapp ne yapar?",
-          a: `Yallapp; akademiler, mağazalar, restoranlar, klinikler, spor salonları, emlak ofisleri, haber siteleri, etkinlikler, yardım kuruluşları ve daha fazlası için markanızı taşıyan Android ve iOS uygulamaları oluşturur. Uygulamanız içeriğini web sitenizden, zaten kullandığınız bir çevrimiçi platformdan, kendi API'nizden ya da web siteniz yoksa Yallapp panelinden alır. Uygulamaları biz derler ve ${PUBLISHED}'da kendi adınızla sizin için yayımlarız; isterseniz onları ${MORE_ANDROID} mağazalarına da koyabilirsiniz.`,
+          a: `Yallapp; akademiler, mağazalar, restoranlar, klinikler, spor salonları, emlak ofisleri, haber siteleri, etkinlikler, yardım kuruluşları ve daha fazlası için markanızı taşıyan Android ve iOS uygulamaları oluşturur. Uygulamanız içeriğini web sitenizden, zaten kullandığınız bir çevrimiçi platformdan, kendi API'nizden ya da web siteniz yoksa Yallapp panelinden alır. Uygulamaları biz derler ve ${PUBLISHED}'da kendi adınızla sizin için yayınlarız; isterseniz onları ${MORE_ANDROID} mağazalarına da koyabilirsiniz.`,
         },
         {
           q: "Web siteme ihtiyacım var mı?",
@@ -1639,7 +1639,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Studio paketleri normal paketlerden nasıl farklı?",
-          a: "Ayrıdırlar. Bir Studio projesi Studio'nun kendi paketlerinden biriyle, normal bir uygulama ise normal bir paketle (Starter, Growth, Pro ya da Business) ödenir. Her Studio paketinde Studio düzenleyicisi, anlık bildirimler, kartla ödeme, sohbet ve sadakat puanları vardır ve her yeni sürümü sizin için biz yayımlarız. iOS uygulaması, teslimat ve kuryeler, hareket, şablonlar ve Studio sayfası sayısı pakete göre değişir. [Fiyatlar](/pricing) sayfasına bakın.",
+          a: "Ayrıdırlar. Bir Studio projesi Studio'nun kendi paketlerinden biriyle, normal bir uygulama ise normal bir paketle (Starter, Growth, Pro ya da Business) ödenir. Her Studio paketinde Studio düzenleyicisi, anlık bildirimler, kartla ödeme, sohbet ve sadakat puanları vardır ve her yeni sürümü sizin için biz yayınlarız. iOS uygulaması, teslimat ve kuryeler, hareket, şablonlar ve Studio sayfası sayısı pakete göre değişir. [Fiyatlar](/pricing) sayfasına bakın.",
         },
         {
           q: "Normal bir uygulama için Studio gerekli mi?",
@@ -1651,11 +1651,11 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Studio hangi proje türlerini yapar?",
-          a: "Yallapp'ın yaptığı her uygulama türünü ve yalnızca Studio'nun sunduğu türleri: {studioOnly}. Okul projesi bir üniversite için de olabilir; okulun veya akademinin öğretmenleri ve personeli aynı pakette kendi personel uygulamasına sahip olur. [Yallapp Studio](/yallapp-studio) sayfasına bakın.",
+          a: "Yallapp'in yaptığı her uygulama türünü ve yalnızca Studio'nun sunduğu türleri: {studioOnly}. Okul projesi bir üniversite için de olabilir; okulun veya akademinin öğretmenleri ve personeli aynı pakette kendi personel uygulamasına sahip olur. [Yallapp Studio](/yallapp-studio) sayfasına bakın.",
         },
         {
           q: "Yallapp Courier nedir?",
-          a: "Yallapp'ın kuryeler için kendi uygulaması. Studio'da yapılmış bir teslimat şirketi, kuryelerinin kendi kurye uygulamasında mı yoksa Yallapp Courier'da mı çalışacağını **Teslimat ayarları**'ndan seçer. Yallapp Courier'da kurye, şirketin eklediği cep numarası ya da e-posta ve gelen kodla giriş yapar, şirketi seçer ve onun işleri üzerinde çalışır: görevde ve görev dışı, her işin adımları, tahsil edilecek nakit, aramalar ve yol tarifi. Birden fazla şirkete teslimat yapan biri uygulamada şirketler arasında geçiş yapar. [Kuryeleriniz için Yallapp Courier](/docs/yallapp-courier) sayfasına bakın.",
+          a: "Yallapp'in kuryeler için kendi uygulaması. Studio'da yapılmış bir teslimat şirketi, kuryelerinin kendi kurye uygulamasında mı yoksa Yallapp Courier'da mı çalışacağını **Teslimat ayarları**'ndan seçer. Yallapp Courier'da kurye, şirketin eklediği cep numarası ya da e-posta ve gelen kodla giriş yapar, şirketi seçer ve onun işleri üzerinde çalışır: görevde ve görev dışı, her işin adımları, tahsil edilecek nakit, aramalar ve yol tarifi. Birden fazla şirkete teslimat yapan biri uygulamada şirketler arasında geçiş yapar. [Kuryeleriniz için Yallapp Courier](/docs/yallapp-courier) sayfasına bakın.",
         },
       ],
     },
@@ -1665,7 +1665,7 @@ export const TR_MARKETING: MarketingTranslation = {
       items: [
         {
           q: "Studio Market nedir?",
-          a: "Bağımsız tasarımcıların Yallapp Studio'da hazırladığı, ilk yayımlanmadan önce ekibimizce incelenen bütün uygulama tasarımları. Her birini [Studio Market](/templates) sayfasında demosunda deneyin, sonra Studio uygulamanıza ücretsiz ya da bir süreliğine uygulayın.",
+          a: "Yallapp Studio için, ekibimizin hazırladığı ya da incelediği eksiksiz uygulama tasarımları. Her birini [Studio Market](/templates) sayfasındaki demosunda deneyin, sonra Studio uygulamanıza ücretsiz ya da bir süreliğine uygulayın. Yallapp'in kendi tasarımları ücretsizdir.",
         },
         {
           q: "Şablon kendiliğinden yenilenir mi?",
@@ -1723,7 +1723,7 @@ export const TR_MARKETING: MarketingTranslation = {
       ],
     },
     {
-      title: "Uygulama mağazalarında yayımlama",
+      title: "Uygulama mağazalarında yayınlama",
       items: [
         {
           q: "Uygulamam hangi uygulama mağazalarında olabilir?",
@@ -1731,11 +1731,11 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Kendi Apple ve Google geliştirici hesaplarım gerekli mi?",
-          a: "Evet. Uygulamalarınız kendi adınızla yayımlanır. Google tek seferlik, Apple yıllık bir ücret alır; bu ücretler doğrudan onlara ödenir. Şirketlerin ikisi için de D-U-N-S numarası gerekir. Samsung, Huawei ve Xiaomi hesapları ücretsizdir ve yalnızca uygulamanızın onların mağazalarında olmasını istiyorsanız gerekir. [Geliştirici hesapları](/docs/developer-accounts) rehberine bakın.",
+          a: "Evet. Uygulamalarınız kendi adınızla yayınlanır. Google tek seferlik, Apple yıllık bir ücret alır; bu ücretler doğrudan onlara ödenir. Şirketlerin ikisi için de D-U-N-S numarası gerekir. Samsung, Huawei ve Xiaomi hesapları ücretsizdir ve yalnızca uygulamanızın onların mağazalarında olmasını istiyorsanız gerekir. [Geliştirici hesapları](/docs/developer-accounts) rehberine bakın.",
         },
         {
-          q: "Uygulamaları kim yayımlar?",
-          a: "Her pakette uygulamanızı ve her yeni sürümünü kendi geliştirici hesaplarınız altında sizin için biz yayımlarız: Google Play'de ve paketinizde iOS uygulaması varsa App Store'da. Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps'te kendiniz yayımlarsınız: hesabınızı bir kez bağlayın, her yeni sürüm oraya kendiliğinden gitsin; ya da dosyaları indirip adım adım rehberlerimizi izleyin.",
+          q: "Uygulamaları kim yayınlar?",
+          a: "Her pakette uygulamanızı ve her yeni sürümünü kendi geliştirici hesaplarınız altında sizin için biz yayınlarız: Google Play'de ve paketinizde iOS uygulaması varsa App Store'da. Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps'te kendiniz yayınlarsınız: hesabınızı bir kez bağlayın, her yeni sürüm oraya kendiliğinden gitsin; ya da dosyaları indirip adım adım rehberlerimizi izleyin.",
         },
         {
           q: "Apple uygulamamı kabul eder mi?",
@@ -1815,7 +1815,7 @@ export const TR_MARKETING: MarketingTranslation = {
       items: [
         {
           q: "Paketler arasındaki fark nedir?",
-          a: "Starter, Android uygulamasıdır. Growth; iOS uygulaması, kartla ödeme, uygulama içi satın alma, çevrimdışı mod, sadakat puanları ile daha fazla uygulama kullanıcısı ve dil ekler. Pro; sınırsız uygulama kullanıcısı, tüm uygulama dilleri, müşterilerinizle sohbet ve öncelikli destek ekler. Business size özel bir hesap yöneticisi ekler. Uygulamanızı her pakette sizin için biz yayımlarız. Tam karşılaştırma için [fiyatlar sayfasına](/pricing) bakın.",
+          a: "Starter, Android uygulamasıdır. Growth; iOS uygulaması, kartla ödeme, uygulama içi satın alma, çevrimdışı mod, sadakat puanları ile daha fazla uygulama kullanıcısı ve dil ekler. Pro; sınırsız uygulama kullanıcısı, tüm uygulama dilleri, müşterilerinizle sohbet ve öncelikli destek ekler. Business size özel bir hesap yöneticisi ekler. Uygulamanızı her pakette sizin için biz yayınlarız. Tam karşılaştırma için [fiyatlar sayfasına](/pricing) bakın.",
         },
         {
           q: "iPhone uygulaması da alır mıyım?",
@@ -1851,7 +1851,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Yallapp'ten ayrılırsam uygulamam bende kalır mı?",
-          a: "Yallapp'i kullanmayı istediğiniz zaman bırakabilirsiniz. Uygulamanız mağazalarda kendi hesaplarınızla yayımlanır; size teslim edilen dosyalar ve imzalama anahtarları sizde kalır. Ama etkin bir paket olmadan uygulamanız duraklatılır, eklenti bağlantısı ve yeni derlemeler durur. [Şartlarımıza](/terms) bakın.",
+          a: "Yallapp'i kullanmayı istediğiniz zaman bırakabilirsiniz. Uygulamanız mağazalarda kendi hesaplarınızla yayınlanır; size teslim edilen dosyalar ve imzalama anahtarları sizde kalır. Ama etkin bir paket olmadan uygulamanız duraklatılır, eklenti bağlantısı ve yeni derlemeler durur. [Şartlarımıza](/terms) bakın.",
         },
         {
           q: "Kendi videolarımı ve görsellerimi yükleyebilir miyim?",
@@ -2038,7 +2038,7 @@ export const TR_MARKETING: MarketingTranslation = {
       ],
     },
     instructors: {
-      summary: "Yedi eğitmenin kendi kurslarını yayımladığı bir akademi: eğitmenlere göz atın, birini takip edin, sonra akademinin eğitmenlerinden biri olarak kendi kursunuzu hazırlayın.",
+      summary: "Yedi eğitmenin kendi kurslarını yayınladığı bir akademi: eğitmenlere göz atın, birini takip edin, sonra akademinin eğitmenlerinden biri olarak kendi kursunuzu hazırlayın.",
       tryThis: [
         "Eğitmenler'i açın ve bir eğitmenin sayfasını okuyun: tanıtımı, kursları ve takipçileri",
         "Bir eğitmeni takip edin, sonra ücretsiz Excel kursuna kaydolun ya da Android'de bir kurs satın alın: demo ödeme kart istemez",
