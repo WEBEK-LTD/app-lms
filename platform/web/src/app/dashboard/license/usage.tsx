@@ -67,11 +67,10 @@ export function UsageSection({
                   {level !== "ok" ? <KitStatus tone={level === "full" ? "danger" : "warn"}>{t(level === "full" ? "license.usageFull" : "license.usageNear")}</KitStatus> : null}
                 </span>
                 <span className="text-[19px] leading-snug font-bold text-(--sp-ink)">
-                  <bdi>
-                    {row.limit === null
-                      ? t("license.usageNoLimit", { used: amount(row, row.used) })
-                      : t("license.usageOf", { used: amount(row, row.used), limit: amount(row, row.limit) })}
-                  </bdi>
+                  {/* 295.16 In the page's own direction: a <bdi> took it from "B" and read "20 GB من 0 B". */}
+                  {row.limit === null
+                    ? t("license.usageNoLimit", { used: amount(row, row.used) })
+                    : t("license.usageOf", { used: amount(row, row.used), limit: amount(row, row.limit) })}
                 </span>
                 {row.limit !== null ? <ProgressBar value={Math.min(row.used, row.limit)} max={Math.max(row.limit, 1)} label={label} tone={level === "full" ? "danger" : level === "near" ? "warn" : "accent"} /> : null}
               </li>

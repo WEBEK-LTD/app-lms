@@ -7,6 +7,7 @@ import { requireClient } from "@/lib/auth/session";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import type { ShowroomInquiryStatus } from "@/lib/data/types";
+import { dots } from "@/lib/i18n/sums";
 import { carName, Filters, InquiryBadge, isShowroom, NotShowroom, Pager } from "../parts";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,7 +25,7 @@ const FILTERS: { id: string; key: DashKey; statuses?: ShowroomInquiryStatus[] }[
 /** 260 Questions, quote requests and call-back requests from the app. */
 export default async function ShowroomInquiriesPage({ searchParams }: { searchParams: Promise<{ filter?: string; page?: string }> }) {
   const { app } = await requireClient("messages");
-  const { t, date } = await dashboardText();
+  const { t, date, lang } = await dashboardText();
   if (!isShowroom(app)) return <NotShowroom title={t("showroom.inquiries")} t={t} />;
   const query = await searchParams;
   const filter = FILTERS.find((f) => f.id === query.filter) ?? FILTERS[0]!;
@@ -54,7 +55,7 @@ export default async function ShowroomInquiriesPage({ searchParams }: { searchPa
                     <InquiryBadge status={i.status} t={t} />
                   </>
                 }
-                meta={i.message ? (i.message.length > 140 ? `${i.message.slice(0, 140)}…` : i.message) : [i.contact.phone, i.contact.email].filter(Boolean).join(" · ")}
+                meta={i.message ? (i.message.length > 140 ? `${i.message.slice(0, 140)}…` : i.message) : dots(lang, [i.contact.phone, i.contact.email])}
                 extra={date(i.createdAt)}
               />
             ))}

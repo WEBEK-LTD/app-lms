@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/paths.dart';
@@ -328,7 +329,9 @@ class _Courses extends ConsumerWidget {
                     const SizedBox(height: 4),
                     Text(
                       [
-                        course.free ? l10n.free : course.priceFormatted,
+                        course.free
+                            ? l10n.free
+                            : isolate(course.priceFormatted),
                         l10n.lessonCount(course.lessonCount),
                         l10n.teacherStudentCount(course.studentCount),
                       ].join(' · '),
@@ -474,8 +477,8 @@ class _EarningsState extends ConsumerState<_Earnings> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (final line in [
-                  l10n.teacherSold(e.sales, e.salesFormatted),
-                  l10n.teacherRefunds(e.refundsFormatted),
+                  l10n.teacherSold(e.sales, isolate(e.salesFormatted)),
+                  l10n.teacherRefunds(isolate(e.refundsFormatted)),
                   l10n.teacherShare(_percent(e.sharePercent)),
                 ])
                   Padding(
@@ -509,7 +512,10 @@ class _EarningsState extends ConsumerState<_Earnings> {
                           ),
                           const SizedBox(width: 8),
                           Text(
-                            l10n.teacherSold(c.sales, c.earnedFormatted),
+                            l10n.teacherSold(
+                              c.sales,
+                              isolate(c.earnedFormatted),
+                            ),
                             style: TextStyle(
                               fontSize: 14,
                               color: p.textSecondary,

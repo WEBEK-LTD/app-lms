@@ -32,6 +32,7 @@ import { formatCents } from "./money";
 import { getDashT } from "@/i18n/dashboard";
 import { formatDate } from "@/i18n/format";
 import type { Lang } from "@/i18n/config";
+import { sumFor } from "../i18n/sums";
 import { optionsText } from "./options";
 import { catalogSettings, orderNumber, type CheckoutAccount } from "./settings";
 import { stripeKeysProblem } from "../payments/stripe-keys";
@@ -392,13 +393,13 @@ export function newOrderMailValues(order: CatalogOrder, appName: string, dashboa
     total: money(order.totalCents),
     order_lines: [
       // 26 A dish's options in brackets, and how a restaurant's order is collected.
-      ...order.lines.map((l) => `${l.name}${l.options?.length ? ` (${optionsText(l)})` : ""} × ${l.quantity}: ${money(l.unitCents * l.quantity)}`),
+      ...order.lines.map((l) => `${l.name}${l.options?.length ? ` (${optionsText(l)})` : ""} × ${l.quantity}: ${sumFor(lang, money(l.unitCents * l.quantity))}`),
       ...(order.offers ?? []).filter((o) => o.cents > 0).map((o) => offer(offerLabel(o, lang), money(o.cents))),
       ...(order.discountCents ? [discount(money(order.discountCents))] : []),
       ...(order.points?.discountCents ? [points(order.points.used, money(order.points.discountCents))] : []),
       ...(order.shippingCents > 0 ? [shipping(money(order.shippingCents))] : []),
       // 91.5 The tax, added or inside the total.
-      ...(order.tax ? [`${order.tax.included ? (lang === "en" ? "Includes " : `${t("emails.includes")} `) : ""}${taxLabel(order.tax)}: ${money(order.tax.cents)}`] : []),
+      ...(order.tax ? [`${order.tax.included ? (lang === "en" ? "Includes " : `${t("emails.includes")} `) : ""}${taxLabel(order.tax)}: ${sumFor(lang, money(order.tax.cents))}`] : []),
       ...(order.fulfilment ? ["", fulfilmentLine(order.fulfilment, timezone, lang)] : []),
     ].join("\n"),
     customer: c ? `${[c.name, c.phone, c.email, `${c.address}, ${c.city}`].join("\n")}\n\n` : "",

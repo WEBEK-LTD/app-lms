@@ -620,7 +620,7 @@ describe("106.11 Mark as sent", () => {
     clearPlatformSettingsCache();
     const values = { name: "Nur", amount: "$300.00", month: payoutMonth("2026-11", "ar"), sent_on: "17 نوفمبر 2026", bank_name: "Ziraat Bankası", account_hint: "TR33 •••• 1326", bank_reference: "SWIFT-20261117-0042", payout_id: payout.id, money_url: `${BASE}/designer/money` };
     const ar = await renderEmail(store, "market_payout_sent", values, undefined, "ar");
-    expect(ar.subject).toBe("دفعتك من ماركت Studio: $300.00");
+    expect(ar.subject).toBe("دفعتك من ماركت Studio\u200f: \u200e$300.00");
     expect(ar.text).toContain("مرجع البنك: SWIFT-20261117-0042");
     expect(ar.html).toContain('dir="rtl"');
     const en = await renderEmail(store, "market_payout_sent", { ...values, month: "November 2026", sent_on: "17 Nov 2026" });

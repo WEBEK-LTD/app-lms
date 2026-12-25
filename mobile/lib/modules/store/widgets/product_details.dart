@@ -271,12 +271,21 @@ class SwatchChip extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.soldOut = false,
+    this.ring,
+    this.ink,
+    this.soft,
   });
 
   final AttributeOption option;
   final bool selected;
   final bool soldOut;
   final VoidCallback onTap;
+
+  /// 295.10 The chosen one's ring, and the names' colours, where a page gives
+  /// the element its own; else the app's.
+  final Color? ring;
+  final Color? ink;
+  final Color? soft;
 
   @override
   Widget build(BuildContext context) {
@@ -311,8 +320,10 @@ class SwatchChip extends StatelessWidget {
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: selected
-                          ? p.text
-                          : Colors.black.withValues(alpha: 0.08),
+                          ? ring ?? p.text
+                          : (ink ?? Colors.black).withValues(
+                              alpha: ink == null ? 0.08 : 0.16,
+                            ),
                       width: selected ? 2.5 : 1,
                       strokeAlign: BorderSide.strokeAlignOutside,
                     ),
@@ -325,7 +336,7 @@ class SwatchChip extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: selected ? FontWeight.w800 : FontWeight.w500,
-                    color: selected ? p.text : p.textSecondary,
+                    color: selected ? ink ?? p.text : soft ?? p.textSecondary,
                   ),
                 ),
               ],

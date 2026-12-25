@@ -95,10 +95,12 @@ class AppNavBar extends StatelessWidget {
     return Color.lerp(c, const Color(0xFFFFFFFF), 0.5);
   }
 
-  /// 119 Text and icons on a fill: dark on a light one, white on a dark one.
-  static Color onFill(Color fill) => fill.computeLuminance() > 0.5
-      ? const Color(0xFF14121F)
-      : const Color(0xFFFFFFFF);
+  /// 119 Text and icons on a fill: dark on a light one, white on a dark one
+  /// (295.10 as far as white reads there, `inkOn`).
+  static Color onFill(Color fill) =>
+      contrastRatio(const Color(0xFFFFFFFF), fill) >= 2.6
+      ? const Color(0xFFFFFFFF)
+      : const Color(0xFF14121F);
 
   Color? _active(bool dark) => dark
       ? (_colour(style?.darkActive) ?? readableOnDark(_colour(style?.active)))

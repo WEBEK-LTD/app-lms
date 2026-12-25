@@ -1,5 +1,6 @@
 import { entryText, statNumber } from "@/lib/studio/premium-content";
-import { alpha, CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
+import { alpha } from "../inks";
+import { CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
 
 /**
  * 129.13 Big numbers with their labels as the app draws them (where they
@@ -10,8 +11,8 @@ import { alpha, CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
  */
 export function Stats(p: PremiumProps) {
   const { node, dark, brand, accent, lang, defaultLang } = p;
-  const t = tones(dark);
   const cards = node.stats?.style === "cards";
+  const t = cards ? tones(p).onCard : tones(p);
   const entries = node.entries ?? [];
   const size = node.font?.size ?? 28;
   const big = size >= 40;
@@ -45,7 +46,7 @@ export function Stats(p: PremiumProps) {
                 <Icon name={e.icon} size={20} fill color={tone} rtl={lang === "ar"} />
               </span>
             ) : null}
-            <bdi style={{ fontSize: size, lineHeight: 1, fontWeight: node.font?.weight ?? 900, letterSpacing: big ? -1.5 : -0.5, color: p.color ?? (e.highlight ? tone : t.ink), fontVariantNumeric: "tabular-nums" }}>
+            <bdi style={{ fontSize: size, lineHeight: 1, fontWeight: node.font?.weight ?? 900, letterSpacing: big ? -1.5 : -0.5, color: e.highlight ? tone : t.ink, fontVariantNumeric: "tabular-nums" }}>
               {big ? <span style={small}>{entryText(e, "prefix", lang, defaultLang)}</span> : entryText(e, "prefix", lang, defaultLang)}
               {statNumber(e.value ?? 0)}
               {big ? <span style={small}>{entryText(e, "suffix", lang, defaultLang)}</span> : entryText(e, "suffix", lang, defaultLang)}

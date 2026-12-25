@@ -111,7 +111,7 @@ export function CatalogSection({ w, lang, base, items, total, perPage, page, q, 
   return (
     <Card
       title={w.tabCatalog}
-      text={fill(w.itemsCount, { n: total.toLocaleString(lang === "ar" ? "ar-EG" : lang) })}
+      text={fill(w.itemsCount, { n: total.toLocaleString(lang === "ar" ? "ar-EG-u-nu-latn" : lang) })}
       aside={
         <form className="flex flex-wrap items-center gap-2" action={base}>
           <input type="hidden" name="tab" value="catalog" />
@@ -127,7 +127,7 @@ export function CatalogSection({ w, lang, base, items, total, perPage, page, q, 
           <label className="inline-flex items-center gap-2 text-sm font-semibold text-ink-2">
             <input type="checkbox" name="nophoto" value="1" defaultChecked={noPhotoOnly} className="h-4 w-4 accent-[var(--color-ember)]" />
             {w.noPhotoOnly}
-            <span className="rounded-full bg-sand px-2 py-0.5 text-xs font-bold">{withoutPhoto.toLocaleString(lang === "ar" ? "ar-EG" : lang)}</span>
+            <span className="rounded-full bg-sand px-2 py-0.5 text-xs font-bold">{withoutPhoto.toLocaleString(lang === "ar" ? "ar-EG-u-nu-latn" : lang)}</span>
           </label>
           <button className={quiet}>{w.search}</button>
         </form>
@@ -136,7 +136,7 @@ export function CatalogSection({ w, lang, base, items, total, perPage, page, q, 
       {photosRequired && withoutPhoto > 0 ? (
         <p className="mb-4 flex items-center gap-2 rounded-xl bg-peach px-4 py-3 text-sm font-semibold text-accent">
           <Icon name="photo_camera" size={18} />
-          {fill(w.noPhotoCount, { n: withoutPhoto.toLocaleString(lang === "ar" ? "ar-EG" : lang) })} · {w.photoRequiredNote}
+          {fill(w.noPhotoCount, { n: withoutPhoto.toLocaleString(lang === "ar" ? "ar-EG-u-nu-latn" : lang) })} · {w.photoRequiredNote}
         </p>
       ) : null}
       {items.length === 0 ? (
@@ -311,7 +311,7 @@ const WEEK = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
 
 /** Readable dates in the panel's language: "Thu 1 Jan 2026". */
 function dayText(date: string, lang: PanelLang): string {
-  return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : lang, { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
+  return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG-u-nu-latn" : lang, { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
 }
 
 export function HoursSection({
@@ -624,7 +624,7 @@ export function ComplaintsSection({ w, lang, items, currency }: { w: PanelWords;
             <li key={c.id} className="flex flex-col gap-3 rounded-[20px] border border-line-soft bg-sand p-5">
               <div className="flex items-center justify-between gap-3">
                 <span className="font-mono text-base font-extrabold text-midnight">{c.reference}</span>
-                <span className="text-xs font-semibold text-faint">{new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : lang, { dateStyle: "medium" }).format(c.createdAt)}</span>
+                <span className="text-xs font-semibold text-faint">{new Intl.DateTimeFormat(lang === "ar" ? "ar-EG-u-nu-latn" : lang, { dateStyle: "medium" }).format(c.createdAt)}</span>
               </div>
               <span className="w-fit rounded-full bg-white px-3 py-1 text-xs font-bold text-ink-2">
                 {w.reason}: {c.reason.replace(/_/g, " ")}
@@ -634,7 +634,7 @@ export function ComplaintsSection({ w, lang, items, currency }: { w: PanelWords;
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-4 py-3">
                   <span className="text-sm font-bold text-midnight">
                     {w.decision}: {words[`outcome_${c.decision.outcome}`]}
-                    {c.decision.amount ? <span dir="ltr"> · {formatMinor(c.decision.amount, currency)}</span> : null}
+                    {c.decision.amount ? <span> · <bdi dir="ltr">{formatMinor(c.decision.amount, currency)}</bdi></span> : null}
                   </span>
                   <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${c.decision.funder === "vendor" ? "bg-warn-bg text-warn" : "bg-success-bg text-success"}`}>{words[`paidBy_${c.decision.funder}`]}</span>
                 </div>
@@ -691,8 +691,8 @@ export function OffersSection(props: {
                     <span className="text-[15px] font-bold text-ink">
                       {c.title} · {worth(c)}
                     </span>
-                    <span className="text-[13px] text-muted" dir="auto">
-                      {c.code ?? w.offerAuto} · {status(c)}
+                    <span className="text-[13px] text-muted">
+                      <bdi>{c.code ?? w.offerAuto}</bdi> · {status(c)}
                     </span>
                   </span>
                   {ended ? null : (

@@ -1,6 +1,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import type { LanguageCode, StudioNode, Translations } from "@/lib/pages/types";
 import { scrimCss, toneStyle } from "@/lib/studio/scrim";
+import { ONE_LINE } from "./leading";
 
 /**
  * 129.1–129.8 Studio's premium motion and media on the canvas, as the app
@@ -10,7 +11,7 @@ import { scrimCss, toneStyle } from "@/lib/studio/scrim";
  * computer asks to reduce motion.
  */
 
-/** The keyframes, once per canvas. */
+/** The keyframes: once in the page, however many canvases it draws (the market's phones). */
 export const PREMIUM_MOTION_CSS = `
 @keyframes studio-ken-burns { from { transform: scale(1); } to { transform: scale(1.1); } }
 [data-studio-ken-burns] [data-studio-cover] img, [data-studio-ken-burns] [data-studio-node] > img, [data-studio-ken-burns] > img, [data-studio-ken-burns] [data-studio-banner] > img { animation: studio-ken-burns 8s ease-in-out infinite alternate; transform-origin: center; }
@@ -24,7 +25,11 @@ export const PREMIUM_MOTION_CSS = `
 `;
 
 export function PremiumMotionStyles() {
-  return <style data-studio-premium-motion="">{PREMIUM_MOTION_CSS}</style>;
+  return (
+    <style href="studio-premium-motion" precedence="studio">
+      {PREMIUM_MOTION_CSS}
+    </style>
+  );
 }
 
 /** 129.1 Where a slider's indicator sits: at its top or foot, as far from that edge as the owner set (12 missing). */
@@ -37,8 +42,11 @@ export function SliderCount({ count, look, at: open = 0 }: { count: number; look
   const pad = (n: number) => (look?.count === "padded" ? String(n).padStart(2, "0") : String(n));
   const at = look?.at === "top" ? { top: (look.inset ?? 12) + 18 } : { bottom: (look?.inset ?? 12) + 18 };
   return (
-    <span data-studio-slide-count="" dir="ltr" style={{ position: "absolute", insetInlineEnd: 16, ...at, color: look?.color ?? "#FFFFFF", fontSize: 12, fontWeight: 700, letterSpacing: 1, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>
-      {pad(open + 1)}/{pad(count)}
+    <span data-studio-slide-count="" style={{ position: "absolute", insetInlineEnd: 16, ...at, color: look?.color ?? "#FFFFFF", fontSize: 12, fontWeight: 700, letterSpacing: 1, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>
+      {/* 295.16 Only the figures read from the left: the end they stand at is the page's own, as in the app. */}
+      <bdi dir="ltr">
+        {pad(open + 1)}/{pad(count)}
+      </bdi>
     </span>
   );
 }
@@ -389,7 +397,7 @@ export function StoriesRow({ node, lang, defaultLang, dark, brand, accent, pick,
                   // eslint-disable-next-line @next/next/no-img-element -- the owner's photo, drawn as the app draws it
                   <img src={story.image_url} alt="" draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                 ) : story.label ? (
-                  <span style={{ fontWeight: 800, fontSize: size * 0.32 }}>{story.label}</span>
+                  <span style={{ fontWeight: 800, fontSize: size * 0.32 }}>{entryText(story, "label", lang, defaultLang)}</span>
                 ) : story.icon ? (
                   <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: size * 0.42 }}>
                     {story.icon}
@@ -398,7 +406,7 @@ export function StoriesRow({ node, lang, defaultLang, dark, brand, accent, pick,
               </span>
             </span>
           </span>
-          <span style={{ fontSize: 11.5, fontWeight: 600, maxWidth: size + 8, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textAlign: "center" }}>{entryText(story, "heading", lang, defaultLang)}</span>
+          <span style={{ ...ONE_LINE, fontSize: 11.5, fontWeight: 600, maxWidth: size + 8, textAlign: "center" }}>{entryText(story, "heading", lang, defaultLang)}</span>
         </span>
       ))}
     </span>

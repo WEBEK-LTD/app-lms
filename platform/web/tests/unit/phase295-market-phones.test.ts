@@ -1,10 +1,12 @@
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { AppPage, MarketPhones } from "@/components/studio-market/phone";
+import { AppPage } from "@/components/studio-market/app-page";
+import { MarketPhones } from "@/components/studio-market/phone";
 import { KINDS } from "@/lib/app/kinds";
 import { registerClient } from "@/lib/auth/accounts";
 import type { BlobStore } from "@/lib/blobs";
@@ -17,6 +19,7 @@ import { coverView, marketCatalog, pageViews, SHARED_CONTENT, type CoverView, ty
 import { demoContent } from "@/lib/studio-market/demo-contents";
 import { ensureHouseTemplates, houseContent, houseVersions } from "@/lib/studio-market/house";
 import { phoneSaleEnd, type PhoneContent } from "@/lib/studio-market/phone-contents";
+import { phonePicture, withPhonePictures } from "@/lib/studio-market/phone-pictures";
 import { phonesFor, type PhonesData } from "@/lib/studio-market/phones";
 import { publicTemplate } from "@/lib/studio-market/public";
 import { sharedSamples } from "@/lib/studio-market/shared-samples";
@@ -134,7 +137,9 @@ describe("295.9 the 67 templates' phones", () => {
     for (const v of houseVersions()) {
       const key = houseContent(v);
       const lang = "ar";
-      const whole: PhonesData = { ...phonesOf.get(v.id)!, contents: { [key]: { [lang]: (await demoContent(key, lang))! } } };
+      // (295.13 The samples of a person's own screens come beside the content.)
+      const { screens } = phonesOf.get(v.id)!.contents[key]![lang]!;
+      const whole: PhonesData = { ...phonesOf.get(v.id)!, contents: { [key]: { [lang]: { ...(await demoContent(key, lang))!, screens } } } };
       for (const { slug, view } of pagesOf.get(v.id)![lang]) expect(draw(whole, view, lang) === draw(phonesOf.get(v.id)!, view, lang), `${v.id} ${slug}`).toBe(true);
     }
   }, 120_000);
@@ -197,9 +202,90 @@ describe("295.9 what a page of phones carries", () => {
     }
   }, 60_000);
 
-  it("a template's page: its own content in the three languages, under 32 KB", () => {
-    for (const v of houseVersions()) expect(bytes(phonesOf.get(v.id)!), v.id).toBeLessThan(32_000);
+  it("a template's page: its own content in the three languages, under 32 KB, and its screens' samples, at most 13 KB as it is sent", () => {
+    for (const v of houseVersions()) {
+      const phones = phonesOf.get(v.id)!;
+      const contents = Object.fromEntries(Object.entries(phones.contents).map(([key, by]) => [key, Object.fromEntries(Object.entries(by!).map(([lang, content]) => [lang, { ...content, screens: undefined }]))]));
+      expect(bytes({ ...phones, contents }), v.id).toBeLessThan(32_000);
+      expect(gzipSync(JSON.stringify(phones)).length, v.id).toBeLessThan(13_000);
+    }
   });
+
+  it("295.11 a card's page: without the other languages, the night and the editor's names, and drawn the same", async () => {
+    vi.useRealTimers();
+    for (const lang of TEMPLATE_LANGS) {
+      const { cards } = await marketCatalog(store, lang, NOW, blobs);
+      const phones = await phonesFor([{ views: cards.map((c) => c.cover) }], NOW);
+      let whole = 0;
+      let sent = 0;
+      for (const card of cards) {
+        const { version } = (await publicTemplate(store, card.slug))!;
+        const page = version.cover!.page as StudioPage;
+        whole += bytes(page);
+        sent += bytes(card.cover!.page);
+        const text = JSON.stringify(card.cover!.page);
+        expect(text, card.slug).not.toMatch(/"dark_|"translations":\{\}/);
+        for (const other of TEMPLATE_LANGS) if (other !== lang) expect(text, card.slug).not.toContain(`"translations":{"${other}"`);
+        vi.useFakeTimers({ now: NOW, toFake: ["Date"] });
+        expect(draw(phones, card.cover!) === draw(phones, { ...card.cover!, page }), `${card.slug} ${lang}`).toBe(true);
+        vi.useRealTimers();
+      }
+      // The 67 pages whole: about 1.4 MB.
+      expect(sent / whole, lang).toBeLessThan(0.85);
+    }
+  }, 120_000);
+});
+
+describe("295.11 the phones' pictures, at the size a phone shows them", () => {
+  const SITE = "https://yallapp.test";
+  /** The width an address asks for; null: the file as it is. */
+  const asked = (url: string) => (url.startsWith("/_next/image?") ? Number(new URLSearchParams(url.split("?")[1]).get("w")) : null);
+
+  it("asks for twice what the phone shows, of the site's own photos only", () => {
+    const at = (url: string, width = 170) => phonePicture(url, SITE, width);
+    for (const url of [`${SITE}/clothes-photos/fence-jeans.jpg`, "/clothes-photos/fence-jeans.jpg"]) {
+      expect(new URLSearchParams(at(url).split("?")[1]).get("url")).toBe("/clothes-photos/fence-jeans.jpg");
+      expect([26, 46, 62, 150, 170, 214, 220, 250, 300].map((width) => asked(at(url, width)))).toEqual([48, 96, 128, 256, 384, 384, 384, 640, 640]);
+    }
+    // An uploaded picture, a customer's site, a drawing, a film, and addresses that only look like the site's.
+    for (const url of [
+      `${SITE}/api/v1/assets/0b7c7d2e-3d0f-4a53-9a8f-0f4a2c0c1f11`,
+      `${SITE}/api/v1/media/a.jpg`,
+      "https://shop.example/clothes-photos/fence-jeans.jpg",
+      `${SITE}.example/a.jpg`,
+      "//shop.example/a.jpg",
+      `${SITE}/logo.svg`,
+      `${SITE}/stories/ride.mp4`,
+      "/_next/static/media/a.jpg",
+      "",
+      "Order by 4 pm, it's there today",
+    ])
+      expect(at(url)).toBe(url);
+    expect(phonePicture("/clothes-photos/fence-jeans.jpg", "", 170)).toContain("/_next/image?");
+  });
+
+  it("changes nothing else of a page or a content", () => {
+    const value = { id: "y1", gap: 0, wide: true, none: null, list: [1, "a", { image_url: "/kids-photos/a.jpg" }], text: "a.jpg" };
+    expect(withPhonePictures(value, SITE, 170)).toEqual({ ...value, list: [1, "a", { image_url: phonePicture("/kids-photos/a.jpg", SITE, 170) }] });
+  });
+
+  it("no phone of the market's list loads a photo of ours whole", async () => {
+    vi.useRealTimers();
+    const { cards } = await marketCatalog(store, "ar", NOW, blobs);
+    const phones = await phonesFor([{ views: cards.map((c) => c.cover) }], NOW);
+    vi.useFakeTimers({ now: NOW, toFake: ["Date"] });
+    const loaded = (width?: number) =>
+      cards.flatMap((card) => {
+        const html = renderToStaticMarkup(createElement(MarketPhones, { phones } as ComponentProps<typeof MarketPhones>, createElement(AppPage, { view: card.cover!, width })));
+        return [...plain(html).matchAll(/(?:src="|url\("?)([^")]+)/g)].map((m) => m[1]!);
+      });
+    // (The sample shops' small drawings aside: `design-pictures/art-…`, 35 KB at most.)
+    const photos = (urls: string[]) => urls.filter((url) => asked(url) === null && /\.(?:jpe?g|png|webp)$/i.test(url) && !url.includes("/design-pictures/art-"));
+    expect(photos(loaded()).length).toBeGreaterThan(200);
+    expect([...new Set(photos(loaded(170)))]).toEqual([]);
+    // 640: the sample photo of an academy's course, which the canvas draws itself.
+    expect(new Set(loaded(170).map(asked).filter(Boolean))).toEqual(new Set([384, 640]));
+  }, 60_000);
 });
 
 /** A page of a designer's own template, whose content nobody has. */
@@ -306,5 +392,50 @@ describe('295.9 "Preview it on my app first"', () => {
   it("an app that keeps nothing yet shows the template's content", async () => {
     const empty: Pickable = { items: {}, categories: {} };
     for (const slug of ["home", "shop", "cart"]) expect(await shown(empty, slug)).toBe(draw(phonesOf.get("clothes_signature_a")!, pagesOf.get("clothes_signature_a")!.en.find((p) => p.slug === slug)!.view, "en"));
+  });
+});
+
+describe("295.11 the phones' turns", () => {
+  /** A phone in a page whose screen is 100 by 100, its middle `at` (x, y). */
+  const phone = (x: number, y: number) => ({ getBoundingClientRect: () => ({ left: x - 5, top: y - 5, width: 10, height: 10 }) }) as unknown as Element;
+
+  it("one after another, the nearest first; one scrolled past waits until the visitor is back", async () => {
+    const asked: { rootMargin?: string; scrollMargin?: string }[] = [];
+    let seen: (list: [Element, boolean][]) => void = () => {};
+    vi.stubGlobal("innerWidth", 100);
+    vi.stubGlobal("innerHeight", 100);
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(on: (entries: { target: Element; isIntersecting: boolean }[]) => void, options: { rootMargin?: string }) {
+          asked.push(options);
+          seen = (list) => on(list.map(([target, isIntersecting]) => ({ target, isIntersecting })));
+        }
+        observe() {}
+        unobserve() {}
+      },
+    );
+    vi.resetModules();
+    const { whenNear } = await import("@/components/studio-market/near");
+    const drawn: string[] = [];
+    const [below, shown, beside, far] = [phone(50, 180), phone(50, 40), phone(130, 50), phone(50, 5000)];
+    const done = new Map([["below", below], ["shown", shown], ["beside", beside], ["far", far]].map(([name, el]) => [name as string, whenNear(el as Element, () => void drawn.push(name as string))]));
+    // One watcher for them all: a screen above and below, and a row's width beside.
+    expect(asked).toEqual([{ rootMargin: "100% 0%", scrollMargin: "0% 100%" }]);
+    expect(drawn).toEqual([]);
+    seen([[below, true], [shown, true], [beside, true], [far, false]]);
+    expect(drawn).toEqual(["shown"]);
+    // Scrolled past while the first is drawn: its turn doesn't come.
+    seen([[below, false], [far, true]]);
+    done.get("shown")!();
+    expect(drawn).toEqual(["shown", "beside"]);
+    // Taken off the page before it was drawn: the next one's turn.
+    done.get("beside")!();
+    expect(drawn).toEqual(["shown", "beside", "far"]);
+    done.get("far")!();
+    seen([[below, true]]);
+    expect(drawn).toEqual(["shown", "beside", "far", "below"]);
+    done.get("below")!();
+    vi.unstubAllGlobals();
   });
 });

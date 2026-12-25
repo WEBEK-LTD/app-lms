@@ -7,6 +7,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/app_router.dart' show openLocation;
@@ -236,7 +237,7 @@ class _Hero extends StatelessWidget {
                             fontWeight: FontWeight.w800,
                             letterSpacing: -0.6,
                             color: Colors.white,
-                          ),
+                          ).roomFor(title),
                         ),
                       ),
                     const SizedBox(height: 16),
@@ -339,10 +340,10 @@ class _HeroButton extends StatelessWidget {
               alignment: Alignment.center,
               child: Text(
                 badge!,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 10.5,
                   fontWeight: FontWeight.w800,
-                  color: Colors.white,
+                  color: inkOn(p.accent),
                 ),
               ),
             ),
@@ -521,7 +522,7 @@ class _KindTile extends StatelessWidget {
                       child: MarketPill(
                         text: kind.badge!,
                         background: p.accent,
-                        color: Colors.white,
+                        color: inkOn(p.accent),
                       ),
                     ),
                   Padding(
@@ -728,7 +729,7 @@ class _OfferCard extends StatelessWidget {
                       fontWeight: FontWeight.w900,
                       letterSpacing: -0.6,
                       color: Colors.white,
-                    ),
+                    ).roomFor(offer.title, least: 1.35),
                   ),
                   const SizedBox(height: 6),
                   Flexible(
@@ -910,7 +911,7 @@ class _Club extends StatelessWidget {
                     MarketPill(
                       text: l10n.marketClub.toUpperCaseIn(context),
                       background: p.accent,
-                      color: Colors.white,
+                      color: inkOn(p.accent),
                       icon: Symbols.workspace_premium_rounded,
                     ),
                     const SizedBox(height: 10),
@@ -922,7 +923,7 @@ class _Club extends StatelessWidget {
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.3,
                         color: Colors.white,
-                      ),
+                      ).roomFor(node.title),
                     ),
                     if (node.text case final text? when text.isNotEmpty) ...[
                       const SizedBox(height: 4),
@@ -1150,8 +1151,10 @@ class MarketVendorCard extends ConsumerWidget {
                                     ? l10n.marketClosedOpens(vendor.opensAt!)
                                     : l10n.marketClosed)
                               : l10n.marketBusy,
+                          // White by day and by night, so its words are the
+                          // day's.
                           background: Colors.white,
-                          color: p.text,
+                          color: BrandColors.midnight,
                           icon: closed
                               ? Symbols.lock_clock_rounded
                               : Symbols.hourglass_top_rounded,
@@ -1169,7 +1172,7 @@ class MarketVendorCard extends ConsumerWidget {
                       child: MarketPill(
                         text: promo,
                         background: p.accent,
-                        color: Colors.white,
+                        color: inkOn(p.accent),
                         icon: Symbols.local_offer_rounded,
                       ),
                     ),
@@ -1373,7 +1376,7 @@ class _VendorTile extends StatelessWidget {
                       child: MarketPill(
                         text: l10n.marketFreeDelivery,
                         background: p.success,
-                        color: Colors.white,
+                        color: inkOn(p.success),
                       ),
                     ),
                   PositionedDirectional(

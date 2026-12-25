@@ -4,6 +4,7 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 
 import '../../../../core/api/models/models.dart';
+import '../../../../core/format/leading.dart';
 import '../../../../core/theme/palette.dart';
 import '../../../../core/theme/symbol_names.dart';
 import 'premium_shared.dart';
@@ -36,11 +37,9 @@ class PremiumBadge extends StatelessWidget {
     final tones = PremiumTones.of(context, dark: dark);
     final style = node.premium?.badge ?? StudioBadgeStyle.pill;
     final g = node.gradient;
-    final gradient = premiumGradient(
-      parseHexColor(g?.from) ?? tones.brand,
-      parseHexColor(g?.to) ?? tones.accent,
-      g == null ? 90 : g.angle,
-    );
+    final from = parseHexColor(g?.from) ?? tones.brand;
+    final to = parseHexColor(g?.to) ?? tones.accent;
+    final gradient = premiumGradient(from, to, g == null ? 90 : g.angle);
     final own = parseHexColor(
       dark ? (node.darkColor ?? node.color) : node.color,
     );
@@ -64,13 +63,20 @@ class PremiumBadge extends StatelessWidget {
               const SizedBox(width: 6),
             ],
             Flexible(
-              child: Text(
-                text,
-                style: TextStyle(
-                  fontSize: size,
-                  height: 1.15,
-                  fontWeight: FontWeight.w900,
-                  color: Colors.white,
+              // 295.16 The gradient paints inside this box only: the tail of
+              // an Arabic letter (ي) needs its room in it.
+              child: Padding(
+                padding: EdgeInsets.only(
+                  bottom: hasArabicLetters(text) ? size * 0.13 : 0,
+                ),
+                child: Text(
+                  text,
+                  style: TextStyle(
+                    fontSize: size,
+                    height: 1.15,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.white,
+                  ).roomFor(text),
                 ),
               ),
             ),
@@ -80,7 +86,7 @@ class PremiumBadge extends StatelessWidget {
     }
     final size = node.font?.size ?? 12;
     final ink = switch (style) {
-      StudioBadgeStyle.gradient => Colors.white,
+      StudioBadgeStyle.gradient => inkOn(Color.lerp(from, to, 0.5)!),
       StudioBadgeStyle.glass => own ?? tones.ink,
       _ => tone,
     };
@@ -89,9 +95,12 @@ class PremiumBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: switch (style) {
           StudioBadgeStyle.pill => tone.withValues(alpha: 0.14),
-          StudioBadgeStyle.glass => Colors.white.withValues(
-            alpha: dark ? 0.12 : 0.55,
-          ),
+          // 295.10 Dark glass under light words of the element's own (white
+          // on a pale photo).
+          StudioBadgeStyle.glass =>
+            own != null && own.computeLuminance() > 0.5
+                ? const Color(0x6B141220)
+                : Colors.white.withValues(alpha: dark ? 0.12 : 0.55),
           _ => null,
         },
         gradient: style == StudioBadgeStyle.gradient ? gradient : null,
@@ -106,9 +115,7 @@ class PremiumBadge extends StatelessWidget {
         boxShadow: style == StudioBadgeStyle.gradient
             ? [
                 BoxShadow(
-                  color: (parseHexColor(g?.from) ?? tones.brand).withValues(
-                    alpha: 0.3,
-                  ),
+                  color: from.withValues(alpha: 0.3),
                   blurRadius: 16,
                   offset: const Offset(0, 6),
                 ),

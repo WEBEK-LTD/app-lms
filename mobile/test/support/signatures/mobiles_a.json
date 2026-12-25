@@ -308,7 +308,6 @@
             },
             "color": "#FFFFFF",
             "dark_color": "#FFFFFF",
-            "opacity": 0.9,
             "max_lines": 1,
             "translations": {
              "ar": {
@@ -433,7 +432,6 @@
             },
             "color": "#FFFFFF",
             "dark_color": "#FFFFFF",
-            "opacity": 0.9,
             "max_lines": 1,
             "translations": {
              "ar": {
@@ -558,7 +556,6 @@
             },
             "color": "#FFFFFF",
             "dark_color": "#FFFFFF",
-            "opacity": 0.9,
             "max_lines": 1,
             "translations": {
              "ar": {
@@ -2617,9 +2614,9 @@
         "background": "#06080C",
         "scrim": {
          "color": "#06080C",
-         "from": 0.2,
-         "middle": 0.45,
-         "at": 50,
+         "from": 0.46,
+         "middle": 0.6,
+         "at": 34,
          "to": 0.86
         },
         "align": "end",
@@ -2644,7 +2641,6 @@
           },
           "color": "#FFFFFF",
           "dark_color": "#FFFFFF",
-          "opacity": 0.9,
           "max_lines": 1,
           "translations": {
            "ar": {

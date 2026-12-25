@@ -19,15 +19,15 @@ class PremiumCtaBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tones = PremiumTones.of(context, dark: dark);
+    final tones = PremiumTones.of(context, dark: dark, node: node).onCard;
     final brand =
         parseHexColor(
           dark ? (node.darkBackground ?? node.background) : node.background,
         ) ??
         tones.brand;
-    final ink =
-        parseHexColor(dark ? (node.darkColor ?? node.color) : node.color) ??
-        tones.ink;
+    final ink = tones.ink;
+    // 295.10 Its words read on a white or a yellow button too.
+    final onBrand = inkOn(brand);
     final label = node.title ?? '';
     final words = node.text ?? '';
     final action = node.action;
@@ -36,7 +36,7 @@ class PremiumCtaBar extends ConsumerWidget {
         : null;
     Widget? icon(double size) => node.icon == null
         ? null
-        : Icon(symbolByName(node.icon), size: size, color: Colors.white);
+        : Icon(symbolByName(node.icon), size: size, color: onBrand);
     if (node.premium?.fab ?? false) {
       return Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
@@ -79,10 +79,10 @@ class PremiumCtaBar extends ConsumerWidget {
                         if (node.icon != null) const SizedBox(width: 8),
                         Text(
                           words,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w800,
-                            color: Colors.white,
+                            color: onBrand,
                           ),
                         ),
                       ],
@@ -170,9 +170,9 @@ class PremiumCtaBar extends ConsumerWidget {
               onPressed: tap,
               style: FilledButton.styleFrom(
                 backgroundColor: brand,
-                foregroundColor: Colors.white,
+                foregroundColor: onBrand,
                 disabledBackgroundColor: brand,
-                disabledForegroundColor: Colors.white,
+                disabledForegroundColor: onBrand,
                 minimumSize: const Size(0, 48),
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 shape: RoundedRectangleBorder(

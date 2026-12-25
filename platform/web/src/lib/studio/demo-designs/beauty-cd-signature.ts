@@ -468,7 +468,7 @@ function shadeHero(ctx: SectionContext, l: Look): StudioNode {
                 type: "button",
                 name: ctx.w("vdTryShade"),
                 text: ctx.w("vdTryShade"),
-                icon: "arrow_back",
+                icon: "arrow_forward",
                 icon_position: "end",
                 width: "hug",
                 height: 42,

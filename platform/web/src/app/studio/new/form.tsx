@@ -33,8 +33,6 @@ export interface ShopSectionChoice {
   types: StudioKind[];
 }
 
-const ARABIC_DIGITS = ["١", "٢", "٣"];
-
 /** 103R.3 The new project's three steps, with its summary beside them. */
 export function NewProjectForm({ studioKinds, kinds, error, samples, shopSections = [] }: { studioKinds: StudioKind[]; kinds: KindChoice[]; error: string | null; /** The samples the templates' lists show (lib/studio/sample-entries.ts). */ samples?: Pickable["samples"]; /** 208 Studio's shop types by section. */ shopSections?: ShopSectionChoice[] }) {
   const t = useDashT();
@@ -61,7 +59,6 @@ export function NewProjectForm({ studioKinds, kinds, error, samples, shopSection
     document.getElementById(`step-${to}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const ready = Boolean(kind && name.trim());
-  const digit = (n: number) => (lang === "ar" ? ARABIC_DIGITS[n - 1] : String(n));
   const stepNames = [t("studio.step1"), t("studio.step2"), t("studio.step3")];
   const dim = (n: number) => ({ opacity: step === n ? 1 : 0.55, transition: "opacity 150ms" });
   const templateName = (id: string) => t(`studio.tpl_${id}` as DashKey);
@@ -184,7 +181,7 @@ export function NewProjectForm({ studioKinds, kinds, error, samples, shopSection
                 className="flex cursor-pointer items-center gap-1.5 rounded-full border-0 px-3 py-1"
                 style={step === i + 1 ? { background: C.barText, color: C.bar, fontWeight: 700, fontFamily: "inherit" } : { background: C.barSoft, color: C.barText, fontFamily: "inherit" }}
               >
-                <span>{digit(i + 1)}</span>
+                <span>{i + 1}</span>
                 {label}
               </button>
             </li>

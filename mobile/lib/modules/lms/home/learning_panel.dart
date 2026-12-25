@@ -4,6 +4,7 @@ import 'package:intl/intl.dart' hide TextDirection;
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/api/models/models.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/routing/paths.dart';
 import '../../../core/widgets/common.dart';
@@ -128,7 +129,7 @@ class PanelContinueCard extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                           letterSpacing: arabic ? 0 : -0.6,
                           color: ink,
-                        ),
+                        ).roomFor(course.course.title),
                       ),
                       if (next != null) ...[
                         const SizedBox(height: 6),

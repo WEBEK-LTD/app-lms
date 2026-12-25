@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/paths.dart';
@@ -344,7 +345,7 @@ class _CourseViewState extends ConsumerState<_CourseView> {
         const SizedBox(height: 4),
         Text(
           [
-            course.free ? l10n.free : course.priceFormatted,
+            course.free ? l10n.free : isolate(course.priceFormatted),
             l10n.lessonCount(course.lessonCount),
           ].join(' · '),
           style: TextStyle(fontSize: 13, color: p.textSecondary),

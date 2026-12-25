@@ -2,6 +2,7 @@
  * 115.7 The vendors' web panel's words: English, Arabic (Modern Standard, as
  * the dashboard) and Turkish. The panel follows `?lang=`, then the browser.
  */
+import { fillIn } from "../i18n/sums";
 
 export type PanelLang = "en" | "ar" | "tr";
 
@@ -1090,5 +1091,5 @@ export function panelLang(query: string | null | undefined, acceptLanguage: stri
 }
 
 export function fill(text: string, values: Record<string, string | number>): string {
-  return text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ""));
+  return fillIn(text, (name) => String(values[name] ?? ""));
 }

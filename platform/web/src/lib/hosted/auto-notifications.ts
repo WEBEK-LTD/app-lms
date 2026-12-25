@@ -10,6 +10,7 @@ import type { DataStore } from "../data/store";
 import { orderNumber } from "../catalog/settings";
 import type { App, BookingAppointment, CatalogOrder, Client, HostedDevice, License, OrderStageEntry } from "../data/types";
 import { deliveryDayLabel, slotLabel } from "../selling/delivery";
+import { keepSum } from "../i18n/sums";
 import { accountsOfApps } from "../jobs/accounts";
 import { appIsActive } from "../license/status";
 import { NOTIFICATION_BODY_MAX, NOTIFICATION_TITLE_MAX, serviceAccountOf } from "./notify";
@@ -199,7 +200,7 @@ export const AUTO_TEXT: Record<AutoKind, Record<Lang, Text>> = {
             : v.status === "refunded"
               ? "تم استرداد قيمة طلبك."
               : v.status === "refund_sent"
-                ? `أعدنا إليك ${v.amount}. قد يستغرق وصول المبلغ بضعة أيام.`
+                ? `أعدنا إليك ${keepSum(v.amount ?? "")}. قد يستغرق وصول المبلغ بضعة أيام.`
               : v.status === "delivered"
                 ? "تم توصيل طلبك. شكرًا لك!"
                 : v.status === "postponed"

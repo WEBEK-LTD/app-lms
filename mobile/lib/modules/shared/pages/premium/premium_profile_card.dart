@@ -43,21 +43,19 @@ class PremiumProfileCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tones = PremiumTones.of(context, dark: dark);
+    final own = PremiumTones.of(context, dark: dark, node: node);
     final premium = node.premium;
     final square = premium?.squarePhoto ?? false;
     final cover = premium?.coverUrl;
     final photo = node.imageUrl;
     final name = node.title ?? '';
     final role = node.text ?? '';
-    final background =
-        parseHexColor(
-          dark ? (node.darkBackground ?? node.background) : node.background,
-        ) ??
-        tones.card;
-    final ink =
-        parseHexColor(dark ? (node.darkColor ?? node.color) : node.color) ??
-        tones.ink;
+    final painted = parseHexColor(
+      dark ? (node.darkBackground ?? node.background) : node.background,
+    );
+    final tones = painted == null ? own.onCard : own;
+    final background = painted ?? tones.card;
+    final ink = tones.ink;
     final pad = node.padding ?? const StudioSides();
     final radius = BorderRadius.circular(node.radius > 0 ? node.radius : 26);
     final avatarRadius = BorderRadius.circular(square ? 24 : 46);
@@ -116,10 +114,10 @@ class PremiumProfileCard extends ConsumerWidget {
                               ? AppNetworkImage(url: photo, seed: name.hashCode)
                               : Center(
                                   child: name.trim().isEmpty
-                                      ? const Icon(
+                                      ? Icon(
                                           Symbols.person_rounded,
                                           size: 40,
-                                          color: Colors.white,
+                                          color: inkOn(tones.brand),
                                         )
                                       : Text(
                                           name
@@ -127,10 +125,10 @@ class PremiumProfileCard extends ConsumerWidget {
                                               .characters
                                               .first
                                               .toUpperCaseIn(context),
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 32,
                                             fontWeight: FontWeight.w800,
-                                            color: Colors.white,
+                                            color: inkOn(tones.brand),
                                           ),
                                         ),
                                 ),

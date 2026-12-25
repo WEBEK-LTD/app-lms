@@ -141,38 +141,40 @@ function photoCourseCard(ctx: SectionContext, size: { width: number | "fill"; he
     radius: 22,
     background: SHADE,
     children: [
-      { id: id(), type: "image", bind: "image", width: "fill", height: size.height, radius: 22, scrim: { color: "#000000", from: 0.05, middle: 0.1, at: 45, to: 0.65 } },
+      { id: id(), type: "image", bind: "image", width: "fill", height: size.height, radius: 22, scrim: { color: SHADE, from: 0.06, middle: 0.4, at: 42, to: 0.86 } },
       {
         id: id(),
         type: "column",
         height: size.height,
-        align: "between",
+        align: "end",
         padding: pad(10, 10),
         children: [
-          { id: id(), type: "text", bind: "badge", self_align: "start", font: { size: 11, weight: 800, letter_spacing: 0.8, uppercase: true }, padding: pad(4, 10), radius: 12, background: GOLD, color: "#1E2E25" },
           {
             id: id(),
-            type: "row",
-            cross: "center",
-            gap: 8,
+            // 295.10 Its name over the label's whole width, on two lines; its teacher and price under it (beside the price a name was cut to "UX …").
+            type: "column",
+            gap: 3,
             radius: 16,
             padding: pad(8, 12),
             surface: { glass: 16, tint: 0.22 },
             children: [
+              { id: id(), type: "text", bind: "title", max_lines: 2, color: "#FFFFFF", font: { size: 14, weight: 800, line_height: 1.25 } },
               {
                 id: id(),
-                type: "column",
-                width: "fill",
+                type: "row",
+                cross: "center",
+                gap: 8,
                 children: [
-                  { id: id(), type: "text", bind: "title", max_lines: 1, color: "#FFFFFF", font: { size: 14, weight: 800 } },
-                  { id: id(), type: "text", bind: "subtitle", max_lines: 1, color: "#FFFFFF", opacity: 0.85, font: { size: 12 } },
+                  { id: id(), type: "text", bind: "subtitle", width: "fill", max_lines: 1, color: "#FFFFFF", opacity: 0.85, font: { size: 12 } },
+                  { id: id(), type: "text", bind: "price", color: priceColor, font: { size: 15, weight: 800 } },
                 ],
               },
-              { id: id(), type: "text", bind: "price", color: priceColor, font: { size: 16, weight: 800 } },
             ],
           },
         ],
       },
+      // Its badge in the corner; the label stays at the photo's foot without one.
+      { id: id(), type: "text", bind: "badge", font: { size: 11, weight: 800, letter_spacing: 0.8, uppercase: true }, padding: pad(4, 10), radius: 12, background: GOLD, color: "#1E2E25", place: { x: 6, y: 8 } },
     ],
   };
 }
@@ -209,7 +211,7 @@ export function rawaqFacultyHome(ctx: SectionContext): StudioPage {
           ken_burns: true,
           height: 190,
           background: SHADE,
-          scrim: { color: SHADE, from: 0.25, middle: 0.1, at: 40, to: 0.82 },
+          scrim: { color: SHADE, from: 0.5, middle: 0.2, at: 44, to: 0.86 },
           align: "between",
           padding: { top: 14, end: 16, bottom: 6, start: 16 },
           children: [

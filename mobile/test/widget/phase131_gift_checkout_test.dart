@@ -318,6 +318,90 @@ void main() {
     expect(ticks, findsNWidgets(2));
   });
 
+  for (final lang in ['en', 'ar']) {
+    testWidgets(
+      '295.16 on a tall phone one line runs under the steps ($lang)',
+      (tester) async {
+        tester.view.physicalSize = const Size(412, 915);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: Locale(lang),
+            theme: buildAppTheme(
+              primary: const Color(0xFF2F5D50),
+              brightness: Brightness.light,
+              template: AppTemplate.classic,
+              fontFamily: 'Roboto',
+            ),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const Scaffold(
+              body: GiftStepBar(
+                step: 2,
+                done: [true, true, false, false, false],
+              ),
+            ),
+          ),
+        );
+        final stepper = find.byKey(const ValueKey('gift-stepper'));
+        final circles =
+            find
+                .descendant(
+                  of: stepper,
+                  matching: find.byWidgetPredicate(
+                    (w) =>
+                        w is Container &&
+                        w.constraints ==
+                            const BoxConstraints.tightFor(
+                              width: 26,
+                              height: 26,
+                            ),
+                  ),
+                )
+                .evaluate()
+                .map((e) => tester.getRect(find.byWidget(e.widget)))
+                .toList()
+              ..sort((a, b) => a.left.compareTo(b.left));
+        expect(circles, hasLength(5));
+        final line = find.byKey(const ValueKey('gift-stepper-line'));
+        final parts = [
+          for (final e
+              in find
+                  .descendant(of: line, matching: find.byType(ColoredBox))
+                  .evaluate())
+            (
+              tester.getRect(find.byWidget(e.widget)),
+              (e.widget as ColoredBox).color,
+            ),
+        ]..sort((a, b) => a.$1.left.compareTo(b.$1.left));
+        // From each circle's middle to the next one's, at their height.
+        expect(parts, hasLength(4));
+        for (final (i, (rect, _)) in parts.indexed) {
+          expect(rect.left, closeTo(circles[i].center.dx, 0.5));
+          expect(rect.right, closeTo(circles[i + 1].center.dx, 0.5));
+          expect(rect.center.dy, closeTo(circles[i].center.dy, 0.5));
+        }
+        // The two steps done are joined in the look's colour, from the side the
+        // language reads from.
+        final colours = [for (final (_, c) in parts) c];
+        final read = lang == 'ar' ? colours.reversed.toList() : colours;
+        expect(read[0], read[1]);
+        expect(read[2], read[3]);
+        expect(read[1], isNot(read[2]));
+        // Nothing cuts the ring round the step now.
+        expect(
+          tester
+              .widgetList<Stack>(
+                find.descendant(of: stepper, matching: find.byType(Stack)),
+              )
+              .every((w) => w.clipBehavior == Clip.none),
+          isTrue,
+        );
+      },
+    );
+  }
+
   testWidgets('without the look, the checkout as before: no steps bar', (
     tester,
   ) async {

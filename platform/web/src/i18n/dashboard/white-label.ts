@@ -90,22 +90,22 @@ export const OTHER_WORDS: Partial<Record<DashKey, Partial<Record<Lang, string>>>
   },
   "checks.known.sallaProducts": {
     en: "Salla didn't let us read this store's products. Ask us to check the Salla app's permissions, then select Connect with Salla again.",
-    ar: "لم تسمح لنا Salla بقراءة منتجات هذا المتجر. اطلب منا التحقق من صلاحيات تطبيق Salla، ثم اختر «الربط مع Salla» مجددًا.",
+    ar: "لم تسمح لنا Salla بقراءة منتجات هذا المتجر. اطلب منا التحقق من صلاحيات تطبيق Salla، ثم اختر «اربط مع Salla» مجددًا.",
     tr: "Salla bu mağazanın ürünlerini okumamıza izin vermedi. Salla uygulamasının izinlerini kontrol etmemizi isteyin, sonra yeniden Salla ile bağlan'ı seçin.",
   },
   "checks.known.sallaRevoked": {
     en: "Salla no longer gives us access to this store. Select Connect with Salla again, and approve the access in Salla.",
-    ar: "لم تعد Salla تمنحنا الوصول إلى هذا المتجر. اختر «الربط مع Salla» مجددًا، ووافق على الوصول في Salla.",
+    ar: "لم تعد Salla تمنحنا الوصول إلى هذا المتجر. اختر «اربط مع Salla» مجددًا، ووافق على الوصول في Salla.",
     tr: "Salla artık bu mağazaya erişmemize izin vermiyor. Yeniden Salla ile bağlan'ı seçin ve Salla'da erişimi onaylayın.",
   },
   "checks.known.zidProducts": {
     en: "Zid didn't let us read this store's products. Ask us to check the Zid app's permissions, then select Connect with Zid again.",
-    ar: "لم تسمح لنا Zid بقراءة منتجات هذا المتجر. اطلب منا التحقق من صلاحيات تطبيق Zid، ثم اختر «الربط مع Zid» مجددًا.",
+    ar: "لم تسمح لنا Zid بقراءة منتجات هذا المتجر. اطلب منا التحقق من صلاحيات تطبيق Zid، ثم اختر «اربط مع Zid» مجددًا.",
     tr: "Zid bu mağazanın ürünlerini okumamıza izin vermedi. Zid uygulamasının izinlerini kontrol etmemizi isteyin, sonra yeniden Zid ile bağlan'ı seçin.",
   },
   "checks.known.zidRevoked": {
     en: "Zid no longer gives us access to this store. Select Connect with Zid again, and approve the access in Zid.",
-    ar: "لم تعد Zid تمنحنا الوصول إلى هذا المتجر. اختر «الربط مع Zid» مجددًا، ووافق على الوصول في Zid.",
+    ar: "لم تعد Zid تمنحنا الوصول إلى هذا المتجر. اختر «اربط مع Zid» مجددًا، ووافق على الوصول في Zid.",
     tr: "Zid artık bu mağazaya erişmemize izin vermiyor. Yeniden Zid ile bağlan'ı seçin ve Zid'de erişimi onaylayın.",
   },
   "providers.known.yallappKeys": {

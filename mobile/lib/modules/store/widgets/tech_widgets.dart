@@ -42,7 +42,13 @@ class SpecsTable extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(vertical: 11),
             decoration: BoxDecoration(
-              border: i == 0 ? null : Border(top: BorderSide(color: p.divider)),
+              border: i == 0
+                  ? null
+                  : Border(
+                      top: BorderSide(
+                        color: color?.withValues(alpha: 0.16) ?? p.divider,
+                      ),
+                    ),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,7 +70,7 @@ class SpecsTable extends StatelessWidget {
                 Expanded(
                   flex: 3,
                   child: Text(
-                    isolate(s.value),
+                    specLine(s.value),
                     style: TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,
@@ -249,7 +255,7 @@ class CompareTable extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w800,
-                              color: accent ?? p.primary,
+                              color: besideInk(accent ?? p.primary, ink),
                             ),
                           ),
                         ],
@@ -277,7 +283,11 @@ class CompareTable extends StatelessWidget {
           ),
           Container(
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: p.divider)),
+              border: Border(
+                bottom: BorderSide(
+                  color: color?.withValues(alpha: 0.16) ?? p.divider,
+                ),
+              ),
             ),
             child: IntrinsicHeight(
               child: Row(
@@ -286,7 +296,7 @@ class CompareTable extends StatelessWidget {
                   for (final (i, v) in row.values.indexed)
                     cell(
                       Text(
-                        isolate(v ?? '—'),
+                        specLine(v ?? '—'),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 13,
@@ -540,7 +550,7 @@ class AccessoriesPicker extends StatelessWidget {
                   ),
                   subtitle: Text(
                     [
-                      if (a.specLine != null) isolate(a.specLine!),
+                      if (a.specLine != null) specLine(a.specLine!),
                       isolate(a.sale?.nowFormatted ?? a.price.shown),
                     ].join(' · '),
                     maxLines: 1,
@@ -592,6 +602,38 @@ IconData pcPartIcon(PcPart part) => switch (part) {
   PcPart.psu => AppIcons.pcPsu,
   PcPart.$case => AppIcons.pcCase,
 };
+
+/// 295.10 The box of a trade-in or Build your PC block and the colours in
+/// it: the app's own card, or, in a box the page has given the element (a
+/// background, a picture, a border), that box alone, in the element's
+/// [color].
+class TechBox {
+  TechBox(AppPalette p, {required bool boxed, Color? color})
+    : this._(p, boxed, boxed ? color : null);
+
+  TechBox._(AppPalette p, bool boxed, Color? color)
+    : card = boxed
+          ? null
+          : BoxDecoration(
+              color: p.surface,
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: p.border),
+            ),
+      ink = color ?? p.text,
+      soft = color?.withValues(alpha: 0.7) ?? p.textSecondary,
+      faint = color?.withValues(alpha: 0.7) ?? p.textTertiary,
+      line = color?.withValues(alpha: 0.16) ?? p.border,
+      divider = color?.withValues(alpha: 0.16) ?? p.divider,
+      fill = color?.withValues(alpha: 0.08) ?? p.surfaceMuted;
+
+  final BoxDecoration? card;
+  final Color ink;
+  final Color soft;
+  final Color faint;
+  final Color line;
+  final Color divider;
+  final Color fill;
+}
 
 /// A trade-in grade's words.
 String tradeInGradeName(BuildContext context, TradeInGrade grade) =>

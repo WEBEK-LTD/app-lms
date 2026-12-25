@@ -136,7 +136,7 @@ const en: CheckoutWords = {
 
 const ar: CheckoutWords = {
   steps: ["من", "إلى", "متى", "الرسالة", "الدفع"],
-  stepTitles: ["من المُرسِل؟", "لمن الهدية؟", "متى تصل؟", "رسالتك", "طلبك"],
+  stepTitles: ["من المُرسِل؟", "لمن الهدية؟", "متى يصل الطلب؟", "رسالتك", "طلبك"],
   name: "الاسم الكامل",
   phone: "رقم الهاتف",
   email: "البريد الإلكتروني",
@@ -158,7 +158,7 @@ const ar: CheckoutWords = {
   occasions: ["حب ورومانسية", "عيد ميلاد", "ذكرى سنوية", "تهنئة", "مولود جديد", "تمنيات بالشفاء", "شكرًا", "مواساة"],
   ready: "رسائل جاهزة",
   write: "أو اكتب رسالتك",
-  anonymous: "أرسل دون ذكر اسمك",
+  anonymous: "أرسلها دون ذكر اسمي",
   anonymousNote: "لن يظهر اسمك على البطاقة.",
   preview: "البطاقة",
   to: "إلى",
@@ -214,7 +214,7 @@ const tr: CheckoutWords = {
   required: "Zorunlu",
   today: "Bugün",
   tomorrow: "Yarın",
-  pickDate: "Tarih seçin",
+  pickDate: "Tarih seç",
   cutoffPassed: "Bugünün son sipariş saati geçti",
   slot: "Saat aralığı",
   occasion: "Vesile",

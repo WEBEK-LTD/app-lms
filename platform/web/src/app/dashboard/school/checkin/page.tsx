@@ -9,6 +9,7 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import type { SchoolAttendanceStatus } from "@/lib/data/types";
 import { appPlan } from "@/lib/entitlements";
+import { dots } from "@/lib/i18n/sums";
 import { checkinBoard, checkinSettingsOf, type BoardRow, type CheckinState } from "@/lib/school/checkin";
 import { schoolToday } from "@/lib/school/service";
 import { schoolSettingsOf } from "@/lib/school/settings";
@@ -32,7 +33,7 @@ const REGISTER_KEYS: Record<SchoolAttendanceStatus, DashKey> = { present: "schoo
  */
 export default async function SchoolCheckinPage({ searchParams }: { searchParams: Promise<{ date?: string; role?: string; class?: string; page?: string }> }) {
   const { app, license } = await requireClient("settings");
-  const { t } = await dashboardText();
+  const { t, lang } = await dashboardText();
   if (!isSchool(app)) return <NotSchool title={t("school.checkin")} t={t} />;
   const params = await searchParams;
   const store = await getStore();
@@ -85,7 +86,7 @@ export default async function SchoolCheckinPage({ searchParams }: { searchParams
               href={`/dashboard/school/people/${b.person.id}`}
               media={<Thumb icon="child_care" shape="round" tint={i} />}
               title={<span dir="auto">{b.person.name}</span>}
-              meta={[detail(b), t("parents.picksUp", { who: [b.pickup!.name, b.pickup!.relation, b.pickup!.phone].filter(Boolean).join(" · ") }), b.pickup!.note].filter(Boolean).join(" · ")}
+              meta={dots(lang, [detail(b), t("parents.picksUp", { who: dots(lang, [b.pickup!.name, b.pickup!.relation, b.pickup!.phone]) }), b.pickup!.note])}
             />
           ))}
         </ul>
@@ -140,7 +141,7 @@ export default async function SchoolCheckinPage({ searchParams }: { searchParams
                   {b.excuse ? <span>{t("parents.excusedFor", { reason: b.excuse.reason })}</span> : null}
                   {b.pickup ? (
                     <span className="font-semibold text-midnight" data-pickup-today>
-                      {t("parents.picksUp", { who: [b.pickup.name, b.pickup.relation, b.pickup.phone].filter(Boolean).join(" · ") })}
+                      {t("parents.picksUp", { who: dots(lang, [b.pickup.name, b.pickup.relation, b.pickup.phone]) })}
                     </span>
                   ) : null}
                 </>

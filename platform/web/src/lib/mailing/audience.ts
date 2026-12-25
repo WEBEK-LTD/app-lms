@@ -98,7 +98,7 @@ export function accountMatches(row: ClientRow, audience: MailAudience, now: Date
 }
 
 function formatDay(date: Date, lang: MailLang): string {
-  const locale = lang === "ar" ? "ar-EG" : lang === "tr" ? "tr-TR" : "en-GB";
+  const locale = lang === "ar" ? "ar-EG-u-nu-latn" : lang === "tr" ? "tr-TR" : "en-GB";
   return new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Cairo" }).format(date);
 }
 

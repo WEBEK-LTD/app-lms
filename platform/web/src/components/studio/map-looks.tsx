@@ -539,7 +539,9 @@ export function MapLooks({ node, dark, rtl, lang }: { node: StudioNode; dark: bo
 
   return (
     <div ref={ref} data-studio-map-style={style ?? "plain"} style={{ ...ABS, inset: 0, overflow: "hidden" }}>
-      <style>{ANIMATIONS}</style>
+      <style href="studio-map-motion" precedence="studio">
+        {ANIMATIONS}
+      </style>
       {ground}
       {style === "natural" ? <span aria-hidden="true" style={{ ...ABS, inset: 0, background: `radial-gradient(circle ${Math.round(Math.hypot(0.55 * w, 0.58 * h))}px at 45% 42%, ${p.edge.replace(/[\d.]+\)$/, "0)")} 55%, ${p.edge} 100%)` }} /> : null}
       {style === "horizon" ? <span aria-hidden="true" style={{ ...ABS, inset: 0, background: `linear-gradient(180deg, ${p.edge} 0%, ${rgba(p.edge, 0.94)} 24%, ${rgba(p.edge, 0)} 60%)` }} /> : null}

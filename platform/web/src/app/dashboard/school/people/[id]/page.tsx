@@ -10,6 +10,7 @@ import { addDays, utcToLocal } from "@/lib/bookings/time";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { appUrl } from "@/lib/env";
+import { dots } from "@/lib/i18n/sums";
 import { mediaLink } from "@/lib/media/files";
 import { PARENT_LIMITS, PICKUP_DAYS_AHEAD, slipFor } from "@/lib/school/parent";
 import { schoolToday } from "@/lib/school/service";
@@ -31,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function SchoolStudentPage({ params }: { params: Promise<{ id: string }> }) {
   const { app } = await requireClient("settings");
-  const { t } = await dashboardText();
+  const { t, lang } = await dashboardText();
   if (!isSchool(app)) return <NotSchool title={t("parents.studentPage")} t={t} />;
   const { id } = await params;
   const store = await getStore();
@@ -85,7 +86,7 @@ export default async function SchoolStudentPage({ params }: { params: Promise<{ 
               key={`${i}-${person.name}`}
               media={<Thumb src={person.photo ? mediaLink(appUrl(), person.photo.fileId) : null} icon="person" shape="round" tint={i} />}
               title={<span dir="auto">{person.name}</span>}
-              meta={[person.relation, person.phone].filter(Boolean).join(" · ") || null}
+              meta={dots(lang, [person.relation, person.phone]) || null}
               actions={
                 <form action={removePickupPersonAction}>
                   <input type="hidden" name="studentId" value={student.id} />
@@ -139,7 +140,7 @@ export default async function SchoolStudentPage({ params }: { params: Promise<{ 
                 </span>
               }
               title={<span dir="auto">{[note.name, note.relation].filter(Boolean).join(", ")}</span>}
-              meta={[note.phone, note.note, note.writtenBy ? t("parents.writtenBy", { by: note.writtenBy }) : null].filter(Boolean).join(" · ") || null}
+              meta={dots(lang, [note.phone, note.note, note.writtenBy ? t("parents.writtenBy", { by: note.writtenBy }) : null]) || null}
               actions={
                 <form action={deletePickupNoteAction}>
                   <input type="hidden" name="studentId" value={student.id} />
@@ -185,7 +186,7 @@ export default async function SchoolStudentPage({ params }: { params: Promise<{ 
         ) : (
           <ItemList>
             {parents.map((p, i) => (
-              <ItemRow key={p.id} media={<Thumb icon="child_care" shape="round" tint={i} />} title={<span dir="auto">{p.name}</span>} meta={p.phone ?? p.email ?? null} />
+              <ItemRow key={p.id} media={<Thumb icon="child_care" shape="round" tint={i} />} title={<span dir="auto">{p.name}</span>} meta={dots(lang, [p.phone ?? p.email]) || null} />
             ))}
           </ItemList>
         )}
@@ -216,7 +217,7 @@ export default async function SchoolStudentPage({ params }: { params: Promise<{ 
       {/* The page kit: the student's header with the way back, then their pick-up and excuses beside their parents and links. */}
       <PageHead
         title={student.name}
-        intro={<span dir="auto">{[className, student.code ? t("school.codeIs", { code: student.code }) : null, student.phone].filter(Boolean).join(" · ")}</span>}
+        intro={dots(lang, [className, student.code ? t("school.codeIs", { code: student.code }) : null, student.phone])}
         back={{ href: "/dashboard/school/people", label: t("school.people") }}
       />
       <DetailLayout main={main} side={side} />

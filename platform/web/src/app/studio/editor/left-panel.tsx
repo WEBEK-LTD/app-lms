@@ -9,7 +9,7 @@ import { ELEMENTS, offeredToShop, type ElementGroup, type ElementInfo, type Elem
 import type { ShopTypeId } from "@/lib/studio/shop-types";
 import type { SectionInfo, TemplateInfo } from "@/lib/studio/sections";
 import { holdsChildren } from "@/lib/studio/edit";
-import { nameIn } from "@/lib/studio/layer-names";
+import { nodeNameIn } from "@/lib/studio/layer-names";
 // 129.21–129.24 The Premium group's maps.
 import { PREMIUM_MAPS, type PremiumMapId } from "@/lib/studio/premium-maps";
 import { PicturesPanel } from "./pictures-panel";
@@ -40,7 +40,7 @@ export function elementLabel(t: ReturnType<typeof useDashT>, type: StudioNode["t
  * 249 #31 A name Studio wrote (a design's group) in the dashboard's language `lang`; the owner's own as written.
  */
 export function layerLabel(t: ReturnType<typeof useDashT>, node: StudioNode, lang?: string): string {
-  if (node.name && lang) return nameIn(lang, node.name);
+  if (node.name && lang) return nodeNameIn(lang, node);
   return node.name ?? node.title ?? (node.type === "button" || node.type === "text" ? `${elementLabel(t, node.type, node.source)} «${(node.text ?? "").slice(0, 24)}»` : elementLabel(t, node.type, node.source));
 }
 

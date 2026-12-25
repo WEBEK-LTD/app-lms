@@ -283,8 +283,6 @@ function signCard(ctx: SectionContext): StudioNode {
     text: ctx.w("nkSign"),
     cta: { style: "card", lead: "signature" },
     visibility: "signed_in",
-    background: K.surface,
-    dark_background: K.darkSurface,
     color: K.ink,
     dark_color: K.darkInk,
     margin: { top: 14, end: 16, bottom: 0, start: 16 },

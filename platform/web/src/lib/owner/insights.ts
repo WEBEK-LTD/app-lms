@@ -1,5 +1,6 @@
 import { isDay } from "../analytics/days";
-import { loadReport, rangeFrom, type Kpis } from "../analytics/report";
+import { relabel } from "../analytics/localize";
+import { loadReport, rangeFrom, type Kpis, type Share } from "../analytics/report";
 import { analyticsKeep } from "../analytics/retention";
 import { zoneOf } from "../analytics/zone";
 import { BUILD_STATUS_LABEL } from "../builds/view";
@@ -40,7 +41,8 @@ export async function analytics(ctx: OwnerContext, params: Record<string, string
   const kept = analyticsKeep(await appPlan(store, license, now), now, zone, await effectivePlans(store));
   const range = rangeFrom({ range: preset, from: q.get("from"), to: q.get("to") }, now, zone, kept.from);
   const report = await loadReport(store, app.id, range, now, zone);
-  const share = (rows: { key: string; label: string; value: number; share: number }[]) => rows.map((r) => ({ key: r.key, label: ctx.k(r.label), value: r.value, share: r.share }));
+  // 295.18 In the owner's language, as the dashboard has them.
+  const share = (rows: Share[], kind: Parameters<typeof relabel>[2]) => relabel(rows, ctx, kind).map((r) => ({ key: r.key, label: r.label, value: r.value, share: r.share }));
   return {
     status: 200,
     body: {
@@ -51,9 +53,9 @@ export async function analytics(ctx: OwnerContext, params: Record<string, string
       previous: kpisJson(report.previous),
       daily: report.daily.map((d) => ({ day: d.day, active: d.active, installs: d.installs, sessions: d.sessions })),
       retention: report.retention.map((r) => ({ days: r.days, cohort: r.cohort, returned: r.returned, rate: r.rate })),
-      platforms: share(report.platforms),
-      countries: share(report.countries),
-      screens: share(report.screens),
+      platforms: share(report.platforms, "other"),
+      countries: share(report.countries, "country"),
+      screens: share(report.screens, "screen"),
     },
   };
 }

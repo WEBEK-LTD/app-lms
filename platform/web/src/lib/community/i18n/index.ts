@@ -1,3 +1,4 @@
+import { fillIn } from "../../i18n/sums";
 import { COMMUNITY_LANGUAGES, type CommunityLanguage } from "../types";
 import { BASE_WORDS } from "./base";
 import { QA_WORDS } from "./qa";
@@ -28,7 +29,7 @@ const merged: CommunityDictionary = {
 /** The word for `key` in `lang` (else English, else the key itself), with `{name}`s filled. */
 export function t(lang: CommunityLanguage, key: string, vars?: Record<string, string | number>): string {
   const word = merged[lang][key] ?? merged.en[key] ?? key;
-  return vars ? word.replace(/\{(\w+)\}/g, (all, name: string) => (name in vars ? String(vars[name]) : all)) : word;
+  return vars ? fillIn(word, (name, all) => (name in vars ? String(vars[name]) : all)) : word;
 }
 
 /** Whether `key` has a word (in English at least). */

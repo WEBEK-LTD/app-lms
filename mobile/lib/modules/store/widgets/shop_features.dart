@@ -211,9 +211,7 @@ class _BackInStockButtonState extends ConsumerState<BackInStockButton> {
     final l10n = context.l10n;
     final accent = widget.accent;
     if (accent != null && !_waiting) {
-      final on = accent.computeLuminance() > 0.5
-          ? const Color(0xFF111111)
-          : Colors.white;
+      final on = inkOn(accent);
       return SizedBox(
         width: double.infinity,
         height: 52,
@@ -257,10 +255,14 @@ class ProductReviewsSection extends ConsumerWidget {
     super.key,
     required this.productId,
     required this.preview,
+    this.star,
   });
 
   final int productId;
   final ReviewsPreview preview;
+
+  /// 295.10 The stars' and bars' colour where a design has its own.
+  final Color? star;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -284,7 +286,7 @@ class ProductReviewsSection extends ConsumerWidget {
         SectionHeader(title: l10n.reviews),
         const SizedBox(height: 10),
         if (preview.summary.ratingCount > 0)
-          RatingSummaryCard(summary: preview.summary),
+          RatingSummaryCard(summary: preview.summary, star: star),
         if (preview.photos.isNotEmpty) ...[
           const SizedBox(height: 14),
           Text(

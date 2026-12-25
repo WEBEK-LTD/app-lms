@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:yallapp/core/api/models/models.dart';
 import 'package:yallapp/core/config/build_config_data.dart';
 import 'package:yallapp/core/routing/app_router.dart';
+import 'package:yallapp/core/theme/palette.dart';
 import 'package:yallapp/core/widgets/premium_chrome.dart';
 
 import '../support/fake_api.dart';
@@ -139,6 +140,56 @@ void main() {
           }
         });
       }
+    }
+
+    // 295.13 The search style's field and the bell, on a header with a night
+    // colour of the owner's.
+    for (final dark in [true, false]) {
+      testWidgets(
+        '295.13 by ${dark ? 'night its round buttons and its search '
+                  'field are of the colour the owner gave it' : 'day they are white'}',
+        (tester) async {
+          await open(
+            tester,
+            studio({
+              'type': 'title',
+              'style': 'search',
+              'title': 'Your club',
+              'buttons': ['notifications'],
+              'background': '#F3E9D8',
+              'dark_background': '#0F3D2E',
+            }),
+            dark: dark,
+          );
+          final search = find.byKey(const ValueKey('chrome-search'));
+          final field = tester.widget<Material>(search).color!;
+          final button = tester
+              .widget<Material>(
+                find
+                    .descendant(
+                      of: find.byKey(
+                        const ValueKey('studio-header-notifications'),
+                      ),
+                      matching: find.byType(Material),
+                    )
+                    .first,
+              )
+              .color!;
+          if (!dark) {
+            expect(field, Colors.white);
+            return;
+          }
+          const green = Color(0xFF0F3D2E);
+          expect(field, Color.lerp(green, Colors.white, 0.11));
+          expect(field.g, greaterThan(field.b));
+          expect(button, field.withValues(alpha: 0.66));
+          // Without a colour of its own, or on a light one: the app's darker
+          // card.
+          final p = tester.element(search).palette;
+          expect(chromeField(p, null), p.segment);
+          expect(chromeField(p, const Color(0xFFF3E9D8)), p.segment);
+        },
+      );
     }
 
     testWidgets('large folds into the compact bar on scroll; open with '

@@ -161,9 +161,9 @@ class _Tones {
       field = p.isDark
           ? Colors.white.withValues(alpha: 0.05)
           : Color.alphaBlend(tone.withValues(alpha: 0.035), Colors.white),
-      onTone = tone.computeLuminance() > 0.5
-          ? const Color(0xFF1A0D13)
-          : Colors.white;
+      onTone = contrastRatio(Colors.white, tone) >= 2.6
+          ? Colors.white
+          : const Color(0xFF1A0D13);
 
   final AppPalette p;
   final Color tone;
@@ -281,87 +281,99 @@ class _Stepper extends StatelessWidget {
   Widget _full(BuildContext context) => Padding(
     key: const ValueKey('gift-stepper'),
     padding: const EdgeInsets.symmetric(horizontal: 14),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    child: Stack(
+      clipBehavior: Clip.none,
       children: [
-        for (final (i, label) in labels.indexed)
-          Expanded(
-            child: Semantics(
-              label: label,
-              selected: i == step,
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: 28,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        if (i > 0)
-                          PositionedDirectional(
-                            start: 0,
-                            end: null,
-                            width: 1000,
-                            child: FractionalTranslation(
-                              translation: Offset(
-                                Directionality.of(context) == TextDirection.rtl
-                                    ? 0.5
-                                    : -0.5,
-                                0,
-                              ),
-                              child: Container(
-                                height: 2,
-                                color: _ticked(i - 1) ? t.tone : t.line,
-                              ),
-                            ),
-                          ),
-                        Container(
-                          width: 26,
-                          height: 26,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: _ticked(i) ? t.tone : t.surface,
-                            border: Border.all(
-                              color: _ticked(i) || i == step ? t.tone : t.line,
-                              width: 2,
-                            ),
-                            boxShadow: i == step
-                                ? [BoxShadow(color: t.soft, spreadRadius: 4)]
-                                : null,
-                          ),
-                          alignment: Alignment.center,
-                          child: _ticked(i)
-                              ? AppIcon(
-                                  AppIcons.check,
-                                  size: 15,
-                                  color: t.onTone,
-                                )
-                              : Container(
-                                  width: 7,
-                                  height: 7,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: i == step ? t.tone : t.line,
-                                  ),
-                                ),
-                        ),
-                      ],
-                    ),
+        // 295.16 The line, from each circle's middle to the next one's and
+        // under them both: drawn inside each step, it was cut to the step's
+        // own circle, so none showed, and the ring round the step now was
+        // cut square.
+        PositionedDirectional(
+          top: 13,
+          start: 0,
+          end: 0,
+          child: Row(
+            key: const ValueKey('gift-stepper-line'),
+            children: [
+              const Spacer(),
+              for (var i = 0; i < labels.length - 1; i++)
+                Expanded(
+                  flex: 2,
+                  child: ColoredBox(
+                    color: _ticked(i) ? t.tone : t.line,
+                    child: const SizedBox(height: 2),
                   ),
-                  const SizedBox(height: 5),
-                  Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: i == step ? FontWeight.w800 : FontWeight.w600,
-                      color: i <= step ? t.ink : t.muted,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+                ),
+              const Spacer(),
+            ],
           ),
+        ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (i, label) in labels.indexed)
+              Expanded(
+                child: Semantics(
+                  label: label,
+                  selected: i == step,
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        height: 28,
+                        child: Center(
+                          child: Container(
+                            width: 26,
+                            height: 26,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: _ticked(i) ? t.tone : t.surface,
+                              border: Border.all(
+                                color: _ticked(i) || i == step
+                                    ? t.tone
+                                    : t.line,
+                                width: 2,
+                              ),
+                              boxShadow: i == step
+                                  ? [BoxShadow(color: t.soft, spreadRadius: 4)]
+                                  : null,
+                            ),
+                            alignment: Alignment.center,
+                            child: _ticked(i)
+                                ? AppIcon(
+                                    AppIcons.check,
+                                    size: 15,
+                                    color: t.onTone,
+                                  )
+                                : Container(
+                                    width: 7,
+                                    height: 7,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: i == step ? t.tone : t.line,
+                                    ),
+                                  ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: i == step
+                              ? FontWeight.w800
+                              : FontWeight.w600,
+                          color: i <= step ? t.ink : t.muted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
       ],
     ),
   );
@@ -393,6 +405,9 @@ class _CardPreview extends StatelessWidget {
     final paper = t.p.isDark
         ? Color.lerp(t.tone, const Color(0xFFFFF6F2), 0.86)!
         : const Color(0xFFFFFBF8);
+    // 295.10 The paper is light by night too: the look's colour as it reads
+    // there (the night's pink went unread).
+    final label = readableOn(t.tone, paper);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Semantics(
@@ -458,7 +473,7 @@ class _CardPreview extends StatelessWidget {
                               AppIcon(
                                 icon ?? AppIcons.florist,
                                 size: 14,
-                                color: t.tone,
+                                color: label,
                                 filled: true,
                               ),
                               const SizedBox(width: 6),
@@ -468,7 +483,7 @@ class _CardPreview extends StatelessWidget {
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.w800,
                                   letterSpacing: 1.4,
-                                  color: t.tone,
+                                  color: label,
                                 ),
                               ),
                             ],

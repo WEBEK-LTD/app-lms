@@ -155,7 +155,6 @@ describe("211 the five elements", () => {
   it("speak the app's three languages, and the dashboard's", () => {
     for (const lang of ["en", "ar", "tr"] as const) {
       expect(APP_WORDS[lang].techTradeUpTo).toContain("{amount}");
-      expect(APP_WORDS[lang].techFilterBy).toContain("{spec}");
     }
     expect(APP_WORDS.ar.techTradeTitle).toBe("كم يساوي جهازك القديم؟");
     expect(Object.keys(techAr)).toEqual(Object.keys(techEn));

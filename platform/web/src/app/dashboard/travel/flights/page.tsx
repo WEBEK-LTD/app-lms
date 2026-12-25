@@ -10,6 +10,7 @@ import type { DashKey } from "@/i18n/dashboard";
 import { requireClient } from "@/lib/auth/session";
 import { formatCents } from "@/lib/catalog/money";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { sumFor } from "@/lib/i18n/sums";
 import { getStore } from "@/lib/data";
 import { appPlan } from "@/lib/entitlements";
 import { flightFormValues } from "@/lib/travel/forms";
@@ -89,7 +90,7 @@ export default async function TravelFlightsPage({ searchParams }: { searchParams
                       {f.active ? null : <Badge tone="neutral">{t("travel.hidden")}</Badge>}
                     </>
                   }
-                  meta={`${f.departs.replace("T", " ")} → ${f.arrives.slice(11)} · ${f.carrier.name}${Number.isFinite(from) ? ` · ${formatCents(from, settings.currency, lang)}` : ""}`}
+                  meta={`${f.departs.replace("T", " ")} → ${f.arrives.slice(11)} · ${f.carrier.name}${Number.isFinite(from) ? ` · ${sumFor(lang, formatCents(from, settings.currency, lang))}` : ""}`}
                   extra={t("travel.sold", { sold: soldOn(f.id), seats })}
                   actions={
                     <>

@@ -110,6 +110,8 @@ test("the client switches the dashboard to Arabic: right to left, with Arabic me
   const box = await nav.boundingBox();
   const width = own.viewportSize()?.width ?? 1280;
   expect(box!.x).toBeGreaterThan(width / 2);
+  // 295.17 Latin letters read from the left, and still stand on the menu's side, under the person's name.
+  await expect(own.locator(`span[title="${client.email}"]`).first()).toHaveCSS("text-align", /right/);
 });
 
 test("a form's validation message comes in Arabic", async () => {

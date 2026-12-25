@@ -5,6 +5,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/format/dates.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/palette.dart';
 import '../../shared/pages/content_blocks.dart' show pageClockProvider;
@@ -187,7 +188,7 @@ class _Greeting extends ConsumerWidget {
               fontWeight: FontWeight.w800,
               letterSpacing: -0.5,
               color: ink,
-            ),
+            ).roomFor(hello),
           ),
         ),
       ],

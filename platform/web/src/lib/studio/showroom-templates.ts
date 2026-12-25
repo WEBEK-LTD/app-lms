@@ -686,7 +686,7 @@ function layanChosen(ctx: SectionContext): StudioNode {
               { id: id(), type: "text", bind: "price", max_lines: 1, color: k.ink, dark_color: k.darkInk, font: { size: 16, weight: 700 }, margin: sides(4, 0, 0, 0) },
             ],
           },
-          { id: id(), type: "row", width: 44, height: 44, radius: 22, align: "center", cross: "center", self_align: "center", background: k.accent, dark_background: k.darkAccent, children: [{ id: id(), type: "icon", icon: "arrow_forward", mirror: true, icon_size: 20, color: "#FFFFFF", dark_color: "#FFFFFF" }] },
+          { id: id(), type: "row", width: 44, height: 44, radius: 22, align: "center", cross: "center", self_align: "center", background: k.accent, dark_background: k.darkAccent, children: [{ id: id(), type: "icon", icon: "arrow_forward", mirror: true, icon_size: 20, color: "#FFFFFF", dark_color: "#12181C" }] },
         ],
       },
     ],

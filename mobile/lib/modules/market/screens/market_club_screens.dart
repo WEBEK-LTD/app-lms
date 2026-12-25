@@ -6,6 +6,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/paths.dart';
@@ -274,7 +275,7 @@ class _MarketClubScreenState extends ConsumerState<MarketClubScreen> {
                       ),
                     ),
                     Text(
-                      '${plan.price.formatted} · ${plan.yearly ? l10n.marketClubPerYear : l10n.marketClubPerMonth}',
+                      '${isolate(plan.price.formatted)} · ${plan.yearly ? l10n.marketClubPerYear : l10n.marketClubPerMonth}',
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         color: p.primary,
@@ -305,7 +306,9 @@ class _MarketClubScreenState extends ConsumerState<MarketClubScreen> {
                     if (!(mine?.active ?? false)) ...[
                       const SizedBox(height: 12),
                       PrimaryButton(
-                        label: l10n.marketClubJoinWith(plan.price.formatted),
+                        label: l10n.marketClubJoinWith(
+                          isolate(plan.price.formatted),
+                        ),
                         loading: _joining == plan.id,
                         onPressed: _joining == null ? () => _join(plan) : null,
                       ),
@@ -397,7 +400,7 @@ class _Membership extends StatelessWidget {
           if (membership.active) ...[
             const SizedBox(height: 4),
             Text(
-              l10n.marketClubSaved(membership.saved.formatted),
+              l10n.marketClubSaved(isolate(membership.saved.formatted)),
               style: TextStyle(color: p.textSecondary),
             ),
           ],

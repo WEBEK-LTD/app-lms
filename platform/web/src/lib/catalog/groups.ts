@@ -8,6 +8,7 @@ import { asLang, deliver, type DeliveryNotifyDeps, type Words } from "../deliver
 import { signingSecret } from "../env";
 import { PREVIEW_CHECKOUT_NOTICE, PREVIEW_CHECKOUT_PLAN_NOTICE, payUrl } from "../hosted/connectors/catalog";
 import type { Connector, ConnectorRequest, ConnectorResult } from "../hosted/connectors/types";
+import { keepSum } from "../i18n/sums";
 import { hitRateLimit } from "../rate-limit";
 import { needsPlace, shippingRulesOf } from "../selling/shipping";
 import { checkStoreCheckout, groupDealsOffBy } from "../selling/store";
@@ -61,7 +62,7 @@ type Event = "ordered" | "out_of_stock" | "unavailable" | "failed" | "ended" | "
 const WORDS: Record<Event, Record<Lang, (product: string, extra: string) => Words>> = {
   ordered: {
     en: (product, price) => ({ title: "Your group is complete", body: `${product} at ${price}. Pay within 24 hours to get it.` }),
-    ar: (product, price) => ({ title: "اكتملت مجموعتك", body: `${product} بسعر ${price}. ادفع خلال 24 ساعة لتحصل عليه.` }),
+    ar: (product, price) => ({ title: "اكتملت مجموعتك", body: `${product} بسعر ${keepSum(price)}. ادفع خلال 24 ساعة لتحصل عليه.` }),
     tr: (product, price) => ({ title: "Grubunuz tamamlandı", body: `${product}, ${price} fiyatla. Almak için 24 saat içinde ödeyin.` }),
   },
   out_of_stock: {

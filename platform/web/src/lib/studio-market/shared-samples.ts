@@ -83,7 +83,7 @@ function shop(lang: SampleLang): Pick<PhoneContent, "items" | "categories" | "sa
     sales: [{ id: 1, title: appWords(lang, "")("newFlash"), percentOff: 20, remaining: null, total: null, productIds: SHOP.flatMap((p, i) => (p.off ? [i + 1] : [])) }],
     coupons: [{ code: "WELCOME10", percentOff: 10, amountOff: null }],
     listingFilter: { name: appWords(lang, "")("pSize"), values: ["S", "M", "L", "XL"].map((label) => ({ label, swatch: null })) },
-    tradeIn: { models: [{ name: SHOP[6]!.name[lang], storages: [{ label: "256 GB", cents: 9_500_00 }] }], grades: { like_new: 100, good: 85, fair: 65, broken: 25 } },
+    tradeIn: { model: SHOP[6]!.name[lang], storages: ["128 GB", "256 GB"], estimate: money(9_500_00), top: money(18_000_00) },
   };
 }
 

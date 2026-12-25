@@ -8,6 +8,7 @@ import type { DashKey } from "@/i18n/dashboard";
 import { requireClient } from "@/lib/auth/session";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
+import { dots } from "@/lib/i18n/sums";
 import { InquiryForm } from "../../forms";
 import { carName, Facts, InquiryBadge, isShowroom, NotShowroom } from "../../parts";
 
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 /** 260 An inquiry: what the customer asked, about which car, and the showroom's answer. */
 export default async function ShowroomInquiryPage({ params }: { params: Promise<{ id: string }> }) {
   const { app } = await requireClient("messages");
-  const { t, date } = await dashboardText();
+  const { t, date, lang } = await dashboardText();
   if (!isShowroom(app)) return <NotShowroom title={t("showroom.inquiries")} t={t} />;
   const id = Number((await params).id);
   const i = Number.isSafeInteger(id) ? await (await getStore()).getShowroomInquiry(app.id, id) : null;
@@ -33,7 +34,7 @@ export default async function ShowroomInquiryPage({ params }: { params: Promise<
             <Facts
               rows={[
                 [t("showroom.aboutCar"), i.vehicle ? i.vehicleId ? <Link href={`/dashboard/showroom/vehicles/${i.vehicleId}`}>{carName(i.vehicle)}</Link> : carName(i.vehicle) : t("showroom.aboutShowroom")],
-                [t("showroom.contact"), [i.contact.name, i.contact.phone, i.contact.email].filter(Boolean).join(" · ")],
+                [t("showroom.contact"), dots(lang, [i.contact.name, i.contact.phone, i.contact.email])],
                 [t("showroom.message"), i.message ? <span className="whitespace-pre-line">{i.message}</span> : t("showroom.noMessage")],
                 ...(i.reply && i.repliedAt ? [[t("showroom.answeredOn", { date: date(new Date(i.repliedAt)) }), <span key="reply" className="whitespace-pre-line">{i.reply}</span>] as [string, React.ReactNode]] : []),
               ]}

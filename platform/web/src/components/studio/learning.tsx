@@ -1,5 +1,8 @@
 import type { CSSProperties } from "react";
 import type { StudioNode } from "@/lib/pages/types";
+import { phonePicture } from "@/lib/studio-market/phone-pictures";
+import { inkOn } from "./inks";
+import { leadingFor } from "./leading";
 
 /**
  * 123 A `learning` card in the editor's phone, as the app draws it for a
@@ -123,7 +126,7 @@ function RingCard({ dark, color, words, title }: { dark: boolean; color: string 
         </div>
       </div>
       <div style={{ marginTop: 18, fontSize: 12, fontWeight: 800, letterSpacing: 2.4, textTransform: "uppercase", color: dark ? "#E7C982" : "#7A5C14" }}>{words.ringKicker ?? LEARNING_WORDS_EN.ringKicker}</div>
-      <div style={{ marginTop: 8, fontSize: 26, lineHeight: 1.12, fontWeight: 700, letterSpacing: -0.6 }}>{title ?? words.photoCourse ?? LEARNING_WORDS_EN.photoCourse}</div>
+      <div style={{ marginTop: 8, fontSize: 26, lineHeight: leadingFor(1.12, title ?? words.photoCourse), fontWeight: 700, letterSpacing: -0.6 }}>{title ?? words.photoCourse ?? LEARNING_WORDS_EN.photoCourse}</div>
       <div style={{ marginTop: 8, fontSize: 14, color: dark ? "#A9A3B4" : "#625C69" }}>{words.ringLine ?? LEARNING_WORDS_EN.ringLine}</div>
       <span style={{ marginTop: 16, height: 52, padding: "0 26px", borderRadius: 26, background: dark ? "#E7C982" : "#1D2B4F", color: dark ? "#2A1D05" : "#FFFFFF", fontSize: 16, fontWeight: 800, display: "flex", alignItems: "center", gap: 6 }}>
         <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 22, fontVariationSettings: "'FILL' 1" }}>
@@ -135,9 +138,9 @@ function RingCard({ dark, color, words, title }: { dark: boolean; color: string 
   );
 }
 
-/** 128.8 The board's gold for fills, and the sample photo of the course they are taking (the app shows the course's own). */
+/** 128.8 The board's gold for fills, and the sample photo of the course they are taking (the app shows the course's own); 295.11 at the canvas's width. */
 const GOLD_FILL = "#E6C26E";
-const SAMPLE_PHOTO = "/stories/academy/academy-evening.jpg";
+const SAMPLE_PHOTO = phonePicture("/stories/academy/academy-evening.jpg", "", 360);
 
 /**
  * 128.8 The photo look (`StudioLearning.style` `photo`): the course they
@@ -166,7 +169,7 @@ function PhotoCard({ node, dark, color, words, title }: { node: StudioNode; dark
           {words.photoChip ?? LEARNING_WORDS_EN.photoChip}
         </span>
         <div style={{ position: "absolute", insetInline: 16, bottom: 16 }}>
-          <div style={{ fontSize: 22, lineHeight: 1.1, fontWeight: 800 }}>{title ?? words.photoCourse ?? LEARNING_WORDS_EN.photoCourse}</div>
+          <div style={{ fontSize: 22, lineHeight: leadingFor(1.1, title ?? words.photoCourse, 1.35), fontWeight: 800 }}>{title ?? words.photoCourse ?? LEARNING_WORDS_EN.photoCourse}</div>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 12 }}>
             <span style={{ flex: 1, height: 5, borderRadius: 3, background: "rgba(255,255,255,0.3)" }}>
               <i style={{ display: "block", width: "61%", height: 5, borderRadius: 3, background: GOLD_FILL }} />
@@ -234,7 +237,7 @@ function PanelCard({ node, section, dark, color, words, title, accent }: { node:
         </span>
         <div style={{ padding: "50px 20px 20px" }}>
           <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 1.6, textTransform: "uppercase", color: own ?? accent }}>{title ?? words.ringKicker ?? LEARNING_WORDS_EN.ringKicker}</div>
-          <div style={{ fontSize: 23, lineHeight: 1.14, fontWeight: 700, letterSpacing: -0.6, marginTop: 8 }}>{words.photoCourse ?? LEARNING_WORDS_EN.photoCourse}</div>
+          <div style={{ fontSize: 23, lineHeight: leadingFor(1.14, words.photoCourse), fontWeight: 700, letterSpacing: -0.6, marginTop: 8 }}>{words.photoCourse ?? LEARNING_WORDS_EN.photoCourse}</div>
           <div style={{ fontSize: 13, fontWeight: 500, opacity: 0.72, marginTop: 6 }}>{words.ringLine ?? LEARNING_WORDS_EN.ringLine}</div>
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 16 }}>
             <span style={{ flex: 1, height: 3, borderRadius: 3, background: "rgba(255,255,255,.14)" }}>
@@ -242,7 +245,7 @@ function PanelCard({ node, section, dark, color, words, title, accent }: { node:
             </span>
             <span style={{ fontSize: 12, opacity: 0.72 }}>{words.ringChip ?? LEARNING_WORDS_EN.ringChip}</span>
           </div>
-          <div style={{ marginTop: 16, height: 56, borderRadius: 14, background: accent, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, fontSize: 15.5, fontWeight: 700 }}>
+          <div style={{ marginTop: 16, height: 56, borderRadius: 14, background: accent, color: inkOn(accent), display: "flex", alignItems: "center", justifyContent: "center", gap: 10, fontSize: 15.5, fontWeight: 700 }}>
             {node.text || (words.ringResume ?? LEARNING_WORDS_EN.ringResume)}
             {icon("play_arrow", { fontSize: 20 })}
           </div>

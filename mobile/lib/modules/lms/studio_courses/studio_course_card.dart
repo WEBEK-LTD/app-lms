@@ -500,7 +500,7 @@ class _Ticket extends StatelessWidget {
                     if (facts.progress == null && facts.price)
                       CoursePriceText(
                         price: course.price,
-                        color: colors.accent,
+                        color: colors.accentInk,
                         mutedColor: p.textTertiary,
                         size: 16,
                       ),
@@ -771,7 +771,7 @@ class _Row extends StatelessWidget {
                       fontSize: 10.5,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 1,
-                      color: colors.accent,
+                      color: colors.accentInk,
                     ),
                   ),
                   const SizedBox(height: 3),

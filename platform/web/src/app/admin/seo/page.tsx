@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "@/app/admin/link";
 import type { ReactNode } from "react";
-import { SERIES_COLORS, TrendChart } from "@/components/analytics-charts";
+import { TrendChart } from "@/components/analytics-charts";
 import { Icon } from "@/components/icon";
 import { Badge, Card, formatDate, formatDateTime, Notice, ProgressBar } from "@/components/ui";
 import { localePath } from "@/i18n/paths";
 import { can } from "@/lib/admin/permissions";
+import { SERIES_COLORS } from "@/lib/analytics/chart-colors";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { FIXABLE, ISSUE_LABEL } from "@/lib/seo-bot/audit";

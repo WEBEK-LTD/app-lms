@@ -10,7 +10,9 @@ import type { ItemSource } from "../pages/types";
  * pictures. What the screen lists, from the content the phone shows: the
  * shop's products under its search, the dishes in the cart, a hotel and its
  * rooms. A screen that holds only the person's own (their grades, their
- * wallet) says so. Never grey rows, and never the screen's name in the code.
+ * wallet) shows a sample of it where the content has one (295.13,
+ * screen-sample.ts), else says so. Never grey rows, and never the screen's
+ * name in the code.
  */
 
 export type PlainRows = ItemSource | ScreenRows;
@@ -21,8 +23,8 @@ export type PlainScreen =
   /** One entry large, then what it holds. */
   | { look: "one"; from: PlainRows; rows?: PlainRows; most?: number }
   | { look: "chat" }
-  /** The person's own, after what it is about where there is one (a flight over its boarding pass). */
-  | { look: "own"; icon: IconName; from?: PlainRows };
+  /** The person's own, after what it is about where there is one (a flight over its boarding pass); `id`: by which its sample is found (295.13). */
+  | { look: "own"; id?: string; icon: IconName; from?: PlainRows };
 
 /** The list an app's search and saved entries are of. */
 const LISTS: Partial<Record<AppType, ItemSource>> = {
@@ -179,7 +181,8 @@ export function plainScreen(screen: string, engine?: string | null): PlainScreen
   if (screen === "search") return { look: grid ? "cards" : "rows", from: list, most: 6, search: true };
   if (screen === "favorites") return { look: grid ? "cards" : "rows", from: list, most: grid ? 4 : 3 };
   if (screen === "cart") return rows(engine === "food" ? "dishes" : "products", 3);
-  return SCREENS[screen] ?? own("person");
+  const drawn = SCREENS[screen] ?? own("person");
+  return drawn.look === "own" ? { ...drawn, id: screen } : drawn;
 }
 
 const ICONS: Partial<Record<PlainRows, IconName>> = {

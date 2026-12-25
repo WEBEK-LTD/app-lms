@@ -4652,15 +4652,15 @@
          "accent": "#2C6E74",
          "dark_accent": "#7FC7CC"
         },
-        "text": "Choose the size",
+        "text": "Choose yours",
         "color": "#10171C",
         "dark_color": "#EAF1F4",
         "translations": {
          "ar": {
-          "text": "اختاري الحجم"
+          "text": "اختاري ما يناسبكِ"
          },
          "tr": {
-          "text": "Boyutu seçin"
+          "text": "Size uygun olanı seçin"
          }
         }
        },

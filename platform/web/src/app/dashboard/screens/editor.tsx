@@ -161,6 +161,7 @@ export function ScreensEditor({
   brand,
   sampleCourses,
   store = false,
+  appType = null,
   mainLanguage = null,
   templateWords = NO_WORDS,
 }: {
@@ -177,6 +178,8 @@ export function ScreensEditor({
   sampleCourses?: Record<string, PickableEntry[]>;
   /** 131.25 A store: its checkout's look is chosen here too. */
   store?: boolean;
+  /** 295.10 What runs the app: its account's drawing shows that kind's own entries. */
+  appType?: string | null;
   /** 181 The app's main language, and Yallapp's words its screens use: what each other language shows, marked. */
   mainLanguage?: string | null;
   templateWords?: readonly WordForms[];
@@ -317,7 +320,7 @@ export function ScreensEditor({
         </ScaledPhone>
       );
     }
-    if (system) out.system = <SystemAccountPhone look={followedLook(system, "account")} dark={siteDark} lang={previewLang} brand={main} accent={second} image={system.image_url ?? look.image_url ?? null} />;
+    if (system) out.system = <SystemAccountPhone app={appType} look={followedLook(system, "account")} dark={siteDark} lang={previewLang} brand={main} accent={second} image={system.image_url ?? look.image_url ?? null} />;
     return out;
     // nameOf and iconOf follow previewLang and the entries.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -928,7 +931,7 @@ export function ScreensEditor({
           />
           {accountChrome ? (
             // 130.21 The account in the system screens' look, as Studio's canvas draws it, made small.
-            <SystemAccountPhone look={accountChrome} dark={previewDark} lang={previewLang} brand={main} accent={second} image={system?.image_url ?? look.image_url ?? null} testId="menu-preview" />
+            <SystemAccountPhone app={appType} look={accountChrome} dark={previewDark} lang={previewLang} brand={main} accent={second} image={system?.image_url ?? look.image_url ?? null} testId="menu-preview" />
           ) : (
             <MenuPreview entries={shownEntries} header={header} color={color} accent={accent} dark={previewDark} nameOf={nameOf} iconOf={iconOf} t={t} lang={previewLang} testId="menu-preview" listTiles={listTiles && grouping} />
           )}
@@ -940,13 +943,13 @@ export function ScreensEditor({
 }
 
 /** 130.21 The account in the system screens' look, as Studio's canvas draws it (components/studio/premium-chrome.tsx), in a phone made small. */
-function SystemAccountPhone({ look, dark, lang, brand, accent, image, testId }: { look: SystemLook; dark: boolean; lang: string; brand: string; accent: string | null; image: string | null; testId?: string }) {
+function SystemAccountPhone({ app, look, dark, lang, brand, accent, image, testId }: { app: string | null; look: SystemLook; dark: boolean; lang: string; brand: string; accent: string | null; image: string | null; testId?: string }) {
   return (
     <ScaledPhone width={390}>
       <div className="relative aspect-[9/19] overflow-hidden rounded-[54px] border-[12px] border-midnight" data-testid={testId} data-header={`system-${look}`} data-dark={dark ? "" : undefined} dir={lang === "ar" ? "rtl" : "ltr"}>
         {/* The screen fills the phone: under a short one the page behind showed, dark in the dashboard's dark theme. */}
         <div className="absolute inset-0 flex flex-col">
-          <SystemScreen screen="account" look={look} dark={dark} lang={lang} brand={brand} accent={accent} image={image} title={null} hidesTitle={false} top={44} />
+          <SystemScreen screen="account" app={app} look={look} dark={dark} lang={lang} brand={brand} accent={accent} image={image} title={null} hidesTitle={false} top={44} />
         </div>
       </div>
     </ScaledPhone>

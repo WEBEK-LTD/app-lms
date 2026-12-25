@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/models/models.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/app_router.dart' show openLocation;
@@ -242,13 +243,23 @@ class _Card extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 _Photo(category: category),
-                const DecoratedBox(
+                DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [Color(0x00000000), Color(0xA6000000)],
-                      stops: [0.35, 1],
+                      // 295.10 A light shade behind its number too: on a
+                      // pale photo white went unread.
+                      colors: number == null
+                          ? const [Color(0x00000000), Color(0xA6000000)]
+                          : const [
+                              Color(0x99000000),
+                              Color(0x00000000),
+                              Color(0xA6000000),
+                            ],
+                      stops: number == null
+                          ? const [0.35, 1]
+                          : const [0, 0.4, 1],
                     ),
                   ),
                 ),
@@ -281,8 +292,8 @@ class _Card extends StatelessWidget {
                         ),
                         child: Text(
                           badge!.toUpperCase(),
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: inkOn(badgeColor ?? BrandColors.ember),
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
                           ),
@@ -307,7 +318,7 @@ class _Card extends StatelessWidget {
                           fontSize: arrow ? 17 : 13,
                           fontWeight: FontWeight.w800,
                           height: 1.2,
-                        ),
+                        ).roomFor(title, least: 1.35),
                       ),
                       if (line != null || arrow)
                         Padding(

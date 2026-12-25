@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { signLast } from "@/lib/i18n/sums";
 import { currencyDigits, currencyOptions, matchesCurrency, type CurrencyOption } from "@/lib/money/currencies";
 import { useDashLang, useOptionalDashT } from "./dashboard-i18n";
 import type { DashKey } from "@/i18n/dashboard";
@@ -74,7 +75,12 @@ export function CurrencyPicker({
   // Outside the dashboard (the admin): the English texts.
   const text = (key: `money.${Exclude<keyof typeof moneyEn, "known">}`, values?: Record<string, string | number>) =>
     t ? t(key as DashKey, values) : moneyEn[key.slice(6) as Exclude<keyof typeof moneyEn, "known">].replace(/\{(\w+)\}/g, (_, name: string) => String(values?.[name] ?? ""));
-  const optionLabel = (o: CurrencyOption) => (o.symbol && o.symbol !== o.code ? `${o.name} · ${o.code} · ${o.symbol}` : `${o.name} · ${o.code}`);
+  const optionLabel = (o: CurrencyOption) => {
+    const code = `${o.name} · ${o.code}`;
+    if (!o.symbol || o.symbol === o.code) return code;
+    // 295.16 In Arabic the code and the sign stay two, each in its own order.
+    return lang === "ar" ? `${code}\u200f · ${signLast(o.symbol)}` : `${code} · ${o.symbol}`;
+  };
   const digits = value ? currencyDigits(value) : 2;
   const gatewayRefuses = gateway && value && !gateway.currencies.includes(value);
   const list = gateway ? listOf(gateway.currencies) : "";

@@ -145,7 +145,7 @@ function look(ctx: SectionContext, photo: string, kicker: SectionWord, title: Se
     height: 640,
     radius: 0,
     background: "#141211",
-    scrim: { color: "#000000", from: 0.34, middle: 0, at: 30, to: 0.66 },
+    scrim: { color: "#000000", from: 0.52, middle: 0, at: 30, to: 0.66 },
     align: "end",
     padding: sides(0, 24, 64, 24),
     action: shop,
@@ -180,7 +180,7 @@ export function runwayLooks(ctx: SectionContext): StudioNode {
     // The first look under the slides while they load, and its shade: the page opens on a cover, under the header.
     background: "#141211",
     ...(first ? { image_background_url: first } : {}),
-    scrim: { color: "#000000", from: 0.34, middle: 0, at: 30, to: 0.66 },
+    scrim: { color: "#000000", from: 0.52, middle: 0, at: 30, to: 0.66 },
     children: looks.map(([photo, kicker, title]) => look(ctx, photo, kicker, title)),
   };
 }

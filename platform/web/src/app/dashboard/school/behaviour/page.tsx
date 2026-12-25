@@ -7,6 +7,7 @@ import { Sheet, SheetButton } from "@/components/page-kit-client";
 import { requireClient } from "@/lib/auth/session";
 import { addDays, isDate, localToUtc } from "@/lib/bookings/time";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { sumFor } from "@/lib/i18n/sums";
 import { getStore } from "@/lib/data";
 import type { SchoolBehaviourCategory } from "@/lib/data/types";
 import { appPlan } from "@/lib/entitlements";
@@ -24,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** 113.8 Behaviour: whom parents are told of, the school's categories, a merit or a note from the school, and the report over a period. */
 export default async function SchoolBehaviourPage({ searchParams }: { searchParams: Promise<{ from?: string; to?: string }> }) {
   const { app, license } = await requireClient("settings");
-  const { t } = await dashboardText();
+  const { t, lang } = await dashboardText();
   if (!isSchool(app)) return <NotSchool title={t("schoolLife.behaviour")} t={t} />;
   const query = await searchParams;
   const store = await getStore();
@@ -61,7 +62,7 @@ export default async function SchoolBehaviourPage({ searchParams }: { searchPara
       return { name, kind: list[0]!.kind, times: list.length, points: list.reduce((s, n) => s + n.points, 0) };
     })
     .sort((a, b) => b.times - a.times);
-  const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
+  const signed = (n: number) => sumFor(lang, n > 0 ? `+${n}` : String(n));
   const active = categories.filter((c) => c.active);
   const totals = behaviourTotals(notes);
   const period = (

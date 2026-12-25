@@ -639,8 +639,6 @@
          "lead": "signature"
         },
         "visibility": "signed_in",
-        "background": "#FFFFFF",
-        "dark_background": "#0F1C2B",
         "color": "#0E2238",
         "dark_color": "#E9EFF6",
         "action": {

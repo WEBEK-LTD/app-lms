@@ -71,6 +71,36 @@
   "coupons": [{"code":"NAWAH10","percentOff":10}],
   "listingFilter": {"name":"Memory","values":[{"label":"32 GB"},{"label":"64 GB"},{"label":"16 GB"}]},
   "pcBuilder": {"parts":["cpu","board","ram","gpu","storage","cooler","psu","case"]},
+  "productPage": {
+   "id": "714",
+   "price": "SAR 6,990",
+   "was": "SAR 7,499",
+   "images": ["/computers-photos/lap-chart.jpg","/computers-photos/lap-glow.jpg"],
+   "choices": [
+    {"name":"Memory","options":[{"label":"32 GB"},{"label":"64 GB"}],"chosen":0},
+    {"name":"Storage","options":[{"label":"1 TB"},{"label":"2 TB"}],"chosen":0}
+   ],
+   "text": [
+    "A 16-inch gaming laptop that stays quiet under load: the N9 and the GX 470 cooled by a vapour chamber, a 165 Hz screen and a keyboard lit key by key.",
+    "Two memory slots and two SSD slots, easy to open."
+   ],
+   "details": [
+    {"label":"Processor","value":"N9 · 16 cores, up to 5.4 GHz"},
+    {"label":"Graphics","value":"GX 470 · 12 GB"},
+    {"label":"Memory","value":"32 GB DDR5"},
+    {"label":"Storage","value":"1 TB SSD"},
+    {"label":"Screen","value":"16″ 2.5K IPS"},
+    {"label":"Refresh rate","value":"165 Hz"},
+    {"label":"Battery","value":"90 Wh · up to 9 hours"},
+    {"label":"Weight","value":"2.3 kg"},
+    {"label":"System","value":"Windows 11"},
+    {"label":"Warranty","value":"3 years, Nawah service"}
+   ],
+   "related": ["713","712","711","710","709","708"],
+   "look": [],
+   "returnDays": 14,
+   "installmentsSoon": true
+  },
   "specCounts": {
    "gpu": [
     ["GX 470 · 12 GB",4],
@@ -95,8 +125,8 @@
  "ar": {
   "items": {
    "products": [
-    {"id":"714","title":"حاسوب محمول Ofuq 16 Pro","imageUrl":"/computers-photos/lap-chart.jpg","price":"SAR 6,990 – SAR 8,190","subtitle":"1 TB SSD · 32 GB DDR5 · 16″ 2.5K IPS","specs":[{"key":"cpu","label":"المعالج","value":"N9 · 16 نواة، حتى 5.4 GHz"},{"key":"gpu","label":"كرت الشاشة","value":"GX 470 · 12 GB"},{"key":"ram","label":"الذاكرة","value":"32 GB DDR5"},{"key":"storage","label":"السعة","value":"1 TB SSD"},{"key":"screen","label":"الشاشة","value":"16″ 2.5K IPS"},{"key":"refresh","label":"معدل التحديث","value":"165 Hz"},{"key":"battery","label":"البطارية","value":"90 Wh · حتى 9 ساعات"},{"key":"weight","label":"الوزن","value":"2.3 kg"},{"key":"os","label":"النظام","value":"Windows 11"},{"key":"warranty","label":"الضمان","value":"3 سنوات، خدمة Nawah"}]},
-    {"id":"713","title":"حاسوب ألعاب محمول Vanta Blade 15","imageUrl":"/computers-photos/lap-glow.jpg","price":"SAR 6,290 – SAR 6,890","subtitle":"512 GB SSD · 16 GB DDR5 · 15.6″ FHD IPS","specs":[{"key":"cpu","label":"المعالج","value":"N7 · 12 نواة، حتى 5.0 GHz"},{"key":"gpu","label":"كرت الشاشة","value":"GX 450 · 8 GB"},{"key":"ram","label":"الذاكرة","value":"16 GB DDR5"},{"key":"storage","label":"السعة","value":"512 GB SSD"},{"key":"screen","label":"الشاشة","value":"15.6″ FHD IPS"},{"key":"refresh","label":"معدل التحديث","value":"240 Hz"},{"key":"battery","label":"البطارية","value":"80 Wh · حتى 7 ساعات"},{"key":"weight","label":"الوزن","value":"2.0 kg"},{"key":"os","label":"النظام","value":"Windows 11"},{"key":"warranty","label":"الضمان","value":"3 سنوات، خدمة Nawah"}]},
+    {"id":"714","title":"حاسوب محمول Ofuq 16 Pro","imageUrl":"/computers-photos/lap-chart.jpg","price":"SAR 6,990 – SAR 8,190","subtitle":"1 TB SSD · 32 GB DDR5 · 16″ 2.5K IPS","specs":[{"key":"cpu","label":"المعالج","value":"N9 · 16 نواة، حتى 5.4 GHz"},{"key":"gpu","label":"كرت الشاشة","value":"GX 470 · 12 GB"},{"key":"ram","label":"الذاكرة","value":"32 GB DDR5"},{"key":"storage","label":"السعة","value":"1 TB SSD"},{"key":"screen","label":"الشاشة","value":"16″ 2.5K IPS"},{"key":"refresh","label":"معدل التحديث","value":"165 Hz"},{"key":"battery","label":"البطارية","value":"90 Wh · حتى 9 ساعات"},{"key":"weight","label":"الوزن","value":"2.3 كجم"},{"key":"os","label":"النظام","value":"Windows 11"},{"key":"warranty","label":"الضمان","value":"3 سنوات، خدمة Nawah"}]},
+    {"id":"713","title":"حاسوب ألعاب محمول Vanta Blade 15","imageUrl":"/computers-photos/lap-glow.jpg","price":"SAR 6,290 – SAR 6,890","subtitle":"512 GB SSD · 16 GB DDR5 · 15.6″ FHD IPS","specs":[{"key":"cpu","label":"المعالج","value":"N7 · 12 نواة، حتى 5.0 GHz"},{"key":"gpu","label":"كرت الشاشة","value":"GX 450 · 8 GB"},{"key":"ram","label":"الذاكرة","value":"16 GB DDR5"},{"key":"storage","label":"السعة","value":"512 GB SSD"},{"key":"screen","label":"الشاشة","value":"15.6″ FHD IPS"},{"key":"refresh","label":"معدل التحديث","value":"240 Hz"},{"key":"battery","label":"البطارية","value":"80 Wh · حتى 7 ساعات"},{"key":"weight","label":"الوزن","value":"2.0 كجم"},{"key":"os","label":"النظام","value":"Windows 11"},{"key":"warranty","label":"الضمان","value":"3 سنوات، خدمة Nawah"}]},
     {"id":"712","title":"حاسوب ألعاب محمول Kestrel GX 17","imageUrl":"/computers-photos/lap-desk-dark.jpg","price":"SAR 8,990","subtitle":"2 TB SSD · 32 GB DDR5 · 17.3″ QHD IPS"},
     {"id":"711","title":"حاسوب محمول Ofuq 14 Air","imageUrl":"/computers-photos/lap-plant.jpg","price":"SAR 4,899 – SAR 5,499","subtitle":"512 GB SSD · 16 GB LPDDR5 · 14″ 2.8K OLED"},
     {"id":"710","title":"حاسوب محمول Lumen Slate 13","imageUrl":"/computers-photos/lap-top.jpg","price":"SAR 3,990","subtitle":"512 GB SSD · 16 GB LPDDR5 · 13.3″ FHD IPS"},
@@ -111,11 +141,11 @@
     {"id":"697","title":"معالج Nawah N5 بـ8 أنوية","imageUrl":"/computers-photos/socket-blue.jpg","price":"SAR 899","subtitle":"8 أنوية · 16 مسارًا، حتى 4.… · AM-X · DDR5","sale":{"was":"SAR 1,050","now":"SAR 899","percentOff":14}},
     {"id":"692","title":"طقم ذاكرة Nawah Swift سعة 32 غيغابايت DDR5-6000","imageUrl":"/computers-photos/ram-dark.jpg","price":"SAR 549","subtitle":"32 GB (2 × 16 GB) · DDR5","sale":{"was":"SAR 720","now":"SAR 549","percentOff":24}},
     {"id":"690","title":"ذاكرة Flux للحواسيب المحمولة سعة 16 غيغابايت DDR5-5600","imageUrl":"/computers-photos/ram-studio.jpg","price":"SAR 279","subtitle":"16 GB · DDR5 SO-DIMM","sale":{"was":"SAR 349","now":"SAR 279","percentOff":20}},
-    {"id":"687","title":"قرص Archive SSD محمول سعة 2 تيرابايت","imageUrl":"/computers-photos/ssd-kit.jpg","price":"SAR 639.20","subtitle":"2 TB · USB-C 10 Gbps · 58 g","sale":{"was":"SAR 799","now":"SAR 639.20","percentOff":20}},
+    {"id":"687","title":"قرص Archive SSD محمول سعة 2 تيرابايت","imageUrl":"/computers-photos/ssd-kit.jpg","price":"SAR 639.20","subtitle":"2 TB · USB-C 10 Gbps · 58 جم","sale":{"was":"SAR 799","now":"SAR 639.20","percentOff":20}},
     {"id":"685","title":"طقم وحدات تخزين Orbit للجيب","imageUrl":"/computers-photos/usb-kit.jpg","price":"SAR 189","subtitle":"قرص 256 GB + بطاقة 128 GB · USB-A وUSB-C"},
     {"id":"684","title":"مبرّد هواء Tayyar Pro","imageUrl":"/computers-photos/cooler.jpg","price":"SAR 303.20","subtitle":"AM-X, LG-18","sale":{"was":"SAR 379","now":"SAR 303.20","percentOff":20}},
     {"id":"674","title":"فأرة Orbit Ergo","imageUrl":"/computers-photos/desk-mouse.jpg","price":"SAR 249","subtitle":"حتى 70 يومًا · USB-C · Bluetooth"},
-    {"id":"673","title":"سماعة رأس Orbit Studio","imageUrl":"/computers-photos/hp-side.jpg","price":"SAR 279.20","subtitle":"3.5 mm · كابل قابل للفصل · 260 g","sale":{"was":"SAR 349","now":"SAR 279.20","percentOff":20}},
+    {"id":"673","title":"سماعة رأس Orbit Studio","imageUrl":"/computers-photos/hp-side.jpg","price":"SAR 279.20","subtitle":"3.5 مم · كابل قابل للفصل · 260 جم","sale":{"was":"SAR 349","now":"SAR 279.20","percentOff":20}},
     {"id":"669","title":"ذراع تحكم Madar للمحترفين","imageUrl":"/computers-photos/pad-white.jpg","price":"SAR 289","subtitle":"حتى 40 ساعة · لاسلكي · USB-C","sale":{"was":"SAR 340","now":"SAR 289","percentOff":15}}
    ]
   },
@@ -164,6 +194,36 @@
   "coupons": [{"code":"NAWAH10","percentOff":10}],
   "listingFilter": {"name":"الذاكرة","values":[{"label":"32 GB"},{"label":"64 GB"},{"label":"16 GB"}]},
   "pcBuilder": {"parts":["cpu","board","ram","gpu","storage","cooler","psu","case"]},
+  "productPage": {
+   "id": "714",
+   "price": "SAR 6,990",
+   "was": "SAR 7,499",
+   "images": ["/computers-photos/lap-chart.jpg","/computers-photos/lap-glow.jpg"],
+   "choices": [
+    {"name":"الذاكرة","options":[{"label":"32 GB"},{"label":"64 GB"}],"chosen":0},
+    {"name":"السعة","options":[{"label":"1 TB"},{"label":"2 TB"}],"chosen":0}
+   ],
+   "text": [
+    "حاسوب ألعاب محمول مقاس 16 بوصة يبقى هادئًا تحت الضغط: معالج N9 وبطاقة GX 470 تبرّدهما حجرة بخار، وشاشة بتردد 165 هرتز، ولوحة مفاتيح مضاءة مفتاحًا مفتاحًا.",
+    "فتحتان للذاكرة وفتحتان لأقراص SSD، ويسهل فتحه."
+   ],
+   "details": [
+    {"label":"المعالج","value":"N9 · 16 نواة، حتى 5.4 GHz"},
+    {"label":"كرت الشاشة","value":"GX 470 · 12 GB"},
+    {"label":"الذاكرة","value":"32 GB DDR5"},
+    {"label":"السعة","value":"1 TB SSD"},
+    {"label":"الشاشة","value":"16″ 2.5K IPS"},
+    {"label":"معدل التحديث","value":"165 Hz"},
+    {"label":"البطارية","value":"90 Wh · حتى 9 ساعات"},
+    {"label":"الوزن","value":"2.3 كجم"},
+    {"label":"النظام","value":"Windows 11"},
+    {"label":"الضمان","value":"3 سنوات، خدمة Nawah"}
+   ],
+   "related": ["713","712","711","710","709","708"],
+   "look": [],
+   "returnDays": 14,
+   "installmentsSoon": true
+  },
   "specCounts": {
    "gpu": [
     ["GX 470 · 12 GB",4],
@@ -188,8 +248,8 @@
  "tr": {
   "items": {
    "products": [
-    {"id":"714","title":"Ofuq 16 Pro dizüstü","imageUrl":"/computers-photos/lap-chart.jpg","price":"SAR 6,990 – SAR 8,190","subtitle":"1 TB SSD · 32 GB DDR5 · 16″ 2.5K IPS","specs":[{"key":"cpu","label":"İşlemci","value":"N9 · 16 çekirdek, 5,4 GHz'e kadar"},{"key":"gpu","label":"Ekran kartı","value":"GX 470 · 12 GB"},{"key":"ram","label":"Bellek","value":"32 GB DDR5"},{"key":"storage","label":"Depolama","value":"1 TB SSD"},{"key":"screen","label":"Ekran","value":"16″ 2.5K IPS"},{"key":"refresh","label":"Yenileme hızı","value":"165 Hz"},{"key":"battery","label":"Batarya","value":"90 Wh · 9 saate kadar"},{"key":"weight","label":"Ağırlık","value":"2.3 kg"},{"key":"os","label":"İşletim sistemi","value":"Windows 11"},{"key":"warranty","label":"Garanti","value":"3 yıl, Nawah servisi"}]},
-    {"id":"713","title":"Vanta Blade 15 oyun dizüstüsü","imageUrl":"/computers-photos/lap-glow.jpg","price":"SAR 6,290 – SAR 6,890","subtitle":"512 GB SSD · 16 GB DDR5 · 15.6″ FHD IPS","specs":[{"key":"cpu","label":"İşlemci","value":"N7 · 12 çekirdek, 5,0 GHz'e kadar"},{"key":"gpu","label":"Ekran kartı","value":"GX 450 · 8 GB"},{"key":"ram","label":"Bellek","value":"16 GB DDR5"},{"key":"storage","label":"Depolama","value":"512 GB SSD"},{"key":"screen","label":"Ekran","value":"15.6″ FHD IPS"},{"key":"refresh","label":"Yenileme hızı","value":"240 Hz"},{"key":"battery","label":"Batarya","value":"80 Wh · 7 saate kadar"},{"key":"weight","label":"Ağırlık","value":"2.0 kg"},{"key":"os","label":"İşletim sistemi","value":"Windows 11"},{"key":"warranty","label":"Garanti","value":"3 yıl, Nawah servisi"}]},
+    {"id":"714","title":"Ofuq 16 Pro dizüstü","imageUrl":"/computers-photos/lap-chart.jpg","price":"SAR 6,990 – SAR 8,190","subtitle":"1 TB SSD · 32 GB DDR5 · 16″ 2.5K IPS","specs":[{"key":"cpu","label":"İşlemci","value":"N9 · 16 çekirdek, 5,4 GHz'e kadar"},{"key":"gpu","label":"Ekran kartı","value":"GX 470 · 12 GB"},{"key":"ram","label":"Bellek","value":"32 GB DDR5"},{"key":"storage","label":"Depolama","value":"1 TB SSD"},{"key":"screen","label":"Ekran","value":"16″ 2.5K IPS"},{"key":"refresh","label":"Yenileme hızı","value":"165 Hz"},{"key":"battery","label":"Batarya","value":"90 Wh · 9 saate kadar"},{"key":"weight","label":"Ağırlık","value":"2,3 kg"},{"key":"os","label":"İşletim sistemi","value":"Windows 11"},{"key":"warranty","label":"Garanti","value":"3 yıl, Nawah servisi"}]},
+    {"id":"713","title":"Vanta Blade 15 oyun dizüstüsü","imageUrl":"/computers-photos/lap-glow.jpg","price":"SAR 6,290 – SAR 6,890","subtitle":"512 GB SSD · 16 GB DDR5 · 15.6″ FHD IPS","specs":[{"key":"cpu","label":"İşlemci","value":"N7 · 12 çekirdek, 5,0 GHz'e kadar"},{"key":"gpu","label":"Ekran kartı","value":"GX 450 · 8 GB"},{"key":"ram","label":"Bellek","value":"16 GB DDR5"},{"key":"storage","label":"Depolama","value":"512 GB SSD"},{"key":"screen","label":"Ekran","value":"15.6″ FHD IPS"},{"key":"refresh","label":"Yenileme hızı","value":"240 Hz"},{"key":"battery","label":"Batarya","value":"80 Wh · 7 saate kadar"},{"key":"weight","label":"Ağırlık","value":"2,0 kg"},{"key":"os","label":"İşletim sistemi","value":"Windows 11"},{"key":"warranty","label":"Garanti","value":"3 yıl, Nawah servisi"}]},
     {"id":"712","title":"Kestrel GX 17 oyun dizüstüsü","imageUrl":"/computers-photos/lap-desk-dark.jpg","price":"SAR 8,990","subtitle":"2 TB SSD · 32 GB DDR5 · 17.3″ QHD IPS"},
     {"id":"711","title":"Ofuq 14 Air dizüstü","imageUrl":"/computers-photos/lap-plant.jpg","price":"SAR 4,899 – SAR 5,499","subtitle":"512 GB SSD · 16 GB LPDDR5 · 14″ 2.8K OLED"},
     {"id":"710","title":"Lumen Slate 13 dizüstü","imageUrl":"/computers-photos/lap-top.jpg","price":"SAR 3,990","subtitle":"512 GB SSD · 16 GB LPDDR5 · 13.3″ FHD IPS"},
@@ -257,6 +317,36 @@
   "coupons": [{"code":"NAWAH10","percentOff":10}],
   "listingFilter": {"name":"Bellek","values":[{"label":"32 GB"},{"label":"64 GB"},{"label":"16 GB"}]},
   "pcBuilder": {"parts":["cpu","board","ram","gpu","storage","cooler","psu","case"]},
+  "productPage": {
+   "id": "714",
+   "price": "SAR 6,990",
+   "was": "SAR 7,499",
+   "images": ["/computers-photos/lap-chart.jpg","/computers-photos/lap-glow.jpg"],
+   "choices": [
+    {"name":"Bellek","options":[{"label":"32 GB"},{"label":"64 GB"}],"chosen":0},
+    {"name":"Depolama","options":[{"label":"1 TB"},{"label":"2 TB"}],"chosen":0}
+   ],
+   "text": [
+    "Yük altında bile sessiz kalan 16 inç oyun dizüstüsü: buhar odasıyla soğutulan N9 ve GX 470, 165 Hz ekran ve tuş tuş aydınlatılan klavye.",
+    "İki bellek yuvası ve iki SSD yuvası; kolayca açılır."
+   ],
+   "details": [
+    {"label":"İşlemci","value":"N9 · 16 çekirdek, 5,4 GHz'e kadar"},
+    {"label":"Ekran kartı","value":"GX 470 · 12 GB"},
+    {"label":"Bellek","value":"32 GB DDR5"},
+    {"label":"Depolama","value":"1 TB SSD"},
+    {"label":"Ekran","value":"16″ 2.5K IPS"},
+    {"label":"Yenileme hızı","value":"165 Hz"},
+    {"label":"Batarya","value":"90 Wh · 9 saate kadar"},
+    {"label":"Ağırlık","value":"2,3 kg"},
+    {"label":"İşletim sistemi","value":"Windows 11"},
+    {"label":"Garanti","value":"3 yıl, Nawah servisi"}
+   ],
+   "related": ["713","712","711","710","709","708"],
+   "look": [],
+   "returnDays": 14,
+   "installmentsSoon": true
+  },
   "specCounts": {
    "gpu": [
     ["GX 470 · 12 GB",4],

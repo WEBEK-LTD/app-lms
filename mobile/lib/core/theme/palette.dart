@@ -475,6 +475,12 @@ double contrastRatio(Color a, Color b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
+/// 295.10 The words and icons over a fill of any colour: white, near black
+/// where white wouldn't read (under 2.6:1, a yellow or a lime).
+Color inkOn(Color fill) => contrastRatio(BrandColors.white, fill) >= 2.6
+    ? BrandColors.white
+    : const Color(0xFF111111);
+
 /// The dark theme's background, and its cards'.
 const darkBackground = Color(0xFF0B0A1C);
 const darkSurface = Color(0xFF17162E);
@@ -490,6 +496,15 @@ Color visibleOn(Color color, Color background, {double ratio = 3}) {
     if (contrastRatio(lighter, background) >= ratio) return lighter;
   }
   return BrandColors.ivory;
+}
+
+/// 295.10 [color] beside words in [ink], whatever is behind them both: a
+/// light ink is on something dark, a dark one on something light. For words,
+/// at 4.5:1; an [icon] only goes lighter on the dark, at 3:1.
+Color besideInk(Color color, Color ink, {bool icon = false}) {
+  final dark = ink.computeLuminance() > 0.5;
+  if (icon) return dark ? visibleOn(color, darkSurface) : color;
+  return readableOn(color, dark ? darkSurface : BrandColors.white);
 }
 
 /// [color], moved towards black or white until it has at least 4.5:1

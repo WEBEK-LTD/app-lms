@@ -278,7 +278,10 @@ void main() {
       await open(app, tester, TravelPaths.alerts);
       final ar = lang == 'ar';
       expect(
-        find.text(ar ? 'أي وجهة بأقل من \$600' : 'Anywhere under \$600'),
+        // 295.14 The sum keeps its own order inside the Arabic sentence.
+        find.text(
+          ar ? 'أي وجهة بأقل من \u2068\$600\u2069' : 'Anywhere under \$600',
+        ),
         findsWidgets,
       );
       await tapText(tester, ar ? 'جديد' : 'New');

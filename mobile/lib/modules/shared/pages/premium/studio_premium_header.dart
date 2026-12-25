@@ -110,6 +110,7 @@ class StudioPremiumHeader extends ConsumerWidget {
       if (back)
         ChromeBackButton(
           onColour: onColour,
+          header: background,
           onPressed: () =>
               context.canPop() ? context.pop() : context.go(Paths.home),
         ),
@@ -121,6 +122,7 @@ class StudioPremiumHeader extends ConsumerWidget {
           icon: AppIcons.sideMenu,
           label: l10n.sideMenuOpen,
           onColour: onColour,
+          header: background,
           onPressed: () =>
               openHeaderMenuPage(context, ref, headerMenuPage(header)!),
         )
@@ -131,6 +133,7 @@ class StudioPremiumHeader extends ConsumerWidget {
           icon: AppIcons.sideMenu,
           label: l10n.sideMenuOpen,
           onColour: onColour,
+          header: background,
           onPressed: () => openSideMenu(context),
         ),
     ];
@@ -186,6 +189,7 @@ class StudioPremiumHeader extends ConsumerWidget {
                     HeaderIcon.account => l10n.tabAccount,
                   },
                   onColour: onColour,
+                  header: background,
                   dot: icon == HeaderIcon.notifications && unread > 0,
                   onPressed: () => openHeaderIcon(context, ref, icon),
                   child: icon == HeaderIcon.account && avatar != null
@@ -268,6 +272,7 @@ class StudioPremiumHeader extends ConsumerWidget {
             : null,
         search: headerIconOpens(ref, HeaderIcon.search)
             ? ChromeSearchPill(
+                header: background,
                 onTap: () => openHeaderIcon(context, ref, HeaderIcon.search),
               )
             : null,

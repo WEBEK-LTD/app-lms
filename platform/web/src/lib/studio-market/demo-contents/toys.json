@@ -74,7 +74,25 @@
    ]
   },
   "sales": [{"id":5,"title":"Toy of the day","percentOff":25,"remaining":9,"total":24,"productIds":[339,322,319]}],
-  "coupons": [{"code":"TOOT10","percentOff":10}]
+  "coupons": [{"code":"TOOT10","percentOff":10}],
+  "productPage": {
+   "id": "333",
+   "price": "AED 185",
+   "was": "AED 230",
+   "images": ["/toys-photos/blocks-close.jpg","/toys-photos/block-tower.jpg"],
+   "choices": [],
+   "text": ["Forty-eight blocks in eight shapes and soft rainbow colours: towers, bridges and houses, again and again."],
+   "details": [
+    {"label":"Age","value":"1+ year"},
+    {"label":"Material","value":"Natural wood"},
+    {"label":"Pieces","value":"48"},
+    {"label":"Size","value":"Blocks of 3 to 9 cm, in a cotton bag"},
+    {"label":"Batteries","value":"None needed"}
+   ],
+   "related": ["340","339","338","337","336","335"],
+   "look": [],
+   "returnDays": 30
+  }
  },
  "ar": {
   "items": {
@@ -151,7 +169,25 @@
    ]
   },
   "sales": [{"id":5,"title":"لعبة اليوم","percentOff":25,"remaining":9,"total":24,"productIds":[339,322,319]}],
-  "coupons": [{"code":"TOOT10","percentOff":10}]
+  "coupons": [{"code":"TOOT10","percentOff":10}],
+  "productPage": {
+   "id": "333",
+   "price": "AED 185",
+   "was": "AED 230",
+   "images": ["/toys-photos/blocks-close.jpg","/toys-photos/block-tower.jpg"],
+   "choices": [],
+   "text": ["ثمانية وأربعون مكعبًا بثمانية أشكال وبألوان قوس قزح الهادئة: أبراج وجسور وبيوت، مرةً بعد مرة."],
+   "details": [
+    {"label":"العمر","value":"من عمر سنة (1+)"},
+    {"label":"الخامة","value":"خشب طبيعي"},
+    {"label":"القطع","value":"48"},
+    {"label":"المقاس","value":"مكعبات من 3 إلى 9 سم في كيس قطني"},
+    {"label":"البطاريات","value":"لا تحتاج إلى بطاريات"}
+   ],
+   "related": ["340","339","338","337","336","335"],
+   "look": [],
+   "returnDays": 30
+  }
  },
  "tr": {
   "items": {
@@ -228,6 +264,24 @@
    ]
   },
   "sales": [{"id":5,"title":"Günün oyuncağı","percentOff":25,"remaining":9,"total":24,"productIds":[339,322,319]}],
-  "coupons": [{"code":"TOOT10","percentOff":10}]
+  "coupons": [{"code":"TOOT10","percentOff":10}],
+  "productPage": {
+   "id": "333",
+   "price": "AED 185",
+   "was": "AED 230",
+   "images": ["/toys-photos/blocks-close.jpg","/toys-photos/block-tower.jpg"],
+   "choices": [],
+   "text": ["Sekiz şekilde ve yumuşak gökkuşağı renklerinde kırk sekiz blok: kuleler, köprüler ve evler, tekrar tekrar."],
+   "details": [
+    {"label":"Yaş","value":"1 yaş ve üzeri"},
+    {"label":"Malzeme","value":"Doğal ahşap"},
+    {"label":"Parça","value":"48"},
+    {"label":"Boyut","value":"3 ila 9 cm bloklar, pamuklu torbada"},
+    {"label":"Pil","value":"Gerekmez"}
+   ],
+   "related": ["340","339","338","337","336","335"],
+   "look": [],
+   "returnDays": 30
+  }
  }
 }

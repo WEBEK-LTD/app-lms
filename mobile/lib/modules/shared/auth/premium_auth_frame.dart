@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/api/models/models.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/common.dart';
 import '../../../core/widgets/premium_chrome.dart';
@@ -175,7 +176,7 @@ class PremiumAuthFrame extends StatelessWidget {
                                           fontWeight: FontWeight.w800,
                                           letterSpacing: -0.7,
                                           color: ink,
-                                        ),
+                                        ).roomFor(title, least: 1.35),
                                       ),
                                     ),
                                     if (subtitle != null &&

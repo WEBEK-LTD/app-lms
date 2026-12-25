@@ -26,7 +26,7 @@ class PremiumStats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tones = PremiumTones.of(context, dark: dark);
+    final tones = PremiumTones.of(context, dark: dark, node: node);
     final cards = node.premium?.cards ?? false;
     final dividers = node.premium?.dividers ?? false;
     final entries = node.entries;
@@ -41,7 +41,7 @@ class PremiumStats extends StatelessWidget {
               if (i > 0 && cards) SizedBox(width: node.gap > 0 ? node.gap : 10),
               if (i > 0 && !cards && dividers)
                 VerticalDivider(width: 1, thickness: 1, color: tones.edge),
-              Expanded(child: _stat(e, tones, t, cards)),
+              Expanded(child: _stat(e, cards ? tones.onCard : tones, t, cards)),
             ],
           ],
         ),

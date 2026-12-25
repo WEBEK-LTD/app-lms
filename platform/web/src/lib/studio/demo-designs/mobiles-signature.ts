@@ -3,7 +3,7 @@ import type { SectionContext, SectionInfo, SectionWord } from "../sections";
 import { installmentsTag } from "../installments";
 import { idOf, screen } from "./parts";
 import { signatureScreens, type SignatureDesign } from "./signature";
-import { inked, sides, sigEntry, sigPhoto, sigTexts, signatureBar, signatureHeader, type SignatureInk } from "./food-signature-parts";
+import { inked, lowBanner, sides, sigEntry, sigPhoto, sigTexts, signatureBar, signatureHeader, type SignatureInk } from "./food-signature-parts";
 import { clothesTabs, MENU_PAGE } from "./clothes-signature";
 
 /**
@@ -199,7 +199,7 @@ function heroCard(ctx: SectionContext, l: Look, photo: string, kicker: SectionWo
     padding: sides(16, 18, 16, 18),
     action,
     children: [
-      say(ctx, l, kicker, { size: 11, weight: 600 }, { color: "#FFFFFF", dark_color: "#FFFFFF", opacity: 0.9, max_lines: 1 }),
+      say(ctx, l, kicker, { size: 11, weight: 600 }, { color: "#FFFFFF", dark_color: "#FFFFFF", max_lines: 1 }),
       say(ctx, l, title, face(l, 22, { weight: 700, line_height: 1.2 }), { color: "#FFFFFF", dark_color: "#FFFFFF", max_lines: 2, margin: sides(6, 0, 0, 0) }),
       ...(line ? [say(ctx, l, line, { size: 12 }, { color: "#FFFFFF", dark_color: "#FFFFFF", opacity: 0.86, max_lines: 2, margin: sides(4, 0, 0, 0) })] : []),
       {
@@ -792,7 +792,7 @@ export function comparePage(ctx: SectionContext, l: Look): StudioPage {
 function shopTop(ctx: SectionContext, l: Look): StudioNode[] {
   return [
     { id: idOf(ctx)(), type: "categories", name: ctx.w("mbCategories"), source: "products", padding: sides(4, 12, 4, 12) },
-    { ...heroCard(ctx, l, l.look === "a" ? "phone-dark-wide" : "phone-wood-wide", "mbEditKicker", "mbEditTitle", "mbShopEdit", shop), height: 160, margin: sides(6, 16, 6, 16) },
+    lowBanner(heroCard(ctx, l, l.look === "a" ? "phone-dark-wide" : "phone-wood-wide", "mbEditKicker", "mbEditTitle", "mbShopEdit", shop)),
   ];
 }
 

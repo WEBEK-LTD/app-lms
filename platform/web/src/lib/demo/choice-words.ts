@@ -1,3 +1,5 @@
+import { measureIn } from "./measures";
+
 /**
  * 228.7 The demo shops' choices in Arabic (MSA) and Turkish: each choice's
  * name and value as the demo writes it in English ("Colour", "Sand",
@@ -24,7 +26,7 @@ export const CHOICE_WORDS: Readonly<Record<string, { ar: string; tr: string }>> 
   "Madar Care: one more year": { ar: "رعاية إضافية: سنة أخرى", tr: "Ek bakım: bir yıl daha" },
   "Screen and liquid cover, 2 years": { ar: "تغطية للشاشة والسوائل، سنتان", tr: "Ekran ve sıvı koruması, 2 yıl" },
   "Body only": { ar: "الهيكل فقط", tr: "Yalnızca gövde" },
-  "With 24–70 mm": { ar: "مع عدسة 24–70 mm", tr: "24–70 mm ile" },
+  "With 24–70 mm": { ar: "مع عدسة 24–70 مم", tr: "24–70 mm ile" },
   // Colours
   Black: { ar: "أسود", tr: "Siyah" },
   White: { ar: "أبيض", tr: "Beyaz" },
@@ -154,12 +156,17 @@ export const CHOICE_WORDS: Readonly<Record<string, { ar: string; tr: string }>> 
   "11–12Y": { ar: "11–12 سنة", tr: "11–12 yaş" },
 };
 
+/** A size to wear: XS to XXL, a shoe's or a dress's number, a child's age. */
+const WORN = /^(?:X{0,3}[SL]|M|\d{2}|\d{1,2}–\d{1,2}[MY])$/;
+
 /** A product's choice words (lib/catalog/product-langs.ts `productWords`) in `lang`, those this list has; none: null. */
 export function choiceWordsIn(words: readonly string[], lang: "ar" | "tr"): Record<string, string> | null {
   const out: Record<string, string> = {};
   for (const w of words) {
-    const t = CHOICE_WORDS[w]?.[lang];
+    const t = CHOICE_WORDS[w]?.[lang] ?? measureIn(w, lang);
     if (t) out[w] = t;
   }
+  // 295.10 Turkish has a word for the size of clothes alone: a television's inches and a bouquet's stems are its "boyut".
+  if (lang === "tr" && out.Size && !words.some((w) => WORN.test(w))) out.Size = "Boyut";
   return Object.keys(out).length ? out : null;
 }

@@ -445,7 +445,9 @@ class SheetPostcard extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: sheetKicker(
                               context,
-                              onMain ? p.onPrimary : p.primary,
+                              onMain
+                                  ? p.onPrimary
+                                  : readableOn(p.primary, Colors.white),
                             ),
                           ),
                         ),
@@ -465,11 +467,11 @@ class SheetPostcard extends StatelessWidget {
                             color: p.accent,
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Symbols.check_rounded,
                             size: 18,
                             weight: 700,
-                            color: Colors.white,
+                            color: inkOn(p.accent),
                           ),
                         ),
                       ),

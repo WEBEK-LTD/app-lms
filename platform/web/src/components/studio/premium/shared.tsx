@@ -1,5 +1,8 @@
 import type { CSSProperties } from "react";
 import type { LanguageCode, StudioNode, StudioSurface } from "@/lib/pages/types";
+import type { PageColours } from "@/lib/studio/page-colours";
+import { appPalette } from "../app-screens";
+import { alpha, contrast } from "../inks";
 import { mirrored } from "../mirrored";
 
 /**
@@ -41,6 +44,8 @@ export interface PremiumProps {
   dark: boolean;
   brand: string;
   accent: string | null | undefined;
+  /** The template's own page and card colours; without them the app's. */
+  pageColours?: PageColours;
   /** The element's own text colour, by day or night. */
   color: string | undefined;
   words: PremiumWords;
@@ -48,17 +53,31 @@ export interface PremiumProps {
   editing: boolean;
 }
 
-/** A #RRGGBB colour at a strength. */
-export function alpha(hex: string, opacity: number): string {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${Math.max(0, Math.min(1, opacity))})`;
-}
-
-/** The premium cards' colours: their surface, edge, words and quieter words. */
-export function tones(dark: boolean) {
-  return dark
-    ? { card: "#1D1B2C", edge: "rgba(255,255,255,0.09)", ink: "#F4EFE6", muted: "#B7B3C9", track: "rgba(255,255,255,0.12)", gold: "#F0C063" }
-    : { card: "#FFFFFF", edge: "rgba(14,13,36,0.08)", ink: "#0E0D24", muted: "#5E5B70", track: "rgba(14,13,36,0.08)", gold: "#E8B04B" };
+/**
+ * The premium cards' colours as the app has them (`PremiumTones`): from its
+ * palette, by night the template's own cards' too; the words in the
+ * element's own colour where it has one, its small print and its lines
+ * quieter. `onCard`: the same for what is written on `card`, in the
+ * element's colour only where it reads there (white meant for the dark page
+ * behind would be lost on a white card). `spot`: a round spot of the
+ * element (a step not reached yet), the card's colour or a quiet shade of
+ * the element's own on a dark tile by day.
+ */
+export function tones(props: Pick<PremiumProps, "dark" | "brand" | "accent" | "pageColours" | "color">) {
+  const { dark, color } = props;
+  const p = appPalette(dark, props.brand, props.accent ?? null, props.pageColours);
+  const inked = (own: string | null | undefined) => ({
+    card: p.surface,
+    edge: p.border,
+    ink: own ?? p.text,
+    muted: own ? alpha(own, 0.7) : p.textSecondary,
+    track: own ? alpha(own, 0.14) : dark ? "rgba(255,255,255,0.12)" : "rgba(14,13,36,0.08)",
+    gold: p.star,
+    accent: p.accent,
+  });
+  const own = inked(color);
+  const reads = !color || contrast(color, p.surface) >= 3;
+  return { ...own, onCard: reads ? own : inked(null), spot: reads ? own.card : own.track };
 }
 
 /** A soft, wide shadow for the premium cards. */

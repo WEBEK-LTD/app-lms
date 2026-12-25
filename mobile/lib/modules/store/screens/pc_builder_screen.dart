@@ -510,7 +510,7 @@ class _CandidateTile extends StatelessWidget {
                       if (product.specLine != null) ...[
                         const SizedBox(height: 2),
                         Text(
-                          isolate(product.specLine!),
+                          specLine(product.specLine!),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -688,33 +688,38 @@ class PcBuilderCard extends ConsumerWidget {
     required this.rules,
     this.title,
     this.accent,
+    this.boxed = false,
+    this.color,
   });
 
   final PcBuilderRules rules;
   final String? title;
   final Color? accent;
 
+  /// In a box of the page's, in its [color] ([TechBox]).
+  final bool boxed;
+  final Color? color;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final p = context.palette;
     final tint = accent ?? p.primary;
-    final on = tint.computeLuminance() > 0.45
-        ? const Color(0xFF111111)
-        : Colors.white;
+    final on = inkOn(tint);
+    final box = TechBox(p, boxed: boxed, color: color);
     return Container(
       key: const ValueKey('pc-builder-card'),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: p.surface,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: p.border),
-      ),
+      padding: boxed ? null : const EdgeInsets.all(16),
+      decoration: box.card,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              AppIcon(AppIcons.pcBuilder, color: tint, size: 22),
+              AppIcon(
+                AppIcons.pcBuilder,
+                color: besideInk(tint, box.ink, icon: true),
+                size: 22,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -724,7 +729,7 @@ class PcBuilderCard extends ConsumerWidget {
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
-                    color: p.text,
+                    color: box.ink,
                   ),
                 ),
               ),
@@ -733,7 +738,7 @@ class PcBuilderCard extends ConsumerWidget {
           const SizedBox(height: 4),
           Text(
             context.l10n.pcBuilderLine,
-            style: TextStyle(fontSize: 13, height: 1.4, color: p.textSecondary),
+            style: TextStyle(fontSize: 13, height: 1.4, color: box.soft),
           ),
           const SizedBox(height: 14),
           SingleChildScrollView(
@@ -741,7 +746,7 @@ class PcBuilderCard extends ConsumerWidget {
             child: Row(
               children: [
                 for (final (i, s) in rules.steps.indexed) ...[
-                  if (i > 0) Container(width: 14, height: 2, color: p.border),
+                  if (i > 0) Container(width: 14, height: 2, color: box.line),
                   Column(
                     children: [
                       Container(
@@ -749,13 +754,13 @@ class PcBuilderCard extends ConsumerWidget {
                         height: 36,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: i == 0 ? tint : p.surfaceMuted,
+                          color: i == 0 ? tint : box.fill,
                         ),
                         alignment: Alignment.center,
                         child: AppIcon(
                           pcPartIcon(s.part),
                           size: 18,
-                          color: i == 0 ? on : p.text,
+                          color: i == 0 ? on : box.ink,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -766,10 +771,7 @@ class PcBuilderCard extends ConsumerWidget {
                           textAlign: TextAlign.center,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 10.5,
-                            color: p.textSecondary,
-                          ),
+                          style: TextStyle(fontSize: 10.5, color: box.soft),
                         ),
                       ),
                     ],

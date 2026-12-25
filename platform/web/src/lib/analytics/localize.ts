@@ -3,14 +3,15 @@ import { appLanguageName } from "../i18n/language-names";
 import type { AutoKind } from "../hosted/auto-notifications";
 import { ENGLISH_CSV_WORDS, type CsvWords } from "./csv";
 import type { AnalyticsReport, Share } from "./report";
+import { screenName } from "./screens";
 import { itemWord, pushTypeWord } from "./words";
 
 /**
  * 62 Analytics in the dashboard's language, for the page and its CSV file:
- * country and language names in that language, "Other" and "Unknown" and
- * the other labels shared code writes in English translated.
+ * country, language and screen names in that language, "Other" and "Unknown"
+ * and the other labels shared code writes in English translated.
  */
-export function relabel(items: Share[], text: Pick<DashboardText, "lang" | "t" | "k">, kind: "country" | "language" | "other"): Share[] {
+export function relabel(items: Share[], text: Pick<DashboardText, "lang" | "t" | "k">, kind: "country" | "language" | "screen" | "other"): Share[] {
   if (text.lang === "en") return items;
   const regions = new Intl.DisplayNames([text.lang], { type: "region" });
   return items.map((item) => {
@@ -19,6 +20,7 @@ export function relabel(items: Share[], text: Pick<DashboardText, "lang" | "t" |
     try {
       if (kind === "country") return { ...item, label: regions.of(item.key.toUpperCase()) ?? item.label };
       if (kind === "language") return { ...item, label: appLanguageName(item.key, text.lang) };
+      if (kind === "screen") return { ...item, label: screenName(item.key, text.lang) };
     } catch {
       return item;
     }
@@ -36,7 +38,7 @@ export function localizedReport(report: AnalyticsReport, text: Pick<DashboardTex
     versions: relabel(report.versions, text, "other"),
     countries: relabel(report.countries, text, "country"),
     languages: relabel(report.languages, text, "language"),
-    screens: relabel(report.screens, text, "other"),
+    screens: relabel(report.screens, text, "screen"),
     sources: { ...report.sources, installs: relabel(report.sources.installs, text, "other") },
   };
 }

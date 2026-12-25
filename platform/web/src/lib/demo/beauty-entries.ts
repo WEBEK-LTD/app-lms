@@ -4,7 +4,7 @@ import type { App } from "../data/types";
 import { unchanged } from "./rows";
 import { priceFor, type EntryDeps } from "./entries";
 import { BEAUTY_PRODUCT_NAMES, namedTranslations } from "./product-names";
-import { BEAUTY_CATEGORIES, BEAUTY_COUPON, BEAUTY_CURRENCY, BEAUTY_FLASH_SALE, BEAUTY_PRODUCTS, beautyCategoriesOf, beautyDetails, beautyVariants } from "./beauty";
+import { BEAUTY_CATEGORIES, BEAUTY_COMMERCE, BEAUTY_COUPON, BEAUTY_CURRENCY, BEAUTY_FLASH_SALE, BEAUTY_PRODUCTS, beautyCategoriesOf, beautyDetails, beautyVariants } from "./beauty";
 import type { BeautyPhotoName } from "./shop-photos";
 
 /**
@@ -91,9 +91,21 @@ export async function demoBeautyProducts(deps: EntryDeps, app: App): Promise<voi
   for (const x of products) if (!x.sku || !skus.has(x.sku)) await store.deleteCatalogProduct(app.id, x.id);
 }
 
+/**
+ * 295.10 The demo, and a project started from Velours (its template, or the
+ * demo on /start), get "Complete the look", as looks C and D show it on a
+ * product's page ("Complete the routine", "Wear it with"); a shop with a
+ * choice of its own keeps it.
+ */
+export async function beautyPartsForSamples(deps: Pick<EntryDeps, "store" | "now">, app: App): Promise<void> {
+  if (app.catalogSettings?.fashion) return;
+  await deps.store.updateApp(app.id, { catalogSettings: { ...catalogSettings(app), fashion: structuredClone(BEAUTY_COMMERCE.fashion) } }, deps.now);
+}
+
 /** 209 Velours's commerce on the demo: the flash deals (a few products a share off, ending in hours) and its code shown in the app. */
 export async function demoBeautyCommerce(deps: EntryDeps, app: App): Promise<void> {
   const { store, now } = deps;
+  await beautyPartsForSamples(deps, app);
   await refreshBeautySale(store, app, now);
   if (!(await store.getCatalogCouponByCode(app.id, BEAUTY_COUPON.code))) {
     await store.createCatalogCoupon({ appId: app.id, code: BEAUTY_COUPON.code, kind: "percent", value: BEAUTY_COUPON.percent, minOrderCents: BEAUTY_COUPON.minOrderCents, endsAt: null, maxUses: null, active: true, createdAt: now, startsAt: null, public: true });

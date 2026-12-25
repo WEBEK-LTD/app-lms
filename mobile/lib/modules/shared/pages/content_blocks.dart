@@ -7,6 +7,7 @@ import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../core/api/models/models.dart';
 import '../../../core/config/build_config_data.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/gate/switches.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
@@ -233,7 +234,7 @@ class _SlideView extends ConsumerWidget {
               fontSize: bold ? 24 : 21,
               height: 1.15,
               fontWeight: FontWeight.w800,
-            ),
+            ).roomFor(heading, least: 1.35),
           ),
         if (subheading.isNotEmpty) ...[
           const SizedBox(height: 4),

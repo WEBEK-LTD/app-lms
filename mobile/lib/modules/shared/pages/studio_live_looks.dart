@@ -295,9 +295,7 @@ class StudioLiveLookCard extends StatelessWidget {
         p.primary;
     final soft = ink.withValues(alpha: 0.72);
     final track = ink.withValues(alpha: 0.16);
-    final onAccent = accent.computeLuminance() > 0.45
-        ? const Color(0xFF14110E)
-        : Colors.white;
+    final onAccent = inkOn(accent);
     final photo = elementPhoto ? node.imageUrl ?? facts.photo : facts.photo;
     final f = facts;
 

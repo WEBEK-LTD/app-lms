@@ -3,7 +3,7 @@ import type { SectionContext, SectionInfo, SectionWord } from "../sections";
 import { idOf, screen } from "./parts";
 import { signatureScreens, type SignatureDesign } from "./signature";
 import { productPageOf } from "../product-page";
-import { inked, sides, sigEntry, sigPhoto, sigTexts, signatureBar, signatureHeader, type SignatureInk } from "./food-signature-parts";
+import { inked, lowBanner, sides, sigEntry, sigPhoto, sigTexts, signatureBar, signatureHeader, type SignatureInk } from "./food-signature-parts";
 
 /**
  * 208 Lujain (لجين), Studio's clothes type (lib/studio/shop-types.ts): a
@@ -194,12 +194,12 @@ function heroCard(ctx: SectionContext, l: Look, photo: string, kicker: SectionWo
     height: 210,
     radius: l.look === "a" ? 22 : 18,
     background: shade,
-    scrim: { color: shade, from: 0.1, middle: 0.25, at: 45, to: 0.78 },
+    scrim: { color: shade, from: 0.16, middle: 0.5, at: 34, to: 0.82 },
     align: "end",
     padding: sides(16, 18, 16, 18),
     action: shop,
     children: [
-      say(ctx, l, kicker, { size: 11, weight: 600, letter_spacing: 1 }, { color: "#FFFFFF", dark_color: "#FFFFFF", opacity: 0.9, max_lines: 1 }),
+      say(ctx, l, kicker, { size: 11, weight: 600, letter_spacing: 1 }, { color: "#FFFFFF", dark_color: "#FFFFFF", max_lines: 1 }),
       say(ctx, l, title, face(l, l.look === "a" ? 24 : 26, { weight: l.look === "a" ? 700 : 800, line_height: 1.12 }), { color: "#FFFFFF", dark_color: "#FFFFFF", max_lines: 2, margin: sides(6, 0, 0, 0) }),
       {
         id: id(),
@@ -821,7 +821,7 @@ export function sizeGuidePage(ctx: SectionContext, l: Look): StudioPage {
 function shopTop(ctx: SectionContext, l: Look): StudioNode[] {
   return [
     { id: idOf(ctx)(), type: "categories", name: ctx.w("clCategories"), source: "products", padding: sides(4, 12, 4, 12) },
-    { ...heroCard(ctx, l, l.look === "a" ? "camel-dress" : "graffiti", "clEditKicker", "clEditTitle", "clShopEdit"), height: 160, margin: sides(6, 16, 6, 16) },
+    lowBanner(heroCard(ctx, l, l.look === "a" ? "camel-dress" : "graffiti", "clEditKicker", "clEditTitle", "clShopEdit")),
   ];
 }
 

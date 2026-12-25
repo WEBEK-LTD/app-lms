@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/config/build_config_data.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/gate/app_gate.dart';
 import '../../../core/routing/paths.dart';
 import '../../../core/theme/app_icons.dart';
@@ -290,7 +291,7 @@ class _Header extends ConsumerWidget {
           letterSpacing: template == AppTemplate.minimal ? -0.8 : null,
           height: 1.2,
           color: template == AppTemplate.bold ? p.onPrimary : p.text,
-        ),
+        ).roomFor(site, least: 1.35),
       ),
     );
     if (template != AppTemplate.bold) {

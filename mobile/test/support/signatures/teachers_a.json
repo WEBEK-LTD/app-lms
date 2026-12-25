@@ -373,10 +373,10 @@
         "background": "#0E221B",
         "scrim": {
          "color": "#0E221B",
-         "from": 0.25,
-         "middle": 0.1,
-         "at": 40,
-         "to": 0.82
+         "from": 0.5,
+         "middle": 0.2,
+         "at": 44,
+         "to": 0.86
         },
         "align": "between",
         "padding": {
@@ -1063,18 +1063,18 @@
            "height": 136,
            "radius": 22,
            "scrim": {
-            "color": "#000000",
-            "from": 0.05,
-            "middle": 0.1,
-            "at": 45,
-            "to": 0.65
+            "color": "#0E221B",
+            "from": 0.06,
+            "middle": 0.4,
+            "at": 42,
+            "to": 0.86
            }
           },
           {
            "id": "sig-45",
            "type": "column",
            "height": 136,
-           "align": "between",
+           "align": "end",
            "padding": {
             "top": 10,
             "end": 10,
@@ -1084,30 +1084,8 @@
            "children": [
             {
              "id": "sig-46",
-             "type": "text",
-             "bind": "badge",
-             "self_align": "start",
-             "font": {
-              "size": 11,
-              "weight": 800,
-              "letter_spacing": 0.8,
-              "uppercase": true
-             },
-             "padding": {
-              "top": 4,
-              "end": 10,
-              "bottom": 4,
-              "start": 10
-             },
-             "radius": 12,
-             "background": "#F2B544",
-             "color": "#1E2E25"
-            },
-            {
-             "id": "sig-47",
-             "type": "row",
-             "cross": "center",
-             "gap": 8,
+             "type": "column",
+             "gap": 3,
              "radius": 16,
              "padding": {
               "top": 8,
@@ -1121,47 +1099,74 @@
              },
              "children": [
               {
+               "id": "sig-47",
+               "type": "text",
+               "bind": "title",
+               "max_lines": 2,
+               "color": "#FFFFFF",
+               "font": {
+                "size": 14,
+                "weight": 800,
+                "line_height": 1.25
+               }
+              },
+              {
                "id": "sig-48",
-               "type": "column",
-               "width": "fill",
+               "type": "row",
+               "cross": "center",
+               "gap": 8,
                "children": [
                 {
                  "id": "sig-49",
                  "type": "text",
-                 "bind": "title",
-                 "max_lines": 1,
-                 "color": "#FFFFFF",
-                 "font": {
-                  "size": 14,
-                  "weight": 800
-                 }
-                },
-                {
-                 "id": "sig-50",
-                 "type": "text",
                  "bind": "subtitle",
+                 "width": "fill",
                  "max_lines": 1,
                  "color": "#FFFFFF",
                  "opacity": 0.85,
                  "font": {
                   "size": 12
                  }
+                },
+                {
+                 "id": "sig-50",
+                 "type": "text",
+                 "bind": "price",
+                 "color": "#F2B544",
+                 "font": {
+                  "size": 15,
+                  "weight": 800
+                 }
                 }
                ]
-              },
-              {
-               "id": "sig-51",
-               "type": "text",
-               "bind": "price",
-               "color": "#F2B544",
-               "font": {
-                "size": 16,
-                "weight": 800
-               }
               }
              ]
             }
            ]
+          },
+          {
+           "id": "sig-51",
+           "type": "text",
+           "bind": "badge",
+           "font": {
+            "size": 11,
+            "weight": 800,
+            "letter_spacing": 0.8,
+            "uppercase": true
+           },
+           "padding": {
+            "top": 4,
+            "end": 10,
+            "bottom": 4,
+            "start": 10
+           },
+           "radius": 12,
+           "background": "#F2B544",
+           "color": "#1E2E25",
+           "place": {
+            "x": 6,
+            "y": 8
+           }
           }
          ]
         }

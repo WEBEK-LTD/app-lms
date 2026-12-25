@@ -14,6 +14,7 @@ import { owedAtPickup } from "@/lib/showroom/pricing";
 import { refreshRental, rentalSteps } from "@/lib/showroom/rentals";
 import { showroomSettingsOf } from "@/lib/showroom/settings";
 import { utcToLocal } from "@/lib/bookings/time";
+import { dots } from "@/lib/i18n/sums";
 import { ConfirmButton } from "../../../chat/forms";
 import { carName, Facts, isShowroom, NotShowroom, PaymentBadge, RentalStatusBadge, SecurityBadge } from "../../parts";
 
@@ -78,7 +79,7 @@ export default async function ShowroomRentalPage({ params, searchParams }: { par
                   [t("showroom.dates"), `${r.pickupDate} → ${r.returnDate} · ${t("showroom.days", { count: p.days })}`],
                   [t("showroom.pickup"), `${r.pickupTime} · ${r.delivery ? t("showroom.deliveryTo", { address: r.delivery.address }) : t("showroom.pickupAtShowroom")}`],
                   ...(r.insurance ? [[t("showroom.insuranceLine"), t("showroom.insuranceIncluded")] as [string, string]] : []),
-                  [t("showroom.contact"), [r.contact.name, r.contact.phone, r.contact.email].filter(Boolean).join(" · ")],
+                  [t("showroom.contact"), dots(lang, [r.contact.name, r.contact.phone, r.contact.email])],
                   ...(r.note ? [[t("showroom.note"), r.note] as [string, string]] : []),
                   ...(r.cancellation ? [[t("showroom.rs_cancelled"), [t("showroom.cancelledBy", { by: t(`showroom.by_${r.cancellation.by}` as DashKey) }), r.cancellation.reason].filter(Boolean).join(" · ")] as [string, string]] : []),
                 ]}

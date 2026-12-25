@@ -9,10 +9,14 @@
     {"id":"67","title":"Red front-slit midi dress","imageUrl":"/clothes-photos/red-dress.jpg","price":"SAR 960"},
     {"id":"66","title":"Camel wrap midi dress","imageUrl":"/clothes-photos/camel-dress.jpg","price":"SAR 1,150"},
     {"id":"65","title":"Black knit sweater dress","imageUrl":"/clothes-photos/knit-dress.jpg","price":"SAR 490","sale":{"was":"SAR 820","now":"SAR 490","percentOff":40}},
+    {"id":"61","title":"Sunset black abaya","imageUrl":"/clothes-photos/abaya-sil.jpg","price":"SAR 1,350"},
     {"id":"59","title":"Floral kimono abaya","imageUrl":"/clothes-photos/long-floral.jpg","price":"SAR 693","sale":{"was":"SAR 990","now":"SAR 693","percentOff":30}},
+    {"id":"58","title":"Olive button jacket","imageUrl":"/clothes-photos/olive-jacket.jpg","price":"SAR 1,450"},
     {"id":"55","title":"Camel faux-fur jacket","imageUrl":"/clothes-photos/fur-jacket.jpg","price":"SAR 602","sale":{"was":"SAR 860","now":"SAR 602","percentOff":30}},
+    {"id":"48","title":"Ruffle cream blouse","imageUrl":"/clothes-photos/turtleneck.jpg","price":"SAR 450"},
     {"id":"45","title":"Plaid flannel shirt","imageUrl":"/clothes-photos/flannel.jpg","price":"SAR 240","sale":{"was":"SAR 320","now":"SAR 240","percentOff":25}},
     {"id":"44","title":"Zip ribbed tank","imageUrl":"/clothes-photos/braids.jpg","price":"SAR 290"},
+    {"id":"43","title":"Wide-leg jeans","imageUrl":"/clothes-photos/fence-jeans.jpg","price":"SAR 380"},
     {"id":"40","title":"Black strappy heels","imageUrl":"/clothes-photos/black-heels.jpg","price":"SAR 763","sale":{"was":"SAR 1,090","now":"SAR 763","percentOff":30}},
     {"id":"31","title":"Round black sunglasses","imageUrl":"/clothes-photos/sunglasses.jpg","price":"SAR 448","sale":{"was":"SAR 640","now":"SAR 448","percentOff":30}},
     {"id":"29","title":"Rose gold ring","imageUrl":"/clothes-photos/ring.jpg","price":"SAR 320"},
@@ -95,7 +99,24 @@
    },
    {"id":6,"name":"Kohl Studio","logo":"/maarad/boutique-kohl.png","cover":"/clothes-photos/red-pumps.jpg","area":"Jeddah"},
    {"id":7,"name":"Lulu Jewels","logo":"/maarad/boutique-lulu.png","cover":"/clothes-photos/necklace.jpg","area":"Madinah"}
-  ]
+  ],
+  "productPage": {
+   "id": "71",
+   "price": "SAR 693",
+   "was": "SAR 990",
+   "images": ["/clothes-photos/stripe-dress.jpg"],
+   "choices": [
+    {"name":"Size","options":[{"label":"XS"},{"label":"S"},{"label":"M"},{"label":"L"},{"label":"XL","gone":true}],"chosen":2},
+    {"name":"Colour","options":[{"label":"Blue"},{"label":"Black"},{"label":"Olive"}],"chosen":0}
+   ],
+   "text": [
+    "A crisp cotton shirt dress in a bold stripe, wide sleeves and a tie at the waist, falling just below the knee.",
+    "Buttoned all the way down, with deep pockets."
+   ],
+   "details": [],
+   "related": ["70","69","68","67","66","65"],
+   "look": ["61","58","48","43"]
+  }
  },
  "ar": {
   "items": {
@@ -107,10 +128,14 @@
     {"id":"67","title":"فستان ميدي أحمر بفتحة أمامية","imageUrl":"/clothes-photos/red-dress.jpg","price":"SAR 960"},
     {"id":"66","title":"فستان ميدي جملي ملفوف","imageUrl":"/clothes-photos/camel-dress.jpg","price":"SAR 1,150"},
     {"id":"65","title":"فستان كنزة أسود محبوك","imageUrl":"/clothes-photos/knit-dress.jpg","price":"SAR 490","sale":{"was":"SAR 820","now":"SAR 490","percentOff":40}},
+    {"id":"61","title":"عباءة الغروب السوداء","imageUrl":"/clothes-photos/abaya-sil.jpg","price":"SAR 1,350"},
     {"id":"59","title":"عباءة كيمونو مزهّرة","imageUrl":"/clothes-photos/long-floral.jpg","price":"SAR 693","sale":{"was":"SAR 990","now":"SAR 693","percentOff":30}},
+    {"id":"58","title":"جاكيت زيتي بأزرار","imageUrl":"/clothes-photos/olive-jacket.jpg","price":"SAR 1,450"},
     {"id":"55","title":"جاكيت جملي بفرو صناعي","imageUrl":"/clothes-photos/fur-jacket.jpg","price":"SAR 602","sale":{"was":"SAR 860","now":"SAR 602","percentOff":30}},
+    {"id":"48","title":"بلوزة كريمية بكشكش","imageUrl":"/clothes-photos/turtleneck.jpg","price":"SAR 450"},
     {"id":"45","title":"قميص فانيلا كاروهات","imageUrl":"/clothes-photos/flannel.jpg","price":"SAR 240","sale":{"was":"SAR 320","now":"SAR 240","percentOff":25}},
     {"id":"44","title":"توب بلا أكمام مضلّع بسحّاب","imageUrl":"/clothes-photos/braids.jpg","price":"SAR 290"},
+    {"id":"43","title":"جينز واسع الساق","imageUrl":"/clothes-photos/fence-jeans.jpg","price":"SAR 380"},
     {"id":"40","title":"كعب أسود بأحزمة","imageUrl":"/clothes-photos/black-heels.jpg","price":"SAR 763","sale":{"was":"SAR 1,090","now":"SAR 763","percentOff":30}},
     {"id":"31","title":"نظارة شمسية سوداء مستديرة","imageUrl":"/clothes-photos/sunglasses.jpg","price":"SAR 448","sale":{"was":"SAR 640","now":"SAR 448","percentOff":30}},
     {"id":"29","title":"خاتم ذهب وردي","imageUrl":"/clothes-photos/ring.jpg","price":"SAR 320"},
@@ -181,7 +206,24 @@
     "cover": "/clothes-photos/necklace.jpg",
     "area": "المدينة المنورة"
    }
-  ]
+  ],
+  "productPage": {
+   "id": "71",
+   "price": "SAR 693",
+   "was": "SAR 990",
+   "images": ["/clothes-photos/stripe-dress.jpg"],
+   "choices": [
+    {"name":"المقاس","options":[{"label":"XS"},{"label":"S"},{"label":"M"},{"label":"L"},{"label":"XL","gone":true}],"chosen":2},
+    {"name":"اللون","options":[{"label":"أزرق"},{"label":"أسود"},{"label":"زيتوني"}],"chosen":0}
+   ],
+   "text": [
+    "فستان قميص من القطن المتماسك بخطوط عريضة، بأكمام واسعة ورباط عند الخصر، يصل إلى أسفل الركبة بقليل.",
+    "بأزرار على طوله وجيوب عميقة."
+   ],
+   "details": [],
+   "related": ["70","69","68","67","66","65"],
+   "look": ["61","58","48","43"]
+  }
  },
  "tr": {
   "items": {
@@ -193,10 +235,14 @@
     {"id":"67","title":"Önden yırtmaçlı kırmızı midi elbise","imageUrl":"/clothes-photos/red-dress.jpg","price":"SAR 960"},
     {"id":"66","title":"Deve tüyü kruvaze midi elbise","imageUrl":"/clothes-photos/camel-dress.jpg","price":"SAR 1,150"},
     {"id":"65","title":"Siyah triko kazak elbise","imageUrl":"/clothes-photos/knit-dress.jpg","price":"SAR 490","sale":{"was":"SAR 820","now":"SAR 490","percentOff":40}},
+    {"id":"61","title":"Gün batımı siyah abaya","imageUrl":"/clothes-photos/abaya-sil.jpg","price":"SAR 1,350"},
     {"id":"59","title":"Çiçekli kimono abaya","imageUrl":"/clothes-photos/long-floral.jpg","price":"SAR 693","sale":{"was":"SAR 990","now":"SAR 693","percentOff":30}},
+    {"id":"58","title":"Düğmeli zeytin yeşili ceket","imageUrl":"/clothes-photos/olive-jacket.jpg","price":"SAR 1,450"},
     {"id":"55","title":"Deve tüyü suni kürk ceket","imageUrl":"/clothes-photos/fur-jacket.jpg","price":"SAR 602","sale":{"was":"SAR 860","now":"SAR 602","percentOff":30}},
+    {"id":"48","title":"Fırfırlı krem bluz","imageUrl":"/clothes-photos/turtleneck.jpg","price":"SAR 450"},
     {"id":"45","title":"Ekose flanel gömlek","imageUrl":"/clothes-photos/flannel.jpg","price":"SAR 240","sale":{"was":"SAR 320","now":"SAR 240","percentOff":25}},
     {"id":"44","title":"Fermuarlı fitilli atlet","imageUrl":"/clothes-photos/braids.jpg","price":"SAR 290"},
+    {"id":"43","title":"Bol paça kot pantolon","imageUrl":"/clothes-photos/fence-jeans.jpg","price":"SAR 380"},
     {"id":"40","title":"Siyah bantlı topuklu","imageUrl":"/clothes-photos/black-heels.jpg","price":"SAR 763","sale":{"was":"SAR 1,090","now":"SAR 763","percentOff":30}},
     {"id":"31","title":"Yuvarlak siyah güneş gözlüğü","imageUrl":"/clothes-photos/sunglasses.jpg","price":"SAR 448","sale":{"was":"SAR 640","now":"SAR 448","percentOff":30}},
     {"id":"29","title":"Rose gold yüzük","imageUrl":"/clothes-photos/ring.jpg","price":"SAR 320"},
@@ -267,6 +313,23 @@
    {"id":5,"name":"Sada Denim","logo":"/maarad/boutique-sada.png","cover":"/clothes-photos/fence-jeans.jpg","area":"Hubar"},
    {"id":6,"name":"Kohl Studio","logo":"/maarad/boutique-kohl.png","cover":"/clothes-photos/red-pumps.jpg","area":"Cidde"},
    {"id":7,"name":"Lulu Takı","logo":"/maarad/boutique-lulu.png","cover":"/clothes-photos/necklace.jpg","area":"Medine"}
-  ]
+  ],
+  "productPage": {
+   "id": "71",
+   "price": "SAR 693",
+   "was": "SAR 990",
+   "images": ["/clothes-photos/stripe-dress.jpg"],
+   "choices": [
+    {"name":"Beden","options":[{"label":"XS"},{"label":"S"},{"label":"M"},{"label":"L"},{"label":"XL","gone":true}],"chosen":2},
+    {"name":"Renk","options":[{"label":"Mavi"},{"label":"Siyah"},{"label":"Zeytin"}],"chosen":0}
+   ],
+   "text": [
+    "Cesur çizgili, kolay bozulmayan pamuklu bir gömlek elbise; geniş kollu, beli bağcıklı, dizin hemen altına iner.",
+    "Baştan aşağı düğmeli, derin cepli."
+   ],
+   "details": [],
+   "related": ["70","69","68","67","66","65"],
+   "look": ["61","58","48","43"]
+  }
  }
 }

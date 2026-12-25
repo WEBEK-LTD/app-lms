@@ -1,6 +1,7 @@
 import type { DataStore } from "../data/store";
 import { refreshAnalytics, RETENTION_DAYS } from "./aggregate";
 import { addDays, dayOf, dayRange, daysBetween, isDay } from "./days";
+import { screenName } from "./screens";
 import { INTENT_EVENTS, type AnalyticsDailyRecord, type AnalyticsItemKind, type AnalyticsMetric } from "./types";
 
 /** 44 The date ranges of Dashboard › Analytics. */
@@ -373,13 +374,6 @@ export function buildReport(
     sources: sourcesOf(current, kpis.sessions),
     auto,
   };
-}
-
-/** A screen kind as the dashboard says it: "course_list" → "Course list". */
-export function screenName(kind: string): string {
-  if (kind === "other") return "Other";
-  const words = kind.replace(/_/g, " ").trim();
-  return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
 /** Brings the totals up to date, then reads the range and the one before it. */

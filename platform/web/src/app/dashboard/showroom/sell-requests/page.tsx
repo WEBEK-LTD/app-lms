@@ -6,6 +6,7 @@ import type { DashKey } from "@/i18n/dashboard";
 import { requireClient } from "@/lib/auth/session";
 import { formatCents } from "@/lib/catalog/money";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { sumFor } from "@/lib/i18n/sums";
 import { getStore } from "@/lib/data";
 import type { ShowroomSellStatus } from "@/lib/data/types";
 import { carName, Filters, isShowroom, NotShowroom, Pager, SellBadge } from "../parts";
@@ -51,7 +52,7 @@ export default async function ShowroomSellRequestsPage({ searchParams }: { searc
                 href={`/dashboard/showroom/sell-requests/${r.id}`}
                 title={`${carName(r)} · ${r.contact.name}`}
                 badges={<SellBadge status={r.status} t={t} />}
-                meta={[`${r.mileageKm.toLocaleString(lang)} km`, r.askingCents !== null ? `${t("showroom.asking")}: ${formatCents(r.askingCents, r.currency, lang)}` : t("showroom.noAsking"), r.contact.phone].filter(Boolean).join(" · ")}
+                meta={[`${r.mileageKm.toLocaleString(lang)} km`, r.askingCents !== null ? `${t("showroom.asking")}: ${sumFor(lang, formatCents(r.askingCents, r.currency, lang))}` : t("showroom.noAsking"), r.contact.phone ? sumFor(lang, r.contact.phone) : null].filter(Boolean).join(" · ")}
                 extra={date(r.createdAt)}
               />
             ))}

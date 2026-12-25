@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/config/build_config_data.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/gate/app_gate.dart';
 import '../../../core/routing/app_router.dart' show openLocation;
 import '../../../core/routing/paths.dart';
@@ -380,7 +381,7 @@ class _MinimalHeader extends StatelessWidget {
                   letterSpacing: -0.8,
                   height: 1.15,
                   color: p.text,
-                ),
+                ).roomFor(site, least: 1.35),
               ),
             ),
           ),

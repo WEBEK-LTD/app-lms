@@ -1410,7 +1410,8 @@ function parsePremiumMotion(ctx: Context, where: string, v: Record<string, unkno
     node.slides = raw.slice(0, P.stories).map((value, i) => {
       const s = record(value) ?? {};
       const at = `${where}, story ${i + 1}`;
-      const translations = parseTranslations(ctx, at, s.translations, ["heading", "subheading"], { heading: P.storyTitle, subheading: P.storyLine });
+      // 295.16 The letters in its circle too: a teacher's were Latin under an Arabic name.
+      const translations = parseTranslations(ctx, at, s.translations, ["heading", "subheading", "label"], { heading: P.storyTitle, subheading: P.storyLine, label: 3 });
       // What a story has; what it hasn't is left out.
       const story = {
         image_url: c.mediaUrl(at, s.image_url, "the story's photo's address", false),

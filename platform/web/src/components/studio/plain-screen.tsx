@@ -4,15 +4,18 @@ import { isRtl } from "@/lib/i18n/locales";
 import type { ItemSource } from "@/lib/pages/types";
 import { listEntries } from "@/lib/studio/list-entries";
 import { rowsIcon, type PlainRows, type PlainScreen } from "@/lib/studio/plain-screens";
+import { ONE_LINE } from "./leading";
 import { mirrored } from "./mirrored";
+import { ScreenSampleDrawing } from "./screen-sample";
 
 /**
  * 295.9 One of the app's screens under a page's elements, outside the
  * editor, where the canvas has no drawing of it (lib/studio/plain-screens.ts):
  * what the screen lists, from the content the phone shows, in the look the
  * canvas gives any list; a conversation with example messages; and for a
- * screen that holds only the person's own, its name and that the app fills
- * it. Only a drawing: the phones it is in take no clicks.
+ * screen that holds only the person's own, the content's sample of it
+ * (295.13), else its name and that the app fills it. Only a drawing: the
+ * phones it is in take no clicks.
  */
 
 const SCREEN_ROWS: readonly PlainRows[] = ["dishes", "rooms", "flights", "teachers", "parts"] satisfies ScreenRows[];
@@ -21,7 +24,7 @@ const SCREEN_ROWS: readonly PlainRows[] = ["dishes", "rooms", "flights", "teache
 const WORDS = {
   en: { own: "The app fills this page with the person's own information.", chat: ["Hello! How can we help you?", "Hello, I have a question.", "Of course, go ahead."], write: "Write a message" },
   ar: { own: "يملأ التطبيق هذه الصفحة بمعلومات الشخص نفسه.", chat: ["مرحبًا! كيف يمكننا مساعدتك؟", "مرحبًا، لديّ سؤال.", "بالطبع، تفضّل."], write: "اكتب رسالة" },
-  tr: { own: "Uygulama bu sayfayı kişinin kendi bilgileriyle doldurur.", chat: ["Merhaba! Nasıl yardımcı olabiliriz?", "Merhaba, bir sorum var.", "Tabii, buyurun."], write: "Mesaj yazın" },
+  tr: { own: "Uygulama bu sayfayı kişinin kendi bilgileriyle doldurur.", chat: ["Merhaba! Nasıl yardımcı olabiliriz?", "Merhaba, bir sorum var.", "Tabii, buyurun."], write: "Bir mesaj yazın" },
 } as const;
 
 export function plainScreenWords(lang: string): (typeof WORDS)[keyof typeof WORDS] {
@@ -40,7 +43,7 @@ function isDark(colour: string): boolean | null {
   return 0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) < 140;
 }
 
-const oneLine: CSSProperties = { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" };
+const oneLine: CSSProperties = ONE_LINE;
 
 export function PlainScreenDrawing({ screen, title, pickable, dark, background, lang, brand, search, top }: { screen: PlainScreen; title?: string | null; pickable: Pickable; dark: boolean; background: string; lang: string; brand: string; search: string; top: number }) {
   const night = isDark(background) ?? dark;
@@ -65,8 +68,11 @@ export function PlainScreenDrawing({ screen, title, pickable, dark, background, 
       )}
     </span>
   );
+  // 295.10 In the cart one price: the choice made, never "from – to".
+  const one = screen.look === "rows" && screen.from === "products";
   const price = (e: PickableEntry, size: number) => {
-    const now = e.sale?.now ?? e.price;
+    const all = e.sale?.now ?? e.price;
+    const now = one ? all?.split(" – ")[0] : all;
     return now ? (
       <span style={{ display: "inline-flex", alignItems: "baseline", gap: 6, minWidth: 0 }}>
         <span style={{ fontSize: size, fontWeight: 800, color: ink, whiteSpace: "nowrap" }}>{now}</span>
@@ -121,6 +127,13 @@ export function PlainScreenDrawing({ screen, title, pickable, dark, background, 
       <span style={{ fontSize: 13, lineHeight: 1.5, color: soft, maxWidth: 250 }}>{words.own}</span>
     </span>
   );
+
+  const sample = screen.look === "own" && screen.id ? pickable.screens?.[screen.id] : undefined;
+  if (screen.look === "own" && sample) {
+    const { from } = screen;
+    const about = from ? rowsOf(pickable, from, lang).slice(0, 1) : [];
+    return <ScreenSampleDrawing id={screen.id!} sample={sample} title={top ? (title ?? null) : null} about={from ? about.map((e) => row(e, from)) : null} night={night} background={background} brand={brand} lang={lang} top={top} />;
+  }
 
   const drawn: ReactNode[] = [];
   let entries = 0;

@@ -10,7 +10,7 @@ import { isStudioDemo, type DemoId } from "../demo/constants";
 import { studioDemoOf } from "../studio/demo-templates";
 import { clothesPartsForSamples, demoClothesProducts } from "../demo/clothes-entries";
 // 209 Cosmetics
-import { demoBeautyProducts } from "../demo/beauty-entries";
+import { beautyPartsForSamples, demoBeautyProducts } from "../demo/beauty-entries";
 // 209 Kids' clothes
 import { demoKidsProducts, kidsPartsForSamples } from "../demo/kids-entries";
 // 209 Toys
@@ -124,7 +124,7 @@ const DEMO_SAMPLES: Record<DemoId, Partial<Record<SampleList, DemoSeeder>>> = {
   // 208 Lujain's clothes, their categories and sub-categories.
   clothes: { products: async (m) => (await demoClothesProducts(m.entries, m.app), await clothesPartsForSamples(m.entries, m.app), true) },
   // 209 Velours's products, their shades and details, its categories, skin types and brands.
-  beauty: { products: async (m) => (await demoBeautyProducts(m.entries, m.app), true) },
+  beauty: { products: async (m) => (await demoBeautyProducts(m.entries, m.app), await beautyPartsForSamples(m.entries, m.app), true) },
   // 209 Kids' clothes: Toota's pieces, their categories and sub-categories, its gift add-ons, size chart and card message.
   kids: { products: async (m) => (await demoKidsProducts(m.entries, m.app), await kidsPartsForSamples(m.entries, m.app), true) },
   // 209 Toys

@@ -246,7 +246,7 @@
         "image_background_url": "http://localhost:3000/clothes-photos/camel-dress.jpg",
         "scrim": {
          "color": "#000000",
-         "from": 0.34,
+         "from": 0.52,
          "middle": 0,
          "at": 30,
          "to": 0.66
@@ -262,7 +262,7 @@
           "background": "#141211",
           "scrim": {
            "color": "#000000",
-           "from": 0.34,
+           "from": 0.52,
            "middle": 0,
            "at": 30,
            "to": 0.66
@@ -388,7 +388,7 @@
           "background": "#141211",
           "scrim": {
            "color": "#000000",
-           "from": 0.34,
+           "from": 0.52,
            "middle": 0,
            "at": 30,
            "to": 0.66
@@ -514,7 +514,7 @@
           "background": "#141211",
           "scrim": {
            "color": "#000000",
-           "from": 0.34,
+           "from": 0.52,
            "middle": 0,
            "at": 30,
            "to": 0.66
@@ -640,7 +640,7 @@
           "background": "#141211",
           "scrim": {
            "color": "#000000",
-           "from": 0.34,
+           "from": 0.52,
            "middle": 0,
            "at": 30,
            "to": 0.66

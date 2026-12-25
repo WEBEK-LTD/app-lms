@@ -288,9 +288,9 @@
           "scrim": {
            "color": "#F7F2EC",
            "from": 0,
-           "middle": 0.35,
+           "middle": 0.78,
            "at": 40,
-           "to": 0.94
+           "to": 0.95
           },
           "align": "end",
           "padding": {
@@ -417,9 +417,9 @@
           "scrim": {
            "color": "#F7F2EC",
            "from": 0,
-           "middle": 0.35,
+           "middle": 0.78,
            "at": 40,
-           "to": 0.94
+           "to": 0.95
           },
           "align": "end",
           "padding": {
@@ -546,9 +546,9 @@
           "scrim": {
            "color": "#F7F2EC",
            "from": 0,
-           "middle": 0.35,
+           "middle": 0.78,
            "at": 40,
-           "to": 0.94
+           "to": 0.95
           },
           "align": "end",
           "padding": {
@@ -3334,10 +3334,10 @@
         "background": "#EFE6DB",
         "scrim": {
          "color": "#F7F2EC",
-         "from": 0,
-         "middle": 0.35,
-         "at": 40,
-         "to": 0.94
+         "from": 0.72,
+         "middle": 0.84,
+         "at": 34,
+         "to": 0.95
         },
         "align": "end",
         "padding": {

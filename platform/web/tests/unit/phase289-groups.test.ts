@@ -135,7 +135,7 @@ describe("289.16 a deal's rules", () => {
     });
     // Without an open group (or one whose time ended): the deal's terms for the next one.
     const next = productGroupDealJson({ deal: deal(), group: { ...open, endsAt: NOW }, target: dealTarget(product(), null)!, currency: "TRY", now: NOW, lang: "ar", needsPlace: true });
-    expect(next).toMatchObject({ price: "₺350", size: 3, members: 0, places_left: 3, group_id: null, ends_at: null, seconds_left: null, max_quantity: 5, label: "سعر المجموعة ₺350", needs_place: true });
+    expect(next).toMatchObject({ price: "₺350", size: 3, members: 0, places_left: 3, group_id: null, ends_at: null, seconds_left: null, max_quantity: 5, label: "سعر المجموعة \u200e₺350", needs_place: true });
     expect(groupPriceLabel("₺350", "tr")).toBe("Grup fiyatı ₺350");
   });
 
@@ -757,7 +757,7 @@ describe("289.16 copying an app", () => {
 describe("289.16 Studio's `group_price` card element", () => {
   it("is a bind a card's text can take, worded in the canvas's language as the app words it", () => {
     expect(STUDIO_BINDS).toContain("group_price");
-    expect(["en", "ar-EG", "tr", "de", null].map((lang) => canvasLabel("₺350", lang))).toEqual(["Group price ₺350", "سعر المجموعة ₺350", "Grup fiyatı ₺350", "Group price ₺350", "Group price ₺350"]);
+    expect(["en", "ar-EG", "tr", "de", null].map((lang) => canvasLabel("₺350", lang))).toEqual(["Group price ₺350", "سعر المجموعة \u200e₺350", "Grup fiyatı ₺350", "Group price ₺350", "Group price ₺350"]);
     expect(groupPriceLabel).toBe(canvasLabel);
   });
 

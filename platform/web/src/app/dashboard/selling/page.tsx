@@ -23,6 +23,7 @@ import { ourPages } from "@/lib/agencies/current";
 import { pagesText } from "@/components/pages-text";
 import { assetUrl } from "@/lib/assets";
 import { platformDefinition } from "@/lib/hosted/connectors/platforms";
+import { dots } from "@/lib/i18n/sums";
 import { DEFAULT_DELIVERY, DELIVERY_LIMITS, deliveryOf, slotLabel } from "@/lib/selling/delivery";
 import { saleOn, unitsLeft } from "@/lib/selling/flash-sales";
 import { giftOccasionsOf } from "@/lib/selling/gift-messages";
@@ -119,7 +120,7 @@ export default async function SellingPage({ searchParams }: { searchParams: Prom
         maxStems: bq.maxStems !== null ? String(bq.maxStems) : "",
       }
     : {};
-  const weekdays = Array.from({ length: 7 }, (_, d) => new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : lang, { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 10, 15 + d))));
+  const weekdays = Array.from({ length: 7 }, (_, d) => new Intl.DateTimeFormat(lang === "ar" ? "ar-EG-u-nu-latn" : lang, { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 10, 15 + d))));
   // 168 What the customers get: the gift checkout (the owner's choice or the look's, as Leqaa's) always asks a day
   // and a time (lib/selling/delivery.ts deliveryOf), so the page shows that, not the saved switches left off.
   const delivery = (mode === "gift" ? deliveryOf(app, true) : null) ?? settings.delivery ?? DEFAULT_DELIVERY;
@@ -483,9 +484,9 @@ export default async function SellingPage({ searchParams }: { searchParams: Prom
             <KitInspectorFacts
               facts={[
                 [t("selling.when"), <bdi key="w" dir="ltr">{day}</bdi>],
-                ...(d.delivery.recipient ? ([[t("selling.recipientLabel"), `${d.delivery.recipient.name} · ${d.delivery.recipient.phone}`]] as [string, string][]) : []),
+                ...(d.delivery.recipient ? ([[t("selling.recipientLabel"), dots(lang, [d.delivery.recipient.name, d.delivery.recipient.phone])]] as [string, string][]) : []),
                 ...(d.delivery.recipient?.address ? ([[t("selling.address"), d.delivery.recipient.address]] as [string, string][]) : []),
-                ...(d.delivery.sender ? ([[t("selling.sender"), `${d.delivery.sender.name} · ${d.delivery.sender.phone} · ${d.delivery.sender.email}`]] as [string, string][]) : []),
+                ...(d.delivery.sender ? ([[t("selling.sender"), dots(lang, [d.delivery.sender.name, d.delivery.sender.phone, d.delivery.sender.email])]] as [string, string][]) : []),
                 ...(d.delivery.message ? ([[t("selling.card"), d.delivery.message]] as [string, string][]) : []),
                 ...(d.delivery.anonymous ? ([[t("selling.card"), t("selling.anonymousYes")]] as [string, string][]) : []),
                 [t("common.date"), formatDate(d.createdAt, lang)],

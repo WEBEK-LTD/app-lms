@@ -38,7 +38,7 @@ class _HelperButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final on = fill.computeLuminance() > 0.5 ? Colors.black : Colors.white;
+    final on = inkOn(fill);
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: FilledButton.icon(
@@ -61,6 +61,12 @@ class _HelperButton extends StatelessWidget {
     );
   }
 }
+
+/// 295.10 The quieter words straight on the element: its own colour, softer,
+/// where it has one (the page's grey went unread on a coloured panel), else
+/// the page's.
+Color _quiet(BuildContext context, Color? own) =>
+    own?.withValues(alpha: 0.72) ?? context.palette.textSecondary;
 
 /// The surface cards sit on inside a helper: a step lighter or darker than
 /// the page, as the theme is.
@@ -322,7 +328,9 @@ class _StudioSwatchesState extends ConsumerState<StudioSwatches> {
                                 fontWeight: i == at
                                     ? FontWeight.w800
                                     : FontWeight.w500,
-                                color: i == at ? ink : p.textSecondary,
+                                color: i == at
+                                    ? ink
+                                    : _quiet(context, widget.color),
                               ),
                             ),
                           ],
@@ -483,7 +491,9 @@ class _StudioQuizState extends ConsumerState<StudioQuiz> {
                     end: i == questions.length - 1 ? 0 : 4,
                   ),
                   decoration: BoxDecoration(
-                    color: i < step ? fill : p.border,
+                    color: i < step
+                        ? fill
+                        : (widget.color?.withValues(alpha: 0.22) ?? p.border),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -509,7 +519,7 @@ class _StudioQuizState extends ConsumerState<StudioQuiz> {
       children: [
         Text(
           context.l10n.quizStep(step + 1, total),
-          style: TextStyle(fontSize: 12, color: p.textSecondary),
+          style: TextStyle(fontSize: 12, color: _quiet(context, widget.color)),
         ),
         const SizedBox(height: 4),
         Text(
@@ -517,7 +527,7 @@ class _StudioQuizState extends ConsumerState<StudioQuiz> {
           style: TextStyle(
             fontSize: 15.5,
             fontWeight: FontWeight.w700,
-            color: p.text,
+            color: widget.color ?? p.text,
           ),
         ),
         const SizedBox(height: 10),
@@ -553,7 +563,7 @@ class _StudioQuizState extends ConsumerState<StudioQuiz> {
       children: [
         Text(
           context.l10n.quizResultTitle,
-          style: TextStyle(fontSize: 12, color: p.textSecondary),
+          style: TextStyle(fontSize: 12, color: _quiet(context, widget.color)),
         ),
         const SizedBox(height: 4),
         Semantics(
@@ -570,7 +580,7 @@ class _StudioQuizState extends ConsumerState<StudioQuiz> {
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
-                    color: p.text,
+                    color: widget.color ?? p.text,
                   ),
                 ),
               ),
@@ -584,7 +594,7 @@ class _StudioQuizState extends ConsumerState<StudioQuiz> {
             style: TextStyle(
               fontSize: 13.5,
               height: 1.45,
-              color: p.textSecondary,
+              color: _quiet(context, widget.color),
             ),
           ),
         ],
@@ -606,6 +616,7 @@ class _StudioQuizState extends ConsumerState<StudioQuiz> {
             TextButton.icon(
               key: const ValueKey('quiz-again'),
               onPressed: () => setState(_votes.clear),
+              style: TextButton.styleFrom(foregroundColor: widget.color),
               icon: const AppIcon(AppIcons.refresh, size: 18),
               label: Text(context.l10n.quizAgain),
             ),

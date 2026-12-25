@@ -47,7 +47,7 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
   const users = new Map((await Promise.all([...new Set(items.map((r) => r.userId))].map((id) => store.getHostedUser(app.id, id)))).filter((u) => u !== null).map((u) => [u.id, u]));
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
   const label = { all: t("community.all"), unreplied: t("community.withoutReply"), hidden: t("community.hidden") };
-  const number = (n: number) => new Intl.NumberFormat(lang === "ar" ? "ar-EG" : lang, { maximumFractionDigits: 1 }).format(n);
+  const number = (n: number) => new Intl.NumberFormat(lang === "ar" ? "ar-EG-u-nu-latn" : lang, { maximumFractionDigits: 1 }).format(n);
   const sr = (chunk: string) => <span className="sr-only">{chunk}</span>;
 
   const link = (f: (typeof FILTERS)[number], p = 1) => `/dashboard/courses/reviews?filter=${f}${p > 1 ? `&page=${p}` : ""}`;

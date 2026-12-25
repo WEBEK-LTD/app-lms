@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:yallapp/core/api/models/models.dart';
+import 'package:yallapp/core/format/leading.dart';
 import 'package:yallapp/modules/shared/pages/studio_page.dart';
 
 import '../screenshots/support/screens.dart';
@@ -393,11 +394,13 @@ void main() {
 
   group('163.5 the rules', () {
     test('Arabic is never under 1.5; Latin and unset as designed', () {
-      expect(studioLineHeight(1.04, 'رحلة زهورك إليهم'), 1.5);
-      expect(studioLineHeight(1.6, 'رحلة'), 1.6);
-      expect(studioLineHeight(1.04, 'How your flowers travel'), 1.04);
-      expect(studioLineHeight(null, 'رحلة'), isNull);
-      expect(studioLineHeight(1.04, null), 1.04);
+      double? height(double? designed, String? text) =>
+          TextStyle(height: designed).roomFor(text).height;
+      expect(height(1.04, 'رحلة زهورك إليهم'), 1.5);
+      expect(height(1.6, 'رحلة'), 1.6);
+      expect(height(1.04, 'How your flowers travel'), 1.04);
+      expect(height(null, 'رحلة'), isNull);
+      expect(height(1.04, null), 1.04);
     });
 
     StudioNode text(String id, {int? maxLines}) => StudioNode.tryParse({

@@ -1,3 +1,4 @@
+import { keepSum } from "../i18n/sums";
 import { currencyDigits, currencyCodeOf } from "./currencies";
 
 /**
@@ -20,7 +21,7 @@ import { currencyDigits, currencyCodeOf } from "./currencies";
 
 /** A price from its cheapest: "From SAR 4,899" (en), "من SAR 4,899" (ar), "SAR 4,899 ve üzeri" (tr). */
 export function fromPrice(price: string, lang: string | null | undefined): string {
-  if (lang === "ar") return `من ${price}`;
+  if (lang === "ar") return `من ${keepSum(price)}`;
   // "…'den başlayan" would need the suffix to agree with how the amount is read ("'dan" after 4.899): "ve üzeri" never does.
   if (lang === "tr") return `${price} ve üzeri`;
   return `From ${price}`;

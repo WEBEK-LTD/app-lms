@@ -1,4 +1,5 @@
 import type { Lang } from "@/i18n/config";
+import { keepSum } from "../i18n/sums";
 import { appEmailHtml, cardRow, escapeHtml, heading, hexColour, paragraph, pill, sides, tintColour } from "./app-email-shell";
 import { metaRow, orderLinesTable, totalBox } from "./order-receipt-email";
 
@@ -68,7 +69,7 @@ const WORDS: Record<Lang, Words> = {
   },
   ar: {
     subject: (shop, order) => `طلبك ${order} من ${shop}: طريقة الدفع`,
-    preheader: (total, due) => `يُرجى دفع ${total} قبل ${due}.`,
+    preheader: (total, due) => `يُرجى دفع ${keepSum(total)} قبل ${due}.`,
     badge: "بانتظار الدفع",
     title: "شكرًا لطلبك",
     hello: (name) => `عزيزي ${name}،`,
@@ -76,7 +77,7 @@ const WORDS: Record<Lang, Words> = {
     order: "الطلب",
     method: "الدفع",
     total: "الإجمالي",
-    payBy: (total, due) => `يُرجى دفع ${total} قبل ${due}:`,
+    payBy: (total, due) => `يُرجى دفع ${keepSum(total)} قبل ${due}:`,
     reference: (order) => `اذكر رقم الطلب ${order} مع دفعتك.`,
     then: (shop) => `سيؤكد ${shop} طلبك فور وصول الدفعة، وستصلك الفاتورة حينها.`,
     footer: (shop) => `أُرسل من ${shop}`,

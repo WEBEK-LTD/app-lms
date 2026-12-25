@@ -5,6 +5,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../../core/api/models/models.dart';
 import '../../../../core/format/money.dart';
 import '../../../../core/l10n/l10n.dart';
+import '../../../../core/theme/palette.dart';
 import '../page_actions.dart';
 import 'premium_shared.dart';
 
@@ -36,7 +37,7 @@ class _PremiumPricingState extends ConsumerState<PremiumPricing> {
   Widget build(BuildContext context) {
     final node = widget.node;
     final premium = node.premium;
-    final tones = PremiumTones.of(context, dark: widget.dark);
+    final tones = PremiumTones.of(context, dark: widget.dark, node: node);
     final l10n = context.l10n;
     final switchable = premium?.yearly ?? false;
     final yearly = switchable && _yearly;
@@ -85,7 +86,9 @@ class _PremiumPricingState extends ConsumerState<PremiumPricing> {
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
-                              color: yearly == on ? tones.ink : tones.muted,
+                              color: yearly == on
+                                  ? tones.onCard.ink
+                                  : tones.muted,
                             ),
                           ),
                         ),
@@ -104,7 +107,7 @@ class _PremiumPricingState extends ConsumerState<PremiumPricing> {
             yearly: yearly,
             currency: premium?.currency ?? 'TRY',
             radius: node.radius > 0 ? node.radius : 22,
-            tones: tones,
+            tones: tones.onCard,
           ),
         ],
       ],
@@ -131,7 +134,13 @@ class _Plan extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final hot = plan.highlight;
-    final ink = hot ? Colors.white : tones.ink;
+    final ink = hot
+        ? inkOn(Color.lerp(tones.brand, tones.accent, 0.5)!)
+        : tones.ink;
+    // 295.10 The button's words read whatever the main colour is.
+    final button = hot
+        ? readableOn(tones.brand, Colors.white)
+        : inkOn(tones.brand);
     final cents = yearly ? plan.priceYearly : plan.price;
     final features = (plan.text ?? '')
         .split('\n')
@@ -190,10 +199,10 @@ class _Plan extends ConsumerWidget {
                   ),
                   child: Text(
                     l10n.studioPremiumPopular,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
-                      color: Colors.white,
+                      color: ink,
                     ),
                   ),
                 ),
@@ -251,7 +260,7 @@ class _Plan extends ConsumerWidget {
                     Symbols.check_circle_rounded,
                     size: 18,
                     fill: 1,
-                    color: hot ? Colors.white : tones.brand,
+                    color: hot ? ink : tones.brand,
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -270,9 +279,9 @@ class _Plan extends ConsumerWidget {
                     : null,
                 style: FilledButton.styleFrom(
                   backgroundColor: hot ? Colors.white : tones.brand,
-                  foregroundColor: hot ? tones.brand : Colors.white,
+                  foregroundColor: button,
                   disabledBackgroundColor: hot ? Colors.white : tones.brand,
-                  disabledForegroundColor: hot ? tones.brand : Colors.white,
+                  disabledForegroundColor: button,
                   minimumSize: const Size.fromHeight(44),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),

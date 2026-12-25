@@ -6,6 +6,7 @@ import { payAction, type PayState } from "@/app/actions/pay";
 import { Field, FieldError, FormMessage } from "@/components/form";
 import type { CatalogCustomer } from "@/lib/data/types";
 import type { ManualChoice } from "@/lib/catalog/manual";
+import { fillIn } from "@/lib/i18n/sums";
 import { initialFormState } from "@/lib/forms";
 import { IyzicoCard } from "./iyzico-card";
 import { KashierCard } from "./kashier-card";
@@ -15,7 +16,7 @@ import type { PayWords } from "@/lib/catalog/pay-words";
 import { keepChoice } from "@/lib/keep-choice";
 
 /** `{name}` in a text with its value (lib/catalog/pay-words.ts `fill`, without its server imports). */
-const fill = (text: string, values: Record<string, string>) => text.replace(/\{([a-z]+)\}/g, (all, name: string) => values[name] ?? all);
+const fill = (text: string, values: Record<string, string>) => fillIn(text, (name, all) => values[name] ?? all);
 
 /** 153 The provider's own page, the same payment, when its form can't show in ours. */
 function PayOnProvider({ note, href, label, color, textColor }: { note: string; href: string; label: string; color: string; textColor: string }) {

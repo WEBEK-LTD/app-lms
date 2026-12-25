@@ -9,6 +9,7 @@ import { requireClient } from "@/lib/auth/session";
 import { formatCents } from "@/lib/catalog/money";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
+import { dots } from "@/lib/i18n/sums";
 import { exactKm, located } from "@/lib/rides/fares";
 import { carText } from "@/lib/rides/notify";
 import { sampleWords } from "@/lib/rides/sample";
@@ -153,8 +154,8 @@ export default async function RidePage({ params }: { params: Promise<{ id: strin
               <p className="m-0 text-[15px]">
                 {ride.driverName ?? <span className="text-muted">{t("rides.noDriver")}</span>}
                 {driver ? (
-                  <span className="block text-[13px] text-muted" dir="auto">
-                    {[driver.phone ?? driver.email, carText(driver, k)].filter(Boolean).join(" · ")}
+                  <span className="block text-[13px] text-muted">
+                    {dots(lang, [driver.phone ?? driver.email, carText(driver, k)])}
                   </span>
                 ) : null}
               </p>

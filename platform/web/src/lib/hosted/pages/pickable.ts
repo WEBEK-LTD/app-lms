@@ -1,7 +1,7 @@
 // 208 A clothes shop's size chart.
 import { fashionOf, sizeChartJson } from "../../selling/fashion";
 // 211 An electronics shop's trade-in and Build your PC.
-import { techOf, tradeInJson } from "../../selling/tech";
+import { techOf, tradeInEstimate } from "../../selling/tech";
 import { facetsJson } from "../../selling/filters";
 // 289 A store's boutiques.
 import { boutiqueOpen, listBoutiques, vendorJson } from "../../catalog/boutiques";
@@ -15,13 +15,14 @@ function firstFilter(f: ReturnType<typeof facetsJson>) {
 import { readApiList } from "../../app/api-check";
 import type { DataStore } from "../../data/store";
 import { ENGINES, isAppType } from "../../app/kinds";
-import type { App, CatalogCurrency } from "../../data/types";
+import type { App, CatalogCurrency, TradeInSettings } from "../../data/types";
 import type { ItemSource } from "../../pages/types";
 import { offeredTypes } from "../../rides/settings";
 import { connectorFor } from "../connectors";
 import { itemResolver } from "./items";
 import { itemSourcesFor } from "../../pages/sources";
 import type { ShopCategories } from "../../studio/shop-categories";
+import { productPageOf, type ProductPage } from "./product-page";
 import { readShopCategories } from "./shop-categories";
 import type { RideClasses } from "../../studio/ride-classes";
 import { rideClassesOf } from "./ride-classes";
@@ -88,8 +89,8 @@ export interface PickableCommerce {
   sizeChart?: { headers: string[]; rows: string[][]; unit: "cm" | "in" } | null;
   /** 210 The shop's delivery days and times the `delivery_slots` element shows (Store › Delivery & offers); null: off. */
   deliverySlots?: { closedWeekdays: number[]; sameDay: boolean; slots: { start: string; end: string; full: boolean }[] } | null;
-  /** 211 Trade-in's devices and grades, and Build your PC's parts in order (Store › Delivery & offers › Electronics); null: off. */
-  tradeIn?: { models: { name: string; storages: { label: string; cents: number }[] }[]; grades: Record<string, number> } | null;
+  /** 211 Trade-in as it opens (its first device, what that is worth like new, and the most any is) and Build your PC's parts in order (Store › Delivery & offers › Electronics); null: off. */
+  tradeIn?: { model: string; storages: string[]; estimate: string; top: string } | null;
   pcBuilder?: { parts: string[] } | null;
   /** 212 The first choice the `listing_filters` element shows (the shop's sizes, else colours), from its products. */
   listingFilter?: { name: string; values: { label: string; swatch: string | null }[] } | null;
@@ -115,6 +116,10 @@ export interface Pickable {
   samples?: Partial<Record<string, Partial<Record<ItemSource, PickableEntry[]>>>>;
   /** 131 A store's flash sales, coupons and card messages. */
   commerce?: PickableCommerce;
+  /** 295.10 The product the product page's elements open on, as the app's own page of it says; missing, the first product, with a sample for the rest. */
+  productPage?: ProductPage;
+  /** 295.13 A sample of the app's screens that hold only the person's own, by screen: the market's phones alone (lib/studio-market/screen-samples/). */
+  screens?: Partial<Record<string, import("../../studio/screen-sample").ScreenSample>>;
   /** 157 The shop's categories a template's lists of them show (lib/studio/shop-categories.ts), as the app gets them. */
   shopCategories?: ShopCategories;
   /** 178 The company's vehicle types and currency a template's car classes show (lib/studio/ride-classes.ts), as the app gets them. */
@@ -182,6 +187,18 @@ function saleFacts(value: unknown): PickableEntry["sale"] {
   };
 }
 
+/** 295.10 The trade-in as the app opens it. */
+function openedTradeIn(settings: TradeInSettings | null, currency: CatalogCurrency): PickableCommerce["tradeIn"] {
+  const model = settings?.models[0];
+  if (!settings || !model?.storages[0]) return null;
+  return {
+    model: model.name,
+    storages: model.storages.map((s) => s.label),
+    estimate: formatCents(tradeInEstimate(settings, model.name, model.storages[0].label, "like_new") ?? 0, currency),
+    top: formatCents(Math.max(...settings.models.flatMap((m) => m.storages.map((s) => s.cents))), currency),
+  };
+}
+
 /** 131 A store's flash sales, the coupons it shows in the app and its card messages in each language. */
 export async function pickableCommerce(store: DataStore, app: App, now: Date, lang: string | null = null): Promise<PickableCommerce | undefined> {
   if (app.appType !== "store") return undefined;
@@ -215,7 +232,7 @@ export async function pickableCommerce(store: DataStore, app: App, now: Date, la
       return d?.enabled ? { closedWeekdays: [...d.closedWeekdays], sameDay: d.sameDay, slots: d.slots.map((s) => ({ start: s.start, end: s.end, full: s.capacity === 0 })) } : null;
     })(),
     // 211 What the trade-in and Build your PC elements show.
-    tradeIn: tradeInJson(techOf(app)?.tradeIn ?? null),
+    tradeIn: openedTradeIn(techOf(app)?.tradeIn ?? null, currency as CatalogCurrency),
     pcBuilder: techOf(app)?.pcBuilder ? { parts: techOf(app)!.pcBuilder!.steps.map((s) => s.part) } : null,
     // 212 What the listing filters show, for Yallapp's own products.
     listingFilter: app.connector?.kind === "catalog" ? firstFilter(facetsJson((await store.listCatalogProducts(app.id)).filter((p) => p.active && !p.addon), currency as CatalogCurrency, lang)) : null,
@@ -236,12 +253,33 @@ async function items(connector: Connector, path: string[], now: Date, lang: stri
   }
 }
 
+/** 295.10 What the app's page of a product says of it (product-page.ts); null when it can't be read. */
+export async function readProductPage(app: App, connector: Connector, id: string, now: Date, lang: string | null): Promise<ProductPage | null> {
+  try {
+    const result = await connector.handle({ method: "GET", path: ["store", "products", id], query: new URLSearchParams({ platform: "android" }), body: undefined, user: null, now, lang });
+    return result?.status === 200 ? productPageOf(result.body, app) : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Where a WordPress site (the Yallapp plugin) or a client's own API answers; null for other apps. */
 export function ownApiBase(app: Pick<App, "backend" | "siteUrl" | "apiBaseUrl"> & Partial<Pick<App, "hostedSettings">>): string | null {
   if (app.backend === "custom_api") return app.apiBaseUrl ?? null;
   // 241 In the form the site answers on.
   if (app.backend === "wordpress" && app.siteUrl) return siteRestBase({ siteUrl: app.siteUrl, hostedSettings: app.hostedSettings ?? null });
   return null;
+}
+
+interface PickableDeps {
+  store: DataStore;
+  key: Buffer;
+  assetUrl: (id: string) => string;
+  platformUrl: string;
+  readList?: typeof readApiList;
+  lang?: string;
+  /** 295.10 With the first product's own page, for a canvas that draws the product page's elements: a shop's whose products Yallapp keeps. */
+  productPage?: boolean;
 }
 
 /**
@@ -252,7 +290,7 @@ export function ownApiBase(app: Pick<App, "backend" | "siteUrl" | "apiBaseUrl"> 
  */
 export async function pickableContent(
   app: App,
-  deps: { store: DataStore; key: Buffer; assetUrl: (id: string) => string; platformUrl: string; readList?: typeof readApiList; lang?: string },
+  deps: PickableDeps,
   now: Date,
 ): Promise<Pickable> {
   const content = await pickableOwn(app, deps, now);
@@ -283,7 +321,7 @@ async function pickableShopCategories(app: App, deps: { store: DataStore; key: B
 
 async function pickableOwn(
   app: App,
-  deps: { store: DataStore; key: Buffer; assetUrl: (id: string) => string; platformUrl: string; readList?: typeof readApiList; lang?: string },
+  deps: PickableDeps,
   now: Date,
 ): Promise<Pickable> {
   const lang = deps.lang ?? null;
@@ -354,6 +392,9 @@ async function pickableOwn(
     ...(c.parent_id !== null && c.parent_id !== undefined && c.parent_id !== 0 ? { parent_id: String(c.parent_id) } : {}),
     ...(typeof c.image_url === "string" && c.image_url ? { image_url: c.image_url } : {}),
   }));
+  const first = source === "products" && deps.productPage && app.connector?.kind === "catalog" ? out.items.products?.find((e) => e.title) : undefined;
+  const page = first ? await readProductPage(app, connector, first.id, now, lang) : null;
+  if (page) out.productPage = page;
   return out;
 }
 

@@ -54,7 +54,7 @@ export function readProductDetails(v: { width?: string; depth?: string; height?:
 
 const WORDS = {
   en: { w: "W", d: "D", h: "H", cm: "cm", day: "Made in 1 day", days: "Made in {n} days" },
-  ar: { w: "", d: "", h: "", cm: "سم", day: "يُصنع في يوم واحد", days: "يُصنع في {n} أيام" },
+  ar: { w: "", d: "", h: "", cm: "سم", day: "يُصنع في يوم واحد", days: "" },
   tr: { w: "G", d: "D", h: "Y", cm: "cm", day: "1 günde yapılır", days: "{n} günde yapılır" },
 } as const;
 
@@ -74,11 +74,18 @@ export function dimensionsLine(d: ProductDimensions | null | undefined, lang: st
   return parts.length ? `${parts.join(" × ")} ${w.cm}` : null;
 }
 
+/** 295.10 Arabic's word for the days follows the number: two in their own word, then "أيام" to ten, and "يومًا" after. */
+function makeDaysArabic(m: ProductMakeDays): string {
+  if (m.max === 2) return m.min === 2 ? "يُصنع في يومين" : "يُصنع في يوم أو يومين";
+  return `يُصنع في ${m.min === m.max ? m.min : `${m.min}–${m.max}`} ${m.max > 10 ? "يومًا" : "أيام"}`;
+}
+
 /** "Made in 3–5 days" in the app's language; null without any. */
 export function makeDaysLine(m: ProductMakeDays | null | undefined, lang: string | null | undefined): string | null {
   if (!m) return null;
   const w = wordsIn(lang);
   if (m.min === 1 && m.max === 1) return w.day;
+  if (lang === "ar") return makeDaysArabic(m);
   return w.days.replace("{n}", m.min === m.max ? String(m.min) : `${m.min}–${m.max}`);
 }
 

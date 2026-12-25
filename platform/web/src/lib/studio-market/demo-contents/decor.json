@@ -13,6 +13,10 @@
     {"id":"391","title":"Sage glazed bottle vases","imageUrl":"/decor-photos/sage-jars.jpg","price":"SAR 208","subtitle":"W 15 × D 15 × H 30 cm","sale":{"was":"SAR 260","now":"SAR 208","percentOff":20}},
     {"id":"390","title":"Rose bud vase","imageUrl":"/decor-photos/rose-vase.jpg","price":"SAR 85","subtitle":"W 10 × D 10 × H 14 cm"},
     {"id":"383","title":"Patterned ceramic bowls, set of three","imageUrl":"/decor-photos/bowls.jpg","price":"SAR 280","subtitle":"W 15 × D 15 × H 7 cm","sale":{"was":"SAR 350","now":"SAR 280","percentOff":20}},
+    {"id":"382","title":"Scalloped white plates, set of four","imageUrl":"/decor-photos/white-shelf.jpg","price":"SAR 220","subtitle":"W 27 × D 27 × H 3 cm"},
+    {"id":"381","title":"Qamar macramé pendant","imageUrl":"/decor-photos/pendant-macrame.jpg","price":"SAR 890","subtitle":"W 40 × D 40 × H 60 cm"},
+    {"id":"380","title":"Cube linen pendant","imageUrl":"/decor-photos/pendant.jpg","price":"SAR 540","subtitle":"W 35 × D 35 × H 30 cm"},
+    {"id":"379","title":"Fjord oak chair","imageUrl":"/decor-photos/wishbone.jpg","price":"SAR 1,290","subtitle":"W 55 × D 51 × H 76 cm"},
     {"id":"378","title":"Duha floor lamp","imageUrl":"/decor-photos/floor-lamp.jpg","price":"SAR 552","subtitle":"W 30 × D 45 × H 155 cm","sale":{"was":"SAR 690","now":"SAR 552","percentOff":20}},
     {"id":"373","title":"Glass propagation vase","imageUrl":"/decor-photos/plant-glass.jpg","price":"SAR 75","subtitle":"W 12 × D 8 × H 15 cm"},
     {"id":"372","title":"Hanging glass terrarium","imageUrl":"/decor-photos/terrarium.jpg","price":"SAR 150","subtitle":"W 20 × D 20 × H 20 cm"},
@@ -57,7 +61,21 @@
    ]
   },
   "sales": [{"id":6,"title":"Weekend offers","percentOff":20,"remaining":11,"total":20,"productIds":[391,383,378]}],
-  "coupons": [{"code":"SAKAN10","percentOff":10}]
+  "coupons": [{"code":"SAKAN10","percentOff":10}],
+  "productPage": {
+   "id": "401",
+   "price": "SAR 1,190",
+   "images": ["/decor-photos/dining-table.jpg","/decor-photos/room-dining.jpg"],
+   "choices": [{"name":"Size","options":[{"label":"80 × 80 cm"},{"label":"120 × 80 cm"}],"chosen":0}],
+   "text": [
+    "A square table for two to four: a matte white top on a brushed steel frame. Made for a small dining corner or a kitchen nook."
+   ],
+   "details": [],
+   "related": ["400","383","382","381","380","379"],
+   "look": [],
+   "size": "W 80 × D 80 × H 75 cm",
+   "returnDays": 14
+  }
  },
  "ar": {
   "items": {
@@ -73,6 +91,10 @@
     {"id":"391","title":"قوارير خضراء مزجّجة","imageUrl":"/decor-photos/sage-jars.jpg","price":"SAR 208","subtitle":"15 × 15 × 30 سم","sale":{"was":"SAR 260","now":"SAR 208","percentOff":20}},
     {"id":"390","title":"مزهرية زهرة وردية","imageUrl":"/decor-photos/rose-vase.jpg","price":"SAR 85","subtitle":"10 × 10 × 14 سم"},
     {"id":"383","title":"أوعية خزفية منقوشة، طقم من ثلاثة","imageUrl":"/decor-photos/bowls.jpg","price":"SAR 280","subtitle":"15 × 15 × 7 سم","sale":{"was":"SAR 350","now":"SAR 280","percentOff":20}},
+    {"id":"382","title":"أطباق بيضاء بحواف مموّجة، طقم من أربعة","imageUrl":"/decor-photos/white-shelf.jpg","price":"SAR 220","subtitle":"27 × 27 × 3 سم"},
+    {"id":"381","title":"مصباح قمر المعلّق بالمكرمية","imageUrl":"/decor-photos/pendant-macrame.jpg","price":"SAR 890","subtitle":"40 × 40 × 60 سم"},
+    {"id":"380","title":"مصباح معلّق مكعّب من الكتّان","imageUrl":"/decor-photos/pendant.jpg","price":"SAR 540","subtitle":"35 × 35 × 30 سم"},
+    {"id":"379","title":"كرسي فيورد من السنديان","imageUrl":"/decor-photos/wishbone.jpg","price":"SAR 1,290","subtitle":"55 × 51 × 76 سم"},
     {"id":"378","title":"مصباح أرضي ضحى","imageUrl":"/decor-photos/floor-lamp.jpg","price":"SAR 552","subtitle":"30 × 45 × 155 سم","sale":{"was":"SAR 690","now":"SAR 552","percentOff":20}},
     {"id":"373","title":"مزهرية زجاجية لإكثار النبات","imageUrl":"/decor-photos/plant-glass.jpg","price":"SAR 75","subtitle":"12 × 8 × 15 سم"},
     {"id":"372","title":"حديقة زجاجية معلّقة","imageUrl":"/decor-photos/terrarium.jpg","price":"SAR 150","subtitle":"20 × 20 × 20 سم"},
@@ -117,7 +139,21 @@
    ]
   },
   "sales": [{"id":6,"title":"عروض نهاية الأسبوع","percentOff":20,"remaining":11,"total":20,"productIds":[391,383,378]}],
-  "coupons": [{"code":"SAKAN10","percentOff":10}]
+  "coupons": [{"code":"SAKAN10","percentOff":10}],
+  "productPage": {
+   "id": "401",
+   "price": "SAR 1,190",
+   "images": ["/decor-photos/dining-table.jpg","/decor-photos/room-dining.jpg"],
+   "choices": [{"name":"المقاس","options":[{"label":"80 × 80 سم"},{"label":"120 × 80 سم"}],"chosen":0}],
+   "text": [
+    "طاولة مربعة لشخصين إلى أربعة: سطح أبيض مطفأ على هيكل من الفولاذ المصقول بالفرشاة. مصمّمة لركن طعام صغير أو زاوية في المطبخ."
+   ],
+   "details": [],
+   "related": ["400","383","382","381","380","379"],
+   "look": [],
+   "size": "80 × 80 × 75 سم",
+   "returnDays": 14
+  }
  },
  "tr": {
   "items": {
@@ -133,6 +169,10 @@
     {"id":"391","title":"Adaçayı sırlı şişe vazolar","imageUrl":"/decor-photos/sage-jars.jpg","price":"SAR 208","subtitle":"G 15 × D 15 × Y 30 cm","sale":{"was":"SAR 260","now":"SAR 208","percentOff":20}},
     {"id":"390","title":"Gül rengi tek çiçek vazosu","imageUrl":"/decor-photos/rose-vase.jpg","price":"SAR 85","subtitle":"G 10 × D 10 × Y 14 cm"},
     {"id":"383","title":"Desenli seramik kâseler, üçlü set","imageUrl":"/decor-photos/bowls.jpg","price":"SAR 280","subtitle":"G 15 × D 15 × Y 7 cm","sale":{"was":"SAR 350","now":"SAR 280","percentOff":20}},
+    {"id":"382","title":"Dalgalı kenarlı beyaz tabaklar, dörtlü set","imageUrl":"/decor-photos/white-shelf.jpg","price":"SAR 220","subtitle":"G 27 × D 27 × Y 3 cm"},
+    {"id":"381","title":"Qamar makrome sarkıt lamba","imageUrl":"/decor-photos/pendant-macrame.jpg","price":"SAR 890","subtitle":"G 40 × D 40 × Y 60 cm"},
+    {"id":"380","title":"Küp keten sarkıt lamba","imageUrl":"/decor-photos/pendant.jpg","price":"SAR 540","subtitle":"G 35 × D 35 × Y 30 cm"},
+    {"id":"379","title":"Fjord meşe sandalye","imageUrl":"/decor-photos/wishbone.jpg","price":"SAR 1,290","subtitle":"G 55 × D 51 × Y 76 cm"},
     {"id":"378","title":"Duha lambader","imageUrl":"/decor-photos/floor-lamp.jpg","price":"SAR 552","subtitle":"G 30 × D 45 × Y 155 cm","sale":{"was":"SAR 690","now":"SAR 552","percentOff":20}},
     {"id":"373","title":"Cam çoğaltma vazosu","imageUrl":"/decor-photos/plant-glass.jpg","price":"SAR 75","subtitle":"G 12 × D 8 × Y 15 cm"},
     {"id":"372","title":"Asma cam teraryum","imageUrl":"/decor-photos/terrarium.jpg","price":"SAR 150","subtitle":"G 20 × D 20 × Y 20 cm"},
@@ -177,6 +217,20 @@
    ]
   },
   "sales": [{"id":6,"title":"Hafta sonu fırsatları","percentOff":20,"remaining":11,"total":20,"productIds":[391,383,378]}],
-  "coupons": [{"code":"SAKAN10","percentOff":10}]
+  "coupons": [{"code":"SAKAN10","percentOff":10}],
+  "productPage": {
+   "id": "401",
+   "price": "SAR 1,190",
+   "images": ["/decor-photos/dining-table.jpg","/decor-photos/room-dining.jpg"],
+   "choices": [{"name":"Boyut","options":[{"label":"80 × 80 cm"},{"label":"120 × 80 cm"}],"chosen":0}],
+   "text": [
+    "İki ila dört kişilik kare masa: fırçalanmış çelik gövde üzerinde mat beyaz tabla. Küçük bir yemek köşesi ya da mutfak köşesi için tasarlandı."
+   ],
+   "details": [],
+   "related": ["400","383","382","381","380","379"],
+   "look": [],
+   "size": "G 80 × D 80 × Y 75 cm",
+   "returnDays": 14
+  }
  }
 }

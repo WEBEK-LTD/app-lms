@@ -18,6 +18,7 @@ import type { HostedUser } from "@/lib/data/types";
 import { CreditsForm, GiveMembershipForm } from "../memberships/forms";
 import { FreezeForm } from "./freeze-form";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { dots } from "@/lib/i18n/sums";
 import { richText } from "@/i18n/rich";
 import type { DashKey } from "@/i18n/dashboard";
 
@@ -127,16 +128,14 @@ export default async function MembersPage() {
                         <span className="text-[15px] font-bold break-words">
                           {name} · {m.planName}
                         </span>
-                        <span className="text-[13px] text-muted" dir="auto">
-                          {[
+                        <span className="text-[13px] text-muted">
+                          {dots(lang, [
                             user?.phone ?? user?.email,
                             t("bookings.from", { date: formatDate(m.startsAt, lang) }),
                             m.endsAt ? t("bookings.until", { date: formatDate(m.endsAt, lang) }) : t("bookings.noEnd"),
                             m.creditsLeft === null ? t("bookings.unlimited") : t("bookings.classesLeft", { count: m.creditsLeft }),
                             m.orderId ? t("bookings.boughtInApp") : t("bookings.addedHere"),
-                          ]
-                            .filter(Boolean)
-                            .join(" · ")}
+                          ])}
                         </span>
                       </span>
                       <Badge tone={TONES[status]}>{t(LABELS[status])}</Badge>

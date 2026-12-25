@@ -9,6 +9,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/market_api_models.dart' as api;
 import '../../../core/auth/auth_controller.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/paths.dart';
@@ -570,7 +571,7 @@ class _MarketCheckoutScreenState extends ConsumerState<MarketCheckoutScreen> {
           const SizedBox(height: 20),
           PrimaryButton(
             label: l10n.marketPlaceOrder(
-              quote?.payNow.formatted ?? quote?.total.formatted ?? '',
+              isolate(quote?.payNow.formatted ?? quote?.total.formatted ?? ''),
             ),
             loading: _placing,
             onPressed: quote == null || _quoting || payment == null

@@ -12,6 +12,7 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { appPlan } from "@/lib/entitlements";
 import { hostedSignInMethods } from "@/lib/hosted/sign-in-methods";
+import { dots } from "@/lib/i18n/sums";
 import { teacherFormValues } from "@/lib/teachers/forms";
 import { coursesOf, sharePercent, teacherRating } from "@/lib/teachers/service";
 import { ConfirmButton } from "../chat/forms";
@@ -79,8 +80,8 @@ export default async function TeachersPage({ searchParams }: { searchParams: Pro
                 <Thumb icon="person" shape="round" tint={i} />
                 <div className="flex min-w-0 flex-col gap-1">
                   <span className="text-[15px] font-bold">{a.name}</span>
-                  <span className="text-[13px] text-muted" dir="auto">
-                    {[a.phone ?? a.email, a.subjects.join(", "), t("teachers.applied", { date: formatDate(a.createdAt, lang) })].filter(Boolean).join(" · ")}
+                  <span className="text-[13px] text-muted">
+                    {dots(lang, [a.phone ?? a.email, a.subjects.join(", "), t("teachers.applied", { date: formatDate(a.createdAt, lang) })])}
                   </span>
                   <p className="m-0 text-[15px] leading-relaxed whitespace-pre-line" dir="auto">
                     {a.bio}
@@ -157,16 +158,14 @@ export default async function TeachersPage({ searchParams }: { searchParams: Pro
                         <Badge tone={teacher.status === "active" ? "success" : "warn"}>{t(teacher.status === "active" ? "teachers.active" : "teachers.suspended")}</Badge>
                       </>
                     }
-                    meta={[
+                    meta={dots(lang, [
                       teacher.phone ?? teacher.email,
                       t("teachers.line", {
                         share: String(sharePercent(teacher.shareBp)),
                         courses,
                         rating: rated.rating === null ? t("teachers.noRating") : t("teachers.rating", { rating: String(rated.rating), count: rated.count }),
                       }),
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
+                    ])}
                     extra={teacher.subjects.length ? <span>{teacher.subjects.join(" · ")}</span> : null}
                     actions={
                       <>

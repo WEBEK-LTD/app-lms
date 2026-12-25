@@ -24,7 +24,7 @@ class PremiumProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tones = PremiumTones.of(context, dark: dark);
+    final tones = PremiumTones.of(context, dark: dark, node: node);
     final o = node.premium ?? const StudioPremium();
     final gap = node.gap > 0 ? node.gap : 12.0;
     final l10n = context.l10n;

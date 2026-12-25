@@ -2,8 +2,12 @@ import type { CSSProperties, ReactNode } from "react";
 import type { PickableEntry } from "@/lib/hosted/pages/pickable";
 import { courseScreenWords } from "@/lib/studio/course-screen-words";
 import { courseText, type ResolvedCourseScreens } from "@/lib/studio/course-screens";
+import type { PageColours } from "@/lib/studio/page-colours";
 import { screenWords } from "@/lib/studio/screen-words";
-import { alpha, appPalette, mix, plainPrice } from "./app-screens";
+import { appPalette, plainPrice } from "./app-screens";
+import { alpha, contrast, inkOn, luminance, mix, readableOn } from "./inks";
+import { Lines } from "./lines";
+import { leadingFor, ONE_LINE } from "./leading";
 
 /**
  * 130.52 Studio's course screens drawn as the app draws them
@@ -26,6 +30,8 @@ export interface CourseScreenDrawingProps {
   brand: string;
   accent: string | null;
   courses: PickableEntry[];
+  /** 295.10 The look's own page and card colours. */
+  pageColours?: PageColours;
   tabLabel?: string | null;
   /** Room for the status bar when nothing is over the screen. */
   top?: number;
@@ -35,21 +41,20 @@ const GOLD = "#B8893A";
 /** The sample student's progress in the drawings' courses. */
 const SAMPLE_PROGRESS = [38, 61, 20, 100];
 
-function luminance(c: string): number {
-  const m = /^#?([0-9a-f]{6})$/i.exec(c.trim());
-  const n = m ? parseInt(m[1]!, 16) : 0;
-  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {
-    const s = v / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * ch[0]! + 0.7152 * ch[1]! + 0.0722 * ch[2]!;
+/** The words over a gold button's gradient (its colour and a lighter shade of it): the premium academy's dark ink, white where the colour is dark (`_onGold` in the app). */
+function onGold(gold: string): string {
+  const middle = mix(gold, "#FFFFFF", 0.22);
+  return contrast("#2A1D05", middle) >= contrast("#FFFFFF", middle) ? "#2A1D05" : "#FFFFFF";
 }
 
 interface Kit {
   p: ReturnType<typeof appPalette>;
   d: ResolvedCourseScreens;
   accent: string;
+  /** 295.10 The accent as words on the page and its cards: as it is where it reads there, else darker by day, lighter by night. */
+  accentInk: string;
   onAccent: string;
+  onGold: string;
   soft: string;
   ink: string;
   line: string;
@@ -62,15 +67,17 @@ interface Kit {
 }
 
 function kit(props: CourseScreenDrawingProps): Kit {
-  const p = appPalette(props.dark, props.brand, props.accent);
+  const p = appPalette(props.dark, props.brand, props.accent, props.pageColours);
   let accent = props.design.accent ?? props.accent ?? GOLD;
   // By night a dark accent is lifted until it stands out, as in the app.
-  if (props.dark) for (let i = 0; i < 6 && (luminance(accent) + 0.05) / (luminance(p.background) + 0.05) < 3; i++) accent = mix(accent, "#FFFFFF", 0.2);
+  if (props.dark) for (let i = 0; i < 6 && contrast(accent, p.background) < 3; i++) accent = mix(accent, "#FFFFFF", 0.2);
   const look = props.design.look;
   return {
     p,
     d: props.design,
     accent,
+    accentInk: readableOn(accent, props.dark ? p.surface : p.background),
+    onGold: onGold(accent),
     onAccent: luminance(accent) > 0.42 ? "#17120A" : "#FFFFFF",
     soft: alpha(accent, props.dark ? 0.18 : 0.13),
     ink: look === "cinema" ? "#0B0F1E" : look === "on_air" ? "#14101C" : props.dark ? "#0B0D16" : "#111522",
@@ -161,14 +168,14 @@ function Tag({ label, bg, color, icon }: { label: string; bg: string; color: str
 
 const glass = (radius: number, dark = true): CSSProperties => ({
   borderRadius: radius,
-  background: dark ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.74)",
+  // 295.10 Smoked over a photo: white words on white glass are unread on a pale cover.
+  background: dark ? "rgba(14,13,36,.38)" : "rgba(255,255,255,.74)",
   border: "0.8px solid rgba(255,255,255,.28)",
   backdropFilter: "blur(16px)",
   WebkitBackdropFilter: "blur(16px)",
 });
 
-const one: CSSProperties = { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" };
-const clamp = (lines: number): CSSProperties => ({ display: "-webkit-box", WebkitLineClamp: lines, WebkitBoxOrient: "vertical", overflow: "hidden" });
+const one: CSSProperties = ONE_LINE;
 const RATIO = { wide: "16 / 9", tall: "4 / 3", square: "1 / 1" } as const;
 
 function Avatar({ name, size, k }: { name: string; size: number; k: Kit }) {
@@ -179,7 +186,7 @@ function Avatar({ name, size, k }: { name: string; size: number; k: Kit }) {
     .map((w) => w[0] ?? "")
     .join("");
   return (
-    <span style={{ width: size, height: size, borderRadius: "50%", flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", background: k.soft, color: k.accent, fontSize: size * 0.38, fontWeight: 800 }}>{initials}</span>
+    <span style={{ width: size, height: size, borderRadius: "50%", flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", background: k.p.placeholders[name.length % k.p.placeholders.length], color: k.p.text, fontSize: size * 0.38, fontWeight: 700 }}>{initials}</span>
   );
 }
 
@@ -209,7 +216,7 @@ function CourseCard({ entry, index, k, progress }: { entry: PickableEntry; index
         </div>
         <div style={{ position: "absolute", insetInline: 16, bottom: 16, display: "flex", flexDirection: "column", gap: 8, color: white }}>
           {rating ? <Stars rating={rating} k={k} text={white} /> : null}
-          <b style={{ fontSize: 20, lineHeight: 1.22, fontWeight: 800, ...clamp(2) }}>{entry.title}</b>
+          <Lines as="b" lines={2} style={{ fontSize: 20, lineHeight: leadingFor(1.22, entry.title, 1.35), fontWeight: 800 }}>{entry.title}</Lines>
           {teacher ? (
             <span style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 12, opacity: 0.92 }}>
               <Avatar name={teacher} size={20} k={k} />
@@ -238,7 +245,7 @@ function CourseCard({ entry, index, k, progress }: { entry: PickableEntry; index
         </div>
         <div style={{ ...glass(Math.max(8, card.radius - 6)), position: "absolute", insetInline: 9, bottom: 9, padding: "10px 12px", display: "flex", alignItems: "center", gap: 10, color: white }}>
           <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 5 }}>
-            <b style={{ fontSize: 15, lineHeight: 1.25, ...clamp(2) }}>{entry.title}</b>
+            <Lines as="b" lines={2} style={{ fontSize: 15, lineHeight: leadingFor(1.25, entry.title, 1.35) }}>{entry.title}</Lines>
             <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 11.5, minWidth: 0 }}>
               {teacher ? <span style={one}>{teacher}</span> : null}
               {rating ? <Stars rating={rating} k={k} size={11} color="#F5C451" text={white} /> : null}
@@ -263,7 +270,7 @@ function CourseCard({ entry, index, k, progress }: { entry: PickableEntry; index
           <span style={{ position: "absolute", insetInlineEnd: -8, top: -1, width: 18, height: 18, borderRadius: "50%", background: p.background, borderInlineStart: `1px solid ${k.line}` }} />
         </div>
         <div style={{ padding: "6px 14px 14px", display: "flex", flexDirection: "column", gap: 8 }}>
-          <b style={{ fontSize: 15.5, lineHeight: 1.3, color: p.text, ...clamp(2) }}>{entry.title}</b>
+          <Lines as="b" lines={2} style={{ fontSize: 15.5, lineHeight: 1.3, color: p.text }}>{entry.title}</Lines>
           {teacher ? (
             <span style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 12, color: p.textSecondary }}>
               <Avatar name={teacher} size={20} k={k} />
@@ -273,7 +280,7 @@ function CourseCard({ entry, index, k, progress }: { entry: PickableEntry; index
           <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
             {rating ? <Stars rating={rating} k={k} size={12} /> : null}
             <span style={{ flex: 1 }} />
-            {price ? <b style={{ fontSize: 15, color: k.accent }}>{price}</b> : null}
+            {price ? <b style={{ fontSize: 15, color: k.accentInk }}>{price}</b> : null}
           </span>
           {done !== null ? (
             <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -289,8 +296,8 @@ function CourseCard({ entry, index, k, progress }: { entry: PickableEntry; index
     <div data-course-card="row" style={{ display: "flex", alignItems: "center", gap: 12, padding: 9, borderRadius: card.radius, background: p.surface, border: `1px solid ${k.line}`, boxShadow: k.shadow, flex: "none" }}>
       <Photo url={entry.imageUrl} k={k} seed={index} radius={Math.max(0, card.radius - 6)} style={{ width: 80, height: 80 }} />
       <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 5 }}>
-        {badge ? <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: 1, color: k.accent }}>{badge.toUpperCase()}</span> : null}
-        <b style={{ fontSize: 14.5, lineHeight: 1.3, color: p.text, ...clamp(2) }}>{entry.title}</b>
+        {badge ? <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: 1, color: k.accentInk }}>{badge.toUpperCase()}</span> : null}
+        <Lines as="b" lines={2} style={{ fontSize: 14.5, lineHeight: 1.3, color: p.text }}>{entry.title}</Lines>
         {teacher ? <span style={{ fontSize: 11.5, color: p.textSecondary, ...one }}>{teacher}</span> : null}
         {rating ? <Stars rating={rating} k={k} size={11} /> : null}
       </span>
@@ -304,7 +311,7 @@ function Catalog({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
   const list = props.courses.slice(0, 4);
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12, padding: "14px 16px 20px" }}>
-      <b style={{ fontSize: 28, lineHeight: 1.15, color: p.text }}>{props.tabLabel?.trim() || w.allCourses}</b>
+      <b style={{ fontSize: 28, lineHeight: leadingFor(1.15, props.tabLabel?.trim() || w.allCourses), color: p.text }}>{props.tabLabel?.trim() || w.allCourses}</b>
       <span style={{ display: "flex", alignItems: "center", gap: 8, height: 44, padding: "0 14px", borderRadius: 999, background: p.surface, border: `1px solid ${k.line}`, color: p.textTertiary, fontSize: 13 }}>
         <I name="search" size={19} />
         {w.exploreSearch}
@@ -379,7 +386,7 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
             {d.look === "on_air" && entry?.badge ? <Tag label={entry.badge.toUpperCase()} bg={k.live} color={white} /> : null}
             <Tag label={w.sampleSubject} bg={k.accent} color={k.onAccent} />
           </span>
-          <b style={{ fontSize: 25, lineHeight: 1.15, ...clamp(3) }}>{title}</b>
+          <Lines as="b" lines={3} style={{ fontSize: 25, lineHeight: leadingFor(1.15, title, 1.35) }}>{title}</Lines>
           {rating ? <Stars rating={rating} k={k} size={14} text={white} /> : null}
           <span style={{ display: "flex", flexWrap: "wrap", gap: 12, fontSize: 11.5, opacity: 0.9 }}>
             {facts.map(([icon, label]) => (
@@ -401,7 +408,7 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
         <Photo url={entry?.imageUrl} k={k} seed={0} radius={26} style={{ width: "100%", aspectRatio: "16 / 11", boxShadow: `0 16px 34px ${alpha(k.accent, p.dark ? 0.18 : 0.28)}` }}>
           <span style={{ ...glass(999), position: "absolute", top: 12, insetInlineStart: 12, padding: "5px 11px", color: white, fontSize: 11.5, fontWeight: 800 }}>{w.sampleSubject}</span>
         </Photo>
-        <b style={{ fontSize: 23, lineHeight: 1.2, color: p.text }}>{title}</b>
+        <b style={{ fontSize: 23, lineHeight: leadingFor(1.2, title), color: p.text }}>{title}</b>
         {rating ? <Stars rating={rating} k={k} size={14} /> : null}
         <span style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
           {facts.map(([icon, label]) => (
@@ -422,8 +429,8 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
         </Photo>
         <div style={{ marginTop: -60, position: "relative", borderRadius: "26px 26px 0 0", background: p.background, padding: "24px 20px 4px", display: "flex", flexDirection: "column" }}>
           <span style={{ alignSelf: "center", width: 36, height: 4, borderRadius: 2, background: k.line }} />
-          <span style={{ marginTop: 18, fontSize: 11, letterSpacing: 1.6, fontWeight: 800, color: k.accent }}>{w.sampleSubject.toUpperCase()}</span>
-          <b style={{ marginTop: 10, fontSize: 28, lineHeight: 1.08, letterSpacing: -1, fontWeight: 700, color: p.text }}>{title}</b>
+          <span style={{ marginTop: 18, fontSize: 11, letterSpacing: 1.6, fontWeight: 800, color: k.accentInk }}>{w.sampleSubject.toUpperCase()}</span>
+          <b style={{ marginTop: 10, fontSize: 28, lineHeight: leadingFor(1.08, title), letterSpacing: -1, fontWeight: 700, color: p.text }}>{title}</b>
         </div>
       </div>
     ) : (
@@ -435,8 +442,8 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
           </div>
         </Photo>
         <div style={{ marginTop: -26, position: "relative", borderRadius: "26px 26px 0 0", background: p.background, padding: "20px 20px 4px", display: "flex", flexDirection: "column", gap: 10 }}>
-          <span style={{ fontSize: 11, letterSpacing: 2, fontWeight: 800, color: k.accent }}>{w.sampleSubject.toUpperCase()}</span>
-          <b style={{ fontSize: 26, lineHeight: 1.12, letterSpacing: -0.4, color: p.text }}>{title}</b>
+          <span style={{ fontSize: 11, letterSpacing: 2, fontWeight: 800, color: k.accentInk }}>{w.sampleSubject.toUpperCase()}</span>
+          <b style={{ fontSize: 26, lineHeight: leadingFor(1.12, title), letterSpacing: -0.4, color: p.text }}>{title}</b>
           {rating ? <Stars rating={rating} k={k} size={13} /> : null}
           <div style={{ display: "flex", borderTop: `1px solid ${k.line}`, borderBottom: `1px solid ${k.line}`, marginTop: 6 }}>
             {facts.map(([icon, label], i) => (
@@ -463,7 +470,7 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
           </span>
           <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
             <b style={{ fontSize: 15, color: p.text, ...one }}>{teacher}</b>
-            <span style={{ fontSize: 11.5, fontWeight: 700, color: k.accent }}>{c.instructor}</span>
+            <span style={{ fontSize: 11.5, fontWeight: 700, color: k.accentInk }}>{c.instructor}</span>
             <span style={{ fontSize: 11.5, color: p.textSecondary, ...one }}>{w.sampleBio}</span>
           </span>
         </div>
@@ -475,7 +482,7 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
         <div style={{ display: "flex", flexDirection: "column", gap: 10, ...(d.look === "index" ? {} : { padding: 14, borderRadius: 20, background: k.soft }) }}>
           {c.sampleLearn.map((text, i) => (
             <span key={i} style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: 13, lineHeight: 1.45, color: p.text }}>
-              <span style={{ width: 22, height: 22, borderRadius: "50%", flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", background: d.look === "index" ? "transparent" : k.accent, border: d.look === "index" ? `1px solid ${k.accent}` : undefined, color: d.look === "index" ? k.accent : k.onAccent, fontSize: 10.5, fontWeight: 800 }}>
+              <span style={{ width: 22, height: 22, borderRadius: "50%", flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", background: d.look === "index" ? "transparent" : k.accent, border: d.look === "index" ? `1px solid ${k.accent}` : undefined, color: d.look === "index" ? k.accentInk : k.onAccent, fontSize: 10.5, fontWeight: 800 }}>
                 {d.look === "index" ? i + 1 : <I name="check" size={14} />}
               </span>
               {text}
@@ -489,7 +496,7 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
       <Section key="c" title={w.curriculum} k={k} number={++n}>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <span style={{ display: "flex", gap: 10, fontSize: 13, fontWeight: 800, color: p.text, marginBottom: 6 }}>
-            <span style={{ color: k.accent }}>01</span>
+            <span style={{ color: k.accentInk }}>01</span>
             {w.unit(1)}
           </span>
           {[...lessons, w.sampleQuiz].map((title, i) => {
@@ -505,7 +512,7 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
                   </span>
                 </span>
                 <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", padding: here ? "8px 10px" : 0, borderRadius: 12, background: here ? k.soft : undefined }}>
-                  {here ? <span style={{ fontSize: 10.5, fontWeight: 800, color: k.accent }}>{c.youAreHere}</span> : null}
+                  {here ? <span style={{ fontSize: 10.5, fontWeight: 800, color: k.accentInk }}>{c.youAreHere}</span> : null}
                   <span style={{ fontSize: 13, fontWeight: here ? 800 : 600, color: locked ? p.textSecondary : p.text, ...one }}>{title}</span>
                 </span>
                 <span style={{ fontSize: 11, color: p.textSecondary, flex: "none" }}>{i === 3 ? w.questions(10) : w.minutes([10, 12, 18][i]!)}</span>
@@ -517,7 +524,7 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
     );
   if (shows("reviews"))
     sections.push(
-      <Section key="r" title={w.reviews} k={k} number={++n} trailing={<span style={{ fontSize: 12, fontWeight: 800, color: k.accent }}>{c.allReviews}</span>}>
+      <Section key="r" title={w.reviews} k={k} number={++n} trailing={<span style={{ fontSize: 12, fontWeight: 800, color: k.accentInk }}>{c.allReviews}</span>}>
         <div style={{ display: "flex", gap: 12, padding: 14, borderRadius: d.look === "index" ? 14 : 22, background: p.surface, border: `1px solid ${k.line}` }}>
           <span style={{ display: "flex", flexDirection: "column", gap: 6, flex: 1, minWidth: 0 }}>
             <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -525,7 +532,7 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
               <b style={{ fontSize: 13, color: p.text, flex: 1, ...one }}>{c.sampleReviewer}</b>
               <I name="format_quote" size={22} fill color={alpha(k.accent, 0.5)} />
             </span>
-            <span style={{ fontSize: 12.5, lineHeight: 1.5, color: p.text, ...clamp(3) }}>{c.sampleReview}</span>
+            <Lines lines={3} style={{ fontSize: 12.5, lineHeight: 1.5, color: p.text }}>{c.sampleReview}</Lines>
           </span>
         </div>
       </Section>,
@@ -557,7 +564,7 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
       }}
     >
       <b style={{ fontSize: 21, color: p.text, flex: "none" }}>{price}</b>
-      <span style={{ flex: 1, height: 50, borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, background: d.buttons === "flat" ? k.accent : `linear-gradient(135deg, ${mix(k.accent, "#FFFFFF", 0.3)}, ${k.accent})`, color: d.buttons === "flat" ? "#FFFFFF" : k.onAccent, fontWeight: 800, fontSize: 14.5 }}>
+      <span style={{ flex: 1, height: 50, borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, background: d.buttons === "flat" ? k.accent : `linear-gradient(135deg, ${mix(k.accent, "#FFFFFF", 0.45)}, ${k.accent})`, color: d.buttons === "flat" ? inkOn(k.accent) : k.onGold, fontWeight: 800, fontSize: 14.5 }}>
         <I name="shopping_bag" size={18} />
         {cta}
       </span>
@@ -626,7 +633,7 @@ function Lesson({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
         <>
           <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ flex: 1 }}>{label}</span>
-            {d.lesson.progress === "bar" ? <b style={{ fontSize: 11.5, color: k.accent }}>{share}%</b> : null}
+            {d.lesson.progress === "bar" ? <b style={{ fontSize: 11.5, color: k.accentInk }}>{share}%</b> : null}
             {counts}
           </span>
           {d.lesson.progress === "bar" ? (
@@ -667,7 +674,7 @@ function Lesson({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
             <I name="arrow_back" size={17} flip={k.rtl} />
             {c.previous}
           </span>
-          <span style={{ flex: 1, height: 44, borderRadius: 14, background: `linear-gradient(135deg, ${mix(k.accent, "#FFFFFF", 0.3)}, ${k.accent})`, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 13, fontWeight: 800, color: k.onAccent }}>
+          <span style={{ flex: 1, height: 44, borderRadius: 14, background: `linear-gradient(135deg, ${mix(k.accent, "#FFFFFF", 0.45)}, ${k.accent})`, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 13, fontWeight: 800, color: k.onGold }}>
             {w.nextLesson}
             <I name="arrow_forward" size={17} flip={k.rtl} />
           </span>
@@ -681,7 +688,7 @@ function Lesson({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
         </span>
         {shows("notes") ? (
           <span style={{ padding: 12, borderRadius: 16, background: p.surface, border: `1px solid ${k.line}`, display: "flex", flexDirection: "column", gap: 4 }}>
-            <span style={{ fontSize: 11, fontWeight: 800, color: k.accent }}>04:32 · {w.sampleNoteWhen}</span>
+            <span style={{ fontSize: 11, fontWeight: 800, color: k.accentInk }}>04:32 · {w.sampleNoteWhen}</span>
             <span style={{ fontSize: 13, color: p.text }}>{w.sampleNote}</span>
           </span>
         ) : null}
@@ -736,7 +743,7 @@ function LedgerLesson({ props, k, player }: { props: CourseScreenDrawingProps; k
         {player}
       </div>
       <div style={{ flex: 1, display: "flex", flexDirection: "column", padding: "24px 20px" }}>
-        <span style={arabic ? { fontSize: 12.5, lineHeight: 1.3, fontWeight: 700, color: k.accent } : { fontSize: 11, lineHeight: 1.2, fontWeight: 800, letterSpacing: 1.6, color: k.accent }}>{arabic ? kicker : kicker.toUpperCase()}</span>
+        <span style={arabic ? { fontSize: 12.5, lineHeight: 1.3, fontWeight: 700, color: k.accentInk } : { fontSize: 11, lineHeight: 1.2, fontWeight: 800, letterSpacing: 1.6, color: k.accentInk }}>{arabic ? kicker : kicker.toUpperCase()}</span>
         <b style={{ marginTop: 8, fontSize: 26, lineHeight: arabic ? 1.35 : 1.1, fontWeight: 700, letterSpacing: arabic ? 0 : -0.9, color: p.text }}>{w.sampleLesson}</b>
         <span data-course-ledger-done="" style={{ marginTop: 20, height: 52, padding: "0 16px", borderRadius: 14, background: p.surface, border: `1.4px solid ${p.border}`, display: "flex", alignItems: "center", gap: 12 }}>
           <I name="radio_button_unchecked" size={22} color={p.textSecondary} />
@@ -750,7 +757,7 @@ function LedgerLesson({ props, k, player }: { props: CourseScreenDrawingProps; k
       </div>
       <div data-course-ledger-steps="" style={{ display: "flex", gap: 12, padding: "12px 20px", background: p.background, borderTop: `1px solid ${k.line}` }}>
         <span style={{ flex: 1, height: 56, borderRadius: 14, border: `1px solid ${p.border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 700, color: p.text }}>{c.previous}</span>
-        <span style={{ flex: 1, height: 56, borderRadius: 14, background: flat ? k.accent : `linear-gradient(135deg, ${mix(k.accent, "#FFFFFF", 0.3)}, ${k.accent})`, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 14, fontWeight: 800, color: flat ? "#FFFFFF" : k.onAccent }}>
+        <span style={{ flex: 1, height: 56, borderRadius: 14, background: flat ? k.accent : `linear-gradient(135deg, ${mix(k.accent, "#FFFFFF", 0.45)}, ${k.accent})`, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 14, fontWeight: 800, color: flat ? inkOn(k.accent) : k.onGold }}>
           {w.upNext}
           <I name="arrow_forward" size={18} flip={k.rtl} />
         </span>
@@ -783,7 +790,7 @@ function MyCourses({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14, padding: "14px 16px 24px" }}>
       <span style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-        <b style={{ fontSize: 27, lineHeight: 1.1, color: p.text }}>{props.tabLabel?.trim() || w.myCourses}</b>
+        <b style={{ fontSize: 27, lineHeight: leadingFor(1.1, props.tabLabel?.trim() || w.myCourses), color: p.text }}>{props.tabLabel?.trim() || w.myCourses}</b>
         {headline ? <span style={{ fontSize: 13, color: p.textSecondary }}>{headline}</span> : null}
       </span>
       {shows("continue") && first ? (
@@ -795,7 +802,7 @@ function MyCourses({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
           </span>
           <div style={{ position: "absolute", insetInline: 16, bottom: 16, display: "flex", alignItems: "flex-end", gap: 12, color: "#FFFFFF" }}>
             <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
-              <b style={{ fontSize: 18, lineHeight: 1.2, ...clamp(2) }}>{first.title}</b>
+              <Lines as="b" lines={2} style={{ fontSize: 18, lineHeight: leadingFor(1.2, first.title, 1.35) }}>{first.title}</Lines>
               <span style={{ fontSize: 12, opacity: 0.85, ...one }}>{w.next(w.sampleLesson)}</span>
               {rings ? null : progress(progressOf(0), true)}
             </span>
@@ -842,7 +849,7 @@ function MyCourses({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
                   </span>
                 ) : null}
               </Photo>
-              <b style={{ fontSize: 12.5, lineHeight: 1.3, color: p.text, ...clamp(2) }}>{e.title}</b>
+              <Lines as="b" lines={2} style={{ fontSize: 12.5, lineHeight: 1.3, color: p.text }}>{e.title}</Lines>
               {rings ? <span style={{ fontSize: 10.5, color: p.textSecondary }}>{w.doneOf(3 + i, 8 + i * 4)}</span> : progress(progressOf(i))}
             </div>
           ))}
@@ -853,8 +860,8 @@ function MyCourses({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
             <div key={e.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: d.look === "index" ? "12px 0" : 9, borderRadius: d.look === "index" ? 0 : 20, background: d.look === "index" ? "transparent" : p.surface, border: d.look === "index" ? undefined : `1px solid ${k.line}`, borderTop: d.look === "index" && i ? `1px solid ${k.line}` : undefined }}>
               <Photo url={e.imageUrl} k={k} seed={i} radius={d.look === "index" ? 8 : 16} style={{ width: 74, height: 74 }} />
               <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 5 }}>
-                {e.subtitle ? <span style={{ fontSize: d.look === "index" ? 10 : 11, letterSpacing: d.look === "index" ? 1.2 : 0, fontWeight: 700, color: d.look === "index" ? k.accent : p.textSecondary, ...one }}>{d.look === "index" ? e.subtitle.toUpperCase() : e.subtitle}</span> : null}
-                <b style={{ fontSize: 13.5, lineHeight: 1.3, color: p.text, ...clamp(2) }}>{e.title}</b>
+                {e.subtitle ? <span style={{ fontSize: d.look === "index" ? 10 : 11, letterSpacing: d.look === "index" ? 1.2 : 0, fontWeight: 700, color: d.look === "index" ? k.accentInk : p.textSecondary, ...one }}>{d.look === "index" ? e.subtitle.toUpperCase() : e.subtitle}</span> : null}
+                <Lines as="b" lines={2} style={{ fontSize: 13.5, lineHeight: 1.3, color: p.text }}>{e.title}</Lines>
                 {rings ? <span style={{ fontSize: 11, color: p.textSecondary }}>{w.doneOf(3 + i, 8 + i * 4)}</span> : progress(progressOf(i))}
               </span>
               {rings ? <Ring value={progressOf(i)} k={k} size={46} /> : null}
@@ -863,7 +870,7 @@ function MyCourses({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
         </div>
       )}
       {shows("completed") ? (
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12.5, fontWeight: 800, color: k.accent }}>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12.5, fontWeight: 800, color: k.accentInk }}>
           <I name="workspace_premium" size={17} fill />
           {c.viewCertificate}
         </span>

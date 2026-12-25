@@ -13,6 +13,7 @@ import { CopyButton } from "@/components/copy-button";
 import { DefaultSelect } from "@/components/default-select";
 import { parsePrice } from "@/lib/catalog/money";
 import { initialFormState } from "@/lib/forms";
+import { formatNumber } from "@/i18n/format";
 import { richText } from "@/i18n/rich";
 import { AddonFields, Check, DetailsFields, OptionGroupsEditor, VariantsEditor, type ProductFormValues } from "./forms";
 import { productWords, PRODUCT_LANGS } from "@/lib/catalog/product-langs";
@@ -232,7 +233,7 @@ function SharePreview({ name, description, url, words }: { name: string; descrip
         <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded-full bg-white">
           <Icon name="public" size={14} />
         </span>
-        <span className="truncate" dir="ltr">
+        <span className="truncate" dir={url ? "ltr" : undefined}>
           {url ?? words.notSaved}
         </span>
       </span>
@@ -296,7 +297,7 @@ export function ProductEditor({
 
   const money = (cents: number) => {
     try {
-      return new Intl.NumberFormat(`${lang}-u-nu-latn`, { style: "currency", currency }).format(cents / 100);
+      return formatNumber(lang, cents / 100, { style: "currency", currency });
     } catch {
       return `${(cents / 100).toFixed(2)} ${currency}`;
     }

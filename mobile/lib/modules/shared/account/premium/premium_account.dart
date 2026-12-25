@@ -466,7 +466,7 @@ class _Person extends StatelessWidget {
                   maxLines: 1,
                   style: TextStyle(
                     fontSize: 14,
-                    color: Colors.white.withValues(alpha: 0.82),
+                    color: Colors.white.withValues(alpha: 0.9),
                   ),
                 ),
               ),

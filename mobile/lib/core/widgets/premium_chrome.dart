@@ -7,6 +7,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import '../api/models/screens_models.dart';
+import '../format/leading.dart';
 import '../l10n/l10n.dart';
 import '../theme/app_icons.dart';
 import '../theme/palette.dart';
@@ -110,7 +111,10 @@ abstract final class ChromeTones {
       p.accent,
     ];
     final c = list[i.abs() % list.length];
-    return p.isDark ? Color.lerp(c, Colors.white, 0.25)! : c;
+    // 295.10 A near-black second colour stands out by night too.
+    return p.isDark
+        ? visibleOn(Color.lerp(c, Colors.white, 0.25)!, p.surface)
+        : c;
   }
 
   /// A stable turn for an icon (the same icon, the same colour).
@@ -146,7 +150,7 @@ abstract final class ChromeTones {
     if (look == SystemLook.glass) {
       return BoxDecoration(
         color: p.isDark
-            ? const Color(0xFF24223F).withValues(alpha: 0.62)
+            ? p.segment.withValues(alpha: 0.62)
             : Colors.white.withValues(alpha: 0.66),
         borderRadius: BorderRadius.circular(radius),
         border: Border.all(
@@ -238,6 +242,14 @@ abstract final class ChromeTones {
 
 // ----------------------------------------------------------------- Buttons
 
+/// 295.13 What a header's round buttons and its search field are made of by
+/// night: a step lighter than the colour the owner gave that header (green
+/// on a green one), else the app's darker card.
+Color chromeField(AppPalette p, Color? header) =>
+    header == null || header.a < 1 || header.computeLuminance() >= 0.4
+    ? p.segment
+    : Color.lerp(header, Colors.white, 0.11)!;
+
 /// 130.20 A round glass button: frosted in the page's colours, or white
 /// glass over a photo or the brand; the bell with a dot while something is
 /// unread.
@@ -249,6 +261,7 @@ class ChromeGlassButton extends StatelessWidget {
     required this.onPressed,
     this.onColour = false,
     this.dot = false,
+    this.header,
     this.child,
   });
 
@@ -258,6 +271,9 @@ class ChromeGlassButton extends StatelessWidget {
 
   /// Over a photo or the brand's colour.
   final bool onColour;
+
+  /// The colour the owner gave the header it is on.
+  final Color? header;
 
   /// The dot of something unread.
   final bool dot;
@@ -286,7 +302,7 @@ class ChromeGlassButton extends StatelessWidget {
                   color: onColour
                       ? Colors.white.withValues(alpha: 0.20)
                       : p.isDark
-                      ? const Color(0xFF24223F).withValues(alpha: 0.66)
+                      ? chromeField(p, header).withValues(alpha: 0.66)
                       : Colors.white.withValues(alpha: 0.78),
                   shape: CircleBorder(
                     side: BorderSide(
@@ -321,6 +337,8 @@ class ChromeGlassButton extends StatelessWidget {
                     border: Border.all(
                       color: onColour
                           ? Colors.black.withValues(alpha: 0.25)
+                          : p.isDark && header != null
+                          ? chromeField(p, header)
                           : p.surface,
                       width: 2,
                     ),
@@ -336,9 +354,15 @@ class ChromeGlassButton extends StatelessWidget {
 
 /// 130.20 The round glass back button.
 class ChromeBackButton extends StatelessWidget {
-  const ChromeBackButton({super.key, this.onColour = false, this.onPressed});
+  const ChromeBackButton({
+    super.key,
+    this.onColour = false,
+    this.header,
+    this.onPressed,
+  });
 
   final bool onColour;
+  final Color? header;
   final VoidCallback? onPressed;
 
   @override
@@ -347,6 +371,7 @@ class ChromeBackButton extends StatelessWidget {
     icon: AppIcons.back,
     label: MaterialLocalizations.of(context).backButtonTooltip,
     onColour: onColour,
+    header: header,
     onPressed: onPressed ?? () => Navigator.of(context).maybePop(),
   );
 }
@@ -534,12 +559,21 @@ class ChromeHeaderBar extends StatelessWidget {
   static const petalEdge = 20.0;
   static const petalEdgeFolded = 10.0;
 
+  /// The large title's size and line, on the large, photo and search styles.
+  double get _titleSize => style == ChromeHeaderStyle.search ? 27 : 31;
+  static const _titleLine = 1.15;
+
   /// How tall the header is, open.
   double openHeight() {
     final line = subtitle == null || subtitle!.isEmpty ? 0.0 : 22.0;
+    // 295.16 An Arabic title's line is taller: it grows down from the
+    // buttons, not up into them.
+    final room = hasArabicLetters(title)
+        ? _titleSize * (arabicLeading - _titleLine)
+        : 0.0;
     return switch (style) {
-      ChromeHeaderStyle.large => top + bar + 50 + line,
-      ChromeHeaderStyle.search => top + bar + 44 + 60,
+      ChromeHeaderStyle.large => top + bar + 50 + room + line,
+      ChromeHeaderStyle.search => top + bar + 44 + room + 60,
       ChromeHeaderStyle.photo => top + 196 + line,
       ChromeHeaderStyle.brand => top + bar + 12 + line,
       ChromeHeaderStyle.glass => top + bar,
@@ -592,7 +626,7 @@ class ChromeHeaderBar extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Color(0x61000000),
+                  Color(0x85000000),
                   Color(0x0D000000),
                   Color(0x9E000000),
                 ],
@@ -738,14 +772,12 @@ class ChromeHeaderBar extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: style == ChromeHeaderStyle.search
-                                    ? 27
-                                    : 31,
-                                height: 1.15,
+                                fontSize: _titleSize,
+                                height: _titleLine,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: -0.6,
                                 color: ink,
-                              ).merge(titleFont),
+                              ).merge(titleFont).roomFor(title),
                             ),
                             if (style == ChromeHeaderStyle.large && hasLine)
                               Text(
@@ -1340,13 +1372,17 @@ class ChromeFloralLine extends StatelessWidget {
 
 /// 130.20 The search style's pill: a round field that opens the search.
 class ChromeSearchPill extends StatelessWidget {
-  const ChromeSearchPill({super.key, required this.onTap});
+  const ChromeSearchPill({super.key, required this.onTap, this.header});
 
   final VoidCallback? onTap;
+
+  /// The colour the owner gave the header it is in.
+  final Color? header;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final field = p.isDark ? chromeField(p, header) : Colors.white;
     final label = context.l10n.headerSearch;
     return Semantics(
       button: true,
@@ -1354,7 +1390,7 @@ class ChromeSearchPill extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         key: const ValueKey('chrome-search'),
-        color: p.isDark ? const Color(0xFF24223F) : Colors.white,
+        color: field,
         shape: StadiumBorder(
           side: BorderSide(
             color: p.isDark
@@ -1371,7 +1407,11 @@ class ChromeSearchPill extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               children: [
-                AppIcon(AppIcons.search, size: 21, color: p.primary),
+                AppIcon(
+                  AppIcons.search,
+                  size: 21,
+                  color: visibleOn(p.primary, field),
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(

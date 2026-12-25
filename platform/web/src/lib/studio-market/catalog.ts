@@ -120,7 +120,7 @@ function viewOf(template: PhoneTemplate, cover: MarketTemplateCover, languages: 
   const own = houseTemplateOf(template.id);
   // 295.9 What the cover doesn't carry of one of Yallapp's designs: its page colours, and Add to cart under its products.
   const design = own ? houseVersions().find((v) => v.templateId === template.id) : undefined;
-  const { light_background, dark_background } = pageColoursOf(design?.appearance ?? {});
+  const pageColours = pageColoursOf(design?.appearance ?? {});
   return {
     page: cover.page as StudioPage,
     lang: (languages.includes(lang) ? lang : cover.lang) as LanguageCode,
@@ -134,20 +134,40 @@ function viewOf(template: PhoneTemplate, cover: MarketTemplateCover, languages: 
       activeTab: tabs[0]?.id ?? null,
       ...(cover.tabBar ? { tabBar: cover.tabBar as TabBarStyle } : {}),
       accent: cover.accent,
-      ...(light_background || dark_background ? { pageColours: { ...(light_background ? { light_background } : {}), ...(dark_background ? { dark_background } : {}) } } : {}),
+      ...(Object.keys(pageColours).length ? { pageColours } : {}),
     },
     content: own ? houseContent(own) : SHARED_CONTENT,
     ...(design && quickAddOn(engineOf(template), design.file.look?.screens?.checkout) ? { quickAdd: true as const } : {}),
   };
 }
 
-/** A version's cover, its home, as a phone draws it. */
+/**
+ * 295.11 A page as a card's phone draws it, by day and in one language: without its texts in the others, its night
+ * colours and what the editor calls its elements. A list of the market sends one for every template it shows.
+ */
+function cardPage(page: StudioPage, lang: string): StudioPage {
+  const cut = (value: unknown, element = false): unknown => {
+    if (Array.isArray(value)) return value.map((v) => cut(v, element));
+    if (!value || typeof value !== "object") return value;
+    return Object.fromEntries(
+      Object.entries(value).flatMap(([key, v]) => {
+        if (key.startsWith("dark_") || (element && key === "name")) return [];
+        if (key !== "translations") return [[key, cut(v, key === "body" || key === "children")]];
+        const own = (v as Record<string, unknown> | null)?.[lang];
+        return own ? [[key, { [lang]: own }]] : [];
+      }),
+    );
+  };
+  return cut(page) as StudioPage;
+}
+
+/** A version's cover, its home, as a card's phone draws it: by day, in the reader's language. */
 export function coverView(template: PhoneTemplate, version: PhoneVersion, lang: string): CoverView | null {
   const { cover, languages } = version;
   if (!cover || !cover.page) return null;
   const view = viewOf(template, cover, languages, lang);
   const screen = phoneScreen(view.page, engineOf(template), null);
-  return { ...view, ...(screen ? { screen } : {}) };
+  return { ...view, page: cardPage(view.page, view.lang), ...(screen ? { screen } : {}) };
 }
 
 export interface PageView {

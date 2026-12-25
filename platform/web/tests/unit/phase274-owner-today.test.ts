@@ -94,9 +94,9 @@ async function sale(app: App, paidAt: Date, cents: number, name = "Roses"): Prom
 const deps = (on: MemoryStore, now: Date): OwnerDeps =>
   ({ store: on, now, ip: "198.51.100.7", signingSecret: SECRET, encryptionKey: KEY, baseUrl: "https://yallapp.test", paymentUrls: {}, media: null, mail: async () => undefined }) as unknown as OwnerDeps;
 
-async function call(method: string, path: string, options: { body?: unknown; token?: string; now?: Date } = {}) {
+async function call(method: string, path: string, options: { body?: unknown; token?: string; now?: Date; lang?: string } = {}) {
   asked = [];
-  return handleOwner(deps(counted, options.now ?? NOW), { method, path: path.split("/").filter(Boolean), query: new URLSearchParams(), body: options.body, token: options.token ?? null, acceptLanguage: null });
+  return handleOwner(deps(counted, options.now ?? NOW), { method, path: path.split("/").filter(Boolean), query: new URLSearchParams(), body: options.body, token: options.token ?? null, acceptLanguage: options.lang ?? null });
 }
 
 async function signIn(email: string): Promise<{ access_token: string; refresh_token: string; device_id: string }> {
@@ -259,5 +259,25 @@ describe("274.7 The sign-in check of every request", () => {
     const { access_token: token } = await signIn("leyla@flowers.test");
     expect((await call("GET", "updates", { token })).status).toBe(200);
     expect(asked.filter((name) => /Builds/.test(name))).toEqual(["listNewestBuilds"]);
+  });
+});
+
+describe("295.18 The usage statistics in the app for owners", () => {
+  it("names the countries and the screens in the owner's language, as the dashboard does", async () => {
+    const app = await shopApp();
+    await store.insertAnalyticsEvents([
+      opened(app, "a", NOW),
+      ...(["home", "product", "account_orders"] as const).map((screen) => ({ ...opened(app, "a", NOW, "screen_view"), screen })),
+    ]);
+    const { access_token: token } = await signIn("leyla@flowers.test");
+    const labels = async (lang: string) => {
+      const answer = await call("GET", `apps/${app.id}/analytics`, { token, lang });
+      expect(answer.status).toBe(200);
+      const body = answer.body as Record<"countries" | "screens" | "platforms", { key: string; label: string }[]>;
+      return { countries: body.countries.map((c) => c.label), screens: body.screens.map((s) => s.label).sort(), platforms: body.platforms.map((p) => p.label) };
+    };
+    expect(await labels("ar")).toEqual({ countries: ["مصر"], screens: ["الرئيسية", "طلباتي", "منتج"], platforms: ["Android"] });
+    expect(await labels("tr")).toEqual({ countries: ["Mısır"], screens: ["Ana sayfa", "Bir ürün", "Siparişlerim"], platforms: ["Android"] });
+    expect(await labels("en")).toEqual({ countries: ["Egypt"], screens: ["A product", "Home", "My orders"], platforms: ["Android"] });
   });
 });

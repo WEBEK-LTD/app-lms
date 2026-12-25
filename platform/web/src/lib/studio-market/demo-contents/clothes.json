@@ -12,10 +12,14 @@
     {"id":"95","title":"Burgundy velvet top dress","imageUrl":"/clothes-photos/velvet.jpg","price":"SAR 1,240"},
     {"id":"94","title":"Sunset black abaya","imageUrl":"/clothes-photos/abaya-sil.jpg","price":"SAR 1,350"},
     {"id":"91","title":"Olive button jacket","imageUrl":"/clothes-photos/olive-jacket.jpg","price":"SAR 1,450"},
+    {"id":"90","title":"Pink belted trench","imageUrl":"/clothes-photos/pink-trench.jpg","price":"SAR 1,090"},
     {"id":"89","title":"Brown wool coat","imageUrl":"/clothes-photos/brown-coat.jpg","price":"SAR 1,890"},
     {"id":"88","title":"Camel faux-fur jacket","imageUrl":"/clothes-photos/fur-jacket.jpg","price":"SAR 690","sale":{"was":"SAR 860","now":"SAR 690","percentOff":20}},
+    {"id":"87","title":"Orange teddy coat","imageUrl":"/clothes-photos/orange-coat.jpg","price":"SAR 1,090"},
     {"id":"86","title":"Black wool coat","imageUrl":"/clothes-photos/black-coat.jpg","price":"SAR 1,590"},
     {"id":"85","title":"Long dark coat","imageUrl":"/clothes-photos/dark-coat.jpg","price":"SAR 1,490"},
+    {"id":"81","title":"Ruffle cream blouse","imageUrl":"/clothes-photos/turtleneck.jpg","price":"SAR 450"},
+    {"id":"76","title":"Wide-leg jeans","imageUrl":"/clothes-photos/fence-jeans.jpg","price":"SAR 380"},
     {"id":"73","title":"Black strappy heels","imageUrl":"/clothes-photos/black-heels.jpg","price":"SAR 763","sale":{"was":"SAR 1,090","now":"SAR 763","percentOff":30}},
     {"id":"64","title":"Round black sunglasses","imageUrl":"/clothes-photos/sunglasses.jpg","price":"SAR 448","sale":{"was":"SAR 640","now":"SAR 448","percentOff":30}}
    ]
@@ -82,6 +86,20 @@
     ["XL","100","82","106","124"]
    ],
    "unit": "cm"
+  },
+  "productPage": {
+   "id": "91",
+   "price": "SAR 1,450",
+   "images": ["/clothes-photos/olive-jacket.jpg","/clothes-photos/hero-trench.jpg"],
+   "choices": [
+    {"name":"Size","options":[{"label":"XS"},{"label":"S"},{"label":"M"},{"label":"L"},{"label":"XL"}],"chosen":2},
+    {"name":"Colour","options":[{"label":"Olive"},{"label":"Black"}],"chosen":0}
+   ],
+   "text": ["A structured jacket with a row of buttons down the front and a high collar."],
+   "details": [],
+   "related": ["90","89","88","87","86","85"],
+   "look": ["104","94","81","76"],
+   "returnDays": 14
   }
  },
  "ar": {
@@ -97,10 +115,14 @@
     {"id":"95","title":"فستان بأعلى مخملي عنابي","imageUrl":"/clothes-photos/velvet.jpg","price":"SAR 1,240"},
     {"id":"94","title":"عباءة الغروب السوداء","imageUrl":"/clothes-photos/abaya-sil.jpg","price":"SAR 1,350"},
     {"id":"91","title":"جاكيت زيتي بأزرار","imageUrl":"/clothes-photos/olive-jacket.jpg","price":"SAR 1,450"},
+    {"id":"90","title":"ترنش وردي بحزام","imageUrl":"/clothes-photos/pink-trench.jpg","price":"SAR 1,090"},
     {"id":"89","title":"معطف صوف بني","imageUrl":"/clothes-photos/brown-coat.jpg","price":"SAR 1,890"},
     {"id":"88","title":"جاكيت جملي بفرو صناعي","imageUrl":"/clothes-photos/fur-jacket.jpg","price":"SAR 690","sale":{"was":"SAR 860","now":"SAR 690","percentOff":20}},
+    {"id":"87","title":"معطف تيدي برتقالي","imageUrl":"/clothes-photos/orange-coat.jpg","price":"SAR 1,090"},
     {"id":"86","title":"معطف صوف أسود","imageUrl":"/clothes-photos/black-coat.jpg","price":"SAR 1,590"},
     {"id":"85","title":"معطف طويل داكن","imageUrl":"/clothes-photos/dark-coat.jpg","price":"SAR 1,490"},
+    {"id":"81","title":"بلوزة كريمية بكشكش","imageUrl":"/clothes-photos/turtleneck.jpg","price":"SAR 450"},
+    {"id":"76","title":"جينز واسع الساق","imageUrl":"/clothes-photos/fence-jeans.jpg","price":"SAR 380"},
     {"id":"73","title":"كعب أسود بأحزمة","imageUrl":"/clothes-photos/black-heels.jpg","price":"SAR 763","sale":{"was":"SAR 1,090","now":"SAR 763","percentOff":30}},
     {"id":"64","title":"نظارة شمسية سوداء مستديرة","imageUrl":"/clothes-photos/sunglasses.jpg","price":"SAR 448","sale":{"was":"SAR 640","now":"SAR 448","percentOff":30}}
    ]
@@ -167,6 +189,20 @@
     ["XL","100","82","106","124"]
    ],
    "unit": "cm"
+  },
+  "productPage": {
+   "id": "91",
+   "price": "SAR 1,450",
+   "images": ["/clothes-photos/olive-jacket.jpg","/clothes-photos/hero-trench.jpg"],
+   "choices": [
+    {"name":"المقاس","options":[{"label":"XS"},{"label":"S"},{"label":"M"},{"label":"L"},{"label":"XL"}],"chosen":2},
+    {"name":"اللون","options":[{"label":"زيتوني"},{"label":"أسود"}],"chosen":0}
+   ],
+   "text": ["جاكيت محدّد الشكل بصف من الأزرار في الأمام وياقة عالية."],
+   "details": [],
+   "related": ["90","89","88","87","86","85"],
+   "look": ["104","94","81","76"],
+   "returnDays": 14
   }
  },
  "tr": {
@@ -182,10 +218,14 @@
     {"id":"95","title":"Bordo kadife üstlü elbise","imageUrl":"/clothes-photos/velvet.jpg","price":"SAR 1,240"},
     {"id":"94","title":"Gün batımı siyah abaya","imageUrl":"/clothes-photos/abaya-sil.jpg","price":"SAR 1,350"},
     {"id":"91","title":"Düğmeli zeytin yeşili ceket","imageUrl":"/clothes-photos/olive-jacket.jpg","price":"SAR 1,450"},
+    {"id":"90","title":"Kemerli pembe trençkot","imageUrl":"/clothes-photos/pink-trench.jpg","price":"SAR 1,090"},
     {"id":"89","title":"Kahverengi yün kaban","imageUrl":"/clothes-photos/brown-coat.jpg","price":"SAR 1,890"},
     {"id":"88","title":"Deve tüyü suni kürk ceket","imageUrl":"/clothes-photos/fur-jacket.jpg","price":"SAR 690","sale":{"was":"SAR 860","now":"SAR 690","percentOff":20}},
+    {"id":"87","title":"Turuncu peluş kaban","imageUrl":"/clothes-photos/orange-coat.jpg","price":"SAR 1,090"},
     {"id":"86","title":"Siyah yün kaban","imageUrl":"/clothes-photos/black-coat.jpg","price":"SAR 1,590"},
     {"id":"85","title":"Uzun koyu palto","imageUrl":"/clothes-photos/dark-coat.jpg","price":"SAR 1,490"},
+    {"id":"81","title":"Fırfırlı krem bluz","imageUrl":"/clothes-photos/turtleneck.jpg","price":"SAR 450"},
+    {"id":"76","title":"Bol paça kot pantolon","imageUrl":"/clothes-photos/fence-jeans.jpg","price":"SAR 380"},
     {"id":"73","title":"Siyah bantlı topuklu","imageUrl":"/clothes-photos/black-heels.jpg","price":"SAR 763","sale":{"was":"SAR 1,090","now":"SAR 763","percentOff":30}},
     {"id":"64","title":"Yuvarlak siyah güneş gözlüğü","imageUrl":"/clothes-photos/sunglasses.jpg","price":"SAR 448","sale":{"was":"SAR 640","now":"SAR 448","percentOff":30}}
    ]
@@ -252,6 +292,20 @@
     ["XL","100","82","106","124"]
    ],
    "unit": "cm"
+  },
+  "productPage": {
+   "id": "91",
+   "price": "SAR 1,450",
+   "images": ["/clothes-photos/olive-jacket.jpg","/clothes-photos/hero-trench.jpg"],
+   "choices": [
+    {"name":"Beden","options":[{"label":"XS"},{"label":"S"},{"label":"M"},{"label":"L"},{"label":"XL"}],"chosen":2},
+    {"name":"Renk","options":[{"label":"Zeytin"},{"label":"Siyah"}],"chosen":0}
+   ],
+   "text": ["Önünde bir sıra düğme ve yüksek yakası olan formlu bir ceket."],
+   "details": [],
+   "related": ["90","89","88","87","86","85"],
+   "look": ["104","94","81","76"],
+   "returnDays": 14
   }
  }
 }

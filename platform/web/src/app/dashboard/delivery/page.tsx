@@ -16,6 +16,7 @@ import { requireClient } from "@/lib/auth/session";
 import { CATALOG_CURRENCIES, centsToDecimal, formatCents } from "@/lib/catalog/money";
 import { catalogSettings, isOwnPayment } from "@/lib/catalog/settings";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { sumFor } from "@/lib/i18n/sums";
 import { getStore } from "@/lib/data";
 import type { App } from "@/lib/data/types";
 import { zonesText } from "@/lib/delivery/forms";
@@ -198,7 +199,7 @@ export default async function DeliverySettingsPage({ searchParams }: { searchPar
                           {s.active ? null : <Badge tone="neutral">{t("delivery.hidden")}</Badge>}
                         </>
                       }
-                      meta={[s.extraCents > 0 ? `+${formatCents(s.extraCents, settings.currency, lang)}` : null, s.eta].filter(Boolean).join(" · ") || undefined}
+                      meta={[s.extraCents > 0 ? sumFor(lang, `+${formatCents(s.extraCents, settings.currency, lang)}`) : null, s.eta].filter(Boolean).join(" · ") || undefined}
                       extra={s.description ? <span className="line-clamp-1">{s.description}</span> : null}
                       actions={
                         <>

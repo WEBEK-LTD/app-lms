@@ -1,3 +1,4 @@
+import { appUrl } from "../env";
 import type { CoverView } from "./catalog";
 import { SHARED_CONTENT } from "./catalog";
 import { demoContent } from "./demo-contents";
@@ -16,6 +17,8 @@ export interface PhonesData {
   contents: Partial<Record<string, Partial<Record<string, PhoneContent>>>>;
   /** By language. */
   words: Partial<Record<string, PhoneWords>>;
+  /** 295.11 The site's address, which its own pictures' begin with in a design (phone-pictures.ts). */
+  site: string;
 }
 
 /** A page's phones: each in its own language; `langs`: in any of these, as a template's page shows its app. */
@@ -24,9 +27,14 @@ export interface PhonesShown {
   langs?: readonly string[];
 }
 
-async function contentOf(key: string, lang: string, now: Date): Promise<PhoneContent | null> {
+async function contentOf(key: string, lang: string, pages: readonly PhonePage[], now: Date): Promise<PhoneContent | null> {
   const known = lang === "ar" || lang === "tr" ? lang : "en";
-  return key === SHARED_CONTENT ? sharedSamples(known, now) : demoContent(key, known);
+  const content = await (key === SHARED_CONTENT ? sharedSamples(known, now) : demoContent(key, known));
+  if (!content) return null;
+  // 295.13 Loaded for a page that shows one alone: the app's words come with them (lib/i18n/app-strings.json).
+  const own = pages.flatMap(({ plain }) => (plain?.look === "own" && plain.id ? [plain.id] : []));
+  const screens = own.length ? (await import("./screen-samples")).screenSamples(own, key, known, now) : undefined;
+  return { ...contentFor(content, pages), ...(screens ? { screens } : {}) };
 }
 
 export async function phonesFor(shown: readonly PhonesShown[], now: Date): Promise<PhonesData> {
@@ -40,12 +48,12 @@ export async function phonesFor(shown: readonly PhonesShown[], now: Date): Promi
         byContent.set(view.content, [...(byContent.get(view.content) ?? []), { page: view.page, drawn: Boolean(view.screen?.drawing), plain: view.screen?.plain ?? null }]);
       }
     }
-  const out: PhonesData = { contents: {}, words: {} };
+  const out: PhonesData = { contents: {}, words: {}, site: appUrl() };
   for (const [lang, byContent] of pages) {
     out.words[lang] = phoneWords(lang, [...byContent.values()].flat().map((p) => p.page));
     for (const [key, drawn] of byContent) {
-      const content = await contentOf(key, lang, now);
-      if (content) (out.contents[key] ??= {})[lang] = contentFor(content, drawn);
+      const content = await contentOf(key, lang, drawn, now);
+      if (content) (out.contents[key] ??= {})[lang] = content;
     }
   }
   return out;

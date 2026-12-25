@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/api/models/models.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/gate/app_gate.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_icons.dart';
@@ -50,6 +51,14 @@ class CourseLookColors {
   /// The words and icons on the accent.
   Color get onAccent =>
       accent.computeLuminance() > 0.42 ? const Color(0xFF17120A) : Colors.white;
+
+  /// 295.10 The accent as words on the page and its cards: as it is where
+  /// it reads there (4.5:1), else darker by day and lighter by night (a
+  /// yellow price on cream went unread).
+  late final Color accentInk = readableOn(
+    accent,
+    dark ? palette.surface : palette.background,
+  );
 
   /// The accent softly, behind its icons.
   Color get accentSoft => accent.withValues(alpha: dark ? 0.18 : 0.13);
@@ -398,7 +407,8 @@ class CourseGlass extends StatelessWidget {
   final double radius;
   final EdgeInsetsGeometry padding;
 
-  /// Over a photo (white glass) rather than over the page.
+  /// Over a photo (smoked glass, so that white words read on a pale cover
+  /// too) rather than over the page.
   final bool onDark;
   final double blur;
 
@@ -406,7 +416,7 @@ class CourseGlass extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final tint = onDark
-        ? Colors.white.withValues(alpha: 0.16)
+        ? BrandColors.midnight.withValues(alpha: 0.38)
         : p.surface.withValues(alpha: p.isDark ? 0.62 : 0.74);
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
@@ -581,7 +591,7 @@ class CourseSectionTitle extends StatelessWidget {
                 height: 1.14,
                 letterSpacing: arabic ? 0 : -0.6,
                 color: p.text,
-              )
+              ).roomFor(title)
             : TextStyle(
                 fontSize: 19,
                 fontWeight: FontWeight.w800,

@@ -468,6 +468,7 @@ class QuantityControl extends StatelessWidget {
     required this.max,
     this.min = 1,
     this.compact = false,
+    this.color,
   });
 
   final int quantity;
@@ -475,6 +476,9 @@ class QuantityControl extends StatelessWidget {
   final int max;
   final ValueChanged<int> onChanged;
   final bool compact;
+
+  /// 295.10 The number's colour, over a page's own background; else the app's.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -499,7 +503,7 @@ class QuantityControl extends StatelessWidget {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: p.text,
+              color: color ?? p.text,
             ),
           ),
         ),

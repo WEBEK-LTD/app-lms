@@ -1,4 +1,5 @@
 import { entryText } from "@/lib/studio/premium-content";
+import { inkOn } from "../inks";
 import { CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
 
 /**
@@ -9,7 +10,8 @@ import { CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
  */
 export function Testimonials(p: PremiumProps) {
   const { node, dark, brand, lang, defaultLang } = p;
-  const t = tones(dark);
+  // A quote is on a card of its own: in the app's words' colour.
+  const t = tones({ ...p, color: undefined });
   const stacked = node.testimonials?.style === "stacked";
   const entries = node.entries ?? [];
   const radius = node.radius ?? 22;
@@ -26,8 +28,11 @@ export function Testimonials(p: PremiumProps) {
           const name = entryText(e, "title", lang, defaultLang);
           const stars = Math.round(e.value ?? 5);
           return (
-            <span key={i} style={{ flex: stacked ? "none" : "0 0 84%", scrollSnapAlign: "start", display: "flex", flexDirection: "column", gap: 12, padding: 18, borderRadius: radius, background: t.card, border: `1px solid ${t.edge}`, boxShadow: dark ? undefined : CARD_SHADOW, color: p.color ?? t.ink, position: "relative" }}>
-              <Icon name="format_quote" size={40} fill color={brand} style={{ position: "absolute", top: 10, insetInlineEnd: 14, opacity: 0.16 }} />
+            <span key={i} style={{ flex: stacked ? "none" : "0 0 84%", scrollSnapAlign: "start", display: "flex", flexDirection: "column", gap: 12, padding: 18, borderRadius: radius, background: t.card, border: `1px solid ${t.edge}`, boxShadow: dark ? undefined : CARD_SHADOW, color: t.ink, position: "relative" }}>
+              {/* 295.16 Placed by the card: an icon's own sides are left to right on an Arabic page too. */}
+              <span aria-hidden="true" style={{ position: "absolute", top: 10, insetInlineEnd: 14, display: "flex", opacity: 0.16 }}>
+                <Icon name="format_quote" size={40} fill color={brand} />
+              </span>
               <span role="img" aria-label={`${stars} / 5`} style={{ display: "flex", gap: 2 }}>
                 {[0, 1, 2, 3, 4].map((s) => (
                   <Icon key={s} name="star" size={18} fill color={s < stars ? t.gold : t.track} />
@@ -39,7 +44,7 @@ export function Testimonials(p: PremiumProps) {
                   // eslint-disable-next-line @next/next/no-img-element -- the owner's photo, drawn as the app draws it
                   <img src={e.image_url} alt="" style={{ width: 42, height: 42, borderRadius: 21, objectFit: "cover" }} />
                 ) : (
-                  <span aria-hidden="true" style={{ width: 42, height: 42, borderRadius: 21, background: brand, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800 }}>
+                  <span aria-hidden="true" style={{ width: 42, height: 42, borderRadius: 21, background: brand, color: inkOn(brand), display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800 }}>
                     {name.trim().charAt(0).toUpperCase() || "·"}
                   </span>
                 )}

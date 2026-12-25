@@ -383,8 +383,8 @@ function MoreBlockPreview({ block: b, theme, bold }: { block: LayoutBlock; theme
               </div>
             ) : null}
             {indicator === "count" ? (
-              <span dir="ltr" style={{ position: "absolute", insetInlineEnd: 10, top: 10, fontSize: 10, fontWeight: 700, padding: "2px 7px", borderRadius: 999, background: "rgba(14,13,36,.55)" }}>
-                1 / {count}
+              <span style={{ position: "absolute", insetInlineEnd: 10, top: 10, fontSize: 10, fontWeight: 700, padding: "2px 7px", borderRadius: 999, background: "rgba(14,13,36,.55)" }}>
+                <bdi dir="ltr">1 / {count}</bdi>
               </span>
             ) : null}
             <div style={{ fontSize: bold ? 18 : 15, fontWeight: 800, textShadow: "0 1px 3px rgba(0,0,0,.35)" }}>{first?.heading || "Slide"}</div>

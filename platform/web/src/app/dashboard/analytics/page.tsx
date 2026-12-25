@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ColumnChart, SERIES_COLORS, TrendChart } from "@/components/analytics-charts";
+import { ColumnChart, TrendChart } from "@/components/analytics-charts";
 import { BarList, DataTable, KpiTiles, percent, RetentionTiles } from "@/components/analytics-report";
 import { Icon } from "@/components/icon";
 import { EmptyState, Notice, PageHeader, Section, btn } from "@/components/ui";
 import { PageGroup } from "@/components/page-kit";
 import { ourPages } from "@/lib/agencies/current";
+import { SERIES_COLORS } from "@/lib/analytics/chart-colors";
 import { pagesText } from "@/components/pages-text";
 import { richText } from "@/i18n/rich";
 import { compactIn } from "@/lib/analytics/format";
@@ -219,7 +220,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/dashbo
           <BarList items={relabel(report.languages, text, "language")} label={t("analytics.languages")} lang={lang} />
         </Section>
         <Section id="screens" titleId="h-screens" title={t("analytics.screens")} description={t("analytics.screensText")}>
-          <BarList items={relabel(report.screens, text, "other")} label={t("analytics.screens")} valueText={(s) => short(s.value)} lang={lang} />
+          <BarList items={relabel(report.screens, text, "screen")} label={t("analytics.screens")} valueText={(s) => short(s.value)} lang={lang} />
         </Section>
       </div>
       </PageGroup>

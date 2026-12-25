@@ -6,6 +6,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/api/models/models.dart';
 import '../../../core/api/yallapp_api.dart' show MyCoursesStatus;
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/app_nav_bar.dart';
@@ -116,7 +117,7 @@ class StudioMyCourses extends ConsumerWidget {
                             fontWeight: FontWeight.w800,
                             letterSpacing: -0.3,
                             color: p.text,
-                          ),
+                          ).roomFor(myCoursesTitle(ref, context)),
                         ),
                       ),
                     if (headline != null) ...[
@@ -414,7 +415,7 @@ class _Continue extends StatelessWidget {
                                 height: 1.2,
                                 fontWeight: FontWeight.w800,
                                 color: white,
-                              ),
+                              ).roomFor(course.course.title, least: 1.35),
                             ),
                             if (next != null) ...[
                               const SizedBox(height: 6),
@@ -516,7 +517,7 @@ class _Finished extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w800,
-                      color: colors.accent,
+                      color: colors.accentInk,
                     ),
                   ),
                 )
@@ -525,7 +526,7 @@ class _Finished extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w800,
-                    color: colors.accent,
+                    color: colors.accentInk,
                   ),
                 ),
         ),
@@ -669,7 +670,7 @@ class _ListItem extends StatelessWidget {
                     fontSize: faculty ? 10.5 : 12,
                     letterSpacing: faculty ? 1.2 : 0,
                     fontWeight: FontWeight.w700,
-                    color: faculty ? colors.accent : p.textSecondary,
+                    color: faculty ? colors.accentInk : p.textSecondary,
                   ),
                 ),
               const SizedBox(height: 3),

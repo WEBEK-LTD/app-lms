@@ -12,6 +12,7 @@ import { assetUrl } from "@/lib/assets";
 import { requireClient } from "@/lib/auth/session";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
+import { sumFor } from "@/lib/i18n/sums";
 import { appUrl } from "@/lib/env";
 import { mediaLink } from "@/lib/media/files";
 import { ACTIVE_COMPLAINT, READY_REPLIES, queueTimers, refundable } from "@/lib/market/complaints";
@@ -249,10 +250,10 @@ export default async function ComplaintPage({ params, searchParams }: { params: 
           <div className="flex flex-col gap-1.5 text-[14px]">
             <span className="text-[16px] font-bold">
               {t(`market.o_${c.decision.outcome}`)}
-              {c.decision.amount ? ` · ${money(c.decision.amount)}` : ""}
+              {c.decision.amount ? ` · ${sumFor(lang, money(c.decision.amount))}` : ""}
             </span>
             {c.decision.to ? <span>{t(`market.to_${c.decision.to}`)}</span> : null}
-            {c.decision.couponCode ? <span dir="ltr">{t("market.decisionCoupon", { code: c.decision.couponCode })}</span> : null}
+            {c.decision.couponCode ? <span>{t("market.decisionCoupon", { code: `\u2066${c.decision.couponCode}\u2069` })}</span> : null}
             {c.decision.reason ? <span className="text-ink-4">{c.decision.reason}</span> : null}
             <span className="text-[12px] text-ink-4">{t("market.decided", { date: formatDateTime(c.decision.at, lang), by: c.decision.by })}</span>
           </div>
@@ -265,7 +266,7 @@ export default async function ComplaintPage({ params, searchParams }: { params: 
                 <label key={o} className="flex items-center gap-2">
                   <input type="radio" name="outcome" value={o} defaultChecked={i === 0} />
                   {t(`market.o_${o}`)}
-                  {o === "refund" ? <span className="text-ink-4">· {money(left)}</span> : null}
+                  {o === "refund" ? <span className="text-ink-4">· {sumFor(lang, money(left))}</span> : null}
                 </label>
               ))}
             </fieldset>

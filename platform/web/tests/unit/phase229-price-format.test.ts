@@ -21,7 +21,7 @@ describe("229 a price from its cheapest", () => {
     const display = { amount: "1306.40", max_amount: "1733.07", currency: "USD", formatted: "$1,306.40 – $1,733.07", rate: 0.2667, rate_date: "2026-11-24" };
     for (const [lang, text, shown] of [
       ["en", "From SAR 4,899", "From $1,306.40"],
-      ["ar", "من SAR 4,899", "من $1,306.40"],
+      ["ar", "من SAR 4,899", "من \u200e$1,306.40"],
       ["tr", "SAR 4,899 ve üzeri", "$1,306.40 ve üzeri"],
     ] as const) {
       const price = cleanPrices(range("SAR 4,899.00 – SAR 6,499.00", { ...display }), lang);

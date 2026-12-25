@@ -390,7 +390,7 @@ class _CourseProgress extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
-                    color: colors.accent,
+                    color: colors.accentInk,
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -984,7 +984,7 @@ class _LedgerLesson extends StatelessWidget {
     final l10n = context.l10n;
     final language = Localizations.localeOf(context).languageCode;
     final arabic = language == 'ar';
-    final accent = CourseLookColors.of(context, look).accent;
+    final accent = CourseLookColors.of(context, look).accentInk;
     final kicker =
         look.word('lesson_kicker', language) ?? l10n.ledgerInThisLesson;
     // 258 Its words, or only what it embeds (a page or an exam in a frame).

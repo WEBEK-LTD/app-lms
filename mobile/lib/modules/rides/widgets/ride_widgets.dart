@@ -251,11 +251,13 @@ class RideTile extends StatelessWidget {
           RideRoute(pickup: ride.pickup, dropoff: ride.dropoff),
           const SizedBox(height: 8),
           Text(
-            [
-              ride.reference,
-              dayAndTime(ride.scheduledAt ?? ride.createdAt),
-              if (ride.fareFormatted.isNotEmpty) ride.fareFormatted,
-            ].join(' · '),
+            specLine(
+              [
+                ride.reference,
+                dayAndTime(ride.scheduledAt ?? ride.createdAt),
+                if (ride.fareFormatted.isNotEmpty) ride.fareFormatted,
+              ].join(' · '),
+            ),
             style: TextStyle(fontSize: 13, color: p.textSecondary),
           ),
         ],

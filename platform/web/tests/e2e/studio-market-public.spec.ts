@@ -377,6 +377,68 @@ test("295.9 a template's phones show the demo it is made from: its products with
   await expect(v.locator("[data-stage]").getByText("Safra Bay Resort", { exact: true }).first()).toBeVisible();
   await v.goto("/ar/designers/yallapp");
   await expect(v.locator("[data-template-card] [data-studio-node]").first()).toBeVisible();
+  // 295.11 A phone is drawn once it's near the screen, its photos at the size it shows them.
+  const cards = v.locator("[data-template-card]");
+  expect(await cards.filter({ hasNot: v.locator("[data-studio-node]") }).count()).toBeGreaterThan((await cards.count()) / 2);
+  for (const card of await cards.all()) {
+    await card.locator(".mk-phone").scrollIntoViewIfNeeded();
+    await expect(card.locator("[data-studio-node]").first()).toBeVisible();
+  }
+  await expect(cards.locator('img[src*="-photos"]:not([src^="/_next/image?"])')).toHaveCount(0);
   expect(await v.locator("main").innerText()).not.toMatch(empty);
+  expect(problems).toEqual([]);
+});
+
+test("295.13 the pages of a person's own screens show a sample of them, in the phone's language, and none only that the app fills it", async ({ browser }) => {
+  const nobodys = /The app fills this page|يملأ التطبيق هذه الصفحة|Uygulama bu sayfayı kişinin/;
+  const v = await page(browser);
+  const demo = v.getByRole("dialog");
+  /** Every page of the demo, one after the other: the samples it shows. */
+  const samples = async () => {
+    const seen: string[] = [];
+    for (const name of await demo.getByRole("navigation").getByRole("button").all()) {
+      await name.click();
+      // A page Studio draws nothing of its own on starts with an empty piece, the app's screen under it.
+      await expect(demo.locator("[data-studio-node], [data-studio-screen]").filter({ visible: true }).first()).toBeVisible();
+      expect(await demo.innerText()).not.toMatch(nobodys);
+      for (const el of await demo.locator("[data-studio-screen-sample]").all()) seen.push((await el.getAttribute("data-studio-screen-sample"))!);
+    }
+    return seen;
+  };
+  await v.goto("/templates/nakhla-school-morning-edition");
+  await v.getByRole("button", { name: "Try the demo" }).first().click();
+  const school = await samples();
+  expect(new Set(school).size).toBe(25);
+  expect(school).toContain("school_homework");
+  await v.keyboard.press("Escape");
+
+  // In Turkish, a boarding pass under a bar with its name: its page has no header of its own.
+  await v.goto("/tr/templates/safra-cover-story");
+  await v.getByRole("button", { name: "Demoyu dene" }).first().click();
+  const travel = await samples();
+  expect(new Set(travel)).toEqual(new Set(["messages", "flight_fares", "price_calendar", "seat_map", "flight_extras", "boarding_pass", "manage_booking"]));
+  expect(problems).toEqual([]);
+});
+
+test("295.10 a title that fits is drawn whole, its letters' feet too; only a text with more lines than it may show is cut", async ({ browser }) => {
+  const v = await page(browser);
+  await v.goto("/ar/templates/leqaa-rose-hour");
+  const stage = v.locator("[data-stage]");
+  const title = stage.locator("[data-studio-node] > span").filter({ hasText: "تهانينا والزهور في أوجها." }).first();
+  await expect(title).toHaveCSS("overflow", "visible");
+  /** The texts with a most of lines: drawn whole, cut, and the ones drawn whole though they have more. */
+  const texts = () =>
+    stage.evaluate((el) => {
+      const all = [...el.querySelectorAll<HTMLElement>('[data-studio-node] > span[style*="line-clamp"]')].map((t) => {
+        const { overflow, lineHeight } = getComputedStyle(t);
+        return { whole: overflow === "visible", more: t.scrollHeight - t.clientHeight > 0.6 * parseFloat(lineHeight) };
+      });
+      return { whole: all.filter((t) => t.whole).length > 10, wrong: all.filter((t) => t.whole === t.more).length };
+    });
+  await expect.poll(texts).toEqual({ whole: true, wrong: 0 });
+  // A product's long name on its card's one line still ends in "…".
+  await v.goto("/templates/toota-toota-soft-pastels");
+  await expect(stage.locator("[data-studio-node]").first()).toBeVisible();
+  await expect.poll(texts).toEqual({ whole: true, wrong: 0 });
   expect(problems).toEqual([]);
 });

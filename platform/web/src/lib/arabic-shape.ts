@@ -146,6 +146,11 @@ export function shapeArabic(text: string): string {
 
 // --- The bidirectional algorithm, for a paragraph without embeddings (71: left-to-right paragraphs too).
 
+/** 295.15 The marks around a sum in an Arabic sentence (lib/i18n/sums.ts): they order what is beside them and are never drawn. */
+const LRM = "\u200e";
+const RLM = "\u200f";
+const UNSEEN = /[\u200e\u200f]/g;
+
 type BidiClass = "L" | "R" | "AL" | "EN" | "ES" | "ET" | "AN" | "CS" | "NSM" | "WS" | "ON";
 
 const ARABIC_DIGIT = /[٠-٩٫٬]/;
@@ -153,6 +158,8 @@ const EUROPEAN_DIGIT = /[0-9۰-۹]/;
 
 function classOf(c: string): BidiClass {
   if (MARK.test(c)) return "NSM";
+  if (c === LRM) return "L";
+  if (c === RLM) return "R";
   if (ARABIC_DIGIT.test(c)) return "AN";
   if (EUROPEAN_DIGIT.test(c)) return "EN";
   if (c === "،") return "CS";
@@ -270,7 +277,7 @@ function clusters(chars: string[], levels: number[]): { text: string; level: num
 /** The line's units (a letter with its marks) in visual order, left to right, with their levels. */
 function visualUnits(text: string): { text: string; level: number }[] {
   const chars = [...shapeArabic(text)];
-  const units = clusters(chars, levelsOf(chars));
+  const units = clusters(chars, levelsOf(chars)).filter((unit) => unit.text !== LRM && unit.text !== RLM);
   // L4: mirrored brackets in right-to-left runs.
   for (const unit of units) if (unit.level === 1 && MIRROR[unit.text]) unit.text = MIRROR[unit.text]!;
   // L2: from the highest level down, reverse each run at that level or higher.
@@ -296,7 +303,7 @@ const isRtl = (text: string) => [...text].some((c) => ARABIC.test(c) || classOf(
 
 /** A line as drawn left to right: Arabic shaped and in visual order, Latin and numbers reading left to right, brackets mirrored. */
 export function visualLine(text: string): string {
-  if (!isRtl(text)) return text;
+  if (!isRtl(text)) return text.replace(UNSEEN, "");
   return visualUnits(text)
     .map((u) => u.text)
     .join("");
@@ -348,8 +355,9 @@ export interface BidiRun {
  * order and unshaped; the line's direction (`base`) decides where neutral
  * characters go. The rules are `visualLine`'s (W1–W7, N0–N2, I1–I2, L2).
  * Text between LRI and PDI (`ltrSpan`: a phone number, an email, an amount)
- * reads left to right as one piece, its spaces and signs included; the marks
- * themselves aren't drawn.
+ * reads left to right as one piece, its spaces and signs included, and 295.15
+ * a sum after a left-to-right mark keeps its own order; the marks themselves
+ * aren't drawn.
  */
 export function bidiRuns(text: string, base: "rtl" | "ltr"): BidiRun[] {
   const chars: string[] = [];
@@ -367,6 +375,7 @@ export function bidiRuns(text: string, base: "rtl" | "ltr"): BidiRun[] {
   const levels = levelsOf(chars, base === "rtl" ? "R" : "L", forced);
   const runs: { text: string; level: number }[] = [];
   chars.forEach((c, i) => {
+    if (c === LRM || c === RLM) return;
     const last = runs[runs.length - 1];
     // A mark stays with its letter.
     const level = last && MARK.test(c) ? last.level : levels[i]!;

@@ -66,7 +66,7 @@ import { sourcesIn } from "@/lib/samples/lists";
 import { appShows, type SaveStatus } from "./publish-state";
 import { fitZoom, ZOOM_STEPS, zoomOf, type ZoomChoice } from "@/lib/studio/zoom";
 import { textColourFor, wordTranslations } from "@/lib/studio/new-text";
-import { nameIn, parentName } from "@/lib/studio/layer-names";
+import { nameIn, nodeNameIn, parentName } from "@/lib/studio/layer-names";
 import { designContext } from "@/lib/studio/design-language";
 import { canvasPage, pageColoursOf, withPageColour } from "@/lib/studio/page-colours";
 import { atPageLimit, newPageTitle, pageTitles, PAGE_TITLE_MAX, renamedPage } from "@/lib/studio/page-titles";
@@ -1393,7 +1393,7 @@ export function StudioEditor(props: StudioEditorProps) {
   // ——— Labels ———
 
   // 249 #31 A name Studio wrote in the dashboard's language.
-  const nodeLabel = (node: StudioNode) => (node.name ? nameIn(dashLang, node.name, app.name) : elementLabel(t, node.type, node.source ?? source));
+  const nodeLabel = (node: StudioNode) => (node.name ? nodeNameIn(dashLang, node, app.name) : elementLabel(t, node.type, node.source ?? source));
   // 132.73 The undo history in words: each step read from the draft before and after it.
   const stepLabel = (before: LayoutContent | null, after: LayoutContent): string => {
     if (!before) return t("studioKit.histStart");

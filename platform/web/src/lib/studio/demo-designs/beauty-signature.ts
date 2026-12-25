@@ -3,7 +3,7 @@ import { APP_WORDS } from "../app-words";
 import type { SectionContext, SectionInfo, SectionWord } from "../sections";
 import { idOf, screen } from "./parts";
 import { signatureScreens, type SignatureDesign } from "./signature";
-import { inked, sides, sigEntry, sigPhoto, sigTexts, signatureBar, signatureHeader, type SignatureInk } from "./food-signature-parts";
+import { inked, lowBanner, sides, sigEntry, sigPhoto, sigTexts, signatureBar, signatureHeader, type SignatureInk } from "./food-signature-parts";
 import { clothesTabs } from "./clothes-signature";
 
 /**
@@ -204,7 +204,7 @@ function heroCard(ctx: SectionContext, l: Look, photo: string, kicker: SectionWo
     height: 210,
     radius: l.look === "a" ? 24 : 20,
     background: shade,
-    scrim: { color: shade, from: 0.05, middle: 0.2, at: 45, to: 0.8 },
+    scrim: { color: shade, from: 0.08, middle: 0.46, at: 38, to: 0.82 },
     align: "end",
     padding: sides(16, 18, 16, 18),
     action: shop,
@@ -594,7 +594,7 @@ function ritualTiles(ctx: SectionContext, l: Look, tiles: readonly [string, Sect
       padding: sides(12, 12, 12, 12),
       action: shop,
       children: [
-        say(ctx, l, kicker, { size: 10.5, weight: 400 }, { ...WHITE, opacity: 0.9, max_lines: 1 }),
+        say(ctx, l, kicker, { size: 10.5, weight: 400 }, { ...WHITE, max_lines: 1 }),
         say(ctx, l, title, face(l, 16, { weight: 600 }), { ...WHITE, max_lines: 2 }),
       ],
     })),
@@ -1075,7 +1075,7 @@ export function skinQuizPage(ctx: SectionContext, l: Look): StudioPage {
 function shopTop(ctx: SectionContext, l: Look): StudioNode[] {
   return [
     { id: idOf(ctx)(), type: "categories", name: ctx.w("btCategories"), source: "products", style: "chips", padding: sides(4, 12, 4, 12) },
-    { ...heroCard(ctx, l, l.look === "a" ? "hero-cream" : "hero-lab", "btEditKicker", "btEditTitle", "btShopEdit"), height: 160, margin: sides(6, 16, 6, 16) },
+    lowBanner(heroCard(ctx, l, l.look === "a" ? "hero-cream" : "hero-lab", "btEditKicker", "btEditTitle", "btShopEdit")),
   ];
 }
 

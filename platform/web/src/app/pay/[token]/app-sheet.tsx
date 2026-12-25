@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { PayWords } from "@/lib/catalog/pay-words";
+import { fillIn } from "@/lib/i18n/sums";
 
 /**
  * 188 Stripe's PaymentSheet in the app: inside the app's own web view the
@@ -38,7 +39,7 @@ export function useAppSheet(): boolean {
   );
 }
 
-const fill = (text: string, values: Record<string, string>) => text.replace(/\{([a-z]+)\}/g, (all, name: string) => values[name] ?? all);
+const fill = (text: string, values: Record<string, string>) => fillIn(text, (name, all) => values[name] ?? all);
 
 export function AppSheet({
   token,

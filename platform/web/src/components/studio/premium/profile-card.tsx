@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { SocialNetwork } from "@/lib/pages/types";
+import { inkOn } from "../inks";
 import { CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
 
 /** Material Symbols has no brand marks: a plain icon for each network, as the app's social block draws them. */
@@ -22,24 +23,25 @@ export const SOCIAL_ICONS: Record<SocialNetwork, string> = {
  * buttons) and its social links.
  */
 export function ProfileCard(p: PremiumProps & { front: ReactNode }) {
-  const { node, dark, brand, accent, lang, defaultLang } = p;
-  const t = tones(dark);
+  const { node, dark, brand, lang, defaultLang } = p;
   const square = node.profile?.shape === "square";
   const cover = node.profile?.cover_url;
   const own = (field: "title" | "text") => (lang !== defaultLang && (node.translations?.[lang]?.[field] as string | undefined)) || node[field] || "";
   const name = own("title");
   const role = own("text");
-  const background = (dark ? (node.dark_background ?? node.background) : node.background) ?? t.card;
+  const painted = dark ? (node.dark_background ?? node.background) : node.background;
+  const t = painted ? tones(p) : tones(p).onCard;
+  const background = painted ?? t.card;
   const pad = node.padding ?? {};
   return (
-    <span data-studio-profile-card="" style={{ display: "flex", flexDirection: "column", borderRadius: node.radius ?? 26, overflow: "hidden", background, border: `1px solid ${t.edge}`, boxShadow: dark ? undefined : CARD_SHADOW, color: p.color ?? t.ink }}>
-      <span style={{ position: "relative", height: 120, background: `linear-gradient(135deg, ${brand}, ${accent ?? brand})` }}>
+    <span data-studio-profile-card="" style={{ display: "flex", flexDirection: "column", borderRadius: node.radius ?? 26, overflow: "hidden", background, border: `1px solid ${t.edge}`, boxShadow: dark ? undefined : CARD_SHADOW, color: t.ink }}>
+      <span style={{ position: "relative", height: 120, background: `linear-gradient(135deg, ${brand}, ${t.accent})` }}>
         {cover ? (
           // eslint-disable-next-line @next/next/no-img-element -- the owner's photo, drawn as the app draws it
           <img src={cover} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
         ) : null}
       </span>
-      <span style={{ alignSelf: "center", marginTop: -46, width: 92, height: 92, borderRadius: square ? 24 : 46, border: `4px solid ${background}`, background: brand, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", color: "#FFFFFF", fontSize: 32, fontWeight: 800, zIndex: 1 }}>
+      <span style={{ alignSelf: "center", marginTop: -46, width: 92, height: 92, borderRadius: square ? 24 : 46, border: `4px solid ${background}`, background: brand, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", color: inkOn(brand), fontSize: 32, fontWeight: 800, zIndex: 1 }}>
         {node.image_url ? (
           // eslint-disable-next-line @next/next/no-img-element -- the owner's photo, drawn as the app draws it
           <img src={node.image_url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />

@@ -48,7 +48,24 @@
     {"id":"429","name":"Online classes","parent_id":"427","image_url":"/crochet-photos/bunny-knit.jpg"}
    ]
   },
-  "coupons": [{"code":"GHURZA10","percentOff":10}]
+  "coupons": [{"code":"GHURZA10","percentOff":10}],
+  "productPage": {
+   "id": "466",
+   "price": "E£1,980",
+   "images": ["/crochet-photos/cozy-sweater.jpg","/crochet-photos/sweater-wood.jpg"],
+   "choices": [
+    {"name":"Size","options":[{"label":"S"},{"label":"M"},{"label":"L"}],"chosen":0},
+    {"name":"Colour","options":[{"label":"Cream"},{"label":"Oat"},{"label":"Plum"}],"chosen":0}
+   ],
+   "text": [
+    "A chunky merino cardigan crocheted in one piece, with deep pockets and wooden buttons. Made to your size in the colour you choose."
+   ],
+   "details": [],
+   "related": ["465","464","463","462","461","460"],
+   "look": [],
+   "made": "Made in 7–10 days",
+   "returnDays": 7
+  }
  },
  "ar": {
   "items": {
@@ -56,7 +73,7 @@
     {"id":"466","title":"كارديغان دفا","imageUrl":"/crochet-photos/cozy-sweater.jpg","price":"E£1,980","subtitle":"يُصنع في 7–10 أيام"},
     {"id":"465","title":"كنزة غابة الإسكندنافية","imageUrl":"/crochet-photos/green-sweater.jpg","price":"E£1,980","subtitle":"يُصنع في 8–10 أيام"},
     {"id":"464","title":"كنزة رمال الوافل","imageUrl":"/crochet-photos/sweater-shoulder.jpg","price":"E£1,390","subtitle":"يُصنع في 6–8 أيام","sale":{"was":"E£1,650","now":"E£1,390","percentOff":16}},
-    {"id":"463","title":"كارديغان حكاية السميك","imageUrl":"/crochet-photos/knit-flatlay.jpg","price":"E£2,150","subtitle":"يُصنع في 9–12 أيام"},
+    {"id":"463","title":"كارديغان حكاية السميك","imageUrl":"/crochet-photos/knit-flatlay.jpg","price":"E£2,150","subtitle":"يُصنع في 9–12 يومًا"},
     {"id":"462","title":"وشاح قرفة المضلّع","imageUrl":"/crochet-photos/red-scarf.jpg","price":"E£950","subtitle":"يُصنع في 3–4 أيام"},
     {"id":"461","title":"وشاح ليالي بالأهداب","imageUrl":"/crochet-photos/scarves-stack.jpg","price":"E£780","subtitle":"يُصنع في 3–4 أيام"},
     {"id":"460","title":"قبعة بُن بكرة الفرو","imageUrl":"/crochet-photos/beanie-girl.jpg","price":"E£520","subtitle":"يُصنع في 2–3 أيام","sale":{"was":"E£650","now":"E£520","percentOff":20}}
@@ -99,7 +116,24 @@
     {"id":"429","name":"دروس عبر الإنترنت","parent_id":"427","image_url":"/crochet-photos/bunny-knit.jpg"}
    ]
   },
-  "coupons": [{"code":"GHURZA10","percentOff":10}]
+  "coupons": [{"code":"GHURZA10","percentOff":10}],
+  "productPage": {
+   "id": "466",
+   "price": "E£1,980",
+   "images": ["/crochet-photos/cozy-sweater.jpg","/crochet-photos/sweater-wood.jpg"],
+   "choices": [
+    {"name":"المقاس","options":[{"label":"S"},{"label":"M"},{"label":"L"}],"chosen":0},
+    {"name":"اللون","options":[{"label":"كريمي"},{"label":"شوفاني"},{"label":"برقوقي"}],"chosen":0}
+   ],
+   "text": [
+    "كارديغان سميك من صوف الميرينو مصنوع بالكروشيه قطعةً واحدة، بجيوب عميقة وأزرار خشبية. يُصنع بمقاسك وباللون الذي تختاره."
+   ],
+   "details": [],
+   "related": ["465","464","463","462","461","460"],
+   "look": [],
+   "made": "يُصنع في 7–10 أيام",
+   "returnDays": 7
+  }
  },
  "tr": {
   "items": {
@@ -150,6 +184,23 @@
     {"id":"429","name":"Çevrim içi dersler","parent_id":"427","image_url":"/crochet-photos/bunny-knit.jpg"}
    ]
   },
-  "coupons": [{"code":"GHURZA10","percentOff":10}]
+  "coupons": [{"code":"GHURZA10","percentOff":10}],
+  "productPage": {
+   "id": "466",
+   "price": "E£1,980",
+   "images": ["/crochet-photos/cozy-sweater.jpg","/crochet-photos/sweater-wood.jpg"],
+   "choices": [
+    {"name":"Beden","options":[{"label":"S"},{"label":"M"},{"label":"L"}],"chosen":0},
+    {"name":"Renk","options":[{"label":"Krem"},{"label":"Yulaf"},{"label":"Mürdüm"}],"chosen":0}
+   ],
+   "text": [
+    "Tek parça halinde tığla örülmüş, derin cepli ve ahşap düğmeli kalın merinos hırka. Bedeninize göre ve seçtiğiniz renkte yapılır."
+   ],
+   "details": [],
+   "related": ["465","464","463","462","461","460"],
+   "look": [],
+   "made": "7–10 günde yapılır",
+   "returnDays": 7
+  }
  }
 }

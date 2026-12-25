@@ -1,3 +1,4 @@
+import { signLast } from "../i18n/sums";
 import type { StudioNode, Translations } from "../pages/types";
 import { currencySymbol } from "../money/currencies";
 import { APP_WORDS, type AppWord } from "./app-words";
@@ -106,7 +107,8 @@ function fareWord(word: (typeof FARE_WORDS)[number], lang: Lang, currency: strin
   const text = APP_WORDS[lang][word];
   if (currency === TEMPLATE_CURRENCY) return text;
   const sign = APP_WORDS[lang].sigCurrency;
-  return text.includes(sign) ? text.replace(sign, currencySymbol(currency, lang)) : text;
+  const own = currencySymbol(currency, lang);
+  return text.includes(sign) ? text.replace(sign, lang === "ar" ? signLast(own) : own) : text;
 }
 
 /** A text as served: these words in every language at once, none of the template's left in `translations`. */

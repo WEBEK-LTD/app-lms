@@ -2,7 +2,7 @@ import type { Action, StudioEntry, StudioFont, StudioNode, StudioPage, StudioSid
 import type { SectionContext, SectionInfo, SectionWord } from "../sections";
 import { idOf, screen } from "./parts";
 import { signatureScreens, type SignatureDesign } from "./signature";
-import { inked, sides, sigEntry, sigImage, sigPhoto, sigTexts, signatureBar, signatureHeader, type SignatureInk } from "./food-signature-parts";
+import { inked, lowBanner, sides, sigEntry, sigImage, sigPhoto, sigTexts, signatureBar, signatureHeader, type SignatureInk } from "./food-signature-parts";
 import { APP_WORDS } from "../app-words";
 import { clothesTabs, MENU_PAGE } from "./clothes-signature";
 
@@ -198,12 +198,12 @@ function heroCard(ctx: SectionContext, l: Look, photo: string, kicker: SectionWo
     height: 210,
     radius: l.look === "a" ? 26 : 20,
     background: shade,
-    scrim: { color: shade, from: 0.15, middle: 0.2, at: 45, to: 0.75 },
+    scrim: { color: shade, from: 0.12, middle: 0.46, at: 38, to: 0.8 },
     align: "end",
     padding: sides(16, 18, 16, 18),
     action: shop,
     children: [
-      say(ctx, l, kicker, { size: 11.5, weight: 600, letter_spacing: 0.4 }, { ...onPhoto, opacity: 0.92, max_lines: 1 }),
+      say(ctx, l, kicker, { size: 11.5, weight: 600, letter_spacing: 0.4 }, { ...onPhoto, max_lines: 1 }),
       say(ctx, l, title, face(l, l.look === "a" ? 24 : 23, { weight: l.look === "a" ? 700 : 600, line_height: 1.15 }), { ...onPhoto, max_lines: 2, margin: sides(6, 0, 0, 0) }),
       {
         id: id(),
@@ -639,7 +639,7 @@ function giftAssistant(ctx: SectionContext, l: Look): StudioNode[] {
           height: 132,
           radius: 0,
           background: B_TILE.day,
-          scrim: { color: "#0B0D12", from: 0, middle: 0.1, at: 45, to: 0.6 },
+          scrim: { color: "#0B0D12", from: 0, middle: 0.4, at: 40, to: 0.74 },
           align: "end",
           padding: sides(14, 16, 14, 16),
           children: [say(ctx, l, "tyGiftBKicker", { size: 12, weight: 600 }, { ...onPhoto, max_lines: 1 }), say(ctx, l, "tyGiftBTitle", face(l, 20, { weight: 600 }), { ...onPhoto, max_lines: 2, margin: sides(4, 0, 0, 0) })],
@@ -1074,7 +1074,7 @@ export function toysMenuPage(ctx: SectionContext, l: Look): StudioPage {
 function shopTop(ctx: SectionContext, l: Look): StudioNode[] {
   return [
     { id: idOf(ctx)(), type: "categories", name: ctx.w("tyCategories"), source: "products", padding: sides(4, 12, 4, 12) },
-    { ...heroCard(ctx, l, l.look === "a" ? "wooden-figures" : "globes-wide", "tyEditKicker", "tyEditTitle", "tyShopEdit"), height: 160, margin: sides(6, 16, 6, 16) },
+    lowBanner(heroCard(ctx, l, l.look === "a" ? "wooden-figures" : "globes-wide", "tyEditKicker", "tyEditTitle", "tyShopEdit")),
   ];
 }
 

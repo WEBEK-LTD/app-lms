@@ -3,8 +3,12 @@ import type { StudioHeader } from "@/lib/pages/types";
 import type { SystemLook, SystemScreenKey } from "@/lib/studio/premium-chrome";
 import type { SettingsLook } from "@/lib/studio/screens";
 import { chromeWords, type ChromeWords } from "@/lib/studio/premium-chrome-words";
-import { alpha, appPalette, contrast, luminance, mix } from "./app-screens";
+import { accountEntries, chromeDevices, chromeList, chromeNotes, settingsAlerts, type ChromeEntry } from "@/lib/studio/premium-chrome-samples";
+import { appPalette } from "./app-screens";
+import { alpha, contrast, luminance, mix, visibleOn } from "./inks";
 import { canvasPage, type PageColours } from "@/lib/studio/page-colours";
+import { leadingFor, ONE_LINE } from "./leading";
+import { Lines } from "./lines";
 
 /**
  * 130.20–130.29 Premium chrome on Studio's canvas, as the app draws it
@@ -27,7 +31,7 @@ function Icon({ name, size = 21, color, fill, flip }: { name: string; size?: num
 }
 
 /** A round glass button: on the page frosted in its colour, over a photo or the brand white glass; the bell with its dot. */
-export function GlassButton({ name, onColour, dark, accent, dot, rtl }: { name: string; onColour: boolean; dark: boolean; accent: string; dot?: boolean; rtl?: boolean }) {
+export function GlassButton({ name, onColour, dark, accent, dot, rtl, segment }: { name: string; onColour: boolean; dark: boolean; accent: string; dot?: boolean; rtl?: boolean; /** The app's darker card by night, which the button is made of. */ segment: string }) {
   const style: CSSProperties = {
     position: "relative",
     width: 38,
@@ -39,7 +43,7 @@ export function GlassButton({ name, onColour, dark, accent, dot, rtl }: { name: 
     justifyContent: "center",
     backdropFilter: "blur(16px) saturate(1.4)",
     WebkitBackdropFilter: "blur(16px) saturate(1.4)",
-    background: onColour ? "rgba(255,255,255,0.20)" : dark ? "rgba(36,34,63,0.62)" : "rgba(255,255,255,0.72)",
+    background: onColour ? "rgba(255,255,255,0.20)" : dark ? alpha(segment, 0.66) : "rgba(255,255,255,0.78)",
     border: `1px solid ${onColour ? "rgba(255,255,255,0.34)" : dark ? "rgba(255,255,255,0.10)" : "rgba(14,13,36,0.07)"}`,
     boxShadow: onColour ? "none" : dark ? "0 6px 16px rgba(0,0,0,0.30)" : "0 6px 16px rgba(14,13,36,0.08)",
     color: onColour ? "#FFFFFF" : dark ? "#F4EFE6" : "#0E0D24",
@@ -47,7 +51,7 @@ export function GlassButton({ name, onColour, dark, accent, dot, rtl }: { name: 
   return (
     <span style={style} data-chrome-button={name}>
       <Icon name={ICONS[name] ?? name} size={20} flip={name === "back" && rtl} />
-      {dot ? <span data-chrome-dot="" style={{ position: "absolute", top: 8, insetInlineEnd: 9, width: 8, height: 8, borderRadius: 4, background: accent, boxShadow: `0 0 0 2px ${onColour ? "rgba(0,0,0,0.25)" : dark ? "#24223F" : "#FFFFFF"}` }} /> : null}
+      {dot ? <span data-chrome-dot="" style={{ position: "absolute", top: 8, insetInlineEnd: 9, width: 8, height: 8, borderRadius: 4, background: accent, boxShadow: `0 0 0 2px ${onColour ? "rgba(0,0,0,0.25)" : dark ? segment : "#FFFFFF"}` }} /> : null}
     </span>
   );
 }
@@ -78,7 +82,7 @@ const SHADE = "#0E1424";
 export function PremiumHeader(props: PremiumHeaderProps) {
   const { header, dark, rtl } = props;
   const style = header.style!;
-  const p = appPalette(dark, props.brand, props.accent);
+  const p = appPalette(dark, props.brand, props.accent, props.pageColours);
   const accent = props.accent ?? "#FF5A1F";
   const page = canvasPage(dark, props.pageColours);
   const own = dark ? (header.dark_background ?? header.background) : header.background;
@@ -90,7 +94,9 @@ export function PremiumHeader(props: PremiumHeaderProps) {
   const muted = onColour ? "rgba(255,255,255,0.82)" : alpha(ink, 0.62);
   const buttons = (header.buttons ?? []).filter((b) => b !== "menu");
   const lead: string[] = [...(props.back ? ["back"] : []), ...((header.buttons ?? []).includes("menu") ? ["menu"] : [])];
-  const glass = (name: string) => <GlassButton key={name} name={name} onColour={onColour} dark={dark} accent={accent} dot={name === "notifications"} rtl={rtl} />;
+  // 295.13 By night its round buttons and its search field a step lighter than the colour the owner gave it (green on a green one), as in the app (chromeField in premium_chrome.dart).
+  const field = own && /^#[0-9a-f]{6}$/i.test(own) && luminance(own) < 0.4 ? mix(own, "#FFFFFF", 0.11) : p.segment;
+  const glass = (name: string) => <GlassButton key={name} name={name} onColour={onColour} dark={dark} accent={accent} dot={name === "notifications"} rtl={rtl} segment={field} />;
   const row = (middle: ReactNode = <span style={{ flex: 1 }} />) => (
     <div style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 40 }}>
       {lead.map(glass)}
@@ -101,7 +107,7 @@ export function PremiumHeader(props: PremiumHeaderProps) {
   // 267 The title's own face (look C's serif), as the app draws it; Arabic titles keep the app's.
   const face: CSSProperties = header.font?.family && !rtl ? { fontFamily: `'${header.font.family}', serif`, ...(header.font.weight ? { fontWeight: header.font.weight } : {}) } : {};
   const big = (size: number) => (
-    <span role="heading" aria-level={1} style={{ fontWeight: 800, fontSize: size, lineHeight: 1.12, letterSpacing: "-0.02em", color: ink, ...face }}>
+    <span role="heading" aria-level={1} style={{ fontWeight: 800, fontSize: size, lineHeight: leadingFor(1.12, props.title), letterSpacing: "-0.02em", color: ink, ...face }}>
       {props.title}
     </span>
   );
@@ -128,14 +134,14 @@ export function PremiumHeader(props: PremiumHeaderProps) {
   } else if (style === "glass") {
     body = (
       <div style={{ position: "sticky", top: 0, zIndex: 3, padding: "34px 12px 10px", background: own ? alpha(own, 0.72) : dark ? "rgba(20,18,31,0.66)" : "rgba(251,248,242,0.70)", backdropFilter: "blur(20px) saturate(1.5)", WebkitBackdropFilter: "blur(20px) saturate(1.5)", borderBottom: `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(14,13,36,0.06)"}` }}>
-        {row(<span style={{ flex: 1, minWidth: 0, fontWeight: 800, fontSize: 17, color: ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", paddingInline: 4 }}>{props.title}</span>)}
+        {row(<span style={{ ...ONE_LINE, paddingTop: "0.2em", marginTop: "-0.2em", flex: 1, fontWeight: 800, fontSize: 17, color: ink, paddingInline: 4 }}>{props.title}</span>)}
       </div>
     );
   } else if (style === "photo") {
     const cover = header.image_url ? `url("${header.image_url}") center / cover no-repeat` : `linear-gradient(135deg, ${mix(p.primary, "#000000", 0.25)}, ${p.primary} 55%, ${accent})`;
     body = (
       <div style={{ position: "relative", height: 232, background: cover, borderEndStartRadius: 26, borderEndEndRadius: 26, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-        <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.05) 38%, rgba(0,0,0,0.62) 100%)" }} />
+        <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.05) 38%, rgba(0,0,0,0.62) 100%)" }} />
         <div style={{ position: "relative", padding: "34px 14px 0" }}>{row()}</div>
         <div style={{ position: "relative", marginTop: "auto", padding: "0 18px 18px", display: "flex", flexDirection: "column" }}>
           {line ? <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: alpha(mix(accent, "#FFFFFF", 0.35), 0.95), marginBottom: 4 }}>{props.subtitle}</span> : null}
@@ -161,10 +167,10 @@ export function PremiumHeader(props: PremiumHeaderProps) {
         {lead.length ? <div style={{ position: "absolute", insetInlineStart: 20, top: 34, display: "flex", gap: 8 }}>{lead.map(glass)}</div> : null}
         <div style={{ position: "absolute", insetInlineEnd: 20, top: 34, display: "flex", gap: 8 }}>{buttons.map(round)}</div>
         <div style={{ position: "absolute", insetInlineStart: 20, insetInlineEnd: 120, bottom: 18, display: "flex", flexDirection: "column", gap: 8 }}>
-          <span style={{ fontSize: rtl ? 12.5 : 11, fontWeight: rtl ? 700 : 800, letterSpacing: rtl ? 0 : 1.6, textTransform: "uppercase", color: dateInk }}>{/* 258 Today's date, as the app shows it (a sample day). */ rtl ? "الثلاثاء ٨ ديسمبر" : "Tuesday 8 December"}</span>
-          <span role="heading" aria-level={1} style={{ fontSize: 30, lineHeight: rtl ? 1.35 : 1.08, fontWeight: 700, letterSpacing: rtl ? 0 : -1, color: ink, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+          <span style={{ fontSize: rtl ? 12.5 : 11, fontWeight: rtl ? 700 : 800, letterSpacing: rtl ? 0 : 1.6, textTransform: "uppercase", color: dateInk }}>{/* 258 Today's date, as the app shows it (a sample day). */ rtl ? "الثلاثاء 8 ديسمبر" : "Tuesday 8 December"}</span>
+          <Lines lines={2} heading={1} style={{ fontSize: 30, lineHeight: rtl ? 1.35 : 1.08, fontWeight: 700, letterSpacing: rtl ? 0 : -1, color: ink }}>
             {props.title}
-          </span>
+          </Lines>
         </div>
       </div>
     );
@@ -197,7 +203,7 @@ export function PremiumHeader(props: PremiumHeaderProps) {
       ? `linear-gradient(180deg, rgba(0,0,0,0.30), rgba(0,0,0,0.46)), url("${header.image_url}") center / cover no-repeat`
       : `radial-gradient(130% 95% at 50% -10%, ${alpha(p.primary, dark ? 0.36 : 0.2)}, transparent 62%), radial-gradient(70% 60% at 100% 0%, ${alpha(accent, dark ? 0.26 : 0.2)}, transparent 70%), ${base}`;
     const hair = <span style={{ flex: 1, height: 1, background: onPhoto ? "rgba(255,255,255,0.45)" : alpha(pInk, 0.16) }} />;
-    const petalGlass = (name: string) => <GlassButton key={name} name={name} onColour={onPhoto} dark={dark} accent={accent} dot={name === "notifications"} rtl={rtl} />;
+    const petalGlass = (name: string) => <GlassButton key={name} name={name} onColour={onPhoto} dark={dark} accent={accent} dot={name === "notifications"} rtl={rtl} segment={field} />;
     body = (
       <div style={{ position: "relative", paddingBottom: 22 }}>
         <div style={{ position: "relative", padding: "34px 14px 14px", background: wash, display: "flex", flexDirection: "column", alignItems: "stretch", gap: 6, overflow: "hidden" }}>
@@ -208,7 +214,7 @@ export function PremiumHeader(props: PremiumHeaderProps) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={props.logoUrl} alt="" style={{ height: 30, maxWidth: 150, objectFit: "contain" }} />
               ) : (
-                <span role="heading" aria-level={1} style={{ fontWeight: 600, fontSize: 27, letterSpacing: "0.01em", color: pInk, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                <span role="heading" aria-level={1} style={{ ...ONE_LINE, fontWeight: 600, fontSize: 27, letterSpacing: "0.01em", color: pInk }}>
                   {props.title}
                 </span>
               )}
@@ -244,8 +250,8 @@ export function PremiumHeader(props: PremiumHeaderProps) {
             {big(26)}
           </span>,
         )}
-        <span style={{ display: "flex", alignItems: "center", gap: 8, height: 46, borderRadius: 23, padding: "0 16px", background: dark ? "rgba(36,34,63,0.7)" : "#FFFFFF", border: `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(14,13,36,0.08)"}`, boxShadow: dark ? "none" : "0 6px 18px rgba(14,13,36,0.06)", color: alpha(ink, 0.55), fontSize: 14.5 }}>
-          <Icon name="search" size={20} color={p.primary} />
+        <span style={{ display: "flex", alignItems: "center", gap: 8, height: 46, borderRadius: 23, padding: "0 16px", background: dark ? field : "#FFFFFF", border: `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(14,13,36,0.08)"}`, boxShadow: dark ? "none" : "0 6px 18px rgba(14,13,36,0.06)", color: alpha(ink, 0.55), fontSize: 14.5 }}>
+          <Icon name="search" size={20} color={visibleOn(p.primary, dark ? field : "#FFFFFF")} />
           {props.searchWord}
         </span>
       </div>
@@ -273,13 +279,14 @@ interface Tone {
 function tint(t: Tone, i: number): string {
   const list = [t.p.primary, "#C77A12", "#2F6FDB", "#8A4FD8", "#1C9C6B", t.accent];
   const c = list[i % list.length]!;
-  return t.p.dark ? mix(c, "#FFFFFF", 0.25) : c;
+  // 295.10 A near-black second colour stands out by night too.
+  return t.p.dark ? visibleOn(mix(c, "#FFFFFF", 0.25), t.p.surface) : c;
 }
 
 function cardStyle(t: Tone): CSSProperties {
   // 131.23 The petal: soft white cards with a rose-tinted hairline and a warm shadow; by night the plum surface.
   if (t.look === "petal") return { background: t.p.surface, borderRadius: 24, border: `1px solid ${alpha(t.p.primary, t.p.dark ? 0.22 : 0.1)}`, boxShadow: t.p.dark ? "0 10px 26px rgba(0,0,0,0.35)" : `0 12px 28px ${alpha(t.p.primary, 0.1)}` };
-  if (t.look === "glass") return { background: t.p.dark ? "rgba(36,34,63,0.55)" : "rgba(255,255,255,0.62)", backdropFilter: "blur(18px) saturate(1.4)", WebkitBackdropFilter: "blur(18px) saturate(1.4)", border: `1px solid ${t.p.dark ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0.8)"}`, borderRadius: 22, boxShadow: t.p.dark ? "0 10px 26px rgba(0,0,0,0.35)" : "0 10px 26px rgba(14,13,36,0.08)" };
+  if (t.look === "glass") return { background: t.p.dark ? alpha(t.p.segment, 0.62) : "rgba(255,255,255,0.66)", backdropFilter: "blur(18px) saturate(1.4)", WebkitBackdropFilter: "blur(18px) saturate(1.4)", border: `1px solid ${t.p.dark ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0.8)"}`, borderRadius: 22, boxShadow: t.p.dark ? "0 10px 26px rgba(0,0,0,0.35)" : "0 10px 26px rgba(14,13,36,0.08)" };
   return { background: t.p.surface, borderRadius: 22, border: `1px solid ${t.p.dark ? t.p.border : "rgba(14,13,36,0.05)"}`, boxShadow: t.p.dark ? "none" : "0 8px 22px rgba(14,13,36,0.06)" };
 }
 
@@ -290,7 +297,7 @@ function Row({ t, icon, i, title, value, danger, end }: { t: Tone; icon: string;
       <span style={{ width: 34, height: 34, borderRadius: t.look === "petal" ? "13px 13px 13px 4px" : 11, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: alpha(c, t.p.dark ? 0.22 : 0.13) }}>
         <Icon name={icon} size={19} color={c} fill />
       </span>
-      <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: danger ? 650 : 550, color: danger ? t.p.danger : t.p.text, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{title}</span>
+      <span style={{ ...ONE_LINE, flex: 1, fontSize: 15, fontWeight: danger ? 650 : 550, color: danger ? t.p.danger : t.p.text }}>{title}</span>
       {value ? <span style={{ fontSize: 13.5, color: t.p.textSecondary }}>{value}</span> : null}
       {end ?? (danger ? null : <Icon name="chevron_right" size={19} color={t.p.textTertiary} flip={t.rtl} />)}
     </div>
@@ -303,9 +310,11 @@ function Group({ t, title, children }: { t: Tone; title?: string; children: Reac
       {title ? <span style={{ paddingInline: 6, fontSize: 12.5, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: t.p.textSecondary }}>{title}</span> : null}
       <div style={{ ...cardStyle(t), overflow: "hidden" }}>
         {children.map((c, i) => (
-          <div key={i} style={{ borderTop: i ? `1px solid ${t.p.divider}` : undefined, marginInlineStart: i ? 60 : 0 }}>
+          <Fragment key={i}>
+            {/* 295.10 The line starts under the words, as in the app; the row itself stays in its place. */}
+            {i ? <div aria-hidden="true" style={{ height: 1, marginInlineStart: 60, background: t.p.divider }} /> : null}
             {c}
-          </div>
+          </Fragment>
         ))}
       </div>
     </div>
@@ -320,16 +329,25 @@ function Toggle({ on, t }: { on: boolean; t: Tone }) {
   );
 }
 
-/** The hero at the top of the account: a photo or the brand under a shade, else a card in the main colour's gradient, with the person and the quick numbers. */
-function ProfileHero({ t, image }: { t: Tone; image: string | null }) {
+/** The hero at the top of the account: a photo or the brand under a shade, else a card in the main colour's gradient, with the person and the quick entries (295.10 the app's first three: a number where it has one, the shop's points, else the icon). */
+function ProfileHero({ t, image, quick }: { t: Tone; image: string | null; quick: ChromeEntry[] }) {
   const { p, w } = t;
   const gradient = `linear-gradient(140deg, ${mix(p.primary, "#000000", 0.28)}, ${p.primary} 60%, ${mix(p.primary, t.accent, 0.45)})`;
-  const stat = (n: string, label: string) => (
-    <span style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
-      <b style={{ fontSize: 18, fontWeight: 800, color: p.text }}>{n}</b>
-      <span style={{ fontSize: 12, color: p.textSecondary }}>{label}</span>
-    </span>
-  );
+  const stat = (e: ChromeEntry, i: number) => {
+    const c = tint(t, i);
+    return (
+      <span data-chrome-quick="" style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+        {e.value ? (
+          <b style={{ height: 36, display: "flex", alignItems: "center", fontSize: 19, fontWeight: 800, color: p.text }}>{e.value}</b>
+        ) : (
+          <span style={{ width: 36, height: 36, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", background: alpha(c, p.dark ? 0.22 : 0.13) }}>
+            <Icon name={e.icon} size={20} color={c} fill />
+          </span>
+        )}
+        <span style={{ ...ONE_LINE, maxWidth: "100%", paddingInline: 4, boxSizing: "border-box", fontSize: 12.5, color: p.textSecondary }}>{e.label}</span>
+      </span>
+    );
+  };
   const person = (onColour: boolean) => (
     <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
       <span style={{ width: 62, height: 62, borderRadius: 31, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: onColour ? "rgba(255,255,255,0.22)" : alpha(p.primary, 0.14), border: `2px solid ${onColour ? "rgba(255,255,255,0.7)" : alpha(p.primary, 0.3)}` }}>
@@ -337,7 +355,7 @@ function ProfileHero({ t, image }: { t: Tone; image: string | null }) {
       </span>
       <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
         <b style={{ fontSize: 20, fontWeight: 800, color: onColour ? "#FFFFFF" : p.text }}>{w.sampleName}</b>
-        <span dir="ltr" style={{ fontSize: 13, color: onColour ? "rgba(255,255,255,0.8)" : p.textSecondary, textAlign: t.rtl ? "right" : "left" }}>
+        <span dir="ltr" style={{ fontSize: 13, color: onColour ? "rgba(255,255,255,0.9)" : p.textSecondary, textAlign: t.rtl ? "right" : "left" }}>
           {w.samplePhone}
         </span>
       </span>
@@ -346,11 +364,12 @@ function ProfileHero({ t, image }: { t: Tone; image: string | null }) {
   );
   const stats = (
     <div style={{ ...cardStyle(t), display: "flex", padding: "14px 6px" }}>
-      {stat("12", w.stats[0])}
-      <span style={{ width: 1, background: p.divider }} />
-      {stat("5", w.stats[1])}
-      <span style={{ width: 1, background: p.divider }} />
-      {stat("340", w.stats[2])}
+      {quick.map((e, i) => (
+        <Fragment key={e.label}>
+          {i ? <span style={{ width: 1, background: p.divider }} /> : null}
+          {stat(e, i)}
+        </Fragment>
+      ))}
     </div>
   );
   // 131.23 The petal: the person in the middle in a double ring over a soft arch of the two colours, a floral line, the numbers hanging over its foot.
@@ -402,6 +421,8 @@ export interface SystemScreenProps {
   lang: string;
   brand: string;
   accent: string | null;
+  /** 295.10 The look's own page and card colours. */
+  pageColours?: PageColours;
   /** The `photo` look's photo; null, the brand's gradient. */
   image: string | null;
   /** The open tab's name, the screen's large title. */
@@ -412,6 +433,12 @@ export interface SystemScreenProps {
   /** 258 C Settings as picture cards (Studio › Screens), and the notifications in New and Earlier. */
   settingsLook?: SettingsLook | null;
   grouped?: boolean;
+  /** 295.10 What runs the app (lib/app/kinds.ts `engine`): its account's entries, its notices and its orders are of that kind; missing, a shop's. */
+  app?: string | null;
+  /** The app's screen the page is around: which of the app's lists it is ("my_rides"). */
+  list?: string | null;
+  /** The academy's own first course, which its notices name. */
+  course?: string | null;
 }
 
 /** 258 C Settings' cards, as mobile/lib/modules/shared/account/settings_cards.dart draws them. */
@@ -494,19 +521,110 @@ function SettingsCards({ t, look, lang }: { t: Tone; look: SettingsLook; lang: s
   );
 }
 
+/** 295.10 The settings' appearance as the app has it: its row over the three choices, the phone's own chosen. */
+function Appearance({ t }: { t: Tone }) {
+  const { p, w } = t;
+  return (
+    <div data-settings-appearance="" style={{ padding: "12px 14px 14px", display: "flex", flexDirection: "column", gap: 10 }}>
+      <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <span style={{ width: 34, height: 34, borderRadius: t.look === "petal" ? "13px 13px 13px 4px" : 11, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: alpha(tint(t, 3), p.dark ? 0.22 : 0.13) }}>
+          <Icon name="dark_mode" size={19} color={tint(t, 3)} fill />
+        </span>
+        <span style={{ fontSize: 15, fontWeight: 550, color: p.text }}>{w.appearance}</span>
+      </span>
+      <span style={{ display: "flex", padding: 4, borderRadius: 14, background: alpha(p.text, 0.06) }}>
+        {w.modes.map((mode, i) => (
+          <span key={mode} style={{ flex: 1, height: 32, borderRadius: 11, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: i ? 550 : 700, color: i ? p.textSecondary : p.text, background: i ? undefined : p.surface, boxShadow: i ? undefined : "0 2px 6px rgba(14,13,36,0.12)" }}>
+            {mode}
+          </span>
+        ))}
+      </span>
+    </div>
+  );
+}
+
+/** 295.10 The registered devices: this phone, and one that can be signed out. */
+function Devices({ t, lang }: { t: Tone; lang: string }) {
+  const { p, w } = t;
+  return (
+    <div data-chrome-devices="" style={{ padding: "8px 16px 28px", display: "flex", flexDirection: "column", gap: 12 }}>
+      <span style={{ paddingInline: 6, fontSize: 14, lineHeight: 1.5, color: p.textSecondary }}>{w.devicesNote}</span>
+      <Group t={t}>
+        {chromeDevices(lang).map((d, i) => (
+          <div key={d.name} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px" }}>
+            <span style={{ width: 34, height: 34, borderRadius: t.look === "petal" ? "13px 13px 13px 4px" : 11, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: alpha(tint(t, i), p.dark ? 0.22 : 0.13) }}>
+              <Icon name={d.icon} size={19} color={tint(t, i)} fill />
+            </span>
+            <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
+              <span style={{ fontSize: 15, fontWeight: 550, color: p.text }}>{i ? <bdi>{d.name}</bdi> : named(w.thisDevice, d.name)}</span>
+              <span style={{ fontSize: 13, color: p.textSecondary }}>{w.lastUsed.replace("{date}", d.used)}</span>
+            </span>
+            {i ? <Icon name="logout" size={20} color={p.danger} flip={t.rtl} /> : null}
+          </div>
+        ))}
+      </Group>
+    </div>
+  );
+}
+
+/** A phone's name in the app's own sentence, in its own direction. */
+function named(sentence: string, device: string): ReactNode {
+  const [before = "", after = ""] = sentence.split("{device}");
+  return (
+    <>
+      {before}
+      <bdi>{device}</bdi>
+      {after}
+    </>
+  );
+}
+
+/** 295.10 Changing the password: the one now, the new one twice, and the button. */
+function ChangePassword({ t }: { t: Tone }) {
+  const { p, w } = t;
+  return (
+    <div data-chrome-password="" style={{ padding: "8px 20px 28px", display: "flex", flexDirection: "column", gap: 14 }}>
+      <span style={{ fontSize: 14, lineHeight: 1.5, color: p.textSecondary }}>{w.passwordIntro}</span>
+      {w.passwordFields.map((label) => (
+        <span key={label} style={{ ...cardStyle(t), borderRadius: 16, height: 52, padding: "0 16px", display: "flex", alignItems: "center", gap: 10 }}>
+          <span style={{ flex: 1, fontSize: 14.5, color: p.textSecondary }}>{label}</span>
+          <Icon name="visibility" size={20} color={p.textTertiary} />
+        </span>
+      ))}
+      <span style={{ marginTop: 10, height: 52, borderRadius: 26, background: p.primary, color: p.onPrimary, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 15.5, boxShadow: `0 12px 26px ${alpha(p.primary, 0.32)}` }}>{w.rows.password}</span>
+    </div>
+  );
+}
+
+/**
+ * 295.10 What stands behind an order's state, as the app has it: green once
+ * it is over; on its way, a shop's on the second colour's light shade and a
+ * ride's, a parcel's or a meal's on the main colour's deep one
+ * (mobile/lib/core/theme/palette.dart `accentSoft`, `primarySoft`); a
+ * donation's amount on nothing.
+ */
+function stateColours(t: Tone, { list, brand }: Pick<SystemScreenProps, "list" | "brand">, done: boolean): CSSProperties {
+  const { p } = t;
+  if (list === "my_donations") return { color: p.text };
+  if (done) return { background: alpha(p.success, 0.14), color: p.success };
+  if (!list || list === "orders") return { background: alpha(t.accent, p.dark ? 0.22 : 0.14), color: p.text };
+  return { background: p.dark ? mix(p.surface, brand, 0.35) : luminance(brand) < 0.2 ? "#24223F" : mix(brand, "#000000", 0.18), color: "#FFFFFF" };
+}
+
 /** 130.21 One of the app's system screens in its premium look, as the app draws it. */
 export function SystemScreen(props: SystemScreenProps) {
-  const p = appPalette(props.dark, props.brand, props.accent);
+  const p = appPalette(props.dark, props.brand, props.accent, props.pageColours);
   const w = chromeWords(props.lang);
   const t: Tone = { p, w, look: props.look, rtl: props.lang === "ar", accent: props.accent ?? "#FF5A1F" };
-  const fallback = props.screen === "account" ? w.account : props.screen === "settings" ? w.settings : props.screen === "notifications" ? w.notifications : props.screen === "edit_profile" ? w.editProfile : w.myOrders;
+  const listed = chromeList(props.list, props.app, props.lang);
+  const fallback = props.screen === "account" ? w.account : props.list === "devices" ? w.rows.devices : props.list === "change_password" ? w.rows.password : props.screen === "settings" ? w.settings : props.screen === "notifications" ? w.notifications : props.screen === "edit_profile" ? w.editProfile : listed.title;
   const title = props.title?.trim() || fallback;
   const wash = props.look === "petal" ? `radial-gradient(120% 50% at 50% 0%, ${alpha(p.primary, p.dark ? 0.22 : 0.1)}, transparent 70%), ${p.background}` : props.look === "glass" ? `radial-gradient(120% 60% at 0% 0%, ${alpha(p.primary, p.dark ? 0.35 : 0.18)}, transparent 60%), radial-gradient(90% 50% at 100% 30%, ${alpha(t.accent, p.dark ? 0.25 : 0.14)}, transparent 60%), ${p.background}` : p.background;
   const heroFirst = props.screen === "account" && (props.look === "photo" || props.look === "brand" || props.look === "petal");
   const largeTitle = !props.hidesTitle && !heroFirst && props.look === "band" ? (
     // 258 C The title band: the screen's title large over the pale band with a hairline.
     <div data-chrome-header="band" style={{ padding: "18px 20px 24px", background: p.dark ? "#08213A" : "#EBF0F5", borderBottom: `1px solid ${alpha(p.text, 0.1)}`, marginBottom: 12 }}>
-      <span role="heading" aria-level={1} style={{ fontWeight: 700, fontSize: 38, lineHeight: 1.05, letterSpacing: -1.5, color: p.text }}>
+      <span role="heading" aria-level={1} style={{ fontWeight: 700, fontSize: 38, lineHeight: leadingFor(1.05, title), letterSpacing: -1.5, color: p.text }}>
         {title}
       </span>
     </div>
@@ -519,15 +637,26 @@ export function SystemScreen(props: SystemScreenProps) {
   ) : null;
   let body: ReactNode;
   switch (props.screen) {
-    case "account":
+    case "account": {
+      // 295.10 As the app groups them: the person's own first, what every app has, then help.
+      const mine = accountEntries(props.app, props.lang);
+      const every: ChromeEntry[] = [
+        { icon: "notifications", label: w.rows.notifications },
+        { icon: "settings", label: w.rows.settings },
+      ];
+      const quick = [...mine.filter((e) => e.value), ...mine.filter((e) => !e.value), ...every].slice(0, 3);
+      const rows = (list: ChromeEntry[], from: number) => list.map((e, i) => <Row key={e.label} t={t} icon={e.icon} i={from + i} title={e.label} value={e.value} />);
       body = (
         <>
-          <ProfileHero t={t} image={props.image} />
+          <ProfileHero t={t} image={props.image} quick={quick} />
           <div style={{ padding: "16px 16px 28px", display: "flex", flexDirection: "column", gap: 16 }}>
-            <Group t={t} title={w.general}>
-              {[<Row key="o" t={t} icon="receipt_long" i={0} title={w.rows.orders} />, <Row key="n" t={t} icon="notifications" i={1} title={w.rows.notifications} />, <Row key="s" t={t} icon="settings" i={2} title={w.rows.settings} />]}
-            </Group>
-            <Group t={t} title={w.support}>
+            {mine.length ? (
+              <Group t={t} title={w.accountAndApp}>
+                {rows(mine, 0)}
+              </Group>
+            ) : null}
+            <Group t={t}>{rows(every, mine.length)}</Group>
+            <Group t={t} title={w.rows.help}>
               {[<Row key="h" t={t} icon="help" i={3} title={w.rows.help} />, <Row key="p" t={t} icon="shield" i={4} title={w.rows.privacy} />, <Row key="t" t={t} icon="description" i={5} title={w.rows.terms} />]}
             </Group>
             <Group t={t}>{[<Row key="x" t={t} icon="logout" i={0} title={w.rows.logOut} danger />]}</Group>
@@ -535,25 +664,36 @@ export function SystemScreen(props: SystemScreenProps) {
         </>
       );
       break;
+    }
     case "settings":
-      body = props.settingsLook ? (
-        <SettingsCards t={t} look={props.settingsLook} lang={props.lang} />
-      ) : (
-        <div style={{ padding: "8px 16px 28px", display: "flex", flexDirection: "column", gap: 16 }}>
-          <Group t={t} title={w.preferences}>
-            {[<Row key="l" t={t} icon="language" i={2} title={w.rows.language} value={w.languageName} />, <Row key="d" t={t} icon="dark_mode" i={3} title={w.rows.darkMode} end={<Toggle on={p.dark} t={t} />} />, <Row key="n" t={t} icon="notifications" i={1} title={w.rows.notifications} end={<Toggle on t={t} />} />]}
-          </Group>
-          <Group t={t} title={w.account}>
-            {[<Row key="v" t={t} icon="devices" i={0} title={w.rows.devices} />, <Row key="pw" t={t} icon="lock" i={4} title={w.rows.password} />, <Row key="a" t={t} icon="info" i={5} title={w.rows.about} />]}
-          </Group>
-          <Group t={t}>{[<Row key="del" t={t} icon="delete" i={0} title={w.rows.deleteAccount} danger />]}</Group>
-        </div>
-      );
+      body =
+        props.list === "devices" ? (
+          <Devices t={t} lang={props.lang} />
+        ) : props.list === "change_password" ? (
+          <ChangePassword t={t} />
+        ) : props.settingsLook ? (
+          <SettingsCards t={t} look={props.settingsLook} lang={props.lang} />
+        ) : (
+          <div style={{ padding: "8px 16px 28px", display: "flex", flexDirection: "column", gap: 16 }}>
+            <Group t={t} title={w.display}>
+              {[<Row key="l" t={t} icon="language" i={2} title={w.rows.language} value={w.languageName} />, <Appearance key="d" t={t} />]}
+            </Group>
+            <Group t={t} title={w.rows.notifications}>
+              {settingsAlerts(props.app, props.lang).map((title, i) => (
+                <Row key={title} t={t} icon="notifications" i={i + 3} title={title} end={<Toggle on t={t} />} />
+              ))}
+            </Group>
+            <Group t={t} title={w.security}>
+              {[<Row key="v" t={t} icon="devices" i={0} title={w.rows.devices} />, <Row key="del" t={t} icon="delete" i={0} title={w.rows.deleteAccount} danger />]}
+            </Group>
+            <span style={{ textAlign: "center", fontSize: 12, color: p.textSecondary }}>{w.cards.version}</span>
+          </div>
+        );
       break;
     case "notifications":
       body = (
         <div style={{ padding: "8px 16px 28px", display: "flex", flexDirection: "column", gap: 10 }}>
-          {w.notes.map(([head, text], i) => (
+          {chromeNotes(props.app, props.lang, props.course).map(({ icon, head, text }, i) => (
             <Fragment key={i}>
             {i === 0 || (props.grouped && i === 2) ? (
               // 258 C In groups: the new ones under New, the rest under Earlier.
@@ -563,7 +703,7 @@ export function SystemScreen(props: SystemScreenProps) {
             ) : null}
             <div key={i} style={{ ...cardStyle(t), display: "flex", gap: 12, padding: 14, alignItems: "flex-start" }}>
               <span style={{ width: 40, height: 40, borderRadius: 14, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: alpha(tint(t, i), p.dark ? 0.22 : 0.13) }}>
-                <Icon name={["local_shipping", "waving_hand", "local_offer"][i]!} size={21} color={tint(t, i)} fill />
+                <Icon name={icon} size={21} color={tint(t, i)} fill />
               </span>
               <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
                 <b style={{ fontSize: 15, fontWeight: 700, color: p.text }}>{head}</b>
@@ -602,16 +742,18 @@ export function SystemScreen(props: SystemScreenProps) {
     default:
       body = (
         <div style={{ padding: "8px 16px 28px", display: "flex", flexDirection: "column", gap: 12 }}>
-          {w.orders.map((o, i) => (
+          {listed.rows.map((o, i) => (
             <div key={i} style={{ ...cardStyle(t), display: "flex", gap: 12, padding: 14, alignItems: "center" }}>
               <span style={{ width: 48, height: 48, borderRadius: 16, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: `linear-gradient(140deg, ${alpha(tint(t, i), 0.22)}, ${alpha(tint(t, i), 0.08)})` }}>
-                <Icon name={i ? "inventory_2" : "local_shipping"} size={23} color={tint(t, i)} fill />
+                <Icon name={o.icon} size={23} color={tint(t, i)} fill />
               </span>
               <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
                 <b style={{ fontSize: 15, fontWeight: 750, color: p.text }}>{o.title}</b>
                 <span style={{ fontSize: 13, color: p.textSecondary }}>{o.meta}</span>
               </span>
-              <span style={{ padding: "5px 10px", borderRadius: 999, fontSize: 12, fontWeight: 700, background: i ? alpha(p.success, 0.14) : alpha(t.accent, 0.16), color: i ? p.success : t.accent }}>{o.status}</span>
+              <span data-chrome-state="" style={{ padding: "5px 10px", borderRadius: 999, fontSize: 12, fontWeight: 700, ...stateColours(t, props, o.done) }}>
+                {o.status}
+              </span>
             </div>
           ))}
         </div>

@@ -7,6 +7,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/routing/paths.dart';
 import '../../../core/theme/app_icons.dart';
@@ -36,8 +37,8 @@ abstract final class ListingIcons {
 /// "EGP 4,250,000", "EGP 18,000 / month".
 String listingPriceText(AppLocalizations l10n, ListingPrice price) =>
     switch (price.period) {
-      RentPeriod.month => l10n.pricePerMonth(price.formatted),
-      RentPeriod.year => l10n.pricePerYear(price.formatted),
+      RentPeriod.month => l10n.pricePerMonth(isolate(price.formatted)),
+      RentPeriod.year => l10n.pricePerYear(isolate(price.formatted)),
       null => price.formatted,
     };
 

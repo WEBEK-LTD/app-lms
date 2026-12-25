@@ -4,6 +4,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../../core/api/models/models.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_theme.dart' show codeFontFamily;
+import '../../../../core/theme/palette.dart';
 import '../../../../core/theme/symbol_names.dart';
 import 'premium_shared.dart';
 
@@ -30,7 +31,7 @@ class PremiumTimeline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tones = PremiumTones.of(context, dark: dark);
+    final tones = PremiumTones.of(context, dark: dark, node: node);
     final o = node.premium ?? const StudioPremium();
     final entries = node.entries;
     final active = activeStep ?? entries.indexWhere((e) => e.highlight);
@@ -47,7 +48,7 @@ class PremiumTimeline extends StatelessWidget {
       width: 26,
       height: 26,
       decoration: BoxDecoration(
-        color: done(i) ? tones.brand : tones.card,
+        color: done(i) ? tones.brand : tones.spot,
         shape: BoxShape.circle,
         border: done(i) ? null : Border.all(color: tones.track, width: 2),
         boxShadow: i == active
@@ -67,7 +68,7 @@ class PremiumTimeline extends StatelessWidget {
                         : symbolByName(icon))
                   : Symbols.check_rounded,
               size: 16,
-              color: Colors.white,
+              color: inkOn(tones.brand),
             )
           : icon == null
           ? null
@@ -83,6 +84,7 @@ class PremiumTimeline extends StatelessWidget {
 
     Widget words(int i, StudioEntry e, {bool across = false}) {
       final card = o.activeCard && i == active && !across;
+      final on = card ? tones.onCard : tones;
       final chip = e.label ?? '';
       return Semantics(
         label: said(i),
@@ -123,7 +125,7 @@ class PremiumTimeline extends StatelessWidget {
               style: TextStyle(
                 fontSize: card ? 18 : (across ? 14 : 15),
                 fontWeight: FontWeight.w800,
-                color: tones.ink,
+                color: on.ink,
               ),
             ),
             if (card && e.value != null) ...[
@@ -135,7 +137,7 @@ class PremiumTimeline extends StatelessWidget {
                   value: (e.value!.clamp(0, 100)) / 100,
                   minHeight: 5,
                   color: tones.brand,
-                  backgroundColor: tones.track,
+                  backgroundColor: on.track,
                 ),
               ),
               const SizedBox(height: 4),
@@ -147,7 +149,7 @@ class PremiumTimeline extends StatelessWidget {
                 style: TextStyle(
                   fontSize: across ? 12 : 13,
                   height: 1.45,
-                  color: tones.muted,
+                  color: on.muted,
                 ),
               ),
             ],
@@ -182,6 +184,7 @@ class PremiumTimeline extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         if (e.icon != null) ...[
                           Icon(
@@ -194,10 +197,13 @@ class PremiumTimeline extends StatelessWidget {
                         Expanded(
                           child: Text(
                             e.title ?? '',
-                            maxLines: 1,
+                            // 295.10 Two lines where the language needs them
+                            // ("Sipariş verildi").
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 13,
+                              height: 1.25,
                               fontWeight: FontWeight.w700,
                               color: tones.ink,
                             ),

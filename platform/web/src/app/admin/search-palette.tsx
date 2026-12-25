@@ -6,6 +6,7 @@ import { manageClientAction } from "@/app/actions/admin";
 import { licenseKeyForCopyAction, searchClientsAction, type PaletteClient } from "@/app/actions/admin-search";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
+import { AVATAR_TILE } from "@/lib/admin/avatar-tiles";
 import { matchShortcuts } from "./page-shortcuts";
 
 /**
@@ -35,9 +36,6 @@ export const STATUS_PILL: Record<PaletteClient["statusTone"], string> = {
   bad: "bg-danger-bg text-danger",
   muted: "bg-line-soft text-muted",
 };
-
-/** The soft tiles behind a client's initials (the same in both themes, with dark text). */
-export const AVATAR_TILE: Record<1 | 2 | 3 | 4 | 5, string> = { 1: "bg-tile-1", 2: "bg-tile-2", 3: "bg-tile-3", 4: "bg-tile-4", 5: "bg-tile-5" };
 
 /** Remembers a client the team member opened, for "Recent clients" (this browser only). */
 export function rememberClient(id: string): void {

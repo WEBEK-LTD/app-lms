@@ -300,10 +300,10 @@
           "background": "#121212",
           "scrim": {
            "color": "#121212",
-           "from": 0.1,
-           "middle": 0.25,
-           "at": 45,
-           "to": 0.78
+           "from": 0.16,
+           "middle": 0.5,
+           "at": 34,
+           "to": 0.82
           },
           "align": "end",
           "padding": {
@@ -328,7 +328,6 @@
             },
             "color": "#FFFFFF",
             "dark_color": "#FFFFFF",
-            "opacity": 0.9,
             "max_lines": 1,
             "translations": {
              "ar": {
@@ -426,10 +425,10 @@
           "background": "#121212",
           "scrim": {
            "color": "#121212",
-           "from": 0.1,
-           "middle": 0.25,
-           "at": 45,
-           "to": 0.78
+           "from": 0.16,
+           "middle": 0.5,
+           "at": 34,
+           "to": 0.82
           },
           "align": "end",
           "padding": {
@@ -454,7 +453,6 @@
             },
             "color": "#FFFFFF",
             "dark_color": "#FFFFFF",
-            "opacity": 0.9,
             "max_lines": 1,
             "translations": {
              "ar": {
@@ -552,10 +550,10 @@
           "background": "#121212",
           "scrim": {
            "color": "#121212",
-           "from": 0.1,
-           "middle": 0.25,
-           "at": 45,
-           "to": 0.78
+           "from": 0.16,
+           "middle": 0.5,
+           "at": 34,
+           "to": 0.82
           },
           "align": "end",
           "padding": {
@@ -580,7 +578,6 @@
             },
             "color": "#FFFFFF",
             "dark_color": "#FFFFFF",
-            "opacity": 0.9,
             "max_lines": 1,
             "translations": {
              "ar": {
@@ -2124,10 +2121,10 @@
         "background": "#121212",
         "scrim": {
          "color": "#121212",
-         "from": 0.1,
-         "middle": 0.25,
-         "at": 45,
-         "to": 0.78
+         "from": 0.46,
+         "middle": 0.6,
+         "at": 34,
+         "to": 0.82
         },
         "align": "end",
         "padding": {
@@ -2152,7 +2149,6 @@
           },
           "color": "#FFFFFF",
           "dark_color": "#FFFFFF",
-          "opacity": 0.9,
           "max_lines": 1,
           "translations": {
            "ar": {

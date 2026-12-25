@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../core/api/models/models.dart';
+import '../../../../core/format/leading.dart';
+import '../../../../core/theme/palette.dart';
 import '../../../../core/theme/symbol_names.dart';
 import '../../../../core/widgets/common.dart';
 import '../page_actions.dart';
@@ -69,7 +71,7 @@ class PremiumBento extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tones = PremiumTones.of(context, dark: dark);
+    final tones = PremiumTones.of(context, dark: dark, node: node).onCard;
     final rowHeight = node.premium?.rowHeight ?? 112.0;
     final glass = node.premium?.glassCaptions ?? false;
     final columns = node.columns.clamp(1, 4);
@@ -128,8 +130,16 @@ class _Tile extends ConsumerWidget {
     final photo = e.imageUrl;
     final gradient = e.gradient;
     final filled = photo != null || gradient != null;
-    final ink = filled ? Colors.white : tones.ink;
+    final from = colorOr(gradient?.from, tones.brand);
+    final to = colorOr(gradient?.to, tones.accent);
+    // 295.10 White over a photo's shade; over a gradient what reads on it
+    // (nearer its end, where the words sit).
+    final over = photo != null || gradient == null
+        ? Colors.white
+        : inkOn(Color.lerp(from, to, 0.7)!);
+    final ink = filled ? over : tones.ink;
     final own = colorOr(e.color, tones.brand);
+    final chip = colorOr(e.color, tones.accent);
     final action = e.action;
     final large = e.size == StudioTileSize.large;
     Widget tile = Container(
@@ -140,10 +150,7 @@ class _Tile extends ConsumerWidget {
             : LinearGradient(
                 begin: AlignmentDirectional.topStart,
                 end: AlignmentDirectional.bottomEnd,
-                colors: [
-                  colorOr(gradient.from, tones.brand),
-                  colorOr(gradient.to, tones.accent),
-                ],
+                colors: [from, to],
               ),
         borderRadius: radius,
         border: filled ? null : Border.all(color: tones.edge),
@@ -176,7 +183,7 @@ class _Tile extends ConsumerWidget {
                   height: 34,
                   decoration: BoxDecoration(
                     color: filled
-                        ? Colors.white.withValues(alpha: 0.22)
+                        ? over.withValues(alpha: 0.22)
                         : own.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(11),
                   ),
@@ -184,7 +191,7 @@ class _Tile extends ConsumerWidget {
                     symbolByName(e.icon),
                     size: 19,
                     fill: 1,
-                    color: filled ? Colors.white : own,
+                    color: filled ? over : own,
                   ),
                 ),
               ),
@@ -200,15 +207,17 @@ class _Tile extends ConsumerWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: colorOr(e.color, tones.accent),
+                    color: chip,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
                     e.subtitle!,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0E0D24),
+                      color: contrastRatio(BrandColors.midnight, chip) >= 4.5
+                          ? BrandColors.midnight
+                          : BrandColors.white,
                     ),
                   ),
                 ),
@@ -246,7 +255,7 @@ class _Tile extends ConsumerWidget {
                               height: 1.2,
                               fontWeight: FontWeight.w800,
                               color: ink,
-                            ),
+                            ).roomFor(e.title, least: 1.35),
                           ),
                           if ((e.text ?? '').isNotEmpty)
                             Text(
@@ -256,7 +265,7 @@ class _Tile extends ConsumerWidget {
                               style: TextStyle(
                                 fontSize: 12,
                                 color: filled
-                                    ? Colors.white.withValues(alpha: 0.88)
+                                    ? over.withValues(alpha: 0.88)
                                     : tones.muted,
                               ),
                             ),
@@ -270,7 +279,7 @@ class _Tile extends ConsumerWidget {
                                   style: TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w800,
-                                    color: filled ? Colors.white : tones.brand,
+                                    color: filled ? over : tones.brand,
                                   ),
                                 ),
                                 const SizedBox(width: 4),
@@ -278,7 +287,7 @@ class _Tile extends ConsumerWidget {
                                 Icon(
                                   Symbols.arrow_forward_rounded,
                                   size: 15,
-                                  color: filled ? Colors.white : tones.brand,
+                                  color: filled ? over : tones.brand,
                                 ),
                               ],
                             ),
@@ -334,7 +343,7 @@ class _Tile extends ConsumerWidget {
                 height: 1.2,
                 fontWeight: FontWeight.w800,
                 color: Colors.white,
-              ),
+              ).roomFor(e.title, least: 1.35),
             ),
             if ((e.text ?? '').isNotEmpty)
               Text(

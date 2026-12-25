@@ -204,6 +204,8 @@ test("Dashboard › Analytics shows the numbers, compared and split", async () =
 
   // The chart reads out each day on keyboard focus; its numbers are also in a table.
   const chart = own.getByRole("img", { name: /Daily active users/ });
+  // 295.16 Its line is drawn in the period's colour: the page read it out of a client file and got none.
+  await expect(chart.locator("path").last()).toHaveCSS("stroke", "rgb(194, 65, 12)");
   await chart.focus();
   await expect(own.locator("[data-chart-tooltip]")).toContainText("Last 7 days");
   await own.getByText("Show as a table").click();

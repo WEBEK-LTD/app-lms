@@ -400,7 +400,7 @@ export const PRODUCT_DESCRIPTIONS: Readonly<Record<string, { ar: string; tr: str
   "MB-301": { ar: "شاشة مقاس 11″ بتردد 120 Hz وقلم في العلبة: ملاحظات ورسومات وأفلام على تابلت واحد خفيف.", tr: "120 Hz 11″ ekran ve kutudan çıkan kalem: notlar, çizimler ve filmler tek bir hafif tablette." },
   "MB-302": { ar: "تابلت رفيع بشاشة عالية الوضوح مقاس 11.5″ وأربعة مكبرات صوت، مصمم للدراسة والمسلسلات.", tr: "Keskin 11,5″ ekranlı ve dört hoparlörlü ince bir tablet; ders çalışmak ve dizi izlemek için." },
   "MB-303": { ar: "تابلت مقاس 8.7″ يدخل الحقيبة بسهولة، للقراءة والوصفات والمكالمات على الحامل.", tr: "Çantaya kolayca giren 8,7″ bir tablet; okumak, tarifler ve standında görüntülü aramalar için." },
-  "MB-401": { ar: "GPS ونبض القلب ومتابعة النوم في هيكل من الألومنيوم مقاس 44 mm، مع يومين بين كل شحنة وأخرى.", tr: "44 mm alüminyum kasada GPS, nabız ve uyku takibi; iki şarj arasında iki gün." },
+  "MB-401": { ar: "GPS ونبض القلب ومتابعة النوم في هيكل من الألومنيوم مقاس 44 مم، مع يومين بين كل شحنة وأخرى.", tr: "44 mm alüminyum kasada GPS, nabız ve uyku takibi; iki şarj arasında iki gün." },
   "MB-402": { ar: "ساعة مربعة بحواف مستديرة وسوار ناعم، مصممة لترتديها كل يوم وكل ليلة.", tr: "Yumuşak kayışlı, köşeleri yuvarlatılmış kare bir saat; her gün ve her gece takmak için." },
   "MB-403": { ar: "ساعة متينة للتنزه في الطبيعة وللبحر: GPS ثنائي النطاق وخرائط و14 يومًا بشحنة واحدة.", tr: "Doğa yürüyüşleri ve deniz için dayanıklı bir saat: çift bantlı GPS, haritalar ve tek şarjla 14 gün." },
   "MB-404": { ar: "ساعة Orbit Watch 4 بسوار رياضي يسمح بمرور الهواء، للجري والنادي الرياضي والمسبح.", tr: "Nefes alan spor kayışıyla Orbit Watch 4; koşu, spor salonu ve havuz için." },

@@ -43,7 +43,7 @@ export default async function ProductReviewsPage({ searchParams }: { searchParam
   const labels = await productLabels({ store, key: encryptionKey(), assetUrl, platformUrl: appUrl() }, app, items.map((r) => r.productId));
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
   const label: Record<ReviewFilter, string> = { all: t("shopFeatures.all"), unreplied: t("shopFeatures.withoutReply"), photos: t("shopFeatures.withPhotos"), hidden: t("shopFeatures.hidden") };
-  const number = (n: number) => new Intl.NumberFormat(lang === "ar" ? "ar-EG" : lang, { maximumFractionDigits: 1 }).format(n);
+  const number = (n: number) => new Intl.NumberFormat(lang === "ar" ? "ar-EG-u-nu-latn" : lang, { maximumFractionDigits: 1 }).format(n);
   const sr = (chunk: string) => <span className="sr-only">{chunk}</span>;
   const link = (f: ReviewFilter, p = 1) => `/dashboard/selling/reviews?filter=${f}${p > 1 ? `&page=${p}` : ""}`;
 

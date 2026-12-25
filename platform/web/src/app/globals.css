@@ -89,6 +89,16 @@
   details summary::-webkit-details-marker {
     display: none;
   }
+  /*
+   * 295.17 A name, a code or a sum reads in its own direction and stands on
+   * its row's side: a Latin name in an Arabic list stood at the far end of
+   * its row, away from its picture. A message or a review (a paragraph)
+   * keeps the side it is read from. Chrome knows the word by its older name.
+   */
+  :is(span, b, strong, bdi, a, h1, h2, h3, h4):is([dir="auto"], [dir="ltr"], bdi) {
+    text-align: -webkit-match-parent;
+    text-align: match-parent;
+  }
 }
 
 /*
@@ -126,9 +136,16 @@
   }
 }
 
+/* 295.16 A chart's two lines (components/analytics-charts.tsx): this period and the one before it, a step lighter on the dark card. */
+:root {
+  --chart-now: #c2410c;
+  --chart-before: #5b56c8;
+}
 html {
   @variant yallapp-dark {
     color-scheme: dark;
+    --chart-now: #ff5a1f;
+    --chart-before: #8f8af0;
     --color-white: #161530;
     --color-ivory: #0e0d24;
     --color-midnight: #f4efe6;
@@ -314,8 +331,8 @@ html {
 .contact-glow-account:hover {
   box-shadow: inset 0 0 0 1px #f4efe6;
 }
-main:has(> .contact-glow:last-child) + footer {
-  border-top: 1px solid #24223f;
+main > .contact-glow:last-child {
+  border-bottom: 1px solid #24223f;
 }
 @media (max-width: 640px) {
   .contact-glow {
@@ -1882,6 +1899,12 @@ details[open] > .kit-fold-body,
 }
 .material-symbols-rounded.filled {
   font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+/* 295.16 An icon given a side of its own ("me-1", "start-3") takes the page's:
+ * left to right, as its name reads, a search field's icon stood at the far end
+ * of the field on an Arabic page, and a button's icon touched its word. */
+.material-symbols-rounded:is([class*=" ms-"], [class*=" me-"], [class*=" start-"], [class*=" end-"]):dir(rtl) {
+  direction: rtl;
 }
 
 /* Form inputs from the designs. */

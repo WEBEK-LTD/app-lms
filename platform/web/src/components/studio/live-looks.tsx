@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 import type { StudioLiveLook, StudioNode } from "@/lib/pages/types";
+import { inkOn } from "./inks";
+import { ONE_LINE } from "./leading";
 
 /**
  * 130 The live cards' premium looks in the editor's phone (`live_status`
@@ -145,8 +147,8 @@ export function LiveLookCard({ node, lang, dark, brand, color }: { node: StudioN
           <span style={{ width: 10, height: 10, borderRadius: 5, background: accent }} />
         </span>
         <span style={{ flex: "1 1 auto", minWidth: 0, display: "flex", flexDirection: "column" }}>
-          <span style={{ fontSize: 14, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{f.pillTitle}</span>
-          <span style={{ fontSize: 12, color: soft, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{f.pillLine}</span>
+          <span style={{ ...ONE_LINE, fontSize: 14, fontWeight: 700 }}>{f.pillTitle}</span>
+          <span style={{ ...ONE_LINE, fontSize: 12, color: soft }}>{f.pillLine}</span>
         </span>
         <span style={{ height: 38, padding: "0 14px", borderRadius: 19, background: "#FFFFFF", color: "#10201A", display: "flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 800, flex: "none" }}>
           <span className="material-symbols-rounded" aria-hidden="true" style={{ ...ICON, fontSize: 18 }}>
@@ -192,7 +194,7 @@ export function LiveLookCard({ node, lang, dark, brand, color }: { node: StudioN
       </span>
       {minutes}
       {look === "hero" && node.icon ? (
-        <span aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 22, background: accent, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
+        <span aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 22, background: accent, color: inkOn(accent), display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
           <span className="material-symbols-rounded" style={{ ...ICON, fontSize: 22 }}>{node.icon}</span>
         </span>
       ) : null}

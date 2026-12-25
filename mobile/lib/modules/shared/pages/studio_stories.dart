@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../../core/api/models/models.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/services/data_saver.dart';
 import '../../../core/storage/local_settings.dart';
@@ -549,7 +550,7 @@ class _StudioStoryViewerState extends ConsumerState<StudioStoryViewer>
                           fontSize: 26,
                           height: 1.15,
                           fontWeight: FontWeight.w800,
-                        ),
+                        ).roomFor(story.viewerTitle),
                       ),
                     if ((story.viewerLine ?? '').isNotEmpty) ...[
                       const SizedBox(height: 6),

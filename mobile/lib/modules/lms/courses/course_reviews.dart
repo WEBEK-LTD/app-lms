@@ -135,9 +135,13 @@ class CourseReviewsTab extends ConsumerWidget {
 }
 
 class RatingSummaryCard extends StatelessWidget {
-  const RatingSummaryCard({super.key, required this.summary});
+  const RatingSummaryCard({super.key, required this.summary, this.star});
 
   final RatingSummary summary;
+
+  /// 295.10 The stars' and bars' colour where a design has its own; else the
+  /// app's.
+  final Color? star;
 
   @override
   Widget build(BuildContext context) {
@@ -157,7 +161,7 @@ class RatingSummaryCard extends StatelessWidget {
                   color: p.text,
                 ),
               ),
-              StarRow(rating: rating ?? 0, size: 16),
+              StarRow(rating: rating ?? 0, size: 16, color: star),
               const SizedBox(height: 4),
               Text(
                 context.l10n.ratingCount(summary.ratingCount),
@@ -174,6 +178,7 @@ class RatingSummaryCard extends StatelessWidget {
                     star: star,
                     count: summary.counts[star] ?? 0,
                     total: summary.ratingCount,
+                    color: this.star,
                   ),
               ],
             ),
@@ -185,11 +190,17 @@ class RatingSummaryCard extends StatelessWidget {
 }
 
 class _Bar extends StatelessWidget {
-  const _Bar({required this.star, required this.count, required this.total});
+  const _Bar({
+    required this.star,
+    required this.count,
+    required this.total,
+    this.color,
+  });
 
   final int star;
   final int count;
   final int total;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -215,7 +226,7 @@ class _Bar extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: total == 0 ? 0 : count / total,
                   minHeight: 6,
-                  color: p.star,
+                  color: color ?? p.star,
                   backgroundColor: p.divider,
                 ),
               ),

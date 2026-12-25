@@ -1,8 +1,12 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { PickableEntry } from "@/lib/hosted/pages/pickable";
+import type { PageColours } from "@/lib/studio/page-colours";
 import type { ScreenDrawing } from "@/lib/studio/screen-drawing";
 import type { AccountMenuEntry, CourseCardLook, CoursePageLook, StudioScreens } from "@/lib/studio/screens";
 import { screenWords, type ScreenWords } from "@/lib/studio/screen-words";
+import { alpha, inkOn, luminance, mix, readableOn, visibleOn } from "./inks";
+import { ONE_LINE } from "./leading";
+import { Lines } from "./lines";
 
 /**
  * 124.8 The app's own screens in Studio's canvas, as the app draws them
@@ -24,6 +28,8 @@ export interface AppScreenProps {
   /** The project's main and second colours, and its name. */
   brand: string;
   accent: string | null;
+  /** 295.10 The look's own page and card colours. */
+  pageColours?: PageColours;
   appName: string;
   /** The open tab's name, which the premium screens take as their large title. */
   tabLabel: string | null;
@@ -55,43 +61,15 @@ interface Palette {
   primary: string;
   onPrimary: string;
   placeholders: string[];
+  /** A quieter fill than the cards', and the colour of long texts. */
+  muted: string;
+  body: string;
 }
 
-function hex(c: string): [number, number, number] {
-  const m = /^#?([0-9a-f]{6})$/i.exec(c.trim());
-  const n = m ? parseInt(m[1]!, 16) : 0;
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-/** `a` towards `b` by `t` (Color.lerp). */
-export function mix(a: string, b: string, t: number): string {
-  const x = hex(a);
-  const y = hex(b);
-  return `#${x.map((v, i) => Math.round(v + (y[i]! - v) * t).toString(16).padStart(2, "0")).join("")}`;
-}
-export function alpha(c: string, a: number): string {
-  const [r, g, b] = hex(c);
-  return `rgba(${r},${g},${b},${a})`;
-}
-export function luminance(c: string): number {
-  const ch = hex(c).map((v) => {
-    const s = v / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * ch[0]! + 0.7152 * ch[1]! + 0.0722 * ch[2]!;
-}
-export function contrast(a: string, b: string): number {
-  const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
-  return (x! + 0.05) / (y! + 0.05);
-}
-/** 110 In the dark the brand colour stays when it stands out (3:1), else it is lightened. */
-function visibleOn(colour: string, on: string): string {
-  let c = colour;
-  for (let i = 0; i < 10 && contrast(c, on) < 3; i++) c = mix(c, "#FFFFFF", 0.2);
-  return c;
-}
-
-export function appPalette(dark: boolean, brand: string, accent: string | null): Palette {
-  const primary = dark ? visibleOn(brand, "#17162E") : brand;
+/** The app's colours by day or by night; 295.10 on the look's own page and cards where it sets them, as the app mixes the rest from those (`_withNight`, `_withDay` there). */
+export function appPalette(dark: boolean, brand: string, accent: string | null, colours?: PageColours | null): Palette {
+  const night = dark && colours?.dark_background ? (colours.dark_surface ?? mix(colours.dark_background, "#FFFFFF", 0.06)) : null;
+  const primary = dark ? visibleOn(brand, night ?? "#17162E") : brand;
   const onPrimary = luminance(primary) > 0.45 ? "#0E0D24" : "#FFFFFF";
   const second = accent ?? "#FF5A1F";
   if (dark) {
@@ -112,8 +90,15 @@ export function appPalette(dark: boolean, brand: string, accent: string | null):
       primary,
       onPrimary,
       placeholders: ["#3A3020", "#1E3A2E", "#2A2840", "#3A2434"],
+      muted: "#1D1C36",
+      body: "#E6E1D8",
+      ...(night
+        ? { background: colours!.dark_background!, surface: night, muted: mix(night, "#FFFFFF", 0.04), segment: mix(night, "#FFFFFF", 0.07), border: mix(night, "#FFFFFF", 0.12), divider: mix(night, "#FFFFFF", 0.07) }
+        : {}),
     };
   }
+  const day = colours?.light_background ? (colours.light_surface ?? "#FFFFFF") : null;
+  const inked = day && luminance(brand) < 0.08;
   return {
     dark,
     background: "#F4EFE6",
@@ -131,6 +116,12 @@ export function appPalette(dark: boolean, brand: string, accent: string | null):
     primary,
     onPrimary,
     placeholders: ["#F2E3C9", "#D7EBE2", "#E6E3EF", "#EEDDE8"],
+    muted: "#FAF7F1",
+    body: "#24223A",
+    ...(day
+      ? { background: colours!.light_background!, surface: day, muted: mix(day, brand, 0.03), segment: mix(colours!.light_background!, brand, 0.035), border: mix(day, brand, 0.1), divider: mix(day, brand, 0.07) }
+      : {}),
+    ...(day && inked ? { text: brand, body: mix(day, brand, 0.9), textSecondary: mix(day, brand, 0.7), textTertiary: mix(day, brand, 0.48) } : {}),
   };
 }
 
@@ -229,8 +220,7 @@ function card(p: Palette, radius = 16): CSSProperties {
   return { background: p.surface, border: `1px solid ${p.dark ? p.border : p.border}`, borderRadius: radius };
 }
 
-const clamp = (lines: number): CSSProperties => ({ display: "-webkit-box", WebkitLineClamp: lines, WebkitBoxOrient: "vertical", overflow: "hidden" });
-const one: CSSProperties = { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" };
+const one: CSSProperties = ONE_LINE;
 
 /** A price without its zero cents ("₺1,450.00" → "₺1,450"); null without one. */
 export function plainPrice(price: string | null | undefined): string | null {
@@ -255,7 +245,7 @@ interface Ctx {
 }
 
 export function AppScreen(props: AppScreenProps) {
-  const p = appPalette(props.dark, props.brand, props.accent);
+  const p = appPalette(props.dark, props.brand, props.accent, props.pageColours);
   const ctx: Ctx = { p, w: screenWords(props.lang), rtl: props.lang === "ar", props };
   const d = props.drawing;
   const body =
@@ -384,10 +374,10 @@ function Sheet({ ctx }: { ctx: Ctx }) {
       <div key={c.id} data-sheet-postcard="" style={{ display: "flex", flexDirection: "column", marginBottom: 24 }}>
         <div style={{ position: "relative" }}>
           {photo(c.imageUrl, i % 3 === 0 ? 180 : 150, 14)}
-          {tag ? <span data-sheet-tag="" style={{ position: "absolute", top: 10, insetInlineStart: 10, padding: "5px 9px", borderRadius: 9, background: onMain ? p.primary : "#FFFFFF", color: onMain ? "#FFFFFF" : p.primary, ...kicker }}>{caps(tag)}</span> : null}
+          {tag ? <span data-sheet-tag="" style={{ position: "absolute", top: 10, insetInlineStart: 10, padding: "5px 9px", borderRadius: 9, background: onMain ? p.primary : "#FFFFFF", color: onMain ? p.onPrimary : readableOn(p.primary, "#FFFFFF"), ...kicker }}>{caps(tag)}</span> : null}
           {i === 0 ? (
             <span data-sheet-enrolled="" style={{ position: "absolute", top: 10, insetInlineEnd: 10, width: 26, height: 26, borderRadius: 13, background: p.accent, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <I name="check" size={16} color="#FFFFFF" />
+              <I name="check" size={16} color={inkOn(p.accent)} />
             </span>
           ) : null}
         </div>
@@ -404,7 +394,7 @@ function Sheet({ ctx }: { ctx: Ctx }) {
       </div>
       <div style={{ marginTop: 16, height: 48, padding: 4, borderRadius: 14, background: p.dark ? "#14243A" : "#EAEFF4", display: "flex" }}>
         {[w.all, ...tags].map((name, i) => (
-          <span key={name} style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 10, fontSize: 14, fontWeight: 700, background: i === 0 ? p.primary : "transparent", color: i === 0 ? "#FFFFFF" : p.textSecondary }}>
+          <span key={name} style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 10, fontSize: 14, fontWeight: 700, background: i === 0 ? p.primary : "transparent", color: i === 0 ? p.onPrimary : p.textSecondary }}>
             {name}
           </span>
         ))}
@@ -527,7 +517,7 @@ function CourseCard({ ctx, course, index, look }: { ctx: Ctx; course: PickableEn
               {lessons ? <span style={one}>{lessons}</span> : null}
             </span>
           ) : null}
-          <span style={{ marginTop: 4, fontSize: 15, fontWeight: 700, lineHeight: 1.35, color: p.text, ...clamp(2) }}>{course.title}</span>
+          <Lines lines={2} style={{ marginTop: 4, fontSize: 15, fontWeight: 700, lineHeight: 1.35, color: p.text }}>{course.title}</Lines>
           {teacher ? (
             <span style={{ marginTop: 6, display: "flex", alignItems: "center", gap: 6 }}>
               <Avatar size={22} p={p} />
@@ -546,7 +536,7 @@ function CourseCard({ ctx, course, index, look }: { ctx: Ctx; course: PickableEn
         <Picture url={course.imageUrl} seed={index} p={p} style={{ position: "absolute", inset: 0 }} />
         <span style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.8))" }} />
         <div style={{ position: "absolute", insetInline: 14, bottom: 14, color: "#FFFFFF", display: "flex", flexDirection: "column", gap: 6 }}>
-          <span style={{ fontSize: 19, fontWeight: 800, lineHeight: 1.3, ...clamp(2) }}>{course.title}</span>
+          <Lines lines={2} style={{ fontSize: 19, fontWeight: 800, lineHeight: 1.3 }}>{course.title}</Lines>
           <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 12.5 }}>
             <span style={{ flex: 1, opacity: 0.9, ...one }}>{[teacher, lessons].filter(Boolean).join(" · ")}</span>
             {price ? <b style={{ background: "rgba(255,255,255,.95)", color: "#15131A", borderRadius: 10, padding: "5px 10px", fontSize: 13, fontWeight: 800 }}>{price}</b> : null}
@@ -560,7 +550,7 @@ function CourseCard({ ctx, course, index, look }: { ctx: Ctx; course: PickableEn
     return (
       <div style={{ ...card(p), padding: 10, display: "flex", flexDirection: "column" }}>
         <Picture url={course.imageUrl} seed={index} p={p} radius={radius} style={{ width: "100%", aspectRatio: "16 / 9" }} />
-        <span style={{ marginTop: 10, fontSize: 16, fontWeight: 700, lineHeight: 1.35, ...clamp(2) }}>{course.title}</span>
+        <Lines lines={2} style={{ marginTop: 10, fontSize: 16, fontWeight: 700, lineHeight: 1.35 }}>{course.title}</Lines>
         {teacher || lessons ? <span style={{ marginTop: 4, fontSize: 12.5, color: p.textSecondary, ...one }}>{[teacher, lessons].filter(Boolean).join(" · ")}</span> : null}
         <span style={{ marginTop: 8, display: "flex", alignItems: "center" }}>
           <span style={{ flex: 1 }}>{priceLabel()}</span>
@@ -577,7 +567,7 @@ function CourseCard({ ctx, course, index, look }: { ctx: Ctx; course: PickableEn
       <Picture url={course.imageUrl} seed={index} p={p} radius={radius} style={{ width: size, height: size }} />
       <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
         {rich && rating ? <span style={{ marginBottom: 4 }}>{rating}</span> : null}
-        <span style={{ fontSize: rich ? 16 : 15, fontWeight: 700, lineHeight: 1.4, ...clamp(2) }}>{course.title}</span>
+        <Lines lines={2} style={{ fontSize: rich ? 16 : 15, fontWeight: 700, lineHeight: 1.4 }}>{course.title}</Lines>
         {rich && teacher ? (
           <span style={{ marginTop: 6, display: "flex", alignItems: "center", gap: 6 }}>
             <Avatar size={20} p={p} />
@@ -652,7 +642,7 @@ function PremiumMyCourses({ ctx }: { ctx: Ctx }) {
               <Picture url={c.imageUrl} seed={i} p={p} radius={16} style={{ flex: "1 1 0", minHeight: 0, width: "100%" }} />
               <div style={{ marginTop: 10, display: "flex", alignItems: "flex-end", gap: 6 }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 14, fontWeight: 700, lineHeight: 1.3, ...clamp(2) }}>{c.title}</div>
+                  <Lines as="div" lines={2} style={{ fontSize: 14, fontWeight: 700, lineHeight: 1.3 }}>{c.title}</Lines>
                   <div style={{ marginTop: 3, fontSize: 11.5, color: p.textSecondary }}>{w.doneOf(pr.done, pr.total)}</div>
                 </div>
                 <Ring percent={pr.percent} p={p} />
@@ -688,7 +678,7 @@ function MyCourses({ ctx }: { ctx: Ctx }) {
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <Picture url={c.imageUrl} seed={i} p={p} radius={12} style={{ width: 64, height: 64 }} />
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.4, ...clamp(2) }}>{c.title}</div>
+                  <Lines as="div" lines={2} style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.4 }}>{c.title}</Lines>
                   <div style={{ marginTop: 4, fontSize: 12, color: p.textSecondary, ...one }}>{w.next(w.sampleLessons[i % w.sampleLessons.length]!)}</div>
                 </div>
               </div>
@@ -1021,7 +1011,7 @@ function Course({ ctx, page, premium }: { ctx: Ctx; page: CoursePageLook; premiu
                 {shows("certificate") ? <span style={{ padding: "4px 9px", borderRadius: 9, background: "rgba(255,255,255,.18)", fontSize: 11, fontWeight: 800 }}>{w.certifiedCertificate}</span> : null}
               </div>
             ) : null}
-            <div style={{ fontSize: 26, fontWeight: 800, lineHeight: 1.25, ...clamp(3) }}>{title}</div>
+            <Lines as="div" lines={3} style={{ fontSize: 26, fontWeight: 800, lineHeight: 1.25 }}>{title}</Lines>
             <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 4, fontSize: 13, fontWeight: 600, color: "rgba(255,255,255,.92)", ...one }}>
               <I name="star" size={15} color="#F5C451" fill />
               <span>{premium ? "4.9 (418)" : "4.9"}</span>

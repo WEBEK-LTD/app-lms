@@ -3,6 +3,8 @@ import type { Pickable } from "@/lib/hosted/pages/pickable";
 import type { StudioNode } from "@/lib/pages/types";
 import { APP_WORDS, type AppWordsLang } from "@/lib/studio/app-words";
 import { CLOTHES_SIZE_CHART } from "@/lib/demo/clothes";
+import { inkOn } from "./inks";
+import { leadingFor, ONE_LINE } from "./leading";
 
 /**
  * 208 Studio's canvas for the clothes type's two new elements, drawn as the
@@ -25,7 +27,8 @@ export function categoryRows(categories: readonly CanvasCategory[]): { main: Can
   return mains.map((main) => ({ main, subs: categories.filter((c) => c.parent_id === main.id) }));
 }
 
-export function CategoryMenuCanvas({ node, pickable, dark, lang, color }: { node: StudioNode; pickable: Pickable; dark: boolean; lang: string; color?: string }) {
+export function CategoryMenuCanvas({ node, pickable, dark, lang, color, brand, accent }: { node: StudioNode; pickable: Pickable; dark: boolean; lang: string; color?: string; brand: string; accent?: string | null }) {
+  const badge = accent ?? brand;
   const own = (node.source ? pickable.categories[node.source] : undefined) ?? [];
   const sample = own.length === 0;
   const rows = sample ? [1, 2, 3].map((i) => ({ main: { id: `s${i}`, name: `[${i}]` }, subs: [1, 2, 3].map((j) => ({ id: `s${i}${j}`, name: `[${i}.${j}]` })) })) : categoryRows(own);
@@ -50,16 +53,16 @@ export function CategoryMenuCanvas({ node, pickable, dark, lang, color }: { node
             ) : null}
             <span style={{ display: "flex", gap: 10, overflow: "hidden", paddingInline: 16 }}>
               <span style={{ position: "relative", flex: "0 0 auto", width: look === "lead" ? 136 : 118, height: look === "lead" ? 172 : 118, borderRadius: radius, overflow: "hidden", ...photo(main, r) }}>
-                <span style={{ position: "absolute", inset: 0, background: "linear-gradient(transparent 35%, rgba(0,0,0,0.65))" }} />
+                <span style={{ position: "absolute", inset: 0, background: look === "lead" && numbers ? "linear-gradient(rgba(0,0,0,0.6), transparent 40%, rgba(0,0,0,0.65))" : "linear-gradient(transparent 35%, rgba(0,0,0,0.65))" }} />
                 {look === "lead" && numbers ? <span style={{ position: "absolute", top: 8, insetInlineEnd: 10, color: "#FFFFFF", fontSize: 11, fontWeight: 700 }}>{no}</span> : null}
-                {look === "label" ? <span style={{ position: "absolute", top: 8, insetInlineEnd: 8, background: "#2B3FF0", color: "#FFFFFF", fontSize: 10, fontWeight: 800, padding: "2px 7px", borderRadius: 6 }}>{all}</span> : null}
-                <span style={{ position: "absolute", insetInline: 10, bottom: 10, color: "#FFFFFF", fontSize: look === "lead" ? 16 : 13, fontWeight: 800, lineHeight: 1.15 }}>{look === "lead" ? main.name : `${all} · ${main.name}`}</span>
+                {look === "label" ? <span style={{ position: "absolute", top: 8, insetInlineEnd: 8, background: badge, color: inkOn(badge), fontSize: 10, fontWeight: 800, padding: "2px 7px", borderRadius: 6 }}>{all}</span> : null}
+                <span style={{ position: "absolute", insetInline: 10, bottom: 10, color: "#FFFFFF", fontSize: look === "lead" ? 16 : 13, fontWeight: 800, lineHeight: leadingFor(1.15, `${all} ${main.name}`, 1.35) }}>{look === "lead" ? main.name : `${all} · ${main.name}`}</span>
               </span>
               {subs.map((s, i) =>
                 look === "lead" ? (
                   <span key={s.id} style={{ display: "flex", flexDirection: "column", gap: 6, flex: "0 0 auto", width: 104 }}>
                     <span style={{ width: 104, height: 134, borderRadius: radius - 4, ...photo(s, i + 1) }} />
-                    <span style={{ fontSize: 12.5, fontWeight: 600, color: ink, textAlign: "center", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.name}</span>
+                    <span style={{ ...ONE_LINE, fontSize: 12.5, fontWeight: 600, color: ink, textAlign: "center" }}>{s.name}</span>
                   </span>
                 ) : (
                   <span key={s.id} style={{ position: "relative", flex: "0 0 auto", width: 118, height: 118, borderRadius: radius, overflow: "hidden", ...photo(s, i + 1) }}>
@@ -130,7 +133,7 @@ export function DeliverySlotsCanvas({ node, pickable, dark, lang, color }: { nod
   day.setHours(12, 0, 0, 0);
   if (!shop.sameDay) day.setDate(day.getDate() + 1);
   for (let i = 0; days.length < count && i < 60; i++, day.setDate(day.getDate() + 1)) if (!shop.closedWeekdays.includes(day.getDay())) days.push(new Date(day));
-  const chip = (on: boolean): CSSProperties => ({ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2, minWidth: 56, padding: "8px 10px", borderRadius: 14, background: on ? lit : fill, color: on ? (dark ? "#141613" : "#FFFFFF") : ink, border: `1px solid ${on ? lit : "transparent"}` });
+  const chip = (on: boolean): CSSProperties => ({ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2, minWidth: 56, padding: "8px 10px", borderRadius: 14, background: on ? lit : fill, color: on ? inkOn(lit) : ink, border: `1px solid ${on ? lit : "transparent"}` });
   const words = APP_WORDS[(lang in APP_WORDS ? lang : "en") as AppWordsLang];
   return (
     <span data-studio-delivery-slots={sample ? "sample" : "shop"} style={{ display: "flex", flexDirection: "column", gap: 10, color: ink, opacity: sample ? 0.6 : 1 }}>

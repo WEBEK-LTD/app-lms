@@ -580,7 +580,7 @@
                "mirror": true,
                "icon_size": 20,
                "color": "#FFFFFF",
-               "dark_color": "#FFFFFF"
+               "dark_color": "#12181C"
               }
              ]
             }
@@ -2031,11 +2031,11 @@
     "title": "Porsche 911 Carrera 2",
     "subtitle": "1991 · 86,000 كم · 964",
     "image_url": "https://demo.yallapp.test/showroom-photos/porsche-964.jpg",
-    "price_label": "‏138,000 US$",
+    "price_label": "‏138,000 ‎US$‎‏",
     "price": {
      "amount": "138000.00",
      "currency": "USD",
-     "formatted": "‏138,000 US$"
+     "formatted": "‏138,000 ‎US$‎‏"
     },
     "badge": "مستعملة",
     "tag": "Porsche",
@@ -2056,11 +2056,11 @@
     "title": "Porsche 911 Carrera 2",
     "subtitle": "1991 · 86,000 كم · 964",
     "image_url": "https://demo.yallapp.test/showroom-photos/porsche-964.jpg",
-    "price_label": "‏138,000 US$",
+    "price_label": "‏138,000 ‎US$‎‏",
     "price": {
      "amount": "138000.00",
      "currency": "USD",
-     "formatted": "‏138,000 US$"
+     "formatted": "‏138,000 ‎US$‎‏"
     },
     "badge": "مستعملة",
     "tag": "Porsche",
@@ -2079,11 +2079,11 @@
     "title": "Mercedes-Benz CLS 400",
     "subtitle": "2018 · 61,000 كم",
     "image_url": "https://demo.yallapp.test/showroom-photos/mercedes-silhouette.jpg",
-    "price_label": "‏49,800 US$",
+    "price_label": "‏49,800 ‎US$‎‏",
     "price": {
      "amount": "49800.00",
      "currency": "USD",
-     "formatted": "‏49,800 US$"
+     "formatted": "‏49,800 ‎US$‎‏"
     },
     "badge": "مستعملة",
     "tag": "Mercedes-Benz",
@@ -2102,11 +2102,11 @@
     "title": "Chevrolet Camaro ZL1",
     "subtitle": "2024",
     "image_url": "https://demo.yallapp.test/showroom-photos/camaro.jpg",
-    "price_label": "‏99,300 US$",
+    "price_label": "‏99,300 ‎US$‎‏",
     "price": {
      "amount": "99300.00",
      "currency": "USD",
-     "formatted": "‏99,300 US$"
+     "formatted": "‏99,300 ‎US$‎‏"
     },
     "badge": "جديدة",
     "tag": "Chevrolet",
@@ -2125,11 +2125,11 @@
     "title": "Porsche 911 Carrera S",
     "subtitle": "2019 · 38,400 كم · PDK",
     "image_url": "https://demo.yallapp.test/showroom-photos/porsche-rain.jpg",
-    "price_label": "‏127,000 US$",
+    "price_label": "‏127,000 ‎US$‎‏",
     "price": {
      "amount": "127000.00",
      "currency": "USD",
-     "formatted": "‏127,000 US$"
+     "formatted": "‏127,000 ‎US$‎‏"
     },
     "badge": "مستعملة",
     "tag": "Porsche",
@@ -2148,11 +2148,11 @@
     "title": "Porsche 911 Carrera Cabriolet",
     "subtitle": "2011 · 74,000 كم",
     "image_url": "https://demo.yallapp.test/showroom-photos/porsche-yellow.jpg",
-    "price_label": "‏64,900 US$",
+    "price_label": "‏64,900 ‎US$‎‏",
     "price": {
      "amount": "64900.00",
      "currency": "USD",
-     "formatted": "‏64,900 US$"
+     "formatted": "‏64,900 ‎US$‎‏"
     },
     "badge": "مستعملة",
     "tag": "Porsche",
@@ -2171,11 +2171,11 @@
     "title": "BMW M4 Coupe",
     "subtitle": "2021 · 24,000 كم · Competition",
     "image_url": "https://demo.yallapp.test/showroom-photos/bmw-m4.jpg",
-    "price_label": "‏85,600 US$",
+    "price_label": "‏85,600 ‎US$‎‏",
     "price": {
      "amount": "85600.00",
      "currency": "USD",
-     "formatted": "‏85,600 US$"
+     "formatted": "‏85,600 ‎US$‎‏"
     },
     "badge": "مستعملة",
     "tag": "BMW",

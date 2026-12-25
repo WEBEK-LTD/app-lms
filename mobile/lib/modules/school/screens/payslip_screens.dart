@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/api/models/models.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/routing/paths.dart';
@@ -101,10 +102,10 @@ class PayslipsScreen extends ConsumerWidget {
                       padding: const EdgeInsets.only(bottom: 6),
                       child: Text(
                         l10n.payslipAdvanceLine(
-                          a.amount.formatted,
+                          isolate(a.amount.formatted),
                           payslipDay(a.givenOn),
-                          a.instalment.formatted,
-                          a.left.formatted,
+                          isolate(a.instalment.formatted),
+                          isolate(a.left.formatted),
                         ),
                         key: ValueKey('advance-${a.id}'),
                         style: TextStyle(fontSize: 14, color: p.textBody),
@@ -156,7 +157,7 @@ class _PayslipCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  l10n.payslipNetLine(slip.net.formatted),
+                  l10n.payslipNetLine(isolate(slip.net.formatted)),
                   style: TextStyle(fontSize: 13, color: p.textSecondary),
                 ),
               ],
@@ -263,20 +264,23 @@ class PayslipScreen extends ConsumerWidget {
                   children: [
                     line(l10n.payslipBase, slip.base.formatted),
                     for (final a in slip.allowances)
-                      line(a.name, '+${a.amount.formatted}'),
+                      line(a.name, ltrRun('+${a.amount.formatted}')),
                     for (final b in slip.bonuses)
-                      line(payslipLineName(l10n, b), '+${b.amount.formatted}'),
+                      line(
+                        payslipLineName(l10n, b),
+                        ltrRun('+${b.amount.formatted}'),
+                      ),
                     for (final d in slip.deductions)
                       line(
                         payslipLineName(l10n, d),
-                        '−${d.amount.formatted}',
+                        ltrRun('−${d.amount.formatted}'),
                         key: ValueKey('payslip-line-${d.source.name}'),
                       ),
                     Divider(color: p.divider, height: 18),
                     line(l10n.payslipGross, slip.gross.formatted),
                     line(
                       l10n.payslipDeductions,
-                      '−${slip.totalDeductions.formatted}',
+                      ltrRun('−${slip.totalDeductions.formatted}'),
                     ),
                     line(
                       l10n.payslipNet,

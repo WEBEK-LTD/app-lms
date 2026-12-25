@@ -28,8 +28,9 @@ describe("94.1 the plan's limits and what the app uses", () => {
   it("298 keeps each size in its own order inside an Arabic sentence", () => {
     const said = (lang: "ar" | "en") =>
       renderToStaticMarkup(UsageSection({ text: dashboardTextFor(lang), intro: "", rows: [{ key: "storage", used: 0, limit: 20 * 1024 ** 3 }], analyticsMonths: undefined, included: [], more: [], apps: [] }));
-    // Without the two marks a browser shows "GB من 20 B 0".
-    expect(said("ar")).toContain("<bdi>\u20660 B\u2069 من \u206620 GB\u2069</bdi>");
-    expect(said("en")).toContain("<bdi>0 B of 20 GB</bdi>");
+    // Without the two marks a browser shows "GB من 20 B 0"; 295.16 inside a <bdi> the line itself went from the left ("20 GB من 0 B").
+    expect(said("ar")).toContain(">\u20660 B\u2069 من \u206620 GB\u2069</span>");
+    expect(said("en")).toContain(">0 B of 20 GB</span>");
+    expect(said("ar")).not.toContain("<bdi>");
   });
 });

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
@@ -410,7 +411,7 @@ class _Day extends ConsumerWidget {
               icon: AppIcons.cash,
               title: l10n.schoolFees,
               subtitle: day.feesDue > 0
-                  ? l10n.feesDue(day.feesDueFormatted)
+                  ? l10n.feesDue(isolate(day.feesDueFormatted))
                   : null,
               onTap: () => open('fees'),
             ),
@@ -1309,7 +1310,11 @@ class PickupScreen extends ConsumerWidget {
                               if (person.relation != null ||
                                   person.phone != null)
                                 Text(
-                                  [?person.relation, ?person.phone].join(' · '),
+                                  [
+                                    ?person.relation,
+                                    if (person.phone case final phone?)
+                                      ltrRun(phone),
+                                  ].join(' · '),
                                   style: TextStyle(
                                     fontSize: 13,
                                     color: p.textSecondary,

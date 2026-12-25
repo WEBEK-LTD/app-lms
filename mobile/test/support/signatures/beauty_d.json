@@ -341,7 +341,7 @@
               "type": "button",
               "name": "Try the shade",
               "text": "Try the shade",
-              "icon": "arrow_back",
+              "icon": "arrow_forward",
               "icon_position": "end",
               "width": "hug",
               "height": 42,
