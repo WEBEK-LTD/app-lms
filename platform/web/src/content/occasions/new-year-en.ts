@@ -1,10 +1,10 @@
-import type { NewYearText } from "@/site/occasions/new-year-types";
+import type { ByChoices, NewYearText } from "@/site/occasions/new-year-types";
 
 /** 253 New Year's page in English (src/site/occasions/new-year.tsx). */
-export const NEW_YEAR_EN: NewYearText = {
+export const newYearEn = (by: ByChoices): NewYearText => ({
   navName: "New Year",
   meta: {
-    title: "New Year {year}: Yallapp Studio {plan}, {yearly}% off a year or {lifetime}% off for life",
+    title: `New Year {year}: Yallapp Studio {plan}, ${by("{yearly}% off a year or {lifetime}% off for life", "{yearly}% off a year", "{lifetime}% off the lifetime price")}`,
     description:
       "Until the end of {end}, Istanbul time: Yallapp Studio {plan} with Yalla LMS, the Yalla theme and Yalla Exams, published to the stores for you, and a website built for you in partnership with webek.org.",
     titleOver: "New Year {year} at Yallapp: the offer has ended",
@@ -12,21 +12,21 @@ export const NEW_YEAR_EN: NewYearText = {
   },
   og: {
     eyebrow: "New Year {year} · Yallapp Studio",
-    title: "{yearly}% off a year, {lifetime}% off for life",
+    title: by("{yearly}% off a year, {lifetime}% off for life", "{yearly}% off a year", "{lifetime}% off the lifetime price"),
     text: "Yallapp Studio {plan}, and a website built for you with webek.org. Until {end}.",
     titleOver: "The New Year offer has ended",
     textOver: "Yallapp Studio {plan} is at its usual price.",
   },
   hero: {
     eyebrow: "New Year {year} · Yallapp Studio {plan}",
-    title: "Yallapp's Christmas gift: 6 exclusive services, one subscription, zero extra fees",
-    lead: "Yallapp Studio {plan} with all six, and nothing more to pay when you subscribe. {yearly}% off a year, or {lifetime}% off for life.",
+    title: "Yallapp's New Year gift: 6 exclusive services, one subscription, zero extra fees",
+    lead: `Yallapp Studio {plan} with all six, and nothing more to pay when you subscribe. ${by("{yearly}% off a year, or {lifetime}% off for life.", "{yearly}% off a year.", "{lifetime}% off the lifetime price.")}`,
     services: ["Your app, designed in Yallapp Studio", "Published on Google Play and the App Store in your name", "WhatsApp CRM and automation with WABEK Business", "A website by webek.org, up to {pages} pages", "A free domain for 1 year", "50 GB SSD hosting for 1 year"],
     overTitle: "The New Year offer has ended",
     overText: "It ended at the end of {end}, Istanbul time, and its codes no longer work. Yallapp Studio {plan} is at its usual price.",
     offTitle: "The New Year offer isn't on right now",
     offText: "When it is, this page shows its prices and codes. Yallapp Studio {plan} is at its usual price.",
-    seeChoices: "See the two choices",
+    seeChoices: by("See the two choices", "See the offer"),
     seePricing: "See Yallapp Studio {plan}",
     lastDay: "The last day",
     endsAt: "Ends at 23:59:59, Istanbul time",
@@ -62,7 +62,7 @@ export const NEW_YEAR_EN: NewYearText = {
       title: "WABEK Business: WhatsApp CRM and automation",
       text: "WABEK's WhatsApp platform for your business (waabek.com), on its Business plan:",
       items: ["Campaigns, up to 1,000,000 messages a month", "A shared team inbox and CRM", "No-code chatbots and automation", "Your app's sign-in codes (OTP) by WhatsApp", "Unlimited WhatsApp numbers, 24/7 support"],
-      period: "For as long as your Yallapp plan: a year with the yearly choice, for life with the lifetime one.",
+      period: `For as long as your Yallapp plan: ${by("a year with the yearly choice, for life with the lifetime one", "a year", "for life")}.`,
       more: "What WABEK Business includes",
     },
     website: {
@@ -97,7 +97,7 @@ export const NEW_YEAR_EN: NewYearText = {
       { title: "Sign-in codes", items: ["Your app's sign-in codes (OTP) by WhatsApp", "Two-step verification and transaction confirmations"] },
       { title: "Platform", items: ["Unlimited WhatsApp numbers, on Meta's official Cloud API", "REST API and webhooks", "WordPress & WooCommerce, Wix, Zapier and WHMCS", "Advanced analytics, white label and sub-accounts", "Dedicated 24/7 support"] },
     ],
-    period: "Included for as long as your Yallapp plan: a year with the yearly choice, for life with the lifetime one.",
+    period: `Included for as long as your Yallapp plan: ${by("a year with the yearly choice, for life with the lifetime one", "a year", "for life")}.`,
   },
   savings: {
     eyebrow: "What you save",
@@ -111,9 +111,9 @@ export const NEW_YEAR_EN: NewYearText = {
     noteRate: "Dollars in pounds at today's rate.",
   },
   choices: {
-    eyebrow: "Two choices",
-    title: "A year, or for life",
-    text: "Each choice has its own code. Both are for Yallapp Studio {plan} only.",
+    eyebrow: by("Two choices", "The offer"),
+    title: by("A year, or for life", "A year at {yearly}% off", "For life at {lifetime}% off"),
+    text: by("Each choice has its own code. Both are for Yallapp Studio {plan} only.", "The code is for Yallapp Studio {plan} only."),
     yearly: "1 year",
     yearlyNote: "{yearly}% off the yearly price, with {codeYearly}",
     lifetime: "Lifetime",
@@ -138,7 +138,7 @@ export const NEW_YEAR_EN: NewYearText = {
     items: [
       { title: "Your account", text: "Create your Yallapp account, or sign in to the one you have." },
       { title: "Your Studio project", text: "Start your app in Yallapp Studio: choose its kind and a design." },
-      { title: "Pay with the code", text: "Choose a year or lifetime. The button brings you to the payment with the code already in." },
+      { title: "Pay with the code", text: by("Choose a year or lifetime. The button brings you to the payment with the code already in.", "The button brings you to the payment with the code already in.") },
       { title: "Your website", text: "Once you've paid, webek.org's team contacts you about your website." },
     ],
   },
@@ -146,10 +146,18 @@ export const NEW_YEAR_EN: NewYearText = {
     title: "The terms",
     items: [
       "For Yallapp Studio {plan} only. Not for the regular apps' plans (Starter, Growth, Pro and Business) or Studio's other plans.",
-      "{codeYearly}: {yearly}% off the 1-year price. {codeLifetime}: {lifetime}% off the lifetime price. Neither works on any other period.",
-      "Until the end of {end} (23:59:59, Istanbul time). After that the codes stop working.",
-      "Each code once per account, on the payment you make with it. A year renews at the usual price.",
-      "WABEK Business (WhatsApp campaigns, team inbox, automation and sign-in codes) is included for as long as your Yallapp plan: a year with the yearly choice, for life with the lifetime one.",
+      by(
+        "{codeYearly}: {yearly}% off the 1-year price. {codeLifetime}: {lifetime}% off the lifetime price. Neither works on any other period.",
+        "{codeYearly}: {yearly}% off the 1-year price. It doesn't work on any other period.",
+        "{codeLifetime}: {lifetime}% off the lifetime price. It doesn't work on any other period.",
+      ),
+      `Until the end of {end} (23:59:59, Istanbul time). After that the ${by("codes stop", "code stops")} working.`,
+      by(
+        "One of the two codes, once per account, on the payment you make with it. A year renews at the usual price.",
+        "The code works once per account, on the payment you make with it. A year renews at the usual price.",
+        "The code works once per account, on the payment you make with it.",
+      ),
+      `WABEK Business (WhatsApp campaigns, team inbox, automation and sign-in codes) is included for as long as your Yallapp plan: ${by("a year with the yearly choice, for life with the lifetime one", "a year", "for life")}.`,
       "The website is built for you in partnership with webek.org: its domain and hosting are free for the first year, then renew at webek.org at 50% off while you stay subscribed to Yallapp.",
       "Prices are the plan's as Yallapp sets them, charged in US dollars; the payment page shows exactly what you pay before you pay.",
     ],
@@ -157,12 +165,22 @@ export const NEW_YEAR_EN: NewYearText = {
   faq: {
     title: "Questions",
     items: [
-      { q: "Which plan is the offer for?", a: "Yallapp Studio {plan} only. The regular apps' plans and Yallapp Studio's other plans aren't part of it, and the codes don't work on them." },
-      { q: "What's the difference between the two codes?", a: "{codeYearly} takes {yearly}% off a year of Yallapp Studio {plan}. {codeLifetime} takes {lifetime}% off its lifetime price, paid once. Each works only on its own period." },
+      { q: "Which plan is the offer for?", a: `Yallapp Studio {plan} only. The regular apps' plans and Yallapp Studio's other plans aren't part of it, and the ${by("codes don't", "code doesn't")} work on them.` },
+      {
+        q: by("What's the difference between the two codes?", "What does the code do?"),
+        a: by(
+          "{codeYearly} takes {yearly}% off a year of Yallapp Studio {plan}. {codeLifetime} takes {lifetime}% off its lifetime price, paid once. Each works only on its own period.",
+          "{codeYearly} takes {yearly}% off a year of Yallapp Studio {plan}. It works only on that period.",
+          "{codeLifetime} takes {lifetime}% off the lifetime price of Yallapp Studio {plan}, paid once. It works only on that period.",
+        ),
+      },
       { q: "What is the website?", a: "A website built to your wishes in partnership with webek.org, up to {pages} pages, with a free domain and hosting for the first year. webek.org's team contacts you after you pay, and it's delivered in 3 days to 1 week, depending on the kind of business." },
       { q: "What is WABEK Business?", a: "WABEK (waabek.com) is a full WhatsApp platform for your business: bulk campaigns, a shared team inbox, no-code chatbots and automation, and your app's sign-in codes by WhatsApp. Its Business plan is included for as long as your Yallapp plan: up to 1,000,000 messages a month, unlimited WhatsApp numbers and 24/7 support." },
       { q: "When does the offer end?", a: "At the end of {end}, at 23:59:59 Istanbul time. A payment started after that is at the usual price." },
-      { q: "Can I use a code more than once?", a: "Each code once per account. A yearly plan renews at the usual price." },
+      {
+        q: by("Can I use a code more than once?", "Can I use the code more than once?"),
+        a: by("No. Each account can use one of the two codes, once. A yearly plan renews at the usual price.", "No, once per account. A yearly plan renews at the usual price.", "No, once per account."),
+      },
       { q: "Are Yalla LMS, the Yalla theme and Yalla Exams included?", a: "Yes, as Yallapp Studio {plan} includes them. Their codes and downloads are under Downloads and codes in your dashboard." },
     ],
   },
@@ -172,4 +190,4 @@ export const NEW_YEAR_EN: NewYearText = {
     titleOver: "The New Year offer has ended",
     textOver: "Yallapp Studio {plan} is at its usual price.",
   },
-};
+});

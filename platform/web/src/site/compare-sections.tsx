@@ -234,7 +234,7 @@ export function OthersNav({ lang, current, title }: { lang: Lang; current?: stri
               }`}
             >
               {l.label}
-              <Icon name="arrow_forward" size={16} className="rtl:-scale-x-100" />
+              <Icon name="arrow_forward" size={16} />
             </Link>
           </li>
         ))}
@@ -286,7 +286,7 @@ export function Ctas({ lang, words }: { lang: Lang; words?: { tryDemo: ReactNode
       </Link>
       <Link href={localePath(lang, "/pricing")} className="flex h-[52px] items-center gap-2 rounded-xl border border-midnight px-6 font-bold text-midnight no-underline hover:bg-midnight hover:text-white">
         {t.pricing}
-        <Icon name="arrow_forward" size={18} className="rtl:-scale-x-100" />
+        <Icon name="arrow_forward" size={18} />
       </Link>
     </div>
   );

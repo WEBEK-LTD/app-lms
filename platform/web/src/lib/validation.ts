@@ -1,5 +1,6 @@
 import { createPrivateKey } from "node:crypto";
 import { z } from "zod";
+import { phoneDigits } from "./agencies/apply";
 import { rewrapPem } from "./crypto/pem";
 import { APP_TEMPLATES, RULES } from "./build-config/types";
 import { freeFont } from "./fonts/catalog";
@@ -31,7 +32,7 @@ const whatsapp = z
   .string()
   .trim()
   .min(1, "Enter your WhatsApp number.")
-  .transform((value) => value.replace(/[\s().-]/g, ""))
+  .transform(phoneDigits)
   .pipe(z.string().regex(/^\+?[1-9]\d{7,14}$/, "Enter the number with its country code, e.g. +90 5XX XXX XX XX."));
 
 const siteUrl = z

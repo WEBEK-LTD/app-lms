@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import type { SiteNavEntry } from "@/lib/site-nav";
@@ -21,6 +22,8 @@ export interface NotFoundText {
   text: string;
   home: string;
   guides: string;
+  /** The button that opens Yallapp's WhatsApp. */
+  message: ReactNode;
   legalLine: string;
   /** 292 The company that runs Yallapp (lib/company.ts). */
   company: string;
@@ -58,6 +61,7 @@ export function LocalizedNotFound({ texts }: { texts: Record<Lang, NotFoundText>
             <Link href={localePath(lang, "/docs")} className={`${btn.secondary} h-[50px] flex-[1_1_160px]`}>
               {t.guides}
             </Link>
+            {t.message}
           </div>
         </section>
       </main>

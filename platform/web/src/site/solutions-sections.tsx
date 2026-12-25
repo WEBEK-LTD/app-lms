@@ -5,6 +5,7 @@ import { DeviceFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
 import { CheckList, Comparison, MoreLink, Section, SectionTitle } from "@/components/marketing";
 import { getSiteContent } from "@/lib/content/get";
+import { capitalise } from "@/lib/seo-bot/text";
 import { STUDIO_SOLUTIONS } from "@/lib/marketing";
 import { allSolutionsFor, comparisonFor, screenAltFor, solutionFor, solutionsFor } from "@/lib/marketing-lang";
 import { fillItem } from "@/lib/site-editor/templates";
@@ -52,7 +53,8 @@ export function SolutionsKinds({ lang, w, v }: PageSectionProps) {
             href={localePath(lang, `/solutions/${s.id}`)}
             className="flex h-[50px] items-center gap-2 self-start rounded-xl bg-midnight px-5 font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
           >
-            {fillItem(v("more"), { apps: s.apps })}
+            {/* 299.8 Turkish starts with the apps' name, which is in lower case. */}
+            {capitalise(fillItem(v("more"), { apps: s.apps }), lang)}
             <Icon name="arrow_forward" size={20} />
           </Link>
         </div>
@@ -355,7 +357,7 @@ export async function SolutionDemo(props: PageSectionProps) {
           className="flex h-[50px] items-center gap-2.5 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
         >
           <Icon name="smartphone" size={20} />
-          {fillItem(v("button"), { demo: s.demo })}
+          {capitalise(fillItem(v("button"), { demo: s.demo }), lang)}
         </Link>
       </div>
     </Section>

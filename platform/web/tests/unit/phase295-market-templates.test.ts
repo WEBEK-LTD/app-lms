@@ -109,17 +109,18 @@ const LOOKS: Record<string, string> = {
   instructors: "22fbeca3125cc172",
   travel: "2a7fa6f742cf96f3",
   premium_academy: "24ba0f8b26b3a613",
-  flowers: "c84d519599a766de",
+  // 299.8 flowers, crochet, furniture and computers: a Turkish line of each now says "siz"; their versions are as they were.
+  flowers: "33c5e5ea5bb69885",
   clothes: "592a0445ad986499",
   beauty: "1126c2dbbf7915e0",
   kids: "8af03e3eddb1e982",
   toys: "96ae4513ee59063c",
   decor: "ad7de05df416d5ba",
-  crochet: "cb0a84be46b435a1",
-  furniture: "7e6bfb3d072b48d9",
+  crochet: "7c5203432a46e840",
+  furniture: "7e560f5dea83de35",
   electronics: "8414302dfe5e520d",
   mobiles: "45ff29e9dd4fff7f",
-  computers: "a50652958313ba36",
+  computers: "4146a4c8a33f1b4f",
 };
 /** Their ids alone, in the market's order. */
 const LOOKS_ORDER = "2f79c2dc59a2f0bb";

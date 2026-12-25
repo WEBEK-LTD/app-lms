@@ -14,6 +14,12 @@
 /** The address of New Year's page, in English (lib/occasions `OCCASION_TEMPLATES.new_year.slug`). */
 export const NEW_YEAR_PATH = "/new-year";
 
+/** 299.8 What the page's words speak of: both choices, or the one it shows alone (new-year-offer.ts `shownChoices`). */
+export type ShownChoices = "both" | "12" | "lifetime";
+
+/** 299.8 A text for both choices, for a year alone, and for lifetime alone (the year's words when they are the same). */
+export type ByChoices = (both: string, year: string, lifetime?: string) => string;
+
 export interface NewYearText {
   /** Its name in links, the breadcrumb and the footer ("New Year"). */
   navName: string;

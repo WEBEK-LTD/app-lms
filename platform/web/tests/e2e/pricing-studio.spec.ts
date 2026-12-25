@@ -117,7 +117,7 @@ test("the two products side by side, and one period for both: Studio's cards wit
   await expect(app).toContainText("Your website or store, turned into an app.");
   await expect(studio.getByRole("heading", { level: 2, name: "Yallapp Studio" })).toBeVisible();
   await expect(studio).toContainText("Design your app freely and run everything from Yallapp.");
-  await expect(studio).toContainText("Free design");
+  await expect(studio).toContainText("Design freely");
   for (const screen of ["store-home", "academy-home"]) await expect(app.locator(`img[src*="${screen}"]`)).toBeVisible();
   for (const screen of ["food-delivery-sig-a-home-dark", "lamha-home"]) await expect(studio.locator(`img[src*="${screen}"]`)).toBeVisible();
   // 291.2 In dollars, Egypt included.

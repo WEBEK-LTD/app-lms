@@ -8,21 +8,17 @@ import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { CurrencyNote, planLimitLinesFor, planStoresLineFor, Price, withPrice } from "@/components/plan-cards";
 import { newYearCopyFor } from "@/content/occasions";
-import { visitorPriceView } from "@/lib/billing/display";
-import { getStore } from "@/lib/data";
 import type { OccasionRecord } from "@/lib/data/types";
-import { effectivePlans } from "@/lib/entitlements";
 import { planFor, screenAltFor } from "@/lib/marketing-lang";
 import { linesBeside } from "@/lib/plan-highlights";
-import { hasFeature, planOffered, type PlanInfo, type PriceView, type SupportLevel } from "@/lib/plans";
+import { hasFeature, type PlanInfo, type PriceView, type SupportLevel } from "@/lib/plans";
 import type { JsonLd } from "@/lib/seo";
-import { yallappBilling } from "@/lib/settings/platform";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { CopyCode, NewYearCountdown } from "./new-year-client";
 import { Snow } from "./new-year-motion";
-import { newYearOccasion } from "./new-year-load";
-import { bundleCheckoutPath, bundlePrices, bundleSavings, newYearValues, planPricingPath, type BundlePrice } from "./new-year-offer";
+import { newYearOccasion, newYearPrices, newYearShown } from "./new-year-load";
+import { bundleCheckoutPath, bundleSavings, newYearValues, planPricingPath, shownChoices, type BundlePrice } from "./new-year-offer";
 import { NEW_YEAR_PATH, type NewYearText } from "./new-year-types";
 import { occasionView, percentText, type OccasionView } from "./offer";
 import { HERO_SCREENS } from "./shape";
@@ -61,16 +57,14 @@ function filler(lang: Lang, occasion: OccasionRecord, planName: string): Fill {
 }
 
 /** The page's questions and answers (and its FAQPage data); once it's over, the ones naming a code are left out. */
-export function newYearFaq(lang: Lang, occasion: OccasionRecord, planName: string, on = true): { q: string; a: string }[] {
-  const t = newYearCopyFor(lang);
-  const fill = filler(lang, occasion, planName);
+export function newYearFaq(t: NewYearText, fill: Fill, on = true): { q: string; a: string }[] {
   return t.faq.items.filter((item) => on || !/\{code(Yearly|Lifetime)\}/.test(`${item.q} ${item.a}`)).map((item) => ({ q: fill(item.q), a: fill(item.a) }));
 }
 
 export async function newYearMetadata(lang: Lang, now: Date = new Date()): Promise<Metadata> {
-  const { occasion, planName } = await newYearOccasion(now);
+  const { occasion, plan, planName } = await newYearOccasion(now);
   const view = occasionView(occasion, now);
-  const t = newYearCopyFor(lang);
+  const t = newYearCopyFor(lang, await newYearShown(occasion, plan, view.on));
   const fill = filler(lang, occasion, planName);
   return seoPageMetadata(lang, {
     title: fill(view.on ? t.meta.title : t.meta.titleOver),
@@ -549,7 +543,7 @@ export function Choices({ lang, t, fill, data, view }: { lang: Lang; t: NewYearT
   return (
     <section className="ny-section ny-choices-band" aria-labelledby="ny-choices" id="choices">
       <div className="ny-wrap">
-        <SectionHead id="ny-choices" eyebrow={c.eyebrow} title={c.title} text={fill(c.text)} />
+        <SectionHead id="ny-choices" eyebrow={c.eyebrow} title={fill(c.title)} text={fill(c.text)} />
         {data.prices.length && data.plan ? (
           <ul className="ny-choices" data-choices={data.prices.map((p) => p.key).join(" ")}>
             {data.prices.map((p) => {
@@ -840,11 +834,10 @@ export function Final({ lang, t, view, fill, planId }: { lang: Lang; t: NewYearT
 
 /** What the page needs from the store, read once per request. */
 async function pageData(lang: Lang, now: Date) {
-  const store = await getStore();
-  const [{ occasion, plan: planId, planName }, all, priceView, billing] = await Promise.all([newYearOccasion(now), effectivePlans(store), visitorPriceView(store), yallappBilling(store)]);
-  // The plan as the website shows it (the team's switches applied, in the page's language); only while it is for sale.
-  const plan = planId && planOffered(all[planId]) ? planFor(lang, all[planId]) : null;
-  const prices = bundlePrices(plan, occasion, priceView, billing.planProvider);
+  const { occasion, plan: planId, planName } = await newYearOccasion(now);
+  const { plan: offered, prices, priceView } = await newYearPrices(occasion, planId);
+  // The plan as the website shows it (the team's switches applied, in the page's language).
+  const plan = offered && planFor(lang, offered);
   return { occasion, plan, planName: plan?.name ?? planName, prices, priceView };
 }
 
@@ -853,7 +846,9 @@ export const newYearData = cache(async (lang: Lang, at: number) => {
   const now = new Date(at);
   const data = await pageData(lang, now);
   const view = occasionView(data.occasion, now);
-  return { data, now, view, t: newYearCopyFor(lang), fill: filler(lang, data.occasion, data.planName), faq: newYearFaq(lang, data.occasion, data.planName, view.on) };
+  const t = newYearCopyFor(lang, shownChoices(data.prices));
+  const fill = filler(lang, data.occasion, data.planName);
+  return { data, now, view, t, fill, faq: newYearFaq(t, fill, view.on) };
 });
 
 export async function NewYearPage({ lang, now = new Date() }: { lang: Lang; now?: Date }) {
