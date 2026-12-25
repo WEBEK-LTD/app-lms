@@ -7,6 +7,7 @@ import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { btn } from "@/components/ui";
 import { initialFormState, type FormState } from "@/lib/forms";
+import { oddPrices } from "@/lib/billing/odd-prices";
 import { suggestedPrice } from "@/lib/billing/suggested-prices";
 import { poundsAtRate } from "@/lib/billing/dollars-first";
 import { usdCentsOf } from "@/lib/billing/prices";
@@ -200,6 +201,7 @@ function PlanTextFields({
     const saving = full && full > p.cents ? Math.floor(((full - p.cents) / full) * 100) : 0;
     return [month, saving >= 1 ? `saves ${saving}% against ${reference!.name.toLowerCase()}` : null].filter(Boolean).join(" · ") || null;
   };
+  const odd = pricing === "price" ? oddPrices(priced, money) : null;
   // 291.1 Saved with pounds only and not changed since: marked until the team enters dollars.
   const mainPoundsOnly = pricing === "price" && !cents(mainUsd) && Boolean(cents(mainEgp)) && mainEgp === plan.egpPrice && !plan.usdPrice;
   return (
@@ -281,6 +283,11 @@ function PlanTextFields({
       </div>
       {mainPoundsOnly ? <PoundsOnlyMark egp={mainEgp} egpPerUsd={plan.egpPerUsd} /> : null}
       {maths(mainKey) ? <p className="m-0 -mt-2 text-[13px] text-muted" data-period-maths={mainKey}>{maths(mainKey)}</p> : null}
+      {odd ? (
+        <p role="status" className="m-0 rounded-lg bg-warn-bg px-3 py-2 text-[13px] font-semibold text-warn" data-odd-prices="">
+          Check the prices: {odd} Is “Billed” right?
+        </p>
+      ) : null}
       {/* 133 The other periods clients can choose: each switched on and priced here. 291.1 Without a price, a period isn't offered. */}
       <fieldset className="m-0 flex flex-col gap-3 rounded-xl border border-line-soft bg-white/60 p-3.5" data-plan-periods="">
         <legend className="px-1 text-sm font-semibold">Other billing periods</legend>

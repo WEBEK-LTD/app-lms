@@ -6066,6 +6066,7 @@ The owner (24 Dec 2026), about /start?new=1&for=studio: not all the templates ar
 | [x] | 295.18 The statistics name the app's screens. The app reports a screen by a word made of its address, and Analytics, its CSV file and Yallapp Business showed that word: "Account orders", "Home", in English to an Arabic or Turkish owner (Yallapp Business the countries too). Every screen of every app type, 209 of them, has its name in the three languages, as the app calls it (`src/lib/analytics/screens.ts`; the 82 Studio draws a page around had theirs). The list is written from the app's own routes, so a new screen without a name fails a test | `phase295-screen-names.test.ts`, `phase274-owner-today.test.ts`, `phase295_screen_names_test.dart` |
 | [x] | 295.19 The layers of a template in the dashboard's language. A block named after the heading inside it ("From our kitchen") has that heading's words in Arabic and Turkish in Studio's layers, and the flower shop's delivery blocks have names of their own; the owner's own names stay as written | `phase295-layer-names.test.ts` |
 | [x] | 295.20 The app's preview in the dashboard (`public/preview-app`) is built again with 295.10 to 295.16's changes to the app | `mobile/tool/build_preview.sh --check` |
+| [x] | 295.21 The market's phones leave the status bar its room on a page without a header, as the app does: such a page starts below the bar, and a photo, a map or the product's photos it starts with reach under it, that much taller, with their words below it. Words stood behind the drawn camera on the phones of 16 templates | `studio-review-fixes-128.test.ts` |
 
 ## Phase 296: The plans and paying for one, in one place
 
@@ -6109,3 +6110,22 @@ The owner (24 Dec 2026), after paying for a plan: the page said "Renew by card" 
 | [x] | 298.12 A plan paid before the account's first app has all of it too: "Bring the subscription back" after cancelling, and the day it runs until in the email. In an account whose only app is a Studio project (which takes Studio plans only, 103R.3), the regular plan was nowhere to be seen and couldn't be cancelled: the project's Plan page now says it is paid and waits for the first regular app, with its renewal and "Cancel subscription" in the list, until that app takes it | `phase298-plan-standing.test.ts`, `phase291-dashboard-renewals.test.ts` |
 | [ ] | 298.10 Later: the next charge on the day the paid time ends, so nobody pays ahead (Stripe and PayPal can both start a subscription later; to be tried with test keys first) | |
 | [ ] | 298.11 On the live site, with the owner's Stripe account: a payment with a coupon, cancelling it, bringing it back, and the first renewal at the full price | |
+
+## Phase 299: The website's menus and their pages
+
+The owner (25 Dec 2026): look at the pages and the menus in the header and the footer, for anything missing or in need of a change. The pages behind both menus were looked at in English, Arabic and Turkish (52 addresses in each).
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 299.1 The SEO helper writes no competitor's phrases into our titles and descriptions any more, and takes back its own texts when the page's own words have become better ones; each change keeps its way back in Admin › SEO | `phase299-seo-take-back.test.ts` |
+| [x] | 299.2 The ten kinds of shop on the Studio demo page have their Arabic and Turkish names | `phase299-site-words.test.ts` |
+| [x] | 299.3 The header stays inside the page at every laptop width: at 1,536 px it ran past its place in all three languages, and in Turkish its main button was cut | `public.spec.ts` |
+| [x] | 299.4 Names in capitals keep their own letters on Turkish pages ("STUDIO", not "STUDİO") | `phase299-site-words.test.ts` |
+| [x] | 299.5 Studio's list in the header is one wide panel that fits the screen (it was one column of 21 links, twice as tall as a laptop's). On a phone each list folds under its name, the one that holds the page open. "Regular or Studio?" joins Studio's list, Compare and Community join Resources | `site-i18n.test.ts`, `website-seo.test.ts`, `public.spec.ts` |
+| [x] | 299.6 The footer is shorter (1,069 to 1,170 px on a laptop, from 1,268 to 1,670) and has no empty half: Yallapp's own block, the link columns beside it, the contacts in one line, and Studio's apps in columns across the page. A footer published from the site editor takes the same shape | `phase281-site-editor-part2.test.ts` |
+| [ ] | 299.7 What the marketing pages and the questions say follows the product again | |
+| [ ] | 299.8 The pages' wording, in three languages | |
+| [ ] | 299.9 The guides, the comparisons and the community's page | |
+| [ ] | 299.10 The Studio page and the 18 stories | |
+| [ ] | 299.11 The Studio demo, Studio Market and the designers' pages | |
+| [x] | 299.12 Admin › Plans says when a plan's prices can't be right: a longer period that costs less than a shorter one, or more a month than it, which is what a yearly price saved as a monthly one leaves behind | `phase299-odd-prices.test.ts` |
