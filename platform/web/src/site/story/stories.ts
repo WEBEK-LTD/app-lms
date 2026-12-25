@@ -1,7 +1,9 @@
 import type { IconName } from "@/components/icon-names";
+import type { Lang } from "@/i18n/config";
 import type { StudioDemoId } from "@/lib/demo/constants";
 import type { AppScreen } from "@/lib/marketing";
-import type { StoryId } from "./types";
+import type { PlanFeature } from "@/lib/plans";
+import type { StatUnit, StoryId } from "./types";
 
 /**
  * The shape of each story page: its photos, real app screens, icons and
@@ -29,6 +31,8 @@ export interface ChapterShape {
   /** The photo slot's name (public/stories/<story>/<photo>.jpg). */
   photo?: string;
   screen: AppScreen;
+  /** 299.10 The Arabic page's picture in its place, where the app has another one in Arabic. */
+  arabic?: AppScreen;
   icon: IconName;
   art?: ChapterArt;
 }
@@ -36,6 +40,8 @@ export interface ChapterShape {
 export interface SystemShape {
   icon: IconName;
   screens: AppScreen[];
+  /** 299.10 The Arabic page's pictures in their place. */
+  arabic?: AppScreen[];
   /** One icon per feature, in the words' order. */
   features: IconName[];
   /**
@@ -48,9 +54,11 @@ export interface SystemShape {
 /** A number that counts up when it comes into view. */
 export interface StatShape {
   value: number;
-  /** Shown before and after the number, in every language ("+", " s"). */
+  /** Shown before and after the number, in every language ("+", "%"; Turkish puts the "%" before it). */
   prefix?: string;
   suffix?: string;
+  /** 299.10 What the number is of, in each language's own word (`StoryUi.units`). */
+  unit?: StatUnit;
 }
 
 export interface StoryShape {
@@ -66,6 +74,16 @@ export interface StoryShape {
   arabic?: Partial<Record<AppScreen, AppScreen>>;
   /** The solution pages it tells the story of, which link to it. */
   solutions: string[];
+  /**
+   * 299.10 What its app asks of a Studio plan besides the design: its own
+   * kind, and the second app its day shows (the drivers', the couriers', the
+   * vendors'), as lib/app/setup.ts checks before a build. None for a shop.
+   */
+  needs: PlanFeature[];
+  /** 299.10 The template its screens show, when that isn't its demo app: its id in Studio's registry and its page on Studio Market. */
+  template?: { id: string; app: string; slug: string };
+  /** 299.10 The three stories nearest to it, shown first at its end. */
+  related: [StoryId, StoryId, StoryId];
   hero: { photo: string; screens: [AppScreen, AppScreen] };
   chapters: ChapterShape[];
   interlude: { photo: string };
@@ -83,6 +101,8 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#F2A93B",
     demos: ["school"],
     solutions: ["school", "university"],
+    needs: ["school"],
+    related: ["academy", "rides", "delivery"],
     hero: { photo: "school-dawn", screens: ["school-sig-c-home", "school-c-bus"] },
     chapters: [
       { screen: "school-c-parent", icon: "child_care" },
@@ -95,7 +115,7 @@ export const STORIES: Record<StoryId, StoryShape> = {
       { photo: "school-office", screen: "school-c-payslip", icon: "receipt_long", art: "payslip" },
     ],
     interlude: { photo: "school-graduation-2" },
-    stats: [{ value: 30, suffix: " s" }, { value: 2 }, { value: 4 }, { value: 0 }],
+    stats: [{ value: 30, unit: "seconds" }, { value: 2 }, { value: 4 }, { value: 0 }],
     systems: [
       {
         icon: "school",
@@ -132,6 +152,8 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#FFC233",
     demos: ["taxi", "rides"],
     solutions: ["rides"],
+    needs: ["rides", "taxi", "courier_app"],
+    related: ["delivery", "multi-vendor", "car-showroom"],
     hero: { photo: "rides-waiting", screens: ["lamha-home", "lamha-ride"] },
     chapters: [
       { screen: "lamha-home", icon: "my_location" },
@@ -142,7 +164,7 @@ export const STORIES: Record<StoryId, StoryShape> = {
       { photo: "rides-arrive-home", screen: "taxi-earnings", icon: "home" },
     ],
     interlude: { photo: "rides-night-city" },
-    stats: [{ value: 4 }, { value: 2 }, { value: 15, suffix: " min" }, { value: 0, suffix: "%" }],
+    stats: [{ value: 4 }, { value: 2 }, { value: 15, unit: "minutes" }, { value: 0, suffix: "%" }],
     systems: [
       {
         icon: "person",
@@ -174,6 +196,8 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#FF7A3D",
     demos: ["delivery"],
     solutions: ["delivery"],
+    needs: ["delivery", "courier_app"],
+    related: ["multi-vendor", "rides", "fashion-boutiques"],
     hero: { photo: "delivery-rider", screens: ["sahm-home", "sahm-tracking"] },
     chapters: [
       { photo: "delivery-shop-owner", screen: "sahm-home", icon: "storefront" },
@@ -183,7 +207,7 @@ export const STORIES: Record<StoryId, StoryShape> = {
       { photo: "delivery-handover", screen: "sahm-tracking", icon: "task_alt" },
     ],
     interlude: { photo: "delivery-van" },
-    stats: [{ value: 3 }, { value: 2 }, { value: 10, suffix: " min" }, { value: 0, suffix: "%" }],
+    stats: [{ value: 3 }, { value: 2 }, { value: 10, unit: "minutes" }, { value: 0, suffix: "%" }],
     systems: [
       {
         icon: "person",
@@ -210,6 +234,8 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#3DBE8B",
     demos: ["marketplace"],
     solutions: ["multi-vendor", "food"],
+    needs: ["market", "courier_app", "food"],
+    related: ["fashion-boutiques", "delivery", "rides"],
     hero: { photo: "zad-grill", screens: ["zad-home", "zad-tracking"] },
     chapters: [
       { screen: "zad-home", icon: "home" },
@@ -219,7 +245,7 @@ export const STORIES: Record<StoryId, StoryShape> = {
       { photo: "zad-family-meal", screen: "zad-tracking", icon: "restaurant" },
     ],
     interlude: { photo: "zad-cafe" },
-    stats: [{ value: 3 }, { value: 4 }, { value: 48, suffix: " h" }, { value: 0, suffix: "%" }],
+    stats: [{ value: 3 }, { value: 4 }, { value: 48, unit: "hours" }, { value: 0, suffix: "%" }],
     systems: [
       {
         icon: "person",
@@ -252,6 +278,8 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#E2BE74",
     demos: ["premium_academy"],
     solutions: ["academy"],
+    needs: [],
+    related: ["school", "flowers", "clothes"],
     hero: { photo: "academy-desk", screens: ["premium-home", "premium-course"] },
     chapters: [
       { photo: "academy-phone", screen: "premium-account", icon: "login" },
@@ -264,7 +292,7 @@ export const STORIES: Record<StoryId, StoryShape> = {
       { screen: "premium-lesson", icon: "edit" },
     ],
     interlude: { photo: "academy-evening" },
-    stats: [{ value: 15, suffix: " min" }, { value: 10, suffix: " s" }, { value: 3 }, { value: 0 }],
+    stats: [{ value: 15, unit: "minutes" }, { value: 10, unit: "seconds" }, { value: 3 }, { value: 0 }],
     systems: [
       {
         icon: "person",
@@ -303,6 +331,8 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#F3A9C0",
     demos: ["flowers"],
     solutions: ["store"],
+    needs: [],
+    related: ["crochet", "beauty", "decor"],
     hero: { photo: "flowers-hero", screens: ["leqaa-home", "leqaa-checkout"] },
     chapters: [
       { screen: "flowers-sig-a-home-dark", icon: "cake" },
@@ -369,12 +399,14 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#E58C84",
     demos: ["clothes"],
     solutions: [],
+    needs: [],
+    related: ["fashion-boutiques", "kids", "beauty"],
     hero: { photo: "clothes-hero", screens: ["lujain-home", "lujain-product"] },
     chapters: [
       { screen: "lujain-home", icon: "home" },
       { screen: "lujain-menu", icon: "menu_open" },
       { photo: "clothes-dress", screen: "lujain-product", icon: "straighten" },
-      { photo: "clothes-heels", screen: "lujain-product", icon: "checkroom" },
+      { photo: "clothes-heels", screen: "clothes-sig-d-home", icon: "checkroom" },
       { screen: "clothes-sig-c-home-dark", icon: "bolt" },
       { photo: "clothes-rack", screen: "lujain-menu", icon: "inventory_2" },
     ],
@@ -398,13 +430,15 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#EFA6C3",
     demos: ["beauty"],
     solutions: [],
-    hero: { photo: "beauty-hero", screens: ["beauty-sig-c-home", "beauty-sig-c-product"] },
+    needs: [],
+    related: ["clothes", "flowers", "fashion-boutiques"],
+    hero: { photo: "beauty-hero", screens: ["beauty-sig-c-home", "velours-product"] },
     chapters: [
       { screen: "beauty-sig-c-home", icon: "home" },
       { photo: "beauty-shades", screen: "beauty-sig-d-home", icon: "palette" },
-      { screen: "beauty-sig-c-product", icon: "verified" },
+      { screen: "velours-product", icon: "verified" },
       { photo: "beauty-serum", screen: "beauty-sig-c-home-dark", icon: "quiz" },
-      { screen: "beauty-sig-d-home-dark", icon: "redeem" },
+      { screen: "velours-home", icon: "redeem" },
       { photo: "beauty-routine", screen: "beauty-sig-c-menu", icon: "inventory_2" },
     ],
     interlude: { photo: "beauty-bath" },
@@ -412,7 +446,7 @@ export const STORIES: Record<StoryId, StoryShape> = {
     systems: [
       { icon: "palette", screens: ["beauty-sig-d-product"], features: ["palette", "check", "block", "inventory_2", "dashboard_customize"] },
       { icon: "quiz", screens: ["beauty-sig-c-home"], features: ["quiz", "category", "workspace_premium", "translate", "dashboard_customize"] },
-      { icon: "verified", screens: ["beauty-sig-c-product"], features: ["list_alt", "menu_book", "verified", "event_available", "favorite", "table_chart"] },
+      { icon: "verified", screens: ["velours-product"], features: ["list_alt", "menu_book", "verified", "event_available", "favorite", "table_chart"] },
       { icon: "redeem", screens: [], features: ["redeem", "sell", "bolt", "confirmation_number", "sync"] },
       { icon: "dashboard_customize", screens: ["beauty-sig-d-home", "beauty-sig-d-menu"], features: ["spa", "healing", "dark_mode", "view_carousel", "tab", "dashboard_customize", "translate"] },
       { icon: "cloud_sync", screens: [], features: ["inventory_2", "web", "schedule"] },
@@ -428,6 +462,8 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#EFA08C",
     demos: ["kids"],
     solutions: [],
+    needs: [],
+    related: ["clothes", "toys", "fashion-boutiques"],
     hero: { photo: "kids-hero", screens: ["toota-home", "toota-product"] },
     chapters: [
       { screen: "toota-home", icon: "home" },
@@ -458,13 +494,16 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#FFC629",
     demos: ["toys"],
     solutions: [],
-    hero: { photo: "toys-hero", screens: ["toys-sig-c-home", "toot-product"] },
+    needs: [],
+    related: ["kids", "crochet", "flowers"],
+    hero: { photo: "toys-hero", screens: ["toot-home", "toot-product"] },
+    arabic: { "toot-home": "toys-sig-c-home" },
     chapters: [
-      { screen: "toys-sig-c-home", icon: "home" },
+      { screen: "toot-home", icon: "home" },
       { screen: "toot-menu", icon: "child_care" },
       { photo: "toys-bear", screen: "toot-product", icon: "verified_user" },
-      { photo: "toys-gift", screen: "toys-sig-c-home", icon: "redeem" },
-      { screen: "toys-sig-c-home-dark", icon: "bolt" },
+      { photo: "toys-gift", screen: "toot-home", icon: "redeem" },
+      { screen: "toot-product", arabic: "toys-sig-c-home-dark", icon: "bolt" },
       { photo: "toys-blocks", screen: "toot-menu", icon: "inventory_2" },
     ],
     interlude: { photo: "toys-play" },
@@ -473,11 +512,11 @@ export const STORIES: Record<StoryId, StoryShape> = {
       { icon: "child_care", screens: ["toot-menu"], features: ["child_care", "menu_open", "view_list", "search", "quiz", "dashboard_customize"] },
       { icon: "verified_user", screens: ["toot-product"], features: ["verified_user", "format_paint", "fact_check", "child_care", "translate"] },
       { icon: "redeem", screens: [], features: ["quiz", "redeem", "edit_note", "sell", "bolt", "confirmation_number"] },
-      { icon: "palette", screens: ["toys-sig-d-home", "toys-sig-d-home-dark"], features: ["toys", "school", "dark_mode", "view_carousel", "tab", "dashboard_customize", "translate"] },
+      { icon: "palette", screens: ["toys-sig-b-home", "toys-sig-b-home-dark"], arabic: ["toys-sig-d-home", "toys-sig-d-home-dark"], features: ["toys", "school", "dark_mode", "view_carousel", "tab", "dashboard_customize", "translate"] },
       { icon: "cloud_sync", screens: [], features: ["inventory_2", "web", "schedule"] },
     ],
     bundle: ["smartphone", "dashboard_customize", "web"],
-    finale: { photo: "toys-finale", screen: "toys-sig-c-home" },
+    finale: { photo: "toys-finale", screen: "toot-home" },
   },
   // 210 Sakan, the home decor shop: a new flat in Riyadh furnished from one styled corner, a gift wrapped with a card, in its look A (the decor magazine) by day and by night; look B (Teen) in its section.
   decor: {
@@ -487,6 +526,8 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#B9C98F",
     demos: ["decor"],
     solutions: [],
+    needs: [],
+    related: ["furniture", "crochet", "flowers"],
     hero: { photo: "decor-hero", screens: ["decor-sig-c-home", "decor-sig-d-home"] },
     chapters: [
       { screen: "decor-sig-c-home", icon: "home" },
@@ -516,20 +557,22 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#E8A27F",
     demos: ["crochet"],
     solutions: [],
+    needs: [],
+    related: ["decor", "flowers", "toys"],
     hero: { photo: "crochet-cozy-sweater", screens: ["crochet-sig-c-home", "crochet-sig-c-product"] },
     chapters: [
       { screen: "crochet-sig-c-home", icon: "home" },
-      { photo: "crochet-fluffy-blanket", screen: "crochet-sig-c-home-dark", icon: "edit_note" },
-      { screen: "crochet-sig-c-product", icon: "schedule" },
-      { photo: "crochet-knit-flatlay", screen: "crochet-sig-c-menu", icon: "format_quote" },
+      { photo: "crochet-fluffy-blanket", screen: "ghurza-custom", icon: "edit_note" },
+      { screen: "ghurza-product", icon: "schedule" },
+      { photo: "crochet-knit-flatlay", screen: "crochet-sig-c-home-dark", icon: "format_quote" },
       { photo: "crochet-knit-coffee", screen: "crochet-sig-d-home", icon: "school" },
       { screen: "crochet-sig-d-home-dark", icon: "inventory_2" },
     ],
     interlude: { photo: "crochet-mittens-coffee" },
     stats: [{ value: 7 }, { value: 36 }, { value: 14 }, { value: 3 }],
     systems: [
-      { icon: "edit_note", screens: ["crochet-sig-c-home"], features: ["edit_note", "straighten", "auto_awesome", "check_circle", "smartphone"] },
-      { icon: "schedule", screens: ["crochet-sig-c-product"], features: ["schedule", "palette", "local_shipping", "dashboard_customize"] },
+      { icon: "edit_note", screens: ["ghurza-custom"], features: ["edit_note", "straighten", "auto_awesome", "check_circle", "smartphone"] },
+      { icon: "schedule", screens: ["ghurza-product"], features: ["schedule", "palette", "local_shipping", "dashboard_customize"] },
       { icon: "spa", screens: [], features: ["spa", "category", "school", "event_available", "redeem"] },
       { icon: "palette", screens: ["crochet-sig-d-home", "crochet-sig-d-menu"], features: ["spa", "dark_mode", "view_carousel", "tab", "auto_awesome", "translate"] },
       { icon: "cloud_sync", screens: [], features: ["inventory_2", "web", "schedule"] },
@@ -545,6 +588,8 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#E2C29F",
     demos: ["furniture"],
     solutions: [],
+    needs: [],
+    related: ["decor", "electronics", "crochet"],
     hero: { photo: "furniture-hero", screens: ["furniture-sig-c-home", "furniture-sig-d-home"] },
     chapters: [
       { screen: "furniture-sig-c-home", icon: "home" },
@@ -574,6 +619,8 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#93AEFF",
     demos: ["electronics"],
     solutions: [],
+    needs: [],
+    related: ["mobiles", "computers", "furniture"],
     hero: { photo: "electronics-hero", screens: ["madar-home", "madar-product"] },
     chapters: [
       { screen: "madar-home", icon: "home" },
@@ -603,13 +650,16 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#8FA8FF",
     demos: ["mobiles"],
     solutions: [],
-    hero: { photo: "mobiles-hero", screens: ["mobiles-sig-c-home", "nova-product"] },
+    needs: [],
+    related: ["electronics", "computers", "clothes"],
+    hero: { photo: "mobiles-hero", screens: ["nova-home", "nova-product"] },
+    arabic: { "nova-home": "mobiles-sig-c-home" },
     chapters: [
-      { screen: "mobiles-sig-c-home", icon: "home" },
-      { photo: "mobiles-box", screen: "mobiles-sig-c-home-dark", icon: "sync" },
+      { screen: "nova-home", icon: "home" },
+      { photo: "mobiles-box", screen: "mobiles-sig-a-home-dark", arabic: "mobiles-sig-c-home-dark", icon: "sync" },
       { photo: "mobiles-camera", screen: "nova-product", icon: "table_chart" },
       { screen: "nova-product", icon: "compare" },
-      { screen: "mobiles-sig-d-home-dark", icon: "verified" },
+      { screen: "mobiles-sig-b-home-dark", arabic: "mobiles-sig-d-home-dark", icon: "verified" },
       { photo: "mobiles-hand", screen: "nova-menu", icon: "storefront" },
     ],
     interlude: { photo: "mobiles-food" },
@@ -618,11 +668,11 @@ export const STORIES: Record<StoryId, StoryShape> = {
       { icon: "sync", screens: ["nova-home"], features: ["devices", "table_chart", "fact_check", "payments", "notifications", "dashboard_customize"] },
       { icon: "table_chart", screens: ["nova-product"], features: ["palette", "verified", "table_chart", "compare", "translate", "check"] },
       { icon: "verified", screens: [], features: ["verified", "star", "schedule", "sell", "local_offer"] },
-      { icon: "palette", screens: ["mobiles-sig-d-home", "mobiles-sig-d-home-dark"], features: ["smartphone", "trending_up", "dark_mode", "view_carousel", "tab", "dashboard_customize", "translate"] },
+      { icon: "palette", screens: ["mobiles-sig-b-home", "mobiles-sig-b-home-dark"], arabic: ["mobiles-sig-d-home", "mobiles-sig-d-home-dark"], features: ["smartphone", "trending_up", "dark_mode", "view_carousel", "tab", "dashboard_customize", "translate"] },
       { icon: "cloud_sync", screens: [], features: ["inventory_2", "web", "schedule"] },
     ],
     bundle: ["smartphone", "dashboard_customize", "web"],
-    finale: { photo: "mobiles-earbuds", screen: "mobiles-sig-c-home" },
+    finale: { photo: "mobiles-earbuds", screen: "nova-home" },
   },
   // 211 Nawah, computers and gaming: a gaming PC built part by part in Jeddah, in its look A (NAWAH) by day and by night; look B (SILICA) in its section.
   computers: {
@@ -632,6 +682,8 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#9DB4FF",
     demos: ["computers"],
     solutions: [],
+    needs: [],
+    related: ["electronics", "mobiles", "furniture"],
     hero: { photo: "computers-hero", screens: ["nawah-home", "nawah-product"] },
     chapters: [
       { screen: "nawah-home", icon: "home" },
@@ -662,6 +714,8 @@ export const STORIES: Record<StoryId, StoryShape> = {
     demos: ["car_showroom"],
     appScreens: true,
     solutions: ["car-showroom"],
+    needs: ["car_showroom"],
+    related: ["rides", "electronics", "furniture"],
     hero: { photo: "showroom-rain", screens: ["showroom-majd-home", "showroom-raya-home"] },
     arabic: { "showroom-majd-home": "showroom-majd-home-ar", "showroom-raya-home": "showroom-raya-home-ar" },
     chapters: [
@@ -673,7 +727,7 @@ export const STORIES: Record<StoryId, StoryShape> = {
       { photo: "showroom-floor", screen: "showroom-majd-home-4", icon: "forum", art: "reply" },
     ],
     interlude: { photo: "showroom-interior" },
-    stats: [{ value: 5 }, { value: 12 }, { value: 30, suffix: " min" }, { value: 0, suffix: "%" }],
+    stats: [{ value: 5 }, { value: 12 }, { value: 30, unit: "minutes" }, { value: 0, suffix: "%" }],
     systems: [
       {
         icon: "smartphone",
@@ -704,6 +758,9 @@ export const STORIES: Record<StoryId, StoryShape> = {
     demos: [],
     appScreens: true,
     solutions: [],
+    needs: ["market"],
+    template: { id: "clothes_maarad", app: "Maarad", slug: "maarad-many-boutiques-one-shop" },
+    related: ["multi-vendor", "clothes", "kids"],
     hero: { photo: "fashion-hero", screens: ["maarad-home", "maarad-product"] },
     arabic: { "maarad-home": "maarad-home-ar" },
     chapters: [
@@ -732,7 +789,29 @@ export function photoSlots(story: StoryShape): string[] {
   return [...new Set(all.filter((p): p is string => Boolean(p)))];
 }
 
-/** Every real screen a story shows. */
-export function storyScreens(story: StoryShape): AppScreen[] {
-  return [...new Set([...story.hero.screens, ...story.chapters.map((c) => c.screen), ...story.systems.flatMap((s) => [...s.screens, ...(s.gallery ?? [])]), story.finale.screen])];
+/** 299.10 A story's screen on a language's page: the Arabic one in its place where the site has it. */
+export function shownScreen(story: StoryShape, lang: Lang, screen: AppScreen): AppScreen {
+  return (lang === "ar" ? story.arabic?.[screen] : undefined) ?? screen;
+}
+
+/** The screen of a scene. */
+export function chapterScreen(story: StoryShape, lang: Lang, chapter: ChapterShape): AppScreen {
+  return (lang === "ar" ? chapter.arabic : undefined) ?? shownScreen(story, lang, chapter.screen);
+}
+
+/** The screens of a part, and its gallery's. */
+export function systemScreens(story: StoryShape, lang: Lang, system: SystemShape): AppScreen[] {
+  return (lang === "ar" ? system.arabic : undefined) ?? system.screens.map((screen) => shownScreen(story, lang, screen));
+}
+
+/** Every real screen a story shows on a language's page. */
+export function storyScreens(story: StoryShape, lang: Lang): AppScreen[] {
+  return [
+    ...new Set([
+      ...story.hero.screens.map((screen) => shownScreen(story, lang, screen)),
+      ...story.chapters.map((chapter) => chapterScreen(story, lang, chapter)),
+      ...story.systems.flatMap((system) => [...systemScreens(story, lang, system), ...(system.gallery ?? []).map((screen) => shownScreen(story, lang, screen))]),
+      shownScreen(story, lang, story.finale.screen),
+    ]),
+  ];
 }

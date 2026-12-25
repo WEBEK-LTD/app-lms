@@ -251,8 +251,8 @@ test("every menu link opens its own page and marks it", async ({ page }) => {
     // 103R Studio has its own list on the bar, with "New": its page, the apps made in it and its demo.
     { group: "Studio", name: "Yallapp Studio", path: "/yallapp-studio" },
     { group: "Studio", name: "School app", path: "/yallapp-studio/school" },
-    { group: "Studio", name: "Ride-hailing app", path: "/yallapp-studio/rides" },
-    { group: "Studio", name: "Delivery & shipping app", path: "/yallapp-studio/delivery" },
+    { group: "Studio", name: "Rides and taxis app", path: "/yallapp-studio/rides" },
+    { group: "Studio", name: "Delivery & couriers app", path: "/yallapp-studio/delivery" },
     { group: "Studio", name: "Multi-vendor app", path: "/yallapp-studio/multi-vendor" },
     { group: "Studio", name: "Academy app", path: "/yallapp-studio/academy" },
     { group: "Studio", name: "Flower shop app", path: "/yallapp-studio/flowers" },
@@ -340,9 +340,12 @@ test("103R Yallapp Studio has its own page: the editor, apps made in it, Studio-
   await expect(page.locator("[data-studio-only]").filter({ hasText: "Delivery & couriers" })).toContainText("Only in Studio");
   await expect(page.locator("[data-studio-only]").filter({ hasText: "Delivery & couriers" })).toContainText("Yallapp Courier");
   // Studio's other project types.
-  for (const kind of ["Rides and live taxis", "Academies with many teachers", "Schools", "Universities"]) {
+  for (const kind of ["Rides and taxis", "Multi-vendor apps", "Academies with many teachers", "Schools", "Universities", "Travel: hotels and flights", "Car showrooms"]) {
     await expect(page.locator("[data-studio-only]").filter({ has: page.getByRole("heading", { level: 3, name: kind, exact: true }) })).toContainText("Only in Studio");
   }
+  // 299.10 Each leads to its story, or to its demo while it has none.
+  await expect(page.locator('[data-studio-only="car_showroom"]').getByRole("link")).toHaveAttribute("href", "/yallapp-studio/car-showroom");
+  await expect(page.locator('[data-studio-only="travel"]').getByRole("link")).toHaveAttribute("href", "/demo/studio#travel");
   await expect(page.getByRole("link", { name: "Restaurant & café" })).toHaveAttribute("href", "/solutions/restaurant");
   // Regular apps next to Studio projects.
   const differences = page.getByRole("table", { name: "Regular apps and Studio projects" });
