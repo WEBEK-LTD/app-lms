@@ -183,6 +183,7 @@ class PremiumTimeline extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         if (e.icon != null) ...[
                           Icon(
@@ -195,10 +196,13 @@ class PremiumTimeline extends StatelessWidget {
                         Expanded(
                           child: Text(
                             e.title ?? '',
-                            maxLines: 1,
+                            // 295.10 Two lines where the language needs them
+                            // ("Sipariş verildi").
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 13,
+                              height: 1.25,
                               fontWeight: FontWeight.w700,
                               color: tones.ink,
                             ),

@@ -255,7 +255,7 @@ class CompareTable extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w800,
-                              color: accent ?? p.primary,
+                              color: besideInk(accent ?? p.primary, ink),
                             ),
                           ),
                         ],

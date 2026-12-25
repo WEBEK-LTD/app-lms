@@ -190,7 +190,7 @@ function heroCard(ctx: SectionContext, l: Look, photo: string, kicker: SectionWo
     height: 210,
     radius: l.look === "a" ? 24 : 22,
     background: shade,
-    scrim: { color: shade, from: 0.15, middle: 0.35, at: 45, to: 0.85 },
+    scrim: { color: shade, from: 0.2, middle: 0.52, at: 34, to: 0.86 },
     align: "end",
     padding: sides(16, 18, 16, 18),
     action,
@@ -471,7 +471,8 @@ function tradeCard(ctx: SectionContext, l: Look, title: SectionWord): StudioNode
     name: ctx.w(title),
     text: t.text,
     translations: t.translations,
-    tech: { look: "card", accent: l.look === "a" ? A.fill : LIME },
+    // On the lime card its circle and button are ink: lime on lime went unseen.
+    tech: { look: "card", accent: l.look === "a" ? A.fill : "#121314" },
     ...(l.look === "a" ? { background: "#16244F", dark_background: "#121A33", color: "#FFFFFF", dark_color: "#FFFFFF" } : { background: LIME, dark_background: LIME, color: "#121314", dark_color: "#121314" }),
     radius: 24,
     padding: sides(18, 18, 18, 18),

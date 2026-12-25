@@ -275,7 +275,8 @@ interface Tone {
 function tint(t: Tone, i: number): string {
   const list = [t.p.primary, "#C77A12", "#2F6FDB", "#8A4FD8", "#1C9C6B", t.accent];
   const c = list[i % list.length]!;
-  return t.p.dark ? mix(c, "#FFFFFF", 0.25) : c;
+  // 295.10 A near-black second colour stands out by night too.
+  return t.p.dark ? visibleOn(mix(c, "#FFFFFF", 0.25), t.p.surface) : c;
 }
 
 function cardStyle(t: Tone): CSSProperties {

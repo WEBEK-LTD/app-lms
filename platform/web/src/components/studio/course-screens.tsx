@@ -184,7 +184,7 @@ function Avatar({ name, size, k }: { name: string; size: number; k: Kit }) {
     .map((w) => w[0] ?? "")
     .join("");
   return (
-    <span style={{ width: size, height: size, borderRadius: "50%", flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", background: k.soft, color: k.accentInk, fontSize: size * 0.38, fontWeight: 800 }}>{initials}</span>
+    <span style={{ width: size, height: size, borderRadius: "50%", flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", background: k.p.placeholders[name.length % k.p.placeholders.length], color: k.p.text, fontSize: size * 0.38, fontWeight: 700 }}>{initials}</span>
   );
 }
 

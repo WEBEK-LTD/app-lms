@@ -47,6 +47,7 @@ class StudioCouponLook extends StatelessWidget {
     final minOrder = offer?.minOrder;
     // 295.10 The words over the coupon's own colour, a yellow one too.
     final onColor = inkOn(color);
+    final paper = Color.alphaBlend(color.withValues(alpha: 0.10), p.surface);
     final copy = DecoratedBox(
       decoration: BoxDecoration(
         color: color,
@@ -77,7 +78,7 @@ class StudioCouponLook extends StatelessWidget {
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: TextStyle(
-        color: look == CouponLook.glass ? p.text : color,
+        color: look == CouponLook.glass ? p.text : readableOn(color, paper),
         fontSize: 17,
         fontWeight: FontWeight.w800,
         letterSpacing: 2,
@@ -108,7 +109,7 @@ class StudioCouponLook extends StatelessWidget {
         clipper: _TicketClipper(at: 84),
         child: Container(
           key: const ValueKey('studio-coupon-ticket'),
-          color: Color.alphaBlend(color.withValues(alpha: 0.10), p.surface),
+          color: paper,
           child: IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -138,7 +138,7 @@ export function kitHeroCard(ctx: SectionContext, l: KitLook, card: { photo: stri
     height,
     radius: l.radius + 4,
     background: shade,
-    scrim: { color: "#000000", from: 0.05, middle: 0.2, at: 45, to: 0.72 },
+    scrim: { color: "#000000", from: 0.08, middle: 0.46, at: 38, to: 0.78 },
     align: "end",
     padding: sides(16, 18, 16, 18),
     action: shop,

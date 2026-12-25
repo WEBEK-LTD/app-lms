@@ -194,7 +194,7 @@ function heroCard(ctx: SectionContext, l: Look, photo: string, kicker: SectionWo
     height: 210,
     radius: soft ? 28 : 20,
     background: soft ? "#EFE6DB" : "#161D2E",
-    scrim: soft ? { color: "#F7F2EC", from: 0, middle: 0.35, at: 40, to: 0.94 } : { color: "#0E1117", from: 0.05, middle: 0.2, at: 45, to: 0.8 },
+    scrim: soft ? { color: "#F7F2EC", from: 0, middle: 0.78, at: 40, to: 0.95 } : { color: "#0E1117", from: 0.08, middle: 0.46, at: 38, to: 0.82 },
     align: "end",
     padding: sides(16, 18, 16, 18),
     action: shop,

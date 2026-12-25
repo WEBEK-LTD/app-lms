@@ -704,9 +704,7 @@ class PcBuilderCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final p = context.palette;
     final tint = accent ?? p.primary;
-    final on = tint.computeLuminance() > 0.45
-        ? const Color(0xFF111111)
-        : Colors.white;
+    final on = inkOn(tint);
     final box = TechBox(p, boxed: boxed, color: color);
     return Container(
       key: const ValueKey('pc-builder-card'),
@@ -717,7 +715,11 @@ class PcBuilderCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              AppIcon(AppIcons.pcBuilder, color: tint, size: 22),
+              AppIcon(
+                AppIcons.pcBuilder,
+                color: besideInk(tint, box.ink, icon: true),
+                size: 22,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(

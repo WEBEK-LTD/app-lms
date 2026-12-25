@@ -96,6 +96,7 @@ export const ICON_NAMES = [
   "phone_iphone",
   "photo_camera",
   "play_circle",
+  "play_lesson",
   "power",
   "progress_activity",
   "publish",

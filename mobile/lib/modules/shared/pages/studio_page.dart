@@ -3448,7 +3448,7 @@ class _StudioCoupon extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: color,
+                        color: besideInk(color, context.palette.text),
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 2,

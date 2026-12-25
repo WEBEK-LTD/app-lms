@@ -10,7 +10,7 @@ import { CARD_SHADOW, Icon, Placeholder, tones, type PremiumProps } from "./shar
  * not set yet shows only here, for the owner to fill.
  */
 export function Pricing(p: PremiumProps) {
-  const { node, dark, brand, accent, lang, defaultLang, words } = p;
+  const { node, dark, brand, lang, defaultLang, words } = p;
   const t = tones(p);
   const radius = node.radius ?? 22;
   return (

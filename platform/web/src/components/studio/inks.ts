@@ -81,3 +81,13 @@ export function readableOn(colour: string, on: string): string {
   for (let step = 1; contrast(c, on) < 4.5 && step <= 10; step++) c = mix(colour, target, step / 10);
   return c;
 }
+
+/** The dark theme's cards (`darkSurface` in the app). */
+const DARK_SURFACE = "#17162E";
+
+/** A colour beside words in `ink`, whatever is behind them both (`besideInk` in the app): a light ink is on something dark, a dark one on something light. Words at 4.5:1; an icon only goes lighter on the dark, at 3:1. */
+export function besideInk(colour: string, ink: string, icon = false): string {
+  const dark = luminance(ink) > 0.5;
+  if (icon) return dark ? visibleOn(colour, DARK_SURFACE) : colour;
+  return readableOn(colour, dark ? DARK_SURFACE : "#FFFFFF");
+}

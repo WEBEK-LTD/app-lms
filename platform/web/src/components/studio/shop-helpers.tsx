@@ -94,9 +94,9 @@ export function SizeFinderCanvas({ node, pickable, title, button, ...look }: Loo
       <span style={{ display: "grid", gridTemplateColumns: `repeat(${chart.headers.length - 1}, minmax(0, 1fr))`, gap: 8 }}>
         {chart.headers.slice(1).map((h, i) => (
           <span key={h} style={{ display: "flex", flexDirection: "column", gap: 2, padding: "10px 12px", borderRadius: 14, background: k.surface, color: k.onSurface }}>
-            <span style={{ fontSize: 11.5, color: k.muted }}>{h}</span>
+            <span style={{ fontSize: 11.5, color: k.onSurfaceMuted }}>{h}</span>
             <span style={{ fontSize: 16, fontWeight: 800 }}>
-              {row[i + 1]} <span style={{ fontSize: 11, fontWeight: 600, color: k.muted }}>{i === 0 ? chart.unit : ""}</span>
+              {row[i + 1]} <span style={{ fontSize: 11, fontWeight: 600, color: k.onSurfaceMuted }}>{i === 0 ? chart.unit : ""}</span>
             </span>
           </span>
         ))}

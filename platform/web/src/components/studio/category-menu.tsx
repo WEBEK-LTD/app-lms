@@ -52,7 +52,7 @@ export function CategoryMenuCanvas({ node, pickable, dark, lang, color, brand, a
             ) : null}
             <span style={{ display: "flex", gap: 10, overflow: "hidden", paddingInline: 16 }}>
               <span style={{ position: "relative", flex: "0 0 auto", width: look === "lead" ? 136 : 118, height: look === "lead" ? 172 : 118, borderRadius: radius, overflow: "hidden", ...photo(main, r) }}>
-                <span style={{ position: "absolute", inset: 0, background: look === "lead" && numbers ? "linear-gradient(rgba(0,0,0,0.4), transparent 30%, transparent 35%, rgba(0,0,0,0.65))" : "linear-gradient(transparent 35%, rgba(0,0,0,0.65))" }} />
+                <span style={{ position: "absolute", inset: 0, background: look === "lead" && numbers ? "linear-gradient(rgba(0,0,0,0.6), transparent 40%, rgba(0,0,0,0.65))" : "linear-gradient(transparent 35%, rgba(0,0,0,0.65))" }} />
                 {look === "lead" && numbers ? <span style={{ position: "absolute", top: 8, insetInlineEnd: 10, color: "#FFFFFF", fontSize: 11, fontWeight: 700 }}>{no}</span> : null}
                 {look === "label" ? <span style={{ position: "absolute", top: 8, insetInlineEnd: 8, background: badge, color: inkOn(badge), fontSize: 10, fontWeight: 800, padding: "2px 7px", borderRadius: 6 }}>{all}</span> : null}
                 <span style={{ position: "absolute", insetInline: 10, bottom: 10, color: "#FFFFFF", fontSize: look === "lead" ? 16 : 13, fontWeight: 800, lineHeight: 1.15 }}>{look === "lead" ? main.name : `${all} · ${main.name}`}</span>

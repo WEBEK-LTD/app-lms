@@ -23,7 +23,7 @@ export const SOCIAL_ICONS: Record<SocialNetwork, string> = {
  * buttons) and its social links.
  */
 export function ProfileCard(p: PremiumProps & { front: ReactNode }) {
-  const { node, dark, brand, accent, lang, defaultLang } = p;
+  const { node, dark, brand, lang, defaultLang } = p;
   const t = tones(p);
   const square = node.profile?.shape === "square";
   const cover = node.profile?.cover_url;

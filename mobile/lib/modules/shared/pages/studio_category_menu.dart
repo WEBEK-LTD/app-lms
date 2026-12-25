@@ -252,14 +252,13 @@ class _Card extends StatelessWidget {
                       colors: number == null
                           ? const [Color(0x00000000), Color(0xA6000000)]
                           : const [
-                              Color(0x66000000),
-                              Color(0x00000000),
+                              Color(0x99000000),
                               Color(0x00000000),
                               Color(0xA6000000),
                             ],
                       stops: number == null
                           ? const [0.35, 1]
-                          : const [0, 0.3, 0.35, 1],
+                          : const [0, 0.4, 1],
                     ),
                   ),
                 ),

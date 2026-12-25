@@ -60,7 +60,11 @@ class TradeInCard extends ConsumerWidget {
               shape: BoxShape.circle,
             ),
             alignment: Alignment.center,
-            child: AppIcon(AppIcons.tradeIn, size: 24, color: tint),
+            child: AppIcon(
+              AppIcons.tradeIn,
+              size: 24,
+              color: besideInk(tint, box.ink, icon: true),
+            ),
           ),
           const SizedBox(width: 14),
           Expanded(

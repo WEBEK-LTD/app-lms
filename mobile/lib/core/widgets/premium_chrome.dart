@@ -110,7 +110,10 @@ abstract final class ChromeTones {
       p.accent,
     ];
     final c = list[i.abs() % list.length];
-    return p.isDark ? Color.lerp(c, Colors.white, 0.25)! : c;
+    // 295.10 A near-black second colour stands out by night too.
+    return p.isDark
+        ? visibleOn(Color.lerp(c, Colors.white, 0.25)!, p.surface)
+        : c;
   }
 
   /// A stable turn for an icon (the same icon, the same colour).

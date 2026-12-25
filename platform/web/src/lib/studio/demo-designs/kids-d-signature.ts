@@ -185,7 +185,7 @@ export function giftList(ctx: SectionContext): StudioNode {
         gap: 10,
         cross: "center",
         padding: sides(11, 0, 11, 0),
-        children: [say(ctx, word, { family: FACE, size: 14, weight: 400 }, { width: "fill", max_lines: 1, ...(done ? { muted: true } : {}) }), { id: id(), type: "icon", icon: done ? "check_circle" : "radio_button_checked", icon_size: 20, color: done ? K.accent : K.line, dark_color: done ? K.darkAccent : K.darkLine }],
+        children: [say(ctx, word, { family: FACE, size: 14, weight: 400 }, { width: "fill", max_lines: 1, ...(done ? { muted: true } : {}) }), { id: id(), type: "icon", icon: done ? "check_circle" : "radio_button_checked", icon_size: 20, color: done ? K.accent : K.muted, dark_color: done ? K.darkAccent : K.darkMuted }],
       },
     ],
   });

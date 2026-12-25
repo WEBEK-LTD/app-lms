@@ -4,7 +4,9 @@ import type { StudioNode } from "@/lib/pages/types";
 import { APP_WORDS, type AppWordsLang } from "@/lib/studio/app-words";
 import { specCounts } from "@/lib/studio/list-entries";
 import { isSpecKey, specLabel, type SpecKey } from "@/lib/selling/specs";
-import { inkOn } from "./inks";
+import type { PageColours } from "@/lib/studio/page-colours";
+import { appPalette } from "./app-screens";
+import { besideInk, inkOn, readableOn } from "./inks";
 import { SpecWords } from "./spec-words";
 
 /**
@@ -52,19 +54,23 @@ interface TechProps {
   color?: string;
   /** The app's main colour, the accent of an element without one. */
   brand: string;
+  /** The template's own page and card colours; without them the app's. */
+  pageColours?: PageColours;
 }
 
 const faded = (color: string, percent: number) => `color-mix(in srgb, ${color} ${percent}%, transparent)`;
 
-/** The words' and lines' colours: the app's own, or made of the element's. */
-const palette = (dark: boolean, color?: string) => ({
-  ink: color ?? (dark ? "#F1F2F4" : "#111317"),
-  muted: color ? faded(color, 70) : dark ? "#A8ADB6" : "#5D636E",
-  line: color ? faded(color, 16) : dark ? "#2B2F36" : "#E3E6EB",
-  fill: color ? faded(color, 8) : dark ? "#1B1E23" : "#F2F4F7",
-});
-
-const surface = (dark: boolean) => (dark ? "#15171B" : "#FFFFFF");
+/** The words' and lines' colours: the app's own, or made of the element's (`TechBox` in the app); `surface`, the app's cards. */
+const palette = (props: TechProps, color?: string) => {
+  const p = appPalette(props.dark, props.brand, null, props.pageColours);
+  return {
+    ink: color ?? p.text,
+    muted: color ? faded(color, 70) : p.textSecondary,
+    line: color ? faded(color, 16) : p.border,
+    fill: color ? faded(color, 8) : p.muted,
+    surface: p.surface,
+  };
+};
 
 /** 295.10 Whether the element is a box already: the trade-in and Build your PC draw their own card only where it isn't (mobile studio_tech.dart `_boxed`). */
 function boxed(node: StudioNode, dark: boolean): boolean {
@@ -72,10 +78,10 @@ function boxed(node: StudioNode, dark: boolean): boolean {
 }
 
 /** Their card: the element's own box, in its colour, or the app's. */
-function card({ node, dark, color }: TechProps): { p: ReturnType<typeof palette>; style: CSSProperties } {
-  if (boxed(node, dark)) return { p: palette(dark, color), style: {} };
-  const p = palette(dark);
-  return { p, style: { padding: 16, borderRadius: 22, background: surface(dark), border: `1px solid ${p.line}` } };
+function card(props: TechProps): { p: ReturnType<typeof palette>; style: CSSProperties } {
+  if (boxed(props.node, props.dark)) return { p: palette(props, props.color), style: {} };
+  const p = palette(props);
+  return { p, style: { padding: 16, borderRadius: 22, background: p.surface, border: `1px solid ${p.line}` } };
 }
 
 function Photo({ url, size, dark }: { url: string | null; size: number; dark: boolean }) {
@@ -97,10 +103,11 @@ const Button = ({ icon, accent, children, wide = false }: { icon: string; accent
   </span>
 );
 
-export function SpecTableCanvas({ node, pickable, dark, lang, title, color }: TechProps) {
+export function SpecTableCanvas(props: TechProps) {
+  const { node, pickable, lang, title, color } = props;
   const [own] = shopProducts(node, pickable, 1);
   const product = own ?? samples(lang)[0]!;
-  const p = palette(dark, color);
+  const p = palette(props, color);
   const rows = product.specs.slice(0, node.tech?.rows ?? product.specs.length);
   return (
     <span data-studio-tech="spec_table" style={{ display: "flex", flexDirection: "column", color: p.ink, opacity: own ? 1 : 0.6 }}>
@@ -117,11 +124,12 @@ export function SpecTableCanvas({ node, pickable, dark, lang, title, color }: Te
   );
 }
 
-export function CompareCanvas({ node, pickable, dark, lang, title, color, brand }: TechProps) {
+export function CompareCanvas(props: TechProps) {
+  const { node, pickable, dark, lang, title, color, brand } = props;
   const count = Math.min(Math.max(node.tech?.ids?.length ?? 2, 2), 3);
   const own = shopProducts(node, pickable, count);
   const products = own.length >= 2 ? own : samples(lang).slice(0, count);
-  const p = palette(dark, color);
+  const p = palette(props, color);
   const accent = node.tech?.accent ?? brand;
   const labels: { key: string; label: string }[] = [];
   for (const prod of products) for (const s of prod.specs) if (!labels.some((l) => l.key === (s.key ?? s.label))) labels.push({ key: s.key ?? s.label, label: s.label });
@@ -136,7 +144,7 @@ export function CompareCanvas({ node, pickable, dark, lang, title, color, brand 
           <span key={prod.id} style={{ ...cell(i), justifyContent: "flex-start" }}>
             <Photo url={prod.imageUrl} size={76} dark={dark} />
             <span style={{ marginTop: 8, fontSize: 13, fontWeight: 700, lineHeight: 1.25, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{prod.title}</span>
-            {prod.price ? <span style={{ marginTop: 4, fontSize: 12.5, fontWeight: 800, color: accent }}>{prod.price}</span> : null}
+            {prod.price ? <span style={{ marginTop: 4, fontSize: 12.5, fontWeight: 800, color: besideInk(accent, p.ink) }}>{prod.price}</span> : null}
           </span>
         ))}
       </span>
@@ -159,23 +167,24 @@ export function CompareCanvas({ node, pickable, dark, lang, title, color, brand 
   );
 }
 
-export function SpecFilterCanvas({ node, pickable, dark, lang, title, color, brand }: TechProps) {
+export function SpecFilterCanvas(props: TechProps) {
+  const { node, pickable, lang, title, color, brand } = props;
   const key = isSpecKey(node.tech?.spec) ? node.tech.spec : "ram";
   // 295.9 Counted already where the products here aren't all the shop's.
   const own = (pickable.commerce?.specCounts?.[key] ?? specCounts(pickable.items.products ?? [], key)).slice(0, node.tech?.rows ?? 8);
   const values = own.length ? own : ["[1]", "[2]", "[3]", "[4]"].map((v) => [v, 0] as [string, number]);
-  const p = palette(dark, color);
+  const p = palette(props, color);
   // Each on the app's surface, whatever is behind the element.
-  const chip = palette(dark);
+  const chip = palette(props);
   const accent = node.tech?.accent ?? brand;
   return (
     <span data-studio-tech="spec_filter" style={{ display: "flex", flexDirection: "column", color: p.ink, opacity: own.length ? 1 : 0.6 }}>
       <Heading ink={p.ink}>{title || specLabel({ key, label: key }, lang)}</Heading>
       <span style={{ display: "flex", gap: 8, overflow: "hidden" }}>
         {values.map(([v, n]) => (
-          <span key={v} style={{ flex: "none", display: "inline-flex", alignItems: "center", gap: 6, height: 36, padding: "0 14px", borderRadius: 18, fontSize: 14, fontWeight: 700, border: `1px solid ${chip.line}`, background: surface(dark), color: chip.ink }}>
+          <span key={v} style={{ flex: "none", display: "inline-flex", alignItems: "center", gap: 6, height: 36, padding: "0 14px", borderRadius: 18, fontSize: 14, fontWeight: 700, border: `1px solid ${chip.line}`, background: chip.surface, color: chip.ink }}>
             <bdi>{v}</bdi>
-            {n ? <span style={{ fontSize: 12, fontWeight: 700, padding: "1px 6px", borderRadius: 8, background: faded(accent, 14), color: accent }}>{n}</span> : null}
+            {n ? <span style={{ fontSize: 12, fontWeight: 700, padding: "1px 6px", borderRadius: 8, background: faded(accent, 14), color: readableOn(accent, chip.surface) }}>{n}</span> : null}
           </span>
         ))}
       </span>
@@ -194,7 +203,7 @@ export function TradeInCanvas(props: TechProps) {
     return (
       <span data-studio-tech="trade_in" style={{ display: "flex", gap: 14, alignItems: "flex-start", color: p.ink, opacity: own ? 1 : 0.6, ...style }}>
         <span style={{ width: 46, height: 46, borderRadius: 23, display: "grid", placeItems: "center", background: faded(accent, 12), flex: "none" }}>
-          <Icon name="currency_exchange" size={24} color={accent} />
+          <Icon name="currency_exchange" size={24} color={besideInk(accent, p.ink, true)} />
         </span>
         <span style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0 }}>
           <span style={{ fontWeight: 800, fontSize: 16.5, lineHeight: 1.3 }}>{title || w.techTradeTitle}</span>
@@ -219,7 +228,7 @@ export function TradeInCanvas(props: TechProps) {
   );
   return (
     <span data-studio-tech="trade_in" style={{ display: "flex", flexDirection: "column", color: p.ink, opacity: own ? 1 : 0.6 }}>
-      {title ? <Heading ink={palette(props.dark, props.color).ink}>{title}</Heading> : null}
+      {title ? <Heading ink={palette(props, props.color).ink}>{title}</Heading> : null}
       <span style={{ display: "flex", flexDirection: "column", ...style, ...(style.padding ? { padding: "6px 16px 16px" } : {}) }}>
         {label(w.techTradeDevice)}
         <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 14px", borderRadius: 16, background: p.fill, fontSize: 15 }}>
@@ -255,7 +264,7 @@ export function PcBuilderCanvas(props: TechProps) {
   return (
     <span data-studio-tech="pc_builder" style={{ display: "flex", flexDirection: "column", color: p.ink, opacity: own ? 1 : 0.6, ...style }}>
       <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-        <Icon name="construction" size={22} color={accent} />
+        <Icon name="construction" size={22} color={besideInk(accent, p.ink, true)} />
         <span style={{ fontWeight: 800, fontSize: 17 }}>{title || w.techBuildTitle}</span>
       </span>
       <span style={{ margin: "4px 0 14px", fontSize: 13, lineHeight: 1.4, color: p.muted }}>{w.techBuildLine}</span>

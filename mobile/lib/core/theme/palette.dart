@@ -498,6 +498,15 @@ Color visibleOn(Color color, Color background, {double ratio = 3}) {
   return BrandColors.ivory;
 }
 
+/// 295.10 [color] beside words in [ink], whatever is behind them both: a
+/// light ink is on something dark, a dark one on something light. For words,
+/// at 4.5:1; an [icon] only goes lighter on the dark, at 3:1.
+Color besideInk(Color color, Color ink, {bool icon = false}) {
+  final dark = ink.computeLuminance() > 0.5;
+  if (icon) return dark ? visibleOn(color, darkSurface) : color;
+  return readableOn(color, dark ? darkSurface : BrandColors.white);
+}
+
 /// [color], moved towards black or white until it has at least 4.5:1
 /// contrast on [background], for text.
 Color readableOn(Color color, Color background) {

@@ -916,7 +916,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         return Slider(p);
       case "coupon":
         // 112.4 The code in a dashed frame, with a button that copies it in the app; 131 a ticket or glass, the shop's own coupon when bound.
-        return <CouponCanvas node={n} pickable={p.pickable} dark={dark} brand={look.brand} color={color ?? null} words={{ ...(p.commerceWords ?? COMMERCE_WORDS_EN), copy: p.words.copy }} />;
+        return <CouponCanvas node={n} pickable={p.pickable} dark={dark} brand={look.brand} pageColours={look.pageColours} color={color ?? null} words={{ ...(p.commerceWords ?? COMMERCE_WORDS_EN), copy: p.words.copy }} />;
       case "size_chart":
         // 208 The shop's size chart.
         return <SizeChartCanvas node={n} pickable={p.pickable} dark={dark} title={text || null} color={color} />;
@@ -932,15 +932,15 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         return <DeliverySlotsCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} color={color} />;
       // 211 A product's specs, two or three products compared, a spec's values, the trade-in estimator, Build your PC.
       case "spec_table":
-        return <SpecTableCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} />;
+        return <SpecTableCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} pageColours={look.pageColours} />;
       case "compare":
-        return <CompareCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} />;
+        return <CompareCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} pageColours={look.pageColours} />;
       case "spec_filter":
-        return <SpecFilterCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} />;
+        return <SpecFilterCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} pageColours={look.pageColours} />;
       case "trade_in":
-        return <TradeInCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} />;
+        return <TradeInCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} pageColours={look.pageColours} />;
       case "pc_builder":
-        return <PcBuilderCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} />;
+        return <PcBuilderCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} pageColours={look.pageColours} />;
       // 228 The product page's elements, bound to the shop's first product (else a sample).
       case "product_gallery":
       case "product_title":

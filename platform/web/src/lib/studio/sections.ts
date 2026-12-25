@@ -736,7 +736,7 @@ export const SECTIONS: readonly SectionInfo[] = [
       color: "#FFFFFF",
       font: { weight: 800, size: 15 },
       text_align: "center",
-      icon: "arrow_back",
+      icon: "arrow_forward",
       margin: pad(10, 18),
       shadow: "medium",
       motion: { press: "shrink" },

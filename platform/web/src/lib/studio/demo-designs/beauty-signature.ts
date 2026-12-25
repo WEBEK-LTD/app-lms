@@ -204,7 +204,7 @@ function heroCard(ctx: SectionContext, l: Look, photo: string, kicker: SectionWo
     height: 210,
     radius: l.look === "a" ? 24 : 20,
     background: shade,
-    scrim: { color: shade, from: 0.05, middle: 0.2, at: 45, to: 0.8 },
+    scrim: { color: shade, from: 0.08, middle: 0.46, at: 38, to: 0.82 },
     align: "end",
     padding: sides(16, 18, 16, 18),
     action: shop,

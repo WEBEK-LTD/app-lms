@@ -5,7 +5,7 @@ import type { Pickable, PickableEntry } from "@/lib/hosted/pages/pickable";
 import type { StudioNode } from "@/lib/pages/types";
 import type { PageColours } from "@/lib/studio/page-colours";
 import { appPalette } from "./app-screens";
-import { contrast, inkOn, luminance, readableOn, visibleOn } from "./inks";
+import { besideInk, contrast, inkOn, luminance, mix, readableOn, visibleOn } from "./inks";
 
 /**
  * 131 Studio's canvas draws the commerce elements as the app does: the
@@ -99,7 +99,7 @@ function Timer({ endsAt, accent, words, onDark }: { endsAt: string | null; accen
           // 132.58 The second can tick between the server's drawing and the browser's: not a mismatch to report.
           <span key={i} suppressHydrationWarning style={{ display: "inline-flex", alignItems: "baseline", gap: 1, padding: "3px 6px", borderRadius: 8, background: onDark ? "rgba(255,255,255,0.16)" : accent, color: onDark ? "#FFFFFF" : inkOn(accent), fontWeight: 800, fontSize: 13, fontVariantNumeric: "tabular-nums" }}>
             {pad(v)}
-            <span style={{ fontSize: 9, fontWeight: 600, opacity: 0.8 }}>{units[i]}</span>
+            <span style={{ fontSize: 9.5, fontWeight: 700 }}>{units[i]}</span>
           </span>
         ),
       )}
@@ -203,7 +203,7 @@ export function FlashSaleCanvas({ node, title, pickable, dark, brand, pageColour
   const header = (
     <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
       <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 800, fontSize: 17 }}>
-        <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 22, color: look === "banner" ? "#FFFFFF" : accent }}>
+        <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 22, color: look === "banner" ? "#FFFFFF" : besideInk(accent, p.text, true) }}>
           bolt
         </span>
         {title || sale.title || words.flash}
@@ -259,14 +259,14 @@ function shade(hex: string): string {
 }
 
 /** 131 The coupon's looks on the canvas: classic (as before), a perforated ticket, or frosted glass; the shop's own coupon when bound. */
-export function CouponCanvas({ node, pickable, dark, brand, color, words }: { node: StudioNode; pickable: Pickable; dark: boolean; brand: string; color: string | null; words: CommerceWords }) {
+export function CouponCanvas({ node, pickable, dark, brand, color, words, pageColours }: { node: StudioNode; pickable: Pickable; dark: boolean; brand: string; color: string | null; words: CommerceWords; /** The template's own page and card colours; without them the app's. */ pageColours?: PageColours }) {
   const accent = color ?? brand;
   const bound = node.coupon?.bind === "public" ? ((node.code ? pickable.commerce?.coupons.find((c) => c.code === node.code) : null) ?? pickable.commerce?.coupons[0]) : undefined;
   const code = bound?.code ?? node.code ?? "SAVE10";
   // 174.6 Showing the shop's coupon, and the shop has none: the app leaves it out, so the code here (a demo's LEQAA10) is a sample.
   const sample = node.coupon?.bind === "public" && !bound;
   const offer = bound ? (bound.percentOff ? `${bound.percentOff}% ${words.off}` : bound.amountOff ? `${bound.amountOff} ${words.off}` : null) : null;
-  const drawn = <CouponLook look={node.coupon?.look ?? "classic"} code={code} offer={offer} accent={accent} dark={dark} words={words} faded={sample} />;
+  const drawn = <CouponLook look={node.coupon?.look ?? "classic"} code={code} offer={offer} accent={accent} p={appPalette(dark, brand, null, pageColours)} words={words} faded={sample} />;
   if (!sample) return drawn;
   return (
     <span data-studio-coupon-sample="" style={{ display: "flex", flexDirection: "column", gap: 6, borderRadius: "inherit" }}>
@@ -279,7 +279,11 @@ export function CouponCanvas({ node, pickable, dark, brand, color, words }: { no
   );
 }
 
-function CouponLook({ look, code, offer, accent, dark, words, faded }: { look: string; code: string; offer: string | null; accent: string; dark: boolean; words: CommerceWords; faded: boolean }) {
+function CouponLook({ look, code, offer, accent, p, words, faded }: { look: string; code: string; offer: string | null; accent: string; p: ReturnType<typeof appPalette>; words: CommerceWords; faded: boolean }) {
+  const { dark } = p;
+  // The ticket's paper: the card in a tenth of the coupon's colour.
+  const paper = mix(p.surface, accent, 0.1);
+  const codeInk = look === "glass" ? p.text : look === "ticket" ? readableOn(accent, paper) : besideInk(accent, p.text);
   const copy = (
     <span style={{ display: "flex", alignItems: "center", gap: 4, padding: "6px 12px", borderRadius: 8, background: accent, color: inkOn(accent), fontSize: 12, fontWeight: 700, flex: "none" }}>
       <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 16 }}>
@@ -288,18 +292,18 @@ function CouponLook({ look, code, offer, accent, dark, words, faded }: { look: s
       {words.copy}
     </span>
   );
-  const codeText = <span style={{ fontWeight: 800, fontSize: 16, letterSpacing: 2, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", color: look === "glass" ? undefined : accent, opacity: faded ? 0.55 : undefined }}>{code}</span>;
+  const codeText = <span style={{ fontWeight: 800, fontSize: 16, letterSpacing: 2, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", color: codeInk, opacity: faded ? 0.55 : undefined }}>{code}</span>;
   if (look === "ticket") {
     return (
-      <span dir="ltr" data-studio-coupon="ticket" style={{ position: "relative", display: "flex", alignItems: "stretch", borderRadius: "inherit", background: dark ? "#2A2742" : "#FFF5F7", border: `1px solid ${accent}33`, overflow: "hidden" }}>
+      <span dir="ltr" data-studio-coupon="ticket" style={{ position: "relative", display: "flex", alignItems: "stretch", borderRadius: "inherit", background: paper, border: `1px solid ${accent}33`, overflow: "hidden" }}>
         <span style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "10px 14px", background: accent, color: inkOn(accent), fontWeight: 800, fontSize: 14, minWidth: 64 }}>{offer ?? "%"}</span>
         <span style={{ borderInlineStart: `2px dashed ${accent}55`, margin: "6px 0" }} />
         <span style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 10px", flex: "1 1 auto", justifyContent: "space-between" }}>
           {codeText}
           {copy}
         </span>
-        <span style={{ position: "absolute", top: -7, insetInlineStart: 57, width: 14, height: 14, borderRadius: 999, background: dark ? "#14122A" : "#F7F4EE" }} />
-        <span style={{ position: "absolute", bottom: -7, insetInlineStart: 57, width: 14, height: 14, borderRadius: 999, background: dark ? "#14122A" : "#F7F4EE" }} />
+        <span style={{ position: "absolute", top: -7, insetInlineStart: 57, width: 14, height: 14, borderRadius: 999, background: p.background }} />
+        <span style={{ position: "absolute", bottom: -7, insetInlineStart: 57, width: 14, height: 14, borderRadius: 999, background: p.background }} />
       </span>
     );
   }
@@ -308,7 +312,7 @@ function CouponLook({ look, code, offer, accent, dark, words, faded }: { look: s
       <span dir="ltr" data-studio-coupon="glass" style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 10px 10px 14px", borderRadius: "inherit", background: dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.55)", backdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.45)", boxShadow: "0 8px 24px rgba(20,20,40,0.12)" }}>
         <span style={{ display: "flex", flexDirection: "column", flex: "1 1 auto", minWidth: 0 }}>
           {codeText}
-          {offer ? <span style={{ fontSize: 11, opacity: 0.75 }}>{offer}</span> : null}
+          {offer ? <span style={{ fontSize: 12, color: p.textSecondary }}>{offer}</span> : null}
         </span>
         {copy}
       </span>

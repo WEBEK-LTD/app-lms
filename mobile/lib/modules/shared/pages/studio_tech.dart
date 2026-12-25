@@ -163,7 +163,7 @@ class StudioTechView extends ConsumerWidget {
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
-                                  color: tint,
+                                  color: readableOn(tint, p.surface),
                                 ),
                               ),
                             ),

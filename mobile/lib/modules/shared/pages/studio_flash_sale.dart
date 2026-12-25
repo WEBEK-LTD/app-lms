@@ -98,7 +98,9 @@ class _StudioFlashSaleState extends State<StudioFlashSale> {
             AppIcon(
               AppIcons.flashSale,
               size: 22,
-              color: banner ? Colors.white : accent,
+              color: banner
+                  ? Colors.white
+                  : besideInk(accent, p.text, icon: true),
               filled: true,
             ),
             const SizedBox(width: 6),

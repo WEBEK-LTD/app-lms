@@ -12,7 +12,7 @@ const SPAN = { small: [1, 1], wide: [2, 1], tall: [1, 2], large: [2, 2], full: [
  * top, and its words on a frosted label with `bento.caption` glass.
  */
 export function Bento(p: PremiumProps) {
-  const { node, dark, brand, accent, lang, defaultLang } = p;
+  const { node, dark, brand, lang, defaultLang } = p;
   const t = tones(p);
   const columns = Math.max(1, Math.min(4, node.columns ?? 2));
   const radius = node.radius ?? 22;
