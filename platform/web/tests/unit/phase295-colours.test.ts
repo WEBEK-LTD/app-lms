@@ -1,6 +1,9 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { ColumnChart, TrendChart } from "@/components/analytics-charts";
 import { appPalette } from "@/components/studio/app-screens";
 import { alpha, contrast, mix } from "@/components/studio/inks";
 import { COMMERCE_WORDS_EN, FlashSaleCanvas } from "@/components/studio/commerce";
@@ -10,6 +13,7 @@ import { ProductPartCanvas } from "@/components/studio/product-page";
 import { PlainScreenDrawing } from "@/components/studio/plain-screen";
 import { SpecWords } from "@/components/studio/spec-words";
 import { StudioView } from "@/components/studio/view";
+import { SERIES_COLORS } from "@/lib/analytics/chart-colors";
 import type { Pickable } from "@/lib/hosted/pages/pickable";
 import { STUDIO_PRODUCT_LOOKS, STUDIO_PRODUCT_TYPES, type StudioNode } from "@/lib/pages/types";
 import { choiceWordsIn } from "@/lib/demo/choice-words";
@@ -287,5 +291,54 @@ describe("295.13 a premium header by night", () => {
     expect(header(undefined)).toContain(`background:${segment};`);
     expect(header("#F3E9D8")).toContain(`background:${segment};`);
     expect(header("#0F3D2E", "search", false)).toContain("background:#FFFFFF;");
+  });
+});
+
+describe("295.16 the charts of the dashboard, by day and by night", () => {
+  const days = Array.from({ length: 30 }, (_, i) => new Date(Date.UTC(2026, 10, 26 + i)).toISOString().slice(0, 10));
+  const values = days.map((_, i) => i);
+
+  it("take every colour from the theme: their words were dark on the dark card, and the grid white", () => {
+    const line = renderToStaticMarkup(createElement(TrendChart, { label: "Active users", days, series: [{ name: "Now", color: SERIES_COLORS.current, values }, { name: "Before", color: SERIES_COLORS.previous, values }] }));
+    const columns = renderToStaticMarkup(createElement(ColumnChart, { label: "Installs", days, values, unit: "installs" }));
+    for (const html of [line, columns]) {
+      expect(html).not.toMatch(/#[0-9a-f]{6}/i);
+      expect(html.match(/<text[^>]*>/g)!.every((tag) => tag.includes("fill-muted"))).toBe(true);
+      expect(html.match(/<line[^>]*>/g)!.every((tag) => tag.includes("stroke-line-soft"))).toBe(true);
+    }
+    expect(line).toContain('style="stroke:var(--chart-now)"');
+    expect(line).toContain('style="stroke:var(--chart-before)"');
+    expect(columns).toContain('style="fill:var(--chart-now)"');
+  });
+
+  it("no page on the server reads a plain value out of a client file, where it is nothing", () => {
+    const src = join(process.cwd(), "src");
+    const files = new Map((readdirSync(src, { recursive: true }) as string[]).filter((file) => /\.tsx?$/.test(file)).map((file) => [file, readFileSync(join(src, file), "utf8")]));
+    const isClient = (text: string) => /^\s*(?:\/\*[\s\S]*?\*\/\s*)?["']use client["']/.test(text);
+    // What a client file exports that is neither a component, a function nor a hook: an object, a list, a string.
+    const plain = (text: string) => new Set([...text.matchAll(/^export const (\w+)\s*(?::[^=\n]+)?=\s*(?:[{["'`\d]|new )/gm)].map((m) => m[1]!));
+    const at = (from: string, spec: string) => {
+      const base = spec.startsWith("@/") ? spec.slice(2) : spec.startsWith(".") ? join(dirname(from), spec) : null;
+      return base === null ? undefined : [`${base}.tsx`, `${base}.ts`, `${base}/index.tsx`, `${base}/index.ts`].find((file) => files.has(file));
+    };
+    const found: string[] = [];
+    for (const [file, text] of files) {
+      if (isClient(text)) continue;
+      for (const m of text.matchAll(/^import \{([^}]*)\} from "([^"]+)"/gm)) {
+        const from = at(file, m[2]!);
+        if (!from || !isClient(files.get(from)!)) continue;
+        const values = plain(files.get(from)!);
+        for (const name of m[1]!.split(",").map((one) => one.trim().split(" as ")[0]!)) if (values.has(name)) found.push(`${file}: ${name} of ${from}`);
+      }
+    }
+    expect(found).toEqual([]);
+  });
+
+  it("both lines read on both cards", () => {
+    const css = readFileSync(`${process.cwd()}/src/app/globals.css`, "utf8");
+    const all = (name: string) => [...css.matchAll(new RegExp(`${name}: (#[0-9a-f]{6});`, "g"))].map((m) => m[1]!);
+    const [now, before] = [all("--chart-now"), all("--chart-before")];
+    expect([now.length, before.length]).toEqual([2, 2]);
+    for (const [i, card] of ["#ffffff", "#161530"].entries()) for (const color of [now[i]!, before[i]!]) expect(contrast(color, card), `${color} on ${card}`).toBeGreaterThan(3);
   });
 });

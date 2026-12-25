@@ -584,9 +584,9 @@ function RowEditor({
         <span className="min-w-0 text-xs font-semibold text-(--sp-muted)">
           {row.kind === "content" ? where : <code className="font-mono">{row.id}</code>}
           {row.kind === "interface" && row.where ? (
-            <span className="font-normal" lang="en" dir="ltr">
+            <span className="font-normal">
               {" "}
-              · {row.where}
+              · <bdi>{row.where}</bdi>
             </span>
           ) : null}
         </span>

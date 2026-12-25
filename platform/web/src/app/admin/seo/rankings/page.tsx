@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "@/app/admin/link";
-import { SERIES_COLORS, TrendChart } from "@/components/analytics-charts";
+import { TrendChart } from "@/components/analytics-charts";
 import { Icon } from "@/components/icon";
 import { btn, Card, EmptyState } from "@/components/ui";
 import { LANG_INFO, type Lang } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
+import { SERIES_COLORS } from "@/lib/analytics/chart-colors";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { gscClient } from "@/lib/seo-bot/gsc";

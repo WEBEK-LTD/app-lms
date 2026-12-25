@@ -17,6 +17,7 @@ import { getStore } from "@/lib/data";
 import { COURIER_ACTIVE } from "@/lib/delivery/service";
 import { appPlan } from "@/lib/entitlements";
 import { hostedSignInMethods } from "@/lib/hosted/sign-in-methods";
+import { dots } from "@/lib/i18n/sums";
 import { isDelivery, mapsLink, NotDelivery, PlanNotice } from "../shipments/parts";
 import { CourierForm } from "./forms";
 
@@ -105,7 +106,7 @@ export default async function CouriersPage() {
                 <ItemRow
                   media={<Thumb icon="two_wheeler" shape="round" tint={i} />}
                   title={c.name}
-                  meta={[c.phone ?? c.email, c.vehicle, t("delivery.jobsNow", { count: jobs(c.id) })].filter(Boolean).join(" · ")}
+                  meta={dots(lang, [c.phone ?? c.email, c.vehicle, t("delivery.jobsNow", { count: jobs(c.id) })])}
                   extra={
                     <>
                       {c.lat !== null && c.lng !== null && c.locatedAt ? (

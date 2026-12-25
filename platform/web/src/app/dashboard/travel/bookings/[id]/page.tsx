@@ -9,7 +9,7 @@ import type { DashKey, DashT } from "@/i18n/dashboard";
 import { requireClient } from "@/lib/auth/session";
 import { formatCents } from "@/lib/catalog/money";
 import { dashboardText } from "@/lib/dashboard-lang";
-import { sumFor } from "@/lib/i18n/sums";
+import { dots, sumFor } from "@/lib/i18n/sums";
 import { getStore } from "@/lib/data";
 import type { TravelLine } from "@/lib/data/types";
 import { dueCents } from "@/lib/travel/pricing";
@@ -104,7 +104,7 @@ export default async function TravelBookingPage({ params }: { params: Promise<{ 
               <Facts
                 rows={[
                   ...b.travellers.map((p, i) => [`${i + 1}`, `${p.firstName} ${p.lastName}`] as [string, string]),
-                  [t("travel.contact"), [b.contact.name, b.contact.email, b.contact.phone].filter(Boolean).join(" · ")],
+                  [t("travel.contact"), dots(lang, [b.contact.name, b.contact.email, b.contact.phone])],
                   ...(b.requests.length ? [[t("travel.requests"), b.requests.map((r) => t(`travel.rq_${r}` as DashKey)).join(" · ")] as [string, string]] : []),
                   ...(b.note ? [[t("travel.note"), b.note] as [string, string]] : []),
                 ]}

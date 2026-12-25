@@ -15,6 +15,13 @@ const SIGNED = /^(?:[−+-]\s?)?[$€£₺¥₹]\s?\d|^[−+-]\s?\d/;
 /** A line whose first letter or mark is a sum's own mark; tags, digits and signs before it don't count. */
 const SUM_FIRST = /^(?:<[^>]*>|[^\p{L}<\u200e\u200f])*\u200e/u;
 
+/**
+ * 295.16 A Latin name with only spaces and signs between it and a sum
+ * ("safar: $103 / شهر"): read from the left as one piece, "/ شهر" stood
+ * beside the name. Tags and what a mail escapes ("&amp;") are left alone.
+ */
+const NAME_FIRST = /([A-Za-z\u00c0-\u024f][^\p{L}<>&;\u200e\u200f]*?)([^\p{L}\p{N}<>&;\u200e\u200f]+)\u200e/gu;
+
 /** A value of an Arabic sentence: a sum in its own order, anything else as it is. */
 export function keepSum(value: string): string {
   return SIGNED.test(value) ? LTR_MARK + value : value;
@@ -24,12 +31,13 @@ export function keepSum(value: string): string {
  * An Arabic text, filled in. `<bdi>`, `dir="auto"` and mail apps read a line
  * from the side of its first letter or mark: one that opens with a sum
  * ("$103 / شهر") gets Arabic's own mark first, so it still reads from the right.
+ * So does what stands between a Latin name and the sum after it.
  */
 export function arabicLines(text: string): string {
   if (!text.includes(LTR_MARK)) return text;
   return text
     .split("\n")
-    .map((line) => (ARABIC.test(line) && SUM_FIRST.test(line) ? RTL_MARK + line : line))
+    .map((line) => (ARABIC.test(line) ? (SUM_FIRST.test(line) ? RTL_MARK : "") + line.replace(NAME_FIRST, `$1${RTL_MARK}$2${LTR_MARK}`) : line))
     .join("\n");
 }
 
@@ -38,6 +46,19 @@ export function fillIn(text: string, valueOf: (name: string, all: string) => str
   const arabic = ARABIC.test(text);
   const out = text.replace(/\{(\w+)\}/g, (all, name: string) => (arabic ? keepSum(valueOf(name, all)) : valueOf(name, all)));
   return arabic ? arabicLines(out) : out;
+}
+
+/**
+ * 295.16 The pieces of one line with a dot between them ("أحمد · +20 104 256
+ * 0010 · 3 طلبات"), the empty ones left out: a phone or a sum among them keeps
+ * its own order in Arabic, where a phone's "+" went to its other end. On an
+ * English page an Arabic name is kept to itself, or it takes the phone after
+ * it to its other side.
+ */
+export function dots(lang: string, pieces: readonly (string | null | undefined | false)[]): string {
+  const said = pieces.filter((piece): piece is string => Boolean(piece));
+  if (lang === "ar") return arabicLines(said.map(keepSum).join(" · "));
+  return said.map((piece) => (ARABIC.test(piece) ? `\u2068${piece}\u2069` : piece)).join(" · ");
 }
 
 /** A sum that stands alone on a page, or that code puts after a word ("−$12", "+5"): only where the page reads right to left. */

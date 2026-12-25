@@ -94,9 +94,9 @@ export default async function CourseAssignmentsPage({ params, searchParams }: Pa
                             <span className="text-sm text-ink-4">
                               {user?.name ?? t("courses.deletedAccount")}
                               {user?.phone ? (
-                                <span className="text-muted" dir="ltr">
+                                <span className="text-muted">
                                   {" "}
-                                  · {user.phone}
+                                  · <bdi dir="ltr">{user.phone}</bdi>
                                 </span>
                               ) : null}
                             </span>

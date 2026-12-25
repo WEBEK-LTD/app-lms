@@ -253,7 +253,7 @@ export default async function ComplaintPage({ params, searchParams }: { params: 
               {c.decision.amount ? ` · ${sumFor(lang, money(c.decision.amount))}` : ""}
             </span>
             {c.decision.to ? <span>{t(`market.to_${c.decision.to}`)}</span> : null}
-            {c.decision.couponCode ? <span dir="ltr">{t("market.decisionCoupon", { code: c.decision.couponCode })}</span> : null}
+            {c.decision.couponCode ? <span>{t("market.decisionCoupon", { code: `\u2066${c.decision.couponCode}\u2069` })}</span> : null}
             {c.decision.reason ? <span className="text-ink-4">{c.decision.reason}</span> : null}
             <span className="text-[12px] text-ink-4">{t("market.decided", { date: formatDateTime(c.decision.at, lang), by: c.decision.by })}</span>
           </div>

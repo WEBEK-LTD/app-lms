@@ -101,7 +101,7 @@ export default async function SchoolGradesPage({ searchParams }: { searchParams:
                           defaultValue={scoreOf.has(student.id) ? trimScore(scoreOf.get(student.id)!) : ""}
                           className="input input-sm w-[100px] text-center"
                         />
-                        <span dir="ltr" className="w-[56px] text-[14px] text-muted">
+                        <span className="w-[56px] text-[14px] text-muted">
                           / {trimScore(open.maxScore)}
                         </span>
                       </li>

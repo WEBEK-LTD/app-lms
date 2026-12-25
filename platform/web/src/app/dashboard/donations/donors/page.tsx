@@ -8,6 +8,7 @@ import { donationSettingsOf } from "@/lib/donations/service";
 import { DonationTabs } from "../tabs";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { formatCents } from "@/lib/catalog/money";
+import { dots } from "@/lib/i18n/sums";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("donations.donorsTitle") };
@@ -84,7 +85,7 @@ export default async function DonorsPage() {
                     <td className="px-4 py-3">
                       <span className="flex flex-col gap-0.5">
                         <span className="font-semibold">{d.name ?? d.email}</span>
-                        <span className="text-[13px] text-muted">{[d.email, d.phone].filter(Boolean).join(" · ")}</span>
+                        <span className="text-[13px] text-muted">{dots(lang, [d.email, d.phone])}</span>
                       </span>
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">{t("donations.givenTotal", { count: d.donations, amount: formatCents(d.totalCents, currency, lang) })}</td>

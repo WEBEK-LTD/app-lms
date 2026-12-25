@@ -9,6 +9,7 @@ import { utcToLocal } from "@/lib/bookings/time";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import type { ShowroomTestDrive, ShowroomTestDriveStatus } from "@/lib/data/types";
+import { dots } from "@/lib/i18n/sums";
 import { showroomSettingsOf } from "@/lib/showroom/settings";
 import { ConfirmButton } from "../../chat/forms";
 import { carName, Filters, isShowroom, NotShowroom, Pager, TestDriveBadge } from "../parts";
@@ -29,7 +30,7 @@ const FILTERS: { id: string; key: DashKey; statuses?: ShowroomTestDriveStatus[] 
 /** 260 Test drives asked in the app: confirm, done or cancel each, with a word to the customer. */
 export default async function ShowroomTestDrivesPage({ searchParams }: { searchParams: Promise<{ filter?: string; page?: string }> }) {
   const { app } = await requireClient("orders");
-  const { t, date } = await dashboardText();
+  const { t, date, lang } = await dashboardText();
   if (!isShowroom(app)) return <NotShowroom title={t("showroom.testDrives")} t={t} />;
   const query = await searchParams;
   const store = await getStore();
@@ -82,7 +83,7 @@ export default async function ShowroomTestDrivesPage({ searchParams }: { searchP
                 key={d.id}
                 title={`${when(d)} · ${carName(d.vehicle)}`}
                 badges={<TestDriveBadge status={d.status} t={t} />}
-                meta={[d.contact.name, d.contact.phone, d.contact.email, d.note, d.reply ? `${t("showroom.reply")}: ${d.reply}` : null].filter(Boolean).join(" · ")}
+                meta={dots(lang, [d.contact.name, d.contact.phone, d.contact.email, d.note, d.reply ? `${t("showroom.reply")}: ${d.reply}` : null])}
                 extra={date(d.createdAt)}
                 actions={
                   <>

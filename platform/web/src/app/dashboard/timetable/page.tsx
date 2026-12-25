@@ -15,6 +15,7 @@ import { getStore } from "@/lib/data";
 import type { ClassBooking, ClassTemplate } from "@/lib/data/types";
 import { ClassTemplateForm } from "./forms";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { dots } from "@/lib/i18n/sums";
 import { richText } from "@/i18n/rich";
 import { formatDate } from "@/i18n/format";
 import type { Lang } from "@/i18n/config";
@@ -47,8 +48,8 @@ function templateValues(t: ClassTemplate | null, firstService?: { id: number; du
   };
 }
 
-function who(b: ClassBooking): string {
-  return [b.customerName, b.customerPhone ?? b.customerEmail].filter(Boolean).join(" · ");
+function who(b: ClassBooking, lang: string): string {
+  return dots(lang, [b.customerName, b.customerPhone ?? b.customerEmail]);
 }
 
 /** 27 A gym's or studio's weekly timetable, and the classes of the coming week with who booked them. */
@@ -201,7 +202,7 @@ export default async function TimetablePage({ searchParams }: { searchParams: Pr
                       </summary>
                       <ol className="m-0 flex flex-col gap-1 border-t border-line-soft py-2.5 ps-9 pe-3.5 text-[15px]">
                         {people.map((b) => (
-                          <li key={b.id}>{who(b)}</li>
+                          <li key={b.id}>{who(b, lang)}</li>
                         ))}
                       </ol>
                     </details>

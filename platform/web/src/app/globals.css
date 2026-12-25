@@ -126,9 +126,16 @@
   }
 }
 
+/* 295.16 A chart's two lines (components/analytics-charts.tsx): this period and the one before it, a step lighter on the dark card. */
+:root {
+  --chart-now: #c2410c;
+  --chart-before: #5b56c8;
+}
 html {
   @variant yallapp-dark {
     color-scheme: dark;
+    --chart-now: #ff5a1f;
+    --chart-before: #8f8af0;
     --color-white: #161530;
     --color-ivory: #0e0d24;
     --color-midnight: #f4efe6;

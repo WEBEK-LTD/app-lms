@@ -1310,7 +1310,11 @@ class PickupScreen extends ConsumerWidget {
                               if (person.relation != null ||
                                   person.phone != null)
                                 Text(
-                                  [?person.relation, ?person.phone].join(' · '),
+                                  [
+                                    ?person.relation,
+                                    if (person.phone case final phone?)
+                                      ltrRun(phone),
+                                  ].join(' · '),
                                   style: TextStyle(
                                     fontSize: 13,
                                     color: p.textSecondary,

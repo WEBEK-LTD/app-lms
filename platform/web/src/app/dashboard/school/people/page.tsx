@@ -13,6 +13,7 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import type { SchoolPerson, SchoolRole } from "@/lib/data/types";
 import { appPlan } from "@/lib/entitlements";
+import { dots } from "@/lib/i18n/sums";
 import { PEOPLE_CSV_EXAMPLE, personFormValues, SCHOOL_LIMITS } from "@/lib/school/forms";
 import { STAFF_LIMITS, workFormValues } from "@/lib/school/staff";
 import { WorkFields } from "../staff/parts";
@@ -37,7 +38,7 @@ const PER_PAGE = 50;
  */
 export default async function SchoolPeoplePage({ searchParams }: { searchParams: Promise<{ role?: string; q?: string; page?: string } & SampleQuery> }) {
   const { app, license } = await requireClient("settings");
-  const { t } = await dashboardText();
+  const { t, lang } = await dashboardText();
   if (!isSchool(app)) return <NotSchool title={t("school.people")} t={t} />;
   const params = await searchParams;
   const role: SchoolRole = params.role === "parent" || params.role === "teacher" || params.role === "staff" ? params.role : "student";
@@ -144,7 +145,7 @@ export default async function SchoolPeoplePage({ searchParams }: { searchParams:
                       {person.active ? null : <Badge tone="neutral">{t("school.inactive")}</Badge>}
                     </>
                   }
-                  meta={[person.phone, person.email, person.code ? t("school.codeIs", { code: person.code }) : null].filter(Boolean).join(" · ")}
+                  meta={dots(lang, [person.phone, person.email, person.code ? t("school.codeIs", { code: person.code }) : null])}
                   extra={
                     [
                       person.classId ? className.get(person.classId) : null,

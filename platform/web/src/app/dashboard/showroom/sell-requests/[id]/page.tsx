@@ -10,6 +10,7 @@ import { formatCents, priceInput } from "@/lib/catalog/money";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { appUrl } from "@/lib/env";
+import { dots } from "@/lib/i18n/sums";
 import { mediaLink } from "@/lib/media/files";
 import { SellRequestForm } from "../../forms";
 import { carName, Facts, isShowroom, NotShowroom, SellBadge } from "../../parts";
@@ -46,7 +47,7 @@ export default async function ShowroomSellRequestPage({ params }: { params: Prom
                   ...(r.colour ? [[t("showroom.colour"), r.colour] as [string, string]] : []),
                   [t("showroom.asking"), r.askingCents !== null ? money(r.askingCents) : t("showroom.noAsking")],
                   ...(r.notes ? [[t("showroom.sellNotes"), r.notes] as [string, string]] : []),
-                  [t("showroom.contact"), [r.contact.name, r.contact.phone, r.contact.email].filter(Boolean).join(" · ")],
+                  [t("showroom.contact"), dots(lang, [r.contact.name, r.contact.phone, r.contact.email])],
                 ]}
               />
             </Section>

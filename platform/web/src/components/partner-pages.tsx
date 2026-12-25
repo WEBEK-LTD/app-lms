@@ -634,7 +634,7 @@ export function ComplaintsSection({ w, lang, items, currency }: { w: PanelWords;
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-4 py-3">
                   <span className="text-sm font-bold text-midnight">
                     {w.decision}: {words[`outcome_${c.decision.outcome}`]}
-                    {c.decision.amount ? <span dir="ltr"> · {formatMinor(c.decision.amount, currency)}</span> : null}
+                    {c.decision.amount ? <span> · <bdi dir="ltr">{formatMinor(c.decision.amount, currency)}</bdi></span> : null}
                   </span>
                   <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${c.decision.funder === "vendor" ? "bg-warn-bg text-warn" : "bg-success-bg text-success"}`}>{words[`paidBy_${c.decision.funder}`]}</span>
                 </div>
@@ -691,8 +691,8 @@ export function OffersSection(props: {
                     <span className="text-[15px] font-bold text-ink">
                       {c.title} · {worth(c)}
                     </span>
-                    <span className="text-[13px] text-muted" dir="auto">
-                      {c.code ?? w.offerAuto} · {status(c)}
+                    <span className="text-[13px] text-muted">
+                      <bdi>{c.code ?? w.offerAuto}</bdi> · {status(c)}
                     </span>
                   </span>
                   {ended ? null : (

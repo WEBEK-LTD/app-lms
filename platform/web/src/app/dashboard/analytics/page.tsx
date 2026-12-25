@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ColumnChart, SERIES_COLORS, TrendChart } from "@/components/analytics-charts";
+import { ColumnChart, TrendChart } from "@/components/analytics-charts";
 import { BarList, DataTable, KpiTiles, percent, RetentionTiles } from "@/components/analytics-report";
 import { Icon } from "@/components/icon";
 import { EmptyState, Notice, PageHeader, Section, btn } from "@/components/ui";
 import { PageGroup } from "@/components/page-kit";
 import { ourPages } from "@/lib/agencies/current";
+import { SERIES_COLORS } from "@/lib/analytics/chart-colors";
 import { pagesText } from "@/components/pages-text";
 import { richText } from "@/i18n/rich";
 import { compactIn } from "@/lib/analytics/format";

@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yallapp/core/api/api_exception.dart';
 import 'package:yallapp/core/api/models/models.dart';
+import 'package:yallapp/core/config/build_config_data.dart';
 import 'package:yallapp/core/routing/paths.dart';
 import 'package:yallapp/core/services/push_service.dart';
 
+import '../support/fake_api.dart';
 import '../support/fixtures.dart';
 import '../support/parent_fixtures.dart';
+import '../support/test_app.dart';
 import 'phase105_4_test.dart'
     show go, push, schoolApi, schoolApp, tabPaths, tapKey, usePhone;
 
@@ -322,6 +325,36 @@ void main() {
   });
 
   group('113.4 the School tab without the parents\' parts', () {
+    testWidgets('295.16 in Arabic their phone keeps its own order', (
+      tester,
+    ) async {
+      usePhone(tester);
+      final api = FakeApi(
+        config: {
+          ...configJson(lms: null, languages: languagesJson()),
+          'school': schoolConfigJson(),
+        },
+      );
+      api.me = {
+        ...userJson(),
+        'roles': ['parent'],
+      };
+      api.schoolMe = schoolMeJson(roles: ['parent']);
+      final app = TestApp(
+        api: api,
+        appType: AppType.school,
+        signedIn: true,
+        preferences: {'settings.language': 'ar'},
+      );
+      await app.pump(tester);
+      await push(app, tester, Paths.parentPart('pickup', student: 11));
+      // Without it: "1212 555 100 20+".
+      expect(
+        find.text('Grandmother · \u2066+20 100 555 1212\u2069'),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('a student sees what a student needs, no fees or reports', (
       tester,
     ) async {

@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { SERIES_COLORS } from "@/lib/analytics/chart-colors";
 import { compactIn } from "@/lib/analytics/format";
 import { useDashLang, useOptionalDashT } from "@/components/dashboard-i18n";
 import type { Lang } from "@/i18n/config";
@@ -10,18 +11,32 @@ import { formatDate } from "@/i18n/format";
  * 44 The charts of Dashboard › Analytics, drawn as SVG: thin marks, one
  * axis, recessive grid, a crosshair with one tooltip for every series on
  * lines and a tooltip per column on columns, the same readout on keyboard
- * focus (arrow keys), and the values in a table beside each chart. Light
- * only, like the dashboard. Colors checked with the data-viz palette
- * validator against the white card: the current period in Ember (text)
- * #C2410C, the period before in violet #5B56C8. 56 In the dashboard's
- * language; time runs left to right in Arabic too (the plot keeps `dir="ltr"`,
- * like the arrow keys), while legends and tooltips read in the language.
+ * focus (arrow keys), and the values in a table beside each chart. 56 In the
+ * dashboard's language; time runs left to right in Arabic too (the plot keeps
+ * `dir="ltr"`, like the arrow keys), while legends and tooltips read in the
+ * language. 295.16 In both themes: the words, the grid and the two lines take
+ * the theme's own colours (globals.css; the pair checked on both cards with
+ * the data-viz palette validator), and the drawing is as wide as its card, so
+ * its words keep their size on a phone too.
  */
-export const SERIES_COLORS = { current: "#c2410c", previous: "#5b56c8" } as const;
-
+/** The width before the card is measured: a computer's. */
 const WIDTH = 720;
 const HEIGHT = 220;
-const PAD = { top: 12, right: 12, bottom: 28, left: 40 };
+/** Room for a day's name under each end ("25 ديسمبر"), and for its tails under the line. */
+const PAD = { top: 12, right: 30, bottom: 28, left: 40 };
+
+/** The card's own width, in the drawing's units: one is one pixel. */
+function useWidth() {
+  const box = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(WIDTH);
+  useEffect(() => {
+    if (!box.current || typeof ResizeObserver === "undefined") return;
+    const watch = new ResizeObserver(([entry]) => setWidth(Math.max(200, Math.round(entry!.contentRect.width))));
+    watch.observe(box.current);
+    return () => watch.disconnect();
+  }, []);
+  return { box, width };
+}
 
 export interface TrendSeries {
   name: string;
@@ -45,18 +60,45 @@ function ticksFor(max: number): number[] {
   return [0, max / 4, max / 2, (3 * max) / 4, max];
 }
 
-function xLabels(days: string[]): number[] {
+/** The days written under the plot: as many as have room beside each other, six at most. */
+function xLabels(days: string[], room: number): number[] {
   if (days.length <= 1) return [0];
-  const count = Math.min(6, days.length);
+  const count = Math.max(2, Math.min(6, days.length, Math.floor(room / 72) + 1));
   return Array.from({ length: count }, (_, i) => Math.round((i * (days.length - 1)) / (count - 1)));
 }
 
-function Tooltip({ x, title, rows }: { x: number; title: string; rows: { name: string; color: string; value: string }[] }) {
-  const left = `${Math.min(Math.max((x / WIDTH) * 100, 12), 88)}%`;
+/** The scale on the left and its grid, and the days under the plot. */
+function Axes({ width, max, y, days, at }: { width: number; max: number; y: (v: number) => number; days: string[]; at: (i: number) => number }) {
+  const lang = useDashLang();
+  return (
+    <>
+      {ticksFor(max).map((tick) => (
+        <g key={tick}>
+          <line x1={PAD.left} x2={width - PAD.right} y1={y(tick)} y2={y(tick)} strokeWidth={1} className="stroke-line-soft" />
+          <text x={PAD.left - 8} y={y(tick)} dy="0.32em" textAnchor="end" fontSize={11} className="fill-muted tabular-nums">
+            {compactIn(lang, tick)}
+          </text>
+        </g>
+      ))}
+      {xLabels(days, width - PAD.left - PAD.right).map((i) => (
+        <text key={i} x={at(i)} y={HEIGHT - 8} textAnchor="middle" fontSize={11} direction={lang === "ar" ? "rtl" : undefined} className="fill-muted">
+          {shortDay(days[i]!, lang)}
+        </text>
+      ))}
+    </>
+  );
+}
+
+function Tooltip({ x, width, title, rows }: { x: number; width: number; title: string; rows: { name: string; color: string; value: string }[] }) {
+  const rtl = useDashLang() === "ar";
+  // On a phone it stays inside the card at both ends.
+  const edge = Math.min(50, (76 / width) * 100);
+  const left = `${Math.min(Math.max((x / width) * 100, edge), 100 - edge)}%`;
   return (
     <div
       role="presentation"
       data-chart-tooltip=""
+      dir={rtl ? "rtl" : undefined}
       className="pointer-events-none absolute top-1 z-10 min-w-[140px] -translate-x-1/2 rounded-lg border border-line bg-white px-3 py-2 text-[13px] shadow-[0_6px_20px_rgba(14,13,36,0.12)]"
       style={{ left }}
     >
@@ -80,17 +122,18 @@ export function TrendChart({ label, days, series, format, invert = false }: { la
   const show = format ?? ((n: number) => compactIn(lang, n));
   const [active, setActive] = useState<number | null>(null);
   const svg = useRef<SVGSVGElement>(null);
+  const { box, width } = useWidth();
   const titleId = useId();
   const max = niceMax(Math.max(1, ...series.flatMap((s) => s.values.filter((v): v is number => v !== null))));
-  const innerW = WIDTH - PAD.left - PAD.right;
+  const innerW = width - PAD.left - PAD.right;
   const innerH = HEIGHT - PAD.top - PAD.bottom;
   const x = (i: number) => PAD.left + (days.length <= 1 ? innerW / 2 : (i * innerW) / (days.length - 1));
   const y = (v: number) => (invert ? PAD.top + (v / max) * innerH : PAD.top + innerH - (v / max) * innerH);
 
   const pick = (event: PointerEvent<SVGSVGElement>) => {
-    const box = svg.current?.getBoundingClientRect();
-    if (!box || days.length === 0) return;
-    const px = ((event.clientX - box.left) / box.width) * WIDTH;
+    const drawn = svg.current?.getBoundingClientRect();
+    if (!drawn || days.length === 0) return;
+    const px = ((event.clientX - drawn.left) / drawn.width) * width;
     const i = days.length <= 1 ? 0 : Math.round(((px - PAD.left) / innerW) * (days.length - 1));
     setActive(Math.min(days.length - 1, Math.max(0, i)));
   };
@@ -116,9 +159,9 @@ export function TrendChart({ label, days, series, format, invert = false }: { la
   };
 
   return (
-    <div className="relative" dir="ltr">
+    <div ref={box} className="relative" dir="ltr">
       {series.length > 1 ? (
-        <ul className="m-0 mb-2 flex list-none flex-wrap gap-4 p-0 text-[13px] text-ink-4">
+        <ul dir={lang === "ar" ? "rtl" : undefined} className="m-0 mb-2 flex list-none flex-wrap gap-4 p-0 text-[13px] text-ink-4">
           {series.map((s) => (
             <li key={s.name} className="flex items-center gap-2">
               <span aria-hidden="true" className="inline-block h-[2px] w-4 rounded-full" style={{ background: s.color }} />
@@ -129,8 +172,9 @@ export function TrendChart({ label, days, series, format, invert = false }: { la
       ) : null}
       <svg
         ref={svg}
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        className="block h-auto w-full touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-midnight"
+        viewBox={`0 0 ${width} ${HEIGHT}`}
+        height={HEIGHT}
+        className="block w-full touch-pan-y overflow-visible outline-none focus-visible:ring-2 focus-visible:ring-midnight"
         role="img"
         aria-labelledby={titleId}
         tabIndex={0}
@@ -143,28 +187,16 @@ export function TrendChart({ label, days, series, format, invert = false }: { la
       >
         {/* i18n-ok: outside the dashboard (the admin) the charts stay in English. */}
         <title id={titleId}>{t ? t("analytics.chartKeys", { label }) : `${label}. Use the left and right arrow keys to read each day; the values are also in the table.`}</title>
-        {ticksFor(max).map((tick) => (
-          <g key={tick}>
-            <line x1={PAD.left} x2={WIDTH - PAD.right} y1={y(tick)} y2={y(tick)} stroke="#ede7dc" strokeWidth={1} />
-            <text x={PAD.left - 8} y={y(tick)} dy="0.32em" textAnchor="end" fontSize={11} fill="#5e5b70" className="tabular-nums">
-              {compactIn(lang, tick)}
-            </text>
-          </g>
-        ))}
-        {xLabels(days).map((i) => (
-          <text key={i} x={x(i)} y={HEIGHT - 8} textAnchor="middle" fontSize={11} fill="#5e5b70">
-            {shortDay(days[i]!, lang)}
-          </text>
-        ))}
+        <Axes width={width} max={max} y={y} days={days} at={x} />
         {[...series].reverse().map((s) => (
-          <path key={s.name} d={path(s.values)} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+          <path key={s.name} d={path(s.values)} fill="none" style={{ stroke: s.color }} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
         ))}
         {active !== null ? (
           <g>
-            <line x1={x(active)} x2={x(active)} y1={PAD.top} y2={PAD.top + innerH} stroke="#8c889a" strokeWidth={1} />
+            <line x1={x(active)} x2={x(active)} y1={PAD.top} y2={PAD.top + innerH} strokeWidth={1} className="stroke-faint" />
             {series.map((s) =>
               s.values[active] === null || s.values[active] === undefined ? null : (
-                <circle key={s.name} cx={x(active)} cy={y(s.values[active]!)} r={4} fill={s.color} stroke="#ffffff" strokeWidth={2} />
+                <circle key={s.name} cx={x(active)} cy={y(s.values[active]!)} r={4} style={{ fill: s.color }} strokeWidth={2} className="stroke-white" />
               ),
             )}
           </g>
@@ -173,6 +205,7 @@ export function TrendChart({ label, days, series, format, invert = false }: { la
       {active !== null ? (
         <Tooltip
           x={x(active)}
+          width={width}
           title={shortDay(days[active]!, lang)}
           rows={series.map((s) => ({ name: s.name, color: s.color, value: s.values[active] === null || s.values[active] === undefined ? "–" : show(s.values[active]!) }))}
         />
@@ -186,12 +219,14 @@ export function ColumnChart({ label, days, values, color = SERIES_COLORS.current
   const t = useOptionalDashT();
   const lang = useDashLang();
   const [active, setActive] = useState<number | null>(null);
+  const { box, width } = useWidth();
   const titleId = useId();
   const max = niceMax(Math.max(1, ...values));
-  const innerW = WIDTH - PAD.left - PAD.right;
+  const innerW = width - PAD.left - PAD.right;
   const innerH = HEIGHT - PAD.top - PAD.bottom;
   const band = innerW / Math.max(1, days.length);
   const barW = Math.max(2, Math.min(24, band - 2));
+  const middle = (i: number) => PAD.left + band * i + band / 2;
   const y = (v: number) => PAD.top + innerH - (v / max) * innerH;
   const onKey = (event: KeyboardEvent<SVGSVGElement>) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -200,10 +235,11 @@ export function ColumnChart({ label, days, values, color = SERIES_COLORS.current
     setActive((i) => Math.min(days.length - 1, Math.max(0, (i ?? (step > 0 ? -1 : days.length)) + step)));
   };
   return (
-    <div className="relative" dir="ltr">
+    <div ref={box} className="relative" dir="ltr">
       <svg
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        className="block h-auto w-full touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-midnight"
+        viewBox={`0 0 ${width} ${HEIGHT}`}
+        height={HEIGHT}
+        className="block w-full touch-pan-y overflow-visible outline-none focus-visible:ring-2 focus-visible:ring-midnight"
         role="img"
         aria-labelledby={titleId}
         tabIndex={0}
@@ -214,21 +250,9 @@ export function ColumnChart({ label, days, values, color = SERIES_COLORS.current
       >
         {/* i18n-ok: outside the dashboard (the admin) the charts stay in English. */}
         <title id={titleId}>{t ? t("analytics.chartKeys", { label }) : `${label}. Use the left and right arrow keys to read each day; the values are also in the table.`}</title>
-        {ticksFor(max).map((tick) => (
-          <g key={tick}>
-            <line x1={PAD.left} x2={WIDTH - PAD.right} y1={y(tick)} y2={y(tick)} stroke="#ede7dc" strokeWidth={1} />
-            <text x={PAD.left - 8} y={y(tick)} dy="0.32em" textAnchor="end" fontSize={11} fill="#5e5b70">
-              {compactIn(lang, tick)}
-            </text>
-          </g>
-        ))}
-        {xLabels(days).map((i) => (
-          <text key={i} x={PAD.left + band * i + band / 2} y={HEIGHT - 8} textAnchor="middle" fontSize={11} fill="#5e5b70">
-            {shortDay(days[i]!, lang)}
-          </text>
-        ))}
+        <Axes width={width} max={max} y={y} days={days} at={middle} />
         {values.map((v, i) => {
-          const cx = PAD.left + band * i + band / 2;
+          const cx = middle(i);
           const h = Math.max(0, PAD.top + innerH - y(v));
           const r = Math.min(4, barW / 2, h);
           const top = PAD.top + innerH - h;
@@ -240,14 +264,15 @@ export function ColumnChart({ label, days, values, color = SERIES_COLORS.current
           return (
             <g key={days[i]} onPointerEnter={() => setActive(i)} onPointerDown={() => setActive(i)}>
               <rect x={cx - band / 2} y={PAD.top} width={band} height={innerH} fill="transparent" />
-              {d ? <path d={d} fill={color} opacity={active === null || active === i ? 1 : 0.55} /> : null}
+              {d ? <path d={d} style={{ fill: color }} opacity={active === null || active === i ? 1 : 0.55} /> : null}
             </g>
           );
         })}
       </svg>
       {active !== null ? (
         <Tooltip
-          x={PAD.left + band * active + band / 2}
+          x={middle(active)}
+          width={width}
           title={shortDay(days[active]!, lang)}
           rows={[{ name: unit, color, value: compactIn(lang, values[active] ?? 0) }]}
         />

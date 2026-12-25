@@ -12,6 +12,7 @@ import { getStore } from "@/lib/data";
 import { deliverySettingsOf } from "@/lib/delivery/settings";
 import { appPlan } from "@/lib/entitlements";
 import { hostedSignInMethods } from "@/lib/hosted/sign-in-methods";
+import { dots } from "@/lib/i18n/sums";
 import { driverFormValues, shareText } from "@/lib/rides/forms";
 import { sampleWords } from "@/lib/rides/sample";
 import { DRIVER_ACTIVE, ratingOf } from "@/lib/rides/service";
@@ -107,7 +108,7 @@ export default async function DriversPage() {
                     media={<Thumb src={d.photoAssetId ? assetUrl(d.photoAssetId) : null} icon="person" shape="round" tint={i} />}
                     title={c.name}
                     badges={typeName(d.vehicleTypeId) ? <Badge tone="neutral">{typeName(d.vehicleTypeId)}</Badge> : null}
-                    meta={[c.phone ?? c.email, rating !== null ? t("rides.ratingLine", { rating: String(rating), count: d.ratingCount }) : null].filter(Boolean).join(" · ")}
+                    meta={dots(lang, [c.phone ?? c.email, rating !== null ? t("rides.ratingLine", { rating: String(rating), count: d.ratingCount }) : null])}
                     extra={
                       <>
                         {car ? (
@@ -149,7 +150,7 @@ export default async function DriversPage() {
                             {t("rides.delete")}
                           </ConfirmButton>
                         </form>
-                        <Sheet id={`driver-${c.id}`} title={t("rides.edit")} description={c.phone ?? c.email ?? undefined}>
+                        <Sheet id={`driver-${c.id}`} title={t("rides.edit")} description={dots(lang, [c.phone ?? c.email]) || undefined}>
                           <DriverForm
                             id={c.id}
                             values={driverFormValues(c)}

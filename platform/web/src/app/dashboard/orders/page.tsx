@@ -20,7 +20,7 @@ import { formatCents } from "@/lib/catalog/money";
 import { fulfilmentOf } from "@/lib/catalog/fulfilment";
 import { ORDER_STATUS_LABELS, orderNumber } from "@/lib/catalog/settings";
 import { getStore } from "@/lib/data";
-import { sumFor } from "@/lib/i18n/sums";
+import { dots, sumFor } from "@/lib/i18n/sums";
 import type { CatalogOrder, CatalogOrderStatus, CatalogVendorPartStatus } from "@/lib/data/types";
 import { partStatusOf } from "@/lib/catalog/boutiques";
 import { encryptionKey, signingSecret } from "@/lib/env";
@@ -362,7 +362,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
                                   {e.next ? <span>{t("orders.stageNextLine", { step: t(`orders.next_${e.next}`) })}</span> : null}
                                   {e.courier ? (
                                     <span>
-                                      {t("orders.stageCourierLine", { courier: [e.courier.name, e.courier.phone].filter(Boolean).join(" · ") })}
+                                      {t("orders.stageCourierLine", { courier: dots(lang, [e.courier.name, e.courier.phone]) })}
                                     </span>
                                   ) : null}
                                   {e.trackingUrl ? (

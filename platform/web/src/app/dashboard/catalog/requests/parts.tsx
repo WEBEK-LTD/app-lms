@@ -5,6 +5,7 @@ import type { DashKey, DashT } from "@/i18n/dashboard";
 import { centsToDecimal, formatCents } from "@/lib/catalog/money";
 import type { CatalogCurrency, StoreRequest, StoreRequestStatus } from "@/lib/data/types";
 import { STORE_REQUEST_STATUSES } from "@/lib/data/types";
+import { dots } from "@/lib/i18n/sums";
 import { REQUEST_REPLY_MAX } from "@/lib/selling/requests";
 import { SchoolForm } from "@/app/dashboard/school/forms";
 
@@ -13,7 +14,7 @@ const TONES: Record<StoreRequestStatus, "success" | "warn" | "danger" | "neutral
 
 /** 210 One custom-order request: who sent it and when, its answers, the shop's answer so far, and the form to answer it. */
 export function RequestItem({ request: r, t, lang }: { request: StoreRequest; t: DashT; lang: string }) {
-  const contact = [r.customer.name, r.customer.phone, r.customer.email].filter(Boolean).join(" · ");
+  const contact = dots(lang, [r.customer.name, r.customer.phone, r.customer.email]);
   return (
     <li data-request={r.id} className="flex flex-col gap-3 border-t border-line-soft px-5 py-3.5 first:border-t-0 sm:px-6">
       <div className="flex flex-wrap items-start gap-3">

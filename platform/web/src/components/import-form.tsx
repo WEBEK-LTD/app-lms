@@ -228,7 +228,7 @@ export function ImportForm() {
                 {preview.problems.map((p) => (
                   <li key={p.row}>
                     <span className="font-semibold">{t("imports.row", { row: p.row })}</span>
-                    {p.name ? <span dir="auto"> · {p.name}</span> : null}: {p.errors.map((e) => known(e)).join(" ")}
+                    {p.name ? <span> · <bdi>{p.name}</bdi></span> : null}: {p.errors.map((e) => known(e)).join(" ")}
                   </li>
                 ))}
               </ul>

@@ -5,6 +5,7 @@ import { DefaultSelect } from "@/components/default-select";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { Notice, formatDate } from "@/components/ui";
+import { AVATAR_TILE } from "@/lib/admin/avatar-tiles";
 import {
   appCountLabel,
   avatarTone,
@@ -32,7 +33,6 @@ import { encryptionKey } from "@/lib/env";
 import { planName } from "@/lib/plans";
 import { getPlans } from "@/lib/settings/platform";
 import { AddClientForm } from "../forms";
-import { AVATAR_TILE } from "../search-palette";
 import { ClientPanel } from "./panel";
 import { AdminTitle } from "@/app/admin/title";
 import { EmptyRow, tabClass, tabsBox } from "@/app/admin/kit";

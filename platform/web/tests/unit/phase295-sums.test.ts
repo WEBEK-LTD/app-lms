@@ -7,7 +7,7 @@ import { bidiRuns, visualLine } from "@/lib/arabic-shape";
 import { groupPriceLabel } from "@/lib/catalog/group-words";
 import { renderTemplate } from "@/lib/email/templates";
 import { serverMessage } from "@/lib/i18n/builtin";
-import { arabicLines, fillIn, keepSum, sumFor } from "@/lib/i18n/sums";
+import { arabicLines, dots, fillIn, keepSum, sumFor } from "@/lib/i18n/sums";
 import { fromPrice } from "@/lib/money/clean";
 
 /** What nobody sees: a left-to-right mark. */
@@ -34,9 +34,35 @@ describe("295.15 a sum inside an Arabic sentence keeps its own order", () => {
     expect(sumFor("ar", "+5 دقائق")).toBe(`${R}${M}+5 دقائق`);
     // Behind a tag or a sign too, line by line; a sum alone, or after a word, needs nothing more.
     expect(arabicLines(`<b>${M}$40</b> رجعت للعميل\nالمجموع ${M}$40\n(2) ${M}$5 خصم\n${M}$7`)).toBe(`${R}<b>${M}$40</b> رجعت للعميل\nالمجموع ${M}$40\n${R}(2) ${M}$5 خصم\n${M}$7`);
-    expect(arabicLines(`Stripe ${M}$40 شهريًا`)).toBe(`Stripe ${M}$40 شهريًا`);
+    // 295.16 A Latin name before it: what follows the sum stands beside the sum, not beside the name.
+    expect(arabicLines(`Stripe ${M}$40 شهريًا`)).toBe(`Stripe${R} ${M}$40 شهريًا`);
+    expect(getDashT("ar")("license.usageIntro", { plan: "Studio App Starter", app: "Studio 2", price: `${R}${M}$103 / شهر` })).toContain(`لتطبيق Studio 2: ${R}${M}$103 / شهر`);
+    expect(fillIn("{app} لتطبيق {app}: {price} / شهر", (name) => ({ app: "Studio 2", price: "$103" })[name]!)).toBe(`Studio 2 لتطبيق Studio 2${R}: ${M}$103 / شهر`);
+    expect(fillIn("عن طريق {provider} ({price})", (name) => ({ provider: "Stripe", price: "$40" })[name]!)).toBe(`عن طريق Stripe${R} (${M}$40)`);
+    // Not inside a tag or what a mail escapes, and not in another language.
+    expect(arabicLines(`<b>Nile</b>: ${M}$40 لتطبيقك، A &amp; ${M}$5`)).toBe(`<b>Nile</b>: ${M}$40 لتطبيقك، A &amp; ${M}$5`);
+    expect(arabicLines(`Stripe: ${M}$40`)).toBe(`Stripe: ${M}$40`);
     const mail = renderTemplate({ subject: "{{total}} في الطريق", body: "أهلًا\n{{total}} في الطريق" }, { total: "$40" }, "ar");
     expect([mail.subject, mail.text]).toEqual([`${R}${M}$40 في الطريق`, `أهلًا\n${R}${M}$40 في الطريق`]);
+  });
+
+  it("295.16 a phone among the pieces of a line keeps its plus on its own side", () => {
+    expect(dots("ar", ["أحمد علي", "+20 104 256 0010", null, "3 طلبات"])).toBe(`أحمد علي · ${M}+20 104 256 0010 · 3 طلبات`);
+    // First in the line, the line still reads from the right; after a Latin name it stands beside the name, on its left.
+    expect(dots("ar", ["+201042560010", "موتوسيكل"])).toBe(`${R}${M}+201042560010 · موتوسيكل`);
+    expect(dots("ar", ["Omar", "+201042560010", "موتوسيكل"])).toBe(`Omar${R} · ${M}+201042560010 · موتوسيكل`);
+    expect(dots("ar", ["Omar", "+201042560010", "omar@example.com"])).toBe(`Omar · ${M}+201042560010 · omar@example.com`);
+    expect(dots("en", ["Omar", undefined, "+201042560010", "", false])).toBe("Omar · +201042560010");
+    expect(dots("ar", [null, ""])).toBe("");
+    // On an English page the Arabic name is kept to itself: without it "201042560010+ · أحمد".
+    expect(dots("en", ["أحمد", "+201042560010"])).toBe("\u2068أحمد\u2069 · +201042560010");
+    // Every list of the dashboard that puts a person's phone beside other words does it.
+    const dashboard = join(__dirname, "../../src/app/dashboard");
+    const joined = (readdirSync(dashboard, { recursive: true }) as string[])
+      .filter((file) => file.endsWith(".tsx"))
+      .filter((file) => /[pP]hone\b[^\n]*\]\s*\.filter\(Boolean\)\s*\.join\(" · "\)/.test(readFileSync(join(dashboard, file), "utf8")));
+    // The one left marks its phone itself.
+    expect(joined).toEqual(["showroom/sell-requests/page.tsx"]);
   });
 
   it("in the dashboard and on the site, in Arabic only", () => {

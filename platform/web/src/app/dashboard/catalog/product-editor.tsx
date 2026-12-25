@@ -232,7 +232,7 @@ function SharePreview({ name, description, url, words }: { name: string; descrip
         <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded-full bg-white">
           <Icon name="public" size={14} />
         </span>
-        <span className="truncate" dir="ltr">
+        <span className="truncate" dir={url ? "ltr" : undefined}>
           {url ?? words.notSaved}
         </span>
       </span>
