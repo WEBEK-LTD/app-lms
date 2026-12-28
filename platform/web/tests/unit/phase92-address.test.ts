@@ -172,5 +172,6 @@ describe("92.9 our proxy at an agency's address", () => {
     expect(conf).toContain('RequestHeader set X-Yallapp-Host "apps.nile-studio.com"');
     expect(conf).toContain('RequestHeader edit Origin "^https://apps\\.nile\\-studio\\.com$" "https://yallapp.com.tr"');
     expect(conf).toContain('RequestHeader set X-Yallapp-Proxy-Secret "TRUSTED_PROXY_SECRET_VALUE"');
+    expect(conf).toContain('RequestHeader set X-Forwarded-For "%{REMOTE_ADDR}s"');
   });
 });

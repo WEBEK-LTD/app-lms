@@ -68,7 +68,7 @@ export function revenueWindowStart(now: Date): Date {
  * this month and each of the last 12.
  */
 export function revenue(
-  payments: Pick<PlanPayment, "status" | "amountCents" | "currency" | "paidAt">[],
+  payments: Pick<PlanPayment, "status" | "amountCents" | "currency" | "paidAt" | "method">[],
   orders: Pick<CatalogOrder, "status" | "commissionCents" | "currency" | "paidAt">[],
   now: Date,
 ): Revenue {
@@ -88,7 +88,8 @@ export function revenue(
     const total = (last12[currency] ??= { plans: 0, commission: 0 });
     total[field] += cents;
   };
-  for (const p of payments) if (p.status === "paid") add(p.paidAt, p.currency, "plans", p.amountCents);
+  // 300.7 A plan paid from an agency's balance isn't new money: the top-up it came out of is already here.
+  for (const p of payments) if (p.status === "paid" && p.method !== "agency_balance") add(p.paidAt, p.currency, "plans", p.amountCents);
   for (const o of orders) if (o.commissionCents !== null && o.status !== "refunded") add(o.paidAt, o.currency, "commission", o.commissionCents);
   // Yallapp's own currencies first, as before 135; then any other a shop sells in.
   const order: CatalogCurrency[] = [...BILLING_CURRENCIES, ...CATALOG_CURRENCIES.filter((c) => !BILLING_CURRENCIES.includes(c))];

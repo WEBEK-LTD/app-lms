@@ -116,6 +116,8 @@ describe("revenue and renewals", () => {
         pay({ amountCents: 2500, purpose: "addon" }),
         pay({ amountCents: 900, purpose: "yalla", plan: null }),
         pay({ amountCents: 99999, status: "failed" }),
+        // 300.7 Out of an agency's balance: its top-up was the money.
+        pay({ amountCents: 4400, method: "agency_balance" }),
         pay({ amountCents: 7000, paidAt: days(-400) }),
         pay({ amountCents: 300000, currency: "EGP", paidAt: days(-40) }),
       ],

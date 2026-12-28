@@ -38,7 +38,7 @@ export function LocalizedNotFound({ texts }: { texts: Record<Lang, NotFoundText>
   const lang: Lang = isPrefixedLang(params?.lang) ? params.lang : DEFAULT_LANG;
   const t = texts[lang];
   return (
-    <div className="flex min-h-screen flex-col bg-ivory">
+    <div data-page-missing="" className="flex min-h-screen flex-col bg-ivory">
       <header data-site-theme="" className="relative z-30 border-b border-line bg-white">
         <div className="mx-auto flex max-w-[1160px] items-center gap-4 px-4 py-3.5 sm:px-6 lg:gap-6">
           <LogoLink href={localePath(lang, "/")} adaptive alt={t.labels.logoHome} />

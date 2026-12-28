@@ -73,6 +73,10 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   seo_settings: "account",
   // 281 The site editor: the website's pages and their published versions.
   site_pages: "account",
+  // 300 The website's own statistics: no account, no app.
+  site_visits: "account",
+  site_hits: "account",
+  site_salts: "account",
   site_page_versions: "account",
   team_alerts: "account",
   mail_campaigns: "account",
