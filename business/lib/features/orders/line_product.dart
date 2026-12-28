@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/models.dart';
@@ -168,10 +167,7 @@ class _LineProductDetailsState extends ConsumerState<LineProductDetails> {
                 ActionPill(
                   icon: AppIcons.copy,
                   label: l10n.copyLink,
-                  onPressed: () async {
-                    await Clipboard.setData(ClipboardData(text: p.url!));
-                    if (context.mounted) showMessage(context, l10n.linkCopied);
-                  },
+                  onPressed: () => copyText(context, p.url!, l10n.linkCopied),
                 ),
               ],
               if (long)

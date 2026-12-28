@@ -74,6 +74,8 @@ abstract final class AppIcons {
   static const freeze = Symbols.pause_circle_rounded;
   static const play = Symbols.play_arrow_rounded;
   static const copy = Symbols.content_copy_rounded;
+  static const copyAll = Symbols.copy_all_rounded;
+  static const print = Symbols.print_rounded;
   static const add = Symbols.add_rounded;
   static const edit = Symbols.edit_rounded;
   static const star = Symbols.star_rounded;

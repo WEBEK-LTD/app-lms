@@ -3215,6 +3215,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addressCopied => 'تم نسخ العنوان';
 
   @override
+  String get copyNumber => 'نسخ الرقم';
+
+  @override
+  String get numberCopied => 'تم نسخ الرقم';
+
+  @override
+  String get copyAll => 'نسخ الكل';
+
+  @override
+  String get allCopied => 'تم نسخ الاسم والرقم والعنوان';
+
+  @override
   String get addonLine => 'إضافة';
 
   @override

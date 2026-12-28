@@ -179,6 +179,7 @@ class _SiteOrderBody extends StatelessWidget {
                   name: customer.name,
                   phone: customer.phone,
                   email: customer.email,
+                  address: address,
                 ),
                 if (address.isNotEmpty) ...[
                   const SizedBox(height: 12),

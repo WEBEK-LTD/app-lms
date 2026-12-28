@@ -610,6 +610,8 @@ class MarketOrderScreen extends ConsumerWidget {
                           address: customer.address,
                           lat: customer.lat,
                           lng: customer.lng,
+                          personName: customer.name,
+                          personPhone: customer.phone,
                         ),
                       ],
                     ],

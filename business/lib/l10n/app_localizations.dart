@@ -5788,6 +5788,30 @@ abstract class AppLocalizations {
   /// **'Address copied'**
   String get addressCopied;
 
+  /// No description provided for @copyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy number'**
+  String get copyNumber;
+
+  /// No description provided for @numberCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Number copied'**
+  String get numberCopied;
+
+  /// No description provided for @copyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get copyAll;
+
+  /// No description provided for @allCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, number and address copied'**
+  String get allCopied;
+
   /// No description provided for @addonLine.
   ///
   /// In en, this message translates to:

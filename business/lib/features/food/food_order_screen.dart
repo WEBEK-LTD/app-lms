@@ -226,6 +226,10 @@ class _Body extends ConsumerWidget {
                   address: customer.address,
                   lat: customer.lat,
                   lng: customer.lng,
+                  personName: customer.name.isEmpty
+                      ? o.customerName
+                      : customer.name,
+                  personPhone: customer.phone,
                   detail: o.distanceKm == null
                       ? null
                       : km(context, o.distanceKm!),

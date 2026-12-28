@@ -156,7 +156,7 @@ void main() {
     tester,
   ) async {
     // Tall enough for the whole order.
-    final app = await _open(tester, size: const Size(400, 3400));
+    final app = await _open(tester, size: const Size(400, 4200));
     expect(find.byType(ProductPicture), findsWidgets);
     expect(find.text('Blush Garden'), findsOneWidget);
     expect(find.text('Wrap: Kraft paper'), findsOneWidget);
@@ -200,12 +200,30 @@ void main() {
   testWidgets("the gift card's message is copied with who signs it", (
     tester,
   ) async {
-    await _open(tester, size: const Size(400, 3400));
+    await _open(tester, size: const Size(400, 4200));
     await tester.tap(find.byKey(const ValueKey('copy-card')));
     await settle(tester);
     expect(_copied, 'Happy birthday, Mama! With all my love.\nOmar Nabil');
     expect(find.text('The message was copied'), findsOneWidget);
     expect(find.byType(SelectableText), findsOneWidget);
+  });
+
+  testWidgets('a number alone, and the name, number and address together', (
+    tester,
+  ) async {
+    await _open(tester, size: const Size(400, 4200));
+    // The customer's, then the recipient's.
+    expect(find.text('Copy number'), findsNWidgets(2));
+    await tester.tap(find.text('Copy number').last);
+    await settle(tester);
+    expect(_copied, '+20 100 765 4321');
+    expect(find.text('Number copied'), findsOneWidget);
+    await tester.tap(find.text('Copy all'));
+    await settle(tester);
+    expect(
+      _copied,
+      'Salma Nabil\n+20 100 765 4321\n14 Brazil St, Zamalek, Cairo',
+    );
   });
 
   testWidgets('the copied order has the card, the code and the link', (

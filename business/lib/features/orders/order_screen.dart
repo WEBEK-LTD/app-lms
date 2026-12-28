@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_exception.dart';
@@ -233,6 +232,7 @@ class _OrderBody extends ConsumerWidget {
                   label: customerLabel,
                   phone: buyerPhone,
                   email: buyerEmail,
+                  address: customerAddress,
                 ),
                 if (customerAddress.isNotEmpty) ...[
                   const SizedBox(height: 12),
@@ -261,6 +261,9 @@ class _OrderBody extends ConsumerWidget {
                   address: to.line,
                   lat: to.lat,
                   lng: to.lng,
+                  personName: to.name ?? order.buyerName,
+                  personPhone: to.phone ?? buyerPhone,
+                  notes: to.notes,
                   detail: [
                     if (d?.zone != null)
                       l10n.zoneLabel(zoneWords(context, d!.zone!)),
@@ -310,14 +313,8 @@ class _OrderBody extends ConsumerWidget {
                     key: const ValueKey('copy-card'),
                     icon: const Icon(AppIcons.copy, size: 18),
                     label: Text(l10n.copyCard),
-                    onPressed: () async {
-                      await Clipboard.setData(
-                        ClipboardData(text: cardText(order)!),
-                      );
-                      if (context.mounted) {
-                        showMessage(context, l10n.cardCopied);
-                      }
-                    },
+                    onPressed: () =>
+                        copyText(context, cardText(order)!, l10n.cardCopied),
                   ),
           ),
           Panel(

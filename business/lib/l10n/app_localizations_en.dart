@@ -3228,6 +3228,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addressCopied => 'Address copied';
 
   @override
+  String get copyNumber => 'Copy number';
+
+  @override
+  String get numberCopied => 'Number copied';
+
+  @override
+  String get copyAll => 'Copy all';
+
+  @override
+  String get allCopied => 'Name, number and address copied';
+
+  @override
   String get addonLine => 'Add-on';
 
   @override

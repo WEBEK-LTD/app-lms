@@ -3231,6 +3231,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get addressCopied => 'Adres kopyalandı';
 
   @override
+  String get copyNumber => 'Numarayı kopyala';
+
+  @override
+  String get numberCopied => 'Numara kopyalandı';
+
+  @override
+  String get copyAll => 'Tümünü kopyala';
+
+  @override
+  String get allCopied => 'Ad, numara ve adres kopyalandı';
+
+  @override
   String get addonLine => 'Ek ürün';
 
   @override
