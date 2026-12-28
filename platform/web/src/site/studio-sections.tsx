@@ -33,8 +33,8 @@ import { optionalText, PageTitleBand, type PageSection, type PageSectionProps } 
  * stories and its plans stay where they are.
  */
 
-const primary = "flex h-[50px] items-center gap-2.5 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white";
-const secondary = "flex h-[50px] items-center gap-2 rounded-xl border border-line-button bg-white px-[22px] text-base font-semibold text-midnight no-underline hover:border-midnight hover:text-midnight";
+const primary = "flex min-h-[50px] items-center py-2 leading-snug gap-2.5 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white";
+const secondary = "flex min-h-[50px] items-center py-2 leading-snug gap-2 rounded-xl border border-line-button bg-white px-[22px] text-base font-semibold text-midnight no-underline hover:border-midnight hover:text-midnight";
 
 /** The buttons' look, for the Studio demo's page too. */
 export const STUDIO_BUTTONS = { primary, secondary };

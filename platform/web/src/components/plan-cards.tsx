@@ -263,7 +263,7 @@ export function PlanCards({
               // 146 The period chosen on the pricing page goes with it to the dashboard's plan cards.
               signedInHref={`/dashboard/license?plan=${plan.id}${period ? `&period=${period}` : ""}#change-plan`}
               signedIn={formatMessage(lang, m.choose, { plan: plan.name })}
-              className={`mt-auto flex h-[50px] items-center justify-center rounded-xl text-base font-bold no-underline transition-colors ${
+              className={`mt-auto flex min-h-[50px] items-center py-2 leading-snug justify-center rounded-xl text-base font-bold no-underline transition-colors ${
                 featured ? "bg-midnight text-white hover:bg-ink-3 hover:text-white" : "border border-midnight text-midnight hover:bg-midnight hover:text-white"
               }`}
             >

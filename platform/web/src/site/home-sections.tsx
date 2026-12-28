@@ -175,14 +175,14 @@ export async function HomeHero({ lang, w, v, editing }: HomeSectionProps) {
           <div className="flex flex-wrap gap-3">
             <WhatsAppLink
               lines={contact.lines}
-              className="hero-cta flex h-[54px] items-center gap-2.5 rounded-[14px] bg-ember px-6 text-base font-bold text-midnight no-underline shadow-[0_18px_40px_-16px_rgba(255,90,31,0.8)] transition-transform hover:-translate-y-px hover:text-midnight"
+              className="hero-cta flex min-h-[54px] items-center py-2 leading-snug gap-2.5 rounded-[14px] bg-ember px-6 text-base font-bold text-midnight no-underline shadow-[0_18px_40px_-16px_rgba(255,90,31,0.8)] transition-transform hover:-translate-y-px hover:text-midnight"
             >
               <WhatsAppMark size={20} />
               {w("primaryCta")}
             </WhatsAppLink>
             <Link
               href={lp("/how-it-works")}
-              className="flex h-[54px] items-center gap-2 rounded-[14px] border border-line-button bg-white px-6 text-base font-semibold text-midnight no-underline transition-[translate,border-color] hover:-translate-y-px hover:border-midnight hover:text-midnight"
+              className="flex min-h-[54px] items-center py-2 leading-snug gap-2 rounded-[14px] border border-line-button bg-white px-6 text-base font-semibold text-midnight no-underline transition-[translate,border-color] hover:-translate-y-px hover:border-midnight hover:text-midnight"
             >
               {w("secondaryCta")}
               <Icon name="arrow_forward" size={20} />
@@ -359,11 +359,11 @@ export function HomeStudio({ lang, w }: HomeSectionProps) {
           </h2>
           <p className="m-0 text-[17px] leading-relaxed text-night-text sm:text-lg">{w("text")}</p>
           <div className="flex flex-wrap gap-3 pt-1">
-            <Link href={lp("/yallapp-studio")} className="flex h-[50px] items-center gap-2 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight">
+            <Link href={lp("/yallapp-studio")} className="flex min-h-[50px] items-center py-2 leading-snug gap-2 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight">
               {w("link")}
               <Icon name="arrow_forward" size={20} />
             </Link>
-            <Link href={lp("/demo/studio")} className="flex h-[50px] items-center rounded-xl border border-night-line px-[22px] text-base font-semibold text-white no-underline hover:border-ivory hover:text-white">
+            <Link href={lp("/demo/studio")} className="flex min-h-[50px] items-center py-2 leading-snug rounded-xl border border-night-muted/70 px-[22px] text-base font-semibold text-white no-underline hover:border-ivory hover:text-white">
               {w("demo")}
             </Link>
           </div>

@@ -51,7 +51,7 @@ export function SolutionsKinds({ lang, w, v }: PageSectionProps) {
           </p>
           <Link
             href={localePath(lang, `/solutions/${s.id}`)}
-            className="flex h-[50px] items-center gap-2 self-start rounded-xl bg-midnight px-5 font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
+            className="flex min-h-[50px] items-center py-2 leading-snug gap-2 self-start rounded-xl bg-midnight px-5 font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
           >
             {/* 299.8 Turkish starts with the apps' name, which is in lower case. */}
             {capitalise(fillItem(v("more"), { apps: s.apps }), lang)}
@@ -155,7 +155,7 @@ export async function SolutionStory(props: PageSectionProps) {
         </div>
         <Link
           href={lp(storyPath(storyId))}
-          className="flex h-[50px] items-center gap-2 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight"
+          className="flex min-h-[50px] items-center py-2 leading-snug gap-2 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight"
         >
           {w("button")}
           <Icon name="arrow_forward" size={20} className="icon-flip" />
@@ -352,7 +352,7 @@ export async function SolutionDemo(props: PageSectionProps) {
         </div>
         <Link
           href={studio ? `${lp("/demo/studio")}#${s.demoSlug}` : `${lp("/demo")}#${s.demoSlug}`}
-          className="flex h-[50px] items-center gap-2.5 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
+          className="flex min-h-[50px] items-center py-2 leading-snug gap-2.5 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
         >
           <Icon name="smartphone" size={20} />
           {capitalise(fillItem(v("button"), { demo: s.demo }), lang)}
@@ -402,7 +402,7 @@ export async function SolutionStudio(props: PageSectionProps) {
         </div>
         <Link
           href={localePath(lang, "/yallapp-studio")}
-          className="flex h-[50px] items-center gap-2.5 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
+          className="flex min-h-[50px] items-center py-2 leading-snug gap-2.5 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
         >
           {w("button")}
           <Icon name="arrow_forward" size={20} />

@@ -193,7 +193,7 @@ export async function ContactBand({
         <div className="flex flex-wrap gap-3">
           <WhatsAppLink
             lines={contact.lines}
-            className="flex h-[50px] items-center gap-2.5 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight"
+            className="flex min-h-[50px] items-center py-2 leading-snug gap-2.5 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight"
           >
             <WhatsAppMark size={20} />
             {m.talkWhatsApp}
@@ -201,7 +201,7 @@ export async function ContactBand({
           <AccountLink
             href={localePath(lang, "/sign-up")}
             signedIn={m.goToDashboard}
-            className="flex h-[50px] items-center rounded-xl border border-night-line px-[22px] text-base font-semibold text-white no-underline hover:border-ivory hover:text-white"
+            className="flex min-h-[50px] items-center py-2 leading-snug rounded-xl border border-night-muted/70 px-[22px] text-base font-semibold text-white no-underline hover:border-ivory hover:text-white"
           >
             {m.createAccount}
           </AccountLink>

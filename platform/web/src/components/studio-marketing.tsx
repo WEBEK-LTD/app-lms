@@ -188,7 +188,7 @@ export function StudioPlans({
                   href={signUpWithPlan(lang, { plan: plan.id, period })}
                   signedInHref="/studio"
                   signedIn={formatMessage(lang, words.choose, { plan: plan.name })}
-                  className="mt-auto flex h-[50px] items-center justify-center rounded-xl border border-midnight text-base font-bold text-midnight no-underline transition-colors hover:bg-midnight hover:text-white"
+                  className="mt-auto flex min-h-[50px] items-center py-2 leading-snug justify-center rounded-xl border border-midnight text-base font-bold text-midnight no-underline transition-colors hover:bg-midnight hover:text-white"
                 >
                   {formatMessage(lang, words.startWith, { plan: plan.name })}
                 </AccountLink>
