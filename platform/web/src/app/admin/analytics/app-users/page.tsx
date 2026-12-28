@@ -7,7 +7,7 @@ import { shareText } from "@/lib/admin/business/common";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { count, percent, periodFrom, periodQuery } from "@/lib/site-analytics/period";
-import { money, Note, OverTime, RankPanel } from "../business";
+import { Cut, money, Note, OverTime, RankPanel } from "../business";
 import { AnalyticsHead } from "../head";
 import { CsvLink, InATable, NumberTable, Pair, Panel, Tile, Tiles } from "../kit";
 
@@ -24,6 +24,7 @@ export default async function AppUsersAnalyticsPage({ searchParams }: PageProps<
   const r = appUsersReport(await readAppUsers({ store, period, now }), period, now);
   const ranked = (rows: KeyRow[], apps = true) => rows.map((x) => ({ key: x.key, name: x.name, value: x.count, cells: apps ? [count(x.apps)] : undefined }));
   const nobody = "Nobody opened an app in these days.";
+  const uncounted = "Nothing was counted in these days.";
   const activeDays = "Active days";
 
   return (
@@ -93,22 +94,22 @@ export default async function AppUsersAnalyticsPage({ searchParams }: PageProps<
         {r.actions.length ? (
           <NumberTable caption="What people do in the apps" head={["Action", "Times", "The period before"]} rows={r.actions.map((a) => ({ key: a.key, cells: [a.name, count(a.now), count(a.before)] }))} minWidth={360} />
         ) : (
-          <EmptyRow icon="touch_app">Nothing was counted in these days.</EmptyRow>
+          <EmptyRow icon="touch_app">{uncounted}</EmptyRow>
         )}
         {r.purchaseValue.length ? <Note>{`The price on the purchases started: ${r.purchaseValue.map((v) => money(v.cents, v.currency)).join(", ")}. It isn't money taken: many are never paid, and an app can leave the price out.`}</Note> : null}
       </Panel>
 
       <Note>The next lists count active days: a phone active on five days counts five times, so an app people open often weighs more.</Note>
       <Pair>
-        <RankPanel id="platforms" title="iPhone and Android" first="Phone" unit={activeDays} columns={["Apps"]} rows={ranked(r.platforms)} empty={nobody} />
-        <RankPanel id="systems" title="System versions" first="System" unit={activeDays} columns={["Apps"]} rows={ranked(r.systems)} empty={nobody} />
+        <RankPanel id="platforms" title="iPhone and Android" first="Phone" unit={activeDays} columns={["Apps"]} rows={ranked(r.platforms)} empty={uncounted} />
+        <RankPanel id="systems" title="System versions" first="System" unit={activeDays} columns={["Apps"]} rows={ranked(r.systems)} empty={uncounted} />
       </Pair>
       <Pair>
-        <RankPanel id="countries" title="Countries" first="Country" unit={activeDays} rows={ranked(r.countries, false)} empty={nobody} />
-        <RankPanel id="languages" title="Languages" text="The language the app is used in." first="Language" unit={activeDays} rows={ranked(r.languages, false)} empty={nobody} />
+        <RankPanel id="countries" title="Countries" first="Country" unit={activeDays} rows={ranked(r.countries, false)} empty={uncounted} />
+        <RankPanel id="languages" title="Languages" text="The language the app is used in." first="Language" unit={activeDays} rows={ranked(r.languages, false)} empty={uncounted} />
       </Pair>
       <Pair>
-        <RankPanel id="versions" title="App versions" text="Each client numbers their own app, so one version here can be many apps'." first="Version" unit={activeDays} columns={["Apps"]} rows={ranked(r.versions)} empty={nobody} />
+        <RankPanel id="versions" title="App versions" text="Each client numbers their own app, so one version here can be many apps'." first="Version" unit={activeDays} columns={["Apps"]} rows={ranked(r.versions)} empty={uncounted} />
         <RankPanel id="stores" title="Where installs came from" first="Store" unit="First opens" columns={["Apps"]} rows={ranked(r.installedFrom)} empty="No app was opened for the first time in these days." />
       </Pair>
       <Pair>
@@ -163,22 +164,25 @@ export default async function AppUsersAnalyticsPage({ searchParams }: PageProps<
         </Panel>
         <Panel id="crashing" title="Apps that crash most" text={`The lowest share of runs without a crash, of the apps with ${CRASH_RUNS_MIN} runs or more.`}>
           {r.crashing.length ? (
-            <NumberTable
-              caption="Apps that crash most"
-              head={["App", "Runs", "Crashed", "Without a crash"]}
-              rows={r.crashing.slice(0, 50).map((c) => ({
-                key: c.id,
-                cells: [
-                  <Link key="app" href={`/admin/clients/${c.clientId}`} className="text-midnight no-underline hover:underline">
-                    {c.name}
-                  </Link>,
-                  count(c.runs),
-                  `${count(c.crashed)} · ${percent(c.crashed, c.runs)}`,
-                  shareText(c.crashFree),
-                ],
-              }))}
-              minWidth={380}
-            />
+            <>
+              <NumberTable
+                caption="Apps that crash most"
+                head={["App", "Runs", "Crashed", "Without a crash"]}
+                rows={r.crashing.slice(0, 50).map((c) => ({
+                  key: c.id,
+                  cells: [
+                    <Link key="app" href={`/admin/clients/${c.clientId}`} className="text-midnight no-underline hover:underline">
+                      {c.name}
+                    </Link>,
+                    count(c.runs),
+                    `${count(c.crashed)} · ${percent(c.crashed, c.runs)}`,
+                    shareText(c.crashFree),
+                  ],
+                }))}
+                minWidth={380}
+              />
+              <Cut shown={50} all={r.crashing.length} />
+            </>
           ) : (
             <EmptyRow icon="verified">No app with enough runs crashed in these days.</EmptyRow>
           )}

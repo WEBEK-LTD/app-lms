@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { EmptyRow } from "@/app/admin/kit";
 import Link from "@/app/admin/link";
 import { formatDateTime } from "@/components/ui";
-import { shareText } from "@/lib/admin/business/common";
+import { shareOf, shareText } from "@/lib/admin/business/common";
 import { emailsReport, readEmails, type CampaignTotals } from "@/lib/admin/business/emails";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
-import { count, percent, periodFrom, periodQuery, REPORT_ZONE } from "@/lib/site-analytics/period";
-import { Note, OverTime, RankPanel, Rhythm } from "../business";
+import { count, periodFrom, periodQuery, REPORT_ZONE } from "@/lib/site-analytics/period";
+import { Cut, Note, OverTime, RankPanel, Rhythm } from "../business";
 import { AnalyticsHead } from "../head";
 import { CsvLink, NumberTable, Pair, Panel, Tile, Tiles } from "../kit";
 
@@ -26,7 +26,7 @@ export default async function EmailsAnalyticsPage({ searchParams }: PageProps<"/
   const none = "No email of these kinds went out in these days.";
   const when = (at: Date) => formatDateTime(at, "en", REPORT_ZONE);
   const pruned = c.rows.filter((x) => x.pruned).length;
-  const line = (key: string, name: string, of: (t: CampaignTotals) => number, whole: (t: CampaignTotals) => number) => ({ key, cells: [name, count(of(c.now)), percent(of(c.now), whole(c.now)), count(of(c.before)), percent(of(c.before), whole(c.before))] });
+  const line = (key: string, name: string, of: (t: CampaignTotals) => number, whole: (t: CampaignTotals) => number) => ({ key, cells: [name, count(of(c.now)), shareOf(of(c.now), whole(c.now)), count(of(c.before)), shareOf(of(c.before), whole(c.before))] });
   const sent = (t: CampaignTotals) => t.sent;
 
   return (
@@ -42,8 +42,8 @@ export default async function EmailsAnalyticsPage({ searchParams }: PageProps<"/
       <Tiles>
         <Tile label="Emails sent" value={count(r.sent.now)} icon="mail" now={r.sent.now} before={r.sent.before} period={period} hint="Of the three kinds below" />
         <Tile label="Campaigns" value={count(c.count)} icon="campaign" now={c.count} before={c.countBefore} period={period} hint="Started in these days" />
-        <Tile label="Opened" value={percent(c.now.opened, c.now.tracked)} icon="visibility" hint={`${count(c.now.opened)} people, of ${count(c.now.tracked)} emails. Before: ${percent(c.before.opened, c.before.tracked)}`} />
-        <Tile label="Clicked a link" value={percent(c.now.clicked, c.now.tracked)} icon="touch_app" hint={`${count(c.now.clicked)} people. Before: ${percent(c.before.clicked, c.before.tracked)}`} />
+        <Tile label="Opened" value={shareOf(c.now.opened, c.now.tracked)} icon="visibility" hint={`People who opened: ${count(c.now.opened)}, of ${count(c.now.tracked)} emails. Before: ${shareOf(c.before.opened, c.before.tracked)}`} />
+        <Tile label="Clicked a link" value={shareOf(c.now.clicked, c.now.tracked)} icon="touch_app" hint={`People who clicked: ${count(c.now.clicked)}. Before: ${shareOf(c.before.clicked, c.before.tracked)}`} />
         <Tile label="Unsubscribed" value={count(c.now.unsubscribed)} icon="person_off" now={c.now.unsubscribed} before={c.before.unsubscribed} period={period} goodWhenUp={false} hint="From these campaigns" />
         <Tile label="Failed" value={count(c.now.failed)} icon="error" now={c.now.failed} before={c.before.failed} period={period} goodWhenUp={false} hint="Campaign emails that couldn't be sent" />
         <Tile label="Never to be mailed" value={count(r.neverMailed.total)} icon="block" hint={`Addresses, now. ${count(r.neverMailed.added)} added in these days`} />
@@ -99,6 +99,7 @@ export default async function EmailsAnalyticsPage({ searchParams }: PageProps<"/
               }))}
               minWidth={980}
             />
+            <Cut shown={100} all={c.rows.length} />
             {pruned ? <Note>{`${count(pruned)} ${pruned === 1 ? "campaign's" : "campaigns'"} emails are too old: their record was deleted, so they aren't in the numbers above.`}</Note> : null}
           </>
         ) : (

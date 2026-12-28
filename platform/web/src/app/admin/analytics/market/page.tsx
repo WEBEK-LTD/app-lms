@@ -7,7 +7,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { count, dayLabel, percent, periodFrom, periodQuery } from "@/lib/site-analytics/period";
 import { formatUsd } from "@/lib/studio-market/plans";
-import { money, Note, OverTime, RankPanel } from "../business";
+import { Cut, money, Note, OverTime, RankPanel } from "../business";
 import { AnalyticsHead } from "../head";
 import { CsvLink, InATable, NumberTable, Pair, Panel, Tile, Tiles } from "../kit";
 import { MoneyColumns, MoneyTrend } from "../money-charts";
@@ -101,31 +101,34 @@ export default async function MarketAnalyticsPage({ searchParams }: PageProps<"/
       />
       <Panel id="designers" title="Designers" text="By sales in these days, then by how many clients got their templates.">
         {r.designers.length ? (
-          <NumberTable
-            caption="Designers"
-            head={["Designer", "Country", "On the market", "Got", "Orders", "Sales", "Their part", "Our part", "Stars"]}
-            rows={r.designers.slice(0, 50).map((d) => ({
-              key: d.id,
-              cells: [
-                d.house ? (
-                  d.name
-                ) : (
-                  <Link key="name" href={`/admin/clients/${d.clientId}`} className="text-midnight no-underline hover:underline">
-                    {d.name}
-                  </Link>
-                ),
-                d.house ? "–" : d.country,
-                count(d.templates),
-                count(d.got),
-                count(d.orders),
-                formatUsd(d.gross),
-                formatUsd(d.theirs),
-                formatUsd(d.ours),
-                starsText(d.stars),
-              ],
-            }))}
-            minWidth={860}
-          />
+          <>
+            <NumberTable
+              caption="Designers"
+              head={["Designer", "Country", "On the market", "Got", "Orders", "Sales", "Their part", "Our part", "Stars"]}
+              rows={r.designers.slice(0, 50).map((d) => ({
+                key: d.id,
+                cells: [
+                  d.house ? (
+                    d.name
+                  ) : (
+                    <Link key="name" href={`/admin/clients/${d.clientId}`} className="text-midnight no-underline hover:underline">
+                      {d.name}
+                    </Link>
+                  ),
+                  d.house ? "–" : d.country,
+                  count(d.templates),
+                  count(d.got),
+                  count(d.orders),
+                  formatUsd(d.gross),
+                  formatUsd(d.theirs),
+                  formatUsd(d.ours),
+                  starsText(d.stars),
+                ],
+              }))}
+              minWidth={860}
+            />
+            <Cut shown={50} all={r.designers.length} />
+          </>
         ) : (
           <EmptyRow icon="palette">No designer has a template on the market yet.</EmptyRow>
         )}
@@ -168,8 +171,8 @@ export default async function MarketAnalyticsPage({ searchParams }: PageProps<"/
         <Panel id="demos" title={`Demo apps, the last ${r.demos.days} days`} text={`People who signed in to one of our demo apps. It is kept for ${r.demos.days} days only, so it doesn't follow the days chosen above. Opening a demo without signing in isn't counted.`}>
           {r.demos.total ? (
             <>
-              <p className="m-0 text-[14px]">{`${count(r.demos.total)}${r.demos.cut ? " or more" : ""} sign-ins. By day: ${r.demos.byDay.map((d) => `${dayLabel(d.key)}: ${count(d.count)}`).join(", ")}.`}</p>
-              <NumberTable caption="Demo apps by sign-ins" head={["Demo", "Sign-ins", "Share"]} rows={r.demos.byDemo.slice(0, 50).map((d) => ({ key: d.key, cells: [d.name, count(d.count), percent(d.count, r.demos.total)] }))} minWidth={260} />
+              <p className="m-0 text-[14px]">{`${count(r.demos.total)}${r.demos.cut ? " or more" : ""} ${r.demos.total === 1 ? "sign-in" : "sign-ins"}. By day: ${r.demos.byDay.map((d) => `${dayLabel(d.key)}: ${count(d.count)}`).join(", ")}.`}</p>
+              <NumberTable caption="Demo apps by sign-ins" head={["Demo", "Sign-ins", "Share"]} rows={r.demos.byDemo.map((d) => ({ key: d.key, cells: [d.name, count(d.count), percent(d.count, r.demos.total)] }))} minWidth={260} />
               <InATable label="See their countries">
                 <NumberTable caption="Demo apps by country" head={["Country", "Sign-ins", "Share"]} rows={r.demos.byCountry.map((d) => ({ key: d.key, cells: [d.name, count(d.count), percent(d.count, r.demos.total)] }))} minWidth={260} />
               </InATable>

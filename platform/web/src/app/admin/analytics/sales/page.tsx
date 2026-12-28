@@ -7,7 +7,7 @@ import { readSales, RENEWING_DAYS, salesReport, type CheckoutRow, type MoneyRow 
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { count, percent, periodFrom, periodQuery, REPORT_ZONE } from "@/lib/site-analytics/period";
-import { money, Note, RankPanel, Rhythm } from "../business";
+import { Cut, money, Note, RankPanel, Rhythm } from "../business";
 import { AnalyticsHead } from "../head";
 import { CsvLink, InATable, NumberTable, Pair, Panel, RankTable, Tile, Tiles } from "../kit";
 import { MoneyColumns, MoneyTrend } from "../money-charts";
@@ -134,14 +134,14 @@ export default async function SalesAnalyticsPage({ searchParams }: PageProps<"/a
             <p className="m-0 text-[14px]">
               {c.leftClients === 0
                 ? "Nobody left a checkout in these days."
-                : `${count(c.leftClients)} ${c.leftClients === 1 ? "client" : "clients"} left a checkout or had one fail; ${count(c.cameBack)} of them (${percent(c.cameBack, c.leftClients)}) paid afterwards. Left unpaid: ${c.leftMoney.map((m) => `${money(m.cents, m.key)} in ${count(m.payments)}`).join(", ")}.`}
+                : `${count(c.leftClients)} ${c.leftClients === 1 ? "client" : "clients"} left a checkout or had one fail; ${count(c.cameBack)} of them (${percent(c.cameBack, c.leftClients)}) paid afterwards. Left unpaid: ${c.leftMoney.map((m) => `${money(m.cents, m.key)} in ${count(m.payments)} ${m.payments === 1 ? "checkout" : "checkouts"}`).join(", ")}.`}
             </p>
             <Pair>
               <Checkouts caption="Checkouts by way to pay" first="Way to pay" rows={c.byWay} />
               <Checkouts caption="Checkouts by what they were for" first="What for" rows={c.byWhat} />
             </Pair>
             {c.latest.length ? (
-              <InATable label={`The ${count(Math.min(50, c.latest.length))} latest clients who left and haven't paid since`}>
+              <InATable label={c.latest.length === 1 ? "The client who left and hasn't paid since" : `The latest clients who left and haven't paid since (${count(Math.min(50, c.latest.length))})`}>
                 <NumberTable
                   caption="Clients who left a checkout and haven't paid since"
                   head={["Client", "What for", "Money", "When", "How it ended"]}
@@ -159,6 +159,7 @@ export default async function SalesAnalyticsPage({ searchParams }: PageProps<"/a
                   }))}
                   minWidth={640}
                 />
+                <Cut shown={50} all={c.latest.length} />
               </InATable>
             ) : null}
           </>
@@ -234,6 +235,7 @@ export default async function SalesAnalyticsPage({ searchParams }: PageProps<"/a
             {r.commission.byApp.length ? (
               <InATable label="By app">
                 <NumberTable caption="Commission by app" head={["App", "Commission", "Orders"]} rows={r.commission.byApp.slice(0, 50).map((x) => ({ key: x.key, cells: [x.name, money(x.cents, x.currency), count(x.payments)] }))} minWidth={320} />
+                <Cut shown={50} all={r.commission.byApp.length} />
               </InATable>
             ) : null}
             {r.commission.refunded ? <Note>{`${count(r.commission.refunded)} ${r.commission.refunded === 1 ? "order was" : "orders were"} refunded.`}</Note> : null}

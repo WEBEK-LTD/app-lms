@@ -3,11 +3,11 @@ import { EmptyRow } from "@/app/admin/kit";
 import Link from "@/app/admin/link";
 import { formatDate } from "@/components/ui";
 import { CLIENT_STATE, clientsReport, readClients, type GroupRow } from "@/lib/admin/business/clients";
-import { shareText } from "@/lib/admin/business/common";
+import { shareOf, shareText } from "@/lib/admin/business/common";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { count, dayLabel, percent, periodFrom, periodQuery } from "@/lib/site-analytics/period";
-import { Note, OverTime, RankPanel, Rhythm } from "../business";
+import { Cut, Note, OverTime, RankPanel, Rhythm } from "../business";
 import { AnalyticsHead } from "../head";
 import { CsvLink, InATable, NumberTable, Pair, Panel, RankTable, Tile, Tiles } from "../kit";
 
@@ -46,7 +46,7 @@ export default async function ClientsAnalyticsPage({ searchParams }: PageProps<"
 
       <Tiles>
         <Tile label="New accounts" value={count(r.signUps)} icon="how_to_reg" now={r.signUps} before={r.signUpsBefore} period={period} hint={r.fromAgencies.now ? `${count(r.fromAgencies.now)} of them agencies' clients` : undefined} />
-        <Tile label="New accounts that paid" value={count(step("paid").now)} icon="payments" now={step("paid").now} before={step("paid").before} period={period} hint={`${percent(step("paid").now, r.signUps)} of the new accounts, so far`} />
+        <Tile label="New accounts that paid" value={count(step("paid").now)} icon="payments" now={step("paid").now} before={step("paid").before} period={period} hint={r.signUps ? `${percent(step("paid").now, r.signUps)} of the new accounts, so far` : undefined} />
         <Tile label="Accounts now" value={count(r.total)} icon="groups" hint="All, whenever they were made" />
         <Tile label="With a plan running now" value={count(state.paying + state.given)} icon="verified" hint={`${count(state.paying)} paid for, ${count(state.given)} never paid`} />
         {r.kept ? (
@@ -71,7 +71,7 @@ export default async function ClientsAnalyticsPage({ searchParams }: PageProps<"
               unit="Accounts"
               columns={["The period before", "Share before"]}
               total={r.signUps}
-              rows={r.steps.map((s) => ({ key: s.key, name: s.name, value: s.now, cells: [count(s.before), percent(s.before, r.signUpsBefore)] }))}
+              rows={r.steps.map((s) => ({ key: s.key, name: s.name, value: s.now, cells: [count(s.before), shareOf(s.before, r.signUpsBefore)] }))}
               empty=""
             />
           ) : (
@@ -142,14 +142,16 @@ export default async function ClientsAnalyticsPage({ searchParams }: PageProps<"
           {r.manyApps.length ? (
             <InATable label={`The ${count(r.manyApps.length)} ${r.manyApps.length === 1 ? "client" : "clients"} with several apps`}>
               <NumberTable caption="Clients with several apps" head={["Client", "Apps", "Plans running"]} rows={r.manyApps.slice(0, 100).map((c) => ({ key: c.id, cells: [client(c.id, c.name), count(c.apps), count(c.running)] }))} minWidth={300} />
+              <Cut shown={100} all={r.manyApps.length} />
             </InATable>
           ) : null}
         </Panel>
-        <Panel id="seen" title="Last sign-in" text="When each account's owner last typed their way in. Someone who stays signed in doesn't sign in again for weeks, so they may have been here since.">
+        <Panel id="seen" title="Last sign-in" text="When each account's owner last signed in. Someone who stays signed in doesn't sign in again for weeks, so they may have been here since.">
           <RankTable caption="Last sign-in" first="When" unit="Accounts" columns={["With a plan"]} rows={r.total ? r.seen.map((s) => ({ key: s.key, name: s.name, value: s.count, cells: [count(s.running)] })) : []} empty="There are no accounts yet." />
           {r.quiet.length ? (
             <InATable label={`${count(r.quiet.length)} paying ${r.quiet.length === 1 ? "client hasn't" : "clients haven't"} signed in for 30 days`}>
               <NumberTable caption="Paying clients who haven't signed in for 30 days" head={["Client", "Last sign-in"]} rows={r.quiet.slice(0, 100).map((c) => ({ key: c.id, cells: [client(c.id, c.name), c.lastSignInAt ? formatDate(c.lastSignInAt) : "None kept"] }))} minWidth={280} />
+              <Cut shown={100} all={r.quiet.length} />
             </InATable>
           ) : null}
         </Panel>
