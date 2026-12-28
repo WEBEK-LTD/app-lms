@@ -82,6 +82,11 @@ export function Note({ children }: { children: ReactNode }) {
   return <p className="m-0 max-w-[820px] text-[12.5px] text-muted">{children}</p>;
 }
 
+/** Under a table that shows only the first of its rows; nothing when it shows them all. */
+export function Cut({ shown, all }: { shown: number; all: number }) {
+  return all > shown ? <p className="m-0 text-[12px] text-muted">{`The first ${count(shown)} of ${count(all)}. The CSV has them all.`}</p> : null;
+}
+
 /** The colours of a chart of builds that worked and failed: dark and red, not green and red, which many people can't tell apart. */
 export const WorkedFailed = () => (
   <Legend

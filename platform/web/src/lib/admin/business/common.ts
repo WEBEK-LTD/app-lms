@@ -123,6 +123,8 @@ export function share(part: number, whole: number): number | null {
   return whole > 0 ? Math.round((part / whole) * 1000) / 10 : null;
 }
 export const shareText = (value: number | null) => (value === null ? "–" : `${value}%`);
+/** A share of a whole there may have been none of: "–" then, never a 0% nobody measured. */
+export const shareOf = (part: number, whole: number) => shareText(share(part, whole));
 
 /**
  * The moment `now`, and the demo account, whose apps and payments are ours and never counted.

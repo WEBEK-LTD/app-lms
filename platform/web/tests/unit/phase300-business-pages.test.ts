@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryStore } from "@/lib/data/memory";
@@ -133,6 +133,21 @@ describe.each(PAGES)("300 Admin › Analytics › $name", ({ name, page, csv, sh
     state.refuse = true;
     await expect(GET(new Request("https://yallapp.test/"))).rejects.toThrow("REFUSED");
     await expect(draw(page)).rejects.toThrow("REFUSED");
+  });
+});
+
+describe("300 What a page leaves out, it says", () => {
+  it("says when a table shows only the first of its rows, and nothing when it shows them all", async () => {
+    const { Cut } = await import("@/app/admin/analytics/business");
+    expect(renderToStaticMarkup(createElement(Cut, { shown: 50, all: 1234 }))).toContain("The first 50 of 1,234. The CSV has them all.");
+    expect(renderToStaticMarkup(createElement(Cut, { shown: 50, all: 50 }))).toBe("");
+  });
+
+  it("shows – for a share of nothing, never a 0% nobody measured", async () => {
+    await seedBusiness(state.store, { alone: true });
+    const html = await draw(() => import("@/app/admin/analytics/emails/page"));
+    expect(html).toContain("Before: –");
+    expect(html).not.toContain("Before: 0%");
   });
 });
 

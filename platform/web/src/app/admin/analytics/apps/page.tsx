@@ -83,7 +83,7 @@ export default async function AppsAnalyticsPage({ searchParams }: PageProps<"/ad
                 ],
               }))}
             />
-            {b.open ? <Note>{`${count(b.open)} more ${b.open === 1 ? "isn't" : "aren't"} finished: waiting, being built, or cancelled.`}</Note> : null}
+            {b.open ? <Note>{`${count(b.open)} more ${b.open === 1 ? "isn't" : "aren't"} finished: waiting for a machine, or being built.`}</Note> : null}
             <InATable>
               <NumberTable
                 caption="Builds that worked and failed"
