@@ -8,7 +8,8 @@ import { CONTENT_PAGES, contentPage, contentWith, faqMarkdown, parseFaq, parseGu
 import { LOCALIZED } from "@/content/localized";
 import { compareParams } from "@/lib/compare";
 import { MemoryStore } from "@/lib/data/memory";
-import { APP_SCREENS, COMPARISON, DASHBOARD_SCREENS, FAQ, FEATURE_GROUPS, INTEGRATION_GROUPS, screenSrc, SOLUTIONS, WEBP_SCREENS } from "@/lib/marketing";
+import { LANGS, type Lang } from "@/i18n/config";
+import { APP_SCREENS, COMPARISON, DASHBOARD_SCREENS, dashboardSrc, FAQ, FEATURE_GROUPS, INTEGRATION_GROUPS, screenFor, screenSrc, SOLUTIONS, WEBP_SCREENS, type AppScreen, type DashboardScreen } from "@/lib/marketing";
 import { NOW } from "./helpers";
 
 describe("website content Markdown", () => {
@@ -192,8 +193,17 @@ describe("website content pages", () => {
     const screens = new Set(readdirSync(path.resolve(__dirname, "../../public/screens")));
     // 260.8 Each as the frames load it (a few as small WebP pictures).
     const file = (name: string) => screenSrc(name).replace("/screens/", "");
-    for (const name of [...APP_SCREENS, ...DASHBOARD_SCREENS]) expect(screens.has(file(name)), name).toBe(true);
-    for (const group of FEATURE_GROUPS) for (const s of group.screens) expect(screens.has(file(s)), s).toBe(true);
+    for (const name of APP_SCREENS) expect(screens.has(file(name)), name).toBe(true);
+    // 299.14 The dashboard's in each language of the site, and an Arabic page's app pictures.
+    const ships = (name: AppScreen | DashboardScreen, lang: Lang) => {
+      const dashboard = DASHBOARD_SCREENS.find((screen) => screen === name);
+      const own = dashboard ? dashboardSrc(dashboard, lang).replace("/screens/", "") : file(screenFor(name as AppScreen, lang));
+      expect(screens.has(own), own).toBe(true);
+    };
+    for (const lang of LANGS) {
+      for (const name of [...APP_SCREENS, ...DASHBOARD_SCREENS]) ships(name, lang);
+      for (const group of FEATURE_GROUPS) for (const name of group.screens) ships(name, lang);
+    }
     for (const name of WEBP_SCREENS) {
       expect(APP_SCREENS as readonly string[], name).toContain(name);
       expect(screenSrc(name), name).toBe(`/screens/${name}.webp`);
