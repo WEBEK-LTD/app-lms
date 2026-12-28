@@ -146,7 +146,7 @@ export function businessStoreSuite(store: () => DataStore) {
   });
 
   it("reads the snapshots' counts without the ids, and whole ones by their days", async () => {
-    const save = (d: string, ids: string[]) => store().saveProductDay({ day: d, clients: 9, pending: 1, active: ids.length, expired: 2, suspended: 0, apps: 5, appsLive: 1, activeClientIds: ids });
+    const save = (d: string, ids: string[]) => store().saveProductDay({ day: d, clients: 9, pending: 1, active: ids.length, expired: 2, suspended: 0, apps: 5, appsLive: 1, activeClientIds: ids }, NOW);
     await save("2019-03-01", ["a", "b"]);
     await save("2019-03-02", ["b"]);
     expect(await store().listProductDayCounts({ from: "2019-03-01", to: "2019-03-31" })).toEqual([

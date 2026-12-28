@@ -102,7 +102,8 @@ describe.each(PAGES)("300 Admin › Analytics › $name", ({ name, page, csv, sh
     for (const text of shows) expect(html).toContain(text);
     expect(html).toContain(`/admin/analytics/${name}/csv`);
     expect(html).toContain("See the numbers in a table");
-    expect(html).not.toMatch(/NaN|undefined|Infinity|\[object|Yallapp Demo|777/);
+    // $777 is what the demo account paid.
+    expect(html).not.toMatch(/NaN|undefined|Infinity|\[object|Yallapp Demo|\$777/);
   });
 
   it("says so when there is nothing, without a number made up", async () => {
@@ -113,8 +114,9 @@ describe.each(PAGES)("300 Admin › Analytics › $name", ({ name, page, csv, sh
 
   it("draws every period, short and long", async () => {
     await seedBusiness(state.store, { alone: true });
-    for (const params of [{ p: "today" }, { p: "7" }, { p: "365" }, { from: "2025-01-01", to: "2026-10-12" }, { p: "nonsense" }]) {
-      expect(await draw(page, params as Record<string, string>)).not.toMatch(/NaN|undefined|Infinity|\[object/);
+    const periods: Record<string, string>[] = [{ p: "today" }, { p: "7" }, { p: "365" }, { from: "2025-01-01", to: "2026-10-12" }, { p: "nonsense" }];
+    for (const params of periods) {
+      expect(await draw(page, params)).not.toMatch(/NaN|undefined|Infinity|\[object/);
     }
   });
 
@@ -127,7 +129,7 @@ describe.each(PAGES)("300 Admin › Analytics › $name", ({ name, page, csv, sh
     expect(answer.headers.get("content-disposition")).toMatch(new RegExp(`^attachment; filename="yallapp-analytics-${name}-2026-09-13-to-2026-10-12\\.csv"$`));
     const text = await answer.text();
     for (const row of rows) expect(text.split("\r\n")).toContain(row);
-    expect(text).not.toMatch(/NaN|undefined|Infinity|\[object|Yallapp Demo|777/);
+    expect(text).not.toMatch(/NaN|undefined|Infinity|\[object|Yallapp Demo|777\.00/);
     state.refuse = true;
     await expect(GET(new Request("https://yallapp.test/"))).rejects.toThrow("REFUSED");
     await expect(draw(page)).rejects.toThrow("REFUSED");

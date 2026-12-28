@@ -1,8 +1,7 @@
 import type { MarketPlanPeriod, MarketRating, MarketTemplate, MarketTemplateStatus, TemplateDesigner, TemplateLicence, TemplateOrder } from "../../data/studio-market-types";
-import type { DemoVisit } from "../../data/types";
 import { DEMO_BRANDS } from "../../demo/content";
 import type { DemoId } from "../../demo/constants";
-import { DEMO_VISIT_DAYS } from "../../live-activity/types";
+import { DEMO_VISIT_DAYS, type DemoVisit } from "../../live-activity/types";
 import { inDays, sinceOf, type Period } from "../../site-analytics/period";
 import { isHouseDesigner } from "../../studio-market/house-photo";
 import { templateKinds } from "../../studio-market/kinds";

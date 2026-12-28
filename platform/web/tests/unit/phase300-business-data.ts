@@ -190,7 +190,7 @@ export async function seedBusiness(store: DataStore, options: { alone?: boolean 
     await store.createBuild(buildOf(app));
     await store.saveAnalyticsDaily(app.id, day(-2), [row("installs", 500), row("active", 500), row("sessions", 500), row("active_30", 500)]);
     await store.createTemplateLicence(licenceOf(demoId, {}));
-    const snapshot = (at: number, ids: string[]) => store.saveProductDay({ day: day(at), clients: 4, pending: 1, active: ids.length, expired: 1, suspended: 0, apps: 3, appsLive: 1, activeClientIds: ids });
+    const snapshot = (at: number, ids: string[]) => store.saveProductDay({ day: day(at), clients: 4, pending: 1, active: ids.length, expired: 1, suspended: 0, apps: 3, appsLive: 1, activeClientIds: ids }, NOW);
     await snapshot(-31, [laleId, rosaId]);
     await snapshot(-15, [laleId, nileId, rosaId]);
     await snapshot(-1, [laleId, nileId]);
