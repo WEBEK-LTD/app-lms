@@ -114,6 +114,7 @@ typedef Sample = ({
   String parcel,
   String notes,
   String courier,
+  String vehicle,
   String Function(int amount) cash,
   String currency,
 });
@@ -130,6 +131,7 @@ final Map<String, Sample> samples = {
     parcel: 'Documents',
     notes: 'Call before you come.',
     courier: 'Karim Hassan',
+    vehicle: 'Motorbike',
     cash: (amount) => 'E£$amount.00',
     currency: 'EGP',
   ),
@@ -144,6 +146,7 @@ final Map<String, Sample> samples = {
     parcel: 'مستندات',
     notes: 'اتصل قبل الوصول.',
     courier: 'كريم حسن',
+    vehicle: 'دراجة نارية',
     cash: (amount) => '$amount ج.م.',
     currency: 'EGP',
   ),
@@ -158,6 +161,7 @@ final Map<String, Sample> samples = {
     parcel: 'Evrak',
     notes: 'Gelmeden önce arayın.',
     courier: 'Mert Demir',
+    vehicle: 'Motosiklet',
     cash: (amount) => '₺$amount,00',
     currency: 'TRY',
   ),
@@ -334,7 +338,12 @@ class CourierPhone {
   FakeApi companyApi() {
     final s = samples[lang]!;
     final api = FakeApi(config: DemoApi.delivery(courier: true).config);
-    api.courier = {...api.courier, 'name': s.courier, 'on_duty': onDuty};
+    api.courier = {
+      ...api.courier,
+      'name': s.courier,
+      'vehicle': s.vehicle,
+      'on_duty': onDuty,
+    };
     api.me = {
       ...userJson(),
       'name': s.courier,
@@ -599,7 +608,8 @@ void main() {
                     language: lang,
                     tablet: device.tablet,
                     dark: index.isEven,
-                    darkScreen: false,
+                    // The account opens on Midnight, by day too.
+                    darkScreen: shot.name == 'account',
                   ),
                 ),
               );

@@ -1,7 +1,7 @@
 PURPOSE AND AUDIENCE
 Yallapp (yallapp.com.tr) is a public service where small businesses make their own branded mobile app without code; delivery companies among them run their deliveries on it. Yallapp Courier is the courier app for every delivery company on Yallapp that chooses it: a company adds a courier's mobile number or email to its couriers, and the courier signs in with a one-time code and works on that company's deliveries. The app is not made for one company, and has no sign-up: couriers are added by their company.
 
-The app sells nothing: no in-app purchases, no subscriptions, no payment screens and no ads. Couriers see the cash to collect from the receiver, which they collect by hand.
+The app sells nothing: no in-app purchases, no subscriptions, no payment screens and no ads. Couriers see the cash to collect from the receiver, which they collect by hand. When their company sets one, they also see what it pays them for a delivery; the company pays them itself, outside the app.
 
 HOW TO USE IT
 On the sign-in screen, enter the review mobile number (or choose Email and enter the review email) given in the sign-in details, tap Send code, and enter the code given there. No message is sent to that number. You'll see a demo delivery company with a sample job: open it from My jobs, follow its steps (Picked up, On the way, Delivered), call or get directions. It reaches no real customer or courier.

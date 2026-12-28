@@ -6230,3 +6230,19 @@ the clarity of the two pictures sent as examples but not their colours.
 | [~] | 302.9 Tests in the three languages, light and dark, 360 px, twice the text size; new store pictures drawn from the new screens (`mobile/test/store`), not sent. Still to do: a real phone | `courier_look_test.dart` |
 | [x] | 302.10 The courier's pay (the owner's go-ahead): Delivery settings › Tracking and jobs › "What you pay couriers", for companies on Yallapp Courier: one amount, a part of the delivery price, or by distance; none, and the app says nothing of pay. Fixed on the job when a courier gets it (`ShipmentStage.payCents`, no migration), never shown to the customer; on each job, at its end, today and in "My days" in Yallapp Courier, and each courier's 30 days on the Couriers page. Yallapp counts it; the company pays it | `delivery-hosted.test.ts`, `phase302_courier_road_test.dart`, `tests/e2e/delivery-hosted.spec.ts` |
 | [ ] | 302.11 Later, for the owner to decide: the customer's rating of the courier | |
+
+## Phase 303 — New store versions of Yallapp Business and Yallapp Courier
+
+The owner's word (28 December 2026). Yallapp Business 1.0.8 (the website's
+WooCommerce orders, four widgets, boutiques, custom orders, and Yallapp's own
+team with its mailboxes) and Yallapp Courier 1.0.1 (the new design, "My days",
+the courier's pay). Both go to Google Play's internal testing and to
+TestFlight; publishing stays a click in the consoles.
+
+| Status | Task | Tests |
+|---|---|---|
+| [x] | 303.1 The versions, What's new in English, Arabic and Turkish, the courier's review notes (its pay), and the emails in Yallapp Business's privacy manifest and the stores' data forms | `test_business_store.py` |
+| [x] | 303.2 The release leaves the App Store's listing alone while a version is with App Review, and with `testflight_only`; every version's state is said first | `test_app_store_kept.py` |
+| [x] | 303.3 The courier's store pictures: the vehicle in the picture's own language, and the status bar in Ivory over the account's Midnight | `courier_store_screenshots_test.dart` |
+| [ ] | 303.4 The runs: TestFlight, then Google Play's internal testing (from `main` only) | the runs |
+| [ ] | 303.5 Both on a real Android phone and an iPhone: signing in, a push, the team's mailboxes, a courier's job from end to end | the owner |
