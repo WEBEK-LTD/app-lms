@@ -41,5 +41,7 @@ export async function POST(request: Request): Promise<Response> {
     budgetMs: 7000,
     alertMail: teamMail,
   });
-  return json({ ...report, team: await team });
+  const { mailboxes, news } = await team;
+  // Mailboxes still waiting for their turn are a reason to be called again in this minute too.
+  return json({ ...report, more: report.more || Boolean(mailboxes?.more), team: { mailboxes, news } });
 }

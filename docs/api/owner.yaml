@@ -9532,10 +9532,11 @@ components:
 
     StaffSent:
       type: object
-      required: [thread_id, message_id]
+      required: [thread_id, message_id, refused]
       properties:
         thread_id: { type: string }
         message_id: { type: string }
+        refused: { type: array, items: { type: string }, description: 'Addresses the mail server refused while it took the email for the others.' }
 
     StaffDraft:
       type: object

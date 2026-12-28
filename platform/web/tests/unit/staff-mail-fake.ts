@@ -12,6 +12,8 @@ export class FakeMailServer {
   signIns = 0;
   down = false;
   sendError: MailServerError | null = null;
+  /** Addresses refused while the others get the email. */
+  refuses: string[] = [];
   private next = 1;
 
   deliver(input: Partial<IncomingMail> & { files?: Record<string, Buffer> } = {}, folder = "INBOX"): number {
@@ -80,6 +82,7 @@ export class FakeMailServer {
       send: async (target, envelope, raw) => {
         if (this.sendError) throw this.sendError;
         this.sent.push({ ...envelope, raw: raw.toString("utf8"), target });
+        return envelope.to.filter((a) => this.refuses.includes(a));
       },
       checkSmtp: async (target) => {
         if (target.password !== this.password) throw new MailServerError("auth", "smtp", "The sending server refused the username or password.");
