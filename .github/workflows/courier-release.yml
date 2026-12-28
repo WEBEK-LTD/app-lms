@@ -34,6 +34,10 @@ on:
         description: iPhone, only TestFlight. The App Store listing and a version Apple is reviewing stay as they are
         type: boolean
         default: false
+      keep_review_details:
+        description: iPhone, App Review's contact, sign-in and notes stay as they are in App Store Connect (they may hold an answer written there by hand)
+        type: boolean
+        default: false
       play_check:
         description: Only check the Google Play sign-in (Workload Identity Federation); builds and uploads nothing
         type: boolean
@@ -42,8 +46,9 @@ on:
 permissions:
   contents: read
 
+# 303.6 An iPhone run of its own can wait long for a Mac: it doesn't hold Google Play's.
 concurrency:
-  group: courier-release
+  group: ${{ inputs.stores == 'ios' && 'courier-release-ios' || 'courier-release' }}
   cancel-in-progress: false
 
 env:
@@ -645,6 +650,7 @@ jobs:
       - name: App Store listing
         env:
           TESTFLIGHT_ONLY: ${{ inputs.testflight_only }}
+          KEEP_REVIEW_DETAILS: ${{ inputs.keep_review_details }}
           YC_APP_REVIEW_FIRST_NAME: ${{ vars.YC_APP_REVIEW_FIRST_NAME }}
           YC_APP_REVIEW_LAST_NAME: ${{ vars.YC_APP_REVIEW_LAST_NAME }}
           YC_APP_REVIEW_PHONE: ${{ vars.YC_APP_REVIEW_PHONE }}
@@ -660,7 +666,8 @@ jobs:
           cd build
           bundle exec fastlane ios business_appstore app:courier \
             asc:"$RUNNER_TEMP/yc-asc.json" store:"$RUNNER_TEMP/asc-store" version:"$VERSION" build:"$BUILD" \
-            testflight_only:"$TESTFLIGHT_ONLY" kept:"$RUNNER_TEMP/yc-listing-kept.txt"
+            testflight_only:"$TESTFLIGHT_ONLY" kept:"$RUNNER_TEMP/yc-listing-kept.txt" \
+            keep_review:"$KEEP_REVIEW_DETAILS"
 
       # The certificate made for this run (none with YB_IOS_DISTRIBUTION_P12), only when the
       # run stopped before the upload: one that signed an uploaded build is kept.

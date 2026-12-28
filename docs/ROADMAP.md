@@ -6247,3 +6247,4 @@ TestFlight; publishing stays a click in the consoles.
 | [x] | 303.3 The store pictures of both apps: no clock, signal, Wi-Fi, battery or camera drawn over the screens; the courier's vehicle in the picture's own language | `courier_store_screenshots_test.dart`, `store_screenshots_test.dart` |
 | [ ] | 303.4 The runs: TestFlight, then Google Play's internal testing (from `main` only) | the runs |
 | [ ] | 303.5 Both on a real Android phone and an iPhone: signing in, a push, the team's mailboxes, a courier's job from end to end | the owner |
+| [x] | 303.6 Yallapp Courier's iPhone run can keep App Review's contact, sign-in and notes as they are at Apple (`keep_review_details`), and doesn't hold Google Play's run while it waits for a Mac | `test_app_store_kept.py` |
