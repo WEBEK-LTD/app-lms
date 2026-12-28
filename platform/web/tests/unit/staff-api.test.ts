@@ -84,6 +84,15 @@ describe("the team's sign-in", () => {
     expectOwnerContract("get", "/staff/me", me);
   });
 
+  it("keeps the language they chose", async () => {
+    const token = await tokenOf("sara@yallapp.test");
+    const result = await call("PUT", "staff/language", { token, body: { language: "ar" } });
+    expectOwnerContract("put", "/staff/language", result);
+    expect(result.json.user.language).toBe("ar");
+    expect((await call("PUT", "staff/language", { token, body: { language: "de" } })).status).toBe(400);
+    expect((await call("POST", `staff/mail/mailboxes`, { token, body: { ...BOX, address: "x", personal: true } })).json.errors.address).toBe("اكتب عنوان البريد، مثل info@example.com.");
+  });
+
   it("sends the team to the website from an older app, as before", async () => {
     expect(await signIn("sara@yallapp.test", { staff: undefined })).toMatchObject({ status: 403, json: { code: "use_website" } });
   });

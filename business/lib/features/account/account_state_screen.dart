@@ -70,6 +70,13 @@ class AccountStateScreen extends ConsumerWidget {
                         icon: const DirectionalIcon(AppIcons.web),
                         label: Text(l10n.openDashboard),
                       ),
+                      // 301 The team's side is still theirs.
+                      if (ref.watch(hasTeamSideProvider).value ?? false)
+                        TextButton.icon(
+                          onPressed: () => notifier.switchSide(team: true),
+                          icon: const Icon(AppIcons.work),
+                          label: Text(l10n.tmTeam),
+                        ),
                       if (me?.links.supportWhatsapp != null)
                         TextButton.icon(
                           onPressed: () =>

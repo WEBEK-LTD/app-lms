@@ -265,10 +265,13 @@ class StatusChip extends StatelessWidget {
 }
 
 class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.text, {super.key, this.trailing});
+  const SectionTitle(this.text, {super.key, this.trailing, this.start = 20});
 
   final String text;
   final Widget? trailing;
+
+  /// 301 Its space at the start: less inside a list with its own padding.
+  final double start;
 
   @override
   Widget build(BuildContext context) {
@@ -276,7 +279,7 @@ class SectionTitle extends StatelessWidget {
     // motif in its middle.
     if (context.ornaments != null) {
       return Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(20, 24, 12, 10),
+        padding: EdgeInsetsDirectional.fromSTEB(start, 24, 12, 10),
         child: Row(
           children: [
             Flexible(
@@ -296,7 +299,7 @@ class SectionTitle extends StatelessWidget {
       );
     }
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(20, 24, 12, 8),
+      padding: EdgeInsetsDirectional.fromSTEB(start, 24, 12, 8),
       child: Row(
         children: [
           Expanded(

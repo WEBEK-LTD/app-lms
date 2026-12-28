@@ -27,13 +27,13 @@ export type StaffPushDeps = Pick<OwnerPushDeps, "store" | "now" | "account" | "s
 
 const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text);
 
-/** Whether it's quiet on a phone now, in its own time zone; the hours may run past midnight. */
+/** Whether it's quiet on a phone now, in its own time zone (the team's until it said one); the hours may run past midnight. */
 export function isQuiet(device: Pick<StaffDevice, "push">, now: Date): boolean {
   const quiet = device.push?.quiet;
   if (!quiet) return false;
   let clock: string;
   try {
-    clock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: device.push?.timeZone ?? "UTC" }).format(now);
+    clock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: device.push?.timeZone ?? "Europe/Istanbul" }).format(now);
   } catch {
     return false;
   }

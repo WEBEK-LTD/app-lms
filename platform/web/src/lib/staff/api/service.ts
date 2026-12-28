@@ -13,6 +13,7 @@ import * as work from "./work";
  */
 export const STAFF_ROUTES: StaffRoute[] = [
   staffRoute("GET", "me", session.getMe),
+  staffRoute("PUT", "language", session.setLanguage),
   staffRoute("POST", "sign-out", session.signOut),
   staffRoute("GET", "devices", session.listDevices),
   staffRoute("DELETE", "devices/:device_id", session.signOutDevice),

@@ -4943,6 +4943,25 @@ paths:
               schema: { $ref: '#/components/schemas/StaffMe' }
         '401': { $ref: '#/components/responses/Unauthorized' }
 
+  /staff/language:
+    put:
+      tags: [Yallapp team]
+      operationId: staffSetLanguage
+      summary: 'Their language; null follows the phone'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [language], properties: { language: { type: [string, 'null'], enum: [en, ar, tr, null] } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffMe' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
   /staff/devices:
     get:
       tags: [Yallapp team]

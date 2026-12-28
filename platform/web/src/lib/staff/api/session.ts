@@ -1,3 +1,4 @@
+import { isLang } from "@/i18n/config";
 import { knownTranslator } from "@/i18n/dashboard";
 import { adminRoleOf } from "../../admin/team";
 import { ADMIN_PERMISSIONS, can } from "../../admin/permissions";
@@ -138,6 +139,14 @@ export async function getMe(ctx: StaffContext): Promise<OwnerResult> {
     two_step: await hasTwoStep(ctx.deps.store, ctx.user.id),
     website: `${ctx.deps.baseUrl}/admin`,
   });
+}
+
+/** Their own language, the dashboard's too when they have one (`users.language`). */
+export async function setLanguage(ctx: StaffContext): Promise<OwnerResult> {
+  const language = bodyObject(ctx.req.body).language;
+  if (language !== null && !isLang(language)) throw invalid({ language: "Choose English, Arabic or Turkish." });
+  await ctx.deps.store.updateUser(ctx.user.id, { language: language as string | null }, ctx.deps.now);
+  return getMe({ ...ctx, user: { ...ctx.user, language: language as string | null } });
 }
 
 export async function signOut(ctx: StaffContext): Promise<OwnerResult> {

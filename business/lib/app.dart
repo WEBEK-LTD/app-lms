@@ -107,6 +107,14 @@ class _BusinessAppState extends ConsumerState<BusinessApp>
   Future<void> _open(Map<String, dynamic> data) async {
     // 207 Opened: whatever was ringing for it stops.
     _stopRing();
+    // 301 The team's news opens on the team's side.
+    if (data['type'] == 'staff') {
+      await openTeam(ref, teamPushLocation(data));
+      return;
+    }
+    if (ref.read(sessionProvider) is TeamSide) {
+      await ref.read(sessionProvider.notifier).switchSide(team: false);
+    }
     // 214 The home-screen widget opens its app's orders; 275 This week, its
     // day; a row of Latest orders carries the order as a push does.
     final target = data['widget'] == 'orders'
@@ -332,6 +340,26 @@ PushTarget widgetTarget(Me? me, String appId) {
 PushTarget widgetToday(Me? me, String appId) {
   final app = me?.apps.where((a) => a.id == appId).firstOrNull;
   return PushTarget(location: Paths.today, appId: app?.id);
+}
+
+/// 301 Opens a screen of the team's side, changing to it first (after the
+/// lock or the sign-in when needed).
+Future<void> openTeam(WidgetRef ref, String location) async {
+  await ref.read(sessionProvider.notifier).switchSide(team: true);
+  if (ref.read(sessionProvider) is! TeamSide) {
+    ref.read(pendingLocationProvider.notifier).set(location);
+    return;
+  }
+  final router = ref.read(routerProvider);
+  final path = Uri.parse(location).path;
+  if (TeamPaths.tabs.contains(path)) {
+    router.go(location);
+  } else {
+    router.go(
+      path.startsWith(TeamPaths.mail) ? TeamPaths.mail : TeamPaths.home,
+    );
+    unawaited(router.push(location));
+  }
 }
 
 /// Opens a push's screen on its app; 64 first switches to the push's

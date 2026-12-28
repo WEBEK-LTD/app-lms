@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { readProfileForm, STAFF_PHOTO_PREFIX } from "@/lib/admin/account-managers";
 import { recordAudit } from "@/lib/admin/audit";
-import { answerCall } from "@/lib/admin/quick-steps";
+import { answerCall, type CallStep } from "@/lib/admin/quick-steps";
 import { listTeam } from "@/lib/admin/team";
 import { requireAdmin } from "@/lib/auth/session";
 import { getBlobStore } from "@/lib/blobs";
@@ -92,7 +92,7 @@ export async function updateCallAction(formData: FormData): Promise<void> {
   const admin = await requireAdmin("clients.edit");
   const op = String(formData.get("op") ?? "");
   if (op !== "confirm" && op !== "cancel" && op !== "move") back(formData, "/admin/calls", { call_error: "Choose what to do with the call." });
-  const step = op === "move" ? { op, date: String(formData.get("date") ?? ""), time: String(formData.get("time") ?? "") } : { op };
+  const step: CallStep = op === "move" ? { op, date: String(formData.get("date") ?? ""), time: String(formData.get("time") ?? "") } : { op };
   const result = await answerCall(await getStore(), admin, Number(formData.get("id")), step, new Date());
   if (!result.ok) back(formData, "/admin/calls", { call_error: result.error });
   revalidatePath("/admin/calls");
