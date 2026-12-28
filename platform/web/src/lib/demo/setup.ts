@@ -600,7 +600,7 @@ export async function demoLayout(deps: Pick<DemoSetupDeps, "assetUrl" | "now">, 
       // 130 In its main look's second colour and font (223 C where it has one), as a project made from the look starts.
       (isStudioDemo(id) ? signatureDesign(id)?.project.appearance : undefined) ?? {},
     ),
-    languages: { default: "en", available: [...brand.languages] },
+    languages: { default: "en", available: [...brand.languages, ...(brand.alsoIn ?? [])] },
     // 119 A Studio demo's bar in its own design.
     ...(isStudioDemo(id) ? { tab_bar: DEMO_TAB_BARS[id] } : {}),
     ...(ctx ? { tabs: demoPageTabs(designed.tabs, ctx) } : {}),

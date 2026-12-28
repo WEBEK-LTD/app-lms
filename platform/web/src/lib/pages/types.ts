@@ -784,14 +784,15 @@ export interface Action {
   /**
    * 162 A store's screen action (the shop, `search`) that opens Build your
    * bouquet when the store has it set up (`StoreConfig.bouquet`); else, and
-   * in an older app, its screen.
+   * in an older app, its screen. 304 `language`, on `settings`: the app's
+   * languages; only served, never saved (lib/pages/language-switch.ts).
    */
-  flow?: (typeof ACTION_FLOWS)[number];
+  flow?: (typeof ACTION_FLOWS)[number] | "language";
 }
 
 /** 162 What a screen action may open first, when the app can: Build your bouquet. */
-/** 211 Or the trade-in estimator, or Build your PC, when the shop has it set up (`StoreConfig.trade_in`, `pc_builder`). 304 `language`, on `settings`: the app's languages (lib/pages/language-switch.ts adds it when served). */
-export const ACTION_FLOWS = ["bouquet", "trade_in", "pc_builder", "language"] as const;
+/** 211 Or the trade-in estimator, or Build your PC, when the shop has it set up (`StoreConfig.trade_in`, `pc_builder`). */
+export const ACTION_FLOWS = ["bouquet", "trade_in", "pc_builder"] as const;
 
 /**
  * 122 How the app shows a web page in it (`Action.web`): with no address bar

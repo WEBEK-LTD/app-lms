@@ -22,7 +22,7 @@ import { languageList, stringPack } from "@/lib/i18n/packs";
 import { withBuiltInTexts } from "@/lib/pages/builtin";
 import { BUILT_IN_APP_DEFAULTS, defaultLayout } from "@/lib/pages/defaults";
 import { withFrenchScreens } from "@/lib/pages/french";
-import { withLanguageSwitch } from "@/lib/pages/language-switch";
+import { withLanguageButton, withLanguageSwitch } from "@/lib/pages/language-switch";
 import { withFreshTranslations } from "@/lib/pages/layout";
 import { itemSourcesFor } from "@/lib/pages/sources";
 import type { Layout, StudioNode } from "@/lib/pages/types";
@@ -191,8 +191,10 @@ describe("304 the language button", () => {
     expect(withLanguageSwitch(layout, { ...app, design: "clothes_signature_a" })).toBe(layout);
     expect(withLanguageSwitch(layout, { ...app, design: null })).toBe(layout);
     expect(withLanguageSwitch({ ...layout, languages: { default: "en", available: ["en"] } }, app).version).toBe(layout.version);
-    expect(screensConfig(app).screens?.language_switch).toBe(true);
-    expect(screensConfig({ ...app, design: "clothes_signature_a" }).screens?.language_switch).toBeUndefined();
+    expect(withLanguageButton({}, app).screens?.language_switch).toBe(true);
+    expect(withLanguageButton({}, { ...app, design: "clothes_signature_a" })).toEqual({});
+    // Never in what a template or the market keeps of an app's screens.
+    expect(JSON.stringify(screensConfig(app))).not.toContain("language_switch");
   });
 });
 
