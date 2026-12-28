@@ -230,7 +230,7 @@ class _RingtonesScreenState extends ConsumerState<RingtonesScreen> {
               leading: Icon(groupIcon(group)),
               title: Text(groupName(l10n, group)),
               subtitle: Text(
-                '${soundName(l10n, s.soundOf(group))} · '
+                '${groupSound(l10n, s, group)} · '
                 '${groupHelp(l10n, group)}',
               ),
               trailing: const DirectionalIcon(AppIcons.forward, size: 20),
@@ -480,7 +480,9 @@ class _RingtonePickerScreenState extends ConsumerState<RingtonePickerScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final s = ref.watch(ringSettingsProvider);
-    final chosen = widget.choose ?? s.soundOf(widget.group);
+    // 305 Ringing by value: none of them is the orders' sound until chosen.
+    final byValue = widget.group == SoundGroup.orders && s.byValue != null;
+    final chosen = widget.choose ?? (byValue ? null : s.soundOf(widget.group));
     Widget row(String id) {
       final name = soundName(l10n, id);
       final selected = id == chosen;
@@ -507,9 +509,16 @@ class _RingtonePickerScreenState extends ConsumerState<RingtonePickerScreen> {
             return;
           }
           final next = {...s.sounds, widget.group: id};
+          // 305 A sound chosen for new orders is the one they ring with,
+          // instead of the ones by the order's value.
           await ref
               .read(ringSettingsProvider.notifier)
-              .set(s.copyWith(sounds: next));
+              .set(
+                s.copyWith(
+                  sounds: next,
+                  clearByValue: widget.group == SoundGroup.orders,
+                ),
+              );
           if (id != soundSilent) await _preview(id, s.volume);
         },
       );
@@ -547,7 +556,14 @@ class _RingtonePickerScreenState extends ConsumerState<RingtonePickerScreen> {
 
 /// 207 What Settings shows under Ringtones.
 String ringSubtitle(AppLocalizations l10n, RingSettings s) =>
-    l10n.ringtonesSubtitle(soundName(l10n, s.soundOf(SoundGroup.orders)));
+    l10n.ringtonesSubtitle(groupSound(l10n, s, SoundGroup.orders));
+
+/// 305 The sound a group rings with now; new orders say so when their value
+/// picks it.
+String groupSound(AppLocalizations l10n, RingSettings s, SoundGroup group) =>
+    group == SoundGroup.orders && s.byValue != null
+    ? l10n.ringByValue
+    : soundName(l10n, s.soundOf(group));
 
 /// 214 The bands a phone starts from when it turns on Ring by order value:
 /// under 500 with the orders' sound, 500 and more Cash drawer, 2,000 and

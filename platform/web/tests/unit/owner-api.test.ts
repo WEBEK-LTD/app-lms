@@ -339,6 +339,17 @@ describe("58 the Owner API", () => {
       expect((await call("GET", "/me", { token: b.access_token })).status).toBe(401);
     });
 
+    it("305 keeps the phone's ringtones when it signs in again without signing out; another phone starts with none", async () => {
+      const first = await signIn();
+      const sounds = { sounds: { orders: "harp" }, ring: ["orders"], ring_minutes: 3 };
+      expect((await call("PUT", "/me/push-sounds", { token: first.access_token, body: sounds })).status).toBe(200);
+      const again = await signIn();
+      expect(again.device_id).not.toBe(first.device_id);
+      expect((await call("GET", "/me/push-sounds", { token: again.access_token })).body).toMatchObject({ sounds: { orders: "harp" } });
+      await signIn("leyla@cafe.test", "Galaxy S25");
+      expect((await store.listOwnerDevices(user.id)).find((d) => d.name === "Galaxy S25")!.pushSounds ?? null).toBeNull();
+    });
+
     it("never lets one person sign out another's device", async () => {
       const mine = await signIn();
       const theirSession = await signIn("someone@else.test");

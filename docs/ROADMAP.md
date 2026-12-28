@@ -6270,3 +6270,15 @@ and in the home's header, in the flower shop's apps only.
 | [ ] | 304.6 For the owner: French added to Kech Flora on Dashboard › Languages, its products' French names, Refresh on Leqaa's demo app, and the next builds of both | the owner |
 | [ ] | 304.7 The other kinds of apps, on a branch until the owner says so | |
 | [ ] | 304.8 The receipts (PDF), the app's download page and its account deletion emails in French | |
+
+## Phase 305: A new order rings with the sound chosen in Yallapp Business
+
+The owner (28 December): in the app, a new order arrives with another ring than the one chosen in Settings › Ringtones. The choice could be lost on its way to the server, and an iPhone played its own sound over it.
+
+| Status | Item | Tests |
+|---|---|---|
+| [x] | 305.1 iPhone: a new order also starts a card on the lock screen, by a push of its own that iOS wants an alert for; an alert without a sound plays the phone's default one, over the order's ring. It names the phone's chosen sound now (by the order's value too). A phone whose orders are silent gets no such push: its card starts once the app is open | `phase214-business.test.ts` |
+| [x] | 305.2 The choice reaches the server: sent again after every sign-in (a session that ended without a sign-out left "sent" behind while the server had a new phone without sounds), once more by every phone after this update, on the team's side too, one at a time (of two sounds tapped quickly the last one stays), and when the app comes back in front after a try that failed | `phase207_ringtones_test.dart` |
+| [x] | 305.3 On the server, for the apps already on phones: signing in again on the same phone keeps its sounds, and an app with ringtones (1.0.4 and later) whose choice isn't there rings by the phone's own settings on Android and with the app's first sounds on an iPhone, in place of the phone's default | `phase207-push-sounds.test.ts`, `owner-api.test.ts` |
+| [x] | 305.4 Settings › Ringtones: when new orders ring by their value the row says so, and a sound chosen for new orders is the one they ring with from then on | `phase207_ringtones_test.dart` |
+| [ ] | 305.5 A build of the app with 305.2 and 305.4 to testing, and a real order heard on an iPhone and an Android phone, the app open, closed and the phone locked | on real phones |

@@ -258,6 +258,9 @@ class SessionController extends Notifier<SessionState> {
         .signIn(email: email, password: password, device: device, otp: otp);
     if (result.owner case final owner?) {
       await ref.read(tokenManagerProvider).save(owner);
+      // 305 A new sign-in is a new phone to the server: it needs the
+      // ringtones again, also when the one before ended without signing out.
+      await ref.read(settingsProvider).setRingSettingsSent(false);
     }
     if (result.team case final team?) {
       await ref.read(teamTokenManagerProvider).save(team);

@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yallapp_business/core/api/fake_owner_api.dart';
 import 'package:yallapp_business/core/providers.dart';
 import 'package:yallapp_business/core/routing/paths.dart';
 import 'package:yallapp_business/core/routing/router.dart';
 import 'package:yallapp_business/core/services/push.dart';
 import 'package:yallapp_business/core/services/ringtones.dart';
+import 'package:yallapp_business/core/session.dart';
 
 import '../support/nav.dart';
 import '../support/test_app.dart';
@@ -127,6 +131,115 @@ void main() {
     // Android got the words of its channels.
     expect(app.ringNative.words['group_orders'], 'New orders');
     expect(app.ringNative.words['silence'], 'Silence');
+  });
+
+  // 305 The sound that rang wasn't the one chosen.
+  testWidgets('305 of two sounds tapped quickly, the server keeps the last', (
+    tester,
+  ) async {
+    final app = TestApp(push: FakePush());
+    await app.pump(tester);
+    final arrived = <String>[];
+    app.api.onPushSounds = (sounds) async {
+      final id = (sounds['sounds'] as Map)['orders'] as String;
+      // The first one takes longer on its way.
+      if (id == 'harp') await Future<void>.delayed(const Duration(seconds: 2));
+      arrived.add(id);
+    };
+    final ring = app.container.read(ringSettingsProvider.notifier);
+    RingSettings choose(String id) => app.container
+        .read(ringSettingsProvider)
+        .copyWith(sounds: {SoundGroup.orders: id});
+    unawaited(ring.set(choose('harp')));
+    await tester.pump(const Duration(milliseconds: 100));
+    unawaited(ring.set(choose('digital')));
+    await tester.pump(const Duration(seconds: 3));
+    await settle(tester);
+    expect(arrived, ['harp', 'digital']);
+    expect(app.api.pushSounds!['sounds']['orders'], 'digital');
+    expect(app.container.read(settingsProvider).ringSettingsSent, isTrue);
+  });
+
+  testWidgets('305 a choice made offline goes when the app is next in front', (
+    tester,
+  ) async {
+    final app = TestApp(push: FakePush());
+    await app.pump(tester);
+    app.api.onPushSounds = (_) async => throw Exception('offline');
+    await app.container
+        .read(ringSettingsProvider.notifier)
+        .set(const RingSettings(sounds: {SoundGroup.orders: 'harp'}));
+    expect(app.api.pushSounds!['sounds']['orders'], 'counter_bell');
+    app.api.onPushSounds = null;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await settle(tester);
+    expect(app.api.pushSounds!['sounds']['orders'], 'harp');
+  });
+
+  testWidgets('305 signed in again after the session ended, the phone sends '
+      'its ringtones again', (tester) async {
+    final app = TestApp(push: FakePush());
+    await app.pump(tester);
+    await app.container
+        .read(ringSettingsProvider.notifier)
+        .set(const RingSettings(sounds: {SoundGroup.orders: 'harp'}));
+    // The server forgot this phone, without a sign-out here.
+    app.api.pushSounds = null;
+    await app.container
+        .read(sessionProvider.notifier)
+        .signIn(FakeOwnerApi.demoEmail, FakeOwnerApi.demoPassword);
+    await settle(tester);
+    expect(app.api.pushSounds!['sounds']['orders'], 'harp');
+  });
+
+  testWidgets("305 with the team's side open, the phone's own orders ring as "
+      'chosen too', (tester) async {
+    final app = TestApp(
+      push: FakePush(),
+      team: true,
+      preferences: const {
+        'yb.team_side': true,
+        'yb.ring_settings': '{"sounds":{"orders":"harp"},"ring":["orders"]}',
+      },
+    );
+    await app.pump(tester);
+    expect(app.container.read(sessionProvider), isA<TeamSide>());
+    expect(app.api.pushSounds!['sounds']['orders'], 'harp');
+  });
+
+  testWidgets('305 a sound chosen for new orders is the one they ring with, '
+      'also after ringing by value', (tester) async {
+    final app = TestApp(push: FakePush());
+    await app.pump(tester);
+    await app.container
+        .read(ringSettingsProvider.notifier)
+        .set(
+          const RingSettings(
+            byValue: [ValueBand(0, 'pop'), ValueBand(500, 'cha_ching')],
+          ),
+        );
+    await push(tester, app, Paths.ringtones);
+    final row = find.byKey(const ValueKey('ring-group-orders'));
+    expect(
+      find.descendant(of: row, matching: find.textContaining('By order value')),
+      findsOneWidget,
+    );
+    await tester.tap(row);
+    await settle(tester);
+    expect(find.text('Chosen'), findsNothing);
+    final harp = find.byKey(const ValueKey('ringtone-harp'));
+    await reach(tester, harp);
+    await tester.tap(harp);
+    await settle(tester);
+    expect(app.api.pushSounds!['by_value'], isNull);
+    expect(app.api.pushSounds!['sounds']['orders'], 'harp');
+    expect(
+      app.container
+          .read(ringSettingsProvider)
+          .soundAt(SoundGroup.orders, DateTime.now(), value: 900),
+      'harp',
+    );
   });
 
   testWidgets(

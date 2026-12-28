@@ -91,6 +91,8 @@ class _BusinessAppState extends ConsumerState<BusinessApp>
       session.settled();
       // 207 The app is open: a notification ringing in the background stops.
       unawaited(ref.read(ringNativeProvider).stopRinging());
+      // 305 A ringtone chosen while offline goes now.
+      unawaited(ref.read(ringSettingsProvider.notifier).sendToServer());
       final since = _backgroundAt;
       _backgroundAt = null;
       final after = Duration(

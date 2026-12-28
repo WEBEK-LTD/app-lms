@@ -1210,9 +1210,13 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
   /// 207 The ringtones this phone sent last.
   Map<String, dynamic>? pushSounds;
 
+  /// 305 What happens to a choice on its way (late, or lost).
+  Future<void> Function(Map<String, dynamic> sounds)? onPushSounds;
+
   @override
   Future<void> setPushSounds(Map<String, dynamic> sounds) async {
     await _call('setPushSounds', needsActive: false);
+    await onPushSounds?.call(sounds);
     pushSounds = sounds;
   }
 
