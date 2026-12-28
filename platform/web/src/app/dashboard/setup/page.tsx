@@ -26,6 +26,7 @@ import { wordsOf } from "@/lib/app/kinds";
 import { contextCan, requireClient } from "@/lib/auth/session";
 import { OwnerOnly } from "@/components/owner-only";
 import { getStore } from "@/lib/data";
+import { appLanguagesOf } from "@/lib/selling/store";
 import { appUrl, encryptionKey } from "@/lib/env";
 import { platformValues } from "@/lib/hosted/connectors/platforms";
 import { platformDefinitions } from "@/lib/hosted/connectors/registry";
@@ -333,6 +334,7 @@ export default async function SetupPage({ searchParams }: PageProps<"/dashboard/
           icon={icon ? { id: icon.id, url: `/api/v1/assets/${icon.id}` } : null}
           logo={logo ? { id: logo.id, url: `/api/v1/assets/${logo.id}` } : null}
           fontCount={FREE_FONT_COUNT}
+          appLang={(await appLanguagesOf(store, app)).default}
           {...await brandingDesigns(store, app, text)}
         />
       ) : null}
