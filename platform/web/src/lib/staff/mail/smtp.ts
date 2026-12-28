@@ -1,6 +1,7 @@
 import type { ConnectionOptions } from "node:tls";
 import type { MailAddress } from "../types";
 import { MailServerError, type MailTarget } from "./server";
+import { oneLine } from "./text";
 
 /** 301 Sending from a mailbox through its own SMTP server, always encrypted. */
 
@@ -25,7 +26,8 @@ export interface OutgoingMail {
   at: Date;
 }
 
-export type SendRaw = (target: MailTarget, envelope: { from: string; to: string[] }, raw: Buffer) => Promise<void>;
+/** Sends it; the addresses the server refused while it took the email for the others. */
+export type SendRaw = (target: MailTarget, envelope: { from: string; to: string[] }, raw: Buffer) => Promise<string[]>;
 export type CheckSmtp = (target: MailTarget) => Promise<void>;
 
 /** The whole message as it goes out, and as it's kept in Sent. The hidden recipients aren't written in it. */
@@ -71,9 +73,15 @@ export function smtpSender(tls?: ConnectionOptions): SendRaw {
   return async (target, envelope, raw) => {
     const transport = await transportTo(target, tls);
     try {
-      await transport.sendMail({ envelope, raw });
+      const { rejected } = await transport.sendMail({ envelope, raw });
+      if (rejected?.length) console.error("[mailboxes] sent, but not to everyone:", rejected.length, "refused");
+      return rejected ?? [];
     } catch (error) {
-      throw explainSmtp(error, target);
+      const said = explainSmtp(error, target);
+      const e = error as SmtpFailure;
+      // What the server answered, for us; never who it was for.
+      console.error("[mailboxes] not sent:", said.kind, e.command ?? "", withoutAddresses(replyOf(e)));
+      throw said;
     } finally {
       transport.close();
     }
@@ -93,14 +101,31 @@ export function smtpChecker(tls?: ConnectionOptions): CheckSmtp {
   };
 }
 
-function explainSmtp(error: unknown, target: MailTarget): MailServerError {
-  const e = (typeof error === "object" && error !== null ? error : {}) as { code?: string; responseCode?: number; message?: string };
+interface SmtpFailure {
+  code?: string;
+  command?: string;
+  message?: string;
+  response?: string;
+  responseCode?: number;
+  rejected?: string[];
+  rejectedErrors?: SmtpFailure[];
+}
+
+/** The server's own short answer, "550 5.1.1 No such user". */
+const replyOf = (e: SmtpFailure) => oneLine(e.rejectedErrors?.at(-1)?.response ?? e.response ?? "", 200);
+const withoutAddresses = (text: string) => text.replace(/[^\s<>:;,()]+@[^\s<>:;,()]+/g, "…");
+
+export function explainSmtp(error: unknown, target: MailTarget): MailServerError {
+  const e = (typeof error === "object" && error !== null ? error : {}) as SmtpFailure;
   const code = e.code ?? "";
   const status = e.responseCode ?? 0;
   const raw = `${code} ${e.message ?? ""}`;
   const at = `${target.host} on port ${target.port}`;
   if (code === "EAUTH" || code === "ENOAUTH" || [530, 534, 535].includes(status)) return new MailServerError("auth", "smtp", "The sending server refused the username or password. Gmail, Yandex and Zoho need an app password here.");
   if (/EDNS|ENOTFOUND|EAI_AGAIN/.test(raw)) return new MailServerError("dns", "smtp", `We couldn't find the sending server ${target.host}. Check its name.`);
+  const reply = replyOf(e);
+  if (e.rejected?.length && reply) return new MailServerError("sender", "smtp", `The sending server refused ${e.rejected.slice(0, 3).join(", ")}. Check the address. The server said: ${reply}`);
+  if ((code === "EENVELOPE" || code === "EMESSAGE" || status >= 400) && reply) return new MailServerError("sender", "smtp", `The sending server didn't accept this email. The server said: ${reply}`);
   if (code === "EENVELOPE" || [550, 551, 552, 553, 554].includes(status)) return new MailServerError("sender", "smtp", "The sending server didn't accept this email: an address may be wrong, or the mailbox may not send now.");
   if (/ECONNREFUSED/.test(raw)) return new MailServerError("refused", "smtp", `The sending server ${at} refused the connection. Check the port.`);
   if (/CERT|SSL|TLS|self[- ]signed|certificate|altname|EPROTO|wrong version/i.test(raw)) return new MailServerError("tls", "smtp", `The secure connection to ${at} failed: its certificate isn't for this name, or it isn't trusted. Use the server name your host gives for email.`);

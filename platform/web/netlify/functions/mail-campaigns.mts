@@ -1,7 +1,7 @@
 // Netlify scheduled function (roadmap 114): every minute it asks the site to
 // send the email campaigns' next emails, POST /api/internal/mail-campaigns,
 // and asks again (up to three times in all) while the answer says a campaign
-// may send more now. Each call sends for a few seconds; every campaign keeps
+// may send more now, or 301 that a team mailbox still waits for its turn. Each call sends for a few seconds; every campaign keeps
 // to its own rate (emails a minute). The work lives in
 // src/lib/mailing/campaigns.ts (runMailCampaigns), so it is tested without
 // Netlify.
