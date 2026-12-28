@@ -1102,6 +1102,11 @@
    "description": "Yalnızca görevdeki kuryelere yeni işler sunulur ve bunlar bildirilir.",
    "source": "8095888d"
   },
+  "getCourierSummary": {
+   "summary": "Kuryenin işi, gün gün",
+   "description": "Bugün dahil son 30 günün her birinde kuryenin teslim ettikleri, en yeniden başlayarak: teslimatlar, mesafeleri, teslimatta tahsil edilen nakit ve şirket ne ödediğini belirttiğinde kuryenin ücreti. Teslimat olmayan gün listelenmez. Daha eski sunucularda yoktur (404).",
+   "source": "f8a1fa27"
+  },
   "listCourierJobs": {
    "summary": "Kuryenin işleri",
    "description": "`active`: kuryenin henüz teslim edilmemiş işleri, en eskiden başlayarak. `available`: kurye bekleyen gönderiler, en eskiden başlayarak; yalnızca şirket kuryelerin iş almasına izin verdiğinde ve kurye görevdeyken (aksi hâlde boş). `done`: kuryenin son 30 gündeki teslim edilmiş, başarısız ve iptal edilmiş işleri, en yeniden başlayarak.",

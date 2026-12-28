@@ -6074,6 +6074,7 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "عدد أعضاء المجموعة.",
     tr: "Bir grubun üye sayısı.",
   },
+  "302 Yallapp Courier's own screens for couriers.": { ar: "شاشات المناديب في تطبيق Yallapp Courier.", tr: "Yallapp Courier'ın kurye ekranları." },
 };
 
 /** A developer's description without the app's code names: "… lib/core/x.dart uses it …", "(vertical_wording.dart)", a leading roadmap number. */

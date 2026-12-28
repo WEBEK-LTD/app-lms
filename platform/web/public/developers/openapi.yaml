@@ -6559,7 +6559,7 @@ paths:
       operationId: getCourierSummary
       summary: The courier's work, day by day
       description: |
-        (302) What the courier delivered on each of the last 30 days, today
+        What the courier delivered on each of the last 30 days, today
         included, newest first: the deliveries, their distance, the cash
         collected at the drop-off and, when the company says what it pays, the courier's pay. A day without a delivery isn't listed.
         Missing on older servers (404).
