@@ -1,8 +1,10 @@
 import { recordAudit } from "../../admin/audit";
 import { listTeam } from "../../admin/team";
+import { DEFAULT_WHATSAPP, whatsappLines } from "../../contact-lines";
 import { newId } from "../../crypto/tokens";
 import { bodyObject, invalid, notFound, OwnerError, pageJson, paging, rateLimited, type OwnerDeps, type OwnerRequest, type OwnerResult } from "../../owner/http";
 import { hitRateLimit, RATE_LIMITS, type RateLimitRule } from "../../rate-limit";
+import { platformSetting } from "../../settings/platform";
 import { addMailbox, changeMailbox, errorOf, mailboxesOf, mayRead, readAddress, readMailbox, testMailbox, type MailboxTest } from "../mail/boxes";
 import { FILES_MAX, keepInSent, markSeen, moveThread, readAttachment, RECIPIENTS_MAX, sendEmail, settleOnServer } from "../mail/conversations";
 import { MAILBOX_COLOURS, MAILBOX_PRESETS } from "../mail/presets";
@@ -436,6 +438,7 @@ export async function sendOne(ctx: StaffContext): Promise<OwnerResult> {
     files: attached,
     answers: answered && quoted ? { thread: answered.thread, message: quoted } : null,
     forwards: forwarded ? { ...forwarded, attachments: body.forward_attachments !== false } : null,
+    brand: { base: ctx.deps.baseUrl, lines: whatsappLines((await platformSetting(ctx.deps.store, "contact"))?.value ?? { whatsapp: DEFAULT_WHATSAPP }) },
   });
   if (!result.ok) {
     if (result.reason === "server") throw new OwnerError(502, "mail_server", result.error.message);
