@@ -1,4 +1,4 @@
-import type { Lang } from "@/i18n/config";
+import type { CustomerLang } from "../i18n/customer-lang";
 
 /**
  * 198, 199 The look of the emails a client's app sends its own customers
@@ -13,7 +13,7 @@ import type { Lang } from "@/i18n/config";
  */
 
 export interface AppEmailShell {
-  lang: Lang;
+  lang: CustomerLang;
   /** The app's name. */
   appName: string;
   /** The app's logo, else its icon, as a public address; null for none. */
@@ -50,12 +50,12 @@ export function tintColour(colour: string, t: number): string {
 }
 
 /** Which side a line starts and ends on in this language. */
-export function sides(lang: Lang): { dir: "rtl" | "ltr"; start: "right" | "left"; end: "left" | "right" } {
+export function sides(lang: CustomerLang): { dir: "rtl" | "ltr"; start: "right" | "left"; end: "left" | "right" } {
   return lang === "ar" ? { dir: "rtl", start: "right", end: "left" } : { dir: "ltr", start: "left", end: "right" };
 }
 
 /** A padded row of the card. */
-export function cardRow(lang: Lang, inner: string, padding = "0 32px"): string {
+export function cardRow(lang: CustomerLang, inner: string, padding = "0 32px"): string {
   const { dir, start } = sides(lang);
   return `<tr><td class="ylp-pad" style="padding:${padding};text-align:${start}" dir="${dir}">${inner}</td></tr>`;
 }

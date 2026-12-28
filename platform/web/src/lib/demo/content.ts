@@ -893,7 +893,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     font: "DM Sans",
     corners: "round",
     cards: "outlined",
-    languages: ["en", "ar", "tr"],
+    languages: ["en", "ar", "tr", "fr"],
     icon: "icon-store",
     banner: { picture: "banner-store", heading: "Flowers for every moment", subheading: "Bouquets for every occasion, delivered across Cairo today or on the day you pick." },
     androidPackage: "com.yallapp.demo.flowers",

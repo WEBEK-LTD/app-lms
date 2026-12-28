@@ -1,4 +1,5 @@
 import type { Lang } from "@/i18n/config";
+import { customerLang, dashboardLang, type CustomerLang } from "../i18n/customer-lang";
 import { formatDate } from "@/i18n/format";
 import type { DataStore } from "../data/store";
 import { ACTIVE_BOOKING_STATUSES, type App, type BookingAppointment } from "../data/types";
@@ -120,11 +121,15 @@ export function movedMessage(lang: Lang, appointment: Pick<BookingAppointment, "
   }
 }
 
-/** The app's main language (its published pages', else the draft's), when it is one we write. */
-export async function appLang(store: Pick<DataStore, "getAppLayout">, appId: string): Promise<Lang> {
+/** 304 The app's main language (its published pages', else the draft's), when it is one Yallapp writes to customers in. */
+export async function appCustomerLang(store: Pick<DataStore, "getAppLayout">, appId: string): Promise<CustomerLang> {
   const layout = await store.getAppLayout(appId);
-  const lang = (layout?.published ?? layout?.draft)?.languages.default;
-  return lang === "ar" || lang === "tr" ? lang : "en";
+  return customerLang((layout?.published ?? layout?.draft)?.languages.default);
+}
+
+/** The same as one of the dashboard's languages, for the texts without French yet. */
+export async function appLang(store: Pick<DataStore, "getAppLayout">, appId: string): Promise<Lang> {
+  return dashboardLang(await appCustomerLang(store, appId));
 }
 
 async function tellCustomer(deps: MoveDeps, appointment: BookingAppointment, timeZone: string): Promise<{ notified: boolean; pushed: number }> {

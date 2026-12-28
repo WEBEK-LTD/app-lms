@@ -51,6 +51,7 @@ import { handlePages } from "./pages";
 import { handleFormAnswers, type FormLine } from "./pages/forms";
 import { handleTradeIn } from "./trade-in";
 import { draftLayout, lookAndLanguages, publishedLayout } from "../pages/layout";
+import { withFrenchScreens } from "../pages/french";
 import { screenTextForms } from "../demo/screen-text-forms";
 import type { OtpSender } from "./otp-sender";
 import { parseReviewPhone, parseSignInPhone, type Phone } from "./phone";
@@ -655,7 +656,8 @@ async function config(ctx: HostedContext, req: HostedRequest): Promise<HostedRes
     auth: authConfig(app, ctx.ownerCountry, await ctx.store.getDeliverySettings(app.id), { platform, now: ctx.now }),
     // 118.3 Studio apps: the sign-in screen's look and the account menu.
     // 156 Without the template's words in other languages for a text the owner changed in the main one.
-    ...screensConfig(app, { language: looks.languages.default, words: screenTextForms() }),
+    // 304 With Yallapp's French of the template's words, in an app that offers it.
+    ...withFrenchScreens(screensConfig(app, { language: looks.languages.default, words: screenTextForms() }), looks.languages.available),
     // Paid courses never show "Enroll now" on iOS, nor without card payments in the plan (13.1).
     purchases: {
       ...(extra.purchases ?? { enroll_button: false, free_enrollment: false }),

@@ -12,7 +12,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
  * 88.1 /a/<app_id>/delete-account: how the people who use an app delete
  * their account in it, and how to ask without the app. The address the
  * owner gives Google Play (Data safety) and the App Store; it is in the
- * app's own branding, in English, Arabic or Turkish as the browser asks.
+ * app's own branding, in English, Arabic, Turkish or French as the browser asks.
  */
 const TEXT = {
   en: {
@@ -48,15 +48,26 @@ const TEXT = {
     whatTitle: "Neler silinir",
     what: "Hesabınız, profiliniz, cihazlarınız ve bildirimleriniz silinir; tüm cihazlarda oturum kapatılır. İşletme, yasanın saklamasını istediği kayıtları (siparişlerin ve ödemelerin faturaları gibi) tutabilir.",
   },
+  fr: {
+    title: "Supprimer votre compte {app}",
+    intro: "Votre compte dans {app} appartient à l'entreprise qui gère l'application. Vous pouvez le supprimer à tout moment.",
+    inApp: "Dans l'application",
+    steps: ["Ouvrez {app} et connectez-vous.", "Allez dans Compte, puis Paramètres.", "Choisissez Supprimer le compte et confirmez."],
+    without: "Sans l'application",
+    ask: "Écrivez à {email} depuis l'adresse e-mail, ou avec le numéro de téléphone, utilisé pour vous connecter, et demandez la suppression de votre compte.",
+    askNoEmail: "Contactez l'entreprise qui gère {app} et demandez la suppression de votre compte, en indiquant l'adresse e-mail ou le numéro de téléphone utilisé pour vous connecter.",
+    whatTitle: "Ce qui est supprimé",
+    what: "Votre compte, votre profil, vos appareils et vos notifications sont supprimés, et tous les appareils sont déconnectés. L'entreprise peut conserver ce que la loi lui demande de garder, comme les factures des commandes et des paiements.",
+  },
 } as const;
 
 type Lang = keyof typeof TEXT;
 
-/** The first of English, Arabic and Turkish the browser asks for; English otherwise. */
+/** The first of English, Arabic, Turkish and French the browser asks for; English otherwise. */
 function pageLanguage(acceptLanguage: string | null): Lang {
   for (const part of (acceptLanguage ?? "").split(",")) {
     const code = part.trim().slice(0, 2).toLowerCase();
-    if (code === "en" || code === "ar" || code === "tr") return code;
+    if (code === "en" || code === "ar" || code === "tr" || code === "fr") return code;
   }
   return "en";
 }

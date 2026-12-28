@@ -3,21 +3,21 @@ import type { CatalogCategory, LangText } from "../data/types";
 /**
  * 175 A category's name in the customer's language: the testers found the
  * category names stayed English on Arabic and Turkish phones, with nowhere
- * to translate them. The owner gives an Arabic and a Turkish name beside
+ * to translate them. The owner gives an Arabic, a Turkish and a French name beside
  * the main one (each optional), and the hosted API serves the one in the
  * app's language (`/store/categories`, the home's categories, a product's
  * categories), the main name otherwise.
  */
 
 /** The languages a category can be named in besides its main name. */
-export const CATEGORY_LANGS = ["ar", "tr"] as const;
+export const CATEGORY_LANGS = ["ar", "tr", "fr"] as const;
 
 export function categoryNameIn(category: Pick<CatalogCategory, "name" | "names">, lang: string | null | undefined): string {
   const code = (lang ?? "").trim().toLowerCase().split(/[-_]/)[0] ?? "";
   return category.names?.[code]?.trim() || category.name;
 }
 
-/** The names typed in the form (`name_ar`, `name_tr`), 80 characters each; null when none. */
+/** The names typed in the form (`name_ar`, `name_tr`, `name_fr`), 80 characters each; null when none. */
 export function readCategoryNames(read: (field: string) => string): LangText | null {
   const names: LangText = {};
   for (const lang of CATEGORY_LANGS) {

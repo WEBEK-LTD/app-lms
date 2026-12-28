@@ -8,15 +8,15 @@
  */
 
 /** The short names of the countries the platform serves first, as the app showed them before 132.186. */
-export const SHIPPING_COUNTRIES: Record<string, { en: string; ar: string; tr: string }> = {
-  TR: { en: "Turkey", ar: "تركيا", tr: "Türkiye" },
-  EG: { en: "Egypt", ar: "مصر", tr: "Mısır" },
-  SA: { en: "Saudi Arabia", ar: "السعودية", tr: "Suudi Arabistan" },
-  AE: { en: "United Arab Emirates", ar: "الإمارات", tr: "Birleşik Arap Emirlikleri" },
-  KW: { en: "Kuwait", ar: "الكويت", tr: "Kuveyt" },
-  QA: { en: "Qatar", ar: "قطر", tr: "Katar" },
-  BH: { en: "Bahrain", ar: "البحرين", tr: "Bahreyn" },
-  OM: { en: "Oman", ar: "عُمان", tr: "Umman" },
+export const SHIPPING_COUNTRIES: Record<string, { en: string; ar: string; tr: string; fr: string }> = {
+  TR: { en: "Turkey", ar: "تركيا", tr: "Türkiye", fr: "Turquie" },
+  EG: { en: "Egypt", ar: "مصر", tr: "Mısır", fr: "Égypte" },
+  SA: { en: "Saudi Arabia", ar: "السعودية", tr: "Suudi Arabistan", fr: "Arabie saoudite" },
+  AE: { en: "United Arab Emirates", ar: "الإمارات", tr: "Birleşik Arap Emirlikleri", fr: "Émirats arabes unis" },
+  KW: { en: "Kuwait", ar: "الكويت", tr: "Kuveyt", fr: "Koweït" },
+  QA: { en: "Qatar", ar: "قطر", tr: "Katar", fr: "Qatar" },
+  BH: { en: "Bahrain", ar: "البحرين", tr: "Bahreyn", fr: "Bahreïn" },
+  OM: { en: "Oman", ar: "عُمان", tr: "Umman", fr: "Oman" },
 };
 
 export const ISO_COUNTRIES: readonly string[] = (

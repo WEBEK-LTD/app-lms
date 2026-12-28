@@ -57,14 +57,14 @@ class RemoteLanguages extends Notifier<Languages?> {
 /// Picks the language: the user's choice when the client offers it, else
 /// the device's language when offered, else the client's default.
 ///
-/// Before the first `/config` ([languages] null) any language the app ships
-/// may be used.
+/// Before the first `/config` ([languages] null) any language whose every
+/// string the app ships may be used ([startLanguages]).
 String resolveLanguage({
   required String? saved,
   required Iterable<String> device,
   required Languages? languages,
 }) {
-  final available = languages?.available ?? supportedLanguages;
+  final available = languages?.available ?? startLanguages;
   if (saved != null && available.contains(saved)) return saved;
   for (final code in device) {
     if (available.contains(code)) return code;

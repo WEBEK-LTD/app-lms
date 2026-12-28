@@ -5,8 +5,8 @@ import { LAYOUT_LIMITS, type InterfaceStrings } from "../pages/types";
 
 /**
  * 43 The app's own interface strings (every key of mobile/lib/l10n/app_en.arb,
- * copied by scripts/app-strings.mjs): the English text, Yallapp's Arabic
- * and Turkish, a description and the placeholders the app passes. The
+ * copied by scripts/app-strings.mjs): the English text, Yallapp's Arabic,
+ * Turkish and French, a description and the placeholders the app passes. The
  * owner's translations of them live in the layout (`strings`) and reach the
  * app as string packs (lib/i18n/packs.ts).
  */
@@ -16,6 +16,8 @@ export interface AppString {
   en: string;
   ar: string | null;
   tr: string | null;
+  /** 304 French: null for a string that has none yet. */
+  fr?: string | null;
   description?: string;
   /** Placeholder name, then its type in the app ("String", "int"). */
   placeholders?: Record<string, string>;
@@ -34,6 +36,7 @@ export function builtInString(entry: AppString, lang: string): string | null {
   if (lang === "en") return entry.en;
   if (lang === "ar") return entry.ar;
   if (lang === "tr") return entry.tr;
+  if (lang === "fr") return entry.fr ?? null;
   return null;
 }
 

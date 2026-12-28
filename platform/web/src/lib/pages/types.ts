@@ -644,7 +644,8 @@ export type CardStyle = (typeof CARD_STYLES)[number];
 export type StudioNodeType = (typeof STUDIO_NODE_TYPES)[number];
 export type StudioLayoutType = (typeof STUDIO_LAYOUT_TYPES)[number];
 export type StudioHeaderType = (typeof STUDIO_HEADER_TYPES)[number];
-export type StudioHeaderButton = (typeof STUDIO_HEADER_BUTTONS)[number];
+/** 304 `language` is only served, never saved (lib/pages/language-switch.ts). */
+export type StudioHeaderButton = (typeof STUDIO_HEADER_BUTTONS)[number] | "language";
 export type StudioAlign = (typeof STUDIO_ALIGNS)[number];
 export type StudioCross = (typeof STUDIO_CROSS)[number];
 export type StudioTextAlign = (typeof STUDIO_TEXT_ALIGNS)[number];
@@ -789,8 +790,8 @@ export interface Action {
 }
 
 /** 162 What a screen action may open first, when the app can: Build your bouquet. */
-/** 211 Or the trade-in estimator, or Build your PC, when the shop has it set up (`StoreConfig.trade_in`, `pc_builder`). */
-export const ACTION_FLOWS = ["bouquet", "trade_in", "pc_builder"] as const;
+/** 211 Or the trade-in estimator, or Build your PC, when the shop has it set up (`StoreConfig.trade_in`, `pc_builder`). 304 `language`, on `settings`: the app's languages (lib/pages/language-switch.ts adds it when served). */
+export const ACTION_FLOWS = ["bouquet", "trade_in", "pc_builder", "language"] as const;
 
 /**
  * 122 How the app shows a web page in it (`Action.web`): with no address bar

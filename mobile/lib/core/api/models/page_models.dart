@@ -486,8 +486,9 @@ enum BuiltInScreen {
 enum OpenIn { inApp, browser }
 
 /// 162 `Action.flow`: Build your bouquet over a store's shop; 211 or the
-/// trade-in estimator, or Build your PC.
-enum ActionFlow { bouquet, tradeIn, pcBuilder }
+/// trade-in estimator, or Build your PC; 304 `language`: the app's languages,
+/// over its settings.
+enum ActionFlow { bouquet, tradeIn, pcBuilder, language }
 
 /// What happens on tap (the contract's `Action`).
 class PageAction {
@@ -2105,7 +2106,17 @@ enum StudioHeaderType {
   greeting,
 }
 
-enum StudioHeaderButton { menu, search, cart, notifications, chat, account }
+enum StudioHeaderButton {
+  menu,
+  search,
+  cart,
+  notifications,
+  chat,
+  account,
+
+  /// 304 The app's languages (the flower shop's home).
+  language,
+}
 
 // ——— 130.20 Premium chrome: the header's premium styles ———
 /// 130.20 A header's premium style (`StudioHeader.style`): a large title

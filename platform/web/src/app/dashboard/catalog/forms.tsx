@@ -792,6 +792,7 @@ export function AddCategoryForm({ mains = [] }: { /** 208 The main categories a 
       <div className="grid gap-2 sm:grid-cols-2">
         <Field label={t("shop.categoryNameAr")} name="name_ar" dir="rtl" maxLength={80} defaultValue={state.ok ? "" : state.values?.name_ar} small />
         <Field label={t("shop.categoryNameTr")} name="name_tr" maxLength={80} defaultValue={state.ok ? "" : state.values?.name_tr} small />
+        <Field label={t("shop.categoryNameFr")} name="name_fr" maxLength={80} defaultValue={state.ok ? "" : state.values?.name_fr} small />
       </div>
       {mains.length ? (
         <label className="flex flex-col gap-1 text-sm font-semibold">

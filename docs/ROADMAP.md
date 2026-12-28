@@ -6230,3 +6230,21 @@ the clarity of the two pictures sent as examples but not their colours.
 | [~] | 302.9 Tests in the three languages, light and dark, 360 px, twice the text size; new store pictures drawn from the new screens (`mobile/test/store`), not sent. Still to do: a real phone | `courier_look_test.dart` |
 | [x] | 302.10 The courier's pay (the owner's go-ahead): Delivery settings › Tracking and jobs › "What you pay couriers", for companies on Yallapp Courier: one amount, a part of the delivery price, or by distance; none, and the app says nothing of pay. Fixed on the job when a courier gets it (`ShipmentStage.payCents`, no migration), never shown to the customer; on each job, at its end, today and in "My days" in Yallapp Courier, and each courier's 30 days on the Couriers page. Yallapp counts it; the company pays it | `delivery-hosted.test.ts`, `phase302_courier_road_test.dart`, `tests/e2e/delivery-hosted.spec.ts` |
 | [ ] | 302.11 Later, for the owner to decide: the customer's rating of the courier | |
+
+## Phase 304: French
+
+The owner (28 December): every app in French, then the next language they
+pick. Leqaa and Kech Flora first; the other apps are translated on a branch
+and wait for the owner's word. And a language button on the sign-in screen
+and in the home's header, in the flower shop's apps only.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 304.1 The app's strings a shop shows (1,320 of 3,910) in French, in the app and in the pack an app already installed downloads: French with no new build | `french.test.ts`, `languages_test.dart` |
+| [x] | 304.2 The flower shop's two looks, their pages, tabs, sign-in words and cut-off in French, filled in when served: a shop made before has them without a page rebuilt; what the owner wrote is theirs | `french.test.ts` |
+| [x] | 304.3 What the server says to a shop's customers: messages, the payment page, order pushes and emails, the code and welcome emails, delivery stages, gift messages, offers, prices and dates the French way | `french.test.ts` |
+| [x] | 304.4 Leqaa's bouquets in French, and French fields beside Arabic and Turkish on the dashboard's products and categories | `leqaa-flowers.test.ts` |
+| [x] | 304.5 The language button: in look A's top row, look B's header and on the sign-in screen, in light, dark and right to left. An app built before opens Settings from the home's button; the sign-in's needs a new build | `phase304_language_switch_test.dart`, `french.test.ts` |
+| [ ] | 304.6 For the owner: French added to Kech Flora on Dashboard › Languages, its products' French names, Refresh on Leqaa's demo app, and the next builds of both | the owner |
+| [ ] | 304.7 The other kinds of apps, on a branch until the owner says so | |
+| [ ] | 304.8 The receipts (PDF), the app's download page and its account deletion emails in French | |

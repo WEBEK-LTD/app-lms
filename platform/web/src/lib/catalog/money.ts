@@ -31,11 +31,11 @@ export interface MoneyFormat {
  * 229.4 a whole amount without its zeros ("₺450", "KWD 5") unless `exact`.
  * 175 In the viewer's language (`lang`): Arabic writes "1,234.50 د.م." with
  * the dashboard's Latin digits (LANG_INFO's `ar-EG-u-nu-latn`), Turkish
- * "MAD 1.234,50"; English, the default, as before. 295.16 A sign with Latin
+ * "MAD 1.234,50", French "1 234,50 MAD"; English, the default, as before. 295.16 A sign with Latin
  * letters ("E£", "US$") reads as it is written on an Arabic page.
  */
 export function formatCents(cents: number, currency: CatalogCurrency, lang?: string | null, format: MoneyFormat = {}): string {
-  const locale = lang === "ar" ? "ar-EG-u-nu-latn" : lang === "tr" ? "tr-TR" : "en-US";
+  const locale = lang === "ar" ? "ar-EG-u-nu-latn" : lang === "tr" ? "tr-TR" : lang === "fr" ? "fr-FR" : "en-US";
   // Amounts are hundredths in every currency (a dinar's thousandths aren't kept): whole when a hundred divides it.
   const digits = !format.exact && cents % 100 === 0 ? 0 : currencyDigits(currency);
   const key = `${locale}|${currency}|${digits}`;

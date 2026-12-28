@@ -1,10 +1,10 @@
-import type { Lang } from "@/i18n/config";
-import { appLang } from "../bookings/reschedule";
+import { customerLang, customerLangOrNull, type CustomerLang } from "../i18n/customer-lang";
+import { appCustomerLang } from "../bookings/reschedule";
 import { hmacSha256, sha256Hex } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
 import type { App, CatalogOrder, CatalogOrderLine, CatalogProduct, HostedUser, StoreGroup, StoreGroupDeal, StoreGroupMember, StoreGroupMemberOutcome } from "../data/types";
 import { notifyDeps } from "../delivery/flow";
-import { asLang, deliver, type DeliveryNotifyDeps, type Words } from "../delivery/notify";
+import { deliver, type DeliveryNotifyDeps, type Words } from "../delivery/notify";
 import { signingSecret } from "../env";
 import { PREVIEW_CHECKOUT_NOTICE, PREVIEW_CHECKOUT_PLAN_NOTICE, payUrl } from "../hosted/connectors/catalog";
 import type { Connector, ConnectorRequest, ConnectorResult } from "../hosted/connectors/types";
@@ -59,46 +59,52 @@ export interface GroupDeps {
 
 type Event = "ordered" | "out_of_stock" | "unavailable" | "failed" | "ended" | "cancelled";
 
-const WORDS: Record<Event, Record<Lang, (product: string, extra: string) => Words>> = {
+const WORDS: Record<Event, Record<CustomerLang, (product: string, extra: string) => Words>> = {
   ordered: {
     en: (product, price) => ({ title: "Your group is complete", body: `${product} at ${price}. Pay within 24 hours to get it.` }),
     ar: (product, price) => ({ title: "اكتملت مجموعتك", body: `${product} بسعر ${keepSum(price)}. ادفع خلال 24 ساعة لتحصل عليه.` }),
     tr: (product, price) => ({ title: "Grubunuz tamamlandı", body: `${product}, ${price} fiyatla. Almak için 24 saat içinde ödeyin.` }),
+    fr: (product, price) => ({ title: "Votre groupe est complet", body: `${product} à ${price}. Payez sous 24 heures pour en profiter.` }),
   },
   out_of_stock: {
     en: (product) => ({ title: "Your group is complete", body: `${product} sold out before your order could be made. You weren't charged.` }),
     ar: (product) => ({ title: "اكتملت مجموعتك", body: `نفد ${product} قبل إنشاء طلبك، ولم يُخصم منك شيء.` }),
     tr: (product) => ({ title: "Grubunuz tamamlandı", body: `${product} siparişiniz oluşturulmadan tükendi. Sizden ücret alınmadı.` }),
+    fr: (product) => ({ title: "Votre groupe est complet", body: `${product} s'est épuisé avant la création de votre commande. Rien n'a été débité.` }),
   },
   unavailable: {
     en: (product) => ({ title: "Your group is complete", body: `${product} isn't available any more, so no order was made. You weren't charged.` }),
     ar: (product) => ({ title: "اكتملت مجموعتك", body: `لم يعد ${product} متاحًا، فلم يُنشأ طلبك ولم يُخصم منك شيء.` }),
     tr: (product) => ({ title: "Grubunuz tamamlandı", body: `${product} artık satışta değil, bu yüzden sipariş oluşturulmadı. Sizden ücret alınmadı.` }),
+    fr: (product) => ({ title: "Votre groupe est complet", body: `${product} n'est plus disponible, aucune commande n'a donc été créée. Rien n'a été débité.` }),
   },
   failed: {
     en: (product) => ({ title: "Your group didn't complete", body: `Not enough people joined the group for ${product} in time. You weren't charged.` }),
     ar: (product) => ({ title: "لم تكتمل المجموعة", body: `لم ينضم عدد كافٍ إلى مجموعة ${product} في الوقت المحدد، ولم يُخصم منك شيء.` }),
     tr: (product) => ({ title: "Grup tamamlanmadı", body: `${product} grubuna zamanında yeterli kişi katılmadı. Sizden ücret alınmadı.` }),
+    fr: (product) => ({ title: "Votre groupe n'est pas complet", body: `Trop peu de personnes ont rejoint à temps le groupe pour ${product}. Rien n'a été débité.` }),
   },
   ended: {
     en: (product) => ({ title: "The group has ended", body: `The group for ${product} ended before it was complete. You weren't charged.` }),
     ar: (product) => ({ title: "انتهت المجموعة", body: `انتهت مجموعة ${product} قبل أن تكتمل، ولم يُخصم منك شيء.` }),
     tr: (product) => ({ title: "Grup sona erdi", body: `${product} grubu tamamlanmadan sona erdi. Sizden ücret alınmadı.` }),
+    fr: (product) => ({ title: "Le groupe a pris fin", body: `Le groupe pour ${product} a pris fin avant d'être complet. Rien n'a été débité.` }),
   },
   cancelled: {
     en: (product, number) => ({ title: "Group order cancelled", body: `Order ${number} for ${product} wasn't paid within 24 hours, so it was cancelled.` }),
     ar: (product, number) => ({ title: "أُلغي طلب المجموعة", body: `أُلغي الطلب ${number} لـ${product} لأنه لم يُدفع خلال 24 ساعة.` }),
     tr: (product, number) => ({ title: "Grup siparişi iptal edildi", body: `${product} için ${number} numaralı sipariş 24 saat içinde ödenmediği için iptal edildi.` }),
+    fr: (product, number) => ({ title: "Commande groupée annulée", body: `La commande ${number} pour ${product} n'a pas été payée sous 24 heures, elle a donc été annulée.` }),
   },
 };
 
 /** The words of a piece of news in a language (the tests read them). */
-export const groupWords = (event: Event, lang: Lang, product: string, extra = ""): Words => WORDS[event][lang](product, extra);
+export const groupWords = (event: Event, lang: CustomerLang, product: string, extra = ""): Words => WORDS[event][lang](product, extra);
 
 /** Tells a member (push and inbox, in their language or the app's); `group_update` opens their groups in the app. */
 async function tell(deps: GroupDeps, member: Pick<StoreGroupMember, "userId" | "lang" | "groupId">, event: Event, product: CatalogProduct | null, extra = ""): Promise<void> {
   try {
-    const lang = asLang(member.lang) ?? (await appLang(deps.store, deps.app.id));
+    const lang = customerLangOrNull(member.lang) ?? (await appCustomerLang(deps.store, deps.app.id));
     const name = product ? dealProductName({ product }, lang) : "";
     await deliver(deps.notify ?? notifyDeps({ store: deps.store, app: deps.app, now: deps.now }), member.userId, groupWords(event, lang, name, extra), { type: "group_update", group_id: String(member.groupId), group_event: event }, true);
   } catch (error) {
@@ -302,11 +308,10 @@ export async function joinGroup(
   input: { dealId: number; quantity: number; lang: string | null; place?: { place?: unknown; delivery_address?: unknown } },
 ): Promise<JoinOutcome> {
   const { store, app, now } = deps;
-  const lang = (input.lang ?? "").toLowerCase().split(/[-_]/)[0];
   const sellsForReal = paymentsSetUp(app) && deps.cardPayments !== false;
   if (deps.preview === true && !sellsForReal) {
     const notice = paymentsSetUp(app) ? PREVIEW_CHECKOUT_PLAN_NOTICE : PREVIEW_CHECKOUT_NOTICE;
-    return refused(409, "preview_checkout", notice[lang === "ar" || lang === "tr" ? lang : "en"]);
+    return refused(409, "preview_checkout", notice[customerLang(input.lang)]);
   }
   if (deps.cardPayments === false) return refused(403, "feature_disabled", "Ordering isn't available in this app.");
   const paused = appPause(app, now);

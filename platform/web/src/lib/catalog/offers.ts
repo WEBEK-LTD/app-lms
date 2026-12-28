@@ -1,4 +1,5 @@
 import type { CatalogCurrency, OrderOffer, StoreOffer, StoreOfferScope, StoreOfferTerms } from "../data/types";
+import { customerLang } from "../i18n/customer-lang";
 import { centsStep } from "../money/currencies";
 import { centsToDecimal, formatCents } from "./money";
 
@@ -212,20 +213,16 @@ export function bestOfferFor(offers: readonly StoreOffer[], product: OfferProduc
   return best;
 }
 
-type OfferLang = "en" | "ar" | "tr";
-const langOf = (lang: string | null | undefined): OfferLang => {
-  const code = (lang ?? "").toLowerCase().split(/[-_]/)[0];
-  return code === "ar" || code === "tr" ? code : "en";
-};
-
-/** "Buy 2, get 1 free", "Buy 3, get 1 at 50% off", in English, Arabic or Turkish (any other language: English). Latin digits. */
+/** "Buy 2, get 1 free", "Buy 3, get 1 at 50% off", in English, Arabic, Turkish or French (any other language: English). Latin digits. */
 export function offerLabel(o: StoreOfferTerms, lang?: string | null): string {
   const free = o.percent >= 100;
-  switch (langOf(lang)) {
+  switch (customerLang(lang)) {
     case "ar":
       return free ? `اشترِ ${o.buy} واحصل على ${o.get} مجانًا` : `اشترِ ${o.buy} واحصل على ${o.get} بخصم ${o.percent}%`;
     case "tr":
       return free ? `${o.buy} alana ${o.get} bedava` : `${o.buy} alana ${o.get} %${o.percent} indirimli`;
+    case "fr":
+      return free ? `${o.buy} achetés = ${o.get} offert${o.get > 1 ? "s" : ""}` : `${o.buy} achetés, ${o.get} à -${o.percent} %`;
     default:
       return free ? `Buy ${o.buy}, get ${o.get} free` : `Buy ${o.buy}, get ${o.get} at ${o.percent}% off`;
   }

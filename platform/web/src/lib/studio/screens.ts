@@ -2,6 +2,7 @@ import type { App } from "../data/types";
 import { yallappSignsIn } from "../hosted/sign-in-methods";
 import { siteLinkProblem } from "../links/selling";
 import { ICON_NAME } from "../pages/icons";
+import { hasLanguageSwitch } from "../pages/language-switch";
 import { withoutStaleScreenTexts, type WordForms } from "../pages/template-translations";
 import { isLanguageCode } from "../i18n/locales";
 // 130.21 The system screens' premium look.
@@ -205,6 +206,8 @@ export interface StudioScreens {
   settings?: SettingsLook | null;
   /** 258 C The academy's search on a page of its own: the line to type in at the top, then words to try; missing, the catalog's search. */
   search?: SearchLook | null;
+  /** 304 A language button on the sign-in screen: the flower shop's apps (lib/pages/language-switch.ts); only served, never saved. */
+  language_switch?: boolean;
 }
 
 /** 258 C The alerts Settings shows in its cards look (academies), in the owner's order, names and lines. */
@@ -656,12 +659,14 @@ export function signInServed(look: SignInLook, siteUrl: string | null, language:
  * (lib/pages/template-translations.ts).
  */
 export function screensConfig(
-  app: Pick<App, "section" | "backend"> & { hostedSettings?: App["hostedSettings"]; appName?: string | null; siteUrl?: string | null },
+  app: Pick<App, "section" | "backend"> & Partial<Pick<App, "appType" | "design">> & { hostedSettings?: App["hostedSettings"]; appName?: string | null; siteUrl?: string | null },
   options: { language?: string | null; words?: readonly WordForms[] } = {},
 ): { screens?: StudioScreens } {
   const stored = app.hostedSettings?.studioScreens;
   const saved = stored ? withoutStaleScreenTexts(stored, options.language, isLanguageCode, { appName: app.appName, more: options.words }) : stored;
-  if (!saved || !studioScreensOn(app)) return {};
+  if (!studioScreensOn(app)) return {};
+  const languageSwitch = app.appType !== undefined && hasLanguageSwitch({ appType: app.appType, design: app.design });
+  if (!saved) return languageSwitch ? { screens: { language_switch: true } } : {};
   const screens: StudioScreens = {};
   if (saved.sign_in) screens.sign_in = signInServed(saved.sign_in, app.siteUrl ?? null, options.language ?? null);
   if (saved.account_menu) screens.account_menu = saved.account_menu;
@@ -678,5 +683,6 @@ export function screensConfig(
   if (saved.search) screens.search = saved.search;
   // 131 The store checkout's look (131.25 its premium gift look too).
   if (saved.checkout) screens.checkout = saved.checkout;
+  if (languageSwitch) screens.language_switch = true;
   return Object.keys(screens).length ? { screens } : {};
 }
