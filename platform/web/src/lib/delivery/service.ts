@@ -286,6 +286,7 @@ export function courierJobJson(shipment: Shipment, mine: boolean) {
     recipient: { name: shipment.recipientName, phone: mine ? shipment.recipientPhone : null },
     collect: centsToDecimal(collect),
     collect_formatted: collect > 0 ? formatCents(collect, shipment.currency) : null,
+    currency: shipment.currency,
     created_at: shipment.createdAt.toISOString(),
     timeline: stagesJson(shipment.timeline),
   };

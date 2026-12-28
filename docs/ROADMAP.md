@@ -6128,12 +6128,13 @@ the clarity of the two pictures sent as examples but not their colours.
 
 | | Step | Checks |
 |---|---|---|
-| [~] | 302.1 Three directions as pictures (home, new jobs, the job with its map, in Arabic) for the owner to choose from: the road sign, the big number, the speed lines | |
-| [x] | 302.2 The courier's last 30 days from the company's server (`GET /courier/summary`): each day's deliveries, distance and cash collected, by the phone's own day; the app reads it (`CourierSummary`), and has none on an older server | `delivery-hosted.test.ts`, `courier_summary_test.dart` |
-| [ ] | 302.3 The chosen direction: colours, type, buttons, the slide to confirm, light and dark | |
-| [ ] | 302.4 Opening, signing in, the companies | |
-| [ ] | 302.5 Home, on and off duty, the new jobs | |
-| [ ] | 302.6 The job with its map and its steps | |
-| [ ] | 302.7 My jobs, the record, the cash collected | |
-| [ ] | 302.8 The account, the company's contact, the settings | |
-| [ ] | 302.9 Tests in the three languages, light and dark, large text; new store pictures, prepared and not sent | |
+| [x] | 302.1 Three directions as pictures for the owner to choose from: the road sign, the big number, the speed lines. The owner chose **the speed lines** | |
+| [x] | 302.2 The courier's last 30 days from the company's server (`GET /courier/summary`): each day's deliveries, distance and cash collected, by the phone's own day; the app reads it (`CourierSummary`), and has none on an older server. A job says its currency (`CourierJob.currency`) | `delivery-hosted.test.ts`, `courier_summary_test.dart` |
+| [x] | 302.3 The look (`courier_hub/road`): Midnight, Ivory and Ember in wide bars that drive in from the side the language starts at, as the icon's speed lines; Noto Kufi Arabic (SIL OFL, bundled) and Bricolage Grotesque; day and night; a slide to confirm; numbers that count up; still when the phone asks for no motion. It replaces the company's colours inside Yallapp Courier only | `courier_look_test.dart` |
+| [x] | 302.4 Signing in, the code, the companies, opening one | `phase104_8_courier_hub_test.dart` |
+| [x] | 302.5 "Now": the job's road on the map, where to, how far, what to collect, the jobs waiting, the week; on and off duty in the middle of the bar. The work is asked for again every minute on screen, and a new job is felt | `phase302_courier_road_test.dart` |
+| [x] | 302.6 The job: the map in the look's colours by day and by night, calling and navigating, each step slid; delivered with the cash in hand. The position stays shared after closing the job while "Now" is open | `phase302_courier_road_test.dart` |
+| [x] | 302.7 The jobs (waiting and with the courier), "My days" (today, 7 and 30 days, the finished jobs) | `phase302_courier_road_test.dart` |
+| [x] | 302.8 The account: the company and how to reach it, notifications, settings, signing out, deleting the account | `phase104_8_courier_hub_test.dart` |
+| [~] | 302.9 Tests in the three languages, light and dark, 360 px, twice the text size; new store pictures drawn from the new screens (`mobile/test/store`), not sent. Still to do: a real phone | `courier_look_test.dart` |
+| [ ] | 302.10 Later, new features for the owner to decide: what the company pays the courier per delivery, the customer's rating of the courier | |

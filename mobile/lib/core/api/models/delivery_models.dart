@@ -522,6 +522,8 @@ class CourierJob {
     this.senderPhone,
     this.recipientPhone,
     this.collectFormatted,
+    this.collect = 0,
+    this.currency,
     this.timeline = const [],
   });
 
@@ -549,6 +551,8 @@ class CourierJob {
       description: optString(package, 'description'),
       notes: optString(json, 'notes'),
       collectFormatted: optString(json, 'collect_formatted'),
+      collect: double.tryParse(optString(json, 'collect') ?? '') ?? 0,
+      currency: optString(json, 'currency'),
       timeline: listOf(json, 'timeline', ShipmentStage.fromJson),
     );
   }
@@ -571,6 +575,11 @@ class CourierJob {
 
   /// Cash to collect at the drop-off; null when paid by card.
   final String? collectFormatted;
+
+  /// 302 The same cash as a number, and its currency (null on a server from
+  /// before it).
+  final double collect;
+  final String? currency;
   final List<ShipmentStage> timeline;
 
   /// The steps the courier may take now, in order.

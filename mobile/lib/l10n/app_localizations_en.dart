@@ -14486,4 +14486,162 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shopLiveMissingMessage =>
       'It may have been removed. Have a look at the shop instead.';
+
+  @override
+  String get roadTabNow => 'Now';
+
+  @override
+  String get roadTabJobs => 'Jobs';
+
+  @override
+  String get roadTabDays => 'My days';
+
+  @override
+  String get roadHeadingTo => 'You\'re heading to';
+
+  @override
+  String get roadPickUpFrom => 'Pick up from';
+
+  @override
+  String get roadCollectCash => 'Collect in cash';
+
+  @override
+  String get roadNothingToCollect => 'Nothing to collect';
+
+  @override
+  String get roadNewJobs => 'New jobs';
+
+  @override
+  String get roadCashToday => 'Cash today';
+
+  @override
+  String get roadDeliveredToday => 'Delivered today';
+
+  @override
+  String get roadCashCollected => 'Cash collected';
+
+  @override
+  String get roadDeliveries => 'Deliveries';
+
+  @override
+  String get roadDistance => 'Distance';
+
+  @override
+  String get roadKm => 'km';
+
+  @override
+  String get roadGoOnDuty => 'Go on duty';
+
+  @override
+  String get roadOffTitle => 'You\'re off duty';
+
+  @override
+  String get roadOffMessage =>
+      'No new jobs are offered to you until you\'re back on.';
+
+  @override
+  String get roadFreeTitle => 'The road is clear';
+
+  @override
+  String get roadFreeMessage =>
+      'You have no jobs right now. A new one shows here and you get a notification.';
+
+  @override
+  String get roadMine => 'With you';
+
+  @override
+  String get roadAssignedByCompany =>
+      'Your company gives you the jobs. They show here as soon as it does.';
+
+  @override
+  String get roadNoneWaiting => 'No job is waiting for a courier now.';
+
+  @override
+  String get roadGoOnToSee => 'Go on duty to see the jobs waiting.';
+
+  @override
+  String get roadTake => 'Take the job';
+
+  @override
+  String get roadSlidePickedUp => 'Slide once picked up';
+
+  @override
+  String get roadSlideOnTheWay => 'Slide when you set off';
+
+  @override
+  String get roadSlideDelivered => 'Slide once delivered';
+
+  @override
+  String get roadCall => 'Call';
+
+  @override
+  String get roadDetails => 'Job details';
+
+  @override
+  String get roadStages => 'What happened so far';
+
+  @override
+  String get roadDone => 'Finished jobs';
+
+  @override
+  String get roadNoneDone =>
+      'Your finished jobs show here, for the last 30 days.';
+
+  @override
+  String get roadPeriodToday => 'Today';
+
+  @override
+  String get roadPeriodWeek => '7 days';
+
+  @override
+  String get roadPeriodMonth => '30 days';
+
+  @override
+  String get roadCashNote =>
+      'What customers paid you in cash, for your company. It isn\'t your pay.';
+
+  @override
+  String get roadDeliveredTitle => 'Delivered';
+
+  @override
+  String roadDeliveredCash(String amount) {
+    return 'You have $amount of your company\'s cash from this job.';
+  }
+
+  @override
+  String get roadNext => 'Carry on';
+
+  @override
+  String roadContactCompany(String company) {
+    return 'Contact $company';
+  }
+
+  @override
+  String roadMoreJobs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more jobs with you',
+      one: '1 more job with you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String roadSince(String time) {
+    return 'Since $time';
+  }
+
+  @override
+  String get roadMarkDelivered => 'Mark as delivered now?';
+
+  @override
+  String get roadMarkDeliveredMessage =>
+      'The customer is told their parcel was delivered.';
+
+  @override
+  String get roadRecenter => 'Show the whole route';
+
+  @override
+  String get roadSignInTitle => 'On the road with your companies';
 }

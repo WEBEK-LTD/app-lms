@@ -11,12 +11,15 @@ import '../../../core/l10n/language.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/palette.dart';
-import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/common.dart';
 import '../../shared/auth/country_codes.dart';
 import '../../shared/auth/otp_screen.dart' show CodeBoxes;
 import '../../shared/auth/sign_in_screen.dart';
+import '../../../core/widgets/buttons.dart' show AppBackButton;
 import '../data/courier_hub.dart';
+import '../road/road_look.dart';
+import '../road/road_shell.dart';
+import '../road/road_widgets.dart';
 
 /// 104.8.4 A page of Yallapp's website in the language in use.
 String hubWebsitePage(String siteUrl, String path, String language) =>
@@ -112,52 +115,80 @@ class _HubSignInScreenState extends ConsumerState<HubSignInScreen> {
     final l10n = context.l10n;
     final build = ref.watch(appEnvironmentProvider).build;
     final language = ref.watch(appLanguageProvider);
-    return Scaffold(
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minHeight: constraints.maxHeight - 56,
-              ),
-              child: IntrinsicHeight(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Row(
+    final road = Road.of(context);
+    final tall = MediaQuery.sizeOf(context).height;
+    return RoadBarOver(
+      scene: true,
+      child: Scaffold(
+        backgroundColor: road.ground,
+        body: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // 302 The icon's lines running, the name, and what the
+              // app is for.
+              RoadScene(
+                height: (tall * 0.38).clamp(250, 360),
+                moving: true,
+                mark: true,
+                child: Align(
+                  alignment: AlignmentDirectional.bottomStart,
+                  child: Padding(
+                    padding: EdgeInsetsDirectional.fromSTEB(
+                      22,
+                      (tall * 0.38).clamp(250, 360) * 0.62,
+                      22,
+                      20,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        SignInLogo(url: build.logoUrl, name: build.appName),
-                        const SizedBox(width: 12),
-                        Expanded(
+                        Text(
+                          build.appName,
+                          style: TextStyle(
+                            fontSize: 17,
+                            height: 1.5,
+                            fontWeight: FontWeight.w700,
+                            color: Road.night.soft,
+                          ),
+                        ),
+                        Semantics(
+                          header: true,
                           child: Text(
-                            build.appName,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
+                            l10n.roadSignInTitle,
                             style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                              color: p.text,
+                              fontSize: 27,
+                              height: 1.4,
+                              fontWeight: FontWeight.w800,
+                              color: Road.night.ink,
                             ),
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 56),
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        l10n.welcome,
-                        style: Theme.of(context).textTheme.displaySmall,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                  20,
+                  22,
+                  20,
+                  20 + MediaQuery.paddingOf(context).bottom,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
                     Text(
                       l10n.hubSignInIntro,
-                      style: Theme.of(context).textTheme.bodyLarge
-                          ?.copyWith(color: p.textSecondary),
+                      style: TextStyle(
+                        fontSize: 16,
+                        height: 1.6,
+                        color: road.soft,
+                      ),
                     ),
-                    const SizedBox(height: 32),
+                    const SizedBox(height: 20),
                     Semantics(
                       label: l10n.signInMethodLabel,
                       container: true,
@@ -221,13 +252,13 @@ class _HubSignInScreenState extends ConsumerState<HubSignInScreen> {
                       const SizedBox(height: 10),
                       InlineError(_error!),
                     ],
-                    const SizedBox(height: 32),
-                    PrimaryButton(
+                    const SizedBox(height: 22),
+                    RoadButton(
+                      key: const ValueKey('hub-send-code'),
                       label: l10n.sendCode,
                       loading: _sending,
                       onPressed: _valid ? _send : null,
                     ),
-                    const Spacer(),
                     const SizedBox(height: 24),
                     LegalLine(
                       terms: hubWebsitePage(build.siteUrl, '/terms', language),
@@ -240,7 +271,7 @@ class _HubSignInScreenState extends ConsumerState<HubSignInScreen> {
                   ],
                 ),
               ),
-            ),
+            ],
           ),
         ),
       ),
@@ -491,7 +522,7 @@ class _HubCodeScreenState extends ConsumerState<HubCodeScreen> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-              child: PrimaryButton(
+              child: RoadButton(
                 label: l10n.verifyAndSignIn,
                 loading: _verifying,
                 onPressed: _code.text.length == _length ? _verify : null,

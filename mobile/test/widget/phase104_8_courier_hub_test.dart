@@ -306,7 +306,7 @@ void main() {
   ) async {
     final hub = _Hub(companies: [_swift, _nile], signedIn: false);
     await hub.pump(tester);
-    expect(find.text('Welcome'), findsOneWidget);
+    expect(find.text('On the road with your companies'), findsOneWidget);
     expect(
       find.text(
         'Sign in with the mobile number or email address the company you '
@@ -393,7 +393,7 @@ void main() {
     // The company's courier screens, with its name at the top.
     expect(find.byKey(const ValueKey('hub-company-bar')), findsOneWidget);
     expect(find.text('Swift Parcels'), findsOneWidget);
-    expect(find.text('Courier'), findsWidgets);
+    expect(find.text('Now'), findsWidgets);
     expect(hub.companyApi('app-swift').count('getCourier'), greaterThan(0));
     // Only one company: nothing to switch to on the bar.
     expect(find.byKey(const ValueKey('hub-switch-company')), findsNothing);
@@ -552,7 +552,7 @@ void main() {
     expect(await hub.store('app-nile').read(), isNull);
     // The company's own sign-out was not used: Yallapp Courier's ends it.
     expect(hub.companyApi('app-nile').count('logout'), 0);
-    expect(find.text('Welcome'), findsOneWidget);
+    expect(find.text('On the road with your companies'), findsOneWidget);
   });
 
   testWidgets('a company that ends the session sends the courier back', (
@@ -589,6 +589,12 @@ void main() {
     await _settle(tester);
     final delete = find.byKey(const ValueKey('account-hub-delete'));
     await tester.scrollUntilVisible(delete, 200);
+    // 302 To the end of the page, clear of the bar's round switch.
+    await tester.drag(
+      find.byKey(const ValueKey('road-account')),
+      const Offset(0, -400),
+    );
+    await _settle(tester);
     await tester.tap(delete);
     await _settle(tester);
     // It says what happens, before anything does.
@@ -621,7 +627,7 @@ void main() {
     expect(await hub.store('app-swift').read(), isNull);
     // The company's own account deletion was not used.
     expect(hub.companyApi('app-swift').count('deleteMe'), 0);
-    expect(find.text('Welcome'), findsOneWidget);
+    expect(find.text('On the road with your companies'), findsOneWidget);
   });
 
   testWidgets('the account can be deleted without any company', (tester) async {

@@ -21,6 +21,8 @@ import '../../../core/routing/app_router.dart';
 import '../../../core/services/crash_reporter.dart';
 import '../../../core/services/push_service.dart';
 import '../../../core/storage/local_settings.dart';
+import '../../../core/theme/app_look.dart';
+import '../road/road_look.dart';
 import 'courier_hub_api.dart';
 
 /// 104.8.4 Where Yallapp Courier keeps its own session.
@@ -419,6 +421,11 @@ class CourierHub extends Notifier<HubState> {
           _companyEnvironment(env, company),
         ),
         tokenStoreProvider.overrideWithValue(store),
+        // 302 Yallapp Courier's own look in every company, not the
+        // company's: its name and logo say whose jobs they are.
+        appLookProvider.overrideWith(
+          (ref) => RoadLook(language: ref.watch(appLanguageProvider)),
+        ),
         pushServiceProvider.overrideWithValue(companyPush),
         crashReporterProvider.overrideWithValue(
           ref.read(crashReporterProvider),

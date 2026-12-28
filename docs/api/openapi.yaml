@@ -22006,6 +22006,7 @@ components:
             phone: { type: [string, 'null'] }
         collect: { type: string, description: 'Cash to collect at the drop-off, as a decimal string; "0.00" when paid by card.', example: '85.00' }
         collect_formatted: { type: [string, 'null'], description: 'Null when there is nothing to collect.' }
+        currency: { type: string, description: "(302) The currency of `collect`, ISO 4217. Missing on older servers.", example: EGP }
         created_at: { type: string, format: date-time }
         timeline:
           type: array
