@@ -11,6 +11,7 @@ import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
 import { isBuiltInLanguage, isRtl, localeInfo } from "@/lib/i18n/locales";
 import { contentRows, interfaceRows, progress } from "@/lib/i18n/translations";
+import { alsoByYallapp } from "@/lib/pages/language-switch";
 import { hasUnpublishedChanges, loadLayout } from "@/lib/pages/layout";
 import { draftPreviewSupported } from "@/lib/preview/config";
 import { lowestPlanWith } from "@/lib/plans";
@@ -41,6 +42,7 @@ export default async function LanguagesPage({ searchParams }: PageProps<"/dashbo
       </KitPage>
     );
   }
+  const also = alsoByYallapp(app);
   const store = await getStore();
   const now = new Date();
   const record = await loadLayout(store, app, now);
@@ -68,9 +70,10 @@ export default async function LanguagesPage({ searchParams }: PageProps<"/dashbo
     <KitPage>
       <LanguagesEditor
         languages={{ default: languages.default, available: languages.available }}
-        lang={{ code: lang, name: languageName(lang), rtl: isRtl(lang), builtIn: isBuiltInLanguage(lang), isDefault: lang === languages.default }}
+        lang={{ code: lang, name: languageName(lang), rtl: isRtl(lang), builtIn: isBuiltInLanguage(lang) || also.includes(lang), isDefault: lang === languages.default }}
         defaultName={languageName(languages.default)}
         main={main ? { code: dashLang, name: languageName(dashLang), languages: main.languages, dropped: main.dropped ? languageName(main.dropped) : null } : null}
+        alsoByYallapp={also}
         rows={rows}
         summaries={summaries}
         published={record.published?.version ?? null}

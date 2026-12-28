@@ -25,6 +25,7 @@ export function LanguageList({
   max,
   idPrefix = "languages",
   look = "card",
+  alsoByYallapp = [],
 }: {
   languages: Languages;
   /** `defaultTo`: the default changed to this language (the parent moves the texts). */
@@ -35,6 +36,8 @@ export function LanguageList({
   idPrefix?: string;
   /** 132.137 "kit": the Languages page's premium look (rows on hairlines, pills); Pages & look keeps its cards. */
   look?: "card" | "kit";
+  /** 304 Languages Yallapp translates for this app besides its three: French in the flower shop's apps. */
+  alsoByYallapp?: readonly string[];
 }) {
   const premium = look === "kit";
   const Pill = premium ? KitStatus : Badge;
@@ -95,7 +98,7 @@ export function LanguageList({
                 <span className="flex flex-wrap gap-1.5">
                   {isDefault ? <Pill tone="info">{t("languages.default")}</Pill> : null}
                   {isRtl(code) ? <Pill tone="neutral">{t("languages.rtl")}</Pill> : null}
-                  {isBuiltInLanguage(code) ? <Pill tone="success">{t("languages.byYallapp")}</Pill> : <Pill tone="warn">{t("languages.youTranslate")}</Pill>}
+                  {isBuiltInLanguage(code) || alsoByYallapp.includes(code) ? <Pill tone="success">{t("languages.byYallapp")}</Pill> : <Pill tone="warn">{t("languages.youTranslate")}</Pill>}
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-2">

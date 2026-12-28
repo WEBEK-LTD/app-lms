@@ -19,6 +19,11 @@ export function hasLanguageSwitch(app: Pick<App, "appType"> & Partial<Pick<App, 
   return app.appType === "store" && FLOWER_LOOKS.test(app.design ?? "");
 }
 
+/** 304 The languages Yallapp translates this app into besides its three: French in the flower shop's apps, so far. */
+export function alsoByYallapp(app: Parameters<typeof hasLanguageSwitch>[0]): readonly string[] {
+  return hasLanguageSwitch(app) ? ["fr"] : [];
+}
+
 /** `Config.screens` with the sign-in screen's button, in the flower shop's apps. */
 export function withLanguageButton(config: { screens?: StudioScreens }, app: Parameters<typeof hasLanguageSwitch>[0]): { screens?: StudioScreens } {
   return hasLanguageSwitch(app) ? { screens: { ...config.screens, language_switch: true } } : config;
