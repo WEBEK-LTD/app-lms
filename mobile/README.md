@@ -53,6 +53,8 @@ mobile/
       courier_hub/           104.8.4 Yallapp Courier (build config courier_hub):
                              its sign-in, the companies, then a company's
                              courier screens (delivery/) on its hosted API
+                             302 its own look and screens in road/; a client's own
+                             courier app keeps delivery/'s
       shared/pages/          dashboard pages from /pages: one renderer for
                              every block in every template
   test/                      unit and widget tests with a fake API

@@ -426,6 +426,78 @@ class CourierProfile {
   final int deliveredToday;
 }
 
+/// 302 One of the courier's days (`CourierSummary.days`).
+class CourierDay {
+  const CourierDay({
+    required this.date,
+    this.delivered = 0,
+    this.distanceKm = 0,
+    this.collected = 0,
+  });
+
+  /// The date alone: midnight UTC of the courier's own day.
+  final DateTime date;
+  final int delivered;
+  final double distanceKm;
+
+  /// Cash paid at the drop-off, in the summary's currency.
+  final double collected;
+}
+
+/// 302 The courier's last 30 days: what was delivered and the cash
+/// collected. Not what the company pays the courier, which nobody tells
+/// the app.
+class CourierSummary {
+  const CourierSummary({
+    required this.currency,
+    required this.today,
+    this.days = const [],
+  });
+
+  factory CourierSummary.fromJson(Json json) => CourierSummary(
+    currency: reqString(json, 'currency'),
+    today: _date(reqString(json, 'today')),
+    days: listOf(
+      json,
+      'days',
+      (d) => CourierDay(
+        date: _date(reqString(d, 'date')),
+        delivered: intOr(d, 'delivered', 0),
+        distanceKm: optDouble(d, 'distance_km') ?? 0,
+        collected: double.tryParse(optString(d, 'collected') ?? '') ?? 0,
+      ),
+    ),
+  );
+
+  static DateTime _date(String value) => DateTime.parse('${value}T00:00:00Z');
+
+  final String currency;
+  final DateTime today;
+
+  /// The days with a delivery, newest first.
+  final List<CourierDay> days;
+
+  /// The last [count] days, oldest first, today last, the empty ones too.
+  List<CourierDay> lastDays(int count) => [
+    for (var back = count - 1; back >= 0; back--)
+      days.firstWhere(
+        (d) => d.date == today.subtract(Duration(days: back)),
+        orElse: () => CourierDay(date: today.subtract(Duration(days: back))),
+      ),
+  ];
+
+  /// The last [count] days together.
+  CourierDay total(int count) {
+    final all = lastDays(count);
+    return CourierDay(
+      date: all.first.date,
+      delivered: all.fold(0, (sum, d) => sum + d.delivered),
+      distanceKm: all.fold(0, (sum, d) => sum + d.distanceKm),
+      collected: all.fold(0, (sum, d) => sum + d.collected),
+    );
+  }
+}
+
 enum JobScope { active, available, done }
 
 /// A courier's next steps from a stage; `released` gives the job back.
@@ -450,6 +522,8 @@ class CourierJob {
     this.senderPhone,
     this.recipientPhone,
     this.collectFormatted,
+    this.collect = 0,
+    this.currency,
     this.timeline = const [],
   });
 
@@ -477,6 +551,8 @@ class CourierJob {
       description: optString(package, 'description'),
       notes: optString(json, 'notes'),
       collectFormatted: optString(json, 'collect_formatted'),
+      collect: double.tryParse(optString(json, 'collect') ?? '') ?? 0,
+      currency: optString(json, 'currency'),
       timeline: listOf(json, 'timeline', ShipmentStage.fromJson),
     );
   }
@@ -499,6 +575,11 @@ class CourierJob {
 
   /// Cash to collect at the drop-off; null when paid by card.
   final String? collectFormatted;
+
+  /// 302 The same cash as a number, and its currency (null on a server from
+  /// before it).
+  final double collect;
+  final String? currency;
   final List<ShipmentStage> timeline;
 
   /// The steps the courier may take now, in order.

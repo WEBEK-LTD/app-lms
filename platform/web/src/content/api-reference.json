@@ -1627,6 +1627,14 @@
           "access": "signed-in"
         },
         {
+          "id": "getCourierSummary",
+          "method": "GET",
+          "path": "/courier/summary",
+          "summary": "The courier's work, day by day",
+          "description": "(302) What the courier delivered on each of the last 30 days, today included, newest first: the deliveries, their distance and the cash collected at the drop-off. A day without a delivery isn't listed. It is what customers paid, not what the company pays the courier, which Yallapp doesn't know. Missing on older servers (404).",
+          "access": "signed-in"
+        },
+        {
           "id": "listCourierJobs",
           "method": "GET",
           "path": "/courier/jobs",

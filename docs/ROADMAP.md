@@ -5641,7 +5641,7 @@ The owner (14 December 2026): cache the slow pages. The public pages made per re
 | [x] | 270.4 The designers' pages and the market answered in about 4 s when Netlify's copy had to be made again (the live SEO check, 20-22 Dec: `/designers/yallapp` in English, Arabic and Turkish slow three days running, 4.1 s again on a second fetch; 1.6 s from the cache): every read made Yallapp's 61 own designs (about half a second the first time in a process) and checked them in the database before the page, and a designer's page read the whole market twice (once for its title). Now the check waits only on a database that has none of them yet; otherwise it runs after the answer (`after`), at most once in ten minutes for each store, and the title reuses the page's read. On the live site, before and after the deploy of 24 December (the middle one of three visits, each to a page made again): a designer 2.1 s, now 1.7; the market the same, 1.7 and 1.6 | `phase270-house-check.test.ts`; the market and house-template tests |
 | [x] | 270.5 On a new database, Yallapp's own templates showed up to ten minutes after the demo account was made: a read of the market before it had marked them as checked. Now nothing is trusted until they are there. The live site has had them all along; it showed in a browser test run on its own | `phase270-house-check.test.ts` |
 | [x] | 270.6 The pages Next.js makes ahead of time (the documentation, the solutions, the comparisons, contact, features and the like: 327 addresses in the three languages) waited for the server at nearly every visit that came more than five minutes after the last one: 0.2 to 1 s, and 4 to 7 s when it had to start (the live SEO check of 25 December: 10 of 627 pages at 3.8 s and more, all of them these; 0.7 to 1.5 s when fetched again). Next.js answered such a visit with the old page, marked stale, and Netlify's runtime tells its cache to keep nothing of a stale answer. Now a page older than five minutes is made again before it's answered (`expireTime`), and Netlify's cache keeps it from that first visit (`CDN-Cache-Control` on `KEPT_PAGES`, `lib/geo-vary.ts`): served at once from then on, made again in the background once it's five minutes old, even after a week without a visit. Tried with Netlify's own runtime on this build, its saved pages made older by hand: all 327 kept at the first visit after a deploy, ten minutes later and when Netlify renews its copy, each answering 200 though the database never answered; no copy of the documentation's search | `phase270-kept-pages.test.ts` |
-| [ ] | 270.7 270.6 on the live site after its deploy: every page of the sitemap visited twice, six minutes apart; the second time none waits for the server | — |
+| [x] | 270.7 270.6 on the live site after its deploy of 28 December: all 627 pages of the sitemap visited again and again. A page past its five minutes is served at once from the kept copy and made again behind the visitor (12 of 12 looked at one by one). A deploy empties the kept pages, and each of the network's cache copies fills with its own first visit, so it settles over the first half hour | the slowest page: 9.3 s right after the deploy, 8.6 s a quarter of an hour later, 2.5 s after half an hour; half of the pages in 0.26 s, 90% in 0.92 s; `seo-live-check.mjs`: 627 of 627 without a fault |
 
 ## Phase 271: The in-app browser without the site's address
 
@@ -6199,3 +6199,32 @@ How it works:
 | [x] | 301.6 The app: the inbox, a conversation, writing, mailboxes, templates, notifications | the same; not yet on a real phone |
 | [x] | 301.7 The stores' review notes (not sent), the contract, the documentation. What's new and the version wait for the release | `test_business_store.py`, redocly |
 | [ ] | 301.8 On the live site: that the server reaches port 993, and how long a check takes; Gmail, Yandex and Zoho with real accounts | |
+
+## Phase 302: Yallapp Courier's new design
+
+The owner's request (28 December): a completely new inside for Yallapp
+Courier, tidy and premium, unlike the old screens and every template, with
+the clarity of the two pictures sent as examples but not their colours.
+
+- **Only true things.** A screen is built where the platform has the data or
+  the action. The companies' delivery projects know the jobs, their stages,
+  the distance and the cash to collect; not what a company pays its courier,
+  a rating of the courier or their papers.
+- **Yallapp Courier only.** A client's own courier app keeps today's screens
+  (`modules/delivery`) until the owner says otherwise.
+- **For the road**: one thing leads on each screen, large numbers and touch
+  targets, the main action at the bottom; light and dark; English, Arabic and
+  Turkish; text up to 200%; 360 px wide phones; "reduce motion".
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 302.1 Three directions as pictures for the owner to choose from: the road sign, the big number, the speed lines. The owner chose **the speed lines** | |
+| [x] | 302.2 The courier's last 30 days from the company's server (`GET /courier/summary`): each day's deliveries, distance and cash collected, by the phone's own day; the app reads it (`CourierSummary`), and has none on an older server. A job says its currency (`CourierJob.currency`) | `delivery-hosted.test.ts`, `courier_summary_test.dart` |
+| [x] | 302.3 The look (`courier_hub/road`): Midnight, Ivory and Ember in wide bars that drive in from the side the language starts at, as the icon's speed lines; Noto Kufi Arabic (SIL OFL, bundled) and Bricolage Grotesque; day and night; a slide to confirm; numbers that count up; still when the phone asks for no motion. It replaces the company's colours inside Yallapp Courier only | `courier_look_test.dart` |
+| [x] | 302.4 Signing in, the code, the companies, opening one | `phase104_8_courier_hub_test.dart` |
+| [x] | 302.5 "Now": the job's road on the map, where to, how far, what to collect, the jobs waiting, the week; on and off duty in the middle of the bar. The work is asked for again every minute on screen, and a new job is felt | `phase302_courier_road_test.dart` |
+| [x] | 302.6 The job: the map in the look's colours by day and by night, calling and navigating, each step slid; delivered with the cash in hand. The position stays shared after closing the job while "Now" is open | `phase302_courier_road_test.dart` |
+| [x] | 302.7 The jobs (waiting and with the courier), "My days" (today, 7 and 30 days, the finished jobs) | `phase302_courier_road_test.dart` |
+| [x] | 302.8 The account: the company and how to reach it, notifications, settings, signing out, deleting the account | `phase104_8_courier_hub_test.dart` |
+| [~] | 302.9 Tests in the three languages, light and dark, 360 px, twice the text size; new store pictures drawn from the new screens (`mobile/test/store`), not sent. Still to do: a real phone | `courier_look_test.dart` |
+| [ ] | 302.10 Later, new features for the owner to decide: what the company pays the courier per delivery, the customer's rating of the courier | |

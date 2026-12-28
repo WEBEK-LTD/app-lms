@@ -18,6 +18,8 @@ import '../../core/widgets/app_nav_bar.dart';
 import '../../core/widgets/buttons.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/keyboard.dart';
+import '../courier_hub/data/courier_hub.dart' show courierHubLinkProvider;
+import '../courier_hub/road/road_shell.dart' show RoadShell;
 import '../chat/chat_routes.dart';
 import '../chat/data/chat_providers.dart';
 import '../lms/lesson/embeds/embed_fullscreen_screen.dart';
@@ -450,6 +452,10 @@ class MainShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // 302 Yallapp Courier's bar, with on and off duty in it.
+    if (ref.watch(courierHubLinkProvider) != null) {
+      return RoadShell(shell: shell);
+    }
     final template = ref.watch(appLookProvider).template;
     final tabs = ref.watch(shellTabsProvider);
     final counts = {

@@ -7,10 +7,10 @@ import '../../core/l10n/l10n.dart';
 import '../../core/l10n/language.dart';
 import '../../core/providers.dart';
 import '../../core/storage/local_settings.dart';
-import '../../core/theme/app_look.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
 import 'data/courier_hub.dart';
+import 'road/road_look.dart';
 import 'screens/companies_screen.dart';
 import 'screens/hub_sign_in_screen.dart';
 
@@ -59,7 +59,8 @@ class _HubAppState extends ConsumerState<_HubApp> {
     final settings = ref.watch(localSettingsProvider);
     final language = ref.watch(appLanguageProvider);
     final direction = ref.watch(appTextDirectionProvider);
-    final look = AppLook.resolve(env.build, null);
+    // 302 The same look before a company is open and inside it.
+    final look = RoadLook(language: language);
     setCurrentLanguage(language, null);
     final state = widget.state;
     final Widget home = switch (state) {

@@ -13,6 +13,7 @@ import {
   COURIER_STEPS,
   courierJobJson,
   courierJson,
+  courierSummaryJson,
   courierWho,
   deliveryConfig,
   deliveryServiceJson,
@@ -55,6 +56,8 @@ const jobNotFound = () => error(404, "not_found", "Job not found.");
 const notCourier = () => error(403, "not_courier", "This account isn't one of our couriers.");
 /** Couriers check their jobs often: the "done" list goes back this far. */
 const DONE_DAYS = 30;
+/** 302 How many days the courier's summary has, today included. */
+const SUMMARY_DAYS = 30;
 /** At most one position every this many seconds is kept. */
 const LOCATION_SECONDS = 5;
 
@@ -108,6 +111,8 @@ export class DeliveryConnector implements Connector {
         return this.courierMe(request);
       case "PATCH /courier/me":
         return this.duty(request);
+      case "GET /courier/summary":
+        return this.summary(request);
       case "GET /courier/jobs":
         return this.jobs(request);
       case "PUT /courier/location":
@@ -308,6 +313,24 @@ export class DeliveryConnector implements Connector {
       status: 200,
       body: courierJson(courier, await this.settings(), await this.deliveredToday(courier, request.now)),
     }));
+  }
+
+  /** 302 The last days' deliveries and the cash collected, by the courier's own day. */
+  private summary(request: ConnectorRequest): Promise<ConnectorResult> {
+    return this.withCourier(request, async (courier) => {
+      const asked = Number(request.query.get("utc_offset") ?? 0);
+      const offset = Number.isInteger(asked) && Math.abs(asked) <= 840 ? asked : 0;
+      // A delivered shipment never changes stage again, so it was updated on or after its delivery.
+      const updatedSince = new Date(request.now.getTime() - (SUMMARY_DAYS + 1) * 86_400_000);
+      const query = { appId: this.deps.app.id, courierId: courier.id, statuses: ["delivered" as const], updatedSince, order: "newest" as const, limit: 500 };
+      const shipments: Shipment[] = [];
+      for (;;) {
+        const page = await this.deps.store.listShipments({ ...query, offset: shipments.length });
+        shipments.push(...page.items);
+        if (page.items.length < query.limit) break;
+      }
+      return { status: 200, body: courierSummaryJson(shipments, { currency: (await this.settings()).currency, offsetMinutes: offset, days: SUMMARY_DAYS, now: request.now }) };
+    });
   }
 
   private duty(request: ConnectorRequest): Promise<ConnectorResult> {
