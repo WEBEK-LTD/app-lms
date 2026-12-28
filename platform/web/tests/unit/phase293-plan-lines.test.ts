@@ -264,7 +264,7 @@ describe("293 each card says a thing once", () => {
         // What the plan doesn't include is never among what it does.
         for (const missing of missingChoices(lang, plans[id])) expect(lines, `${id} ${lang}`).not.toContain(missing);
       }
-    expect(missingChoices("en", plans.studio_1)).toContain("Ride hailing");
+    expect(missingChoices("en", plans.studio_1)).toContain("Rides and taxis");
     // Without the iOS app, the card says so.
     const android = plansWith({ studio_1: keptEdit("studio_1", { features: studio(["market"]) }) }).studio_1;
     expect(texts("en", android)[1]).toBe("Android");
