@@ -266,7 +266,7 @@ describe("208 Lujain, the clothes shop's demo", () => {
       const dresses = categories.find((c) => c.name === "Dresses")!;
       expect(categories.find((c) => c.name === "Midi dresses")?.parentId).toBe(dresses.id);
       expect(dresses.parentId ?? null).toBeNull();
-      expect(dresses.names).toEqual({ ar: "فساتين", tr: "Elbiseler" });
+      expect(dresses.names).toEqual({ ar: "فساتين", tr: "Elbiseler", fr: "Robes" });
       expect(await store.listCatalogProducts(app.id)).toHaveLength(CLOTHES_PRODUCTS.length);
     });
 
