@@ -306,7 +306,7 @@ export const TR_MARKETING: MarketingTranslation = {
     "Ride hailing": "Yolcu taşıma",
     "Live taxi on the map": "Haritada canlı taksi",
     School: "Okul",
-    "Academy with many teachers": "Çok eğitmenli akademi",
+    "Academy with many teachers": "Çok öğretmenli akademi",
     "Premium academy": "Premium akademi",
     "Flower shop": "Çiçekçi",
     // 299.2 The shop types' demos on /demo/studio, as the Studio menu names their apps (i18n/messages nav.story*).

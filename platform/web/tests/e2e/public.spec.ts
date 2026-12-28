@@ -109,7 +109,8 @@ test("the landing page has the plans, the steps and the full footer", async ({ p
   const plans = page.getByRole("list", { name: "Plans" });
   for (const name of ["Starter", "Growth", "Pro", "Business"]) {
     await expect(plans.getByRole("heading", { level: 3, name, exact: true })).toBeVisible();
-    await expect(plans.getByRole("link", { name: `Start with ${name}` })).toHaveAttribute("href", "/sign-up");
+    // 299.18 The plan goes with the visitor to the sign-up.
+    await expect(plans.getByRole("link", { name: `Start with ${name}` })).toHaveAttribute("href", new RegExp(`^/sign-up\\?plan=${name.toLowerCase()}(&period=\\w+)?$`));
   }
   await expect(plans.locator('[data-plan="growth"]')).toContainText("Most popular");
   await expect(plans.locator('[data-plan="starter"]')).toContainText("On request");

@@ -7,6 +7,7 @@ import { PhoneFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { CheckList, ContactBand, MoreLink } from "@/components/marketing";
+import { MarkdownBlocks } from "@/components/markdown";
 import { getSiteContent } from "@/lib/content/get";
 import { studioPlanChoices } from "@/components/studio-marketing";
 import { cleanLimitDefs, lifetimeNoteOf, planPriceOf, plansForSale, type ComparisonValue, type PlanInfo, type PriceView } from "@/lib/plans";
@@ -19,7 +20,8 @@ import { effectivePlans } from "@/lib/entitlements";
 import { getContact } from "@/lib/contact";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { visitorPriceView } from "@/lib/billing/display";
-import { planFor, screenAltFor } from "@/lib/marketing-lang";
+import { faqAnswer, planFor, screenAltFor } from "@/lib/marketing-lang";
+import { parseMarkdown } from "@/lib/content/markdown";
 import { comparisonRowsFor } from "@/lib/plan-rows";
 import { screenSrc, type AppScreen } from "@/lib/marketing";
 import { formatMessage, formatNumber, messagesFor, type Lang } from "@/i18n";
@@ -701,7 +703,19 @@ export async function PricingDifferences({ lang, w, params }: PageSectionProps) 
   );
 }
 
-/** 154 A few questions, answered with the page's own notes; lifetime's when a plan is sold for life. */
+/** 299.18 What people ask before they pay: the FAQ's own questions and answers, by their English question. */
+const MONEY_QUESTIONS = [
+  { id: "pay", field: "qPay", question: "How do I pay?" },
+  { id: "ends", field: "qEnds", question: "What happens when my plan ends?" },
+  { id: "cancel", field: "qCancel", question: "Can I cancel?" },
+];
+
+/**
+ * 154 A few questions, answered with the page's own notes; lifetime's when a
+ * plan is sold for life. 299.18 First how to pay, what happens when a plan
+ * ends (it renews, or the app is paused) and how to cancel: nothing on the
+ * page said it.
+ */
 export async function PricingFaq({ lang, w, params }: PageSectionProps) {
   const { contact, extras, lifetime } = await pricingData(lang, askedPeriod(params));
   const m = messagesFor(lang).pricing;
@@ -709,11 +723,17 @@ export async function PricingFaq({ lang, w, params }: PageSectionProps) {
   const lp = (path: string) => localePath(lang, path);
   const strong = { b: (chunk: string) => <strong>{chunk}</strong> };
   const refund = (chunk: string) => <Link href={lp("/refund")}>{chunk}</Link>;
+  const money = MONEY_QUESTIONS.flatMap(({ id, field, question }) => {
+    const answer = faqAnswer(lang, question);
+    return answer ? [{ id, q: w(field), a: <MarkdownBlocks blocks={parseMarkdown(answer)} lang={lang} /> }] : [];
+  });
+  const note = (chunk: ReactNode) => <p>{chunk}</p>;
   const faq: { id: string; q: ReactNode; a: ReactNode }[] = [
-    ...(lifetime ? [{ id: "lifetime", q: w("qLifetime"), a: lifetimeNoteOf(extras?.value, lang) ?? pl.lifetimeNote }] : []),
-    { id: "change", q: w("qChange"), a: answerOf(lang, m.changing, strong) },
-    { id: "fees", q: w("qFees"), a: richText(m.fees, { link: refund }) },
-    { id: "users", q: w("qUsers"), a: answerOf(lang, m.users, strong) },
+    ...money,
+    ...(lifetime ? [{ id: "lifetime", q: w("qLifetime"), a: note(lifetimeNoteOf(extras?.value, lang) ?? pl.lifetimeNote) }] : []),
+    { id: "change", q: w("qChange"), a: note(answerOf(lang, m.changing, strong)) },
+    { id: "fees", q: w("qFees"), a: note(richText(m.fees, { link: refund })) },
+    { id: "users", q: w("qUsers"), a: note(answerOf(lang, m.users, strong)) },
   ];
   return (
     <section aria-labelledby="pricing-faq-title" className="pr-wrap pr-faq" data-pricing-faq="">
@@ -732,7 +752,7 @@ export async function PricingFaq({ lang, w, params }: PageSectionProps) {
               <span>{item.q}</span>
               <Icon name="expand_more" size={22} />
             </summary>
-            <p>{item.a}</p>
+            {item.a}
           </details>
         ))}
       </div>
@@ -776,7 +796,7 @@ export async function pricingWords(lang: Lang): Promise<Record<string, Record<st
     pricingPlans: { periodHint: m.periodHint, studioTitle: s.plansTitle, studioText: s.plansText, studioLink: s.homeLink, regularTitle: s.pricingRegular, regularText: s.pricingRegularText, compareLink: m.compareTitle },
     pricingAbout: { title: m.aboutTitle, text: m.aboutText, studioIntro: s.intro, studioSuits: m.studioWhoText, appIntro: m.appIntro, appSuits: m.appWhoText },
     pricingDifferences: { title: s.diffTitle, text: s.diffText, compareTitle: m.compareTitle, compareText: m.compareAllText },
-    pricingFaq: { eyebrow: all.nav.faq, title: all.nav.faqText, whatsapp: all.common.talkWhatsApp, qLifetime: m.faqLifetime, qChange: m.faqChange, qFees: m.faqFees, qUsers: m.faqUsers },
+    pricingFaq: { eyebrow: all.nav.faq, title: all.nav.faqText, whatsapp: all.common.talkWhatsApp, qPay: m.faqPay, qEnds: m.faqEnds, qCancel: m.faqCancel, qLifetime: m.faqLifetime, qChange: m.faqChange, qFees: m.faqFees, qUsers: m.faqUsers },
     pricingContact: { title: band.title ?? "", text: band.text ?? "" },
   };
 }

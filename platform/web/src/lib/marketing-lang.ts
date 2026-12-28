@@ -192,6 +192,15 @@ export function faqFor(lang: Lang): FaqGroup[] {
   return t.faq.map((g) => ({ ...g, items: g.items.map((item) => ({ ...item, a: fillIn(item.a, (name, all) => values[name] ?? all) })) }));
 }
 
+/** 299.18 One of the FAQ's built-in answers (Markdown) in a language, by its English question; null when the question isn't there any more. */
+export function faqAnswer(lang: Lang, question: string): string | null {
+  for (const [at, group] of FAQ.entries()) {
+    const n = group.items.findIndex((item) => item.q === question);
+    if (n >= 0) return faqFor(lang)[at]?.items[n]?.a ?? null;
+  }
+  return null;
+}
+
 export function screenAltFor(lang: Lang): Record<AppScreen | DashboardScreen, string> {
   return translation(lang)?.screenAlt ?? SCREEN_ALT;
 }

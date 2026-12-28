@@ -9,6 +9,7 @@ import type { IconName } from "@/components/icon-names";
 import { CurrencyNote, periodUnitFor, planLimitLinesFor, planPriceFor, planStoresLineFor, Price, storageText, withPrice } from "@/components/plan-cards";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { blackFridayCopyFor } from "@/content/occasions";
+import { signUpWithPlan } from "@/lib/billing/chosen-plan";
 import { formatMoney } from "@/lib/billing/prices";
 import { visitorPriceView } from "@/lib/billing/display";
 import { getContact, type Contact } from "@/lib/contact";
@@ -559,8 +560,8 @@ function PlanCard({ lang, t, plan, price, on, family, percent }: { lang: Lang; t
           </ul>
         ) : null}
         <AccountLink
-          href={localePath(lang, "/sign-up")}
-          signedInHref={family === "studio" ? "/studio" : "/dashboard/license#change-plan"}
+          href={signUpWithPlan(lang, { plan: plan.id })}
+          signedInHref={family === "studio" ? "/studio" : `/dashboard/license?plan=${plan.id}#change-plan`}
           signedIn={formatMessage(lang, m.choose, { plan: plan.name })}
           className={`bf-btn ${featured ? "bf-btn-gold" : "bf-btn-line"} bf-plan-cta`}
         >

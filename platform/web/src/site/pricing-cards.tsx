@@ -6,12 +6,13 @@ import { planAmounts, planLimitLinesFor, planPriceFor, planStoresLineFor, Price,
 import { pagesText, studioCardLines } from "@/components/studio-marketing";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import type { Contact } from "@/lib/contact";
+import { signUpWithPlan } from "@/lib/billing/chosen-plan";
 import { periodPrices } from "@/lib/billing/period-prices";
 import type { PeriodKey } from "@/lib/billing/periods";
 import { hasFeature, planStores, type PlanInfo, type PriceView } from "@/lib/plans";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
-import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
+import { studioPlanLine } from "./studio-plan-line";
 
 /**
  * 154 The pricing page's plan cards in their Day and night look (pricing.css):
@@ -140,10 +141,11 @@ function CardPrice({ plan, view, lang, period }: { plan: PlanInfo; view: PriceVi
 }
 
 /** One compact card. 299.10 `mark`: what it says when it's the plan the page is about ("For this app"); `quiet`: a featured plan beside that one. */
-function PlanCard({ plan, family, view, lang, period, mark, quiet = false }: { plan: PlanInfo; family: Family; view: PriceView; lang: Lang; period: PeriodKey | null; mark?: string; quiet?: boolean }) {
+function PlanCard({ plan, family, view, lang, period, mark, quiet = false, lower = null }: { plan: PlanInfo; family: Family; view: PriceView; lang: Lang; period: PeriodKey | null; mark?: string; quiet?: boolean; /** 299.18 The Studio plan before it. */ lower?: PlanInfo | null }) {
   const m = messagesFor(lang).plans;
   const night = family === "studio";
   const featured = plan.featured === true;
+  const tagline = plan.tagline || (night ? studioPlanLine(lang, plan, lower) : "");
   const badge = [mark, featured ? plan.badge || m.mostPopular : null].filter(Boolean).join(" · ");
   const lines = cardLines(lang, plan, family);
   const shown = lines.slice(0, CARD_HIGHLIGHTS);
@@ -166,9 +168,9 @@ function PlanCard({ plan, family, view, lang, period, mark, quiet = false }: { p
         <h3 className="pr-plan-name">
           <bdi>{plan.name}</bdi>
         </h3>
-        {plan.tagline ? (
+        {tagline ? (
           <p dir="auto" className="pr-plan-tag">
-            {plan.tagline}
+            {tagline}
           </p>
         ) : null}
       </div>
@@ -228,9 +230,10 @@ function PlanCard({ plan, family, view, lang, period, mark, quiet = false }: { p
         ) : null}
       </details>
       <AccountLink
-        href={localePath(lang, "/sign-up")}
+        // 299.18 The plan and its period go to the sign-up, and wait on the Plan page.
+        href={signUpWithPlan(lang, { plan: plan.id, period })}
         // 146 The period chosen on the pricing page goes with it to the dashboard's plan cards; a Studio plan is chosen in Studio.
-        signedInHref={night ? "/studio" : `/dashboard/license${period ? `?period=${period}` : ""}#change-plan`}
+        signedInHref={night ? "/studio" : `/dashboard/license?plan=${plan.id}${period ? `&period=${period}` : ""}#change-plan`}
         signedIn={formatMessage(lang, m.choose, { plan: plan.name })}
         className={`pr-plan-cta ${mark || (featured && !quiet) ? "is-primary" : ""}`}
       >
@@ -262,8 +265,8 @@ export function StudioPlanCards({ plans, view, lang, period, contact, mark }: { 
   return (
     <div data-studio-plans="">
       <ul aria-label={s.plansTitle} className="pr-grid">
-        {plans.map((plan) => (
-          <PlanCard key={plan.id} plan={plan} family="studio" view={view} lang={lang} period={period} mark={mark?.plan === plan.id ? mark.label : undefined} quiet={Boolean(mark)} />
+        {plans.map((plan, at) => (
+          <PlanCard key={plan.id} plan={plan} family="studio" view={view} lang={lang} period={period} lower={plans[at - 1]} mark={mark?.plan === plan.id ? mark.label : undefined} quiet={Boolean(mark)} />
         ))}
         {plans.length ? null : (
           <li className="pr-plan pr-on-request" data-studio-on-request="">

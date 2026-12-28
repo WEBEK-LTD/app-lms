@@ -152,10 +152,10 @@ describe("295.21 a page without a header leaves the phone's status bar its room,
   });
 
   it("keeps a photo with a margin of its own below the bar", () => {
-    const html = draw(page([{ ...hero(), margin: { top: 0, right: 16, bottom: 0, left: 16 } }]));
+    const html = draw(page([{ ...hero(), margin: { top: 0, end: 16, bottom: 0, start: 16 } }]));
     expect(html).toContain("data-studio-below-bar");
     expect(html).toMatch(/min-height:200px/);
-    expect(coverUnderBar(page([{ ...hero(), margin: { top: 0, right: 0, bottom: 0, left: 0 } }]).body)?.id).toBe("hero");
+    expect(coverUnderBar(page([{ ...hero(), margin: { top: 0, end: 0, bottom: 0, start: 0 } }]).body)?.id).toBe("hero");
   });
 
   it("looks past what is pinned, and takes only what the app takes", () => {

@@ -314,7 +314,7 @@ describe("154 the pricing page by day and by night", () => {
 
   it("has the new words in English, Arabic and Turkish, and nothing says AI", () => {
     for (const lang of ["ar", "tr"] as const) {
-      for (const key of ["studioTag", "kindsMore", "kindsFewer", "faqLifetime", "faqChange", "faqFees", "faqUsers"] as const) {
+      for (const key of ["studioTag", "kindsMore", "kindsFewer", "faqPay", "faqEnds", "faqCancel", "faqLifetime", "faqChange", "faqFees", "faqUsers"] as const) {
         expect(messagesFor(lang).pricing[key], `${lang} ${key}`).toBeTruthy();
         expect(messagesFor(lang).pricing[key], `${lang} ${key}`).not.toBe(messagesFor("en").pricing[key]);
       }
