@@ -1011,7 +1011,10 @@ class _Buy extends ConsumerWidget {
                     ? BorderSide(color: inks.ink, width: 1.5)
                     : BorderSide.none,
               ),
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              // 299.15 Two side by side: "Get the shade" whole.
+              padding: EdgeInsets.symmetric(
+                horizontal: look == 'buy_now' ? 8 : 12,
+              ),
               textStyle: Theme.of(context).textTheme.labelLarge
                   ?.copyWith(fontSize: 15, fontWeight: FontWeight.w800),
             ),
