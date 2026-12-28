@@ -766,7 +766,7 @@ test("the home page shows the app types, the screens and the comparison", async 
   }
   await expect(page.getByRole("table", { name: "A typical app builder compared with Yallapp" })).toBeVisible();
   // App screenshots and dashboard screenshots load.
-  for (const alt of ["An academy app's home screen with courses", "The pages and look editor in the Yallapp dashboard"]) {
+  for (const alt of ["An academy app's home screen with courses", "The pages editor in the Yallapp dashboard"]) {
     const image = page.getByRole("img", { name: alt }).first();
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
