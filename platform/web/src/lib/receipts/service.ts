@@ -21,7 +21,7 @@ import { getPlans, platformSetting } from "../settings/platform";
 import { receiptNumber } from "../billing/receipt";
 import { dashboardTextFor } from "../dashboard-words";
 import { CUSTOMER_LANGS, type CustomerLang } from "../i18n/customer-lang";
-import { isLang, type Lang } from "@/i18n/config";
+import type { Lang } from "@/i18n/config";
 import { donationReceipt, orderReceipt, planReceipt, receiptFilename } from "./build";
 import { renderReceiptPdf, type ReceiptDocument } from "./pdf";
 
