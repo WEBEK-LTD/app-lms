@@ -48,7 +48,8 @@ import '../support/test_app.dart';
 import 'poster.dart';
 
 /// A phone or tablet: the screenshot's size in pixels, its pixel ratio and
-/// its system bars (logical pixels).
+/// the room its screen keeps at the top and bottom (logical pixels): no
+/// status bar is drawn there.
 class Device {
   const Device(
     this.name,
@@ -83,12 +84,12 @@ const devices = [
     EdgeInsets.only(top: 24, bottom: 16),
     tablet: true,
   ),
-  Device('iphone', Size(1290, 2796), 3, EdgeInsets.only(top: 59, bottom: 34)),
+  Device('iphone', Size(1290, 2796), 3, EdgeInsets.only(top: 24, bottom: 20)),
   Device(
     'iphone-65',
     Size(1284, 2778),
     3,
-    EdgeInsets.only(top: 47, bottom: 34),
+    EdgeInsets.only(top: 24, bottom: 20),
   ),
   Device(
     'ipad',
@@ -114,6 +115,7 @@ typedef Sample = ({
   String parcel,
   String notes,
   String courier,
+  String vehicle,
   String Function(int amount) cash,
   String currency,
 });
@@ -130,6 +132,7 @@ final Map<String, Sample> samples = {
     parcel: 'Documents',
     notes: 'Call before you come.',
     courier: 'Karim Hassan',
+    vehicle: 'Motorbike',
     cash: (amount) => 'E£$amount.00',
     currency: 'EGP',
   ),
@@ -144,6 +147,7 @@ final Map<String, Sample> samples = {
     parcel: 'مستندات',
     notes: 'اتصل قبل الوصول.',
     courier: 'كريم حسن',
+    vehicle: 'دراجة نارية',
     cash: (amount) => '$amount ج.م.',
     currency: 'EGP',
   ),
@@ -158,6 +162,7 @@ final Map<String, Sample> samples = {
     parcel: 'Evrak',
     notes: 'Gelmeden önce arayın.',
     courier: 'Mert Demir',
+    vehicle: 'Motosiklet',
     cash: (amount) => '₺$amount,00',
     currency: 'TRY',
   ),
@@ -334,7 +339,12 @@ class CourierPhone {
   FakeApi companyApi() {
     final s = samples[lang]!;
     final api = FakeApi(config: DemoApi.delivery(courier: true).config);
-    api.courier = {...api.courier, 'name': s.courier, 'on_duty': onDuty};
+    api.courier = {
+      ...api.courier,
+      'name': s.courier,
+      'vehicle': s.vehicle,
+      'on_duty': onDuty,
+    };
     api.me = {
       ...userJson(),
       'name': s.courier,
@@ -527,6 +537,11 @@ final shots = [
     app.router.go('/courier-jobs');
     await settle(tester);
   }),
+  Shot('days', (tester, app) async {
+    await app.open(tester);
+    app.router.go('/courier-days');
+    await settle(tester);
+  }),
   Shot('account', (tester, app) async {
     await app.open(tester);
     app.router.go('/account');
@@ -594,12 +609,10 @@ void main() {
                   child: StorePoster(
                     screen: screen,
                     screenSize: device.logical,
-                    bars: device.padding,
                     caption: captions[shot.name]![lang]!,
                     language: lang,
                     tablet: device.tablet,
                     dark: index.isEven,
-                    darkScreen: false,
                   ),
                 ),
               );

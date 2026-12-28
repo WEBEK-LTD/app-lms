@@ -5642,6 +5642,7 @@ The owner (14 December 2026): cache the slow pages. The public pages made per re
 | [x] | 270.5 On a new database, Yallapp's own templates showed up to ten minutes after the demo account was made: a read of the market before it had marked them as checked. Now nothing is trusted until they are there. The live site has had them all along; it showed in a browser test run on its own | `phase270-house-check.test.ts` |
 | [x] | 270.6 The pages Next.js makes ahead of time (the documentation, the solutions, the comparisons, contact, features and the like: 327 addresses in the three languages) waited for the server at nearly every visit that came more than five minutes after the last one: 0.2 to 1 s, and 4 to 7 s when it had to start (the live SEO check of 25 December: 10 of 627 pages at 3.8 s and more, all of them these; 0.7 to 1.5 s when fetched again). Next.js answered such a visit with the old page, marked stale, and Netlify's runtime tells its cache to keep nothing of a stale answer. Now a page older than five minutes is made again before it's answered (`expireTime`), and Netlify's cache keeps it from that first visit (`CDN-Cache-Control` on `KEPT_PAGES`, `lib/geo-vary.ts`): served at once from then on, made again in the background once it's five minutes old, even after a week without a visit. Tried with Netlify's own runtime on this build, its saved pages made older by hand: all 327 kept at the first visit after a deploy, ten minutes later and when Netlify renews its copy, each answering 200 though the database never answered; no copy of the documentation's search | `phase270-kept-pages.test.ts` |
 | [x] | 270.7 270.6 on the live site after its deploy of 28 December: all 627 pages of the sitemap visited again and again. A page past its five minutes is served at once from the kept copy and made again behind the visitor (12 of 12 looked at one by one). A deploy empties the kept pages, and each of the network's cache copies fills with its own first visit, so it settles over the first half hour | the slowest page: 9.3 s right after the deploy, 8.6 s a quarter of an hour later, 2.5 s after half an hour; half of the pages in 0.26 s, 90% in 0.92 s; `seo-live-check.mjs`: 627 of 627 without a fault |
+| [x] | 270.8 A page kept from before an update: seen on the home page for five minutes after the deploy of 28 December (14:57 UTC), "This page couldn't load". Publishing empties Netlify's cache, but a visit the earlier version was still answering is kept after that, and asks for scripts that are gone. The page now asks for itself again, once, past the cache | `phase270-fresh-page.test.ts`, `tests/e2e/fresh-page.spec.ts` |
 
 ## Phase 271: The in-app browser without the site's address
 
@@ -6227,6 +6228,22 @@ the clarity of the two pictures sent as examples but not their colours.
 | [x] | 302.6 The job: the map in the look's colours by day and by night, calling and navigating, each step slid; delivered with the cash in hand. The position stays shared after closing the job while "Now" is open | `phase302_courier_road_test.dart` |
 | [x] | 302.7 The jobs (waiting and with the courier), "My days" (today, 7 and 30 days, the finished jobs) | `phase302_courier_road_test.dart` |
 | [x] | 302.8 The account: the company and how to reach it, notifications, settings, signing out, deleting the account | `phase104_8_courier_hub_test.dart` |
-| [~] | 302.9 Tests in the three languages, light and dark, 360 px, twice the text size; new store pictures drawn from the new screens (`mobile/test/store`), not sent. Still to do: a real phone | `courier_look_test.dart` |
+| [~] | 302.9 Tests in the three languages, light and dark, 360 px, twice the text size; new store pictures drawn from the new screens (`mobile/test/store`), "My days" among them, with no clock, signal, Wi-Fi, battery or camera (Apple turns such pictures down), not sent. The account's and the sign-in's lines start under the status bar (on an iPhone the clock was on the first one). Still to do: a real phone | `courier_look_test.dart` |
 | [x] | 302.10 The courier's pay (the owner's go-ahead): Delivery settings › Tracking and jobs › "What you pay couriers", for companies on Yallapp Courier: one amount, a part of the delivery price, or by distance; none, and the app says nothing of pay. Fixed on the job when a courier gets it (`ShipmentStage.payCents`, no migration), never shown to the customer; on each job, at its end, today and in "My days" in Yallapp Courier, and each courier's 30 days on the Couriers page. Yallapp counts it; the company pays it | `delivery-hosted.test.ts`, `phase302_courier_road_test.dart`, `tests/e2e/delivery-hosted.spec.ts` |
 | [ ] | 302.11 Later, for the owner to decide: the customer's rating of the courier | |
+
+## Phase 303 — New store versions of Yallapp Business and Yallapp Courier
+
+The owner's word (28 December 2026). Yallapp Business 1.0.8 (the website's
+WooCommerce orders, four widgets, boutiques, custom orders, and Yallapp's own
+team with its mailboxes) and Yallapp Courier 1.0.1 (the new design, "My days",
+the courier's pay). Both go to Google Play's internal testing and to
+TestFlight; publishing stays a click in the consoles.
+
+| Status | Task | Tests |
+|---|---|---|
+| [x] | 303.1 The versions, What's new in English, Arabic and Turkish, the courier's review notes (its pay), and the emails in Yallapp Business's privacy manifest and the stores' data forms | `test_business_store.py` |
+| [x] | 303.2 The release leaves the App Store's listing alone while a version is with App Review, and with `testflight_only`; every version's state is said first | `test_app_store_kept.py` |
+| [x] | 303.3 The store pictures of both apps: no clock, signal, Wi-Fi, battery or camera drawn over the screens; the courier's vehicle in the picture's own language | `courier_store_screenshots_test.dart`, `store_screenshots_test.dart` |
+| [ ] | 303.4 The runs: TestFlight, then Google Play's internal testing (from `main` only) | the runs |
+| [ ] | 303.5 Both on a real Android phone and an iPhone: signing in, a push, the team's mailboxes, a courier's job from end to end | the owner |

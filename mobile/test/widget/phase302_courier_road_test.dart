@@ -278,6 +278,29 @@ void main() {
     await _end(tester);
   });
 
+  testWidgets("a scene's words keep clear of a tall camera cut-out", (
+    tester,
+  ) async {
+    Future<double> top(double bar) async {
+      await tester.pumpWidget(
+        MediaQuery(
+          data: MediaQueryData(padding: EdgeInsets.only(top: bar)),
+          child: const Directionality(
+            textDirection: TextDirection.rtl,
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: RoadScene(height: 200, child: Text('name')),
+            ),
+          ),
+        ),
+      );
+      return tester.getTopLeft(find.text('name')).dy;
+    }
+
+    expect(await top(0), 0);
+    expect(await top(59), 59 - RoadScene.clear);
+  });
+
   test('the road ahead starts at the courier', () {
     const road = [
       (lat: 30.0, lng: 31.0),

@@ -521,6 +521,9 @@ class RoadScene extends StatefulWidget {
     this.child,
   });
 
+  /// The room the scene already has above its first line.
+  static const clear = 16.0;
+
   final double height;
   final bool moving;
 
@@ -570,34 +573,46 @@ class _RoadSceneState extends State<RoadScene>
   }
 
   @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: Road.night.ground,
-    child: ConstrainedBox(
-      constraints: BoxConstraints(minHeight: widget.height),
-      child: Stack(
-        children: [
-          Positioned.fill(
-            child: ExcludeSemantics(
-              child: RepaintBoundary(
-                child: CustomPaint(
-                  painter: _LinesPainter(
-                    _run,
-                    rtl: Directionality.of(context) == TextDirection.rtl,
-                    lit: widget.moving,
-                    mark: widget.mark,
-                    top: widget.top,
-                    height: widget.height,
+  Widget build(BuildContext context) {
+    // The lines and the words start under the phone's status bar and its
+    // camera; the Midnight goes up behind them.
+    final bar = widget.top == null
+        ? math.max(0.0, MediaQuery.paddingOf(context).top - RoadScene.clear)
+        : 0.0;
+    return ColoredBox(
+      color: Road.night.ground,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: widget.height + bar),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              top: bar,
+              child: ExcludeSemantics(
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: _LinesPainter(
+                      _run,
+                      rtl: Directionality.of(context) == TextDirection.rtl,
+                      lit: widget.moving,
+                      mark: widget.mark,
+                      top: widget.top,
+                      height: widget.height,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          SizedBox(height: widget.height, width: double.infinity),
-          ?widget.child,
-        ],
+            SizedBox(height: widget.height + bar, width: double.infinity),
+            if (widget.child case final child?)
+              Padding(
+                padding: EdgeInsets.only(top: bar),
+                child: child,
+              ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _LinesPainter extends CustomPainter {

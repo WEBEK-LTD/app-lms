@@ -238,7 +238,8 @@ test("70 the team: the owner requires it, a new member sets it up first, and a r
   await admin.getByRole("checkbox", { name: "Require two-step sign-in for the team" }).check();
   await admin.getByRole("button", { name: "Save", exact: true }).click();
   required = true;
-  await expect(admin.getByRole("status")).toContainText("Two-step sign-in is now required");
+  // A busy runner's MariaDB took more than the usual five seconds to save once (28 December).
+  await expect(admin.getByRole("status")).toContainText("Two-step sign-in is now required", { timeout: 30_000 });
 
   // A new team member: their first visit is Your account, and nothing else opens until it is on.
   const invite = admin.getByRole("complementary");

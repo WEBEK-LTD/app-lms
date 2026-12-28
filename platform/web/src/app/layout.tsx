@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { HtmlShell } from "@/components/html-shell";
+import { FreshPageScript } from "@/components/fresh-page-script";
 import { ThemeScript } from "@/components/theme-script";
 import { KeepCampaign } from "@/components/campaign";
 import { SitePixels } from "@/components/site-pixels";
@@ -87,8 +88,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <HtmlShell className={`${bricolage.variable} ${bricolageExt.variable} ${plexArabic.variable} ${icons.variable}`}>
-      {/* 73 The light or dark choice this browser made, before the page paints. */}
+      {/* 73 The light or dark choice this browser made, before the page paints. 270.8 And a page from before an update, asked for again. */}
       <head>
+        <FreshPageScript />
         <ThemeScript />
       </head>
       <body className="min-h-screen bg-ivory font-sans text-midnight antialiased">

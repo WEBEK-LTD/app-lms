@@ -1,1 +1,1 @@
-The first version of Yallapp Courier: one sign-in for every company you deliver for, on and off duty, your jobs and their steps, the cash to collect, calls, directions and notifications.
+Yallapp Courier has a new look, made for the road: big, clear steps, a slide to confirm each one, by day and by night. My days: your deliveries, distance and cash collected over the last 30 days. And your pay for each delivery, when your company sets it.
