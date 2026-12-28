@@ -48,7 +48,8 @@ import '../support/test_app.dart';
 import 'poster.dart';
 
 /// A phone or tablet: the screenshot's size in pixels, its pixel ratio and
-/// its system bars (logical pixels).
+/// the room its screen keeps at the top and bottom (logical pixels): no
+/// status bar is drawn there.
 class Device {
   const Device(
     this.name,
@@ -83,12 +84,12 @@ const devices = [
     EdgeInsets.only(top: 24, bottom: 16),
     tablet: true,
   ),
-  Device('iphone', Size(1290, 2796), 3, EdgeInsets.only(top: 59, bottom: 34)),
+  Device('iphone', Size(1290, 2796), 3, EdgeInsets.only(top: 24, bottom: 20)),
   Device(
     'iphone-65',
     Size(1284, 2778),
     3,
-    EdgeInsets.only(top: 47, bottom: 34),
+    EdgeInsets.only(top: 24, bottom: 20),
   ),
   Device(
     'ipad',
@@ -608,13 +609,10 @@ void main() {
                   child: StorePoster(
                     screen: screen,
                     screenSize: device.logical,
-                    bars: device.padding,
                     caption: captions[shot.name]![lang]!,
                     language: lang,
                     tablet: device.tablet,
                     dark: index.isEven,
-                    // The account opens on Midnight, by day too.
-                    darkScreen: shot.name == 'account',
                   ),
                 ),
               );
