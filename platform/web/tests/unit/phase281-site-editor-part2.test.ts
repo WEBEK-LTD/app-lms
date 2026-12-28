@@ -134,7 +134,7 @@ describe("281 the pages with the header and footer", () => {
     "faq-ar": "912a6d7be72679b7c57b25a3472796a4afa58d350e998596b5eb38089ed161ad",
     "faq-tr": "519eb51cbe847b03d589227c925cf3ccc411e31e3002821ae6311f877ecc3526",
     // The root's "page not found": the short footer.
-    notFound: "482e8033d37cdcd6bd23b49bbb6823a0949463e97a9b9c4732822463e7831e20",
+    notFound: "10da23af745179e95ef0ab451ce5c65a2941aa885f3db774db3c2540005c8a05",
   };
   const pages = async () => {
     const out: Record<string, string> = {};
