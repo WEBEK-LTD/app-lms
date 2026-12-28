@@ -116,20 +116,33 @@ class RingSettingsController extends Notifier<RingSettings> {
     await ref.read(ringNativeProvider).configure(state, words);
   }
 
-  /// Sends the choices unless the server has them (after sign-in, and after
-  /// each change while signed in).
-  Future<void> sendToServer({bool force = false}) async {
+  Future<void>? _sending;
+
+  /// Sends the choices unless the server has them: after sign-in, after each
+  /// change, and when the app comes back in front. 305 One at a time, so
+  /// that of two sounds tapped quickly the last one stays on the server.
+  Future<void> sendToServer() =>
+      _sending ??= _send().whenComplete(() => _sending = null);
+
+  Future<void> _send() async {
     final settings = ref.read(settingsProvider);
-    if (!force && settings.ringSettingsSent) return;
-    if (ref.read(sessionProvider) is! SignedIn) return;
+    if (settings.ringSettingsSent) return;
+    // 305 Whichever side is open: their own app's orders come to this phone
+    // on the team's side too.
+    if (!await ref.read(tokenManagerProvider).hasSession) return;
     try {
       final zone = await ref.read(ringNativeProvider).timeZone();
-      await ref
-          .read(apiProvider)
-          .setPushSounds(state.toApiJson(timeZone: zone));
-      await settings.setRingSettingsSent(true);
+      RingSettings sent;
+      do {
+        sent = state;
+        await ref
+            .read(apiProvider)
+            .setPushSounds(sent.toApiJson(timeZone: zone));
+        // Changed meanwhile: that one goes too.
+        if (identical(sent, state)) await settings.setRingSettingsSent(true);
+      } while (!identical(sent, state));
     } on Object {
-      // Tried again at the next start.
+      // Tried again when the app is next in front, or at its next start.
     }
   }
 }

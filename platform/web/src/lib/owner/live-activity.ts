@@ -4,6 +4,7 @@ import { PUSH_PERMISSION } from "../team/permissions";
 import { bodyObject, invalid, type OwnerContext, type OwnerResult } from "./http";
 import { ownerLang } from "./lang";
 import { devicesFor, type OwnerPushDeps, type Words } from "./push";
+import { pushDelivery } from "./push-sounds";
 import { getDashT, knownTranslator } from "@/i18n/dashboard";
 
 /**
@@ -45,6 +46,8 @@ export interface LiveOrder {
   customer: string;
   /** The total as the shop writes it ("₺250.00"), per language. */
   total: (lang: Words["lang"]) => string;
+  /** 305 The total as a number, in the currency's main unit: the sound of a phone that rings by value. */
+  value: number;
   placedAt: Date;
 }
 
@@ -118,6 +121,12 @@ export async function startOrderActivities(deps: OwnerPushDeps, app: Pick<App, "
     let sent = 0;
     for (const { device, language } of await livePhones(deps, app, order.kind)) {
       if (!device.liveActivity?.start) continue;
+      // 305 iOS wants an alert to start one, and an alert without a sound plays the phone's own over the order's ring:
+      // it names the same sound as the order's push. A phone whose orders are silent has no sound to name, so its card
+      // waits for the app to open.
+      const delivery = pushDelivery(device, order.kind, deps.now, order.value);
+      const sound = delivery ? delivery.apnsSound : "default";
+      if (!sound) continue;
       const lang = ownerLang(language, device.language);
       const words: Words = { lang, t: getDashT(lang), k: knownTranslator(lang) };
       const total = order.total(lang);
@@ -132,8 +141,7 @@ export async function startOrderActivities(deps: OwnerPushDeps, app: Pick<App, "
           contentState: { waiting: true },
           attributesType: LIVE_ATTRIBUTES_TYPE,
           attributes: { appId: app.id, kind: order.kind, orderId: order.orderId, number: order.number, customer, total, placedAt: seconds(order.placedAt), lang },
-          // Quiet: the order's own push rings.
-          alert: { title: title(words), body: [customer, total].filter(Boolean).join(" · ") },
+          alert: { title: title(words), body: [customer, total].filter(Boolean).join(" · "), sound },
         },
         { title: title(words), body: total },
       );

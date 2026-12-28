@@ -235,7 +235,7 @@ export function pushNewOrder(deps: OwnerPushDeps, app: App, order: CatalogOrder)
     ),
     deps,
     app,
-    { appId: app.id, kind: "new_order", orderId: String(order.id), number: orderNumber(order), customer: order.customer?.name ?? "", total: (lang) => formatCents(order.totalCents, order.currency, lang), placedAt: order.createdAt ?? deps.now },
+    { appId: app.id, kind: "new_order", orderId: String(order.id), number: orderNumber(order), customer: order.customer?.name ?? "", total: (lang) => formatCents(order.totalCents, order.currency, lang), value: order.totalCents / 100, placedAt: order.createdAt ?? deps.now },
     title,
   );
 }
@@ -485,7 +485,7 @@ export function pushNewFoodOrder(deps: OwnerPushDeps, app: App, order: FoodOrder
     ),
     deps,
     app,
-    { appId: app.id, kind: "new_food_order", orderId: String(order.id), number: foodOrderReference(order), customer: order.customerName, total: (lang) => formatCents(order.totalCents, order.currency, lang), placedAt: order.createdAt ?? deps.now },
+    { appId: app.id, kind: "new_food_order", orderId: String(order.id), number: foodOrderReference(order), customer: order.customerName, total: (lang) => formatCents(order.totalCents, order.currency, lang), value: order.totalCents / 100, placedAt: order.createdAt ?? deps.now },
     title,
   );
 }
@@ -564,7 +564,7 @@ export function pushNewMarketOrder(deps: OwnerPushDeps, app: App, order: Pick<Ma
     ),
     deps,
     app,
-    { appId: app.id, kind: "new_market_order", orderId: String(order.id), number: marketOrderReference(order), customer: order.customerName ?? "", total: (lang) => formatCents(order.money.total, order.currency, lang), placedAt },
+    { appId: app.id, kind: "new_market_order", orderId: String(order.id), number: marketOrderReference(order), customer: order.customerName ?? "", total: (lang) => formatCents(order.money.total, order.currency, lang), value: order.money.total / 100, placedAt },
     title,
   );
 }
