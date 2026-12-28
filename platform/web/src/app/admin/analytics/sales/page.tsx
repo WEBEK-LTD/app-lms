@@ -239,7 +239,7 @@ export default async function SalesAnalyticsPage({ searchParams }: PageProps<"/a
             {r.commission.refunded ? <Note>{`${count(r.commission.refunded)} ${r.commission.refunded === 1 ? "order was" : "orders were"} refunded.`}</Note> : null}
           </>
         ) : (
-          <EmptyRow icon="storefront">No order went through Yallapp's account in these days or the ones before.</EmptyRow>
+          <EmptyRow icon="storefront">No order went through Yallapp&apos;s account in these days or the ones before.</EmptyRow>
         )}
       </Panel>
 

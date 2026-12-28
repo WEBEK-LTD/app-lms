@@ -96,8 +96,9 @@ export async function readEmails({ store, period }: Reading): Promise<EmailsFact
   const from = sinceOf(period.before.from);
   // `sinceOf` starts a day early: two days on is safely past the last one.
   const to = sinceOf(addDays(period.to, 2));
-  const [demoId, campaigns] = await Promise.all([demoIdOf(store), store.listMailCampaigns({ archived: true })]);
-  const started = campaigns.filter((c) => c.startedAt);
+  // An archived campaign went out all the same; the store lists the two apart.
+  const [demoId, active, archived] = await Promise.all([demoIdOf(store), store.listMailCampaigns(), store.listMailCampaigns({ archived: true })]);
+  const started = [...active, ...archived].filter((c) => c.startedAt);
   const inBoth = started.filter((c) => inDays(c.startedAt!, period) || inDays(c.startedAt!, period.before));
   const [totals, campaignHours, noticeHours, announcements, suppressions] = await Promise.all([
     store.mailTotals(inBoth.map((c) => c.id)),
