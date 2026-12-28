@@ -132,11 +132,11 @@ export const CROCHET_KIT: ShopKit = {
     { ...named("Workshops", "ورش", "Atölyeler"), subs: [named("In the studio", "ورش حضورية", "Atölyede"), named("Online classes", "دروس عبر الإنترنت", "Çevrim içi dersler")] },
   ],
   products: PRODUCTS,
-  flashSale: { title: "Weekend stitches", titles: { ar: "غُرز نهاية الأسبوع", tr: "Hafta sonu ilmekleri" }, percent: 20, hours: 30, limit: 18, sold: 11, skus: ["CR-121", "CR-501", "CR-611"] },
+  flashSale: { title: "Weekend stitches", titles: { ar: "غُرز نهاية الأسبوع", tr: "Hafta sonu ilmekleri", fr: "Les mailles du week-end" }, percent: 20, hours: 30, limit: 18, sold: 11, skus: ["CR-121", "CR-501", "CR-611"] },
   coupon: { code: "GHURZA10", percent: 10, minOrderCents: 800_00 },
   commerce: {
     returnDays: 7,
     // The card in the customer's words, written by hand by the maker.
-    gifts: { checkout: "standard", message: true, maxLength: 200, starters: giftBeginningsIn("en"), starterTexts: { ar: giftBeginningsIn("ar"), tr: giftBeginningsIn("tr") }, recipient: false, anonymous: false },
+    gifts: { checkout: "standard", message: true, maxLength: 200, starters: giftBeginningsIn("en"), starterTexts: { ar: giftBeginningsIn("ar"), tr: giftBeginningsIn("tr"), fr: giftBeginningsIn("fr") }, recipient: false, anonymous: false },
   },
 };

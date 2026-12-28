@@ -29,7 +29,7 @@ export const CLOTHES_SIZE_CHART: SizeChart = {
     ["XL", "100", "82", "106", "124"],
   ],
   unit: "cm",
-  translations: { ar: ["المقاس", "الصدر", "الخصر", "الورك", "الطول"], tr: ["Beden", "Göğüs", "Bel", "Kalça", "Boy"] },
+  translations: { ar: ["المقاس", "الصدر", "الخصر", "الورك", "الطول"], tr: ["Beden", "Göğüs", "Bel", "Kalça", "Boy"], fr: ["Taille", "Poitrine", "Tour de taille", "Hanches", "Longueur"] },
 };
 
 /** Its settings besides money: exchanges and returns within 14 days, the size chart and "Complete the look". */
@@ -39,7 +39,7 @@ export const CLOTHES_COMMERCE: Pick<CatalogSettings, "returnDays" | "fashion"> =
 };
 
 /** The flash sale: a few pieces at their share off for 30 hours (made again each day), 20 at that price and 13 gone. */
-export const CLOTHES_FLASH_SALE = { title: "Deal of the day", titles: { ar: "عرض اليوم", tr: "Günün fırsatı" }, percent: 30, hours: 30, limit: 20, sold: 13, skus: ["CL-602", "CL-801", "CL-108"] } as const;
+export const CLOTHES_FLASH_SALE = { title: "Deal of the day", titles: { ar: "عرض اليوم", tr: "Günün fırsatı", fr: "L'offre du jour" }, percent: 30, hours: 30, limit: 20, sold: 13, skus: ["CL-602", "CL-801", "CL-108"] } as const;
 
 /** The code shown in the app: 10% off a first order from 400 SAR. */
 export const CLOTHES_COUPON = { code: "LUJAIN10", percent: 10, minOrderCents: 400_00 } as const;

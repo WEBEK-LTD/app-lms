@@ -39,7 +39,7 @@ export const MOBILES_TRADE_IN: TradeInSettings = {
 export const MOBILES_COMMERCE: Pick<CatalogSettings, "returnDays"> = { returnDays: 14 };
 
 /** The deal of the day: earbuds, a watch and headphones a share off for 30 hours (made again each day), 24 at that price and 15 gone. */
-export const MOBILES_FLASH_SALE = { title: "Deal of the day", titles: { ar: "عروض اليوم", tr: "Günün fırsatları" }, percent: 30, hours: 30, limit: 24, sold: 15, skus: ["MB-503", "MB-402", "MB-502"] } as const;
+export const MOBILES_FLASH_SALE = { title: "Deal of the day", titles: { ar: "عروض اليوم", tr: "Günün fırsatları", fr: "L'offre du jour" }, percent: 30, hours: 30, limit: 24, sold: 15, skus: ["MB-503", "MB-402", "MB-502"] } as const;
 
 /** The code shown in the app: 10% off a first order from 3,000 EGP. */
 export const MOBILES_COUPON = { code: "NOVA10", percent: 10, minOrderCents: 3_000_00 } as const;

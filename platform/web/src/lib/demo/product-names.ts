@@ -3,6 +3,7 @@ import type { ProductTranslation } from "../data/shop-features-types";
 import type { ProductDetails, ProductSpec } from "../data/types";
 import { choiceWordsIn } from "./choice-words";
 import { factWordsIn } from "./fact-words";
+import { FRENCH_PRODUCTS } from "./french";
 import { PRODUCT_DESCRIPTIONS } from "./product-descriptions";
 
 /**
@@ -10,7 +11,8 @@ import { PRODUCT_DESCRIPTIONS } from "./product-descriptions";
  * product's `translations`, 212), by SKU, so a demo app read in Arabic or
  * Turkish shows its products in that language: Ghurza's (crochet),
  * Velours's (cosmetics), 223 Lujain's (clothes) and Toota's (kids' clothes).
- * A kit without names keeps its English names.
+ * A kit without names keeps its English names. 304.7 Their French is in
+ * ./french.ts.
  */
 export type ProductNames = Readonly<Record<string, { ar: string; tr: string }>>;
 
@@ -20,19 +22,23 @@ export type ProductNames = Readonly<Record<string, { ar: string; tr: string }>>;
  * (./choice-words.ts, from `choices`: its variations and option groups);
  * none without names.
  */
-export function namedTranslations(names: ProductNames | undefined, sku: string, choices: ChoiceSource = {}): { ar: ProductTranslation & { name: string }; tr: ProductTranslation & { name: string } } | null {
+export function namedTranslations(names: ProductNames | undefined, sku: string, choices: ChoiceSource = {}): NamedTranslations | null {
   const n = names?.[sku];
   if (!n) return null;
   const d = PRODUCT_DESCRIPTIONS[sku];
   // 228.7 Its choices' names and values too ("Colour" → "اللون", "Sand" → "رملي"), and its facts', lines' and specs' words.
   const words = productWords(choices);
   const facts = factTexts(choices);
-  const lang = (l: "ar" | "tr") => {
+  const lang = (l: "ar" | "tr" | "fr", name: string, description: string | undefined) => {
     const w = { ...choiceWordsIn(words, l), ...factWordsIn(facts, l) };
-    return { name: n[l], ...(d ? { description: d[l] } : {}), ...(Object.keys(w).length ? { words: w } : {}) };
+    return { name, ...(description ? { description } : {}), ...(Object.keys(w).length ? { words: w } : {}) };
   };
-  return { ar: lang("ar"), tr: lang("tr") };
+  const fr = FRENCH_PRODUCTS[sku];
+  return { ar: lang("ar", n.ar, d?.ar), tr: lang("tr", n.tr, d?.tr), ...(fr ? { fr: lang("fr", fr.name, fr.description) } : {}) };
 }
+
+type Named = ProductTranslation & { name: string };
+type NamedTranslations = { ar: Named; tr: Named; fr?: Named };
 
 /** What a product's words are made of: its variations' attributes and its option groups, its details and its specs. */
 type ChoiceSource = Parameters<typeof productWords>[0] & { details?: ProductDetails | null; specs?: readonly ProductSpec[] | null };

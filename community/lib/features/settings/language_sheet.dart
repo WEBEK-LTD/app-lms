@@ -30,6 +30,7 @@ class _LanguageSheet extends ConsumerWidget {
       ('en', l.langEnglish),
       ('ar', l.langArabic),
       ('tr', l.langTurkish),
+      ('fr', l.langFrench),
     ];
     return SafeArea(
       child: Container(
@@ -77,7 +78,8 @@ class _LanguageSheet extends ConsumerWidget {
                       : null,
                   onTap: () {
                     ref.read(languageProvider.notifier).set(code);
-                    if (ref.read(meProvider) != null) {
+                    if (ref.read(meProvider) != null &&
+                        contentLanguages.contains(code)) {
                       ref
                           .read(communityApiProvider)
                           .updateMe(language: code)

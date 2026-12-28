@@ -1,3 +1,4 @@
+import { FRENCH_FACTS } from "./french";
 import { measureIn } from "./measures";
 
 /**
@@ -592,10 +593,10 @@ export const FACT_WORDS: Readonly<Record<string, { ar: string; tr: string }>> = 
 };
 
 /** Those of `texts` this list has, in `lang`. */
-export function factWordsIn(texts: readonly string[], lang: "ar" | "tr"): Record<string, string> {
+export function factWordsIn(texts: readonly string[], lang: "ar" | "tr" | "fr"): Record<string, string> {
   const out: Record<string, string> = {};
   for (const t of texts) {
-    const w = FACT_WORDS[t]?.[lang] ?? measureIn(t, lang);
+    const w = (lang === "fr" ? FRENCH_FACTS[t] : FACT_WORDS[t]?.[lang]) ?? measureIn(t, lang);
     if (w) out[t] = w;
   }
   return out;

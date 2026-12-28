@@ -25,16 +25,17 @@ export const TOYS_GIFT_BEGINNINGS = {
   en: ["Happy birthday!", "Happy birthday, little one!", "For the best big brother", "For the best big sister", "With love from all of us", "Welcome to the world!"],
   ar: ["عيد ميلاد سعيد!", "عيد ميلاد سعيد يا صغيري!", "إلى أجمل أخ كبير", "إلى أجمل أخت كبيرة", "مع حبّنا جميعًا", "أهلًا بك في الدنيا!"],
   tr: ["Doğum günün kutlu olsun!", "Doğum günün kutlu olsun, minik!", "En iyi ağabeye", "En iyi ablaya", "Hepimizden sevgilerle", "Dünyaya hoş geldin!"],
+  fr: ["Joyeux anniversaire !", "Joyeux anniversaire, mon petit !", "Pour le meilleur des grands frères", "Pour la meilleure des grandes sœurs", "Avec tout notre amour", "Bienvenue au monde !"],
 } as const;
 
 /** Its settings besides money: returns within 30 days, and the birthday card's message at checkout (to someone else, with a beginning to tap). */
 export const TOYS_COMMERCE: Pick<CatalogSettings, "returnDays" | "gifts"> = {
   returnDays: 30,
-  gifts: { checkout: "standard", message: true, maxLength: 200, starters: [...TOYS_GIFT_BEGINNINGS.en], starterTexts: { ar: [...TOYS_GIFT_BEGINNINGS.ar], tr: [...TOYS_GIFT_BEGINNINGS.tr] }, recipient: true, anonymous: false },
+  gifts: { checkout: "standard", message: true, maxLength: 200, starters: [...TOYS_GIFT_BEGINNINGS.en], starterTexts: { ar: [...TOYS_GIFT_BEGINNINGS.ar], tr: [...TOYS_GIFT_BEGINNINGS.tr], fr: [...TOYS_GIFT_BEGINNINGS.fr] }, recipient: true, anonymous: false },
 };
 
 /** The flash sale: three toys a quarter off for 30 hours (made again each day), 24 at that price and 15 gone. */
-export const TOYS_FLASH_SALE = { title: "Toy of the day", titles: { ar: "لعبة اليوم", tr: "Günün oyuncağı" }, percent: 25, hours: 30, limit: 24, sold: 15, skus: ["TY-302", "TY-502", "TY-601"] } as const;
+export const TOYS_FLASH_SALE = { title: "Toy of the day", titles: { ar: "لعبة اليوم", tr: "Günün oyuncağı", fr: "Le jouet du jour" }, percent: 25, hours: 30, limit: 24, sold: 15, skus: ["TY-302", "TY-502", "TY-601"] } as const;
 
 /** The code shown in the app: 10% off a first order from 200 AED. */
 export const TOYS_COUPON = { code: "TOOT10", percent: 10, minOrderCents: 200_00 } as const;

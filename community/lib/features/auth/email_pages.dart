@@ -61,7 +61,7 @@ class _EmailAuthPageState extends ConsumerState<EmailAuthPage> {
             name: _name.text.trim(),
             email: _email.text.trim(),
             password: _password.text,
-            language: ref.read(languageProvider),
+            language: contentLanguage(ref.read(languageProvider)),
             device: ref.read(deviceProvider),
           );
           await ref.read(sessionProvider.notifier).signedIn(r);

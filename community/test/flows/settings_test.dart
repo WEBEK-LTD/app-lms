@@ -23,6 +23,21 @@ void main() {
     expect(api.calls, contains('updateMe:language=ar'));
   });
 
+  testWidgets('304 language: French stays on this phone', (tester) async {
+    final api = FakeCommunityApi();
+    final app = await TestApp.start(tester, api: api);
+    app.go(Paths.settings);
+    await TestApp.settle(tester);
+    await tap(tester, 'settings-language');
+    await tap(tester, 'language-fr');
+    expect(app.container.read(languageProvider), 'fr');
+    expect(find.text('Français'), findsOneWidget);
+    // The account has no French: nothing is sent, and it changes nothing.
+    expect(api.calls.where((c) => c.startsWith('updateMe')), isEmpty);
+    expect(contentLanguage('fr'), 'en');
+    expect(contentLanguage('ar'), 'ar');
+  });
+
   testWidgets('theme: dark, kept with the account', (tester) async {
     final api = FakeCommunityApi();
     final app = await TestApp.start(tester, api: api);

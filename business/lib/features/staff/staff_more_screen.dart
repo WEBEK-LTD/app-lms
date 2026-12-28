@@ -104,6 +104,7 @@ class StaffMoreScreen extends ConsumerWidget {
               subtitle: switch (ref.watch(languageCodeProvider)) {
                 'ar' => 'العربية',
                 'tr' => 'Türkçe',
+                'fr' => 'Français',
                 _ => 'English',
               },
             ),

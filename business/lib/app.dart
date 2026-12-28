@@ -143,7 +143,10 @@ class _BusinessAppState extends ConsumerState<BusinessApp>
     }
     // 214 A new order shows on the lock screen too (iPhones; the server's
     // push starts it when the app isn't open).
-    final live = liveStartArgs(notice.data, ref.read(languageCodeProvider));
+    final live = liveStartArgs(
+      notice.data,
+      serverLanguage(ref.read(languageCodeProvider)),
+    );
     if (live != null) unawaited(ref.read(liveActivitiesProvider).start(live));
     // 125 The morning brief also shows on Today.
     final appId = '${notice.data['app_id'] ?? ''}';
