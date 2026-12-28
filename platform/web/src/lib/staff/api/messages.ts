@@ -1,6 +1,6 @@
 import type { Lang } from "@/i18n/config";
 
-/** 301 What the team's API says, in Arabic and Turkish, by its English words. `{0}` is a server's name, `{1}` a port, or a file's name. */
+/** 301 What the team's API says, in Arabic and Turkish, by its English words. `{0}` is a server's name, a file's or an address, `{1}` a port, `{2}` the end of the sentence. */
 const TEXTS: readonly [string, string, string][] = [
   ["Attach up to 10 files.", "أرفق حتى 10 ملفات.", "En fazla 10 dosya ekleyin."],
   ["Check the addresses: one isn't right.", "راجع العناوين: أحدها غير صحيح.", "Adresleri kontrol edin: biri doğru değil."],
@@ -50,6 +50,9 @@ const TEXTS: readonly [string, string, string][] = [
   ["You can connect 5 mailboxes of your own.", "يمكنك ربط 5 صناديق بريد خاصة بك.", "Kendinize ait 5 posta kutusu bağlayabilirsiniz."],
   ["Your role on the team doesn't allow this.", "دورك في الفريق لا يسمح بهذا.", "Ekipteki rolünüz buna izin vermiyor."],
   // With a name in them.
+  ["{0} looks mistyped. Did you mean {2}?", "يبدو أن {0} مكتوب خطأ. هل تقصد {2}؟", "{0} yanlış yazılmış görünüyor. {2} mi demek istediniz?"],
+  ["The sending server refused {0}. Check the address. The server said: {2}", "رفض سيرفر الإرسال {0}. راجع العنوان. رد السيرفر: {2}", "Giden sunucu {0} adresini kabul etmedi. Adresi kontrol edin. Sunucunun yanıtı: {2}"],
+  ["The sending server didn't accept this email. The server said: {2}", "لم يقبل سيرفر الإرسال هذه الرسالة. رد السيرفر: {2}", "Giden sunucu bu e-postayı kabul etmedi. Sunucunun yanıtı: {2}"],
   ["We couldn't find the mail server {0}. Check its name.", "لم نجد سيرفر البريد {0}. راجع الاسم.", "{0} posta sunucusunu bulamadık. Adını kontrol edin."],
   ["We couldn't find the sending server {0}. Check its name.", "لم نجد سيرفر الإرسال {0}. راجع الاسم.", "{0} giden sunucusunu bulamadık. Adını kontrol edin."],
   ["{0} points to a private address, which Yallapp doesn't connect to.", "يشير {0} إلى عنوان خاص لا يتصل به Yallapp.", "{0} özel bir adresi gösteriyor; Yallapp ona bağlanmaz."],
@@ -63,8 +66,9 @@ const TEXTS: readonly [string, string, string][] = [
   ['"{0}" couldn\'t be read from the mail server. Send without the attachments, or attach it yourself.', "تعذّرت قراءة «{0}» من سيرفر البريد. أرسل بدون المرفقات، أو أرفقه بنفسك.", "“{0}” posta sunucusundan okunamadı. Ekler olmadan gönderin veya kendiniz ekleyin."],
 ];
 
-const exact = new Map(TEXTS.filter(([en]) => !en.includes("{0}")).map((row) => [row[0], row]));
-const patterns = TEXTS.filter(([en]) => en.includes("{0}")).map((row) => ({ row, match: new RegExp(`^${row[0].replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace("{0}", "(.+?)").replace("{1}", "(\\d+)")}$`) }));
+const FILLED = /\{[0-2]\}/;
+const exact = new Map(TEXTS.filter(([en]) => !FILLED.test(en)).map((row) => [row[0], row]));
+const patterns = TEXTS.filter(([en]) => FILLED.test(en)).map((row) => ({ row, match: new RegExp(`^${row[0].replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace("{0}", "(?<a0>.+?)").replace("{1}", "(?<a1>\\d+)").replace("{2}", "(?<a2>.+)")}$`) }));
 
 /** An English text of the team's API in a language; null when it isn't one of them. */
 export function staffText(lang: Lang, english: string): string | null {
@@ -74,7 +78,7 @@ export function staffText(lang: Lang, english: string): string | null {
   if (known) return known[at];
   for (const { row, match } of patterns) {
     const found = match.exec(english);
-    if (found) return row[at].replace(/\{([01])\}/g, (_, i: string) => found[Number(i) + 1] ?? "");
+    if (found) return row[at].replace(/\{([0-2])\}/g, (_, i: string) => found.groups?.[`a${i}`] ?? "");
   }
   return null;
 }

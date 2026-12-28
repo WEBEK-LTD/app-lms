@@ -1,4 +1,5 @@
 import { COMPANY } from "../company";
+import { KEEP_COLOURS } from "../email/keep-colours";
 import { LANG_INFO, type Lang } from "@/i18n/config";
 
 /**
@@ -309,7 +310,7 @@ const MONO = "'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', 'Courier New
 function head(title: string): string {
   return (
     `<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="x-apple-disable-message-reformatting" />` +
-    `<meta name="color-scheme" content="light dark" /><meta name="supported-color-schemes" content="light dark" /><title>${esc(title)}</title>` +
+    `<meta name="color-scheme" content="${KEEP_COLOURS}" /><meta name="supported-color-schemes" content="light dark" /><title>${esc(title)}</title>` +
     `<!--[if mso]><style type="text/css">table,td,div,p,a,span{font-family:Arial,sans-serif !important;}</style><![endif]-->` +
     `<style type="text/css">
 :root{color-scheme:light dark;supported-color-schemes:light dark;}

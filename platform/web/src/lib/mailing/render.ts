@@ -12,6 +12,7 @@
  */
 
 import { COMPANY, companyLine, ltrSpans } from "../company";
+import { KEEP_COLOURS } from "../email/keep-colours";
 import { BRAND_THEME } from "./blocks";
 import { escapeHtml, htmlToText, safeUrl, sanitizeHtml } from "./sanitize";
 import type { MailAlign, MailBlock, MailBlockStyle, MailContent, MailDoc, MailFont, MailLang, MailSocialNetwork, MailStore, MailTheme } from "./types";
@@ -385,7 +386,7 @@ function preheader(text: string): string {
 
 function head(theme: MailTheme, dir: Dir, lang: MailLang, title: string): string {
   const w = theme.width;
-  return `<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="x-apple-disable-message-reformatting" /><meta name="color-scheme" content="light dark" /><meta name="supported-color-schemes" content="light dark" /><title>${escapeHtml(title)}</title><!--[if mso]><style type="text/css">table,td,div,h1,h2,h3,p,a{font-family:Arial,sans-serif !important;}</style><![endif]--><style type="text/css">
+  return `<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="x-apple-disable-message-reformatting" /><meta name="color-scheme" content="${KEEP_COLOURS}" /><meta name="supported-color-schemes" content="light dark" /><title>${escapeHtml(title)}</title><!--[if mso]><style type="text/css">table,td,div,h1,h2,h3,p,a{font-family:Arial,sans-serif !important;}</style><![endif]--><style type="text/css">
 :root{color-scheme:light dark;supported-color-schemes:light dark;}
 body{margin:0;padding:0;width:100% !important;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}
 table{border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;}
