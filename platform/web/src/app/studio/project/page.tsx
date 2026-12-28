@@ -74,14 +74,16 @@ export default async function StudioProjectPage({ searchParams }: PageProps<"/st
         { label: t("studio.statLanguages"), value: number(card.languages), icon: "translate" },
       ];
   const done = steps.filter((step) => step.done).length;
-  // 174.6 The shop's own coupon and flash sale on its page, where it has some; 299.20 the rest as the market's phones show it.
+  // 174.6 The shop's own coupon and flash sale on its page, a code it doesn't have marked a sample; 299.20 the rest as the market's phones show it.
   const commerce = await pickableCommerce(store, app, now).catch(() => undefined);
   const phones = await phonesFor([{ views: [card.home] }], now);
+  const note = { couponSample: t("studio.canvasCouponSample") };
+  const words = Object.fromEntries(Object.entries(phones.words).map(([l, w]) => [l, w?.commerceWords ? { ...w, commerceWords: { ...w.commerceWords, ...note } } : w]));
   return (
     <div className="flex flex-col gap-6">
       {/* The page kit: the project and its one main action, the numbers, then what's left before publishing. */}
       <section aria-labelledby="h-project" className="flex flex-wrap items-center gap-6 rounded-[18px] border border-line bg-white p-5 sm:p-6">
-        <MarketPhones phones={phones} own={commerce ? { items: {}, categories: {}, commerce } : null}>
+        <MarketPhones phones={{ ...phones, words }} own={{ items: {}, categories: {}, ...(commerce ? { commerce } : {}) }} ownCoupons>
           <ProjectPhone home={card.home} size="whole" />
         </MarketPhones>
         <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-2">

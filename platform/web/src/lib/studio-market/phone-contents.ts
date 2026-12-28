@@ -223,9 +223,10 @@ export function phonePickable(content: PhoneContent, now: Date): Pickable {
  * the rest wherever their app has some, the template's content where it has
  * none, so nothing is an empty box. The two are never in one list: beside
  * the app's own products, the content's stay only for what an element names
- * (its flash sale, two compared), under numbers of their own.
+ * (its flash sale, two compared), under numbers of their own. `ownCoupons`:
+ * a shop without a coupon is given none, so its code stands marked a sample.
  */
-export function withOwnContent(shown: Pickable, own: Pickable): Pickable {
+export function withOwnContent(shown: Pickable, own: Pickable, ownCoupons = false): Pickable {
   const items = { ...shown.items };
   const lists = { ...shown.lists };
   const categories = { ...shown.categories };
@@ -254,7 +255,7 @@ export function withOwnContent(shown: Pickable, own: Pickable): Pickable {
       ...(counted && !own.items.products?.some((e) => e.specs?.length) ? { specCounts: counted } : {}),
       ...Object.fromEntries(OF_SHOP.flatMap((k) => (Array.isArray(theirs?.[k]) ? (theirs[k] as unknown[]).length > 0 : theirs?.[k]) ? [[k, theirs![k]]] : [])),
       flashSales: theirs?.flashSales.length ? theirs.flashSales : (sales ?? []),
-      coupons: theirs?.coupons.length ? theirs.coupons : (shown.commerce?.coupons ?? []),
+      coupons: ownCoupons || theirs?.coupons.length ? (theirs?.coupons ?? []) : (shown.commerce?.coupons ?? []),
       giftMessages: theirs?.giftMessages ?? {},
       ...(theirs?.samplePrices ? { samplePrices: theirs.samplePrices } : {}),
     },

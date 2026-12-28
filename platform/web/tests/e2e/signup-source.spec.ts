@@ -8,6 +8,9 @@ import { expect, test, type Page } from "@playwright/test";
  * with the sign-up, is said on the start page, and is chosen on the Plan page.
  */
 
+/** Its own address, so this spec's sign-up doesn't count against the other specs' per-IP limits. */
+test.use({ extraHTTPHeaders: { "x-forwarded-for": "203.0.113.218" } });
+
 const field = (page: Page, name: string) => page.locator(`form input[type="hidden"][name="src_${name}"]`);
 
 async function toSignUp(page: Page) {
