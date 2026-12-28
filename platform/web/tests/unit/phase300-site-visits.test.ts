@@ -103,6 +103,8 @@ describe("300 what is counted, and under what name", () => {
   it("names the clicks that matter, and keeps no number or address", () => {
     const here = { host: "yallapp.com.tr" };
     expect(clickOf("https://wa.me/16238875265?text=Hi", here)).toEqual({ name: "whatsapp", target: null });
+    expect(clickOf("https://api.whatsapp.com/send?phone=16238875265", here)).toEqual({ name: "whatsapp", target: null });
+    expect(clickOf("https://notwhatsapp.com/", here)).toEqual({ name: "outbound", target: "notwhatsapp.com" });
     expect(clickOf("mailto:someone@example.com", here)).toEqual({ name: "email", target: null });
     expect(clickOf("tel:+16238875265", here)).toEqual({ name: "phone", target: null });
     expect(clickOf("/ar/sign-up?plan=pro", here)).toEqual({ name: "sign-up", target: null });
