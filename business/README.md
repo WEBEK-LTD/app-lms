@@ -304,7 +304,11 @@ Roadmap 65. Actions › **Yallapp Business release** › Run workflow
 (`.github/workflows/business-release.yml`): which stores, the Google Play
 track (internal, alpha or beta; production is promoted in Play Console) and
 the version (empty: `pubspec.yaml`'s). The build number is the run's, so it
-only goes up. It never publishes and never submits for review. The owner's
+only goes up. It never publishes and never submits for review. With
+**testflight_only** the iPhone build goes to TestFlight and nothing changes
+in the App Store; the same happens by itself while a version is with App
+Review (303, `app_store_listing_kept` in `build/fastlane/Fastfile`): the log
+says every version's state first. The owner's
 steps, and every secret and variable with where it comes from, are in
 `docs/LAUNCH-CHECKLIST.md` › 7l; the run's summary lists them as set or
 missing.

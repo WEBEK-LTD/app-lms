@@ -179,6 +179,22 @@ def business_api_key(path)
   app_store_connect_api_key(key_id: asc.fetch("key_id"), issuer_id: asc.fetch("issuer_id"), key_content: asc.fetch("private_key"), duration: 1200, in_house: false)
 end
 
+# 303 The app's App Store versions, newest first: [["1.0.1", "PREPARE_FOR_SUBMISSION"], …]. Reads only.
+def app_store_states(app)
+  versions = app.get_app_store_versions(filter: { platform: Spaceship::ConnectAPI::Platform::IOS }, includes: nil)
+  versions.map { |v| [v.version_string, v.app_version_state || v.app_store_state] }
+end
+
+# 303 The states of a version App Review has, or has said yes to and isn't in the store yet.
+WITH_APP_REVIEW = %w[WAITING_FOR_REVIEW IN_REVIEW ACCEPTED PENDING_CONTRACT PENDING_APPLE_RELEASE PENDING_DEVELOPER_RELEASE PROCESSING_FOR_APP_STORE PROCESSING_FOR_DISTRIBUTION].freeze
+
+# 303 Why the App Store listing and its version stay as they are, or nil when they may change.
+def app_store_listing_kept(states, testflight_only)
+  return "The build is on TestFlight only, as asked: the App Store listing and its versions stay as they are." if testflight_only.to_s == "true"
+  version, state = states.find { |_, s| WITH_APP_REVIEW.include?(s) }
+  version && "Version #{version} is with App Review (#{state}): its listing and build stay as they are. The new build is on TestFlight. Run this again once Apple has answered."
+end
+
 # 275 Turns App Groups on for an App ID of Yallapp Business (the app and its widget) when it isn't.
 # Apple's API turns the capability on but can't put a group on it: the owner chooses the group
 # in the Apple developer account. Never stops the build.
@@ -634,13 +650,28 @@ platform :ios do
   # the first one). App Review's details only with the demo account: without it deliver would
   # mark the demo account as not needed.
   #
-  # options: asc, store (business_store.py appstore's folder), version, build, app (as business_play), submit
+  # options: asc, store (business_store.py appstore's folder), version, build, app (as business_play), submit,
+  #          testflight_only (303 "true": nothing changes in the App Store), kept (303 a file that says why
+  #          the listing stayed as it was)
   lane :business_appstore do |options|
     submit = options[:submit].to_s == "true"
     app_id = release_app(options)[:id]
     api_key = business_api_key(options[:asc])
     store = options[:store]
     app = Spaceship::ConnectAPI::App.find(app_id)
+
+    # 303 Every version's state is said first. The listing stays as it is with testflight_only, and
+    # while a version is with App Review: Apple refuses changes to it, and a build chosen for it
+    # would start its review again.
+    states = app_store_states(app)
+    states.each { |version, state| UI.message("App Store: version #{version} is #{state}.") }
+    kept = app_store_listing_kept(states, options[:testflight_only])
+    if kept
+      UI.important(kept)
+      File.write(options[:kept], kept) if options[:kept]
+      next
+    end
+
     live = app.get_live_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
     release_notes = nil
     if live

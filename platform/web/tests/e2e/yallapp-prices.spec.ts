@@ -96,7 +96,7 @@ test("291.2 the pricing page shows dollars for everyone, Egypt included, and eac
   // 270 Browsers keep nothing; Netlify's cache keeps it 5 minutes, 294.8 one copy for every country, per signed-in cookie,
   // 285 and per search, filter and pricing period (`CACHE_VARY_QUERY`).
   expect(response!.headers()["cache-control"]).toMatch(/private.*no-store|no-store.*private/);
-  expect(response!.headers()["netlify-vary"]).toBe("query=q|kind|price|sort|designer|period|demo|download,cookie=yallapp_session|yallapp_manage");
+  expect(response!.headers()["netlify-vary"]).toBe("query=q|kind|price|sort|designer|period|demo|download|fresh,cookie=yallapp_session|yallapp_manage");
   expect(response!.headers()["netlify-cdn-cache-control"]).toBe("public, durable, s-maxage=300, stale-while-revalidate=86400");
   const cards = egypt.locator("[data-pricing-plans]");
   await expect(cards).toHaveAttribute("data-currency", "USD");
