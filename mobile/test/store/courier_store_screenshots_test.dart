@@ -536,6 +536,11 @@ final shots = [
     app.router.go('/courier-jobs');
     await settle(tester);
   }),
+  Shot('days', (tester, app) async {
+    await app.open(tester);
+    app.router.go('/courier-days');
+    await settle(tester);
+  }),
   Shot('account', (tester, app) async {
     await app.open(tester);
     app.router.go('/account');

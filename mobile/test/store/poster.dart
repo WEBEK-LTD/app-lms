@@ -69,15 +69,27 @@ const captions = <String, Map<String, Caption>>{
   'waiting': {
     'en': (
       title: 'Take the jobs waiting',
-      line: 'New jobs near you, as soon as they come in.',
+      line: 'How far it is and what to collect, before you take it.',
     ),
     'ar': (
       title: 'خذ المهام المنتظرة',
-      line: 'مهام جديدة بالقرب منك، لحظة وصولها.',
+      line: 'اعرف مسافة كل مهمة والمبلغ المطلوب قبل أن تأخذها.',
     ),
     'tr': (
       title: 'Bekleyen işleri alın',
-      line: 'Yakınınızdaki yeni işler, gelir gelmez.',
+      line: 'Almadan önce mesafeyi ve tahsil edilecek tutarı görün.',
+    ),
+  },
+  // 302 The courier's days.
+  'days': {
+    'en': (
+      title: 'Your days in numbers',
+      line: 'What you delivered and collected, day by day.',
+    ),
+    'ar': (title: 'أيامك بالأرقام', line: 'توصيلاتك وما حصّلته، يومًا بيوم.'),
+    'tr': (
+      title: 'Günleriniz rakamlarla',
+      line: 'Teslim ve tahsil ettikleriniz, gün gün.',
     ),
   },
   'account': {
