@@ -62,18 +62,18 @@ const devices = [
     EdgeInsets.only(top: 24, bottom: 16),
     tablet: true,
   ),
-  Device('iphone', Size(1290, 2796), 3, EdgeInsets.only(top: 59, bottom: 34)),
+  Device('iphone', Size(1290, 2796), 3, EdgeInsets.only(top: 24, bottom: 20)),
   Device(
     'iphone-65',
     Size(1284, 2778),
     3,
-    EdgeInsets.only(top: 47, bottom: 34),
+    EdgeInsets.only(top: 24, bottom: 20),
   ),
   Device(
     'iphone-63',
     Size(1206, 2622),
     3,
-    EdgeInsets.only(top: 62, bottom: 34),
+    EdgeInsets.only(top: 24, bottom: 20),
   ),
   // App Store Connect's 2007 × 2853 screenshots (it also takes 1398 × 2034).
   Device(
@@ -113,13 +113,11 @@ const _notice = {
 
 /// A screen of the listing: the demo app it shows and how to get there.
 class Shot {
-  const Shot(this.name, this.appId, this.open, {this.dark = false});
+  const Shot(this.name, this.appId, this.open);
 
   final String name;
   final String appId;
 
-  /// The screen is dark (light status bar icons).
-  final bool dark;
   final Future<void> Function(WidgetTester tester, TestApp app, String lang)
   open;
 }
@@ -135,7 +133,7 @@ final shots = [
     await push(tester, app, '/scan');
     app.scanner.see(FakeOwnerApi.ticketCode);
     await settle(tester);
-  }, dark: true),
+  }),
   Shot('notify', FakeOwnerApi.restaurantId, (tester, app, lang) async {
     await push(tester, app, '/notify');
     final fields = find.byType(TextField);
@@ -233,12 +231,10 @@ void main() {
                   child: StorePoster(
                     screen: screen,
                     screenSize: device.logical,
-                    bars: device.padding,
                     caption: caption,
                     language: lang,
                     tablet: device.tablet,
                     dark: index.isEven,
-                    darkScreen: shot.dark,
                   ),
                 ),
               );
@@ -327,7 +323,6 @@ void main() {
               child: StoreBanner(
                 screens: screens,
                 screenSize: iphone.logical,
-                bars: iphone.padding,
                 icon: icon,
                 language: lang,
               ),

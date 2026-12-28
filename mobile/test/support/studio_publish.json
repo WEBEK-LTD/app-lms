@@ -176,9 +176,9 @@
  },
  "first": {
   "en": {
-   "etag": "\"2026-11-18T10:00:00Z.1~fd7bd8e82~5531bade6d2d~t6440ddc3~l1.c146f4edc8a\"",
+   "etag": "\"2026-11-18T10:00:00Z.1~fd7bd8e82~5531bade6d2d~ta1558cd0~l1.c146f4edc8a\"",
    "navigation": {
-    "version": "2026-11-18T10:00:00Z.1~fd7bd8e82~5531bade6d2d~t6440ddc3~l1.c146f4edc8a",
+    "version": "2026-11-18T10:00:00Z.1~fd7bd8e82~5531bade6d2d~ta1558cd0~l1.c146f4edc8a",
     "tabs": [
      {
       "id": "home",
@@ -1092,7 +1092,7 @@
              "max_lines": 1
             },
             {
-             "id": "demo-48-lang",
+             "id": "language-switch",
              "type": "row",
              "width": 42,
              "height": 42,
@@ -1113,7 +1113,7 @@
              },
              "children": [
               {
-               "id": "demo-48-lang-0",
+               "id": "language-switch-0",
                "type": "icon",
                "color": "#FFFFFF",
                "icon": "language",
@@ -2307,9 +2307,9 @@
    }
   },
   "ar": {
-   "etag": "\"2026-11-18T10:00:00Z.1~fd7bd8e82~5531bade6d2d~t6440ddc3~l1.ar.c146f4edc8a\"",
+   "etag": "\"2026-11-18T10:00:00Z.1~fd7bd8e82~5531bade6d2d~ta1558cd0~l1.ar.c146f4edc8a\"",
    "navigation": {
-    "version": "2026-11-18T10:00:00Z.1~fd7bd8e82~5531bade6d2d~t6440ddc3~l1.ar.c146f4edc8a",
+    "version": "2026-11-18T10:00:00Z.1~fd7bd8e82~5531bade6d2d~ta1558cd0~l1.ar.c146f4edc8a",
     "tabs": [
      {
       "id": "home",
@@ -3223,7 +3223,7 @@
              "max_lines": 1
             },
             {
-             "id": "demo-48-lang",
+             "id": "language-switch",
              "type": "row",
              "width": 42,
              "height": 42,
@@ -3244,7 +3244,7 @@
              },
              "children": [
               {
-               "id": "demo-48-lang-0",
+               "id": "language-switch-0",
                "type": "icon",
                "color": "#FFFFFF",
                "icon": "language",
@@ -4440,9 +4440,9 @@
  },
  "second": {
   "en": {
-   "etag": "\"2026-11-18T10:05:00Z.2~f5a59bf15~572317b7aee0~t6440ddc3~l1.c146f4edc8a\"",
+   "etag": "\"2026-11-18T10:05:00Z.2~f5a59bf15~572317b7aee0~ta1558cd0~l1.c146f4edc8a\"",
    "navigation": {
-    "version": "2026-11-18T10:05:00Z.2~f5a59bf15~572317b7aee0~t6440ddc3~l1.c146f4edc8a",
+    "version": "2026-11-18T10:05:00Z.2~f5a59bf15~572317b7aee0~ta1558cd0~l1.c146f4edc8a",
     "tabs": [
      {
       "id": "home",
@@ -5356,7 +5356,7 @@
              "max_lines": 1
             },
             {
-             "id": "demo-48-lang",
+             "id": "language-switch",
              "type": "row",
              "width": 42,
              "height": 42,
@@ -5377,7 +5377,7 @@
              },
              "children": [
               {
-               "id": "demo-48-lang-0",
+               "id": "language-switch-0",
                "type": "icon",
                "color": "#FFFFFF",
                "icon": "language",

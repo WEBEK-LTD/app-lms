@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { framedBySelf, newNonce, noncePolicy, themeScriptHash } from "./lib/csp-nonce";
+import { framedBySelf, newNonce, noncePolicy, inlineScriptHashes } from "./lib/csp-nonce";
 import { agencyFile, agencyPage } from "./lib/agencies/host-pages";
 import { FORWARDED_HOST, trustedForwardedHost } from "./lib/forwarded-host";
 
@@ -68,7 +68,7 @@ const AGENCY_ICONS: Record<string, string> = { "/favicon.ico": "/api/agency-icon
  * client signs a contract.
  */
 export async function proxy(request: NextRequest): Promise<NextResponse> {
-  const nonced = noncePolicy(newNonce(), await themeScriptHash(), process.env.NODE_ENV === "development");
+  const nonced = noncePolicy(newNonce(), await inlineScriptHashes(), process.env.NODE_ENV === "development");
   // 281 The site editor's canvas is framed by the editor, on this origin only.
   const policy = request.nextUrl.pathname === "/site-editor-canvas" ? framedBySelf(nonced) : nonced;
   const headers = new Headers(request.headers);

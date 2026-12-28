@@ -473,7 +473,7 @@ function parseAction(ctx: Context, where: string, value: unknown, required: bool
       // 31 Only screens the app's module opens: anything else would do nothing when tapped.
       else if (!appOpensScreen(ctx.app, v.screen)) c.fail(where, `this app has no "${screenName(v.screen)}" screen. Choose another screen.`);
       // 162 Build your bouquet, a store's only, over its shop; 211 and the trade-in estimator and Build your PC.
-      if (oneOf(ACTION_FLOWS, v.flow) && v.flow !== "language" && v.screen === "search" && ctx.app.appType === "store") return { type: "screen", screen: "search", flow: v.flow };
+      if (oneOf(ACTION_FLOWS, v.flow) && v.screen === "search" && ctx.app.appType === "store") return { type: "screen", screen: "search", flow: v.flow };
       // 157 The shop opened at one of its categories (a tile's, a ring's): its ID, or the shop as it is.
       if (v.screen === "search" && v.category_id !== undefined && v.category_id !== null && v.category_id !== "") {
         const category = String(v.category_id).trim();

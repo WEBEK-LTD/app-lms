@@ -181,7 +181,7 @@ describe("289.14 the badge and its words", () => {
     expect(offerLabel({ buy: 3, get: 1, percent: 50 }, "ar-EG")).toBe("اشترِ 3 واحصل على 1 بخصم 50%");
     expect(offerLabel({ buy: 2, get: 1, percent: 100 }, "tr")).toBe("2 alana 1 bedava");
     expect(offerLabel({ buy: 3, get: 1, percent: 50 }, "tr")).toBe("3 alana 1 %50 indirimli");
-    expect(offerLabel({ buy: 2, get: 1, percent: 100 }, "fr")).toBe("Buy 2, get 1 free");
+    expect(offerLabel({ buy: 2, get: 1, percent: 100 }, "de")).toBe("Buy 2, get 1 free");
   });
 
   it("shows the offer that gives most on a product", () => {

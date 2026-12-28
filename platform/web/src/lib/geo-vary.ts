@@ -51,9 +51,16 @@ export const CACHED_PAGES: string[] = ["", "/ar", "/tr"].flatMap((lang) => CACHE
  */
 export const CACHE_VARY_QUERY = ["q", "kind", "price", "sort", "designer", "period", "demo", "download"] as const;
 
+/**
+ * 270.8 The address part a page is asked for again with when its own files
+ * are gone (components/fresh-page-script.tsx): a number nobody used before,
+ * so Netlify's cache has no copy to answer with.
+ */
+export const FRESH_QUERY = "fresh";
+
 /** The cache key Netlify uses for those pages: the address parts above and the session cookies. */
 export function pageVaryHeaders(): { key: string; value: string }[] {
-  return [{ key: "Netlify-Vary", value: `query=${CACHE_VARY_QUERY.join("|")},cookie=${SESSION_VARY_COOKIES.join("|")}` }];
+  return [{ key: "Netlify-Vary", value: `query=${[...CACHE_VARY_QUERY, FRESH_QUERY].join("|")},cookie=${SESSION_VARY_COOKIES.join("|")}` }];
 }
 
 /** 268 The cached pages' headers: the cache key above and how long Netlify keeps a copy (browsers keep none). */
@@ -102,5 +109,9 @@ const KEPT_STALE_SECONDS = 7 * 86_400;
 
 /** 270.6 What Netlify's cache is told about those pages (its Next.js runtime reads this header in place of Next.js's own). */
 export function keptPageHeaders(): { key: string; value: string }[] {
-  return [{ key: "CDN-Cache-Control", value: `public, s-maxage=${CACHE_SECONDS}, stale-while-revalidate=${KEPT_STALE_SECONDS}` }];
+  return [
+    { key: "CDN-Cache-Control", value: `public, s-maxage=${CACHE_SECONDS}, stale-while-revalidate=${KEPT_STALE_SECONDS}` },
+    // 270.8 A page asked for again gets a copy of its own; the runtime adds this to its own key.
+    { key: "Netlify-Vary", value: `query=${FRESH_QUERY}` },
+  ];
 }

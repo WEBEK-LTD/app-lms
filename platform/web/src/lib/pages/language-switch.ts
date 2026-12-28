@@ -1,4 +1,5 @@
 import type { App } from "../data/types";
+import type { StudioScreens } from "../studio/screens";
 import type { Layout, StudioNode } from "./types";
 
 /**
@@ -18,11 +19,17 @@ export function hasLanguageSwitch(app: Pick<App, "appType"> & Partial<Pick<App, 
   return app.appType === "store" && FLOWER_LOOKS.test(app.design ?? "");
 }
 
+/** `Config.screens` with the sign-in screen's button, in the flower shop's apps. */
+export function withLanguageButton(config: { screens?: StudioScreens }, app: Parameters<typeof hasLanguageSwitch>[0]): { screens?: StudioScreens } {
+  return hasLanguageSwitch(app) ? { screens: { ...config.screens, language_switch: true } } : config;
+}
+
 const opens = (node: StudioNode, screen: string) => node.action?.type === "screen" && node.action.screen === screen && !node.action.category_id;
 
 /** The bag's disc with a globe in it: the look, the size and the colours the shop gave its header. */
 function languageDisc(bag: StudioNode): StudioNode {
-  const id = `${bag.id}-lang`;
+  // One on the page: the same id each time it is served.
+  const id = "language-switch";
   const action = { type: "screen", screen: "settings", flow: "language" } as const;
   if (bag.type === "icon") return { ...bag, id, icon: "language", action };
   return { ...bag, id, action, children: (bag.children ?? []).map((c, i) => (c.type === "icon" ? { ...c, id: `${id}-${i}`, icon: "language" } : { ...c, id: `${id}-${i}` })) };

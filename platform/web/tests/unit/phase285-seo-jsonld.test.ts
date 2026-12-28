@@ -59,14 +59,14 @@ describe("285 Search titles long enough", () => {
 
 describe("285 the cached pages keep a copy per search and filter", () => {
   it("keys Netlify's cache on every address part the market, pricing and demo pages read", async () => {
-    const { CACHE_VARY_QUERY, pageVaryHeaders } = await import("@/lib/geo-vary");
+    const { CACHE_VARY_QUERY, FRESH_QUERY, pageVaryHeaders } = await import("@/lib/geo-vary");
     const { isFiltered } = await import("@/site/templates-sections");
     for (const key of ["q", "kind", "price", "sort", "designer"]) {
       expect(isFiltered({ [key]: "x" }), key).toBe(true);
       expect(CACHE_VARY_QUERY, key).toContain(key);
     }
     for (const key of ["period", "demo", "download"]) expect(CACHE_VARY_QUERY, key).toContain(key);
-    expect(pageVaryHeaders()[0]!.value.startsWith(`query=${CACHE_VARY_QUERY.join("|")},`)).toBe(true);
+    expect(pageVaryHeaders()[0]!.value.startsWith(`query=${[...CACHE_VARY_QUERY, FRESH_QUERY].join("|")},`)).toBe(true);
   });
 
   it("Netlify's Next.js runtime keeps those parts in the key it sends", async () => {

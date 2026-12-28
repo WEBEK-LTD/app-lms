@@ -4,7 +4,6 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:yallapp_business/core/theme/theme.dart';
 
 /// A screen's headline and the line under it.
@@ -178,14 +177,12 @@ class StoreBanner extends StatelessWidget {
     super.key,
     required this.screens,
     required this.screenSize,
-    required this.bars,
     required this.icon,
     required this.language,
   });
 
   final List<ui.Image> screens;
   final Size screenSize;
-  final EdgeInsets bars;
   final ui.Image icon;
   final String language;
 
@@ -304,10 +301,8 @@ class StoreBanner extends StatelessWidget {
                                 child: _Device(
                                   screen: screen,
                                   size: screenSize,
-                                  bars: bars,
                                   tablet: false,
                                   onDark: true,
-                                  darkScreen: false,
                                 ),
                               ),
                             ],
@@ -327,31 +322,25 @@ class StoreBanner extends StatelessWidget {
 }
 
 /// The finished screenshot: [caption] over [screen] (the app's own
-/// screenshot, [screenSize] logical pixels with [bars] as its system bars)
+/// screenshot, [screenSize] logical pixels)
 /// in a phone or [tablet] frame, on Midnight or ([dark] false) Ivory.
 class StorePoster extends StatelessWidget {
   const StorePoster({
     super.key,
     required this.screen,
     required this.screenSize,
-    required this.bars,
     required this.caption,
     required this.language,
     required this.tablet,
     required this.dark,
-    required this.darkScreen,
   });
 
   final ui.Image screen;
   final Size screenSize;
-  final EdgeInsets bars;
   final Caption caption;
   final String language;
   final bool tablet;
   final bool dark;
-
-  /// The screen itself is dark (the door scanner): light status bar icons.
-  final bool darkScreen;
 
   @override
   Widget build(BuildContext context) {
@@ -434,10 +423,8 @@ class StorePoster extends StatelessWidget {
                       child: _Device(
                         screen: screen,
                         size: screenSize,
-                        bars: bars,
                         tablet: tablet,
                         onDark: dark,
-                        darkScreen: darkScreen,
                       ),
                     ),
                   ),
@@ -451,39 +438,26 @@ class StorePoster extends StatelessWidget {
   }
 }
 
-/// A thin, plain device: the screen, a bezel, a camera and a status bar.
+/// A thin, plain device: the screen in a bezel. No clock, signal, Wi-Fi,
+/// battery or camera is drawn over it (303), as in Yallapp Courier's.
 class _Device extends StatelessWidget {
   const _Device({
     required this.screen,
     required this.size,
-    required this.bars,
     required this.tablet,
     required this.onDark,
-    required this.darkScreen,
   });
 
   final ui.Image screen;
   final Size size;
-  final EdgeInsets bars;
   final bool tablet;
   final bool onDark;
-  final bool darkScreen;
 
   @override
   Widget build(BuildContext context) {
     final bezel = size.width * (tablet ? 0.028 : 0.034);
     final outer = size.width * (tablet ? 0.06 : 0.135);
     final inner = outer - bezel;
-    final camera = bezel * (tablet ? 0.45 : 0.62);
-    final island = !tablet && bars.top >= 44;
-    final barInk = darkScreen ? Brand.ivory : Brand.midnight;
-    final barText = TextStyle(
-      fontFamily: latinFont,
-      // As on the phone: about 12 points on Android, 15 beside the island.
-      fontSize: island ? 15 : bars.top * 0.52,
-      fontWeight: FontWeight.w600,
-      color: barInk,
-    );
     return Container(
       padding: EdgeInsets.all(bezel),
       decoration: BoxDecoration(
@@ -516,71 +490,6 @@ class _Device extends StatelessWidget {
                   filterQuality: FilterQuality.high,
                 ),
               ),
-              // The status bar, as on a phone at rest.
-              Positioned(
-                left: 0,
-                right: 0,
-                top: 0,
-                height: bars.top,
-                child: Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: tablet
-                          ? bars.top
-                          : size.width * (island ? 0.1 : 0.07),
-                    ),
-                    child: Row(
-                      children: [
-                        Text('9:41', style: barText),
-                        const Spacer(),
-                        for (final icon in const [
-                          Symbols.signal_cellular_alt_rounded,
-                          Symbols.wifi_rounded,
-                          Symbols.battery_full_rounded,
-                        ])
-                          Padding(
-                            padding: const EdgeInsets.only(left: 3),
-                            child: Icon(
-                              icon,
-                              size: island ? 16 : bars.top * 0.6,
-                              color: barInk,
-                              fill: 1,
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              // An iPhone's island, an Android phone's camera hole; a
-              // tablet's camera sits in its bezel, out of sight.
-              if (island)
-                Positioned(
-                  top: bars.top * 0.19,
-                  left: (size.width - size.width * 0.29) / 2,
-                  child: Container(
-                    width: size.width * 0.29,
-                    height: bars.top * 0.62,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF07061A),
-                      borderRadius: BorderRadius.circular(bars.top),
-                    ),
-                  ),
-                )
-              else if (!tablet)
-                Positioned(
-                  top: (bars.top - camera) / 2,
-                  left: (size.width - camera) / 2,
-                  child: Container(
-                    width: camera,
-                    height: camera,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF07061A),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                ),
             ],
           ),
         ),

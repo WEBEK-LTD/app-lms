@@ -1,1 +1,1 @@
-Yallapp Courier'ın ilk sürümü: teslimat yaptığınız tüm şirketler için tek giriş, görevde ve görev dışı, işleriniz ve adımları, tahsil edilecek nakit, aramalar, yol tarifi ve bildirimler.
+Yallapp Courier'ın yol için tasarlanmış yeni görünümü: büyük ve net adımlar, her adımı onaylamak için kaydırma, gündüz ve gece. Günlerim: son 30 gündeki teslimatlarınız, mesafeniz ve tahsil ettiğiniz nakit. Şirketiniz belirlediyse her teslimat için ücretiniz de burada.
