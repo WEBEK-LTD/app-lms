@@ -917,7 +917,7 @@ Rehberler: [Yallapp Studio: uygulamanı özgürce tasarla](/docs/yallapp-studio)
       tr: "Kuryelerim için Yallapp Courier'ı seçtim. Nasıl giriş yapıp işlerimizi alırlar ve biri birden fazla şirkete teslimat yapıyorsa ne olur?",
     },
     answer: {
-      en: `Yallapp Courier is Yallapp's own app for couriers: they sign in once, choose your company and work on your jobs, with your name and logo. It is coming to Google Play and the App Store.
+      en: `Yallapp Courier is Yallapp's own app for couriers: they sign in once, choose your company and work on your jobs, with your name and logo. It is on Google Play, and it is coming to the App Store.
 
 **1. Choose it**
 In your delivery project's dashboard, open **Delivery settings** and, under **Where your couriers work**, choose **In Yallapp Courier**.
@@ -943,7 +943,7 @@ Someone who delivers for several companies on Yallapp Courier signs in once and 
 A courier you pause or delete on **Couriers** is signed out of your company at once. A courier deletes their own Yallapp Courier account in the app, from **Account**; your list of couriers and your shipments' records stay as they are.
 
 Guide: [Yallapp Courier for your couriers](/docs/yallapp-courier).`,
-      ar: `Yallapp Courier هو تطبيق Yallapp الخاص بالمناديب: يسجّلون الدخول إليه مرة واحدة، ويختارون شركتك، ويعملون على مهامك باسمك وشعارك. وهو في طريقه إلى Google Play وApp Store.
+      ar: `Yallapp Courier هو تطبيق Yallapp الخاص بالمناديب: يسجّلون الدخول إليه مرة واحدة، ويختارون شركتك، ويعملون على مهامك باسمك وشعارك. وهو متاح على Google Play وفي طريقه إلى App Store.
 
 **1. اختره**
 في لوحة تحكم مشروع التوصيل، افتح **إعدادات التوصيل** واختر **في Yallapp Courier** تحت **أين يعمل مناديبك**.
@@ -969,7 +969,7 @@ Guide: [Yallapp Courier for your couriers](/docs/yallapp-courier).`,
 المندوب الذي توقفه أو تحذفه في **المناديب** يُسجَّل خروجه من شركتك فورًا. ويحذف المندوب حسابه على Yallapp Courier من التطبيق، من **الحساب**، وتبقى قائمة مناديبك وسجلات شحناتك كما هي.
 
 الدليل: [Yallapp Courier لمناديبك](/docs/yallapp-courier).`,
-      tr: `Yallapp Courier, Yallapp'ın kuryeler için kendi uygulamasıdır: kuryeler ona bir kez giriş yapar, şirketinizi seçer ve adınız ve logonuzla sizin işleriniz üzerinde çalışır. Google Play'e ve App Store'a geliyor.
+      tr: `Yallapp Courier, Yallapp'ın kuryeler için kendi uygulamasıdır: kuryeler ona bir kez giriş yapar, şirketinizi seçer ve adınız ve logonuzla sizin işleriniz üzerinde çalışır. Google Play'de, yakında App Store'da.
 
 **1. Onu seçin**
 Teslimat projenizin panelinde **Teslimat ayarları**'nı açın ve **Kuryeleriniz nerede çalışır** altında **Yallapp Courier'da** seçeneğini seçin.

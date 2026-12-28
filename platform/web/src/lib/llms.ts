@@ -55,7 +55,7 @@ const COPY: Record<LlmsLang, Copy> = {
     intro: [
       `A business picks its kind of app, adds its brand and its content, and ${COMPANY.name} builds the app and publishes it on ${STORES}, under the business's own name or for it. Apps come in English, Arabic and Turkish.`,
       "The content comes from where the business already keeps it: a WordPress site (with Yallapp's plugin), a platform such as Shopify, its own API, or no website at all, managed in the Yallapp dashboard.",
-      "Yallapp Studio is for projects that need more: delivery companies, with Yallapp Courier for their couriers (coming to Google Play and the App Store), food delivery from many restaurants, rides and taxis on a live map, academies with many teachers, schools and universities.",
+      "Yallapp Studio is for projects that need more: delivery companies, with Yallapp Courier for their couriers (on Google Play, and coming to the App Store), food delivery from many restaurants, rides and taxis on a live map, academies with many teachers, schools and universities.",
       `The ${COMPANY.name} team is in ${COMPANY_PLACE}. ${companyNotice("en")}`,
     ],
     sections: { main: "Main pages", solutions: "Apps by kind of business", studio: "Yallapp Studio projects", docs: "Guides", company: "Company and policies", other: "Other languages" },
@@ -89,7 +89,7 @@ const COPY: Record<LlmsLang, Copy> = {
     intro: [
       `يختار النشاط التجاري نوع تطبيقه، ويضيف علامته ومحتواه، ثم يبني ${COMPANY.name} التطبيق وينشره على Google Play وApp Store وGalaxy Store وAppGallery وGetApps، باسم النشاط نفسه أو نيابة عنه. والتطبيقات بالعربية والإنجليزية والتركية.`,
       "ويأتي المحتوى من حيث يحفظه النشاط أصلًا: موقع WordPress (بإضافة Yallapp)، أو منصة مثل Shopify، أو واجهته البرمجية الخاصة، أو من دون موقع إطلاقًا عبر لوحة تحكم Yallapp.",
-      "أما Yallapp Studio فللمشاريع التي تحتاج إلى أكثر: شركات التوصيل مع تطبيق Yallapp Courier لمناديبها (قريبًا على Google Play وApp Store)، وتوصيل الطعام من مطاعم كثيرة، والمشاوير وسيارات الأجرة على خريطة حيّة، والأكاديميات متعددة المدرسين، والمدارس، والجامعات.",
+      "أما Yallapp Studio فللمشاريع التي تحتاج إلى أكثر: شركات التوصيل مع تطبيق Yallapp Courier لمناديبها (متاح على Google Play، وقريبًا على App Store)، وتوصيل الطعام من مطاعم كثيرة، والمشاوير وسيارات الأجرة على خريطة حيّة، والأكاديميات متعددة المدرسين، والمدارس، والجامعات.",
       `فريق ${COMPANY.name} في القاهرة، مصر. ${companyNotice("ar")}`,
     ],
     sections: { main: "الصفحات الرئيسية", solutions: "التطبيقات حسب نوع النشاط", studio: "مشاريع Yallapp Studio", docs: "الأدلة", company: "الشركة والسياسات", other: "لغات أخرى" },

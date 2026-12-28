@@ -6251,6 +6251,7 @@ TestFlight; publishing stays a click in the consoles.
 | [x] | 303.3 The store pictures of both apps: no clock, signal, Wi-Fi, battery or camera drawn over the screens; the courier's vehicle in the picture's own language | `courier_store_screenshots_test.dart`, `store_screenshots_test.dart` |
 | [ ] | 303.4 The runs: TestFlight, then Google Play's internal testing (from `main` only) | the runs |
 | [ ] | 303.5 Both on a real Android phone and an iPhone: signing in, a push, the team's mailboxes, a courier's job from end to end | the owner |
+| [x] | 303.8 Yallapp Courier is on Google Play (1.0.1, its public page seen on 28 December 2026): the website, the guides, the community's starter posts, the dashboard and the ready email say so; the App Store stays "coming" | `website-seo.test.ts`, `llms.test.ts` |
 
 ## Phase 304: French
 

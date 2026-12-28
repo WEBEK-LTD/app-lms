@@ -1082,7 +1082,7 @@ In a multi-vendor app, your couriers work in your couriers' own app, with your n
 
 ## Yallapp Courier
 
-Yallapp Courier is Yallapp's own app for couriers, for delivery companies made in Yallapp Studio, where customers send parcels. In such a project, open **Delivery settings** and, under **Where your couriers work**, choose **In Yallapp Courier**. You build and publish nothing for your couriers, and they see your name and logo and only your jobs. It's coming to Google Play and the App Store.
+Yallapp Courier is Yallapp's own app for couriers, for delivery companies made in Yallapp Studio, where customers send parcels. In such a project, open **Delivery settings** and, under **Where your couriers work**, choose **In Yallapp Courier**. You build and publish nothing for your couriers, and they see your name and logo and only your jobs. It's on Google Play, and it's coming to the App Store.
 
 ![Couriers in a delivery company's project](/community/starter/delivery-couriers.jpg)
 
@@ -1116,7 +1116,7 @@ Guides: [Yallapp Courier for your couriers](/docs/yallapp-courier) and [Multi-ve
 
 ## Yallapp Courier
 
-Yallapp Courier هو تطبيق Yallapp الخاص بالمناديب، لشركات التوصيل المصنوعة في Yallapp Studio، حيث يرسل العملاء طرودًا. في مشروع كهذا، افتح **إعدادات التوصيل** واختر **في Yallapp Courier** تحت **أين يعمل مناديبك**. فلا تنشئ لمناديبك شيئًا ولا تنشره، ويرون اسمك وشعارك ومهامك فقط. وهو في طريقه إلى Google Play وApp Store.
+Yallapp Courier هو تطبيق Yallapp الخاص بالمناديب، لشركات التوصيل المصنوعة في Yallapp Studio، حيث يرسل العملاء طرودًا. في مشروع كهذا، افتح **إعدادات التوصيل** واختر **في Yallapp Courier** تحت **أين يعمل مناديبك**. فلا تنشئ لمناديبك شيئًا ولا تنشره، ويرون اسمك وشعارك ومهامك فقط. وهو متاح على Google Play وفي طريقه إلى App Store.
 
 ![المناديب في مشروع شركة توصيل](/community/starter/delivery-couriers.jpg)
 
@@ -1150,7 +1150,7 @@ Müşteriler siparişlerini gelip de alabilir ya da ileri bir zaman için sipari
 
 ## Yallapp Courier
 
-Yallapp Courier, Yallapp'ın kuryeler için kendi uygulamasıdır; Yallapp Studio'da yapılmış, müşterilerin gönderi yolladığı teslimat şirketleri içindir. Böyle bir projede **Teslimat ayarları**'nı açın ve **Kuryeleriniz nerede çalışır** altında **Yallapp Courier'da**'yı seçin. Kuryeleriniz için hiçbir şey derlemez ve yayınlamazsınız; onlar adınızı, logonuzu ve yalnızca sizin işlerinizi görür. Google Play'e ve App Store'a geliyor.
+Yallapp Courier, Yallapp'ın kuryeler için kendi uygulamasıdır; Yallapp Studio'da yapılmış, müşterilerin gönderi yolladığı teslimat şirketleri içindir. Böyle bir projede **Teslimat ayarları**'nı açın ve **Kuryeleriniz nerede çalışır** altında **Yallapp Courier'da**'yı seçin. Kuryeleriniz için hiçbir şey derlemez ve yayınlamazsınız; onlar adınızı, logonuzu ve yalnızca sizin işlerinizi görür. Google Play'de, yakında App Store'da.
 
 ![Bir teslimat şirketinin projesinde kuryeler](/community/starter/delivery-couriers.jpg)
 
