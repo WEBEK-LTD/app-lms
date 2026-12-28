@@ -222,8 +222,8 @@ class FoodLine {
   final List<String> options;
   final Money total;
 
-  /// 306 A food order's dish: its picture and its description (null once it
-  /// was deleted, in a marketplace's orders and on older servers).
+  /// 306 A food order's dish, or a marketplace's product: its picture and what
+  /// is written about it (null once it was deleted and on older servers).
   final String? imageUrl;
   final LineProduct? product;
 }

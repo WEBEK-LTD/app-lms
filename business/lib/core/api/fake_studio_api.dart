@@ -1470,6 +1470,24 @@ mixin _FakeStudio implements OwnerApi {
               .replaceFirst(RegExp(r'^\d+ × '), ''),
           'options': <String>[],
           'total': _money(total),
+          // 306 The oil is still sold there; the rest was deleted since.
+          if (summary.contains('Olive oil')) ...{
+            'image_url': 'https://yallapp.com.tr/demo-photos/sunflower-oil.jpg',
+            'product': {
+              'id': 71,
+              'url': null,
+              'sku': 'OIL-1L',
+              'images': [
+                'https://yallapp.com.tr/demo-photos/sunflower-oil.jpg',
+              ],
+              'description': 'Cold pressed from early olives.',
+              'details': [
+                {'label': 'Code (SKU)', 'value': 'OIL-1L'},
+                {'label': 'Brand', 'value': 'Zeytin'},
+              ],
+              'info': <Json>[],
+            },
+          },
         },
       ],
       'customer': {

@@ -105,6 +105,20 @@ void main() {
     });
   }
 
+  testWidgets("a marketplace's order shows its products", (tester) async {
+    final app = TestApp(appId: FakeOwnerApi.marketId);
+    await app.pump(tester, size: _tall);
+    await push(tester, app, Paths.marketOrder('42'));
+    expect(find.textContaining('Olive oil 1 L'), findsWidgets);
+    expect(find.text('Cold pressed from early olives.'), findsOneWidget);
+    expect(find.textContaining('OIL-1L'), findsOneWidget);
+    expect(find.byType(ProductPicture), findsOneWidget);
+    // Deleted since: the line of text it was ordered with.
+    await push(tester, app, Paths.marketOrder('41'));
+    expect(find.textContaining('Apples 1 kg'), findsWidgets);
+    expect(find.byType(LineProductDetails), findsNothing);
+  });
+
   test('a food line from an older server has no dish', () {
     final line = FoodLine.fromJson(const {'quantity': 2, 'name': 'Koshari'});
     expect(line.product, isNull);

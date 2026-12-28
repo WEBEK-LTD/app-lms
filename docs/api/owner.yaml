@@ -8514,6 +8514,12 @@ components:
                   name: { type: string }
                   options: { type: array, items: { type: string } }
                   total: { $ref: '#/components/schemas/Money' }
+                  image_url: { type: [string, 'null'], format: uri, description: "306 The product's or the dish's picture, as it was ordered. Missing on older servers." }
+                  product:
+                    oneOf:
+                      - $ref: '#/components/schemas/LineProduct'
+                      - type: 'null'
+                    description: 306 The product or the dish in full, as it is today, without a link; null once it was deleted. Missing on older servers.
             timeline:
               type: array
               items: { $ref: '#/components/schemas/Stage' }

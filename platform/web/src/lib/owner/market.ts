@@ -1,5 +1,6 @@
 import { ownerRatingJson } from "./ratings";
 import type { DashKey } from "@/i18n/dashboard";
+import { assetUrl } from "../assets";
 import { localToUtc, utcToLocal } from "../bookings/time";
 import type { App, ComplaintDecision, MarketComplaint, MarketOrder, MarketOrderStatus } from "../data/types";
 import { deliverySettingsOf } from "../delivery/settings";
@@ -77,19 +78,58 @@ export async function listMarketOrders(ctx: OwnerContext, params: Record<string,
   return { status: 200, body: { ...pageJson(page, total), items: items.map((o) => marketOrderJson(ctx, o)) } };
 }
 
+/** 306 The products of an order's lines as they are today, by ID, in the shape of a shop order's (line-product.ts): a restaurant's dishes, a shop's products. One deleted since isn't among them. */
+async function lineGoods(ctx: OwnerContext, app: App, o: MarketOrder) {
+  const { store } = ctx.deps;
+  const { t } = ctx;
+  if (o.vendorId === null) return new Map<number, LineProductJson>();
+  if (o.vendorKind === "restaurant") {
+    const menu = await store.getRestaurantMenu(app.id, o.vendorId);
+    return new Map(
+      menu?.sections.flatMap((s) =>
+        s.dishes.map((d) => [d.id, lineProduct({ id: d.id, sku: null, assets: [d.imageAssetId], description: d.description, details: [[t("owner.productCategory"), s.name]] })] as const),
+      ),
+    );
+  }
+  const ids = [...new Set(o.lines.map((l) => l.productId))];
+  const found = await Promise.all(ids.map((id) => store.getMarketProduct(app.id, id)));
+  return new Map(
+    found.flatMap((p) =>
+      p && p.vendorId === o.vendorId
+        ? [[p.id, lineProduct({ id: p.id, sku: p.sku, assets: [p.imageAssetId, ...(p.galleryAssetIds ?? [])], description: p.description, details: [[t("owner.productSku"), p.sku], [t("owner.productBarcode"), p.barcode], [t("owner.productBrand"), p.brand]] })] as const]
+        : [],
+    ),
+  );
+}
+
+type LineProductJson = ReturnType<typeof lineProduct>;
+
+function lineProduct({ id, sku, assets, description, details }: { id: number; sku: string | null; assets: (string | null | undefined)[]; description: string | null | undefined; details: [string, string | null | undefined][] }) {
+  return {
+    id,
+    // The marketplace's app has no page of a product to open.
+    url: null,
+    sku: sku?.trim() || null,
+    images: assets.flatMap((a) => (a ? [assetUrl(a)] : [])),
+    description: description?.trim() || null,
+    details: details.flatMap(([label, value]) => (value?.trim() ? [{ label, value: value.trim() }] : [])),
+    info: [],
+  };
+}
+
 export async function getMarketOrder(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {
   const { app } = appScope(ctx, params.app_id, "market");
   const { store } = ctx.deps;
   const o = await store.getMarketOrder(app.id, intParam(params.market_order_id));
   if (!o) throw notFound();
   // 132 The app's courier on it, with their phone.
-  const job = o.shipmentId !== null ? await store.getShipment(app.id, o.shipmentId) : null;
+  const [job, goods] = await Promise.all([o.shipmentId !== null ? store.getShipment(app.id, o.shipmentId) : null, lineGoods(ctx, app, o)]);
   const courier = job?.courierId ? await store.getCourier(app.id, job.courierId) : null;
   return {
     status: 200,
     body: {
       ...marketOrderJson(ctx, o),
-      lines: o.lines.map((l) => ({ quantity: l.pickedQuantity ?? l.quantity, name: l.name, options: [...l.choices, ...(l.note ? [l.note] : [])], total: minorMoney(l.total, o.currency) })),
+      lines: o.lines.map((l) => ({ quantity: l.pickedQuantity ?? l.quantity, name: l.name, options: [...l.choices, ...(l.note ? [l.note] : [])], total: minorMoney(l.total, o.currency), image_url: l.imageUrl ?? goods.get(l.productId)?.images[0] ?? null, product: goods.get(l.productId) ?? null })),
       // 132 The customer (the app's support may call them; the places never see the number), where it goes, when, how it was paid and what the total is made of.
       customer: {
         name: o.customerName,

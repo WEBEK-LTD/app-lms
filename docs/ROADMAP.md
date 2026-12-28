@@ -6278,3 +6278,20 @@ The owner (28 December): in the app, a new order arrives with another ring than 
 | [x] | 305.3 On the server, for the apps already on phones: signing in again on the same phone keeps its sounds, and an app with ringtones (1.0.4 and later) whose choice isn't there rings by the phone's own settings on Android and with the app's first sounds on an iPhone, in place of the phone's default | `phase207-push-sounds.test.ts`, `owner-api.test.ts` |
 | [x] | 305.4 Settings › Ringtones: when new orders ring by their value the row says so, and a sound chosen for new orders is the one they ring with from then on | `phase207_ringtones_test.dart` |
 | [ ] | 305.5 A build of the app with 305.2 and 305.4 to testing, and a real order heard on an iPhone and an Android phone, the app open, closed and the phone locked | on real phones |
+
+## Phase 306: An order in Yallapp Business shows, copies and prints everything
+
+The owner (28 December), with a picture of an order whose lines were a name and a price: each line shows all the shop wrote about the product (its picture, name, details, link, price and the rest), the gift card's message, the recipient's number and the whole of their details can be copied, the order prints as a page designed for paper, and the gift card prints alone in a look chosen in the app, for flower shops and ordinary ones and for every occasion.
+
+| Status | Item | Tests |
+|---|---|---|
+| [x] | 306.1 An order's lines in full, in the person's language: pictures, what was chosen, the code, category, brand, description, facts and longer texts, today's price and stock, the product's link to open or copy. A product deleted since keeps what it was ordered with | `phase306-order-products.test.ts`, `phase306_order_products_test.dart` |
+| [x] | 306.2 One tap copies the card's message with who signs it, a phone number, or the name, number and address together; the text a whole order copies as has the codes, the links and the card | `phase306_order_products_test.dart` |
+| [x] | 306.3 The order on paper (A4, English, Arabic and Turkish): the shop's logo, when, who and where, each product with its picture, the money, the card's message. It opens the phone's own print window on Android and iPhone | `phase306-order-print.test.ts` |
+| [x] | 306.4 The gift card alone (A6): 57 designs in 16 groups (simple, premium, flowers, love, birthday, wedding, new baby, thank you, congratulations, graduation, Eid and Ramadan, Mother's Day, New Year, gifts, get well, sympathy), 53 with art at 300 dots an inch and four drawn in the shop's colour. Without words of their own, so any language suits them; new ones come from the server without an update of the app (`scripts/gift-cards`, `src/lib/cards`) | `phase306-gift-cards.test.ts`: every design with a short and the longest message, in English and Arabic |
+| [x] | 306.5 The chooser: by occasion, each card with the customer's own words, the chosen one large; the one printed last is first the next time | `phase306_order_products_test.dart` |
+| [x] | 306.6 Website orders (WooCommerce) the same, from plugin 0.4.63: it sends each line's product, and once more the orders of the last 30 days; their pictures print through the checked connections only | `phase306-site-order-products.test.ts`, `SiteOrders272Test.php` |
+| [x] | 306.7 A restaurant's order: each dish with its picture and description | `phase306_site_food_products_test.dart` |
+| [x] | 306.8 A marketplace's orders: each line's product (a restaurant's dish) with its pictures, description, code, barcode and brand | `phase125.test.ts`, `phase306_site_food_products_test.dart` |
+| [ ] | 306.9 On real phones: the print window, an order and a card printed on a real printer; the plugin on a real WooCommerce shop before its release | the owner |
+| [ ] | 306.10 The shopper chooses the card's look in the shop's own app when they write its message, if the owner wants it | |

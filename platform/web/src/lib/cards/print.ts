@@ -22,7 +22,8 @@ const at = ([left, top, width, height]: CardBox) => ({ left: left * CARD_PAGE.wi
 /** What is drawn next takes the paper's colour where it is white: a logo saved on white has no box round it. */
 function onPaper(doc: PDFKit.PDFDocument, draw: () => boolean): boolean {
   const state = doc.ref({ Type: "ExtGState", BM: "Multiply" });
-  state.end();
+  // Its types ask for a last piece, which would make it a stream.
+  (state as unknown as { end(): void }).end();
   // PDFKit has no blend modes of its own; its pages' states take this one as they take an opacity.
   (doc.page as unknown as { ext_gstates: Record<string, unknown> }).ext_gstates.Paper = state;
   doc.save();

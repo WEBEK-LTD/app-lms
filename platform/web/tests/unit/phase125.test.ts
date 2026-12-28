@@ -529,6 +529,37 @@ describe("125 the Owner API for the Studio apps, Prime and VIP", () => {
     expect((await call("POST", "/apps/{app_id}/rides/{ride_id}/cancel", { token, params: { app_id: rides.id, ride_id: second.id } })).body).toMatchObject({ code: "invalid_status" });
   });
 
+  it("306 gives each line of a marketplace's order its product in full", async () => {
+    const token = await signIn();
+    const vendor = await store.createRestaurant(
+      { appId: market.id, name: "Fresh Market", description: null, logoAssetId: null, coverAssetId: null, cuisines: [], address: place("Salmiya"), phone: null, hours: [], prepMinutes: 15, minOrderCents: 0, maxKm: null, commissionBp: 1000, active: true, position: 1, kind: "grocery" },
+      { sections: [], nextId: 1 },
+      NOW,
+    );
+    // 306 Each line's product in full: a shop's with its codes and photos, a restaurant's dish by its section; none for one deleted since.
+    const PHOTO = "22222222-2222-4222-8222-222222222222";
+    const made = await store.createMarketProduct({ appId: market.id, vendorId: vendor.id, departmentId: null, aisleId: null, name: "Milk", description: "Whole milk, one litre.", brand: "Green Meadow", sku: "MLK-1", barcode: "6281000000012", imageAssetId: PHOTO, imageUrl: null, galleryAssetIds: [PHOTO], price: 2_500, wasPrice: null, unit: "item", step: 1, maxQuantity: null, stock: null, inStock: true, tags: [], position: 1 }, NOW);
+    if (!made.ok) throw new Error("the product wasn't made");
+    const [first, second] = marketOrder(market, vendor.id).lines;
+    const linesOf = async (patch: Partial<MarketOrder>, id = vendor.id) => {
+      const order = await store.createMarketOrder(marketOrder(market, id, patch));
+      return (await call("GET", "/apps/{app_id}/market/orders/{market_order_id}", { token, params: { app_id: market.id, market_order_id: order.id } })).body.lines as unknown as Record<string, unknown>[];
+    };
+    const photo = expect.stringContaining(PHOTO);
+    expect(await linesOf({ lines: [{ ...first!, productId: made.product.id }, { ...second!, productId: 9_999 }] })).toMatchObject([
+      { name: "Milk", image_url: photo, product: { id: made.product.id, url: null, sku: "MLK-1", images: [photo, photo], description: "Whole milk, one litre.", details: [{ label: "Code (SKU)", value: "MLK-1" }, { label: "Barcode", value: "6281000000012" }, { label: "Brand", value: "Green Meadow" }] } },
+      { name: "Bread", image_url: null, product: null },
+    ]);
+    const kitchen = await store.createRestaurant(
+      { appId: market.id, name: "Test Kitchen", description: null, logoAssetId: null, coverAssetId: null, cuisines: [], address: place("Salmiya"), phone: null, hours: [], prepMinutes: 15, minOrderCents: 0, maxKm: null, commissionBp: 1000, active: true, position: 2, kind: "restaurant" },
+      { sections: [{ id: 1, name: "Soups", dishes: [{ id: 2, name: "Lentil soup", description: "With lemon.", imageAssetId: PHOTO, priceCents: 1_500, popular: false, available: true, choiceGroups: [] }] }], nextId: 3 },
+      NOW,
+    );
+    expect(await linesOf({ vendorKind: "restaurant", lines: [{ ...first!, productId: 2, name: "Lentil soup" }] }, kitchen.id)).toMatchObject([{ image_url: photo, product: { id: 2, sku: null, description: "With lemon.", details: [{ label: "Category", value: "Soups" }] } }]);
+    // A place deleted since: what was ordered stays.
+    expect(await linesOf({ vendorId: null })).toMatchObject([{ name: "Milk", image_url: null, product: null }, { name: "Bread", product: null }]);
+  });
+
   it("reads the marketplace's orders and works its complaint queue with the dashboard's decisions", async () => {
     const token = await signIn();
     const vendor = await store.createRestaurant(

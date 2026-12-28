@@ -12,6 +12,7 @@ import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import '../../core/widgets/digits.dart';
 import '../food/food_sheets.dart';
+import '../orders/food_line_row.dart';
 import '../studio/status_words.dart';
 import '../studio/rating_card.dart';
 import '../studio/studio_widgets.dart';
@@ -624,31 +625,7 @@ class MarketOrderScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (final l in d.lines)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    '${context.number(l.quantity)} × ${l.name}',
-                                    style: line,
-                                  ),
-                                ),
-                                Text(l.total.formatted, style: line),
-                              ],
-                            ),
-                            if (l.options.isNotEmpty)
-                              Text(
-                                l.options.join(' · '),
-                                style: TextStyle(fontSize: 13, color: c.ink2),
-                              ),
-                          ],
-                        ),
-                      ),
+                    for (final l in d.lines) FoodLineRow(line: l),
                     Divider(color: c.line, height: 12),
                     for (final a in d.amounts)
                       Padding(

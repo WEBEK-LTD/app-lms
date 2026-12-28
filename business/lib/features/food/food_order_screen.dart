@@ -9,7 +9,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/contact.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
-import '../orders/line_product.dart';
+import '../orders/food_line_row.dart';
 import '../studio/status_words.dart';
 import '../studio/rating_card.dart';
 import '../studio/studio_widgets.dart';
@@ -246,7 +246,7 @@ class _Body extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final l in detail.lines) _LineRow(line: l),
+              for (final l in detail.lines) FoodLineRow(line: l),
               Divider(color: c.line, height: 5),
               const SizedBox(height: 6),
               Row(
@@ -380,78 +380,6 @@ class _Body extends ConsumerWidget {
           RatingCard(source: 'food', id: o.id, rating: detail.rating!),
         ],
       ],
-    );
-  }
-}
-
-/// An item of the order; 306 with its dish's picture and description, as a
-/// shop's order draws its products (order_screen.dart). An order from an
-/// older server, and a dish deleted since, keep the line of text.
-class _LineRow extends StatelessWidget {
-  const _LineRow({required this.line});
-
-  final FoodLine line;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.yb;
-    const style = TextStyle(fontSize: 14);
-    final l = line;
-    final dish = l.product;
-    final picture = l.imageUrl;
-    final drawn = picture != null || dish != null;
-    return Padding(
-      padding: EdgeInsets.only(top: drawn ? 4 : 0, bottom: drawn ? 14 : 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (drawn) ...[
-                GestureDetector(
-                  key: const ValueKey('dish-picture'),
-                  onTap: picture == null
-                      ? null
-                      : () => showProductPictures(context, [picture], 0),
-                  child: ProductPicture(url: picture),
-                ),
-                const SizedBox(width: 12),
-              ],
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text.rich(
-                      TextSpan(
-                        style: style,
-                        children: [
-                          TextSpan(
-                            text: '${context.number(l.quantity)} ×',
-                            style: const TextStyle(fontWeight: FontWeight.w700),
-                          ),
-                          TextSpan(text: ' ${l.name}'),
-                        ],
-                      ),
-                    ),
-                    if (l.options.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Text(
-                          l.options.join(' · '),
-                          style: TextStyle(fontSize: 13, color: c.ink2),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 10),
-              Text(l.total.formatted, style: style),
-            ],
-          ),
-          if (dish != null) LineProductDetails(product: dish),
-        ],
-      ),
     );
   }
 }

@@ -18,6 +18,7 @@ export const en = {
   // 306 A product on an order's page in Yallapp Business (lib/owner/line-product.ts).
   productCourse: "Course",
   productSku: "Code (SKU)",
+  productBarcode: "Barcode",
   productCategory: "Category",
   productBrand: "Brand",
   productShop: "Sold by",
@@ -324,6 +325,7 @@ export const ar: Messages = {
   ios: "iPhone",
   productCourse: "دورة",
   productSku: "الكود (SKU)",
+  productBarcode: "الباركود",
   productCategory: "التصنيف",
   productBrand: "العلامة التجارية",
   productShop: "البائع",
@@ -622,6 +624,7 @@ export const tr: Messages = {
   ios: "iPhone",
   productCourse: "Kurs",
   productSku: "Kod (SKU)",
+  productBarcode: "Barkod",
   productCategory: "Kategori",
   productBrand: "Marka",
   productShop: "Satan",
