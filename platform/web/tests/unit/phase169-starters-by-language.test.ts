@@ -76,7 +76,7 @@ describe("169 beginnings to tap in each language", () => {
     expect(giftBeginningsIn("tr")).toContain("Bayramın mübarek olsun!");
     expect(giftBeginningsIn("de")).toEqual(giftBeginningsIn("en"));
     expect(FLOWER_COMMERCE.gifts!.starters).toEqual(giftBeginningsIn("en"));
-    expect(FLOWER_COMMERCE.gifts!.starterTexts).toEqual({ ar: giftBeginningsIn("ar"), tr: giftBeginningsIn("tr") });
+    expect(FLOWER_COMMERCE.gifts!.starterTexts).toEqual({ ar: giftBeginningsIn("ar"), tr: giftBeginningsIn("tr"), fr: giftBeginningsIn("fr") });
   });
 
   it("words the dashboard's new field in English, Egyptian Arabic and Turkish", () => {
