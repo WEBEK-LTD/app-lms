@@ -22,9 +22,10 @@ Future<CourierPhone> _open(
   String lang = 'en',
   bool jobs = true,
   bool onDuty = true,
+  bool pays = true,
   void Function(CourierPhone app)? before,
 }) async {
-  final app = CourierPhone(lang, jobs: jobs, onDuty: onDuty);
+  final app = CourierPhone(lang, jobs: jobs, onDuty: onDuty, pays: pays);
   before?.call(app);
   await app.pump(tester, _phone, const ValueKey('frame'));
   await app.open(tester);
@@ -190,10 +191,37 @@ void main() {
     await _end(tester);
   });
 
-  testWidgets('the days: today, 7 and 30, and what the cash is', (
+  testWidgets("302.10 the courier's pay: on the job, today and in the days", (
     tester,
   ) async {
     final app = await _open(tester);
+    expect(find.text('Earned today'), findsOneWidget);
+    expect(find.textContaining('E£150', findRichText: true), findsOneWidget);
+    app.router.go(RoadPaths.jobs);
+    await settle(tester);
+    expect(find.textContaining('E£25', findRichText: true), findsWidgets);
+    expect(find.byKey(const ValueKey('road-cash-2')), findsOneWidget);
+    app.router.go(RoadPaths.days);
+    await settle(tester);
+    // 37 deliveries at 25.
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('road-earned')),
+        matching: find.textContaining('E£925', findRichText: true),
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('The cash belongs to your company'), findsOne);
+    app.router.push('/courier-job/1');
+    await settle(tester);
+    expect(find.byKey(const ValueKey('job-pay')), findsOneWidget);
+    await _end(tester);
+  });
+
+  testWidgets('the days: today, 7 and 30, and what the cash is', (
+    tester,
+  ) async {
+    final app = await _open(tester, pays: false);
     app.router.go(RoadPaths.days);
     await settle(tester);
     expect(find.textContaining('E£5,005'), findsOneWidget);

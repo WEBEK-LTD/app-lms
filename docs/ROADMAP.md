@@ -6116,6 +6116,7 @@ The owner (24 Dec 2026), after paying for a plan: the page said "Renew by card" 
 | [x] | 298.12 A plan paid before the account's first app has all of it too: "Bring the subscription back" after cancelling, and the day it runs until in the email. In an account whose only app is a Studio project (which takes Studio plans only, 103R.3), the regular plan was nowhere to be seen and couldn't be cancelled: the project's Plan page now says it is paid and waits for the first regular app, with its renewal and "Cancel subscription" in the list, until that app takes it | `phase298-plan-standing.test.ts`, `phase291-dashboard-renewals.test.ts` |
 | [ ] | 298.10 Later: the next charge on the day the paid time ends, so nobody pays ahead (Stripe and PayPal can both start a subscription later; to be tried with test keys first) | |
 | [ ] | 298.11 On the live site, with the owner's Stripe account: a payment with a coupon, cancelling it, bringing it back, and the first renewal at the full price | |
+| [x] | 298.13 The 3 days to cancel with a full refund count from the first payment for a plan, not from the account's activation (the owner's decision of 28 December): someone who signed up a week before paying had no days left. Terms, refund policy, docs, pricing questions and search descriptions, in three languages | `legal-updates.test.ts`, `phase292-company.test.ts` |
 
 ## Phase 299: The website's menus and their pages
 
@@ -6227,4 +6228,5 @@ the clarity of the two pictures sent as examples but not their colours.
 | [x] | 302.7 The jobs (waiting and with the courier), "My days" (today, 7 and 30 days, the finished jobs) | `phase302_courier_road_test.dart` |
 | [x] | 302.8 The account: the company and how to reach it, notifications, settings, signing out, deleting the account | `phase104_8_courier_hub_test.dart` |
 | [~] | 302.9 Tests in the three languages, light and dark, 360 px, twice the text size; new store pictures drawn from the new screens (`mobile/test/store`), not sent. Still to do: a real phone | `courier_look_test.dart` |
-| [ ] | 302.10 Later, new features for the owner to decide: what the company pays the courier per delivery, the customer's rating of the courier | |
+| [x] | 302.10 The courier's pay (the owner's go-ahead): Delivery settings › Tracking and jobs › "What you pay couriers", for companies on Yallapp Courier: one amount, a part of the delivery price, or by distance; none, and the app says nothing of pay. Fixed on the job when a courier gets it (`ShipmentStage.payCents`, no migration), never shown to the customer; on each job, at its end, today and in "My days" in Yallapp Courier, and each courier's 30 days on the Couriers page. Yallapp counts it; the company pays it | `delivery-hosted.test.ts`, `phase302_courier_road_test.dart`, `tests/e2e/delivery-hosted.spec.ts` |
+| [ ] | 302.11 Later, for the owner to decide: the customer's rating of the courier | |

@@ -433,6 +433,7 @@ class CourierDay {
     this.delivered = 0,
     this.distanceKm = 0,
     this.collected = 0,
+    this.earned = 0,
   });
 
   /// The date alone: midnight UTC of the courier's own day.
@@ -442,21 +443,25 @@ class CourierDay {
 
   /// Cash paid at the drop-off, in the summary's currency.
   final double collected;
+
+  /// 302.10 What the company pays the courier for them.
+  final double earned;
 }
 
 /// 302 The courier's last 30 days: what was delivered and the cash
-/// collected. Not what the company pays the courier, which nobody tells
-/// the app.
+/// collected and, when the company says what it pays, the courier's pay.
 class CourierSummary {
   const CourierSummary({
     required this.currency,
     required this.today,
+    this.pays = false,
     this.days = const [],
   });
 
   factory CourierSummary.fromJson(Json json) => CourierSummary(
     currency: reqString(json, 'currency'),
     today: _date(reqString(json, 'today')),
+    pays: boolOr(json, 'pays', false),
     days: listOf(
       json,
       'days',
@@ -465,6 +470,7 @@ class CourierSummary {
         delivered: intOr(d, 'delivered', 0),
         distanceKm: optDouble(d, 'distance_km') ?? 0,
         collected: double.tryParse(optString(d, 'collected') ?? '') ?? 0,
+        earned: double.tryParse(optString(d, 'earned') ?? '') ?? 0,
       ),
     ),
   );
@@ -473,6 +479,9 @@ class CourierSummary {
 
   final String currency;
   final DateTime today;
+
+  /// 302.10 The company says what it pays its couriers.
+  final bool pays;
 
   /// The days with a delivery, newest first.
   final List<CourierDay> days;
@@ -494,6 +503,7 @@ class CourierSummary {
       delivered: all.fold(0, (sum, d) => sum + d.delivered),
       distanceKm: all.fold(0, (sum, d) => sum + d.distanceKm),
       collected: all.fold(0, (sum, d) => sum + d.collected),
+      earned: all.fold(0, (sum, d) => sum + d.earned),
     );
   }
 }
@@ -523,6 +533,7 @@ class CourierJob {
     this.recipientPhone,
     this.collectFormatted,
     this.collect = 0,
+    this.pay,
     this.currency,
     this.timeline = const [],
   });
@@ -552,6 +563,7 @@ class CourierJob {
       notes: optString(json, 'notes'),
       collectFormatted: optString(json, 'collect_formatted'),
       collect: double.tryParse(optString(json, 'collect') ?? '') ?? 0,
+      pay: double.tryParse(optString(json, 'pay') ?? ''),
       currency: optString(json, 'currency'),
       timeline: listOf(json, 'timeline', ShipmentStage.fromJson),
     );
@@ -579,6 +591,10 @@ class CourierJob {
   /// 302 The same cash as a number, and its currency (null on a server from
   /// before it).
   final double collect;
+
+  /// 302.10 What the company pays the courier for it; null when it doesn't
+  /// say.
+  final double? pay;
   final String? currency;
   final List<ShipmentStage> timeline;
 

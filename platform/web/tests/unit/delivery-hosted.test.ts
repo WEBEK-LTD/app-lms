@@ -5,6 +5,7 @@ import { encryptPaymentKeys } from "@/lib/catalog/settings";
 import type { MemoryStore } from "@/lib/data/memory";
 import { DEFAULT_CATALOG_SETTINGS, DEFAULT_HOSTED_SETTINGS, type App, type DeliverySettings, type ShipmentInput } from "@/lib/data/types";
 import { parseCourierForm, parseDeliverySettings, parseServiceForm, parseZones, zonesText } from "@/lib/delivery/forms";
+import { courierEarnings } from "@/lib/delivery/courier-pay";
 import { coordinatesIn, isMapsLink, locateMapLink } from "@/lib/delivery/locate";
 import { deliveryServicePageItems } from "@/lib/delivery/page-items";
 import { distanceKm, quoteShipment } from "@/lib/delivery/pricing";
@@ -378,9 +379,10 @@ describe("104 delivery apps on the hosted API", () => {
     expect(await get()).toEqual({
       currency: "EGP",
       today: day(0),
+      pays: false,
       days: [
-        { date: day(0), delivered: 4, distance_km: 3.6, collected: "82.50" },
-        { date: day(72), delivered: 1, distance_km: 1.2, collected: "10.00" },
+        { date: day(0), delivered: 4, distance_km: 3.6, collected: "82.50", earned: "0.00" },
+        { date: day(72), delivered: 1, distance_km: 1.2, collected: "10.00", earned: "0.00" },
       ],
     });
     // By the phone's clock, and an offset that isn't one is UTC.
@@ -388,6 +390,60 @@ describe("104 delivery apps on the hosted API", () => {
     expect(await get("9999")).toMatchObject({ today: day(0) });
     const customer = await signUp("1001112222", "Karim Hassan");
     expect((await call("GET", "/courier/summary", { token: customer.access_token })).status).toBe(403);
+  });
+
+  it("302.10 fixes what a job pays when a courier gets it, and counts it in their days", async () => {
+    const pay = { kind: "fixed" as const, cents: 20_00, percent: 0, perKmCents: 0 };
+    const settings = { ...SETTINGS, assignment: "open" as const };
+    await store.saveDeliverySettings(app.id, { ...settings, courierPay: pay }, NOW);
+    const made = await store.createCourier({ appId: app.id, name: "Omar Said", phone: "+201005556666", email: null, vehicle: null, active: true }, NOW);
+    if (!made.ok) throw new Error("no courier");
+    const customer = await signUp("1001112222", "Karim Hassan");
+    const omar = await signUp("1005556666", "Omar");
+    await call("PATCH", "/courier/me", { token: omar.access_token, body: { on_duty: true } });
+    const shipment = async () => ((await send(customer.access_token)).body as { shipment: { id: number } }).shipment.id;
+    const get = async (id: number) => (await call("GET", "/courier/jobs/{shipment_id}", { params: [String(id)], token: omar.access_token })).body as { pay: string | null };
+    const step = (id: number, status: string) => call("POST", "/courier/jobs/{shipment_id}/status", { params: [String(id)], token: omar.access_token, body: { status } });
+    const take = (id: number) => call("POST", "/courier/jobs/{shipment_id}/accept", { params: [String(id)], token: omar.access_token });
+    const first = await shipment();
+    expect((await get(first)).pay).toBe("20.00");
+    await take(first);
+    // The company changes it: the job keeps what the courier saw; a new one, and one given back, get the new pay. The price is 32.00 for 1.2 km.
+    await store.saveDeliverySettings(app.id, { ...settings, courierPay: { ...pay, kind: "percent", percent: 50 } }, NOW);
+    expect((await get(first)).pay).toBe("20.00");
+    const second = await shipment();
+    expect((await get(second)).pay).toBe("16.00");
+    await take(second);
+    await step(second, "released");
+    await store.saveDeliverySettings(app.id, { ...settings, courierPay: { ...pay, kind: "distance", cents: 5_00, perKmCents: 10_00 } }, NOW);
+    expect((await get(second)).pay).toBe("17.00");
+    // Taken while the company said nothing: its pay when delivered.
+    await store.saveDeliverySettings(app.id, settings, NOW);
+    const third = await shipment();
+    await take(third);
+    expect((await get(third)).pay).toBeNull();
+    await store.saveDeliverySettings(app.id, { ...settings, courierPay: { ...pay, cents: 7_00 } }, NOW);
+    for (const id of [first, third]) for (const status of ["picked_up", "delivered"]) expect((await step(id, status)).status).toBe(200);
+    expect((await call("GET", "/courier/summary", { token: omar.access_token })).body).toMatchObject({ pays: true, days: [{ delivered: 2, earned: "27.00" }] });
+    expect((await courierEarnings(store, app.id, "EGP", NOW)).get(made.courier.id)).toBe(27_00);
+    // The customer never sees it.
+    const seen = await call("GET", "/me/shipments/{shipment_id}", { params: [String(first)], token: customer.access_token });
+    expect(JSON.stringify(seen.body)).not.toMatch(/pay_?cents|"pay"/i);
+  });
+
+  it("302.10 reads what couriers are paid from the settings form", () => {
+    const form = { currency: "EGP", pricing: "fixed", fixed: "45", cash: "on", tracking: "live", assignment: "open" };
+    const parse = (extra: Record<string, string>, saved: Partial<DeliverySettings> = {}, food = false) => parseDeliverySettings({ ...form, ...extra }, { ...DEFAULT_DELIVERY_SETTINGS, ...saved }, food);
+    expect(parse({ courierPay: "fixed", courierPayFixed: "20" })).toMatchObject({ ok: true, value: { courierPay: { kind: "fixed", cents: 20_00 } } });
+    expect(parse({ courierPay: "percent", courierPayPercent: "12.5%" })).toMatchObject({ ok: true, value: { courierPay: { kind: "percent", percent: 12.5 } } });
+    expect(parse({ courierPay: "percent", courierPayPercent: "140" })).toMatchObject({ ok: false, errors: { courierPayPercent: expect.any(String) } });
+    expect(parse({ courierPay: "distance", courierPayBase: "", courierPayPerKm: "3" })).toMatchObject({ ok: true, value: { courierPay: { kind: "distance", cents: 0, perKmCents: 3_00 } } });
+    expect(parse({ courierPay: "fixed" })).toMatchObject({ ok: false, errors: { courierPayFixed: "Enter a price." } });
+    // A form without it keeps what was saved.
+    const kept = { kind: "fixed" as const, cents: 9_00, percent: 0, perKmCents: 0 };
+    expect(parse({}, { courierPay: kept })).toMatchObject({ ok: true, value: { courierPay: kept } });
+    // Nor does a field hidden behind the company's own courier app stop the form.
+    expect(parse({ couriersWork: "own", courierPay: "fixed" }, { courierPay: kept })).toMatchObject({ ok: true, value: { courierPay: kept } });
   });
 
   it("104.7 makes the store review account a test courier with its own parcels and a sample job", async () => {

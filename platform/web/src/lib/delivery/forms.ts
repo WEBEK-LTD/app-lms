@@ -1,6 +1,6 @@
 import { CATALOG_CURRENCIES, centsToDecimal, parsePrice } from "../catalog/money";
 import type { CatalogCurrency, Cuisine, DeliveryService, DeliverySettings, DeliveryZone } from "../data/types";
-import { DELIVERY_ASSIGNMENTS, DELIVERY_PRICINGS, DELIVERY_TRACKINGS, FOOD_COURIER_JOBS } from "../data/types";
+import { COURIER_PAY_KINDS, DELIVERY_ASSIGNMENTS, DELIVERY_PRICINGS, DELIVERY_TRACKINGS, FOOD_COURIER_JOBS } from "../data/types";
 import { DEFAULT_FOOD_TIMEZONE } from "../food/service";
 import { parseAnyPhone } from "../hosted/phone";
 import { isIanaZone } from "../time/zones";
@@ -128,6 +128,20 @@ export function parseDeliverySettings(form: Record<string, string>, saved: Deliv
   // 104.6 The courier app's own name, when the company gives one.
   const courierAppName = str(form, "courierAppName") || null;
   if (courierAppName && courierAppName.length > DELIVERY_LIMITS.courierAppName) errors.courierAppName = `Give the courier app a name of up to ${DELIVERY_LIMITS.courierAppName} characters.`;
+  // 302.10 What couriers are paid, asked where Yallapp Courier shows it; else it stays as it was.
+  let courierPay = saved.courierPay;
+  const payKind = food || couriersWork === "own" ? undefined : COURIER_PAY_KINDS.find((k) => k === str(form, "courierPay"));
+  if (payKind) {
+    const cents = payKind === "fixed" ? money(form, "courierPayFixed", errors, true) : payKind === "distance" ? money(form, "courierPayBase", errors, false) : 0;
+    const perKmCents = payKind === "distance" ? money(form, "courierPayPerKm", errors, true) : 0;
+    let percent = 0;
+    if (payKind === "percent") {
+      percent = Number(str(form, "courierPayPercent").replace(",", ".").replace(/%$/, ""));
+      if (!Number.isFinite(percent) || percent <= 0 || percent > 100) errors.courierPayPercent = "Enter a percentage from 1 to 100.";
+      percent = Math.round(percent * 100) / 100;
+    }
+    courierPay = { kind: payKind, cents, percent, perKmCents };
+  }
   let foodValues: Pick<DeliverySettings, "cuisines" | "foodCourierJob" | "timezone"> = { cuisines: saved.cuisines, foodCourierJob: saved.foodCourierJob, timezone: saved.timezone };
   if (food) {
     const parsed = parseCuisines(str(form, "cuisines"), saved.cuisines ?? []);
@@ -160,6 +174,7 @@ export function parseDeliverySettings(form: Record<string, string>, saved: Deliv
       courierAppName,
       courierFirebaseIosAssetId: saved.courierFirebaseIosAssetId ?? null,
       courierIconAssetId: saved.courierIconAssetId ?? null,
+      ...(courierPay ? { courierPay } : {}),
       ...foodValues,
     },
   };

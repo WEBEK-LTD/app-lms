@@ -1104,8 +1104,8 @@
   },
   "getCourierSummary": {
    "summary": "Kuryenin işi, gün gün",
-   "description": "(302) Kuryenin son 30 günün her birinde, bugün dâhil, teslim ettikleri; en yeniden başlayarak: teslimatlar, mesafeleri ve teslimatta tahsil edilen nakit. Teslimat olmayan gün listelenmez. Bu, müşterilerin ödediğidir; şirketin kuryeye ödediği değildir, onu Yallapp bilmez. Eski sunucularda yoktur (404).",
-   "source": "9c877c0e"
+   "description": "Bugün dahil son 30 günün her birinde kuryenin teslim ettikleri, en yeniden başlayarak: teslimatlar, mesafeleri, teslimatta tahsil edilen nakit ve şirket ne ödediğini belirttiğinde kuryenin ücreti. Teslimat olmayan gün listelenmez. Daha eski sunucularda yoktur (404).",
+   "source": "f8a1fa27"
   },
   "listCourierJobs": {
    "summary": "Kuryenin işleri",

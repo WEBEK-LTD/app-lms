@@ -92,6 +92,14 @@ final Map<String, _Screen> _screens = {
     app: CourierPhone.new,
     go: (tester, app) => _to(tester, app, '/courier-days'),
   ),
+  'days_no_pay': (
+    app: (l) => CourierPhone(l, pays: false),
+    go: (tester, app) => _to(tester, app, '/courier-days'),
+  ),
+  'now_no_pay': (
+    app: (l) => CourierPhone(l, pays: false),
+    go: (tester, app) => app.open(tester),
+  ),
   'account': (
     app: CourierPhone.new,
     go: (tester, app) => _to(tester, app, '/account'),

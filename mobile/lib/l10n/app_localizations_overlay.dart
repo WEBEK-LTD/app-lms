@@ -15645,4 +15645,17 @@ class OverlayLocalizations extends AppLocalizations {
   @override
   String get roadSignInTitle =>
       overlay.text('roadSignInTitle') ?? base.roadSignInTitle;
+
+  @override
+  String get roadPay => overlay.text('roadPay') ?? base.roadPay;
+
+  @override
+  String get roadEarned => overlay.text('roadEarned') ?? base.roadEarned;
+
+  @override
+  String get roadEarnedToday =>
+      overlay.text('roadEarnedToday') ?? base.roadEarnedToday;
+
+  @override
+  String get roadPayNote => overlay.text('roadPayNote') ?? base.roadPayNote;
 }

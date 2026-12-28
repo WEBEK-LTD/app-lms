@@ -3905,5 +3905,9 @@
   "roadMarkDelivered": "تأكيد التسليم الآن؟",
   "roadMarkDeliveredMessage": "سيصل إلى العميل أن طرده سُلّم.",
   "roadRecenter": "اعرض الطريق كاملًا",
-  "roadSignInTitle": "على الطريق مع شركاتك"
+  "roadSignInTitle": "على الطريق مع شركاتك",
+  "roadPay": "أجرك",
+  "roadEarned": "أجرك المستحق",
+  "roadEarnedToday": "أجرك اليوم",
+  "roadPayNote": "يُحسب أجرك بحسب ما حددته شركتك، وهي التي تدفعه لك. أما النقد فلشركتك."
 }

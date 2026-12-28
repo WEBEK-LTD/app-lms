@@ -131,7 +131,7 @@ class _RoadJobCardState extends ConsumerState<RoadJobCard> {
                     ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: roadCash(job) == null
+                      child: roadPay(job) == null && roadCash(job) == null
                           ? Text(
                               l10n.roadNothingToCollect,
                               textAlign: TextAlign.end,
@@ -145,12 +145,16 @@ class _RoadJobCardState extends ConsumerState<RoadJobCard> {
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
                                 RoadFigure(
-                                  roadCash(job)!,
+                                  // 302.10 The courier's pay first, when the
+                                  // company says it; the cash under the job.
+                                  roadPay(job) ?? roadCash(job)!,
                                   color: road.ink,
                                   size: 28,
                                 ),
                                 Text(
-                                  l10n.roadCollectCash,
+                                  roadPay(job) == null
+                                      ? l10n.roadCollectCash
+                                      : l10n.roadPay,
                                   style: TextStyle(
                                     fontSize: 13,
                                     height: 1.4,
@@ -163,6 +167,22 @@ class _RoadJobCardState extends ConsumerState<RoadJobCard> {
                   ],
                 ),
               ),
+              if (roadPay(job) != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+                  child: Text(
+                    roadCash(job) == null
+                        ? l10n.roadNothingToCollect
+                        : '${l10n.roadCollectCash}: ${roadCash(job)!}',
+                    key: ValueKey('road-cash-${job.id}'),
+                    style: TextStyle(
+                      fontSize: 15,
+                      height: 1.5,
+                      fontWeight: FontWeight.w600,
+                      color: road.ink,
+                    ),
+                  ),
+                ),
               const SizedBox(height: 12),
               RoadLine(
                 color: road.bar,

@@ -16628,5 +16628,21 @@
   "roadSignInTitle": "On the road with your companies",
   "@roadSignInTitle": {
     "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadPay": "Your pay",
+  "@roadPay": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadEarned": "What you earned",
+  "@roadEarned": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadEarnedToday": "Earned today",
+  "@roadEarnedToday": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadPayNote": "Your pay is counted by your company's rates, and your company pays it to you. The cash belongs to your company.",
+  "@roadPayNote": {
+    "description": "302 Yallapp Courier's own screens for couriers."
   }
 }

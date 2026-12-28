@@ -130,9 +130,9 @@ describe("281 the pages with the header and footer", () => {
     "features-en": "c1ac98eb68f435f16f3cb62c9537d4978a02c70bdbd5af09cacbffda9fce00e4",
     "features-ar": "f334ad1088e096f049e721c6e0dafb39be96cccf4b8ff0ecb11448e13f6b9161",
     "features-tr": "1443052bf56d397fe1b93194f72ec3c0737ea9dab8bb99f0f1e57262d50d59e4",
-    "faq-en": "4aa9a4283756c89708fb2fa74011a892179ea519e7af48c2153d48407aea5a45",
-    "faq-ar": "912a6d7be72679b7c57b25a3472796a4afa58d350e998596b5eb38089ed161ad",
-    "faq-tr": "519eb51cbe847b03d589227c925cf3ccc411e31e3002821ae6311f877ecc3526",
+    "faq-en": "9ab55edef93cbc222909393b90ad0c558dc8922a57c266214ac1c245a9717242",
+    "faq-ar": "ea2bbd63cbcb9c5a9b81af3866d5af4bf77ce40629c5492abbf715b894aa54ab",
+    "faq-tr": "fd5f9a11476123028c6a79d5a38b7d8aea73322ca59fed7171bcbc65028ab169",
     // The root's "page not found": the short footer.
     notFound: "10da23af745179e95ef0ab451ce5c65a2941aa885f3db774db3c2540005c8a05",
   };

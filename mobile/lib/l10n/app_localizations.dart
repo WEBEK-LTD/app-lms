@@ -23545,6 +23545,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On the road with your companies'**
   String get roadSignInTitle;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pay'**
+  String get roadPay;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'What you earned'**
+  String get roadEarned;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned today'**
+  String get roadEarnedToday;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pay is counted by your company\'s rates, and your company pays it to you. The cash belongs to your company.'**
+  String get roadPayNote;
 }
 
 class _AppLocalizationsDelegate
