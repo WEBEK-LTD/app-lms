@@ -105,7 +105,12 @@ const BAR_TONE = { main: "bg-midnight", soft: "bg-line-strong", success: "bg-suc
  */
 export function BarChart({ bars, label, height = 140, highlightLast = false }: { bars: Bar[]; label: string; height?: number; highlightLast?: boolean }) {
   const most = Math.max(1, ...bars.map((b) => b.parts.reduce((n, p) => n + p.value, 0)));
-  const every = bars.length > 16 ? 2 : 1;
+  // Many bars: a label every so often, on its own width ("25 Nov" was cut to "2." under thirty of them), fewer on a phone.
+  const many = bars.length > 16;
+  const every = many ? Math.ceil(bars.length / 10) : 1;
+  const onPhone = every * 2;
+  // The note over a bar near either end stays inside the card.
+  const noteAt = (i: number) => (i < bars.length / 4 ? "left-0" : i >= (bars.length * 3) / 4 ? "right-0" : "left-1/2 -translate-x-1/2");
   return (
     <div role="img" aria-label={`${label}: ${bars.map((b) => b.title).join("; ")}`} className="flex flex-col gap-1.5">
       <div className="relative grid items-end gap-1 sm:gap-1.5" style={{ height, gridTemplateColumns: `repeat(${bars.length}, minmax(0, 1fr))` }}>
@@ -117,7 +122,7 @@ export function BarChart({ bars, label, height = 140, highlightLast = false }: {
           const last = highlightLast && i === bars.length - 1;
           return (
             <div key={b.key} className="group/bar relative flex h-full flex-col justify-end">
-              <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 -translate-x-1/2 rounded-lg bg-midnight px-2 py-1 text-[11.5px] font-semibold whitespace-nowrap text-ivory opacity-0 shadow-md transition-opacity group-hover/bar:opacity-100" aria-hidden="true">
+              <span className={`pointer-events-none absolute bottom-full z-10 mb-1 ${noteAt(i)} rounded-lg bg-midnight px-2 py-1 text-[11.5px] font-semibold whitespace-nowrap text-ivory opacity-0 shadow-md transition-opacity group-hover/bar:opacity-100`} aria-hidden="true">
                 {b.title}
               </span>
               {total === 0 ? (
@@ -134,11 +139,15 @@ export function BarChart({ bars, label, height = 140, highlightLast = false }: {
         })}
       </div>
       <div aria-hidden="true" className="grid gap-1 sm:gap-1.5" style={{ gridTemplateColumns: `repeat(${bars.length}, minmax(0, 1fr))` }}>
-        {bars.map((b, i) => (
-          <span key={b.key} className="truncate text-center text-[10.5px] text-muted">
-            {i % every === (bars.length - 1) % every ? b.label : ""}
-          </span>
-        ))}
+        {bars.map((b, i) => {
+          const fromEnd = bars.length - 1 - i;
+          if (!many) return <span key={b.key} className="truncate text-center text-[10.5px] text-muted">{b.label}</span>;
+          return (
+            <span key={b.key} className="relative h-4 text-[10.5px] text-muted">
+              {fromEnd % every === 0 ? <span className={`absolute top-0 left-1/2 -translate-x-1/2 whitespace-nowrap ${fromEnd % onPhone ? "max-sm:hidden" : ""}`}>{b.label}</span> : null}
+            </span>
+          );
+        })}
       </div>
     </div>
   );
