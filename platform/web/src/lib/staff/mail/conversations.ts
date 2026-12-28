@@ -92,7 +92,7 @@ export interface SendInput {
   answers: { thread: MailThread; message: MailMessage } | null;
   /** The message it forwards, with its attachments. */
   forwards: { message: MailMessage; mailbox: Mailbox; attachments: boolean } | null;
-  /** 301.9 Yallapp's look, for a mailbox at Yallapp's own address; without it the email is plain. */
+  /** 301.12 Yallapp's look, for a mailbox at Yallapp's own address; without it the email is plain. */
   brand?: TeamMailLook | null;
 }
 
@@ -119,7 +119,7 @@ export function composeBody(input: Pick<SendInput, "text"> & { signature: string
     const oldDir = isRtl(old) ? "rtl" : "ltr";
     tailHtml = `<br><div dir="ltr">${head.map(escapeHtml).join("<br>")}</div><blockquote dir="${oldDir}" style="margin:8px 0 0;padding:0 12px;border-left:3px solid #d9d6e4">${paragraphs(old)}</blockquote>`;
   }
-  // 301.9 Yallapp's own mailboxes write in Yallapp's look.
+  // 301.12 Yallapp's own mailboxes write in Yallapp's look.
   const html = input.look
     ? brandedMail(input.look.brand, { subject: input.look.subject, text: input.text.replace(/\r\n/g, "\n"), signature: input.signature, address: input.look.from, quoted: tailHtml.replace(/^<br>/, ""), heading: !about })
     : `<div dir="${dir}">${paragraphs(own)}</div>${tailHtml}`;

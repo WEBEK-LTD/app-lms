@@ -5,7 +5,7 @@ import { regionOrder, type WhatsAppLines, type WhatsAppRegion } from "../../cont
 import { escapeHtml, isRtl, oneLine } from "./text";
 
 /**
- * 301.9 The look of an email the team writes in Yallapp Business (the owner's
+ * 301.12 The look of an email the team writes in Yallapp Business (the owner's
  * choice, 28 December 2026): Yallapp's logo in the middle on Midnight, what was
  * written, the mailbox's signature with a WhatsApp button, and a footer with
  * the three numbers and the company. Only for Yallapp's own addresses: another

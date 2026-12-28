@@ -294,7 +294,7 @@ describe("answering", () => {
   });
 });
 
-describe("301.9 Yallapp's look on what the team sends", () => {
+describe("301.12 Yallapp's look on what the team sends", () => {
   const brand = { base: "https://yallapp.test/", lines: whatsappLines({ whatsapp: "+1 623 887 5265" }) };
   const look = (subject = "Hello") => ({ from: "info@yallapp.com.tr", subject, brand });
   const plain = (raw: string) => raw.replace(/=\r?\n/g, "").replace(/=3D/g, "=");
