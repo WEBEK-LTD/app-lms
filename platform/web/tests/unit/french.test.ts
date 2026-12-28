@@ -23,7 +23,7 @@ import { interfaceRows, progress } from "@/lib/i18n/translations";
 import { withBuiltInTexts } from "@/lib/pages/builtin";
 import { BUILT_IN_APP_DEFAULTS, defaultLayout } from "@/lib/pages/defaults";
 import { withFrenchScreens } from "@/lib/pages/french";
-import { alsoByYallapp, ownStrings, withLanguageButton, withLanguageSwitch } from "@/lib/pages/language-switch";
+import { withLanguageButton, withLanguageSwitch } from "@/lib/pages/language-switch";
 import { withFreshTranslations } from "@/lib/pages/layout";
 import { itemSourcesFor } from "@/lib/pages/sources";
 import type { Layout, StudioNode } from "@/lib/pages/types";
@@ -82,17 +82,15 @@ function texts(layout: Layout) {
 describe("304 the app's own strings in French", () => {
   const french = APP_STRINGS.filter((s) => s.fr);
 
-  it("keep their placeholders and plurals, and French spacing", () => {
-    expect(french.length).toBeGreaterThan(1300);
+  it("are all in French, keep their placeholders and plurals, and French spacing", () => {
+    expect(APP_STRINGS.filter((s) => !s.fr).map((s) => s.key)).toEqual([]);
     for (const s of french) {
       expect(checkTranslation(s.en, s.fr!, s.placeholders ?? {}).errors, s.key).toEqual([]);
       expect(s.fr!, s.key).not.toMatch(/[^\s\u00a0\u202f?!(«][?!]|\.\.\.|’|marketplace/i);
     }
   });
 
-  it("have every string of the cart, the checkout, the gift, the bouquet and signing in", () => {
-    const missing = APP_STRINGS.filter((s) => /^(cart|checkout|gift|bouquet|signIn|order[A-Z]|settings|language|tab(Home|Shop|Cart|Account))/.test(s.key) && !s.fr && !/^(signInToTrack|cartReplace|checkoutButton)/.test(s.key)).map((s) => s.key);
-    expect(missing).toEqual([]);
+  it("name things as a French shop does", () => {
     const string = (key: string) => APP_STRINGS.find((s) => s.key === key)?.fr;
     expect(string("languageName")).toBe("Français");
     expect(string("tabCart")).toBe("Panier");
@@ -161,6 +159,11 @@ describe("304 the flower shop's pages in French", () => {
     expect(Object.keys(FLOWER_PRODUCTS_FR).sort()).toEqual(FLOWER_PRODUCTS.map((p) => p.sku).sort());
   });
 
+  it("has every word Studio writes into an app, of every kind", () => {
+    const missing = Object.values(APP_WORDS.en).filter((w) => /\p{L}/u.test(w.replaceAll("{app}", "")) && builtInText(w, "fr") === null);
+    expect([...new Set(missing)]).toEqual([]);
+  });
+
   it("keeps the placeholders and the HTML of every page text and message", () => {
     for (const [english, french] of [...Object.entries(PAGE_TEXTS_FR), ...Object.entries(SERVER_MESSAGES_FR)]) {
       expect(french.match(/\{[a-z0-9]+\}/g)?.sort() ?? [], english).toEqual(english.match(/\{[a-z0-9]+\}/g)?.sort() ?? []);
@@ -194,15 +197,6 @@ describe("304 the language button", () => {
     expect(withLanguageSwitch({ ...layout, languages: { default: "en", available: ["en"] } }, app).version).toBe(layout.version);
     expect(withLanguageButton({}, app).screens?.language_switch).toBe(true);
     expect(withLanguageButton({}, { ...app, design: "clothes_signature_a" })).toEqual({});
-    // The Languages page says who translates French: Yallapp for these, the owner elsewhere.
-    expect(alsoByYallapp(app)).toEqual(["fr"]);
-    expect(alsoByYallapp({ ...app, design: "clothes_signature_a" })).toEqual([]);
-    // And counts what a shop shows: all of it, not the other kinds of apps' strings.
-    const rows = ownStrings(app, "fr", interfaceRows({ strings: {} }, "fr"));
-    expect(progress(rows)).toEqual({ done: rows.length, total: rows.length });
-    expect(rows.length).toBeGreaterThan(1300);
-    expect(ownStrings(app, "ar", interfaceRows({ strings: {} }, "ar"))).toHaveLength(APP_STRINGS.length);
-    expect(ownStrings({ ...app, design: null }, "fr", interfaceRows({ strings: {} }, "fr"))).toHaveLength(APP_STRINGS.length);
     // Never in what a template or the market keeps of an app's screens.
     expect(JSON.stringify(screensConfig(app))).not.toContain("language_switch");
   });

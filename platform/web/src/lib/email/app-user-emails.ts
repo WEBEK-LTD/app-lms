@@ -1,4 +1,4 @@
-import { dashboardLang, type CustomerLang } from "../i18n/customer-lang";
+import type { CustomerLang } from "../i18n/customer-lang";
 import { readableOn } from "../app/setup";
 import { DOWNLOAD_WORDS } from "../download-page/words";
 import { appEmailHtml, cardRow, escapeHtml, heading, hexColour, paragraph, pill, tintColour } from "./app-email-shell";
@@ -183,7 +183,7 @@ export function appWelcomeEmail(brand: AppBrand, input: { name: string }): Rende
  * store), the address itself, and why they got it.
  */
 export function appDownloadEmail(brand: AppBrand, input: { url: string }): RenderedAppEmail {
-  const w = DOWNLOAD_WORDS[dashboardLang(brand.lang)].email;
+  const w = DOWNLOAD_WORDS[brand.lang].email;
   const colour = hexColour(brand.brand);
   const url = escapeHtml(input.url);
   const button =

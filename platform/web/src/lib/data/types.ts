@@ -1020,8 +1020,8 @@ export interface App {
   updatedAt: Date;
 }
 
-/** 262 The download page's languages: the visitor's, among Yallapp's three. */
-export type DownloadPageLang = "en" | "ar" | "tr";
+/** 262 The download page's languages: the visitor's, among those of the apps' customers. */
+export type DownloadPageLang = "en" | "ar" | "tr" | "fr";
 
 /** 262 The owner's own words on the download page, in each language they wrote them in. */
 export interface DownloadPageSettings {

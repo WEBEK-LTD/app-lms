@@ -51,7 +51,6 @@ export function LanguagesEditor({
   lang,
   defaultName,
   main,
-  alsoByYallapp,
   rows,
   summaries,
   published,
@@ -67,8 +66,6 @@ export function LanguagesEditor({
   defaultName: string;
   /** 132.40 The dashboard's language as the app's main one, when it isn't: the languages that makes, and the one it replaces when the plan is full. */
   main: { code: string; name: string; languages: { default: string; available: string[] }; dropped: string | null } | null;
-  /** 304 Languages Yallapp translates for this app besides its three. */
-  alsoByYallapp: readonly string[];
   rows: TranslationRow[];
   summaries: { code: string; name: string; nativeName: string; done: number; total: number }[];
   published: string | null;
@@ -347,7 +344,7 @@ export function LanguagesEditor({
       ) : null}
 
       <KitSection id="app-languages" titleId="h-app-languages" title={t("languages.yourLanguages")} description={t("languages.orderText")}>
-        <LanguageList alsoByYallapp={alsoByYallapp} languages={languages} onChange={(next) => void changeLanguages(next)} full={full} max={MAX_LANGUAGES} look="kit" />
+        <LanguageList languages={languages} onChange={(next) => void changeLanguages(next)} full={full} max={MAX_LANGUAGES} look="kit" />
         {full && plan.languages !== null ? (
           <UpgradeHint title={t("pages.moreLanguages")} to={plan.upgrade} cta={plan.upgrade ? t("overview.upgradeTo", { plan: plan.upgrade.name }) : undefined}>
             {t("pages.planLanguages", { plan: plan.name, count: plan.languages })}

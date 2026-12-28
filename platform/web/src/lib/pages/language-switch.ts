@@ -19,21 +19,6 @@ export function hasLanguageSwitch(app: Pick<App, "appType"> & Partial<Pick<App, 
   return app.appType === "store" && FLOWER_LOOKS.test(app.design ?? "");
 }
 
-/** 304 The languages Yallapp translates this app into besides its three: French in the flower shop's apps, so far. */
-export function alsoByYallapp(app: Parameters<typeof hasLanguageSwitch>[0]): readonly string[] {
-  return hasLanguageSwitch(app) ? ["fr"] : [];
-}
-
-/**
- * 304 The app's own strings to list and count in a language: in the flower
- * shop's French, the ones a shop shows. The rest (a school's, a trip's) have
- * no French yet and never show there, and counting them said a third was
- * translated. One the owner translated stays.
- */
-export function ownStrings<T extends { value: string; builtin: string | null }>(app: Parameters<typeof hasLanguageSwitch>[0], lang: string, rows: T[]): T[] {
-  return alsoByYallapp(app).includes(lang) ? rows.filter((r) => r.builtin !== null || r.value.trim() !== "") : rows;
-}
-
 /** `Config.screens` with the sign-in screen's button, in the flower shop's apps. */
 export function withLanguageButton(config: { screens?: StudioScreens }, app: Parameters<typeof hasLanguageSwitch>[0]): { screens?: StudioScreens } {
   return hasLanguageSwitch(app) ? { screens: { ...config.screens, language_switch: true } } : config;

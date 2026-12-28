@@ -7,6 +7,7 @@ import type { App } from "@/lib/data/types";
 import { APP_STRINGS, parseInterfaceStrings } from "@/lib/i18n/app-strings";
 import { builtInText, DICTIONARY_LANGUAGES, DICTIONARY_VERSION, localizedError, requestLanguage, serverMessage } from "@/lib/i18n/builtin";
 import { PAGE_TEXTS_AR, SERVER_MESSAGES_AR } from "@/lib/i18n/builtin/ar";
+import { SERVER_MESSAGES_FR } from "@/lib/i18n/builtin/fr";
 import { PAGE_TEXTS_TR, SERVER_MESSAGES_TR } from "@/lib/i18n/builtin/tr";
 import { parseImport, toCsv, toJson, toXliff, type ExchangeRow } from "@/lib/i18n/exchange";
 import { checkTranslation, parseIcu, placeholderNames } from "@/lib/i18n/icu";
@@ -40,7 +41,7 @@ describe("43 Yallapp's own texts in Arabic and Turkish", () => {
     // and what a new block starts with. Add the Arabic and Turkish to lib/i18n/builtin when this fails.
     const texts = yallappPageTexts();
     expect(texts.length).toBeGreaterThan(300);
-    for (const lang of ["ar", "tr"]) {
+    for (const lang of ["ar", "tr", "fr"]) {
       const missing = texts.filter((t) => hasWords(t) && builtInText(t, lang) === null);
       expect(missing, `missing in ${lang}`).toEqual([]);
     }
@@ -124,8 +125,8 @@ describe("43 Yallapp's own texts in Arabic and Turkish", () => {
       }
     }
     expect(messages.size).toBeGreaterThan(100);
-    for (const lang of ["ar", "tr"]) {
-      const dictionary = lang === "ar" ? SERVER_MESSAGES_AR : SERVER_MESSAGES_TR;
+    for (const lang of ["ar", "tr", "fr"]) {
+      const dictionary = lang === "ar" ? SERVER_MESSAGES_AR : lang === "tr" ? SERVER_MESSAGES_TR : SERVER_MESSAGES_FR;
       expect([...messages].filter((m) => !later.has(m) && !(m in dictionary)), `missing in ${lang}`).toEqual([]);
     }
   });

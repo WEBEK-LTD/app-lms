@@ -20,7 +20,7 @@ import { planName } from "../plans";
 import { getPlans, platformSetting } from "../settings/platform";
 import { receiptNumber } from "../billing/receipt";
 import { dashboardTextFor } from "../dashboard-words";
-import { CUSTOMER_LANGS, dashboardLang, type CustomerLang } from "../i18n/customer-lang";
+import { CUSTOMER_LANGS, type CustomerLang } from "../i18n/customer-lang";
 import { isLang, type Lang } from "@/i18n/config";
 import { donationReceipt, orderReceipt, planReceipt, receiptFilename } from "./build";
 import { renderReceiptPdf, type ReceiptDocument } from "./pdf";
@@ -94,10 +94,8 @@ export async function receiptLang(store: DataStore, app: Pick<App, "id">, wanted
   return CUSTOMER_LANGS.find((l) => l === chosen) ?? "en";
 }
 
-/** 304 The same for the emails, which have no French yet: the nearest of the dashboard's languages. */
-export async function customerLang(store: DataStore, app: Pick<App, "id">, wanted?: string | null): Promise<Lang> {
-  return dashboardLang(await receiptLang(store, app, wanted));
-}
+/** The same for the emails. */
+export const customerLang = receiptLang;
 
 /** A customer's paid order (products, a restaurant's order, tickets, courses, a membership). */
 export async function orderReceiptPdf(store: DataStore, app: App, order: CatalogOrder, lang?: CustomerLang): Promise<ReceiptPdf | null> {
