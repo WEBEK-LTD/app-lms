@@ -36,6 +36,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       label: null,
       items: [
         { href: "/admin", label: "Overview", icon: "space_dashboard", exact: true },
+        { href: "/admin/analytics", label: "Analytics", icon: "trending_up" },
         { href: "/admin/product", label: "Product", icon: "rocket_launch" },
         { href: "/admin/watching", label: "Watching", icon: "monitoring", badge: { count: openAlerts, label: openAlerts === 1 ? "open alert" : "open alerts" } },
       ],

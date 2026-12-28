@@ -60,8 +60,8 @@ export interface SiteVisit {
   browser: string;
   /** The browser's language ("ar", "en"). */
   language: string | null;
-  /** The window's width when it began. */
-  screen: number | null;
+  /** The window's width when it began, in steps ("390–429 px"). */
+  screen: string | null;
   entryPath: string;
   exitPath: string;
   views: number;
@@ -148,19 +148,31 @@ export interface PageGroup {
   path: string;
   views: number;
   visitors: number;
+  /** All its views' seconds together. */
   seconds: number;
+  /** How far down it was read, in percent, on average of the views that said. */
   scroll: number;
-  entries: number;
-  exits: number;
+  /** Views that answered "page not found". */
   missing: number;
 }
 
 export interface ClickGroup {
   name: string;
+  /** By what it led to, or by the page it was on (`by`). */
   target: string | null;
   path: string | null;
   clicks: number;
   visitors: number;
+}
+
+/** What a page says when it is left (or put in the background): added to its view. */
+export interface HitEnd {
+  seconds: number;
+  scroll: number;
+  lcp: number | null;
+  inp: number | null;
+  cls: number | null;
+  ttfb: number | null;
 }
 
 export interface SpeedRow {

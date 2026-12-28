@@ -3,6 +3,7 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import Link from "@/app/admin/link";
 import { tabClass, tabsBox } from "@/app/admin/tab-classes";
+import { FILTER_PARAMS } from "@/lib/site-analytics/filters";
 
 const GROUPS = [
   {
@@ -32,8 +33,8 @@ const GROUPS = [
   },
 ];
 
-/** What stays in the address from one tab to the next: the period. */
-const KEPT = ["p", "from", "to"];
+/** What stays in the address from one tab to the next: the period and what the page is narrowed to. */
+const KEPT = ["p", "from", "to", ...FILTER_PARAMS];
 
 /** 300 The tabs of Admin › Analytics, the period kept from one to the other. */
 export function AnalyticsTabs() {

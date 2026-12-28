@@ -1,4 +1,5 @@
 // 212
+import type { ClickGroup, DayRange, HitEnd, PageGroup, SiteArea, SiteHit, SiteVisit, SpeedRow, VisitFilter, VisitGroup, VisitKey, VisitTotals } from "../site-analytics/types";
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
 // 106 Studio Market
 import type {
@@ -14463,6 +14464,225 @@ export class MysqlStore implements DataStore {
     return result.affectedRows === 1;
   }
 
+
+  // 300 The website's own statistics
+
+  async siteDaySalt(day: string, fresh: string): Promise<string> {
+    const t = schema.siteSalts;
+    await this.run((db) => db.insert(t).ignore().values({ day, salt: fresh }));
+    const [row] = await this.run((db) => db.select().from(t).where(eq(t.day, day)));
+    return row?.salt ?? fresh;
+  }
+
+  async deleteSiteSaltsBefore(day: string): Promise<number> {
+    const [result] = await this.run((db) => db.delete(schema.siteSalts).where(lt(schema.siteSalts.day, day)));
+    return result.affectedRows;
+  }
+
+  async findSiteVisit(visitor: string, area: SiteArea, since: Date): Promise<SiteVisit | null> {
+    const t = schema.siteVisits;
+    const [row] = await this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(eq(t.visitor, visitor), gte(t.lastAt, since), eq(t.area, area)))
+        .orderBy(desc(t.lastAt))
+        .limit(1),
+    );
+    return row ?? null;
+  }
+
+  async createSiteVisit(visit: SiteVisit): Promise<void> {
+    await this.run((db) => db.insert(schema.siteVisits).values(visit));
+  }
+
+  async addSiteHits(visitId: string, hits: SiteHit[]): Promise<void> {
+    if (hits.length === 0) return;
+    const t = schema.siteVisits;
+    const views = hits.filter((h) => h.kind === "view");
+    const last = hits[hits.length - 1]!;
+    await this.run((db) =>
+      db.transaction(async (tx) => {
+        await tx.insert(schema.siteHits).ignore().values(hits);
+        await tx
+          .update(t)
+          .set({
+            views: sql`${t.views} + ${views.length}`,
+            clicks: sql`${t.clicks} + ${hits.length - views.length}`,
+            lastAt: last.at,
+            ...(views.length ? { exitPath: views[views.length - 1]!.path } : {}),
+          })
+          .where(eq(t.id, visitId));
+      }),
+    );
+  }
+
+  async endSiteHit(id: string, end: HitEnd, now: Date): Promise<boolean> {
+    const h = schema.siteHits;
+    const v = schema.siteVisits;
+    return this.run((db) =>
+      db.transaction(async (tx) => {
+        const [hit] = await tx.select().from(h).where(and(eq(h.id, id), eq(h.kind, "view"))).for("update");
+        if (!hit) return false;
+        const seconds = Math.max(hit.seconds, end.seconds);
+        await tx
+          .update(h)
+          .set({ seconds, scroll: Math.max(hit.scroll, end.scroll), lcp: end.lcp ?? hit.lcp, inp: end.inp ?? hit.inp, cls: end.cls ?? hit.cls, ttfb: end.ttfb ?? hit.ttfb })
+          .where(eq(h.id, id));
+        await tx
+          .update(v)
+          .set({ seconds: sql`${v.seconds} + ${seconds - hit.seconds}`, lastAt: now })
+          .where(eq(v.id, hit.visitId));
+        return true;
+      }),
+    );
+  }
+
+  async markSiteSignUp(visitor: string, since: Date): Promise<boolean> {
+    const visit = await this.findSiteVisit(visitor, "website", since);
+    if (!visit) return false;
+    await this.run((db) => db.update(schema.siteVisits).set({ signedUp: true }).where(eq(schema.siteVisits.id, visit.id)));
+    return true;
+  }
+
+  async deleteSiteVisitsBefore(day: string, limit: number): Promise<number> {
+    // Their pages go with them (the foreign key).
+    const [result] = await this.run((db) => db.delete(schema.siteVisits).where(lt(schema.siteVisits.day, day)).limit(limit));
+    return result.affectedRows;
+  }
+
+  /** The visits of these days that the filter keeps; "-" asks for those where the value isn't known. */
+  private siteWhere(days: DayRange | null, filter: VisitFilter): SQL | undefined {
+    const t = schema.siteVisits;
+    const is = (column: AnyMySqlColumn, value: string | undefined) => (value === undefined ? undefined : value === "-" ? isNull(column) : eq(column, value));
+    const h = schema.siteHits;
+    return and(
+      days ? and(gte(t.day, days.from), lte(t.day, days.to)) : undefined,
+      is(t.area, filter.area),
+      is(t.country, filter.country),
+      is(t.city, filter.city),
+      is(t.channel, filter.channel),
+      is(t.source, filter.source),
+      is(t.campaign, filter.campaign),
+      is(t.device, filter.device),
+      is(t.browser, filter.browser),
+      is(t.os, filter.os),
+      is(t.language, filter.language),
+      filter.path === undefined ? undefined : sql`exists (select 1 from ${h} where ${h.visitId} = ${t.id} and ${h.kind} = 'view' and ${h.path} = ${filter.path})`,
+    );
+  }
+
+  private siteSums() {
+    const t = schema.siteVisits;
+    return {
+      visitors: sql<number>`count(distinct ${t.visitor})`.mapWith(Number),
+      visits: sql<number>`count(*)`.mapWith(Number),
+      views: sql<number>`coalesce(sum(${t.views}), 0)`.mapWith(Number),
+      bounces: sql<number>`coalesce(sum(${t.views} <= 1 and ${t.clicks} = 0), 0)`.mapWith(Number),
+      seconds: sql<number>`coalesce(sum(${t.seconds}), 0)`.mapWith(Number),
+      signUps: sql<number>`coalesce(sum(${t.signedUp}), 0)`.mapWith(Number),
+      clicks: sql<number>`coalesce(sum(${t.clicks}), 0)`.mapWith(Number),
+    };
+  }
+
+  async siteTotals(days: DayRange, filter: VisitFilter): Promise<VisitTotals> {
+    const [row] = await this.run((db) => db.select(this.siteSums()).from(schema.siteVisits).where(this.siteWhere(days, filter)));
+    return row!;
+  }
+
+  async siteGroups(days: DayRange, by: [VisitKey] | [VisitKey, VisitKey], filter: VisitFilter, options: { order?: "visitors" | "key"; limit?: number } = {}): Promise<VisitGroup[]> {
+    const t = schema.siteVisits;
+    const [first, second] = [t[by[0]], by[1] ? t[by[1]] : null];
+    const text = (column: AnyMySqlColumn) => sql<string | null>`cast(${column} as char)`;
+    const rows = await this.run((db) =>
+      db
+        .select({ key: text(first), key2: second ? text(second) : sql<null>`null`, ...this.siteSums() })
+        .from(t)
+        .where(this.siteWhere(days, filter))
+        .groupBy(first, ...(second ? [second] : []))
+        .orderBy(...(options.order === "key" ? [asc(first), ...(second ? [asc(second)] : [])] : [desc(sql`count(distinct ${t.visitor})`), desc(sql`count(*)`), asc(first)]))
+        .limit(options.limit ?? 20_000),
+    );
+    return rows;
+  }
+
+  async siteTopPages(days: DayRange, filter: VisitFilter, limit: number): Promise<PageGroup[]> {
+    const h = schema.siteHits;
+    const t = schema.siteVisits;
+    return this.run((db) =>
+      db
+        .select({
+          path: h.path,
+          views: sql<number>`count(*)`.mapWith(Number),
+          visitors: sql<number>`count(distinct ${t.visitor})`.mapWith(Number),
+          seconds: sql<number>`coalesce(sum(${h.seconds}), 0)`.mapWith(Number),
+          scroll: sql<number>`coalesce(round(avg(nullif(${h.scroll}, 0))), 0)`.mapWith(Number),
+          missing: sql<number>`coalesce(sum(${h.missing}), 0)`.mapWith(Number),
+        })
+        .from(h)
+        .innerJoin(t, eq(t.id, h.visitId))
+        .where(and(eq(h.kind, "view"), gte(h.day, days.from), lte(h.day, days.to), this.siteWhere(null, filter)))
+        .groupBy(h.path)
+        .orderBy(desc(sql`count(*)`), asc(h.path))
+        .limit(limit),
+    );
+  }
+
+  async siteClicks(days: DayRange, filter: VisitFilter, by: "target" | "path"): Promise<ClickGroup[]> {
+    const h = schema.siteHits;
+    const t = schema.siteVisits;
+    const column = by === "target" ? h.target : h.path;
+    const rows = await this.run((db) =>
+      db
+        .select({ name: h.name, value: column, clicks: sql<number>`count(*)`.mapWith(Number), visitors: sql<number>`count(distinct ${t.visitor})`.mapWith(Number) })
+        .from(h)
+        .innerJoin(t, eq(t.id, h.visitId))
+        .where(and(eq(h.kind, "click"), gte(h.day, days.from), lte(h.day, days.to), this.siteWhere(null, filter)))
+        .groupBy(h.name, column)
+        .orderBy(desc(sql`count(*)`), asc(h.name), asc(column))
+        .limit(1000),
+    );
+    return rows.map((r) => ({ name: r.name ?? "", target: by === "target" ? r.value : null, path: by === "path" ? r.value : null, clicks: r.clicks, visitors: r.visitors }));
+  }
+
+  async siteSpeed(days: DayRange, filter: VisitFilter, limit: number): Promise<SpeedRow[]> {
+    const h = schema.siteHits;
+    const t = schema.siteVisits;
+    return this.run((db) =>
+      db
+        .select({ path: h.path, device: t.device, lcp: h.lcp, inp: h.inp, cls: h.cls, ttfb: h.ttfb })
+        .from(h)
+        .innerJoin(t, eq(t.id, h.visitId))
+        .where(and(eq(h.kind, "view"), gte(h.day, days.from), lte(h.day, days.to), or(isNotNull(h.lcp), isNotNull(h.ttfb)), this.siteWhere(null, filter)))
+        .orderBy(desc(h.at))
+        .limit(limit),
+    );
+  }
+
+  async listSiteVisits(input: { days?: DayRange; since?: Date; filter: VisitFilter; limit: number; offset?: number }): Promise<SiteVisit[]> {
+    const t = schema.siteVisits;
+    return this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(this.siteWhere(input.days ?? null, input.filter), input.since ? gte(t.lastAt, input.since) : undefined))
+        .orderBy(desc(input.since ? t.lastAt : t.startedAt), asc(t.id))
+        .limit(input.limit)
+        .offset(input.offset ?? 0),
+    );
+  }
+
+  async listSiteHits(visitIds: string[]): Promise<SiteHit[]> {
+    if (visitIds.length === 0) return [];
+    const h = schema.siteHits;
+    return this.run((db) => db.select().from(h).where(inArray(h.visitId, visitIds)).orderBy(asc(h.at), asc(h.id)));
+  }
+
+  async firstSiteDay(): Promise<string | null> {
+    const t = schema.siteVisits;
+    const [row] = await this.run((db) => db.select({ day: t.day }).from(t).orderBy(asc(t.day)).limit(1));
+    return row?.day ?? null;
+  }
 }
 
 /** 125 The time a call holds while it isn't cancelled (unique in the table); null frees it. */

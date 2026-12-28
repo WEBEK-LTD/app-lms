@@ -4,6 +4,7 @@ import { HtmlShell } from "@/components/html-shell";
 import { ThemeScript } from "@/components/theme-script";
 import { KeepCampaign } from "@/components/campaign";
 import { SitePixels } from "@/components/site-pixels";
+import { SiteVisits } from "@/components/site-visits";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_ICONS, SITE_NAME, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
@@ -96,6 +97,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         {/* 287 The cookie banner and the ad pixels, on the public pages once the team set one. */}
         <SitePixels />
+        {/* 300 Counts the visit for the admin's Analytics: no cookie, nothing kept on the device. */}
+        <SiteVisits />
       </body>
     </HtmlShell>
   );

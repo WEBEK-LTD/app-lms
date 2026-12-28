@@ -1,4 +1,5 @@
 // 106 Studio Market
+import type { ClickGroup, DayRange, HitEnd, PageGroup, SiteArea, SiteHit, SiteVisit, SpeedRow, VisitFilter, VisitGroup, VisitKey, VisitTotals } from "../site-analytics/types";
 import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencyPerson, AgencySale } from "./types";
 import type {
   MarketRating,
@@ -3334,4 +3335,36 @@ export interface DataStore {
   listSiteOrders(filter: { appId: string; groups: SiteOrderGroup[]; placedFrom?: Date; placedBefore?: Date; offset: number; limit: number }): Promise<{ items: SiteOrder[]; total: number }>;
   /** Marks its "new order" push as gone, once: false when it already was (or isn't there). */
   markSiteOrderNotified(appId: string, id: number, now: Date): Promise<boolean>;
+
+  // 300 The website's own statistics (lib/site-analytics). Days are Cairo's, YYYY-MM-DD.
+  /** The day's secret part of a visitor's hash: `fresh` when it has none yet, else the one saved first. */
+  siteDaySalt(day: string, fresh: string): Promise<string>;
+  /** Forgets the salts before `day`: nobody can work out those days' visitors any more. */
+  deleteSiteSaltsBefore(day: string): Promise<number>;
+  /** The visitor's latest visit of this area still going on (a page since `since`). */
+  findSiteVisit(visitor: string, area: SiteArea, since: Date): Promise<SiteVisit | null>;
+  createSiteVisit(visit: SiteVisit): Promise<void>;
+  /** Adds what was seen and clicked to its visit: the views, the clicks, the last page and the time. */
+  addSiteHits(visitId: string, hits: SiteHit[]): Promise<void>;
+  /** A page was left: its seconds (the most said so far) and measures, the difference added to its visit. False when it isn't there. */
+  endSiteHit(id: string, end: HitEnd, now: Date): Promise<boolean>;
+  /** The visitor made an account: marks their latest visit to the website since `since`. */
+  markSiteSignUp(visitor: string, since: Date): Promise<boolean>;
+  /** Up to `limit` visits that began before `day`, with their pages. */
+  deleteSiteVisitsBefore(day: string, limit: number): Promise<number>;
+  siteTotals(days: DayRange, filter: VisitFilter): Promise<VisitTotals>;
+  /** Visits added up by one or two of their values: most visitors first, or by the value itself. */
+  siteGroups(days: DayRange, by: [VisitKey] | [VisitKey, VisitKey], filter: VisitFilter, options?: { order?: "visitors" | "key"; limit?: number }): Promise<VisitGroup[]>;
+  /** Pages by their views. */
+  siteTopPages(days: DayRange, filter: VisitFilter, limit: number): Promise<PageGroup[]>;
+  /** Clicks by what on, and by what it led to or the page it was on. */
+  siteClicks(days: DayRange, filter: VisitFilter, by: "target" | "path"): Promise<ClickGroup[]>;
+  /** The latest measured views, for the speed's percentiles. */
+  siteSpeed(days: DayRange, filter: VisitFilter, limit: number): Promise<SpeedRow[]>;
+  /** The latest visits first: of a period, or those with a page since `since` (on the site now). */
+  listSiteVisits(input: { days?: DayRange; since?: Date; filter: VisitFilter; limit: number; offset?: number }): Promise<SiteVisit[]>;
+  /** The pages and clicks of these visits, in the order they happened. */
+  listSiteHits(visitIds: string[]): Promise<SiteHit[]>;
+  /** The first day with a visit, or null. */
+  firstSiteDay(): Promise<string | null>;
 }

@@ -1,4 +1,5 @@
 // 106 Studio Market
+import type { ClickGroup, DayRange, HitEnd, PageGroup, SiteArea, SiteHit, SiteVisit, SpeedRow, VisitFilter, VisitGroup, VisitKey, VisitTotals } from "../site-analytics/types";
 import type {
   MarketRating,
   MarketRatingSummary,
@@ -11711,6 +11712,198 @@ export class MemoryStore implements DataStore {
     return true;
   }
 
+  // 300 The website's own statistics: kept under no client or app.
+  private siteSalts = new Map<string, string>();
+  private siteVisits = new Map<string, { visit: SiteVisit }>();
+  private siteHits = new Map<string, { hit: SiteHit }>();
+
+  async siteDaySalt(day: string, fresh: string): Promise<string> {
+    if (!this.siteSalts.has(day)) this.siteSalts.set(day, fresh);
+    return this.siteSalts.get(day)!;
+  }
+
+  async deleteSiteSaltsBefore(day: string): Promise<number> {
+    let n = 0;
+    for (const key of [...this.siteSalts.keys()]) if (key < day && this.siteSalts.delete(key)) n += 1;
+    return n;
+  }
+
+  async findSiteVisit(visitor: string, area: SiteArea, since: Date): Promise<SiteVisit | null> {
+    const found = [...this.siteVisits.values()]
+      .map((r) => r.visit)
+      .filter((v) => v.visitor === visitor && v.area === area && v.lastAt.getTime() >= since.getTime())
+      .sort((a, b) => b.lastAt.getTime() - a.lastAt.getTime())[0];
+    return found ? clone(found) : null;
+  }
+
+  async createSiteVisit(visit: SiteVisit): Promise<void> {
+    this.siteVisits.set(visit.id, { visit: clone(visit) });
+  }
+
+  async addSiteHits(visitId: string, hits: SiteHit[]): Promise<void> {
+    const visit = this.siteVisits.get(visitId)?.visit;
+    if (!visit || hits.length === 0) return;
+    for (const hit of hits) if (!this.siteHits.has(hit.id)) this.siteHits.set(hit.id, { hit: clone(hit) });
+    const views = hits.filter((h) => h.kind === "view");
+    visit.views += views.length;
+    visit.clicks += hits.length - views.length;
+    visit.lastAt = new Date(hits[hits.length - 1]!.at);
+    if (views.length) visit.exitPath = views[views.length - 1]!.path;
+  }
+
+  async endSiteHit(id: string, end: HitEnd, now: Date): Promise<boolean> {
+    const hit = this.siteHits.get(id)?.hit;
+    if (!hit || hit.kind !== "view") return false;
+    const seconds = Math.max(hit.seconds, end.seconds);
+    const visit = this.siteVisits.get(hit.visitId)?.visit;
+    if (visit) {
+      visit.seconds += seconds - hit.seconds;
+      visit.lastAt = new Date(now);
+    }
+    Object.assign(hit, { seconds, scroll: Math.max(hit.scroll, end.scroll), lcp: end.lcp ?? hit.lcp, inp: end.inp ?? hit.inp, cls: end.cls ?? hit.cls, ttfb: end.ttfb ?? hit.ttfb });
+    return true;
+  }
+
+  async markSiteSignUp(visitor: string, since: Date): Promise<boolean> {
+    const visit = await this.findSiteVisit(visitor, "website", since);
+    if (!visit) return false;
+    this.siteVisits.get(visit.id)!.visit.signedUp = true;
+    return true;
+  }
+
+  async deleteSiteVisitsBefore(day: string, limit: number): Promise<number> {
+    const old = new Set([...this.siteVisits.values()].filter((r) => r.visit.day < day).slice(0, limit).map((r) => r.visit.id));
+    for (const id of old) this.siteVisits.delete(id);
+    for (const [id, { hit }] of this.siteHits) if (old.has(hit.visitId)) this.siteHits.delete(id);
+    return old.size;
+  }
+
+  private siteVisitsOf(days: DayRange | null, filter: VisitFilter): SiteVisit[] {
+    const { path, ...values } = filter;
+    const saw = path === undefined ? null : new Set([...this.siteHits.values()].filter(({ hit }) => hit.kind === "view" && hit.path === path).map(({ hit }) => hit.visitId));
+    return [...this.siteVisits.values()]
+      .map((r) => r.visit)
+      .filter(
+        (v) =>
+          (!days || (v.day >= days.from && v.day <= days.to)) &&
+          (!saw || saw.has(v.id)) &&
+          Object.entries(values).every(([key, value]) => value === undefined || (value === "-" ? v[key as VisitKey] === null : v[key as VisitKey] === value)),
+      );
+  }
+
+  private siteSums(visits: SiteVisit[]): VisitTotals {
+    const sum = (of: (v: SiteVisit) => number) => visits.reduce((n, v) => n + of(v), 0);
+    return {
+      visitors: new Set(visits.map((v) => v.visitor)).size,
+      visits: visits.length,
+      views: sum((v) => v.views),
+      bounces: visits.filter((v) => v.views <= 1 && v.clicks === 0).length,
+      seconds: sum((v) => v.seconds),
+      signUps: visits.filter((v) => v.signedUp).length,
+      clicks: sum((v) => v.clicks),
+    };
+  }
+
+  async siteTotals(days: DayRange, filter: VisitFilter): Promise<VisitTotals> {
+    return this.siteSums(this.siteVisitsOf(days, filter));
+  }
+
+  async siteGroups(days: DayRange, by: [VisitKey] | [VisitKey, VisitKey], filter: VisitFilter, options: { order?: "visitors" | "key"; limit?: number } = {}): Promise<VisitGroup[]> {
+    const text = (v: SiteVisit, key: VisitKey) => {
+      const value = v[key];
+      return value === null ? null : typeof value === "boolean" ? String(Number(value)) : String(value);
+    };
+    const groups = new Map<string, { key: string | null; key2: string | null; visits: SiteVisit[] }>();
+    for (const v of this.siteVisitsOf(days, filter)) {
+      const key = text(v, by[0]);
+      const key2 = by[1] ? text(v, by[1]) : null;
+      const id = JSON.stringify([key, key2]);
+      const group = groups.get(id) ?? { key, key2, visits: [] };
+      group.visits.push(v);
+      groups.set(id, group);
+    }
+    const order = (a: string | null, b: string | null, key: VisitKey) => (a === null ? (b === null ? 0 : -1) : b === null ? 1 : key === "hour" ? Number(a) - Number(b) : a.localeCompare(b));
+    return [...groups.values()]
+      .map(({ visits, key, key2 }) => ({ key, key2, ...this.siteSums(visits) }))
+      .sort((a, b) =>
+        options.order === "key"
+          ? order(a.key, b.key, by[0]) || (by[1] ? order(a.key2, b.key2, by[1]) : 0)
+          : b.visitors - a.visitors || b.visits - a.visits || order(a.key, b.key, by[0]),
+      )
+      .slice(0, options.limit ?? 20_000);
+  }
+
+  private siteHitsOf(kind: SiteHit["kind"], days: DayRange, filter: VisitFilter): { hit: SiteHit; visit: SiteVisit }[] {
+    const visits = new Map(this.siteVisitsOf(null, filter).map((v) => [v.id, v]));
+    return [...this.siteHits.values()].flatMap(({ hit }) => {
+      const visit = visits.get(hit.visitId);
+      return visit && hit.kind === kind && hit.day >= days.from && hit.day <= days.to ? [{ hit, visit }] : [];
+    });
+  }
+
+  async siteTopPages(days: DayRange, filter: VisitFilter, limit: number): Promise<PageGroup[]> {
+    const groups = new Map<string, { hit: SiteHit; visit: SiteVisit }[]>();
+    for (const row of this.siteHitsOf("view", days, filter)) groups.set(row.hit.path, [...(groups.get(row.hit.path) ?? []), row]);
+    return [...groups]
+      .map(([path, rows]) => {
+        const read = rows.filter((r) => r.hit.scroll > 0);
+        return {
+          path,
+          views: rows.length,
+          visitors: new Set(rows.map((r) => r.visit.visitor)).size,
+          seconds: rows.reduce((n, r) => n + r.hit.seconds, 0),
+          scroll: read.length ? Math.round(read.reduce((n, r) => n + r.hit.scroll, 0) / read.length) : 0,
+          missing: rows.filter((r) => r.hit.missing).length,
+        };
+      })
+      .sort((a, b) => b.views - a.views || a.path.localeCompare(b.path))
+      .slice(0, limit);
+  }
+
+  async siteClicks(days: DayRange, filter: VisitFilter, by: "target" | "path"): Promise<ClickGroup[]> {
+    const groups = new Map<string, { name: string; value: string | null; visitors: Set<string>; clicks: number }>();
+    for (const { hit, visit } of this.siteHitsOf("click", days, filter)) {
+      const value = by === "target" ? hit.target : hit.path;
+      const id = JSON.stringify([hit.name, value]);
+      const group = groups.get(id) ?? { name: hit.name ?? "", value, visitors: new Set<string>(), clicks: 0 };
+      group.clicks += 1;
+      group.visitors.add(visit.visitor);
+      groups.set(id, group);
+    }
+    return [...groups.values()]
+      .sort((a, b) => b.clicks - a.clicks || a.name.localeCompare(b.name) || (a.value ?? "").localeCompare(b.value ?? ""))
+      .map((g) => ({ name: g.name, target: by === "target" ? g.value : null, path: by === "path" ? g.value : null, clicks: g.clicks, visitors: g.visitors.size }));
+  }
+
+  async siteSpeed(days: DayRange, filter: VisitFilter, limit: number): Promise<SpeedRow[]> {
+    return this.siteHitsOf("view", days, filter)
+      .filter(({ hit }) => hit.lcp !== null || hit.ttfb !== null)
+      .sort((a, b) => b.hit.at.getTime() - a.hit.at.getTime())
+      .slice(0, limit)
+      .map(({ hit, visit }) => ({ path: hit.path, device: visit.device, lcp: hit.lcp, inp: hit.inp, cls: hit.cls, ttfb: hit.ttfb }));
+  }
+
+  async listSiteVisits(input: { days?: DayRange; since?: Date; filter: VisitFilter; limit: number; offset?: number }): Promise<SiteVisit[]> {
+    const at = (v: SiteVisit) => (input.since ? v.lastAt : v.startedAt).getTime();
+    return this.siteVisitsOf(input.days ?? null, input.filter)
+      .filter((v) => !input.since || v.lastAt.getTime() >= input.since.getTime())
+      .sort((a, b) => at(b) - at(a) || a.id.localeCompare(b.id))
+      .slice(input.offset ?? 0, (input.offset ?? 0) + input.limit)
+      .map(clone);
+  }
+
+  async listSiteHits(visitIds: string[]): Promise<SiteHit[]> {
+    const wanted = new Set(visitIds);
+    return [...this.siteHits.values()]
+      .map((r) => r.hit)
+      .filter((h) => wanted.has(h.visitId))
+      .sort((a, b) => a.at.getTime() - b.at.getTime() || a.id.localeCompare(b.id))
+      .map(clone);
+  }
+
+  async firstSiteDay(): Promise<string | null> {
+    return [...this.siteVisits.values()].map((r) => r.visit.day).sort()[0] ?? null;
+  }
 }
 
 /** 61 Whether `at` is in [from, to). */

@@ -1,3 +1,4 @@
+import type { Channel, Device, SiteArea, SiteHit } from "../site-analytics/types";
 import type { DownloadPageSettings, LiabilityAcceptance, ProductDimensions, ProductMakeDays, StoreRequestAnswer, StoreRequestCustomer, StoreRequestStatus, ProductSpec, TradeInGrade, TradeInStatus, ProductTranslations } from "../data/types";
 import type { AgencyApplicationStatus, AgencyBrand, AgencyClientCount, AgencyMessaging, AgencySaleKind, AgencySaleMethod, AgencySaleStatus, AgencySales } from "../data/types";
 import type { OrderMoney } from "../market/money";
@@ -7347,3 +7348,78 @@ export const sitePageVersions = mysqlTable(
   },
   (t) => [primaryKey({ columns: [t.key, t.version] })],
 );
+
+/**
+ * 300 The website's own statistics (Admin › Analytics, lib/site-analytics):
+ * one row a visit. No cookie, no IP: `visitor` is a hash with the day's salt
+ * (site_salts), which is deleted two days later.
+ */
+export const siteVisits = mysqlTable(
+  "site_visits",
+  {
+    id: id("id").primaryKey(),
+    visitor: varchar("visitor", { length: 24 }).notNull(),
+    area: varchar("area", { length: 12 }).notNull().$type<SiteArea>(),
+    startedAt: time("started_at").notNull(),
+    lastAt: time("last_at").notNull(),
+    day: varchar("day", { length: 10 }).notNull(),
+    hour: tinyint("hour", { unsigned: true }).notNull(),
+    country: varchar("country", { length: 2 }),
+    region: varchar("region", { length: 80 }),
+    city: varchar("city", { length: 80 }),
+    channel: varchar("channel", { length: 12 }).notNull().$type<Channel>(),
+    source: varchar("source", { length: 120 }).notNull(),
+    medium: varchar("medium", { length: 60 }),
+    campaign: varchar("campaign", { length: 120 }),
+    content: varchar("content", { length: 120 }),
+    term: varchar("term", { length: 120 }),
+    referrer: varchar("referrer", { length: 120 }),
+    device: varchar("device", { length: 10 }).notNull().$type<Device>(),
+    os: varchar("os", { length: 20 }).notNull(),
+    browser: varchar("browser", { length: 30 }).notNull(),
+    language: varchar("language", { length: 3 }),
+    screen: varchar("screen", { length: 16 }),
+    entryPath: varchar("entry_path", { length: 160 }).notNull(),
+    exitPath: varchar("exit_path", { length: 160 }).notNull(),
+    views: int("views", { unsigned: true }).notNull(),
+    seconds: int("seconds", { unsigned: true }).notNull(),
+    clicks: int("clicks", { unsigned: true }).notNull(),
+    signedUp: boolean("signed_up").notNull(),
+    signedIn: boolean("signed_in").notNull(),
+  },
+  (t) => [index("site_visits_day_idx").on(t.day, t.area), index("site_visits_visitor_idx").on(t.visitor, t.lastAt), index("site_visits_last_idx").on(t.lastAt)],
+);
+
+/** 300 The pages seen and the clicks made in a visit. */
+export const siteHits = mysqlTable(
+  "site_hits",
+  {
+    id: id("id").primaryKey(),
+    visitId: id("visit_id")
+      .notNull()
+      .references(() => siteVisits.id, { onDelete: "cascade" }),
+    kind: varchar("kind", { length: 6 }).notNull().$type<SiteHit["kind"]>(),
+    at: time("at").notNull(),
+    day: varchar("day", { length: 10 }).notNull(),
+    hour: tinyint("hour", { unsigned: true }).notNull(),
+    area: varchar("area", { length: 12 }).notNull().$type<SiteArea>(),
+    path: varchar("path", { length: 160 }).notNull(),
+    lang: varchar("lang", { length: 2 }).notNull(),
+    name: varchar("name", { length: 20 }),
+    target: varchar("target", { length: 100 }),
+    missing: boolean("missing").notNull(),
+    seconds: int("seconds", { unsigned: true }).notNull(),
+    scroll: tinyint("scroll", { unsigned: true }).notNull(),
+    lcp: int("lcp", { unsigned: true }),
+    inp: int("inp", { unsigned: true }),
+    cls: int("cls", { unsigned: true }),
+    ttfb: int("ttfb", { unsigned: true }),
+  },
+  (t) => [index("site_hits_visit_idx").on(t.visitId, t.at), index("site_hits_day_idx").on(t.day, t.kind, t.path)],
+);
+
+/** 300 The secret part of a day's visitor hashes; deleted two days later, after which nobody can match a visitor to it. */
+export const siteSalts = mysqlTable("site_salts", {
+  day: varchar("day", { length: 10 }).primaryKey(),
+  salt: varchar("salt", { length: 64 }).notNull(),
+});
