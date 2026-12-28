@@ -527,6 +527,11 @@ final shots = [
     app.router.go('/courier-jobs');
     await settle(tester);
   }),
+  Shot('days', (tester, app) async {
+    await app.open(tester);
+    app.router.go('/courier-days');
+    await settle(tester);
+  }),
   Shot('account', (tester, app) async {
     await app.open(tester);
     app.router.go('/account');
@@ -599,7 +604,8 @@ void main() {
                     language: lang,
                     tablet: device.tablet,
                     dark: index.isEven,
-                    darkScreen: false,
+                    // The account opens on Midnight.
+                    darkScreen: shot.name == 'account',
                   ),
                 ),
               );
