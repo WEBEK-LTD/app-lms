@@ -33,7 +33,7 @@ export function clickOf(href: string, here: { host: string; protocol?: string })
   if (url.protocol !== "https:" && url.protocol !== "http:") return null;
   if (url.host !== here.host) {
     const host = url.hostname.replace(/^www\./, "");
-    if (host === "wa.me" || host.endsWith("whatsapp.com")) return { name: "whatsapp", target: null };
+    if (host === "wa.me" || host === "whatsapp.com" || host.endsWith(".whatsapp.com")) return { name: "whatsapp", target: null };
     if (host === "play.google.com") return { name: "google-play", target: url.searchParams.get("id")?.slice(0, 100) ?? null };
     if (host === "apps.apple.com") return { name: "app-store", target: /\/id(\d+)/.exec(url.pathname)?.[0].slice(1) ?? null };
     return { name: "outbound", target: host.slice(0, 100) };
