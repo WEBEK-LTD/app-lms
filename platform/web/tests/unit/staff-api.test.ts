@@ -11,8 +11,10 @@ import { handleOwner } from "@/lib/owner/service";
 import { createAccessToken, accessKey } from "@/lib/owner/tokens";
 import { STAFF_ROUTES } from "@/lib/staff/api/service";
 import { isQuiet, pushNewMail, runStaffNews, type StaffPushDeps } from "@/lib/staff/push";
-import { runStaffDaily } from "@/lib/staff/job";
+import { runStaffDaily, runStaffMinute } from "@/lib/staff/job";
 import { checkMailbox } from "@/lib/staff/mail/sync";
+import { meant } from "@/lib/staff/mail/misspelt";
+import { staffText } from "@/lib/staff/api/messages";
 import { MemoryStaffStore } from "@/lib/staff/store/memory";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { FakeMailServer } from "./staff-mail-fake";
@@ -353,6 +355,9 @@ describe("mailboxes", () => {
       expect((await send(over)).json.errors, JSON.stringify(over).slice(0, 80)).toHaveProperty(field);
     }
     expect(server.sent).toEqual([]);
+    const slip = await send({ to: ["nour@gmail.con"] });
+    expect(slip).toMatchObject({ status: 400, json: { code: "address_misspelt", message: "nour@gmail.con looks mistyped. Did you mean nour@gmail.com?" } });
+    expect(server.sent).toEqual([]);
     expect((await send({ subject: "Hi\r\nBcc: x@y.test" })).status).toBe(200);
     expect(server.sent[0]!.raw).not.toMatch(/^Bcc:/m);
   });
@@ -423,9 +428,40 @@ describe("the team's pushes", () => {
     expect(pushes.map((p) => p.title)).toEqual(["New client: Mona {name}"]);
   });
 
+  it("tells the team's news while a mail server is still being waited for", async () => {
+    await phone("sara@yallapp.test", "sara-phone");
+    await call("POST", "staff/mail/mailboxes", { token: await tokenOf("boss@yallapp.test"), body: BOX });
+    await runStaffNews(pushDeps());
+    at = new Date(at.getTime() + 60_000);
+    await registerClient(store, { name: "Mona", email: "mona@shop.test", whatsapp: "+201001234567", siteUrl: "", password: null }, at);
+    at = new Date(at.getTime() + 60_000);
+    let answer: (() => void) | null = null;
+    const slow = { ...server.deps(staff, () => at), connect: () => new Promise<never>((_, reject) => (answer = () => reject(new Error("closed")))) };
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const minute = runStaffMinute(slow, async () => pushDeps(), 7_000);
+    await vi.waitFor(() => expect(pushes.map((p) => p.title)).toEqual(["New client: Mona"]));
+    // The mailbox was asked, and is still waited for.
+    expect(answer).not.toBeNull();
+    answer!();
+    expect((await minute).mailboxes).toMatchObject({ checked: 1, failed: 1 });
+  });
+
   it("moves a phone's token to the person signed in on it", async () => {
     await phone("sara@yallapp.test", "shared");
     await phone("adam@yallapp.test", "shared");
     expect((await staff.listPushDevices(at)).map((d) => d.pushToken)).toEqual(["shared"]);
+  });
+});
+
+describe("what is said when an email doesn't go", () => {
+  it("knows the usual slips in the big hosts' names, and nothing else", () => {
+    expect(["a@gmial.com", "a@Gmail.CON", "a@hotmial.con", "a@shop.con"].map(meant)).toEqual(["a@gmail.com", "a@gmail.com", "a@hotmail.com", "a@shop.com"]);
+    for (const right of ["a@gmail.com", "a@yahoo.com.tr", "a@company.co", "a@mail.com", "a@ymail.com", "a@icon.com", "a@gmail.com.example"]) expect(meant(right)).toBeNull();
+  });
+
+  it("says the server's answer in the person's language", () => {
+    expect(staffText("ar", "The sending server refused a@b.test. Check the address. The server said: 550 No such user")).toBe("رفض سيرفر الإرسال a@b.test. راجع العنوان. رد السيرفر: 550 No such user");
+    expect(staffText("tr", "a@gmail.con looks mistyped. Did you mean a@gmail.com?")).toBe("a@gmail.con yanlış yazılmış görünüyor. a@gmail.com mi demek istediniz?");
+    expect(staffText("ar", "The mail server mail.b.test on port 993 refused the connection. Check the port.")).toBe("رفض سيرفر البريد mail.b.test الاتصال على المنفذ 993. راجع المنفذ.");
   });
 });

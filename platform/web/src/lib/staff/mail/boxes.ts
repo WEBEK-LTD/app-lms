@@ -65,8 +65,8 @@ export async function openMailbox(deps: MailDeps, m: Mailbox) {
   return (deps.connect ?? imapConnector())(await targetOf(deps, "imap", m.imapHost, m.imapPort, m.username, passwordOf(deps, m)));
 }
 
-export async function sendFrom(deps: MailDeps, m: Mailbox, to: string[], raw: Buffer): Promise<void> {
-  await (deps.send ?? smtpSender())(await targetOf(deps, "smtp", m.smtpHost, m.smtpPort, m.username, passwordOf(deps, m)), { from: m.address, to }, raw);
+export async function sendFrom(deps: MailDeps, m: Mailbox, to: string[], raw: Buffer): Promise<string[]> {
+  return (deps.send ?? smtpSender())(await targetOf(deps, "smtp", m.smtpHost, m.smtpPort, m.username, passwordOf(deps, m)), { from: m.address, to }, raw);
 }
 
 export function errorOf(error: unknown, now: Date): MailboxError {

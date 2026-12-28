@@ -1,7 +1,7 @@
 import { createServer, type TLSSocket } from "node:tls";
 import { readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { addMailbox, type MailDeps } from "@/lib/staff/mail/boxes";
 import { keepInSent, markSeen, moveThread, readAttachment, sendEmail, settleOnServer } from "@/lib/staff/mail/conversations";
 import { imapConnector } from "@/lib/staff/mail/imap";
@@ -48,8 +48,12 @@ describe.skipIf(!certs)("301 a real mail server", () => {
         } else if (/^EHLO/i.test(line)) socket.write("250-test\r\n250 AUTH PLAIN\r\n");
         else if (/^AUTH PLAIN/i.test(line)) socket.write(Buffer.from(line.slice(11), "base64").toString().endsWith("\0secret-pass") ? "235 ok\r\n" : "535 no\r\n");
         else if (/^RCPT TO/i.test(line)) {
-          to.push(/<(.+)>/.exec(line)![1]!);
-          socket.write("250 ok\r\n");
+          const address = /<(.+)>/.exec(line)![1]!;
+          if (address.startsWith("nobody")) socket.write("550 5.1.1 No such user here\r\n");
+          else {
+            to.push(address);
+            socket.write("250 ok\r\n");
+          }
         } else if (/^DATA/i.test(line)) {
           data = "";
           socket.write("354 go\r\n");
@@ -154,6 +158,15 @@ ${b64("the pdf's bytes")}
     const { error } = (await staff.getMailbox(m.id))!;
     expect(error).toMatchObject({ kind: "auth", side: "imap" });
     expect(JSON.stringify(error)).not.toContain("not-this-one");
+    const target = { host: "mail.example.test", address: "", port: 465, username: address, password: "secret-pass" };
+    const raw = Buffer.from("Subject: Hi\r\n\r\nHi\r\n");
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    await expect(deps.send!(target, { from: address, to: ["nobody@client.test"] }, raw)).rejects.toMatchObject({
+      kind: "sender",
+      message: "The sending server refused nobody@client.test. Check the address. The server said: 550 5.1.1 No such user here",
+    });
+    expect(await deps.send!(target, { from: address, to: ["nour@client.test", "nobody@client.test"] }, raw)).toEqual(["nobody@client.test"]);
+    expect(got.at(-1)!.to).toEqual(["nour@client.test"]);
     await expect(deps.checkSmtp!({ host: "mail.example.test", address: "", port: 465, username: address, password: "no" })).rejects.toMatchObject({ kind: "auth", side: "smtp" });
   });
 

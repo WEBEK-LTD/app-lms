@@ -3,23 +3,18 @@ import type { MailDeps } from "./mail/boxes";
 import { KEEP_DAYS, runMailboxes } from "./mail/sync";
 import { pushNewMail, runStaffNews, type StaffPushDeps } from "./push";
 
-/** 301 The minute's work for the team: its mailboxes, then what happened on Yallapp. Neither fails the other. */
+/** 301 The minute's work for the team: its mailboxes and what happened on Yallapp, side by side. Neither fails the other, or waits for it: a slow mail server never holds the news back. */
 export async function runStaffMinute(mail: MailDeps, push: () => Promise<StaffPushDeps>, budgetMs: number) {
-  const started = Date.now();
   const report: { mailboxes: Awaited<ReturnType<typeof runMailboxes>> | null; news: { sent: number } | null } = { mailboxes: null, news: null };
-  try {
-    report.mailboxes = await runMailboxes(mail, { budgetMs, push: async (fresh) => pushNewMail(await push(), fresh) });
-  } catch (error) {
-    console.error("[mailboxes]", error instanceof Error ? error.message : String(error));
-  }
-  // Left for the next minute when the mailboxes took the time: its cursor waits.
-  if (Date.now() - started < budgetMs - 1_500) {
-    try {
+  const said = (part: string) => (error: unknown) => void console.error(part, error instanceof Error ? error.message : String(error));
+  await Promise.all([
+    (async () => {
+      report.mailboxes = await runMailboxes(mail, { budgetMs, push: async (fresh) => pushNewMail(await push(), fresh) });
+    })().catch(said("[mailboxes]")),
+    (async () => {
       report.news = await runStaffNews(await push());
-    } catch (error) {
-      console.error("[staff-news]", error instanceof Error ? error.message : String(error));
-    }
-  }
+    })().catch(said("[staff-news]")),
+  ]);
   return report;
 }
 
