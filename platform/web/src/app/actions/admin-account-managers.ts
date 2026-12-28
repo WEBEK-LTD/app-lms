@@ -4,12 +4,12 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { readProfileForm, STAFF_PHOTO_PREFIX } from "@/lib/admin/account-managers";
 import { recordAudit } from "@/lib/admin/audit";
+import { answerCall, type CallStep } from "@/lib/admin/quick-steps";
 import { listTeam } from "@/lib/admin/team";
 import { requireAdmin } from "@/lib/auth/session";
 import { getBlobStore } from "@/lib/blobs";
 import { newId } from "@/lib/crypto/tokens";
 import { getStore } from "@/lib/data";
-import { isDay } from "@/lib/analytics/days";
 import { checkPhoto } from "@/lib/reviews/reviews";
 
 /**
@@ -19,7 +19,6 @@ import { checkPhoto } from "@/lib/reviews/reviews";
  */
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 /** Back to an admin page (the form's `back`), with what happened. */
 function back(formData: FormData, fallback: string, query: Record<string, string>): never {
@@ -91,32 +90,11 @@ export async function setAccountManagerAction(formData: FormData): Promise<void>
 /** A call a client asked for: confirmed, moved to another day and time, or cancelled. */
 export async function updateCallAction(formData: FormData): Promise<void> {
   const admin = await requireAdmin("clients.edit");
-  const id = Number(formData.get("id"));
   const op = String(formData.get("op") ?? "");
-  const store = await getStore();
-  const call = Number.isSafeInteger(id) && id > 0 ? await store.getAccountManagerCall(id) : null;
-  if (!call) back(formData, "/admin/calls", { call_error: "This call isn't there any more." });
-  const now = new Date();
-  let summary: string;
-  let ok: boolean;
-  if (op === "confirm") {
-    ok = await store.updateAccountManagerCall(call.id, { status: "confirmed", updatedAt: now });
-    summary = `Confirmed the call on ${call.date} at ${call.time}`;
-  } else if (op === "cancel") {
-    ok = await store.updateAccountManagerCall(call.id, { status: "cancelled", updatedAt: now });
-    summary = `Cancelled the call on ${call.date} at ${call.time}`;
-  } else if (op === "move") {
-    const date = String(formData.get("date") ?? "");
-    const time = String(formData.get("time") ?? "");
-    if (!isDay(date) || !TIME.test(time)) back(formData, "/admin/calls", { call_error: "Enter the new day and time, like 2026-11-20 and 14:30." });
-    ok = await store.updateAccountManagerCall(call.id, { date, time, status: "moved", updatedAt: now });
-    if (!ok) back(formData, "/admin/calls", { call_error: "The manager has another call at that time." });
-    summary = `Moved the call from ${call.date} ${call.time} to ${date} ${time}`;
-  } else {
-    back(formData, "/admin/calls", { call_error: "Choose what to do with the call." });
-  }
-  if (!ok) back(formData, "/admin/calls", { call_error: "This call isn't there any more." });
-  await recordAudit({ actor: admin, action: "client.call", target: { type: "client", id: call.clientId }, clientId: call.clientId, summary, before: { date: call.date, time: call.time, status: call.status } });
+  if (op !== "confirm" && op !== "cancel" && op !== "move") back(formData, "/admin/calls", { call_error: "Choose what to do with the call." });
+  const step: CallStep = op === "move" ? { op, date: String(formData.get("date") ?? ""), time: String(formData.get("time") ?? "") } : { op };
+  const result = await answerCall(await getStore(), admin, Number(formData.get("id")), step, new Date());
+  if (!result.ok) back(formData, "/admin/calls", { call_error: result.error });
   revalidatePath("/admin/calls");
   back(formData, "/admin/calls", { done: "call" });
 }

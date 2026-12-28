@@ -24,6 +24,14 @@ extension Dates on BuildContext {
     return parsed == null ? isoDate : DateFormat.MMMEd(lang).format(parsed);
   }
 
+  /// 301 "28 Dec", with the year when it isn't this one.
+  String shortDay(DateTime t) {
+    final at = t.toLocal();
+    return at.year == DateTime.now().year
+        ? DateFormat.MMMd(lang).format(at)
+        : DateFormat.yMMMd(lang).format(at);
+  }
+
   /// "5 min ago", "3 h ago", or the date.
   String ago(DateTime t, {DateTime? now}) {
     final diff = (now ?? DateTime.now()).difference(t.toLocal());

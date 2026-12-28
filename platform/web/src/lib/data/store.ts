@@ -2078,6 +2078,8 @@ export interface DataStore {
   listStoreBillingApps(): Promise<App[]>;
   /** Builds queued at or after `since`, newest first. */
   listBuildsSince(since: Date): Promise<Build[]>;
+  /** 301 Accounts made at or after `since`, newest first (the team's pushes). */
+  listNewClients(since: Date): Promise<{ client: Client; user: User }[]>;
   /** Plan payments paid at or after `since`. */
   listPaidPlanPaymentsSince(since: Date): Promise<PlanPayment[]>;
   /** Orders sold through Yallapp's account (with a commission) paid at or after `since`. */

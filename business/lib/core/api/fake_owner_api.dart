@@ -6,6 +6,8 @@ import '../services/live_activity.dart';
 import 'models.dart';
 import 'shop_models.dart';
 import 'owner_api.dart';
+import 'fake_staff_api.dart';
+import 'staff_models.dart';
 
 part 'fake_boutiques_api.dart';
 part 'fake_studio_api.dart';
@@ -1031,14 +1033,17 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
   // Auth
 
   @override
-  Future<Session> signIn({
+  Future<SignInResult> signIn({
     required String email,
     required String password,
     required DeviceInfo device,
     String? otp,
   }) async {
     await _call('signIn', needsActive: false);
-    if (email.trim().toLowerCase() != demoEmail || password != demoPassword) {
+    // 301 The demo's person on Yallapp's team, who has the sample apps too.
+    final onTeam = email.trim().toLowerCase() == FakeStaffApi.demoEmail;
+    if ((!onTeam && email.trim().toLowerCase() != demoEmail) ||
+        password != demoPassword) {
       throw const ApiException(
         code: ApiException.invalidCredentials,
         message: 'The email or password is incorrect.',
@@ -1063,6 +1068,9 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
         );
       }
     }
+    if (onTeam && staffOnly) {
+      return SignInResult(team: FakeStaffApi().session());
+    }
     if (staffOnly) {
       throw const ApiException(
         code: ApiException.useWebsite,
@@ -1084,7 +1092,10 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
         push: false,
       ),
     );
-    return _session();
+    return SignInResult(
+      owner: _session(),
+      team: onTeam ? FakeStaffApi().session() : null,
+    );
   }
 
   @override

@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { getStore } from "../data";
+import type { DataStore } from "../data/store";
 import { openPublishingCount } from "../publishing/steps";
 import { payoutsToDo } from "../studio-market/money";
 import { payoutNow } from "../studio-market/payout-clock";
@@ -34,8 +35,10 @@ export interface AdminWaiting {
  * cache): the layout and the Overview share the answer. The queries go out together; the function's
  * one database connection still answers them in turn.
  */
-export const adminWaiting = cache(async (): Promise<AdminWaiting> => {
-  const store = await getStore();
+export const adminWaiting = cache(async (): Promise<AdminWaiting> => waitingIn(await getStore()));
+
+/** The same counts from a given store (301: Yallapp Business asks for them too). */
+export async function waitingIn(store: DataStore): Promise<AdminWaiting> {
   const [publishing, deletions, calls, appDeletions, alerts, marketInReview, payouts, checks, designers, addons, contracts] = await Promise.all([
     store.listManagedPublishingRequests(),
     store.listAccountDeletionRequests(["pending"], 200),
@@ -62,4 +65,4 @@ export const adminWaiting = cache(async (): Promise<AdminWaiting> => {
     addonTasks: addons.length,
     unsignedContracts: contracts.length,
   };
-});
+}

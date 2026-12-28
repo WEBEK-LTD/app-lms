@@ -27,6 +27,7 @@ import * as vip from "./vip";
 import { teamCan } from "../team/permissions";
 import { getPlans } from "../settings/platform";
 import * as pause from "./pause";
+import { handleStaff } from "../staff/api/service";
 import { getDaySummary } from "./daily-summary";
 import { setLiveActivity } from "./live-activity";
 import { widgetBody, widgetToken } from "./widget";
@@ -246,6 +247,8 @@ export async function handleOwner(deps: OwnerDeps, req: OwnerRequest): Promise<O
   // Before sign-in, the request's language; after it, the person's.
   let k = knownTranslator(ownerLang(null, acceptedLang(req.acceptLanguage)));
   try {
+    // 301 Yallapp's own team, with its own tokens and roles (lib/staff/api).
+    if (req.path[0] === "staff") return await handleStaff(deps, { ...req, path: req.path.slice(1) });
     const answered = await open(deps, req);
     if (answered) return answered;
     const found = match(ROUTES, req.method, req.path);

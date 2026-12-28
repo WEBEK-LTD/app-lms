@@ -10,9 +10,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api/api_exception.dart';
 import 'api/fake_owner_api.dart';
+import 'api/fake_staff_api.dart';
 import 'api/http_owner_api.dart';
 import 'api/models.dart';
 import 'api/owner_api.dart';
+import 'api/staff_api.dart';
 import 'auth/token_manager.dart';
 import 'auth/token_store.dart';
 import 'config.dart';
@@ -174,6 +176,37 @@ final Provider<OwnerApi> apiProvider = Provider<OwnerApi>((ref) {
     // A data call answered 403 account_pending or account_suspended: load
     // the account again, which shows its state.
     onAccountBlocked: (_) => ref.read(sessionProvider.notifier).refreshMe(),
+  );
+});
+
+/// 301 The side of Yallapp's own team: tokens of its own, and a client that
+/// sends only those.
+final teamTokenStoreProvider = Provider<TokenStore>(
+  (ref) => SecureTokenStore.team(),
+);
+
+final Provider<TokenManager> teamTokenManagerProvider = Provider<TokenManager>((
+  ref,
+) {
+  final manager = TokenManager(
+    store: ref.watch(teamTokenStoreProvider),
+    refresh: (token) => ref.read(staffApiProvider).refresh(token),
+  );
+  ref.onDispose(manager.dispose);
+  return manager;
+});
+
+final fakeStaffApiProvider = Provider<FakeStaffApi>((ref) => FakeStaffApi());
+
+final Provider<StaffApi> staffApiProvider = Provider<StaffApi>((ref) {
+  final config = ref.watch(configProvider);
+  if (config.demo) return ref.watch(fakeStaffApiProvider);
+  return HttpStaffApi(
+    HttpOwnerApi(
+      baseUrl: config.apiBaseUrl,
+      language: () => ref.read(languageCodeProvider),
+      tokens: ref.watch(teamTokenManagerProvider),
+    ),
   );
 });
 

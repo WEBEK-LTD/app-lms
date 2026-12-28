@@ -6160,3 +6160,42 @@ The owner (28 Dec 2026): "how is there no accurate analytics in the admin dashbo
 | [x] | 300.10 A page's speed is its own: the browser's late measures stay with the page the tab was opened on, and a page swapped in after it has none (they could be written on the next page) | `admin-analytics.spec.ts` |
 | [ ] | 300.6 The privacy policy says that visits are counted, without a cookie (the owner decides on legal texts) | |
 | [x] | 300.7 A plan paid from an agency's balance is no longer added to the revenue on the Overview and on Clients: the top-up it came out of is already there, so the same money was counted twice | `admin-overview.test.ts`, `admin-command-centre.test.ts` |
+
+## Phase 301: Yallapp Business for our team, and the team's mailboxes
+
+Yallapp's team signs in to Yallapp Business and follows what happens from the
+phone, and reads and answers all of the company's email there. Asked for by
+the owner on 28 December 2026, with (the same day) the mailboxes' page in the
+admin too: he adds the addresses and their passwords there and says who of
+the team uses which one, someone with several changes between them, and a team
+member can sign in to a mailbox of their own that he didn't add.
+
+How it works:
+
+- **A session of its own.** The team's phones are `staff_devices` with tokens
+  of their own (`ys1.`, `ysr1_`), never an owner's: an owner's token can't open
+  a team path and the other way round. The role is read on every request, and
+  the website's two-step rule holds here too. Someone who is on the team and
+  owns an app has both and changes between them.
+- **Mailboxes.** Reading is IMAP, sending SMTP. A team mailbox is seen by the
+  team's owners and by the people chosen for it; a personal one only by the
+  person who added it (the owners see that it exists and can remove it, not
+  read it). Passwords are sealed as every stored secret, never sent back.
+- **What we keep.** The headers and the text of the last 90 days, for speed
+  and search. Attachments stay on the mail server and are read when opened.
+- **How soon.** The minute job looks at the mailboxes, so a new email is
+  noticed in about one to two minutes, and at once when someone refreshes.
+- **Which hosts.** cPanel hosts, Yandex and Zoho with the mailbox's password
+  (or an app password); Gmail with an app password. Microsoft 365 and
+  Outlook.com don't take a password for IMAP any more: not supported.
+
+| Status | Step | Checks |
+|---|---|---|
+| [x] | 301.1 The mail engine: tables, connecting (public addresses only, TLS, short timeouts), reading new mail, read/archive/delete on the server too, sending with a copy in Sent, threads, 90 days kept | `staff-mail.test.ts`, `staff-mysql.test.ts`, and `staff-mail-imap.test.ts` against a Dovecot server |
+| [x] | 301.2 The minute job: every mailbox on its own, a broken one never holds the others, a refused password stops the tries; pushes | `staff-mail.test.ts`, `staff-api.test.ts` |
+| [x] | 301.3 Admin › Mailboxes on the website: add, test, who uses which, turn off, remove; a personal mailbox | `staff-api.test.ts`, seen on a local site with sample mailboxes |
+| [x] | 301.4 The team's sign-in and its API: home, clients, payments, builds, publishing, alerts, calls, reviews, mail | `staff-api.test.ts`, checked against `docs/api/owner.yaml` |
+| [x] | 301.5 The app: the team's sign-in and switch, home, lists and details | `phase301_team_test.dart`, `phase301_shots_test.dart`; the app's client against a local site |
+| [x] | 301.6 The app: the inbox, a conversation, writing, mailboxes, templates, notifications | the same; not yet on a real phone |
+| [x] | 301.7 The stores' review notes (not sent), the contract, the documentation. What's new and the version wait for the release | `test_business_store.py`, redocly |
+| [ ] | 301.8 On the live site: that the server reaches port 993, and how long a check takes; Gmail, Yandex and Zoho with real accounts | |

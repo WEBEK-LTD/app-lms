@@ -3214,6 +3214,451 @@
   "boutiqueFixedInvalid": "Enter an amount like 10 or 10.50.",
   "boutiquePhoneInvalid": "Enter a phone number, or leave it empty.",
   "boutiquePositionInvalid": "Enter a whole number from 0.",
+  "tmTeam": "Yallapp team",
+  "tmTeamText": "Clients, payments, builds and email",
+  "tmMyApp": "My own app",
+  "tmMyAppText": "Go to the side of your app",
+  "tmRole_owner": "Owner",
+  "tmRole_admin": "Admin",
+  "tmRole_support": "Support",
+  "tmRole_viewer": "Viewer",
+  "tmHome": "Home",
+  "tmMail": "Email",
+  "tmClients": "Clients",
+  "tmWork": "Work",
+  "tmHello": "Hello, {name}",
+  "@tmHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tmPaidToday": "Paid today",
+  "tmPaidNothing": "Nothing yet",
+  "tmMonthTotal": "This month: {amount}",
+  "@tmMonthTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tmLastMonths": "Paid in the last 12 months, in {currency}",
+  "@tmLastMonths": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "tmNewToday": "New clients today",
+  "tmThisWeek": "{count} this week",
+  "@tmThisWeek": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tmBuildsWeek": "Builds this week",
+  "tmBuildsFailedCount": "{count} didn't finish",
+  "@tmBuildsFailedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tmBuildsAllGood": "None failed",
+  "tmWaiting": "Waiting for the team",
+  "tmNothingWaits": "Nothing is waiting",
+  "tmWait_clients": "Clients to activate",
+  "tmWait_alerts": "Open alerts",
+  "tmWait_publishing": "Apps to publish",
+  "tmWait_calls": "Calls to confirm",
+  "tmWait_failed_builds": "Builds that didn't finish",
+  "tmWait_contracts": "Contracts to be signed",
+  "tmWait_addon_tasks": "Add-on services to do",
+  "tmWait_market_reviews": "Templates to review",
+  "tmWait_payouts": "Payouts and checks",
+  "tmWait_deletions": "Account deletion requests",
+  "tmWait_deleted_apps": "Deleted apps",
+  "tmOnWebsite": "Opens on the website",
+  "tmLatest": "Latest",
+  "tmNews_client": "New client",
+  "tmNews_payment": "Payment",
+  "tmNews_build_ready": "Build ready",
+  "tmNews_build_failed": "Build didn't finish",
+  "tmClientSearch": "Name, phone, email, website or app",
+  "tmAll": "All",
+  "tmGroup_waiting": "To activate",
+  "tmGroup_renew": "Renew soon",
+  "tmGroup_expired": "Ended",
+  "tmGroup_suspended": "Suspended",
+  "tmGroup_live": "Live",
+  "tmNoClients": "No clients here",
+  "tmClientSince": "Since {date}",
+  "@tmClientSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tmLifetime": "For life",
+  "tmEndedOn": "Ended {date}",
+  "@tmEndedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tmEndsOn": "Until {date}",
+  "@tmEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tmNoPlan": "No plan yet",
+  "tmSeen": "Last seen {when}",
+  "@tmSeen": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "tmNeverSeen": "Hasn't signed in yet",
+  "tmClientApps": "Apps",
+  "tmClientNoApps": "No apps yet.",
+  "tmPayments": "Payments",
+  "tmNoPayments": "No payments",
+  "tmHappened": "What happened",
+  "tmTeamNote": "The team's note",
+  "tmOpenAdmin": "Open in the admin",
+  "tmOpenSite": "Website",
+  "tmPay_paid": "Paid",
+  "tmPay_pending": "Not finished",
+  "tmPay_failed": "Failed",
+  "tmRenewal": "Renewal",
+  "tmBankTransfer": "Bank transfer",
+  "tmBuilds": "Builds",
+  "tmBuild_queued": "Waiting",
+  "tmBuild_building": "Building",
+  "tmBuild_ready": "Ready",
+  "tmBuild_failed": "Didn't finish",
+  "tmNoBuilds": "No builds here",
+  "tmBuildStopped": "It stopped: nothing for hours.",
+  "tmBuildClose": "Mark as not finished",
+  "tmBuildCloseText": "The client gets an email and can start it again.",
+  "tmPublishing": "Publishing",
+  "tmInProgress": "In progress",
+  "tmLiveEverywhere": "Live",
+  "tmNoPublishing": "No apps here",
+  "tmPub_waiting_client": "Waiting for the client",
+  "tmPub_accounts_ready": "Ready to send",
+  "tmPub_submitted": "Sent",
+  "tmPub_in_review": "In review",
+  "tmPub_live": "Live",
+  "tmPub_rejected": "Rejected",
+  "tmTeamNotes": "The team's notes",
+  "tmTeamNotesHelp": "The client never sees them.",
+  "tmHistory": "History",
+  "tmPubChangeOnWebsite": "Statuses are changed in the admin on the website: each change emails the client.",
+  "tmAlerts": "Alerts",
+  "tmNoAlerts": "Nothing to look at",
+  "tmAlertDone": "Done",
+  "tmAlertClosed": "Closed lately",
+  "tmCalls": "Calls",
+  "tmNoCalls": "No calls asked for",
+  "tmCall_requested": "To confirm",
+  "tmCall_confirmed": "Confirmed",
+  "tmCall_moved": "Moved",
+  "tmCallWith": "With {name}",
+  "@tmCallWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tmCallConfirm": "Confirm",
+  "tmCallMove": "Another time",
+  "tmCallCancel": "Cancel the call",
+  "tmReviews": "Reviews",
+  "tmReviewsHelp": "Customers' reviews on the website's home page.",
+  "tmNoReviews": "No reviews yet",
+  "tmShown": "On the home page",
+  "tmInbox": "Inbox",
+  "tmFolder_archive": "Archive",
+  "tmFolder_sent": "Sent",
+  "tmFolder_trash": "Deleted",
+  "tmDrafts": "Drafts",
+  "tmAllMailboxes": "All mailboxes",
+  "tmUnreadOnly": "Unread",
+  "tmMineOnly": "Mine",
+  "tmMailSearch": "Search the last {days} days",
+  "@tmMailSearch": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "tmNoMail": "No email here",
+  "tmNoMailText": "New email shows here a minute or two after it arrives.",
+  "tmNoMailboxes": "No mailbox yet",
+  "tmNoMailboxesText": "Connect a mailbox of your own, or ask an owner of the team to give you one of the team's.",
+  "tmConnectMailbox": "Connect a mailbox",
+  "tmMailboxNeedsPassword": "{name} needs its password",
+  "@tmMailboxNeedsPassword": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tmMailboxTrying": "{name} can't be reached. It's tried again by itself.",
+  "@tmMailboxTrying": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tmFix": "Fix",
+  "tmNewEmail": "New email",
+  "tmNoSubject": "(no subject)",
+  "tmArchived": "Archived",
+  "tmTrashed": "Deleted",
+  "tmMovedBack": "Back in the inbox",
+  "tmUndo": "Undo",
+  "tmAssignedTo": "For {name}",
+  "@tmAssignedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tmAnsweredBy": "Answered by {name}",
+  "@tmAnsweredBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tmMarkUnread": "Mark as unread",
+  "tmToInbox": "Move to the inbox",
+  "tmAssign": "Who takes it",
+  "tmAssignNobody": "Nobody",
+  "tmReply": "Reply",
+  "tmReplyAll": "Reply all",
+  "tmForward": "Forward",
+  "tmContinueDraft": "Continue your answer",
+  "tmWriting": "{name} is writing an answer",
+  "@tmWriting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tmTo": "To: {names}",
+  "@tmTo": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "tmCopy": "Copy: {names}",
+  "@tmCopy": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "tmSentFrom": "{person} from {mailbox}",
+  "@tmSentFrom": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "mailbox": {
+        "type": "String"
+      }
+    }
+  },
+  "tmSending": "Sending",
+  "tmNotSent": "Not sent",
+  "tmAsDesigned": "See as designed",
+  "tmLongCut": "It's longer than what we keep. The rest is in your webmail.",
+  "tmPicturesBlocked": "Pictures are hidden: loading them tells the sender you opened it.",
+  "tmShowPictures": "Show pictures",
+  "tmAttachmentGone": "It's in your mailbox's Sent folder.",
+  "tmFrom": "From",
+  "tmToField": "To",
+  "tmCc": "Copy",
+  "tmHiddenCopy": "Hidden copy: {names}",
+  "@tmHiddenCopy": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "tmBcc": "Hidden copy",
+  "tmAddCopy": "Add Cc",
+  "tmAddressesHint": "Several: put a comma between them",
+  "tmSubject": "Subject",
+  "tmBody": "Write your email",
+  "tmSignature": "Signature",
+  "tmReadyAnswers": "Ready answers",
+  "tmAttachPhoto": "Attach a photo",
+  "tmAttachLimit": "The attachments are too large: 4 MB together at most.",
+  "tmForwardFiles": "With its attachments",
+  "tmDraftSaved": "Draft saved",
+  "tmSent": "Sent",
+  "tmAddressWrong": "Check this address: {address}",
+  "@tmAddressWrong": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "tmAddressMissing": "Enter who it goes to.",
+  "tmBodyMissing": "Write the email first.",
+  "tmAnsweredMeanwhile": "Someone answered already",
+  "tmAnsweredMeanwhileText": "Someone on the team answered this conversation while you were writing. Read it first, or send yours too.",
+  "tmReadFirst": "Read it",
+  "tmSendAnyway": "Send mine too",
+  "tmNoDrafts": "No drafts",
+  "tmDeleteDraft": "Delete this draft?",
+  "tmNoTemplates": "No ready answers yet",
+  "tmNoTemplatesText": "Texts the team sends often, one tap away while writing.",
+  "tmTemplateNew": "New ready answer",
+  "tmTemplateName": "Name",
+  "tmTemplateText": "Text",
+  "tmTemplateDelete": "Delete this ready answer?",
+  "tmMailboxes": "Mailboxes",
+  "tmMailboxesHelp": "We keep the text of the last {days} days; everything stays on the mail server.",
+  "@tmMailboxesHelp": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "tmTeamBoxes": "The team's",
+  "tmOwnBoxes": "Your own",
+  "tmOwnBoxesHelp": "Only you read them. The team's owners see that they're connected.",
+  "tmOtherBoxes": "Other people's own",
+  "tmOtherBoxesHelp": "Read only by them. You can remove one.",
+  "tmAddTeamBox": "Add a team mailbox",
+  "tmAddOwnBox": "Sign in to a mailbox of yours",
+  "tmBoxConnected": "Connected",
+  "tmBoxFirstCheck": "First check",
+  "tmBoxOff": "Off",
+  "tmBoxNeedsPassword": "Needs its password",
+  "tmBoxTrying": "Trying again",
+  "tmBoxUsers": "Who uses it",
+  "tmBoxOwnersOnly": "The owners only",
+  "tmBoxOwnersAlways": "The team's owners use every team mailbox.",
+  "tmBoxEdit": "Mailbox",
+  "tmBoxHost": "Where it's hosted",
+  "tmBoxHost_cpanel": "cPanel host",
+  "tmBoxHost_other": "Other",
+  "tmBoxHint_cpanel": "The server's name is in cPanel › Email Accounts › Connect Devices.",
+  "tmBoxHint_app": "It needs an app password, not your usual one.",
+  "tmBoxHint_other": "Microsoft 365 and Outlook.com can't be connected: they don't take a password here any more.",
+  "tmBoxAddress": "Email address",
+  "tmBoxName": "Name people see",
+  "tmBoxPasswordKeep": "Leave it empty to keep the saved one.",
+  "tmBoxPasswordSafe": "Kept encrypted. Nobody can read it back.",
+  "tmBoxServers": "Servers",
+  "tmBoxIncoming": "Incoming server (IMAP)",
+  "tmBoxOutgoing": "Outgoing server (SMTP)",
+  "tmBoxOutgoingHint": "Empty: the same as incoming.",
+  "tmBoxPort": "Port",
+  "tmBoxUsername": "Username",
+  "tmBoxUsernameHint": "Empty: the whole address.",
+  "tmBoxColour": "Colour",
+  "tmBoxColourNumber": "Colour {number}",
+  "@tmBoxColourNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tmBoxTest": "Test connection",
+  "tmBoxTestOk": "Both servers let it in.",
+  "tmBoxReading": "Reading: {result}",
+  "@tmBoxReading": {
+    "placeholders": {
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "tmBoxSendingResult": "Sending: {result}",
+  "@tmBoxSendingResult": {
+    "placeholders": {
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "tmBoxConnect": "Connect",
+  "tmBoxMade": "Connected. Its email is on its way.",
+  "tmBoxTryAgain": "Try again now",
+  "tmBoxTurnOff": "Turn off",
+  "tmBoxTurnOn": "Turn on",
+  "tmBoxRemove": "Remove from Yallapp",
+  "tmBoxRemoveTitle": "Remove {address}?",
+  "@tmBoxRemoveTitle": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "tmBoxRemoveText": "Its email stays on its own server. The drafts and who answered what are deleted here.",
+  "tmFilter": "Filter",
+  "tmNext": "Next",
+  "tmNotifications": "Notifications",
+  "tmNotifyKinds": "Tell me about",
+  "tmKind_mail": "New email",
+  "tmKind_new_client": "New clients",
+  "tmKind_payment": "Payments",
+  "tmKind_build_failed": "Builds that didn't finish",
+  "tmKind_publishing": "Apps to publish",
+  "tmKind_alert": "Alerts",
+  "tmKind_call": "Calls clients ask for",
+  "tmNotifyBoxes": "Email from",
+  "tmQuiet": "Quiet hours",
+  "tmQuietText": "No notifications from {from} to {to}.",
+  "@tmQuietText": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "tmQuietOff": "Notifications at any hour.",
+  "tmQuietFrom": "From",
+  "tmQuietTo": "To",
   "minutesAgo": "{count} min ago",
   "@minutesAgo": {
     "placeholders": {
@@ -3670,6 +4115,38 @@
   },
   "boutiqueStaff": "{count, plural, =0{No staff yet} =1{1 staff member} other{{count} staff}}",
   "@boutiqueStaff": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tmDaysLeft": "{count, plural, =1{1 day left} other{{count} days left}}",
+  "@tmDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tmAppsCount": "{count, plural, =0{No apps yet} =1{1 app} other{{count} apps}}",
+  "@tmAppsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tmFiles": "{count, plural, =1{1 attachment} other{{count} attachments}}",
+  "@tmFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tmAlertTimes": "{count, plural, =1{Seen once} other{Seen {count} times}}",
+  "@tmAlertTimes": {
     "placeholders": {
       "count": {
         "type": "int"

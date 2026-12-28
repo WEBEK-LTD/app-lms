@@ -10,6 +10,7 @@ import '../services/live_activity.dart';
 import 'models.dart';
 import 'owner_api.dart';
 import 'shop_models.dart';
+import 'staff_models.dart';
 
 const _publicKey = 'yb.public';
 const _retriedKey = 'yb.retried';
@@ -72,6 +73,16 @@ class HttpOwnerApi implements OwnerApi {
     Object? body,
     Map<String, dynamic>? query,
     bool public = false,
+  }) => ask(method, path, body: body, query: query, public: public);
+
+  /// 301 One request, its errors as `ApiException`; the team's side
+  /// (staff_api.dart) asks with a client of its own.
+  Future<Json> ask(
+    String method,
+    String path, {
+    Object? body,
+    Map<String, dynamic>? query,
+    bool public = false,
   }) async {
     try {
       final response = await _dio.request<Object?>(
@@ -108,12 +119,12 @@ class HttpOwnerApi implements OwnerApi {
   // Auth
 
   @override
-  Future<Session> signIn({
+  Future<SignInResult> signIn({
     required String email,
     required String password,
     required DeviceInfo device,
     String? otp,
-  }) async => Session.fromJson(
+  }) async => SignInResult.fromJson(
     await _send(
       'POST',
       '/auth/sign-in',
@@ -123,6 +134,8 @@ class HttpOwnerApi implements OwnerApi {
         'password': password,
         if (otp != null) 'otp': otp.trim(),
         'device': device.toJson(),
+        // 301 This app knows the side of Yallapp's own team.
+        'staff': true,
       },
     ),
   );

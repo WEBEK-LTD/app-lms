@@ -8334,6 +8334,11 @@ export class MysqlStore implements DataStore {
     return rows.filter((app) => app.storeBilling?.enabled);
   }
 
+  async listNewClients(since: Date): Promise<{ client: Client; user: User }[]> {
+    const c = schema.clients;
+    return this.run((db) => db.select({ client: c, user: schema.users }).from(c).innerJoin(schema.users, eq(schema.users.id, c.userId)).where(gte(c.createdAt, since)).orderBy(desc(c.createdAt)).limit(200));
+  }
+
   async listBuildsSince(since: Date): Promise<Build[]> {
     const rows = await this.run((db) => db.select().from(schema.builds).where(gte(schema.builds.createdAt, since)).orderBy(desc(schema.builds.createdAt)));
     return rows.map(toBuild);

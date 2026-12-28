@@ -4977,6 +4977,824 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiquePositionInvalid => 'Enter a whole number from 0.';
 
   @override
+  String get tmTeam => 'Yallapp team';
+
+  @override
+  String get tmTeamText => 'Clients, payments, builds and email';
+
+  @override
+  String get tmMyApp => 'My own app';
+
+  @override
+  String get tmMyAppText => 'Go to the side of your app';
+
+  @override
+  String get tmRole_owner => 'Owner';
+
+  @override
+  String get tmRole_admin => 'Admin';
+
+  @override
+  String get tmRole_support => 'Support';
+
+  @override
+  String get tmRole_viewer => 'Viewer';
+
+  @override
+  String get tmHome => 'Home';
+
+  @override
+  String get tmMail => 'Email';
+
+  @override
+  String get tmClients => 'Clients';
+
+  @override
+  String get tmWork => 'Work';
+
+  @override
+  String tmHello(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get tmPaidToday => 'Paid today';
+
+  @override
+  String get tmPaidNothing => 'Nothing yet';
+
+  @override
+  String tmMonthTotal(String amount) {
+    return 'This month: $amount';
+  }
+
+  @override
+  String tmLastMonths(String currency) {
+    return 'Paid in the last 12 months, in $currency';
+  }
+
+  @override
+  String get tmNewToday => 'New clients today';
+
+  @override
+  String tmThisWeek(String count) {
+    return '$count this week';
+  }
+
+  @override
+  String get tmBuildsWeek => 'Builds this week';
+
+  @override
+  String tmBuildsFailedCount(String count) {
+    return '$count didn\'t finish';
+  }
+
+  @override
+  String get tmBuildsAllGood => 'None failed';
+
+  @override
+  String get tmWaiting => 'Waiting for the team';
+
+  @override
+  String get tmNothingWaits => 'Nothing is waiting';
+
+  @override
+  String get tmWait_clients => 'Clients to activate';
+
+  @override
+  String get tmWait_alerts => 'Open alerts';
+
+  @override
+  String get tmWait_publishing => 'Apps to publish';
+
+  @override
+  String get tmWait_calls => 'Calls to confirm';
+
+  @override
+  String get tmWait_failed_builds => 'Builds that didn\'t finish';
+
+  @override
+  String get tmWait_contracts => 'Contracts to be signed';
+
+  @override
+  String get tmWait_addon_tasks => 'Add-on services to do';
+
+  @override
+  String get tmWait_market_reviews => 'Templates to review';
+
+  @override
+  String get tmWait_payouts => 'Payouts and checks';
+
+  @override
+  String get tmWait_deletions => 'Account deletion requests';
+
+  @override
+  String get tmWait_deleted_apps => 'Deleted apps';
+
+  @override
+  String get tmOnWebsite => 'Opens on the website';
+
+  @override
+  String get tmLatest => 'Latest';
+
+  @override
+  String get tmNews_client => 'New client';
+
+  @override
+  String get tmNews_payment => 'Payment';
+
+  @override
+  String get tmNews_build_ready => 'Build ready';
+
+  @override
+  String get tmNews_build_failed => 'Build didn\'t finish';
+
+  @override
+  String get tmClientSearch => 'Name, phone, email, website or app';
+
+  @override
+  String get tmAll => 'All';
+
+  @override
+  String get tmGroup_waiting => 'To activate';
+
+  @override
+  String get tmGroup_renew => 'Renew soon';
+
+  @override
+  String get tmGroup_expired => 'Ended';
+
+  @override
+  String get tmGroup_suspended => 'Suspended';
+
+  @override
+  String get tmGroup_live => 'Live';
+
+  @override
+  String get tmNoClients => 'No clients here';
+
+  @override
+  String tmClientSince(String date) {
+    return 'Since $date';
+  }
+
+  @override
+  String get tmLifetime => 'For life';
+
+  @override
+  String tmEndedOn(String date) {
+    return 'Ended $date';
+  }
+
+  @override
+  String tmEndsOn(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String get tmNoPlan => 'No plan yet';
+
+  @override
+  String tmSeen(String when) {
+    return 'Last seen $when';
+  }
+
+  @override
+  String get tmNeverSeen => 'Hasn\'t signed in yet';
+
+  @override
+  String get tmClientApps => 'Apps';
+
+  @override
+  String get tmClientNoApps => 'No apps yet.';
+
+  @override
+  String get tmPayments => 'Payments';
+
+  @override
+  String get tmNoPayments => 'No payments';
+
+  @override
+  String get tmHappened => 'What happened';
+
+  @override
+  String get tmTeamNote => 'The team\'s note';
+
+  @override
+  String get tmOpenAdmin => 'Open in the admin';
+
+  @override
+  String get tmOpenSite => 'Website';
+
+  @override
+  String get tmPay_paid => 'Paid';
+
+  @override
+  String get tmPay_pending => 'Not finished';
+
+  @override
+  String get tmPay_failed => 'Failed';
+
+  @override
+  String get tmRenewal => 'Renewal';
+
+  @override
+  String get tmBankTransfer => 'Bank transfer';
+
+  @override
+  String get tmBuilds => 'Builds';
+
+  @override
+  String get tmBuild_queued => 'Waiting';
+
+  @override
+  String get tmBuild_building => 'Building';
+
+  @override
+  String get tmBuild_ready => 'Ready';
+
+  @override
+  String get tmBuild_failed => 'Didn\'t finish';
+
+  @override
+  String get tmNoBuilds => 'No builds here';
+
+  @override
+  String get tmBuildStopped => 'It stopped: nothing for hours.';
+
+  @override
+  String get tmBuildClose => 'Mark as not finished';
+
+  @override
+  String get tmBuildCloseText =>
+      'The client gets an email and can start it again.';
+
+  @override
+  String get tmPublishing => 'Publishing';
+
+  @override
+  String get tmInProgress => 'In progress';
+
+  @override
+  String get tmLiveEverywhere => 'Live';
+
+  @override
+  String get tmNoPublishing => 'No apps here';
+
+  @override
+  String get tmPub_waiting_client => 'Waiting for the client';
+
+  @override
+  String get tmPub_accounts_ready => 'Ready to send';
+
+  @override
+  String get tmPub_submitted => 'Sent';
+
+  @override
+  String get tmPub_in_review => 'In review';
+
+  @override
+  String get tmPub_live => 'Live';
+
+  @override
+  String get tmPub_rejected => 'Rejected';
+
+  @override
+  String get tmTeamNotes => 'The team\'s notes';
+
+  @override
+  String get tmTeamNotesHelp => 'The client never sees them.';
+
+  @override
+  String get tmHistory => 'History';
+
+  @override
+  String get tmPubChangeOnWebsite =>
+      'Statuses are changed in the admin on the website: each change emails the client.';
+
+  @override
+  String get tmAlerts => 'Alerts';
+
+  @override
+  String get tmNoAlerts => 'Nothing to look at';
+
+  @override
+  String get tmAlertDone => 'Done';
+
+  @override
+  String get tmAlertClosed => 'Closed lately';
+
+  @override
+  String get tmCalls => 'Calls';
+
+  @override
+  String get tmNoCalls => 'No calls asked for';
+
+  @override
+  String get tmCall_requested => 'To confirm';
+
+  @override
+  String get tmCall_confirmed => 'Confirmed';
+
+  @override
+  String get tmCall_moved => 'Moved';
+
+  @override
+  String tmCallWith(String name) {
+    return 'With $name';
+  }
+
+  @override
+  String get tmCallConfirm => 'Confirm';
+
+  @override
+  String get tmCallMove => 'Another time';
+
+  @override
+  String get tmCallCancel => 'Cancel the call';
+
+  @override
+  String get tmReviews => 'Reviews';
+
+  @override
+  String get tmReviewsHelp =>
+      'Customers\' reviews on the website\'s home page.';
+
+  @override
+  String get tmNoReviews => 'No reviews yet';
+
+  @override
+  String get tmShown => 'On the home page';
+
+  @override
+  String get tmInbox => 'Inbox';
+
+  @override
+  String get tmFolder_archive => 'Archive';
+
+  @override
+  String get tmFolder_sent => 'Sent';
+
+  @override
+  String get tmFolder_trash => 'Deleted';
+
+  @override
+  String get tmDrafts => 'Drafts';
+
+  @override
+  String get tmAllMailboxes => 'All mailboxes';
+
+  @override
+  String get tmUnreadOnly => 'Unread';
+
+  @override
+  String get tmMineOnly => 'Mine';
+
+  @override
+  String tmMailSearch(String days) {
+    return 'Search the last $days days';
+  }
+
+  @override
+  String get tmNoMail => 'No email here';
+
+  @override
+  String get tmNoMailText =>
+      'New email shows here a minute or two after it arrives.';
+
+  @override
+  String get tmNoMailboxes => 'No mailbox yet';
+
+  @override
+  String get tmNoMailboxesText =>
+      'Connect a mailbox of your own, or ask an owner of the team to give you one of the team\'s.';
+
+  @override
+  String get tmConnectMailbox => 'Connect a mailbox';
+
+  @override
+  String tmMailboxNeedsPassword(String name) {
+    return '$name needs its password';
+  }
+
+  @override
+  String tmMailboxTrying(String name) {
+    return '$name can\'t be reached. It\'s tried again by itself.';
+  }
+
+  @override
+  String get tmFix => 'Fix';
+
+  @override
+  String get tmNewEmail => 'New email';
+
+  @override
+  String get tmNoSubject => '(no subject)';
+
+  @override
+  String get tmArchived => 'Archived';
+
+  @override
+  String get tmTrashed => 'Deleted';
+
+  @override
+  String get tmMovedBack => 'Back in the inbox';
+
+  @override
+  String get tmUndo => 'Undo';
+
+  @override
+  String tmAssignedTo(String name) {
+    return 'For $name';
+  }
+
+  @override
+  String tmAnsweredBy(String name) {
+    return 'Answered by $name';
+  }
+
+  @override
+  String get tmMarkUnread => 'Mark as unread';
+
+  @override
+  String get tmToInbox => 'Move to the inbox';
+
+  @override
+  String get tmAssign => 'Who takes it';
+
+  @override
+  String get tmAssignNobody => 'Nobody';
+
+  @override
+  String get tmReply => 'Reply';
+
+  @override
+  String get tmReplyAll => 'Reply all';
+
+  @override
+  String get tmForward => 'Forward';
+
+  @override
+  String get tmContinueDraft => 'Continue your answer';
+
+  @override
+  String tmWriting(String name) {
+    return '$name is writing an answer';
+  }
+
+  @override
+  String tmTo(String names) {
+    return 'To: $names';
+  }
+
+  @override
+  String tmCopy(String names) {
+    return 'Copy: $names';
+  }
+
+  @override
+  String tmSentFrom(String person, String mailbox) {
+    return '$person from $mailbox';
+  }
+
+  @override
+  String get tmSending => 'Sending';
+
+  @override
+  String get tmNotSent => 'Not sent';
+
+  @override
+  String get tmAsDesigned => 'See as designed';
+
+  @override
+  String get tmLongCut =>
+      'It\'s longer than what we keep. The rest is in your webmail.';
+
+  @override
+  String get tmPicturesBlocked =>
+      'Pictures are hidden: loading them tells the sender you opened it.';
+
+  @override
+  String get tmShowPictures => 'Show pictures';
+
+  @override
+  String get tmAttachmentGone => 'It\'s in your mailbox\'s Sent folder.';
+
+  @override
+  String get tmFrom => 'From';
+
+  @override
+  String get tmToField => 'To';
+
+  @override
+  String get tmCc => 'Copy';
+
+  @override
+  String tmHiddenCopy(String names) {
+    return 'Hidden copy: $names';
+  }
+
+  @override
+  String get tmBcc => 'Hidden copy';
+
+  @override
+  String get tmAddCopy => 'Add Cc';
+
+  @override
+  String get tmAddressesHint => 'Several: put a comma between them';
+
+  @override
+  String get tmSubject => 'Subject';
+
+  @override
+  String get tmBody => 'Write your email';
+
+  @override
+  String get tmSignature => 'Signature';
+
+  @override
+  String get tmReadyAnswers => 'Ready answers';
+
+  @override
+  String get tmAttachPhoto => 'Attach a photo';
+
+  @override
+  String get tmAttachLimit =>
+      'The attachments are too large: 4 MB together at most.';
+
+  @override
+  String get tmForwardFiles => 'With its attachments';
+
+  @override
+  String get tmDraftSaved => 'Draft saved';
+
+  @override
+  String get tmSent => 'Sent';
+
+  @override
+  String tmAddressWrong(String address) {
+    return 'Check this address: $address';
+  }
+
+  @override
+  String get tmAddressMissing => 'Enter who it goes to.';
+
+  @override
+  String get tmBodyMissing => 'Write the email first.';
+
+  @override
+  String get tmAnsweredMeanwhile => 'Someone answered already';
+
+  @override
+  String get tmAnsweredMeanwhileText =>
+      'Someone on the team answered this conversation while you were writing. Read it first, or send yours too.';
+
+  @override
+  String get tmReadFirst => 'Read it';
+
+  @override
+  String get tmSendAnyway => 'Send mine too';
+
+  @override
+  String get tmNoDrafts => 'No drafts';
+
+  @override
+  String get tmDeleteDraft => 'Delete this draft?';
+
+  @override
+  String get tmNoTemplates => 'No ready answers yet';
+
+  @override
+  String get tmNoTemplatesText =>
+      'Texts the team sends often, one tap away while writing.';
+
+  @override
+  String get tmTemplateNew => 'New ready answer';
+
+  @override
+  String get tmTemplateName => 'Name';
+
+  @override
+  String get tmTemplateText => 'Text';
+
+  @override
+  String get tmTemplateDelete => 'Delete this ready answer?';
+
+  @override
+  String get tmMailboxes => 'Mailboxes';
+
+  @override
+  String tmMailboxesHelp(String days) {
+    return 'We keep the text of the last $days days; everything stays on the mail server.';
+  }
+
+  @override
+  String get tmTeamBoxes => 'The team\'s';
+
+  @override
+  String get tmOwnBoxes => 'Your own';
+
+  @override
+  String get tmOwnBoxesHelp =>
+      'Only you read them. The team\'s owners see that they\'re connected.';
+
+  @override
+  String get tmOtherBoxes => 'Other people\'s own';
+
+  @override
+  String get tmOtherBoxesHelp => 'Read only by them. You can remove one.';
+
+  @override
+  String get tmAddTeamBox => 'Add a team mailbox';
+
+  @override
+  String get tmAddOwnBox => 'Sign in to a mailbox of yours';
+
+  @override
+  String get tmBoxConnected => 'Connected';
+
+  @override
+  String get tmBoxFirstCheck => 'First check';
+
+  @override
+  String get tmBoxOff => 'Off';
+
+  @override
+  String get tmBoxNeedsPassword => 'Needs its password';
+
+  @override
+  String get tmBoxTrying => 'Trying again';
+
+  @override
+  String get tmBoxUsers => 'Who uses it';
+
+  @override
+  String get tmBoxOwnersOnly => 'The owners only';
+
+  @override
+  String get tmBoxOwnersAlways => 'The team\'s owners use every team mailbox.';
+
+  @override
+  String get tmBoxEdit => 'Mailbox';
+
+  @override
+  String get tmBoxHost => 'Where it\'s hosted';
+
+  @override
+  String get tmBoxHost_cpanel => 'cPanel host';
+
+  @override
+  String get tmBoxHost_other => 'Other';
+
+  @override
+  String get tmBoxHint_cpanel =>
+      'The server\'s name is in cPanel › Email Accounts › Connect Devices.';
+
+  @override
+  String get tmBoxHint_app => 'It needs an app password, not your usual one.';
+
+  @override
+  String get tmBoxHint_other =>
+      'Microsoft 365 and Outlook.com can\'t be connected: they don\'t take a password here any more.';
+
+  @override
+  String get tmBoxAddress => 'Email address';
+
+  @override
+  String get tmBoxName => 'Name people see';
+
+  @override
+  String get tmBoxPasswordKeep => 'Leave it empty to keep the saved one.';
+
+  @override
+  String get tmBoxPasswordSafe => 'Kept encrypted. Nobody can read it back.';
+
+  @override
+  String get tmBoxServers => 'Servers';
+
+  @override
+  String get tmBoxIncoming => 'Incoming server (IMAP)';
+
+  @override
+  String get tmBoxOutgoing => 'Outgoing server (SMTP)';
+
+  @override
+  String get tmBoxOutgoingHint => 'Empty: the same as incoming.';
+
+  @override
+  String get tmBoxPort => 'Port';
+
+  @override
+  String get tmBoxUsername => 'Username';
+
+  @override
+  String get tmBoxUsernameHint => 'Empty: the whole address.';
+
+  @override
+  String get tmBoxColour => 'Colour';
+
+  @override
+  String tmBoxColourNumber(String number) {
+    return 'Colour $number';
+  }
+
+  @override
+  String get tmBoxTest => 'Test connection';
+
+  @override
+  String get tmBoxTestOk => 'Both servers let it in.';
+
+  @override
+  String tmBoxReading(String result) {
+    return 'Reading: $result';
+  }
+
+  @override
+  String tmBoxSendingResult(String result) {
+    return 'Sending: $result';
+  }
+
+  @override
+  String get tmBoxConnect => 'Connect';
+
+  @override
+  String get tmBoxMade => 'Connected. Its email is on its way.';
+
+  @override
+  String get tmBoxTryAgain => 'Try again now';
+
+  @override
+  String get tmBoxTurnOff => 'Turn off';
+
+  @override
+  String get tmBoxTurnOn => 'Turn on';
+
+  @override
+  String get tmBoxRemove => 'Remove from Yallapp';
+
+  @override
+  String tmBoxRemoveTitle(String address) {
+    return 'Remove $address?';
+  }
+
+  @override
+  String get tmBoxRemoveText =>
+      'Its email stays on its own server. The drafts and who answered what are deleted here.';
+
+  @override
+  String get tmFilter => 'Filter';
+
+  @override
+  String get tmNext => 'Next';
+
+  @override
+  String get tmNotifications => 'Notifications';
+
+  @override
+  String get tmNotifyKinds => 'Tell me about';
+
+  @override
+  String get tmKind_mail => 'New email';
+
+  @override
+  String get tmKind_new_client => 'New clients';
+
+  @override
+  String get tmKind_payment => 'Payments';
+
+  @override
+  String get tmKind_build_failed => 'Builds that didn\'t finish';
+
+  @override
+  String get tmKind_publishing => 'Apps to publish';
+
+  @override
+  String get tmKind_alert => 'Alerts';
+
+  @override
+  String get tmKind_call => 'Calls clients ask for';
+
+  @override
+  String get tmNotifyBoxes => 'Email from';
+
+  @override
+  String get tmQuiet => 'Quiet hours';
+
+  @override
+  String tmQuietText(String from, String to) {
+    return 'No notifications from $from to $to.';
+  }
+
+  @override
+  String get tmQuietOff => 'Notifications at any hour.';
+
+  @override
+  String get tmQuietFrom => 'From';
+
+  @override
+  String get tmQuietTo => 'To';
+
+  @override
   String minutesAgo(int count) {
     return '$count min ago';
   }
@@ -5589,6 +6407,51 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$count staff',
       one: '1 staff member',
       zero: 'No staff yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tmDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tmAppsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count apps',
+      one: '1 app',
+      zero: 'No apps yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tmFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count attachments',
+      one: '1 attachment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tmAlertTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Seen $count times',
+      one: 'Seen once',
     );
     return '$_temp0';
   }

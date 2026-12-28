@@ -1611,6 +1611,54 @@ Symbols Rounded, ARB strings in English, Arabic and Turkish, tokens in
   notification › Later (date and time, the scheduled ones with Edit and
   Cancel), on the Owner API paths above.
 
+## Yallapp's team in Yallapp Business, and its mailboxes (Phase 301)
+
+The admin's people follow Yallapp from the phone and answer the company's
+email there. Code: `src/lib/staff/`; tables in `src/lib/db/staff-schema.ts`
+(migration `0213_staff_mailboxes`); the store is `StaffStore`, apart from
+`Store`, on the site's own pool.
+
+- **The session.** `POST /auth/sign-in` with `staff: true` from someone on the
+  team answers with `staff`: tokens of their own (`ys1.` for 10 minutes,
+  `ysr1_` to refresh, once each), signed with a key derived for them, on a
+  `staff_devices` row. An owner's token opens no `/staff/…` path and the other
+  way round. The person, their role (`adminRoleOf`), the session version and
+  the website's two-step rule are read on every request; an older app without
+  `staff: true` is sent to the website as before.
+- **The paths.** `lib/staff/api/service.ts` routes `/staff/…`, each with the
+  permission it needs. The changes are the admin's own code
+  (`lib/admin/quick-steps.ts`), so they are checked and written in the audit
+  log alike. `mailboxes.manage` is the owners'; `mail.reply` is the owners',
+  admins' and support's.
+- **Mailboxes.** A team one (`owner_user_id` null) is read by the team's
+  owners and by its `mailbox_people`; a personal one only by who connected it
+  (the owners see its address and can remove it). Every mail path starts from
+  `mailboxesOf`; another's is 404. Passwords are sealed with
+  `ENCRYPTION_KEY` (`mailbox:<id>`, in the rekey job too), never answered or
+  logged, and asked again when the server or username changes, so a saved one
+  is never sent to another server. Admin › Mailboxes is the same code
+  (`lib/staff/web.ts`).
+- **The mail servers.** IMAP on 993 or 143 (`imapflow`) and SMTP on 465 or
+  587, always with TLS and a checked certificate, to the address that was
+  resolved and found public. INBOX only is read: mail answered from another
+  program isn't in the app.
+- **The minute job.** `/api/internal/mail-campaigns` runs `runStaffMinute`:
+  the mailboxes that are due, four at a time, each on its own lease; then the
+  team's news. Three refused passwords stop a mailbox until someone fixes it;
+  other failures wait 1, 2, 5, 10, then 30 minutes. Read, archive and delete
+  are kept here at once and settled on the server after.
+- **What is kept.** Headers, text and the cleaned-on-reading HTML of 90 days
+  (the daily job deletes older ones); a new mailbox brings the last 30 days,
+  100 emails at most. Attachments stay on the mail server and are read when
+  opened, by a link of 5 minutes for one device, given only as a download.
+- **An email's HTML** is cleaned by an allow list (`mail/text.ts` `safeHtml`)
+  and shown in a page whose policy runs nothing; remote pictures are left out
+  until asked for.
+- **Sending.** One `send_key` an email, so a retry can't send it twice; an
+  answer to a conversation someone else answered meanwhile is refused
+  (`answered_meanwhile`) until it's forced. A copy goes in the server's Sent.
+  Hidden copies are kept marked (`hidden`) and answered as `bcc`.
+
 ## Team members for clients (Phase 60)
 
 The people who work with a business owner sign in with their own email and

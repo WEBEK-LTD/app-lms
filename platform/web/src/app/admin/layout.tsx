@@ -117,6 +117,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       items: [
         { href: "/admin/switches", label: "Switches", icon: "tune" },
         { href: "/admin/team", label: "Team", icon: "group" },
+        // 301 The email the team reads and answers in Yallapp Business.
+        { href: "/admin/mailboxes", label: "Mailboxes", icon: "inbox" },
         { href: "/admin/audit", label: "Audit log", icon: "list_alt" },
         { href: "/admin/settings", label: "Settings", icon: "settings" },
         { href: "/admin/account", label: "Your account", icon: "account_circle" },

@@ -214,6 +214,18 @@ class MoreScreen extends ConsumerWidget {
               ),
             ),
           ),
+          // 301 Someone on Yallapp's team changes to the team's side.
+          if (ref.watch(hasTeamSideProvider).value ?? false) ...[
+            const SizedBox(height: 12),
+            group([
+              tile(
+                AppIcons.work,
+                l10n.tmTeam,
+                () => ref.read(sessionProvider.notifier).switchSide(team: true),
+                subtitle: l10n.tmTeamText,
+              ),
+            ]),
+          ],
           if (tools.isNotEmpty) ...[
             SectionTitle(l10n.yourAppTools),
             group(tools),
@@ -365,7 +377,7 @@ class MoreScreen extends ConsumerWidget {
               () => context.push(Paths.ringtones),
               subtitle: ringSubtitle(l10n, ref.watch(ringSettingsProvider)),
             ),
-            const _BiometricTile(),
+            const AppLockTile(),
             tile(
               AppIcons.devices,
               l10n.signedInDevices,
@@ -487,17 +499,17 @@ List<(String?, String)> _numbers(MeLinks links, AppLocalizations l10n) {
   ];
 }
 
-class _BiometricTile extends ConsumerStatefulWidget {
-  const _BiometricTile();
+class AppLockTile extends ConsumerStatefulWidget {
+  const AppLockTile({super.key});
 
   @override
-  ConsumerState<_BiometricTile> createState() => _BiometricTileState();
+  ConsumerState<AppLockTile> createState() => _AppLockTileState();
 }
 
 /// 132 The app lock: turned on or off only after the phone said it's them;
 /// when it asks again after the app was away (immediately, 1, 5 or 15
 /// minutes); why it can't be used on this phone.
-class _BiometricTileState extends ConsumerState<_BiometricTile> {
+class _AppLockTileState extends ConsumerState<AppLockTile> {
   LockSupport? _support;
   bool _busy = false;
 
