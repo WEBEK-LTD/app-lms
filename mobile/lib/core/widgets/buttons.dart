@@ -199,6 +199,7 @@ class PrimaryButton extends StatelessWidget {
     this.trailingIcon,
     this.loading = false,
     this.height = 56,
+    this.onSoft = false,
   });
 
   final String label;
@@ -209,6 +210,10 @@ class PrimaryButton extends StatelessWidget {
   final IconData? trailingIcon;
   final bool loading;
   final double height;
+
+  /// 299.15 On a card in the soft brand colour that hides the brand's own
+  /// fill: in the colour of the card's words.
+  final bool onSoft;
 
   @override
   Widget build(BuildContext context) {
@@ -223,7 +228,7 @@ class PrimaryButton extends StatelessWidget {
     final ink = ledger != null || flat
         ? inkOn(ledger ?? gold!)
         : gold == null
-        ? p.onPrimary
+        ? (onSoft ? inkOn(p.onPrimarySoft) : p.onPrimary)
         : _onGold(gold);
     final fg = onPressed == null && !loading && ledger == null
         ? p.textTertiary
@@ -344,7 +349,11 @@ class PrimaryButton extends StatelessWidget {
       onPressed: loading ? null : onPressed,
       style: FilledButton.styleFrom(
         minimumSize: Size.fromHeight(height),
-        disabledBackgroundColor: loading ? p.primary : p.segment,
+        backgroundColor: onSoft ? p.onPrimarySoft : null,
+        foregroundColor: onSoft ? ink : null,
+        disabledBackgroundColor: loading
+            ? (onSoft ? p.onPrimarySoft : p.primary)
+            : p.segment,
         disabledForegroundColor: p.textTertiary,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(context.shapes.button),
@@ -405,12 +414,17 @@ class SecondaryButton extends StatelessWidget {
     required this.onPressed,
     this.icon,
     this.height = 54,
+    this.onSoft = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
   final double height;
+
+  /// 299.15 On a card in the soft brand colour: an outline and the card's
+  /// words, beside a [PrimaryButton] that is filled.
+  final bool onSoft;
 
   @override
   Widget build(BuildContext context) {
@@ -419,9 +433,13 @@ class SecondaryButton extends StatelessWidget {
       onPressed: onPressed,
       style: OutlinedButton.styleFrom(
         minimumSize: Size.fromHeight(height),
-        backgroundColor: p.isDark ? p.surface : p.background,
-        foregroundColor: p.text,
-        side: BorderSide(color: p.border),
+        backgroundColor: onSoft
+            ? Colors.transparent
+            : p.isDark
+            ? p.surface
+            : p.background,
+        foregroundColor: onSoft ? p.onPrimarySoft : p.text,
+        side: BorderSide(color: onSoft ? p.onPrimaryMuted : p.border),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(context.shapes.button),
         ),
@@ -436,7 +454,11 @@ class SecondaryButton extends StatelessWidget {
             AppIcon(
               icon!,
               size: 18,
-              color: onPressed == null ? p.textTertiary : p.text,
+              color: onPressed == null
+                  ? p.textTertiary
+                  : onSoft
+                  ? p.onPrimarySoft
+                  : p.text,
             ),
             const SizedBox(width: 6),
           ],

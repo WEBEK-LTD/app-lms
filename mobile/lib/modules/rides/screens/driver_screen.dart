@@ -612,6 +612,8 @@ class _OfferCard extends StatelessWidget {
     // On the soft brand colour: words in the colours made for it.
     final strong = p.onPrimarySoft;
     final muted = p.onPrimaryMuted;
+    // 299.15 A dark brand's Accept was the card's own colour (Lamha's navy).
+    final hidden = contrastRatio(p.primary, p.primarySoft) < 2;
     return AppCard(
       key: const ValueKey('driver-offer'),
       padding: const EdgeInsets.all(16),
@@ -708,6 +710,7 @@ class _OfferCard extends StatelessWidget {
                 child: SecondaryButton(
                   key: const ValueKey('driver-decline'),
                   label: l10n.driverDecline,
+                  onSoft: hidden,
                   onPressed: busy ? null : onDecline,
                 ),
               ),
@@ -716,6 +719,7 @@ class _OfferCard extends StatelessWidget {
                 child: PrimaryButton(
                   key: const ValueKey('driver-accept'),
                   label: l10n.driverAccept,
+                  onSoft: hidden,
                   icon: AppIcons.check,
                   loading: busy,
                   onPressed: onAccept,

@@ -1003,6 +1003,8 @@ class _Buy extends ConsumerWidget {
               disabledBackgroundColor: outlined
                   ? Colors.transparent
                   : p.surfaceMuted,
+              // 299.15 "Choose size" was the theme's white on this pale fill.
+              disabledForegroundColor: outlined ? inks.ink : p.textSecondary,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(radius),
                 side: outlined

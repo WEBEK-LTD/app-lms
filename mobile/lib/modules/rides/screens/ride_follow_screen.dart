@@ -594,6 +594,7 @@ class _RideView extends ConsumerWidget {
                       key: const ValueKey('ride-map'),
                       config: config.mapConfig,
                       pins: pins,
+                      ride: true,
                     ),
                   if (position != null)
                     Row(

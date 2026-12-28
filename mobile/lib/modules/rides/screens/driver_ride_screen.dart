@@ -427,6 +427,7 @@ class _DriverRideView extends ConsumerWidget {
             key: const ValueKey('driver-ride-map'),
             config: config.mapConfig,
             pins: pins,
+            ride: true,
           ),
           const SizedBox(height: 12),
         ],

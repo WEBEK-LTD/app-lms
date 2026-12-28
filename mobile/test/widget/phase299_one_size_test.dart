@@ -117,7 +117,7 @@ void main() {
     });
   }
 
-  testWidgets("a row as wide as what it holds stands in the column's middle", (
+  testWidgets("a row as wide as what it holds, and one over a photo", (
     tester,
   ) async {
     usePhone(tester);
@@ -156,6 +156,45 @@ void main() {
                       {'id': 'price', 'type': 'text', 'text': 'E£ 35'},
                     ],
                   },
+                  {
+                    'id': 'cover',
+                    'type': 'stack',
+                    'height': 200,
+                    'cross': 'start',
+                    'children': [
+                      {'id': 'photo', 'type': 'column', 'height': 200},
+                      {
+                        'id': 'bar',
+                        'type': 'row',
+                        'width': 'fill',
+                        'cross': 'center',
+                        'self_align': 'start',
+                        'children': [
+                          {
+                            'id': 'to',
+                            'type': 'column',
+                            'width': 'fill',
+                            'children': [
+                              {
+                                'id': 'where',
+                                'type': 'text',
+                                'text': 'Zamalek',
+                              },
+                            ],
+                          },
+                          {
+                            'id': 'button',
+                            'type': 'row',
+                            'width': 44,
+                            'height': 44,
+                            'children': [
+                              {'id': 'word', 'type': 'text', 'text': 'Go'},
+                            ],
+                          },
+                        ],
+                      },
+                    ],
+                  },
                 ],
               },
             },
@@ -168,6 +207,12 @@ void main() {
         .getRect(find.text('from'))
         .expandToInclude(tester.getRect(find.text('E£ 35')));
     expect(row.center.dx, moreOrLessEquals(180, epsilon: 1));
+    // A row over a photo is as tall as its button, its words beside it.
+    Rect at(String id) =>
+        tester.getRect(find.byKey(ValueKey('studio-node-$id')));
+    expect(at('bar').height, 44);
+    expect(at('bar').top, at('cover').top);
+    expect(at('where').center.dy, at('button').center.dy);
     await tester.pumpWidget(const SizedBox());
     await TestApp.settle(tester, 2);
   });

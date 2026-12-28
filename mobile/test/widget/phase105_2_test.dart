@@ -6,6 +6,8 @@ import 'package:yallapp/core/routing/app_module.dart';
 import 'package:yallapp/core/routing/app_router.dart';
 import 'package:yallapp/core/routing/paths.dart';
 import 'package:yallapp/core/services/push_service.dart';
+import 'package:yallapp/core/theme/palette.dart';
+import 'package:yallapp/core/widgets/common.dart';
 import 'package:yallapp/modules/delivery/data/delivery_providers.dart';
 import 'package:yallapp/modules/rides/data/rides_providers.dart';
 import 'package:yallapp/modules/rides/rides_routes.dart';
@@ -322,6 +324,22 @@ void main() {
     await TestApp.settle(tester);
     expect(find.byKey(const ValueKey('driver-offer')), findsOneWidget);
     expect(find.textContaining('1.2 km to the pickup'), findsOneWidget);
+    // 299.15 Accept stands out from the card, Decline is only outlined.
+    Color? fill(String key) => tester
+        .widget<ButtonStyleButton>(
+          find.descendant(
+            of: find.byKey(ValueKey(key)),
+            matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+          ),
+        )
+        .style
+        ?.backgroundColor
+        ?.resolve({});
+    final card = tester
+        .widget<AppCard>(find.byKey(const ValueKey('driver-offer')))
+        .color!;
+    expect(contrastRatio(fill('driver-accept')!, card), greaterThan(4.5));
+    expect(fill('driver-decline'), Colors.transparent);
     await tapKey(tester, 'driver-accept');
     expect(api.driverMoves.single, (id: 5, move: 'accept', pin: null));
     expect(find.text('Ride R-2005'), findsOneWidget);

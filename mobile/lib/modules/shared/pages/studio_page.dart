@@ -2306,7 +2306,7 @@ class StudioNodeView extends ConsumerWidget {
               : _cross(node.cross),
           children: _spaced([
             for (final child in kids)
-              _selfAlign(child, view(child), Axis.vertical),
+              _selfAlign(child, view(child), Axis.vertical, tall),
           ], horizontal: true),
         );
         return SingleChildScrollView(
@@ -2371,24 +2371,33 @@ class StudioNodeView extends ConsumerWidget {
           children: _spaced([
             for (final child in kids)
               if (child.width?.fill == true)
-                Expanded(child: _selfAlign(child, view(child), Axis.vertical))
+                Expanded(
+                  child: _selfAlign(child, view(child), Axis.vertical, stretch),
+                )
               // 128.8 In a row where nothing fills, a text cut to its lines
               // gives way to what follows it (a teacher's name before the
               // rating), never overflowing; 128.10 only the row's one such
               // text (studioTextGivingWay).
               else if (identical(child, givesWay))
-                Flexible(child: _selfAlign(child, view(child), Axis.vertical))
+                Flexible(
+                  child: _selfAlign(child, view(child), Axis.vertical, stretch),
+                )
               else if (fills && studioCappedText(child))
                 _RowCap(
                   reserve: gaps,
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: AlignmentDirectional.centerStart,
-                    child: _selfAlign(child, view(child), Axis.vertical),
+                    child: _selfAlign(
+                      child,
+                      view(child),
+                      Axis.vertical,
+                      stretch,
+                    ),
                   ),
                 )
               else
-                _selfAlign(child, view(child), Axis.vertical),
+                _selfAlign(child, view(child), Axis.vertical, stretch),
           ], horizontal: true),
         );
         // Stretching to the tallest needs the row's height first.
@@ -2446,10 +2455,19 @@ class StudioNodeView extends ConsumerWidget {
 
   /// An element across its parent: its own alignment, else hugging its
   /// content when its size across says so.
-  Widget _selfAlign(StudioNode child, Widget view, Axis across) {
+  Widget _selfAlign(
+    StudioNode child,
+    Widget view,
+    Axis across, [
+    bool stretch = true,
+  ]) {
     final size = across == Axis.horizontal ? child.width : child.height;
     final self = child.selfAlign;
     if (self == null && (size == null || size.fill)) return view;
+    // 299.15 One of a fixed height stands as its row says, as on Studio's
+    // canvas: aligned by itself it took all the height there was (Sofra's
+    // round buttons over the photo, and the address fell into the title).
+    if (self == null && !stretch && size?.fixed != null) return view;
     if (self == StudioCross.stretch) return view;
     final at = self ?? StudioCross.start;
     return Align(
