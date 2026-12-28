@@ -2774,6 +2774,19 @@
   "searchProductsHint": "Find a product",
   "noProductsFound": "No products match your search",
   "shareOrder": "Share the order",
+  "openProduct": "Open the product",
+  "showEverything": "Show everything",
+  "showLess": "Show less",
+  "copyCard": "Copy the message",
+  "cardCopied": "The message was copied",
+  "orderTextCard": "Gift card message: {message}",
+  "@orderTextCard": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
   "copyOrder": "Copy the details",
   "sendOrderWhatsapp": "Send on WhatsApp",
   "orderCopied": "The order's details were copied",

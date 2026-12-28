@@ -4310,6 +4310,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareOrder => 'Share the order';
 
   @override
+  String get openProduct => 'Open the product';
+
+  @override
+  String get showEverything => 'Show everything';
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get copyCard => 'Copy the message';
+
+  @override
+  String get cardCopied => 'The message was copied';
+
+  @override
+  String orderTextCard(String message) {
+    return 'Gift card message: $message';
+  }
+
+  @override
   String get copyOrder => 'Copy the details';
 
   @override

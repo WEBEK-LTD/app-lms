@@ -4293,6 +4293,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareOrder => 'مشاركة الطلب';
 
   @override
+  String get openProduct => 'فتح المنتج';
+
+  @override
+  String get showEverything => 'عرض كل التفاصيل';
+
+  @override
+  String get showLess => 'عرض أقل';
+
+  @override
+  String get copyCard => 'نسخ الرسالة';
+
+  @override
+  String get cardCopied => 'تم نسخ الرسالة';
+
+  @override
+  String orderTextCard(String message) {
+    return 'رسالة بطاقة الهدية: $message';
+  }
+
+  @override
   String get copyOrder => 'نسخ التفاصيل';
 
   @override

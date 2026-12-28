@@ -7702,6 +7702,42 @@ abstract class AppLocalizations {
   /// **'Share the order'**
   String get shareOrder;
 
+  /// No description provided for @openProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the product'**
+  String get openProduct;
+
+  /// No description provided for @showEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Show everything'**
+  String get showEverything;
+
+  /// No description provided for @showLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLess;
+
+  /// No description provided for @copyCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the message'**
+  String get copyCard;
+
+  /// No description provided for @cardCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'The message was copied'**
+  String get cardCopied;
+
+  /// No description provided for @orderTextCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift card message: {message}'**
+  String orderTextCard(String message);
+
   /// No description provided for @copyOrder.
   ///
   /// In en, this message translates to:

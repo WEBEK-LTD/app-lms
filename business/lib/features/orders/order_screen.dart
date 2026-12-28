@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_exception.dart';
@@ -15,6 +16,7 @@ import '../../l10n/app_localizations.dart';
 import '../../core/widgets/states.dart';
 import '../food/food_sheets.dart' show FootPanel;
 import '../studio/studio_widgets.dart' show IconLine;
+import 'line_product.dart';
 import 'order_actions.dart';
 import 'order_stages.dart';
 import 'order_text.dart';
@@ -299,13 +301,31 @@ class _OrderBody extends ConsumerWidget {
           ),
         ],
         if (d != null && d.hasCard) ...[
-          SectionTitle(l10n.giftCardTitle),
+          // 306 Copied in one tap, to print or write the card.
+          SectionTitle(
+            l10n.giftCardTitle,
+            trailing: d.giftMessage == null
+                ? null
+                : TextButton.icon(
+                    key: const ValueKey('copy-card'),
+                    icon: const Icon(AppIcons.copy, size: 18),
+                    label: Text(l10n.copyCard),
+                    onPressed: () async {
+                      await Clipboard.setData(
+                        ClipboardData(text: cardText(order)!),
+                      );
+                      if (context.mounted) {
+                        showMessage(context, l10n.cardCopied);
+                      }
+                    },
+                  ),
+          ),
           Panel(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (d.giftMessage != null)
-                  Text(
+                  SelectableText(
                     '“${isolate(d.giftMessage!)}”',
                     style: theme.textTheme.bodyLarge?.copyWith(
                       fontStyle: FontStyle.italic,
@@ -600,7 +620,16 @@ class OrderLines extends StatelessWidget {
     for (final rest in lines.where((l) => !placed.contains(l))) {
       rows.add(_LineRow(line: rest, addon: rest.addonOf != null));
     }
-    return Column(children: rows);
+    // 306 A hairline between the products, once they are drawn in full.
+    final full = lines.any((l) => l.product != null);
+    return Column(
+      children: [
+        for (var i = 0; i < rows.length; i++) ...[
+          if (full && i > 0) const Divider(height: 1),
+          rows[i],
+        ],
+      ],
+    );
   }
 }
 
@@ -720,76 +749,113 @@ class _LineRow extends StatelessWidget {
     final c = context.yb;
     final theme = Theme.of(context);
     final sale = line.flashSale;
-    final details = [
-      if (line.variant != null && !line.name.contains(line.variant!))
-        line.variant!,
-      ...line.options,
-    ];
+    final product = line.product;
+    // 306 Its picture and everything about it; an order from an older server
+    // keeps its line of text.
+    final picture = line.imageUrl ?? product?.images.firstOrNull;
+    final drawn = picture != null || product != null;
+    final size = addon || indent ? 48.0 : 72.0;
     return Padding(
       padding: EdgeInsetsDirectional.only(
-        top: 6,
-        bottom: 6,
+        top: drawn ? 10 : 6,
+        bottom: drawn ? 10 : 6,
         start: addon || indent ? 22 : 0,
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (addon) ...[
-            DirectionalIcon(AppIcons.addon, size: 18, color: c.ink2),
-            const SizedBox(width: 6),
-          ],
-          Text(
-            isolate('${context.number(line.quantity)} ×'),
-            style: theme.textTheme.titleSmall,
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(line.name, style: theme.textTheme.bodyLarge),
-                if (details.isNotEmpty)
-                  Text(details.join(', '), style: theme.textTheme.bodySmall),
-                if (addon || part != null)
-                  Text(
-                    part ?? l10n.addonLine,
-                    style: TextStyle(fontSize: 12, color: c.ink2),
-                  ),
-                if (sale != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(AppIcons.flashSale, size: 16, color: c.accentText),
-                        const SizedBox(width: 4),
-                        Flexible(
-                          child: Text(
-                            [
-                              sale.title == null
-                                  ? l10n.flashSaleTag
-                                  : isolate(sale.title!),
-                              if (sale.percent != null)
-                                isolate('−${context.number(sale.percent!)}%'),
-                            ].join(' · '),
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (addon) ...[
+                DirectionalIcon(AppIcons.addon, size: 18, color: c.ink2),
+                const SizedBox(width: 6),
+              ],
+              if (drawn) ...[
+                GestureDetector(
+                  key: const ValueKey('line-picture'),
+                  onTap: picture == null
+                      ? null
+                      : () => showProductPictures(
+                          context,
+                          product?.images.isNotEmpty ?? false
+                              ? product!.images
+                              : [picture],
+                          0,
+                        ),
+                  child: ProductPicture(url: picture, size: size),
+                ),
+                const SizedBox(width: 12),
+              ],
+              Text(
+                isolate('${context.number(line.quantity)} ×'),
+                style: theme.textTheme.titleSmall,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(line.name, style: theme.textTheme.bodyLarge),
+                    for (final choice in lineChoices(line))
+                      Text(choice, style: theme.textTheme.bodySmall),
+                    if (addon || part != null)
+                      Text(
+                        part ?? l10n.addonLine,
+                        style: TextStyle(fontSize: 12, color: c.ink2),
+                      ),
+                    // One unit's price, when the line's is for more.
+                    if (line.quantity > 1 && line.total != null)
+                      Text(
+                        isolate(
+                          '${context.number(line.quantity)} × ${line.unit.formatted}',
+                        ),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    if (sale != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              AppIcons.flashSale,
+                              size: 16,
                               color: c.accentText,
                             ),
-                          ),
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                [
+                                  sale.title == null
+                                      ? l10n.flashSaleTag
+                                      : isolate(sale.title!),
+                                  if (sale.percent != null)
+                                    isolate(
+                                      '−${context.number(sale.percent!)}%',
+                                    ),
+                                ].join(' · '),
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: c.accentText,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                (line.total ?? line.unit).formatted,
+                textDirection: TextDirection.ltr,
+              ),
+            ],
           ),
-          const SizedBox(width: 10),
-          Text(
-            (line.total ?? line.unit).formatted,
-            textDirection: TextDirection.ltr,
-          ),
+          if (product != null) LineProductDetails(product: product),
         ],
       ),
     );

@@ -55,6 +55,7 @@ abstract final class AppIcons {
   static const forward = Symbols.chevron_right_rounded;
   static const back = Symbols.arrow_back_rounded;
   static const expand = Symbols.expand_more_rounded;
+  static const collapse = Symbols.expand_less_rounded;
   static const swap = Symbols.swap_horiz_rounded;
   static const search = Symbols.search_rounded;
   static const send = Symbols.send_rounded;

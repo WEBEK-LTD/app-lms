@@ -6872,6 +6872,12 @@ components:
               total: { $ref: '#/components/schemas/Money' }
               variant: { type: [string, 'null'], example: 'Red, Large' }
               digital: { type: boolean }
+              image_url: { type: [string, 'null'], format: uri, description: "306 Its picture, as it was ordered (on the order's own page, else the product's first one). Missing on older servers." }
+              product:
+                oneOf:
+                  - $ref: '#/components/schemas/LineProduct'
+                  - type: 'null'
+                description: "306 Only on an order's own page (`GET …/orders/{order_id}` and the answers of its changes; a website order's when its site sends it): the product in full, as it is today. Null once it was deleted. Missing in lists and on older servers."
               flash_sale:
                 type: [object, 'null']
                 description: 132 Bought at a flash sale's price (`unit` is that price); null otherwise.
@@ -7081,6 +7087,40 @@ components:
         tracking_url: { type: [string, 'null'], format: uri, maxLength: 500 }
         waybill: { type: [string, 'null'], maxLength: 500, description: "The waybill's number, or a link to it." }
         shipped_at: { type: string, format: date-time }
+
+    LineProduct:
+      type: object
+      description: |
+        306 The product an order's line sold, in full: its pictures, the link a
+        customer opens it with, its description, and everything the shop wrote
+        about it (`details`: its choices, code, category, brand, price today,
+        stock, weight, size, facts and specifications; `info`: longer texts such
+        as how to use it), each under its name in the person's language.
+      required: [id, url, sku, images, description, details, info]
+      properties:
+        id: { type: [integer, 'null'] }
+        url: { type: [string, 'null'], format: uri, description: The link the app's Share button sends; a website product's page on its site. }
+        sku: { type: [string, 'null'], description: "The shop's code of what was ordered (its variation's, else the product's); among `details` too." }
+        images:
+          type: array
+          items: { type: string, format: uri }
+        description: { type: [string, 'null'] }
+        details:
+          type: array
+          items:
+            type: object
+            required: [label, value]
+            properties:
+              label: { type: string, example: Code (SKU) }
+              value: { type: string, example: SB-01 }
+        info:
+          type: array
+          items:
+            type: object
+            required: [title, text]
+            properties:
+              title: { type: string }
+              text: { type: string }
 
     OrderDetail:
       allOf:

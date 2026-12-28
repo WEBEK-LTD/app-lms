@@ -1029,6 +1029,48 @@ class LineSale {
   final int? percent;
 }
 
+/// 306 The product a line sold, in full, as the shop has it today: its
+/// pictures, the link a customer opens it with, its description and
+/// everything written about it, each under its name (the server's words).
+class LineProduct {
+  const LineProduct({
+    this.url,
+    this.sku,
+    this.images = const [],
+    this.description,
+    this.details = const [],
+    this.info = const [],
+  });
+
+  static LineProduct? tryParse(Json? json) => json == null
+      ? null
+      : LineProduct(
+          url: optStr(json, 'url'),
+          sku: optStr(json, 'sku'),
+          images: strings(json, 'images'),
+          description: optStr(json, 'description'),
+          details: listOf(
+            json,
+            'details',
+            (d) => (label: str(d, 'label'), value: str(d, 'value')),
+          ),
+          info: listOf(
+            json,
+            'info',
+            (d) => (title: str(d, 'title'), text: str(d, 'text')),
+          ),
+        );
+
+  final String? url;
+
+  /// The shop's code of what was ordered (also among [details]).
+  final String? sku;
+  final List<String> images;
+  final String? description;
+  final List<({String label, String value})> details;
+  final List<({String title, String text})> info;
+}
+
 class OrderLine {
   const OrderLine({
     required this.name,
@@ -1041,6 +1083,8 @@ class OrderLine {
     this.addonOf,
     this.flashSale,
     this.bouquet,
+    this.imageUrl,
+    this.product,
   });
 
   factory OrderLine.fromJson(Json json) {
@@ -1056,6 +1100,8 @@ class OrderLine {
       addonOf: optInt(json, 'addon_of'),
       flashSale: sale == null ? null : LineSale.fromJson(sale),
       bouquet: LineBouquet.tryParse(optObject(json, 'bouquet')),
+      imageUrl: optStr(json, 'image_url'),
+      product: LineProduct.tryParse(optObject(json, 'product')),
     );
   }
 
@@ -1075,6 +1121,11 @@ class OrderLine {
   /// 131 A gift add-on: the product of the line it goes with.
   final int? addonOf;
   final LineSale? flashSale;
+
+  /// 306 Its picture; and on an order's own page its product in full (null
+  /// in lists, once it was deleted, and on older servers).
+  final String? imageUrl;
+  final LineProduct? product;
 }
 
 /// 162 Which bouquet a line is part of, which part (`flower`, `wrap`,

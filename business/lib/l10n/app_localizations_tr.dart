@@ -4317,6 +4317,26 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shareOrder => 'Siparişi paylaş';
 
   @override
+  String get openProduct => 'Ürünü aç';
+
+  @override
+  String get showEverything => 'Tümünü göster';
+
+  @override
+  String get showLess => 'Daha az göster';
+
+  @override
+  String get copyCard => 'Mesajı kopyala';
+
+  @override
+  String get cardCopied => 'Mesaj kopyalandı';
+
+  @override
+  String orderTextCard(String message) {
+    return 'Hediye kartı mesajı: $message';
+  }
+
+  @override
   String get copyOrder => 'Ayrıntıları kopyala';
 
   @override
