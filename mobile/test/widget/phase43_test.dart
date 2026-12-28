@@ -85,8 +85,8 @@ void main() {
     await app.pump(tester);
     expect(app.container.read(appLanguageProvider), 'fr');
     expect(find.text('Chercher un cours'), findsOneWidget);
-    // Not translated by the owner: English, never an empty label.
-    expect(find.text('Courses'), findsWidgets);
+    // Not translated by the owner: 304 Yallapp's own French, never an empty label.
+    expect(find.text('Cours'), findsWidgets);
     expect(find.text('Cours {count}'), findsNothing);
     // The system widgets come in the language too.
     final context = tester.element(find.byType(Scaffold).first);

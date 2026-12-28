@@ -1,12 +1,15 @@
+import { FRESH_SCRIPT } from "../components/fresh-page-script";
 import { THEME_SCRIPT } from "../components/theme-script";
 import { PAGE_CSP } from "./csp";
 
-let themeHash: Promise<string> | null = null;
+let hashes: Promise<string> | null = null;
 
-/** The hash of the theme script, the one inline script of ours (components/theme-script.tsx). */
-export function themeScriptHash(): Promise<string> {
-  themeHash ??= crypto.subtle.digest("SHA-256", new TextEncoder().encode(THEME_SCRIPT)).then((digest) => `'sha256-${btoa(String.fromCharCode(...new Uint8Array(digest)))}'`);
-  return themeHash;
+const hashOf = async (script: string) => `'sha256-${btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(script)))))}'`;
+
+/** The hashes of our two inline scripts: the theme's (components/theme-script.tsx) and 270.8 the one for a page from before an update (components/fresh-page-script.tsx). */
+export function inlineScriptHashes(): Promise<string> {
+  hashes ??= Promise.all([THEME_SCRIPT, FRESH_SCRIPT].map(hashOf)).then((all) => all.join(" "));
+  return hashes;
 }
 
 /** A fresh nonce for one page: 16 random bytes, base64. */
@@ -16,12 +19,12 @@ export function newNonce(): string {
 
 /**
  * 69.12 The policy of a page rendered for each request (src/proxy.ts): scripts
- * only with this request's nonce (Next.js gives it to its own) or the theme
- * script's hash, and what those load ('strict-dynamic'). Development also
+ * only with this request's nonce (Next.js gives it to its own) or our own
+ * inline scripts' hashes, and what those load ('strict-dynamic'). Development also
  * needs 'unsafe-eval' (React's debugging).
  */
-export function noncePolicy(nonce: string, hash: string, dev = false): string {
-  return `${PAGE_CSP}; script-src 'self' 'nonce-${nonce}' 'strict-dynamic' ${hash}${dev ? " 'unsafe-eval'" : ""}`;
+export function noncePolicy(nonce: string, hashes: string, dev = false): string {
+  return `${PAGE_CSP}; script-src 'self' 'nonce-${nonce}' 'strict-dynamic' ${hashes}${dev ? " 'unsafe-eval'" : ""}`;
 }
 
 /** 281 The same policy for a page framed by this origin only: the site editor's canvas (app/site-editor-canvas). */

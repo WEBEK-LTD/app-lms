@@ -30,6 +30,10 @@ on:
         type: string
         required: false
         default: ''
+      testflight_only:
+        description: iPhone, only TestFlight. The App Store listing and a version Apple is reviewing stay as they are
+        type: boolean
+        default: false
       play_check:
         description: Only check the Google Play sign-in (Workload Identity Federation); builds and uploads nothing
         type: boolean
@@ -640,6 +644,7 @@ jobs:
 
       - name: App Store listing
         env:
+          TESTFLIGHT_ONLY: ${{ inputs.testflight_only }}
           YC_APP_REVIEW_FIRST_NAME: ${{ vars.YC_APP_REVIEW_FIRST_NAME }}
           YC_APP_REVIEW_LAST_NAME: ${{ vars.YC_APP_REVIEW_LAST_NAME }}
           YC_APP_REVIEW_PHONE: ${{ vars.YC_APP_REVIEW_PHONE }}
@@ -654,7 +659,8 @@ jobs:
           python3 build/scripts/business_store.py --app courier appstore "$RUNNER_TEMP/asc-store" "$RUNNER_TEMP/screenshots"
           cd build
           bundle exec fastlane ios business_appstore app:courier \
-            asc:"$RUNNER_TEMP/yc-asc.json" store:"$RUNNER_TEMP/asc-store" version:"$VERSION" build:"$BUILD"
+            asc:"$RUNNER_TEMP/yc-asc.json" store:"$RUNNER_TEMP/asc-store" version:"$VERSION" build:"$BUILD" \
+            testflight_only:"$TESTFLIGHT_ONLY" kept:"$RUNNER_TEMP/yc-listing-kept.txt"
 
       # The certificate made for this run (none with YB_IOS_DISTRIBUTION_P12), only when the
       # run stopped before the upload: one that signed an uploaded build is kept.
@@ -684,7 +690,10 @@ jobs:
               certificate_limit)
                 echo "- **Apple's limit of distribution certificates is reached** and every one was made in the last 30 days. In developer.apple.com › Certificates, revoke a Distribution certificate whose builds are already approved or no longer wanted, then run this workflow again." ;;
               *)
-                if [ "$OUTCOME" = success ]; then
+                if [ "$OUTCOME" = success ] && [ -s "$RUNNER_TEMP/yc-listing-kept.txt" ]; then
+                  echo "- Version $VERSION (build $BUILD) is in TestFlight."
+                  echo "- $(cat "$RUNNER_TEMP/yc-listing-kept.txt")"
+                elif [ "$OUTCOME" = success ]; then
                   echo "- Version $VERSION (build $BUILD) is in TestFlight, with the listing, screenshots (iPhone and iPad) and age rating in English, Arabic and Turkish, and chosen for the version."
                   echo "- To publish: App Store Connect › Yallapp Courier › the version › Add for Review, then Submit to App Review."
                 else

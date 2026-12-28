@@ -806,7 +806,8 @@ never in a chat or an issue.
       **yes** (the push token and the device's name, for notifications and
       the signed-in devices); Photos and videos: **yes**, optional (uploads to
       the app's Media); Messages › **Other in-app messages** (replies to
-      customers) and App activity › **Other user-generated content**
+      customers) and, from 1.0.8 (303), **Emails** (optional: the company
+      mailboxes Yallapp's own team reads and answers in the app) and App activity › **Other user-generated content**
       (notifications, answers, catalog edits). Every one: collected, not
       shared, required (photos optional), for app functionality and account
       management. Nothing is used for ads or tracking.
@@ -820,7 +821,8 @@ never in a chat or an issue.
 - [ ] **App Store Connect › App Privacy**: Data collected, all **linked to
       the user**, none for tracking, purpose **App Functionality** only:
       Contact Info › Name, Email Address; Identifiers › Device ID; User
-      Content › Photos or Videos, Other User Content. (The same as the app's
+      Content › Photos or Videos, Other User Content and, from 1.0.8 (303),
+      **Emails or Text Messages**. (The same as the app's
       `PrivacyInfo.xcprivacy`.) Privacy policy URL as above.
 - [ ] **Age rating**: the workflow sends the answers
       (`business/store/ios/age_rating.json`): nothing objectionable,

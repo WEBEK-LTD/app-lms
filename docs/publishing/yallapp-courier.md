@@ -173,7 +173,9 @@ The workflow **Yallapp Courier release** builds Yallapp Courier from
 to a Google Play testing track and to TestFlight with the listing, the
 screenshots (English, Arabic, Turkish; phones and tablets) and App Review's
 details. It never publishes: production on Google Play and "Add for Review"
-on the App Store stay a click in the consoles. It signs in to Google Play and
+on the App Store stay a click in the consoles. With **testflight_only** (303)
+the iPhone build goes to TestFlight and the App Store's listing, its version
+and a review going on at Apple stay as they are. It signs in to Google Play and
 App Store Connect as Yallapp Business's release does (LAUNCH-CHECKLIST.md ›
 7l): the same accounts, the same `YB_*` sign-in secrets and variables. The
 run's summary lists what is set or missing.
