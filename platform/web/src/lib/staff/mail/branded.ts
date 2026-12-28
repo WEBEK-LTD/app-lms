@@ -2,6 +2,7 @@ import type { Lang } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
 import { companyLines, ltrSpans } from "../../company";
 import { regionOrder, type WhatsAppLines, type WhatsAppRegion } from "../../contact-lines";
+import { KEEP_COLOURS } from "../../email/keep-colours";
 import { escapeHtml, isRtl, oneLine } from "./text";
 
 /**
@@ -10,7 +11,10 @@ import { escapeHtml, isRtl, oneLine } from "./text";
  * written, the mailbox's signature with a WhatsApp button, and a footer with
  * the three numbers and the company. Only for Yallapp's own addresses: another
  * company's mailbox keeps the plain look. Tables and inline styles, as inboxes
- * need them; the text part of the email stays plain.
+ * need them; the text part of the email stays plain. 301.13 It looks the same
+ * at night: Gmail is told to leave its colours (KEEP_COLOURS), and where a Gmail
+ * turns them around all the same, the bands stay Midnight (GMAIL_NIGHT) and the
+ * logo carries its own.
  */
 
 export interface TeamMailLook {
@@ -39,6 +43,22 @@ const EMBER = "#FF5A1F";
 const INK = "#24223A";
 const MUTED = "#A9A5BD";
 const FONT = `-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,Arial,sans-serif`;
+
+/** A colour as a picture, which no mail app turns around. */
+const solid = (colour: string) => `linear-gradient(${colour},${colour})`;
+/**
+ * 301.13 Only for Gmail (it turns the page's `<body>` into a `<div>` after a
+ * `<u>`): the footer keeps Midnight, and its words, turned around or not, come
+ * out light on it (the difference with a black that was turned around with
+ * them, then lit onto the band). An inbox that drops styles shows the footer as
+ * it turned it: light, with dark words.
+ */
+const GMAIL_NIGHT =
+  `u + .ym .ym-band{background-image:${solid(MIDNIGHT)} !important}` +
+  `u + .ym .ym-lit{background:#000000;mix-blend-mode:screen}` +
+  `u + .ym .ym-words{background:#000000;mix-blend-mode:difference}` +
+  // The numbers' box, darker by what the band adds to it: the same colour as elsewhere.
+  `u + .ym .ym-box{background:#0E0E14 !important}`;
 
 /** A web address in what was written, without the mark that ends the sentence or closes the quotes after it. */
 const ADDRESS = /(https?:\/\/[^\s<>"'«»“”،؛؟]*[^\s<>"'«»“”،؛؟.,;:!?)])/;
@@ -96,23 +116,23 @@ export function brandedMail(look: TeamMailLook, mail: { subject: string; text: s
   const company = companyLines(lang).map((l) => ltrSpans(escapeHtml(l)));
   const footer =
     `<tr><td align="center" style="padding:28px 12px 20px">${link(site, w.site)}${link(`${base}/dashboard`, w.dashboard)}${link(`${base}${localePath(lang, "/docs")}`, w.help)}</td></tr>` +
-    `<tr><td align="center" style="padding:0 20px 24px">${table("background:#1B1A35;border-radius:14px;max-width:380px", `<tr><td style="padding:4px 18px">${table("", numbers, `width="100%" dir="${dir}"`)}</td></tr>`)}</td></tr>` +
+    `<tr><td align="center" style="padding:0 20px 24px">${table("background:#1B1A35;border-radius:14px;max-width:380px", `<tr><td style="padding:4px 18px">${table("", numbers, `width="100%" dir="${dir}"`)}</td></tr>`, `class="ym-box" width="100%"`)}</td></tr>` +
     `<tr><td align="center" dir="${dir}" style="padding:0 24px 28px;font-size:11.5px;line-height:1.7;color:${MUTED}"><strong style="color:${IVORY};font-weight:600">${company[0]}</strong><br>${company.slice(1).join("<br>")}</td></tr>`;
 
   return (
-    `<!DOCTYPE html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>${escapeHtml(mail.subject)}</title></head>` +
-    `<body style="margin:0;padding:0;background:${IVORY}"><div style="display:none;max-height:0;overflow:hidden">${escapeHtml(oneLine(mail.text, 120))}</div>` +
+    `<!DOCTYPE html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="${KEEP_COLOURS}"><meta name="supported-color-schemes" content="${KEEP_COLOURS}"><title>${escapeHtml(mail.subject)}</title><style>:root{color-scheme:${KEEP_COLOURS}}</style><style>${GMAIL_NIGHT}</style></head>` +
+    `<body class="ym" style="margin:0;padding:0;background:${IVORY}"><div style="display:none;max-height:0;overflow:hidden">${escapeHtml(oneLine(mail.text, 120))}</div>` +
     table(
       `background:${IVORY};font-family:${FONT.replace(/"/g, "'")}`,
       `<tr><td align="center" style="padding:24px 12px">` +
         table(
           "max-width:600px;background:#FFFFFF;border-radius:20px;overflow:hidden",
-          `<tr><td align="center" bgcolor="${MIDNIGHT}" style="background:${MIDNIGHT};padding:32px 24px 26px;border-radius:20px 20px 0 0"><a href="${site}" style="text-decoration:none"><img src="${base}/email/yallapp-logo-reversed.png" width="136" height="44" alt="Yallapp" style="display:block;margin:0 auto;border:0;color:${IVORY};font-size:24px;font-weight:700"></a>` +
-            `<div style="width:40px;height:4px;border-radius:4px;background:${EMBER};margin:18px auto 0;font-size:0;line-height:0">&nbsp;</div></td></tr>` +
+          `<tr><td align="center" bgcolor="${MIDNIGHT}" style="background-color:${MIDNIGHT};background-image:${solid(MIDNIGHT)};padding:19px 24px 26px;border-radius:20px 20px 0 0"><a href="${site}" style="text-decoration:none"><img src="${base}/email/yallapp-logo-midnight.png" width="180" height="70" alt="Yallapp" style="display:block;margin:0 auto;border:0;color:${IVORY};font-size:24px;font-weight:700"></a>` +
+            `<div style="width:40px;height:4px;border-radius:4px;background-color:${EMBER};background-image:${solid(EMBER)};margin:5px auto 0;font-size:0;line-height:0">&nbsp;</div></td></tr>` +
             `<tr><td dir="${dir}" style="padding:34px 28px 12px;font-size:16px;line-height:1.75;color:${INK};text-align:${start}">${heading}${paragraphs}</td></tr>` +
             `<tr><td style="padding:4px 28px 32px">${signature}</td></tr>` +
             (mail.quoted ? `<tr><td style="padding:0 28px 32px;font-size:14px;line-height:1.6;color:#6E6A85">${mail.quoted}</td></tr>` : "") +
-            `<tr><td bgcolor="${MIDNIGHT}" style="background:${MIDNIGHT};border-radius:0 0 20px 20px">${table("", footer)}</td></tr>`,
+            `<tr><td class="ym-band" bgcolor="${MIDNIGHT}" style="background-color:${MIDNIGHT};border-radius:0 0 20px 20px"><div class="ym-lit"><div class="ym-words">${table("", footer)}</div></div></td></tr>`,
         ) +
         `</td></tr>`,
     ) +

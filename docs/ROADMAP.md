@@ -6202,6 +6202,7 @@ How it works:
 | [x] | 301.7 The stores' review notes (not sent), the contract, the documentation. What's new and the version wait for the release | `test_business_store.py`, redocly |
 | [ ] | 301.8 On the live site: that the server reaches port 993, and how long a check takes; Gmail, Yandex and Zoho with real accounts | |
 | [x] | 301.12 The look of an email the team sends from Yallapp's own addresses: the logo in the middle, the signature with WhatsApp, a footer with the three numbers and the company; Arabic, English and Turkish by the words written | `staff-mail.test.ts`, drawn from the real code on a phone and a computer; not yet seen in a real inbox |
+| [x] | 301.13 The team's email at night (the owner's pictures, 28 December): Gmail turned its colours around, so the logo's band became light and the logo on it couldn't be seen. Every email says `color-scheme: light only`, the one value Gmail's apps stop for, so it looks the same day and night; Apple Mail keeps the night colours of the emails that have them. In the team's email, a Gmail that turns colours around all the same keeps both bands Midnight with light words, and the logo carries its own band | `staff-mail.test.ts`, the email drawn with its colours turned as in the owner's picture; Gmail itself: not tried yet |
 
 ## Phase 302: Yallapp Courier's new design
 

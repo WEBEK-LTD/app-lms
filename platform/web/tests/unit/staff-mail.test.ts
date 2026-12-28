@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { whatsappLines } from "@/lib/contact-lines";
 import { newId } from "@/lib/crypto/tokens";
@@ -302,7 +303,7 @@ describe("301.12 Yallapp's look on what the team sends", () => {
   it("dresses an email from Yallapp's own address only", async () => {
     const ours = await add({ address: "info@yallapp.com.tr", signature: "Yallapp Team" });
     await sendEmail(deps(), ours, { id: "u2" }, input({ brand }));
-    expect(plain(server.sent.at(-1)!.raw)).toContain("https://yallapp.test/email/yallapp-logo-reversed.png");
+    expect(plain(server.sent.at(-1)!.raw)).toContain("https://yallapp.test/email/yallapp-logo-midnight.png");
     const theirs = await add({ address: "hello@company.test" });
     await sendEmail(deps(), theirs, { id: "u2" }, input({ brand, sendKey: "5b0c1d52-0000-4000-8000-000000000002" }));
     expect(plain(server.sent.at(-1)!.raw)).not.toContain("yallapp-logo");
@@ -314,11 +315,25 @@ describe("301.12 Yallapp's look on what the team sends", () => {
       const html = of(text);
       expect(html).toContain(`<html lang="${lang}" dir="${dir}">`);
       expect(html).toContain(words);
-      expect(html).toMatch(/<td align="center"[^>]*><a [^>]*><img [^>]*yallapp-logo-reversed\.png"[^>]*margin:0 auto/);
+      expect(html).toMatch(/<td align="center"[^>]*><a [^>]*><img [^>]*yallapp-logo-midnight\.png"[^>]*margin:0 auto/);
       expect(html).toContain("YALLAPP LTD");
       expect(html).toContain("https://wa.me/201042560010");
     }
     expect(of("أهلًا")).toContain('href="https://yallapp.test/ar"');
+  });
+
+  it("301.13 keeps its colours at night, and its bands where a Gmail turns colours around all the same", () => {
+    const html = composeBody({ text: "Hi", signature: "Yallapp Team", quote: null, forward: null, look: look() }).html;
+    // The one value Gmail reads.
+    expect(html).toContain('<meta name="color-scheme" content="light only">');
+    // The logo's band is a picture of its colour, for a Gmail that drops styles too; the logo carries it as well.
+    expect(html).toMatch(/<td align="center" bgcolor="#0E0D24" style="background-color:#0E0D24;background-image:linear-gradient\(#0E0D24,#0E0D24\)/);
+    // The footer's band and its words change together, in styles only Gmail takes; elsewhere it is as it was.
+    expect(html).toContain('<body class="ym"');
+    expect(html).toMatch(/<td class="ym-band" bgcolor="#0E0D24" style="background-color:#0E0D24;border-radius[^"]*"><div class="ym-lit"><div class="ym-words">/);
+    const styles = [...html.matchAll(/<style>([^<]*)<\/style>/g)].map((m) => m[1]!).join("");
+    for (const rule of styles.split("}").filter((r) => r.includes(".ym"))) expect(rule).toMatch(/^u \+ \.ym \./);
+    expect(existsSync("public/email/yallapp-logo-midnight.png")).toBe(true);
   });
 
   it("opens a new email with its subject, and an answer with the words", () => {
