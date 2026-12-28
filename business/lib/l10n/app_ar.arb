@@ -1615,6 +1615,7 @@
   "tmFrom": "من",
   "tmToField": "إلى",
   "tmCc": "نسخة",
+  "tmHiddenCopy": "نسخة مخفية: {names}",
   "tmBcc": "نسخة مخفية",
   "tmAddCopy": "إضافة نسخة",
   "tmAddressesHint": "أكثر من عنوان: افصل بينها بفاصلة",

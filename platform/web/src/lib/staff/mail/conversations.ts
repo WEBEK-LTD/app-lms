@@ -171,7 +171,7 @@ export async function sendEmail(deps: MailDeps, mailbox: Mailbox, person: { id: 
     references: references.length ? references : null,
     from,
     to: input.to,
-    cc: [...input.cc, ...input.bcc],
+    cc: [...input.cc, ...input.bcc.map((a) => ({ ...a, hidden: true as const }))],
     replyTo: null,
     subject,
     text: body.own,

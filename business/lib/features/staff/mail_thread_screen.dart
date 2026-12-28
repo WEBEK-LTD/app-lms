@@ -392,6 +392,8 @@ class _MessageCard extends ConsumerWidget {
                               isolate(m.from.address),
                             l10n.tmTo(names(m.to)),
                             if (m.cc.isNotEmpty) l10n.tmCopy(names(m.cc)),
+                            if (m.bcc.isNotEmpty)
+                              l10n.tmHiddenCopy(names(m.bcc)),
                             context.dateTime(m.at),
                           ].join('\n'),
                           style: text.bodySmall?.copyWith(color: c.ink2),

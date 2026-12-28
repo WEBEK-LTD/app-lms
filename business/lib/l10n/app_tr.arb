@@ -1615,6 +1615,7 @@
   "tmFrom": "Kimden",
   "tmToField": "Kime",
   "tmCc": "Bilgi",
+  "tmHiddenCopy": "Gizli bilgi: {names}",
   "tmBcc": "Gizli bilgi",
   "tmAddCopy": "Bilgi ekle",
   "tmAddressesHint": "Birden çok: aralarına virgül koyun",

@@ -40,6 +40,8 @@ export type StaffDevicePatch = Partial<Pick<StaffDevice, "name" | "appVersion" |
 export interface MailAddress {
   name: string;
   address: string;
+  /** Among the copies of an email of ours (or a draft): a hidden one (Bcc). Shown to the team as that, never put in an answer. */
+  hidden?: true;
 }
 
 export interface MailAttachmentInfo {

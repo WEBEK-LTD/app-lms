@@ -270,6 +270,8 @@ describe("answering", () => {
     await sendEmail(deps(), m, { id: "u2" }, input({ bcc: [{ name: "", address: "hidden@company.test" }] }));
     expect(server.sent[0]!.to).toContain("hidden@company.test");
     expect(server.sent[0]!.raw).not.toContain("hidden@company.test");
+    const [sent] = (await staff.listThreads({ mailboxIds: [m.id], folder: "sent", offset: 0, limit: 10 })).items;
+    expect((await staff.listMessages(sent!.id)).at(-1)!.cc).toEqual([{ name: "", address: "hidden@company.test", hidden: true }]);
   });
 
   it("forwards with the attachments read from the server", async () => {

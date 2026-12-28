@@ -250,7 +250,11 @@ async function messageOf(ctx: StaffContext, id: unknown): Promise<{ message: Mai
   return { message, mailbox: (await threadOf(ctx, message.threadId)).mailbox };
 }
 
-const draftJson = (d: MailDraft) => ({ id: d.id, mailbox_id: d.mailboxId, thread_id: d.threadId, to: d.to, cc: d.cc, subject: d.subject, text: d.text, updated_at: d.updatedAt.toISOString() });
+const plain = ({ name, address }: MailAddress) => ({ name, address });
+/** The copies everyone saw, and the hidden ones apart: an answer to all takes only the first. */
+const copiesJson = (cc: MailAddress[]) => ({ cc: cc.filter((a) => !a.hidden).map(plain), bcc: cc.filter((a) => a.hidden).map(plain) });
+
+const draftJson = (d: MailDraft) => ({ id: d.id, mailbox_id: d.mailboxId, thread_id: d.threadId, to: d.to, ...copiesJson(d.cc), subject: d.subject, text: d.text, updated_at: d.updatedAt.toISOString() });
 
 /** Someone counts as writing while their draft changed in the last minutes. */
 const WRITING_MS = 10 * 60_000;
@@ -269,7 +273,7 @@ async function conversation(ctx: StaffContext, threadId: string): Promise<OwnerR
       direction: m.direction,
       from: m.from,
       to: m.to,
-      cc: m.cc,
+      ...copiesJson(m.cc),
       reply_to: m.replyTo ?? [],
       subject: m.subject,
       text: m.text,
@@ -472,7 +476,7 @@ export async function saveDraft(ctx: StaffContext, params: Record<string, string
     userId: ctx.user.id,
     threadId: answered?.thread.id ?? null,
     to: addresses(body.to, "to", {}).slice(0, RECIPIENTS_MAX),
-    cc: addresses(body.cc, "cc", {}).slice(0, RECIPIENTS_MAX),
+    cc: [...addresses(body.cc, "cc", {}), ...addresses(body.bcc, "bcc", {}).map((a) => ({ ...a, hidden: true as const }))].slice(0, RECIPIENTS_MAX),
     subject: oneLine(textOf(body.subject), 500),
     text: textOf(body.text).slice(0, TEXT_LIMIT),
     updatedAt: ctx.deps.now,

@@ -12,6 +12,8 @@ import 'package:yallapp_business/core/session.dart';
 import 'package:yallapp_business/core/theme/icons.dart';
 import 'package:yallapp_business/core/widgets/l10n.dart';
 
+import 'package:yallapp_business/features/staff/compose_screen.dart';
+
 import '../support/nav.dart';
 import '../support/test_app.dart';
 
@@ -302,6 +304,30 @@ void main() {
       expect(find.text('Continue your answer'), findsOneWidget);
       await tapOn(tester, find.text('Continue your answer'));
       expect(find.text('Hello Mona'), findsOneWidget);
+    });
+
+    test('an answer to everyone never names the hidden copies', () {
+      final box = FakeStaffApi().boxes.first;
+      final ours = MailMessage(
+        id: 'x',
+        incoming: false,
+        from: MailAddress(box.address),
+        to: const [MailAddress('mona@flowers.example')],
+        cc: const [MailAddress('seen@flowers.example')],
+        bcc: const [MailAddress('hidden@company.example')],
+        replyTo: const [],
+        subject: '',
+        text: '',
+        rtl: false,
+        html: false,
+        cut: false,
+        attachments: const [],
+        at: DateTime(2026),
+      );
+      expect(ComposeStart.everyone(ours, box), [
+        'mona@flowers.example',
+        'seen@flowers.example',
+      ]);
     });
 
     testWidgets('a wrong address is said before sending', (tester) async {

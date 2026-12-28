@@ -3506,6 +3506,14 @@
   "tmFrom": "From",
   "tmToField": "To",
   "tmCc": "Copy",
+  "tmHiddenCopy": "Hidden copy: {names}",
+  "@tmHiddenCopy": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "tmBcc": "Hidden copy",
   "tmAddCopy": "Add Cc",
   "tmAddressesHint": "Several: put a comma between them",

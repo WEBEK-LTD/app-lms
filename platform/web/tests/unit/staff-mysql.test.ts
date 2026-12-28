@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { createPool, MysqlStore } from "@/lib/data/mysql";
 import { runRekey } from "@/lib/jobs/rekey";
@@ -79,9 +79,11 @@ describe.skipIf(!url)("301 the team's store on MySQL", () => {
     const user = await person();
     const server = new FakeMailServer();
     const m = await addMailbox(server.deps(staff, () => new Date()), boxInput(), { userId: user.id, email: user.email, personal: true });
-    const next = withOldKeys(Buffer.alloc(32, 9), [KEY]);
+    // A key of its own each run: the job remembers the one it finished.
+    const fresh = randomBytes(32);
+    const next = withOldKeys(fresh, [KEY]);
     for (let i = 0; i < 20; i++) if ((await runRekey(store, next, { budgetMs: 2_000 }))?.done !== false) break;
-    const alone = { ...server.deps(staff, () => new Date()), key: Buffer.alloc(32, 9) };
+    const alone = { ...server.deps(staff, () => new Date()), key: fresh };
     expect((await checkMailbox(alone, m.id))!.ok).toBe(true);
     await staff.deleteMailbox(m.id);
   });

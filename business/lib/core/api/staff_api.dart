@@ -88,6 +88,7 @@ abstract class StaffApi {
     String? threadId,
     List<String> to = const [],
     List<String> cc = const [],
+    List<String> bcc = const [],
     String subject = '',
     String text = '',
   });
@@ -415,6 +416,7 @@ class HttpStaffApi implements StaffApi {
     String? threadId,
     List<String> to = const [],
     List<String> cc = const [],
+    List<String> bcc = const [],
     String subject = '',
     String text = '',
   }) => _ask(
@@ -425,6 +427,7 @@ class HttpStaffApi implements StaffApi {
       'thread_id': ?threadId,
       'to': to,
       'cc': cc,
+      'bcc': bcc,
       'subject': subject,
       'text': text,
     },

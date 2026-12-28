@@ -5461,6 +5461,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tmCc => 'نسخة';
 
   @override
+  String tmHiddenCopy(String names) {
+    return 'نسخة مخفية: $names';
+  }
+
+  @override
   String get tmBcc => 'نسخة مخفية';
 
   @override

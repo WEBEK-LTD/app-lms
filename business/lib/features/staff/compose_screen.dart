@@ -95,6 +95,7 @@ class _ComposeState extends ConsumerState<ComposeScreen> {
     if (draft != null) {
       _to.text = draft.to.map((a) => a.address).join(', ');
       _cc.text = draft.cc.map((a) => a.address).join(', ');
+      _bcc.text = draft.bcc.map((a) => a.address).join(', ');
       _subject.text = draft.subject;
       _text.text = draft.text;
     } else if (answered != null) {
@@ -111,8 +112,8 @@ class _ComposeState extends ConsumerState<ComposeScreen> {
     } else if (s.forwards case final m?) {
       _subject.text = _prefixed('Fwd:', m.subject);
     }
-    _copies = _cc.text.isNotEmpty;
-    for (final c in [_to, _cc, _subject, _text]) {
+    _copies = _cc.text.isNotEmpty || _bcc.text.isNotEmpty;
+    for (final c in [_to, _cc, _bcc, _subject, _text]) {
       c.addListener(_changed);
     }
   }
@@ -153,6 +154,7 @@ class _ComposeState extends ConsumerState<ComposeScreen> {
             threadId: widget.start.conversation?.thread.id,
             to: typedAddresses(_to.text),
             cc: typedAddresses(_cc.text),
+            bcc: typedAddresses(_bcc.text),
             subject: _subject.text,
             text: _text.text,
           );

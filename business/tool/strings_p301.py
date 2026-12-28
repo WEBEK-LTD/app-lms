@@ -165,6 +165,7 @@ S = [
 ("tmFrom", "From", "من", "Kimden"),
 ("tmToField", "To", "إلى", "Kime"),
 ("tmCc", "Copy", "نسخة", "Bilgi"),
+("tmHiddenCopy", "Hidden copy: {names}", "نسخة مخفية: {names}", "Gizli bilgi: {names}"),
 ("tmBcc", "Hidden copy", "نسخة مخفية", "Gizli bilgi"),
 ("tmAddCopy", "Add Cc", "إضافة نسخة", "Bilgi ekle"),
 ("tmAddressesHint", "Several: put a comma between them", "أكثر من عنوان: افصل بينها بفاصلة", "Birden çok: aralarına virgül koyun"),

@@ -5496,6 +5496,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tmCc => 'Bilgi';
 
   @override
+  String tmHiddenCopy(String names) {
+    return 'Gizli bilgi: $names';
+  }
+
+  @override
   String get tmBcc => 'Gizli bilgi';
 
   @override

@@ -6144,7 +6144,7 @@ How it works:
 | [x] | 301.2 The minute job: every mailbox on its own, a broken one never holds the others, a refused password stops the tries; pushes | `staff-mail.test.ts`, `staff-api.test.ts` |
 | [x] | 301.3 Admin › Mailboxes on the website: add, test, who uses which, turn off, remove; a personal mailbox | `staff-api.test.ts`, seen on a local site with sample mailboxes |
 | [x] | 301.4 The team's sign-in and its API: home, clients, payments, builds, publishing, alerts, calls, reviews, mail | `staff-api.test.ts`, checked against `docs/api/owner.yaml` |
-| [ ] | 301.5 The app: the team's sign-in and switch, home, lists and details | |
-| [ ] | 301.6 The app: the inbox, a conversation, writing, mailboxes, templates, notifications | |
-| [ ] | 301.7 The stores' review notes and listing, the contract, the documentation | |
+| [x] | 301.5 The app: the team's sign-in and switch, home, lists and details | `phase301_team_test.dart`, `phase301_shots_test.dart`; the app's client against a local site |
+| [x] | 301.6 The app: the inbox, a conversation, writing, mailboxes, templates, notifications | the same; not yet on a real phone |
+| [x] | 301.7 The stores' review notes (not sent), the contract, the documentation. What's new and the version wait for the release | `test_business_store.py`, redocly |
 | [ ] | 301.8 On the live site: that the server reaches port 993, and how long a check takes; Gmail, Yandex and Zoho with real accounts | |

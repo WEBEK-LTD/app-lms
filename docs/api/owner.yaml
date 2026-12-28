@@ -9453,13 +9453,14 @@ components:
 
     StaffEmail:
       type: object
-      required: [id, direction, from, to, cc, reply_to, subject, text, rtl, html, cut, attachments, seen, sent_by, state, at]
+      required: [id, direction, from, to, cc, bcc, reply_to, subject, text, rtl, html, cut, attachments, seen, sent_by, state, at]
       properties:
         id: { type: string }
         direction: { type: string, enum: [in, out] }
         from: { $ref: '#/components/schemas/StaffMailAddress' }
         to: { type: array, items: { $ref: '#/components/schemas/StaffMailAddress' } }
         cc: { type: array, items: { $ref: '#/components/schemas/StaffMailAddress' } }
+        bcc: { type: array, items: { $ref: '#/components/schemas/StaffMailAddress' }, description: 'The hidden copies of an email the team sent. Never put them in an answer.' }
         reply_to: { type: array, items: { $ref: '#/components/schemas/StaffMailAddress' } }
         subject: { type: string }
         text: { type: string }
@@ -9538,13 +9539,14 @@ components:
 
     StaffDraft:
       type: object
-      required: [id, mailbox_id, thread_id, to, cc, subject, text, updated_at]
+      required: [id, mailbox_id, thread_id, to, cc, bcc, subject, text, updated_at]
       properties:
         id: { type: string }
         mailbox_id: { type: string }
         thread_id: { type: [string, 'null'] }
         to: { type: array, items: { $ref: '#/components/schemas/StaffMailAddress' } }
         cc: { type: array, items: { $ref: '#/components/schemas/StaffMailAddress' } }
+        bcc: { type: array, items: { $ref: '#/components/schemas/StaffMailAddress' } }
         subject: { type: string }
         text: { type: string }
         updated_at: { type: string, format: date-time }
@@ -9556,6 +9558,7 @@ components:
         thread_id: { type: string }
         to: { type: array, items: { type: string } }
         cc: { type: array, items: { type: string } }
+        bcc: { type: array, items: { type: string } }
         subject: { type: string }
         text: { type: string }
 

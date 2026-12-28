@@ -5490,6 +5490,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tmCc => 'Copy';
 
   @override
+  String tmHiddenCopy(String names) {
+    return 'Hidden copy: $names';
+  }
+
+  @override
   String get tmBcc => 'Hidden copy';
 
   @override

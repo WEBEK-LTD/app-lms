@@ -962,6 +962,7 @@ class MailMessage {
     required this.from,
     required this.to,
     required this.cc,
+    this.bcc = const [],
     required this.replyTo,
     required this.subject,
     required this.text,
@@ -980,6 +981,7 @@ class MailMessage {
     from: MailAddress.fromJson(asJson(json['from'])),
     to: listOf(json, 'to', MailAddress.fromJson),
     cc: listOf(json, 'cc', MailAddress.fromJson),
+    bcc: listOf(json, 'bcc', MailAddress.fromJson),
     replyTo: listOf(json, 'reply_to', MailAddress.fromJson),
     subject: str(json, 'subject'),
     text: str(json, 'text'),
@@ -997,6 +999,9 @@ class MailMessage {
   final MailAddress from;
   final List<MailAddress> to;
   final List<MailAddress> cc;
+
+  /// The hidden copies of one we sent: never in an answer.
+  final List<MailAddress> bcc;
   final List<MailAddress> replyTo;
   final String subject;
   final String text;
@@ -1019,6 +1024,7 @@ class MailDraft {
     required this.mailboxId,
     required this.to,
     required this.cc,
+    this.bcc = const [],
     required this.subject,
     required this.text,
     required this.updatedAt,
@@ -1031,6 +1037,7 @@ class MailDraft {
     threadId: optStr(json, 'thread_id'),
     to: listOf(json, 'to', MailAddress.fromJson),
     cc: listOf(json, 'cc', MailAddress.fromJson),
+    bcc: listOf(json, 'bcc', MailAddress.fromJson),
     subject: str(json, 'subject'),
     text: str(json, 'text'),
     updatedAt: date(json, 'updated_at'),
@@ -1041,6 +1048,7 @@ class MailDraft {
   final String? threadId;
   final List<MailAddress> to;
   final List<MailAddress> cc;
+  final List<MailAddress> bcc;
   final String subject;
   final String text;
   final DateTime updatedAt;

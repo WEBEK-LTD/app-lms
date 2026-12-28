@@ -9790,6 +9790,12 @@ abstract class AppLocalizations {
   /// **'Copy'**
   String get tmCc;
 
+  /// No description provided for @tmHiddenCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden copy: {names}'**
+  String tmHiddenCopy(String names);
+
   /// No description provided for @tmBcc.
   ///
   /// In en, this message translates to:

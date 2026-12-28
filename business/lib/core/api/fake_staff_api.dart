@@ -1330,6 +1330,7 @@ class FakeStaffApi implements StaffApi {
     String? threadId,
     List<String> to = const [],
     List<String> cc = const [],
+    List<String> bcc = const [],
     String subject = '',
     String text = '',
   }) async {
@@ -1343,6 +1344,7 @@ class FakeStaffApi implements StaffApi {
           threadId: threadId,
           to: [for (final a in to) MailAddress(a)],
           cc: [for (final a in cc) MailAddress(a)],
+          bcc: [for (final a in bcc) MailAddress(a)],
           subject: subject,
           text: text,
           updatedAt: DateTime.now(),
