@@ -11,7 +11,7 @@ import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
 import { isBuiltInLanguage, isRtl, localeInfo } from "@/lib/i18n/locales";
 import { contentRows, interfaceRows, progress } from "@/lib/i18n/translations";
-import { alsoByYallapp } from "@/lib/pages/language-switch";
+import { alsoByYallapp, ownStrings } from "@/lib/pages/language-switch";
 import { hasUnpublishedChanges, loadLayout } from "@/lib/pages/layout";
 import { draftPreviewSupported } from "@/lib/preview/config";
 import { lowestPlanWith } from "@/lib/plans";
@@ -55,9 +55,9 @@ export default async function LanguagesPage({ searchParams }: PageProps<"/dashbo
   const asked = typeof params.lang === "string" ? params.lang : null;
   // The first language to translate: the one asked for, else the first besides the default.
   const lang = asked && languages.available.includes(asked) ? asked : (languages.available.find((l) => l !== languages.default) ?? languages.default);
-  const rows = [...contentRows(draft, lang), ...interfaceRows(draft, lang, dashLang)];
+  const rows = [...contentRows(draft, lang), ...ownStrings(app, lang, interfaceRows(draft, lang, dashLang))];
   const summaries = languages.available.map((code) => {
-    const p = progress([...contentRows(draft, code), ...interfaceRows(draft, code)]);
+    const p = progress([...contentRows(draft, code), ...ownStrings(app, code, interfaceRows(draft, code))]);
     return { code, name: languageName(code), nativeName: localeInfo(code)?.nativeName ?? code, done: p.done, total: p.total };
   });
   const hosted = draftPreviewSupported(app);
