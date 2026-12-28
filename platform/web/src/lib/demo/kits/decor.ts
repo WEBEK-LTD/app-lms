@@ -141,12 +141,12 @@ export const DECOR_KIT: ShopKit = {
   categories: CATEGORIES,
   products: PRODUCTS,
   // The weekend's offers: the bowls, the floor lamp and the sage vases a fifth off for 30 hours (made again each day), 20 at that price and 9 gone.
-  flashSale: { title: "Weekend offers", titles: { ar: "عروض نهاية الأسبوع", tr: "Hafta sonu fırsatları" }, percent: 20, hours: 30, limit: 20, sold: 9, skus: ["DC-401", "DC-501", "DC-216"] },
+  flashSale: { title: "Weekend offers", titles: { ar: "عروض نهاية الأسبوع", tr: "Hafta sonu fırsatları", fr: "Les offres du week-end" }, percent: 20, hours: 30, limit: 20, sold: 9, skus: ["DC-401", "DC-501", "DC-216"] },
   // 10% off a first order from 300 SAR.
   coupon: { code: "SAKAN10", percent: 10, minOrderCents: 300_00 },
   commerce: {
     returnDays: 14,
     // The card message with Yallapp's beginnings to tap; the usual checkout (a gift is wrapped with its card, sent to the buyer's address).
-    gifts: { checkout: "standard", message: true, maxLength: 300, starters: giftBeginningsIn("en"), starterTexts: { ar: giftBeginningsIn("ar"), tr: giftBeginningsIn("tr") }, recipient: false, anonymous: false },
+    gifts: { checkout: "standard", message: true, maxLength: 300, starters: giftBeginningsIn("en"), starterTexts: { ar: giftBeginningsIn("ar"), tr: giftBeginningsIn("tr"), fr: giftBeginningsIn("fr") }, recipient: false, anonymous: false },
   },
 };

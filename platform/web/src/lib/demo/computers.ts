@@ -27,7 +27,7 @@ export const COMPUTERS_FREE_SHIPPING_OVER_CENTS = 300_00;
 export const COMPUTERS_COMMERCE: Pick<CatalogSettings, "returnDays"> = { returnDays: 14 };
 
 /** The hour deals: a few parts and accessories a share off for a little over a day (made again each day by the daily job), 40 at that price and 29 gone. */
-export const COMPUTERS_FLASH_SALE = { title: "Hour deals", titles: { ar: "صفقات الساعة", tr: "Saatin fırsatları" }, percent: 20, hours: 26, limit: 40, sold: 29, skus: ["PC-421", "PC-441", "PC-451", "PC-601"] } as const;
+export const COMPUTERS_FLASH_SALE = { title: "Hour deals", titles: { ar: "صفقات الساعة", tr: "Saatin fırsatları", fr: "Les offres de l'heure" }, percent: 20, hours: 26, limit: 40, sold: 29, skus: ["PC-421", "PC-441", "PC-451", "PC-601"] } as const;
 
 /** The code shown in the app: 10% off a first order from 1,000 SAR. */
 export const COMPUTERS_COUPON = { code: "NAWAH10", percent: 10, minOrderCents: 1000_00 } as const;

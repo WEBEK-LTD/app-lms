@@ -19,6 +19,7 @@ import { FLOWER_PRODUCTS_FR } from "@/lib/i18n/builtin/flowers-fr";
 import { customerLang } from "@/lib/i18n/customer-lang";
 import { checkTranslation } from "@/lib/i18n/icu";
 import { languageList, stringPack } from "@/lib/i18n/packs";
+import { interfaceRows, progress } from "@/lib/i18n/translations";
 import { withBuiltInTexts } from "@/lib/pages/builtin";
 import { BUILT_IN_APP_DEFAULTS, defaultLayout } from "@/lib/pages/defaults";
 import { withFrenchScreens } from "@/lib/pages/french";
@@ -81,17 +82,15 @@ function texts(layout: Layout) {
 describe("304 the app's own strings in French", () => {
   const french = APP_STRINGS.filter((s) => s.fr);
 
-  it("keep their placeholders and plurals, and French spacing", () => {
-    expect(french.length).toBeGreaterThan(1300);
+  it("are all in French, keep their placeholders and plurals, and French spacing", () => {
+    expect(APP_STRINGS.filter((s) => !s.fr).map((s) => s.key)).toEqual([]);
     for (const s of french) {
       expect(checkTranslation(s.en, s.fr!, s.placeholders ?? {}).errors, s.key).toEqual([]);
       expect(s.fr!, s.key).not.toMatch(/[^\s\u00a0\u202f?!(«][?!]|\.\.\.|’|marketplace/i);
     }
   });
 
-  it("have every string of the cart, the checkout, the gift, the bouquet and signing in", () => {
-    const missing = APP_STRINGS.filter((s) => /^(cart|checkout|gift|bouquet|signIn|order[A-Z]|settings|language|tab(Home|Shop|Cart|Account))/.test(s.key) && !s.fr && !/^(signInToTrack|cartReplace|checkoutButton)/.test(s.key)).map((s) => s.key);
-    expect(missing).toEqual([]);
+  it("name things as a French shop does", () => {
     const string = (key: string) => APP_STRINGS.find((s) => s.key === key)?.fr;
     expect(string("languageName")).toBe("Français");
     expect(string("tabCart")).toBe("Panier");
@@ -158,6 +157,11 @@ describe("304 the flower shop's pages in French", () => {
     expect(withFrenchScreens(demoStudioScreens("flowers", "https://yallapp.test"), ["en"]).sign_in?.title.fr).toBeUndefined();
     for (const name of [...FLOWER_CATEGORIES, ...FLOWER_SIZES]) expect(builtInText(name, "fr"), name).not.toBeNull();
     expect(Object.keys(FLOWER_PRODUCTS_FR).sort()).toEqual(FLOWER_PRODUCTS.map((p) => p.sku).sort());
+  });
+
+  it("has every word Studio writes into an app, of every kind", () => {
+    const missing = Object.values(APP_WORDS.en).filter((w) => /\p{L}/u.test(w.replaceAll("{app}", "")) && builtInText(w, "fr") === null);
+    expect([...new Set(missing)]).toEqual([]);
   });
 
   it("keeps the placeholders and the HTML of every page text and message", () => {

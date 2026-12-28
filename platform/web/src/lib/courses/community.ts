@@ -1,5 +1,5 @@
-import type { Lang } from "@/i18n/config";
-import { appLang } from "../bookings/reschedule";
+import type { CustomerLang } from "../i18n/customer-lang";
+import { appCustomerLang as appLang } from "../bookings/reschedule";
 import type { DataStore } from "../data/store";
 import type { App, Course, CourseAnswer, CourseQuestion, CourseQuestionStatus, CourseReview } from "../data/types";
 import { NOTIFICATION_BODY_MAX, NOTIFICATION_TITLE_MAX } from "../hosted/notify";
@@ -58,12 +58,14 @@ export function ratingSummary(rows: { courseId: number; rating: number; count: n
 }
 
 /** What the student reads when the business answers, in the app's language. */
-export function answeredMessage(lang: Lang, courseTitle: string, text: string): { title: string; body: string } {
+export function answeredMessage(lang: CustomerLang, courseTitle: string, text: string): { title: string; body: string } {
   switch (lang) {
     case "ar":
       return { title: "وصلتك إجابة على سؤالك", body: `${courseTitle}: ${text}` };
     case "tr":
       return { title: "Sorunuz yanıtlandı", body: `${courseTitle}: ${text}` };
+    case "fr":
+      return { title: "Réponse à votre question", body: `${courseTitle} : ${text}` };
     default:
       return { title: "Your question was answered", body: `${courseTitle}: ${text}` };
   }

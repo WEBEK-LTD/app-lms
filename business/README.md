@@ -86,7 +86,7 @@ goes to the Firebase project (LAUNCH-CHECKLIST 7l).
 | `lib/core/session.dart` | Sign in, the biometric lock, pending/suspended states, the app switcher's choice, the language |
 | `lib/core/routing/` | Routes for every screen; the redirect from the session; pushes' deep links |
 | `lib/features/` | One folder per screen group: auth, account, today, orders (and Kitchen mode), appointments, events (and the scanner), donations, catalog, media, inbox, users, stats, notify, preview, builds, more; 125 food, shipments, rides, market, school, prime, vip, launch (the opening) and studio (their shared pieces) |
-| `lib/l10n/` | `app_{en,ar,tr}.arb`, written by `tool/build_arb.py` from `tool/strings_*.py` (one row per string in the three languages; Phase 61's in `strings_d.py`, Phase 60's in `strings_e.py`, Phase 63's in `strings_f.py`, Phase 64's in `strings_g.py`, Phase 64b's in `strings_h.py`, Phase 125's in `strings_p125.py`), then `flutter gen-l10n` |
+| `lib/l10n/` | `app_{en,ar,tr}.arb`, written by `tool/build_arb.py` from `tool/strings_*.py` (one row per string in the three languages; the French, `app_fr.arb`, is written by hand and `test/unit/strings_test.dart` says what it misses; Phase 61's in `strings_d.py`, Phase 60's in `strings_e.py`, Phase 63's in `strings_f.py`, Phase 64's in `strings_g.py`, Phase 64b's in `strings_h.py`, Phase 125's in `strings_p125.py`), then `flutter gen-l10n` |
 
 Roadmap 61 added the dark theme (Settings › Appearance: the phone's setting,
 light or dark, kept on the phone; colors from `YbColors` in

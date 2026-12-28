@@ -78,7 +78,7 @@ const _screens = {
 };
 
 void main() {
-  for (final language in ['en', 'ar', 'tr']) {
+  for (final language in ['en', 'ar', 'tr', 'fr']) {
     for (final theme in [ThemeMode.light, ThemeMode.dark]) {
       final mode = theme == ThemeMode.dark ? 'dark' : 'light';
       for (final MapEntry(key: name, value: location) in _screens.entries) {

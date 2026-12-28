@@ -6258,8 +6258,8 @@ TestFlight; publishing stays a click in the consoles.
 ## Phase 304: French
 
 The owner (28 December): every app in French, then the next language they
-pick. Leqaa and Kech Flora first; the other apps are translated on a branch
-and wait for the owner's word. And a language button on the sign-in screen
+pick. Leqaa and Kech Flora first; the other apps on a branch until the owner's
+word, given the same day. And a language button on the sign-in screen
 and in the home's header, in the flower shop's apps only.
 
 | | Step | Checks |
@@ -6270,8 +6270,11 @@ and in the home's header, in the flower shop's apps only.
 | [x] | 304.4 Leqaa's bouquets in French, and French fields beside Arabic and Turkish on the dashboard's products and categories | `leqaa-flowers.test.ts` |
 | [x] | 304.5 The language button: in look A's top row, look B's header and on the sign-in screen, in light, dark and right to left. An app built before opens Settings from the home's button; the sign-in's needs a new build | `phase304_language_switch_test.dart`, `french.test.ts` |
 | [ ] | 304.6 For the owner: French added to Kech Flora on Dashboard › Languages, its products' French names, Refresh on Leqaa's demo app, and the next builds of both | the owner |
-| [ ] | 304.7 The other kinds of apps, on a branch until the owner says so | |
-| [ ] | 304.8 The receipts (PDF), the app's download page and its account deletion emails in French | |
+| [x] | 304.7 Every other kind of app, the owner's word on 28 December: all 3,910 strings of the app (Yallapp Courier's too), every page text, message and Studio word, the pushes, receipts and customers' emails and the app's download page. The tests ask for French wherever they ask for Arabic and Turkish | `translations.test.ts`, `french.test.ts`, `languages_test.dart` |
+| [x] | 304.8 The demo apps in French: 397 products with their descriptions, choices, facts, categories, sales and card beginnings (`lib/demo/french.ts`); a demo made before has them after Refresh | `phase228-7-demo-polish.test.ts` |
+| [x] | 304.9 Yallapp Business and Yallapp Community in French (1,770 and 510 strings), a choice of the phone's: the dashboard, the website and the community have no French, so what they write there is in English and the account keeps its language | `strings_test.dart`, `publishing_more_test.dart`, `settings_test.dart` |
+| [ ] | 304.10 New builds for the strings kept in the apps themselves (Yallapp Business, Yallapp Community, Yallapp Courier, and an app opened offline before its first pack), when the owner asks for them | the owner |
+| [ ] | 304.11 Still in English or another of the three: the donation, refund, shipped and account deletion emails, the home-screen widget of Yallapp Business | |
 
 ## Phase 305: A new order rings with the sound chosen in Yallapp Business
 

@@ -12,11 +12,6 @@ export '../../l10n/app_localizations.dart';
 /// Interface languages the app ships (`Config.languages` codes).
 const supportedLanguages = Languages.shippedLanguages;
 
-/// 304 The ones with every string: what an app starts in before it knows its
-/// languages, and Yallapp Courier, which has no server to say. French has
-/// the shops' strings so far.
-const startLanguages = ['en', 'ar', 'tr'];
-
 extension L10nContext on BuildContext {
   /// The interface strings in the language in use.
   AppLocalizations get l10n => AppLocalizations.of(this);

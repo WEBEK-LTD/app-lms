@@ -1,6 +1,7 @@
 import { catalogSettings } from "../catalog/settings";
 import type { DataStore } from "../data/store";
 import type { App } from "../data/types";
+import { withFrenchName } from "./french";
 import { CLOTHES_PRODUCT_NAMES, namedTranslations } from "./product-names";
 import { unchanged } from "./rows";
 import { priceFor, type EntryDeps } from "./entries";
@@ -26,13 +27,13 @@ export async function demoClothesProducts(deps: EntryDeps, app: App): Promise<vo
   for (const main of CLOTHES_CATEGORIES) {
     wanted.add(main.name);
     const found = categories.find((c) => c.name === main.name);
-    const mainId = found ? found.id : (await store.createCatalogCategory({ appId: app.id, name: main.name, names: { ...main.names }, now, ...marked })).id;
+    const mainId = found ? found.id : (await store.createCatalogCategory({ appId: app.id, name: main.name, names: withFrenchName(main.name, main.names), now, ...marked })).id;
     if (found && found.parentId) await store.setCatalogCategoryParent(app.id, found.id, null);
     categoryIds.set(main.name, mainId);
     for (const sub of main.subs) {
       wanted.add(sub.name);
       const had = categories.find((c) => c.name === sub.name);
-      const subId = had ? had.id : (await store.createCatalogCategory({ appId: app.id, name: sub.name, names: { ...sub.names }, parentId: mainId, now, ...marked })).id;
+      const subId = had ? had.id : (await store.createCatalogCategory({ appId: app.id, name: sub.name, names: withFrenchName(sub.name, sub.names), parentId: mainId, now, ...marked })).id;
       if (had && had.parentId !== mainId) await store.setCatalogCategoryParent(app.id, had.id, mainId);
       categoryIds.set(sub.name, subId);
     }

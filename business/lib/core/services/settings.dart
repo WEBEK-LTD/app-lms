@@ -61,7 +61,7 @@ class LocalSettings {
       ? _prefs.remove(_business)
       : _prefs.setString(_business, name);
 
-  /// The language picked on this phone before signing in (en, ar, tr).
+  /// The language picked on this phone before signing in (en, ar, tr, fr).
   String? get language => _prefs.getString(_language);
   Future<void> setLanguage(String? code) => code == null
       ? _prefs.remove(_language)

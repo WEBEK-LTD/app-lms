@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import PDFDocument from "pdfkit";
 import { bidiRuns, hasArabic, ltrSpan, mirrored } from "../arabic-shape";
-import type { Lang } from "@/i18n/config";
+import type { CustomerLang } from "../i18n/customer-lang";
 
 /**
  * 71 A receipt as a PDF, made on the server with PDFKit (pure JavaScript; its
@@ -47,7 +47,7 @@ export interface ReceiptTotal {
 }
 
 export interface ReceiptDocument {
-  lang: Lang;
+  lang: CustomerLang;
   /** "Receipt", "Donation receipt". */
   title: string;
   /** "No. YA-1A2B3C4D". */
@@ -189,7 +189,7 @@ export class Layout {
 
   constructor(
     private readonly doc: PDFKit.PDFDocument,
-    lang: Lang,
+    lang: CustomerLang,
     page: LayoutPage = {},
   ) {
     this.rtl = lang === "ar";

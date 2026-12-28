@@ -71,6 +71,7 @@
 		<string>en</string>
 		<string>ar</string>
 		<string>tr</string>
+		<string>fr</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Yallapp Business uses the camera to scan tickets and member codes at the door, and to take pictures and videos for your app.</string>

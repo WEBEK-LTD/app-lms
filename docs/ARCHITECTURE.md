@@ -3926,10 +3926,14 @@ without a new build. The app renders whatever the API sends.
     (`lib/i18n/packs.ts`), and its page texts, Studio's words and messages
     (`lib/i18n/builtin/fr.ts`) are filled in when the pages are served
     (`lib/pages/french.ts`), at any depth of a Studio page, only where the
-    text is still Yallapp's word. Nothing of it is saved in a layout. What
-    has no French yet is English. What Yallapp writes to customers itself
+    text is still Yallapp's word. Nothing of it is saved in a layout. All of
+    it has French for every kind of app, and the tests ask for it with every
+    new text. What Yallapp writes to customers itself
     (pushes, emails, the payment page) takes its language from
-    `lib/i18n/customer-lang.ts` (the dashboard's three, and French).
+    `lib/i18n/customer-lang.ts` (the dashboard's three, and French). In
+    Yallapp Business and Yallapp Community French is this phone's choice
+    alone: the server has none, so the account's language isn't changed and
+    what the server writes there is in English.
   - **The language button (Phase 304).** The flower shop's apps (started from
     `flowers_signature_a` or `_b`) with more than one language get one in the
     home's header and on the sign-in screen, added when served

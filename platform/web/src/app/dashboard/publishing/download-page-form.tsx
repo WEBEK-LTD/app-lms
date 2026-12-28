@@ -6,7 +6,7 @@ import { FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { useDashT } from "@/components/dashboard-i18n";
 import { initialFormState } from "@/lib/forms";
 
-type PageLang = "en" | "ar" | "tr";
+type PageLang = "en" | "ar" | "tr" | "fr";
 
 /**
  * 262 The download page's own headline and words, one pair per language:
@@ -26,11 +26,11 @@ export function DownloadTextsForm({
   const t = useDashT();
   const [state, action] = useActionState(saveDownloadPageAction, initialFormState);
   const e = state.errors ?? {};
-  const langs: PageLang[] = ["en", "ar", "tr"];
+  const langs: PageLang[] = ["en", "ar", "tr", "fr"];
   const value = (name: "headline" | "words", lang: PageLang) => state.values?.[`${name}_${lang}`] ?? current[lang][name];
   return (
     <form action={action} noValidate className="flex flex-col gap-4" aria-label={t("downloadPage.textsTitle")} key={JSON.stringify(state.values ?? {})}>
-      <div className="grid gap-3 lg:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         {langs.map((lang) => {
           const dir = lang === "ar" ? "rtl" : "ltr";
           const headlineId = `f-dl-headline-${lang}`;

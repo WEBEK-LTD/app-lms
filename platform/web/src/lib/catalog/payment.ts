@@ -32,6 +32,7 @@ import { formatCents } from "./money";
 import { getDashT } from "@/i18n/dashboard";
 import { formatDate } from "@/i18n/format";
 import type { Lang } from "@/i18n/config";
+import { dashboardLang, type CustomerLang } from "../i18n/customer-lang";
 import { sumFor } from "../i18n/sums";
 import { optionsText } from "./options";
 import { catalogSettings, orderNumber, type CheckoutAccount } from "./settings";
@@ -342,10 +343,17 @@ export async function approvePayout(deps: PaymentDeps & { order: CatalogOrder })
 }
 
 /** 26 "Pickup at 13:30 on Tue 13 Oct", "Delivery as soon as possible: Moda Cd. 12, Moda": how a restaurant's order is collected; 56 in a language. */
-export function fulfilmentLine(fulfilment: CatalogFulfilment, timezone: string, lang: Lang = "en"): string {
+export function fulfilmentLine(fulfilment: CatalogFulfilment, timezone: string, lang: CustomerLang = "en"): string {
   const place = fulfilment.address
     ? `${[fulfilment.address.address, fulfilment.address.district].filter(Boolean).join(", ")}${fulfilment.address.notes ? ` (${fulfilment.address.notes})` : ""}`
     : "";
+  if (lang === "fr") {
+    const at = fulfilment.scheduledFor ? new Date(fulfilment.scheduledFor) : null;
+    const when = at
+      ? `à ${formatDate(lang, at, { timeZone: timezone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" })}, ${formatDate(lang, at, { timeZone: timezone, weekday: "short", day: "numeric", month: "short" })}`
+      : "dès que possible";
+    return `${fulfilment.type === "delivery" ? "Livraison" : "Retrait en boutique"} ${when}${place ? `\u00a0: ${place}` : ""}`;
+  }
   if (lang !== "en") {
     const t = getDashT(lang);
     const at = fulfilment.scheduledFor ? new Date(fulfilment.scheduledFor) : null;
@@ -376,16 +384,18 @@ export function scheduledText(iso: string, timezone: string): string {
 }
 
 /** The values of the shop owner's "New order" email (lib/email/templates.ts) for a paid order. */
-export function newOrderMailValues(order: CatalogOrder, appName: string, dashboardUrl: string, timezone = "Europe/Istanbul", lang: Lang = "en"): Record<string, string> {
+export function newOrderMailValues(order: CatalogOrder, appName: string, dashboardUrl: string, timezone = "Europe/Istanbul", lang: CustomerLang = "en"): Record<string, string> {
   const money = (cents: number) => formatCents(cents, order.currency);
-  const t = getDashT(lang);
+  const t = getDashT(dashboardLang(lang));
+  const fr = lang === "fr";
+  const colon = fr ? "\u00a0:" : ":";
   const shipping = (amount: string) =>
-    lang === "en" ? `${order.fulfilment ? "Delivery fee" : "Shipping"}: ${amount}` : t(order.fulfilment ? "emails.deliveryFee" : "emails.shipping", { amount });
+    fr ? `${order.fulfilment ? "Frais de livraison" : "Livraison"}${colon} ${amount}` : lang === "en" ? `${order.fulfilment ? "Delivery fee" : "Shipping"}: ${amount}` : t(order.fulfilment ? "emails.deliveryFee" : "emails.shipping", { amount });
   const discount = (amount: string) =>
-    lang === "en" ? `Coupon ${order.couponCode}: -${amount}` : t("emails.coupon", { code: order.couponCode ?? "", amount });
-  const points = (n: number, amount: string) => (lang === "en" ? `Loyalty points (${n}): -${amount}` : t("emails.points", { points: String(n), amount }));
+    fr ? `Code promo ${order.couponCode}${colon} -${amount}` : lang === "en" ? `Coupon ${order.couponCode}: -${amount}` : t("emails.coupon", { code: order.couponCode ?? "", amount });
+  const points = (n: number, amount: string) => (fr ? `Points de fidélité (${n})${colon} -${amount}` : lang === "en" ? `Loyalty points (${n}): -${amount}` : t("emails.points", { points: String(n), amount }));
   // 289.14 Each "Buy X, get Y" offer and what it took off.
-  const offer = (label: string, amount: string) => (lang === "en" ? `${label}: -${amount}` : t("emails.offer", { offer: label, amount }));
+  const offer = (label: string, amount: string) => (fr || lang === "en" ? `${label}${colon} -${amount}` : t("emails.offer", { offer: label, amount }));
   const c = order.customer;
   return {
     app_name: appName,
@@ -393,13 +403,13 @@ export function newOrderMailValues(order: CatalogOrder, appName: string, dashboa
     total: money(order.totalCents),
     order_lines: [
       // 26 A dish's options in brackets, and how a restaurant's order is collected.
-      ...order.lines.map((l) => `${l.name}${l.options?.length ? ` (${optionsText(l)})` : ""} × ${l.quantity}: ${sumFor(lang, money(l.unitCents * l.quantity))}`),
+      ...order.lines.map((l) => `${l.name}${l.options?.length ? ` (${optionsText(l)})` : ""} × ${l.quantity}${colon} ${sumFor(lang, money(l.unitCents * l.quantity))}`),
       ...(order.offers ?? []).filter((o) => o.cents > 0).map((o) => offer(offerLabel(o, lang), money(o.cents))),
       ...(order.discountCents ? [discount(money(order.discountCents))] : []),
       ...(order.points?.discountCents ? [points(order.points.used, money(order.points.discountCents))] : []),
       ...(order.shippingCents > 0 ? [shipping(money(order.shippingCents))] : []),
       // 91.5 The tax, added or inside the total.
-      ...(order.tax ? [`${order.tax.included ? (lang === "en" ? "Includes " : `${t("emails.includes")} `) : ""}${taxLabel(order.tax)}: ${sumFor(lang, money(order.tax.cents))}`] : []),
+      ...(order.tax ? [`${order.tax.included ? (fr ? "Dont " : lang === "en" ? "Includes " : `${t("emails.includes")} `) : ""}${taxLabel(order.tax)}${colon} ${sumFor(lang, money(order.tax.cents))}`] : []),
       ...(order.fulfilment ? ["", fulfilmentLine(order.fulfilment, timezone, lang)] : []),
     ].join("\n"),
     customer: c ? `${[c.name, c.phone, c.email, `${c.address}, ${c.city}`].join("\n")}\n\n` : "",

@@ -5,7 +5,7 @@ export const en = {
   title: "Languages",
   chooseTypeFirst: "First <link>choose your app type</link>. Then choose your app's languages and translate its texts here.",
   intro:
-    "Your app's languages and every text it shows in them: your pages and tabs, and the app's own buttons and messages. Yallapp translates the app into English, Arabic and Turkish; for any other language, you write the translations here. Changes are saved to your draft and reach your app when you publish.",
+    "Your app's languages and every text it shows in them: your pages and tabs, and the app's own buttons and messages. Yallapp translates the app into English, Arabic, Turkish and French; for any other language, you write the translations here. Changes are saved to your draft and reach your app when you publish.",
   yourLanguages: "Your app's languages",
   orderText: "The order here is the order of the language picker in the app.",
   inApp: "Languages in the app",
@@ -29,7 +29,7 @@ export const en = {
   addLanguage: "Add a language",
   chooseLanguage: "Choose a language",
   listText:
-    "Yallapp translates the app into English, Arabic and Turkish, also the tab names and texts it writes for you. Any other language starts in English until you translate it on the Languages page. People pick a language in the app's settings; right-to-left languages turn the whole app around.",
+    "Yallapp translates the app into English, Arabic, Turkish and French, also the tab names and texts it writes for you. Any other language starts in English until you translate it on the Languages page. People pick a language in the app's settings; right-to-left languages turn the whole app around.",
   atMax: "An app can have up to {max} languages.",
   notSaved: "Not saved: fix the problems listed above.",
   cantSave: "Couldn't save. Check your connection and try again.",
@@ -158,7 +158,7 @@ export const ar: Messages = {
   title: "اللغات",
   chooseTypeFirst: "الأول <link>اختار نوع تطبيقك</link>. وبعدين اختار لغات تطبيقك وترجم نصوصه هنا.",
   intro:
-    "لغات تطبيقك وكل نص بيعرضه بيها: صفحاتك والتابات، وزراير التطبيق ورسايله. Yallapp بيترجم التطبيق للإنجليزي والعربي والتركي؛ ولأي لغة تانية بتكتب الترجمات هنا. التغييرات بتتحفظ في مسودتك وبتوصل لتطبيقك لما تنشر.",
+    "لغات تطبيقك وكل نص بيعرضه بيها: صفحاتك والتابات، وزراير التطبيق ورسايله. Yallapp بيترجم التطبيق للإنجليزي والعربي والتركي والفرنسي؛ ولأي لغة تانية بتكتب الترجمات هنا. التغييرات بتتحفظ في مسودتك وبتوصل لتطبيقك لما تنشر.",
   yourLanguages: "لغات تطبيقك",
   orderText: "الترتيب هنا هو ترتيب قايمة اختيار اللغة في التطبيق.",
   inApp: "اللغات في التطبيق",
@@ -181,7 +181,7 @@ export const ar: Messages = {
   addLanguage: "ضيف لغة",
   chooseLanguage: "اختار لغة",
   listText:
-    "Yallapp بيترجم التطبيق للإنجليزي والعربي والتركي، وكمان أسماء التابات والنصوص اللي بيكتبهالك. أي لغة تانية بتبدأ بالإنجليزي لحد ما تترجمها في صفحة اللغات. الناس بتختار اللغة من إعدادات التطبيق، واللغات اللي بتتكتب من اليمين للشمال بتقلب اتجاه التطبيق كله.",
+    "Yallapp بيترجم التطبيق للإنجليزي والعربي والتركي والفرنسي، وكمان أسماء التابات والنصوص اللي بيكتبهالك. أي لغة تانية بتبدأ بالإنجليزي لحد ما تترجمها في صفحة اللغات. الناس بتختار اللغة من إعدادات التطبيق، واللغات اللي بتتكتب من اليمين للشمال بتقلب اتجاه التطبيق كله.",
   atMax: "التطبيق ممكن يبقى فيه {max} لغة بالكتير.",
   notSaved: "ما اتحفظش: صلّح المشاكل اللي فوق.",
   cantSave: "معرفناش نحفظ. اتأكد من النت وجرّب تاني.",
@@ -306,7 +306,7 @@ export const tr: Messages = {
   title: "Diller",
   chooseTypeFirst: "Önce <link>uygulama türünüzü seçin</link>. Ardından uygulamanızın dillerini seçin ve metinlerini burada çevirin.",
   intro:
-    "Uygulamanızın dilleri ve bu dillerde gösterdiği her metin: sayfalarınız ve sekmeleriniz, uygulamanın kendi düğmeleri ve mesajları. Yallapp uygulamayı İngilizce, Arapça ve Türkçeye çevirir; diğer diller için çevirileri burada siz yazarsınız. Değişiklikler taslağınıza kaydedilir ve yayınladığınızda uygulamanıza ulaşır.",
+    "Uygulamanızın dilleri ve bu dillerde gösterdiği her metin: sayfalarınız ve sekmeleriniz, uygulamanın kendi düğmeleri ve mesajları. Yallapp uygulamayı İngilizce, Arapça, Türkçe ve Fransızcaya çevirir; diğer diller için çevirileri burada siz yazarsınız. Değişiklikler taslağınıza kaydedilir ve yayınladığınızda uygulamanıza ulaşır.",
   yourLanguages: "Uygulamanızın dilleri",
   orderText: "Buradaki sıra, uygulamadaki dil seçicinin sırasıdır.",
   inApp: "Uygulamadaki diller",
@@ -329,7 +329,7 @@ export const tr: Messages = {
   addLanguage: "Dil ekle",
   chooseLanguage: "Bir dil seçin",
   listText:
-    "Yallapp uygulamayı, sizin için yazdığı sekme adları ve metinler dahil İngilizce, Arapça ve Türkçeye çevirir. Diğer diller, siz Diller sayfasında çevirene kadar İngilizce başlar. Kişiler dili uygulamanın ayarlarından seçer; sağdan sola yazılan diller tüm uygulamayı ters çevirir.",
+    "Yallapp uygulamayı, sizin için yazdığı sekme adları ve metinler dahil İngilizce, Arapça, Türkçe ve Fransızcaya çevirir. Diğer diller, siz Diller sayfasında çevirene kadar İngilizce başlar. Kişiler dili uygulamanın ayarlarından seçer; sağdan sola yazılan diller tüm uygulamayı ters çevirir.",
   atMax: "Bir uygulamada en fazla {max} dil olabilir.",
   notSaved: "Kaydedilmedi: yukarıda listelenen sorunları düzeltin.",
   cantSave: "Kaydedilemedi. Bağlantınızı kontrol edip yeniden deneyin.",

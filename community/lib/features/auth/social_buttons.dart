@@ -38,7 +38,7 @@ class _SocialButtonsState extends ConsumerState<SocialButtons> {
               ref.read(communityApiProvider),
               ref.read(yallappAuthSessionProvider),
             ).run(
-              language: ref.read(languageProvider),
+              language: contentLanguage(ref.read(languageProvider)),
               device: ref.read(deviceProvider),
             );
         if (result != null) {
@@ -52,7 +52,7 @@ class _SocialButtonsState extends ConsumerState<SocialButtons> {
       final credential = await provider.signIn();
       if (credential == null) return; // closed
       final api = ref.read(communityApiProvider);
-      final language = ref.read(languageProvider);
+      final language = contentLanguage(ref.read(languageProvider));
       final result = which == 'apple'
           ? await api.signInWithApple(
               idToken: credential.token,

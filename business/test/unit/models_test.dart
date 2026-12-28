@@ -27,6 +27,8 @@ void main() {
     );
     expect(config.websitePage('/', 'tr'), 'https://yallapp.com.tr/tr');
     expect(config.websitePage('/', 'en'), 'https://yallapp.com.tr');
+    // The website has no French.
+    expect(config.websitePage('/terms', 'fr'), 'https://yallapp.com.tr/terms');
   });
 
   test('push preferences: all on unless turned off', () {

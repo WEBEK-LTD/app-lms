@@ -6,7 +6,7 @@
  * (mobile/lib/core/l10n/locales.dart); a unit test keeps them equal.
  *
  * Yallapp ships its own translations of the app and of the texts it writes
- * in English, Arabic and Turkish (`BUILT_IN_LANGUAGES`); any other language
+ * in English, Arabic, Turkish and French (`BUILT_IN_LANGUAGES`); any other language
  * starts in English and the owner translates it.
  */
 
@@ -115,7 +115,7 @@ const BY_CODE = new Map(LOCALES.map((l) => [l.code, l]));
 export const MAX_LANGUAGES = 20;
 
 /** Languages Yallapp ships its own translations in. */
-export const BUILT_IN_LANGUAGES = ["en", "ar", "tr"] as const;
+export const BUILT_IN_LANGUAGES = ["en", "ar", "tr", "fr"] as const;
 
 export function isLanguageCode(value: unknown): value is string {
   return typeof value === "string" && BY_CODE.has(value);

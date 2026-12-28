@@ -60,16 +60,16 @@ export const KIDS_SIZE_CHART: SizeChart = {
     ["11–12Y", "146–152", "36–42", "72–75"],
   ],
   unit: "cm",
-  translations: { ar: ["العمر", "الطول", "الوزن (كغ)", "الصدر"], tr: ["Yaş", "Boy", "Kilo (kg)", "Göğüs"] },
+  translations: { ar: ["العمر", "الطول", "الوزن (كغ)", "الصدر"], tr: ["Yaş", "Boy", "Kilo (kg)", "Göğüs"], fr: ["Âge", "Taille", "Poids (kg)", "Poitrine"] },
 };
 
-/** The beginnings of a card's message a customer can tap, in English, Arabic (Modern Standard) and Turkish. */
+/** The beginnings of a card's message a customer can tap, in English, Arabic (Modern Standard), Turkish and French. */
 const KIDS_CARD_BEGINNINGS = [
-  { en: "Welcome to the world, little one!", ar: "أهلًا بك في الدنيا أيها الصغير!", tr: "Dünyaya hoş geldin minik!" },
-  { en: "Congratulations on your new baby!", ar: "مبارك المولود الجديد!", tr: "Yeni bebeğiniz hayırlı olsun!" },
-  { en: "Happy birthday!", ar: "عيد ميلاد سعيد!", tr: "Doğum günün kutlu olsun!" },
-  { en: "With all our love", ar: "مع كلِّ حبّنا", tr: "Tüm sevgimizle" },
-  { en: "Eid Mubarak!", ar: "عيد مبارك!", tr: "Bayramın mübarek olsun!" },
+  { en: "Welcome to the world, little one!", ar: "أهلًا بك في الدنيا أيها الصغير!", tr: "Dünyaya hoş geldin minik!", fr: "Bienvenue au monde, petit trésor !" },
+  { en: "Congratulations on your new baby!", ar: "مبارك المولود الجديد!", tr: "Yeni bebeğiniz hayırlı olsun!", fr: "Félicitations pour votre bébé !" },
+  { en: "Happy birthday!", ar: "عيد ميلاد سعيد!", tr: "Doğum günün kutlu olsun!", fr: "Joyeux anniversaire !" },
+  { en: "With all our love", ar: "مع كلِّ حبّنا", tr: "Tüm sevgimizle", fr: "Avec tout notre amour" },
+  { en: "Eid Mubarak!", ar: "عيد مبارك!", tr: "Bayramın mübarek olsun!", fr: "Aïd Moubarak !" },
 ] as const;
 
 /**
@@ -85,14 +85,14 @@ export const KIDS_COMMERCE: Pick<CatalogSettings, "returnDays" | "fashion" | "gi
     message: true,
     maxLength: 200,
     starters: KIDS_CARD_BEGINNINGS.map((b) => b.en),
-    starterTexts: { ar: KIDS_CARD_BEGINNINGS.map((b) => b.ar), tr: KIDS_CARD_BEGINNINGS.map((b) => b.tr) },
+    starterTexts: { ar: KIDS_CARD_BEGINNINGS.map((b) => b.ar), tr: KIDS_CARD_BEGINNINGS.map((b) => b.tr), fr: KIDS_CARD_BEGINNINGS.map((b) => b.fr) },
     recipient: false,
     anonymous: false,
   },
 };
 
 /** The weekend's flash sale: a few pieces at their share off for 30 hours (made again each day), 24 at that price and 15 gone. */
-export const KIDS_FLASH_SALE = { title: "Weekend deals", titles: { ar: "عروض نهاية الأسبوع", tr: "Hafta sonu fırsatları" }, percent: 30, hours: 30, limit: 24, sold: 15, skus: ["KD-301", "KD-208", "KD-504"] } as const;
+export const KIDS_FLASH_SALE = { title: "Weekend deals", titles: { ar: "عروض نهاية الأسبوع", tr: "Hafta sonu fırsatları", fr: "Les offres du week-end" }, percent: 30, hours: 30, limit: 24, sold: 15, skus: ["KD-301", "KD-208", "KD-504"] } as const;
 
 /** The code shown in the app: 10% off a first order from 1,000 EGP. */
 export const KIDS_COUPON = { code: "TOOTA10", percent: 10, minOrderCents: 1000_00 } as const;

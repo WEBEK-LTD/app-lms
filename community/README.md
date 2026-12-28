@@ -19,4 +19,4 @@ bought on the website and unlock here after signing in.
 - `lib/features/{welcome,auth,shell,home,profile,social,settings}`: area D.
 - `lib/features/{qa,tutorials,badges,notifications}` and
   `lib/core/routing/feature_routes.dart`: area E.
-- `lib/l10n/app_{en,ar,tr}.arb`: English is the template.
+- `lib/l10n/app_{en,ar,tr,fr}.arb`: English is the template.

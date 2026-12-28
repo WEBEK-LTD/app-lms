@@ -3,6 +3,8 @@ import { MemoryStore } from "@/lib/data/memory";
 import { MOBILES_DEMO, TOYS_DEMO } from "@/lib/demo/constants";
 import { setupDemoApps } from "@/lib/demo/setup";
 import { FACT_WORDS } from "@/lib/demo/fact-words";
+import { FRENCH_CATEGORIES, FRENCH_CHOICES, FRENCH_FACTS, FRENCH_PRODUCTS } from "@/lib/demo/french";
+import { measureIn } from "@/lib/demo/measures";
 import { CatalogConnector, PREVIEW_CHECKOUT_NOTICE, PREVIEW_CHECKOUT_PLAN_NOTICE } from "@/lib/hosted/connectors/catalog";
 import { LogSender } from "@/lib/hosted/otp-sender";
 import { handleHosted } from "@/lib/hosted/service";
@@ -19,7 +21,8 @@ import { KIDS_PRODUCTS, kidsVariants } from "@/lib/demo/kids";
 import { CROCHET_KIT } from "@/lib/demo/kits/crochet";
 import { DECOR_KIT } from "@/lib/demo/kits/decor";
 import { FURNITURE_KIT } from "@/lib/demo/kits/furniture";
-import { MOBILES_PRODUCTS, mobilesVariants } from "@/lib/demo/mobiles";
+import { MOBILES_CATEGORIES, MOBILES_PRODUCTS, mobilesVariants } from "@/lib/demo/mobiles";
+import { TOYS_CATEGORIES } from "@/lib/demo/toys";
 import { PRODUCT_DESCRIPTIONS } from "@/lib/demo/product-descriptions";
 import { kitVariants } from "@/lib/demo/shop-kit";
 import type { CatalogOptionGroup, CatalogVariants } from "@/lib/data/types";
@@ -143,6 +146,34 @@ describe("228.7 the demo products' choices in Arabic and Turkish", () => {
       expect(t.ar, en).toMatch(/[\u0600-\u06FF]/);
       expect(t.tr.trim(), en).toBeTruthy();
     }
+  });
+});
+
+describe("304.8 the demo products in French", () => {
+  it("every named product, choice, fact and category has its French, and its translations carry it", () => {
+    const names = Object.assign({}, ...Object.entries(NAMES).filter(([k]) => k.endsWith("_PRODUCT_NAMES")).map(([, n]) => n)) as NAMES.ProductNames;
+    const all = Object.keys(names).filter((sku) => !FRENCH_PRODUCTS[sku]?.name || !FRENCH_PRODUCTS[sku]?.description);
+    expect(all).toEqual([]);
+    expect(Object.keys(CHOICE_WORDS).filter((w) => !FRENCH_CHOICES[w])).toEqual([]);
+    expect(Object.keys(FACT_WORDS).filter((w) => !FRENCH_FACTS[w])).toEqual([]);
+    const shops = [...MOBILES_CATEGORIES, ...TOYS_CATEGORIES, ...CROCHET_KIT.categories, ...DECOR_KIT.categories, ...FURNITURE_KIT.categories];
+    expect(shops.flatMap((c) => [c, ...c.subs]).filter((c) => !FRENCH_CATEGORIES[c.name]).map((c) => c.name)).toEqual([]);
+    const missing = new Set<string>();
+    for (const p of CHOOSING) {
+      const t = NAMES.namedTranslations(p.names, p.sku, p)!;
+      expect(t.fr?.name, p.sku).toBe(FRENCH_PRODUCTS[p.sku]!.name);
+      for (const w of productWords(p).filter((x) => !universal(x))) if (!t.fr?.words?.[w]) missing.add(`${p.type}: ${w}`);
+    }
+    expect([...missing]).toEqual([]);
+  });
+
+  it("every fact keeps the English's numbers, and measures are written the French way", () => {
+    for (const [en, fr] of Object.entries(FRENCH_FACTS)) {
+      for (const n of (en.match(/\d+/g) ?? []).filter((x) => !["1", "2"].includes(x))) expect(fr, en).toContain(n);
+    }
+    expect(measureIn("2.3 kg", "fr")).toBe("2,3 kg");
+    expect(measureIn("5,000 mAh", "fr")).toBe("5\u202f000 mAh");
+    expect(measureIn("80 × 80 cm", "fr")).toBeNull();
   });
 });
 

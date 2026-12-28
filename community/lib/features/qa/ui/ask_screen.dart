@@ -33,7 +33,7 @@ class _AskScreenState extends ConsumerState<AskScreen> {
   final _tag = TextEditingController();
   String? _section;
   final _tags = <Tag>[];
-  late String _language = ref.read(languageProvider);
+  late String _language = contentLanguage(ref.read(languageProvider));
   List<QuestionSummary> _similar = const [];
   List<Tag> _tagSuggestions = const [];
   Timer? _debounce;

@@ -6,7 +6,7 @@ import { customerLang } from "../receipts/service";
 import { appCodeEmail, appDownloadEmail, appWelcomeEmail, type AppBrand, type CodePurpose, type RenderedAppEmail } from "./app-user-emails";
 import { renderEmail, sendAppMail } from "./send";
 import type { EmailTemplateKey, TemplateValue } from "./templates";
-import type { Lang } from "@/i18n/config";
+import type { CustomerLang } from "../i18n/customer-lang";
 
 /** 199 The app's look and the customer's language (`wanted`: the app's Accept-Language). */
 export async function appBrandFor(store: DataStore, app: App, wanted?: string | null): Promise<AppBrand> {
@@ -35,7 +35,7 @@ export async function sendAppWelcome(store: DataStore, app: App, input: { to: st
 }
 
 /** 262 The download page's link, in the app's look and the visitor's language (the page's). */
-export async function sendAppDownloadEmail(store: DataStore, app: App, input: { to: string; url: string; lang: Lang }): Promise<void> {
+export async function sendAppDownloadEmail(store: DataStore, app: App, input: { to: string; url: string; lang: CustomerLang }): Promise<void> {
   const brand: AppBrand = { lang: input.lang, appName: app.appName?.trim() || app.storeTitle?.trim() || "—", logoUrl: appLogoUrl(app), brand: app.primaryColor };
   const email = await withEdits(store, "download_link", appDownloadEmail(brand, { url: input.url }), { app_name: brand.appName, link: input.url });
   await sendAppMail(store, app, { to: input.to, ...email });

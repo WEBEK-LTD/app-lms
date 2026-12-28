@@ -6,6 +6,7 @@ String ago(DateTime? at, {DateTime? now, String lang = 'en'}) {
   final units = switch (lang) {
     'ar' => (now: 'الآن', m: 'د', h: 'س', d: 'ي', w: 'أ'),
     'tr' => (now: 'şimdi', m: 'dk', h: 'sa', d: 'g', w: 'h'),
+    'fr' => (now: "à l'instant", m: 'min', h: 'h', d: 'j', w: 'sem'),
     _ => (now: 'now', m: 'm', h: 'h', d: 'd', w: 'w'),
   };
   if (d.inMinutes < 1) return units.now;
