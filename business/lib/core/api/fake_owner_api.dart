@@ -1850,10 +1850,34 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
     return updated;
   }
 
+  /// 306 A website line's product, as the server gives it (`LineProduct`,
+  /// docs/api/owner.yaml): its page and picture are the website's own.
+  static const Json _oil = {
+    'image_url': 'https://zeytin.example.com/demo-photos/sunflower-oil.jpg',
+    'product': {
+      'id': 61,
+      'url': 'https://zeytin.example.com/product/olive-oil/',
+      'sku': 'OIL-1L',
+      'images': ['https://zeytin.example.com/demo-photos/sunflower-oil.jpg'],
+      'description': 'Cold pressed from early olives.\nBest within a year.',
+      'details': [
+        {'label': 'Code (SKU)', 'value': 'OIL-1L'},
+        {'label': 'Category', 'value': 'Olive oil'},
+        {'label': 'Weight', 'value': '1.1 kg'},
+      ],
+      'info': <Json>[],
+    },
+  };
+
   /// 272 Adds a WordPress shop whose website's WooCommerce orders Yallapp
   /// lists, with two of them ([ownOrders]: the app's own orders too).
-  /// 272.8 [statusChanges] false: its plugin is older and changes nothing.
-  void addSiteShop({bool ownOrders = false, bool statusChanges = true}) {
+  /// 272.8 [statusChanges] false: its plugin is older and changes nothing;
+  /// 306 [products]: its plugin sends each line's product in full.
+  void addSiteShop({
+    bool ownOrders = false,
+    bool statusChanges = true,
+    bool products = false,
+  }) {
     apps = [
       ...apps.where((a) => a.id != siteShopId),
       AppSummary(
@@ -1901,8 +1925,20 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
           'quantity': 2,
           'unit': money(15525),
           'total': money(31050),
-          'options': <String>[],
+          'options': [if (products) 'Harvest: Early'],
+          if (products) ..._oil,
         },
+        // Deleted from the website since: the line stays.
+        if (products)
+          {
+            'name': 'Olive soap',
+            'quantity': 1,
+            'unit': money(0),
+            'total': money(0),
+            'options': <String>[],
+            'image_url': null,
+            'product': null,
+          },
       ],
       'customer': {
         'name': 'Ayşe Kaya',

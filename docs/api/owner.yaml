@@ -1123,7 +1123,8 @@ paths:
       description: |
         306 The same sheet as `GET /apps/{app_id}/orders/{order_id}/print`, for
         one of the website's WooCommerce orders. They have no gift card: `part=card`
-        is 404.
+        is 404. The products' pictures are read from the website (JPEG or PNG, up
+        to 4 MB, the first 12); one that can't be is left out.
       parameters:
         - $ref: '#/components/parameters/AppId'
         - $ref: '#/components/parameters/OrderId'
@@ -6966,7 +6967,7 @@ components:
                 oneOf:
                   - $ref: '#/components/schemas/LineProduct'
                   - type: 'null'
-                description: "306 Only on an order's own page (`GET …/orders/{order_id}` and the answers of its changes; a website order's when its site sends it): the product in full, as it is today. Null once it was deleted. Missing in lists and on older servers."
+                description: "306 Only on an order's own page (`GET …/orders/{order_id}` and the answers of its changes; a website order's when its site sends it): the product in full, as it is today (a website's: as it was when the site last sent the order). Null once it was deleted. Missing in lists, on older servers and in a website order from a plugin before 0.4.63."
               flash_sale:
                 type: [object, 'null']
                 description: 132 Bought at a flash sale's price (`unit` is that price); null otherwise.
@@ -8213,6 +8214,12 @@ components:
                   name: { type: string }
                   options: { type: array, items: { type: string }, description: 'The choices ("Size: Large") and the line''s note.' }
                   total: { $ref: '#/components/schemas/Money' }
+                  image_url: { type: [string, 'null'], format: uri, description: 306 The dish's picture. Missing on older servers. }
+                  product:
+                    oneOf:
+                      - $ref: '#/components/schemas/LineProduct'
+                      - type: 'null'
+                    description: "306 The dish as the restaurant's menu has it today: its picture and its description (no link, code or details). Null once it was deleted. Missing on older servers."
             subtotal: { $ref: '#/components/schemas/Money' }
             delivery_fee: { $ref: '#/components/schemas/Money' }
             customer:

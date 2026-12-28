@@ -59,7 +59,7 @@ Future<TestApp> _open(
   String location, {
   String language = 'en',
   Brightness? brightness,
-  double height = 1400,
+  double height = 2600,
 }) async {
   final app = TestApp(
     api: FakeOwnerApi()..language = language,

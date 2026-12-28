@@ -1,11 +1,14 @@
 import { ORDER_STATUS_LABELS } from "../catalog/settings";
+import type { SiteDetailKind, SiteLineProduct } from "../data/site-order-types";
 import type { App, SiteOrder, SiteOrderGroup } from "../data/types";
+import { pinnedFetch } from "../net/safe-fetch";
 import { changeSiteOrderStatus, isSiteOrderTarget, nextSiteStatuses } from "../site-orders/status";
 import { recordSiteOrderStatus } from "../team/activity";
 import { allowedAreas, teamCan } from "../team/permissions";
 import { bodyObject, invalid, notAllowed, notAvailable, notFound, intParam, iso, OwnerError, type OwnerContext, type OwnerResult } from "./http";
 import { printOrder } from "./order-print";
 import { appScope, minorMoney, ownerAreas } from "./sales";
+import { sitePictureReader } from "./site-pictures";
 
 /**
  * 272 The website's WooCommerce orders in Yallapp Business (lib/site-orders):
@@ -14,7 +17,8 @@ import { appScope, minorMoney, ownerAreas } from "./sales";
  * know them send), each marked `source: website`: no stages, shipping or
  * refunds, and a link to the order in WordPress. 272.8 Their `next_statuses`
  * (processing, on-hold, completed, cancelled) when the site's plugin changes
- * them (`POST /apps/{app_id}/site-orders/{order_id}/status`).
+ * them (`POST /apps/{app_id}/site-orders/{order_id}/status`). 306 Their lines'
+ * products in full, when the site's plugin sends them (0.4.63 or later).
  */
 
 /** The groups of the statuses a list asks for (the app's own: `pending` is with `processing`, as the In progress tab lists them). */
@@ -48,8 +52,27 @@ export function changesSiteOrders(ctx: Pick<OwnerContext, "siteShops" | "siteSta
   return sellsOnSite(ctx, app) && (ctx.siteStatusShops?.includes(app.id) ?? false);
 }
 
-/** `Order` (docs/api/owner.yaml) of a website order: the app's own orders' shape, with `website`; 272.8 its next statuses when its site changes them. */
-export function siteOrderJson(ctx: Pick<OwnerContext, "k" | "siteShops" | "siteStatusShops">, order: SiteOrder) {
+/** 306 The details Yallapp names itself, as it does the app's own products' (line-product.ts); any other keeps the shop's name for it. */
+const DETAIL_LABELS = { category: "owner.productCategory", brand: "owner.productBrand", weight: "owner.productWeight", size: "owner.productSize" } as const satisfies Record<SiteDetailKind, string>;
+
+/** 306 `OrderLine.product` of a website line. */
+function siteProductJson(ctx: Pick<OwnerContext, "t">, product: SiteLineProduct) {
+  return {
+    id: product.id,
+    url: product.url,
+    sku: product.sku,
+    images: product.imageUrl ? [product.imageUrl] : [],
+    description: product.description,
+    details: [
+      ...(product.sku ? [{ label: ctx.t("owner.productSku"), value: product.sku }] : []),
+      ...product.details.map((d) => ({ label: d.kind ? ctx.t(DETAIL_LABELS[d.kind]) : d.label, value: d.value })),
+    ],
+    info: [],
+  };
+}
+
+/** `Order` (docs/api/owner.yaml) of a website order: the app's own orders' shape, with `website`; 272.8 its next statuses when its site changes them; 306 `full`: its own page, each product with all the site says of it. */
+export function siteOrderJson(ctx: Pick<OwnerContext, "k" | "t" | "siteShops" | "siteStatusShops">, order: SiteOrder, full = false) {
   const money = (minor: number) => minorMoney(minor, order.currency);
   const group = order.group ?? "processing";
   const c = order.customer;
@@ -64,7 +87,15 @@ export function siteOrderJson(ctx: Pick<OwnerContext, "k" | "siteShops" | "siteS
     kitchen: null,
     total: money(order.totalMinor),
     refunded: order.refundedMinor ? money(order.refundedMinor) : null,
-    lines: order.lines.map((l) => ({ name: l.name, quantity: l.quantity, unit: money(Math.round(l.totalMinor / Math.max(1, l.quantity))), total: money(l.totalMinor), options: [] })),
+    lines: order.lines.map((l) => ({
+      name: l.name,
+      quantity: l.quantity,
+      unit: money(Math.round(l.totalMinor / Math.max(1, l.quantity))),
+      total: money(l.totalMinor),
+      options: l.choices ?? [],
+      // 306 An order from an older plugin says nothing of its products.
+      ...(l.product !== undefined ? { image_url: l.product?.imageUrl ?? null, ...(full ? { product: l.product && siteProductJson(ctx, l.product) } : {}) } : {}),
+    })),
     customer: c || s ? { name: name ?? "", phone: c?.phone ?? null, email: c?.email ?? null, city: s?.city ?? null, address: s?.address ?? null } : null,
     deliver_to: s ? { person: "customer" as const, name, phone: c?.phone ?? null, address: s.address, city: s.city, country: null, lat: null, lng: null, notes: null } : null,
     amounts: {
@@ -102,7 +133,7 @@ export async function getSiteOrder(ctx: OwnerContext, params: Record<string, str
   const order = site ? await ctx.deps.store.getSiteOrder(app.id, intParam(params.order_id)) : null;
   // Waiting for its payment, failed or a draft: not an order in the lists, nor here.
   if (!order || order.group === null) throw notFound();
-  return { status: 200, body: siteOrderJson(ctx, order) };
+  return { status: 200, body: siteOrderJson(ctx, order, true) };
 }
 
 /** 306 A website order on paper: the same sheet as the app's own orders. */
@@ -110,7 +141,8 @@ export async function printSiteOrder(ctx: OwnerContext, params: Record<string, s
   const { app, site } = orderSources(ctx, params.app_id, true);
   const order = site ? await ctx.deps.store.getSiteOrder(app.id, intParam(params.order_id)) : null;
   if (!order || order.group === null) throw notFound();
-  return printOrder(ctx, app, siteOrderJson(ctx, order), []);
+  const { site: reach } = ctx.deps;
+  return printOrder(ctx, app, siteOrderJson(ctx, order, true), order.lines.map((l) => l.product?.imageUrl ?? null), sitePictureReader(pinnedFetch(reach?.fetcher, reach?.resolve)));
 }
 
 /** 272.8 Why the website didn't change it, in the person's words (`known`, i18n/dashboard/owner.ts). */
@@ -154,5 +186,5 @@ export async function changeSiteOrder(ctx: OwnerContext, params: Record<string, 
   }
   // 60 Who moved it, on the dashboard's Team page.
   if (done.changed) await recordSiteOrderStatus(deps.store, { clientId: ctx.client.id, appId: app.id, actor: ctx.user, orderId: order.id, number: order.number, to }, deps.now);
-  return { status: 200, body: siteOrderJson(ctx, done.order) };
+  return { status: 200, body: siteOrderJson(ctx, done.order, true) };
 }

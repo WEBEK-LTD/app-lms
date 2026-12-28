@@ -153,31 +153,34 @@ class _LineProductDetailsState extends ConsumerState<LineProductDetails> {
                 ),
               ),
             ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              if (p.url != null) ...[
-                ActionPill(
-                  icon: AppIcons.web,
-                  label: l10n.openProduct,
-                  onPressed: () => openLink(context, ref, p.url),
-                ),
-                ActionPill(
-                  icon: AppIcons.copy,
-                  label: l10n.copyLink,
-                  onPressed: () => copyText(context, p.url!, l10n.linkCopied),
-                ),
+          // A restaurant's dish has no link, and seldom more to unfold.
+          if (p.url != null || long) ...[
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                if (p.url != null) ...[
+                  ActionPill(
+                    icon: AppIcons.web,
+                    label: l10n.openProduct,
+                    onPressed: () => openLink(context, ref, p.url),
+                  ),
+                  ActionPill(
+                    icon: AppIcons.copy,
+                    label: l10n.copyLink,
+                    onPressed: () => copyText(context, p.url!, l10n.linkCopied),
+                  ),
+                ],
+                if (long)
+                  ActionPill(
+                    icon: _all ? AppIcons.collapse : AppIcons.expand,
+                    label: _all ? l10n.showLess : l10n.showEverything,
+                    onPressed: () => setState(() => _all = !_all),
+                  ),
               ],
-              if (long)
-                ActionPill(
-                  icon: _all ? AppIcons.collapse : AppIcons.expand,
-                  label: _all ? l10n.showLess : l10n.showEverything,
-                  onPressed: () => setState(() => _all = !_all),
-                ),
-            ],
-          ),
+            ),
+          ],
         ],
       ),
     );

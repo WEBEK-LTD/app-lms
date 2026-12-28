@@ -148,7 +148,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Add-on'), findsNWidgets(2));
-      final bouquet = tester.getTopLeft(find.text('Blush Garden - Deluxe'));
+      final bouquet = tester.getTopLeft(find.text('Blush Garden'));
       final chocolate = tester.getTopLeft(find.text('Belgian chocolate box'));
       expect(chocolate.dy, greaterThan(bouquet.dy));
       expect(chocolate.dx, greaterThan(bouquet.dx));
@@ -247,7 +247,7 @@ void main() {
       TextDirection.rtl,
     );
     // The add-ons are indented toward the start, the right in Arabic.
-    final bouquet = tester.getTopRight(find.text('Blush Garden - Deluxe'));
+    final bouquet = tester.getTopRight(find.text('Blush Garden'));
     final chocolate = tester.getTopRight(find.text('Belgian chocolate box'));
     expect(chocolate.dx, lessThan(bouquet.dx));
     expect(tester.takeException(), isNull);

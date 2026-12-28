@@ -207,18 +207,18 @@ async function printCard(ctx: OwnerContext, app: App, order: PrintableOrder, log
   return { status: 200, file: { name: `card-${order.number}.pdf`, type: "application/pdf", content } };
 }
 
-/** The order's sheet, or its gift card alone (`?part=card`, `&design=…`), as a PDF. `pictures`: each line's own picture, an asset's ID. */
-export async function printOrder(ctx: OwnerContext, app: App, order: PrintableOrder, assetIds: (string | null)[]): Promise<OwnerResult> {
+/** The order's sheet, or its gift card alone (`?part=card`, `&design=…`), as a PDF. `linePictures`: each line's own picture, an asset's ID, or whatever `read` reads (a website's address of it). */
+export async function printOrder(ctx: OwnerContext, app: App, order: PrintableOrder, linePictures: (string | null)[], read?: (picture: string) => Promise<Buffer | null>): Promise<OwnerResult> {
   const { store, printPictures } = ctx.deps;
   const logo = printPicture(store, printPictures, app.logoAssetId ?? app.iconAssetId, 640, "png");
   if (ctx.req.query.get("part") === "card") return printCard(ctx, app, order, logo);
   const seen = new Map<string, Promise<Buffer | null>>();
   const picture = (id: string | null) => {
     if (!id) return Promise.resolve(null);
-    if (!seen.has(id)) seen.set(id, printPicture(store, printPictures, id, 420));
+    if (!seen.has(id)) seen.set(id, read ? read(id) : printPicture(store, printPictures, id, 420));
     return seen.get(id)!;
   };
-  const [drawn, pictures] = await Promise.all([logo, Promise.all(assetIds.map(picture))]);
+  const [drawn, pictures] = await Promise.all([logo, Promise.all(linePictures.map(picture))]);
   const content = await renderOrderSheet(sheetOf(ctx, app, order, drawn, pictures));
   return { status: 200, file: { name: `order-${order.number}.pdf`, type: "application/pdf", content } };
 }

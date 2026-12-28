@@ -8,11 +8,32 @@
 /** 272 Where a website order is listed in Yallapp Business's tabs; null: not an order to list (waiting for its payment, failed, a draft). */
 export type SiteOrderGroup = "processing" | "completed" | "cancelled" | "refunded";
 
+/** 306 What a detail of a website's product is, when Yallapp has a name for it in the reader's language. */
+export const SITE_DETAIL_KINDS = ["category", "brand", "weight", "size"] as const;
+export type SiteDetailKind = (typeof SITE_DETAIL_KINDS)[number];
+
+/** 306 A website line's product, as it was on the site when the order was last sent. */
+export interface SiteLineProduct {
+  /** WooCommerce's IDs: the product, and the variation chosen of it. */
+  id: number | null;
+  variationId: number | null;
+  sku: string | null;
+  imageUrl: string | null;
+  /** Its page on the site. */
+  url: string | null;
+  description: string | null;
+  details: { kind?: SiteDetailKind; label: string; value: string }[];
+}
+
 export interface SiteOrderLine {
   name: string;
   quantity: number;
   /** The line's total, in the currency's minor units. */
   totalMinor: number;
+  /** 306 What was chosen ("Size: Large"), in the site's words; missing when nothing was, and from a plugin before 0.4.63. */
+  choices?: string[];
+  /** 306 Null once it was deleted from the site; missing from a plugin before 0.4.63. */
+  product?: SiteLineProduct | null;
 }
 
 export interface SiteOrder {
