@@ -86,10 +86,7 @@ const captions = <String, Map<String, Caption>>{
       title: 'Your days in numbers',
       line: 'What you delivered and collected, day by day.',
     ),
-    'ar': (
-      title: 'أيامك بالأرقام',
-      line: 'توصيلاتك وما حصّلته، يومًا بيوم.',
-    ),
+    'ar': (title: 'أيامك بالأرقام', line: 'توصيلاتك وما حصّلته، يومًا بيوم.'),
     'tr': (
       title: 'Günleriniz rakamlarla',
       line: 'Teslim ve tahsil ettikleriniz, gün gün.',
