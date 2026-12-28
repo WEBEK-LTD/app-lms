@@ -13,6 +13,7 @@ import { regionOrder, whatsappLines, type WhatsAppRegion } from "../contact-line
 import { PROVIDER_NAME } from "../payments/provider";
 import { formatDate } from "@/i18n/format";
 import type { Lang } from "@/i18n/config";
+import type { CustomerLang } from "../i18n/customer-lang";
 import type { ReceiptDocument, ReceiptItem, ReceiptParty, ReceiptTotal } from "./pdf";
 import { receiptWord, type ReceiptWordKey } from "./words";
 
@@ -33,13 +34,16 @@ import { receiptWord, type ReceiptWordKey } from "./words";
 
 type W = (key: ReceiptWordKey, values?: Record<string, string>) => string;
 
+/** French has a no-break space before its colon. */
+const colon = (lang: CustomerLang) => (lang === "fr" ? "\u00a0:" : ":");
+
 const wordsFor =
-  (lang: Lang): W =>
+  (lang: CustomerLang): W =>
   (key, values) =>
     receiptWord(lang, key, values);
 
 /** "21 October 2026 at 14:05 (GMT+3)" in the language, in `zone`; the offset as GMT in every language, read left to right. */
-export function receiptDate(lang: Lang, at: Date, zone: string): string {
+export function receiptDate(lang: CustomerLang, at: Date, zone: string): string {
   const when = formatDate(lang, at, { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zone });
   const offset = new Intl.DateTimeFormat("en-GB", { timeZone: zone, timeZoneName: "shortOffset" }).formatToParts(at).find((p) => p.type === "timeZoneName")?.value ?? "GMT";
   return `${when} ${ltrSpan(`(${offset})`)}`;
@@ -74,7 +78,7 @@ export function yallappSeller(lang: Lang, contact: ContactSetting, invoiceLines:
 }
 
 /** A business as the seller: its app's name and how its customers reach it (the app's support email and WhatsApp). */
-export function businessSeller(lang: Lang, app: Pick<App, "appName" | "supportEmail" | "hostedSettings">): ReceiptParty {
+export function businessSeller(lang: CustomerLang, app: Pick<App, "appName" | "supportEmail" | "hostedSettings">): ReceiptParty {
   const w = wordsFor(lang);
   const whatsapp = app.hostedSettings?.supportWhatsapp ?? null;
   return {
@@ -197,7 +201,7 @@ export function planReceipt(input: PlanReceiptInput): ReceiptDocument {
 }
 
 export interface OrderReceiptInput {
-  lang: Lang;
+  lang: CustomerLang;
   app: Pick<App, "appName" | "supportEmail" | "hostedSettings" | "primaryColor" | "demo">;
   order: CatalogOrder;
   zone: string;
@@ -249,7 +253,7 @@ export function orderReceipt(input: OrderReceiptInput): ReceiptDocument {
     lang,
     title: w("receipt"),
     numberLine: `${w("orderNumber", { number: ltrSpan(number) })}`,
-    headerLines: [`${w("date")}: ${receiptDate(lang, order.paidAt ?? order.createdAt, input.zone)}`],
+    headerLines: [`${w("date")}${colon(lang)} ${receiptDate(lang, order.paidAt ?? order.createdAt, input.zone)}`],
     status: statusOf(w, { refunded: order.status === "refunded", refundedCents: refunded, demo: Boolean(app.demo) }),
     seller: businessSeller(lang, app),
     buyer: customer
@@ -280,7 +284,7 @@ export function orderReceipt(input: OrderReceiptInput): ReceiptDocument {
 }
 
 export interface DonationReceiptInput {
-  lang: Lang;
+  lang: CustomerLang;
   app: Pick<App, "appName" | "supportEmail" | "hostedSettings" | "primaryColor" | "demo">;
   donation: Donation;
   zone: string;
@@ -300,7 +304,7 @@ export function donationReceipt(input: DonationReceiptInput): ReceiptDocument {
     lang,
     title: w("donationReceipt"),
     numberLine: `${w("number")} ${ltrSpan(reference)}`,
-    headerLines: [`${w("date")}: ${receiptDate(lang, donation.paidAt ?? donation.createdAt, input.zone)}`],
+    headerLines: [`${w("date")}${colon(lang)} ${receiptDate(lang, donation.paidAt ?? donation.createdAt, input.zone)}`],
     status: statusOf(w, { refunded: donation.status === "refunded", refundedCents: refunded, demo: Boolean(app.demo) }),
     seller: businessSeller(lang, app),
     buyer: donation.donorName || donation.donorEmail ? { label: w("donor"), name: donation.donorName ?? "—", lines: donation.donorEmail ? [ltrSpan(donation.donorEmail)] : [] } : null,

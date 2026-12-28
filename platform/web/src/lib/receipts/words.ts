@@ -1,8 +1,8 @@
-import type { Lang } from "@/i18n/config";
+import type { CustomerLang } from "../i18n/customer-lang";
 
 /**
- * 71 The words of the receipts' PDF (lib/receipts/pdf.ts) in English, Arabic
- * and Turkish: Yallapp's receipts to clients follow the client's language,
+ * 71 The words of the receipts' PDF (lib/receipts/pdf.ts) in English, Arabic,
+ * Turkish and French: Yallapp's receipts to clients follow the client's language,
  * a business's receipts the language its app shows the customer. Every key
  * in every language (checked by the type); `{name}` is filled in.
  */
@@ -211,16 +211,83 @@ const tr: ReceiptWords = {
   whatsappInternational: "WhatsApp {number} (diğer ülkeler)",
 };
 
-const WORDS: Record<Lang, ReceiptWords> = { en, ar, tr };
+const fr: ReceiptWords = {
+  receipt: "Reçu",
+  donationReceipt: "Reçu de don",
+  number: "N°",
+  date: "Date",
+  status: "Statut",
+  from: "De",
+  billedTo: "Facturé à",
+  donor: "Donateur",
+  customer: "Client",
+  details: "Détails",
+  item: "Article",
+  quantity: "Qté",
+  amount: "Montant",
+  subtotal: "Sous-total",
+  shipping: "Livraison",
+  deliveryFee: "Frais de livraison",
+  coupon: "Code promo {code}",
+  points: "Points de fidélité ({points})",
+  taxIncluded: "Dont {tax}",
+  total: "Total",
+  refunded: "Remboursé",
+  payment: "Paiement",
+  paidWith: "Moyen de paiement",
+  cardThrough: "Carte bancaire, via {provider}",
+  reference: "Référence",
+  couponCovered: "Le code promo a couvert tout le prix : aucun paiement par carte.",
+  bankTransfer: "Virement bancaire à Yallapp",
+  paid: "Payé",
+  refundedAll: "Remboursé",
+  refundedPart: "Remboursé en partie",
+  demo: "Démo : aucun montant débité",
+  refundedNote: "{amount} de ce paiement ont été remboursés sur la carte utilisée.",
+  app: "Application",
+  planItem: "Formule {plan}",
+  oneMonth: "1 mois",
+  oneYear: "1 an",
+  sixMonths: "6 mois",
+  twoYears: "2 ans",
+  threeYears: "3 ans",
+  lifetime: "À vie",
+  oneTimePayment: "Paiement unique",
+  addonItem: "Option : {addon}",
+  storageItem: "Stockage {packs}",
+  storageDetail: "Pour la médiathèque, jusqu'à la fin de la période de la formule",
+  storageRenewed: "Stockage renouvelé : {packs}",
+  priceShown: "Prix affiché : environ {amount}. Votre banque a pu convertir le débit à son propre taux.",
+  orderNumber: "Commande {number}",
+  collection: "Mode de réception",
+  pickup: "Retrait",
+  delivery: "Livraison",
+  deliveryTo: "Livraison à {address}",
+  campaign: "Collecte",
+  monthly: "Don mensuel",
+  oneTime: "Don ponctuel",
+  donation: "Don",
+  marketplace: "Montant versé sur le compte de paiement de Yallapp, qui reverse sa part à {shop}.",
+  thanksYallapp: "Merci d'utiliser Yallapp. Conservez ce reçu.",
+  thanks: "Merci. Conservez ce reçu.",
+  thanksDonation: "Merci de soutenir {org}. Conservez ce reçu.",
+  place: "Le Caire, Égypte",
+  whatsapp: "WhatsApp {number}",
+  whatsappEgypt: "WhatsApp {number} (en Égypte)",
+  whatsappTurkiye: "WhatsApp {number} (en Turquie)",
+  whatsappInternational: "WhatsApp {number} (international)",
+};
+
+const WORDS: Record<CustomerLang, ReceiptWords> = { en, ar, tr, fr };
 
 export type ReceiptWordKey = keyof ReceiptWords;
 
 /** A receipt word in `lang`, with its `{placeholders}` filled in. */
-export function receiptWord(lang: Lang, key: ReceiptWordKey, values: Record<string, string> = {}): string {
+export function receiptWord(lang: CustomerLang, key: ReceiptWordKey, values: Record<string, string> = {}): string {
   return WORDS[lang][key].replace(/\{(\w+)\}/g, (all, name: string) => values[name] ?? all);
 }
 
 /** Every language's words, for the tests. */
-export function receiptWords(lang: Lang): ReceiptWords {
+export function receiptWords(lang: CustomerLang): ReceiptWords {
   return WORDS[lang];
 }

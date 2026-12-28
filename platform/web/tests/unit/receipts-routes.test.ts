@@ -304,11 +304,11 @@ describe("71 the customers' receipt links", () => {
     const paid = await donation(app, true);
     const pending = await donation(app, false);
     await expectPdf(await donationPdf(request(), params({ code: paid.receiptCode })), ["Donation receipt", "D-1", "Mona Hassan"]);
-    // The language asked for (`lang`, else the browser's), when it is English, Arabic or Turkish.
+    // The language asked for (`lang`, else the browser's), when it is English, Arabic, Turkish or French.
     const ar = await donationPdf(request("http://localhost/x?lang=ar"), params({ code: paid.receiptCode }));
     expect(squash(await pdfAllText(new Uint8Array(await ar.arrayBuffer())))).toContain("إيصالتبرع");
     await expectPdf(await donationPdf(request("http://localhost/x", { "accept-language": "tr-TR,tr;q=0.9,en;q=0.8" }), params({ code: paid.receiptCode })), ["Bağış makbuzu"]);
-    await expectPdf(await donationPdf(request("http://localhost/x?lang=fr"), params({ code: paid.receiptCode })), ["Donation receipt"]);
+    await expectPdf(await donationPdf(request("http://localhost/x?lang=de"), params({ code: paid.receiptCode })), ["Donation receipt"]);
     expect((await donationPdf(request(), params({ code: pending.receiptCode }))).status).toBe(404);
     expect((await donationPdf(request(), params({ code: "x".repeat(32) }))).status).toBe(404);
     expect((await donationPdf(request(), params({ code: "short" }))).status).toBe(404);

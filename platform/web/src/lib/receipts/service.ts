@@ -20,6 +20,7 @@ import { planName } from "../plans";
 import { getPlans, platformSetting } from "../settings/platform";
 import { receiptNumber } from "../billing/receipt";
 import { dashboardTextFor } from "../dashboard-words";
+import { CUSTOMER_LANGS, dashboardLang, type CustomerLang } from "../i18n/customer-lang";
 import { isLang, type Lang } from "@/i18n/config";
 import { donationReceipt, orderReceipt, planReceipt, receiptFilename } from "./build";
 import { renderReceiptPdf, type ReceiptDocument } from "./pdf";
@@ -81,29 +82,35 @@ export async function planReceiptDocument(store: DataStore, payment: PlanPayment
 /**
  * The language of a business's receipt: the one asked for (`wanted`: a
  * `lang` parameter or the browser's Accept-Language) when the app has it,
- * else the app's main language; English when that isn't English, Arabic or
- * Turkish. A customer's own language isn't kept with their order.
+ * else the app's main language; English when that isn't English, Arabic,
+ * Turkish or French. A customer's own language isn't kept with their order.
  */
-export async function customerLang(store: DataStore, app: Pick<App, "id">, wanted?: string | null): Promise<Lang> {
+export async function receiptLang(store: DataStore, app: Pick<App, "id">, wanted?: string | null): Promise<CustomerLang> {
   const languages = (await publishedLayout(store, app.id))?.languages ?? null;
   const asked = wanted?.trim().toLowerCase() ?? "";
-  if (isLang(asked) && (!languages || languages.available.includes(asked))) return asked;
+  const exact = CUSTOMER_LANGS.find((l) => l === asked);
+  if (exact && (!languages || languages.available.includes(exact))) return exact;
   const chosen = languages ? pickLanguage(wanted, languages) : asked.split(/[-_,;]/)[0];
-  return isLang(chosen) ? chosen : "en";
+  return CUSTOMER_LANGS.find((l) => l === chosen) ?? "en";
+}
+
+/** 304 The same for the emails, which have no French yet: the nearest of the dashboard's languages. */
+export async function customerLang(store: DataStore, app: Pick<App, "id">, wanted?: string | null): Promise<Lang> {
+  return dashboardLang(await receiptLang(store, app, wanted));
 }
 
 /** A customer's paid order (products, a restaurant's order, tickets, courses, a membership). */
-export async function orderReceiptPdf(store: DataStore, app: App, order: CatalogOrder, lang?: Lang): Promise<ReceiptPdf | null> {
+export async function orderReceiptPdf(store: DataStore, app: App, order: CatalogOrder, lang?: CustomerLang): Promise<ReceiptPdf | null> {
   if (order.appId !== app.id || !order.paidAt) return null;
-  const document = orderReceipt({ lang: lang ?? (await customerLang(store, app, order.lang)), app, order, zone: await appZone(store, app) });
+  const document = orderReceipt({ lang: lang ?? (await receiptLang(store, app, order.lang)), app, order, zone: await appZone(store, app) });
   return { pdf: await renderReceiptPdf(document), filename: receiptFilename(orderNumber(order)) };
 }
 
 /** A paid (or refunded) donation. */
-export async function donationReceiptPdf(store: DataStore, app: App, donation: Donation, lang?: Lang): Promise<ReceiptPdf | null> {
+export async function donationReceiptPdf(store: DataStore, app: App, donation: Donation, lang?: CustomerLang): Promise<ReceiptPdf | null> {
   if (donation.appId !== app.id || (donation.status !== "paid" && donation.status !== "refunded")) return null;
   // 96.4 By default in the language the donor started it in, when the app has it.
-  const document = donationReceipt({ lang: lang ?? (await customerLang(store, app, donation.lang)), app, donation, zone: await appZone(store, app) });
+  const document = donationReceipt({ lang: lang ?? (await receiptLang(store, app, donation.lang)), app, donation, zone: await appZone(store, app) });
   return { pdf: await renderReceiptPdf(document), filename: receiptFilename(donationReference(donation)) };
 }
 
@@ -143,7 +150,7 @@ export async function sendOrderReceipt(store: DataStore, app: App, order: Catalo
     const zone = await appZone(store, app);
     // 96.4 In the language the customer checked out in, when the app has it.
     const lang = await customerLang(store, app, order.lang);
-    const attachments = await receiptAttachment(() => orderReceiptPdf(store, app, order, lang));
+    const attachments = await receiptAttachment(() => orderReceiptPdf(store, app, order));
     const shopName = app.appName?.trim() || "—";
     const paidAt = order.paidAt ?? order.createdAt;
     // The order's lines, then (after a blank line) how a restaurant's order is collected.
