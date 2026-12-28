@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 
 import '../../l10n/app_localizations.dart';
 
@@ -7,6 +7,35 @@ import '../../l10n/app_localizations.dart';
 /// shawarma" in an Arabic line, a customer's name, a price): a Unicode
 /// first-strong isolate, so its words and numbers stay together and in order.
 String isolate(String text) => '\u2068$text\u2069';
+
+/// 306 A longer text somebody wrote (a product's description), in its own
+/// direction, so an English one keeps its full stops at its end on an Arabic
+/// screen; it stays at the start of the screen's side.
+class OwnText extends StatelessWidget {
+  const OwnText(this.text, {super.key, this.style, this.maxLines});
+
+  final String text;
+  final TextStyle? style;
+
+  /// The lines shown before "…"; all of them when null.
+  final int? maxLines;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    maxLines: maxLines,
+    overflow: maxLines == null ? null : TextOverflow.ellipsis,
+    textDirection: Bidi.startsWithRtl(text)
+        ? TextDirection.rtl
+        : Bidi.startsWithLtr(text)
+        ? TextDirection.ltr
+        : null,
+    textAlign: Directionality.of(context) == TextDirection.rtl
+        ? TextAlign.right
+        : TextAlign.left,
+    style: style,
+  );
+}
 
 extension L10nContext on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
