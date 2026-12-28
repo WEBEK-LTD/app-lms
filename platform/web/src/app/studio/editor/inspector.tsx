@@ -409,7 +409,7 @@ function SizeControl({ label, value, onChange }: { label: string; value: StudioS
           aria-label={label}
           value={mode}
           onChange={(e) => onChange(e.target.value === "fixed" ? 100 : e.target.value === "auto" ? undefined : (e.target.value as "fill" | "hug"))}
-          className="cursor-pointer appearance-none border-0 bg-transparent p-0 text-end text-[13px] outline-none"
+          className="field-sizing-content cursor-pointer appearance-none border-0 bg-transparent p-0 text-end text-[13px] outline-none"
         >
           <option value="auto">{t("studio.auto")}</option>
           <option value="fill">{t("studio.fill")}</option>

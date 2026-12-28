@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/icon-names";
+import type { Lang } from "@/i18n/config";
 import { demoSlugOfKind, KINDS, kindById, publicKindName } from "./app/kinds";
 import { LEGAL_COMPANY } from "./company";
 import { ALL_STORES_TEXT, MORE_ANDROID_STORES_TEXT, PUBLISHED_STORES_TEXT } from "./stores";
@@ -373,9 +374,33 @@ export function screenSrc(screen: string): string {
   return `/screens/${screen}.${WEBP_SCREENS.has(screen) ? "webp" : "png"}`;
 }
 
-/** Screenshots of the client dashboard in public/screens (scripts/capture-dashboard-screens.ts). */
+/** 299.14 The screens that have a picture of the same app in Arabic. */
+const ARABIC_SCREENS: Partial<Record<AppScreen, AppScreen>> = {
+  "academy-home": "academy-home-ar",
+  "realestate-search": "realestate-search-ar",
+  "showroom-majd-home": "showroom-majd-home-ar",
+  "showroom-raya-home": "showroom-raya-home-ar",
+  "maarad-home": "maarad-home-ar",
+};
+
+/** 299.14 The screen a page in this language shows: on an Arabic page the app in Arabic, where there is a picture of it. */
+export function screenFor(screen: AppScreen, lang: Lang): AppScreen {
+  return (lang === "ar" && ARABIC_SCREENS[screen]) || screen;
+}
+
+/** 299.14 A list of screens as a page in this language shows it, each once. */
+export function screensFor(screens: readonly AppScreen[], lang: Lang): AppScreen[] {
+  return [...new Set(screens.map((screen) => screenFor(screen, lang)))];
+}
+
+/** Screenshots of the client dashboard and of Studio in public/screens, one in each of the site's languages (299.14 tests/screens/dashboard.screens.ts and studio.screens.ts). */
 export const DASHBOARD_SCREENS = ["dashboard-pages", "dashboard-setup", "dashboard-builds", "studio-editor", "studio-home", "studio-project"] as const;
 export type DashboardScreen = (typeof DASHBOARD_SCREENS)[number];
+
+/** 299.14 A dashboard screen's picture in the page's language. */
+export function dashboardSrc(screen: DashboardScreen, lang: Lang): string {
+  return `/screens/${screen}${lang === "en" ? "" : `-${lang}`}.webp`;
+}
 
 export const SCREEN_ALT: Record<AppScreen | DashboardScreen, string> = {
   "academy-home": "An academy app's home screen with courses",
@@ -406,9 +431,9 @@ export const SCREEN_ALT: Record<AppScreen | DashboardScreen, string> = {
   "events-ticket": "A ticket with its QR code, ready to show at the door",
   "charity-home": "A charity app's campaigns with how close each is to its goal",
   "charity-campaign": "A campaign with its story, progress and amounts to give",
-  "dashboard-pages": "The pages and look editor in the Yallapp dashboard",
-  "dashboard-setup": "The app setup steps in the Yallapp dashboard",
-  "dashboard-builds": "Builds and downloads in the Yallapp dashboard",
+  "dashboard-pages": "The pages editor in the Yallapp dashboard: a flower shop's blocks, and beside them the app itself with its products and prices",
+  "dashboard-setup": "App setup in the Yallapp dashboard: its steps, a flower shop's name and icon, and the live preview",
+  "dashboard-builds": "Builds and downloads in the Yallapp dashboard: a flower shop's first Android and iPhone build, ready",
   "studio-cafe-home": "A café's home page designed in Yallapp Studio, with its own cards for the dishes",
   "studio-cafe-home-dark": "The same Studio page in dark mode, with its dark colors",
   "delivery-send": "A delivery app's screen to send a parcel: the service, the pickup and the drop-off",
@@ -656,9 +681,9 @@ export const SCREEN_ALT: Record<AppScreen | DashboardScreen, string> = {
   "maarad-product": "A dress in Maarad: its photo, the boutique it comes from, its price and sizes, add to cart and buy now",
   "maarad-cart": "A Maarad cart with pieces from three boutiques, each boutique with its own logo and subtotal",
   "maarad-boutiques": "Maarad's boutiques: each with its cover, logo, city and number of pieces",
-  "studio-editor": "The Yallapp Studio editor: elements on the left, the page on the phone, its settings on the right",
-  "studio-home": "Yallapp Studio's home with the account's projects",
-  "studio-project": "A Studio project's dashboard",
+  "studio-editor": "The Yallapp Studio editor: elements and layers on the left, a flower shop's page on the phone, its settings on the right",
+  "studio-home": "Yallapp Studio's home with an account's three projects: food delivery, furniture and flowers",
+  "studio-project": "A Studio project's dashboard: its home on a phone, its plan and its finished steps before publishing",
 };
 
 // ---------------------------------------------------------------------------

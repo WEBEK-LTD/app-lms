@@ -178,7 +178,7 @@ function DocFigures({ screens, lang }: { screens: (AppScreen | DashboardScreen)[
   return (
     <div className="flex flex-col gap-5 rounded-[18px] bg-sand p-4 sm:p-6" data-doc-figures="">
       {pages.map((screen) => (
-        <BrowserFrame key={screen} screen={screen} path={DASHBOARD_PATHS[screen]} alt={alt[screen]} />
+        <BrowserFrame key={screen} screen={screen} lang={lang} path={DASHBOARD_PATHS[screen]} alt={alt[screen]} />
       ))}
       {phones.length ? (
         <div className="flex flex-wrap justify-center gap-4">

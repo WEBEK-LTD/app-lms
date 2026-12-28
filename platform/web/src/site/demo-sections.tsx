@@ -16,7 +16,7 @@ import { DEMO_RETENTION_HOURS, DEMO_SIGN_IN, DEMO_SLUGS, DEMO_TYPES, demoKind, F
 import { DEMO_BRANDS, DEMO_SECOND_APP_STEP } from "@/lib/demo/content";
 import { staffAppNameOf } from "@/lib/school/staff-app";
 import { appUrl } from "@/lib/env";
-import { solution as solutionPage } from "@/lib/marketing";
+import { screenFor, screensFor, solution as solutionPage } from "@/lib/marketing";
 import { allSolutionsFor, demoGuideFor, kindNameFor, screenAltFor, solutionFor } from "@/lib/marketing-lang";
 import { publishedSitePage } from "@/lib/site-editor/published";
 import { fillItem } from "@/lib/site-editor/templates";
@@ -237,7 +237,7 @@ export function DemoAppSection({ type, lang, ready, tinted, secondReady = false,
           ) : null}
         </div>
         <div className="flex min-w-0 flex-[1_1_320px] flex-wrap justify-center gap-5">
-          {guide.screens.map((screen) => (
+          {screensFor(guide.screens, lang).map((screen) => (
             <DeviceFrame key={screen} screen={screen} size="sm" alt={alt[screen]} />
           ))}
         </div>
@@ -262,6 +262,7 @@ export function DemoAppSection({ type, lang, ready, tinted, secondReady = false,
 export function DemoTitle({ lang, w, v }: PageSectionProps) {
   const m = messagesFor(lang).demo;
   const alt = screenAltFor(lang);
+  const screen = screenFor("academy-home", lang);
   // 299.7 Near the top: what a visitor with an iPhone does, and Studio's demos.
   const links = (
     <>
@@ -269,7 +270,7 @@ export function DemoTitle({ lang, w, v }: PageSectionProps) {
       <MoreLink href={localePath(lang, "/demo/studio")}>{m.studioLink}</MoreLink>
     </>
   );
-  return <PageTitleBand w={w} v={v} links={links} aside={<DeviceFrame screen="academy-home" size="md" alt={alt["academy-home"]} priority />} />;
+  return <PageTitleBand w={w} v={v} links={links} aside={<DeviceFrame screen={screen} size="md" alt={alt[screen]} priority />} />;
 }
 
 /** The note after a download that isn't there (`?download=unavailable`), and how to sign in. */
@@ -362,10 +363,10 @@ export function DemoStudioEditor(props: PageSectionProps) {
   return (
     <Section tinted id="editor">
       <SectionTitle title={w("title")} text={optionalText(props, "text")} />
-      <BrowserFrame screen="studio-editor" path={DASHBOARD_PATHS["studio-editor"]} alt={alt["studio-editor"]} />
+      <BrowserFrame screen="studio-editor" lang={lang} path={DASHBOARD_PATHS["studio-editor"]} alt={alt["studio-editor"]} />
       <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
-        <BrowserFrame screen="studio-home" path={DASHBOARD_PATHS["studio-home"]} alt={alt["studio-home"]} />
-        <BrowserFrame screen="studio-project" path={DASHBOARD_PATHS["studio-project"]} alt={alt["studio-project"]} />
+        <BrowserFrame screen="studio-home" lang={lang} path={DASHBOARD_PATHS["studio-home"]} alt={alt["studio-home"]} />
+        <BrowserFrame screen="studio-project" lang={lang} path={DASHBOARD_PATHS["studio-project"]} alt={alt["studio-project"]} />
       </div>
     </Section>
   );

@@ -24,7 +24,7 @@ import { DEMO_SLUGS } from "@/lib/demo/constants";
 import { HOME_STUDIO_KINDS, HOME_STUDIO_PAGES } from "@/lib/studio/home-kinds";
 import { storyCopyFor } from "@/content/stories";
 import { lookScreen } from "./look-shots";
-import type { AppScreen } from "@/lib/marketing";
+import { screenFor, type AppScreen } from "@/lib/marketing";
 import { allSolutionsFor, comparisonFor, featureGroupsFor, integrationGroupsFor, planFor, screenAltFor, solutionFor, solutionsFor, stepsFor } from "@/lib/marketing-lang";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { LANG_INFO } from "@/i18n/config";
@@ -195,7 +195,7 @@ export async function HomeHero({ lang, w, v, editing }: HomeSectionProps) {
           </div>
         </div>
         <HeroStage notices={notices} label={h.appsGroup}>
-          {FAN.map((phone, index) => (
+          {FAN.map((phone) => ({ ...phone, screen: screenFor(phone.screen, lang) })).map((phone, index) => (
             <div
               key={phone.screen}
               className="hero-phone"
@@ -256,7 +256,7 @@ export function HomeSolutions(props: HomeSectionProps) {
     // 289 A kind with no solution page is named as the menu names it.
     const solution = page.solution ? solutionFor(lang, page.solution) : undefined;
     if (page.solution && !solution) return [];
-    return [{ ...page, name: solution?.name ?? m.nav[page.nav], line: m.nav[`${page.nav}Text`] }];
+    return [{ ...page, light: screenFor(page.light, lang), dark: screenFor(page.dark, lang), name: solution?.name ?? m.nav[page.nav], line: m.nav[`${page.nav}Text`] }];
   });
   const readStory = storyCopyFor(lang).ui.readStory;
   return (
@@ -370,7 +370,7 @@ export function HomeStudio({ lang, w }: HomeSectionProps) {
         </div>
         <div className="relative flex min-w-0 flex-[1_1_520px] items-end justify-center">
           <div className="w-full" data-parallax="0.025" style={{ translate: "0 var(--py, 0px)" }}>
-            <BrowserFrame screen="studio-editor" path={DASHBOARD_PATHS["studio-editor"]} alt={alt["studio-editor"]} className="w-full" />
+            <BrowserFrame screen="studio-editor" lang={lang} path={DASHBOARD_PATHS["studio-editor"]} alt={alt["studio-editor"]} className="w-full" />
           </div>
           <div className="absolute -bottom-6 end-[-8px] hidden sm:flex" data-parallax="-0.05" style={{ translate: "0 var(--py, 0px)" }}>
             {/* 130.49 A Studio demo in its Signature look A, by night. */}
@@ -461,14 +461,14 @@ export function HomeDashboard(props: HomeSectionProps) {
   return (
     <Section>
       <SectionTitle title={w("title")} text={optional(props, "text")} />
-      <BrowserFrame screen="dashboard-pages" path={DASHBOARD_PATHS["dashboard-pages"]} alt={alt["dashboard-pages"]} />
+      <BrowserFrame screen="dashboard-pages" lang={lang} path={DASHBOARD_PATHS["dashboard-pages"]} alt={alt["dashboard-pages"]} />
       <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]" data-reveal-group="">
         <div className="flex flex-col gap-3">
-          <BrowserFrame screen="dashboard-setup" path={DASHBOARD_PATHS["dashboard-setup"]} alt={alt["dashboard-setup"]} />
+          <BrowserFrame screen="dashboard-setup" lang={lang} path={DASHBOARD_PATHS["dashboard-setup"]} alt={alt["dashboard-setup"]} />
           <p className="m-0 text-[15px] text-ink-4">{richText(h.setup, bold)}</p>
         </div>
         <div className="flex flex-col gap-3">
-          <BrowserFrame screen="dashboard-builds" path={DASHBOARD_PATHS["dashboard-builds"]} alt={alt["dashboard-builds"]} />
+          <BrowserFrame screen="dashboard-builds" lang={lang} path={DASHBOARD_PATHS["dashboard-builds"]} alt={alt["dashboard-builds"]} />
           <p className="m-0 text-[15px] text-ink-4">{richText(h.builds, bold)}</p>
         </div>
       </div>

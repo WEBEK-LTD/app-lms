@@ -6,6 +6,8 @@
  */
 export interface AuthWords {
   welcome: string;
+  /** 299.14 The setup's live preview, with the name as it is typed. */
+  welcomeTo: string;
   intro: string;
   mobileNumber: string;
   sendCode: string;
@@ -25,6 +27,7 @@ export interface AuthWords {
 
 const EN: AuthWords = {
   welcome: "Welcome",
+  welcomeTo: "Welcome to {name}",
   intro: "Sign in with your mobile number and we'll send you a verification code.",
   mobileNumber: "Mobile number",
   sendCode: "Send code",
@@ -43,6 +46,7 @@ const EN: AuthWords = {
 
 const AR: AuthWords = {
   welcome: "مرحبًا",
+  welcomeTo: "مرحبًا بك في {name}",
   intro: "سجّل الدخول برقم جوالك وسنرسل إليك رمز تحقق.",
   mobileNumber: "رقم الجوال",
   sendCode: "إرسال الرمز",
@@ -61,6 +65,7 @@ const AR: AuthWords = {
 
 const TR: AuthWords = {
   welcome: "Hoş geldiniz",
+  welcomeTo: "{name} uygulamasına hoş geldiniz",
   intro: "Cep telefonu numaranızla giriş yapın, size bir doğrulama kodu gönderelim.",
   mobileNumber: "Cep telefonu numarası",
   sendCode: "Kodu gönder",

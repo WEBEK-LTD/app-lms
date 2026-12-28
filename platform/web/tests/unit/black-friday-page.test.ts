@@ -9,7 +9,7 @@ import { MemoryStore } from "@/lib/data/memory";
 import type { OccasionRecord } from "@/lib/data/types";
 import { icuArguments, parseIcu } from "@/lib/i18n/icu";
 import { llmsText } from "@/lib/llms";
-import { ALL_SOLUTIONS, APP_SCREENS, SCREEN_ALT, screenSrc, STUDIO_SOLUTIONS, type AppScreen } from "@/lib/marketing";
+import { ALL_SOLUTIONS, APP_SCREENS, SCREEN_ALT, screenFor, screenSrc, STUDIO_SOLUTIONS, type AppScreen } from "@/lib/marketing";
 import { newOccasion } from "@/lib/occasions";
 import { PLAN_INFO, planPriceOf, planSettingOf, plansWith, REGULAR_PLANS } from "@/lib/plans";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
@@ -279,11 +279,11 @@ describe("124 Black Friday's page", () => {
       // The opening and the receipt: only the premium academy's screens and Studio's; 130.50 the shelf: each kind's app, every picture described, with no icon artwork left.
       const studioIds = new Set(STUDIO_SOLUTIONS.map((s) => s.id));
       const shots = [...shelfShots(shopWindowKinds(ALL_SOLUTIONS, studioIds), studioIds).values()];
-      const shelfScreens = shots.flatMap((s) => [s.front.light, ...(s.back ? [s.back.light] : [])]);
+      const shelfScreens = shots.flatMap((s) => [screenFor(s.front.light, lang), ...(s.back ? [s.back.light] : [])]);
       for (const [, s] of html.matchAll(/data-screen="([^"]+)"/g)) expect([...HERO_SCREENS, RECEIPT_SCREEN, ...shelfScreens]).toContain(s);
       expect(html.match(/data-shelf-shot="/g)).toHaveLength(ALL_SOLUTIONS.length);
       expect(html).not.toContain("bf-emblem");
-      for (const s of shots) expect(html).toContain(`alt="${escape(screenAltFor(lang)[s.front.light])}"`);
+      for (const s of shots) expect(html).toContain(`alt="${escape(screenAltFor(lang)[screenFor(s.front.light, lang)])}"`);
       // The night, scene by scene: every scene's moment and lines are in the HTML, the motion only leads to them.
       for (const scene of [t.hero.scene, t.plans.scene, t.kinds.scene, t.steps.scene, t.included.scene, t.terms.scene, t.faq.scene, t.final.scene]) {
         expect(html).toContain(escape(scene.label));
