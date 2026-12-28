@@ -124,12 +124,12 @@ describe("281 the pages with the header and footer", () => {
   // Each page's HTML with nothing published, as it was before part 2 (the same mocks and day); the home page's are part 1's.
   // 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
   const BEFORE: Record<string, string> = {
-    "home-en": "717d2b588ac9d22f22d703a6408839f4f2e55c69cf70ec723b7800d4f15413e6",
-    "home-ar": "ae00a0bac0e8fd50915f4dda568fc9b89b8b00c3f7667973204c8cb8a4d0e37f",
-    "home-tr": "3890006b824dcb76be4ba8b0d2631147084c2d4821b9f1da4d3ec5018ea6c383",
-    "features-en": "138d1c3e81c9e866fd32300483405735b4bc31e8e525a91d7115397900a4b0a2",
-    "features-ar": "783067c3af5f5808cb8e0e7d85fdacde003ace1a8367308d5643a2ef966ddb46",
-    "features-tr": "50061d3993272c2153631459ac9a6d52bcc56f94c8e2e9e1bbca2eb540461a32",
+    "home-en": "edec0c6e87ef8d44459cd1f072a039c98efefa6fe6d30d716d4f28a674975afa",
+    "home-ar": "e79604bc81c0fc78e4ede59a49c4b4d7d9e8d5b9a1844e3a81b65886fd671304",
+    "home-tr": "c17acdb4831c1b26aa3b54281c2706faa9e64530b333422c46340cebba901863",
+    "features-en": "c1ac98eb68f435f16f3cb62c9537d4978a02c70bdbd5af09cacbffda9fce00e4",
+    "features-ar": "f334ad1088e096f049e721c6e0dafb39be96cccf4b8ff0ecb11448e13f6b9161",
+    "features-tr": "1443052bf56d397fe1b93194f72ec3c0737ea9dab8bb99f0f1e57262d50d59e4",
     "faq-en": "4aa9a4283756c89708fb2fa74011a892179ea519e7af48c2153d48407aea5a45",
     "faq-ar": "912a6d7be72679b7c57b25a3472796a4afa58d350e998596b5eb38089ed161ad",
     "faq-tr": "519eb51cbe847b03d589227c925cf3ccc411e31e3002821ae6311f877ecc3526",

@@ -78,7 +78,7 @@ export function ProjectsGrid({ cards, words, samples }: { cards: ProjectCardView
             <div className="flex h-[190px] items-end justify-center" style={{ background: C.board, backgroundImage: `radial-gradient(${C.dot} 1px, transparent 1px)`, backgroundSize: "14px 14px" }}>
               <ProjectPhone home={card.home} size="card" words={words} samples={samples} />
             </div>
-            <div className="flex flex-col gap-2 px-4 pt-3.5 pb-4">
+            <div className="flex flex-1 flex-col gap-2 px-4 pt-3.5 pb-4">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="m-0 truncate text-[17px] font-extrabold">{card.name}</h2>
                 <span className="rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap" style={card.published ? { background: "var(--color-success-bg)", color: "var(--color-success)" } : { background: C.ivory, color: C.muted }}>
@@ -92,7 +92,8 @@ export function ProjectsGrid({ cards, words, samples }: { cards: ProjectCardView
               <div className="text-xs" style={{ color: C.muted }}>
                 {card.edited}
               </div>
-              <form action={openStudioProjectAction} className="mt-1 flex gap-2">
+              {/* 299.14 At the card's bottom: a longer plan name beside it takes a second line. */}
+              <form action={openStudioProjectAction} className="mt-auto flex gap-2 pt-1">
                 <input type="hidden" name="appId" value={card.id} />
                 <button
                   type="submit"

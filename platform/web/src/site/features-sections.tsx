@@ -90,7 +90,7 @@ function featureGroup(id: string, index: number): PageSection {
           group.screens.every(isDashboard) ? (
             <div className="flex flex-col gap-5">
               {group.screens.filter(isDashboard).map((screen) => (
-                <BrowserFrame key={screen} screen={screen} path={DASHBOARD_PATHS[screen]} alt={alt[screen]} />
+                <BrowserFrame key={screen} screen={screen} lang={lang} path={DASHBOARD_PATHS[screen]} alt={alt[screen]} />
               ))}
             </div>
           ) : (
@@ -174,7 +174,7 @@ export function HowDashboard(props: PageSectionProps) {
   return (
     <Section tinted>
       <SectionTitle title={w("title")} text={optionalText(props, "text")} />
-      <BrowserFrame screen="dashboard-setup" path={DASHBOARD_PATHS["dashboard-setup"]} alt={screenAltFor(lang)["dashboard-setup"]} />
+      <BrowserFrame screen="dashboard-setup" lang={lang} path={DASHBOARD_PATHS["dashboard-setup"]} alt={screenAltFor(lang)["dashboard-setup"]} />
       <MoreLink href={localePath(lang, "/docs/setup-steps")}>{w("link")}</MoreLink>
     </Section>
   );
