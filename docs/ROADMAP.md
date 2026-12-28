@@ -6142,6 +6142,7 @@ The owner (25 Dec 2026): look at the pages and the menus in the header and the f
 | [x] | 299.17 In the apps: the status bar's clock and battery are readable over every header (3.2 to 1 or more, measured on the new pictures), one size for all the names of a tab bar and the days of a week, a driver's "Accept" can be read on a dark brand, and the website's 98 pictures of the apps are taken again | `phase299_status_bar_test.dart`, `phase299_one_size_test.dart` |
 | [x] | 299.18 The pricing page says which kinds of app each Studio plan is for, how to pay, what happens when a plan ends and how to cancel. The plan and period a visitor presses (and New Year's code) go with the sign-up, are named on the start page and are already chosen on the Plan page | `phase299-pricing-answers.test.ts`, `phase299-chosen-plan.test.ts`, `signup-source.spec.ts` |
 | [x] | 299.19 A page is sent with its title and description in its head, whoever asks. One late title (a slow database) used to be sent at the end of the body, and the copy the network kept had none in its head for anyone: found by the daily check of 28 December on `/lifetime-app-builder` | `phase299-title-in-head.test.ts` |
+| [x] | 299.20 A project's phone in Studio, on its card and on its overview, is drawn as the market draws a template's: with entries of its kind of app (it said "[1] [2] [3]" under empty circles), in the design's own font, and for someone signed in (Safra's two covers stood one over the other) | `phase299-studio-cards.test.ts` |
 
 ## Phase 300: Admin › Analytics, everything in one place
 

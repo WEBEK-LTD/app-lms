@@ -1,4 +1,3 @@
-import { sampleEntries } from "@/lib/studio/sample-entries";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { openRegularAppsAction } from "@/app/actions/studio-projects";
@@ -8,6 +7,8 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
 import { studioProjectCard } from "@/lib/studio/projects";
+import { phonesFor } from "@/lib/studio-market/phones";
+import { MarketPhones } from "@/components/studio-market/phone";
 import { isStudioProject } from "@/lib/studio/section";
 import { StudioAccountMenu } from "./account-menu";
 import { ago, C, Glyph, StudioBar, StudioScreen } from "./chrome";
@@ -49,7 +50,7 @@ export default async function StudioHomePage() {
     }),
   );
   const current = context.app && isStudioProject(context.app) ? context.app : null;
-  const words = { price: t("studio.price"), addPicture: t("studio.addPicture"), addVideo: t("studio.addVideo"), send: t("studio.send"), search: t("studio.search"), days: t("studio.days"), hours: t("studio.hours"), minutes: t("studio.minutes"), seconds: t("studio.seconds"), copy: t("studio.copyCode") };
+  const phones = await phonesFor([{ views: cards.map((card) => card.home) }], now);
   return (
     <StudioScreen dir={dir} lang={lang}>
       <StudioBar>
@@ -90,7 +91,9 @@ export default async function StudioHomePage() {
           </Link>
         </div>
 
-        <ProjectsGrid cards={cards} words={words} samples={sampleEntries(now)} />
+        <MarketPhones phones={phones}>
+          <ProjectsGrid cards={cards} />
+        </MarketPhones>
 
         <section aria-labelledby="h-studio-plans" className="flex flex-wrap items-center gap-4 rounded-[18px] px-6 py-5" style={{ background: C.bar, color: C.barText }}>
           <Glyph name="workspace_premium" size={32} className="text-[#FF5A1F]" />
