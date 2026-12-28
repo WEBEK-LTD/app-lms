@@ -64,7 +64,8 @@ jobs:
           {
             if match '^(platform/web/|docs/api/pipeline\.yaml$|docs/build-config\.schema\.json$|custom-apps/[^/]+/(custom-app\.json$|editor\.json$|store/)|\.github/workflows/platform\.yml$)'; then echo web=true; else echo web=false; fi
             # 231 The community's MySQL stores (lib/community: store/*-mysql.ts, qa/mysql.ts, trust/store-mysql.ts) run on MariaDB too.
-            if match '^(platform/web/(drizzle/|src/lib/(data|db|community)/|scripts/migrate\.mjs$)|\.github/workflows/platform\.yml$)'; then echo db=true; else echo db=false; fi
+            # 79.7 So do the stores' own tests, and a new version of the database's driver.
+            if match '^(platform/web/(drizzle/|src/lib/(data|db|community)/|scripts/migrate\.mjs$|package-lock\.json$|tests/unit/[^/]*(mysql|-store)[^/]*\.test\.ts$)|\.github/workflows/platform\.yml$)'; then echo db=true; else echo db=false; fi
           } >> "$GITHUB_OUTPUT"
 
   pipeline-contract:
@@ -180,6 +181,26 @@ jobs:
           npm run db:migrate | tee "$RUNNER_TEMP/resume.log"
           grep -q "were already there" "$RUNNER_TEMP/resume.log"
           npm run db:migrate | grep -q "up to date"
+      # 79.7 The store's own tests, which the other job skips for want of a database: on a second
+      # database, so that the end-to-end tests start with an empty one.
+      - name: The store's tests on MariaDB
+        env:
+          DATABASE_URL: mysql://root:yallapp-ci-root@127.0.0.1:3306/yallapp_units
+          YALLAPP_TEST_DATABASE_URL: mysql://root:yallapp-ci-root@127.0.0.1:3306/yallapp_units
+        run: |
+          node -e '
+            const mysql = require("mysql2/promise");
+            (async () => {
+              const url = new URL(process.env.DATABASE_URL);
+              const name = url.pathname.slice(1);
+              url.pathname = "/";
+              const c = await mysql.createConnection(url.href);
+              await c.query("CREATE DATABASE `" + name + "` CHARACTER SET utf8mb4");
+              await c.end();
+            })();
+          '
+          npm run db:migrate
+          npx vitest run $(grep -rl YALLAPP_TEST_DATABASE_URL tests/unit) --maxWorkers=1 --testTimeout=60000
       - name: Build
         run: npm run build
       - name: Install Playwright Chromium

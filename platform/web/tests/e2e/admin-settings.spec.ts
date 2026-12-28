@@ -176,10 +176,10 @@ test("the team changes a plan's price and the pricing page shows it", async () =
   await expect(page.getByText("We publish the apps for you, every time")).toBeVisible();
 
   await page.goto("/admin/plans?plan=pro");
-  const reset = page.getByRole("region", { name: "Pro" }).getByRole("button", { name: "Back to the default plan" });
-  await reset.click();
-  // The button goes once the default is back; on a database that takes a moment.
-  await expect(reset).toHaveCount(0);
+  const own = page.getByRole("region", { name: "Pro" });
+  await own.getByRole("button", { name: "Back to the default plan" }).click();
+  // The button says "Saving…" and goes once the default is back; on a database that takes a moment.
+  await expect(own.getByRole("button", { name: /Back to the default plan|Saving/ })).toHaveCount(0);
   await page.goto("/pricing");
   await expect(page.locator('[data-pricing-plans] [data-plan="pro"]')).toContainText("On request");
 });
