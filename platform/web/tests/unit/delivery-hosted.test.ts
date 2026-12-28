@@ -3,7 +3,7 @@ import { newApp } from "@/lib/app/setup";
 import { deliverPaidOrder } from "@/lib/catalog/payment";
 import { encryptPaymentKeys } from "@/lib/catalog/settings";
 import type { MemoryStore } from "@/lib/data/memory";
-import { DEFAULT_CATALOG_SETTINGS, DEFAULT_HOSTED_SETTINGS, type App, type DeliverySettings } from "@/lib/data/types";
+import { DEFAULT_CATALOG_SETTINGS, DEFAULT_HOSTED_SETTINGS, type App, type DeliverySettings, type ShipmentInput } from "@/lib/data/types";
 import { parseCourierForm, parseDeliverySettings, parseServiceForm, parseZones, zonesText } from "@/lib/delivery/forms";
 import { coordinatesIn, isMapsLink, locateMapLink } from "@/lib/delivery/locate";
 import { deliveryServicePageItems } from "@/lib/delivery/page-items";
@@ -346,6 +346,48 @@ describe("104 delivery apps on the hosted API", () => {
     expect(((await call("GET", "/courier/jobs", { token: omar.access_token, query: { scope: "done" } })).body as { total: number }).total).toBe(1);
     const told = await store.listHostedNotifications({ appId: app.id, userId: customer.user.id, since: new Date(0), page: 1, perPage: 20 });
     expect(told.items.map((n) => n.title).reverse()).toEqual(["We got your shipment", "A courier has your shipment", "Your parcel was picked up", "Your parcel is on the way", "Delivered"]);
+  });
+
+  it("302 sums up the courier's days: deliveries, distance and cash, by the phone's own day", async () => {
+    const made = await store.createCourier({ appId: app.id, name: "Omar Said", phone: "+201005556666", email: null, vehicle: null, active: true }, NOW);
+    const other = await store.createCourier({ appId: app.id, name: "Hany", phone: "+201007778888", email: null, vehicle: null, active: true }, NOW);
+    if (!made.ok || !other.ok) throw new Error("no courier");
+    const omar = await signUp("1005556666", "Omar Said");
+    const shipment = (at: string, extra: Partial<ShipmentInput> = {}): ShipmentInput => ({
+      appId: app.id, userId: null, senderName: "Sara", senderPhone: null, serviceId: null, serviceName: null,
+      pickup: { ...TAHRIR }, dropoff: { ...TOWER, details: null }, zoneId: null, zoneName: null, distanceKm: 1.2,
+      packageSize: "small", packageDescription: null, recipientName: "Mona", recipientPhone: "+201001112222", notes: null,
+      priceCents: 32_00, currency: "EGP", paymentMethod: "cash", paymentStatus: "paid", orderId: null, status: "delivered",
+      courierId: made.courier.id, courierName: "Omar Said", timeline: [{ status: "delivered", at, note: null }], lang: null,
+      createdAt: new Date(at), updatedAt: NOW, ...extra,
+    });
+    const at = (hoursAgo: number) => new Date(NOW.getTime() - hoursAgo * 3600_000).toISOString();
+    for (const s of [
+      shipment(at(0)),
+      shipment(at(0), { priceCents: 50_50, distanceKm: null }),
+      shipment(at(0), { paymentMethod: "card" }),
+      // Another currency's cash, another courier's, one that failed and one from long ago.
+      shipment(at(0), { currency: "USD" }),
+      shipment(at(0), { courierId: other.courier.id }),
+      shipment(at(0), { status: "failed" }),
+      shipment(at(24 * 40)),
+      shipment(at(24 * 3), { priceCents: 10_00 }),
+    ]) await store.createShipment(s);
+    const get = async (utc_offset?: string) => (await call("GET", "/courier/summary", { token: omar.access_token, query: utc_offset === undefined ? {} : { utc_offset } })).body as { currency: string; today: string; days: { date: string }[] };
+    const day = (hoursAgo: number, offset = 0) => new Date(NOW.getTime() - hoursAgo * 3600_000 + offset * 60_000).toISOString().slice(0, 10);
+    expect(await get()).toEqual({
+      currency: "EGP",
+      today: day(0),
+      days: [
+        { date: day(0), delivered: 4, distance_km: 3.6, collected: "82.50" },
+        { date: day(72), delivered: 1, distance_km: 1.2, collected: "10.00" },
+      ],
+    });
+    // By the phone's clock, and an offset that isn't one is UTC.
+    expect(await get("840")).toMatchObject({ today: day(0, 840), days: [{ date: day(0, 840) }, { date: day(72, 840) }] });
+    expect(await get("9999")).toMatchObject({ today: day(0) });
+    const customer = await signUp("1001112222", "Karim Hassan");
+    expect((await call("GET", "/courier/summary", { token: customer.access_token })).status).toBe(403);
   });
 
   it("104.7 makes the store review account a test courier with its own parcels and a sample job", async () => {

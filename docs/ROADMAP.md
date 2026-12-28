@@ -6109,3 +6109,31 @@ The owner (24 Dec 2026), after paying for a plan: the page said "Renew by card" 
 | [x] | 298.12 A plan paid before the account's first app has all of it too: "Bring the subscription back" after cancelling, and the day it runs until in the email. In an account whose only app is a Studio project (which takes Studio plans only, 103R.3), the regular plan was nowhere to be seen and couldn't be cancelled: the project's Plan page now says it is paid and waits for the first regular app, with its renewal and "Cancel subscription" in the list, until that app takes it | `phase298-plan-standing.test.ts`, `phase291-dashboard-renewals.test.ts` |
 | [ ] | 298.10 Later: the next charge on the day the paid time ends, so nobody pays ahead (Stripe and PayPal can both start a subscription later; to be tried with test keys first) | |
 | [ ] | 298.11 On the live site, with the owner's Stripe account: a payment with a coupon, cancelling it, bringing it back, and the first renewal at the full price | |
+
+## Phase 302: Yallapp Courier's new design
+
+The owner's request (28 December): a completely new inside for Yallapp
+Courier, tidy and premium, unlike the old screens and every template, with
+the clarity of the two pictures sent as examples but not their colours.
+
+- **Only true things.** A screen is built where the platform has the data or
+  the action. The companies' delivery projects know the jobs, their stages,
+  the distance and the cash to collect; not what a company pays its courier,
+  a rating of the courier or their papers.
+- **Yallapp Courier only.** A client's own courier app keeps today's screens
+  (`modules/delivery`) until the owner says otherwise.
+- **For the road**: one thing leads on each screen, large numbers and touch
+  targets, the main action at the bottom; light and dark; English, Arabic and
+  Turkish; text up to 200%; 360 px wide phones; "reduce motion".
+
+| | Step | Checks |
+|---|---|---|
+| [~] | 302.1 Three directions as pictures (home, new jobs, the job with its map, in Arabic) for the owner to choose from: the road sign, the big number, the speed lines | |
+| [x] | 302.2 The courier's last 30 days from the company's server (`GET /courier/summary`): each day's deliveries, distance and cash collected, by the phone's own day; the app reads it (`CourierSummary`), and has none on an older server | `delivery-hosted.test.ts`, `courier_summary_test.dart` |
+| [ ] | 302.3 The chosen direction: colours, type, buttons, the slide to confirm, light and dark | |
+| [ ] | 302.4 Opening, signing in, the companies | |
+| [ ] | 302.5 Home, on and off duty, the new jobs | |
+| [ ] | 302.6 The job with its map and its steps | |
+| [ ] | 302.7 My jobs, the record, the cash collected | |
+| [ ] | 302.8 The account, the company's contact, the settings | |
+| [ ] | 302.9 Tests in the three languages, light and dark, large text; new store pictures, prepared and not sent | |

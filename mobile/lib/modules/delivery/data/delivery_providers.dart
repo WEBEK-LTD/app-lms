@@ -73,6 +73,11 @@ final courierProfileProvider = FutureProvider.autoDispose<CourierProfile>(
   (ref) => ref.read(yallappApiProvider).getCourier(),
 );
 
+/// 302 The courier's last 30 days; null on a server from before it.
+final courierSummaryProvider = FutureProvider.autoDispose<CourierSummary?>(
+  (ref) => ref.read(yallappApiProvider).getCourierSummary(),
+);
+
 class _JobsController extends PagedController<CourierJob> {
   _JobsController(this.scope);
 

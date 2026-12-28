@@ -2261,6 +2261,16 @@ class FakeApi implements YallappApi {
   Future<CourierProfile> getCourier() =>
       _answer('getCourier', () => CourierProfile.fromJson(courier));
 
+  /// 302 What [getCourierSummary] answers; null: an older server.
+  Map<String, dynamic>? courierSummary;
+
+  @override
+  Future<CourierSummary?> getCourierSummary() =>
+      _answer('getCourierSummary', () {
+        final json = courierSummary;
+        return json == null ? null : CourierSummary.fromJson(json);
+      });
+
   @override
   Future<CourierProfile> setCourierDuty(bool onDuty) =>
       _answer('setCourierDuty', () {
