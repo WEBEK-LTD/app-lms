@@ -2,12 +2,15 @@ import type { ReactNode } from "react";
 import Link from "@/app/admin/link";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
+import { tabClass, tabsBox } from "./tab-classes";
 
 /**
  * The admin's premium pieces: a headline number with its change and trend, bar charts with a value
  * on hover, and the change badge. Server components, no chart library: plain HTML and SVG in the
  * brand's tokens, in light and dark.
  */
+
+export { tabClass, tabsBox };
 
 /** A change against the period before: green when it went the good way, red when the bad way. */
 export function Delta({ value, goodWhenUp = true, against }: { value: number | null; goodWhenUp?: boolean; against: string }) {
@@ -188,16 +191,6 @@ export function MiniStats({ items, columns = 3 }: { items: { label: string; valu
     </ul>
     </div>
   );
-}
-
-/** A row of filters (Queued, Building, All…): one white box with the chosen one in Midnight. */
-// One row that scrolls sideways on a phone; it wraps from the small breakpoint up.
-export const tabsBox = "flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl border border-line bg-white p-1 [scrollbar-width:none] sm:flex-wrap";
-
-export function tabClass(current: boolean): string {
-  return `flex h-8 flex-none items-center gap-1.5 rounded-lg px-3 text-[13.5px] whitespace-nowrap no-underline transition-colors ${
-    current ? "bg-midnight font-semibold text-ivory hover:text-ivory" : "text-ink-3 hover:bg-sand hover:text-midnight"
-  }`;
 }
 
 /** Where a list has nothing: an icon and the line saying so, centred in the list's box. */

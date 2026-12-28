@@ -68,7 +68,7 @@ function xLabels(days: string[], room: number): number[] {
 }
 
 /** The scale on the left and its grid, and the days under the plot. */
-function Axes({ width, max, y, days, at }: { width: number; max: number; y: (v: number) => number; days: string[]; at: (i: number) => number }) {
+function Axes({ width, max, y, days, at, names, show }: { width: number; max: number; y: (v: number) => number; days: string[]; at: (i: number) => number; names?: string[]; show?: (n: number) => string }) {
   const lang = useDashLang();
   return (
     <>
@@ -76,13 +76,13 @@ function Axes({ width, max, y, days, at }: { width: number; max: number; y: (v: 
         <g key={tick}>
           <line x1={PAD.left} x2={width - PAD.right} y1={y(tick)} y2={y(tick)} strokeWidth={1} className="stroke-line-soft" />
           <text x={PAD.left - 8} y={y(tick)} dy="0.32em" textAnchor="end" fontSize={11} className="fill-muted tabular-nums">
-            {compactIn(lang, tick)}
+            {(show ?? ((n: number) => compactIn(lang, n)))(tick)}
           </text>
         </g>
       ))}
       {xLabels(days, width - PAD.left - PAD.right).map((i) => (
         <text key={i} x={at(i)} y={HEIGHT - 8} textAnchor="middle" fontSize={11} direction={lang === "ar" ? "rtl" : undefined} className="fill-muted">
-          {shortDay(days[i]!, lang)}
+          {names?.[i] ?? shortDay(days[i]!, lang)}
         </text>
       ))}
     </>
@@ -214,8 +214,11 @@ export function TrendChart({ label, days, series, format, invert = false }: { la
   );
 }
 
-/** Columns over days, one series: each column has its own tooltip on hover and focus. */
-export function ColumnChart({ label, days, values, color = SERIES_COLORS.current, unit }: { label: string; days: string[]; values: number[]; color?: string; unit: string }) {
+/**
+ * Columns over days, one series: each column has its own tooltip on hover and focus. 300 `names`: what each
+ * column is called when it isn't a day (an hour, a weekday, a month); `days` are then only their keys.
+ */
+export function ColumnChart({ label, days, values, color = SERIES_COLORS.current, unit, names, format }: { label: string; days: string[]; values: number[]; color?: string; unit: string; names?: string[]; format?: (n: number) => string }) {
   const t = useOptionalDashT();
   const lang = useDashLang();
   const [active, setActive] = useState<number | null>(null);
@@ -250,7 +253,7 @@ export function ColumnChart({ label, days, values, color = SERIES_COLORS.current
       >
         {/* i18n-ok: outside the dashboard (the admin) the charts stay in English. */}
         <title id={titleId}>{t ? t("analytics.chartKeys", { label }) : `${label}. Use the left and right arrow keys to read each day; the values are also in the table.`}</title>
-        <Axes width={width} max={max} y={y} days={days} at={middle} />
+        <Axes width={width} max={max} y={y} days={days} at={middle} names={names} show={format} />
         {values.map((v, i) => {
           const cx = middle(i);
           const h = Math.max(0, PAD.top + innerH - y(v));
@@ -273,8 +276,8 @@ export function ColumnChart({ label, days, values, color = SERIES_COLORS.current
         <Tooltip
           x={middle(active)}
           width={width}
-          title={shortDay(days[active]!, lang)}
-          rows={[{ name: unit, color, value: compactIn(lang, values[active] ?? 0) }]}
+          title={names?.[active] ?? shortDay(days[active]!, lang)}
+          rows={[{ name: unit, color, value: (format ?? ((n: number) => compactIn(lang, n)))(values[active] ?? 0) }]}
         />
       ) : null}
     </div>
