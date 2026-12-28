@@ -16,7 +16,7 @@ import { localePath } from "@/i18n/paths";
 import { periodPrices } from "@/lib/billing/period-prices";
 import { WORKS_WITH_BRANDS } from "@/lib/brands";
 import { COMPETITORS } from "@/lib/compare";
-import { dashboardSrc, screenSrc, type AppScreen } from "@/lib/marketing";
+import { dashboardSrc, screenFor, screenSrc, type AppScreen } from "@/lib/marketing";
 import { screenAltFor } from "@/lib/marketing-lang";
 import { STORY_LINKS } from "@/lib/site-nav";
 import { lifetimeNoteOf, planPriceOf, type PlanInfo } from "@/lib/plans";
@@ -57,9 +57,10 @@ const ld = (lang: Lang) => (lang === "en" ? undefined : lang);
 
 /** A real app screen in the phone frame. */
 function Phone({ screen, lang, className = "", sizes = "220px", priority = false }: { screen: AppScreen; lang: Lang; className?: string; sizes?: string; priority?: boolean }) {
+  const own = screenFor(screen, lang);
   return (
     <PhoneFrame className={className} data-screen={screen}>
-      <Image src={screenSrc(screen)} alt={screenAltFor(lang)[screen]} fill sizes={sizes} priority={priority} className="object-cover" />
+      <Image src={screenSrc(own)} alt={screenAltFor(lang)[own]} fill sizes={sizes} priority={priority} className="object-cover" />
     </PhoneFrame>
   );
 }
