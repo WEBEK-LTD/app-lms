@@ -7,11 +7,12 @@ import { platformDefinition } from "../hosted/connectors/registry";
 import { deliverySettingsOf, pricesSet } from "../delivery/settings";
 import { localToUtc } from "../bookings/time";
 import { dayOf } from "../analytics/days";
+import { demoIdOf } from "../demo/constants";
 import { loadLayout } from "../pages/layout";
-import type { LanguageCode, StudioPage } from "../pages/types";
+import { SHARED_CONTENT, type CoverView } from "../studio-market/catalog";
+import { DEMO_CONTENTS } from "../studio-market/demo-contents";
 import type { PlanInfo } from "../plans";
 import type { IconName } from "@/components/icon-names";
-import type { StudioLook } from "@/components/studio/view";
 
 /**
  * 103R.3 The account's Studio projects as Studio's home and a project's
@@ -31,8 +32,8 @@ export interface StudioProjectCard {
   plan: string | null;
   published: boolean;
   editedAt: string;
-  /** The home page (the first tab's page) as designed in Studio, with how the app looks. */
-  home: { page: StudioPage; look: StudioLook; lang: LanguageCode } | null;
+  /** The home page (the first tab's page) as designed in Studio, with how the app looks. 299.20 Its lists show what the market's phones do for its kind of app: its demo's content, or the shared samples. */
+  home: CoverView | null;
   /** Pages in the draft and its languages. */
   pages: number;
   languages: number;
@@ -55,6 +56,9 @@ export async function studioProjectCard(store: DataStore, app: App, license: Lic
   const homePage = draft.pages.find((p) => p.slug === homeSlug && p.studio) ?? draft.pages.find((p) => p.studio) ?? null;
   const planId = license ? currentPlanId(license, now) : null;
   const kind = kindOf(app);
+  // The template or the demo it was made from (each kind of shop has one of its own), else its kind's demo.
+  const from = app.hostedSettings?.firstSteps;
+  const demo = [from?.template, from?.demo, demoIdOf(app)].find((id) => id && DEMO_CONTENTS.includes(id));
   return {
     id: app.id,
     name: app.appName,
@@ -68,6 +72,8 @@ export async function studioProjectCard(store: DataStore, app: App, license: Lic
       ? {
           page: homePage.studio,
           lang: draft.languages.default,
+          defaultLang: draft.languages.default,
+          content: demo ?? SHARED_CONTENT,
           look: {
             name: app.appName ?? "",
             logoUrl: app.logoAssetId ? assetUrl(app.logoAssetId) : null,
