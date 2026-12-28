@@ -17,12 +17,12 @@ test("the sign-in form and the admin run only scripts with the request's nonce",
   expect(policy).toContain("'strict-dynamic'");
   expect(policy).toContain("frame-ancestors 'none'");
   expect(policy).not.toContain("unsafe-inline");
-  // Every script of the page has it, but data (JSON-LD) and the theme script (allowed by its hash).
+  // Every script of the page has it, but data (JSON-LD) and our own two inline scripts (allowed by their hashes).
   const html = await first.text();
   const scripts = [...html.matchAll(/<script\b([^>]*)>/g)].map((m) => m[1]!);
   expect(scripts.length).toBeGreaterThan(1);
   for (const attrs of scripts) {
-    if (/type="application\/ld\+json"/.test(attrs) || /id="yallapp-theme"/.test(attrs)) continue;
+    if (/type="application\/ld\+json"/.test(attrs) || /id="yallapp-(theme|fresh)"/.test(attrs)) continue;
     expect(attrs, attrs).toContain(`nonce="${nonce}"`);
   }
   // A new one each time.

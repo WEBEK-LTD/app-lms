@@ -1,4 +1,4 @@
-import { FRESH_QUERY } from "@/lib/geo-vary";
+import { FRESH_QUERY } from "../lib/geo-vary";
 
 /**
  * 270.8 A page kept by Netlify's cache while an update went live. The update

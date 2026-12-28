@@ -1,5 +1,8 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { FRESH_SCRIPT } from "@/components/fresh-page-script";
+import { THEME_SCRIPT } from "@/components/theme-script";
+import { inlineScriptHashes, noncePolicy } from "@/lib/csp-nonce";
 import { FRESH_QUERY, keptPageHeaders, pageVaryHeaders } from "@/lib/geo-vary";
 
 /**
@@ -73,6 +76,11 @@ describe("270.8 a page whose files an update took away", () => {
     expect(page.listening()).toBe(true);
     page.wait();
     expect(page.listening()).toBe(false);
+  });
+
+  it("runs on the pages that allow only named scripts too: signing in, the dashboard and the admin", async () => {
+    const policy = noncePolicy("abc", await inlineScriptHashes());
+    for (const script of [THEME_SCRIPT, FRESH_SCRIPT]) expect(policy).toContain(`'sha256-${createHash("sha256").update(script).digest("base64")}'`);
   });
 
   it("keeps a copy of its own in Netlify's cache, on the pages made per visit and those made ahead", async () => {
