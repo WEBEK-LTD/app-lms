@@ -26,18 +26,25 @@ function valid(value: string | null | undefined): string | null {
   return code && COUNTRY.test(code) && code !== "XX" && code !== "T1" ? code : null;
 }
 
-function geoCountry(header: string): string | null {
+interface GeoHeader {
+  city?: unknown;
+  country?: { code?: string };
+  subdivision?: { name?: unknown };
+}
+
+function readGeo(header: string): GeoHeader | null {
   for (const text of [Buffer.from(header, "base64").toString("utf8"), header]) {
     try {
-      const parsed = JSON.parse(text) as { country?: { code?: string } } | null;
-      const code = valid(parsed?.country?.code);
-      if (code) return code;
+      const parsed = JSON.parse(text) as GeoHeader | null;
+      if (valid(parsed?.country?.code)) return parsed;
     } catch {
       // Not this encoding: try the next one.
     }
   }
   return null;
 }
+
+const geoCountry = (header: string): string | null => valid(readGeo(header)?.country?.code);
 
 /** Whether our reverse proxy sent the request: it carries the secret only the two know. */
 function fromOurProxy(list: Headers, proxySecret: string | undefined): boolean {
@@ -57,6 +64,15 @@ export function countryFromHeaders(list: Headers, proxySecret: string | undefine
     return valid(list.get("x-yallapp-client-country")) ?? (geo && lookedUpTheVisitor(list) ? geoCountry(geo) : null);
   }
   return (geo ? geoCountry(geo) : null) ?? valid(list.get("x-country")) ?? valid(list.get("cf-ipcountry"));
+}
+
+/** 300 The visitor's region and city, as Netlify looked them up; null when it didn't, or looked up our proxy. Never kept with who they are. */
+export function placeFromHeaders(list: Headers, proxySecret: string | undefined = trustedProxySecret()): { region: string | null; city: string | null } {
+  const header = list.get("x-nf-geo");
+  if (!header || (fromOurProxy(list, proxySecret) && !lookedUpTheVisitor(list))) return { region: null, city: null };
+  const geo = readGeo(header);
+  const word = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim().slice(0, 80) : null);
+  return { region: word(geo?.subdivision?.name), city: word(geo?.city) };
 }
 
 /**
