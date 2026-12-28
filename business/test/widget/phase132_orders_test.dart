@@ -107,7 +107,7 @@ void main() {
   testWidgets(
     'a gift order: the sender, the recipient with the map, when, the card, the add-ons, the payment',
     (tester) async {
-      final app = await _open(tester, '/orders/2051', height: 2600);
+      final app = await _open(tester, '/orders/2051', height: 4400);
       expect(find.text('#2051'), findsOneWidget);
       expect(find.text('Gift'), findsOneWidget);
       // Who ordered: the gift's sender, with Call and WhatsApp.
@@ -172,7 +172,7 @@ void main() {
   testWidgets(
     'a gift sent anonymously says so; the owner still sees the sender',
     (tester) async {
-      await _open(tester, '/orders/2050', height: 2600);
+      await _open(tester, '/orders/2050', height: 4400);
       expect(find.text(isolate('Karim Adel')), findsOneWidget);
       expect(find.text(isolate('Hana Fathy')), findsOneWidget);
       expect(
@@ -224,7 +224,7 @@ void main() {
       tester,
       '/orders/2051',
       brightness: Brightness.dark,
-      height: 2200,
+      height: 4400,
     );
     expect(
       Theme.of(tester.element(find.text('Deliver to'))).brightness,
@@ -236,7 +236,7 @@ void main() {
   testWidgets('in Arabic, right to left, in Modern Standard Arabic', (
     tester,
   ) async {
-    await _open(tester, '/orders/2051', language: 'ar', height: 2200);
+    await _open(tester, '/orders/2051', language: 'ar', height: 4400);
     expect(find.text('التوصيل إلى'), findsOneWidget);
     expect(find.text('فتح في الخرائط'), findsOneWidget);
     expect(find.text('نسخ العنوان'), findsOneWidget);
@@ -254,7 +254,7 @@ void main() {
   });
 
   testWidgets('in Turkish', (tester) async {
-    await _open(tester, '/orders/2051', language: 'tr', height: 2200);
+    await _open(tester, '/orders/2051', language: 'tr', height: 4400);
     expect(find.text('Teslimat adresi'), findsOneWidget);
     expect(find.text('Haritada aç'), findsOneWidget);
     expect(find.text('Hediye kartı mesajı'), findsOneWidget);
@@ -286,7 +286,7 @@ void main() {
   });
 
   testWidgets('in Arabic, the delivery fee rows are in Arabic', (tester) async {
-    await _open(tester, '/orders/2051', language: 'ar', height: 2700);
+    await _open(tester, '/orders/2051', language: 'ar', height: 4400);
     expect(find.text('الرسوم الأساسية'), findsOneWidget);
     expect(find.text('المسافة 4.2 كم'), findsOneWidget);
     expect(find.textContaining('km'), findsNothing);

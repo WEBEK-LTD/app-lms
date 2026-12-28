@@ -8,12 +8,14 @@ import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
+import 'gift_card_screen.dart';
 import 'order_text.dart' show cardText;
 
 /// 306 The order page's Print: the order's own sheet (a page designed for
 /// paper, made by the server: the logo, when, who, each product with its
 /// picture, the money, the card's message), or the gift card alone when it
-/// has a message. Opens the phone's print window.
+/// has a message, its look chosen first ([GiftCardScreen]). Opens the phone's
+/// print window.
 class OrderPrintButton extends ConsumerStatefulWidget {
   const OrderPrintButton({super.key, required this.order});
 
@@ -26,7 +28,7 @@ class OrderPrintButton extends ConsumerStatefulWidget {
 class _OrderPrintButtonState extends ConsumerState<OrderPrintButton> {
   bool _busy = false;
 
-  Future<void> _print({bool card = false}) async {
+  Future<void> _print() async {
     final order = widget.order;
     setState(() => _busy = true);
     try {
@@ -36,15 +38,10 @@ class _OrderPrintButtonState extends ConsumerState<OrderPrintButton> {
             ref.read(appIdProvider),
             order.id,
             website: order.website != null,
-            card: card,
           );
       await ref
           .read(pdfPrinterProvider)
-          .printPdf(
-            pdf,
-            name: '${card ? 'card' : 'order'}-${order.number}',
-            card: card,
-          );
+          .printPdf(pdf, name: 'order-${order.number}');
     } on PlatformException {
       if (mounted) showMessage(context, context.l10n.printUnavailable);
     } on MissingPluginException {
@@ -80,7 +77,14 @@ class _OrderPrintButtonState extends ConsumerState<OrderPrintButton> {
       key: const ValueKey('order-print'),
       tooltip: l10n.printOrder,
       icon: const Icon(AppIcons.print),
-      onSelected: (card) => _print(card: card),
+      onSelected: (card) => card
+          ? Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                fullscreenDialog: true,
+                builder: (_) => GiftCardScreen(order: widget.order),
+              ),
+            )
+          : _print(),
       itemBuilder: (_) => [
         PopupMenuItem(
           value: false,

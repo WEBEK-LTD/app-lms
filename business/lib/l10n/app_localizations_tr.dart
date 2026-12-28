@@ -4335,6 +4335,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get printCard => 'Hediye kartını yazdır';
 
   @override
+  String get chooseCard => 'Kartı seçin';
+
+  @override
+  String get cardOccasions => 'Özel gün';
+
+  @override
+  String get printThisCard => 'Bu kartı yazdır';
+
+  @override
   String get printUnavailable => 'Bu telefon şu anda yazdıramıyor.';
 
   @override

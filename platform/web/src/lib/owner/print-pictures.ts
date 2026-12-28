@@ -20,9 +20,8 @@ const WAIT_MS = 6000;
 
 /** The site's own picture service. */
 export function sitePictures(baseUrl: string, fetcher: typeof fetch = fetch): PictureService {
-  return async (path, width, format) => {
+  const read = async (url: string) => {
     try {
-      const url = `${baseUrl}/.netlify/images?url=${encodeURIComponent(path)}&w=${width}&fm=${format}&q=82`;
       const response = await fetcher(url, { signal: AbortSignal.timeout(WAIT_MS) });
       if (!response.ok) return null;
       const data = Buffer.from(await response.arrayBuffer());
@@ -30,6 +29,11 @@ export function sitePictures(baseUrl: string, fetcher: typeof fetch = fetch): Pi
     } catch {
       return null;
     }
+  };
+  return async (path, width, format) => {
+    // The website's own files (a gift card's art) are ready to print as they are.
+    if (/\.jpg$/.test(path)) return read(`${baseUrl}${path}`);
+    return read(`${baseUrl}/.netlify/images?url=${encodeURIComponent(path)}&w=${width}&fm=${format}&q=82`);
   };
 }
 

@@ -13,7 +13,7 @@ import { Layout, readableLigatures, receiptFonts, type Weight } from "../receipt
  * what was chosen, its code and its price, what the total is made of, and the
  * gift card's words in a frame. Drawn on white, so it costs a printer little.
  *
- * And the gift card alone (`renderGiftCard`), on an A6 page to print on card.
+ * The gift card alone, on an A6 page to print on card: lib/cards/print.ts.
  *
  * PDFKit, as the receipts (lib/receipts/pdf.ts): Arabic joined and laid out
  * right to left. A card's words are in a serif of their own (Cormorant
@@ -62,7 +62,6 @@ const MUTED = "#5E5A73";
 const LINE = "#DDD6CA";
 const SOFT = "#F6F2EA";
 const A4 = { width: 595.28, height: 841.89 };
-const A6 = { width: 419.53, height: 297.64 };
 const MARGIN = 38;
 /** Under it, the page's own foot. */
 const FOOT = A4.height - 52;
@@ -70,7 +69,7 @@ const FOOT = A4.height - 52;
 const colour = (value: string) => (/^#[0-9a-fA-F]{6}$/.test(value) ? value : INK);
 
 /** The shop's colour as ink on white paper: Midnight when it is too light to be seen there. */
-function accentOf(value: string): string {
+export function accentOf(value: string): string {
   const c = colour(value);
   const [r, g, b] = [1, 3, 5].map((i) => Number.parseInt(c.slice(i, i + 2), 16) / 255) as [number, number, number];
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.72 ? INK : c;
@@ -90,7 +89,7 @@ function printFonts() {
   return cardFonts;
 }
 
-async function start(size: [number, number], lang: Lang, title: string, author: string) {
+export async function start(size: [number, number], lang: Lang, title: string, author: string) {
   const [files, extra] = await Promise.all([receiptFonts(), printFonts()]);
   const doc = new PDFDocument({
     size,
@@ -132,7 +131,7 @@ function square(doc: PDFKit.PDFDocument, picture: Buffer, left: number, top: num
 }
 
 /** The logo inside `width` × `height`, at the start of its box; false when it can't be read. */
-function logoAt(doc: PDFKit.PDFDocument, logo: Buffer, left: number, top: number, width: number, height: number, align: "left" | "center" | "right"): boolean {
+export function logoAt(doc: PDFKit.PDFDocument, logo: Buffer, left: number, top: number, width: number, height: number, align: "left" | "center" | "right"): boolean {
   try {
     // PDFKit's types leave "left" out: it is what no `align` does.
     doc.image(logo, left, top, { fit: [width, height], valign: "center", ...(align === "left" ? {} : { align }) });
@@ -152,22 +151,30 @@ function firstLines(page: Layout, text: string, width: number, size: number, max
 }
 
 /** A gift card's words, as large as they fit, centred in a box; its signature under them. */
-function cardWords(page: Layout, card: { message: string; signer: string | null }, box: { left: number; top: number; width: number; height: number }, sizes: { most: number; least: number }) {
+export function cardWords(page: Layout, card: { message: string; signer: string | null }, box: { left: number; top: number; width: number; height: number }, sizes: { most: number; least: number }, ink = INK) {
   const signer = card.signer;
-  const signHeight = signer ? 30 : 0;
+  /** The line under the words, its gap and its own letters' feet. */
+  const signHeight = (size: number) => (signer ? size + 11 : 0);
   let size = sizes.most;
   let lines = page.wrap(card.message, box.width, size, "card");
-  while (size > sizes.least && lines.length * size * 1.35 + signHeight > box.height) {
+  while (size > sizes.least && lines.length * size * 1.35 + signHeight(size) > box.height) {
     size -= 1;
     lines = page.wrap(card.message, box.width, size, "card");
   }
-  const tall = lines.length * size * 1.35 + signHeight;
+  // No word left alone on the last line: the narrowest lines that are as many.
+  if (lines.length > 1)
+    for (let width = box.width * 0.97; width > box.width * 0.55; width -= box.width * 0.03) {
+      const tighter = page.wrap(card.message, width, size, "card");
+      if (tighter.length > lines.length) break;
+      lines = tighter;
+    }
+  const tall = lines.length * size * 1.35 + signHeight(size);
   let y = box.top + Math.max(0, (box.height - tall) / 2) + size;
   for (const line of lines) {
-    page.centeredLine(line, box.left, box.width, y, size, "card", INK);
+    page.centeredLine(line, box.left, box.width, y, size, "card", ink);
     y += size * 1.35;
   }
-  if (signer) page.centeredLine(signer, box.left, box.width, y + 8, Math.min(13, size), "bold", INK);
+  if (signer) page.centeredLine(signer, box.left, box.width, y + 8, Math.min(13, size), "bold", ink);
   return tall;
 }
 
@@ -372,21 +379,6 @@ export async function renderOrderSheet(sheet: OrderSheet): Promise<Buffer> {
     page.text(`${sheet.shop.name} · ${sheet.number}`, { width: full * 0.7, size: 8.5, color: MUTED }, true);
     page.text(sheet.page(i + 1, pages), { x: full * 0.7, width: full * 0.3, size: 8.5, color: MUTED, align: "end" });
   }
-  readableLigatures(doc);
-  doc.end();
-  return done;
-}
-
-/** The gift card alone, A6: its words, who signs it, and the shop's logo small at its foot. */
-export async function renderGiftCard(sheet: Pick<OrderSheet, "lang" | "shop" | "number"> & { card: { message: string; signer: string | null } }): Promise<Buffer> {
-  const { doc, done } = await start([A6.width, A6.height], sheet.lang, `${sheet.shop.name} ${sheet.number}`, sheet.shop.name);
-  const page = new Layout(doc, sheet.lang, { margin: 24, width: A6.width, bottom: A6.height, emoji: true, auto: true });
-  const accent = accentOf(sheet.shop.accent);
-  doc.rect(14, 14, A6.width - 28, A6.height - 28).lineWidth(1.6).strokeColor(accent).stroke();
-  doc.rect(19, 19, A6.width - 38, A6.height - 38).lineWidth(0.5).strokeColor(accent).stroke();
-  cardWords(page, sheet.card, { left: 44, top: 34, width: A6.width - 88, height: A6.height - 34 - 74 }, { most: 27, least: 10 });
-  const drawn = sheet.shop.logo ? logoAt(doc, sheet.shop.logo, A6.width / 2 - 60, A6.height - 62, 120, 28, "center") : false;
-  if (!drawn) page.centeredLine(sheet.shop.name, 24, A6.width - 48, A6.height - 42, 11, "bold", MUTED);
   readableLigatures(doc);
   doc.end();
   return done;

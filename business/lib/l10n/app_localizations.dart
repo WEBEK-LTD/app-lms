@@ -7738,6 +7738,24 @@ abstract class AppLocalizations {
   /// **'Print the gift card'**
   String get printCard;
 
+  /// No description provided for @chooseCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the card'**
+  String get chooseCard;
+
+  /// No description provided for @cardOccasions.
+  ///
+  /// In en, this message translates to:
+  /// **'The occasion'**
+  String get cardOccasions;
+
+  /// No description provided for @printThisCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Print this card'**
+  String get printThisCard;
+
   /// No description provided for @printUnavailable.
   ///
   /// In en, this message translates to:

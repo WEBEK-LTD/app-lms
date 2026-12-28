@@ -346,14 +346,20 @@ class HttpOwnerApi implements OwnerApi {
       Order.fromJson(await _get('${_app(appId)}/site-orders/$orderId'));
 
   @override
+  Future<GiftCards> giftCards(String appId) async =>
+      GiftCards.fromJson(await _get('${_app(appId)}/gift-cards'));
+
+  @override
   Future<Uint8List> orderPdf(
     String appId,
     int orderId, {
     bool website = false,
-    bool card = false,
+    String? card,
   }) => _bytes(
     '${_app(appId)}/${website ? 'site-orders' : 'orders'}/$orderId/print',
-    query: {if (card) 'part': 'card'},
+    query: {
+      if (card != null) ...{'part': 'card', 'design': card},
+    },
   );
 
   @override

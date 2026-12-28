@@ -85,13 +85,16 @@ abstract class OwnerApi {
   /// 272 One of the website's WooCommerce orders.
   Future<Order> siteOrder(String appId, int orderId);
 
+  /// 306 The gift cards a shop prints, for every occasion.
+  Future<GiftCards> giftCards(String appId);
+
   /// 306 The order on paper, a PDF in the person's language: its sheet, or
-  /// its gift card alone ([card]); [website]: a website order's.
+  /// its gift card alone in the design [card]; [website]: a website order's.
   Future<Uint8List> orderPdf(
     String appId,
     int orderId, {
     bool website = false,
-    bool card = false,
+    String? card,
   });
 
   /// 272.8 Moves a website order on the website to one of its

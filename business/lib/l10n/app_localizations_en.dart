@@ -4328,6 +4328,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printCard => 'Print the gift card';
 
   @override
+  String get chooseCard => 'Choose the card';
+
+  @override
+  String get cardOccasions => 'The occasion';
+
+  @override
+  String get printThisCard => 'Print this card';
+
+  @override
   String get printUnavailable => 'This phone can\'t print right now.';
 
   @override

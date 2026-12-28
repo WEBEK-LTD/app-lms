@@ -7,10 +7,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yallapp_business/core/api/api_exception.dart';
 import 'package:yallapp_business/core/api/fake_owner_api.dart';
 import 'package:yallapp_business/core/api/models.dart';
 import 'package:yallapp_business/core/routing/paths.dart';
 import 'package:yallapp_business/core/services/print.dart';
+import 'package:yallapp_business/core/theme/icons.dart';
+import 'package:yallapp_business/features/orders/gift_card_paper.dart';
 import 'package:yallapp_business/features/orders/line_product.dart';
 
 import '../support/nav.dart';
@@ -256,8 +259,14 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Print the gift card'));
     await settle(tester);
-    expect(fake.printed, ['orders/2051', 'orders/2051?card']);
+    // Its look is chosen first; the framed one until another is.
+    expect(find.byKey(const ValueKey('card-large-frame')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('card-print')));
+    await settle(tester);
+    expect(fake.printed, ['orders/2051', 'orders/2051?card=frame']);
     expect(printer.jobs, ['order-2051', 'card-2051 card']);
+    await tester.tap(find.byType(CloseButton));
+    await settle(tester);
     // A phone that can't print says so, and the button comes back.
     printer.broken = true;
     await tester.tap(find.byKey(const ValueKey('order-print')));
@@ -266,6 +275,140 @@ void main() {
     await settle(tester);
     expect(find.text("This phone can't print right now."), findsOneWidget);
     expect(find.byKey(const ValueKey('order-print')), findsOneWidget);
+  });
+
+  for (final (language, brightness) in [
+    ('en', Brightness.light),
+    ('ar', Brightness.light),
+    ('tr', Brightness.dark),
+  ]) {
+    testWidgets(
+      'the gift card is chosen by occasion, with its own words ($language)',
+      (tester) async {
+        final printer = _Printer();
+        final app = await _open(
+          tester,
+          language: language,
+          brightness: brightness,
+          printer: printer,
+        );
+        Future<void> choose() async {
+          await tester.tap(find.byKey(const ValueKey('order-print')));
+          await settle(tester);
+          await tester.tap(find.byIcon(AppIcons.gift).last);
+          await settle(tester);
+        }
+
+        await choose();
+        final cards = await app.api.giftCards(FakeOwnerApi.flowersId);
+        // Every occasion is a chip away, and shows its own cards only.
+        for (final g in cards.groups) {
+          final chip = find.byKey(ValueKey('card-group-${g.id}'));
+          await tester.ensureVisible(chip);
+          await tester.pump();
+          await tester.tap(chip);
+          await settle(tester);
+          expect(find.text(g.name), findsWidgets);
+          final of = cards.designs.where((d) => d.group == g.id);
+          expect(find.byKey(ValueKey('card-${of.first.id}')), findsOneWidget);
+          expect(find.bySemanticsLabel(of.first.name), findsOneWidget);
+          if (const {'simple', 'flowers', 'love', 'eid'}.contains(g.id)) {
+            await tester.tap(find.byKey(ValueKey('card-${of.first.id}')));
+            await settle(tester);
+            expect(
+              find.byKey(ValueKey('card-large-${of.first.id}')),
+              findsOneWidget,
+            );
+            await _shot(tester, 'cards-$language-${g.id}');
+          }
+        }
+        final tap = find.byKey(const ValueKey('card-print'));
+        await tester.tap(tap);
+        await settle(tester);
+        expect(app.api.printed, ['orders/2051?card=lanterns']);
+        expect(printer.jobs, ['card-2051 card']);
+        // It is there first the next time.
+        await tester.tap(find.byType(CloseButton));
+        await settle(tester);
+        await choose();
+        expect(
+          find.byKey(const ValueKey('card-large-lanterns')),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  testWidgets('the card says what went wrong, and prints on its side too', (
+    tester,
+  ) async {
+    final app = await _open(tester, size: const Size(860, 420));
+    app.api.failOn['giftCards'] = const ApiException(
+      code: ApiException.network,
+    );
+    await tester.tap(find.byKey(const ValueKey('order-print')));
+    await settle(tester);
+    await tester.tap(find.byIcon(AppIcons.gift).last);
+    await settle(tester);
+    expect(find.byKey(const ValueKey('card-print')), findsNothing);
+    await tester.tap(find.text('Try again'));
+    await settle(tester);
+    expect(find.byKey(const ValueKey('card-large-frame')), findsOneWidget);
+    expect(find.byKey(const ValueKey('card-print')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a long message fits its card, and is whole', (tester) async {
+    final cards = await FakeOwnerApi().giftCards(FakeOwnerApi.flowersId);
+    final long = List.filled(
+      9,
+      'With all our love, today and always.',
+    ).join(' ');
+    for (final design in cards.designs.where((d) => d.picture == null)) {
+      for (final (message, signer) in [
+        (long, 'Salma'),
+        ('كل عام وأنتِ بخير يا أمي\nوشكرًا على كل شيء', 'سلمى'),
+      ]) {
+        await tester.pumpWidget(
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Center(
+              child: SizedBox(
+                width: 300,
+                child: GiftCardPaper(
+                  design: design,
+                  cards: cards,
+                  message: message,
+                  signer: signer,
+                ),
+              ),
+            ),
+          ),
+        );
+        final paper = tester.getRect(find.byType(GiftCardPaper));
+        final scale = paper.width / GiftCardDesign.page.width;
+        final (left, top, width, height) = design.words;
+        for (final text in [message.split('\n').last, signer]) {
+          final at = tester.getRect(find.text(text));
+          expect(
+            at.left,
+            greaterThanOrEqualTo(paper.left + left * paper.width - 1),
+          );
+          expect(
+            at.right,
+            lessThanOrEqualTo(paper.left + (left + width) * paper.width + 1),
+          );
+          expect(
+            at.bottom,
+            lessThanOrEqualTo(
+              paper.top + (top + height) * paper.height + 3 * scale,
+            ),
+            reason: '${design.id}: $text',
+          );
+        }
+      }
+    }
   });
 
   testWidgets('the copied order has the card, the code and the link', (

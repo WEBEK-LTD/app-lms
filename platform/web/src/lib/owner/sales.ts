@@ -44,7 +44,7 @@ import { compareFrom, salesOf, salesWithin, todayCompare, type SaleKind, type Sa
 import { goalOf, periodOf, todayGoalJson } from "./prime-plus";
 import { recordAppointmentStatus, recordOrderStatus, recordRefund } from "../team/activity";
 import { lineProducts, type LineProducts } from "./line-product";
-import { printOrder } from "./order-print";
+import { giftCards, printOrder } from "./order-print";
 import { orderSources, siteGroupsOf, siteOrderJson } from "./site-orders";
 
 /**
@@ -424,6 +424,11 @@ export async function printOneOrder(ctx: OwnerContext, params: Record<string, st
   const [extras, found] = await Promise.all([orderExtras(ctx.deps.store, app.id, [order], ctx.lang), lineProducts(ctx.deps.store, app.id, [order], ctx.lang)]);
   const pictures = order.lines.map((l) => l.imageAssetId ?? (l.bundle ? null : (found.products.get(l.productId)?.imageAssetIds[0] ?? null)));
   return printOrder(ctx, app, orderJson(ctx, order, extras, found), pictures);
+}
+
+/** 306 The gift cards a shop prints, for its own orders and its website's. */
+export async function listGiftCards(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {
+  return giftCards(ctx, appScope(ctx, params.app_id).app);
 }
 
 /** The dashboard's buttons: completed or cancelled, or a restaurant's kitchen steps (the customer is told); 96.2 paid ("processing") or cancelled for an order waiting for a bank transfer or the owner's own method. */

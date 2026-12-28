@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import '../widgets/digits.dart';
 import 'api_exception.dart';
 import '../services/live_activity.dart';
+import 'fake_gift_cards.dart';
 import 'models.dart';
 import 'shop_models.dart';
 import 'owner_api.dart';
@@ -2041,19 +2042,25 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
     list[list.indexWhere((o) => o.id == order.id)] = order;
   }
 
-  /// 306 What was asked to be printed, the latest last ("orders/2051", "orders/2051?card").
+  /// 306 What was asked to be printed, the latest last ("orders/2051", "orders/2051?card=frame").
   final printed = <String>[];
+
+  @override
+  Future<GiftCards> giftCards(String appId) async {
+    await _call('giftCards');
+    return demoGiftCards(language);
+  }
 
   @override
   Future<Uint8List> orderPdf(
     String appId,
     int orderId, {
     bool website = false,
-    bool card = false,
+    String? card,
   }) async {
     await _call('orderPdf');
     printed.add(
-      '${website ? 'site-orders' : 'orders'}/$orderId${card ? '?card' : ''}',
+      '${website ? 'site-orders' : 'orders'}/$orderId${card == null ? '' : '?card=$card'}',
     );
     return Uint8List.fromList('%PDF-1.4'.codeUnits);
   }

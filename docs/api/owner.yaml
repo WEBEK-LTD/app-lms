@@ -1036,7 +1036,8 @@ paths:
         leaves, who takes it with a QR for the map, who ordered, each product with
         its picture, choices, code, details and price, what the total is made of
         and the gift card's message in a frame. With `part=card`, the gift card
-        alone; 404 for an order without a message.
+        alone, in the `design` chosen (`GET /apps/{app_id}/gift-cards`); 404 for
+        an order without a message, 503 when the card's picture can't be read.
       parameters:
         - $ref: '#/components/parameters/AppId'
         - $ref: '#/components/parameters/OrderId'
@@ -1044,12 +1045,45 @@ paths:
           in: query
           description: '`card`: the gift card alone, on an A6 page.'
           schema: { type: string, enum: [order, card], default: order }
+        - name: design
+          in: query
+          description: 'With `part=card`: one of `GET /apps/{app_id}/gift-cards`.'
+          schema: { type: string, default: frame }
       responses:
         '200':
           description: The PDF
           content:
             application/pdf:
               schema: { type: string, format: binary }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503':
+          description: 'The card''s picture can''t be read now (`card_unavailable`)'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /apps/{app_id}/gift-cards:
+    get:
+      tags: [Orders]
+      operationId: listGiftCards
+      summary: The gift cards a shop prints, for every occasion
+      description: |
+        306 The designs `GET /apps/{app_id}/orders/{order_id}/print?part=card`
+        takes, by group, as the app shows them with the customer's own words
+        before printing: an A6 page on its side (419.53 × 297.64 points), its
+        picture without a word on it, and where the words and the shop's logo
+        go. New designs come from the server; the app needs no update.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      responses:
+        '200':
+          description: The designs, in the order to show them
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GiftCards' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/AccountNotActive' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -7142,6 +7176,62 @@ components:
         tracking_url: { type: [string, 'null'], format: uri, maxLength: 500 }
         waybill: { type: [string, 'null'], maxLength: 500, description: "The waybill's number, or a link to it." }
         shipped_at: { type: string, format: date-time }
+
+    GiftCards:
+      type: object
+      required: [groups, designs, default, shop]
+      properties:
+        groups:
+          type: array
+          items:
+            type: object
+            required: [id, name]
+            properties:
+              id: { type: string }
+              name: { type: string, description: "In the person's language" }
+        designs:
+          type: array
+          items: { $ref: '#/components/schemas/GiftCardDesign' }
+        default: { type: string, description: 'The design used when none is asked for' }
+        shop:
+          type: object
+          description: What the plain cards take from the shop
+          required: [name, color, logo_url]
+          properties:
+            name: { type: string }
+            logo_url: { type: [string, 'null'], format: uri }
+            color: { type: string, pattern: '^#[0-9a-fA-F]{6}$' }
+
+    GiftCardDesign:
+      type: object
+      required: [id, group, name, preview_url, marks, words, foot, ink, soft, largest, logo]
+      properties:
+        id: { type: string }
+        group: { type: string }
+        name: { type: string }
+        preview_url: { type: [string, 'null'], format: uri, description: 'Its picture, without words; null for a plain card, drawn from `marks`' }
+        marks:
+          type: array
+          description: Rectangles in the shop's colour, filled, or a line round them
+          items:
+            type: object
+            required: [box, line]
+            properties:
+              box: { $ref: '#/components/schemas/CardBox' }
+              line: { type: [number, 'null'], description: "The line's width in points; null: filled" }
+        words: { $ref: '#/components/schemas/CardBox' }
+        foot: { $ref: '#/components/schemas/CardBox' }
+        ink: { type: string, description: "The words' colour" }
+        soft: { type: string, description: "The shop's name's colour" }
+        largest: { type: number, description: 'The largest letters, in points' }
+        logo: { type: boolean, description: "The shop's logo stands at the foot; its name on a dark card" }
+
+    CardBox:
+      type: array
+      description: Left, top, width and height, each a part of the page (0 to 1)
+      items: { type: number, minimum: 0, maximum: 1 }
+      minItems: 4
+      maxItems: 4
 
     LineProduct:
       type: object

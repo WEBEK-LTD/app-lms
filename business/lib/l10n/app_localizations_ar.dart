@@ -4311,6 +4311,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printCard => 'طباعة بطاقة الهدية';
 
   @override
+  String get chooseCard => 'اختر البطاقة';
+
+  @override
+  String get cardOccasions => 'المناسبة';
+
+  @override
+  String get printThisCard => 'طباعة هذه البطاقة';
+
+  @override
   String get printUnavailable => 'لا يمكن الطباعة من هذا الهاتف الآن.';
 
   @override

@@ -1071,6 +1071,126 @@ class LineProduct {
   final List<({String title, String text})> info;
 }
 
+/// 306 Left, top, width and height, each a part of a gift card's page (0 to 1).
+typedef CardBox = (double, double, double, double);
+
+CardBox _cardBox(Object? value) {
+  final at = [
+    for (final n in value is List ? value : const [])
+      n is num ? n.toDouble() : 0.0,
+  ];
+  return at.length == 4 ? (at[0], at[1], at[2], at[3]) : (0.1, 0.1, 0.8, 0.6);
+}
+
+int _cardColor(String value) =>
+    0xFF000000 | (int.tryParse(value.replaceFirst('#', ''), radix: 16) ?? 0);
+
+/// 306 A gift card to print: an A6 page on its side ([page], in points), its
+/// picture without a word on it, and where the customer's words and the
+/// shop's logo go.
+class GiftCardDesign {
+  const GiftCardDesign({
+    required this.id,
+    required this.group,
+    required this.name,
+    this.picture,
+    this.marks = const [],
+    required this.words,
+    required this.foot,
+    required this.ink,
+    required this.soft,
+    this.largest = 26,
+    this.logo = true,
+  });
+
+  factory GiftCardDesign.fromJson(Json json) => GiftCardDesign(
+    id: str(json, 'id'),
+    group: str(json, 'group'),
+    name: str(json, 'name'),
+    picture: optStr(json, 'preview_url'),
+    marks: listOf(
+      json,
+      'marks',
+      (m) => (box: _cardBox(m['box']), line: (m['line'] as num?)?.toDouble()),
+    ),
+    words: _cardBox(json['words']),
+    foot: _cardBox(json['foot']),
+    ink: _cardColor(str(json, 'ink')),
+    soft: _cardColor(str(json, 'soft')),
+    largest: (json['largest'] as num?)?.toDouble() ?? 26,
+    logo: json['logo'] != false,
+  );
+
+  static const page = (width: 419.53, height: 297.64);
+
+  final String id;
+  final String group;
+  final String name;
+
+  /// Null: a plain card, drawn from [marks] in the shop's colour.
+  final String? picture;
+
+  /// Rectangles, filled, or a line that wide (in points) round them.
+  final List<({CardBox box, double? line})> marks;
+  final CardBox words;
+  final CardBox foot;
+  final int ink;
+  final int soft;
+
+  /// The largest letters, in points.
+  final double largest;
+
+  /// The shop's logo stands at the foot; its name on a dark card.
+  final bool logo;
+}
+
+/// 306 The gift cards a shop chooses from, by group (the occasions).
+class GiftCards {
+  const GiftCards({
+    required this.groups,
+    required this.designs,
+    required this.standard,
+    required this.shopName,
+    required this.shopColor,
+    this.shopLogo,
+  });
+
+  factory GiftCards.fromJson(Json json) {
+    final shop = json['shop'] as Json? ?? const {};
+    return GiftCards(
+      groups: listOf(
+        json,
+        'groups',
+        (g) => (id: str(g, 'id'), name: str(g, 'name')),
+      ),
+      designs: listOf(json, 'designs', GiftCardDesign.fromJson),
+      standard: str(json, 'default'),
+      shopName: str(shop, 'name'),
+      shopColor: _cardColor(str(shop, 'color')),
+      shopLogo: optStr(shop, 'logo_url'),
+    );
+  }
+
+  final List<({String id, String name})> groups;
+  final List<GiftCardDesign> designs;
+
+  /// The design used until another is chosen.
+  final String standard;
+  final String shopName;
+  final int shopColor;
+  final String? shopLogo;
+
+  /// The card named [id], else the one used until another is chosen.
+  GiftCardDesign? design(String? id) {
+    for (final asked in [id, standard]) {
+      for (final d in designs) {
+        if (d.id == asked) return d;
+      }
+    }
+    return designs.firstOrNull;
+  }
+}
+
 class OrderLine {
   const OrderLine({
     required this.name,

@@ -1,10 +1,13 @@
 import { formatDate } from "@/i18n/format";
 import type { App } from "../data/types";
 import { ltrSpan } from "../arabic-shape";
+import { assetLink } from "./catalog";
 import { zoneOf } from "../analytics/zone";
+import { CARD_DESIGNS, CARD_GROUPS, DEFAULT_CARD, cardArt, cardDesign, cardPreview } from "../cards/designs";
+import { renderGiftCard } from "../cards/print";
 import type { OwnerContext, OwnerResult } from "./http";
-import { notFound } from "./http";
-import { renderGiftCard, renderOrderSheet, type OrderSheet, type SheetItem } from "./order-sheet";
+import { OwnerError, invalid, notFound } from "./http";
+import { accentOf, renderOrderSheet, type OrderSheet, type SheetItem } from "./order-sheet";
 import { printPicture } from "./print-pictures";
 
 /**
@@ -164,16 +167,51 @@ export function sheetOf(ctx: OwnerContext, app: App, order: PrintableOrder, logo
   };
 }
 
-/** The order's sheet, or its gift card alone (`?part=card`), as a PDF. `pictures`: each line's own picture, an asset's ID. */
+/** The gift cards the shop chooses from, as the app shows them: each one's picture without words, and where they go on it. */
+export function giftCards(ctx: OwnerContext, app: App): OwnerResult {
+  const { t, deps } = ctx;
+  return {
+    status: 200,
+    body: {
+      groups: CARD_GROUPS.map((id) => ({ id, name: t(`owner.cardGroup_${id}`) })),
+      designs: CARD_DESIGNS.map((d) => ({
+        id: d.id,
+        group: d.group,
+        name: t(`owner.card_${d.id}` as Parameters<typeof t>[0]),
+        preview_url: d.marks ? null : `${deps.baseUrl}${cardPreview(d.id)}`,
+        marks: (d.marks ?? []).map((m) => ({ box: m.box, line: m.line ?? null })),
+        words: d.words,
+        foot: d.foot,
+        ink: d.ink,
+        soft: d.soft,
+        largest: d.most ?? 26,
+        logo: !d.dark,
+      })),
+      default: DEFAULT_CARD,
+      shop: { name: shopName(app), color: accentOf(app.primaryColor), logo_url: assetLink(deps.baseUrl, app.logoAssetId ?? app.iconAssetId) },
+    },
+  };
+}
+
+/** The gift card's PDF, in the design asked for. */
+async function printCard(ctx: OwnerContext, app: App, order: PrintableOrder, logo: Promise<Buffer | null>): Promise<OwnerResult> {
+  const card = cardOf(order);
+  if (!card) throw notFound();
+  const asked = ctx.req.query.get("design");
+  const design = cardDesign(asked ?? DEFAULT_CARD);
+  if (!design) throw invalid({ design: "This card isn't there any more. Choose another." });
+  const art = design.marks ? null : ((await ctx.deps.printPictures?.(cardArt(design.id), 1748, "jpg")) ?? null);
+  // Never another card in its place without a word.
+  if (!design.marks && !art) throw new OwnerError(503, "card_unavailable", "The card's picture didn't load. Try again in a moment.");
+  const content = await renderGiftCard(design, art, { lang: ctx.lang, shop: { name: shopName(app), accent: app.primaryColor, logo: await logo }, number: `#${order.number}`, card });
+  return { status: 200, file: { name: `card-${order.number}.pdf`, type: "application/pdf", content } };
+}
+
+/** The order's sheet, or its gift card alone (`?part=card`, `&design=…`), as a PDF. `pictures`: each line's own picture, an asset's ID. */
 export async function printOrder(ctx: OwnerContext, app: App, order: PrintableOrder, assetIds: (string | null)[]): Promise<OwnerResult> {
   const { store, printPictures } = ctx.deps;
   const logo = printPicture(store, printPictures, app.logoAssetId ?? app.iconAssetId, 640, "png");
-  if (ctx.req.query.get("part") === "card") {
-    const card = cardOf(order);
-    if (!card) throw notFound();
-    const content = await renderGiftCard({ lang: ctx.lang, shop: { name: shopName(app), accent: app.primaryColor, logo: await logo }, number: `#${order.number}`, card });
-    return { status: 200, file: { name: `card-${order.number}.pdf`, type: "application/pdf", content } };
-  }
+  if (ctx.req.query.get("part") === "card") return printCard(ctx, app, order, logo);
   const seen = new Map<string, Promise<Buffer | null>>();
   const picture = (id: string | null) => {
     if (!id) return Promise.resolve(null);
