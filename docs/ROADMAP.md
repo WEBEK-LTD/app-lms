@@ -6248,3 +6248,4 @@ TestFlight; publishing stays a click in the consoles.
 | [ ] | 303.4 The runs: TestFlight, then Google Play's internal testing (from `main` only) | the runs |
 | [ ] | 303.5 Both on a real Android phone and an iPhone: signing in, a push, the team's mailboxes, a courier's job from end to end | the owner |
 | [x] | 303.6 Yallapp Courier's iPhone run can keep App Review's contact, sign-in and notes as they are at Apple (`keep_review_details`), and doesn't hold Google Play's run while it waits for a Mac | `test_app_store_kept.py` |
+| [x] | 303.7 Yallapp Courier's App Store page alone, for a build already on TestFlight (`listing_build`): nothing is built, so it doesn't wait for one of GitHub's Macs, which had none free for an hour on 28 December | `test_app_store_kept.py` |

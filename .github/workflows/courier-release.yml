@@ -38,6 +38,11 @@ on:
         description: iPhone, App Review's contact, sign-in and notes stay as they are in App Store Connect (they may hold an answer written there by hand)
         type: boolean
         default: false
+      listing_build:
+        description: iPhone, only the App Store page, for a build already on TestFlight (its build number, like 91; version is its version). Builds nothing and needs no Mac
+        type: string
+        required: false
+        default: ''
       play_check:
         description: Only check the Google Play sign-in (Workload Identity Federation); builds and uploads nothing
         type: boolean
@@ -75,6 +80,7 @@ jobs:
         env:
           STORES: ${{ inputs.stores }}
           PLAY_CHECK: ${{ inputs.play_check }}
+          LISTING_BUILD: ${{ inputs.listing_build }}
           TRACK: ${{ inputs.track }}
           VERSION_INPUT: ${{ inputs.version }}
           OFFSET: ${{ vars.YC_BUILD_NUMBER_OFFSET }}
@@ -111,6 +117,15 @@ jobs:
           # workflow's run number, with room for re-runs of the same run.
           attempt=$(( GITHUB_RUN_ATTEMPT > 9 ? 9 : GITHUB_RUN_ATTEMPT ))
           build=$(( ${OFFSET:-0} + GITHUB_RUN_NUMBER * 10 + attempt ))
+
+          # 303.7 Only the App Store page: the build is the one already on TestFlight.
+          if [ -n "$LISTING_BUILD" ]; then
+            if ! [[ "$LISTING_BUILD" =~ ^[0-9]+$ ]]; then
+              echo "::error::The build on TestFlight is a number, like 91, not \"$LISTING_BUILD\"."
+              exit 1
+            fi
+            build="$LISTING_BUILD"; STORES=ios
+          fi
 
           set_or_missing() { for name in "$@"; do v="HAS_$name"; if [ "${!v}" = true ]; then echo "| \`$name\` | set |"; else echo "| \`$name\` | **missing** |"; fi; done; }
           all_set() { for name in "$@"; do v="HAS_$name"; [ "${!v}" = true ] || return 1; done; }
@@ -485,7 +500,7 @@ jobs:
   ios:
     name: App Store
     needs: [prepare, screenshots]
-    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.ios == 'yes' }}
+    if: ${{ !cancelled() && inputs.listing_build == '' && needs.prepare.result == 'success' && needs.prepare.outputs.ios == 'yes' }}
     runs-on: xcode-27
     timeout-minutes: 120
     env:
@@ -707,4 +722,97 @@ jobs:
                   echo "- **The iOS app didn't go through.** The failed step's log says why. When the IPA was made it is attached below (**yallapp-courier-ipa**)."
                 fi ;;
             esac
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # 303.7 The App Store page alone, for a build already on TestFlight: nothing is built, so
+  # it doesn't wait for a Mac. The same lane as above: it never submits for review.
+  app-store-page:
+    name: App Store page
+    needs: [prepare, screenshots]
+    if: ${{ inputs.listing_build != '' && needs.prepare.outputs.ios == 'yes' }}
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 45
+    env:
+      LC_ALL: C.UTF-8
+      LANG: C.UTF-8
+      VERSION: ${{ needs.prepare.outputs.version }}
+      BUILD: ${{ needs.prepare.outputs.build }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow==12.0.0
+      - uses: ruby/setup-ruby@e1bd6146574da5e0795075b5319b300edb30c5b0 # v1.333.0
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: courier-store-screenshots
+          path: ${{ runner.temp }}/screenshots
+
+      - name: App Store Connect key
+        env:
+          ASC_KEY_ID: ${{ secrets.YB_ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.YB_ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.YB_ASC_PRIVATE_KEY }}
+        run: |
+          umask 077
+          python3 - "$RUNNER_TEMP/yc-asc.json" <<'PY'
+          import json, os, sys
+          json.dump({"app_store_connect": {
+              "key_id": os.environ["ASC_KEY_ID"].strip(),
+              "issuer_id": os.environ["ASC_ISSUER_ID"].strip(),
+              "private_key": os.environ["ASC_PRIVATE_KEY"],
+          }}, open(sys.argv[1], "w"))
+          PY
+          if ! python3 build/scripts/p8_key.py "$RUNNER_TEMP/yc-asc.json"; then
+            echo "The App Store Connect key in YB_ASC_PRIVATE_KEY can't be read. Paste the whole content of the .p8 file from App Store Connect › Users and Access › Integrations, from -----BEGIN PRIVATE KEY----- to -----END PRIVATE KEY-----." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: App Store listing
+        env:
+          TESTFLIGHT_ONLY: ${{ inputs.testflight_only }}
+          KEEP_REVIEW_DETAILS: ${{ inputs.keep_review_details }}
+          YC_APP_REVIEW_FIRST_NAME: ${{ vars.YC_APP_REVIEW_FIRST_NAME }}
+          YC_APP_REVIEW_LAST_NAME: ${{ vars.YC_APP_REVIEW_LAST_NAME }}
+          YC_APP_REVIEW_PHONE: ${{ vars.YC_APP_REVIEW_PHONE }}
+          YC_APP_REVIEW_EMAIL: ${{ vars.YC_APP_REVIEW_EMAIL }}
+          YB_APP_REVIEW_FIRST_NAME: ${{ vars.YB_APP_REVIEW_FIRST_NAME }}
+          YB_APP_REVIEW_LAST_NAME: ${{ vars.YB_APP_REVIEW_LAST_NAME }}
+          YB_APP_REVIEW_PHONE: ${{ vars.YB_APP_REVIEW_PHONE }}
+          YB_APP_REVIEW_EMAIL: ${{ vars.YB_APP_REVIEW_EMAIL }}
+          YC_APP_REVIEW_DEMO_USER: ${{ secrets.YC_APP_REVIEW_DEMO_USER }}
+          YC_APP_REVIEW_DEMO_PASSWORD: ${{ secrets.YC_APP_REVIEW_DEMO_PASSWORD }}
+        run: |
+          python3 build/scripts/business_store.py --app courier appstore "$RUNNER_TEMP/asc-store" "$RUNNER_TEMP/screenshots"
+          cd build
+          bundle exec fastlane ios business_appstore app:courier \
+            asc:"$RUNNER_TEMP/yc-asc.json" store:"$RUNNER_TEMP/asc-store" version:"$VERSION" build:"$BUILD" \
+            testflight_only:"$TESTFLIGHT_ONLY" kept:"$RUNNER_TEMP/yc-listing-kept.txt" \
+            keep_review:"$KEEP_REVIEW_DETAILS"
+
+      - name: Remove the keys from the runner
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/yc-asc.json" "$RUNNER_TEMP/asc-store/review.json"
+
+      - name: Summary
+        if: always()
+        env:
+          OUTCOME: ${{ job.status }}
+        run: |
+          {
+            echo "### App Store"
+            echo
+            if [ "$OUTCOME" = success ] && [ -s "$RUNNER_TEMP/yc-listing-kept.txt" ]; then
+              echo "- $(cat "$RUNNER_TEMP/yc-listing-kept.txt")"
+            elif [ "$OUTCOME" = success ]; then
+              echo "- Version $VERSION has its texts, screenshots (iPhone and iPad) and age rating in English, Arabic and Turkish, with build $BUILD of TestFlight."
+              echo "- To publish: App Store Connect › Yallapp Courier › the version › Add for Review, then Submit to App Review."
+            else
+              echo "- **The page isn't complete.** The failed step's log says why."
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
