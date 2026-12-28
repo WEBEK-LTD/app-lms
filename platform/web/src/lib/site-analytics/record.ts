@@ -47,6 +47,8 @@ export type SiteBeacon = z.infer<typeof beaconSchema>;
 
 export interface VisitorFacts {
   ip: string;
+  /** `ip` is our proxy's own, the same for everyone (lib/http.ts `namesTheVisitor`): the browser's languages then help tell people apart. */
+  sharedIp?: boolean;
   userAgent: string;
   acceptLanguage: string | null;
   country: string | null;
@@ -83,10 +85,10 @@ export function screenOf(width: number | null | undefined): string | null {
 let salt: { day: string; value: string } | null = null;
 
 /** The visitor of a day: the same person has another one tomorrow, and once the day's salt is deleted nobody can work it out. */
-export async function visitorOf(store: Pick<DataStore, "siteDaySalt">, facts: Pick<VisitorFacts, "ip" | "userAgent">, now: Date): Promise<string> {
+export async function visitorOf(store: Pick<DataStore, "siteDaySalt">, facts: Pick<VisitorFacts, "ip" | "sharedIp" | "userAgent" | "acceptLanguage">, now: Date): Promise<string> {
   const day = dayOf(now, REPORT_ZONE);
   if (salt?.day !== day) salt = { day, value: await store.siteDaySalt(day, `${newId()}${newId()}`.replaceAll("-", "")) };
-  return createHash("sha256").update(`${salt.value}|${facts.ip}|${facts.userAgent}`).digest("base64url").slice(0, 22);
+  return createHash("sha256").update(`${salt.value}|${facts.ip}|${facts.userAgent}${facts.sharedIp ? `|${facts.acceptLanguage ?? ""}` : ""}`).digest("base64url").slice(0, 22);
 }
 
 /** Tests start each with a store of its own. */
@@ -206,7 +208,7 @@ function newVisit(of: { visitor: string; area: SiteVisit["area"]; day: string; h
 }
 
 /** The visit that ended in a new account: called by the sign-up, which has the same browser and address. Never stops it. */
-export async function markSignUp(store: DataStore, facts: Pick<VisitorFacts, "ip" | "userAgent">, now: Date): Promise<void> {
+export async function markSignUp(store: DataStore, facts: Pick<VisitorFacts, "ip" | "sharedIp" | "userAgent" | "acceptLanguage">, now: Date): Promise<void> {
   try {
     await store.markSiteSignUp(await visitorOf(store, facts, now), new Date(now.getTime() - 4 * 3_600_000));
   } catch (error) {

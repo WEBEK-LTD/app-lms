@@ -17,7 +17,7 @@ import { fieldErrors, formValues, type FormState } from "@/lib/forms";
 import { sendTemplate } from "@/lib/email/send";
 import { localePath } from "@/i18n/paths";
 import { countryFromHeaders } from "@/lib/geo";
-import { ipFromHeaders } from "@/lib/http";
+import { ipFromHeaders, namesTheVisitor } from "@/lib/http";
 import { markSignUp } from "@/lib/site-analytics/record";
 import { RATE_LIMITS, hitRateLimit } from "@/lib/rate-limit";
 import { forgotSchema, resetSchema, signInSchema, signUpSchema } from "@/lib/validation";
@@ -84,7 +84,7 @@ async function signUp(formData: FormData, lang: Lang): Promise<FormState> {
     await recordSignUp(store, client, signupSourceFrom(formData));
     // 300 And the visit it came from, for Admin › Analytics.
     const list = await headers();
-    await markSignUp(store, { ip: ipFromHeaders(list), userAgent: (list.get("user-agent") ?? "").slice(0, 600) }, now);
+    await markSignUp(store, { ip: ipFromHeaders(list), sharedIp: !namesTheVisitor(list), userAgent: (list.get("user-agent") ?? "").slice(0, 600), acceptLanguage: list.get("accept-language") }, now);
     await startSession(user);
     await rememberLang(lang, user);
     // 287 The page it lands on reports the sign-up to the ad pixels, if the visitor allowed them.

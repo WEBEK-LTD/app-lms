@@ -2,7 +2,7 @@ import { getAdminRole, SESSION_COOKIE } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { trustedForwardedHost } from "@/lib/forwarded-host";
 import { countryFromHeaders, placeFromHeaders } from "@/lib/geo";
-import { ipFromHeaders, noContent } from "@/lib/http";
+import { ipFromHeaders, namesTheVisitor, noContent } from "@/lib/http";
 import { isBot } from "@/lib/site-analytics/classify";
 import { beaconSchema, recordBeacon } from "@/lib/site-analytics/record";
 import { isCommunityRequest } from "@/proxy";
@@ -20,6 +20,8 @@ const MAX_BYTES = 16_000;
 const PER_MINUTE = 240;
 const sent = new Map<string, number>();
 let minute = 0;
+/** Said once by each server: the numbers are then lower than the truth (deploy/apache-proxy.conf, X-Yallapp-Client-Ip). */
+let warned = false;
 
 function tooMany(ip: string, now: number): boolean {
   const current = Math.floor(now / 60_000);
@@ -41,7 +43,13 @@ export async function POST(request: Request): Promise<Response> {
     const userAgent = (list.get("user-agent") ?? "").slice(0, 600);
     const ip = ipFromHeaders(list);
     const now = new Date();
-    if (isBot(userAgent) || tooMany(ip, now.getTime())) return noContent();
+    const sharedIp = !namesTheVisitor(list);
+    if (sharedIp && !warned) {
+      warned = true;
+      console.warn("[visit] our proxy sends no visitor's address (X-Yallapp-Client-Ip): people with the same browser and languages count as one.");
+    }
+    // The proxy's one address is everyone's: no limit on it.
+    if (isBot(userAgent) || (!sharedIp && tooMany(ip, now.getTime()))) return noContent();
     const text = await request.text();
     if (text.length > MAX_BYTES) return noContent();
     let body: unknown;
@@ -61,6 +69,7 @@ export async function POST(request: Request): Promise<Response> {
       beacon.data,
       {
         ip,
+        sharedIp,
         userAgent,
         acceptLanguage: list.get("accept-language"),
         country: countryFromHeaders(list),

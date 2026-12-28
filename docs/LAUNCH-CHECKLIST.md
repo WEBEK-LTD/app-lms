@@ -425,6 +425,15 @@ Nothing to set on Netlify: the preview is served from the site's own files
       (294.8). Until then the country in analytics and on new accounts is
       Netlify's when it looked up the visitor, else "Unknown" (a new account
       then takes its WhatsApp number's).
+- [ ] **The visitor's country and city (Phase 300).** In the proxy files on
+      host.webek.org (yallapp.com.tr and community.yallapp.com.tr), under the
+      line of `X-Forwarded-Proto`, add
+      `RequestHeader set X-Forwarded-For "%{REMOTE_ADDR}s"`, then
+      `/scripts/rebuildhttpdconf && /scripts/restartsrv_httpd`. On 28 December
+      2026 Netlify saw every visitor of the site at the server's own address,
+      in Finland. Check: open the site from a phone; Admin › Analytics ›
+      Places names its city. Until then the country comes from the browser's
+      time zone and no city is known.
 - [ ] Clients who signed up before Phase 52 have no country saved: their
       dashboard's WhatsApp number follows the request's country, then (294.8)
       their own WhatsApp number's.

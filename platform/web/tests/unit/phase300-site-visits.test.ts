@@ -7,6 +7,7 @@ import { arrivalOf, deviceOf, isBot, languageOf } from "@/lib/site-analytics/cla
 import { clickOf } from "@/lib/site-analytics/clicks";
 import { areaOf, isPagePath, pageName, splitLang } from "@/lib/site-analytics/paths";
 import { pruneSiteVisits } from "@/lib/site-analytics/prune";
+import { namesTheVisitor } from "@/lib/http";
 import { beaconSchema, forgetSalt, markSignUp, OWN_HOSTS, recordBeacon, screenOf, visitorOf, type SiteBeacon, type VisitorFacts } from "@/lib/site-analytics/record";
 import { byDay, byHour, percentile75, speedOf } from "@/lib/site-analytics/report";
 import type { VisitFilter } from "@/lib/site-analytics/types";
@@ -221,6 +222,22 @@ describe.each(stores)("300 visits in %s", (_name, make) => {
     expect(await recordBeacon(store, beacon(view("/sign-in")), facts({ agency: true }), at())).toBe("ignored");
     expect(await recordBeacon(store, beacon(view("/dashboard")), facts({ agency: true, signedIn: true }), at())).toBe("counted");
     expect(await store.siteTotals(DAY, WEBSITE)).toMatchObject({ visits: 0 });
+  });
+
+  it("tells people apart by their languages too when our proxy names nobody", async () => {
+    const SECRET = "s".repeat(32);
+    const through = (over: Record<string, string> = {}) => new Headers({ "x-yallapp-proxy-secret": SECRET, "x-nf-client-connection-ip": "192.0.2.1", ...over });
+    expect(namesTheVisitor(through({ "x-yallapp-client-ip": "203.0.113.7" }), SECRET)).toBe(true);
+    for (const none of [{}, { "x-yallapp-client-ip": "" }, { "x-yallapp-client-ip": "(null)" }] as Record<string, string>[]) expect(namesTheVisitor(through(none), SECRET)).toBe(false);
+    // Straight to Netlify, or a secret that isn't ours: the address is the one the request came from.
+    expect(namesTheVisitor(new Headers({ "x-nf-client-connection-ip": "203.0.113.7" }), SECRET)).toBe(true);
+    expect(namesTheVisitor(through({ "x-yallapp-proxy-secret": "t".repeat(32) }), SECRET)).toBe(true);
+    const arabic = facts({ ip: "192.0.2.1", sharedIp: true });
+    const turkish = facts({ ip: "192.0.2.1", sharedIp: true, acceptLanguage: "tr-TR" });
+    expect(await visitorOf(store, arabic, at())).not.toBe(await visitorOf(store, turkish, at()));
+    expect(await visitorOf(store, arabic, at())).toBe(await visitorOf(store, arabic, at(5)));
+    // An address of one's own is enough: the same browser in another language is the same person.
+    expect(await visitorOf(store, facts(), at())).toBe(await visitorOf(store, facts({ acceptLanguage: "en" }), at()));
   });
 
   it("keeps no address, and forgets how a day's visitors were made two days later", async () => {

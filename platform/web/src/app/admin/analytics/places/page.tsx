@@ -40,7 +40,7 @@ export default async function PlacesPage({ searchParams }: PageProps<"/admin/ana
           columns={FULL_COLUMNS.slice(0, -1)}
           total={totals.visitors}
           limit={100}
-          empty="No city known yet."
+          empty="No city is known yet. Our server has to pass the visitor's address on to Netlify first: one line in its proxy file (README, “The visitor's country and city”)."
           rows={cityKnown.map((c) => ({ key: `${c.key2}-${c.key}`, name: c.key, note: countryName(c.key2), value: c.visitors, cells: groupCells(c), href: siteHref("/places", period, { ...filters, city: c.key!, ...(c.key2 ? { country: c.key2 } : {}) }) }))}
         />
       </Panel>
