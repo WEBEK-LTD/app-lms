@@ -1,7 +1,7 @@
 import type { Server } from "node:http";
 import { expect, test } from "@playwright/test";
 import type { Lang } from "../../src/i18n";
-import { activate, keep, makeApp, ownProducts, removeSamples, reviewAccount, say, serveFonts, SHOT_LANGS, signUp, type Account, type Product } from "./kit";
+import { activate, keep, makeApp, nameStudioPlans, ownProducts, removeSamples, reviewAccount, say, serveFonts, SHOT_LANGS, signUp, type Account, type Product } from "./kit";
 
 /**
  * 299.14 Takes the pictures of Yallapp Studio shown on yallapp.com.tr
@@ -63,8 +63,10 @@ const WORDS: Record<Lang, Words> = {
 };
 
 let fonts: Server;
-test.beforeAll(async () => {
+test.beforeAll(async ({ browser }) => {
+  test.setTimeout(120_000);
   fonts = await serveFonts();
+  await nameStudioPlans(browser);
 });
 test.afterAll(() => {
   fonts.close();

@@ -72,11 +72,29 @@ export async function signUp(browser: Browser, lang: Lang, account: Account, ip:
 
 /** The team's own page, signed in once: many sign-ins of one account in a few minutes are refused. */
 let team: Promise<Page> | null = null;
+async function teamPage(browser: Browser): Promise<Page> {
+  const admin = await (team ??= signedIn(browser, "203.0.113.199", E2E.adminEmail, E2E.adminPassword));
+  admin.setDefaultTimeout(30_000);
+  return admin;
+}
+
+/** The names Studio's plans have on the live site: a fresh database calls them "Studio plan 1", "Studio plan 2". */
+export const STUDIO_PLAN_NAMES = { studio_1: "Studio App Starter", studio_2: "Studio App Pro", studio_3: "Studio App Business" } as const;
+
+export async function nameStudioPlans(browser: Browser): Promise<void> {
+  const admin = await teamPage(browser);
+  for (const [id, name] of Object.entries(STUDIO_PLAN_NAMES)) {
+    await admin.goto(`/admin/plans?family=studio&plan=${id}`);
+    const plan = admin.locator(`section[aria-labelledby="h-${id}"]`);
+    await plan.getByLabel("Name", { exact: true }).first().fill(name);
+    await plan.getByRole("button", { name: "Save plan" }).click();
+    await expect(admin.getByText(`${name} saved. It isn't offered: clients don't see it.`)).toBeVisible();
+  }
+}
 
 /** The team's side: the plan of the account's app, or of each of its Studio projects named here. */
 export async function activate(browser: Browser, account: Account, chosen: { plan: string } | { projects: Readonly<Record<string, string>> }): Promise<void> {
-  const admin = await (team ??= signedIn(browser, "203.0.113.199", E2E.adminEmail, E2E.adminPassword));
-  admin.setDefaultTimeout(30_000);
+  const admin = await teamPage(browser);
   if ("plan" in chosen) {
     await admin.goto(`/admin?q=${encodeURIComponent(account.email)}`);
     await admin.getByRole("link", { name: `Activate ${account.name}` }).click();
