@@ -6,7 +6,6 @@ import { hitRateLimit, RATE_LIMITS, type RateLimitRule } from "../../rate-limit"
 import { addMailbox, changeMailbox, errorOf, mailboxesOf, mayRead, readAddress, readMailbox, testMailbox, type MailboxTest } from "../mail/boxes";
 import { FILES_MAX, keepInSent, markSeen, moveThread, readAttachment, RECIPIENTS_MAX, sendEmail, settleOnServer } from "../mail/conversations";
 import { MAILBOX_COLOURS, MAILBOX_PRESETS } from "../mail/presets";
-import { MailServerError } from "../mail/server";
 import type { OutgoingFile } from "../mail/smtp";
 import { checkMailbox, KEEP_DAYS } from "../mail/sync";
 import { isRtl, mailDocument, oneLine, safeHtml } from "../mail/text";

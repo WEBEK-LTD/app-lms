@@ -111,7 +111,7 @@ export function readMailbox(input: Record<string, unknown>, before: Mailbox | nu
   const smtpHost = text("smtp_host").toLowerCase() || imapHost;
   if (!HOST.test(imapHost)) errors.imap_host = "Enter the incoming server's name, like mail.example.com.";
   else if (refusesPasswords(imapHost)) errors.imap_host = "Microsoft 365 and Outlook.com don't take a password here any more, so this mailbox can't be connected.";
-  if (!HOST.test(smtpHost)) errors.smtp_host = "Enter the outgoing server's name, like mail.example.com.";
+  if (!HOST.test(smtpHost) && (text("smtp_host") || !errors.imap_host)) errors.smtp_host = "Enter the outgoing server's name, like mail.example.com.";
   const imapPort = Number(input.imap_port ?? 993);
   const smtpPort = Number(input.smtp_port ?? 465);
   if (!IMAP_PORTS.includes(imapPort)) errors.imap_port = "Use port 993 or 143.";
