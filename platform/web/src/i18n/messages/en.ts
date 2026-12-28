@@ -88,7 +88,7 @@ export const en = {
     // 106.13 Studio Market's public page, in the Studio menu and the footer.
     market: "Studio Market",
     community: "Community",
-    marketText: "Ready app designs by designers",
+    marketText: "Ready designs for your whole app",
     signIn: "Sign in",
     getStarted: "Get started",
     dashboard: "Dashboard",
@@ -413,7 +413,7 @@ export const en = {
     showroomRent: "Cars for rent",
     showroomRentText: "A price by the day and by the week, the free days on a calendar, paid in the app in full or by deposit.",
     showroomPhotos: "Photos: public domain (CC0), from Wikimedia Commons.",
-    showroomLooksTitle: "Five premium templates",
+    showroomLooksTitle: "Five ready templates",
     showroomLooksText: "Start from Majd, Diwan, Mizan, Layan or Raya: the whole app, its home, tabs, colours and fonts, ready for your cars. Change any of it in Studio.",
     showroomMajd: "Majd",
     showroomMajdText: "Bone and champagne on near-black, under a cover in the rain. It opens at night.",
@@ -571,7 +571,7 @@ export const en = {
     choiceFood: "Food delivery",
     // 115.13
     choiceMarketplace: "Multi-vendor apps: restaurants, supermarkets and stores",
-    choiceRides: "Ride hailing",
+    choiceRides: "Rides and taxis",
     choiceInstructors: "Academies with many teachers",
     choiceSchool: "Schools for students, parents and teachers",
     // 113.9
@@ -591,7 +591,7 @@ export const en = {
     pricingRegularText: "For apps made from your website, a platform or the dashboard, with the regular page editor.",
     homeBadge: "New",
     homeTitle: "Yallapp Studio: design your app freely",
-    homeText: "A visual editor where any element goes anywhere, drawn natively on the phone, and project types only Studio makes: delivery companies with Yallapp Courier for their couriers, food delivery, rides and taxis on a live map, academies with many teachers, schools and universities. Studio projects have their own plans.",
+    homeText: "A visual editor where any element goes anywhere, drawn natively on the phone, and project types only Studio makes: delivery companies with Yallapp Courier for their couriers, food delivery, multi-vendor apps, rides and taxis on a live map, academies with many teachers, schools, universities, travel and car showrooms. Studio projects have their own plans.",
     homeLink: "Discover Yallapp Studio",
     demoEyebrow: "Yallapp Studio demo",
     demoTitle: "See what a Studio project looks like",

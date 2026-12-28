@@ -83,7 +83,7 @@ export const tr: Messages = {
     // 106.13 Studio Market's public page, in the Studio menu and the footer.
     market: "Studio Market",
     community: "Topluluk",
-    marketText: "Tasarımcılardan hazır uygulama tasarımları",
+    marketText: "Bütün uygulamanız için hazır tasarımlar",
     signIn: "Giriş yap",
     getStarted: "Hemen başla",
     dashboard: "Panel",
@@ -400,7 +400,7 @@ export const tr: Messages = {
     showroomRent: "Kiralık araçlar",
     showroomRentText: "Günlük ve haftalık fiyat, takvimde boş günler, uygulamada tamamı ya da kaporayla ödeme.",
     showroomPhotos: "Fotoğraflar: kamu malı (CC0), Wikimedia Commons'tan.",
-    showroomLooksTitle: "Beş premium şablon",
+    showroomLooksTitle: "Beş hazır şablon",
     showroomLooksText: "Majd, Diwan, Mizan, Layan ya da Raya ile başlayın: ana sayfası, sekmeleri, renkleri ve yazı tipleriyle uygulamanın tamamı, araçlarınıza hazır. İstediğinizi Studio'da değiştirin.",
     showroomMajd: "Majd",
     showroomMajdText: "Siyaha yakın zeminde kemik beyazı ve şampanya, yağmurda bir kapak. Gece moduyla açılır.",
@@ -552,8 +552,8 @@ export const tr: Messages = {
     choiceFood: "Yemek teslimatı",
     // 115.13
     choiceMarketplace: "Çok satıcılı uygulamalar: restoranlar, süpermarketler ve mağazalar",
-    choiceRides: "Araç çağırma",
-    choiceInstructors: "Çok eğitmenli akademiler",
+    choiceRides: "Yolcu taşıma ve taksi",
+    choiceInstructors: "Çok öğretmenli akademiler",
     choiceSchool: "Öğrenciler, veliler ve öğretmenler için okullar",
     // 113.9
     choiceUniversity: "Üniversiteler: ders kaydı, sonuçlar ve not ortalaması",
@@ -571,7 +571,7 @@ export const tr: Messages = {
     pricingRegularText: "Web sitenizden, bir platformdan ya da panelden, normal sayfa düzenleyicisiyle yapılan uygulamalar için.",
     homeBadge: "Yeni",
     homeTitle: "Yallapp Studio: uygulamanızı özgürce tasarlayın",
-    homeText: "Her öğeyi her yere koyan ve telefonda yerel olarak çizilen görsel bir düzenleyici, yalnızca Studio'nun yaptığı proje türleri: kuryeleri Yallapp Courier'da çalışan teslimat şirketleri, yemek teslimatı, canlı haritada yolcu taşıma ve taksiler, çok öğretmenli akademiler, okullar ve üniversiteler. Studio projelerinin kendi paketleri vardır.",
+    homeText: "Her öğeyi her yere koyan ve telefonda yerel olarak çizilen görsel bir düzenleyici, yalnızca Studio'nun yaptığı proje türleri: kuryeleri Yallapp Courier'da çalışan teslimat şirketleri, yemek teslimatı, çok satıcılı uygulamalar, canlı haritada yolcu taşıma ve taksi, çok öğretmenli akademiler, okullar, üniversiteler, seyahat ve otomobil galerileri. Studio projelerinin kendi paketleri vardır.",
     homeLink: "Yallapp Studio'yu keşfedin",
     demoEyebrow: "Yallapp Studio demosu",
     demoTitle: "Bir Studio projesinin nasıl göründüğünü görün",
