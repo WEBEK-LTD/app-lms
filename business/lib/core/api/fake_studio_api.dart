@@ -749,6 +749,15 @@ mixin _FakeStudio implements OwnerApi {
       };
   }
 
+  /// 306 The menu's dishes by their names: the picture and the description.
+  static const _dishes = <String, (String?, String?)>{
+    'Smash burger': (
+      'https://yallapp.com.tr/demo-photos/kofta.jpg',
+      'Two beef patties, cheddar, pickles and the house sauce.',
+    ),
+    'Fries': (null, null),
+  };
+
   Json _foodOrder({
     required int number,
     required String status,
@@ -792,6 +801,20 @@ mixin _FakeStudio implements OwnerApi {
             'name': l.$2,
             'options': l.$4,
             'total': _money(l.$3),
+            // 306 Its dish, as the menu has it; none for one deleted since.
+            'image_url': _dishes[l.$2]?.$1,
+            'product': switch (_dishes[l.$2]) {
+              (final photo, final description) => {
+                'id': l.$2.hashCode,
+                'url': null,
+                'sku': null,
+                'images': [?photo],
+                'description': description,
+                'details': <Json>[],
+                'info': <Json>[],
+              },
+              null => null,
+            },
           },
       ],
       'subtotal': _money(subtotal),

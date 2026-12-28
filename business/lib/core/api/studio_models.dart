@@ -1,5 +1,5 @@
 import 'json.dart';
-import 'models.dart' show Money;
+import 'models.dart' show LineProduct, Money;
 
 /// 125 Yallapp Business 1.0.2: the Owner API's schemas for Studio apps
 /// (food orders, restaurants, shipments and couriers, rides and drivers,
@@ -201,6 +201,8 @@ class FoodLine {
     required this.name,
     required this.total,
     this.options = const [],
+    this.imageUrl,
+    this.product,
   });
 
   factory FoodLine.fromJson(Json json) => FoodLine(
@@ -208,6 +210,8 @@ class FoodLine {
     name: str(json, 'name'),
     options: strings(json, 'options'),
     total: Money.fromJson(optObject(json, 'total') ?? const {}),
+    imageUrl: optStr(json, 'image_url'),
+    product: LineProduct.tryParse(optObject(json, 'product')),
   );
 
   /// A number: a marketplace line can be weighed (1.5 kg).
@@ -217,6 +221,11 @@ class FoodLine {
   /// The choices ("Size: Large") and the line's note last.
   final List<String> options;
   final Money total;
+
+  /// 306 A food order's dish: its picture and its description (null once it
+  /// was deleted, in a marketplace's orders and on older servers).
+  final String? imageUrl;
+  final LineProduct? product;
 }
 
 class FoodCustomer {
