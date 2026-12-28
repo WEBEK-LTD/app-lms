@@ -93,7 +93,7 @@ export interface SendInput {
   forwards: { message: MailMessage; mailbox: Mailbox; attachments: boolean } | null;
 }
 
-export type SendResult = { ok: true; message: MailMessage; raw: Buffer | null } | { ok: false; reason: "busy" | "files" | "attachment"; text: string } | { ok: false; reason: "server"; error: MailServerError };
+export type SendResult = { ok: true; message: MailMessage; raw: Buffer | null; refused: string[] } | { ok: false; reason: "busy" | "files" | "attachment"; text: string } | { ok: false; reason: "server"; error: MailServerError };
 
 const paragraphs = (text: string) => escapeHtml(text).replace(/\n/g, "<br>");
 
@@ -125,7 +125,7 @@ export async function sendEmail(deps: MailDeps, mailbox: Mailbox, person: { id: 
   const before = await staff.getMessageBySendKey(input.sendKey);
   if (before) {
     if (before.sentBy !== person.id || before.mailboxId !== mailbox.id) return { ok: false, reason: "busy", text: "This email was sent already." };
-    if (before.sendState === "sent") return { ok: true, message: before, raw: null };
+    if (before.sendState === "sent") return { ok: true, message: before, raw: null, refused: [] };
     if (!(await staff.retrySend(before.id))) return { ok: false, reason: "busy", text: "This email is being sent. Look in Sent before you send it again." };
     await staff.deleteMessages([before.id]);
   }
@@ -188,8 +188,9 @@ export async function sendEmail(deps: MailDeps, mailbox: Mailbox, person: { id: 
   };
   if (!(await staff.createMessage(message))) return { ok: false, reason: "busy", text: "This email is being sent. Look in Sent before you send it again." };
   const raw = await rawMail({ from, to: input.to, cc: input.cc, bcc: input.bcc, subject, text: body.text, html: body.html, messageId, inReplyTo: quoted?.messageId ?? null, references, files, at: now });
+  let refused: string[];
   try {
-    await sendFrom(deps, mailbox, [...new Set([...input.to, ...input.cc, ...input.bcc].map((a) => a.address))], raw);
+    refused = await sendFrom(deps, mailbox, [...new Set([...input.to, ...input.cc, ...input.bcc].map((a) => a.address))], raw);
   } catch (error) {
     await staff.updateMessage(message.id, { sendState: "failed" });
     // A new conversation that never went out isn't kept.
@@ -205,7 +206,7 @@ export async function sendEmail(deps: MailDeps, mailbox: Mailbox, person: { id: 
   } else {
     await refreshThread(staff, threadId, mailbox.folders);
   }
-  return { ok: true, message: { ...message, sendState: "sent" }, raw };
+  return { ok: true, message: { ...message, sendState: "sent" }, raw, refused };
 }
 
 /** Puts a copy in the server's Sent folder, as mail programs do; Gmail keeps its own. */

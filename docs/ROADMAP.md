@@ -6202,6 +6202,7 @@ How it works:
 | [x] | 301.8 On the live site: the server reaches port 993; the owner's cPanel mailbox connected on 28 December 2026, and a minute's call with it takes 3.6 to 5.1 s (0.3 to 0.4 s before) | the site's request log, no error in it |
 | [ ] | 301.9 A check that long left room for about four mailboxes a minute, and could have held the team's news back: the minute job is called again while a mailbox waits, and the news goes beside the mailboxes | `staff-api.test.ts` |
 | [ ] | 301.10 Gmail, Yandex and Zoho with real accounts; the app and its pushes on a real phone | |
+| [ ] | 301.11 An email that isn't sent says why: a mistyped big host (gmail.con) is asked about before it goes, a refused address is named with the server's own answer, and `refused` lists who didn't get one that went to the others (the app shows it from its next version) | `staff-api.test.ts`, `staff-mail-imap.test.ts` |
 
 ## Phase 302: Yallapp Courier's new design
 

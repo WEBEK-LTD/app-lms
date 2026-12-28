@@ -13,6 +13,8 @@ import { STAFF_ROUTES } from "@/lib/staff/api/service";
 import { isQuiet, pushNewMail, runStaffNews, type StaffPushDeps } from "@/lib/staff/push";
 import { runStaffDaily, runStaffMinute } from "@/lib/staff/job";
 import { checkMailbox } from "@/lib/staff/mail/sync";
+import { meant } from "@/lib/staff/mail/misspelt";
+import { staffText } from "@/lib/staff/api/messages";
 import { MemoryStaffStore } from "@/lib/staff/store/memory";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { FakeMailServer } from "./staff-mail-fake";
@@ -353,6 +355,9 @@ describe("mailboxes", () => {
       expect((await send(over)).json.errors, JSON.stringify(over).slice(0, 80)).toHaveProperty(field);
     }
     expect(server.sent).toEqual([]);
+    const slip = await send({ to: ["nour@gmail.con"] });
+    expect(slip).toMatchObject({ status: 400, json: { code: "address_misspelt", message: "nour@gmail.con looks mistyped. Did you mean nour@gmail.com?" } });
+    expect(server.sent).toEqual([]);
     expect((await send({ subject: "Hi\r\nBcc: x@y.test" })).status).toBe(200);
     expect(server.sent[0]!.raw).not.toMatch(/^Bcc:/m);
   });
@@ -445,5 +450,18 @@ describe("the team's pushes", () => {
     await phone("sara@yallapp.test", "shared");
     await phone("adam@yallapp.test", "shared");
     expect((await staff.listPushDevices(at)).map((d) => d.pushToken)).toEqual(["shared"]);
+  });
+});
+
+describe("what is said when an email doesn't go", () => {
+  it("knows the usual slips in the big hosts' names, and nothing else", () => {
+    expect(["a@gmial.com", "a@Gmail.CON", "a@hotmial.con", "a@shop.con"].map(meant)).toEqual(["a@gmail.com", "a@gmail.com", "a@hotmail.com", "a@shop.com"]);
+    for (const right of ["a@gmail.com", "a@yahoo.com.tr", "a@company.co", "a@mail.com", "a@ymail.com", "a@icon.com", "a@gmail.com.example"]) expect(meant(right)).toBeNull();
+  });
+
+  it("says the server's answer in the person's language", () => {
+    expect(staffText("ar", "The sending server refused a@b.test. Check the address. The server said: 550 No such user")).toBe("رفض سيرفر الإرسال a@b.test. راجع العنوان. رد السيرفر: 550 No such user");
+    expect(staffText("tr", "a@gmail.con looks mistyped. Did you mean a@gmail.com?")).toBe("a@gmail.con yanlış yazılmış görünüyor. a@gmail.com mi demek istediniz?");
+    expect(staffText("ar", "The mail server mail.b.test on port 993 refused the connection. Check the port.")).toBe("رفض سيرفر البريد mail.b.test الاتصال على المنفذ 993. راجع المنفذ.");
   });
 });

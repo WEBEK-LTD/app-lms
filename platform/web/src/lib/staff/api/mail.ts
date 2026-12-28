@@ -5,6 +5,7 @@ import { bodyObject, invalid, notFound, OwnerError, pageJson, paging, rateLimite
 import { hitRateLimit, RATE_LIMITS, type RateLimitRule } from "../../rate-limit";
 import { addMailbox, changeMailbox, errorOf, mailboxesOf, mayRead, readAddress, readMailbox, testMailbox, type MailboxTest } from "../mail/boxes";
 import { FILES_MAX, keepInSent, markSeen, moveThread, readAttachment, RECIPIENTS_MAX, sendEmail, settleOnServer } from "../mail/conversations";
+import { meant } from "../mail/misspelt";
 import { MAILBOX_COLOURS, MAILBOX_PRESETS } from "../mail/presets";
 import type { OutgoingFile } from "../mail/smtp";
 import { checkMailbox, KEEP_DAYS } from "../mail/sync";
@@ -415,6 +416,10 @@ export async function sendOne(ctx: StaffContext): Promise<OwnerResult> {
   if (!text.trim() && !body.forward_of) errors.text = "Write the email first.";
   const attached = files(body.files, errors);
   if (Object.keys(errors).length) throw invalid(errors);
+  for (const { address } of [...to, ...cc, ...bcc]) {
+    const right = meant(address);
+    if (right) throw new OwnerError(400, "address_misspelt", `${address} looks mistyped. Did you mean ${right}?`);
+  }
 
   const messages = answered ? (await ctx.staff.listMessages(answered.thread.id)).filter((m) => m.sendState !== "failed") : [];
   const quoted = answered ? (messages.find((m) => m.id === body.reply_to) ?? messages.findLast((m) => m.direction === "in") ?? messages.at(-1)) : null;
@@ -451,7 +456,7 @@ export async function sendOne(ctx: StaffContext): Promise<OwnerResult> {
       await settleOnServer(ctx.mail, mailbox.id);
     });
   }
-  return ok({ thread_id: result.message.threadId, message_id: result.message.id });
+  return ok({ thread_id: result.message.threadId, message_id: result.message.id, refused: result.refused });
 }
 
 export async function listDrafts(ctx: StaffContext): Promise<OwnerResult> {
