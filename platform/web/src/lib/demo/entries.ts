@@ -60,7 +60,8 @@ import {
   type DemoStaff,
 } from "./content";
 import type { DemoPicture, PictureSize } from "./picture-assets";
-import { FLOWER_BOUQUET, FLOWER_CATEGORIES, type FlowerProduct, FLOWER_COUPON, FLOWER_CURRENCY, FLOWER_FLASH_SALE, FLOWER_PRODUCTS, flowerVariants } from "./flowers";
+import { FLOWER_BOUQUET, FLOWER_CATEGORIES, type FlowerProduct, FLOWER_COUPON, FLOWER_CURRENCY, FLOWER_FLASH_SALE, FLOWER_PRODUCTS, FLOWER_SIZES, flowerVariants } from "./flowers";
+import { FLOWER_PRODUCTS_FR, FLOWER_TEXTS_FR } from "../i18n/builtin/flowers-fr";
 import { seedGiftOccasions } from "../selling/gift-messages";
 import { UFUQ_COURSES } from "./ufuq-courses";
 import { ACADEMY_CATEGORIES, ACADEMY_COURSES, TEACHERS_CURRENCY } from "./teachers";
@@ -196,6 +197,8 @@ export async function demoFlowerProducts(deps: EntryDeps, app: App): Promise<voi
       // A bouquet's sizes are its variations, each priced in the app's currency.
       variants: flowerVariants(seed, money),
       optionGroups: null,
+      // 304 Its name, description and sizes in French.
+      translations: flowerFrench(seed),
       // 131 The vase, the chocolates and the card: add-ons offered with every bouquet; 162 a wrap with the loose stems only.
       addon: seed.addon === true,
       addonFor: seed.addonWith ? { offerWith: "categories" as const, categoryIds: [categoryIds.get(seed.addonWith)!], productIds: [] } : null,
@@ -214,6 +217,14 @@ export async function demoFlowerProducts(deps: EntryDeps, app: App): Promise<voi
   const skus = new Set(FLOWER_PRODUCTS.map((p) => p.sku));
   for (const p of products) if (!p.sku || !skus.has(p.sku)) await store.deleteCatalogProduct(app.id, p.id);
   await demoFlowerBouquet(store, app, categoryIds, idBySku, now);
+}
+
+/** 304 A bouquet's French (lib/i18n/builtin/flowers-fr.ts); null for one without it. */
+function flowerFrench(seed: FlowerProduct) {
+  const french = FLOWER_PRODUCTS_FR[seed.sku];
+  if (!french) return null;
+  const words = seed.sizes ? Object.fromEntries(["Size", ...FLOWER_SIZES].map((w) => [w, FLOWER_TEXTS_FR[w] ?? w])) : undefined;
+  return { fr: { ...french, ...(words ? { words } : {}) } };
 }
 
 /**

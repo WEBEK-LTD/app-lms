@@ -1,4 +1,5 @@
 import type { App } from "@/lib/data/types";
+import type { PayLang } from "@/lib/catalog/pay-words";
 import { assetUrl } from "@/lib/assets";
 
 /** Readable text on the client's colour: dark or white. */
@@ -13,8 +14,8 @@ export function textOn(hex: string): string {
 }
 
 /** The page frame in the client's branding: this page opens inside their app. */
-export function PayShell({ app, children, lang = "en" }: { app: App | null; children: React.ReactNode; lang?: "en" | "ar" | "tr" }) {
-  const name = app?.appName ?? (lang === "ar" ? "إتمام الطلب" : lang === "tr" ? "Ödeme" : "Checkout");
+export function PayShell({ app, children, lang = "en" }: { app: App | null; children: React.ReactNode; lang?: PayLang }) {
+  const name = app?.appName ?? (lang === "ar" ? "إتمام الطلب" : lang === "tr" ? "Ödeme" : lang === "fr" ? "Paiement" : "Checkout");
   return (
     // 168 In the customer's language, right to left in Arabic.
     <main lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto flex min-h-screen w-full max-w-[520px] flex-col gap-5 bg-white px-4 py-6 sm:my-8 sm:min-h-0 sm:rounded-2xl sm:border sm:border-line sm:px-7">

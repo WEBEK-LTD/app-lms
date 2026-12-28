@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { PAGE_TEXTS_AR, SERVER_MESSAGES_AR } from "./ar";
+import { PAGE_TEXTS_FR, SERVER_MESSAGES_FR } from "./fr";
 import { PAGE_TEXTS_TR, SERVER_MESSAGES_TR } from "./tr";
 import { arabicLines, keepSum } from "../sums";
 
@@ -12,6 +13,9 @@ import { arabicLines, keepSum } from "../sums";
  * their own translation (lib/pages/builtin.ts); the hosted API's messages
  * are answered in the asked language. Keys are the English texts exactly:
  * a text the owner changed is theirs, and isn't translated.
+ *
+ * 304 And its French (./fr.ts), which is only filled into what is served:
+ * a text without it yet is served in English.
  */
 
 interface Dictionary {
@@ -31,6 +35,8 @@ function compile(entries: Record<string, string>): Dictionary {
   const patterns: Dictionary["patterns"] = [];
   for (const [key, translation] of Object.entries(entries)) {
     exact.set(key, translation);
+    // The app's name alone, with no words around it, would match any text.
+    if (!/\p{L}/u.test(key.replace(PLACEHOLDER, ""))) continue;
     const names = [...key.matchAll(PLACEHOLDER)].map((m) => m[1]!);
     if (!names.length) continue;
     const source = key
@@ -42,15 +48,25 @@ function compile(entries: Record<string, string>): Dictionary {
   return { exact, patterns };
 }
 
-const PAGE_TEXTS: Record<string, Dictionary> = { ar: compile(PAGE_TEXTS_AR), tr: compile(PAGE_TEXTS_TR) };
-const SERVER_MESSAGES: Record<string, Dictionary> = { ar: compile(SERVER_MESSAGES_AR), tr: compile(SERVER_MESSAGES_TR) };
+/** 304 A text served with the shop's own cut-off time in place of its [bracket] ("Order before 14:00 …", lib/pages/template-translations.ts). */
+function withCutoff(texts: Record<string, string>): Record<string, string> {
+  const out = { ...texts };
+  for (const [english, text] of Object.entries(texts)) if (/\[[^\]]*cut-off[^\]]*\]/.test(english)) out[english.replace(/\[[^\]]*\]/, "{time}")] = text.replace(/\[[^\]]*\]/, "{time}");
+  return out;
+}
 
-/** Languages with Yallapp's translations of its page texts and messages. */
-export const DICTIONARY_LANGUAGES = Object.keys(PAGE_TEXTS);
+const PAGE_TEXTS: Record<string, Dictionary> = { ar: compile(PAGE_TEXTS_AR), tr: compile(PAGE_TEXTS_TR), fr: compile(withCutoff(PAGE_TEXTS_FR)) };
+const SERVER_MESSAGES: Record<string, Dictionary> = { ar: compile(SERVER_MESSAGES_AR), tr: compile(SERVER_MESSAGES_TR), fr: compile(SERVER_MESSAGES_FR) };
+
+/** Languages with all of Yallapp's translations of its page texts and messages, which a new app's pages are written with. */
+export const DICTIONARY_LANGUAGES: readonly string[] = ["ar", "tr"];
+
+/** 304 Languages filled into what is served: those, and French. */
+export const SERVED_LANGUAGES: readonly string[] = [...DICTIONARY_LANGUAGES, "fr"];
 
 /** Changes whenever a translation does: served layouts carry it in their version, so apps fetch the new texts. */
 export const DICTIONARY_VERSION = createHash("sha256")
-  .update(JSON.stringify([PAGE_TEXTS_AR, PAGE_TEXTS_TR, SERVER_MESSAGES_AR, SERVER_MESSAGES_TR]))
+  .update(JSON.stringify([PAGE_TEXTS_AR, PAGE_TEXTS_TR, SERVER_MESSAGES_AR, SERVER_MESSAGES_TR, PAGE_TEXTS_FR, SERVER_MESSAGES_FR]))
   .digest("hex")
   .slice(0, 8);
 

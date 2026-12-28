@@ -205,6 +205,8 @@ export interface StudioScreens {
   settings?: SettingsLook | null;
   /** 258 C The academy's search on a page of its own: the line to type in at the top, then words to try; missing, the catalog's search. */
   search?: SearchLook | null;
+  /** 304 A language button on the sign-in screen: the flower shop's apps (lib/pages/language-switch.ts `withLanguageButton`); only served, never saved. */
+  language_switch?: boolean;
 }
 
 /** 258 C The alerts Settings shows in its cards look (academies), in the owner's order, names and lines. */

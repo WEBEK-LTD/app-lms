@@ -274,7 +274,7 @@ describe("131.20 the demo app is look A", () => {
     expect(nodes.find((n) => n.text === DEMO_FACTS.flowers!.lqCutoff!.en)?.translations?.ar?.text).toBe(DEMO_FACTS.flowers!.lqCutoff!.ar);
     expect(texts(demo.pages[0]!.studio!).join(" ")).not.toContain("[your cut-off time]");
     expect(demo.appearance).toMatchObject({ secondary_color: "#C89B6D", font: "DM Sans" });
-    expect(demo.languages?.available).toEqual(["en", "ar", "tr"]);
+    expect(demo.languages?.available).toEqual(["en", "ar", "tr", "fr"]);
   });
 
   it("is the project the app's pictures of its guide draw (mobile/test/support/leqaa_demo.json)", async () => {

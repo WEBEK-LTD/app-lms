@@ -97,7 +97,7 @@ export function CategoriesList({ categories, restaurant, subs = false }: { categ
                 </label>
               ) : null}
               {/* 175 Its names in the app's other languages, served to customers in theirs. */}
-              <details className="group text-[13px]" open={Boolean(c.names?.ar || c.names?.tr)}>
+              <details className="group text-[13px]" open={Boolean(c.names?.ar || c.names?.tr || c.names?.fr)}>
                 <summary className="inline-flex cursor-pointer list-none items-center gap-1 font-semibold text-muted hover:text-midnight [&::-webkit-details-marker]:hidden">
                   <Icon name="translate" size={16} />
                   {t("shop.categoryOtherNames")}
@@ -105,6 +105,7 @@ export function CategoriesList({ categories, restaurant, subs = false }: { categ
                 <span className="mt-1.5 grid gap-1.5 sm:grid-cols-2">
                   <input name="name_ar" dir="rtl" lang="ar" defaultValue={c.names?.ar ?? ""} maxLength={80} aria-label={t("shop.categoryNameAr")} placeholder={t("shop.categoryNameAr")} className="input input-sm min-w-0" />
                   <input name="name_tr" lang="tr" defaultValue={c.names?.tr ?? ""} maxLength={80} aria-label={t("shop.categoryNameTr")} placeholder={t("shop.categoryNameTr")} className="input input-sm min-w-0" />
+                  <input name="name_fr" lang="fr" defaultValue={c.names?.fr ?? ""} maxLength={80} aria-label={t("shop.categoryNameFr")} placeholder={t("shop.categoryNameFr")} className="input input-sm min-w-0" />
                 </span>
               </details>
             </form>

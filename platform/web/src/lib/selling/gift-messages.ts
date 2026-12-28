@@ -113,7 +113,7 @@ export function giftMessagesStatus(occasions: GiftOccasion[], def: string) {
         id: occasionApiId(o),
         icon: o.icon,
         names: Object.fromEntries(
-          [...new Set([...Object.keys(o.names), ...(occasionKey(o.key) ? ["en", "ar", "tr"] : [])])].map((lang) => [lang, occasionName(o, lang, def)]),
+          [...new Set([...Object.keys(o.names), ...(occasionKey(o.key) ? ["en", "ar", "tr", "fr"] : [])])].map((lang) => [lang, occasionName(o, lang, def)]),
         ),
         templates: o.templates.filter((t) => !t.hidden).map((t) => ({ id: t.id, texts: t.texts })),
       }))

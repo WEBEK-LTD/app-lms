@@ -1,4 +1,5 @@
 import { REVIEW_LIMIT } from "../courses/community";
+import { customerLang } from "../i18n/customer-lang";
 import type { DataStore } from "../data/store";
 import type { App, HostedUser, MediaFile, ProductReview, StockAlert } from "../data/types";
 import { notifyAuto, type AutoDeps, type GuestMailer } from "../hosted/auto-notifications";
@@ -534,6 +535,7 @@ export const BACK_IN_STOCK_MAIL = {
   en: (product: string, shop: string) => ({ subject: `${product} is back in stock`, text: `Good news: ${product} is back in stock at ${shop}. Open the app to order it before it runs out again.` }),
   ar: (product: string, shop: string) => ({ subject: `عاد ${product} إلى المخزون`, text: `خبر سار: عاد ${product} متوفرًا لدى ${shop}. افتح التطبيق واطلبه قبل أن ينفد مرة أخرى.` }),
   tr: (product: string, shop: string) => ({ subject: `${product} yeniden stokta`, text: `Müjde: ${product}, ${shop} mağazasında yeniden stokta. Tükenmeden sipariş vermek için uygulamayı açın.` }),
+  fr: (product: string, shop: string) => ({ subject: `${product} est de nouveau disponible`, text: `Bonne nouvelle : ${product} est de nouveau disponible chez ${shop}. Ouvrez l'application pour le commander avant qu'il ne soit épuisé.` }),
 };
 
 export interface StockRunDeps extends AutoDeps {
@@ -607,7 +609,7 @@ export async function tellBackInStock(deps: StockRunDeps, app: App, productIds?:
         const to = user?.email?.trim();
         if (!to) continue;
         const devices = await deps.store.listHostedPushDevices(app.id, [a.userId]);
-        const words = BACK_IN_STOCK_MAIL[mailLang(devices.find((d) => d.language)?.language)](name, app.appName?.trim() || "—");
+        const words = BACK_IN_STOCK_MAIL[customerLang(devices.find((d) => d.language)?.language)](name, app.appName?.trim() || "—");
         await deps.mail(app, to, words).catch(() => undefined);
       }
     }
@@ -617,7 +619,3 @@ export async function tellBackInStock(deps: StockRunDeps, app: App, productIds?:
   return { looked, told };
 }
 
-function mailLang(lang: string | null | undefined): "en" | "ar" | "tr" {
-  const code = (lang ?? "").toLowerCase().split(/[-_]/)[0];
-  return code === "ar" || code === "tr" ? code : "en";
-}

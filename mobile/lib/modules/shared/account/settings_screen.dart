@@ -24,82 +24,16 @@ import '../../../core/widgets/common.dart';
 import '../../lms/data/lms_providers.dart';
 import 'account_scaffold.dart';
 import 'settings_cards.dart';
+import 'choice_sheet.dart';
 import 'currency_picker.dart';
 import 'sign_out.dart';
 // 130.21 The language in the project's premium look.
-import '../../../core/widgets/premium_chrome.dart';
-import 'premium/premium_choice_sheet.dart';
 import '../../../core/l10n/l10n.dart';
 
 /// Appearance, video defaults, notifications and security (design:
 /// Settings). Notification choices are sent with `PUT /me/push-token`.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
-
-  Future<void> _pick<T>(
-    BuildContext context, {
-    required String title,
-    required List<T> values,
-    required T current,
-    required String Function(T) label,
-    required ValueChanged<T> onPicked,
-    SystemScreen? screen,
-  }) async {
-    // 130.21 The language in the project's premium look.
-    final chrome = screen == null
-        ? null
-        : SystemLookScope.lookOf(context, screen);
-    final picked = await showModalBottomSheet<T>(
-      context: context,
-      backgroundColor: chrome == null ? null : Colors.transparent,
-      elevation: chrome == null ? null : 0,
-      builder: (context) => chrome != null
-          ? PremiumChoiceSheet<T>(
-              look: chrome,
-              title: title,
-              values: values,
-              current: current,
-              label: label,
-            )
-          // 181 (158.8) Its last choices scroll into reach on a short phone
-          // or with a large font (the sheet is at most 9/16 of the screen),
-          // its end above the phone's bar (158's end room).
-          : SafeArea(
-              bottom: false,
-              child: SingleChildScrollView(
-                key: const ValueKey('settings-choice-sheet'),
-                padding: EdgeInsets.only(bottom: endRoom(context)),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-                      child: Text(
-                        title,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                    ),
-                    for (final v in values)
-                      ListTile(
-                        minTileHeight: 52,
-                        title: Text(label(v)),
-                        trailing: v == current
-                            ? AppIcon(
-                                AppIcons.check,
-                                color: context.palette.text,
-                              )
-                            : null,
-                        selected: v == current,
-                        onTap: () => Navigator.of(context).pop(v),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-    );
-    if (picked != null) onPicked(picked);
-  }
 
   // 167 Asked first (sign_out.dart).
   Future<void> _deleteAccount(BuildContext context, WidgetRef ref) =>
@@ -196,7 +130,7 @@ class SettingsScreen extends ConsumerWidget {
           icon: AppIcons.quality,
           title: l10n.defaultQuality,
           value: settings.videoQuality.label,
-          onTap: () => _pick<VideoQuality>(
+          onTap: () => pickChoice<VideoQuality>(
             context,
             title: l10n.defaultQuality,
             values: VideoQuality.values,
@@ -209,7 +143,7 @@ class SettingsScreen extends ConsumerWidget {
           icon: AppIcons.speed,
           title: l10n.playbackSpeed,
           value: speedLabel(settings.playbackSpeed),
-          onTap: () => _pick<double>(
+          onTap: () => pickChoice<double>(
             context,
             title: l10n.playbackSpeed,
             values: playbackSpeeds,
@@ -470,7 +404,7 @@ class SettingsScreen extends ConsumerWidget {
                     icon: AppIcons.web,
                     title: l10n.language,
                     value: languageName(language),
-                    onTap: () => _pick<String>(
+                    onTap: () => pickChoice<String>(
                       context,
                       title: l10n.language,
                       values: languages,

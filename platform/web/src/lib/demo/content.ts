@@ -24,6 +24,8 @@ export interface DemoBrand {
   corners: Corners;
   cards: CardStyle;
   languages: LanguageCode[];
+  /** 304 Languages the demo app itself also speaks; an app started from it, and its template on the market, have `languages`. */
+  alsoIn?: LanguageCode[];
   icon: PictureName;
   banner: { picture: PictureName; heading: string; subheading: string };
   /** The app stores' listing. */
@@ -894,6 +896,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: ["fr"],
     icon: "icon-store",
     banner: { picture: "banner-store", heading: "Flowers for every moment", subheading: "Bouquets for every occasion, delivered across Cairo today or on the day you pick." },
     androidPackage: "com.yallapp.demo.flowers",

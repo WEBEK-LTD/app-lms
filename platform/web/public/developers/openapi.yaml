@@ -14628,6 +14628,7 @@ components:
                       hidden: { type: boolean }
                       title: { type: object, additionalProperties: { type: string, maxLength: 40 }, description: "Its name per language code; missing, the app's own." }
                       line: { type: object, additionalProperties: { type: string, maxLength: 80 }, description: "The line under it per language code; missing, none." }
+            language_switch: { type: boolean, description: "A language button on the sign-in screen and in the home's header (the flower shop's apps), when the app has more than one language; missing, none." }
             search:
               type: object
               description: |
@@ -19269,7 +19270,7 @@ components:
         buttons:
           type: array
           maxItems: 4
-          items: { type: string, enum: [menu, search, cart, notifications, chat, account] }
+          items: { type: string, enum: [menu, search, cart, notifications, chat, account, language] }
         background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$' }
         color: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$' }
         dark_background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$' }
@@ -20458,12 +20459,13 @@ components:
         open_in: { type: string, enum: [in_app, browser], default: in_app }
         flow:
           type: string
-          enum: [bouquet, trade_in, pc_builder]
+          enum: [bouquet, trade_in, pc_builder, language]
           description: |
             A store's `screen` action (`search`, the shop) that opens Build
             your bouquet when the store has it set up (`StoreConfig.bouquet`);
             otherwise, and in apps that don't know it, its `screen`. `trade_in` the trade-in estimator (`StoreConfig.trade_in`) and
             `pc_builder` Build your PC (`StoreConfig.pc_builder`), the same way.
+            On `settings`, `language`: the app's languages to choose from.
         web:
           type: [object, 'null']
           description: |

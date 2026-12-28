@@ -48,10 +48,25 @@ void main() {
     expect(en.countryName('EG'), 'Egypt');
   });
 
+  test('304 the shops speak French, with French plurals', () {
+    final fr = lookupAppLocalizations(const Locale('fr'));
+    expect(fr.tabCart, 'Panier');
+    expect(fr.bouquetStems(1), '1 tige');
+    expect(fr.bouquetStems(12), '12 tiges');
+    // A string without its French yet is in English.
+    final french = arb('fr').keys.toSet();
+    final missing = arb('en').keys.firstWhere(
+      (k) => !k.startsWith('@') && !french.contains(k),
+      orElse: () => '',
+    );
+    if (missing.isNotEmpty) expect(arb('en')[missing], isNotEmpty);
+  });
+
   test('language names are in their own language', () {
     expect(languageName('en'), 'English');
     expect(languageName('ar'), 'العربية');
     expect(languageName('tr'), 'Türkçe');
+    expect(languageName('fr'), 'Français');
   });
 
   group('resolveLanguage', () {
@@ -79,6 +94,12 @@ void main() {
       expect(
         resolveLanguage(saved: null, device: ['tr'], languages: null),
         'tr',
+      );
+      // 304 French has the shops' strings so far: not before the app's
+      // languages are known (Yallapp Courier never knows them).
+      expect(
+        resolveLanguage(saved: null, device: ['fr'], languages: null),
+        'en',
       );
       expect(
         resolveLanguage(saved: null, device: ['de'], languages: null),

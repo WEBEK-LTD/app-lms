@@ -1,6 +1,7 @@
-import { builtInText, DICTIONARY_LANGUAGES, DICTIONARY_VERSION } from "../i18n/builtin";
+import { builtInText, DICTIONARY_LANGUAGES, DICTIONARY_VERSION, SERVED_LANGUAGES } from "../i18n/builtin";
 import { yallappPageTexts } from "../i18n/yallapp-texts";
 import { withFilledTexts } from "./fill-texts";
+import { FRENCH, frenchWord, withFrenchPages } from "./french";
 import type { Layout, LayoutContent } from "./types";
 
 /**
@@ -10,11 +11,12 @@ import type { Layout, LayoutContent } from "./types";
  * every language the app offers that has them, unless the owner wrote
  * their own. A default language with them gets them as the main text, so
  * an Arabic-first app doesn't open on "Home". Owner texts always win. The
- * hosted API and the plugin then apply `translations` as before.
+ * hosted API and the plugin then apply `translations` as before. 304 The
+ * French of Studio's pages too (./french.ts).
  */
 export function withBuiltInTexts(layout: Layout): Layout {
-  const languages = layout.languages.available.filter((l) => DICTIONARY_LANGUAGES.includes(l));
-  const filled = withFilledTexts(layout, languages, builtInText);
+  const languages = layout.languages.available.filter((l) => SERVED_LANGUAGES.includes(l));
+  const filled = withFrenchPages(withFilledTexts(layout, languages, (text, lang) => (lang === FRENCH ? frenchWord(text) : builtInText(text, lang))));
   if (filled === layout) return layout;
   // The version changes with Yallapp's translations, so apps and the plugin fetch them again.
   return { ...filled, version: `${layout.version}~t${DICTIONARY_VERSION}` };
@@ -33,7 +35,7 @@ export function inMainLanguage<T extends LayoutContent>(layout: T): T {
   const main = layout.languages.default;
   if (main === "en" || !DICTIONARY_LANGUAGES.includes(main)) return layout;
   const every = { ...layout, languages: { default: main, available: [...new Set([main, "en", ...DICTIONARY_LANGUAGES])] } };
-  const filled = withFilledTexts(every, DICTIONARY_LANGUAGES, builtInText);
+  const filled = withFilledTexts(every, [...DICTIONARY_LANGUAGES], builtInText);
   return filled === every ? layout : { ...filled, languages: layout.languages };
 }
 
@@ -47,7 +49,7 @@ function escapeHtml(text: string): string {
  * text. For the dashboard's phone preview, which shows what the app will.
  */
 export function builtInSuggestions(appName: string | null, languages: readonly string[]): Record<string, Record<string, string>> {
-  const wanted = languages.filter((l) => DICTIONARY_LANGUAGES.includes(l));
+  const wanted = languages.filter((l) => SERVED_LANGUAGES.includes(l));
   if (!wanted.length) return {};
   const name = appName?.trim() || "our app";
   const out: Record<string, Record<string, string>> = {};

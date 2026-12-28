@@ -364,6 +364,7 @@ class StudioScreens {
     this.checkout,
     this.settings,
     this.search,
+    this.languageSwitch = false,
   });
 
   static StudioScreens? fromJson(Object? value) {
@@ -400,8 +401,12 @@ class StudioScreens {
       checkout: CheckoutLook.tryParse(value['checkout']),
       settings: SettingsCardsLook.tryParse(value['settings']),
       search: SearchPageLook.tryParse(value['search']),
+      languageSwitch: value['language_switch'] == true,
     );
   }
+
+  /// 304 A language button on the sign-in screen (the flower shop's apps).
+  final bool languageSwitch;
 
   /// 258 C Settings as picture cards; null, the app's rows.
   final SettingsCardsLook? settings;

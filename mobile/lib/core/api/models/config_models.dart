@@ -307,7 +307,7 @@ class Languages {
   }
 
   /// The interface languages this app ships translations for.
-  static const shippedLanguages = ['en', 'ar', 'tr'];
+  static const shippedLanguages = ['en', 'ar', 'tr', 'fr'];
 
   final String defaultCode;
   final List<String> available;

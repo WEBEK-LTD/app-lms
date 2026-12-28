@@ -1,4 +1,4 @@
-import type { Lang } from "@/i18n/config";
+import { dashboardLang, type CustomerLang } from "../i18n/customer-lang";
 import { readableOn } from "../app/setup";
 import { DOWNLOAD_WORDS } from "../download-page/words";
 import { appEmailHtml, cardRow, escapeHtml, heading, hexColour, paragraph, pill, tintColour } from "./app-email-shell";
@@ -12,7 +12,7 @@ import { appEmailHtml, cardRow, escapeHtml, heading, hexColour, paragraph, pill,
  */
 
 export interface AppBrand {
-  lang: Lang;
+  lang: CustomerLang;
   appName: string;
   logoUrl: string | null;
   brand: string;
@@ -37,7 +37,7 @@ interface CodeWords {
   footer: (app: string) => string;
 }
 
-const CODE: Record<Lang, CodeWords> = {
+const CODE: Record<CustomerLang, CodeWords> = {
   en: {
     subject: (code, app) => `${code} is your ${app} code`,
     pill: "Verification code",
@@ -65,6 +65,15 @@ const CODE: Record<Lang, CodeWords> = {
     ignore: (app) => `Bunu ${app} uygulamasında siz istemediyseniz bu e-postayı yok sayabilirsiniz.`,
     footer: (app) => `${app} tarafından gönderildi`,
   },
+  fr: {
+    subject: (code, app) => `${code} est votre code ${app}`,
+    pill: "Code de vérification",
+    title: { sign_in: "Votre code", reset: "Réinitialiser votre mot de passe" },
+    intro: { sign_in: (app) => `Utilisez ce code pour vous connecter à ${app}.`, reset: (app) => `Utilisez ce code dans ${app} pour choisir un nouveau mot de passe.` },
+    expires: (m) => `Il expire dans ${m} minutes. Ne le communiquez à personne.`,
+    ignore: (app) => `Si vous ne l'avez pas demandé dans ${app}, vous pouvez ignorer cet e-mail.`,
+    footer: (app) => `Envoyé par ${app}`,
+  },
 };
 
 interface WelcomeWords {
@@ -78,7 +87,7 @@ interface WelcomeWords {
   footer: (app: string) => string;
 }
 
-const WELCOME: Record<Lang, WelcomeWords> = {
+const WELCOME: Record<CustomerLang, WelcomeWords> = {
   en: {
     subject: (app) => `Welcome to ${app}`,
     preheader: (app) => `Your ${app} account is ready.`,
@@ -108,6 +117,16 @@ const WELCOME: Record<Lang, WelcomeWords> = {
     ready: (app) => `${app} ailesine katıldığınız için teşekkür ederiz. Hesabınız hazır ve uygulamada oturumunuz açık.`,
     open: "Kaldığınız yerden devam etmek için uygulamayı istediğiniz zaman açın. Bir sorunuz olursa bu e-postayı yanıtlayın.",
     footer: (app) => `${app} tarafından gönderildi`,
+  },
+  fr: {
+    subject: (app) => `Bienvenue chez ${app}`,
+    preheader: (app) => `Votre compte ${app} est prêt.`,
+    pill: "Compte créé",
+    title: (app) => `Bienvenue chez ${app}`,
+    hello: (name) => (name ? `Bonjour ${name},` : "Bonjour,"),
+    ready: (app) => `Merci d'avoir rejoint ${app}. Votre compte est prêt et votre session est ouverte dans l'application.`,
+    open: "Ouvrez l'application quand vous voulez pour reprendre là où vous en étiez. Une question ? Répondez à cet e-mail.",
+    footer: (app) => `Envoyé par ${app}`,
   },
 };
 
@@ -164,7 +183,7 @@ export function appWelcomeEmail(brand: AppBrand, input: { name: string }): Rende
  * store), the address itself, and why they got it.
  */
 export function appDownloadEmail(brand: AppBrand, input: { url: string }): RenderedAppEmail {
-  const w = DOWNLOAD_WORDS[brand.lang].email;
+  const w = DOWNLOAD_WORDS[dashboardLang(brand.lang)].email;
   const colour = hexColour(brand.brand);
   const url = escapeHtml(input.url);
   const button =

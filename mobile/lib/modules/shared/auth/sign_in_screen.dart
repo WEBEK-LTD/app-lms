@@ -18,6 +18,7 @@ import '../../../core/providers.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/routing/paths.dart';
 import '../../../core/services/external_links.dart';
+import '../account/choice_sheet.dart';
 import '../../../core/storage/local_settings.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_theme.dart';
@@ -613,6 +614,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         config.branding.logoUrl ??
         env.build.logoUrl;
     final canGoBack = context.canPop();
+    final languageSwitch = showsLanguageSwitch(ref);
     // 17 The app preview signs in only the store review number, and only
     // where the server says it can; it never sends a code.
     final previewBlocked = env.isPreview && !config.auth.previewSignIn;
@@ -681,6 +683,15 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               ),
             ),
           ),
+          // 304 The app's languages (the flower shop's apps).
+          if (languageSwitch)
+            SquareIconButton(
+              key: const ValueKey('sign-in-language'),
+              icon: AppIcons.web,
+              label: context.l10n.language,
+              bordered: true,
+              onPressed: () => pickLanguage(context, ref),
+            ),
           if (!canGoBack && _canSkip)
             TextButton(
               key: const ValueKey('sign-in-not-now'),
@@ -899,6 +910,20 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           if (canGoBack) ChromeBackButton(onColour: chrome != SystemLook.large),
         ],
         trailing: [
+          if (languageSwitch)
+            ChromeGlassButton(
+              key: const ValueKey('sign-in-language'),
+              icon: AppIcons.web,
+              label: context.l10n.language,
+              // On the petal's own wash, in the page's colours; over a photo, white glass.
+              onColour:
+                  chrome != SystemLook.large &&
+                  !(chrome == SystemLook.petal &&
+                      (system?.imageUrl ?? look?.imageUrl) == null),
+              onPressed: () => pickLanguage(context, ref),
+            ),
+          if (languageSwitch && !canGoBack && _canSkip)
+            const SizedBox(width: 8),
           if (!canGoBack && _canSkip)
             TextButton(
               key: const ValueKey('chrome-not-now'),

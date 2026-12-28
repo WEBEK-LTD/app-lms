@@ -12,7 +12,7 @@ import type { CatalogOptionGroup, CatalogProduct, CatalogVariants, ProductTransl
  */
 
 /** The languages a product can be written in besides its main one. */
-export const PRODUCT_LANGS = ["ar", "tr", "en"] as const;
+export const PRODUCT_LANGS = ["ar", "tr", "fr", "en"] as const;
 export const PRODUCT_NAME_MAX = 120;
 export const PRODUCT_DESCRIPTION_MAX = 5000;
 const WORD_MAX = 60;
