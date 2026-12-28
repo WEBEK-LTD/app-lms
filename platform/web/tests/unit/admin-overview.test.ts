@@ -34,6 +34,8 @@ describe("admin overview numbers", () => {
         pay(100_000, "TRY", new Date("2026-09-30T23:59:00Z")),
         pay(9_900, "USD", new Date("2026-03-15T00:00:00Z")),
         pay(5_000, "TRY", null, "pending"),
+        // 300.7 Out of an agency's balance: its top-up was the money.
+        { ...pay(4_400, "TRY", new Date("2026-10-02T10:00:00Z")), method: "agency_balance" },
         pay(7_000, "TRY", new Date("2026-10-03T00:00:00Z"), "failed"),
         // Older than the 12 months.
         pay(1_000, "TRY", new Date("2025-10-31T00:00:00Z")),

@@ -3,11 +3,13 @@ import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { ICON_NAMES } from "@/components/icon-names";
 import { storyCopyFor } from "@/content/stories";
+import { formatMessage } from "@/i18n";
 import { LANGS } from "@/i18n/config";
 import { isLocalizedPath, localePath } from "@/i18n/paths";
 import { MemoryStore } from "@/lib/data/memory";
-import { APP_SCREENS, SCREEN_ALT, screenSrc } from "@/lib/marketing";
+import { APP_SCREENS, screenSrc } from "@/lib/marketing";
 import { ALL_SOLUTIONS } from "@/lib/marketing";
+import { screenAltFor } from "@/lib/marketing-lang";
 import { AGENCY, competitorsOf, YALLAPP } from "@/site/story/competitors";
 import { photosOf } from "@/site/story/photos";
 import { photoSlots, STORIES, storyScreens } from "@/site/story/stories";
@@ -82,11 +84,13 @@ describe("the Studio story pages", () => {
   it("show only real screens and icons that exist", () => {
     for (const id of STORY_IDS) {
       const shape = STORIES[id];
-      for (const screen of storyScreens(shape)) {
-        expect(APP_SCREENS, screen).toContain(screen);
-        expect(SCREEN_ALT[screen], screen).toBeTruthy();
-        // 266 A PNG, or a small WebP (the car showroom's, WEBP_SCREENS).
-        expect(existsSync(path.join(PUBLIC, screenSrc(screen))), screen).toBe(true);
+      for (const lang of LANGS) {
+        for (const screen of storyScreens(shape, lang)) {
+          expect(APP_SCREENS, screen).toContain(screen);
+          expect(screenAltFor(lang)[screen], `${lang} ${screen}`).toBeTruthy();
+          // 266 A PNG, or a small WebP (the car showroom's, WEBP_SCREENS).
+          expect(existsSync(path.join(PUBLIC, screenSrc(screen))), screen).toBe(true);
+        }
       }
       const icons = [shape.icon, ...shape.chapters.map((c) => c.icon), ...shape.systems.flatMap((s) => [s.icon, ...s.features]), ...shape.bundle];
       for (const icon of icons) expect(ICON_NAMES, `${id} ${icon}`).toContain(icon);
@@ -138,9 +142,9 @@ describe("the Studio story pages", () => {
         const t = copy.stories[id];
         expect(html, id).toContain(escape(t.title));
         for (const chapter of t.chapters) expect(html, `${id} ${chapter.time}`).toContain(escape(chapter.title));
-        for (const screen of storyScreens(STORIES[id])) expect(html, `${id} ${screen}`).toContain(`data-screen="${screen}"`);
+        for (const screen of storyScreens(STORIES[id], lang)) expect(html, `${id} ${screen}`).toContain(`data-screen="${screen}"`);
         expect(html).toContain('id="plans"');
-        // 266 Its demo to try; the car showroom has none, and starts a project in Studio instead.
+        // 266 Its demo to try on the phone; 299.10 the boutiques' opens in the browser instead (tests/unit/phase299-story-templates.test.ts).
         if (STORIES[id].demos.length) expect(html).toContain(`${localePath(lang, "/demo/studio")}#`);
         else expect(html, id).not.toContain(`${localePath(lang, "/demo/studio")}#`);
         expect(html).toContain(escape(copy.ui.creditsTitle));
@@ -152,13 +156,48 @@ describe("the Studio story pages", () => {
   }
 });
 
+describe("299.10 what the pictures and the numbers say", () => {
+  for (const lang of LANGS) {
+    it(`${lang}: a phone that shows another product than the text's says which one, in its caption and its description`, async () => {
+      const { stories, ui } = storyCopyFor(lang);
+      const told = STORY_IDS.filter((id) => stories[id].chapters.some((chapter) => chapter.shown));
+      expect(told.length).toBeGreaterThan(5);
+      for (const id of told) {
+        const html = await render(lang, id);
+        const captions = stories[id].chapters.flatMap((chapter) => (chapter.shown ? [escape(formatMessage(lang, ui.onScreen, { what: chapter.shown }))] : []));
+        expect(html.match(/data-on-screen=""/g), id).toHaveLength(captions.length);
+        for (const caption of captions) {
+          expect(html, id).toContain(`</span>${caption}</p>`);
+          expect(html, id).toContain(`alt="${caption}"`);
+        }
+      }
+    });
+
+    it(`${lang}: a number's unit is a word of the page's language, and its percent sign stands where the language puts it`, async () => {
+      const { ui } = storyCopyFor(lang);
+      for (const id of STORY_IDS) {
+        const units = STORIES[id].stats.flatMap((stat) => (stat.unit ? [`>${stat.value}</span><span class="ms-2 text-[28px] tracking-normal">${formatMessage(lang, ui.units[stat.unit], { count: stat.value })}</span>`] : []));
+        const html = units.length ? await render(lang, id) : "";
+        for (const unit of units) expect(html, id).toContain(unit);
+      }
+      expect(await render(lang, "rides")).toContain(lang === "tr" ? '>%<span data-count="0">0</span></span>' : '><span data-count="0">0</span>%</span>');
+    });
+
+    it(`${lang}: no template's letter, nothing "premium" about a free one, and others' names in their own letters`, () => {
+      const text = JSON.stringify(storyCopyFor(lang));
+      expect(text).not.toMatch(/Template [A-D]\b|Looks? [A-D]\b|premium template|قالب [A-D]\b|[A-D] şablonu|premium şablon/i);
+      expect(text).not.toMatch(/أندرويد|آيفون|ووردبريس|سوق إلكتروني|ماركت بليس|pazar ?yeri/i);
+    });
+  }
+});
+
 describe("131.40 the flower shop's story", () => {
   it("is Leqaa's: its demo, its screens, the store's solution page and its own comparison", async () => {
     const { storyOfSolution } = await import("@/site/story/links");
     const shape = STORIES.flowers;
     expect(shape.demos).toEqual(["flowers"]);
     expect(storyOfSolution("store")).toBe("flowers");
-    expect(storyScreens(shape).every((s) => s.startsWith("leqaa-") || s.startsWith("flowers-sig-"))).toBe(true);
+    for (const lang of LANGS) expect(storyScreens(shape, lang).every((s) => s.startsWith("leqaa-") || s.startsWith("flowers-sig-"))).toBe(true);
     expect(competitorsOf("flowers").map((c) => c.name)).toEqual(["Tapcart", "AppMySite", "MobiLoud", "Deonde"]);
   });
 
@@ -183,7 +222,7 @@ describe("266 the car showroom's story", () => {
     expect(shape.appScreens).toBe(true);
     expect(storyOfSolution("car-showroom")).toBe("car-showroom");
     expect(shape.hero.screens).toEqual(["showroom-majd-home", "showroom-raya-home"]);
-    expect(storyScreens(shape).every((s) => s.startsWith("showroom-"))).toBe(true);
+    for (const lang of LANGS) expect(storyScreens(shape, lang).every((s) => s.startsWith("showroom-"))).toBe(true);
     const gallery = shape.systems.find((s) => s.gallery)!.gallery!;
     expect(gallery).toEqual(["showroom-majd-home", "showroom-raya-home", "showroom-diwan-home", "showroom-mizan-home", "showroom-layan-home"]);
     // Its Arabic pictures are there too.

@@ -212,3 +212,23 @@ test("104.8.3 Delivery settings: the couriers can work in Yallapp Courier instea
   await expect(own.locator('[data-couriers-app="yallapp_courier"]')).toContainText("Your couriers work in Yallapp Courier");
   await expect(own.locator("[data-hub-sign-in]").first()).toContainText("Not signed in to Yallapp Courier yet");
 });
+
+test("302.10 Delivery settings: what couriers are paid per delivery, and each courier's 30 days", async () => {
+  await own.goto("/dashboard/delivery?tab=jobs");
+  const pay = own.locator("[data-courier-pay]");
+  await expect(pay.getByRole("radio", { name: "Don't show pay" })).toBeChecked();
+  // A percentage has its limits.
+  await pay.getByRole("radio", { name: "A part of the delivery price" }).check();
+  await pay.getByLabel("Percentage (%)").fill("140");
+  await own.getByRole("button", { name: "Save settings" }).click();
+  await expect(pay.getByText("Enter a percentage from 1 to 100.")).toBeVisible();
+  await pay.getByRole("radio", { name: "The same amount" }).check();
+  await pay.getByLabel("Pay per delivery (EGP)").fill("20");
+  await own.getByRole("button", { name: "Save settings" }).click();
+  await expect(own.getByText("Saved. The app shows it the next time it opens.")).toBeVisible();
+  await own.reload();
+  await expect(pay.getByRole("radio", { name: "The same amount" })).toBeChecked();
+  await expect(pay.getByLabel("Pay per delivery (EGP)")).toHaveValue("20.00");
+  await own.goto("/dashboard/couriers");
+  await expect(own.getByText("Earned in 30 days")).toBeVisible();
+});

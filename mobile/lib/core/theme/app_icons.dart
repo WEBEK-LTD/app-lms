@@ -201,6 +201,13 @@ abstract final class AppIcons {
   static const ship = Symbols.local_shipping_rounded;
   static const parcel = Symbols.package_2_rounded;
   static const courier = Symbols.two_wheeler_rounded;
+
+  // 302 Yallapp Courier: on and off duty, its tabs, and sliding to confirm.
+  static const duty = Symbols.power_settings_new_rounded;
+  static const headingNow = Symbols.near_me_rounded;
+  static const jobs = Symbols.view_agenda_rounded;
+  static const days = Symbols.bar_chart_rounded;
+  static const slide = Symbols.keyboard_double_arrow_right_rounded;
   static const myLocation = Symbols.my_location_rounded;
   static const pinDrop = Symbols.pin_drop_rounded;
   static const route = Symbols.route_rounded;
@@ -320,6 +327,7 @@ class AppIcon extends StatelessWidget {
     Symbols.arrow_forward_rounded,
     Symbols.arrow_back_rounded,
     Symbols.send_rounded,
+    AppIcons.slide,
   ];
 
   /// Whether the icon already points the other way right to left (its own

@@ -23269,6 +23269,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It may have been removed. Have a look at the shop instead.'**
   String get shopLiveMissingMessage;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get roadTabNow;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs'**
+  String get roadTabJobs;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'My days'**
+  String get roadTabDays;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re heading to'**
+  String get roadHeadingTo;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up from'**
+  String get roadPickUpFrom;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect in cash'**
+  String get roadCollectCash;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to collect'**
+  String get roadNothingToCollect;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'New jobs'**
+  String get roadNewJobs;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash today'**
+  String get roadCashToday;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered today'**
+  String get roadDeliveredToday;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash collected'**
+  String get roadCashCollected;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliveries'**
+  String get roadDeliveries;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get roadDistance;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'km'**
+  String get roadKm;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on duty'**
+  String get roadGoOnDuty;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re off duty'**
+  String get roadOffTitle;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'No new jobs are offered to you until you\'re back on.'**
+  String get roadOffMessage;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'The road is clear'**
+  String get roadFreeTitle;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no jobs right now. A new one shows here and you get a notification.'**
+  String get roadFreeMessage;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'With you'**
+  String get roadMine;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your company gives you the jobs. They show here as soon as it does.'**
+  String get roadAssignedByCompany;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'No job is waiting for a courier now.'**
+  String get roadNoneWaiting;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on duty to see the jobs waiting.'**
+  String get roadGoOnToSee;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the job'**
+  String get roadTake;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide once picked up'**
+  String get roadSlidePickedUp;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide when you set off'**
+  String get roadSlideOnTheWay;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide once delivered'**
+  String get roadSlideDelivered;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get roadCall;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Job details'**
+  String get roadDetails;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened so far'**
+  String get roadStages;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished jobs'**
+  String get roadDone;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your finished jobs show here, for the last 30 days.'**
+  String get roadNoneDone;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get roadPeriodToday;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get roadPeriodWeek;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get roadPeriodMonth;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'What customers paid you in cash, for your company. It isn\'t your pay.'**
+  String get roadCashNote;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get roadDeliveredTitle;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {amount} of your company\'s cash from this job.'**
+  String roadDeliveredCash(String amount);
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry on'**
+  String get roadNext;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact {company}'**
+  String roadContactCompany(String company);
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more job with you} other{{count} more jobs with you}}'**
+  String roadMoreJobs(int count);
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {time}'**
+  String roadSince(String time);
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as delivered now?'**
+  String get roadMarkDelivered;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer is told their parcel was delivered.'**
+  String get roadMarkDeliveredMessage;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the whole route'**
+  String get roadRecenter;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'On the road with your companies'**
+  String get roadSignInTitle;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pay'**
+  String get roadPay;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'What you earned'**
+  String get roadEarned;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned today'**
+  String get roadEarnedToday;
+
+  /// 302 Yallapp Courier's own screens for couriers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pay is counted by your company\'s rates, and your company pays it to you. The cash belongs to your company.'**
+  String get roadPayNote;
 }
 
 class _AppLocalizationsDelegate

@@ -68,7 +68,8 @@ test("the owner of an own API app lets Yallapp sign people in", async () => {
   await own.getByLabel("Your API address").fill(clientApiAddress);
   await own.getByRole("button", { name: "Save & continue" }).click();
   // The address can't be reached from here: saved anyway.
-  await expect(own.getByText("Saved. Your API didn't pass every check below")).toBeVisible();
+  // The save asks the name server about an address that isn't there: a lost question is asked again after five seconds.
+  await expect(own.getByText("Saved. Your API didn't pass every check below")).toBeVisible({ timeout: 30_000 });
 
   await own.goto("/dashboard/app-sign-in");
   await expect(own.getByRole("heading", { name: "Who signs people in" })).toBeVisible();

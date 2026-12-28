@@ -52,12 +52,12 @@ export interface ProductFrame {
 export const PRODUCT_FRAMES: Record<ProductPage, ProductFrame> = {
   "yallapp-studio": { current: "studio" },
   "yallapp-courier": { current: undefined, night: true },
-  "yallapp-community": { current: undefined, night: true },
+  "yallapp-community": { current: "community", night: true },
   demo: { current: "demo" },
-  "demo-studio": { current: "demo" },
+  "demo-studio": { current: "studio-demo" },
   designers: { current: "templates" },
   developers: { current: "developers" },
-  compare: { current: "pricing" },
+  compare: { current: "compare" },
 };
 
 const line = (name: string, label: string, max = 120, hint?: string): WidgetField => ({ name, label, kind: "line", max, ...(hint ? { hint } : {}) });
@@ -67,29 +67,34 @@ function section(page: ProductPage, type: string, name: string, icon: IconName, 
   return { type, name, icon, group: "site", pages: [page], single: true, fields, ...(data ? { data } : {}), styles: {}, ...extra };
 }
 
-/** A page's title band (components/marketing.tsx `MarketingPage`). */
-const titleBand = (page: ProductPage, type: string, data?: string) =>
-  section(page, type, "Page title", "title", [line("eyebrow", "Label above the title", 60), line("title", "Title", 160), text("intro", "Introduction", 600)], data);
+/** A page's title band (components/marketing.tsx `MarketingPage`); 299.10 `more`: its own texts under the introduction. */
+const titleBand = (page: ProductPage, type: string, data?: string, more: WidgetField[] = []) =>
+  section(page, type, "Page title", "title", [line("eyebrow", "Label above the title", 60), line("title", "Title", 160), text("intro", "Introduction", 600), ...more], data);
 
 const PLANS = "Studio's plans and prices come from Admin › Plans. Here you change the texts, where the section sits and how it looks, not the prices.";
 const DEMOS = "The demo apps, what to try in each, their screens and whether they can be downloaded come from the site's demo apps and Admin › Demo apps.";
 const DESIGNER = "Each designer's page shows their own profile, templates and ratings (Studio Market, Admin › Designers); the editor shows the first designer with a published template.";
 
 /** The fields of a section with the demo apps (src/site/demo.tsx `DemoAppSection`). */
-const DEMO_APP_FIELDS = [line("whatToTry", "Above what to try", 80), line("download", "Download button", 60), line("scan", "Under the download", 200), line("comingSoon", "When it can't be downloaded yet", 60), line("onItsWay", "Beside it", 160)];
+const DEMO_APP_FIELDS = [
+  line("whatToTry", "Above what to try", 80),
+  line("download", "Download button", 60),
+  line("scan", "Under the download, beside the QR code", 200),
+  line("install", "Under the download on a phone (no QR code there)", 200),
+  line("comingSoon", "When it can't be downloaded yet", 60),
+  line("onItsWay", "Beside it", 160),
+];
 const SIGN_IN_FIELDS = [line("title", "Title"), text("text", "Text"), text("shared", "About the shared demo", 300)];
 
 export const PRODUCT_WIDGETS: readonly WidgetInfo[] = [
   // Yallapp Studio (src/site/studio-sections.tsx).
-  titleBand("yallapp-studio", "studioTitle", "The film beside the title is the team's (the Arabic one on the Arabic page)."),
+  titleBand("yallapp-studio", "studioTitle", "The film beside the title is the team's (the Arabic one on the Arabic page).", [line("start", "First button", 60), line("seeDemo", "Second button", 60), line("note", "Under the buttons", 160)]),
   section(
     "yallapp-studio",
     "studioEditor",
     "The editor",
     "dashboard_customize",
     [
-      line("start", "First button", 60),
-      line("seeDemo", "Second button", 60),
       line("title", "Title"),
       text("text", "Text"),
       line("elementsTitle", "Above the list"),
@@ -103,12 +108,12 @@ export const PRODUCT_WIDGETS: readonly WidgetInfo[] = [
     "studioKinds",
     "Only in Studio",
     "category",
-    [line("title", "Title"), text("text", "Text"), line("badge", "Badge on each kind", 40), line("everyKind", "Above every kind of app")],
-    "The kinds of apps only Studio makes, and every kind's link, come from the site's kinds and solutions.",
+    [line("title", "Title"), text("text", "Text"), line("badge", "Badge on each kind", 40), line("story", "Link to a kind's story", 60), line("demo", "Link to a kind's demo, when it has no story", 60), line("everyKind", "Above every kind of app")],
+    "The kinds of apps only Studio makes, with their stories and demos, and every kind's link, come from the site's kinds, stories and solutions.",
   ),
   section("yallapp-studio", "studioStories", "Story pages", "auto_stories", [line("title", "Title"), text("text", "Text"), line("read", "Link on each story", 60)], "The stories come from the site's story pages."),
-  section("yallapp-studio", "studioDifferences", "How it differs", "compare", [line("title", "Title"), text("text", "Text")], "How Studio and the regular apps differ comes from the site."),
-  section("yallapp-studio", "studioPlans", "Studio plans", "sell", [line("title", "Title"), text("text", "Text", 300), line("link", "Link beside the title", 80)], PLANS),
+  section("yallapp-studio", "studioDifferences", "How it differs", "compare", [line("title", "Title"), text("text", "Text"), line("link", "Link under the table", 80)], "How Studio and the regular apps differ comes from the site."),
+  section("yallapp-studio", "studioPlans", "Studio plans", "sell", [line("title", "Title"), text("text", "Text", 300), line("link", "Link beside the title", 80), line("note", "Above the plans", 160)], PLANS),
 
   // Yallapp Courier (src/site/courier-sections.tsx).
   section(
@@ -122,6 +127,14 @@ export const PRODUCT_WIDGETS: readonly WidgetInfo[] = [
   section("yallapp-courier", "courierJourney", "How a delivery works", "format_list_numbered", [line("eyebrow", "Label above the title", 60), line("title", "Title")], "The four steps come from the page's own list."),
   section("yallapp-courier", "courierFeatures", "What's in it", "view_list", [line("eyebrow", "Label above the title", 60), line("title", "Title")], "The features come from the page's own list."),
   section("yallapp-courier", "courierShots", "The courier's screens", "smartphone", [line("eyebrow", "Label above the title", 60), line("title", "Title"), line("text", "Text", 200)], "The screens are real screens of the app."),
+  section(
+    "yallapp-courier",
+    "courierCompany",
+    "For delivery companies",
+    "apartment",
+    [line("eyebrow", "Label above the title", 60), line("title", "Title"), line("app", "Button", 60), line("plans", "Link beside it", 80)],
+    "The three steps come from the page's own list. The button opens the delivery app's page, the link Studio's plans.",
+  ),
   section(
     "yallapp-courier",
     "courierHelp",
@@ -147,12 +160,21 @@ export const PRODUCT_WIDGETS: readonly WidgetInfo[] = [
   titleBand("demo", "demoTitle", "The phone beside the title is a real screen of a demo app."),
   section("demo", "demoSignIn", "Signing in", "login", SIGN_IN_FIELDS, "The demo number and code come from the site; after a download that isn't there, a note shows above them."),
   section("demo", "demoApps", "Demo apps", "smartphone", DEMO_APP_FIELDS, DEMOS),
-  section("demo", "demoIphone", "On an iPhone", "phone_iphone", [line("title", "Title"), text("text", "Text"), line("button", "Button", 60)], "The WhatsApp number comes from Admin › Settings."),
+  // 299.11 On both demo pages.
+  section("demo", "demoIphone", "On an iPhone", "phone_iphone", [line("title", "Title"), text("text", "Text"), line("button", "Button", 60)], "The WhatsApp number comes from Admin › Settings.", { pages: ["demo", "demo-studio"] }),
 
   // Studio demo (src/site/demo-sections.tsx).
   titleBand("demo-studio", "demoStudioTitle", "The phone beside the title is a real screen of a Studio demo."),
+  section("demo-studio", "demoStudioList", "List of the apps", "apps", [line("title", "Title"), line("text", "Text", 200)], "Studio's demo apps, each leading to its own part of the page."),
   section("demo-studio", "demoStudioSignIn", "Signing in", "login", SIGN_IN_FIELDS, "The demo number and code come from the site; after a download that isn't there, a note shows above them."),
-  section("demo-studio", "demoStudioApps", "Studio's demo apps", "smartphone", DEMO_APP_FIELDS, `${DEMOS} Each Studio demo shows its two looks, by day and by night.`),
+  section(
+    "demo-studio",
+    "demoStudioApps",
+    "Studio's demo apps",
+    "smartphone",
+    [...DEMO_APP_FIELDS, line("looks", "Button that opens an app's other looks", 60, "{count} is how many pictures it opens."), line("story", "Link to an app's story", 60)],
+    `${DEMOS} The looks are each demo's own, by day and by night; the link to a story shows on the apps that have one, and the one for an iPhone when the page has “On an iPhone”.`,
+  ),
   section("demo-studio", "demoStudioEditor", "The editor", "dashboard_customize", [line("title", "Title"), text("text", "Text")], "The pictures are real screens of Studio."),
   section(
     "demo-studio",
@@ -213,10 +235,10 @@ export const PRODUCT_WIDGETS: readonly WidgetInfo[] = [
 /** Each page as it is in code, top to bottom; most close with the home page's contact band. */
 export const PRODUCT_SECTIONS: Record<ProductPage, readonly string[]> = {
   "yallapp-studio": ["studioTitle", "studioEditor", "studioApps", "studioKinds", "studioStories", "studioDifferences", "studioPlans", "homeContact"],
-  "yallapp-courier": ["courierHero", "courierJourney", "courierFeatures", "courierShots", "courierHelp", "homeContact"],
+  "yallapp-courier": ["courierHero", "courierJourney", "courierFeatures", "courierShots", "courierCompany", "courierHelp", "homeContact"],
   "yallapp-community": ["communityHero", "communityInside", "communityLooks", "homeContact"],
   demo: ["demoTitle", "demoSignIn", "demoApps", "demoIphone", "homeContact"],
-  "demo-studio": ["demoStudioTitle", "demoStudioSignIn", "demoStudioApps", "demoStudioEditor", "demoStudioTry", "homeContact"],
+  "demo-studio": ["demoStudioTitle", "demoStudioList", "demoStudioSignIn", "demoIphone", "demoStudioApps", "demoStudioEditor", "demoStudioTry", "homeContact"],
   designers: ["designerHero", "designerTemplates", "designerRatings", "homeContact"],
   developers: ["developersIntro", "developersReference"],
   compare: ["compareTitle", "compareStats", "compareOthers", "compareRegular", "compareStudio", "compareSources", "homeContact"],

@@ -80,7 +80,7 @@ Guides: [Create your account](/docs/create-account), [Yallapp Studio](/docs/yall
 
 ## 1. أنشئ حسابك
 
-افتح **إنشاء حساب**. أدخل اسمك الكامل وبريدك الإلكتروني ورقم واتساب مع رمز الدولة وكلمة مرور لا تقل عن 10 أحرف. الموقع الإلكتروني اختياري. وافق على الشروط ثم اختر **إنشاء الحساب**.
+افتح **إنشاء حساب**. أدخل اسمك الكامل وبريدك الإلكتروني ورقم WhatsApp مع رمز الدولة وكلمة مرور لا تقل عن 10 أحرف. الموقع الإلكتروني اختياري. وافق على الشروط ثم اختر **إنشاء الحساب**.
 
 ![صفحة التسجيل](/community/starter/start-sign-up.jpg)
 
@@ -177,7 +177,7 @@ Kurulum adımlarında **Marka**; uygulamanın adını (en fazla 30 karakter), si
 
 ## 8. Derleyin ve yayınlayın
 
-Mağaza sayfası ve yayın adımlarını tamamlayın, ardından derlemelerinizi **Derlemeler ve indirmeler** sayfasında izleyin. Bir yemek teslimatı projesi iki uygulama üretir: müşterilerinizin uygulaması ve kuryelerinizin uygulaması; her birinin kendi mağaza sayfası ve derlemeleri vardır. Sayfa ayrıca demodan kalan örnek kayıtları hatırlatır, böylece uygulama mağazalara çıkmadan önce onları değiştirebilirsiniz. Plan seçmeden önce tasarlayıp deneyebilirsiniz; derlemek ve yayınlamak için Studio planlarından biri gerekir.
+Mağaza sayfası ve yayın adımlarını tamamlayın, ardından derlemelerinizi **Derlemeler ve indirmeler** sayfasında izleyin. Bir yemek teslimatı projesi iki uygulama üretir: müşterilerinizin uygulaması ve kuryelerinizin uygulaması; her birinin kendi mağaza sayfası ve derlemeleri vardır. Sayfa ayrıca demodan kalan örnek kayıtları hatırlatır, böylece uygulama mağazalara çıkmadan önce onları değiştirebilirsiniz. Paket seçmeden önce tasarlayıp deneyebilirsiniz; derlemek ve yayınlamak için Studio paketlerinden biri gerekir.
 
 ![Derlemeler ve indirmeler](/community/starter/start-builds.jpg)
 

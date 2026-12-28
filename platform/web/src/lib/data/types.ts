@@ -5264,6 +5264,8 @@ export interface DeliverySettings {
   courierFirebaseIosAssetId?: string | null;
   /** 112.3 The second app's own icon (an `icon` asset: PNG, 1024 × 1024); null: the customers' app's icon. */
   courierIconAssetId?: string | null;
+  /** 302.10 Delivery companies: what a courier is paid per delivery, shown to the courier; absent or "none": the app says nothing of pay. */
+  courierPay?: CourierPay;
   /** 105.1 Food apps: the cuisines restaurants are filed under, in the company's order. */
   cuisines?: Cuisine[];
   /** 105.1 Food apps: when an order's courier job is made (default `accepted`). */
@@ -5437,6 +5439,24 @@ export interface ShipmentStage {
   note?: string | null;
   /** Who moved it: the customer, the courier, the company (dashboard) or the payment. */
   by?: "customer" | "courier" | "company" | "payment";
+  /** 302.10 On `assigned` (or `delivered`, when it was unknown before): what the company pays the courier for this job, in the shipment's currency. The courier's and the company's only, never the customer's. */
+  payCents?: number;
+}
+
+/**
+ * 302.10 What the company pays a courier for a delivery: one amount, a part
+ * of the delivery price, or a start amount and an amount per kilometre.
+ */
+export const COURIER_PAY_KINDS = ["none", "fixed", "percent", "distance"] as const;
+export type CourierPayKind = (typeof COURIER_PAY_KINDS)[number];
+export interface CourierPay {
+  kind: CourierPayKind;
+  /** "fixed": the amount; "distance": the start amount. */
+  cents: number;
+  /** "percent": of the delivery price, 1 to 100. */
+  percent: number;
+  /** "distance". */
+  perKmCents: number;
 }
 
 export interface Shipment {
@@ -7360,6 +7380,10 @@ export interface SignupSource {
   /** The other website's host name (never the full address). */
   referrer: string | null;
   from: string | null;
+  /** 299.18 The plan pressed on the website, its period and an offer's code (lib/billing/chosen-plan.ts); absent when none was. */
+  plan?: string;
+  period?: string;
+  coupon?: string;
 }
 
 /**

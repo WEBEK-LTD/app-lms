@@ -35,6 +35,7 @@ import type { DataStore } from "@/lib/data/store";
 import { APP_ERROR_DAYS } from "@/lib/watch/app-errors";
 import { MAIL_HISTORY_MONTHS } from "@/lib/mailing/types";
 import { pruneDemoVisits } from "@/lib/live-activity/demo";
+import { pruneSiteVisits } from "@/lib/site-analytics/prune";
 import { refreshRates } from "@/lib/money/rates";
 import { runStudioMarketDaily } from "@/lib/studio-market/daily";
 import { payoutNow } from "@/lib/studio-market/payout-clock";
@@ -257,6 +258,8 @@ function dailySteps(store: DataStore, now: Date): DailyStep[] {
     },
     // The app-builder bot: what it didn't understand, kept BOT_UNMATCHED_DAYS.
     { name: "bot phrases", run: async () => finished(await logged("bot phrases", store.deleteBotUnmatchedBefore(new Date(now.getTime() - BOT_UNMATCHED_DAYS * 86_400_000)))) },
+    // 300 The website's own statistics: a day's salt goes two days later, visits after KEPT_MONTHS.
+    { name: "site visits", run: async () => finished(await logged("site visits", pruneSiteVisits(store, now))) },
     // The website's live activity card: demo sign-ins kept 7 days.
     { name: "demo visits", run: async () => finished(await logged("demo visits", pruneDemoVisits(store, now))) },
     // 115 Marketplaces: the club's memberships that ended or renew, the vendors' old web sign-ins, orders for later due.

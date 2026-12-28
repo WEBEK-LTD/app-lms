@@ -81,7 +81,7 @@ class SystemScreenFrame extends ConsumerWidget {
     final glass = style == ChromeHeaderStyle.glass;
     // 131.23 The petal's screens on its wash, never over the photo.
     final petal = style == ChromeHeaderStyle.petal;
-    final onColour = ChromeHeaderBar.onColourOf(style);
+    final onColour = ChromeHeaderBar.onColourFor(style);
     final hidden = StudioScreenScope.hidesTitleOf(context);
     final photo = systemPhotoOf(ref);
     final canPop = back && Navigator.of(context).canPop();

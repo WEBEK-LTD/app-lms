@@ -755,7 +755,7 @@ export const tr: Messages = {
   designTake: "Bu tasarımdan al",
   designTakeAll: "Sayfalarını ve görünümünü",
   designTakeLook: "Yalnızca görünümünü (sayfalarım kalır)",
-  designReplaceConfirm: "Sayfalarınız ve sekmeleriniz bu tasarımınkilerle değiştirilsin mi? Yayımladığınız, yeniden yayımlayana kadar kalır.",
+  designReplaceConfirm: "Sayfalarınız ve sekmeleriniz bu tasarımınkilerle değiştirilsin mi? Yayınladığınız, yeniden yayınlayana kadar kalır.",
   designReapply: "Yeniden uygula: sayfaları, sekmeleri ve ekranları baştan",
   template: "Şablon",
   font: "Yazı tipi",

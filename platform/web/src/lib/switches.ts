@@ -1,5 +1,5 @@
 import type { DataStore } from "./data/store";
-import type { App, SwitchesSetting } from "./data/types";
+import type { SwitchesSetting } from "./data/types";
 import { platformDefinitions } from "./hosted/connectors/registry";
 import { isIncludedFeature, PLAN_FEATURE_IDS, PLAN_FEATURES, PLANS, STUDIO_ONLY_FEATURES, withLinesNow, type Plan, type PlanFeature, type PlanInfo } from "./plans";
 import { platformSetting } from "./settings/platform";
@@ -115,12 +115,7 @@ export function noWebsiteFor(appType: string): string {
   return isAppType(appType) ? ENGINES[appType].ownContent.kind : "catalog";
 }
 
-/** The website switch an app uses now: its connector, or its backend. */
-export function websiteOf(app: Pick<App, "backend" | "connector">): string {
-  const connector = app.connector;
-  if (connector) return connector.kind === "platform" ? connector.platform : connector.kind;
-  return app.backend;
-}
+export { websiteOf } from "./app/website";
 
 /** A plan's license features without the ones switched off (138 a switch saved before can't take away what every plan includes). */
 export function licenseFeatures<T extends PlanFeature>(features: readonly T[], setting: SwitchesSetting | null | undefined, plan: Plan): T[] {

@@ -9,13 +9,14 @@ import type { IconName } from "@/components/icon-names";
 import { CurrencyNote, periodUnitFor, planLimitLinesFor, planPriceFor, planStoresLineFor, Price, storageText, withPrice } from "@/components/plan-cards";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { blackFridayCopyFor } from "@/content/occasions";
+import { signUpWithPlan } from "@/lib/billing/chosen-plan";
 import { formatMoney } from "@/lib/billing/prices";
 import { visitorPriceView } from "@/lib/billing/display";
 import { getContact, type Contact } from "@/lib/contact";
 import { getStore } from "@/lib/data";
 import type { OccasionRecord, PaymentProviderId } from "@/lib/data/types";
 import { effectivePlans } from "@/lib/entitlements";
-import { ALL_SOLUTIONS, screenSrc, STUDIO_SOLUTIONS, type AppScreen } from "@/lib/marketing";
+import { ALL_SOLUTIONS, screenFor, screenSrc, STUDIO_SOLUTIONS, type AppScreen } from "@/lib/marketing";
 import { allSolutionsFor, planFor, screenAltFor } from "@/lib/marketing-lang";
 import { linesBeside } from "@/lib/plan-highlights";
 import { hasFeature, plansForSale, type PlanInfo, type PriceView } from "@/lib/plans";
@@ -559,8 +560,8 @@ function PlanCard({ lang, t, plan, price, on, family, percent }: { lang: Lang; t
           </ul>
         ) : null}
         <AccountLink
-          href={localePath(lang, "/sign-up")}
-          signedInHref={family === "studio" ? "/studio" : "/dashboard/license#change-plan"}
+          href={signUpWithPlan(lang, { plan: plan.id })}
+          signedInHref={family === "studio" ? "/studio" : `/dashboard/license?plan=${plan.id}#change-plan`}
           signedIn={formatMessage(lang, m.choose, { plan: plan.name })}
           className={`bf-btn ${featured ? "bf-btn-gold" : "bf-btn-line"} bf-plan-cta`}
         >
@@ -648,7 +649,7 @@ export function Kinds({ lang, t, view }: { lang: Lang; t: OccasionText; view: Oc
                 <article className="bf-display" aria-labelledby={`bf-kind-${s.id}`} data-kind={s.id} style={vars({ "--hue": (i * 47) % 360 })}>
                   <div className="bf-display-window">
                     <span aria-hidden="true" className="bf-display-light" />
-                    {shot ? <ShelfPhones shot={shot} alt={alt} /> : null}
+                    {shot ? <ShelfPhones shot={{ ...shot, front: { ...shot.front, light: screenFor(shot.front.light, lang) } }} alt={alt} /> : null}
                     {view.on ? (
                       <span aria-hidden="true" className="bf-display-tag" dir="ltr">
                         −{percent}

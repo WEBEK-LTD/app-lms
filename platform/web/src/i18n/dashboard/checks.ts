@@ -184,7 +184,7 @@ export const tr: Messages = {
     feedHost: "Bu adres bulunamıyor.",
     feedSlow: "8 saniye içinde yanıt yok veya akışın adresi yönlendirme yaptı. Akışın son adresini kullanın.",
     feedError: "Akış bir hatayla yanıt verdi ({status}).",
-    feedEmpty: "Akışta henüz makale yok. Web sitenizde bir makale yayımlayın, sonra yeniden deneyin.",
+    feedEmpty: "Akışta henüz makale yok. Web sitenizde bir makale yayınlayın, sonra yeniden deneyin.",
     sallaFirst: "Önce Salla mağazanızı bağlayın: Salla ile bağlan'ı seçin ve Salla'da erişimi onaylayın.",
     sallaProducts: "Salla, Yallapp'in bu mağazanın ürünlerini okumasına izin vermedi. Salla uygulamasının izinlerini kontrol etmemizi isteyin, sonra yeniden Salla ile bağlan'ı seçin.",
     sallaRevoked: "Salla artık Yallapp'e bu mağazaya erişim vermiyor. Yeniden Salla ile bağlan'ı seçin ve Salla'da erişimi onaylayın.",

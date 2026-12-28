@@ -5,7 +5,7 @@ export const TR_DOCS_4: Record<string, DocTranslation> = {
   "developer-accounts": {
     title: "Geliştirici hesapları",
     description: "Google Play ve Apple geliştirici hesaplarınızı açın ve bir şirket hesabı için D-U-N-S numarası alın.",
-    body: `Uygulamalarınız kendi adınızla yayımlanır; bu yüzden mağaza hesapları sizindir. Onları erkenden açın: Google ve Apple'ın kontrolleri bir günden birkaç haftaya kadar sürebilir.
+    body: `Uygulamalarınız kendi adınızla yayınlanır; bu yüzden mağaza hesapları sizindir. Onları erkenden açın: Google ve Apple'ın kontrolleri bir günden birkaç haftaya kadar sürebilir.
 
 ## Başlamadan önce
 
@@ -19,7 +19,7 @@ D-U-N-S numarası, Dun & Bradstreet'in şirketlere verdiği ücretsiz 9 haneli b
 
 ## Bir Google Play geliştirici hesabı açın
 
-Bir Google hesabıyla **Google Play Console**'a kaydolun, kişisel veya kurum hesabı seçin, tek seferlik kayıt ücretini ödeyin ve kimliğinizi doğrulayın. Yeni kişisel hesaplar üretime yayımlamadan önce test kullanıcılarıyla kapalı bir test yürütmelidir ([Google Play'de yayınlayın](/docs/google-play) rehberine bakın).
+Bir Google hesabıyla **Google Play Console**'a kaydolun, kişisel veya kurum hesabı seçin, tek seferlik kayıt ücretini ödeyin ve kimliğinizi doğrulayın. 13 Kasım 2023'ten sonra açılmış kişisel bir hesapta Google önce en az 12 kişiyle, kesintisiz 14 gün süren kapalı bir test ister; şirket hesabında bu gerekmez ([Google Play'de yayınlayın](/docs/google-play) rehberine bakın).
 
 ## Apple Developer Program'a katılın
 
@@ -27,7 +27,7 @@ Bir Google hesabıyla **Google Play Console**'a kaydolun, kişisel veya kurum he
 
 ## Her pakette bize erişim verin
 
-Her pakette uygulamanızı Google Play ve App Store'da sizin için biz yayımlarız: yayın e-postamızı Play Console'a ve App Store Connect'e admin olarak davet edin (**Yayın** sayfası e-postayı ve adımları gösterir) ya da Google Play hizmet hesabı anahtarını ve App Store Connect API anahtarını **Yayın** adımına ekleyin: [Kurulum adımları](/docs/setup-steps) rehberine bakın. Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps'te kendiniz yayımlarsınız: onları **Yayın › Diğer Android mağazaları**'nda bağlayın, her yeni sürüm oraya kendiliğinden gitsin.
+Her pakette uygulamanızı Google Play'de, paketiniz iPhone uygulamasını içeriyorsa App Store'da da sizin için biz yayınlarız: yayın e-postamızı Play Console'a ve App Store Connect'e admin olarak davet edin (**Yayın** sayfası e-postayı ve adımları gösterir) ya da Google Play hizmet hesabı anahtarını ve App Store Connect API anahtarını **Yayın** adımına ekleyin: [Kurulum adımları](/docs/setup-steps) rehberine bakın. Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps'te kendiniz yayınlarsınız: onları **Yayın › Diğer Android mağazaları**'nda bağlayın, her yeni sürüm oraya kendiliğinden gitsin.
 
 ## Samsung, Huawei ve Xiaomi
 
@@ -36,8 +36,8 @@ Android uygulamanız her pakette Samsung Galaxy Store, Huawei AppGallery ve Xiao
   },
   "google-play": {
     title: "Google Play'de yayınlayın",
-    description: "Uygulamanızı kendi Google Play geliştirici hesabınızla yayımlamak için panelinizdeki dosyaları kullanın.",
-    body: `Uygulamanızı kendi Google Play geliştirici hesabınızla yayımlamak için panelinizdeki dosyaları kullanın. Her pakette her yeni sürümü sizin için biz yükleriz; Derlemeler sayfasında başka bir seçim yapmadıkça üretimde herkese.
+    description: "Uygulamanızı kendi Google Play geliştirici hesabınızla yayınlamak için panelinizdeki dosyaları kullanın.",
+    body: `Uygulamanızı kendi Google Play geliştirici hesabınızla yayınlamak için panelinizdeki dosyaları kullanın. Her pakette her yeni sürümü sizin için biz yükleriz; Derlemeler sayfasında başka bir seçim yapmadıkça üretimde herkese.
 
 ## Başlamadan önce
 
@@ -68,9 +68,9 @@ Veri güvenliği, kullanıcıların hesaplarını nasıl sildiğini de sorar. Bu
 
 ## Kapalı bir test yürütün
 
-Bir kapalı test sürümü oluşturun ve .aab dosyanızı yükleyin. Yeni kişisel geliştirici hesapları üretime yayımlamadan önce gereken süre boyunca yeterli test kullanıcısıyla kapalı bir test yürütmelidir. Güncel gereksinimi Play Console'da kontrol edin.
+Google Play hesabınız 13 Kasım 2023'ten sonra açılmış kişisel bir hesapsa Google, üretime yayınlamadan önce kapalı bir test ister: en az 12 kişi, kesintisiz 14 gün boyunca testte kalmalıdır. Şirket hesabında bu gerekmez. Bir kapalı test sürümü oluşturun, .aab dosyanızı yükleyin ve test kullanıcılarınızı davet edin. Güncel gereksinimi Play Console gösterir.
 
-## Üretime yayımlayın
+## Üretime yayınlayın
 
 Aynı .aab ile bir üretim sürümü oluşturun, sürüm notlarını ekleyin ve incelemeye gönderin. İmzalama anahtarınızı güvende tutun: gelecekteki her güncelleme onunla imzalanmalıdır.
 
@@ -78,7 +78,7 @@ Aynı .aab ile bir üretim sürümü oluşturun, sürüm notlarını ekleyin ve 
 
 Google, bir uygulamanın ilk sürümünün elle gönderilmesini ister. Bundan sonra her yeni derleme kendiliğinden yüklenip Google'ın incelemesine gönderilebilir.
 
-**“Benim için yayınlayın” seçtiyseniz** yapmanız gereken bir şey yok: ekibimiz ilk sürümü gönderir, ardından Google Play'i yalnızca sizin uygulamanız için oluşturulmuş bir anahtarla bir kez bağlar. Bağlanana kadar güncellemelerinizi ekibimiz yükler.
+**“Benim için yayınlayın” seçtiyseniz** e-postamızı Play Console'a bir kez admin olarak ekleyin (panelinizdeki **Yayınlama** sayfasında, Kopyala düğmesiyle birlikte görünür). Gerisi bizde: ekibimiz ilk sürümü gönderir, ardından Google Play'i yalnızca sizin uygulamanız için oluşturulmuş bir anahtarla bir kez bağlar. Bağlanana kadar güncellemelerinizi ekibimiz yükler.
 
 **Uygulamayı kendiniz yayınlıyorsanız** ilk sürümü Play Console'dan gönderin, ardından Google Play'i bir anahtarla bir kez bağlayın: uygulamanızı yayınlayabilen bir Google Cloud hizmet hesabının JSON anahtarı. Bu anahtar olmadan derlemeleriniz yine yapılır ama Google Play'e kendiliğinden ulaşmaz; **Derlemeler ve indirmeler** bunu belirtir.
 
@@ -93,8 +93,8 @@ Bundan sonra her derleme, **Derlemeler ve indirmeler**'de bir ilk pay ya da dahi
   },
   "app-store": {
     title: "App Store'da yayınlayın",
-    description: "iOS uygulamanızı kendi Apple Developer hesabınızla yayımlayın.",
-    body: `iOS uygulamanızı kendi Apple Developer hesabınızla yayımlayın. iOS uygulaması Growth ve üzeri paketlerle gelir; her pakette her derlemeyi sizin için TestFlight'a yükler ve App Review'a göndeririz.
+    description: "iOS uygulamanızı kendi Apple Developer hesabınızla yayınlayın.",
+    body: `iOS uygulamanızı kendi Apple Developer hesabınızla yayınlayın. iOS uygulaması Growth ve üzeri paketlerle gelir; her derlemeyi sizin için TestFlight'a yükler ve App Review'a göndeririz.
 
 ## Başlamadan önce
 
@@ -109,7 +109,7 @@ App Store Connect'te **Apps**'i açın, **+ › New App**'i seçin, iOS'u işare
 
 ## Derlemeyi yükleyin
 
-Kendiniz yayımladığınızda .ipa dosyasını bir Mac'te Apple'ın **Transporter** uygulamasıyla yükleyin. App Store Connect anahtarınızla onu sizin için TestFlight'a biz yükleriz. Derleme, Apple işledikten sonra App Store Connect'te görünür.
+Kendiniz yayınladığınızda .ipa dosyasını bir Mac'te Apple'ın **Transporter** uygulamasıyla yükleyin. App Store Connect anahtarınızla onu sizin için TestFlight'a biz yükleriz. Derleme, Apple işledikten sonra App Store Connect'te görünür.
 
 ## App Store sayfasını doldurun
 
@@ -119,17 +119,19 @@ Mağaza görsellerinizden alt başlığı, açıklamayı, anahtar kelimeleri, de
 
 App Privacy sorularını yanıtlayın (uygulamanız giriş için telefon numarası ve istediğiniz diğer her şeyi toplar) ve gizlilik politikası bağlantınızı ekleyin.
 
+App Store Connect ayrıca AB hukukuna göre satıcı (trader) olup olmadığınızı sorar. Satıcının adresi, telefon numarası ve e-postası AB'de uygulamanın App Store sayfasında gösterilir.
+
 Uygulamanız Yallapp'e kullanım istatistikleri de gönderir ([Analiz](/docs/analytics) rehberine bakın). App Privacy'de **Usage Data › Product Interaction** ve **Search History**'yi, rastgele kurulum kimliği için de **Identifiers › Device ID**'yi ekleyin. Her biri için amaç olarak **Analytics**'i seçin, "linked to the user's identity" sorusuna **No**, "used for tracking" sorusuna **No** yanıtı verin. Uygulama takip izni istemez ve App Tracking Transparency penceresine ihtiyaç duymaz: reklam kimliği kullanmaz ve veri simsarlarıyla hiçbir şey paylaşmaz.
 
 > İnceleyicilerin giriş yapabilmesi için **App Review Information** altına inceleme telefon numaranızı ve sabit kodunuzu ekleyin: panelin **Uygulamaya giriş** sayfasından ya da WordPress veya kendi API'si olan uygulamalarda **Yayınlama** sayfasındaki **Mağaza inceleme hesabı**ndan (derlemeden önce zorunlu).
 
 ## İncelemeye gönderin
 
-App Store Connect anahtarınızla bunu her pakette sizin için biz yaparız: Apple derlemeyi işledikten sonra sürümü kendiliğinden App Review'a gider ve onaylanınca yayınlanır (**Derlemeler ve indirmeler**'de Apple'ın aşamalı yayınını seçtiyseniz yedi gün boyunca). **Derlemeler ve indirmeler** ne zaman gönderildiğini ya da App Store Connect'in hâlâ neye ihtiyaç duyduğunu söyler; örneğin uygulamanın ilk sürümünün App Privacy yanıtları, Apple'ın API'si bunları dolduramaz. Kendiniz yayımladığınızda derlemeyi seçin, **Add for Review**'u seçin ve gönderin. iOS uygulamanız, Apple'ın kurallarının gerektirdiği gibi ücretli kurslar veya dijital ürünler için satın alma düğmesi göstermez; bu yüzden iOS açıklamasında fiyatlardan ya da bunları satın almaktan söz etmeyin.
+App Store Connect anahtarınızla bunu sizin için biz yaparız: Apple derlemeyi işledikten sonra sürümü kendiliğinden App Review'a gider ve onaylanınca yayınlanır (**Derlemeler ve indirmeler**'de Apple'ın aşamalı yayınını seçtiyseniz yedi gün boyunca). **Derlemeler ve indirmeler** ne zaman gönderildiğini ya da App Store Connect'in hâlâ neye ihtiyaç duyduğunu söyler; örneğin uygulamanın ilk sürümünün App Privacy yanıtları, Apple'ın API'si bunları dolduramaz. Kendiniz yayınladığınızda derlemeyi seçin, **Add for Review**'u seçin ve gönderin. iOS uygulamanız, Apple'ın kurallarının gerektirdiği gibi dijital ürünler için, [uygulama içi satın almayı](/docs/in-app-purchases) açmadığınız sürece ücretli kurslar için de satın alma düğmesi göstermez; bu yüzden iOS açıklamasında fiyatlardan ya da bunları satın almaktan söz etmeyin.
 
 ## İncelemedeyken
 
-Uygulamanızı ekibimiz yayımladığında **Yayın** sayfası App Store'un inceleme durumunu anahtarınızla App Store Connect'ten okur: gönderildi, incelemede, yayında ya da reddedildi; her yarım saatte kontrol edilir ve değiştiğinde size e-posta gelir. Apple ya da Google uygulamayı reddettiğinde sayfa nedenini sade bir dille, yapılacakları ve nerede düzeltileceğini (örneğin inceleyenler giriş yapamadıysa **Uygulamada giriş**) ekibimizin notuyla birlikte söyler.
+Uygulamanızı ekibimiz yayınladığında **Yayın** sayfası App Store'un inceleme durumunu anahtarınızla App Store Connect'ten okur: gönderildi, incelemede, yayında ya da reddedildi; her yarım saatte kontrol edilir ve değiştiğinde size e-posta gelir. Apple ya da Google uygulamayı reddettiğinde sayfa nedenini sade bir dille, yapılacakları ve nerede düzeltileceğini (örneğin inceleyenler giriş yapamadıysa **Uygulamada giriş**) ekibimizin notuyla birlikte söyler.
 `,
   },
   "galaxy-store": {
@@ -146,7 +148,7 @@ Uygulamanızı ekibimiz yayımladığında **Yayın** sayfası App Store'un ince
 
 ## Satıcı hesabınızı oluşturun
 
-Samsung hesabınızla Galaxy Store Seller Portal'a (seller.samsungapps.com) giriş yapın ve profilinizi tamamlayın. Samsung kayıt ücreti almaz. Bir şirket, Seller Portal'da şirket belgeleriyle ticari satıcı statüsüne başvurur; ücretli uygulama satabilmeniz için Samsung bunları kontrol eder.
+Samsung hesabınızla Galaxy Store Seller Portal'a (seller.samsungapps.com) giriş yapın ve profilinizi tamamlayın. Samsung kayıt ücreti almaz; ancak ücretsiz bir uygulama için bile şirket olarak ticari satıcı statüsü gerekir: Seller Portal'da D-U-N-S numaranızla, numaranız yoksa şirket belgelerinizle başvurun. Yalnızca numaranın kontrolü 10 iş gününe kadar sürebilir; bu yüzden erken başvurun.
 
 ## Uygulamanızı ekleyin ve ilk sürümü yükleyin
 
@@ -168,7 +170,7 @@ Uygulamanız satışa çıktığında Seller Portal'da **Assistance › API Serv
   "huawei-appgallery": {
     title: "Huawei AppGallery'de yayınlayın",
     description: "Android uygulamanızı Huawei Push Kit üzerinden anlık bildirimlerle Huawei telefonlar için AppGallery'ye koyun.",
-    body: `Son yıllarda satılan Huawei telefonlar Google Play olmadan gelir; bu yüzden sahipleri uygulamaları AppGallery'den kurar. Android uygulamanızı orada kendi geliştirici hesabınızla yayımlayın ve bu telefonlara da bildirimleriniz ulaşsın diye Huawei Push Kit'i ekleyin. İlk sürümü kendiniz gönderirsiniz; sonrasında her pakette hesabınızı bağlayın, her yeni sürüm oraya kendiliğinden gitsin.
+    body: `Son yıllarda satılan Huawei telefonlar Google Play olmadan gelir; bu yüzden sahipleri uygulamaları AppGallery'den kurar. Android uygulamanızı orada kendi geliştirici hesabınızla yayınlayın ve bu telefonlara da bildirimleriniz ulaşsın diye Huawei Push Kit'i ekleyin. İlk sürümü kendiniz gönderirsiniz; sonrasında her pakette hesabınızı bağlayın, her yeni sürüm oraya kendiliğinden gitsin.
 
 ## Başlamadan önce
 
@@ -204,7 +206,7 @@ AppGallery Connect'te **Users and permissions › API key › Connect API**'yi a
   "xiaomi-getapps": {
     title: "Xiaomi GetApps'te yayınlayın",
     description: "Android uygulamanızı kendi geliştirici hesabınızla Xiaomi, Redmi ve POCO telefonlardaki uygulama mağazası GetApps'e koyun.",
-    body: `Xiaomi, Redmi ve POCO telefonlar Xiaomi'nin kendi uygulama mağazası GetApps ile gelir. Android uygulamanızı orada kendi geliştirici hesabınızla yayımlayın: Google Play'deki Android uygulamasının aynısıdır. İlk sürümü kendiniz gönderirsiniz; sonrasında her pakette hesabınızı bağlayın, her yeni sürüm oraya kendiliğinden gitsin.
+    body: `Xiaomi, Redmi ve POCO telefonlar Xiaomi'nin kendi uygulama mağazası GetApps ile gelir. Android uygulamanızı orada kendi geliştirici hesabınızla yayınlayın: Google Play'deki Android uygulamasının aynısıdır. İlk sürümü kendiniz gönderirsiniz; sonrasında her pakette hesabınızı bağlayın, her yeni sürüm oraya kendiliğinden gitsin.
 
 ## Başlamadan önce
 
@@ -245,7 +247,7 @@ Geliştirici hesabınızda otomatik yayın sayfası yoksa yüklemeler elle kalı
 
 ## Derlemeler ne zaman başlar
 
-İlk derlemeniz kurulum adımlarını bitirdiğinizde başlar. Bundan sonra yeni bir sürüme ihtiyaç duyduğunuzda **Yeni derleme başlat** ile yenisini başlatın ([Bir güncelleme yayımlayın](/docs/updates) rehberine bakın). Sayfa, bir derleme çalışırken her adımı gösterir. Uygulamanızda hem Android hem iPhone uygulaması olduğunda, düğmenin altındaki **Yalnızca Android** ve **Yalnızca iPhone** bunlardan birini aynı sürümle tek başına derler; **Yeni derleme başlat** her zaman ikisini de yapar.
+İlk derlemeniz kurulum adımlarını bitirdiğinizde başlar. Bundan sonra yeni bir sürüme ihtiyaç duyduğunuzda **Yeni derleme başlat** ile yenisini başlatın ([Bir güncelleme yayınlayın](/docs/updates) rehberine bakın). Sayfa, bir derleme çalışırken her adımı gösterir. Uygulamanızda hem Android hem iPhone uygulaması olduğunda, düğmenin altındaki **Yalnızca Android** ve **Yalnızca iPhone** bunlardan birini aynı sürümle tek başına derler; **Yeni derleme başlat** her zaman ikisini de yapar.
 
 
 ## Bir derleme başlamadan önce
@@ -274,13 +276,13 @@ Hazır bir önceki derlemenin yanındaki **Bu derlemeye geri dön**, o derlemede
 
 ## Otomatik derlemeler
 
-Otomatik derlemeli paketlerde, uygulamanın kendisini (adını, simgesini, renklerini, Firebase dosyalarını, bağlantılarını), sizin için yayımladığımızda mağaza sayfasını ya da gittiği mağazaları değiştiren bir kayıt, son kaydınızdan on dakika sonra yeni bir derleme başlatır; böylece birkaç değişiklik tek derlemeye girer. Sayfalar, metinler, fiyatlar ve ayarlar uygulamaya derleme olmadan ulaşır. Sayfa bekleyen derlemenin ne zaman başlayacağını söyler; **Yeni derleme başlat** onu hemen başlatır.
+Otomatik derlemeli paketlerde, uygulamanın kendisini (adını, simgesini, renklerini, Firebase dosyalarını, bağlantılarını), sizin için yayınladığımızda mağaza sayfasını ya da gittiği mağazaları değiştiren bir kayıt, son kaydınızdan on dakika sonra yeni bir derleme başlatır; böylece birkaç değişiklik tek derlemeye girer. Sayfalar, metinler, fiyatlar ve ayarlar uygulamaya derleme olmadan ulaşır. Sayfa bekleyen derlemenin ne zaman başlayacağını söyler; **Yeni derleme başlat** onu hemen başlatır.
 
 ## Dosyalarınız
 
 - **APK**: denemek için doğrudan bir Android telefona kurun.
 - **App Bundle (.aab)**: Google Play'e yüklediğiniz dosya.
-- **iOS derlemesi (.ipa)**: App Store Connect'e yüklediğiniz dosya. Her pakette sizin için TestFlight'a yüklenir ve App Review'a gönderilir. Growth ve üzeri paketlerle gelir ve Yayın adımında App Store Connect API anahtarı gerektirir.
+- **iOS derlemesi (.ipa)**: App Store Connect'e yüklediğiniz dosya. Growth ve üzeri paketlerle gelir ve Yayın adımında App Store Connect API anahtarı gerektirir. Onu sizin için TestFlight'a yükler ve App Review'a göndeririz.
 - **Android yükleme anahtarı**: anahtar deposu ve şifreleri. Google Play'deki gelecekteki her güncelleme bu aynı anahtara ihtiyaç duyar: bir kopyasını güvenli bir yerde saklayın.
 - **Mağaza görselleri**: mağaza simgeleri, öne çıkan görsel, ekran görüntüleriniz ve sayfa metniniz.
 - WordPress sitelerinde **WordPress eklentisi** (.zip).
@@ -291,23 +293,23 @@ Otomatik derlemeli paketlerde, uygulamanın kendisini (adını, simgesini, renkl
 
 Android imzalama anahtarınız ilk derlemenizle oluşturulur, şifreli saklanır ve asla değiştirilmez; böylece uygulamanızı Google Play'de her zaman güncelleyebilirsiniz.
 
-## Yayımlamadan önce deneyin
+## Yayınlamadan önce deneyin
 
 APK'yı bir Android telefona kurun (telefon sorduğunda tarayıcınızdan veya dosyalar uygulamasından kuruluma izin verin). iOS derlemesini TestFlight ile deneyin.
 `,
   },
   updates: {
-    title: "Bir güncelleme yayımlayın",
-    description: "Yeni sürüm olmadan neyin değiştiği ve gerektiğinde bir sürümü nasıl derleyip yayımlayacağınız.",
-    body: `Çoğu değişiklik yeni bir uygulama sürümü gerektirmez: içerik, fiyatlar, sayfalar, görünüm, diller ve giriş ayarları web sitenizden veya panelinizden gelir ve uygulama bir sonraki açılışta bunları gösterir. Uygulama adınızı, simgenizi veya logonuzu değiştirdiğinizde ya da yeni uygulama özellikleri yayımladığımızda yeni bir sürüm derleyin.
+    title: "Bir güncelleme yayınlayın",
+    description: "Yeni sürüm olmadan neyin değiştiği ve gerektiğinde bir sürümü nasıl derleyip yayınlayacağınız.",
+    body: `Çoğu değişiklik yeni bir uygulama sürümü gerektirmez: içerik, fiyatlar, sayfalar, görünüm, diller ve giriş ayarları web sitenizden veya panelinizden gelir ve uygulama bir sonraki açılışta bunları gösterir. Uygulama adınızı, simgenizi veya logonuzu değiştirdiğinizde ya da yeni uygulama özellikleri yayınladığımızda yeni bir sürüm derleyin.
 
 ## Yeni bir derleme başlatın
 
 [Derlemeler ve indirmeler](/dashboard/builds) sayfasını açın, **Yeni derleme başlat**'ı seçin ve yeni uygulama sürümünü girin, örneğin 1.0.1. Her derleme otomatik olarak daha yüksek bir sürüm kodu alır.
 
-## Yeni sürümü yayımlayın
+## Yeni sürümü yayınlayın
 
-Kendiniz yayımladığınızda yeni .aab'yi (ve .ipa'yı) indirin, ardından Google Play Console'da yeni bir sürüm (ve App Store Connect'te yeni bir versiyon) oluşturun. Her pakette yeni sürümü sizin için Google Play'de üretime ve App Review'a biz yükleriz ve her adımı Derlemeler ve indirmeler sayfasında izleyebilirsiniz. Yallapp'in kendi uygulaması iyileştiğinde uygulamanız da kendiliğinden yeni bir derleme alır. Growth ve üzerinde uygulamanızın ayarlarını değiştirdiğinizde yeni bir derleme kendiliğinden başlar.
+Kendiniz yayınladığınızda yeni .aab'yi (ve .ipa'yı) indirin, ardından Google Play Console'da yeni bir sürüm (ve App Store Connect'te yeni bir versiyon) oluşturun. Her pakette yeni sürümü sizin için Google Play'de üretime, iPhone uygulaması için de App Review'a biz yükleriz ve her adımı Derlemeler ve indirmeler sayfasında izleyebilirsiniz. Yallapp'in kendi uygulaması iyileştiğinde uygulamanız da kendiliğinden yeni bir derleme alır. Growth ve üzerinde uygulamanızın ayarlarını değiştirdiğinizde yeni bir derleme kendiliğinden başlar.
 
 > Her zaman aynı Android imzalama anahtarını kullanın. Google Play farklı bir anahtarla imzalanmış güncellemeleri reddeder.
 
@@ -335,7 +337,7 @@ Bir gizlilik politikası sayfası ekleyin, iki mağazada ve Mağaza sayfası ad�
 
 ## iOS'ta satın almalar
 
-iOS uygulamanız ücretli kurslar veya dijital ürünler satmaz. Fiyatları ve bunları satın alma bağlantılarını App Store açıklamanızdan ve ekran görüntülerinizden kaldırın.
+iOS uygulamanız dijital ürün satmaz; ücretli kursları da yalnızca App Store üzerinden, [uygulama içi satın almayla](/docs/in-app-purchases) satar. Fiyatları ve bunları başka yerden satın alma bağlantılarını App Store açıklamanızdan ve ekran görüntülerinizden kaldırın.
 
 ## Hesap silme
 

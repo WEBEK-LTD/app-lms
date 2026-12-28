@@ -74,6 +74,6 @@ describe("268 plan lines the team wrote in English", () => {
     const edited = { ...PLAN_INFO.growth, highlights: ["Up to 1,000 app users", "Something new", "Automatic store updates", "We publish to Google Play & App Store"] };
     // 293.8 With the plan's own numbers and today's words (phase293-own-lines.test.ts).
     expect(planFor("ar", edited).highlights).toEqual(["حتى 10,000 مستخدم للتطبيق", "Something new", "تحديثات المتاجر تلقائيًا", "ننشر على Google Play وApp Store نيابةً عنك"]);
-    expect(planFor("tr", edited).highlights).toEqual(["10.000 uygulama kullanıcısına kadar", "Something new", "Otomatik mağaza güncellemeleri", "Google Play ve App Store'da sizin için biz yayımlarız"]);
+    expect(planFor("tr", edited).highlights).toEqual(["10.000 uygulama kullanıcısına kadar", "Something new", "Otomatik mağaza güncellemeleri", "Google Play ve App Store'da sizin için biz yayınlarız"]);
   });
 });

@@ -13,16 +13,18 @@ import { ThemeSwitch } from "@/components/theme-switch";
 import { btn, Notice } from "@/components/ui";
 import { localePath } from "@/i18n/paths";
 import { countryOptions } from "@/lib/account/country";
-import { contextCan, getClientContext } from "@/lib/auth/session";
+import { contextCan, getClientContext, getCurrentUser } from "@/lib/auth/session";
 import { companyNotice } from "@/lib/company";
 import { getVisitorContact } from "@/lib/contact";
 import { getStore } from "@/lib/data";
-import { browserWords, unbrandedText } from "@/lib/dashboard-lang";
+import { browserWords, dashboardTextFor, langOfLink, unbrandedText } from "@/lib/dashboard-lang";
 import { JoinForm } from "./form";
 import "@/components/studio-market/market.css";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return { title: `${(await unbrandedText()).t("studioMarket.joinTitle")} · Yallapp`, robots: { index: false } }; // i18n-ok: the brand
+export async function generateMetadata({ searchParams }: PageProps<"/designer/join">): Promise<Metadata> {
+  const linkLang = await langOfLink((await searchParams).lang);
+  const { t } = linkLang ? dashboardTextFor(linkLang) : await unbrandedText();
+  return { title: t("studioMarket.joinTitle"), robots: { index: false } };
 }
 export const dynamic = "force-dynamic";
 
@@ -33,10 +35,12 @@ export const dynamic = "force-dynamic";
  * account first and comes back here. Their profile is changed here too.
  */
 export default async function JoinPage({ searchParams }: PageProps<"/designer/join">) {
-  const context = await getClientContext();
-  const text = await unbrandedText();
-  const { t, lang, dir } = text;
   const params = await searchParams;
+  const context = await getClientContext();
+  const user = await getCurrentUser();
+  const linkLang = await langOfLink(params.lang);
+  const text = linkLang ? dashboardTextFor(linkLang) : await unbrandedText();
+  const { t, lang, dir } = text;
   const designer = context ? await (await getStore()).getTemplateDesignerByClient(context.client.id) : null;
   const owner = context ? contextCan(context, "billing") : false;
   const year = String(new Date().getUTCFullYear());
@@ -72,6 +76,7 @@ export default async function JoinPage({ searchParams }: PageProps<"/designer/jo
           <span className="text-sm text-muted">{t("studioMarket.signedOutText")}</span>
         </div>
         <form action={designerSignUpAction} className="flex flex-wrap gap-3">
+          <input type="hidden" name="lang" value={lang} />
           <button type="submit" name="to" value="sign-up" className={`${btn.main} h-[52px] cursor-pointer text-base`}>
             {t("studioMarket.createAccount")}
             <Icon name="arrow_forward" size={20} />
@@ -97,6 +102,7 @@ export default async function JoinPage({ searchParams }: PageProps<"/designer/jo
         profile={designer ? { name: designer.name, slug: designer.slug, country: designer.country, bio: designer.bio ?? "" } : null}
         countries={countryOptions(lang)}
         joined={params.joined === "1" && Boolean(designer)}
+        linkLang={linkLang}
         host="yallapp.com.tr"
       />
     );
@@ -107,18 +113,20 @@ export default async function JoinPage({ searchParams }: PageProps<"/designer/jo
       <DocumentLang lang={lang} />
       <div lang={lang} dir={dir} data-site-theme="" className="mk mk-bare mk-page min-h-screen">
         <header className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-4 px-4 py-[22px] sm:px-8">
-          <Link href={designer ? "/designer/templates" : "/studio/market"} className="flex rounded-md">
-            <Logo height={28} adaptive alt={t("nav.logoAlt")} />
+          {/* 299.8 Signed out, the website's Studio Market: the one in Studio would ask them to sign in. */}
+          <Link href={designer ? "/designer/templates" : context ? "/studio/market" : localePath(lang, "/templates")} className="flex rounded-md">
+            <Logo height={28} adaptive alt={t(designer ? "nav.logoAlt" : "studioMarket.nav")} />
           </Link>
           <span aria-hidden="true" className="hidden h-6 w-px bg-line-strong sm:block" />
           <span className="hidden text-[15px] font-bold sm:block">{t("studioMarket.designersHeader")}</span>
-          <span className="ms-auto flex items-center gap-2.5">
-            <a href={localePath(lang, "/docs/yallapp-studio")} className={`${btn.ghost} h-9 px-3 text-sm`}>
+          {/* 299.8 On phones the languages go on a line of their own. */}
+          <span className="contents sm:ms-auto sm:flex sm:items-center sm:gap-2.5">
+            <a href={localePath(lang, "/docs/yallapp-studio")} className={`${btn.ghost} ms-auto h-9 px-3 text-sm sm:ms-0`}>
               <Icon name="help" size={18} />
               {t("studioMarket.help")}
             </a>
-            <span className="hidden rounded-[10px] border border-line-strong bg-white px-2 py-0.5 sm:block">
-              <DashboardLanguage lang={lang} label={t("nav.languageList")} />
+            <span className="order-last rounded-[10px] border border-line-strong bg-white px-2 py-0.5 sm:order-none">
+              <DashboardLanguage lang={lang} label={t("nav.languageList")} href={user ? undefined : (to) => `/designer/join?lang=${to}`} />
             </span>
             <ThemeSwitch label={t("nav.darkMode")} className="h-9 w-9" />
           </span>

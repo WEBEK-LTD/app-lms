@@ -11,7 +11,8 @@ export interface DocsNavGroup {
 
 /**
  * The documentation's menu, with a search box that narrows the list. On
- * phones it folds behind a button so the article comes first.
+ * phones the list folds behind a button so the article comes first; 299.9 the
+ * search box stays in view, and typing in it opens the list.
  */
 /** 55 The menu's words in the page's language; `noMatch` has a {query} placeholder. */
 export interface DocsNavLabels {
@@ -44,7 +45,33 @@ export function DocsNav({ groups, current, labels = ENGLISH }: { groups: DocsNav
     .filter((g) => g.links.length > 0);
 
   return (
-    <nav aria-label={labels.menu} className="flex flex-col gap-3 text-[15px]">
+    <nav aria-label={labels.menu} className="flex flex-col gap-3 text-[15px] lg:gap-5">
+      {/* 93.2 Typing narrows the menu; Enter searches every article's text. On a phone the search's own page has its box already. */}
+      <form role="search" action={labels.searchHref} className={`flex-col gap-1.5 ${current === labels.searchHref ? "hidden lg:flex" : "flex"}`}>
+        <label className="flex flex-col gap-1.5">
+          <span className="sr-only">{labels.search}</span>
+          <span className="relative flex items-center">
+            <Icon name="search" size={20} className="pointer-events-none absolute start-3 text-muted" />
+            <input
+              type="search"
+              name="q"
+              value={query}
+              maxLength={100}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                if (e.target.value.trim()) setOpen(true);
+              }}
+              placeholder={labels.search}
+              className="input input-sm ps-10"
+            />
+          </span>
+        </label>
+        {query.trim() ? (
+          <Link href={`${labels.searchHref}?q=${encodeURIComponent(query.trim())}`} className="px-3 text-sm font-semibold">
+            {labels.searchAll}
+          </Link>
+        ) : null}
+      </form>
       <button
         type="button"
         aria-expanded={open}
@@ -59,29 +86,6 @@ export function DocsNav({ groups, current, labels = ENGLISH }: { groups: DocsNav
         <Icon name="expand_more" size={22} className={`transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       <div id={listId} className={`${open ? "flex" : "hidden"} flex-col gap-5 lg:flex`}>
-        {/* 93.2 Typing narrows the menu; Enter searches every article's text. */}
-        <form role="search" action={labels.searchHref} className="flex flex-col gap-1.5">
-          <label className="flex flex-col gap-1.5">
-            <span className="sr-only">{labels.search}</span>
-            <span className="relative flex items-center">
-              <Icon name="search" size={20} className="pointer-events-none absolute start-3 text-muted" />
-              <input
-                type="search"
-                name="q"
-                value={query}
-                maxLength={100}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={labels.search}
-                className="input input-sm ps-10"
-              />
-            </span>
-          </label>
-          {query.trim() ? (
-            <Link href={`${labels.searchHref}?q=${encodeURIComponent(query.trim())}`} className="px-3 text-sm font-semibold">
-              {labels.searchAll}
-            </Link>
-          ) : null}
-        </form>
         {shown.length === 0 ? <p className="m-0 px-3 text-sm text-muted">{labels.noMatch.replace("{query}", query)}</p> : null}
         {shown.map((group) => (
           <div key={group.title} role="group" aria-label={group.title} className="flex flex-col gap-0.5">

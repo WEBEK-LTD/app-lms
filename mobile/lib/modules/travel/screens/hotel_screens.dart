@@ -938,21 +938,20 @@ class _HotelPage extends ConsumerWidget {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      begin: Alignment.topCenter,
+                      begin: Alignment.center,
                       end: Alignment.bottomCenter,
-                      colors: [
-                        Color(0x660E1424),
-                        Color(0x000E1424),
-                        Color(0x990E1424),
-                      ],
+                      colors: [Color(0x000E1424), Color(0x990E1424)],
                     ),
                   ),
                 ),
               ),
+              const HeroScrim(),
               SafeArea(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                   child: Row(
+                    // 299.15 At the photo's top, not halfway down it.
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (!alone && Navigator.of(context).canPop())
                         TravelIconButton(

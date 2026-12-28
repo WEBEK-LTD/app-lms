@@ -29,8 +29,8 @@ import { siteSitemap } from "@/lib/sitemap";
 import { PRICED_PAGES } from "@/lib/geo-vary";
 import { LANGS } from "@/i18n/config";
 import { isLocalizedPath } from "@/i18n/paths";
-import { bundleCheckoutPath, bundlePrices, bundleSavings, FALLBACK_NEW_YEAR, newYearValues, PARTNER_YEAR_USD_CENTS, planPricingPath, teamPricedPeriod, WEBSITE_PAGES } from "@/site/occasions/new-year-offer";
-import { NEW_YEAR_PATH, type NewYearText } from "@/site/occasions/new-year-types";
+import { bundleCheckoutPath, bundlePrices, bundleSavings, FALLBACK_NEW_YEAR, newYearValues, PARTNER_YEAR_USD_CENTS, planPricingPath, shownChoices, teamPricedPeriod, WEBSITE_PAGES } from "@/site/occasions/new-year-offer";
+import { NEW_YEAR_PATH, type NewYearText, type ShownChoices } from "@/site/occasions/new-year-types";
 
 /**
  * 253 New Year 2027 on Yallapp Studio Business: the two codes (20% off a
@@ -185,6 +185,14 @@ describe("253 New Year: the page's prices", () => {
     expect(bundlePrices(null, o, view, "kashier")).toEqual([]);
   });
 
+  it("299.8 its words speak of both choices only when both are shown", () => {
+    const shown = (plan: PlanInfo | null) => shownChoices(bundlePrices(plan, o, view, "kashier"));
+    expect(shown(teamPlans()[BUSINESS])).toBe("both");
+    for (const state of ["off", "on-unpriced", "unset"] as const) expect(shown(teamPlans(state)[BUSINESS]), state).toBe("12");
+    expect(shown(null)).toBe("12");
+    expect(shownChoices([{ key: "lifetime" }])).toBe("lifetime");
+  });
+
   it("253 saves the code's discount, a year of WABEK Business and a year of the website, in the page's currency", () => {
     const [yearly, lifetime] = bundlePrices(teamPlans()[BUSINESS], o, view, "kashier");
     // Pounds at 50 a dollar: $1,908 is EGP 95,400 and $300 is EGP 15,000.
@@ -221,25 +229,49 @@ describe("253 New Year: the page's prices", () => {
 });
 
 describe("253 New Year: its words", () => {
+  const SHOWN: ShownChoices[] = ["both", "12", "lifetime"];
+  const COPIES = LANGS.flatMap((lang) => SHOWN.map((shown) => ({ lang, shown, name: `${lang} ${shown}`, t: newYearCopyFor(lang, shown) })));
   const en = newYearCopyFor("en");
   const shape = (t: NewYearText) => [t.steps.items.length, t.terms.items.length, t.faq.items.length];
   const strings = (value: unknown): string[] => (typeof value === "string" ? [value] : Array.isArray(value) ? value.flatMap(strings) : value && typeof value === "object" ? Object.values(value).flatMap(strings) : []);
 
-  it("has the same shape and placeholders in Arabic and Turkish", () => {
-    for (const lang of LANGS) {
-      const t = newYearCopyFor(lang);
-      expect(shape(t), lang).toEqual(shape(en));
+  it("has the same shape and placeholders in Arabic and Turkish, whichever choices are shown", () => {
+    for (const { shown, name, t } of COPIES) {
+      expect(shape(t), name).toEqual(shape(en));
       const a = strings(t);
-      const b = strings(en);
-      expect(a.length, lang).toBe(b.length);
+      const b = strings(newYearCopyFor("en", shown));
+      expect(a.length, name).toBe(b.length);
       const args = (text: string) => [...icuArguments(parseIcu(text)).keys()].sort();
-      a.forEach((text, i) => expect(args(text), `${lang}: ${text}`).toEqual(args(b[i]!)));
+      a.forEach((text, i) => expect(args(text), `${name}: ${text}`).toEqual(args(b[i]!)));
+    }
+  });
+
+  it("299.8 promises one choice, and names one code, when one is shown", () => {
+    const TWO = /two (choices|codes)|a year, or for life|خيار|الرمزين|سنة، أو مدى|İki (seçene|kod)|iki kod|ya da ömür boyu/;
+    for (const { shown, name, t } of COPIES) {
+      // Each card's own line stays: a choice that isn't shown has no card.
+      const all = strings({ ...t, choices: { ...t.choices, yearlyNote: "", lifetimeNote: "" } }).join("\n");
+      expect(all.includes("{yearly}") && all.includes("{codeYearly}"), name).toBe(shown !== "lifetime");
+      expect(all.includes("{lifetime}") && all.includes("{codeLifetime}"), name).toBe(shown !== "12");
+      if (shown === "both") expect(all, name).toMatch(TWO);
+      else {
+        expect(all, name).not.toMatch(TWO);
+        expect(all, name).not.toMatch(shown === "12" ? /\{(lifetime|codeLifetime)\}/ : /\{(yearly|codeYearly)\}/);
+      }
+    }
+    expect(newYearCopyFor("en", "12").hero.seeChoices).toBe("See the offer");
+    expect(newYearCopyFor("en").terms.items[3]).toContain("One of the two codes, once per account");
+  });
+
+  it("299.8 is a New Year's gift in every language, from Yallapp", () => {
+    for (const { name, t } of COPIES) {
+      expect(strings(t).join("\n"), name).not.toMatch(/christmas|كريسماس|noel|يلا\s?آب|واتساب|دومين/i);
+      expect(t.hero.title, name).toMatch(/Yallapp/);
     }
   });
 
   it("lists the website's terms the owner set, in four groups, with its delivery, contact and renewal, and no webek.org prices", () => {
-    for (const lang of LANGS) {
-      const t = newYearCopyFor(lang);
+    for (const { name: lang, t } of COPIES) {
       expect(t.website.groups.map((g) => g.items.length), lang).toEqual([4, 3, 3, 1]);
       // The partners' prices only in the savings' note, which says where they come from.
       const all = strings({ ...t, savings: { ...t.savings, note: "" } }).join("\n");
@@ -260,8 +292,7 @@ describe("253 New Year: its words", () => {
   });
 
   it("253 speaks of Studio {plan} only, never of all the plans", () => {
-    for (const lang of LANGS) {
-      const t = newYearCopyFor(lang);
+    for (const { name: lang, t } of COPIES) {
       for (const text of [t.bundle.care.text, t.hero.seePricing, t.hero.offText, t.hero.overText, t.final.textOver, t.choices.noneLink, t.meta.descriptionOver]) {
         expect(text, `${lang}: ${text}`).toContain("{plan}");
       }

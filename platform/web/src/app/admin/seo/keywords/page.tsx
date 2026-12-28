@@ -206,6 +206,7 @@ export default async function SeoKeywordsPage({ searchParams }: PageProps<"/admi
         <>
           <div className="flex flex-col gap-2">
             <h2 className="m-0 text-lg font-bold">The gap: competitors&apos; words none of our pages targets</h2>
+            <p className="m-0 text-sm text-muted">Ideas for you: the bot never writes one on its own. To use one, open the page and set it as its focus keyword.</p>
             <Table label="Keyword gap" head={["Phrase", "Language", "Best page for it"]} minWidth={560} empty={data.gap.length ? undefined : "No gap: our pages say every phrase the competitors lean on."}>
               {data.gap.slice(0, 100).map((g) => (
                 <tr key={`${g.lang}:${g.keyword}`} className="border-t border-line-soft">

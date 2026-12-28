@@ -103,6 +103,20 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const ValueKey('trip-eta')), findsOneWidget);
+    // 299.15 The label of the pin nearest the top is whole, inside the map.
+    final map = tester.getRect(find.byKey(const ValueKey('trip-map')));
+    for (final pin in ['from', 'to']) {
+      final label = tester.getRect(
+        find
+            .descendant(
+              of: find.byKey(ValueKey('taxi-pin-$pin')),
+              matching: find.byType(DecoratedBox),
+            )
+            .first,
+      );
+      expect(label.top, greaterThanOrEqualTo(map.top), reason: pin);
+      expect(label.bottom, lessThanOrEqualTo(map.bottom), reason: pin);
+    }
     await close(test, tester);
   });
 

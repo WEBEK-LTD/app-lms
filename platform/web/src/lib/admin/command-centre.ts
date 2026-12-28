@@ -301,7 +301,8 @@ export function revenueByMonth(payments: readonly PlanPayment[], now: Date): Rev
   const count: Record<string, number> = {};
   for (const p of payments) {
     const at = paidOn(p);
-    if (!at || at.getTime() > now.getTime()) continue;
+    // 300.7 Paid from an agency's balance: the money came in with its top-up, which is counted.
+    if (!at || at.getTime() > now.getTime() || p.method === "agency_balance") continue;
     const i = index.get(at.toISOString().slice(0, 7));
     if (i === undefined) continue;
     const month = months[i]!;

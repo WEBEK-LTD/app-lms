@@ -42,8 +42,8 @@ export function MarketingFrame({ page, lang, children }: { page: MarketingPage; 
 }
 
 /** A page's title band, as `MarketingPage` draws it: its texts are Admin › Website content's until the site editor changes them. */
-export function PageTitleBand(props: Pick<HomeSectionProps, "v" | "w"> & { aside?: ReactNode }) {
-  const { w, aside } = props;
+export function PageTitleBand(props: Pick<HomeSectionProps, "v" | "w"> & { aside?: ReactNode; links?: ReactNode }) {
+  const { w, aside, links } = props;
   const eyebrow = optionalText(props, "eyebrow");
   return (
     <section className="bg-ivory">
@@ -52,6 +52,7 @@ export function PageTitleBand(props: Pick<HomeSectionProps, "v" | "w"> & { aside
           {eyebrow ? <span className="flex h-[30px] items-center self-start rounded-full border border-line bg-white px-3.5 text-[13px] font-bold">{eyebrow}</span> : null}
           <h1 className="m-0 max-w-[780px] text-[36px] leading-[1.06] font-extrabold tracking-[-1.2px] text-balance sm:text-[50px] sm:tracking-[-1.6px]">{w("title")}</h1>
           <p className="m-0 max-w-[640px] text-lg leading-relaxed text-ink-4 sm:text-[19px]">{w("intro")}</p>
+          {links ? <div className="flex flex-wrap gap-x-8 gap-y-3">{links}</div> : null}
         </div>
         {aside ? <div className="flex min-w-0 flex-[1_1_300px] justify-center">{aside}</div> : null}
       </div>

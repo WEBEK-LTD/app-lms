@@ -1,15 +1,16 @@
 import { AccountLink } from "./account-link";
+import { brandCaps } from "./brand-caps";
 import { StoreMarks, WhatsAppMark } from "./brand-marks";
 import { Icon } from "./icon";
 import type { IconName } from "./icon-names";
 import { PlanPrice, planStoresLineFor, storageText } from "./plan-cards";
 import { WhatsAppLink } from "./whatsapp-link";
+import { signUpWithPlan } from "@/lib/billing/chosen-plan";
 import type { Contact } from "@/lib/contact";
 import { linesBeside } from "@/lib/plan-highlights";
 import { hasFeature, planStores, STUDIO_PLAN_CHOICES, type PlanFeature, type PlanInfo, type PriceView } from "@/lib/plans";
 import type { PeriodKey } from "@/lib/billing/periods";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
-import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
 
 /** 103R What each Studio plan choice is called on the website, by plan feature (154 also the pricing page's compact cards). */
@@ -184,10 +185,10 @@ export function StudioPlans({
                   </details>
                 ) : null}
                 <AccountLink
-                  href={localePath(lang, "/sign-up")}
+                  href={signUpWithPlan(lang, { plan: plan.id, period })}
                   signedInHref="/studio"
                   signedIn={formatMessage(lang, words.choose, { plan: plan.name })}
-                  className="mt-auto flex h-[50px] items-center justify-center rounded-xl border border-midnight text-base font-bold text-midnight no-underline transition-colors hover:bg-midnight hover:text-white"
+                  className="mt-auto flex min-h-[50px] items-center py-2 leading-snug justify-center rounded-xl border border-midnight text-base font-bold text-midnight no-underline transition-colors hover:bg-midnight hover:text-white"
                 >
                   {formatMessage(lang, words.startWith, { plan: plan.name })}
                 </AccountLink>
@@ -245,7 +246,7 @@ export function StudioPlanBasics({ lang, headingLevel = 3 }: { lang: Lang; headi
         <div className="flex min-w-0 flex-col gap-5 lg:pe-10">
           <span className="flex items-center gap-2 self-start rounded-full bg-ember px-3 py-1 text-[12px] font-bold tracking-[0.5px] text-white uppercase">
             <Icon name="verified" size={16} />
-            {m.studio}
+            {brandCaps(lang, m.studio)}
           </span>
           <Heading className="m-0 text-[22px] leading-tight font-extrabold tracking-[-0.3px] sm:text-[26px]">{m.everyPlan}</Heading>
           <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">

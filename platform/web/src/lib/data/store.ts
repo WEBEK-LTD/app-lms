@@ -1,4 +1,5 @@
 // 106 Studio Market
+import type { ClickGroup, DayRange, HitEnd, PageGroup, SiteArea, SiteHit, SiteVisit, SpeedRow, VisitFilter, VisitGroup, VisitKey, VisitTotals } from "../site-analytics/types";
 import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencyPerson, AgencySale } from "./types";
 import type {
   MarketRating,
@@ -128,6 +129,7 @@ import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlis
 import type { CourseAnswer, CourseAnswerInput, CourseQuestion, CourseQuestionInput, CourseQuestionStatus, CourseReview, CourseReviewPatch, MemberCheckIn } from "./types";
 // 29 Charity & donations
 import type { AnalyticsDailyRecord, AnalyticsDailyRow, AnalyticsEventRow, AnalyticsMetric } from "../analytics/types";
+import type { AppFact, BuildFact, ClientFact, CommissionFact, CrashRuns, MailHour, MailTotals, NoticeMailHour, PaymentFact, ProductDayCounts, PublishingFact, UsageByApp, UsageByDay, UsageByKey, UsageQuery } from "./business-types";
 import type { Campaign, CampaignInput, Donation, DonationInput, DonationPatch, DonationSettings, DonationStatus } from "./types";
 // 105.3 Academies with many teachers
 import type { Teacher, TeacherInput, TeacherPatch, TeacherReview, TeacherStatus } from "./types";
@@ -2789,6 +2791,42 @@ export interface DataStore {
   /** The snapshots from `since` (YYYY-MM-DD) on, oldest first. */
   listProductDays(since: string): Promise<ProductDay[]>;
 
+  // 300 Admin › Analytics, the business (lib/admin/business): few columns, or totals the database adds up. Demo rows are in them: the sums leave them out.
+  /**
+   * Every payment ever paid (a deleted account's too, from the kept records)
+   * and the ones started since `startedSince` that weren't; never one our team
+   * deleted (a test).
+   */
+  listPaymentFacts(input: { startedSince: Date }): Promise<PaymentFact[]>;
+  /** The daily snapshots of these days without the accounts' ids, oldest first (a year of them with the ids is megabytes). */
+  listProductDayCounts(input: { from: string; to: string }): Promise<ProductDayCounts[]>;
+  /** The whole snapshots of these days (the ones there are), oldest first. */
+  listProductDaysOn(days: string[]): Promise<ProductDay[]>;
+  /** Every account, oldest first. */
+  listClientFacts(): Promise<ClientFact[]>;
+  /** Every app that isn't deleted, oldest first. */
+  listAppFacts(): Promise<AppFact[]>;
+  /** Builds queued at or after `since`, oldest first. */
+  listBuildFacts(since: Date): Promise<BuildFact[]>;
+  /** Where each app that isn't deleted stands on each store. */
+  listPublishingFacts(): Promise<PublishingFact[]>;
+  /** Marketplace orders with a commission paid at or after `since`, without the sales our team took off the list. */
+  listCommissionFacts(since: Date): Promise<CommissionFact[]>;
+  /** The apps' daily totals added up over these apps: by day; by key (largest first, at most `limit`); by app. */
+  sumUsageByDay(query: UsageQuery): Promise<UsageByDay[]>;
+  sumUsageByKey(query: UsageQuery & { limit?: number }): Promise<UsageByKey[]>;
+  sumUsageByApp(query: UsageQuery): Promise<UsageByApp[]>;
+  /** One daily total of each app as it was on its last day with one in the period (the people of the 30 days up to it). */
+  latestUsageByApp(query: Omit<UsageQuery, "metrics"> & { metric: AnalyticsMetric }): Promise<(UsageByApp & { day: string })[]>;
+  /** The apps' runs and the runs with a crash (days are UTC's), by day or by app. */
+  sumCrashRuns(input: { appIds: string[]; from: string; to: string; by: "day" | "app" }): Promise<CrashRuns[]>;
+  /** Campaign emails that left between two moments, by campaign and hour. */
+  countMailSentByHour(input: { campaignIds: string[]; from: Date; to: Date }): Promise<MailHour[]>;
+  /** These campaigns' recipients by status, and their opens, clicks, unsubscribes, bounces and complaints. */
+  mailTotals(campaignIds: string[]): Promise<MailTotals>;
+  /** Emails about an app (its plan's end, its limits, its errors…) that left between two moments, by kind and hour. */
+  countNoticeMails(input: { from: Date; to: Date; exceptClientId: string | null }): Promise<NoticeMailHour[]>;
+
   // 78.3 Watching (lib/watch)
   /** A job starting: its run's ID. */
   startJobRun(job: WatchedJob, startedAt: Date): Promise<number>;
@@ -3336,4 +3374,36 @@ export interface DataStore {
   listSiteOrders(filter: { appId: string; groups: SiteOrderGroup[]; placedFrom?: Date; placedBefore?: Date; offset: number; limit: number }): Promise<{ items: SiteOrder[]; total: number }>;
   /** Marks its "new order" push as gone, once: false when it already was (or isn't there). */
   markSiteOrderNotified(appId: string, id: number, now: Date): Promise<boolean>;
+
+  // 300 The website's own statistics (lib/site-analytics). Days are Cairo's, YYYY-MM-DD.
+  /** The day's secret part of a visitor's hash: `fresh` when it has none yet, else the one saved first. */
+  siteDaySalt(day: string, fresh: string): Promise<string>;
+  /** Forgets the salts before `day`: nobody can work out those days' visitors any more. */
+  deleteSiteSaltsBefore(day: string): Promise<number>;
+  /** The visitor's latest visit of this area still going on (a page since `since`). */
+  findSiteVisit(visitor: string, area: SiteArea, since: Date): Promise<SiteVisit | null>;
+  createSiteVisit(visit: SiteVisit): Promise<void>;
+  /** Adds what was seen and clicked to its visit: the views, the clicks, the last page and the time. */
+  addSiteHits(visitId: string, hits: SiteHit[]): Promise<void>;
+  /** A page was left: its seconds (the most said so far) and measures, the difference added to its visit. False when it isn't there. */
+  endSiteHit(id: string, end: HitEnd, now: Date): Promise<boolean>;
+  /** The visitor made an account: marks their latest visit to the website since `since`. */
+  markSiteSignUp(visitor: string, since: Date): Promise<boolean>;
+  /** Up to `limit` visits that began before `day`, with their pages. */
+  deleteSiteVisitsBefore(day: string, limit: number): Promise<number>;
+  siteTotals(days: DayRange, filter: VisitFilter): Promise<VisitTotals>;
+  /** Visits added up by one or two of their values: most visitors first, or by the value itself. */
+  siteGroups(days: DayRange, by: [VisitKey] | [VisitKey, VisitKey], filter: VisitFilter, options?: { order?: "visitors" | "key"; limit?: number }): Promise<VisitGroup[]>;
+  /** Pages by their views. */
+  siteTopPages(days: DayRange, filter: VisitFilter, limit: number): Promise<PageGroup[]>;
+  /** Clicks by what on, and by what it led to or the page it was on. */
+  siteClicks(days: DayRange, filter: VisitFilter, by: "target" | "path"): Promise<ClickGroup[]>;
+  /** The latest measured views, for the speed's percentiles. */
+  siteSpeed(days: DayRange, filter: VisitFilter, limit: number): Promise<SpeedRow[]>;
+  /** The latest visits first: of a period, or those with a page since `since` (on the site now). */
+  listSiteVisits(input: { days?: DayRange; since?: Date; filter: VisitFilter; limit: number; offset?: number }): Promise<SiteVisit[]>;
+  /** The pages and clicks of these visits, in the order they happened. */
+  listSiteHits(visitIds: string[]): Promise<SiteHit[]>;
+  /** The first day with a visit, or null. */
+  firstSiteDay(): Promise<string | null>;
 }

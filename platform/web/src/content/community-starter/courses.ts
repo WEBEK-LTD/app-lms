@@ -120,7 +120,7 @@ Rehberler: [Kurulum adımları](/docs/setup-steps) ve [Derlemeler ve indirmeler]
         options: [
           { en: "At once", ar: "فورًا", tr: "Hemen" },
           { en: "After a week", ar: "بعد أسبوع", tr: "Bir hafta sonra" },
-          { en: "Only after choosing a plan", ar: "بعد اختيار الباقة فقط", tr: "Yalnızca plan seçtikten sonra" },
+          { en: "Only after choosing a plan", ar: "بعد اختيار الباقة فقط", tr: "Yalnızca paket seçtikten sonra" },
         ],
         answer: 0,
       },

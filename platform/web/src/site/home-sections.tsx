@@ -5,6 +5,7 @@ import { plansForSale } from "@/lib/plans";
 import { StudioPlansBand } from "./studio-plans-band";
 import { BrowserFrame, DASHBOARD_PATHS, DeviceFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
+import { brandCaps } from "@/components/brand-caps";
 import { StoreMarks, WhatsAppMark, WorksWithStrip } from "@/components/brand-marks";
 import { Chip, Comparison, ContactBand, FeatureIcon, MoreLink, Section, SectionTitle } from "@/components/marketing";
 import { CurrencyNote, PlanCards } from "@/components/plan-cards";
@@ -23,8 +24,7 @@ import { DEMO_SLUGS } from "@/lib/demo/constants";
 import { HOME_STUDIO_KINDS, HOME_STUDIO_PAGES } from "@/lib/studio/home-kinds";
 import { storyCopyFor } from "@/content/stories";
 import { lookScreen } from "./look-shots";
-import { ar as startAr, en as startEn, tr as startTr } from "@/i18n/dashboard/start";
-import type { AppScreen } from "@/lib/marketing";
+import { screenFor, type AppScreen } from "@/lib/marketing";
 import { allSolutionsFor, comparisonFor, featureGroupsFor, integrationGroupsFor, planFor, screenAltFor, solutionFor, solutionsFor, stepsFor } from "@/lib/marketing-lang";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { LANG_INFO } from "@/i18n/config";
@@ -80,8 +80,6 @@ function heroNotices(lang: Lang): HeroNotice[] {
     { app: rawaq.appName, text: n.academy, color: "var(--color-peach)", ink: "var(--color-accent)", mark: rawaq.appName.charAt(0) },
   ];
 }
-
-const START_WORDS = { en: startEn, ar: startAr, tr: startTr } as const;
 
 /** What the home page's sections read: the contact details, and the plans with their prices in the visitor's currency (52). Once per render. */
 export const homeData = cache(async (lang: Lang) => {
@@ -177,14 +175,14 @@ export async function HomeHero({ lang, w, v, editing }: HomeSectionProps) {
           <div className="flex flex-wrap gap-3">
             <WhatsAppLink
               lines={contact.lines}
-              className="hero-cta flex h-[54px] items-center gap-2.5 rounded-[14px] bg-ember px-6 text-base font-bold text-midnight no-underline shadow-[0_18px_40px_-16px_rgba(255,90,31,0.8)] transition-transform hover:-translate-y-px hover:text-midnight"
+              className="hero-cta flex min-h-[54px] items-center py-2 leading-snug gap-2.5 rounded-[14px] bg-ember px-6 text-base font-bold text-midnight no-underline shadow-[0_18px_40px_-16px_rgba(255,90,31,0.8)] transition-transform hover:-translate-y-px hover:text-midnight"
             >
               <WhatsAppMark size={20} />
               {w("primaryCta")}
             </WhatsAppLink>
             <Link
               href={lp("/how-it-works")}
-              className="flex h-[54px] items-center gap-2 rounded-[14px] border border-line-button bg-white px-6 text-base font-semibold text-midnight no-underline transition-[translate,border-color] hover:-translate-y-px hover:border-midnight hover:text-midnight"
+              className="flex min-h-[54px] items-center py-2 leading-snug gap-2 rounded-[14px] border border-line-button bg-white px-6 text-base font-semibold text-midnight no-underline transition-[translate,border-color] hover:-translate-y-px hover:border-midnight hover:text-midnight"
             >
               {w("secondaryCta")}
               <Icon name="arrow_forward" size={20} />
@@ -197,7 +195,7 @@ export async function HomeHero({ lang, w, v, editing }: HomeSectionProps) {
           </div>
         </div>
         <HeroStage notices={notices} label={h.appsGroup}>
-          {FAN.map((phone, index) => (
+          {FAN.map((phone) => ({ ...phone, screen: screenFor(phone.screen, lang) })).map((phone, index) => (
             <div
               key={phone.screen}
               className="hero-phone"
@@ -246,8 +244,8 @@ export function HomeSolutions(props: HomeSectionProps) {
   const lp = (path: string) => localePath(lang, path);
   const alt = screenAltFor(lang);
   const solutions = solutionsFor(lang);
-  // The home's Studio kinds (lib/studio/home-kinds.ts) in the start picker's words, each with its main look's pictures.
-  const cards = START_WORDS[lang].cards as Record<string, { name: string; line: string }>;
+  // The home's Studio kinds (lib/studio/home-kinds.ts), each with its main look's pictures.
+  const cards: Partial<Record<string, { name: string; line: string }>> = m.home.studioCards;
   const studioKinds = HOME_STUDIO_KINDS.flatMap(({ id, look }) => {
     const light = lookScreen(id, look);
     const words = cards[id];
@@ -258,7 +256,7 @@ export function HomeSolutions(props: HomeSectionProps) {
     // 289 A kind with no solution page is named as the menu names it.
     const solution = page.solution ? solutionFor(lang, page.solution) : undefined;
     if (page.solution && !solution) return [];
-    return [{ ...page, name: solution?.name ?? m.nav[page.nav], line: m.nav[`${page.nav}Text`] }];
+    return [{ ...page, light: screenFor(page.light, lang), dark: screenFor(page.dark, lang), name: solution?.name ?? m.nav[page.nav], line: m.nav[`${page.nav}Text`] }];
   });
   const readStory = storyCopyFor(lang).ui.readStory;
   return (
@@ -275,7 +273,7 @@ export function HomeSolutions(props: HomeSectionProps) {
           >
             <span className="flex items-center gap-2 self-start rounded-full bg-ember px-2.5 py-0.5 text-[11px] font-bold tracking-[0.5px] text-midnight uppercase">
               <Icon name="dashboard_customize" size={14} />
-              Studio
+              {brandCaps(lang, "Studio")}
             </span>
             <span className="flex flex-col gap-1.5">
               <span className="text-xl font-bold">{k.name}</span>
@@ -300,7 +298,7 @@ export function HomeSolutions(props: HomeSectionProps) {
           >
             <span className="flex items-center gap-2 self-start rounded-full bg-ember px-2.5 py-0.5 text-[11px] font-bold tracking-[0.5px] text-midnight uppercase">
               <Icon name="dashboard_customize" size={14} />
-              Studio
+              {brandCaps(lang, "Studio")}
             </span>
             <span className="flex flex-col gap-1.5">
               <span className="text-xl font-bold">{k.name}</span>
@@ -316,6 +314,17 @@ export function HomeSolutions(props: HomeSectionProps) {
             </span>
           </Link>
         ))}
+        {/* 299.8 The grid's twelfth place, so its last row is full: Studio's own page. */}
+        <Link
+          href={lp("/yallapp-studio")}
+          data-studio-all=""
+          className="group flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-line bg-white p-6 text-center text-midnight no-underline transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-midnight hover:text-midnight hover:shadow-[0_24px_40px_-28px_rgba(14,13,36,0.4)]"
+        >
+          <span className="flex items-center gap-1.5 text-xl font-bold group-hover:underline">
+            {m.home.seeAllStudio}
+            <Icon name="arrow_forward" size={24} />
+          </span>
+        </Link>
       </div>
       {/* The app editor's kinds: one quiet line. */}
       <p className="m-0 text-[15px] leading-relaxed text-ink-4" data-classic-kinds="">
@@ -343,25 +352,25 @@ export function HomeStudio({ lang, w }: HomeSectionProps) {
         <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-5">
           <span className="flex items-center gap-2 self-start rounded-full bg-ember px-3 py-1 text-[12px] font-bold tracking-[0.5px] text-white uppercase">
             <Icon name="dashboard_customize" size={16} />
-            {w("badge")}
+            {brandCaps(lang, w("badge"))}
           </span>
           <h2 id="studio-title" className="m-0 text-[30px] leading-[1.1] font-extrabold tracking-[-0.8px] text-balance sm:text-[40px] sm:tracking-[-1px]">
             {w("title")}
           </h2>
           <p className="m-0 text-[17px] leading-relaxed text-night-text sm:text-lg">{w("text")}</p>
           <div className="flex flex-wrap gap-3 pt-1">
-            <Link href={lp("/yallapp-studio")} className="flex h-[50px] items-center gap-2 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight">
+            <Link href={lp("/yallapp-studio")} className="flex min-h-[50px] items-center py-2 leading-snug gap-2 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight">
               {w("link")}
               <Icon name="arrow_forward" size={20} />
             </Link>
-            <Link href={lp("/demo/studio")} className="flex h-[50px] items-center rounded-xl border border-night-line px-[22px] text-base font-semibold text-white no-underline hover:border-ivory hover:text-white">
+            <Link href={lp("/demo/studio")} className="flex min-h-[50px] items-center py-2 leading-snug rounded-xl border border-night-muted/70 px-[22px] text-base font-semibold text-white no-underline hover:border-ivory hover:text-white">
               {w("demo")}
             </Link>
           </div>
         </div>
         <div className="relative flex min-w-0 flex-[1_1_520px] items-end justify-center">
           <div className="w-full" data-parallax="0.025" style={{ translate: "0 var(--py, 0px)" }}>
-            <BrowserFrame screen="studio-editor" path={DASHBOARD_PATHS["studio-editor"]} alt={alt["studio-editor"]} className="w-full" />
+            <BrowserFrame screen="studio-editor" lang={lang} path={DASHBOARD_PATHS["studio-editor"]} alt={alt["studio-editor"]} className="w-full" />
           </div>
           <div className="absolute -bottom-6 end-[-8px] hidden sm:flex" data-parallax="-0.05" style={{ translate: "0 var(--py, 0px)" }}>
             {/* 130.49 A Studio demo in its Signature look A, by night. */}
@@ -452,14 +461,14 @@ export function HomeDashboard(props: HomeSectionProps) {
   return (
     <Section>
       <SectionTitle title={w("title")} text={optional(props, "text")} />
-      <BrowserFrame screen="dashboard-pages" path={DASHBOARD_PATHS["dashboard-pages"]} alt={alt["dashboard-pages"]} />
+      <BrowserFrame screen="dashboard-pages" lang={lang} path={DASHBOARD_PATHS["dashboard-pages"]} alt={alt["dashboard-pages"]} />
       <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]" data-reveal-group="">
         <div className="flex flex-col gap-3">
-          <BrowserFrame screen="dashboard-setup" path={DASHBOARD_PATHS["dashboard-setup"]} alt={alt["dashboard-setup"]} />
+          <BrowserFrame screen="dashboard-setup" lang={lang} path={DASHBOARD_PATHS["dashboard-setup"]} alt={alt["dashboard-setup"]} />
           <p className="m-0 text-[15px] text-ink-4">{richText(h.setup, bold)}</p>
         </div>
         <div className="flex flex-col gap-3">
-          <BrowserFrame screen="dashboard-builds" path={DASHBOARD_PATHS["dashboard-builds"]} alt={alt["dashboard-builds"]} />
+          <BrowserFrame screen="dashboard-builds" lang={lang} path={DASHBOARD_PATHS["dashboard-builds"]} alt={alt["dashboard-builds"]} />
           <p className="m-0 text-[15px] text-ink-4">{richText(h.builds, bold)}</p>
         </div>
       </div>

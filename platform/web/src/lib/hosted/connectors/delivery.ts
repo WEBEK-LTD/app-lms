@@ -13,6 +13,7 @@ import {
   COURIER_STEPS,
   courierJobJson,
   courierJson,
+  courierSummaryJson,
   courierWho,
   deliveryConfig,
   deliveryServiceJson,
@@ -55,6 +56,8 @@ const jobNotFound = () => error(404, "not_found", "Job not found.");
 const notCourier = () => error(403, "not_courier", "This account isn't one of our couriers.");
 /** Couriers check their jobs often: the "done" list goes back this far. */
 const DONE_DAYS = 30;
+/** 302 How many days the courier's summary has, today included. */
+const SUMMARY_DAYS = 30;
 /** At most one position every this many seconds is kept. */
 const LOCATION_SECONDS = 5;
 
@@ -108,6 +111,8 @@ export class DeliveryConnector implements Connector {
         return this.courierMe(request);
       case "PATCH /courier/me":
         return this.duty(request);
+      case "GET /courier/summary":
+        return this.summary(request);
       case "GET /courier/jobs":
         return this.jobs(request);
       case "PUT /courier/location":
@@ -310,6 +315,26 @@ export class DeliveryConnector implements Connector {
     }));
   }
 
+  /** 302 The last days' deliveries and the cash collected, by the courier's own day. */
+  private summary(request: ConnectorRequest): Promise<ConnectorResult> {
+    return this.withCourier(request, async (courier) => {
+      const asked = Number(request.query.get("utc_offset") ?? 0);
+      const offset = Number.isInteger(asked) && Math.abs(asked) <= 840 ? asked : 0;
+      // A delivered shipment never changes stage again, so it was updated on or after its delivery.
+      const updatedSince = new Date(request.now.getTime() - (SUMMARY_DAYS + 1) * 86_400_000);
+      const query = { appId: this.deps.app.id, courierId: courier.id, statuses: ["delivered" as const], updatedSince, order: "newest" as const, limit: 500 };
+      const shipments: Shipment[] = [];
+      for (;;) {
+        const page = await this.deps.store.listShipments({ ...query, offset: shipments.length });
+        shipments.push(...page.items);
+        if (page.items.length < query.limit) break;
+      }
+      const settings = await this.settings();
+      const pays = (settings.courierPay?.kind ?? "none") !== "none";
+      return { status: 200, body: courierSummaryJson(shipments, { currency: settings.currency, offsetMinutes: offset, days: SUMMARY_DAYS, now: request.now, pays }) };
+    });
+  }
+
   private duty(request: ConnectorRequest): Promise<ConnectorResult> {
     return this.withCourier(request, async (courier) => {
       const onDuty = (request.body as { on_duty?: unknown } | null)?.on_duty;
@@ -348,6 +373,7 @@ export class DeliveryConnector implements Connector {
         const since = new Date(request.now.getTime() - DONE_DAYS * 86_400_000);
         result = await this.deps.store.listShipments({ ...base, courierId: courier.id, statuses: ["delivered", "failed", "cancelled"], updatedSince: since, order: "newest" });
       }
+      const paying = await this.settings();
       return {
         status: 200,
         body: {
@@ -355,7 +381,7 @@ export class DeliveryConnector implements Connector {
           per_page: perPage,
           total: result.total,
           total_pages: Math.max(1, Math.ceil(result.total / perPage)),
-          items: result.items.map((s) => courierJobJson(s, s.courierId === courier.id)),
+          items: result.items.map((s) => courierJobJson(s, s.courierId === courier.id, paying)),
         },
       };
     });
@@ -373,7 +399,7 @@ export class DeliveryConnector implements Connector {
   private job(request: ConnectorRequest, id: number): Promise<ConnectorResult> {
     return this.withCourier(request, async (courier) => {
       const shipment = await this.visibleJob(courier, id);
-      return shipment ? { status: 200, body: courierJobJson(shipment, shipment.courierId === courier.id) } : jobNotFound();
+      return shipment ? { status: 200, body: courierJobJson(shipment, shipment.courierId === courier.id, await this.settings()) } : jobNotFound();
     });
   }
 
@@ -384,12 +410,12 @@ export class DeliveryConnector implements Connector {
       if (!courier.onDuty) return error(403, "off_duty", "Go on duty to take jobs.");
       const shipment = await this.deps.store.getShipment(this.deps.app.id, id);
       if (!shipment) return jobNotFound();
-      if (shipment.courierId === courier.id) return { status: 200, body: courierJobJson(shipment, true) };
+      if (shipment.courierId === courier.id) return { status: 200, body: courierJobJson(shipment, true, settings) };
       if (shipment.status !== "pending" || shipment.courierId !== null) return error(409, "job_taken", "Another courier took this job.");
       if (!(await this.mayHave(courier, shipment))) return jobNotFound();
       const moved = await assignShipment({ store: this.deps.store, app: this.deps.app, now: request.now }, shipment, courier, "courier");
       if (!moved.ok) return error(409, "job_taken", "Another courier took this job.");
-      return { status: 200, body: courierJobJson(moved.shipment, true) };
+      return { status: 200, body: courierJobJson(moved.shipment, true, settings) };
     });
   }
 
@@ -408,7 +434,7 @@ export class DeliveryConnector implements Connector {
       const deps = { store: this.deps.store, app: this.deps.app, now: request.now };
       const moved = await moveShipment(deps, shipment, status === "released" ? "pending" : status, "courier", note);
       if (!moved.ok) return error(409, "invalid_status", "This job changed meanwhile. Pull to refresh.");
-      return { status: 200, body: courierJobJson(moved.shipment, status !== "released") };
+      return { status: 200, body: courierJobJson(moved.shipment, status !== "released", await this.settings()) };
     });
   }
 

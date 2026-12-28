@@ -146,12 +146,14 @@ In memory mode, emails (reset links, activation) are printed to the terminal.
 CI runs all of these in [`.github/workflows/platform.yml`](../../.github/workflows/platform.yml),
 plus a check that the committed migrations match the schema. When migrations or
 the data layer change, CI also applies every migration to MariaDB 10.11 (what
-production runs) and runs the end-to-end tests against it. To do the same
-locally, apply the migrations to an empty database and set `E2E_DATABASE_URL`:
+production runs) and runs the store's own unit tests (`npm test` skips them:
+they need `YALLAPP_TEST_DATABASE_URL`) and the end-to-end tests against it. To
+do the same locally, apply the migrations to an empty database (one for each):
 
 ```sh
 DATABASE_URL=mysql://user:pass@127.0.0.1:3306/yallapp DATABASE_SSL=disabled npm run db:migrate
 E2E_DATABASE_URL=mysql://user:pass@127.0.0.1:3306/yallapp npm run test:e2e
+YALLAPP_TEST_DATABASE_URL=mysql://user:pass@127.0.0.1:3306/yallapp_units npx vitest run $(grep -rl YALLAPP_TEST_DATABASE_URL tests/unit) --maxWorkers=1
 ```
 
 Use `autoId()` in `src/lib/db/schema.ts` for auto-increment ids, never
@@ -165,7 +167,7 @@ drizzle's `serial()`: its SQL doesn't run on MariaDB.
 | `YALLAPP_DATA` | no | `mysql` (default) or `memory` (local and tests only). |
 | `DATABASE_URL` | yes | `mysql://USER:PASSWORD@host.webek.org:3306/DATABASE` |
 | `DATABASE_SSL` | no | `required` (default). `disabled` is refused on Netlify. |
-| `DATABASE_QUEUE_LIMIT` | no | Queries that may wait for the database connection, 50 by default; `0` for no limit (the e2e suites on MariaDB). |
+| `DATABASE_QUEUE_LIMIT` | no | Queries that may wait for the database connection, 1000 by default; `0` for no limit (the e2e suites on MariaDB). |
 | `DATABASE_CA` | no | The CA of the database server: `host.webek.org` for the bundled one (`src/lib/db/known-cas.json`), or a PEM (`\n` allowed for newlines). |
 | `SESSION_SECRET` | yes | 32+ random characters. Encrypts session cookies. |
 | `SIGNING_SECRET` | yes | 32+ random characters. Signs download links. |
@@ -258,6 +260,12 @@ ever see host.webek.org.
   the same secret in it. Copy `deploy/apache-https-redirect.conf` to
   `/etc/apache2/conf.d/userdata/std/2_4/CPANEL_USER/yallapp.com.tr/`. Then run
   `/scripts/rebuildhttpdconf && /scripts/restartsrv_httpd`.
+- **The visitor's country and city (300):** Netlify looks up the first address
+  in `X-Forwarded-For`, and the proxy file sends the visitor's there:
+  `RequestHeader set X-Forwarded-For "%{REMOTE_ADDR}s"`, next to the line of
+  `X-Yallapp-Client-Ip`. Without it Netlify looks up host.webek.org and says
+  Finland for everyone; the platform then takes the country from the browser's
+  time zone and knows no city (Admin › Analytics › Places).
 - **IPv4 to Netlify (required):** the server must reach `yallapp.netlify.app`
   over IPv4. The name can resolve to IPv6 only, and when the server's IPv6
   egress is dead every proxied request times out after about 15 seconds and

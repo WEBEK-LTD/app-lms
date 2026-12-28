@@ -37,9 +37,9 @@ test.beforeAll(async ({ browser }) => {
   own = await browser.newPage({ extraHTTPHeaders, viewport: { width: 1440, height: 900 } });
   admin = await browser.newPage({ extraHTTPHeaders, viewport: { width: 1440, height: 900 } });
   for (const page of [own, admin]) {
-    // Errors and hydration warnings; not a 404's own, nor the notes of a browser without fonts or WebGL.
+    // Errors and hydration warnings; not a 404's own, nor a font that can't be fetched here, nor the notes of a browser without fonts or WebGL.
     page.on("console", (m) => {
-      if ((m.type() === "error" || m.type() === "warning") && !/status of 404|was preloaded using link preload|WebGL|GL Driver Message/.test(m.text())) problems.push(`${m.type()} on ${page.url()}: ${m.text()}`);
+      if ((m.type() === "error" || m.type() === "warning") && !m.location().url.includes("/api/v1/fonts/") && !/status of 404|was preloaded using link preload|WebGL|GL Driver Message/.test(m.text())) problems.push(`${m.type()} on ${page.url()}: ${m.text()}`);
     });
     page.on("pageerror", (e) => problems.push(`pageerror on ${page.url()}: ${e.message}`));
   }

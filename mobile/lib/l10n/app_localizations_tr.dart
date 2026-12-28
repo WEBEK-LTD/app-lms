@@ -14371,4 +14371,173 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get shopLiveMissingMessage =>
       'Kaldırılmış olabilir. Bunun yerine mağazaya göz atın.';
+
+  @override
+  String get roadTabNow => 'Şimdi';
+
+  @override
+  String get roadTabJobs => 'İşler';
+
+  @override
+  String get roadTabDays => 'Günlerim';
+
+  @override
+  String get roadHeadingTo => 'Şu an gittiğiniz yer';
+
+  @override
+  String get roadPickUpFrom => 'Teslim alın';
+
+  @override
+  String get roadCollectCash => 'Nakit tahsil edin';
+
+  @override
+  String get roadNothingToCollect => 'Tahsilat yok';
+
+  @override
+  String get roadNewJobs => 'Yeni işler';
+
+  @override
+  String get roadCashToday => 'Bugünkü nakit';
+
+  @override
+  String get roadDeliveredToday => 'Bugün teslim edilen';
+
+  @override
+  String get roadCashCollected => 'Tahsil edilen nakit';
+
+  @override
+  String get roadDeliveries => 'Teslimatlar';
+
+  @override
+  String get roadDistance => 'Mesafe';
+
+  @override
+  String get roadKm => 'km';
+
+  @override
+  String get roadGoOnDuty => 'Göreve başla';
+
+  @override
+  String get roadOffTitle => 'Görevde değilsiniz';
+
+  @override
+  String get roadOffMessage => 'Dönene kadar size yeni iş teklif edilmez.';
+
+  @override
+  String get roadFreeTitle => 'Yol açık';
+
+  @override
+  String get roadFreeMessage =>
+      'Şu anda işiniz yok. Yeni iş burada görünür ve bildirim alırsınız.';
+
+  @override
+  String get roadMine => 'Sizde';
+
+  @override
+  String get roadAssignedByCompany =>
+      'İşleri size şirketiniz verir. Verildiğinde burada görünür.';
+
+  @override
+  String get roadNoneWaiting => 'Şu anda kurye bekleyen iş yok.';
+
+  @override
+  String get roadGoOnToSee => 'Bekleyen işleri görmek için göreve başlayın.';
+
+  @override
+  String get roadTake => 'İşi al';
+
+  @override
+  String get roadSlidePickedUp => 'Teslim alınca kaydırın';
+
+  @override
+  String get roadSlideOnTheWay => 'Yola çıkınca kaydırın';
+
+  @override
+  String get roadSlideDelivered => 'Teslim edince kaydırın';
+
+  @override
+  String get roadCall => 'Ara';
+
+  @override
+  String get roadDetails => 'İş ayrıntıları';
+
+  @override
+  String get roadStages => 'Şimdiye kadar olanlar';
+
+  @override
+  String get roadDone => 'Biten işler';
+
+  @override
+  String get roadNoneDone => 'Son 30 günde biten işleriniz burada görünür.';
+
+  @override
+  String get roadPeriodToday => 'Bugün';
+
+  @override
+  String get roadPeriodWeek => '7 gün';
+
+  @override
+  String get roadPeriodMonth => '30 gün';
+
+  @override
+  String get roadCashNote =>
+      'Müşterilerin şirketiniz adına size nakit ödediği tutardır, ücretiniz değildir.';
+
+  @override
+  String get roadDeliveredTitle => 'Teslim edildi';
+
+  @override
+  String roadDeliveredCash(String amount) {
+    return 'Bu işten şirketinize ait $amount nakit sizde.';
+  }
+
+  @override
+  String get roadNext => 'Devam et';
+
+  @override
+  String roadContactCompany(String company) {
+    return '$company ile iletişim';
+  }
+
+  @override
+  String roadMoreJobs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sizde $count iş daha var',
+      one: 'Sizde 1 iş daha var',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String roadSince(String time) {
+    return '$time itibarıyla';
+  }
+
+  @override
+  String get roadMarkDelivered => 'Şimdi teslim edildi olarak işaretlensin mi?';
+
+  @override
+  String get roadMarkDeliveredMessage =>
+      'Müşteriye paketinin teslim edildiği bildirilir.';
+
+  @override
+  String get roadRecenter => 'Tüm yolu göster';
+
+  @override
+  String get roadSignInTitle => 'Şirketlerinizle yoldasınız';
+
+  @override
+  String get roadPay => 'Ücretiniz';
+
+  @override
+  String get roadEarned => 'Kazandığınız';
+
+  @override
+  String get roadEarnedToday => 'Bugünkü kazanç';
+
+  @override
+  String get roadPayNote =>
+      'Ücretiniz şirketinizin belirlediği tutarlarla hesaplanır ve size şirketiniz öder. Nakit şirketinize aittir.';
 }

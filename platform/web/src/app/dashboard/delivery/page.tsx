@@ -161,6 +161,11 @@ export default async function DeliverySettingsPage({ searchParams }: { searchPar
               yallappFirebase: usesYallappFirebase(app),
               courierIconUrl: settings.courierIconAssetId ? `/api/v1/assets/${settings.courierIconAssetId}` : null,
               couriersWork: settings.courierApp === "yallapp_courier" ? "yallapp_courier" : "own",
+              courierPay: settings.courierPay?.kind ?? "none",
+              courierPayFixed: settings.courierPay?.kind === "fixed" ? money(settings.courierPay.cents) : "",
+              courierPayPercent: settings.courierPay?.kind === "percent" ? String(settings.courierPay.percent) : "",
+              courierPayBase: settings.courierPay?.kind === "distance" ? money(settings.courierPay.cents) : "",
+              courierPayPerKm: settings.courierPay?.kind === "distance" ? money(settings.courierPay.perKmCents) : "",
             }}
             hub={hub}
             food={

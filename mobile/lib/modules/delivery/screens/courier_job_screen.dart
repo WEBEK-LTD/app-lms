@@ -82,7 +82,7 @@ class _CourierJobScreenState extends ConsumerState<CourierJobScreen> {
     if (step == JobStep.failed) {
       note = await showDialog<String>(
         context: context,
-        builder: (_) => const _ReasonDialog(),
+        builder: (_) => const ReasonDialog(),
       );
       if (note == null || note.trim().isEmpty || !mounted) return;
     }
@@ -357,14 +357,15 @@ class _CourierJobScreenState extends ConsumerState<CourierJobScreen> {
   }
 }
 
-class _ReasonDialog extends StatefulWidget {
-  const _ReasonDialog();
+/// Why it couldn't be delivered (302: Yallapp Courier asks it too).
+class ReasonDialog extends StatefulWidget {
+  const ReasonDialog({super.key});
 
   @override
-  State<_ReasonDialog> createState() => _ReasonDialogState();
+  State<ReasonDialog> createState() => _ReasonDialogState();
 }
 
-class _ReasonDialogState extends State<_ReasonDialog> {
+class _ReasonDialogState extends State<ReasonDialog> {
   final _text = TextEditingController();
 
   @override

@@ -117,7 +117,7 @@ test("the two products side by side, and one period for both: Studio's cards wit
   await expect(app).toContainText("Your website or store, turned into an app.");
   await expect(studio.getByRole("heading", { level: 2, name: "Yallapp Studio" })).toBeVisible();
   await expect(studio).toContainText("Design your app freely and run everything from Yallapp.");
-  await expect(studio).toContainText("Free design");
+  await expect(studio).toContainText("Design freely");
   for (const screen of ["store-home", "academy-home"]) await expect(app.locator(`img[src*="${screen}"]`)).toBeVisible();
   for (const screen of ["food-delivery-sig-a-home-dark", "lamha-home"]) await expect(studio.locator(`img[src*="${screen}"]`)).toBeVisible();
   // 291.2 In dollars, Egypt included.
@@ -299,8 +299,12 @@ test("each product explained with real screens, how they differ, every feature i
   const faq = page.locator("[data-pricing-faq]");
   await expect(faq.getByRole("heading", { level: 2, name: "Questions, answered" })).toBeVisible();
   await expect(faq.getByRole("link", { name: "Talk to us on WhatsApp" })).toBeVisible();
-  await expect(faq.locator("details[data-faq]")).toHaveCount(4);
-  await expect(faq.locator('details[data-faq="lifetime"]')).toHaveAttribute("open", "");
+  await expect(faq.locator("details[data-faq]")).toHaveCount(7);
+  // 299.18 First how to pay, what happens at the plan's end and how to cancel.
+  await expect(faq.locator('details[data-faq="pay"]')).toHaveAttribute("open", "");
+  await expect(faq.locator('details[data-faq="pay"]')).toContainText("PayPal");
+  await expect(faq.locator('details[data-faq="ends"]')).toContainText("your app is paused");
+  await expect(faq.locator('details[data-faq="cancel"] a[href="/refund"]')).toHaveCount(1);
   await expect(faq.locator('details[data-faq="lifetime"]')).toContainText("One payment keeps this plan active for as long as Yallapp runs the service");
   const change = faq.locator('details[data-faq="change"]');
   await expect(change.getByText(/^Upgrade from your dashboard at any time/)).toBeHidden();

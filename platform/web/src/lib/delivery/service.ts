@@ -1,3 +1,4 @@
+import { agreedCourierPay, courierPayOf } from "./courier-pay";
 import { demoCourierPosition } from "../demo/courier";
 import { centsToDecimal, formatCents } from "../catalog/money";
 import type { Courier, DeliveryService, DeliverySettings, MapTilesSetting, PackageSize, Shipment, ShipmentPlace, ShipmentStage, ShipmentStatus } from "../data/types";
@@ -240,8 +241,41 @@ export function courierJson(courier: Courier, settings: DeliverySettings, delive
   };
 }
 
+/**
+ * 302 `CourierSummary`: the delivered shipments by the courier's own day (the
+ * phone's offset from UTC), newest first. Cash is what was to be collected at
+ * the drop-off, in the company's currency only.
+ */
+export function courierSummaryJson(shipments: Shipment[], input: { currency: string; offsetMinutes: number; days: number; now: Date; pays: boolean }) {
+  const dayOf = (at: Date) => new Date(at.getTime() + input.offsetMinutes * 60_000).toISOString().slice(0, 10);
+  const today = dayOf(input.now);
+  const first = dayOf(new Date(input.now.getTime() - (input.days - 1) * 86_400_000));
+  const days = new Map<string, { delivered: number; km: number; cents: number; earned: number }>();
+  for (const s of shipments) {
+    const at = s.timeline.findLast((x) => x.status === "delivered")?.at;
+    const date = dayOf(at ? new Date(at) : s.updatedAt);
+    if (date < first || date > today) continue;
+    const day = days.get(date) ?? { delivered: 0, km: 0, cents: 0, earned: 0 };
+    day.delivered += 1;
+    day.km += s.distanceKm ?? 0;
+    if (s.paymentMethod === "cash" && s.currency === input.currency) day.cents += s.priceCents;
+    if (s.currency === input.currency) day.earned += agreedCourierPay(s.timeline) ?? 0;
+    days.set(date, day);
+  }
+  return {
+    currency: input.currency,
+    today,
+    // 302.10 The company says what it pays, or said it for one of these.
+    pays: input.pays || [...days.values()].some((d) => d.earned > 0),
+    days: [...days.entries()]
+      .sort(([a], [b]) => (a < b ? 1 : -1))
+      .map(([date, d]) => ({ date, delivered: d.delivered, distance_km: Math.round(d.km * 10) / 10, collected: centsToDecimal(d.cents), earned: centsToDecimal(d.earned) })),
+  };
+}
+
 /** `CourierJob`: phone numbers only once the job is the courier's. */
-export function courierJobJson(shipment: Shipment, mine: boolean) {
+export function courierJobJson(shipment: Shipment, mine: boolean, settings: Pick<DeliverySettings, "courierPay">) {
+  const pay = courierPayOf(settings, shipment);
   const collect = shipment.paymentMethod === "cash" && shipment.paymentStatus === "unpaid" ? shipment.priceCents : 0;
   return {
     id: shipment.id,
@@ -257,6 +291,9 @@ export function courierJobJson(shipment: Shipment, mine: boolean) {
     recipient: { name: shipment.recipientName, phone: mine ? shipment.recipientPhone : null },
     collect: centsToDecimal(collect),
     collect_formatted: collect > 0 ? formatCents(collect, shipment.currency) : null,
+    // 302.10 What the company pays the courier; null when it doesn't say.
+    pay: pay === null ? null : centsToDecimal(pay),
+    currency: shipment.currency,
     created_at: shipment.createdAt.toISOString(),
     timeline: stagesJson(shipment.timeline),
   };

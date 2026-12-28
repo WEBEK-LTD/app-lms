@@ -7,6 +7,8 @@ export interface PhonesShown {
   phones: Pick<PhonesData, "contents" | "words" | "site">;
   /** The buyer's app's own entries, before the template's. */
   own: Pickable | null;
+  /** 174.6 The app's owner sees them: a code their shop doesn't have is marked a sample. */
+  ownCoupons?: boolean;
   /** The contents as the canvas reads them, each made once for all the phones that show it. */
   made: Map<string, Pickable>;
 }

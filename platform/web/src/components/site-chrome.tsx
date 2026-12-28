@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Icon } from "./icon";
 import { getContact } from "@/lib/contact";
 import { whatsappList } from "@/lib/contact-lines";
@@ -59,7 +60,8 @@ export function SiteHeader({
   return (
     // 154 `night`: the header in the dark of a night hero below it (the pricing page), its words and buttons as in dark mode (globals.css `.site-head-night`).
     <header data-site-theme="" className={`relative z-30 border-b ${white ? "border-line bg-white" : "border-line-soft"} ${night ? "site-head-night" : ""}`}>
-      <div className="mx-auto flex max-w-[1160px] items-center gap-4 px-4 py-3.5 sm:px-6 lg:gap-6">
+      {/* 299.3 Wider than the page's column on laptops: the menu and its buttons ran out of it, and at 1536 px the Turkish "Hemen başla" was cut by the screen's edge. */}
+      <div className="mx-auto flex max-w-[1240px] items-center gap-4 px-4 py-3.5 sm:px-6 xl:gap-6 min-[1400px]:max-w-[1360px]">
         <LogoLink href={localePath(lang, "/")} adaptive alt={m.logoHome} quiet={quietLogo} />
         {/* 281 The menu and buttons published in the site editor (Admin › Site editor › Header), else the ones in code; the logo is drawn first, as before. */}
         <HeaderNav current={current} lang={lang} doc={doc} />
@@ -92,6 +94,49 @@ function FooterHeading({ children }: { children: string }) {
 }
 
 const footerLink = "text-ivory no-underline hover:text-white hover:underline";
+
+/** 299.6 A footer column with more links than this stands under the others, its links side by side: as one column, Studio's 18 apps made the footer half as tall again. */
+const FOOTER_COLUMN_MAX = 12;
+
+/**
+ * 299.6 The footer's top: Yallapp's own block at the start, its two parts
+ * side by side on a tablet; the link columns beside it, two in a row on a
+ * phone and four from a tablet up; the contacts in one line under them (as
+ * a column they had wrapped under Yallapp's block, with the rest empty).
+ */
+const footerTop = {
+  row: "flex flex-col gap-10 lg:flex-row lg:gap-16",
+  brand: "grid content-start gap-6 sm:grid-cols-2 lg:w-[300px] lg:flex-none lg:grid-cols-1",
+  columns: "grid flex-1 grid-cols-2 content-start gap-x-6 gap-y-10 sm:grid-cols-4",
+  column: "flex min-w-0 flex-col gap-3 text-[15px]",
+  contacts: "col-span-full flex flex-col gap-3 text-[15px]",
+  contactList: "grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-[repeat(4,auto)] xl:grid-cols-4",
+} as const;
+
+/** The email beside the numbers. 299.13 On the narrowest phones it goes on under its "@", not past the page's edge. */
+function FooterEmail({ email }: { email: string }) {
+  const at = email.indexOf("@") + 1;
+  return (
+    <a href={`mailto:${email}`} className={`${footerLink} flex items-start gap-2`}>
+      <Icon name="mail" size={18} className="mt-0.5" />
+      <bdi dir="ltr" className="min-w-0">
+        {email.slice(0, at)}
+        <wbr />
+        {email.slice(at)}
+      </bdi>
+    </a>
+  );
+}
+
+/** 299.6 A long list of the footer's links, across its whole width. */
+function FooterWide({ name, heading, children, ...marks }: { name: string; heading: string; children: ReactNode; "data-se-id"?: string; "data-se-type"?: string }) {
+  return (
+    <nav aria-label={name} className="flex flex-col gap-4 border-t border-night-line pt-8 text-[15px]" {...marks}>
+      <FooterHeading>{heading}</FooterHeading>
+      <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-6">{children}</div>
+    </nav>
+  );
+}
 
 /** The footer's Product links in a language. */
 function productLinks(lang: Lang, m: Messages): { id: string; href: string; label: string }[] {
@@ -127,25 +172,27 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { f
     <>
     <footer className="on-dark bg-midnight text-night-text">
       <div className={`mx-auto flex max-w-[1160px] flex-col px-4 sm:px-6 ${full ? "gap-12 pt-16 pb-8" : "gap-10 pt-14 pb-8"}`}>
-        <div className="flex flex-wrap gap-x-16 gap-y-10">
-          <div className="flex flex-[2_1_280px] flex-col gap-4">
-            <div className="self-start">
-              <Logo height={36} reversed />
+        <div className={footerTop.row}>
+          <div className={footerTop.brand}>
+            <div className="flex flex-col gap-4">
+              <div className="self-start">
+                <Logo height={36} reversed />
+              </div>
+              <p className="m-0 max-w-[340px] text-[15px] leading-relaxed">{f.about}</p>
+              {/* 41 The five stores. */}
+              <StoreMarks stores={[...APP_STORES]} label={f.storesLabel} size={16} tone="dark" />
+              {full ? (
+                <WhatsAppLink
+                  lines={contact.lines}
+                  className="flex h-[46px] items-center gap-2 self-start rounded-[10px] bg-ivory px-[18px] text-[15px] font-bold text-midnight no-underline hover:bg-white hover:text-midnight"
+                >
+                  <WhatsAppMark size={20} />
+                  {f.whatsapp}
+                </WhatsAppLink>
+              ) : null}
             </div>
-            <p className="m-0 max-w-[340px] text-[15px] leading-relaxed">{f.about}</p>
-            {/* 41 The five stores. */}
-            <StoreMarks stores={[...APP_STORES]} label={f.storesLabel} size={16} tone="dark" />
-            {full ? (
-              <WhatsAppLink
-                lines={contact.lines}
-                className="flex h-[46px] items-center gap-2 self-start rounded-[10px] bg-ivory px-[18px] text-[15px] font-bold text-midnight no-underline hover:bg-white hover:text-midnight"
-              >
-                <WhatsAppMark size={20} />
-                {f.whatsapp}
-              </WhatsAppLink>
-            ) : null}
             {/* 203 Yallapp Business, the app for the owner and their team, on both stores. */}
-            <div className="flex flex-col gap-2.5 pt-2" data-footer-business-app="">
+            <div className="flex flex-col gap-2.5" data-footer-business-app="">
               <FooterHeading>{b.footerHeading}</FooterHeading>
               <span className="text-[14px]">{b.footerText}</span>
               <BusinessAppButtons labels={b} label={b.storesLabel} tone="night" size="sm" className="gap-2.5" />
@@ -155,79 +202,81 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { f
               </Link>
             </div>
           </div>
-          <nav aria-label={m.nav.product} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]">
-            <FooterHeading>{f.product}</FooterHeading>
-            {/* 124 Black Friday's page, 253 and New Year's, while the offer is on or about to start (Admin › Occasions). */}
-            {offers.map((offer) => (
-              <Link key={offer.href} href={offer.href} className={`${footerLink} flex items-center gap-1.5 font-bold`} data-occasion-link="">
-                <Icon name="local_offer" size={18} className="text-ember" />
-                {offer.label}
-              </Link>
-            ))}
-            {productLinks(lang, m).map((page) => (
-              <Link key={page.id} href={page.href} className={footerLink}>
-                {page.label}
-              </Link>
-            ))}
-          </nav>
-          <nav aria-label={m.nav.studioApps} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]">
-            <FooterHeading>{f.studioApps}</FooterHeading>
-            {storyLinksFor(lang, m.nav).map((page) => (
-              <Link key={page.id} href={page.href} className={footerLink}>
-                {page.label}
-              </Link>
-            ))}
-          </nav>
-          <nav aria-label={m.nav.resources} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]">
-            <FooterHeading>{f.resources}</FooterHeading>
-            <Link href={lp("/docs")} className={footerLink}>{f.documentation}</Link>
-            <Link href={lp("/docs/google-play")} className={footerLink}>{f.googlePlay}</Link>
-            <Link href={lp("/docs/app-store")} className={footerLink}>{f.appStore}</Link>
-            <Link href={lp("/docs/galaxy-store")} className={footerLink}>{f.galaxyStore}</Link>
-            <Link href={lp("/docs/huawei-appgallery")} className={footerLink}>{f.appGallery}</Link>
-            <Link href={lp("/docs/xiaomi-getapps")} className={footerLink}>{f.getApps}</Link>
-            <Link href={lp("/developers")} className={footerLink}>{m.nav.developers}</Link>
-            <Link href={lp("/faq")} className={footerLink}>{m.nav.faq}</Link>
-            <Link href={lp("/compare")} className={footerLink}>{COMPARE_TEXT[lang].nav}</Link>
-          </nav>
-          <nav aria-label={lang === "en" ? "Account" : f.account} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]">
-            <FooterHeading>{f.account}</FooterHeading>
-            <AccountLink href={lp("/sign-in")} signedIn={f.yourDashboard} className={footerLink}>
-              {m.nav.signIn}
-            </AccountLink>
-            <AccountLink href={lp("/sign-up")} signedIn={null} className={footerLink}>
-              {f.createAccount}
-            </AccountLink>
-            <Link href={lp("/contact")} className={footerLink}>{m.nav.contact}</Link>
-            <Link href={lp("/resellers")} className={footerLink}>{f.resellers}</Link>
-          </nav>
-          <nav aria-label={lang === "en" ? "Legal" : f.legal} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]">
-            <FooterHeading>{f.legal}</FooterHeading>
-            <Link href={lp("/terms")} className={footerLink}>{f.terms}</Link>
-            <Link href={lp("/privacy")} className={footerLink}>{f.privacy}</Link>
-            <Link href={lp("/refund")} className={footerLink}>{f.refund}</Link>
-            <Link href={lp("/delete-account")} className={footerLink}>{f.deleteAccount}</Link>
-          </nav>
-          {full ? (
-            <div className="flex flex-[1_1_180px] flex-col gap-3 text-[15px]">
-              <FooterHeading>{f.contact}</FooterHeading>
-              {/* 72, 294 The support numbers, each with where it's for. */}
-              {whatsappList(contact.lines, m.common, lang).map((line) => (
-                <a key={line.region} href={line.url} className={`${footerLink} flex items-start gap-2`} data-whatsapp={line.region}>
-                  <WhatsAppMark size={18} className="mt-0.5" />
-                  <span className="flex flex-col">
-                    <bdi dir="ltr">{line.display}</bdi>
-                    <span className="text-[13px] text-night-text/80">{line.label}</span>
-                  </span>
-                </a>
+          <div className={footerTop.columns}>
+            <nav aria-label={m.nav.product} className={footerTop.column}>
+              <FooterHeading>{f.product}</FooterHeading>
+              {/* 124 Black Friday's page, 253 and New Year's, while the offer is on or about to start (Admin › Occasions). */}
+              {offers.map((offer) => (
+                <Link key={offer.href} href={offer.href} className={`${footerLink} flex items-center gap-1.5 font-bold`} data-occasion-link="">
+                  <Icon name="local_offer" size={18} className="text-ember" />
+                  {offer.label}
+                </Link>
               ))}
-              <a href={`mailto:${contact.email}`} className={`${footerLink} flex items-center gap-2`}>
-                <Icon name="mail" size={18} />
-                {contact.email}
-              </a>
-            </div>
-          ) : null}
+              {productLinks(lang, m).map((page) => (
+                <Link key={page.id} href={page.href} className={footerLink}>
+                  {page.label}
+                </Link>
+              ))}
+            </nav>
+            <nav aria-label={m.nav.resources} className={footerTop.column}>
+              <FooterHeading>{f.resources}</FooterHeading>
+              <Link href={lp("/docs")} className={footerLink}>{f.documentation}</Link>
+              <Link href={lp("/docs/google-play")} className={footerLink}>{f.googlePlay}</Link>
+              <Link href={lp("/docs/app-store")} className={footerLink}>{f.appStore}</Link>
+              <Link href={lp("/docs/galaxy-store")} className={footerLink}>{f.galaxyStore}</Link>
+              <Link href={lp("/docs/huawei-appgallery")} className={footerLink}>{f.appGallery}</Link>
+              <Link href={lp("/docs/xiaomi-getapps")} className={footerLink}>{f.getApps}</Link>
+              <Link href={lp("/developers")} className={footerLink}>{m.nav.developers}</Link>
+              <Link href={lp("/faq")} className={footerLink}>{m.nav.faq}</Link>
+              <Link href={lp("/compare")} className={footerLink}>{COMPARE_TEXT[lang].nav}</Link>
+              {/* 299.5 Which of the two kinds of app to pick: the page was in no menu. */}
+              <Link href={lp("/compare/regular-vs-studio")} className={footerLink}>{m.nav.duo}</Link>
+            </nav>
+            <nav aria-label={lang === "en" ? "Account" : f.account} className={footerTop.column}>
+              <FooterHeading>{f.account}</FooterHeading>
+              <AccountLink href={lp("/sign-in")} signedIn={f.yourDashboard} className={footerLink}>
+                {m.nav.signIn}
+              </AccountLink>
+              <AccountLink href={lp("/sign-up")} signedIn={null} className={footerLink}>
+                {f.createAccount}
+              </AccountLink>
+              <Link href={lp("/contact")} className={footerLink}>{m.nav.contact}</Link>
+              <Link href={lp("/resellers")} className={footerLink}>{f.resellers}</Link>
+            </nav>
+            <nav aria-label={lang === "en" ? "Legal" : f.legal} className={footerTop.column}>
+              <FooterHeading>{f.legal}</FooterHeading>
+              <Link href={lp("/terms")} className={footerLink}>{f.terms}</Link>
+              <Link href={lp("/privacy")} className={footerLink}>{f.privacy}</Link>
+              <Link href={lp("/refund")} className={footerLink}>{f.refund}</Link>
+              <Link href={lp("/delete-account")} className={footerLink}>{f.deleteAccount}</Link>
+            </nav>
+            {full ? (
+              <div className={footerTop.contacts}>
+                <FooterHeading>{f.contact}</FooterHeading>
+                <div className={footerTop.contactList}>
+                  {/* 72, 294 The support numbers, each with where it's for. */}
+                  {whatsappList(contact.lines, m.common, lang).map((line) => (
+                    <a key={line.region} href={line.url} className={`${footerLink} flex items-start gap-2`} data-whatsapp={line.region}>
+                      <WhatsAppMark size={18} className="mt-0.5" />
+                      <span className="flex flex-col">
+                        <bdi dir="ltr">{line.display}</bdi>
+                        <span className="text-[13px] text-night-text/80">{line.label}</span>
+                      </span>
+                    </a>
+                  ))}
+                  <FooterEmail email={contact.email} />
+                </div>
+              </div>
+            ) : null}
+          </div>
         </div>
+        <FooterWide name={m.nav.studioApps} heading={f.studioApps}>
+          {storyLinksFor(lang, m.nav).map((page) => (
+            <Link key={page.id} href={page.href} className={footerLink}>
+              {page.label}
+            </Link>
+          ))}
+        </FooterWide>
         {/* 55 The same page in English, Arabic and Turkish. */}
         <LanguageList lang={lang} labels={languageLabels(lang)} tone="dark" className="text-[15px]" />
         <div className="flex flex-wrap justify-between gap-3 border-t border-night-line pt-6 text-sm">
@@ -283,7 +332,7 @@ function FooterLink({ lang, link, label, signedIn }: { lang: Lang; link: string;
   return <Link href={href} className={footerLink}>{label}</Link>;
 }
 
-/** 281 The footer from its site editor document: its columns in their order, with what is data-driven (the stores, the WhatsApp number, the offers, the company line) as in code. */
+/** 281 The footer from its site editor document: its columns in their order (299.6 Yallapp's own block at the start, a long list under them), with what is data-driven (the stores, the WhatsApp number, the offers, the company line) as in code. */
 async function FooterFromDoc({ doc, full, lang, editing }: { doc: SiteDocument; full: boolean; lang: Lang; editing: boolean }) {
   const [contact, blackFriday, newYear] = await Promise.all([getContact(), blackFridayLink(lang), newYearLink(lang)]);
   const offers = [blackFriday, newYear].filter((o): o is NonNullable<typeof o> => o !== null);
@@ -295,28 +344,31 @@ async function FooterFromDoc({ doc, full, lang, editing }: { doc: SiteDocument; 
   const brand = doc.sections.find((s) => s.type === "footerBrand");
   const text = (field: string, fallback: string) => (brand ? partText(brand.content, lang, field) : fallback);
   const lines = doc.sections.filter((s) => s.type === "footerLine");
+  const isWide = (section: SiteSection) => section.type === "footerColumn" && section.items.length > FOOTER_COLUMN_MAX;
   const column = (section: SiteSection) => {
     const c = section.content;
     const t = (field: string) => partText(c, lang, field);
     switch (section.type) {
       case "footerBrand":
         return (
-          <div key={section.id} className="flex flex-[2_1_280px] flex-col gap-4" {...marks(section)}>
-            <div className="self-start">
-              <Logo height={36} reversed />
+          <div key={section.id} className={footerTop.brand} {...marks(section)}>
+            <div className="flex flex-col gap-4">
+              <div className="self-start">
+                <Logo height={36} reversed />
+              </div>
+              <p className="m-0 max-w-[340px] text-[15px] leading-relaxed">{t("about")}</p>
+              <StoreMarks stores={[...APP_STORES]} label={f.storesLabel} size={16} tone="dark" />
+              {full ? (
+                <WhatsAppLink
+                  lines={contact.lines}
+                  className="flex h-[46px] items-center gap-2 self-start rounded-[10px] bg-ivory px-[18px] text-[15px] font-bold text-midnight no-underline hover:bg-white hover:text-midnight"
+                >
+                  <WhatsAppMark size={20} />
+                  {t("whatsapp")}
+                </WhatsAppLink>
+              ) : null}
             </div>
-            <p className="m-0 max-w-[340px] text-[15px] leading-relaxed">{t("about")}</p>
-            <StoreMarks stores={[...APP_STORES]} label={f.storesLabel} size={16} tone="dark" />
-            {full ? (
-              <WhatsAppLink
-                lines={contact.lines}
-                className="flex h-[46px] items-center gap-2 self-start rounded-[10px] bg-ivory px-[18px] text-[15px] font-bold text-midnight no-underline hover:bg-white hover:text-midnight"
-              >
-                <WhatsAppMark size={20} />
-                {t("whatsapp")}
-              </WhatsAppLink>
-            ) : null}
-            <div className="flex flex-col gap-2.5 pt-2" data-footer-business-app="">
+            <div className="flex flex-col gap-2.5" data-footer-business-app="">
               <FooterHeading>{t("businessHeading")}</FooterHeading>
               <span className="text-[14px]">{t("businessText")}</span>
               <BusinessAppButtons labels={b} label={b.storesLabel} tone="night" size="sm" className="gap-2.5" />
@@ -328,7 +380,7 @@ async function FooterFromDoc({ doc, full, lang, editing }: { doc: SiteDocument; 
         );
       case "footerColumn":
         return (
-          <nav key={section.id} aria-label={t("name") || t("heading")} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]" {...marks(section)}>
+          <nav key={section.id} aria-label={t("name") || t("heading")} className={footerTop.column} {...marks(section)}>
             <FooterHeading>{t("heading")}</FooterHeading>
             {partValue(c, "en", "offers") === "yes"
               ? offers.map((offer) => (
@@ -345,26 +397,25 @@ async function FooterFromDoc({ doc, full, lang, editing }: { doc: SiteDocument; 
         );
       case "footerContact":
         return full ? (
-          <div key={section.id} className="flex flex-[1_1_180px] flex-col gap-3 text-[15px]" {...marks(section)}>
+          <div key={section.id} className={footerTop.contacts} {...marks(section)}>
             <FooterHeading>{t("heading")}</FooterHeading>
-            {whatsappList(contact.lines, m.common, lang).map((line) => (
-              <a key={line.region} href={line.url} className={`${footerLink} flex items-start gap-2`} data-whatsapp={line.region}>
-                <WhatsAppMark size={18} className="mt-0.5" />
-                <span className="flex flex-col">
-                  <bdi dir="ltr">{line.display}</bdi>
-                  <span className="text-[13px] text-night-text/80">{line.label}</span>
-                </span>
-              </a>
-            ))}
-            <a href={`mailto:${contact.email}`} className={`${footerLink} flex items-center gap-2`}>
-              <Icon name="mail" size={18} />
-              {contact.email}
-            </a>
+            <div className={footerTop.contactList}>
+              {whatsappList(contact.lines, m.common, lang).map((line) => (
+                <a key={line.region} href={line.url} className={`${footerLink} flex items-start gap-2`} data-whatsapp={line.region}>
+                  <WhatsAppMark size={18} className="mt-0.5" />
+                  <span className="flex flex-col">
+                    <bdi dir="ltr">{line.display}</bdi>
+                    <span className="text-[13px] text-night-text/80">{line.label}</span>
+                  </span>
+                </a>
+              ))}
+              <FooterEmail email={contact.email} />
+            </div>
           </div>
         ) : null;
       case "footerSocial":
         return (
-          <nav key={section.id} aria-label={t("heading")} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]" data-footer-social="" {...marks(section)}>
+          <nav key={section.id} aria-label={t("heading")} className={footerTop.column} data-footer-social="" {...marks(section)}>
             <FooterHeading>{t("heading")}</FooterHeading>
             {section.items.map((item) => {
               const network = partValue(item.content, "en", "network");
@@ -388,7 +439,17 @@ async function FooterFromDoc({ doc, full, lang, editing }: { doc: SiteDocument; 
     <>
     <footer className="on-dark bg-midnight text-night-text">
       <div className={`mx-auto flex max-w-[1160px] flex-col px-4 sm:px-6 ${full ? "gap-12 pt-16 pb-8" : "gap-10 pt-14 pb-8"}`}>
-        <div className="flex flex-wrap gap-x-16 gap-y-10">{doc.sections.map(column)}</div>
+        <div className={footerTop.row}>
+          {doc.sections.filter((section) => section.type === "footerBrand").map(column)}
+          <div className={footerTop.columns}>{doc.sections.filter((section) => section.type !== "footerBrand" && !isWide(section)).map(column)}</div>
+        </div>
+        {doc.sections.filter(isWide).map((section) => (
+          <FooterWide key={section.id} name={partText(section.content, lang, "name") || partText(section.content, lang, "heading")} heading={partText(section.content, lang, "heading")} {...marks(section)}>
+            {section.items.map((item) => (
+              <FooterLink key={item.id} lang={lang} link={partValue(item.content, lang, "link")} label={partText(item.content, lang, "label")} signedIn={f.yourDashboard} />
+            ))}
+          </FooterWide>
+        ))}
         {lines.length ? (
           <div className="flex flex-col gap-2 text-[15px]">
             {lines.map((line) => {

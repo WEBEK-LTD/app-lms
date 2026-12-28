@@ -194,12 +194,12 @@ describe.skipIf(!url)("92 agencies on MySQL", () => {
     await store.addMailContacts([cafe, waiter, lead].map((email) => contactOf({ email, name: "", company: null, lang: "en", country: null, tags: [run] }, { source: "customer", sourceNote: null, addedBy: "team@mysql.test", now: NOW })));
     const later = new Date(NOW.getTime() + 60_000);
     try {
-      // As many newer accounts as the list of accounts has: the cafe isn't on it any more.
+      // As many newer accounts as one round of the list reads: the cafe comes in the next round (297.1), and is still left out below.
       for (let i = 0; i < 500; i++) {
         const user = await store.createUser({ email: `newer-${i}-${run}@mysql.test`, name: "Newer", passwordHash: null, now: later });
         await store.createClient({ userId: user.id, whatsapp: "+201001234567", siteUrl: "", now: later });
       }
-      expect((await store.listClients({ filter: "all", now: later })).map((row) => row.client.id)).not.toContain(client.id);
+      expect((await store.listClients({ filter: "all", now: later })).map((row) => row.client.id)).toContain(client.id);
       const { people, agencies } = await resolveAudience(store, cleanAudience({ people: "contacts", contactTags: [run] }), { now: later, baseUrl: "https://yallapp.test" });
       expect({ emails: people.map((p) => p.email), agencies }).toEqual({ emails: [lead], agencies: 2 });
       // Its own account is still read whole when a campaign's round asks for it.

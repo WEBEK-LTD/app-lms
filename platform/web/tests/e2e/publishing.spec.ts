@@ -153,7 +153,11 @@ test("the client works through the checklist and the listing details", async () 
   // 283.9 Our team publishes it, so our team connects Google Play too: nothing for the client to make or upload.
   const auto = own.getByRole("region", { name: "Automatic updates on Google Play" });
   await expect(auto).toHaveAttribute("data-play-auto", "team");
-  await expect(auto).toContainText("Nothing for you to do.");
+  await expect(auto).toContainText("Add our email above to your Google Play account; the rest is on us.");
+  // 283.13 The email to invite, on its own card, before the steps.
+  const invite = own.getByRole("region", { name: "The email to add in Google Play" });
+  await expect(invite.getByText(teamEmail, { exact: true })).toBeVisible();
+  await expect(invite.getByRole("button", { name: "Copy" })).toBeVisible();
   await expect(auto.locator("form")).toHaveCount(0);
 
   for (const title of ["Create your Google Play developer account", "Invite our team to Google Play Console", "Join the Apple Developer Program", "Invite our team to App Store Connect"]) {

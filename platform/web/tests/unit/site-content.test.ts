@@ -6,8 +6,10 @@ import { PRIVACY } from "@/content/legal";
 import { fillValues, headingId, inlineText, markdownToHtml, parseInline, parseMarkdown, safeHref } from "@/lib/content/markdown";
 import { CONTENT_PAGES, contentPage, contentWith, faqMarkdown, parseFaq, parseGuide, readContentForm, titleWithWords } from "@/lib/content/site";
 import { LOCALIZED } from "@/content/localized";
+import { compareParams } from "@/lib/compare";
 import { MemoryStore } from "@/lib/data/memory";
-import { APP_SCREENS, COMPARISON, DASHBOARD_SCREENS, FAQ, FEATURE_GROUPS, INTEGRATION_GROUPS, screenSrc, SOLUTIONS, WEBP_SCREENS } from "@/lib/marketing";
+import { LANGS, type Lang } from "@/i18n/config";
+import { APP_SCREENS, COMPARISON, DASHBOARD_SCREENS, dashboardSrc, FAQ, FEATURE_GROUPS, INTEGRATION_GROUPS, screenFor, screenSrc, SOLUTIONS, WEBP_SCREENS, type AppScreen, type DashboardScreen } from "@/lib/marketing";
 import { NOW } from "./helpers";
 
 describe("website content Markdown", () => {
@@ -173,6 +175,7 @@ describe("website content pages", () => {
       if (pathname === "/developers/openapi.yaml") return true;
       if (pathname!.startsWith("/docs/")) return Boolean(docBySlug(pathname!.slice(6)));
       if (pathname!.startsWith("/solutions/")) return SOLUTIONS.some((s) => `/solutions/${s.id}` === pathname);
+      if (pathname!.startsWith("/compare/")) return compareParams().some((p) => `/compare/${p.name}` === pathname);
       return routes.has(pathname!) || pathname!.startsWith("/dashboard");
     };
     const links = (source: string) => [...source.matchAll(/\]\((\/[^)\s]*)\)/g)].map((m) => m[1]!);
@@ -190,8 +193,17 @@ describe("website content pages", () => {
     const screens = new Set(readdirSync(path.resolve(__dirname, "../../public/screens")));
     // 260.8 Each as the frames load it (a few as small WebP pictures).
     const file = (name: string) => screenSrc(name).replace("/screens/", "");
-    for (const name of [...APP_SCREENS, ...DASHBOARD_SCREENS]) expect(screens.has(file(name)), name).toBe(true);
-    for (const group of FEATURE_GROUPS) for (const s of group.screens) expect(screens.has(file(s)), s).toBe(true);
+    for (const name of APP_SCREENS) expect(screens.has(file(name)), name).toBe(true);
+    // 299.14 The dashboard's in each language of the site, and an Arabic page's app pictures.
+    const ships = (name: AppScreen | DashboardScreen, lang: Lang) => {
+      const dashboard = DASHBOARD_SCREENS.find((screen) => screen === name);
+      const own = dashboard ? dashboardSrc(dashboard, lang).replace("/screens/", "") : file(screenFor(name as AppScreen, lang));
+      expect(screens.has(own), own).toBe(true);
+    };
+    for (const lang of LANGS) {
+      for (const name of [...APP_SCREENS, ...DASHBOARD_SCREENS]) ships(name, lang);
+      for (const group of FEATURE_GROUPS) for (const name of group.screens) ships(name, lang);
+    }
     for (const name of WEBP_SCREENS) {
       expect(APP_SCREENS as readonly string[], name).toContain(name);
       expect(screenSrc(name), name).toBe(`/screens/${name}.webp`);
@@ -223,8 +235,12 @@ describe("website content pages", () => {
       errors: { title: "Enter the title.", body: "HTML isn't allowed. Use Markdown for bold text and links." },
     });
     expect(readContentForm(privacy, { title: "T", updated: "x", body: "Hello {{name}}" })).toMatchObject({ ok: false, errors: { body: "{{name}} isn't a value this page can show." } });
-    // Contact values are for the legal pages only.
+    // Contact values are for the legal pages and (299.7) the FAQ's answers only.
     expect(readContentForm(contentPage("home")!, { ...contentPage("home")!.defaults, title: "{{contact_email}}" })).toMatchObject({ ok: false });
+    const faq = (fields: Record<string, string>) => readContentForm(contentPage("faq")!, { ...contentPage("faq")!.defaults, ...fields });
+    expect(faq({ entries: "## Help\n\n### How?\n\n[{{contact_whatsapp}}]({{contact_whatsapp_url}})" }).ok).toBe(true);
+    expect(faq({ entries: "## Help\n\n### How?\n\nHello {{name}}" })).toMatchObject({ ok: false, errors: { entries: "{{name}} isn't a value this page can show." } });
+    expect(faq({ intro: "Write to {{contact_email}}" })).toMatchObject({ ok: false, errors: { intro: "{{contact_email}} isn't a value this page can show." } });
     expect(readContentForm(contentPage("faq")!, { ...contentPage("faq")!.defaults, entries: "Just text" })).toMatchObject({
       ok: false,
       errors: { entries: "Add at least one ## group with a ### question." },

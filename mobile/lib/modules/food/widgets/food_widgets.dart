@@ -321,7 +321,8 @@ class RestaurantTile extends StatelessWidget {
                       ],
                       Expanded(
                         child: Text(
-                          facts.join(' · '),
+                          // 299.15 The dot never starts the second line.
+                          facts.join('\u00A0· '),
                           // 110 Two lines on a small phone, so the delivery
                           // fee isn't cut off.
                           maxLines: 2,
@@ -384,7 +385,12 @@ class FoodOrderTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Flexible(child: FoodStatusChip(status: order.status)),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: FoodStatusChip(status: order.status),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 6),
@@ -432,18 +438,21 @@ class RestaurantOrderTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text(
-                  order.reference,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: p.text,
-                  ),
+              Text(
+                order.reference,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: p.text,
                 ),
               ),
               const SizedBox(width: 8),
-              Flexible(child: FoodStatusChip(status: order.status)),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: FoodStatusChip(status: order.status),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 6),

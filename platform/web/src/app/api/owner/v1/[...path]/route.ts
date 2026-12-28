@@ -72,7 +72,7 @@ function download(file: { name: string; type: string; content: Buffer }): Respon
   return new Response(new Uint8Array(file.content), {
     headers: {
       "content-type": "application/octet-stream",
-      "content-disposition": `attachment; filename*=UTF-8''${encodeURIComponent(file.name).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)}`,
+      "content-disposition": `attachment; filename*=UTF-8''${encodeURIComponent(file.name.toWellFormed()).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)}`,
       "content-length": String(file.content.length),
       "x-content-type-options": "nosniff",
       "content-security-policy": "default-src 'none'; sandbox",

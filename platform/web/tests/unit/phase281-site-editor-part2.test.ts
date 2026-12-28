@@ -124,17 +124,17 @@ describe("281 the pages with the header and footer", () => {
   // Each page's HTML with nothing published, as it was before part 2 (the same mocks and day); the home page's are part 1's.
   // 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
   const BEFORE: Record<string, string> = {
-    "home-en": "d3c75349e36f3473ddfa6588e3b8f859e675bad4d377d72e190e9af1de0ecfbb",
-    "home-ar": "1e483d22d6aa7e79d15de30a00f431a7c6f029702900c892e5007f97670537dc",
-    "home-tr": "36690ecfd096989937fb2e62ff9df62ef9c9ee68f86d865cff7c442c7267b576",
-    "features-en": "48184e0818fc74be5748a76c16706a127d527222e234b4f0ad4bef9d6850d334",
-    "features-ar": "8d30830732caf680c9d765b57748af1b735eadfe53fabf87c8f8215cc9a10526",
-    "features-tr": "87d332b4c4f8a994a823addc2a62efeec295e5de2f98dc4500561c53078c58d1",
-    "faq-en": "af53c75363e346d15337eef726684c6700073b9b9575ea20dff639e3b0351828",
-    "faq-ar": "fc85b746e1e1e484b48f329ed8b72e6ac08d9e7e11c6b6f985c6ff694ac03d03",
-    "faq-tr": "57240329c38d599ef3bc1d77e3f7b0d053829716c14b6a5cf9838c8a2b5a6139",
+    "home-en": "edec0c6e87ef8d44459cd1f072a039c98efefa6fe6d30d716d4f28a674975afa",
+    "home-ar": "e79604bc81c0fc78e4ede59a49c4b4d7d9e8d5b9a1844e3a81b65886fd671304",
+    "home-tr": "c17acdb4831c1b26aa3b54281c2706faa9e64530b333422c46340cebba901863",
+    "features-en": "c1ac98eb68f435f16f3cb62c9537d4978a02c70bdbd5af09cacbffda9fce00e4",
+    "features-ar": "f334ad1088e096f049e721c6e0dafb39be96cccf4b8ff0ecb11448e13f6b9161",
+    "features-tr": "1443052bf56d397fe1b93194f72ec3c0737ea9dab8bb99f0f1e57262d50d59e4",
+    "faq-en": "9ab55edef93cbc222909393b90ad0c558dc8922a57c266214ac1c245a9717242",
+    "faq-ar": "ea2bbd63cbcb9c5a9b81af3866d5af4bf77ce40629c5492abbf715b894aa54ab",
+    "faq-tr": "fd5f9a11476123028c6a79d5a38b7d8aea73322ca59fed7171bcbc65028ab169",
     // The root's "page not found": the short footer.
-    notFound: "90c5e42e9bfb3362f1f988c87a68684af39ae84ef32d30d949f064f600ac8d22",
+    notFound: "10da23af745179e95ef0ab451ce5c65a2941aa885f3db774db3c2540005c8a05",
   };
   const pages = async () => {
     const out: Record<string, string> = {};

@@ -198,7 +198,7 @@ export const tr: Messages = {
   showLinks: "Bu bağlantıları sayfamda göster",
   save: "Kaydet",
   seePage: "Sayfamı gör",
-  pageNotYet: "Sayfanız şablonlarınızdan biri yayımlandığında açılır.",
+  pageNotYet: "Sayfanız şablonlarınızdan biri yayınlandığında açılır.",
   reviewNone: "Bir fotoğraf ve hakkınızda bir satır ekleyin: ekibimiz bunlara görünmeden önce bir kez bakar.",
   reviewPending: "Ekibimiz fotoğrafınıza ve hakkınızdaki satıra bakıyor. Onaylanana kadar sayfanızda baş harfleriniz görünür, satır görünmez.",
   reviewApproved: "Fotoğrafınız ve hakkınızdaki satır onaylandı. Değişiklikler hemen görünür.",

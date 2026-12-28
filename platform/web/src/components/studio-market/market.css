@@ -718,10 +718,10 @@
       border-radius: 26px;
       background: linear-gradient(180deg, var(--mk-glass2), var(--mk-glass));
       border: 1px solid var(--mk-glass-b);
+      /* 299.11 Not clipped (the stage clips its phone): inside a round clip a phone with a glass bar loses its own round corners. */
       box-shadow:
         inset 0 1px 0 var(--mk-glass-hi),
         0 30px 60px -40px rgba(0, 0, 0, 0.9);
-      overflow: hidden;
       transition:
         transform 0.3s ease,
         box-shadow 0.3s ease,
@@ -1113,6 +1113,56 @@
         inset 0 0 0 2.5px #0a0a0c,
         0 2px 4px rgba(0, 0, 0, 0.4),
         0 50px 90px -30px rgba(0, 0, 0, 0.9);
+    }
+  }
+}
+/*
+ * 299.11 Two cards side by side on a phone (a search's, a designer's): the
+ * phone smaller on a lower stage, and the name in full. Outside the layers:
+ * it has to win over the cards' own sizes by night and the name's utilities.
+ */
+@media (max-width: 639px) {
+  .mk-cards-two {
+    .mk-card-stage {
+      height: 204px;
+      padding-top: 34px;
+    }
+    /* `scale`, so the tilt on hover (a transform) keeps it small. */
+    .mk-card-phone {
+      scale: 0.64;
+      transform-origin: 50% 0;
+    }
+    .mk-card-tags {
+      top: 8px;
+      inset-inline-start: 8px;
+      gap: 4px;
+    }
+    .mk-pill {
+      height: 22px;
+      padding-inline: 8px;
+      font-size: 11px;
+    }
+    .mk-card-hover {
+      display: none;
+    }
+    .mk-card-cap {
+      @variant in-dark {
+        padding: 12px 12px 14px;
+      }
+    }
+    .mk-card-name {
+      font-size: 16px;
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .mk-card-by {
+      gap: 6px;
+      letter-spacing: 0.02em;
+    }
+    [data-rating] {
+      flex-wrap: wrap;
     }
   }
 }

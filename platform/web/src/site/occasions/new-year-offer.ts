@@ -7,6 +7,7 @@ import { localePath } from "@/i18n/paths";
 import { lifetimeTeamPriced, newOccasion } from "@/lib/occasions";
 import { mainPeriodOf, planPriceOf, type PlanInfo, type PriceView } from "@/lib/plans";
 import { providerTakes } from "@/lib/payments/provider";
+import type { ShownChoices } from "./new-year-types";
 import { dayText } from "./offer";
 
 /**
@@ -78,6 +79,11 @@ export function bundlePrices(plan: PlanInfo | null, occasion: OccasionRecord, vi
       ? bundlePrice(plan, "lifetime", occasion.lifetimePercent, occasion.lifetimeCouponCode, view, provider)
       : null;
   return [yearly, lifetime].filter((p): p is BundlePrice => p !== null);
+}
+
+/** 299.8 What the page's words speak of: both choices, or the only one shown (a year, the offer's first, while none has a price). */
+export function shownChoices(prices: readonly Pick<BundlePrice, "key">[]): ShownChoices {
+  return prices.length > 1 ? "both" : (prices[0]?.key ?? "12");
 }
 
 /** "EGP 2,400" saved: the difference between the two shown prices. */

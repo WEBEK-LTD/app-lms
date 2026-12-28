@@ -146,7 +146,8 @@ export const docData = cache(async (lang: Lang, slug: string) => {
   const [text, groups] = await Promise.all([getSiteContent(article.key, lang), docsNavGroups(lang)]);
   const doc = parseGuide(text.body!);
   const here = localePath(lang, `/docs/${article.slug}`);
-  const links = groups.flatMap((g) => g.links).filter((l) => l.href.startsWith(localePath(lang, "/docs/")));
+  // 299.9 The language's own "/ar/docs/…": localePath leaves a path that ends with a slash as it is.
+  const links = groups.flatMap((g) => g.links).filter((l) => l.href.startsWith(`${localePath(lang, "/docs")}/`));
   const index = links.findIndex((l) => l.href === here);
   const previous = index > 0 ? links[index - 1] : null;
   const next = index >= 0 && index < links.length - 1 ? links[index + 1] : null;
@@ -177,7 +178,7 @@ function DocFigures({ screens, lang }: { screens: (AppScreen | DashboardScreen)[
   return (
     <div className="flex flex-col gap-5 rounded-[18px] bg-sand p-4 sm:p-6" data-doc-figures="">
       {pages.map((screen) => (
-        <BrowserFrame key={screen} screen={screen} path={DASHBOARD_PATHS[screen]} alt={alt[screen]} />
+        <BrowserFrame key={screen} screen={screen} lang={lang} path={DASHBOARD_PATHS[screen]} alt={alt[screen]} />
       ))}
       {phones.length ? (
         <div className="flex flex-wrap justify-center gap-4">

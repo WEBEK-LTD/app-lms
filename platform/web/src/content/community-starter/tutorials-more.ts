@@ -279,7 +279,7 @@ Studio'nun demoları arasından Rawaq Academy'yi seçin ve **Bu uygulamayla baş
 
 ## 2. Projenizde neler var
 
-Genel bakış projenin türünü söyler: web sitesi olmayan, çok eğitmenli bir akademi. **Akademiniz** altında menüde **Kurslar**, **Paketler**, **Eğitmenler**, **İncelenecek kurslar**, **Eğitmen dökümleri**, Sorular, Değerlendirmeler ve **Siparişler** bulunur; öğrencileriniz **Öğrenciler** altındadır. Demonun eğitmenleri ve kursları örnek kayıtlardır: kendi kayıtlarınız girince **Tüm örnek verileri kaldır** onları kaldırır. Çok eğitmenli akademiler henüz planınızda yoksa her şeyi yine de hazırlayabilirsiniz; plana dahil olduklarında uygulama eğitmenlerini gösterir.
+Genel bakış projenin türünü söyler: web sitesi olmayan, çok eğitmenli bir akademi. **Akademiniz** altında menüde **Kurslar**, **Paketler**, **Eğitmenler**, **İncelenecek kurslar**, **Eğitmen dökümleri**, Sorular, Değerlendirmeler ve **Siparişler** bulunur; öğrencileriniz **Öğrenciler** altındadır. Demonun eğitmenleri ve kursları örnek kayıtlardır: kendi kayıtlarınız girince **Tüm örnek verileri kaldır** onları kaldırır. Çok eğitmenli akademiler henüz Yallapp paketinizde yoksa her şeyi yine de hazırlayabilirsiniz; pakete dahil olduklarında uygulama eğitmenlerini gösterir.
 
 ![Projeye genel bakış](/community/starter/teachers-project.jpg)
 
@@ -459,7 +459,7 @@ Bir otelin sayfasında her oda türü için **Oda ekle**'yi seçin: büyüklüğ
 
 ![Seyahat ayarları](/community/starter/travel-travel-settings.jpg)
 
-Seyahat, Studio'nun planlarında plan plan seçilir: her şeyi önceden hazırlayabilirsiniz, seyahat planınıza dahil olduğunda uygulama rezervasyon almaya başlar. Bir otelin kendi rezervasyon sistemini ya da canlı bir uçuş sağlayıcısını bağlamak yakında geliyor.
+Seyahat, Studio'nun paketlerinde paketten pakete değişir: her şeyi önceden hazırlayabilirsiniz, seyahat paketinize dahil olduğunda uygulama rezervasyon almaya başlar. Bir otelin kendi rezervasyon sistemini ya da canlı bir uçuş sağlayıcısını bağlamak yakında geliyor.
 
 Rehberler: [Seyahat: oteller ve uçuşlar](/docs/travel), [Yallapp Studio](/docs/yallapp-studio) ve [Hazır bölümler, şablonlar ve Studio'nun demoları](/docs/studio-templates).`,
     },
@@ -657,7 +657,7 @@ On the start page for Studio, or in Studio's **New project**, **Shops by type** 
 - **Beauty & care**: Cosmetics (Velours).
 - **Home & living**: Furniture (Rukn), Home decor (Sakan) and Crochet & handmade (Ghurza).
 - **Kids & toys**: Kids' clothes and Toys (Toot).
-- **Shopping & stores**: Electronics (Madar), Mobiles (Nova) and Computers & gaming (Nawah), beside Studio's flower shop and multi-vendor market.
+- **Shopping & stores**: Electronics (Madar), Mobiles (Nova) and Computers & gaming (Nawah), beside Studio's flower shop and multi-vendor app.
 
 ## 2. Pick a look and make it yours
 
@@ -705,7 +705,7 @@ Guides: [Ready sections, templates and Studio's demos](/docs/studio-templates), 
 - **الجمال والعناية**: مستحضرات تجميل (Velours).
 - **البيت والمعيشة**: أثاث (Rukn) وديكور البيت (Sakan) وكروشيه وشغل يدوي (Ghurza).
 - **الأطفال والألعاب**: ملابس أطفال وألعاب (Toot).
-- **التسوّق والمتاجر**: إلكترونيات (Madar) وموبايلات (Nova) وكمبيوتر وجيمنج (Nawah)، إلى جانب متجر الورد والسوق متعدد البائعين في Studio.
+- **التسوّق والمتاجر**: إلكترونيات (Madar) وموبايلات (Nova) وكمبيوتر وجيمنج (Nawah)، إلى جانب متجر الورد والتطبيق متعدد المتاجر في Studio.
 
 ## 2. اختر مظهرًا واجعله لك
 
@@ -753,7 +753,7 @@ Studio'nun başlangıç sayfasında ya da Studio'da **Yeni proje** içinde **Tü
 - **Güzellik ve bakım**: Kozmetik (Velours).
 - **Ev ve yaşam**: Mobilya (Rukn), Ev dekorasyonu (Sakan) ve Tığ işi ve el yapımı (Ghurza).
 - **Çocuk ve oyuncak**: Çocuk giyim ve Oyuncak (Toot).
-- **Alışveriş ve mağazalar**: Elektronik (Madar), Telefon (Nova) ve Bilgisayar ve oyun (Nawah); yanlarında Studio'nun çiçekçisi ve çok satıcılı pazarı.
+- **Alışveriş ve mağazalar**: Elektronik (Madar), Telefon (Nova) ve Bilgisayar ve oyun (Nawah); yanlarında Studio'nun çiçekçisi ve çok satıcılı uygulaması.
 
 ## 2. Bir görünüm seçin ve kendinize uyarlayın
 
@@ -1121,7 +1121,7 @@ WordPress yönetiminde Plugins › Add New Plugin › Upload Plugin'e gidin, .zi
 
 ## 5. Lisansınızı etkinleştirin
 
-WordPress yönetim menüsünde bir Yallapp öğesi belirir. Anahtarınızı **Lisans ve eklenti**'den kopyalayın (YALL-XXXX-XXXX-XXXX gibi görünür), oraya yapıştırın ve Activate'i seçin. Eklenti planınız ve yenileme tarihinizle Active gösterir; paneliniz de bağlı web sitesini gösterir. Bir lisans aynı anda bir web sitesinde çalışır: yeni bir alan adına geçmek için lisansı eski sitede devre dışı bırakın ya da **Lisans ve eklenti**'den serbest bırakın, sonra yeni sitede etkinleştirin.
+WordPress yönetim menüsünde bir Yallapp öğesi belirir. Anahtarınızı **Lisans ve eklenti**'den kopyalayın (YALL-XXXX-XXXX-XXXX gibi görünür), oraya yapıştırın ve Activate'i seçin. Eklenti paketiniz ve yenileme tarihinizle Active gösterir; paneliniz de bağlı web sitesini gösterir. Bir lisans aynı anda bir web sitesinde çalışır: yeni bir alan adına geçmek için lisansı eski sitede devre dışı bırakın ya da **Lisans ve eklenti**'den serbest bırakın, sonra yeni sitede etkinleştirin.
 
 ## 6. Eklentinin bulduklarını kontrol edin
 
@@ -1169,7 +1169,7 @@ Rehberler: [WordPress eklentisini kurun](/docs/wordpress-plugin), [Lisansınız�
       tr: "Studio Market'te bütün bir uygulama tasarımı bulun, kendi uygulamanızda deneyin, bir plan seçin, uygulayın; sonra yenileyin, taşıyın ya da eski tasarımınıza dönün.",
     },
     body: {
-      en: `Studio Market sells and shares whole app designs that independent designers made in Yallapp Studio. You apply one to your Studio app; the designer is paid for each sale. Our team reviews every template before it's first published.
+      en: `Studio Market has whole app designs made in Yallapp Studio, by our team and by designers who sell theirs there. You apply one to your Studio app; a designer is paid for each sale of their own. Our team reviews every designer's template before it's first published.
 
 ## 1. Open Studio Market
 
@@ -1210,7 +1210,7 @@ When a plan ends, the design stays in your app without updates, or your app goes
 Templates are digital content applied at once, so what you buy on Studio Market can't be refunded. Use **Try the demo** and **Preview it on my app first** to be sure.
 
 Guides: [Studio Market: buying, applying and selling templates](/docs/studio-market), [Yallapp Studio](/docs/yallapp-studio) and [Ready sections, templates and Studio's demos](/docs/studio-templates).`,
-      ar: `يبيع ماركت Studio تصاميم كاملة للتطبيقات صنعها مصمّمون مستقلون في Yallapp Studio ويشاركها. تطبّق أحدها على تطبيقك في Studio، ويحصل المصمّم على مقابل كل عملية بيع. ويراجع فريقنا كل قالب قبل نشره أول مرة.
+      ar: `في ماركت Studio تصاميم كاملة للتطبيقات صُنعت في Yallapp Studio، من فريقنا ومن مصمّمين يبيعون تصاميمهم فيه. تطبّق أحدها على تطبيقك في Studio، ويحصل المصمّم على مقابل كل عملية بيع لتصميمه. ويراجع فريقنا كل قالب يقدّمه مصمّم قبل نشره أول مرة.
 
 ## 1. افتح ماركت Studio
 
@@ -1251,7 +1251,7 @@ Guides: [Studio Market: buying, applying and selling templates](/docs/studio-mar
 القوالب محتوى رقمي يُطبَّق فورًا، لذلك لا يمكن استرداد ثمن ما تشتريه من ماركت Studio. استخدم **جرّب الديمو** و**شوفه على تطبيقي الأول** لتتأكد.
 
 الأدلة: [ماركت Studio: شراء القوالب وتطبيقها وبيعها](/docs/studio-market) و[Yallapp Studio](/docs/yallapp-studio) و[الأقسام الجاهزة والقوالب وعروض Studio](/docs/studio-templates).`,
-      tr: `Studio Market, bağımsız tasarımcıların Yallapp Studio'da yaptığı bütün uygulama tasarımlarını satar ve paylaşır. Birini Studio uygulamanıza uygularsınız; tasarımcı her satış için ödeme alır. Ekibimiz her şablonu ilk kez yayınlanmadan önce inceler.
+      tr: `Studio Market'te, ekibimizin ve tasarımlarını orada satan tasarımcıların Yallapp Studio'da yaptığı bütün uygulama tasarımları vardır. Birini Studio uygulamanıza uygularsınız; tasarımcı kendi tasarımının her satışı için ödeme alır. Ekibimiz tasarımcıların her şablonunu ilk kez yayınlanmadan önce inceler.
 
 ## 1. Studio Market'i açın
 
@@ -1311,7 +1311,7 @@ Rehberler: [Studio Market: şablon satın almak, uygulamak ve satmak](/docs/stud
       tr: "Tasarımcı olun, Yallapp Studio'da yaptığınız bütün bir uygulama tasarımını yayınlayın, ekibin incelemesinden geçin, fiyatları ve indirimleri belirleyin ve her satışın %75'ini her ay alın.",
     },
     body: {
-      en: `Studio Market sells whole app designs that independent designers made in Yallapp Studio. Owners apply them to their Studio apps, and designers are paid for each sale. This tutorial walks through selling yours.
+      en: `Studio Market has whole app designs made in Yallapp Studio, by our team and by designers. Owners apply them to their Studio apps, and designers are paid for each sale. This tutorial walks through selling yours.
 
 ## 1. Become a designer
 
@@ -1350,7 +1350,7 @@ Before your first payout, **Earnings** asks for your name as it is on your ID, y
 You have a public designer page: your photo, your name and the line about you (shown once our team has looked at them), your templates with their prices and ratings, and the number of your buyers. Your country and links show only if you choose. Buyers who got a template can rate it once, and you can reply once under each rating.
 
 Guides: [Studio Market: buying, applying and selling templates](/docs/studio-market), [Yallapp Studio](/docs/yallapp-studio) and [The Studio editor: every element](/docs/studio-elements).`,
-      ar: `يبيع ماركت Studio تصاميم كاملة للتطبيقات صنعها مصمّمون مستقلون في Yallapp Studio. يطبّقها أصحاب التطبيقات على تطبيقاتهم في Studio، ويحصل المصمّمون على مقابل كل عملية بيع. يشرح هذا الدرس كيف تبيع تصاميمك.
+      ar: `في ماركت Studio تصاميم كاملة للتطبيقات صُنعت في Yallapp Studio، من فريقنا ومن المصمّمين. يطبّقها أصحاب التطبيقات على تطبيقاتهم في Studio، ويحصل المصمّمون على مقابل كل عملية بيع. يشرح هذا الدرس كيف تبيع تصاميمك.
 
 ## 1. كن مصمّمًا
 
@@ -1389,11 +1389,11 @@ Studio مجاني للمصمّمين، ولا تحتاج إلى تطبيق أو 
 لديك صفحة مصمّم عامة: صورتك، واسمك، والسطر الذي يعرّف بك (ويظهر بعد أن يطّلع عليه فريقنا)، وقوالبك بأسعارها وتقييماتها، وعدد المشترين منك. ولا يظهر بلدك وروابطك إلا إن اخترت ذلك. ويمكن لمن حصل على قالب أن يقيّمه مرة واحدة، ويمكنك الرد مرة واحدة تحت كل تقييم.
 
 الأدلة: [ماركت Studio: شراء القوالب وتطبيقها وبيعها](/docs/studio-market) و[Yallapp Studio](/docs/yallapp-studio) و[محرر Studio: كل العناصر](/docs/studio-elements).`,
-      tr: `Studio Market, bağımsız tasarımcıların Yallapp Studio'da yaptığı bütün uygulama tasarımlarını satar. Uygulama sahipleri bunları Studio uygulamalarına uygular, tasarımcılar da her satış için ödeme alır. Bu rehber kendi tasarımlarınızı satmayı adım adım anlatır.
+      tr: `Studio Market'te, ekibimizin ve tasarımcıların Yallapp Studio'da yaptığı bütün uygulama tasarımları vardır. Uygulama sahipleri bunları Studio uygulamalarına uygular, tasarımcılar da her satış için ödeme alır. Bu rehber kendi tasarımlarınızı satmayı adım adım anlatır.
 
 ## 1. Tasarımcı olun
 
-Studio tasarımcılar için ücretsizdir; şablon tasarlamak için kendinize ait bir uygulamaya ya da plana ihtiyacınız yoktur (kendi uygulamanızı yayınlamak yine bir plan gerektirir). Studio Market'te, panelinizden ya da web sitesinden **Tasarımcı ol**'u seçin: alıcıların gördüğü adınız, adresiniz, ödeme aldığınız ülke ve Yallapp'ın %25 payı dahil Studio Market tasarımcı koşulları. Panelde **Tasarımcı alanı**'nız açılır.
+Studio tasarımcılar için ücretsizdir; şablon tasarlamak için kendinize ait bir uygulamaya ya da pakete ihtiyacınız yoktur (kendi uygulamanızı yayınlamak yine bir paket gerektirir). Studio Market'te, panelinizden ya da web sitesinden **Tasarımcı olun**'u seçin: alıcıların gördüğü adınız, adresiniz, ödeme aldığınız ülke ve Yallapp'ın %25 payı dahil Studio Market tasarımcı koşulları. Panelde **Tasarımcı alanı**'nız açılır.
 
 ![Panelde Studio Market](/community/starter/market-market.jpg)
 

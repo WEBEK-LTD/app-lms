@@ -154,7 +154,7 @@ export async function servicesFields(store: DataStore, s: AccountServices, note:
   const theirs: string[] = [];
   if (s.offer && s.offer.occasion.template === "new_year") {
     // The bundle's extras with their terms as the offer's page states them: webek.org's, WABEK's and Yallapp's.
-    const copy = newYearCopyFor(lang);
+    const copy = newYearCopyFor(lang, s.offer.lifetime ? "lifetime" : "12");
     const planName = s.offer.occasion.plan ? planFor(lang, plans[s.offer.occasion.plan]).name : "Business";
     const values = newYearValues(lang, s.offer.occasion, planName);
     const fill = (text: string) => formatMessage(lang, text, values);

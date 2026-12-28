@@ -1,11 +1,13 @@
 import Image from "next/image";
-import { SCREEN_ALT, screenSrc, type AppScreen, type DashboardScreen } from "@/lib/marketing";
+import type { Lang } from "@/i18n/config";
+import { dashboardSrc, SCREEN_ALT, screenSrc, type AppScreen, type DashboardScreen } from "@/lib/marketing";
 
 /**
  * Screenshots of the app and the dashboard in simple frames drawn with CSS:
  * no pictures of real phones or browsers. The app screens are 1080 × 2340
  * PNGs in public/screens (260.8 a few as smaller WebP pictures,
- * `screenSrc`), the dashboard screens 1920 × 1200.
+ * `screenSrc`), the dashboard screens 1920 × 1200 WebP pictures, one in each of
+ * the site's languages (299.14 `dashboardSrc`).
  */
 
 const PHONE_SIZES = {
@@ -85,8 +87,8 @@ export function DeviceFrame({
   );
 }
 
-/** A dashboard screenshot in a plain window frame with the page's address. */
-export function BrowserFrame({ screen, path, className = "", alt }: { screen: DashboardScreen; path: string; className?: string; alt?: string }) {
+/** A dashboard screenshot, in the page's language, in a plain window frame with the page's address. */
+export function BrowserFrame({ screen, lang, path, className = "", alt }: { screen: DashboardScreen; lang: Lang; path: string; className?: string; alt?: string }) {
   return (
     <figure className={`m-0 min-w-0 overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_48px_-32px_rgba(14,13,36,0.45)] ${className}`}>
       <div className="flex items-center gap-1.5 border-b border-line-soft bg-sand px-3.5 py-2.5" aria-hidden="true">
@@ -96,7 +98,7 @@ export function BrowserFrame({ screen, path, className = "", alt }: { screen: Da
         <span dir="ltr" className="ms-2.5 min-w-0 flex-1 truncate rounded-md border border-line-soft bg-white px-2.5 py-1 text-start text-xs text-muted">yallapp.com.tr{path}</span>
       </div>
       <Image
-        src={`/screens/${screen}.png`}
+        src={dashboardSrc(screen, lang)}
         alt={alt ?? SCREEN_ALT[screen]}
         width={1920}
         height={1200}

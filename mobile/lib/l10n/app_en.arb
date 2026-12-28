@@ -16424,5 +16424,225 @@
   "shopLiveMissingMessage": "It may have been removed. Have a look at the shop instead.",
   "@shopLiveMissingMessage": {
     "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "roadTabNow": "Now",
+  "@roadTabNow": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadTabJobs": "Jobs",
+  "@roadTabJobs": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadTabDays": "My days",
+  "@roadTabDays": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadHeadingTo": "You're heading to",
+  "@roadHeadingTo": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadPickUpFrom": "Pick up from",
+  "@roadPickUpFrom": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadCollectCash": "Collect in cash",
+  "@roadCollectCash": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadNothingToCollect": "Nothing to collect",
+  "@roadNothingToCollect": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadNewJobs": "New jobs",
+  "@roadNewJobs": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadCashToday": "Cash today",
+  "@roadCashToday": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadDeliveredToday": "Delivered today",
+  "@roadDeliveredToday": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadCashCollected": "Cash collected",
+  "@roadCashCollected": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadDeliveries": "Deliveries",
+  "@roadDeliveries": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadDistance": "Distance",
+  "@roadDistance": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadKm": "km",
+  "@roadKm": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadGoOnDuty": "Go on duty",
+  "@roadGoOnDuty": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadOffTitle": "You're off duty",
+  "@roadOffTitle": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadOffMessage": "No new jobs are offered to you until you're back on.",
+  "@roadOffMessage": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadFreeTitle": "The road is clear",
+  "@roadFreeTitle": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadFreeMessage": "You have no jobs right now. A new one shows here and you get a notification.",
+  "@roadFreeMessage": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadMine": "With you",
+  "@roadMine": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadAssignedByCompany": "Your company gives you the jobs. They show here as soon as it does.",
+  "@roadAssignedByCompany": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadNoneWaiting": "No job is waiting for a courier now.",
+  "@roadNoneWaiting": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadGoOnToSee": "Go on duty to see the jobs waiting.",
+  "@roadGoOnToSee": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadTake": "Take the job",
+  "@roadTake": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadSlidePickedUp": "Slide once picked up",
+  "@roadSlidePickedUp": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadSlideOnTheWay": "Slide when you set off",
+  "@roadSlideOnTheWay": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadSlideDelivered": "Slide once delivered",
+  "@roadSlideDelivered": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadCall": "Call",
+  "@roadCall": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadDetails": "Job details",
+  "@roadDetails": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadStages": "What happened so far",
+  "@roadStages": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadDone": "Finished jobs",
+  "@roadDone": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadNoneDone": "Your finished jobs show here, for the last 30 days.",
+  "@roadNoneDone": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadPeriodToday": "Today",
+  "@roadPeriodToday": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadPeriodWeek": "7 days",
+  "@roadPeriodWeek": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadPeriodMonth": "30 days",
+  "@roadPeriodMonth": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadCashNote": "What customers paid you in cash, for your company. It isn't your pay.",
+  "@roadCashNote": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadDeliveredTitle": "Delivered",
+  "@roadDeliveredTitle": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadDeliveredCash": "You have {amount} of your company's cash from this job.",
+  "@roadDeliveredCash": {
+    "description": "302 Yallapp Courier's own screens for couriers.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "roadNext": "Carry on",
+  "@roadNext": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadContactCompany": "Contact {company}",
+  "@roadContactCompany": {
+    "description": "302 Yallapp Courier's own screens for couriers.",
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "roadMoreJobs": "{count, plural, =1{1 more job with you} other{{count} more jobs with you}}",
+  "@roadMoreJobs": {
+    "description": "302 Yallapp Courier's own screens for couriers.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "roadSince": "Since {time}",
+  "@roadSince": {
+    "description": "302 Yallapp Courier's own screens for couriers.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "roadMarkDelivered": "Mark as delivered now?",
+  "@roadMarkDelivered": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadMarkDeliveredMessage": "The customer is told their parcel was delivered.",
+  "@roadMarkDeliveredMessage": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadRecenter": "Show the whole route",
+  "@roadRecenter": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadSignInTitle": "On the road with your companies",
+  "@roadSignInTitle": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadPay": "Your pay",
+  "@roadPay": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadEarned": "What you earned",
+  "@roadEarned": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadEarnedToday": "Earned today",
+  "@roadEarnedToday": {
+    "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "roadPayNote": "Your pay is counted by your company's rates, and your company pays it to you. The cash belongs to your company.",
+  "@roadPayNote": {
+    "description": "302 Yallapp Courier's own screens for couriers."
   }
 }
