@@ -387,6 +387,28 @@ describe("125 the Owner API for the Studio apps, Prime and VIP", () => {
     expect((await call("GET", "/apps/{app_id}/prime/insights", { token, params: { app_id: shop.id } })).body).toMatchObject({ code: "not_available" });
   });
 
+  it("306 gives each item of a food order its dish's picture and description, and keeps a deleted dish's line", async () => {
+    const token = await signIn();
+    const restaurant = { name: "Koshari Abou Tarek", description: null, logoAssetId: null, coverAssetId: null, cuisines: [], address: place("16 Maarouf St, Downtown"), phone: null, hours: [], prepMinutes: 20, minOrderCents: 0, maxKm: null, commissionBp: 1000, active: true, position: 1 };
+    const dish = { id: 1, name: "Smash burger", description: "Two patties, cheddar and pickles.\n", imageAssetId: "33333333-3333-4333-8333-333333333333", priceCents: 120_00, available: true, popular: false, choiceGroups: [] };
+    const own = await store.createRestaurant({ appId: food.id, ...restaurant }, { sections: [{ id: 5, name: "Burgers", dishes: [dish] }], nextId: 6 }, NOW);
+    const path = "/apps/{app_id}/food-orders/{food_order_id}";
+    const linesOf = async (orderId: number) => (await call("GET", path, { token, params: { app_id: food.id, food_order_id: orderId } })).body.lines;
+    const placed = await store.createFoodOrder(foodOrder(food, own.id));
+    const url = expect.stringMatching(/\/api\/v1\/assets\/33333333-3333-4333-8333-333333333333$/);
+    expect(await linesOf(placed.id)).toMatchObject([
+      { name: "Smash burger", image_url: url, product: { id: 1, url: null, sku: null, images: [url], description: "Two patties, cheddar and pickles.", details: [], info: [] } },
+      { name: "Fries", options: ["Extra salt"], image_url: null, product: null },
+    ]);
+    // Another app's restaurant: none of its dishes.
+    const theirs = await store.createRestaurant({ appId: shop.id, ...restaurant }, { sections: [{ id: 5, name: "Burgers", dishes: [dish] }], nextId: 6 }, NOW);
+    expect(await linesOf((await store.createFoodOrder(foodOrder(food, theirs.id))).id)).toMatchObject([{ name: "Smash burger", product: null }, { name: "Fries", product: null }]);
+    // The restaurant deleted, and lists as they were.
+    expect(await linesOf((await store.createFoodOrder(foodOrder(food, own.id, { restaurantId: null }))).id)).toMatchObject([{ name: "Smash burger", image_url: null, product: null }, { name: "Fries" }]);
+    const list = await call("GET", "/apps/{app_id}/food-orders", { token, params: { app_id: food.id }, query: { filter: "all" } });
+    expect((list.body.items as unknown as object[])[0]).not.toHaveProperty("lines");
+  });
+
   it("lists food orders, accepts one with the dashboard's rules, and records who did it", async () => {
     const token = await signIn();
     const restaurant = await store.createRestaurant(

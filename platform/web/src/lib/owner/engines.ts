@@ -1,6 +1,7 @@
 import { ownerRatingJson } from "./ratings";
 import type { DashKey } from "@/i18n/dashboard";
-import type { App, Courier, FoodOrder, FoodOrderStatus, Restaurant, Ride, RideStatus, Shipment, ShipmentStatus } from "../data/types";
+import { assetUrl } from "../assets";
+import type { App, Courier, Dish, FoodOrder, FoodOrderStatus, Restaurant, Ride, RideStatus, Shipment, ShipmentStatus } from "../data/types";
 import { FOOD_REJECTIONS, SHIPMENT_STATUSES } from "../data/types";
 import { deliveryBoard } from "../delivery/board";
 import { assignShipment, moveShipment } from "../delivery/flow";
@@ -98,15 +99,33 @@ async function foodOrderJson(ctx: OwnerContext, app: App, order: FoodOrder) {
   };
 }
 
+/** 306 A line's dish as the menu has it today, in the shape of a shop order's product (line-product.ts); null once it was deleted. */
+function lineDishJson(dish: Dish | undefined) {
+  const image = dish?.imageAssetId ? assetUrl(dish.imageAssetId) : null;
+  return {
+    image_url: image,
+    product: dish ? { id: dish.id, url: null, sku: null, images: image ? [image] : [], description: dish.description?.trim() || null, details: [], info: [] } : null,
+  };
+}
+
 async function foodOrderDetail(ctx: OwnerContext, app: App, order: FoodOrder) {
-  const restaurant = order.restaurantId !== null ? await ctx.deps.store.getRestaurant(app.id, order.restaurantId) : null;
+  const { store } = ctx.deps;
+  const [restaurant, menu] = order.restaurantId !== null ? await Promise.all([store.getRestaurant(app.id, order.restaurantId), store.getRestaurantMenu(app.id, order.restaurantId)]) : [null, null];
+  // 306 A dish's ID is never another dish's, so a line finds its own or none.
+  const dishes = new Map(menu?.sections.flatMap((s) => s.dishes.map((d) => [d.id, d] as const)));
   const max = FOOD_LIMITS.maxPrepMinutes;
   const listed = await foodOrderJson(ctx, app, order);
   return {
     ...listed,
     // 132 The courier's phone, to call them.
     courier: await courierWithPhone(ctx, app, listed.courier),
-    lines: order.lines.map((l) => ({ quantity: l.quantity, name: l.name, options: [...l.choices, ...(l.note ? [l.note] : [])], total: money(l.unitCents * l.quantity, order.currency) })),
+    lines: order.lines.map((l) => ({
+      quantity: l.quantity,
+      name: l.name,
+      options: [...l.choices, ...(l.note ? [l.note] : [])],
+      total: money(l.unitCents * l.quantity, order.currency),
+      ...lineDishJson(l.dishId === null ? undefined : dishes.get(l.dishId)),
+    })),
     subtotal: money(order.subtotalCents, order.currency),
     delivery_fee: money(order.deliveryFeeCents, order.currency),
     // 132 The drop-off's details and pin too, for the map.

@@ -1,7 +1,7 @@
 <?php
 /**
- * 272 The site's WooCommerce orders as Yallapp takes them: the record, read from the order, and
- * the queue WP-Cron sends.
+ * 272 The site's WooCommerce orders as Yallapp takes them: the record, read from the order (306
+ * with each item's product), and the queue WP-Cron sends.
  *
  * @package Yallapp
  */
@@ -30,6 +30,96 @@ class SiteOrders272Item {
 	}
 	public function get_total() {
 		return $this->total;
+	}
+}
+
+/**
+ * 306 An order item with its product and what was chosen, as WC_Order_Item_Product gives them.
+ */
+class SiteOrders306Item extends SiteOrders272Item {
+	public $product = false;
+	public array $meta = array();
+	public int $variation_id = 0;
+	public function get_product_id() {
+		return 31;
+	}
+	public function get_variation_id() {
+		return $this->variation_id;
+	}
+	public function get_product() {
+		if ( $this->product instanceof Throwable ) {
+			throw $this->product;
+		}
+		return $this->product;
+	}
+	public function get_formatted_meta_data( $hideprefix = '_', $include_all = false ) {
+		return $include_all ? $this->meta : array();
+	}
+}
+
+/**
+ * 306 A product with the getters Site_Orders reads.
+ */
+class SiteOrders306Product {
+	private array $data;
+	public function __construct( array $data ) {
+		$this->data = $data + array(
+			'id'                => 31,
+			'type'              => 'simple',
+			'parent_id'         => 0,
+			'status'            => 'publish',
+			'sku'               => '',
+			'image_id'          => 0,
+			'permalink'         => 'https://shop.example.com/product/morning-garden/',
+			'short_description' => '',
+			'description'       => '',
+			'attributes'        => array(),
+			'weight'            => '',
+			'dimensions'        => array(),
+		);
+	}
+	public function is_type( $type ) {
+		return $this->data['type'] === $type;
+	}
+	public function has_weight() {
+		return '' !== $this->data['weight'];
+	}
+	public function has_dimensions() {
+		return (bool) $this->data['dimensions'];
+	}
+	public function __call( $name, $args ) {
+		return $this->data[ substr( $name, 4 ) ];
+	}
+}
+
+/**
+ * 306 An attribute as WC_Product_Attribute gives it.
+ */
+class SiteOrders306Attribute {
+	private $name;
+	private $options;
+	private $visible;
+	private $variation;
+	public function __construct( $name, array $options, $visible = true, $variation = false ) {
+		$this->name      = $name;
+		$this->options   = $options;
+		$this->visible   = $visible;
+		$this->variation = $variation;
+	}
+	public function get_name() {
+		return $this->name;
+	}
+	public function get_options() {
+		return $this->options;
+	}
+	public function get_visible() {
+		return $this->visible;
+	}
+	public function get_variation() {
+		return $this->variation;
+	}
+	public function is_taxonomy() {
+		return 0 === strpos( $this->name, 'pa_' );
 	}
 }
 
@@ -243,7 +333,207 @@ class SiteOrders272Test extends TestCase {
 		$this->assertSame( array( 3, 2 ), array_keys( $left ) );
 	}
 
+	/**
+	 * 306 Stand-ins for the WooCommerce and WordPress functions an item's product is read with.
+	 *
+	 * @return void
+	 */
+	private static function woocommerce() {
+		if ( function_exists( 'wc_format_weight' ) ) {
+			return;
+		}
+		// phpcs:disable
+		eval( <<<'PHP'
+function wc_get_product( $id ) { return $GLOBALS['yallapp_306_products'][ $id ] ?? false; }
+function wp_get_attachment_image_url( $id, $size ) { return "https://shop.example.com/wp-content/uploads/$id-$size.jpg"; }
+function wp_get_post_terms( $id, $taxonomy, $args ) { return 'product_cat' === $taxonomy ? array( 'Bouquets', 'Roses &amp; lilies' ) : new stdClass(); }
+function wc_get_product_terms( $id, $taxonomy, $args ) { return array( 'Handmade', 'Fresh' ); }
+function wc_attribute_label( $name, $product ) { return ucfirst( str_replace( 'pa_', '', $name ) ); }
+function wc_format_weight( $weight ) { return "$weight kg"; }
+function wc_format_dimensions( $dimensions ) { return implode( ' &times; ', $dimensions ) . ' cm'; }
+PHP
+		);
+		// phpcs:enable
+	}
+
+	/**
+	 * 306 The record of one item.
+	 *
+	 * @param SiteOrders306Item $item Item.
+	 * @return array
+	 */
+	private static function line( SiteOrders306Item $item ) {
+		$order        = new SiteOrders272Order();
+		$order->items = array( $item );
+		return Site_Orders::record( Site_Orders::facts( $order ), false )['lines'][0];
+	}
+
+	/**
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_an_item_carries_its_product_in_full() {
+		self::woocommerce();
+		$item          = new SiteOrders306Item( 'Morning Garden', 2, 300 );
+		$item->meta    = array(
+			(object) array(
+				'display_key'   => 'Card message',
+				'display_value' => "<p>With love &amp; thanks</p>\n",
+			),
+		);
+		$item->product = new SiteOrders306Product(
+			array(
+				'sku'               => 'MG-01',
+				'image_id'          => 77,
+				'short_description' => '<p>White lilies&nbsp;and   roses.</p><ul><li>24 stems</li><li>A card</li></ul>',
+				'description'       => 'The long one.',
+				'attributes'        => array(
+					new SiteOrders306Attribute( 'pa_care', array( 4, 5 ) ),
+					new SiteOrders306Attribute( 'Vase', array( 'Glass', '0' ) ),
+					new SiteOrders306Attribute( 'Cost', array( '90' ), false ),
+				),
+				'weight'            => '1.25',
+				'dimensions'        => array( 30, 20, 45 ),
+			)
+		);
+		$this->assertSame(
+			array(
+				'name'        => 'Morning Garden',
+				'quantity'    => 2,
+				'total'       => '300.00',
+				'product_id'  => 31,
+				'sku'         => 'MG-01',
+				'image_url'   => 'https://shop.example.com/wp-content/uploads/77-woocommerce_single.jpg',
+				'permalink'   => 'https://shop.example.com/product/morning-garden/',
+				'choices'     => array( 'Card message: With love & thanks' ),
+				'description' => "White lilies and roses.\n24 stems\nA card",
+				'details'     => array(
+					array(
+						'kind'  => 'category',
+						'label' => 'Category',
+						'value' => 'Bouquets, Roses & lilies',
+					),
+					array(
+						'label' => 'Care',
+						'value' => 'Handmade, Fresh',
+					),
+					array(
+						'label' => 'Vase',
+						'value' => 'Glass, 0',
+					),
+					array(
+						'kind'  => 'weight',
+						'label' => 'Weight',
+						'value' => '1.25 kg',
+					),
+					array(
+						'kind'  => 'size',
+						'label' => 'Size',
+						'value' => '30 × 20 × 45 cm',
+					),
+				),
+			),
+			self::line( $item )
+		);
+	}
+
+	/**
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_a_variation_has_its_own_words_then_its_products() {
+		self::woocommerce();
+		$GLOBALS['yallapp_306_products'] = array(
+			31 => new SiteOrders306Product(
+				array(
+					'description' => '[row]Tied <b>by hand</b>.[/row] [not a shortcode]',
+					'attributes'  => array( new SiteOrders306Attribute( 'pa_size', array( 1, 2 ), true, true ) ),
+				)
+			),
+		);
+		$GLOBALS['shortcode_tags']       = array( 'row' => '__return_empty_string' );
+		$item                            = new SiteOrders306Item( 'Morning Garden - Large', 1, 300 );
+		$item->variation_id              = 32;
+		$item->meta                      = array(
+			(object) array(
+				'display_key'   => 'Size',
+				'display_value' => '<p>Large</p>',
+			),
+		);
+		$item->product                   = new SiteOrders306Product(
+			array(
+				'id'          => 32,
+				'type'        => 'variation',
+				'parent_id'   => 31,
+				'description' => 'With 48 stems.',
+				'permalink'   => 'https://shop.example.com/product/morning-garden/?attribute_pa_size=large',
+			)
+		);
+		$line                            = self::line( $item );
+		$this->assertSame( 32, $line['variation_id'] );
+		$this->assertSame( array( 'Size: Large' ), $line['choices'] );
+		$this->assertSame( "With 48 stems.\n\nTied by hand.\n[not a shortcode]", $line['description'] );
+		$this->assertSame( array( 'Category' ), array_column( $line['details'], 'label' ) );
+		$this->assertStringEndsWith( '?attribute_pa_size=large', $line['permalink'] );
+		$this->assertArrayNotHasKey( 'image_url', $line );
+		$this->assertArrayNotHasKey( 'sku', $line );
+	}
+
+	public function test_a_deleted_product_or_one_that_fails_keeps_its_item() {
+		$item       = new SiteOrders306Item( 'Morning Garden', 1, 300 );
+		$item->meta = array(
+			(object) array(
+				'display_key'   => 'Size',
+				'display_value' => 'Large',
+			),
+		);
+		$kept       = array(
+			'name'       => 'Morning Garden',
+			'quantity'   => 1,
+			'total'      => '300.00',
+			'product_id' => 31,
+			'choices'    => array( 'Size: Large' ),
+		);
+		$this->assertSame( $kept, self::line( $item ) );
+		$item->product = new Error( 'Another plugin failed.' );
+		$this->assertSame( $kept, self::line( $item ) );
+	}
+
+	public function test_a_long_product_is_cut_and_a_heavy_batch_split() {
+		$facts          = Site_Orders::facts( new SiteOrders272Order() );
+		$facts['lines'] = array(
+			array(
+				'name'        => 'Morning Garden',
+				'quantity'    => 1,
+				'total'       => 1.0,
+				'description' => str_repeat( 'ورد أبيض ', 400 ),
+				'permalink'   => 'https://shop.example.com/' . str_repeat( 'a', 1000 ),
+				'image_url'   => 'javascript:alert(1)',
+				'choices'     => array_fill(
+					0,
+					30,
+					array(
+						'label' => 'Size',
+						'value' => 'Large',
+					)
+				),
+			),
+		);
+		$line           = Site_Orders::record( $facts, false )['lines'][0];
+		$this->assertLessThanOrEqual( 1200, mb_strlen( $line['description'] ) );
+		$this->assertStringEndsWith( '…', $line['description'] );
+		$this->assertCount( 20, $line['choices'] );
+		$this->assertArrayNotHasKey( 'permalink', $line );
+		$this->assertArrayNotHasKey( 'image_url', $line );
+
+		// One order always goes; the next only while the request stays readable.
+		$this->assertTrue( Site_Orders::fits( 0, 2 * Site_Orders::BATCH_BYTES ) );
+		$this->assertTrue( Site_Orders::fits( 1000, Site_Orders::BATCH_BYTES - 1000 ) );
+		$this->assertFalse( Site_Orders::fits( 1000, Site_Orders::BATCH_BYTES ) );
+	}
+
 	public function test_limits() {
+		$this->assertSame( '2', Site_Orders::BACKFILL_VERSION );
 		$this->assertSame( 50, Site_Orders::BATCH );
 		$this->assertSame( 30, Site_Orders::BACKFILL_DAYS );
 		$this->assertLessThanOrEqual( 200, Site_Orders::BACKFILL_MAX );

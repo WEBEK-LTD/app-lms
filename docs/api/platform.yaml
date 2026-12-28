@@ -814,6 +814,15 @@ paths:
         from the backfill, nor for one Yallapp first hears of more than 2 days
         after it was placed. Orders that can't be read are skipped and counted.
         Only what is listed below passes to Yallapp: no payment details.
+
+        306 From plugin 0.4.63 a line also carries what was chosen and its
+        product, as it is on the site when the order is sent (without it once
+        the product is deleted), for the order's page in Yallapp Business and
+        its printed sheet. All of it is optional: the plugin leaves out what
+        the product doesn't have, and Yallapp what it can't use, never the
+        line. A request holds at most 4 MB; the plugin sends the orders beyond
+        some 700 KB in the next one. After the update to 0.4.63 the orders of
+        the last 30 days are sent again, for their products.
       requestBody:
         required: true
         content:
@@ -855,6 +864,28 @@ paths:
                                 name: { type: string, maxLength: 200 }
                                 quantity: { type: integer, minimum: 1 }
                                 total: { type: string, example: '600.00' }
+                                product_id: { type: integer, minimum: 1, description: "306 WooCommerce's product ID; alone, a product deleted since." }
+                                variation_id: { type: integer, minimum: 1, description: 306 The variation chosen of it. }
+                                sku: { type: string, maxLength: 100, example: MG-01-L, description: "306 The variation's, else the product's." }
+                                image_url: { type: string, format: uri, maxLength: 1000, description: "306 Its picture: on the site's own address, or any other over https." }
+                                permalink: { type: string, format: uri, maxLength: 1000, description: "306 Its page, only on the site's own address." }
+                                choices:
+                                  type: array
+                                  maxItems: 20
+                                  description: "306 What was chosen or written for it, as WooCommerce shows it on the order."
+                                  items: { type: string, maxLength: 400, example: 'Size: Large' }
+                                description: { type: string, maxLength: 1200, description: "306 Plain text with its line breaks: the short description, else the description; a variation's own first." }
+                                details:
+                                  type: array
+                                  maxItems: 20
+                                  description: 306 What else the shop says of it. `kind` marks the ones Yallapp names in the reader's language; any other keeps its `label`.
+                                  items:
+                                    type: object
+                                    required: [label, value]
+                                    properties:
+                                      kind: { type: string, enum: [category, brand, weight, size] }
+                                      label: { type: string, maxLength: 80, example: Weight }
+                                      value: { type: string, maxLength: 300, example: 1.25 kg }
                           customer:
                             type: object
                             description: The billing name, phone and email.
