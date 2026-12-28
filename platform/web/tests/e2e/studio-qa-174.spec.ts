@@ -87,7 +87,10 @@ test("174.2 a rounded button's corner handles can be grabbed: a drag sizes it, a
   await own.goto("/studio/editor");
   const phone = phoneOf(own);
   const inspector = inspectorOf(own);
-  await phone.getByText("Start", { exact: true }).first().click();
+  // In the middle of the phone's screen: a click alone may leave its foot below the edge, where no handle is drawn.
+  const start = phone.getByText("Start", { exact: true }).first();
+  await start.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await start.click();
   const corner = phone.locator('[data-studio-resize="bottom-right"]');
   await expect(corner).toHaveCount(1);
   await corner.scrollIntoViewIfNeeded();

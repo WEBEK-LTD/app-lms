@@ -32,9 +32,9 @@ const canvas = () => import("./app-page");
 const AppPage = lazy(() => canvas().then((file) => ({ default: file.AppPage })));
 if (typeof window !== "undefined") canvas().catch(() => {});
 
-/** What every phone below shows and says (lib/studio-market/phones.ts); `own`: the buyer's app's own entries before it. */
-export function MarketPhones({ phones, own = null, children }: { phones: PhonesData; own?: Pickable | null; children: ReactNode }) {
-  const value = useMemo<PhonesShown>(() => ({ phones, own, made: new Map() }), [phones, own]);
+/** What every phone below shows and says (lib/studio-market/phones.ts); `own`: the buyer's app's own entries before it; `ownCoupons`: and no code but its own (phones-context.ts). */
+export function MarketPhones({ phones, own = null, ownCoupons = false, children }: { phones: PhonesData; own?: Pickable | null; ownCoupons?: boolean; children: ReactNode }) {
+  const value = useMemo<PhonesShown>(() => ({ phones, own, ownCoupons, made: new Map() }), [phones, own, ownCoupons]);
   return <PhonesContext.Provider value={value}>{children}</PhonesContext.Provider>;
 }
 
