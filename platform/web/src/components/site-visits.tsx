@@ -31,6 +31,8 @@ interface Shown {
 }
 
 let shown: Shown | null = null;
+/** The page the tab was opened on, when it is counted: the only one that loads, so the only one with a speed. The later ones are swapped in. */
+let landing: Shown | null = null;
 /** Only a tab's first page says where the visitor came from. */
 let arrived = false;
 
@@ -59,15 +61,32 @@ function readSoFar(page: Shown): number {
   return page.seconds + (page.since === null ? 0 : (performance.now() - page.since) / 1000);
 }
 
-/** How the page shown was read, when there is something new to say. */
+/** How the page shown was read, and the speed of the one the tab was opened on, when there is something new to say. */
 function ending(): object[] {
-  if (!shown) return [];
-  const { id, scroll, lcp, inp, cls, ttfb } = shown;
-  const end = { t: "end", id, seconds: Math.round(readSoFar(shown)), scroll, lcp, inp, cls, ttfb };
-  const said = JSON.stringify(end);
-  if (said === shown.said) return [];
-  shown.said = said;
-  return [end];
+  return [...new Set([landing, shown])].flatMap((page) => {
+    if (!page) return [];
+    const { id, scroll, lcp, inp, cls, ttfb } = page;
+    const end = { t: "end", id, seconds: Math.round(readSoFar(page)), scroll, lcp, inp, cls, ttfb };
+    const said = JSON.stringify(end);
+    if (said === page.said) return [];
+    page.said = said;
+    return [end];
+  });
+}
+
+/**
+ * One of the browser's measures. Some come late, when the visitor is already
+ * on another page, and are still the first page's; one of a page swapped in
+ * (or brought back whole by the Back button) isn't a load. The same function
+ * for every page: a new one would be told the first page's measures again.
+ */
+function measured(metric: { name: string; value: number; navigationType: string }): void {
+  if (!landing || metric.navigationType === "soft-navigation" || metric.navigationType === "back-forward-cache") return;
+  const value = metric.name === "CLS" ? metric.value : Math.round(metric.value);
+  if (metric.name === "LCP") landing.lcp = value;
+  else if (metric.name === "INP") landing.inp = value;
+  else if (metric.name === "CLS") landing.cls = value;
+  else if (metric.name === "TTFB") landing.ttfb = value;
 }
 
 function readScroll(): number {
@@ -101,18 +120,14 @@ function arrival(): object {
 export function SiteVisits() {
   const pathname = usePathname() ?? "";
 
-  useReportWebVitals((metric) => {
-    // They belong to the page the tab was opened on; later pages don't load, they are swapped in.
-    if (!shown) return;
-    const value = metric.name === "CLS" ? metric.value : Math.round(metric.value);
-    if (metric.name === "LCP") shown.lcp = value;
-    else if (metric.name === "INP") shown.inp = value;
-    else if (metric.name === "CLS") shown.cls = value;
-    else if (metric.name === "TTFB") shown.ttfb = value;
-  });
+  useReportWebVitals(measured);
 
   useEffect(() => {
     if (!pathname) return;
+    if (shown) {
+      shown.seconds = readSoFar(shown);
+      shown.since = null;
+    }
     const before = ending();
     shown = null;
     if (!areaHere(pathname)) {
@@ -122,9 +137,11 @@ export function SiteVisits() {
     }
     // A page made ahead by the browser counts when it is really shown.
     const open = () => {
-      const view = { t: "view", id: newId(), path: pathname, missing: document.querySelector("[data-page-missing]") ? true : undefined, ...(arrived ? {} : arrival()) };
+      const first = !arrived;
+      const view = { t: "view", id: newId(), path: pathname, missing: document.querySelector("[data-page-missing]") ? true : undefined, ...(first ? arrival() : {}) };
       arrived = true;
       shown = { id: view.id, seconds: 0, since: document.visibilityState === "visible" ? performance.now() : null, scroll: readScroll(), said: "" };
+      if (first) landing = shown;
       send([...before, view]);
     };
     const doc = document as Document & { prerendering?: boolean };
@@ -137,14 +154,16 @@ export function SiteVisits() {
 
   useEffect(() => {
     const visibility = () => {
-      if (!shown) return;
-      if (document.visibilityState === "visible") shown.since ??= performance.now();
-      else {
+      if (document.visibilityState === "visible") {
+        if (shown) shown.since ??= performance.now();
+        return;
+      }
+      if (shown) {
         shown.seconds = readSoFar(shown);
         shown.since = null;
-        // After the page's own measures, which are reported at the same moment.
-        setTimeout(() => send(ending()), 0);
       }
+      // After the browser's own measures, which are reported at the same moment.
+      setTimeout(() => send(ending()), 0);
     };
     const leave = () => send(ending());
     const scroll = () => {

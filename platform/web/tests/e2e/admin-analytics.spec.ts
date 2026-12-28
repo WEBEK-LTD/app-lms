@@ -96,6 +96,28 @@ test("the admin sees it: live, by country, campaign, page and device, and as a C
   await page.close();
 });
 
+test("a page's speed is its own: a page swapped in after it has none", async ({ browser }) => {
+  const context = await browser.newContext({ ...PHONE, extraHTTPHeaders: { "x-forwarded-for": "198.51.100.231" } });
+  const page = await context.newPage();
+  type Said = { t: string; id: string; path?: string; lcp?: number; ttfb?: number; cls?: number; inp?: number };
+  const said: Said[] = [];
+  page.on("request", (r) => r.url().endsWith("/api/visit") && said.push(...(JSON.parse(r.postData() ?? '{"events":[]}') as { events: Said[] }).events));
+  await page.goto("/pricing");
+  await page.locator('main a[href="/how-it-works"]').first().click();
+  await expect(page).toHaveURL(/\/how-it-works$/);
+  await expect.poll(() => said.filter((e) => e.t === "view").map((e) => e.path)).toEqual(["/pricing", "/how-it-works"]);
+  await page.waitForTimeout(1200);
+  // Leaving the site says how the last page was read.
+  await page.goto("about:blank");
+  const [first, second] = said.filter((e) => e.t === "view").map((e) => e.id);
+  const last = (id: string | undefined) => said.filter((e) => e.t === "end" && e.id === id).at(-1);
+  await expect.poll(() => last(second)).toBeTruthy();
+  expect(last(first)?.ttfb).toBeGreaterThan(0);
+  expect(last(first)?.lcp).toBeGreaterThan(0);
+  expect([last(second)?.ttfb, last(second)?.lcp, last(second)?.cls, last(second)?.inp]).toEqual([undefined, undefined, undefined, undefined]);
+  await context.close();
+});
+
 test("the team's own visits and programs aren't counted, nor another website's messages", async ({ browser, request }) => {
   const send = (headers: Record<string, string>, path: string) => request.post("/api/visit", { headers: { ...extraHTTPHeaders, "x-forwarded-for": "198.51.100.231", ...headers }, data: JSON.stringify({ events: [{ t: "view", id: crypto.randomUUID(), path }] }) });
   const mine = `/docs/nobody-${suffix}`;
