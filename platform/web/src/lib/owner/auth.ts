@@ -108,6 +108,8 @@ export async function signIn(deps: OwnerDeps, req: OwnerRequest) {
 
   const existing = await deps.store.listOwnerDevices(user.id);
   for (const old of existing.slice(MAX_DEVICES - 1)) await deps.store.deleteOwnerDevice(user.id, old.id);
+  // 305 Signed in again on the same phone, without signing out first: its ringtones stay (the app sends them only once).
+  const sounds = existing.find((d) => d.platform === device.platform && d.name === device.name && d.pushSounds)?.pushSounds ?? null;
   const refresh = newRefreshToken(deps.now);
   const created: OwnerDevice = {
     id: newId(),
@@ -123,6 +125,7 @@ export async function signIn(deps: OwnerDeps, req: OwnerRequest) {
     pushToken: null,
     pushProvider: "fcm",
     pushPreferences: null,
+    pushSounds: sounds,
     createdAt: deps.now,
     lastSeenAt: deps.now,
   };

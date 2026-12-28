@@ -85,7 +85,9 @@ class LocalSettings {
 
   /// 207 Settings › Ringtones (kept on this phone, sent to the server).
   static const _ring = 'yb.ring_settings';
-  static const _ringSent = 'yb.ring_settings_sent';
+  // 305 A new name, so that each phone sends its choice once more: one that
+  // had signed in again kept "sent" while the server had nothing.
+  static const _ringSent = 'yb.ring_settings_sent_2';
 
   RingSettings get ringSettings {
     final raw = _prefs.getString(_ring);
