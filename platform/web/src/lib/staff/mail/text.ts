@@ -21,7 +21,8 @@ export const messageHash = (messageId: string) => sha256Hex(messageId.trim());
 /** An HTML email as text, for the list, the search and a reply's quote. */
 export function plainOf(html: string): string {
   if (!html.trim()) return "";
-  const lines = html.replace(/<(br|\/p|\/div|\/tr|\/li|\/h[1-6]|\/blockquote)\b[^>]*>/gi, "$&\n");
+  // Never past the next "<": an email of nothing but unclosed tags would keep the minute's job busy for half a minute.
+  const lines = html.replace(/<(br|\/p|\/div|\/tr|\/li|\/h[1-6]|\/blockquote)\b[^<>]*>/gi, "$&\n");
   return entities(sanitizeHtml(lines, { allowedTags: [], allowedAttributes: {}, nonTextTags: ["style", "script", "head", "title", "textarea", "option", "noscript"] }))
     .replace(/[ \t\u00a0]+/g, " ")
     .replace(/ ?\n ?/g, "\n")

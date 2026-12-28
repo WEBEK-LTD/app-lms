@@ -374,4 +374,11 @@ describe("showing an email's HTML", () => {
     expect(snippetOf("Yes please\n\nOn Mon, 1 Jan, A wrote:\n> old")).toBe("Yes please");
     expect(messageIds("References: <a@x> <b@x>\r\n <a@x>")).toEqual(["<a@x>", "<b@x>"]);
   });
+
+  it("isn't held up by an email made of tags that never close", () => {
+    const started = performance.now();
+    plainOf("<br ".repeat(100_000));
+    // Half a minute before; well under a second now, with room for a busy machine.
+    expect(performance.now() - started).toBeLessThan(5_000);
+  });
 });
