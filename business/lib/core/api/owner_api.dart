@@ -1,6 +1,7 @@
 import '../services/live_activity.dart';
 import 'models.dart';
 import 'shop_models.dart';
+import 'staff_models.dart';
 
 /// 59 Every call of the Owner API (docs/api/owner.yaml) that Yallapp
 /// Business makes. [HttpOwnerApi] talks to yallapp.com.tr; [FakeOwnerApi]
@@ -9,7 +10,10 @@ abstract class OwnerApi {
   // Auth
   /// 70 [otp]: the authenticator app's code (or a recovery code) of an
   /// account with two-step sign-in, after a `two_factor_required` answer.
-  Future<Session> signIn({
+  ///
+  /// 301 Someone of Yallapp's own team gets a session for that side too, or
+  /// only that one.
+  Future<SignInResult> signIn({
     required String email,
     required String password,
     required DeviceInfo device,

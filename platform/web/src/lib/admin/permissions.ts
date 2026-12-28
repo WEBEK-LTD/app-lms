@@ -69,14 +69,18 @@ export const ADMIN_PERMISSIONS = [
   "site.edit",
   /** 92 Agencies: make an account an agency, its tier, discount and status, its clients, end it, and the tiers. */
   "agencies.manage",
+  /** 301 The team's mailboxes: connect them, their passwords, and who of the team uses each. */
+  "mailboxes.manage",
+  /** 301 Answer email from the team mailboxes someone was given. */
+  "mail.reply",
 ] as const;
 export type AdminPermission = (typeof ADMIN_PERMISSIONS)[number];
 
-const SUPPORT: readonly AdminPermission[] = ["view", "clients.license", "clients.edit", "clients.email", "builds.manage", "publishing.manage", "bot.edit", "market.review", "addons.tasks"];
+const SUPPORT: readonly AdminPermission[] = ["view", "clients.license", "clients.edit", "clients.email", "builds.manage", "publishing.manage", "bot.edit", "market.review", "addons.tasks", "mail.reply"];
 
 export const ROLE_PERMISSIONS: Record<AdminRole, readonly AdminPermission[]> = {
   owner: ADMIN_PERMISSIONS,
-  admin: ADMIN_PERMISSIONS.filter((p) => p !== "team.manage"),
+  admin: ADMIN_PERMISSIONS.filter((p) => p !== "team.manage" && p !== "mailboxes.manage"),
   support: SUPPORT,
   viewer: ["view"],
 };
@@ -84,10 +88,10 @@ export const ROLE_PERMISSIONS: Record<AdminRole, readonly AdminPermission[]> = {
 export const ROLE_LABELS: Record<AdminRole, string> = { owner: "Owner", admin: "Admin", support: "Support", viewer: "Viewer" };
 
 export const ROLE_DESCRIPTIONS: Record<AdminRole, string> = {
-  owner: "Everything, and manages the team.",
-  admin: "Everything except the team, including moving and copying clients' apps and Studio Market's payouts to designers.",
-  support: "Sees everything; activates and extends licenses, changes clients' apps, publishes them for clients, works on add-on services, sends their emails, teaches the app-builder bot and reviews Studio Market templates. No prices, plans, payments, settings, releases, demo apps, custom apps, email campaigns, the SEO bot or the site editor.",
-  viewer: "Sees everything, changes nothing.",
+  owner: "Everything, and manages the team and its mailboxes.",
+  admin: "Everything except the team and its mailboxes, including moving and copying clients' apps and Studio Market's payouts to designers.",
+  support: "Sees everything; activates and extends licenses, changes clients' apps, publishes them for clients, works on add-on services, sends their emails, answers the mailboxes they were given, teaches the app-builder bot and reviews Studio Market templates. No prices, plans, payments, settings, releases, demo apps, custom apps, email campaigns, the SEO bot or the site editor.",
+  viewer: "Sees everything, changes nothing; reads the mailboxes they were given.",
 };
 
 export function isAdminRole(value: unknown): value is AdminRole {

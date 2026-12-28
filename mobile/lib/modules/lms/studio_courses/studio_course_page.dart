@@ -149,18 +149,22 @@ class _Cinema extends StatelessWidget {
             url: course.introVideo?.posterUrl ?? course.imageUrl,
             seed: course.id,
           ),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.black.withValues(alpha: 0.45),
-                  Colors.black.withValues(alpha: 0.05),
-                  colors.ink.withValues(alpha: 0.8),
-                  colors.ink,
-                ],
-                stops: const [0, 0.3, 0.72, 1],
+          // 299.17 The clock and battery light on the photo's own shade.
+          StatusBarOn(
+            color: Colors.black,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withValues(alpha: 0.45),
+                    Colors.black.withValues(alpha: 0.05),
+                    colors.ink.withValues(alpha: 0.8),
+                    colors.ink,
+                  ],
+                  stops: const [0, 0.3, 0.72, 1],
+                ),
               ),
             ),
           ),
@@ -450,16 +454,19 @@ class _Split extends StatelessWidget {
                 url: course.introVideo?.posterUrl ?? course.imageUrl,
                 seed: course.id,
               ),
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.black.withValues(alpha: 0.4),
-                      Colors.transparent,
-                    ],
-                    stops: const [0, 0.45],
+              StatusBarOn(
+                color: Colors.black,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.black.withValues(alpha: 0.4),
+                        Colors.transparent,
+                      ],
+                      stops: const [0, 0.45],
+                    ),
                   ),
                 ),
               ),
@@ -598,6 +605,7 @@ class _Sheet extends StatelessWidget {
             seed: course.id,
           ),
         ),
+        const HeroScrim(),
         // Only the way back, on glass, as the academy's app.
         PositionedDirectional(
           top: top + 12,

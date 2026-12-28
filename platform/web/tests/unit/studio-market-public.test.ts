@@ -258,9 +258,11 @@ describe("106.13 the market's data, with the dashboard's price rules", () => {
   });
 
   it("says what to know before buying: the designer's end, no renewal, moving and no refunds", () => {
-    expect(knowLines({ afterEnd: "restore" }, true).map(([, key]) => key)).toEqual(["studioMarket.knowEndRestore", "studioMarket.knowRenew", "studioMarket.knowMove", "studioMarket.knowRefund"]);
-    expect(knowLines({ afterEnd: "keep" }, true)[0]![1]).toBe("studioMarket.knowEndKeep");
-    expect(knowLines({ afterEnd: "keep" }, false).map(([, key]) => key)).toEqual(["studioMarket.knowFree", "studioMarket.knowKeep", "studioMarket.knowMove", "studioMarket.knowReview"]);
+    expect(knowLines({ afterEnd: "restore", publishedAt: NOW }, true).map(([, key]) => key)).toEqual(["studioMarket.knowEndRestore", "studioMarket.knowRenew", "studioMarket.knowMove", "studioMarket.knowRefund"]);
+    expect(knowLines({ afterEnd: "keep", publishedAt: NOW }, true)[0]![1]).toBe("studioMarket.knowEndKeep");
+    expect(knowLines({ afterEnd: "keep", publishedAt: NOW }, false).map(([, key]) => key)).toEqual(["studioMarket.knowFree", "studioMarket.knowKeep", "studioMarket.knowMove", "studioMarket.knowReview"]);
+    // 299.11 Yallapp's own are never reviewed or published: the team made them.
+    expect(knowLines({ afterEnd: "keep", publishedAt: null }, false).at(-1)![1]).toBe("studioMarket.knowMade");
   });
 });
 

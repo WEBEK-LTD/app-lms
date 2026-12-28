@@ -95,7 +95,7 @@ describe("41 the Works with strip", () => {
     expect(WORKS_WITH_ROWS.map((r) => r.label)).toEqual(["App stores, payments and messaging", "Websites and platforms"]);
     const names = WORKS_WITH_BRANDS.map((b) => b.name);
     expect(names).toContain("Xiaomi GetApps");
-    for (const name of ["Google Play", "Apple App Store", "Samsung Galaxy Store", "Huawei AppGallery", "WordPress", "WooCommerce", "Shopify", "Wix", "Salla", "WhatsApp", "Firebase", "iyzico", "Kashier", "Fawaterk"]) {
+    for (const name of ["Google Play", "Apple App Store", "Samsung Galaxy Store", "Huawei AppGallery", "WordPress", "WooCommerce", "Shopify", "Wix", "Salla", "WhatsApp", "Firebase", "iyzico", "Kashier", "Fawaterk", "Stripe", "PayPal"]) {
       expect(names).toContain(name);
     }
     // Only what Yallapp really connects to: every platform is on the Integrations page.
@@ -103,7 +103,7 @@ describe("41 the Works with strip", () => {
     for (const brand of WORKS_WITH_ROWS[1]!.brands) {
       if (brand.name !== "WordPress") expect(integrations, brand.name).toContain(brand.name);
     }
-    for (const name of ["iyzico", "Kashier", "Fawaterk", "Firebase"]) expect(integrations).toContain(name);
+    for (const name of ["iyzico", "Kashier", "Fawaterk", "Stripe", "PayPal", "Firebase"]) expect(integrations).toContain(name);
     expect(names).not.toContain("Bookly");
     expect(new Set(names).size).toBe(names.length);
   });

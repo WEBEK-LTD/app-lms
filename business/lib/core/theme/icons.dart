@@ -110,6 +110,7 @@ abstract final class AppIcons {
   static const markAllRead = Symbols.done_all_rounded;
   // 77 The app's chat.
   static const chat = Symbols.chat_rounded;
+  static const filter = Symbols.filter_list_rounded;
   static const attach = Symbols.attach_file_rounded;
   static const flag = Symbols.flag_rounded;
   static const block = Symbols.block_rounded;
@@ -189,6 +190,20 @@ abstract final class AppIcons {
   static const trendFlat = Symbols.trending_flat_rounded;
   // 289 A statement's month before (turns round in Arabic).
   static const previous = Symbols.chevron_left_rounded;
+  // 301 Yallapp's own team and its email.
+  static const work = Symbols.work_rounded;
+  static const reply = Symbols.reply_rounded;
+  static const replyAll = Symbols.reply_all_rounded;
+  static const forwardMail = Symbols.forward_rounded;
+  static const markUnread = Symbols.mark_email_unread_rounded;
+  static const toInbox = Symbols.move_to_inbox_rounded;
+  static const assign = Symbols.person_add_rounded;
+  static const readyAnswers = Symbols.quick_phrases_rounded;
+  static const mailboxes = Symbols.all_inbox_rounded;
+  static const sentMail = Symbols.outbox_rounded;
+  static const alerts = Symbols.monitoring_rounded;
+  static const contract = Symbols.contract_rounded;
+  static const pictures = Symbols.imagesmode_rounded;
 }
 
 /// Icons that point a way (back, forward, send) turn round in Arabic.

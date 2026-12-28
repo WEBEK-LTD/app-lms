@@ -28,6 +28,8 @@ export function agencyProxyConf(domain: string): string {
     'RequestHeader set X-Yallapp-Client-Ip "%{REMOTE_ADDR}s"',
     'RequestHeader set X-Yallapp-Proxy-Secret "TRUSTED_PROXY_SECRET_VALUE"',
     'RequestHeader set X-Forwarded-Proto "https"',
+    // 300 The address Netlify looks up for the visitor's country and city.
+    'RequestHeader set X-Forwarded-For "%{REMOTE_ADDR}s"',
     `RequestHeader edit Origin "^https://${pattern}$" "https://yallapp.com.tr"`,
     "RequestHeader unset X-Yallapp-Client-Country",
     "LimitRequestBody 7340032",

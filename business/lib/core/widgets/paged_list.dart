@@ -16,7 +16,16 @@ class PagedList<T> extends StatefulWidget {
     this.footer,
     this.padding = const EdgeInsets.fromLTRB(16, 12, 16, 24),
     this.spacing = 10,
+    this.filter,
+    this.beforeReload,
   });
+
+  /// 301 What the list shows: another one starts it over, in place of a new
+  /// key (for a list whose state is reached from outside).
+  final String? filter;
+
+  /// 301 Done before a pull to refresh loads again.
+  final Future<void> Function()? beforeReload;
 
   final Future<Paged<T>> Function(int page) load;
   final Widget Function(BuildContext context, T item) itemBuilder;
@@ -47,14 +56,25 @@ class PagedListState<T> extends State<PagedList<T>> {
     reload();
   }
 
+  @override
+  void didUpdateWidget(PagedList<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.filter == widget.filter) return;
+    _items.clear();
+    _last = null;
+    reload();
+  }
+
+  /// The filter changed while a page was loading: that page isn't its.
   Future<void> reload() async {
+    final filter = widget.filter;
     setState(() {
       _error = null;
       if (_last == null) _loading = true;
     });
     try {
       final page = await widget.load(1);
-      if (!mounted) return;
+      if (!mounted || filter != widget.filter) return;
       setState(() {
         _items
           ..clear()
@@ -63,7 +83,7 @@ class PagedListState<T> extends State<PagedList<T>> {
         _loading = false;
       });
     } on Object catch (e) {
-      if (!mounted) return;
+      if (!mounted || filter != widget.filter) return;
       setState(() {
         _loading = false;
         if (_last == null) {
@@ -78,10 +98,11 @@ class PagedListState<T> extends State<PagedList<T>> {
   Future<void> _loadMore() async {
     final last = _last;
     if (last == null || !last.hasMore || _more) return;
+    final filter = widget.filter;
     setState(() => _more = true);
     try {
       final page = await widget.load(last.page + 1);
-      if (!mounted) return;
+      if (!mounted || filter != widget.filter) return;
       setState(() {
         _items.addAll(page.items);
         _last = page;
@@ -138,6 +159,12 @@ class PagedListState<T> extends State<PagedList<T>> {
         },
       );
     }
-    return RefreshIndicator(onRefresh: reload, child: body);
+    return RefreshIndicator(
+      onRefresh: () async {
+        await widget.beforeReload?.call();
+        if (mounted) await reload();
+      },
+      child: body,
+    );
   }
 }

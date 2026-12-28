@@ -41,6 +41,7 @@ import { PlayAuto } from "./play-auto";
 import { ReadySection } from "./ready";
 import { ReviewSection } from "./review-section";
 import { StoreLinks } from "./store-links";
+import { TeamInvite } from "./team-invite";
 import { DownloadPageSection } from "./download-page";
 import { PublishingTabs } from "./tabs";
 import { courierAppNameOf, hasCourierJobs, secondAppRoleOf } from "@/lib/delivery/courier-app";
@@ -146,6 +147,10 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
   // 132.171 The console's look: the title with one main action in Ember (the store texts when our team publishes, the
   // builds when the owner does), Publishing's own pages as tabs under it; where it stands as tiles, each store opening in
   // the inspector; the steps, the listing, the review account and the stores' checks as cards, their long guides folded.
+  // 283.14 How the app is published, and the email to invite, come first; both of these stood over them, two screens long.
+  // 201 The links the stores ask for, whoever publishes: delete account page, privacy policy, support email.
+  const storeLinks = <StoreLinks app={app} platformUrl={appUrl()} text={text} name={name} />;
+  // 262 The app's download page: its link, QR code, own words and the badge for the owner's website. Near the top once the app is in a store.
   const downloadPage = <DownloadPageSection store={store} app={app} request={request} text={text} name={name} />;
   const header = (main: ReactNode) => (
     <>
@@ -161,10 +166,6 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
           <strong>{t("customApps.usesOwn", { name: customApp.name })}</strong> {t("customApps.usesOwnLine")} <Link href="/studio/editor">{t("customLook.openEditor")}</Link>
         </KitCallout>
       ) : null}
-      {/* 201 The links the stores ask for, whoever publishes: delete account page, privacy policy, support email. */}
-      <StoreLinks app={app} platformUrl={appUrl()} text={text} name={name} />
-      {/* 262 The app's download page: its link, QR code, own words and the badge for the owner's website. */}
-      {downloadPage}
     </>
   );
 
@@ -186,6 +187,7 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
     />
   );
 
+  const hasIos = hasFeature(current, "ios");
   const passwords = (
     <KitCallout icon="lock">{richText(t("publishing.passwords"), { email: () => <bdi dir="ltr">{teamEmail}</bdi> })}</KitCallout>
   );
@@ -213,14 +215,18 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
             />
           </div>
         </KitHero>
+        <TeamInvite email={teamEmail} ios={hasIos} />
         {passwords}
+        {storeLinks}
         <ReviewSection app={app} text={text} managed={false} delivery={deliveryNotes} />
+        {downloadPage}
       </KitPage>
     );
   }
 
   if (mode === "self") {
     const keys = hasStoreKeys(app);
+    const released = onGooglePlay(app, request);
     return (
       <KitPage>
         {header(
@@ -254,23 +260,28 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
             </ol>
           </KitFold>
         </KitHero>
+        {released ? downloadPage : null}
         {playAuto}
+        <TeamInvite email={teamEmail} ios={hasIos} self>
+          <form action={choosePublishingModeAction}>
+            <input type="hidden" name="mode" value="managed" />
+            <KitCallout
+              icon="storefront"
+              title={t("publishing.ratherWe")}
+              action={
+                <SubmitButton variant="secondary" className="h-10" pendingText={saving}>
+                  {t("publishing.managed")}
+                </SubmitButton>
+              }
+            >
+              {t("publishing.ratherWeText")}
+            </KitCallout>
+          </form>
+        </TeamInvite>
+        {storeLinks}
         <ReviewSection app={app} text={text} managed={false} delivery={deliveryNotes} />
-        <ReadySection items={readiness({ app, listing: null, ios: hasFeature(current, "ios"), managed: false, platformUrl: appUrl() })} text={text} />
-        <form action={choosePublishingModeAction}>
-          <input type="hidden" name="mode" value="managed" />
-          <KitCallout
-            icon="storefront"
-            title={t("publishing.ratherWe")}
-            action={
-              <SubmitButton variant="secondary" className="h-10" pendingText={saving}>
-                {t("publishing.managed")}
-              </SubmitButton>
-            }
-          >
-            {t("publishing.ratherWeText")}
-          </KitCallout>
-        </form>
+        <ReadySection items={readiness({ app, listing: null, ios: hasFeature(current, "ios"), plan: current, managed: false, platformUrl: appUrl() })} text={text} />
+        {released ? null : downloadPage}
       </KitPage>
     );
   }
@@ -290,7 +301,7 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
     doneAt: request.checklist[step.id] ? formatDateTime(new Date(request.checklist[step.id]!), lang) : null,
   }));
   const stores = requestStores(request);
-  const ready = readiness({ app, listing: request.listing, ios: hasFeature(current, "ios"), managed: true, platformUrl: appUrl() });
+  const ready = readiness({ app, listing: request.listing, ios: hasFeature(current, "ios"), plan: current, managed: true, platformUrl: appUrl() });
   const stopping = ready.filter((item) => item.state === "missing").length;
   const live = stores.filter((which) => trackOf(request, which).status === "live").length;
   const rejected = stores.find((which) => trackOf(request, which).status === "rejected" && trackOf(request, which).rejection) ?? null;
@@ -473,6 +484,11 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[14px] bg-(--sp-soft) px-4 py-3">{next}</div>
       </section>
 
+      {live ? downloadPage : null}
+
+      {/* 283.13 The email to invite, before the steps that ask for it. */}
+      <TeamInvite email={teamEmail} ios={hasIos} />
+
       <KitSection
         titleId="h-checklist"
         title={t("publishing.yourSteps")}
@@ -493,6 +509,7 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
       </KitSection>
 
       {playAuto}
+      {storeLinks}
 
       <KitSection
         titleId="h-listing"
@@ -549,6 +566,7 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
 
       <ReviewSection app={app} text={text} managed delivery={deliveryNotes} />
       <ReadySection items={ready} text={text} />
+      {live ? null : downloadPage}
 
       {/* 35, 36, 42 Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps: 138 the client's own, with automatic uploads once connected; folded behind one line. */}
       <div id="h-more-stores" className="scroll-mt-6">

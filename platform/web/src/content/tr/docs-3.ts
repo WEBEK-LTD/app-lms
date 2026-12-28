@@ -14,7 +14,7 @@ export const TR_DOCS_3: Record<string, DocTranslation> = {
 
 ## Uygulama türü
 
-**Akademi**, **Mağaza**, **Randevu** veya **Emlak**'ı seçin. [Uygulama türünüzü seçin](/docs/app-types) rehberine bakın.
+**Akademi**, **Mağaza**, **Randevu**, **Emlak** ya da başka bir tür seçin. [Uygulama türünüzü seçin](/docs/app-types) rehberine bakın.
 
 ## Web sitesi
 
@@ -39,12 +39,12 @@ Canlı önizleme seçimlerinizi anında gösterir. Sayfalarınız, ikincil renk,
 - **Ekran görüntüleri**: Google Play için 2 ila 8 telefon ekran görüntüsü ve 1320 × 2868, 1290 × 2796 veya 1260 × 2736 piksel boyutunda en fazla 10 iPhone ekran görüntüsü. Saydamlık içermeyen PNG veya JPEG. iPhone ekran görüntülerinde fiyat veya satın alma düğmesi göstermeyin.
 - **Tabletler ve iPad'ler** (isteğe bağlı): kısa kenarı en az 1080 piksel olan en fazla 8 Google Play tablet ekran görüntüsü (7 inç ve 10 inç tabletlerde gösterilir) ve 2064 × 2752 veya 2048 × 2732 piksel boyutunda en fazla 10 iPad ekran görüntüsü. iPhone uygulamanız iPad'de çalıştığında App Store iPad ekran görüntüleri ister.
 - **Ekran görüntülerini çerçevele** (isteğe bağlı): her biri uygulamanızın ana renginde ince bir telefon çerçevesi içinde, üstünde bir açıklamayla gönderilir. Açıklamaları ekran görüntülerinizin sırasıyla, her satıra bir tane yazın.
-- **Bu metinlerin dili** ve **uygulamanızın diğer dillerinde mağaza sayfası**: uygulamanızın birden fazla dili olduğunda başlığı, açıklamaları ve ekran görüntüsü açıklamalarını her dilde yazın. Google Play ve App Store metinleri kullanıcının dilinde gösterir; boş bıraktığınız bir dilde ana metinler görünür. Sizin için yayımladığımızda her yeni sürüm mağaza sayfasını tüm dillerde ekran görüntüleriyle gönderir.
+- **Bu metinlerin dili** ve **uygulamanızın diğer dillerinde mağaza sayfası**: uygulamanızın birden fazla dili olduğunda başlığı, açıklamaları ve ekran görüntüsü açıklamalarını her dilde yazın. Google Play ve App Store metinleri kullanıcının dilinde gösterir; boş bıraktığınız bir dilde ana metinler görünür. Sizin için yayınladığımızda her yeni sürüm mağaza sayfasını tüm dillerde ekran görüntüleriyle gönderir.
 
 ## Yayın
 
 - **App Store Connect API anahtarı**: **App Store Connect › Users and Access › Integrations › App Store Connect API** bölümündeki Issuer ID, Key ID ve özel anahtar (.p8), App Manager rolüyle. iOS uygulamanızı imzalamak için gerekir; o olmadan yalnızca Android uygulamasını alırsınız.
-- **Anlık bildirimler** (isteğe bağlı): Firebase'den google-services.json ve GoogleService-Info.plist dosyalarınız. [Firebase ile anlık bildirimler](/docs/push-notifications) rehberine bakın.
+- **Anlık bildirimler** (isteğe bağlı): **Bildirimleri Yallapp kursun (önerilen)** seçeneğini seçin ya da kendi Firebase'inizin google-services.json ve GoogleService-Info.plist dosyalarını yükleyin. [Firebase ile anlık bildirimler](/docs/push-notifications) rehberine bakın.
 - **Her paket**: uygulamanın yayınını ekibimizden istemediyseniz (**Yayın** sayfası), sizin için Google Play'e yükleyebilmemiz için bir **Google Play hizmet hesabı anahtarı** (JSON) da gerekir. [Google Play'de yayınlayın](/docs/google-play) rehberine bakın.
 
 Anahtarlar şifrelenir, bir daha gösterilmez ve yalnızca başlattığınız derlemeler için kullanılır. Onları istediğiniz zaman kaldırabilirsiniz.
@@ -56,8 +56,8 @@ Bitirdiğinizde ilk derlemeniz sıraya alınır. [Derlemeler ve indirmeler](/doc
   },
   "pages-and-look": {
     title: "Sayfalar ve görünüm",
-    description: "Uygulamanızın sayfalarını bloklarla oluşturun, alt sekmeleri ayarlayın, görünümü seçin ve yeni derleme olmadan yayımlayın.",
-    body: `Panelinizdeki **Sayfalar ve görünüm** düzenleyicisi, uygulamanızın ekranlarını bir site oluşturucu gibi kurduğunuz yerdir. Yayımladığınızda uygulamanız yeni sayfaları, yeni derleme ya da mağaza güncellemesi olmadan bir sonraki açılışta gösterir.
+    description: "Uygulamanızın sayfalarını bloklarla oluşturun, alt sekmeleri ayarlayın, görünümü seçin ve yeni derleme olmadan yayınlayın.",
+    body: `Panelinizdeki **Sayfalar ve görünüm** düzenleyicisi, uygulamanızın ekranlarını bir site oluşturucu gibi kurduğunuz yerdir. Yayınladığınızda uygulamanız yeni sayfaları, yeni derleme ya da mağaza güncellemesi olmadan bir sonraki açılışta gösterir.
 
 ## Bir tasarımdan başlayın
 
@@ -66,7 +66,7 @@ Her uygulama türünün üç ya da dört hazır tasarımı vardır; örneğin bi
 - **Marka** adımında **Tasarım** altından bir tasarım ya da **Sayfalarımı koru**'yu seçin.
 - **Sayfalar ve görünüm**'de **Bir tasarımdan başla**'yı açın ve **Bu tasarımı kullan**'ı seçin.
 
-Tasarım taslağınızın yerini alır, uygulamanızın gösterdiklerinin değil: yayımlanmış sayfalarınız siz yayımlayana kadar kalır. Blokları örnek metinlerle gelir; siz değiştirene kadar düzenleyicide **Örnek metin** olarak işaretlenir. Yayımlamadan önce kendi metinlerinizi yazın. İletişim bloğu bize verdiğiniz web sitesini, e-postayı ve WhatsApp numarasını alır; hiçbiri yoksa çıkarılır.
+Tasarım taslağınızın yerini alır, uygulamanızın gösterdiklerinin değil: yayınlanmış sayfalarınız siz yayınlayana kadar kalır. Blokları örnek metinlerle gelir; siz değiştirene kadar düzenleyicide **Örnek metin** olarak işaretlenir. Yayınlamadan önce kendi metinlerinizi yazın. İletişim bloğu bize verdiğiniz web sitesini, e-postayı ve WhatsApp numarasını alır; hiçbiri yoksa çıkarılır.
 
 ## Sayfalar ve bloklar
 
@@ -118,9 +118,9 @@ Ana renginiz ve logonuz Marka adımından gelir.
 
 ## Taslaklar ve yayın
 
-Çalışırken değiştirdiğiniz her şey taslak olarak kaydedilir ve düzenleyici **Yayımlanmamış değişiklikler** gösterir. Hazır olduğunuzda **Yayımla**'yı seçin. Baştan başlamak için taslağı silip yayımlanmış sayfalara dönün. İlk kez yayımlayana kadar uygulamanız türü için hazırlanmış başlangıç sayfalarını gösterir.
+Çalışırken değiştirdiğiniz her şey taslak olarak kaydedilir ve düzenleyici **Yayınlanmamış değişiklikler** gösterir. Hazır olduğunuzda **Yayınla**'yı seçin. Baştan başlamak için taslağı silip yayınlanmış sayfalara dönün. İlk kez yayınlayana kadar uygulamanız türü için hazırlanmış başlangıç sayfalarını gösterir.
 
-> WordPress'te Yallapp eklentisi yayımlanmış sayfalarınızı alır ve kendi içeriğinizle doldurur. Bir değişikliği hemen görmek için eklentinin ayarlarındaki **App pages and look**'u kullanın.
+> WordPress'te Yallapp eklentisi yayınlanmış sayfalarınızı alır ve kendi içeriğinizle doldurur. Bir değişikliği hemen görmek için eklentinin ayarlarındaki **App pages and look**'u kullanın.
 
 ## Yerleşik ekranlar
 
@@ -130,7 +130,7 @@ Kurs sayfaları, dersler, sınavlar, ürün sayfaları, sepet, saat ayırtma, il
   "preview-your-app": {
     title: "Uygulamanızı önizleyin",
     description: "Gerçek uygulamanızı derlemeden önce mevcut kurulumunuz, içeriğiniz ve sayfalarınızla tarayıcınızda veya telefonunuzda deneyin.",
-    body: `Panelinizdeki **Uygulamanızı önizleyin**, bir derleme başlatmadan önce gerçek uygulamanızı mevcut kurulumunuz ve içeriğinizle tarayıcınızda çalıştırır. Uygulama türünün, içeriğin, markanın, şablon ve yazı tipinin, sayfaların, alt sekmelerin ve dillerin doğru olduğunu kontrol etmek için kullanın. Önizlemedeki hiçbir şey yayımlanmaz ya da uygulamanızı kullananlara gönderilmez.
+    body: `Panelinizdeki **Uygulamanızı önizleyin**, bir derleme başlatmadan önce gerçek uygulamanızı mevcut kurulumunuz ve içeriğinizle tarayıcınızda çalıştırır. Uygulama türünün, içeriğin, markanın, şablon ve yazı tipinin, sayfaların, alt sekmelerin ve dillerin doğru olduğunu kontrol etmek için kullanın. Önizlemedeki hiçbir şey yayınlanmaz ya da uygulamanızı kullananlara gönderilmez.
 
 ## Önizlemeyi açın
 
@@ -146,10 +146,10 @@ Kurs sayfaları, dersler, sınavlar, ürün sayfaları, sepet, saat ayırtma, il
 
 Önizleme, uygulama türünüzü seçtiğiniz andan itibaren çalışır. Bir adım tamamlanana kadar ad için "Your app" gibi yer tutucular kullanır ve sayfa hâlâ eksik olanları listeler. **Web sitesi** adımında içeriğinizin nereden geleceğini seçene kadar önizleme yalnızca bunu gösterir.
 
-## Yayımlanmış sayfalar ve taslaklar
+## Yayınlanmış sayfalar ve taslaklar
 
 - İçeriği Yallapp'te yönetilen ya da bağlı bir platformdan gelen uygulamalar **Sayfalar ve görünüm**'deki taslağı gösterebilir: telefonun üstündeki **Sayfalar ve görünüm'deki taslak**'ı seçin.
-- WordPress siteleri ve kendi API'niz sayfaları yalnızca yayımladığınızda alır; bu yüzden önizlemeleri yayımlanmış sayfaları gösterir.
+- WordPress siteleri ve kendi API'niz sayfaları yalnızca yayınladığınızda alır; bu yüzden önizlemeleri yayınlanmış sayfaları gösterir.
 
 ## Giriş yapmak
 
@@ -188,7 +188,7 @@ Panelinizde **Diller**'i (ya da **Sayfalar ve görünüm › Diller**'i) açın.
 - Oklar uygulamadaki dil seçicinin sırasını belirler.
 - Çöp kutusu bir dili kaldırır. Yeniden eklemeniz ihtimaline karşı çevirileri saklanır.
 
-Değişiklikler taslağınıza kaydedilir. Uygulamanıza göndermek için **Yayımla**'yı seçin. Uygulamanızın kaç dili olabileceği, kim çevirirse çevirsin paketinize bağlıdır.
+Değişiklikler taslağınıza kaydedilir. Uygulamanıza göndermek için **Yayınla**'yı seçin. Uygulamanızın kaç dili olabileceği, kim çevirirse çevirsin paketinize bağlıdır.
 
 ## Metinlerinizi çevirin
 
@@ -197,7 +197,7 @@ Diller sayfasının **Çeviriler** bölümü, seçtiğiniz dilde uygulamanızın
 - **Sayfalarınız ve sekmeleriniz**: sekme adları, sayfa başlıkları ve bloklarınızın, slaytlarınızın, sorularınızın ve kişilerinizin metinleri.
 - **Uygulamanın kendi metinleri**: düğmeleri, ekranları ve mesajları.
 
-Her metni altındaki kutuya yazın. **Göster: Eksik** hâlâ çeviri gerektirenleri listeler, **Ara** bir kelimeyi, metni veya anahtarı bulur. **İngilizceyi kopyala**, olduğu gibi bıraktığınız marka adları için İngilizceyi doldurur. **Çevirileri kaydet**'i, ardından **Yayımla**'yı seçin. **Şu dilde önizle**, yayımlamadan önce uygulamanızı o dilde açar (web sitesi olmayan uygulamalar; diğerleri yayımlanmış olanı gösterir).
+Her metni altındaki kutuya yazın. **Göster: Eksik** hâlâ çeviri gerektirenleri listeler, **Ara** bir kelimeyi, metni veya anahtarı bulur. **İngilizceyi kopyala**, olduğu gibi bıraktığınız marka adları için İngilizceyi doldurur. **Çevirileri kaydet**'i, ardından **Yayınla**'yı seçin. **Şu dilde önizle**, yayınlamadan önce uygulamanızı o dilde açar (web sitesi olmayan uygulamalar; diğerleri yayınlanmış olanı gösterir).
 
 Çevirmediğiniz bir metin Arapça ve Türkçede Yallapp'in çevirisini, aksi halde sayfalarınız için varsayılan dili, uygulamanın kendi metinleri için İngilizceyi gösterir. Sizin çeviriniz her zaman önceliklidir, Yallapp'inkinden de: Arapça ve Türkçede onun metninden başlamak için **Yallapp'inkini değiştir**'i seçin. Yallapp'in yazdığı bir metni, örneğin bir sekme adını değiştirirseniz, onu çevirmek size kalır.
 
@@ -219,9 +219,11 @@ Arapça, Farsça, İbranice, Urduca, Peştuca ve Uygurca sağdan sola yazılır:
   "push-notifications": {
     title: "Firebase ile anlık bildirimler",
     description: "Bir Firebase projesi oluşturun, uygulamalarınızı ekleyin, Apple anlık bildirimlerini bağlayın ve ilk bildiriminizi gönderin.",
-    body: `Anlık bildirimler kendi Firebase projeniz üzerinden gönderilir; böylece müşterilerinizin cihazları bizim değil sizin hesabınız altında kaydedilir. Firebase bu kullanım için ücretsizdir. Bir kez kurun; yaklaşık 20 dakika sürer.
+    body: `Anlık bildirimler Firebase üzerinden gider; bu, Google'ın bu kullanım için ücretsiz olan bir hizmetidir. Onları sizin için Yallapp kurabilir ya da kendi Firebase projenizi kullanırsınız.
 
-Yallapp'in barındırılan API'sindeki uygulamalar (içeriği Yallapp'te yönetilen ya da bağlı bir mağazası olan) bunların hiçbirine gerek duymaz: **Yayınlama** adımında **Bildirimleri Yallapp kursun (önerilen)** seçeneğini seçin; Yallapp uygulamalarınızı kendi Firebase'ine ekler ve dosyalarını derlemelerinize koyar. Aşağıdaki adımlar **Kendi Firebase'imi kullan** içindir.
+**Yallapp kurduğunda**: Yallapp'in barındırılan API'sindeki uygulamalar (içeriği Yallapp'te yönetilen ya da bağlı bir mağazası olan) ve Yallapp eklentisi 0.4.49 veya sonrası olan WordPress uygulamaları içindir. **Yayınlama** adımında **Bildirimleri Yallapp kursun (önerilen)** seçeneğini seçin; Yallapp uygulamalarınızı kendi Firebase'ine ekler ve dosyalarını derlemelerinize koyar. iPhone'lar için Apple'dan aldığınız APNs anahtarınızı da **iPhone bildirimleri** altına ekleyin; anahtarı oluşturmak, [Apple anlık bildirimlerini bağlayın](#connect-apple-push-notifications) bölümünün 1. adımıdır.
+
+**Kendi Firebase'inizle** müşterilerinizin cihazları bizim değil sizin hesabınız altında kaydedilir. Aynı adımda **Kendi Firebase'imi kullan** seçeneğini seçin ve aşağıdaki adımları bir kez uygulayın; yaklaşık 20 dakika sürer. Kendi API'nizdeki uygulamalar her zaman kendi Firebase'inizi kullanır.
 
 ## Başlamadan önce
 
@@ -241,7 +243,7 @@ Projede **Add app › Android**'i seçin. **Android paket adınızı** Mağaza s
 
 **Add app › Apple (iOS)**'u seçin. **iOS bundle ID'nizi** Mağaza sayfası adımındakiyle birebir aynı girin, uygulamayı kaydedin ve **GoogleService-Info.plist**'i indirin.
 
-## Apple anlık bildirimlerini bağlayın
+## Apple anlık bildirimlerini bağlayın {#connect-apple-push-notifications}
 
 iPhone'lar bildirimleri yalnızca Apple üzerinden alır; bu yüzden Firebase'in Apple'dan bir anahtara ihtiyacı vardır:
 
@@ -351,7 +353,7 @@ Değişiklikler yeni derleme olmadan hemen uygulanır. WordPress'te aynı kurall
 
 ## Mağaza inceleyicileri için erişim
 
-Apple ve Google inceleyicilerinin giriş yapabilmesi gerekir ve kodlarınızı alamazlar. Bir inceleme telefon numarası ve sabit bir kod belirleyin ve ikisini de mağazalara verin: Google Play Console'da **App access** altında, App Store Connect'te **App Review Information** altında. Bu olmadan uygulamanız reddedilebilir. Uygulamanız yalnızca e-postayla giriş yapıyorsa bir inceleme e-posta adresi de belirleyin ve mağazalara kodla birlikte o adresi verin: uygulama onlara telefon alanı göstermez. Hiçbirine e-posta ya da mesaj gönderilmez. Uygulamanızı ekibimiz yayımladığında bunları **Yayın** sayfasındaki **Mağaza inceleyicileri için** bölümüne ekleyin.
+Apple ve Google inceleyicilerinin giriş yapabilmesi gerekir ve kodlarınızı alamazlar. Bir inceleme telefon numarası ve sabit bir kod belirleyin ve ikisini de mağazalara verin: Google Play Console'da **App access** altında, App Store Connect'te **App Review Information** altında. Bu olmadan uygulamanız reddedilebilir. Uygulamanız yalnızca e-postayla giriş yapıyorsa bir inceleme e-posta adresi de belirleyin ve mağazalara kodla birlikte o adresi verin: uygulama onlara telefon alanı göstermez. Hiçbirine e-posta ya da mesaj gönderilmez. Uygulamanızı ekibimiz yayınladığında bunları **Yayın** sayfasındaki **Mağaza inceleyicileri için** bölümüne ekleyin.
 
 WordPress'te aynısı eklentinin **Store review access** ayarlarındadır: bir test numarası, bir test e-posta adresi ve sabit bir kod. E-postayla girişte inceleyiciler test e-posta adresini ve şifre olarak sabit kodu yazar. Çalışanlarınızdan birinin hesabına ait olmayan bir adres kullanın.
 
@@ -404,11 +406,11 @@ Sayılar geldiğinde ülkeyi bağlantıdan çıkarırız ve IP adresini asla sak
 
 ## Ne kadar saklanır
 
-Uygulamanın gönderdikleri (her açılış, ekran veya arama) her planda 90 gün saklanır. Bunlardan hesaplanan günlük toplamlar planınızın belirlediği süre boyunca saklanır: Starter'da 3 ay, Growth'ta 1 yıl, Pro'da 2 yıl ve Business'ta 3 yıl (süreyi **Lisans ve eklenti** sayfasındaki plan ayrıntılarınız ve [fiyatlar sayfası](/pricing) gösterir) ve Analiz sayfası daha geriye gitmez. Uygulamanız silindiğinde her şey silinir. Uygulamanızın gizlilik politikası birinci taraf kullanım istatistikleri kullandığınızı belirtmelidir: [Google Play'de yayınlayın](/docs/google-play) ve [App Store'da yayınlayın](/docs/app-store) rehberlerindeki mağaza yanıtlarına bakın.
+Uygulamanın gönderdikleri (her açılış, ekran veya arama) her pakette 90 gün saklanır. Bunlardan hesaplanan günlük toplamlar paketinizin belirlediği süre boyunca saklanır: Starter'da 3 ay, Growth'ta 1 yıl, Pro'da 2 yıl ve Business'ta 3 yıl (süreyi **Lisans ve eklenti** sayfasındaki paket ayrıntılarınız ve [fiyatlar sayfası](/pricing) gösterir) ve Analiz sayfası daha geriye gitmez. Uygulamanız silindiğinde her şey silinir. Uygulamanızın gizlilik politikası birinci taraf kullanım istatistikleri kullandığınızı belirtmelidir: [Google Play'de yayınlayın](/docs/google-play) ve [App Store'da yayınlayın](/docs/app-store) rehberlerindeki mağaza yanıtlarına bakın.
 
 ---
 
-Analiz her pakette vardır. Geldikten sonra yaptığınız ilk derlemeden itibaren sayar: başlamak için yeni bir sürüm derleyip yayımlayın.
+Analiz her pakette vardır. Geldikten sonra yaptığınız ilk derlemeden itibaren sayar: başlamak için yeni bir sürüm derleyip yayınlayın.
 `,
   },
 };

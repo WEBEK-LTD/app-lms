@@ -15,8 +15,8 @@ import { optionalText, type PageSection, type PageSectionProps } from "./marketi
  * page's own.
  */
 
-/** Where the Community lives (src/proxy.ts maps it to /community/…). */
-const COMMUNITY_URL = "https://community.yallapp.com.tr";
+/** Where the Community lives (src/proxy.ts maps it to /community/…). 299.9 In the page's language (components/community/site/context.ts). */
+export const communityUrl = (lang: Lang) => `https://community.yallapp.com.tr/?lang=${lang}`;
 
 const cta = "flex h-12 items-center gap-2 self-start rounded-xl bg-ember px-5 text-[15px] font-bold text-white no-underline hover:text-white";
 
@@ -34,6 +34,8 @@ export type Words = {
   features: { icon: IconName; name: string; text: string }[];
   shots: { file: string; alt: string }[];
   hero: string;
+  /** 299.9 With every picture: the members, posts and jobs in them are made up. */
+  sample: string;
 };
 
 export const WORDS: Record<Lang, Words> = {
@@ -41,7 +43,7 @@ export const WORDS: Record<Lang, Words> = {
     title: "Yallapp Community",
     description: "Where people who build apps with Yallapp ask, learn and show their work: questions and tutorials, posts and stories, groups, messages, the Academy, challenges, pros, jobs and live events.",
     eyebrow: "Yallapp Community",
-    intro: "Where people who build apps with Yallapp ask, learn and show their work. Free to join, on the web and in the Yallapp Community app.",
+    intro: "Where people who build apps with Yallapp ask, learn and show their work. Free to join, on the web.",
     join: "Join the Community",
     open: "Open the Community",
     whatTitle: "What you'll find there",
@@ -63,18 +65,19 @@ export const WORDS: Record<Lang, Words> = {
       { icon: "workspace_premium", name: "Points and badges", text: "Points for helping others, levels, a leaderboard, and badges for pros, businesses and active members." },
     ],
     shots: [
-      { file: "feed", alt: "The Community's feed: a member's post with a photo" },
-      { file: "showcase", alt: "The showcase: an app a member built" },
-      { file: "challenge", alt: "A challenge with its dates, reward and how to enter" },
-      { file: "jobs", alt: "Jobs: a job posted by the Yallapp team" },
+      { file: "feed", alt: "The Community's feed, with a sample post and its photo" },
+      { file: "showcase", alt: "The showcase, with a sample app" },
+      { file: "challenge", alt: "A sample challenge with its dates, reward and how to enter" },
+      { file: "jobs", alt: "The jobs page, with a sample job" },
     ],
-    hero: "The Community's home: stories, the feed with a member's photo post, this month's challenge and the events",
+    hero: "The Community's home page with sample content: stories, the box to share a post, the month's challenge and the events",
+    sample: "Sample content",
   },
   ar: {
     title: "مجتمع Yallapp",
     description: "حيث يسأل من يبنون تطبيقاتهم مع Yallapp ويتعلّمون ويعرضون أعمالهم: أسئلة ودروس، ومنشورات وقصص، ومجموعات، ورسائل، والأكاديمية، والتحديات، والمحترفون، والوظائف، والفعاليات المباشرة.",
     eyebrow: "مجتمع Yallapp",
-    intro: "حيث يسأل من يبنون تطبيقاتهم مع Yallapp ويتعلّمون ويعرضون أعمالهم. الانضمام مجاني، على الويب وفي تطبيق Yallapp Community.",
+    intro: "حيث يسأل من يبنون تطبيقاتهم مع Yallapp ويتعلّمون ويعرضون أعمالهم. الانضمام مجاني، على الويب.",
     join: "انضم إلى المجتمع",
     open: "افتح المجتمع",
     whatTitle: "ما ستجده هناك",
@@ -96,18 +99,19 @@ export const WORDS: Record<Lang, Words> = {
       { icon: "workspace_premium", name: "نقاط وشارات", text: "نقاط لمساعدة الآخرين، ومستويات، ولوحة متصدرين، وشارات للمحترفين والأعمال والأعضاء النشطين." },
     ],
     shots: [
-      { file: "feed", alt: "خلاصة المجتمع: منشور عضو بصورة" },
-      { file: "showcase", alt: "معرض التطبيقات: تطبيق بناه أحد الأعضاء" },
-      { file: "challenge", alt: "تحدٍّ بمواعيده وجائزته وطريقة المشاركة" },
-      { file: "jobs", alt: "الوظائف: وظيفة نشرها فريق Yallapp" },
+      { file: "feed", alt: "خلاصة المجتمع، بمنشور للعرض وصورته" },
+      { file: "showcase", alt: "معرض التطبيقات، بتطبيق للعرض" },
+      { file: "challenge", alt: "تحدٍّ للعرض بمواعيده وجائزته وطريقة المشاركة" },
+      { file: "jobs", alt: "صفحة الوظائف، بوظيفة للعرض" },
     ],
-    hero: "الصفحة الرئيسية للمجتمع: القصص، والخلاصة بمنشور عضو بصورة، وتحدي الشهر، والفعاليات",
+    hero: "الصفحة الرئيسية للمجتمع بمحتوى للعرض: القصص، ومربع كتابة منشور، وتحدي الشهر، والفعاليات",
+    sample: "محتوى للعرض",
   },
   tr: {
     title: "Yallapp Community",
     description: "Yallapp ile uygulama yapanların sorduğu, öğrendiği ve işlerini gösterdiği yer: sorular ve rehberler, gönderiler ve hikâyeler, gruplar, mesajlar, Akademi, yarışmalar, profesyoneller, işler ve canlı etkinlikler.",
     eyebrow: "Yallapp Community",
-    intro: "Yallapp ile uygulama yapanların sorduğu, öğrendiği ve işlerini gösterdiği yer. Katılmak ücretsiz; web’de ve Yallapp Community uygulamasında.",
+    intro: "Yallapp ile uygulama yapanların sorduğu, öğrendiği ve işlerini gösterdiği yer. Katılmak ücretsiz; web'de.",
     join: "Topluluğa katıl",
     open: "Topluluğu aç",
     whatTitle: "Orada neler var",
@@ -115,7 +119,7 @@ export const WORDS: Record<Lang, Words> = {
     shotsTitle: "Nasıl görünüyor",
     shotsText: "Topluluğun kendi sayfaları, açık ve koyu modda.",
     features: [
-      { icon: "forum", name: "Soru ve cevap", text: "Uygulamanızı sorun; üyeler ve Yallapp ekibi cevaplar, en iyi cevap işaretlenir." },
+      { icon: "forum", name: "Soru ve cevap", text: "Uygulamanız hakkında sorun; üyeler ve Yallapp ekibi cevaplar, en iyi cevap işaretlenir." },
       { icon: "menu_book", name: "Rehberler", text: "Üyelerin yazdığı, fotoğraflı ve videolu adım adım rehberler." },
       { icon: "dynamic_feed", name: "Gönderiler ve hikâyeler", text: "İlerlemenizi fotoğraflı gönderilerle ve bir gün süren hikâyelerle paylaşın." },
       { icon: "apps", name: "Vitrin", text: "Yaptığınız uygulamaları mağaza bağlantılarıyla gösterin, başkalarının yaptıklarını görün." },
@@ -129,12 +133,13 @@ export const WORDS: Record<Lang, Words> = {
       { icon: "workspace_premium", name: "Puanlar ve rozetler", text: "Başkalarına yardım için puanlar, seviyeler, bir lider tablosu ve profesyoneller, işletmeler ve aktif üyeler için rozetler." },
     ],
     shots: [
-      { file: "feed", alt: "Topluluğun akışı: bir üyenin fotoğraflı gönderisi" },
-      { file: "showcase", alt: "Vitrin: bir üyenin yaptığı uygulama" },
-      { file: "challenge", alt: "Tarihleri, ödülü ve nasıl katılınacağıyla bir yarışma" },
-      { file: "jobs", alt: "İşler: Yallapp ekibinin verdiği bir ilan" },
+      { file: "feed", alt: "Topluluğun akışı, fotoğraflı örnek bir gönderiyle" },
+      { file: "showcase", alt: "Vitrin, örnek bir uygulamayla" },
+      { file: "challenge", alt: "Tarihleri, ödülü ve nasıl katılınacağıyla örnek bir yarışma" },
+      { file: "jobs", alt: "İşler sayfası, örnek bir ilanla" },
     ],
-    hero: "Topluluğun ana sayfası: hikâyeler, bir üyenin fotoğraflı gönderisiyle akış, bu ayın yarışması ve etkinlikler",
+    hero: "Örnek içerikle topluluğun ana sayfası: hikâyeler, gönderi yazma kutusu, ayın yarışması ve etkinlikler",
+    sample: "Örnek içerik",
   },
 };
 
@@ -147,16 +152,20 @@ export function CommunityHero({ lang, w }: PageSectionProps) {
           <span className="self-start rounded-full bg-white/10 px-3 py-1 text-[13px] font-bold">{w("eyebrow")}</span>
           <h1 className="m-0 text-[36px] leading-[1.08] font-extrabold tracking-[-1px] sm:text-[52px]">{w("title")}</h1>
           <p className="m-0 text-[17px] leading-relaxed text-white/80 sm:text-[19px]">{w("intro")}</p>
-          <a href={COMMUNITY_URL} className={cta} data-community-cta="">
+          <a href={communityUrl(lang)} className={cta} data-community-cta="">
             <Icon name="groups" size={20} />
             {w("join")}
             <Icon name="open_in_new" size={18} />
           </a>
         </div>
-        <div className="overflow-hidden rounded-t-2xl border border-b-0 border-white/15">
-          <img src="/community/screens/desktop-home.webp" alt={words.hero} width={1200} height={750} className="theme-light-only block h-auto w-full" />
-          <img src="/community/screens/desktop-home-dark.webp" alt={words.hero} width={1200} height={750} className="theme-dark-only h-auto w-full" />
-        </div>
+        <figure className="m-0 flex flex-col gap-2.5">
+          <figcaption className="text-sm font-semibold text-white/70">{words.sample}</figcaption>
+          {/* 299.9 Shown down to the feed's tabs: the sample post under them tells of a result nobody had. */}
+          <div className="aspect-[15/8] overflow-hidden rounded-t-2xl border border-b-0 border-white/15">
+            <img src="/community/screens/desktop-home.webp" alt={words.hero} width={1200} height={750} className="theme-light-only block h-auto w-full" />
+            <img src="/community/screens/desktop-home-dark.webp" alt={words.hero} width={1200} height={750} className="theme-dark-only h-auto w-full" />
+          </div>
+        </figure>
       </div>
     </section>
   );
@@ -189,13 +198,16 @@ export function CommunityLooks(props: PageSectionProps) {
       <SectionTitle title={w("title")} text={optionalText(props, "text")} />
       <div className="flex flex-wrap justify-center gap-6" data-community-shots="">
         {words.shots.map((s) => (
-          <figure key={s.file} className="m-0 w-[240px] max-w-full overflow-hidden rounded-[28px] border-[6px] border-[#0e0d24] bg-[#0e0d24]">
-            <img src={`/community/screens/${s.file}.webp`} alt={s.alt} width={390} height={700} loading="lazy" className="theme-light-only block h-auto w-full" />
-            <img src={`/community/screens/${s.file}-dark.webp`} alt={s.alt} width={390} height={700} loading="lazy" className="theme-dark-only h-auto w-full" />
+          <figure key={s.file} className="m-0 flex w-[240px] max-w-full flex-col gap-2.5">
+            <div className="overflow-hidden rounded-[28px] border-[6px] border-[#0e0d24] bg-[#0e0d24]">
+              <img src={`/community/screens/${s.file}.webp`} alt={s.alt} width={390} height={700} loading="lazy" className="theme-light-only block h-auto w-full" />
+              <img src={`/community/screens/${s.file}-dark.webp`} alt={s.alt} width={390} height={700} loading="lazy" className="theme-dark-only h-auto w-full" />
+            </div>
+            <figcaption className="text-center text-sm font-semibold text-ink-4">{words.sample}</figcaption>
           </figure>
         ))}
       </div>
-      <a href={COMMUNITY_URL} className={cta}>
+      <a href={communityUrl(lang)} className={cta}>
         {w("open")}
         <Icon name="arrow_forward" size={20} />
       </a>

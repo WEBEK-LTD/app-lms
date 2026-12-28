@@ -46,7 +46,9 @@ import type { Appearance, LayoutContent } from "@/lib/pages/types";
 import { richText } from "@/i18n/rich";
 import { DesignThumb } from "../pages/preview";
 import { PlayKeySteps } from "./play-key-steps";
+import { TeamInviteEmail } from "../publishing/team-invite";
 import { studioPathFor } from "@/lib/studio/section";
+import { authWords, rtlLanguage } from "@/lib/studio/auth-preview-words";
 
 /**
  * 111 A dashboard address as this page opens it: in a Studio project's frame
@@ -779,6 +781,7 @@ export function BrandingStep({
   icon,
   logo,
   fontCount,
+  appLang,
   ...designs
 }: {
   values: { appName: string; shortName: string; primaryColor: string; splashColor: string; template: string; font: string };
@@ -786,8 +789,11 @@ export function BrandingStep({
   logo: { id: string; url: string } | null;
   /** 97.1 How many free fonts there are to choose from. */
   fontCount: number;
+  /** 299.14 The app's main language: the live preview reads in it. */
+  appLang: string;
 } & BrandingDesigns) {
   const t = useDashT();
+  const app = authWords(appLang);
   // 132.75 Changes typed and not saved ask before the page is left.
   const guard = useFormLeaveGuard(t("common.leaveUnsaved"));
   const known = useKnownText();
@@ -1009,7 +1015,7 @@ export function BrandingStep({
       <aside aria-label={t("setup.livePreview")} className="flex w-full flex-col items-center gap-3 lg:w-auto lg:flex-[0_1_300px]">
         <span className="text-[13px] font-semibold text-muted">{t("setup.livePreview")}</span>
         {/* The app's own sign-in screen, as the app shows it (its texts are the app's, not the dashboard's). */}
-        <PhoneFrame className="w-[250px]" aria-hidden="true" lang="en" dir="ltr">
+        <PhoneFrame className="w-[250px]" aria-hidden="true" lang={appLang} dir={rtlLanguage(appLang) ? "rtl" : "ltr"}>
           <div
             className="flex h-full w-full flex-col gap-4 px-[18px] pt-10 pb-[18px]"
             style={{ background: template === "minimal" ? "#FFFFFF" : splash }}
@@ -1023,16 +1029,14 @@ export function BrandingStep({
                 Logo {/* i18n-ok: the app's preview */}
               </span>
             )}
-            {/* i18n-ok: the app's preview */}
-            <span className="mt-4 text-xl font-extrabold text-midnight">Welcome{name ? ` to ${name}` : ""}</span>
-            {/* i18n-ok: the app's preview */}
-            <span className="-mt-2 text-[11px] leading-normal text-muted">Sign in with your mobile number and we&apos;ll send you a verification code.</span>
+            <span className="mt-4 text-xl font-extrabold text-midnight">{name ? app.welcomeTo.replace("{name}", () => name) : app.welcome}</span>
+            <span className="-mt-2 text-[11px] leading-normal text-muted">{app.intro}</span>
             <span className="h-10 rounded-[10px] border-[1.5px] bg-white" style={{ borderColor: primary }} />
             <span
               className={`flex h-10 items-center justify-center text-xs font-bold text-white ${template === "bold" ? "rounded-full" : "rounded-[10px]"}`}
               style={{ background: primary }}
             >
-              Send code {/* i18n-ok: the app's preview */}
+              {app.sendCode}
             </span>
           </div>
         </PhoneFrame>
@@ -1885,6 +1889,7 @@ export function PublishingStep({
   upgrade,
   saved,
   teamPublishes = false,
+  teamEmail,
   apns = null,
 }: {
   /** The iOS app is in the app's plan. */
@@ -1894,6 +1899,8 @@ export function PublishingStep({
   saved: { play: { clientEmail: string | null } | null; appStore: SavedAppStoreKey; firebase: SavedFirebase };
   /** The client asked our team to publish this app (14.1): nothing here is required. */
   teamPublishes?: boolean;
+  /** 283.13 The email the client invites to its store accounts when our team publishes. */
+  teamEmail: string;
   /** 136.20 The APNs key, when the app's iPhone notifications go straight to Apple (Yallapp mode); null otherwise. */
   apns?: { saved: SavedApnsKey; buildTeamId: string | null } | null;
 }) {
@@ -1951,6 +1958,10 @@ export function PublishingStep({
                 <span>{richText(t("setup.noKeys"), { link: (chunk) => <Link href={here("/dashboard/publishing")}>{chunk}</Link> })}</span>
               </p>
             )}
+            <fieldset className="m-0 flex flex-col gap-3 rounded-xl border border-line p-4">
+              <legend className="px-1 text-[15px] font-bold">{t("publishing.invite.title")}</legend>
+              <TeamInviteEmail email={teamEmail} ios={ios} />
+            </fieldset>
             {/* 258 The iPhone app is built and signed with the App Store Connect key, whoever publishes it. */}
             {ios ? <AppStoreKeyFields state={state} saved={saved.appStore} optional /> : null}
           </>

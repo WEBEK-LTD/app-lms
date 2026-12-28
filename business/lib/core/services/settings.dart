@@ -19,6 +19,12 @@ class LocalSettings {
   static const _appTheme = 'yb.app_theme';
   static const _lockAfter = 'yb.lock_after_minutes';
   static const _business = 'yb.business_name';
+  static const _teamSide = 'yb.team_side';
+
+  /// 301 Someone on Yallapp's team who has an app too: the side they were on
+  /// last (the team's unless they changed).
+  bool get teamSide => _prefs.getBool(_teamSide) ?? true;
+  Future<void> setTeamSide(bool on) => _prefs.setBool(_teamSide, on);
 
   String? get selectedApp => _prefs.getString(_app);
   Future<void> setSelectedApp(String? id) =>
@@ -132,6 +138,7 @@ class LocalSettings {
     await _prefs.remove(_app);
     await _prefs.remove(_business);
     await _prefs.remove(_uploads);
+    await _prefs.remove(_teamSide);
     // 207 The ringtones stay on the phone; the next account gets them again.
     await _prefs.remove(_ringSent);
   }

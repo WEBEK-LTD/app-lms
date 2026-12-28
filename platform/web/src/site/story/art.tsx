@@ -200,9 +200,7 @@ function LateCard({ t }: { t: StoryArtText }) {
         <span className="text-[15px] leading-snug font-bold">{t.running}</span>
       </span>
       <span className="flex items-center justify-between gap-3 px-1 text-[13px] font-semibold text-muted">
-        <span dir="ltr" className="rounded-full bg-sand px-2.5 py-1 text-midnight tabular-nums">
-          +20 min
-        </span>
+        <span className="rounded-full bg-sand px-2.5 py-1 text-midnight tabular-nums">{t.lateBy}</span>
         {t.runningNote}
       </span>
     </div>
@@ -216,20 +214,14 @@ function ScaleCard({ t }: { t: StoryArtText }) {
         <Icon name="grocery" size={18} />
         {t.weighed}
       </span>
-      <span dir="ltr" className="rounded-2xl bg-midnight px-4 py-3 text-end font-mono text-[34px] font-extrabold tracking-[2px] text-[var(--accent)] tabular-nums">
-        1.5 kg
-      </span>
+      <span className="rounded-2xl bg-midnight px-4 py-3 text-end font-mono text-[34px] font-extrabold tracking-[2px] text-[var(--accent)] tabular-nums">{t.weight}</span>
       <span className="flex items-baseline justify-between gap-2 text-[14px]">
-        <span dir="ltr" className="font-semibold">
-          EGP 90.00
-        </span>
+        <span className="font-semibold">{t.kiloPrice}</span>
         <span className="text-muted">{t.perKg}</span>
       </span>
       <span className="flex items-baseline justify-between gap-2 border-t border-line-soft pt-3 text-[14px]">
         <span className="text-muted">{t.estimate}</span>
-        <span dir="ltr" className="font-bold">
-          EGP 135.00
-        </span>
+        <span className="font-bold">{t.estimatePrice}</span>
       </span>
     </div>
   );

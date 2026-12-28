@@ -1,7 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { cache } from "react";
-import { LANG_COOKIE, preferredLang, type Lang } from "@/i18n/config";
+import { isLang, LANG_COOKIE, preferredLang, type Lang } from "@/i18n/config";
 import { currentBrand } from "./agencies/current";
 import { getCurrentUser } from "./auth/session";
 import { dashboardTextFor, type DashboardText } from "./dashboard-words";
@@ -31,6 +31,16 @@ export const dashboardLang = cache(async (): Promise<Lang> => {
   const cookie = (await cookies()).get(LANG_COOKIE)?.value;
   return preferredLang(user?.language, cookie);
 });
+
+/**
+ * 299.8 The language a link of the website asks for (`?lang=ar` on
+ * /designer/join, from /ar/templates), ahead of the cookie's; null without
+ * one, or when the person signed in has chosen their own.
+ */
+export async function langOfLink(value: unknown): Promise<Lang | null> {
+  if (!isLang(value) || chosenNow().lang) return null;
+  return isLang((await getCurrentUser())?.language) ? null : value;
+}
 
 export { bellWords, brandHead, browserWords, dashboardTextFor, frameHead, pageHead, SHORT_DATE, type DashboardText } from "./dashboard-words";
 

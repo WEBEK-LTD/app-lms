@@ -11,6 +11,9 @@ The demo account in the sign-in details belongs to a test business with sample a
 - Inbox > Questions and Reviews (an academy app): answer, or hide a question, an answer or a review.
 - Today > Notify sends a push to the users of the business's own app, now or later.
 - Today > Upload picks a picture or a video and uploads it to the app's Media.
+YALLAPP'S OWN TEAM
+The few people who run Yallapp itself sign in on the same screen. Their accounts, and no others, open a second part: Yallapp's clients, payments, builds and publishing, and the company's email (IMAP/SMTP mailboxes, read and answered). A business never sees it and the demo account doesn't open it, as it shows other people's data. It sells and unlocks nothing. We can send a video or a sample team account on request.
+
 More > Delete my account opens yallapp.com.tr/delete-account: the request is made from the website's Dashboard > Your account, and the account and its data are deleted within 30 days of it, as the page says; until then the request can be cancelled from the dashboard. Sign out is at the end of More.
 
 The camera, microphone and photos are asked for only when the person scans a ticket or takes or picks a picture or video. Face ID is optional and only locks the app on the phone. Notifications are about the business's own orders, bookings and messages. No sample files are needed.

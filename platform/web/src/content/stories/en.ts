@@ -10,6 +10,7 @@ export const STORIES_EN: StoryCopy = {
     studio: "Yallapp Studio",
     tryDemo: "Try the demo",
     seePlans: "See the plans",
+    designFirst: "Design your app and try it first. Choose a plan when you're ready to publish.",
     readStory: "Read the story",
     scroll: "Scroll to begin",
     chapter: "Chapter",
@@ -17,8 +18,12 @@ export const STORIES_EN: StoryCopy = {
     everything: "Everything it does",
     realScreen: "Real screen from the demo",
     plansTitle: "The Studio plans",
-    plansText: "This bundle is a Yallapp Studio project. Pick the plan that fits, and the team sets it up with you.",
+    plansText: "Everything you see here is one Yallapp Studio project.",
     allPlans: "All plans and prices",
+    planAny: "This app works on any Studio plan.",
+    planNeeds: "This app needs {plan}{unit, select, month {: {price} a month} year {: {price} a year} none {} other {: {price} / {period}}}.",
+    planWhole: "For the whole design shown here{more, select, yes {, and more than one language} other {}}, choose {plan}.",
+    planMark: "For this app",
     compareLabel: "How this compares with companies that make such apps",
     compareChecked: "As stated on their own sites, checked in November 2026. Their offers change: read their pages for today's terms.",
     compareSources: "Where each line comes from",
@@ -37,18 +42,31 @@ export const STORIES_EN: StoryCopy = {
     creditsNone: "This page uses no outside photos yet: every picture on it is a real screen of the app.",
     photoBy: "Photo by {creator}",
     photoSource: "Source",
+    onScreen: "On this screen: {what}.",
     otherStories: "More stories from Yallapp Studio",
+    moreStories: "Show the other {count} stories",
+    allStories: "All stories",
+    howItWorks: "How it works",
+    compareKinds: "Regular app or Studio? See them side by side",
+    templatesOf: "Start from this design: the free {brand} templates",
+    templateOf: "This story's template on Studio Market",
+    templatesOfKind: "Start from this design: the free car showroom templates",
     demoTitle: "Now try it yourself",
     demoText: "Install the demo on your phone and sign in with the demo number. You play every part of the story, and nothing you do reaches a real person.",
     solutionLink: "The short version",
-    fromStudioTitle: "Six apps, six stories",
+    fromStudioTitle: "{count} apps made in Studio, each with its story",
     fromStudioText: "Follow a day with each app made in Studio, scene by scene, with the real apps' screens, every part explained and how they compare.",
     storyOfThis: "The whole story, scene by scene",
     now: "now",
     startApp: "Start it in Studio",
     startTitle: "Make it yours in Studio",
-    startText: "There is no demo of this one to install. Start a project in Studio instead: choose its template and see it with sample content before anything is published.",
+    startText: "Try it in your browser: Maarad, this story's template, opens with sample content on Studio Market, free.",
     realScreenApp: "Real screens from the app",
+    units: {
+      seconds: "s",
+      minutes: "min",
+      hours: "h",
+    },
     art: {
       gate: "The gate",
       gateNote: "A new code every 30 seconds",
@@ -62,9 +80,13 @@ export const STORIES_EN: StoryCopy = {
       accept: "Accept",
       running: "Running about 20 min late: high demand",
       runningNote: "Ends by itself in 1 hour",
+      lateBy: "+20 min",
       weighed: "Weighed when picked",
       estimate: "Estimate",
       perKg: "per kg",
+      weight: "1.5 kg",
+      kiloPrice: "EGP 90.00",
+      estimatePrice: "EGP 135.00",
       liveMap: "Live on the map",
       registerNames: ["Lina", "Omar", "Farida", "Ziad", "Malak"],
       when: "When should it arrive?",
@@ -299,11 +321,11 @@ export const STORIES_EN: StoryCopy = {
       },
     },
     rides: {
-      navName: "Ride-hailing app",
-      metaTitle: "Ride-hailing and taxi app with a drivers' app",
+      navName: "Rides and taxis app",
+      metaTitle: "Rides and taxis app with a drivers' app",
       metaDescription: "A night ride across Cairo: the map with the taxis around, fares before you ask, the driver coming second by second, and home safe. A Yallapp Studio bundle.",
       summary: "The riders' app, the drivers' app under your name, and Studio for your team.",
-      eyebrow: "Yallapp Studio · The ride-hailing bundle",
+      eyebrow: "Yallapp Studio · The rides and taxis bundle",
       title: "Home, after midnight",
       intro: "It is 23:40 and the last metro has gone. Ahmed stands at the curb with a dying phone and a long way home. Somewhere across the city, Hany's phone is on the dashboard of his car. In the next half hour, two apps will bring them together and get Ahmed to his door.",
       cast: "Ahmed is the passenger. Hany drives. The screens are the real apps, from our two demos: Lamha Taxi, the live taxi on the map, and Masar Rides.",
@@ -455,11 +477,11 @@ export const STORIES_EN: StoryCopy = {
       },
     },
     delivery: {
-      navName: "Delivery app",
+      navName: "Delivery & couriers app",
       metaTitle: "Delivery app with your own courier app",
       metaDescription: "From a small shop's shelf to the customer's door: send a parcel, see the price, follow the courier live, cash or card. A Yallapp Studio bundle.",
       summary: "The customers' app, a courier app under your name, and Studio for dispatch.",
-      eyebrow: "Yallapp Studio · The delivery bundle",
+      eyebrow: "Yallapp Studio · The delivery & couriers bundle",
       title: "From Hany's shelf to a stranger's door",
       intro: "Hany sells handmade leather in a shop the size of a kitchen. This morning, twelve orders came in overnight. Karim rides for the courier company two streets away. By lunchtime every box will be at its door, and Hany won't have made a single phone call.",
       cast: "Hany owns the shop. Karim is the courier. The screens are the real apps, from our delivery demo, Sahm Express.",
@@ -707,7 +729,7 @@ export const STORIES_EN: StoryCopy = {
           ],
         },
       ],
-      bundleTitle: "Four apps and one dashboard",
+      bundleTitle: "Three apps and one dashboard",
       bundleText: "Customers, places and couriers each have their own app under your name, and the places a web panel too, all from one Studio project.",
       bundleNodes: [
         ["Zad", "Customers"],
@@ -1087,10 +1109,10 @@ export const STORIES_EN: StoryCopy = {
         {
           name: "Designed in Yallapp Studio",
           title: "Two looks, and new pieces for every app",
-          text: "Leqaa comes in two premium looks. Their header, bar and account screens are new in Studio, and other apps made in it can use them too.",
+          text: "Leqaa comes in two free templates. Their header, bar and account screens are new in Studio, and other apps made in it can use them too.",
           features: [
-            ["Rose hour", "Look A: blush paper and plum ink, the occasions as full-screen stories, and a plum night lit in candle rose."],
-            ["Botanical press", "Look B: sage paper and forest ink with peach, \"Who are the flowers for?\" and the edit as numbered cards."],
+            ["Rose hour", "Blush paper and plum ink, the occasions as full-screen stories, and a plum night lit in candle rose."],
+            ["Botanical press", "Sage paper and forest ink with peach, \"Who are the flowers for?\" and the edit as numbered cards."],
             ["Light and dark", "Both looks have a designed night, and the customer chooses."],
             ["The petal header", "A soft wash of two colours, the name in the middle, a fine floral line and a curved petal edge. It folds as the page scrolls."],
             ["The petal bar", "A floating bar, the open tab on a petal-shaped leaf, and a raised bloom in the middle for Send."],
@@ -1151,7 +1173,7 @@ export const STORIES_EN: StoryCopy = {
       navName: "Clothes shop app",
       metaTitle: "Clothes shop app with sizes and complete the look",
       metaDescription: "A day with Lujain: a wedding on Thursday, the category menu, a dress in her size and colour, the size guide and the heels that complete the look.",
-      summary: "Sizes and colours with the stock of each, a category menu of every row, a size chart, complete the look and exchanges, in four premium templates.",
+      summary: "Sizes and colours with the stock of each, a category menu of every row, a size chart, complete the look and exchanges, in four free templates.",
       eyebrow: "Yallapp Studio · The clothes shop",
       title: "Thursday, in rust satin",
       intro: "Noura has a wedding on Thursday and nothing she wants to wear. It's Monday evening in Riyadh. This is how a few minutes with her phone become a dress in her size, and the heels to go with it.",
@@ -1173,13 +1195,15 @@ export const STORIES_EN: StoryCopy = {
           time: "21:17",
           kicker: "The dress's page",
           title: "M is gone in black",
-          text: "A rust satin midi dress, on sale. Black is chosen when the page opens, and M is greyed out: none left in black. She taps Rust, and M comes back. Beside the sizes, Size guide opens the shop's chart: bust, waist, hips and length, in centimetres."
+          text: "A rust satin midi dress, on sale. Black is chosen when the page opens, and M is greyed out: none left in black. She taps Rust, and M comes back. Beside the sizes, Size guide opens the shop's chart: bust, waist, hips and length, in centimetres.",
+          shown: "the polka-dot A-line dress's page: size M chosen, L sold out, and the size guide",
         },
         {
           time: "21:20",
           kicker: "Complete the look",
           title: "Heels, a clutch, the sunglasses",
-          text: "Under the dress, the shop has put a piece from each of its other categories: black strappy heels, a patent clutch, round sunglasses. Under the price, one line says exchanges and returns are free within 14 days."
+          text: "Under the dress, the shop has put a piece from each of its other categories: black strappy heels, a patent clutch, round sunglasses. Under the price, one line says exchanges and returns are free within 14 days.",
+          shown: "another of Lujain's designs: an outfit built from a top, a bottom and shoes, strappy heels among them",
         },
         {
           time: "21:24",
@@ -1305,15 +1329,15 @@ export const STORIES_EN: StoryCopy = {
         {
           name: "Designed in Yallapp Studio",
           title: "Four templates, every part yours to change",
-          text: "Lujain comes in four premium templates, built only from Studio's elements.",
+          text: "Lujain comes in four free templates, built only from Studio's elements.",
           features: [
             [
               "RUNWAY",
-              "Template C, the demo: the season's looks edge to edge, ivory and black with one burgundy."
+              "The demo's design: the season's looks edge to edge, ivory and black with one burgundy."
             ],
             [
               "The outfit builder",
-              "Template D: an outfit built from a top, a bottom and shoes, a dock and a round bag button. LUJAIN and NOUN, A and B, kept."
+              "An outfit built from a top, a bottom and shoes, a dock and a round bag button. Two more designs: LUJAIN and NOUN."
             ],
             [
               "Light and dark",
@@ -1399,7 +1423,7 @@ export const STORIES_EN: StoryCopy = {
       navName: "Cosmetics shop app",
       metaTitle: "Cosmetics shop app with shades and a skin quiz",
       metaDescription: "A day with Velours: a foundation that ran out, the shade finder, the skin quiz, a ready-made routine, and every product's ingredients and expiry.",
-      summary: "Shades as swatches with the stock of each, a skin quiz, filters by skin type and brand, ingredients and how to use, genuine products with their expiry and ready-made routines, in four premium templates.",
+      summary: "Shades as swatches with the stock of each, a skin quiz, filters by skin type and brand, ingredients and how to use, genuine products with their expiry and ready-made routines, in four free templates.",
       eyebrow: "Yallapp Studio · The cosmetics shop",
       title: "Friday, in warm beige",
       intro: "Layla's foundation ran out on Wednesday, and her cousin's engagement party is on Friday. It's Wednesday night in Dubai. This is how a few minutes with her phone become the right shade, and a routine for her skin.",
@@ -1415,7 +1439,8 @@ export const STORIES_EN: StoryCopy = {
           time: "22:08",
           kicker: "The shade finder",
           title: "Twelve shades, one tap",
-          text: "Further down, the lab's cards are numbered like formulas. One is the cushion foundation, in warm beige, 3W: light to medium skin with a warm undertone, the shade most women pick. She taps it."
+          text: "Further down, the lab's cards are numbered like formulas. One is the cushion foundation, in warm beige, 3W: light to medium skin with a warm undertone, the shade most women pick. She taps it.",
+          shown: "another of Velours's designs: the lipstick shades, Fig 07 chosen",
         },
         {
           time: "22:11",
@@ -1513,10 +1538,10 @@ export const STORIES_EN: StoryCopy = {
         {
           name: "Designed in Yallapp Studio",
           title: "Four templates, every part yours to change",
-          text: "Velours comes in four premium templates, built only from Studio's elements.",
+          text: "Velours comes in four free templates, built only from Studio's elements.",
           features: [
-            ["RITUAL CLINIC", "Template C, the demo: a clinic in white and teal, the skin test first and the routine step by step."],
-            ["SHADE STUDIO", "Template D: deep plum and gloss, the shade carousel first. Looks A and B, kept."],
+            ["RITUAL CLINIC", "The demo's design: a clinic in white and teal, the skin test first and the routine step by step."],
+            ["SHADE STUDIO", "Deep plum and gloss, the shade carousel first. Two more designs: VELOURS and NAQA LAB."],
             ["Light and dark", "Every template has a designed night."],
             ["A compact hero", "The edits in cards about 210 points tall, the next one peeking."],
             ["A floating bar", "Home, Shop, Cart, Orders and Account, the open one a pill with its name."],
@@ -1568,7 +1593,7 @@ export const STORIES_EN: StoryCopy = {
       navName: "Kids' clothes shop app",
       metaTitle: "Kids' clothes shop app with sizes by age",
       metaDescription: "A day with Toota: a new nephew, a gift box wrapped with a card, the size finder by age and a raincoat for a four-year-old.",
-      summary: "Sizes by age from birth to 12, a size finder and chart, boys', girls' and baby categories, newborn gifts with wrapping and a card, and ready-made sets, in four premium templates.",
+      summary: "Sizes by age from birth to 12, a size finder and chart, boys', girls' and baby categories, newborn gifts with wrapping and a card, and ready-made sets, in four free templates.",
       eyebrow: "Yallapp Studio · The kids' clothes shop",
       title: "A gift for Adam, a raincoat for Youssef",
       intro: "Salma's sister had a baby boy this morning, and her own son Youssef has grown out of his raincoat just as the rain came. It's a Wednesday evening in Cairo. This is how a few minutes with her phone become both.",
@@ -1596,7 +1621,8 @@ export const STORIES_EN: StoryCopy = {
           time: "20:52",
           kicker: "Newborn gifts",
           title: "A box, wrapped, with a card",
-          text: "For baby Adam, the first newborn box: a bodysuit, a hat, a knitted blanket and a soft toy, in organic cotton. In the cart, the shop offers gift wrapping and a greeting card with it. At checkout she taps \"Welcome to the world, little one!\" and adds a line of her own."
+          text: "For baby Adam, the first newborn box: a bodysuit, a hat, a knitted blanket and a soft toy, in organic cotton. In the cart, the shop offers gift wrapping and a greeting card with it. At checkout she taps \"Welcome to the world, little one!\" and adds a line of her own.",
+          shown: "the tiered cotton dress's page, with its sizes by age",
         },
         {
           time: "20:58",
@@ -1726,11 +1752,11 @@ export const STORIES_EN: StoryCopy = {
         {
           name: "Designed in Yallapp Studio",
           title: "Four templates, every part yours to change",
-          text: "Toota comes in four premium templates, built only from Studio's elements.",
+          text: "Toota comes in four free templates, built only from Studio's elements.",
           features: [
             [
               "The story world and the nursery",
-              "Template C, the demo: Tooti the mascot, the ages as bubbles and wavy edges; template D: linen and sage, a size ruler and the baby gift list. TOOTA and MINIMO, A and B, kept."
+              "The story world, the demo's design: Tooti the mascot, the ages as bubbles and wavy edges. The nursery: linen and sage, a size ruler and the baby gift list. Two more designs: TOOTA and MINIMO."
             ],
             [
               "Light and dark",
@@ -1817,7 +1843,7 @@ export const STORIES_EN: StoryCopy = {
       navName: "Toy shop app",
       metaTitle: "Toy shop app: shop by age and birthday gifts",
       metaDescription: "A day with Toot: a fourth birthday on Saturday, the toys for 3 to 5 years, a bear's safety and materials, the gift finder, the wrapping and the card in her words.",
-      summary: "Shopping by age and by type of toy, each toy's age, safety and materials, a gift finder, gift wrapping and a birthday card, gifts under a price, in four premium templates.",
+      summary: "Shopping by age and by type of toy, each toy's age, safety and materials, a gift finder, gift wrapping and a birthday card, gifts under a price, in four free templates.",
       eyebrow: "Yallapp Studio · The toy shop",
       title: "Four candles and a bear",
       intro: "Huda's nephew Adam turns four on Saturday, and she is at work until Friday night. It's Wednesday evening in Dubai. This is how a few minutes with her phone become a wrapped present, with a card in her words.",
@@ -1839,7 +1865,8 @@ export const STORIES_EN: StoryCopy = {
           time: "20:46",
           kicker: "The toy's page",
           title: "From birth, tested, washable",
-          text: "A golden bear in a hand-knitted jumper. Under the price: From birth, tested to EN 71, gift wrapping on offer. Its safety says why: embroidered eyes, no buttons or small parts. Its materials and its care follow, and a table of its age, size and batteries: none needed."
+          text: "A golden bear in a hand-knitted jumper. Under the price: From birth, tested to EN 71, gift wrapping on offer. Its safety says why: embroidered eyes, no buttons or small parts. Its materials and its care follow, and a table of its age, size and batteries: none needed.",
+          shown: "the Zahr linen bunny's page: from 0 months, safety tested, organic and handmade",
         },
         {
           time: "20:50",
@@ -1851,7 +1878,8 @@ export const STORIES_EN: StoryCopy = {
           time: "20:54",
           kicker: "The cart",
           title: "Kraft, blush and a card",
-          text: "In the cart, the shop offers a little more: the kraft and blush wrap, the black and gold one, and the birthday card in your words. She picks kraft and the card, taps Happy birthday, little one! at checkout and finishes the message herself, with the shop's code, TOOT10."
+          text: "In the cart, the shop offers a little more: the kraft and blush wrap, the black and gold one, and the birthday card in your words. She picks kraft and the card, taps Happy birthday, little one! at checkout and finishes the message herself, with the shop's code, TOOT10.",
+          shown: "the linen bunny's page, where gift wrapping is on offer",
         },
         {
           time: "10:15",
@@ -1971,10 +1999,10 @@ export const STORIES_EN: StoryCopy = {
         {
           name: "Designed in Yallapp Studio",
           title: "Four templates, every part yours to change",
-          text: "Toot comes in four premium templates, built only from Studio's elements.",
+          text: "Toot comes in four free templates, built only from Studio's elements.",
           features: [
-            ["ADVENTURE MAP", "Template C, the demo: the shop as a sea chart, its categories islands, chunky pressed-out cards."],
-            ["MONTESSORI", "Template D: wood and sage, the toys by skill and by age in quiet rows. Looks A and B, kept."],
+            ["ADVENTURE MAP", "The demo's design: the shop as a sea chart, its categories islands, chunky pressed-out cards."],
+            ["MONTESSORI", "Wood and sage, the toys by skill and by age in quiet rows. Two more designs: TOOT and MUKAAB."],
             ["Light and dark", "Every template has a designed night."],
             [
               "A compact hero",
@@ -2056,7 +2084,7 @@ export const STORIES_EN: StoryCopy = {
       navName: "Crochet shop app",
       metaTitle: "Handmade and crochet shop app with custom orders",
       metaDescription: "A day with Ghurza: a blanket ordered in her mother's colours, the days it takes to make, the maker behind it, a starter kit and a seat at Saturday's workshop.",
-      summary: "Custom orders with their own request page, the days each piece takes to make, the maker's story, yarn and tools, workshops and gift wrapping by hand, in four premium templates.",
+      summary: "Custom orders with their own request page, the days each piece takes to make, the maker's story, yarn and tools, workshops and gift wrapping by hand, in four free templates.",
       eyebrow: "Yallapp Studio · The crochet shop",
       title: "Olive and cream, in twelve days",
       intro: "Laila's mother turns sixty in two weeks, and Laila wants to give her something nobody else could. It's Wednesday evening in Maadi. This is how a few minutes with her phone become a blanket made by hand in her mother's colours, and a seat at a workshop for herself.",
@@ -2078,7 +2106,8 @@ export const STORIES_EN: StoryCopy = {
           time: "21:41",
           kicker: "Days to make",
           title: "Made in 3 to 4 days",
-          text: "While she waits, she opens the ribbed scarf from New from the workshop. Every card says how long its piece takes to make, and so does the page: 3 to 4 days in cinnamon, olive or sand. Under the price, the shop offers its gift wrap with a card written by the maker."
+          text: "While she waits, she opens the ribbed scarf from New from the workshop. Every card says how long its piece takes to make, and so does the page: 3 to 4 days in cinnamon, olive or sand. Under the price, the shop offers its gift wrap with a card written by the maker.",
+          shown: "the Dafa cardigan's page: made in 7 to 10 days",
         },
         {
           time: "22:05",
@@ -2156,13 +2185,13 @@ export const STORIES_EN: StoryCopy = {
         {
           name: "Designed in Yallapp Studio",
           title: "Four templates, every part yours to change",
-          text: "Ghurza comes in four premium templates, built only from Studio's elements.",
+          text: "Ghurza comes in four free templates, built only from Studio's elements.",
           features: [
-            ["MAKERS' MARKET", "Template C, the demo: stitched paper and calligraphic headlines, who made each piece and how."],
+            ["MAKERS' MARKET", "The demo's design: stitched paper and calligraphic headlines, who made each piece and how."],
             ["Light and dark", "Every template has a designed night."],
             ["A compact hero", "The collections in cards about 210 points tall, the next one peeking."],
             ["A floating bar", "Home, Shop, Cart, Orders and Account, the open one lit."],
-            ["COZY STUDIO", "Template D: dusty rose, ready pieces or kits, the pattern of the week and the month's classes. Looks A and B, kept."],
+            ["COZY STUDIO", "Dusty rose, ready pieces or kits, the pattern of the week and the month's classes. Two more designs: GHURZA and HABKA."],
             ["Three languages", "English, Arabic right to left, and Turkish."]
           ]
         },
@@ -2210,7 +2239,7 @@ export const STORIES_EN: StoryCopy = {
       navName: "Home decor shop app",
       metaTitle: "Home decor shop app: shop the look by room",
       metaDescription: "A day with Sakan: a new flat, a styled dining corner bought piece by piece, a vase sent as a gift with a card, and the lanterns for Ramadan.",
-      summary: "Shop the look on a styled room, shop by room and by style, sizes in cm, gifts wrapped with a card and the seasons' banners, in four premium templates.",
+      summary: "Shop the look on a styled room, shop by room and by style, sizes in cm, gifts wrapped with a card and the seasons' banners, in four free templates.",
       eyebrow: "Yallapp Studio · The home decor shop",
       title: "A corner for two, by Friday",
       intro: "Hessa and her husband moved into a small flat in Riyadh last week. The dining corner is a table they borrowed and two boxes. It's Tuesday evening. This is how a few minutes with her phone become a corner they eat in, and a gift for her sister.",
@@ -2232,7 +2261,8 @@ export const STORIES_EN: StoryCopy = {
           time: "20:47",
           kicker: "The table's page",
           title: "80 by 80, it fits",
-          text: "The table says its size in centimetres: 80 wide, 80 deep, 75 high. She measures the corner with the tape from a drawer: 85 centimetres. The chair comes in white, black and sage; black is almost gone, so she keeps white."
+          text: "The table says its size in centimetres: 80 wide, 80 deep, 75 high. She measures the corner with the tape from a drawer: 85 centimetres. The chair comes in white, black and sage; black is almost gone, so she keeps white.",
+          shown: "the ribbed ceramic vase's page: 14 by 14 by 28 cm",
         },
         {
           time: "20:52",
@@ -2244,7 +2274,8 @@ export const STORIES_EN: StoryCopy = {
           time: "20:58",
           kicker: "A gift",
           title: "Twin vases for Noura",
-          text: "Her sister Noura has a new home too. Hessa adds the twin vases on their oak tray, then gift wrapping with a card. At checkout she writes the card herself: \"For your first spring in the new flat.\" She copies the shop's code, SAKAN10, and pays."
+          text: "Her sister Noura has a new home too. Hessa adds the twin vases on their oak tray, then gift wrapping with a card. At checkout she writes the card herself: \"For your first spring in the new flat.\" She copies the shop's code, SAKAN10, and pays.",
+          shown: "the ribbed ceramic vase's page",
         },
         {
           time: "09:15",
@@ -2344,10 +2375,10 @@ export const STORIES_EN: StoryCopy = {
         {
           name: "Designed in Yallapp Studio",
           title: "Four templates, every part yours to change",
-          text: "Sakan comes in four premium templates, built only from Studio's elements.",
+          text: "Sakan comes in four free templates, built only from Studio's elements.",
           features: [
-            ["ATHAR", "Template C, the demo: a museum wall in gallery white, one framed piece with its label, the halls in Roman numerals."],
-            ["MAZAJ", "Template D: a moodboard in terracotta and cream, taped polaroids and shop by colour. Looks A and B, kept."],
+            ["ATHAR", "The demo's design: a museum wall in gallery white, one framed piece with its label, the halls in Roman numerals."],
+            ["MAZAJ", "A moodboard in terracotta and cream, taped polaroids and shop by colour. Two more designs: SAKAN and TEEN."],
             ["Light and dark", "Every template has a designed night."],
             [
               "A compact hero",
@@ -2428,7 +2459,7 @@ export const STORIES_EN: StoryCopy = {
       navName: "Furniture shop app",
       metaTitle: "Furniture shop app with delivery and assembly",
       metaDescription: "A week with Rukn: a first living room, a sofa in the right fabric, 220 cm on a 240 cm wall, delivery and assembly on Saturday, and a unit made to measure.",
-      summary: "Rooms and their pieces, fabrics and colours with the stock of each, sizes in cm, delivery and assembly on the customer's day, made-to-measure requests, in four premium templates.",
+      summary: "Rooms and their pieces, fabrics and colours with the stock of each, sizes in cm, delivery and assembly on the customer's day, made-to-measure requests, in four free templates.",
       eyebrow: "Yallapp Studio · The furniture shop",
       title: "A sofa that fits the wall",
       intro: "Sara has the keys to her first flat in Riyadh and a living room with nothing in it but a rug. It's Wednesday evening. This is how a week with her phone becomes a sofa in the right fabric, delivered and assembled on the day she chose.",
@@ -2450,7 +2481,8 @@ export const STORIES_EN: StoryCopy = {
           time: "20:52",
           kicker: "The sofa's page",
           title: "Bouclé or velvet",
-          text: "The Sadeer sofa comes in bouclé, velvet or linen, in ivory, olive or sand. Olive velvet is down to the last two. She can't decide from a screen, so she asks the shop for its free fabric samples: five swatches, at her door in three days."
+          text: "The Sadeer sofa comes in bouclé, velvet or linen, in ivory, olive or sand. Olive velvet is down to the last two. She can't decide from a screen, so she asks the shop for its free fabric samples: five swatches, at her door in three days.",
+          shown: "the Najd leather sofa's page: 220 cm wide, in ivory, sand or charcoal",
         },
         {
           time: "21:05",
@@ -2538,13 +2570,13 @@ export const STORIES_EN: StoryCopy = {
         {
           name: "Designed in Yallapp Studio",
           title: "Four templates, every part yours to change",
-          text: "Rukn comes in four premium templates, built only from Studio's elements.",
+          text: "Rukn comes in four free templates, built only from Studio's elements.",
           features: [
-            ["MIZAN", "Template C, the demo: the shop as a set of drawings in black and white, every piece with its width, depth and height."],
+            ["MIZAN", "The demo's design: the shop as a set of drawings in black and white, every piece with its width, depth and height."],
             ["Light and dark", "Every template has a designed night."],
             ["A compact hero", "The collections in cards about 210 points tall, the next one peeking."],
             ["A floating bar", "Home, Shop, Cart, Orders and Account, the open one marked."],
-            ["MANZIL", "Template D: room by room in oat and navy, a room switcher at the top. Looks A and B, kept."],
+            ["MANZIL", "Room by room in oat and navy, a room switcher at the top. Two more designs: RUKN and KANAF."],
             ["Three languages", "English, Arabic right to left, and Turkish."]
           ]
         }
@@ -2582,7 +2614,7 @@ export const STORIES_EN: StoryCopy = {
       navName: "Electronics shop app",
       metaTitle: "Electronics shop app with specs and trade-in",
       metaDescription: "A week with Madar: a new job, a laptop chosen by its specs, two phones compared side by side, a year more of warranty and an old phone traded in.",
-      summary: "Every product's specifications as a table, two or three compared side by side, colours and storages each with its price, the warranty and more cover, trade-in and installments coming soon, in four premium templates.",
+      summary: "Every product's specifications as a table, two or three compared side by side, colours and storages each with its price, the warranty and more cover, trade-in and installments coming soon, in four free templates.",
       eyebrow: "Yallapp Studio · The electronics shop",
       title: "Sunday, with the right laptop",
       intro: "Faisal starts a new job on Sunday and his old laptop won't make it. It's Wednesday evening in Riyadh. This is how a few evenings with his phone become the right laptop, a new phone, and the old one traded in.",
@@ -2604,7 +2636,8 @@ export const STORIES_EN: StoryCopy = {
           time: "20:51",
           kicker: "The laptop's page",
           title: "Read the specs, not the ads",
-          text: "The ARCLINE Air 14. Its specifications are a clean table, in Arabic when the app is: the screen, the processor, the memory, the storage, the battery, the weight. He chooses 16 GB with 1 TB, and the price changes with it. Under the price, a quiet tag: installments, coming soon."
+          text: "The ARCLINE Air 14. Its specifications are a clean table, in Arabic when the app is: the screen, the processor, the memory, the storage, the battery, the weight. He chooses 16 GB with 1 TB, and the price changes with it. Under the price, a quiet tag: installments, coming soon.",
+          shown: "a phone's page, the ZENRA X1 Pro's",
         },
         {
           time: "21:05",
@@ -2616,7 +2649,8 @@ export const STORIES_EN: StoryCopy = {
           time: "21:12",
           kicker: "Trade-in",
           title: "What the old phone is worth",
-          text: "On the trade-in page he chooses his old phone's model, its storage and its condition: good. The app says what it's worth, and he sends the request with his number. It lands in the shop's dashboard, where the team calls him back."
+          text: "On the trade-in page he chooses his old phone's model, its storage and its condition: good. The app says what it's worth, and he sends the request with his number. It lands in the shop's dashboard, where the team calls him back.",
+          shown: "Madar's home by night",
         },
         {
           time: "10:15",
@@ -2682,10 +2716,10 @@ export const STORIES_EN: StoryCopy = {
         {
           name: "Designed in Yallapp Studio",
           title: "Four templates, every part yours to change",
-          text: "Madar comes in four premium templates, built only from Studio's elements.",
+          text: "Madar comes in four free templates, built only from Studio's elements.",
           features: [
-            ["MADAR GRID", "Template C, the demo: a bento of dark glass tiles, the deal of the day beside the best seller."],
-            ["The colour stage", "Template D: every device on its own saturated colour, big snapping cards. Looks A and B, kept."],
+            ["MADAR GRID", "The demo's design: a bento of dark glass tiles, the deal of the day beside the best seller."],
+            ["The colour stage", "Every device on its own saturated colour, big snapping cards. Two more designs: MADAR and NABD."],
             ["Light and dark", "Every template has a designed night."],
             ["A compact hero", "The launches in cards about 210 points tall, the next one peeking."],
             ["A floating bar", "Home, Shop, Cart, Orders and Account, the open one lit."],
@@ -2737,7 +2771,7 @@ export const STORIES_EN: StoryCopy = {
       navName: "Phone shop app",
       metaTitle: "Phone shop app with trade-in and certified used",
       metaDescription: "A day with Nova: an old phone valued in a minute, a new one in its storage, colour and warranty, two phones compared, and the trade-in landing with the shop.",
-      summary: "Storage and colour with a price for each, a local or an international warranty, specs in a table, two phones compared, certified used with grades and trade-in, in four premium templates.",
+      summary: "Storage and colour with a price for each, a local or an international warranty, specs in a table, two phones compared, certified used with grades and trade-in, in four free templates.",
       eyebrow: "Yallapp Studio · The phone shop",
       title: "The old phone pays for part of the new one",
       intro: "Karim's phone has a cracked back and a camera that blurs at night. It's Wednesday evening in Cairo. This is how ten minutes with that same phone become a new one, with the old one taken off the price.",
@@ -2753,7 +2787,8 @@ export const STORIES_EN: StoryCopy = {
           time: "20:43",
           kicker: "What it's worth",
           title: "His old phone, in under a minute",
-          text: "Further down, after the specs one per row, a dark card asks what his old phone is worth. He picks his model, its 256 GB and Good, not Like new, for the cracked back. The estimate appears at once, under the shop's own prices. He taps Start trade-in and leaves his name and number."
+          text: "Further down, after the specs one per row, a dark card asks what his old phone is worth. He picks his model, its 256 GB and Good, not Like new, for the cracked back. The estimate appears at once, under the shop's own prices. He taps Start trade-in and leaves his name and number.",
+          shown: "another of Nova's designs, by night: trade-in with an instant estimate among its services",
         },
         {
           time: "20:47",
@@ -2771,7 +2806,8 @@ export const STORIES_EN: StoryCopy = {
           time: "21:05",
           kicker: "For his sister",
           title: "Certified used, grade A",
-          text: "Back in the app at night, the stage is still black. His sister needs a phone for university: from the menu, the certified used ones show their grade, their storage and their battery health. A Lumen 11, grade A, battery at 91%, with a 12-month warranty. He sends her the link."
+          text: "Back in the app at night, the stage is still black. His sister needs a phone for university: from the menu, the certified used ones show their grade, their storage and their battery health. A Lumen 11, grade A, battery at 91%, with a 12-month warranty. He sends her the link.",
+          shown: "another of Nova's designs, by night: Certified used is among its categories",
         },
         {
           time: "10:15",
@@ -2840,10 +2876,10 @@ export const STORIES_EN: StoryCopy = {
         {
           name: "Designed in Yallapp Studio",
           title: "Four templates, every part yours to change",
-          text: "Nova comes in four premium templates, built only from Studio's elements.",
+          text: "Nova comes in four free templates, built only from Studio's elements.",
           features: [
-            ["KEYNOTE", "Template C, the demo: one phone alone on a black stage, the specs revealed one per row."],
-            ["DEALS HUB", "Template D: fast and dense in hot pink, today's deals with their countdown. Looks A and B, kept."],
+            ["KEYNOTE", "The demo's design: one phone alone on a black stage, the specs revealed one per row."],
+            ["DEALS HUB", "Fast and dense in hot pink, today's deals with their countdown. Two more designs: NOVA and Emerald on stone."],
             ["Light and dark", "Every template has a designed night."],
             ["A compact hero", "This season's phones in cards about 210 points tall, the next one peeking."],
             ["A floating bar", "Home, Shop, Cart, Orders and Account, the open one a pill with its name."],
@@ -2895,7 +2931,7 @@ export const STORIES_EN: StoryCopy = {
       navName: "Computers shop app",
       metaTitle: "Computer and gaming shop app with Build your PC",
       metaDescription: "A week with Nawah: a gaming PC built part by part, every part checked, a laptop found by its specs, and two laptops compared side by side.",
-      summary: "Build your PC with its compatibility checks, filters by processor, memory, storage and graphics, specifications as a table, compare and configure, in four premium templates.",
+      summary: "Build your PC with its compatibility checks, filters by processor, memory, storage and graphics, specifications as a table, compare and configure, in four free templates.",
       eyebrow: "Yallapp Studio · The computers shop",
       title: "Part by part, and it fits",
       intro: "Faisal has saved for a gaming PC all year, and his sister Reem starts university next month without a laptop. It's Thursday night in Jeddah. This is how one app built the first and found the second.",
@@ -2930,6 +2966,7 @@ export const STORIES_EN: StoryCopy = {
           kicker: "Side by side",
           title: "Two laptops, one table",
           text: "She adds the Ofuq 14 Air and the Lumen Slate 13 to Compare. One table, spec by spec: the Ofuq is lighter with a longer battery. She configures it with 32 GB of memory, the price changing as she chooses, and sees, under the price, Installments coming soon. She pays the whole of it with the shop's code, NAWAH10.",
+          shown: "the Orbit Book 14 laptop's page, with its Compare button",
         },
         {
           time: "11:00",
@@ -2993,10 +3030,10 @@ export const STORIES_EN: StoryCopy = {
         {
           name: "Designed in Yallapp Studio",
           title: "Four templates, every part yours to change",
-          text: "Nawah comes in four premium templates, built only from Studio's elements.",
+          text: "Nawah comes in four free templates, built only from Studio's elements.",
           features: [
-            ["Battle station", "Template C, the demo: neon on black, cut-corner cards and Build your PC first."],
-            ["Workstation", "Template D: clean blue-grey for business, a spec sheet, compare and a quote form. Looks A and B, kept."],
+            ["Battle station", "The demo's design: neon on black, cut-corner cards and Build your PC first."],
+            ["Workstation", "Clean blue-grey for business, a spec sheet, compare and a quote form. Two more designs: NAWAH and SILICA."],
             ["Light and dark", "Every template has a designed night."],
             ["A compact hero", "Cards about 210 points tall, the next one peeking."],
             ["A floating bar", "Home, Shop, Cart, Orders and Account."],

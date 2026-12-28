@@ -110,8 +110,8 @@ export const TRANSCRIPT_TEXT = {
     termGpa: "Dönem ortalaması {gpa} · {credits} kredi",
     cumulative: "Genel not ortalaması",
     earned: "Kazanılan kredi",
-    none: "Henüz yayımlanan sonuç yok.",
-    foot: "Bu belgeyi {school} düzenledi. Öğrenciye yayımlanan sonuçları gösterir.",
+    none: "Henüz yayınlanan sonuç yok.",
+    foot: "Bu belgeyi {school} düzenledi. Öğrenciye yayınlanan sonuçları gösterir.",
   },
 } as const;
 

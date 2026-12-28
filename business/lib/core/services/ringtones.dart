@@ -98,7 +98,9 @@ SoundGroup soundGroupOf(Map<String, dynamic> data) {
     'new_message' ||
     'new_chat_message' ||
     'new_review' ||
-    'new_complaint' => SoundGroup.messages,
+    'new_complaint' ||
+    // 301 A new email to the team.
+    'mail' => SoundGroup.messages,
     _ => SoundGroup.other,
   };
 }

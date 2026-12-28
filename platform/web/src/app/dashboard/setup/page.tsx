@@ -26,6 +26,7 @@ import { wordsOf } from "@/lib/app/kinds";
 import { contextCan, requireClient } from "@/lib/auth/session";
 import { OwnerOnly } from "@/components/owner-only";
 import { getStore } from "@/lib/data";
+import { appLanguagesOf } from "@/lib/selling/store";
 import { appUrl, encryptionKey } from "@/lib/env";
 import { platformValues } from "@/lib/hosted/connectors/platforms";
 import { platformDefinitions } from "@/lib/hosted/connectors/registry";
@@ -39,6 +40,7 @@ import { BrandingStep, ListingStep, PublishingStep, WebsiteStep, type AutoShotsV
 import { yallappFirebaseOffered } from "@/lib/firebase/env";
 import { usesYallappFirebase } from "@/lib/firebase/mode";
 import { firebaseSetupState } from "@/lib/firebase/register";
+import { appPublishingEmail } from "@/lib/publishing/service";
 import { CheckLinksPanel } from "../publishing/links/forms";
 import type { DataStore } from "@/lib/data/store";
 import type { App } from "@/lib/data/types";
@@ -333,6 +335,7 @@ export default async function SetupPage({ searchParams }: PageProps<"/dashboard/
           icon={icon ? { id: icon.id, url: `/api/v1/assets/${icon.id}` } : null}
           logo={logo ? { id: logo.id, url: `/api/v1/assets/${logo.id}` } : null}
           fontCount={FREE_FONT_COUNT}
+          appLang={(await appLanguagesOf(store, app)).default}
           {...await brandingDesigns(store, app, text)}
         />
       ) : null}
@@ -377,6 +380,8 @@ export default async function SetupPage({ searchParams }: PageProps<"/dashboard/
             ios: lowestPlanWith(effective, (p) => hasFeature(p, "ios"), plan, studio ? "studio" : "regular"),
           }}
           teamPublishes={app.publishingMode === "managed"}
+          // 283.13 The email to invite, shown where "Publish it for me" is chosen.
+          teamEmail={(await appPublishingEmail(store, app)).email}
           saved={{
             play: hasStoreKeys(app).play ? { clientEmail: app.googlePlayClientEmail } : null,
             appStore: hasStoreKeys(app).appStore ? { issuerId: app.ascIssuerId, keyId: app.ascKeyId } : null,

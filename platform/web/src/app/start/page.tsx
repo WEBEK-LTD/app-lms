@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { startFromWebsiteAction } from "@/app/actions/dashboard";
 import { SignOutButton } from "@/components/sign-out";
 import { agencyRunBy } from "@/lib/agencies/access";
+import { chosenPlan } from "@/lib/billing/chosen-plan";
+import { periodLabel } from "@/lib/billing/periods";
 import { getStore } from "@/lib/data";
 import { MAX_APPS_PER_CLIENT } from "@/lib/app/label";
 import { getAdminRole, getClientContext, getCurrentUser, mayUseDashboard, signInPath, teamOutsideClientPath } from "@/lib/auth/session";
@@ -11,6 +13,9 @@ import { dashboardText, pageHead, type DashboardText } from "@/lib/dashboard-lan
 import type { DemoId } from "@/lib/demo/constants";
 import { demoLoop } from "@/lib/demo/loops";
 import { pickerPath, pickerSections } from "@/lib/demo/picker";
+import { effectivePlans } from "@/lib/entitlements";
+import { planFor } from "@/lib/marketing-lang";
+import { planFamily, planOffered } from "@/lib/plans";
 import { cardWords, demoScreens, Phone, PickerShell, ProductBadge, tintStyle } from "./parts";
 import { StudioTemplates } from "./studio-templates";
 import { Icon } from "@/components/icon";
@@ -43,9 +48,13 @@ export default async function StartPage({ searchParams }: PageProps<"/start">) {
   const adding = query.new === "1" && context.apps.length > 0;
   if (context.apps.length && !adding) redirect(context.app?.section === "studio" ? "/studio" : "/dashboard");
   const text = await dashboardText();
-  const { t } = text;
-  // Studio first, always; the app editor's types open by themselves only for its own "New app".
-  const classicOpen = query.for === "editor";
+  const { t, k } = text;
+  // 299.18 The plan pressed on the website before signing up, while it's still sold: said here, and chosen on the Plan page.
+  const chosen = context.apps.length || context.staff ? null : await chosenPlan(await getStore(), context.client.id, new Date());
+  const chosenInfo = chosen ? planFor(text.lang, (await effectivePlans(await getStore()))[chosen.plan]) : null;
+  const plan = chosen && chosenInfo && planOffered(chosenInfo) ? { ...chosen, name: chosenInfo.name } : null;
+  // Studio first, always; the app editor's types open by themselves only for its own "New app", and for someone who chose one of its plans.
+  const classicOpen = query.for === "editor" || (plan !== null && planFamily(plan.plan) === "regular");
   const editor = pickerSections().editor;
   // 132.110 The account's owner, also when our team works in it.
   const first = (context.user.name ?? "").trim().split(/\s+/)[0] ?? "";
@@ -58,6 +67,11 @@ export default async function StartPage({ searchParams }: PageProps<"/start">) {
         {first ? <div className="text-sm font-bold tracking-[0.18em] text-[var(--pk-accent-text)] uppercase">{t("start.welcome", { name: first })}</div> : null}
         <h1 className="m-0 text-[40px] leading-[1.02] font-extrabold tracking-[-0.035em] break-words sm:text-[56px]">{t("start.title")}</h1>
         <p className="m-0 text-[17px] leading-normal text-[var(--pk-ink2)] sm:text-[19px]">{t("start.text")}</p>
+        {plan ? (
+          <p role="status" className="m-0 self-start rounded-2xl bg-[var(--pk-surface)] px-4 py-3 text-[15px] font-semibold" data-start-plan={plan.plan}>
+            {plan.period ? t("start.chosen", { plan: plan.name, period: k(periodLabel(plan.period)) }) : t("start.chosenPlan", { plan: plan.name })}
+          </p>
+        ) : null}
         {/* 295 With every template on the page it is long: the ways to start after them, a tap away. */}
         <div className="flex flex-wrap gap-x-5 gap-y-1 text-[15px] font-semibold" data-start-jumps="">
           <a href="#not-sure" className="text-[var(--pk-ink2)] underline-offset-2 hover:underline">

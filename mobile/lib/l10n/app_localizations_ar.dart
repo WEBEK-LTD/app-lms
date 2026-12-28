@@ -14896,4 +14896,161 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get shopLiveMissingMessage =>
       'ربما حُذف. يمكنك تصفّح المتجر بدلًا من ذلك.';
+
+  @override
+  String get roadTabNow => 'الآن';
+
+  @override
+  String get roadTabJobs => 'المهام';
+
+  @override
+  String get roadTabDays => 'أيامي';
+
+  @override
+  String get roadHeadingTo => 'وجهتك الآن';
+
+  @override
+  String get roadPickUpFrom => 'استلم من';
+
+  @override
+  String get roadCollectCash => 'حصّل نقدًا';
+
+  @override
+  String get roadNothingToCollect => 'لا شيء للتحصيل';
+
+  @override
+  String get roadNewJobs => 'مهام جديدة';
+
+  @override
+  String get roadCashToday => 'نقد اليوم';
+
+  @override
+  String get roadDeliveredToday => 'سُلّمت اليوم';
+
+  @override
+  String get roadCashCollected => 'النقد الذي حصّلته';
+
+  @override
+  String get roadDeliveries => 'التوصيلات';
+
+  @override
+  String get roadDistance => 'المسافة';
+
+  @override
+  String get roadKm => 'كم';
+
+  @override
+  String get roadGoOnDuty => 'ادخل الخدمة';
+
+  @override
+  String get roadOffTitle => 'أنت خارج الخدمة';
+
+  @override
+  String get roadOffMessage => 'لن تُعرض عليك مهام جديدة حتى تعود.';
+
+  @override
+  String get roadFreeTitle => 'الطريق خالٍ أمامك';
+
+  @override
+  String get roadFreeMessage =>
+      'لا مهام معك الآن. تظهر المهمة الجديدة هنا ويصلك إشعار بها.';
+
+  @override
+  String get roadMine => 'معك';
+
+  @override
+  String get roadAssignedByCompany =>
+      'شركتك هي التي تسند إليك المهام، وتظهر هنا فور إسنادها.';
+
+  @override
+  String get roadNoneWaiting => 'لا توجد مهمة تنتظر مندوبًا الآن.';
+
+  @override
+  String get roadGoOnToSee => 'ادخل الخدمة لترى المهام المنتظرة.';
+
+  @override
+  String get roadTake => 'خذ المهمة';
+
+  @override
+  String get roadSlidePickedUp => 'اسحب عند الاستلام';
+
+  @override
+  String get roadSlideOnTheWay => 'اسحب عند الانطلاق';
+
+  @override
+  String get roadSlideDelivered => 'اسحب عند التسليم';
+
+  @override
+  String get roadCall => 'اتصال';
+
+  @override
+  String get roadDetails => 'تفاصيل المهمة';
+
+  @override
+  String get roadStages => 'ما تم حتى الآن';
+
+  @override
+  String get roadDone => 'المهام المنتهية';
+
+  @override
+  String get roadNoneDone => 'تظهر هنا مهامك المنتهية خلال آخر 30 يومًا.';
+
+  @override
+  String get roadPeriodToday => 'اليوم';
+
+  @override
+  String get roadPeriodWeek => '7 أيام';
+
+  @override
+  String get roadPeriodMonth => '30 يومًا';
+
+  @override
+  String get roadCashNote => 'ما دفعه لك العملاء نقدًا لحساب شركتك، وليس أجرك.';
+
+  @override
+  String get roadDeliveredTitle => 'تم التسليم';
+
+  @override
+  String roadDeliveredCash(String amount) {
+    return 'معك $amount نقدًا لشركتك من هذه المهمة.';
+  }
+
+  @override
+  String get roadNext => 'متابعة';
+
+  @override
+  String roadContactCompany(String company) {
+    return 'تواصل مع $company';
+  }
+
+  @override
+  String roadMoreJobs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'معك $count مهمة أخرى',
+      many: 'معك $count مهمة أخرى',
+      few: 'معك $count مهام أخرى',
+      two: 'معك مهمتان أخريان',
+      one: 'معك مهمة أخرى',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String roadSince(String time) {
+    return 'منذ $time';
+  }
+
+  @override
+  String get roadMarkDelivered => 'تأكيد التسليم الآن؟';
+
+  @override
+  String get roadMarkDeliveredMessage => 'سيصل إلى العميل أن طرده سُلّم.';
+
+  @override
+  String get roadRecenter => 'اعرض الطريق كاملًا';
+
+  @override
+  String get roadSignInTitle => 'على الطريق مع شركاتك';
 }

@@ -6,6 +6,10 @@ import '../../modules/bookings/bookings_routes.dart';
 import '../../modules/chat/chat_routes.dart';
 import '../../modules/events/events_routes.dart';
 import '../../modules/donations/donations_routes.dart';
+import '../../modules/courier_hub/data/courier_hub.dart'
+    show courierHubLinkProvider;
+import '../../modules/courier_hub/road/road_routes.dart';
+import '../../modules/courier_hub/road/road_shell.dart' show roadTabs;
 import '../../modules/delivery/data/delivery_providers.dart';
 import '../../modules/delivery/delivery_routes.dart';
 import '../../modules/food/data/food_providers.dart';
@@ -84,22 +88,25 @@ class _RouterRefresh extends ChangeNotifier {
 
 /// The module of this build's app type.
 final appModuleProvider = Provider<AppModule>(
-  (ref) => switch (ref.watch(appEnvironmentProvider).build.appType) {
-    AppType.lms => lmsModule,
-    AppType.store => storeModule,
-    AppType.booking => bookingsModule,
-    AppType.realEstate => realEstateModule,
-    AppType.news => newsModule,
-    AppType.events => eventsModule,
-    AppType.donations => donationsModule,
-    AppType.delivery => deliveryModule,
-    AppType.food => foodModule,
-    AppType.rides => ridesModule,
-    AppType.school => schoolModule,
-    AppType.travel => travelModule,
-    AppType.community => communityModule,
-    AppType.carShowroom => showroomModule,
-  },
+  // 302 Yallapp Courier's own screens inside a company.
+  (ref) => ref.watch(courierHubLinkProvider) != null
+      ? yallappCourierModule
+      : switch (ref.watch(appEnvironmentProvider).build.appType) {
+          AppType.lms => lmsModule,
+          AppType.store => storeModule,
+          AppType.booking => bookingsModule,
+          AppType.realEstate => realEstateModule,
+          AppType.news => newsModule,
+          AppType.events => eventsModule,
+          AppType.donations => donationsModule,
+          AppType.delivery => deliveryModule,
+          AppType.food => foodModule,
+          AppType.rides => ridesModule,
+          AppType.school => schoolModule,
+          AppType.travel => travelModule,
+          AppType.community => communityModule,
+          AppType.carShowroom => showroomModule,
+        },
 );
 
 /// The bottom tabs from `/pages`, or [AppModule.defaultTabs] when the client
@@ -108,6 +115,8 @@ final appModuleProvider = Provider<AppModule>(
 final shellTabsProvider = Provider<List<ShellTab>>((ref) {
   final module = ref.watch(appModuleProvider);
   // 104.6 The courier app: the courier's screen and the account, nothing else.
+  // 302 Yallapp Courier's own tabs.
+  if (ref.watch(courierHubLinkProvider) != null) return roadTabs;
   if (ref.watch(courierAppProvider)) return courierAppTabs;
   // 105.2 The drivers' app: the driver's screen and the account.
   if (ref.watch(driverAppProvider)) return driverAppTabs;

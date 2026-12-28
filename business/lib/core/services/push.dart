@@ -175,6 +175,23 @@ PushTarget pushTarget(Map<String, dynamic> data) {
   );
 }
 
+/// 301 Where a push to Yallapp's own team goes (`type: staff`).
+String teamPushLocation(Map<String, dynamic> data) {
+  String? value(String key) {
+    final v = '${data[key] ?? ''}'.trim();
+    return v.isEmpty ? null : v;
+  }
+
+  if (value('thread_id') case final id?) return TeamPaths.thread(id);
+  if (value('mailbox_id') != null) return TeamPaths.mail;
+  if (value('client_id') case final id?) return TeamPaths.client(id);
+  if (value('build_id') != null) return TeamPaths.builds('failed');
+  if (value('app_id') case final id?) return TeamPaths.publishingApp(id);
+  if (value('alert_id') != null) return TeamPaths.alerts;
+  if (value('call_id') != null) return TeamPaths.calls;
+  return value('kind') == 'new_client' ? TeamPaths.clients : TeamPaths.home;
+}
+
 class NoPushService implements PushService {
   const NoPushService();
 

@@ -35,10 +35,10 @@ import 'package:yallapp/core/routing/app_router.dart';
 import 'package:yallapp/core/services/push_service.dart';
 import 'package:yallapp/core/services/screen_security.dart';
 import 'package:yallapp/core/storage/local_settings.dart';
-import 'package:yallapp/core/widgets/buttons.dart' show SegmentedTabs;
 import 'package:yallapp/modules/courier_hub/courier_hub_app.dart';
 import 'package:yallapp/modules/courier_hub/data/courier_hub.dart';
 import 'package:yallapp/modules/courier_hub/data/courier_hub_api.dart';
+import 'package:yallapp/modules/delivery/data/delivery_providers.dart';
 
 import '../screenshots/support/demo_api.dart';
 import '../screenshots/support/map_tiles.dart';
@@ -107,6 +107,7 @@ typedef Sample = ({
   List<String> companies,
   String service,
   String pickup,
+  String floor,
   String dropoff,
   String sender,
   String recipient,
@@ -114,6 +115,7 @@ typedef Sample = ({
   String notes,
   String courier,
   String Function(int amount) cash,
+  String currency,
 });
 
 final Map<String, Sample> samples = {
@@ -121,6 +123,7 @@ final Map<String, Sample> samples = {
     companies: ['Nile Express', 'Swift Parcels', 'Delta Couriers'],
     service: 'Same-day delivery',
     pickup: '12 Abbas El Akkad St, Nasr City',
+    floor: 'Floor 3',
     dropoff: '9 Road 233, Maadi',
     sender: 'Omar Said',
     recipient: 'Mona Adel',
@@ -128,23 +131,27 @@ final Map<String, Sample> samples = {
     notes: 'Call before you come.',
     courier: 'Karim Hassan',
     cash: (amount) => 'E£$amount.00',
+    currency: 'EGP',
   ),
   'ar': (
     companies: ['النيل إكسبريس', 'سويفت للطرود', 'مناديب الدلتا'],
     service: 'توصيل في نفس اليوم',
-    pickup: '١٢ شارع عباس العقاد، مدينة نصر',
-    dropoff: '٩ شارع ٢٣٣، المعادي',
+    pickup: '12 شارع عباس العقاد، مدينة نصر',
+    floor: 'الدور الثالث',
+    dropoff: '9 شارع 233، المعادي',
     sender: 'عمر سعيد',
     recipient: 'منى عادل',
     parcel: 'مستندات',
     notes: 'اتصل قبل الوصول.',
     courier: 'كريم حسن',
     cash: (amount) => '$amount ج.م.',
+    currency: 'EGP',
   ),
   'tr': (
     companies: ['Boğaz Kurye', 'Hızlı Paket', 'Anadolu Teslimat'],
     service: 'Aynı gün teslimat',
     pickup: 'Bağdat Cad. No: 12, Kadıköy',
+    floor: 'Kat 3',
     dropoff: 'Barbaros Bulvarı No: 9, Beşiktaş',
     sender: 'Emre Yılmaz',
     recipient: 'Zeynep Kaya',
@@ -152,6 +159,7 @@ final Map<String, Sample> samples = {
     notes: 'Gelmeden önce arayın.',
     courier: 'Mert Demir',
     cash: (amount) => '₺$amount,00',
+    currency: 'TRY',
   ),
 };
 
@@ -160,7 +168,11 @@ Map<String, dynamic> _job(Sample s, int id, String status, {int cash = 62}) {
   return {
     ...job,
     'service': s.service,
-    'pickup': {...job['pickup'] as Map<String, dynamic>, 'address': s.pickup},
+    'pickup': {
+      ...job['pickup'] as Map<String, dynamic>,
+      'address': s.pickup,
+      'details': s.floor,
+    },
     'dropoff': {
       ...job['dropoff'] as Map<String, dynamic>,
       'address': s.dropoff,
@@ -172,7 +184,9 @@ Map<String, dynamic> _job(Sample s, int id, String status, {int cash = 62}) {
     },
     'package': {'size': 'small', 'description': s.parcel},
     'notes': s.notes,
+    'collect': '$cash.00',
     'collect_formatted': s.cash(cash),
+    'currency': s.currency,
     if (status == 'picked_up')
       'timeline': [
         {'status': 'pending', 'at': '2026-10-28T09:40:00.000Z', 'note': null},
@@ -238,6 +252,15 @@ class SampleHubApi implements CourierHubApi {
       });
 }
 
+/// A courier most of the way there.
+class OnTheRoad implements Locator {
+  const OnTheRoad();
+
+  @override
+  Future<LocateResult> current() async =>
+      const LocateResult.found((lat: 29.9905, lng: 31.2790, accuracy: 8));
+}
+
 class NoPush implements PushService {
   @override
   bool get isAvailable => false;
@@ -266,31 +289,47 @@ class NoPush implements PushService {
 
 /// The app as a courier sees it, in [lang].
 class CourierPhone {
-  CourierPhone(this.lang)
-    : api = SampleHubApi([
-        for (final (i, name) in samples[lang]!.companies.indexed)
-          {
-            'app_id': 'app-$i',
-            'name': name,
-            'logo_url': null,
-            'primary_color': const ['#123A5C', '#1F8A70', '#7A3E9D'][i],
-            'api_base_url': 'https://yallapp.test/api/app/app-$i',
-            'on_duty': i == 0,
-            'jobs_waiting': const [2, 1, 0][i],
-            'paused': false,
-          },
-      ], samples[lang]!.courier);
+  CourierPhone(
+    this.lang, {
+    this.jobs = true,
+    this.onDuty = true,
+    this.companies = 3,
+    this.signedIn = true,
+  }) : api = SampleHubApi([
+         for (final (i, name)
+             in samples[lang]!.companies.take(companies).indexed)
+           {
+             'app_id': 'app-$i',
+             'name': name,
+             'logo_url': null,
+             'primary_color': const ['#123A5C', '#1F8A70', '#7A3E9D'][i],
+             'api_base_url': 'https://yallapp.test/api/app/app-$i',
+             'on_duty': i == 0,
+             'jobs_waiting': const [2, 1, 0][i],
+             'paused': false,
+           },
+       ], samples[lang]!.courier);
 
   final String lang;
+
+  /// 302 For the look's own tests: with jobs or none, on duty or off,
+  /// signed in or not.
+  final bool jobs;
+  final bool onDuty;
+  final int companies;
+  final bool signedIn;
   final SampleHubApi api;
   late final ProviderContainer container;
+
+  /// The company's server these screens talk to.
+  late final FakeApi server = companyApi();
 
   /// The company: Yallapp Studio's demo delivery company's config (on the
   /// plain fake API, so the courier keeps the sample's name).
   FakeApi companyApi() {
     final s = samples[lang]!;
     final api = FakeApi(config: DemoApi.delivery(courier: true).config);
-    api.courier = {...api.courier, 'name': s.courier};
+    api.courier = {...api.courier, 'name': s.courier, 'on_duty': onDuty};
     api.me = {
       ...userJson(),
       'name': s.courier,
@@ -311,11 +350,49 @@ class CourierPhone {
       'done': [_job(s, 5, 'delivered')],
     };
     // A job with nothing to collect says so.
-    api.courierJobs['active']![1]['collect_formatted'] = null;
+    api.courierJobs['active']![1]
+      ..['collect'] = '0.00'
+      ..['collect_formatted'] = null;
+    if (!jobs) {
+      api.courierJobs = {'active': [], 'available': [], 'done': []};
+    }
+    // 302 The courier's week.
+    final today = DateTime.utc(2026, 10, 28);
+    api.courierSummary = {
+      'currency': s.currency,
+      'today': '2026-10-28',
+      'days': [
+        for (final (back, day) in const [
+          (6, 23.4, 840),
+          (5, 18.2, 615),
+          (8, 31.7, 1120),
+          (2, 6.1, 240),
+          (5, 20.9, 700),
+          (7, 28.3, 980),
+          (4, 14.6, 510),
+        ].indexed)
+          {
+            'date': today
+                .subtract(Duration(days: back))
+                .toIso8601String()
+                .substring(0, 10),
+            'delivered': day.$1,
+            'distance_km': day.$2,
+            'collected': '${day.$3}.00',
+          },
+      ],
+    };
     return api;
   }
 
-  Future<void> pump(WidgetTester tester, Device device, Key frame) async {
+  /// [around] puts something over the app (the website's pictures: a phone's
+  /// status bar).
+  Future<void> pump(
+    WidgetTester tester,
+    Device device,
+    Key frame, {
+    Widget Function(Widget app)? around,
+  }) async {
     tester.view
       ..physicalSize = device.pixels
       ..devicePixelRatio = device.pixelRatio
@@ -355,11 +432,15 @@ class CourierPhone {
       courierHubTokensProvider.overrideWithValue(
         TokenManager(
           store: MemoryTokenStore(
-            StoredTokens(
-              accessToken: 'hub-access',
-              refreshToken: 'hub-refresh',
-              expiresAt: DateTime.now().toUtc().add(const Duration(hours: 1)),
-            ),
+            signedIn
+                ? StoredTokens(
+                    accessToken: 'hub-access',
+                    refreshToken: 'hub-refresh',
+                    expiresAt: DateTime.now().toUtc().add(
+                      const Duration(hours: 1),
+                    ),
+                  )
+                : null,
           ),
           refresh: api.refreshTokens,
         ),
@@ -368,7 +449,7 @@ class CourierPhone {
         (appId) => stores.putIfAbsent(appId, MemoryTokenStore.new),
       ),
       courierCompanyOverridesProvider.overrideWithValue((company) {
-        final companyApi = this.companyApi();
+        final companyApi = server;
         return [
           yallappApiProvider.overrideWithValue(companyApi),
           tokenManagerProvider.overrideWithValue(
@@ -377,6 +458,7 @@ class CourierPhone {
               refresh: companyApi.refreshTokens,
             ),
           ),
+          locatorProvider.overrideWithValue(const OnTheRoad()),
           screenSecurityProvider.overrideWithValue(security),
           deviceLocalesProvider.overrideWithValue(locales),
         ];
@@ -387,14 +469,12 @@ class CourierPhone {
     ];
     container = ProviderContainer(overrides: overrides, retry: (_, _) => null);
     addTearDown(container.dispose);
+    final app = UncontrolledProviderScope(
+      container: container,
+      child: const YallappCourierApp(),
+    );
     await tester.pumpWidget(
-      RepaintBoundary(
-        key: frame,
-        child: UncontrolledProviderScope(
-          container: container,
-          child: const YallappCourierApp(),
-        ),
-      ),
+      RepaintBoundary(key: frame, child: around == null ? app : around(app)),
     );
     await settle(tester);
   }
@@ -430,11 +510,7 @@ final shots = [
   }),
   Shot('waiting', (tester, app) async {
     await app.open(tester);
-    final tabs = find.descendant(
-      of: find.byType(SegmentedTabs),
-      matching: find.byType(Text),
-    );
-    await tester.tap(tabs.at(1));
+    app.router.go('/courier-jobs');
     await settle(tester);
   }),
   Shot('account', (tester, app) async {

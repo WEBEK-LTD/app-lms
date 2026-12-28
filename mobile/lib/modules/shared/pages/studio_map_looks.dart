@@ -321,20 +321,25 @@ class _StudioMapLooksState extends ConsumerState<StudioMapLooks>
                   lens.center.dy - r / 320 * lens.width,
                 ),
                 child: Container(
+                  key: ValueKey('studio-map-minutes-$n'),
                   height: 18,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
-                  alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: dark ? chip : Colors.white,
                     borderRadius: BorderRadius.circular(9),
                   ),
-                  child: Text(
-                    l10n.studioMapMinutes(n),
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w700,
-                      color: dark ? accent : chip,
-                      height: 1,
+                  // 299.16 As wide as its words: an `alignment` on the box
+                  // itself stretched it over the whole map.
+                  child: Center(
+                    widthFactor: 1,
+                    child: Text(
+                      l10n.studioMapMinutes(n),
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                        color: dark ? accent : chip,
+                        height: 1,
+                      ),
                     ),
                   ),
                 ),

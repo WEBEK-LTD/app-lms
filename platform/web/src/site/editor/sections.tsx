@@ -51,13 +51,13 @@ function Hero(props: BasicWidgetProps) {
           {shown(props, "text") ? <p className="m-0 max-w-[640px] text-lg leading-relaxed whitespace-pre-line text-ink-4 sm:text-[19px]">{text.w("text")}</p> : null}
           <div className="flex flex-wrap gap-3">
             {shown(props, "primary") ? (
-              <SiteLink lang={lang} link={text.v("primaryLink")} className="flex h-[50px] items-center gap-2 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white">
+              <SiteLink lang={lang} link={text.v("primaryLink")} className="flex min-h-[50px] items-center py-2 leading-snug gap-2 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white">
                 {text.w("primary")}
                 <Icon name="arrow_forward" size={20} />
               </SiteLink>
             ) : null}
             {shown(props, "secondary") ? (
-              <SiteLink lang={lang} link={text.v("secondaryLink")} className="flex h-[50px] items-center rounded-xl border border-line-button bg-white px-[22px] text-base font-semibold text-midnight no-underline hover:border-midnight hover:text-midnight">
+              <SiteLink lang={lang} link={text.v("secondaryLink")} className="flex min-h-[50px] items-center py-2 leading-snug rounded-xl border border-line-button bg-white px-[22px] text-base font-semibold text-midnight no-underline hover:border-midnight hover:text-midnight">
                 {text.w("secondary")}
               </SiteLink>
             ) : null}
@@ -150,7 +150,7 @@ function CallToAction(props: BasicWidgetProps) {
           {shown(props, "text") ? <p className="m-0 text-base whitespace-pre-line text-night-text">{text.w("text")}</p> : null}
         </div>
         {shown(props, "label") ? (
-          <SiteLink lang={lang} link={text.v("link")} className="flex h-[50px] items-center gap-2 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight">
+          <SiteLink lang={lang} link={text.v("link")} className="flex min-h-[50px] items-center py-2 leading-snug gap-2 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight">
             {text.w("label")}
             <Icon name="arrow_forward" size={20} />
           </SiteLink>

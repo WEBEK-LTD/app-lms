@@ -25,7 +25,7 @@ import type { SignatureLook } from "@/lib/studio/demo-designs/signature";
 import { brandText } from "@/lib/agencies/words";
 import { browserWords, dashboardText, type DashboardText } from "@/lib/dashboard-lang";
 import { demoGuideFor, screenAltFor } from "@/lib/marketing-lang";
-import { WEBP_SCREENS } from "@/lib/marketing";
+import { screensFor, WEBP_SCREENS } from "@/lib/marketing";
 import { DemoLoop } from "./demo-loop";
 
 /**
@@ -79,7 +79,7 @@ export function screenSrc(screen: string): string {
 /** The demo's screens with their descriptions in the dashboard's language (the website's, 92.14 in a white-labelled agency's name for its clients). */
 export function demoScreens({ lang, brand }: DashboardText, id: DemoId): { src: string; alt: string }[] {
   const alts = screenAltFor(lang) as Record<string, string>;
-  return screensOf(id).map((s) => {
+  return screensFor(screensOf(id), lang).map((s) => {
     const alt = alts[s] ?? DEMO_BRANDS[id].appName;
     return { src: screenSrc(s), alt: brand ? brandText(lang, alt, brand) : alt };
   });

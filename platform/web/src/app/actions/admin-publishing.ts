@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { recordAudit } from "@/lib/admin/audit";
+import { savePublishingNotes, TEAM_NOTES_MAX } from "@/lib/admin/quick-steps";
 import { appLabel } from "@/lib/app/label";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
@@ -101,18 +102,8 @@ export async function savePublishingTeamNotesAction(_: FormState, formData: Form
   const { admin, store, request } = await requestFrom(formData);
   const teamNotes = String(formData.get("teamNotes") ?? "").trim();
   if (!request) return { message: "This app's publishing request couldn't be found.", values: { teamNotes } };
-  if (teamNotes.length > 5000) return { errors: { teamNotes: "Keep the notes under 5,000 characters." }, values: { teamNotes } };
-  await store.savePublishingRequest({ ...request, teamNotes: teamNotes || null, updatedAt: new Date() });
-  const app = await store.getAppById(request.appId);
-  await recordAudit({
-    actor: admin,
-    action: "publishing.notes",
-    target: { type: "app", id: request.appId },
-    clientId: request.clientId,
-    summary: `Saved the publishing notes (${appLabel(app)})`,
-    before: { teamNotes: request.teamNotes },
-    after: { teamNotes: teamNotes || null },
-  });
+  if (teamNotes.length > TEAM_NOTES_MAX) return { errors: { teamNotes: "Keep the notes under 5,000 characters." }, values: { teamNotes } };
+  await savePublishingNotes(store, admin, request, teamNotes, new Date());
   revalidatePath("/admin/publishing");
   return { ok: true, message: "Notes saved.", values: { teamNotes } };
 }

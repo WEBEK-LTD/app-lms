@@ -61,7 +61,6 @@ const LEFT: Record<string, string> = {
   "app/dashboard/school/university/terms/page.tsx /terms": "a tab of the university's pages",
   "app/dashboard/setup/play-key-steps.tsx /docs/google-play#let-us-upload-every-update": "PLAY_KEY_GUIDE, opened through useOurPages()",
   "app/start/[demo]/page.tsx /demo/download/${slug}": "TryOnPhone, which draws nothing for them",
-  "components/plan-cards.tsx /sign-up": "PlanCards, the website's own (checked below)",
   "components/studio-market/parts.tsx /designers": "the website's default; Studio Market gives designerBase through the helper",
 };
 const NAMES: Record<string, RegExp> = {

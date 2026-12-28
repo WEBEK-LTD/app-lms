@@ -22,6 +22,16 @@ export function ipFromHeaders(list: Headers, proxySecret: string | undefined = t
   );
 }
 
+/**
+ * 300 Whether that address is the visitor's own. False when our proxy sent the request without
+ * naming anyone: every visitor then comes from the proxy's one address.
+ */
+export function namesTheVisitor(list: Headers, proxySecret: string | undefined = trustedProxySecret()): boolean {
+  const sent = list.get("x-yallapp-proxy-secret");
+  if (!proxySecret || !sent || !safeEqual(sent, proxySecret)) return true;
+  return IP.test(list.get("x-yallapp-client-ip")?.trim() ?? "");
+}
+
 const NO_STORE = { "cache-control": "no-store" };
 
 export function json(body: unknown, status = 200, extraHeaders: Record<string, string> = {}): Response {

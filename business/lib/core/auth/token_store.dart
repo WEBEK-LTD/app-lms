@@ -14,9 +14,15 @@ abstract class TokenStore {
 /// The phone's keychain (iOS) or encrypted storage (Android).
 class SecureTokenStore implements TokenStore {
   SecureTokenStore([FlutterSecureStorage? storage])
-    : _storage = storage ?? const FlutterSecureStorage();
+    : _key = 'yallapp_business.session',
+      _storage = storage ?? const FlutterSecureStorage();
 
-  static const _key = 'yallapp_business.session';
+  /// 301 The team's session, beside the owner's.
+  SecureTokenStore.team()
+    : _key = 'yallapp_business.team',
+      _storage = const FlutterSecureStorage();
+
+  final String _key;
   final FlutterSecureStorage _storage;
   Session? _cache;
 

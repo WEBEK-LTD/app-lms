@@ -10,6 +10,7 @@ import '../../../../core/web/web_view.dart';
 import '../../../../core/web/media_permission.dart';
 import '../../../../core/web/web_files.dart';
 import '../../../../core/widgets/buttons.dart';
+import '../../../../core/widgets/common.dart' show StatusBarOn;
 import '../video/hosted_video.dart';
 import 'embed_frame.dart';
 import '../../../../core/l10n/l10n.dart';
@@ -103,7 +104,7 @@ class _EmbedFullscreenScreenState extends ConsumerState<EmbedFullscreenScreen> {
             onFileSelect: video ? null : pageFileChooser(context, ref),
             debugLabel: 'fullscreen',
           );
-    return Scaffold(
+    final screen = Scaffold(
       backgroundColor: p.surfaceMuted,
       body: Column(
         children: [
@@ -158,5 +159,6 @@ class _EmbedFullscreenScreenState extends ConsumerState<EmbedFullscreenScreen> {
         ],
       ),
     );
+    return StatusBarOn(color: BrandColors.midnight, child: screen);
   }
 }

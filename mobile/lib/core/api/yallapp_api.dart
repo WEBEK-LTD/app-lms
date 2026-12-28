@@ -1063,6 +1063,10 @@ abstract class YallappApi {
   Future<String> payMyShipment(int id);
   Future<CourierProfile> getCourier();
   Future<CourierProfile> setCourierDuty(bool onDuty);
+
+  /// 302 The courier's last 30 days, by this phone's own day; null on a
+  /// server from before it.
+  Future<CourierSummary?> getCourierSummary();
   Future<Paged<CourierJob>> listCourierJobs(JobScope scope, {int page = 1});
   Future<CourierJob> getCourierJob(int id);
   Future<CourierJob> acceptCourierJob(int id);
@@ -3538,6 +3542,21 @@ class HttpYallappApi implements YallappApi {
   @override
   Future<CourierProfile> getCourier() =>
       _get('/courier/me', _required, CourierProfile.fromJson);
+
+  @override
+  Future<CourierSummary?> getCourierSummary() async {
+    try {
+      return await _get(
+        '/courier/summary',
+        _required,
+        CourierSummary.fromJson,
+        query: {'utc_offset': DateTime.now().timeZoneOffset.inMinutes},
+      );
+    } on ApiException catch (e) {
+      if (e.code == 'not_found') return null;
+      rethrow;
+    }
+  }
 
   @override
   Future<CourierProfile> setCourierDuty(bool onDuty) => _send(

@@ -4,8 +4,8 @@ import { StoreMarks } from "./brand-marks";
 import { Icon } from "./icon";
 import { CurrencyPicker, VisitorPrice, type CurrencyWords } from "./visitor-currency";
 import { DEFAULT_LANG, formatMessage, formatNumber, messagesFor, type Lang } from "@/i18n";
-import { localePath } from "@/i18n/paths";
 import type { IconName } from "./icon-names";
+import { signUpWithPlan } from "@/lib/billing/chosen-plan";
 import { formatAnalyticsKeep, hasFeature, PLAN_INFO, planLimitLines, planPeriodOr, planPrice, planPriceOf, planShownPrice, planStores, planStoresLine, type PlanInfo, type PriceView } from "@/lib/plans";
 import { RAW_RETENTION_DAYS } from "@/lib/analytics/types";
 import { periodPrices } from "@/lib/billing/period-prices";
@@ -237,7 +237,8 @@ export function PlanCards({
               {planLimitLinesFor(lang, plan).map((line) => (
                 <li key={line.icon} className="flex items-center gap-2.5">
                   <Icon name={line.icon} size={20} className="text-ink-4" />
-                  {counted(line.text)}
+                  {/* 299.8 One element: on its own in the row, the marked number would stand apart from its words. */}
+                  <span className="min-w-0">{counted(line.text)}</span>
                 </li>
               ))}
             </ul>
@@ -258,11 +259,11 @@ export function PlanCards({
               ))}
             </ul>
             <AccountLink
-              href={localePath(lang, "/sign-up")}
+              href={signUpWithPlan(lang, { plan: plan.id, period })}
               // 146 The period chosen on the pricing page goes with it to the dashboard's plan cards.
-              signedInHref={`/dashboard/license${period ? `?period=${period}` : ""}#change-plan`}
+              signedInHref={`/dashboard/license?plan=${plan.id}${period ? `&period=${period}` : ""}#change-plan`}
               signedIn={formatMessage(lang, m.choose, { plan: plan.name })}
-              className={`mt-auto flex h-[50px] items-center justify-center rounded-xl text-base font-bold no-underline transition-colors ${
+              className={`mt-auto flex min-h-[50px] items-center py-2 leading-snug justify-center rounded-xl text-base font-bold no-underline transition-colors ${
                 featured ? "bg-midnight text-white hover:bg-ink-3 hover:text-white" : "border border-midnight text-midnight hover:bg-midnight hover:text-white"
               }`}
             >

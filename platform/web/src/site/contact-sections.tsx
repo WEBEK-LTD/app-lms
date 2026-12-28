@@ -7,11 +7,12 @@ import { MarkdownBlocks } from "@/components/markdown";
 import { MoreLink, Section } from "@/components/marketing";
 import { WhatsAppMark } from "@/components/brand-marks";
 import { getSiteContent } from "@/lib/content/get";
-import { headingId } from "@/lib/content/markdown";
+import { fillValues, headingId } from "@/lib/content/markdown";
 import { parseFaq } from "@/lib/content/site";
 import { COMPANY } from "@/lib/company";
 import { getContact, type Contact } from "@/lib/contact";
 import { whatsappList } from "@/lib/contact-lines";
+import { sumFor } from "@/lib/i18n/sums";
 import { blocksText, faqLd } from "@/lib/seo";
 import { messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
@@ -112,8 +113,19 @@ export function FaqTitle({ w, v }: PageSectionProps) {
 
 /** The questions and answers, from Admin › Website content › FAQ, with their structured data for search results. */
 export async function FaqList({ lang, w }: PageSectionProps) {
-  const text = await getSiteContent("faq", lang);
-  const groups = parseFaq(text.entries!);
+  const [contact, text] = await Promise.all([getContact(), getSiteContent("faq", lang)]);
+  const { international, turkiye, egypt } = contact.lines;
+  // 299.7 The answers can show the contact details from Settings, as the legal pages do; in Arabic a phone's "+" keeps its place.
+  const entries = fillValues(text.entries!, {
+    contact_email: contact.email,
+    contact_whatsapp: sumFor(lang, international.display),
+    contact_whatsapp_url: international.url,
+    contact_whatsapp_turkiye: sumFor(lang, turkiye.display),
+    contact_whatsapp_turkiye_url: turkiye.url,
+    contact_whatsapp_egypt: sumFor(lang, egypt.display),
+    contact_whatsapp_egypt_url: egypt.url,
+  });
+  const groups = parseFaq(entries);
   const m = messagesFor(lang);
   return (
     <>

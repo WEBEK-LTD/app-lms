@@ -63,6 +63,16 @@ import '../../features/school/school_review_screen.dart';
 import '../../features/school/school_screen.dart';
 import '../../features/shipments/shipment_screen.dart';
 import '../../features/shipments/shipments_screen.dart';
+import '../../features/staff/compose_screen.dart';
+import '../../features/staff/mail_screen.dart';
+import '../../features/staff/mail_thread_screen.dart';
+import '../../features/staff/mailbox_form_screen.dart';
+import '../../features/staff/mailboxes_screen.dart';
+import '../../features/staff/staff_clients.dart';
+import '../../features/staff/staff_home_screen.dart';
+import '../../features/staff/staff_more_screen.dart';
+import '../../features/staff/staff_shell.dart';
+import '../../features/staff/staff_work.dart';
 import '../../features/vip/vip_screen.dart';
 import '../api/models.dart';
 import '../session.dart';
@@ -109,7 +119,21 @@ String? gateFor(Ref ref, String location) {
       return path == Paths.lock ? null : Paths.lock;
     case Unreachable():
       return path == Paths.account ? null : Paths.account;
+    case TeamSide():
+      // 301 The team's own screens, and the settings both sides share.
+      if (TeamPaths.isTeam(path) ||
+          path == Paths.language ||
+          path == Paths.appearance) {
+        return null;
+      }
+      final pending = ref.read(pendingLocationProvider);
+      if (pending != null && TeamPaths.isTeam(pending)) {
+        ref.read(pendingLocationProvider.notifier).set(null);
+        return pending;
+      }
+      return TeamPaths.home;
     case SignedIn(:final me):
+      if (TeamPaths.isTeam(path)) return Paths.today;
       if (me.state.blocked || me.apps.isEmpty) {
         return path == Paths.account ? null : Paths.account;
       }
@@ -323,6 +347,81 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: Paths.more, builder: (_, _) => const MoreScreen()),
         ],
       ),
+      // 301 Yallapp's own team.
+      ShellRoute(
+        builder: (context, state, child) =>
+            StaffShell(location: state.uri.path, child: child),
+        routes: [
+          GoRoute(
+            path: TeamPaths.home,
+            builder: (_, _) => const StaffHomeScreen(),
+          ),
+          GoRoute(path: TeamPaths.mail, builder: (_, _) => const MailScreen()),
+          GoRoute(
+            path: TeamPaths.clients,
+            builder: (_, s) => StaffClientsScreen(
+              key: ValueKey(s.uri.queryParameters['group']),
+              initialGroup: s.uri.queryParameters['group'],
+            ),
+          ),
+          GoRoute(
+            path: TeamPaths.work,
+            builder: (_, _) => const StaffWorkScreen(),
+          ),
+          GoRoute(
+            path: TeamPaths.more,
+            builder: (_, _) => const StaffMoreScreen(),
+          ),
+        ],
+      ),
+      full(
+        '${TeamPaths.mail}/thread/:id',
+        (s) => MailThreadScreen(
+          key: ValueKey(s.pathParameters['id']),
+          threadId: s.pathParameters['id']!,
+        ),
+      ),
+      full(
+        TeamPaths.compose,
+        (s) => ComposeScreen(
+          start: s.extra is ComposeStart
+              ? s.extra! as ComposeStart
+              : const ComposeStart(),
+        ),
+      ),
+      full(TeamPaths.drafts, (_) => const DraftsScreen()),
+      full(TeamPaths.mailboxes, (_) => const MailboxesScreen()),
+      full(
+        '${TeamPaths.mailboxes}/new',
+        (s) => MailboxFormScreen(
+          personal: s.uri.queryParameters['personal'] == '1',
+        ),
+      ),
+      full(
+        '${TeamPaths.mailboxes}/:id',
+        (s) => MailboxFormScreen(mailboxId: s.pathParameters['id']),
+      ),
+      full(TeamPaths.templates, (_) => const TemplatesScreen()),
+      full(TeamPaths.notifications, (_) => const StaffNotificationsScreen()),
+      full(TeamPaths.devices, (_) => const StaffDevicesScreen()),
+      full(
+        '${TeamPaths.clients}/:id',
+        (s) => StaffClientScreen(clientId: s.pathParameters['id']!),
+      ),
+      full(TeamPaths.payments, (_) => const StaffPaymentsScreen()),
+      full(
+        '/yallapp/builds',
+        (s) =>
+            StaffBuildsScreen(initialStatus: s.uri.queryParameters['status']),
+      ),
+      full(TeamPaths.publishing, (_) => const StaffPublishingScreen()),
+      full(
+        '${TeamPaths.publishing}/:id',
+        (s) => StaffPublishingAppScreen(appId: s.pathParameters['id']!),
+      ),
+      full(TeamPaths.alerts, (_) => const StaffAlertsScreen()),
+      full(TeamPaths.calls, (_) => const StaffCallsScreen()),
+      full(TeamPaths.reviews, (_) => const StaffReviewsScreen()),
       full(Paths.updates, (_) => const UpdatesScreen()),
       full(Paths.kitchen, (_) => const KitchenScreen()),
       // 210 Custom-order requests.

@@ -80,7 +80,7 @@ export default async function ApplicationPage({ params, searchParams }: { params
   return (
     <div className="flex flex-col gap-6">
       <Link href="/dashboard/market/joining" className="inline-flex items-center gap-1 text-sm font-semibold text-ink-3 no-underline">
-        <Icon name="arrow_back" size={18} className="rtl:rotate-180" />
+        <Icon name="arrow_back" size={18} />
         {t("market.joining")}
       </Link>
       <PageHeader title={application.businessName} description={`${t(`market.vk_${application.kind}` as DashKey)} · ${application.email}`} actions={<Badge tone={APPLICATION_TONES[application.status]}>{t(`market.as_${application.status}` as DashKey)}</Badge>} />

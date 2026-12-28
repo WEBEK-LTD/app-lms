@@ -36,6 +36,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       label: null,
       items: [
         { href: "/admin", label: "Overview", icon: "space_dashboard", exact: true },
+        { href: "/admin/analytics", label: "Analytics", icon: "trending_up" },
         { href: "/admin/product", label: "Product", icon: "rocket_launch" },
         { href: "/admin/watching", label: "Watching", icon: "monitoring", badge: { count: openAlerts, label: openAlerts === 1 ? "open alert" : "open alerts" } },
       ],
@@ -116,6 +117,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       items: [
         { href: "/admin/switches", label: "Switches", icon: "tune" },
         { href: "/admin/team", label: "Team", icon: "group" },
+        // 301 The email the team reads and answers in Yallapp Business.
+        { href: "/admin/mailboxes", label: "Mailboxes", icon: "inbox" },
         { href: "/admin/audit", label: "Audit log", icon: "list_alt" },
         { href: "/admin/settings", label: "Settings", icon: "settings" },
         { href: "/admin/account", label: "Your account", icon: "account_circle" },

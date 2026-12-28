@@ -6566,6 +6566,32 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
 
+  /courier/summary:
+    get:
+      tags: [Courier]
+      operationId: getCourierSummary
+      summary: The courier's work, day by day
+      description: |
+        (302) What the courier delivered on each of the last 30 days, today
+        included, newest first: the deliveries, their distance and the cash
+        collected at the drop-off. A day without a delivery isn't listed. It
+        is what customers paid, not what the company pays the courier, which
+        Yallapp doesn't know. Missing on older servers (404).
+      parameters:
+        - name: utc_offset
+          in: query
+          description: The phone's offset from UTC in minutes, so that a day is the courier's own.
+          schema: { type: integer, minimum: -840, maximum: 840, default: 0 }
+      responses:
+        '200':
+          description: The days
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CourierSummary' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
   /courier/jobs:
     get:
       tags: [Courier]
@@ -21930,6 +21956,23 @@ components:
         assignment: { type: string, enum: [dispatch, open], description: '`DeliveryConfig.assignment`, for the courier app.' }
         delivered_today: { type: integer }
 
+    CourierSummary:
+      type: object
+      required: [currency, today, days]
+      properties:
+        currency: { type: string, description: "The company's currency. Cash in another one, from before the company changed it, isn't counted.", example: EGP }
+        today: { type: string, format: date, description: "The courier's date now." }
+        days:
+          type: array
+          items:
+            type: object
+            required: [date, delivered, distance_km, collected]
+            properties:
+              date: { type: string, format: date }
+              delivered: { type: integer, minimum: 1 }
+              distance_km: { type: number, description: 'Of the deliveries whose distance is known.', example: 12.4 }
+              collected: { type: string, description: 'Cash paid at the drop-off.', example: '320.00' }
+
     CourierJob:
       type: object
       required: [id, reference, status, service, pickup, dropoff, distance_km, package, notes, sender, recipient, collect, collect_formatted, created_at, timeline]
@@ -21963,6 +22006,7 @@ components:
             phone: { type: [string, 'null'] }
         collect: { type: string, description: 'Cash to collect at the drop-off, as a decimal string; "0.00" when paid by card.', example: '85.00' }
         collect_formatted: { type: [string, 'null'], description: 'Null when there is nothing to collect.' }
+        currency: { type: string, description: "(302) The currency of `collect`, ISO 4217. Missing on older servers.", example: EGP }
         created_at: { type: string, format: date-time }
         timeline:
           type: array

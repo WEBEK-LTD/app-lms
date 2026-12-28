@@ -411,7 +411,7 @@ Seçim sayfasında her türden bir şablon, siz onu görürken kısa ve sessiz b
   travel: {
     title: "Seyahat: oteller ve uçuşlar",
     description: "Yallapp Studio'da yapılmış bir seyahat şirketi uygulamasını yönetin: otelleriniz, odaları ve fiyat seçenekleri, uçuşlarınız, paketleri ve koltuk haritaları, tek bir seyahat olarak konaklama ve uçuş, rezervasyonlar, ödemeler, değişiklikler, iptaller ve iadeler.",
-    body: `Seyahat projesi, bir seyahat şirketi için bir [Yallapp Studio](/docs/yallapp-studio) uygulamasıdır: otelleriniz, sabit koltuklu uçuşlarınız (charter, umre, paketler) ya da ikisi; tek bir seyahat olarak rezerve edilir ve uygulamada takip edilir. Her şeyi projenin panelinde **Oteller**, **Uçuşlar**, **Rezervasyonlar** ve **Seyahat ayarları** altında eklersiniz. Seyahat, Studio'nun planlarında plan plan seçilir; her şeyi önceden kurabilirsiniz, uygulama planınızda olduğunda rezervasyon almaya başlar.
+    body: `Seyahat projesi, bir seyahat şirketi için bir [Yallapp Studio](/docs/yallapp-studio) uygulamasıdır: otelleriniz, sabit koltuklu uçuşlarınız (charter, umre, paketler) ya da ikisi; tek bir seyahat olarak rezerve edilir ve uygulamada takip edilir. Her şeyi projenin panelinde **Oteller**, **Uçuşlar**, **Rezervasyonlar** ve **Seyahat ayarları** altında eklersiniz. Seyahat, Studio'nun paketlerinde paketten pakete değişir; her şeyi önceden kurabilirsiniz, uygulama, seyahat paketinizde olduğunda rezervasyon almaya başlar.
 
 ## Uygulamanızın yaptığı
 

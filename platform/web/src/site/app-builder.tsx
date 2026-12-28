@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import "./app-builder.css";
+import { brandCaps } from "@/components/brand-caps";
 import { BrandChip, StoreMark, StoreMarks } from "@/components/brand-marks";
 import { PhoneFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
@@ -15,7 +16,7 @@ import { localePath } from "@/i18n/paths";
 import { periodPrices } from "@/lib/billing/period-prices";
 import { WORKS_WITH_BRANDS } from "@/lib/brands";
 import { COMPETITORS } from "@/lib/compare";
-import { screenSrc, type AppScreen } from "@/lib/marketing";
+import { dashboardSrc, screenFor, screenSrc, type AppScreen } from "@/lib/marketing";
 import { screenAltFor } from "@/lib/marketing-lang";
 import { STORY_LINKS } from "@/lib/site-nav";
 import { lifetimeNoteOf, planPriceOf, type PlanInfo } from "@/lib/plans";
@@ -25,7 +26,7 @@ import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 import { APP_STORES } from "@/lib/stores";
 import { APP_BUILDER, LIFETIME, type QA } from "./app-builder-text";
 import { pricingData } from "./pricing-sections";
-import { STORIES } from "./story/stories";
+import { shownScreen, STORIES } from "./story/stories";
 import { STORY_IDS, storyPath } from "./story/types";
 import { storyCopyFor } from "@/content/stories";
 
@@ -56,9 +57,10 @@ const ld = (lang: Lang) => (lang === "en" ? undefined : lang);
 
 /** A real app screen in the phone frame. */
 function Phone({ screen, lang, className = "", sizes = "220px", priority = false }: { screen: AppScreen; lang: Lang; className?: string; sizes?: string; priority?: boolean }) {
+  const own = screenFor(screen, lang);
   return (
     <PhoneFrame className={className} data-screen={screen}>
-      <Image src={screenSrc(screen)} alt={screenAltFor(lang)[screen]} fill sizes={sizes} priority={priority} className="object-cover" />
+      <Image src={screenSrc(own)} alt={screenAltFor(lang)[own]} fill sizes={sizes} priority={priority} className="object-cover" />
     </PhoneFrame>
   );
 }
@@ -117,7 +119,7 @@ function studioApps(lang: Lang) {
   const words = storyCopyFor(lang).stories;
   return STORY_LINKS.map((link, i) => {
     const id = STORY_IDS[i]!;
-    return { id, href: storyPath(id), title: words[id].navName, icon: link.icon ?? "widgets", screen: STORIES[id].hero.screens[0] };
+    return { id, href: storyPath(id), title: words[id].navName, icon: link.icon ?? "widgets", screen: shownScreen(STORIES[id], lang, STORIES[id].hero.screens[0]) };
   });
 }
 
@@ -139,7 +141,7 @@ export function AppBuilderPage({ lang }: { lang: Lang }) {
       ))}
     </div>,
     <div key="none" className="ab-shot">
-      <Image src="/screens/studio-editor.png" alt={screenAltFor(lang)["studio-editor"]} fill sizes="360px" className="object-cover object-top" />
+      <Image src={dashboardSrc("studio-editor", lang)} alt={screenAltFor(lang)["studio-editor"]} fill sizes="360px" className="object-cover object-top" />
     </div>,
   ];
   const hero = (
@@ -258,7 +260,7 @@ export function AppBuilderPage({ lang }: { lang: Lang }) {
                 <i className="block h-2.5 w-2.5 rounded-full bg-line" />
               </div>
               <div className="relative aspect-[1920/1200]">
-                <Image src="/screens/studio-editor.png" alt={screenAltFor(lang)["studio-editor"]} fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover object-left-top" />
+                <Image src={dashboardSrc("studio-editor", lang)} alt={screenAltFor(lang)["studio-editor"]} fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover object-top" />
               </div>
             </div>
             <Phone screen="rawaq-home" lang={lang} className="ab-duo-phone" sizes="190px" />
@@ -453,7 +455,7 @@ export async function LifetimePage({ lang }: { lang: Lang }) {
           <div className="flex flex-col gap-10" data-lifetime-prices="">
             {groups.map((g) => (
               <div key={g.product} className="ab-rise flex flex-col gap-4" data-lifetime-product={g.product}>
-                <h3 className="m-0 text-xs font-bold tracking-[0.8px] text-muted uppercase">{g.name}</h3>
+                <h3 className="m-0 text-xs font-bold tracking-[0.8px] text-muted uppercase">{brandCaps(lang, g.name)}</h3>
                 <ul className="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]">
                   {g.plans.map((p) => (
                     <li key={p.id} className={`flex flex-col gap-5 rounded-[24px] p-6 transition-transform hover:-translate-y-1 ${g.product === "studio" ? "ab-night" : "border border-line bg-white"}`} data-lifetime-plan={p.id}>

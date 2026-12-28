@@ -123,6 +123,12 @@ export const AUDIT_ACTIONS = {
   "team.invite": "Team member invited",
   "team.role": "Team role changed",
   "team.remove": "Team member removed",
+  // 301
+  "mailbox.add": "Mailbox connected",
+  "mailbox.edit": "Mailbox changed",
+  "mailbox.people": "Who uses a mailbox changed",
+  "mailbox.remove": "Mailbox removed",
+  "mailbox.send": "Email sent from a team mailbox",
   // 70 Two-step sign-in
   "team.two_step_required": "Two-step sign-in for the team changed",
   "team.two_step_reset": "Team member's two-step sign-in reset",
@@ -339,6 +345,8 @@ export const AUDIT_TARGETS = {
   site_page: "Website page (site editor)",
   // 92
   agency: "Agency",
+  // 301
+  mailbox: "Mailbox",
   // 92.11
   agency_application: "Agency application",
 } as const;

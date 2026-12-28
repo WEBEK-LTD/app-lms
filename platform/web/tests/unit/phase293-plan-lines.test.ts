@@ -245,7 +245,7 @@ describe("293 each card says a thing once", () => {
       "20 Studio pages per project",
       "Android and iOS",
       "Multi-vendor apps: restaurants, supermarkets and stores",
-      "Ride hailing",
+      "Rides and taxis",
       "Academies with many teachers",
       "Motion in the editor",
       "Pages saved as your own templates",
@@ -264,7 +264,7 @@ describe("293 each card says a thing once", () => {
         // What the plan doesn't include is never among what it does.
         for (const missing of missingChoices(lang, plans[id])) expect(lines, `${id} ${lang}`).not.toContain(missing);
       }
-    expect(missingChoices("en", plans.studio_1)).toContain("Ride hailing");
+    expect(missingChoices("en", plans.studio_1)).toContain("Rides and taxis");
     // Without the iOS app, the card says so.
     const android = plansWith({ studio_1: keptEdit("studio_1", { features: studio(["market"]) }) }).studio_1;
     expect(texts("en", android)[1]).toBe("Android");
@@ -311,6 +311,12 @@ describe("293 the plans' other words", () => {
     expect(regular_5.tagline).toBe(PLAN_INFO.starter.tagline);
     // One the team wrote stays.
     expect(plansWith({ starter: { ...kept, tagline: "Small and simple" } }).starter.tagline).toBe("Small and simple");
+  });
+
+  it("299.7 shows Pro's tagline of today where the one from when only Pro was published for its clients was kept", () => {
+    const { pro } = plansWith({ pro: { ...planSettingOf(PLAN_INFO.pro), tagline: "We publish your apps for you" } });
+    for (const lang of LANGS) expect(planFor(lang, pro).tagline, lang).toBe(planFor(lang, PLAN_INFO.pro).tagline);
+    expect(LANGS.map((lang) => planFor(lang, pro).tagline)).toEqual(["For busy apps, with no limit on users", "للتطبيقات النشطة، بلا حد للمستخدمين", "Yoğun uygulamalar için, kullanıcı sınırı olmadan"]);
   });
 
   it("has Starter's page templates in Arabic and Turkish", () => {

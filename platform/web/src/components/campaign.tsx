@@ -55,9 +55,13 @@ export function KeepCampaign() {
   return null;
 }
 
+/** 299.18 The plan pressed on the website, in the sign-up page's own address (lib/billing/chosen-plan.ts). */
+const CHOICE = ["plan", "period", "coupon"] as const;
+type Field = (typeof FIELDS)[number] | (typeof CHOICE)[number];
+
 /** The sign-up form's hidden fields. */
 export function CampaignFields() {
-  const inputs = useRef<Partial<Record<(typeof FIELDS)[number], HTMLInputElement | null>>>({});
+  const inputs = useRef<Partial<Record<Field, HTMLInputElement | null>>>({});
   useEffect(() => {
     const campaign = { ...landing() };
     if (!campaign.from && sawDemo) campaign.from = "demo";
@@ -65,10 +69,15 @@ export function CampaignFields() {
       const input = inputs.current[field];
       if (input) input.value = campaign[field] ?? "";
     }
+    const address = new URLSearchParams(window.location.search);
+    for (const field of CHOICE) {
+      const input = inputs.current[field];
+      if (input) input.value = address.get(field)?.trim().slice(0, 40) ?? "";
+    }
   }, []);
   return (
     <>
-      {FIELDS.map((field) => (
+      {[...FIELDS, ...CHOICE].map((field) => (
         <input
           key={field}
           type="hidden"

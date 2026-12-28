@@ -15476,4 +15476,173 @@ class OverlayLocalizations extends AppLocalizations {
   @override
   String get shopLiveMissingMessage =>
       overlay.text('shopLiveMissingMessage') ?? base.shopLiveMissingMessage;
+
+  @override
+  String get roadTabNow => overlay.text('roadTabNow') ?? base.roadTabNow;
+
+  @override
+  String get roadTabJobs => overlay.text('roadTabJobs') ?? base.roadTabJobs;
+
+  @override
+  String get roadTabDays => overlay.text('roadTabDays') ?? base.roadTabDays;
+
+  @override
+  String get roadHeadingTo =>
+      overlay.text('roadHeadingTo') ?? base.roadHeadingTo;
+
+  @override
+  String get roadPickUpFrom =>
+      overlay.text('roadPickUpFrom') ?? base.roadPickUpFrom;
+
+  @override
+  String get roadCollectCash =>
+      overlay.text('roadCollectCash') ?? base.roadCollectCash;
+
+  @override
+  String get roadNothingToCollect =>
+      overlay.text('roadNothingToCollect') ?? base.roadNothingToCollect;
+
+  @override
+  String get roadNewJobs => overlay.text('roadNewJobs') ?? base.roadNewJobs;
+
+  @override
+  String get roadCashToday =>
+      overlay.text('roadCashToday') ?? base.roadCashToday;
+
+  @override
+  String get roadDeliveredToday =>
+      overlay.text('roadDeliveredToday') ?? base.roadDeliveredToday;
+
+  @override
+  String get roadCashCollected =>
+      overlay.text('roadCashCollected') ?? base.roadCashCollected;
+
+  @override
+  String get roadDeliveries =>
+      overlay.text('roadDeliveries') ?? base.roadDeliveries;
+
+  @override
+  String get roadDistance => overlay.text('roadDistance') ?? base.roadDistance;
+
+  @override
+  String get roadKm => overlay.text('roadKm') ?? base.roadKm;
+
+  @override
+  String get roadGoOnDuty => overlay.text('roadGoOnDuty') ?? base.roadGoOnDuty;
+
+  @override
+  String get roadOffTitle => overlay.text('roadOffTitle') ?? base.roadOffTitle;
+
+  @override
+  String get roadOffMessage =>
+      overlay.text('roadOffMessage') ?? base.roadOffMessage;
+
+  @override
+  String get roadFreeTitle =>
+      overlay.text('roadFreeTitle') ?? base.roadFreeTitle;
+
+  @override
+  String get roadFreeMessage =>
+      overlay.text('roadFreeMessage') ?? base.roadFreeMessage;
+
+  @override
+  String get roadMine => overlay.text('roadMine') ?? base.roadMine;
+
+  @override
+  String get roadAssignedByCompany =>
+      overlay.text('roadAssignedByCompany') ?? base.roadAssignedByCompany;
+
+  @override
+  String get roadNoneWaiting =>
+      overlay.text('roadNoneWaiting') ?? base.roadNoneWaiting;
+
+  @override
+  String get roadGoOnToSee =>
+      overlay.text('roadGoOnToSee') ?? base.roadGoOnToSee;
+
+  @override
+  String get roadTake => overlay.text('roadTake') ?? base.roadTake;
+
+  @override
+  String get roadSlidePickedUp =>
+      overlay.text('roadSlidePickedUp') ?? base.roadSlidePickedUp;
+
+  @override
+  String get roadSlideOnTheWay =>
+      overlay.text('roadSlideOnTheWay') ?? base.roadSlideOnTheWay;
+
+  @override
+  String get roadSlideDelivered =>
+      overlay.text('roadSlideDelivered') ?? base.roadSlideDelivered;
+
+  @override
+  String get roadCall => overlay.text('roadCall') ?? base.roadCall;
+
+  @override
+  String get roadDetails => overlay.text('roadDetails') ?? base.roadDetails;
+
+  @override
+  String get roadStages => overlay.text('roadStages') ?? base.roadStages;
+
+  @override
+  String get roadDone => overlay.text('roadDone') ?? base.roadDone;
+
+  @override
+  String get roadNoneDone => overlay.text('roadNoneDone') ?? base.roadNoneDone;
+
+  @override
+  String get roadPeriodToday =>
+      overlay.text('roadPeriodToday') ?? base.roadPeriodToday;
+
+  @override
+  String get roadPeriodWeek =>
+      overlay.text('roadPeriodWeek') ?? base.roadPeriodWeek;
+
+  @override
+  String get roadPeriodMonth =>
+      overlay.text('roadPeriodMonth') ?? base.roadPeriodMonth;
+
+  @override
+  String get roadCashNote => overlay.text('roadCashNote') ?? base.roadCashNote;
+
+  @override
+  String get roadDeliveredTitle =>
+      overlay.text('roadDeliveredTitle') ?? base.roadDeliveredTitle;
+
+  @override
+  String roadDeliveredCash(String amount) =>
+      overlay.format('roadDeliveredCash', {'amount': amount}) ??
+      base.roadDeliveredCash(amount);
+
+  @override
+  String get roadNext => overlay.text('roadNext') ?? base.roadNext;
+
+  @override
+  String roadContactCompany(String company) =>
+      overlay.format('roadContactCompany', {'company': company}) ??
+      base.roadContactCompany(company);
+
+  @override
+  String roadMoreJobs(int count) =>
+      overlay.format('roadMoreJobs', {'count': count}) ??
+      base.roadMoreJobs(count);
+
+  @override
+  String roadSince(String time) =>
+      overlay.format('roadSince', {'time': time}) ?? base.roadSince(time);
+
+  @override
+  String get roadMarkDelivered =>
+      overlay.text('roadMarkDelivered') ?? base.roadMarkDelivered;
+
+  @override
+  String get roadMarkDeliveredMessage =>
+      overlay.text('roadMarkDeliveredMessage') ?? base.roadMarkDeliveredMessage;
+
+  @override
+  String get roadRecenter => overlay.text('roadRecenter') ?? base.roadRecenter;
+
+  @override
+  String get roadSignInTitle =>
+      overlay.text('roadSignInTitle') ?? base.roadSignInTitle;
 }

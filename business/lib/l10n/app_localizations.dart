@@ -8854,6 +8854,1506 @@ abstract class AppLocalizations {
   /// **'Enter a whole number from 0.'**
   String get boutiquePositionInvalid;
 
+  /// No description provided for @tmTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Yallapp team'**
+  String get tmTeam;
+
+  /// No description provided for @tmTeamText.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients, payments, builds and email'**
+  String get tmTeamText;
+
+  /// No description provided for @tmMyApp.
+  ///
+  /// In en, this message translates to:
+  /// **'My own app'**
+  String get tmMyApp;
+
+  /// No description provided for @tmMyAppText.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the side of your app'**
+  String get tmMyAppText;
+
+  /// No description provided for @tmRole_owner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get tmRole_owner;
+
+  /// No description provided for @tmRole_admin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get tmRole_admin;
+
+  /// No description provided for @tmRole_support.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get tmRole_support;
+
+  /// No description provided for @tmRole_viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Viewer'**
+  String get tmRole_viewer;
+
+  /// No description provided for @tmHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get tmHome;
+
+  /// No description provided for @tmMail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get tmMail;
+
+  /// No description provided for @tmClients.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients'**
+  String get tmClients;
+
+  /// No description provided for @tmWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get tmWork;
+
+  /// No description provided for @tmHello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {name}'**
+  String tmHello(String name);
+
+  /// No description provided for @tmPaidToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid today'**
+  String get tmPaidToday;
+
+  /// No description provided for @tmPaidNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet'**
+  String get tmPaidNothing;
+
+  /// No description provided for @tmMonthTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'This month: {amount}'**
+  String tmMonthTotal(String amount);
+
+  /// No description provided for @tmLastMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in the last 12 months, in {currency}'**
+  String tmLastMonths(String currency);
+
+  /// No description provided for @tmNewToday.
+  ///
+  /// In en, this message translates to:
+  /// **'New clients today'**
+  String get tmNewToday;
+
+  /// No description provided for @tmThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} this week'**
+  String tmThisWeek(String count);
+
+  /// No description provided for @tmBuildsWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Builds this week'**
+  String get tmBuildsWeek;
+
+  /// No description provided for @tmBuildsFailedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} didn\'t finish'**
+  String tmBuildsFailedCount(String count);
+
+  /// No description provided for @tmBuildsAllGood.
+  ///
+  /// In en, this message translates to:
+  /// **'None failed'**
+  String get tmBuildsAllGood;
+
+  /// No description provided for @tmWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the team'**
+  String get tmWaiting;
+
+  /// No description provided for @tmNothingWaits.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is waiting'**
+  String get tmNothingWaits;
+
+  /// No description provided for @tmWait_clients.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients to activate'**
+  String get tmWait_clients;
+
+  /// No description provided for @tmWait_alerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Open alerts'**
+  String get tmWait_alerts;
+
+  /// No description provided for @tmWait_publishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps to publish'**
+  String get tmWait_publishing;
+
+  /// No description provided for @tmWait_calls.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls to confirm'**
+  String get tmWait_calls;
+
+  /// No description provided for @tmWait_failed_builds.
+  ///
+  /// In en, this message translates to:
+  /// **'Builds that didn\'t finish'**
+  String get tmWait_failed_builds;
+
+  /// No description provided for @tmWait_contracts.
+  ///
+  /// In en, this message translates to:
+  /// **'Contracts to be signed'**
+  String get tmWait_contracts;
+
+  /// No description provided for @tmWait_addon_tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Add-on services to do'**
+  String get tmWait_addon_tasks;
+
+  /// No description provided for @tmWait_market_reviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates to review'**
+  String get tmWait_market_reviews;
+
+  /// No description provided for @tmWait_payouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts and checks'**
+  String get tmWait_payouts;
+
+  /// No description provided for @tmWait_deletions.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion requests'**
+  String get tmWait_deletions;
+
+  /// No description provided for @tmWait_deleted_apps.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted apps'**
+  String get tmWait_deleted_apps;
+
+  /// No description provided for @tmOnWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens on the website'**
+  String get tmOnWebsite;
+
+  /// No description provided for @tmLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get tmLatest;
+
+  /// No description provided for @tmNews_client.
+  ///
+  /// In en, this message translates to:
+  /// **'New client'**
+  String get tmNews_client;
+
+  /// No description provided for @tmNews_payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get tmNews_payment;
+
+  /// No description provided for @tmNews_build_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Build ready'**
+  String get tmNews_build_ready;
+
+  /// No description provided for @tmNews_build_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Build didn\'t finish'**
+  String get tmNews_build_failed;
+
+  /// No description provided for @tmClientSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, phone, email, website or app'**
+  String get tmClientSearch;
+
+  /// No description provided for @tmAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tmAll;
+
+  /// No description provided for @tmGroup_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'To activate'**
+  String get tmGroup_waiting;
+
+  /// No description provided for @tmGroup_renew.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew soon'**
+  String get tmGroup_renew;
+
+  /// No description provided for @tmGroup_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get tmGroup_expired;
+
+  /// No description provided for @tmGroup_suspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get tmGroup_suspended;
+
+  /// No description provided for @tmGroup_live.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get tmGroup_live;
+
+  /// No description provided for @tmNoClients.
+  ///
+  /// In en, this message translates to:
+  /// **'No clients here'**
+  String get tmNoClients;
+
+  /// No description provided for @tmClientSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}'**
+  String tmClientSince(String date);
+
+  /// No description provided for @tmLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'For life'**
+  String get tmLifetime;
+
+  /// No description provided for @tmEndedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended {date}'**
+  String tmEndedOn(String date);
+
+  /// No description provided for @tmEndsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String tmEndsOn(String date);
+
+  /// No description provided for @tmNoPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'No plan yet'**
+  String get tmNoPlan;
+
+  /// No description provided for @tmSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen {when}'**
+  String tmSeen(String when);
+
+  /// No description provided for @tmNeverSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Hasn\'t signed in yet'**
+  String get tmNeverSeen;
+
+  /// No description provided for @tmClientApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps'**
+  String get tmClientApps;
+
+  /// No description provided for @tmClientNoApps.
+  ///
+  /// In en, this message translates to:
+  /// **'No apps yet.'**
+  String get tmClientNoApps;
+
+  /// No description provided for @tmPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get tmPayments;
+
+  /// No description provided for @tmNoPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments'**
+  String get tmNoPayments;
+
+  /// No description provided for @tmHappened.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened'**
+  String get tmHappened;
+
+  /// No description provided for @tmTeamNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The team\'s note'**
+  String get tmTeamNote;
+
+  /// No description provided for @tmOpenAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in the admin'**
+  String get tmOpenAdmin;
+
+  /// No description provided for @tmOpenSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get tmOpenSite;
+
+  /// No description provided for @tmPay_paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get tmPay_paid;
+
+  /// No description provided for @tmPay_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not finished'**
+  String get tmPay_pending;
+
+  /// No description provided for @tmPay_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get tmPay_failed;
+
+  /// No description provided for @tmRenewal.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewal'**
+  String get tmRenewal;
+
+  /// No description provided for @tmBankTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get tmBankTransfer;
+
+  /// No description provided for @tmBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'Builds'**
+  String get tmBuilds;
+
+  /// No description provided for @tmBuild_queued.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get tmBuild_queued;
+
+  /// No description provided for @tmBuild_building.
+  ///
+  /// In en, this message translates to:
+  /// **'Building'**
+  String get tmBuild_building;
+
+  /// No description provided for @tmBuild_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get tmBuild_ready;
+
+  /// No description provided for @tmBuild_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t finish'**
+  String get tmBuild_failed;
+
+  /// No description provided for @tmNoBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'No builds here'**
+  String get tmNoBuilds;
+
+  /// No description provided for @tmBuildStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'It stopped: nothing for hours.'**
+  String get tmBuildStopped;
+
+  /// No description provided for @tmBuildClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as not finished'**
+  String get tmBuildClose;
+
+  /// No description provided for @tmBuildCloseText.
+  ///
+  /// In en, this message translates to:
+  /// **'The client gets an email and can start it again.'**
+  String get tmBuildCloseText;
+
+  /// No description provided for @tmPublishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Publishing'**
+  String get tmPublishing;
+
+  /// No description provided for @tmInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get tmInProgress;
+
+  /// No description provided for @tmLiveEverywhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get tmLiveEverywhere;
+
+  /// No description provided for @tmNoPublishing.
+  ///
+  /// In en, this message translates to:
+  /// **'No apps here'**
+  String get tmNoPublishing;
+
+  /// No description provided for @tmPub_waiting_client.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the client'**
+  String get tmPub_waiting_client;
+
+  /// No description provided for @tmPub_accounts_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to send'**
+  String get tmPub_accounts_ready;
+
+  /// No description provided for @tmPub_submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get tmPub_submitted;
+
+  /// No description provided for @tmPub_in_review.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get tmPub_in_review;
+
+  /// No description provided for @tmPub_live.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get tmPub_live;
+
+  /// No description provided for @tmPub_rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get tmPub_rejected;
+
+  /// No description provided for @tmTeamNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'The team\'s notes'**
+  String get tmTeamNotes;
+
+  /// No description provided for @tmTeamNotesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The client never sees them.'**
+  String get tmTeamNotesHelp;
+
+  /// No description provided for @tmHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get tmHistory;
+
+  /// No description provided for @tmPubChangeOnWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Statuses are changed in the admin on the website: each change emails the client.'**
+  String get tmPubChangeOnWebsite;
+
+  /// No description provided for @tmAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get tmAlerts;
+
+  /// No description provided for @tmNoAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to look at'**
+  String get tmNoAlerts;
+
+  /// No description provided for @tmAlertDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tmAlertDone;
+
+  /// No description provided for @tmAlertClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed lately'**
+  String get tmAlertClosed;
+
+  /// No description provided for @tmCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls'**
+  String get tmCalls;
+
+  /// No description provided for @tmNoCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'No calls asked for'**
+  String get tmNoCalls;
+
+  /// No description provided for @tmCall_requested.
+  ///
+  /// In en, this message translates to:
+  /// **'To confirm'**
+  String get tmCall_requested;
+
+  /// No description provided for @tmCall_confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get tmCall_confirmed;
+
+  /// No description provided for @tmCall_moved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved'**
+  String get tmCall_moved;
+
+  /// No description provided for @tmCallWith.
+  ///
+  /// In en, this message translates to:
+  /// **'With {name}'**
+  String tmCallWith(String name);
+
+  /// No description provided for @tmCallConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get tmCallConfirm;
+
+  /// No description provided for @tmCallMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Another time'**
+  String get tmCallMove;
+
+  /// No description provided for @tmCallCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the call'**
+  String get tmCallCancel;
+
+  /// No description provided for @tmReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get tmReviews;
+
+  /// No description provided for @tmReviewsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers\' reviews on the website\'s home page.'**
+  String get tmReviewsHelp;
+
+  /// No description provided for @tmNoReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get tmNoReviews;
+
+  /// No description provided for @tmShown.
+  ///
+  /// In en, this message translates to:
+  /// **'On the home page'**
+  String get tmShown;
+
+  /// No description provided for @tmInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get tmInbox;
+
+  /// No description provided for @tmFolder_archive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get tmFolder_archive;
+
+  /// No description provided for @tmFolder_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get tmFolder_sent;
+
+  /// No description provided for @tmFolder_trash.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get tmFolder_trash;
+
+  /// No description provided for @tmDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts'**
+  String get tmDrafts;
+
+  /// No description provided for @tmAllMailboxes.
+  ///
+  /// In en, this message translates to:
+  /// **'All mailboxes'**
+  String get tmAllMailboxes;
+
+  /// No description provided for @tmUnreadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get tmUnreadOnly;
+
+  /// No description provided for @tmMineOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get tmMineOnly;
+
+  /// No description provided for @tmMailSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the last {days} days'**
+  String tmMailSearch(String days);
+
+  /// No description provided for @tmNoMail.
+  ///
+  /// In en, this message translates to:
+  /// **'No email here'**
+  String get tmNoMail;
+
+  /// No description provided for @tmNoMailText.
+  ///
+  /// In en, this message translates to:
+  /// **'New email shows here a minute or two after it arrives.'**
+  String get tmNoMailText;
+
+  /// No description provided for @tmNoMailboxes.
+  ///
+  /// In en, this message translates to:
+  /// **'No mailbox yet'**
+  String get tmNoMailboxes;
+
+  /// No description provided for @tmNoMailboxesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a mailbox of your own, or ask an owner of the team to give you one of the team\'s.'**
+  String get tmNoMailboxesText;
+
+  /// No description provided for @tmConnectMailbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a mailbox'**
+  String get tmConnectMailbox;
+
+  /// No description provided for @tmMailboxNeedsPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} needs its password'**
+  String tmMailboxNeedsPassword(String name);
+
+  /// No description provided for @tmMailboxTrying.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can\'t be reached. It\'s tried again by itself.'**
+  String tmMailboxTrying(String name);
+
+  /// No description provided for @tmFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix'**
+  String get tmFix;
+
+  /// No description provided for @tmNewEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'New email'**
+  String get tmNewEmail;
+
+  /// No description provided for @tmNoSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'(no subject)'**
+  String get tmNoSubject;
+
+  /// No description provided for @tmArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get tmArchived;
+
+  /// No description provided for @tmTrashed.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get tmTrashed;
+
+  /// No description provided for @tmMovedBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back in the inbox'**
+  String get tmMovedBack;
+
+  /// No description provided for @tmUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get tmUndo;
+
+  /// No description provided for @tmAssignedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'For {name}'**
+  String tmAssignedTo(String name);
+
+  /// No description provided for @tmAnsweredBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered by {name}'**
+  String tmAnsweredBy(String name);
+
+  /// No description provided for @tmMarkUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as unread'**
+  String get tmMarkUnread;
+
+  /// No description provided for @tmToInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to the inbox'**
+  String get tmToInbox;
+
+  /// No description provided for @tmAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Who takes it'**
+  String get tmAssign;
+
+  /// No description provided for @tmAssignNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody'**
+  String get tmAssignNobody;
+
+  /// No description provided for @tmReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get tmReply;
+
+  /// No description provided for @tmReplyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply all'**
+  String get tmReplyAll;
+
+  /// No description provided for @tmForward.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward'**
+  String get tmForward;
+
+  /// No description provided for @tmContinueDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue your answer'**
+  String get tmContinueDraft;
+
+  /// No description provided for @tmWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is writing an answer'**
+  String tmWriting(String name);
+
+  /// No description provided for @tmTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To: {names}'**
+  String tmTo(String names);
+
+  /// No description provided for @tmCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy: {names}'**
+  String tmCopy(String names);
+
+  /// No description provided for @tmSentFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} from {mailbox}'**
+  String tmSentFrom(String person, String mailbox);
+
+  /// No description provided for @tmSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending'**
+  String get tmSending;
+
+  /// No description provided for @tmNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent'**
+  String get tmNotSent;
+
+  /// No description provided for @tmAsDesigned.
+  ///
+  /// In en, this message translates to:
+  /// **'See as designed'**
+  String get tmAsDesigned;
+
+  /// No description provided for @tmLongCut.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s longer than what we keep. The rest is in your webmail.'**
+  String get tmLongCut;
+
+  /// No description provided for @tmPicturesBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures are hidden: loading them tells the sender you opened it.'**
+  String get tmPicturesBlocked;
+
+  /// No description provided for @tmShowPictures.
+  ///
+  /// In en, this message translates to:
+  /// **'Show pictures'**
+  String get tmShowPictures;
+
+  /// No description provided for @tmAttachmentGone.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s in your mailbox\'s Sent folder.'**
+  String get tmAttachmentGone;
+
+  /// No description provided for @tmFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get tmFrom;
+
+  /// No description provided for @tmToField.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get tmToField;
+
+  /// No description provided for @tmCc.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get tmCc;
+
+  /// No description provided for @tmHiddenCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden copy: {names}'**
+  String tmHiddenCopy(String names);
+
+  /// No description provided for @tmBcc.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden copy'**
+  String get tmBcc;
+
+  /// No description provided for @tmAddCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Cc'**
+  String get tmAddCopy;
+
+  /// No description provided for @tmAddressesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Several: put a comma between them'**
+  String get tmAddressesHint;
+
+  /// No description provided for @tmSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get tmSubject;
+
+  /// No description provided for @tmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your email'**
+  String get tmBody;
+
+  /// No description provided for @tmSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature'**
+  String get tmSignature;
+
+  /// No description provided for @tmReadyAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready answers'**
+  String get tmReadyAnswers;
+
+  /// No description provided for @tmAttachPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach a photo'**
+  String get tmAttachPhoto;
+
+  /// No description provided for @tmAttachLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The attachments are too large: 4 MB together at most.'**
+  String get tmAttachLimit;
+
+  /// No description provided for @tmForwardFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'With its attachments'**
+  String get tmForwardFiles;
+
+  /// No description provided for @tmDraftSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved'**
+  String get tmDraftSaved;
+
+  /// No description provided for @tmSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get tmSent;
+
+  /// No description provided for @tmAddressWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Check this address: {address}'**
+  String tmAddressWrong(String address);
+
+  /// No description provided for @tmAddressMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter who it goes to.'**
+  String get tmAddressMissing;
+
+  /// No description provided for @tmBodyMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the email first.'**
+  String get tmBodyMissing;
+
+  /// No description provided for @tmAnsweredMeanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone answered already'**
+  String get tmAnsweredMeanwhile;
+
+  /// No description provided for @tmAnsweredMeanwhileText.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone on the team answered this conversation while you were writing. Read it first, or send yours too.'**
+  String get tmAnsweredMeanwhileText;
+
+  /// No description provided for @tmReadFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Read it'**
+  String get tmReadFirst;
+
+  /// No description provided for @tmSendAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Send mine too'**
+  String get tmSendAnyway;
+
+  /// No description provided for @tmNoDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'No drafts'**
+  String get tmNoDrafts;
+
+  /// No description provided for @tmDeleteDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this draft?'**
+  String get tmDeleteDraft;
+
+  /// No description provided for @tmNoTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'No ready answers yet'**
+  String get tmNoTemplates;
+
+  /// No description provided for @tmNoTemplatesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Texts the team sends often, one tap away while writing.'**
+  String get tmNoTemplatesText;
+
+  /// No description provided for @tmTemplateNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New ready answer'**
+  String get tmTemplateNew;
+
+  /// No description provided for @tmTemplateName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get tmTemplateName;
+
+  /// No description provided for @tmTemplateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get tmTemplateText;
+
+  /// No description provided for @tmTemplateDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this ready answer?'**
+  String get tmTemplateDelete;
+
+  /// No description provided for @tmMailboxes.
+  ///
+  /// In en, this message translates to:
+  /// **'Mailboxes'**
+  String get tmMailboxes;
+
+  /// No description provided for @tmMailboxesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'We keep the text of the last {days} days; everything stays on the mail server.'**
+  String tmMailboxesHelp(String days);
+
+  /// No description provided for @tmTeamBoxes.
+  ///
+  /// In en, this message translates to:
+  /// **'The team\'s'**
+  String get tmTeamBoxes;
+
+  /// No description provided for @tmOwnBoxes.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own'**
+  String get tmOwnBoxes;
+
+  /// No description provided for @tmOwnBoxesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you read them. The team\'s owners see that they\'re connected.'**
+  String get tmOwnBoxesHelp;
+
+  /// No description provided for @tmOtherBoxes.
+  ///
+  /// In en, this message translates to:
+  /// **'Other people\'s own'**
+  String get tmOtherBoxes;
+
+  /// No description provided for @tmOtherBoxesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only by them. You can remove one.'**
+  String get tmOtherBoxesHelp;
+
+  /// No description provided for @tmAddTeamBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a team mailbox'**
+  String get tmAddTeamBox;
+
+  /// No description provided for @tmAddOwnBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to a mailbox of yours'**
+  String get tmAddOwnBox;
+
+  /// No description provided for @tmBoxConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get tmBoxConnected;
+
+  /// No description provided for @tmBoxFirstCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'First check'**
+  String get tmBoxFirstCheck;
+
+  /// No description provided for @tmBoxOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get tmBoxOff;
+
+  /// No description provided for @tmBoxNeedsPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs its password'**
+  String get tmBoxNeedsPassword;
+
+  /// No description provided for @tmBoxTrying.
+  ///
+  /// In en, this message translates to:
+  /// **'Trying again'**
+  String get tmBoxTrying;
+
+  /// No description provided for @tmBoxUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Who uses it'**
+  String get tmBoxUsers;
+
+  /// No description provided for @tmBoxOwnersOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'The owners only'**
+  String get tmBoxOwnersOnly;
+
+  /// No description provided for @tmBoxOwnersAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'The team\'s owners use every team mailbox.'**
+  String get tmBoxOwnersAlways;
+
+  /// No description provided for @tmBoxEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Mailbox'**
+  String get tmBoxEdit;
+
+  /// No description provided for @tmBoxHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it\'s hosted'**
+  String get tmBoxHost;
+
+  /// No description provided for @tmBoxHost_cpanel.
+  ///
+  /// In en, this message translates to:
+  /// **'cPanel host'**
+  String get tmBoxHost_cpanel;
+
+  /// No description provided for @tmBoxHost_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get tmBoxHost_other;
+
+  /// No description provided for @tmBoxHint_cpanel.
+  ///
+  /// In en, this message translates to:
+  /// **'The server\'s name is in cPanel › Email Accounts › Connect Devices.'**
+  String get tmBoxHint_cpanel;
+
+  /// No description provided for @tmBoxHint_app.
+  ///
+  /// In en, this message translates to:
+  /// **'It needs an app password, not your usual one.'**
+  String get tmBoxHint_app;
+
+  /// No description provided for @tmBoxHint_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Microsoft 365 and Outlook.com can\'t be connected: they don\'t take a password here any more.'**
+  String get tmBoxHint_other;
+
+  /// No description provided for @tmBoxAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get tmBoxAddress;
+
+  /// No description provided for @tmBoxName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name people see'**
+  String get tmBoxName;
+
+  /// No description provided for @tmBoxPasswordKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it empty to keep the saved one.'**
+  String get tmBoxPasswordKeep;
+
+  /// No description provided for @tmBoxPasswordSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept encrypted. Nobody can read it back.'**
+  String get tmBoxPasswordSafe;
+
+  /// No description provided for @tmBoxServers.
+  ///
+  /// In en, this message translates to:
+  /// **'Servers'**
+  String get tmBoxServers;
+
+  /// No description provided for @tmBoxIncoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming server (IMAP)'**
+  String get tmBoxIncoming;
+
+  /// No description provided for @tmBoxOutgoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Outgoing server (SMTP)'**
+  String get tmBoxOutgoing;
+
+  /// No description provided for @tmBoxOutgoingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty: the same as incoming.'**
+  String get tmBoxOutgoingHint;
+
+  /// No description provided for @tmBoxPort.
+  ///
+  /// In en, this message translates to:
+  /// **'Port'**
+  String get tmBoxPort;
+
+  /// No description provided for @tmBoxUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get tmBoxUsername;
+
+  /// No description provided for @tmBoxUsernameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty: the whole address.'**
+  String get tmBoxUsernameHint;
+
+  /// No description provided for @tmBoxColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get tmBoxColour;
+
+  /// No description provided for @tmBoxColourNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour {number}'**
+  String tmBoxColourNumber(String number);
+
+  /// No description provided for @tmBoxTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get tmBoxTest;
+
+  /// No description provided for @tmBoxTestOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Both servers let it in.'**
+  String get tmBoxTestOk;
+
+  /// No description provided for @tmBoxReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading: {result}'**
+  String tmBoxReading(String result);
+
+  /// No description provided for @tmBoxSendingResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending: {result}'**
+  String tmBoxSendingResult(String result);
+
+  /// No description provided for @tmBoxConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get tmBoxConnect;
+
+  /// No description provided for @tmBoxMade.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected. Its email is on its way.'**
+  String get tmBoxMade;
+
+  /// No description provided for @tmBoxTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again now'**
+  String get tmBoxTryAgain;
+
+  /// No description provided for @tmBoxTurnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get tmBoxTurnOff;
+
+  /// No description provided for @tmBoxTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get tmBoxTurnOn;
+
+  /// No description provided for @tmBoxRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Yallapp'**
+  String get tmBoxRemove;
+
+  /// No description provided for @tmBoxRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {address}?'**
+  String tmBoxRemoveTitle(String address);
+
+  /// No description provided for @tmBoxRemoveText.
+  ///
+  /// In en, this message translates to:
+  /// **'Its email stays on its own server. The drafts and who answered what are deleted here.'**
+  String get tmBoxRemoveText;
+
+  /// No description provided for @tmFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get tmFilter;
+
+  /// No description provided for @tmNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tmNext;
+
+  /// No description provided for @tmNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get tmNotifications;
+
+  /// No description provided for @tmNotifyKinds.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me about'**
+  String get tmNotifyKinds;
+
+  /// No description provided for @tmKind_mail.
+  ///
+  /// In en, this message translates to:
+  /// **'New email'**
+  String get tmKind_mail;
+
+  /// No description provided for @tmKind_new_client.
+  ///
+  /// In en, this message translates to:
+  /// **'New clients'**
+  String get tmKind_new_client;
+
+  /// No description provided for @tmKind_payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get tmKind_payment;
+
+  /// No description provided for @tmKind_build_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Builds that didn\'t finish'**
+  String get tmKind_build_failed;
+
+  /// No description provided for @tmKind_publishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps to publish'**
+  String get tmKind_publishing;
+
+  /// No description provided for @tmKind_alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get tmKind_alert;
+
+  /// No description provided for @tmKind_call.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls clients ask for'**
+  String get tmKind_call;
+
+  /// No description provided for @tmNotifyBoxes.
+  ///
+  /// In en, this message translates to:
+  /// **'Email from'**
+  String get tmNotifyBoxes;
+
+  /// No description provided for @tmQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get tmQuiet;
+
+  /// No description provided for @tmQuietText.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications from {from} to {to}.'**
+  String tmQuietText(String from, String to);
+
+  /// No description provided for @tmQuietOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications at any hour.'**
+  String get tmQuietOff;
+
+  /// No description provided for @tmQuietFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get tmQuietFrom;
+
+  /// No description provided for @tmQuietTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get tmQuietTo;
+
   /// No description provided for @minutesAgo.
   ///
   /// In en, this message translates to:
@@ -9195,6 +10695,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No staff yet} =1{1 staff member} other{{count} staff}}'**
   String boutiqueStaff(int count);
+
+  /// No description provided for @tmDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day left} other{{count} days left}}'**
+  String tmDaysLeft(int count);
+
+  /// No description provided for @tmAppsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No apps yet} =1{1 app} other{{count} apps}}'**
+  String tmAppsCount(int count);
+
+  /// No description provided for @tmFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 attachment} other{{count} attachments}}'**
+  String tmFiles(int count);
+
+  /// No description provided for @tmAlertTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Seen once} other{Seen {count} times}}'**
+  String tmAlertTimes(int count);
 }
 
 class _AppLocalizationsDelegate

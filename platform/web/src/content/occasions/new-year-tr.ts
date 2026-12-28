@@ -1,32 +1,32 @@
-import type { NewYearText } from "@/site/occasions/new-year-types";
+import type { ByChoices, NewYearText } from "@/site/occasions/new-year-types";
 
 /** 253 Yılbaşı sayfası, Türkçe (src/site/occasions/new-year.tsx). */
-export const NEW_YEAR_TR: NewYearText = {
+export const newYearTr = (by: ByChoices): NewYearText => ({
   navName: "Yılbaşı",
   meta: {
-    title: "Yılbaşı {year}: Yallapp Studio {plan}, yıllıkta %{yearly}, ömür boyu %{lifetime} indirim",
+    title: `Yılbaşı {year}: Yallapp Studio {plan}, ${by("yıllıkta %{yearly}, ömür boyu %{lifetime} indirim", "yıllıkta %{yearly} indirim", "ömür boyu fiyatında %{lifetime} indirim")}`,
     description:
-      "{end} sonuna kadar, İstanbul saatiyle: Yalla LMS, Yalla teması ve Yalla Exams ile Yallapp Studio {plan}, mağazalarda sizin için yayımlanır; üstelik webek.org iş birliğiyle sizin için bir web sitesi yapılır.",
-    titleOver: "Yallapp'ta Yılbaşı {year}: kampanya sona erdi",
+      "{end} sonuna kadar, İstanbul saatiyle: Yalla LMS, Yalla teması ve Yalla Exams ile Yallapp Studio {plan}, mağazalarda sizin için yayınlanır; üstelik webek.org iş birliğiyle sizin için bir web sitesi yapılır.",
+    titleOver: "Yallapp'te Yılbaşı {year}: kampanya sona erdi",
     descriptionOver: "Yallapp Studio {plan} için Yılbaşı kampanyası {end} sonunda, İstanbul saatiyle sona erdi. Yallapp Studio {plan} paketini normal fiyatıyla görün.",
   },
   og: {
     eyebrow: "Yılbaşı {year} · Yallapp Studio",
-    title: "Yıllıkta %{yearly}, ömür boyu %{lifetime} indirim",
+    title: by("Yıllıkta %{yearly}, ömür boyu %{lifetime} indirim", "Yıllıkta %{yearly} indirim", "Ömür boyu fiyatında %{lifetime} indirim"),
     text: "Yallapp Studio {plan} ve webek.org ile sizin için yapılan bir web sitesi. {end} tarihine kadar.",
     titleOver: "Yılbaşı kampanyası sona erdi",
     textOver: "Yallapp Studio {plan} normal fiyatında.",
   },
   hero: {
     eyebrow: "Yılbaşı {year} · Yallapp Studio {plan}",
-    title: "Yallapp'tan Noel hediyesi: 6 özel hizmet, tek abonelik, sıfır ek ücret",
-    lead: "Altı hizmetin hepsiyle Yallapp Studio {plan}; abone olurken ek bir ödeme yok. Yıllıkta %{yearly} ya da ömür boyu %{lifetime} indirim.",
+    title: "Yallapp'ten Yılbaşı hediyesi: 6 özel hizmet, tek abonelik, sıfır ek ücret",
+    lead: `Altı hizmetin hepsiyle Yallapp Studio {plan}; abone olurken ek bir ödeme yok. ${by("Yıllıkta %{yearly} ya da ömür boyu %{lifetime} indirim.", "Yıllıkta %{yearly} indirim.", "Ömür boyu fiyatında %{lifetime} indirim.")}`,
     services: ["Yallapp Studio'da tasarlanan uygulamanız", "Kendi adınızla Google Play ve App Store'da yayın", "WABEK Business ile WhatsApp CRM ve otomasyon", "webek.org'dan {pages} sayfaya kadar web sitesi", "1 yıl ücretsiz alan adı", "1 yıl 50 GB SSD barındırma"],
     overTitle: "Yılbaşı kampanyası sona erdi",
     overText: "{end} sonunda, İstanbul saatiyle sona erdi ve kodları artık çalışmıyor. Yallapp Studio {plan} normal fiyatında.",
     offTitle: "Yılbaşı kampanyası şu anda açık değil",
     offText: "Açıldığında bu sayfa fiyatlarını ve kodlarını gösterir. Yallapp Studio {plan} normal fiyatında.",
-    seeChoices: "İki seçeneği görün",
+    seeChoices: by("İki seçeneği görün", "Kampanyayı görün"),
     seePricing: "Yallapp Studio {plan} paketini görün",
     lastDay: "Son gün",
     endsAt: "İstanbul saatiyle 23:59:59'da biter",
@@ -39,7 +39,7 @@ export const NEW_YEAR_TR: NewYearText = {
     text: "Yallapp Studio {plan} fiyatına: paketin kendisi, hiçbir şeyi eksik olmadan, ve yalnızca bu kampanyada olan bir şey.",
     app: {
       title: "Yallapp Studio'da tasarlanan uygulamanız",
-      text: "Uygulamanızı özgürce tasarlayın, her şeyi Yallapp'tan yönetin; Yallapp Studio {plan} şunları içerir:",
+      text: "Uygulamanızı özgürce tasarlayın, her şeyi Yallapp'ten yönetin; Yallapp Studio {plan} şunları içerir:",
       ios: "Android ve iOS",
       android: "Android",
     },
@@ -51,10 +51,10 @@ export const NEW_YEAR_TR: NewYearText = {
       exams: "Yalla Exams",
     },
     care: {
-      title: "Yayımlanır, güncellenir, destek alırsınız",
+      title: "Yayınlanır, güncellenir, destek alırsınız",
       text: "Yallapp Studio {plan} paketinin sizin için yaptıkları:",
-      publish: "Uygulamanızı kendi adınızla Google Play ve App Store'da yayımlar, her yeni sürümü incelemeye göndeririz",
-      updates: "Güncellemeler: Yalla LMS, tema ve Yalla Exams güncellemelerini Yallapp'tan alır",
+      publish: "Uygulamanızı kendi adınızla Google Play ve App Store'da yayınlar, her yeni sürümü incelemeye göndeririz",
+      updates: "Güncellemeler: Yalla LMS, tema ve Yalla Exams güncellemelerini Yallapp'ten alır",
       support: "Destek: {support}",
     },
     otp: {
@@ -62,7 +62,7 @@ export const NEW_YEAR_TR: NewYearText = {
       title: "WABEK Business: WhatsApp CRM ve otomasyon",
       text: "WABEK'in işletmeler için WhatsApp platformu (waabek.com), Business paketiyle:",
       items: ["Ayda 1.000.000 mesaja kadar kampanyalar", "Ortak ekip gelen kutusu ve CRM", "Kodsuz sohbet botları ve otomasyon", "Uygulamanızın WhatsApp giriş kodları (OTP)", "Sınırsız WhatsApp numarası, 7/24 destek"],
-      period: "Yallapp paketiniz sürdükçe: yıllık seçenekte bir yıl, ömür boyu seçenekte ömür boyu.",
+      period: `Yallapp paketiniz sürdükçe: ${by("yıllık seçenekte bir yıl, ömür boyu seçenekte ömür boyu", "bir yıl", "ömür boyu")}.`,
       more: "WABEK Business'ın içerdikleri",
     },
     website: {
@@ -84,7 +84,7 @@ export const NEW_YEAR_TR: NewYearText = {
     ],
     delivery: "İşletmenin türüne göre 3 gün ile 1 hafta arasında teslim edilir.",
     contact: "Ödemenizden sonra webek.org ekibi sizinle iletişime geçer ve ayrıntıları sizinle belirler.",
-    renewal: "İlk yıldan sonra alan adı ve barındırma, Yallapp aboneliğiniz sürdükçe webek.org'da sabit %50 indirimle yenilenir. Yallapp'ı iptal ederseniz indirim, Yallapp aboneliğiniz bittiğinde sona erer.",
+    renewal: "İlk yıldan sonra alan adı ve barındırma, Yallapp aboneliğiniz sürdükçe webek.org'da sabit %50 indirimle yenilenir. Yallapp'i iptal ederseniz indirim, Yallapp aboneliğiniz bittiğinde sona erer.",
   },
   wabek: {
     eyebrow: "Pakete dahil",
@@ -97,7 +97,7 @@ export const NEW_YEAR_TR: NewYearText = {
       { title: "Giriş kodları", items: ["Uygulamanızın WhatsApp giriş kodları (OTP)", "İki adımlı doğrulama ve işlem onayları"] },
       { title: "Platform", items: ["Meta'nın resmi Cloud API'siyle sınırsız WhatsApp numarası", "REST API ve webhook'lar", "WordPress & WooCommerce, Wix, Zapier ve WHMCS", "Gelişmiş analizler, beyaz etiket ve alt hesaplar", "7/24 özel destek"] },
     ],
-    period: "Yallapp paketiniz sürdükçe dahil: yıllık seçenekte bir yıl, ömür boyu seçenekte ömür boyu.",
+    period: `Yallapp paketiniz sürdükçe dahil: ${by("yıllık seçenekte bir yıl, ömür boyu seçenekte ömür boyu", "bir yıl", "ömür boyu")}.`,
   },
   savings: {
     eyebrow: "Ne kadar kazanırsınız",
@@ -111,9 +111,9 @@ export const NEW_YEAR_TR: NewYearText = {
     noteRate: "Dolar, bugünkü kurla Mısır lirasına çevrilir.",
   },
   choices: {
-    eyebrow: "İki seçenek",
-    title: "Bir yıl ya da ömür boyu",
-    text: "Her seçeneğin kendi kodu var. İkisi de yalnızca Yallapp Studio {plan} için.",
+    eyebrow: by("İki seçenek", "Kampanya"),
+    title: by("Bir yıl ya da ömür boyu", "Bir yıl, %{yearly} indirimle", "Ömür boyu, %{lifetime} indirimle"),
+    text: by("Her seçeneğin kendi kodu var. İkisi de yalnızca Yallapp Studio {plan} için.", "Kod yalnızca Yallapp Studio {plan} için."),
     yearly: "1 yıl",
     yearlyNote: "{codeYearly} ile yıllık fiyatta %{yearly} indirim",
     lifetime: "Ömür boyu",
@@ -138,7 +138,7 @@ export const NEW_YEAR_TR: NewYearText = {
     items: [
       { title: "Hesabınız", text: "Yallapp hesabınızı oluşturun ya da mevcut hesabınızla giriş yapın." },
       { title: "Studio projeniz", text: "Uygulamanızı Yallapp Studio'da başlatın: türünü ve bir tasarım seçin." },
-      { title: "Kodla ödeyin", text: "Bir yıl ya da ömür boyu seçin. Düğme sizi kodu yazılı olarak ödemeye götürür." },
+      { title: "Kodla ödeyin", text: by("Bir yıl ya da ömür boyu seçin. Düğme sizi kodu yazılı olarak ödemeye götürür.", "Düğme sizi kodu yazılı olarak ödemeye götürür.") },
       { title: "Web siteniz", text: "Ödemenizden sonra webek.org ekibi web siteniz için sizinle iletişime geçer." },
     ],
   },
@@ -146,23 +146,41 @@ export const NEW_YEAR_TR: NewYearText = {
     title: "Koşullar",
     items: [
       "Yalnızca Yallapp Studio {plan} için. Normal uygulama paketleri (Starter, Growth, Pro ve Business) ve Studio'nun diğer paketleri dahil değil.",
-      "{codeYearly}: 1 yıllık fiyatta %{yearly} indirim. {codeLifetime}: ömür boyu fiyatında %{lifetime} indirim. İkisi de başka bir sürede çalışmaz.",
-      "{end} sonuna kadar (İstanbul saatiyle 23:59:59). Sonra kodlar çalışmaz.",
-      "Her kod hesap başına bir kez, kullandığınız ödemede. Yıllık paket normal fiyatla yenilenir.",
-      "WABEK Business (WhatsApp kampanyaları, ekip gelen kutusu, otomasyon ve giriş kodları) Yallapp paketiniz sürdükçe dahildir: yıllık seçenekte bir yıl, ömür boyu seçenekte ömür boyu.",
+      by(
+        "{codeYearly}: 1 yıllık fiyatta %{yearly} indirim. {codeLifetime}: ömür boyu fiyatında %{lifetime} indirim. İkisi de başka bir sürede çalışmaz.",
+        "{codeYearly}: 1 yıllık fiyatta %{yearly} indirim. Başka bir sürede çalışmaz.",
+        "{codeLifetime}: ömür boyu fiyatında %{lifetime} indirim. Başka bir sürede çalışmaz.",
+      ),
+      `{end} sonuna kadar (İstanbul saatiyle 23:59:59). Sonra ${by("kodlar", "kod")} çalışmaz.`,
+      by(
+        "Hesap başına iki koddan yalnızca biri, bir kez, kullandığınız ödemede. Yıllık paket normal fiyatla yenilenir.",
+        "Kod, hesap başına bir kez, kullandığınız ödemede çalışır. Yıllık paket normal fiyatla yenilenir.",
+        "Kod, hesap başına bir kez, kullandığınız ödemede çalışır.",
+      ),
+      `WABEK Business (WhatsApp kampanyaları, ekip gelen kutusu, otomasyon ve giriş kodları) Yallapp paketiniz sürdükçe dahildir: ${by("yıllık seçenekte bir yıl, ömür boyu seçenekte ömür boyu", "bir yıl", "ömür boyu")}.`,
       "Web sitesi webek.org iş birliğiyle sizin için yapılır: alan adı ve barındırma ilk yıl ücretsizdir, sonra Yallapp aboneliğiniz sürdükçe webek.org'da %50 indirimle yenilenir.",
-      "Fiyatlar, Yallapp'ın belirlediği paket fiyatlarıdır ve ABD doları olarak tahsil edilir; ödeme sayfası ödemeden önce tam olarak ne ödeyeceğinizi gösterir.",
+      "Fiyatlar, Yallapp'in belirlediği paket fiyatlarıdır ve ABD doları olarak tahsil edilir; ödeme sayfası ödemeden önce tam olarak ne ödeyeceğinizi gösterir.",
     ],
   },
   faq: {
     title: "Sorular",
     items: [
-      { q: "Kampanya hangi paket için?", a: "Yalnızca Yallapp Studio {plan}. Normal uygulama paketleri ve Yallapp Studio'nun diğer paketleri dahil değil; kodlar onlarda çalışmaz." },
-      { q: "İki kodun farkı ne?", a: "{codeYearly}, Yallapp Studio {plan} için bir yılda %{yearly} indirim yapar. {codeLifetime}, tek seferde ödenen ömür boyu fiyatında %{lifetime} indirim yapar. Her kod yalnızca kendi süresinde çalışır." },
+      { q: "Kampanya hangi paket için?", a: `Yalnızca Yallapp Studio {plan}. Normal uygulama paketleri ve Yallapp Studio'nun diğer paketleri dahil değil; ${by("kodlar", "kod")} onlarda çalışmaz.` },
+      {
+        q: by("İki kodun farkı ne?", "Kod ne yapar?"),
+        a: by(
+          "{codeYearly}, Yallapp Studio {plan} için bir yılda %{yearly} indirim yapar. {codeLifetime}, tek seferde ödenen ömür boyu fiyatında %{lifetime} indirim yapar. Her kod yalnızca kendi süresinde çalışır.",
+          "{codeYearly}, Yallapp Studio {plan} için bir yılda %{yearly} indirim yapar. Yalnızca bu sürede çalışır.",
+          "{codeLifetime}, Yallapp Studio {plan} için tek seferde ödenen ömür boyu fiyatında %{lifetime} indirim yapar. Yalnızca bu sürede çalışır.",
+        ),
+      },
       { q: "Web sitesi nedir?", a: "İsteğinize göre webek.org iş birliğiyle yapılan, {pages} sayfaya kadar bir web sitesi; ilk yıl alan adı ve barındırma ücretsiz. Ödemenizden sonra webek.org ekibi sizinle iletişime geçer; işletmenin türüne göre 3 gün ile 1 hafta arasında teslim edilir." },
       { q: "WABEK Business nedir?", a: "WABEK (waabek.com), işletmeniz için eksiksiz bir WhatsApp platformu: toplu kampanyalar, ortak ekip gelen kutusu, kodsuz sohbet botları ve otomasyon, ve uygulamanızın WhatsApp giriş kodları. Business paketi Yallapp paketiniz sürdükçe dahildir: ayda 1.000.000 mesaja kadar, sınırsız WhatsApp numarası ve 7/24 destek." },
       { q: "Kampanya ne zaman biter?", a: "{end} sonunda, İstanbul saatiyle 23:59:59'da. Sonra başlatılan bir ödeme normal fiyattadır." },
-      { q: "Bir kodu birden fazla kullanabilir miyim?", a: "Her kod hesap başına bir kez. Yıllık paket normal fiyatla yenilenir." },
+      {
+        q: by("Bir kodu birden fazla kullanabilir miyim?", "Kodu birden fazla kullanabilir miyim?"),
+        a: by("Hayır. Her hesap iki koddan birini, bir kez kullanabilir. Yıllık paket normal fiyatla yenilenir.", "Hayır, hesap başına bir kez. Yıllık paket normal fiyatla yenilenir.", "Hayır, hesap başına bir kez."),
+      },
       { q: "Yalla LMS, Yalla teması ve Yalla Exams dahil mi?", a: "Evet, Yallapp Studio {plan} içerdiği gibi. Kodları ve indirmeleri panelinizdeki İndirmeler ve kodlar sayfasında." },
     ],
   },
@@ -172,4 +190,4 @@ export const NEW_YEAR_TR: NewYearText = {
     titleOver: "Yılbaşı kampanyası sona erdi",
     textOver: "Yallapp Studio {plan} normal fiyatında.",
   },
-};
+});

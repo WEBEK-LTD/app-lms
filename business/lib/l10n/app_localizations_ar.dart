@@ -4951,6 +4951,821 @@ class AppLocalizationsAr extends AppLocalizations {
   String get boutiquePositionInvalid => 'أدخل رقمًا صحيحًا من 0.';
 
   @override
+  String get tmTeam => 'فريق Yallapp';
+
+  @override
+  String get tmTeamText => 'العملاء والمدفوعات والنسخ والبريد';
+
+  @override
+  String get tmMyApp => 'تطبيقي الخاص';
+
+  @override
+  String get tmMyAppText => 'انتقل إلى جهة تطبيقك';
+
+  @override
+  String get tmRole_owner => 'مالك';
+
+  @override
+  String get tmRole_admin => 'مدير';
+
+  @override
+  String get tmRole_support => 'دعم';
+
+  @override
+  String get tmRole_viewer => 'مشاهد';
+
+  @override
+  String get tmHome => 'الرئيسية';
+
+  @override
+  String get tmMail => 'البريد';
+
+  @override
+  String get tmClients => 'العملاء';
+
+  @override
+  String get tmWork => 'العمل';
+
+  @override
+  String tmHello(String name) {
+    return 'أهلًا $name';
+  }
+
+  @override
+  String get tmPaidToday => 'المدفوع اليوم';
+
+  @override
+  String get tmPaidNothing => 'لا شيء بعد';
+
+  @override
+  String tmMonthTotal(String amount) {
+    return 'هذا الشهر: $amount';
+  }
+
+  @override
+  String tmLastMonths(String currency) {
+    return 'المدفوع في آخر 12 شهرًا بعملة $currency';
+  }
+
+  @override
+  String get tmNewToday => 'عملاء جدد اليوم';
+
+  @override
+  String tmThisWeek(String count) {
+    return '$count هذا الأسبوع';
+  }
+
+  @override
+  String get tmBuildsWeek => 'نسخ هذا الأسبوع';
+
+  @override
+  String tmBuildsFailedCount(String count) {
+    return '$count لم تكتمل';
+  }
+
+  @override
+  String get tmBuildsAllGood => 'لم تفشل أي نسخة';
+
+  @override
+  String get tmWaiting => 'بانتظار الفريق';
+
+  @override
+  String get tmNothingWaits => 'لا شيء بانتظارك';
+
+  @override
+  String get tmWait_clients => 'عملاء بانتظار التفعيل';
+
+  @override
+  String get tmWait_alerts => 'تنبيهات مفتوحة';
+
+  @override
+  String get tmWait_publishing => 'تطبيقات للنشر';
+
+  @override
+  String get tmWait_calls => 'مكالمات للتأكيد';
+
+  @override
+  String get tmWait_failed_builds => 'نسخ لم تكتمل';
+
+  @override
+  String get tmWait_contracts => 'عقود بانتظار التوقيع';
+
+  @override
+  String get tmWait_addon_tasks => 'خدمات إضافية للتنفيذ';
+
+  @override
+  String get tmWait_market_reviews => 'قوالب للمراجعة';
+
+  @override
+  String get tmWait_payouts => 'تحويلات ومراجعات';
+
+  @override
+  String get tmWait_deletions => 'طلبات حذف حسابات';
+
+  @override
+  String get tmWait_deleted_apps => 'تطبيقات محذوفة';
+
+  @override
+  String get tmOnWebsite => 'يفتح على الموقع';
+
+  @override
+  String get tmLatest => 'آخر الأخبار';
+
+  @override
+  String get tmNews_client => 'عميل جديد';
+
+  @override
+  String get tmNews_payment => 'دفعة';
+
+  @override
+  String get tmNews_build_ready => 'نسخة جاهزة';
+
+  @override
+  String get tmNews_build_failed => 'نسخة لم تكتمل';
+
+  @override
+  String get tmClientSearch => 'الاسم أو الهاتف أو البريد أو الموقع أو التطبيق';
+
+  @override
+  String get tmAll => 'الكل';
+
+  @override
+  String get tmGroup_waiting => 'للتفعيل';
+
+  @override
+  String get tmGroup_renew => 'تجديد قريب';
+
+  @override
+  String get tmGroup_expired => 'منتهية';
+
+  @override
+  String get tmGroup_suspended => 'موقوفة';
+
+  @override
+  String get tmGroup_live => 'نشطة';
+
+  @override
+  String get tmNoClients => 'لا عملاء هنا';
+
+  @override
+  String tmClientSince(String date) {
+    return 'منذ $date';
+  }
+
+  @override
+  String get tmLifetime => 'مدى الحياة';
+
+  @override
+  String tmEndedOn(String date) {
+    return 'انتهت $date';
+  }
+
+  @override
+  String tmEndsOn(String date) {
+    return 'حتى $date';
+  }
+
+  @override
+  String get tmNoPlan => 'لا باقة بعد';
+
+  @override
+  String tmSeen(String when) {
+    return 'آخر ظهور $when';
+  }
+
+  @override
+  String get tmNeverSeen => 'لم يسجّل الدخول بعد';
+
+  @override
+  String get tmClientApps => 'التطبيقات';
+
+  @override
+  String get tmClientNoApps => 'لا تطبيقات بعد.';
+
+  @override
+  String get tmPayments => 'المدفوعات';
+
+  @override
+  String get tmNoPayments => 'لا مدفوعات';
+
+  @override
+  String get tmHappened => 'ما الذي حدث';
+
+  @override
+  String get tmTeamNote => 'ملاحظة الفريق';
+
+  @override
+  String get tmOpenAdmin => 'افتح في لوحة الإدارة';
+
+  @override
+  String get tmOpenSite => 'الموقع';
+
+  @override
+  String get tmPay_paid => 'مدفوعة';
+
+  @override
+  String get tmPay_pending => 'لم تكتمل';
+
+  @override
+  String get tmPay_failed => 'فشلت';
+
+  @override
+  String get tmRenewal => 'تجديد';
+
+  @override
+  String get tmBankTransfer => 'تحويل بنكي';
+
+  @override
+  String get tmBuilds => 'النسخ';
+
+  @override
+  String get tmBuild_queued => 'في الانتظار';
+
+  @override
+  String get tmBuild_building => 'قيد البناء';
+
+  @override
+  String get tmBuild_ready => 'جاهزة';
+
+  @override
+  String get tmBuild_failed => 'لم تكتمل';
+
+  @override
+  String get tmNoBuilds => 'لا نسخ هنا';
+
+  @override
+  String get tmBuildStopped => 'توقفت: لا جديد منذ ساعات.';
+
+  @override
+  String get tmBuildClose => 'علّمها غير مكتملة';
+
+  @override
+  String get tmBuildCloseText => 'تصل رسالة إلى العميل ويمكنه بدؤها من جديد.';
+
+  @override
+  String get tmPublishing => 'النشر';
+
+  @override
+  String get tmInProgress => 'قيد التنفيذ';
+
+  @override
+  String get tmLiveEverywhere => 'منشورة';
+
+  @override
+  String get tmNoPublishing => 'لا تطبيقات هنا';
+
+  @override
+  String get tmPub_waiting_client => 'بانتظار العميل';
+
+  @override
+  String get tmPub_accounts_ready => 'جاهز للإرسال';
+
+  @override
+  String get tmPub_submitted => 'أُرسل';
+
+  @override
+  String get tmPub_in_review => 'قيد المراجعة';
+
+  @override
+  String get tmPub_live => 'منشور';
+
+  @override
+  String get tmPub_rejected => 'مرفوض';
+
+  @override
+  String get tmTeamNotes => 'ملاحظات الفريق';
+
+  @override
+  String get tmTeamNotesHelp => 'لا يراها العميل أبدًا.';
+
+  @override
+  String get tmHistory => 'السجل';
+
+  @override
+  String get tmPubChangeOnWebsite =>
+      'تتغير الحالات من لوحة الإدارة على الموقع: كل تغيير يرسل بريدًا إلى العميل.';
+
+  @override
+  String get tmAlerts => 'التنبيهات';
+
+  @override
+  String get tmNoAlerts => 'لا شيء يحتاج نظرك';
+
+  @override
+  String get tmAlertDone => 'تم';
+
+  @override
+  String get tmAlertClosed => 'أُغلقت مؤخرًا';
+
+  @override
+  String get tmCalls => 'المكالمات';
+
+  @override
+  String get tmNoCalls => 'لا مكالمات مطلوبة';
+
+  @override
+  String get tmCall_requested => 'للتأكيد';
+
+  @override
+  String get tmCall_confirmed => 'مؤكدة';
+
+  @override
+  String get tmCall_moved => 'نُقلت';
+
+  @override
+  String tmCallWith(String name) {
+    return 'مع $name';
+  }
+
+  @override
+  String get tmCallConfirm => 'تأكيد';
+
+  @override
+  String get tmCallMove => 'موعد آخر';
+
+  @override
+  String get tmCallCancel => 'إلغاء المكالمة';
+
+  @override
+  String get tmReviews => 'الآراء';
+
+  @override
+  String get tmReviewsHelp => 'آراء العملاء في الصفحة الرئيسية للموقع.';
+
+  @override
+  String get tmNoReviews => 'لا آراء بعد';
+
+  @override
+  String get tmShown => 'في الصفحة الرئيسية';
+
+  @override
+  String get tmInbox => 'الوارد';
+
+  @override
+  String get tmFolder_archive => 'الأرشيف';
+
+  @override
+  String get tmFolder_sent => 'المرسل';
+
+  @override
+  String get tmFolder_trash => 'المحذوف';
+
+  @override
+  String get tmDrafts => 'المسودات';
+
+  @override
+  String get tmAllMailboxes => 'كل الصناديق';
+
+  @override
+  String get tmUnreadOnly => 'غير مقروء';
+
+  @override
+  String get tmMineOnly => 'المسندة إليّ';
+
+  @override
+  String tmMailSearch(String days) {
+    return 'ابحث في آخر $days يومًا';
+  }
+
+  @override
+  String get tmNoMail => 'لا رسائل هنا';
+
+  @override
+  String get tmNoMailText =>
+      'تظهر الرسالة الجديدة هنا بعد دقيقة أو دقيقتين من وصولها.';
+
+  @override
+  String get tmNoMailboxes => 'لا صندوق بريد بعد';
+
+  @override
+  String get tmNoMailboxesText =>
+      'اربط بريدًا خاصًا بك، أو اطلب من مالك الفريق أن يعطيك أحد صناديق الفريق.';
+
+  @override
+  String get tmConnectMailbox => 'اربط بريدًا';
+
+  @override
+  String tmMailboxNeedsPassword(String name) {
+    return '$name يحتاج إلى كلمة المرور';
+  }
+
+  @override
+  String tmMailboxTrying(String name) {
+    return 'تعذّر الوصول إلى $name. ستُعاد المحاولة تلقائيًا.';
+  }
+
+  @override
+  String get tmFix => 'إصلاح';
+
+  @override
+  String get tmNewEmail => 'رسالة جديدة';
+
+  @override
+  String get tmNoSubject => '(بلا موضوع)';
+
+  @override
+  String get tmArchived => 'نُقلت إلى الأرشيف';
+
+  @override
+  String get tmTrashed => 'حُذفت';
+
+  @override
+  String get tmMovedBack => 'عادت إلى الوارد';
+
+  @override
+  String get tmUndo => 'تراجع';
+
+  @override
+  String tmAssignedTo(String name) {
+    return 'مسندة إلى $name';
+  }
+
+  @override
+  String tmAnsweredBy(String name) {
+    return 'ردّ $name';
+  }
+
+  @override
+  String get tmMarkUnread => 'علّمها غير مقروءة';
+
+  @override
+  String get tmToInbox => 'انقلها إلى الوارد';
+
+  @override
+  String get tmAssign => 'من يتولاها';
+
+  @override
+  String get tmAssignNobody => 'لا أحد';
+
+  @override
+  String get tmReply => 'رد';
+
+  @override
+  String get tmReplyAll => 'رد على الكل';
+
+  @override
+  String get tmForward => 'إعادة توجيه';
+
+  @override
+  String get tmContinueDraft => 'أكمل ردّك';
+
+  @override
+  String tmWriting(String name) {
+    return '$name يكتب ردًا الآن';
+  }
+
+  @override
+  String tmTo(String names) {
+    return 'إلى: $names';
+  }
+
+  @override
+  String tmCopy(String names) {
+    return 'نسخة: $names';
+  }
+
+  @override
+  String tmSentFrom(String person, String mailbox) {
+    return '$person من $mailbox';
+  }
+
+  @override
+  String get tmSending => 'قيد الإرسال';
+
+  @override
+  String get tmNotSent => 'لم تُرسل';
+
+  @override
+  String get tmAsDesigned => 'اعرضها بتصميمها';
+
+  @override
+  String get tmLongCut => 'الرسالة أطول مما نحتفظ به. الباقي في موقع بريدك.';
+
+  @override
+  String get tmPicturesBlocked =>
+      'الصور مخفية: تحميلها يخبر المرسل بأنك فتحت الرسالة.';
+
+  @override
+  String get tmShowPictures => 'اعرض الصور';
+
+  @override
+  String get tmAttachmentGone => 'تجده في مجلد المرسل في بريدك.';
+
+  @override
+  String get tmFrom => 'من';
+
+  @override
+  String get tmToField => 'إلى';
+
+  @override
+  String get tmCc => 'نسخة';
+
+  @override
+  String tmHiddenCopy(String names) {
+    return 'نسخة مخفية: $names';
+  }
+
+  @override
+  String get tmBcc => 'نسخة مخفية';
+
+  @override
+  String get tmAddCopy => 'إضافة نسخة';
+
+  @override
+  String get tmAddressesHint => 'أكثر من عنوان: افصل بينها بفاصلة';
+
+  @override
+  String get tmSubject => 'الموضوع';
+
+  @override
+  String get tmBody => 'اكتب رسالتك';
+
+  @override
+  String get tmSignature => 'التوقيع';
+
+  @override
+  String get tmReadyAnswers => 'ردود جاهزة';
+
+  @override
+  String get tmAttachPhoto => 'أرفق صورة';
+
+  @override
+  String get tmAttachLimit => 'المرفقات كبيرة: 4 ميجابايت معًا على الأكثر.';
+
+  @override
+  String get tmForwardFiles => 'مع مرفقاتها';
+
+  @override
+  String get tmDraftSaved => 'حُفظت المسودة';
+
+  @override
+  String get tmSent => 'أُرسلت';
+
+  @override
+  String tmAddressWrong(String address) {
+    return 'راجع هذا العنوان: $address';
+  }
+
+  @override
+  String get tmAddressMissing => 'اكتب لمن ترسلها.';
+
+  @override
+  String get tmBodyMissing => 'اكتب الرسالة أولًا.';
+
+  @override
+  String get tmAnsweredMeanwhile => 'ردّ شخص آخر بالفعل';
+
+  @override
+  String get tmAnsweredMeanwhileText =>
+      'ردّ شخص من الفريق على هذه المحادثة وأنت تكتب. اقرأ ردّه أولًا، أو أرسل ردّك أيضًا.';
+
+  @override
+  String get tmReadFirst => 'اقرأه';
+
+  @override
+  String get tmSendAnyway => 'أرسل ردّي أيضًا';
+
+  @override
+  String get tmNoDrafts => 'لا مسودات';
+
+  @override
+  String get tmDeleteDraft => 'حذف هذه المسودة؟';
+
+  @override
+  String get tmNoTemplates => 'لا ردود جاهزة بعد';
+
+  @override
+  String get tmNoTemplatesText =>
+      'نصوص يرسلها الفريق كثيرًا، تضعها بلمسة وأنت تكتب.';
+
+  @override
+  String get tmTemplateNew => 'رد جاهز جديد';
+
+  @override
+  String get tmTemplateName => 'الاسم';
+
+  @override
+  String get tmTemplateText => 'النص';
+
+  @override
+  String get tmTemplateDelete => 'حذف هذا الرد الجاهز؟';
+
+  @override
+  String get tmMailboxes => 'صناديق البريد';
+
+  @override
+  String tmMailboxesHelp(String days) {
+    return 'نحتفظ بنص آخر $days يومًا؛ ويبقى كل شيء على سيرفر البريد.';
+  }
+
+  @override
+  String get tmTeamBoxes => 'صناديق الفريق';
+
+  @override
+  String get tmOwnBoxes => 'الخاصة بك';
+
+  @override
+  String get tmOwnBoxesHelp =>
+      'أنت وحدك تقرؤها. ويرى مالكو الفريق أنها مربوطة فقط.';
+
+  @override
+  String get tmOtherBoxes => 'الخاصة بالآخرين';
+
+  @override
+  String get tmOtherBoxesHelp => 'يقرؤها أصحابها فقط. يمكنك إزالة أي منها.';
+
+  @override
+  String get tmAddTeamBox => 'أضف بريدًا للفريق';
+
+  @override
+  String get tmAddOwnBox => 'ادخل إلى بريد خاص بك';
+
+  @override
+  String get tmBoxConnected => 'مربوط';
+
+  @override
+  String get tmBoxFirstCheck => 'أول فحص';
+
+  @override
+  String get tmBoxOff => 'متوقف';
+
+  @override
+  String get tmBoxNeedsPassword => 'يحتاج كلمة المرور';
+
+  @override
+  String get tmBoxTrying => 'تُعاد المحاولة';
+
+  @override
+  String get tmBoxUsers => 'من يستخدمه';
+
+  @override
+  String get tmBoxOwnersOnly => 'المالكون فقط';
+
+  @override
+  String get tmBoxOwnersAlways => 'يستخدم مالكو الفريق كل صناديقه.';
+
+  @override
+  String get tmBoxEdit => 'صندوق البريد';
+
+  @override
+  String get tmBoxHost => 'مكان الاستضافة';
+
+  @override
+  String get tmBoxHost_cpanel => 'استضافة cPanel';
+
+  @override
+  String get tmBoxHost_other => 'أخرى';
+
+  @override
+  String get tmBoxHint_cpanel =>
+      'اسم السيرفر في cPanel ‹ Email Accounts ‹ Connect Devices.';
+
+  @override
+  String get tmBoxHint_app =>
+      'يحتاج إلى كلمة مرور تطبيقات، لا كلمة مرورك المعتادة.';
+
+  @override
+  String get tmBoxHint_other =>
+      'لا يمكن ربط Microsoft 365 وOutlook.com: لم يعودا يقبلان كلمة مرور هنا.';
+
+  @override
+  String get tmBoxAddress => 'عنوان البريد';
+
+  @override
+  String get tmBoxName => 'الاسم الظاهر للناس';
+
+  @override
+  String get tmBoxPasswordKeep => 'اتركها فارغة لإبقاء المحفوظة.';
+
+  @override
+  String get tmBoxPasswordSafe => 'تُحفظ مشفّرة، ولا يستطيع أحد قراءتها.';
+
+  @override
+  String get tmBoxServers => 'السيرفرات';
+
+  @override
+  String get tmBoxIncoming => 'سيرفر الاستقبال (IMAP)';
+
+  @override
+  String get tmBoxOutgoing => 'سيرفر الإرسال (SMTP)';
+
+  @override
+  String get tmBoxOutgoingHint => 'فارغ: مثل سيرفر الاستقبال.';
+
+  @override
+  String get tmBoxPort => 'المنفذ';
+
+  @override
+  String get tmBoxUsername => 'اسم المستخدم';
+
+  @override
+  String get tmBoxUsernameHint => 'فارغ: العنوان كاملًا.';
+
+  @override
+  String get tmBoxColour => 'اللون';
+
+  @override
+  String tmBoxColourNumber(String number) {
+    return 'اللون $number';
+  }
+
+  @override
+  String get tmBoxTest => 'جرّب الاتصال';
+
+  @override
+  String get tmBoxTestOk => 'دخل إلى السيرفرين بنجاح.';
+
+  @override
+  String tmBoxReading(String result) {
+    return 'الاستقبال: $result';
+  }
+
+  @override
+  String tmBoxSendingResult(String result) {
+    return 'الإرسال: $result';
+  }
+
+  @override
+  String get tmBoxConnect => 'ربط';
+
+  @override
+  String get tmBoxMade => 'تم الربط. رسائله في الطريق.';
+
+  @override
+  String get tmBoxTryAgain => 'حاول الآن';
+
+  @override
+  String get tmBoxTurnOff => 'إيقاف';
+
+  @override
+  String get tmBoxTurnOn => 'تشغيل';
+
+  @override
+  String get tmBoxRemove => 'إزالة من Yallapp';
+
+  @override
+  String tmBoxRemoveTitle(String address) {
+    return 'إزالة $address؟';
+  }
+
+  @override
+  String get tmBoxRemoveText =>
+      'تبقى رسائله على سيرفره. وتُحذف من هنا المسودات ومن ردّ على ماذا.';
+
+  @override
+  String get tmFilter => 'تصفية';
+
+  @override
+  String get tmNext => 'التالي';
+
+  @override
+  String get tmNotifications => 'الإشعارات';
+
+  @override
+  String get tmNotifyKinds => 'أخبرني عن';
+
+  @override
+  String get tmKind_mail => 'الرسائل الجديدة';
+
+  @override
+  String get tmKind_new_client => 'العملاء الجدد';
+
+  @override
+  String get tmKind_payment => 'المدفوعات';
+
+  @override
+  String get tmKind_build_failed => 'النسخ التي لم تكتمل';
+
+  @override
+  String get tmKind_publishing => 'التطبيقات المطلوب نشرها';
+
+  @override
+  String get tmKind_alert => 'التنبيهات';
+
+  @override
+  String get tmKind_call => 'المكالمات التي يطلبها العملاء';
+
+  @override
+  String get tmNotifyBoxes => 'رسائل من';
+
+  @override
+  String get tmQuiet => 'ساعات الهدوء';
+
+  @override
+  String tmQuietText(String from, String to) {
+    return 'لا إشعارات من $from إلى $to.';
+  }
+
+  @override
+  String get tmQuietOff => 'الإشعارات في أي ساعة.';
+
+  @override
+  String get tmQuietFrom => 'من';
+
+  @override
+  String get tmQuietTo => 'إلى';
+
+  @override
   String minutesAgo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -5742,6 +6557,64 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'عضوان في الفريق',
       one: 'عضو واحد في الفريق',
       zero: 'لا أحد في الفريق بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tmDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقي $count يوم',
+      many: 'بقي $count يومًا',
+      few: 'بقيت $count أيام',
+      two: 'بقي يومان',
+      one: 'بقي يوم واحد',
+      zero: 'ينتهي اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tmAppsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تطبيق',
+      many: '$count تطبيقًا',
+      few: '$count تطبيقات',
+      two: 'تطبيقان',
+      one: 'تطبيق واحد',
+      zero: 'لا تطبيقات بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tmFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مرفق',
+      many: '$count مرفقًا',
+      few: '$count مرفقات',
+      two: 'مرفقان',
+      one: 'مرفق واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tmAlertTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ظهر $count مرة',
+      many: 'ظهر $count مرة',
+      few: 'ظهر $count مرات',
+      two: 'ظهر مرتين',
+      one: 'ظهر مرة واحدة',
     );
     return '$_temp0';
   }

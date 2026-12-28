@@ -8,7 +8,7 @@ import { publishedSitePage } from "@/lib/site-editor/published";
 import { designerPath } from "@/lib/studio-market/designer-page";
 import { designerProfileLd } from "@/lib/studio-market/designer-public";
 import { MARKET_PATH } from "@/lib/studio-market/public";
-import { designerPage, MarketWrap } from "./designers-sections";
+import { designerPage, firstTemplates, MarketWrap } from "./designers-sections";
 import { designersText } from "./designers-text";
 import { SiteSections } from "./editor/render";
 import { BuiltInProductSections } from "./product-frame";
@@ -22,8 +22,9 @@ import { redirectOrNotFound } from "@/lib/seo-bot/redirects";
  * the market's two looks with the website's light and dark: their photo,
  * name and line (once the team approved them), their country and links if
  * they chose to show them, their overall rating, how many ratings and
- * buyers, every published template's card, and the buyers' ratings with
- * the designer's answer under each. Nothing about their account.
+ * buyers, their published templates' cards (299.11 the first dozen, and a
+ * link to them all), and the buyers' ratings with the designer's answer
+ * under each. Nothing about their account.
  */
 
 const fmt = (lang: Lang, message: string, values?: Record<string, string | number>) => formatMessage(lang, message, values);
@@ -70,7 +71,7 @@ export async function DesignerPublicPage({ lang, slug }: { lang: Lang; slug: str
             lang === "en" ? undefined : lang,
           )}
         />
-        <JsonLdScript data={designerProfileLd(base, lang, page)} />
+        <JsonLdScript data={designerProfileLd(base, lang, { ...page, cards: firstTemplates(page.cards) })} />
         <MarketWrap lang={lang} now={now} params={params}>
           <div className="mk mk-bare pb-14 md:pb-24" data-designer-page={designer.slug}>
             {doc ? <SiteSections doc={doc} lang={lang} page="designers" params={params} /> : <BuiltInProductSections page="designers" lang={lang} params={params} types={inside} />}
