@@ -16,6 +16,7 @@ import { payoutAccountContext } from "../studio-market/money";
 import { payoutDetailsContext } from "../studio-market/payout-details";
 import { settingContext } from "../settings/platform";
 import type { PlatformSettingKey } from "../data/types";
+import { mailboxContext } from "../staff/mail/boxes";
 import { recordJobRun } from "../watch/runs";
 
 /**
@@ -50,6 +51,8 @@ export const CONTEXT_TEMPLATES: ((id: string) => string)[] = [
   (id) => payoutDetailsContext(id, "id_number"),
   (id) => payoutDetailsContext(id, "account"),
   payoutAccountContext,
+  // 301 A connected mailbox's password.
+  mailboxContext,
 ];
 
 export interface RekeyState {

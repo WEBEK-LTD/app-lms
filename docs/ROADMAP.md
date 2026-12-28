@@ -6109,3 +6109,42 @@ The owner (24 Dec 2026), after paying for a plan: the page said "Renew by card" 
 | [x] | 298.12 A plan paid before the account's first app has all of it too: "Bring the subscription back" after cancelling, and the day it runs until in the email. In an account whose only app is a Studio project (which takes Studio plans only, 103R.3), the regular plan was nowhere to be seen and couldn't be cancelled: the project's Plan page now says it is paid and waits for the first regular app, with its renewal and "Cancel subscription" in the list, until that app takes it | `phase298-plan-standing.test.ts`, `phase291-dashboard-renewals.test.ts` |
 | [ ] | 298.10 Later: the next charge on the day the paid time ends, so nobody pays ahead (Stripe and PayPal can both start a subscription later; to be tried with test keys first) | |
 | [ ] | 298.11 On the live site, with the owner's Stripe account: a payment with a coupon, cancelling it, bringing it back, and the first renewal at the full price | |
+
+## Phase 301: Yallapp Business for our team, and the team's mailboxes
+
+Yallapp's team signs in to Yallapp Business and follows what happens from the
+phone, and reads and answers all of the company's email there. Asked for by
+the owner on 28 December 2026, with (the same day) the mailboxes' page in the
+admin too: he adds the addresses and their passwords there and says who of
+the team uses which one, someone with several changes between them, and a team
+member can sign in to a mailbox of their own that he didn't add.
+
+How it works:
+
+- **A session of its own.** The team's phones are `staff_devices` with tokens
+  of their own (`ys1.`, `ysr1_`), never an owner's: an owner's token can't open
+  a team path and the other way round. The role is read on every request, and
+  the website's two-step rule holds here too. Someone who is on the team and
+  owns an app has both and changes between them.
+- **Mailboxes.** Reading is IMAP, sending SMTP. A team mailbox is seen by the
+  team's owners and by the people chosen for it; a personal one only by the
+  person who added it (the owners see that it exists and can remove it, not
+  read it). Passwords are sealed as every stored secret, never sent back.
+- **What we keep.** The headers and the text of the last 90 days, for speed
+  and search. Attachments stay on the mail server and are read when opened.
+- **How soon.** The minute job looks at the mailboxes, so a new email is
+  noticed in about one to two minutes, and at once when someone refreshes.
+- **Which hosts.** cPanel hosts, Yandex and Zoho with the mailbox's password
+  (or an app password); Gmail with an app password. Microsoft 365 and
+  Outlook.com don't take a password for IMAP any more: not supported.
+
+| Status | Step | Checks |
+|---|---|---|
+| [ ] | 301.1 The mail engine: tables, connecting (public addresses only, TLS, short timeouts), reading new mail, read/archive/delete on the server too, sending with a copy in Sent, threads, 90 days kept | |
+| [ ] | 301.2 The minute job: every mailbox on its own, a broken one never holds the others, a refused password stops the tries; pushes | |
+| [ ] | 301.3 Admin › Mailboxes on the website: add, test, who uses which, turn off, remove; a personal mailbox | |
+| [ ] | 301.4 The team's sign-in and its API: home, clients, payments, builds, publishing, alerts, calls, reviews, mail | |
+| [ ] | 301.5 The app: the team's sign-in and switch, home, lists and details | |
+| [ ] | 301.6 The app: the inbox, a conversation, writing, mailboxes, templates, notifications | |
+| [ ] | 301.7 The stores' review notes and listing, the contract, the documentation | |
+| [ ] | 301.8 On the live site: that the server reaches port 993, and how long a check takes; Gmail, Yandex and Zoho with real accounts | |
