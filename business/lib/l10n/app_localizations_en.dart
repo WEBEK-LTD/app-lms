@@ -3228,18 +3228,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addressCopied => 'Address copied';
 
   @override
-  String get copyNumber => 'Copy number';
-
-  @override
-  String get numberCopied => 'Number copied';
-
-  @override
-  String get copyAll => 'Copy all';
-
-  @override
-  String get allCopied => 'Name, number and address copied';
-
-  @override
   String get addonLine => 'Add-on';
 
   @override
@@ -4320,44 +4308,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareOrder => 'Share the order';
-
-  @override
-  String get printOrder => 'Print the order';
-
-  @override
-  String get printCard => 'Print the gift card';
-
-  @override
-  String get chooseCard => 'Choose the card';
-
-  @override
-  String get cardOccasions => 'The occasion';
-
-  @override
-  String get printThisCard => 'Print this card';
-
-  @override
-  String get printUnavailable => 'This phone can\'t print right now.';
-
-  @override
-  String get openProduct => 'Open the product';
-
-  @override
-  String get showEverything => 'Show everything';
-
-  @override
-  String get showLess => 'Show less';
-
-  @override
-  String get copyCard => 'Copy the message';
-
-  @override
-  String get cardCopied => 'The message was copied';
-
-  @override
-  String orderTextCard(String message) {
-    return 'Gift card message: $message';
-  }
 
   @override
   String get copyOrder => 'Copy the details';
@@ -5843,6 +5793,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tmQuietTo => 'To';
+
+  @override
+  String get copyNumber => 'Copy number';
+
+  @override
+  String get numberCopied => 'Number copied';
+
+  @override
+  String get copyAll => 'Copy all';
+
+  @override
+  String get allCopied => 'Name, number and address copied';
+
+  @override
+  String get printOrder => 'Print the order';
+
+  @override
+  String get printCard => 'Print the gift card';
+
+  @override
+  String get chooseCard => 'Choose the card';
+
+  @override
+  String get cardOccasions => 'The occasion';
+
+  @override
+  String get printThisCard => 'Print this card';
+
+  @override
+  String get printUnavailable => 'This phone can\'t print right now.';
+
+  @override
+  String get openProduct => 'Open the product';
+
+  @override
+  String get showEverything => 'Show everything';
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get copyCard => 'Copy the message';
+
+  @override
+  String get cardCopied => 'The message was copied';
+
+  @override
+  String orderTextCard(String message) {
+    return 'Gift card message: $message';
+  }
 
   @override
   String minutesAgo(int count) {
