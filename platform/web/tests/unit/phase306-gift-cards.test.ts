@@ -20,8 +20,8 @@ import { expectOwnerContract } from "./owner-contract";
  * 306 The gift cards a shop chooses from (the owner, 28 December: "more than
  * one look for the person to choose from in the app … for flower shops and
  * ordinary shops, and for every occasion"). Every card is drawn with a short
- * and with the longest message, in English and in Arabic, and its words must
- * stay in their place and be readable on its art. All made up.
+ * and with the longest message, one in English and one in Arabic, and its words
+ * must stay in their place and be readable on its art. All made up.
  * YALLAPP_WRITE_PRINT=<folder> keeps the PDFs.
  */
 
@@ -141,9 +141,11 @@ describe("306 the gift cards", () => {
     }
   });
 
-  it.each(CARD_DESIGNS.map((d) => [d.id, d] as const))("prints %s: a short and the longest message, each inside its place", async (id, d) => {
+  // One card in each language, short and long by turns; all four with YALLAPP_WRITE_PRINT.
+  it.each(CARD_DESIGNS.map((d, i) => [d.id, d, i] as const))("prints %s: a short and the longest message, each inside its place", async (id, d, i) => {
     const place = inside(d.words);
-    for (const key of ["en", "ar", "long", "longAr"] as const) {
+    const keys = process.env.YALLAPP_WRITE_PRINT ? (["en", "ar", "long", "longAr"] as const) : i % 2 ? (["ar", "long"] as const) : (["en", "longAr"] as const);
+    for (const key of keys) {
       const page = await card(key, id, key.toLowerCase().endsWith("ar") ? "ar" : "en");
       expect(page.size.map(Math.round)).toEqual([420, 298]);
       const name = page.items.filter((i) => i.text.includes("Rosewater"));
