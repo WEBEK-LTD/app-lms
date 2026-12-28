@@ -3,12 +3,12 @@ import { expect, test, type Page } from "@playwright/test";
 import { E2E } from "../../playwright.config";
 
 /**
- * 43 Languages and translations: the owner adds French (a language Yallapp
+ * 43 Languages and translations: the owner adds German (a language Yallapp
  * doesn't ship) and Arabic to an Academy app on the hosted API, translates a
  * tab name and one of the app's own texts on the Languages page (a wrong
  * placeholder is refused), exports and imports a file, publishes, and the
- * app gets the French over English, Yallapp's Arabic for the tab names it
- * wrote, and a string pack; the preview opens in French and reads them.
+ * app gets the German over English, Yallapp's Arabic for the tab names it
+ * wrote, and a string pack; the preview opens in German and reads them.
  */
 test.describe.configure({ mode: "serial" });
 // Its own address, so the other specs' sign-ups and this one stay under the per-IP limits.
@@ -62,30 +62,30 @@ test("an Academy app on the hosted API", async ({ browser }) => {
   api = (await own.locator("code").filter({ hasText: "/api/app/" }).textContent())!.trim();
 });
 
-test("the owner adds French and Arabic from the list", async () => {
+test("the owner adds German and Arabic from the list", async () => {
   await own.getByRole("link", { name: "Languages", exact: true }).click();
   await expect(own.getByRole("heading", { level: 1, name: "Languages" })).toBeVisible();
   const list = own.getByRole("list", { name: "Languages in the app" }).getByRole("listitem");
   await expect(list).toHaveCount(1);
 
-  await own.getByLabel("Add a language").selectOption("fr");
+  await own.getByLabel("Add a language").selectOption("de");
   await own.getByRole("button", { name: "Add", exact: true }).click();
   await expect(list).toHaveCount(2);
-  await expect(list.nth(1)).toContainText("French");
-  await expect(list.nth(1)).toContainText("Français");
+  await expect(list.nth(1)).toContainText("German");
+  await expect(list.nth(1)).toContainText("Deutsch");
   await expect(list.nth(1)).toContainText("You translate");
   await own.getByLabel("Add a language").selectOption("ar");
   await own.getByRole("button", { name: "Add", exact: true }).click();
   await expect(list).toHaveCount(3);
   await expect(list.nth(2)).toContainText("Right to left");
   await expect(list.nth(2)).toContainText("Translated by Yallapp");
-  // Reordered: Arabic before French in the app's picker.
+  // Reordered: Arabic before German in the app's picker.
   await own.getByRole("button", { name: "Move Arabic up" }).click();
   await expect(list.nth(1)).toContainText("Arabic");
   await expect(own.getByText("Languages saved to your draft")).toBeVisible();
 });
 
-test("French starts empty; Arabic has Yallapp's translations", async () => {
+test("German starts empty; Arabic has Yallapp's translations", async () => {
   await own.getByRole("navigation", { name: "Language to translate" }).getByRole("link", { name: /Arabic/ }).click();
   await expect(own).toHaveURL(/lang=ar/);
   await expect(own.getByText(/^Arabic: ([\d,]+) of \1 translated \(100%\)$/)).toBeVisible();
@@ -94,9 +94,9 @@ test("French starts empty; Arabic has Yallapp's translations", async () => {
   await expect(home.getByRole("textbox")).toHaveAttribute("placeholder", "الرئيسية");
   await expect(home.getByRole("textbox")).toHaveAttribute("dir", "rtl");
 
-  await own.getByRole("navigation", { name: "Language to translate" }).getByRole("link", { name: /French/ }).click();
-  await expect(own).toHaveURL(/lang=fr/);
-  await expect(own.getByText(/^French: 0 of [\d,]+ translated \(0%\)$/)).toBeVisible();
+  await own.getByRole("navigation", { name: "Language to translate" }).getByRole("link", { name: /German/ }).click();
+  await expect(own).toHaveURL(/lang=de/);
+  await expect(own.getByText(/^German: 0 of [\d,]+ translated \(0%\)$/)).toBeVisible();
   await expect(own.getByLabel("Show")).toHaveValue("missing");
 });
 
@@ -125,7 +125,7 @@ test("the owner translates a tab name and one of the app's texts; a wrong placeh
 
   await own.getByRole("button", { name: "Save translations (3)" }).click();
   await expect(own.getByText("Saved to your draft. Publish to send your translations to your app.")).toBeVisible();
-  await expect(own.getByText(/^French: 3 of [\d,]+ translated/)).toBeVisible();
+  await expect(own.getByText(/^German: 3 of [\d,]+ translated/)).toBeVisible();
 });
 
 test("export and import a translations file", async () => {
@@ -135,15 +135,15 @@ test("export and import a translations file", async () => {
   await own.getByRole("button", { name: "Export or import" }).click();
   await own.getByRole("button", { name: "CSV" }).click();
   const file = await download;
-  expect(file.suggestedFilename()).toBe("translations-fr.csv");
+  expect(file.suggestedFilename()).toBe("translations-de.csv");
   const csv = readFileSync((await file.path())!, "utf8");
   expect(csv).toContain("tab|home|label,Home,Accueil");
   expect(csv).toContain("itemCount,");
 
   await own.getByLabel("Import translations").setInputFiles({
-    name: "translations-fr.json",
+    name: "translations-de.json",
     mimeType: "application/json",
-    buffer: Buffer.from(JSON.stringify({ language: "fr", translations: { "tab|courses|label": { source: "Courses", translation: "Cours" }, nope: { translation: "x" } } })),
+    buffer: Buffer.from(JSON.stringify({ language: "de", translations: { "tab|courses|label": { source: "Courses", translation: "Cours" }, nope: { translation: "x" } } })),
   });
   await expect(own.getByText("1 translation imported, 1 didn't match a text of this app. Check them, then save.")).toBeVisible();
   await expect(own.locator('[data-row-id="tab|courses|label"]').getByRole("textbox")).toHaveValue("Cours");
@@ -151,46 +151,46 @@ test("export and import a translations file", async () => {
   await expect(own.getByText("Saved to your draft.", { exact: false })).toBeVisible();
 });
 
-test("the preview opens in French with the draft's texts", async () => {
-  // The app in the preview's frame reads the draft's string pack and asks for its pages in French.
-  const pack = own.context().waitForEvent("response", { timeout: 60_000, predicate: (r) => /\/api\/app\/[0-9a-f-]{36}\/strings\/fr$/.test(new URL(r.url()).pathname) });
+test("the preview opens in German with the draft's texts", async () => {
+  // The app in the preview's frame reads the draft's string pack and asks for its pages in German.
+  const pack = own.context().waitForEvent("response", { timeout: 60_000, predicate: (r) => /\/api\/app\/[0-9a-f-]{36}\/strings\/de$/.test(new URL(r.url()).pathname) });
   const pages = own.context().waitForEvent("response", {
     timeout: 60_000,
-    predicate: (r) => /\/api\/app\/[0-9a-f-]{36}\/pages$/.test(new URL(r.url()).pathname) && r.request().headers()["accept-language"] === "fr",
+    predicate: (r) => /\/api\/app\/[0-9a-f-]{36}\/pages$/.test(new URL(r.url()).pathname) && r.request().headers()["accept-language"] === "de",
   });
   const popup = own.waitForEvent("popup");
-  await own.getByRole("link", { name: /Preview in French/ }).click();
+  await own.getByRole("link", { name: /Preview in German/ }).click();
   const preview = await popup;
-  await expect(preview.locator("iframe[data-testid=app-preview]")).toHaveAttribute("src", /lang=fr/);
+  await expect(preview.locator("iframe[data-testid=app-preview]")).toHaveAttribute("src", /lang=de/);
   const strings = await (await pack).json();
-  expect(strings).toMatchObject({ language: "fr", strings: { tabHome: "Accueil", itemCount: "{count, plural, =1{1 article} other{{count} articles}}" } });
+  expect(strings).toMatchObject({ language: "de", strings: { tabHome: "Accueil", itemCount: "{count, plural, =1{1 article} other{{count} articles}}" } });
   expect(new URL((await pack).url()).searchParams.get("draft")).toBe("1");
   const nav = await (await pages).json();
   expect(nav.tabs.map((t: { label: string }) => t.label)).toEqual(["Accueil", "Cours", "My courses", "Account"]);
   await preview.close();
 });
 
-test("published: French over English, Yallapp's Arabic, and the string pack", async ({ request }) => {
+test("published: German over English, Yallapp's Arabic, and the string pack", async ({ request }) => {
   await own.getByRole("button", { name: "Publish", exact: true }).click();
   await expect(own.getByText("Published. Your app shows your languages and translations the next time it opens.")).toBeVisible();
 
   const config = await (await request.get(`${api}/config?platform=android&app_version=1.0.0`)).json();
-  expect(config.languages.available).toEqual(["en", "ar", "fr"]);
-  const fr = config.languages.list.find((l: { code: string }) => l.code === "fr");
-  expect(fr).toMatchObject({ name: "French", native_name: "Français", direction: "ltr", strings: { version: expect.any(String) } });
+  expect(config.languages.available).toEqual(["en", "ar", "de"]);
+  const de = config.languages.list.find((l: { code: string }) => l.code === "de");
+  expect(de).toMatchObject({ name: "German", native_name: "Deutsch", direction: "ltr", strings: { version: expect.any(String) } });
   expect(config.languages.list.find((l: { code: string }) => l.code === "ar")).toMatchObject({ direction: "rtl", strings: null });
 
   const tabs = async (lang: string) =>
     ((await (await request.get(`${api}/pages?platform=android`, { headers: { "accept-language": lang } })).json()) as { tabs: { label: string }[] }).tabs.map((t) => t.label);
-  expect(await tabs("fr")).toEqual(["Accueil", "Cours", "My courses", "Account"]);
+  expect(await tabs("de")).toEqual(["Accueil", "Cours", "My courses", "Account"]);
   // The owner wrote no Arabic: Yallapp's for the tab names it wrote.
   expect(await tabs("ar")).toEqual(["الرئيسية", "الدورات", "دوراتي", "الحساب"]);
   expect(await tabs("en")).toEqual(["Home", "Courses", "My courses", "Account"]);
 
-  const pack = await request.get(fr.strings.url);
+  const pack = await request.get(de.strings.url);
   expect(pack.status()).toBe(200);
-  expect(await pack.json()).toEqual({ language: "fr", version: fr.strings.version, strings: { tabHome: "Accueil", itemCount: "{count, plural, =1{1 article} other{{count} articles}}" } });
-  expect((await request.get(fr.strings.url, { headers: { "if-none-match": `"${fr.strings.version}"` } })).status()).toBe(304);
+  expect(await pack.json()).toEqual({ language: "de", version: de.strings.version, strings: { tabHome: "Accueil", itemCount: "{count, plural, =1{1 article} other{{count} articles}}" } });
+  expect((await request.get(de.strings.url, { headers: { "if-none-match": `"${de.strings.version}"` } })).status()).toBe(304);
 
   // The hosted API's messages come in Arabic too.
   const error = await (await request.get(`${api}/pages/Bad?platform=android`, { headers: { "accept-language": "ar" } })).json();
