@@ -7042,6 +7042,16 @@ export class MemoryStore implements DataStore {
       .map(clone);
   }
 
+  async listNewClients(since: Date): Promise<{ client: Client; user: User }[]> {
+    return [...this.clients.values()]
+      .filter((c) => c.createdAt.getTime() >= since.getTime())
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+      .flatMap((c) => {
+        const user = this.users.get(c.userId);
+        return user ? [{ client: clone(c), user: clone(user) }] : [];
+      });
+  }
+
   async listBuildsSince(since: Date): Promise<Build[]> {
     return [...this.builds.values()]
       .filter((b) => b.createdAt.getTime() >= since.getTime())

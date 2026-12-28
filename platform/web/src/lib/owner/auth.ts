@@ -14,6 +14,7 @@ import { businessesOf, businessFor, type Business } from "../team/service";
 import { scopedApps } from "../team/permissions";
 import { accessKey, createAccessToken, newRefreshToken, readAccessToken, refreshHash, readWidgetToken, widgetKey } from "./tokens";
 import { siteShops } from "../site-orders/shops";
+import { startStaffSession } from "../staff/api/session";
 
 /**
  * 58 Signing in to Yallapp Business with the dashboard's account. Each
@@ -95,10 +96,14 @@ export async function signIn(deps: OwnerDeps, req: OwnerRequest) {
     // Turned off in between: the password was right, so they're in.
     if (!second.ok && second.error !== "off") throw new OwnerError(401, "invalid_two_factor_code", TWO_STEP_WRONG);
   }
-  // Yallapp's own team works on the website (the admin); only client accounts and 60 their teams get in.
-  const businesses = (await adminRoleOf(deps.store, user)) ? [] : await businessesOf(deps.store, user);
+  // Yallapp's own team: 301 an app that knows the team's side (`staff`) gets a session of its own for it,
+  // beside the one for an app of theirs when they have one; an older app is sent to the website, as before.
+  const onTeam = await adminRoleOf(deps.store, user);
+  const team = onTeam && deps.staff && body.staff === true ? await startStaffSession(deps, deps.staff, req, user, device) : null;
+  const businesses = onTeam && !team ? [] : await businessesOf(deps.store, user);
   // Their own business first, else the first active team (`PUT /me/business` changes it).
   const client = (businesses.find((b) => b.member === null) ?? businesses.find((b) => b.client.status === "active") ?? businesses[0])?.client ?? null;
+  if (!client && team) return { status: 200, body: { staff: team } };
   if (!client) throw new OwnerError(403, "use_website", "Yallapp Business is for the owners of apps on Yallapp. Use yallapp.com.tr to manage Yallapp.");
 
   const existing = await deps.store.listOwnerDevices(user.id);
@@ -122,7 +127,7 @@ export async function signIn(deps: OwnerDeps, req: OwnerRequest) {
     lastSeenAt: deps.now,
   };
   await deps.store.createOwnerDevice(created);
-  return { status: 200, body: await sessionJson(deps, client, created, refresh) };
+  return { status: 200, body: { ...(await sessionJson(deps, client, created, refresh)), ...(team ? { staff: team } : {}) } };
 }
 
 /** `POST /auth/refresh`: a new pair; the refresh token sent stops working. */

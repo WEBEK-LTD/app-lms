@@ -26,6 +26,8 @@ import { runBuildRetention } from "@/lib/builds/retention";
 import { runChatRetention } from "@/lib/chat/retention";
 import { recordMilestonesFrom } from "@/lib/milestones/record";
 import { recordProductDay } from "@/lib/admin/product-days";
+import { runStaffDaily } from "@/lib/staff/job";
+import { getStaffStore } from "@/lib/staff/store/server";
 import { recordJobRun } from "@/lib/watch/runs";
 import { runWatch } from "@/lib/watch/watch";
 import { dispatchSet, teamMail } from "@/lib/watch/env";
@@ -206,6 +208,8 @@ function dailySteps(store: DataStore, now: Date): DailyStep[] {
     { name: "chat", run: async () => finished(await logged("chat", runChatRetention({ ...deps, storage: getMediaStorage() }))) },
     // 58 Yallapp Business devices whose refresh token ended are forgotten.
     { name: "owner devices", run: async () => finished(await store.purgeOwnerDevices(now)) },
+    // 301 The team's: phones whose session ended, email past the 90 days we keep, personal mailboxes of people who left.
+    { name: "team phones and mailboxes", run: async () => finished(await logged("team", getStaffStore().then((staff) => runStaffDaily({ store, staff, now, account: null })))) },
     // 70 Website sessions whose 14 days are over.
     { name: "sessions", run: async () => finished(await store.deleteExpiredUserSessions(now)) },
     // 78 Milestones, from what the data shows, while deleted apps still have their builds; account by account, carried on in the next call.

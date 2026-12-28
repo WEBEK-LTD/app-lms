@@ -6140,10 +6140,10 @@ How it works:
 
 | Status | Step | Checks |
 |---|---|---|
-| [ ] | 301.1 The mail engine: tables, connecting (public addresses only, TLS, short timeouts), reading new mail, read/archive/delete on the server too, sending with a copy in Sent, threads, 90 days kept | |
-| [ ] | 301.2 The minute job: every mailbox on its own, a broken one never holds the others, a refused password stops the tries; pushes | |
+| [x] | 301.1 The mail engine: tables, connecting (public addresses only, TLS, short timeouts), reading new mail, read/archive/delete on the server too, sending with a copy in Sent, threads, 90 days kept | `staff-mail.test.ts`, `staff-mysql.test.ts`, and `staff-mail-imap.test.ts` against a Dovecot server |
+| [x] | 301.2 The minute job: every mailbox on its own, a broken one never holds the others, a refused password stops the tries; pushes | `staff-mail.test.ts`, `staff-api.test.ts` |
 | [ ] | 301.3 Admin › Mailboxes on the website: add, test, who uses which, turn off, remove; a personal mailbox | |
-| [ ] | 301.4 The team's sign-in and its API: home, clients, payments, builds, publishing, alerts, calls, reviews, mail | |
+| [x] | 301.4 The team's sign-in and its API: home, clients, payments, builds, publishing, alerts, calls, reviews, mail | `staff-api.test.ts`, checked against `docs/api/owner.yaml` |
 | [ ] | 301.5 The app: the team's sign-in and switch, home, lists and details | |
 | [ ] | 301.6 The app: the inbox, a conversation, writing, mailboxes, templates, notifications | |
 | [ ] | 301.7 The stores' review notes and listing, the contract, the documentation | |

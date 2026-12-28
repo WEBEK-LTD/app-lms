@@ -6,6 +6,7 @@ import { cache } from "react";
 import { getStore } from "../data";
 import type { App, Client, License, User } from "../data/types";
 import { secureCookies, sessionSecret, superAdminEmails } from "../env";
+import { getStaffStore } from "../staff/store/server";
 import { can, type AdminPermission, type AdminRole } from "../admin/permissions";
 import { adminRoleOf } from "../admin/team";
 import { ipFromHeaders } from "../http";
@@ -157,6 +158,8 @@ export async function signOutEverywhere(user: Pick<User, "id" | "sessionVersion"
   await store.updateUser(user.id, { sessionVersion: user.sessionVersion + 1 }, now);
   await store.deleteUserSessions(user.id);
   await store.deleteOwnerDevices(user.id);
+  // 301 And the team's phones.
+  await (await getStaffStore()).deleteDevices(user.id);
 }
 
 /** 70 Remembers, for 10 minutes, someone who gave the right password and still owes their authenticator code. */

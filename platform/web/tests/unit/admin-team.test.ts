@@ -9,8 +9,8 @@ describe("admin roles", () => {
   // The whole matrix, so a change to a role is a deliberate change here too.
   const MATRIX: Record<AdminRole, AdminPermission[]> = {
     owner: [...ADMIN_PERMISSIONS],
-    admin: ADMIN_PERMISSIONS.filter((p) => p !== "team.manage"),
-    support: ["view", "clients.license", "clients.edit", "clients.email", "builds.manage", "publishing.manage", "bot.edit", "market.review", "addons.tasks"],
+    admin: ADMIN_PERMISSIONS.filter((p) => p !== "team.manage" && p !== "mailboxes.manage"),
+    support: ["view", "clients.license", "clients.edit", "clients.email", "builds.manage", "publishing.manage", "bot.edit", "market.review", "addons.tasks", "mail.reply"],
     viewer: ["view"],
   };
 

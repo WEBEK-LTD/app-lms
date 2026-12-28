@@ -157,6 +157,10 @@ export const RATE_LIMITS = {
   mediaUploads: { name: "media-uploads:app", limit: 200, windowSeconds: 60 * 60 },
   // 58 Yallapp Business renewing its tokens (POST /api/owner/v1/auth/refresh), per IP. Signing in counts with the website's (signInIp, signInEmail).
   ownerRefreshIp: { name: "owner-refresh:ip", limit: 60, windowSeconds: 10 * 60 },
+  // 301 The team's mailboxes, per person: testing a connection signs in to a mail server, a refresh too, and what is sent.
+  mailboxTest: { name: "mailbox-test:user", limit: 20, windowSeconds: 60 * 60 },
+  mailboxCheck: { name: "mailbox-check:user", limit: 60, windowSeconds: 10 * 60 },
+  mailboxSend: { name: "mailbox-send:user", limit: 100, windowSeconds: 60 * 60 },
   // 60 Team invitations: per client (new ones and resends) and per invited address, across every client.
   teamInviteClient: { name: "team-invite:client", limit: 20, windowSeconds: 60 * 60 },
   // 92 Clients an agency adds from its panel, per agency.

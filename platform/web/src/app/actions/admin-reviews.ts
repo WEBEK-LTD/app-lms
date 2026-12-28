@@ -3,6 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { recordAudit } from "@/lib/admin/audit";
+import { hideReview } from "@/lib/admin/quick-steps";
 import { requireAdmin } from "@/lib/auth/session";
 import { getBlobStore } from "@/lib/blobs";
 import { getStore } from "@/lib/data";
@@ -60,22 +61,7 @@ export async function addReviewAction(_: FormState, formData: FormData): Promise
 /** Hides a review from the home page, or shows it again. */
 export async function hideReviewAction(formData: FormData): Promise<void> {
   const admin = await requireAdmin("marketing.edit");
-  const store = await getStore();
-  const review = await store.getSiteReview(field(formData, "id"));
-  if (!review) return;
-  const hidden = field(formData, "hidden") === "true";
-  if (review.hidden === hidden) return;
-  await store.saveSiteReview({ ...review, hidden });
-  await recordAudit({
-    actor: admin,
-    action: "review.hide",
-    target: { type: "review", id: review.id },
-    clientId: review.clientId,
-    summary: `${hidden ? "Hid" : "Showed again"} ${review.name}'s review on the home page`,
-    before: { hidden: review.hidden },
-    after: { hidden },
-  });
-  refresh();
+  if (await hideReview(await getStore(), admin, field(formData, "id"), field(formData, "hidden") === "true", new Date())) refresh();
 }
 
 /** Moves a review one place up or down. */
