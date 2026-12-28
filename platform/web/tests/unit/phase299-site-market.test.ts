@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createElement } from "react";
+import { createElement, type ComponentProps } from "react";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { DashboardI18n } from "@/components/dashboard-i18n";
 import { formatMessage, messagesFor } from "@/i18n";
@@ -100,7 +100,7 @@ const HOUSE = houseTemplates().length;
 /** The address of Yallapp's own designer page. */
 const YALLAPP = "yallapp";
 
-function use(store: MemoryStore) {
+function serve(store: MemoryStore) {
   state.store = store;
   clearPlatformSettingsCache();
   clearPublishedSitePages();
@@ -111,10 +111,10 @@ beforeAll(async () => {
   vi.spyOn(console, "error").mockImplementation(() => undefined);
   alone = await yallappsMarket();
   shared = await yallappsMarket();
-  use(shared);
+  serve(shared);
   await publishedTemplate(shared, 1, { title: "Peony House", slug: "peony-house", now: ago(1) });
 }, 120_000);
-beforeEach(() => use(alone));
+beforeEach(() => serve(alone));
 afterAll(() => {
   vi.useRealTimers();
   rmSync(BLOBS, { recursive: true, force: true });
@@ -192,7 +192,7 @@ describe("299.11 /templates counts what it has", () => {
   }, 60_000);
 
   it("they come back by themselves: with a second designer and a paid template", async () => {
-    use(shared);
+    serve(shared);
     for (const lang of LANGS) {
       const out = await market(lang);
       expect(out, lang).toContain(designers(lang, 2));
@@ -207,11 +207,11 @@ describe("299.11 /templates counts what it has", () => {
     const t = getDashT("en");
     /** The page as an owner without an app sees it. */
     const inside = async (store: MemoryStore, params: Record<string, string> = {}) => {
-      use(store);
+      serve(store);
       const { client, user } = await registerClient(new MemoryStore(), { name: "Cairo Café", email: "cafe@phase299.test", whatsapp: "+201001234567", siteUrl: "", password: null }, NOW);
       state.signedIn = { user, client, app: null, apps: [], access: OWNER_ACCESS };
       const page = await StudioMarketPage({ params: Promise.resolve({}), searchParams: Promise.resolve(params) } as never);
-      return html(createElement(DashboardI18n, { ...browserWords({ lang: "en", brand: null }), children: page }));
+      return html(createElement(DashboardI18n, browserWords({ lang: "en", brand: null }) as ComponentProps<typeof DashboardI18n>, page));
     };
     const prices = `<nav aria-label="${t("studioMarket.priceLabel")}"`;
     const designers = (n: number) => `<span>${t("studioMarket.statsDesigners", { count: n })}</span>`;
@@ -275,7 +275,7 @@ describe("299.11 the plan that publishes a template's app, under its price", () 
   });
 
   it("is said on a free template's page and on a paid one's, in each language, with the pages counted", async () => {
-    use(shared);
+    serve(shared);
     for (const [slug, words] of [["maarad-many-boutiques-one-shop", "publishFree"], ["peony-house", "publishPaid"]] as const) {
       const { version, template } = (await publicTemplate(shared, slug))!;
       const plan = publishingPlan(plans, template, version.pages)!;
@@ -313,7 +313,7 @@ describe("299.11 a designer's page", () => {
   }, 60_000);
 
   it("has no such link when they are all there", async () => {
-    use(shared);
+    serve(shared);
     const out = await html(await DesignerPublicPage({ lang: "en", slug: "designer-1" }));
     expect(cardsIn(out)).toEqual(["peony-house"]);
     expect(out).not.toContain("data-see-all");
