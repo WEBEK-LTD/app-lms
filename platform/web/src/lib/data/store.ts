@@ -128,6 +128,7 @@ import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlis
 import type { CourseAnswer, CourseAnswerInput, CourseQuestion, CourseQuestionInput, CourseQuestionStatus, CourseReview, CourseReviewPatch, MemberCheckIn } from "./types";
 // 29 Charity & donations
 import type { AnalyticsDailyRecord, AnalyticsDailyRow, AnalyticsEventRow, AnalyticsMetric } from "../analytics/types";
+import type { AppFact, BuildFact, ClientFact, CommissionFact, CrashRuns, MailHour, MailTotals, NoticeMailHour, PaymentFact, ProductDayCounts, PublishingFact, UsageByApp, UsageByDay, UsageByKey, UsageQuery } from "./business-types";
 import type { Campaign, CampaignInput, Donation, DonationInput, DonationPatch, DonationSettings, DonationStatus } from "./types";
 // 105.3 Academies with many teachers
 import type { Teacher, TeacherInput, TeacherPatch, TeacherReview, TeacherStatus } from "./types";
@@ -2786,6 +2787,42 @@ export interface DataStore {
   saveProductDay(day: ProductDay, now: Date): Promise<void>;
   /** The snapshots from `since` (YYYY-MM-DD) on, oldest first. */
   listProductDays(since: string): Promise<ProductDay[]>;
+
+  // 300 Admin › Analytics, the business (lib/admin/business): few columns, or totals the database adds up. Demo rows are in them: the sums leave them out.
+  /**
+   * Every payment ever paid (a deleted account's too, from the kept records)
+   * and the ones started since `startedSince` that weren't; never one our team
+   * deleted (a test).
+   */
+  listPaymentFacts(input: { startedSince: Date }): Promise<PaymentFact[]>;
+  /** The daily snapshots of these days without the accounts' ids, oldest first (a year of them with the ids is megabytes). */
+  listProductDayCounts(input: { from: string; to: string }): Promise<ProductDayCounts[]>;
+  /** The whole snapshots of these days (the ones there are), oldest first. */
+  listProductDaysOn(days: string[]): Promise<ProductDay[]>;
+  /** Every account, oldest first. */
+  listClientFacts(): Promise<ClientFact[]>;
+  /** Every app that isn't deleted, oldest first. */
+  listAppFacts(): Promise<AppFact[]>;
+  /** Builds queued at or after `since`, oldest first. */
+  listBuildFacts(since: Date): Promise<BuildFact[]>;
+  /** Where each app that isn't deleted stands on each store. */
+  listPublishingFacts(): Promise<PublishingFact[]>;
+  /** Marketplace orders with a commission paid at or after `since`, without the sales our team took off the list. */
+  listCommissionFacts(since: Date): Promise<CommissionFact[]>;
+  /** The apps' daily totals added up over these apps: by day; by key (largest first, at most `limit`); by app. */
+  sumUsageByDay(query: UsageQuery): Promise<UsageByDay[]>;
+  sumUsageByKey(query: UsageQuery & { limit?: number }): Promise<UsageByKey[]>;
+  sumUsageByApp(query: UsageQuery): Promise<UsageByApp[]>;
+  /** One daily total of each app as it was on its last day with one in the period (the people of the 30 days up to it). */
+  latestUsageByApp(query: Omit<UsageQuery, "metrics"> & { metric: AnalyticsMetric }): Promise<(UsageByApp & { day: string })[]>;
+  /** The apps' runs and the runs with a crash (days are UTC's), by day or by app. */
+  sumCrashRuns(input: { appIds: string[]; from: string; to: string; by: "day" | "app" }): Promise<CrashRuns[]>;
+  /** Campaign emails that left between two moments, by campaign and hour. */
+  countMailSentByHour(input: { campaignIds: string[]; from: Date; to: Date }): Promise<MailHour[]>;
+  /** These campaigns' recipients by status, and their opens, clicks, unsubscribes, bounces and complaints. */
+  mailTotals(campaignIds: string[]): Promise<MailTotals>;
+  /** Emails about an app (its plan's end, its limits, its errors…) that left between two moments, by kind and hour. */
+  countNoticeMails(input: { from: Date; to: Date; exceptClientId: string | null }): Promise<NoticeMailHour[]>;
 
   // 78.3 Watching (lib/watch)
   /** A job starting: its run's ID. */
