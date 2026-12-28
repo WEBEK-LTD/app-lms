@@ -13,6 +13,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/paths.dart';
 import '../../../core/widgets/common.dart';
+import '../../shared/pages/content_blocks.dart' show pageClockProvider;
 import '../data/travel_providers.dart';
 import '../travel_paths.dart';
 import '../widgets/travel_pickers.dart';
@@ -77,9 +78,9 @@ Widget brandMark(
   );
 }
 
-String greeting(BuildContext context, String? name) {
+String greeting(BuildContext context, String? name, DateTime now) {
   final l = context.l10n;
-  final hour = DateTime.now().hour;
+  final hour = now.hour;
   final first = (name ?? '').trim().split(RegExp(r'\s+')).first;
   final part = hour < 12
       ? l.travelMorning
@@ -127,6 +128,7 @@ class _BothExploreState extends ConsumerState<_BothExplore> {
                 url: hero,
                 label: l.travelHeroPhoto,
                 children: [
+                  const HeroScrim(),
                   SafeArea(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
@@ -186,7 +188,11 @@ class _BothExploreState extends ConsumerState<_BothExplore> {
                                 : 70,
                           ),
                           Eyebrow(
-                            greeting(context, user?.name),
+                            greeting(
+                              context,
+                              user?.name,
+                              ref.watch(pageClockProvider)(),
+                            ),
                             color: const Color(0xFFF3E8D4),
                           ),
                           const SizedBox(height: 10),
@@ -974,7 +980,7 @@ class FlightsHomeScreen extends ConsumerWidget {
       }
     }
 
-    return Scaffold(
+    final screen = Scaffold(
       backgroundColor: ink,
       body: Stack(
         children: [
@@ -1419,6 +1425,7 @@ class FlightsHomeScreen extends ConsumerWidget {
         ],
       ),
     );
+    return StatusBarOn(color: ink, child: screen);
   }
 }
 

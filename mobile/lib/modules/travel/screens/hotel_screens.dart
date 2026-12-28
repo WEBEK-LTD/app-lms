@@ -935,16 +935,19 @@ class _HotelPage extends ConsumerWidget {
             children: [
               _PhotoPager(urls: hotel.photoUrls, label: hotel.name),
               const IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Color(0x660E1424),
-                        Color(0x000E1424),
-                        Color(0x990E1424),
-                      ],
+                child: StatusBarOn(
+                  color: Colors.black,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Color(0x660E1424),
+                          Color(0x000E1424),
+                          Color(0x990E1424),
+                        ],
+                      ),
                     ),
                   ),
                 ),

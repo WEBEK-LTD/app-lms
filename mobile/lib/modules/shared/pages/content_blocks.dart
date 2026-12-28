@@ -1881,7 +1881,7 @@ class _GalleryViewerState extends State<GalleryViewer> {
     final caption = images[_index].caption?.trim() ?? '';
     final padding = MediaQuery.paddingOf(context);
     const scrim = Color(0xA60E0D24);
-    return Scaffold(
+    final viewer = Scaffold(
       backgroundColor: Colors.black,
       body: Stack(
         fit: StackFit.expand,
@@ -1965,6 +1965,7 @@ class _GalleryViewerState extends State<GalleryViewer> {
         ],
       ),
     );
+    return StatusBarOn(color: Colors.black, child: viewer);
   }
 }
 

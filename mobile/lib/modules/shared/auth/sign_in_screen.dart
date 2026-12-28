@@ -1203,6 +1203,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             ),
           ),
         ),
+        const HeroScrim(),
         SafeArea(
           child: LayoutBuilder(
             builder: (context, constraints) => SingleChildScrollView(
@@ -1345,72 +1346,77 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Container(
-                  key: const ValueKey('sign-in-band'),
+                StatusBarOn(
                   color: p.primary,
-                  padding: EdgeInsets.fromLTRB(
-                    20,
-                    MediaQuery.paddingOf(context).top + 8,
-                    20,
-                    32,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 36),
-                        child: Row(
-                          children: [
-                            if (back)
-                              _BandBack(
-                                onTap: () => context.canPop()
-                                    ? context.pop()
-                                    : context.go(Paths.home),
-                              ),
-                            const Spacer(),
-                            if (showLogo)
-                              logo != null
-                                  ? AppNetworkImage(
-                                      key: const ValueKey('sign-in-band-logo'),
-                                      url: logo,
-                                      height: 34,
-                                      fit: BoxFit.contain,
-                                      clearPlaceholder: true,
-                                    )
-                                  : SizedBox(
-                                      height: 34,
-                                      child: SignInLogo(
+                  child: Container(
+                    key: const ValueKey('sign-in-band'),
+                    color: p.primary,
+                    padding: EdgeInsets.fromLTRB(
+                      20,
+                      MediaQuery.paddingOf(context).top + 8,
+                      20,
+                      32,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 36),
+                          child: Row(
+                            children: [
+                              if (back)
+                                _BandBack(
+                                  onTap: () => context.canPop()
+                                      ? context.pop()
+                                      : context.go(Paths.home),
+                                ),
+                              const Spacer(),
+                              if (showLogo)
+                                logo != null
+                                    ? AppNetworkImage(
+                                        key: const ValueKey(
+                                          'sign-in-band-logo',
+                                        ),
                                         url: logo,
-                                        name: config.site.name,
+                                        height: 34,
+                                        fit: BoxFit.contain,
+                                        clearPlaceholder: true,
+                                      )
+                                    : SizedBox(
+                                        height: 34,
+                                        child: SignInLogo(
+                                          url: logo,
+                                          name: config.site.name,
+                                        ),
                                       ),
-                                    ),
-                          ],
-                        ),
-                      ),
-                      Semantics(
-                        header: true,
-                        child: Text(
-                          title,
-                          style: TextStyle(
-                            fontSize: 42,
-                            height: arabic ? 1.3 : 1.02,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: arabic ? 0 : -1.7,
-                            color: Colors.white,
+                            ],
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        subtitle,
-                        style: TextStyle(
-                          fontSize: 15,
-                          height: arabic ? 1.7 : 1.55,
-                          letterSpacing: arabic ? 0 : -0.05,
-                          color: Colors.white.withValues(alpha: 0.72),
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            title,
+                            style: TextStyle(
+                              fontSize: 42,
+                              height: arabic ? 1.3 : 1.02,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: arabic ? 0 : -1.7,
+                              color: Colors.white,
+                            ),
+                          ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 8),
+                        Text(
+                          subtitle,
+                          style: TextStyle(
+                            fontSize: 15,
+                            height: arabic ? 1.7 : 1.55,
+                            letterSpacing: arabic ? 0 : -0.05,
+                            color: Colors.white.withValues(alpha: 0.72),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 Expanded(
@@ -1491,6 +1497,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               ),
             ),
           ),
+          const HeroScrim(),
           SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) => SingleChildScrollView(
@@ -1536,29 +1543,34 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 height: photo + 40,
                 child: AppNetworkImage(url: imageUrl, fit: BoxFit.cover),
               ),
+              const HeroScrim(),
               SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     SizedBox(height: photo),
-                    Container(
-                      key: const ValueKey('sign-in-card'),
-                      constraints: BoxConstraints(
-                        minHeight: constraints.maxHeight - photo,
-                      ),
-                      padding: EdgeInsets.fromLTRB(
-                        24,
-                        8,
-                        24,
-                        24 + MediaQuery.paddingOf(context).bottom,
-                      ),
-                      decoration: BoxDecoration(
-                        color: p.background,
-                        borderRadius: BorderRadius.vertical(
-                          top: Radius.circular(context.shapes.r(28)),
+                    // 299.17 Under the clock once a long form scrolls over the photo.
+                    StatusBarOn(
+                      color: p.background,
+                      child: Container(
+                        key: const ValueKey('sign-in-card'),
+                        constraints: BoxConstraints(
+                          minHeight: constraints.maxHeight - photo,
                         ),
+                        padding: EdgeInsets.fromLTRB(
+                          24,
+                          8,
+                          24,
+                          24 + MediaQuery.paddingOf(context).bottom,
+                        ),
+                        decoration: BoxDecoration(
+                          color: p.background,
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(context.shapes.r(28)),
+                          ),
+                        ),
+                        child: form,
                       ),
-                      child: form,
                     ),
                   ],
                 ),

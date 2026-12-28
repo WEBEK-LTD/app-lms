@@ -1549,7 +1549,7 @@ class TripView extends ConsumerWidget {
         last: true,
       );
     }
-    return Theme(
+    final trip = Theme(
       data: Theme.of(context).copyWith(brightness: Brightness.dark),
       child: Scaffold(
         backgroundColor: const Color(0xFF0E1424),
@@ -1756,6 +1756,7 @@ class TripView extends ConsumerWidget {
         ),
       ),
     );
+    return StatusBarOn(color: const Color(0xFF0E1424), child: trip);
   }
 
   Widget _flightPanel(
@@ -2017,7 +2018,7 @@ class _BoardingPassScreenState extends ConsumerState<BoardingPassScreen> {
         ]);
       }
     });
-    return Scaffold(
+    final screen = Scaffold(
       backgroundColor: const Color(0xFF0E1424),
       body: SafeArea(
         child: Column(
@@ -2053,6 +2054,7 @@ class _BoardingPassScreenState extends ConsumerState<BoardingPassScreen> {
         ),
       ),
     );
+    return StatusBarOn(color: const Color(0xFF0E1424), child: screen);
   }
 }
 

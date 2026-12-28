@@ -563,29 +563,7 @@ class _Gallery extends StatelessWidget {
             aspectRatio: ratio,
             child: Stack(
               fit: StackFit.expand,
-              children: [
-                pager(),
-                // Over the photo, the status bar's icons and the buttons read.
-                if (topInset > 0)
-                  PositionedDirectional(
-                    top: 0,
-                    start: 0,
-                    end: 0,
-                    height: topInset + 64,
-                    child: const IgnorePointer(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [Color(0x55000000), Color(0x00000000)],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                heart,
-              ],
+              children: [pager(), if (topInset > 0) const HeroScrim(), heart],
             ),
           ),
         );

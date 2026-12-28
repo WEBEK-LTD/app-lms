@@ -48,6 +48,7 @@ class StudioPremiumHeader extends ConsumerWidget {
     required this.header,
     required this.dark,
     required this.top,
+    this.page,
     this.back = false,
     this.offset = 0,
   });
@@ -56,6 +57,9 @@ class StudioPremiumHeader extends ConsumerWidget {
   final bool dark;
   final double top;
   final bool back;
+
+  /// 299.17 The page's own colour, seen through a clear header.
+  final Color? page;
 
   /// How far the page under it has scrolled.
   final double offset;
@@ -87,12 +91,11 @@ class StudioPremiumHeader extends ConsumerWidget {
     final own = parseHexColor(
       dark ? (header.darkColor ?? header.color) : header.color,
     );
-    // 178 The buttons in white on the brand's colour, but in the page's ink
-    // on a light colour the owner gave it (Lamha's cream "Ride" and "My
-    // rides": a white back and bell on cream, unseen).
-    final onColour = style == ChromeHeaderStyle.brand && background != null
-        ? background.computeLuminance() < 0.4
-        : ChromeHeaderBar.onColourFor(style, header.imageUrl);
+    final onColour = ChromeHeaderBar.onColourFor(
+      style,
+      header.imageUrl,
+      background,
+    );
     // 180.19 Over a photo (or the brand's colour) the words are white unless
     // the owner's colour reads on its dark shade: Safra's navy title was
     // unreadable over the Stays, Flights and Trips photos.
@@ -255,6 +258,7 @@ class StudioPremiumHeader extends ConsumerWidget {
         imageUrl: header.imageUrl,
         background: style == ChromeHeaderStyle.photo ? null : background,
         foreground: foreground,
+        page: page,
         // 131.21 The petal's wordmark: the logo on a logo header (a home's), else the page's title.
         mark: style == ChromeHeaderStyle.masthead
             ? (logo != null

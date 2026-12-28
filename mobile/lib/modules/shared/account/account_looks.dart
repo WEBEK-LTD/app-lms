@@ -331,10 +331,13 @@ class _Cover extends StatelessWidget {
           Stack(
             clipBehavior: Clip.none,
             children: [
-              Container(
-                key: const ValueKey('account-cover'),
-                height: top + 176,
+              StatusBarOn(
                 color: p.primary,
+                child: Container(
+                  key: const ValueKey('account-cover'),
+                  height: top + 176,
+                  color: p.primary,
+                ),
               ),
               Padding(
                 padding: EdgeInsets.fromLTRB(20, cardTop, 20, 0),

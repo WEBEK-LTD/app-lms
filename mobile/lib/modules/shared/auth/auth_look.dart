@@ -204,6 +204,7 @@ class _OwnFrame extends StatelessWidget {
                   ),
                 ),
               ),
+              const HeroScrim(),
               SafeArea(
                 child: LayoutBuilder(
                   builder: (context, constraints) => SingleChildScrollView(
@@ -260,6 +261,7 @@ class _OwnFrame extends StatelessWidget {
                     height: height + 40,
                     child: AppNetworkImage(url: photo, fit: BoxFit.cover),
                   ),
+                  const HeroScrim(),
                   SingleChildScrollView(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -280,21 +282,25 @@ class _OwnFrame extends StatelessWidget {
                             ),
                           ),
                         ),
-                        Container(
-                          key: const ValueKey('auth-look-card-sheet'),
-                          constraints: BoxConstraints(
-                            minHeight: constraints.maxHeight - height,
-                          ),
-                          padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
-                          decoration: BoxDecoration(
-                            color: p.background,
-                            borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(context.shapes.r(28)),
+                        // 299.17 Under the clock once a long form scrolls over the photo.
+                        StatusBarOn(
+                          color: p.background,
+                          child: Container(
+                            key: const ValueKey('auth-look-card-sheet'),
+                            constraints: BoxConstraints(
+                              minHeight: constraints.maxHeight - height,
                             ),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [heading, form],
+                            padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+                            decoration: BoxDecoration(
+                              color: p.background,
+                              borderRadius: BorderRadius.vertical(
+                                top: Radius.circular(context.shapes.r(28)),
+                              ),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [heading, form],
+                            ),
                           ),
                         ),
                       ],
@@ -345,6 +351,7 @@ class _OwnFrame extends StatelessWidget {
                   ),
                 ),
               ),
+              const HeroScrim(),
               SafeArea(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
@@ -391,28 +398,31 @@ class _OwnFrame extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Container(
-                  key: const ValueKey('auth-look-band-top'),
+                StatusBarOn(
                   color: p.primary,
-                  padding: EdgeInsets.fromLTRB(
-                    16,
-                    MediaQuery.paddingOf(context).top + 12,
-                    16,
-                    32,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: AppBackButton(onDark: true, onPressed: onBack),
-                      ),
-                      const SizedBox(height: 28),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: heading,
-                      ),
-                    ],
+                  child: Container(
+                    key: const ValueKey('auth-look-band-top'),
+                    color: p.primary,
+                    padding: EdgeInsets.fromLTRB(
+                      16,
+                      MediaQuery.paddingOf(context).top + 12,
+                      16,
+                      32,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: AppBackButton(onDark: true, onPressed: onBack),
+                        ),
+                        const SizedBox(height: 28),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: heading,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 Padding(

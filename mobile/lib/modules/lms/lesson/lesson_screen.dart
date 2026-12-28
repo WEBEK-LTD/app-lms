@@ -679,7 +679,7 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
 
     // 258 B/C The ledger's close bar above takes the top and closes it.
     final ledger = widget.studio?.lesson.layout == LessonLayout.ledger;
-    final player = ColoredBox(
+    final video = ColoredBox(
       color: BrandColors.midnight,
       child: SafeArea(
         top: !ledger,
@@ -716,6 +716,7 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
         ),
       ),
     );
+    final player = StatusBarOn(color: BrandColors.midnight, child: video);
     // 130.52 The player in Studio's course screens' look.
     final studio = widget.studio;
     if (premium != null && studio != null) {
@@ -1139,12 +1140,13 @@ class LedgerLessonBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final top = MediaQuery.paddingOf(context).top;
-    return Container(
+    final ground = Color.alphaBlend(
+      Colors.black.withValues(alpha: 0.55),
+      context.palette.primary,
+    );
+    final bar = Container(
       key: const ValueKey('ledger-lesson-bar'),
-      color: Color.alphaBlend(
-        Colors.black.withValues(alpha: 0.55),
-        context.palette.primary,
-      ),
+      color: ground,
       padding: EdgeInsets.fromLTRB(16, top + 8, 16, 8),
       child: Row(
         children: [
@@ -1186,5 +1188,6 @@ class LedgerLessonBar extends StatelessWidget {
         ],
       ),
     );
+    return StatusBarOn(color: ground, child: bar);
   }
 }

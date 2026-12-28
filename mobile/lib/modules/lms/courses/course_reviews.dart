@@ -371,30 +371,36 @@ class ReviewPhotoRow extends StatelessWidget {
 Future<void> showReviewPhoto(BuildContext context, String url) =>
     showDialog<void>(
       context: context,
-      builder: (context) => Dialog.fullscreen(
-        backgroundColor: Colors.black,
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: InteractiveViewer(
-                child: Center(
-                  child: AppNetworkImage(url: url, fit: BoxFit.contain),
+      // 299.17 Black up to the top of the screen, behind the clock too.
+      useSafeArea: false,
+      builder: (context) => StatusBarOn(
+        color: Colors.black,
+        child: Dialog.fullscreen(
+          backgroundColor: Colors.black,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: InteractiveViewer(
+                  child: Center(
+                    child: AppNetworkImage(url: url, fit: BoxFit.contain),
+                  ),
                 ),
               ),
-            ),
-            PositionedDirectional(
-              top: 8,
-              end: 8,
-              child: SafeArea(
-                child: IconButton(
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  color: Colors.white,
-                  onPressed: () => Navigator.of(context).pop(),
-                  icon: const AppIcon(AppIcons.close, color: Colors.white),
+              PositionedDirectional(
+                top: 8,
+                end: 8,
+                child: SafeArea(
+                  child: IconButton(
+                    tooltip: MaterialLocalizations.of(context)
+                        .closeButtonTooltip,
+                    color: Colors.white,
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const AppIcon(AppIcons.close, color: Colors.white),
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

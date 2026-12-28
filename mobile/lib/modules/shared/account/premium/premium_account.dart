@@ -170,9 +170,12 @@ class PremiumAccountLook extends ConsumerWidget {
                     Positioned.fill(
                       child: photo != null
                           ? AppNetworkImage(url: photo, fit: BoxFit.cover)
-                          : DecoratedBox(
-                              decoration: BoxDecoration(
-                                gradient: ChromeTones.brand(p),
+                          : StatusBarOn(
+                              color: ChromeTones.brand(p).colors.first,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  gradient: ChromeTones.brand(p),
+                                ),
                               ),
                             ),
                     ),
@@ -188,6 +191,7 @@ class PremiumAccountLook extends ConsumerWidget {
                           ),
                         ),
                       ),
+                    if (photo != null && !hidden) const HeroScrim(),
                     Padding(
                       padding: EdgeInsets.fromLTRB(
                         20,

@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -51,27 +53,69 @@ void usePhone(WidgetTester tester, {Size size = shotSize}) {
 const shotKey = ValueKey('website-screenshot');
 
 /// Draws a phone's status bar (time, signal, Wi-Fi, battery) over the app,
-/// light or dark as [lightIcons] says (the app's status bar style).
-Widget withStatusBar(Widget app, {required ValueListenable<bool> lightIcons}) =>
-    ValueListenableBuilder<bool>(
-      valueListenable: lightIcons,
-      child: app,
-      builder: (context, light, app) => _withStatusBar(app!, light: light),
+/// light or dark as [lightIcons] says (the app's status bar style), and its
+/// gesture bar as [lightGesture] says (299.15 by what is under it, as the
+/// phone draws it), else as the icons.
+Widget withStatusBar(
+  Widget app, {
+  required ValueListenable<bool> lightIcons,
+  ValueListenable<bool>? lightGesture,
+}) => ListenableBuilder(
+  listenable: Listenable.merge([lightIcons, lightGesture]),
+  child: app,
+  builder: (context, app) => _withStatusBar(
+    app!,
+    light: lightIcons.value,
+    lightGesture: (lightGesture ?? lightIcons).value,
+  ),
+);
+
+/// 299.15 Whether the picture is dark beside the gesture bar.
+Future<bool> darkUnderGestureBar(WidgetTester tester) async {
+  final boundary = tester.renderObject<RenderRepaintBoundary>(
+    find.byKey(shotKey),
+  );
+  final colour = await tester.runAsync(() async {
+    final image = await boundary.toImage();
+    final data = (await image.toByteData(
+      format: ui.ImageByteFormat.rawStraightRgba,
+    ))!;
+    final x = image.width ~/ 2 - 60;
+    final y = image.height - 6;
+    final at = (y * image.width + x) * 4;
+    image.dispose();
+    return Color.fromARGB(
+      255,
+      data.getUint8(at),
+      data.getUint8(at + 1),
+      data.getUint8(at + 2),
     );
+  });
+  return colour!.computeLuminance() < 0.4;
+}
 
 /// Whether the app asks for light status bar icons where the bar is.
 bool appWantsLightStatusBar(WidgetTester tester) {
   final view = tester.binding.renderViews.first;
-  // The same lookup RenderView makes to set the real status bar.
+  // The same lookup RenderView makes to set the real status bar, at the
+  // middle of the bar, in the screen's own pixels.
   // ignore: invalid_use_of_protected_member
   final style = view.layer?.find<SystemUiOverlayStyle>(
-    Offset(view.size.width / 2, statusBarHeight / 2),
+    Offset(view.size.width / 2, statusBarHeight / 2) *
+        tester.view.devicePixelRatio,
   );
   return style?.statusBarIconBrightness == Brightness.light;
 }
 
-Widget _withStatusBar(Widget app, {required bool light}) {
-  final color = light ? const Color(0xFFF4EFE6) : const Color(0xFF0E0D24);
+Color _barInk(bool light) =>
+    light ? const Color(0xFFF4EFE6) : const Color(0xFF0E0D24);
+
+Widget _withStatusBar(
+  Widget app, {
+  required bool light,
+  required bool lightGesture,
+}) {
+  final color = _barInk(light);
   return RepaintBoundary(
     key: shotKey,
     child: Directionality(
@@ -124,7 +168,7 @@ Widget _withStatusBar(Widget app, {required bool light}) {
                   width: 108,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.85),
+                    color: _barInk(lightGesture).withValues(alpha: 0.85),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),

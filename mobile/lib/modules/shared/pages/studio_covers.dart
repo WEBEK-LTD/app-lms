@@ -172,6 +172,11 @@ class StudioCoverView extends ConsumerWidget {
             height: height,
             child: ClipRRect(borderRadius: radius, child: cover),
           );
+    // 128 Light icons over a photo under the status bar, as far as it goes;
+    // over the map, the page's own, as on its land.
+    if (topInset > 0 && !map) {
+      cover = StatusBarOn(color: Colors.black, child: cover);
+    }
     if (hang == null) return cover;
     return Stack(
       children: [

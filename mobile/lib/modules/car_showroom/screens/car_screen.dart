@@ -397,6 +397,7 @@ class _GalleryState extends State<_Gallery> {
                 ),
               ),
             ),
+          const HeroScrim(),
           PositionedDirectional(
             top: top + 8,
             start: 16,
