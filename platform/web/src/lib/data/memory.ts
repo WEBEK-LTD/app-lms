@@ -11923,10 +11923,11 @@ export class MemoryStore implements DataStore {
     this.siteVisits.set(visit.id, { visit: clone(visit) });
   }
 
-  async addSiteHits(visitId: string, hits: SiteHit[]): Promise<void> {
+  async addSiteHits(visitId: string, sent: SiteHit[]): Promise<void> {
     const visit = this.siteVisits.get(visitId)?.visit;
+    const hits = sent.filter((h) => !this.siteHits.has(h.id));
     if (!visit || hits.length === 0) return;
-    for (const hit of hits) if (!this.siteHits.has(hit.id)) this.siteHits.set(hit.id, { hit: clone(hit) });
+    for (const hit of hits) this.siteHits.set(hit.id, { hit: clone(hit) });
     const views = hits.filter((h) => h.kind === "view");
     visit.views += views.length;
     visit.clicks += hits.length - views.length;

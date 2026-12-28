@@ -71,7 +71,7 @@ const SITES: [RegExp, string, Channel][] = [
   [/(^|\.)(?:chatgpt|chat\.openai|openai)\.com$/, "ChatGPT", "assistant"],
   [/(^|\.)perplexity\.ai$/, "Perplexity", "assistant"],
   [/(^|\.)copilot\.microsoft\.com$/, "Copilot", "assistant"],
-  [/(^|\.)(?:deepseek|grok|x\.ai)\.com$|(^|\.)grok\.com$/, "Other assistants", "assistant"],
+  [/(^|\.)(?:deepseek\.com|grok\.com|x\.ai)$/, "Other assistants", "assistant"],
   [/(^|\.)play\.google\.com$/, "Google Play", "referral"],
   [/(^|\.)apps\.apple\.com$/, "App Store", "referral"],
   [/(^|\.)google\.[a-z.]{2,6}$/, "Google", "search"],

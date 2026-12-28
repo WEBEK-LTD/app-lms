@@ -14729,14 +14729,18 @@ export class MysqlStore implements DataStore {
     await this.run((db) => db.insert(schema.siteVisits).values(visit));
   }
 
-  async addSiteHits(visitId: string, hits: SiteHit[]): Promise<void> {
-    if (hits.length === 0) return;
+  async addSiteHits(visitId: string, sent: SiteHit[]): Promise<void> {
+    if (sent.length === 0) return;
     const t = schema.siteVisits;
-    const views = hits.filter((h) => h.kind === "view");
-    const last = hits[hits.length - 1]!;
+    const h = schema.siteHits;
     await this.run((db) =>
       db.transaction(async (tx) => {
-        await tx.insert(schema.siteHits).ignore().values(hits);
+        const there = new Set((await tx.select({ id: h.id }).from(h).where(inArray(h.id, sent.map((s) => s.id)))).map((r) => r.id));
+        const hits = sent.filter((s) => !there.has(s.id));
+        if (hits.length === 0) return;
+        const views = hits.filter((s) => s.kind === "view");
+        const last = hits[hits.length - 1]!;
+        await tx.insert(h).ignore().values(hits);
         await tx
           .update(t)
           .set({

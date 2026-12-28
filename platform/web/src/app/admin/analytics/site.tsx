@@ -3,26 +3,13 @@ import Link from "@/app/admin/link";
 import { Icon } from "@/components/icon";
 import { TabLinks } from "@/app/admin/kit";
 import { change, count, dayLabel, duration, percent, periodQuery, type Period } from "@/lib/site-analytics/period";
-import { filterName, nameOf, type Compared, type FilterParam, type FilterValues } from "@/lib/site-analytics/report";
+import { FILTER_LABEL, type FilterParam } from "@/lib/site-analytics/filters";
+import { filterName, nameOf, type Compared, type FilterValues } from "@/lib/site-analytics/report";
 import { AREA_NAMES, SITE_AREAS, type VisitGroup, type VisitKey, type VisitTotals } from "@/lib/site-analytics/types";
 import { AnalyticsHead } from "./head";
 import { CsvLink, RankTable, Tile, Tiles, type RankRow } from "./kit";
 
 /** 300 What the website's pages of Admin › Analytics share: the filters on top, the headline numbers and the ranked tables. */
-
-const FILTER_LABEL: Record<FilterParam, string> = {
-  area: "Site",
-  country: "Country",
-  city: "City",
-  channel: "Came through",
-  source: "Source",
-  campaign: "Campaign",
-  device: "Device",
-  os: "System",
-  browser: "Browser",
-  lang: "Language",
-  page: "Saw the page",
-};
 
 /** The page's own address with the period and these filters. */
 export function siteHref(path: string, period: Period, filters: FilterValues): string {

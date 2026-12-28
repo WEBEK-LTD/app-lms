@@ -2,9 +2,10 @@ import type { CsvTable } from "@/lib/admin/business/common";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { demoClientId } from "@/lib/demo/apps";
+import { FILTER_LABEL, type FilterParam } from "@/lib/site-analytics/filters";
 import { accountSteps, journeysBySource, signUpsIn } from "@/lib/site-analytics/journey";
 import { periodFrom } from "@/lib/site-analytics/period";
-import { byDay, byHour, clickName, countryName, filterName, filterOf, filterValues, hourName, nameOf, speedOf, WEEKDAYS, type FilterParam } from "@/lib/site-analytics/report";
+import { byDay, byHour, clickName, countryName, filterName, filterOf, filterValues, hourName, nameOf, speedOf, WEEKDAYS } from "@/lib/site-analytics/report";
 import { CHANNEL_NAMES, type SpeedRow, type VisitGroup, type VisitKey } from "@/lib/site-analytics/types";
 import { csvAnswer } from "../business";
 
@@ -43,7 +44,7 @@ export async function GET(request: Request): Promise<Response> {
 
   const tables: CsvTable[] = [];
   const narrowed = Object.entries(filters) as [FilterParam, string][];
-  if (narrowed.length) tables.push({ title: "Narrowed to", head: ["Filter", "Value"], rows: narrowed.map(([name, value]) => [name, filterName(name, value)]) });
+  if (narrowed.length) tables.push({ title: "Narrowed to", head: ["Filter", "Value"], rows: narrowed.map(([name, value]) => [FILTER_LABEL[name], filterName(name, value)]) });
 
   if (kind === "days" || kind === "hours") tables.push({ title: "By day", head: ["Day", ...GROUP_HEAD], rows: (await byDay(store, period, filter)).map((d) => [d.day, ...groupRow(d)]) });
   if (kind === "hours") {
