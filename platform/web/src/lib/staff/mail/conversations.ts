@@ -2,6 +2,7 @@ import { newId } from "../../crypto/tokens";
 import type { StaffStore } from "../store";
 import type { MailAddress, MailAttachmentInfo, Mailbox, MailMessage, MailPending, MailThread } from "../types";
 import { openMailbox, sendFrom, type MailDeps } from "./boxes";
+import { brandedMail, isYallappAddress, type TeamMailLook } from "./branded";
 import { MailServerError, type MailConnection } from "./server";
 import { rawMail, type OutgoingFile } from "./smtp";
 import { doPending, refreshThread } from "./sync";
@@ -91,6 +92,8 @@ export interface SendInput {
   answers: { thread: MailThread; message: MailMessage } | null;
   /** The message it forwards, with its attachments. */
   forwards: { message: MailMessage; mailbox: Mailbox; attachments: boolean } | null;
+  /** 301.12 Yallapp's look, for a mailbox at Yallapp's own address; without it the email is plain. */
+  brand?: TeamMailLook | null;
 }
 
 export type SendResult = { ok: true; message: MailMessage; raw: Buffer | null } | { ok: false; reason: "busy" | "files" | "attachment"; text: string } | { ok: false; reason: "server"; error: MailServerError };
@@ -101,7 +104,7 @@ const when = (at: Date) => `${at.toISOString().slice(0, 16).replace("T", " ")} U
 const nameOf = (a: MailAddress) => (a.name ? `${a.name} <${a.address}>` : a.address);
 
 /** The body as it goes out: what was written, the signature, and the message it answers or forwards. */
-export function composeBody(input: Pick<SendInput, "text"> & { signature: string | null; quote: MailMessage | null; forward: MailMessage | null }): { own: string; text: string; html: string } {
+export function composeBody(input: Pick<SendInput, "text"> & { signature: string | null; quote: MailMessage | null; forward: MailMessage | null; look?: { from: string; subject: string; brand: TeamMailLook } | null }): { own: string; text: string; html: string } {
   const own = [input.text.replace(/\r\n/g, "\n").trimEnd(), ...(input.signature ? [`-- \n${input.signature}`] : [])].join("\n\n");
   const dir = isRtl(input.text || input.signature || "") ? "rtl" : "ltr";
   const about = input.quote ?? input.forward;
@@ -116,7 +119,11 @@ export function composeBody(input: Pick<SendInput, "text"> & { signature: string
     const oldDir = isRtl(old) ? "rtl" : "ltr";
     tailHtml = `<br><div dir="ltr">${head.map(escapeHtml).join("<br>")}</div><blockquote dir="${oldDir}" style="margin:8px 0 0;padding:0 12px;border-left:3px solid #d9d6e4">${paragraphs(old)}</blockquote>`;
   }
-  return { own, text: own + tail, html: `<div dir="${dir}">${paragraphs(own)}</div>${tailHtml}` };
+  // 301.12 Yallapp's own mailboxes write in Yallapp's look.
+  const html = input.look
+    ? brandedMail(input.look.brand, { subject: input.look.subject, text: input.text.replace(/\r\n/g, "\n"), signature: input.signature, address: input.look.from, quoted: tailHtml.replace(/^<br>/, ""), heading: !about })
+    : `<div dir="${dir}">${paragraphs(own)}</div>${tailHtml}`;
+  return { own, text: own + tail, html };
 }
 
 export async function sendEmail(deps: MailDeps, mailbox: Mailbox, person: { id: string }, input: SendInput): Promise<SendResult> {
@@ -146,11 +153,12 @@ export async function sendEmail(deps: MailDeps, mailbox: Mailbox, person: { id: 
   }
   const now = deps.now();
   const quoted = input.answers?.message ?? null;
-  const body = composeBody({ text: input.text, signature: mailbox.signature, quote: quoted, forward: input.forwards?.message ?? null });
   const messageId = `<${newId()}@${mailbox.address.split("@")[1]}>`;
   const references = quoted ? [...(quoted.references ?? []), ...(quoted.messageId ? [quoted.messageId] : [])].slice(-20) : [];
   const from = { name: mailbox.name === mailbox.address ? "" : mailbox.name, address: mailbox.address };
   const subject = oneLine(input.subject, 500);
+  const look = input.brand && isYallappAddress(mailbox.address) ? { from: mailbox.address, subject, brand: input.brand } : null;
+  const body = composeBody({ text: input.text, signature: mailbox.signature, quote: quoted, forward: input.forwards?.message ?? null, look });
 
   let threadId = input.answers?.thread.id;
   if (!threadId) {

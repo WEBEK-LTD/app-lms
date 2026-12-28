@@ -6201,6 +6201,7 @@ How it works:
 | [x] | 301.6 The app: the inbox, a conversation, writing, mailboxes, templates, notifications | the same; not yet on a real phone |
 | [x] | 301.7 The stores' review notes (not sent), the contract, the documentation. What's new and the version wait for the release | `test_business_store.py`, redocly |
 | [ ] | 301.8 On the live site: that the server reaches port 993, and how long a check takes; Gmail, Yandex and Zoho with real accounts | |
+| [x] | 301.12 The look of an email the team sends from Yallapp's own addresses: the logo in the middle, the signature with WhatsApp, a footer with the three numbers and the company; Arabic, English and Turkish by the words written | `staff-mail.test.ts`, drawn from the real code on a phone and a computer; not yet seen in a real inbox |
 
 ## Phase 302: Yallapp Courier's new design
 
