@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server } from "node:http";
-import type { AddressInfo } from "node:net";
+import { createServer as createTcpServer, type AddressInfo } from "node:net";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { isPrivateAddress } from "@/lib/net/addresses";
@@ -114,6 +114,28 @@ describe("70 safe fetches connect to the checked address", () => {
     const resolve = fakeResolver({ "api.client.test": [["127.0.0.1"]] });
     const error = await safeFetcher({ resolve })(`http://api.client.test:${port}/hello`).catch((e: unknown) => e);
     expect((error as { cause: BlockedAddressError }).cause.reason).toBe("private");
+  });
+
+  it("lives through a site that names six encodings and hangs up (79.6)", async () => {
+    // undici up to 7.30.0 refused the answer, then its own stream raised an error nobody
+    // listened to when the line dropped, which stops the whole process.
+    const stray: unknown[] = [];
+    const note = (error: unknown) => void stray.push(error);
+    process.on("uncaughtException", note);
+    const hostile = createTcpServer((socket) => {
+      socket.on("error", () => undefined);
+      socket.once("data", () => socket.write("HTTP/1.1 200 OK\r\ncontent-encoding: gzip, gzip, gzip, gzip, gzip, gzip\r\ncontent-length: 100\r\n\r\nabc", () => socket.destroy()));
+    });
+    await new Promise<void>((resolve) => hostile.listen(0, "127.0.0.1", resolve));
+    try {
+      const resolve = fakeResolver({ "hostile.client.test": [["127.0.0.1"]] });
+      await expect(safeFetch(`http://hostile.client.test:${(hostile.address() as AddressInfo).port}/`, {}, { resolve, allowed })).rejects.toThrow("fetch failed");
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      expect(stray).toEqual([]);
+    } finally {
+      process.off("uncaughtException", note);
+      hostile.close();
+    }
   });
 
   it("answers net.connect's lookup with the checked addresses only, in the family asked", async () => {
