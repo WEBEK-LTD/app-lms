@@ -75,5 +75,9 @@ describe("283.13 the email to add in Google Play", () => {
     expect(card![0]).toContain("Copy");
     expect(card![0]).toMatch(/Google Play/);
     expect(html.match(/data-team-email=/g)).toHaveLength(1);
+    // 283.14 Before the stores' links and the download page, which stood over it, two screens long.
+    const order = ["data-team-email=", 'id="h-store-links"', 'id="h-download-page"'].map((mark) => html.indexOf(mark));
+    expect(Math.min(...order)).toBeGreaterThan(0);
+    expect(order).toEqual([...order].sort((x, y) => x - y));
   });
 });
