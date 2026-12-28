@@ -1304,7 +1304,7 @@ const STUDIO_SOLUTION_COPY: SolutionCopy[] = [
       {
         icon: "local_shipping",
         title: "Yallapp Courier for your couriers",
-        text: "Your couriers work in Yallapp Courier, one app for every company that added them, or in a courier app under your own name. Yallapp Courier is coming to Google Play and the App Store.",
+        text: "Your couriers work in Yallapp Courier, one app for every company that added them, or in a courier app under your own name. Yallapp Courier is on Google Play, and it's coming to the App Store.",
       },
       {
         icon: "map",
@@ -1353,7 +1353,7 @@ const STUDIO_SOLUTION_COPY: SolutionCopy[] = [
       },
       {
         q: "When can couriers download Yallapp Courier?",
-        a: "Yallapp Courier is coming to Google Play and the App Store. Until then, your couriers can work in the courier mode of your own app.",
+        a: "Yallapp Courier is on Google Play now, and it's coming to the App Store. Until then, couriers with an iPhone can work in the courier mode of your own app.",
       },
       {
         q: "Does the customer see the courier all the time?",

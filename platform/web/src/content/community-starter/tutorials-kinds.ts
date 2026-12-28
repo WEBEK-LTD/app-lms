@@ -416,7 +416,7 @@ Open **Delivery settings**. On **Prices**, choose your currency and **One price*
 On **Delivery settings**, under **Where your couriers work**, choose:
 
 - your couriers' own app, with your name and logo, built and published next to your customers' app; or
-- **In Yallapp Courier**, Yallapp's own app for couriers: you build and publish nothing for them, and they see your name and logo and only your jobs. It is coming to Google Play and the App Store.
+- **In Yallapp Courier**, Yallapp's own app for couriers: you build and publish nothing for them, and they see your name and logo and only your jobs. It is on Google Play, and it is coming to the App Store.
 
 Either way, your customers' app never shows the couriers' screens.
 

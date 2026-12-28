@@ -29,7 +29,7 @@ describe("/llms.txt", () => {
     it(`${lang}: says nothing the site doesn't (no AI wording, no prices, Courier not yet in the stores)`, () => {
       expect(text).not.toMatch(/\bAI\b|artificial intelligence|machine learning|ذكاء اصطناعي|الذكاء الاصطناعي|yapay zek/i);
       expect(text).not.toMatch(/[$€£₺]\s?\d|\d\s?(USD|EGP|TRY|TL|جنيه|دولار)\b/);
-      expect(text).toMatch(lang === "en" ? /coming to Google Play and the App Store/ : /قريبًا على Google Play وApp Store/);
+      expect(text).toMatch(lang === "en" ? /on Google Play, and coming to the App Store/ : /متاح على Google Play، وقريبًا على App Store/);
     });
   }
 
