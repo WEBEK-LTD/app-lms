@@ -1,5 +1,5 @@
 import type { DataStore } from "./data/store";
-import type { App, SwitchesSetting } from "./data/types";
+import type { SwitchesSetting } from "./data/types";
 import { platformDefinitions } from "./hosted/connectors/registry";
 import { isIncludedFeature, PLAN_FEATURE_IDS, PLAN_FEATURES, PLANS, STUDIO_ONLY_FEATURES, withLinesNow, type Plan, type PlanFeature, type PlanInfo } from "./plans";
 import { platformSetting } from "./settings/platform";

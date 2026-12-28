@@ -176,7 +176,7 @@ export default async function ClientsAnalyticsPage({ searchParams }: PageProps<"
           <EmptyRow icon="work">There are no agencies yet.</EmptyRow>
         )}
       </Panel>
-      <Note>A deleted account is in none of these numbers, only in Sales: what it paid is kept, the account isn't.</Note>
+      <Note>A deleted account is in none of these numbers, only in Sales: what it paid is kept, the account isn&apos;t.</Note>
     </>
   );
 }
