@@ -6199,7 +6199,9 @@ How it works:
 | [x] | 301.5 The app: the team's sign-in and switch, home, lists and details | `phase301_team_test.dart`, `phase301_shots_test.dart`; the app's client against a local site |
 | [x] | 301.6 The app: the inbox, a conversation, writing, mailboxes, templates, notifications | the same; not yet on a real phone |
 | [x] | 301.7 The stores' review notes (not sent), the contract, the documentation. What's new and the version wait for the release | `test_business_store.py`, redocly |
-| [ ] | 301.8 On the live site: that the server reaches port 993, and how long a check takes; Gmail, Yandex and Zoho with real accounts | |
+| [x] | 301.8 On the live site: the server reaches port 993; the owner's cPanel mailbox connected on 28 December 2026, and a minute's call with it takes 3.6 to 5.1 s (0.3 to 0.4 s before) | the site's request log, no error in it |
+| [ ] | 301.9 A check that long left room for about four mailboxes a minute, and could have held the team's news back: the minute job is called again while a mailbox waits, and the news goes beside the mailboxes | `staff-api.test.ts` |
+| [ ] | 301.10 Gmail, Yandex and Zoho with real accounts; the app and its pushes on a real phone | |
 
 ## Phase 302: Yallapp Courier's new design
 

@@ -11,7 +11,7 @@ import { handleOwner } from "@/lib/owner/service";
 import { createAccessToken, accessKey } from "@/lib/owner/tokens";
 import { STAFF_ROUTES } from "@/lib/staff/api/service";
 import { isQuiet, pushNewMail, runStaffNews, type StaffPushDeps } from "@/lib/staff/push";
-import { runStaffDaily } from "@/lib/staff/job";
+import { runStaffDaily, runStaffMinute } from "@/lib/staff/job";
 import { checkMailbox } from "@/lib/staff/mail/sync";
 import { MemoryStaffStore } from "@/lib/staff/store/memory";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
@@ -421,6 +421,24 @@ describe("the team's pushes", () => {
     await runStaffNews(pushDeps());
     await runStaffNews(pushDeps());
     expect(pushes.map((p) => p.title)).toEqual(["New client: Mona {name}"]);
+  });
+
+  it("tells the team's news while a mail server is still being waited for", async () => {
+    await phone("sara@yallapp.test", "sara-phone");
+    await call("POST", "staff/mail/mailboxes", { token: await tokenOf("boss@yallapp.test"), body: BOX });
+    await runStaffNews(pushDeps());
+    at = new Date(at.getTime() + 60_000);
+    await registerClient(store, { name: "Mona", email: "mona@shop.test", whatsapp: "+201001234567", siteUrl: "", password: null }, at);
+    at = new Date(at.getTime() + 60_000);
+    let answer: (() => void) | null = null;
+    const slow = { ...server.deps(staff, () => at), connect: () => new Promise<never>((_, reject) => (answer = () => reject(new Error("closed")))) };
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const minute = runStaffMinute(slow, async () => pushDeps(), 7_000);
+    await vi.waitFor(() => expect(pushes.map((p) => p.title)).toEqual(["New client: Mona"]));
+    // The mailbox was asked, and is still waited for.
+    expect(answer).not.toBeNull();
+    answer!();
+    expect((await minute).mailboxes).toMatchObject({ checked: 1, failed: 1 });
   });
 
   it("moves a phone's token to the person signed in on it", async () => {
