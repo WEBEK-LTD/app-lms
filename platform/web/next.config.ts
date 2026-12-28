@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
   // Action"). Netlify sets DEPLOY_ID for each build; local builds have none.
   deploymentId: process.env.DEPLOY_ID || undefined,
   reactStrictMode: true,
+  // 299.19 A page waits for its title and description. Next.js otherwise sends the page first and,
+  // when they are late (a saved title read from a slow database), puts them at the end of the body.
+  // The copy the network keeps then has no title in its head for anyone, the search engines and
+  // WhatsApp included. For every visitor, not only the bots on Next.js' own list.
+  htmlLimitedBots: /.*/,
   // 277 The type check is CI's own step (npm run typecheck, before the build), and only green
   // changes reach main. Running it again inside next build took over 4 GB, more than the build's
   // heap on GitHub and Netlify, so the build stopped with "heap out of memory".
