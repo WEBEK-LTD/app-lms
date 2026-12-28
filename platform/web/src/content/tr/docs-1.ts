@@ -12,7 +12,7 @@ export const TR_DOCS_1: Record<string, DocTranslation> = {
 - **Uygulamanızı panelde kurarsınız**: türü, içeriğinin nereden geldiği, adı, simgesi, renkleri ve sayfaları.
 - **İçeriğiniz olduğu yerde kalır.** Bir web sitesi veya çevrimiçi platformla uygulama içeriği canlı okur. Bunlar yoksa ürünlerinizi, kurslarınızı, hizmetlerinizi veya ilanlarınızı panelden eklersiniz.
 - **Uygulamalarınızı biz derleriz.** Google Play, App Store, Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps için dosyaları, imzalama anahtarınızı ve mağaza görsellerinizi alırsınız.
-- **Onları kendi adınızla sizin için biz yayımlarız**, her pakette: Google Play'de, paketiniz iPhone uygulamasını içeriyorsa App Store'da da. Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps'te rehberlerimizle kendiniz yayımlarsınız ya da hesabınızı bir kez bağlarsınız, her yeni sürüm oraya kendiliğinden gider.
+- **Onları kendi adınızla sizin için biz yayınlarız**, her pakette: Google Play'de, paketiniz iPhone uygulamasını içeriyorsa App Store'da da. Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps'te rehberlerimizle kendiniz yayınlarsınız ya da hesabınızı bir kez bağlarsınız, her yeni sürüm oraya kendiliğinden gider.
 - **Uygulamanızı yeni sürüm olmadan değiştirirsiniz.** Sayfalar, görünüm, diller ve içerik panelden değişir ve uygulama bir sonraki açılışta bunları gösterir.
 
 ## Neye ihtiyacınız var
@@ -29,7 +29,7 @@ export const TR_DOCS_1: Record<string, DocTranslation> = {
 3. [İçeriğinizin nereden geleceğini seçin](/docs/content-sources) ve bağlayın.
 4. [Kurulum adımlarını](/docs/setup-steps) tamamlayın: marka, mağaza sayfası ve yayın.
 5. [Sayfalarınızı ve görünümünüzü](/docs/pages-and-look) oluşturun ve [dilleri](/docs/languages) açın.
-6. Uygulamalarınızı [Derlemeler ve indirmeler](/docs/builds) sayfasında derleyin. Onları [Google Play](/docs/google-play) ve [App Store](/docs/app-store) üzerinde sizin için biz yayımlarız ya da rehberlerimizle kendiniz yayımlarsınız. İsterseniz [Samsung Galaxy Store](/docs/galaxy-store), [Huawei AppGallery](/docs/huawei-appgallery) ve [Xiaomi GetApps](/docs/xiaomi-getapps)'i de ekleyin.
+6. Uygulamalarınızı [Derlemeler ve indirmeler](/docs/builds) sayfasında derleyin. Onları [Google Play](/docs/google-play) ve [App Store](/docs/app-store) üzerinde sizin için biz yayınlarız ya da rehberlerimizle kendiniz yayınlarsınız. İsterseniz [Samsung Galaxy Store](/docs/galaxy-store), [Huawei AppGallery](/docs/huawei-appgallery) ve [Xiaomi GetApps](/docs/xiaomi-getapps)'i de ekleyin.
 
 ## Yardım almak
 
@@ -245,7 +245,7 @@ WooCommerce ile müşteriler siparişlerini uygulamada görür ve biri değişti
 
 Müşteriler sipariş güncellemelerini uygulamanın ayarlarından kapatabilir. Yallapp eklentisi 0.4.16 veya sonrası.
 
-> Sayfalarınız, görünümünüz ve dilleriniz Yallapp panelinde oluşturulur; eklenti onları kendi kurslarınız, ürünleriniz ve yazılarınızla doldurur. Eklentinin **App pages and look** kartı yayımlanıp yayımlanmadıklarını gösterir ve onları hemen yenilemenizi sağlar.
+> Sayfalarınız, görünümünüz ve dilleriniz Yallapp panelinde oluşturulur; eklenti onları kendi kurslarınız, ürünleriniz ve yazılarınızla doldurur. Eklentinin **App pages and look** kartı yayınlanıp yayınlanmadıklarını gösterir ve onları hemen yenilemenizi sağlar.
 `,
   },
   "wordpress-license": {
@@ -263,7 +263,7 @@ WordPress yönetim panelinde **Yallapp**'i açın, anahtarı lisans alanına yap
 
 ## Durumu kontrol edin
 
-Eklenti paketiniz ve yenileme tarihinizle birlikte **Active** gösterir; paneliniz de bağlı web sitesini gösterir. Eklenti lisansı 12 saatte bir kontrol eder; web sitenize ulaşılabildiğinde, panelinizdeki bir değişiklikten (uygulama türünüz, insanların nasıl giriş yaptığı, paketiniz veya yayımlanmış sayfalarınız) sonraki bir dakika içinde de kontrol eder. Bir süre bize ulaşamazsa uygulamanız 72 saat çalışmaya devam eder.
+Eklenti paketiniz ve yenileme tarihinizle birlikte **Active** gösterir; paneliniz de bağlı web sitesini gösterir. Eklenti lisansı 12 saatte bir kontrol eder; web sitenize ulaşılabildiğinde, panelinizdeki bir değişiklikten (uygulama türünüz, insanların nasıl giriş yaptığı, paketiniz veya yayınlanmış sayfalarınız) sonraki bir dakika içinde de kontrol eder. Bir süre bize ulaşamazsa uygulamanız 72 saat çalışmaya devam eder.
 
 > Yeni bir alan adına mı taşınıyorsunuz? Eski sitedeki eklentide lisansı devre dışı bırakın ya da panelinizdeki **Lisans ve eklenti** sayfasından serbest bırakın. Ardından yeni sitede etkinleştirin. Aynı alan adının farklı bir klasöründeki web sitesi ayrı bir site sayılır.
 `,

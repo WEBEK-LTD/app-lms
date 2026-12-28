@@ -321,9 +321,9 @@ describe("281 the home page", () => {
   // A later change to the home page's own content changes these on purpose: print the new ones then.
   // 292 Taken again on 24 December 2026: the company under the footer and (292.12) the team's place in its structured data.
   const BEFORE: Record<string, string> = {
-    en: "d3c75349e36f3473ddfa6588e3b8f859e675bad4d377d72e190e9af1de0ecfbb",
-    ar: "1e483d22d6aa7e79d15de30a00f431a7c6f029702900c892e5007f97670537dc",
-    tr: "36690ecfd096989937fb2e62ff9df62ef9c9ee68f86d865cff7c442c7267b576",
+    en: "717d2b588ac9d22f22d703a6408839f4f2e55c69cf70ec723b7800d4f15413e6",
+    ar: "ae00a0bac0e8fd50915f4dda568fc9b89b8b00c3f7667973204c8cb8a4d0e37f",
+    tr: "3890006b824dcb76be4ba8b0d2631147084c2d4821b9f1da4d3ec5018ea6c383",
   };
   beforeAll(() => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-16T09:00:00Z") });

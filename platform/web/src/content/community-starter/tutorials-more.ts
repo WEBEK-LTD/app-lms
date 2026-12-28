@@ -1169,7 +1169,7 @@ Rehberler: [WordPress eklentisini kurun](/docs/wordpress-plugin), [Lisansınız�
       tr: "Studio Market'te bütün bir uygulama tasarımı bulun, kendi uygulamanızda deneyin, bir plan seçin, uygulayın; sonra yenileyin, taşıyın ya da eski tasarımınıza dönün.",
     },
     body: {
-      en: `Studio Market sells and shares whole app designs that independent designers made in Yallapp Studio. You apply one to your Studio app; the designer is paid for each sale. Our team reviews every template before it's first published.
+      en: `Studio Market has whole app designs made in Yallapp Studio, by our team and by designers who sell theirs there. You apply one to your Studio app; a designer is paid for each sale of their own. Our team reviews every designer's template before it's first published.
 
 ## 1. Open Studio Market
 
@@ -1210,7 +1210,7 @@ When a plan ends, the design stays in your app without updates, or your app goes
 Templates are digital content applied at once, so what you buy on Studio Market can't be refunded. Use **Try the demo** and **Preview it on my app first** to be sure.
 
 Guides: [Studio Market: buying, applying and selling templates](/docs/studio-market), [Yallapp Studio](/docs/yallapp-studio) and [Ready sections, templates and Studio's demos](/docs/studio-templates).`,
-      ar: `يبيع ماركت Studio تصاميم كاملة للتطبيقات صنعها مصمّمون مستقلون في Yallapp Studio ويشاركها. تطبّق أحدها على تطبيقك في Studio، ويحصل المصمّم على مقابل كل عملية بيع. ويراجع فريقنا كل قالب قبل نشره أول مرة.
+      ar: `في ماركت Studio تصاميم كاملة للتطبيقات صُنعت في Yallapp Studio، من فريقنا ومن مصمّمين يبيعون تصاميمهم فيه. تطبّق أحدها على تطبيقك في Studio، ويحصل المصمّم على مقابل كل عملية بيع لتصميمه. ويراجع فريقنا كل قالب يقدّمه مصمّم قبل نشره أول مرة.
 
 ## 1. افتح ماركت Studio
 
@@ -1251,7 +1251,7 @@ Guides: [Studio Market: buying, applying and selling templates](/docs/studio-mar
 القوالب محتوى رقمي يُطبَّق فورًا، لذلك لا يمكن استرداد ثمن ما تشتريه من ماركت Studio. استخدم **جرّب الديمو** و**شوفه على تطبيقي الأول** لتتأكد.
 
 الأدلة: [ماركت Studio: شراء القوالب وتطبيقها وبيعها](/docs/studio-market) و[Yallapp Studio](/docs/yallapp-studio) و[الأقسام الجاهزة والقوالب وعروض Studio](/docs/studio-templates).`,
-      tr: `Studio Market, bağımsız tasarımcıların Yallapp Studio'da yaptığı bütün uygulama tasarımlarını satar ve paylaşır. Birini Studio uygulamanıza uygularsınız; tasarımcı her satış için ödeme alır. Ekibimiz her şablonu ilk kez yayınlanmadan önce inceler.
+      tr: `Studio Market'te, ekibimizin ve tasarımlarını orada satan tasarımcıların Yallapp Studio'da yaptığı bütün uygulama tasarımları vardır. Birini Studio uygulamanıza uygularsınız; tasarımcı kendi tasarımının her satışı için ödeme alır. Ekibimiz tasarımcıların her şablonunu ilk kez yayınlanmadan önce inceler.
 
 ## 1. Studio Market'i açın
 
@@ -1311,7 +1311,7 @@ Rehberler: [Studio Market: şablon satın almak, uygulamak ve satmak](/docs/stud
       tr: "Tasarımcı olun, Yallapp Studio'da yaptığınız bütün bir uygulama tasarımını yayınlayın, ekibin incelemesinden geçin, fiyatları ve indirimleri belirleyin ve her satışın %75'ini her ay alın.",
     },
     body: {
-      en: `Studio Market sells whole app designs that independent designers made in Yallapp Studio. Owners apply them to their Studio apps, and designers are paid for each sale. This tutorial walks through selling yours.
+      en: `Studio Market has whole app designs made in Yallapp Studio, by our team and by designers. Owners apply them to their Studio apps, and designers are paid for each sale. This tutorial walks through selling yours.
 
 ## 1. Become a designer
 
@@ -1350,7 +1350,7 @@ Before your first payout, **Earnings** asks for your name as it is on your ID, y
 You have a public designer page: your photo, your name and the line about you (shown once our team has looked at them), your templates with their prices and ratings, and the number of your buyers. Your country and links show only if you choose. Buyers who got a template can rate it once, and you can reply once under each rating.
 
 Guides: [Studio Market: buying, applying and selling templates](/docs/studio-market), [Yallapp Studio](/docs/yallapp-studio) and [The Studio editor: every element](/docs/studio-elements).`,
-      ar: `يبيع ماركت Studio تصاميم كاملة للتطبيقات صنعها مصمّمون مستقلون في Yallapp Studio. يطبّقها أصحاب التطبيقات على تطبيقاتهم في Studio، ويحصل المصمّمون على مقابل كل عملية بيع. يشرح هذا الدرس كيف تبيع تصاميمك.
+      ar: `في ماركت Studio تصاميم كاملة للتطبيقات صُنعت في Yallapp Studio، من فريقنا ومن المصمّمين. يطبّقها أصحاب التطبيقات على تطبيقاتهم في Studio، ويحصل المصمّمون على مقابل كل عملية بيع. يشرح هذا الدرس كيف تبيع تصاميمك.
 
 ## 1. كن مصمّمًا
 
@@ -1389,11 +1389,11 @@ Studio مجاني للمصمّمين، ولا تحتاج إلى تطبيق أو 
 لديك صفحة مصمّم عامة: صورتك، واسمك، والسطر الذي يعرّف بك (ويظهر بعد أن يطّلع عليه فريقنا)، وقوالبك بأسعارها وتقييماتها، وعدد المشترين منك. ولا يظهر بلدك وروابطك إلا إن اخترت ذلك. ويمكن لمن حصل على قالب أن يقيّمه مرة واحدة، ويمكنك الرد مرة واحدة تحت كل تقييم.
 
 الأدلة: [ماركت Studio: شراء القوالب وتطبيقها وبيعها](/docs/studio-market) و[Yallapp Studio](/docs/yallapp-studio) و[محرر Studio: كل العناصر](/docs/studio-elements).`,
-      tr: `Studio Market, bağımsız tasarımcıların Yallapp Studio'da yaptığı bütün uygulama tasarımlarını satar. Uygulama sahipleri bunları Studio uygulamalarına uygular, tasarımcılar da her satış için ödeme alır. Bu rehber kendi tasarımlarınızı satmayı adım adım anlatır.
+      tr: `Studio Market'te, ekibimizin ve tasarımcıların Yallapp Studio'da yaptığı bütün uygulama tasarımları vardır. Uygulama sahipleri bunları Studio uygulamalarına uygular, tasarımcılar da her satış için ödeme alır. Bu rehber kendi tasarımlarınızı satmayı adım adım anlatır.
 
 ## 1. Tasarımcı olun
 
-Studio tasarımcılar için ücretsizdir; şablon tasarlamak için kendinize ait bir uygulamaya ya da pakete ihtiyacınız yoktur (kendi uygulamanızı yayınlamak yine bir paket gerektirir). Studio Market'te, panelinizden ya da web sitesinden **Tasarımcı ol**'u seçin: alıcıların gördüğü adınız, adresiniz, ödeme aldığınız ülke ve Yallapp'ın %25 payı dahil Studio Market tasarımcı koşulları. Panelde **Tasarımcı alanı**'nız açılır.
+Studio tasarımcılar için ücretsizdir; şablon tasarlamak için kendinize ait bir uygulamaya ya da pakete ihtiyacınız yoktur (kendi uygulamanızı yayınlamak yine bir paket gerektirir). Studio Market'te, panelinizden ya da web sitesinden **Tasarımcı olun**'u seçin: alıcıların gördüğü adınız, adresiniz, ödeme aldığınız ülke ve Yallapp'ın %25 payı dahil Studio Market tasarımcı koşulları. Panelde **Tasarımcı alanı**'nız açılır.
 
 ![Panelde Studio Market](/community/starter/market-market.jpg)
 

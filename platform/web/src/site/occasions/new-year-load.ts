@@ -47,6 +47,12 @@ export async function newYearShown(occasion: OccasionRecord, planId: Plan | null
   return on ? shownChoices((await newYearPrices(occasion, planId)).prices) : "both";
 }
 
+/** 299.8 The choices New Year's emails speak of (lib/mailing/templates.ts): those the page shows, or will once the offer starts. */
+export async function newYearMailChoices(now: Date = new Date()): Promise<ShownChoices> {
+  const { occasion, plan } = await newYearOccasion(now);
+  return newYearShown(occasion, plan, true);
+}
+
 /** The footer's link to New Year's page while the offer is on or about to start; null otherwise. */
 export async function newYearLink(lang: Lang, now: Date = new Date()): Promise<{ href: string; label: string } | null> {
   const { occasion } = await newYearOccasion(now);

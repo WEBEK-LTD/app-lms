@@ -667,7 +667,7 @@ const SECTIONS: WidgetInfo[] = [
       content: { en: { title: "Everything in one app", text: "A few words about what visitors get." }, ar: { title: "كل شيء في تطبيق واحد", text: "كلمات قليلة عمّا يحصل عليه الزوار." }, tr: { title: "Her şey tek bir uygulamada", text: "Ziyaretçilerin neler aldığına dair birkaç söz." } },
       items: items([
         { icon: "smartphone", en: { title: "iPhone and Android", text: "One app on both stores." }, ar: { title: "آيفون وأندرويد", text: "تطبيق واحد على المتجرين." }, tr: { title: "iPhone ve Android", text: "İki mağazada tek uygulama." } },
-        { icon: "language", en: { title: "Three languages", text: "Arabic, English and Turkish." }, ar: { title: "ثلاث لغات", text: "العربية والإنجليزية والتركية." }, tr: { title: "Üç dil", text: "Arapça, İngilizce ve Türkçe." } },
+        { icon: "language", en: { title: "Your languages", text: "Ready in Arabic, English and Turkish; translate any other." }, ar: { title: "لغاتك", text: "جاهز بالعربية والإنجليزية والتركية، وترجم أي لغة أخرى." }, tr: { title: "Dilleriniz", text: "Arapça, İngilizce ve Türkçe hazır; diğerlerini siz çevirin." } },
         { icon: "bolt", en: { title: "Changes right away", text: "No new release needed." }, ar: { title: "تغييرات فورية", text: "من غير إصدار جديد." }, tr: { title: "Anında değişiklik", text: "Yeni sürüm gerekmez." } },
       ]),
     }),

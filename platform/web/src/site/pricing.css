@@ -994,6 +994,55 @@ details[open] > summary .pr-chev {
   background: #ff5a1f;
   color: #0e0d24;
 }
+/* 299.10 Over a story's plans: which one its app needs. That card has the mark; a featured one beside it keeps its badge, quieter. */
+.pr-band-notes {
+  display: grid;
+  gap: 10px;
+  max-width: 860px;
+  margin-bottom: 26px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #ddd8e8;
+}
+.pr-band-notes p {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.pr-band-notes .is-strong {
+  font-size: 19px;
+  font-weight: 700;
+  color: #fff;
+}
+.pr-band-notes .material-symbols-rounded {
+  flex: none;
+  margin-top: 2px;
+  color: #ff7a45;
+}
+.pr-band-notes [data-visitor-price] > span:not([dir]) {
+  font: inherit;
+  color: inherit;
+}
+.pr-band-notes a,
+.pr-band-notes a:hover {
+  font-weight: 600;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #6c6880;
+}
+.pr-band-notes a:hover {
+  text-decoration-color: #fff;
+}
+.pr-night-band .pr-plan.is-quiet {
+  box-shadow: 0 0 0 1px #4a4760;
+}
+.pr-night-band .is-quiet .pr-plan-badge,
+.pr-night-band .is-quiet .pr-plan-badge .material-symbols-rounded {
+  background: #2e2c4a;
+  color: #ddd8e8;
+}
 .pr-night-band .pr-plan-list {
   color: #ddd8e8;
   border-top-color: #34314f;
@@ -1748,6 +1797,13 @@ details[open] > summary .pr-chev {
   .pr-grid > li {
     flex: 0 0 84%;
     scroll-snap-align: center;
+  }
+  /* 299.10 The plan a story's app needs is the first one a phone shows. */
+  .pr-grid > .is-marked {
+    order: -1;
+  }
+  .pr-band-notes .is-strong {
+    font-size: 17px;
   }
   .pr-steps {
     grid-template-columns: minmax(0, 1fr);

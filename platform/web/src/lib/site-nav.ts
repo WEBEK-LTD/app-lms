@@ -114,7 +114,7 @@ export const STORY_LINKS: SiteLink[] = STORY_IDS.map((id) => ({ id: `story-${id}
 /** Studio's list: its page, 106.13 Studio Market (whole app designs), its demo and 299.5 the regular apps beside it, then the apps made in it under their heading. */
 export const STUDIO_LINKS: SiteLink[] = [
   PRODUCT_LINKS[0]!,
-  { id: "templates", href: "/templates", label: "Studio Market", description: "Ready app designs by designers", icon: "storefront" },
+  { id: "templates", href: "/templates", label: "Studio Market", description: "Ready designs for your whole app", icon: "storefront" },
   { id: "studio-demo", href: "/demo/studio", label: "Studio demo", description: "Try Studio's apps on your phone", icon: "play_circle" },
   { id: "duo", href: "/compare/regular-vs-studio", label: "Regular or Studio?", description: "Which one suits you", icon: "compare" },
   ...STORY_LINKS.map((link, i) => (i === 0 ? { ...link, heading: "Apps made in Studio" } : link)),

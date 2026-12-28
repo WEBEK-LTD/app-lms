@@ -330,11 +330,11 @@ export type PlanSetting = Pick<PlanInfo, "name" | "tagline" | "features" | "high
 
 /**
  * 293 Taglines a plan came with before. An edit keeps every text the form
- * showed, so this one, from when clients published by themselves, went on
- * showing (in English in every language) after 138 changed it: it was never
- * the team's.
+ * showed, so these, from when clients published by themselves (299.7 or only
+ * Pro's were published for them), would go on showing, in English in every
+ * language, after 138 changed it: they were never the team's.
  */
-const EARLIER_TAGLINES: Record<string, Plan> = { "An Android app, published by you with our guides": "starter" };
+const EARLIER_TAGLINES: Record<string, Plan> = { "An Android app, published by you with our guides": "starter", "We publish your apps for you": "pro" };
 
 const BASE_LIMITS: PlanLimits = { appUsers: null, languages: null, sources: null, storageGb: 2, analyticsMonths: 3, teamMembers: 1, support: "email", accountManager: false, customFeatures: false };
 
@@ -395,7 +395,7 @@ export const PLAN_INFO: Record<Plan, PlanInfo> = {
   pro: {
     id: "pro",
     name: "Pro",
-    tagline: "We publish your apps for you",
+    tagline: "For busy apps, with no limit on users",
     features: ["ios", "push", "offline_downloads", "page_editor", "card_payments", "auto_rebuild", "auto_publish", "chat", "loyalty", "store_billing"],
     limits: { ...BASE_LIMITS, appUsers: null, languages: null, sources: null, storageGb: 100, analyticsMonths: 24, teamMembers: 3, support: "priority" },
     highlights: [

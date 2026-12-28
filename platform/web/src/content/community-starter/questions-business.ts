@@ -814,7 +814,7 @@ Guide: [Studio Market: buying, applying and selling templates](/docs/studio-mark
       tr: `Evet. Studio tasarımcılar için ücretsizdir ve şablon tasarlamak için kendinize ait bir uygulamaya ya da pakete ihtiyacınız yoktur.
 
 **1. Tasarımcı olun**
-Studio Market'te **Tasarımcı ol**'u seçin: alıcıların göreceği adınız, adresiniz, ödeme aldığınız ülke ve Yallapp'in %25 payını da içeren Studio Market tasarımcı koşulları.
+Studio Market'te **Tasarımcı olun**'u seçin: alıcıların göreceği adınız, adresiniz, ödeme aldığınız ülke ve Yallapp'in %25 payını da içeren Studio Market tasarımcı koşulları.
 
 **2. Şablon yayınlayın**
 **Tasarımcı alanınız**'da **Şablon yayınla** tek sayfada yedi adımdan oluşur: Studio projesi, her dilde başlık ve açıklama, resimler (sayfalarınız, uygulamanın çizdiği gibi), en fazla üç uygulama türü ve etiketler, planlar, bir plan bittikten sonra ne olacağı ve ekibimize bir notla **İncelemeye gönder**. Yalnızca sahibi olduğunuz ya da hakkına sahip olduğunuz fotoğrafları, yazı tiplerini ve simgeleri kullanın; ekranlarda başka markaların adları ya da logoları, iletişim bilgileri veya dış bağlantılar olmasın.

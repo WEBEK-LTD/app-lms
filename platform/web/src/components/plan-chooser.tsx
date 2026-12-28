@@ -633,7 +633,7 @@ export function PlanChooser({
           {compareHref ? (
             <a href={compareHref} className="flex w-fit items-center gap-1.5 text-sm font-semibold text-midnight">
               {t("license.compare")}
-              <Icon name="arrow_forward" size={16} className="rtl:rotate-180" />
+              <Icon name="arrow_forward" size={16} />
             </a>
           ) : null}
         </footer>

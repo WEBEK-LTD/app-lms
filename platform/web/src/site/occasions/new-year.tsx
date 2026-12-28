@@ -8,6 +8,7 @@ import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { CurrencyNote, planLimitLinesFor, planStoresLineFor, Price, withPrice } from "@/components/plan-cards";
 import { newYearCopyFor } from "@/content/occasions";
+import { signUpWithPlan } from "@/lib/billing/chosen-plan";
 import type { OccasionRecord } from "@/lib/data/types";
 import { planFor, screenAltFor } from "@/lib/marketing-lang";
 import { linesBeside } from "@/lib/plan-highlights";
@@ -586,7 +587,7 @@ export function Choices({ lang, t, fill, data, view }: { lang: Lang; t: NewYearT
                   <CopyCode code={p.code} label={c.code} copy={c.copy} copied={c.copied} />
                   {view.state === "live" ? (
                     <AccountLink
-                      href={localePath(lang, "/sign-up")}
+                      href={signUpWithPlan(lang, { plan: data.plan!.id, period: p.key, coupon: p.code })}
                       signedInHref={bundleCheckoutPath(data.plan!.id, p.key, p.code)}
                       signedIn={
                         <>

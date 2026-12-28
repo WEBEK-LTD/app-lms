@@ -5,12 +5,12 @@ import { Icon } from "./icon";
 import type { IconName } from "./icon-names";
 import { PlanPrice, planStoresLineFor, storageText } from "./plan-cards";
 import { WhatsAppLink } from "./whatsapp-link";
+import { signUpWithPlan } from "@/lib/billing/chosen-plan";
 import type { Contact } from "@/lib/contact";
 import { linesBeside } from "@/lib/plan-highlights";
 import { hasFeature, planStores, STUDIO_PLAN_CHOICES, type PlanFeature, type PlanInfo, type PriceView } from "@/lib/plans";
 import type { PeriodKey } from "@/lib/billing/periods";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
-import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
 
 /** 103R What each Studio plan choice is called on the website, by plan feature (154 also the pricing page's compact cards). */
@@ -185,10 +185,10 @@ export function StudioPlans({
                   </details>
                 ) : null}
                 <AccountLink
-                  href={localePath(lang, "/sign-up")}
+                  href={signUpWithPlan(lang, { plan: plan.id, period })}
                   signedInHref="/studio"
                   signedIn={formatMessage(lang, words.choose, { plan: plan.name })}
-                  className="mt-auto flex h-[50px] items-center justify-center rounded-xl border border-midnight text-base font-bold text-midnight no-underline transition-colors hover:bg-midnight hover:text-white"
+                  className="mt-auto flex min-h-[50px] items-center py-2 leading-snug justify-center rounded-xl border border-midnight text-base font-bold text-midnight no-underline transition-colors hover:bg-midnight hover:text-white"
                 >
                   {formatMessage(lang, words.startWith, { plan: plan.name })}
                 </AccountLink>

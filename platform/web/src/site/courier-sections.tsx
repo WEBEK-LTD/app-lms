@@ -396,7 +396,7 @@ export function CourierCompany({ lang, w, v }: PageSectionProps) {
           ))}
         </ol>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          <Link href={lp("/yallapp-studio/delivery")} className="flex h-[50px] items-center gap-2 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white">
+          <Link href={lp("/yallapp-studio/delivery")} className="flex min-h-[50px] items-center py-2 leading-snug gap-2 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white">
             {w("app")}
             <Icon name="arrow_forward" size={20} />
           </Link>
@@ -428,15 +428,15 @@ export function CourierHelp({ lang, w }: PageSectionProps) {
         </h2>
         <p className="m-0 max-w-[40em] text-[17px] leading-relaxed text-night-text sm:text-lg">{w("text")}</p>
         <div className="flex flex-wrap gap-3 pt-2">
-          <Link href={lp("/docs/yallapp-courier")} className="flex h-[50px] items-center gap-2 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight">
+          <Link href={lp("/docs/yallapp-courier")} className="flex min-h-[50px] items-center py-2 leading-snug gap-2 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight">
             <Icon name="menu_book" size={20} />
             {w("guide")}
           </Link>
-          <Link href={lp("/privacy")} className="flex h-[50px] items-center gap-2 rounded-xl border border-night-line px-[22px] text-base font-semibold text-white no-underline hover:border-ivory hover:text-white">
+          <Link href={lp("/privacy")} className="flex min-h-[50px] items-center py-2 leading-snug gap-2 rounded-xl border border-night-muted/70 px-[22px] text-base font-semibold text-white no-underline hover:border-ivory hover:text-white">
             <Icon name="shield" size={20} />
             {w("privacy")}
           </Link>
-          <Link href={lp("/contact")} className="flex h-[50px] items-center gap-2 rounded-xl border border-night-line px-[22px] text-base font-semibold text-white no-underline hover:border-ivory hover:text-white">
+          <Link href={lp("/contact")} className="flex min-h-[50px] items-center py-2 leading-snug gap-2 rounded-xl border border-night-muted/70 px-[22px] text-base font-semibold text-white no-underline hover:border-ivory hover:text-white">
             <Icon name="mail" size={20} />
             {w("contact")}
           </Link>

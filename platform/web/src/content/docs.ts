@@ -1390,7 +1390,7 @@ On the choosing page, one template of each kind plays a short silent loop while 
     title: "Studio Market: buying, applying and selling templates",
     description: "Find a whole app design on Studio Market, try it, buy it or take it free, apply it to your Studio app, renew it and move it; and, as a designer, publish your own templates, set their prices and discounts and get paid.",
     steps: false,
-    body: `Studio Market sells and shares whole app designs that independent designers made in Yallapp Studio. Owners apply them to their Studio apps; designers publish them and are paid for each sale. Browse it on the website at [Studio Market](/templates), or in your dashboard under **Studio Market**.
+    body: `Studio Market has whole app designs made in Yallapp Studio, by our team and by designers who sell theirs there. Owners apply them to their Studio apps; designers publish their own and are paid for each sale. Browse it on the website at [Studio Market](/templates), or in your dashboard under **Studio Market**.
 
 ## Choosing a template
 
@@ -2114,7 +2114,7 @@ Create a production release with the same .aab, add release notes and send it fo
 
 Google wants an app's first release sent by hand. After that, every new build can be uploaded and sent to Google's review by itself.
 
-**If you chose "Publish it for me"**, there is nothing for you to do: our team sends the first release, then connects Google Play once, with a key made for your app only. Until it's connected, our team uploads your updates.
+**If you chose "Publish it for me"**, add our email once as admin in Play Console (**Publishing** in your dashboard shows it, with a Copy button). The rest is on us: our team sends the first release, then connects Google Play once, with a key made for your app only. Until it's connected, our team uploads your updates.
 
 **If you publish the app yourself**, send the first release in Play Console, then connect Google Play once with a key: the JSON key of a Google Cloud service account that can release your app. Without it, your builds are still made, but don't reach Google Play by themselves, and **Builds & downloads** says so.
 
@@ -2454,7 +2454,7 @@ Both stores ask for a privacy policy on a public web page. Add its address on th
 
 This item is always **Ready**. People delete their account in the app, under **Account › Settings › Delete account**. Google Play's Data safety form also asks for a web page where people can ask to delete their account without the app. Yallapp gives your app one: its address is under this item and ends in /delete-account. Copy it into the Data safety form.
 
-## No prices on iPhone
+## Buying on iPhone
 
 This item shows when your plan includes the iPhone app, and it's always **Ready**: the iPhone app is made to follow Apple's rule for your kind of app. In an academy, the iPhone app sells paid courses only with [In-app purchases](/docs/in-app-purchases); without them it shows no buy buttons, and your Android app opens your checkout as usual. Free enrolment works on both phones. Shops, events and donations follow their own rule, which the item spells out. Keep prices and buy links out of your App Store description and screenshots too.
 
@@ -3412,14 +3412,14 @@ The app takes one-off donations. Monthly donations need a card saved for a subsc
 
 ## The four plans
 
-- **Starter**: the Android app for Google Play, Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps, one content source, one language and up to 1,000 app users.
-- **Growth**: adds the iOS app for the App Store, three languages, card payments in the app, offline mode, automatic rebuilds and up to 10,000 app users.
+- **Starter**: the Android app for Google Play, Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps, with one content source.
+- **Growth**: adds the iOS app for the App Store, more app users and languages, card payments in the app, offline mode and automatic rebuilds.
 - **Pro**: adds unlimited app users, every language and chat, with priority support.
 - **Business**: everything in Pro, with a dedicated account manager and custom features on request.
 
 "We publish for you" is in every plan: we publish your app and every update on Google Play, and on the App Store from Growth up. Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps take every update by themselves once you connect your account there.
 
-App users limits count the people signed in to apps on our hosting. Apps on your WordPress site keep their users on your site, with no limit. See the [pricing page](/pricing) for the current prices and the full comparison.
+App users limits count the people signed in to apps on our hosting. Apps on your WordPress site keep their users on your site, with no limit. See the [pricing page](/pricing) for each plan's numbers (app users, languages, media storage), the current prices and the full comparison.
 
 ## Yallapp Studio's plans
 

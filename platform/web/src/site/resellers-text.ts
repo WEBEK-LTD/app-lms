@@ -65,6 +65,8 @@ export interface ResellersWords {
   notesTitle: string;
   notes: string[];
   form: ResellersFormWords;
+  /** 299.8 The closing band, said to an agency (every other page's is to a business that wants its app). */
+  closing: { title: string; text: string };
 }
 
 const ICONS: IconName[] = ["dashboard", "percent", "payments", "storefront", "dashboard_customize", "palette", "language", "verified_user"];
@@ -109,6 +111,7 @@ export const RESELLERS_WORDS: Record<Lang, ResellersWords> = {
       "Our team connects your own domain after you add it, so it can take a little while.",
       "Your clients keep their own accounts: their billing, team and apps stay theirs, and you work in them as their agency.",
     ],
+    closing: { title: "Ready to offer apps to your own clients?", text: "Send your application with the form above, or talk to our team on WhatsApp first." },
     form: {
       title: "Apply to become a reseller",
       text: "Tell us about your agency. Our team reads every application and replies by email or on WhatsApp.",
@@ -193,6 +196,7 @@ export const RESELLERS_WORDS: Record<Lang, ResellersWords> = {
       "يربط فريقنا نطاقك الخاص بعد أن تضيفه، وقد يستغرق ذلك بعض الوقت.",
       "يحتفظ عملاؤك بحساباتهم: يبقى الدفع والفريق والتطبيقات لهم، وتعمل أنت فيها بصفتك وكالتهم.",
     ],
+    closing: { title: "هل أنت مستعد لتقديم التطبيقات لعملائك؟", text: "أرسل طلبك بالنموذج أعلاه، أو تحدّث مع فريقنا أولًا على WhatsApp." },
     form: {
       title: "قدّم طلبك لتصبح موزعًا",
       text: "عرّفنا بوكالتك. يقرأ فريقنا كل طلب ويردّ عليك بالبريد الإلكتروني أو عبر WhatsApp.",
@@ -277,6 +281,7 @@ export const RESELLERS_WORDS: Record<Lang, ResellersWords> = {
       "Kendi alan adınızı ekledikten sonra ekibimiz bağlar; bu biraz zaman alabilir.",
       "Müşterileriniz kendi hesaplarını korur: ödemeleri, ekipleri ve uygulamaları onlarda kalır; siz bu hesaplarda ajansları olarak çalışırsınız.",
     ],
+    closing: { title: "Müşterilerinize uygulama sunmaya hazır mısınız?", text: "Yukarıdaki formla başvurunuzu gönderin ya da önce WhatsApp'tan ekibimizle konuşun." },
     form: {
       title: "Bayi olmak için başvurun",
       text: "Ajansınızı bize anlatın. Ekibimiz her başvuruyu okur ve size e-postayla ya da WhatsApp'tan döner.",

@@ -189,8 +189,8 @@ const REGULAR_WORDS: Record<HighlightLang, RegularWords> = {
     ...WORDS.tr,
     ios: "Android ve iOS uygulamaları",
     android: "Android uygulaması (APK ve AAB)",
-    publish: "Google Play ve App Store'da sizin için biz yayımlarız",
-    publishPlay: "Google Play'de sizin için biz yayımlarız",
+    publish: "Google Play ve App Store'da sizin için biz yayınlarız",
+    publishPlay: "Google Play'de sizin için biz yayınlarız",
     manager: "Size özel bir hesap yöneticisi",
     sources: (n) => (n === null ? "Sınırsız bağlı platform" : `${n} bağlı platform`),
     push: "Anlık bildirimler",
@@ -336,7 +336,7 @@ const EARLIER: Record<HighlightLang, Partial<Record<Place, readonly string[]>>> 
 const EARLIER_REGULAR: typeof EARLIER = {
   en: { publish: ["We publish to Google Play & App Store", "We publish to all five app stores"] },
   ar: { publish: ["ننشر لك على Google Play وApp Store", "ننشر على متاجر التطبيقات الخمسة"] },
-  tr: { publish: ["Google Play ve App Store'da sizin için yayınlarız", "Beş uygulama mağazasının hepsinde biz yayımlarız"] },
+  tr: { publish: ["Google Play ve App Store'da sizin için yayınlarız", "Google Play ve App Store'da sizin için biz yayımlarız", "Google Play'de sizin için biz yayımlarız", "Beş uygulama mağazasının hepsinde biz yayımlarız"] },
 };
 
 const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

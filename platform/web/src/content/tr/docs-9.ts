@@ -59,7 +59,7 @@ Yolcular gidecekleri yeri konumlarından, bir harita bağlantısından ya da har
 
 ## Çok öğretmenli akademiler
 
-Kursları birkaç öğretmenden gelen bir akademi. Öğretmenlerin uygulamada profilleri, kursları ve dersleri için kendi sekmeleri vardır; gönderdikleri bir kurs siz inceledikten sonra yayımlanır ya da notunuzla geri gönderilir. Öğrenciler öğretmenleri bulur, takip eder, puanlar ve öğretmenlik için başvurabilir. Her öğretmenin payını siz belirlersiniz ve istediğiniz dönem için hesap dökümlerini görürsünüz. Birkaç kurs birlikte bir paket olarak satılabilir.
+Kursları birkaç öğretmenden gelen bir akademi. Öğretmenlerin uygulamada profilleri, kursları ve dersleri için kendi sekmeleri vardır; gönderdikleri bir kurs siz inceledikten sonra yayınlanır ya da notunuzla geri gönderilir. Öğrenciler öğretmenleri bulur, takip eder, puanlar ve öğretmenlik için başvurabilir. Her öğretmenin payını siz belirlersiniz ve istediğiniz dönem için hesap dökümlerini görürsünüz. Birkaç kurs birlikte bir paket olarak satılabilir.
 
 ## Okullar ve üniversiteler
 
@@ -71,7 +71,7 @@ Bir seyahat şirketinin uygulaması otellerini, sabit koltuklu uçuşlarını ya
 
 ## Studio paketleri
 
-Her Studio paketinde Studio düzenleyicisi, anlık bildirimler, kendi ödeme hesabınız üzerinden kartla ödeme, çevrimdışı indirme, otomatik yeniden derleme, sohbet, sadakat puanları ve uygulama mağazaları üzerinden satılan kurslar ve üyelikler vardır. Her Studio paketinde uygulamanızı sizin için biz yayımlarız. iOS uygulaması, yalnızca Studio'nun sunduğu proje türleri (teslimat, yolcu taşıma, okul, seyahat ve otomobil galerisi gibi), kuryeler için ikinci bir uygulama, hareket, şablonlar ve bir projedeki Studio sayfası sayısı paketten pakete değişir.
+Her Studio paketinde Studio düzenleyicisi, anlık bildirimler, kendi ödeme hesabınız üzerinden kartla ödeme, çevrimdışı indirme, otomatik yeniden derleme, sohbet, sadakat puanları ve uygulama mağazaları üzerinden satılan kurslar ve üyelikler vardır. Her Studio paketinde uygulamanızı sizin için biz yayınlarız. iOS uygulaması, yalnızca Studio'nun sunduğu proje türleri (teslimat, yolcu taşıma, okul, seyahat ve otomobil galerisi gibi), kuryeler için ikinci bir uygulama, hareket, şablonlar ve bir projedeki Studio sayfası sayısı paketten pakete değişir.
 
 Studio paketlerini [fiyatlar sayfasında](/pricing) ve [Yallapp Studio](/yallapp-studio) sayfasında görün. **Talep üzerine** yazıyorsa bize WhatsApp'tan yazın, projenize uyan paketi önerelim.
 
@@ -82,11 +82,11 @@ Studio paketlerini [fiyatlar sayfasında](/pricing) ve [Yallapp Studio](/yallapp
   "yallapp-courier": {
     title: "Kuryeleriniz için Yallapp Courier",
     description: "Bir teslimat şirketinin kuryeleri Yallapp Courier'da nasıl çalışır: onu seçmek, kuryelerinizi eklemek ve bir kuryenin giriş yapıp teslimat yapmak için yaptıkları.",
-    body: `Yallapp Courier, Yallapp'ın kuryeler için kendi uygulamasıdır; [Yallapp Studio](/docs/yallapp-studio)'da yapılmış ve onu seçen her teslimat şirketi içindir. Kuryeleriniz ona bir kez giriş yapar, şirketinizi seçer ve adınız ve logonuzla sizin işleriniz üzerinde çalışır. Onlar için hiçbir şey derlemez ve yayımlamazsınız. Google Play'e ve App Store'a geliyor.
+    body: `Yallapp Courier, Yallapp'ın kuryeler için kendi uygulamasıdır; [Yallapp Studio](/docs/yallapp-studio)'da yapılmış ve onu seçen her teslimat şirketi içindir. Kuryeleriniz ona bir kez giriş yapar, şirketinizi seçer ve adınız ve logonuzla sizin işleriniz üzerinde çalışır. Onlar için hiçbir şey derlemez ve yayınlamazsınız. Google Play'e ve App Store'a geliyor.
 
 ## Yallapp Courier'ı seçmek
 
-Teslimat projenizin panelinde **Teslimat ayarları**'nı açın ve **Kuryeleriniz nerede çalışır** altında **Yallapp Courier'da** seçeneğini seçin. Diğer seçenek, müşteri uygulamanızın yanında derlenip yayımlanan, adınızla kuryelerinizin kendi uygulamasıdır.
+Teslimat projenizin panelinde **Teslimat ayarları**'nı açın ve **Kuryeleriniz nerede çalışır** altında **Yallapp Courier'da** seçeneğini seçin. Diğer seçenek, müşteri uygulamanızın yanında derlenip yayınlanan, adınızla kuryelerinizin kendi uygulamasıdır.
 
 ## Kuryelerinizi eklemek
 

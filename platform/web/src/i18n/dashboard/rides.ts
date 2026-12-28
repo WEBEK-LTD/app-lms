@@ -767,7 +767,7 @@ export const tr: Strings<typeof en> = {
   driverApp: "Sürücülerinizin uygulaması",
   driverAppText: "Sürücüleriniz kendi uygulamalarında çalışır, {name}: yalnızca sürücü ekranları, adınız ve logonuzla. Yolcu uygulamanız bunları hiç göstermez. Derlemeler ve indirmeler'de, yolcu uygulamanızın yanında derleyin.",
   driverAppBundleOff: "Sürücü uygulaması henüz paketinizde yok, bu yüzden sürücülerinizin çalışacağı bir uygulama yok. <link>Paketlere bakın</link>.",
-  driverAppBefore: "Şimdiye kadar sürücüleriniz yolcu uygulamanızda çalıştı. İnsanlardaki kopyalar Sürücü sekmesini korur, ancak bir sonraki derlemede olmayacak: önce {name} uygulamasını derleyip yayımlayın, sonra yolcu uygulamanızı.",
+  driverAppBefore: "Şimdiye kadar sürücüleriniz yolcu uygulamanızda çalıştı. İnsanlardaki kopyalar Sürücü sekmesini korur, ancak bir sonraki derlemede olmayacak: önce {name} uygulamasını derleyip yayınlayın, sonra yolcu uygulamanızı.",
   driverAppName: "Sürücü uygulamasının adı (isteğe bağlı)",
   driverAppNameHint: "Boş: “{name}”.",
   driverFirebaseIos: "Sürücü iPhone uygulamasının Firebase dosyası (isteğe bağlı)",

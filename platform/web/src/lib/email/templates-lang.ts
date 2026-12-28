@@ -452,7 +452,7 @@ const TR: Record<ClientEmailKey, TemplateText> = {
   build_failed: {
     subject: "{{app_name}}: #{{build_number}} numaralı derleme tamamlanmadı",
     body:
-      "Merhaba {{name}},\n\n{{app_name}} uygulamasının #{{build_number}} numaralı derlemesi (sürüm {{version}}) tamamlanmadı, bu yüzden hiçbir şey yayımlanmadı.\n\n{{reason}}\n\n" +
+      "Merhaba {{name}},\n\n{{app_name}} uygulamasının #{{build_number}} numaralı derlemesi (sürüm {{version}}) tamamlanmadı, bu yüzden hiçbir şey yayınlanmadı.\n\n{{reason}}\n\n" +
       "Ekibimiz bilgilendirildi ve inceleyecek. Derlemeyi Derlemeler ve indirmeler sayfasındaki Tekrar dene ile de yeniden başlatabilirsiniz:\n{{builds_url}}" +
       SIGNATURE_TR,
   },

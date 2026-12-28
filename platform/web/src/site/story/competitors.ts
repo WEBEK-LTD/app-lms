@@ -247,7 +247,7 @@ const COLUMNS = {
   graphy: {
     name: "Graphy",
     kind: SAAS,
-    apps: { en: "Its website; Android and iOS apps from its middle plan", ar: "موقعها؛ وتطبيقا أندرويد وiOS بدءًا من باقتها الوسطى", tr: "Sitesi; orta paketinden itibaren Android ve iOS uygulamaları" },
+    apps: { en: "Its website; Android and iOS apps from its middle plan", ar: "موقعها؛ وتطبيقا Android وiOS بدءًا من باقتها الوسطى", tr: "Sitesi; orta paketinden itibaren Android ve iOS uygulamaları" },
     ownName: { en: "Yes, a branded app from its middle plan", ar: "نعم، تطبيق بعلامتك بدءًا من باقتها الوسطى", tr: "Evet, orta paketinden itibaren markalı uygulama" },
     pricing: { en: "Monthly plans; no transaction fee stated", ar: "باقات شهرية؛ وبلا رسوم على المعاملات كما تذكر", tr: "Aylık paketler; işlem ücreti olmadığı belirtilmiş" },
     published: YES_PUBLISHED,
@@ -258,7 +258,7 @@ const COLUMNS = {
   tapcart: {
     name: "Tapcart",
     kind: SAAS,
-    apps: { en: "iOS and Android apps for a Shopify store; Shopify only", ar: "تطبيقا iOS وأندرويد لمتجر على Shopify؛ لـ Shopify فقط", tr: "Bir Shopify mağazası için iOS ve Android uygulamaları; yalnızca Shopify" },
+    apps: { en: "iOS and Android apps for a Shopify store; Shopify only", ar: "تطبيقا iOS وAndroid لمتجر على Shopify؛ لـ Shopify فقط", tr: "Bir Shopify mağazası için iOS ve Android uygulamaları; yalnızca Shopify" },
     ownName: { en: "Yes, with no Tapcart branding, in your own developer accounts", ar: "نعم، بلا علامة Tapcart، في حسابات المطوّر الخاصة بك", tr: "Evet, Tapcart markası olmadan, kendi geliştirici hesaplarınızda" },
     pricing: { en: "Monthly plans, billed through Shopify; the store accounts' fees apart", ar: "باقات شهرية تُدفع عبر Shopify؛ ورسوم حسابات المتاجر منفصلة", tr: "Shopify üzerinden faturalanan aylık paketler; mağaza hesaplarının ücretleri ayrı" },
     published: { en: "Yes, different on different pages", ar: "نعم، وتختلف من صفحة لأخرى", tr: "Evet, sayfadan sayfaya farklı" },
@@ -268,7 +268,7 @@ const COLUMNS = {
   appmysite: {
     name: "AppMySite",
     kind: SAAS,
-    apps: { en: "Android and iPhone apps from a WooCommerce or WordPress site; iPhone from its Pro plan", ar: "تطبيقا أندرويد وiPhone من موقع WooCommerce أو WordPress؛ وiPhone بدءًا من باقة Pro", tr: "WooCommerce veya WordPress sitesinden Android ve iPhone uygulamaları; iPhone, Pro paketinden itibaren" },
+    apps: { en: "Android and iPhone apps from a WooCommerce or WordPress site; iPhone from its Pro plan", ar: "تطبيقا Android وiPhone من موقع WooCommerce أو WordPress؛ وiPhone بدءًا من باقة Pro", tr: "WooCommerce veya WordPress sitesinden Android ve iPhone uygulamaları; iPhone, Pro paketinden itibaren" },
     ownName: { en: "On paid plans, without its branding; help with publishing on its top plan", ar: "في الباقات المدفوعة، بلا علامته؛ والمساعدة في النشر في باقته العليا", tr: "Ücretli paketlerde, markası olmadan; yayın desteği en üst paketinde" },
     pricing: { en: "Monthly or yearly plans, or a one-time lifetime plan; one plan per app", ar: "باقات شهرية أو سنوية، أو باقة مدى الحياة بدفعة واحدة؛ باقة لكل تطبيق", tr: "Aylık veya yıllık paketler ya da tek ödemeli ömür boyu paket; uygulama başına bir paket" },
     published: { en: "Yes, different by region", ar: "نعم، وتختلف بحسب المنطقة", tr: "Evet, bölgeye göre farklı" },
@@ -278,7 +278,7 @@ const COLUMNS = {
   mobiloud: {
     name: "MobiLoud",
     kind: { en: "Managed apps made from your website", ar: "تطبيقات تُصنع من موقعك وتُدار لك", tr: "Sitenizden yapılan, sizin için yönetilen uygulamalar" },
-    apps: { en: "iOS and Android apps of your shop's website: Shopify, WooCommerce and others", ar: "تطبيقا iOS وأندرويد لموقع متجرك: Shopify وWooCommerce وغيرهما", tr: "Mağaza sitenizin iOS ve Android uygulamaları: Shopify, WooCommerce ve diğerleri" },
+    apps: { en: "iOS and Android apps of your shop's website: Shopify, WooCommerce and others", ar: "تطبيقا iOS وAndroid لموقع متجرك: Shopify وWooCommerce وغيرهما", tr: "Mağaza sitenizin iOS ve Android uygulamaları: Shopify, WooCommerce ve diğerleri" },
     ownName: { en: "Yes, in your own Apple and Google developer accounts", ar: "نعم، في حسابَي المطوّر الخاصين بك لدى Apple وGoogle", tr: "Evet, kendi Apple ve Google geliştirici hesaplarınızda" },
     pricing: { en: "Monthly, less on a yearly term; no share of sales", ar: "شهري، وأقل بالتزام سنوي؛ بلا نسبة من المبيعات", tr: "Aylık, yıllık taahhütte daha az; satışlardan pay yok" },
     published: { en: "Yes, different on different pages", ar: "نعم، وتختلف من صفحة لأخرى", tr: "Evet, sayfadan sayfaya farklı" },

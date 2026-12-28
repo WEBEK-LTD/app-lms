@@ -102,7 +102,9 @@ describe("293.8 a regular plan's card says its numbers from the plan", () => {
   it("knows our lines in the words they had before, and the four plans are as they were", () => {
     const live = ["Everything in Growth", "Unlimited app users", "All app languages", "We publish to Google Play & App Store", "Automatic store updates", "Priority support"];
     const pro = edited("pro", { highlights: live });
-    expect(LANGS.map((lang) => planFor(lang, pro).highlights[3])).toEqual(["We publish to Google Play and the App Store for you", "ننشر على Google Play وApp Store نيابةً عنك", "Google Play ve App Store'da sizin için biz yayımlarız"]);
+    expect(LANGS.map((lang) => planFor(lang, pro).highlights[3])).toEqual(["We publish to Google Play and the App Store for you", "ننشر على Google Play وApp Store نيابةً عنك", "Google Play ve App Store'da sizin için biz yayınlarız"]);
+    // 299.7 The Turkish line as it was spelled until December 2026, in a list the team saved.
+    expect(linesNow("tr", PLAN_INFO.pro, ["Google Play ve App Store'da sizin için biz yayımlarız"]).map((l) => l.text)).toEqual(["Google Play ve App Store'da sizin için biz yayınlarız"]);
     for (const id of DEFAULT_REGULAR_PLANS) {
       const plan = plansWith({ [id]: planSettingOf(PLAN_INFO[id]) })[id];
       expect(plan, id).not.toHaveProperty("savedLines");

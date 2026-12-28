@@ -18,7 +18,7 @@ import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
 import { encryptionKey } from "@/lib/env";
 import { latestRelease, yallaLmsCode } from "@/lib/license/service";
 import { ACCOUNT_STATE_LABEL, appState } from "@/lib/license/status";
-import { cleanLimitDefs, comparePlans, hasFeature, isPlan, lifetimeNoteOf, lowestPlanWith, planFeaturesFor, planName, planOffered, planPrice, plansInOrder, plansOfFamily, STUDIO_ONLY_FEATURES, type Plan, type PlanInfo } from "@/lib/plans";
+import { cleanLimitDefs, comparePlans, hasFeature, isPlan, lifetimeNoteOf, lowestPlanWith, planFeaturesFor, planFitsSection, planName, planOffered, planPrice, plansInOrder, plansOfFamily, STUDIO_ONLY_FEATURES, type Plan, type PlanInfo } from "@/lib/plans";
 import { isLifetimeEnd, isPeriodKey, nextCharge, paymentMonthsOf, periodOfMonths, periodUnit, type PeriodKey } from "@/lib/billing/periods";
 import { packOffers, renewablePacks } from "@/lib/media/packs";
 import { cardPlanOptions } from "@/lib/billing/card-plans";
@@ -27,6 +27,7 @@ import { currentPlanId, lifetimeLocked, paidPeriods, planChangeFor, planPaymentR
 import { appPlan, effectivePlans } from "@/lib/entitlements";
 import { getSwitches } from "@/lib/switches";
 import { PlanChooser, type ChooserPlan, type ChooserWay } from "@/components/plan-chooser";
+import { chosenPlan } from "@/lib/billing/chosen-plan";
 import { COUPON_CODE, normalizeCouponCode } from "@/lib/billing/coupons";
 import { CurrencyNote } from "@/components/plan-cards";
 import { addonsPath, licensePath } from "@/lib/studio/section";
@@ -64,13 +65,19 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const support = await supportContact();
   const ours = await ourPages(lang);
   const date = (d: Date | null | undefined) => formatDate(d, lang);
-  const { released, payment, plan: wanted, plan_change: planChange, period: wantedPeriod, coupon: linkCoupon, sale: saleParam, reason: saleReason, renewal } = await searchParams;
-  // 253 A code from an occasion's link ("Get the offer"), applied on the payment form; the server checks it again on payment.
-  const couponFromLink = typeof linkCoupon === "string" && COUPON_CODE.test(normalizeCouponCode(linkCoupon)) ? normalizeCouponCode(linkCoupon) : null;
-  // 133 The period the client looks at on the plan cards (and starts the payment form on).
-  const askedPeriod: PeriodKey | null = isPeriodKey(wantedPeriod) ? wantedPeriod : null;
+  const { released, payment, plan: linkPlan, plan_change: planChange, period: linkPeriod, coupon: linkCoupon, sale: saleParam, reason: saleReason, renewal } = await searchParams;
   const store = await getStore();
   const now = new Date();
+  // 299.18 The plan pressed on the website before signing up, its period and its offer's code: chosen already, until the account has a plan or a link asks for another.
+  const before = license || licenses.length || linkPlan || linkPeriod || linkCoupon ? null : await chosenPlan(store, client.id, now);
+  const beforeFits = before && planFitsSection(before.plan, app?.section) ? before : null;
+  const wanted = beforeFits?.plan ?? linkPlan;
+  const wantedPeriod = beforeFits?.period ?? linkPeriod;
+  const wantedCoupon = beforeFits?.coupon ?? linkCoupon;
+  // 253 A code from an occasion's link ("Get the offer"), applied on the payment form; the server checks it again on payment.
+  const couponFromLink = typeof wantedCoupon === "string" && COUPON_CODE.test(normalizeCouponCode(wantedCoupon)) ? normalizeCouponCode(wantedCoupon) : null;
+  // 133 The period the client looks at on the plan cards (and starts the payment form on).
+  const askedPeriod: PeriodKey | null = isPeriodKey(wantedPeriod) ? wantedPeriod : null;
   // 56 The plans' default taglines in the dashboard's language (the website's translations).
   const plans = plansIn(lang, await getPlans(store));
   // 13.1 What each plan includes for apps (switches applied); prices from the admin.

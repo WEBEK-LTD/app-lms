@@ -100,7 +100,7 @@ Rehberler: [Uygulama türünüzü seçin](/docs/app-types) ve [Yallapp Studio: u
 Open a demo from **What does your business do?**, or from **New project** in Yallapp Studio. On the demo's page, the middle phone runs the real demo app. On a computer it starts by itself; on a phone, select **Try it live**. **Open the live app full size** opens it on its own, and **Try it on your phone** gives the demo's download, with a number and code to sign in.
 
 **2. Choose a look**
-Every Studio demo has two looks to start from, or more, and each is the whole app: every page, the bar, the menu and the sign-in. The one you opened is marked **Chosen**; **Choose this look** takes another one.
+A Studio demo can have more than one look to start from, and each is the whole app: every page, the bar, the menu and the sign-in. The one you opened is marked **Chosen**; **Choose this look** takes another one.
 
 **3. Make it yours**
 Select **Start with this app**. On **Make it yours**, enter **Your app's name**, add **Your logo** (no logo yet? skip it and we make one from your name) and check **Your colour**, taken from your logo. The phone beside it shows your app as you go. Then select **Create my app**.
@@ -117,7 +117,7 @@ Guides: [Ready sections, templates and Studio's demos](/docs/studio-templates) a
 افتح عرضًا تجريبيًا من صفحة **شغلك إيه؟** أو من **مشروع جديد** في Yallapp Studio. في صفحة العرض، يشغّل الهاتف الأوسط التطبيق التجريبي الحقيقي. على الكمبيوتر يبدأ وحده، وعلى الهاتف اختر **جرّبه لايف**. ويفتحه **افتح التطبيق الحقيقي بالحجم الكامل** وحده، ويعطيك **جرّبه على موبايلك** رابط تنزيل العرض مع رقم ورمز لتسجيل الدخول.
 
 **2. اختر شكلًا**
-لكل عرض في Studio شكلان تبدأ منهما أو أكثر، وكلٌّ منها تطبيق كامل: كل الصفحات والشريط والقائمة وتسجيل الدخول. وعلى الشكل الذي فتحته كلمة **اخترته**، ويأخذ **اختار الشكل ده** شكلًا آخر.
+قد يكون لتجربة Studio أكثر من شكل تبدأ منه، وكلٌّ منها تطبيق كامل: كل الصفحات والشريط والقائمة وتسجيل الدخول. وعلى الشكل الذي فتحته كلمة **اخترته**، ويأخذ **اختار الشكل ده** شكلًا آخر.
 
 **3. اجعله لك**
 اختر **ابدأ بالتطبيق ده**. وفي **خلّيه بتاعك** أدخل **اسم تطبيقك**، وأضف **اللوجو بتاعك** (ليس لديك شعار بعد؟ تخطَّ هذه الخطوة ونصنع لك شعارًا من اسمك)، وراجع **لونك** المأخوذ من شعارك. ويعرض الهاتف المجاور تطبيقك أولًا بأول. ثم اختر **اعمل تطبيقي**.
@@ -134,7 +134,7 @@ Guides: [Ready sections, templates and Studio's demos](/docs/studio-templates) a
 Bir demoyu **İşletmeniz ne yapıyor?** sayfasından ya da Yallapp Studio'daki **Yeni proje**'den açın. Demonun sayfasında ortadaki telefon gerçek demo uygulamasını çalıştırır. Bilgisayarda kendiliğinden başlar; telefonda **Canlı deneyin**'i seçin. **Canlı uygulamayı tam boyutta açın** onu tek başına açar, **Telefonunuzda deneyin** ise giriş için bir numara ve kodla birlikte demonun indirme bağlantısını verir.
 
 **2. Bir görünüm seçin**
-Her Studio demosunda başlayabileceğiniz iki ya da daha fazla görünüm vardır ve her biri uygulamanın tamamıdır: her sayfa, çubuk, menü ve giriş. Açtığınız görünüm **Seçildi** olarak işaretlidir; **Bu görünümü seç** başka birini alır.
+Bir Studio demosunda başlayabileceğiniz birden fazla görünüm olabilir ve her biri uygulamanın tamamıdır: her sayfa, çubuk, menü ve giriş. Açtığınız görünüm **Seçildi** olarak işaretlidir; **Bu görünümü seç** başka birini alır.
 
 **3. Kendinize uyarlayın**
 **Bu uygulamayla başla**'yı seçin. **Kendinizin yapın** ekranında **Uygulamanızın adı**'nı girin, **Logonuz**'u ekleyin (henüz logonuz yok mu? geçin, adınızdan bir tane yaparız) ve logonuzdan alınan **Renginiz**'i kontrol edin. Yandaki telefon uygulamanızı siz ilerledikçe gösterir. Sonra **Uygulamamı oluştur**'u seçin.
@@ -640,7 +640,7 @@ Her Studio paketi gibi otomatik derlemesi olan paketlerde, uygulamanın kendisin
 
 Android imzalama anahtarınız şifreli saklanır ve asla değiştirilmez, çünkü Google Play'deki her güncelleme aynı anahtarı ister.
 
-Rehberler: [Bir güncelleme yayımlayın](/docs/updates) ve [Derlemeler ve indirmeler](/docs/builds).`,
+Rehberler: [Bir güncelleme yayınlayın](/docs/updates) ve [Derlemeler ve indirmeler](/docs/builds).`,
     },
   },
 
@@ -703,7 +703,7 @@ Guides: [Card payments with iyzico, Kashier, Fawaterk, Stripe or PayPal](/docs/c
       tr: `Evet, Stripe üzerinden: kartla ödemeleri kendi Stripe hesabınızla aldığınızda müşteriler Android'de Google Pay, iPhone'da Apple Pay ile ödeyebilir.
 
 **1. Stripe'ı bağlayın**
-**Ödemeler**'i açın ve Stripe'ı, sayfanın rehberinin gösterdiği gibi kendi anahtarlarınızla bağlayın: yayımlanabilir anahtar, gizli anahtar (ya da kısıtlı bir anahtar) ve webhook imzalama sırrı. Para doğrudan kendi Stripe hesabınıza gider; Yallapp pay almaz.
+**Ödemeler**'i açın ve Stripe'ı, sayfanın rehberinin gösterdiği gibi kendi anahtarlarınızla bağlayın: yayınlanabilir anahtar, gizli anahtar (ya da kısıtlı bir anahtar) ve webhook imzalama sırrı. Para doğrudan kendi Stripe hesabınıza gider; Yallapp pay almaz.
 
 **2. Bağlantıyı test et'i seçin**
 **Bağlantıyı test et**, anahtarlarınızı Stripe ile kontrol eder; Apple Pay ve Google Pay bununla ya da bir sonraki kartla ödemeyle kurulur. Ardından **Ödemeler**'deki özet, hazır olup olmadıklarını ya da neden henüz olmadıklarını sade bir dille söyler. Kısıtlı bir anahtar kullanıyorsanız ona Stripe'ta Payment method domains için yazma erişimi verin.

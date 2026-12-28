@@ -26,7 +26,7 @@ export const TR_SITE: SiteContentTranslation = {
     compareText: "Başka yerlerde genellikle sunulanlar ile her Yallapp uygulamasının yaptıkları yan yana.",
     stepsTitle: "Kayıttan uygulama mağazalarına {steps} adımda",
     plansTitle: "Her uygulama için bir paket",
-    plansText: "Android ile başlayın, hazır olduğunuzda iOS ekleyin; kendiniz uğraşmak istemezseniz uygulamalarınızı sizin için biz yayınlayalım.",
+    plansText: "Android ile başlayın, hazır olduğunuzda iOS ekleyin. Her pakette uygulamanızı kendi adınızla, sizin için biz yayınlarız.",
   },
   "contact-band": {
     title: "İşletmenizi müşterilerinizin cebine taşımaya hazır mısınız?",
@@ -151,7 +151,7 @@ export const TR_SITE: SiteContentTranslation = {
   pricing: {
     eyebrow: "Fiyatlar",
     title: "Her uygulama için bir paket",
-    intro: "Android ile başlayın, iOS'a geçin; hazır olduğunuzda yayını sizin için biz yapalım. Her uygulamanın kendi paketi vardır. Panelinizden kartla ödeyin ya da WhatsApp'tan ekibimizle ayarlayın.",
+    intro: "Android ile başlayın, iOS'a geçin; her pakette yayını sizin için biz yaparız. Her uygulamanın kendi paketi vardır. Panelinizden kartla ödeyin ya da WhatsApp'tan ekibimizle ayarlayın.",
   },
   faq: {
     eyebrow: "SSS",

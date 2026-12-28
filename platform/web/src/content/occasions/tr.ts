@@ -139,7 +139,7 @@ export const BLACK_FRIDAY_TR: OccasionText = {
       ],
       [
         "Oluşturun ve yayınlayın",
-        "Paketinizle, kurulum tamamlanınca uygulama oluşturulur. Adım adım rehberlerimizle kendiniz yayınlarsınız ya da bunu içeren paketlerde sizin yerinize biz yayınlarız: Google Play, App Store ve üç mağaza daha.",
+        "Paketinizle, kurulum tamamlanınca uygulama oluşturulur. Google Play'de ve paketinizde iOS uygulaması varsa App Store'da sizin yerinize biz yayınlarız. Samsung, Huawei ve Xiaomi'nin mağazalarında ise rehberlerimizle kendiniz yayınlarsınız.",
         "Bir derleme genellikle 15 ila 45 dakika sürer; mağaza incelemeleri genellikle birkaç gün",
       ],
     ],
@@ -167,7 +167,7 @@ export const BLACK_FRIDAY_TR: OccasionText = {
           ["Kendi adınızla Android ve iOS", "Uygulamanız adınızı, simgenizi, logonuzu, renklerinizi ve kendi paket adınızı taşır; kendi geliştirici hesaplarınızda yayınlanır. Android uygulaması her pakette, iOS uygulaması Growth ve üstünde ve bunu içeren Studio paketlerinde vardır."],
           ["İşinize özel yerel ekranlar", "Kurslar ve dersler, ürünler ve sepet, menüler ve siparişler, hizmetler ve boş saatler, ilanlar, biletler ve bağış kampanyaları için uygulamanın kendisinin çizdiği ayrı ekranlar vardır."],
           ["Tek kullanımlık kodla giriş", "Kullanıcılar telefon numaraları ve uygulamanızın adıyla WhatsApp'tan gönderdiğimiz bir kodla giriş yapar; hatırlanacak şifre yoktur. E-posta seçeneği de sunabilir, her kişinin kaç cihaz kullanabileceğini belirleyebilirsiniz."],
-          ["Açık ve koyu görünümünüz", "Üç şablon (Classic, Bold ve Minimal), altı yazı tipi, renkleriniz ve köşe biçimi, açık ve koyu mod. Growth ve üstündeki çevrimdışı mod, bağlantı yokken kullanıcıların en son gördüklerini gösterir."],
+          ["Açık ve koyu görünümünüz", "Üç şablon (Classic, Bold ve Minimal), yüzlerce ücretsiz yazı tipi ya da kendi yazı tipiniz, renkleriniz ve köşe biçimi, açık ve koyu mod. Growth ve üstündeki çevrimdışı mod, bağlantı yokken kullanıcıların en son gördüklerini gösterir."],
           ["Mağaza kurallarına uygun", "Uygulama içinden hesap silme, Apple ve Google inceleyicileri için sabit kodlu bir inceleme numarası ve App Store'un uygulama içi satın alımıyla satmadığınız sürece iOS'ta ücretli kurslar için satın alma düğmesi olmaması."],
         ],
       },
@@ -190,7 +190,7 @@ export const BLACK_FRIDAY_TR: OccasionText = {
           ["Yalnızca Studio'nun yaptığı projeler", "Kuryeleriyle teslimat şirketleri, birçok restorandan yemek teslimatı, çok satıcılı uygulamalar, yolculuklar ve canlı taksi, çok öğretmenli akademiler, okullar ve üniversiteler."],
           ["Ekibiniz için de bir uygulama", "Kuryeler ve sürücüler sizin adınızı taşıyan ikinci bir uygulamada, kuryeler isterse Yallapp'in onlar için yaptığı Yallapp Courier'da çalışır. Okulun öğretmenleri ve personeli bir personel uygulaması alır."],
           ["Ödemeden önce tasarlayın", "Bir proje oluşturun, tasarlayın ve bir paket seçmeden önce deneyin. Yayınlamak için Studio paketlerinden biri gerekir."],
-          ["Studio'nun kendi paketleri", "Her Studio paketinde düzenleyici, bildirimler, kartla ödeme, çevrimdışı mod, otomatik yeniden derleme, sohbet ve sadakat puanları vardır. iOS uygulaması, sizin yerinize yayınlama ve proje türleri paket paket seçilir."],
+          ["Studio'nun kendi paketleri", "Her Studio paketinde düzenleyici, bildirimler, kartla ödeme, çevrimdışı mod, otomatik yeniden derleme, sohbet ve sadakat puanları vardır; her yeni sürümü sizin yerinize biz yayınlarız. iOS uygulaması ve proje türleri pakete göre değişir."],
         ],
       },
       {
@@ -216,10 +216,10 @@ export const BLACK_FRIDAY_TR: OccasionText = {
         title: "Diller",
         text: "Farklı dilleri okuyan insanlar için tek bir uygulama.",
         items: [
-          ["Arapça ve Türkçe, sizin için çevrilmiş", "Her uygulama İngilizcedir. Yallapp uygulamanın kendi metinlerini Arapçaya ve Türkçeye çevirir; başka herhangi bir dil ekleyip kendiniz çevirebilirsiniz."],
+          ["Arapça ve Türkçe, sizin için çevrilmiş", "Uygulamanın kendi metinleri İngilizce, Arapça ve Türkçe hazırdır. Fransızca ya da Urduca gibi başka diller ekleyip kendiniz çevirebilirsiniz."],
           ["Sağdan sola", "Arapça, Farsça, İbranice ya da Urduca seçildiğinde uygulamanın tamamı sağdan sola döner: menüler, listeler, simgeler ve metinler."],
           ["Her dilde kendi metinleriniz", "Sayfalarınızı ve sekmelerinizi panelden çevirin ya da bir tablo dışa aktarıp doldurun ve geri içe aktarın."],
-          ["Pakete göre", "Starter'da bir dil, Growth'ta üç dil; Pro, Business ve Studio paketlerinde tüm diller."],
+          ["Pakete göre", "Uygulamanızın kaç dilde olabileceğini paketiniz belirler; her paketin sayısı fiyatlar sayfasında yazar."],
         ],
       },
       {
@@ -228,7 +228,7 @@ export const BLACK_FRIDAY_TR: OccasionText = {
         items: [
           ["Beş mağaza", "Google Play, App Store, Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps."],
           ["İhtiyacınız olan her dosya", "Android APK ve App Bundle, iOS derlemesi, imzalama anahtarınız ve mağaza simgeniz, görselleriniz ve metinleriniz."],
-          ["Siz yayınlarsınız ya da biz", "Starter ve Growth'ta adım adım rehberlerimizle kendiniz yayınlarsınız. Pro, Business ve bunu içeren Studio paketlerinde uygulamanızı ve her güncellemeyi sizin yerinize biz yayınlarız."],
+          ["Sizin yerinize biz yayınlarız", "Her pakette uygulamanızı ve her yeni sürümünü, kendi geliştirici hesaplarınızda sizin yerinize biz yayınlarız: Google Play'de ve paketinizde iOS uygulaması varsa App Store'da. Samsung, Huawei ve Xiaomi'nin mağazalarında ise adım adım rehberlerimizle kendiniz yayınlarsınız."],
           ["Kendi geliştirici hesaplarınız", "Google bir kerelik, Apple yıllık bir ücret alır; bu ücretler bize değil, onlara ödenir. Samsung, Huawei ve Xiaomi hesapları ücretsizdir."],
           ["Güvende tutulan anahtarlar", "Mağaza, ödeme ve imzalama anahtarları şifrelenir ve bir daha gösterilmez; kaydedilen Android imzalama anahtarı asla değiştirilmez, böylece uygulamanızı her zaman güncelleyebilirsiniz."],
         ],

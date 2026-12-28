@@ -39,7 +39,7 @@ export async function ResellersPage({ lang }: { lang: Lang }) {
   );
 
   return (
-    <MarketingPage lang={lang} eyebrow={w.eyebrow} title={w.title} intro={w.intro} aside={glance} trail={[{ name: w.trailName, path: "/resellers" }]}>
+    <MarketingPage lang={lang} eyebrow={w.eyebrow} title={w.title} intro={w.intro} aside={glance} trail={[{ name: w.trailName, path: "/resellers" }]} closingWords={w.closing}>
       <Section>
         <SectionTitle title={w.benefitsTitle} text={w.benefitsText} />
         <ul className="m-0 grid list-none gap-5 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]" data-resellers-benefits="">

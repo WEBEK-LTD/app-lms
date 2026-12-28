@@ -16,7 +16,6 @@ import { dayOf } from "@/lib/analytics/days";
 import { appZone } from "@/lib/analytics/zone";
 import { failedApiCheck } from "@/lib/app/api-check-notice";
 import { appLabel, licensePageName, usesPlugin } from "@/lib/app/label";
-import { wordsOf } from "@/lib/app/kinds";
 import { requireClient } from "@/lib/auth/session";
 import {
   buildOnly,
@@ -43,6 +42,7 @@ import { getPlans } from "@/lib/settings/platform";
 import { clientSeesFailureLog, failureExplanation, noMacRunner } from "@/lib/builds/failures";
 import { preflightChecks, renderCheck } from "@/lib/builds/preflight";
 import { preflightDeps } from "@/lib/builds/preflight-env";
+import { iphoneRuleOf } from "@/lib/store-billing/access";
 import { GoBackForm, RebuildForm, RetryBuildForm, RolloutButtons, StagedReleaseForm, StartBuildForm, VersionsForm } from "./start-build";
 import { APP_REVIEW_TEXT } from "@/lib/publishing/app-review-submit";
 import { versionsInUse } from "@/lib/builds/go-back";
@@ -283,7 +283,6 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
     const href = ours(`/docs/${article}`);
     return href ? [{ href, label }] : [];
   });
-  const iphoneRules = wordsOf(app).iphone;
   const store = await getStore();
   const plans = plansIn(text.lang, await getPlans(store));
   const builds = await store.listBuildsByApp(app.id, 50);
@@ -295,6 +294,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
   const effective = plansIn(text.lang, await effectivePlans(store));
   const plan = license ? currentPlanId(license, now) : null;
   const currentPlan = plan ? effective[plan] : null;
+  const iphoneRules = iphoneRuleOf(app, currentPlan);
   const autoPublish = currentPlan ? hasFeature(currentPlan, "auto_publish") : false;
   // 89.3 The versions people use (the app's statistics, last 7 days). 92.15 Counted from the app's visits: up to now, not up to last night's count.
   const zone = await appZone(store, app);

@@ -7360,6 +7360,10 @@ export interface SignupSource {
   /** The other website's host name (never the full address). */
   referrer: string | null;
   from: string | null;
+  /** 299.18 The plan pressed on the website, its period and an offer's code (lib/billing/chosen-plan.ts); absent when none was. */
+  plan?: string;
+  period?: string;
+  coupon?: string;
 }
 
 /**

@@ -15,7 +15,7 @@ export const SEARCH_TITLES: Readonly<Record<string, Partial<Record<Lang, string>
   "/compare/mobiloud": { en: "Yallapp vs MobiLoud: which app builder fits you", tr: "Yallapp ve MobiLoud: hangisi size uygun?" },
   "/demo/studio": { en: "Yallapp Studio demo: screens from real apps", ar: "تجربة Yallapp Studio: شاشات من تطبيقات حقيقية" },
   "/developers": { ar: "مرجع API للمطورين: كل نقاط الاتصال" },
-  "/docs": { en: "Documentation: set up and publish your app", ar: "الدليل: إعداد تطبيقك ونشره خطوة بخطوة", tr: "Belgeler: uygulamanızı kurun ve yayımlayın" },
+  "/docs": { en: "Documentation: set up and publish your app", ar: "الدليل: إعداد تطبيقك ونشره خطوة بخطوة", tr: "Belgeler: uygulamanızı kurun ve yayınlayın" },
   "/docs/account-and-support": { ar: "حسابك والدعم: تسجيل الدخول والمساعدة", tr: "Hesabınız ve destek: giriş, şifre ve yardım" },
   "/docs/analytics": { en: "Analytics: installs, visits and sales in your app", ar: "الإحصاءات: من يثبت تطبيقك وماذا يشاهد", tr: "Analiz: uygulamanızın kurulum ve kullanımı" },
   "/docs/app-links": { ar: "روابط تفتح تطبيقك على الشاشة المناسبة" },

@@ -59,12 +59,15 @@ export function MarketingPage({
   trail,
   hero,
   closing = "band",
+  closingWords,
   lang = DEFAULT_LANG,
 }: {
   /** 154 The page's own opening in place of the title band (it then has the page's h1), under a header in the night's colours. */
   hero?: ReactNode;
   /** 154 The closing band's look: the usual one, or centred in the night with a glow (`ContactBand` `look`). */
   closing?: "band" | "glow";
+  /** 299.8 The closing band's own words, for a page that speaks to someone else than a business that wants its app. */
+  closingWords?: { title: string; text: string };
   /** The page's place below the home page for search results; by default the one step from `current`, false for none. */
   trail?: { name: string; path: string }[] | false;
   /** 55 The page's language: its header, closing band and footer follow it. */
@@ -98,7 +101,7 @@ export function MarketingPage({
         </section>
         )}
         {children}
-        <ContactBand lang={lang} look={closing} />
+        <ContactBand lang={lang} look={closing} words={closingWords} />
       </main>
       <SiteFooter full lang={lang} />
     </div>
@@ -190,7 +193,7 @@ export async function ContactBand({
         <div className="flex flex-wrap gap-3">
           <WhatsAppLink
             lines={contact.lines}
-            className="flex h-[50px] items-center gap-2.5 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight"
+            className="flex min-h-[50px] items-center py-2 leading-snug gap-2.5 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight"
           >
             <WhatsAppMark size={20} />
             {m.talkWhatsApp}
@@ -198,7 +201,7 @@ export async function ContactBand({
           <AccountLink
             href={localePath(lang, "/sign-up")}
             signedIn={m.goToDashboard}
-            className="flex h-[50px] items-center rounded-xl border border-night-line px-[22px] text-base font-semibold text-white no-underline hover:border-ivory hover:text-white"
+            className="flex min-h-[50px] items-center py-2 leading-snug rounded-xl border border-night-muted/70 px-[22px] text-base font-semibold text-white no-underline hover:border-ivory hover:text-white"
           >
             {m.createAccount}
           </AccountLink>

@@ -139,7 +139,7 @@ export const BLACK_FRIDAY_EN: OccasionText = {
       ],
       [
         "Build and publish",
-        "With your plan, the app builds once the setup is complete. You publish it with our step-by-step guides, or we publish it for you on the plans that include it, on Google Play, the App Store and three more stores.",
+        "With your plan, the app builds once the setup is complete. We publish it for you on Google Play and, with the iOS app, on the App Store. In Samsung's, Huawei's and Xiaomi's stores you publish it yourself, with our guides.",
         "A build usually takes 15 to 45 minutes; the stores' reviews usually a few days",
       ],
     ],
@@ -167,7 +167,7 @@ export const BLACK_FRIDAY_EN: OccasionText = {
           ["Android and iOS, in your name", "Your app carries your name, icon, logo and colours, with your own package name and bundle ID, published under your own developer accounts. The Android app comes with every plan; the iOS app with Growth and up, and with the Studio plans that include it."],
           ["Native screens for your business", "Courses and lessons, products and the cart, menus and orders, services and free times, listings, tickets and campaigns each have screens of their own, drawn by the app itself."],
           ["Sign-in with a one-time code", "People sign in with their phone number and a code we send on WhatsApp in your app's name, so there's no password to remember. You can offer email too, and set how many devices each person may use."],
-          ["Your look, light and dark", "Three templates (Classic, Bold and Minimal), six fonts, your colours and corners, and light and dark mode. Offline mode, on Growth and up, shows what people last saw without a connection."],
+          ["Your look, light and dark", "Three templates (Classic, Bold and Minimal), hundreds of free fonts or your own, your colours and corners, and light and dark mode. Offline mode, on Growth and up, shows what people last saw without a connection."],
           ["The stores' rules, handled", "Account deletion in the app, a review number with a fixed code for Apple's and Google's reviewers, and on iOS no purchase button for paid courses unless you sell them through the App Store's in-app purchase."],
         ],
       },
@@ -190,7 +190,7 @@ export const BLACK_FRIDAY_EN: OccasionText = {
           ["Projects only Studio makes", "Delivery companies with their couriers, food delivery from many restaurants, multi-vendor apps, rides and live taxis, academies with many teachers, schools and universities."],
           ["An app for your team too", "Couriers and drivers work in a second app in your name, or couriers in Yallapp Courier, Yallapp's own app for them. A school's teachers and staff get a staff app."],
           ["Design before you pay", "Make a project, design it and try it before you choose a plan. Publishing needs one of Studio's plans."],
-          ["Studio's own plans", "Every Studio plan has the editor, notifications, card payments, offline mode, automatic rebuilds, chat and loyalty points. The iOS app, publishing for you and the kinds of project are chosen plan by plan."],
+          ["Studio's own plans", "Every Studio plan has the editor, notifications, card payments, offline mode, automatic rebuilds, chat and loyalty points, and we publish every new version for you. The iOS app and the kinds of project depend on the plan."],
         ],
       },
       {
@@ -216,10 +216,10 @@ export const BLACK_FRIDAY_EN: OccasionText = {
         title: "Languages",
         text: "One app for people who read different languages.",
         items: [
-          ["Arabic and Turkish, translated for you", "Every app is in English. Yallapp translates the app's own texts into Arabic and Turkish, and you can add any other language and translate it yourself."],
+          ["Arabic and Turkish, translated for you", "The app's own texts are ready in English, Arabic and Turkish. You can add other languages, such as French or Urdu, and translate them yourself."],
           ["Right to left", "In Arabic, Persian, Hebrew or Urdu, the whole app turns right to left: menus, lists, icons and text."],
           ["Your texts in each language", "Translate your pages and tabs in the dashboard, or export a spreadsheet, fill it in and import it back."],
-          ["By plan", "One language on Starter, three on Growth, and every language on Pro, Business and the Studio plans."],
+          ["By plan", "Your plan sets how many languages your app can have; the pricing page says how many each plan gives."],
         ],
       },
       {
@@ -228,7 +228,7 @@ export const BLACK_FRIDAY_EN: OccasionText = {
         items: [
           ["Five stores", "Google Play, the App Store, Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps."],
           ["Every file you need", "The Android APK and App Bundle, the iOS build, your signing key, and your store icon, graphics and texts."],
-          ["You publish, or we do", "On Starter and Growth you publish with our step-by-step guides. On Pro, Business and the Studio plans that include it, we publish your app and every update for you."],
+          ["We publish it for you", "On every plan we publish your app and every new version for you, in your own developer accounts: on Google Play and, when your plan has the iOS app, on the App Store. In Samsung's, Huawei's and Xiaomi's stores you publish it yourself, with our step-by-step guides."],
           ["Your own developer accounts", "Google charges a one-time fee and Apple a yearly one, paid to them, not to us. Samsung, Huawei and Xiaomi accounts are free."],
           ["Keys kept safe", "Store, payment and signing keys are encrypted and never shown again, and a saved Android signing key is never replaced, so you can always update your app."],
         ],

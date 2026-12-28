@@ -538,7 +538,7 @@ export function TemplatesOwners({ lang, w }: PageSectionProps) {
           <span className="mk-eyebrow">{w("designersEyebrow")}</span>
           <h2 className="mk-h2 text-[26px] md:text-[32px]">{w("designersTitle")}</h2>
           <p className="mk-lead m-0 md:text-base">{w("designersText")}</p>
-          <Link href="/designer/join" className="mk-btn mk-btn-ink self-start">
+          <Link href={`/designer/join?lang=${lang}`} className="mk-btn mk-btn-ink self-start">
             {w("designersButton")}
             <Icon name="arrow_forward" size={20} />
           </Link>

@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { newApp } from "@/lib/app/setup";
 import { DEFAULT_HOSTED_SETTINGS, type App } from "@/lib/data/types";
 import { dashboardTextFor } from "@/lib/dashboard-words";
+import { PLAN_INFO, type PlanInfo } from "@/lib/plans";
 import { accountDeletionUrl, readiness, readyToSubmit, type ReadyItem } from "@/lib/publishing/readiness";
+import { SOLD_ON_IPHONE } from "@/lib/store-billing/access";
 import { NOW } from "./helpers";
 
 const listing = { playCategory: "Education", appStoreCategory: "Education", contentRatingNotes: "Courses for adults. No ads.", reviewNotes: null };
@@ -91,6 +93,19 @@ describe("88.1 ready to submit", () => {
     const android = readiness({ ...base, app: { ...ready(), iphoneScreenshotIds: [] }, ios: false });
     expect(byKey(android).ios).toBeUndefined();
     expect(byKey(android).screenshots).toMatchObject({ state: "ok", text: "shotsOkAndroid" });
+  });
+
+  it("299.9 says what an academy sells on iPhone: nothing, or through the App Store once in-app purchases are on", () => {
+    const academy: App = { ...ready(), appType: "lms", connector: { kind: "courses" } as App["connector"] };
+    const rule = (app: App, plan: PlanInfo) => byKey(readiness({ ...base, app, plan })).ios!.values!.rule;
+    expect(rule(academy, PLAN_INFO.pro)).toMatch(/never shows buy buttons for paid courses/);
+    const selling = { ...academy, storeBilling: { enabled: true } } as App;
+    expect(rule(selling, PLAN_INFO.pro)).toBe(SOLD_ON_IPHONE);
+    // The plan has no in-app purchases (Starter): no buttons, whatever was switched on before.
+    expect(rule(selling, PLAN_INFO.starter)).toMatch(/never shows buy buttons for paid courses/);
+    // The dashboard has it in its three languages.
+    expect(dashboardTextFor("ar").k(SOLD_ON_IPHONE)).toMatch(/^قاعدة Apple: يبيع تطبيق iPhone/);
+    expect(dashboardTextFor("tr").k(SOLD_ON_IPHONE)).toMatch(/^Apple kuralı: iPhone uygulaması/);
   });
 
   it("has every text in English, Arabic and Turkish", () => {

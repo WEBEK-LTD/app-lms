@@ -321,7 +321,7 @@ export default async function ComplaintPage({ params, searchParams }: { params: 
   return (
     <div className="flex flex-col gap-6">
       <Link href="/dashboard/market/complaints" className="inline-flex items-center gap-1 text-sm font-semibold">
-        <Icon name="arrow_back" size={18} className="rtl:rotate-180" />
+        <Icon name="arrow_back" size={18} />
         {t("market.backToQueue")}
       </Link>
       <PageHeader title={t("market.complaint", { reference: complaintReference(c) })} description={c.text ? undefined : t(`market.r_${c.reason}` as DashKey)} />

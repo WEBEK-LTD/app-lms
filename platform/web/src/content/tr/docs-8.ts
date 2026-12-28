@@ -152,7 +152,7 @@ Uygulamanızı biz yayınladığımızda bu notları, Yayınlama sayfasındaki m
 
 Bu madde her zaman **Hazır**'dır. Kullanıcılar hesaplarını uygulamada, **Hesap › Ayarlar › Hesabı sil** bölümünden siler. Google Play'in Veri güvenliği formu, insanların uygulama olmadan hesaplarının silinmesini isteyebilecekleri bir web sayfası da ister. Yallapp uygulamanıza böyle bir sayfa verir: adresi bu maddenin altındadır ve /delete-account ile biter. Onu Veri güvenliği formuna kopyalayın.
 
-## iPhone'da fiyat yok
+## iPhone'da satın alma
 
 Bu madde, paketiniz iPhone uygulamasını içerdiğinde görünür ve her zaman **Hazır**'dır: iPhone uygulaması, uygulama türünüz için Apple'ın kuralına uyacak şekilde yapılmıştır. Bir akademide iPhone uygulaması ücretli kursları yalnızca [uygulama içi satın almayla](/docs/in-app-purchases) satar; o olmadan satın alma düğmesi göstermez, Android uygulamanız ise ödeme sayfanızı her zamanki gibi açar. Ücretsiz kayıt iki telefonda da çalışır. Mağazalar, etkinlikler ve bağışlar kendi kurallarına uyar; madde bunu açıkça yazar. Fiyatları ve satın alma bağlantılarını App Store açıklamanızdan ve ekran görüntülerinizden de uzak tutun.
 
@@ -331,7 +331,7 @@ Kendi API'nizdeki bir uygulama iki ayarı da o API'den alır: API'nizin \`/confi
 
 **Çökmesiz oturumlar**, son 30 günde çökmeden biten uygulama oturumlarının oranıdır. Bir oturum, uygulamanın açılışından itibaren bir kez çalışmasıdır. Sayılan oturum sayısı altında görünür. %99'un üstü iyidir.
 
-Rakamlar uygulamanın kendisinden gelir ve insanlar uygulamanızın Kararlılık sayfası eklendikten sonra derlenen bir sürümünü kullandıkça görünür: başlamak için yeni bir sürüm derleyip yayınlayın ([Bir güncelleme yayımlayın](/docs/updates)). O zamana kadar sayfa henüz veri olmadığını söyler.
+Rakamlar uygulamanın kendisinden gelir ve insanlar uygulamanızın Kararlılık sayfası eklendikten sonra derlenen bir sürümünü kullandıkça görünür: başlamak için yeni bir sürüm derleyip yayınlayın ([Bir güncelleme yayınlayın](/docs/updates)). O zamana kadar sayfa henüz veri olmadığını söyler.
 
 ## En sık sorunlar
 

@@ -170,7 +170,7 @@ export function DemoAppSection({ type, lang, ready, tinted, secondReady = false,
               <div className="flex flex-col gap-2.5">
                 <a
                   href={`/demo/download/${slug}`}
-                  className="flex h-[50px] items-center gap-2.5 self-start rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
+                  className="flex min-h-[50px] items-center py-2 leading-snug gap-2.5 self-start rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
                 >
                   <Icon name="android" size={22} />
                   {t.download}
@@ -213,7 +213,7 @@ export function DemoAppSection({ type, lang, ready, tinted, secondReady = false,
           ) : (
             <div className="flex flex-wrap items-center gap-3">
               <span
-                className="flex h-[50px] items-center gap-2.5 self-start rounded-xl border border-line-strong bg-white px-[22px] text-base font-bold text-muted"
+                className="flex min-h-[50px] items-center py-2 leading-snug gap-2.5 self-start rounded-xl border border-line-strong bg-white px-[22px] text-base font-bold text-muted"
                 aria-disabled="true"
               >
                 <Icon name="hourglass_top" size={22} />
@@ -306,7 +306,7 @@ export async function DemoIphone(props: PageSectionProps) {
       <SectionTitle title={w("title")} text={optionalText(props, "text")} />
       <WhatsAppLink
         lines={contact.lines}
-        className="flex h-[50px] items-center gap-2.5 self-start rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
+        className="flex min-h-[50px] items-center py-2 leading-snug gap-2.5 self-start rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
       >
         <Icon name="phone_iphone" size={20} />
         {w("button")}

@@ -20,6 +20,12 @@ export type ShownChoices = "both" | "12" | "lifetime";
 /** 299.8 A text for both choices, for a year alone, and for lifetime alone (the year's words when they are the same). */
 export type ByChoices = (both: string, year: string, lifetime?: string) => string;
 
+/** 299.8 The words for the choices shown (the page's, and its emails'). */
+export const byChoices =
+  (shown: ShownChoices): ByChoices =>
+  (both, year, lifetime = year) =>
+    shown === "both" ? both : shown === "12" ? year : lifetime;
+
 export interface NewYearText {
   /** Its name in links, the breadcrumb and the footer ("New Year"). */
   navName: string;
