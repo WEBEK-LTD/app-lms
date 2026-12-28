@@ -1092,7 +1092,7 @@
              "max_lines": 1
             },
             {
-             "id": "demo-48-lang",
+             "id": "language-switch",
              "type": "row",
              "width": 42,
              "height": 42,
@@ -1113,7 +1113,7 @@
              },
              "children": [
               {
-               "id": "demo-48-lang-0",
+               "id": "language-switch-0",
                "type": "icon",
                "color": "#FFFFFF",
                "icon": "language",
@@ -3223,7 +3223,7 @@
              "max_lines": 1
             },
             {
-             "id": "demo-48-lang",
+             "id": "language-switch",
              "type": "row",
              "width": 42,
              "height": 42,
@@ -3244,7 +3244,7 @@
              },
              "children": [
               {
-               "id": "demo-48-lang-0",
+               "id": "language-switch-0",
                "type": "icon",
                "color": "#FFFFFF",
                "icon": "language",
@@ -5356,7 +5356,7 @@
              "max_lines": 1
             },
             {
-             "id": "demo-48-lang",
+             "id": "language-switch",
              "type": "row",
              "width": 42,
              "height": 42,
@@ -5377,7 +5377,7 @@
              },
              "children": [
               {
-               "id": "demo-48-lang-0",
+               "id": "language-switch-0",
                "type": "icon",
                "color": "#FFFFFF",
                "icon": "language",
