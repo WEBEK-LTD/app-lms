@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
@@ -350,18 +352,23 @@ double oneScaleFor(
   TextScaler? textScaler,
 }) {
   final base = DefaultTextStyle.of(context).style;
-  var longest = 0.0;
-  for (final (text, style) in words) {
+  var scale = 1.0;
+  for (final (text, own) in words) {
+    final style = base.merge(own);
     final painter = TextPainter(
-      text: TextSpan(text: text, style: base.merge(style)),
+      text: TextSpan(text: text, style: style),
       textDirection: Directionality.of(context),
       textScaler: textScaler ?? MediaQuery.textScalerOf(context),
       maxLines: 1,
     )..layout();
-    if (painter.width > longest) longest = painter.width;
+    // The space between the letters stays as it is.
+    final spaces = (style.letterSpacing ?? 0) * text.characters.length;
+    if (painter.width > width) {
+      scale = math.min(scale, (width - spaces) / (painter.width - spaces));
+    }
     painter.dispose();
   }
-  return longest <= width ? 1 : (width / longest).clamp(0.8, 1.0);
+  return scale.clamp(0.8, 1.0);
 }
 
 /// The widest a column of text and cards gets on a tablet.

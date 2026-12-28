@@ -300,6 +300,20 @@ class _DayTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 299.15 All the days in one size, the widest name's ("Mon" and "Wed" were
+    // smaller than the rest): its room is the tab less its margin and edge.
+    return LayoutBuilder(
+      builder: (context, box) => _row(
+        context,
+        oneScaleFor(context, [
+          for (final day in days)
+            (chipWeekday(day), const TextStyle(fontSize: 12)),
+        ], box.maxWidth / days.length - 12),
+      ),
+    );
+  }
+
+  Widget _row(BuildContext context, double scale) {
     final p = context.palette;
     return Row(
       children: [
@@ -342,12 +356,15 @@ class _DayTabs extends StatelessWidget {
                             children: [
                               Text(
                                 chipWeekday(day),
-                                style: TextStyle(fontSize: 12, color: fg),
+                                style: TextStyle(
+                                  fontSize: 12 * scale,
+                                  color: fg,
+                                ),
                               ),
                               Text(
                                 '${day.day}',
                                 style: TextStyle(
-                                  fontSize: 17,
+                                  fontSize: 17 * scale,
                                   fontWeight: FontWeight.w700,
                                   color: fg,
                                 ),

@@ -15,6 +15,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/common.dart';
+import '../../shared/pages/content_blocks.dart' show pageClockProvider;
 import '../data/lms_providers.dart';
 import '../navigation.dart';
 import '../widgets/course_cards.dart';
@@ -308,7 +309,7 @@ class _ClassicHome extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    greeting(DateTime.now()),
+                    greeting(ref.watch(pageClockProvider)()),
                     style: TextStyle(fontSize: 14, color: p.textSecondary),
                   ),
                   const SizedBox(height: 2),

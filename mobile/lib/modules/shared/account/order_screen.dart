@@ -89,14 +89,16 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
             // 110 Where it is, and when it was placed.
             Row(
               children: [
-                Flexible(child: OrderStatusChip(order: order)),
-                const SizedBox(width: 12),
                 Expanded(
-                  child: Text(
-                    shortDate(order.createdAt),
-                    textAlign: TextAlign.end,
-                    style: TextStyle(fontSize: 13, color: p.textSecondary),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: OrderStatusChip(order: order),
                   ),
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  shortDate(order.createdAt),
+                  style: TextStyle(fontSize: 13, color: p.textSecondary),
                 ),
               ],
             ),
