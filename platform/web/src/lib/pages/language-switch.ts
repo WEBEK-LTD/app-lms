@@ -28,7 +28,8 @@ const opens = (node: StudioNode, screen: string) => node.action?.type === "scree
 
 /** The bag's disc with a globe in it: the look, the size and the colours the shop gave its header. */
 function languageDisc(bag: StudioNode): StudioNode {
-  const id = `${bag.id}-lang`;
+  // One on the page: the same id each time it is served.
+  const id = "language-switch";
   const action = { type: "screen", screen: "settings", flow: "language" } as const;
   if (bag.type === "icon") return { ...bag, id, icon: "language", action };
   return { ...bag, id, action, children: (bag.children ?? []).map((c, i) => (c.type === "icon" ? { ...c, id: `${id}-${i}`, icon: "language" } : { ...c, id: `${id}-${i}` })) };
