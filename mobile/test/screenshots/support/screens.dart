@@ -223,7 +223,9 @@ class Shot {
   /// Opens the app as the shot says; returns it, for [close].
   Future<TestApp> render(WidgetTester tester) async {
     final lightIcons = ValueNotifier(dark);
+    final lightGesture = ValueNotifier(dark);
     addTearDown(lightIcons.dispose);
+    addTearDown(lightGesture.dispose);
     usePhone(tester, size: size);
     // The Studio demos' texts in the app's language, as the API serves them.
     StudioDemo.language = language;
@@ -249,8 +251,21 @@ class Shot {
         'settings.language': language,
         ...preferences,
       },
-      wrap: (app) => withStatusBar(app, lightIcons: lightIcons),
-      overrides: overrides,
+      wrap: (app) => withStatusBar(
+        app,
+        lightIcons: lightIcons,
+        lightGesture: lightGesture,
+      ),
+      overrides: [
+        // 299.15 The greetings by the status bar's 9:41, unless the shot has
+        // a time of its own.
+        if (!overrides.any((o) => '$o'.startsWith('$pageClockProvider')))
+          pageClockProvider.overrideWithValue(() {
+            final now = DateTime.now();
+            return DateTime(now.year, now.month, now.day, 9, 41);
+          }),
+        ...overrides,
+      ],
       build: appName == null && build == null
           ? null
           : (b) {
@@ -276,6 +291,7 @@ class Shot {
     // Let ink, page transitions and fades finish.
     await tester.pump(const Duration(seconds: 1));
     lightIcons.value = appWantsLightStatusBar(tester);
+    lightGesture.value = await darkUnderGestureBar(tester);
     await tester.pump();
     expect(tester.takeException(), isNull, reason: name);
     return app;
@@ -544,6 +560,7 @@ final websiteShots = <Shot>[
     ),
     appType: AppType.events,
     template: AppTemplate.bold,
+    shadows: true,
   ),
   Shot(
     'events-ticket',
@@ -560,6 +577,7 @@ final websiteShots = <Shot>[
     appType: AppType.events,
     template: AppTemplate.bold,
     location: '/ticket/K7QM4XP2HD9W',
+    shadows: true,
   ),
   // Charity & donations, a client palette (29).
   Shot(
@@ -607,12 +625,17 @@ final websiteShots = <Shot>[
     api: DemoApi.delivery,
     appType: AppType.delivery,
     location: '/shipment/1',
+    mapTiles: true,
+    mapCenter: _sahmTrip,
+    mapAround: _sahmEnds,
   ),
   Shot(
     'delivery-courier',
     api: () => DemoApi.delivery(courier: true),
     appType: AppType.delivery,
     after: (tester, router) async => router.go('/courier'),
+    appName: 'Nile Express Courier',
+    build: _courierApp,
   ),
   // The website's delivery story, as Studio's delivery demo (Sahm Express):
   // sending, the parcel on the map, and the job waiting for Karim.
@@ -692,24 +715,30 @@ final websiteShots = <Shot>[
     api: DemoApi.food,
     appType: AppType.food,
     location: '/food-order/1',
+    mapTiles: true,
   ),
   Shot(
     'rides-where',
     api: DemoApi.rides,
     appType: AppType.rides,
     after: _whereTo,
+    mapTiles: true,
   ),
   Shot(
     'rides-ride',
     api: DemoApi.rides,
     appType: AppType.rides,
     location: '/ride/1',
+    mapTiles: true,
   ),
   Shot(
     'rides-driver',
     api: () => DemoApi.rides(driver: true),
     appType: AppType.rides,
     after: (tester, router) async => router.go('/driver'),
+    appName: 'Masar Rides Driver',
+    build: _driverApp,
+    mapTiles: true,
   ),
   // 110.5 More of Studio's demos: a live taxi app (Lamha Taxi), a school
   // (Nakhla School) and an academy with many teachers (Rawaq Academy).
@@ -721,6 +750,7 @@ final websiteShots = <Shot>[
     template: AppTemplate.bold,
     overrides: _atTahrir,
     mapTiles: true,
+    shadows: true,
   ),
   Shot(
     'taxi-ride',
@@ -731,16 +761,19 @@ final websiteShots = <Shot>[
     location: '/ride/1',
     overrides: _atTahrir,
     mapTiles: true,
+    shadows: true,
   ),
   Shot(
     'taxi-driver',
     api: () => DemoApi.taxi(driver: true),
-    appName: 'Lamha Taxi',
+    appName: 'Lamha Taxi Driver',
+    build: _driverApp,
     appType: AppType.rides,
     template: AppTemplate.bold,
     overrides: _atTahrir,
     mapTiles: true,
     after: (tester, router) async => router.go('/driver'),
+    shadows: true,
   ),
   // The website's rides story: Ahmed on board, sharing the ride, and
   // Hany's week (130.51 in Lamha Taxi's look A, as its drivers' app is).
@@ -753,6 +786,7 @@ final websiteShots = <Shot>[
     location: '/ride/1',
     overrides: _atTahrir,
     mapTiles: true,
+    shadows: true,
   ),
   Shot(
     'taxi-earnings',
@@ -819,6 +853,7 @@ final websiteShots = <Shot>[
     overrides: Zad.overrides,
     designPictures: true,
     prepare: StudioDemo.zad.prepare,
+    shadows: true,
   ),
   Shot(
     'zad-market',
@@ -830,6 +865,7 @@ final websiteShots = <Shot>[
     overrides: Zad.overrides,
     designPictures: true,
     prepare: StudioDemo.zad.prepare,
+    shadows: true,
   ),
   Shot(
     'zad-tracking',
@@ -843,6 +879,7 @@ final websiteShots = <Shot>[
     prepare: StudioDemo.zad.prepare,
     mapTiles: true,
     mapCenter: (lat: 30.0548, lng: 31.2195),
+    shadows: true,
   ),
   Shot(
     'teachers-list',
@@ -873,6 +910,7 @@ final websiteShots = <Shot>[
         appType: AppType.lms,
         prepare: preparePremiumAcademy,
         overrides: premiumAcademyOverrides,
+        shadows: true,
       ),
   // 123 The premium academy's demo, Ufuq Academy (its story page too).
   for (final (name, location) in [
@@ -896,6 +934,7 @@ final websiteShots = <Shot>[
       appType: AppType.lms,
       prepare: preparePremiumAcademy,
       overrides: premiumAcademyOverrides,
+      shadows: true,
       preferences: name == 'premium-cart'
           ? const {'lms.course_cart': '[1,3]'}
           : const {},
@@ -1086,6 +1125,7 @@ final websiteShots = <Shot>[
       await TestApp.settle(tester, 20);
       await _whereTo(tester, router);
     },
+    mapTiles: true,
   ),
   Shot(
     'masar-driver',
@@ -1097,6 +1137,7 @@ final websiteShots = <Shot>[
     prepare: StudioDemo.masar.prepare,
     shadows: true,
     after: (tester, router) async => router.go('/driver'),
+    mapTiles: true,
   ),
   // Lamha Taxi opens on its live map, the free taxis around the rider.
   Shot(
@@ -1144,6 +1185,7 @@ final websiteShots = <Shot>[
     appType: AppType.school,
     prepare: StudioDemo.nakhla.prepare,
     overrides: _nakhlaMorning,
+    shadows: true,
   ),
   // 130.13–130.18 The Signature looks' homes, by day and by night.
   for (final (name, look) in [
@@ -1271,6 +1313,7 @@ final websiteShots = <Shot>[
     appType: AppType.school,
     prepare: StudioDemo.nakhla.prepare,
     after: (tester, router) async => router.go('/parent'),
+    shadows: true,
   ),
   Shot(
     'nakhla-classroom',
@@ -1279,6 +1322,7 @@ final websiteShots = <Shot>[
     appType: AppType.school,
     prepare: StudioDemo.nakhla.prepare,
     location: '/classroom/class/2/attendance',
+    shadows: true,
   ),
   Shot(
     'rawaq-home',
@@ -1286,6 +1330,7 @@ final websiteShots = <Shot>[
     appName: 'Rawaq Academy',
     appType: AppType.lms,
     prepare: (tester) => StudioDemo.rawaq.prepare(tester, rawaqPhotos),
+    shadows: true,
   ),
   Shot(
     'rawaq-teacher',
@@ -1294,6 +1339,7 @@ final websiteShots = <Shot>[
     appType: AppType.lms,
     prepare: (tester) => StudioDemo.rawaq.prepare(tester, rawaqPhotos),
     location: '/teachers/1',
+    shadows: true,
   ),
   Shot(
     'rawaq-desk',
@@ -1302,6 +1348,7 @@ final websiteShots = <Shot>[
     appType: AppType.lms,
     prepare: (tester) => StudioDemo.rawaq.prepare(tester, rawaqPhotos),
     after: (tester, router) async => router.go('/teacher-desk'),
+    shadows: true,
   ),
   // 126 Safra, Studio's travel demo: its home, a hotel and the trip.
   Shot(
@@ -1310,6 +1357,7 @@ final websiteShots = <Shot>[
     appName: 'Safra',
     appType: AppType.travel,
     prepare: prepareSafra,
+    shadows: true,
   ),
   Shot(
     'safra-hotel',
@@ -1318,6 +1366,7 @@ final websiteShots = <Shot>[
     appType: AppType.travel,
     prepare: prepareSafra,
     location: '/travel/hotel/1',
+    shadows: true,
   ),
   Shot(
     'safra-trip',
@@ -1326,6 +1375,7 @@ final websiteShots = <Shot>[
     appType: AppType.travel,
     prepare: prepareSafra,
     after: (tester, router) async => router.go('/trips'),
+    shadows: true,
   ),
 ];
 

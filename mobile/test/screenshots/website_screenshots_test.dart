@@ -42,7 +42,7 @@ void main() {
           expect(await goldenFileComparator.compare(png!, file), isTrue);
         }
       });
-      if (shot.mapTiles) await Shot.close(app, tester);
+      await Shot.close(app, tester);
       debugDisableShadows = true;
     });
   }

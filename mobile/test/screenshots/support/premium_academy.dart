@@ -41,9 +41,10 @@ String get _base => RegExp(r'^https?://[^/]+')
     .firstMatch((_demo['screens'] as Map)['sign_in']['image_url'] as String)!
     .group(0)!;
 
-/// When the pictures were taken: 128.8 a Thursday evening in November,
-/// before Sara's live class at 19:30.
-final premiumAcademyNow = DateTime(2026, 11, 12, 18, 10);
+/// When the pictures were taken: 128.8 a Thursday in November, the day of
+/// Sara's live class at 19:30; 299.15 at the status bar's 9:41.
+final premiumAcademyNow = DateTime(2026, 11, 12, 9, 41);
+final _liveAt = DateTime(2026, 11, 12, 19, 30);
 
 /// 128.8 Each course's photo (the academy story's, platform/web/public/
 /// stories/academy), by its ID in the academy's demo API, as Ufuq
@@ -172,12 +173,9 @@ DemoApi premiumAcademyApi({
     {
       ...liveSessionJson(),
       'title': 'Content marketing',
-      'starts_at': premiumAcademyNow
-          .add(const Duration(hours: 1, minutes: 20))
-          .toUtc()
-          .toIso8601String(),
-      'ends_at': premiumAcademyNow
-          .add(const Duration(hours: 2, minutes: 20))
+      'starts_at': _liveAt.toUtc().toIso8601String(),
+      'ends_at': _liveAt
+          .add(const Duration(hours: 1))
           .toUtc()
           .toIso8601String(),
     },

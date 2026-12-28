@@ -536,8 +536,9 @@ void main() {
   for (final shot in _website) {
     testWidgets(shot.name, skip: !_screens || !photosReady, (tester) async {
       debugDisableShadows = false;
-      await shot.render(tester);
+      final app = await shot.render(tester);
       await _write(tester, _out, shot.name);
+      await Shot.close(app, tester);
       debugDisableShadows = true;
     });
   }

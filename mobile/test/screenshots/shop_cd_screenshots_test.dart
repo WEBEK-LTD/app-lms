@@ -507,7 +507,7 @@ void main() {
   for (final pic in pics) {
     testWidgets(pic.name, skip: _out.isEmpty, (tester) async {
       debugDisableShadows = false;
-      await pic.shot.render(tester);
+      final app = await pic.shot.render(tester);
       final boundary = tester.renderObject<RenderRepaintBoundary>(
         find.byKey(shotKey),
       );
@@ -524,6 +524,7 @@ void main() {
             File('$_out/${pic.site ? 'site/' : ''}${pic.name}.png')
                 .writeAsBytes(png!),
       );
+      await Shot.close(app, tester);
       debugDisableShadows = true;
     });
   }
