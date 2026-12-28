@@ -245,7 +245,7 @@ describe("293 each card says a thing once", () => {
       "20 Studio pages per project",
       "Android and iOS",
       "Multi-vendor apps: restaurants, supermarkets and stores",
-      "Ride hailing",
+      "Rides and taxis",
       "Academies with many teachers",
       "Motion in the editor",
       "Pages saved as your own templates",
