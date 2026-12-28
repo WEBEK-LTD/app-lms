@@ -6,7 +6,7 @@ import { Icon } from "@/components/icon";
 import { CheckList, Comparison, MoreLink, Section, SectionTitle } from "@/components/marketing";
 import { getSiteContent } from "@/lib/content/get";
 import { capitalise } from "@/lib/seo-bot/text";
-import { STUDIO_SOLUTIONS } from "@/lib/marketing";
+import { screenFor, screensFor, STUDIO_SOLUTIONS } from "@/lib/marketing";
 import { allSolutionsFor, comparisonFor, screenAltFor, solutionFor, solutionsFor, studioOnlyText } from "@/lib/marketing-lang";
 import { fillItem } from "@/lib/site-editor/templates";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
@@ -59,7 +59,7 @@ export function SolutionsKinds({ lang, w, v }: PageSectionProps) {
           </Link>
         </div>
         <div className="flex min-w-0 flex-[1_1_300px] flex-wrap justify-center gap-5">
-          {s.screens.slice(0, 2).map((screen) => (
+          {screensFor(s.screens, lang).slice(0, 2).map((screen) => (
             <DeviceFrame key={screen} screen={screen} size="sm" alt={alt[screen]} />
           ))}
         </div>
@@ -127,7 +127,8 @@ export async function SolutionTitle(props: PageSectionProps) {
   const alt = screenAltFor(props.lang);
   const words: Record<string, string> = titleWords(text);
   const word = (field: string) => words[field] ?? "";
-  return <PageTitleBand w={word} v={word} aside={<DeviceFrame screen={s.screens[0]!} size="lg" alt={alt[s.screens[0]!]} priority />} />;
+  const screen = screenFor(s.screens[0]!, props.lang);
+  return <PageTitleBand w={word} v={word} aside={<DeviceFrame screen={screen} size="lg" alt={alt[screen]} priority />} />;
 }
 
 /** The Studio story page that tells this kind's day, if there is one. */
@@ -243,7 +244,7 @@ export async function SolutionInApp(props: PageSectionProps) {
           </div>
         </div>
         <div className="flex min-w-0 flex-[1_1_300px] flex-wrap justify-center gap-5">
-          {s.screens.slice(1).map((screen) => (
+          {screensFor(s.screens, props.lang).slice(1).map((screen) => (
             <DeviceFrame key={screen} screen={screen} size="sm" alt={alt[screen]} />
           ))}
         </div>
@@ -283,7 +284,7 @@ export async function SolutionShowroomTemplates(props: PageSectionProps) {
       <SectionTitle title={t.showroomLooksTitle} text={t.showroomLooksText} />
       {/* The five in one row on a computer. */}
       <div className="grid gap-8 [grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))]">
-        {SHOWROOM_TEMPLATES.map((tpl) => (
+        {SHOWROOM_TEMPLATES.map((tpl) => ({ ...tpl, screen: screenFor(tpl.screen, props.lang) })).map((tpl) => (
           <div key={tpl.screen} className="flex flex-col items-center gap-4 text-center">
             <DeviceFrame screen={tpl.screen} size="sm" alt={alt[tpl.screen]} />
             <div className="flex max-w-[260px] flex-col gap-1">

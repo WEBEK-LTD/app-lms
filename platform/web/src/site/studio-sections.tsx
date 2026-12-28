@@ -97,7 +97,7 @@ export function StudioEditor(props: PageSectionProps) {
         </Link>
       </div>
       <SectionTitle title={w("title")} text={optionalText(props, "text")} />
-      <BrowserFrame screen="studio-editor" path={DASHBOARD_PATHS["studio-editor"]} alt={alt["studio-editor"]} />
+      <BrowserFrame screen="studio-editor" lang={lang} path={DASHBOARD_PATHS["studio-editor"]} alt={alt["studio-editor"]} />
       <div className="flex flex-col gap-5">
         <h3 className="m-0 text-xl font-bold">{w("elementsTitle")}</h3>
         <ul className="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))]">

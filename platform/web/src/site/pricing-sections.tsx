@@ -21,7 +21,7 @@ import { WhatsAppLink } from "@/components/whatsapp-link";
 import { visitorPriceView } from "@/lib/billing/display";
 import { planFor, screenAltFor } from "@/lib/marketing-lang";
 import { comparisonRowsFor } from "@/lib/plan-rows";
-import { screenSrc, type AppScreen } from "@/lib/marketing";
+import { dashboardSrc, screenFor, screenSrc, type AppScreen } from "@/lib/marketing";
 import { formatMessage, formatNumber, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
@@ -148,6 +148,7 @@ function ProductChoice({
   const p = messagesFor(lang).pricing;
   const look = PRODUCT[product];
   const alt = screenAltFor(lang);
+  const [back, front] = [screenFor(look.fan[0], lang), screenFor(look.fan[1], lang)];
   return (
     <article aria-labelledby={`product-${product}`} data-product={product} className={`pr-prod is-${product}`}>
       <div className="pr-prod-text">
@@ -183,8 +184,8 @@ function ProductChoice({
         </div>
       </div>
       <div className="pr-fan">
-        <Phone screen={look.fan[0]} alt={alt[look.fan[0]]} className="pr-p1" />
-        <Phone screen={look.fan[1]} alt={alt[look.fan[1]]} className="pr-p2" priority />
+        <Phone screen={back} alt={alt[back]} className="pr-p1" />
+        <Phone screen={front} alt={alt[front]} className="pr-p2" priority />
       </div>
     </article>
   );
@@ -255,12 +256,12 @@ function ProductDetail({
           <>
             {/* The real Studio editor. */}
             <div className="pr-editor">
-              <Image src="/screens/studio-editor.png" alt={alt["studio-editor"]} width={1920} height={1200} sizes="(max-width: 1100px) 76vw, 420px" />
+              <Image src={dashboardSrc("studio-editor", lang)} alt={alt["studio-editor"]} width={1920} height={1200} sizes="(max-width: 1100px) 76vw, 420px" />
             </div>
             <Phone screen={look.detail[0]!} alt={alt[look.detail[0]!]} className="pr-media-phone" />
           </>
         ) : (
-          look.detail.map((screen) => <Phone key={screen} screen={screen} alt={alt[screen]} />)
+          look.detail.map((screen) => screenFor(screen, lang)).map((screen) => <Phone key={screen} screen={screen} alt={alt[screen]} />)
         )}
       </div>
       <div className="pr-about-body">

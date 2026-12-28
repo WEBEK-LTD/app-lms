@@ -460,7 +460,7 @@ test("103R the Studio demo has its own page; the regular demo stays as it is", a
     "studio-home",
     "studio-project",
   ]) {
-    await expect(page.locator(`main img[src*="${screen}.png"]`).first()).toBeVisible();
+    await expect(page.locator(`main img[src*="${screen}.${/^studio-(editor|home|project)$/.test(screen) ? "webp" : "png"}"]`).first()).toBeVisible();
   }
   // 124.7 None of the pictures drawn with the app's plain defaults; 130.49 nor the café's.
   for (const screen of ["studio-cafe-home", "studio-cafe-home-dark", "food-restaurants", "food-menu", "food-order", "rides-where", "rides-ride", "rides-driver", "taxi-map", "taxi-ride", "taxi-driver", "school-today", "school-homework", "school-classroom", "teachers-list", "teachers-teacher", "teachers-desk", "sahm-send", "sahm-shipment", "sahm-courier"]) {

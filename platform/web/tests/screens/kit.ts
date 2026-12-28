@@ -70,25 +70,32 @@ export async function signUp(browser: Browser, lang: Lang, account: Account, ip:
   return page;
 }
 
-/** The team's side: the account's plan (the App editor's apps), then each Studio project's own. */
-export async function activate(browser: Browser, account: Account, plan: string, projects: readonly string[] = []): Promise<void> {
-  const admin = await signedIn(browser, "203.0.113.199", E2E.adminEmail, E2E.adminPassword);
-  await admin.goto(`/admin?q=${encodeURIComponent(account.email)}`);
-  await admin.getByRole("link", { name: `Activate ${account.name}` }).click();
-  const panel = admin.getByRole("complementary");
-  await panel.getByLabel("Plan").selectOption(plan);
-  await panel.getByRole("button", { name: "Activate & send license" }).click();
-  await expect(admin.getByRole("status")).toContainText("Activated");
-  for (const project of projects) {
-    await admin.goto(`/admin/clients?q=${encodeURIComponent(account.email)}`);
-    await admin.getByRole("link", { name: account.name, exact: true }).click();
-    await admin.waitForURL(/\/admin\/clients\/[0-9a-f-]{36}$/);
-    const own = admin.getByRole("region", { name: project, exact: true }).getByRole("region", { name: "Plan and license" });
-    await own.getByLabel("Plan").selectOption("studio_1");
-    await own.getByRole("button", { name: "Activate & send license" }).click();
+/** The team's own page, signed in once: many sign-ins of one account in a few minutes are refused. */
+let team: Promise<Page> | null = null;
+
+/** The team's side: the plan of the account's app, or of each of its Studio projects named here. */
+export async function activate(browser: Browser, account: Account, chosen: { plan: string } | { projects: Readonly<Record<string, string>> }): Promise<void> {
+  const admin = await (team ??= signedIn(browser, "203.0.113.199", E2E.adminEmail, E2E.adminPassword));
+  admin.setDefaultTimeout(30_000);
+  if ("plan" in chosen) {
+    await admin.goto(`/admin?q=${encodeURIComponent(account.email)}`);
+    await admin.getByRole("link", { name: `Activate ${account.name}` }).click();
+    const panel = admin.getByRole("complementary");
+    await panel.getByLabel("Plan").selectOption(chosen.plan);
+    await panel.getByRole("button", { name: "Activate & send license" }).click();
     await expect(admin.getByRole("status")).toContainText("Activated");
+  } else {
+    for (const [project, plan] of Object.entries(chosen.projects)) {
+      await admin.goto(`/admin/clients?q=${encodeURIComponent(account.email)}`);
+      await admin.getByRole("link", { name: account.name, exact: true }).click();
+      await admin.waitForURL(/\/admin\/clients\/[0-9a-f-]{36}$/);
+      await admin.locator("[data-app-tile]").filter({ hasText: project }).click();
+      const own = admin.locator("[data-app-panel]:visible").getByRole("region", { name: "Plan and license" });
+      await own.getByLabel("Plan").selectOption(plan);
+      await own.getByRole("button", { name: "Activate & send license" }).click();
+      await expect(admin.getByRole("status")).toContainText("Activated");
+    }
   }
-  await admin.context().close();
 }
 
 /** An app made from a demo (`store`, `furniture?look=b`), as "Make it yours" makes it, its first steps put away. */
@@ -103,11 +110,68 @@ export async function makeApp(page: Page, lang: Lang, demo: string, name: string
   await expect(page.getByRole("button", { name: t("start.first.hide") })).toHaveCount(0);
 }
 
+export interface Product {
+  /** The demo's product it replaces, by its name there. */
+  sample: string;
+  name: string;
+  description: string;
+  price?: string;
+  sale?: string;
+  /** Its photo, one of public/flower-photos; missing: the demo's stays. */
+  photo?: string;
+}
+
+/** The demo's products made the shop's own: their names, words, prices and photos. */
+export async function ownProducts(page: Page, lang: Lang, products: readonly Product[]): Promise<void> {
+  for (const product of products) {
+    await page.goto("/dashboard/catalog");
+    await page.getByRole("button", { name: new RegExp(`^${product.sample}`) }).first().click();
+    const edit = page.locator('a[href*="/catalog/"]');
+    const address = () => edit.evaluateAll((links) => links.map((a) => a.getAttribute("href")!).find((h) => /\/catalog\/\d+$/.test(h)) ?? null);
+    await expect.poll(address).not.toBeNull();
+    await page.goto((await address())!);
+    const form = page.locator("form").filter({ has: page.locator('input[name="price"]') });
+    await form.locator('input[name="name"]').fill(product.name);
+    await form.locator('textarea[name="description"]').fill(product.description);
+    if (product.price) {
+      await form.locator('input[name="price"]').fill(product.price);
+      await form.locator('input[name="salePrice"]').fill(product.sale ?? "");
+    }
+    if (product.photo) {
+      const old = await form.locator("[data-photo]").count();
+      for (let n = 1; n <= old; n++) await form.getByRole("button", { name: say(lang)("manage.photoRemove", { n }), exact: true }).click();
+      await form.locator('input[name="images"]').setInputFiles(path.resolve(__dirname, `../../public/flower-photos/${product.photo}.jpg`));
+    }
+    await form.locator('button[type="submit"]').last().click();
+    await page.waitForURL((url) => /\/catalog$/.test(url.pathname));
+  }
+}
+
+/** The number, email and fixed code the stores' reviewers sign in with, on the app's sign-in page: Studio's checklist waits for them. */
+export async function reviewAccount(page: Page, lang: Lang, account: Account, pages: "/dashboard" | "/studio/project"): Promise<void> {
+  await page.goto(`${pages}/app-sign-in`);
+  await page.locator('details[data-fold="rules"] > summary').click();
+  const form = page.locator("form").filter({ has: page.locator('[name="reviewCode"]') });
+  await form.locator('[name="reviewPhone"]').fill(account.phone);
+  await form.locator('[name="reviewEmail"]').fill("review@yallapp.com.tr");
+  await form.locator('[name="reviewCode"]').fill("204816");
+  await form.getByRole("button", { name: say(lang)("common.save"), exact: true }).click();
+  await expect(form.getByRole("status").first()).toBeVisible();
+}
+
+/** What is left of the demo's things goes, as an owner clears them once the shop's own are in: no build starts with any. */
+export async function removeSamples(page: Page, lang: Lang, overview: "/dashboard" | "/studio/project"): Promise<void> {
+  await page.goto(overview);
+  await page.getByRole("button", { name: say(lang)("samples.removeEverything") }).click();
+  await page.waitForURL(/samplesRemoved/);
+}
+
 /** Every picture in sight loaded, and every font. */
 async function drawn(page: Page): Promise<void> {
-  await page.waitForLoadState("networkidle");
+  // The app preview goes on asking for its data: idle or not, what is in sight is checked below.
+  await page.waitForLoadState("networkidle", { timeout: 8_000 }).catch(() => undefined);
   await page.evaluate(() => document.fonts.ready);
-  const failed = await page.evaluate(() => [...document.fonts].filter((font) => font.status === "error").map((font) => font.family));
+  const failed = await page.evaluate(() => [...document.fonts].filter((font) => font.status === "error" && !font.family.endsWith("Fallback")).map((font) => font.family));
   expect(failed, "fonts that did not load").toEqual([]);
   await expect
     .poll(() => page.evaluate(() => [...document.images].filter((img) => img.getBoundingClientRect().height > 0 && img.loading !== "lazy" && !(img.complete && img.naturalWidth > 0)).map((img) => img.src)), { timeout: 20_000 })
