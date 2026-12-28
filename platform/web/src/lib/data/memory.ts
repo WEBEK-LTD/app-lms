@@ -38,6 +38,8 @@ import { newId } from "../crypto/tokens";
 import { SAMPLE_RIDER_NAME } from "../rides/sample";
 import { membershipActive, membershipFreezeSet, membershipToUse } from "../bookings/memberships";
 import type { AnalyticsDailyRecord, AnalyticsDailyRow, AnalyticsEventRow, AnalyticsMetric } from "../analytics/types";
+import { keptPaymentFact, paymentFact, type AppFact, type BuildFact, type ClientFact, type CommissionFact, type CrashRuns, type MailHour, type MailTotals, type NoticeMailHour, type PaymentFact, type ProductDayCounts, type PublishingFact, type UsageByApp, type UsageByDay, type UsageByKey, type UsageQuery } from "./business-types";
+import { websiteOf } from "../app/website";
 import type { AppAuthKey, AppLayoutRecord, AppLayoutVersion, AppLayoutVersionSummary, OwnFont, PendingPayment, SavedSection, StudioTemplate, StudioDesign, StoreProduct, StorePurchaseRecord, StorePurchaseEvent, StoreBillingItem, BillingSession } from "./types";
 import type { CampaignSend, HostedCart, HostedOrderWatch, NotificationCampaign, NotificationCampaignPatch, NotificationCampaignStatus } from "./types";
 import type { LoyaltyEntry, LoyaltyReason } from "./types";
@@ -9728,6 +9730,187 @@ export class MemoryStore implements DataStore {
       .sort((a, b) => a.day.localeCompare(b.day));
   }
 
+  // 300 Admin › Analytics, the business
+  async listPaymentFacts(input: { startedSince: Date }): Promise<PaymentFact[]> {
+    const rows = [...this.planPayments.values()].filter((p) => !p.deletedAt && ((p.status === "paid" && p.paidAt) || p.createdAt.getTime() >= input.startedSince.getTime()));
+    const kept = [...this.keptBilling.values()].filter((r) => r.status === "paid" && r.paidAt && !this.planPayments.has(r.id)).map(keptPaymentFact);
+    return clone([...rows.map(paymentFact), ...kept.filter((r): r is PaymentFact => r !== null)]);
+  }
+
+  async listProductDayCounts(input: { from: string; to: string }): Promise<ProductDayCounts[]> {
+    return (await this.listProductDays(input.from)).filter((d) => d.day <= input.to).map(({ activeClientIds: _ids, ...counts }) => (void _ids, counts));
+  }
+
+  async listProductDaysOn(days: string[]): Promise<ProductDay[]> {
+    return (await this.listProductDays("")).filter((d) => days.includes(d.day));
+  }
+
+  async listClientFacts(): Promise<ClientFact[]> {
+    return [...this.clients.values()]
+      .flatMap((c) => {
+        const user = this.users.get(c.userId);
+        return user ? [{ id: c.id, name: user.name, country: c.country ?? null, status: c.status, agencyId: c.agencyId ?? null, createdAt: c.createdAt, language: user.language ?? null, lastSignInAt: user.lastSignInAt }] : [];
+      })
+      .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id))
+      .map(clone);
+  }
+
+  async listAppFacts(): Promise<AppFact[]> {
+    return [...this.apps.values()]
+      .filter((a) => !a.deletedAt)
+      .map((a): AppFact => ({
+        id: a.id,
+        clientId: a.clientId,
+        name: a.appName?.trim() ?? "",
+        appType: a.appType,
+        vertical: a.vertical ?? null,
+        section: a.section ?? "regular",
+        website: websiteOf(a),
+        template: a.template,
+        design: a.design ?? null,
+        publishingMode: a.publishingMode,
+        demo: a.demo ?? false,
+        createdAt: a.createdAt,
+      }))
+      .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id))
+      .map(clone);
+  }
+
+  async listBuildFacts(since: Date): Promise<BuildFact[]> {
+    return [...this.builds.values()]
+      .filter((b) => b.createdAt.getTime() >= since.getTime())
+      .map((b): BuildFact => ({
+        id: b.id,
+        clientId: b.clientId,
+        appId: b.appId,
+        variant: b.variant ?? "app",
+        status: b.status,
+        stages: b.stages,
+        autoPublish: b.autoPublish,
+        byRelease: b.release?.cause === "app_release",
+        rebuild: b.rebuildOf !== null && b.rebuildOf !== undefined,
+        only: b.release?.only ?? null,
+        failure: b.failure ? { code: b.failure.code, stage: b.failure.stage ?? null } : null,
+        createdAt: b.createdAt,
+        startedAt: b.startedAt,
+        finishedAt: b.finishedAt,
+      }))
+      .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id))
+      .map(clone);
+  }
+
+  async listPublishingFacts(): Promise<PublishingFact[]> {
+    return [...this.publishingRequests.values()]
+      .filter((r) => this.apps.has(r.appId))
+      .map((r): PublishingFact => {
+        const stores: PublishingFact["stores"] = {};
+        for (const store of ["android", "ios", "galaxy", "huawei", "xiaomi"] as const) {
+          const track = r[store];
+          if (track) stores[store] = { status: track.status, updatedAt: track.updatedAt };
+        }
+        return { appId: r.appId, clientId: r.clientId, mode: r.mode, requestedAt: r.requestedAt, stores };
+      })
+      .sort((a, b) => a.appId.localeCompare(b.appId))
+      .map(clone);
+  }
+
+  async listCommissionFacts(since: Date): Promise<CommissionFact[]> {
+    return this.marketplaceSales()
+      .filter((o) => o.paidAt!.getTime() >= since.getTime())
+      .map((o) => clone({ appId: o.appId, commissionCents: o.commissionCents!, totalCents: o.totalCents, currency: o.currency, status: o.status, paidAt: o.paidAt! }))
+      .sort((a, b) => a.paidAt.getTime() - b.paidAt.getTime());
+  }
+
+  private usageRows(query: UsageQuery) {
+    const apps = new Set(query.appIds);
+    return [...this.analyticsDaily.values()].filter((r) => apps.has(r.appId) && r.day >= query.from && r.day <= query.to && query.metrics.includes(r.metric));
+  }
+
+  async sumUsageByDay(query: UsageQuery): Promise<UsageByDay[]> {
+    const sums = new Map<string, UsageByDay>();
+    for (const r of this.usageRows(query)) {
+      const key = `${r.day} ${r.metric}`;
+      const sum = sums.get(key);
+      if (sum) sum.value += r.value;
+      else sums.set(key, { day: r.day, metric: r.metric, value: r.value });
+    }
+    return [...sums.values()].sort((a, b) => a.day.localeCompare(b.day) || a.metric.localeCompare(b.metric));
+  }
+
+  async sumUsageByKey(query: UsageQuery & { limit?: number }): Promise<UsageByKey[]> {
+    const sums = new Map<string, UsageByKey & { of: Set<string> }>();
+    for (const r of this.usageRows(query)) {
+      const key = `${r.metric} ${r.key}`;
+      const sum = sums.get(key) ?? { metric: r.metric, key: r.key, label: null, value: 0, apps: 0, of: new Set<string>() };
+      sum.value += r.value;
+      sum.of.add(r.appId);
+      if (r.label && (!sum.label || r.label > sum.label)) sum.label = r.label;
+      sums.set(key, sum);
+    }
+    return [...sums.values()]
+      .map(({ of, ...sum }) => ({ ...sum, apps: of.size }))
+      .sort((a, b) => b.value - a.value || a.key.localeCompare(b.key))
+      .slice(0, query.limit ?? Infinity);
+  }
+
+  async sumUsageByApp(query: UsageQuery): Promise<UsageByApp[]> {
+    const sums = new Map<string, UsageByApp>();
+    for (const r of this.usageRows(query)) {
+      const key = `${r.appId} ${r.metric}`;
+      const sum = sums.get(key);
+      if (sum) sum.value += r.value;
+      else sums.set(key, { appId: r.appId, metric: r.metric, value: r.value });
+    }
+    return [...sums.values()].sort((a, b) => a.appId.localeCompare(b.appId) || a.metric.localeCompare(b.metric));
+  }
+
+  async latestUsageByApp({ metric, ...query }: Omit<UsageQuery, "metrics"> & { metric: AnalyticsMetric }): Promise<(UsageByApp & { day: string })[]> {
+    const last = new Map<string, UsageByApp & { day: string }>();
+    for (const r of this.usageRows({ ...query, metrics: [metric] })) if (r.key === "" && r.day > (last.get(r.appId)?.day ?? "")) last.set(r.appId, { appId: r.appId, metric, day: r.day, value: r.value });
+    return [...last.values()].sort((a, b) => a.appId.localeCompare(b.appId));
+  }
+
+  async sumCrashRuns(input: { appIds: string[]; from: string; to: string; by: "day" | "app" }): Promise<CrashRuns[]> {
+    const sums = new Map<string, CrashRuns>();
+    for (const [id, runs] of this.crashRuns) {
+      const [appId = "", day = ""] = id.split(":");
+      if (!input.appIds.includes(appId) || day < input.from || day > input.to) continue;
+      const key = input.by === "day" ? day : appId;
+      const sum = sums.get(key) ?? { key, sessions: 0, crashed: 0 };
+      sums.set(key, { key, sessions: sum.sessions + runs.sessions, crashed: sum.crashed + runs.crashed });
+    }
+    return [...sums.values()].sort((a, b) => a.key.localeCompare(b.key));
+  }
+
+  async countMailSentByHour(input: { campaignIds: string[]; from: Date; to: Date }): Promise<MailHour[]> {
+    const sent = [...this.mailRecipients.values()].filter((r) => r.status === "sent" && r.sentAt && input.campaignIds.includes(r.campaignId) && within(r.sentAt, input.from, input.to));
+    return byHour(sent.map((r) => ({ name: r.campaignId, at: r.sentAt! }))).map(({ name, ...row }) => ({ campaignId: name, ...row }));
+  }
+
+  async mailTotals(campaignIds: string[]): Promise<MailTotals> {
+    const recipients = new Map<string, MailTotals["recipients"][number]>();
+    for (const r of this.mailRecipients.values()) {
+      if (!campaignIds.includes(r.campaignId)) continue;
+      const key = `${r.campaignId} ${r.status}`;
+      const row = recipients.get(key) ?? { campaignId: r.campaignId, status: r.status, count: 0 };
+      recipients.set(key, { ...row, count: row.count + 1 });
+    }
+    const events = new Map<string, MailTotals["events"][number] & { who: Set<string> }>();
+    for (const e of this.mailEvents) {
+      if (!campaignIds.includes(e.campaignId)) continue;
+      const key = `${e.campaignId} ${e.kind}`;
+      const row = events.get(key) ?? { campaignId: e.campaignId, kind: e.kind, count: 0, people: 0, who: new Set<string>() };
+      row.who.add(e.email);
+      events.set(key, { ...row, count: row.count + 1, people: row.who.size });
+    }
+    return { recipients: [...recipients.values()], events: [...events.values()].map(({ who: _who, ...row }) => (void _who, row)) };
+  }
+
+  async countNoticeMails(input: { from: Date; to: Date; exceptClientId: string | null }): Promise<NoticeMailHour[]> {
+    const sent = [...this.ownerNotices.values()].filter((n) => n.emailedAt && n.clientId !== input.exceptClientId && within(n.emailedAt, input.from, input.to));
+    return byHour(sent.map((n) => ({ name: n.kind, at: n.emailedAt! }))).map(({ name, ...row }) => ({ kind: name, ...row }));
+  }
+
   // 78.3 Watching: kept under no client or app.
   private jobRuns = new Map<number, { run: JobRun }>();
   private nextJobRunId = 1;
@@ -11904,6 +12087,18 @@ export class MemoryStore implements DataStore {
   async firstSiteDay(): Promise<string | null> {
     return [...this.siteVisits.values()].map((r) => r.visit.day).sort()[0] ?? null;
   }
+}
+
+/** 300 How many of each name fell in each UTC hour, the earliest first (as MySQL groups them). */
+function byHour<T extends string>(rows: { name: T; at: Date }[]): { name: T; at: Date; count: number }[] {
+  const hours = new Map<string, { name: T; at: Date; count: number }>();
+  for (const { name, at } of rows) {
+    const hour = Math.floor(at.getTime() / 3_600_000) * 3_600_000;
+    const row = hours.get(`${hour} ${name}`);
+    if (row) row.count += 1;
+    else hours.set(`${hour} ${name}`, { name, at: new Date(hour), count: 1 });
+  }
+  return [...hours.values()].sort((a, b) => a.at.getTime() - b.at.getTime() || a.name.localeCompare(b.name));
 }
 
 /** 61 Whether `at` is in [from, to). */
