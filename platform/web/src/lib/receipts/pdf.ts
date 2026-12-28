@@ -114,7 +114,42 @@ const MARGIN = 50;
 const CONTENT = PAGE.width - 2 * MARGIN;
 const BOTTOM = PAGE.height - 70;
 
-export type Weight = "regular" | "bold";
+/** "card": 306 a gift card's words (lib/owner/order-sheet.ts), whose document registers its fonts. */
+export type Weight = "regular" | "bold" | "card";
+
+/** 306 Emoji, whole (skin tones, joined and flag sequences); not the signs that are letters elsewhere (©, ®, ™). */
+const EMOJI = /(?:(?![©®™])[\p{Extended_Pictographic}\p{Regional_Indicator}][\uFE0F\u200D\u{1F3FB}-\u{1F3FF}\u{E0020}-\u{E007F}]*)+/gu;
+
+/** A run cut around its emoji, in reading order. */
+function emojiParts(text: string): { text: string; emoji: boolean }[] {
+  const out: { text: string; emoji: boolean }[] = [];
+  let from = 0;
+  for (const m of text.matchAll(EMOJI)) {
+    if (m.index > from) out.push({ text: text.slice(from, m.index), emoji: false });
+    out.push({ text: m[0].replaceAll("\uFE0F", ""), emoji: true });
+    from = m.index + m[0].length;
+  }
+  if (from < text.length) out.push({ text: text.slice(from), emoji: false });
+  return out;
+}
+
+const FIRST_LETTER = /[\u200E\u200F\p{L}]/u;
+/** 306 The direction a text is written in, by its first letter (HTML's `dir="auto"`); null for one without letters. */
+function writtenRtl(text: string): boolean | null {
+  const first = FIRST_LETTER.exec(text)?.[0];
+  return first === undefined ? null : first === "\u200F" || hasArabic(first);
+}
+
+/** 306 A page other than the receipts' A4 (an order's sheet, a gift card), and whether its document has the "emoji" font. */
+export interface LayoutPage {
+  /** Each paragraph reads in its own direction, whatever the page's: a shop's or a customer's own words. */
+  auto?: boolean;
+  margin?: number;
+  width?: number;
+  /** Where a new page starts instead. */
+  bottom?: number;
+  emoji?: boolean;
+}
 
 /**
  * Without `features`, PDFKit lays a text out word by word and puts the words
@@ -144,13 +179,25 @@ function colour(value: string | null | undefined, fallback: string): string {
 /** The receipt's layout; 112.5 also the certificates' (lib/courses/certificate-pdf.ts). */
 export class Layout {
   readonly rtl: boolean;
+  readonly margin: number;
+  /** The width inside the margins. */
+  readonly content: number;
+  private readonly bottom: number;
+  private readonly emoji: boolean;
+  private readonly auto: boolean;
   y = 0;
 
   constructor(
     private readonly doc: PDFKit.PDFDocument,
     lang: Lang,
+    page: LayoutPage = {},
   ) {
     this.rtl = lang === "ar";
+    this.margin = page.margin ?? MARGIN;
+    this.content = (page.width ?? PAGE.width) - 2 * this.margin;
+    this.bottom = page.bottom ?? BOTTOM;
+    this.emoji = page.emoji ?? false;
+    this.auto = page.auto ?? false;
   }
 
   private fontOf(text: string, rtl: boolean, weight: Weight): string {
@@ -161,7 +208,17 @@ export class Layout {
 
   /** The pieces of one line in visual order, each with its font and width. */
   private pieces(line: string, size: number, weight: Weight) {
-    return bidiRuns(line, this.rtl ? "rtl" : "ltr").map((run) => {
+    const rtl = (this.auto ? writtenRtl(line) : null) ?? this.rtl;
+    const runs = bidiRuns(line, rtl ? "rtl" : "ltr").flatMap((run) => {
+      if (!this.emoji) return [{ ...run, emoji: false }];
+      const parts = emojiParts(run.text).map((p) => ({ ...p, rtl: run.rtl }));
+      return run.rtl ? parts.reverse() : parts;
+    });
+    return runs.map((run) => {
+      if (run.emoji) {
+        this.doc.font("emoji").fontSize(size);
+        return { font: "emoji", core: run.text, lead: 0, width: this.doc.widthOfString(run.text, WHOLE_RUN) };
+      }
       const font = this.fontOf(run.text, run.rtl, weight);
       // A right-to-left run with Arabic letters goes to the font engine in reading order (it shapes it and lays it out from its end);
       // one without them (punctuation between Arabic words) is turned around here, with its brackets mirrored.
@@ -194,6 +251,9 @@ export class Layout {
   wrap(text: string, width: number, size: number, weight: Weight): string[] {
     const out: string[] = [];
     for (const paragraph of text.split("\n")) {
+      // 306 Every line of a paragraph keeps the paragraph's direction (the mark isn't drawn).
+      const own = this.auto ? writtenRtl(paragraph) : null;
+      const from = out.length;
       let line = "";
       // Spaces inside a left-to-right span (a phone number) don't break the line, unless it's longer than one (an address).
       const words = (paragraph.match(/(?:\u2066[^\u2069]*\u2069?|\S)+/g) ?? []).flatMap((word) => this.spanLines(word, width, size, weight));
@@ -213,6 +273,7 @@ export class Layout {
         }
       }
       out.push(line);
+      if (own !== null) for (let i = from; i < out.length; i++) out[i] = `${own ? "\u200F" : "\u200E"}${out[i]}`;
     }
     return out;
   }
@@ -250,15 +311,15 @@ export class Layout {
   }
 
   /** The page's own left of a box `width` wide at `x` from the start. */
-  private leftOf(x: number, width: number): number {
-    return this.rtl ? MARGIN + CONTENT - x - width : MARGIN + x;
+  leftOf(x: number, width: number): number {
+    return this.rtl ? this.margin + this.content - x - width : this.margin + x;
   }
 
   /** Text at the current height; returns the height it took, and moves down unless `stay`. */
   text(text: string, options: TextOptions = {}, stay = false): number {
     const size = options.size ?? 10.5;
     const weight = options.weight ?? "regular";
-    const width = options.width ?? CONTENT - (options.x ?? 0);
+    const width = options.width ?? this.content - (options.x ?? 0);
     const step = size * (options.leading ?? (this.rtl || hasArabic(text) ? 1.55 : 1.35));
     const lines = this.wrap(text, width, size, weight);
     const left = this.leftOf(options.x ?? 0, width);
@@ -271,7 +332,7 @@ export class Layout {
   }
 
   rule(color = LINE, thickness = 0.8) {
-    this.doc.moveTo(MARGIN, this.y).lineTo(MARGIN + CONTENT, this.y).lineWidth(thickness).strokeColor(color).stroke();
+    this.doc.moveTo(this.margin, this.y).lineTo(this.margin + this.content, this.y).lineWidth(thickness).strokeColor(color).stroke();
   }
 
   box(x: number, width: number, height: number, fill: string, radius = 0) {
@@ -280,9 +341,9 @@ export class Layout {
 
   /** A new page when less than `height` is left. */
   room(height: number) {
-    if (this.y + height <= BOTTOM) return;
+    if (this.y + height <= this.bottom) return;
     this.doc.addPage();
-    this.y = MARGIN;
+    this.y = this.margin;
   }
 }
 
@@ -433,7 +494,7 @@ export async function renderReceiptPdf(receipt: ReceiptDocument, fontFiles?: Rec
  */
 export function readableLigatures(doc: PDFKit.PDFDocument): void {
   const families = (doc as unknown as { _fontFamilies?: Record<string, { unicode?: unknown }> })._fontFamilies ?? {};
-  for (const key of ["arabic-regular", "arabic-bold"]) {
+  for (const key of ["arabic-regular", "arabic-bold", "arabic-card"]) {
     const unicode = families[key]?.unicode;
     if (!Array.isArray(unicode)) continue;
     unicode.forEach((points: unknown, gid) => {

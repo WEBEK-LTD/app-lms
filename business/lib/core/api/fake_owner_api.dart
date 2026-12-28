@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import '../widgets/digits.dart';
 import 'api_exception.dart';
@@ -2038,6 +2039,23 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
   void _replace(String appId, Order order) {
     final list = _orders[appId]!;
     list[list.indexWhere((o) => o.id == order.id)] = order;
+  }
+
+  /// 306 What was asked to be printed, the latest last ("orders/2051", "orders/2051?card").
+  final printed = <String>[];
+
+  @override
+  Future<Uint8List> orderPdf(
+    String appId,
+    int orderId, {
+    bool website = false,
+    bool card = false,
+  }) async {
+    await _call('orderPdf');
+    printed.add(
+      '${website ? 'site-orders' : 'orders'}/$orderId${card ? '?card' : ''}',
+    );
+    return Uint8List.fromList('%PDF-1.4'.codeUnits);
   }
 
   @override

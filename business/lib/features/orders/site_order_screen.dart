@@ -12,6 +12,7 @@ import '../../core/widgets/states.dart';
 import '../food/food_sheets.dart' show FootPanel;
 import '../studio/studio_widgets.dart' show IconLine;
 import 'order_screen.dart' show IconText, OrderLines, OrderPayment;
+import 'order_print.dart';
 import 'order_actions.dart' show OrderActions, orderStatusLabel, orderTone;
 
 final siteOrderProvider = FutureProvider.autoDispose.family<Order, int>(
@@ -57,6 +58,7 @@ class _SiteOrderScreenState extends ConsumerState<SiteOrderScreen> {
               ? l10n.order
               : l10n.websiteOrderTitle(isolate(loaded.label)),
         ),
+        actions: [if (loaded != null) OrderPrintButton(order: loaded)],
       ),
       bottomNavigationBar: editUrl == null && next.isEmpty
           ? null

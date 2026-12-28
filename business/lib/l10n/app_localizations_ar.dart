@@ -4305,6 +4305,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareOrder => 'مشاركة الطلب';
 
   @override
+  String get printOrder => 'طباعة الطلب';
+
+  @override
+  String get printCard => 'طباعة بطاقة الهدية';
+
+  @override
+  String get printUnavailable => 'لا يمكن الطباعة من هذا الهاتف الآن.';
+
+  @override
   String get openProduct => 'فتح المنتج';
 
   @override

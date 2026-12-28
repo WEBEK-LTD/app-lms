@@ -44,6 +44,7 @@ import { compareFrom, salesOf, salesWithin, todayCompare, type SaleKind, type Sa
 import { goalOf, periodOf, todayGoalJson } from "./prime-plus";
 import { recordAppointmentStatus, recordOrderStatus, recordRefund } from "../team/activity";
 import { lineProducts, type LineProducts } from "./line-product";
+import { printOrder } from "./order-print";
 import { orderSources, siteGroupsOf, siteOrderJson } from "./site-orders";
 
 /**
@@ -415,6 +416,14 @@ function newestFirst<T extends { created_at: string }>(orders: T[]): T[] {
 export async function getOrder(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {
   const { app, order } = await ownOrder(ctx, params);
   return { status: 200, body: await orderDetail(ctx, app, order) };
+}
+
+/** 306 The order on paper: its sheet, or the gift card alone (`?part=card`), as a PDF. */
+export async function printOneOrder(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {
+  const { app, order } = await ownOrder(ctx, params);
+  const [extras, found] = await Promise.all([orderExtras(ctx.deps.store, app.id, [order], ctx.lang), lineProducts(ctx.deps.store, app.id, [order], ctx.lang)]);
+  const pictures = order.lines.map((l) => l.imageAssetId ?? (l.bundle ? null : (found.products.get(l.productId)?.imageAssetIds[0] ?? null)));
+  return printOrder(ctx, app, orderJson(ctx, order, extras, found), pictures);
 }
 
 /** The dashboard's buttons: completed or cancelled, or a restaurant's kitchen steps (the customer is told); 96.2 paid ("processing") or cancelled for an order waiting for a bank transfer or the owner's own method. */

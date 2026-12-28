@@ -25,6 +25,7 @@ import 'services/home_widget.dart';
 import 'services/links.dart';
 import 'services/live_activity.dart';
 import 'services/media_picker.dart';
+import 'services/print.dart';
 import 'services/privacy.dart';
 import 'services/push.dart';
 import 'services/ringtones.dart';
@@ -55,6 +56,11 @@ final biometricsProvider = Provider<Biometrics>((ref) => LocalBiometrics());
 /// 132 Hidden in the app switcher while the lock is on.
 final privacyProvider = Provider<PrivacyGuard>(
   (ref) => const PlatformPrivacyGuard(),
+);
+
+/// 306 The phone's print window; the tests replace it.
+final pdfPrinterProvider = Provider<PdfPrinter>(
+  (ref) => const PlatformPdfPrinter(),
 );
 
 final pushServiceProvider = Provider<PushService>(

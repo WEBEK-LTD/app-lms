@@ -17,6 +17,7 @@ import '../food/food_sheets.dart' show FootPanel;
 import '../studio/studio_widgets.dart' show IconLine;
 import 'line_product.dart';
 import 'order_actions.dart';
+import 'order_print.dart';
 import 'order_stages.dart';
 import 'order_text.dart';
 import 'ship_sheet.dart';
@@ -92,8 +93,13 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
                 ),
               )
             : Text(loaded?.label ?? l10n.order),
-        // 207 Copy or send the order's details.
-        actions: [if (loaded != null) OrderShareButton(order: loaded)],
+        // 306 Print it; 207 copy or send its details.
+        actions: [
+          if (loaded != null) ...[
+            OrderPrintButton(order: loaded),
+            OrderShareButton(order: loaded),
+          ],
+        ],
       ),
       bottomNavigationBar: loaded == null
           ? null

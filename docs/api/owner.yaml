@@ -1025,6 +1025,35 @@ paths:
         '403': { $ref: '#/components/responses/AccountNotActive' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /apps/{app_id}/orders/{order_id}/print:
+    get:
+      tags: [Orders]
+      operationId: printOrder
+      summary: The order on paper, as a PDF
+      description: |
+        306 One A4 sheet (more when it has many products) in the shop's logo and
+        colour and the person's language (`Accept-Language`): the number, when it
+        leaves, who takes it with a QR for the map, who ordered, each product with
+        its picture, choices, code, details and price, what the total is made of
+        and the gift card's message in a frame. With `part=card`, the gift card
+        alone; 404 for an order without a message.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/OrderId'
+        - name: part
+          in: query
+          description: '`card`: the gift card alone, on an A6 page.'
+          schema: { type: string, enum: [order, card], default: order }
+      responses:
+        '200':
+          description: The PDF
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
   /apps/{app_id}/site-orders/{order_id}:
     get:
       tags: [Orders]
@@ -1048,6 +1077,32 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Order' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/site-orders/{order_id}/print:
+    get:
+      tags: [Orders]
+      operationId: printSiteOrder
+      summary: A website order on paper
+      description: |
+        306 The same sheet as `GET /apps/{app_id}/orders/{order_id}/print`, for
+        one of the website's WooCommerce orders. They have no gift card: `part=card`
+        is 404.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/OrderId'
+        - name: part
+          in: query
+          description: '`card`: the gift card alone, on an A6 page.'
+          schema: { type: string, enum: [order, card], default: order }
+      responses:
+        '200':
+          description: The PDF
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/AccountNotActive' }
         '404': { $ref: '#/components/responses/NotFound' }

@@ -7,6 +7,7 @@ import { errorResponse, ipFromHeaders, json, noContent } from "@/lib/http";
 import { refreshSitesSoon } from "@/lib/license/refresh-soon";
 import { getMediaStorage } from "@/lib/media/storage";
 import { getStaffStore } from "@/lib/staff/store/server";
+import { sitePictures } from "@/lib/owner/print-pictures";
 import { handleOwner } from "@/lib/owner/service";
 
 /** A lesson's text can be 20,000 characters; nothing else the API takes comes near. */
@@ -52,6 +53,7 @@ async function handle(request: Request, { params }: RouteContext<"/api/owner/v1/
       site: { testSiteUrl: licenseRefreshTestUrl() },
       staff: await getStaffStore(),
       later: (run) => after(run),
+      printPictures: sitePictures(appUrl()),
     },
     {
       method: request.method,

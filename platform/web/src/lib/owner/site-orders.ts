@@ -4,6 +4,7 @@ import { changeSiteOrderStatus, isSiteOrderTarget, nextSiteStatuses } from "../s
 import { recordSiteOrderStatus } from "../team/activity";
 import { allowedAreas, teamCan } from "../team/permissions";
 import { bodyObject, invalid, notAllowed, notAvailable, notFound, intParam, iso, OwnerError, type OwnerContext, type OwnerResult } from "./http";
+import { printOrder } from "./order-print";
 import { appScope, minorMoney, ownerAreas } from "./sales";
 
 /**
@@ -102,6 +103,14 @@ export async function getSiteOrder(ctx: OwnerContext, params: Record<string, str
   // Waiting for its payment, failed or a draft: not an order in the lists, nor here.
   if (!order || order.group === null) throw notFound();
   return { status: 200, body: siteOrderJson(ctx, order) };
+}
+
+/** 306 A website order on paper: the same sheet as the app's own orders. */
+export async function printSiteOrder(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {
+  const { app, site } = orderSources(ctx, params.app_id, true);
+  const order = site ? await ctx.deps.store.getSiteOrder(app.id, intParam(params.order_id)) : null;
+  if (!order || order.group === null) throw notFound();
+  return printOrder(ctx, app, siteOrderJson(ctx, order), []);
 }
 
 /** 272.8 Why the website didn't change it, in the person's words (`known`, i18n/dashboard/owner.ts). */

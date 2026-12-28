@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:yallapp_business/core/api/fake_owner_api.dart';
 import 'package:yallapp_business/core/api/models.dart';
 import 'package:yallapp_business/core/routing/paths.dart';
+import 'package:yallapp_business/core/services/print.dart';
 import 'package:yallapp_business/features/orders/line_product.dart';
 
 import '../support/nav.dart';
@@ -115,12 +116,14 @@ Future<TestApp> _open(
   String language = 'en',
   Brightness brightness = Brightness.dark,
   Size size = const Size(400, 860),
+  PdfPrinter? printer,
 }) async {
   final app = TestApp(
     api: FakeOwnerApi()..language = language,
     appId: FakeOwnerApi.flowersId,
     language: language,
     brightness: brightness,
+    printer: printer,
   );
   await app.pump(
     tester,
@@ -130,6 +133,21 @@ Future<TestApp> _open(
   );
   await push(tester, app, Paths.order(2051));
   return app;
+}
+
+class _Printer implements PdfPrinter {
+  final jobs = <String>[];
+  bool broken = false;
+
+  @override
+  Future<void> printPdf(
+    Uint8List pdf, {
+    required String name,
+    bool card = false,
+  }) async {
+    if (broken) throw PlatformException(code: 'unavailable');
+    jobs.add(card ? '$name card' : name);
+  }
 }
 
 String? _copied;
@@ -226,6 +244,30 @@ void main() {
     );
   });
 
+  testWidgets('prints the order, or its gift card alone', (tester) async {
+    final printer = _Printer();
+    final app = await _open(tester, printer: printer);
+    final fake = app.api;
+    await tester.tap(find.byKey(const ValueKey('order-print')));
+    await settle(tester);
+    await tester.tap(find.text('Print the order'));
+    await settle(tester);
+    await tester.tap(find.byKey(const ValueKey('order-print')));
+    await settle(tester);
+    await tester.tap(find.text('Print the gift card'));
+    await settle(tester);
+    expect(fake.printed, ['orders/2051', 'orders/2051?card']);
+    expect(printer.jobs, ['order-2051', 'card-2051 card']);
+    // A phone that can't print says so, and the button comes back.
+    printer.broken = true;
+    await tester.tap(find.byKey(const ValueKey('order-print')));
+    await settle(tester);
+    await tester.tap(find.text('Print the order'));
+    await settle(tester);
+    expect(find.text("This phone can't print right now."), findsOneWidget);
+    expect(find.byKey(const ValueKey('order-print')), findsOneWidget);
+  });
+
   testWidgets('the copied order has the card, the code and the link', (
     tester,
   ) async {
@@ -244,7 +286,7 @@ void main() {
 
   test('a line without its product keeps what it was ordered with', () {
     final line = OrderLine.fromJson(const {
-      'name': 'Serenity and Bliss',
+      'name': 'Morning Garden',
       'quantity': 1,
       'variant': 'Red, Large',
       'options': ['Wrap: Kraft'],

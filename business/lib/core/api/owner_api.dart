@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import '../services/live_activity.dart';
 import 'models.dart';
 import 'shop_models.dart';
@@ -82,6 +84,15 @@ abstract class OwnerApi {
 
   /// 272 One of the website's WooCommerce orders.
   Future<Order> siteOrder(String appId, int orderId);
+
+  /// 306 The order on paper, a PDF in the person's language: its sheet, or
+  /// its gift card alone ([card]); [website]: a website order's.
+  Future<Uint8List> orderPdf(
+    String appId,
+    int orderId, {
+    bool website = false,
+    bool card = false,
+  });
 
   /// 272.8 Moves a website order on the website to one of its
   /// `nextStatuses` (processing, on-hold, completed, cancelled), as

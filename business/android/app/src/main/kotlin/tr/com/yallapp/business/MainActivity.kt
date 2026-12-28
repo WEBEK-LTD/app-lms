@@ -45,6 +45,21 @@ class MainActivity : FlutterFragmentActivity() {
                     result.notImplemented()
                 }
             }
+        // 306 An order's sheet or its gift card, on paper (OrderPrinter.kt).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "tr.com.yallapp.business/print")
+            .setMethodCallHandler { call, result ->
+                val pdf = call.argument<ByteArray>("data")
+                if (call.method != "pdf") {
+                    result.notImplemented()
+                } else if (pdf == null) {
+                    result.error("unavailable", null, null)
+                } else {
+                    runCatching { OrderPrinter.print(this, pdf, call.argument<String>("name") ?: "order", call.argument<Boolean>("card") == true) }
+                        .onSuccess { result.success(null) }
+                        // A phone without the print service.
+                        .onFailure { result.error("unavailable", it.message, null) }
+                }
+            }
         // 214 The home-screen widget (ShopWidget.kt): its token, the API, the language; refreshed now.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "tr.com.yallapp.business/widget")
             .setMethodCallHandler { call, result ->

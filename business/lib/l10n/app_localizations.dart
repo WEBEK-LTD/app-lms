@@ -7726,6 +7726,24 @@ abstract class AppLocalizations {
   /// **'Share the order'**
   String get shareOrder;
 
+  /// No description provided for @printOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the order'**
+  String get printOrder;
+
+  /// No description provided for @printCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the gift card'**
+  String get printCard;
+
+  /// No description provided for @printUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone can\'t print right now.'**
+  String get printUnavailable;
+
   /// No description provided for @openProduct.
   ///
   /// In en, this message translates to:

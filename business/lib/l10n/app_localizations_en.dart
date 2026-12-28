@@ -4322,6 +4322,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareOrder => 'Share the order';
 
   @override
+  String get printOrder => 'Print the order';
+
+  @override
+  String get printCard => 'Print the gift card';
+
+  @override
+  String get printUnavailable => 'This phone can\'t print right now.';
+
+  @override
   String get openProduct => 'Open the product';
 
   @override

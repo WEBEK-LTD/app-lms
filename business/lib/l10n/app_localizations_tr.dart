@@ -4329,6 +4329,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shareOrder => 'Siparişi paylaş';
 
   @override
+  String get printOrder => 'Siparişi yazdır';
+
+  @override
+  String get printCard => 'Hediye kartını yazdır';
+
+  @override
+  String get printUnavailable => 'Bu telefon şu anda yazdıramıyor.';
+
+  @override
   String get openProduct => 'Ürünü aç';
 
   @override

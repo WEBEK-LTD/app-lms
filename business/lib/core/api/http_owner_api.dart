@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
@@ -101,6 +102,28 @@ class HttpOwnerApi implements OwnerApi {
       if (data is Map) return asJson(data);
       throw const ApiException(code: 'invalid_response');
     } on DioException catch (e) {
+      throw ApiException.fromDio(e);
+    }
+  }
+
+  /// 306 A file; an error's own words are JSON all the same.
+  Future<Uint8List> _bytes(String path, {Map<String, dynamic>? query}) async {
+    try {
+      final response = await _dio.get<List<int>>(
+        path,
+        queryParameters: query,
+        options: Options(responseType: ResponseType.bytes),
+      );
+      return Uint8List.fromList(response.data ?? const []);
+    } on DioException catch (e) {
+      final data = e.response?.data;
+      if (data is List<int>) {
+        try {
+          e.response!.data = jsonDecode(utf8.decode(data));
+        } on FormatException {
+          // Not ours (a proxy's page): the status says enough.
+        }
+      }
       throw ApiException.fromDio(e);
     }
   }
@@ -321,6 +344,17 @@ class HttpOwnerApi implements OwnerApi {
   @override
   Future<Order> siteOrder(String appId, int orderId) async =>
       Order.fromJson(await _get('${_app(appId)}/site-orders/$orderId'));
+
+  @override
+  Future<Uint8List> orderPdf(
+    String appId,
+    int orderId, {
+    bool website = false,
+    bool card = false,
+  }) => _bytes(
+    '${_app(appId)}/${website ? 'site-orders' : 'orders'}/$orderId/print',
+    query: {if (card) 'part': 'card'},
+  );
 
   @override
   Future<Order> changeSiteOrderStatus(
