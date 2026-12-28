@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
+import { whatsappLines } from "@/lib/contact-lines";
 import { newId } from "@/lib/crypto/tokens";
 import { addMailbox, changeMailbox, mayRead, readMailbox, testMailbox } from "@/lib/staff/mail/boxes";
 import { composeBody, keepInSent, markSeen, moveThread, readAttachment, sendEmail, settleOnServer, type SendInput } from "@/lib/staff/mail/conversations";
@@ -290,6 +291,61 @@ describe("answering", () => {
     const message = { from: { name: "<b>x", address: "a@b.test" }, to: [], at: new Date(0), subject: "s", text: "<script>alert(1)</script>" } as never;
     const body = composeBody({ text: "<i>hi", signature: null, quote: message, forward: null });
     expect(body.html).not.toMatch(/<script|<i>|<b>x/);
+  });
+});
+
+describe("301.12 Yallapp's look on what the team sends", () => {
+  const brand = { base: "https://yallapp.test/", lines: whatsappLines({ whatsapp: "+1 623 887 5265" }) };
+  const look = (subject = "Hello") => ({ from: "info@yallapp.com.tr", subject, brand });
+  const plain = (raw: string) => raw.replace(/=\r?\n/g, "").replace(/=3D/g, "=");
+
+  it("dresses an email from Yallapp's own address only", async () => {
+    const ours = await add({ address: "info@yallapp.com.tr", signature: "Yallapp Team" });
+    await sendEmail(deps(), ours, { id: "u2" }, input({ brand }));
+    expect(plain(server.sent.at(-1)!.raw)).toContain("https://yallapp.test/email/yallapp-logo-reversed.png");
+    const theirs = await add({ address: "hello@company.test" });
+    await sendEmail(deps(), theirs, { id: "u2" }, input({ brand, sendKey: "5b0c1d52-0000-4000-8000-000000000002" }));
+    expect(plain(server.sent.at(-1)!.raw)).not.toContain("yallapp-logo");
+  });
+
+  it("speaks the email's language, with the logo in the middle", () => {
+    const of = (text: string) => composeBody({ text, signature: "Yallapp Team", quote: null, forward: null, look: look() }).html;
+    for (const [text, lang, dir, words] of [["Hi there", "en", "ltr", "Dashboard"], ["أهلًا أحمد", "ar", "rtl", "لوحة التحكم"], ["Merhaba, uygulamanız hazır", "tr", "ltr", "Panel"]] as const) {
+      const html = of(text);
+      expect(html).toContain(`<html lang="${lang}" dir="${dir}">`);
+      expect(html).toContain(words);
+      expect(html).toMatch(/<td align="center"[^>]*><a [^>]*><img [^>]*yallapp-logo-reversed\.png"[^>]*margin:0 auto/);
+      expect(html).toContain("YALLAPP LTD");
+      expect(html).toContain("https://wa.me/201042560010");
+    }
+    expect(of("أهلًا")).toContain('href="https://yallapp.test/ar"');
+  });
+
+  it("opens a new email with its subject, and an answer with the words", () => {
+    const quote = { from: { name: "A", address: "a@b.test" }, to: [], at: new Date(0), subject: "s", text: "old words" } as never;
+    expect(composeBody({ text: "Hi", signature: null, quote: null, forward: null, look: look("Your app") }).html).toMatch(/<h1[^>]*>Your app<\/h1>/);
+    const answer = composeBody({ text: "Hi", signature: null, quote, forward: null, look: look("Re: Your app") }).html;
+    expect(answer).not.toContain("<h1");
+    expect(answer).toContain("old words");
+  });
+
+  it.each([
+    ['See "https://a.test/x?a=1&b=2".', "https://a.test/x?a=1&amp;b=2", '&quot;.'],
+    ["<https://a.test/x>", "https://a.test/x", "&gt;"],
+    ["افتح https://a.test/x، ثم ارجع", "https://a.test/x", "، ثم"],
+    ["(https://a.test/x)", "https://a.test/x", ")"],
+  ])("links the address alone: %s", (text, href, after) => {
+    const { html } = composeBody({ text, signature: null, quote: null, forward: null, look: look() });
+    expect(html).toContain(`<a href="${href}"`);
+    expect(html).toContain(`>${href}</a>${after}`);
+  });
+
+  it("escapes everything, and links only http addresses", () => {
+    const quote = { from: { name: "<b>x", address: "a@b.test" }, to: [], at: new Date(0), subject: "s", text: "<script>alert(1)</script>" } as never;
+    const { html, text } = composeBody({ text: '<i>hi "x" https://a.test/?q="><i> javascript:alert(1)', signature: "<u>Me", quote, forward: null, look: look('"><i>') });
+    expect(html).not.toMatch(/<script|<i>|<u>|<b>x|href="javascript/);
+    expect(html).toContain('<a href="https://a.test/?q=');
+    expect(text).toContain('<i>hi "x"');
   });
 });
 
