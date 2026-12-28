@@ -260,6 +260,12 @@ ever see host.webek.org.
   the same secret in it. Copy `deploy/apache-https-redirect.conf` to
   `/etc/apache2/conf.d/userdata/std/2_4/CPANEL_USER/yallapp.com.tr/`. Then run
   `/scripts/rebuildhttpdconf && /scripts/restartsrv_httpd`.
+- **The visitor's country and city (300):** Netlify looks up the first address
+  in `X-Forwarded-For`, and the proxy file sends the visitor's there:
+  `RequestHeader set X-Forwarded-For "%{REMOTE_ADDR}s"`, next to the line of
+  `X-Yallapp-Client-Ip`. Without it Netlify looks up host.webek.org and says
+  Finland for everyone; the platform then takes the country from the browser's
+  time zone and knows no city (Admin › Analytics › Places).
 - **IPv4 to Netlify (required):** the server must reach `yallapp.netlify.app`
   over IPv4. The name can resolve to IPv6 only, and when the server's IPv6
   egress is dead every proxied request times out after about 15 seconds and

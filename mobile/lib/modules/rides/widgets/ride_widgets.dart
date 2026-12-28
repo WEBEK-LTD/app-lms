@@ -244,7 +244,12 @@ class RideTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Flexible(child: RideStatusChip(status: ride.status)),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: RideStatusChip(status: ride.status),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 8),
@@ -284,18 +289,21 @@ class DriverRideTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text(
-                  ride.reference,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: p.text,
-                  ),
+              Text(
+                ride.reference,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: p.text,
                 ),
               ),
               const SizedBox(width: 8),
-              Flexible(child: RideStatusChip(status: ride.status)),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: RideStatusChip(status: ride.status),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 8),

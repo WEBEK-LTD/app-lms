@@ -1,4 +1,5 @@
 // 212
+import type { ClickGroup, DayRange, HitEnd, PageGroup, SiteArea, SiteHit, SiteVisit, SpeedRow, VisitFilter, VisitGroup, VisitKey, VisitTotals } from "../site-analytics/types";
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
 // 106 Studio Market
 import type {
@@ -50,6 +51,8 @@ import { clientAccountState, longestLicense } from "../license/status";
 import type { BuildConfig } from "../build-config/types";
 import * as schema from "../db/schema";
 import type { AnalyticsDailyRecord, AnalyticsDailyRow, AnalyticsEventRow, AnalyticsMetric } from "../analytics/types";
+import { keptPaymentFact, paymentFact, type AppFact, type BuildFact, type ClientFact, type CommissionFact, type CrashRuns, type MailHour, type MailTotals, type NoticeMailHour, type PaymentFact, type ProductDayCounts, type PublishingFact, type UsageByApp, type UsageByDay, type UsageByKey, type UsageQuery } from "./business-types";
+import { websiteOf } from "../app/website";
 import type { AppAuthKey, AppLayoutRecord, AppLayoutVersion, AppLayoutVersionSummary, OwnFont, SavedSection, StudioTemplate, StudioDesign, StoreProduct, StorePurchaseRecord, StorePurchaseEvent, StoreBillingItem, BillingSession } from "./types";
 import type {
   FoodOrder,
@@ -8331,6 +8334,11 @@ export class MysqlStore implements DataStore {
     return rows.filter((app) => app.storeBilling?.enabled);
   }
 
+  async listNewClients(since: Date): Promise<{ client: Client; user: User }[]> {
+    const c = schema.clients;
+    return this.run((db) => db.select({ client: c, user: schema.users }).from(c).innerJoin(schema.users, eq(schema.users.id, c.userId)).where(gte(c.createdAt, since)).orderBy(desc(c.createdAt)).limit(200));
+  }
+
   async listBuildsSince(since: Date): Promise<Build[]> {
     const rows = await this.run((db) => db.select().from(schema.builds).where(gte(schema.builds.createdAt, since)).orderBy(desc(schema.builds.createdAt)));
     return rows.map(toBuild);
@@ -12091,6 +12099,237 @@ export class MysqlStore implements DataStore {
     const rows = await this.run((db) => db.select().from(p).where(gte(p.day, since)).orderBy(asc(p.day)));
     return rows.map((r) => ({ day: r.day, ...r.snapshot }));
   }
+
+  // 300 Admin › Analytics, the business
+  async listPaymentFacts(input: { startedSince: Date }): Promise<PaymentFact[]> {
+    const t = schema.planPayments;
+    const k = schema.keptBillingRecords;
+    const [rows, kept] = await Promise.all([
+      this.run((db) =>
+        db
+          .select({
+            id: t.id, clientId: t.clientId, appId: t.appId, agencyId: t.agencyId, purpose: t.purpose, plan: t.plan, months: t.months, amountCents: t.amountCents, currency: t.currency,
+            status: t.status, createdAt: t.createdAt, paidAt: t.paidAt, paymentProvider: t.paymentProvider, method: t.method, renewalOf: t.renewalOf, addon: t.addon,
+          })
+          .from(t)
+          .where(and(isNull(t.deletedAt), or(and(eq(t.status, "paid"), isNotNull(t.paidAt)), gte(t.createdAt, input.startedSince)))),
+      ),
+      this.run((db) =>
+        db
+          .select({ id: k.id, clientId: k.clientId, appId: k.appId, buyerCountry: k.buyerCountry, amountCents: k.amountCents, currency: k.currency, status: k.status, paidAt: k.paidAt, keptAt: k.keptAt, details: k.details })
+          .from(k)
+          .where(and(eq(k.status, "paid"), isNotNull(k.paidAt), sql`not exists (select 1 from ${t} where ${t.id} = ${k.id})`)),
+      ),
+    ]);
+    return [...rows.map(paymentFact), ...kept.map(keptPaymentFact).filter((r): r is PaymentFact => r !== null)];
+  }
+
+  async listProductDayCounts(input: { from: string; to: string }): Promise<ProductDayCounts[]> {
+    const p = schema.productDays;
+    const rows = await this.run((db) =>
+      db
+        .select({ day: p.day, counts: sql<string>`json_remove(${p.snapshot}, '$.activeClientIds')` })
+        .from(p)
+        .where(and(gte(p.day, input.from), lte(p.day, input.to)))
+        .orderBy(asc(p.day)),
+    );
+    // MariaDB answers with text; MySQL's own JSON type arrives read already.
+    return rows.map((r) => ({ ...((typeof r.counts === "string" ? JSON.parse(r.counts) : r.counts) as Omit<ProductDayCounts, "day">), day: r.day }));
+  }
+
+  async listProductDaysOn(days: string[]): Promise<ProductDay[]> {
+    if (days.length === 0) return [];
+    const p = schema.productDays;
+    const rows = await this.run((db) => db.select().from(p).where(inArray(p.day, days)).orderBy(asc(p.day)));
+    return rows.map((r) => ({ day: r.day, ...r.snapshot }));
+  }
+
+  async listClientFacts(): Promise<ClientFact[]> {
+    const c = schema.clients;
+    const u = schema.users;
+    return this.run((db) =>
+      db
+        .select({ id: c.id, name: u.name, country: c.country, status: c.status, agencyId: c.agencyId, createdAt: c.createdAt, language: u.language, lastSignInAt: u.lastSignInAt })
+        .from(c)
+        .innerJoin(u, eq(u.id, c.userId))
+        .orderBy(asc(c.createdAt), asc(c.id)),
+    );
+  }
+
+  async listAppFacts(): Promise<AppFact[]> {
+    const a = schema.apps;
+    // The connector's keys stay in the database: only its kind and platform are read.
+    const rows = await this.run((db) =>
+      db
+        .select({
+          id: a.id, clientId: a.clientId, name: a.appName, appType: a.appType, vertical: a.vertical, section: a.section, backend: a.backend, connector: jsonField(a.connector, "kind"), platform: jsonField(a.connector, "platform"),
+          template: a.template, design: a.design, publishingMode: a.publishingMode, demo: a.demo, createdAt: a.createdAt,
+        })
+        .from(a)
+        .where(liveApp())
+        .orderBy(asc(a.createdAt), asc(a.id)),
+    );
+    return rows.map(({ backend, connector, platform, ...row }) => ({ ...row, name: row.name?.trim() ?? "", section: row.section ?? "regular", website: websiteOf({ backend, connector: connector ? { kind: connector, platform: platform ?? undefined } : null }) }));
+  }
+
+  async listBuildFacts(since: Date): Promise<BuildFact[]> {
+    const b = schema.builds;
+    // Neither the config, the listing nor the failure's output: a build's row is large with them.
+    const rows = await this.run((db) =>
+      db
+        .select({
+          id: b.id, clientId: b.clientId, appId: b.appId, variant: b.variant, status: b.status, stages: b.stages, autoPublish: b.autoPublish, cause: jsonField(b.release, "cause"), rebuildOf: b.rebuildOf, only: jsonField(b.release, "only"),
+          code: jsonField(b.failure, "code"), stage: jsonField(b.failure, "stage"), createdAt: b.createdAt, startedAt: b.startedAt, finishedAt: b.finishedAt,
+        })
+        .from(b)
+        .where(gte(b.createdAt, since))
+        .orderBy(asc(b.createdAt), asc(b.id)),
+    );
+    return rows.map(({ cause, rebuildOf, only, code, stage, ...row }) => ({
+      ...row,
+      stages: row.stages as BuildFact["stages"],
+      byRelease: cause === "app_release",
+      rebuild: rebuildOf !== null,
+      only: only === "android" || only === "ios" ? only : null,
+      failure: code ? { code, stage } : null,
+    }));
+  }
+
+  async listPublishingFacts(): Promise<PublishingFact[]> {
+    const r = schema.publishingRequests;
+    const a = schema.apps;
+    const rows = await this.run((db) =>
+      db
+        .select({ appId: r.appId, clientId: r.clientId, mode: r.mode, requestedAt: r.requestedAt, android: r.androidStatus, androidAt: r.androidUpdatedAt, ios: r.iosStatus, iosAt: r.iosUpdatedAt, more: r.moreStores })
+        .from(r)
+        .innerJoin(a, eq(a.id, r.appId))
+        .where(liveApp())
+        .orderBy(asc(r.appId)),
+    );
+    return rows.map(({ android, androidAt, ios, iosAt, more, ...row }) => {
+      const stores: PublishingFact["stores"] = { android: { status: android, updatedAt: androidAt }, ios: { status: ios, updatedAt: iosAt } };
+      for (const [store, track] of Object.entries(moreStoresFromRow(more)) as [keyof MoreStoresRow, PublishingTrack | null][]) if (track) stores[store] = { status: track.status, updatedAt: track.updatedAt };
+      return { ...row, stores };
+    });
+  }
+
+  async listCommissionFacts(since: Date): Promise<CommissionFact[]> {
+    const o = schema.catalogOrders;
+    const rows = await this.run((db) =>
+      db
+        .select({ appId: o.appId, commissionCents: o.commissionCents, totalCents: o.totalCents, currency: o.currency, status: o.status, paidAt: o.paidAt })
+        .from(o)
+        .where(and(marketplaceSales(), gte(o.paidAt, since)))
+        .orderBy(asc(o.paidAt)),
+    );
+    return rows.map((r) => ({ ...r, commissionCents: r.commissionCents ?? 0, paidAt: r.paidAt! }));
+  }
+
+  /** The daily totals of these apps in these days: the app comes first in the table's key, so each app's days are read and no others. */
+  private usage(query: UsageQuery) {
+    const t = schema.analyticsDaily;
+    return and(inArray(t.appId, query.appIds), gte(t.day, query.from), lte(t.day, query.to), inArray(t.metric, query.metrics));
+  }
+
+  async sumUsageByDay(query: UsageQuery): Promise<UsageByDay[]> {
+    if (query.appIds.length === 0 || query.metrics.length === 0) return [];
+    const t = schema.analyticsDaily;
+    const rows = await this.run((db) => db.select({ day: t.day, metric: t.metric, value: sql<string>`sum(${t.value})` }).from(t).where(this.usage(query)).groupBy(t.day, t.metric).orderBy(asc(t.day), asc(t.metric)));
+    return rows.map((r) => ({ ...r, value: Number(r.value) }));
+  }
+
+  async sumUsageByKey(query: UsageQuery & { limit?: number }): Promise<UsageByKey[]> {
+    if (query.appIds.length === 0 || query.metrics.length === 0) return [];
+    const t = schema.analyticsDaily;
+    const total = sql`sum(${t.value})`;
+    const rows = await this.run((db) => {
+      const sums = db
+        .select({ metric: t.metric, key: t.key, label: sql<string | null>`max(${t.label})`, value: sql<string>`${total}`, apps: sql<string>`count(distinct ${t.appId})` })
+        .from(t)
+        .where(this.usage(query))
+        .groupBy(t.metric, t.key)
+        .orderBy(desc(total), asc(t.key));
+      return query.limit ? sums.limit(query.limit) : sums;
+    });
+    return rows.map((r) => ({ ...r, value: Number(r.value), apps: Number(r.apps) }));
+  }
+
+  async sumUsageByApp(query: UsageQuery): Promise<UsageByApp[]> {
+    if (query.appIds.length === 0 || query.metrics.length === 0) return [];
+    const t = schema.analyticsDaily;
+    const rows = await this.run((db) => db.select({ appId: t.appId, metric: t.metric, value: sql<string>`sum(${t.value})` }).from(t).where(this.usage(query)).groupBy(t.appId, t.metric).orderBy(asc(t.appId), asc(t.metric)));
+    return rows.map((r) => ({ ...r, value: Number(r.value) }));
+  }
+
+  async latestUsageByApp({ metric, ...query }: Omit<UsageQuery, "metrics"> & { metric: AnalyticsMetric }): Promise<(UsageByApp & { day: string })[]> {
+    if (query.appIds.length === 0) return [];
+    const t = schema.analyticsDaily;
+    const where = and(this.usage({ ...query, metrics: [metric] }), eq(t.key, ""));
+    return this.run((db) => {
+      const last = db.select({ appId: t.appId, day: sql<string>`max(${t.day})`.as("last_day") }).from(t).where(where).groupBy(t.appId).as("last");
+      return db
+        .select({ appId: t.appId, metric: t.metric, day: t.day, value: t.value })
+        .from(t)
+        .innerJoin(last, and(eq(last.appId, t.appId), eq(last.day, t.day)))
+        .where(and(eq(t.metric, metric), eq(t.key, "")))
+        .orderBy(asc(t.appId));
+    });
+  }
+
+  async sumCrashRuns(input: { appIds: string[]; from: string; to: string; by: "day" | "app" }): Promise<CrashRuns[]> {
+    if (input.appIds.length === 0) return [];
+    const r = schema.crashSessions;
+    const key = input.by === "day" ? r.day : r.appId;
+    const rows = await this.run((db) =>
+      db
+        .select({ key, sessions: sql<string>`sum(${r.sessions})`, crashed: sql<string>`sum(${r.crashed})` })
+        .from(r)
+        .where(and(inArray(r.appId, input.appIds), gte(r.day, input.from), lte(r.day, input.to)))
+        .groupBy(key)
+        .orderBy(asc(key)),
+    );
+    return rows.map((row) => ({ key: row.key, sessions: Number(row.sessions), crashed: Number(row.crashed) }));
+  }
+
+  async countMailSentByHour(input: { campaignIds: string[]; from: Date; to: Date }): Promise<MailHour[]> {
+    if (input.campaignIds.length === 0) return [];
+    const t = schema.mailRecipients;
+    const hour = hourStart(t.sentAt);
+    const rows = await this.run((db) =>
+      db
+        .select({ campaignId: t.campaignId, hour, n: count() })
+        .from(t)
+        .where(and(inArray(t.campaignId, input.campaignIds), eq(t.status, "sent"), gte(t.sentAt, input.from), lt(t.sentAt, input.to)))
+        .groupBy(t.campaignId, hour)
+        .orderBy(asc(hour), asc(t.campaignId)),
+    );
+    return rows.map((r) => ({ campaignId: r.campaignId, at: new Date(`${r.hour}Z`), count: Number(r.n) }));
+  }
+
+  async mailTotals(campaignIds: string[]): Promise<MailTotals> {
+    if (campaignIds.length === 0) return { recipients: [], events: [] };
+    const r = schema.mailRecipients;
+    const e = schema.mailEvents;
+    const [recipients, events] = await Promise.all([
+      this.run((db) => db.select({ campaignId: r.campaignId, status: r.status, count: count() }).from(r).where(inArray(r.campaignId, campaignIds)).groupBy(r.campaignId, r.status)),
+      this.run((db) => db.select({ campaignId: e.campaignId, kind: e.kind, count: count(), people: sql<string>`count(distinct ${e.email})` }).from(e).where(inArray(e.campaignId, campaignIds)).groupBy(e.campaignId, e.kind)),
+    ]);
+    return { recipients: recipients.map((x) => ({ ...x, count: Number(x.count) })), events: events.map((x) => ({ ...x, count: Number(x.count), people: Number(x.people) })) };
+  }
+
+  async countNoticeMails(input: { from: Date; to: Date; exceptClientId: string | null }): Promise<NoticeMailHour[]> {
+    const t = schema.ownerNotices;
+    const hour = hourStart(t.emailedAt);
+    const rows = await this.run((db) =>
+      db
+        .select({ kind: t.kind, hour, n: count() })
+        .from(t)
+        .where(and(gte(t.emailedAt, input.from), lt(t.emailedAt, input.to), input.exceptClientId ? ne(t.clientId, input.exceptClientId) : undefined))
+        .groupBy(t.kind, hour)
+        .orderBy(asc(hour), asc(t.kind)),
+    );
+    return rows.map((r) => ({ kind: r.kind, at: new Date(`${r.hour}Z`), count: Number(r.n) }));
+  }
   // 78.3 Watching
 
   async startJobRun(job: WatchedJob, startedAt: Date): Promise<number> {
@@ -14463,6 +14702,229 @@ export class MysqlStore implements DataStore {
     return result.affectedRows === 1;
   }
 
+
+  // 300 The website's own statistics
+
+  async siteDaySalt(day: string, fresh: string): Promise<string> {
+    const t = schema.siteSalts;
+    await this.run((db) => db.insert(t).ignore().values({ day, salt: fresh }));
+    const [row] = await this.run((db) => db.select().from(t).where(eq(t.day, day)));
+    return row?.salt ?? fresh;
+  }
+
+  async deleteSiteSaltsBefore(day: string): Promise<number> {
+    const [result] = await this.run((db) => db.delete(schema.siteSalts).where(lt(schema.siteSalts.day, day)));
+    return result.affectedRows;
+  }
+
+  async findSiteVisit(visitor: string, area: SiteArea, since: Date): Promise<SiteVisit | null> {
+    const t = schema.siteVisits;
+    const [row] = await this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(eq(t.visitor, visitor), gte(t.lastAt, since), eq(t.area, area)))
+        .orderBy(desc(t.lastAt))
+        .limit(1),
+    );
+    return row ?? null;
+  }
+
+  async createSiteVisit(visit: SiteVisit): Promise<void> {
+    await this.run((db) => db.insert(schema.siteVisits).values(visit));
+  }
+
+  async addSiteHits(visitId: string, sent: SiteHit[]): Promise<void> {
+    if (sent.length === 0) return;
+    const t = schema.siteVisits;
+    const h = schema.siteHits;
+    await this.run((db) =>
+      db.transaction(async (tx) => {
+        const there = new Set((await tx.select({ id: h.id }).from(h).where(inArray(h.id, sent.map((s) => s.id)))).map((r) => r.id));
+        const hits = sent.filter((s) => !there.has(s.id));
+        if (hits.length === 0) return;
+        const views = hits.filter((s) => s.kind === "view");
+        const last = hits[hits.length - 1]!;
+        await tx.insert(h).ignore().values(hits);
+        await tx
+          .update(t)
+          .set({
+            views: sql`${t.views} + ${views.length}`,
+            clicks: sql`${t.clicks} + ${hits.length - views.length}`,
+            lastAt: last.at,
+            ...(views.length ? { exitPath: views[views.length - 1]!.path } : {}),
+          })
+          .where(eq(t.id, visitId));
+      }),
+    );
+  }
+
+  async endSiteHit(id: string, end: HitEnd, now: Date): Promise<boolean> {
+    const h = schema.siteHits;
+    const v = schema.siteVisits;
+    return this.run((db) =>
+      db.transaction(async (tx) => {
+        const [hit] = await tx.select().from(h).where(and(eq(h.id, id), eq(h.kind, "view"))).for("update");
+        if (!hit) return false;
+        const seconds = Math.max(hit.seconds, end.seconds);
+        await tx
+          .update(h)
+          .set({ seconds, scroll: Math.max(hit.scroll, end.scroll), lcp: end.lcp ?? hit.lcp, inp: end.inp ?? hit.inp, cls: end.cls ?? hit.cls, ttfb: end.ttfb ?? hit.ttfb })
+          .where(eq(h.id, id));
+        await tx
+          .update(v)
+          .set({ seconds: sql`${v.seconds} + ${seconds - hit.seconds}`, lastAt: now })
+          .where(eq(v.id, hit.visitId));
+        return true;
+      }),
+    );
+  }
+
+  async markSiteSignUp(visitor: string, since: Date): Promise<boolean> {
+    const visit = await this.findSiteVisit(visitor, "website", since);
+    if (!visit) return false;
+    await this.run((db) => db.update(schema.siteVisits).set({ signedUp: true }).where(eq(schema.siteVisits.id, visit.id)));
+    return true;
+  }
+
+  async deleteSiteVisitsBefore(day: string, limit: number): Promise<number> {
+    // Their pages go with them (the foreign key).
+    const [result] = await this.run((db) => db.delete(schema.siteVisits).where(lt(schema.siteVisits.day, day)).limit(limit));
+    return result.affectedRows;
+  }
+
+  /** The visits of these days that the filter keeps; "-" asks for those where the value isn't known. */
+  private siteWhere(days: DayRange | null, filter: VisitFilter): SQL | undefined {
+    const t = schema.siteVisits;
+    const is = (column: AnyMySqlColumn, value: string | undefined) => (value === undefined ? undefined : value === "-" ? isNull(column) : eq(column, value));
+    const h = schema.siteHits;
+    return and(
+      days ? and(gte(t.day, days.from), lte(t.day, days.to)) : undefined,
+      is(t.area, filter.area),
+      is(t.country, filter.country),
+      is(t.city, filter.city),
+      is(t.channel, filter.channel),
+      is(t.source, filter.source),
+      is(t.campaign, filter.campaign),
+      is(t.device, filter.device),
+      is(t.browser, filter.browser),
+      is(t.os, filter.os),
+      is(t.language, filter.language),
+      filter.path === undefined ? undefined : sql`exists (select 1 from ${h} where ${h.visitId} = ${t.id} and ${h.kind} = 'view' and ${h.path} = ${filter.path})`,
+    );
+  }
+
+  private siteSums() {
+    const t = schema.siteVisits;
+    return {
+      visitors: sql<number>`count(distinct ${t.visitor})`.mapWith(Number),
+      visits: sql<number>`count(*)`.mapWith(Number),
+      views: sql<number>`coalesce(sum(${t.views}), 0)`.mapWith(Number),
+      bounces: sql<number>`coalesce(sum(${t.views} <= 1 and ${t.clicks} = 0), 0)`.mapWith(Number),
+      seconds: sql<number>`coalesce(sum(${t.seconds}), 0)`.mapWith(Number),
+      signUps: sql<number>`coalesce(sum(${t.signedUp}), 0)`.mapWith(Number),
+      clicks: sql<number>`coalesce(sum(${t.clicks}), 0)`.mapWith(Number),
+    };
+  }
+
+  async siteTotals(days: DayRange, filter: VisitFilter): Promise<VisitTotals> {
+    const [row] = await this.run((db) => db.select(this.siteSums()).from(schema.siteVisits).where(this.siteWhere(days, filter)));
+    return row!;
+  }
+
+  async siteGroups(days: DayRange, by: [VisitKey] | [VisitKey, VisitKey], filter: VisitFilter, options: { order?: "visitors" | "key"; limit?: number } = {}): Promise<VisitGroup[]> {
+    const t = schema.siteVisits;
+    const [first, second] = [t[by[0]], by[1] ? t[by[1]] : null];
+    const text = (column: AnyMySqlColumn) => sql<string | null>`cast(${column} as char)`;
+    const rows = await this.run((db) =>
+      db
+        .select({ key: text(first), key2: second ? text(second) : sql<null>`null`, ...this.siteSums() })
+        .from(t)
+        .where(this.siteWhere(days, filter))
+        .groupBy(first, ...(second ? [second] : []))
+        .orderBy(...(options.order === "key" ? [asc(first), ...(second ? [asc(second)] : [])] : [desc(sql`count(distinct ${t.visitor})`), desc(sql`count(*)`), asc(first)]))
+        .limit(options.limit ?? 20_000),
+    );
+    return rows;
+  }
+
+  async siteTopPages(days: DayRange, filter: VisitFilter, limit: number): Promise<PageGroup[]> {
+    const h = schema.siteHits;
+    const t = schema.siteVisits;
+    return this.run((db) =>
+      db
+        .select({
+          path: h.path,
+          views: sql<number>`count(*)`.mapWith(Number),
+          visitors: sql<number>`count(distinct ${t.visitor})`.mapWith(Number),
+          seconds: sql<number>`coalesce(sum(${h.seconds}), 0)`.mapWith(Number),
+          scroll: sql<number>`coalesce(round(avg(nullif(${h.scroll}, 0))), 0)`.mapWith(Number),
+          missing: sql<number>`coalesce(sum(${h.missing}), 0)`.mapWith(Number),
+        })
+        .from(h)
+        .innerJoin(t, eq(t.id, h.visitId))
+        .where(and(eq(h.kind, "view"), gte(h.day, days.from), lte(h.day, days.to), this.siteWhere(null, filter)))
+        .groupBy(h.path)
+        .orderBy(desc(sql`count(*)`), asc(h.path))
+        .limit(limit),
+    );
+  }
+
+  async siteClicks(days: DayRange, filter: VisitFilter, by: "target" | "path"): Promise<ClickGroup[]> {
+    const h = schema.siteHits;
+    const t = schema.siteVisits;
+    const column = by === "target" ? h.target : h.path;
+    const rows = await this.run((db) =>
+      db
+        .select({ name: h.name, value: column, clicks: sql<number>`count(*)`.mapWith(Number), visitors: sql<number>`count(distinct ${t.visitor})`.mapWith(Number) })
+        .from(h)
+        .innerJoin(t, eq(t.id, h.visitId))
+        .where(and(eq(h.kind, "click"), gte(h.day, days.from), lte(h.day, days.to), this.siteWhere(null, filter)))
+        .groupBy(h.name, column)
+        .orderBy(desc(sql`count(*)`), asc(h.name), asc(column))
+        .limit(1000),
+    );
+    return rows.map((r) => ({ name: r.name ?? "", target: by === "target" ? r.value : null, path: by === "path" ? r.value : null, clicks: r.clicks, visitors: r.visitors }));
+  }
+
+  async siteSpeed(days: DayRange, filter: VisitFilter, limit: number): Promise<SpeedRow[]> {
+    const h = schema.siteHits;
+    const t = schema.siteVisits;
+    return this.run((db) =>
+      db
+        .select({ path: h.path, device: t.device, lcp: h.lcp, inp: h.inp, cls: h.cls, ttfb: h.ttfb })
+        .from(h)
+        .innerJoin(t, eq(t.id, h.visitId))
+        .where(and(eq(h.kind, "view"), gte(h.day, days.from), lte(h.day, days.to), or(isNotNull(h.lcp), isNotNull(h.ttfb)), this.siteWhere(null, filter)))
+        .orderBy(desc(h.at))
+        .limit(limit),
+    );
+  }
+
+  async listSiteVisits(input: { days?: DayRange; since?: Date; filter: VisitFilter; limit: number; offset?: number }): Promise<SiteVisit[]> {
+    const t = schema.siteVisits;
+    return this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(this.siteWhere(input.days ?? null, input.filter), input.since ? gte(t.lastAt, input.since) : undefined))
+        .orderBy(desc(input.since ? t.lastAt : t.startedAt), asc(t.id))
+        .limit(input.limit)
+        .offset(input.offset ?? 0),
+    );
+  }
+
+  async listSiteHits(visitIds: string[]): Promise<SiteHit[]> {
+    if (visitIds.length === 0) return [];
+    const h = schema.siteHits;
+    return this.run((db) => db.select().from(h).where(inArray(h.visitId, visitIds)).orderBy(asc(h.at), asc(h.id)));
+  }
+
+  async firstSiteDay(): Promise<string | null> {
+    const t = schema.siteVisits;
+    const [row] = await this.run((db) => db.select({ day: t.day }).from(t).orderBy(asc(t.day)).limit(1));
+    return row?.day ?? null;
+  }
 }
 
 /** 125 The time a call holds while it isn't cancelled (unique in the table); null frees it. */
@@ -14478,6 +14940,16 @@ function managerCallOf({ slot: _slot, ...row }: typeof schema.accountManagerCall
 /** 73 Apps that aren't deleted. */
 function liveApp() {
   return isNull(schema.apps.deletedAt);
+}
+
+/** 300 One text field of a JSON column, without reading the rest of it; null when it isn't there. */
+function jsonField(column: AnyMySqlColumn, field: "kind" | "platform" | "cause" | "only" | "code" | "stage") {
+  return sql<string | null>`json_unquote(json_extract(${column}, ${sql.raw(`'$.${field}'`)}))`;
+}
+
+/** 300 The hour (UTC, as times are saved) a moment fell in, as "2026-12-28T14:00:00". */
+function hourStart(column: AnyMySqlColumn) {
+  return sql<string>`date_format(${column}, '%Y-%m-%dT%H:00:00')`;
 }
 
 /** Paid orders sold through Yallapp's account; 291.11 but the ones our team took off the list, or (`deleted`) only those. */

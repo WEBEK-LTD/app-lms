@@ -113,7 +113,7 @@ const tr: Strings<typeof en> = {
   scan: "Bu kartı açmak için tarayın",
   scanLabel: "{name} kartının QR kodu",
   madeWith: "{brand} ile yapıldı",
-  hidden: "Gizli: yayımlanana kadar bu kartı yalnızca ekip görür.",
+  hidden: "Gizli: yayınlanana kadar bu kartı yalnızca ekip görür.",
   metaDescription: "{name} kişisini kaydedin, WhatsApp'tan yazın, görüşme ayarlayın ya da çalışmaları görün.",
   metaDescriptionTitle: "{title}. Kişiyi kaydedin, WhatsApp'tan yazın, görüşme ayarlayın ya da çalışmaları görün.",
 };

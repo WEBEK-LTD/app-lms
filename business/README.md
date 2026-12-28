@@ -255,6 +255,30 @@ as the server sends them). Logos, covers, staff and deleting stay on the
 dashboard: the Owner API has none of them. The demo has Maarad, a clothes
 store with seven boutiques.
 
+Roadmap 301: the side of Yallapp's own team (`lib/features/staff/`, strings in
+`tool/strings_p301.py`). Someone on the team signs in on the same screen; the
+server answers with a session of its own for it (`SignInResult.team`), kept
+apart from an owner's (`teamTokenStoreProvider`), and `HttpStaffApi`
+(`lib/core/api/staff_api.dart`, the contract's `/staff/…` paths) sends only
+that one. The session's state is `TeamSide`; its screens are under
+`/yallapp/…` (`TeamPaths`), which the router opens to nobody else. Someone who
+has an app too gets both sessions and changes between them in More
+(`switchSide`; the last side is remembered), and a push opens the side it is
+about (`type: staff`). Home has today's figures, what waits and the news;
+then clients, payments, builds, publishing, alerts, calls and reviews, with
+the actions the person's role has (the server checks each again). Email: the
+mailboxes together or one, folders, unread and mine, the search, archive and
+delete with a swipe and Undo; a conversation with who takes it and who is
+writing; answers, answers to all (never naming the hidden copies), forwards,
+drafts kept as they're typed, ready answers, photos up to 4 MB together. An
+email's own design opens in a web view with JavaScript off and remote pictures
+blocked until asked for (`mailPageProvider`). Mailboxes connects one (the
+password goes to the server and never comes back), chooses who uses it, and
+keeps the person's own. The demo signs in as `team@example.com`;
+`YB_SHOTS_DIR=… flutter test test/widget/phase301_shots_test.dart` draws the
+screens. Before the release with it: read the stores' data forms again (the
+team's emails are read in the app) and change What's new.
+
 Each screen and quick action is shown only when the app has it
 (`AppSummary.features`): the second tab is the app's main tool (Events,
 Appointments, Orders, Donations or its catalog), Inbox and Stats appear when

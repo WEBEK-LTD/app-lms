@@ -95,8 +95,8 @@ async function setUp(type: "Store" | "Bookings", name: string) {
 const switcher = () => own.getByLabel("Current app");
 
 async function switchTo(label: string) {
-  // Choosing an app sends the switcher form at once; wait for the server to remember the choice.
-  await Promise.all([own.waitForResponse((r) => r.request().method() === "POST"), switcher().selectOption({ label })]);
+  // Choosing an app sends the switcher form at once; wait for the server to remember the choice (not for the visit's count, 300, which every page sends).
+  await Promise.all([own.waitForResponse((r) => r.request().method() === "POST" && !r.url().endsWith("/api/visit")), switcher().selectOption({ label })]);
   await own.waitForLoadState();
   await expect(switcher().locator("option:checked")).toHaveText(label);
 }

@@ -118,6 +118,13 @@ describe("146 Studio's plans have the regular plans' billing periods", () => {
     expect(studioHtml("24")).toContain("EGP 10,800");
   });
 
+  it("299.8 keeps a limit's number and its words together, in one element of the row", () => {
+    const html = sp(renderToStaticMarkup(createElement(PlanCards, { plans: plansForSale(plans, "regular"), view: POUNDS_VIEW, period: null })));
+    const rows = html.match(/<li class="flex items-center gap-2\.5">[\s\S]*?<\/li>/g)!;
+    expect(rows.some((row) => row.includes("data-count="))).toBe(true);
+    for (const row of rows) expect(row).toMatch(/^<li [^>]*><span [^>]*>\w+<\/span><span class="min-w-0">(?:(?!<\/?li)[\s\S])*<\/span><\/li>$/);
+  });
+
   it("lets a Studio project pay a Studio plan for any of its periods, never a regular app", () => {
     const options = cardPlanOptions(plans, null, "kashier", POUNDS_VIEW, "studio");
     expect(options.map((p) => p.id)).toEqual(["studio_2"]);
@@ -307,7 +314,7 @@ describe("154 the pricing page by day and by night", () => {
 
   it("has the new words in English, Arabic and Turkish, and nothing says AI", () => {
     for (const lang of ["ar", "tr"] as const) {
-      for (const key of ["studioTag", "kindsMore", "kindsFewer", "faqLifetime", "faqChange", "faqFees", "faqUsers"] as const) {
+      for (const key of ["studioTag", "kindsMore", "kindsFewer", "faqPay", "faqEnds", "faqCancel", "faqLifetime", "faqChange", "faqFees", "faqUsers"] as const) {
         expect(messagesFor(lang).pricing[key], `${lang} ${key}`).toBeTruthy();
         expect(messagesFor(lang).pricing[key], `${lang} ${key}`).not.toBe(messagesFor("en").pricing[key]);
       }

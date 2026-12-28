@@ -1,9 +1,12 @@
 import { getStore } from "@/lib/data";
-import { appUrl, internalJobSecret, signingSecret } from "@/lib/env";
+import { appUrl, encryptionKey, internalJobSecret, signingSecret } from "@/lib/env";
 import { errorResponse, hasBearerToken, json } from "@/lib/http";
 import { openMailer } from "@/lib/mail";
 import { runMailCampaigns } from "@/lib/mailing/campaigns";
+import { ownerPushDeps } from "@/lib/owner/push-env";
 import { getPlans } from "@/lib/settings/platform";
+import { runStaffMinute } from "@/lib/staff/job";
+import { getStaffStore } from "@/lib/staff/store/server";
 import { teamMail } from "@/lib/watch/env";
 
 /**
@@ -12,6 +15,8 @@ import { teamMail } from "@/lib/watch/env";
  * rate. `netlify/functions/mail-campaigns.mts` calls it every minute with
  * `Authorization: Bearer $INTERNAL_JOB_SECRET`, again while `more` says a
  * campaign may send more now. Safe to call again, also at the same time.
+ * 301 It also checks the team's mailboxes and pushes the team's news
+ * (lib/staff/job.ts); each mailbox is checked by one run at a time.
  */
 export const dynamic = "force-dynamic";
 
@@ -20,6 +25,10 @@ export async function POST(request: Request): Promise<Response> {
     return errorResponse(401, "unauthorized", "A valid job token is required.", { "www-authenticate": 'Bearer realm="yallapp-internal"' });
   }
   const store = await getStore();
+  // 301 The team's mailboxes and its phones' news go in the same minute call, beside the campaigns: neither waits for the other.
+  const staff = await getStaffStore();
+  const now = new Date();
+  const team = runStaffMinute({ staff, key: encryptionKey(), now: () => new Date() }, async () => ({ ...(await ownerPushDeps(now, store)), staff }), 7000);
   const report = await runMailCampaigns({
     store,
     now: () => new Date(),
@@ -32,5 +41,5 @@ export async function POST(request: Request): Promise<Response> {
     budgetMs: 7000,
     alertMail: teamMail,
   });
-  return json(report);
+  return json({ ...report, team: await team });
 }

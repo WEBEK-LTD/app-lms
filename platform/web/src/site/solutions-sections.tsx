@@ -5,10 +5,11 @@ import { DeviceFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
 import { CheckList, Comparison, MoreLink, Section, SectionTitle } from "@/components/marketing";
 import { getSiteContent } from "@/lib/content/get";
-import { STUDIO_SOLUTIONS } from "@/lib/marketing";
-import { allSolutionsFor, comparisonFor, screenAltFor, solutionFor, solutionsFor } from "@/lib/marketing-lang";
+import { capitalise } from "@/lib/seo-bot/text";
+import { screenFor, screensFor, STUDIO_SOLUTIONS } from "@/lib/marketing";
+import { allSolutionsFor, comparisonFor, screenAltFor, solutionFor, solutionsFor, studioOnlyText } from "@/lib/marketing-lang";
 import { fillItem } from "@/lib/site-editor/templates";
-import { messagesFor, type Lang } from "@/i18n";
+import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { storyCopyFor } from "@/content/stories";
 import { storyOfSolution } from "@/site/story/links";
@@ -50,14 +51,15 @@ export function SolutionsKinds({ lang, w, v }: PageSectionProps) {
           </p>
           <Link
             href={localePath(lang, `/solutions/${s.id}`)}
-            className="flex h-[50px] items-center gap-2 self-start rounded-xl bg-midnight px-5 font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
+            className="flex min-h-[50px] items-center py-2 leading-snug gap-2 self-start rounded-xl bg-midnight px-5 font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
           >
-            {fillItem(v("more"), { apps: s.apps })}
+            {/* 299.8 Turkish starts with the apps' name, which is in lower case. */}
+            {capitalise(fillItem(v("more"), { apps: s.apps }), lang)}
             <Icon name="arrow_forward" size={20} />
           </Link>
         </div>
         <div className="flex min-w-0 flex-[1_1_300px] flex-wrap justify-center gap-5">
-          {s.screens.slice(0, 2).map((screen) => (
+          {screensFor(s.screens, lang).slice(0, 2).map((screen) => (
             <DeviceFrame key={screen} screen={screen} size="sm" alt={alt[screen]} />
           ))}
         </div>
@@ -66,13 +68,10 @@ export function SolutionsKinds({ lang, w, v }: PageSectionProps) {
   ));
 }
 
-/** 266 Yallapp Studio's kinds, each with its own page (the car showroom's newest), after the app editor's. */
+/** 266 Yallapp Studio's kinds, each with its own page, after the app editor's; 299.7 and Studio's own page. */
 export function SolutionsStudio({ lang, w }: PageSectionProps) {
-  // 266 Studio's kinds, the car showroom first.
   const classic = new Set(solutionsFor(lang).map((s) => s.id));
-  const studioKinds = allSolutionsFor(lang)
-    .filter((s) => !classic.has(s.id))
-    .sort((a, b) => Number(b.id === "car-showroom") - Number(a.id === "car-showroom"));
+  const studioKinds = allSolutionsFor(lang).filter((s) => !classic.has(s.id));
   return (
     <Section id="studio-kinds">
       <SectionTitle title={w("title")} text={w("text")} />
@@ -81,7 +80,7 @@ export function SolutionsStudio({ lang, w }: PageSectionProps) {
           <li key={s.id}>
             <Link
               href={localePath(lang, `/solutions/${s.id}`)}
-              className={`flex h-12 items-center gap-2.5 rounded-xl border px-4 text-[15px] font-bold no-underline ${s.id === "car-showroom" ? "border-midnight bg-midnight text-white hover:bg-ink-3 hover:text-white" : "border-line bg-white text-midnight hover:border-midnight hover:text-midnight"}`}
+              className="flex h-12 items-center gap-2.5 rounded-xl border border-line bg-white px-4 text-[15px] font-bold text-midnight no-underline hover:border-midnight hover:text-midnight"
             >
               <Icon name={s.icon} size={20} />
               {s.name}
@@ -89,6 +88,7 @@ export function SolutionsStudio({ lang, w }: PageSectionProps) {
           </li>
         ))}
       </ul>
+      <MoreLink href={localePath(lang, "/yallapp-studio")}>{messagesFor(lang).solutions.studioButton}</MoreLink>
     </Section>
   );
 }
@@ -127,7 +127,8 @@ export async function SolutionTitle(props: PageSectionProps) {
   const alt = screenAltFor(props.lang);
   const words: Record<string, string> = titleWords(text);
   const word = (field: string) => words[field] ?? "";
-  return <PageTitleBand w={word} v={word} aside={<DeviceFrame screen={s.screens[0]!} size="lg" alt={alt[s.screens[0]!]} priority />} />;
+  const screen = screenFor(s.screens[0]!, props.lang);
+  return <PageTitleBand w={word} v={word} aside={<DeviceFrame screen={screen} size="lg" alt={alt[screen]} priority />} />;
 }
 
 /** The Studio story page that tells this kind's day, if there is one. */
@@ -155,7 +156,7 @@ export async function SolutionStory(props: PageSectionProps) {
         </div>
         <Link
           href={lp(storyPath(storyId))}
-          className="flex h-[50px] items-center gap-2 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight"
+          className="flex min-h-[50px] items-center py-2 leading-snug gap-2 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight"
         >
           {w("button")}
           <Icon name="arrow_forward" size={20} className="icon-flip" />
@@ -243,7 +244,7 @@ export async function SolutionInApp(props: PageSectionProps) {
           </div>
         </div>
         <div className="flex min-w-0 flex-[1_1_300px] flex-wrap justify-center gap-5">
-          {s.screens.slice(1).map((screen) => (
+          {screensFor(s.screens, props.lang).slice(1).map((screen) => (
             <DeviceFrame key={screen} screen={screen} size="sm" alt={alt[screen]} />
           ))}
         </div>
@@ -283,7 +284,7 @@ export async function SolutionShowroomTemplates(props: PageSectionProps) {
       <SectionTitle title={t.showroomLooksTitle} text={t.showroomLooksText} />
       {/* The five in one row on a computer. */}
       <div className="grid gap-8 [grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))]">
-        {SHOWROOM_TEMPLATES.map((tpl) => (
+        {SHOWROOM_TEMPLATES.map((tpl) => ({ ...tpl, screen: screenFor(tpl.screen, props.lang) })).map((tpl) => (
           <div key={tpl.screen} className="flex flex-col items-center gap-4 text-center">
             <DeviceFrame screen={tpl.screen} size="sm" alt={alt[tpl.screen]} />
             <div className="flex max-w-[260px] flex-col gap-1">
@@ -352,10 +353,10 @@ export async function SolutionDemo(props: PageSectionProps) {
         </div>
         <Link
           href={studio ? `${lp("/demo/studio")}#${s.demoSlug}` : `${lp("/demo")}#${s.demoSlug}`}
-          className="flex h-[50px] items-center gap-2.5 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
+          className="flex min-h-[50px] items-center py-2 leading-snug gap-2.5 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
         >
           <Icon name="smartphone" size={20} />
-          {fillItem(v("button"), { demo: s.demo })}
+          {capitalise(fillItem(v("button"), { demo: s.demo }), lang)}
         </Link>
       </div>
     </Section>
@@ -402,7 +403,7 @@ export async function SolutionStudio(props: PageSectionProps) {
         </div>
         <Link
           href={localePath(lang, "/yallapp-studio")}
-          className="flex h-[50px] items-center gap-2.5 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
+          className="flex min-h-[50px] items-center py-2 leading-snug gap-2.5 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
         >
           {w("button")}
           <Icon name="arrow_forward" size={20} />
@@ -466,7 +467,7 @@ export async function solutionsWords(lang: Lang): Promise<Record<string, Record<
   return {
     solutionsTitle: titleWords(text),
     solutionsKinds: { contentFrom: m.solutions.contentFrom, more: m.common.moreAbout },
-    solutionsStudio: { title: m.solutions.studioKindsTitle, text: m.solutions.studioKindsText },
+    solutionsStudio: { title: m.solutions.studioKindsTitle, text: formatMessage(lang, m.solutions.studioKindsText, { kinds: studioOnlyText(lang) }) },
     solutionsEvery: { title: m.solutions.everyTitle, text: m.solutions.everyText },
   };
 }

@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
@@ -341,6 +343,34 @@ class InitialsAvatar extends StatelessWidget {
   }
 }
 
+/// 299.15 One size for words side by side (a bar's names, a week's days): how
+/// far the longest has to shrink to fit [width], never under 0.8.
+double oneScaleFor(
+  BuildContext context,
+  Iterable<(String, TextStyle)> words,
+  double width, {
+  TextScaler? textScaler,
+}) {
+  final base = DefaultTextStyle.of(context).style;
+  var scale = 1.0;
+  for (final (text, own) in words) {
+    final style = base.merge(own);
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: Directionality.of(context),
+      textScaler: textScaler ?? MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    // The space between the letters stays as it is.
+    final spaces = (style.letterSpacing ?? 0) * text.characters.length;
+    if (painter.width > width) {
+      scale = math.min(scale, (width - spaces) / (painter.width - spaces));
+    }
+    painter.dispose();
+  }
+  return scale.clamp(0.8, 1.0);
+}
+
 /// The widest a column of text and cards gets on a tablet.
 const readableWidth = 720.0;
 
@@ -365,28 +395,49 @@ EdgeInsets readablePadding(
 class HeroScrim extends StatelessWidget {
   const HeroScrim({super.key});
 
+  /// 299.17 Whole behind the clock, then fading: white icons stand out 3:1
+  /// even on a white photo.
+  static const shade = Color(0x750E0D24);
+
   @override
-  Widget build(BuildContext context) => Positioned(
-    top: 0,
-    left: 0,
-    right: 0,
-    height: MediaQuery.paddingOf(context).top + 72,
-    child: IgnorePointer(
-      child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light.copyWith(
-          statusBarColor: Colors.transparent,
-        ),
-        child: const DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color(0x590E0D24), Color(0x000E0D24)],
+  Widget build(BuildContext context) {
+    final top = MediaQuery.paddingOf(context).top;
+    return Positioned(
+      top: 0,
+      left: 0,
+      right: 0,
+      height: top + 72,
+      child: IgnorePointer(
+        child: StatusBarOn(
+          color: Colors.black,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: const [shade, shade, Color(0x000E0D24)],
+                stops: [0, top / (top + 72), 1],
+              ),
             ),
           ),
         ),
       ),
-    ),
+    );
+  }
+}
+
+/// 299.17 What stands behind the status bar in [color]: the clock and battery
+/// light or dark, as they read on it.
+class StatusBarOn extends StatelessWidget {
+  const StatusBarOn({super.key, required this.color, required this.child});
+
+  final Color color;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
+    value: overlayStyleOn(color),
+    child: child,
   );
 }
 
@@ -417,8 +468,8 @@ class StatusBarBackdrop extends StatelessWidget {
           right: 0,
           height: top,
           child: IgnorePointer(
-            child: AnnotatedRegion<SystemUiOverlayStyle>(
-              value: overlayStyleOn(color),
+            child: StatusBarOn(
+              color: color,
               child: ColoredBox(color: color),
             ),
           ),

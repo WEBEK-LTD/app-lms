@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
   // Action"). Netlify sets DEPLOY_ID for each build; local builds have none.
   deploymentId: process.env.DEPLOY_ID || undefined,
   reactStrictMode: true,
+  // 299.19 A page waits for its title and description. Next.js otherwise sends the page first and,
+  // when they are late (a saved title read from a slow database), puts them at the end of the body.
+  // The copy the network keeps then has no title in its head for anyone, the search engines and
+  // WhatsApp included. For every visitor, not only the bots on Next.js' own list.
+  htmlLimitedBots: /.*/,
   // 270.6 A page made ahead of time (`revalidate`) that is older than this is made again before it's
   // answered, never served stale: Netlify's cache keeps nothing of a stale answer, so the pages few
   // people open waited for the server at nearly every visit (src/lib/geo-vary.ts, `KEPT_PAGES`).

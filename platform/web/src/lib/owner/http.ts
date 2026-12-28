@@ -12,6 +12,8 @@ import type { RefundDeps } from "../refunds/service";
 import type { WooSiteDeps } from "../selling/woo-paid-orders";
 import type { TeamAccess, TeamPermission } from "../team/permissions";
 import type { Business, TeamMail } from "../team/service";
+import type { MailDeps } from "../staff/mail/boxes";
+import type { StaffStore } from "../staff/store";
 
 /**
  * 58 The Owner API's plumbing: what a handler gets, what it answers, and
@@ -46,6 +48,12 @@ export interface OwnerDeps {
   refreshSites?: (appIds: string[]) => void;
   /** 272.8 How the WordPress sites are reached (tests: a fake fetch, or LICENSE_REFRESH_TEST_URL's site). */
   site?: WooSiteDeps["site"];
+  /** 301 Yallapp's own team in Yallapp Business (lib/staff); without it the team is sent to the website. */
+  staff?: StaffStore;
+  /** 301 Runs after the answer went out (Next's `after`); without it, before. */
+  later?: (run: () => Promise<void>) => void;
+  /** 301 How mail servers are reached (tests: a fake one). */
+  mailServers?: Partial<Pick<MailDeps, "connect" | "send" | "checkSmtp" | "resolve">>;
 }
 
 export interface OwnerRequest {
@@ -61,6 +69,8 @@ export interface OwnerResult {
   status: number;
   body?: unknown;
   headers?: Record<string, string>;
+  /** 301 A file instead of JSON (an email's attachment), always given as a download. */
+  file?: { name: string; type: string; content: Buffer };
 }
 
 /** The signed-in person on a request. */

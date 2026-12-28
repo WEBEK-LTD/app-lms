@@ -25,13 +25,13 @@ function inLang<T>(by: Partial<Record<string, T>> | undefined, lang: string): T 
 }
 
 /** A content as the canvas reads it; `width`: with its pictures for phones that wide. */
-function pickableOf({ phones, own, made }: PhonesShown, key: string, lang: string, width: number | undefined): Pickable {
+function pickableOf({ phones, own, ownCoupons, made }: PhonesShown, key: string, lang: string, width: number | undefined): Pickable {
   const id = `${key} ${lang} ${width ?? ""}`;
   const known = made.get(id);
   if (known) return known;
   const content = inLang(phones.contents[key], lang);
   const shown = content ? phonePickable(width ? withPhonePictures(content, phones.site, width) : content, new Date()) : NO_DATA;
-  const pickable = own ? withOwnContent(shown, own) : shown;
+  const pickable = own ? withOwnContent(shown, own, ownCoupons) : shown;
   made.set(id, pickable);
   return pickable;
 }

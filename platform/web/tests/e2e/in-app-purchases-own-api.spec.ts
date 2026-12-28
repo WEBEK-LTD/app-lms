@@ -54,7 +54,8 @@ test("an academy on its own API needs Yallapp's sign-in to sell in the app", asy
   await own.getByLabel("Your website", { exact: true }).fill(`https://birch-${suffix}.test`);
   await own.getByLabel("Your API address").fill(clientApiAddress);
   await own.getByRole("button", { name: "Save & continue" }).click();
-  await expect(own.getByText("Saved. Your API didn't pass every check below")).toBeVisible();
+  // The save asks the name server about an address that isn't there: a lost question is asked again after five seconds.
+  await expect(own.getByText("Saved. Your API didn't pass every check below")).toBeVisible({ timeout: 30_000 });
 
   await own.goto("/dashboard");
   await own.getByRole("link", { name: "In-app purchases" }).click();

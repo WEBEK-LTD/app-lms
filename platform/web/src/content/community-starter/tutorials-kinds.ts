@@ -71,9 +71,9 @@ On **Couriers**, fill in **Add a courier**: their name, the mobile number they s
 
 ## 8. Build and publish
 
-A food delivery project makes two apps: your customers' app and your couriers' app (none when they use Yallapp Courier). **Builds & downloads** shows both side by side, each with its own builds and store listing. You can design and try before you choose a plan; building and publishing need one of Studio's plans, and each one includes the second app.
+A food delivery project makes two apps: your customers' app and your couriers' app (none when they use Yallapp Courier). **Builds & downloads** shows both side by side, each with its own builds and store listing. You can design and try before you choose a plan; building and publishing need one of Studio's plans, and the [pricing page](/pricing) shows which of them include the second app.
 
-Later, to bring in supermarkets and shops with their own panels, open **Marketplace settings** and tick **This app is a marketplace**: your restaurants and orders stay.
+Later, to bring in supermarkets and shops with their own panels, turn on the multi-vendor kind in the project's settings: your restaurants and orders stay.
 
 Guides: [Yallapp Studio](/docs/yallapp-studio), [Yallapp Courier for your couriers](/docs/yallapp-courier), [Multi-vendor apps](/docs/multi-vendor) and [Builds and downloads](/docs/builds).`,
       ar: `يتيح تطبيق توصيل الطعام لعملائك الطلب من عدة مطاعم باسمك، بينما يوصل مندوبوك الطلبات إلى الباب. يبدأ هذا الدرس من Sofra Eats، العرض التجريبي لتوصيل الطعام في Yallapp Studio، ويصل بك إلى تطبيق جاهز للبناء.
@@ -122,9 +122,9 @@ Guides: [Yallapp Studio](/docs/yallapp-studio), [Yallapp Courier for your courie
 
 ## 8. البناء والنشر
 
-يُنتج مشروع توصيل الطعام تطبيقين: تطبيق عملائك وتطبيق مندوبيك (ولا يُبنى الثاني إن عملوا في Yallapp Courier). وتعرض **الإصدارات والتنزيلات** التطبيقين جنبًا إلى جنب، لكلٍّ منهما عمليات بنائه وصفحته في المتجر. يمكنك التصميم والتجربة قبل اختيار خطة، أما البناء والنشر فيحتاجان إلى إحدى خطط Studio، وكلها تشمل التطبيق الثاني.
+يُنتج مشروع توصيل الطعام تطبيقين: تطبيق عملائك وتطبيق مندوبيك (ولا يُبنى الثاني إن عملوا في Yallapp Courier). وتعرض **الإصدارات والتنزيلات** التطبيقين جنبًا إلى جنب، لكلٍّ منهما عمليات بنائه وصفحته في المتجر. يمكنك التصميم والتجربة قبل اختيار باقة، أما البناء والنشر فيحتاجان إلى إحدى باقات Studio، وتعرض [صفحة الأسعار](/pricing) أيّ الباقات تشمل التطبيق الثاني.
 
-ولاحقًا، إن أردت ضمّ متاجر كبرى ومحلات لكلٍّ منها لوحته، افتح **إعدادات السوق** وفعّل **هذا التطبيق سوق إلكتروني**: تبقى مطاعمك وطلباتك كما هي.
+ولاحقًا، إن أردت ضمّ متاجر كبرى ومحلات لكلٍّ منها لوحته، فعّل النوع متعدد المتاجر من إعدادات المشروع: تبقى مطاعمك وطلباتك كما هي.
 
 الأدلة: [Yallapp Studio](/docs/yallapp-studio) و[Yallapp Courier لمناديبك](/docs/yallapp-courier) و[التطبيقات متعددة المتاجر](/docs/multi-vendor) و[عمليات البناء والتنزيلات](/docs/builds).`,
       tr: `Bir yemek teslimatı uygulaması, müşterilerinizin sizin adınızla birkaç restorandan sipariş vermesini, kuryelerinizin de siparişleri kapıya götürmesini sağlar. Bu rehber Yallapp Studio'nun yemek teslimatı demosu Sofra Eats ile başlar ve sizi derlenmeye hazır bir uygulamaya götürür.
@@ -173,9 +173,9 @@ Fiyatlarınız belirlenene kadar uygulama sipariş alamaz. **Teslimat ayarları*
 
 ## 8. Derleyin ve yayınlayın
 
-Bir yemek teslimatı projesi iki uygulama üretir: müşterilerinizin uygulaması ve kuryelerinizin uygulaması (kuryeler Yallapp Courier kullanıyorsa ikincisi yoktur). **Derlemeler ve indirmeler** ikisini yan yana gösterir; her birinin kendi derlemeleri ve mağaza sayfası vardır. Plan seçmeden önce tasarlayıp deneyebilirsiniz; derlemek ve yayınlamak Studio planlarından birini gerektirir ve her plan ikinci uygulamayı içerir.
+Bir yemek teslimatı projesi iki uygulama üretir: müşterilerinizin uygulaması ve kuryelerinizin uygulaması (kuryeler Yallapp Courier kullanıyorsa ikincisi yoktur). **Derlemeler ve indirmeler** ikisini yan yana gösterir; her birinin kendi derlemeleri ve mağaza sayfası vardır. Paket seçmeden önce tasarlayıp deneyebilirsiniz; derlemek ve yayınlamak Studio paketlerinden birini gerektirir, hangilerinin ikinci uygulamayı içerdiğini [fiyatlandırma sayfası](/pricing) gösterir.
 
-Daha sonra kendi panelleri olan süpermarketleri ve mağazaları da eklemek için **Pazaryeri ayarları**'nı açın ve **Bu uygulama bir pazar yeri** kutusunu işaretleyin: restoranlarınız ve siparişleriniz kalır.
+Daha sonra kendi panelleri olan süpermarketleri ve mağazaları da eklemek için projenin ayarlarında çok satıcılı türü açın: restoranlarınız ve siparişleriniz kalır.
 
 Rehberler: [Yallapp Studio](/docs/yallapp-studio), [Kuryeleriniz için Yallapp Courier](/docs/yallapp-courier), [Çok satıcılı uygulamalar](/docs/multi-vendor) ve [Derlemeler ve indirmeler](/docs/builds).`,
     },
@@ -186,7 +186,7 @@ Rehberler: [Yallapp Studio](/docs/yallapp-studio), [Kuryeleriniz için Yallapp C
     key: "studio-multi-vendor",
     section: "restaurants",
     level: "advanced",
-    tags: ["multi-vendor", "marketplace", "studio", "offers"],
+    tags: ["multi-vendor", "delivery", "studio", "offers"],
     cover: "/community/starter/multi-vendor-demo.jpg",
     title: {
       en: "Run a multi-vendor app: places, joining forms, offers, complaints and statements",
@@ -194,30 +194,30 @@ Rehberler: [Yallapp Studio](/docs/yallapp-studio), [Kuryeleriniz için Yallapp C
       tr: "Çok satıcılı bir uygulama yönetin: yerler, katılım formları, kampanyalar, şikâyetler ve hesap dökümleri",
     },
     summary: {
-      en: "From the Zad demo to a delivery app for many restaurants, supermarkets and shops: the marketplace's settings, adding places by hand or by a joining form, offers and the club, complaints and each place's statements.",
-      ar: "من العرض التجريبي Zad إلى تطبيق توصيل لعدة مطاعم ومتاجر كبرى ومحلات: إعدادات السوق، وإضافة الأماكن يدويًا أو عبر نموذج انضمام، والعروض والنادي، والشكاوى، وكشف حساب كل مكان.",
-      tr: "Zad demosundan birçok restoran, süpermarket ve mağaza için bir teslimat uygulamasına: pazar yerinin ayarları, yerleri elle veya katılım formuyla eklemek, kampanyalar ve kulüp, şikâyetler ve her yerin hesap dökümü.",
+      en: "From the Zad demo to a delivery app for many restaurants, supermarkets and shops: the app's settings, adding places by hand or by a joining form, offers and the club, complaints and each place's statements.",
+      ar: "من العرض التجريبي Zad إلى تطبيق توصيل لعدة مطاعم ومتاجر كبرى ومحلات: إعدادات التطبيق، وإضافة الأماكن يدويًا أو عبر نموذج انضمام، والعروض والنادي، والشكاوى، وكشف حساب كل مكان.",
+      tr: "Zad demosundan birçok restoran, süpermarket ve mağaza için bir teslimat uygulamasına: uygulamanın ayarları, yerleri elle veya katılım formuyla eklemek, kampanyalar ve kulüp, şikâyetler ve her yerin hesap dökümü.",
     },
     body: {
-      en: `A multi-vendor app puts many restaurants, supermarkets and shops in one delivery app under your name. Each place takes its own orders in its own panel, and you run the whole marketplace from the project's dashboard. This tutorial starts from Zad, Yallapp Studio's multi-vendor demo.
+      en: `A multi-vendor app puts many restaurants, supermarkets and shops in one delivery app under your name. Each place takes its own orders in its own panel, and you run the whole app from the project's dashboard. This tutorial starts from Zad, Yallapp Studio's multi-vendor demo.
 
 ## 1. Start from the Zad demo
 
-On **Make it yours**, type **Your app's name**, add your logo and pick your colour. **Comes with your app** lists all 25 pages and tabs and 3 places: restaurants and a supermarket. Select **Create my app**. A food delivery project can also become a marketplace later, keeping its restaurants and orders.
+On **Make it yours**, type **Your app's name**, add your logo and pick your colour. **Comes with your app** lists all 25 pages and tabs and 3 places: restaurants and a supermarket. Select **Create my app**. A food delivery project can also become a multi-vendor app later, keeping its restaurants and orders.
 
 ![Make it yours, from Zad](/community/starter/multi-vendor-demo.jpg)
 
-## 2. The marketplace's dashboard
+## 2. The app's dashboard
 
-The overview shows the project with its sample entries and **Before you publish**. The menu has the marketplace's pages: **Marketplace orders**, **Complaints**, **Vendors**, **Joining**, **Offers & club** and **Statements**, then the couriers and **Delivery settings**. In the editor, **Your first steps** suggests **Put in your own places**, with **Open my places**.
+The overview shows the project with its sample entries and **Before you publish**. The menu has the multi-vendor app's pages: the orders from every place, **Complaints**, **Vendors**, **Joining**, **Offers & club** and **Statements**, then the couriers and **Delivery settings**. In the editor, **Your first steps** suggests **Put in your own places**, with **Open my places**.
 
-![The marketplace's overview](/community/starter/multi-vendor-project.jpg)
+![The multi-vendor app's overview](/community/starter/multi-vendor-project.jpg)
 
-## 3. Marketplace settings
+## 3. The app's settings
 
-**Marketplace settings** sets how the whole marketplace works: **Country and currency**, **Taxes** (the rate and its name on receipts), the ways to pay, pick-up, orders for later, the club and the wallet. Each place sets its own delivery on its panel. If your plan doesn't include marketplaces yet, the page says so: you can set everything up, and the app opens the marketplace once it does.
+The settings page sets how the whole app works: **Country and currency**, **Taxes** (the rate and its name on receipts), the ways to pay, pick-up, orders for later, the club and the wallet. Each place sets its own delivery on its panel. If your plan doesn't include multi-vendor apps yet, the page says so: you can set everything up, and the app opens the places once it does.
 
-![Marketplace settings](/community/starter/multi-vendor-market-settings.jpg)
+![The multi-vendor app's settings](/community/starter/multi-vendor-market-settings.jpg)
 
 ## 4. Add places yourself
 
@@ -254,25 +254,25 @@ On **Statements**, choose a month and select **Show**: orders, sales, your commi
 ![Statements](/community/starter/multi-vendor-market-statements.jpg)
 
 Guides: [Multi-vendor apps](/docs/multi-vendor), [Yallapp Studio](/docs/yallapp-studio) and [Card payments](/docs/card-payments).`,
-      ar: `يجمع التطبيق متعدد المتاجر مطاعم ومتاجر كبرى ومحلات كثيرة في تطبيق توصيل واحد باسمك. يستقبل كل مكان طلباته في لوحته الخاصة، وتدير أنت السوق كله من لوحة تحكم المشروع. يبدأ هذا الدرس من Zad، العرض التجريبي متعدد المتاجر في Yallapp Studio.
+      ar: `يجمع التطبيق متعدد المتاجر مطاعم ومتاجر كبرى ومحلات كثيرة في تطبيق توصيل واحد باسمك. يستقبل كل مكان طلباته في لوحته الخاصة، وتدير أنت التطبيق كله من لوحة تحكم المشروع. يبدأ هذا الدرس من Zad، العرض التجريبي متعدد المتاجر في Yallapp Studio.
 
 ## 1. ابدأ من العرض التجريبي Zad
 
-في **خلّيه بتاعك** اكتب **اسم تطبيقك** وأضف شعارك واختر لونك. وتعرض **بييجي مع تطبيقك** كل الصفحات والتبويبات الـ 25 و3 أماكن: مطاعم ومتجرًا كبيرًا. اختر **اعمل تطبيقي**. ويمكن لمشروع توصيل طعام أيضًا أن يصبح سوقًا لاحقًا مع الاحتفاظ بمطاعمه وطلباته.
+في **خلّيه بتاعك** اكتب **اسم تطبيقك** وأضف شعارك واختر لونك. وتعرض **بييجي مع تطبيقك** كل الصفحات والتبويبات الـ 25 و3 أماكن: مطاعم ومتجرًا كبيرًا. اختر **اعمل تطبيقي**. ويمكن لمشروع توصيل طعام أيضًا أن يصبح تطبيقًا متعدد المتاجر لاحقًا مع الاحتفاظ بمطاعمه وطلباته.
 
 ![خلّيه بتاعك، من Zad](/community/starter/multi-vendor-demo.jpg)
 
-## 2. لوحة تحكم السوق
+## 2. لوحة تحكم التطبيق
 
-تعرض النظرة العامة المشروع بعيناته وقائمة **قبل ما تنشر**. وفي القائمة الجانبية صفحات السوق: **طلبات السوق** و**الشكاوى** و**التجار** و**الانضمام** و**العروض والنادي** و**كشوف الحساب**، ثم المناديب و**إعدادات التوصيل**. وفي المحرر تقترح **أول خطواتك** الخطوة **حط أماكنك إنت** مع زر **افتح أماكني**.
+تعرض النظرة العامة المشروع بعيناته وقائمة **قبل ما تنشر**. وفي القائمة الجانبية صفحات التطبيق متعدد المتاجر: طلبات كل الأماكن و**الشكاوى** و**التجار** و**الانضمام** و**العروض والنادي** و**كشوف الحساب**، ثم المناديب و**إعدادات التوصيل**. وفي المحرر تقترح **أول خطواتك** الخطوة **حط أماكنك إنت** مع زر **افتح أماكني**.
 
-![النظرة العامة للسوق](/community/starter/multi-vendor-project.jpg)
+![النظرة العامة للتطبيق متعدد المتاجر](/community/starter/multi-vendor-project.jpg)
 
-## 3. إعدادات السوق
+## 3. إعدادات التطبيق
 
-تضبط **إعدادات السوق** طريقة عمل السوق كله: **الدولة والعملة**، و**الضرائب** (النسبة واسمها في الإيصالات)، وطرق الدفع، والاستلام من المكان، والطلبات لوقت لاحق، والنادي والمحفظة. ويضبط كل مكان توصيله في لوحته. وإن لم تشمل خطتك الأسواق بعد، تخبرك الصفحة بذلك: يمكنك إعداد كل شيء، ويفتح التطبيق السوق حين تشملها الخطة.
+تضبط صفحة الإعدادات طريقة عمل التطبيق كله: **الدولة والعملة**، و**الضرائب** (النسبة واسمها في الإيصالات)، وطرق الدفع، والاستلام من المكان، والطلبات لوقت لاحق، والنادي والمحفظة. ويضبط كل مكان توصيله في لوحته. وإن لم تشمل باقتك التطبيقات متعددة المتاجر بعد، تخبرك الصفحة بذلك: يمكنك إعداد كل شيء، ويفتح التطبيق الأماكن حين تشملها الباقة.
 
-![إعدادات السوق](/community/starter/multi-vendor-market-settings.jpg)
+![إعدادات التطبيق متعدد المتاجر](/community/starter/multi-vendor-market-settings.jpg)
 
 ## 4. أضف الأماكن بنفسك
 
@@ -309,25 +309,25 @@ Guides: [Multi-vendor apps](/docs/multi-vendor), [Yallapp Studio](/docs/yallapp-
 ![كشوف الحساب](/community/starter/multi-vendor-market-statements.jpg)
 
 الأدلة: [التطبيقات متعددة المتاجر](/docs/multi-vendor) و[Yallapp Studio](/docs/yallapp-studio) و[الدفع بالبطاقة](/docs/card-payments).`,
-      tr: `Çok satıcılı bir uygulama, birçok restoranı, süpermarketi ve mağazayı sizin adınızla tek bir teslimat uygulamasında toplar. Her yer kendi siparişlerini kendi panelinde alır, siz de pazar yerinin tamamını projenin panelinden yönetirsiniz. Bu rehber Yallapp Studio'nun çok satıcılı demosu Zad ile başlar.
+      tr: `Çok satıcılı bir uygulama, birçok restoranı, süpermarketi ve mağazayı sizin adınızla tek bir teslimat uygulamasında toplar. Her yer kendi siparişlerini kendi panelinde alır, siz de uygulamanın tamamını projenin panelinden yönetirsiniz. Bu rehber Yallapp Studio'nun çok satıcılı demosu Zad ile başlar.
 
 ## 1. Zad demosuyla başlayın
 
-**Kendinizin yapın** sayfasında **Uygulamanızın adı** alanını doldurun, logonuzu ekleyin ve renginizi seçin. **Uygulamanızla gelenler** 25 sayfa ve sekmenin tümünü ve 3 yeri listeler: restoranlar ve bir süpermarket. **Uygulamamı oluştur**'u seçin. Bir yemek teslimatı projesi de daha sonra restoranlarını ve siparişlerini koruyarak pazar yerine dönüşebilir.
+**Kendinizin yapın** sayfasında **Uygulamanızın adı** alanını doldurun, logonuzu ekleyin ve renginizi seçin. **Uygulamanızla gelenler** 25 sayfa ve sekmenin tümünü ve 3 yeri listeler: restoranlar ve bir süpermarket. **Uygulamamı oluştur**'u seçin. Bir yemek teslimatı projesi de daha sonra restoranlarını ve siparişlerini koruyarak çok satıcılı bir uygulamaya dönüşebilir.
 
 ![Zad'dan Kendinizin yapın](/community/starter/multi-vendor-demo.jpg)
 
-## 2. Pazar yerinin paneli
+## 2. Uygulamanın paneli
 
-Genel bakış projeyi örnek kayıtlarıyla ve **Yayınlamadan önce** listesiyle gösterir. Menüde pazar yerinin sayfaları vardır: **Pazar yeri siparişleri**, **Şikâyetler**, **Satıcılar**, **Katılım**, **Kampanyalar ve kulüp** ve **Hesap dökümleri**, ardından kuryeler ve **Teslimat ayarları**. Düzenleyicide **İlk adımlarınız**, **Yerlerimi aç** düğmesiyle **Kendi yerlerinizi koyun** adımını önerir.
+Genel bakış projeyi örnek kayıtlarıyla ve **Yayınlamadan önce** listesiyle gösterir. Menüde çok satıcılı uygulamanın sayfaları vardır: bütün yerlerin siparişleri, **Şikâyetler**, **Satıcılar**, **Katılım**, **Kampanyalar ve kulüp** ve **Hesap dökümleri**, ardından kuryeler ve **Teslimat ayarları**. Düzenleyicide **İlk adımlarınız**, **Yerlerimi aç** düğmesiyle **Kendi yerlerinizi koyun** adımını önerir.
 
-![Pazar yerinin genel bakışı](/community/starter/multi-vendor-project.jpg)
+![Çok satıcılı uygulamanın genel bakışı](/community/starter/multi-vendor-project.jpg)
 
-## 3. Pazaryeri ayarları
+## 3. Uygulamanın ayarları
 
-**Pazaryeri ayarları** tüm pazar yerinin nasıl çalıştığını belirler: **Ülke ve para birimi**, **Vergiler** (oran ve fişlerdeki adı), ödeme yolları, gelip alma, sonrası için siparişler, kulüp ve cüzdan. Her yer kendi teslimatını kendi panelinde ayarlar. Planınız henüz pazar yerlerini içermiyorsa sayfa bunu söyler: her şeyi hazırlayabilirsiniz, plan içerdiğinde uygulama pazar yerini açar.
+Ayarlar sayfası uygulamanın tamamının nasıl çalıştığını belirler: **Ülke ve para birimi**, **Vergiler** (oran ve fişlerdeki adı), ödeme yolları, gelip alma, sonrası için siparişler, kulüp ve cüzdan. Her yer kendi teslimatını kendi panelinde ayarlar. Paketiniz henüz çok satıcılı uygulamaları içermiyorsa sayfa bunu söyler: her şeyi hazırlayabilirsiniz, paket içerdiğinde uygulama yerleri açar.
 
-![Pazaryeri ayarları](/community/starter/multi-vendor-market-settings.jpg)
+![Çok satıcılı uygulamanın ayarları](/community/starter/multi-vendor-market-settings.jpg)
 
 ## 4. Yerleri kendiniz ekleyin
 
@@ -459,7 +459,7 @@ Guides: [Yallapp Studio](/docs/yallapp-studio), [Yallapp Courier for your courie
 
 ## 3. لوحة تحكم المشروع
 
-تعرض النظرة العامة شحنات اليوم والمندوبين المناوبين وخطتك، مع قائمة **قبل ما تنشر**. وفي القائمة الجانبية **الخريطة المباشرة** و**الشحنات** و**المناديب** و**إعدادات التوصيل**. وليس لشركات التوصيل موقع إلكتروني: كل شيء يُضبط هنا.
+تعرض النظرة العامة شحنات اليوم والمندوبين المناوبين وباقتك، مع قائمة **قبل ما تنشر**. وفي القائمة الجانبية **الخريطة المباشرة** و**الشحنات** و**المناديب** و**إعدادات التوصيل**. وليس لشركات التوصيل موقع إلكتروني: كل شيء يُضبط هنا.
 
 ![النظرة العامة لمشروع التوصيل](/community/starter/delivery-project.jpg)
 
@@ -498,7 +498,7 @@ Guides: [Yallapp Studio](/docs/yallapp-studio), [Yallapp Courier for your courie
 
 ## 9. البناء والنشر
 
-مع تطبيق مندوبيك الخاص تعرض **الإصدارات والتنزيلات** التطبيقين جنبًا إلى جنب، لكلٍّ منهما عمليات بنائه وصفحته في المتجر وملاحظاته للمراجعين. ويحتاج البناء والنشر إلى إحدى خطط Studio.
+مع تطبيق مندوبيك الخاص تعرض **الإصدارات والتنزيلات** التطبيقين جنبًا إلى جنب، لكلٍّ منهما عمليات بنائه وصفحته في المتجر وملاحظاته للمراجعين. ويحتاج البناء والنشر إلى إحدى باقات Studio.
 
 الأدلة: [Yallapp Studio](/docs/yallapp-studio) و[Yallapp Courier لمناديبك](/docs/yallapp-courier) و[الدفع بالبطاقة](/docs/card-payments) و[عمليات البناء والتنزيلات](/docs/builds).`,
       tr: `Bir teslimat şirketinin projesi yalnızca Yallapp Studio'da yapılır. Müşteriler alış ve teslim yeriyle bir paket gönderir, yazarken fiyatı görür, nakit veya kartla öder ve paketi aşama aşama izler. Bu rehber Studio'nun teslimat demosu Sahm Express ile başlar.
@@ -517,7 +517,7 @@ Düzenleyicide **İlk adımlarınız**, **Kendi teslimat hizmetlerinizi koyun** 
 
 ## 3. Projenin paneli
 
-Genel bakış bugünkü gönderileri, görevdeki kuryeleri ve planınızı **Yayınlamadan önce** listesiyle birlikte gösterir. Menüde **Canlı harita**, **Gönderiler**, **Kuryeler** ve **Teslimat ayarları** vardır. Teslimat şirketlerinin web sitesi yoktur: her şey burada ayarlanır.
+Genel bakış bugünkü gönderileri, görevdeki kuryeleri ve paketinizi **Yayınlamadan önce** listesiyle birlikte gösterir. Menüde **Canlı harita**, **Gönderiler**, **Kuryeler** ve **Teslimat ayarları** vardır. Teslimat şirketlerinin web sitesi yoktur: her şey burada ayarlanır.
 
 ![Teslimat projesinin genel bakışı](/community/starter/delivery-project.jpg)
 
@@ -556,7 +556,7 @@ Müşteriler kuryeye nakit ya da kartla ödeyebilir. Kart için **Ödemeler**'i 
 
 ## 9. Derleyin ve yayınlayın
 
-Kuryelerinizin kendi uygulamasıyla **Derlemeler ve indirmeler** iki uygulamayı yan yana gösterir; her birinin kendi derlemeleri, mağaza sayfası ve inceleyicilere notları vardır. Derlemek ve yayınlamak Studio planlarından birini gerektirir.
+Kuryelerinizin kendi uygulamasıyla **Derlemeler ve indirmeler** iki uygulamayı yan yana gösterir; her birinin kendi derlemeleri, mağaza sayfası ve inceleyicilere notları vardır. Derlemek ve yayınlamak Studio paketlerinden birini gerektirir.
 
 Rehberler: [Yallapp Studio](/docs/yallapp-studio), [Kuryeleriniz için Yallapp Courier](/docs/yallapp-courier), [Kartla ödemeler](/docs/card-payments) ve [Derlemeler ve indirmeler](/docs/builds).`,
     },
@@ -679,7 +679,7 @@ Guides: [Yallapp Studio](/docs/yallapp-studio), [Card payments](/docs/card-payme
 
 يختار الركاب وجهتهم من موقعهم أو رابط خرائط أو الخريطة، الآن أو لوقت لاحق، ثم نوع المركبة، ويتابعون السائق القادم مع السيارة ورمز. ويمكنهم مشاركة الرحلة، ولديهم زر طوارئ، ويقيّمون الرحلة في نهايتها.
 
-يُنتج المشروع تطبيقين، تطبيق ركابك وتطبيق سائقيك، يظهران جنبًا إلى جنب في **الإصدارات والتنزيلات**. ويحتاج البناء والنشر إلى إحدى خطط Studio.
+يُنتج المشروع تطبيقين، تطبيق ركابك وتطبيق سائقيك، يظهران جنبًا إلى جنب في **الإصدارات والتنزيلات**. ويحتاج البناء والنشر إلى إحدى باقات Studio.
 
 الأدلة: [Yallapp Studio](/docs/yallapp-studio) و[الدفع بالبطاقة](/docs/card-payments) و[عمليات البناء والتنزيلات](/docs/builds).`,
       tr: `Bir yolculuk çağırma uygulaması, yolcuların nereye gideceklerini seçmesini, ücretiyle bir araç türü belirlemesini ve kendilerine gelen sürücüyü izlemesini sağlar. Sürücüleriniz sizin adınızla kendi uygulamalarında çalışır. Bu rehber Yallapp Studio'nun yolculuk demosu Masar Rides ile başlar.
@@ -730,7 +730,7 @@ Genel bakış projeyi örnek kayıtlarıyla ve **Yayınlamadan önce** listesiyl
 
 Yolcular nereye gideceklerini konumlarından, bir harita bağlantısından veya haritadan, şimdi ya da sonrası için seçer, bir araç türü belirler ve araç bilgisi ve bir kodla gelen sürücüyü izler. Yolculuğu paylaşabilir, acil durum düğmesini kullanabilir ve sonunda puan verebilirler.
 
-Proje iki uygulama üretir, yolcularınızınki ve sürücülerinizinki; **Derlemeler ve indirmeler**'de yan yana görünürler. Derlemek ve yayınlamak Studio planlarından birini gerektirir.
+Proje iki uygulama üretir, yolcularınızınki ve sürücülerinizinki; **Derlemeler ve indirmeler**'de yan yana görünürler. Derlemek ve yayınlamak Studio paketlerinden birini gerektirir.
 
 Rehberler: [Yallapp Studio](/docs/yallapp-studio), [Kartla ödemeler](/docs/card-payments) ve [Derlemeler ve indirmeler](/docs/builds).`,
     },
@@ -857,7 +857,7 @@ Guides: [Yallapp Studio](/docs/yallapp-studio), [Card payments](/docs/card-payme
 
 ## 9. البناء والنشر
 
-يُنتج المشروع تطبيقين، تطبيق ركابك وتطبيق سائقيك، جنبًا إلى جنب في **الإصدارات والتنزيلات**، لكلٍّ منهما صفحته في المتجر. ويحتاج البناء والنشر إلى إحدى خطط Studio.
+يُنتج المشروع تطبيقين، تطبيق ركابك وتطبيق سائقيك، جنبًا إلى جنب في **الإصدارات والتنزيلات**، لكلٍّ منهما صفحته في المتجر. ويحتاج البناء والنشر إلى إحدى باقات Studio.
 
 الأدلة: [Yallapp Studio](/docs/yallapp-studio) و[الدفع بالبطاقة](/docs/card-payments) و[عمليات البناء والتنزيلات](/docs/builds).`,
       tr: `Bir taksi projesi, yolcularının çevrelerindeki boş taksileri tam ekran bir haritada canlı gördüğü bir yolculuk projesidir. Sürücüler sizin adınızla kendi uygulamalarında, haritada çevrimiçi olur. Bu rehber Yallapp Studio'nun taksi demosu Lamha Taxi ile başlar.
@@ -910,7 +910,7 @@ Canlı harita, yolcular kullanmadan önce ayarlarını ister. **Haritalar ve can
 
 ## 9. Derleyin ve yayınlayın
 
-Proje iki uygulama üretir, yolcularınızınki ve sürücülerinizinki; **Derlemeler ve indirmeler**'de yan yana durur ve her birinin kendi mağaza sayfası vardır. Derlemek ve yayınlamak Studio planlarından birini gerektirir.
+Proje iki uygulama üretir, yolcularınızınki ve sürücülerinizinki; **Derlemeler ve indirmeler**'de yan yana durur ve her birinin kendi mağaza sayfası vardır. Derlemek ve yayınlamak Studio paketlerinden birini gerektirir.
 
 Rehberler: [Yallapp Studio](/docs/yallapp-studio), [Kartla ödemeler](/docs/card-payments) ve [Derlemeler ve indirmeler](/docs/builds).`,
     },

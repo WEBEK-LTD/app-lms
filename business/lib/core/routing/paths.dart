@@ -112,6 +112,44 @@ abstract final class Paths {
   static const vip = '/vip';
 }
 
+/// 301 The screens of Yallapp's own team.
+abstract final class TeamPaths {
+  static const home = '/yallapp/home';
+  static const mail = '/yallapp/mail';
+  static const clients = '/yallapp/clients';
+  static const work = '/yallapp/work';
+  static const more = '/yallapp/more';
+
+  static String thread(String id) =>
+      '/yallapp/mail/thread/${Uri.encodeComponent(id)}';
+  static const compose = '/yallapp/compose';
+  static const drafts = '/yallapp/drafts';
+  static const mailboxes = '/yallapp/mailboxes';
+  static String mailbox(String id) =>
+      '/yallapp/mailboxes/${Uri.encodeComponent(id)}';
+  static String newMailbox({required bool personal}) =>
+      '/yallapp/mailboxes/new${personal ? '?personal=1' : ''}';
+  static const templates = '/yallapp/templates';
+  static const notifications = '/yallapp/notifications';
+  static const devices = '/yallapp/devices';
+  static String client(String id) =>
+      '/yallapp/clients/${Uri.encodeComponent(id)}';
+  static String clientGroup(String group) => '/yallapp/clients?group=$group';
+  static const payments = '/yallapp/payments';
+  static String builds([String? status]) =>
+      status == null ? '/yallapp/builds' : '/yallapp/builds?status=$status';
+  static const publishing = '/yallapp/publishing';
+  static String publishingApp(String id) =>
+      '/yallapp/publishing/${Uri.encodeComponent(id)}';
+  static const alerts = '/yallapp/alerts';
+  static const calls = '/yallapp/calls';
+  static const reviews = '/yallapp/reviews';
+
+  static const tabs = {home, mail, clients, work, more};
+
+  static bool isTeam(String path) => path.startsWith('/yallapp/');
+}
+
 /// The tabs' roots: a link to one of them goes there, any other screen
 /// opens over the current one.
 const tabRoots = {

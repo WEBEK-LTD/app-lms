@@ -3785,6 +3785,7 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
   "113.9 A lecturer without advisees.": { ar: "محاضر بلا طلاب في الإرشاد.", tr: "Danışmanlık öğrencisi olmayan öğretim üyesi." },
   "113.9 Shown once a lecture's attendance is saved.": { ar: "يظهر بعد حفظ حضور المحاضرة.", tr: "Dersin yoklaması kaydedilince gösterilir." },
   "104.8.4 Yallapp Courier's sign-in: what to sign in with.": { ar: "شاشة تسجيل الدخول في Yallapp Courier: بماذا يسجّل المندوب دخوله.", tr: "Yallapp Courier girişi: neyle giriş yapılacağı." },
+  "302 Yallapp Courier's own screens for couriers.": { ar: "شاشات Yallapp Courier الخاصة بالمندوبين.", tr: "Yallapp Courier'da kuryelere özel ekranlar." },
   "104.8.4 Yallapp Courier: the list of the companies the person delivers for.": { ar: "Yallapp Courier: قائمة الشركات التي يوصّل لها الشخص.", tr: "Yallapp Courier: kişinin teslimat yaptığı şirketlerin listesi." },
   "104.8.4 Under the title of the list of companies.": { ar: "تحت عنوان قائمة الشركات.", tr: "Şirket listesinin başlığının altında." },
   "104.8.4 No company has added the person as a courier yet.": { ar: "لم تُضِف أي شركة الشخص مندوبًا بعد.", tr: "Henüz hiçbir şirket kişiyi kurye olarak eklemedi." },
@@ -6074,7 +6075,6 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "عدد أعضاء المجموعة.",
     tr: "Bir grubun üye sayısı.",
   },
-  "302 Yallapp Courier's own screens for couriers.": { ar: "شاشات المناديب في تطبيق Yallapp Courier.", tr: "Yallapp Courier'ın kurye ekranları." },
 };
 
 /** A developer's description without the app's code names: "… lib/core/x.dart uses it …", "(vertical_wording.dart)", a leading roadmap number. */

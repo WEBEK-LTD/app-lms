@@ -42,7 +42,7 @@ export async function FirstSteps({ app, editor }: { app: App; editor: "/dashboar
       title: t(`start.items.${items.noun}.own` as DashKey),
       text: `${t("start.first.itemsText", { demo, items: t(`start.items.${items.noun}.has` as DashKey, { count: view.samples }) })} ${t("start.first.itemsDemo", { demo })}`,
       action: (
-        <Link href={inSection(LIST_PAGE[items.list])} className="flex h-11 items-center self-start rounded-[14px] bg-[var(--pk-ink)] px-4 text-sm font-bold text-[var(--pk-on-ink)] no-underline">
+        <Link href={inSection(LIST_PAGE[items.list])} className="flex min-h-11 items-center self-start py-2 rounded-[14px] bg-[var(--pk-ink)] px-4 text-sm font-bold text-[var(--pk-on-ink)] no-underline">
           {t(`start.items.${items.noun}.open` as DashKey)}
         </Link>
       ),
@@ -64,7 +64,7 @@ export async function FirstSteps({ app, editor }: { app: App; editor: "/dashboar
       title: t("start.first.stores"),
       text: t("start.first.storesText"),
       action: (
-        <Link href={inSection("/dashboard/setup?step=listing")} className="flex h-11 items-center self-start rounded-[14px] border border-[var(--pk-line)] px-4 text-sm font-bold text-[var(--pk-ink)] no-underline">
+        <Link href={inSection("/dashboard/setup?step=listing")} className="flex min-h-11 items-center self-start py-2 rounded-[14px] border border-[var(--pk-line)] px-4 text-sm font-bold text-[var(--pk-ink)] no-underline">
           {t("start.first.storesOpen")}
         </Link>
       ),

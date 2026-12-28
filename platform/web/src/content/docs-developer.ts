@@ -491,7 +491,7 @@ Every error is JSON with a stable \`code\` the app can act on and a \`message\` 
 3. Select **Run the check**. We call your API the way the app does: \`/config\`, your app type's settings and your sign-in settings in it (\`auth.methods\` and \`auth.email_sign_in\`), your home endpoint, and the error shape of the sign-in endpoints you offer (\`POST /auth/otp/request\`, \`POST /auth/email/request\` or \`POST /auth/password\`) with an empty body. The dashboard's **App sign-in** page then shows how your API signs people in. When Yallapp signs people in, the check skips sign-in and checks your API's answers with and without a token instead.
 4. Fix anything the check lists, run it again, then select **Save & continue**.
 
-> The check is a quick start, not a full test. The [API reference](/developers) lists every field the app reads.
+> The check is a quick start, not a full test. The [OpenAPI file](/developers/openapi.yaml) lists every field the app reads.
 
 ## Let the app preview reach your API
 
@@ -526,5 +526,5 @@ The preview never sends sign-in codes. To let your client try the signed-in scre
 
 ---
 
-The full reference, with every endpoint, field and error code, is on the [API reference](/developers) page; you can also download it as an [OpenAPI file](/developers/openapi.yaml). Your next build talks to your API; if you change the address later, the next build uses the new one.
+Every endpoint is on the [API reference](/developers) page, and its [OpenAPI file](/developers/openapi.yaml) has every field and error code. Your next build talks to your API; if you change the address later, the next build uses the new one.
 `;

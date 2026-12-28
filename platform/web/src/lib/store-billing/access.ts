@@ -1,3 +1,4 @@
+import { wordsOf } from "../app/kinds";
 import { usesPlugin } from "../app/label";
 import type { App } from "../data/types";
 import { yallappSignsIn } from "../hosted/sign-in-methods";
@@ -49,4 +50,12 @@ export function planHasStoreBilling(plan: PlanInfo | null | undefined): boolean 
 /** The app sells through the stores now. */
 export function storeBillingOn(app: SourceFields & Pick<App, "storeBilling">, plan: PlanInfo | null | undefined): boolean {
   return planHasStoreBilling(plan) && storeBillingSource(app) !== null && Boolean(app.storeBilling?.enabled);
+}
+
+/** 299.9 An academy that sells through the stores, on iPhone (`kinds.iphoneLmsStores` in the dashboard's languages). */
+export const SOLD_ON_IPHONE = "Apple's rule: the iPhone app sells your paid courses and memberships through the App Store. The Android app sells them through Google Play, and free enrolment works on both phones.";
+
+/** 299.9 What Apple asks of this app on iPhone, in English; null: nothing of its own. With in-app purchases on, an academy's iPhone app has Buy buttons. */
+export function iphoneRuleOf(app: SourceFields & Pick<App, "storeBilling">, plan: PlanInfo | null | undefined): string | null {
+  return storeBillingOn(app, plan) ? SOLD_ON_IPHONE : wordsOf(app).iphone;
 }

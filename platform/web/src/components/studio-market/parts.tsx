@@ -163,7 +163,8 @@ export function TemplateCardView({ card, rank, phone = 170, height, pool, base =
           <Link href={`${base}/${card.slug}`} dir={titleDir(card.title, lang)} className="mk-card-name min-w-0 truncate after:absolute after:inset-0">
             {card.title}
           </Link>
-          <span className="mk-muted flex-none text-[13px] font-semibold whitespace-nowrap">{t("studioMarket.applies", { count: card.applies })}</span>
+          {/* 299.11 How many apps took it; before any did, "New" on the market's few newest only. */}
+          {card.applies || card.isNew ? <span className="mk-muted flex-none text-[13px] font-semibold whitespace-nowrap">{card.applies ? t("studioMarket.applies", { count: card.applies }) : t("studioMarket.newTag")}</span> : null}
         </div>
         <span className="mk-card-by">
           <DesignerAvatar designer={card.designer} />

@@ -50,6 +50,7 @@ Future<void> main() async {
         ],
         if (config.demo) ...[
           tokenStoreProvider.overrideWithValue(MemoryTokenStore()),
+          teamTokenStoreProvider.overrideWithValue(MemoryTokenStore()),
           biometricsProvider.overrideWithValue(NoBiometrics()),
         ],
       ],

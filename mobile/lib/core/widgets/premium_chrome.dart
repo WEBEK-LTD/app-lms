@@ -10,6 +10,7 @@ import '../api/models/screens_models.dart';
 import '../format/leading.dart';
 import '../l10n/l10n.dart';
 import '../theme/app_icons.dart';
+import '../theme/app_theme.dart' show overlayStyleOn;
 import '../theme/palette.dart';
 import 'common.dart' show AppNetworkImage;
 import '../../core/format/text_case.dart';
@@ -504,6 +505,7 @@ class ChromeHeaderBar extends StatelessWidget {
     this.imageUrl,
     this.background,
     this.foreground,
+    this.page,
     this.mark,
     this.search,
     this.collapses = true,
@@ -535,6 +537,9 @@ class ChromeHeaderBar extends StatelessWidget {
   final Color? background;
   final Color? foreground;
 
+  /// 299.17 The page's own colour, seen through a clear header; null, the app's.
+  final Color? page;
+
   /// The brand style's mark (the logo); null, the title.
   final Widget? mark;
 
@@ -546,14 +551,47 @@ class ChromeHeaderBar extends StatelessWidget {
 
   static const bar = 56.0;
 
-  /// Over a photo or the brand's colour: white words and white glass.
-  static bool onColourOf(ChromeHeaderStyle style) =>
-      style == ChromeHeaderStyle.photo || style == ChromeHeaderStyle.brand;
+  /// Over a photo or the brand's colour: white words and white glass. 131.21
+  /// The petal too over its photo (on its wash, the page's ink); 178 the
+  /// brand on a light [background] of the owner's in the page's ink (Lamha's
+  /// cream "Ride" and "My rides": a white back and bell on cream, unseen).
+  static bool onColourFor(
+    ChromeHeaderStyle style, [
+    String? imageUrl,
+    Color? background,
+  ]) => switch (style) {
+    ChromeHeaderStyle.photo => true,
+    ChromeHeaderStyle.brand =>
+      background == null || background.computeLuminance() < 0.4,
+    ChromeHeaderStyle.petal => imageUrl != null,
+    _ => false,
+  };
 
-  /// 131.21 And the petal over its photo (on its wash, the page's ink).
-  static bool onColourFor(ChromeHeaderStyle style, String? imageUrl) =>
-      onColourOf(style) ||
-      (style == ChromeHeaderStyle.petal && imageUrl != null);
+  /// 299.17 The clock and battery for what is really behind them: the photo,
+  /// else the header's own colour over the page's, not the app's light or dark.
+  SystemUiOverlayStyle _statusBar(AppPalette p, double folded) {
+    final under = page ?? p.background;
+    Color over(double opacity) => Color.alphaBlend(
+      (background ?? p.background).withValues(alpha: opacity),
+      under,
+    );
+    return switch (style) {
+      ChromeHeaderStyle.photo => _onPhoto,
+      ChromeHeaderStyle.petal when imageUrl != null => _onPhoto,
+      ChromeHeaderStyle.petal => overlayStyleOn(over(1)),
+      ChromeHeaderStyle.brand => overlayStyleOn(background ?? p.primary),
+      ChromeHeaderStyle.glass => overlayStyleOn(over(_glass)),
+      ChromeHeaderStyle.masthead => overlayStyleOn(over(folded)),
+      ChromeHeaderStyle.band => overlayStyleOn(_bandGround(p)),
+      ChromeHeaderStyle.large ||
+      ChromeHeaderStyle.search => overlayStyleOn(background ?? under),
+    };
+  }
+
+  static final _onPhoto = overlayStyleOn(Colors.black);
+
+  /// How much of the glass header's colour covers what scrolls under it.
+  static const _glass = 0.72;
 
   /// 131.21 The petal's curved edge, open and folded.
   static const petalEdge = 20.0;
@@ -605,7 +643,7 @@ class ChromeHeaderBar extends StatelessWidget {
     if (style == ChromeHeaderStyle.masthead) return _masthead(context);
     if (style == ChromeHeaderStyle.band) return _band(context);
     final p = context.palette;
-    final onColour = onColourOf(style);
+    final onColour = onColourFor(style, imageUrl, background);
     final t = collapses ? fold : 0.0;
     final ink = foreground ?? (onColour ? Colors.white : p.text);
     final height = lerpDouble(openHeight(), foldedHeight(), t)!;
@@ -656,7 +694,7 @@ class ChromeHeaderBar extends StatelessWidget {
           filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: (background ?? p.background).withValues(alpha: 0.72),
+              color: (background ?? p.background).withValues(alpha: _glass),
               border: Border(
                 bottom: BorderSide(
                   color: p.isDark
@@ -692,9 +730,7 @@ class ChromeHeaderBar extends StatelessWidget {
         style == ChromeHeaderStyle.photo ||
         style == ChromeHeaderStyle.search;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: onColour || p.isDark
-          ? SystemUiOverlayStyle.light
-          : SystemUiOverlayStyle.dark,
+      value: _statusBar(p, t),
       child: SizedBox(
         key: ValueKey('chrome-header-${style.name}'),
         height: height,
@@ -828,7 +864,7 @@ class ChromeHeaderBar extends StatelessWidget {
     final date = subtitle ?? '';
     final height = lerpDouble(openHeight(), foldedHeight(), f)!;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: p.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      value: _statusBar(p, f),
       child: SizedBox(
         key: const ValueKey('chrome-header-masthead'),
         height: height,
@@ -980,6 +1016,10 @@ class ChromeHeaderBar extends StatelessWidget {
 
   bool get _bandButtons => leading.isNotEmpty || trailing.isNotEmpty;
 
+  Color _bandGround(AppPalette p) =>
+      background ??
+      (p.isDark ? const Color(0xFF08213A) : const Color(0xFFEBF0F5));
+
   static TextStyle _bandTitle(bool arabic, Color ink) => TextStyle(
     fontSize: 42,
     height: arabic ? 1.3 : 1.02,
@@ -1035,18 +1075,14 @@ class ChromeHeaderBar extends StatelessWidget {
     final p = context.palette;
     final f = collapses ? fold : 0.0;
     final ink = foreground ?? p.text;
-    final ground =
-        background ??
-        (p.isDark ? const Color(0xFF08213A) : const Color(0xFFEBF0F5));
+    final ground = _bandGround(p);
     final arabic = Localizations.localeOf(context).languageCode == 'ar';
     final open = bandHeight(context);
     final height = lerpDouble(open, collapses ? top + bar : open, f)!;
     final hasLine = subtitle != null && subtitle!.isNotEmpty;
     final buttons = _bandButtons;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: ground.computeLuminance() < 0.4
-          ? SystemUiOverlayStyle.light
-          : SystemUiOverlayStyle.dark,
+      value: _statusBar(p, f),
       child: SizedBox(
         key: const ValueKey('chrome-header-band'),
         height: height,
@@ -1234,9 +1270,7 @@ class ChromeHeaderBar extends StatelessWidget {
             ),
           );
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: onColour || p.isDark
-          ? SystemUiOverlayStyle.light
-          : SystemUiOverlayStyle.dark,
+      value: _statusBar(p, t),
       child: SizedBox(
         key: const ValueKey('chrome-header-petal'),
         height: height,

@@ -125,11 +125,14 @@ class _TaxiMapViewState extends ConsumerState<TaxiMapView> {
   /// the whole world.
   EdgeInsets get _room {
     final h = _height;
-    // About half a pin's label each side, so "From:" and "To:" show whole.
+    // About half a pin's label each side, so "From:" and "To:" show whole;
+    // 299.15 and a pin with its label stands 46 over its place, so the
+    // highest one keeps that much under the map's top edge.
     final side = math.min(100.0, _width * 0.3);
+    final over = widget.pins.any((pin) => pin.label != null) ? 52 : 32;
     return EdgeInsets.fromLTRB(
       side,
-      math.min(widget.padding.top, h * 0.2) + 32,
+      math.min(widget.padding.top, h * 0.2) + over,
       side,
       math.min(widget.padding.bottom, h * 0.45) + 32,
     );

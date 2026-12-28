@@ -130,7 +130,7 @@ void main() {
   test('sign-in sends the device and no token; reads the session', () async {
     store = MemoryTokenStore();
     api = build((o, body) async => json(200, sessionJson('9')));
-    final session = await api.signIn(
+    final result = await api.signIn(
       email: ' owner@example.com ',
       password: 'secret',
       device: const DeviceInfo(
@@ -139,6 +139,8 @@ void main() {
         appVersion: '1.0.0',
       ),
     );
+    final session = result.owner!;
+    expect(result.team, isNull);
     expect(session.accessToken, 'access-9');
     expect(session.accountState, AccountState.active);
     final request = adapter.requests.single;

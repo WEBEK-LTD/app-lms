@@ -64,7 +64,7 @@ test("the team edits a client's details", async () => {
   // 291.14 The country's list shows what was saved (it went back to the one before), so saving again keeps it.
   const country = panel.getByLabel("Country", { exact: true });
   const save = async () => {
-    const answered = page.waitForResponse((r) => r.request().method() === "POST" && r.ok());
+    const answered = page.waitForResponse((r) => r.request().method() === "POST" && !r.url().endsWith("/api/visit") && r.ok());
     await panel.getByRole("button", { name: "Save details" }).click();
     await answered;
   };

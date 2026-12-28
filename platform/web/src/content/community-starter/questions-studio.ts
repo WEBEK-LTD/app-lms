@@ -65,8 +65,8 @@ Guides: [Choose your app type](/docs/app-types) and [Yallapp Studio: design your
 **İşletmeniz ne yapıyor?** sayfasında işletme türünüzü seçin. Üstteki **Uygulama düzenleyicisi** ve **Studio**, her birinin demolarını ayrı gösterir. Emin değil misiniz? **İşimi anlatayım**'ı seçip bize bir cümleyle anlatın, size en yakın uygulamayı seçelim; ya da sitenizden başlamak için **Web sitemi kullan**'ı seçin.
 
 **2. Farkı bilin**
-- **Uygulama düzenleyicisi**: hızlı ve basit, doldurduğunuz hazır sayfalarla, normal planlarda. Akademi, mağaza, restoran ve kafe, randevu, klinik, spor salonu, emlak, haber, etkinlik ve bağış uygulamaları yapar.
-- **Yallapp Studio**: her ekranı öğe öğe kendi istediğiniz gibi tasarlarsınız, Studio'nun kendi planlarında. Yallapp'ın yaptığı her tür uygulamayı ve daha büyük uygulamaları da yapar: kuryeleriyle teslimat şirketleri, yolculuk ve taksi, okullar, çok öğretmenli akademiler ve birçok dükkânı bir araya getiren uygulamalar.
+- **Uygulama düzenleyicisi**: hızlı ve basit, doldurduğunuz hazır sayfalarla, normal paketlerde. Akademi, mağaza, restoran ve kafe, randevu, klinik, spor salonu, emlak, haber, etkinlik ve bağış uygulamaları yapar.
+- **Yallapp Studio**: her ekranı öğe öğe kendi istediğiniz gibi tasarlarsınız, Studio'nun kendi paketlerinde. Yallapp'ın yaptığı her tür uygulamayı ve daha büyük uygulamaları da yapar: kuryeleriyle teslimat şirketleri, yolculuk ve taksi, okullar, çok öğretmenli akademiler ve birçok dükkânı bir araya getiren uygulamalar.
 
 İkisi de gerçek Android ve iOS uygulamalarıdır; derleme, kurulum adımları ve mağazalarda yayınlama ikisinde de aynı şekilde çalışır.
 
@@ -100,7 +100,7 @@ Rehberler: [Uygulama türünüzü seçin](/docs/app-types) ve [Yallapp Studio: u
 Open a demo from **What does your business do?**, or from **New project** in Yallapp Studio. On the demo's page, the middle phone runs the real demo app. On a computer it starts by itself; on a phone, select **Try it live**. **Open the live app full size** opens it on its own, and **Try it on your phone** gives the demo's download, with a number and code to sign in.
 
 **2. Choose a look**
-Every Studio demo has two looks to start from, or more, and each is the whole app: every page, the bar, the menu and the sign-in. The one you opened is marked **Chosen**; **Choose this look** takes another one.
+A Studio demo can have more than one look to start from, and each is the whole app: every page, the bar, the menu and the sign-in. The one you opened is marked **Chosen**; **Choose this look** takes another one.
 
 **3. Make it yours**
 Select **Start with this app**. On **Make it yours**, enter **Your app's name**, add **Your logo** (no logo yet? skip it and we make one from your name) and check **Your colour**, taken from your logo. The phone beside it shows your app as you go. Then select **Create my app**.
@@ -117,7 +117,7 @@ Guides: [Ready sections, templates and Studio's demos](/docs/studio-templates) a
 افتح عرضًا تجريبيًا من صفحة **شغلك إيه؟** أو من **مشروع جديد** في Yallapp Studio. في صفحة العرض، يشغّل الهاتف الأوسط التطبيق التجريبي الحقيقي. على الكمبيوتر يبدأ وحده، وعلى الهاتف اختر **جرّبه لايف**. ويفتحه **افتح التطبيق الحقيقي بالحجم الكامل** وحده، ويعطيك **جرّبه على موبايلك** رابط تنزيل العرض مع رقم ورمز لتسجيل الدخول.
 
 **2. اختر شكلًا**
-لكل عرض في Studio شكلان تبدأ منهما أو أكثر، وكلٌّ منها تطبيق كامل: كل الصفحات والشريط والقائمة وتسجيل الدخول. وعلى الشكل الذي فتحته كلمة **اخترته**، ويأخذ **اختار الشكل ده** شكلًا آخر.
+قد يكون لتجربة Studio أكثر من شكل تبدأ منه، وكلٌّ منها تطبيق كامل: كل الصفحات والشريط والقائمة وتسجيل الدخول. وعلى الشكل الذي فتحته كلمة **اخترته**، ويأخذ **اختار الشكل ده** شكلًا آخر.
 
 **3. اجعله لك**
 اختر **ابدأ بالتطبيق ده**. وفي **خلّيه بتاعك** أدخل **اسم تطبيقك**، وأضف **اللوجو بتاعك** (ليس لديك شعار بعد؟ تخطَّ هذه الخطوة ونصنع لك شعارًا من اسمك)، وراجع **لونك** المأخوذ من شعارك. ويعرض الهاتف المجاور تطبيقك أولًا بأول. ثم اختر **اعمل تطبيقي**.
@@ -134,7 +134,7 @@ Guides: [Ready sections, templates and Studio's demos](/docs/studio-templates) a
 Bir demoyu **İşletmeniz ne yapıyor?** sayfasından ya da Yallapp Studio'daki **Yeni proje**'den açın. Demonun sayfasında ortadaki telefon gerçek demo uygulamasını çalıştırır. Bilgisayarda kendiliğinden başlar; telefonda **Canlı deneyin**'i seçin. **Canlı uygulamayı tam boyutta açın** onu tek başına açar, **Telefonunuzda deneyin** ise giriş için bir numara ve kodla birlikte demonun indirme bağlantısını verir.
 
 **2. Bir görünüm seçin**
-Her Studio demosunda başlayabileceğiniz iki ya da daha fazla görünüm vardır ve her biri uygulamanın tamamıdır: her sayfa, çubuk, menü ve giriş. Açtığınız görünüm **Seçildi** olarak işaretlidir; **Bu görünümü seç** başka birini alır.
+Bir Studio demosunda başlayabileceğiniz birden fazla görünüm olabilir ve her biri uygulamanın tamamıdır: her sayfa, çubuk, menü ve giriş. Açtığınız görünüm **Seçildi** olarak işaretlidir; **Bu görünümü seç** başka birini alır.
 
 **3. Kendinize uyarlayın**
 **Bu uygulamayla başla**'yı seçin. **Kendinizin yapın** ekranında **Uygulamanızın adı**'nı girin, **Logonuz**'u ekleyin (henüz logonuz yok mu? geçin, adınızdan bir tane yaparız) ve logonuzdan alınan **Renginiz**'i kontrol edin. Yandaki telefon uygulamanızı siz ilerledikçe gösterir. Sonra **Uygulamamı oluştur**'u seçin.
@@ -142,7 +142,7 @@ Her Studio demosunda başlayabileceğiniz iki ya da daha fazla görünüm vardı
 **4. İlk adımlarınız**
 Projeniz, seçtiğiniz görünümden yapılmış olarak Studio düzenleyicisinde açılır. **İlk adımlarınız** kalanları gösterir: kendi içerikleriniz, ana sayfadaki fotoğraflarınız ve mağazalar. **Değiştirmek için uygulamada herhangi bir şeye dokunun**. Demonun içerikleri listelerinizde demoya ait olarak işaretlidir; sizinkiler eklendiğinde **Demonun şeylerini kaldır** hepsini kaldırır.
 
-Plan seçmeden önce tasarlayıp deneyebilirsiniz; yayınlamak için Studio planlarından biri gerekir.
+Paket seçmeden önce tasarlayıp deneyebilirsiniz; yayınlamak için Studio paketlerinden biri gerekir.
 
 Rehberler: [Hazır bölümler, şablonlar ve Studio'nun demoları](/docs/studio-templates) ve [Yallapp Studio: uygulamanı özgürce tasarla](/docs/yallapp-studio).`,
     },
@@ -332,7 +332,7 @@ Rehberler: [Studio düzenleyicisi: tüm öğeler](/docs/studio-elements) ve [Stu
       tr: "Daha önce hiç uygulama yayınlamadım. Yallapp uygulamamı benim için Google Play'e ve App Store'a koyacak mı, kimin adına, ve benim yapmam gereken ne kalıyor?",
     },
     answer: {
-      en: `Yes. On every plan we publish your app on Google Play and the App Store for you, under your own name and in your own developer accounts.
+      en: `Yes. On every plan we publish your app for you on Google Play, and on the App Store when your plan includes the iPhone app, under your own name and in your own developer accounts.
 
 **1. Open your developer accounts**
 Open a Google Play developer account and join the Apple Developer Program. They're yours, and their fees are paid directly to Google and Apple. Open them early: their checks can take from a day to a few weeks. A company also needs a D-U-N-S number.
@@ -352,7 +352,7 @@ We upload each new build to Google Play, and to TestFlight and App Review for iP
 Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps are yours to publish on: connect them once on **More Android stores**, and every new version goes there by itself.
 
 Guides: [Developer accounts](/docs/developer-accounts), [Publish on Google Play](/docs/google-play), [Publish on the App Store](/docs/app-store) and [Ready to submit: what the stores check](/docs/ready-to-submit).`,
-      ar: `نعم. في كل باقة ننشر تطبيقك على Google Play وApp Store نيابةً عنك، باسمك أنت وفي حسابات المطوّر الخاصة بك.
+      ar: `نعم. في كل باقة ننشر تطبيقك نيابةً عنك على Google Play، وعلى App Store إن كانت باقتك تشمل تطبيق iPhone، باسمك أنت وفي حسابات المطوّر الخاصة بك.
 
 **1. افتح حسابات المطوّر**
 افتح حساب مطوّر على Google Play، وانضم إلى Apple Developer Program. هذه الحسابات ملكك، وتُدفع رسومها مباشرة إلى Google وApple. افتحها مبكرًا، فقد تستغرق مراجعتها من يوم إلى بضعة أسابيع. وتحتاج الشركة أيضًا إلى رقم D-U-N-S.
@@ -372,7 +372,7 @@ Guides: [Developer accounts](/docs/developer-accounts), [Publish on Google Play]
 أما Samsung Galaxy Store وHuawei AppGallery وXiaomi GetApps فتنشر عليها بنفسك: اربطها مرة واحدة من **متاجر Android تانية**، فيصل إليها كل إصدار جديد تلقائيًا.
 
 الأدلة: [حسابات المطوّرين](/docs/developer-accounts) و[النشر على Google Play](/docs/google-play) و[النشر على App Store](/docs/app-store) و[جاهز للإرسال: ما تتحقق منه المتاجر](/docs/ready-to-submit).`,
-      tr: `Evet. Her planda uygulamanızı Google Play'de ve App Store'da sizin için, kendi adınızla ve kendi geliştirici hesaplarınızda yayınlarız.
+      tr: `Evet. Her pakette uygulamanızı sizin için Google Play'de, paketiniz iPhone uygulamasını içeriyorsa App Store'da da kendi adınızla ve kendi geliştirici hesaplarınızda yayınlarız.
 
 **1. Geliştirici hesaplarınızı açın**
 Bir Google Play geliştirici hesabı açın ve Apple Developer Program'a katılın. Hesaplar sizindir; ücretleri doğrudan Google'a ve Apple'a ödenir. Erken açın: kontrolleri bir günden birkaç haftaya kadar sürebilir. Bir şirketin ayrıca D-U-N-S numarasına ihtiyacı vardır.
@@ -381,7 +381,7 @@ Bir Google Play geliştirici hesabı açın ve Apple Developer Program'a katıl�
 **Yayınlama** sayfasında **Benim için yayınlayın**'ı seçin ve adımlarını izleyin. Bize iki yoldan biriyle erişim verin:
 - yayın ekibimizin e-postasını Play Console'a ve App Store Connect'e yönetici olarak davet edin (sayfa e-postayı ve adımları gösterir) ya da
 - Google Play hizmet hesabı anahtarını ve App Store Connect API anahtarını **Uygulama kurulumu**'nun **Yayınlama** adımına ekleyin.
-Talebiniz, uygulamanın planı ödendiğinde ekibimize ulaşır. iPhone uygulaması için onu içeren bir plan gerekir.
+Talebiniz, uygulamanın paketi ödendiğinde ekibimize ulaşır. iPhone uygulaması için onu içeren bir paket gerekir.
 
 **3. Göndermeye hazır mı?'yı kontrol edin**
 **Yayınlama** sayfasındaki **Göndermeye hazır mı?**, mağazaların kontrol ettiklerini kontrol eder. Her **Gerekli** maddenin, düzelteceğiniz sayfayı açan bir **Düzelt** düğmesi vardır.
@@ -526,7 +526,7 @@ Guides: [If the store rejects your app](/docs/store-rejections) and [Ready to su
 **3. العودة إلى المراجعة**
 تصل الإعدادات والنصوص إلى التطبيق دون إصدار جديد. وإذا غيّر الإصلاح التطبيق نفسه، فاختر **ابدأ إصدار جديد** في **الإصدارات والتنزيلات**: وعندما ننشر نيابةً عنك، يذهب الإصدار الجديد إلى Google Play وإلى مراجعة App Store تلقائيًا.
 
-ما زلت متعثرًا؟ أرسل لنا رسالة الرفض على واتساب وسنساعدك في الرد.
+ما زلت متعثرًا؟ أرسل لنا رسالة الرفض على WhatsApp وسنساعدك في الرد.
 
 الأدلة: [إذا رفض المتجر تطبيقك](/docs/store-rejections) و[جاهز للإرسال: ما تتحقق منه المتاجر](/docs/ready-to-submit).`,
       tr: `**Yayınlama** sayfasını açın: Apple ya da Google uygulamanızı reddettiğinde, nedenini sade bir dille, ne yapacağınızı ve nerede düzelteceğinizi ekibimizin notuyla birlikte söyler.
@@ -627,7 +627,7 @@ Uygulamanızın adı, simgesi, logosu, renkleri, Firebase dosyaları ve bağlant
 2. Derlemeyi başarısız kılacak her şey, ne yapılacağı ve düzeltme bağlantısıyla **Bir sonraki derlemeden önce** altında görünür.
 3. Sizin için yayınladığımızda yeni sürüm Google Play'e ve App Review'a kendiliğinden gider; sayfa her adımı gösterir.
 
-Her Studio planı gibi otomatik derlemesi olan planlarda, uygulamanın kendisini değiştiren bir kayıt, son kaydınızdan on dakika sonra yeni bir derleme başlatır; böylece birkaç değişiklik tek derlemeye girer. Yallapp'ın kendi uygulaması iyileştiğinde uygulamanız da kendiliğinden yeni bir derleme alır.
+Her Studio paketi gibi otomatik derlemesi olan paketlerde, uygulamanın kendisini değiştiren bir kayıt, son kaydınızdan on dakika sonra yeni bir derleme başlatır; böylece birkaç değişiklik tek derlemeye girer. Yallapp'ın kendi uygulaması iyileştiğinde uygulamanız da kendiliğinden yeni bir derleme alır.
 
 **Aşamalı yayın**
 **Aşamalı yayın**, yeni sürümü önce bazı kişilere gönderir: Google Play'de Android kullanıcılarının %1 ile %50'si arasında bir paya, siz **Herkese yayınla**'yı seçene kadar; App Store'da Apple'ın yedi güne yayılan aşamalı yayınıyla.
@@ -640,7 +640,7 @@ Her Studio planı gibi otomatik derlemesi olan planlarda, uygulamanın kendisini
 
 Android imzalama anahtarınız şifreli saklanır ve asla değiştirilmez, çünkü Google Play'deki her güncelleme aynı anahtarı ister.
 
-Rehberler: [Bir güncelleme yayımlayın](/docs/updates) ve [Derlemeler ve indirmeler](/docs/builds).`,
+Rehberler: [Bir güncelleme yayınlayın](/docs/updates) ve [Derlemeler ve indirmeler](/docs/builds).`,
     },
   },
 
@@ -703,7 +703,7 @@ Guides: [Card payments with iyzico, Kashier, Fawaterk, Stripe or PayPal](/docs/c
       tr: `Evet, Stripe üzerinden: kartla ödemeleri kendi Stripe hesabınızla aldığınızda müşteriler Android'de Google Pay, iPhone'da Apple Pay ile ödeyebilir.
 
 **1. Stripe'ı bağlayın**
-**Ödemeler**'i açın ve Stripe'ı, sayfanın rehberinin gösterdiği gibi kendi anahtarlarınızla bağlayın: yayımlanabilir anahtar, gizli anahtar (ya da kısıtlı bir anahtar) ve webhook imzalama sırrı. Para doğrudan kendi Stripe hesabınıza gider; Yallapp pay almaz.
+**Ödemeler**'i açın ve Stripe'ı, sayfanın rehberinin gösterdiği gibi kendi anahtarlarınızla bağlayın: yayınlanabilir anahtar, gizli anahtar (ya da kısıtlı bir anahtar) ve webhook imzalama sırrı. Para doğrudan kendi Stripe hesabınıza gider; Yallapp pay almaz.
 
 **2. Bağlantıyı test et'i seçin**
 **Bağlantıyı test et**, anahtarlarınızı Stripe ile kontrol eder; Apple Pay ve Google Pay bununla ya da bir sonraki kartla ödemeyle kurulur. Ardından **Ödemeler**'deki özet, hazır olup olmadıklarını ya da neden henüz olmadıklarını sade bir dille söyler. Kısıtlı bir anahtar kullanıyorsanız ona Stripe'ta Payment method domains için yazma erişimi verin.
@@ -897,7 +897,7 @@ Yallapp Studio'da **Yeni proje**'yi seçin ve **Yalnızca Studio projeleri** ara
 **5. Her gönderiyi takip edin**
 **Gönderiler**, uygulamadan gönderilen her paketi listeler. Bekleyen birini bir kuryeye verin ve her birini kapıya kadar takip edin.
 
-Kuryelerinizin kendi uygulamasıyla **Derlemeler ve indirmeler** ve kurulum iki uygulamayı da gösterir; her birinin kendi derlemeleri, mağaza sayfası ve inceleyiciler için notları vardır. Teslimat ve kuryeler ile kuryeler için ikinci uygulama plan plan seçilir.
+Kuryelerinizin kendi uygulamasıyla **Derlemeler ve indirmeler** ve kurulum iki uygulamayı da gösterir; her birinin kendi derlemeleri, mağaza sayfası ve inceleyiciler için notları vardır. Teslimat ve kuryeler ile kuryeler için ikinci uygulama paketten pakete değişir.
 
 Rehberler: [Yallapp Studio: uygulamanı özgürce tasarla](/docs/yallapp-studio) ve [Kuryeleriniz için Yallapp Courier](/docs/yallapp-courier).`,
     },
@@ -1077,7 +1077,7 @@ Sürücüler kendi uygulamalarında çevrimiçi olur, her seferinde bir teklif a
 **4. Güvenlik**
 **Yolculuk ayarları**'nda **Güvenlik** altında, yolculuğu başlatmak için yolcuların sürücüye 4 haneli bir kod söylemesini isteyebilir ve SOS düğmesi için acil numarayı belirleyebilirsiniz. Boş bırakılırsa düğme telefonun acil numarasını arar.
 
-Yolculuk hizmeti, onu içeren bir Studio planı gerektirir: her şeyi önceden kurabilirsiniz, plan onu içerdiğinde uygulama yolculuk almaya başlar.
+Yolculuk hizmeti, onu içeren bir Studio paketi gerektirir: her şeyi önceden kurabilirsiniz, paket onu içerdiğinde uygulama yolculuk almaya başlar.
 
 Rehberler: [Yallapp Studio: uygulamanı özgürce tasarla](/docs/yallapp-studio) ve [Hazır bölümler, şablonlar ve Studio'nun demoları](/docs/studio-templates).`,
     },

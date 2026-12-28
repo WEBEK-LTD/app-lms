@@ -1,41 +1,23 @@
 "use client";
 
-import { StudioView, type StudioLook } from "@/components/studio/view";
-import type { Pickable, PickableCommerce } from "@/lib/hosted/pages/pickable";
-import type { CommerceWords } from "@/components/studio/commerce";
-import type { LanguageCode, StudioPage } from "@/lib/pages/types";
+import { fontsOfPage, useStudioFonts } from "@/components/studio/fonts";
+import { PageThumb } from "@/components/studio-market/phone";
+import type { CoverView } from "@/lib/studio-market/catalog";
 import { STUDIO_COLORS as C } from "./editor/shared";
-
-/** The width a Studio page is drawn at before it is scaled into a small phone. */
-const SCREEN_WIDTH = 360;
-
-const NO_DATA = { items: {}, categories: {} };
 
 /**
  * 103R.3 A project's home page, drawn small in a phone: on its card in
  * Studio's home (`card`, the top of the phone) and on its overview (`whole`).
+ * 299.20 As the market draws a template's (components/studio-market/phone.tsx,
+ * inside its `MarketPhones`): for someone signed in, in the design's own font,
+ * with entries of its kind of app in its lists.
  */
-export function ProjectPhone({
-  home,
-  size,
-  words,
-  samples,
-  commerce,
-  commerceWords,
-}: {
-  home: { page: StudioPage; look: StudioLook; lang: LanguageCode } | null;
-  /** The samples a project's lists show while they're empty (lib/studio/sample-entries.ts). */
-  samples?: Pickable["samples"];
-  /** 174.6 The shop's own sales and coupons (and its currency for a sample), with the canvas's words for them. */
-  commerce?: PickableCommerce;
-  commerceWords?: CommerceWords;
-  size: "card" | "whole";
-  words: { price: string; addPicture: string; addVideo: string; send: string; search: string; days: string; hours: string; minutes: string; seconds: string; copy: string };
-}) {
+export function ProjectPhone({ home, size }: { home: CoverView | null; size: "card" | "whole" }) {
+  useStudioFonts(home ? fontsOfPage(home.page.body, home.look.font) : []);
   const frame = size === "card" ? { width: 120, height: 170, pad: 6, radius: 18, inner: 13 } : { width: 150, height: 220, pad: 7, radius: 24, inner: 18 };
   const screenWidth = frame.width - frame.pad * 2;
-  const scale = screenWidth / SCREEN_WIDTH;
   const screenHeight = frame.height - frame.pad * (size === "card" ? 1 : 2);
+  const corners = size === "card" ? `${frame.inner}px ${frame.inner}px 0 0` : `${frame.inner}px`;
   return (
     <div
       aria-hidden="true"
@@ -51,21 +33,19 @@ export function ProjectPhone({
       }}
     >
       <div
-        dir="ltr"
         style={{
           width: screenWidth,
           height: screenHeight,
           overflow: "hidden",
           position: "relative",
           background: "#FBF8F2",
-          borderRadius: size === "card" ? `${frame.inner}px ${frame.inner}px 0 0` : frame.inner,
+          borderRadius: corners,
+          // A bar that blurs what is behind it draws over rounded corners; a clip holds it.
+          clipPath: `inset(0 round ${corners})`,
         }}
       >
-        {home ? (
-          <div style={{ width: SCREEN_WIDTH, minHeight: screenHeight / scale, transform: `scale(${scale})`, transformOrigin: "top left", pointerEvents: "none" }}>
-            <StudioView page={home.page} lang={home.lang} defaultLang={home.lang} dark={false} look={home.look} pickable={{ ...NO_DATA, ...(samples ? { samples } : {}), ...(commerce ? { commerce } : {}) }} words={words} commerceWords={commerceWords} />
-          </div>
-        ) : null}
+        {/* As tall as a phone's screen, so what is pinned to its foot stays there, below what this frame shows. */}
+        {home ? <PageThumb view={home} width={screenWidth} height={Math.round((screenWidth * 2340) / 1080)} /> : null}
       </div>
     </div>
   );

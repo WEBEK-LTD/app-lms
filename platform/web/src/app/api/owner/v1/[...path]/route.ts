@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { chatPushes } from "@/lib/chat/push-env";
 import { getStore } from "@/lib/data";
 import { sendAppMail, sendTemplate } from "@/lib/email/send";
@@ -5,10 +6,13 @@ import { appUrl, encryptionKey, licenseRefreshTestUrl, paymentApiUrls, signingSe
 import { errorResponse, ipFromHeaders, json, noContent } from "@/lib/http";
 import { refreshSitesSoon } from "@/lib/license/refresh-soon";
 import { getMediaStorage } from "@/lib/media/storage";
+import { getStaffStore } from "@/lib/staff/store/server";
 import { handleOwner } from "@/lib/owner/service";
 
 /** A lesson's text can be 20,000 characters; nothing else the API takes comes near. */
 const MAX_BODY = 131_072;
+/** 301 An email with its attachments (4 MB together, in base64). */
+const MAX_EMAIL = 5_700_000;
 
 /**
  * 58 The Owner API (docs/api/owner.yaml, server
@@ -19,7 +23,7 @@ const MAX_BODY = 131_072;
 async function handle(request: Request, { params }: RouteContext<"/api/owner/v1/[...path]">): Promise<Response> {
   const { path } = await params;
   const raw = request.method === "GET" || request.method === "DELETE" ? "" : await request.text();
-  if (raw.length > MAX_BODY) return errorResponse(413, "invalid_request", "The request is too large.");
+  if (raw.length > (path.join("/") === "staff/mail/send" ? MAX_EMAIL : MAX_BODY)) return errorResponse(413, "invalid_request", "The request is too large.");
   let body: unknown;
   if (raw.trim() !== "") {
     try {
@@ -46,6 +50,8 @@ async function handle(request: Request, { params }: RouteContext<"/api/owner/v1/
       chatPushes,
       refreshSites: refreshSitesSoon,
       site: { testSiteUrl: licenseRefreshTestUrl() },
+      staff: await getStaffStore(),
+      later: (run) => after(run),
     },
     {
       method: request.method,
@@ -57,7 +63,22 @@ async function handle(request: Request, { params }: RouteContext<"/api/owner/v1/
     },
   );
   if (result.status === 204) return noContent();
+  if (result.file) return download(result.file);
   return json(result.body, result.status, result.headers);
+}
+
+/** 301 An email's attachment: whatever it says it is, it's a file to save, never a page of ours. */
+function download(file: { name: string; type: string; content: Buffer }): Response {
+  return new Response(new Uint8Array(file.content), {
+    headers: {
+      "content-type": "application/octet-stream",
+      "content-disposition": `attachment; filename*=UTF-8''${encodeURIComponent(file.name.toWellFormed()).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)}`,
+      "content-length": String(file.content.length),
+      "x-content-type-options": "nosniff",
+      "content-security-policy": "default-src 'none'; sandbox",
+      "cache-control": "private, no-store",
+    },
+  });
 }
 
 export const GET = handle;

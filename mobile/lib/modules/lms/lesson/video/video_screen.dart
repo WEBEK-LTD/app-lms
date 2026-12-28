@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/api/models/models.dart';
+import '../../../../core/theme/app_theme.dart' show overlayStyleOn;
 import '../../../../core/theme/palette.dart';
 import 'lesson_video_player.dart';
 
@@ -20,6 +21,7 @@ class VideoScreen extends StatelessWidget {
     appBar: AppBar(
       backgroundColor: BrandColors.midnight,
       foregroundColor: BrandColors.white,
+      systemOverlayStyle: overlayStyleOn(BrandColors.midnight),
       title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
     ),
     body: SafeArea(

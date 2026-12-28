@@ -26,6 +26,8 @@ import { runBuildRetention } from "@/lib/builds/retention";
 import { runChatRetention } from "@/lib/chat/retention";
 import { recordMilestonesFrom } from "@/lib/milestones/record";
 import { recordProductDay } from "@/lib/admin/product-days";
+import { runStaffDaily } from "@/lib/staff/job";
+import { getStaffStore } from "@/lib/staff/store/server";
 import { recordJobRun } from "@/lib/watch/runs";
 import { runWatch } from "@/lib/watch/watch";
 import { dispatchSet, teamMail } from "@/lib/watch/env";
@@ -33,6 +35,7 @@ import type { DataStore } from "@/lib/data/store";
 import { APP_ERROR_DAYS } from "@/lib/watch/app-errors";
 import { MAIL_HISTORY_MONTHS } from "@/lib/mailing/types";
 import { pruneDemoVisits } from "@/lib/live-activity/demo";
+import { pruneSiteVisits } from "@/lib/site-analytics/prune";
 import { refreshRates } from "@/lib/money/rates";
 import { runStudioMarketDaily } from "@/lib/studio-market/daily";
 import { payoutNow } from "@/lib/studio-market/payout-clock";
@@ -206,6 +209,8 @@ function dailySteps(store: DataStore, now: Date): DailyStep[] {
     { name: "chat", run: async () => finished(await logged("chat", runChatRetention({ ...deps, storage: getMediaStorage() }))) },
     // 58 Yallapp Business devices whose refresh token ended are forgotten.
     { name: "owner devices", run: async () => finished(await store.purgeOwnerDevices(now)) },
+    // 301 The team's: phones whose session ended, email past the 90 days we keep, personal mailboxes of people who left.
+    { name: "team phones and mailboxes", run: async () => finished(await logged("team", getStaffStore().then((staff) => runStaffDaily({ store, staff, now, account: null })))) },
     // 70 Website sessions whose 14 days are over.
     { name: "sessions", run: async () => finished(await store.deleteExpiredUserSessions(now)) },
     // 78 Milestones, from what the data shows, while deleted apps still have their builds; account by account, carried on in the next call.
@@ -253,6 +258,8 @@ function dailySteps(store: DataStore, now: Date): DailyStep[] {
     },
     // The app-builder bot: what it didn't understand, kept BOT_UNMATCHED_DAYS.
     { name: "bot phrases", run: async () => finished(await logged("bot phrases", store.deleteBotUnmatchedBefore(new Date(now.getTime() - BOT_UNMATCHED_DAYS * 86_400_000)))) },
+    // 300 The website's own statistics: a day's salt goes two days later, visits after KEPT_MONTHS.
+    { name: "site visits", run: async () => finished(await logged("site visits", pruneSiteVisits(store, now))) },
     // The website's live activity card: demo sign-ins kept 7 days.
     { name: "demo visits", run: async () => finished(await logged("demo visits", pruneDemoVisits(store, now))) },
     // 115 Marketplaces: the club's memberships that ended or renew, the vendors' old web sign-ins, orders for later due.

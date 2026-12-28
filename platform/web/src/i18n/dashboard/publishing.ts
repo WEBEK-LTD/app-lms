@@ -160,7 +160,7 @@ export const en = {
     review: "Sign-in for the reviewers",
     privacy: "Privacy policy",
     deletion: "Account deletion",
-    ios: "No prices on iPhone",
+    ios: "Buying on iPhone",
     listing: "Store listing",
     screenshots: "Screenshots",
     reviewOk: "Reviewers sign in with {who} and the fixed code; no message is sent.",
@@ -184,6 +184,14 @@ export const en = {
   },
   // 88.3 Why a store turned the app down (lib/publishing/review.ts): what it means and what to do.
   // 283.7 Google Play connected once, then every build goes there by itself.
+  // 283.13 The email to invite, on its own card (app/dashboard/publishing/team-invite.tsx).
+  invite: {
+    title: "The email to add in Google Play",
+    text: "Add it once as admin in your own accounts: our team then publishes your app, connects Google Play, and every update goes there by itself.",
+    textSelf: "Want us to publish your updates for you? Choose “Publish it for me”, then add this email once as admin in your own accounts. Our team connects Google Play, and every update goes there by itself.",
+    play: "<b>Google Play Console</b>: open <b>Users and permissions</b>, choose <b>Invite new users</b>, paste the email, tick <b>Admin (all permissions)</b> and send the invitation.",
+    apple: "<b>App Store Connect</b>: open <b>Users and Access</b>, choose <b>+</b>, add the email with the <b>Admin</b> role.",
+  },
   auto: {
     title: "Automatic updates on Google Play",
     textConnect: "Your app is on Google Play. Connect your account once, and from now on every change you build is uploaded and sent to Google's review by itself.",
@@ -193,7 +201,7 @@ export const en = {
     off: "Not connected yet",
     waiting: "One step left",
     textWaiting: "Your key is saved, but a step is left. Until it's done, new builds don't reach Google Play by themselves.",
-    textTeam: "Nothing for you to do. Our team sends the first release by hand, then connects Google Play once. From then on, every change you build is uploaded and sent to Google's review by itself. Until it's connected, our team uploads your updates.",
+    textTeam: "Add our email above to your Google Play account; the rest is on us. Our team sends the first release by hand, then connects Google Play once. From then on, every change you build is uploaded and sent to Google's review by itself. Until it's connected, our team uploads your updates.",
     team: "Our team connects it",
     team1Text: "Our team sends it by hand in Play Console.",
     team2: "Our team connects Google Play, once",
@@ -530,7 +538,7 @@ export const ar: Messages = {
     review: "دخول المراجعين",
     privacy: "سياسة الخصوصية",
     deletion: "حذف الحساب",
-    ios: "من غير أسعار على iPhone",
+    ios: "الشراء على iPhone",
     listing: "صفحة المتجر",
     screenshots: "لقطات الشاشة",
     reviewOk: "المراجعين بيدخلوا بـ {who} والكود الثابت، من غير ما تتبعت أي رسالة.",
@@ -553,6 +561,13 @@ export const ar: Messages = {
     shotsWeTake: "عندك {play} لـ Google Play و{apple} لـ App Store. هناخد الباقي من تطبيقك، وتقدر تضيف لقطاتك في خطوة صفحة المتجر لو حابب.",
   },
   // 283.7 Google Play connected once, then every build goes there by itself.
+  invite: {
+    title: "الإيميل اللي تضيفه في Google Play",
+    text: "ضيفه مرة واحدة بصلاحية Admin في حساباتك إنت: وفريقنا ينشر تطبيقك ويربط Google Play، وكل تحديث بعد كده بينزل لوحده.",
+    textSelf: "عايزنا ننشر تحديثاتك بدالك؟ اختار «انشره بدالي»، وبعدها ضيف الإيميل ده مرة واحدة بصلاحية Admin في حساباتك إنت. وفريقنا يربط Google Play، وكل تحديث بينزل لوحده.",
+    play: "<b>Google Play Console</b>: افتح <b>Users and permissions</b>، واختار <b>Invite new users</b>، والصق الإيميل، وعلّم على <b>Admin (all permissions)</b>، وابعت الدعوة.",
+    apple: "<b>App Store Connect</b>: افتح <b>Users and Access</b>، ودوس <b>+</b>، وضيف الإيميل بصلاحية <b>Admin</b>.",
+  },
   auto: {
     title: "التحديثات التلقائية على Google Play",
     textConnect: "تطبيقك بقى على Google Play. اربط حسابك مرة واحدة، ومن بعدها كل تعديل تبنيه هيترفع ويتبعت لمراجعة Google لوحده.",
@@ -562,7 +577,7 @@ export const ar: Messages = {
     off: "لسه مش مربوط",
     waiting: "فاضل خطوة",
     textWaiting: "المفتاح اتحفظ، بس فاضل خطوة. ولحد ما تخلص، الإصدارات الجديدة مش هتوصل Google Play لوحدها.",
-    textTeam: "مش مطلوب منك حاجة. فريقنا بيبعت أول إصدار بالإيد، وبعدها بيربط Google Play مرة واحدة. ومن ساعتها كل تعديل تبنيه بيترفع ويتبعت لمراجعة Google لوحده. ولحد ما يتربط، فريقنا هو اللي بيرفع تحديثاتك.",
+    textTeam: "ضيف إيميلنا اللي فوق في حسابك على Google Play، والباقي علينا. فريقنا بيبعت أول إصدار بالإيد، وبعدها بيربط Google Play مرة واحدة. ومن ساعتها كل تعديل تبنيه بيترفع ويتبعت لمراجعة Google لوحده. ولحد ما يتربط، فريقنا هو اللي بيرفع تحديثاتك.",
     team: "فريقنا بيربطه",
     team1Text: "فريقنا بيبعته بالإيد من Play Console.",
     team2: "فريقنا يربط Google Play مرة واحدة",
@@ -891,7 +906,7 @@ export const tr: Messages = {
     review: "İnceleyenler için giriş",
     privacy: "Gizlilik politikası",
     deletion: "Hesap silme",
-    ios: "iPhone'da fiyat yok",
+    ios: "iPhone'da satın alma",
     listing: "Mağaza sayfası",
     screenshots: "Ekran görüntüleri",
     reviewOk: "İnceleyenler {who} ve sabit kodla giriş yapar; mesaj gönderilmez.",
@@ -914,6 +929,13 @@ export const tr: Messages = {
     shotsWeTake: "Google Play için {play}, App Store için {apple} ekran görüntünüz var. Gerisini uygulamanızdan biz alırız; isterseniz kendinizinkileri Mağaza sayfası adımında ekleyin.",
   },
   // 283.7 Google Play connected once, then every build goes there by itself.
+  invite: {
+    title: "Google Play'e ekleyeceğiniz e-posta",
+    text: "Kendi hesaplarınıza bir kez admin olarak ekleyin: ekibimiz uygulamanızı yayınlar, Google Play'i bağlar ve her güncelleme kendiliğinden gider.",
+    textSelf: "Güncellemelerinizi sizin için biz yayınlayalım mı? “Benim için yayınlayın”ı seçin, ardından bu e-postayı kendi hesaplarınıza bir kez admin olarak ekleyin. Ekibimiz Google Play'i bağlar ve her güncelleme kendiliğinden gider.",
+    play: "<b>Google Play Console</b>: <b>Users and permissions</b> sayfasını açın, <b>Invite new users</b>'ı seçin, e-postayı yapıştırın, <b>Admin (all permissions)</b>'ı işaretleyip daveti gönderin.",
+    apple: "<b>App Store Connect</b>: <b>Users and Access</b> sayfasını açın, <b>+</b>'yı seçin ve e-postayı <b>Admin</b> rolüyle ekleyin.",
+  },
   auto: {
     title: "Google Play'de otomatik güncellemeler",
     textConnect: "Uygulamanız Google Play'de. Hesabınızı bir kez bağlayın; bundan sonra derlediğiniz her değişiklik kendiliğinden yüklenir ve Google'ın incelemesine gönderilir.",
@@ -923,7 +945,7 @@ export const tr: Messages = {
     off: "Henüz bağlı değil",
     waiting: "Bir adım kaldı",
     textWaiting: "Anahtarınız kaydedildi, ancak bir adım kaldı. O tamamlanana kadar yeni derlemeler Google Play'e kendiliğinden ulaşmaz.",
-    textTeam: "Sizin yapmanız gereken bir şey yok. Ekibimiz ilk sürümü elle gönderir, ardından Google Play'i bir kez bağlar. Bundan sonra derlediğiniz her değişiklik kendiliğinden yüklenir ve Google'ın incelemesine gönderilir. Bağlanana kadar güncellemelerinizi ekibimiz yükler.",
+    textTeam: "Yukarıdaki e-postamızı Google Play hesabınıza ekleyin, gerisi bizde. Ekibimiz ilk sürümü elle gönderir, ardından Google Play'i bir kez bağlar. Bundan sonra derlediğiniz her değişiklik kendiliğinden yüklenir ve Google'ın incelemesine gönderilir. Bağlanana kadar güncellemelerinizi ekibimiz yükler.",
     team: "Ekibimiz bağlar",
     team1Text: "Ekibimiz Play Console'dan elle gönderir.",
     team2: "Ekibimiz Google Play'i bir kez bağlar",

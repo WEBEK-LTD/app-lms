@@ -563,29 +563,7 @@ class _Gallery extends StatelessWidget {
             aspectRatio: ratio,
             child: Stack(
               fit: StackFit.expand,
-              children: [
-                pager(),
-                // Over the photo, the status bar's icons and the buttons read.
-                if (topInset > 0)
-                  PositionedDirectional(
-                    top: 0,
-                    start: 0,
-                    end: 0,
-                    height: topInset + 64,
-                    child: const IgnorePointer(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [Color(0x55000000), Color(0x00000000)],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                heart,
-              ],
+              children: [pager(), if (topInset > 0) const HeroScrim(), heart],
             ),
           ),
         );
@@ -1025,13 +1003,18 @@ class _Buy extends ConsumerWidget {
               disabledBackgroundColor: outlined
                   ? Colors.transparent
                   : p.surfaceMuted,
+              // 299.15 "Choose size" was the theme's white on this pale fill.
+              disabledForegroundColor: outlined ? inks.ink : p.textSecondary,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(radius),
                 side: outlined
                     ? BorderSide(color: inks.ink, width: 1.5)
                     : BorderSide.none,
               ),
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              // 299.15 Two side by side: "Get the shade" whole.
+              padding: EdgeInsets.symmetric(
+                horizontal: look == 'buy_now' ? 8 : 12,
+              ),
               textStyle: Theme.of(context).textTheme.labelLarge
                   ?.copyWith(fontSize: 15, fontWeight: FontWeight.w800),
             ),

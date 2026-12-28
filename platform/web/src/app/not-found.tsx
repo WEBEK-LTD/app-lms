@@ -1,11 +1,15 @@
 import Link from "next/link";
+import { WhatsAppMark } from "@/components/brand-marks";
 import { Icon } from "@/components/icon";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { btn } from "@/components/ui";
+import { WhatsAppLink } from "@/components/whatsapp-link";
+import { getContact } from "@/lib/contact";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const { lines } = await getContact();
   return (
-    <div className="flex min-h-screen flex-col bg-ivory">
+    <div data-page-missing="" className="flex min-h-screen flex-col bg-ivory">
       {/* 249 #32 This page is sent with every page (for a page not found later): its logo is not preloaded on them. */}
       <SiteHeader quietLogo />
       <main className="flex flex-1 items-center justify-center px-4 py-16 sm:px-6">
@@ -24,6 +28,10 @@ export default function NotFound() {
             <Link href="/guides" className={`${btn.secondary} h-[50px] flex-[1_1_160px]`}>
               Read the guides
             </Link>
+            <WhatsAppLink lines={lines} className={`${btn.secondary} h-[50px] flex-[1_1_240px]`}>
+              <WhatsAppMark size={20} />
+              Message us on WhatsApp
+            </WhatsAppLink>
           </div>
         </section>
       </main>

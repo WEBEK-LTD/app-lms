@@ -32,7 +32,7 @@ export const appProblems = cache(async (app: App): Promise<Problem[]> => {
     latest: builds[0] ?? null,
     request,
     ready: app.publishingMode
-      ? readiness({ app, listing: app.publishingMode === "managed" ? (request?.listing ?? null) : null, ios: hasFeature(current, "ios"), managed: app.publishingMode === "managed", platformUrl: appUrl() })
+      ? readiness({ app, listing: app.publishingMode === "managed" ? (request?.listing ?? null) : null, ios: hasFeature(current, "ios"), plan: current, managed: app.publishingMode === "managed", platformUrl: appUrl() })
       : null,
     stability: ready ? await stabilityOf(store, app.id, now) : null,
     now,

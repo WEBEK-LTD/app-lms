@@ -93,7 +93,7 @@ Sağlayıcınızı seçin ve anahtarlarını yapıştırın:
 - iyzico: iyzico üye işyeri panelinde Settings altındaki API anahtarınız ve gizli anahtarınız. Fiyatlar TRY, USD veya EUR.
 - Kashier: Kashier panelinde Integrate now altındaki Merchant ID, ödeme API anahtarı ve gizli anahtar. Fiyatlar EGP, USD veya EUR.
 - Fawaterk: Fawaterk panelinde Integrations altındaki API anahtarınız. Fiyatlar EGP, USD, SAR, AED veya EUR.
-- Stripe: Developers › API keys altındaki yayımlanabilir anahtar ve gizli anahtar. Ardından sayfanın gösterdiği adresle bir webhook uç noktası ekleyin ve imzalama sırrını yapıştırın; böylece Stripe bir ödeme geçtiği anda Yallapp'a haber verir. Fiyatlar TRY, USD, EUR, EGP, SAR veya AED.
+- Stripe: Developers › API keys altındaki yayınlanabilir anahtar ve gizli anahtar. Ardından sayfanın gösterdiği adresle bir webhook uç noktası ekleyin ve imzalama sırrını yapıştırın; böylece Stripe bir ödeme geçtiği anda Yallapp'a haber verir. Fiyatlar TRY, USD, EUR, EGP, SAR veya AED.
 - PayPal: PayPal Developer Dashboard'da oluşturduğunuz bir REST uygulamasının Client ID ve Secret değerleri. Fiyatlar USD veya EUR; müşteriler PayPal hesaplarıyla ya da PayPal sayfasında kartla öder.
 
 Fiyatlarınızı sağlayıcınızın kabul ettiği bir para biriminde belirleyin: eşleşmediklerinde sayfa sizi uyarır.
@@ -565,7 +565,7 @@ Rehber: [Teslimat günleri, hediyeler ve flaş indirimler](/docs/delivery-and-of
         options: [
           { en: "It charges a small test payment", ar: "يخصم دفعة تجريبية صغيرة", tr: "Küçük bir test ödemesi alır" },
           { en: "It checks your keys, mode, currency and webhook without charging anything", ar: "يفحص مفاتيحك والوضع والعملة والـ Webhook دون خصم أي مبلغ", tr: "Hiç ücret almadan anahtarlarınızı, modu, para birimini ve webhook'u kontrol eder" },
-          { en: "It publishes your app", ar: "ينشر تطبيقك", tr: "Uygulamanızı yayımlar" },
+          { en: "It publishes your app", ar: "ينشر تطبيقك", tr: "Uygulamanızı yayınlar" },
         ],
         answer: 1,
       },
@@ -608,7 +608,7 @@ Rehber: [Teslimat günleri, hediyeler ve flaş indirimler](/docs/delivery-and-of
     key: "multi-vendor-couriers",
     level: "advanced",
     cover: "/community/starter/multi-vendor-market-joining.jpg",
-    title: { en: "Run a multi-vendor marketplace and couriers", ar: "أدِر تطبيقًا متعدد المتاجر ومناديبه", tr: "Çok satıcılı bir uygulamayı ve kuryelerini yönetin" },
+    title: { en: "Run a multi-vendor app and its couriers", ar: "أدِر تطبيقًا متعدد المتاجر ومناديبه", tr: "Çok satıcılı bir uygulamayı ve kuryelerini yönetin" },
     summary: {
       en: "One delivery app for many restaurants, supermarkets and shops under your name: the joining form and approving places, each place's panel, commission and statements, offers and who pays for them, complaints, and your couriers, with where the Yallapp Courier app fits.",
       ar: "تطبيق توصيل واحد لمطاعم وسوبرماركت ومتاجر كثيرة باسمك: نموذج الانضمام والموافقة على الأماكن، ولوحة كل مكان، والعمولة وكشوف الحساب، والعروض ومن يتحمّلها، والشكاوى، ومناديبك، وأين يأتي دور تطبيق Yallapp Courier.",
@@ -619,9 +619,9 @@ Rehber: [Teslimat günleri, hediyeler ve flaş indirimler](/docs/delivery-and-of
         key: "joining-and-approving-places",
         title: { en: "Places join by your form, and you approve them", ar: "تنضم الأماكن بنموذجك، وأنت توافق عليها", tr: "İşletmeler formunuzla katılır, siz onaylarsınız" },
         body: {
-          en: `A multi-vendor app is a Yallapp Studio project: one delivery app under your name, where customers order from many places and each place takes its own orders. In the project's dashboard, **Your marketplace** holds its pages.
+          en: `A multi-vendor app is a Yallapp Studio project: one delivery app under your name, where customers order from many places and each place takes its own orders. Its pages are together in the menu of the project's dashboard.
 
-On **Marketplace settings**, **This app is a marketplace** turns it on (off, the project is a food delivery app from your restaurants, and turning it on or off changes nothing you added). There you also set the country and currency, taxes, the ways to pay, pick-up, orders for later, the club and the wallet.
+A switch in the project's settings turns it on (off, the project is a food delivery app from your restaurants, and turning it on or off changes nothing you added). There you also set the country and currency, taxes, the ways to pay, pick-up, orders for later, the club and the wallet.
 
 ## The joining form
 
@@ -645,7 +645,7 @@ On **Vendors**, **Add a vendor** adds a place with its details, hours, delivery 
 
 ## Where each place delivers
 
-Every place has a delivery area: a distance from its address, or some of the areas you name in **Marketplace settings**. A customer outside it sees "Outside delivery area" instead of a time and a fee, and pick-up stays open.
+Every place has a delivery area: a distance from its address, or some of the areas you name in the project's settings. A customer outside it sees "Outside delivery area" instead of a time and a fee, and pick-up stays open.
 
 ## Before you invite places
 
@@ -654,9 +654,9 @@ Every place has a delivery area: a distance from its address, or some of the are
 - Look at a new place in the app before you show it to customers.
 
 Guide: [Multi-vendor apps](/docs/multi-vendor).`,
-          ar: `التطبيق متعدد المتاجر مشروع في Yallapp Studio: تطبيق توصيل واحد باسمك، يطلب فيه العملاء من أماكن كثيرة ويستقبل كل مكان طلباته بنفسه. وفي لوحة تحكم المشروع، تضم **سوقك الإلكتروني** صفحاته.
+          ar: `التطبيق متعدد المتاجر مشروع في Yallapp Studio: تطبيق توصيل واحد باسمك، يطلب فيه العملاء من أماكن كثيرة ويستقبل كل مكان طلباته بنفسه. وتجد صفحاته معًا في قائمة لوحة تحكم المشروع.
 
-في **إعدادات السوق**، يفعّل **هذا التطبيق سوق إلكتروني** هذا النوع (وعند إيقافه يكون المشروع تطبيق توصيل طعام من مطاعمك، والتفعيل أو الإيقاف لا يغيّر شيئًا مما أضفته). وهناك أيضًا تضبط الدولة والعملة، والضرائب، وطرق الدفع، والاستلام من المكان، والطلبات المجدولة، والنادي، والمحفظة.
+ويفعّل هذا النوعَ خيارٌ في إعدادات المشروع (وعند إيقافه يكون المشروع تطبيق توصيل طعام من مطاعمك، والتفعيل أو الإيقاف لا يغيّر شيئًا مما أضفته). وهناك أيضًا تضبط الدولة والعملة، والضرائب، وطرق الدفع، والاستلام من المكان، والطلبات المجدولة، والنادي، والمحفظة.
 
 ## نموذج الانضمام
 
@@ -680,7 +680,7 @@ Guide: [Multi-vendor apps](/docs/multi-vendor).`,
 
 ## أين يوصّل كل مكان
 
-لكل مكان منطقة توصيل: مسافة من عنوانه، أو بعض المناطق التي تسمّيها في **إعدادات السوق**. والعميل الذي يقع خارجها يرى أنه خارج منطقة التوصيل بدلًا من الوقت والرسوم، ويبقى الاستلام من المكان متاحًا.
+لكل مكان منطقة توصيل: مسافة من عنوانه، أو بعض المناطق التي تسمّيها في إعدادات المشروع. والعميل الذي يقع خارجها يرى أنه خارج منطقة التوصيل بدلًا من الوقت والرسوم، ويبقى الاستلام من المكان متاحًا.
 
 ## قبل أن تدعو الأماكن
 
@@ -689,9 +689,9 @@ Guide: [Multi-vendor apps](/docs/multi-vendor).`,
 - تفقّد المكان الجديد في التطبيق قبل أن تُظهره للعملاء.
 
 الدليل: [التطبيقات متعددة المتاجر](/docs/multi-vendor).`,
-          tr: `Çok satıcılı bir uygulama bir Yallapp Studio projesidir: müşterilerin birçok işletmeden sipariş verdiği ve her işletmenin kendi siparişlerini aldığı, adınızla tek bir teslimat uygulaması. Projenin panelinde **Pazar yeriniz** sayfalarını bir arada tutar.
+          tr: `Çok satıcılı bir uygulama bir Yallapp Studio projesidir: müşterilerin birçok işletmeden sipariş verdiği ve her işletmenin kendi siparişlerini aldığı, adınızla tek bir teslimat uygulaması. Sayfaları, projenin panelindeki menüde bir aradadır.
 
-**Pazaryeri ayarları**'nda **Bu uygulama bir pazar yeri** bunu açar (kapalıyken proje restoranlarınızdan bir yemek teslimatı uygulamasıdır ve açıp kapatmak eklediğiniz hiçbir şeyi değiştirmez). Orada ülkeyi ve para birimini, vergileri, ödeme yollarını, gel-al'ı, ileri tarihli siparişleri, kulübü ve cüzdanı da belirlersiniz.
+Bunu projenin ayarlarındaki bir seçenek açar (kapalıyken proje restoranlarınızdan bir yemek teslimatı uygulamasıdır ve açıp kapatmak eklediğiniz hiçbir şeyi değiştirmez). Orada ülkeyi ve para birimini, vergileri, ödeme yollarını, gel-al'ı, ileri tarihli siparişleri, kulübü ve cüzdanı da belirlersiniz.
 
 ## Katılım formu
 
@@ -715,7 +715,7 @@ Başvurular **Başvurular** altında, **Yanıt bekleyenler** ve **Yanıtlananlar
 
 ## Her işletme nereye teslim eder
 
-Her işletmenin bir teslimat bölgesi vardır: adresinden bir mesafe ya da **Pazaryeri ayarları**'nda adlandırdığınız bölgelerden bazıları. Bunun dışındaki bir müşteri, süre ve ücret yerine teslimat bölgesinin dışında olduğunu görür; gel-al açık kalır.
+Her işletmenin bir teslimat bölgesi vardır: adresinden bir mesafe ya da projenin ayarlarında adlandırdığınız bölgelerden bazıları. Bunun dışındaki bir müşteri, süre ve ücret yerine teslimat bölgesinin dışında olduğunu görür; gel-al açık kalır.
 
 ## İşletmeleri davet etmeden önce
 
@@ -754,9 +754,9 @@ By default, a product without a photo isn't shown to customers. Places add photo
 
 ## Following the orders
 
-**Marketplace orders** shows every order from every place as it moves, with today's orders, today's sales, the orders on their way now and the open complaints. The places move the orders; you follow them here, and the couriers on **Live map**.
+The orders page shows every order from every place as it moves, with today's orders, today's sales, the orders on their way now and the open complaints. The places move the orders; you follow them here, and the couriers on **Live map**.
 
-![Marketplace orders](/community/starter/multi-vendor-market-orders.jpg)
+![Orders from every place](/community/starter/multi-vendor-market-orders.jpg)
 
 ## Helping a new place start
 
@@ -789,9 +789,9 @@ Guide: [Multi-vendor apps](/docs/multi-vendor).`,
 
 ## متابعة الطلبات
 
-تعرض **طلبات السوق** كل طلب من كل مكان أثناء تقدّمه، مع طلبات اليوم، ومبيعات اليوم، والطلبات التي في الطريق الآن، والشكاوى المفتوحة. والأماكن هي التي تحرّك الطلبات؛ وأنت تتابعها هنا، وتتابع المناديب على **الخريطة المباشرة**.
+تعرض صفحة الطلبات كل طلب من كل مكان أثناء تقدّمه، مع طلبات اليوم، ومبيعات اليوم، والطلبات التي في الطريق الآن، والشكاوى المفتوحة. والأماكن هي التي تحرّك الطلبات؛ وأنت تتابعها هنا، وتتابع المناديب على **الخريطة المباشرة**.
 
-![طلبات السوق](/community/starter/multi-vendor-market-orders.jpg)
+![طلبات كل الأماكن](/community/starter/multi-vendor-market-orders.jpg)
 
 ## مساعدة مكان جديد على البدء
 
@@ -824,9 +824,9 @@ Varsayılan olarak fotoğrafı olmayan bir ürün müşterilere gösterilmez. İ
 
 ## Siparişleri izleme
 
-**Pazar yeri siparişleri**, bugünün siparişleri, bugünün satışları, şu an yolda olan siparişler ve açık şikâyetlerle birlikte her işletmenin her siparişini ilerledikçe gösterir. Siparişleri işletmeler ilerletir; siz onları burada, kuryeleri de **Canlı harita**'da izlersiniz.
+Siparişler sayfası, bugünün siparişleri, bugünün satışları, şu an yolda olan siparişler ve açık şikâyetlerle birlikte her işletmenin her siparişini ilerledikçe gösterir. Siparişleri işletmeler ilerletir; siz onları burada, kuryeleri de **Canlı harita**'da izlersiniz.
 
-![Pazar yeri siparişleri](/community/starter/multi-vendor-market-orders.jpg)
+![Bütün işletmelerin siparişleri](/community/starter/multi-vendor-market-orders.jpg)
 
 ## Yeni bir işletmenin başlamasına yardım
 
@@ -872,7 +872,7 @@ Export statements as Excel, CSV or PDF to send to each place.
 
 ## Before you open
 
-- Set the country, the currency and the tax rate in **Marketplace settings**.
+- Set the country, the currency and the tax rate in the project's settings.
 - Agree each place's commission and enter it on the place.
 - Make a small test order with each way of paying.
 - Read the first month's statement with each place, so you both trust the numbers.
@@ -909,7 +909,7 @@ Guides: [Multi-vendor apps](/docs/multi-vendor) and [Card payments](/docs/card-p
 
 ## قبل الافتتاح
 
-- اضبط الدولة والعملة ونسبة الضريبة في **إعدادات السوق**.
+- اضبط الدولة والعملة ونسبة الضريبة في إعدادات المشروع.
 - اتفق على عمولة كل مكان وأدخلها فيه.
 - أرسل طلبًا تجريبيًا صغيرًا بكل طريقة دفع.
 - راجع كشف الشهر الأول مع كل مكان، لتثقا كلاكما بالأرقام.
@@ -946,7 +946,7 @@ Dökümleri her işletmeye göndermek için Excel, CSV ya da PDF olarak dışa a
 
 ## Açmadan önce
 
-- **Pazaryeri ayarları**'nda ülkeyi, para birimini ve vergi oranını belirleyin.
+- Projenin ayarlarında ülkeyi, para birimini ve vergi oranını belirleyin.
 - Her işletmenin komisyonunu kararlaştırın ve işletmeye girin.
 - Her ödeme yoluyla küçük bir test siparişi verin.
 - İkiniz de rakamlara güvenesiniz diye ilk ayın dökümünü her işletmeyle birlikte okuyun.
@@ -972,7 +972,7 @@ Select **Add offer**. The statements show who bore each discount, so the place's
 
 ![Offers & club](/community/starter/multi-vendor-market-offers.jpg)
 
-Places can make their own offers too, for their own items only and always paid by them, while **Let places create their own coupons** is on in **Marketplace settings**. It's on by default, and you can set the largest percentage they may give. You can pause any place's coupon, and the place can't undo it.
+Places can make their own offers too, for their own items only and always paid by them, while **Let places create their own coupons** is on in the project's settings. It's on by default, and you can set the largest percentage they may give. You can pause any place's coupon, and the place can't undo it.
 
 The same page holds the delivery club: plans with free or cheaper delivery, at the prices you set, paid on your payment page. The wallet holds credit customers spend on their next orders, for example from a refund; it's credit only and is never paid out as cash.
 
@@ -1005,7 +1005,7 @@ Guide: [Multi-vendor apps](/docs/multi-vendor).`,
 
 ![العروض والنادي](/community/starter/multi-vendor-market-offers.jpg)
 
-ويمكن للأماكن أيضًا إنشاء عروضها الخاصة، لأصنافها فقط وعلى حسابها دائمًا، ما دام **السماح للمتاجر بإنشاء قسائمها الخاصة** مفعّلًا في **إعدادات السوق**. وهو مفعّل افتراضيًا، ويمكنك تحديد أكبر نسبة يحق لها منحها. ويمكنك إيقاف أي قسيمة لمكان مؤقتًا، ولا يستطيع المكان التراجع عن ذلك.
+ويمكن للأماكن أيضًا إنشاء عروضها الخاصة، لأصنافها فقط وعلى حسابها دائمًا، ما دام **السماح للمتاجر بإنشاء قسائمها الخاصة** مفعّلًا في إعدادات المشروع. وهو مفعّل افتراضيًا، ويمكنك تحديد أكبر نسبة يحق لها منحها. ويمكنك إيقاف أي قسيمة لمكان مؤقتًا، ولا يستطيع المكان التراجع عن ذلك.
 
 وتضم الصفحة نفسها نادي التوصيل: باقات بتوصيل مجاني أو أرخص، بالأسعار التي تحددها، تُدفع على صفحة الدفع الخاصة بك. أما المحفظة فتحفظ رصيدًا ينفقه العملاء على طلباتهم التالية، مثلًا من مبلغ مسترد؛ وهي رصيد فقط ولا يُصرف نقدًا أبدًا.
 
@@ -1038,7 +1038,7 @@ Guide: [Multi-vendor apps](/docs/multi-vendor).`,
 
 ![Kampanyalar ve kulüp](/community/starter/multi-vendor-market-offers.jpg)
 
-**Pazaryeri ayarları**'nda **Yerlerin kendi kuponlarını oluşturmasına izin ver** açık olduğu sürece işletmeler de yalnızca kendi ürünleri için ve her zaman kendileri ödeyerek kendi kampanyalarını oluşturabilir. Bu varsayılan olarak açıktır ve verebilecekleri en büyük yüzdeyi belirleyebilirsiniz. Herhangi bir işletmenin kuponunu duraklatabilirsiniz; işletme bunu geri alamaz.
+Projenin ayarlarında **Yerlerin kendi kuponlarını oluşturmasına izin ver** açık olduğu sürece işletmeler de yalnızca kendi ürünleri için ve her zaman kendileri ödeyerek kendi kampanyalarını oluşturabilir. Bu varsayılan olarak açıktır ve verebilecekleri en büyük yüzdeyi belirleyebilirsiniz. Herhangi bir işletmenin kuponunu duraklatabilirsiniz; işletme bunu geri alamaz.
 
 Aynı sayfa teslimat kulübünü de barındırır: belirlediğiniz fiyatlarla, ödeme sayfanızda ödenen, ücretsiz ya da daha ucuz teslimatlı planlar. Cüzdan ise müşterilerin sonraki siparişlerinde harcadığı bakiyeyi tutar, örneğin bir iadeden; yalnızca bakiyedir ve asla nakit olarak ödenmez.
 
@@ -1146,11 +1146,11 @@ Müşteriler siparişlerini gelip de alabilir ya da ileri bir zaman için sipari
 
 ![Çok satıcılı bir uygulamada kuryeler](/community/starter/multi-vendor-couriers.jpg)
 
-Çok satıcılı bir uygulamada kuryeleriniz, adınız ve logonuzla, müşteri uygulamanızın yanında derlenip yayımlanan kendi kurye uygulamanızda çalışır. İşlerini **Kurye işleri**'nde, nerede olduklarını **Canlı harita**'da izleyin; fiyatlar ve takip **Teslimat ayarları**'ndadır.
+Çok satıcılı bir uygulamada kuryeleriniz, adınız ve logonuzla, müşteri uygulamanızın yanında derlenip yayınlanan kendi kurye uygulamanızda çalışır. İşlerini **Kurye işleri**'nde, nerede olduklarını **Canlı harita**'da izleyin; fiyatlar ve takip **Teslimat ayarları**'ndadır.
 
 ## Yallapp Courier
 
-Yallapp Courier, Yallapp'ın kuryeler için kendi uygulamasıdır; Yallapp Studio'da yapılmış, müşterilerin gönderi yolladığı teslimat şirketleri içindir. Böyle bir projede **Teslimat ayarları**'nı açın ve **Kuryeleriniz nerede çalışır** altında **Yallapp Courier'da**'yı seçin. Kuryeleriniz için hiçbir şey derlemez ve yayımlamazsınız; onlar adınızı, logonuzu ve yalnızca sizin işlerinizi görür. Google Play'e ve App Store'a geliyor.
+Yallapp Courier, Yallapp'ın kuryeler için kendi uygulamasıdır; Yallapp Studio'da yapılmış, müşterilerin gönderi yolladığı teslimat şirketleri içindir. Böyle bir projede **Teslimat ayarları**'nı açın ve **Kuryeleriniz nerede çalışır** altında **Yallapp Courier'da**'yı seçin. Kuryeleriniz için hiçbir şey derlemez ve yayınlamazsınız; onlar adınızı, logonuzu ve yalnızca sizin işlerinizi görür. Google Play'e ve App Store'a geliyor.
 
 ![Bir teslimat şirketinin projesinde kuryeler](/community/starter/delivery-couriers.jpg)
 
@@ -1426,7 +1426,7 @@ Her iki telefonda da uygulama içinde satmak için **Uygulama içi satın alma**
 - Her ürün fiyatınıza en yakın mağaza fiyatıyla başlar; uygulama için başka bir fiyat belirleyebilirsiniz.
 - Google ya da Apple bir satın almayı iade ettiğinde ya da bir üyelik yenilenmediğinde Yallapp erişimi kendiliğinden geri alır. Satın alımları geri yüklemek, onları yeni bir telefona geri getirir.
 
-Her Studio planında ve Starter dışındaki her normal planda bulunur. Bir mağazanın ürünleri gibi fiziksel şeyler kartla ödeme sayfasını korur.
+Her Studio paketinde ve Starter dışındaki her normal pakette bulunur. Bir mağazanın ürünleri gibi fiziksel şeyler kartla ödeme sayfasını korur.
 
 ## Paketler ve kuponlar
 
@@ -1434,7 +1434,7 @@ Her Studio planında ve Starter dışındaki her normal planda bulunur. Bir mağ
 
 ## Basit bir plan
 
-1. Öğrenciler uygulamanızı tanısın diye önce bir ya da iki ücretsiz kurs yayımlayın.
+1. Öğrenciler uygulamanızı tanısın diye önce bir ya da iki ücretsiz kurs yayınlayın.
 2. Kart ödeme sağlayıcınızı bağlayın ve ücretli kurslarınızı fiyatlandırın.
 3. iPhone öğrencilerinin uygulama içinde satın almasını istiyorsanız **Uygulama içi satın alma**'yı açın.
 
@@ -1523,7 +1523,7 @@ Guide: [Yallapp Studio](/docs/yallapp-studio).`,
 
 ## Bir kurs nasıl yapılır
 
-Eğitmenlerin uygulamada profilleri, kursları ve her kursun bölümleri ile dersleri için kendi sekmeleri vardır: bir video bağlantısı, yüklenmiş bir video ya da PDF veya metin. Bir kurs hazır olduğunda incelemeye gönderirler. **İncelenecek kurslar**'da onu yayımlarsınız ya da eğitmenin okuyacağı bir notla geri gönderirsiniz. Eğitmenler öğrencilerinin sorularını kendi adlarıyla yanıtlar ve bu ayki, geçen ayki ve bu yılki kazançlarını görür.
+Eğitmenlerin uygulamada profilleri, kursları ve her kursun bölümleri ile dersleri için kendi sekmeleri vardır: bir video bağlantısı, yüklenmiş bir video ya da PDF veya metin. Bir kurs hazır olduğunda incelemeye gönderirler. **İncelenecek kurslar**'da onu yayınlarsınız ya da eğitmenin okuyacağı bir notla geri gönderirsiniz. Eğitmenler öğrencilerinin sorularını kendi adlarıyla yanıtlar ve bu ayki, geçen ayki ve bu yılki kazançlarını görür.
 
 ## Dökümler
 
@@ -1539,7 +1539,7 @@ Eğitmenler, öğrenci uygulamasının yanında, uygulamanızın adı ve ardınd
 
 ## İyi bir başlangıç
 
-- İlk kurslarını yayımlamadan önce her eğitmenin payını kararlaştırın.
+- İlk kurslarını yayınlamadan önce her eğitmenin payını kararlaştırın.
 - Eğitmenler ne göndereceklerini bilsin diye **İncelenecek kurslar**'da neleri kontrol ettiğinizi yazın.
 - Eğitmenlerinize ödeme yapmadan önce her ay **Eğitmen dökümleri**'ni okuyun.
 
@@ -1747,8 +1747,8 @@ Rehber: [Yallapp Studio](/docs/yallapp-studio).`,
           tr: "Çok eğitmenli bir akademide bir eğitmenin incelemeye gönderdiği kursa ne olur?",
         },
         options: [
-          { en: "It's published at once", ar: "تُنشر فورًا", tr: "Hemen yayımlanır" },
-          { en: "You publish it, or return it with a note, on Courses to review", ar: "تنشرها أو تعيدها مع ملاحظة في «دورات للمراجعة»", tr: "İncelenecek kurslar'da onu yayımlar ya da bir notla geri gönderirsiniz" },
+          { en: "It's published at once", ar: "تُنشر فورًا", tr: "Hemen yayınlanır" },
+          { en: "You publish it, or return it with a note, on Courses to review", ar: "تنشرها أو تعيدها مع ملاحظة في «دورات للمراجعة»", tr: "İncelenecek kurslar'da onu yayınlar ya da bir notla geri gönderirsiniz" },
           { en: "It's deleted", ar: "تُحذف", tr: "Silinir" },
         ],
         answer: 1,

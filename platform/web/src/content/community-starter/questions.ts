@@ -41,7 +41,7 @@ Guides: [Create your account](/docs/create-account), [Yallapp Studio](/docs/yall
       ar: `أهلًا بك! يصبح حسابك نشطًا فور التسجيل، فتستطيع البدء مباشرة.
 
 **1. التسجيل**
-افتح **إنشاء حساب** وأدخل اسمك الكامل وبريدك الإلكتروني ورقم واتساب (مع رمز الدولة) وكلمة مرور لا تقل عن 10 أحرف. الموقع الإلكتروني اختياري: فالتطبيق يمكن أن يأتي محتواه من Shopify ومنصات أخرى، أو من دون موقع أصلًا. وافق على الشروط ثم اختر **إنشاء الحساب**.
+افتح **إنشاء حساب** وأدخل اسمك الكامل وبريدك الإلكتروني ورقم WhatsApp (مع رمز الدولة) وكلمة مرور لا تقل عن 10 أحرف. الموقع الإلكتروني اختياري: فالتطبيق يمكن أن يأتي محتواه من Shopify ومنصات أخرى، أو من دون موقع أصلًا. وافق على الشروط ثم اختر **إنشاء الحساب**.
 
 **2. اختر من أين تبدأ**
 تصل إلى صفحة **شغلك إيه؟**. اختر نوع نشاطك لترى العروض التجريبية الحقيقية الخاصة به، أو ابدأ فارغًا:
@@ -69,7 +69,7 @@ Guides: [Create your account](/docs/create-account), [Yallapp Studio](/docs/yall
 Her demoyu önce canlı deneyebilirsiniz. Birini seçin, uygulamanıza adını verin ve **Uygulamamı oluştur**'u seçin: Studio düzenleyicisi demonun tüm sayfaları, fotoğrafları ve içerikleriyle, değiştirmeye hazır açılır.
 
 **4. Kurulum adımlarını tamamlayın, sonra yayınlayın**
-Marka, mağaza sayfası ve yayın anahtarları kurulum adımlarında ayarlanır. Plan seçmeden önce tasarlayıp deneyebilirsiniz; bir uygulamayı derlemek ve yayınlamak için planı gerekir.
+Marka, mağaza sayfası ve yayın anahtarları kurulum adımlarında ayarlanır. Paket seçmeden önce tasarlayıp deneyebilirsiniz; bir uygulamayı derlemek ve yayınlamak için onun paketi gerekir.
 
 Rehberler: [Hesabınızı oluşturun](/docs/create-account), [Yallapp Studio](/docs/yallapp-studio) ve [Kurulum adımları](/docs/setup-steps).`,
     },

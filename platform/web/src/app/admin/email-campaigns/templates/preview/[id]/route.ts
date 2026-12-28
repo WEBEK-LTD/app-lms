@@ -17,7 +17,8 @@ export async function GET(_request: Request, { params }: RouteContext<"/admin/em
   let lang: MailLang = "en";
   if (source.startsWith("ready:")) {
     const def = MAIL_TEMPLATES.find((t) => t.id === source.slice(6));
-    if (def) content = templateContent(def, appUrl());
+    const shown = def?.id.startsWith("new_year") ? await (await import("@/site/occasions/new-year-load")).newYearMailChoices() : undefined;
+    if (def) content = templateContent(def, appUrl(), shown);
   } else if (source.startsWith("saved:")) {
     const template = await (await getStore()).getMailTemplate(source.slice(6));
     const first = template ? (["en", "ar", "tr"] as const).find((l) => template.contents[l]) : undefined;

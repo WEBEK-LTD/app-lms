@@ -109,7 +109,8 @@ test("the landing page has the plans, the steps and the full footer", async ({ p
   const plans = page.getByRole("list", { name: "Plans" });
   for (const name of ["Starter", "Growth", "Pro", "Business"]) {
     await expect(plans.getByRole("heading", { level: 3, name, exact: true })).toBeVisible();
-    await expect(plans.getByRole("link", { name: `Start with ${name}` })).toHaveAttribute("href", "/sign-up");
+    // 299.18 The plan goes with the visitor to the sign-up.
+    await expect(plans.getByRole("link", { name: `Start with ${name}` })).toHaveAttribute("href", new RegExp(`^/sign-up\\?plan=${name.toLowerCase()}(&period=\\w+)?$`));
   }
   await expect(plans.locator('[data-plan="growth"]')).toContainText("Most popular");
   await expect(plans.locator('[data-plan="starter"]')).toContainText("On request");
@@ -145,7 +146,7 @@ test("the landing page has the plans, the steps and the full footer", async ({ p
   await expect(strip).not.toContainText(/partner/i);
   await expect(strip).toContainText("are trademarks of their owners and don't mean they endorse Yallapp");
   const stores = strip.getByRole("list", { name: "App stores, payments and messaging" });
-  for (const name of [...storeNames, "WhatsApp", "Firebase", "iyzico", "Kashier", "Fawaterk"]) await expect(stores.getByRole("img", { name, exact: true })).toHaveCount(1);
+  for (const name of [...storeNames, "WhatsApp", "Firebase", "iyzico", "Kashier", "Fawaterk", "Stripe", "PayPal"]) await expect(stores.getByRole("img", { name, exact: true })).toHaveCount(1);
   await expect(stores.getByRole("img", { name: "Xiaomi GetApps" })).toHaveCount(1);
   const platforms = strip.getByRole("list", { name: "Websites and platforms" });
   for (const name of ["WordPress", "WooCommerce", "Shopify", "Wix", "Salla", "Zid", "Tutor LMS", "SimplyBook.me"]) await expect(platforms.getByRole("img", { name, exact: true })).toHaveCount(1);
@@ -251,8 +252,8 @@ test("every menu link opens its own page and marks it", async ({ page }) => {
     // 103R Studio has its own list on the bar, with "New": its page, the apps made in it and its demo.
     { group: "Studio", name: "Yallapp Studio", path: "/yallapp-studio" },
     { group: "Studio", name: "School app", path: "/yallapp-studio/school" },
-    { group: "Studio", name: "Ride-hailing app", path: "/yallapp-studio/rides" },
-    { group: "Studio", name: "Delivery & shipping app", path: "/yallapp-studio/delivery" },
+    { group: "Studio", name: "Rides and taxis app", path: "/yallapp-studio/rides" },
+    { group: "Studio", name: "Delivery & couriers app", path: "/yallapp-studio/delivery" },
     { group: "Studio", name: "Multi-vendor app", path: "/yallapp-studio/multi-vendor" },
     { group: "Studio", name: "Academy app", path: "/yallapp-studio/academy" },
     { group: "Studio", name: "Flower shop app", path: "/yallapp-studio/flowers" },
@@ -340,9 +341,12 @@ test("103R Yallapp Studio has its own page: the editor, apps made in it, Studio-
   await expect(page.locator("[data-studio-only]").filter({ hasText: "Delivery & couriers" })).toContainText("Only in Studio");
   await expect(page.locator("[data-studio-only]").filter({ hasText: "Delivery & couriers" })).toContainText("Yallapp Courier");
   // Studio's other project types.
-  for (const kind of ["Rides and live taxis", "Academies with many teachers", "Schools", "Universities"]) {
+  for (const kind of ["Rides and taxis", "Multi-vendor apps", "Academies with many teachers", "Schools", "Universities", "Travel: hotels and flights", "Car showrooms"]) {
     await expect(page.locator("[data-studio-only]").filter({ has: page.getByRole("heading", { level: 3, name: kind, exact: true }) })).toContainText("Only in Studio");
   }
+  // 299.10 Each leads to its story, or to its demo while it has none.
+  await expect(page.locator('[data-studio-only="car_showroom"]').getByRole("link")).toHaveAttribute("href", "/yallapp-studio/car-showroom");
+  await expect(page.locator('[data-studio-only="travel"]').getByRole("link")).toHaveAttribute("href", "/demo/studio#travel");
   await expect(page.getByRole("link", { name: "Restaurant & café" })).toHaveAttribute("href", "/solutions/restaurant");
   // Regular apps next to Studio projects.
   const differences = page.getByRole("table", { name: "Regular apps and Studio projects" });
@@ -402,6 +406,13 @@ test("103R the Studio demo has its own page; the regular demo stays as it is", a
   // 131.20 And Leqaa, the flower shop: ten; 208 and Lujain, the clothes shop: eleven; 209 210 211 and the nine other shop types: twenty.
   // 278 Majd Motors has no looks of its own (its template Majd): still twenty.
   await expect(page.locator("[data-studio-looks]")).toHaveCount(20);
+  // 299.11 The apps listed at the top, each leading to its own part, and each one's other looks folded under one button.
+  await expect(page.locator("[data-demo-list] a")).toHaveCount(21);
+  await page.locator("[data-demo-list]").getByRole("link", { name: "Lamha Taxi" }).click();
+  await expect(page).toHaveURL(/\/demo\/studio#taxi$/);
+  await expect(page.locator("#h-taxi")).toBeInViewport();
+  await expect(page.getByRole("heading", { level: 3, name: "Looks to start from" }).first()).toBeHidden();
+  for (const button of await page.locator("[data-more-looks] summary").all()) await button.click();
   await expect(page.getByRole("heading", { level: 3, name: "Looks to start from" }).first()).toBeVisible();
   await expect(page.locator('[data-studio-looks="food-delivery"] figcaption')).toHaveText(["Look A · Dark", "Look B · Light", "Look B · Dark"]);
   // Studio's own project types as demo apps, signed in to with the shared demo number.
@@ -453,14 +464,19 @@ test("103R the Studio demo has its own page; the regular demo stays as it is", a
     "studio-home",
     "studio-project",
   ]) {
-    await expect(page.locator(`main img[src*="${screen}.png"]`).first()).toBeVisible();
+    await expect(page.locator(`main img[src*="${screen}.${/^studio-(editor|home|project)$/.test(screen) ? "webp" : "png"}"]`).first()).toBeVisible();
   }
   // 124.7 None of the pictures drawn with the app's plain defaults; 130.49 nor the café's.
   for (const screen of ["studio-cafe-home", "studio-cafe-home-dark", "food-restaurants", "food-menu", "food-order", "rides-where", "rides-ride", "rides-driver", "taxi-map", "taxi-ride", "taxi-driver", "school-today", "school-homework", "school-classroom", "teachers-list", "teachers-teacher", "teachers-desk", "sahm-send", "sahm-shipment", "sahm-courier"]) {
     await expect(page.locator(`main img[src*="${screen}.png"]`)).toHaveCount(0);
   }
-  // The Demo menu entry is marked, and the regular demo apps are a link away.
-  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Demo", exact: true })).toHaveAttribute("aria-current", "page");
+  // 299.5 It is in Studio's list, which is marked (Demo is the regular apps' page), and the regular demo apps are a link away.
+  const main = page.getByRole("navigation", { name: "Main" });
+  await expect(main.getByRole("link", { name: "Demo", exact: true })).not.toHaveAttribute("aria-current");
+  await expect(main.getByRole("button", { name: /^Studio/ })).toHaveAttribute("aria-current", "true");
+  await main.getByRole("button", { name: /^Studio/ }).click();
+  await expect(main.getByRole("link", { name: /^Studio demo/ })).toHaveAttribute("aria-current", "page");
+  await page.keyboard.press("Escape");
   await page.getByRole("link", { name: "Demo apps of regular apps" }).click();
   await expect(page).toHaveURL(/\/demo$/);
   await expect(page.getByRole("heading", { level: 1, name: "Try a real app on your phone" })).toBeVisible();
@@ -532,6 +548,54 @@ test("103R pricing keeps the regular plans and Studio's own plans apart, with th
   await expect(apps.getByRole("link")).toHaveCount(18);
 });
 
+test("299.3, 299.5 the header stays inside the page at every laptop width, and Studio's list fits the screen, in three languages", async ({ page }) => {
+  for (const lang of ["", "/ar", "/tr"]) {
+    for (const width of [1024, 1280, 1400, 1536]) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto(`${lang}/features`);
+      await page.evaluate(() => document.fonts.ready);
+      const at = `${lang || "/en"} ${width}`;
+      const bar = page.locator("header[data-site-theme] > div");
+      // What the bar holds is no wider than the bar, and the page doesn't scroll sideways.
+      expect(await bar.evaluate((el) => el.scrollWidth - el.clientWidth), at).toBeLessThanOrEqual(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), at).toBeLessThanOrEqual(0);
+      await bar.getByRole("button", { name: /^Studio/ }).click();
+      const list = page.locator("[data-wide-list]");
+      await expect(list.getByRole("link")).toHaveCount(22);
+      const box = (await list.boundingBox())!;
+      expect(box.x, at).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width, at).toBeLessThanOrEqual(width);
+      expect(box.y + box.height, at).toBeLessThanOrEqual(700);
+      await page.keyboard.press("Escape");
+      await expect(list).toBeHidden();
+    }
+  }
+});
+
+test("299.13 an icon keeps its place while its font is on the way", async ({ page }) => {
+  // Without the fonts an icon is its name in letters: "arrow_forward" pushed what stands beside it, and the page moved when the font came.
+  await page.route(/\.woff2(\?|$)/, (route) => route.abort());
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const path of ["/", "/pricing", "/ar/pricing", "/features"]) {
+    await page.goto(path);
+    // As wide with its letters as without them.
+    const wide = await page.locator(".material-symbols-rounded.flex-none:visible").evaluateAll((icons) =>
+      icons
+        .filter((icon) => {
+          const name = icon.textContent;
+          const before = (icon as HTMLElement).offsetWidth;
+          icon.textContent = "";
+          const own = (icon as HTMLElement).offsetWidth;
+          icon.textContent = name;
+          return before !== own;
+        })
+        .map((icon) => icon.textContent),
+    );
+    expect(wide, path).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${path} sideways`).toBeLessThanOrEqual(0);
+  }
+});
+
 test("the menu's lists open with the keyboard and close on Escape or a click outside", async ({ page }) => {
   await page.goto("/pricing");
   const nav = page.getByRole("navigation", { name: "Main" });
@@ -572,12 +636,17 @@ test("on a phone the menu opens full screen, keeps focus and closes", async ({ p
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(menu.getByRole("button", { name: "Close menu" })).toBeFocused();
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe("hidden");
-  // The groups and the page the visitor is on.
+  // The list with the page the visitor is on starts open; 299.5 the others are folded, so the whole menu shows at once.
   await expect(menu.getByRole("link", { name: /^Features/ })).toHaveAttribute("aria-current", "page");
+  await expect(menu.getByRole("link", { name: /^API reference/ })).toBeHidden();
+  const resources = menu.getByRole("button", { name: "Resources" });
+  await expect(resources).toHaveAttribute("aria-expanded", "false");
+  await resources.click();
   await expect(menu.getByRole("link", { name: /^API reference/ })).toBeVisible();
   await expect(menu.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/sign-in");
   await expect(menu.getByRole("link", { name: "Get started" })).toHaveAttribute("href", "/sign-up");
   // Focus stays in the menu: back past the logo to the last link, and on to the first.
+  await menu.getByRole("button", { name: "Close menu" }).focus();
   await page.keyboard.press("Shift+Tab");
   await expect(menu.getByRole("link", { name: "Yallapp home" })).toBeFocused();
   await page.keyboard.press("Shift+Tab");
@@ -697,7 +766,7 @@ test("the home page shows the app types, the screens and the comparison", async 
   }
   await expect(page.getByRole("table", { name: "A typical app builder compared with Yallapp" })).toBeVisible();
   // App screenshots and dashboard screenshots load.
-  for (const alt of ["An academy app's home screen with courses", "The pages and look editor in the Yallapp dashboard"]) {
+  for (const alt of ["An academy app's home screen with courses", "The pages editor in the Yallapp dashboard"]) {
     const image = page.getByRole("img", { name: alt }).first();
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);

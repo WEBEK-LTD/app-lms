@@ -273,9 +273,11 @@ html {
     animation: none;
   }
 }
-/* The pricing page's 1200 px column (site/pricing.css `.pr-wrap`). */
-.site-head-night > div {
-  max-width: 1248px;
+/* The pricing page's 1200 px column (site/pricing.css `.pr-wrap`); 299.3 from 1400 px the header has its own, wider one. */
+@media (max-width: 1399px) {
+  .site-head-night > div {
+    max-width: 1248px;
+  }
 }
 .site-head-night .theme-light-only {
   display: none;
@@ -1899,6 +1901,16 @@ details[open] > .kit-fold-body,
 }
 .material-symbols-rounded.filled {
   font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+/* 299.13 An icon keeps its own width from the start: until the icons' font
+ * arrives its name is as wide as its letters ("arrow_forward"), and the whole
+ * page moved when the font came. In the base layer, so a class can widen it. */
+@layer base {
+  .material-symbols-rounded.flex-none {
+    width: 1em;
+    /* The letters past it don't make the page scroll sideways either (`clip` leaves the icon on its line, `hidden` wouldn't). */
+    overflow: clip;
+  }
 }
 /* 295.16 An icon given a side of its own ("me-1", "start-3") takes the page's:
  * left to right, as its name reads, a search field's icon stood at the far end

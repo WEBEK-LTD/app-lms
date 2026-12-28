@@ -142,6 +142,10 @@ interface ViewProps {
   inCover?: boolean;
   /** 128.10 In a row: the one text that gives way to what follows it (`textGivingWay`). */
   rowGivesWay?: string | null;
+  /** 295.21 The cover under the status bar on a page without a header (`coverUnderBar`): what it holds starts below the bar. */
+  underBar?: string | null;
+  /** 295.21 A list's card, drawn as a small page of its own: no status bar over it. */
+  card?: boolean;
   /** Editor audit 3.3: shown on a tablet, with each element's tablet changes. */
   tablet?: boolean;
   /** Labels for the placeholders, in the dashboard's language. */
@@ -253,6 +257,20 @@ export function startsWithCover(body: StudioNode): boolean {
   return !!first && (first.type === "photo_hero" || first.type === "map_header" || first.type === "video_hero" || first.type === "parallax_banner" || !!first.scrim || (first.type === "product_gallery" && (first.product_part?.look ?? "pager") === "pager"));
 }
 
+/** 295.21 What the canvas leaves for the phone's status bar, with the camera in its middle. */
+const STATUS_BAR = 30;
+
+/**
+ * 295.21 The cover a page without a header starts with: a photo hero, a map or the product page's photos as a pager,
+ * without a margin of its own. It reaches under the status bar, what it holds below it; anything else such a page
+ * starts with stands below the bar whole (the app's `bleed`, mobile studio_page.dart).
+ */
+export function coverUnderBar(body: StudioNode): StudioNode | null {
+  const first = (body.children ?? []).find((n) => (n.pin ?? "none") === "none");
+  if (!first || Object.values(first.margin ?? {}).some(Boolean)) return null;
+  return first.type === "photo_hero" || first.type === "map_header" || (first.type === "product_gallery" && (first.product_part?.look ?? "pager") === "pager") ? first : null;
+}
+
 /**
  * 128.10 The one text in a row that gives way to what follows it: the row's only text cut to its lines without a width
  * of its own, when nothing in the row fills it (the app's `studioTextGivingWay`). With two such texts, or none, none does.
@@ -298,14 +316,17 @@ export function StudioView(givenProps: ViewProps) {
   // 295.10 By night the app lifts a dark main colour until it shows on its cards (palette.dart `visibleOn`): every part of the page is given that one.
   const day = listed.look;
   const look = listed.dark ? { ...day, brand: appPalette(true, day.brand, day.accent ?? null, day.pageColours).primary } : day;
-  const props = { ...listed, look, page: body === listed.page.body ? listed.page : { ...listed.page, body } };
+  // 295.21 A page without a header: the app keeps what it starts with below the status bar, or in a cover that reaches under it (an empty page's screen leaves that room itself).
+  const bare = !listed.page.header && !listed.card && !!body.children?.length;
+  const underBar = bare ? coverUnderBar(body) : null;
+  const props = { ...listed, look, underBar: underBar?.id ?? null, page: body === listed.page.body ? listed.page : { ...listed.page, body } };
   const { page, dark } = props;
   const bg = (dark ? (page.dark_background ?? page.background) : page.background) ?? canvasPage(dark, look.pageColours);
   const rtl = isRtl(props.lang);
   const showTabs = page.show_tabs !== false && look.tabs.length > 0;
   // 128.10 Under a transparent header a page starting with anything but a cover starts below the status bar, as the app draws it.
   // 130.20 A premium style is drawn in the page's flow, whatever its type.
-  const belowBar = page.header?.type === "transparent" && !page.header.style && !startsWithCover(page.body);
+  const belowBar = (page.header?.type === "transparent" && !page.header.style && !startsWithCover(page.body)) || (bare && !underBar);
   // 129.8 Each element's entrance plays once when it first comes into view (lib/studio/motion.ts).
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => (root.current ? watchEntrances(root.current, rtl) : undefined), [rtl]);
@@ -315,7 +336,7 @@ export function StudioView(givenProps: ViewProps) {
     <div ref={root} dir={rtl ? "rtl" : "ltr"} style={{ display: "flex", flexDirection: "column", minHeight: "100%", background: bg, color: dark ? "#F4EFE6" : "#0E0D24", fontFamily: `'${look.font}', 'Cairo', system-ui, sans-serif` }}>
       {overCover ? <span ref={underMark} aria-hidden="true" style={{ display: "block", flex: "none", height: SCROLLED_UNDER_AT, marginBottom: -SCROLLED_UNDER_AT }} /> : null}
       {page.header ? <Header header={page.header} {...props} under={overCover ? { scrolled: scrolledUnder, background: bg } : undefined} /> : null}
-      <div style={{ flex: "1 1 auto", display: "flex", flexDirection: "column", paddingTop: belowBar ? 30 : undefined }} data-studio-below-bar={belowBar ? "" : undefined}>
+      <div style={{ flex: "1 1 auto", display: "flex", flexDirection: "column", paddingTop: belowBar ? STATUS_BAR : undefined }} data-studio-below-bar={belowBar ? "" : undefined}>
         <Node node={page.body} parentDir="column" {...props} />
         {/* 295.9 A product page made of its elements is all there is of it; the editor alone says where the app's own would be. */}
         {page.screen && (props.screenPart || page.screen !== "product" || !page.body.children?.length) ? <ScreenPart {...props} background={bg} /> : null}
@@ -1002,7 +1023,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         // 128.10 What it holds may be see-through on it (a frosted button).
         const inside = { ...p, inCover: true };
         const front = Children({ ...inside, node: { ...n, type: "column", children: hang ? kids.slice(0, -1) : kids } });
-        return <Cover node={n} dark={dark} rtl={isRtl(lang)} lang={lang} front={front} last={hang ? <Node {...inside} node={hang} parentDir="column" /> : null} />;
+        return <Cover node={n} dark={dark} rtl={isRtl(lang)} lang={lang} front={front} last={hang ? <Node {...inside} node={hang} parentDir="column" /> : null} bar={p.underBar === n.id ? STATUS_BAR : 0} />;
       }
       // 128 The person's shipment or ride on its way, or the taxis near them, and a greeting: samples here.
       case "tracking":
@@ -1501,7 +1522,7 @@ function CardOf(props: ViewProps & { node: StudioNode; entry: { id: string; titl
   void _entry;
   void _dir;
   void _stack;
-  return <StudioView {...view} page={{ body: fill(card), show_tabs: false, background: "transparent" }} editing={undefined} />;
+  return <StudioView {...view} card page={{ body: fill(card), show_tabs: false, background: "transparent" }} editing={undefined} />;
 }
 
 function Placeholder({ icon, text, dark, map }: { icon: string; text: string; dark?: boolean; map?: boolean }) {

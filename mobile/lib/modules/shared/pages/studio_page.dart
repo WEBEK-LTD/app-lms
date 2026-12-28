@@ -201,6 +201,7 @@ class StudioPageView extends ConsumerWidget {
               header: header,
               dark: dark,
               top: top,
+              page: background,
               back: pushed,
               offset: offset,
             ),
@@ -256,17 +257,11 @@ class StudioPageView extends ConsumerWidget {
                   ? null
                   : _pinnedColumn(pinnedBottom, scope),
               lift: bottomInset,
-              builder: (context, foot) => bleed != null
-                  // 128 Light icons over a photo; over the map, as on its land.
-                  ? AnnotatedRegion<SystemUiOverlayStyle>(
-                      value: bleed.type == StudioNodeType.photoHero
-                          ? SystemUiOverlayStyle.light
-                          : overlayStyleOn(background),
-                      child: list(foot),
-                    )
-                  : header == null
+              builder: (context, foot) => header == null && bleed == null
                   ? StatusBarBackdrop(color: background, child: list(foot))
-                  : list(foot),
+                  // 299.17 By the page's own colour, not the app's light or
+                  // dark; a photo under the bar asks for light icons itself.
+                  : StatusBarOn(color: background, child: list(foot)),
             ),
           ),
           if (overlay)
@@ -374,6 +369,7 @@ class StudioPageView extends ConsumerWidget {
               header: header,
               dark: dark,
               top: top,
+              page: background,
               back: pushed,
               offset: offset,
             ),
@@ -388,18 +384,17 @@ class StudioPageView extends ConsumerWidget {
         : Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (header != null)
-                StudioHeaderView(
-                  header: header,
-                  top: top,
-                  scope: scope,
-                  back: pushed && header.type == StudioHeaderType.title,
-                )
-              else
-                AnnotatedRegion<SystemUiOverlayStyle>(
-                  value: overlayStyleOn(background),
-                  child: SizedBox(height: top),
-                ),
+              StatusBarOn(
+                color: background,
+                child: header != null
+                    ? StudioHeaderView(
+                        header: header,
+                        top: top,
+                        scope: scope,
+                        back: pushed && header.type == StudioHeaderType.title,
+                      )
+                    : SizedBox(height: top),
+              ),
               if (pinnedTop.isNotEmpty) _pinnedColumn(pinnedTop, scope),
               Expanded(child: rest),
             ],
@@ -770,6 +765,11 @@ class StudioHeaderView extends ConsumerWidget {
         under == null) {
       return _header(context, ref, 0);
     }
+    // 299.17 Over the cover, the clock and battery as the header's own words,
+    // which the owner chose to read on it: light, unless those are dark.
+    final overPhoto = (_ownColor ?? Colors.white).computeLuminance() > 0.18
+        ? Colors.black
+        : Colors.white;
     // 128.11 Faded in as the page goes under it (at once with reduced
     // motion), the status bar's icons for what is behind them.
     return TweenAnimationBuilder<double>(
@@ -778,23 +778,20 @@ class StudioHeaderView extends ConsumerWidget {
           ? Duration.zero
           : const Duration(milliseconds: 180),
       builder: (context, t, _) {
-        // Behind the header, never in the way of a tap on the cover.
-        final behind = IgnorePointer(
-          child: ColoredBox(
-            key: const ValueKey('studio-header-scrolled-under'),
-            color: under.withValues(alpha: under.a * t),
-          ),
-        );
         return Stack(
           fit: StackFit.passthrough,
           children: [
             Positioned.fill(
-              child: t < 0.5
-                  ? behind
-                  : AnnotatedRegion<SystemUiOverlayStyle>(
-                      value: overlayStyleOn(under),
-                      child: behind,
-                    ),
+              // Behind the header, never in the way of a tap on the cover.
+              child: IgnorePointer(
+                child: StatusBarOn(
+                  color: t < 0.5 ? overPhoto : under,
+                  child: ColoredBox(
+                    key: const ValueKey('studio-header-scrolled-under'),
+                    color: under.withValues(alpha: under.a * t),
+                  ),
+                ),
+              ),
             ),
             _header(context, ref, t),
           ],
@@ -802,6 +799,10 @@ class StudioHeaderView extends ConsumerWidget {
       },
     );
   }
+
+  Color? get _ownColor => parseHexColor(
+    scope.dark ? (header.darkColor ?? header.color) : header.color,
+  );
 
   Widget _header(BuildContext context, WidgetRef ref, double under) {
     final p = context.palette;
@@ -819,9 +820,7 @@ class StudioHeaderView extends ConsumerWidget {
               ) ??
               p.primary;
     final own =
-        parseHexColor(
-          scope.dark ? (header.darkColor ?? header.color) : header.color,
-        ) ??
+        _ownColor ??
         (transparent
             ? Colors.white
             : greeting
@@ -2307,7 +2306,7 @@ class StudioNodeView extends ConsumerWidget {
               : _cross(node.cross),
           children: _spaced([
             for (final child in kids)
-              _selfAlign(child, view(child), Axis.vertical),
+              _selfAlign(child, view(child), Axis.vertical, tall),
           ], horizontal: true),
         );
         return SingleChildScrollView(
@@ -2358,7 +2357,13 @@ class StudioNodeView extends ConsumerWidget {
                 node.align != StudioAlign.around
             ? node.gap * (kids.length - 1)
             : 0.0;
+        // 299.15 Hugging, as wide as what it holds, as Studio's canvas draws
+        // it (Lamha's fares in the middle under their class, Velours' small
+        // labels); 150 in a layer it still spans it.
+        final hugs =
+            node.width?.hug == true && parent?.type != StudioNodeType.stack;
         final row = Row(
+          mainAxisSize: hugs ? MainAxisSize.min : MainAxisSize.max,
           mainAxisAlignment: _main(node.align),
           crossAxisAlignment: stretch
               ? CrossAxisAlignment.stretch
@@ -2366,30 +2371,39 @@ class StudioNodeView extends ConsumerWidget {
           children: _spaced([
             for (final child in kids)
               if (child.width?.fill == true)
-                Expanded(child: _selfAlign(child, view(child), Axis.vertical))
+                Expanded(
+                  child: _selfAlign(child, view(child), Axis.vertical, stretch),
+                )
               // 128.8 In a row where nothing fills, a text cut to its lines
               // gives way to what follows it (a teacher's name before the
               // rating), never overflowing; 128.10 only the row's one such
               // text (studioTextGivingWay).
               else if (identical(child, givesWay))
-                Flexible(child: _selfAlign(child, view(child), Axis.vertical))
+                Flexible(
+                  child: _selfAlign(child, view(child), Axis.vertical, stretch),
+                )
               else if (fills && studioCappedText(child))
                 _RowCap(
                   reserve: gaps,
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: AlignmentDirectional.centerStart,
-                    child: _selfAlign(child, view(child), Axis.vertical),
+                    child: _selfAlign(
+                      child,
+                      view(child),
+                      Axis.vertical,
+                      stretch,
+                    ),
                   ),
                 )
               else
-                _selfAlign(child, view(child), Axis.vertical),
+                _selfAlign(child, view(child), Axis.vertical, stretch),
           ], horizontal: true),
         );
         // Stretching to the tallest needs the row's height first.
         final laid = stretch && node.height?.fixed == null
             ? IntrinsicHeight(child: row)
-            : givesWay == null && studioScalesToFit(node)
+            : givesWay == null && studioScalesToFit(node, hugs: hugs)
             // 178 A row of words at its own width (a fare's "from ₺" and
             // its number) smaller when a larger text size would run it past
             // its card, as designed whenever it fits.
@@ -2441,10 +2455,19 @@ class StudioNodeView extends ConsumerWidget {
 
   /// An element across its parent: its own alignment, else hugging its
   /// content when its size across says so.
-  Widget _selfAlign(StudioNode child, Widget view, Axis across) {
+  Widget _selfAlign(
+    StudioNode child,
+    Widget view,
+    Axis across, [
+    bool stretch = true,
+  ]) {
     final size = across == Axis.horizontal ? child.width : child.height;
     final self = child.selfAlign;
     if (self == null && (size == null || size.fill)) return view;
+    // 299.15 One of a fixed height stands as its row says, as on Studio's
+    // canvas: aligned by itself it took all the height there was (Sofra's
+    // round buttons over the photo, and the address fell into the title).
+    if (self == null && !stretch && size?.fixed != null) return view;
     if (self == StudioCross.stretch) return view;
     final at = self ?? StudioCross.start;
     return Align(
@@ -4011,9 +4034,9 @@ bool studioGrowsToFit(StudioNode node) =>
 /// 178 A row of texts and icons at its own width (nothing in it fills it
 /// and it has no width of its own), from its start: drawn smaller rather
 /// than past what holds it when it doesn't fit.
-bool studioScalesToFit(StudioNode node) =>
+bool studioScalesToFit(StudioNode node, {bool hugs = false}) =>
     node.type == StudioNodeType.row &&
-    node.width == null &&
+    (node.width == null || hugs) &&
     (node.align == StudioAlign.start) &&
     node.children.length >= 2 &&
     node.children.every(

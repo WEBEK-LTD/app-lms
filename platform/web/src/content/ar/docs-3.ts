@@ -14,7 +14,7 @@ export const AR_DOCS_3: Record<string, DocTranslation> = {
 
 ## نوع التطبيق
 
-اختر **أكاديمية** أو **متجر** أو **حجوزات** أو **عقارات**. اطّلع على [اختر نوع تطبيقك](/docs/app-types).
+اختر **أكاديمية** أو **متجر** أو **حجوزات** أو **عقارات** أو نوعًا آخر. اطّلع على [اختر نوع تطبيقك](/docs/app-types).
 
 ## الموقع الإلكتروني
 
@@ -44,7 +44,7 @@ export const AR_DOCS_3: Record<string, DocTranslation> = {
 ## النشر
 
 - **مفتاح App Store Connect API**: معرّف المُصدِر (Issuer ID) ومعرّف المفتاح (Key ID) والمفتاح الخاص (‎.p8) من **App Store Connect › Users and Access › Integrations › App Store Connect API**، بدور App Manager. يلزم لتوقيع تطبيق iOS؛ ومن دونه تحصل على تطبيق Android فقط.
-- **الإشعارات الفورية** (اختياري): ملفا google-services.json وGoogleService-Info.plist من Firebase. اطّلع على [الإشعارات الفورية مع Firebase](/docs/push-notifications).
+- **الإشعارات الفورية** (اختياري): اختر **Yallapp يجهّز الإشعارات (ننصح بيه)**، أو ارفع ملفَي google-services.json وGoogleService-Info.plist من مشروع Firebase الخاص بك. اطّلع على [الإشعارات الفورية مع Firebase](/docs/push-notifications).
 - **كل باقة**: أيضًا **مفتاح حساب خدمة Google Play** (بصيغة JSON)، لنتمكن من الرفع إلى Google Play نيابةً عنك، إلا إذا طلبت من فريقنا نشر التطبيق (صفحة **النشر**). اطّلع على [النشر على Google Play](/docs/google-play).
 
 تُشفَّر المفاتيح، ولا تُعرض مرة أخرى، ولا تُستخدم إلا للإصدارات التي تبدأها. ويمكنك حذفها في أي وقت.
@@ -219,13 +219,15 @@ export const AR_DOCS_3: Record<string, DocTranslation> = {
   "push-notifications": {
     title: "الإشعارات الفورية مع Firebase",
     description: "أنشئ مشروع Firebase، وأضف تطبيقاتك، واربط إشعارات Apple الفورية، وأرسل أول إشعار.",
-    body: `تُرسل الإشعارات الفورية عبر مشروع Firebase الخاص بك، فتُسجَّل أجهزة عملائك باسم حسابك لا حسابنا. وFirebase مجاني لهذا الاستخدام. أعدّه مرة واحدة؛ ويستغرق ذلك نحو 20 دقيقة.
+    body: `تُرسل الإشعارات الفورية عبر Firebase، وهي خدمة من Google مجانية لهذا الاستخدام. ويمكن لـ Yallapp أن يُعدّها لك، أو تستخدم مشروع Firebase خاصًا بك.
 
-ويمكن للتطبيقات التي تعمل على واجهة Yallapp المستضافة (محتوى تديره في Yallapp أو متجر مربوط) أن تتخطى كل ذلك: اختر **Yallapp يجهّز الإشعارات (ننصح بيه)** في خطوة **النشر**، فيضيف Yallapp تطبيقاتك إلى مشروعه على Firebase ويضع ملفاتها في إصداراتك. والخطوات أدناه لخيار **هستخدم Firebase بتاعي**.
+**يُعدّها Yallapp** للتطبيقات التي تعمل على واجهة Yallapp المستضافة (محتوى تديره في Yallapp أو متجر مربوط) وللتطبيقات على WordPress مع إضافة Yallapp بالإصدار 0.4.49 أو أحدث: اختر **Yallapp يجهّز الإشعارات (ننصح بيه)** في خطوة **النشر**، فيضيف Yallapp تطبيقاتك إلى مشروعه على Firebase ويضع ملفاتها في إصداراتك. ولهواتف iPhone أضف أيضًا مفتاح APNs الخاص بك من Apple تحت **إشعارات الآيفون**؛ وإنشاء المفتاح هو الخطوة 1 في [اربط إشعارات Apple الفورية](#connect-apple-push-notifications).
+
+**مع مشروع Firebase الخاص بك** تُسجَّل أجهزة عملائك باسم حسابك لا حسابنا. اختر **هستخدم Firebase بتاعي** في الخطوة نفسها واتبع الخطوات أدناه مرة واحدة؛ ويستغرق ذلك نحو 20 دقيقة. والتطبيقات التي تعمل بواجهتك البرمجية الخاصة تستخدم دائمًا مشروع Firebase الخاص بك.
 
 ## قبل أن تبدأ
 
-- حساب Google لوحة تحكم Firebase
+- حساب Google للوحة تحكم Firebase
 - اسم حزمة Android ومعرّف حزمة iOS، من خطوة **صفحة المتجر**
 - حساب Apple Developer، لإشعارات iPhone
 
@@ -241,7 +243,7 @@ export const AR_DOCS_3: Record<string, DocTranslation> = {
 
 اختر **Add app › Apple (iOS)**. أدخل **معرّف حزمة iOS** تمامًا كما في خطوة صفحة المتجر، وسجّل التطبيق ونزّل **GoogleService-Info.plist**.
 
-## اربط إشعارات Apple الفورية
+## اربط إشعارات Apple الفورية {#connect-apple-push-notifications}
 
 لا تتلقى أجهزة iPhone الإشعارات إلا عبر Apple، لذا يحتاج Firebase إلى مفتاح من Apple:
 

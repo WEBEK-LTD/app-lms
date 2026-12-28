@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:yallapp_business/app.dart';
 import 'package:yallapp_business/core/api/fake_owner_api.dart';
+import 'package:yallapp_business/core/api/fake_staff_api.dart';
 import 'package:yallapp_business/core/api/models.dart';
 import 'package:yallapp_business/core/auth/token_store.dart';
 import 'package:yallapp_business/core/config.dart';
@@ -25,6 +26,7 @@ import 'package:yallapp_business/features/events/camera_scanner.dart';
 import 'package:yallapp_business/features/launch/opening_screen.dart';
 import 'package:yallapp_business/features/media/uploads.dart';
 import 'package:yallapp_business/features/preview/preview_screen.dart';
+import 'package:yallapp_business/features/staff/mail_thread_screen.dart';
 
 /// 59 Runs Yallapp Business on the fake API, with every phone service faked.
 class TestApp {
@@ -39,7 +41,10 @@ class TestApp {
     this.preferences = const {},
     this.brightness,
     this.opening = false,
-  }) : api = api ?? FakeOwnerApi();
+    FakeStaffApi? staff,
+    this.team = false,
+  }) : api = api ?? FakeOwnerApi(),
+       staff = staff ?? FakeStaffApi();
 
   final FakeOwnerApi api;
   final bool signedIn;
@@ -55,6 +60,12 @@ class TestApp {
 
   /// 125 The opening motion plays (off: the app opens straight on Today).
   final bool opening;
+
+  /// 301 Yallapp's own team: its API, and whether this phone is signed in on
+  /// that side ([signedIn] is the side of their own app).
+  final FakeStaffApi staff;
+  final bool team;
+  late final teamTokens = MemoryTokenStore(team ? staff.session() : null);
 
   final opened = <String>[];
   final privacy = FakePrivacy();
@@ -88,6 +99,11 @@ class TestApp {
       MemoryTokenStore(signedIn ? session : null),
     ),
     apiProvider.overrideWithValue(api),
+    teamTokenStoreProvider.overrideWithValue(teamTokens),
+    staffApiProvider.overrideWithValue(staff),
+    mailPageProvider.overrideWithValue(
+      (html, onLink) => Text(html, key: const ValueKey('mail-page')),
+    ),
     uploadTransportProvider.overrideWithValue(api.transport),
     privacyProvider.overrideWithValue(privacy),
     biometricsProvider.overrideWithValue(

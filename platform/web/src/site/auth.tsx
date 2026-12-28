@@ -87,6 +87,7 @@ export async function SignUpPage({ lang }: { lang: Lang }) {
       lang={lang}
       aside={
         <span className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] text-muted">
+          <Back lang={lang} href="/" label={m.backHome} />
           <LanguageList lang={lang} labels={languageLabels(lang)} />
           <span>
             {m.haveAccount}{" "}

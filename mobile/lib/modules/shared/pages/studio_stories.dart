@@ -412,7 +412,7 @@ class _StudioStoryViewerState extends ConsumerState<StudioStoryViewer>
     final padding = MediaQuery.paddingOf(context);
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final action = story.action;
-    return Scaffold(
+    final viewer = Scaffold(
       key: ValueKey('studio-story-viewer-${widget.node.id}'),
       backgroundColor: Colors.black,
       body: GestureDetector(
@@ -607,6 +607,7 @@ class _StudioStoryViewerState extends ConsumerState<StudioStoryViewer>
         ),
       ),
     );
+    return StatusBarOn(color: Colors.black, child: viewer);
   }
 }
 

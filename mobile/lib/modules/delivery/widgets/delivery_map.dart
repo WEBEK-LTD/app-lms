@@ -31,11 +31,15 @@ class DeliveryMap extends ConsumerWidget {
     required this.config,
     required this.pins,
     this.height = 240,
+    this.ride = false,
   });
 
   final DeliveryConfig config;
   final List<MapPin> pins;
   final double height;
+
+  /// 299.15 A ride's map: a car and its rider, not a courier and a parcel.
+  final bool ride;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -83,6 +87,7 @@ class DeliveryMap extends ConsumerWidget {
                     alignment: Alignment.topCenter,
                     child: _PinIcon(
                       kind: pin.kind,
+                      ride: ride,
                       color: pin.kind == MapPinKind.courier
                           ? p.primary
                           : p.text,
@@ -103,17 +108,18 @@ class DeliveryMap extends ConsumerWidget {
 }
 
 class _PinIcon extends StatelessWidget {
-  const _PinIcon({required this.kind, required this.color});
+  const _PinIcon({required this.kind, required this.color, required this.ride});
 
   final MapPinKind kind;
+  final bool ride;
   final Color color;
 
   @override
   Widget build(BuildContext context) {
     final icon = switch (kind) {
-      MapPinKind.pickup => AppIcons.parcel,
+      MapPinKind.pickup => ride ? AppIcons.myLocation : AppIcons.parcel,
       MapPinKind.dropoff => AppIcons.location,
-      MapPinKind.courier => AppIcons.courier,
+      MapPinKind.courier => ride ? AppIcons.car : AppIcons.courier,
     };
     return DecoratedBox(
       decoration: BoxDecoration(

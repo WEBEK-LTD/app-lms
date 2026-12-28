@@ -241,6 +241,8 @@ export async function setPushToken(ctx: OwnerContext): Promise<OwnerResult> {
   if (provider !== "fcm" && provider !== "hms") throw invalid({ provider: "The request isn't valid." });
   // A token belongs to one phone: another device (another account signed in on it before) stops getting its pushes.
   await ctx.deps.store.clearOwnerPushToken(token, ctx.device.id);
+  // 301 The team's news on this phone was someone else's (this person's own stays).
+  await ctx.deps.staff?.clearPushToken(token, ctx.user.id);
   await ctx.deps.store.updateOwnerDevice(ctx.device.id, { pushToken: token, pushProvider: provider });
   return { status: 204 };
 }

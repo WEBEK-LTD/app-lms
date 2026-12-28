@@ -9,7 +9,6 @@ import { CopyButton } from "@/components/copy-button";
 import { Notice, PageHeader, Section, btn } from "@/components/ui";
 import { ItemList, ItemRow } from "@/components/page-kit";
 import { appLabel } from "@/lib/app/label";
-import { wordsOf } from "@/lib/app/kinds";
 import { requireClient } from "@/lib/auth/session";
 import { currentPlanId } from "@/lib/billing/plan-change";
 import { getStore } from "@/lib/data";
@@ -28,6 +27,7 @@ import { pagesText } from "@/components/pages-text";
 import { draftPreviewSupported, missingSteps, previewContentSource, previewWaitingFor } from "@/lib/preview/config";
 import { wordpressPluginConnected } from "@/lib/preview/service";
 import { createPreviewToken, previewAppPath, previewKey } from "@/lib/preview/token";
+import { iphoneRuleOf } from "@/lib/store-billing/access";
 import { isStudioProject } from "@/lib/studio/section";
 import { courierAppNameOf, hasCourierJobs, hasSecondApp, secondAppRoleOf } from "@/lib/delivery/courier-app";
 import { deliverySettingsOf } from "@/lib/delivery/settings";
@@ -64,6 +64,7 @@ export default async function PreviewPage({ searchParams }: PageProps<"/dashboar
   const plans = plansIn(lang, await effectivePlans(store));
   const planId = license ? currentPlanId(license, now) : null;
   const plan = planId ? plans[planId] : null;
+  const iphoneRule = iphoneRuleOf(app, plan);
   const draftSupported = draftPreviewSupported(app);
   const params = await searchParams;
   // 132.60 A Studio project that hasn't published yet opens on its draft, what was designed in the editor; Published stays a tap away.
@@ -242,7 +243,7 @@ export default async function PreviewPage({ searchParams }: PageProps<"/dashboar
               <div className="flex min-w-0 flex-[1_1_200px] flex-col gap-2 text-sm leading-relaxed text-ink-4">
                 <span>
                   {t("preview.fillsScreen")}{" "}
-                  {wordsOf(app).iphone ? t("preview.iphoneRules", { rule: k(wordsOf(app).iphone!) }) : t("preview.iphoneSame")}
+                  {iphoneRule ? t("preview.iphoneRules", { rule: k(iphoneRule) }) : t("preview.iphoneSame")}
                 </span>
               </div>
             </div>

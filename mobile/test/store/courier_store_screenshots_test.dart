@@ -107,6 +107,7 @@ typedef Sample = ({
   List<String> companies,
   String service,
   String pickup,
+  String floor,
   String dropoff,
   String sender,
   String recipient,
@@ -122,6 +123,7 @@ final Map<String, Sample> samples = {
     companies: ['Nile Express', 'Swift Parcels', 'Delta Couriers'],
     service: 'Same-day delivery',
     pickup: '12 Abbas El Akkad St, Nasr City',
+    floor: 'Floor 3',
     dropoff: '9 Road 233, Maadi',
     sender: 'Omar Said',
     recipient: 'Mona Adel',
@@ -134,8 +136,9 @@ final Map<String, Sample> samples = {
   'ar': (
     companies: ['النيل إكسبريس', 'سويفت للطرود', 'مناديب الدلتا'],
     service: 'توصيل في نفس اليوم',
-    pickup: '١٢ شارع عباس العقاد، مدينة نصر',
-    dropoff: '٩ شارع ٢٣٣، المعادي',
+    pickup: '12 شارع عباس العقاد، مدينة نصر',
+    floor: 'الدور الثالث',
+    dropoff: '9 شارع 233، المعادي',
     sender: 'عمر سعيد',
     recipient: 'منى عادل',
     parcel: 'مستندات',
@@ -148,6 +151,7 @@ final Map<String, Sample> samples = {
     companies: ['Boğaz Kurye', 'Hızlı Paket', 'Anadolu Teslimat'],
     service: 'Aynı gün teslimat',
     pickup: 'Bağdat Cad. No: 12, Kadıköy',
+    floor: 'Kat 3',
     dropoff: 'Barbaros Bulvarı No: 9, Beşiktaş',
     sender: 'Emre Yılmaz',
     recipient: 'Zeynep Kaya',
@@ -164,7 +168,11 @@ Map<String, dynamic> _job(Sample s, int id, String status, {int cash = 62}) {
   return {
     ...job,
     'service': s.service,
-    'pickup': {...job['pickup'] as Map<String, dynamic>, 'address': s.pickup},
+    'pickup': {
+      ...job['pickup'] as Map<String, dynamic>,
+      'address': s.pickup,
+      'details': s.floor,
+    },
     'dropoff': {
       ...job['dropoff'] as Map<String, dynamic>,
       'address': s.dropoff,
@@ -391,7 +399,14 @@ class CourierPhone {
     return api;
   }
 
-  Future<void> pump(WidgetTester tester, Device device, Key frame) async {
+  /// [around] puts something over the app (the website's pictures: a phone's
+  /// status bar).
+  Future<void> pump(
+    WidgetTester tester,
+    Device device,
+    Key frame, {
+    Widget Function(Widget app)? around,
+  }) async {
     tester.view
       ..physicalSize = device.pixels
       ..devicePixelRatio = device.pixelRatio
@@ -468,14 +483,12 @@ class CourierPhone {
     ];
     container = ProviderContainer(overrides: overrides, retry: (_, _) => null);
     addTearDown(container.dispose);
+    final app = UncontrolledProviderScope(
+      container: container,
+      child: const YallappCourierApp(),
+    );
     await tester.pumpWidget(
-      RepaintBoundary(
-        key: frame,
-        child: UncontrolledProviderScope(
-          container: container,
-          child: const YallappCourierApp(),
-        ),
-      ),
+      RepaintBoundary(key: frame, child: around == null ? app : around(app)),
     );
     await settle(tester);
   }

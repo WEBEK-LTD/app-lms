@@ -508,7 +508,7 @@ function CardForm({ m, initial, readOnly, onDone }: { m: M; initial: Draft; read
     <section aria-labelledby={f("h")} className="flex flex-col gap-5 rounded-2xl border border-line bg-white p-5 sm:p-6" data-card-form="">
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" onClick={() => onDone(false)} aria-label={m.backToList} className={`${btn.pill} h-9 w-9 px-0`}>
-          <Icon name="arrow_back" size={18} className="rtl:-scale-x-100" />
+          <Icon name="arrow_back" size={18} />
         </button>
         <h2 id={f("h")} className="m-0 min-w-0 flex-1 text-[19px] font-bold">
           {initial.id ? fill(m.editing, { name: titleName }) : m.newCard}

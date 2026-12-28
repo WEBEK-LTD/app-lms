@@ -730,6 +730,9 @@ DemoApi _masarRide(DemoApi api) => api
         'driver': {
           ...(r['driver'] as Map<String, dynamic>),
           'name': 'Youssef Kamal',
+          // 299.15 His own photo: the app shows no other (220).
+          'photo_url':
+              '${StudioDemo.masar.base}/stories/rides/rides-driver.jpg',
           'rating': 4.9,
           'car': {
             'model': 'Compact sedan',

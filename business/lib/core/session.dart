@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'api/api_exception.dart';
 import 'api/models.dart';
+import 'api/staff_models.dart';
 import 'providers.dart';
 import 'services/biometrics.dart';
 
@@ -41,26 +42,108 @@ class SignedIn extends SessionState {
   final Me me;
 }
 
+/// 301 On the side of Yallapp's own team.
+class TeamSide extends SessionState {
+  const TeamSide(this.me, {this.canSwitch = false});
+  final StaffMe me;
+
+  /// They have an app of their own too, and change between the two.
+  final bool canSwitch;
+}
+
 class SessionController extends Notifier<SessionState> {
   StreamSubscription<void>? _ended;
+  StreamSubscription<void>? _teamEnded;
   StreamSubscription<String>? _tokenRefreshes;
 
   @override
   SessionState build() {
-    _ended = ref.read(tokenManagerProvider).sessionEnded.listen((_) {
-      _stopPush();
-      state = const SignedOut(expired: true);
-    });
+    _ended = ref
+        .read(tokenManagerProvider)
+        .sessionEnded
+        .listen((_) => _sideEnded(team: false));
+    _teamEnded = ref
+        .read(teamTokenManagerProvider)
+        .sessionEnded
+        .listen((_) => _sideEnded(team: true));
     ref.onDispose(() {
       _ended?.cancel();
+      _teamEnded?.cancel();
       _stopPush();
     });
     Future.microtask(_restore);
     return const SessionLoading();
   }
 
+  /// 301 One side's session ended on its own: the other one, when there is
+  /// one, stays; else they sign in again.
+  Future<void> _sideEnded({required bool team}) async {
+    final other = ref.read(
+      team ? tokenManagerProvider : teamTokenManagerProvider,
+    );
+    final here = switch (state) {
+      TeamSide() => team,
+      SignedIn() => !team,
+      _ => true,
+    };
+    if (!await other.hasSession) {
+      _stopPush();
+      state = const SignedOut(expired: true);
+    } else if (here) {
+      await load();
+    } else if (state case TeamSide(:final me)) {
+      state = TeamSide(me);
+    }
+  }
+
+  Future<bool> get _hasTeam => ref.read(teamTokenManagerProvider).hasSession;
+
+  /// 301 The side to open: the team's when it's the only one, or the one
+  /// they were on.
+  Future<bool> _onTeamSide() async {
+    if (!await _hasTeam) return false;
+    if (!await ref.read(tokenManagerProvider).hasSession) return true;
+    return ref.read(settingsProvider).teamSide;
+  }
+
+  Future<void> _loadTeam() async {
+    try {
+      final me = await ref.read(staffApiProvider).me();
+      final language = me.language;
+      if (language != null && language != ref.read(languageProvider)) {
+        ref.read(languageProvider.notifier).set(language);
+      }
+      state = TeamSide(
+        me,
+        canSwitch: await ref.read(tokenManagerProvider).hasSession,
+      );
+      unawaited(_registerPush());
+    } on ApiException catch (e) {
+      if (e.isUnauthorized) {
+        await ref.read(teamTokenManagerProvider).clear();
+        await _sideEnded(team: true);
+      } else if (state is! TeamSide) {
+        state = Unreachable(e);
+      }
+    }
+  }
+
+  /// 301 Changes between the team's side and their own app.
+  Future<void> switchSide({required bool team}) async {
+    if (team == (state is TeamSide)) return;
+    if (team
+        ? !await _hasTeam
+        : !await ref.read(tokenManagerProvider).hasSession) {
+      return;
+    }
+    await ref.read(settingsProvider).setTeamSide(team);
+    // Locked: it opens on that side once it's them.
+    if (state is Locked) return;
+    await load();
+  }
+
   Future<void> _restore() async {
-    if (!await ref.read(tokenManagerProvider).hasSession) {
+    if (!await ref.read(tokenManagerProvider).hasSession && !await _hasTeam) {
       state = const SignedOut();
       return;
     }
@@ -119,6 +202,7 @@ class SessionController extends Notifier<SessionState> {
 
   /// Loads the account (after sign-in, unlock, or to refresh it).
   Future<void> load() async {
+    if (await _onTeamSide()) return _loadTeam();
     try {
       final me = await ref.read(apiProvider).me();
       _apply(me);
@@ -131,7 +215,7 @@ class SessionController extends Notifier<SessionState> {
     } on ApiException catch (e) {
       if (e.isUnauthorized) {
         await ref.read(tokenManagerProvider).clear();
-        state = const SignedOut(expired: true);
+        await _sideEnded(team: false);
       } else if (state is! SignedIn) {
         state = Unreachable(e);
       }
@@ -141,7 +225,7 @@ class SessionController extends Notifier<SessionState> {
   /// Reloads the account quietly (pull to refresh, after a 403 that says
   /// the account isn't active).
   Future<void> refreshMe() async {
-    if (state is! SignedIn) return;
+    if (state is! SignedIn && state is! TeamSide) return;
     await load();
   }
 
@@ -169,10 +253,15 @@ class SessionController extends Notifier<SessionState> {
     String? lockReason,
   }) async {
     final device = await ref.read(deviceInfoProvider)();
-    final session = await ref
+    final result = await ref
         .read(apiProvider)
         .signIn(email: email, password: password, device: device, otp: otp);
-    await ref.read(tokenManagerProvider).save(session);
+    if (result.owner case final owner?) {
+      await ref.read(tokenManagerProvider).save(owner);
+    }
+    if (result.team case final team?) {
+      await ref.read(teamTokenManagerProvider).save(team);
+    }
     final settings = ref.read(settingsProvider);
     // The lock turns on after the first sign-in on a phone that can use it,
     // once the phone said it's them; Settings turns it off (asking again).
@@ -198,15 +287,20 @@ class SessionController extends Notifier<SessionState> {
 
   /// Locks again when the app comes back after a while in the background.
   Future<void> lockIfOn() async {
-    if (state is SignedIn && await _lockOn()) state = const Locked();
+    if ((state is SignedIn || state is TeamSide) && await _lockOn()) {
+      state = const Locked();
+    }
   }
 
   Future<void> signOut() async {
     _stopPush();
-    try {
-      await ref.read(apiProvider).signOut();
-    } on Object {
-      // Offline: the device stays listed until signed out from another one.
+    await _signOutTeam();
+    if (await ref.read(tokenManagerProvider).hasSession) {
+      try {
+        await ref.read(apiProvider).signOut();
+      } on Object {
+        // Offline: the device stays listed until signed out from another one.
+      }
     }
     await _forget();
   }
@@ -215,7 +309,17 @@ class SessionController extends Notifier<SessionState> {
     // 207 Offline, it fails here and the phone stays signed in with its pushes.
     await ref.read(apiProvider).signOutAll();
     _stopPush();
+    await _signOutTeam();
     await _forget();
+  }
+
+  Future<void> _signOutTeam() async {
+    if (!await _hasTeam) return;
+    try {
+      await ref.read(staffApiProvider).signOut();
+    } on Object {
+      // Offline: the device stays listed until signed out from another one.
+    }
   }
 
   /// 214 The home-screen widget reads with a token of its own (read-only,
@@ -267,6 +371,7 @@ class SessionController extends Notifier<SessionState> {
           ),
     );
     await ref.read(tokenManagerProvider).clear();
+    await ref.read(teamTokenManagerProvider).clear();
     await ref.read(settingsProvider).clearAccount();
     ref.read(selectedAppProvider.notifier).select(null);
     state = const SignedOut();
@@ -282,6 +387,16 @@ class SessionController extends Notifier<SessionState> {
 
   Future<void> setLanguage(String? code) async {
     ref.read(languageProvider.notifier).set(code);
+    if (state case TeamSide(:final canSwitch)) {
+      try {
+        state = TeamSide(
+          await ref.read(staffApiProvider).setLanguage(code),
+          canSwitch: canSwitch,
+        );
+      } on ApiException {
+        // Kept on this phone until next time.
+      }
+    }
     if (state case SignedIn()) {
       try {
         final me = await ref.read(apiProvider).setLanguage(code);
@@ -297,25 +412,31 @@ class SessionController extends Notifier<SessionState> {
   Future<void> _registerPush() async {
     final push = ref.read(pushServiceProvider);
     if (!push.available) return;
-    final api = ref.read(apiProvider);
     final token = await push.token();
     if (token != null) {
-      try {
-        await api.setPushToken(token);
-        // 207 And the phone's ringtones, so its pushes ring with them.
-        await ref.read(ringSettingsProvider.notifier).sendToServer();
-      } on ApiException {
-        // Tried again on the next start.
-      }
+      await _sendPushToken(token);
+      // 207 And the phone's ringtones, so its pushes ring with them.
+      await ref.read(ringSettingsProvider.notifier).sendToServer();
     }
     await _tokenRefreshes?.cancel();
-    _tokenRefreshes = push.tokenRefreshes.listen((token) async {
-      try {
+    _tokenRefreshes = push.tokenRefreshes.listen(_sendPushToken);
+  }
+
+  /// 301 Each side this phone is signed in on gets it: its own news come
+  /// whichever one is open.
+  Future<void> _sendPushToken(String token) async {
+    try {
+      if (await ref.read(tokenManagerProvider).hasSession) {
         await ref.read(apiProvider).setPushToken(token);
-      } on ApiException {
-        // Tried again on the next start.
       }
-    });
+    } on ApiException {
+      // Tried again on the next start.
+    }
+    try {
+      if (await _hasTeam) await ref.read(staffApiProvider).setPushToken(token);
+    } on ApiException {
+      // Tried again on the next start.
+    }
   }
 
   void _stopPush() {
@@ -331,6 +452,18 @@ final sessionProvider = NotifierProvider<SessionController, SessionState>(
 final meProvider = Provider<Me?>((ref) {
   final state = ref.watch(sessionProvider);
   return state is SignedIn ? state.me : null;
+});
+
+/// 301 On their own app: whether the team's side is there to change to.
+final hasTeamSideProvider = FutureProvider<bool>((ref) async {
+  if (ref.watch(sessionProvider) is! SignedIn) return false;
+  return ref.read(teamTokenManagerProvider).hasSession;
+});
+
+/// 301 Who is signed in on the team's side.
+final staffMeProvider = Provider<StaffMe?>((ref) {
+  final state = ref.watch(sessionProvider);
+  return state is TeamSide ? state.me : null;
 });
 
 /// The app the owner is looking at (the app switcher).

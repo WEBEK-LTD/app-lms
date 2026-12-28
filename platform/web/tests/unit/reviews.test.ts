@@ -101,7 +101,7 @@ describe("what the home page shows", () => {
       for (const s of sampleReviews(lang)) expect(s.name).toMatch(lang === "en" ? /^Sample: / : lang === "ar" ? /^مثال: / : /^Örnek: /);
     }
     expect(words("en").sampleLabel).toBe("Sample review");
-    expect(words("ar").sampleLabel).toBe("ريفيو تجريبي");
+    expect(words("ar").sampleLabel).toBe("تقييم تجريبي");
     expect(words("tr").sampleLabel).toBe("Örnek yorum");
   });
 

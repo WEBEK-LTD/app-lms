@@ -63,6 +63,12 @@ info:
       ID (`order_id`, `appointment_id`, `inquiry_id`, `question_id`,
       `review_id`, `build_id`, `donation_id`, `update_key`, 77 `conversation_id`), and (roadmap 64)
       the business it is about: `business_id` and `business_name`.
+    - **Yallapp's own team** (roadmap 301). The paths under `/staff` are for
+      the people who run Yallapp, with tokens of their own: an owner's token
+      never opens them, nor theirs an owner's. The person's role (owner,
+      admin, support, viewer) is read on every request, and each path asks
+      for the permission the admin on the website asks for. A mailbox, a
+      conversation or an email someone doesn't use is 404.
     - **Team members** (roadmap 60). The people who work with an owner sign
       in with their own email and password. Each has a role per business:
       `owner` (the client's own account: everything), `manager` (everything
@@ -96,6 +102,8 @@ servers:
 security:
   - bearerAuth: []
 tags:
+  - name: Yallapp team
+    description: 301 Yallapp's own team, what it follows from the phone and its mailboxes.
   - name: Auth
     description: |
       Sign in with the dashboard's email and password, renew the tokens, sign
@@ -280,10 +288,17 @@ paths:
             schema: { $ref: '#/components/schemas/SignInRequest' }
       responses:
         '200':
-          description: Signed in
+          description: |
+            Signed in. 301 Someone of Yallapp's own team, in an app that sent
+            `staff: true`, gets `staff` (their session for the team's paths);
+            the owner's session is beside it only when they own an app or
+            work on a client's team.
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Session' }
+              schema:
+                anyOf:
+                  - $ref: '#/components/schemas/Session'
+                  - $ref: '#/components/schemas/StaffOnlySession'
         '400': { $ref: '#/components/responses/BadRequest' }
         '401':
           description: |
@@ -297,9 +312,11 @@ paths:
               schema: { $ref: '#/components/schemas/Error' }
         '403':
           description: |
-            `use_website`: the account has no client account (Yallapp's team,
-            or a sign-up that isn't finished); the app shows the message and
-            a link to yallapp.com.tr.
+            `use_website`: the account has no client account (Yallapp's team
+            without `staff: true`, or a sign-up that isn't finished); the app
+            shows the message and a link to yallapp.com.tr. 301
+            `team_two_step_required`: the team must use two-step sign-in and
+            this person hasn't turned it on.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
@@ -4880,6 +4897,1011 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
 
+  # 301 Yallapp's own team
+
+  /staff/refresh:
+    post:
+      tags: [Yallapp team]
+      operationId: staffRefresh
+      summary: 'Renew the team session''s tokens'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [refresh_token], properties: { refresh_token: { type: string } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffSession' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /staff/sign-out:
+    post:
+      tags: [Yallapp team]
+      operationId: staffSignOut
+      summary: 'Sign this phone out of the team'
+      responses:
+        '204':
+          description: Done
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/me:
+    get:
+      tags: [Yallapp team]
+      operationId: staffMe
+      summary: 'Who is signed in, their role and what it allows'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffMe' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/language:
+    put:
+      tags: [Yallapp team]
+      operationId: staffSetLanguage
+      summary: 'Their language; null follows the phone'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [language], properties: { language: { type: [string, 'null'], enum: [en, ar, tr, null] } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffMe' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/devices:
+    get:
+      tags: [Yallapp team]
+      operationId: staffDevices
+      summary: 'Their phones signed in as the team'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffDevices' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/devices/{device_id}:
+    parameters:
+      - { name: device_id, in: path, required: true, schema: { type: string } }
+    delete:
+      tags: [Yallapp team]
+      operationId: staffSignOutDevice
+      summary: 'Sign one of them out'
+      responses:
+        '204':
+          description: Done
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/push-token:
+    put:
+      tags: [Yallapp team]
+      operationId: staffSetPushToken
+      summary: 'Register this phone for the team''s pushes'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [token], properties: { token: { type: string, maxLength: 512 }, provider: { type: string, enum: [fcm, hms] } } }
+      responses:
+        '204':
+          description: Done
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    delete:
+      tags: [Yallapp team]
+      operationId: staffDeletePushToken
+      summary: 'No more pushes to this phone'
+      responses:
+        '204':
+          description: Done
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/push-settings:
+    get:
+      tags: [Yallapp team]
+      operationId: staffGetPushSettings
+      summary: 'What this phone is told of'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffPushSettings' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    put:
+      tags: [Yallapp team]
+      operationId: staffSetPushSettings
+      summary: 'Change it; only the fields sent change'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StaffPushSettingsChange' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffPushSettings' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/home:
+    get:
+      tags: [Yallapp team]
+      operationId: staffHome
+      summary: 'Today''s numbers, what waits and the latest news'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffHome' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/clients:
+    get:
+      tags: [Yallapp team]
+      operationId: staffClients
+      summary: 'Clients by what to do next, the most urgent first'
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: per_page, in: query, schema: { type: integer, minimum: 1, maximum: 50 } }
+        - { name: q, in: query, schema: { type: string } }
+        - { name: group, in: query, schema: { type: string, enum: [waiting, renew, expired, suspended, live] } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffClientPage' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/clients/{client_id}:
+    parameters:
+      - { name: client_id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [Yallapp team]
+      operationId: staffClient
+      summary: 'One client: apps, payments, what happened'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffClientDetail' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/payments:
+    get:
+      tags: [Yallapp team]
+      operationId: staffPayments
+      summary: 'Payments to Yallapp, newest first'
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: per_page, in: query, schema: { type: integer, minimum: 1, maximum: 50 } }
+        - { name: status, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffPaymentPage' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/builds:
+    get:
+      tags: [Yallapp team]
+      operationId: staffBuilds
+      summary: 'The latest 60 builds, of one status or all'
+      parameters:
+        - { name: status, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffBuildList' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/builds/{build_id}/close:
+    parameters:
+      - { name: build_id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [Yallapp team]
+      operationId: staffCloseBuild
+      summary: 'Close a build that stopped, so the client can start again (`builds.manage`)'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffBuild' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: 'It can''t be done now (`still_running`, `call_not_changed`, `too_many`, `no_folder`, `mailbox_off`, `already_sending`, `attachments`, or `answered_meanwhile` with `by`: send again with `force`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /staff/publishing:
+    get:
+      tags: [Yallapp team]
+      operationId: staffPublishing
+      summary: 'Apps we publish for clients: `open` (default) or `live`'
+      parameters:
+        - { name: show, in: query, schema: { type: string, enum: [open, live] } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffPublishingList' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/publishing/{app_id}:
+    parameters:
+      - { name: app_id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [Yallapp team]
+      operationId: staffPublishingApp
+      summary: 'One of them, with its history'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffPublishingDetail' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/publishing/{app_id}/notes:
+    parameters:
+      - { name: app_id, in: path, required: true, schema: { type: string } }
+    put:
+      tags: [Yallapp team]
+      operationId: staffPublishingNotes
+      summary: 'The team''s own notes on it (`publishing.manage`)'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [notes], properties: { notes: { type: string, maxLength: 5000 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffPublishingDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/alerts:
+    get:
+      tags: [Yallapp team]
+      operationId: staffAlerts
+      summary: 'Open alerts, and the last closed ones'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffAlertList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/alerts/{alert_id}/done:
+    parameters:
+      - { name: alert_id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [Yallapp team]
+      operationId: staffAlertDone
+      summary: 'Mark an alert done (`builds.manage`)'
+      responses:
+        '204':
+          description: Done
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/calls:
+    get:
+      tags: [Yallapp team]
+      operationId: staffCalls
+      summary: 'Calls clients asked for, from today'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffCallList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/calls/{call_id}:
+    parameters:
+      - { name: call_id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [Yallapp team]
+      operationId: staffAnswerCall
+      summary: 'Confirm, move or cancel one (`clients.edit`)'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [op], properties: { op: { type: string, enum: [confirm, move, cancel] }, date: { type: string, format: date }, time: { type: string, example: '14:30' } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffCallList' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '409':
+          description: 'It can''t be done now (`still_running`, `call_not_changed`, `too_many`, `no_folder`, `mailbox_off`, `already_sending`, `attachments`, or `answered_meanwhile` with `by`: send again with `force`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /staff/reviews:
+    get:
+      tags: [Yallapp team]
+      operationId: staffReviews
+      summary: 'Customers'' reviews on the website''s home page'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffReviewList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/reviews/{review_id}:
+    parameters:
+      - { name: review_id, in: path, required: true, schema: { type: string } }
+    put:
+      tags: [Yallapp team]
+      operationId: staffHideReview
+      summary: 'Hide one or show it again (`marketing.edit`)'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [hidden], properties: { hidden: { type: boolean } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffReviewList' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/mail/mailboxes:
+    get:
+      tags: [Yallapp team]
+      operationId: staffMailboxes
+      summary: 'The mailboxes this person reads, with their unread'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffMailboxList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [Yallapp team]
+      operationId: staffAddMailbox
+      summary: 'Connect a mailbox, after signing in to its servers'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StaffMailboxInput' }
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffMailboxSettings' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '409':
+          description: 'It can''t be done now (`still_running`, `call_not_changed`, `too_many`, `no_folder`, `mailbox_off`, `already_sending`, `attachments`, or `answered_meanwhile` with `by`: send again with `force`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '422':
+          description: 'The mail servers refused it (`mailbox_refused`), with `test`.'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /staff/mail/mailboxes/{mailbox_id}:
+    parameters:
+      - { name: mailbox_id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [Yallapp team]
+      operationId: staffMailbox
+      summary: 'A mailbox''s settings, for who manages it (never its password)'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffMailboxSettings' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Yallapp team]
+      operationId: staffChangeMailbox
+      summary: 'Change it, or turn it off or on; only the fields sent change'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StaffMailboxInput' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffMailboxSettings' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422':
+          description: 'The mail servers refused it (`mailbox_refused`), with `test`.'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    delete:
+      tags: [Yallapp team]
+      operationId: staffRemoveMailbox
+      summary: 'Remove it from Yallapp; its email stays on its server'
+      responses:
+        '204':
+          description: Done
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/mail/mailboxes/{mailbox_id}/people:
+    parameters:
+      - { name: mailbox_id, in: path, required: true, schema: { type: string } }
+    put:
+      tags: [Yallapp team]
+      operationId: staffMailboxPeople
+      summary: 'Who of the team uses it (`mailboxes.manage`)'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [people], properties: { people: { type: array, maxItems: 200, items: { type: string } } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffMailboxManage' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/mail/manage:
+    get:
+      tags: [Yallapp team]
+      operationId: staffManageMailboxes
+      summary: 'Every team mailbox with who uses it (`mailboxes.manage`)'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffMailboxManage' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /staff/mail/test:
+    post:
+      tags: [Yallapp team]
+      operationId: staffTestMailbox
+      summary: 'Sign in to a mailbox''s servers with what was typed; changes nothing'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StaffMailboxInput' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffMailboxTest' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /staff/mail/check:
+    post:
+      tags: [Yallapp team]
+      operationId: staffCheckMail
+      summary: 'Look for new email now, in all their mailboxes or one'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, properties: { mailbox_id: { type: string } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffMailboxList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /staff/mail/threads:
+    get:
+      tags: [Yallapp team]
+      operationId: staffThreads
+      summary: 'Conversations of all their mailboxes or one, newest first'
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: per_page, in: query, schema: { type: integer, minimum: 1, maximum: 50 } }
+        - { name: q, in: query, schema: { type: string } }
+        - { name: mailbox_id, in: query, schema: { type: string } }
+        - { name: folder, in: query, schema: { type: string, enum: [inbox, archive, sent, trash] } }
+        - { name: unread, in: query, schema: { type: string, enum: ['1'] } }
+        - { name: mine, in: query, schema: { type: string, enum: ['1'] } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffThreadPage' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/mail/threads/{thread_id}:
+    parameters:
+      - { name: thread_id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [Yallapp team]
+      operationId: staffThread
+      summary: 'One conversation with its emails'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffThreadDetail' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/mail/threads/{thread_id}/people:
+    parameters:
+      - { name: thread_id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [Yallapp team]
+      operationId: staffThreadPeople
+      summary: 'Who can take it'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffPeople' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/mail/threads/{thread_id}/read:
+    parameters:
+      - { name: thread_id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [Yallapp team]
+      operationId: staffReadThread
+      summary: 'Mark it read or unread, on its server too'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, properties: { seen: { type: boolean, default: true } } }
+      responses:
+        '204':
+          description: Done
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/mail/threads/{thread_id}/move:
+    parameters:
+      - { name: thread_id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [Yallapp team]
+      operationId: staffMoveThread
+      summary: 'Archive, delete or bring it back, on its server too'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [to], properties: { to: { type: string, enum: [inbox, archive, trash] } } }
+      responses:
+        '204':
+          description: Done
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: 'It can''t be done now (`still_running`, `call_not_changed`, `too_many`, `no_folder`, `mailbox_off`, `already_sending`, `attachments`, or `answered_meanwhile` with `by`: send again with `force`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /staff/mail/threads/{thread_id}/assign:
+    parameters:
+      - { name: thread_id, in: path, required: true, schema: { type: string } }
+    put:
+      tags: [Yallapp team]
+      operationId: staffAssignThread
+      summary: 'Give it to someone who uses the mailbox, or to nobody'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [user_id], properties: { user_id: { type: [string, 'null'] } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffThreadDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/mail/messages/{message_id}/html:
+    parameters:
+      - { name: message_id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [Yallapp team]
+      operationId: staffMessageHtml
+      summary: 'An email''s HTML as a page that runs nothing; `images=1` loads its remote pictures'
+      parameters:
+        - { name: images, in: query, schema: { type: string, enum: ['1'] } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffMessageHtml' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/mail/messages/{message_id}/attachments/{part}:
+    parameters:
+      - { name: message_id, in: path, required: true, schema: { type: string } }
+      - { name: part, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [Yallapp team]
+      operationId: staffAttachment
+      summary: 'An attachment, read from the mail server'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/octet-stream:
+              schema: { type: string, format: binary }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '413':
+          description: 'Too large to open here (`attachment_too_big`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '502':
+          description: 'The mail server refused or didn''t answer (`mail_server`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /staff/mail/messages/{message_id}/attachments/{part}/link:
+    parameters:
+      - { name: message_id, in: path, required: true, schema: { type: string } }
+      - { name: part, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [Yallapp team]
+      operationId: staffAttachmentLink
+      summary: 'A link the phone''s browser opens it with, for 5 minutes'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffLink' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/file:
+    get:
+      tags: [Yallapp team]
+      operationId: staffFile
+      summary: 'The attachment of such a link (`t`); no token'
+      security: []
+      parameters:
+        - { name: t, in: query, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/octet-stream:
+              schema: { type: string, format: binary }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '413':
+          description: 'Too large to open here (`attachment_too_big`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '502':
+          description: 'The mail server refused or didn''t answer (`mail_server`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /staff/mail/send:
+    post:
+      tags: [Yallapp team]
+      operationId: staffSend
+      summary: 'Send an email, an answer or a forward, once per `send_key`'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StaffSend' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffSent' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: 'It can''t be done now (`still_running`, `call_not_changed`, `too_many`, `no_folder`, `mailbox_off`, `already_sending`, `attachments`, or `answered_meanwhile` with `by`: send again with `force`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '502':
+          description: 'The mail server refused or didn''t answer (`mail_server`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /staff/mail/drafts:
+    get:
+      tags: [Yallapp team]
+      operationId: staffDrafts
+      summary: 'Their drafts'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffDraftList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/mail/drafts/{draft_id}:
+    parameters:
+      - { name: draft_id, in: path, required: true, schema: { type: string } }
+    put:
+      tags: [Yallapp team]
+      operationId: staffSaveDraft
+      summary: 'Save a draft (its ID is made by the app)'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StaffDraftInput' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffDraft' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [Yallapp team]
+      operationId: staffDeleteDraft
+      summary: 'Delete it'
+      responses:
+        '204':
+          description: Done
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/mail/templates:
+    get:
+      tags: [Yallapp team]
+      operationId: staffTemplates
+      summary: 'Ready answers, the whole team''s'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffTemplateList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [Yallapp team]
+      operationId: staffAddTemplate
+      summary: 'Add one (`mail.reply`)'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StaffTemplateInput' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffTemplateList' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '409':
+          description: 'It can''t be done now (`still_running`, `call_not_changed`, `too_many`, `no_folder`, `mailbox_off`, `already_sending`, `attachments`, or `answered_meanwhile` with `by`: send again with `force`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /staff/mail/templates/{template_id}:
+    parameters:
+      - { name: template_id, in: path, required: true, schema: { type: string } }
+    put:
+      tags: [Yallapp team]
+      operationId: staffChangeTemplate
+      summary: 'Change it (`mail.reply`)'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StaffTemplateInput' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffTemplateList' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [Yallapp team]
+      operationId: staffDeleteTemplate
+      summary: 'Delete it (`mail.reply`)'
+      responses:
+        '204':
+          description: Done
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'The role doesn''t allow it (`not_allowed`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
 components:
   securitySchemes:
     bearerAuth:
@@ -5279,6 +6301,7 @@ components:
             `k7m2p-x9qa4`.
           examples: ['123456', 'k7m2p-x9qa4']
         device: { $ref: '#/components/schemas/DeviceInfo' }
+        staff: { type: boolean, description: '301 The app knows the side of Yallapp''s own team: someone on it gets that session too.' }
 
     Session:
       type: object
@@ -5291,6 +6314,13 @@ components:
         refresh_expires_at: { type: string, format: date-time }
         device_id: { type: string, format: uuid }
         account_state: { $ref: '#/components/schemas/AccountState' }
+        staff: { $ref: '#/components/schemas/StaffSession' }
+
+    StaffOnlySession:
+      type: object
+      required: [staff]
+      properties:
+        staff: { $ref: '#/components/schemas/StaffSession' }
 
     AccountState:
       type: string
@@ -8022,3 +9052,531 @@ components:
         date: { type: string, format: date }
         time: { type: string, example: '14:30' }
         status: { type: string, enum: [requested, confirmed, moved, cancelled] }
+
+    StaffSession:
+      type: object
+      description: '301 The team''s session: its tokens open only the paths under /staff.'
+      required: [token_type, access_token, access_expires_at, refresh_token, refresh_expires_at, device_id]
+      properties:
+        token_type: { type: string, const: Bearer }
+        access_token: { type: string }
+        access_expires_at: { type: string, format: date-time }
+        refresh_token: { type: string }
+        refresh_expires_at: { type: string, format: date-time }
+        device_id: { type: string }
+
+    StaffPerson:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }
+
+    StaffPeople:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/StaffPerson' } }
+
+    StaffMe:
+      type: object
+      required: [user, role, permissions, two_step, website]
+      properties:
+        user: { type: object, required: [id, name, email, language], properties: { id: { type: string }, name: { type: string }, email: { type: string }, language: { type: [string, 'null'] } } }
+        role: { type: string, enum: [owner, admin, support, viewer] }
+        permissions: { type: array, items: { type: string } }
+        two_step: { type: boolean }
+        website: { type: string }
+
+    StaffDevices:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { type: object, required: [id, name, platform, current, push], properties: { id: { type: string }, name: { type: string }, platform: { type: string }, app_version: { type: [string, 'null'] }, created_at: { type: string, format: date-time }, last_seen_at: { type: string, format: date-time }, current: { type: boolean }, push: { type: boolean } } } }
+
+    StaffPushSettings:
+      type: object
+      required: [kinds, muted_mailboxes, quiet, time_zone]
+      properties:
+        kinds: { type: object, additionalProperties: { type: boolean }, description: "mail, new_client, payment, build_failed, publishing, alert, call" }
+        muted_mailboxes: { type: array, items: { type: string } }
+        quiet: { oneOf: [{ type: object, required: [from, to], properties: { from: { type: string, example: '22:00' }, to: { type: string, example: '08:00' } } }, { type: 'null' }] }
+        time_zone: { type: [string, 'null'] }
+
+    StaffPushSettingsChange:
+      type: object
+      properties:
+        kinds: { type: object, additionalProperties: { type: boolean }, description: "mail, new_client, payment, build_failed, publishing, alert, call" }
+        muted_mailboxes: { type: array, items: { type: string } }
+        quiet: { oneOf: [{ type: object, required: [from, to], properties: { from: { type: string, example: '22:00' }, to: { type: string, example: '08:00' } } }, { type: 'null' }] }
+        time_zone: { type: string }
+
+    StaffAmount:
+      type: object
+      required: [currency, amount_cents]
+      properties:
+        currency: { type: string }
+        amount_cents: { type: integer }
+
+    StaffPaid:
+      type: object
+      required: [count, amounts]
+      properties:
+        count: { type: integer }
+        amounts: { type: array, items: { $ref: '#/components/schemas/StaffAmount' } }
+
+    StaffHome:
+      type: object
+      required: [today, week, month, trend, clients, waiting, alerts, feed]
+      properties:
+        today: { type: object, required: [clients, payments, builds], properties: { clients: { type: integer }, payments: { $ref: '#/components/schemas/StaffPaid' }, builds: { type: integer } } }
+        week: { type: object, required: [clients, builds_ready, builds_failed, builds_running], properties: { clients: { type: integer }, builds_ready: { type: integer }, builds_failed: { type: integer }, builds_running: { type: integer } } }
+        month: { type: object, required: [payments], properties: { payments: { $ref: '#/components/schemas/StaffPaid' } } }
+        trend: { oneOf: [{ type: object, required: [currency, months], properties: { currency: { type: string }, months: { type: array, items: { type: object, required: [month, amount_cents], properties: { month: { type: string }, amount_cents: { type: integer } } } } } }, { type: 'null' }] }
+        clients: { type: object, additionalProperties: { type: integer } }
+        waiting: { type: object, additionalProperties: { type: integer }, description: "What waits for the team, by kind" }
+        alerts: { type: array, items: { $ref: '#/components/schemas/StaffAlert' } }
+        feed: { type: array, items: { $ref: '#/components/schemas/StaffNews' } }
+
+    StaffNews:
+      type: object
+      description: '`id`: the client''s (client, payment) or the build''s'
+      required: [kind, id, at, title, detail, amount_cents, currency]
+      properties:
+        kind: { type: string, enum: [client, payment, build_ready, build_failed] }
+        id: { type: string }
+        at: { type: string, format: date-time }
+        title: { type: string }
+        detail: { type: [string, 'null'] }
+        amount_cents: { type: [integer, 'null'] }
+        currency: { type: [string, 'null'] }
+
+    StaffClient:
+      type: object
+      required: [id, name, email, whatsapp, country, group, state, ends_at, lifetime, days_left, used, signal, apps, created_at, last_seen_at]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        email: { type: string }
+        whatsapp: { type: string }
+        country: { type: [string, 'null'] }
+        group: { type: string, enum: [waiting, renew, expired, suspended, live] }
+        state: { type: string }
+        ends_at: { type: [string, 'null'], format: date-time }
+        lifetime: { type: boolean }
+        days_left: { type: [integer, 'null'] }
+        used: { type: number }
+        signal: { type: string }
+        apps: { type: integer }
+        created_at: { type: string, format: date-time }
+        last_seen_at: { type: [string, 'null'], format: date-time }
+
+    StaffClientPage:
+      type: object
+      required: [page, per_page, total, total_pages, counts, items]
+      properties:
+        page: { type: integer }
+        per_page: { type: integer }
+        total: { type: integer }
+        total_pages: { type: integer }
+        counts: { type: object, additionalProperties: { type: integer } }
+        items: { type: array, items: { $ref: '#/components/schemas/StaffClient' } }
+
+    StaffClientDetail:
+      type: object
+      required: [id, name, email, whatsapp, country, group, state, ends_at, lifetime, days_left, used, signal, apps, created_at, last_seen_at, site, team_note, apps_list, payments, timeline, website]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        email: { type: string }
+        whatsapp: { type: string }
+        country: { type: [string, 'null'] }
+        group: { type: string, enum: [waiting, renew, expired, suspended, live] }
+        state: { type: string }
+        ends_at: { type: [string, 'null'], format: date-time }
+        lifetime: { type: boolean }
+        days_left: { type: [integer, 'null'] }
+        used: { type: number }
+        signal: { type: string }
+        apps: { type: integer }
+        created_at: { type: string, format: date-time }
+        last_seen_at: { type: [string, 'null'], format: date-time }
+        site: { type: [string, 'null'] }
+        team_note: { type: [string, 'null'] }
+        apps_list: { type: array, items: { type: object, required: [id, name, type, state], properties: { id: { type: string }, name: { type: string }, type: { type: string }, vertical: { type: [string, 'null'] }, studio: { type: boolean }, state: { type: string }, plan: { type: [string, 'null'] }, ends_at: { type: [string, 'null'] }, lifetime: { type: boolean }, icon_url: { type: [string, 'null'] }, build: { oneOf: [{ type: object, required: [id, version, status, at], properties: { id: { type: string }, version: { type: string }, status: { type: string }, at: { type: string } } }, { type: 'null' }] } } } }
+        payments: { type: array, items: { $ref: '#/components/schemas/StaffPayment' } }
+        timeline: { type: array, items: { type: object, required: [kind, title, at, tone], properties: { kind: { type: string }, title: { type: string }, detail: { type: [string, 'null'] }, app: { type: [string, 'null'] }, tone: { type: string, enum: [neutral, good, bad] }, at: { type: string, format: date-time } } } }
+        website: { type: string }
+
+    StaffPayment:
+      type: object
+      required: [id, number, client_id, client, app, what, status, amount_cents, currency, provider, renewal, created_at, paid_at]
+      properties:
+        id: { type: string }
+        number: { type: string }
+        client_id: { type: string }
+        client: { type: string }
+        app: { type: [string, 'null'] }
+        what: { type: string }
+        status: { type: string, enum: [pending, paid, failed] }
+        amount_cents: { type: integer }
+        currency: { type: string }
+        provider: { type: string }
+        renewal: { type: boolean }
+        created_at: { type: string, format: date-time }
+        paid_at: { type: [string, 'null'], format: date-time }
+
+    StaffPaymentPage:
+      type: object
+      required: [page, per_page, total, total_pages, items]
+      properties:
+        page: { type: integer }
+        per_page: { type: integer }
+        total: { type: integer }
+        total_pages: { type: integer }
+        items: { type: array, items: { $ref: '#/components/schemas/StaffPayment' } }
+
+    StaffBuild:
+      type: object
+      required: [id, number, version, client_id, client, app, status, stages, stopped, reason, created_at, finished_at]
+      properties:
+        id: { type: string }
+        number: { type: integer }
+        version: { type: string }
+        client_id: { type: string }
+        client: { type: string }
+        app: { type: string }
+        status: { type: string, enum: [queued, building, ready, failed] }
+        stages: { type: object }
+        stopped: { type: boolean }
+        reason: { type: [string, 'null'] }
+        created_at: { type: string, format: date-time }
+        finished_at: { type: [string, 'null'], format: date-time }
+
+    StaffBuildList:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/StaffBuild' } }
+
+    StaffPublishing:
+      type: object
+      required: [app_id, app, client_id, client, stores, requested_at, ready_at, live, team_notes]
+      properties:
+        app_id: { type: string }
+        app: { type: string }
+        client_id: { type: string }
+        client: { type: string }
+        stores: { type: array, items: { type: object, required: [store, status], properties: { store: { type: string }, status: { type: string }, note: { type: [string, 'null'] }, url: { type: [string, 'null'] }, updated_at: { type: [string, 'null'] } } } }
+        requested_at: { type: [string, 'null'], format: date-time }
+        ready_at: { type: [string, 'null'], format: date-time }
+        live: { type: boolean }
+        team_notes: { type: [string, 'null'] }
+
+    StaffPublishingList:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/StaffPublishing' } }
+
+    StaffPublishingDetail:
+      type: object
+      required: [app_id, app, client_id, client, stores, requested_at, ready_at, live, team_notes, events, website]
+      properties:
+        app_id: { type: string }
+        app: { type: string }
+        client_id: { type: string }
+        client: { type: string }
+        stores: { type: array, items: { type: object, required: [store, status], properties: { store: { type: string }, status: { type: string }, note: { type: [string, 'null'] }, url: { type: [string, 'null'] }, updated_at: { type: [string, 'null'] } } } }
+        requested_at: { type: [string, 'null'], format: date-time }
+        ready_at: { type: [string, 'null'], format: date-time }
+        live: { type: boolean }
+        team_notes: { type: [string, 'null'] }
+        events: { type: array, items: { type: object, required: [store, status, by, at], properties: { store: { type: string }, status: { type: string }, note: { type: [string, 'null'] }, by: { type: string }, at: { type: string } } } }
+        website: { type: string }
+
+    StaffAlert:
+      type: object
+      required: [id, kind, title, detail, count, created_at, last_seen_at, resolved_at, resolved_by]
+      properties:
+        id: { type: string }
+        kind: { type: string }
+        title: { type: string }
+        detail: { type: string }
+        count: { type: integer }
+        created_at: { type: string, format: date-time }
+        last_seen_at: { type: string, format: date-time }
+        resolved_at: { type: [string, 'null'], format: date-time }
+        resolved_by: { type: [string, 'null'] }
+
+    StaffAlertList:
+      type: object
+      required: [open, closed]
+      properties:
+        open: { type: array, items: { $ref: '#/components/schemas/StaffAlert' } }
+        closed: { type: array, items: { $ref: '#/components/schemas/StaffAlert' } }
+
+    StaffCallList:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { type: object, required: [id, client_id, client, manager, requester, date, time, status], properties: { id: { type: integer }, client_id: { type: string }, client: { type: string }, manager: { type: string }, requester: { type: string }, date: { type: string }, time: { type: string }, time_zone: { type: [string, 'null'] }, note: { type: [string, 'null'] }, status: { type: string, enum: [requested, confirmed, moved, cancelled] } } } }
+
+    StaffReviewList:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { type: object, required: [id, name, rating, text, hidden, reviewed_on], properties: { id: { type: string }, name: { type: string }, role: { type: [string, 'null'] }, rating: { type: number }, text: { type: string }, lang: { type: string }, hidden: { type: boolean }, reviewed_on: { type: string } } } }
+
+    StaffMailAddress:
+      type: object
+      required: [name, address]
+      properties:
+        name: { type: string }
+        address: { type: string }
+
+    StaffMailbox:
+      type: object
+      description: '`personal`: their own, seen by them alone.'
+      required: [id, name, address, colour, personal, enabled, unread, error, last_ok_at, can_reply, can_manage, signature, folders]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        address: { type: string }
+        colour: { type: string }
+        personal: { type: boolean }
+        enabled: { type: boolean }
+        unread: { type: integer }
+        error: { oneOf: [{ type: object, required: [kind, side, text, at, stopped], properties: { kind: { type: string, enum: [auth, dns, refused, timeout, tls, blocked, sender, other] }, side: { type: string, enum: [imap, smtp] }, text: { type: string }, at: { type: string }, stopped: { type: boolean } } }, { type: 'null' }] }
+        last_ok_at: { type: [string, 'null'], format: date-time }
+        can_reply: { type: boolean }
+        can_manage: { type: boolean }
+        signature: { type: [string, 'null'] }
+        folders: { type: object, required: [archive, trash], properties: { archive: { type: boolean }, trash: { type: boolean } } }
+
+    StaffMailboxList:
+      type: object
+      required: [items, can_add_team, can_add_personal, keep_days, presets, colours]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/StaffMailbox' } }
+        can_add_team: { type: boolean }
+        can_add_personal: { type: boolean }
+        keep_days: { type: integer }
+        presets: { type: array, items: { type: object, required: [id, name, imap_host, imap_port, smtp_host, smtp_port], properties: { id: { type: string }, name: { type: string }, imap_host: { type: string }, imap_port: { type: integer }, smtp_host: { type: string }, smtp_port: { type: integer } } } }
+        colours: { type: array, items: { type: string } }
+
+    StaffMailboxSettings:
+      type: object
+      description: 'Never the password: it can''t be read back.'
+      required: [id, name, address, colour, personal, enabled, unread, error, last_ok_at, can_reply, can_manage, signature, folders, imap_host, imap_port, smtp_host, smtp_port, username]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        address: { type: string }
+        colour: { type: string }
+        personal: { type: boolean }
+        enabled: { type: boolean }
+        unread: { type: integer }
+        error: { oneOf: [{ type: object, required: [kind, side, text, at, stopped], properties: { kind: { type: string, enum: [auth, dns, refused, timeout, tls, blocked, sender, other] }, side: { type: string, enum: [imap, smtp] }, text: { type: string }, at: { type: string }, stopped: { type: boolean } } }, { type: 'null' }] }
+        last_ok_at: { type: [string, 'null'], format: date-time }
+        can_reply: { type: boolean }
+        can_manage: { type: boolean }
+        signature: { type: [string, 'null'] }
+        folders: { type: object, required: [archive, trash], properties: { archive: { type: boolean }, trash: { type: boolean } } }
+        imap_host: { type: string }
+        imap_port: { type: integer }
+        smtp_host: { type: string }
+        smtp_port: { type: integer }
+        username: { type: string }
+
+    StaffMailboxInput:
+      type: object
+      description: '`id`: the saved mailbox a test is about. Without `password` the saved one is used, unless a server or the username changed.'
+      properties:
+        id: { type: string }
+        personal: { type: boolean }
+        name: { type: string }
+        address: { type: string }
+        colour: { type: string }
+        signature: { type: string }
+        imap_host: { type: string }
+        imap_port: { type: integer, enum: [993, 143] }
+        smtp_host: { type: string }
+        smtp_port: { type: integer, enum: [465, 587] }
+        username: { type: string }
+        password: { type: string, writeOnly: true }
+        people: { type: array, items: { type: string } }
+        enabled: { type: boolean }
+
+    StaffMailboxManage:
+      type: object
+      required: [items, personal, team]
+      properties:
+        items: { type: array, items: { allOf: [{ $ref: '#/components/schemas/StaffMailbox' }, { type: object, required: [people], properties: { people: { type: array, items: { type: string } } } }] } }
+        personal: { type: array, items: { type: object, required: [id, address, person], properties: { id: { type: string }, address: { type: string }, person: { type: [string, 'null'] } } } }
+        team: { type: array, items: { type: object, required: [id, name, email, role], properties: { id: { type: string }, name: { type: string }, email: { type: string }, role: { type: string } } } }
+
+    StaffMailboxTest:
+      type: object
+      required: [imap, smtp]
+      properties:
+        imap: { type: object, required: [ok, text, kind], properties: { ok: { type: boolean }, text: { type: [string, 'null'] }, kind: { type: [string, 'null'] } } }
+        smtp: { type: object, required: [ok, text, kind], properties: { ok: { type: boolean }, text: { type: [string, 'null'] }, kind: { type: [string, 'null'] } } }
+
+    StaffThread:
+      type: object
+      required: [id, mailbox_id, subject, with, snippet, folder, unread, messages, attachments, at, assigned_to, answered_by, answered_at]
+      properties:
+        id: { type: string }
+        mailbox_id: { type: string }
+        subject: { type: string }
+        with: { $ref: '#/components/schemas/StaffMailAddress' }
+        snippet: { type: string }
+        folder: { type: string, enum: [inbox, archive, sent, trash] }
+        unread: { type: integer }
+        messages: { type: integer }
+        attachments: { type: boolean }
+        at: { type: string, format: date-time }
+        assigned_to: { oneOf: [{ $ref: '#/components/schemas/StaffPerson' }, { type: 'null' }] }
+        answered_by: { oneOf: [{ $ref: '#/components/schemas/StaffPerson' }, { type: 'null' }] }
+        answered_at: { type: [string, 'null'], format: date-time }
+
+    StaffThreadPage:
+      type: object
+      required: [page, per_page, total, total_pages, items]
+      properties:
+        page: { type: integer }
+        per_page: { type: integer }
+        total: { type: integer }
+        total_pages: { type: integer }
+        items: { type: array, items: { $ref: '#/components/schemas/StaffThread' } }
+
+    StaffEmail:
+      type: object
+      required: [id, direction, from, to, cc, bcc, reply_to, subject, text, rtl, html, cut, attachments, seen, sent_by, state, at]
+      properties:
+        id: { type: string }
+        direction: { type: string, enum: [in, out] }
+        from: { $ref: '#/components/schemas/StaffMailAddress' }
+        to: { type: array, items: { $ref: '#/components/schemas/StaffMailAddress' } }
+        cc: { type: array, items: { $ref: '#/components/schemas/StaffMailAddress' } }
+        bcc: { type: array, items: { $ref: '#/components/schemas/StaffMailAddress' }, description: 'The hidden copies of an email the team sent. Never put them in an answer.' }
+        reply_to: { type: array, items: { $ref: '#/components/schemas/StaffMailAddress' } }
+        subject: { type: string }
+        text: { type: string }
+        rtl: { type: boolean }
+        html: { type: boolean }
+        cut: { type: boolean }
+        attachments: { type: array, items: { type: object, required: [part, name, type, size, available], properties: { part: { type: string }, name: { type: string }, type: { type: string }, size: { type: integer }, available: { type: boolean } } } }
+        seen: { type: boolean }
+        sent_by: { oneOf: [{ $ref: '#/components/schemas/StaffPerson' }, { type: 'null' }] }
+        state: { type: [string, 'null'], enum: [sending, sent, failed, null] }
+        at: { type: string, format: date-time }
+
+    StaffThreadDetail:
+      type: object
+      description: '`writing`: who else has a draft of an answer from the last 10 minutes.'
+      required: [id, mailbox_id, subject, with, snippet, folder, unread, messages, attachments, at, assigned_to, answered_by, answered_at, mailbox, writing, draft, items]
+      properties:
+        id: { type: string }
+        mailbox_id: { type: string }
+        subject: { type: string }
+        with: { $ref: '#/components/schemas/StaffMailAddress' }
+        snippet: { type: string }
+        folder: { type: string, enum: [inbox, archive, sent, trash] }
+        unread: { type: integer }
+        messages: { type: integer }
+        attachments: { type: boolean }
+        at: { type: string, format: date-time }
+        assigned_to: { oneOf: [{ $ref: '#/components/schemas/StaffPerson' }, { type: 'null' }] }
+        answered_by: { oneOf: [{ $ref: '#/components/schemas/StaffPerson' }, { type: 'null' }] }
+        answered_at: { type: [string, 'null'], format: date-time }
+        mailbox: { $ref: '#/components/schemas/StaffMailbox' }
+        writing: { type: array, items: { $ref: '#/components/schemas/StaffPerson' } }
+        draft: { oneOf: [{ $ref: '#/components/schemas/StaffDraft' }, { type: 'null' }] }
+        items: { type: array, items: { $ref: '#/components/schemas/StaffEmail' } }
+
+    StaffMessageHtml:
+      type: object
+      required: [html, blocked_images]
+      properties:
+        html: { type: string }
+        blocked_images: { type: integer }
+
+    StaffLink:
+      type: object
+      required: [url]
+      properties:
+        url: { type: string }
+
+    StaffSend:
+      type: object
+      description: '`send_key`: made by the app for one press of Send. `seen_ids`: the emails of the conversation they had on the screen. Files are 4 MB together at most.'
+      required: [send_key, to]
+      properties:
+        send_key: { type: string }
+        mailbox_id: { type: string }
+        thread_id: { type: string }
+        reply_to: { type: string }
+        seen_ids: { type: array, items: { type: string } }
+        force: { type: boolean }
+        forward_of: { type: string }
+        forward_attachments: { type: boolean }
+        draft_id: { type: string }
+        to: { type: array, items: { type: string } }
+        cc: { type: array, items: { type: string } }
+        bcc: { type: array, items: { type: string } }
+        subject: { type: string }
+        text: { type: string }
+        files: { type: array, maxItems: 10, items: { type: object, required: [name, content], properties: { name: { type: string }, type: { type: string }, content: { type: string, contentEncoding: base64 } } } }
+
+    StaffSent:
+      type: object
+      required: [thread_id, message_id]
+      properties:
+        thread_id: { type: string }
+        message_id: { type: string }
+
+    StaffDraft:
+      type: object
+      required: [id, mailbox_id, thread_id, to, cc, bcc, subject, text, updated_at]
+      properties:
+        id: { type: string }
+        mailbox_id: { type: string }
+        thread_id: { type: [string, 'null'] }
+        to: { type: array, items: { $ref: '#/components/schemas/StaffMailAddress' } }
+        cc: { type: array, items: { $ref: '#/components/schemas/StaffMailAddress' } }
+        bcc: { type: array, items: { $ref: '#/components/schemas/StaffMailAddress' } }
+        subject: { type: string }
+        text: { type: string }
+        updated_at: { type: string, format: date-time }
+
+    StaffDraftInput:
+      type: object
+      properties:
+        mailbox_id: { type: string }
+        thread_id: { type: string }
+        to: { type: array, items: { type: string } }
+        cc: { type: array, items: { type: string } }
+        bcc: { type: array, items: { type: string } }
+        subject: { type: string }
+        text: { type: string }
+
+    StaffDraftList:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/StaffDraft' } }
+
+    StaffTemplateInput:
+      type: object
+      required: [name, text]
+      properties:
+        name: { type: string }
+        text: { type: string }
+
+    StaffTemplateList:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { type: object, required: [id, name, text], properties: { id: { type: string }, name: { type: string }, text: { type: string } } } }

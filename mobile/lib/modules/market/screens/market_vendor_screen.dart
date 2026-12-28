@@ -373,16 +373,16 @@ class _Cover extends ConsumerWidget {
             DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  begin: Alignment.topCenter,
+                  begin: Alignment.center,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withValues(alpha: 0.28),
                     Colors.transparent,
                     Colors.black.withValues(alpha: 0.12),
                   ],
                 ),
               ),
             ),
+            const HeroScrim(),
           ],
         ),
       ),

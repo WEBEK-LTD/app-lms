@@ -6,7 +6,7 @@ import '../api/models/models.dart';
 import '../config/build_config_data.dart';
 import '../theme/palette.dart';
 import '../l10n/l10n.dart';
-import 'common.dart' show AppNetworkImage;
+import 'common.dart' show AppNetworkImage, oneScaleFor;
 import 'own_icon.dart';
 
 /// 128.10 Over the tabs' screens while the bar floats over them (the
@@ -130,6 +130,44 @@ class AppNavBar extends StatelessWidget {
     }
     return centerIndex;
   }
+
+  /// The names' size as designed, before [_namesScale].
+  double get _nameSize => switch (design) {
+    TabBarDesign.text => 14.5,
+    TabBarDesign.minimal => 11,
+    TabBarDesign.petal ||
+    TabBarDesign.ledger ||
+    TabBarDesign.dot ||
+    TabBarDesign.line ||
+    TabBarDesign.colours => 11.5,
+    _ => 12,
+  };
+
+  static TextScaler _nameScaler(BuildContext context) =>
+      MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
+
+  /// 299.15 All the names in one size, the open tab's bold one too, so none
+  /// changes as the tabs do ("Appointments" was smaller than its neighbours).
+  double _namesScale(BuildContext context, double tab) =>
+      style?.labels == TabLabels.never || _wide || design == TabBarDesign.dock
+      ? 1
+      : oneScaleFor(
+          context,
+          [
+            for (final (i, d) in destinations.indexed)
+              if (i != _middle || design == TabBarDesign.petal)
+                (
+                  d.label,
+                  TextStyle(
+                    fontSize: _nameSize,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: fontFamily,
+                  ),
+                ),
+          ],
+          tab - 4,
+          textScaler: _nameScaler(context),
+        );
 
   @override
   Widget build(BuildContext context) {
@@ -281,6 +319,10 @@ class AppNavBar extends StatelessWidget {
                 ],
               );
             }
+            // The bars that name only the open tab give it more room.
+            final names = widen
+                ? 1.0
+                : _namesScale(context, box.maxWidth / destinations.length);
             return Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -291,7 +333,7 @@ class AppNavBar extends StatelessWidget {
                     const SizedBox(width: 6),
                   Expanded(
                     flex: widen && i == currentIndex && i != _middle ? 2 : 1,
-                    child: _item(context, i),
+                    child: _item(context, i, names: names),
                   ),
                 ],
               ],
@@ -458,7 +500,7 @@ class AppNavBar extends StatelessWidget {
       dark ? readableOnDark(c)! : c,
   ];
 
-  Widget _item(BuildContext context, int index) {
+  Widget _item(BuildContext context, int index, {double names = 1}) {
     final p = context.palette;
     final d = destinations[index];
     final selected = index == currentIndex;
@@ -507,30 +549,26 @@ class AppNavBar extends StatelessWidget {
       );
     }
 
-    Widget name(
-      Color color, {
-      double size = 12,
-      bool bold = false,
-      FontWeight? weight,
-    }) => Padding(
-      // 110 Each tab's name on one line inside its own tab, with a little
-      // room between neighbours ("MembershipAppointme…" ran together with
-      // five tabs on a phone).
-      padding: const EdgeInsets.symmetric(horizontal: 2),
-      child: Text(
-        d.label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        textAlign: TextAlign.center,
-        textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
-        style: TextStyle(
-          fontSize: size,
-          fontWeight: weight ?? (bold ? FontWeight.w700 : FontWeight.w400),
-          color: color,
-          fontFamily: fontFamily,
-        ),
-      ),
-    );
+    Widget name(Color color, {bool bold = false, FontWeight? weight}) =>
+        Padding(
+          // 110 Each tab's name on one line inside its own tab, with a little
+          // room between neighbours ("MembershipAppointme…" ran together with
+          // five tabs on a phone).
+          padding: const EdgeInsets.symmetric(horizontal: 2),
+          child: Text(
+            d.label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            textScaler: _nameScaler(context),
+            style: TextStyle(
+              fontSize: _nameSize * names,
+              fontWeight: weight ?? (bold ? FontWeight.w700 : FontWeight.w400),
+              color: color,
+              fontFamily: fontFamily,
+            ),
+          ),
+        );
 
     final mark = ValueKey('nav-$index-${design.name}');
     final tone = active ?? p.primary;
@@ -599,7 +637,7 @@ class AppNavBar extends StatelessWidget {
               bottom: 0,
               left: 0,
               right: 0,
-              child: name(fill, size: 11.5, bold: true),
+              child: name(fill, bold: true),
             ),
         ],
       );
@@ -751,7 +789,7 @@ class AppNavBar extends StatelessWidget {
               ),
               if (showLabel) ...[
                 const SizedBox(height: 2),
-                name(color, size: 11.5, bold: selected),
+                name(color, bold: selected),
               ],
             ],
           );
@@ -808,7 +846,6 @@ class AppNavBar extends StatelessWidget {
                     const SizedBox(height: 4),
                     name(
                       color,
-                      size: 11.5,
                       weight: selected ? FontWeight.w700 : FontWeight.w500,
                     ),
                   ],
@@ -837,7 +874,7 @@ class AppNavBar extends StatelessWidget {
                     icon(24, color, filled: selected),
                     if (showLabel) ...[
                       const SizedBox(height: 2),
-                      name(color, size: 11.5, bold: selected),
+                      name(color, bold: selected),
                     ],
                     const Spacer(),
                   ],
@@ -850,7 +887,7 @@ class AppNavBar extends StatelessWidget {
                     bar,
                     if (showLabel) ...[
                       const SizedBox(height: 2),
-                      name(color, size: 11.5, bold: selected),
+                      name(color, bold: selected),
                     ],
                   ],
                 );
@@ -937,7 +974,7 @@ class AppNavBar extends StatelessWidget {
                   ),
                 ),
               ),
-              child: name(color, size: 14.5, bold: selected),
+              child: name(color, bold: selected),
             ),
           );
         case TabBarDesign.folder:
@@ -1035,7 +1072,7 @@ class AppNavBar extends StatelessWidget {
               ),
               if (showLabel) ...[
                 const SizedBox(height: 2),
-                name(selected ? own : quiet, size: 11.5, bold: selected),
+                name(selected ? own : quiet, bold: selected),
               ],
             ],
           );
@@ -1145,7 +1182,7 @@ class AppNavBar extends StatelessWidget {
                 glyph,
                 if (showLabel) ...[
                   SizedBox(height: minimal ? 4 : 0),
-                  name(color, size: minimal ? 11 : 12, bold: selected),
+                  name(color, bold: selected),
                 ],
               ],
             ),

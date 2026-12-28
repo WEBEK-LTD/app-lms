@@ -4984,6 +4984,824 @@ class AppLocalizationsTr extends AppLocalizations {
   String get boutiquePositionInvalid => '0 veya daha büyük bir tam sayı girin.';
 
   @override
+  String get tmTeam => 'Yallapp ekibi';
+
+  @override
+  String get tmTeamText => 'Müşteriler, ödemeler, derlemeler ve e-posta';
+
+  @override
+  String get tmMyApp => 'Kendi uygulamam';
+
+  @override
+  String get tmMyAppText => 'Uygulamanızın tarafına geçin';
+
+  @override
+  String get tmRole_owner => 'Sahip';
+
+  @override
+  String get tmRole_admin => 'Yönetici';
+
+  @override
+  String get tmRole_support => 'Destek';
+
+  @override
+  String get tmRole_viewer => 'İzleyici';
+
+  @override
+  String get tmHome => 'Ana sayfa';
+
+  @override
+  String get tmMail => 'E-posta';
+
+  @override
+  String get tmClients => 'Müşteriler';
+
+  @override
+  String get tmWork => 'İşler';
+
+  @override
+  String tmHello(String name) {
+    return 'Merhaba $name';
+  }
+
+  @override
+  String get tmPaidToday => 'Bugün ödenen';
+
+  @override
+  String get tmPaidNothing => 'Henüz yok';
+
+  @override
+  String tmMonthTotal(String amount) {
+    return 'Bu ay: $amount';
+  }
+
+  @override
+  String tmLastMonths(String currency) {
+    return 'Son 12 ayda ödenen, $currency';
+  }
+
+  @override
+  String get tmNewToday => 'Bugün yeni müşteri';
+
+  @override
+  String tmThisWeek(String count) {
+    return 'Bu hafta $count';
+  }
+
+  @override
+  String get tmBuildsWeek => 'Bu haftaki derlemeler';
+
+  @override
+  String tmBuildsFailedCount(String count) {
+    return '$count tamamlanmadı';
+  }
+
+  @override
+  String get tmBuildsAllGood => 'Başarısız olan yok';
+
+  @override
+  String get tmWaiting => 'Ekibi bekleyenler';
+
+  @override
+  String get tmNothingWaits => 'Bekleyen bir şey yok';
+
+  @override
+  String get tmWait_clients => 'Etkinleştirilecek müşteriler';
+
+  @override
+  String get tmWait_alerts => 'Açık uyarılar';
+
+  @override
+  String get tmWait_publishing => 'Yayınlanacak uygulamalar';
+
+  @override
+  String get tmWait_calls => 'Onaylanacak görüşmeler';
+
+  @override
+  String get tmWait_failed_builds => 'Tamamlanmayan derlemeler';
+
+  @override
+  String get tmWait_contracts => 'İmza bekleyen sözleşmeler';
+
+  @override
+  String get tmWait_addon_tasks => 'Yapılacak ek hizmetler';
+
+  @override
+  String get tmWait_market_reviews => 'İncelenecek şablonlar';
+
+  @override
+  String get tmWait_payouts => 'Ödemeler ve kontroller';
+
+  @override
+  String get tmWait_deletions => 'Hesap silme talepleri';
+
+  @override
+  String get tmWait_deleted_apps => 'Silinen uygulamalar';
+
+  @override
+  String get tmOnWebsite => 'Web sitesinde açılır';
+
+  @override
+  String get tmLatest => 'Son gelişmeler';
+
+  @override
+  String get tmNews_client => 'Yeni müşteri';
+
+  @override
+  String get tmNews_payment => 'Ödeme';
+
+  @override
+  String get tmNews_build_ready => 'Derleme hazır';
+
+  @override
+  String get tmNews_build_failed => 'Derleme tamamlanmadı';
+
+  @override
+  String get tmClientSearch => 'Ad, telefon, e-posta, site veya uygulama';
+
+  @override
+  String get tmAll => 'Tümü';
+
+  @override
+  String get tmGroup_waiting => 'Etkinleştirilecek';
+
+  @override
+  String get tmGroup_renew => 'Yakında yenilenecek';
+
+  @override
+  String get tmGroup_expired => 'Süresi dolan';
+
+  @override
+  String get tmGroup_suspended => 'Askıda';
+
+  @override
+  String get tmGroup_live => 'Yayında';
+
+  @override
+  String get tmNoClients => 'Burada müşteri yok';
+
+  @override
+  String tmClientSince(String date) {
+    return '$date tarihinden beri';
+  }
+
+  @override
+  String get tmLifetime => 'Ömür boyu';
+
+  @override
+  String tmEndedOn(String date) {
+    return '$date tarihinde bitti';
+  }
+
+  @override
+  String tmEndsOn(String date) {
+    return '$date tarihine kadar';
+  }
+
+  @override
+  String get tmNoPlan => 'Henüz paket yok';
+
+  @override
+  String tmSeen(String when) {
+    return 'Son görülme $when';
+  }
+
+  @override
+  String get tmNeverSeen => 'Henüz giriş yapmadı';
+
+  @override
+  String get tmClientApps => 'Uygulamalar';
+
+  @override
+  String get tmClientNoApps => 'Henüz uygulama yok.';
+
+  @override
+  String get tmPayments => 'Ödemeler';
+
+  @override
+  String get tmNoPayments => 'Ödeme yok';
+
+  @override
+  String get tmHappened => 'Olanlar';
+
+  @override
+  String get tmTeamNote => 'Ekibin notu';
+
+  @override
+  String get tmOpenAdmin => 'Yönetim panelinde aç';
+
+  @override
+  String get tmOpenSite => 'Web sitesi';
+
+  @override
+  String get tmPay_paid => 'Ödendi';
+
+  @override
+  String get tmPay_pending => 'Tamamlanmadı';
+
+  @override
+  String get tmPay_failed => 'Başarısız';
+
+  @override
+  String get tmRenewal => 'Yenileme';
+
+  @override
+  String get tmBankTransfer => 'Banka havalesi';
+
+  @override
+  String get tmBuilds => 'Derlemeler';
+
+  @override
+  String get tmBuild_queued => 'Bekliyor';
+
+  @override
+  String get tmBuild_building => 'Derleniyor';
+
+  @override
+  String get tmBuild_ready => 'Hazır';
+
+  @override
+  String get tmBuild_failed => 'Tamamlanmadı';
+
+  @override
+  String get tmNoBuilds => 'Burada derleme yok';
+
+  @override
+  String get tmBuildStopped => 'Durdu: saatlerdir haber yok.';
+
+  @override
+  String get tmBuildClose => 'Tamamlanmadı olarak işaretle';
+
+  @override
+  String get tmBuildCloseText =>
+      'Müşteriye e-posta gider ve yeniden başlatabilir.';
+
+  @override
+  String get tmPublishing => 'Yayınlama';
+
+  @override
+  String get tmInProgress => 'Sürüyor';
+
+  @override
+  String get tmLiveEverywhere => 'Yayında';
+
+  @override
+  String get tmNoPublishing => 'Burada uygulama yok';
+
+  @override
+  String get tmPub_waiting_client => 'Müşteri bekleniyor';
+
+  @override
+  String get tmPub_accounts_ready => 'Göndermeye hazır';
+
+  @override
+  String get tmPub_submitted => 'Gönderildi';
+
+  @override
+  String get tmPub_in_review => 'İncelemede';
+
+  @override
+  String get tmPub_live => 'Yayında';
+
+  @override
+  String get tmPub_rejected => 'Reddedildi';
+
+  @override
+  String get tmTeamNotes => 'Ekibin notları';
+
+  @override
+  String get tmTeamNotesHelp => 'Müşteri bunları asla görmez.';
+
+  @override
+  String get tmHistory => 'Geçmiş';
+
+  @override
+  String get tmPubChangeOnWebsite =>
+      'Durumlar web sitesindeki yönetim panelinden değiştirilir: her değişiklik müşteriye e-posta gönderir.';
+
+  @override
+  String get tmAlerts => 'Uyarılar';
+
+  @override
+  String get tmNoAlerts => 'Bakılacak bir şey yok';
+
+  @override
+  String get tmAlertDone => 'Tamam';
+
+  @override
+  String get tmAlertClosed => 'Yakında kapananlar';
+
+  @override
+  String get tmCalls => 'Görüşmeler';
+
+  @override
+  String get tmNoCalls => 'İstenen görüşme yok';
+
+  @override
+  String get tmCall_requested => 'Onaylanacak';
+
+  @override
+  String get tmCall_confirmed => 'Onaylandı';
+
+  @override
+  String get tmCall_moved => 'Taşındı';
+
+  @override
+  String tmCallWith(String name) {
+    return '$name ile';
+  }
+
+  @override
+  String get tmCallConfirm => 'Onayla';
+
+  @override
+  String get tmCallMove => 'Başka zaman';
+
+  @override
+  String get tmCallCancel => 'Görüşmeyi iptal et';
+
+  @override
+  String get tmReviews => 'Yorumlar';
+
+  @override
+  String get tmReviewsHelp =>
+      'Web sitesinin ana sayfasındaki müşteri yorumları.';
+
+  @override
+  String get tmNoReviews => 'Henüz yorum yok';
+
+  @override
+  String get tmShown => 'Ana sayfada';
+
+  @override
+  String get tmInbox => 'Gelen kutusu';
+
+  @override
+  String get tmFolder_archive => 'Arşiv';
+
+  @override
+  String get tmFolder_sent => 'Gönderilenler';
+
+  @override
+  String get tmFolder_trash => 'Silinenler';
+
+  @override
+  String get tmDrafts => 'Taslaklar';
+
+  @override
+  String get tmAllMailboxes => 'Tüm kutular';
+
+  @override
+  String get tmUnreadOnly => 'Okunmamış';
+
+  @override
+  String get tmMineOnly => 'Bana atanan';
+
+  @override
+  String tmMailSearch(String days) {
+    return 'Son $days günde ara';
+  }
+
+  @override
+  String get tmNoMail => 'Burada e-posta yok';
+
+  @override
+  String get tmNoMailText =>
+      'Yeni e-posta geldikten bir iki dakika sonra burada görünür.';
+
+  @override
+  String get tmNoMailboxes => 'Henüz posta kutusu yok';
+
+  @override
+  String get tmNoMailboxesText =>
+      'Kendi kutunuzu bağlayın veya ekip sahibinden ekibin kutularından birini isteyin.';
+
+  @override
+  String get tmConnectMailbox => 'Posta kutusu bağla';
+
+  @override
+  String tmMailboxNeedsPassword(String name) {
+    return '$name şifresini bekliyor';
+  }
+
+  @override
+  String tmMailboxTrying(String name) {
+    return '$name kutusuna ulaşılamıyor. Kendiliğinden yeniden denenir.';
+  }
+
+  @override
+  String get tmFix => 'Düzelt';
+
+  @override
+  String get tmNewEmail => 'Yeni e-posta';
+
+  @override
+  String get tmNoSubject => '(konu yok)';
+
+  @override
+  String get tmArchived => 'Arşivlendi';
+
+  @override
+  String get tmTrashed => 'Silindi';
+
+  @override
+  String get tmMovedBack => 'Gelen kutusuna döndü';
+
+  @override
+  String get tmUndo => 'Geri al';
+
+  @override
+  String tmAssignedTo(String name) {
+    return '$name ilgileniyor';
+  }
+
+  @override
+  String tmAnsweredBy(String name) {
+    return '$name yanıtladı';
+  }
+
+  @override
+  String get tmMarkUnread => 'Okunmadı olarak işaretle';
+
+  @override
+  String get tmToInbox => 'Gelen kutusuna taşı';
+
+  @override
+  String get tmAssign => 'Kim ilgilensin';
+
+  @override
+  String get tmAssignNobody => 'Hiç kimse';
+
+  @override
+  String get tmReply => 'Yanıtla';
+
+  @override
+  String get tmReplyAll => 'Tümünü yanıtla';
+
+  @override
+  String get tmForward => 'İlet';
+
+  @override
+  String get tmContinueDraft => 'Yanıtınıza devam edin';
+
+  @override
+  String tmWriting(String name) {
+    return '$name yanıt yazıyor';
+  }
+
+  @override
+  String tmTo(String names) {
+    return 'Kime: $names';
+  }
+
+  @override
+  String tmCopy(String names) {
+    return 'Bilgi: $names';
+  }
+
+  @override
+  String tmSentFrom(String person, String mailbox) {
+    return '$person, $mailbox kutusundan';
+  }
+
+  @override
+  String get tmSending => 'Gönderiliyor';
+
+  @override
+  String get tmNotSent => 'Gönderilmedi';
+
+  @override
+  String get tmAsDesigned => 'Tasarımıyla gör';
+
+  @override
+  String get tmLongCut => 'Sakladığımızdan uzun. Devamı web postanızda.';
+
+  @override
+  String get tmPicturesBlocked =>
+      'Resimler gizli: yüklenirse gönderen açtığınızı öğrenir.';
+
+  @override
+  String get tmShowPictures => 'Resimleri göster';
+
+  @override
+  String get tmAttachmentGone => 'Kutunuzun Gönderilenler klasöründe.';
+
+  @override
+  String get tmFrom => 'Kimden';
+
+  @override
+  String get tmToField => 'Kime';
+
+  @override
+  String get tmCc => 'Bilgi';
+
+  @override
+  String tmHiddenCopy(String names) {
+    return 'Gizli bilgi: $names';
+  }
+
+  @override
+  String get tmBcc => 'Gizli bilgi';
+
+  @override
+  String get tmAddCopy => 'Bilgi ekle';
+
+  @override
+  String get tmAddressesHint => 'Birden çok: aralarına virgül koyun';
+
+  @override
+  String get tmSubject => 'Konu';
+
+  @override
+  String get tmBody => 'E-postanızı yazın';
+
+  @override
+  String get tmSignature => 'İmza';
+
+  @override
+  String get tmReadyAnswers => 'Hazır yanıtlar';
+
+  @override
+  String get tmAttachPhoto => 'Fotoğraf ekle';
+
+  @override
+  String get tmAttachLimit => 'Ekler çok büyük: birlikte en fazla 4 MB.';
+
+  @override
+  String get tmForwardFiles => 'Ekleriyle birlikte';
+
+  @override
+  String get tmDraftSaved => 'Taslak kaydedildi';
+
+  @override
+  String get tmSent => 'Gönderildi';
+
+  @override
+  String tmAddressWrong(String address) {
+    return 'Bu adresi kontrol edin: $address';
+  }
+
+  @override
+  String get tmAddressMissing => 'Kime gideceğini yazın.';
+
+  @override
+  String get tmBodyMissing => 'Önce e-postayı yazın.';
+
+  @override
+  String get tmAnsweredMeanwhile => 'Biri zaten yanıtladı';
+
+  @override
+  String get tmAnsweredMeanwhileText =>
+      'Siz yazarken ekipten biri bu konuşmayı yanıtladı. Önce onu okuyun veya sizinkini de gönderin.';
+
+  @override
+  String get tmReadFirst => 'Oku';
+
+  @override
+  String get tmSendAnyway => 'Benimkini de gönder';
+
+  @override
+  String get tmNoDrafts => 'Taslak yok';
+
+  @override
+  String get tmDeleteDraft => 'Bu taslak silinsin mi?';
+
+  @override
+  String get tmNoTemplates => 'Henüz hazır yanıt yok';
+
+  @override
+  String get tmNoTemplatesText =>
+      'Ekibin sık gönderdiği metinler, yazarken bir dokunuş uzağınızda.';
+
+  @override
+  String get tmTemplateNew => 'Yeni hazır yanıt';
+
+  @override
+  String get tmTemplateName => 'Ad';
+
+  @override
+  String get tmTemplateText => 'Metin';
+
+  @override
+  String get tmTemplateDelete => 'Bu hazır yanıt silinsin mi?';
+
+  @override
+  String get tmMailboxes => 'Posta kutuları';
+
+  @override
+  String tmMailboxesHelp(String days) {
+    return 'Son $days günün metnini saklarız; her şey posta sunucusunda kalır.';
+  }
+
+  @override
+  String get tmTeamBoxes => 'Ekibin kutuları';
+
+  @override
+  String get tmOwnBoxes => 'Size ait olanlar';
+
+  @override
+  String get tmOwnBoxesHelp =>
+      'Yalnızca siz okursunuz. Ekip sahipleri bağlı olduğunu görür.';
+
+  @override
+  String get tmOtherBoxes => 'Başkalarına ait olanlar';
+
+  @override
+  String get tmOtherBoxesHelp => 'Yalnızca kendileri okur. Kaldırabilirsiniz.';
+
+  @override
+  String get tmAddTeamBox => 'Ekip kutusu ekle';
+
+  @override
+  String get tmAddOwnBox => 'Kendi kutunuza giriş yapın';
+
+  @override
+  String get tmBoxConnected => 'Bağlı';
+
+  @override
+  String get tmBoxFirstCheck => 'İlk kontrol';
+
+  @override
+  String get tmBoxOff => 'Kapalı';
+
+  @override
+  String get tmBoxNeedsPassword => 'Şifre gerekli';
+
+  @override
+  String get tmBoxTrying => 'Yeniden deneniyor';
+
+  @override
+  String get tmBoxUsers => 'Kimler kullanıyor';
+
+  @override
+  String get tmBoxOwnersOnly => 'Yalnızca sahipler';
+
+  @override
+  String get tmBoxOwnersAlways =>
+      'Ekip sahipleri tüm ekip kutularını kullanır.';
+
+  @override
+  String get tmBoxEdit => 'Posta kutusu';
+
+  @override
+  String get tmBoxHost => 'Nerede barındırılıyor';
+
+  @override
+  String get tmBoxHost_cpanel => 'cPanel barındırma';
+
+  @override
+  String get tmBoxHost_other => 'Diğer';
+
+  @override
+  String get tmBoxHint_cpanel =>
+      'Sunucu adı cPanel › Email Accounts › Connect Devices bölümünde.';
+
+  @override
+  String get tmBoxHint_app =>
+      'Her zamanki şifreniz değil, uygulama şifresi gerekir.';
+
+  @override
+  String get tmBoxHint_other =>
+      'Microsoft 365 ve Outlook.com bağlanamaz: artık burada şifre kabul etmiyorlar.';
+
+  @override
+  String get tmBoxAddress => 'E-posta adresi';
+
+  @override
+  String get tmBoxName => 'İnsanların gördüğü ad';
+
+  @override
+  String get tmBoxPasswordKeep => 'Kayıtlı olanı korumak için boş bırakın.';
+
+  @override
+  String get tmBoxPasswordSafe => 'Şifrelenerek saklanır. Kimse geri okuyamaz.';
+
+  @override
+  String get tmBoxServers => 'Sunucular';
+
+  @override
+  String get tmBoxIncoming => 'Gelen sunucu (IMAP)';
+
+  @override
+  String get tmBoxOutgoing => 'Giden sunucu (SMTP)';
+
+  @override
+  String get tmBoxOutgoingHint => 'Boş: gelenle aynı.';
+
+  @override
+  String get tmBoxPort => 'Port';
+
+  @override
+  String get tmBoxUsername => 'Kullanıcı adı';
+
+  @override
+  String get tmBoxUsernameHint => 'Boş: adresin tamamı.';
+
+  @override
+  String get tmBoxColour => 'Renk';
+
+  @override
+  String tmBoxColourNumber(String number) {
+    return 'Renk $number';
+  }
+
+  @override
+  String get tmBoxTest => 'Bağlantıyı dene';
+
+  @override
+  String get tmBoxTestOk => 'Her iki sunucuya da giriş yapıldı.';
+
+  @override
+  String tmBoxReading(String result) {
+    return 'Okuma: $result';
+  }
+
+  @override
+  String tmBoxSendingResult(String result) {
+    return 'Gönderme: $result';
+  }
+
+  @override
+  String get tmBoxConnect => 'Bağla';
+
+  @override
+  String get tmBoxMade => 'Bağlandı. E-postaları geliyor.';
+
+  @override
+  String get tmBoxTryAgain => 'Şimdi yeniden dene';
+
+  @override
+  String get tmBoxTurnOff => 'Kapat';
+
+  @override
+  String get tmBoxTurnOn => 'Aç';
+
+  @override
+  String get tmBoxRemove => 'Yallapp\'ten kaldır';
+
+  @override
+  String tmBoxRemoveTitle(String address) {
+    return '$address kaldırılsın mı?';
+  }
+
+  @override
+  String get tmBoxRemoveText =>
+      'E-postaları kendi sunucusunda kalır. Taslaklar ve kimin yanıtladığı buradan silinir.';
+
+  @override
+  String get tmFilter => 'Filtrele';
+
+  @override
+  String get tmNext => 'İleri';
+
+  @override
+  String get tmNotifications => 'Bildirimler';
+
+  @override
+  String get tmNotifyKinds => 'Bana bildir';
+
+  @override
+  String get tmKind_mail => 'Yeni e-posta';
+
+  @override
+  String get tmKind_new_client => 'Yeni müşteriler';
+
+  @override
+  String get tmKind_payment => 'Ödemeler';
+
+  @override
+  String get tmKind_build_failed => 'Tamamlanmayan derlemeler';
+
+  @override
+  String get tmKind_publishing => 'Yayınlanacak uygulamalar';
+
+  @override
+  String get tmKind_alert => 'Uyarılar';
+
+  @override
+  String get tmKind_call => 'Müşterilerin istediği görüşmeler';
+
+  @override
+  String get tmNotifyBoxes => 'Şu kutulardan e-posta';
+
+  @override
+  String get tmQuiet => 'Sessiz saatler';
+
+  @override
+  String tmQuietText(String from, String to) {
+    return '$from ile $to arasında bildirim yok.';
+  }
+
+  @override
+  String get tmQuietOff => 'Her saatte bildirim.';
+
+  @override
+  String get tmQuietFrom => 'Başlangıç';
+
+  @override
+  String get tmQuietTo => 'Bitiş';
+
+  @override
   String minutesAgo(int count) {
     return '$count dk önce';
   }
@@ -5514,6 +6332,51 @@ class AppLocalizationsTr extends AppLocalizations {
       other: '$count ekip üyesi',
       one: '1 ekip üyesi',
       zero: 'Henüz ekip yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tmDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün kaldı',
+      one: '1 gün kaldı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tmAppsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count uygulama',
+      one: '1 uygulama',
+      zero: 'Henüz uygulama yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tmFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ek',
+      one: '1 ek',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tmAlertTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kez görüldü',
+      one: '1 kez görüldü',
     );
     return '$_temp0';
   }

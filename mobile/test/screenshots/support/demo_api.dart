@@ -731,7 +731,7 @@ class DemoApi extends FakeApi {
         'branding': {'logo_url': null, 'primary_color': '#123A5C'},
         'delivery': {
           ...deliveryConfigJson(pricing: 'distance', tracking: 'stages'),
-          'map': {'tiles_url': null, 'attribution': null},
+          'map': {'tiles_url': demoTilesUrl, 'attribution': null},
         },
       },
     );
@@ -942,7 +942,7 @@ class DemoApi extends FakeApi {
             {'id': 'pizza', 'name': 'Pizza'},
             {'id': 'desserts', 'name': 'Desserts'},
           ],
-          'map': {'tiles_url': null, 'attribution': null},
+          'map': {'tiles_url': demoTilesUrl, 'attribution': null},
         },
       },
     );
@@ -1075,6 +1075,12 @@ class DemoApi extends FakeApi {
           'logo_url': demoImage('dish-soup'),
         },
         'courier': {'name': 'Karim Hassan', 'phone': '+201112223334'},
+        // Karim on his way to Cairo Tower.
+        'courier_location': {
+          'lat': 30.0378,
+          'lng': 31.2331,
+          'updated_at': '2026-10-28T10:12:00.000Z',
+        },
         'timeline': [
           {'status': 'placed', 'at': '2026-10-28T09:40:00.000Z', 'note': null},
           {
@@ -1119,7 +1125,7 @@ class DemoApi extends FakeApi {
               seats: 7,
             ),
           ],
-          'map': {'tiles_url': null, 'attribution': null},
+          'map': {'tiles_url': demoTilesUrl, 'attribution': null},
         },
       },
     );
