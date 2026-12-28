@@ -44,13 +44,13 @@ export interface TrendSeries {
   values: (number | null)[];
 }
 
+/** The scale's top: round, and one whose quarters are whole numbers too (300: "12.5 visitors" stood on the axis). */
 function niceMax(value: number): number {
-  if (value <= 4) return 4;
+  for (const step of [4, 8, 12, 16, 20, 40, 60, 80]) if (step >= value) return step;
   const power = 10 ** Math.floor(Math.log10(value));
-  for (const step of [1, 2, 2.5, 5, 10]) if (step * power >= value) return step * power;
+  for (const step of [1, 1.2, 1.6, 2, 3, 4, 5, 6, 8]) if (step * power >= value) return Math.round(step * power);
   return 10 * power;
 }
-
 
 function shortDay(day: string, lang: Lang): string {
   return formatDate(lang, new Date(`${day}T00:00:00Z`), { day: "numeric", month: "short", timeZone: "UTC" });
@@ -67,6 +67,12 @@ function xLabels(days: string[], room: number): number[] {
   return Array.from({ length: count }, (_, i) => Math.round((i * (days.length - 1)) / (count - 1)));
 }
 
+/** Which columns' own names are written (hours, weekdays): every one when they fit, else every second, third, fourth or sixth. */
+function nameLabels(names: string[], room: number): number[] {
+  const every = [1, 2, 3, 4, 6, 12].find((n) => Math.ceil(names.length / n) * (Math.max(...names.map((name) => name.length)) * 7 + 10) <= room) ?? Math.max(1, names.length - 1);
+  return names.flatMap((_, i) => (i % every === 0 ? [i] : []));
+}
+
 /** The scale on the left and its grid, and the days under the plot. */
 function Axes({ width, max, y, days, at, names, show }: { width: number; max: number; y: (v: number) => number; days: string[]; at: (i: number) => number; names?: string[]; show?: (n: number) => string }) {
   const lang = useDashLang();
@@ -80,7 +86,7 @@ function Axes({ width, max, y, days, at, names, show }: { width: number; max: nu
           </text>
         </g>
       ))}
-      {xLabels(days, width - PAD.left - PAD.right).map((i) => (
+      {(names ? nameLabels(names, width - PAD.left - PAD.right) : xLabels(days, width - PAD.left - PAD.right)).map((i) => (
         <text key={i} x={at(i)} y={HEIGHT - 8} textAnchor="middle" fontSize={11} direction={lang === "ar" ? "rtl" : undefined} className="fill-muted">
           {names?.[i] ?? shortDay(days[i]!, lang)}
         </text>
@@ -115,8 +121,11 @@ function Tooltip({ x, width, title, rows }: { x: number; width: number; title: s
 }
 
 /** A line chart over days: up to two series (this period and the one before), one axis. */
-/** 277 `invert`: the smallest value at the top (a search position, where 1 is best). */
-export function TrendChart({ label, days, series, format, invert = false }: { label: string; days: string[]; series: TrendSeries[]; format?: (n: number) => string; invert?: boolean }) {
+/**
+ * 277 `invert`: the smallest value at the top (a search position, where 1 is best). 300 `today`: when the last day is
+ * today, the first series reaches it with dashes: the day isn't over, so its number isn't a fall.
+ */
+export function TrendChart({ label, days, series, format, invert = false, today }: { label: string; days: string[]; series: TrendSeries[]; format?: (n: number) => string; invert?: boolean; today?: string }) {
   const t = useOptionalDashT();
   const lang = useDashLang();
   const show = format ?? ((n: number) => compactIn(lang, n));
@@ -144,10 +153,12 @@ export function TrendChart({ label, days, series, format, invert = false }: { la
     setActive((i) => Math.min(days.length - 1, Math.max(0, (i ?? (step > 0 ? -1 : days.length)) + step)));
   };
 
-  const path = (values: (number | null)[]) => {
+  const unfinished = days.length > 1 && days.at(-1) === today;
+  const path = (values: (number | null)[], from = 0, to = values.length - 1) => {
     let d = "";
     let pen = false;
     values.forEach((v, i) => {
+      if (i < from || i > to) return;
       if (v === null) {
         pen = false;
         return;
@@ -189,8 +200,9 @@ export function TrendChart({ label, days, series, format, invert = false }: { la
         <title id={titleId}>{t ? t("analytics.chartKeys", { label }) : `${label}. Use the left and right arrow keys to read each day; the values are also in the table.`}</title>
         <Axes width={width} max={max} y={y} days={days} at={x} />
         {[...series].reverse().map((s) => (
-          <path key={s.name} d={path(s.values)} fill="none" style={{ stroke: s.color }} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+          <path key={s.name} d={path(s.values, 0, unfinished && s === series[0] ? days.length - 2 : undefined)} fill="none" style={{ stroke: s.color }} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
         ))}
+        {unfinished && series[0] ? <path data-unfinished="" d={path(series[0].values, days.length - 2)} fill="none" style={{ stroke: series[0].color }} strokeWidth={2} strokeDasharray="2 5" strokeLinecap="round" /> : null}
         {active !== null ? (
           <g>
             <line x1={x(active)} x2={x(active)} y1={PAD.top} y2={PAD.top + innerH} strokeWidth={1} className="stroke-faint" />

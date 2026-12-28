@@ -1,4 +1,4 @@
-import { createElement, type ReactElement } from "react";
+import { createElement, type ComponentProps, type ReactElement } from "react";
 import { renderToReadableStream } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DashboardI18n } from "@/components/dashboard-i18n";
@@ -45,7 +45,7 @@ async function drawn(patch: Partial<App>): Promise<string> {
   await state.store.updateApp(state.appId, patch, NOW);
   const { default: Page } = await import("@/app/dashboard/publishing/page");
   const page = (await (Page as (props: unknown) => Promise<ReactElement>)({ params: Promise.resolve({}), searchParams: Promise.resolve({}) })) as ReactElement;
-  const stream = await renderToReadableStream(createElement(DashboardI18n, { ...browserWords({ lang: "en", brand: null }), children: page }));
+  const stream = await renderToReadableStream(createElement(DashboardI18n, browserWords({ lang: "en", brand: null }) as ComponentProps<typeof DashboardI18n>, page));
   await stream.allReady;
   return new Response(stream).text();
 }

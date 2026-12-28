@@ -57,6 +57,9 @@ export function inSlots<T>(rows: readonly T[], slots: Slots, day: (row: T) => st
   return sums;
 }
 
+/** The team's day now: the one a chart shows as not over yet. */
+export const todayThere = () => dayOf(new Date(), REPORT_ZONE);
+
 /** The team's day of a moment. */
 export const teamDay = (at: Date) => dayOf(at, REPORT_ZONE);
 

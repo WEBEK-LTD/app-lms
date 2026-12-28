@@ -81,7 +81,7 @@ describe("300 what is counted, and under what name", () => {
 
   it("says where a visit came from: a campaign's words, the website, the ad, the app", () => {
     const nothing = { referrer: null, source: null, medium: null, campaign: null, content: null, term: null, click: null, from: null };
-    const from = (over: Partial<typeof nothing> & Record<string, unknown>, browser = "Chrome") => arrivalOf({ ...nothing, ...over } as Parameters<typeof arrivalOf>[0], OWN_HOSTS, browser);
+    const from = (over: Partial<Record<keyof typeof nothing, string>>, browser = "Chrome") => arrivalOf({ ...nothing, ...over } as Parameters<typeof arrivalOf>[0], OWN_HOSTS, browser);
     expect(from({})).toEqual({ channel: "direct", source: "Direct", referrer: null });
     expect(from({ referrer: "https://www.google.com.eg/" })).toMatchObject({ channel: "search", source: "Google", referrer: "google.com.eg" });
     expect(from({ referrer: "https://l.facebook.com/" })).toMatchObject({ channel: "social", source: "Facebook" });

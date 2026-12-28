@@ -67,7 +67,7 @@ export interface RankRow {
 
 /**
  * A ranked list as a table: each row's bar behind its name, its number and its
- * share of the whole, then the other columns. The numbers are always written,
+ * share of the whole (where there is room: not on a phone), then the other columns. The numbers are always written,
  * so the bar is only a help.
  */
 export function RankTable({ caption, first, unit, columns = [], rows, total, format = count, empty, limit = 50 }: { caption: string; first: string; unit: string; columns?: string[]; rows: RankRow[]; /** The whole the shares are of; the rows' sum when missing. */ total?: number; format?: (n: number) => string; empty: ReactNode; limit?: number }) {
@@ -88,7 +88,7 @@ export function RankTable({ caption, first, unit, columns = [], rows, total, for
               <th scope="col" className="px-2 pb-2 text-right font-semibold">
                 {unit}
               </th>
-              <th scope="col" className="px-2 pb-2 text-right font-semibold">
+              <th scope="col" className="px-2 pb-2 text-right font-semibold max-sm:hidden">
                 Share
               </th>
               {columns.map((c) => (
@@ -101,8 +101,8 @@ export function RankTable({ caption, first, unit, columns = [], rows, total, for
           <tbody>
             {shown.map((r) => (
               <tr key={r.key} className="border-t border-line-soft hover:bg-ivory">
-                <th scope="row" className="relative max-w-[340px] min-w-[150px] px-2 py-2 text-left font-semibold">
-                  <span aria-hidden="true" className="absolute inset-y-1 left-0 rounded-r-[4px] bg-peach-soft" style={{ width: `${Math.max(1.5, (r.value / most) * 100)}%` }} />
+                <th scope="row" className="relative max-w-[340px] min-w-[130px] px-2 py-2 text-left font-semibold">
+                  <span aria-hidden="true" className="absolute inset-y-1 left-0 rounded-r-[4px] bg-peach-soft" style={{ width: `${r.value > 0 ? Math.max(1.5, (r.value / most) * 100) : 0}%` }} />
                   <span className="relative flex min-w-0 flex-col">
                     {r.href ? (
                       <Link href={r.href} className="truncate text-midnight no-underline hover:underline">
@@ -115,7 +115,7 @@ export function RankTable({ caption, first, unit, columns = [], rows, total, for
                   </span>
                 </th>
                 <td className="px-2 py-2 text-right font-bold tabular-nums">{format(r.value)}</td>
-                <td className="px-2 py-2 text-right text-muted tabular-nums">{percent(r.value, sum)}</td>
+                <td className="px-2 py-2 text-right text-muted tabular-nums max-sm:hidden">{percent(r.value, sum)}</td>
                 {(r.cells ?? []).map((c, i) => (
                   <td key={i} className="px-2 py-2 text-right whitespace-nowrap tabular-nums">
                     {c}

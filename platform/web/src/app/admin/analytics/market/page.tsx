@@ -58,7 +58,7 @@ export default async function MarketAnalyticsPage({ searchParams }: PageProps<"/
         {s.now.orders + s.before.orders > 0 ? (
           <>
             {byDay && r.slots.keys.length > 1 ? (
-              <MoneyTrend label="Template sales by day in US dollars" days={r.slots.keys} now={r.grossBySlot} before={r.grossBefore} currency="USD" nowName="This period" beforeName="The period before" />
+              <MoneyTrend label="Template sales by day in US dollars" today={period.today} days={r.slots.keys} now={r.grossBySlot} before={r.grossBefore} currency="USD" nowName="This period" beforeName="The period before" />
             ) : (
               <MoneyColumns label="Template sales in US dollars" keys={r.slots.keys} names={r.slots.names} cents={r.grossBySlot} currency="USD" unit="USD" />
             )}

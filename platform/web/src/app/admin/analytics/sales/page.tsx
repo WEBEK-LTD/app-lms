@@ -68,7 +68,7 @@ export default async function SalesAnalyticsPage({ searchParams }: PageProps<"/a
         {main ? (
           <>
             {byDay && r.slots.keys.length > 1 ? (
-              <MoneyTrend label={`Money by day in ${cur}`} days={r.slots.keys} now={r.money} before={r.moneyBefore} currency={cur} nowName="This period" beforeName="The period before" />
+              <MoneyTrend label={`Money by day in ${cur}`} today={period.today} days={r.slots.keys} now={r.money} before={r.moneyBefore} currency={cur} nowName="This period" beforeName="The period before" />
             ) : (
               <MoneyColumns label={`Money in ${cur}`} keys={r.slots.keys} names={r.slots.names} cents={r.money} currency={cur} unit={cur} />
             )}

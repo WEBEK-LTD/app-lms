@@ -54,6 +54,7 @@ export default async function VisitorsPage({ searchParams }: PageProps<"/admin/a
           <Panel id="h-days" title="Visitors by day">
             <TrendChart
               label="Visitors by day"
+              today={period.today}
               days={days.map((d) => d.day)}
               series={[
                 { name: "This period", color: SERIES_COLORS.current, values: days.map((d) => d.visitors) },
@@ -64,6 +65,7 @@ export default async function VisitorsPage({ searchParams }: PageProps<"/admin/a
           <Panel id="h-views" title="Pages seen by day">
             <TrendChart
               label="Pages seen by day"
+              today={period.today}
               days={days.map((d) => d.day)}
               series={[
                 { name: "This period", color: SERIES_COLORS.current, values: days.map((d) => d.views) },

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { EmptyRow, Legend } from "@/app/admin/kit";
 import { ColumnChart, TrendChart } from "@/components/analytics-charts";
-import { businessCsv, HOURS, WEEKDAYS, WEEKDAY_SHORT, type CsvTable, type Slots } from "@/lib/admin/business/common";
+import { businessCsv, HOURS, todayThere, WEEKDAYS, WEEKDAY_SHORT, type CsvTable, type Slots } from "@/lib/admin/business/common";
 import { SERIES_COLORS } from "@/lib/analytics/chart-colors";
 import { formatCents } from "@/lib/catalog/money";
 import type { CatalogCurrency } from "@/lib/data/types";
@@ -28,7 +28,7 @@ export function OverTime({ label, unit, slots, now, before, empty, total = true 
       {slots.by === "month" || slots.keys.length === 1 ? (
         <ColumnChart label={label} days={slots.keys} names={slots.names} values={now} unit={unit} />
       ) : (
-        <TrendChart label={label} days={slots.keys} series={[{ name: LINES.now, color: SERIES_COLORS.current, values: now }, ...(before ? [{ name: LINES.before, color: SERIES_COLORS.previous, values: before }] : [])]} />
+        <TrendChart label={label} today={todayThere()} days={slots.keys} series={[{ name: LINES.now, color: SERIES_COLORS.current, values: now }, ...(before ? [{ name: LINES.before, color: SERIES_COLORS.previous, values: before }] : [])]} />
       )}
       <InATable>
         <NumberTable

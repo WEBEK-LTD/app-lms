@@ -13,10 +13,11 @@ import type { CatalogCurrency } from "@/lib/data/types";
  */
 const units = (cents: number[]) => cents.map((c) => c / 100);
 
-export function MoneyTrend({ label, days, now, before, currency, nowName, beforeName }: { label: string; days: string[]; now: number[]; before: number[] | null; currency: string; nowName: string; beforeName: string }) {
+export function MoneyTrend({ label, today, days, now, before, currency, nowName, beforeName }: { label: string; today: string; days: string[]; now: number[]; before: number[] | null; currency: string; nowName: string; beforeName: string }) {
   return (
     <TrendChart
       label={label}
+      today={today}
       days={days}
       format={(n) => formatCents(Math.round(n * 100), currency as CatalogCurrency)}
       series={[{ name: nowName, color: SERIES_COLORS.current, values: units(now) }, ...(before ? [{ name: beforeName, color: SERIES_COLORS.previous, values: units(before) }] : [])]}

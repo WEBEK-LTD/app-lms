@@ -51,6 +51,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/admin/
         ) : (
           <TrendChart
             label="Visitors by day"
+            today={period.today}
             days={days.map((d) => d.day)}
             series={[
               { name: "This period", color: SERIES_COLORS.current, values: days.map((d) => d.visitors) },
