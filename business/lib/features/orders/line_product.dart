@@ -123,10 +123,9 @@ class _LineProductDetailsState extends ConsumerState<LineProductDetails> {
           if (description != null)
             Padding(
               padding: const EdgeInsets.only(top: 10),
-              child: Text(
+              child: OwnText(
                 description,
                 maxLines: open ? null : _lines,
-                overflow: open ? null : TextOverflow.ellipsis,
                 style: small?.copyWith(height: 1.5),
               ),
             ),
@@ -135,7 +134,7 @@ class _LineProductDetailsState extends ConsumerState<LineProductDetails> {
               const SizedBox(height: 12),
               Text(i.title, style: theme.textTheme.titleSmall),
               const SizedBox(height: 2),
-              Text(i.text, style: small?.copyWith(height: 1.5)),
+              OwnText(i.text, style: small?.copyWith(height: 1.5)),
             ],
           if (p.images.length > 1)
             Padding(

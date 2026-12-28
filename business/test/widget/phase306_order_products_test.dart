@@ -173,6 +173,18 @@ void main() {
         });
   });
 
+  testWidgets(
+    'an English description on an Arabic screen reads left to right',
+    (tester) async {
+      await _open(tester, language: 'ar', size: const Size(400, 4200));
+      final text = tester.widget<Text>(
+        find.textContaining('Garden roses, ranunculus'),
+      );
+      expect(text.textDirection, TextDirection.ltr);
+      expect(text.textAlign, TextAlign.right);
+    },
+  );
+
   testWidgets('a product with its picture, code, description and link', (
     tester,
   ) async {
