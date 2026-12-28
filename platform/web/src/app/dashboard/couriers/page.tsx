@@ -17,7 +17,9 @@ import { getStore } from "@/lib/data";
 import { COURIER_ACTIVE } from "@/lib/delivery/service";
 import { appPlan } from "@/lib/entitlements";
 import { hostedSignInMethods } from "@/lib/hosted/sign-in-methods";
-import { dots } from "@/lib/i18n/sums";
+import { formatCents } from "@/lib/catalog/money";
+import { courierEarnings } from "@/lib/delivery/courier-pay";
+import { dots, sumFor } from "@/lib/i18n/sums";
 import { isDelivery, mapsLink, NotDelivery, PlanNotice } from "../shipments/parts";
 import { CourierForm } from "./forms";
 
@@ -42,6 +44,8 @@ export default async function CouriersPage() {
   // 104.8.3 Which app the couriers work in: the company's own courier app, or Yallapp Courier.
   const settings = deliverySettingsOf(await store.getDeliverySettings(app.id));
   const hub = onYallappCourier(app, settings);
+  // 302.10 What each courier earned in the last 30 days, when the company says what it pays.
+  const earned = hub && (settings.courierPay?.kind ?? "none") !== "none" ? await courierEarnings(store, app.id, settings.currency, new Date()) : null;
   const settingsLink = { link: (chunk: string) => <Link href="/dashboard/delivery">{chunk}</Link> };
 
   const has = couriers.length > 0;
@@ -106,7 +110,7 @@ export default async function CouriersPage() {
                 <ItemRow
                   media={<Thumb icon="two_wheeler" shape="round" tint={i} />}
                   title={c.name}
-                  meta={dots(lang, [c.phone ?? c.email, c.vehicle, t("delivery.jobsNow", { count: jobs(c.id) })])}
+                  meta={dots(lang, [c.phone ?? c.email, c.vehicle, t("delivery.jobsNow", { count: jobs(c.id) }), earned ? t("delivery.courierEarned", { amount: sumFor(lang, formatCents(earned.get(c.id) ?? 0, settings.currency, lang)) }) : null])}
                   extra={
                     <>
                       {c.lat !== null && c.lng !== null && c.locatedAt ? (

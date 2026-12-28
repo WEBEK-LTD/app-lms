@@ -14644,4 +14644,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roadSignInTitle => 'On the road with your companies';
+
+  @override
+  String get roadPay => 'Your pay';
+
+  @override
+  String get roadEarned => 'What you earned';
+
+  @override
+  String get roadEarnedToday => 'Earned today';
+
+  @override
+  String get roadPayNote =>
+      'Your pay is counted by your company\'s rates, and your company pays it to you. The cash belongs to your company.';
 }

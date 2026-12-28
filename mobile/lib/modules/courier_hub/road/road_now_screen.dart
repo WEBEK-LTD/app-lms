@@ -444,19 +444,28 @@ class _Day extends ConsumerWidget {
     final today = week.last;
     String cash(double v) => roadMoney(v, summary.currency);
     // A company whose customers pay by card has no cash to show.
-    final byCash = week.any((d) => d.collected > 0);
+    // 302.10 The courier's own pay first, when the company says it.
+    final byPay = summary.pays;
+    final byCash = byPay || week.any((d) => d.collected > 0);
+    double sum(CourierDay d) => byPay ? d.earned : d.collected;
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          byCash ? l10n.roadCashToday : l10n.roadDeliveredToday,
+          byPay
+              ? l10n.roadEarnedToday
+              : byCash
+              ? l10n.roadCashToday
+              : l10n.roadDeliveredToday,
           style: TextStyle(fontSize: 14, height: 1.5, color: road.soft),
         ),
         RoadNumber(
-          byCash ? today.collected : today.delivered.toDouble(),
+          byCash ? sum(today) : today.delivered.toDouble(),
           color: road.ink,
           size: 32,
-          format: byCash ? (v) => cash(v.roundToDouble()) : null,
+          format: byCash
+              ? (v) => cash(v == sum(today) ? v : v.roundToDouble())
+              : null,
         ),
       ],
     );
@@ -465,10 +474,10 @@ class _Day extends ConsumerWidget {
       bars: [
         for (final d in week)
           (
-            value: byCash ? d.collected : d.delivered.toDouble(),
+            value: byCash ? sum(d) : d.delivered.toDouble(),
             label: chipWeekday(d.date),
             semantics:
-                '${dayLabel(d.date)}: ${byCash ? cash(d.collected) : d.delivered}',
+                '${dayLabel(d.date)}: ${byCash ? cash(sum(d)) : d.delivered}',
           ),
       ],
     );

@@ -187,6 +187,7 @@ const AROUND: Record<string, (lang: L) => Promise<ReactNode> | ReactNode> = {
  * downloads and designer; the designer's new ids made the same), and the pages around them that share
  * their code. A later change to a page's own content changes these on purpose: print the new ones then.
  * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
+ * 302 The developers page counts one more endpoint, the courier's days.
  * 295.8 And for Studio's words about its demos' looks: some have more than two.
  */
 const BEFORE: Record<string, Record<L, string>> = {
@@ -196,7 +197,7 @@ const BEFORE: Record<string, Record<L, string>> = {
   demo: { en: "dfbbb87be9ebded17d9d54d676d0cf0714ec492c3ab31c6c66972cf69df2a51c", ar: "c7fec839c8f4d7f3aff71525ef292e1c15792e5959cfce2b89606227675b7494", tr: "2c0e96e20a7c636396403fa9d83a1990b7a886160adb35794f0a0632fa4e4f7c" },
   "demo-studio": { en: "214d5766037b0c6f3b07a59592e394d43a7526d231f80c9d372a8bbb4d4abae3", ar: "35c0c4d62ce75cd8feefe88baefcc5ff61f154598ac49102b0ecbb3c64aa14b1", tr: "42216be4579ad3d17854bd25b5cd8306f0d5370b916c1a1c76d8818d7bf3838f" },
   designers: { en: "9ddf8be46d85bc32ece94eaf7ee13ff48fc0eb581f8cc72377e61880bb68f475", ar: "ba18fd63254b950740d120a975d2d6649da5b8767c5f3172c88569f697cbfb6c", tr: "4850b6e94db65ab264210b6c5eb201857ef0675916a100d2427e86f1dcfb704b" },
-  developers: { en: "0121fe7b3adf2df669c1f921de34e1b193777311bac8e839dfd7cb8655c7739e", ar: "e52c2b462e16cb91c7ee52adde7758648837cda8c0046a6a45d2f4cc09a70265", tr: "536dca6914a1ae502e054dc9104748b7b8cae241a2b04698ead844ccc0e44e6d" },
+  developers: { en: "b876dd6a9063cd871b71f12f521ccd8e2f375afacc7e768c2e0985596b6ed351", ar: "052f7bcf0d011036a73f29e0ea855adf84de0dd8d07383c1fa4487e87ac079e9", tr: "23e2cc7be8c678749fb60ad421b0ccf250f503ead8a90484880a03ca9e8ba208" },
   compare: { en: "f4e6729f53d246164bb8f317a590d669ecbaa370212f7832d8a48cd4aa95a152", ar: "da0a89efef3404c57c440ae7d4e923e689b7dc13ffb0434ee67fb2fc70236304", tr: "29d86bd5daff6d6c29ac037398c7aa648bc32b61fe04f9d6c2754b2a5f6e077a" },
   "demo-unavailable": { en: "7e5f63b82b35eeba0ac2213e285842b9413b2de21795b8c3df6c3bb46deadb11", ar: "b11149b4409466f25486f43ccffb4a37dca58b6dd9a392a773ddd851c7c2ed79", tr: "c8b2dcbfa8c58839f38551141885302c9195579cf057f3b4bae0a506a7ac9194" },
   "demo-studio-unavailable": { en: "199b25853354d8a5ca0ea05440e7c59359e4525aeb13b4ed12b4ea72c01efa10", ar: "ed8c92d3bd3042edf207db0c590ae271c9fc785b8936325768a93a49fa13a032", tr: "5efdad77ddae213e483ef0de20607f797788044be7b249cb696eb9f1d71d4617" },

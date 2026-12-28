@@ -36,6 +36,12 @@ export interface SettingsFormValues {
   courierIconUrl: string | null;
   /** 104.8.3 Where the couriers work: their own app ("own") or Yallapp Courier. */
   couriersWork: string;
+  /** 302.10 What a courier is paid per delivery (`CourierPay`). */
+  courierPay: string;
+  courierPayFixed: string;
+  courierPayPercent: string;
+  courierPayBase: string;
+  courierPayPerKm: string;
 }
 
 /** 104.8.3 Yallapp Courier, offered to delivery companies: the company's name and the app's store links once published. */
@@ -207,11 +213,12 @@ export function DeliverySettingsForm({
   const [state, action] = useActionState(saveDeliverySettingsAction, initialFormState);
   const value = (key: Exclude<keyof SettingsFormValues, "cash" | "card" | "courierFirebaseIos" | "courierIconUrl" | "yallappFirebase">) => state.values?.[key] ?? settings[key];
   const [work, setWork] = useState(value("couriersWork"));
+  const [pay, setPay] = useState(value("courierPay"));
   const onHub = Boolean(hub) && work === "yallapp_courier";
   const checked = (key: "cash" | "card") => (state.values ? state.values[key] === "on" : settings[key]);
   const [pricing, setPricing] = useState(value("pricing"));
   const [currency, setCurrency] = useState(value("currency"));
-  const money = (key: "delivery.fixed" | "delivery.base" | "delivery.perKm" | "delivery.min") => t(key, { currency });
+  const money = (key: "delivery.fixed" | "delivery.base" | "delivery.perKm" | "delivery.min" | "delivery.courierPayAmount" | "delivery.courierPayBase" | "delivery.courierPayPerKm") => t(key, { currency });
   return (
     <form action={action} noValidate className="flex flex-col gap-6">
       <FormMessage message={state.message} ok={state.ok} />
@@ -330,6 +337,38 @@ export function DeliverySettingsForm({
                 </span>
               </Notice>
             ) : null}
+          </section>
+        ) : null}
+
+        {/* 302.10 Shown by Yallapp Courier; hidden, not removed, for a company with its own courier app. */}
+        {hub ? (
+          <section className={onHub ? "flex flex-col gap-4 border-t border-line-soft pt-5" : "hidden"} data-courier-pay>
+            <div className="flex flex-col gap-1">
+              <h3 className="m-0 text-[17px] font-bold">{t("delivery.courierPay")}</h3>
+              <p className="m-0 text-sm leading-relaxed text-ink-4">{t("delivery.courierPayHint")}</p>
+            </div>
+            <Choices
+              legend={t("delivery.courierPayMode")}
+              name="courierPay"
+              value={pay}
+              onChange={setPay}
+              options={[
+                { value: "none", label: t("delivery.courierPayNone"), hint: t("delivery.courierPayNoneHint") },
+                { value: "fixed", label: t("delivery.courierPayFixed"), hint: t("delivery.courierPayFixedHint") },
+                { value: "percent", label: t("delivery.courierPayPercent"), hint: t("delivery.courierPayPercentHint") },
+                { value: "distance", label: t("delivery.courierPayDistance"), hint: t("delivery.courierPayDistanceHint") },
+              ]}
+            />
+            <div className={pay === "fixed" ? "grid gap-4 sm:grid-cols-2" : "hidden"}>
+              <Field label={money("delivery.courierPayAmount")} name="courierPayFixed" inputMode="decimal" defaultValue={value("courierPayFixed")} error={state.errors?.courierPayFixed} />
+            </div>
+            <div className={pay === "percent" ? "grid gap-4 sm:grid-cols-2" : "hidden"}>
+              <Field label={t("delivery.courierPayShare")} name="courierPayPercent" inputMode="decimal" defaultValue={value("courierPayPercent")} error={state.errors?.courierPayPercent} />
+            </div>
+            <div className={pay === "distance" ? "grid gap-4 sm:grid-cols-2" : "hidden"}>
+              <Field label={money("delivery.courierPayBase")} name="courierPayBase" inputMode="decimal" defaultValue={value("courierPayBase")} error={state.errors?.courierPayBase} hint={t("delivery.courierPayDistanceNote")} />
+              <Field label={money("delivery.courierPayPerKm")} name="courierPayPerKm" inputMode="decimal" defaultValue={value("courierPayPerKm")} error={state.errors?.courierPayPerKm} />
+            </div>
           </section>
         ) : null}
 

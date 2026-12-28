@@ -95,6 +95,12 @@ String? roadCash(CourierJob job) {
   return written == null ? null : isolate(written);
 }
 
+/// What the company pays the courier for [job]; null when it doesn't say.
+String? roadPay(CourierJob job) {
+  final pay = job.pay, currency = job.currency;
+  return pay == null || currency == null ? null : roadMoney(pay, currency);
+}
+
 /// Since when: the time alone today, the day too before.
 String roadSince(AppLocalizations l10n, DateTime at) {
   final local = at.toLocal();

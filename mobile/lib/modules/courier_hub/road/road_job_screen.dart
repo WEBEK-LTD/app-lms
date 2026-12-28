@@ -363,6 +363,30 @@ class _Sheet extends ConsumerWidget {
             ),
           ),
         ),
+        if (roadPay(job) case final pay?) ...[
+          const SizedBox(height: 8),
+          RoadLine(
+            color: road.steel,
+            width: 0.74,
+            minHeight: 62,
+            delay: 1,
+            trailing: RoadFigure(
+              pay,
+              key: const ValueKey('job-pay'),
+              color: Road.onEmber,
+              size: 24,
+            ),
+            child: Text(
+              l10n.roadPay,
+              style: const TextStyle(
+                fontSize: 16,
+                height: 1.4,
+                fontWeight: FontWeight.w700,
+                color: Road.onEmber,
+              ),
+            ),
+          ),
+        ],
         if (working && (phone != null || target.located)) ...[
           const SizedBox(height: 12),
           Padding(
@@ -684,7 +708,11 @@ class _Delivered extends StatelessWidget {
                           width: 0.7,
                           delay: 2,
                           child: Text(
-                            ltrIsolate(job.reference),
+                            // 302.10 What this one paid, else its number.
+                            switch (roadPay(job)) {
+                              final pay? => '${l10n.roadPay}: $pay',
+                              null => ltrIsolate(job.reference),
+                            },
                             style: const TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.w800,
