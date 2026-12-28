@@ -40,9 +40,14 @@ const INK = "#24223A";
 const MUTED = "#A9A5BD";
 const FONT = `-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,Arial,sans-serif`;
 
-const URL_IN_TEXT = /(^|[\s(>])(https?:\/\/[^\s<>"']+[^\s<>"'.,;:!?)])/g;
-const linked = (html: string) => html.replace(URL_IN_TEXT, (_, before: string, url: string) => `${before}<a href="${url}" style="color:${MIDNIGHT};font-weight:600;text-decoration:underline;word-break:break-all">${url}</a>`);
-const lines = (text: string) => linked(escapeHtml(text).replace(/\n/g, "<br>"));
+/** A web address in what was written, without the mark that ends the sentence or closes the quotes after it. */
+const ADDRESS = /(https?:\/\/[^\s<>"'«»“”،؛؟]*[^\s<>"'«»“”،؛؟.,;:!?)])/;
+/** The words as HTML: escaped piece by piece, so an address keeps to itself and nothing of the escaping gets into it. */
+const lines = (text: string) =>
+  text
+    .split(ADDRESS)
+    .map((part, i) => (i % 2 ? `<a href="${escapeHtml(part)}" style="color:${MIDNIGHT};font-weight:600;text-decoration:underline;word-break:break-word">${escapeHtml(part)}</a>` : escapeHtml(part).replace(/\n/g, "<br>")))
+    .join("");
 const table = (style: string, rows: string, attributes = `width="100%"`) => `<table role="presentation" ${attributes} cellpadding="0" cellspacing="0" border="0" style="${style}">${rows}</table>`;
 
 export function brandedMail(look: TeamMailLook, mail: { subject: string; text: string; signature: string | null; address: string; quoted: string; /** A new email opens with its subject; an answer goes straight to the words. */ heading: boolean }): string {

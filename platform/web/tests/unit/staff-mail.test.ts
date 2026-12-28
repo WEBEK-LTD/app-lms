@@ -329,6 +329,17 @@ describe("301.12 Yallapp's look on what the team sends", () => {
     expect(answer).toContain("old words");
   });
 
+  it.each([
+    ['See "https://a.test/x?a=1&b=2".', "https://a.test/x?a=1&amp;b=2", '&quot;.'],
+    ["<https://a.test/x>", "https://a.test/x", "&gt;"],
+    ["افتح https://a.test/x، ثم ارجع", "https://a.test/x", "، ثم"],
+    ["(https://a.test/x)", "https://a.test/x", ")"],
+  ])("links the address alone: %s", (text, href, after) => {
+    const { html } = composeBody({ text, signature: null, quote: null, forward: null, look: look() });
+    expect(html).toContain(`<a href="${href}"`);
+    expect(html).toContain(`>${href}</a>${after}`);
+  });
+
   it("escapes everything, and links only http addresses", () => {
     const quote = { from: { name: "<b>x", address: "a@b.test" }, to: [], at: new Date(0), subject: "s", text: "<script>alert(1)</script>" } as never;
     const { html, text } = composeBody({ text: '<i>hi "x" https://a.test/?q="><i> javascript:alert(1)', signature: "<u>Me", quote, forward: null, look: look('"><i>') });
