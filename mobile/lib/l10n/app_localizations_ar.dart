@@ -15053,4 +15053,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get roadSignInTitle => 'على الطريق مع شركاتك';
+
+  @override
+  String get roadPay => 'أجرك';
+
+  @override
+  String get roadEarned => 'أجرك المستحق';
+
+  @override
+  String get roadEarnedToday => 'أجرك اليوم';
+
+  @override
+  String get roadPayNote =>
+      'يُحسب أجرك بحسب ما حددته شركتك، وهي التي تدفعه لك. أما النقد فلشركتك.';
 }

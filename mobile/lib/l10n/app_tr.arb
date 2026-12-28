@@ -3905,5 +3905,9 @@
   "roadMarkDelivered": "Şimdi teslim edildi olarak işaretlensin mi?",
   "roadMarkDeliveredMessage": "Müşteriye paketinin teslim edildiği bildirilir.",
   "roadRecenter": "Tüm yolu göster",
-  "roadSignInTitle": "Şirketlerinizle yoldasınız"
+  "roadSignInTitle": "Şirketlerinizle yoldasınız",
+  "roadPay": "Ücretiniz",
+  "roadEarned": "Kazandığınız",
+  "roadEarnedToday": "Bugünkü kazanç",
+  "roadPayNote": "Ücretiniz şirketinizin belirlediği tutarlarla hesaplanır ve size şirketiniz öder. Nakit şirketinize aittir."
 }

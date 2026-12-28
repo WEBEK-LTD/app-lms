@@ -178,6 +178,7 @@ Map<String, dynamic> _job(Sample s, int id, String status, {int cash = 62}) {
     'notes': s.notes,
     'collect': '$cash.00',
     'collect_formatted': s.cash(cash),
+    'pay': '25.00',
     'currency': s.currency,
     if (status == 'picked_up')
       'timeline': [
@@ -287,6 +288,7 @@ class CourierPhone {
     this.onDuty = true,
     this.companies = 3,
     this.signedIn = true,
+    this.pays = true,
   }) : api = SampleHubApi([
          for (final (i, name)
              in samples[lang]!.companies.take(companies).indexed)
@@ -310,6 +312,9 @@ class CourierPhone {
   final bool onDuty;
   final int companies;
   final bool signedIn;
+
+  /// 302.10 The company says what it pays.
+  final bool pays;
   final SampleHubApi api;
   late final ProviderContainer container;
 
@@ -345,6 +350,13 @@ class CourierPhone {
     api.courierJobs['active']![1]
       ..['collect'] = '0.00'
       ..['collect_formatted'] = null;
+    if (!pays) {
+      for (final list in api.courierJobs.values) {
+        for (final job in list) {
+          job['pay'] = null;
+        }
+      }
+    }
     if (!jobs) {
       api.courierJobs = {'active': [], 'available': [], 'done': []};
     }
@@ -353,6 +365,7 @@ class CourierPhone {
     api.courierSummary = {
       'currency': s.currency,
       'today': '2026-10-28',
+      'pays': pays,
       'days': [
         for (final (back, day) in const [
           (6, 23.4, 840),
@@ -371,6 +384,7 @@ class CourierPhone {
             'delivered': day.$1,
             'distance_km': day.$2,
             'collected': '${day.$3}.00',
+            'earned': pays ? '${day.$1 * 25}.00' : '0.00',
           },
       ],
     };

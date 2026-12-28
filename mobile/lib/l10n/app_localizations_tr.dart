@@ -14527,4 +14527,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get roadSignInTitle => 'Şirketlerinizle yoldasınız';
+
+  @override
+  String get roadPay => 'Ücretiniz';
+
+  @override
+  String get roadEarned => 'Kazandığınız';
+
+  @override
+  String get roadEarnedToday => 'Bugünkü kazanç';
+
+  @override
+  String get roadPayNote =>
+      'Ücretiniz şirketinizin belirlediği tutarlarla hesaplanır ve size şirketiniz öder. Nakit şirketinize aittir.';
 }

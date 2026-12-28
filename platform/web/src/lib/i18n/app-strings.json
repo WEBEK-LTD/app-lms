@@ -3903,4 +3903,8 @@
 {"key":"roadMarkDelivered","en":"Mark as delivered now?","ar":"تأكيد التسليم الآن؟","tr":"Şimdi teslim edildi olarak işaretlensin mi?","description":"302 Yallapp Courier's own screens for couriers."},
 {"key":"roadMarkDeliveredMessage","en":"The customer is told their parcel was delivered.","ar":"سيصل إلى العميل أن طرده سُلّم.","tr":"Müşteriye paketinin teslim edildiği bildirilir.","description":"302 Yallapp Courier's own screens for couriers."},
 {"key":"roadRecenter","en":"Show the whole route","ar":"اعرض الطريق كاملًا","tr":"Tüm yolu göster","description":"302 Yallapp Courier's own screens for couriers."},
-{"key":"roadSignInTitle","en":"On the road with your companies","ar":"على الطريق مع شركاتك","tr":"Şirketlerinizle yoldasınız","description":"302 Yallapp Courier's own screens for couriers."}]}
+{"key":"roadSignInTitle","en":"On the road with your companies","ar":"على الطريق مع شركاتك","tr":"Şirketlerinizle yoldasınız","description":"302 Yallapp Courier's own screens for couriers."},
+{"key":"roadPay","en":"Your pay","ar":"أجرك","tr":"Ücretiniz","description":"302 Yallapp Courier's own screens for couriers."},
+{"key":"roadEarned","en":"What you earned","ar":"أجرك المستحق","tr":"Kazandığınız","description":"302 Yallapp Courier's own screens for couriers."},
+{"key":"roadEarnedToday","en":"Earned today","ar":"أجرك اليوم","tr":"Bugünkü kazanç","description":"302 Yallapp Courier's own screens for couriers."},
+{"key":"roadPayNote","en":"Your pay is counted by your company's rates, and your company pays it to you. The cash belongs to your company.","ar":"يُحسب أجرك بحسب ما حددته شركتك، وهي التي تدفعه لك. أما النقد فلشركتك.","tr":"Ücretiniz şirketinizin belirlediği tutarlarla hesaplanır ve size şirketiniz öder. Nakit şirketinize aittir.","description":"302 Yallapp Courier's own screens for couriers."}]}

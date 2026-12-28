@@ -111,7 +111,17 @@ class _RoadDaysScreenState extends ConsumerState<RoadDaysScreen> {
     final l10n = context.l10n;
     final total = summary.total(_days);
     String cash(double v) => roadMoney(v, summary.currency);
-    final byCash = summary.days.any((d) => d.collected > 0);
+    // 302.10 The courier's own pay leads, when the company says it.
+    final byPay = summary.pays;
+    final byCash = byPay || summary.days.any((d) => d.collected > 0);
+    double sum(CourierDay d) => byPay ? d.earned : d.collected;
+    Widget money(double sum, Color color, double size, Key key) => RoadNumber(
+      sum,
+      key: key,
+      color: color,
+      size: size,
+      format: (v) => cash(v == sum ? v : v.roundToDouble()),
+    );
     final shown = summary.lastDays(_days == 1 ? 7 : _days);
     return [
       Padding(
@@ -175,55 +185,73 @@ class _RoadDaysScreenState extends ConsumerState<RoadDaysScreen> {
           bars: [
             for (final d in shown)
               (
-                value: byCash ? d.collected : d.delivered.toDouble(),
+                value: byCash ? sum(d) : d.delivered.toDouble(),
                 label: shown.length > 7 ? null : chipWeekday(d.date),
                 semantics:
                     '${dayLabel(d.date)}: '
-                    '${byCash ? cash(d.collected) : d.delivered}',
+                    '${byCash ? cash(sum(d)) : d.delivered}',
               ),
           ],
         ),
       ),
       const SizedBox(height: 20),
-      RoadLine(
-        color: Road.ember,
-        width: 0.95,
-        minHeight: 96,
-        trailing: RoadNumber(
-          total.collected,
-          key: const ValueKey('road-cash'),
-          color: Road.onEmber,
-          size: 38,
-          format: (v) => cash(v == total.collected ? v : v.roundToDouble()),
+      if (byPay) ...[
+        RoadLine(
+          color: Road.ember,
+          width: 0.95,
+          minHeight: 96,
+          trailing: money(
+            total.earned,
+            Road.onEmber,
+            38,
+            const ValueKey('road-earned'),
+          ),
+          child: _word(l10n.roadEarned, Road.onEmber),
         ),
-        child: _word(l10n.roadCashCollected, Road.onEmber),
+        const SizedBox(height: 9),
+      ],
+      RoadLine(
+        color: byPay ? road.bar : Road.ember,
+        width: byPay ? 0.88 : 0.95,
+        minHeight: byPay ? 76 : 96,
+        delay: byPay ? 1 : 0,
+        trailing: money(
+          total.collected,
+          byPay ? road.onBar : Road.onEmber,
+          byPay ? 30 : 38,
+          const ValueKey('road-cash'),
+        ),
+        child: _word(l10n.roadCashCollected, byPay ? road.onBar : Road.onEmber),
       ),
       const SizedBox(height: 9),
       RoadLine(
-        color: road.bar,
+        color: byPay ? road.steel : road.bar,
         width: 0.76,
-        delay: 1,
-        trailing: RoadNumber(total.delivered.toDouble(), color: road.onBar),
-        child: _word(l10n.roadDeliveries, road.onBar),
+        delay: byPay ? 2 : 1,
+        trailing: RoadNumber(
+          total.delivered.toDouble(),
+          color: byPay ? Road.onEmber : road.onBar,
+        ),
+        child: _word(l10n.roadDeliveries, byPay ? Road.onEmber : road.onBar),
       ),
       const SizedBox(height: 9),
       RoadLine(
-        color: road.steel,
-        width: 0.86,
-        delay: 2,
+        color: byPay ? road.raised : road.steel,
+        width: byPay ? 0.82 : 0.86,
+        delay: byPay ? 3 : 2,
         trailing: RoadNumber(
           total.distanceKm,
-          color: Road.onEmber,
+          color: byPay ? road.ink : Road.onEmber,
           size: 32,
           unit: l10n.roadKm,
           format: (v) => v.toStringAsFixed(1),
         ),
-        child: _word(l10n.roadDistance, Road.onEmber),
+        child: _word(l10n.roadDistance, byPay ? road.ink : Road.onEmber),
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
         child: Text(
-          l10n.roadCashNote,
+          byPay ? l10n.roadPayNote : l10n.roadCashNote,
           style: TextStyle(fontSize: 14, height: 1.6, color: road.soft),
         ),
       ),

@@ -1,4 +1,5 @@
 import type { DataStore } from "../data/store";
+import { agreedCourierPay, quoteCourierPay } from "./courier-pay";
 import type { App, Courier, DeliverySettings, Shipment, ShipmentStage, ShipmentStatus } from "../data/types";
 import { courierPushServiceAccountJson, encryptionKey } from "../env";
 import { pushConfigured, serviceAccountOf } from "../hosted/notify";
@@ -83,7 +84,9 @@ export type MoveResult = { ok: true; shipment: Shipment } | { ok: false; reason:
 export async function assignShipment(deps: FlowDeps, shipment: Shipment, courier: Courier, by: ShipmentStage["by"]): Promise<MoveResult> {
   const from: ShipmentStatus[] = by === "company" ? ["pending", "assigned"] : ["pending"];
   if (!from.includes(shipment.status)) return { ok: false, reason: "changed" };
-  const timeline = [...shipment.timeline, stage("assigned", deps.now, by)];
+  // 302.10 What the company pays for it, as the courier sees it now.
+  const pay = quoteCourierPay(await settingsOf(deps), shipment);
+  const timeline = [...shipment.timeline, { ...stage("assigned", deps.now, by), ...(pay === null ? {} : { payCents: pay }) }];
   const patch = { status: "assigned" as const, courierId: courier.id, courierName: courier.name, timeline, updatedAt: deps.now };
   const changed = await deps.store.updateShipment(deps.app.id, shipment.id, patch, { statuses: [shipment.status], courierId: shipment.courierId });
   if (!changed) return { ok: false, reason: "changed" };
@@ -102,7 +105,13 @@ export async function assignShipment(deps: FlowDeps, shipment: Shipment, courier
  */
 export async function moveShipment(deps: FlowDeps, shipment: Shipment, status: ShipmentStatus, by: ShipmentStage["by"], note: string | null = null): Promise<MoveResult> {
   if (status === shipment.status) return { ok: true, shipment };
-  const timeline = [...shipment.timeline, stage(status, deps.now, by, note)];
+  const last = stage(status, deps.now, by, note);
+  // 302.10 Given before the company said what it pays: its pay now.
+  if (status === "delivered" && shipment.courierId !== null && agreedCourierPay(shipment.timeline) === null) {
+    const pay = quoteCourierPay(await settingsOf(deps), shipment);
+    if (pay !== null) last.payCents = pay;
+  }
+  const timeline = [...shipment.timeline, last];
   const patch: Partial<Shipment> = { status, timeline, updatedAt: deps.now };
   if (status === "pending") {
     patch.courierId = null;
