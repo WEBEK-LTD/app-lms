@@ -19,10 +19,11 @@ import { FLOWER_PRODUCTS_FR } from "@/lib/i18n/builtin/flowers-fr";
 import { customerLang } from "@/lib/i18n/customer-lang";
 import { checkTranslation } from "@/lib/i18n/icu";
 import { languageList, stringPack } from "@/lib/i18n/packs";
+import { interfaceRows, progress } from "@/lib/i18n/translations";
 import { withBuiltInTexts } from "@/lib/pages/builtin";
 import { BUILT_IN_APP_DEFAULTS, defaultLayout } from "@/lib/pages/defaults";
 import { withFrenchScreens } from "@/lib/pages/french";
-import { withLanguageButton, withLanguageSwitch } from "@/lib/pages/language-switch";
+import { alsoByYallapp, ownStrings, withLanguageButton, withLanguageSwitch } from "@/lib/pages/language-switch";
 import { withFreshTranslations } from "@/lib/pages/layout";
 import { itemSourcesFor } from "@/lib/pages/sources";
 import type { Layout, StudioNode } from "@/lib/pages/types";
@@ -193,6 +194,15 @@ describe("304 the language button", () => {
     expect(withLanguageSwitch({ ...layout, languages: { default: "en", available: ["en"] } }, app).version).toBe(layout.version);
     expect(withLanguageButton({}, app).screens?.language_switch).toBe(true);
     expect(withLanguageButton({}, { ...app, design: "clothes_signature_a" })).toEqual({});
+    // The Languages page says who translates French: Yallapp for these, the owner elsewhere.
+    expect(alsoByYallapp(app)).toEqual(["fr"]);
+    expect(alsoByYallapp({ ...app, design: "clothes_signature_a" })).toEqual([]);
+    // And counts what a shop shows: all of it, not the other kinds of apps' strings.
+    const rows = ownStrings(app, "fr", interfaceRows({ strings: {} }, "fr"));
+    expect(progress(rows)).toEqual({ done: rows.length, total: rows.length });
+    expect(rows.length).toBeGreaterThan(1300);
+    expect(ownStrings(app, "ar", interfaceRows({ strings: {} }, "ar"))).toHaveLength(APP_STRINGS.length);
+    expect(ownStrings({ ...app, design: null }, "fr", interfaceRows({ strings: {} }, "fr"))).toHaveLength(APP_STRINGS.length);
     // Never in what a template or the market keeps of an app's screens.
     expect(JSON.stringify(screensConfig(app))).not.toContain("language_switch");
   });
