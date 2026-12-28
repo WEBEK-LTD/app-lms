@@ -39,6 +39,7 @@ import { BrandingStep, ListingStep, PublishingStep, WebsiteStep, type AutoShotsV
 import { yallappFirebaseOffered } from "@/lib/firebase/env";
 import { usesYallappFirebase } from "@/lib/firebase/mode";
 import { firebaseSetupState } from "@/lib/firebase/register";
+import { appPublishingEmail } from "@/lib/publishing/service";
 import { CheckLinksPanel } from "../publishing/links/forms";
 import type { DataStore } from "@/lib/data/store";
 import type { App } from "@/lib/data/types";
@@ -377,6 +378,8 @@ export default async function SetupPage({ searchParams }: PageProps<"/dashboard/
             ios: lowestPlanWith(effective, (p) => hasFeature(p, "ios"), plan, studio ? "studio" : "regular"),
           }}
           teamPublishes={app.publishingMode === "managed"}
+          // 283.13 The email to invite, shown where "Publish it for me" is chosen.
+          teamEmail={(await appPublishingEmail(store, app)).email}
           saved={{
             play: hasStoreKeys(app).play ? { clientEmail: app.googlePlayClientEmail } : null,
             appStore: hasStoreKeys(app).appStore ? { issuerId: app.ascIssuerId, keyId: app.ascKeyId } : null,
