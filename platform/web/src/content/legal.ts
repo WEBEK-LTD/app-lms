@@ -16,8 +16,8 @@ export interface LegalDefault {
 }
 
 export const LEGAL_UPDATED = "24 December 2026";
-/** 298 The terms and the refund policy say how a subscription is cancelled and what a coupon lowers. */
-export const TERMS_UPDATED = "25 December 2026";
+/** 298 The terms and the refund policy say how a subscription is cancelled and what a coupon lowers, and that the 3 days count from the first payment. */
+export const TERMS_UPDATED = "28 December 2026";
 
 export const PRIVACY: LegalDefault = {
   key: "privacy",
@@ -142,7 +142,7 @@ Plans and prices are shown on our pricing page or agreed with our team before yo
 
 ## 6. Cancellation and refunds
 
-You can cancel within 3 days of your account being activated and receive a full refund. After that, the fee for the current period is non-refundable. Full details are in our [Refund policy](/refund).
+You can cancel within 3 days of your first payment for a plan and receive a full refund. After that, the fee for the current period is non-refundable. Full details are in our [Refund policy](/refund).
 
 ## 7. Your website, content and licenses
 
@@ -205,7 +205,7 @@ You pay for Yallapp plans in your dashboard in US dollars, by card through Strip
 
 ## 2. Cancel within 3 days
 
-You can cancel within 3 days of your account being activated. We refund the full amount you paid for the current period, in the currency it was charged in. If your bank converted the payment, the amount you get back depends on its rate.
+You can cancel within 3 days of your first payment for a plan. We refund the full amount you paid for the current period, in the currency it was charged in. If your bank converted the payment, the amount you get back depends on its rate.
 
 ## 3. After 3 days
 

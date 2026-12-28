@@ -66,17 +66,17 @@ const PAGES: Record<MarketingPage, (lang: L) => Promise<ReactNode>> = {
  * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
  */
 const BEFORE: Record<string, Record<L, string>> = {
-  pricing: { en: "502e361ccf91a6c903c787d8d1831594e05e02dc4525a6f9b8481d0b8dbb0fa2", ar: "4487e000f8e82ea81ecf5d6a18c20e26e3d33a2c04368629270001e0b1ba7ae0", tr: "5cc3ea3b121fe2bb6b1faaa2c3460f979e7f74dd9c8adad257f9107f9d8ecd22" },
+  pricing: { en: "94195a4c2fe4150be15db8ce685c600fcd213be9e77a3da53ff1d0477d64c880", ar: "2b80c93c70b51bf8d09a1ff4bc860f6f9d52d4698331f1eaf75217d2174ac9a3", tr: "55d937c721edf6ace445bc572c3024e22703ce4a5409224402ab9ce457a7b8c2" },
   features: { en: "c1ac98eb68f435f16f3cb62c9537d4978a02c70bdbd5af09cacbffda9fce00e4", ar: "f334ad1088e096f049e721c6e0dafb39be96cccf4b8ff0ecb11448e13f6b9161", tr: "1443052bf56d397fe1b93194f72ec3c0737ea9dab8bb99f0f1e57262d50d59e4" },
   "how-it-works": { en: "1f4742e2612e18d877279991d26f34b24a5a79ecdb5f49bde912b63fef3d4561", ar: "f29a400f2c29dccdf1da4313534b4d644269100e87ce194835b9663708e063c1", tr: "c8fd1e87e1657e5076f0881569be9a9331b4ab61d290afccf0d0f2236eaa87f9" },
   integrations: { en: "244e84250513de77dcb2337ffc5689486d24f55022c05151119abf8b85b19ad2", ar: "0937a1df15b28ca489d1e9374d205b70bcd323c6f88262ada7ec16a264abf562", tr: "f8ef95a3a960c34be87d9ac6552200ac5b0f6f62d93590d05711fb9b570b9145" },
   contact: { en: "7ff6b9639025cdefbb7ab01328e3af8459c6a82562c33fb683855cb08f9df1fa", ar: "3cfa095b630c56c7696ff1807bae25b6aad34c5a35a8a07211911200a5e5ae3c", tr: "cde3a2bbfdda4e4d5f40587b8bc205b00d82f1fb67f9503271e2a0a073fb45e8" },
-  faq: { en: "4aa9a4283756c89708fb2fa74011a892179ea519e7af48c2153d48407aea5a45", ar: "912a6d7be72679b7c57b25a3472796a4afa58d350e998596b5eb38089ed161ad", tr: "519eb51cbe847b03d589227c925cf3ccc411e31e3002821ae6311f877ecc3526" },
+  faq: { en: "9ab55edef93cbc222909393b90ad0c558dc8922a57c266214ac1c245a9717242", ar: "ea2bbd63cbcb9c5a9b81af3866d5af4bf77ce40629c5492abbf715b894aa54ab", tr: "fd5f9a11476123028c6a79d5a38b7d8aea73322ca59fed7171bcbc65028ab169" },
   // The pricing page with every period and lifetime on sale (`?period=` none, 12 and lifetime).
   // 293 Taken again on 24 December 2026: the Studio plan's card says its app users, languages and support, and its missing choice as it is ("Pages saved as your own templates"), are their only changes.
-  "periods-": { en: "65429a81e1db79f0f5cf867408d31d7b71b7112fabd8605ee0f3253a85f38620", ar: "dc7fca29ae4b2f107d5970c6632ad4c1248737dcdf4aceafe0f379f07c7d4b4a", tr: "9eaa12b953cae02e42a75f283ddae3890f2c17c163b8749cc72987ac7c10d7e3" },
-  "periods-12": { en: "b118f110fc756ad30f79e2147c7ef3c849cb0c6388ae2ad216eb1874633f8a6e", ar: "7d1abf5c8da29da3d8a816c523d9cd8fad3e26c1d92f130188f9b8a59ec52f9b", tr: "0951d901480acb50cbc819a9999e83c27ec66bf6e224518059d7b432b85df77b" },
-  "periods-lifetime": { en: "1a3801c1fb3e3214075c37dc2345bbb3ff75b02d47158cea0b92ea3f89956fd8", ar: "5cb55f4e78eb240faa853e1e5f95ac830fad9d48a8321ef31d9ce1da387f38c8", tr: "2e85a89bcbeaa49826e818e7950f004954d3d95e2aec3cd8d608b24a942db313" },
+  "periods-": { en: "7c3f68693fc7f23016ee1c7d8fb2127ad944bbaadebd95b7b43b82e626548828", ar: "1abec41333b5cf3565d6dce483574e201157bee1b34fe44a4fdc3ce3434322ac", tr: "9854e72fe8a92ffb2986a1a7ec3a909157cdedd01d46f5d1e71a612307fe04ad" },
+  "periods-12": { en: "997016e3b51edfd38da32fef10840d2ce37ca80c170edacc68dbd95041ddfa09", ar: "1712c1fe651eb8548cb0e544def3978999598bc4ca48494e216486e1c298fbd2", tr: "967ba93ccbc19db27a75ce0a6e1a6663c9f579ae8958bc159b1e6ccef9bb1c3c" },
+  "periods-lifetime": { en: "484780086d7885db41be15002e00e44494e06e315a426ff8c9675afbec50a2c6", ar: "be936148c423e8bfde623c3e7d33fa49c2e923bfcc367da1dc8af10d0917f32f", tr: "e0c23688096355c6433bd5dc1b36f6b43dbb8b9dc65744a37b7f15827aba11bb" },
 };
 
 /** Plans with every period and lifetime, typed as the team would in Admin › Plans (none of them Yallapp's prices). */

@@ -2801,7 +2801,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "Can I cancel?",
-        a: "You can stop a plan from renewing at any time in your dashboard, and it runs to the end of what you paid for. You can cancel within 3 days of your account being activated for a full refund. Depending on your bank, refunds take 5 to 14 business days. See our [Refund policy](/refund).",
+        a: "You can stop a plan from renewing at any time in your dashboard, and it runs to the end of what you paid for. You can cancel within 3 days of your first plan payment for a full refund. Depending on your bank, refunds take 5 to 14 business days. See our [Refund policy](/refund).",
       },
     ],
   },

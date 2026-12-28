@@ -3457,7 +3457,7 @@ A payment adds its period to the end of your current plan, so no days are lost w
 
 ## Refunds
 
-You can cancel within 3 days of your account being activated for a full refund. Depending on your bank, refunds take 5 to 14 business days. See the [Refund policy](/refund).
+You can cancel within 3 days of your first plan payment for a full refund. Depending on your bank, refunds take 5 to 14 business days. See the [Refund policy](/refund).
 
 > Fees for the Google Play and Apple developer accounts are paid to Google and Apple, not to us.
 `,

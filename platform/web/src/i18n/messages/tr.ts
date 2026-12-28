@@ -327,7 +327,7 @@ export const tr: Messages = {
     stores:
       "<b>Uygulama mağazaları:</b> Her paket Google Play, Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps için Android uygulamasını derler; App Store için iOS uygulaması Growth ve üzeri paketlerde gelir. Her pakette uygulamanızı ve her güncellemesini Google Play ve App Store'da sizin için biz yayınlıyoruz; Galaxy Store, AppGallery ve GetApps'te rehberlerimizle kendiniz yayınlarsınız ya da anahtarlarınızı eklersiniz ve her derleme oraya kendiliğinden yüklenir.",
     fees:
-      "Google Play ve App Store kendi geliştirici hesabı ücretlerini alır; bu ücretler doğrudan Google'a ve Apple'a ödenir. Samsung, Huawei ve Xiaomi hesapları ücretsizdir. Hesabınız etkinleştirildikten sonraki 3 gün içinde iptal ederek ödediğiniz tutarın tamamını geri alabilirsiniz. Ayrıntılar için <link>İade politikamıza</link> bakın.",
+      "Google Play ve App Store kendi geliştirici hesabı ücretlerini alır; bu ücretler doğrudan Google'a ve Apple'a ödenir. Samsung, Huawei ve Xiaomi hesapları ücretsizdir. Paketiniz için yaptığınız ilk ödemeden sonraki 3 gün içinde iptal ederek ödediğiniz tutarın tamamını geri alabilirsiniz. Ayrıntılar için <link>İade politikamıza</link> bakın.",
     /** 146 The pricing page: the app and Studio side by side. */
     productsLabel: "Yallapp'in iki ürünü",
     appName: "Yallapp uygulaması",
@@ -988,7 +988,7 @@ export const tr: Messages = {
     privacyTitle: "Gizlilik politikası",
     privacyDescription: "Yallapp'in hangi kişisel verileri topladığı, neden topladığı, kimlerle paylaştığı, ne kadar sakladığı ve haklarınız.",
     refundTitle: "İade politikası",
-    refundDescription: "Hesabınız etkinleştirildikten sonraki 3 gün içinde iptal edip tam iade alın. İadeler ve yenilemeler nasıl işler.",
+    refundDescription: "Paketiniz için yaptığınız ilk ödemeden sonraki 3 gün içinde iptal edip tam iade alın. İadeler ve yenilemeler nasıl işler.",
     deleteAccountTitle: "Yallapp hesabınızı silme",
     deleteAccountDescription: "Yallapp hesabınızı ve uygulamalarının verilerini nasıl silersiniz, neleri sileriz, neleri ne kadar süre saklarız.",
     notFoundTitle: "Sayfa bulunamadı",
