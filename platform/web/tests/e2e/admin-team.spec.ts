@@ -131,7 +131,7 @@ test("the audit log shows who changed what", async () => {
   await expect(log.getByRole("row", { name: new RegExp(`Client activated.*${client.name}`) })).toContainText(support.email);
   await expect(log.getByRole("row", { name: new RegExp(`Client added.*${client.name}`) })).toContainText(E2E.teamAdminEmail);
 
-  await owner.getByLabel("Who").fill(support.email);
+  await owner.getByRole("searchbox", { name: "Who" }).fill(support.email);
   await owner.getByRole("button", { name: "Filter" }).click();
   await expect(log.getByRole("row")).toHaveCount(2);
   await expect(log).toContainText("Client activated");
