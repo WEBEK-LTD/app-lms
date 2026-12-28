@@ -6244,6 +6244,6 @@ TestFlight; publishing stays a click in the consoles.
 |---|---|---|
 | [x] | 303.1 The versions, What's new in English, Arabic and Turkish, the courier's review notes (its pay), and the emails in Yallapp Business's privacy manifest and the stores' data forms | `test_business_store.py` |
 | [x] | 303.2 The release leaves the App Store's listing alone while a version is with App Review, and with `testflight_only`; every version's state is said first | `test_app_store_kept.py` |
-| [x] | 303.3 The courier's store pictures: the vehicle in the picture's own language, and the status bar in Ivory over the account's Midnight | `courier_store_screenshots_test.dart` |
+| [x] | 303.3 The store pictures of both apps: no clock, signal, Wi-Fi, battery or camera drawn over the screens; the courier's vehicle in the picture's own language | `courier_store_screenshots_test.dart`, `store_screenshots_test.dart` |
 | [ ] | 303.4 The runs: TestFlight, then Google Play's internal testing (from `main` only) | the runs |
 | [ ] | 303.5 Both on a real Android phone and an iPhone: signing in, a push, the team's mailboxes, a courier's job from end to end | the owner |

@@ -7,8 +7,6 @@ import shutil
 import subprocess
 import unittest
 
-import yaml
-
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 FASTFILE = (ROOT / "build" / "fastlane" / "Fastfile").read_text()
 
@@ -42,8 +40,7 @@ class Workflows(unittest.TestCase):
     def test_both_releases_offer_it_off_by_default_and_pass_it_on(self):
         for app in ("business", "courier"):
             text = (ROOT / ".github" / "workflows" / f"{app}-release.yml").read_text()
-            choice = yaml.safe_load(text)[True]["workflow_dispatch"]["inputs"]["testflight_only"]
-            self.assertEqual((choice["type"], choice["default"]), ("boolean", False))
+            self.assertRegex(text, r"\n      testflight_only:\n        description: [^\n]+\n        type: boolean\n        default: false\n")
             self.assertIn("TESTFLIGHT_ONLY: ${{ inputs.testflight_only }}", text)
             self.assertRegex(text, re.compile(r'testflight_only:"\$TESTFLIGHT_ONLY" kept:"\$RUNNER_TEMP/y[bc]-listing-kept\.txt"'))
 
