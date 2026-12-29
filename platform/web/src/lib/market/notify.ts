@@ -1,5 +1,5 @@
-import type { Lang } from "@/i18n/config";
-import { appLang } from "../bookings/reschedule";
+import type { CustomerLang } from "../i18n/customer-lang";
+import { appCustomerLang as appLang } from "../bookings/reschedule";
 import type { DataStore } from "../data/store";
 import type { MarketClubMember, MarketClubPlan, MarketComplaint, MarketOrder, MarketOrderStatus, PushAudience } from "../data/types";
 import { asLang, deliver, type DeliveryNotifyDeps, type Words } from "../delivery/notify";
@@ -25,15 +25,15 @@ import { marketSettingsOf, marketTimezone } from "./settings";
  * Pushes never fail what caused them: the inbox has them either way.
  */
 
-type OrderText = Record<Lang, (ref: string, vendor: string, extra: string) => Words>;
+type OrderText = Record<CustomerLang, (ref: string, vendor: string, extra: string) => Words>;
 
 /** Why the vendor turned it down, as the customer reads it. */
-const REJECTIONS: Record<string, Record<Lang, string>> = {
-  closing: { en: "The place is closing.", ar: "المكان على وشك الإغلاق.", tr: "İşletme kapanıyor." },
-  too_busy: { en: "The place is too busy right now.", ar: "المكان مشغول جدًا الآن.", tr: "İşletme şu an çok yoğun." },
-  items_unavailable: { en: "Some of what you ordered isn't available.", ar: "بعض ما طلبته غير متوفر.", tr: "Siparişinizdeki bazı ürünler yok." },
-  outside_area: { en: "Your address is outside its delivery area.", ar: "عنوانك خارج منطقة التوصيل.", tr: "Adresiniz teslimat bölgesinin dışında." },
-  other: { en: "The place couldn't take it.", ar: "لم يتمكن المكان من قبوله.", tr: "İşletme siparişi alamadı." },
+const REJECTIONS: Record<string, Record<CustomerLang, string>> = {
+  closing: { en: "The place is closing.", ar: "المكان على وشك الإغلاق.", tr: "İşletme kapanıyor.", fr: "L'établissement ferme." },
+  too_busy: { en: "The place is too busy right now.", ar: "المكان مشغول جدًا الآن.", tr: "İşletme şu an çok yoğun.", fr: "L'établissement a trop de commandes en ce moment." },
+  items_unavailable: { en: "Some of what you ordered isn't available.", ar: "بعض ما طلبته غير متوفر.", tr: "Siparişinizdeki bazı ürünler yok.", fr: "Certains articles de votre commande ne sont pas disponibles." },
+  outside_area: { en: "Your address is outside its delivery area.", ar: "عنوانك خارج منطقة التوصيل.", tr: "Adresiniz teslimat bölgesinin dışında.", fr: "Votre adresse est hors de la zone de livraison." },
+  other: { en: "The place couldn't take it.", ar: "لم يتمكن المكان من قبوله.", tr: "İşletme siparişi alamadı.", fr: "L'établissement n'a pas pu prendre la commande." },
 };
 
 const CUSTOMER: Partial<Record<MarketOrderStatus | "picked", OrderText>> = {
@@ -41,95 +41,112 @@ const CUSTOMER: Partial<Record<MarketOrderStatus | "picked", OrderText>> = {
     en: (ref, v, at) => ({ title: "Your order is booked", body: `${ref} from ${v} is booked for ${at}. We'll tell you when they start on it.` }),
     ar: (ref, v, at) => ({ title: "تم حجز طلبك", body: `حُجز ${ref} من ${v} لموعد ${at}. سنخبرك حين يبدأ تحضيره.` }),
     tr: (ref, v, at) => ({ title: "Siparişiniz planlandı", body: `${v} siparişiniz ${ref}, ${at} için planlandı. Hazırlanmaya başlayınca haber vereceğiz.` }),
+    fr: (ref, v, at) => ({ title: "Commande programmée", body: `${ref} chez ${v} est programmée pour le ${at}. Nous vous préviendrons au début de la préparation.` }),
   },
   placed: {
     en: (ref, v) => ({ title: "Your order was sent", body: `${ref} reached ${v}. We'll tell you when they accept it.` }),
     ar: (ref, v) => ({ title: "تم إرسال طلبك", body: `وصل ${ref} إلى ${v}. سنخبرك حين يقبله.` }),
     tr: (ref, v) => ({ title: "Siparişiniz gönderildi", body: `${ref}, ${v} işletmesine ulaştı. Kabul edince size haber vereceğiz.` }),
+    fr: (ref, v) => ({ title: "Commande envoyée", body: `${ref} est arrivée chez ${v}. Nous vous préviendrons dès son acceptation.` }),
   },
   accepted: {
     en: (ref, v, at) => ({ title: "Your order is being prepared", body: `${v} accepted ${ref}. Ready around ${at}.` }),
     ar: (ref, v, at) => ({ title: "طلبك قيد التحضير", body: `قبل ${v} الطلب ${ref}. يجهز نحو ${at}.` }),
     tr: (ref, v, at) => ({ title: "Siparişiniz hazırlanıyor", body: `${v}, ${ref} siparişini kabul etti. Yaklaşık ${at} hazır olur.` }),
+    fr: (ref, v, at) => ({ title: "Commande en préparation", body: `${v} a accepté ${ref}. Prête vers ${at}.` }),
   },
   picking: {
     en: (ref, v, at) => ({ title: "Your order is being picked", body: `${v} accepted ${ref} and is picking it. Ready around ${at}.` }),
     ar: (ref, v, at) => ({ title: "يجري تجهيز طلبك", body: `قبل ${v} الطلب ${ref} ويجهّز أصنافه. يجهز نحو ${at}.` }),
     tr: (ref, v, at) => ({ title: "Siparişiniz toplanıyor", body: `${v}, ${ref} siparişini kabul etti ve topluyor. Yaklaşık ${at} hazır olur.` }),
+    fr: (ref, v, at) => ({ title: "Sélection de vos articles", body: `${v} a accepté ${ref} et rassemble vos articles. Prête vers ${at}.` }),
   },
   picked: {
     en: (ref, v) => ({ title: "Your order changed while it was picked", body: `${v} weighed, swapped or left out some of ${ref}. See the new total in the app.` }),
     ar: (ref, v) => ({ title: "تغيّر طلبك أثناء تجهيزه", body: `وزن ${v} بعض أصناف ${ref} أو استبدلها أو استبعدها. اطّلع على الإجمالي الجديد في التطبيق.` }),
     tr: (ref, v) => ({ title: "Siparişiniz toplanırken değişti", body: `${v}, ${ref} siparişindeki bazı ürünleri tarttı, değiştirdi ya da çıkardı. Yeni toplamı uygulamada görün.` }),
+    fr: (ref, v) => ({ title: "Votre commande a changé", body: `${v} a pesé, remplacé ou retiré des articles de ${ref}. Voyez le nouveau total dans l'appli.` }),
   },
   ready: {
     en: (ref, v) => ({ title: "Your order is ready", body: `${ref} is ready at ${v}.` }),
     ar: (ref, v) => ({ title: "طلبك جاهز", body: `${ref} جاهز لدى ${v}.` }),
     tr: (ref, v) => ({ title: "Siparişiniz hazır", body: `${ref}, ${v} işletmesinde hazır.` }),
+    fr: (ref, v) => ({ title: "Votre commande est prête", body: `${ref} est prête chez ${v}.` }),
   },
   on_the_way: {
     en: (ref) => ({ title: "Your order is on the way", body: `${ref} is on its way to you.` }),
     ar: (ref) => ({ title: "طلبك في الطريق", body: `${ref} في الطريق إليك.` }),
     tr: (ref) => ({ title: "Siparişiniz yolda", body: `${ref} size doğru yolda.` }),
+    fr: (ref) => ({ title: "Votre commande est en route", body: `${ref} arrive chez vous.` }),
   },
   delivered: {
     en: (ref, v) => ({ title: "Your order was delivered", body: `${ref} was delivered. Rate ${v} in the app.` }),
     ar: (ref, v) => ({ title: "تم توصيل طلبك", body: `تم تسليم ${ref}. قيّم ${v} من التطبيق.` }),
     tr: (ref, v) => ({ title: "Siparişiniz teslim edildi", body: `${ref} teslim edildi. ${v} işletmesini uygulamada değerlendirin.` }),
+    fr: (ref, v) => ({ title: "Commande livrée", body: `${ref} a été livrée. Notez ${v} dans l'appli.` }),
   },
   picked_up: {
     en: (ref, v) => ({ title: "Picked up", body: `You picked up ${ref}. Rate ${v} in the app.` }),
     ar: (ref, v) => ({ title: "تم الاستلام", body: `استلمت ${ref}. قيّم ${v} من التطبيق.` }),
     tr: (ref, v) => ({ title: "Teslim alındı", body: `${ref} siparişini teslim aldınız. ${v} işletmesini uygulamada değerlendirin.` }),
+    fr: (ref, v) => ({ title: "Commande retirée", body: `Vous avez retiré ${ref}. Notez ${v} dans l'appli.` }),
   },
   rejected: {
     en: (ref, v, why) => ({ title: "Your order wasn't accepted", body: `${v} couldn't take ${ref}. ${why}` }),
     ar: (ref, v, why) => ({ title: "لم يُقبل طلبك", body: `لم يتمكن ${v} من قبول ${ref}. ${why}` }),
     tr: (ref, v, why) => ({ title: "Siparişiniz kabul edilmedi", body: `${v}, ${ref} siparişini alamadı. ${why}` }),
+    fr: (ref, v, why) => ({ title: "Commande refusée", body: `${v} n'a pas pu prendre ${ref}. ${why}` }),
   },
   cancelled: {
     en: (ref) => ({ title: "Order cancelled", body: `${ref} was cancelled.` }),
     ar: (ref) => ({ title: "تم إلغاء الطلب", body: `تم إلغاء ${ref}.` }),
     tr: (ref) => ({ title: "Sipariş iptal edildi", body: `${ref} iptal edildi.` }),
+    fr: (ref) => ({ title: "Commande annulée", body: `${ref} a été annulée.` }),
   },
 };
 
-const VENDOR: Record<"new" | "released", Record<Lang, (ref: string, items: string, at: string) => Words>> = {
+const VENDOR: Record<"new" | "released", Record<CustomerLang, (ref: string, items: string, at: string) => Words>> = {
   new: {
     en: (ref, items) => ({ title: "New order", body: `${ref}: ${items}. Accept it in the app.` }),
     ar: (ref, items) => ({ title: "طلب جديد", body: `${ref}: ${items}. اقبله من التطبيق.` }),
     tr: (ref, items) => ({ title: "Yeni sipariş", body: `${ref}: ${items}. Uygulamada kabul edin.` }),
+    fr: (ref, items) => ({ title: "Nouvelle commande", body: `${ref} : ${items}. Acceptez-la dans l'appli.` }),
   },
   released: {
     en: (ref, items, at) => ({ title: "An order for later is due", body: `${ref} for ${at}: ${items}. Accept it in the app.` }),
     ar: (ref, items, at) => ({ title: "حان وقت طلب مجدول", body: `${ref} لموعد ${at}: ${items}. اقبله من التطبيق.` }),
     tr: (ref, items, at) => ({ title: "Planlanmış bir siparişin zamanı geldi", body: `${at} için ${ref}: ${items}. Uygulamada kabul edin.` }),
+    fr: (ref, items, at) => ({ title: "Commande programmée à préparer", body: `${ref} pour le ${at} : ${items}. Acceptez-la dans l'appli.` }),
   },
 };
 
-const COMPLAINT: Record<"reply" | "decision", Record<Lang, (ref: string, text: string) => Words>> = {
+const COMPLAINT: Record<"reply" | "decision", Record<CustomerLang, (ref: string, text: string) => Words>> = {
   reply: {
     en: (ref, text) => ({ title: "Support answered your complaint", body: `${ref}: ${text}` }),
     ar: (ref, text) => ({ title: "ردّ الدعم على شكواك", body: `${ref}: ${text}` }),
     tr: (ref, text) => ({ title: "Destek şikâyetinizi yanıtladı", body: `${ref}: ${text}` }),
+    fr: (ref, text) => ({ title: "Réponse à votre réclamation", body: `${ref} : ${text}` }),
   },
   decision: {
     en: (ref, text) => ({ title: "We decided on your complaint", body: `${ref}: ${text}` }),
     ar: (ref, text) => ({ title: "صدر قرار بشأن شكواك", body: `${ref}: ${text}` }),
     tr: (ref, text) => ({ title: "Şikâyetiniz sonuçlandı", body: `${ref}: ${text}` }),
+    fr: (ref, text) => ({ title: "Décision sur votre réclamation", body: `${ref} : ${text}` }),
   },
 };
 
-const CLUB: Record<"soon" | "today", Record<Lang, (plan: string, end: string) => Words>> = {
+const CLUB: Record<"soon" | "today", Record<CustomerLang, (plan: string, end: string) => Words>> = {
   soon: {
     en: (plan, end) => ({ title: "Your club membership ends soon", body: `${plan} ends on ${end}. Renew it in the app to keep its delivery benefit.` }),
     ar: (plan, end) => ({ title: "تنتهي عضويتك في النادي قريبًا", body: `تنتهي ${plan} في ${end}. جدّدها من التطبيق لتحتفظ بميزة التوصيل.` }),
     tr: (plan, end) => ({ title: "Kulüp üyeliğiniz yakında bitiyor", body: `${plan} ${end} tarihinde bitiyor. Teslimat avantajını korumak için uygulamada yenileyin.` }),
+    fr: (plan, end) => ({ title: "Abonnement au club bientôt terminé", body: `${plan} se termine le ${end}. Renouvelez-le dans l'appli pour garder son avantage livraison.` }),
   },
   today: {
     en: (plan, end) => ({ title: "Your club membership ends today", body: `${plan} ends today at ${end}. Renew it in the app to keep its delivery benefit.` }),
     ar: (plan, end) => ({ title: "تنتهي عضويتك في النادي اليوم", body: `تنتهي ${plan} اليوم الساعة ${end}. جدّدها من التطبيق لتحتفظ بميزة التوصيل.` }),
     tr: (plan, end) => ({ title: "Kulüp üyeliğiniz bugün bitiyor", body: `${plan} bugün ${end} saatinde bitiyor. Teslimat avantajını korumak için uygulamada yenileyin.` }),
+    fr: (plan, end) => ({ title: "Votre abonnement au club finit aujourd'hui", body: `${plan} se termine aujourd'hui à ${end}. Renouvelez-le dans l'appli pour garder son avantage livraison.` }),
   },
 };
 
@@ -149,13 +166,13 @@ function clock(at: Date | null, timezone: string): string {
 }
 
 /** "21 Nov 14:30" (a day and a time) in the app's time zone, in the reader's language. */
-function dayAndTime(at: Date, timezone: string, lang: Lang): string {
+function dayAndTime(at: Date, timezone: string, lang: CustomerLang): string {
   const day = new Intl.DateTimeFormat(lang === "ar" ? "ar-EG-u-nu-latn" : lang === "en" ? "en-GB" : lang, { timeZone: timezone, day: "numeric", month: "short" }).format(at);
-  return `${day} ${clock(at, timezone)}`;
+  return `${day}${lang === "fr" ? " à " : " "}${clock(at, timezone)}`;
 }
 
 /** The person's language: the one they used, else their phone's, else the app's. */
-async function langOf(deps: DeliveryNotifyDeps, userId: number, known: string | null | undefined, audience: PushAudience = "customers"): Promise<Lang> {
+async function langOf(deps: DeliveryNotifyDeps, userId: number, known: string | null | undefined, audience: PushAudience = "customers"): Promise<CustomerLang> {
   const own = asLang(known);
   if (own) return own;
   const devices = await deps.store.listHostedPushDevices(deps.app.id, [userId], audience);

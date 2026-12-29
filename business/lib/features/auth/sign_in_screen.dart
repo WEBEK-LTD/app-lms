@@ -488,11 +488,16 @@ class Wordmark extends StatelessWidget {
   }
 }
 
-/// English, العربية, Türkçe, before signing in (after, in Settings).
+/// English, العربية, Türkçe, Français, before signing in (after, in Settings).
 class LanguageMenu extends ConsumerWidget {
   const LanguageMenu({super.key});
 
-  static const names = {'en': 'English', 'ar': 'العربية', 'tr': 'Türkçe'};
+  static const names = {
+    'en': 'English',
+    'ar': 'العربية',
+    'tr': 'Türkçe',
+    'fr': 'Français',
+  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

@@ -591,7 +591,7 @@ export const FURNITURE_KIT: ShopKit = {
   categories: CATEGORIES,
   products: PRODUCTS,
   // The weekend's offers: the Diwan table, the Layali sofa and the Dhilal armchair a fifth off for 30 hours (made again each day).
-  flashSale: { title: "Weekend offers", titles: { ar: "عروض نهاية الأسبوع", tr: "Hafta sonu fırsatları" }, percent: 20, hours: 30, limit: 20, sold: 9, skus: ["FU-301", "FU-106", "FU-501"] },
+  flashSale: { title: "Weekend offers", titles: { ar: "عروض نهاية الأسبوع", tr: "Hafta sonu fırsatları", fr: "Les offres du week-end" }, percent: 20, hours: 30, limit: 20, sold: 9, skus: ["FU-301", "FU-106", "FU-501"] },
   // 10% off an order from 2,000 SAR.
   coupon: { code: "RUKN10", percent: 10, minOrderCents: SAR(2000) },
   commerce: {
@@ -614,6 +614,6 @@ export const FURNITURE_KIT: ShopKit = {
       ],
     },
     areas: [{ country: "SA", cities: ["Riyadh"] }],
-    titles: { delivery: { en: "Delivery and assembly", ar: "موعد التوصيل والتركيب", tr: "Teslimat ve kurulum" }, addons: { en: "Add a service", ar: "أضف خدمة", tr: "Hizmet ekleyin" } },
+    titles: { delivery: { en: "Delivery and assembly", ar: "موعد التوصيل والتركيب", tr: "Teslimat ve kurulum", fr: "Livraison et montage" }, addons: { en: "Add a service", ar: "أضف خدمة", tr: "Hizmet ekleyin", fr: "Ajouter un service" } },
   },
 };

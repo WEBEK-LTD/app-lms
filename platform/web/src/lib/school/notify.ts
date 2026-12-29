@@ -1,5 +1,5 @@
-import type { Lang } from "@/i18n/config";
-import { appLang } from "../bookings/reschedule";
+import type { CustomerLang } from "../i18n/customer-lang";
+import { appCustomerLang as appLang } from "../bookings/reschedule";
 import type { DataStore } from "../data/store";
 import type { HostedUser, PushAudience, SchoolAttendanceStatus, SchoolPerson } from "../data/types";
 import { staffPushAudience } from "./staff-app";
@@ -39,27 +39,29 @@ export async function familyUsers(store: DataStore, student: SchoolPerson): Prom
   return out;
 }
 
-async function langOf(deps: DeliveryNotifyDeps, user: HostedUser, audience: PushAudience = "customers"): Promise<Lang> {
+async function langOf(deps: DeliveryNotifyDeps, user: HostedUser, audience: PushAudience = "customers"): Promise<CustomerLang> {
   const devices = await deps.store.listHostedPushDevices(deps.app.id, [user.id], audience);
   return asLang(devices[0]?.language) ?? (await appLang(deps.store, deps.app.id));
 }
 
-async function tellFamily(deps: DeliveryNotifyDeps, student: SchoolPerson, words: (lang: Lang) => Words, data: Record<string, string>): Promise<number> {
+async function tellFamily(deps: DeliveryNotifyDeps, student: SchoolPerson, words: (lang: CustomerLang) => Words, data: Record<string, string>): Promise<number> {
   let reached = 0;
   for (const user of await familyUsers(deps.store, student)) reached += await deliver(deps, user.id, words(await langOf(deps, user)), data, false);
   return reached;
 }
 
-const ABSENCE: Record<"absent" | "late", Record<Lang, (name: string, date: string) => Words>> = {
+const ABSENCE: Record<"absent" | "late", Record<CustomerLang, (name: string, date: string) => Words>> = {
   absent: {
     en: (name, date) => ({ title: `${name} was absent`, body: `${name} was marked absent on ${date}.` }),
     ar: (name, date) => ({ title: `غياب ${name}`, body: `سُجّل ${name} غائبًا يوم ${date}.` }),
     tr: (name, date) => ({ title: `${name} devamsız`, body: `${name}, ${date} tarihinde devamsız olarak işaretlendi.` }),
+    fr: (name, date) => ({ title: `Absence : ${name}`, body: `Absence de ${name} signalée le ${date}.` }),
   },
   late: {
     en: (name, date) => ({ title: `${name} was late`, body: `${name} was marked late on ${date}.` }),
     ar: (name, date) => ({ title: `تأخر ${name}`, body: `سُجّل ${name} متأخرًا يوم ${date}.` }),
     tr: (name, date) => ({ title: `${name} geç kaldı`, body: `${name}, ${date} tarihinde geç kaldı olarak işaretlendi.` }),
+    fr: (name, date) => ({ title: `Retard : ${name}`, body: `Retard de ${name} signalé le ${date}.` }),
   },
 };
 
@@ -70,10 +72,11 @@ export async function tellAbsence(deps: DeliveryNotifyDeps, student: SchoolPerso
   return tellFamily(deps, student, (lang) => text[lang](student.name, date), { type: "school_absence", student_id: String(student.id) });
 }
 
-const HOMEWORK: Record<Lang, (subject: string, title: string, due: string) => Words> = {
+const HOMEWORK: Record<CustomerLang, (subject: string, title: string, due: string) => Words> = {
   en: (subject, title, due) => ({ title: `New ${subject} homework`, body: `${title}, due ${due}.` }),
   ar: (subject, title, due) => ({ title: `واجب جديد في ${subject}`, body: `${title}، يُسلَّم ${due}.` }),
   tr: (subject, title, due) => ({ title: `Yeni ${subject} ödevi`, body: `${title}, teslim ${due}.` }),
+  fr: (subject, title, due) => ({ title: `Nouveau devoir : ${subject}`, body: `${title}, à rendre le ${due}.` }),
 };
 
 /** The students of a class and their families, of new homework. */
@@ -89,10 +92,11 @@ export async function tellHomework(deps: DeliveryNotifyDeps, students: readonly 
   return reached;
 }
 
-const GRADE: Record<Lang, (name: string, what: string, mark: string) => Words> = {
+const GRADE: Record<CustomerLang, (name: string, what: string, mark: string) => Words> = {
   en: (name, what, mark) => ({ title: `${name}: ${mark}`, body: `${what} was marked.` }),
   ar: (name, what, mark) => ({ title: `${name}: ${mark}`, body: `صدرت نتيجة ${what}.` }),
   tr: (name, what, mark) => ({ title: `${name}: ${mark}`, body: `${what} notlandırıldı.` }),
+  fr: (name, what, mark) => ({ title: `${name} : ${mark}`, body: `Nouvelle note : ${what}.` }),
 };
 
 /** A student and their family, of a mark or a score. */
@@ -100,22 +104,24 @@ export async function tellGrade(deps: DeliveryNotifyDeps, student: SchoolPerson,
   return tellFamily(deps, student, (lang) => GRADE[lang](student.name, what, mark), { type: "school_grade", student_id: String(student.id) });
 }
 
-const FEE: Record<"due" | "paid", Record<Lang, (name: string, title: string, amount: string) => Words>> = {
+const FEE: Record<"due" | "paid", Record<CustomerLang, (name: string, title: string, amount: string) => Words>> = {
   due: {
     en: (name, title, amount) => ({ title: `${title} for ${name}`, body: `${amount} is due. See it in the app.` }),
     ar: (name, title, amount) => ({ title: `${title} لـ ${name}`, body: `مستحق ${amount}. التفاصيل في التطبيق.` }),
     tr: (name, title, amount) => ({ title: `${name} için ${title}`, body: `${amount} ödenecek. Ayrıntılar uygulamada.` }),
+    fr: (name, title, amount) => ({ title: `${title} pour ${name}`, body: `${amount} à payer. Détails dans l'appli.` }),
   },
   paid: {
     en: (name, title, amount) => ({ title: "Payment received", body: `${title} for ${name}: ${amount}. The receipt is in the app.` }),
     ar: (name, title, amount) => ({ title: "تم استلام الدفعة", body: `${title} لـ ${name}: ${amount}. الإيصال في التطبيق.` }),
     tr: (name, title, amount) => ({ title: "Ödeme alındı", body: `${name} için ${title}: ${amount}. Makbuz uygulamada.` }),
+    fr: (name, title, amount) => ({ title: "Paiement reçu", body: `${title} pour ${name} : ${amount}. Le reçu est dans l'appli.` }),
   },
 };
 
 /** A student's parents, of a fee added or paid; a university's student too (fees are the parents' at a school, the owner's decision of 2 November). */
 export async function tellFee(deps: DeliveryNotifyDeps, student: SchoolPerson, kind: "due" | "paid", title: string, amount: string): Promise<number> {
-  const words = (lang: Lang) => FEE[kind][lang](student.name, title, amount);
+  const words = (lang: CustomerLang) => FEE[kind][lang](student.name, title, amount);
   const data = { type: "school_fee", student_id: String(student.id) };
   if ((await loadUniSettings(deps.store, deps.app.id)).enabled) return tellFamily(deps, student, words, data);
   const own = await personUser(deps.store, student);
@@ -148,26 +154,30 @@ export async function tellAnnouncement(deps: DeliveryNotifyDeps, students: reado
 
 // 113.2 Checking in and out
 
-const CHECKIN: Record<"in" | "late" | "out" | "early", Record<Lang, (name: string, time: string) => Words>> = {
+const CHECKIN: Record<"in" | "late" | "out" | "early", Record<CustomerLang, (name: string, time: string) => Words>> = {
   in: {
     en: (name, time) => ({ title: `${name} arrived at school`, body: `${name} checked in at ${time}.` }),
     ar: (name, time) => ({ title: `وصل ${name} إلى المدرسة`, body: `سجّل ${name} حضوره الساعة ${time}.` }),
     tr: (name, time) => ({ title: `${name} okula geldi`, body: `${name} saat ${time} itibarıyla giriş yaptı.` }),
+    fr: (name, time) => ({ title: `${name} est à l'école`, body: `Arrivée de ${name} à ${time}.` }),
   },
   late: {
     en: (name, time) => ({ title: `${name} arrived late`, body: `${name} checked in late, at ${time}.` }),
     ar: (name, time) => ({ title: `وصل ${name} متأخرًا`, body: `سجّل ${name} حضوره متأخرًا الساعة ${time}.` }),
     tr: (name, time) => ({ title: `${name} geç geldi`, body: `${name} saat ${time} itibarıyla geç giriş yaptı.` }),
+    fr: (name, time) => ({ title: `Retard : ${name}`, body: `Arrivée en retard de ${name}, à ${time}.` }),
   },
   out: {
     en: (name, time) => ({ title: `${name} left school`, body: `${name} checked out at ${time}.` }),
     ar: (name, time) => ({ title: `غادر ${name} المدرسة`, body: `سجّل ${name} انصرافه الساعة ${time}.` }),
     tr: (name, time) => ({ title: `${name} okuldan çıktı`, body: `${name} saat ${time} itibarıyla çıkış yaptı.` }),
+    fr: (name, time) => ({ title: `${name} a quitté l'école`, body: `Départ de ${name} à ${time}.` }),
   },
   early: {
     en: (name, time) => ({ title: `${name} left early`, body: `${name} checked out before the end of the day, at ${time}.` }),
     ar: (name, time) => ({ title: `انصرف ${name} مبكرًا`, body: `سجّل ${name} انصرافه قبل نهاية اليوم الساعة ${time}.` }),
     tr: (name, time) => ({ title: `${name} erken çıktı`, body: `${name} gün bitmeden, saat ${time} itibarıyla çıkış yaptı.` }),
+    fr: (name, time) => ({ title: `Départ anticipé : ${name}`, body: `Départ de ${name} avant la fin de la journée, à ${time}.` }),
   },
 };
 
@@ -199,16 +209,18 @@ export async function tellStaff(deps: DeliveryNotifyDeps, title: string, body: s
   return reached;
 }
 
-const LEAVE: Record<"approved" | "refused", Record<Lang, (from: string, to: string) => Words>> = {
+const LEAVE: Record<"approved" | "refused", Record<CustomerLang, (from: string, to: string) => Words>> = {
   approved: {
     en: (from, to) => ({ title: "Leave approved", body: `Your leave from ${from} to ${to} was approved.` }),
     ar: (from, to) => ({ title: "تمت الموافقة على الإجازة", body: `تمت الموافقة على إجازتك من ${from} إلى ${to}.` }),
     tr: (from, to) => ({ title: "İzin onaylandı", body: `${from} – ${to} tarihleri arasındaki izniniz onaylandı.` }),
+    fr: (from, to) => ({ title: "Congé approuvé", body: `Votre congé du ${from} au ${to} a été approuvé.` }),
   },
   refused: {
     en: (from, to) => ({ title: "Leave not approved", body: `Your leave from ${from} to ${to} wasn't approved. See the school's note in the app.` }),
     ar: (from, to) => ({ title: "لم تتم الموافقة على الإجازة", body: `لم تتم الموافقة على إجازتك من ${from} إلى ${to}. اطّلع على ملاحظة المدرسة في التطبيق.` }),
     tr: (from, to) => ({ title: "İzin onaylanmadı", body: `${from} – ${to} tarihleri arasındaki izniniz onaylanmadı. Okulun notu uygulamada.` }),
+    fr: (from, to) => ({ title: "Congé refusé", body: `Votre congé du ${from} au ${to} n'a pas été approuvé. Voyez la note de l'école dans l'appli.` }),
   },
 };
 
@@ -241,7 +253,7 @@ export interface ExamWords {
   room: string | null;
 }
 
-const EXAMS: Record<Lang, (name: string, exams: readonly ExamWords[]) => Words> = {
+const EXAMS: Record<CustomerLang, (name: string, exams: readonly ExamWords[]) => Words> = {
   en: (name, exams) =>
     exams.length === 1
       ? { title: `${exams[0]!.subject} exam for ${name}`, body: `On ${exams[0]!.date} at ${exams[0]!.time}. See the exams' timetable in the app.` }
@@ -254,6 +266,10 @@ const EXAMS: Record<Lang, (name: string, exams: readonly ExamWords[]) => Words> 
     exams.length === 1
       ? { title: `${name} için ${exams[0]!.subject} sınavı`, body: `${exams[0]!.date}, saat ${exams[0]!.time}. Sınav programı uygulamada.` }
       : { title: `${name} için sınav programı`, body: `${exams.length} sınav, ilki ${exams[0]!.date}. Ayrıntılar uygulamada.` },
+  fr: (name, exams) =>
+    exams.length === 1
+      ? { title: `Examen de ${exams[0]!.subject} : ${name}`, body: `Le ${exams[0]!.date} à ${exams[0]!.time}. Le calendrier des examens est dans l'appli.` }
+      : { title: `Calendrier des examens : ${name}`, body: `${exams.length} examens, le premier le ${exams[0]!.date}. Détails dans l'appli.` },
 };
 
 /** A student and their family, of exams published for them (one push for all of them). */
@@ -266,10 +282,11 @@ export async function tellExams(deps: DeliveryNotifyDeps, student: SchoolPerson,
   });
 }
 
-const REMINDER: Record<Lang, (name: string, exam: ExamWords) => Words> = {
+const REMINDER: Record<CustomerLang, (name: string, exam: ExamWords) => Words> = {
   en: (name, exam) => ({ title: `${exam.subject} exam tomorrow`, body: `${name}: ${exam.time}${exam.room ? `, room ${exam.room}` : ""}. Good luck!` }),
   ar: (name, exam) => ({ title: `امتحان ${exam.subject} غدًا`, body: `${name}: الساعة ${exam.time}${exam.room ? `، القاعة ${exam.room}` : ""}. بالتوفيق!` }),
   tr: (name, exam) => ({ title: `Yarın ${exam.subject} sınavı`, body: `${name}: saat ${exam.time}${exam.room ? `, derslik ${exam.room}` : ""}. Başarılar!` }),
+  fr: (name, exam) => ({ title: `Demain : examen de ${exam.subject}`, body: `${name} : ${exam.time}${exam.room ? `, salle ${exam.room}` : ""}. Bonne chance !` }),
 };
 
 /** A student and their family, the day before an exam. */
@@ -277,16 +294,18 @@ export async function tellExamReminder(deps: DeliveryNotifyDeps, student: School
   return tellFamily(deps, student, (lang) => REMINDER[lang](student.name, exam), { type: "school_exam", student_id: String(student.id), exam_id: String(exam.id) });
 }
 
-const BEHAVIOUR: Record<"positive" | "negative", Record<Lang, (name: string, category: string, points: string, note: string) => Words>> = {
+const BEHAVIOUR: Record<"positive" | "negative", Record<CustomerLang, (name: string, category: string, points: string, note: string) => Words>> = {
   positive: {
     en: (name, category, points, note) => ({ title: `${name}: ${category}`, body: `${points} points.${note ? ` ${note}` : ""}` }),
     ar: (name, category, points, note) => ({ title: `${name}: ${category}`, body: `${points} نقاط.${note ? ` ${note}` : ""}` }),
     tr: (name, category, points, note) => ({ title: `${name}: ${category}`, body: `${points} puan.${note ? ` ${note}` : ""}` }),
+    fr: (name, category, points, note) => ({ title: `${name} : ${category}`, body: `${points} points.${note ? ` ${note}` : ""}` }),
   },
   negative: {
     en: (name, category, points, note) => ({ title: `A note about ${name}`, body: `${category} (${points} points).${note ? ` ${note}` : ""}` }),
     ar: (name, category, points, note) => ({ title: `ملاحظة عن ${name}`, body: `${category} (${points} نقاط).${note ? ` ${note}` : ""}` }),
     tr: (name, category, points, note) => ({ title: `${name} hakkında bir not`, body: `${category} (${points} puan).${note ? ` ${note}` : ""}` }),
+    fr: (name, category, points, note) => ({ title: `Une remarque sur ${name}`, body: `${category} (${points} points).${note ? ` ${note}` : ""}` }),
   },
 };
 

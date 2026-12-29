@@ -1,5 +1,5 @@
-import type { Lang } from "@/i18n/config";
-import { appLang } from "../bookings/reschedule";
+import type { CustomerLang } from "../i18n/customer-lang";
+import { appCustomerLang as appLang } from "../bookings/reschedule";
 import { readCommunityText } from "../courses/community";
 import type { App, FoodOrder, MarketOrder, RatingReply, Ride } from "../data/types";
 import { asLang, deliver, type DeliveryNotifyDeps } from "../delivery/notify";
@@ -58,10 +58,11 @@ async function save(store: DeliveryNotifyDeps["store"], app: Pick<App, "id">, ra
   else await store.updateRide(app.id, rated.item.id, { rating: rating as Ride["rating"], updatedAt: now });
 }
 
-const TOLD: Record<Lang, (business: string, reply: string) => { title: string; body: string }> = {
+const TOLD: Record<CustomerLang, (business: string, reply: string) => { title: string; body: string }> = {
   en: (business, reply) => ({ title: `${business} replied to your review`, body: reply }),
   ar: (business, reply) => ({ title: `ردّ ${business} على تقييمك`, body: reply }),
   tr: (business, reply) => ({ title: `${business} değerlendirmenizi yanıtladı`, body: reply }),
+  fr: (business, reply) => ({ title: `${business} a répondu à votre avis`, body: reply }),
 };
 
 /**

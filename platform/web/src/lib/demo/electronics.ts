@@ -39,7 +39,7 @@ export const ELECTRONICS_TRADE_IN: TradeInSettings = {
 export const ELECTRONICS_COMMERCE: Pick<CatalogSettings, "returnDays"> = { returnDays: 14 };
 
 /** The flash sale: a few products a share off for 30 hours (made again each day), 40 at that price and 26 gone. */
-export const ELECTRONICS_FLASH_SALE = { title: "Deal of the day", titles: { ar: "صفقات اليوم", tr: "Günün fırsatları" }, percent: 18, hours: 30, limit: 40, sold: 26, skus: ["EL-501", "EL-511", "EL-311", "EL-911"] } as const;
+export const ELECTRONICS_FLASH_SALE = { title: "Deal of the day", titles: { ar: "صفقات اليوم", tr: "Günün fırsatları", fr: "L'offre du jour" }, percent: 18, hours: 30, limit: 40, sold: 26, skus: ["EL-501", "EL-511", "EL-311", "EL-911"] } as const;
 
 /** The code shown in the app: 10% off a first order from 1,000 SAR. */
 export const ELECTRONICS_COUPON = { code: "MADAR10", percent: 10, minOrderCents: 1_000_00 } as const;

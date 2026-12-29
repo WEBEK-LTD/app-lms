@@ -1439,9 +1439,9 @@ Before your first payout, **Earnings** in your designer area asks for your name 
     slug: "languages",
     section: "Your app",
     title: "Languages and translations",
-    description: "Offer your app in any language: Yallapp translates English, Arabic and Turkish for you, and you translate any other language yourself.",
+    description: "Offer your app in any language: Yallapp translates English, Arabic, Turkish and French for you, and you translate any other language yourself.",
     steps: false,
-    body: `Every Yallapp app is in English. Yallapp also translates it into **Arabic** and **Turkish**: the app's own buttons and messages, and the tab names, page titles and sample texts Yallapp writes for you. You can add **any other language** the app can show, such as French, German, Persian or Urdu, and translate it yourself. People pick their language in the app's settings, where each language shows its own name.
+    body: `Every Yallapp app is in English. Yallapp also translates it into **Arabic**, **Turkish** and **French**: the app's own buttons and messages, and the tab names, page titles and sample texts Yallapp writes for you. You can add **any other language** the app can show, such as German, Spanish, Persian or Urdu, and translate it yourself. People pick their language in the app's settings, where each language shows its own name.
 
 ## Add languages
 
@@ -1462,7 +1462,7 @@ The **Translations** part of the Languages page lists every text your app shows 
 
 Write each text in the box under it. **Show: Missing** lists what still needs a translation, and **Search** finds a word, a text or a key. **Copy English** fills in the English, for brand names you keep as they are. Select **Save translations**, then **Publish**. **Preview in** opens your app in that language before you publish (apps without a website; others show what's published).
 
-A text you haven't translated shows Yallapp's translation in Arabic and Turkish, else the default language for your pages and English for the app's own texts. Your translation always wins, also over Yallapp's: in Arabic and Turkish, select **Change Yallapp's** to start from its text. If you change a text Yallapp wrote, such as a tab name, it's yours to translate.
+A text you haven't translated shows Yallapp's translation in Arabic, Turkish and French, else the default language for your pages and English for the app's own texts. Your translation always wins, also over Yallapp's: in Arabic, Turkish and French, select **Change Yallapp's** to start from its text. If you change a text Yallapp wrote, such as a tab name, it's yours to translate.
 
 ## Placeholders and numbers
 

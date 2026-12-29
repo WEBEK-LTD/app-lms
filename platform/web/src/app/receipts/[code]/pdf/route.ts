@@ -1,5 +1,5 @@
 import { getStore } from "@/lib/data";
-import { customerLang, donationReceiptPdf, pdfResponse } from "@/lib/receipts/service";
+import { receiptLang, donationReceiptPdf, pdfResponse } from "@/lib/receipts/service";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +18,6 @@ export async function GET(request: Request, { params }: RouteContext<"/receipts/
   if (!donation || !app) return new Response("Not found.", { status: 404 });
   // 96.4 The language the donor started it in comes before the browser's.
   const wanted = new URL(request.url).searchParams.get("lang") ?? donation.lang ?? request.headers.get("accept-language");
-  const receipt = await donationReceiptPdf(store, app, donation, await customerLang(store, app, wanted));
+  const receipt = await donationReceiptPdf(store, app, donation, await receiptLang(store, app, wanted));
   return receipt ? pdfResponse(receipt) : new Response("Not found.", { status: 404 });
 }

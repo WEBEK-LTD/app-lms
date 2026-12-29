@@ -1,7 +1,7 @@
 import { getStore } from "@/lib/data";
 import { signingSecret } from "@/lib/env";
 import { readOrderReceiptCode } from "@/lib/receipts/links";
-import { customerLang, orderReceiptPdf, pdfResponse } from "@/lib/receipts/service";
+import { receiptLang, orderReceiptPdf, pdfResponse } from "@/lib/receipts/service";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +22,6 @@ export async function GET(request: Request, { params }: RouteContext<"/receipts/
   if (!app || !order) return new Response("Not found.", { status: 404 });
   // 96.4 The language the customer checked out in comes before the browser's.
   const wanted = new URL(request.url).searchParams.get("lang") ?? order.lang ?? request.headers.get("accept-language");
-  const receipt = await orderReceiptPdf(store, app, order, await customerLang(store, app, wanted));
+  const receipt = await orderReceiptPdf(store, app, order, await receiptLang(store, app, wanted));
   return receipt ? pdfResponse(receipt) : new Response("Not found.", { status: 404 });
 }

@@ -1,6 +1,7 @@
 import { catalogSettings } from "../catalog/settings";
 import type { DataStore } from "../data/store";
 import type { App, CatalogCurrency, CatalogSettings, CatalogVariants, ProductDimensions, ProductMakeDays } from "../data/types";
+import { withFrenchName } from "./french";
 import type { ShopTypeDemo } from "./constants";
 import { priceFor, type EntryDeps } from "./entries";
 import { unchanged } from "./rows";
@@ -59,7 +60,7 @@ export interface ShopKit {
   freeShippingOverCents: number | null;
   categories: readonly KitCategory[];
   products: readonly KitProduct[];
-  flashSale: { title: string; titles: { ar: string; tr: string }; percent: number; hours: number; limit: number; sold: number; skus: readonly string[] };
+  flashSale: { title: string; titles: { ar: string; tr: string; fr: string }; percent: number; hours: number; limit: number; sold: number; skus: readonly string[] };
   coupon: { code: string; percent: number; minOrderCents: number };
   /** 224 Its products' names in Arabic and Turkish, by SKU (./product-names.ts); missing: English only. */
   productNames?: ProductNames;
@@ -120,13 +121,13 @@ export async function demoKitProducts(deps: EntryDeps, app: App, kit: ShopKit): 
   for (const main of kit.categories) {
     wanted.add(main.name);
     const found = categories.find((c) => c.name === main.name);
-    const mainId = found ? found.id : (await store.createCatalogCategory({ appId: app.id, name: main.name, names: { ...main.names }, now, ...marked })).id;
+    const mainId = found ? found.id : (await store.createCatalogCategory({ appId: app.id, name: main.name, names: withFrenchName(main.name, main.names), now, ...marked })).id;
     if (found && found.parentId) await store.setCatalogCategoryParent(app.id, found.id, null);
     categoryIds.set(main.name, mainId);
     for (const sub of main.subs) {
       wanted.add(sub.name);
       const had = categories.find((c) => c.name === sub.name);
-      const subId = had ? had.id : (await store.createCatalogCategory({ appId: app.id, name: sub.name, names: { ...sub.names }, parentId: mainId, now, ...marked })).id;
+      const subId = had ? had.id : (await store.createCatalogCategory({ appId: app.id, name: sub.name, names: withFrenchName(sub.name, sub.names), parentId: mainId, now, ...marked })).id;
       if (had && had.parentId !== mainId) await store.setCatalogCategoryParent(app.id, had.id, mainId);
       categoryIds.set(sub.name, subId);
     }

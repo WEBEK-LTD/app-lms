@@ -1,4 +1,4 @@
-import type { Lang } from "@/i18n/config";
+import type { CustomerLang } from "../i18n/customer-lang";
 import { minutesOf, timeOf, utcToLocal } from "../bookings/time";
 import type { DataStore } from "../data/store";
 import type {
@@ -182,7 +182,7 @@ export function runSummaryJson(run: SchoolBusRun, riders: readonly SchoolBusRide
 
 // Pushes
 
-const NEAR: Record<Lang, (name: string, stop: string, how: { meters: number; minutes: number }, byDistance: boolean) => Words> = {
+const NEAR: Record<CustomerLang, (name: string, stop: string, how: { meters: number; minutes: number }, byDistance: boolean) => Words> = {
   en: (name, stop, how, byDistance) => ({
     title: "The bus is near",
     body: byDistance ? `${name}'s bus is about ${distanceText(how.meters, "en")} from ${stop}.` : `${name}'s bus is about ${how.minutes} min from ${stop}.`,
@@ -195,28 +195,35 @@ const NEAR: Record<Lang, (name: string, stop: string, how: { meters: number; min
     title: "Servis yaklaştı",
     body: byDistance ? `${name} adlı öğrencinin servisi ${stop} durağına yaklaşık ${distanceText(how.meters, "tr")} uzakta.` : `${name} adlı öğrencinin servisi ${stop} durağına yaklaşık ${how.minutes} dk uzakta.`,
   }),
+  fr: (name, stop, how, byDistance) => ({
+    title: "Le bus approche",
+    body: byDistance ? `${name} : le bus est à environ ${distanceText(how.meters, "fr")} de l'arrêt ${stop}.` : `${name} : le bus est à environ ${how.minutes} min de l'arrêt ${stop}.`,
+  }),
 };
 
-function distanceText(meters: number, lang: Lang): string {
+function distanceText(meters: number, lang: CustomerLang): string {
   if (meters < 1000) return lang === "ar" ? `${Math.max(50, Math.round(meters / 50) * 50)} متر` : `${Math.max(50, Math.round(meters / 50) * 50)} m`;
   const km = (Math.round(meters / 100) / 10).toString();
+  if (lang === "fr") return `${km.replace(".", ",")} km`;
   return lang === "ar" ? `${km} كم` : `${km} km`;
 }
 
-const ON_OFF: Record<"boarded" | "off", Record<Lang, (name: string, where: string) => Words>> = {
+const ON_OFF: Record<"boarded" | "off", Record<CustomerLang, (name: string, where: string) => Words>> = {
   boarded: {
     en: (name, where) => ({ title: `${name} got on the bus`, body: `At ${where}.` }),
     ar: (name, where) => ({ title: `صعد ${name} إلى الحافلة`, body: `في ${where}.` }),
     tr: (name, where) => ({ title: `${name} servise bindi`, body: `${where} durağında.` }),
+    fr: (name, where) => ({ title: `${name} est dans le bus`, body: `Lieu : ${where}.` }),
   },
   off: {
     en: (name, where) => ({ title: `${name} got off the bus`, body: `At ${where}.` }),
     ar: (name, where) => ({ title: `نزل ${name} من الحافلة`, body: `في ${where}.` }),
     tr: (name, where) => ({ title: `${name} servisten indi`, body: `${where} durağında.` }),
+    fr: (name, where) => ({ title: `${name} a quitté le bus`, body: `Lieu : ${where}.` }),
   },
 };
 
-const SCHOOL_WORD: Record<Lang, string> = { en: "school", ar: "المدرسة", tr: "okul" };
+const SCHOOL_WORD: Record<CustomerLang, string> = { en: "school", ar: "المدرسة", tr: "okul", fr: "école" };
 
 async function safely(task: () => Promise<unknown>): Promise<void> {
   try {

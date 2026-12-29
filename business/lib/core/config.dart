@@ -40,12 +40,16 @@ class AppConfig {
   /// Push notifications; null when this build has no Firebase options.
   final FirebaseConfig? firebase;
 
-  /// A page of the website in the person's language (`/ar/…`, `/tr/…`).
+  /// A page of the website in the person's language (`/ar/…`, `/tr/…`);
+  /// the website has no French, so French opens the English page.
   String websitePage(String path, String language) {
-    final prefix = language == 'en' ? '' : '/$language';
+    final prefix = websiteLanguages.contains(language) ? '/$language' : '';
     if (path == '/') return prefix.isEmpty ? websiteUrl : '$websiteUrl$prefix';
     return '$websiteUrl$prefix$path';
   }
+
+  /// The website's languages beside English.
+  static const websiteLanguages = {'ar', 'tr'};
 
   static String _trim(String url) {
     var value = url.trim();

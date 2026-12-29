@@ -19,6 +19,7 @@ class LanguageScreen extends ConsumerWidget {
       ('en', 'English'),
       ('ar', 'العربية'),
       ('tr', 'Türkçe'),
+      ('fr', 'Français'),
     ];
     return Scaffold(
       appBar: AppBar(title: Text(l10n.language)),

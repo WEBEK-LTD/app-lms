@@ -23,16 +23,24 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 export function frenchWord(text: string): string | null {
   const own = text.trim();
   const english = templateForms().get(own);
-  return builtInText(own, FRENCH) ?? (english ? builtInText(english, FRENCH) : null);
+  return builtInText(own, FRENCH) ?? (english ? builtInText(english, FRENCH) : null) ?? linesOf(own, frenchWord);
+}
+
+/** Words written together, one a line (a quiz's answers), each in French; null when one of them isn't Yallapp's. */
+function linesOf(text: string, french: (line: string) => string | null): string | null {
+  if (!text.includes("\n")) return null;
+  const lines = text.split("\n").map((line) => (line.trim() ? french(line) : line));
+  return lines.includes(null) ? null : lines.join("\n");
 }
 
 /** The French of a text of Yallapp's in `lang` (its English beside it, when it has it); null for any other text. */
 export function frenchOf(text: string, lang: string, english?: string): string | null {
   const own = text.trim();
   if (!own) return null;
-  if (lang === "en") return builtInText(own, FRENCH);
+  if (lang === "en") return builtInText(own, FRENCH) ?? linesOf(own, (line) => builtInText(line, FRENCH));
   const source = english?.trim() || templateForms().get(own);
-  return source ? builtInText(source, FRENCH) : null;
+  if (source) return builtInText(source, FRENCH) ?? linesOf(source, (line) => builtInText(line, FRENCH));
+  return linesOf(own, frenchWord);
 }
 
 /** One object with its French beside its other translations, or as its text when French is the main language. */

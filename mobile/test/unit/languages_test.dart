@@ -12,24 +12,27 @@ Map<String, dynamic> arb(String code) =>
         as Map<String, dynamic>;
 
 void main() {
-  test('every English string has an Arabic and a Turkish translation', () {
-    final english = arb('en').keys.where((k) => !k.startsWith('@')).toSet();
-    for (final code in ['ar', 'tr']) {
-      final translated = arb(code).keys.where((k) => !k.startsWith('@'));
-      expect(
-        english.difference(translated.toSet()),
-        isEmpty,
-        reason: 'missing in $code',
-      );
-      for (final key in english) {
+  test(
+    'every English string has an Arabic, a Turkish and a French translation',
+    () {
+      final english = arb('en').keys.where((k) => !k.startsWith('@')).toSet();
+      for (final code in ['ar', 'tr', 'fr']) {
+        final translated = arb(code).keys.where((k) => !k.startsWith('@'));
         expect(
-          (arb(code)[key] as String).trim(),
-          isNotEmpty,
-          reason: '$code $key',
+          english.difference(translated.toSet()),
+          isEmpty,
+          reason: 'missing in $code',
         );
+        for (final key in english) {
+          expect(
+            (arb(code)[key] as String).trim(),
+            isNotEmpty,
+            reason: '$code $key',
+          );
+        }
       }
-    }
-  });
+    },
+  );
 
   test('plurals and placeholders format in every language', () {
     for (final code in supportedLanguages) {
@@ -48,18 +51,11 @@ void main() {
     expect(en.countryName('EG'), 'Egypt');
   });
 
-  test('304 the shops speak French, with French plurals', () {
+  test('304 the app speaks French, with French plurals', () {
     final fr = lookupAppLocalizations(const Locale('fr'));
     expect(fr.tabCart, 'Panier');
     expect(fr.bouquetStems(1), '1 tige');
     expect(fr.bouquetStems(12), '12 tiges');
-    // A string without its French yet is in English.
-    final french = arb('fr').keys.toSet();
-    final missing = arb('en').keys.firstWhere(
-      (k) => !k.startsWith('@') && !french.contains(k),
-      orElse: () => '',
-    );
-    if (missing.isNotEmpty) expect(arb('en')[missing], isNotEmpty);
   });
 
   test('language names are in their own language', () {
@@ -95,11 +91,10 @@ void main() {
         resolveLanguage(saved: null, device: ['tr'], languages: null),
         'tr',
       );
-      // 304 French has the shops' strings so far: not before the app's
-      // languages are known (Yallapp Courier never knows them).
+      // 304 Yallapp Courier, which has no server to say, in French too.
       expect(
         resolveLanguage(saved: null, device: ['fr'], languages: null),
-        'en',
+        'fr',
       );
       expect(
         resolveLanguage(saved: null, device: ['de'], languages: null),

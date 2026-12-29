@@ -556,6 +556,7 @@ export function demoSignInBlock(): LayoutBlock {
     translations: {
       ar: { html: `<p><strong>هذا تطبيق تجريبي.</strong> سجّل الدخول بالرقم \u2066${phone.replaceAll(" ", "\u00A0")}\u2069 والرمز ${DEMO_SIGN_IN.code}. يُحذف كل ما تضيفه بعد يوم.</p>` },
       tr: { html: `<p><strong>Bu bir demo uygulamasıdır.</strong> ${phone} numarası ve ${DEMO_SIGN_IN.code} koduyla giriş yapın. Eklediğiniz her şey bir gün sonra silinir.</p>` },
+      fr: { html: `<p><strong>Ceci est une appli de démonstration.</strong> Connectez-vous avec le ${phone} et le code ${DEMO_SIGN_IN.code}. Tout ce que vous ajoutez est supprimé au bout d'un jour.</p>` },
     },
   };
 }

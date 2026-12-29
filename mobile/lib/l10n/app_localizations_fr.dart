@@ -31,7 +31,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tabCart => 'Panier';
 
   @override
-  String get tabBook => 'Book';
+  String get tabBook => 'Réserver';
 
   @override
   String get tabAppointments => 'Rendez-vous';
@@ -60,13 +60,13 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count articles',
-      one: '1 article',
+      one: '$count article',
     );
     return '$_temp0';
   }
 
   @override
-  String get searchListingsHint => 'Place or reference';
+  String get searchListingsHint => 'Lieu ou référence';
 
   @override
   String get filters => 'Filtres';
@@ -77,7 +77,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Filtres, $count actifs',
-      one: 'Filtres, 1 actif',
+      one: 'Filtres, $count actif',
     );
     return '$_temp0';
   }
@@ -97,16 +97,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sortPriceHighLow => 'Prix décroissant';
 
   @override
-  String get sortLargest => 'Largest first';
+  String get sortLargest => 'Plus grandes surfaces';
 
   @override
   String get filterAll => 'Tout';
 
   @override
-  String get filterAny => 'Any';
+  String get filterAny => 'Indifférent';
 
   @override
-  String get forSale => 'For sale';
+  String get forSale => 'À vendre';
 
   @override
   String get forRent => 'À louer';
@@ -119,12 +119,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String pricePerMonth(String price) {
-    return '$price / month';
+    return '$price / mois';
   }
 
   @override
   String pricePerYear(String price) {
-    return '$price / year';
+    return '$price / an';
   }
 
   @override
@@ -134,7 +134,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String areaSquareFeet(String area) {
-    return '$area ft²';
+    return '$area pi²';
   }
 
   @override
@@ -142,8 +142,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count bedrooms',
-      one: '1 bedroom',
+      other: '$count chambres',
+      one: '$count chambre',
     );
     return '$_temp0';
   }
@@ -153,26 +153,26 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count bathrooms',
-      one: '1 bathroom',
+      other: '$count salles de bains',
+      one: '$count salle de bains',
     );
     return '$_temp0';
   }
 
   @override
-  String get loadingListings => 'Loading listings';
+  String get loadingListings => 'Chargement des annonces';
 
   @override
-  String get loadingMoreListings => 'Loading more listings';
+  String get loadingMoreListings => 'Chargement d\'autres annonces';
 
   @override
-  String get noListingsTitle => 'No listings found';
+  String get noListingsTitle => 'Aucune annonce trouvée';
 
   @override
-  String get noListingsMessage => 'Try other words or fewer filters.';
+  String get noListingsMessage => 'Essayez d\'autres mots ou moins de filtres.';
 
   @override
-  String get propertyType => 'Property type';
+  String get propertyType => 'Type de bien';
 
   @override
   String get city => 'Ville';
@@ -181,10 +181,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get district => 'Quartier';
 
   @override
-  String get priceRange => 'Price';
+  String get priceRange => 'Prix';
 
   @override
-  String get areaRange => 'Area';
+  String get areaRange => 'Surface';
 
   @override
   String get bedrooms => 'Chambres';
@@ -196,7 +196,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get minimum => 'Min';
 
   @override
-  String get maximum => 'Max';
+  String get maximum => 'Max.';
 
   @override
   String get reset => 'Réinitialiser';
@@ -205,27 +205,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String get showResults => 'Voir les résultats';
 
   @override
-  String get loadingListing => 'Loading listing';
+  String get loadingListing => 'Chargement de l\'annonce';
 
   @override
   String listingReference(String reference) {
-    return 'Ref. $reference';
+    return 'Réf. $reference';
   }
 
   @override
-  String get keyFacts => 'Key facts';
+  String get keyFacts => 'En bref';
 
   @override
-  String get factArea => 'Area';
+  String get factArea => 'Surface';
 
   @override
-  String get factFloor => 'Floor';
+  String get factFloor => 'Étage';
 
   @override
-  String get factYearBuilt => 'Year built';
+  String get factYearBuilt => 'Construction';
 
   @override
-  String get factFurnished => 'Furnished';
+  String get factFurnished => 'Meublé';
 
   @override
   String get yes => 'Oui';
@@ -240,16 +240,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get description => 'Description';
 
   @override
-  String get watchVideo => 'Watch the video';
+  String get watchVideo => 'Voir la vidéo';
 
   @override
   String get location => 'Emplacement';
 
   @override
-  String get openInMaps => 'Open in maps';
+  String get openInMaps => 'Ouvrir le plan';
 
   @override
-  String get contactOffice => 'Contact the office';
+  String get contactOffice => 'Contacter l\'agence';
 
   @override
   String get call => 'Appeler';
@@ -261,14 +261,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get email => 'E-mail';
 
   @override
-  String get similarListings => 'Similar listings';
+  String get similarListings => 'Annonces similaires';
 
   @override
-  String get messageOffice => 'Message the office';
+  String get messageOffice => 'Écrire à l\'agence';
 
   @override
   String inquiryTemplate(String title) {
-    return 'Hello, I am interested in \"$title\". Is it still available?';
+    return 'Bonjour, l\'annonce « $title » m\'intéresse. Est-ce toujours disponible ?';
   }
 
   @override
@@ -283,50 +283,50 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get saveToFavorites => 'Save to favorites';
+  String get saveToFavorites => 'Ajouter aux favoris';
 
   @override
-  String get removeFromFavorites => 'Remove from favorites';
+  String get removeFromFavorites => 'Retirer des favoris';
 
   @override
-  String get loadingFavorites => 'Loading favorites';
+  String get loadingFavorites => 'Chargement des favoris';
 
   @override
-  String get noFavoritesTitle => 'No favorites yet';
+  String get noFavoritesTitle => 'Aucun favori pour l\'instant';
 
   @override
   String get noFavoritesMessage =>
-      'Tap the heart on a listing to save it here.';
+      'Touchez le cœur d\'une annonce pour l\'enregistrer ici.';
 
   @override
-  String get browseListings => 'Browse listings';
+  String get browseListings => 'Voir les annonces';
 
   @override
-  String get favoritesSignInTitle => 'Save the homes you like';
+  String get favoritesSignInTitle => 'Gardez les biens qui vous plaisent';
 
   @override
   String get favoritesSignInMessage =>
-      'Sign in to keep your favorites on all your devices.';
+      'Connectez-vous pour retrouver vos favoris sur tous vos appareils.';
 
   @override
-  String get messagesSignInTitle => 'Talk to the office';
+  String get messagesSignInTitle => 'Parlez à l\'agence';
 
   @override
   String get messagesSignInMessage =>
-      'Sign in to message the office about a listing.';
+      'Connectez-vous pour écrire à l\'agence au sujet d\'une annonce.';
 
   @override
   String get signIn => 'Se connecter';
 
   @override
-  String get loadingMessages => 'Loading messages';
+  String get loadingMessages => 'Chargement des messages';
 
   @override
-  String get noMessagesTitle => 'No messages yet';
+  String get noMessagesTitle => 'Aucun message pour l\'instant';
 
   @override
   String get noMessagesMessage =>
-      'Questions you send about a listing show up here.';
+      'Vos questions sur les annonces apparaissent ici.';
 
   @override
   String unreadMessages(int count) {
@@ -334,7 +334,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count messages non lus',
-      one: '1 message non lu',
+      one: '$count message non lu',
     );
     return '$_temp0';
   }
@@ -346,11 +346,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String messageFromOffice(String text) {
-    return 'Office: $text';
+    return 'Agence : $text';
   }
 
   @override
-  String get conversationClosed => 'This conversation is closed.';
+  String get conversationClosed => 'Cette conversation est close.';
 
   @override
   String get progress => 'Progression';
@@ -712,7 +712,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Vous pouvez utiliser $count appareils avec ce compte.',
-      one: 'Vous pouvez utiliser 1 appareil avec ce compte.',
+      one: 'Vous pouvez utiliser $count appareil avec ce compte.',
     );
     return '$_temp0';
   }
@@ -727,7 +727,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count appareils',
-      one: '1 appareil',
+      one: '$count appareil',
     );
     return '$_temp0';
   }
@@ -1161,16 +1161,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get createAccount => 'Créer un compte';
 
   @override
-  String get loadingHome => 'Loading home';
+  String get loadingHome => 'Chargement de l\'accueil';
 
   @override
-  String get goodMorning => 'Good morning';
+  String get goodMorning => 'Bonjour';
 
   @override
-  String get goodAfternoon => 'Good afternoon';
+  String get goodAfternoon => 'Bon après-midi';
 
   @override
-  String get goodEvening => 'Good evening';
+  String get goodEvening => 'Bonsoir';
 
   @override
   String get continueLearning => 'Reprendre l\'apprentissage';
@@ -1190,7 +1190,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Notifications, $count non lues',
-      one: 'Notifications, 1 non lue',
+      one: 'Notifications, $count non lue',
     );
     return '$_temp0';
   }
@@ -1199,31 +1199,31 @@ class AppLocalizationsFr extends AppLocalizations {
   String get announcement => 'Annonce';
 
   @override
-  String get searchForCourse => 'Search for a course';
+  String get searchForCourse => 'Rechercher un cours';
 
   @override
   String get welcomeBack => 'Bon retour,';
 
   @override
-  String get whatToLearn => 'What do you want to learn?';
+  String get whatToLearn => 'Que voulez-vous apprendre ?';
 
   @override
-  String get forYou => 'For you';
+  String get forYou => 'Pour vous';
 
   @override
-  String get newCourses => 'New';
+  String get newCourses => 'Nouveautés';
 
   @override
   String get learn => 'Apprendre';
 
   @override
-  String get searchCourses => 'Search courses';
+  String get searchCourses => 'Rechercher des cours';
 
   @override
-  String get newCoursesShowHere => 'New courses will show up here.';
+  String get newCoursesShowHere => 'Les nouveaux cours apparaîtront ici.';
 
   @override
-  String get noCoursesYet => 'No courses yet';
+  String get noCoursesYet => 'Aucun cours pour l\'instant';
 
   @override
   String courseCount(int count) {
@@ -1231,7 +1231,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count cours',
-      one: '1 cours',
+      one: '$count cours',
     );
     return '$_temp0';
   }
@@ -1242,7 +1242,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count leçons',
-      one: '1 leçon',
+      one: '$count leçon',
     );
     return '$_temp0';
   }
@@ -1253,7 +1253,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count questions',
-      one: '1 question',
+      one: '$count question',
     );
     return '$_temp0';
   }
@@ -1264,7 +1264,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count réponses',
-      one: '1 réponse',
+      one: '$count réponse',
     );
     return '$_temp0';
   }
@@ -1275,7 +1275,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count notes',
-      one: '1 note',
+      one: '$count note',
     );
     return '$_temp0';
   }
@@ -1286,7 +1286,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count avis',
-      one: '1 avis',
+      one: '$count avis',
     );
     return '$_temp0';
   }
@@ -1296,8 +1296,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count stars',
-      one: '1 star',
+      other: '$count étoiles',
+      one: '$count étoile',
     );
     return '$_temp0';
   }
@@ -1307,41 +1307,41 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String ratedOutOf5(String rating) {
-    return 'Rated $rating of 5';
+    return 'Note : $rating sur 5';
   }
 
   @override
   String continueCourseLabel(String title, int percent) {
-    return 'Continue $title, $percent% complete';
+    return 'Continuer $title, $percent % terminé';
   }
 
   @override
   String continueCourseNextLabel(String title, int percent, String next) {
-    return 'Continue $title, $percent% complete, next: $next';
+    return 'Continuer $title, $percent % terminé, à suivre : $next';
   }
 
   @override
   String lessonsDone(int done, int total) {
-    return '$done of $total lessons';
+    return '$done leçons sur $total';
   }
 
   @override
   String get continueAction => 'Continuer';
 
   @override
-  String get sortPopular => 'Popular';
+  String get sortPopular => 'Populaires';
 
   @override
-  String get sortAtoZ => 'A to Z';
+  String get sortAtoZ => 'De A à Z';
 
   @override
-  String get allCourses => 'All courses';
+  String get allCourses => 'Tous les cours';
 
   @override
-  String get searchCoursesHint => 'Course or instructor name';
+  String get searchCoursesHint => 'Cours ou formateur';
 
   @override
-  String get filtersAndSorting => 'Filters and sorting';
+  String get filtersAndSorting => 'Filtres et tri';
 
   @override
   String get paid => 'Payé';
@@ -1352,43 +1352,44 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get noCoursesFound => 'No courses found';
+  String get noCoursesFound => 'Aucun cours trouvé';
 
   @override
   String get noCoursesFoundFiltered =>
-      'Try a different search or clear the filters.';
+      'Essayez une autre recherche ou effacez les filtres.';
 
   @override
   String get noCoursesPublished =>
-      'Courses will show up here when they are published.';
+      'Les cours apparaîtront ici dès leur publication.';
 
   @override
   String get clearFilters => 'Effacer les filtres';
 
   @override
-  String get loadMoreFailed => 'Couldn\'t load more. Try again';
+  String get loadMoreFailed => 'Échec du chargement. Réessayez';
 
   @override
-  String get loadingMoreCourses => 'Loading more courses';
+  String get loadingMoreCourses => 'Chargement d\'autres cours';
 
   @override
-  String get sortByTitle => 'Sort by';
+  String get sortByTitle => 'Trier par';
 
   @override
   String get category => 'Catégorie';
 
   @override
-  String get categoriesFailed => 'Categories couldn\'t be loaded.';
+  String get categoriesFailed => 'Impossible de charger les catégories.';
 
   @override
-  String get showCourses => 'Show courses';
+  String get showCourses => 'Voir les cours';
 
   @override
-  String get enrollToOpen => 'Enroll in this course to open this item.';
+  String get enrollToOpen =>
+      'Inscrivez-vous à ce cours pour ouvrir cet élément.';
 
   @override
   String get assignmentsOnWebsite =>
-      'Assignments and live classes are on the website for now.';
+      'Les travaux à rendre et les cours en direct sont sur le site pour l\'instant.';
 
   @override
   String get enrolledMessage =>
@@ -1401,7 +1402,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get checkoutFailed => 'Impossible d\'ouvrir la page de paiement.';
 
   @override
-  String get loadingCourse => 'Loading course';
+  String get loadingCourse => 'Chargement du cours';
 
   @override
   String get overview => 'Aperçu';
@@ -1413,7 +1414,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reviews => 'Avis';
 
   @override
-  String get questionsAndAnswers => 'Q&A';
+  String get questionsAndAnswers => 'Q/R';
 
   @override
   String get removeFromWishlist => 'Retirer des favoris';
@@ -1428,22 +1429,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get instructor => 'Formateur';
 
   @override
-  String get noDescription => 'No description yet.';
+  String get noDescription => 'Pas encore de description.';
 
   @override
-  String get aboutInstructor => 'About the instructor';
+  String get aboutInstructor => 'Le formateur';
 
   @override
-  String get courseLearn => 'What you\'ll learn';
+  String get courseLearn => 'Ce que vous apprendrez';
 
   @override
-  String get courseRequirements => 'Requirements';
+  String get courseRequirements => 'Prérequis';
 
   @override
-  String get courseAudience => 'Who this course is for';
+  String get courseAudience => 'À qui s\'adresse ce cours';
 
   @override
-  String get courseIncludes => 'This course includes';
+  String get courseIncludes => 'Ce cours comprend';
 
   @override
   String studentCount(int count) {
@@ -1451,78 +1452,78 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count étudiants',
-      one: '1 étudiant',
+      one: '$count étudiant',
     );
     return '$_temp0';
   }
 
   @override
-  String get curriculumEmpty => 'The curriculum will appear here.';
+  String get curriculumEmpty => 'Le programme apparaîtra ici.';
 
   @override
-  String get loadingCurriculum => 'Loading curriculum';
+  String get loadingCurriculum => 'Chargement du programme';
 
   @override
-  String get freePreviewLower => 'free preview';
+  String get freePreviewLower => 'aperçu gratuit';
 
   @override
-  String get lockedLower => 'locked';
+  String get lockedLower => 'verrouillé';
 
   @override
-  String get completedLower => 'completed';
+  String get completedLower => 'terminé';
 
   @override
-  String get freePreview => 'Free preview';
+  String get freePreview => 'Aperçu gratuit';
 
   @override
-  String get enrollForFree => 'Enroll for free';
+  String get enrollForFree => 'S\'inscrire gratuitement';
 
   @override
-  String get enrollNow => 'Enroll now';
+  String get enrollNow => 'S\'inscrire';
 
   @override
-  String get coursePrice => 'Course price';
+  String get coursePrice => 'Prix du cours';
 
   @override
   String get askQuestion => 'Poser une question';
 
   @override
-  String get askQuestionHint => 'What would you like to ask about this course?';
+  String get askQuestionHint => 'Quelle est votre question sur ce cours ?';
 
   @override
-  String get sendQuestion => 'Send question';
+  String get sendQuestion => 'Envoyer la question';
 
   @override
-  String get loadingQuestions => 'Loading questions';
+  String get loadingQuestions => 'Chargement des questions';
 
   @override
-  String get noQuestionsTitle => 'No questions yet';
+  String get noQuestionsTitle => 'Aucune question pour l\'instant';
 
   @override
   String get noQuestionsMessage =>
-      'Ask the instructor anything about this course.';
+      'Posez vos questions sur ce cours au formateur.';
 
   @override
-  String get loadingEllipsis => 'Loading…';
+  String get loadingEllipsis => 'Chargement…';
 
   @override
-  String get showMoreQuestions => 'Show more questions';
+  String get showMoreQuestions => 'Plus de questions';
 
   @override
-  String get noAnswersYet => 'No answers yet';
+  String get noAnswersYet => 'Pas encore de réponse';
 
   @override
-  String get writeReply => 'Write a reply';
+  String get writeReply => 'Écrire une réponse';
 
   @override
-  String get sendReply => 'Send reply';
+  String get sendReply => 'Envoyer la réponse';
 
   @override
   String get answerNotification =>
-      'You\'ll get a notification when the instructor answers.';
+      'Vous recevrez une notification quand le formateur répondra.';
 
   @override
-  String get loadingQuestion => 'Loading question';
+  String get loadingQuestion => 'Chargement de la question';
 
   @override
   String get writeReview => 'Donner un avis';
@@ -1542,7 +1543,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reviewPending =>
-      'Thanks! Your review will appear once the academy approves it.';
+      'Merci ! Votre avis apparaîtra dès que l\'académie l\'aura approuvé.';
 
   @override
   String get reviewThanks => 'Merci pour votre avis !';
@@ -1552,30 +1553,31 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noReviewsBeFirst =>
-      'No reviews yet. Be the first to share what you think.';
+      'Aucun avis pour l\'instant. Donnez le vôtre en premier.';
 
   @override
   String get noReviews => 'Aucun avis pour le moment.';
 
   @override
-  String get showMoreReviews => 'Show more reviews';
+  String get showMoreReviews => 'Plus d\'avis';
 
   @override
   String starsCount(int stars, int count) {
-    return '$stars stars: $count';
+    return '$stars étoiles : $count';
   }
 
   @override
-  String get reviewAwaitingApproval => 'Waiting for the academy to approve it.';
+  String get reviewAwaitingApproval =>
+      'En attente de l\'approbation de l\'académie.';
 
   @override
   String personYou(String name) {
-    return '$name (you)';
+    return '$name (vous)';
   }
 
   @override
   String ratingOutOf5(String rating) {
-    return '$rating out of 5';
+    return '$rating sur 5';
   }
 
   @override
@@ -1585,29 +1587,29 @@ class AppLocalizationsFr extends AppLocalizations {
   String get completed => 'Terminé';
 
   @override
-  String get noCoursesInProgress => 'No courses in progress';
+  String get noCoursesInProgress => 'Aucun cours en cours';
 
   @override
-  String get noCompletedCourses => 'No completed courses yet';
+  String get noCompletedCourses => 'Aucun cours terminé';
 
   @override
   String get noCoursesInProgressMessage =>
-      'Courses you enroll in will show up here.';
+      'Les cours auxquels vous vous inscrivez apparaîtront ici.';
 
   @override
-  String get noCompletedCoursesMessage => 'Finish a course to see it here.';
+  String get noCompletedCoursesMessage => 'Terminez un cours pour le voir ici.';
 
   @override
   String get browseCourses => 'Parcourir les cours';
 
   @override
   String courseProgressLabel(String title, int percent) {
-    return '$title, $percent% complete';
+    return '$title, $percent % terminé';
   }
 
   @override
   String courseProgressNextLabel(String title, int percent, String next) {
-    return '$title, $percent% complete, next: $next';
+    return '$title, $percent % terminé, à suivre : $next';
   }
 
   @override
@@ -1623,43 +1625,44 @@ class AppLocalizationsFr extends AppLocalizations {
       'Touchez le cœur d\'un produit pour le garder ici.';
 
   @override
-  String get courseComplete => 'Course complete. Well done!';
+  String get courseComplete => 'Cours terminé. Bravo !';
 
   @override
   String lessonComplete(int percent) {
-    return 'Lesson complete · $percent% of the course done';
+    return 'Leçon terminée · $percent % du cours effectué';
   }
 
   @override
-  String get keepWatching => 'Keep watching';
+  String get keepWatching => 'Continuer la vidéo';
 
   @override
   String get watchMore =>
-      'Watch more of the video before marking this lesson complete.';
+      'Regardez davantage la vidéo avant de marquer la leçon comme terminée.';
 
   @override
   String watchAtLeast(int percent) {
-    return 'Watch at least $percent% of the video before marking this lesson complete.';
+    return 'Regardez au moins $percent % de la vidéo avant de marquer la leçon comme terminée.';
   }
 
   @override
   String get ok => 'OK';
 
   @override
-  String get loadingLesson => 'Loading lesson';
+  String get loadingLesson => 'Chargement de la leçon';
 
   @override
-  String get lessonLocked => 'This lesson is locked';
+  String get lessonLocked => 'Cette leçon est verrouillée';
 
   @override
-  String get lessonLockedEnroll => 'Enroll in the course to open this lesson.';
+  String get lessonLockedEnroll =>
+      'Inscrivez-vous au cours pour ouvrir cette leçon.';
 
   @override
-  String get lessonLockedSignIn => 'Sign in to open this lesson.';
+  String get lessonLockedSignIn => 'Connectez-vous pour ouvrir cette leçon.';
 
   @override
   String lessonPosition(int index, int total) {
-    return 'Lesson $index of $total';
+    return 'Leçon $index sur $total';
   }
 
   @override
@@ -1675,22 +1678,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get attachments => 'Pièces jointes';
 
   @override
-  String get noAttachments => 'This lesson has no attachments.';
+  String get noAttachments => 'Cette leçon n\'a pas de pièces jointes.';
 
   @override
-  String get previousLesson => 'Previous lesson';
+  String get previousLesson => 'Leçon précédente';
 
   @override
-  String get signInToTrack => 'Sign in to track progress';
+  String get signInToTrack => 'Connectez-vous pour suivre vos progrès';
 
   @override
-  String get markComplete => 'Mark complete';
+  String get markComplete => 'Marquer terminée';
 
   @override
-  String get nextLesson => 'Next lesson';
+  String get nextLesson => 'Leçon suivante';
 
   @override
-  String get playingNow => 'playing now';
+  String get playingNow => 'en cours de lecture';
 
   @override
   String sizeBytes(int size) {
@@ -1699,26 +1702,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String sizeKilobytes(String size) {
-    return '$size KB';
+    return '$size Ko';
   }
 
   @override
   String sizeMegabytes(String size) {
-    return '$size MB';
+    return '$size Mo';
   }
 
   @override
-  String get videoFailed => 'The video couldn\'t be played.';
+  String get videoFailed => 'Impossible de lire la vidéo.';
 
   @override
-  String get loadingVideo => 'Loading video';
+  String get loadingVideo => 'Chargement de la vidéo';
 
   @override
   String get screenRecording =>
-      'Screen recording is on. Stop recording to keep watching.';
+      'L\'enregistrement d\'écran est activé. Arrêtez-le pour continuer à regarder.';
 
   @override
-  String get videoUnavailable => 'This video isn\'t available.';
+  String get videoUnavailable => 'Cette vidéo n\'est pas disponible.';
 
   @override
   String get pause => 'Pause';
@@ -1727,71 +1730,71 @@ class AppLocalizationsFr extends AppLocalizations {
   String get play => 'Lire';
 
   @override
-  String get playAgain => 'Play again';
+  String get playAgain => 'Revoir';
 
   @override
   String positionOf(String position, String duration) {
-    return '$position of $duration';
+    return '$position sur $duration';
   }
 
   @override
   String playbackSpeedIs(String speed) {
-    return 'Playback speed $speed';
+    return 'Vitesse de lecture $speed';
   }
 
   @override
-  String get exitFullScreen => 'Exit full screen';
+  String get exitFullScreen => 'Quitter le plein écran';
 
   @override
-  String get fullScreen => 'Full screen';
+  String get fullScreen => 'Plein écran';
 
   @override
-  String get back10Seconds => 'Back 10 seconds';
+  String get back10Seconds => 'Reculer de 10 secondes';
 
   @override
-  String get forward10Seconds => 'Forward 10 seconds';
+  String get forward10Seconds => 'Avancer de 10 secondes';
 
   @override
-  String get captionsTurnOn => 'Turn captions on';
+  String get captionsTurnOn => 'Activer les sous-titres';
 
   @override
-  String get captionsTurnOff => 'Turn captions off';
+  String get captionsTurnOff => 'Désactiver les sous-titres';
 
   @override
   String get videoQuality => 'Qualité vidéo';
 
   @override
-  String get loadingEmbed => 'Loading embedded content';
+  String get loadingEmbed => 'Chargement du contenu intégré';
 
   @override
   String embedFrom(String host) {
-    return 'Embedded content from $host';
+    return 'Contenu intégré de $host';
   }
 
   @override
-  String get openFullScreen => 'Open full screen';
+  String get openFullScreen => 'Ouvrir en plein écran';
 
   @override
   String get interactive => 'Interactif';
 
   @override
-  String get embeddedContent => 'Embedded content';
+  String get embeddedContent => 'Contenu intégré';
 
   @override
-  String get opensFullScreen => 'This content opens in full screen.';
+  String get opensFullScreen => 'Ce contenu s\'ouvre en plein écran.';
 
   @override
   String get open => 'Ouvrir';
 
   @override
-  String get rotateScreen => 'Rotate screen';
+  String get rotateScreen => 'Pivoter l\'écran';
 
   @override
   String get code => 'code';
 
   @override
   String codeIn(String language) {
-    return 'Code in $language';
+    return 'Code en $language';
   }
 
   @override
@@ -1804,21 +1807,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get copy => 'Copier';
 
   @override
-  String get answerTrue => 'True';
+  String get answerTrue => 'Vrai';
 
   @override
-  String get answerFalse => 'False';
+  String get answerFalse => 'Faux';
 
   @override
-  String get submitQuizTitle => 'Submit the quiz?';
+  String get submitQuizTitle => 'Envoyer le quiz ?';
 
   @override
   String unansweredQuestions(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count questions have no answer yet.',
-      one: '1 question has no answer yet.',
+      other: '$count questions sont encore sans réponse.',
+      one: '$count question est encore sans réponse.',
     );
     return '$_temp0';
   }
@@ -1827,57 +1830,57 @@ class AppLocalizationsFr extends AppLocalizations {
   String get submit => 'Envoyer';
 
   @override
-  String get timeUp => 'Time\'s up. Your answers were submitted.';
+  String get timeUp => 'Temps écoulé. Vos réponses ont été envoyées.';
 
   @override
-  String get leaveQuizTitle => 'Leave the quiz?';
+  String get leaveQuizTitle => 'Quitter le quiz ?';
 
   @override
-  String get leaveQuizMessage => 'Your answers won\'t be submitted.';
+  String get leaveQuizMessage => 'Vos réponses ne seront pas envoyées.';
 
   @override
   String get leave => 'Quitter';
 
   @override
-  String get closeQuiz => 'Close quiz';
+  String get closeQuiz => 'Fermer le quiz';
 
   @override
-  String get loadingQuiz => 'Loading quiz';
+  String get loadingQuiz => 'Chargement du quiz';
 
   @override
   String timeLeft(String time) {
-    return 'Time left $time';
+    return 'Temps restant $time';
   }
 
   @override
-  String get quizNoQuestions => 'This quiz has no questions yet';
+  String get quizNoQuestions => 'Ce quiz n\'a pas encore de questions';
 
   @override
   String questionPosition(int index, int total) {
-    return 'Question $index of $total';
+    return 'Question $index sur $total';
   }
 
   @override
   String get previous => 'Précédent';
 
   @override
-  String get submitQuiz => 'Submit quiz';
+  String get submitQuiz => 'Envoyer le quiz';
 
   @override
-  String get nextQuestion => 'Next question';
+  String get nextQuestion => 'Question suivante';
 
   @override
   String timeLimit(String duration) {
-    return '$duration time limit';
+    return 'Durée limitée à $duration';
   }
 
   @override
   String passMark(int percent) {
-    return 'Pass mark $percent%';
+    return 'Seuil de réussite $percent %';
   }
 
   @override
-  String get unlimitedAttempts => 'Unlimited attempts';
+  String get unlimitedAttempts => 'Essais illimités';
 
   @override
   String attemptsUsed(int used, int allowed) {
@@ -1888,53 +1891,53 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lastResult => 'Dernier résultat';
 
   @override
-  String get startQuiz => 'Start quiz';
+  String get startQuiz => 'Commencer le quiz';
 
   @override
-  String get startNewAttempt => 'Start a new attempt';
+  String get startNewAttempt => 'Nouvel essai';
 
   @override
-  String get noAttemptsLeft => 'You\'ve used all your attempts for this quiz.';
+  String get noAttemptsLeft =>
+      'Vous avez utilisé tous vos essais pour ce quiz.';
 
   @override
-  String get youPassed => 'You passed';
+  String get youPassed => 'Quiz réussi';
 
   @override
-  String get notPassedThisTime => 'Not passed this time';
+  String get notPassedThisTime => 'Pas réussi cette fois';
 
   @override
-  String get submittedForReview => 'Submitted for review';
+  String get submittedForReview => 'Envoyé pour correction';
 
   @override
   String yourScore(String score) {
-    return 'Your score: $score%';
+    return 'Votre score : $score %';
   }
 
   @override
   String passMarkColon(int percent) {
-    return 'Pass mark: $percent%';
+    return 'Seuil de réussite : $percent %';
   }
 
   @override
-  String get instructorWillReview =>
-      'Your instructor will review your answers.';
+  String get instructorWillReview => 'Votre formateur corrigera vos réponses.';
 
   @override
-  String get backToCourse => 'Back to the course';
+  String get backToCourse => 'Retour au cours';
 
   @override
   String get questionNotSupported =>
-      'This question can\'t be shown in the app.';
+      'Cette question ne peut pas s\'afficher dans l\'application.';
 
   @override
   String get answerBelow =>
-      'Answer below. Your answer is saved when you move on.';
+      'Répondez ci-dessous. Votre réponse est enregistrée quand vous passez à la suite.';
 
   @override
-  String get chooseAll => 'Choose all that apply';
+  String get chooseAll => 'Choisissez toutes les bonnes réponses';
 
   @override
-  String get chooseOne => 'Choose one answer';
+  String get chooseOne => 'Choisissez une réponse';
 
   @override
   String get quiz => 'Quiz';
@@ -2029,7 +2032,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Panier, $count articles',
-      one: 'Panier, 1 article',
+      one: 'Panier, $count article',
     );
     return '$_temp0';
   }
@@ -2189,35 +2192,36 @@ class AppLocalizationsFr extends AppLocalizations {
   String get loadingAppointment => 'Chargement du rendez-vous';
 
   @override
-  String get cancelling => 'Cancelling';
+  String get cancelling => 'Annulation';
 
   @override
   String withStaff(String name) {
-    return 'With $name';
+    return 'Avec $name';
   }
 
   @override
   String withStaffLower(String name) {
-    return 'with $name';
+    return 'avec $name';
   }
 
   @override
-  String get contactToChange => 'To change or cancel it, please contact us.';
+  String get contactToChange => 'Pour modifier ou annuler, contactez-nous.';
 
   @override
   String get tooLateToCancel =>
-      'It\'s too late to cancel in the app. To change it, please contact us.';
+      'Il est trop tard pour annuler dans l\'application. Pour modifier, contactez-nous.';
 
   @override
   String cancelUpTo(String duration) {
-    return 'You can cancel up to $duration before it starts.';
+    return 'Annulation possible jusqu\'à $duration avant le début.';
   }
 
   @override
-  String get gettingReady => 'Getting ready';
+  String get gettingReady => 'Préparation';
 
   @override
-  String get servicesSoon => 'Services you can book will show up here soon.';
+  String get servicesSoon =>
+      'Les prestations à réserver apparaîtront bientôt ici.';
 
   @override
   String get nextAppointment => 'Votre prochain rendez-vous';
@@ -2229,52 +2233,53 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ourTeam => 'Notre équipe';
 
   @override
-  String get loadingService => 'Loading service';
+  String get loadingService => 'Chargement de la prestation';
 
   @override
   String get appointmentBooked => 'Votre rendez-vous est réservé.';
 
   @override
   String get slotTaken =>
-      'This time was just taken. Please choose another one.';
+      'Cet horaire vient d\'être pris. Choisissez-en un autre.';
 
   @override
   String get withTitle => 'Avec';
 
   @override
-  String get chooseTime => 'Choose a time';
+  String get chooseTime => 'Choisir une heure';
 
   @override
-  String get findingTimes => 'Finding free times';
+  String get findingTimes => 'Recherche des créneaux libres';
 
   @override
   String bookSlot(String time) {
-    return 'Book $time';
+    return 'Réserver $time';
   }
 
   @override
   String dayAtTime(String day, String time) {
-    return '$day at $time';
+    return '$day à $time';
   }
 
   @override
-  String get noTimesThisWeek => 'No free times this week';
+  String get noTimesThisWeek => 'Aucun créneau cette semaine';
 
   @override
-  String get tryAnotherWeek => 'Try another week, or anyone available.';
+  String get tryAnotherWeek =>
+      'Essayez une autre semaine, ou toute personne disponible.';
 
   @override
-  String get nextWeek => 'Next week';
+  String get nextWeek => 'Semaine suivante';
 
   @override
-  String get previousWeek => 'Previous week';
+  String get previousWeek => 'Semaine précédente';
 
   @override
-  String get noTimesThisDay => 'No free times on this day.';
+  String get noTimesThisDay => 'Aucun créneau libre ce jour-là.';
 
   @override
   String timesIn(String zone) {
-    return 'Times are in $zone time.';
+    return 'Heures affichées : fuseau $zone.';
   }
 
   @override
@@ -2285,14 +2290,14 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count free times',
-      one: '1 free time',
+      other: '$count créneaux libres',
+      one: '$count créneau libre',
     );
     return '$_temp0';
   }
 
   @override
-  String get noFreeTimes => 'no free times';
+  String get noFreeTimes => 'aucun créneau libre';
 
   @override
   String get confirmYourBooking => 'Confirmez votre réservation';
@@ -2304,25 +2309,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noteForBusiness => 'Note pour l\'établissement (facultatif)';
 
   @override
-  String get confirmBooking => 'Confirm booking';
+  String get confirmBooking => 'Confirmer le rendez-vous';
 
   @override
-  String get loadingServices => 'Loading services';
+  String get loadingServices => 'Chargement des prestations';
 
   @override
-  String get noServicesYet => 'No services yet';
+  String get noServicesYet => 'Aucune prestation pour l\'instant';
 
   @override
-  String get noMatches => 'No matches';
+  String get noMatches => 'Aucun résultat';
 
   @override
-  String get servicesShowHere => 'Services you can book will show up here.';
+  String get servicesShowHere => 'Les prestations à réserver apparaîtront ici.';
 
   @override
-  String get tryAnotherWord => 'Try another word.';
+  String get tryAnotherWord => 'Essayez un autre mot.';
 
   @override
-  String get searchServices => 'Search services';
+  String get searchServices => 'Rechercher des prestations';
 
   @override
   String get previewTitle => 'Aperçu de l\'appli';
@@ -2454,51 +2459,51 @@ class AppLocalizationsFr extends AppLocalizations {
   String get clinicConfirmVisit => 'Confirmez votre consultation';
 
   @override
-  String get intakeTitle => 'A few questions';
+  String get intakeTitle => 'Quelques questions';
 
   @override
   String intakeIntro(String business) {
-    return 'Answer these before you book. Only you and $business see your answers.';
+    return 'Répondez avant de réserver. Seuls vous et $business voyez vos réponses.';
   }
 
   @override
-  String get intakeOptional => 'Optional';
+  String get intakeOptional => 'Facultatif';
 
   @override
-  String get intakeRequired => 'Please answer this.';
+  String get intakeRequired => 'Répondez à cette question.';
 
   @override
-  String get intakeChooseOne => 'Please choose one.';
+  String get intakeChooseOne => 'Choisissez une option.';
 
   @override
   String intakeTooLong(int max) {
-    return 'Please use at most $max characters.';
+    return '$max caractères au maximum.';
   }
 
   @override
-  String get intakeChooseDate => 'Choose a date';
+  String get intakeChooseDate => 'Choisir une date';
 
   @override
-  String get yourAnswers => 'Your answers';
+  String get yourAnswers => 'Vos réponses';
 
   @override
   String answersPrivate(String business) {
-    return 'Only you and $business see these answers.';
+    return 'Seuls vous et $business voyez ces réponses.';
   }
 
   @override
-  String get staffSpecialties => 'Specialties';
+  String get staffSpecialties => 'Spécialités';
 
   @override
-  String get staffLanguages => 'Languages';
+  String get staffLanguages => 'Langues';
 
   @override
   String staffAbout(String name) {
-    return 'About $name';
+    return 'À propos de $name';
   }
 
   @override
-  String get staffViewProfile => 'View profile';
+  String get staffViewProfile => 'Voir le profil';
 
   @override
   String get tabLatest => 'Récents';
@@ -2507,57 +2512,59 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tabSaved => 'Enregistrés';
 
   @override
-  String get newsTopStories => 'Top stories';
+  String get newsTopStories => 'À la une';
 
   @override
-  String get newsLatest => 'Latest';
+  String get newsLatest => 'Récents';
 
   @override
-  String get newsAll => 'All';
+  String get newsAll => 'Tout';
 
   @override
-  String get newsSearchHint => 'Search articles';
+  String get newsSearchHint => 'Rechercher des articles';
 
   @override
-  String get loadingArticles => 'Loading articles';
+  String get loadingArticles => 'Chargement des articles';
 
   @override
-  String get noArticlesTitle => 'No articles yet';
+  String get noArticlesTitle => 'Aucun article pour l\'instant';
 
   @override
-  String get noArticlesMessage => 'New articles will show here.';
+  String get noArticlesMessage => 'Les nouveaux articles apparaîtront ici.';
 
   @override
-  String get noArticlesFoundTitle => 'No articles found';
+  String get noArticlesFoundTitle => 'Aucun article trouvé';
 
   @override
-  String get noArticlesFoundMessage => 'Try other words or another section.';
+  String get noArticlesFoundMessage =>
+      'Essayez d\'autres mots ou une autre rubrique.';
 
   @override
-  String get noSavedTitle => 'No saved articles';
+  String get noSavedTitle => 'Aucun article enregistré';
 
   @override
   String get noSavedMessage =>
-      'Tap the bookmark on an article to keep it here and read it later, even without a connection.';
+      'Touchez le signet d\'un article pour le garder ici et le lire plus tard, même sans connexion.';
 
   @override
-  String get browseArticles => 'Browse articles';
+  String get browseArticles => 'Voir les articles';
 
   @override
-  String get articleSave => 'Save article';
+  String get articleSave => 'Enregistrer l\'article';
 
   @override
-  String get articleUnsave => 'Remove from saved';
+  String get articleUnsave => 'Retirer des enregistrés';
 
   @override
-  String get articleSavedMessage => 'Saved. Find it under Saved.';
+  String get articleSavedMessage =>
+      'Enregistré. Retrouvez-le dans Enregistrés.';
 
   @override
-  String get articleShare => 'Share';
+  String get articleShare => 'Partager';
 
   @override
   String articleBy(String author) {
-    return 'By $author';
+    return 'Par $author';
   }
 
   @override
@@ -2780,23 +2787,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classesTitle => 'Cours';
 
   @override
-  String get classesLoading => 'Loading classes';
+  String get classesLoading => 'Chargement des cours';
 
   @override
-  String get classesNone => 'No classes this day';
+  String get classesNone => 'Aucun cours ce jour-là';
 
   @override
-  String get classesNoneMessage => 'Pick another day to see its classes.';
+  String get classesNoneMessage =>
+      'Choisissez un autre jour pour voir ses cours.';
 
   @override
-  String get classesNextClass => 'See the next class';
+  String get classesNextClass => 'Voir le prochain cours';
 
   @override
-  String get classesNoTimetable => 'No classes yet';
+  String get classesNoTimetable => 'Aucun cours pour l\'instant';
 
   @override
   String classesNoTimetableMessage(String business) {
-    return '$business hasn\'t added its classes to the app yet.';
+    return '$business n\'a pas encore ajouté ses cours à l\'application.';
   }
 
   @override
@@ -2804,8 +2812,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count spots left',
-      one: '1 spot left',
+      other: '$count places restantes',
+      one: '$count place restante',
     );
     return '$_temp0';
   }
@@ -2814,33 +2822,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classFull => 'Complet';
 
   @override
-  String get classCancelledLabel => 'Cancelled';
+  String get classCancelledLabel => 'Annulé';
 
   @override
-  String get classBookedLabel => 'You\'re booked';
+  String get classBookedLabel => 'Place réservée';
 
   @override
-  String get classBook => 'Book';
+  String get classBook => 'Réserver';
 
   @override
-  String get classCancel => 'Cancel';
+  String get classCancel => 'Annuler';
 
   @override
   String classBookName(String name) {
-    return 'Book $name';
+    return 'Réserver $name';
   }
 
   @override
   String classCancelName(String name) {
-    return 'Cancel your spot in $name';
+    return 'Annuler votre place pour $name';
   }
 
   @override
-  String get classCancelTitle => 'Give back your spot?';
+  String get classCancelTitle => 'Libérer votre place ?';
 
   @override
   String classCancelMessage(String name, String when) {
-    return '$name on $when. Someone else can take your spot.';
+    return '$name, $when. Quelqu\'un d\'autre pourra prendre votre place.';
   }
 
   @override
@@ -2848,15 +2856,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String classBooked(String name) {
-    return 'You\'re booked for $name.';
+    return 'Votre place pour $name est réservée.';
   }
 
   @override
-  String get classSpotCancelled => 'Your spot is free again.';
+  String get classSpotCancelled => 'Votre place est de nouveau libre.';
 
   @override
   String classWith(String name) {
-    return 'with $name';
+    return 'avec $name';
   }
 
   @override
@@ -2866,31 +2874,32 @@ class AppLocalizationsFr extends AppLocalizations {
   String get membershipTitle => 'Abonnement';
 
   @override
-  String get membershipLoading => 'Loading your membership';
+  String get membershipLoading => 'Chargement de votre abonnement';
 
   @override
-  String get membershipMine => 'My membership';
+  String get membershipMine => 'Mon abonnement';
 
   @override
-  String get membershipNone => 'No membership yet';
+  String get membershipNone => 'Pas encore d\'abonnement';
 
   @override
-  String get membershipNoneMessage => 'Choose a plan to book classes.';
+  String get membershipNoneMessage =>
+      'Choisissez une formule pour réserver des cours.';
 
   @override
   String get membershipSignIn =>
-      'Sign in to see your membership and buy a plan.';
+      'Connectez-vous pour voir votre abonnement et acheter une formule.';
 
   @override
-  String get membershipUnlimited => 'Unlimited classes';
+  String get membershipUnlimited => 'Cours illimités';
 
   @override
   String membershipClassesLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count classes left',
-      one: '1 class left',
+      other: '$count cours restants',
+      one: '$count cours restant',
     );
     return '$_temp0';
   }
@@ -2900,64 +2909,64 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count classes',
-      one: '1 class',
+      other: '$count cours',
+      one: '$count cours',
     );
     return '$_temp0';
   }
 
   @override
   String membershipUntil(String date) {
-    return 'Until $date';
+    return 'Jusqu\'au $date';
   }
 
   @override
-  String get membershipNoEnd => 'No end date';
+  String get membershipNoEnd => 'Sans date de fin';
 
   @override
-  String get membershipEnded => 'Ended';
+  String get membershipEnded => 'Terminé';
 
   @override
-  String get membershipCancelled => 'Cancelled';
+  String get membershipCancelled => 'Annulé';
 
   @override
-  String get membershipActive => 'Active';
+  String get membershipActive => 'Actif';
 
   @override
-  String get membershipPlans => 'Plans';
+  String get membershipPlans => 'Formules';
 
   @override
   String get membershipNoPlans =>
-      'Plans aren\'t on sale in the app right now. Ask us when you come in.';
+      'Les formules ne sont pas en vente dans l\'application pour l\'instant. Demandez-nous sur place.';
 
   @override
-  String get membershipBuy => 'Buy';
+  String get membershipBuy => 'Acheter';
 
   @override
   String membershipBuyName(String name) {
-    return 'Buy $name';
+    return 'Acheter $name';
   }
 
   @override
-  String get membershipPerMonth => 'a month';
+  String get membershipPerMonth => 'par mois';
 
   @override
-  String get membershipPerQuarter => 'every 3 months';
+  String get membershipPerQuarter => 'tous les 3 mois';
 
   @override
-  String get membershipPerYear => 'a year';
+  String get membershipPerYear => 'par an';
 
   @override
-  String get membershipPack => 'class pack';
+  String get membershipPack => 'carnet de cours';
 
   @override
-  String get membershipBought => 'Your membership is active.';
+  String get membershipBought => 'Votre abonnement est actif.';
 
   @override
-  String get membershipSeePlans => 'See plans';
+  String get membershipSeePlans => 'Voir les formules';
 
   @override
-  String get classGiveBack => 'Give back my spot';
+  String get classGiveBack => 'Libérer ma place';
 
   @override
   String get tabEvents => 'Événements';
@@ -2966,141 +2975,142 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tabTickets => 'Mes billets';
 
   @override
-  String get eventsSearchHint => 'Search events';
+  String get eventsSearchHint => 'Rechercher des événements';
 
   @override
-  String get eventsAll => 'All';
+  String get eventsAll => 'Tout';
 
   @override
-  String get eventsListView => 'List';
+  String get eventsListView => 'Liste';
 
   @override
-  String get eventsCalendarView => 'Calendar';
+  String get eventsCalendarView => 'Calendrier';
 
   @override
-  String get loadingEvents => 'Loading events';
+  String get loadingEvents => 'Chargement des événements';
 
   @override
-  String get noEventsTitle => 'Nothing on yet';
+  String get noEventsTitle => 'Rien de prévu pour l\'instant';
 
   @override
-  String get noEventsMessage => 'New events will show here.';
+  String get noEventsMessage => 'Les nouveaux événements apparaîtront ici.';
 
   @override
-  String get noEventsFoundTitle => 'No events found';
+  String get noEventsFoundTitle => 'Aucun événement trouvé';
 
   @override
-  String get noEventsFoundMessage => 'Try other words or another category.';
+  String get noEventsFoundMessage =>
+      'Essayez d\'autres mots ou une autre catégorie.';
 
   @override
-  String get noEventsOnDay => 'Nothing on this day.';
+  String get noEventsOnDay => 'Rien de prévu ce jour-là.';
 
   @override
-  String get eventsPreviousMonth => 'Previous month';
+  String get eventsPreviousMonth => 'Mois précédent';
 
   @override
-  String get eventsNextMonth => 'Next month';
+  String get eventsNextMonth => 'Mois suivant';
 
   @override
   String eventsOnDay(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count events',
-      one: '1 event',
+      other: '$count événements',
+      one: '$count événement',
     );
     return '$_temp0';
   }
 
   @override
-  String get eventOnline => 'Online';
+  String get eventOnline => 'En ligne';
 
   @override
-  String get eventSoldOut => 'Sold out';
+  String get eventSoldOut => 'Complet';
 
   @override
-  String get eventCancelledBadge => 'Cancelled';
+  String get eventCancelledBadge => 'Annulé';
 
   @override
-  String get eventEndedBadge => 'Ended';
+  String get eventEndedBadge => 'Terminé';
 
   @override
   String eventSpotsLeft(int count) {
-    return '$count left';
+    return 'Reste : $count';
   }
 
   @override
-  String get eventCancelledMessage => 'This event is cancelled.';
+  String get eventCancelledMessage => 'Cet événement est annulé.';
 
   @override
-  String get eventEndedMessage => 'This event has ended.';
+  String get eventEndedMessage => 'Cet événement est terminé.';
 
   @override
-  String get eventAddToCalendar => 'Add to calendar';
+  String get eventAddToCalendar => 'Ajouter à l\'agenda';
 
   @override
-  String get eventShare => 'Share';
+  String get eventShare => 'Partager';
 
   @override
-  String get eventJoinOnline => 'Join online';
+  String get eventJoinOnline => 'Rejoindre en ligne';
 
   @override
-  String get eventOnlineNote => 'The link to join is on your ticket.';
+  String get eventOnlineNote => 'Le lien pour participer est sur votre billet.';
 
   @override
   String eventOrganiser(String name) {
-    return 'By $name';
+    return 'Par $name';
   }
 
   @override
-  String get eventTicketsTitle => 'Tickets';
+  String get eventTicketsTitle => 'Billets';
 
   @override
-  String get eventNoTickets => 'Tickets aren\'t out yet.';
+  String get eventNoTickets => 'Les billets ne sont pas encore en vente.';
 
   @override
-  String get eventGetTickets => 'Get tickets';
+  String get eventGetTickets => 'Obtenir des billets';
 
   @override
-  String get eventBuyTickets => 'Buy tickets';
+  String get eventBuyTickets => 'Acheter des billets';
 
   @override
-  String get eventSalesEnded => 'Sales ended';
+  String get eventSalesEnded => 'Ventes closes';
 
   @override
   String eventSalesEnd(String date) {
-    return 'Sales end $date';
+    return 'Fin des ventes $date';
   }
 
   @override
-  String get eventNotInApp => 'Not sold in the app';
+  String get eventNotInApp => 'Non vendu dans l\'application';
 
   @override
   String eventYourTickets(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'You have $count tickets',
-      one: 'You have 1 ticket',
+      other: 'Vous avez $count billets',
+      one: 'Vous avez $count billet',
     );
     return '$_temp0';
   }
 
   @override
-  String get eventSeeTickets => 'See my tickets';
+  String get eventSeeTickets => 'Voir mes billets';
 
   @override
-  String get eventSeeEvent => 'See the event';
+  String get eventSeeEvent => 'Voir l\'événement';
 
   @override
-  String get ticketsHowMany => 'How many tickets';
+  String get ticketsHowMany => 'Nombre de billets';
 
   @override
-  String get ticketsNamesTitle => 'Name on each ticket';
+  String get ticketsNamesTitle => 'Nom sur chaque billet';
 
   @override
   String ticketNameLabel(int number) {
-    return 'Ticket $number';
+    return 'Billet $number';
   }
 
   @override
@@ -3108,54 +3118,55 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Get $count free tickets',
-      one: 'Get 1 free ticket',
+      other: 'Obtenir $count billets gratuits',
+      one: 'Obtenir $count billet gratuit',
     );
     return '$_temp0';
   }
 
   @override
-  String get ticketsContinueToPayment => 'Continue to payment';
+  String get ticketsContinueToPayment => 'Passer au paiement';
 
   @override
-  String get ticketsIssuedMessage => 'Done. Your tickets are under My tickets.';
+  String get ticketsIssuedMessage =>
+      'C\'est fait. Vos billets sont dans Mes billets.';
 
   @override
   String get ticketsPaidMessage =>
-      'Payment received. Your tickets are under My tickets.';
+      'Paiement reçu. Vos billets sont dans Mes billets.';
 
   @override
-  String get ticketsSignInTitle => 'Your tickets live here';
+  String get ticketsSignInTitle => 'Vos billets sont ici';
 
   @override
   String get ticketsSignInMessage =>
-      'Sign in to see your tickets and show them at the door.';
+      'Connectez-vous pour voir vos billets et les présenter à l\'entrée.';
 
   @override
-  String get noTicketsTitle => 'No tickets yet';
+  String get noTicketsTitle => 'Aucun billet pour l\'instant';
 
   @override
   String get noTicketsMessage =>
-      'Tickets you get show here, with a QR code for the door.';
+      'Vos billets apparaissent ici, avec un code QR pour l\'entrée.';
 
   @override
-  String get browseEvents => 'Browse events';
+  String get browseEvents => 'Voir les événements';
 
   @override
   String get ticketsOfflineNote =>
-      'You\'re offline: these are the tickets saved on this phone.';
+      'Vous êtes hors connexion : voici les billets enregistrés sur ce téléphone.';
 
   @override
-  String get ticketStatusValid => 'Valid';
+  String get ticketStatusValid => 'Valide';
 
   @override
-  String get ticketStatusUsed => 'Used';
+  String get ticketStatusUsed => 'Utilisé';
 
   @override
-  String get ticketStatusCancelled => 'Cancelled';
+  String get ticketStatusCancelled => 'Annulé';
 
   @override
-  String get ticketStatusRefunded => 'Refunded';
+  String get ticketStatusRefunded => 'Remboursé';
 
   @override
   String refundedAmount(String amount) {
@@ -3164,28 +3175,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String ticketUsedAt(String time) {
-    return 'Checked in $time';
+    return 'Entrée validée $time';
   }
 
   @override
-  String get ticketShowAtDoor => 'Show this code at the door';
+  String get ticketShowAtDoor => 'Présentez ce code à l\'entrée';
 
   @override
-  String get ticketCancel => 'Cancel ticket';
+  String get ticketCancel => 'Annuler le billet';
 
   @override
-  String get ticketCancelTitle => 'Cancel this ticket?';
+  String get ticketCancelTitle => 'Annuler ce billet ?';
 
   @override
   String get ticketCancelMessage =>
-      'Your place goes back on sale. You can\'t undo this.';
+      'Votre place sera remise en vente. Cette action est irréversible.';
 
   @override
-  String get ticketCancelledMessage => 'Ticket cancelled.';
+  String get ticketCancelledMessage => 'Billet annulé.';
 
   @override
   String ticketQrLabel(String name) {
-    return 'QR code of the ticket for $name';
+    return 'Code QR du billet de $name';
   }
 
   @override
@@ -3195,22 +3206,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tabMyDonations => 'Mes dons';
 
   @override
-  String get loadingCampaigns => 'Loading campaigns';
+  String get loadingCampaigns => 'Chargement des collectes';
 
   @override
-  String get noCampaignsTitle => 'No campaigns yet';
+  String get noCampaignsTitle => 'Aucune collecte pour l\'instant';
 
   @override
-  String get noCampaignsMessage => 'Campaigns will show here.';
+  String get noCampaignsMessage => 'Les collectes apparaîtront ici.';
 
   @override
   String campaignRaisedOf(String raised, String goal) {
-    return '$raised of $goal';
+    return '$raised sur $goal';
   }
 
   @override
   String campaignRaised(String raised) {
-    return '$raised raised';
+    return '$raised collectés';
   }
 
   @override
@@ -3218,114 +3229,114 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count donors',
-      one: '1 donor',
-      zero: 'No donors yet',
+      other: '$count donateurs',
+      one: '$count donateur',
+      zero: 'Aucun donateur pour l\'instant',
     );
     return '$_temp0';
   }
 
   @override
-  String get campaignGoalReached => 'Goal reached';
+  String get campaignGoalReached => 'Objectif atteint';
 
   @override
-  String get campaignEnded => 'Ended';
+  String get campaignEnded => 'Terminée';
 
   @override
   String campaignEndsOn(String date) {
-    return 'Ends $date';
+    return 'Fin le $date';
   }
 
   @override
-  String get donateTitle => 'Donate';
+  String get donateTitle => 'Faire un don';
 
   @override
-  String get donateChooseAmount => 'Choose an amount';
+  String get donateChooseAmount => 'Choisissez un montant';
 
   @override
-  String get donateOtherAmount => 'Other amount';
+  String get donateOtherAmount => 'Autre montant';
 
   @override
   String donateMinimum(String amount) {
-    return 'The smallest donation is $amount.';
+    return 'Le don minimum est de $amount.';
   }
 
   @override
-  String get donateAmountInvalid => 'Enter an amount, like 250.';
+  String get donateAmountInvalid => 'Saisissez un montant, par exemple 250.';
 
   @override
-  String get donateChooseOne => 'Choose one of the amounts.';
+  String get donateChooseOne => 'Choisissez l\'un des montants.';
 
   @override
-  String get donateOnce => 'Once';
+  String get donateOnce => 'Une fois';
 
   @override
-  String get donateMonthly => 'Monthly';
+  String get donateMonthly => 'Mensuel';
 
   @override
-  String get donateAnonymous => 'Give anonymously';
+  String get donateAnonymous => 'Donner anonymement';
 
   @override
-  String get donateAnonymousHint => 'Your name won\'t show on the campaign.';
+  String get donateAnonymousHint =>
+      'Votre nom n\'apparaîtra pas sur la collecte.';
 
   @override
-  String get donateMessage => 'Message (optional)';
+  String get donateMessage => 'Message (facultatif)';
 
   @override
-  String get donateMessageHint => 'A few words shown with your donation';
+  String get donateMessageHint => 'Quelques mots affichés avec votre don';
 
   @override
   String donateButton(String amount) {
-    return 'Donate $amount';
+    return 'Donner $amount';
   }
 
   @override
-  String get donateOnWebsite => 'Donate on our website';
+  String get donateOnWebsite => 'Donner sur notre site';
 
   @override
   String get donateOnWebsiteNote =>
-      'Your donation is made on our website, in your browser. Come back to the app when you\'re done.';
+      'Le don se fait sur notre site, dans votre navigateur. Revenez dans l\'application une fois terminé.';
 
   @override
   String get donateClosed =>
-      'This campaign has ended. Thank you for your support.';
+      'Cette collecte est terminée. Merci pour votre soutien.';
 
   @override
-  String get donateThanks => 'Thank you for your donation!';
+  String get donateThanks => 'Merci pour votre don !';
 
   @override
-  String get donateFailed =>
-      'The donation page couldn\'t open. Please try again.';
+  String get donateFailed => 'Impossible d\'ouvrir la page de don. Réessayez.';
 
   @override
   String get donateSignInHint =>
-      'Sign in first to keep your donations and receipts in the app.';
+      'Connectez-vous d\'abord pour garder vos dons et reçus dans l\'application.';
 
   @override
   String get recentDonations => 'Dons récents';
 
   @override
-  String get anonymousDonor => 'Anonymous';
+  String get anonymousDonor => 'Anonyme';
 
   @override
-  String get loadingDonations => 'Loading donations';
+  String get loadingDonations => 'Chargement des dons';
 
   @override
-  String get myDonationsSignInTitle => 'Your donations';
+  String get myDonationsSignInTitle => 'Vos dons';
 
   @override
   String get myDonationsSignInMessage =>
-      'Sign in to see your donations and their receipts.';
+      'Connectez-vous pour voir vos dons et leurs reçus.';
 
   @override
-  String get noDonationsTitle => 'No donations yet';
+  String get noDonationsTitle => 'Aucun don pour l\'instant';
 
   @override
   String get noDonationsMessage =>
-      'Donations you make while signed in show here, with their receipts.';
+      'Les dons faits depuis votre compte apparaissent ici, avec leurs reçus.';
 
   @override
-  String get donationReceipt => 'Receipt';
+  String get donationReceipt => 'Reçu';
 
   @override
   String get downloadReceipt => 'Télécharger le reçu';
@@ -3361,7 +3372,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get openWaybill => 'Ouvrir le bordereau';
 
   @override
-  String get donationSeeCampaign => 'See the campaign';
+  String get donationSeeCampaign => 'Voir la collecte';
 
   @override
   String get notifyCampaignUpdates => 'Nouvelles des collectes';
@@ -3429,25 +3440,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get downloadNeedsInternetVideo =>
-      'This lesson\'s video plays from a video site, so it needs the internet. It can\'t be saved for offline viewing.';
+      'La vidéo de cette leçon provient d\'un site vidéo et nécessite Internet. Impossible de l\'enregistrer pour la voir hors connexion.';
 
   @override
   String get downloadNeedsInternetPage =>
-      'This lesson shows a web page, so it needs the internet. It can\'t be saved for offline viewing.';
+      'Cette leçon affiche une page web et nécessite Internet. Impossible de l\'enregistrer pour la voir hors connexion.';
 
   @override
   String get downloadsOff =>
-      'Saving lessons for offline viewing isn\'t available in this app.';
+      'L\'enregistrement des leçons hors connexion n\'est pas disponible dans cette application.';
 
   @override
   String get downloadNotAvailable =>
-      'This lesson can\'t be saved for offline viewing.';
+      'Cette leçon ne peut pas être enregistrée pour la voir hors connexion.';
 
   @override
-  String get downloadFailed => 'The download didn\'t finish. Try again.';
+  String get downloadFailed => 'Le téléchargement n\'a pas abouti. Réessayez.';
 
   @override
-  String get downloadWaitsForConnection => 'Waiting for a connection.';
+  String get downloadWaitsForConnection => 'En attente de connexion.';
 
   @override
   String downloadsSkipped(int count) {
@@ -3455,20 +3466,21 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count lessons weren\'t saved: their videos play from a video site, so they need the internet.',
-      one: '1 lesson wasn\'t saved: its video plays from a video site, so it needs the internet.',
+          '$count leçons n\'ont pas été enregistrées : leurs vidéos proviennent d\'un site vidéo et nécessitent Internet.',
+      one:
+          '$count leçon n\'a pas été enregistrée : sa vidéo provient d\'un site vidéo et nécessite Internet.',
     );
     return '$_temp0';
   }
 
   @override
   String downloadsExpired(int days) {
-    return 'Your saved lessons were deleted: the app couldn\'t check your access for $days days. Connect to the internet and save them again.';
+    return 'Vos leçons enregistrées ont été supprimées : l\'application n\'a pas pu vérifier votre accès pendant $days jours. Connectez-vous à Internet et enregistrez-les à nouveau.';
   }
 
   @override
   String get downloadsTurnedOff =>
-      'Your saved lessons were deleted: saving lessons is no longer available in this app.';
+      'Vos leçons enregistrées ont été supprimées : leur enregistrement n\'est plus disponible dans cette application.';
 
   @override
   String downloadsAccessEnded(int count) {
@@ -3476,27 +3488,28 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count saved lessons were deleted because your access to them ended.',
-      one: '1 saved lesson was deleted because your access to it ended.',
+          '$count leçons enregistrées ont été supprimées, car votre accès a pris fin.',
+      one:
+          '$count leçon enregistrée a été supprimée, car votre accès a pris fin.',
     );
     return '$_temp0';
   }
 
   @override
-  String get downloadsNotificationRunning => 'Saving for offline';
+  String get downloadsNotificationRunning => 'Enregistrement hors connexion';
 
   @override
-  String get downloadsNotificationPaused => 'Download paused';
+  String get downloadsNotificationPaused => 'Téléchargement en pause';
 
   @override
-  String get downloadsNotificationDone => 'Saved for offline';
+  String get downloadsNotificationDone => 'Disponible hors connexion';
 
   @override
   String get downloadsNotificationDoneBody =>
-      'Your lessons are ready to watch without the internet.';
+      'Vos leçons sont prêtes à être vues sans Internet.';
 
   @override
-  String get downloadsNotificationFailed => 'Download failed';
+  String get downloadsNotificationFailed => 'Échec du téléchargement';
 
   @override
   String get downloads => 'Téléchargements';
@@ -3505,87 +3518,87 @@ class AppLocalizationsFr extends AppLocalizations {
   String get downloadLesson => 'Garder hors connexion';
 
   @override
-  String get downloadCourse => 'Save course for offline';
+  String get downloadCourse => 'Enregistrer le cours hors connexion';
 
   @override
   String downloadSaving(int saved, int total) {
-    return 'Saving for offline · $saved of $total';
+    return 'Enregistrement hors connexion · $saved sur $total';
   }
 
   @override
   String downloadSavingLesson(int percent) {
-    return 'Saving for offline · $percent%';
+    return 'Enregistrement hors connexion · $percent %';
   }
 
   @override
-  String get downloadSaved => 'Saved for offline';
+  String get downloadSaved => 'Disponible hors connexion';
 
   @override
   String downloadCourseSaved(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count lessons saved for offline',
-      one: '1 lesson saved for offline',
+      other: '$count leçons disponibles hors connexion',
+      one: '$count leçon disponible hors connexion',
     );
     return '$_temp0';
   }
 
   @override
-  String get downloadQueued => 'Waiting to download';
+  String get downloadQueued => 'En attente de téléchargement';
 
   @override
-  String get downloadPaused => 'Paused';
+  String get downloadPaused => 'En pause';
 
   @override
   String get downloadPause => 'Pause';
 
   @override
-  String get downloadResume => 'Resume';
+  String get downloadResume => 'Reprendre';
 
   @override
-  String get downloadRetry => 'Try again';
+  String get downloadRetry => 'Réessayer';
 
   @override
-  String get downloadCancel => 'Cancel download';
+  String get downloadCancel => 'Annuler le téléchargement';
 
   @override
-  String get downloadDelete => 'Delete from this phone';
+  String get downloadDelete => 'Supprimer de ce téléphone';
 
   @override
-  String get downloadsDeleteAll => 'Delete all downloads';
+  String get downloadsDeleteAll => 'Supprimer les téléchargements';
 
   @override
   String get downloadsDeleteAllConfirm =>
-      'Delete every saved lesson from this phone? You can save them again with a connection.';
+      'Supprimer toutes les leçons enregistrées sur ce téléphone ? Vous pourrez les enregistrer à nouveau avec une connexion.';
 
   @override
   String get downloadsDeleteCourseConfirm =>
-      'Delete this course\'s saved lessons from this phone?';
+      'Supprimer de ce téléphone les leçons enregistrées de ce cours ?';
 
   @override
   String get delete => 'Supprimer';
 
   @override
-  String get downloadsStorage => 'Storage used';
+  String get downloadsStorage => 'Espace utilisé';
 
   @override
-  String get downloadsWifiOnly => 'Download on Wi-Fi only';
+  String get downloadsWifiOnly => 'Télécharger en Wi-Fi uniquement';
 
   @override
   String get downloadsWifiOnlyHint =>
-      'Saves your mobile data: downloads wait until you\'re on Wi-Fi.';
+      'Économise vos données mobiles : les téléchargements attendent le Wi-Fi.';
 
   @override
-  String get downloadsEmptyTitle => 'No downloads yet';
+  String get downloadsEmptyTitle => 'Aucun téléchargement';
 
   @override
   String get downloadsEmptyMessage =>
-      'Save a lesson or a whole course to watch and read it without the internet: look for Save for offline on a course or a lesson.';
+      'Enregistrez une leçon ou un cours entier pour le voir et le lire sans Internet : cherchez l\'option d\'enregistrement hors connexion sur un cours ou une leçon.';
 
   @override
   String downloadsNote(int days) {
-    return 'Saved lessons are kept encrypted inside this app, never in your gallery or files. They\'re deleted when your access to the course ends, or after $days days without a connection.';
+    return 'Les leçons enregistrées restent chiffrées dans cette application, jamais dans votre galerie ni vos fichiers. Elles sont supprimées à la fin de votre accès au cours, ou après $days jours sans connexion.';
   }
 
   @override
@@ -3593,27 +3606,28 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Kept for $days more days without a connection',
-      one: 'Kept for 1 more day without a connection',
+      other: 'Conservé encore $days jours sans connexion',
+      one: 'Conservé encore $days jour sans connexion',
     );
     return '$_temp0';
   }
 
   @override
-  String get downloadsUnsupported => 'Downloads work in the app on your phone.';
+  String get downloadsUnsupported =>
+      'Les téléchargements fonctionnent dans l\'application sur votre téléphone.';
 
   @override
   String get downloadStarted =>
-      'Saving for offline. You can keep using the app.';
+      'Enregistrement hors connexion lancé. Vous pouvez continuer à utiliser l\'application.';
 
   @override
   String downloadCourseStarted(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Saving $count lessons for offline.',
-      one: 'Saving 1 lesson for offline.',
-      zero: 'Every lesson you can open is already saved.',
+      other: 'Enregistrement de $count leçons hors connexion.',
+      one: 'Enregistrement de $count leçon hors connexion.',
+      zero: 'Toutes les leçons accessibles sont déjà enregistrées.',
     );
     return '$_temp0';
   }
@@ -3625,43 +3639,43 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String sizeGigabytes(String size) {
-    return '$size GB';
+    return '$size Go';
   }
 
   @override
   String get lessonCompleteOffline =>
-      'Marked complete. It\'s sent when you\'re back online.';
+      'Marquée terminée. L\'envoi se fera au retour de la connexion.';
 
   @override
-  String get reviewCourse => 'Review course';
+  String get reviewCourse => 'Revoir le cours';
 
   @override
   String courseCompletedOn(String date) {
-    return 'Completed on $date';
+    return 'Terminé le $date';
   }
 
   @override
-  String get courseCompletedTitle => 'You\'ve completed this course';
+  String get courseCompletedTitle => 'Vous avez terminé ce cours';
 
   @override
-  String get viewCertificate => 'View certificate';
+  String get viewCertificate => 'Voir le certificat';
 
   @override
-  String get startCourseAgain => 'Start the course again';
+  String get startCourseAgain => 'Recommencer le cours';
 
   @override
-  String get startCourseAgainTitle => 'Start the course again?';
+  String get startCourseAgainTitle => 'Recommencer le cours ?';
 
   @override
   String get startCourseAgainMessage =>
-      'Your progress in this course is cleared: the lessons you completed and where each video stopped. You stay enrolled and start from the first lesson.';
+      'Votre progression dans ce cours sera effacée : les leçons terminées et l\'endroit où chaque vidéo s\'est arrêtée. Votre inscription est conservée et vous repartez de la première leçon.';
 
   @override
-  String get startCourseAgainConfirm => 'Start again';
+  String get startCourseAgainConfirm => 'Recommencer';
 
   @override
   String completedCourseLabel(String title) {
-    return '$title, completed';
+    return '$title, terminé';
   }
 
   @override
@@ -3692,54 +3706,57 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get coursePasswordTitle => 'This course has a password';
+  String get coursePasswordTitle => 'Ce cours a un mot de passe';
 
   @override
   String get coursePasswordWebsite =>
-      'Enter its password on the website. Once you\'ve joined the course there, it opens here too.';
+      'Saisissez son mot de passe sur le site. Une fois le cours rejoint là-bas, il s\'ouvre aussi ici.';
 
   @override
-  String get coursePasswordInApp => 'It can\'t be opened in the app.';
+  String get coursePasswordInApp =>
+      'Impossible de l\'ouvrir dans l\'application.';
 
   @override
-  String get courseOpenOnWebsite => 'Open on the website';
+  String get courseOpenOnWebsite => 'Ouvrir sur le site';
 
   @override
-  String get membershipShowAtDoor => 'Show this at the door';
+  String get membershipShowAtDoor => 'Présentez-le à l\'entrée';
 
   @override
   String membershipQrLabel(String plan) {
-    return 'QR code of your $plan membership';
+    return 'Code QR de votre abonnement $plan';
   }
 
   @override
-  String get reviewReplyTitle => 'Reply from the academy';
+  String get reviewReplyTitle => 'Réponse de l\'académie';
 
   @override
-  String get reviewHiddenNote => 'Hidden by the academy. Only you can see it.';
+  String get reviewHiddenNote =>
+      'Masqué par l\'académie. Visible par vous uniquement.';
 
   @override
-  String get qnaHiddenNote => 'Hidden by the academy. Only you can see it.';
+  String get qnaHiddenNote =>
+      'Masqué par l\'académie. Visible par vous uniquement.';
 
   @override
-  String get membershipFrozen => 'Frozen';
+  String get membershipFrozen => 'Suspendu';
 
   @override
   String membershipFrozenUntil(String date) {
-    return 'Frozen until $date';
+    return 'Suspendu jusqu\'au $date';
   }
 
   @override
-  String get membershipFrozenOpen => 'Frozen until it\'s unfrozen';
+  String get membershipFrozenOpen => 'Suspendu jusqu\'à sa réactivation';
 
   @override
   String membershipFreezesOn(String date) {
-    return 'Frozen from $date';
+    return 'Suspendu à partir du $date';
   }
 
   @override
   String get membershipFrozenAtDoor =>
-      'Your membership is frozen, so this code won\'t let you in until it\'s back.';
+      'Votre abonnement est suspendu : ce code ne vous donnera pas accès avant sa reprise.';
 
   @override
   String get tabChat => 'Discussion';
@@ -3777,7 +3794,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count membres',
-      one: '1 membre',
+      one: '$count membre',
     );
     return '$_temp0';
   }
@@ -3955,12 +3972,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String opensOn(String date) {
-    return 'Opens $date';
+    return 'Ouvre le $date';
   }
 
   @override
   String accessUntil(String date) {
-    return 'Access until $date';
+    return 'Accès jusqu\'au $date';
   }
 
   @override
@@ -4002,25 +4019,25 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count cours',
-      one: '1 cours',
+      one: '$count cours',
     );
     return '$_temp0';
   }
 
   @override
-  String get courseMembershipTitle => 'For members';
+  String get courseMembershipTitle => 'Pour les abonnés';
 
   @override
   String courseMembershipPlans(String plans) {
-    return 'This course comes with a membership on our website: $plans.';
+    return 'Ce cours est inclus dans un abonnement sur notre site : $plans.';
   }
 
   @override
   String get courseMembershipAny =>
-      'This course comes with a membership on our website.';
+      'Ce cours est inclus dans un abonnement sur notre site.';
 
   @override
-  String get courseMembershipWebsite => 'See memberships on the website';
+  String get courseMembershipWebsite => 'Voir les abonnements sur le site';
 
   @override
   String get couponHave => 'Un code promo ?';
@@ -4125,7 +4142,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count points',
-      one: '1 point',
+      one: '$count point',
     );
     return '$_temp0';
   }
@@ -4146,7 +4163,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Utilisables dès que vous aurez $count points.',
-      one: 'Utilisables dès que vous aurez 1 point.',
+      one: 'Utilisables dès que vous aurez $count point.',
     );
     return '$_temp0';
   }
@@ -4157,7 +4174,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Utiliser $count points',
-      one: 'Utiliser 1 point',
+      one: 'Utiliser $count point',
     );
     return '$_temp0';
   }
@@ -4195,7 +4212,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count points utilisés : −$amount',
-      one: '1 point utilisé : −$amount',
+      one: '$count point utilisé : −$amount',
     );
     return '$_temp0';
   }
@@ -4206,7 +4223,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count points gagnés',
-      one: '1 point gagné',
+      one: '$count point gagné',
     );
     return '$_temp0';
   }
@@ -4244,24 +4261,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String storePricePerMonth(String price) {
-    return '$price / month';
+    return '$price / mois';
   }
 
   @override
   String storePricePerYear(String price) {
-    return '$price / year';
+    return '$price / an';
   }
 
   @override
-  String get storeSubscribe => 'Subscribe';
+  String get storeSubscribe => 'S\'abonner';
 
   @override
   String get storeMembershipSubscribe =>
-      'Subscribe to a membership to open this course.';
+      'Prenez un abonnement pour ouvrir ce cours.';
 
   @override
   String storeSubscriptionTerms(String store) {
-    return 'Payment is charged to your $store account when you confirm the purchase. The subscription renews automatically at the same price each period until you cancel it. You can manage or cancel it in your $store account settings.';
+    return 'Le paiement est débité de votre compte $store à la confirmation de l\'achat. L\'abonnement se renouvelle automatiquement au même prix à chaque période jusqu\'à sa résiliation. Vous pouvez le gérer ou le résilier dans les paramètres de votre compte $store.';
   }
 
   @override
@@ -4321,57 +4338,57 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tabCourier => 'Livreur';
 
   @override
-  String get sendTitle => 'Send a parcel';
+  String get sendTitle => 'Envoyer un colis';
 
   @override
   String get sendService => 'Service';
 
   @override
-  String get sendPickup => 'Pickup';
+  String get sendPickup => 'Enlèvement';
 
   @override
-  String get sendDropoff => 'Drop-off';
+  String get sendDropoff => 'Livraison';
 
   @override
-  String get placeAddress => 'Address';
+  String get placeAddress => 'Adresse';
 
   @override
-  String get placeDetails => 'Building, floor, landmark (optional)';
+  String get placeDetails => 'Immeuble, étage, repère (facultatif)';
 
   @override
-  String get placeUseMyLocation => 'My location';
+  String get placeUseMyLocation => 'Ma position';
 
   @override
-  String get placePasteLink => 'Paste a maps link';
+  String get placePasteLink => 'Coller un lien Maps';
 
   @override
-  String get placeOnMap => 'On the map';
+  String get placeOnMap => 'Sur la carte';
 
   @override
-  String get placeLocated => 'Location set';
+  String get placeLocated => 'Position définie';
 
   @override
-  String get placeNotLocated => 'No location yet (optional)';
+  String get placeNotLocated => 'Pas encore de position (facultatif)';
 
   @override
   String get placeLocationNeeded =>
-      'Set this place with your location, a maps link or the map: the price is by distance.';
+      'Indiquez ce lieu avec votre position, un lien Maps ou la carte : le prix dépend de la distance.';
 
   @override
-  String get placeRemoveLocation => 'Remove';
+  String get placeRemoveLocation => 'Retirer';
 
   @override
-  String get pasteLinkTitle => 'Paste a maps link';
+  String get pasteLinkTitle => 'Coller un lien Maps';
 
   @override
   String get pasteLinkHint =>
-      'A Google Maps or Apple Maps link, or a location shared on WhatsApp';
+      'Un lien Google Maps ou Apple Plans, ou une position partagée sur WhatsApp';
 
   @override
-  String get pasteLinkUse => 'Use this place';
+  String get pasteLinkUse => 'Utiliser ce lieu';
 
   @override
-  String get pasteLinkFailed => 'We couldn\'t find a place in this link.';
+  String get pasteLinkFailed => 'Aucun lieu trouvé dans ce lien.';
 
   @override
   String get locateOff =>
@@ -4392,10 +4409,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mapPickConfirm => 'Utiliser ce lieu';
 
   @override
-  String get sendZone => 'Area';
+  String get sendZone => 'Zone';
 
   @override
-  String get sendRecipient => 'Recipient';
+  String get sendRecipient => 'Destinataire';
 
   @override
   String get recipientName => 'Nom';
@@ -4404,40 +4421,41 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recipientPhone => 'Numéro de mobile';
 
   @override
-  String get sendParcelSection => 'Parcel';
+  String get sendParcelSection => 'Colis';
 
   @override
-  String get parcelSmall => 'Small';
+  String get parcelSmall => 'Petit';
 
   @override
-  String get parcelMedium => 'Medium';
+  String get parcelMedium => 'Moyen';
 
   @override
-  String get parcelLarge => 'Large';
+  String get parcelLarge => 'Grand';
 
   @override
-  String get parcelDescription => 'What\'s inside (optional)';
+  String get parcelDescription => 'Contenu (facultatif)';
 
   @override
-  String get sendNotes => 'Notes for the courier (optional)';
+  String get sendNotes => 'Note pour le livreur (facultatif)';
 
   @override
-  String get sendPayment => 'Payment';
+  String get sendPayment => 'Paiement';
 
   @override
-  String get payCash => 'Cash to the courier';
+  String get payCash => 'Espèces au livreur';
 
   @override
-  String get payCard => 'Card';
+  String get payCard => 'Carte';
 
   @override
-  String get sendPrice => 'Price';
+  String get sendPrice => 'Prix';
 
   @override
-  String get sendPriceCalculating => 'Calculating…';
+  String get sendPriceCalculating => 'Calcul…';
 
   @override
-  String get sendPriceMissing => 'Enter both addresses to see the price.';
+  String get sendPriceMissing =>
+      'Saisissez les deux adresses pour voir le prix.';
 
   @override
   String distanceKm(String km) {
@@ -4445,180 +4463,185 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get sendButton => 'Send the parcel';
+  String get sendButton => 'Envoyer le colis';
 
   @override
-  String get sendSignIn => 'Sign in to send';
+  String get sendSignIn => 'Se connecter pour envoyer';
 
   @override
-  String get sendFillPlace => 'Enter the pickup and drop-off addresses.';
+  String get sendFillPlace =>
+      'Saisissez les adresses d\'enlèvement et de livraison.';
 
   @override
   String get sendFillRecipient =>
-      'Enter the recipient\'s name and mobile number.';
+      'Saisissez le nom et le numéro de mobile du destinataire.';
 
   @override
-  String get sendSent => 'Sent. We\'ll tell you when a courier is on the way.';
+  String get sendSent =>
+      'Envoyé. Nous vous préviendrons quand un livreur sera en route.';
 
   @override
-  String get sendPaid => 'Paid. Your parcel is waiting for a courier.';
+  String get sendPaid => 'Payé. Votre colis attend un livreur.';
 
   @override
-  String get loadingShipments => 'Loading shipments';
+  String get loadingShipments => 'Chargement des envois';
 
   @override
-  String get noShipmentsTitle => 'No shipments yet';
+  String get noShipmentsTitle => 'Aucun envoi pour l\'instant';
 
   @override
   String get noShipmentsMessage =>
-      'Parcels you send show here, with each stage.';
+      'Vos colis envoyés apparaissent ici, avec chaque étape.';
 
   @override
-  String get shipmentsSignInTitle => 'Your shipments';
+  String get shipmentsSignInTitle => 'Vos envois';
 
   @override
   String get shipmentsSignInMessage =>
-      'Sign in to send parcels and follow them.';
+      'Connectez-vous pour envoyer des colis et les suivre.';
 
   @override
   String shipmentHeading(String reference) {
-    return 'Shipment $reference';
+    return 'Envoi $reference';
   }
 
   @override
-  String get shipmentAwaitingPayment => 'Waiting for payment';
+  String get shipmentAwaitingPayment => 'En attente de paiement';
 
   @override
-  String get shipmentPending => 'Waiting for a courier';
+  String get shipmentPending => 'En attente d\'un livreur';
 
   @override
-  String get shipmentAssigned => 'Courier on the way to pick up';
+  String get shipmentAssigned => 'Livreur en route pour l\'enlèvement';
 
   @override
-  String get shipmentPickedUp => 'Picked up';
+  String get shipmentPickedUp => 'Récupéré';
 
   @override
-  String get shipmentOnTheWay => 'On the way';
+  String get shipmentOnTheWay => 'En route';
 
   @override
-  String get shipmentDelivered => 'Delivered';
+  String get shipmentDelivered => 'Livré';
 
   @override
-  String get shipmentFailed => 'Couldn\'t be delivered';
+  String get shipmentFailed => 'Échec de livraison';
 
   @override
-  String get shipmentCancelled => 'Cancelled';
+  String get shipmentCancelled => 'Annulé';
 
   @override
-  String get shipmentCourier => 'Courier';
+  String get shipmentCourier => 'Livreur';
 
   @override
-  String get callCourier => 'Call';
+  String get callCourier => 'Appeler';
 
   @override
   String get shipmentWaitingCourier =>
-      'We\'re finding a courier for your parcel.';
+      'Nous cherchons un livreur pour votre colis.';
 
   @override
   String trackingCourierAt(String time) {
-    return 'The courier\'s position at $time';
+    return 'Position du livreur · $time';
   }
 
   @override
-  String get trackingOpenMap => 'Open in maps';
+  String get trackingOpenMap => 'Ouvrir le plan';
 
   @override
   String get trackingNoPosition =>
-      'You\'ll see where the courier is once they share their position.';
+      'Vous verrez où est le livreur dès qu\'il partagera sa position.';
 
   @override
-  String get paymentPaid => 'Paid';
+  String get paymentPaid => 'Payé';
 
   @override
-  String get paymentUnpaid => 'Not paid yet';
+  String get paymentUnpaid => 'Pas encore payé';
 
   @override
   String get payNow => 'Payer maintenant';
 
   @override
-  String get cancelShipment => 'Cancel the shipment';
+  String get cancelShipment => 'Annuler l\'envoi';
 
   @override
-  String get cancelShipmentConfirm => 'Cancel this shipment?';
+  String get cancelShipmentConfirm => 'Annuler cet envoi ?';
 
   @override
-  String get cancelShipmentYes => 'Cancel it';
+  String get cancelShipmentYes => 'Oui, annuler';
 
   @override
-  String get keepIt => 'Keep it';
+  String get keepIt => 'Non, garder';
 
   @override
-  String get shipmentCancelledToast => 'Cancelled.';
+  String get shipmentCancelledToast => 'Annulé.';
 
   @override
-  String get shipmentStages => 'Stages';
+  String get shipmentStages => 'Étapes';
 
   @override
-  String get directionsButton => 'Directions';
+  String get directionsButton => 'Itinéraire';
 
   @override
-  String get courierTitle => 'Courier';
+  String get courierTitle => 'Livreur';
 
   @override
-  String get courierOnDuty => 'On duty';
+  String get courierOnDuty => 'En service';
 
   @override
-  String get courierOffDutyHint => 'Off duty: you\'re not offered new jobs.';
+  String get courierOffDutyHint =>
+      'Hors service : aucune nouvelle mission ne vous est proposée.';
 
   @override
   String courierDeliveredToday(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count delivered today',
-      one: '1 delivered today',
-      zero: 'Nothing delivered today yet',
+      other: '$count livraisons aujourd\'hui',
+      one: '$count livraison aujourd\'hui',
+      zero: 'Aucune livraison aujourd\'hui',
     );
     return '$_temp0';
   }
 
   @override
-  String get courierMyJobs => 'My jobs';
+  String get courierMyJobs => 'Mes missions';
 
   @override
-  String get courierWaiting => 'Waiting';
+  String get courierWaiting => 'En attente';
 
   @override
-  String get courierDone => 'Done';
+  String get courierDone => 'Terminé';
 
   @override
-  String get loadingJobs => 'Loading jobs';
+  String get loadingJobs => 'Chargement des missions';
 
   @override
-  String get noJobsTitle => 'No jobs here';
+  String get noJobsTitle => 'Aucune mission ici';
 
   @override
-  String get noJobsMessage => 'New jobs show here, and you get a notification.';
+  String get noJobsMessage =>
+      'Les nouvelles missions apparaissent ici, avec une notification.';
 
   @override
-  String get noWaitingTitle => 'No jobs are waiting';
+  String get noWaitingTitle => 'Aucune mission en attente';
 
   @override
-  String get noWaitingOffDuty => 'Go on duty to see waiting jobs.';
+  String get noWaitingOffDuty =>
+      'Passez en service pour voir les missions en attente.';
 
   @override
-  String get notCourierTitle => 'For our couriers';
+  String get notCourierTitle => 'Réservé à nos livreurs';
 
   @override
   String get notCourierMessage =>
-      'This screen is for the company\'s couriers. Ask the company to add your number.';
+      'Cet écran est destiné aux livreurs de l\'entreprise. Demandez-lui d\'ajouter votre numéro.';
 
   @override
-  String get customerView => 'Customer view';
+  String get customerView => 'Vue client';
 
   @override
   String get sharingLocation =>
-      'While a parcel is on the way and this screen is open, its customer sees where you are.';
+      'Tant qu\'un colis est en route et que cet écran est ouvert, son client voit où vous êtes.';
 
   @override
   String jobTitle(String reference) {
@@ -4627,69 +4650,70 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String jobCollect(String amount) {
-    return 'Collect $amount';
+    return 'Encaisser $amount';
   }
 
   @override
   String jobCollectBanner(String amount) {
-    return 'Collect $amount in cash at the drop-off.';
+    return 'Encaissez $amount en espèces à la livraison.';
   }
 
   @override
-  String get jobPaidByCard => 'Paid by card: nothing to collect.';
+  String get jobPaidByCard => 'Payé par carte : rien à encaisser.';
 
   @override
-  String get jobPhonesAfterTaking => 'The numbers show once you take the job.';
+  String get jobPhonesAfterTaking =>
+      'Les numéros s\'affichent une fois la mission acceptée.';
 
   @override
   String callSender(String name) {
-    return 'Call $name';
+    return 'Appeler $name';
   }
 
   @override
   String callRecipient(String name) {
-    return 'Call $name';
+    return 'Appeler $name';
   }
 
   @override
-  String get jobTake => 'Take this job';
+  String get jobTake => 'Accepter la mission';
 
   @override
-  String get jobTaken => 'It\'s yours. Go to the pickup.';
+  String get jobTaken => 'Elle est à vous. Allez à l\'enlèvement.';
 
   @override
-  String get jobUpdated => 'Saved. The customer was told.';
+  String get jobUpdated => 'Enregistré. Le client est prévenu.';
 
   @override
-  String get deliveredDone => 'Delivered. Well done.';
+  String get deliveredDone => 'Livré. Bravo.';
 
   @override
-  String get stepPickedUp => 'I picked it up';
+  String get stepPickedUp => 'Colis récupéré';
 
   @override
-  String get stepOnTheWay => 'On my way';
+  String get stepOnTheWay => 'Je suis en route';
 
   @override
-  String get stepDelivered => 'Delivered';
+  String get stepDelivered => 'Livré';
 
   @override
-  String get stepFailed => 'Couldn\'t deliver';
+  String get stepFailed => 'Livraison impossible';
 
   @override
-  String get stepReleased => 'Give the job back';
+  String get stepReleased => 'Rendre la mission';
 
   @override
   String get releaseConfirm =>
-      'Give this job back? Another courier will take it.';
+      'Rendre cette mission ? Un autre livreur la prendra.';
 
   @override
-  String get failReasonTitle => 'Why couldn\'t it be delivered?';
+  String get failReasonTitle => 'Pourquoi la livraison est-elle impossible ?';
 
   @override
-  String get failReasonHint => 'Like: nobody answered';
+  String get failReasonHint => 'Ex. : personne n\'a répondu';
 
   @override
-  String get failReasonSend => 'Send';
+  String get failReasonSend => 'Envoyer';
 
   @override
   String get courierMode => 'Mode livreur';
@@ -4707,34 +4731,34 @@ class AppLocalizationsFr extends AppLocalizations {
   String get restaurantMode => 'Mode restaurant';
 
   @override
-  String get restaurantsSearchHint => 'Search restaurants and dishes';
+  String get restaurantsSearchHint => 'Restaurants et plats';
 
   @override
-  String get cuisineAll => 'All';
+  String get cuisineAll => 'Tout';
 
   @override
-  String get loadingRestaurants => 'Loading restaurants';
+  String get loadingRestaurants => 'Chargement des restaurants';
 
   @override
-  String get noRestaurantsTitle => 'No restaurants here yet';
+  String get noRestaurantsTitle => 'Aucun restaurant pour l\'instant';
 
   @override
   String get noRestaurantsMessage =>
-      'Try another search or cuisine, or come back later.';
+      'Essayez une autre recherche ou cuisine, ou revenez plus tard.';
 
   @override
-  String get restaurantClosed => 'Closed';
+  String get restaurantClosed => 'Fermé';
 
   @override
   String restaurantOpensAt(String time) {
-    return 'Opens $time';
+    return 'Ouvre $time';
   }
 
   @override
-  String get restaurantBusy => 'Busy now';
+  String get restaurantBusy => 'Très demandé';
 
   @override
-  String get restaurantNoDelivery => 'Doesn\'t deliver to you';
+  String get restaurantNoDelivery => 'Ne livre pas chez vous';
 
   @override
   String restaurantMinutes(int minutes) {
@@ -4748,292 +4772,293 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String restaurantFee(String amount) {
-    return 'Delivery $amount';
+    return 'Livraison $amount';
   }
 
   @override
-  String get dishSoldOut => 'Sold out';
+  String get dishSoldOut => 'Épuisé';
 
   @override
-  String get dishPopular => 'Popular';
+  String get dishPopular => 'Populaire';
 
   @override
-  String get dishNote => 'Note for the kitchen (optional)';
+  String get dishNote => 'Note pour la cuisine (facultatif)';
 
   @override
-  String get foodAdded => 'Added to your cart.';
+  String get foodAdded => 'Ajouté à votre panier.';
 
   @override
-  String get cartReplaceTitle => 'Start a new cart?';
+  String get cartReplaceTitle => 'Commencer un nouveau panier ?';
 
   @override
   String cartReplaceMessage(String restaurant) {
-    return 'Your cart has dishes from $restaurant. Adding this one empties it.';
+    return 'Votre panier contient des plats de $restaurant. Ajouter celui-ci le videra.';
   }
 
   @override
-  String get cartReplaceYes => 'Start a new cart';
+  String get cartReplaceYes => 'Nouveau panier';
 
   @override
   String foodViewCart(int count) {
-    return 'View cart ($count)';
+    return 'Voir le panier ($count)';
   }
 
   @override
-  String get foodCartTitle => 'Your order';
+  String get foodCartTitle => 'Votre commande';
 
   @override
-  String get foodCartEmptyTitle => 'Your cart is empty';
+  String get foodCartEmptyTitle => 'Votre panier est vide';
 
   @override
-  String get foodCartEmptyMessage => 'Choose a restaurant and add dishes.';
+  String get foodCartEmptyMessage =>
+      'Choisissez un restaurant et ajoutez des plats.';
 
   @override
-  String get foodDeliverTo => 'Deliver to';
+  String get foodDeliverTo => 'Livrer à';
 
   @override
-  String get foodSubtotal => 'Subtotal';
+  String get foodSubtotal => 'Sous-total';
 
   @override
-  String get foodDeliveryFee => 'Delivery';
+  String get foodDeliveryFee => 'Livraison';
 
   @override
   String get foodTotal => 'Total';
 
   @override
-  String get foodTotalMissing => 'Enter the address to see the total.';
+  String get foodTotalMissing => 'Saisissez l\'adresse pour voir le total.';
 
   @override
-  String get foodYourPhone => 'Your mobile number, for the courier';
+  String get foodYourPhone => 'Votre numéro de mobile, pour le livreur';
 
   @override
-  String get foodPlaceOrder => 'Place order';
+  String get foodPlaceOrder => 'Commander';
 
   @override
-  String get foodSignInToOrder => 'Sign in to order';
+  String get foodSignInToOrder => 'Se connecter pour commander';
 
   @override
-  String get foodFillAddress => 'Enter the delivery address.';
+  String get foodFillAddress => 'Saisissez l\'adresse de livraison.';
 
   @override
   String get foodFillPhone =>
-      'Enter your mobile number so the courier can call you.';
+      'Saisissez votre numéro de mobile pour que le livreur puisse vous appeler.';
 
   @override
-  String get foodOrderSent => 'Your order was sent to the restaurant.';
+  String get foodOrderSent => 'Votre commande a été envoyée au restaurant.';
 
   @override
-  String get foodOrderPaid => 'Paid. Your order went to the restaurant.';
+  String get foodOrderPaid => 'Payé. Votre commande est partie au restaurant.';
 
   @override
   String foodEta(int minutes) {
-    return 'About $minutes min';
+    return 'Environ $minutes min';
   }
 
   @override
-  String get foodAwaitingPayment => 'Waiting for payment';
+  String get foodAwaitingPayment => 'En attente de paiement';
 
   @override
-  String get foodPlaced => 'Sent to the restaurant';
+  String get foodPlaced => 'Envoyée au restaurant';
 
   @override
-  String get foodAccepted => 'Being prepared';
+  String get foodAccepted => 'En préparation';
 
   @override
-  String get foodReady => 'Ready for the courier';
+  String get foodReady => 'Prête pour le livreur';
 
   @override
-  String get foodPickedUp => 'Picked up';
+  String get foodPickedUp => 'Récupérée';
 
   @override
-  String get foodOnTheWay => 'On the way';
+  String get foodOnTheWay => 'En route';
 
   @override
-  String get foodDelivered => 'Delivered';
+  String get foodDelivered => 'Livrée';
 
   @override
-  String get foodRejected => 'Not accepted';
+  String get foodRejected => 'Refusée';
 
   @override
-  String get foodCancelled => 'Cancelled';
+  String get foodCancelled => 'Annulée';
 
   @override
-  String get foodFailed => 'Couldn\'t be delivered';
+  String get foodFailed => 'Échec de livraison';
 
   @override
   String foodOrderHeading(String reference) {
-    return 'Order $reference';
+    return 'Commande $reference';
   }
 
   @override
   String foodReadyAt(String time) {
-    return 'Ready around $time';
+    return 'Prête vers $time';
   }
 
   @override
-  String get rejectClosing => 'The restaurant is closing';
+  String get rejectClosing => 'Le restaurant ferme';
 
   @override
-  String get rejectTooBusy => 'Too busy right now';
+  String get rejectTooBusy => 'Trop de commandes en ce moment';
 
   @override
-  String get rejectItemUnavailable => 'Something isn\'t available';
+  String get rejectItemUnavailable => 'Un article n\'est pas disponible';
 
   @override
-  String get rejectOther => 'Another reason';
+  String get rejectOther => 'Autre raison';
 
   @override
-  String get foodCancel => 'Cancel order';
+  String get foodCancel => 'Annuler la commande';
 
   @override
-  String get foodCancelConfirm => 'Cancel this order?';
+  String get foodCancelConfirm => 'Annuler cette commande ?';
 
   @override
-  String get foodCancelledToast => 'Order cancelled.';
+  String get foodCancelledToast => 'Commande annulée.';
 
   @override
-  String get foodCallRestaurant => 'Call the restaurant';
+  String get foodCallRestaurant => 'Appeler le restaurant';
 
   @override
   String get foodRestaurant => 'Restaurant';
 
   @override
-  String get foodDishes => 'Dishes';
+  String get foodDishes => 'Plats';
 
   @override
   String get foodWaitingRestaurant =>
-      'Waiting for the restaurant to accept it.';
+      'En attente de l\'acceptation du restaurant.';
 
   @override
-  String get foodRateTitle => 'Rate your order';
+  String get foodRateTitle => 'Notez votre commande';
 
   @override
-  String get rateRestaurant => 'The restaurant';
+  String get rateRestaurant => 'Le restaurant';
 
   @override
-  String get rateCourier => 'The courier';
+  String get rateCourier => 'Le livreur';
 
   @override
-  String get rateComment => 'Anything to add? (optional)';
+  String get rateComment => 'Un commentaire ? (facultatif)';
 
   @override
-  String get rateSend => 'Send rating';
+  String get rateSend => 'Envoyer la note';
 
   @override
-  String get rateThanks => 'Thanks for rating.';
+  String get rateThanks => 'Merci pour votre note.';
 
   @override
-  String get ratePickStars => 'Choose the restaurant\'s stars.';
+  String get ratePickStars => 'Choisissez les étoiles du restaurant.';
 
   @override
   String foodRated(int stars) {
-    return 'You rated it $stars out of 5.';
+    return 'Votre note : $stars sur 5.';
   }
 
   @override
   String rateStar(int stars) {
-    return '$stars stars';
+    return '$stars étoiles';
   }
 
   @override
-  String get loadingFoodOrders => 'Loading your orders';
+  String get loadingFoodOrders => 'Chargement de vos commandes';
 
   @override
-  String get noFoodOrdersTitle => 'No orders yet';
+  String get noFoodOrdersTitle => 'Aucune commande';
 
   @override
-  String get noFoodOrdersMessage => 'Your food orders show here.';
+  String get noFoodOrdersMessage => 'Vos commandes de repas apparaissent ici.';
 
   @override
-  String get foodOrderFood => 'Order food';
+  String get foodOrderFood => 'Commander un repas';
 
   @override
-  String get foodOrdersSignInTitle => 'Sign in to see your orders';
+  String get foodOrdersSignInTitle => 'Connectez-vous pour voir vos commandes';
 
   @override
   String get foodOrdersSignInMessage =>
-      'Your orders and where they are show here.';
+      'Vos commandes et leur suivi apparaissent ici.';
 
   @override
-  String get deskNew => 'New';
+  String get deskNew => 'Nouvelles';
 
   @override
-  String get deskPreparing => 'Preparing';
+  String get deskPreparing => 'En préparation';
 
   @override
-  String get deskDone => 'Done';
+  String get deskDone => 'Terminées';
 
   @override
-  String get deskAccepting => 'Taking orders';
+  String get deskAccepting => 'Commandes ouvertes';
 
   @override
   String deskPausedUntil(String time) {
-    return 'Paused until $time';
+    return 'En pause jusqu\'à $time';
   }
 
   @override
-  String get deskClosedHours => 'Closed by its opening hours';
+  String get deskClosedHours => 'Fermé selon les horaires';
 
   @override
   String deskToday(int count, String sales) {
-    return 'Today: $count orders · $sales';
+    return 'Aujourd\'hui : $count commandes · $sales';
   }
 
   @override
-  String get deskPause => 'Pause new orders';
+  String get deskPause => 'Suspendre les commandes';
 
   @override
-  String get deskPauseFor => 'Pause new orders for';
+  String get deskPauseFor => 'Suspendre les commandes pendant';
 
   @override
-  String get deskOpenAgain => 'Take orders again';
+  String get deskOpenAgain => 'Reprendre les commandes';
 
   @override
-  String get notRestaurantTitle => 'For our restaurants';
+  String get notRestaurantTitle => 'Réservé à nos restaurants';
 
   @override
   String get notRestaurantMessage =>
-      'This screen is for the staff of the restaurants we deliver for.';
+      'Cet écran est destiné à l\'équipe des restaurants pour lesquels nous livrons.';
 
   @override
-  String get loadingRestaurantOrders => 'Loading orders';
+  String get loadingRestaurantOrders => 'Chargement des commandes';
 
   @override
-  String get noRestaurantOrdersTitle => 'No orders here';
+  String get noRestaurantOrdersTitle => 'Aucune commande ici';
 
   @override
   String get noRestaurantOrdersMessage =>
-      'New orders show here as they come in.';
+      'Les nouvelles commandes apparaissent ici dès leur arrivée.';
 
   @override
-  String get deskAccept => 'Accept';
+  String get deskAccept => 'Accepter';
 
   @override
-  String get deskAcceptTitle => 'Ready in how many minutes?';
+  String get deskAcceptTitle => 'Prête dans combien de minutes ?';
 
   @override
-  String get deskAccepted => 'Accepted. The customer was told.';
+  String get deskAccepted => 'Acceptée. Le client est prévenu.';
 
   @override
-  String get deskReject => 'Can\'t take it';
+  String get deskReject => 'Refuser';
 
   @override
-  String get deskRejectTitle => 'Why can\'t you take it?';
+  String get deskRejectTitle => 'Pourquoi la refuser ?';
 
   @override
-  String get deskRejectNote => 'Note for the customer (optional)';
+  String get deskRejectNote => 'Note pour le client (facultatif)';
 
   @override
-  String get deskRejected => 'Turned down. The customer was told.';
+  String get deskRejected => 'Refusée. Le client est prévenu.';
 
   @override
-  String get deskMarkReady => 'Ready for the courier';
+  String get deskMarkReady => 'Prête pour le livreur';
 
   @override
-  String get deskMarkedReady => 'Marked ready.';
+  String get deskMarkedReady => 'Marquée prête.';
 
   @override
-  String get deskCustomer => 'Customer';
+  String get deskCustomer => 'Client';
 
   @override
   String get tabRide => 'Course';
@@ -5045,250 +5070,253 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tabDriver => 'Chauffeur';
 
   @override
-  String get rideWhereTo => 'Where to?';
+  String get rideWhereTo => 'Où aller ?';
 
   @override
-  String get ridePickup => 'Pickup';
+  String get ridePickup => 'Départ';
 
   @override
-  String get rideDropoff => 'Drop-off';
+  String get rideDropoff => 'Arrivée';
 
   @override
   String get rideMyLocation => 'Ma position';
 
   @override
-  String get rideWhen => 'When';
+  String get rideWhen => 'Quand';
 
   @override
-  String get rideNow => 'Now';
+  String get rideNow => 'Maintenant';
 
   @override
-  String get rideLater => 'Later';
+  String get rideLater => 'Plus tard';
 
   @override
   String rideScheduledFor(String time) {
-    return 'Pickup at $time';
+    return 'Départ à $time';
   }
 
   @override
-  String get rideChooseCar => 'Choose a ride';
+  String get rideChooseCar => 'Choisissez un véhicule';
 
   @override
-  String get rideSignInForFares => 'Sign in to see the fares.';
+  String get rideSignInForFares => 'Connectez-vous pour voir les tarifs.';
 
   @override
   String get rideFillPlaces =>
-      'Set the pickup and the drop-off with your location, a maps link or the map.';
+      'Indiquez le départ et l\'arrivée avec votre position, un lien Maps ou la carte.';
 
   @override
   String rideTrip(String km, int minutes) {
-    return '$km km · about $minutes min';
+    return '$km km · environ $minutes min';
   }
 
   @override
-  String get rideMeteredNote => 'The meter sets the final fare';
+  String get rideMeteredNote => 'Le compteur fixe le tarif final';
 
   @override
   String rideSeats(int seats) {
     String _temp0 = intl.Intl.pluralLogic(
       seats,
       locale: localeName,
-      other: '$seats seats',
-      one: '1 seat',
+      other: '$seats places',
+      one: '$seats place',
     );
     return '$_temp0';
   }
 
   @override
   String ridePickupIn(int minutes) {
-    return '$minutes min away';
+    return 'À $minutes min';
   }
 
   @override
-  String get rideNoneNearby => 'No car nearby now';
+  String get rideNoneNearby => 'Aucune voiture à proximité';
 
   @override
   String rideDiscount(String amount) {
-    return 'Promo code: $amount off';
+    return 'Code promo : $amount de réduction';
   }
 
   @override
   String ridePreviousFee(String amount) {
-    return 'Includes $amount from your last cancelled ride';
+    return 'Inclut $amount de votre dernière course annulée';
   }
 
   @override
-  String get ridePromoCode => 'Promo code (optional)';
+  String get ridePromoCode => 'Code promo (facultatif)';
 
   @override
-  String get rideNotes => 'Note for the driver';
+  String get rideNotes => 'Note pour le chauffeur';
 
   @override
-  String get rideCardAfter => 'You pay by card once the ride ends.';
+  String get rideCardAfter => 'Vous payez par carte à la fin de la course.';
 
   @override
-  String get rideRequest => 'Request a ride';
+  String get rideRequest => 'Demander une course';
 
   @override
-  String get rideBook => 'Book the ride';
+  String get rideBook => 'Réserver la course';
 
   @override
-  String get rideScheduled => 'Booked';
+  String get rideScheduled => 'Réservée';
 
   @override
-  String get rideSearching => 'Looking for a driver';
+  String get rideSearching => 'Recherche d\'un chauffeur';
 
   @override
-  String get rideAccepted => 'Driver on the way';
+  String get rideAccepted => 'Chauffeur en route';
 
   @override
-  String get rideArrived => 'Driver is here';
+  String get rideArrived => 'Le chauffeur est là';
 
   @override
-  String get rideInProgress => 'On the way';
+  String get rideInProgress => 'En route';
 
   @override
-  String get rideCompleted => 'Completed';
+  String get rideCompleted => 'Terminée';
 
   @override
-  String get rideCancelled => 'Cancelled';
+  String get rideCancelled => 'Annulée';
 
   @override
-  String get rideNoDriver => 'No driver found';
+  String get rideNoDriver => 'Aucun chauffeur trouvé';
 
   @override
-  String get rideSearchingHint => 'We\'re asking the nearest drivers.';
+  String get rideSearchingHint =>
+      'Nous sollicitons les chauffeurs les plus proches.';
 
   @override
-  String get rideArrivedHint => 'Your driver is waiting at the pickup.';
+  String get rideArrivedHint =>
+      'Votre chauffeur vous attend au point de départ.';
 
   @override
   String get rideNoDriverHint =>
-      'No driver took it. Try again in a few minutes.';
+      'Aucun chauffeur ne l\'a prise. Réessayez dans quelques minutes.';
 
   @override
-  String get rideTryAgain => 'Try again';
+  String get rideTryAgain => 'Réessayer';
 
   @override
   String rideHeading(String reference) {
-    return 'Ride $reference';
+    return 'Course $reference';
   }
 
   @override
-  String get ridePin => 'Your code';
+  String get ridePin => 'Votre code';
 
   @override
-  String get ridePinHint => 'Tell your driver this code when you get in.';
+  String get ridePinHint => 'Donnez ce code à votre chauffeur en montant.';
 
   @override
-  String get rideCall => 'Call';
+  String get rideCall => 'Appeler';
 
   @override
   String rideDriverSeen(String time) {
-    return 'Driver\'s position at $time';
+    return 'Position du chauffeur à $time';
   }
 
   @override
-  String get rideShare => 'Share the ride';
+  String get rideShare => 'Partager la course';
 
   @override
   String rideShareText(String url) {
-    return 'Follow my ride: $url';
+    return 'Suivez ma course : $url';
   }
 
   @override
-  String get rideSos => 'Emergency';
+  String get rideSos => 'Urgence';
 
   @override
-  String get rideSosTitle => 'Emergency call';
+  String get rideSosTitle => 'Appel d\'urgence';
 
   @override
   String rideSosMessage(String number) {
-    return 'Call $number? Use it only in an emergency.';
+    return 'Appeler le $number ? Uniquement en cas d\'urgence.';
   }
 
   @override
-  String get rideSosCall => 'Call now';
+  String get rideSosCall => 'Appeler';
 
   @override
-  String get rideCancel => 'Cancel the ride';
+  String get rideCancel => 'Annuler la course';
 
   @override
-  String get rideCancelConfirm => 'Why are you cancelling?';
+  String get rideCancelConfirm => 'Pourquoi annulez-vous ?';
 
   @override
   String rideCancelFeeNote(String fee, int minutes) {
-    return 'Cancelling more than $minutes min after a driver accepted costs $fee, added to your next ride.';
+    return 'Annuler plus de $minutes min après l\'acceptation d\'un chauffeur coûte $fee, ajoutés à votre prochaine course.';
   }
 
   @override
-  String get rideReasonChangedPlans => 'My plans changed';
+  String get rideReasonChangedPlans => 'Mes plans ont changé';
 
   @override
-  String get rideReasonDriverLate => 'The driver is taking too long';
+  String get rideReasonDriverLate => 'Le chauffeur met trop de temps';
 
   @override
-  String get rideReasonDriverAsked => 'The driver asked me to cancel';
+  String get rideReasonDriverAsked => 'Le chauffeur m\'a demandé d\'annuler';
 
   @override
-  String get rideReasonWrongPlace => 'Wrong pickup place';
+  String get rideReasonWrongPlace => 'Mauvais point de départ';
 
   @override
-  String get rideReasonOther => 'Something else';
+  String get rideReasonOther => 'Autre raison';
 
   @override
-  String get rideCancelledToast => 'Ride cancelled.';
+  String get rideCancelledToast => 'Course annulée.';
 
   @override
   String rideCancelledFee(String fee) {
-    return 'Ride cancelled. $fee is added to your next ride.';
+    return 'Course annulée. $fee seront ajoutés à votre prochaine course.';
   }
 
   @override
-  String get rideCancelledByYou => 'You cancelled it';
+  String get rideCancelledByYou => 'Annulée par vous';
 
   @override
-  String get rideCancelledByCompany => 'Cancelled by the company';
+  String get rideCancelledByCompany => 'Annulée par l\'entreprise';
 
   @override
   String rideFeeCharged(String fee) {
-    return 'Fee: $fee';
+    return 'Frais : $fee';
   }
 
   @override
-  String get rideFare => 'Fare';
+  String get rideFare => 'Tarif';
 
   @override
-  String get rideFareEstimate => 'Estimated fare';
+  String get rideFareEstimate => 'Tarif estimé';
 
   @override
-  String get ridePaid => 'Paid. Thank you.';
+  String get ridePaid => 'Payé. Merci.';
 
   @override
-  String get rideRateTitle => 'How was your driver?';
+  String get rideRateTitle => 'Comment était votre chauffeur ?';
 
   @override
   String rideRated(int stars) {
-    return 'You rated your driver $stars out of 5.';
+    return 'Votre note au chauffeur : $stars sur 5.';
   }
 
   @override
-  String get myRidesSignInTitle => 'Sign in to see your rides';
+  String get myRidesSignInTitle => 'Connectez-vous pour voir vos courses';
 
   @override
-  String get myRidesSignInMessage => 'Your rides and their receipts show here.';
+  String get myRidesSignInMessage =>
+      'Vos courses et leurs reçus apparaissent ici.';
 
   @override
-  String get loadingRides => 'Loading the rides';
+  String get loadingRides => 'Chargement des courses';
 
   @override
-  String get noRidesTitle => 'No rides yet';
+  String get noRidesTitle => 'Aucune course pour l\'instant';
 
   @override
-  String get noRidesMessage => 'Where would you like to go?';
+  String get noRidesMessage => 'Où souhaitez-vous aller ?';
 
   @override
-  String get driverTitle => 'Driver';
+  String get driverTitle => 'Chauffeur';
 
   @override
   String get riderView => 'Vue passager';
@@ -5297,40 +5325,40 @@ class AppLocalizationsFr extends AppLocalizations {
   String get driverMode => 'Mode chauffeur';
 
   @override
-  String get notDriverTitle => 'For our drivers';
+  String get notDriverTitle => 'Réservé à nos chauffeurs';
 
   @override
   String get notDriverMessage =>
-      'This screen is for the company\'s drivers. Ask the company to add your number.';
+      'Cet écran est destiné aux chauffeurs de l\'entreprise. Demandez-lui d\'ajouter votre numéro.';
 
   @override
-  String get driverOnline => 'Online';
+  String get driverOnline => 'En ligne';
 
   @override
-  String get driverOfflineHint => 'Go online to get rides.';
+  String get driverOfflineHint => 'Passez en ligne pour recevoir des courses.';
 
   @override
   String driverToday(int rides, String earned) {
     String _temp0 = intl.Intl.pluralLogic(
       rides,
       locale: localeName,
-      other: '$rides rides today · $earned',
-      one: '1 ride today · $earned',
-      zero: 'No rides today yet',
+      other: '$rides courses aujourd\'hui · $earned',
+      one: '$rides course aujourd\'hui · $earned',
+      zero: 'Aucune course aujourd\'hui',
     );
     return '$_temp0';
   }
 
   @override
   String get driverWaiting =>
-      'Waiting for a ride. Keep this screen open: your position is shared while you are online.';
+      'En attente d\'une course. Gardez cet écran ouvert : votre position est partagée tant que vous êtes en ligne.';
 
   @override
   String get driverSharing =>
-      'While you are online and this screen is open, your position is shared with the company and your rider.';
+      'Tant que vous êtes en ligne avec cet écran ouvert, votre position est partagée avec l\'entreprise et votre passager.';
 
   @override
-  String get driverOffer => 'New ride';
+  String get driverOffer => 'Nouvelle course';
 
   @override
   String driverSecondsLeft(int seconds) {
@@ -5339,144 +5367,145 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String driverPickupKm(String km) {
-    return '$km km to the pickup';
+    return 'Départ à $km km';
   }
 
   @override
-  String get driverAccept => 'Accept';
+  String get driverAccept => 'Accepter';
 
   @override
-  String get driverDecline => 'Decline';
+  String get driverDecline => 'Refuser';
 
   @override
-  String get driverOpenRide => 'Open my current ride';
+  String get driverOpenRide => 'Ouvrir ma course en cours';
 
   @override
-  String get driverCurrent => 'Current';
+  String get driverCurrent => 'En cours';
 
   @override
-  String get driverDone => 'Done';
+  String get driverDone => 'Terminées';
 
   @override
-  String get driverEarnings => 'Earnings';
+  String get driverEarnings => 'Revenus';
 
   @override
-  String get driverNoRides => 'No rides here';
+  String get driverNoRides => 'Aucune course ici';
 
   @override
-  String get driverNoRidesMessage => 'Rides you take show here.';
+  String get driverNoRidesMessage => 'Les courses acceptées apparaissent ici.';
 
   @override
-  String get earningsToday => 'Today';
+  String get earningsToday => 'Aujourd\'hui';
 
   @override
-  String get earningsWeek => 'This week';
+  String get earningsWeek => 'Cette semaine';
 
   @override
-  String get earningsMonth => 'This month';
+  String get earningsMonth => 'Ce mois-ci';
 
   @override
-  String get earningsRides => 'Rides';
+  String get earningsRides => 'Courses';
 
   @override
-  String get earningsFares => 'Fares';
+  String get earningsFares => 'Tarifs';
 
   @override
-  String get earningsCash => 'Cash collected';
+  String get earningsCash => 'Espèces encaissées';
 
   @override
-  String get earningsCompany => 'Company\'s share';
+  String get earningsCompany => 'Part de l\'entreprise';
 
   @override
-  String get earningsEarned => 'You made';
+  String get earningsEarned => 'Vos gains';
 
   @override
   String earningsRidesCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count rides',
-      one: '1 ride',
+      other: '$count courses',
+      one: '$count course',
     );
     return '$_temp0';
   }
 
   @override
-  String get driverArrived => 'I\'ve arrived';
+  String get driverArrived => 'Je suis sur place';
 
   @override
-  String get driverStart => 'Start the ride';
+  String get driverStart => 'Démarrer la course';
 
   @override
-  String get driverEnd => 'End the ride';
+  String get driverEnd => 'Terminer la course';
 
   @override
   String driverWaitingSince(String time) {
-    return 'Waiting since $time';
+    return 'En attente depuis $time';
   }
 
   @override
   String driverCollect(String amount) {
-    return 'Collect $amount in cash.';
+    return 'Encaissez $amount en espèces.';
   }
 
   @override
-  String get driverCardRide => 'The rider pays by card in the app.';
+  String get driverCardRide =>
+      'Le passager paie par carte dans l\'application.';
 
   @override
-  String get driverRider => 'Rider';
+  String get driverRider => 'Passager';
 
   @override
-  String get driverPinTitle => 'Rider\'s code';
+  String get driverPinTitle => 'Code du passager';
 
   @override
   String get driverPinHint =>
-      'Ask the rider for the 4-digit code in their app.';
+      'Demandez au passager le code à 4 chiffres affiché dans son application.';
 
   @override
-  String get driverCancelTitle => 'Cancel this ride?';
+  String get driverCancelTitle => 'Annuler cette course ?';
 
   @override
   String driverNoShowAfter(int minutes) {
-    return 'If the rider doesn\'t come, you can cancel $minutes min after arriving. Otherwise the ride goes to another driver.';
+    return 'Si le passager ne vient pas, vous pouvez annuler $minutes min après votre arrivée. Sinon, la course passe à un autre chauffeur.';
   }
 
   @override
   String get driverCancelNoShowHint =>
-      'The rider didn\'t come: the company\'s cancellation fee is charged to them.';
+      'Le passager n\'est pas venu : les frais d\'annulation de l\'entreprise lui sont facturés.';
 
   @override
-  String get driverCantMakeIt => 'I can\'t make it';
+  String get driverCantMakeIt => 'Je ne peux pas venir';
 
   @override
-  String get driverNoShow => 'The rider didn\'t come';
+  String get driverNoShow => 'Passager absent';
 
   @override
-  String get ridePayCash => 'Cash to the driver';
+  String get ridePayCash => 'Espèces au chauffeur';
 
   @override
   String get teachersTitle => 'Enseignants';
 
   @override
-  String get teachersSearch => 'Search teachers or subjects';
+  String get teachersSearch => 'Formateurs ou matières';
 
   @override
-  String get teachersEmpty => 'No teachers here yet';
+  String get teachersEmpty => 'Aucun formateur pour l\'instant';
 
   @override
-  String get teachersAllSubjects => 'All';
+  String get teachersAllSubjects => 'Tout';
 
   @override
-  String get teacherFeatured => 'Featured';
+  String get teacherFeatured => 'À la une';
 
   @override
   String teacherCourseCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count courses',
-      one: '1 course',
-      zero: 'No courses yet',
+      other: '$count cours',
+      one: '$count cours',
+      zero: 'Aucun cours pour l\'instant',
     );
     return '$_temp0';
   }
@@ -5486,8 +5515,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count students',
-      one: '1 student',
+      other: '$count étudiants',
+      one: '$count étudiant',
     );
     return '$_temp0';
   }
@@ -5497,39 +5526,40 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count followers',
-      one: '1 follower',
+      other: '$count abonnés',
+      one: '$count abonné',
     );
     return '$_temp0';
   }
 
   @override
-  String get teacherFollow => 'Follow';
+  String get teacherFollow => 'Suivre';
 
   @override
-  String get teacherFollowing => 'Following';
+  String get teacherFollowing => 'Suivi';
 
   @override
   String teacherFollowed(String name) {
-    return 'You\'ll hear when $name publishes a new course.';
+    return 'Nous vous préviendrons quand $name publiera un nouveau cours.';
   }
 
   @override
   String teacherCoursesTitle(String name) {
-    return 'Courses by $name';
+    return 'Les cours de $name';
   }
 
   @override
   String teacherRate(String name) {
-    return 'Rate $name';
+    return 'Noter $name';
   }
 
   @override
-  String get teacherRateHint => 'Join one of their courses to rate them.';
+  String get teacherRateHint =>
+      'Suivez l\'un de ses cours pour pouvoir le noter.';
 
   @override
   String teacherRated(String name) {
-    return 'Thanks for rating $name!';
+    return 'Merci d\'avoir noté $name !';
   }
 
   @override
@@ -5543,236 +5573,240 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get teachIntro =>
-      'Tell the academy who you are and what you\'d teach. Its answer shows here.';
+      'Dites à l\'académie qui vous êtes et ce que vous enseigneriez. Sa réponse s\'affiche ici.';
 
   @override
-  String get teachName => 'Your name';
+  String get teachName => 'Votre nom';
 
   @override
-  String get teachBio => 'About you';
+  String get teachBio => 'Votre présentation';
 
   @override
-  String get teachBioHint => 'Your experience, and what you would teach';
+  String get teachBioHint => 'Votre expérience et ce que vous enseigneriez';
 
   @override
-  String get teachSubjects => 'Subjects';
+  String get teachSubjects => 'Matières';
 
   @override
-  String get teachSubjectsHint => 'Separated by commas, like Arabic, Grammar';
+  String get teachSubjectsHint =>
+      'Séparées par des virgules, ex. : arabe, grammaire';
 
   @override
-  String get teachSend => 'Send application';
+  String get teachSend => 'Envoyer ma candidature';
 
   @override
   String get teachPending =>
-      'Your application was sent. The academy will answer here.';
+      'Candidature envoyée. L\'académie vous répondra ici.';
 
   @override
   String get teachApproved =>
-      'You\'re one of the academy\'s teachers. Open the Teacher tab.';
+      'Vous faites partie des formateurs de l\'académie. Ouvrez l\'onglet Formateur.';
 
   @override
-  String get teachDeclined => 'The academy declined your application.';
+  String get teachDeclined => 'L\'académie n\'a pas retenu votre candidature.';
 
   @override
   String teachNote(String note) {
-    return 'The academy\'s note: $note';
+    return 'Note de l\'académie : $note';
   }
 
   @override
-  String get teachApplyAgain => 'Apply again';
+  String get teachApplyAgain => 'Postuler à nouveau';
 
   @override
   String get tabTeacher => 'Enseignant';
 
   @override
   String teacherShare(String percent) {
-    return 'Your share: $percent%';
+    return 'Votre part : $percent %';
   }
 
   @override
-  String get teacherTabCourses => 'Courses';
+  String get teacherTabCourses => 'Cours';
 
   @override
   String get teacherTabQuestions => 'Questions';
 
   @override
-  String get teacherTabEarnings => 'Earnings';
+  String get teacherTabEarnings => 'Revenus';
 
   @override
-  String get teacherNewCourse => 'New course';
+  String get teacherNewCourse => 'Nouveau cours';
 
   @override
   String get teacherNoCourses =>
-      'Start your first course, add its lessons and send it to the academy for review.';
+      'Créez votre premier cours, ajoutez ses leçons et soumettez-le à l\'académie.';
 
   @override
-  String get stageDraft => 'Draft';
+  String get stageDraft => 'Brouillon';
 
   @override
-  String get stageInReview => 'With the academy';
+  String get stageInReview => 'Chez l\'académie';
 
   @override
-  String get stageReturned => 'Needs changes';
+  String get stageReturned => 'À modifier';
 
   @override
-  String get stagePublished => 'Published';
+  String get stagePublished => 'Publié';
 
   @override
-  String get stageHidden => 'Hidden';
+  String get stageHidden => 'Masqué';
 
   @override
-  String get courseFieldTitle => 'Title';
+  String get courseFieldTitle => 'Titre';
 
   @override
   String get courseFieldDescription => 'Description';
 
   @override
   String courseFieldPrice(String currency) {
-    return 'Price ($currency)';
+    return 'Prix ($currency)';
   }
 
   @override
-  String get courseFieldPriceHint => '0 for a free course';
+  String get courseFieldPriceHint => '0 pour un cours gratuit';
 
   @override
-  String get courseFieldLevel => 'Level';
+  String get courseFieldLevel => 'Niveau';
 
   @override
-  String get levelBeginner => 'Beginner';
+  String get levelBeginner => 'Débutant';
 
   @override
-  String get levelIntermediate => 'Intermediate';
+  String get levelIntermediate => 'Intermédiaire';
 
   @override
-  String get levelAdvanced => 'Advanced';
+  String get levelAdvanced => 'Avancé';
 
   @override
-  String get courseFieldCategory => 'Category';
+  String get courseFieldCategory => 'Catégorie';
 
   @override
-  String get courseNoCategory => 'None';
+  String get courseNoCategory => 'Aucune';
 
   @override
-  String get courseCreate => 'Create course';
+  String get courseCreate => 'Créer le cours';
 
   @override
-  String get courseSave => 'Save changes';
+  String get courseSave => 'Enregistrer';
 
   @override
-  String get courseEditDetails => 'Edit details';
+  String get courseEditDetails => 'Modifier les infos';
 
   @override
-  String get courseAddSection => 'Add a section';
+  String get courseAddSection => 'Ajouter une section';
 
   @override
-  String get courseSectionTitle => 'Section title';
+  String get courseSectionTitle => 'Titre de la section';
 
   @override
-  String get courseAddLesson => 'Add a lesson';
+  String get courseAddLesson => 'Ajouter une leçon';
 
   @override
-  String get lessonFieldTitle => 'Lesson title';
+  String get lessonFieldTitle => 'Titre de la leçon';
 
   @override
-  String get lessonFieldText => 'Text (optional)';
+  String get lessonFieldText => 'Texte (facultatif)';
 
   @override
-  String get lessonFieldVideo => 'Video address (YouTube, Vimeo or a link)';
+  String get lessonFieldVideo =>
+      'Adresse de la vidéo (YouTube, Vimeo ou un lien)';
 
   @override
-  String get lessonPickFile => 'Upload a video or PDF';
+  String get lessonPickFile => 'Importer une vidéo ou un PDF';
 
   @override
   String lessonUploading(int percent) {
-    return 'Uploading… $percent%';
+    return 'Envoi… $percent %';
   }
 
   @override
-  String get lessonFieldMinutes => 'Length in minutes (optional)';
+  String get lessonFieldMinutes => 'Durée en minutes (facultatif)';
 
   @override
-  String get lessonFieldPreview => 'Free preview: open before joining';
+  String get lessonFieldPreview =>
+      'Aperçu gratuit : visible avant l\'inscription';
 
   @override
-  String get lessonNeedsContent => 'Add a video, a PDF or some text.';
+  String get lessonNeedsContent => 'Ajoutez une vidéo, un PDF ou du texte.';
 
   @override
-  String get lessonFileTooBig => 'This file is too big.';
+  String get lessonFileTooBig => 'Ce fichier est trop volumineux.';
 
   @override
-  String get lessonFileType => 'Choose an MP4, MOV or WebM video, or a PDF.';
+  String get lessonFileType =>
+      'Choisissez une vidéo MP4, MOV ou WebM, ou un PDF.';
 
   @override
-  String get lessonKindVideo => 'Video';
+  String get lessonKindVideo => 'Vidéo';
 
   @override
   String get lessonKindPdf => 'PDF';
 
   @override
-  String get lessonKindText => 'Text';
+  String get lessonKindText => 'Texte';
 
   @override
-  String get lessonRemove => 'Remove the lesson';
+  String get lessonRemove => 'Supprimer la leçon';
 
   @override
-  String get courseSendForReview => 'Send for review';
+  String get courseSendForReview => 'Soumettre';
 
   @override
   String get courseSentForReview =>
-      'Sent. The academy will publish it or tell you what to change.';
+      'Envoyé. L\'académie le publiera ou vous dira quoi modifier.';
 
   @override
-  String get courseInReviewNote => 'The academy is checking this course.';
+  String get courseInReviewNote => 'L\'académie examine ce cours.';
 
   @override
   String get coursePublishedNote =>
-      'Students see this course. New lessons go live at once.';
+      'Les étudiants voient ce cours. Les nouvelles leçons sont en ligne aussitôt.';
 
   @override
-  String get teacherNoQuestions => 'No questions from your students yet.';
+  String get teacherNoQuestions => 'Pas encore de questions de vos étudiants.';
 
   @override
-  String get questionWaiting => 'Waiting for you';
+  String get questionWaiting => 'En attente de vous';
 
   @override
-  String get questionAnswered => 'Answered';
+  String get questionAnswered => 'Répondues';
 
   @override
-  String get periodLastMonth => 'Last month';
+  String get periodLastMonth => 'Mois dernier';
 
   @override
-  String get periodYear => 'This year';
+  String get periodYear => 'Cette année';
 
   @override
   String teacherSold(int count, String amount) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count sold · $amount',
-      one: '1 sold · $amount',
-      zero: 'Nothing sold',
+      other: '$count ventes · $amount',
+      one: '$count vente · $amount',
+      zero: 'Aucune vente',
     );
     return '$_temp0';
   }
 
   @override
   String teacherRefunds(String amount) {
-    return 'Refunds: $amount';
+    return 'Remboursements : $amount';
   }
 
   @override
-  String get teacherEarned => 'Your share';
+  String get teacherEarned => 'Votre part';
 
   @override
   String get teacherPaidBy =>
-      'Sales on the academy\'s payment page, less refunds. The academy pays you.';
+      'Ventes sur la page de paiement de l\'académie, remboursements déduits. L\'académie vous paie.';
 
   @override
-  String get teacherEditProfile => 'Edit your profile';
+  String get teacherEditProfile => 'Modifier votre profil';
 
   @override
-  String get teacherProfileSaved => 'Saved.';
+  String get teacherProfileSaved => 'Enregistré.';
 
   @override
   String get tabSchool => 'École';
@@ -5781,89 +5815,91 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tabClassroom => 'Classe';
 
   @override
-  String get schoolSignInTitle => 'Sign in to see your school';
+  String get schoolSignInTitle => 'Connectez-vous pour voir votre école';
 
   @override
   String get schoolSignInMessage =>
-      'Use the mobile number you gave the school. Parents see each of their children.';
+      'Utilisez le numéro de mobile donné à l\'école. Les parents voient chacun de leurs enfants.';
 
   @override
-  String get schoolNotMemberTitle => 'This number isn\'t on the school\'s list';
+  String get schoolNotMemberTitle =>
+      'Ce numéro n\'est pas sur la liste de l\'école';
 
   @override
   String get schoolNotMemberMessage =>
-      'Ask the school to add the number you signed in with, then open this tab again.';
+      'Demandez à l\'école d\'ajouter le numéro utilisé pour vous connecter, puis rouvrez cet onglet.';
 
   @override
-  String get schoolNoStudents => 'No student yet';
+  String get schoolNoStudents => 'Aucun élève pour l\'instant';
 
   @override
   String get schoolNoStudentsMessage =>
-      'Ask the school to link your children to your number.';
+      'Demandez à l\'école d\'associer vos enfants à votre numéro.';
 
   @override
-  String get schoolForWorkersTitle => 'This tab is for students and parents';
+  String get schoolForWorkersTitle =>
+      'Onglet réservé aux élèves et aux parents';
 
   @override
   String get schoolForStaffMessage =>
-      'What you need at work is in the Staff tab: checking in and out, your leave, the staff\'s news, the calendar and the library.';
+      'Vos outils de travail sont dans l\'onglet Personnel : pointage, congés, infos du personnel, calendrier et bibliothèque.';
 
   @override
   String get schoolForTeachersMessage =>
-      'What you need at work is in the Classroom tab: your classes, checking in and out, the calendar and the exams.';
+      'Vos outils de travail sont dans l\'onglet Classe : vos classes, le pointage, le calendrier et les examens.';
 
   @override
-  String get schoolOpenStaff => 'Open Staff';
+  String get schoolOpenStaff => 'Ouvrir Personnel';
 
   @override
-  String get schoolOpenClassroom => 'Open Classroom';
+  String get schoolOpenClassroom => 'Ouvrir Classe';
 
   @override
-  String get schoolToday => 'Today';
+  String get schoolToday => 'Aujourd\'hui';
 
   @override
   String schoolTodayDay(String day) {
-    return 'Today, $day';
+    return 'Aujourd\'hui, $day';
   }
 
   @override
-  String get schoolNoLessonsToday => 'No lessons today.';
+  String get schoolNoLessonsToday => 'Pas de cours aujourd\'hui.';
 
   @override
-  String get schoolEverything => 'Your school';
+  String get schoolEverything => 'Votre école';
 
   @override
   String get schoolHomework => 'Devoirs';
 
   @override
-  String get schoolGrades => 'Grades';
+  String get schoolGrades => 'Notes';
 
   @override
-  String get schoolAttendance => 'Attendance';
+  String get schoolAttendance => 'Présences';
 
   @override
-  String get schoolTimetable => 'Timetable';
+  String get schoolTimetable => 'Emploi du temps';
 
   @override
-  String get schoolFees => 'Fees';
+  String get schoolFees => 'Frais';
 
   @override
   String get schoolNews => 'Actualités de l\'école';
 
   @override
-  String get schoolNoNews => 'No news yet.';
+  String get schoolNoNews => 'Aucune actualité.';
 
   @override
   String schoolRoom(String room) {
-    return 'Room $room';
+    return 'Salle $room';
   }
 
   @override
-  String get schoolNoTimetable => 'No timetable yet';
+  String get schoolNoTimetable => 'Pas encore d\'emploi du temps';
 
   @override
   String get schoolNoTimetableMessage =>
-      'The school adds the week\'s lessons; they show here.';
+      'L\'école ajoute les cours de la semaine ; ils s\'affichent ici.';
 
   @override
   String feesDue(String amount) {
@@ -5874,300 +5910,303 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeworkDue => 'À rendre';
 
   @override
-  String get homeworkDone => 'Done';
+  String get homeworkDone => 'Faits';
 
   @override
-  String get homeworkNoneDue => 'Nothing to do. Well done!';
+  String get homeworkNoneDue => 'Rien à faire. Bravo !';
 
   @override
-  String get homeworkNoneDone => 'No homework here yet.';
+  String get homeworkNoneDone => 'Aucun devoir ici pour l\'instant.';
 
   @override
   String homeworkDueOn(String date) {
-    return 'Due $date';
+    return 'Pour le $date';
   }
 
   @override
-  String get homeworkHandedIn => 'Handed in';
+  String get homeworkHandedIn => 'Rendu';
 
   @override
-  String get homeworkLate => 'Handed in late';
+  String get homeworkLate => 'Rendu en retard';
 
   @override
-  String get homeworkYourWork => 'What was handed in';
+  String get homeworkYourWork => 'Travail rendu';
 
   @override
-  String get homeworkMark => 'Mark';
+  String get homeworkMark => 'Note';
 
   @override
-  String get homeworkAnswer => 'Your answer';
+  String get homeworkAnswer => 'Votre réponse';
 
   @override
-  String get homeworkAddPhoto => 'Take a photo';
+  String get homeworkAddPhoto => 'Prendre une photo';
 
   @override
-  String get homeworkAddFile => 'Add a PDF or a picture';
+  String get homeworkAddFile => 'Ajouter un PDF ou une image';
 
   @override
-  String get homeworkRemoveFile => 'Remove the file';
+  String get homeworkRemoveFile => 'Retirer le fichier';
 
   @override
-  String get homeworkFileType => 'Send a photo (JPEG, PNG or WebP) or a PDF.';
+  String get homeworkFileType =>
+      'Envoyez une photo (JPEG, PNG ou WebP) ou un PDF.';
 
   @override
   String get homeworkFileTooBig =>
-      'This file is too big: photos up to 20 MB, PDFs up to 200 MB.';
+      'Fichier trop lourd : photos jusqu\'à 20 MB, PDF jusqu\'à 200 MB.';
 
   @override
   String get homeworkNeedsSomething =>
-      'Write your answer or add a photo or a PDF.';
+      'Écrivez votre réponse ou ajoutez une photo ou un PDF.';
 
   @override
-  String get homeworkSend => 'Hand in';
+  String get homeworkSend => 'Rendre';
 
   @override
-  String get homeworkSendAgain => 'Hand in again';
+  String get homeworkSendAgain => 'Rendre à nouveau';
 
   @override
-  String get homeworkSent => 'Handed in. Your teacher sees it now.';
+  String get homeworkSent => 'Rendu. Votre enseignant le voit dès maintenant.';
 
   @override
-  String get gradesNone => 'No grades yet';
+  String get gradesNone => 'Pas encore de notes';
 
   @override
-  String get gradesNoneMessage => 'Scores show here as teachers enter them.';
+  String get gradesNoneMessage =>
+      'Les résultats s\'affichent ici dès que les enseignants les saisissent.';
 
   @override
-  String get gradesComing => 'Coming up';
+  String get gradesComing => 'Prochainement';
 
   @override
-  String get assessmentExam => 'Exam';
+  String get assessmentExam => 'Examen';
 
   @override
   String get assessmentQuiz => 'Quiz';
 
   @override
-  String get assessmentAssignment => 'Assignment';
+  String get assessmentAssignment => 'Devoir';
 
   @override
   String attendanceSince(String date) {
-    return 'Since $date';
+    return 'Depuis le $date';
   }
 
   @override
-  String get attendanceNone => 'No absences or late days. Keep it up!';
+  String get attendanceNone =>
+      'Aucune absence ni aucun retard. Continuez comme ça !';
 
   @override
-  String get attendancePresent => 'Present';
+  String get attendancePresent => 'Présent';
 
   @override
   String get attendanceAbsent => 'Absent';
 
   @override
-  String get attendanceLate => 'Late';
+  String get attendanceLate => 'En retard';
 
   @override
-  String get attendanceExcused => 'Excused';
+  String get attendanceExcused => 'Excusé';
 
   @override
-  String get feesNone => 'No fees';
+  String get feesNone => 'Aucuns frais';
 
   @override
   String get feesNoneMessage =>
-      'Fees the school adds show here, with a receipt for each payment.';
+      'Les frais ajoutés par l\'école s\'affichent ici, avec un reçu pour chaque paiement.';
 
   @override
-  String get feesStillDue => 'Still due';
+  String get feesStillDue => 'Reste à payer';
 
   @override
   String get feesPayAtSchool =>
-      'Pay at the school; the payment shows here with its receipt.';
+      'Payez à l\'école ; le paiement s\'affiche ici avec son reçu.';
 
   @override
-  String get feeDue => 'Due';
+  String get feeDue => 'À payer';
 
   @override
   String feeDueOn(String date) {
-    return 'Due by $date';
+    return 'À payer avant le $date';
   }
 
   @override
-  String get feePaid => 'Paid';
+  String get feePaid => 'Payé';
 
   @override
   String feePaidOn(String date) {
-    return 'Paid on $date';
+    return 'Payé le $date';
   }
 
   @override
   String feePay(String amount) {
-    return 'Pay $amount';
+    return 'Payer $amount';
   }
 
   @override
-  String get feePaidThanks => 'Paid. The receipt is here.';
+  String get feePaidThanks => 'Paiement effectué. Le reçu est ici.';
 
   @override
-  String get feeReceipt => 'Receipt';
+  String get feeReceipt => 'Reçu';
 
   @override
-  String get classroomNotTeacher => 'For the school\'s teachers';
+  String get classroomNotTeacher => 'Réservé aux enseignants de l\'école';
 
   @override
   String get classroomNotTeacherMessage =>
-      'The school adds its teachers\' numbers; they sign in with them and their classes show here.';
+      'L\'école ajoute les numéros de ses enseignants ; ils se connectent avec et leurs classes s\'affichent ici.';
 
   @override
-  String get classroomClasses => 'Your classes';
+  String get classroomClasses => 'Vos classes';
 
   @override
   String get classroomNoClasses =>
-      'No classes yet: the school adds you to its timetable.';
+      'Aucune classe : l\'école doit vous ajouter à son emploi du temps.';
 
   @override
-  String get classroomYourClass => 'Your class';
+  String get classroomYourClass => 'Votre classe';
 
   @override
   String classroomStudents(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count students',
-      one: '1 student',
+      other: '$count élèves',
+      one: '$count élève',
     );
     return '$_temp0';
   }
 
   @override
-  String get classroomTakeAttendance => 'Attendance';
+  String get classroomTakeAttendance => 'Présences';
 
   @override
-  String get classroomWrite => 'Write to the class';
+  String get classroomWrite => 'Écrire à la classe';
 
   @override
   String classroomWriteTo(String name) {
-    return 'Write to $name';
+    return 'Écrire à $name';
   }
 
   @override
-  String get classroomAssessments => 'Exams and scores';
+  String get classroomAssessments => 'Examens et notes';
 
   @override
-  String get classroomGiveHomework => 'Give homework';
+  String get classroomGiveHomework => 'Donner un devoir';
 
   @override
-  String get classroomNoHomework => 'No homework given yet.';
+  String get classroomNoHomework => 'Aucun devoir donné.';
 
   @override
-  String get classroomNewAssessment => 'New exam or quiz';
+  String get classroomNewAssessment => 'Nouvel examen ou quiz';
 
   @override
-  String get classroomNoAssessments => 'No exams or quizzes yet.';
+  String get classroomNoAssessments => 'Aucun examen ni quiz.';
 
   @override
   String classroomHandedIn(int done, int total, int marked) {
-    return '$done of $total handed in · $marked marked';
+    return '$done sur $total rendus · $marked notés';
   }
 
   @override
   String classroomScored(int count, String max) {
-    return '$count scored · out of $max';
+    return 'Notés : $count · sur $max';
   }
 
   @override
   String classroomOutOf(String max) {
-    return 'out of $max';
+    return 'sur $max';
   }
 
   @override
-  String get classroomSubject => 'Subject';
+  String get classroomSubject => 'Matière';
 
   @override
-  String get classroomTitle => 'Title';
+  String get classroomTitle => 'Titre';
 
   @override
-  String get classroomInstructions => 'Instructions (optional)';
+  String get classroomInstructions => 'Consignes (facultatif)';
 
   @override
-  String get classroomDue => 'Due';
+  String get classroomDue => 'Pour le';
 
   @override
   String get classroomDate => 'Date';
 
   @override
-  String get classroomChooseDay => 'Choose';
+  String get classroomChooseDay => 'Choisir';
 
   @override
-  String get classroomFullMark => 'Full mark';
+  String get classroomFullMark => 'Barème';
 
   @override
-  String get classroomGive => 'Give';
+  String get classroomGive => 'Donner';
 
   @override
-  String get classroomAdd => 'Add';
+  String get classroomAdd => 'Ajouter';
 
   @override
   String get classroomHomeworkMissing =>
-      'Choose the subject, write a title and choose the due day.';
+      'Choisissez la matière, écrivez un titre et choisissez la date de remise.';
 
   @override
   String get classroomHomeworkGiven =>
-      'Given. The class and their families were told.';
+      'Devoir donné. La classe et les familles sont prévenues.';
 
   @override
   String get classroomAssessmentMissing =>
-      'Choose the subject, and write a title, the full mark and the day.';
+      'Choisissez la matière, puis indiquez un titre, le barème et la date.';
 
   @override
   String get classroomMessage => 'Message';
 
   @override
-  String get classroomMessageMissing => 'Write a title and the message.';
+  String get classroomMessageMissing => 'Écrivez un titre et le message.';
 
   @override
-  String get classroomMessageSent => 'Sent to the class and their families.';
+  String get classroomMessageSent => 'Envoyé à la classe et aux familles.';
 
   @override
   String classroomAttendanceOf(String name) {
-    return 'Attendance: $name';
+    return 'Présences : $name';
   }
 
   @override
   String get classroomNotTaken =>
-      'Not taken yet: everyone is present until you change it.';
+      'Appel non fait : tout le monde est présent tant que vous ne changez rien.';
 
   @override
-  String get classroomNoStudents => 'No students in this class yet.';
+  String get classroomNoStudents => 'Aucun élève dans cette classe.';
 
   @override
-  String get classroomSaveAttendance => 'Save attendance';
+  String get classroomSaveAttendance => 'Enregistrer l\'appel';
 
   @override
   String get classroomAttendanceSaved =>
-      'Saved. Families of those absent or late were told.';
+      'Enregistré. Les familles des absents et retardataires sont prévenues.';
 
   @override
-  String get classroomNotHandedIn => 'Not handed in';
+  String get classroomNotHandedIn => 'Non rendu';
 
   @override
-  String get classroomMarkHint => 'Like 9/10, A or Excellent';
+  String get classroomMarkHint => 'Ex. 9/10, A ou Excellent';
 
   @override
-  String get classroomFeedback => 'Feedback (optional)';
+  String get classroomFeedback => 'Appréciation (facultatif)';
 
   @override
-  String get classroomMarkMissing => 'Write the mark.';
+  String get classroomMarkMissing => 'Saisissez la note.';
 
   @override
-  String get classroomSaveScores => 'Save scores';
+  String get classroomSaveScores => 'Enregistrer les notes';
 
   @override
   String get classroomScoresSaved =>
-      'Saved. Students and families were told of new scores.';
+      'Enregistré. Les élèves et les familles sont prévenus des nouvelles notes.';
 
   @override
   String classroomScoreRange(String max) {
-    return 'A score is from 0 to $max.';
+    return 'La note va de 0 à $max.';
   }
 
   @override
@@ -6176,7 +6215,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count taxis près de vous',
-      one: '1 taxi près de vous',
+      one: '$count taxi près de vous',
       zero: 'Aucun taxi libre près de vous',
     );
     return '$_temp0';
@@ -6188,33 +6227,33 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get taxiWhereFrom => 'Where from?';
+  String get taxiWhereFrom => 'D\'où partir ?';
 
   @override
   String taxiFrom(String place) {
-    return 'From: $place';
+    return 'Départ : $place';
   }
 
   @override
   String taxiTo(String place) {
-    return 'To: $place';
+    return 'Arrivée : $place';
   }
 
   @override
   String taxiRequestType(String type) {
-    return 'Request $type';
+    return 'Commander $type';
   }
 
   @override
   String taxiArrivingIn(int minutes) {
-    return 'Arriving in $minutes min';
+    return 'Arrivée dans $minutes min';
   }
 
   @override
-  String get taxiLive => 'Live';
+  String get taxiLive => 'En direct';
 
   @override
-  String get taxiAvailable => 'Available for requests';
+  String get taxiAvailable => 'Disponible pour les courses';
 
   @override
   String get taxiSearchHint => 'Rechercher un lieu';
@@ -6223,10 +6262,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get taxiSearchNone => 'Aucun lieu trouvé. Essayez d\'autres mots.';
 
   @override
-  String get taxiChooseOnMap => 'Choose on the map';
+  String get taxiChooseOnMap => 'Choisir sur la carte';
 
   @override
-  String get taxiOnMap => 'Pinned on the map';
+  String get taxiOnMap => 'Placé sur la carte';
 
   @override
   String get taxiPlaceFailed =>
@@ -6237,32 +6276,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String assignmentOutOf(int points) {
-    return 'Out of $points points';
+    return 'Sur $points points';
   }
 
   @override
   String assignmentPassScore(int points) {
-    return 'Pass score: $points';
+    return 'Note de passage : $points';
   }
 
   @override
   String get assignmentWaiting =>
-      'Handed in. Waiting for your teacher\'s grade.';
+      'Rendu. En attente de la note de votre enseignant.';
 
   @override
   String get assignmentReturned =>
-      'Your teacher sent it back. Change it and hand it in again.';
+      'Votre enseignant vous l\'a renvoyé. Modifiez-le et rendez-le à nouveau.';
 
   @override
   String assignmentGraded(int score, int max) {
-    return 'Graded: $score of $max';
+    return 'Noté : $score sur $max';
   }
 
   @override
-  String get assignmentBelowPass => 'Below the pass score.';
+  String get assignmentBelowPass => 'Sous la note de passage.';
 
   @override
-  String get assignmentFeedback => 'Your teacher\'s note';
+  String get assignmentFeedback => 'Remarque de votre enseignant';
 
   @override
   String get liveClass => 'Cours en direct';
@@ -6271,109 +6310,111 @@ class AppLocalizationsFr extends AppLocalizations {
   String get liveClasses => 'Cours en direct';
 
   @override
-  String get liveUpcoming => 'Coming up';
+  String get liveUpcoming => 'À venir';
 
   @override
-  String get livePast => 'Past';
+  String get livePast => 'Passés';
 
   @override
-  String get liveNow => 'On now';
+  String get liveNow => 'En cours';
 
   @override
-  String get liveEnded => 'This live class is over.';
+  String get liveEnded => 'Ce cours en direct est terminé.';
 
   @override
-  String get liveJoin => 'Join the live class';
+  String get liveJoin => 'Rejoindre le direct';
 
   @override
-  String get liveJoinSoon => 'You can join from 15 minutes before it starts.';
+  String get liveJoinSoon =>
+      'Vous pourrez le rejoindre 15 minutes avant le début.';
 
   @override
-  String get liveStartsSoon => 'Starts soon. You can join now.';
+  String get liveStartsSoon =>
+      'Ça commence bientôt. Vous pouvez rejoindre le cours.';
 
   @override
-  String get liveRecording => 'Watch the recording';
+  String get liveRecording => 'Voir l\'enregistrement';
 
   @override
-  String get liveNone => 'No live classes coming up.';
+  String get liveNone => 'Aucun cours en direct à venir.';
 
   @override
-  String get liveNonePast => 'No past live classes yet.';
+  String get liveNonePast => 'Aucun cours en direct passé.';
 
   @override
   String get lockedPreviousNotDone =>
-      'Finish what comes before it in the course first.';
+      'Terminez d\'abord ce qui précède dans le cours.';
 
   @override
-  String get lockedAccessEnded => 'Your access to this course has ended.';
+  String get lockedAccessEnded => 'Votre accès à ce cours a pris fin.';
 
   @override
-  String get afterPrevious => 'After the one before';
+  String get afterPrevious => 'Après le précédent';
 
   @override
-  String get shortAnswerHint => 'Write your answer';
+  String get shortAnswerHint => 'Écrivez votre réponse';
 
   @override
-  String get quizReviewTitle => 'Your answers';
+  String get quizReviewTitle => 'Vos réponses';
 
   @override
   String quizReviewYours(String answer) {
-    return 'Your answer: $answer';
+    return 'Votre réponse : $answer';
   }
 
   @override
   String quizReviewRight(String answer) {
-    return 'Right answer: $answer';
+    return 'Bonne réponse : $answer';
   }
 
   @override
-  String get quizReviewNone => 'No answer';
+  String get quizReviewNone => 'Sans réponse';
 
   @override
-  String get quizReviewCorrect => 'Right';
+  String get quizReviewCorrect => 'Juste';
 
   @override
-  String get quizReviewWrong => 'Wrong';
+  String get quizReviewWrong => 'Faux';
 
   @override
-  String get mapNotShown => 'Map not available';
+  String get mapNotShown => 'Carte indisponible';
 
   @override
-  String get placesHome => 'Home';
+  String get placesHome => 'Domicile';
 
   @override
-  String get placesWork => 'Work';
+  String get placesWork => 'Travail';
 
   @override
-  String get placesAddHome => 'Add home';
+  String get placesAddHome => 'Ajouter domicile';
 
   @override
-  String get placesAddWork => 'Add work';
+  String get placesAddWork => 'Ajouter travail';
 
   @override
-  String get placesSetHome => 'Set your home';
+  String get placesSetHome => 'Définir le domicile';
 
   @override
-  String get placesSetWork => 'Set your work';
+  String get placesSetWork => 'Définir le travail';
 
   @override
-  String get placesRecent => 'Recent';
+  String get placesRecent => 'Récents';
 
   @override
   String get placesNoSearch =>
-      'Choose a saved place, your position or a maps link.';
+      'Choisissez un lieu enregistré, votre position ou un lien de carte.';
 
   @override
-  String get placeFromLink => 'From a maps link';
+  String get placeFromLink => 'Depuis un lien de carte';
 
   @override
-  String get rideAdjustPickup => 'Adjust the pickup on the map';
+  String get rideAdjustPickup => 'Ajuster le départ sur la carte';
 
   @override
-  String get rideConfirmPickup => 'Confirm pickup';
+  String get rideConfirmPickup => 'Confirmer le départ';
 
   @override
-  String get rideMovePin => 'Move the map to your pickup';
+  String get rideMovePin => 'Déplacez la carte vers votre départ';
 
   @override
   String rideCarsNearby(int count) {
@@ -6381,7 +6422,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count voitures près de vous',
-      one: '1 voiture près de vous',
+      one: '$count voiture près de vous',
       zero: 'Aucune voiture libre près de vous',
     );
     return '$_temp0';
@@ -6389,32 +6430,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String taxiDropoffIn(int minutes) {
-    return 'At the drop-off in $minutes min';
+    return 'Arrivée à destination dans $minutes min';
   }
 
   @override
-  String get rideReceipt => 'Receipt';
+  String get rideReceipt => 'Reçu';
 
   @override
-  String get navigateWith => 'Navigate with';
+  String get navigateWith => 'Naviguer avec';
 
   @override
-  String get navigateButton => 'Navigate';
+  String get navigateButton => 'Itinéraire';
 
   @override
-  String get navigateToPickup => 'Navigate to the pickup';
+  String get navigateToPickup => 'Aller au point de départ';
 
   @override
-  String get navigateToDropoff => 'Navigate to the drop-off';
+  String get navigateToDropoff => 'Aller à la destination';
 
   @override
   String trackingOnTheWayFrom(String place) {
-    return 'On the way from $place to you';
+    return 'En route depuis $place vers vous';
   }
 
   @override
   String trackingArrivesIn(int minutes) {
-    return 'Arrives in about $minutes min';
+    return 'Arrivée dans environ $minutes min';
   }
 
   @override
@@ -6430,160 +6471,162 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String cohortStarts(String cohort, String date) {
-    return '$cohort · starts $date';
+    return '$cohort · début le $date';
   }
 
   @override
-  String get teacherTabGrading => 'Grading';
+  String get teacherTabGrading => 'Notation';
 
   @override
-  String get gradingToGrade => 'To grade';
+  String get gradingToGrade => 'À noter';
 
   @override
-  String get gradingGraded => 'Graded';
+  String get gradingGraded => 'Notés';
 
   @override
-  String get gradingNone => 'Nothing to grade. Well done!';
+  String get gradingNone => 'Rien à noter. Bravo !';
 
   @override
-  String get gradingNoneGraded => 'Nothing graded yet.';
+  String get gradingNoneGraded => 'Rien de noté pour l\'instant.';
 
   @override
-  String get gradingSentBackLabel => 'Sent back';
+  String get gradingSentBackLabel => 'Renvoyé';
 
   @override
   String gradingScore(int max) {
-    return 'Score (out of $max)';
+    return 'Note (sur $max)';
   }
 
   @override
-  String get gradingNote => 'Note to the student';
+  String get gradingNote => 'Remarque pour l\'étudiant';
 
   @override
-  String get gradingSave => 'Save the grade';
+  String get gradingSave => 'Enregistrer la note';
 
   @override
-  String get gradingSendBack => 'Send back for another try';
+  String get gradingSendBack => 'Renvoyer pour un autre essai';
 
   @override
-  String get gradingSaved => 'Graded. Your student sees it in the app.';
+  String get gradingSaved =>
+      'Noté. Votre étudiant le voit dans l\'application.';
 
   @override
-  String get gradingSentBack => 'Sent back to your student.';
+  String get gradingSentBack => 'Renvoyé à votre étudiant.';
 
   @override
-  String get gradingNeedsNote => 'Write what to change before sending it back.';
+  String get gradingNeedsNote =>
+      'Indiquez ce qu\'il faut modifier avant de le renvoyer.';
 
   @override
   String gradingScoreRange(int max) {
-    return 'Enter a score from 0 to $max.';
+    return 'Saisissez une note de 0 à $max.';
   }
 
   @override
-  String get reportCard => 'Report card';
+  String get reportCard => 'Bulletin';
 
   @override
   String reportPeriod(String from, String to) {
-    return '$from to $to';
+    return 'Du $from au $to';
   }
 
   @override
-  String get reportOverall => 'Overall';
+  String get reportOverall => 'Moyenne générale';
 
   @override
   String reportAttendance(int present, int absent, int late, int excused) {
-    return 'Attendance: $present present, $absent absent, $late late, $excused excused.';
+    return 'Présences : $present présent, $absent absent, $late en retard, $excused excusé.';
   }
 
   @override
-  String get reportCardNone => 'No scores in this term yet.';
+  String get reportCardNone => 'Aucune note ce trimestre.';
 
   @override
-  String get classGradebook => 'Gradebook';
+  String get classGradebook => 'Carnet de notes';
 
   @override
-  String get gradebookNone => 'No students in this class yet.';
+  String get gradebookNone => 'Aucun élève dans cette classe.';
 
   @override
-  String get gradebookStudent => 'Student';
+  String get gradebookStudent => 'Élève';
 
   @override
   String get gradebookAbsent => 'Absent';
 
   @override
-  String get liveCalendar => 'Calendar';
+  String get liveCalendar => 'Calendrier';
 
   @override
-  String get liveNoneThisDay => 'No live class on this day.';
+  String get liveNoneThisDay => 'Aucun cours en direct ce jour-là.';
 
   @override
   String liveClassesCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count live classes',
-      one: '1 live class',
+      other: '$count cours en direct',
+      one: '$count cours en direct',
     );
     return '$_temp0';
   }
 
   @override
-  String get calendarPrevious => 'Previous month';
+  String get calendarPrevious => 'Mois précédent';
 
   @override
-  String get calendarNext => 'Next month';
+  String get calendarNext => 'Mois suivant';
 
   @override
   String couponSaves(String discount, String total) {
-    return '$discount off: you pay $total.';
+    return '$discount de réduction : vous payez $total.';
   }
 
   @override
-  String get couponContinue => 'Continue with the coupon';
+  String get couponContinue => 'Continuer avec le code promo';
 
   @override
-  String get couponWithout => 'Continue without a coupon';
+  String get couponWithout => 'Continuer sans code promo';
 
   @override
-  String get schoolCalendar => 'Calendar';
+  String get schoolCalendar => 'Calendrier';
 
   @override
-  String get schoolExams => 'Exams';
+  String get schoolExams => 'Examens';
 
   @override
   String get schoolBehaviour => 'Comportement';
 
   @override
-  String get calendarMonth => 'Month';
+  String get calendarMonth => 'Mois';
 
   @override
-  String get calendarList => 'List';
+  String get calendarList => 'Liste';
 
   @override
-  String get calendarNothingThisDay => 'Nothing on this day';
+  String get calendarNothingThisDay => 'Rien ce jour-là';
 
   @override
   String get calendarNothingAhead =>
-      'Nothing on the calendar in the coming weeks';
+      'Rien au calendrier dans les prochaines semaines';
 
   @override
-  String get calendarAllDay => 'All day';
+  String get calendarAllDay => 'Toute la journée';
 
   @override
-  String get calendarDayOff => 'No school';
+  String get calendarDayOff => 'Pas d\'école';
 
   @override
-  String get calendarExamDays => 'Exam days';
+  String get calendarExamDays => 'Jours d\'examen';
 
   @override
-  String get calendarExam => 'Exam';
+  String get calendarExam => 'Examen';
 
   @override
-  String get calendarStaffOnly => 'Staff';
+  String get calendarStaffOnly => 'Personnel';
 
   @override
   String calendarDays(String from, String to) {
-    return '$from to $to';
+    return 'Du $from au $to';
   }
 
   @override
@@ -6591,24 +6634,24 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
+      other: '$count éléments',
+      one: '$count élément',
     );
     return '$_temp0';
   }
 
   @override
-  String get examsComing => 'Coming';
+  String get examsComing => 'À venir';
 
   @override
-  String get examsDone => 'Done';
+  String get examsDone => 'Passés';
 
   @override
-  String get examsNone => 'No exams on the timetable yet';
+  String get examsNone => 'Aucun examen programmé';
 
   @override
   String get examsNoneMessage =>
-      'The school publishes the exams\' timetable here.';
+      'L\'école publie ici le calendrier des examens.';
 
   @override
   String examTime(String starts, String ends, int minutes) {
@@ -6619,16 +6662,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get behaviourPoints => 'Points';
 
   @override
-  String get behaviourMerits => 'Merits';
+  String get behaviourMerits => 'Mérites';
 
   @override
-  String get behaviourNotes => 'Notes';
+  String get behaviourNotes => 'Remarques';
 
   @override
-  String get behaviourNone => 'No merits or notes yet';
+  String get behaviourNone => 'Aucun mérite ni remarque';
 
   @override
-  String get behaviourFromSchool => 'From the school';
+  String get behaviourFromSchool => 'De l\'école';
 
   @override
   String behaviourPointsValue(String points) {
@@ -6636,51 +6679,52 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get behaviourWrite => 'Write a merit or a note';
+  String get behaviourWrite => 'Ajouter un mérite ou une remarque';
 
   @override
   String behaviourFor(String name) {
-    return 'For $name';
+    return 'Pour $name';
   }
 
   @override
-  String get behaviourCategory => 'Category';
+  String get behaviourCategory => 'Catégorie';
 
   @override
-  String get behaviourNoteHint => 'A note for the family (optional)';
+  String get behaviourNoteHint => 'Un mot pour la famille (facultatif)';
 
   @override
-  String get behaviourSaved => 'Saved. The family sees it in the app.';
+  String get behaviourSaved =>
+      'Enregistré. La famille le voit dans l\'application.';
 
   @override
-  String get behaviourChooseCategory => 'Choose a category';
+  String get behaviourChooseCategory => 'Choisissez une catégorie';
 
   @override
-  String get behaviourTakeBack => 'Take back';
+  String get behaviourTakeBack => 'Retirer';
 
   @override
-  String get behaviourTakenBack => 'Taken back';
+  String get behaviourTakenBack => 'Retiré';
 
   @override
-  String get behaviourLatest => 'Latest';
+  String get behaviourLatest => 'Récents';
 
   @override
   String get behaviourNoCategories =>
-      'The school hasn\'t set behaviour categories yet';
+      'L\'école n\'a pas encore défini de catégories de comportement';
 
   @override
   String classroomDayOff(String title) {
-    return 'No school: $title. Nobody is told of an absence on this day.';
+    return 'Pas d\'école : $title. Aucune absence n\'est signalée ce jour-là.';
   }
 
   @override
   String get schoolBus => 'Bus scolaire';
 
   @override
-  String get busMorningTrip => 'Morning trip';
+  String get busMorningTrip => 'Trajet du matin';
 
   @override
-  String get busAfternoonTrip => 'Afternoon trip';
+  String get busAfternoonTrip => 'Trajet de l\'après-midi';
 
   @override
   String busRouteLine(String route, String plate) {
@@ -6689,123 +6733,125 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String busYourStop(String stop, String time) {
-    return 'Stop: $stop at $time';
+    return 'Arrêt : $stop à $time';
   }
 
   @override
-  String get busNotStarted => 'The bus hasn\'t left yet.';
+  String get busNotStarted => 'Le bus n\'est pas encore parti.';
 
   @override
-  String get busOnTheWay => 'On its way';
+  String get busOnTheWay => 'En route';
 
   @override
   String busEtaMinutes(int minutes, String stop) {
-    return 'About $minutes min to $stop';
+    return 'Environ $minutes min jusqu\'à $stop';
   }
 
   @override
-  String get busWaitingPosition => 'Waiting for the bus\'s position…';
+  String get busWaitingPosition => 'En attente de la position du bus…';
 
   @override
-  String get busEnded => 'This trip has ended.';
+  String get busEnded => 'Ce trajet est terminé.';
 
   @override
   String busOnSince(String time) {
-    return 'On the bus since $time';
+    return 'Dans le bus depuis $time';
   }
 
   @override
   String busGotOffAt(String time) {
-    return 'Got off at $time';
+    return 'Descente à $time';
   }
 
   @override
-  String get busAbsentToday => 'Marked absent on this trip';
+  String get busAbsentToday => 'Absence signalée sur ce trajet';
 
   @override
   String busNoTrips(String name) {
-    return 'No bus for $name';
+    return 'Pas de bus pour $name';
   }
 
   @override
   String busNoTripsMessage(String name) {
-    return 'The school hasn\'t put $name on a bus route.';
+    return 'L\'école n\'a inscrit $name sur aucune ligne de bus.';
   }
 
   @override
-  String get busStops => 'Stops';
+  String get busStops => 'Arrêts';
 
   @override
-  String get busDutyTitle => 'Bus duty';
+  String get busDutyTitle => 'Service de bus';
 
   @override
-  String get busDutySubtitle => 'Your routes and today\'s trips';
+  String get busDutySubtitle => 'Vos lignes et les trajets du jour';
 
   @override
-  String get busDriver => 'Driver';
+  String get busDriver => 'Chauffeur';
 
   @override
-  String get busSupervisor => 'Supervisor';
+  String get busSupervisor => 'Accompagnateur';
 
   @override
   String busStudents(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count students',
-      one: '1 student',
+      other: '$count élèves',
+      one: '$count élève',
     );
     return '$_temp0';
   }
 
   @override
-  String get busStart => 'Start';
+  String get busStart => 'Démarrer';
 
   @override
-  String get busOpenTrip => 'Open';
+  String get busOpenTrip => 'Ouvrir';
 
   @override
-  String get busDone => 'Ended';
+  String get busDone => 'Terminé';
 
   @override
-  String get busWaitingDriver => 'The driver starts this trip.';
+  String get busWaitingDriver => 'C\'est le chauffeur qui démarre ce trajet.';
 
   @override
-  String get busNoRoutes => 'No bus routes';
+  String get busNoRoutes => 'Aucune ligne de bus';
 
   @override
   String get busNoRoutesMessage =>
-      'You don\'t drive or supervise any of the school\'s buses.';
+      'Vous ne conduisez ni n\'accompagnez aucun bus de l\'école.';
 
   @override
   String get busSharing =>
-      'Your phone shares the bus\'s position while this screen is open.';
+      'Votre téléphone partage la position du bus tant que cet écran est ouvert.';
 
   @override
-  String get busLocationOff => 'Turn on location so families can see the bus.';
+  String get busLocationOff =>
+      'Activez la localisation pour que les familles voient le bus.';
 
   @override
-  String get busMarkOn => 'On';
+  String get busMarkOn => 'Monté';
 
   @override
-  String get busMarkOff => 'Off';
+  String get busMarkOff => 'Descendu';
 
   @override
   String get busMarkAbsent => 'Absent';
 
   @override
   String busCounts(int boarded, int off, int absent, int riders) {
-    return '$boarded on · $off off · $absent absent · $riders in all';
+    return '$boarded montés · $off descendus · $absent absents · $riders au total';
   }
 
   @override
-  String get busEndTrip => 'End the trip';
+  String get busEndTrip => 'Terminer le trajet';
 
   @override
-  String get busEndTitle => 'End the trip?';
+  String get busEndTitle => 'Terminer le trajet ?';
 
   @override
-  String get busEndMessage => 'Families stop seeing the bus on the map.';
+  String get busEndMessage =>
+      'Les familles ne verront plus le bus sur la carte.';
 
   @override
   String busTripTitle(String route, String trip) {
@@ -6813,138 +6859,139 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get libraryTitle => 'Library';
+  String get libraryTitle => 'Bibliothèque';
 
   @override
-  String get librarySearchHint => 'Title, author or ISBN';
+  String get librarySearchHint => 'Titre, auteur ou ISBN';
 
   @override
-  String get libraryAll => 'All';
+  String get libraryAll => 'Tout';
 
   @override
   String libraryAvailable(int count) {
-    return '$count on the shelf';
+    return '$count en rayon';
   }
 
   @override
-  String get libraryAllOut => 'All copies are out';
+  String get libraryAllOut => 'Tous les exemplaires sont sortis';
 
   @override
   String get libraryEbook => 'E-book';
 
   @override
-  String get libraryNoBooks => 'No books found';
+  String get libraryNoBooks => 'Aucun livre trouvé';
 
   @override
-  String get libraryNoBooksMessage => 'Try another title, author or category.';
+  String get libraryNoBooksMessage =>
+      'Essayez un autre titre, auteur ou catégorie.';
 
   @override
-  String get libraryBorrowed => 'Borrowed books';
+  String get libraryBorrowed => 'Livres empruntés';
 
   @override
   String libraryShelf(String shelf) {
-    return 'Shelf $shelf';
+    return 'Rayon $shelf';
   }
 
   @override
   String libraryCopies(int available, int copies) {
-    return '$available of $copies on the shelf';
+    return '$available sur $copies en rayon';
   }
 
   @override
-  String get libraryRead => 'Read the e-book';
+  String get libraryRead => 'Lire l\'e-book';
 
   @override
-  String get libraryReserve => 'Reserve';
+  String get libraryReserve => 'Réserver';
 
   @override
-  String get libraryReserveFor => 'Reserve it for';
+  String get libraryReserveFor => 'Réserver pour';
 
   @override
   String libraryReservedReady(String date) {
-    return 'Held for you at the library until $date.';
+    return 'Mis de côté pour vous à la bibliothèque jusqu\'au $date.';
   }
 
   @override
   String get libraryReservedWaiting =>
-      'Reserved. You\'ll be told when a copy is held for you.';
+      'Réservé. Nous vous préviendrons dès qu\'un exemplaire sera mis de côté.';
 
   @override
   String libraryHoldReady(String name, String date) {
-    return 'Held for $name until $date';
+    return 'Mis de côté pour $name jusqu\'au $date';
   }
 
   @override
   String libraryHoldWaiting(String name) {
-    return '$name is waiting for a copy';
+    return '$name attend un exemplaire';
   }
 
   @override
-  String get libraryCancelHold => 'Cancel the reservation';
+  String get libraryCancelHold => 'Annuler la réservation';
 
   @override
-  String get libraryOutNow => 'Out now';
+  String get libraryOutNow => 'En cours';
 
   @override
   String libraryDue(String date) {
-    return 'Due $date';
+    return 'À rendre le $date';
   }
 
   @override
   String libraryOverdue(String date) {
-    return 'Overdue since $date';
+    return 'En retard depuis le $date';
   }
 
   @override
-  String get libraryReservedSection => 'Reserved';
+  String get libraryReservedSection => 'Réservés';
 
   @override
-  String get libraryReturned => 'Returned before';
+  String get libraryReturned => 'Déjà rendus';
 
   @override
   String libraryReturnedOn(String date) {
-    return 'Returned $date';
+    return 'Rendu le $date';
   }
 
   @override
-  String get libraryNoLoans => 'No books borrowed';
+  String get libraryNoLoans => 'Aucun livre emprunté';
 
   @override
   String get libraryNoLoansMessage =>
-      'Books lent at the library\'s desk show here with their due dates.';
+      'Les livres prêtés au comptoir de la bibliothèque s\'affichent ici avec leur date de retour.';
 
   @override
   String libraryLoanDays(int days) {
-    return 'Books are lent for $days days.';
+    return 'Durée du prêt : $days jours.';
   }
 
   @override
-  String get libraryAbout => 'About the book';
+  String get libraryAbout => 'À propos du livre';
 
   @override
   String get schoolMessages => 'Messages';
 
   @override
-  String get schoolMessagesWithTeachers => 'With your teachers';
+  String get schoolMessagesWithTeachers => 'Avec vos enseignants';
 
   @override
-  String get schoolMessagesWithFamilies => 'With your classes\' families';
+  String get schoolMessagesWithFamilies => 'Avec les familles de vos classes';
 
   @override
   String get schoolMessagesOff =>
-      'Your school hasn\'t turned on messages between teachers and families.';
+      'Votre école n\'a pas activé les messages entre enseignants et familles.';
 
   @override
-  String get schoolMessagesOffice => 'The school\'s administration';
+  String get schoolMessagesOffice => 'Administration de l\'école';
 
   @override
-  String get schoolMessagesOfficeHint => 'Write to the school at any time.';
+  String get schoolMessagesOfficeHint => 'Écrivez à l\'école à tout moment.';
 
   @override
-  String get schoolMessagesTeachers => 'Teachers';
+  String get schoolMessagesTeachers => 'Enseignants';
 
   @override
-  String get schoolMessagesFamilies => 'Parents and students';
+  String get schoolMessagesFamilies => 'Parents et élèves';
 
   @override
   String schoolMessagesParentOf(String names) {
@@ -6952,7 +6999,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get schoolMessagesClassTeacher => 'Class teacher';
+  String get schoolMessagesClassTeacher => 'Professeur principal';
 
   @override
   String get schoolMessagesTeacherFirst =>
@@ -6960,12 +7007,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String schoolMessagesHours(String days, String from, String to) {
-    return 'Messages can be sent on $days, $from to $to.';
+    return 'Envoi de messages possible : $days, de $from à $to.';
   }
 
   @override
   String schoolMessagesOpensAt(String when) {
-    return 'You can write again on $when.';
+    return 'Vous pourrez de nouveau écrire : $when.';
   }
 
   @override
@@ -6988,39 +7035,39 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette discussion est privée : l\'école ne la lit que si l\'un de ses messages est signalé.';
 
   @override
-  String get schoolMessagesNone => 'No one to write to yet.';
+  String get schoolMessagesNone => 'Personne à qui écrire pour l\'instant.';
 
   @override
-  String get schoolMessagesWriteClass => 'Write to a whole class';
+  String get schoolMessagesWriteClass => 'Écrire à toute une classe';
 
   @override
   String classMessageTitle(String name) {
-    return 'Write to $name';
+    return 'Écrire à $name';
   }
 
   @override
-  String get classMessageTo => 'Send to';
+  String get classMessageTo => 'Envoyer à';
 
   @override
   String get classMessageParents => 'Parents';
 
   @override
-  String get classMessageStudents => 'Students';
+  String get classMessageStudents => 'Élèves';
 
   @override
-  String get classMessageFamilies => 'Parents and students';
+  String get classMessageFamilies => 'Parents et élèves';
 
   @override
   String get classMessageHint =>
-      'Each one gets it on their own, and their answers come back to you only.';
+      'Chacun le reçoit individuellement, et les réponses ne parviennent qu\'à vous.';
 
   @override
   String classMessageSent(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Sent to $count people.',
-      one: 'Sent to 1 person.',
+      other: 'Envoyé à $count personnes.',
+      one: 'Envoyé à $count personne.',
     );
     return '$_temp0';
   }
@@ -7030,169 +7077,171 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people haven\'t signed in to the app yet.',
-      one: '1 person hasn\'t signed in to the app yet.',
+      other:
+          '$count personnes ne se sont pas encore connectées à l\'application.',
+      one: '$count personne ne s\'est pas encore connectée à l\'application.',
     );
     return '$_temp0';
   }
 
   @override
-  String get classMessageMissing => 'Write the message first.';
+  String get classMessageMissing => 'Écrivez d\'abord le message.';
 
   @override
-  String get checkinTitle => 'Check in and out';
+  String get checkinTitle => 'Pointage';
 
   @override
-  String get checkinButton => 'Check in';
+  String get checkinButton => 'Pointer l\'arrivée';
 
   @override
-  String get checkoutButton => 'Check out';
+  String get checkoutButton => 'Pointer le départ';
 
   @override
-  String get checkinCardTitle => 'Today at school';
+  String get checkinCardTitle => 'Aujourd\'hui à l\'école';
 
   @override
-  String get checkinStateNotYet => 'Not checked in yet';
+  String get checkinStateNotYet => 'Arrivée non pointée';
 
   @override
-  String get checkinStateIn => 'Checked in';
+  String get checkinStateIn => 'Arrivée pointée';
 
   @override
-  String get checkinStateLeft => 'Checked out';
+  String get checkinStateLeft => 'Départ pointé';
 
   @override
   String get checkinStateAbsent => 'Absent';
 
   @override
-  String get checkinStateExcused => 'Excused';
+  String get checkinStateExcused => 'Excusé';
 
   @override
-  String get checkinStateLeave => 'On leave';
+  String get checkinStateLeave => 'En congé';
 
   @override
-  String get checkinStateOff => 'Not a school day';
+  String get checkinStateOff => 'Pas un jour d\'école';
 
   @override
   String checkinInAt(String time) {
-    return 'In at $time';
+    return 'Arrivée à $time';
   }
 
   @override
   String checkinOutAt(String time) {
-    return 'Out at $time';
+    return 'Départ à $time';
   }
 
   @override
-  String get checkinLate => 'Late';
+  String get checkinLate => 'En retard';
 
   @override
-  String get checkinLeftEarly => 'Left early';
+  String get checkinLeftEarly => 'Départ anticipé';
 
   @override
   String checkinTimes(String starts, String ends, String late) {
-    return '$starts–$ends · late from $late';
+    return '$starts–$ends · retard dès $late';
   }
 
   @override
-  String get checkinCodeLabel => 'The gate\'s code';
+  String get checkinCodeLabel => 'Code du portail';
 
   @override
   String get checkinCodeHint =>
-      'The six digits on the school\'s screen at the gate';
+      'Les six chiffres affichés sur l\'écran de l\'école, au portail';
 
   @override
-  String get checkinWithLocation => 'Use my location';
+  String get checkinWithLocation => 'Utiliser ma position';
 
   @override
   String get checkinBothNote =>
-      'Your school asks for the gate\'s code and your location.';
+      'Votre école demande le code du portail et votre position.';
 
   @override
-  String get checkinLocating => 'Finding your location…';
+  String get checkinLocating => 'Recherche de votre position…';
 
   @override
   String get checkinLocationOff =>
-      'Turn on your phone\'s location to check in.';
+      'Activez la localisation du téléphone pour pointer.';
 
   @override
   String get checkinLocationDenied =>
-      'Allow the app to use your location to check in.';
+      'Autorisez l\'application à utiliser votre position pour pointer.';
 
   @override
-  String get checkinLocationFailed =>
-      'Your location couldn\'t be found. Try again.';
+  String get checkinLocationFailed => 'Position introuvable. Réessayez.';
 
   @override
   String checkinDoneOnTime(String time) {
-    return 'Checked in at $time, on time.';
+    return 'Arrivée pointée à $time, à l\'heure.';
   }
 
   @override
   String checkinDoneLate(String time) {
-    return 'Checked in at $time: late.';
+    return 'Arrivée pointée à $time : en retard.';
   }
 
   @override
   String checkinDoneOut(String time) {
-    return 'Checked out at $time.';
+    return 'Départ pointé à $time.';
   }
 
   @override
   String checkinDoneEarly(String time) {
-    return 'Checked out at $time, before the end of the day.';
+    return 'Départ pointé à $time, avant la fin de la journée.';
   }
 
   @override
-  String get checkinMonth => 'This month';
+  String get checkinMonth => 'Ce mois-ci';
 
   @override
-  String get checkinCountPresent => 'Present';
+  String get checkinCountPresent => 'Présences';
 
   @override
-  String get checkinCountAbsent => 'Absent';
+  String get checkinCountAbsent => 'Absences';
 
   @override
-  String get checkinNoDays => 'No school days this month yet.';
+  String get checkinNoDays => 'Aucun jour d\'école ce mois-ci pour l\'instant.';
 
   @override
   String checkinCorrected(String reason) {
-    return 'Corrected by the school: $reason';
+    return 'Corrigé par l\'école : $reason';
   }
 
   @override
-  String get checkinOff => 'Your school doesn\'t take check-ins in the app.';
+  String get checkinOff =>
+      'Votre école n\'utilise pas le pointage dans l\'application.';
 
   @override
-  String get checkinNotSchoolDay => 'Today isn\'t one of your school days.';
+  String get checkinNotSchoolDay =>
+      'Aujourd\'hui n\'est pas un de vos jours d\'école.';
 
   @override
-  String get checkinAtGate => 'At the gate';
+  String get checkinAtGate => 'Au portail';
 
   @override
-  String get tabStaff => 'Staff';
+  String get tabStaff => 'Personnel';
 
   @override
-  String get staffNotStaff => 'For the school\'s staff';
+  String get staffNotStaff => 'Réservé au personnel de l\'école';
 
   @override
   String get staffNotStaffMessage =>
-      'The school adds its staff\'s numbers; they sign in with them and their work shows here.';
+      'L\'école ajoute les numéros de son personnel ; il se connecte avec et son travail s\'affiche ici.';
 
   @override
-  String get staffWork => 'Your work';
+  String get staffWork => 'Votre travail';
 
   @override
   String staffDays(String days) {
-    return 'Days: $days';
+    return 'Jours : $days';
   }
 
   @override
   String staffHours(String starts, String ends) {
-    return 'Hours: $starts–$ends';
+    return 'Horaires : $starts–$ends';
   }
 
   @override
-  String get staffDuties => 'Duties';
+  String get staffDuties => 'Missions';
 
   @override
   String get staffLeave => 'Demandes de congé';
@@ -7201,76 +7250,76 @@ class AppLocalizationsFr extends AppLocalizations {
   String get staffNews => 'Infos du personnel';
 
   @override
-  String get staffNoNews => 'No staff news yet.';
+  String get staffNoNews => 'Aucune info du personnel.';
 
   @override
-  String get leaveAsk => 'Ask for leave';
+  String get leaveAsk => 'Demander un congé';
 
   @override
-  String get leaveKind => 'Kind of leave';
+  String get leaveKind => 'Type de congé';
 
   @override
-  String get leaveSick => 'Sick';
+  String get leaveSick => 'Maladie';
 
   @override
-  String get leaveAnnual => 'Annual';
+  String get leaveAnnual => 'Annuel';
 
   @override
-  String get leaveOther => 'Other';
+  String get leaveOther => 'Autre';
 
   @override
-  String get leaveFirstDay => 'First day';
+  String get leaveFirstDay => 'Premier jour';
 
   @override
-  String get leaveLastDay => 'Last day';
+  String get leaveLastDay => 'Dernier jour';
 
   @override
-  String get leaveNote => 'Note (optional)';
+  String get leaveNote => 'Note (facultatif)';
 
   @override
-  String get leaveAddPhoto => 'Photo of a document';
+  String get leaveAddPhoto => 'Photo d\'un document';
 
   @override
   String get leaveAddFile => 'PDF';
 
   @override
-  String get leaveSend => 'Send the request';
+  String get leaveSend => 'Envoyer la demande';
 
   @override
-  String get leaveSent => 'Sent. The school answers in the app.';
+  String get leaveSent => 'Envoyée. L\'école répond dans l\'application.';
 
   @override
-  String get leaveNone => 'No leave requests yet.';
+  String get leaveNone => 'Aucune demande de congé.';
 
   @override
   String leaveDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days',
-      one: '1 day',
+      other: '$count jours',
+      one: '$count jour',
     );
     return '$_temp0';
   }
 
   @override
-  String get leavePending => 'Waiting';
+  String get leavePending => 'En attente';
 
   @override
-  String get leaveApproved => 'Approved';
+  String get leaveApproved => 'Approuvé';
 
   @override
-  String get leaveRefused => 'Not approved';
+  String get leaveRefused => 'Refusé';
 
   @override
-  String get leaveCancelled => 'Withdrawn';
+  String get leaveCancelled => 'Retirée';
 
   @override
-  String get leaveWithdraw => 'Withdraw';
+  String get leaveWithdraw => 'Retirer';
 
   @override
   String leaveSchoolNote(String note) {
-    return 'The school: $note';
+    return 'L\'école : $note';
   }
 
   @override
@@ -7279,26 +7328,27 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get leaveDatesOrder => 'The last day is on or after the first.';
+  String get leaveDatesOrder =>
+      'Le dernier jour ne peut pas précéder le premier.';
 
   @override
-  String get classroomSyllabus => 'Syllabus';
+  String get classroomSyllabus => 'Programme';
 
   @override
-  String get syllabusNone => 'No syllabus for this class yet';
+  String get syllabusNone => 'Pas encore de programme pour cette classe';
 
   @override
   String get syllabusNoneMessage =>
-      'The school writes each subject\'s syllabus. It shows here once it does.';
+      'L\'école rédige le programme de chaque matière. Il s\'affiche ici une fois prêt.';
 
   @override
   String syllabusCovered(int covered, int total, int percent) {
-    return '$covered of $total covered ($percent%)';
+    return '$covered sur $total traités ($percent %)';
   }
 
   @override
   String syllabusPlanned(int percent) {
-    return 'The plan: $percent% by today';
+    return 'Prévu : $percent % à ce jour';
   }
 
   @override
@@ -7306,21 +7356,21 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Behind the plan by $count lessons',
-      one: 'Behind the plan by 1 lesson',
+      other: '$count leçons de retard sur le programme',
+      one: '$count leçon de retard sur le programme',
     );
     return '$_temp0';
   }
 
   @override
-  String get syllabusOnPlan => 'On plan';
+  String get syllabusOnPlan => 'Dans les temps';
 
   @override
-  String get syllabusAhead => 'Ahead of the plan';
+  String get syllabusAhead => 'En avance';
 
   @override
   String syllabusPlanNow(String topic) {
-    return 'The plan now: $topic';
+    return 'Prévu en ce moment : $topic';
   }
 
   @override
@@ -7330,128 +7380,128 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String syllabusCoveredOn(String date) {
-    return 'Covered on $date';
+    return 'Traité le $date';
   }
 
   @override
-  String get syllabusNotCovered => 'Not covered yet';
+  String get syllabusNotCovered => 'Pas encore traité';
 
   @override
-  String get syllabusMarkCovered => 'Mark covered';
+  String get syllabusMarkCovered => 'Marquer traité';
 
   @override
-  String get syllabusUnmark => 'Not covered';
+  String get syllabusUnmark => 'Non traité';
 
   @override
-  String get syllabusCoveredDay => 'Covered on';
+  String get syllabusCoveredDay => 'Traité le';
 
   @override
-  String get syllabusNote => 'Note (optional)';
+  String get syllabusNote => 'Note (facultatif)';
 
   @override
   String get classroomReports => 'Signalements à l\'école';
 
   @override
   String get classroomReportsHint =>
-      'On your students and classes: drafts, sent, sent back and approved';
+      'Sur vos élèves et classes : brouillons, envoyés, renvoyés et approuvés';
 
   @override
-  String get reportsDrafts => 'Drafts';
+  String get reportsDrafts => 'Brouillons';
 
   @override
-  String get reportsSent => 'Sent';
+  String get reportsSent => 'Envoyés';
 
   @override
-  String get reportsReturned => 'Sent back';
+  String get reportsReturned => 'Renvoyés';
 
   @override
-  String get reportsApproved => 'Approved';
+  String get reportsApproved => 'Approuvés';
 
   @override
-  String get reportsNone => 'No reports here';
+  String get reportsNone => 'Aucun rapport ici';
 
   @override
-  String get reportsWrite => 'Write a report';
+  String get reportsWrite => 'Rédiger un rapport';
 
   @override
-  String get reportsTemplate => 'Template';
+  String get reportsTemplate => 'Modèle';
 
   @override
   String get reportsNoTemplates =>
-      'The school hasn\'t made its report templates yet.';
+      'L\'école n\'a pas encore créé ses modèles de rapport.';
 
   @override
-  String get reportsClass => 'Class';
+  String get reportsClass => 'Classe';
 
   @override
-  String get reportsStudent => 'Student';
+  String get reportsStudent => 'Élève';
 
   @override
-  String get reportsSubject => 'Subject (optional)';
+  String get reportsSubject => 'Matière (facultatif)';
 
   @override
-  String get reportsNoSubject => 'No subject';
+  String get reportsNoSubject => 'Aucune matière';
 
   @override
-  String get reportsStart => 'Start the report';
+  String get reportsStart => 'Commencer le rapport';
 
   @override
   String get reportsChooseMissing =>
-      'Choose a template, a class and, for a report on a student, the student.';
+      'Choisissez un modèle, une classe et, pour un rapport sur un élève, l\'élève.';
 
   @override
-  String get reportsSaveDraft => 'Save draft';
+  String get reportsSaveDraft => 'Enregistrer';
 
   @override
-  String get reportsSend => 'Send to the school';
+  String get reportsSend => 'Envoyer à l\'école';
 
   @override
-  String get reportsNoteForSchool => 'A note for the school (optional)';
+  String get reportsNoteForSchool => 'Un mot pour l\'école (facultatif)';
 
   @override
-  String get reportsDraftSaved => 'Draft saved.';
+  String get reportsDraftSaved => 'Brouillon enregistré.';
 
   @override
-  String get reportsSentDone => 'Sent to the school.';
+  String get reportsSentDone => 'Envoyé à l\'école.';
 
   @override
-  String get reportsDelete => 'Delete draft';
+  String get reportsDelete => 'Supprimer le brouillon';
 
   @override
-  String get reportsDeleteConfirm => 'Delete this draft?';
+  String get reportsDeleteConfirm => 'Supprimer ce brouillon ?';
 
   @override
-  String get reportsDeleted => 'Draft deleted.';
+  String get reportsDeleted => 'Brouillon supprimé.';
 
   @override
-  String get reportsRead => 'Read by the school';
+  String get reportsRead => 'Lu par l\'école';
 
   @override
-  String get reportsNotRead => 'Not read yet';
+  String get reportsNotRead => 'Pas encore lu';
 
   @override
-  String get reportsShared => 'Shared with the parents';
+  String get reportsShared => 'Partagé avec les parents';
 
   @override
-  String get reportsFromSchool => 'The school';
+  String get reportsFromSchool => 'L\'école';
 
   @override
-  String get reportsFromYou => 'You';
+  String get reportsFromYou => 'Vous';
 
   @override
-  String get reportsComments => 'Comments';
+  String get reportsComments => 'Commentaires';
 
   @override
   String get reportsLocked =>
-      'This report is with the school. You can change it if they send it back.';
+      'Ce rapport est entre les mains de l\'école. Vous pourrez le modifier si elle vous le renvoie.';
 
   @override
   String get reportsReturnedBanner =>
-      'The school sent this back for changes: read its comment, change the report and send it again.';
+      'L\'école demande des modifications : lisez son commentaire, corrigez le rapport et renvoyez-le.';
 
   @override
   String reportsRatingOf(int value) {
-    return '$value out of 5';
+    return '$value sur 5';
   }
 
   @override
@@ -7461,30 +7511,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String reportsRequiredMissing(String label) {
-    return 'Fill in “$label” before sending.';
+    return 'Remplissez « $label » avant d\'envoyer.';
   }
 
   @override
-  String get schoolReports => 'Teachers\' reports';
+  String get schoolReports => 'Rapports des enseignants';
 
   @override
-  String get schoolReportsNone => 'No reports shared yet';
+  String get schoolReportsNone => 'Aucun rapport partagé';
 
   @override
   String get schoolReportsNoneMessage =>
-      'When the school shares a teacher\'s report on your child, it shows here.';
+      'Quand l\'école partage un rapport d\'enseignant sur votre enfant, il s\'affiche ici.';
 
   @override
   String schoolReportsBy(String name) {
-    return 'By $name';
+    return 'Par $name';
   }
 
   @override
   String get schoolReportsParentsOnly =>
-      'The school shares these with the student\'s parents.';
+      'L\'école les partage avec les parents de l\'élève.';
 
   @override
-  String get syllabusSaved => 'Saved.';
+  String get syllabusSaved => 'Enregistré.';
 
   @override
   String get bundles => 'Packs';
@@ -7494,55 +7544,57 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count courses',
-      one: '1 course',
+      other: '$count cours',
+      one: '$count cours',
     );
     return '$_temp0';
   }
 
   @override
   String bundleInsteadOf(String price) {
-    return 'Instead of $price';
+    return 'Au lieu de $price';
   }
 
   @override
-  String get bundlePrice => 'Bundle price';
+  String get bundlePrice => 'Prix du pack';
 
   @override
-  String get bundleBuy => 'Buy the bundle';
+  String get bundleBuy => 'Acheter le pack';
 
   @override
-  String get bundleCoursesIn => 'Courses in this bundle';
+  String get bundleCoursesIn => 'Cours inclus dans ce pack';
 
   @override
   String bundleOwnedSome(int count) {
-    return 'You have $count of these courses already: they stay yours, and the bundle adds the others.';
+    return 'Vous avez déjà $count de ces cours : vous les gardez, et le pack ajoute les autres.';
   }
 
   @override
-  String get bundleOwned => 'Every course in this bundle is yours.';
+  String get bundleOwned => 'Vous avez tous les cours de ce pack.';
 
   @override
   String get bundleEnrolled =>
-      'You\'re in every course of the bundle. Happy learning!';
+      'Vous avez accès à tous les cours du pack. Bon apprentissage !';
 
   @override
-  String get bundleMyCourses => 'Go to My courses';
+  String get bundleMyCourses => 'Voir Mes cours';
 
   @override
-  String get bundleAlsoIn => 'Also in a bundle';
+  String get bundleAlsoIn => 'Aussi dans un pack';
 
   @override
-  String get bundleNotSold => 'This bundle can\'t be bought in the app.';
+  String get bundleNotSold =>
+      'Ce pack ne peut pas être acheté dans l\'application.';
 
   @override
-  String get loadingBundle => 'Loading the bundle…';
+  String get loadingBundle => 'Chargement du pack…';
 
   @override
-  String get couponFree => 'The coupon makes it free: you pay nothing.';
+  String get couponFree =>
+      'Le code promo le rend gratuit : vous ne payez rien.';
 
   @override
-  String get couponEnrollFree => 'Enroll for free';
+  String get couponEnrollFree => 'S\'inscrire gratuitement';
 
   @override
   String get attemptAwaitingResults => 'Résultats à la clôture de l\'examen';
@@ -7551,27 +7603,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get learningPaths => 'Parcours de formation';
 
   @override
-  String get noLearningPaths => 'No learning paths yet';
+  String get noLearningPaths => 'Aucun parcours pour l\'instant';
 
   @override
   String pathProgress(int done, int total) {
-    return '$done of $total courses completed';
+    return '$done cours terminés sur $total';
   }
 
   @override
-  String get pathInOrder => 'Take these courses in order';
+  String get pathInOrder => 'Suivez ces cours dans l\'ordre';
 
   @override
-  String get pathLocked => 'Opens after the course before it';
+  String get pathLocked => 'S\'ouvre après le cours précédent';
 
   @override
-  String get courseDoneLabel => 'Completed';
+  String get courseDoneLabel => 'Terminé';
 
   @override
-  String get prerequisitesTitle => 'Finish these courses first';
+  String get prerequisitesTitle => 'Terminez d\'abord ces cours';
 
   @override
-  String get prerequisitesHint => 'You can enrol once you\'ve completed them.';
+  String get prerequisitesHint =>
+      'Vous pourrez vous inscrire après les avoir terminés.';
 
   @override
   String finalScore(int score) {
@@ -7580,7 +7633,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String finalScoreNeeded(int score, int min) {
-    return 'Final score: $score% · $min% needed to complete it';
+    return 'Note finale : $score % · $min % requis pour terminer';
   }
 
   @override
@@ -7592,7 +7645,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count points',
-      one: '1 point',
+      one: '$count point',
     );
     return '$_temp0';
   }
@@ -7603,7 +7656,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Série de $count jours',
-      one: 'Série de 1 jour',
+      one: 'Série de $count jour',
     );
     return '$_temp0';
   }
@@ -7614,7 +7667,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Meilleure série : $count jours',
-      one: 'Meilleure série : 1 jour',
+      one: 'Meilleure série : $count jour',
     );
     return '$_temp0';
   }
@@ -7623,89 +7676,90 @@ class AppLocalizationsFr extends AppLocalizations {
   String get badgesTitle => 'Badges';
 
   @override
-  String get badgeNotYet => 'Not yet';
+  String get badgeNotYet => 'À obtenir';
 
   @override
-  String get badgeFirstLesson => 'First lesson';
+  String get badgeFirstLesson => 'Première leçon';
 
   @override
-  String get badgeFirstQuiz => 'First quiz passed';
+  String get badgeFirstQuiz => 'Premier quiz réussi';
 
   @override
-  String get badgePerfectQuiz => 'Perfect quiz';
+  String get badgePerfectQuiz => 'Quiz parfait';
 
   @override
-  String get badgeFirstAssignment => 'First assignment';
+  String get badgeFirstAssignment => 'Premier devoir';
 
   @override
-  String get badgeStreak7 => '7-day streak';
+  String get badgeStreak7 => '7 jours d\'affilée';
 
   @override
-  String get badgeCourseCompleted => 'Course completed';
+  String get badgeCourseCompleted => 'Cours terminé';
 
   @override
-  String get badgePathCompleted => 'Path completed';
+  String get badgePathCompleted => 'Parcours terminé';
 
   @override
   String get badgePoints500 => '500 points';
 
   @override
-  String get leaderboardTitle => 'Leaderboard';
+  String get leaderboardTitle => 'Classement';
 
   @override
-  String get leaderboardCourse => 'Course';
+  String get leaderboardCourse => 'Cours';
 
   @override
-  String get leaderboardCohort => 'My cohort';
+  String get leaderboardCohort => 'Ma promo';
 
   @override
   String leaderboardRank(int rank, int total) {
-    return 'You\'re #$rank of $total';
+    return 'Vous êtes #$rank sur $total';
   }
 
   @override
-  String get leaderboardEmpty => 'No one on the leaderboard yet';
+  String get leaderboardEmpty => 'Personne au classement pour l\'instant';
 
   @override
-  String get leaderboardPrivacy => 'Only first names and an initial are shown.';
+  String get leaderboardPrivacy =>
+      'Seuls les prénoms et une initiale sont affichés.';
 
   @override
-  String get leaderboardYou => 'You';
+  String get leaderboardYou => 'Vous';
 
   @override
-  String get myNotes => 'My notes';
+  String get myNotes => 'Mes notes';
 
   @override
   String get notesTitle => 'Notes';
 
   @override
-  String get notesPrivate => 'Only you can see your notes.';
+  String get notesPrivate => 'Vos notes ne sont visibles que par vous.';
 
   @override
-  String get noNotes => 'No notes yet';
+  String get noNotes => 'Aucune note';
 
   @override
-  String get noteHint => 'Write a note for yourself';
+  String get noteHint => 'Écrivez une note pour vous';
 
   @override
-  String get addNote => 'Add note';
+  String get addNote => 'Ajouter une note';
 
   @override
   String noteAt(String time) {
-    return 'At $time';
+    return 'À $time';
   }
 
   @override
-  String get editNote => 'Edit note';
+  String get editNote => 'Modifier la note';
 
   @override
-  String get deleteNote => 'Delete note';
+  String get deleteNote => 'Supprimer la note';
 
   @override
-  String get bookmarkLesson => 'Bookmark';
+  String get bookmarkLesson => 'Ajouter un marque-page';
 
   @override
-  String get removeBookmark => 'Remove bookmark';
+  String get removeBookmark => 'Retirer le marque-page';
 
   @override
   String get bookmarksTitle => 'Marque-pages';
@@ -7719,23 +7773,23 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count questions',
-      one: '1 question',
+      one: '$count question',
       zero: 'Aucune question pour l\'instant',
     );
     return '$_temp0';
   }
 
   @override
-  String get askAboutLesson => 'Ask about this lesson';
+  String get askAboutLesson => 'Poser une question sur cette leçon';
 
   @override
-  String get pinnedLabel => 'Pinned';
+  String get pinnedLabel => 'Épinglée';
 
   @override
   String get pinQuestion => 'Épingler';
 
   @override
-  String get unpinQuestion => 'Unpin';
+  String get unpinQuestion => 'Désépingler';
 
   @override
   String get deleteQuestion => 'Supprimer la question';
@@ -7744,47 +7798,49 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteAnswer => 'Supprimer la réponse';
 
   @override
-  String get deleteConfirm => 'Delete it? This can\'t be undone.';
+  String get deleteConfirm => 'Supprimer ? Cette action est irréversible.';
 
   @override
-  String get examLabel => 'Exam';
+  String get examLabel => 'Examen';
 
   @override
   String examOpensAt(String time) {
-    return 'Opens $time';
+    return 'Ouvre : $time';
   }
 
   @override
   String examClosesAt(String time) {
-    return 'Closes $time';
+    return 'Ferme : $time';
   }
 
   @override
-  String get examNotOpen => 'This exam isn\'t open yet';
+  String get examNotOpen => 'Cet examen n\'est pas encore ouvert';
 
   @override
-  String get examClosed => 'This exam has closed';
+  String get examClosed => 'Cet examen est fermé';
 
   @override
-  String get examResume => 'Back to the exam';
+  String get examResume => 'Reprendre l\'examen';
 
   @override
   String examResultsAt(String time) {
-    return 'Your results show on $time';
+    return 'Vos résultats s\'afficheront : $time';
   }
 
   @override
-  String get examTimeUp => 'The time was over: your answers came too late.';
+  String get examTimeUp =>
+      'Temps écoulé : vos réponses sont arrivées trop tard.';
 
   @override
-  String get examTimedHint => 'The time keeps running if you leave the app.';
+  String get examTimedHint =>
+      'Le temps continue de s\'écouler si vous quittez l\'application.';
 
   @override
-  String get rubricTitle => 'Rubric';
+  String get rubricTitle => 'Grille d\'évaluation';
 
   @override
   String rubricPoints(int points, int max) {
-    return '$points of $max';
+    return '$points sur $max';
   }
 
   @override
@@ -7793,16 +7849,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rubricChooseAll => 'Choose a level for each criterion';
+  String get rubricChooseAll => 'Choisissez un niveau pour chaque critère';
 
   @override
   String rubricTotal(int score, int max) {
-    return 'Score: $score of $max';
+    return 'Note : $score sur $max';
   }
 
   @override
   String tryOf(int attempt, int total) {
-    return 'Try $attempt of $total';
+    return 'Essai $attempt sur $total';
   }
 
   @override
@@ -7810,62 +7866,63 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'You can hand it in again $count times.',
-      one: 'You can hand it in again once.',
+      other: 'Vous pouvez le rendre encore $count fois.',
+      one: 'Vous pouvez le rendre encore une fois.',
+      zero: 'Vous ne pouvez plus le rendre.',
     );
     return '$_temp0';
   }
 
   @override
-  String get handInAgain => 'Hand in again';
+  String get handInAgain => 'Rendre à nouveau';
 
   @override
   String get tabParent => 'Parent';
 
   @override
-  String get parentNotParentTitle => 'For the school\'s parents';
+  String get parentNotParentTitle => 'Réservé aux parents de l\'école';
 
   @override
   String get parentNotParentMessage =>
-      'The school hasn\'t added this number as a parent. Ask the school to link it to your children.';
+      'L\'école n\'a pas ajouté ce numéro comme parent. Demandez-lui de l\'associer à vos enfants.';
 
   @override
-  String get parentChildrenTitle => 'Your children are in the Parent tab';
+  String get parentChildrenTitle => 'Vos enfants sont dans l\'onglet Parent';
 
   @override
   String get parentChildrenMessage =>
-      'Each child\'s day, the slips to sign, absences to excuse and who picks them up.';
+      'La journée de chaque enfant, les autorisations à signer, les absences à excuser et qui vient les chercher.';
 
   @override
-  String get parentOpen => 'Open the Parent tab';
+  String get parentOpen => 'Ouvrir l\'onglet Parent';
 
   @override
   String parentDayOff(String title) {
-    return 'No school today: $title';
+    return 'Pas d\'école aujourd\'hui : $title';
   }
 
   @override
   String parentPicksUpToday(String name) {
-    return 'Picks up today: $name';
+    return 'Sortie aujourd\'hui avec : $name';
   }
 
   @override
-  String get parentAtTheGate => 'At the gate';
+  String get parentAtTheGate => 'Au portail';
 
   @override
   String parentHomeworkDue(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count homework due',
-      one: '1 homework due',
-      zero: 'No homework due',
+      other: '$count devoirs à rendre',
+      one: '$count devoir à rendre',
+      zero: 'Aucun devoir à rendre',
     );
     return '$_temp0';
   }
 
   @override
-  String get parentLatestGrades => 'Latest grades';
+  String get parentLatestGrades => 'Dernières notes';
 
   @override
   String parentBehaviourPoints(int points) {
@@ -7873,27 +7930,27 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get parentLibraryBooks => 'Library books';
+  String get parentLibraryBooks => 'Livres de la bibliothèque';
 
   @override
   String parentBookDue(String date) {
-    return 'Due back $date';
+    return 'À rendre le $date';
   }
 
   @override
   String parentBookOverdue(String date) {
-    return 'Overdue since $date';
+    return 'En retard depuis le $date';
   }
 
   @override
-  String get parentBusOnTheWay => 'The bus is on its way';
+  String get parentBusOnTheWay => 'Le bus est en route';
 
   @override
-  String get parentComing => 'Coming up';
+  String get parentComing => 'Prochainement';
 
   @override
   String parentEverything(String name) {
-    return 'Everything for $name';
+    return 'Tout sur $name';
   }
 
   @override
@@ -7904,30 +7961,30 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count to sign',
-      one: '1 to sign',
-      zero: 'Nothing to sign',
+      other: '$count à signer',
+      one: '$count à signer',
+      zero: 'Rien à signer',
     );
     return '$_temp0';
   }
 
   @override
-  String get parentExcuses => 'Absence excuses';
+  String get parentExcuses => 'Justificatifs d\'absence';
 
   @override
-  String get parentExcusesSubtitle => 'A day or several, with the reason';
+  String get parentExcusesSubtitle => 'Un ou plusieurs jours, avec le motif';
 
   @override
-  String get parentPickup => 'Who picks up';
+  String get parentPickup => 'Qui vient chercher';
 
   @override
   String parentPickupPeople(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people',
-      one: '1 person',
-      zero: 'No one listed yet',
+      other: '$count personnes',
+      one: '$count personne',
+      zero: 'Personne pour l\'instant',
     );
     return '$_temp0';
   }
@@ -7937,198 +7994,198 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count shared',
-      one: '1 shared',
-      zero: 'None shared yet',
+      other: '$count partagés',
+      one: '$count partagé',
+      zero: 'Aucun partagé',
     );
     return '$_temp0';
   }
 
   @override
   String slipDue(String date) {
-    return 'Answer by $date';
+    return 'Répondre avant le $date';
   }
 
   @override
-  String get slipClosed => 'Closed';
+  String get slipClosed => 'Clôturée';
 
   @override
   String slipFee(String note) {
-    return 'Fee: $note';
+    return 'Frais : $note';
   }
 
   @override
-  String get slipYes => 'Yes, I agree';
+  String get slipYes => 'Oui, j\'accepte';
 
   @override
-  String get slipNo => 'No';
+  String get slipNo => 'Non';
 
   @override
   String slipSignedYes(String name) {
-    return 'Signed yes by $name';
+    return 'Accord signé par $name';
   }
 
   @override
   String slipSignedNo(String name) {
-    return 'Declined by $name';
+    return 'Refus signé par $name';
   }
 
   @override
-  String get slipNotAnswered => 'Not answered';
+  String get slipNotAnswered => 'Sans réponse';
 
   @override
   String slipAgree(String child, String title) {
-    return '$child may take part: $title.';
+    return '$child peut participer : $title.';
   }
 
   @override
   String slipDecline(String child, String title) {
-    return '$child won\'t take part: $title.';
+    return '$child ne participera pas : $title.';
   }
 
   @override
-  String get slipYourName => 'Your name';
+  String get slipYourName => 'Votre nom';
 
   @override
-  String get slipSign => 'Sign';
+  String get slipSign => 'Signer';
 
   @override
-  String get slipSigned => 'Signed. The school sees your answer.';
+  String get slipSigned => 'Signé. L\'école voit votre réponse.';
 
   @override
-  String get slipsNone => 'No permission slips.';
+  String get slipsNone => 'Aucune autorisation.';
 
   @override
-  String get slipNameNeeded => 'Sign with your name.';
+  String get slipNameNeeded => 'Signez avec votre nom.';
 
   @override
-  String get excuseNew => 'Excuse an absence';
+  String get excuseNew => 'Excuser une absence';
 
   @override
-  String get excuseFirstDay => 'First day';
+  String get excuseFirstDay => 'Premier jour';
 
   @override
-  String get excuseLastDay => 'Last day';
+  String get excuseLastDay => 'Dernier jour';
 
   @override
-  String get excuseReason => 'Reason';
+  String get excuseReason => 'Motif';
 
   @override
-  String get excuseAddPhoto => 'Photo of a note';
+  String get excuseAddPhoto => 'Photo d\'un mot';
 
   @override
   String get excuseAddFile => 'PDF';
 
   @override
-  String get excuseSend => 'Send to the school';
+  String get excuseSend => 'Envoyer à l\'école';
 
   @override
-  String get excuseSent => 'Sent. The school will answer in the app.';
+  String get excuseSent => 'Envoyé. L\'école répondra dans l\'application.';
 
   @override
-  String get excuseReasonNeeded => 'Write the reason.';
+  String get excuseReasonNeeded => 'Indiquez le motif.';
 
   @override
-  String get excusePending => 'Waiting';
+  String get excusePending => 'En attente';
 
   @override
-  String get excuseAccepted => 'Excused';
+  String get excuseAccepted => 'Excusée';
 
   @override
-  String get excuseDeclined => 'Not accepted';
+  String get excuseDeclined => 'Refusée';
 
   @override
-  String get excuseWithdrawn => 'Withdrawn';
+  String get excuseWithdrawn => 'Retirée';
 
   @override
-  String get excuseWithdraw => 'Withdraw';
+  String get excuseWithdraw => 'Retirer';
 
   @override
-  String get excusesNone => 'No excuses sent.';
+  String get excusesNone => 'Aucun justificatif envoyé.';
 
   @override
   String excuseSchoolNote(String note) {
-    return 'The school: $note';
+    return 'L\'école : $note';
   }
 
   @override
   String pickupIntro(String name) {
-    return 'Who may pick $name up from school. The school sees this list at the gate.';
+    return 'Les personnes autorisées à venir chercher $name à l\'école. L\'école consulte cette liste au portail.';
   }
 
   @override
-  String get pickupNone => 'No one on the list yet.';
+  String get pickupNone => 'Personne sur la liste pour l\'instant.';
 
   @override
-  String get pickupAdd => 'Add someone';
+  String get pickupAdd => 'Ajouter une personne';
 
   @override
-  String get pickupName => 'Name';
+  String get pickupName => 'Nom';
 
   @override
-  String get pickupRelation => 'Relation';
+  String get pickupRelation => 'Lien';
 
   @override
-  String get pickupPhone => 'Phone';
+  String get pickupPhone => 'Téléphone';
 
   @override
-  String get pickupPhoto => 'Add a photo';
+  String get pickupPhoto => 'Ajouter une photo';
 
   @override
-  String get pickupRemove => 'Remove';
+  String get pickupRemove => 'Retirer';
 
   @override
-  String get pickupSaved => 'Saved. The school sees the list.';
+  String get pickupSaved => 'Enregistré. L\'école voit la liste.';
 
   @override
-  String get pickupNameNeeded => 'Write their name.';
+  String get pickupNameNeeded => 'Indiquez son nom.';
 
   @override
-  String get pickupOneDay => 'Just for one day';
+  String get pickupOneDay => 'Pour un seul jour';
 
   @override
   String get pickupOneDayIntro =>
-      'Someone else picks up on a day? Tell the school: it sees it on that day\'s board.';
+      'Quelqu\'un d\'autre vient un jour ? Prévenez l\'école : elle le voit sur le tableau de ce jour-là.';
 
   @override
-  String get pickupDay => 'Day';
+  String get pickupDay => 'Jour';
 
   @override
-  String get pickupNote => 'Note for the school';
+  String get pickupNote => 'Mot pour l\'école';
 
   @override
-  String get pickupTell => 'Tell the school';
+  String get pickupTell => 'Prévenir l\'école';
 
   @override
-  String get pickupTold => 'The school sees it on that day\'s board.';
+  String get pickupTold => 'L\'école le voit sur le tableau de ce jour-là.';
 
   @override
   String pickupNoteLine(String date, String name) {
-    return '$date: $name';
+    return '$date : $name';
   }
 
   @override
-  String get pickupTakeBack => 'Take back';
+  String get pickupTakeBack => 'Retirer';
 
   @override
   String get staffPayslips => 'Mes fiches de paie';
 
   @override
   String get payslipsNone =>
-      'No payslips yet. They show here once the school makes them final.';
+      'Aucune fiche de paie. Elles s\'affichent ici une fois validées par l\'école.';
 
   @override
   String get payslipsByHand =>
-      'The school records salaries by hand: it pays in cash or by bank transfer and writes it down here.';
+      'L\'école saisit les salaires à la main : elle paie en espèces ou par virement et le note ici.';
 
   @override
-  String get payslipUnpaid => 'Not paid yet';
+  String get payslipUnpaid => 'Pas encore payée';
 
   @override
-  String get payslipPartPaid => 'Partly paid';
+  String get payslipPartPaid => 'Payée en partie';
 
   @override
-  String get payslipPaid => 'Paid';
+  String get payslipPaid => 'Payée';
 
   @override
   String payslipNetLine(String amount) {
@@ -8136,13 +8193,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get payslipBase => 'Base salary';
+  String get payslipBase => 'Salaire de base';
 
   @override
-  String get payslipBonus => 'Bonus';
+  String get payslipBonus => 'Prime';
 
   @override
-  String get payslipDeduction => 'Deduction';
+  String get payslipDeduction => 'Retenue';
 
   @override
   String payslipAbsences(int count) {
@@ -8151,38 +8208,38 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String payslipLateness(int count) {
-    return 'Late arrivals ($count)';
+    return 'Retards ($count)';
   }
 
   @override
-  String get payslipAdvance => 'Advance taken back';
+  String get payslipAdvance => 'Avance récupérée';
 
   @override
-  String get payslipGross => 'Gross';
+  String get payslipGross => 'Brut';
 
   @override
-  String get payslipDeductions => 'Deductions';
+  String get payslipDeductions => 'Retenues';
 
   @override
-  String get payslipNet => 'Net pay';
+  String get payslipNet => 'Net à payer';
 
   @override
-  String get payslipPaidSoFar => 'Paid';
+  String get payslipPaidSoFar => 'Payé';
 
   @override
-  String get payslipLeft => 'Left to pay';
+  String get payslipLeft => 'Reste à payer';
 
   @override
-  String get payslipPayments => 'Payments';
+  String get payslipPayments => 'Paiements';
 
   @override
   String payslipCash(String date) {
-    return 'Cash, $date';
+    return 'Espèces, $date';
   }
 
   @override
   String payslipBank(String date) {
-    return 'Bank transfer, $date';
+    return 'Virement, $date';
   }
 
   @override
@@ -8193,17 +8250,17 @@ class AppLocalizationsFr extends AppLocalizations {
     int late,
     int leave,
   ) {
-    return '$working working days · $present present · $absent absent · $late late · $leave on leave';
+    return 'Jours ouvrés : $working · présences : $present · absences : $absent · retards : $late · congés : $leave';
   }
 
   @override
-  String get payslipViewPdf => 'View the PDF';
+  String get payslipViewPdf => 'Voir le PDF';
 
   @override
-  String get payslipDownloadPdf => 'Download the PDF';
+  String get payslipDownloadPdf => 'Télécharger le PDF';
 
   @override
-  String get payslipAdvances => 'Advances';
+  String get payslipAdvances => 'Avances';
 
   @override
   String payslipAdvanceLine(
@@ -8212,98 +8269,99 @@ class AppLocalizationsFr extends AppLocalizations {
     String instalment,
     String left,
   ) {
-    return '$amount given on $date · $instalment a month · $left left';
+    return '$amount versés le $date · $instalment par mois · reste $left';
   }
 
   @override
-  String get uniRegister => 'Register for the term';
+  String get uniRegister => 'Inscription au semestre';
 
   @override
-  String get uniTimetable => 'My timetable';
+  String get uniTimetable => 'Mon emploi du temps';
 
   @override
-  String get uniResults => 'Results';
+  String get uniResults => 'Résultats';
 
   @override
-  String get uniTranscript => 'Transcript';
+  String get uniTranscript => 'Relevé de notes';
 
   @override
-  String get uniStudyPlan => 'Study plan';
+  String get uniStudyPlan => 'Plan d\'études';
 
   @override
   String get uniGpa => 'GPA';
 
   @override
   String uniCreditsOf(String earned, String required) {
-    return '$earned of $required credits';
+    return '$earned crédits sur $required';
   }
 
   @override
   String uniCredits(String credits) {
-    return '$credits credits';
+    return '$credits crédits';
   }
 
   @override
   String uniAdvisor(String name) {
-    return 'Advisor: $name';
+    return 'Conseiller : $name';
   }
 
   @override
-  String get uniNoProgram => 'No program yet: the university adds it.';
+  String get uniNoProgram =>
+      'Aucun cursus pour l\'instant : l\'université l\'ajoutera.';
 
   @override
-  String get uniStatusDraft => 'Not sent';
+  String get uniStatusDraft => 'Non envoyée';
 
   @override
-  String get uniStatusSubmitted => 'With your advisor';
+  String get uniStatusSubmitted => 'Chez votre conseiller';
 
   @override
-  String get uniStatusApproved => 'Approved';
+  String get uniStatusApproved => 'Approuvée';
 
   @override
-  String get uniStatusReturned => 'Sent back';
+  String get uniStatusReturned => 'Renvoyée';
 
   @override
   String uniPhaseBefore(String date) {
-    return 'Registration opens on $date';
+    return 'Les inscriptions ouvrent le $date';
   }
 
   @override
   String uniPhaseOpen(String date) {
-    return 'Registration is open until $date';
+    return 'Inscriptions ouvertes jusqu\'au $date';
   }
 
   @override
   String uniPhaseDrop(String date) {
-    return 'You can drop a course until $date';
+    return 'Abandon d\'un cours possible jusqu\'au $date';
   }
 
   @override
-  String get uniPhaseClosed => 'Registration for this term is closed';
+  String get uniPhaseClosed => 'Les inscriptions pour ce semestre sont closes';
 
   @override
   String uniCreditsRange(String taken, String min, String max) {
-    return '$taken credits · $min to $max a term';
+    return '$taken crédits · de $min à $max par semestre';
   }
 
   @override
-  String get uniMySections => 'My sections';
+  String get uniMySections => 'Mes sections';
 
   @override
-  String get uniOffered => 'Sections offered';
+  String get uniOffered => 'Sections proposées';
 
   @override
-  String get uniAdd => 'Add';
+  String get uniAdd => 'Ajouter';
 
   @override
-  String get uniJoinWaitlist => 'Join the waiting list';
+  String get uniJoinWaitlist => 'Rejoindre la liste d\'attente';
 
   @override
-  String get uniDrop => 'Drop';
+  String get uniDrop => 'Abandonner';
 
   @override
   String uniDropConfirm(String course) {
-    return 'Drop $course?';
+    return 'Abandonner $course ?';
   }
 
   @override
@@ -8311,67 +8369,67 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count seats left',
-      one: '1 seat left',
-      zero: 'Full',
+      other: '$count places restantes',
+      one: '$count place restante',
+      zero: 'Complet',
     );
     return '$_temp0';
   }
 
   @override
-  String get uniEnrolPending => 'Waiting for approval';
+  String get uniEnrolPending => 'En attente d\'approbation';
 
   @override
-  String get uniEnrolEnrolled => 'Enrolled';
+  String get uniEnrolEnrolled => 'Inscription validée';
 
   @override
-  String get uniEnrolWaitlisted => 'Waiting list';
+  String get uniEnrolWaitlisted => 'Liste d\'attente';
 
   @override
-  String get uniSubmit => 'Send to my advisor';
+  String get uniSubmit => 'Envoyer à mon conseiller';
 
   @override
-  String get uniSubmitted => 'Sent to your advisor.';
+  String get uniSubmitted => 'Envoyé à votre conseiller.';
 
   @override
   String uniAdvisorNote(String note) {
-    return 'Your advisor: $note';
+    return 'Votre conseiller : $note';
   }
 
   @override
-  String get uniReadOnly => 'Only the student changes the registration.';
+  String get uniReadOnly => 'Seul l\'étudiant peut modifier l\'inscription.';
 
   @override
-  String get uniNoSections => 'No sections in this term yet.';
+  String get uniNoSections => 'Aucune section ce semestre pour l\'instant.';
 
   @override
-  String get uniNoLectures => 'No lectures this term.';
+  String get uniNoLectures => 'Aucun cours ce semestre.';
 
   @override
-  String get uniNoLecturesToday => 'No lectures today.';
+  String get uniNoLecturesToday => 'Pas de cours aujourd\'hui.';
 
   @override
   String uniTermGpa(String gpa) {
-    return 'Term GPA $gpa';
+    return 'GPA du semestre : $gpa';
   }
 
   @override
-  String get uniCumulative => 'Cumulative GPA';
+  String get uniCumulative => 'GPA cumulé';
 
   @override
-  String get uniNoResults => 'No results yet.';
+  String get uniNoResults => 'Pas encore de résultats.';
 
   @override
-  String get uniOpenPdf => 'Open the PDF';
+  String get uniOpenPdf => 'Ouvrir le PDF';
 
   @override
-  String get uniPlanDone => 'Done';
+  String get uniPlanDone => 'Validés';
 
   @override
-  String get uniPlanInProgress => 'In progress';
+  String get uniPlanInProgress => 'En cours';
 
   @override
-  String get uniPlanLeft => 'Left';
+  String get uniPlanLeft => 'Restants';
 
   @override
   String uniPlanCredits(
@@ -8380,148 +8438,148 @@ class AppLocalizationsFr extends AppLocalizations {
     String left,
     String required,
   ) {
-    return '$done done · $inProgress in progress · $left left of $required credits';
+    return '$done validés · $inProgress en cours · $left restants sur $required crédits';
   }
 
   @override
   String uniYear(int year) {
-    return 'Year $year';
+    return 'Année $year';
   }
 
   @override
-  String get uniElective => 'Elective';
+  String get uniElective => 'Optionnel';
 
   @override
   String uniStudents(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count students',
-      one: '1 student',
+      other: '$count étudiants',
+      one: '$count étudiant',
     );
     return '$_temp0';
   }
 
   @override
-  String get uniAdvisees => 'My advisees';
+  String get uniAdvisees => 'Mes étudiants suivis';
 
   @override
   String uniAdviseesWaiting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count registrations wait for you',
-      one: '1 registration waits for you',
-      zero: 'Nothing waits for you',
+      other: '$count inscriptions vous attendent',
+      one: '$count inscription vous attend',
+      zero: 'Rien ne vous attend',
     );
     return '$_temp0';
   }
 
   @override
   String get uniNoTeaching =>
-      'No sections this term: the university adds you as their lecturer.';
+      'Aucune section ce semestre : l\'université doit vous y ajouter comme enseignant.';
 
   @override
-  String get uniPublished => 'Results published';
+  String get uniPublished => 'Résultats publiés';
 
   @override
-  String get uniPublish => 'Publish results';
+  String get uniPublish => 'Publier les résultats';
 
   @override
   String get uniPublishConfirm =>
-      'The students and their parents see their grades and are told.';
+      'Les étudiants et leurs parents voient les notes et sont prévenus.';
 
   @override
-  String get uniSaveGrades => 'Save grades';
+  String get uniSaveGrades => 'Enregistrer les notes';
 
   @override
-  String get uniGradesSaved => 'Grades saved.';
+  String get uniGradesSaved => 'Notes enregistrées.';
 
   @override
-  String get uniResultsPublished => 'Published. The students were told.';
+  String get uniResultsPublished => 'Publiés. Les étudiants sont prévenus.';
 
   @override
-  String get uniMark => 'Mark (%)';
+  String get uniMark => 'Note (%)';
 
   @override
   String get uniGrade => 'Note';
 
   @override
-  String get uniNoGrade => 'No grade';
+  String get uniNoGrade => 'Sans note';
 
   @override
-  String get uniApprove => 'Approve';
+  String get uniApprove => 'Approuver';
 
   @override
-  String get uniSendBack => 'Send back';
+  String get uniSendBack => 'Renvoyer';
 
   @override
-  String get uniNoteHint => 'Note to the student (optional)';
+  String get uniNoteHint => 'Remarque pour l\'étudiant (facultatif)';
 
   @override
-  String get uniApproved => 'Approved. The student was told.';
+  String get uniApproved => 'Approuvée. L\'étudiant est prévenu.';
 
   @override
-  String get uniSentBack => 'Sent back. The student was told.';
+  String get uniSentBack => 'Renvoyée. L\'étudiant est prévenu.';
 
   @override
-  String get uniNoAdvisees => 'No students to advise this term.';
+  String get uniNoAdvisees => 'Aucun étudiant à suivre ce semestre.';
 
   @override
-  String get uniAttendanceSaved => 'Attendance saved.';
+  String get uniAttendanceSaved => 'Présences enregistrées.';
 
   @override
   String get hubSignInIntro =>
-      'Sign in with the mobile number or email address the company you deliver for added.';
+      'Connectez-vous avec le numéro de mobile ou l\'e-mail ajouté par l\'entreprise pour laquelle vous livrez.';
 
   @override
-  String get hubCompaniesTitle => 'Your companies';
+  String get hubCompaniesTitle => 'Vos entreprises';
 
   @override
   String get hubCompaniesIntro =>
-      'Pick the company you\'re delivering for now.';
+      'Choisissez l\'entreprise pour laquelle vous livrez maintenant.';
 
   @override
-  String get hubNoCompaniesTitle => 'No companies yet';
+  String get hubNoCompaniesTitle => 'Aucune entreprise';
 
   @override
   String get hubNoCompaniesMessage =>
-      'No company has added your number or email as a courier on Yallapp Courier yet. Ask the company you deliver for to add it, then check again.';
+      'Aucune entreprise n\'a encore ajouté votre numéro ou e-mail comme livreur sur Yallapp Courier. Demandez à l\'entreprise pour laquelle vous livrez de le faire, puis vérifiez à nouveau.';
 
   @override
-  String get hubCheckAgain => 'Check again';
+  String get hubCheckAgain => 'Vérifier à nouveau';
 
   @override
   String hubJobsWaiting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count jobs waiting',
-      one: '1 job waiting',
-      zero: 'No jobs waiting',
+      other: '$count missions en attente',
+      one: '$count mission en attente',
+      zero: 'Aucune mission en attente',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubOffDuty => 'Off duty';
+  String get hubOffDuty => 'Hors service';
 
   @override
-  String get hubPaused => 'Paused by the company';
+  String get hubPaused => 'Suspension par l\'entreprise';
 
   @override
   String hubPausedMessage(String company) {
-    return '$company has paused you as a courier. Ask them to turn you back on.';
+    return '$company a suspendu votre activité de livreur. Demandez-lui de la réactiver.';
   }
 
   @override
   String hubCompanyGone(String company) {
-    return '$company isn\'t one of your companies any more.';
+    return '$company ne fait plus partie de vos entreprises.';
   }
 
   @override
   String hubSessionEnded(String company) {
-    return 'Your session at $company ended. Open it again from the list.';
+    return 'Votre session chez $company a expiré. Rouvrez-la depuis la liste.';
   }
 
   @override
@@ -8536,24 +8594,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String hubOpening(String company) {
-    return 'Opening $company…';
+    return 'Ouverture de $company…';
   }
 
   @override
   String get hubDeleteAccount => 'Supprimer mon compte Yallapp Courier';
 
   @override
-  String get hubDeleteAccountTitle => 'Delete your Yallapp Courier account?';
+  String get hubDeleteAccountTitle =>
+      'Supprimer votre compte Yallapp Courier ?';
 
   @override
   String get hubDeleteAccountMessage =>
-      'You\'ll be signed out on every phone and your sessions at every company will end. Each company keeps its own records of your deliveries: ask the company to remove you there.';
+      'La connexion sera fermée sur tous vos téléphones et vos sessions dans chaque entreprise prendront fin. Chaque entreprise conserve l\'historique de vos livraisons : demandez-lui de vous en retirer.';
 
   @override
-  String get marketDeliverTo => 'Deliver to';
+  String get marketDeliverTo => 'Livrer à';
 
   @override
-  String get marketSearchHint => 'Restaurants, dishes or groceries';
+  String get marketSearchHint => 'Restaurants, plats ou courses';
 
   @override
   String marketEta(int min, int max) {
@@ -8561,23 +8620,23 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get marketFreeDelivery => 'Free delivery';
+  String get marketFreeDelivery => 'Livraison offerte';
 
   @override
   String marketDeliveryFee(String fee) {
-    return '$fee delivery';
+    return 'Livraison $fee';
   }
 
   @override
-  String get marketOutsideArea => 'Outside delivery area';
+  String get marketOutsideArea => 'Hors zone de livraison';
 
   @override
   String get marketOutsideAreaBanner =>
-      'This place doesn\'t deliver to your address.';
+      'Cet établissement ne livre pas chez vous.';
 
   @override
   String get marketOutsideAreaMessage =>
-      'This place doesn\'t deliver to your address. Choose another address, or pick the order up if the place offers it.';
+      'Cet établissement ne livre pas à votre adresse. Choisissez une autre adresse, ou retirez la commande sur place si c\'est proposé.';
 
   @override
   String marketMinOrder(String amount) {
@@ -8588,36 +8647,36 @@ class AppLocalizationsFr extends AppLocalizations {
   String get marketClub => 'Club';
 
   @override
-  String get marketClubFree => 'Free with Club';
+  String get marketClubFree => 'Offerte avec Club';
 
   @override
-  String get marketJoinClub => 'Join';
+  String get marketJoinClub => 'S\'abonner';
 
   @override
-  String get marketClubMember => 'You\'re a member';
+  String get marketClubMember => 'Vous êtes membre';
 
   @override
-  String get marketBusy => 'Busy';
+  String get marketBusy => 'Très demandé';
 
   @override
   String marketClosedOpens(String time) {
-    return 'Closed · opens $time';
+    return 'Fermé · ouvre à $time';
   }
 
   @override
-  String get marketClosed => 'Closed';
+  String get marketClosed => 'Fermé';
 
   @override
-  String get marketOwnDelivery => 'Own delivery';
+  String get marketOwnDelivery => 'Livraison maison';
 
   @override
-  String get marketLiveTracking => 'Live tracking';
+  String get marketLiveTracking => 'Suivi en direct';
 
   @override
-  String get marketSeeAll => 'See all';
+  String get marketSeeAll => 'Tout voir';
 
   @override
-  String get marketOrderAgain => 'Order again';
+  String get marketOrderAgain => 'Recommander';
 
   @override
   String marketCode(String code) {
@@ -8625,13 +8684,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get marketAdd => 'Add';
+  String get marketAdd => 'Ajouter';
 
   @override
   String get marketPerKg => '/ kg';
 
   @override
-  String get marketSoldOut => 'Sold out';
+  String get marketSoldOut => 'Épuisé';
 
   @override
   String marketKm(String km) {
@@ -8644,25 +8703,25 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get marketViewBasket => 'View basket';
+  String get marketViewBasket => 'Voir le panier';
 
   @override
   String marketBasketItems(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
+      other: '$count articles',
+      one: '$count article',
     );
     return '$_temp0';
   }
 
   @override
   String get marketSupportNote =>
-      'Questions about an order? Our support team answers in the app, any time.';
+      'Une question sur une commande ? Notre assistance répond dans l\'application, à tout moment.';
 
   @override
-  String get marketChoices => 'Choices';
+  String get marketChoices => 'Options';
 
   @override
   String marketRatingsCount(String count) {
@@ -8670,13 +8729,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get marketAisles => 'Aisles';
+  String get marketAisles => 'Rayons';
 
   @override
   String get marketMenu => 'Menu';
 
   @override
-  String get marketReviews => 'Reviews';
+  String get marketReviews => 'Avis';
 
   @override
   String get marketInfo => 'Infos';
@@ -8684,17 +8743,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String marketHours(String hours) {
     String _temp0 = intl.Intl.selectLogic(hours, {
-      'allDay': 'Open 24 hours',
-      'other': 'Open $hours',
+      'allDay': 'Ouvert 24 h/24',
+      'other': 'Ouvert $hours',
     });
     return '$_temp0';
   }
 
   @override
-  String get marketNew => 'New';
+  String get marketNew => 'Nouveau';
 
   @override
-  String get marketChooseAddress => 'Choose your address';
+  String get marketChooseAddress => 'Choisissez votre adresse';
 
   @override
   String get marketPerGram => '/ g';
@@ -8703,101 +8762,102 @@ class AppLocalizationsFr extends AppLocalizations {
   String get marketPerLitre => '/ L';
 
   @override
-  String get marketKindRestaurant => 'Food';
+  String get marketKindRestaurant => 'Repas';
 
   @override
-  String get marketKindGrocery => 'Market';
+  String get marketKindGrocery => 'Courses';
 
   @override
-  String get marketKindShop => 'Shops';
+  String get marketKindShop => 'Boutiques';
 
   @override
   String marketPlaces(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count places',
-      one: '1 place',
+      other: '$count adresses',
+      one: '$count adresse',
     );
     return '$_temp0';
   }
 
   @override
-  String get marketNewBasketTitle => 'Start a new basket?';
+  String get marketNewBasketTitle => 'Commencer un nouveau panier ?';
 
   @override
   String marketNewBasketMessage(String vendor) {
-    return 'Your basket has items from $vendor. An order is from one place, so they\'ll be removed.';
+    return 'Votre panier contient des articles de $vendor. Une commande vient d\'un seul établissement : ils seront retirés.';
   }
 
   @override
-  String get marketNewBasketConfirm => 'New basket';
+  String get marketNewBasketConfirm => 'Nouveau panier';
 
   @override
-  String get marketCheckoutTitle => 'Your basket';
+  String get marketCheckoutTitle => 'Votre panier';
 
   @override
-  String get marketEmptyBasketTitle => 'Your basket is empty';
+  String get marketEmptyBasketTitle => 'Votre panier est vide';
 
   @override
   String get marketEmptyBasketMessage =>
-      'Add dishes or products from a restaurant or a shop.';
+      'Ajoutez des plats ou des produits d\'un restaurant ou d\'une boutique.';
 
   @override
-  String get marketBrowse => 'Browse';
+  String get marketBrowse => 'Parcourir';
 
   @override
-  String get marketDelivery => 'Delivery';
+  String get marketDelivery => 'Livraison';
 
   @override
-  String get marketPickup => 'Pick up';
+  String get marketPickup => 'Retrait';
 
   @override
-  String get marketDeliverHere => 'Deliver to';
+  String get marketDeliverHere => 'Livrer à';
 
   @override
-  String get marketUseMyLocation => 'Use my location';
+  String get marketUseMyLocation => 'Utiliser ma position';
 
   @override
-  String get marketAddressDetails => 'Building, floor, flat, a landmark';
+  String get marketAddressDetails =>
+      'Immeuble, étage, appartement, point de repère';
 
   @override
-  String get marketNeedAddress => 'Choose where to deliver first.';
+  String get marketNeedAddress => 'Choisissez d\'abord où livrer.';
 
   @override
-  String get marketWhen => 'When';
+  String get marketWhen => 'Quand';
 
   @override
-  String get marketNow => 'As soon as possible';
+  String get marketNow => 'Dès que possible';
 
   @override
-  String get marketLater => 'Schedule';
+  String get marketLater => 'Programmer';
 
   @override
   String marketScheduledFor(String time) {
-    return 'For $time';
+    return 'Pour $time';
   }
 
   @override
-  String get marketCoupon => 'Coupon code';
+  String get marketCoupon => 'Code promo';
 
   @override
-  String get marketApply => 'Apply';
+  String get marketApply => 'Appliquer';
 
   @override
-  String get marketUseWallet => 'Use my wallet balance';
+  String get marketUseWallet => 'Utiliser le solde de mon portefeuille';
 
   @override
-  String get marketPayWith => 'Pay with';
+  String get marketPayWith => 'Payer avec';
 
   @override
-  String get marketPayCash => 'Cash on delivery';
+  String get marketPayCash => 'Paiement à la livraison';
 
   @override
-  String get marketPayCashPickup => 'Cash at pickup';
+  String get marketPayCashPickup => 'Espèces au retrait';
 
   @override
-  String get marketPayCard => 'Card';
+  String get marketPayCard => 'Carte';
 
   @override
   String get marketPayApplePay => 'Apple Pay';
@@ -8806,294 +8866,297 @@ class AppLocalizationsFr extends AppLocalizations {
   String get marketPayGooglePay => 'Google Pay';
 
   @override
-  String get marketPayWallet => 'Wallet';
+  String get marketPayWallet => 'Portefeuille';
 
   @override
-  String get marketNotes => 'A note for the restaurant or the shop';
+  String get marketNotes => 'Un mot pour le restaurant ou la boutique';
 
   @override
-  String get marketIfMissing => 'If it\'s out';
+  String get marketIfMissing => 'En cas de rupture';
 
   @override
-  String get marketIfMissingSimilar => 'Replace with a similar one';
+  String get marketIfMissingSimilar => 'Remplacer par un article similaire';
 
   @override
-  String get marketIfMissingRemove => 'Remove it';
+  String get marketIfMissingRemove => 'Retirer l\'article';
 
   @override
   String marketPlaceOrder(String total) {
-    return 'Place order · $total';
+    return 'Commander · $total';
   }
 
   @override
-  String get marketPricing => 'Working out the total…';
+  String get marketPricing => 'Calcul du total…';
 
   @override
-  String get marketOrderSent => 'Your order is sent.';
+  String get marketOrderSent => 'Votre commande est envoyée.';
 
   @override
   String get marketOrderPaid =>
-      'Paid. Your order is on its way to the restaurant or the shop.';
+      'Paiement effectué. Votre commande est transmise au restaurant ou à la boutique.';
 
   @override
   String marketOrderTitle(String reference) {
-    return 'Order $reference';
+    return 'Commande $reference';
   }
 
   @override
-  String get marketStatusAwaitingPayment => 'Waiting for payment';
+  String get marketStatusAwaitingPayment => 'En attente de paiement';
 
   @override
-  String get marketStatusScheduled => 'Scheduled';
+  String get marketStatusScheduled => 'Programmée';
 
   @override
-  String get marketStatusPlaced => 'Sent to the restaurant or the shop';
+  String get marketStatusPlaced => 'Envoyée au restaurant ou à la boutique';
 
   @override
-  String get marketStatusAccepted => 'Being prepared';
+  String get marketStatusAccepted => 'En préparation';
 
   @override
-  String get marketStatusPicking => 'Being picked';
+  String get marketStatusPicking => 'Collecte en cours';
 
   @override
-  String get marketStatusReady => 'Ready';
+  String get marketStatusReady => 'Prête';
 
   @override
-  String get marketStatusOnTheWay => 'On the way';
+  String get marketStatusOnTheWay => 'En route';
 
   @override
-  String get marketStatusDelivered => 'Delivered';
+  String get marketStatusDelivered => 'Livrée';
 
   @override
-  String get marketStatusPickedUp => 'Picked up';
+  String get marketStatusPickedUp => 'Récupérée';
 
   @override
-  String get marketStatusRejected => 'Turned down';
+  String get marketStatusRejected => 'Refusée';
 
   @override
-  String get marketStatusCancelled => 'Cancelled';
+  String get marketStatusCancelled => 'Annulée';
 
   @override
   String marketPickupCode(String code) {
-    return 'Pick-up code: $code';
+    return 'Code de retrait : $code';
   }
 
   @override
-  String get marketCancelOrder => 'Cancel order';
+  String get marketCancelOrder => 'Annuler la commande';
 
   @override
-  String get marketPayAgain => 'Pay now';
+  String get marketPayAgain => 'Payer maintenant';
 
   @override
-  String get marketMyOrders => 'My orders';
+  String get marketMyOrders => 'Mes commandes';
 
   @override
-  String get marketNoOrders => 'No orders yet';
+  String get marketNoOrders => 'Aucune commande';
 
   @override
   String marketTrackingCourier(String name) {
-    return '$name is bringing your order';
+    return '$name vous apporte votre commande';
   }
 
   @override
   String marketTrackingUpdated(String time) {
-    return 'Updated $time';
+    return 'Actualisé : $time';
   }
 
   @override
   String get marketVendorDelivers =>
-      'The restaurant or the shop delivers this order itself. You\'ll see each step here.';
+      'Le restaurant ou la boutique livre lui-même cette commande. Chaque étape s\'affiche ici.';
 
   @override
   String marketArrivesAt(String time) {
-    return 'Arrives around $time';
+    return 'Arrivée vers $time';
   }
 
   @override
   String marketReadyAt(String time) {
-    return 'Ready around $time';
+    return 'Prête vers $time';
   }
 
   @override
-  String get marketReportProblem => 'Report a problem';
+  String get marketReportProblem => 'Signaler un problème';
 
   @override
-  String get marketViewComplaint => 'Your complaint';
+  String get marketViewComplaint => 'Votre réclamation';
 
   @override
   String get marketComplaintWindow =>
-      'You can report a problem until 48 hours after the order arrives. Our support team answers here in the app.';
+      'Vous pouvez signaler un problème jusqu\'à 48 heures après l\'arrivée de la commande. Notre assistance répond ici, dans l\'application.';
 
   @override
   String marketComplaintTitle(String reference) {
-    return 'Complaint $reference';
+    return 'Réclamation $reference';
   }
 
   @override
-  String get marketWhatHappened => 'What happened?';
+  String get marketWhatHappened => 'Que s\'est-il passé ?';
 
   @override
-  String get marketReasonLate => 'It came late';
+  String get marketReasonLate => 'Arrivée en retard';
 
   @override
-  String get marketReasonMissingItems => 'Items were missing';
+  String get marketReasonMissingItems => 'Articles manquants';
 
   @override
-  String get marketReasonWrongItems => 'Wrong items';
+  String get marketReasonWrongItems => 'Mauvais articles';
 
   @override
-  String get marketReasonQuality => 'The quality wasn\'t right';
+  String get marketReasonQuality => 'Qualité insatisfaisante';
 
   @override
-  String get marketReasonDamaged => 'It arrived damaged';
+  String get marketReasonDamaged => 'Arrivée endommagée';
 
   @override
-  String get marketReasonNotDelivered => 'It never arrived';
+  String get marketReasonNotDelivered => 'Jamais arrivée';
 
   @override
-  String get marketReasonChargedWrong => 'I was charged wrong';
+  String get marketReasonChargedWrong => 'Montant débité incorrect';
 
   @override
-  String get marketReasonCourier => 'About the courier';
+  String get marketReasonCourier => 'Au sujet du livreur';
 
   @override
-  String get marketReasonOther => 'Something else';
+  String get marketReasonOther => 'Autre raison';
 
   @override
-  String get marketWhichItems => 'Which items?';
+  String get marketWhichItems => 'Quels articles ?';
 
   @override
-  String get marketTellUs => 'Tell us what happened';
+  String get marketTellUs => 'Racontez-nous ce qui s\'est passé';
 
   @override
-  String get marketTellUsMore => 'Write at least a few words.';
+  String get marketTellUsMore => 'Écrivez au moins quelques mots.';
 
   @override
   String marketComplaintPhotos(int count) {
-    return 'Photos ($count of 5)';
+    return 'Photos ($count sur 5)';
   }
 
   @override
-  String get marketAddPhoto => 'Add a photo';
+  String get marketAddPhoto => 'Ajouter une photo';
 
   @override
-  String get marketPhotoType => 'Choose a JPEG, PNG or WebP photo up to 8 MB.';
+  String get marketPhotoType =>
+      'Choisissez une photo JPEG, PNG ou WebP de 8 MB maximum.';
 
   @override
-  String get marketSendComplaint => 'Send to support';
+  String get marketSendComplaint => 'Envoyer à l\'assistance';
 
   @override
-  String get marketComplaintSent => 'Sent. Our support team will answer here.';
+  String get marketComplaintSent => 'Envoyée. Notre assistance répondra ici.';
 
   @override
-  String get marketComplaintOpen => 'Sent';
+  String get marketComplaintOpen => 'Envoyée';
 
   @override
-  String get marketComplaintInReview => 'Being reviewed';
+  String get marketComplaintInReview => 'En cours d\'examen';
 
   @override
-  String get marketComplaintWaiting => 'Waiting for your reply';
+  String get marketComplaintWaiting => 'En attente de votre réponse';
 
   @override
-  String get marketComplaintResolved => 'Resolved';
+  String get marketComplaintResolved => 'Résolue';
 
   @override
-  String get marketComplaintRejected => 'Closed without a refund';
+  String get marketComplaintRejected => 'Clôturée sans remboursement';
 
   @override
   String marketDecisionRefund(String amount) {
-    return 'Refunded $amount';
+    return 'Remboursé : $amount';
   }
 
   @override
   String marketDecisionPartial(String amount) {
-    return 'Partly refunded: $amount';
+    return 'Remboursé en partie : $amount';
   }
 
   @override
   String marketDecisionCompensation(String amount) {
-    return 'Compensation: $amount';
+    return 'Dédommagement : $amount';
   }
 
   @override
-  String get marketDecisionNone => 'No refund';
+  String get marketDecisionNone => 'Aucun remboursement';
 
   @override
-  String get marketDecisionToPayment => 'Back to how you paid';
+  String get marketDecisionToPayment => 'Reversé sur votre moyen de paiement';
 
   @override
-  String get marketDecisionToWallet => 'Added to your wallet';
+  String get marketDecisionToWallet => 'Ajouté à votre portefeuille';
 
   @override
   String marketDecisionToCoupon(String code) {
-    return 'As a coupon: $code';
+    return 'En code promo : $code';
   }
 
   @override
-  String get marketWriteToSupport => 'Write to support';
+  String get marketWriteToSupport => 'Écrire à l\'assistance';
 
   @override
-  String get marketSupport => 'Support';
+  String get marketSupport => 'Assistance';
 
   @override
-  String get marketYou => 'You';
+  String get marketYou => 'Vous';
 
   @override
-  String get marketComplaintClosed => 'This complaint is closed.';
+  String get marketComplaintClosed => 'Cette réclamation est clôturée.';
 
   @override
   String get marketWallet => 'Portefeuille';
 
   @override
-  String get marketWalletBalance => 'Your balance';
+  String get marketWalletBalance => 'Votre solde';
 
   @override
   String get marketWalletNote =>
-      'Use it on your next orders. It can\'t be taken out as cash.';
+      'Utilisez-le pour vos prochaines commandes. Il ne peut pas être retiré en espèces.';
 
   @override
-  String get marketWalletEmpty => 'Refunds and credit from support show here.';
+  String get marketWalletEmpty =>
+      'Les remboursements et avoirs de l\'assistance s\'affichent ici.';
 
   @override
   String marketClubJoinWith(String price) {
-    return 'Join · $price';
+    return 'S\'abonner · $price';
   }
 
   @override
-  String get marketClubPerMonth => 'a month';
+  String get marketClubPerMonth => 'par mois';
 
   @override
-  String get marketClubPerYear => 'a year';
+  String get marketClubPerYear => 'par an';
 
   @override
   String marketClubActiveUntil(String date) {
-    return 'Member until $date';
+    return 'Membre jusqu\'au $date';
   }
 
   @override
   String marketClubSaved(String amount) {
-    return 'Saved so far: $amount';
+    return 'Économisé à ce jour : $amount';
   }
 
   @override
   String get marketClubWaiting =>
-      'Waiting for the payment. Your membership starts once it\'s confirmed.';
+      'En attente du paiement. Votre abonnement commence dès sa confirmation.';
 
   @override
-  String get marketClubPayAgain => 'The payment didn\'t go through. Try again.';
+  String get marketClubPayAgain => 'Le paiement n\'a pas abouti. Réessayez.';
 
   @override
   String get marketClubNoRenew =>
-      'Each period is paid on its own; nothing renews by itself.';
+      'Chaque période se paie à part ; rien ne se renouvelle automatiquement.';
 
   @override
-  String get marketClubJoined => 'Welcome to the club.';
+  String get marketClubJoined => 'Bienvenue au club.';
 
   @override
-  String get marketClubNone => 'There\'s no club in this app yet.';
+  String get marketClubNone =>
+      'Il n\'y a pas encore de club dans cette application.';
 
   @override
-  String get tabSearch => 'Search';
+  String get tabSearch => 'Recherche';
 
   @override
   String get tabOrders => 'Commandes';
@@ -9103,326 +9166,328 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get marketSearchStart =>
-      'Find a restaurant, a dish or something from the shops.';
+      'Trouvez un restaurant, un plat ou un produit des boutiques.';
 
   @override
-  String get marketSearchTry => 'Start with';
+  String get marketSearchTry => 'Commencez par';
 
   @override
-  String get marketSearchPlaces => 'Places';
+  String get marketSearchPlaces => 'Adresses';
 
   @override
-  String get marketSearchItems => 'Dishes and products';
+  String get marketSearchItems => 'Plats et produits';
 
   @override
   String marketSearchNone(String query) {
-    return 'Nothing found for “$query”.';
+    return 'Aucun résultat pour « $query ».';
   }
 
   @override
-  String get marketListEmptyTitle => 'Nothing here near you yet';
+  String get marketListEmptyTitle => 'Rien près de chez vous pour l\'instant';
 
   @override
   String get marketListEmptyMessage =>
-      'Try another address, or look at everything on the home.';
+      'Essayez une autre adresse, ou parcourez tout depuis l\'accueil.';
 
   @override
-  String get tabVendor => 'My store';
+  String get tabVendor => 'Ma boutique';
 
   @override
   String get tabVendorStock => 'Stock';
 
   @override
-  String get notVendorTitle => 'For the stores\' staff';
+  String get notVendorTitle => 'Réservé au personnel des boutiques';
 
   @override
   String get notVendorMessage =>
-      'Sign in with the number or email the app\'s owner added you with.';
+      'Connectez-vous avec le numéro ou l\'e-mail ajouté par le propriétaire de l\'application.';
 
   @override
-  String get vendorLater => 'Later';
+  String get vendorLater => 'Plus tard';
 
   @override
-  String get vendorPaused => 'Paused: not taking orders';
+  String get vendorPaused => 'En pause : commandes suspendues';
 
   @override
-  String get vendorPauseUntilBack => 'Until I take orders again';
+  String get vendorPauseUntilBack => 'Jusqu\'à la reprise des commandes';
 
   @override
-  String get vendorPauseNote => 'Orders for later still come.';
+  String get vendorPauseNote => 'Les commandes programmées arrivent toujours.';
 
   @override
-  String get vendorNoOrdersMessage => 'New orders show here with a sound.';
+  String get vendorNoOrdersMessage =>
+      'Les nouvelles commandes s\'affichent ici avec un son.';
 
   @override
   String vendorItems(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
+      other: '$count articles',
+      one: '$count article',
     );
     return '$_temp0';
   }
 
   @override
-  String get vendorItemsTitle => 'Items';
+  String get vendorItemsTitle => 'Articles';
 
   @override
   String vendorFor(String time) {
-    return 'For $time';
+    return 'Pour $time';
   }
 
   @override
   String vendorCollect(String amount) {
-    return 'Collect $amount in cash';
+    return 'Encaisser $amount en espèces';
   }
 
   @override
-  String get vendorCustomerNotes => 'The customer\'s notes';
+  String get vendorCustomerNotes => 'Remarques du client';
 
   @override
-  String get vendorDeliverTo => 'Deliver to';
+  String get vendorDeliverTo => 'Livrer à';
 
   @override
   String get vendorNoContact =>
-      'For anything about the customer, write to the app\'s support.';
+      'Pour toute question sur le client, écrivez à l\'assistance de l\'application.';
 
   @override
-  String get vendorRejectOutsideArea => 'Outside our delivery area';
+  String get vendorRejectOutsideArea => 'Hors de notre zone de livraison';
 
   @override
-  String get vendorHandToDriver => 'Given to our driver';
+  String get vendorHandToDriver => 'Remise à notre livreur';
 
   @override
-  String get vendorMarkDelivered => 'Delivered';
+  String get vendorMarkDelivered => 'Livrée';
 
   @override
-  String get vendorHandToCustomer => 'Picked up by the customer';
+  String get vendorHandToCustomer => 'Retirée par le client';
 
   @override
-  String get vendorHandedOver => 'Order updated';
+  String get vendorHandedOver => 'Commande mise à jour';
 
   @override
-  String get vendorPickupCodeTitle => 'The customer\'s code';
+  String get vendorPickupCodeTitle => 'Le code du client';
 
   @override
-  String get vendorPickupCode => '4-digit code';
+  String get vendorPickupCode => 'Code à 4 chiffres';
 
   @override
-  String get vendorStockSearch => 'Search items';
+  String get vendorStockSearch => 'Rechercher un article';
 
   @override
-  String get vendorOutOfStockOnly => 'Out of stock only';
+  String get vendorOutOfStockOnly => 'En rupture uniquement';
 
   @override
-  String get vendorOutOfStock => 'Out of stock';
+  String get vendorOutOfStock => 'En rupture de stock';
 
   @override
-  String get vendorStockEmpty => 'No items found';
+  String get vendorStockEmpty => 'Aucun article trouvé';
 
   @override
-  String get vendorPickItems => 'Pick the items';
+  String get vendorPickItems => 'Préparer les articles';
 
   @override
-  String get vendorPickAgain => 'Change the picking';
+  String get vendorPickAgain => 'Modifier la préparation';
 
   @override
-  String get vendorPicked => 'Picked';
+  String get vendorPicked => 'Préparé';
 
   @override
-  String get vendorSubstituted => 'Swapped';
+  String get vendorSubstituted => 'Remplacé';
 
   @override
-  String get vendorMissing => 'Missing';
+  String get vendorMissing => 'Manquant';
 
   @override
-  String get vendorPickedCount => 'How many';
+  String get vendorPickedCount => 'Quantité';
 
   @override
   String vendorPickedWeight(String unit) {
-    return 'Weight in $unit';
+    return 'Poids en $unit';
   }
 
   @override
   String vendorWeightTolerance(int percent) {
-    return 'Up to $percent% more than ordered';
+    return 'Jusqu\'à $percent % de plus que commandé';
   }
 
   @override
-  String get vendorIfMissingSimilar => 'If it\'s out: a similar item';
+  String get vendorIfMissingSimilar => 'Si indisponible : un article similaire';
 
   @override
   String get vendorIfMissingChosen =>
-      'If it\'s out: the item the customer chose';
+      'Si indisponible : l\'article choisi par le client';
 
   @override
-  String get vendorIfMissingRemove => 'If it\'s out: leave it out';
+  String get vendorIfMissingRemove => 'Si indisponible : ne rien mettre';
 
   @override
-  String get vendorBringChosen => 'Bring the item the customer chose.';
+  String get vendorBringChosen => 'Apportez l\'article choisi par le client.';
 
   @override
-  String get vendorChooseSubstitute => 'Choose the item';
+  String get vendorChooseSubstitute => 'Choisir l\'article';
 
   @override
-  String get vendorChangeSubstitute => 'Change';
+  String get vendorChangeSubstitute => 'Modifier';
 
   @override
-  String get vendorPickSave => 'Save the picking';
+  String get vendorPickSave => 'Enregistrer la préparation';
 
   @override
-  String get vendorPickSaved => 'Picking saved';
+  String get vendorPickSaved => 'Préparation enregistrée';
 
   @override
   String vendorPickNeedsAmount(String item) {
-    return 'Enter what you picked of $item.';
+    return 'Saisissez la quantité préparée de $item.';
   }
 
   @override
   String vendorPickNeedsSubstitute(String item) {
-    return 'Choose what you\'re bringing instead of $item.';
+    return 'Choisissez ce que vous apportez à la place de $item.';
   }
 
   @override
   String vendorLinePicked(String amount) {
-    return 'Picked $amount';
+    return 'Préparé : $amount';
   }
 
   @override
   String vendorLineSubstituted(String item) {
-    return 'Instead: $item';
+    return 'À la place : $item';
   }
 
   @override
-  String get vendorStatementsTitle => 'Statements';
+  String get vendorStatementsTitle => 'Relevés';
 
   @override
-  String get vendorPreviousMonth => 'Previous month';
+  String get vendorPreviousMonth => 'Mois précédent';
 
   @override
-  String get vendorNextMonth => 'Next month';
+  String get vendorNextMonth => 'Mois suivant';
 
   @override
   String vendorStatementOrders(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count orders',
-      one: '1 order',
+      other: '$count commandes',
+      one: '$count commande',
     );
     return '$_temp0';
   }
 
   @override
-  String get vendorStatementEarns => 'You earn';
+  String get vendorStatementEarns => 'Vos gains';
 
   @override
-  String get vendorStatementCommission => 'The app\'s commission';
+  String get vendorStatementCommission => 'Commission de l\'appli';
 
   @override
-  String get vendorStatementDue => 'Due to you';
+  String get vendorStatementDue => 'Montant à recevoir';
 
   @override
-  String get vendorStatementYouOwe => 'You owe the app';
+  String get vendorStatementYouOwe => 'Vous devez à l\'appli';
 
   @override
-  String get vendorStatementEmpty => 'No delivered orders this month';
+  String get vendorStatementEmpty => 'Aucune commande livrée ce mois-ci';
 
   @override
-  String get vendorStatementOrdersTitle => 'Orders';
+  String get vendorStatementOrdersTitle => 'Commandes';
 
   @override
   String vendorStatementDueEach(String amount) {
-    return '$amount to you';
+    return '$amount pour vous';
   }
 
   @override
-  String get vendorStatementAdjustments => 'Refunds and compensations';
+  String get vendorStatementAdjustments => 'Remboursements et dédommagements';
 
   @override
   String vendorAdjustmentRefund(String reference) {
-    return 'Refund on $reference';
+    return 'Remboursement sur $reference';
   }
 
   @override
   String vendorAdjustmentCompensation(String reference) {
-    return 'Compensation on $reference';
+    return 'Dédommagement sur $reference';
   }
 
   @override
-  String get vendorPaidByYou => 'Paid by you';
+  String get vendorPaidByYou => 'Payé par vous';
 
   @override
-  String get vendorPaidByApp => 'Paid by the app';
+  String get vendorPaidByApp => 'Payé par l\'appli';
 
   @override
-  String get vendorComplaintsTitle => 'Complaints';
+  String get vendorComplaintsTitle => 'Réclamations';
 
   @override
-  String get vendorComplaintsEmptyTitle => 'No complaints';
+  String get vendorComplaintsEmptyTitle => 'Aucune réclamation';
 
   @override
   String get vendorComplaintsEmptyMessage =>
-      'Complaints the app\'s support shares with you show here.';
+      'Les réclamations que l\'assistance de l\'appli vous transmet s\'affichent ici.';
 
   @override
   String vendorComplaintOrder(String reference) {
-    return 'Order $reference';
+    return 'Commande $reference';
   }
 
   @override
-  String get schoolInStaffAppTitle => 'Your work is in the staff app';
+  String get schoolInStaffAppTitle => 'Votre travail est dans l\'appli équipe';
 
   @override
   String get schoolInStaffAppMessage =>
-      'The school\'s teachers and staff use its staff app. Sign in to it with this same number.';
+      'Les enseignants et le personnel de l\'école utilisent l\'appli équipe. Connectez-vous avec ce même numéro.';
 
   @override
   String get staffAppOnlyMessage =>
-      'This app is for the school\'s teachers and staff. Students and parents use the school\'s main app.';
+      'Cette appli est réservée aux enseignants et au personnel de l\'école. Les élèves et les parents utilisent l\'appli principale de l\'école.';
 
   @override
-  String get teacherAppOnly => 'For the academy\'s teachers';
+  String get teacherAppOnly => 'Réservé aux formateurs';
 
   @override
   String get teacherAppOnlyMessage =>
-      'This app is for the academy\'s teachers. Students learn in the academy\'s main app.';
+      'Cette appli est réservée aux formateurs de l\'académie. Les étudiants apprennent dans l\'appli principale.';
 
   @override
   String marketLateShort(int minutes) {
-    return '~$minutes min late';
+    return '~$minutes min de retard';
   }
 
   @override
   String marketLateBanner(int minutes, String reason) {
-    return 'Running about $minutes min late: $reason';
+    return 'Environ $minutes min de retard : $reason';
   }
 
   @override
-  String get marketLateIncluded => 'Delivery and pick-up times include it.';
+  String get marketLateIncluded =>
+      'Les heures de livraison et de retrait en tiennent compte.';
 
   @override
-  String get marketLateDemand => 'high demand';
+  String get marketLateDemand => 'forte demande';
 
   @override
-  String get marketLateCouriers => 'few couriers';
+  String get marketLateCouriers => 'peu de livreurs';
 
   @override
-  String get marketLateWeather => 'the weather';
+  String get marketLateWeather => 'la météo';
 
   @override
-  String get vendorLate => 'Running late';
+  String get vendorLate => 'En retard';
 
   @override
-  String get vendorLateTitle => 'Running late?';
+  String get vendorLateTitle => 'Du retard ?';
 
   @override
   String get vendorLateText =>
-      'Keep taking orders and tell customers it takes longer. Their delivery and pick-up times include the extra minutes.';
+      'Continuez à prendre des commandes et prévenez les clients que c\'est plus long. Leurs heures de livraison et de retrait incluent les minutes en plus.';
 
   @override
-  String get vendorLateMinutes => 'Extra time';
+  String get vendorLateMinutes => 'Temps en plus';
 
   @override
   String vendorLateExtra(int minutes) {
@@ -9430,25 +9495,25 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get vendorLateReason => 'Why';
+  String get vendorLateReason => 'Raison';
 
   @override
-  String get vendorLateDemand => 'High demand';
+  String get vendorLateDemand => 'Forte demande';
 
   @override
-  String get vendorLateCouriers => 'Few couriers';
+  String get vendorLateCouriers => 'Peu de livreurs';
 
   @override
-  String get vendorLateWeather => 'Weather';
+  String get vendorLateWeather => 'Météo';
 
   @override
-  String get vendorLateOther => 'Something else';
+  String get vendorLateOther => 'Autre raison';
 
   @override
-  String get vendorLateNote => 'Your words (customers see them)';
+  String get vendorLateNote => 'Votre message (visible par les clients)';
 
   @override
-  String get vendorLateFor => 'For';
+  String get vendorLateFor => 'Durée';
 
   @override
   String vendorLateForMinutes(int minutes) {
@@ -9460,74 +9525,75 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: '$hours hours',
-      one: '1 hour',
+      other: '$hours heures',
+      one: '$hours heure',
     );
     return '$_temp0';
   }
 
   @override
-  String get vendorLateUntilEnd => 'Until I end it';
+  String get vendorLateUntilEnd => 'Jusqu\'à ce que j\'y mette fin';
 
   @override
-  String get vendorLateSet => 'Tell customers';
+  String get vendorLateSet => 'Prévenir les clients';
 
   @override
-  String get vendorLateEnd => 'End the delay';
+  String get vendorLateEnd => 'Mettre fin au retard';
 
   @override
   String vendorLateUntil(String time) {
-    return 'Until $time';
+    return 'Jusqu\'à $time';
   }
 
   @override
-  String get vendorHoursTitle => 'Hours & days off';
+  String get vendorHoursTitle => 'Horaires et congés';
 
   @override
   String get vendorHoursNote =>
-      'Changes show in the app at once. The app\'s team sees what you changed and can put it back.';
+      'Les changements s\'affichent aussitôt dans l\'appli. L\'équipe de l\'appli voit vos modifications et peut les annuler.';
 
   @override
-  String get vendorHoursWeek => 'Every week';
+  String get vendorHoursWeek => 'Chaque semaine';
 
   @override
   String get vendorHoursHint =>
-      'Up to two periods a day. A day without hours is closed; a time that closes before it opens runs past midnight.';
+      'Jusqu\'à deux plages par jour. Un jour sans horaires est fermé ; une heure de fermeture antérieure à l\'ouverture passe minuit.';
 
   @override
-  String get vendorHoursClosed => 'Closed';
+  String get vendorHoursClosed => 'Fermé';
 
   @override
-  String get vendorHoursAdd => 'Add hours';
+  String get vendorHoursAdd => 'Ajouter des horaires';
 
   @override
-  String get vendorHoursRemove => 'Remove';
+  String get vendorHoursRemove => 'Retirer';
 
   @override
-  String get vendorPrepTitle => 'Preparation time';
+  String get vendorPrepTitle => 'Temps de préparation';
 
   @override
   String get vendorPrepHint =>
-      'How long an order usually takes. Customers\' delivery and pick-up times start from it.';
+      'La durée habituelle d\'une commande. Les heures de livraison et de retrait des clients en dépendent.';
 
   @override
-  String get vendorDaysOff => 'Days off';
+  String get vendorDaysOff => 'Jours de congé';
 
   @override
   String get vendorDaysOffHint =>
-      'Holidays and other days you\'re closed all day. Customers see you closed, and when you open again.';
+      'Vacances et autres jours de fermeture complète. Les clients voient que vous êtes fermé, et quand vous rouvrez.';
 
   @override
-  String get vendorDaysOffNone => 'No days off coming up.';
+  String get vendorDaysOffNone => 'Aucun jour de congé prévu.';
 
   @override
-  String get vendorDaysOffAdd => 'Add days off';
+  String get vendorDaysOffAdd => 'Ajouter des congés';
 
   @override
-  String get vendorHoursSave => 'Save';
+  String get vendorHoursSave => 'Enregistrer';
 
   @override
-  String get vendorHoursSaved => 'Saved. Customers see it now.';
+  String get vendorHoursSaved =>
+      'Enregistré. Les clients le voient dès maintenant.';
 
   @override
   String get signInWithUsername => 'Identifiant';
@@ -9628,7 +9694,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Encore $count points pour pouvoir les utiliser',
-      one: 'Encore 1 point pour pouvoir les utiliser',
+      one: 'Encore $count point pour pouvoir les utiliser',
     );
     return '$_temp0';
   }
@@ -9651,44 +9717,44 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String learningLessonOf(int current, int total) {
-    return 'In progress · lesson $current of $total';
+    return 'En cours · leçon $current sur $total';
   }
 
   @override
   String learningMinutesLeft(int minutes) {
-    return '$minutes min left';
+    return '$minutes min restantes';
   }
 
   @override
-  String get learningStreakTitle => 'Learning streak';
+  String get learningStreakTitle => 'Série d\'apprentissage';
 
   @override
   String learningStreakDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'days',
-      one: 'day',
+      other: 'jours',
+      one: 'jour',
     );
     return '$_temp0';
   }
 
   @override
-  String get learningLiveTitle => 'Live class';
+  String get learningLiveTitle => 'Cours en direct';
 
   @override
   String learningLiveNow(String time) {
-    return 'Now · $time';
+    return 'En cours · $time';
   }
 
   @override
   String learningLiveInMinutes(int minutes, String time) {
-    return 'In $minutes min · $time';
+    return 'Dans $minutes min · $time';
   }
 
   @override
   String learningLiveInHours(int hours, String time) {
-    return 'In $hours h · $time';
+    return 'Dans $hours h · $time';
   }
 
   @override
@@ -9697,16 +9763,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get learningWeekTitle => 'This week';
+  String get learningWeekTitle => 'Cette semaine';
 
   @override
   String learningWeekUp(int percent) {
-    return '+$percent% on last week';
+    return '+$percent % sur la semaine passée';
   }
 
   @override
   String learningWeekDown(int percent) {
-    return '−$percent% on last week';
+    return '−$percent % sur la semaine passée';
   }
 
   @override
@@ -9721,19 +9787,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String learningLessonShort(int current, int total) {
-    return 'Lesson $current of $total';
+    return 'Leçon $current sur $total';
   }
 
   @override
   String learningLiveAt(String time) {
-    return 'LIVE AT $time';
+    return 'DIRECT À $time';
   }
 
   @override
-  String get learningLiveNowShort => 'LIVE NOW';
+  String get learningLiveNowShort => 'EN DIRECT';
 
   @override
-  String get learningStreakShort => 'Streak';
+  String get learningStreakShort => 'Série';
 
   @override
   String itemRating(String rating) {
@@ -9741,37 +9807,37 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get exploreSearchHint => 'Course, skill or teacher';
+  String get exploreSearchHint => 'Cours, compétence, formateur';
 
   @override
-  String get freeCourses => 'Free';
+  String get freeCourses => 'Gratuit';
 
   @override
-  String get courseBadgeNew => 'New';
+  String get courseBadgeNew => 'Nouveau';
 
   @override
-  String get courseBadgeBestseller => 'Bestseller';
+  String get courseBadgeBestseller => 'Best-seller';
 
   @override
-  String get certifiedCertificate => 'Certified certificate';
+  String get certifiedCertificate => 'Certificat reconnu';
 
   @override
-  String get aboutCourse => 'About the course';
+  String get aboutCourse => 'À propos du cours';
 
   @override
   String get courseQuestions => 'Questions';
 
   @override
   String saveShare(int percent) {
-    return 'Save $percent%';
+    return '−$percent %';
   }
 
   @override
-  String get joinNow => 'Join now';
+  String get joinNow => 'S\'inscrire';
 
   @override
   String lessonsDoneOf(int done, int total) {
-    return '$done of $total';
+    return '$done sur $total';
   }
 
   @override
@@ -9779,23 +9845,23 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count certificates',
-      one: '1 certificate',
+      other: '$count certificats',
+      one: '$count certificat',
     );
     return '$_temp0';
   }
 
   @override
-  String get certificatesReady => 'Ready to download';
+  String get certificatesReady => 'Prêts à télécharger';
 
   @override
-  String get myCoursesLearning => 'Learning';
+  String get myCoursesLearning => 'En cours';
 
   @override
-  String get myCoursesFinished => 'Completed';
+  String get myCoursesFinished => 'Terminés';
 
   @override
-  String get myCoursesSaved => 'Saved';
+  String get myCoursesSaved => 'Enregistrés';
 
   @override
   String statCourses(int count) {
@@ -9834,16 +9900,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get darkModeSwitch => 'Mode sombre';
 
   @override
-  String get lessonFiles => 'Files';
+  String get lessonFiles => 'Fichiers';
 
   @override
-  String get lessonOverview => 'Overview';
+  String get lessonOverview => 'Aperçu';
 
   @override
   String get upNext => 'À suivre';
 
   @override
-  String get quizOpensAfter => 'Opens after this lesson';
+  String get quizOpensAfter => 'Accessible après cette leçon';
 
   @override
   String get signInPhoneTitle => 'Connexion par téléphone';
@@ -9882,38 +9948,38 @@ class AppLocalizationsFr extends AppLocalizations {
   String get confirmAndSignIn => 'Confirmer et se connecter';
 
   @override
-  String get courseCartTitle => 'Cart';
+  String get courseCartTitle => 'Panier';
 
   @override
   String courseCartCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count courses',
-      one: '1 course',
+      other: '$count cours',
+      one: '$count cours',
     );
     return '$_temp0';
   }
 
   @override
-  String get courseCartEmpty => 'The courses you choose show up here.';
+  String get courseCartEmpty => 'Les cours choisis s\'affichent ici.';
 
   @override
-  String get subtotalShort => 'Subtotal';
+  String get subtotalShort => 'Sous-total';
 
   @override
   String payAmountSecurely(String amount) {
-    return 'Pay $amount securely';
+    return 'Payer $amount en sécurité';
   }
 
   @override
-  String get cardAtCheckout => 'Your card is entered on the secure checkout';
+  String get cardAtCheckout => 'Carte saisie sur la page de paiement sécurisée';
 
   @override
   String get chooseCard => 'Choisir une carte';
 
   @override
-  String get anotherCard => 'Another card on the checkout';
+  String get anotherCard => 'Autre carte sur la page de paiement';
 
   @override
   String get webPageMediaRefused =>
@@ -10024,88 +10090,89 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String studioSchoolMorning(String name) {
-    return 'Good morning,\n$name\'s family';
+    return 'Bonjour,\nfamille de $name';
   }
 
   @override
   String studioSchoolEvening(String name) {
-    return 'Good evening,\n$name\'s family';
+    return 'Bonsoir,\nfamille de $name';
   }
 
   @override
   String studioSchoolCheckedIn(String name, String time) {
-    return '$name checked in at $time';
+    return 'Arrivée de $name à $time';
   }
 
   @override
   String studioSchoolLeft(String name, String time) {
-    return '$name left at $time';
+    return 'Départ de $name à $time';
   }
 
   @override
   String studioSchoolNotYet(String name) {
-    return '$name isn\'t at school yet';
+    return '$name n\'est pas encore à l\'école';
   }
 
   @override
   String studioSchoolAway(String name) {
-    return '$name is away today';
+    return '$name est absent aujourd\'hui';
   }
 
   @override
-  String get studioSchoolOnTime => 'On time · the gate';
+  String get studioSchoolOnTime => 'À l\'heure · portail';
 
   @override
-  String get studioSchoolLate => 'Late · the gate';
+  String get studioSchoolLate => 'En retard · portail';
 
   @override
   String studioSchoolNow(String subject, String teacher) {
-    return 'Now · $subject with $teacher';
+    return 'En cours · $subject avec $teacher';
   }
 
   @override
   String studioSchoolNowAlone(String subject) {
-    return 'Now · $subject';
+    return 'En cours · $subject';
   }
 
   @override
   String studioSchoolNext(String subject, String time) {
-    return 'Next: $subject at $time';
+    return 'Ensuite : $subject à $time';
   }
 
   @override
   String studioSchoolFirst(String subject, String time) {
-    return 'First · $subject at $time';
+    return 'D\'abord · $subject à $time';
   }
 
   @override
-  String get studioSchoolLastLesson => 'The day\'s last lesson';
+  String get studioSchoolLastLesson => 'Dernier cours de la journée';
 
   @override
-  String get studioSchoolLessonsOver => 'Lessons are over for today';
+  String get studioSchoolLessonsOver =>
+      'Les cours sont finis pour aujourd\'hui';
 
   @override
   String studioSchoolLessonsEnded(String time) {
-    return 'The last ended at $time';
+    return 'Le dernier a fini à $time';
   }
 
   @override
   String studioSchoolBusLeaves(String time) {
-    return 'Bus home leaves $time';
+    return 'Le bus du retour part à $time';
   }
 
   @override
   String studioSchoolBusComing(String minutes) {
-    return 'Bus on its way · $minutes min';
+    return 'Bus en route · $minutes min';
   }
 
   @override
   String studioSchoolBusRoute(String route, String stop) {
-    return '$route · $stop stop';
+    return '$route · arrêt $stop';
   }
 
   @override
-  String get studioSchoolDayOff => 'No school today';
+  String get studioSchoolDayOff => 'Pas d\'école aujourd\'hui';
 
   @override
   String get travelTabExplore => 'Explorer';
@@ -10123,25 +10190,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get travelTabSaved => 'Favoris';
 
   @override
-  String get travelTabBookings => 'Bookings';
+  String get travelTabBookings => 'Réservations';
 
   @override
-  String get travelTabAlerts => 'Alerts';
+  String get travelTabAlerts => 'Alertes';
 
   @override
-  String get travelTabSearch => 'Search';
+  String get travelTabSearch => 'Rechercher';
 
   @override
-  String get travelTabHelp => 'Help';
+  String get travelTabHelp => 'Aide';
 
   @override
-  String get travelMorning => 'Good morning';
+  String get travelMorning => 'Bonjour';
 
   @override
-  String get travelAfternoon => 'Good afternoon';
+  String get travelAfternoon => 'Bon après-midi';
 
   @override
-  String get travelEvening => 'Good evening';
+  String get travelEvening => 'Bonsoir';
 
   @override
   String travelGreeting(String part, String name) {
@@ -10149,25 +10216,25 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get travelExploreTitle => 'Where does the next story begin?';
+  String get travelExploreTitle => 'Où commence la prochaine histoire ?';
 
   @override
-  String get travelHeroPhoto => 'A place to travel to';
+  String get travelHeroPhoto => 'Une destination à découvrir';
 
   @override
-  String get travelStayFlight => 'Stay + Flight';
+  String get travelStayFlight => 'Séjour + vol';
 
   @override
-  String get travelFrom => 'From';
+  String get travelFrom => 'Départ';
 
   @override
-  String get travelTo => 'To';
+  String get travelTo => 'Arrivée';
 
   @override
-  String get travelWhereTo => 'Where to?';
+  String get travelWhereTo => 'Où aller ?';
 
   @override
-  String get travelAnywhere => 'Anywhere';
+  String get travelAnywhere => 'Partout';
 
   @override
   String get travelDates => 'Dates';
@@ -10177,59 +10244,59 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Dates · $count nights',
-      one: 'Dates · 1 night',
+      other: 'Dates · $count nuits',
+      one: 'Dates · $count nuit',
     );
     return '$_temp0';
   }
 
   @override
-  String get travelTravellers => 'Travellers';
+  String get travelTravellers => 'Voyageurs';
 
   @override
-  String get travelGuestsLabel => 'Guests';
+  String get travelGuestsLabel => 'Personnes';
 
   @override
-  String get travelRoomsLabel => 'Rooms';
+  String get travelRoomsLabel => 'Chambres';
 
   @override
-  String get travelTravellersLabel => 'Travellers';
+  String get travelTravellersLabel => 'Voyageurs';
 
   @override
-  String get travelPeopleLabel => 'People';
+  String get travelPeopleLabel => 'Personnes';
 
   @override
-  String get travelNightsLabel => 'Nights';
+  String get travelNightsLabel => 'Nuits';
 
   @override
-  String get travelFindTrip => 'Find my trip';
+  String get travelFindTrip => 'Trouver mon voyage';
 
   @override
-  String get travelSearchStays => 'Search stays';
+  String get travelSearchStays => 'Voir les séjours';
 
   @override
-  String get travelSearchFlights => 'Search flights';
+  String get travelSearchFlights => 'Rechercher des vols';
 
   @override
-  String get travelTogether => 'Flight + hotel together';
+  String get travelTogether => 'Vol + hôtel ensemble';
 
   @override
-  String get travelOneBooking => 'one booking, one price';
+  String get travelOneBooking => 'une réservation, un prix';
 
   @override
-  String get travelTrending => 'Trending this month';
+  String get travelTrending => 'Tendances du mois';
 
   @override
-  String get travelSeeAll => 'See all';
+  String get travelSeeAll => 'Tout voir';
 
   @override
   String travelTripFrom(String price) {
-    return 'Stay + flight from $price';
+    return 'Séjour + vol dès $price';
   }
 
   @override
   String travelNightFrom(String price) {
-    return 'Stays from $price a night';
+    return 'Séjours dès $price la nuit';
   }
 
   @override
@@ -10237,88 +10304,88 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count hotels',
-      one: '1 hotel',
+      other: '$count hôtels',
+      one: '$count hôtel',
     );
     return '$_temp0';
   }
 
   @override
   String travelAlertDropped(String route, String amount) {
-    return '$route dropped $amount';
+    return '$route : $amount de moins';
   }
 
   @override
   String travelAlertNow(String price) {
-    return 'Your alert · now from $price';
+    return 'Votre alerte · dès $price';
   }
 
   @override
   String get travelPriceAlerts => 'Alertes prix';
 
   @override
-  String get travelMember => 'Member';
+  String get travelMember => 'Membre';
 
   @override
   String travelMemberPrices(int percent) {
-    return 'Member prices · −$percent%';
+    return 'Prix membres · −$percent %';
   }
 
   @override
   String travelMemberOff(int percent) {
-    return 'Member price · −$percent%';
+    return 'Prix membre · −$percent %';
   }
 
   @override
-  String get travelMemberPrice => 'Member price';
+  String get travelMemberPrice => 'Prix membre';
 
   @override
-  String get travelStaysTitle => 'Stay somewhere';
+  String get travelStaysTitle => 'Vivez un séjour';
 
   @override
-  String get travelStaysTitleEnd => 'unforgettable.';
+  String get travelStaysTitleEnd => 'inoubliable.';
 
   @override
-  String get travelFlightsTitle => 'The whole sky,';
+  String get travelFlightsTitle => 'Tout le ciel,';
 
   @override
-  String get travelFlightsTitleEnd => 'one search.';
+  String get travelFlightsTitleEnd => 'en une recherche.';
 
   @override
-  String get travelAll => 'All';
+  String get travelAll => 'Tout';
 
   @override
   String travelFeaturedIn(String city) {
-    return 'Featured · $city';
+    return 'À la une · $city';
   }
 
   @override
   String travelPerNight(String price) {
-    return '$price / night';
+    return '$price / nuit';
   }
 
   @override
-  String get travelReturn => 'Return';
+  String get travelReturn => 'Aller-retour';
 
   @override
-  String get travelOneWay => 'One way';
+  String get travelOneWay => 'Aller simple';
 
   @override
-  String get travelDepart => 'Depart';
+  String get travelDepart => 'Départ';
 
   @override
-  String get travelSwap => 'Swap';
+  String get travelSwap => 'Inverser';
 
   @override
-  String get travelDirectOnly => 'Direct only';
+  String get travelDirectOnly => 'Directs seulement';
 
   @override
   String travelAdults(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count adults',
-      one: '1 adult',
+      other: '$count adultes',
+      one: '$count adulte',
     );
     return '$_temp0';
   }
@@ -10328,8 +10395,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count adults · Economy',
-      one: '1 adult · Economy',
+      other: '$count adultes · Éco',
+      one: '$count adulte · Éco',
     );
     return '$_temp0';
   }
@@ -10339,8 +10406,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count guests',
-      one: '1 guest',
+      other: '$count personnes',
+      one: '$count personne',
     );
     return '$_temp0';
   }
@@ -10350,8 +10417,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count rooms',
-      one: '1 room',
+      other: '$count chambres',
+      one: '$count chambre',
     );
     return '$_temp0';
   }
@@ -10361,8 +10428,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       rooms,
       locale: localeName,
-      other: '$guests · $rooms rooms',
-      one: '$guests · 1 room',
+      other: '$guests · $rooms chambres',
+      one: '$guests · $rooms chambre',
     );
     return '$_temp0';
   }
@@ -10372,8 +10439,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people',
-      one: '1 person',
+      other: '$count personnes',
+      one: '$count personne',
     );
     return '$_temp0';
   }
@@ -10383,8 +10450,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count travellers',
-      one: '1 traveller',
+      other: '$count voyageurs',
+      one: '$count voyageur',
     );
     return '$_temp0';
   }
@@ -10395,55 +10462,55 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count nuits',
-      one: '1 nuit',
+      one: '$count nuit',
     );
     return '$_temp0';
   }
 
   @override
-  String get travelPickDates => 'Choose your dates to see the prices.';
+  String get travelPickDates => 'Choisissez vos dates pour voir les prix.';
 
   @override
-  String get travelLess => 'Fewer';
+  String get travelLess => 'Moins';
 
   @override
-  String get travelMore => 'More';
+  String get travelMore => 'Plus';
 
   @override
-  String get travelDone => 'Done';
+  String get travelDone => 'OK';
 
   @override
-  String get travelChoose => 'Choose';
+  String get travelChoose => 'Choisir';
 
   @override
-  String get travelSearchPlaces => 'City or airport';
+  String get travelSearchPlaces => 'Ville ou aéroport';
 
   @override
-  String get travelNoPlaces => 'Nothing matches. Try another name.';
+  String get travelNoPlaces => 'Aucun résultat. Essayez un autre nom.';
 
   @override
-  String get travelAmenityPool => 'Pool';
+  String get travelAmenityPool => 'Piscine';
 
   @override
   String get travelAmenitySpa => 'Spa';
 
   @override
-  String get travelAmenityWifi => 'Free Wi-Fi';
+  String get travelAmenityWifi => 'Wi-Fi gratuit';
 
   @override
-  String get travelAmenityBreakfast => 'Breakfast';
+  String get travelAmenityBreakfast => 'Petit-déjeuner';
 
   @override
-  String get travelAmenityShuttle => 'Airport shuttle';
+  String get travelAmenityShuttle => 'Navette aéroport';
 
   @override
-  String get travelAmenityGym => 'Gym';
+  String get travelAmenityGym => 'Salle de sport';
 
   @override
   String get travelAmenityParking => 'Parking';
 
   @override
-  String get travelAmenityBeach => 'Beach';
+  String get travelAmenityBeach => 'Plage';
 
   @override
   String get travelAmenityRestaurant => 'Restaurant';
@@ -10452,108 +10519,108 @@ class AppLocalizationsFr extends AppLocalizations {
   String get travelAmenityBar => 'Bar';
 
   @override
-  String get travelAmenityAirConditioning => 'Air conditioning';
+  String get travelAmenityAirConditioning => 'Climatisation';
 
   @override
-  String get travelAmenityFamily => 'Family rooms';
+  String get travelAmenityFamily => 'Chambres familiales';
 
   @override
-  String get travelAmenityPets => 'Pets allowed';
+  String get travelAmenityPets => 'Animaux acceptés';
 
   @override
-  String get travelAmenityAccessible => 'Accessible';
+  String get travelAmenityAccessible => 'Accès PMR';
 
   @override
-  String get travelAmenityKitchen => 'Kitchen';
+  String get travelAmenityKitchen => 'Cuisine';
 
   @override
-  String get travelAmenityView => 'View';
+  String get travelAmenityView => 'Vue';
 
   @override
-  String get travelKindResort => 'Resort';
+  String get travelKindResort => 'Complexe hôtelier';
 
   @override
-  String get travelKindBoutique => 'Boutique hotel';
+  String get travelKindBoutique => 'Hôtel de charme';
 
   @override
-  String get travelKindApartments => 'Apartments';
+  String get travelKindApartments => 'Appartements';
 
   @override
   String get travelKindVilla => 'Villa';
 
   @override
-  String get travelKindHostel => 'Hostel';
+  String get travelKindHostel => 'Auberge de jeunesse';
 
   @override
-  String get travelKindGuesthouse => 'Guesthouse';
+  String get travelKindGuesthouse => 'Maison d\'hôtes';
 
   @override
-  String get travelKindHotel => 'Hotel';
+  String get travelKindHotel => 'Hôtel';
 
   @override
-  String get travelBoardBreakfast => 'Breakfast included';
+  String get travelBoardBreakfast => 'Petit-déjeuner inclus';
 
   @override
-  String get travelBoardHalf => 'Half board';
+  String get travelBoardHalf => 'Demi-pension';
 
   @override
-  String get travelBoardFull => 'Full board';
+  String get travelBoardFull => 'Pension complète';
 
   @override
-  String get travelBoardAll => 'All inclusive';
+  String get travelBoardAll => 'Tout compris';
 
   @override
-  String get travelBoardRoomOnly => 'Room only';
+  String get travelBoardRoomOnly => 'Sans repas';
 
   @override
-  String get travelStatusOnTime => 'On time';
+  String get travelStatusOnTime => 'À l\'heure';
 
   @override
-  String get travelStatusDelayed => 'Delayed';
+  String get travelStatusDelayed => 'Retardé';
 
   @override
-  String get travelStatusBoarding => 'Boarding';
+  String get travelStatusBoarding => 'Embarquement';
 
   @override
-  String get travelStatusDeparted => 'Departed';
+  String get travelStatusDeparted => 'Parti';
 
   @override
-  String get travelStatusLanded => 'Landed';
+  String get travelStatusLanded => 'Atterri';
 
   @override
-  String get travelStatusCancelled => 'Cancelled';
+  String get travelStatusCancelled => 'Annulé';
 
   @override
-  String get travelStatusScheduled => 'Scheduled';
+  String get travelStatusScheduled => 'Prévu';
 
   @override
-  String get travelRequestLate => 'Late arrival';
+  String get travelRequestLate => 'Arrivée tardive';
 
   @override
-  String get travelRequestEarly => 'Early arrival';
+  String get travelRequestEarly => 'Arrivée anticipée';
 
   @override
-  String get travelRequestHighFloor => 'High floor';
+  String get travelRequestHighFloor => 'Étage élevé';
 
   @override
-  String get travelRequestQuiet => 'Quiet room';
+  String get travelRequestQuiet => 'Chambre calme';
 
   @override
-  String get travelRequestPickup => 'Airport pickup';
+  String get travelRequestPickup => 'Accueil à l\'aéroport';
 
   @override
-  String get travelRequestTwin => 'Twin beds';
+  String get travelRequestTwin => 'Lits jumeaux';
 
   @override
-  String get travelRequestAccessible => 'Accessible room';
+  String get travelRequestAccessible => 'Chambre PMR';
 
   @override
   String travelLineNights(int count, String unit) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count nights × $unit',
-      one: '1 night × $unit',
+      other: '$count nuits × $unit',
+      one: '$count nuit × $unit',
     );
     return '$_temp0';
   }
@@ -10563,22 +10630,22 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Fare · $count travellers',
-      one: 'Fare · 1 traveller',
+      other: 'Tarif · $count voyageurs',
+      one: 'Tarif · $count voyageur',
     );
     return '$_temp0';
   }
 
   @override
-  String get travelLineSeats => 'Seats';
+  String get travelLineSeats => 'Sièges';
 
   @override
   String travelLineBags(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count extra bags',
-      one: '1 extra bag',
+      other: '$count bagages en plus',
+      one: '$count bagage en plus',
     );
     return '$_temp0';
   }
@@ -10588,55 +10655,55 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count meals',
-      one: '1 meal',
+      other: '$count repas',
+      one: '$count repas',
     );
     return '$_temp0';
   }
 
   @override
-  String get travelLineTransfer => 'Airport transfer';
+  String get travelLineTransfer => 'Transfert aéroport';
 
   @override
-  String get travelLineTaxes => 'Taxes and fees';
+  String get travelLineTaxes => 'Taxes et frais';
 
   @override
-  String get travelLineMember => 'Member price';
+  String get travelLineMember => 'Prix membre';
 
   @override
-  String get travelLineBundle => 'Stay + flight saving';
+  String get travelLineBundle => 'Économie séjour + vol';
 
   @override
-  String get travelLineChangeFee => 'Change fee';
+  String get travelLineChangeFee => 'Frais de modification';
 
   @override
-  String get travelSaveHotel => 'Save';
+  String get travelSaveHotel => 'Enregistrer';
 
   @override
-  String get travelUnsave => 'Remove from saved';
+  String get travelUnsave => 'Retirer des favoris';
 
   @override
-  String get travelScoreExceptional => 'Exceptional';
+  String get travelScoreExceptional => 'Exceptionnel';
 
   @override
-  String get travelScoreSuperb => 'Superb';
+  String get travelScoreSuperb => 'Superbe';
 
   @override
-  String get travelScoreVeryGood => 'Very good';
+  String get travelScoreVeryGood => 'Très bien';
 
   @override
-  String get travelScoreGood => 'Good';
+  String get travelScoreGood => 'Bien';
 
   @override
-  String get travelScorePleasant => 'Pleasant';
+  String get travelScorePleasant => 'Agréable';
 
   @override
   String travelReviews(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count reviews',
-      one: '1 review',
+      other: '$count avis',
+      one: '$count avis',
     );
     return '$_temp0';
   }
@@ -10646,22 +10713,22 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count stars',
-      one: '1 star',
+      other: '$count étoiles',
+      one: '$count étoile',
     );
     return '$_temp0';
   }
 
   @override
-  String get travelFreeCancellation => 'Free cancellation';
+  String get travelFreeCancellation => 'Annulation gratuite';
 
   @override
   String travelNightsTaxes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count nights, taxes included',
-      one: '1 night, taxes included',
+      other: '$count nuits, taxes comprises',
+      one: '$count nuit, taxes comprises',
     );
     return '$_temp0';
   }
@@ -10671,64 +10738,64 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count nights · pay at the hotel',
-      one: '1 night · pay at the hotel',
+      other: '$count nuits · paiement à l\'hôtel',
+      one: '$count nuit · paiement à l\'hôtel',
     );
     return '$_temp0';
   }
 
   @override
-  String get travelANight => 'a night';
+  String get travelANight => 'la nuit';
 
   @override
   String travelStaysCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count stays',
-      one: '1 stay',
-      zero: 'No stays',
+      other: '$count séjours',
+      one: '$count séjour',
+      zero: 'Aucun séjour',
     );
     return '$_temp0';
   }
 
   @override
   String travelSortedBy(String sort) {
-    return 'sorted by $sort';
+    return 'tri : $sort';
   }
 
   @override
-  String get travelSort => 'Sort';
+  String get travelSort => 'Trier';
 
   @override
-  String get travelSortRecommended => 'Recommended';
+  String get travelSortRecommended => 'Recommandés';
 
   @override
-  String get travelSortPrice => 'Lowest price';
+  String get travelSortPrice => 'Prix croissant';
 
   @override
-  String get travelSortScore => 'Guest score';
+  String get travelSortScore => 'Note des clients';
 
   @override
-  String get travelSortStars => 'Stars';
+  String get travelSortStars => 'Étoiles';
 
   @override
-  String get travelSuperbPlus => 'Superb 9+';
+  String get travelSuperbPlus => 'Superbe 9+';
 
   @override
-  String get travelShowMap => 'Map';
+  String get travelShowMap => 'Carte';
 
   @override
-  String get travelBackToList => 'List';
+  String get travelBackToList => 'Liste';
 
   @override
   String travelMapCount(int count, int nights) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count stays · $nights-night totals',
-      one: '1 stay · $nights-night totals',
-      zero: 'No stays',
+      other: '$count séjours · total pour $nights nuits',
+      one: '$count séjour · total pour $nights nuits',
+      zero: 'Aucun séjour',
     );
     return '$_temp0';
   }
@@ -10738,14 +10805,14 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       nights,
       locale: localeName,
-      other: '$price · $nights nights',
-      one: '$price · 1 night',
+      other: '$price · $nights nuits',
+      one: '$price · $nights nuit',
     );
     return '$_temp0';
   }
 
   @override
-  String get travelView => 'View';
+  String get travelView => 'Voir';
 
   @override
   String travelPhotosCount(int count) {
@@ -10753,52 +10820,52 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count photos',
-      one: '1 photo',
+      one: '$count photo',
     );
     return '$_temp0';
   }
 
   @override
   String travelQuoteBy(String name, String stayed) {
-    return '$name · stayed $stayed';
+    return '$name · séjour : $stayed';
   }
 
   @override
-  String get travelOverall => 'Overall';
+  String get travelOverall => 'Global';
 
   @override
-  String get travelScoreStaff => 'Staff';
+  String get travelScoreStaff => 'Personnel';
 
   @override
-  String get travelScoreClean => 'Cleanliness';
+  String get travelScoreClean => 'Propreté';
 
   @override
-  String get travelScoreLocation => 'Location';
+  String get travelScoreLocation => 'Emplacement';
 
   @override
-  String get travelScoreValue => 'Value for money';
+  String get travelScoreValue => 'Rapport qualité-prix';
 
   @override
   String travelCheckInOut(String checkIn, String checkOut) {
-    return 'Check-in from $checkIn · check-out by $checkOut';
+    return 'Arrivée dès $checkIn · départ avant $checkOut';
   }
 
   @override
-  String get travelChooseRoom => 'Choose a room';
+  String get travelChooseRoom => 'Choisir une chambre';
 
   @override
-  String get travelChooseYourRoom => 'Choose your room';
+  String get travelChooseYourRoom => 'Choisissez votre chambre';
 
   @override
-  String get travelFromANight => 'from, a night';
+  String get travelFromANight => 'dès, la nuit';
 
   @override
   String travelSleeps(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Sleeps $count',
-      one: 'Sleeps 1',
+      other: '$count personnes',
+      one: '$count personne',
     );
     return '$_temp0';
   }
@@ -10808,65 +10875,67 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count left at this price',
-      one: '1 left at this price',
+      other: 'Il en reste $count à ce prix',
+      one: 'Il en reste $count à ce prix',
     );
     return '$_temp0';
   }
 
   @override
-  String get travelMostChosen => 'Most chosen';
+  String get travelMostChosen => 'Le plus choisi';
 
   @override
-  String get travelSoldOut => 'Sold out for your dates';
+  String get travelSoldOut => 'Complet à vos dates';
 
   @override
-  String get travelNoRooms => 'No rooms are open for these dates.';
+  String get travelNoRooms => 'Aucune chambre disponible à ces dates.';
 
   @override
-  String get travelNonRefundable => 'Non-refundable';
+  String get travelNonRefundable => 'Non remboursable';
 
   @override
   String travelFreeCancelUntil(String day) {
-    return 'Free cancellation until $day';
+    return 'Annulation gratuite jusqu\'au $day';
   }
 
   @override
-  String get travelPayNowOrAtHotel => 'Pay now or at the hotel';
+  String get travelPayNowOrAtHotel => 'Payez maintenant ou à l\'hôtel';
 
   @override
-  String get travelPayAtHotel => 'Pay at the hotel';
+  String get travelPayAtHotel => 'Payer à l\'hôtel';
 
   @override
-  String get travelPayNow => 'Pay now';
+  String get travelPayNow => 'Payer maintenant';
 
   @override
-  String get travelReserve => 'Reserve';
+  String get travelReserve => 'Réserver';
 
   @override
-  String get travelTotalPrice => 'Total price';
+  String get travelTotalPrice => 'Prix total';
 
   @override
-  String get travelNoStays => 'No stays found';
+  String get travelNoStays => 'Aucun séjour trouvé';
 
   @override
-  String get travelNoStaysText => 'Try other dates or fewer filters.';
+  String get travelNoStaysText =>
+      'Essayez d\'autres dates ou moins de filtres.';
 
   @override
-  String get travelNoSaved => 'Nothing saved yet';
+  String get travelNoSaved => 'Aucun favori pour l\'instant';
 
   @override
-  String get travelNoSavedText => 'Tap the heart on a stay to keep it here.';
+  String get travelNoSavedText =>
+      'Touchez le cœur d\'un séjour pour le garder ici.';
 
   @override
-  String get travelSavedSignIn => 'Sign in to see your saved stays';
+  String get travelSavedSignIn => 'Connectez-vous pour voir vos favoris';
 
   @override
   String get travelSavedSignInText =>
-      'Your saved stays follow you on every phone.';
+      'Vos séjours favoris vous suivent sur tous vos téléphones.';
 
   @override
-  String get travelMessageHotel => 'Message the hotel';
+  String get travelMessageHotel => 'Écrire à l\'hôtel';
 
   @override
   String get travelDirect => 'Direct';
@@ -10876,8 +10945,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count stops',
-      one: '1 stop',
+      other: '$count escales',
+      one: '$count escale',
     );
     return '$_temp0';
   }
@@ -10887,8 +10956,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count stops · $via',
-      one: '1 stop · $via',
+      other: '$count escales · $via',
+      one: '$count escale · $via',
     );
     return '$_temp0';
   }
@@ -10905,22 +10974,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String travelBothWays(String stops) {
-    return '$stops both ways';
+    return '$stops à l\'aller et au retour';
   }
 
   @override
-  String get travelCalendar => 'Calendar';
+  String get travelCalendar => 'Calendrier';
 
   @override
-  String get travelPriceGraph => 'Price graph';
+  String get travelPriceGraph => 'Courbe des prix';
 
   @override
   String travelReturnPricesFor(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Return prices for $count · Economy',
-      one: 'Return prices for 1 · Economy',
+      other: 'Prix aller-retour pour $count · Éco',
+      one: 'Prix aller-retour pour $count · Éco',
     );
     return '$_temp0';
   }
@@ -10930,30 +10999,30 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'One-way prices for $count · Economy',
-      one: 'One-way prices for 1 · Economy',
+      other: 'Prix aller simple pour $count · Éco',
+      one: 'Prix aller simple pour $count · Éco',
     );
     return '$_temp0';
   }
 
   @override
-  String get travelPreviousMonth => 'Previous month';
+  String get travelPreviousMonth => 'Mois précédent';
 
   @override
-  String get travelNextMonth => 'Next month';
+  String get travelNextMonth => 'Mois suivant';
 
   @override
-  String get travelLowest => 'Lowest';
+  String get travelLowest => 'Le plus bas';
 
   @override
-  String get travelAverage => 'Average';
+  String get travelAverage => 'Moyen';
 
   @override
-  String get travelHigher => 'Higher';
+  String get travelHigher => 'Plus élevé';
 
   @override
   String travelLeaveInstead(String day, String saving) {
-    return 'Leave $day instead and save $saving';
+    return 'Partez plutôt le $day et économisez $saving';
   }
 
   @override
@@ -10961,92 +11030,93 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Same $count nights',
-      one: 'Same night',
+      other: 'Mêmes $count nuits',
+      one: 'Même nuit',
     );
     return '$_temp0';
   }
 
   @override
   String travelFromPerPerson(String price) {
-    return 'from $price per person';
+    return 'dès $price par personne';
   }
 
   @override
-  String get travelShowFlights => 'Show flights';
+  String get travelShowFlights => 'Voir les vols';
 
   @override
-  String get travelNoFlightsMonth => 'No flights this month';
+  String get travelNoFlightsMonth => 'Aucun vol ce mois-ci';
 
   @override
-  String get travelPricesAre => 'Prices are';
+  String get travelPricesAre => 'Les prix sont';
 
   @override
-  String get travelLow => 'low';
+  String get travelLow => 'bas';
 
   @override
-  String get travelHigh => 'high';
+  String get travelHigh => 'élevés';
 
   @override
-  String get travelTypical => 'typical';
+  String get travelTypical => 'habituels';
 
   @override
-  String get travelForYourDates => 'for your dates';
+  String get travelForYourDates => 'à vos dates';
 
   @override
   String travelUsually(String from, String to) {
-    return 'Usually $from–$to for these dates';
+    return 'Habituellement $from–$to à ces dates';
   }
 
   @override
-  String get travelBest => 'Best';
+  String get travelBest => 'Meilleur';
 
   @override
-  String get travelCheapest => 'Cheapest';
+  String get travelCheapest => 'Moins cher';
 
   @override
-  String get travelFastest => 'Fastest';
+  String get travelFastest => 'Plus rapide';
 
   @override
-  String get travelTrack => 'Track';
+  String get travelTrack => 'Suivre';
 
   @override
-  String get travelTracking => 'We\'ll tell you when the price drops.';
+  String get travelTracking => 'Nous vous préviendrons quand le prix baisse.';
 
   @override
-  String get travelSignInToWatch => 'Sign in to watch prices.';
+  String get travelSignInToWatch => 'Connectez-vous pour suivre les prix.';
 
   @override
-  String get travelPerPerson => 'per person';
+  String get travelPerPerson => 'par personne';
 
   @override
-  String get travelPerPersonReturn => 'per person, return';
+  String get travelPerPersonReturn => 'par personne, aller-retour';
 
   @override
-  String get travelFreeChanges => 'Free changes';
+  String get travelFreeChanges => 'Modifications gratuites';
 
   @override
-  String get travelCabinOnly => 'Cabin bag only';
+  String get travelCabinOnly => 'Bagage cabine seul';
 
   @override
   String travelCabinBag(int kg) {
-    return 'Cabin + $kg kg bag';
+    return 'Cabine + bagage $kg kg';
   }
 
   @override
-  String get travelNoFlights => 'No flights found';
+  String get travelNoFlights => 'Aucun vol trouvé';
 
   @override
-  String get travelNoFlightsText => 'Try other dates or another airport.';
+  String get travelNoFlightsText =>
+      'Essayez d\'autres dates ou un autre aéroport.';
 
   @override
-  String get travelOut => 'Outbound';
+  String get travelOut => 'Aller';
 
   @override
   String get travelWifi => 'Wi-Fi';
 
   @override
-  String get travelMeal => 'Meal';
+  String get travelMeal => 'Repas';
 
   @override
   String travelTerminal(String terminal) {
@@ -11054,25 +11124,25 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get travelChooseFare => 'Choose your fare';
+  String get travelChooseFare => 'Choisissez votre tarif';
 
   @override
-  String get travelBestValue => 'Best value';
+  String get travelBestValue => 'Meilleur choix';
 
   @override
   String travelSeatsLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count seats left',
-      one: '1 seat left',
+      other: '$count sièges restants',
+      one: '$count siège restant',
     );
     return '$_temp0';
   }
 
   @override
   String travelCabinKg(int kg) {
-    return 'Cabin bag $kg kg';
+    return 'Bagage cabine $kg kg';
   }
 
   @override
@@ -11080,232 +11150,235 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count checked bags · $kg kg each',
-      one: '1 checked bag · $kg kg',
+      other: '$count bagages en soute · $kg kg chacun',
+      one: '$count bagage en soute · $kg kg',
     );
     return '$_temp0';
   }
 
   @override
-  String get travelNoCheckedBag => 'No checked bag';
+  String get travelNoCheckedBag => 'Sans bagage en soute';
 
   @override
   String travelChangeFor(String fee) {
-    return 'Changes for $fee';
+    return 'Modification : $fee';
   }
 
   @override
-  String get travelNoChanges => 'No changes';
+  String get travelNoChanges => 'Non modifiable';
 
   @override
-  String get travelFullRefund => 'Full refund';
+  String get travelFullRefund => 'Remboursement intégral';
 
   @override
-  String get travelRefundAtFee => 'Refund for a fee';
+  String get travelRefundAtFee => 'Remboursement payant';
 
   @override
-  String get travelNoRefund => 'No refund';
+  String get travelNoRefund => 'Non remboursable';
 
   @override
-  String get travelAnySeat => 'Any seat included';
+  String get travelAnySeat => 'Siège au choix inclus';
 
   @override
-  String get travelStandardSeat => 'Standard seat included';
+  String get travelStandardSeat => 'Siège standard inclus';
 
   @override
-  String get travelSeatAtFee => 'Seat for a fee';
+  String get travelSeatAtFee => 'Siège payant';
 
   @override
   String travelFareTravellers(String fare, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$fare · $count travellers',
-      one: '$fare · 1 traveller',
+      other: '$fare · $count voyageurs',
+      one: '$fare · $count voyageur',
     );
     return '$_temp0';
   }
 
   @override
-  String get travelChooseSeats => 'Choose seats';
+  String get travelChooseSeats => 'Choisir les sièges';
 
   @override
-  String get travelContinue => 'Continue';
+  String get travelContinue => 'Continuer';
 
   @override
-  String get travelChooseFlightFirst => 'Choose a flight first';
+  String get travelChooseFlightFirst => 'Choisissez d\'abord un vol';
 
   @override
   String travelSeatsOn(String route) {
-    return 'Seats · $route';
+    return 'Sièges · $route';
   }
 
   @override
   String get travelSeatsAtAirport =>
-      'Seats are given at the airport on this flight';
+      'Sur ce vol, les sièges sont attribués à l\'aéroport';
 
   @override
-  String get travelFree => 'Free';
+  String get travelFree => 'Libre';
 
   @override
-  String get travelTaken => 'Taken';
+  String get travelTaken => 'Occupé';
 
   @override
   String travelExtraLegroom(String price) {
-    return 'Extra legroom · $price';
+    return 'Plus d\'espace jambes · $price';
   }
 
   @override
   String travelSeatTaken(String id) {
-    return '$id, taken';
+    return '$id, occupé';
   }
 
   @override
   String travelSeatExtra(String id) {
-    return '$id, extra legroom';
+    return '$id, plus d\'espace pour les jambes';
   }
 
   @override
   String travelSeatFee(String price) {
-    return 'Choosing a seat costs $price on this fare';
+    return 'Le choix du siège coûte $price avec ce tarif';
   }
 
   @override
   String get travelSeatsNext =>
-      'You can skip this: seats are given at check-in.';
+      'Vous pouvez passer : les sièges sont attribués à l\'enregistrement.';
 
   @override
-  String get travelBagsMeals => 'Bags and meals';
+  String get travelBagsMeals => 'Bagages et repas';
 
   @override
   String get travelBagsMealsText =>
-      'Add them now, for less than at the airport.';
+      'Ajoutez-les maintenant, moins cher qu\'à l\'aéroport.';
 
   @override
-  String get travelExtraBags => 'Extra checked bags';
+  String get travelExtraBags => 'Bagages en soute en plus';
 
   @override
   String travelExtraBagsText(int legs) {
     String _temp0 = intl.Intl.pluralLogic(
       legs,
       locale: localeName,
-      other: 'For each flight, per bag',
-      one: 'For the flight, per bag',
+      other: 'Pour chaque vol, par bagage',
+      one: 'Pour le vol, par bagage',
     );
     return '$_temp0';
   }
 
   @override
-  String get travelMeals => 'Meals';
+  String get travelMeals => 'Repas';
 
   @override
   String travelMealsText(int legs) {
     String _temp0 = intl.Intl.pluralLogic(
       legs,
       locale: localeName,
-      other: 'A hot meal on each flight',
-      one: 'A hot meal on the flight',
+      other: 'Un repas chaud à chaque vol',
+      one: 'Un repas chaud pendant le vol',
     );
     return '$_temp0';
   }
 
   @override
-  String get travelAtAirport => 'At the airport';
+  String get travelAtAirport => 'À l\'aéroport';
 
   @override
-  String get travelNoTripFlight => 'No flight on these dates. Try other dates.';
+  String get travelNoTripFlight =>
+      'Aucun vol à ces dates. Essayez d\'autres dates.';
 
   @override
-  String get travelNoTripStay => 'No stay open in that city on these dates.';
+  String get travelNoTripStay =>
+      'Aucun séjour disponible dans cette ville à ces dates.';
 
   @override
-  String get travelWatchTrip => 'Watch this trip\'s price';
+  String get travelWatchTrip => 'Suivre le prix de ce voyage';
 
   @override
-  String get travelOnePrice => 'One price';
+  String get travelOnePrice => 'Un seul prix';
 
   @override
   String travelOnePriceText(int count, int nights) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count travellers · flights, $nights-night stay and taxes',
-      one: '1 traveller · flights, $nights-night stay and taxes',
+      other: '$count voyageurs · vols, séjour de $nights nuits et taxes',
+      one: '$count voyageur · vols, séjour de $nights nuits et taxes',
     );
     return '$_temp0';
   }
 
   @override
   String travelSave(String amount) {
-    return 'Save $amount';
+    return 'Économisez $amount';
   }
 
   @override
-  String get travelChange => 'Change';
+  String get travelChange => 'Modifier';
 
   @override
   String travelBagIncluded(int kg) {
-    return '$kg kg bag included';
+    return 'Bagage $kg kg inclus';
   }
 
   @override
-  String get travelStay => 'Stay';
+  String get travelStay => 'Séjour';
 
   @override
-  String get travelTransfer => 'Airport transfer';
+  String get travelTransfer => 'Transfert aéroport';
 
   @override
   String travelTotalFor(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Total for $count travellers',
-      one: 'Total for 1 traveller',
+      other: 'Total pour $count voyageurs',
+      one: 'Total pour $count voyageur',
     );
     return '$_temp0';
   }
 
   @override
-  String get travelReserveTrip => 'Reserve trip';
+  String get travelReserveTrip => 'Réserver le voyage';
 
   @override
-  String get travelConfirmPay => 'Confirm and pay';
+  String get travelConfirmPay => 'Confirmer et payer';
 
   @override
-  String get travelSecureCheckout => 'Secure checkout';
+  String get travelSecureCheckout => 'Paiement sécurisé';
 
   @override
-  String get travelGuest => 'Guest';
+  String get travelGuest => 'Client';
 
   @override
-  String get travelTravellersAsPassport => 'Travellers, as on the passport';
+  String get travelTravellersAsPassport => 'Voyageurs, comme sur le passeport';
 
   @override
-  String get travelSavedTraveller => 'Saved';
+  String get travelSavedTraveller => 'Enregistré';
 
   @override
   String travelFirstName(int n) {
-    return 'First name (traveller $n)';
+    return 'Prénom (voyageur $n)';
   }
 
   @override
-  String get travelLastName => 'Last name';
+  String get travelLastName => 'Nom';
 
   @override
-  String get travelNamesNeeded => 'Enter every traveller\'s name.';
+  String get travelNamesNeeded => 'Saisissez le nom de chaque voyageur.';
 
   @override
-  String get travelAtHotelText => 'Nothing to pay now. You pay at the hotel.';
+  String get travelAtHotelText =>
+      'Rien à payer maintenant. Vous payez à l\'hôtel.';
 
   @override
-  String get travelPayNowText => 'You pay on the secure payment page next.';
+  String get travelPayNowText => 'Vous payez ensuite sur la page sécurisée.';
 
   @override
-  String get travelConfirmAtHotel => 'Confirm booking';
+  String get travelConfirmAtHotel => 'Confirmer la réservation';
 
   @override
   String travelConfirmAndPay(String total) {
-    return 'Confirm and pay $total';
+    return 'Confirmer et payer $total';
   }
 
   @override
@@ -11313,332 +11386,334 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String travelFreeCancelUntilHotel(String day) {
-    return 'Free cancellation until $day · full refund';
+    return 'Annulation gratuite jusqu\'au $day · remboursement intégral';
   }
 
   @override
-  String get travelBooked => 'Booked. Have a good trip!';
+  String get travelBooked => 'C\'est réservé. Bon voyage !';
 
   @override
-  String get travelTripsSignIn => 'Sign in to see your trips';
+  String get travelTripsSignIn => 'Connectez-vous pour voir vos voyages';
 
   @override
-  String get travelBookingsSignIn => 'Sign in to see your bookings';
+  String get travelBookingsSignIn =>
+      'Connectez-vous pour voir vos réservations';
 
   @override
   String get travelTripsSignInText =>
-      'Your bookings, boarding passes and changes, in one place.';
+      'Vos réservations, cartes d\'embarquement et modifications, au même endroit.';
 
   @override
-  String get travelNoTrips => 'No trips yet';
+  String get travelNoTrips => 'Aucun voyage pour l\'instant';
 
   @override
-  String get travelNoTripsText => 'When you book, your trip shows here.';
+  String get travelNoTripsText => 'Vos voyages réservés s\'affichent ici.';
 
   @override
-  String get travelAwaitingPayment => 'Awaiting payment';
+  String get travelAwaitingPayment => 'En attente de paiement';
 
   @override
-  String get travelCancelled => 'Cancelled';
+  String get travelCancelled => 'Annulée';
 
   @override
-  String get travelCompleted => 'Completed';
+  String get travelCompleted => 'Terminé';
 
   @override
-  String get travelConfirmed => 'Confirmed';
+  String get travelConfirmed => 'Confirmée';
 
   @override
-  String get travelCheckIn => 'Check-in';
+  String get travelCheckIn => 'Enregistrement';
 
   @override
-  String get travelBack => 'Back';
+  String get travelBack => 'Retour';
 
   @override
   String travelTripsUpcoming(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Your next trip · $count coming up',
-      one: 'Your next trip',
+      other: 'Prochain voyage · $count à venir',
+      one: 'Votre prochain voyage',
     );
     return '$_temp0';
   }
 
   @override
-  String get travelManage => 'Manage booking';
+  String get travelManage => 'Gérer la réservation';
 
   @override
   String travelStartsIn(int days, int hours) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Starts in $days days, $hours h',
-      one: 'Starts in 1 day, $hours h',
-      zero: 'Starts in $hours h',
+      other: 'Départ dans $days j et $hours h',
+      one: 'Départ dans $days j et $hours h',
+      zero: 'Départ dans $hours h',
     );
     return '$_temp0';
   }
 
   @override
   String travelPayDue(String amount) {
-    return 'Pay $amount';
+    return 'Payer $amount';
   }
 
   @override
-  String get travelReviewStay => 'Review your stay';
+  String get travelReviewStay => 'Évaluer votre séjour';
 
   @override
   String get travelTerminalLabel => 'Terminal';
 
   @override
-  String get travelGate => 'Gate';
+  String get travelGate => 'Porte';
 
   @override
   String get travelSeatsLabel => 'Places';
 
   @override
-  String get travelBoards => 'Boards';
+  String get travelBoards => 'Embarquement';
 
   @override
-  String get travelBoardingPasses => 'Boarding passes';
+  String get travelBoardingPasses => 'Cartes d\'embarquement';
 
   @override
-  String get travelPassesLater => 'They open 48 hours before the flight.';
+  String get travelPassesLater => 'Disponibles 48 heures avant le vol.';
 
   @override
   String travelPassOf(int n, int total) {
-    return '$n of $total';
+    return '$n sur $total';
   }
 
   @override
   String travelGateStatus(String gate, String status) {
-    return 'Gate $gate · $status';
+    return 'Porte $gate · $status';
   }
 
   @override
-  String get travelSeat => 'Seat';
+  String get travelSeat => 'Siège';
 
   @override
-  String get travelGroup => 'Group';
+  String get travelGroup => 'Groupe';
 
   @override
-  String get travelPassenger => 'Passenger';
+  String get travelPassenger => 'Passager';
 
   @override
-  String get travelClass => 'Fare';
+  String get travelClass => 'Tarif';
 
   @override
-  String get travelPassCode => 'Boarding pass code';
+  String get travelPassCode => 'Code de la carte d\'embarquement';
 
   @override
-  String get travelWorksOffline => 'Works offline';
+  String get travelWorksOffline => 'Disponible hors connexion';
 
   @override
   String get travelKeptOffline =>
-      'Kept on this phone: it shows without a connection.';
+      'Gardée sur ce téléphone : visible sans connexion.';
 
   @override
-  String get travelChangeSeat => 'Change seat';
+  String get travelChangeSeat => 'Changer de siège';
 
   @override
   String travelPaid(String amount) {
-    return 'Paid: $amount';
+    return 'Payé : $amount';
   }
 
   @override
   String travelDue(String amount) {
-    return 'Due: $amount';
+    return 'À payer : $amount';
   }
 
   @override
   String travelRefund(String amount) {
-    return 'Refund: $amount';
+    return 'Remboursement : $amount';
   }
 
   @override
-  String get travelChangeDates => 'Change dates';
+  String get travelChangeDates => 'Changer les dates';
 
   @override
   String get travelChangeDatesText =>
-      'Same room, if it is free on the new dates.';
+      'Même chambre, si elle est libre aux nouvelles dates.';
 
   @override
-  String get travelChanged => 'Your booking is changed.';
+  String get travelChanged => 'Votre réservation est modifiée.';
 
   @override
   String travelChangeSeatOn(String number) {
-    return 'Change seats on $number';
+    return 'Changer de siège sur le $number';
   }
 
   @override
   String travelSeatsOf(String seats) {
-    return 'Seats: $seats';
+    return 'Sièges : $seats';
   }
 
   @override
-  String get travelCancelTitle => 'Cancel this booking?';
+  String get travelCancelTitle => 'Annuler cette réservation ?';
 
   @override
-  String get travelCancelNoRefund => 'Nothing is refunded on this booking.';
+  String get travelCancelNoRefund =>
+      'Rien n\'est remboursé pour cette réservation.';
 
   @override
   String travelCancelRefund(String amount) {
-    return 'You\'ll get $amount back.';
+    return 'Vous serez remboursé de $amount.';
   }
 
   @override
-  String get travelCancelBooking => 'Cancel booking';
+  String get travelCancelBooking => 'Annuler la réservation';
 
   @override
-  String get travelCancelledDone => 'Your booking is cancelled.';
+  String get travelCancelledDone => 'Votre réservation est annulée.';
 
   @override
   String travelCancelledRefund(String amount) {
-    return 'Cancelled · $amount refunded';
+    return 'Annulée · $amount remboursés';
   }
 
   @override
   String travelTravellerN(int n) {
-    return 'Traveller $n';
+    return 'Voyageur $n';
   }
 
   @override
-  String get travelTripCouple => 'Couple';
+  String get travelTripCouple => 'En couple';
 
   @override
-  String get travelTripFamily => 'Family';
+  String get travelTripFamily => 'En famille';
 
   @override
-  String get travelTripFriends => 'Friends';
+  String get travelTripFriends => 'Entre amis';
 
   @override
-  String get travelTripSolo => 'Solo';
+  String get travelTripSolo => 'En solo';
 
   @override
-  String get travelTripBusiness => 'Business';
+  String get travelTripBusiness => 'Affaires';
 
   @override
-  String get travelReviewWords => 'A few words for other guests';
+  String get travelReviewWords => 'Quelques mots pour les autres voyageurs';
 
   @override
-  String get travelSendReview => 'Send review';
+  String get travelSendReview => 'Envoyer l\'avis';
 
   @override
-  String get travelThanksReview => 'Thank you for your review.';
+  String get travelThanksReview => 'Merci pour votre avis.';
 
   @override
-  String get travelAlertsSignIn => 'Sign in to watch prices';
+  String get travelAlertsSignIn => 'Connectez-vous pour suivre les prix';
 
   @override
   String get travelAlertsSignInText =>
-      'We watch the routes you choose and tell you when the price drops.';
+      'Nous surveillons vos trajets et vous prévenons quand le prix baisse.';
 
   @override
-  String get travelAlertsEyebrow => 'We watch, you relax';
+  String get travelAlertsEyebrow => 'On veille, vous soufflez';
 
   @override
-  String get travelNewAlert => 'New';
+  String get travelNewAlert => 'Créer';
 
   @override
-  String get travelNoAlerts => 'No price alerts yet';
+  String get travelNoAlerts => 'Aucune alerte de prix';
 
   @override
   String get travelNoAlertsText =>
-      'Watch a route and we\'ll tell you when it gets cheaper.';
+      'Suivez un trajet et nous vous préviendrons quand il sera moins cher.';
 
   @override
   String travelAnywhereUnder(String price) {
-    return 'Anywhere under $price';
+    return 'Partout à moins de $price';
   }
 
   @override
   String travelStayAndFlightTo(String city) {
-    return '$city · stay + flight';
+    return '$city · séjour + vol';
   }
 
   @override
   String travelFromCity(String city) {
-    return 'From $city';
+    return 'Au départ de $city';
   }
 
   @override
-  String get travelAnyDates => 'any dates';
+  String get travelAnyDates => 'toutes dates';
 
   @override
   String travelAnyDatesIn(String month) {
-    return 'any dates in $month';
+    return 'toutes dates en $month';
   }
 
   @override
   String travelChangeSince(String change) {
-    return '$change so far';
+    return '$change à ce jour';
   }
 
   @override
-  String get travelNothingOnSale => 'Nothing on sale right now';
+  String get travelNothingOnSale => 'Aucune offre en ce moment';
 
   @override
-  String get travelFewSeatsAtPrice => 'Few seats left at this price.';
+  String get travelFewSeatsAtPrice => 'Peu de places à ce prix.';
 
   @override
-  String get travelPriceDropped => 'The price went down.';
+  String get travelPriceDropped => 'Le prix a baissé.';
 
   @override
   String get travelWeWatch =>
-      'We check the price every day and tell you when it drops.';
+      'Nous vérifions le prix chaque jour et vous prévenons quand il baisse.';
 
   @override
-  String get travelGoodTimeToBook => 'Good time to book.';
+  String get travelGoodTimeToBook => 'C\'est le moment de réserver.';
 
   @override
-  String get travelSeeTrip => 'See the trip';
+  String get travelSeeTrip => 'Voir le voyage';
 
   @override
-  String get travelSeeFlights => 'See flights';
+  String get travelSeeFlights => 'Voir les vols';
 
   @override
   String travelNewMatches(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count new',
-      one: '1 new',
-      zero: 'None yet',
+      other: '$count nouveautés',
+      one: '$count nouveauté',
+      zero: 'Rien encore',
     );
     return '$_temp0';
   }
 
   @override
-  String get travelStopWatching => 'Stop watching';
+  String get travelStopWatching => 'Ne plus suivre';
 
   @override
-  String get travelChooseRoute => 'Choose the route to watch.';
+  String get travelChooseRoute => 'Choisissez le trajet à suivre.';
 
   @override
-  String get travelChooseMax => 'Enter the most you\'d pay.';
+  String get travelChooseMax => 'Saisissez votre prix maximum.';
 
   @override
-  String get travelAlertRoute => 'Route';
+  String get travelAlertRoute => 'Trajet';
 
   @override
-  String get travelAlertTrip => 'Stay + flight';
+  String get travelAlertTrip => 'Séjour + vol';
 
   @override
-  String get travelAlertAnywhere => 'Anywhere';
+  String get travelAlertAnywhere => 'Partout';
 
   @override
   String travelMaxPrice(String currency) {
-    return 'Most you\'d pay ($currency)';
+    return 'Prix maximum ($currency)';
   }
 
   @override
-  String get travelWhen => 'When';
+  String get travelWhen => 'Quand';
 
   @override
-  String get travelWatchPrice => 'Watch the price';
+  String get travelWatchPrice => 'Suivre le prix';
 
   @override
-  String get travelTravellersCabin => 'Travellers and cabin';
+  String get travelTravellersCabin => 'Voyageurs et classe';
 
   @override
   String studioStoryOf(int index, int total) {
@@ -11749,7 +11824,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get studioTripTransfer => 'Transfert';
 
   @override
-  String get studioTripPass => 'Carte d\'embarquement';
+  String get studioTripPass => 'Embarquement';
 
   @override
   String get studioMinutesShort => 'min';
@@ -11763,7 +11838,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count taxis autour de vous, en direct',
-      one: '1 taxi autour de vous, en direct',
+      one: '$count taxi autour de vous, en direct',
     );
     return '$_temp0';
   }
@@ -11788,11 +11863,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get learningResumeLesson => 'Resume lesson';
+  String get learningResumeLesson => 'Reprendre la leçon';
 
   @override
   String learningPercentOfCourse(int percent) {
-    return '$percent% of the course';
+    return '$percent % du cours';
   }
 
   @override
@@ -11817,7 +11892,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count articles',
-      one: '1 article',
+      one: '$count article',
     );
     return '$_temp0';
   }
@@ -11868,29 +11943,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String courseLookStars(String rating) {
-    return '$rating out of 5 stars';
+    return '$rating étoiles sur 5';
   }
 
   @override
-  String get courseLookResources => 'Resources';
+  String get courseLookResources => 'Ressources';
 
   @override
   String get courseLookUpNext => 'À suivre';
 
   @override
-  String get courseLookYouAreHere => 'You\'re here';
+  String get courseLookYouAreHere => 'Vous êtes ici';
 
   @override
   String get courseLookCompleted => 'Cours terminés';
 
   @override
-  String get courseLookCourseProgress => 'Your progress';
+  String get courseLookCourseProgress => 'Votre progression';
 
   @override
-  String get courseLookAllReviews => 'All reviews';
+  String get courseLookAllReviews => 'Tous les avis';
 
   @override
-  String get courseLookQuestions => 'Questions and answers';
+  String get courseLookQuestions => 'Questions et réponses';
 
   @override
   String saleOff(int percent) {
@@ -11909,6 +11984,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Plus que $count',
       one: 'Plus qu\'un seul',
+      zero: 'Plus que 0',
     );
     return '$_temp0';
   }
@@ -12312,7 +12388,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count tiges',
-      one: '1 tige',
+      one: '$count tige',
     );
     return '$_temp0';
   }
@@ -12532,7 +12608,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Ajouter $count articles au panier',
-      one: 'Ajouter 1 article au panier',
+      one: 'Ajouter $count article au panier',
     );
     return '$_temp0';
   }
@@ -12705,34 +12781,34 @@ class AppLocalizationsFr extends AppLocalizations {
   String get specFilterEmpty => 'Aucun résultat pour l\'instant';
 
   @override
-  String get appointmentStatusApproved => 'Approved';
+  String get appointmentStatusApproved => 'Approuvé';
 
   @override
-  String get appointmentStatusPending => 'Pending';
+  String get appointmentStatusPending => 'En attente';
 
   @override
-  String get appointmentStatusCancelled => 'Cancelled';
+  String get appointmentStatusCancelled => 'Annulé';
 
   @override
-  String get appointmentStatusRejected => 'Rejected';
+  String get appointmentStatusRejected => 'Refusé';
 
   @override
-  String get appointmentStatusNoShow => 'No-show';
+  String get appointmentStatusNoShow => 'Absence';
 
   @override
-  String get appointmentStatusCompleted => 'Completed';
+  String get appointmentStatusCompleted => 'Terminé';
 
   @override
-  String get propertyTypeApartment => 'Apartment';
+  String get propertyTypeApartment => 'Appartement';
 
   @override
   String get propertyTypeVilla => 'Villa';
 
   @override
-  String get propertyTypeHouse => 'House';
+  String get propertyTypeHouse => 'Maison';
 
   @override
-  String get propertyTypeTownhouse => 'Townhouse';
+  String get propertyTypeTownhouse => 'Maison de ville';
 
   @override
   String get propertyTypeDuplex => 'Duplex';
@@ -12747,49 +12823,49 @@ class AppLocalizationsFr extends AppLocalizations {
   String get propertyTypeChalet => 'Chalet';
 
   @override
-  String get propertyTypeLand => 'Land';
+  String get propertyTypeLand => 'Terrain';
 
   @override
-  String get propertyTypeOffice => 'Office';
+  String get propertyTypeOffice => 'Bureau';
 
   @override
-  String get propertyTypeShop => 'Shop';
+  String get propertyTypeShop => 'Local commercial';
 
   @override
-  String get propertyTypeWarehouse => 'Warehouse';
+  String get propertyTypeWarehouse => 'Entrepôt';
 
   @override
-  String get propertyTypeBuilding => 'Building';
+  String get propertyTypeBuilding => 'Immeuble';
 
   @override
-  String get travelPower => 'Power outlet';
+  String get travelPower => 'Prise électrique';
 
   @override
-  String get travelEntertainment => 'Entertainment';
+  String get travelEntertainment => 'Divertissement';
 
   @override
-  String get travelLounge => 'Lounge';
+  String get travelLounge => 'Salon';
 
   @override
-  String get travelSeatsNotLoaded => 'The seats didn\'t load.';
+  String get travelSeatsNotLoaded => 'Les sièges n\'ont pas chargé.';
 
   @override
   String get travelSeatsCantChange =>
-      'This flight\'s seats can\'t be changed in the app.';
+      'Les sièges de ce vol ne sont pas modifiables dans l\'appli.';
 
   @override
-  String get servicesNoneInCategory => 'No services in this category yet';
+  String get servicesNoneInCategory => 'Aucun service dans cette catégorie';
 
   @override
   String get servicesNoneInCategoryText =>
-      'Choose another category, or see every service.';
+      'Choisissez une autre catégorie ou voyez tous les services.';
 
   @override
-  String get servicesSeeAll => 'See all services';
+  String get servicesSeeAll => 'Voir tous les services';
 
   @override
   String get travelNoPaymentYet =>
-      'This can\'t be paid in the app yet. Choose a stay you pay at the hotel, or contact us.';
+      'Le paiement dans l\'appli n\'est pas encore possible. Choisissez un séjour à payer à l\'hôtel ou contactez-nous.';
 
   @override
   String get productDetailsTitle => 'Détails';
@@ -12868,7 +12944,7 @@ class AppLocalizationsFr extends AppLocalizations {
       from,
       locale: localeName,
       other: 'Dès $from mois',
-      one: 'Dès 1 mois',
+      one: 'Dès $from mois',
     );
     return '$_temp0';
   }
@@ -12879,7 +12955,7 @@ class AppLocalizationsFr extends AppLocalizations {
       from,
       locale: localeName,
       other: 'Dès $from ans',
-      one: 'Dès 1 an',
+      one: 'Dès $from an',
     );
     return '$_temp0';
   }
@@ -12972,7 +13048,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String reviewPhotoOf(int n) {
-    return 'Customer photo $n';
+    return 'Photo client $n';
   }
 
   @override
@@ -13087,7 +13163,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count réponses',
-      one: '1 réponse',
+      one: '$count réponse',
       zero: 'Aucune réponse',
     );
     return '$_temp0';
@@ -13099,7 +13175,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count commentaires',
-      one: '1 commentaire',
+      one: '$count commentaire',
       zero: 'Aucun commentaire',
     );
     return '$_temp0';
@@ -13111,23 +13187,23 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count membres',
-      one: '1 membre',
+      one: '$count membre',
     );
     return '$_temp0';
   }
 
   @override
   String learningNextShort(String title) {
-    return 'Next · $title';
+    return 'Ensuite · $title';
   }
 
   @override
   String learningDoneOf(int done, int total) {
-    return '$done of $total done';
+    return '$done sur $total terminées';
   }
 
   @override
-  String get learningResumeShort => 'Resume';
+  String get learningResumeShort => 'Reprendre';
 
   @override
   String mastheadMorning(String name) {
@@ -13160,19 +13236,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bandCreate => 'Créer un compte';
 
   @override
-  String get sheetSearch => 'Search courses';
+  String get sheetSearch => 'Rechercher des cours';
 
   @override
-  String get sheetMostChosen => 'Most chosen';
+  String get sheetMostChosen => 'Le plus choisi';
 
   @override
   String get ledgerCertificates => 'Certificats';
 
   @override
-  String get ledgerInThisLesson => 'In this lesson';
+  String get ledgerInThisLesson => 'Dans cette leçon';
 
   @override
-  String get ledgerMarkDone => 'Mark as done';
+  String get ledgerMarkDone => 'Marquer comme terminé';
 
   @override
   String get notesNew => 'Nouvelles';
@@ -13184,27 +13260,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsAuto => 'Auto';
 
   @override
-  String get searchRecent => 'Recent';
+  String get searchRecent => 'Récents';
 
   @override
-  String get searchTry => 'Try';
+  String get searchTry => 'Essayez';
 
   @override
-  String get searchClear => 'Clear search';
+  String get searchClear => 'Effacer la recherche';
 
   @override
-  String get searchNothing => 'Nothing found';
+  String get searchNothing => 'Aucun résultat';
 
   @override
-  String get searchNothingLine => 'Try another word, or a subject below.';
+  String get searchNothingLine =>
+      'Essayez un autre mot ou un sujet ci-dessous.';
 
   @override
   String searchResults(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count courses',
-      one: '1 course',
+      other: '$count cours',
+      one: '$count cours',
     );
     return '$_temp0';
   }
@@ -13222,139 +13299,140 @@ class AppLocalizationsFr extends AppLocalizations {
   String get showroomTabBookings => 'Réservations';
 
   @override
-  String get showroomRentTitle => 'Cars for rent';
+  String get showroomRentTitle => 'Voitures à louer';
 
   @override
   String get showroomSellYourCar => 'Vendez votre voiture';
 
   @override
-  String get showroomSearchHint => 'Search make or model';
+  String get showroomSearchHint => 'Marque ou modèle';
 
   @override
-  String get showroomLoadingCars => 'Loading cars';
+  String get showroomLoadingCars => 'Chargement des voitures';
 
   @override
-  String get showroomNoCarsTitle => 'No cars match';
+  String get showroomNoCarsTitle => 'Aucune voiture trouvée';
 
   @override
-  String get showroomNoCarsMessage => 'Try fewer filters or another search.';
+  String get showroomNoCarsMessage =>
+      'Essayez moins de filtres ou une autre recherche.';
 
   @override
-  String get showroomMake => 'Make';
+  String get showroomMake => 'Marque';
 
   @override
-  String get showroomModel => 'Model';
+  String get showroomModel => 'Modèle';
 
   @override
-  String get showroomBody => 'Body type';
+  String get showroomBody => 'Carrosserie';
 
   @override
-  String get showroomFuel => 'Fuel';
+  String get showroomFuel => 'Carburant';
 
   @override
-  String get showroomTransmission => 'Gearbox';
+  String get showroomTransmission => 'Boîte de vitesses';
 
   @override
-  String get showroomYear => 'Year';
+  String get showroomYear => 'Année';
 
   @override
-  String get showroomDailyRange => 'Price a day';
+  String get showroomDailyRange => 'Prix par jour';
 
   @override
-  String get showroomMileageUpTo => 'Mileage up to';
+  String get showroomMileageUpTo => 'Kilométrage max.';
 
   @override
   String get showroomKmUnit => 'km';
 
   @override
-  String get showroomSortYear => 'Newest model year';
+  String get showroomSortYear => 'Modèles récents';
 
   @override
-  String get showroomSortMileage => 'Lowest mileage';
+  String get showroomSortMileage => 'Moins de km';
 
   @override
-  String get showroomBodySedan => 'Sedan';
+  String get showroomBodySedan => 'Berline';
 
   @override
   String get showroomBodySuv => 'SUV';
 
   @override
-  String get showroomBodyHatchback => 'Hatchback';
+  String get showroomBodyHatchback => 'Compacte';
 
   @override
   String get showroomBodyCoupe => 'Coupé';
 
   @override
-  String get showroomBodyConvertible => 'Convertible';
+  String get showroomBodyConvertible => 'Cabriolet';
 
   @override
-  String get showroomBodyPickup => 'Pickup';
+  String get showroomBodyPickup => 'Pick-up';
 
   @override
-  String get showroomBodyVan => 'Van';
+  String get showroomBodyVan => 'Fourgon';
 
   @override
-  String get showroomBodyWagon => 'Estate';
+  String get showroomBodyWagon => 'Break';
 
   @override
-  String get showroomBodyMinivan => 'Minivan';
+  String get showroomBodyMinivan => 'Monospace';
 
   @override
-  String get showroomBodySports => 'Sports car';
+  String get showroomBodySports => 'Sportive';
 
   @override
-  String get showroomBodyClassic => 'Classic';
+  String get showroomBodyClassic => 'Collection';
 
   @override
-  String get showroomFuelPetrol => 'Petrol';
+  String get showroomFuelPetrol => 'Essence';
 
   @override
   String get showroomFuelDiesel => 'Diesel';
 
   @override
-  String get showroomFuelHybrid => 'Hybrid';
+  String get showroomFuelHybrid => 'Hybride';
 
   @override
-  String get showroomFuelPluginHybrid => 'Plug-in hybrid';
+  String get showroomFuelPluginHybrid => 'Hybride rechargeable';
 
   @override
-  String get showroomFuelElectric => 'Electric';
+  String get showroomFuelElectric => 'Électrique';
 
   @override
-  String get showroomFuelLpg => 'LPG';
+  String get showroomFuelLpg => 'GPL';
 
   @override
-  String get showroomAutomatic => 'Automatic';
+  String get showroomAutomatic => 'Automatique';
 
   @override
-  String get showroomManual => 'Manual';
+  String get showroomManual => 'Manuelle';
 
   @override
-  String get showroomDriveFwd => 'Front-wheel drive';
+  String get showroomDriveFwd => 'Traction avant';
 
   @override
-  String get showroomDriveRwd => 'Rear-wheel drive';
+  String get showroomDriveRwd => 'Propulsion';
 
   @override
-  String get showroomDriveAwd => 'All-wheel drive';
+  String get showroomDriveAwd => 'Transmission intégrale';
 
   @override
-  String get showroomForRent => 'For rent';
+  String get showroomForRent => 'À louer';
 
   @override
-  String get showroomUsed => 'Used';
+  String get showroomUsed => 'Occasion';
 
   @override
-  String get showroomNew => 'New';
+  String get showroomNew => 'Neuve';
 
   @override
-  String get showroomReserved => 'Reserved';
+  String get showroomReserved => 'Réservée';
 
   @override
-  String get showroomSold => 'Sold';
+  String get showroomSold => 'Vendue';
 
   @override
-  String get showroomRented => 'Rented out';
+  String get showroomRented => 'Louée';
 
   @override
   String showroomKm(String number) {
@@ -13362,310 +13440,313 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get showroomPriceOnRequest => 'Price on request';
+  String get showroomPriceOnRequest => 'Prix sur demande';
 
   @override
   String showroomPerDay(String price) {
-    return '$price a day';
+    return '$price par jour';
   }
 
   @override
   String showroomPerWeek(String price) {
-    return '$price a week';
+    return '$price par semaine';
   }
 
   @override
-  String get showroomNegotiable => 'Negotiable';
+  String get showroomNegotiable => 'Négociable';
 
   @override
-  String get showroomFeatured => 'Featured';
+  String get showroomFeatured => 'À la une';
 
   @override
-  String get showroomSave => 'Save car';
+  String get showroomSave => 'Enregistrer';
 
   @override
-  String get showroomUnsave => 'Remove from saved';
+  String get showroomUnsave => 'Retirer des favoris';
 
   @override
-  String get showroomLoadingCar => 'Loading the car';
+  String get showroomLoadingCar => 'Chargement de la voiture';
 
   @override
   String showroomStockNumber(String reference) {
-    return 'Stock no. $reference';
+    return 'Stock n° $reference';
   }
 
   @override
-  String get showroomSpecs => 'Specifications';
+  String get showroomSpecs => 'Fiche technique';
 
   @override
-  String get showroomMileage => 'Mileage';
+  String get showroomMileage => 'Kilométrage';
 
   @override
-  String get showroomDrive => 'Drive';
+  String get showroomDrive => 'Motricité';
 
   @override
-  String get showroomEngine => 'Engine';
+  String get showroomEngine => 'Moteur';
 
   @override
-  String get showroomPower => 'Power';
+  String get showroomPower => 'Puissance';
 
   @override
   String showroomHorsepower(int power) {
-    return '$power hp';
+    return '$power ch';
   }
 
   @override
-  String get showroomSeats => 'Seats';
+  String get showroomSeats => 'Places';
 
   @override
-  String get showroomDoors => 'Doors';
+  String get showroomDoors => 'Portes';
 
   @override
-  String get showroomColour => 'Colour';
+  String get showroomColour => 'Couleur';
 
   @override
-  String get showroomWarranty => 'Warranty';
+  String get showroomWarranty => 'Garantie';
 
   @override
   String showroomMonths(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count months',
-      one: '1 month',
+      other: '$count mois',
+      one: '$count mois',
     );
     return '$_temp0';
   }
 
   @override
-  String get showroomFeatures => 'Features';
+  String get showroomFeatures => 'Équipements';
 
   @override
-  String get showroomInspection => 'Inspection';
+  String get showroomInspection => 'Contrôle';
 
   @override
   String showroomScore(int score) {
-    return '$score of 100';
+    return '$score sur 100';
   }
 
   @override
   String showroomInspectedOn(String date) {
-    return 'Inspected on $date';
+    return 'Contrôlée le $date';
   }
 
   @override
-  String get showroomSimilar => 'Similar cars';
+  String get showroomSimilar => 'Voitures similaires';
 
   @override
-  String get showroomRentByCall => 'Call the showroom to rent this car.';
+  String get showroomRentByCall =>
+      'Appelez le showroom pour louer cette voiture.';
 
   @override
-  String get showroomRentThis => 'Rent this car';
+  String get showroomRentThis => 'Louer cette voiture';
 
   @override
-  String get showroomBookTestDrive => 'Book a test drive';
+  String get showroomBookTestDrive => 'Réserver un essai';
 
   @override
-  String get showroomAsk => 'Ask';
+  String get showroomAsk => 'Demander';
 
   @override
-  String get showroomFinanceTitle => 'Monthly payments';
+  String get showroomFinanceTitle => 'Mensualités';
 
   @override
   String showroomPerMonth(String price) {
-    return '$price a month';
+    return '$price par mois';
   }
 
   @override
   String showroomFinanceLine(String down, String percent, String rate) {
-    return '$down down ($percent%), $rate% a year';
+    return 'Apport $down ($percent %), $rate % par an';
   }
 
   @override
   String get showroomFinanceNote =>
-      'An estimate, not a finance offer. The showroom confirms the terms.';
+      'Estimation, pas une offre de crédit. Le showroom confirme les conditions.';
 
   @override
-  String get showroomVisit => 'Visit the showroom';
+  String get showroomVisit => 'Visiter le showroom';
 
   @override
   String showroomHours(String opens, String closes) {
-    return 'Open $opens to $closes';
+    return 'Ouvert de $opens à $closes';
   }
 
   @override
   String showroomClosedOn(String days) {
-    return 'Closed on $days';
+    return 'Fermé : $days';
   }
 
   @override
-  String get showroomAskTitle => 'Ask the showroom';
+  String get showroomAskTitle => 'Contacter le showroom';
 
   @override
   String get showroomKindQuestion => 'Question';
 
   @override
-  String get showroomKindQuote => 'Price quote';
+  String get showroomKindQuote => 'Devis';
 
   @override
-  String get showroomKindCallBack => 'Call me back';
+  String get showroomKindCallBack => 'Rappelez-moi';
 
   @override
   String showroomInquiryTemplate(String car) {
-    return 'Hello, I\'m interested in the $car. Is it still available?';
+    return 'Bonjour, la $car m\'intéresse. Est-elle toujours disponible ?';
   }
 
   @override
-  String get showroomWriteQuestion => 'Write your question.';
+  String get showroomWriteQuestion => 'Rédigez votre question.';
 
   @override
-  String get showroomInquirySent => 'Sent. The showroom will get back to you.';
+  String get showroomInquirySent => 'Envoyé. Le showroom vous répondra.';
 
   @override
-  String get showroomYourPhone => 'Your phone';
+  String get showroomYourPhone => 'Votre téléphone';
 
   @override
-  String get showroomPhoneHelp => 'So the showroom can call you.';
+  String get showroomPhoneHelp => 'Pour que le showroom puisse vous appeler.';
 
   @override
-  String get showroomYourDetails => 'Your details';
+  String get showroomYourDetails => 'Vos coordonnées';
 
   @override
-  String get showroomNoteHint => 'Note for the showroom (optional)';
+  String get showroomNoteHint => 'Note pour le showroom (facultatif)';
 
   @override
-  String get showroomRentOff => 'Renting isn\'t offered';
+  String get showroomRentOff => 'Location non proposée';
 
   @override
   String get showroomRentOffMessage =>
-      'This showroom doesn\'t rent cars in the app.';
+      'Ce showroom ne loue pas de voitures dans l\'appli.';
 
   @override
-  String get showroomNotBookable => 'Can\'t be rented in the app right now';
+  String get showroomNotBookable =>
+      'Location indisponible dans l\'appli pour le moment';
 
   @override
-  String get showroomNotBookableMessage =>
-      'Call the showroom to ask about renting it.';
+  String get showroomNotBookableMessage => 'Appelez le showroom pour la louer.';
 
   @override
-  String get showroomLoadingDays => 'Loading free days';
+  String get showroomLoadingDays => 'Chargement des jours libres';
 
   @override
-  String get showroomChooseDays => 'Choose your days';
+  String get showroomChooseDays => 'Choisissez vos jours';
 
   @override
-  String get showroomTapPickup => 'Tap the pick-up day, then the return day.';
+  String get showroomTapPickup =>
+      'Touchez le jour du retrait, puis celui du retour.';
 
   @override
-  String get showroomTapReturn => 'Now tap the return day.';
+  String get showroomTapReturn => 'Touchez maintenant le jour du retour.';
 
   @override
-  String get showroomClosedThatDay => 'The showroom is closed that day.';
+  String get showroomClosedThatDay => 'Le showroom est fermé ce jour-là.';
 
   @override
   String get showroomDaysTaken =>
-      'The car is taken on some of those days. Please choose others.';
+      'La voiture est prise certains de ces jours. Choisissez-en d\'autres.';
 
   @override
   String showroomDaysRule(int min, int max) {
-    return 'Rent it for $min to $max days.';
+    return 'Location de $min à $max jours.';
   }
 
   @override
-  String get showroomPickupDay => 'Pick-up';
+  String get showroomPickupDay => 'Retrait';
 
   @override
-  String get showroomReturnDay => 'Return';
+  String get showroomReturnDay => 'Retour';
 
   @override
-  String get showroomTaken => 'Taken';
+  String get showroomTaken => 'Pris';
 
   @override
-  String get showroomClosed => 'Closed';
+  String get showroomClosed => 'Fermé';
 
   @override
-  String get showroomEarlierMonth => 'Previous month';
+  String get showroomEarlierMonth => 'Mois précédent';
 
   @override
-  String get showroomLaterMonth => 'Next month';
+  String get showroomLaterMonth => 'Mois suivant';
 
   @override
   String showroomDaysCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days',
-      one: '1 day',
+      other: '$count jours',
+      one: '$count jour',
     );
     return '$_temp0';
   }
 
   @override
-  String get showroomPickupTime => 'Pick-up time';
+  String get showroomPickupTime => 'Heure de retrait';
 
   @override
-  String get showroomDeliveryTime => 'Delivery time';
+  String get showroomDeliveryTime => 'Heure de livraison';
 
   @override
   String get showroomNoTimesToday =>
-      'No pick-up times left today. Please choose another day.';
+      'Plus d\'heure de retrait aujourd\'hui. Choisissez un autre jour.';
 
   @override
-  String get showroomExtras => 'Extras';
+  String get showroomExtras => 'Options';
 
   @override
-  String get showroomInsurance => 'Insurance';
+  String get showroomInsurance => 'Assurance';
 
   @override
-  String get showroomDelivery => 'Bring the car to me';
+  String get showroomDelivery => 'Me livrer la voiture';
 
   @override
-  String get showroomFree => 'Free';
+  String get showroomFree => 'Gratuit';
 
   @override
-  String get showroomDeliveryAddress => 'Address to bring it to';
+  String get showroomDeliveryAddress => 'Adresse de livraison';
 
   @override
-  String get showroomWriteAddress => 'Write the address to bring the car to.';
+  String get showroomWriteAddress =>
+      'Saisissez l\'adresse de livraison de la voiture.';
 
   @override
   String showroomRentAndPay(String amount) {
-    return 'Rent and pay $amount';
+    return 'Louer et payer $amount';
   }
 
   @override
-  String get showroomRentNow => 'Rent now';
+  String get showroomRentNow => 'Louer';
 
   @override
-  String get showroomRentalBooked => 'Your rental is booked.';
+  String get showroomRentalBooked => 'Votre location est réservée.';
 
   @override
-  String get showroomPaidMessage => 'Thank you. Your payment went through.';
+  String get showroomPaidMessage => 'Merci. Votre paiement est validé.';
 
   @override
   String get showroomNotPaidMessage =>
-      'Not paid yet. Pay before the hold ends to keep the car.';
+      'Pas encore payé. Payez avant la fin du blocage pour garder la voiture.';
 
   @override
-  String get showroomPriceTitle => 'Price';
+  String get showroomPriceTitle => 'Prix';
 
   @override
-  String get showroomRentLabel => 'Rent';
+  String get showroomRentLabel => 'Location';
 
   @override
   String get showroomTotal => 'Total';
 
   @override
-  String get showroomPayInApp => 'Paid in the app';
+  String get showroomPayInApp => 'Payé dans l\'appli';
 
   @override
-  String get showroomDepositNow => 'Deposit paid in the app';
+  String get showroomDepositNow => 'Acompte payé dans l\'appli';
 
   @override
-  String get showroomAtPickup => 'At pick-up';
+  String get showroomAtPickup => 'Au retrait';
 
   @override
-  String get showroomSecurityDeposit => 'Security deposit';
+  String get showroomSecurityDeposit => 'Caution';
 
   @override
   String showroomSecurityOnline(int count) {
@@ -13673,9 +13754,10 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Paid now in the app and given back within $count days of the return.',
-      one: 'Paid now in the app and given back within 1 day of the return.',
-      zero: 'Paid now in the app and given back at the return.',
+          'Payée maintenant dans l\'appli et rendue sous $count jours après le retour.',
+      one:
+          'Payée maintenant dans l\'appli et rendue sous $count jour après le retour.',
+      zero: 'Payée maintenant dans l\'appli et rendue au retour.',
     );
     return '$_temp0';
   }
@@ -13686,189 +13768,189 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Paid at the showroom at pick-up and given back within $count days of the return.',
-      one: 'Paid at the showroom at pick-up and given back within 1 day of the return.',
-      zero: 'Paid at the showroom at pick-up and given back at the return.',
+          'Payée au showroom au retrait et rendue sous $count jours après le retour.',
+      one:
+          'Payée au showroom au retrait et rendue sous $count jour après le retour.',
+      zero: 'Payée au showroom au retrait et rendue au retour.',
     );
     return '$_temp0';
   }
 
   @override
-  String get showroomDueNow => 'Due now';
+  String get showroomDueNow => 'À payer maintenant';
 
   @override
   String showroomCancelHours(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Free cancellation up to $count hours before pick-up.',
-      one: 'Free cancellation up to 1 hour before pick-up.',
+      other: 'Annulation gratuite jusqu\'à $count heures avant le retrait.',
+      one: 'Annulation gratuite jusqu\'à $count heure avant le retrait.',
     );
     return '$_temp0';
   }
 
   @override
-  String get showroomRentalTerms => 'Rental terms';
+  String get showroomRentalTerms => 'Conditions de location';
 
   @override
-  String get showroomRentalTitle => 'Rental';
+  String get showroomRentalTitle => 'Location';
 
   @override
-  String get showroomLoadingRental => 'Loading the rental';
+  String get showroomLoadingRental => 'Chargement de la location';
 
   @override
   String showroomReference(String reference) {
-    return 'Booking $reference';
+    return 'Réservation $reference';
   }
 
   @override
   String showroomPayBy(String time) {
-    return 'Pay by $time to keep the car.';
+    return 'Payez avant $time pour garder la voiture.';
   }
 
   @override
   String showroomPayAmount(String amount) {
-    return 'Pay $amount';
+    return 'Payer $amount';
   }
 
   @override
-  String get showroomCancelRental => 'Cancel rental';
+  String get showroomCancelRental => 'Annuler la location';
 
   @override
-  String get showroomCancelRentalTitle => 'Cancel this rental?';
+  String get showroomCancelRentalTitle => 'Annuler cette location ?';
 
   @override
   String get showroomCancelRentalMessage =>
-      'The car will be free for others again.';
+      'La voiture redeviendra disponible.';
 
   @override
   String get showroomCancelPaidMessage =>
-      'Any refund follows the showroom\'s cancellation terms.';
+      'Tout remboursement suit les conditions d\'annulation du showroom.';
 
   @override
-  String get showroomRentalCancelled => 'Rental cancelled.';
+  String get showroomRentalCancelled => 'Location annulée.';
 
   @override
-  String get showroomCancelledByYou => 'You cancelled this rental.';
+  String get showroomCancelledByYou => 'Vous avez annulé cette location.';
 
   @override
-  String get showroomCancelledUnpaid =>
-      'Cancelled because it wasn\'t paid in time.';
+  String get showroomCancelledUnpaid => 'Annulée faute de paiement à temps.';
 
   @override
   String get showroomCancelledByShowroom =>
-      'The showroom cancelled this rental.';
+      'Le showroom a annulé cette location.';
 
   @override
-  String get showroomYourDays => 'Your days';
+  String get showroomYourDays => 'Vos jours';
 
   @override
-  String get showroomBroughtOn => 'Brought to you';
+  String get showroomBroughtOn => 'Livraison';
 
   @override
-  String get showroomBroughtTo => 'Address';
+  String get showroomBroughtTo => 'Adresse';
 
   @override
   String showroomDayAt(String day, String time) {
-    return '$day at $time';
+    return '$day à $time';
   }
 
   @override
-  String get showroomIncluded => 'Included';
+  String get showroomIncluded => 'Inclus';
 
   @override
-  String get showroomPayment => 'Payment';
+  String get showroomPayment => 'Paiement';
 
   @override
-  String get showroomState => 'State';
+  String get showroomState => 'Statut';
 
   @override
-  String get showroomRefund => 'Refund';
+  String get showroomRefund => 'Remboursement';
 
   @override
-  String get showroomWhereToPickUp => 'Where to pick it up';
+  String get showroomWhereToPickUp => 'Lieu de retrait';
 
   @override
   String get showroomBringLicence =>
-      'Bring your driving licence and ID when you pick up the car.';
+      'Apportez votre permis et une pièce d\'identité au retrait.';
 
   @override
-  String get showroomAwaitingPayment => 'Waiting for payment';
+  String get showroomAwaitingPayment => 'En attente de paiement';
 
   @override
-  String get showroomConfirmed => 'Confirmed';
+  String get showroomConfirmed => 'Confirmée';
 
   @override
-  String get showroomPickedUp => 'Picked up';
+  String get showroomPickedUp => 'Retirée';
 
   @override
-  String get showroomReturned => 'Returned';
+  String get showroomReturned => 'Rendue';
 
   @override
-  String get showroomCancelled => 'Cancelled';
+  String get showroomCancelled => 'Annulée';
 
   @override
-  String get showroomUnpaid => 'Not paid';
+  String get showroomUnpaid => 'Non payée';
 
   @override
-  String get showroomDepositPaid => 'Deposit paid';
+  String get showroomDepositPaid => 'Acompte payé';
 
   @override
-  String get showroomPaid => 'Paid';
+  String get showroomPaid => 'Payé';
 
   @override
-  String get showroomRefundDue => 'Refund on its way';
+  String get showroomRefundDue => 'Remboursement en cours';
 
   @override
-  String get showroomRefunded => 'Refunded';
+  String get showroomRefunded => 'Remboursé';
 
   @override
-  String get showroomSecurityDue => 'To pay';
+  String get showroomSecurityDue => 'À payer';
 
   @override
-  String get showroomSecurityHeld => 'Held by the showroom';
+  String get showroomSecurityHeld => 'Conservée par le showroom';
 
   @override
-  String get showroomSecurityReturnDue => 'Being given back';
+  String get showroomSecurityReturnDue => 'En cours de restitution';
 
   @override
-  String get showroomSecurityReturned => 'Given back';
+  String get showroomSecurityReturned => 'Restituée';
 
   @override
-  String get showroomTestDrivesOff => 'Test drives aren\'t offered';
+  String get showroomTestDrivesOff => 'Essais non proposés';
 
   @override
   String showroomTestDriveIntro(int minutes) {
-    return 'A drive of about $minutes minutes with the showroom\'s team. Choose a day and a time, and the showroom confirms it.';
+    return 'Un essai d\'environ $minutes minutes avec l\'équipe du showroom. Choisissez un jour et une heure, le showroom confirme.';
   }
 
   @override
-  String get showroomChooseDay => 'Day';
+  String get showroomChooseDay => 'Jour';
 
   @override
-  String get showroomChooseTime => 'Choose a time';
+  String get showroomChooseTime => 'Choisir une heure';
 
   @override
   String get showroomNoTimesThatDay =>
-      'No free times that day. Please choose another day.';
+      'Aucune heure libre ce jour-là. Choisissez un autre jour.';
 
   @override
   String showroomBookAt(String day, String time) {
-    return 'Book $day at $time';
+    return 'Réserver $day à $time';
   }
 
   @override
   String get showroomTestDriveBooked =>
-      'Test drive requested. The showroom will confirm it.';
+      'Essai demandé. Le showroom va le confirmer.';
 
   @override
-  String get showroomTestDrive => 'Test drive';
+  String get showroomTestDrive => 'Essai';
 
   @override
-  String get showroomDetails => 'Details';
+  String get showroomDetails => 'Détails';
 
   @override
-  String get showroomHowLong => 'How long';
+  String get showroomHowLong => 'Durée';
 
   @override
   String showroomMinutes(int minutes) {
@@ -13876,233 +13958,237 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get showroomTheirReply => 'The showroom\'s reply';
+  String get showroomTheirReply => 'Réponse du showroom';
 
   @override
-  String get showroomCancelTestDrive => 'Cancel test drive';
+  String get showroomCancelTestDrive => 'Annuler l\'essai';
 
   @override
-  String get showroomCancelTestDriveTitle => 'Cancel this test drive?';
+  String get showroomCancelTestDriveTitle => 'Annuler cet essai ?';
 
   @override
-  String get showroomCancelTestDriveMessage => 'The showroom will be told.';
+  String get showroomCancelTestDriveMessage => 'Le showroom en sera informé.';
 
   @override
-  String get showroomTestDriveCancelled => 'Test drive cancelled.';
+  String get showroomTestDriveCancelled => 'Essai annulé.';
 
   @override
-  String get showroomRentals => 'Rentals';
+  String get showroomRentals => 'Locations';
 
   @override
-  String get showroomTestDrives => 'Test drives';
+  String get showroomTestDrives => 'Essais';
 
   @override
-  String get showroomCarsOffered => 'Cars offered';
+  String get showroomCarsOffered => 'Voitures proposées';
 
   @override
-  String get showroomInquiries => 'Inquiries';
+  String get showroomInquiries => 'Demandes';
 
   @override
-  String get showroomSignInTitle => 'Sign in to see your bookings';
+  String get showroomSignInTitle => 'Connectez-vous pour voir vos réservations';
 
   @override
   String get showroomSignInMessage =>
-      'Your rentals, test drives, cars offered and inquiries are kept here.';
+      'Vos locations, essais, voitures proposées et demandes sont ici.';
 
   @override
-  String get showroomNothingHere => 'Nothing to show here';
+  String get showroomNothingHere => 'Rien à afficher ici';
 
   @override
-  String get showroomNoRentals => 'No rentals yet';
+  String get showroomNoRentals => 'Aucune location';
 
   @override
-  String get showroomNoRentalsMessage => 'Cars you rent show here.';
+  String get showroomNoRentalsMessage =>
+      'Les voitures que vous louez s\'affichent ici.';
 
   @override
-  String get showroomSeeCarsForRent => 'See cars for rent';
+  String get showroomSeeCarsForRent => 'Voir les voitures à louer';
 
   @override
   String showroomDayToDay(String from, String to) {
-    return '$from to $to';
+    return 'Du $from au $to';
   }
 
   @override
-  String get showroomNoTestDrives => 'No test drives yet';
+  String get showroomNoTestDrives => 'Aucun essai';
 
   @override
-  String get showroomNoTestDrivesMessage => 'Book one from a car\'s page.';
+  String get showroomNoTestDrivesMessage =>
+      'Réservez-en un depuis la page d\'une voiture.';
 
   @override
-  String get showroomOfferAnother => 'Offer another car';
+  String get showroomOfferAnother => 'Proposer une autre voiture';
 
   @override
-  String get showroomNoCarsOffered => 'No cars offered yet';
+  String get showroomNoCarsOffered => 'Aucune voiture proposée';
 
   @override
   String get showroomNoCarsOfferedMessage =>
-      'Offer your car and the showroom makes you an offer.';
+      'Proposez votre voiture et le showroom vous fait une offre.';
 
   @override
   String showroomOfferOf(String amount) {
-    return 'Offer: $amount';
+    return 'Offre : $amount';
   }
 
   @override
-  String get showroomAskShowroom => 'Ask the showroom a question';
+  String get showroomAskShowroom => 'Poser une question au showroom';
 
   @override
-  String get showroomNoInquiries => 'No inquiries yet';
+  String get showroomNoInquiries => 'Aucune demande';
 
   @override
   String get showroomNoInquiriesMessage =>
-      'Questions you ask the showroom show here with its answers.';
+      'Vos questions au showroom s\'affichent ici avec ses réponses.';
 
   @override
-  String get showroomCarOffered => 'Car offered';
+  String get showroomCarOffered => 'Voiture proposée';
 
   @override
-  String get showroomTheirOffer => 'The showroom\'s offer';
+  String get showroomTheirOffer => 'Offre du showroom';
 
   @override
-  String get showroomWhatYouSent => 'What you sent';
+  String get showroomWhatYouSent => 'Votre envoi';
 
   @override
-  String get showroomTrim => 'Trim';
+  String get showroomTrim => 'Finition';
 
   @override
-  String get showroomAskingPrice => 'Asking price';
+  String get showroomAskingPrice => 'Prix demandé';
 
   @override
   String get showroomPhotos => 'Photos';
 
   @override
-  String get showroomInquiry => 'Inquiry';
+  String get showroomInquiry => 'Demande';
 
   @override
-  String get showroomYouAsked => 'You asked';
+  String get showroomYouAsked => 'Votre question';
 
   @override
   String get showroomNoReplyYet =>
-      'No reply yet. The showroom will answer soon.';
+      'Pas encore de réponse. Le showroom vous répondra bientôt.';
 
   @override
-  String get showroomRequested => 'Waiting for the showroom';
+  String get showroomRequested => 'En attente du showroom';
 
   @override
-  String get showroomCompleted => 'Done';
+  String get showroomCompleted => 'Terminé';
 
   @override
-  String get showroomReceived => 'Received';
+  String get showroomReceived => 'Reçue';
 
   @override
-  String get showroomContacted => 'In touch';
+  String get showroomContacted => 'En contact';
 
   @override
-  String get showroomOfferMade => 'Offer made';
+  String get showroomOfferMade => 'Offre faite';
 
   @override
-  String get showroomBought => 'Bought by the showroom';
+  String get showroomBought => 'Achetée par le showroom';
 
   @override
-  String get showroomDeclined => 'Declined';
+  String get showroomDeclined => 'Refusée';
 
   @override
-  String get showroomWaitingReply => 'Waiting for a reply';
+  String get showroomWaitingReply => 'En attente de réponse';
 
   @override
-  String get showroomAnswered => 'Answered';
+  String get showroomAnswered => 'Répondu';
 
   @override
-  String get showroomClosedInquiry => 'Closed';
+  String get showroomClosedInquiry => 'Clôturée';
 
   @override
-  String get showroomSellOff => 'Selling your car isn\'t offered';
+  String get showroomSellOff => 'Vente de voiture non proposée';
 
   @override
-  String get showroomSellSignIn => 'Sign in to offer your car to the showroom.';
+  String get showroomSellSignIn =>
+      'Connectez-vous pour proposer votre voiture au showroom.';
 
   @override
   String get showroomSellIntro =>
-      'Tell us about your car and add photos. The showroom looks at it and makes you an offer.';
+      'Décrivez votre voiture et ajoutez des photos. Le showroom l\'examine et vous fait une offre.';
 
   @override
-  String get showroomYourCar => 'Your car';
+  String get showroomYourCar => 'Votre voiture';
 
   @override
-  String get showroomRequired => 'Required';
+  String get showroomRequired => 'Obligatoire';
 
   @override
   String showroomYearRule(int year) {
-    return 'A year from 1950 to $year';
+    return 'Une année de 1950 à $year';
   }
 
   @override
-  String get showroomMileageKm => 'Mileage (km)';
+  String get showroomMileageKm => 'Kilométrage (km)';
 
   @override
-  String get showroomTrimOptional => 'Trim (optional)';
+  String get showroomTrimOptional => 'Finition (facultatif)';
 
   @override
-  String get showroomColourOptional => 'Colour (optional)';
+  String get showroomColourOptional => 'Couleur (facultatif)';
 
   @override
   String showroomPhotosCount(int count, int max) {
-    return 'Photos ($count of $max)';
+    return 'Photos ($count sur $max)';
   }
 
   @override
-  String get showroomAddPhoto => 'Add a photo';
+  String get showroomAddPhoto => 'Ajouter une photo';
 
   @override
-  String get showroomRemovePhoto => 'Remove photo';
+  String get showroomRemovePhoto => 'Retirer la photo';
 
   @override
   String get showroomPhotoType =>
-      'Choose a JPEG, PNG or WebP photo up to 8 MB.';
+      'Choisissez une photo JPEG, PNG ou WebP de 8 Mo maximum.';
 
   @override
-  String get showroomPriceAndContact => 'Price and contact';
+  String get showroomPriceAndContact => 'Prix et contact';
 
   @override
   String showroomAskingOptional(String currency) {
-    return 'Your price in $currency (optional)';
+    return 'Votre prix en $currency (facultatif)';
   }
 
   @override
   String get showroomAskingHelp =>
-      'Leave it empty to get the showroom\'s offer.';
+      'Laissez vide pour recevoir l\'offre du showroom.';
 
   @override
-  String get showroomNotesOptional => 'Anything else about the car (optional)';
+  String get showroomNotesOptional =>
+      'Autres infos sur la voiture (facultatif)';
 
   @override
   String showroomSendingPhotos(int index, int total) {
-    return 'Sending photo $index of $total';
+    return 'Envoi de la photo $index sur $total';
   }
 
   @override
-  String get showroomSendOffer => 'Send to the showroom';
+  String get showroomSendOffer => 'Envoyer au showroom';
 
   @override
   String get showroomOfferSent =>
-      'Sent. The showroom will get back to you with an offer.';
+      'Envoyé. Le showroom vous répondra avec une offre.';
 
   @override
-  String get showroomSavedSignIn => 'Sign in to save cars';
+  String get showroomSavedSignIn => 'Connectez-vous pour vos favoris';
 
   @override
   String get showroomSavedSignInMessage =>
-      'Saved cars stay on all your devices.';
+      'Vos voitures favorites restent sur tous vos appareils.';
 
   @override
-  String get showroomNoSaved => 'No saved cars yet';
+  String get showroomNoSaved => 'Aucune voiture en favori';
 
   @override
   String get showroomNoSavedMessage =>
-      'Tap the heart on a car to keep it here.';
+      'Touchez le cœur d\'une voiture pour la garder ici.';
 
   @override
-  String get showroomBrowseCars => 'Browse cars';
+  String get showroomBrowseCars => 'Voir les voitures';
 
   @override
   String get noNotificationsMessageShowroom =>
@@ -14110,7 +14196,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get showroomNotFound =>
-      'We couldn\'t find this. It may have been removed.';
+      'Introuvable. Ce contenu a peut-être été supprimé.';
 
   @override
   String get boutiquesTitle => 'Boutiques';
@@ -14131,7 +14217,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count produits',
-      one: '1 produit',
+      one: '$count produit',
       zero: 'Aucun produit',
     );
     return '$_temp0';
@@ -14296,6 +14382,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Plus que $count places',
       one: 'Plus qu\'une place',
+      zero: 'Plus de place',
     );
     return '$_temp0';
   }
@@ -14326,7 +14413,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Vous êtes dans le groupe avec $count articles',
-      one: 'Vous êtes dans le groupe avec 1 article',
+      one: 'Vous êtes dans le groupe avec $count article',
     );
     return '$_temp0';
   }
@@ -14520,40 +14607,40 @@ class AppLocalizationsFr extends AppLocalizations {
       'Il a peut-être été retiré. Jetez plutôt un œil à la boutique.';
 
   @override
-  String get roadTabNow => 'Now';
+  String get roadTabNow => 'En cours';
 
   @override
-  String get roadTabJobs => 'Jobs';
+  String get roadTabJobs => 'Courses';
 
   @override
-  String get roadTabDays => 'My days';
+  String get roadTabDays => 'Mes jours';
 
   @override
-  String get roadHeadingTo => 'You\'re heading to';
+  String get roadHeadingTo => 'Vous allez à';
 
   @override
-  String get roadPickUpFrom => 'Pick up from';
+  String get roadPickUpFrom => 'Retrait chez';
 
   @override
-  String get roadCollectCash => 'Collect in cash';
+  String get roadCollectCash => 'À encaisser en espèces';
 
   @override
-  String get roadNothingToCollect => 'Nothing to collect';
+  String get roadNothingToCollect => 'Rien à encaisser';
 
   @override
-  String get roadNewJobs => 'New jobs';
+  String get roadNewJobs => 'Nouvelles courses';
 
   @override
-  String get roadCashToday => 'Cash today';
+  String get roadCashToday => 'Espèces du jour';
 
   @override
-  String get roadDeliveredToday => 'Delivered today';
+  String get roadDeliveredToday => 'Livrées ce jour';
 
   @override
-  String get roadCashCollected => 'Cash collected';
+  String get roadCashCollected => 'Espèces encaissées';
 
   @override
-  String get roadDeliveries => 'Deliveries';
+  String get roadDeliveries => 'Livraisons';
 
   @override
   String get roadDistance => 'Distance';
@@ -14562,90 +14649,91 @@ class AppLocalizationsFr extends AppLocalizations {
   String get roadKm => 'km';
 
   @override
-  String get roadGoOnDuty => 'Go on duty';
+  String get roadGoOnDuty => 'Prendre mon service';
 
   @override
-  String get roadOffTitle => 'You\'re off duty';
+  String get roadOffTitle => 'Vous êtes hors service';
 
   @override
   String get roadOffMessage =>
-      'No new jobs are offered to you until you\'re back on.';
+      'Aucune course ne vous est proposée avant votre reprise.';
 
   @override
-  String get roadFreeTitle => 'The road is clear';
+  String get roadFreeTitle => 'La route est libre';
 
   @override
   String get roadFreeMessage =>
-      'You have no jobs right now. A new one shows here and you get a notification.';
+      'Aucune course en ce moment. La prochaine s\'affichera ici avec une notification.';
 
   @override
-  String get roadMine => 'With you';
+  String get roadMine => 'Avec vous';
 
   @override
   String get roadAssignedByCompany =>
-      'Your company gives you the jobs. They show here as soon as it does.';
+      'Votre société vous attribue les courses. Elles s\'affichent ici aussitôt.';
 
   @override
-  String get roadNoneWaiting => 'No job is waiting for a courier now.';
+  String get roadNoneWaiting => 'Aucune course n\'attend de livreur.';
 
   @override
-  String get roadGoOnToSee => 'Go on duty to see the jobs waiting.';
+  String get roadGoOnToSee =>
+      'Prenez votre service pour voir les courses en attente.';
 
   @override
-  String get roadTake => 'Take the job';
+  String get roadTake => 'Prendre la course';
 
   @override
-  String get roadSlidePickedUp => 'Slide once picked up';
+  String get roadSlidePickedUp => 'Glissez après le retrait';
 
   @override
-  String get roadSlideOnTheWay => 'Slide when you set off';
+  String get roadSlideOnTheWay => 'Glissez au départ';
 
   @override
-  String get roadSlideDelivered => 'Slide once delivered';
+  String get roadSlideDelivered => 'Glissez une fois livré';
 
   @override
-  String get roadCall => 'Call';
+  String get roadCall => 'Appeler';
 
   @override
-  String get roadDetails => 'Job details';
+  String get roadDetails => 'Détails de la course';
 
   @override
-  String get roadStages => 'What happened so far';
+  String get roadStages => 'Déroulé jusqu\'ici';
 
   @override
-  String get roadDone => 'Finished jobs';
+  String get roadDone => 'Courses terminées';
 
   @override
   String get roadNoneDone =>
-      'Your finished jobs show here, for the last 30 days.';
+      'Vos courses terminées des 30 derniers jours s\'affichent ici.';
 
   @override
-  String get roadPeriodToday => 'Today';
+  String get roadPeriodToday => 'Aujourd\'hui';
 
   @override
-  String get roadPeriodWeek => '7 days';
+  String get roadPeriodWeek => '7 jours';
 
   @override
-  String get roadPeriodMonth => '30 days';
+  String get roadPeriodMonth => '30 jours';
 
   @override
   String get roadCashNote =>
-      'What customers paid you in cash, for your company. It isn\'t your pay.';
+      'Les espèces payées par les clients, pour votre société. Ce n\'est pas votre paie.';
 
   @override
-  String get roadDeliveredTitle => 'Delivered';
+  String get roadDeliveredTitle => 'Livrée';
 
   @override
   String roadDeliveredCash(String amount) {
-    return 'You have $amount of your company\'s cash from this job.';
+    return 'Vous avez $amount en espèces de votre société pour cette course.';
   }
 
   @override
-  String get roadNext => 'Carry on';
+  String get roadNext => 'Continuer';
 
   @override
   String roadContactCompany(String company) {
-    return 'Contact $company';
+    return 'Contacter $company';
   }
 
   @override
@@ -14653,40 +14741,40 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count more jobs with you',
-      one: '1 more job with you',
+      other: '$count autres courses avec vous',
+      one: '$count autre course avec vous',
     );
     return '$_temp0';
   }
 
   @override
   String roadSince(String time) {
-    return 'Since $time';
+    return 'Depuis $time';
   }
 
   @override
-  String get roadMarkDelivered => 'Mark as delivered now?';
+  String get roadMarkDelivered => 'Marquer comme livrée ?';
 
   @override
   String get roadMarkDeliveredMessage =>
-      'The customer is told their parcel was delivered.';
+      'Le client est informé que son colis est livré.';
 
   @override
-  String get roadRecenter => 'Show the whole route';
+  String get roadRecenter => 'Voir tout l\'itinéraire';
 
   @override
-  String get roadSignInTitle => 'On the road with your companies';
+  String get roadSignInTitle => 'Sur la route avec vos sociétés';
 
   @override
-  String get roadPay => 'Your pay';
+  String get roadPay => 'Votre paie';
 
   @override
-  String get roadEarned => 'What you earned';
+  String get roadEarned => 'Vos gains';
 
   @override
-  String get roadEarnedToday => 'Earned today';
+  String get roadEarnedToday => 'Gagné aujourd\'hui';
 
   @override
   String get roadPayNote =>
-      'Your pay is counted by your company\'s rates, and your company pays it to you. The cash belongs to your company.';
+      'Votre paie est calculée aux tarifs de votre société, qui vous la verse. Les espèces appartiennent à votre société.';
 }

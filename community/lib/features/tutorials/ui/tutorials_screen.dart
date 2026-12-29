@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/providers.dart';
 import '../../../core/l10n.dart';
 import '../../../core/theme/tokens.dart';
 import '../../qa/data/qa_models.dart';
@@ -157,7 +158,7 @@ class TutorialsScreen extends ConsumerWidget {
                               ),
                             ),
                           ),
-                        for (final code in const ['en', 'ar', 'tr'])
+                        for (final code in contentLanguages)
                           _Choice(
                             label: languageName(code),
                             quiet: true,

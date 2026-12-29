@@ -29,8 +29,16 @@ final sharedPreferencesProvider = Provider<SharedPreferences>(
   (ref) => throw UnimplementedError('Overridden in main()'),
 );
 
-/// The three languages; English is the default, whatever the phone's.
-const supportedLanguages = ['en', 'ar', 'tr'];
+/// The four languages; English is the default, whatever the phone's.
+const supportedLanguages = ['en', 'ar', 'tr', 'fr'];
+
+/// The languages members write in, and of what the server says: the
+/// community has no French of its own (304), so a French app asks for and
+/// writes in English until the member picks another.
+const contentLanguages = ['en', 'ar', 'tr'];
+
+String contentLanguage(String code) =>
+    contentLanguages.contains(code) ? code : 'en';
 
 /// The language picked (on the welcome screen or in Settings), English
 /// until then.

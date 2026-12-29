@@ -35,6 +35,7 @@ import { accountDeletionUrl } from "@/lib/publishing/readiness";
 import { downloadPageBrand } from "@/lib/agencies/address";
 import { agencyAddressDomain, appUrl } from "@/lib/env";
 import { localePath } from "@/i18n/paths";
+import { dashboardLang } from "@/lib/i18n/customer-lang";
 import { ScreenGallery } from "./gallery";
 import { SendLinkForm } from "./send-form";
 
@@ -78,7 +79,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       canonical,
       ...(langs.length > 1 ? { languages: { ...Object.fromEntries(langs.map((l) => [l, `${urls.page}?lang=${l}`])), "x-default": urls.page } } : {}),
     },
-    openGraph: { type: "website", url: canonical, siteName: texts.name, title, description, images, locale: { en: "en_US", ar: "ar_EG", tr: "tr_TR" }[lang] },
+    openGraph: { type: "website", url: canonical, siteName: texts.name, title, description, images, locale: { en: "en_US", ar: "ar_EG", tr: "tr_TR", fr: "fr_FR" }[lang] },
     twitter: { card: "summary", title, description, ...(icon ? { images: [icon] } : {}) },
     robots: { index: true, follow: true },
     // App Store's own banner on an iPhone's Safari, when the App Store link names the app.
@@ -221,7 +222,7 @@ export default async function DownloadPage(props: Props) {
   const privacy = app.privacyUrl && /^https?:\/\//i.test(app.privacyUrl) ? app.privacyUrl : null;
   const support = app.supportEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(app.supportEmail) ? app.supportEmail : null;
   // 92.9b "Made with" the agency (its address, if it has one) for its clients' apps.
-  const yallapp = brand ? (brand.address ? `https://${brand.address}` : null) : `${COMPANY.website}${localePath(lang, "/")}`.replace(/\/$/, "");
+  const yallapp = brand ? (brand.address ? `https://${brand.address}` : null) : `${COMPANY.website}${localePath(dashboardLang(lang), "/")}`.replace(/\/$/, "");
   const [madeBefore, madeAfter] = words.madeWithAround;
   // The sections' numbers follow the ones the page shows.
   const gallery = shots.length > 1;

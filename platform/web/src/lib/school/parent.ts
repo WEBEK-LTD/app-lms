@@ -1,4 +1,4 @@
-import type { Lang } from "@/i18n/config";
+import type { CustomerLang } from "../i18n/customer-lang";
 import { addDays, isDate, utcToLocal } from "../bookings/time";
 import type { DataStore } from "../data/store";
 import type { App, HostedUser, SchoolClass, SchoolExcuse, SchoolExcuseStatus, SchoolFileRef, SchoolPerson, SchoolPickup, SchoolPickupNote, SchoolPickupPerson, SchoolSlip, SchoolSlipAnswer, SchoolSlipAudience, SchoolSlipInput } from "../data/types";
@@ -189,16 +189,18 @@ export function parseSlipForm(form: Record<string, string>, classes: readonly Pi
   return { ok: true, value: { title, details: details || null, dueOn, feeNote: feeNote || null, ...audience } };
 }
 
-const SLIP: Record<Lang, (title: string, due: string) => Words> = {
+const SLIP: Record<CustomerLang, (title: string, due: string) => Words> = {
   en: (title, due) => ({ title: "A permission slip to sign", body: `${title}: answer yes or no by ${due}.` }),
   ar: (title, due) => ({ title: "إذن موافقة للتوقيع", body: `${title}: أجب بنعم أو لا قبل ${due}.` }),
   tr: (title, due) => ({ title: "İmzalanacak bir izin formu", body: `${title}: ${due} tarihine kadar evet ya da hayır deyin.` }),
+  fr: (title, due) => ({ title: "Autorisation à signer", body: `${title} : répondez oui ou non avant le ${due}.` }),
 };
 
-const SLIP_REMINDER: Record<Lang, (title: string) => Words> = {
+const SLIP_REMINDER: Record<CustomerLang, (title: string) => Words> = {
   en: (title) => ({ title: "A permission slip is due tomorrow", body: `${title}: you haven't answered yet.` }),
   ar: (title) => ({ title: "موعد إذن الموافقة غدًا", body: `${title}: لم تُجب بعد.` }),
   tr: (title) => ({ title: "İzin formunun son günü yarın", body: `${title}: henüz yanıt vermediniz.` }),
+  fr: (title) => ({ title: "Autorisation à rendre demain", body: `${title} : vous n'avez pas encore répondu.` }),
 };
 
 /** The accounts of the parents of some students, each once. */
@@ -275,16 +277,18 @@ export function excuseJson(excuse: SchoolExcuse, platformUrl: string, student?: 
 /** "Excused: a fever" for the register's note of an excused day. */
 export const excusedNote = (excuse: Pick<SchoolExcuse, "reason">) => `Excused: ${excuse.reason}`.slice(0, 300);
 
-const EXCUSE: Record<"accepted" | "declined", Record<Lang, (name: string, from: string, to: string) => Words>> = {
+const EXCUSE: Record<"accepted" | "declined", Record<CustomerLang, (name: string, from: string, to: string) => Words>> = {
   accepted: {
     en: (name, from, to) => ({ title: "Absence excused", body: from === to ? `The school accepted ${name}'s excuse for ${from}.` : `The school accepted ${name}'s excuse from ${from} to ${to}.` }),
     ar: (name, from, to) => ({ title: "قُبل عذر الغياب", body: from === to ? `قبلت المدرسة عذر ${name} عن يوم ${from}.` : `قبلت المدرسة عذر ${name} من ${from} إلى ${to}.` }),
     tr: (name, from, to) => ({ title: "Devamsızlık mazereti kabul edildi", body: from === to ? `Okul ${name} için ${from} mazeretini kabul etti.` : `Okul ${name} için ${from} – ${to} mazeretini kabul etti.` }),
+    fr: (name, from, to) => ({ title: "Absence justifiée", body: from === to ? `L'école a accepté le justificatif de ${name} pour le ${from}.` : `L'école a accepté le justificatif de ${name} du ${from} au ${to}.` }),
   },
   declined: {
     en: (name) => ({ title: "Excuse not accepted", body: `The school didn't accept ${name}'s excuse. See its note in the app.` }),
     ar: (name) => ({ title: "لم يُقبل العذر", body: `لم تقبل المدرسة عذر ${name}. اطّلع على ملاحظتها في التطبيق.` }),
     tr: (name) => ({ title: "Mazeret kabul edilmedi", body: `Okul ${name} için gönderilen mazereti kabul etmedi. Okulun notu uygulamada.` }),
+    fr: (name) => ({ title: "Justificatif refusé", body: `L'école n'a pas accepté le justificatif de ${name}. Voyez sa note dans l'appli.` }),
   },
 };
 

@@ -1,4 +1,4 @@
-import type { Lang } from "@/i18n/config";
+import type { CustomerLang } from "../i18n/customer-lang";
 import { formatDate } from "@/i18n/format";
 import { addDays, dayOf, daysBetween, isDay } from "../analytics/days";
 import type { DataStore } from "../data/store";
@@ -6,7 +6,7 @@ import type { App, Membership } from "../data/types";
 import { NOTIFICATION_BODY_MAX, NOTIFICATION_TITLE_MAX } from "../hosted/notify";
 import { pushTarget, sendPush, type ServiceAccount } from "../hosted/push";
 import { membershipActive, membershipFreezeSet, membershipFrozen } from "./memberships";
-import { appLang } from "./reschedule";
+import { appCustomerLang as appLang } from "./reschedule";
 import { bookingSetup } from "./setup";
 import { localToUtc, utcToLocal } from "./time";
 
@@ -67,12 +67,14 @@ export interface FreezeNotify {
 }
 
 /** What the member reads when a freeze cancels a class they booked, in the app's language. */
-export function freezeReleasedMessage(lang: Lang, className: string, when: string): { title: string; body: string } {
+export function freezeReleasedMessage(lang: CustomerLang, className: string, when: string): { title: string; body: string } {
   switch (lang) {
     case "ar":
       return { title: "أُلغي حجز حصتك", body: `${className}، ${when}: عضويتك مجمّدة في ذلك اليوم، فأُعيد مكانك وأي رصيد حصص استُخدم له.` };
     case "tr":
       return { title: "Ders rezervasyonunuz iptal edildi", body: `${className}, ${when}: üyeliğiniz o gün dondurulmuş olduğundan yeriniz ve kullandığı ders hakkı geri verildi.` };
+    case "fr":
+      return { title: "Réservation de cours annulée", body: `${className}, ${when} : votre abonnement est suspendu ce jour-là. Votre place vous est rendue, ainsi que tout crédit utilisé.` };
     default:
       return { title: "Your class booking is cancelled", body: `${className} on ${when}: your membership is frozen that day, so your spot was given back, with any class credit it used.` };
   }
