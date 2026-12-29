@@ -51,6 +51,24 @@ class Fastlane(unittest.TestCase):
         """
         return ruby(fakes + part + "\nstates = JSON.parse(ARGV[0]); app = App.new(states)\nafter = take_back_from_review(app, states)\nputs JSON.generate([after, $done])", json.dumps(states))
 
+    def helpers(self, code, *args):
+        part = FASTFILE[FASTFILE.index("# 308 Whether the version's page was filled"):FASTFILE.index("# 308 The version to take back")]
+        return ruby("require 'ostruct'\n" + part + "\n" + code, *args)
+
+    def test_the_page_is_ready_only_with_this_build(self):
+        code = """
+        edit = ->(v, b) { OpenStruct.new(version_string: v, build: b && OpenStruct.new(version: b)) }
+        puts JSON.generate([edit.('1.0.9', '231'), edit.('1.0.9', '221'), edit.('1.0.8', '231'), edit.('1.0.9', nil), nil].map { |e| app_store_page_ready?(e, '1.0.9', '231') })
+        """
+        self.assertEqual(self.helpers(code), [True, False, False, False, False])
+
+    def test_a_version_without_a_demo_account_is_not_sent(self):
+        code = """
+        full = { contact_first_name: 'A', contact_last_name: 'B', contact_phone: '1', contact_email: 'a@b.c', demo_account_name: 'secret-name', demo_account_required: true }
+        puts JSON.generate([full, full.merge(demo_account_name: ''), full.merge(demo_account_required: false), full.merge(contact_phone: nil)].map { |d| app_review_missing(OpenStruct.new(d)) } + [app_review_missing(nil)])
+        """
+        self.assertEqual(self.helpers(code), [[], ["demo account"], ["demo account"], ["contact phone"], ["contact and demo account"]])
+
     def test_only_a_version_still_waiting_is_taken_back(self):
         after, done = self.taken_back([["1.0.8", "WAITING_FOR_REVIEW"], ["1.0.7", "READY_FOR_DISTRIBUTION"]])
         self.assertEqual(done, ["cancel"])

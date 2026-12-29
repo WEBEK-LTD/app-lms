@@ -235,6 +235,23 @@ def app_store_listing_kept(states, testflight_only)
   version && "Version #{version} is with App Review (#{state}): its listing and build stay as they are. The new build is on TestFlight. Run this again once Apple has answered."
 end
 
+# 308 Whether the version's page was filled by the release that uploaded this build: that one
+# chooses the build last, after the texts and the screenshots.
+def app_store_page_ready?(edit, version, build)
+  !edit.nil? && edit.version_string == version.to_s && edit.build&.version.to_s == build.to_s
+end
+
+# 308 What App Review's details lack, by name (never their values: the logs are public).
+def app_review_missing(detail)
+  return ["contact and demo account"] if detail.nil?
+  missing = []
+  missing << "contact name" if detail.contact_first_name.to_s.empty? || detail.contact_last_name.to_s.empty?
+  missing << "contact phone" if detail.contact_phone.to_s.empty?
+  missing << "contact email" if detail.contact_email.to_s.empty?
+  missing << "demo account" if detail.demo_account_name.to_s.empty? || detail.demo_account_required == false
+  missing
+end
+
 # 308 The version to take back from App Review's queue, or nil. Only one still waiting: a version
 # Apple is reading, or has said yes to, is left to finish.
 def waiting_for_review(states)
@@ -709,7 +726,7 @@ platform :ios do
 
   # 65 The App Store listing of Yallapp Business: texts, screenshots, age rating, App Review's
   # details, and the build chosen for the version. Submits for review only with submit:true
-  # (the release workflow's `submit` input, off by default): otherwise that stays a click in
+  # (308 the release workflow's `send_build`): otherwise that stays a click in
   # App Store Connect. What's new is sent only once a version is live (Apple refuses it on
   # the first one). App Review's details only with the demo account: without it deliver would
   # mark the demo account as not needed.
@@ -762,6 +779,18 @@ platform :ios do
       end
     end
 
+    # 308 Sending: what App Review can't do without is there first, and the screenshots the
+    # build's own release put on the page aren't uploaded again (Apple takes up to half an hour).
+    page_ready = false
+    if submit
+      edit = app.get_edit_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
+      page_ready = app_store_page_ready?(edit, options[:version], options[:build])
+      unless review
+        missing = app_review_missing(edit&.version_string == options[:version] ? edit.fetch_app_store_review_detail : nil)
+        UI.user_error!("App Review's details for version #{options[:version]} have no #{missing.join(", ")}: fill them in App Store Connect › the version › App Review Information, then run this again.") unless missing.empty?
+      end
+    end
+
     deliver(
       api_key: api_key,
       app_identifier: app_id,
@@ -769,7 +798,8 @@ platform :ios do
       app_version: options[:version],
       metadata_path: File.join(store, "metadata"),
       screenshots_path: File.join(store, "screenshots"),
-      overwrite_screenshots: true,
+      overwrite_screenshots: !page_ready,
+      skip_screenshots: page_ready,
       skip_binary_upload: true,
       skip_app_version_update: false,
       release_notes: release_notes,

@@ -6329,11 +6329,14 @@ has it with no new build.
 
 The owner (29 December): "جهز نسخة 1.0.9 للآيفون بكل الجديد", then "ابعته
 للمراجعة على جوجل وابل". Google Play has 1.0.8 (build 221) for everyone; the
-App Store's 1.0.8 is an older build, without 305 to 307.
+App Store's 1.0.8 is an older build, without 305 to 307 (Apple approved it
+the same day, so nothing had to be taken back).
 
 | | Step | Checks |
 |---|---|---|
 | [x] | 308.1 The version 1.0.9 and its texts for both stores: the order in full, printing, the gift cards, the ring, and the app's 13 languages (the descriptions said three) | `test_business_store.py` |
 | [x] | 308.2 The release workflow sends a build that is already in testing for review, without building it again: Google Play's production, and App Review with the version's page. Off unless its number is given | `test_send_for_review.py` |
 | [x] | 308.3 A version still waiting for App Review stops it, or is taken back when asked; one Apple is reading is left to finish | `test_send_for_review.py` |
-| [ ] | 308.4 The runs: TestFlight, internal testing (from `main`), then the sending | the runs |
+| [x] | 308.4 Before it sends, App Review's contact and demo account are there; the screenshots the build's own release uploaded aren't sent again | `test_send_for_review.py` |
+| [x] | 308.5 TestFlight and the App Store's page: 1.0.9, build 231 | run 52497279974 |
+| [ ] | 308.6 Google Play: internal testing (from `main`), then the sending | the runs |
