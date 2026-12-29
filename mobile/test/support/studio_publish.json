@@ -186,8 +186,8 @@
      "native_name": "Deutsch",
      "direction": "ltr",
      "strings": {
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/de?v=148319c10a70bc7e",
-      "version": "148319c10a70bc7e"
+      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/de?v=0de116b36821e632",
+      "version": "0de116b36821e632"
      }
     },
     {
@@ -275,9 +275,9 @@
  },
  "first": {
   "en": {
-   "etag": "\"2026-11-18T10:00:00Z.1~f75f43589~edcf9a7e5500~t31a5d6f6~l1.c146f4edc8a\"",
+   "etag": "\"2026-11-18T10:00:00Z.1~f75f43589~edcf9a7e5500~t0bd743cd~l1.c146f4edc8a\"",
    "navigation": {
-    "version": "2026-11-18T10:00:00Z.1~f75f43589~edcf9a7e5500~t31a5d6f6~l1.c146f4edc8a",
+    "version": "2026-11-18T10:00:00Z.1~f75f43589~edcf9a7e5500~t0bd743cd~l1.c146f4edc8a",
     "tabs": [
      {
       "id": "home",
@@ -2406,9 +2406,9 @@
    }
   },
   "ar": {
-   "etag": "\"2026-11-18T10:00:00Z.1~f75f43589~edcf9a7e5500~t31a5d6f6~l1.ar.c146f4edc8a\"",
+   "etag": "\"2026-11-18T10:00:00Z.1~f75f43589~edcf9a7e5500~t0bd743cd~l1.ar.c146f4edc8a\"",
    "navigation": {
-    "version": "2026-11-18T10:00:00Z.1~f75f43589~edcf9a7e5500~t31a5d6f6~l1.ar.c146f4edc8a",
+    "version": "2026-11-18T10:00:00Z.1~f75f43589~edcf9a7e5500~t0bd743cd~l1.ar.c146f4edc8a",
     "tabs": [
      {
       "id": "home",
@@ -4539,9 +4539,9 @@
  },
  "second": {
   "en": {
-   "etag": "\"2026-11-18T10:05:00Z.2~f0fb01edb~2b8030fef99f~t31a5d6f6~l1.c146f4edc8a\"",
+   "etag": "\"2026-11-18T10:05:00Z.2~f0fb01edb~2b8030fef99f~t0bd743cd~l1.c146f4edc8a\"",
    "navigation": {
-    "version": "2026-11-18T10:05:00Z.2~f0fb01edb~2b8030fef99f~t31a5d6f6~l1.c146f4edc8a",
+    "version": "2026-11-18T10:05:00Z.2~f0fb01edb~2b8030fef99f~t0bd743cd~l1.c146f4edc8a",
     "tabs": [
      {
       "id": "home",
