@@ -712,7 +712,9 @@ never in a chat or an issue.
       to testing tracks**, **Manage testing tracks and edit tester lists**
       and **Edit store listing, pricing & distribution** (nothing at account
       level, no production release) › Invite. Google can take a few hours to
-      let a new account in.
+      let a new account in. To send releases for review from the workflow
+      (**send_build**, 308), tick **Release to production, exclude devices,
+      and use Play App Signing** for the app too.
 - [ ] Check it before any release: Actions › Yallapp Business release › Run
       workflow › tick **play_check**. It builds and uploads nothing: it signs
       in and opens the app on Google Play. Before the first App Bundle was
@@ -838,6 +840,12 @@ never in a chat or an issue.
       Promote release › Production › review and roll out.
 - [ ] App Store: App Store Connect › Yallapp Business › the version (the
       build is already chosen) › Add for Review › Submit to App Review.
+- [ ] Or both from Actions (308): Yallapp Business release › Run workflow ›
+      **send_build** with the build's number, like 231. It builds nothing.
+      Google Play: production for everyone once Google approves it. App
+      Store: App Review, then **Release This Version** by hand. A version
+      still waiting for App Review stops it, unless **replace_review** is
+      ticked: that one is taken back and this one goes in its place.
 - [ ] Before the first submission, on a real Android phone and an iPhone:
       sign in, the fingerprint or face lock, a push for a test order opening
       the order, a ticket scanned at the door, a phone video uploaded to
