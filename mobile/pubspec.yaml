@@ -104,7 +104,7 @@ flutter:
     - family: Readex Pro
       fonts:
         - asset: assets/fonts/readexpro/ReadexPro-Variable.ttf
-    # 302 Yallapp Courier's Arabic (its screens only).
+    # 302 Yallapp Courier's Arabic, and 307 Urdu in every app.
     - family: Noto Kufi Arabic
       fonts:
         - asset: assets/fonts/notokufiarabic/NotoKufiArabic-Variable.ttf

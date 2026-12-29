@@ -1,7 +1,7 @@
 import type { MoreWords } from "../index";
 
 /** Changes with the words below (scripts/more-version.mjs). */
-export const VERSION = "e4428a83";
+export const VERSION = "225a7635";
 
 export const words = (): MoreWords => ({
   pages: {
@@ -4599,7 +4599,7 @@ export const words = (): MoreWords => ({
     "Installed where installation is free.": "جہاں انسٹالیشن مفت ہے وہاں نصب۔",
     Zamalek: "زمالک",
     Tahrir: "تحریر",
-    "from E£": "E£ سے شروع",
+    "from E£": "از E£‎",
     "Garden City": "گارڈن سٹی",
     "Where to,\n{name}?": "کہاں جانا ہے،\n{name}؟",
     "E£": "E£",

@@ -104,6 +104,7 @@ String lineLabel(BuildContext context, TravelLine line) {
 /// "12 – 16 Jun" for two days, with the second month only when it differs.
 String dayRange(DateTime? from, DateTime? to) {
   if (from == null || to == null) return '';
+  if (monthFirst) return '${dayMonth(from)} – ${dayMonth(to)}';
   final first = from.month == to.month
       ? '${from.day}'
       : shortDate(from).replaceAll(RegExp(r' \d{4}$'), '');

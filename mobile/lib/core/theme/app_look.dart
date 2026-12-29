@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../api/models/models.dart';
 import '../config/build_config_data.dart';
 import '../gate/app_gate.dart';
+import '../l10n/language.dart';
 import '../providers.dart';
 import '../storage/local_settings.dart';
 import 'app_theme.dart';
@@ -32,11 +33,13 @@ class AppLook {
     this.lightLink,
   });
 
-  /// [ready]: the free fonts on the phone now (`remoteFontsProvider`).
+  /// [ready]: the free fonts on the phone now (`remoteFontsProvider`);
+  /// [language]: the app's, for its letters.
   factory AppLook.resolve(
     BuildConfigData build,
     AppConfig? config, {
     Set<String> ready = const {},
+    String? language,
   }) {
     final appearance = config?.appearance;
     final template = appearance?.template ?? build.template;
@@ -56,7 +59,11 @@ class AppLook {
           : remoteFont != null && bundledFonts.contains(remoteFont)
           ? remoteFont
           : resolveFont(build.font, template),
-      fallback: usable(arabic) ? [arabic!, ...fontFallback] : fontFallback,
+      fallback: [
+        if (language == 'ur') urduFont,
+        if (usable(arabic)) arabic!,
+        ...fontFallback,
+      ],
       // 97.3 The Figma look's main color first.
       primary:
           parseHexColor(appearance?.primaryColor) ??
@@ -157,5 +164,10 @@ final appLookProvider = Provider<AppLook>((ref) {
       }
     });
   }
-  return AppLook.resolve(build, config, ready: ref.watch(remoteFontsProvider));
+  return AppLook.resolve(
+    build,
+    config,
+    ready: ref.watch(remoteFontsProvider),
+    language: ref.watch(appLanguageProvider),
+  );
 });

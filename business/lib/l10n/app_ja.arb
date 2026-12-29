@@ -390,7 +390,7 @@
   "planEnded": "{date}に終了",
   "nextPlan": "{plan}は{date}に開始",
   "manageOnWebsiteText": "更新、プラン変更、ストレージ追加はyallapp.com.trで行います。",
-  "goodMorning": "おはようございます、{name}さん",
+  "goodMorning": "おはよう、{name}さん",
   "goodAfternoon": "こんにちは、{name}さん",
   "goodEvening": "こんばんは、{name}さん",
   "switchAppLabel": "{name}。アプリを切り替え",

@@ -1,7 +1,7 @@
 import type { MoreWords } from "../index";
 
 /** Changes with the words below (scripts/more-version.mjs). */
-export const VERSION = "628ce117";
+export const VERSION = "004cfc1c";
 
 export const words = (): MoreWords => ({
   pages: {
@@ -4599,7 +4599,7 @@ export const words = (): MoreWords => ({
     "Installed where installation is free.": "무료 설치 상품은 설치까지.",
     Zamalek: "자말렉",
     Tahrir: "타흐리르",
-    "from E£": "E£부터",
+    "from E£": "최저 E£",
     "Garden City": "가든 시티",
     "Where to,\n{name}?": "{name}님,\n어디로 갈까요?",
     "E£": "E£",

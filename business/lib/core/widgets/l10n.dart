@@ -42,6 +42,44 @@ extension L10nContext on BuildContext {
   String get lang => Localizations.localeOf(this).languageCode;
 }
 
+/// 307 [pattern] in the order the language writes a date: the month before
+/// the day in Chinese, Japanese and Korean ("10月12日"), "12. Oktober" in
+/// German, "12 de octubre" in Spanish, a month on its own in the nominative
+/// in Russian and Ukrainian ("Октябрь 2026"). Other languages keep it.
+String datePattern(String pattern, String locale) {
+  final language = locale.split(RegExp('[_-]')).first;
+  switch (language) {
+    case 'zh' || 'ja' || 'ko':
+      final korean = language == 'ko';
+      final day = korean ? 'M월 d일' : 'M月d日';
+      final year = korean ? 'y년 ' : 'y年';
+      final weekday = language == 'zh' ? ' EEE' : ' (EEE)';
+      return switch (pattern) {
+        'd MMM' || 'd MMMM' => day,
+        'd MMM y' || 'd MMMM y' => '$year$day',
+        'EEE d MMM' => '$day$weekday',
+        'EEEE d MMMM' || 'EEEE, d MMMM' => '$day EEEE',
+        'd MMM, HH:mm' => '$day HH:mm',
+        'MMMM y' => korean ? 'y년 M월' : 'y年M月',
+        _ => pattern,
+      };
+    case 'de':
+      return pattern.replaceFirst('d MMM', 'd. MMM');
+    case 'es':
+      return pattern
+          .replaceFirst('d MMMM', "d 'de' MMMM")
+          .replaceFirst('MMMM y', "MMMM 'de' y");
+    case 'ru' || 'uk':
+      return switch (pattern) {
+        'MMMM' => 'LLLL',
+        'MMMM y' => 'LLLL y',
+        _ => pattern,
+      };
+    default:
+      return pattern;
+  }
+}
+
 /// 59 Dates and times in the person's language.
 extension Dates on BuildContext {
   String date(DateTime t) => DateFormat.yMMMd(lang).format(t.toLocal());

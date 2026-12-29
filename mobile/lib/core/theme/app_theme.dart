@@ -30,6 +30,10 @@ const codeFontFamily = 'JetBrains Mono';
 /// instead of the system's Arabic font.
 const fontFallback = ['Readex Pro'];
 
+/// 307 The same for an app in Urdu, first: Readex Pro has none of Urdu's own
+/// letters (ک, ہ, ے, ٹ …), and a word drawn from two fonts comes apart.
+const urduFont = 'Noto Kufi Arabic';
+
 /// Status bar icons that read on [background], over a transparent bar.
 SystemUiOverlayStyle overlayStyleOn(Color background) =>
     (background.computeLuminance() > 0.4

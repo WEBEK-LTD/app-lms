@@ -6818,13 +6818,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get checkinCardTitle => '오늘의 학교';
 
   @override
-  String get checkinStateNotYet => '아직 출근 전';
+  String get checkinStateNotYet => '아직 도착 전';
 
   @override
-  String get checkinStateIn => '출근함';
+  String get checkinStateIn => '도착함';
 
   @override
-  String get checkinStateLeft => '퇴근함';
+  String get checkinStateLeft => '나감';
 
   @override
   String get checkinStateAbsent => '결석';
@@ -6840,12 +6840,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String checkinInAt(String time) {
-    return '출근 $time';
+    return '도착 $time';
   }
 
   @override
   String checkinOutAt(String time) {
-    return '퇴근 $time';
+    return '나감 $time';
   }
 
   @override

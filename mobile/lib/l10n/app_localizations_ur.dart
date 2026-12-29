@@ -11747,7 +11747,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get studioTripTransfer => 'ٹرانسفر';
 
   @override
-  String get studioTripPass => 'بورڈنگ پاس';
+  String get studioTripPass => 'بورڈنگ';
 
   @override
   String get studioMinutesShort => 'منٹ';

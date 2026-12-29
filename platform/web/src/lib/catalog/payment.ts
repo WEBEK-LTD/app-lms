@@ -32,7 +32,6 @@ import { offerLabel, providerLineCents } from "./offers";
 import { formatCents } from "./money";
 import { getDashT } from "@/i18n/dashboard";
 import { formatDate } from "@/i18n/format";
-import type { Lang } from "@/i18n/config";
 import { CUSTOMER_LANGS, dashboardLang, type CustomerLang } from "../i18n/customer-lang";
 import { everyLang } from "../i18n/every-lang";
 import { sumFor } from "../i18n/sums";

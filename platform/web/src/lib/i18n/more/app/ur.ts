@@ -3113,7 +3113,7 @@ export const strings = (): Record<string, string> => ({
   studioTripDaysTo: "{count, plural, one{دن، {city} جانے میں} other{دن، {city} جانے میں}}",
   studioTripStay: "{hotel} میں {nights}",
   studioTripTransfer: "ٹرانسفر",
-  studioTripPass: "بورڈنگ پاس",
+  studioTripPass: "بورڈنگ",
   studioMinutesShort: "منٹ",
   studioTaxiNearestFree: "قریب ترین خالی ٹیکسی",
   studioTaxisAroundLive: "{count, plural, one{آپ کے آس پاس {count} ٹیکسی، لائیو} other{آپ کے آس پاس {count} ٹیکسیاں، لائیو}}",

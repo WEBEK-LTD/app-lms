@@ -5,6 +5,7 @@ import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../../core/api/models/models.dart';
 import '../../../../core/auth/auth_controller.dart';
+import '../../../../core/format/dates.dart' show datePattern;
 import '../../../../core/gate/app_gate.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/providers.dart';
@@ -253,7 +254,10 @@ class StudioPremiumHeader extends ConsumerWidget {
             : title,
         subtitle: style == ChromeHeaderStyle.masthead
             ? DateFormat(
-                'EEEE d MMMM',
+                datePattern(
+                  'EEEE d MMMM',
+                  Localizations.localeOf(context).languageCode,
+                ),
                 Localizations.localeOf(context).languageCode,
               ).format(ref.watch(pageClockProvider)())
             : header.subtitle,

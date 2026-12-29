@@ -6820,13 +6820,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get checkinCardTitle => '今日の勤務';
 
   @override
-  String get checkinStateNotYet => '未出勤';
+  String get checkinStateNotYet => '未到着';
 
   @override
-  String get checkinStateIn => '出勤済み';
+  String get checkinStateIn => '到着済み';
 
   @override
-  String get checkinStateLeft => '退勤済み';
+  String get checkinStateLeft => '退出済み';
 
   @override
   String get checkinStateAbsent => '欠席';
@@ -6842,12 +6842,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String checkinInAt(String time) {
-    return '出勤 $time';
+    return '到着 $time';
   }
 
   @override
   String checkinOutAt(String time) {
-    return '退勤 $time';
+    return '退出 $time';
   }
 
   @override
@@ -9340,7 +9340,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String studioGreetingMorning(String name) {
-    return 'おはようございます、$nameさん';
+    return 'おはよう、$nameさん';
   }
 
   @override
@@ -12731,7 +12731,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String mastheadMorning(String name) {
-    return 'おはようございます、$nameさん';
+    return 'おはよう、$nameさん';
   }
 
   @override

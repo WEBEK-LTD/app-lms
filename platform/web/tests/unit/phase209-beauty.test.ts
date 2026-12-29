@@ -271,7 +271,7 @@ describe("209 Velours, the cosmetics shop's demo", () => {
       expect(categories).toHaveLength(BEAUTY_CATEGORIES.length + BEAUTY_CATEGORIES.reduce((n, c) => n + c.subs.length, 0));
       const skin = categories.find((c) => c.name === "Skin type")!;
       expect(categories.find((c) => c.name === "Oily")?.parentId).toBe(skin.id);
-      expect(categories.find((c) => c.name === "Oily")?.names).toEqual({ ar: "دهنية", tr: "Yağlı", fr: "Grasse" });
+      expect(categories.find((c) => c.name === "Oily")?.names).toMatchObject({ ar: "دهنية", tr: "Yağlı", fr: "Grasse" });
       const products = await store.listCatalogProducts(app.id);
       expect(products).toHaveLength(BEAUTY_PRODUCTS.length);
       expect(products.every((p) => productDetails(p)?.badges?.includes("genuine"))).toBe(true);

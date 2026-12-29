@@ -32,6 +32,7 @@ import { studioSourcesFor } from "@/lib/studio/section";
 import { startLayout } from "@/lib/studio/start";
 import { allNodes } from "@/lib/studio/tree";
 import { appWords } from "@/lib/studio/app-words";
+import { MORE_LANGS } from "@/lib/i18n/more/languages";
 
 /**
  * 131.20–131.27 Leqaa (لقاء), the flower shop: a Studio demo of the store
@@ -274,7 +275,7 @@ describe("131.20 the demo app is look A", () => {
     expect(nodes.find((n) => n.text === DEMO_FACTS.flowers!.lqCutoff!.en)?.translations?.ar?.text).toBe(DEMO_FACTS.flowers!.lqCutoff!.ar);
     expect(texts(demo.pages[0]!.studio!).join(" ")).not.toContain("[your cut-off time]");
     expect(demo.appearance).toMatchObject({ secondary_color: "#C89B6D", font: "DM Sans" });
-    expect(demo.languages?.available).toEqual(["en", "ar", "tr", "fr"]);
+    expect(demo.languages?.available).toEqual(["en", "ar", "tr", "fr", ...MORE_LANGS]);
   });
 
   it("is the project the app's pictures of its guide draw (mobile/test/support/leqaa_demo.json)", async () => {
