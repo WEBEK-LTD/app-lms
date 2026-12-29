@@ -41,8 +41,9 @@ on:
 permissions:
   contents: read
 
+# 308 An iPhone run of its own can wait long for a Mac: it doesn't hold Google Play's.
 concurrency:
-  group: business-release
+  group: ${{ inputs.stores == 'ios' && 'business-release-ios' || 'business-release' }}
   cancel-in-progress: false
 
 env:
