@@ -108,11 +108,18 @@ website uses (`the_content`: blocks, shortcodes, oEmbeds), then:
 Width always matches the content width. Height, in order of preference:
 
 1. measured from the embedded page when it is on the same site;
-2. reported by the embedded page through `postMessage` (iframe-resizer style);
+2. reported by the embedded page through `postMessage` (iframe-resizer
+   style), capped to the visible screen (309): the page still scrolls inside
+   its frame, as an exam that says its height before its answers are drawn
+   would otherwise be cut there;
 3. the provider's aspect ratio (16:9 for YouTube and Vimeo);
 4. the height set in the lesson, capped to the visible screen, with a
    full-screen button;
 5. otherwise, the visible screen height.
+
+The visible screen is the area between the lesson's bars (309: measured in
+the premium and Studio lessons), less the frame's name and the lesson's foot,
+so a strip of the lesson stays in reach to scroll it by.
 
 Height is measured again on rotation and when the keyboard opens. Pages that
 refuse to be framed show an "Open" card that opens them full screen.
