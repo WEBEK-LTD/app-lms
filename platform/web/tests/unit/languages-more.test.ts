@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, matchesGlob } from "node:path";
 import { describe, expect, it } from "vitest";
 import { BUILT_IN_LANGUAGES } from "@/lib/i18n/locales";
 import { APP_STRINGS, builtInString } from "@/lib/i18n/app-strings";
@@ -23,6 +23,7 @@ import { payMessage, payWords } from "@/lib/catalog/pay-words";
 import { appCodeEmail } from "@/lib/email/app-user-emails";
 import { autoText } from "@/lib/hosted/auto-notifications";
 import { deliveryDayLabel } from "@/lib/selling/delivery";
+import nextConfig from "../../next.config";
 import savedVersions from "@/lib/i18n/more/versions.json";
 import { SENSES } from "@/lib/i18n/builtin/senses";
 import { withServedScreens } from "@/lib/pages/served-words";
@@ -166,5 +167,10 @@ describe("307 words made from the English", () => {
   it("keeps the dictionaries out of the browser", () => {
     const pkg = JSON.parse(readFileSync(join(__dirname, "../../package.json"), "utf8"));
     expect(pkg.imports["#more-words"].browser).toBe("./src/lib/i18n/more/none.ts");
+  });
+
+  it("keeps every dictionary in the server function, where it is read from disk", () => {
+    const included = nextConfig.outputFileTracingIncludes!["/**"]!;
+    for (const kind of ["words", "app", "demo"]) for (const lang of MORE_LANGS) expect(included.some((glob) => matchesGlob(`src/lib/i18n/more/${kind}/${lang}.json`, glob.replace("./", ""))), `${kind} ${lang}`).toBe(true);
   });
 });

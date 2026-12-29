@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
+import 'package:yallapp/core/l10n/l10n.dart';
 import 'package:yallapp/core/format/dates.dart';
 
 /// 307 A date is written in the order of its language.
@@ -34,5 +37,18 @@ void main() {
     expect(at('EEE d MMM', 'en'), 'Mon 12 Oct');
     expect(at('d MMMM y', 'tr'), '12 Ekim 2026');
     expect(at('d MMMM', 'fr'), '12 octobre');
+  });
+
+  // 307 The iPhone and the App Store know an app's languages from this list.
+  test('the iPhone app names every language', () {
+    final plist = File('ios/Runner/Info.plist').readAsStringSync();
+    final named = RegExp(
+      r'<key>CFBundleLocalizations</key>\s*<array>(.*?)</array>',
+      dotAll: true,
+    ).firstMatch(plist)![1]!;
+    expect(
+      RegExp(r'<string>(\w+)</string>').allMatches(named).map((m) => m[1]!),
+      unorderedEquals(supportedLanguages),
+    );
   });
 }
