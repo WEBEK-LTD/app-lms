@@ -19,7 +19,6 @@ import { FLOWER_PRODUCTS_FR } from "@/lib/i18n/builtin/flowers-fr";
 import { customerLang } from "@/lib/i18n/customer-lang";
 import { checkTranslation } from "@/lib/i18n/icu";
 import { languageList, stringPack } from "@/lib/i18n/packs";
-import { interfaceRows, progress } from "@/lib/i18n/translations";
 import { withBuiltInTexts } from "@/lib/pages/builtin";
 import { BUILT_IN_APP_DEFAULTS, defaultLayout } from "@/lib/pages/defaults";
 import { withServedScreens } from "@/lib/pages/served-words";
