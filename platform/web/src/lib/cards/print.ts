@@ -1,6 +1,6 @@
 import type { Lang } from "@/i18n/config";
 import { accentOf, cardWords, logoAt, start } from "../owner/order-sheet";
-import { Layout, readableLigatures } from "../receipts/pdf";
+import { Layout, readableLigatures, registerScripts } from "../receipts/pdf";
 import { CARD_PAGE, type CardBox, type CardDesign } from "./designs";
 
 /**
@@ -39,6 +39,7 @@ function onPaper(doc: PDFKit.PDFDocument, draw: () => boolean): boolean {
 export async function renderGiftCard(design: CardDesign, art: Buffer | null, { lang, shop, number, card }: GiftCard): Promise<Buffer> {
   if (!design.marks && !art) throw new Error(`the art of ${design.id} is missing`);
   const { doc, done } = await start([CARD_PAGE.width, CARD_PAGE.height], lang, `${shop.name} ${number}`, shop.name);
+  await registerScripts(doc, JSON.stringify([shop, number, card]), lang);
   const page = new Layout(doc, lang, { margin: 24, width: CARD_PAGE.width, bottom: CARD_PAGE.height, emoji: true, auto: true });
   if (art) doc.image(art, 0, 0, { width: CARD_PAGE.width, height: CARD_PAGE.height });
   for (const { box, line } of design.marks ?? []) {

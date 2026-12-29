@@ -1,3 +1,5 @@
+import { customerLang } from "../i18n/customer-lang";
+import { everyLang } from "../i18n/every-lang";
 import { keepSum } from "../i18n/sums";
 import { currencyDigits, currencyCodeOf } from "./currencies";
 
@@ -19,13 +21,17 @@ import { currencyDigits, currencyCodeOf } from "./currencies";
  * totals it adds up itself the same way (mobile/lib/core/format/money.dart).
  */
 
+const FROM = everyLang({
+  en: (price: string) => `From ${price}`,
+  ar: (price) => `من ${keepSum(price)}`,
+  // "…'den başlayan" would need the suffix to agree with how the amount is read ("'dan" after 4.899): "ve üzeri" never does.
+  tr: (price) => `${price} ve üzeri`,
+  fr: (price) => `À partir de ${price}`,
+});
+
 /** A price from its cheapest: "From SAR 4,899" (en), "من SAR 4,899" (ar), "SAR 4,899 ve üzeri" (tr), "À partir de 4 899 SAR" (fr). */
 export function fromPrice(price: string, lang: string | null | undefined): string {
-  if (lang === "ar") return `من ${keepSum(price)}`;
-  // "…'den başlayan" would need the suffix to agree with how the amount is read ("'dan" after 4.899): "ve üzeri" never does.
-  if (lang === "tr") return `${price} ve üzeri`;
-  if (lang === "fr") return `À partir de ${price}`;
-  return `From ${price}`;
+  return FROM[customerLang(lang)](price);
 }
 
 const DECIMAL = /^-?\d{1,13}(?:\.\d{1,3})?$/;

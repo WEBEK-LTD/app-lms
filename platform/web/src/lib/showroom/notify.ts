@@ -1,4 +1,5 @@
 import type { CustomerLang } from "../i18n/customer-lang";
+import { everyLangIn } from "../i18n/every-lang";
 import { appCustomerLang as appLang } from "../bookings/reschedule";
 import type { DataStore } from "../data/store";
 import type { App, ShowroomInquiry, ShowroomRental, ShowroomSellRequest, ShowroomTestDrive } from "../data/types";
@@ -15,7 +16,7 @@ import { asLang, deliver, type DeliveryNotifyDeps, type Words } from "../deliver
 
 export type ShowroomNews = "rental_confirmed" | "rental_cancelled" | "test_drive_confirmed" | "test_drive_cancelled" | "sell_offer" | "sell_reply" | "inquiry_answered";
 
-const WORDS: Record<ShowroomNews, Record<CustomerLang, (what: string, extra: string) => Words>> = {
+const WORDS: Record<ShowroomNews, Record<CustomerLang, (what: string, extra: string) => Words>> = everyLangIn({
   rental_confirmed: {
     en: (ref) => ({ title: "Your rental is confirmed", body: `${ref} is confirmed. The car is waiting for you.` }),
     ar: (ref) => ({ title: "تم تأكيد حجز الإيجار", body: `تم تأكيد الحجز ${ref}. السيارة بانتظارك.` }),
@@ -58,7 +59,7 @@ const WORDS: Record<ShowroomNews, Record<CustomerLang, (what: string, extra: str
     tr: (name, reply) => ({ title: `${name} yanıt verdi`, body: reply }),
     fr: (name, reply) => ({ title: `Réponse de ${name}`, body: reply }),
   },
-};
+});
 
 /** The words of a piece of news in a language (the tests read them). */
 export const showroomWords = (news: ShowroomNews, lang: CustomerLang, what: string, extra = ""): Words => WORDS[news][lang](what, extra);

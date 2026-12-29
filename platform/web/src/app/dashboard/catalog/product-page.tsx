@@ -1,3 +1,4 @@
+import { offeredMoreLangs } from "@/lib/i18n/offered";
 import { notFound } from "next/navigation";
 import { specsText } from "@/lib/selling/specs";
 import { deleteProductAction } from "@/app/actions/catalog";
@@ -127,6 +128,7 @@ export async function ProductPage({ id }: { id: number | null }) {
           products={all.filter((p) => !p.addon && p.id !== product?.id).map((p) => ({ id: p.id, name: p.name }))}
           share={shown}
           boutiques={boutiques.map((b) => ({ id: b.id, name: b.name }))}
+          languages={await offeredMoreLangs(store, app.id)}
         />
       </section>
       {product ? (

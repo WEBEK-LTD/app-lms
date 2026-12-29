@@ -30,13 +30,14 @@ import {
 } from "@/lib/download-page/page";
 import { downloadSendDeps } from "@/lib/download-page/service";
 import { linkChannels } from "@/lib/download-page/send";
-import { DOWNLOAD_LANG_NAMES, DOWNLOAD_WORDS, type DownloadWords } from "@/lib/download-page/words";
+import { DOWNLOAD_LANG_NAMES, DOWNLOAD_WORDS, sendFormWords, type DownloadWords } from "@/lib/download-page/words";
 import { accountDeletionUrl } from "@/lib/publishing/readiness";
 import { downloadPageBrand } from "@/lib/agencies/address";
 import { agencyAddressDomain, appUrl } from "@/lib/env";
 import { localePath } from "@/i18n/paths";
 import { dashboardLang } from "@/lib/i18n/customer-lang";
 import { ScreenGallery } from "./gallery";
+import { isRtl } from "@/lib/i18n/locales";
 import { SendLinkForm } from "./send-form";
 
 export const dynamic = "force-dynamic";
@@ -79,7 +80,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       canonical,
       ...(langs.length > 1 ? { languages: { ...Object.fromEntries(langs.map((l) => [l, `${urls.page}?lang=${l}`])), "x-default": urls.page } } : {}),
     },
-    openGraph: { type: "website", url: canonical, siteName: texts.name, title, description, images, locale: { en: "en_US", ar: "ar_EG", tr: "tr_TR", fr: "fr_FR" }[lang] },
+    openGraph: { type: "website", url: canonical, siteName: texts.name, title, description, images, locale: OG_LOCALES[lang] },
     twitter: { card: "summary", title, description, ...(icon ? { images: [icon] } : {}) },
     robots: { index: true, follow: true },
     // App Store's own banner on an iPhone's Safari, when the App Store link names the app.
@@ -94,6 +95,9 @@ export async function generateViewport(props: Props): Promise<Viewport> {
 }
 
 type StoreId = "app_store" | "google_play";
+
+/** The page's language as a shared link's card names it. */
+const OG_LOCALES: Record<DownloadPageLang, string> = { en: "en_US", ar: "ar_EG", tr: "tr_TR", fr: "fr_FR", de: "de_DE", es: "es_ES", hi: "hi_IN", ur: "ur_PK", ru: "ru_RU", uk: "uk_UA", zh: "zh_CN", ko: "ko_KR", ja: "ja_JP" };
 
 /**
  * The stores' own black buttons: the store's mark, a small line and its
@@ -216,7 +220,7 @@ export default async function DownloadPage(props: Props) {
   const [front, back] = shots;
   const nameIsHeadline = texts.headline === texts.name;
   // 262.8 The listing's own words keep their punctuation in their own direction (an English listing on the Arabic page), aligned as the page is.
-  const listingDir: CSSProperties = { textAlign: lang === "ar" ? "right" : "left" };
+  const listingDir: CSSProperties = { textAlign: isRtl(lang) ? "right" : "left" };
   const icons = highlightIcons(texts.highlights);
   const highlights = texts.highlights.map((item, i) => ({ ...splitHighlight(item), icon: icons[i]! }));
   const privacy = app.privacyUrl && /^https?:\/\//i.test(app.privacyUrl) ? app.privacyUrl : null;
@@ -231,7 +235,7 @@ export default async function DownloadPage(props: Props) {
   const numbers = { screens: 1, highlights: gallery ? 2 : 1, download: 1 + Number(gallery) + Number(highlights.length > 0) };
 
   return (
-    <main lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} data-download-page={slug} className="min-h-screen overflow-x-clip bg-white text-midnight" style={vars}>
+    <main lang={lang} dir={isRtl(lang) ? "rtl" : "ltr"} data-download-page={slug} className="min-h-screen overflow-x-clip bg-white text-midnight" style={vars}>
       <section className="relative bg-[var(--brand)] text-[var(--on-brand)]" aria-labelledby="h-app" data-hero="">
         <header className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 border-b border-[var(--on-brand-line)] px-4 py-4 sm:px-8 sm:py-5 lg:border-0">
           <span className="flex min-w-0 items-center gap-2.5">
@@ -402,7 +406,7 @@ export default async function DownloadPage(props: Props) {
               {channels.whatsapp || channels.email ? (
                 <div className="flex flex-col gap-3 border-t border-line-soft bg-sand p-8">
                   <h3 className="m-0 text-[19px] font-bold tracking-[-0.2px]">{words.sendTitle}</h3>
-                  <SendLinkForm slug={slug} lang={lang} whatsapp={channels.whatsapp} />
+                  <SendLinkForm slug={slug} lang={lang} whatsapp={channels.whatsapp} words={{ ...sendFormWords(words) }} />
                 </div>
               ) : null}
             </div>

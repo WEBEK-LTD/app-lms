@@ -1,3 +1,4 @@
+import { everyLang } from "../i18n/every-lang";
 import type { Lang } from "@/i18n/config";
 import { customerLang, dashboardLang, type CustomerLang } from "../i18n/customer-lang";
 import { formatDate } from "@/i18n/format";
@@ -107,20 +108,18 @@ export async function rescheduleAppointment(deps: MoveDeps, appointment: Booking
   return { ok: false, code: "slot_taken", message: "This time isn't free. Please choose another one." };
 }
 
+const MOVED = everyLang({
+  en: (service: string, staff: string, when: string) => ({ title: "Your appointment moved", body: `Your ${service} with ${staff} is now on ${when}.` }),
+  ar: (service, staff, when) => ({ title: "تم تغيير موعدك", body: `موعدك (${service}) مع ${staff} أصبح في ${when}.` }),
+  tr: (service, staff, when) => ({ title: "Randevunuzun saati değişti", body: `${staff} ile ${service} randevunuz artık ${when}.` }),
+  fr: (service, staff, when) => ({ title: "Rendez-vous déplacé", body: `${service} avec ${staff} : nouvel horaire le ${when}.` }),
+});
+
 /** What the customer reads, in the app's language (English, Arabic, Turkish or French; English otherwise). */
 export function movedMessage(lang: CustomerLang, appointment: Pick<BookingAppointment, "serviceName" | "staffName" | "startAt">, timeZone: string): { title: string; body: string } {
   const when = formatDate(lang, appointment.startAt, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone });
   const { serviceName: service, staffName: staff } = appointment;
-  switch (lang) {
-    case "ar":
-      return { title: "تم تغيير موعدك", body: `موعدك (${service}) مع ${staff} أصبح في ${when}.` };
-    case "tr":
-      return { title: "Randevunuzun saati değişti", body: `${staff} ile ${service} randevunuz artık ${when}.` };
-    case "fr":
-      return { title: "Rendez-vous déplacé", body: `${service} avec ${staff} : nouvel horaire le ${when}.` };
-    default:
-      return { title: "Your appointment moved", body: `Your ${service} with ${staff} is now on ${when}.` };
-  }
+  return MOVED[lang](service, staff, when);
 }
 
 /** 304 The app's main language (its published pages', else the draft's), when it is one Yallapp writes to customers in. */

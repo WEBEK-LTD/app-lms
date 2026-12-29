@@ -1,4 +1,5 @@
 import type { CustomerLang } from "../i18n/customer-lang";
+import { everyLang } from "../i18n/every-lang";
 import { readableOn } from "../app/setup";
 import { DOWNLOAD_WORDS } from "../download-page/words";
 import { appEmailHtml, cardRow, escapeHtml, heading, hexColour, paragraph, pill, tintColour } from "./app-email-shell";
@@ -37,7 +38,7 @@ interface CodeWords {
   footer: (app: string) => string;
 }
 
-const CODE: Record<CustomerLang, CodeWords> = {
+const CODE: Record<CustomerLang, CodeWords> = everyLang({
   en: {
     subject: (code, app) => `${code} is your ${app} code`,
     pill: "Verification code",
@@ -74,7 +75,7 @@ const CODE: Record<CustomerLang, CodeWords> = {
     ignore: (app) => `Si vous ne l'avez pas demandé dans ${app}, vous pouvez ignorer cet e-mail.`,
     footer: (app) => `Envoyé par ${app}`,
   },
-};
+});
 
 interface WelcomeWords {
   subject: (app: string) => string;
@@ -87,7 +88,7 @@ interface WelcomeWords {
   footer: (app: string) => string;
 }
 
-const WELCOME: Record<CustomerLang, WelcomeWords> = {
+const WELCOME: Record<CustomerLang, WelcomeWords> = everyLang({
   en: {
     subject: (app) => `Welcome to ${app}`,
     preheader: (app) => `Your ${app} account is ready.`,
@@ -128,7 +129,7 @@ const WELCOME: Record<CustomerLang, WelcomeWords> = {
     open: "Ouvrez l'application quand vous voulez pour reprendre là où vous en étiez. Une question ? Répondez à cet e-mail.",
     footer: (app) => `Envoyé par ${app}`,
   },
-};
+});
 
 /** The sign-in or reset code email. */
 export function appCodeEmail(brand: AppBrand, input: { code: string; minutes: number; purpose?: CodePurpose }): RenderedAppEmail {

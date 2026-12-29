@@ -1,3 +1,4 @@
+import { everyLang, type WrittenLang } from "../i18n/every-lang";
 import type { CatalogOrder } from "../data/types";
 import { serverMessage } from "../i18n/builtin";
 import { customerLang, type CustomerLang } from "../i18n/customer-lang";
@@ -367,14 +368,14 @@ const FR: PayWords = {
   sheetPay: "Payer {total}",
 };
 
-const WORDS: Record<PayLang, PayWords> = { en: EN, ar: AR, tr: TR, fr: FR };
+const WORDS: Record<PayLang, PayWords> = everyLang({ en: EN as PayWords, ar: AR, tr: TR, fr: FR });
 
 export function payWords(lang: PayLang): PayWords {
   return WORDS[lang];
 }
 
 /** What the page's form says back (its checks, the payment's start) in Arabic, Turkish and French; the hosted API's dictionary for the rest. */
-const MESSAGES: Record<Exclude<PayLang, "en">, Record<string, string>> = {
+const WRITTEN_MESSAGES: Record<Exclude<WrittenLang, "en">, Record<string, string>> = {
   ar: {
     "Enter your first and last name.": "أدخل اسمك الأول واسم العائلة.",
     "Enter a valid mobile number.": "أدخل رقم جوال صحيحًا.",
@@ -420,6 +421,7 @@ const MESSAGES: Record<Exclude<PayLang, "en">, Record<string, string>> = {
     "This product has sold out, so this group order can't be paid.": "Ce produit est épuisé, cette commande groupée ne peut donc pas être payée.",
   },
 };
+const MESSAGES = everyLang({ en: Object.fromEntries(Object.keys(WRITTEN_MESSAGES.ar).map((m) => [m, m])), ...WRITTEN_MESSAGES });
 
 /** A message of the payment page's form in `lang`; English as it is. */
 export function payMessage(message: string, lang: PayLang): string {

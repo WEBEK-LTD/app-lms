@@ -1,4 +1,5 @@
 import { customerLangOrNull, type CustomerLang } from "../i18n/customer-lang";
+import { everyLang } from "../i18n/every-lang";
 import { appCustomerLang as appLang } from "../bookings/reschedule";
 import type { DataStore } from "../data/store";
 import type { App, HostedDevice, StoreLive, StoreLiveReminder } from "../data/types";
@@ -42,20 +43,20 @@ export interface LiveReminderResult {
 }
 
 /** The reminder's words. The shop's name and the live's title are the owner's own. */
-export const LIVE_REMINDER_TEXT: Record<CustomerLang, (values: { shop: string; title: string }) => { title: string; body: string }> = {
+export const LIVE_REMINDER_TEXT: Record<CustomerLang, (values: { shop: string; title: string }) => { title: string; body: string }> = everyLang({
   en: ({ shop, title }) => ({ title: `Live now: ${title}`, body: `${shop} is live. Tap to watch and shop the products.` }),
   ar: ({ shop, title }) => ({ title: `مباشر الآن: ${title}`, body: `${shop} يبث الآن مباشرةً. اضغط لتشاهد البث وتتسوّق المنتجات.` }),
   tr: ({ shop, title }) => ({ title: `Şimdi canlı: ${title}`, body: `${shop} şu anda canlı yayında. İzlemek ve ürünleri almak için dokunun.` }),
   fr: ({ shop, title }) => ({ title: `En direct : ${title}`, body: `${shop} est en direct. Touchez pour regarder et acheter les produits.` }),
-};
+});
 
 /** The inbox notice of a cancelled live. */
-export const LIVE_CANCELLED_TEXT: Record<CustomerLang, (values: { shop: string; title: string }) => { title: string; body: string }> = {
+export const LIVE_CANCELLED_TEXT: Record<CustomerLang, (values: { shop: string; title: string }) => { title: string; body: string }> = everyLang({
   en: ({ shop, title }) => ({ title: `Live cancelled: ${title}`, body: `${shop} cancelled this live. You can still shop its products.` }),
   ar: ({ shop, title }) => ({ title: `أُلغي البث: ${title}`, body: `ألغى ${shop} هذا البث. ما زال بإمكانك تسوّق منتجاته.` }),
   tr: ({ shop, title }) => ({ title: `Canlı yayın iptal edildi: ${title}`, body: `${shop} bu canlı yayını iptal etti. Ürünlerini yine de alabilirsiniz.` }),
   fr: ({ shop, title }) => ({ title: `Direct annulé : ${title}`, body: `${shop} a annulé ce direct. Ses produits restent disponibles.` }),
-};
+});
 
 function langOf(devices: HostedDevice[], fallback: CustomerLang): CustomerLang {
   return customerLangOrNull(devices.find((d) => customerLangOrNull(d.language))?.language) ?? fallback;

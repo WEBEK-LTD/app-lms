@@ -1,4 +1,5 @@
 import type { CustomerLang } from "../i18n/customer-lang";
+import { everyLang } from "../i18n/every-lang";
 
 /**
  * 71 The words of the receipts' PDF (lib/receipts/pdf.ts) in English, Arabic,
@@ -278,7 +279,7 @@ const fr: ReceiptWords = {
   whatsappInternational: "WhatsApp {number} (international)",
 };
 
-const WORDS: Record<CustomerLang, ReceiptWords> = { en, ar, tr, fr };
+const WORDS: Record<CustomerLang, ReceiptWords> = everyLang({ en, ar, tr, fr });
 
 export type ReceiptWordKey = keyof ReceiptWords;
 

@@ -34,7 +34,7 @@ class SettingsPage extends ConsumerWidget {
       'ar' => l.langArabic,
       'tr' => l.langTurkish,
       'fr' => l.langFrench,
-      _ => l.langEnglish,
+      final code => moreLanguageNames[code] ?? l.langEnglish,
     };
     final linked = me?.yallappLinked ?? false;
     final account = me?.account;

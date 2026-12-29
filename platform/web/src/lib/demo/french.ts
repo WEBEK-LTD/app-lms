@@ -1,3 +1,6 @@
+import { moreDemoWords } from "../i18n/more/demo";
+import { MORE_LANGS } from "../i18n/more/languages";
+
 /**
  * 304.7 The demo shops' products, choices, facts and category names in
  * French, beside their Arabic and Turkish (./product-names.ts,
@@ -1390,8 +1393,9 @@ export const FRENCH_CATEGORIES: Readonly<Record<string, string>> = {
   "Birthday favourites": "Favoris d'anniversaire",
 };
 
-/** A category's names, French with them when the demo has it: `names` as they are otherwise. */
-export function withFrenchName<T extends object>(name: string, names: T): T & { fr?: string } {
+/** A category's names with its French, and in a demo (not an owner's own shop started like it) 307 the languages after French. */
+export function withServedNames<T extends object>(name: string, names: T, demo: boolean): T & { fr?: string } {
   const fr = FRENCH_CATEGORIES[name];
-  return fr ? { ...names, fr } : names;
+  const more = demo ? MORE_LANGS.flatMap((l) => (moreDemoWords(l).categories[name] ? [[l, moreDemoWords(l).categories[name]] as const] : [])) : [];
+  return fr || more.length ? { ...names, ...(fr ? { fr } : {}), ...Object.fromEntries(more) } : names;
 }

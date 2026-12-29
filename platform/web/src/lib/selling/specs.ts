@@ -1,3 +1,5 @@
+import { customerLangOrNull, type CustomerLang } from "../i18n/customer-lang";
+import { everyLangIn } from "../i18n/every-lang";
 import type { ProductSpec } from "../data/types";
 
 /**
@@ -53,7 +55,7 @@ export const SPEC_KEYS = [
 export type SpecKey = (typeof SPEC_KEYS)[number];
 
 /** Each key's name in the app's languages (the website's Arabic, MSA). */
-export const SPEC_NAMES: Record<SpecKey, { en: string; ar: string; tr: string; fr: string }> = {
+export const SPEC_NAMES: Record<SpecKey, Record<CustomerLang, string>> = everyLangIn({
   screen: { en: "Screen", ar: "الشاشة", tr: "Ekran", fr: "Écran" },
   cpu: { en: "Processor", ar: "المعالج", tr: "İşlemci", fr: "Processeur" },
   gpu: { en: "Graphics", ar: "كرت الشاشة", tr: "Ekran kartı", fr: "Carte graphique" },
@@ -77,7 +79,7 @@ export const SPEC_NAMES: Record<SpecKey, { en: string; ar: string; tr: string; f
   grade: { en: "Grade", ar: "الدرجة", tr: "Sınıf", fr: "Grade" },
   battery_health: { en: "Battery health", ar: "صحة البطارية", tr: "Pil sağlığı", fr: "État de la batterie" },
   warranty: { en: "Warranty", ar: "الضمان", tr: "Garanti", fr: "Garantie" },
-};
+});
 
 /** The words an owner may write for each key (lower case, any of the three languages), its own names included. */
 const SYNONYMS: Partial<Record<SpecKey, readonly string[]>> = {
@@ -119,8 +121,8 @@ export function specKeyOf(label: string): SpecKey | null {
 /** A spec's name in a language: a known key's own name, else the owner's words. */
 export function specLabel(spec: Pick<ProductSpec, "key" | "label">, lang: string | null | undefined): string {
   if (isSpecKey(spec.key)) {
-    const names = SPEC_NAMES[spec.key];
-    return lang === "ar" ? names.ar : lang === "tr" ? names.tr : lang === "fr" ? names.fr : lang === "en" ? names.en : spec.label;
+    const known = customerLangOrNull(lang);
+    return known ? SPEC_NAMES[spec.key][known] : spec.label;
   }
   return spec.label;
 }

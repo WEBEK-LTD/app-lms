@@ -1,4 +1,5 @@
 import type { CustomerLang } from "../i18n/customer-lang";
+import { everyLang } from "../i18n/every-lang";
 import { keepSum } from "../i18n/sums";
 import { appEmailHtml, cardRow, escapeHtml, heading, hexColour, paragraph, pill, sides, tintColour } from "./app-email-shell";
 import { metaRow, orderLinesTable, totalBox } from "./order-receipt-email";
@@ -50,7 +51,7 @@ interface Words {
   bankTransfer: string;
 }
 
-const WORDS: Record<CustomerLang, Words> = {
+const WORDS: Record<CustomerLang, Words> = everyLang({
   en: {
     subject: (shop, order) => `Your order ${order} from ${shop}: how to pay`,
     preheader: (total, due) => `Please pay ${total} by ${due}.`,
@@ -115,7 +116,7 @@ const WORDS: Record<CustomerLang, Words> = {
     footer: (shop) => `Envoyé par ${shop}`,
     bankTransfer: "Virement bancaire",
   },
-};
+});
 
 /** "Bank transfer" in the customer's language (the business names its own method itself). */
 export function bankTransferName(lang: CustomerLang): string {

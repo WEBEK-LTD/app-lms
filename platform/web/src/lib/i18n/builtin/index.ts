@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { PAGE_TEXTS_AR, SERVER_MESSAGES_AR } from "./ar";
 import { PAGE_TEXTS_FR, SERVER_MESSAGES_FR } from "./fr";
 import { PAGE_TEXTS_TR, SERVER_MESSAGES_TR } from "./tr";
+import { MORE_VERSION, moreWords } from "../more";
+import { isArabicScript, MORE_LANGS } from "../more/languages";
 import { arabicLines, keepSum } from "../sums";
 
 /**
@@ -14,8 +16,8 @@ import { arabicLines, keepSum } from "../sums";
  * are answered in the asked language. Keys are the English texts exactly:
  * a text the owner changed is theirs, and isn't translated.
  *
- * 304 And its French (./fr.ts), which is only filled into what is served:
- * a text without it yet is served in English.
+ * 304 And its French (./fr.ts) and 307 the languages of ../more, which are
+ * only filled into what is served: a text without one is served in English.
  */
 
 interface Dictionary {
@@ -55,18 +57,37 @@ function withCutoff(texts: Record<string, string>): Record<string, string> {
   return out;
 }
 
-const PAGE_TEXTS: Record<string, Dictionary> = { ar: compile(PAGE_TEXTS_AR), tr: compile(PAGE_TEXTS_TR), fr: compile(withCutoff(PAGE_TEXTS_FR)) };
-const SERVER_MESSAGES: Record<string, Dictionary> = { ar: compile(SERVER_MESSAGES_AR), tr: compile(SERVER_MESSAGES_TR), fr: compile(SERVER_MESSAGES_FR) };
+/** 307 The dictionaries of the languages of ../more, each made once an app that offers it asks. */
+function lazily(part: "pages" | "messages", dictionaries: Record<string, Dictionary>): Record<string, Dictionary> {
+  for (const lang of MORE_LANGS) {
+    Object.defineProperty(dictionaries, lang, {
+      configurable: true,
+      get() {
+        const texts = moreWords(lang)?.[part] ?? {};
+        const value = compile(part === "pages" ? withCutoff(texts) : texts);
+        Object.defineProperty(dictionaries, lang, { value });
+        return value;
+      },
+    });
+  }
+  return dictionaries;
+}
+
+const PAGE_TEXTS: Record<string, Dictionary> = lazily("pages", { ar: compile(PAGE_TEXTS_AR), tr: compile(PAGE_TEXTS_TR), fr: compile(withCutoff(PAGE_TEXTS_FR)) });
+const SERVER_MESSAGES: Record<string, Dictionary> = lazily("messages", { ar: compile(SERVER_MESSAGES_AR), tr: compile(SERVER_MESSAGES_TR), fr: compile(SERVER_MESSAGES_FR) });
 
 /** Languages with all of Yallapp's translations of its page texts and messages, which a new app's pages are written with. */
 export const DICTIONARY_LANGUAGES: readonly string[] = ["ar", "tr"];
 
-/** 304 Languages filled into what is served: those, and French. */
-export const SERVED_LANGUAGES: readonly string[] = [...DICTIONARY_LANGUAGES, "fr"];
+/** 304 Languages only filled into what is served, never written in a layout: French, and 307 those after it. */
+export const SERVED_ONLY_LANGUAGES: readonly string[] = ["fr", ...MORE_LANGS];
+
+/** Languages filled into what is served: all of them. */
+export const SERVED_LANGUAGES: readonly string[] = [...DICTIONARY_LANGUAGES, ...SERVED_ONLY_LANGUAGES];
 
 /** Changes whenever a translation does: served layouts carry it in their version, so apps fetch the new texts. */
 export const DICTIONARY_VERSION = createHash("sha256")
-  .update(JSON.stringify([PAGE_TEXTS_AR, PAGE_TEXTS_TR, SERVER_MESSAGES_AR, SERVER_MESSAGES_TR, PAGE_TEXTS_FR, SERVER_MESSAGES_FR]))
+  .update(JSON.stringify([PAGE_TEXTS_AR, PAGE_TEXTS_TR, SERVER_MESSAGES_AR, SERVER_MESSAGES_TR, PAGE_TEXTS_FR, SERVER_MESSAGES_FR, MORE_VERSION]))
   .digest("hex")
   .slice(0, 8);
 
@@ -88,9 +109,9 @@ function lookup(dictionaries: Record<string, Dictionary>, text: string, lang: st
       let value = match[i + 1] ?? "";
       // An app without a name yet is "our app", in the language too.
       if (name === "app" && value === "our app") value = dictionary.exact.get("our app") ?? value;
-      out = out.replaceAll(`{${name}}`, lang === "ar" ? keepSum(value) : value);
+      out = out.replaceAll(`{${name}}`, isArabicScript(lang) ? keepSum(value) : value);
     });
-    return lang === "ar" ? arabicLines(out) : out;
+    return isArabicScript(lang) ? arabicLines(out) : out;
   }
   return null;
 }

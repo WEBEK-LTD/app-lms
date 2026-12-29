@@ -1,6 +1,7 @@
+import { moreText } from "../i18n/every-lang";
 import type { DataStore } from "../data/store";
 import type { App, GiftOccasion, GiftTemplate } from "../data/types";
-import { GIFT_OCCASION_KEYS, GIFT_OCCASIONS, GIFT_STARTERS, type GiftOccasionKey } from "./gift-starters";
+import { GIFT_OCCASION_KEYS, GIFT_OCCASIONS, GIFT_STARTERS, giftWord, type GiftOccasionKey } from "./gift-starters";
 import { cleanLine, cleanMessage, GIFT_LIMITS, giftsOf } from "./gifts";
 
 /**
@@ -68,6 +69,11 @@ function pick(texts: Record<string, string>, lang: string, def: string): string 
   return texts[lang]?.trim() || texts[def]?.trim() || texts.en?.trim() || Object.values(texts).find((t) => t.trim())?.trim() || null;
 }
 
+/** A message in a language: the owner's, else 307 Yallapp's own where its English is still the one it wrote. */
+function messageIn(texts: Record<string, string>, lang: string, def: string): string | null {
+  return texts[lang]?.trim() || moreText(texts.en?.trim() ?? "", lang) || pick(texts, lang, def);
+}
+
 /** An occasion's name in a language: the owner's, else a built-in one's own words. */
 export function occasionName(o: Pick<GiftOccasion, "key" | "names">, lang: string, def: string): string {
   const own = pick(o.names, lang, def);
@@ -75,7 +81,7 @@ export function occasionName(o: Pick<GiftOccasion, "key" | "names">, lang: strin
   if (o.names[lang]?.trim()) return o.names[lang]!.trim();
   if (builtIn) {
     const words = GIFT_OCCASIONS[builtIn].name;
-    return (words as Record<string, string>)[lang] ?? own ?? words.en;
+    return giftWord(words, lang) ?? own ?? words.en;
   }
   return own ?? "";
 }
@@ -96,7 +102,7 @@ export function giftMessagesJson(occasions: GiftOccasion[], lang: string, def: s
         icon: o.icon,
         templates: o.templates
           .filter((t) => !t.hidden)
-          .map((t) => ({ id: t.id, text: pick(t.texts, lang, def) }))
+          .map((t) => ({ id: t.id, text: messageIn(t.texts, lang, def) }))
           .filter((t): t is { id: string; text: string } => Boolean(t.text)),
       }))
       .filter((o) => o.name !== "" && o.templates.length > 0),

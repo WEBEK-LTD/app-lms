@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import type { AppLanguage, Languages, LayoutContent } from "../pages/types";
 import { APP_STRINGS } from "./app-strings";
 import { isRtl, localeInfo } from "./locales";
+import { moreAppStrings } from "./more/app";
+import { isMoreLang } from "./more/languages";
 
 /**
  * 43 String packs: the owner's translations of the app's own interface
@@ -21,23 +23,29 @@ export function packVersion(strings: Record<string, string> | undefined | null):
 }
 
 /**
- * 304 Languages whose pack also carries Yallapp's own strings: French came
- * after apps were installed, so their packs bring it, with no new build. The
- * owner's own strings are laid over them.
+ * 304 Languages whose pack also carries Yallapp's own strings: French, and
+ * 307 those after it, came after apps were installed, so their packs bring
+ * them, with no new build. The owner's own strings are laid over them.
  */
-const PACKED: Readonly<Record<string, Record<string, string>>> = {
-  fr: Object.fromEntries(APP_STRINGS.flatMap((s) => (s.fr ? [[s.key, s.fr] as const] : []))),
-};
-const PACKED_VERSIONS = new Map(Object.keys(PACKED).map((lang) => [lang, packVersion(PACKED[lang])]));
+const PACKED = new Map<string, { strings: Record<string, string>; version: string | null } | null>();
+
+function packedBase(lang: string): { strings: Record<string, string>; version: string | null } | null {
+  let base = PACKED.get(lang);
+  if (base === undefined) {
+    const strings = lang === "fr" ? Object.fromEntries(APP_STRINGS.flatMap((s) => (s.fr ? [[s.key, s.fr] as const] : []))) : isMoreLang(lang) ? moreAppStrings(lang) : null;
+    PACKED.set(lang, (base = strings && Object.keys(strings).length ? { strings, version: packVersion(strings) } : null));
+  }
+  return base;
+}
 
 /** The strings an app downloads for a language: Yallapp's where a pack brings them, and the owner's. */
 function packed(strings: LayoutContent["strings"], lang: string): { strings: Record<string, string>; version: string | null } {
   const own = strings?.[lang];
-  const base = PACKED[lang];
+  const base = packedBase(lang);
   if (!base) return { strings: own ?? {}, version: packVersion(own) };
   // Yallapp's alone: its version is known, without reading thousands of strings at each request.
-  if (!own || !Object.keys(own).length) return { strings: base, version: PACKED_VERSIONS.get(lang) ?? null };
-  return { strings: { ...base, ...own }, version: `${packVersion(own)}${PACKED_VERSIONS.get(lang) ?? ""}` };
+  if (!own || !Object.keys(own).length) return base;
+  return { strings: { ...base.strings, ...own }, version: `${packVersion(own)}${base.version ?? ""}` };
 }
 
 /** `StringPack`: what `GET /strings/{language}` answers. A language without strings has an empty pack. */

@@ -227,7 +227,7 @@ class SessionController extends Notifier<SessionState> {
   }
 
   /// The dashboard language the person chose follows them here, unless they
-  /// picked French on this phone: the dashboard has none (304).
+  /// picked one the dashboard hasn't on this phone (304 French, 307 more).
   void _follow(String? language) {
     final chosen = ref.read(languageProvider);
     if (language == null || language == chosen || phoneOnly(chosen)) return;

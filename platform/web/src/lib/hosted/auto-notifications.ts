@@ -3,6 +3,7 @@ import { platformDefinition } from "./connectors/platforms";
 import { dayOf } from "../analytics/days";
 import { appAreas } from "../app/areas";
 import { customerLangOrNull, type CustomerLang } from "../i18n/customer-lang";
+import { everyLang, everyLangIn } from "../i18n/every-lang";
 import { formatDate } from "@/i18n/format";
 import { appCustomerLang as appLang } from "../bookings/reschedule";
 import { utcToLocal } from "../bookings/time";
@@ -95,7 +96,7 @@ type Values = Record<string, string>;
 type Text = (v: Values) => { title: string; body: string };
 
 /** The words, in English, Arabic, Turkish and French. */
-export const AUTO_TEXT: Record<AutoKind, Record<CustomerLang, Text>> = {
+export const AUTO_TEXT: Record<AutoKind, Record<CustomerLang, Text>> = everyLangIn<AutoKind, Text>({
   new_lesson: {
     en: (v) => ({ title: `New lesson in ${v.course}`, body: `${v.lesson} is ready for you.` }),
     ar: (v) => ({ title: `درس جديد في ${v.course}`, body: `${v.lesson} جاهز لك الآن.` }),
@@ -195,9 +196,9 @@ export const AUTO_TEXT: Record<AutoKind, Record<CustomerLang, Text>> = {
               : v.status === "delivered"
                 ? "Your order was delivered. Thank you!"
                 : v.status === "postponed"
-                  ? `Your delivery moved to ${stageDay("en", v)}${STAGE_REASON.en[v.reason ?? ""] ? ` (${STAGE_REASON.en[v.reason!]})` : ""}.`
+                  ? `Your delivery moved to ${v.day}${v.why ? ` (${v.why})` : ""}.`
                   : v.status === "failed"
-                    ? `We couldn't deliver your order${STAGE_REASON.en[v.reason ?? ""] ? `: ${STAGE_REASON.en[v.reason!]}` : ""}. ${v.next === "retry" ? `We'll try again on ${stageDay("en", v)}.` : v.next === "return" ? "It's going back to the shop, which will contact you." : "The order was cancelled."}`
+                    ? `We couldn't deliver your order${v.why ? `: ${v.why}` : ""}. ${v.next === "retry" ? `We'll try again on ${v.day}.` : v.next === "return" ? "It's going back to the shop, which will contact you." : "The order was cancelled."}`
                     : "Your order is complete. Thank you!",
     }),
     ar: (v) => ({
@@ -248,7 +249,7 @@ export const AUTO_TEXT: Record<AutoKind, Record<CustomerLang, Text>> = {
     }),
     fr: (v) => ({ title: `Commande ${v.number}`, body: orderUpdateFr(v) }),
   },
-};
+});
 
 /** 304 A shop order's news in French. */
 function orderUpdateFr(v: Values): string {
@@ -285,7 +286,7 @@ function orderUpdateFr(v: Values): string {
  * team's note, never the recipient's details (a gift's sender is the
  * customer). "other" says nothing more.
  */
-export const STAGE_REASON: Record<CustomerLang, Record<string, string>> = {
+export const STAGE_REASON: Record<CustomerLang, Record<string, string>> = everyLang({
   en: {
     customer_asked: "as you asked",
     recipient_away: "the recipient isn't available",
@@ -322,12 +323,17 @@ export const STAGE_REASON: Record<CustomerLang, Record<string, string>> = {
     refused: "refusée à la livraison",
     unreachable: "personne n'a répondu au téléphone",
   },
-};
+});
 
 /** "Fri 20 Nov, 10:00–13:00": a stage's new day and slot in the language. */
 function stageDay(lang: CustomerLang, v: Values): string {
   const day = v.date ? deliveryDayLabel(v.date, lang) : "";
   return v.slot ? `${day}${lang === "ar" ? "، " : ", "}${v.slot}` : day;
+}
+
+/** What a kind says in a language. English, and the languages made from it, take the day and the reason already in the customer's words (`day`, `why`). */
+export function autoText(kind: AutoKind, lang: CustomerLang, values: Values): { title: string; body: string } {
+  return AUTO_TEXT[kind][lang]({ ...values, day: stageDay(lang, values), why: STAGE_REASON[lang][values.reason ?? ""] ?? "" });
 }
 
 /** Which of the phone's choices (the app's settings) allows each kind. */
@@ -359,7 +365,7 @@ export interface AutoDeps {
 export type GuestMailer = (app: App, to: string, mail: { subject: string; text: string }) => Promise<unknown>;
 
 /** 175 The words around a guest's order email, in the customer's language (Modern Standard Arabic). */
-const GUEST_MAIL: Record<CustomerLang, { hello: (name: string) => string; footer: (shop: string, number: string) => string }> = {
+const GUEST_MAIL: Record<CustomerLang, { hello: (name: string) => string; footer: (shop: string, number: string) => string }> = everyLang({
   en: {
     hello: (name) => (name ? `Dear ${name},` : "Hello,"),
     footer: (shop, number) => `If you have a question about your order, contact ${shop} and give the order number ${number}.`,
@@ -376,7 +382,7 @@ const GUEST_MAIL: Record<CustomerLang, { hello: (name: string) => string; footer
     hello: (name) => (name ? `Bonjour ${name},` : "Bonjour,"),
     footer: (shop, number) => `Pour toute question sur votre commande, contactez ${shop} en indiquant le numéro de commande ${number}.`,
   },
-};
+});
 
 /** 175 The language of a guest's emails: the one they checked out in when the app has it, else the app's. */
 async function guestLang(store: DataStore, app: App, wanted: string | null | undefined): Promise<CustomerLang> {
@@ -436,7 +442,7 @@ export async function notifyAuto(deps: AutoDeps, app: App, kind: AutoKind, items
   for (const item of items) {
     if (!(await store.claimAutoNotice({ appId: app.id, kind, ref: item.ref, userId: item.userId, now }))) continue;
     const devices = await store.listHostedPushDevices(app.id, [item.userId]);
-    const text = AUTO_TEXT[kind][langOf(devices, fallback)](item.values);
+    const text = autoText(kind, langOf(devices, fallback), item.values);
     const title = text.title.slice(0, NOTIFICATION_TITLE_MAX);
     const body = text.body.slice(0, NOTIFICATION_BODY_MAX);
     const data = { ...item.data, type: kind };

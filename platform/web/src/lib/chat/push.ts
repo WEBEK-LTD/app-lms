@@ -4,6 +4,7 @@ import { isPrivateAddress, resolveHost } from "../app/api-check";
 import { httpsSiteAddress } from "../app/wordpress-ready";
 import { appCustomerLang as appLang } from "../bookings/reschedule";
 import type { CustomerLang } from "../i18n/customer-lang";
+import { everyLang } from "../i18n/every-lang";
 import type { DataStore } from "../data/store";
 import type { App, ChatConversation, ChatMember, ChatMessage, MediaKind, PushAudience } from "../data/types";
 import { NOTIFICATION_BODY_MAX, NOTIFICATION_TITLE_MAX, serviceAccountOf } from "../hosted/notify";
@@ -51,12 +52,12 @@ export interface ChatPushDeps {
   testSiteUrl?: string | null;
 }
 
-const ATTACHMENT_WORDS: Record<CustomerLang, Record<"image" | "video" | "audio" | "file", string>> = {
+const ATTACHMENT_WORDS: Record<CustomerLang, Record<"image" | "video" | "audio" | "file", string>> = everyLang({
   en: { image: "Photo", video: "Video", audio: "Voice message", file: "File" },
   ar: { image: "صورة", video: "فيديو", audio: "رسالة صوتية", file: "ملف" },
   tr: { image: "Fotoğraf", video: "Video", audio: "Sesli mesaj", file: "Dosya" },
   fr: { image: "Photo", video: "Vidéo", audio: "Message vocal", file: "Fichier" },
-};
+});
 
 const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text);
 

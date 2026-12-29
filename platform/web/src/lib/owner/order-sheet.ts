@@ -3,7 +3,7 @@ import path from "node:path";
 import PDFDocument from "pdfkit";
 import type { Lang } from "@/i18n/config";
 import { encodeQr, qrSvgPath } from "../qr";
-import { Layout, readableLigatures, receiptFonts, type Weight } from "../receipts/pdf";
+import { Layout, readableLigatures, receiptFonts, registerScripts, type Weight } from "../receipts/pdf";
 
 /**
  * 306 An order on paper, as the owner asked ("not the screen: a look of its
@@ -181,6 +181,7 @@ export function cardWords(page: Layout, card: { message: string; signer: string 
 /** The order's sheet as PDF bytes. */
 export async function renderOrderSheet(sheet: OrderSheet): Promise<Buffer> {
   const { doc, done } = await start([A4.width, A4.height], sheet.lang, `${sheet.shop.name} ${sheet.number}`, sheet.shop.name);
+  await registerScripts(doc, JSON.stringify(sheet), sheet.lang);
   const page = new Layout(doc, sheet.lang, { margin: MARGIN, bottom: FOOT, emoji: true, auto: true });
   const full = page.content;
   const accent = accentOf(sheet.shop.accent);

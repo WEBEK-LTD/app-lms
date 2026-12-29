@@ -7,6 +7,15 @@ String ago(DateTime? at, {DateTime? now, String lang = 'en'}) {
     'ar' => (now: 'الآن', m: 'د', h: 'س', d: 'ي', w: 'أ'),
     'tr' => (now: 'şimdi', m: 'dk', h: 'sa', d: 'g', w: 'h'),
     'fr' => (now: "à l'instant", m: 'min', h: 'h', d: 'j', w: 'sem'),
+    'de' => (now: 'jetzt', m: 'Min.', h: 'Std.', d: 'T', w: 'W'),
+    'es' => (now: 'ahora', m: 'min', h: 'h', d: 'd', w: 'sem'),
+    'hi' => (now: 'अभी', m: 'मि', h: 'घं', d: 'दि', w: 'ह'),
+    'ur' => (now: 'ابھی', m: 'م', h: 'گ', d: 'د', w: 'ہ'),
+    'ru' => (now: 'сейчас', m: 'мин', h: 'ч', d: 'д', w: 'нед'),
+    'uk' => (now: 'щойно', m: 'хв', h: 'год', d: 'д', w: 'тиж'),
+    'zh' => (now: '刚刚', m: '分钟', h: '小时', d: '天', w: '周'),
+    'ko' => (now: '방금', m: '분', h: '시간', d: '일', w: '주'),
+    'ja' => (now: 'たった今', m: '分', h: '時間', d: '日', w: '週間'),
     _ => (now: 'now', m: 'm', h: 'h', d: 'd', w: 'w'),
   };
   if (d.inMinutes < 1) return units.now;

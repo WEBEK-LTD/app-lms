@@ -16,10 +16,8 @@ class LanguageScreen extends ConsumerWidget {
     final chosen = ref.watch(languageProvider);
     final options = <(String?, String)>[
       (null, l10n.phoneLanguage),
-      ('en', 'English'),
-      ('ar', 'العربية'),
-      ('tr', 'Türkçe'),
-      ('fr', 'Français'),
+      for (final MapEntry(key: code, value: name) in languageNames.entries)
+        (code, name),
     ];
     return Scaffold(
       appBar: AppBar(title: Text(l10n.language)),

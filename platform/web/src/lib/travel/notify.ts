@@ -1,4 +1,5 @@
 import type { CustomerLang } from "../i18n/customer-lang";
+import { everyLang, everyLangIn } from "../i18n/every-lang";
 import { appCustomerLang as appLang } from "../bookings/reschedule";
 import { formatCents } from "../catalog/money";
 import type { TravelAlert, TravelBooking, TravelFlight } from "../data/types";
@@ -11,7 +12,7 @@ import { asLang, deliver, type DeliveryNotifyDeps, type Words } from "../deliver
  * down (`travel_alert`). In the person's language or the app's.
  */
 
-const BOOKING: Record<"confirmed" | "cancelled", Record<CustomerLang, (ref: string) => Words>> = {
+const BOOKING: Record<"confirmed" | "cancelled", Record<CustomerLang, (ref: string) => Words>> = everyLangIn({
   confirmed: {
     en: (ref) => ({ title: "Your booking is confirmed", body: `${ref} is confirmed. Your trip is in the app.` }),
     ar: (ref) => ({ title: "تم تأكيد حجزك", body: `تم تأكيد الحجز ${ref}. تجد رحلتك في التطبيق.` }),
@@ -24,9 +25,9 @@ const BOOKING: Record<"confirmed" | "cancelled", Record<CustomerLang, (ref: stri
     tr: (ref) => ({ title: "Rezervasyon iptal edildi", body: `${ref} iptal edildi. Ödediğiniz tutar size iade edilir.` }),
     fr: (ref) => ({ title: "Réservation annulée", body: `${ref} a été annulée. Tout montant payé vous est remboursé.` }),
   },
-};
+});
 
-const FLIGHT: Record<CustomerLang, { status: Record<string, string>; gate: (g: string) => string; time: (t: string) => string }> = {
+const FLIGHT: Record<CustomerLang, { status: Record<string, string>; gate: (g: string) => string; time: (t: string) => string }> = everyLang({
   en: {
     status: { on_time: "is on time", delayed: "is delayed", boarding: "is boarding", departed: "has left", landed: "has landed", cancelled: "is cancelled", scheduled: "is scheduled" },
     gate: (g) => `Gate ${g}`,
@@ -47,7 +48,7 @@ const FLIGHT: Record<CustomerLang, { status: Record<string, string>; gate: (g: s
     gate: (g) => `Porte ${g}`,
     time: (t) => `départ désormais à ${t}`,
   },
-};
+});
 
 async function langOf(deps: DeliveryNotifyDeps, code: string | null): Promise<CustomerLang> {
   return asLang(code) ?? (await appLang(deps.store, deps.app.id));
@@ -78,12 +79,12 @@ export async function tellFlight(deps: DeliveryNotifyDeps, flight: TravelFlight,
   return reached;
 }
 
-const DROP: Record<CustomerLang, (route: string, by: string, now: string) => Words> = {
+const DROP: Record<CustomerLang, (route: string, by: string, now: string) => Words> = everyLang({
   en: (route, by, now) => ({ title: `${route} dropped ${by}`, body: `Your price alert: now from ${now}.` }),
   ar: (route, by, now) => ({ title: `انخفض سعر ${route} بمقدار ${by}`, body: `تنبيه السعر: الآن ابتداءً من ${now}.` }),
   tr: (route, by, now) => ({ title: `${route} ${by} düştü`, body: `Fiyat alarmınız: şimdi ${now} başlayan fiyatlarla.` }),
   fr: (route, by, now) => ({ title: `${route} : ${by} de moins`, body: `Votre alerte prix : à partir de ${now} désormais.` }),
-};
+});
 
 /** A price alert gone down since the person was last told. */
 export async function tellAlert(deps: DeliveryNotifyDeps, alert: TravelAlert, route: string, beforeCents: number, nowCents: number, currency: Parameters<typeof formatCents>[1]): Promise<number> {

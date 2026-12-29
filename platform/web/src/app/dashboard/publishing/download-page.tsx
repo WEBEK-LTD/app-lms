@@ -1,3 +1,4 @@
+import { offeredMoreLangs } from "@/lib/i18n/offered";
 import { CopyButton } from "@/components/copy-button";
 import { Icon } from "@/components/icon";
 import { QrCode } from "@/components/qr-code";
@@ -112,7 +113,7 @@ export async function DownloadPageSection({ store, app, request, text, name }: {
         <div className="flex flex-col gap-3">
           <h3 className="m-0 text-[15px] font-bold text-(--sp-ink)">{t("downloadPage.textsTitle")}</h3>
           <p className="m-0 text-[13.5px] leading-relaxed text-(--sp-muted)">{t("downloadPage.textsIntro")}</p>
-          <DownloadTextsForm current={current} listing={listing} headlineMax={HEADLINE_MAX} wordsMax={WORDS_MAX} />
+          <DownloadTextsForm current={current} listing={listing} languages={await offeredMoreLangs(store, app.id)} headlineMax={HEADLINE_MAX} wordsMax={WORDS_MAX} />
         </div>
 
         <div className="flex flex-col gap-3">

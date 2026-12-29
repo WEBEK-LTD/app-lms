@@ -1,4 +1,5 @@
 import type { CustomerLang } from "../i18n/customer-lang";
+import { everyLang, everyLangIn } from "../i18n/every-lang";
 import { appCustomerLang as appLang } from "../bookings/reschedule";
 import type { FoodOrder, FoodOrderStatus, FoodRejection } from "../data/types";
 import { asLang, deliver, type DeliveryNotifyDeps, type Words } from "../delivery/notify";
@@ -15,14 +16,14 @@ import { foodOrderReference } from "./service";
 
 type Text = Record<CustomerLang, (ref: string, restaurant: string, extra: string) => Words>;
 
-const REJECTIONS: Record<FoodRejection, Record<CustomerLang, string>> = {
+const REJECTIONS: Record<FoodRejection, Record<CustomerLang, string>> = everyLangIn({
   closing: { en: "The restaurant is closing.", ar: "المطعم على وشك الإغلاق.", tr: "Restoran kapanıyor.", fr: "Le restaurant ferme." },
   too_busy: { en: "The restaurant is too busy right now.", ar: "المطعم مشغول جدًا الآن.", tr: "Restoran şu an çok yoğun.", fr: "Le restaurant a trop de commandes en ce moment." },
   item_unavailable: { en: "Something you ordered isn't available.", ar: "صنف من طلبك غير متوفر.", tr: "Siparişinizdeki bir ürün yok.", fr: "Un article de votre commande n'est pas disponible." },
   other: { en: "The restaurant couldn't take it.", ar: "لم يتمكن المطعم من قبوله.", tr: "Restoran siparişi alamadı.", fr: "Le restaurant n'a pas pu prendre la commande." },
-};
+});
 
-const CUSTOMER: Partial<Record<FoodOrderStatus, Text>> = {
+const CUSTOMER: Partial<Record<FoodOrderStatus, Text>> = everyLangIn({
   placed: {
     en: (ref, r) => ({ title: "Your order was sent", body: `${ref} reached ${r}. We'll tell you when they accept it.` }),
     ar: (ref, r) => ({ title: "تم إرسال طلبك", body: `وصل ${ref} إلى ${r}. سنخبرك حين يقبله.` }),
@@ -71,14 +72,14 @@ const CUSTOMER: Partial<Record<FoodOrderStatus, Text>> = {
     tr: (ref) => ({ title: "Siparişiniz teslim edilemedi", body: `${ref} teslim edilemedi. Sizinle iletişime geçeceğiz.` }),
     fr: (ref) => ({ title: "Livraison impossible", body: `${ref} n'a pas pu être livrée. Nous vous contacterons.` }),
   },
-};
+});
 
-const RESTAURANT: Record<CustomerLang, (ref: string, items: string) => Words> = {
+const RESTAURANT: Record<CustomerLang, (ref: string, items: string) => Words> = everyLang({
   en: (ref, items) => ({ title: "New order", body: `${ref}: ${items}. Accept it in the app.` }),
   ar: (ref, items) => ({ title: "طلب جديد", body: `${ref}: ${items}. اقبله من التطبيق.` }),
   tr: (ref, items) => ({ title: "Yeni sipariş", body: `${ref}: ${items}. Uygulamada kabul edin.` }),
   fr: (ref, items) => ({ title: "Nouvelle commande", body: `${ref} : ${items}. Acceptez-la dans l'appli.` }),
-};
+});
 
 /** "14:30" in the company's time zone. */
 function clock(at: Date | null, timezone: string): string {

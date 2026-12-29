@@ -51,7 +51,7 @@ import { handlePages } from "./pages";
 import { handleFormAnswers, type FormLine } from "./pages/forms";
 import { handleTradeIn } from "./trade-in";
 import { draftLayout, lookAndLanguages, publishedLayout } from "../pages/layout";
-import { withFrenchScreens } from "../pages/french";
+import { withServedScreens } from "../pages/served-words";
 import { withLanguageButton } from "../pages/language-switch";
 import { screenTextForms } from "../demo/screen-text-forms";
 import type { OtpSender } from "./otp-sender";
@@ -658,7 +658,7 @@ async function config(ctx: HostedContext, req: HostedRequest): Promise<HostedRes
     // 118.3 Studio apps: the sign-in screen's look and the account menu.
     // 156 Without the template's words in other languages for a text the owner changed in the main one.
     // 304 With Yallapp's French of the template's words, in an app that offers it.
-    ...withFrenchScreens(withLanguageButton(screensConfig(app, { language: looks.languages.default, words: screenTextForms() }), app), looks.languages.available),
+    ...withServedScreens(withLanguageButton(screensConfig(app, { language: looks.languages.default, words: screenTextForms() }), app), looks.languages.available),
     // Paid courses never show "Enroll now" on iOS, nor without card payments in the plan (13.1).
     purchases: {
       ...(extra.purchases ?? { enroll_button: false, free_enrollment: false }),
@@ -770,7 +770,7 @@ function passwordConfig(app: App) {
 /** 118.3 A Studio app on its own API: its screens, 304 with their French and the flower shop's language button. */
 async function ownApiScreens(ctx: Pick<HostedContext, "store">, app: App) {
   const languages = (await publishedLayout(ctx.store, app.id))?.languages;
-  return withFrenchScreens(withLanguageButton(screensConfig(app, { language: languages?.default ?? null, words: screenTextForms() }), app), languages?.available ?? []);
+  return withServedScreens(withLanguageButton(screensConfig(app, { language: languages?.default ?? null, words: screenTextForms() }), app), languages?.available ?? []);
 }
 
 /**

@@ -1,9 +1,9 @@
 import { catalogSettings } from "../catalog/settings";
 import type { DataStore } from "../data/store";
 import type { App, TechSettings } from "../data/types";
-import { withFrenchName } from "./french";
+import { withServedNames } from "./french";
 import { unchanged } from "./rows";
-import { ELECTRONICS_PRODUCT_NAMES, namedTranslations } from "./product-names";
+import { ELECTRONICS_PRODUCT_NAMES, demoTranslations } from "./product-names";
 import { priceFor, type EntryDeps } from "./entries";
 import { ELECTRONICS_ACCESSORIES, ELECTRONICS_CATEGORIES, ELECTRONICS_COUPON, ELECTRONICS_CURRENCY, ELECTRONICS_FLASH_SALE, ELECTRONICS_PRODUCTS, ELECTRONICS_TRADE_IN, electronicsCover, electronicsMainOf, electronicsVariants } from "./electronics";
 import type { ElectronicsPhotoName } from "./shop-photos";
@@ -29,13 +29,13 @@ export async function demoElectronicsProducts(deps: EntryDeps, app: App): Promis
   for (const main of ELECTRONICS_CATEGORIES) {
     wanted.add(main.name);
     const found = categories.find((c) => c.name === main.name);
-    const mainId = found ? found.id : (await store.createCatalogCategory({ appId: app.id, name: main.name, names: withFrenchName(main.name, main.names), now, ...marked })).id;
+    const mainId = found ? found.id : (await store.createCatalogCategory({ appId: app.id, name: main.name, names: withServedNames(main.name, main.names, !deps.sample), now, ...marked })).id;
     if (found && found.parentId) await store.setCatalogCategoryParent(app.id, found.id, null);
     categoryIds.set(main.name, mainId);
     for (const sub of main.subs) {
       wanted.add(sub.name);
       const had = categories.find((c) => c.name === sub.name);
-      const subId = had ? had.id : (await store.createCatalogCategory({ appId: app.id, name: sub.name, names: withFrenchName(sub.name, sub.names), parentId: mainId, now, ...marked })).id;
+      const subId = had ? had.id : (await store.createCatalogCategory({ appId: app.id, name: sub.name, names: withServedNames(sub.name, sub.names, !deps.sample), parentId: mainId, now, ...marked })).id;
       if (had && had.parentId !== mainId) await store.setCatalogCategoryParent(app.id, had.id, mainId);
       categoryIds.set(sub.name, subId);
     }
@@ -74,7 +74,7 @@ export async function demoElectronicsProducts(deps: EntryDeps, app: App): Promis
       addon: false,
       addonFor: null,
       // 227 Its name in Arabic and Turkish too.
-      translations: namedTranslations(ELECTRONICS_PRODUCT_NAMES, seed.sku, { variants: electronicsVariants(seed, ELECTRONICS_PRODUCTS.indexOf(seed), money), optionGroups: seed.cover ? electronicsCover(money) : null, specs: seed.specs }),
+      translations: demoTranslations(!deps.sample, ELECTRONICS_PRODUCT_NAMES, seed.sku, { variants: electronicsVariants(seed, ELECTRONICS_PRODUCTS.indexOf(seed), money), optionGroups: seed.cover ? electronicsCover(money) : null, specs: seed.specs }),
       ...marked,
     };
     if (deps.sample) {

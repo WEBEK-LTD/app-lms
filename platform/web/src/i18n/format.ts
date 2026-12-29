@@ -1,3 +1,4 @@
+import { customerLocale } from "@/lib/i18n/more/languages";
 import { parseIcu, type IcuNode } from "@/lib/i18n/icu";
 import { arabicLines, keepSum, signLast } from "@/lib/i18n/sums";
 import type { CustomerLang } from "@/lib/i18n/customer-lang";
@@ -70,7 +71,7 @@ export function formatNumber(lang: Lang, value: number, options?: Intl.NumberFor
 
 /** A date in a language: "19 October 2026", "19 أكتوبر 2026", "19 Ekim 2026". */
 export function formatDate(lang: CustomerLang, date: Date, options: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }): string {
-  return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : lang === "fr" ? "fr-FR" : LANG_INFO[lang].intl, options).format(date);
+  return new Intl.DateTimeFormat(customerLocale(lang, "en-GB"), options).format(date);
 }
 
 /** "a, b and c" in a language. */
