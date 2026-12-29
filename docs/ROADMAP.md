@@ -6338,5 +6338,5 @@ the same day, so nothing had to be taken back).
 | [x] | 308.2 The release workflow sends a build that is already in testing for review, without building it again: Google Play's production, and App Review with the version's page. Off unless its number is given | `test_send_for_review.py` |
 | [x] | 308.3 A version still waiting for App Review stops it, or is taken back when asked; one Apple is reading is left to finish | `test_send_for_review.py` |
 | [x] | 308.4 Before it sends, App Review's contact and demo account are there; the screenshots the build's own release uploaded aren't sent again | `test_send_for_review.py` |
-| [x] | 308.5 TestFlight and the App Store's page: 1.0.9, build 231 | run 52497279974 |
+| [x] | 308.5 TestFlight and the App Store's page: 1.0.9, build 231, sent to App Review on 29 December; released by hand once Apple approves it | runs 52497279974, 52509653559 |
 | [ ] | 308.6 Google Play: internal testing (from `main`), then the sending | the runs |
