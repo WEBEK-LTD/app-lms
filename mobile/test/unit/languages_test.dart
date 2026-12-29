@@ -12,27 +12,24 @@ Map<String, dynamic> arb(String code) =>
         as Map<String, dynamic>;
 
 void main() {
-  test(
-    'every English string has its translation in every language',
-    () {
-      final english = arb('en').keys.where((k) => !k.startsWith('@')).toSet();
-      for (final code in supportedLanguages.where((c) => c != 'en')) {
-        final strings = arb(code);
+  test('every English string has its translation in every language', () {
+    final english = arb('en').keys.where((k) => !k.startsWith('@')).toSet();
+    for (final code in supportedLanguages.where((c) => c != 'en')) {
+      final strings = arb(code);
+      expect(
+        english.difference(strings.keys.toSet()),
+        isEmpty,
+        reason: 'missing in $code',
+      );
+      for (final key in english) {
         expect(
-          english.difference(strings.keys.toSet()),
-          isEmpty,
-          reason: 'missing in $code',
+          (strings[key] as String).trim(),
+          isNotEmpty,
+          reason: '$code $key',
         );
-        for (final key in english) {
-          expect(
-            (strings[key] as String).trim(),
-            isNotEmpty,
-            reason: '$code $key',
-          );
-        }
       }
-    },
-  );
+    }
+  });
 
   test('plurals and placeholders format in every language', () {
     for (final code in supportedLanguages) {

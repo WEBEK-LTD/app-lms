@@ -11465,7 +11465,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get travelGate => 'Gate';
 
   @override
-  String get travelSeatsLabel => 'Sitzplätze';
+  String get travelSeatsLabel => 'Plätze';
 
   @override
   String get travelBoards => 'Boarding';

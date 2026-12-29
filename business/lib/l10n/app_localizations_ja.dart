@@ -1262,7 +1262,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String goodMorning(String name) {
-    return 'おはようございます、$nameさん';
+    return 'おはよう、$nameさん';
   }
 
   @override
