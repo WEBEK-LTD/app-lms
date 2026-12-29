@@ -6339,6 +6339,23 @@ the same day, so nothing had to be taken back).
 | [x] | 308.3 A version still waiting for App Review stops it, or is taken back when asked; one Apple is reading is left to finish | `test_send_for_review.py` |
 | [x] | 308.4 Before it sends, App Review's contact and demo account are there; the screenshots the build's own release uploaded aren't sent again | `test_send_for_review.py` |
 | [x] | 308.5 TestFlight and the App Store's page: 1.0.9, build 231, sent to App Review on 29 December; released by hand once Apple approves it | runs 52497279974, 52509653559 |
+| [x] | 308.6 Google Play: internal testing (from `main`), then the sending | the runs |
+
+## Phase 309: an exam inside a lesson, whole
+
+The owner (29 December), with a recording of an academy's app on an iPhone:
+an exam on another site, in a frame in the lesson, ended after its second
+answer and could not be scrolled. The exam says its page's height once, as
+it starts, before the question is drawn (1155, then 1449 high); the app sized
+the frame to it and left every drag to the lesson.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 309.1 The height another site's page says is capped to the area between the lesson's bars, and the page always scrolls inside its frame; the academy's own pages are still measured and shown whole | `embed_sizing_test.dart`, `phase309_exam_in_lesson_test.dart` |
+| [x] | 309.2 The premium and Studio lessons measure that area (they counted no bars, so a frame was taller than what is in view), with a strip of the lesson left to scroll by | `phase309_exam_in_lesson_test.dart` |
+| [x] | 309.3 Reaches the apps in the stores with `CLIENT_APP_RELEASE` 21, as the owner asked (every active app, 4 an hour) | `publish-for-all.test.ts` |
+| [ ] | 309.4 The exam tried on a real iPhone | the owner |
+
 | [ ] | 308.6 Google Play: internal testing (from `main`), then the sending | the runs |
 
 ## Phase 310: A real estate company, with its own CRM (Studio)

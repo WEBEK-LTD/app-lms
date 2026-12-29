@@ -25,15 +25,40 @@ import '../../../../core/l10n/l10n.dart';
 /// Height taken by the lesson screen's own bars (header and footer), used to
 /// work out the visible area an embed may fill.
 class LessonChrome extends InheritedWidget {
-  const LessonChrome({super.key, required this.height, required super.child});
+  const LessonChrome({super.key, required this.height, required super.child})
+    : visible = null;
+
+  /// 309 The area between the bars, measured ([visible] high): an embed fits
+  /// it with its name under it, so a strip of the lesson always stays in
+  /// reach to scroll the lesson by.
+  const LessonChrome.visible({
+    super.key,
+    required double this.visible,
+    required super.child,
+  }) : height = 0;
 
   final double height;
+  final double? visible;
+
+  /// What stands around an embed's frame when the lesson is scrolled to its
+  /// end: the card's margins, borders and the name under the frame, and the
+  /// lesson's own space at its foot.
+  static const card = 80.0;
 
   static double of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<LessonChrome>()?.height ?? 0;
 
+  /// The height an embed's frame may take, or null when it isn't measured.
+  static double? visibleOf(BuildContext context) {
+    final visible = context
+        .dependOnInheritedWidgetOfExactType<LessonChrome>()
+        ?.visible;
+    return visible == null ? null : visible - card;
+  }
+
   @override
-  bool updateShouldNotify(LessonChrome old) => old.height != height;
+  bool updateShouldNotify(LessonChrome old) =>
+      old.height != height || old.visible != visible;
 }
 
 /// An iframe from the lesson, shown inline at the size chosen by
@@ -147,13 +172,15 @@ class _InlineEmbedState extends ConsumerState<InlineEmbed> {
     final p = context.palette;
     final config = ref.watch(appConfigProvider);
     final media = MediaQuery.of(context);
-    final viewport = visibleViewportHeight(
-      screenHeight: media.size.height,
-      topPadding: media.padding.top,
-      bottomPadding: media.padding.bottom,
-      keyboardInset: media.viewInsets.bottom,
-      chrome: LessonChrome.of(context),
-    );
+    final viewport =
+        LessonChrome.visibleOf(context) ??
+        visibleViewportHeight(
+          screenHeight: media.size.height,
+          topPadding: media.padding.top,
+          bottomPadding: media.padding.bottom,
+          keyboardInset: media.viewInsets.bottom,
+          chrome: LessonChrome.of(context),
+        );
     final hosted = _hosted;
     if (hosted != null && hosted.ownControls) {
       return Semantics(
