@@ -1,0 +1,647 @@
+/*
+ * 309 The real estate company's pages: a calm look of their own inside the
+ * console. One quiet green for what is chosen and what to press, soft large
+ * corners, and a green, an amber and a red for a unit's state.
+ */
+.rl {
+  --rl: #35504b;
+  --rl-on: #ffffff;
+  --rl-soft: #e6eeec;
+  --rl-ink: #35504b;
+  --rl-free: #4c7c62;
+  --rl-held: #8b9a97;
+  --rl-reserved: #c98a4a;
+  --rl-sold: #a8473f;
+  --rl-late: #a8522f;
+  --rl-ground: #f2f6f4;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+:root[data-theme="dark"]:has([data-site-theme]) .rl {
+  --rl: #8fb5ab;
+  --rl-on: #10201d;
+  --rl-soft: #223532;
+  --rl-ink: #a9cbc2;
+  --rl-free: #74a98b;
+  --rl-reserved: #dba566;
+  --rl-sold: #d2786f;
+  --rl-late: #e29a75;
+  --rl-ground: #191a36;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has([data-site-theme]) .rl {
+    --rl: #8fb5ab;
+    --rl-on: #10201d;
+    --rl-soft: #223532;
+    --rl-ink: #a9cbc2;
+    --rl-free: #74a98b;
+    --rl-reserved: #dba566;
+    --rl-sold: #d2786f;
+    --rl-late: #e29a75;
+    --rl-ground: #191a36;
+  }
+}
+.rl-card {
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line);
+  border-radius: 24px;
+  min-width: 0;
+}
+.rl-btn,
+.rl-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.rl-btn {
+  background: var(--rl);
+  color: var(--rl-on);
+}
+.rl-btn:hover {
+  background: color-mix(in srgb, var(--rl) 88%, var(--sp-ink));
+  color: var(--rl-on);
+}
+.rl-quiet {
+  background: var(--sp-surface);
+  border-color: var(--sp-line);
+  color: var(--sp-ink);
+}
+.rl-quiet:hover {
+  border-color: var(--rl);
+  color: var(--sp-ink);
+}
+.rl-btn:active,
+.rl-quiet:active {
+  transform: scale(0.98);
+}
+.rl-btn:disabled,
+.rl-quiet:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.rl-danger {
+  color: var(--rl-sold);
+}
+.rl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--sp-line);
+  background: var(--sp-surface);
+  color: var(--sp-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.rl-chip:hover {
+  border-color: var(--rl);
+  color: var(--sp-ink);
+}
+.rl-chip[aria-pressed="true"],
+.rl-chip[aria-current="page"],
+.rl-chip:has(input:checked) {
+  background: var(--rl);
+  border-color: var(--rl);
+  color: var(--rl-on);
+}
+.rl-chip:has(input:focus-visible) {
+  outline: 2px solid var(--rl);
+  outline-offset: 2px;
+}
+
+/* The numbers at the top. */
+.rl-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rl-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  padding: 16px 20px 18px;
+  border-color: transparent;
+  background: var(--rl-ground);
+  color: var(--sp-ink);
+  text-decoration: none;
+}
+.rl-stat b {
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.rl-stat span {
+  font-size: 14px;
+  color: var(--sp-muted);
+}
+a.rl-stat:hover {
+  border-color: var(--rl);
+  color: var(--sp-ink);
+}
+.rl-stat[data-late] b {
+  color: var(--rl-late);
+}
+
+/* The clients' board: a column for each stage, side by side, or one at a time on a phone. */
+.rl-board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(166px, 1fr);
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 2px 12px;
+  scroll-snap-type: x proximity;
+}
+.rl-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px;
+  border-radius: 28px;
+  background: var(--rl-ground);
+  scroll-snap-align: start;
+  transition: background-color 0.2s;
+}
+.rl-col[data-over] {
+  background: var(--rl-soft);
+}
+.rl-col h2 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--sp-ink);
+}
+.rl-col h2 span {
+  font-weight: 500;
+  color: var(--sp-muted);
+}
+.rl-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  min-height: 72px;
+  list-style: none;
+}
+.rl-lead {
+  position: relative;
+  padding: 14px 16px 12px;
+  border-radius: 20px;
+  border-color: transparent;
+  transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+.rl-lead:hover {
+  border-color: var(--rl);
+}
+.rl-lead[data-moving] {
+  opacity: 0.45;
+}
+.rl-lead a.rl-name {
+  display: block;
+  padding-inline-end: 26px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--sp-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+/* The whole card opens the client; its menu stays above. */
+.rl-lead a.rl-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+}
+.rl-lead p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--sp-muted);
+}
+.rl-lead p.rl-when {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--sp-ink-2);
+}
+.rl-lead p.rl-from {
+  font-size: 13px;
+}
+.rl-late,
+.rl-lead p.rl-late {
+  color: var(--rl-late);
+  font-weight: 700;
+}
+/* A card's stages: a list over a round button, at its end. */
+.rl-move {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--sp-muted);
+}
+.rl-move:hover,
+.rl-move:focus-within {
+  background: var(--rl-soft);
+  color: var(--rl-ink);
+}
+.rl-move:focus-within {
+  outline: 2px solid var(--rl);
+}
+.rl-move select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* A client's page: what to do at the start, who they are at the end. */
+.rl-two {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+.rl-two > * {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  .rl-two {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+}
+.rl-steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rl-steps button {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 4px solid var(--sp-line);
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--sp-muted);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.2s;
+}
+.rl-steps button:disabled {
+  cursor: default;
+}
+.rl-steps button[data-done] {
+  border-color: color-mix(in srgb, var(--rl) 45%, var(--sp-line));
+}
+.rl-steps button[aria-current] {
+  border-color: var(--rl);
+  color: var(--sp-ink);
+  font-weight: 700;
+}
+.rl-history {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rl-history li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  padding-bottom: 18px;
+}
+.rl-history li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block: 38px 2px;
+  inset-inline-start: 17px;
+  width: 2px;
+  background: var(--sp-line);
+}
+.rl-history i {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--rl-soft);
+  color: var(--rl-ink);
+}
+
+/* A building from its top storey down, each home a tile in its state's colour. */
+.rl-towers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+  align-items: end;
+}
+.rl-floor {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+.rl-floor > span {
+  font-size: 13px;
+  color: var(--sp-muted);
+  font-variant-numeric: tabular-nums;
+}
+.rl-homes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+  gap: 4px;
+}
+.rl-home {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--rl-s) 16%, var(--sp-surface));
+  color: var(--sp-ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  transition: background-color 0.2s, transform 0.2s;
+}
+.rl-home:hover {
+  background: color-mix(in srgb, var(--rl-s) 34%, var(--sp-surface));
+  color: var(--sp-ink);
+  transform: translateY(-1px);
+}
+.rl-home[data-hidden] {
+  opacity: 0.5;
+}
+[data-s="available"] {
+  --rl-s: var(--rl-free);
+}
+[data-s="held"] {
+  --rl-s: var(--rl-held);
+}
+[data-s="reserved"] {
+  --rl-s: var(--rl-reserved);
+}
+[data-s="sold"] {
+  --rl-s: var(--rl-sold);
+}
+.rl-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 3px;
+  background: var(--rl-s);
+}
+.rl-bar {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--sp-line);
+}
+.rl-bar i {
+  background: var(--rl-s);
+}
+
+/* Projects, as cards with their picture. */
+.rl-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rl-project {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  color: var(--sp-ink);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+.rl-project:hover {
+  border-color: var(--rl);
+  color: var(--sp-ink);
+}
+.rl-project figure {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--rl-soft);
+}
+.rl-project img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rl-project:hover img {
+  transform: scale(1.04);
+}
+
+/* The wizard's choices, and the building's picture whose storeys are marked. */
+.rl-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+}
+.rl-option {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: 24px;
+  border: 1px solid var(--sp-line);
+  background: var(--sp-surface);
+  color: var(--sp-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+.rl-option small {
+  font-size: 13.5px;
+  color: var(--sp-muted);
+}
+.rl-option[aria-pressed="true"] {
+  background: var(--rl);
+  color: var(--rl-on);
+}
+.rl-option[aria-pressed="true"] small {
+  color: color-mix(in srgb, var(--rl-on) 78%, var(--rl));
+}
+.rl-option:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.rl-mark {
+  position: relative;
+  width: min(100%, 420px);
+  overflow: hidden;
+  border-radius: 28px;
+  touch-action: none;
+  user-select: none;
+}
+.rl-mark img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+.rl-band {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 8px;
+  border: 0;
+  border-top: 1px solid #ffffffb0;
+  background: transparent;
+  color: #fff;
+  font: 600 12px/1 inherit;
+  text-shadow: 0 1px 3px #000a;
+  cursor: pointer;
+}
+.rl-band:hover,
+.rl-band[aria-pressed="true"] {
+  background: #ffffff59;
+}
+.rl-line {
+  position: absolute;
+  height: 3px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 1px 5px #0006;
+}
+.rl-grip {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+}
+.rl-grip::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px #0005;
+}
+.rl-grip:active {
+  cursor: grabbing;
+}
+.rl-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 10px;
+}
+.rl-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--sp-soft);
+}
+.rl-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rl-photo div {
+  position: absolute;
+  inset-block-end: 6px;
+  inset-inline: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+.rl-photo button {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffffe6;
+  color: #2a3735;
+  cursor: pointer;
+}
+.rl-add-photo {
+  display: flex;
+  aspect-ratio: 4 / 3;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1.5px dashed var(--sp-line);
+  border-radius: 18px;
+  color: var(--sp-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+.rl-add-photo:hover,
+.rl-add-photo:focus-within {
+  border-color: var(--rl);
+  color: var(--rl-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rl *,
+  .rl *::before,
+  .rl *::after {
+    transition: none !important;
+  }
+}

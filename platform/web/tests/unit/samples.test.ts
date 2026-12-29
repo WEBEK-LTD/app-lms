@@ -137,7 +137,7 @@ describe("110.2 seeding sample entries", () => {
     const { store, client, deps } = await world();
     const seen = new Set<SampleList>();
     // 235 A community's sample posts are the community engine's, not these lists.
-    for (const kind of KINDS.filter((k) => k.engine !== "community")) {
+    for (const kind of KINDS.filter((k) => k.engine !== "community" && k.engine !== "realty")) {
       const app = await hostedApp(store, client.id, kind);
       const lists = await seedSamples(deps, app.id);
       expect(lists, kind.id).toEqual(GENERIC(sampleListsOf(app)));

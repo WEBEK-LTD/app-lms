@@ -145,7 +145,7 @@ export function isStoreTemplateDemo(id: string): id is typeof FLOWER_SHOP_DEMO |
   return Object.hasOwn(STORE_TEMPLATE_DEMOS, id);
 }
 // 235 The community engine has no demo app of its own yet (its demo is the Studio template's). 278 The car showroom has (a Studio demo, its template Majd).
-export type DemoId = Exclude<AppType, StudioDemoId | "community"> | Extract<AppVertical, "clinic" | "restaurant" | "fitness"> | StudioDemoId;
+export type DemoId = Exclude<AppType, StudioDemoId | "community" | "realty"> | Extract<AppVertical, "clinic" | "restaurant" | "fitness"> | StudioDemoId;
 
 /** The kinds only Studio offers (lib/studio/section.ts STUDIO_ONLY_KINDS). */
 const STUDIO_DEMO_KINDS: readonly string[] = ["delivery", "food", "rides", "taxi", "school", "instructors", "marketplace", "travel", SHOWROOM_DEMO, PREMIUM_ACADEMY_DEMO, FLOWER_SHOP_DEMO, ...Object.keys(SHOP_TYPE_DEMOS)];

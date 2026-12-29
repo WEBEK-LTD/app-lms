@@ -29,6 +29,7 @@ import { isLang, type Lang } from "@/i18n/config";
 import { startDraftIn, startLanguages, wordsLangOf } from "@/lib/app/start-language";
 import { appDefaults } from "@/lib/pages/layout";
 import { pushSetupForNewApp } from "@/lib/firebase/env";
+import { getRealtyStore } from "@/lib/realty/store/server";
 
 /**
  * 132.111–132.115 What our team does with a client's apps from the admin:
@@ -245,7 +246,7 @@ export async function copyAppAction(_: FormState, formData: FormData): Promise<F
   if (!(await store.getClientById(toClientId))) return { message: MOVE_REFUSALS.no_account, values };
   if (!values.name || values.name.length > 60) return { errors: { name: "Give the copy a name of up to 60 characters." }, values };
   if ((await store.listAppsByClient(toClientId)).length >= MAX_APPS_PER_CLIENT) return { message: `That account has ${MAX_APPS_PER_CLIENT} apps, the most an account can have.`, values };
-  const result = await copyApp({ store, now: new Date(), copyBlob, media: getMediaStorage() }, app, { clientId: toClientId, name: values.name });
+  const result = await copyApp({ store, now: new Date(), copyBlob, media: getMediaStorage(), realty: await getRealtyStore() }, app, { clientId: toClientId, name: values.name });
   const rows = Object.values(result.copied).reduce((a, b) => a + b, 0);
   await auditBoth(
     admin,

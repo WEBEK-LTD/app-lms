@@ -1,6 +1,6 @@
 import type { IconName } from "@/components/icon-names";
 import type { Lang } from "@/i18n/config";
-import { demoSlugOfKind, KINDS, kindById, publicKindName } from "./app/kinds";
+import { demoSlugOfKind, kindById, PUBLIC_KINDS, publicKindName } from "./app/kinds";
 import { LEGAL_COMPANY } from "./company";
 import { ALL_STORES_TEXT, MORE_ANDROID_STORES_TEXT, PUBLISHED_STORES_TEXT } from "./stores";
 import { STUDIO_ONLY_KINDS } from "./studio/section";
@@ -2486,7 +2486,7 @@ export const STEPS: Step[] = [
     icon: "link",
     text: "Choose your app type and where its content comes from: your website, an online platform, your own API, or nothing at all.",
     details: [
-      listText(KINDS.map(publicKindName), "or"),
+      listText(PUBLIC_KINDS.map(publicKindName), "or"),
       "WordPress plugin, Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla, Zid, Teachable, Thinkific or SimplyBook.me",
       "No website? Add products, courses, services or listings in the dashboard",
     ],
@@ -2537,7 +2537,7 @@ export interface FaqGroup {
 /** Studio's kinds with their own solutions page (beyond the app editor's), named in the FAQ. */
 const STUDIO_KIND_NAMES = ALL_SOLUTIONS.filter((s) => !SOLUTIONS.some((t) => t.id === s.id)).map((s) => s.name);
 /** 299.7 Every kind only Studio makes, those without a page of their own too. */
-export const STUDIO_ONLY_NAMES = KINDS.filter((kind) => STUDIO_ONLY_KINDS.has(kind.id)).map(publicKindName);
+export const STUDIO_ONLY_NAMES = PUBLIC_KINDS.filter((kind) => STUDIO_ONLY_KINDS.has(kind.id)).map(publicKindName);
 
 export const FAQ: FaqGroup[] = [
   {

@@ -1,4 +1,5 @@
 import { DEFAULT_ZONE } from "../analytics/zone";
+import type { App } from "../data/types";
 import type { RealtyProjectData, RealtySettings } from "./types";
 
 export const DEFAULT_REALTY_SETTINGS: RealtySettings = {
@@ -30,3 +31,8 @@ export const EMPTY_PROJECT: RealtyProjectData = {
   bands: null,
   price: null,
 };
+
+/** Before the office saves its own: the currency and time zone of the owner's country, as the project started with. */
+export function startingSettings(app: Pick<App, "catalogSettings">, timeZone: string): RealtySettings {
+  return { ...DEFAULT_REALTY_SETTINGS, currency: app.catalogSettings?.currency ?? DEFAULT_REALTY_SETTINGS.currency, timeZone };
+}

@@ -49,6 +49,7 @@ import { SAMPLE_RIDER_NAME } from "../rides/sample";
 import { membershipToUse } from "../bookings/memberships";
 import { clientAccountState, longestLicense } from "../license/status";
 import type { BuildConfig } from "../build-config/types";
+import * as realtySchema from "../db/realty-schema";
 import * as schema from "../db/schema";
 import type { AnalyticsDailyRecord, AnalyticsDailyRow, AnalyticsEventRow, AnalyticsMetric } from "../analytics/types";
 import { keptPaymentFact, paymentFact, type AppFact, type BuildFact, type ClientFact, type CommissionFact, type CrashRuns, type MailHour, type MailTotals, type NoticeMailHour, type PaymentFact, type ProductDayCounts, type PublishingFact, type UsageByApp, type UsageByDay, type UsageByKey, type UsageQuery } from "./business-types";
@@ -11427,6 +11428,10 @@ export class MysqlStore implements DataStore {
         db.select({ logo: s.restaurants.logoAssetId, cover: s.restaurants.coverAssetId, menu: s.restaurants.menu }).from(s.restaurants).where(eq(s.restaurants.appId, appId)),
         db.select({ id: s.teachers.photoAssetId }).from(s.teachers).where(eq(s.teachers.appId, appId)),
         db.select({ id: s.vehicleTypes.imageAssetId }).from(s.vehicleTypes).where(eq(s.vehicleTypes.appId, appId)),
+        // 309 A real estate company's projects, models and units.
+        db.select({ data: realtySchema.realtyProjects.data }).from(realtySchema.realtyProjects).where(eq(realtySchema.realtyProjects.appId, appId)),
+        db.select({ data: realtySchema.realtyModels.data }).from(realtySchema.realtyModels).where(eq(realtySchema.realtyModels.appId, appId)),
+        db.select({ data: realtySchema.realtyUnits.data }).from(realtySchema.realtyUnits).where(eq(realtySchema.realtyUnits.appId, appId)),
       ]),
     );
     return assetIdsIn(JSON.stringify(rows));
@@ -14972,7 +14977,7 @@ function liveLicense() {
 
 /** 132.112 The tables by their names. */
 const TABLES_BY_NAME = new Map<string, MySqlTable>(
-  (Object.values(schema) as unknown[])
+  ([...Object.values(schema), ...Object.values(realtySchema)] as unknown[])
     .filter((value): value is MySqlTable => is(value, MySqlTableClass))
     .map((table) => [getTableName(table), table]),
 );

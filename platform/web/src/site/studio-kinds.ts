@@ -1,7 +1,7 @@
 import type { IconName } from "@/components/icon-names";
 import { messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
-import { KINDS } from "@/lib/app/kinds";
+import { PUBLIC_KINDS } from "@/lib/app/kinds";
 import type { StudioDemoId } from "@/lib/demo/constants";
 import type { AppScreen } from "@/lib/marketing";
 import { STUDIO_ONLY_KINDS } from "@/lib/studio/section";
@@ -43,7 +43,7 @@ export function studioKindCards(lang: Lang): StudioKindCard[] {
     travel: { title: m.travelTitle, text: m.travelText, screen: "safra-explore", ...demo("travel") },
     car_showroom: { title: m.showroomTitle, text: m.showroomText, screen: shownScreen(STORIES["car-showroom"], lang, "showroom-majd-home"), ...story("car-showroom") },
   };
-  return KINDS.filter((kind) => STUDIO_ONLY_KINDS.has(kind.id) && cards[kind.id]).flatMap((kind) => {
+  return PUBLIC_KINDS.filter((kind) => STUDIO_ONLY_KINDS.has(kind.id) && cards[kind.id]).flatMap((kind) => {
     const card = { id: kind.id, icon: kind.marketing.icon, ...cards[kind.id]! };
     // 113 A university is a school project of its own, and a part of the school's story.
     return kind.id === "school" ? [card, { ...card, id: "university", icon: "workspace_premium", title: m.universityTitle, text: m.universityText, screen: "school-sig-b-home" }] : [card];

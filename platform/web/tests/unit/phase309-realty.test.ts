@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import { mergeRows, readAmount, readLeadRows, readPhone, readUnitRows } from "@/lib/realty/import";
 import { isLate, nextAgent } from "@/lib/realty/leads";
 import { matchUnits } from "@/lib/realty/match";
-import { schedule, unitPrice } from "@/lib/realty/pricing";
+import { CATALOG_CURRENCIES, parsePrice } from "@/lib/catalog/money";
+import { priceField, realtyMoney, schedule, unitPrice } from "@/lib/realty/pricing";
 import { EMPTY_PROJECT } from "@/lib/realty/settings";
 import { parseDelimited, readSheet } from "@/lib/realty/sheet";
 import { MemoryRealtyStore } from "@/lib/realty/store/memory";
@@ -177,5 +178,17 @@ describe("309 who gets a client, who is late, and what suits them", () => {
     expect(found.map((m) => m.unit.id)).toEqual([1, 9, 10, 11]);
     expect(matchUnits(wish, units.filter((u) => u.id === 4), [project], [])[0]).toMatchObject({ over: true, score: 80 });
     expect(matchUnits(EMPTY_WISH, units, [project], [])).toEqual([]);
+  });
+});
+
+describe("309 money as the pages show it", () => {
+  it("fills a price's field so that it reads back the same, in every currency", () => {
+    for (const currency of CATALOG_CURRENCIES) for (const cents of [25_000_000, 24_500_000_00, 100_00, 999_00]) expect(parsePrice(priceField(cents, currency), currency), `${currency} ${priceField(cents, currency)}`).toBe(cents);
+    expect(priceField(24_500_000_50, "EGP")).toBe("24,500,000.50");
+    expect(priceField(null, "EGP")).toBe("");
+  });
+  it("says a large price short", () => {
+    expect(realtyMoney(24_500_000_00, "EGP", "ar", true)).toContain("24.5 مليون");
+    expect(realtyMoney(5_400_000_00, "EGP", "en")).toContain("5,400,000");
   });
 });
