@@ -6353,4 +6353,5 @@ the frame to it and left every drag to the lesson.
 |---|---|---|
 | [x] | 309.1 The height another site's page says is capped to the area between the lesson's bars, and the page always scrolls inside its frame; the academy's own pages are still measured and shown whole | `embed_sizing_test.dart`, `phase309_exam_in_lesson_test.dart` |
 | [x] | 309.2 The premium and Studio lessons measure that area (they counted no bars, so a frame was taller than what is in view), with a strip of the lesson left to scroll by | `phase309_exam_in_lesson_test.dart` |
-| [ ] | 309.3 New builds of the academies' apps, when the owner asks, and the exam tried on a real iPhone | the owner |
+| [x] | 309.3 Reaches the apps in the stores with `CLIENT_APP_RELEASE` 21, as the owner asked (every active app, 4 an hour) | `publish-for-all.test.ts` |
+| [ ] | 309.4 The exam tried on a real iPhone | the owner |
