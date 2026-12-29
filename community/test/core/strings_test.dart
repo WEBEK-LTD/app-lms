@@ -13,8 +13,12 @@ void main() {
     ) as Map<String, dynamic>).entries)
       if (!key.startsWith('@')) key: value as String,
   };
+  // A plural's own words are no value ("one{Antwort}").
+  final value = RegExp(
+    r'(?<!(?:zero|one|two|few|many|other|=\d+)\s?)\{(\w+)[,}]',
+  );
   Set<String> values(String text) => {
-    for (final m in RegExp(r'\{(\w+)[,}]').allMatches(text)) m[1]!,
+    for (final m in value.allMatches(text)) m[1]!,
   };
 
   final english = strings('en');
