@@ -271,3 +271,44 @@ test("189 once Stories are saved: a click on a slide lists the slides, says they
   await expect(list.locator('[data-studio-slide-row][aria-current="true"]')).toHaveCount(0);
   await expect(note).toBeVisible();
 });
+
+test("165.12 a move made as the answer to the one before arrives is kept", async () => {
+  await own.goto("/studio/project/stories");
+  await expect(rows()).toHaveCount(5);
+  const before = await order();
+  const last = before.at(-1)!;
+  // Three presses on the last one's arrow: the second between the first one's answer and the page's next drawing, the third just after.
+  await own.evaluate(async (name) => {
+    const press = () =>
+      [...document.querySelectorAll("[data-story]")]
+        .find((row) => row.getAttribute("data-story") === name)!
+        .querySelector<HTMLButtonElement>('button[aria-label^="Move up"]')!
+        .click();
+    const real = window.fetch;
+    const second = new Promise<void>((done) => {
+      window.fetch = async (...args) => {
+        const answer = await real(...args);
+        if (!new Headers(args[1]?.headers).has("next-action")) return answer;
+        window.fetch = real;
+        const copy = new Response(await answer.arrayBuffer(), { status: answer.status, headers: answer.headers });
+        Object.defineProperty(copy, "url", { value: answer.url });
+        void (async () => {
+          for (let i = 0; i < 400; i += 1) await null;
+          press();
+          done();
+        })();
+        return copy;
+      };
+    });
+    press();
+    await second;
+    await new Promise((r) => setTimeout(r, 5));
+    press();
+  }, last);
+  const rest = before.slice(0, -1);
+  const moved = [rest[0], last, ...rest.slice(1)];
+  await expect.poll(order).toEqual(moved);
+  await expect(own.getByText("Order saved")).toBeVisible();
+  await own.reload();
+  await expect.poll(order).toEqual(moved);
+});
