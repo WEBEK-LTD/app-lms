@@ -1934,7 +1934,7 @@ Select **Sign out** next to a phone you no longer use or don't recognise; it sto
     title: "Yallapp Courier for your couriers",
     description: "How a delivery company's couriers work in Yallapp Courier: choosing it, adding your couriers, and what a courier does to sign in and deliver.",
     steps: false,
-    body: `Yallapp Courier is Yallapp's own app for couriers, for every delivery company made in [Yallapp Studio](/docs/yallapp-studio) that chooses it. Your couriers sign in to it once, choose your company and work on your jobs, with your name and logo. You build and publish nothing for them. It is coming to Google Play and the App Store.
+    body: `Yallapp Courier is Yallapp's own app for couriers, for every delivery company made in [Yallapp Studio](/docs/yallapp-studio) that chooses it. Your couriers sign in to it once, choose your company and work on your jobs, with your name and logo. You build and publish nothing for them. It is on Google Play, and it is coming to the App Store.
 
 ## Choosing Yallapp Courier
 

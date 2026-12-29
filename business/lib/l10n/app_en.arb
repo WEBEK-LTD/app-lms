@@ -3659,6 +3659,29 @@
   "tmQuietOff": "Notifications at any hour.",
   "tmQuietFrom": "From",
   "tmQuietTo": "To",
+  "copyNumber": "Copy number",
+  "numberCopied": "Number copied",
+  "copyAll": "Copy all",
+  "allCopied": "Name, number and address copied",
+  "printOrder": "Print the order",
+  "printCard": "Print the gift card",
+  "chooseCard": "Choose the card",
+  "cardOccasions": "The occasion",
+  "printThisCard": "Print this card",
+  "printUnavailable": "This phone can't print right now.",
+  "openProduct": "Open the product",
+  "showEverything": "Show everything",
+  "showLess": "Show less",
+  "copyCard": "Copy the message",
+  "cardCopied": "The message was copied",
+  "orderTextCard": "Gift card message: {message}",
+  "@orderTextCard": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
   "minutesAgo": "{count} min ago",
   "@minutesAgo": {
     "placeholders": {

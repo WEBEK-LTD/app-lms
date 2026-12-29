@@ -557,7 +557,7 @@ export const STORIES_TR: StoryCopy = {
             ["Arama ve yol tarifi", "Müşteriyi arama; yolu telefonun harita uygulamasında açma."],
             ["Konum, yalnızca gerektiğinde", "Paket yoldayken ve ekran açıkken paylaşılır."],
             ["Mağazada kendi uygulaması", "\"Sahm Express Courier\": kendi sayfası, simgesi ve bildirimleri; App Store'da listelenmez, yalnızca kuryeleriniz içindir."],
-            ["Ya da Yallapp Courier", "Birkaç şirkete çalışan kuryeler için tek uygulama; yakında Google Play ve App Store'da."],
+            ["Ya da Yallapp Courier", "Birkaç şirkete çalışan kuryeler için tek uygulama; Google Play'de, yakında App Store'da."],
           ],
         },
         {

@@ -1769,5 +1769,21 @@
   "tmDaysLeft": "{count, plural, =1{{count} jour restant} other{{count} jours restants}}",
   "tmAppsCount": "{count, plural, =0{Aucune appli} =1{{count} appli} other{{count} applis}}",
   "tmFiles": "{count, plural, =1{{count} pièce jointe} other{{count} pièces jointes}}",
-  "tmAlertTimes": "{count, plural, =1{Vu une fois} other{Vu {count} fois}}"
+  "tmAlertTimes": "{count, plural, =1{Vu une fois} other{Vu {count} fois}}",
+  "copyNumber": "Copier le numéro",
+  "numberCopied": "Numéro copié",
+  "copyAll": "Tout copier",
+  "allCopied": "Nom, numéro et adresse copiés",
+  "printOrder": "Imprimer la commande",
+  "printCard": "Imprimer la carte cadeau",
+  "chooseCard": "Choisir la carte",
+  "cardOccasions": "L'occasion",
+  "printThisCard": "Imprimer cette carte",
+  "printUnavailable": "Ce téléphone ne peut pas imprimer pour le moment.",
+  "openProduct": "Ouvrir le produit",
+  "showEverything": "Tout afficher",
+  "showLess": "Afficher moins",
+  "copyCard": "Copier le message",
+  "cardCopied": "Le message a été copié",
+  "orderTextCard": "Message de la carte cadeau : {message}"
 }

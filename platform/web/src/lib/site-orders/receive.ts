@@ -1,4 +1,5 @@
 import type { DataStore } from "../data/store";
+import { SITE_DETAIL_KINDS, type SiteLineProduct } from "../data/site-order-types";
 import type { App, SiteOrder, SiteOrderGroup, SiteOrderInput, SiteOrderLine } from "../data/types";
 import { siteApp, type Fail } from "../license/chat";
 import { parseSiteInfo } from "../license/service";
@@ -22,6 +23,11 @@ import { currencyDecimals, isCurrencyCode } from "../market/currency";
 export const SITE_ORDERS_MAX = 50;
 /** Lines kept per order. */
 export const SITE_ORDER_LINES_MAX = 50;
+/** 306 Kept of a line's product: its choices, its details, its description's characters (the plugin sends at most 1,200) and an address's. */
+const CHOICES_MAX = 20;
+const DETAILS_MAX = 20;
+const DESCRIPTION_MAX = 1500;
+const URL_MAX = 1000;
 /** An order Yallapp first hears of later than this after it was placed isn't "new". */
 export const NEW_SITE_ORDER_MS = 2 * 86_400_000;
 
@@ -51,21 +57,31 @@ export function siteOrderGroup(status: string): SiteOrderGroup | null {
 
 const record = (value: unknown): Record<string, unknown> => (value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {});
 
-/** One line of text, at most `max` characters; null when empty. */
-function text(value: unknown, max: number): string | null {
-  if (typeof value !== "string") return null;
+/** Text without markup; what is far longer than anything kept isn't read to its end. */
+function stripTags(value: string): string {
   // Tags out until none is left (nested pieces like "<scr<script>ipt>" make a new one), then no angle brackets at all.
-  let stripped = value;
+  let stripped = value.slice(0, 5000);
   let previous;
   do {
     previous = stripped;
     stripped = stripped.replace(/<[^>]*>/g, "");
   } while (stripped !== previous);
-  const clean = stripped
-    .replace(/[<>]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-  return clean ? clean.slice(0, max) : null;
+  return stripped.replace(/[<>]/g, "");
+}
+
+/** At most `max` characters, never half of an emoji; null when empty. */
+const upTo = (value: string, max: number): string | null => value.trim().slice(0, max).replace(/[\uD800-\uDBFF]$/, "") || null;
+
+/** One line of text, at most `max` characters; null when empty. */
+function text(value: unknown, max: number): string | null {
+  return typeof value === "string" ? upTo(stripTags(value).replace(/\s+/g, " "), max) : null;
+}
+
+/** 306 The same with its paragraphs, a blank line between them at most. */
+function paragraphs(value: unknown, max: number): string | null {
+  if (typeof value !== "string") return null;
+  const lines = stripTags(value).split(/\r\n?|\n/).map((line) => line.replace(/\s+/g, " ").trim());
+  return upTo(lines.join("\n").replace(/\n{3,}/g, "\n\n"), max);
 }
 
 /** "150.00" (or a number) in the currency's minor units, rounded to them; null when it isn't an amount. */
@@ -82,23 +98,56 @@ function date(value: unknown): Date | null {
   return Number.isNaN(at.getTime()) ? null : at;
 }
 
-/** The order's page in WordPress's admin: only on the site's own address (`academy.com/learn` → academy.com). */
-function editUrl(value: unknown, siteUrl: string): string | null {
-  if (typeof value !== "string" || value.length > 500) return null;
+/**
+ * A page of the site (the order's in WordPress's admin, 306 a product's): only
+ * on the site's own address (`academy.com/learn` → academy.com). 306
+ * `elsewhere`: a picture, which a shop may keep on another host, over https there.
+ */
+function siteLink(value: unknown, siteUrl: string, max: number, elsewhere = false): string | null {
+  if (typeof value !== "string" || value.length > max) return null;
   try {
     const url = new URL(value);
     const host = (h: string) => h.toLowerCase().replace(/^www\./, "");
     if (url.protocol !== "https:" && url.protocol !== "http:") return null;
-    return host(url.hostname) === host(siteUrl.split("/")[0]!.split(":")[0]!) ? url.toString() : null;
+    const own = host(url.hostname) === host(siteUrl.split("/")[0]!.split(":")[0]!);
+    if (!own && !(elsewhere && url.protocol === "https:")) return null;
+    // Written out, it may be longer (a file named in Arabic).
+    const written = url.toString();
+    return written.length > max ? null : written;
   } catch {
     return null;
   }
 }
 
+const wooIdOf = (value: unknown): number | null => (typeof value === "number" && Number.isSafeInteger(value) && value > 0 ? value : null);
+
+/** 306 A line's product; null when the site names one it no longer has, undefined when it says nothing of it (a plugin before 0.4.63). */
+function lineProduct(line: Record<string, unknown>, siteUrl: string): SiteLineProduct | null | undefined {
+  const details: SiteLineProduct["details"] = [];
+  for (const raw of Array.isArray(line.details) ? line.details.slice(0, DETAILS_MAX) : []) {
+    const detail = record(raw);
+    const kind = SITE_DETAIL_KINDS.find((k) => k === detail.kind);
+    const label = text(detail.label, 80);
+    const value = text(detail.value, 300);
+    if (label && value) details.push({ ...(kind ? { kind } : {}), label, value });
+  }
+  const product: SiteLineProduct = {
+    id: wooIdOf(line.product_id),
+    variationId: wooIdOf(line.variation_id),
+    sku: text(line.sku, 100),
+    imageUrl: siteLink(line.image_url, siteUrl, URL_MAX, true),
+    url: siteLink(line.permalink, siteUrl, URL_MAX),
+    description: paragraphs(line.description, DESCRIPTION_MAX),
+    details,
+  };
+  if (product.sku || product.imageUrl || product.url || product.description || details.length) return product;
+  return product.id ? null : undefined;
+}
+
 /** One order of the delivery, checked; null when it can't be read. */
 export function parseSiteOrder(value: unknown, appId: string, siteUrl: string, now: Date): (SiteOrderInput & { backfill: boolean }) | null {
   const o = record(value);
-  const wooId = typeof o.id === "number" && Number.isSafeInteger(o.id) && o.id > 0 ? o.id : null;
+  const wooId = wooIdOf(o.id);
   const status = typeof o.status === "string" && /^[a-z0-9_-]{1,40}$/.test(o.status.replace(/^wc-/, "")) ? o.status.replace(/^wc-/, "") : null;
   const currency = typeof o.currency === "string" && isCurrencyCode(o.currency) ? o.currency : null;
   const placedAt = date(o.created_at);
@@ -111,7 +160,16 @@ export function parseSiteOrder(value: unknown, appId: string, siteUrl: string, n
     const line = record(raw);
     const name = text(line.name, 200);
     const quantity = typeof line.quantity === "number" && Number.isFinite(line.quantity) ? Math.max(0, Math.round(line.quantity)) : 0;
-    if (name && quantity > 0) lines.push({ name, quantity: Math.min(quantity, 1_000_000), totalMinor: minorOf(line.total, currency) ?? 0 });
+    if (!name || quantity === 0) continue;
+    const choices = (Array.isArray(line.choices) ? line.choices.slice(0, CHOICES_MAX) : []).flatMap((c) => text(c, 400) ?? []);
+    const product = lineProduct(line, siteUrl);
+    lines.push({
+      name,
+      quantity: Math.min(quantity, 1_000_000),
+      totalMinor: minorOf(line.total, currency) ?? 0,
+      ...(choices.length ? { choices } : {}),
+      ...(product !== undefined ? { product } : {}),
+    });
   }
   const c = record(o.customer);
   const customer = { name: text(c.name, 120), phone: text(c.phone, 40), email: text(c.email, 191) };
@@ -136,7 +194,7 @@ export function parseSiteOrder(value: unknown, appId: string, siteUrl: string, n
     shipping: shipping.city || shipping.address ? shipping : null,
     paymentMethod: text(o.payment_method, 120),
     viaApp: o.via_app === true,
-    editUrl: editUrl(o.edit_url, siteUrl),
+    editUrl: siteLink(o.edit_url, siteUrl, 500),
     placedAt,
     paidAt: date(o.paid_at),
     // A site that doesn't say when it changed: now (the latest delivery wins).

@@ -227,6 +227,8 @@ class _ShipmentBody extends ConsumerWidget {
                 address: s.pickup.full,
                 lat: s.pickup.lat,
                 lng: s.pickup.lng,
+                personName: detail.senderName ?? s.pickup.name,
+                personPhone: detail.senderPhone,
               ),
             ],
           ),
@@ -247,6 +249,8 @@ class _ShipmentBody extends ConsumerWidget {
                 address: s.dropoff.full,
                 lat: s.dropoff.lat,
                 lng: s.dropoff.lng,
+                personName: detail.recipientName,
+                personPhone: detail.recipientPhone,
                 detail: s.distanceKm == null
                     ? null
                     : km(context, s.distanceKm!),

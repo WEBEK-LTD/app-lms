@@ -5802,6 +5802,56 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tmQuietTo => 'Bitiş';
 
   @override
+  String get copyNumber => 'Numarayı kopyala';
+
+  @override
+  String get numberCopied => 'Numara kopyalandı';
+
+  @override
+  String get copyAll => 'Tümünü kopyala';
+
+  @override
+  String get allCopied => 'Ad, numara ve adres kopyalandı';
+
+  @override
+  String get printOrder => 'Siparişi yazdır';
+
+  @override
+  String get printCard => 'Hediye kartını yazdır';
+
+  @override
+  String get chooseCard => 'Kartı seçin';
+
+  @override
+  String get cardOccasions => 'Özel gün';
+
+  @override
+  String get printThisCard => 'Bu kartı yazdır';
+
+  @override
+  String get printUnavailable => 'Bu telefon şu anda yazdıramıyor.';
+
+  @override
+  String get openProduct => 'Ürünü aç';
+
+  @override
+  String get showEverything => 'Tümünü göster';
+
+  @override
+  String get showLess => 'Daha az göster';
+
+  @override
+  String get copyCard => 'Mesajı kopyala';
+
+  @override
+  String get cardCopied => 'Mesaj kopyalandı';
+
+  @override
+  String orderTextCard(String message) {
+    return 'Hediye kartı mesajı: $message';
+  }
+
+  @override
   String minutesAgo(int count) {
     return '$count dk önce';
   }

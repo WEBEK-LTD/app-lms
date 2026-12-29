@@ -23,7 +23,7 @@ describe("200 the how-to-pay email", () => {
   it("is in the receipt's look: the logo, light and dark, the business's colour", () => {
     const html = awaitingPaymentHtml(base);
     expect(html).toContain('<img src="https://yallapp.com.tr/api/v1/assets/logo-1"');
-    expect(html).toContain('<meta name="color-scheme" content="light dark">');
+    expect(html).toContain('<meta name="color-scheme" content="light only">');
     expect(html).toContain("@media (prefers-color-scheme: dark)");
     expect(html).toContain("[data-ogsc]");
     expect(html).toContain("background:#8E2B4E");

@@ -351,6 +351,9 @@ mixin _FakeStudio implements OwnerApi {
       List<String> options = const [],
       int? addonOf,
       Json? sale,
+      String? variant,
+      List<String> photos = const [],
+      Json? product,
     }) => {
       'product_id': productId,
       'name': name,
@@ -358,8 +361,19 @@ mixin _FakeStudio implements OwnerApi {
       'unit': m(unit),
       'total': m(unit * quantity),
       'options': options,
-      'variant': null,
+      'variant': variant,
       'digital': false,
+      'image_url': photos.firstOrNull,
+      'product': product == null
+          ? null
+          : {
+              'id': productId,
+              'url':
+                  'https://yallapp.com.tr/a/'
+                  '${FakeOwnerApi.flowersId}/product/$productId',
+              'images': photos,
+              ...product,
+            },
       'addon_of': ?addonOf,
       'flash_sale': sale,
     };
@@ -416,12 +430,59 @@ mixin _FakeStudio implements OwnerApi {
           lines: [
             line(
               11,
-              'Blush Garden - Deluxe',
+              'Blush Garden',
               180000,
+              variant: 'Deluxe',
               options: const ['Wrap: Kraft paper'],
               sale: {'id': 4, 'title': "Mother's Day roses", 'percent': 25},
+              // 306 The product in full, as the shop wrote it.
+              photos: [
+                for (final p in const ['blush-bouquet', 'ranunculus', 'stems'])
+                  'https://yallapp.com.tr/flower-photos/$p.jpg',
+              ],
+              product: {
+                'sku': 'BG-02-D',
+                'description':
+                    'Garden roses, ranunculus and soft pink carnations, '
+                    'tied by hand the morning they leave.\n\n'
+                    'Comes in its own water, ready for the vase.',
+                'details': [
+                  {'label': 'Bouquet size', 'value': 'Deluxe'},
+                  {'label': 'Code (SKU)', 'value': 'BG-02-D'},
+                  {'label': 'Category', 'value': 'Bouquets'},
+                  {'label': 'Price today', 'value': m(180000)['formatted']},
+                  {
+                    'label': 'Before the discount',
+                    'value': m(240000)['formatted'],
+                  },
+                  {'label': 'Left in stock', 'value': '18'},
+                  {'label': 'Size', 'value': 'W 35 × H 50 cm'},
+                  {'label': 'Stems', 'value': '24'},
+                ],
+                'info': [
+                  {
+                    'title': 'Care',
+                    'text':
+                        'Trim the stems and change the water every two days.',
+                  },
+                ],
+              },
             ),
-            line(21, 'Belgian chocolate box', 25000, addonOf: 11),
+            line(
+              21,
+              'Belgian chocolate box',
+              25000,
+              addonOf: 11,
+              product: {
+                'sku': 'CH-10',
+                'description': null,
+                'details': [
+                  {'label': 'Code (SKU)', 'value': 'CH-10'},
+                  {'label': 'Left in stock', 'value': '40'},
+                ],
+                'info': const <Json>[],
+              },
+            ),
             line(22, 'Greeting card', 4500, addonOf: 11),
           ],
           amounts: {
@@ -688,6 +749,15 @@ mixin _FakeStudio implements OwnerApi {
       };
   }
 
+  /// 306 The menu's dishes by their names: the picture and the description.
+  static const _dishes = <String, (String?, String?)>{
+    'Smash burger': (
+      'https://yallapp.com.tr/demo-photos/kofta.jpg',
+      'Two beef patties, cheddar, pickles and the house sauce.',
+    ),
+    'Fries': (null, null),
+  };
+
   Json _foodOrder({
     required int number,
     required String status,
@@ -731,6 +801,20 @@ mixin _FakeStudio implements OwnerApi {
             'name': l.$2,
             'options': l.$4,
             'total': _money(l.$3),
+            // 306 Its dish, as the menu has it; none for one deleted since.
+            'image_url': _dishes[l.$2]?.$1,
+            'product': switch (_dishes[l.$2]) {
+              (final photo, final description) => {
+                'id': l.$2.hashCode,
+                'url': null,
+                'sku': null,
+                'images': [?photo],
+                'description': description,
+                'details': <Json>[],
+                'info': <Json>[],
+              },
+              null => null,
+            },
           },
       ],
       'subtotal': _money(subtotal),
@@ -1386,6 +1470,24 @@ mixin _FakeStudio implements OwnerApi {
               .replaceFirst(RegExp(r'^\d+ × '), ''),
           'options': <String>[],
           'total': _money(total),
+          // 306 The oil is still sold there; the rest was deleted since.
+          if (summary.contains('Olive oil')) ...{
+            'image_url': 'https://yallapp.com.tr/demo-photos/sunflower-oil.jpg',
+            'product': {
+              'id': 71,
+              'url': null,
+              'sku': 'OIL-1L',
+              'images': [
+                'https://yallapp.com.tr/demo-photos/sunflower-oil.jpg',
+              ],
+              'description': 'Cold pressed from early olives.',
+              'details': [
+                {'label': 'Code (SKU)', 'value': 'OIL-1L'},
+                {'label': 'Brand', 'value': 'Zeytin'},
+              ],
+              'info': <Json>[],
+            },
+          },
         },
       ],
       'customer': {

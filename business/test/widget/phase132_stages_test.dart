@@ -59,7 +59,7 @@ Future<TestApp> _open(
   String location, {
   String language = 'en',
   Brightness? brightness,
-  double height = 1400,
+  double height = 2600,
 }) async {
   final app = TestApp(
     api: FakeOwnerApi()..language = language,
@@ -299,7 +299,7 @@ void main() {
   testWidgets('the history: who, when, why, the new day and the team note', (
     tester,
   ) async {
-    await _open(tester, '/orders/2050', height: 2000);
+    await _open(tester, '/orders/2050', height: 4000);
     expect(find.text('Postponed · Recipient not available'), findsOneWidget);
     expect(
       find.text(
@@ -367,7 +367,7 @@ void main() {
       '/orders/2050',
       language: 'ar',
       brightness: Brightness.dark,
-      height: 2000,
+      height: 4000,
     );
     expect(find.text('التوصيل'), findsWidgets);
     expect(find.text('مؤجَّل · المستلم غير متاح'), findsOneWidget);

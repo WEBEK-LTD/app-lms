@@ -77,8 +77,45 @@ import UIKit
         }
       }
     }
+    // 306 An order's sheet or its gift card, on paper (lib/core/services/print.dart).
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "YallappPrint") {
+      let channel = FlutterMethodChannel(
+        name: "tr.com.yallapp.business/print", binaryMessenger: registrar.messenger())
+      channel.setMethodCallHandler { call, result in
+        guard call.method == "pdf" else { return result(FlutterMethodNotImplemented) }
+        let args = call.arguments as? [String: Any]
+        guard let pdf = (args?["data"] as? FlutterStandardTypedData)?.data,
+          OrderPrinter.show(pdf, name: args?["name"] as? String ?? "order")
+        else { return result(FlutterError(code: "unavailable", message: nil, details: nil)) }
+        result(nil)
+      }
+    }
     // 214 The home-screen widget and the new orders' Live Activities.
     WidgetBridge.register(engineBridge.pluginRegistry)
+  }
+}
+
+/// 306 iOS's print window (AirPrint, or saved from its preview) on a finished PDF.
+enum OrderPrinter {
+  static func show(_ pdf: Data, name: String) -> Bool {
+    guard UIPrintInteractionController.isPrintingAvailable, UIPrintInteractionController.canPrint(pdf)
+    else { return false }
+    let info = UIPrintInfo.printInfo()
+    info.jobName = name
+    info.outputType = .general
+    let controller = UIPrintInteractionController.shared
+    controller.printInfo = info
+    controller.printingItem = pdf
+    // An iPad opens it from a place on the screen: the page's top corner, by the button.
+    if UIDevice.current.userInterfaceIdiom == .pad {
+      let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+      guard let view = scenes.flatMap(\.windows).first(where: \.isKeyWindow)?.rootViewController?.view
+      else { return false }
+      let start = view.effectiveUserInterfaceLayoutDirection == .rightToLeft ? 60 : view.bounds.width - 60
+      let corner = CGRect(x: start, y: view.safeAreaInsets.top + 44, width: 1, height: 1)
+      return controller.present(from: corner, in: view, animated: true, completionHandler: nil)
+    }
+    return controller.present(animated: true, completionHandler: nil)
   }
 }
 

@@ -18,12 +18,13 @@ use Yallapp\Store\Checkout;
  * placed on the site (on the website, or in the app through the site's checkout) and each change
  * of its status or refunds, as a compact record: its number, status, amounts, dates, items, the
  * customer's name, phone and email, where it goes, the payment method's title, whether it came
- * from the app and its page in wp-admin. Never during the checkout: the order's ID is queued (an
+ * from the app and its page in wp-admin; 306 each item with its product in full (its picture, link,
+ * code, choices, description and details). Never during the checkout: the order's ID is queued (an
  * option) and WP-Cron sends the queue a few seconds later, at most 50 at a time; when Yallapp
  * can't be reached the queue waits and is tried again (1, 5, 30 minutes, then 2 hours; after
- * that with the next license check). Once (after the update to 0.4.61, or the license's
- * activation), the orders of the last 30 days go too (at most 200, `backfill`: never announced
- * as new).
+ * that with the next license check). Once (after the update to 0.4.61, again to 0.4.63 for their
+ * products, or the license's activation), the orders of the last 30 days go too (at most 200,
+ * `backfill`: never announced as new).
  */
 class Site_Orders {
 
@@ -44,6 +45,12 @@ class Site_Orders {
 	const BATCH = 50;
 
 	/**
+	 * 306 Bytes of orders per request: with their products a batch may outgrow what Yallapp reads
+	 * in one (it refuses a longer one), so the orders beyond this go in the next.
+	 */
+	const BATCH_BYTES = 700000;
+
+	/**
 	 * Orders the queue keeps at most (the oldest go first).
 	 */
 	const MAX_QUEUE = 500;
@@ -54,6 +61,15 @@ class Site_Orders {
 	const MAX_LINES = 50;
 
 	/**
+	 * 306 What is kept of an item's product: its choices, its details, and the characters of its
+	 * description and of each link.
+	 */
+	const MAX_CHOICES     = 20;
+	const MAX_DETAILS     = 20;
+	const MAX_DESCRIPTION = 1200;
+	const MAX_URL         = 1000;
+
+	/**
 	 * The backfill: the days and the orders at most.
 	 */
 	const BACKFILL_DAYS = 30;
@@ -61,9 +77,10 @@ class Site_Orders {
 
 	/**
 	 * The backfill's version: it goes once per site (and again after the license's activation);
-	 * raised only when the record gains something the backfilled orders should have too.
+	 * raised only when the record gains something the backfilled orders should have too (2: 306
+	 * the items' products).
 	 */
-	const BACKFILL_VERSION = '1';
+	const BACKFILL_VERSION = '2';
 
 	/**
 	 * Tries of a batch Yallapp couldn't take, before waiting for the next license check.
@@ -222,14 +239,24 @@ class Site_Orders {
 		$started  = microtime( true );
 		$batch    = array_slice( $queue, 0, self::BATCH, true );
 		$orders   = array();
+		$done     = array();
+		$bytes    = 0;
 		$decimals = function_exists( 'wc_get_price_decimals' ) ? (int) wc_get_price_decimals() : 2;
 		foreach ( $batch as $id => $entry ) {
 			$order = wc_get_order( $id );
 			// A refund, a deleted order or a draft of the checkout block: nothing to send.
 			if ( ! $order instanceof \WC_Order || 'checkout-draft' === $order->get_status() ) {
+				$done[] = $id;
 				continue;
 			}
-			$orders[] = self::record( self::facts( $order ), ! empty( $entry['b'] ), $decimals );
+			$record = self::record( self::facts( $order ), ! empty( $entry['b'] ), $decimals );
+			$size   = strlen( (string) wp_json_encode( $record ) );
+			if ( ! self::fits( $bytes, $size ) ) {
+				break;
+			}
+			$bytes   += $size;
+			$orders[] = $record;
+			$done[]   = $id;
 		}
 		$code = $orders ? $this->plugin->license()->send_site_orders( $orders ) : 200;
 		if ( License_Client::forget_should_retry( $code ) ) {
@@ -245,11 +272,22 @@ class Site_Orders {
 		}
 		// Taken, or refused for good (the license isn't active here, a body it can't read): the batch goes.
 		delete_option( self::ATTEMPT_OPTION );
-		$left = self::queue_done( self::queued(), array_keys( $batch ), $started );
+		$left = self::queue_done( self::queued(), $done, $started );
 		update_option( self::QUEUE_OPTION, $left, false );
 		if ( $left && ! wp_next_scheduled( self::SEND_HOOK ) ) {
 			wp_schedule_single_event( time() + 1, self::SEND_HOOK );
 		}
+	}
+
+	/**
+	 * 306 Whether an order still goes in this request; one alone always does. Pure.
+	 *
+	 * @param int $bytes The request's orders so far, in bytes.
+	 * @param int $size  The order's own bytes.
+	 * @return bool
+	 */
+	public static function fits( $bytes, $size ) {
+		return 0 === (int) $bytes || $bytes + $size <= self::BATCH_BYTES;
 	}
 
 	/**
@@ -314,10 +352,13 @@ class Site_Orders {
 			if ( count( $lines ) >= self::MAX_LINES ) {
 				break;
 			}
-			$lines[] = array(
-				'name'     => (string) $item->get_name(),
-				'quantity' => (int) $item->get_quantity(),
-				'total'    => (float) $item->get_total(),
+			$lines[] = array_merge(
+				array(
+					'name'     => (string) $item->get_name(),
+					'quantity' => (int) $item->get_quantity(),
+					'total'    => (float) $item->get_total(),
+				),
+				self::product_facts( $item )
 			);
 		}
 		$time    = static function ( $date ) {
@@ -358,6 +399,185 @@ class Site_Orders {
 	}
 
 	/**
+	 * 306 What the item sold: what was chosen (the item keeps it) and its product as it is today;
+	 * only the choices of a product deleted since. All of it is extra: another plugin's code that
+	 * fails in here never keeps the order from going.
+	 *
+	 * @param object $item Order item.
+	 * @return array
+	 */
+	private static function product_facts( $item ) {
+		if ( ! method_exists( $item, 'get_product' ) ) {
+			return array();
+		}
+		$facts = array();
+		try {
+			$facts['product_id']   = (int) $item->get_product_id();
+			$facts['variation_id'] = (int) $item->get_variation_id();
+			$facts['choices']      = array();
+			// The ones the item's name says too ("Roses - Large"), so each is read under its own name.
+			foreach ( (array) $item->get_formatted_meta_data( '_', true ) as $meta ) {
+				$facts['choices'][] = array(
+					'label' => (string) $meta->display_key,
+					'value' => (string) $meta->display_value,
+				);
+			}
+			$product = $item->get_product();
+			return is_object( $product ) ? array_merge( $facts, self::about( $product ) ) : $facts;
+		} catch ( \Throwable $error ) {
+			return $facts;
+		}
+	}
+
+	/**
+	 * 306 A product's code, picture, page, description and details. A variation has its own code,
+	 * picture, weight and size (WooCommerce gives its product's when it has none) and its product's
+	 * description after its own.
+	 *
+	 * @param \WC_Product $product Product or variation.
+	 * @return array
+	 */
+	private static function about( $product ) {
+		$parent = $product->is_type( 'variation' ) ? wc_get_product( $product->get_parent_id() ) : null;
+		$main   = is_object( $parent ) ? $parent : $product;
+		$image  = (int) $product->get_image_id();
+		$texts  = array( '' !== trim( (string) $main->get_short_description() ) ? $main->get_short_description() : $main->get_description() );
+		if ( $main !== $product ) {
+			array_unshift( $texts, $product->get_description() );
+		}
+		return array(
+			'sku'         => (string) $product->get_sku(),
+			'image_url'   => $image ? (string) wp_get_attachment_image_url( $image, 'woocommerce_single' ) : '',
+			// A product in the trash has no page.
+			'permalink'   => 'trash' === $main->get_status() ? '' : (string) $product->get_permalink(),
+			'description' => self::without_shortcodes( implode( "\n\n", array_filter( array_map( 'strval', $texts ) ) ) ),
+			'details'     => self::details( $product, $main ),
+		);
+	}
+
+	/**
+	 * 306 What else the shop says of a product, as its page's Additional information does: its
+	 * categories and brand, its attributes (not the ones chosen from, nor those hidden from the
+	 * page), its weight and its size in the shop's units. `kind` lets Yallapp name the ones it knows
+	 * in the reader's language.
+	 *
+	 * @param \WC_Product $product Product or variation.
+	 * @param \WC_Product $main    The product, a variation's too.
+	 * @return array[]
+	 */
+	private static function details( $product, $main ) {
+		$details = array();
+		$add     = static function ( $kind, $label, $values ) use ( &$details ) {
+			$value = is_array( $values ) ? implode( ', ', array_map( 'strval', $values ) ) : '';
+			if ( '' !== $value ) {
+				$details[] = ( '' !== $kind ? array( 'kind' => $kind ) : array() ) + array(
+					'label' => (string) $label,
+					'value' => $value,
+				);
+			}
+		};
+		$names   = array( 'fields' => 'names' );
+		$add( 'category', __( 'Category', 'yallapp' ), wp_get_post_terms( $main->get_id(), 'product_cat', $names ) );
+		// WooCommerce's own brands, from 9.6.
+		$add( 'brand', __( 'Brand', 'yallapp' ), wp_get_post_terms( $main->get_id(), 'product_brand', $names ) );
+		foreach ( (array) $main->get_attributes() as $attribute ) {
+			if ( is_object( $attribute ) && $attribute->get_visible() && ! $attribute->get_variation() ) {
+				$name = $attribute->get_name();
+				$add( '', wc_attribute_label( $name, $main ), $attribute->is_taxonomy() ? wc_get_product_terms( $main->get_id(), $name, $names ) : $attribute->get_options() );
+			}
+		}
+		if ( $product->has_weight() ) {
+			$add( 'weight', __( 'Weight', 'yallapp' ), array( wc_format_weight( $product->get_weight() ) ) );
+		}
+		if ( $product->has_dimensions() ) {
+			$add( 'size', __( 'Size', 'yallapp' ), array( wc_format_dimensions( $product->get_dimensions( false ) ) ) );
+		}
+		return $details;
+	}
+
+	/**
+	 * 306 A description without its shortcodes' brackets, their text kept (a page builder writes
+	 * the whole description inside them).
+	 *
+	 * @param string $content Description.
+	 * @return string
+	 */
+	private static function without_shortcodes( $content ) {
+		$tags = isset( $GLOBALS['shortcode_tags'] ) && is_array( $GLOBALS['shortcode_tags'] ) ? array_keys( $GLOBALS['shortcode_tags'] ) : array();
+		if ( ! $tags || false === strpos( $content, '[' ) ) {
+			return $content;
+		}
+		return (string) preg_replace( '/\[\/?(?:' . implode( '|', array_map( 'preg_quote', $tags ) ) . ')(?=[\s\]\/])[^\]]*\]/', "\n", $content );
+	}
+
+	/**
+	 * 306 HTML as plain text, at most `$max` characters: tags out, entities read ("10 &times; 20 cm"),
+	 * spaces tidied; on one line, or with its paragraphs (`$lines`). Pure.
+	 *
+	 * @param string $html  HTML.
+	 * @param int    $max   Characters at most.
+	 * @param bool   $lines Keep the line breaks.
+	 * @return string
+	 */
+	private static function plain( $html, $max, $lines = false ) {
+		// A line each: tags alone tell "<li>Lilies</li><li>Roses</li>" apart.
+		$html = $lines ? preg_replace( '#<br\s*/?>|</(?:p|div|li|tr|h[1-6]|blockquote)\s*>#i', "$0\n", (string) $html ) : (string) $html;
+		$text = html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		if ( $lines ) {
+			$text = preg_replace( array( '/\R/u', '/[^\S\n]+/u', '/ ?\n ?/', '/\n{3,}/' ), array( "\n", ' ', "\n", "\n\n" ), $text );
+		} else {
+			$text = preg_replace( '/\s+/u', ' ', $text );
+		}
+		$text = trim( (string) $text );
+		return mb_strlen( $text ) > $max ? rtrim( mb_substr( $text, 0, $max - 1 ) ) . '…' : $text;
+	}
+
+	/**
+	 * 306 An item's product as Yallapp takes it; only what it has. Pure.
+	 *
+	 * @param array $line An item of Site_Orders::facts().
+	 * @return array
+	 */
+	private static function product_record( array $line ) {
+		$url     = static function ( $value ) {
+			$value = esc_url_raw( (string) $value, array( 'http', 'https' ) );
+			return strlen( $value ) <= self::MAX_URL ? $value : '';
+		};
+		$choices = array();
+		foreach ( isset( $line['choices'] ) ? $line['choices'] : array() as $choice ) {
+			$label = self::plain( $choice['label'], 80 );
+			$value = self::plain( $choice['value'], 300 );
+			if ( '' !== $value ) {
+				$choices[] = '' !== $label ? "$label: $value" : $value;
+			}
+		}
+		$details = array();
+		foreach ( isset( $line['details'] ) ? $line['details'] : array() as $detail ) {
+			$detail['label'] = self::plain( $detail['label'], 80 );
+			$detail['value'] = self::plain( $detail['value'], 300 );
+			if ( '' !== $detail['label'] && '' !== $detail['value'] ) {
+				$details[] = $detail;
+			}
+		}
+		$record = array(
+			'product_id'   => isset( $line['product_id'] ) ? (int) $line['product_id'] : 0,
+			'variation_id' => isset( $line['variation_id'] ) ? (int) $line['variation_id'] : 0,
+			'sku'          => self::plain( isset( $line['sku'] ) ? $line['sku'] : '', 100 ),
+			'image_url'    => $url( isset( $line['image_url'] ) ? $line['image_url'] : '' ),
+			'permalink'    => $url( isset( $line['permalink'] ) ? $line['permalink'] : '' ),
+			'choices'      => array_slice( $choices, 0, self::MAX_CHOICES ),
+			'description'  => self::plain( isset( $line['description'] ) ? $line['description'] : '', self::MAX_DESCRIPTION, true ),
+			'details'      => array_slice( $details, 0, self::MAX_DETAILS ),
+		);
+		return array_filter(
+			$record,
+			static function ( $value ) {
+				return ! in_array( $value, array( 0, '', array() ), true );
+			}
+		);
+	}
+
+	/**
 	 * The order as Yallapp takes it (docs/api/platform.yaml, sendSiteOrders): amounts as decimals
 	 * with the shop's decimals, times in UTC, texts trimmed to their lengths. Pure.
 	 *
@@ -380,10 +600,13 @@ class Site_Orders {
 		$lines  = array();
 		foreach ( array_slice( (array) $facts['lines'], 0, self::MAX_LINES ) as $line ) {
 			if ( (int) $line['quantity'] > 0 && '' !== $text( $line['name'], 200 ) ) {
-				$lines[] = array(
-					'name'     => $text( $line['name'], 200 ),
-					'quantity' => (int) $line['quantity'],
-					'total'    => $amount( $line['total'] ),
+				$lines[] = array_merge(
+					array(
+						'name'     => $text( $line['name'], 200 ),
+						'quantity' => (int) $line['quantity'],
+						'total'    => $amount( $line['total'] ),
+					),
+					self::product_record( $line )
 				);
 			}
 		}

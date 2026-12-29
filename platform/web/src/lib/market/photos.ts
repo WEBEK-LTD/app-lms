@@ -248,7 +248,7 @@ export async function fetchLinkedPhoto(url: string, fetcher: PhotoFetcher): Prom
 }
 
 /** The body, or null once it passes `max` bytes (reading stops there). */
-async function readCapped(response: Response, max: number): Promise<Uint8Array | null> {
+export async function readCapped(response: Response, max: number): Promise<Uint8Array | null> {
   if (!response.body) return new Uint8Array(await response.arrayBuffer());
   const reader = response.body.getReader();
   const parts: Uint8Array[] = [];

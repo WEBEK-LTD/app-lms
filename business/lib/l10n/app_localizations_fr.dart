@@ -5837,6 +5837,57 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tmQuietTo => 'À';
 
   @override
+  String get copyNumber => 'Copier le numéro';
+
+  @override
+  String get numberCopied => 'Numéro copié';
+
+  @override
+  String get copyAll => 'Tout copier';
+
+  @override
+  String get allCopied => 'Nom, numéro et adresse copiés';
+
+  @override
+  String get printOrder => 'Imprimer la commande';
+
+  @override
+  String get printCard => 'Imprimer la carte cadeau';
+
+  @override
+  String get chooseCard => 'Choisir la carte';
+
+  @override
+  String get cardOccasions => 'L\'occasion';
+
+  @override
+  String get printThisCard => 'Imprimer cette carte';
+
+  @override
+  String get printUnavailable =>
+      'Ce téléphone ne peut pas imprimer pour le moment.';
+
+  @override
+  String get openProduct => 'Ouvrir le produit';
+
+  @override
+  String get showEverything => 'Tout afficher';
+
+  @override
+  String get showLess => 'Afficher moins';
+
+  @override
+  String get copyCard => 'Copier le message';
+
+  @override
+  String get cardCopied => 'Le message a été copié';
+
+  @override
+  String orderTextCard(String message) {
+    return 'Message de la carte cadeau : $message';
+  }
+
+  @override
   String minutesAgo(int count) {
     return 'il y a $count min';
   }

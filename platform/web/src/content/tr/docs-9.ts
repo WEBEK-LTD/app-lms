@@ -82,7 +82,7 @@ Studio paketlerini [fiyatlar sayfasında](/pricing) ve [Yallapp Studio](/yallapp
   "yallapp-courier": {
     title: "Kuryeleriniz için Yallapp Courier",
     description: "Bir teslimat şirketinin kuryeleri Yallapp Courier'da nasıl çalışır: onu seçmek, kuryelerinizi eklemek ve bir kuryenin giriş yapıp teslimat yapmak için yaptıkları.",
-    body: `Yallapp Courier, Yallapp'ın kuryeler için kendi uygulamasıdır; [Yallapp Studio](/docs/yallapp-studio)'da yapılmış ve onu seçen her teslimat şirketi içindir. Kuryeleriniz ona bir kez giriş yapar, şirketinizi seçer ve adınız ve logonuzla sizin işleriniz üzerinde çalışır. Onlar için hiçbir şey derlemez ve yayınlamazsınız. Google Play'e ve App Store'a geliyor.
+    body: `Yallapp Courier, Yallapp'ın kuryeler için kendi uygulamasıdır; [Yallapp Studio](/docs/yallapp-studio)'da yapılmış ve onu seçen her teslimat şirketi içindir. Kuryeleriniz ona bir kez giriş yapar, şirketinizi seçer ve adınız ve logonuzla sizin işleriniz üzerinde çalışır. Onlar için hiçbir şey derlemez ve yayınlamazsınız. Google Play'de, yakında App Store'da.
 
 ## Yallapp Courier'ı seçmek
 

@@ -17,7 +17,7 @@ describe("199 the app's emails to its users", () => {
     expect(email.text).toContain("It expires in 5 minutes");
     expect(email.html).toContain('<img src="https://yallapp.com.tr/api/v1/assets/logo-1"');
     expect(email.html).toContain("Sent by Rose Hour");
-    expect(email.html).toContain('<meta name="color-scheme" content="light dark">');
+    expect(email.html).toContain('<meta name="color-scheme" content="light only">');
     expect(email.html).toContain("@media (prefers-color-scheme: dark)");
   });
 

@@ -10,7 +10,7 @@ import sys
 
 here = pathlib.Path(__file__).parent
 sys.path.insert(0, str(here))
-import strings_a, strings_b, strings_c, strings_d, strings_e, strings_f, strings_g, strings_h, strings_i, strings_j, strings_k, strings_p72, strings_p77, strings_p96, strings_p125, strings_p132, strings_p162, strings_p175, strings_p207, strings_p210, strings_p212, strings_p213, strings_p214, strings_p215, strings_p272, strings_p289, strings_p301  # noqa: E402
+import strings_a, strings_b, strings_c, strings_d, strings_e, strings_f, strings_g, strings_h, strings_i, strings_j, strings_k, strings_p72, strings_p77, strings_p96, strings_p125, strings_p132, strings_p162, strings_p175, strings_p207, strings_p210, strings_p212, strings_p213, strings_p214, strings_p215, strings_p272, strings_p289, strings_p301, strings_p306  # noqa: E402
 
 INTS = {
     "bellUnread": ["count"],
@@ -24,7 +24,7 @@ INTS = {
 }
 ORDER = {"planEnds": ["date", "days"]}
 
-rows = strings_a.S + strings_b.S + strings_c.S + strings_d.S + strings_e.S + strings_f.S + strings_g.S + strings_h.S + strings_i.S + strings_j.S + strings_k.S + strings_p72.S + strings_p77.S + strings_p96.S + strings_p125.S + strings_p132.S + strings_p162.S + strings_p175.S + strings_p207.S + strings_p210.S + strings_p212.S + strings_p213.S + strings_p214.S + strings_p215.S + strings_p272.S + strings_p289.S + strings_p301.S
+rows = strings_a.S + strings_b.S + strings_c.S + strings_d.S + strings_e.S + strings_f.S + strings_g.S + strings_h.S + strings_i.S + strings_j.S + strings_k.S + strings_p72.S + strings_p77.S + strings_p96.S + strings_p125.S + strings_p132.S + strings_p162.S + strings_p175.S + strings_p207.S + strings_p210.S + strings_p212.S + strings_p213.S + strings_p214.S + strings_p215.S + strings_p272.S + strings_p289.S + strings_p301.S + strings_p306.S
 plurals = {k: p for (k, p, *_rest) in strings_c.P + strings_f.P + strings_p77.P + strings_p125.P + strings_p132.P + strings_p162.P + strings_p210.P + strings_p212.P + strings_p289.P + strings_p301.P}
 for (k, p, en, ar, tr) in strings_c.P + strings_f.P + strings_p77.P + strings_p125.P + strings_p132.P + strings_p162.P + strings_p210.P + strings_p212.P + strings_p289.P + strings_p301.P:
     rows.append((k, en, ar, tr))

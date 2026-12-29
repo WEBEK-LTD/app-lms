@@ -338,7 +338,7 @@ describe("71 payment emails carry the receipt", () => {
     expect(mail!.text).not.toContain("/receipts/");
     expect(mail!.html).not.toContain("/receipts/");
     // 198 The premium email in the business's look, light and dark.
-    expect(mail!.html).toContain('<meta name="color-scheme" content="light dark">');
+    expect(mail!.html).toContain('<meta name="color-scheme" content="light only">');
     expect(mail!.html).toContain(">Harbour Books<");
     expect(mail!.text).not.toContain(orderReceiptCode(app.id, paid.id, signingSecret()));
     expect(mail!.text).toContain("Atlas × 1: ₺450");
