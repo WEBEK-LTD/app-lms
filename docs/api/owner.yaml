@@ -1025,6 +1025,69 @@ paths:
         '403': { $ref: '#/components/responses/AccountNotActive' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /apps/{app_id}/orders/{order_id}/print:
+    get:
+      tags: [Orders]
+      operationId: printOrder
+      summary: The order on paper, as a PDF
+      description: |
+        306 One A4 sheet (more when it has many products) in the shop's logo and
+        colour and the person's language (`Accept-Language`): the number, when it
+        leaves, who takes it with a QR for the map, who ordered, each product with
+        its picture, choices, code, details and price, what the total is made of
+        and the gift card's message in a frame. With `part=card`, the gift card
+        alone, in the `design` chosen (`GET /apps/{app_id}/gift-cards`); 404 for
+        an order without a message, 503 when the card's picture can't be read.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/OrderId'
+        - name: part
+          in: query
+          description: '`card`: the gift card alone, on an A6 page.'
+          schema: { type: string, enum: [order, card], default: order }
+        - name: design
+          in: query
+          description: 'With `part=card`: one of `GET /apps/{app_id}/gift-cards`.'
+          schema: { type: string, default: frame }
+      responses:
+        '200':
+          description: The PDF
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503':
+          description: 'The card''s picture can''t be read now (`card_unavailable`)'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /apps/{app_id}/gift-cards:
+    get:
+      tags: [Orders]
+      operationId: listGiftCards
+      summary: The gift cards a shop prints, for every occasion
+      description: |
+        306 The designs `GET /apps/{app_id}/orders/{order_id}/print?part=card`
+        takes, by group, as the app shows them with the customer's own words
+        before printing: an A6 page on its side (419.53 × 297.64 points), its
+        picture without a word on it, and where the words and the shop's logo
+        go. New designs come from the server; the app needs no update.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      responses:
+        '200':
+          description: The designs, in the order to show them
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GiftCards' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
   /apps/{app_id}/site-orders/{order_id}:
     get:
       tags: [Orders]
@@ -1048,6 +1111,33 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Order' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/site-orders/{order_id}/print:
+    get:
+      tags: [Orders]
+      operationId: printSiteOrder
+      summary: A website order on paper
+      description: |
+        306 The same sheet as `GET /apps/{app_id}/orders/{order_id}/print`, for
+        one of the website's WooCommerce orders. They have no gift card: `part=card`
+        is 404. The products' pictures are read from the website (JPEG or PNG, up
+        to 4 MB, the first 12); one that can't be is left out.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/OrderId'
+        - name: part
+          in: query
+          description: '`card`: the gift card alone, on an A6 page.'
+          schema: { type: string, enum: [order, card], default: order }
+      responses:
+        '200':
+          description: The PDF
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/AccountNotActive' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -6872,6 +6962,12 @@ components:
               total: { $ref: '#/components/schemas/Money' }
               variant: { type: [string, 'null'], example: 'Red, Large' }
               digital: { type: boolean }
+              image_url: { type: [string, 'null'], format: uri, description: "306 Its picture, as it was ordered (on the order's own page, else the product's first one). Missing on older servers." }
+              product:
+                oneOf:
+                  - $ref: '#/components/schemas/LineProduct'
+                  - type: 'null'
+                description: "306 Only on an order's own page (`GET …/orders/{order_id}` and the answers of its changes; a website order's when its site sends it): the product in full, as it is today (a website's: as it was when the site last sent the order). Null once it was deleted. Missing in lists, on older servers and in a website order from a plugin before 0.4.63."
               flash_sale:
                 type: [object, 'null']
                 description: 132 Bought at a flash sale's price (`unit` is that price); null otherwise.
@@ -7081,6 +7177,96 @@ components:
         tracking_url: { type: [string, 'null'], format: uri, maxLength: 500 }
         waybill: { type: [string, 'null'], maxLength: 500, description: "The waybill's number, or a link to it." }
         shipped_at: { type: string, format: date-time }
+
+    GiftCards:
+      type: object
+      required: [groups, designs, default, shop]
+      properties:
+        groups:
+          type: array
+          items:
+            type: object
+            required: [id, name]
+            properties:
+              id: { type: string }
+              name: { type: string, description: "In the person's language" }
+        designs:
+          type: array
+          items: { $ref: '#/components/schemas/GiftCardDesign' }
+        default: { type: string, description: 'The design used when none is asked for' }
+        shop:
+          type: object
+          description: What the plain cards take from the shop
+          required: [name, color, logo_url]
+          properties:
+            name: { type: string }
+            logo_url: { type: [string, 'null'], format: uri }
+            color: { type: string, pattern: '^#[0-9a-fA-F]{6}$' }
+
+    GiftCardDesign:
+      type: object
+      required: [id, group, name, preview_url, marks, words, foot, ink, soft, largest, logo]
+      properties:
+        id: { type: string }
+        group: { type: string }
+        name: { type: string }
+        preview_url: { type: [string, 'null'], format: uri, description: 'Its picture, without words; null for a plain card, drawn from `marks`' }
+        marks:
+          type: array
+          description: Rectangles in the shop's colour, filled, or a line round them
+          items:
+            type: object
+            required: [box, line]
+            properties:
+              box: { $ref: '#/components/schemas/CardBox' }
+              line: { type: [number, 'null'], description: "The line's width in points; null: filled" }
+        words: { $ref: '#/components/schemas/CardBox' }
+        foot: { $ref: '#/components/schemas/CardBox' }
+        ink: { type: string, description: "The words' colour" }
+        soft: { type: string, description: "The shop's name's colour" }
+        largest: { type: number, description: 'The largest letters, in points' }
+        logo: { type: boolean, description: "The shop's logo stands at the foot; its name on a dark card" }
+
+    CardBox:
+      type: array
+      description: Left, top, width and height, each a part of the page (0 to 1)
+      items: { type: number, minimum: 0, maximum: 1 }
+      minItems: 4
+      maxItems: 4
+
+    LineProduct:
+      type: object
+      description: |
+        306 The product an order's line sold, in full: its pictures, the link a
+        customer opens it with, its description, and everything the shop wrote
+        about it (`details`: its choices, code, category, brand, price today,
+        stock, weight, size, facts and specifications; `info`: longer texts such
+        as how to use it), each under its name in the person's language.
+      required: [id, url, sku, images, description, details, info]
+      properties:
+        id: { type: [integer, 'null'] }
+        url: { type: [string, 'null'], format: uri, description: The link the app's Share button sends; a website product's page on its site. }
+        sku: { type: [string, 'null'], description: "The shop's code of what was ordered (its variation's, else the product's); among `details` too." }
+        images:
+          type: array
+          items: { type: string, format: uri }
+        description: { type: [string, 'null'] }
+        details:
+          type: array
+          items:
+            type: object
+            required: [label, value]
+            properties:
+              label: { type: string, example: Code (SKU) }
+              value: { type: string, example: SB-01 }
+        info:
+          type: array
+          items:
+            type: object
+            required: [title, text]
+            properties:
+              title: { type: string }
+              text: { type: string }
 
     OrderDetail:
       allOf:
@@ -8028,6 +8214,12 @@ components:
                   name: { type: string }
                   options: { type: array, items: { type: string }, description: 'The choices ("Size: Large") and the line''s note.' }
                   total: { $ref: '#/components/schemas/Money' }
+                  image_url: { type: [string, 'null'], format: uri, description: 306 The dish's picture. Missing on older servers. }
+                  product:
+                    oneOf:
+                      - $ref: '#/components/schemas/LineProduct'
+                      - type: 'null'
+                    description: "306 The dish as the restaurant's menu has it today: its picture and its description (no link, code or details). Null once it was deleted. Missing on older servers."
             subtotal: { $ref: '#/components/schemas/Money' }
             delivery_fee: { $ref: '#/components/schemas/Money' }
             customer:
@@ -8322,6 +8514,12 @@ components:
                   name: { type: string }
                   options: { type: array, items: { type: string } }
                   total: { $ref: '#/components/schemas/Money' }
+                  image_url: { type: [string, 'null'], format: uri, description: "306 The product's or the dish's picture, as it was ordered. Missing on older servers." }
+                  product:
+                    oneOf:
+                      - $ref: '#/components/schemas/LineProduct'
+                      - type: 'null'
+                    description: 306 The product or the dish in full, as it is today, without a link; null once it was deleted. Missing on older servers.
             timeline:
               type: array
               items: { $ref: '#/components/schemas/Stage' }

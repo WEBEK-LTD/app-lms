@@ -10356,6 +10356,102 @@ abstract class AppLocalizations {
   /// **'To'**
   String get tmQuietTo;
 
+  /// No description provided for @copyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy number'**
+  String get copyNumber;
+
+  /// No description provided for @numberCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Number copied'**
+  String get numberCopied;
+
+  /// No description provided for @copyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get copyAll;
+
+  /// No description provided for @allCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, number and address copied'**
+  String get allCopied;
+
+  /// No description provided for @printOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the order'**
+  String get printOrder;
+
+  /// No description provided for @printCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the gift card'**
+  String get printCard;
+
+  /// No description provided for @chooseCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the card'**
+  String get chooseCard;
+
+  /// No description provided for @cardOccasions.
+  ///
+  /// In en, this message translates to:
+  /// **'The occasion'**
+  String get cardOccasions;
+
+  /// No description provided for @printThisCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Print this card'**
+  String get printThisCard;
+
+  /// No description provided for @printUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone can\'t print right now.'**
+  String get printUnavailable;
+
+  /// No description provided for @openProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the product'**
+  String get openProduct;
+
+  /// No description provided for @showEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Show everything'**
+  String get showEverything;
+
+  /// No description provided for @showLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLess;
+
+  /// No description provided for @copyCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the message'**
+  String get copyCard;
+
+  /// No description provided for @cardCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'The message was copied'**
+  String get cardCopied;
+
+  /// No description provided for @orderTextCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift card message: {message}'**
+  String orderTextCard(String message);
+
   /// No description provided for @minutesAgo.
   ///
   /// In en, this message translates to:

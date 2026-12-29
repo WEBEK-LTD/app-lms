@@ -43,6 +43,8 @@ import { isPlan, planFamily } from "../plans";
 import { compareFrom, salesOf, salesWithin, todayCompare, type SaleKind, type SalesRead } from "./prime";
 import { goalOf, periodOf, todayGoalJson } from "./prime-plus";
 import { recordAppointmentStatus, recordOrderStatus, recordRefund } from "../team/activity";
+import { lineProducts, type LineProducts } from "./line-product";
+import { giftCards, printOrder } from "./order-print";
 import { orderSources, siteGroupsOf, siteOrderJson } from "./site-orders";
 
 /**
@@ -267,7 +269,7 @@ async function engineToday(
 
 // Orders
 
-function orderJson(ctx: OwnerContext, order: CatalogOrder, extras: OrderExtras) {
+function orderJson(ctx: OwnerContext, order: CatalogOrder, extras: OrderExtras, found?: LineProducts) {
   const step = order.fulfilment ? (order.fulfilmentStatus ?? null) : null;
   // 132 Who ordered: the payment page's details, else the gift's sender, else the app's account of the person.
   const customer = orderCustomerJson(order, order.userId !== null ? extras.accounts.get(order.userId) : null);
@@ -286,7 +288,8 @@ function orderJson(ctx: OwnerContext, order: CatalogOrder, extras: OrderExtras) 
     total: money(order.totalCents, order.currency),
     refunded: order.refundedCents ? money(order.refundedCents, order.currency) : null,
     // 131 A gift add-on's line says the product it went with; 132 each line its product, total and flash sale.
-    lines: orderLinesJson(order, extras),
+    // 306 its picture, and on the order's own page the product in full.
+    lines: orderLinesJson(order, extras, found && { t: ctx.t, baseUrl: ctx.deps.baseUrl, found }),
     customer,
     // 132 Where it goes and who takes it, the place's pin; what the total is made of.
     deliver_to: deliverToJson(order, customer),
@@ -320,13 +323,14 @@ function refundDeps(ctx: OwnerContext): RefundDeps {
 }
 
 async function orderDetail(ctx: OwnerContext, app: App, order: CatalogOrder) {
-  const [options, refunds, extras] = await Promise.all([
+  const [options, refunds, extras, found] = await Promise.all([
     orderRefundOptions(refundDeps(ctx), app, order),
     ctx.deps.store.listRefunds(app.id, "order", [order.id]),
     orderExtras(ctx.deps.store, app.id, [order], ctx.lang),
+    lineProducts(ctx.deps.store, app.id, [order], ctx.lang),
   ]);
   return {
-    ...orderJson(ctx, order, extras),
+    ...orderJson(ctx, order, extras, found),
     refund: {
       refundable: options.refundable,
       why: options.why ? ctx.k(options.why) : null,
@@ -412,6 +416,19 @@ function newestFirst<T extends { created_at: string }>(orders: T[]): T[] {
 export async function getOrder(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {
   const { app, order } = await ownOrder(ctx, params);
   return { status: 200, body: await orderDetail(ctx, app, order) };
+}
+
+/** 306 The order on paper: its sheet, or the gift card alone (`?part=card`), as a PDF. */
+export async function printOneOrder(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {
+  const { app, order } = await ownOrder(ctx, params);
+  const [extras, found] = await Promise.all([orderExtras(ctx.deps.store, app.id, [order], ctx.lang), lineProducts(ctx.deps.store, app.id, [order], ctx.lang)]);
+  const pictures = order.lines.map((l) => l.imageAssetId ?? (l.bundle ? null : (found.products.get(l.productId)?.imageAssetIds[0] ?? null)));
+  return printOrder(ctx, app, orderJson(ctx, order, extras, found), pictures);
+}
+
+/** 306 The gift cards a shop prints, for its own orders and its website's. */
+export async function listGiftCards(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {
+  return giftCards(ctx, appScope(ctx, params.app_id).app);
 }
 
 /** The dashboard's buttons: completed or cancelled, or a restaurant's kitchen steps (the customer is told); 96.2 paid ("processing") or cancelled for an order waiting for a bank transfer or the owner's own method. */

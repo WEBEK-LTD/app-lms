@@ -18,6 +18,7 @@ import 'package:yallapp_business/core/services/chime.dart';
 import 'package:yallapp_business/core/services/home_widget.dart';
 import 'package:yallapp_business/core/services/live_activity.dart';
 import 'package:yallapp_business/core/services/media_picker.dart';
+import 'package:yallapp_business/core/services/print.dart';
 import 'package:yallapp_business/core/services/privacy.dart';
 import 'package:yallapp_business/core/services/push.dart';
 import 'package:yallapp_business/core/services/ringtones.dart';
@@ -33,6 +34,7 @@ class TestApp {
   TestApp({
     FakeOwnerApi? api,
     this.signedIn = true,
+    this.printer,
     this.appId = FakeOwnerApi.restaurantId,
     this.language = 'en',
     this.biometrics,
@@ -88,7 +90,11 @@ class TestApp {
     accountState: AccountState.active,
   );
 
+  /// 306 The print window; the phone's own (none in tests) without one.
+  final PdfPrinter? printer;
+
   List<Override> get overrides => [
+    if (printer != null) pdfPrinterProvider.overrideWithValue(printer!),
     configProvider.overrideWithValue(
       const AppConfig(
         apiBaseUrl: 'https://yallapp.com.tr/api/owner/v1',

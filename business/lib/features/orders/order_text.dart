@@ -6,9 +6,22 @@ import '../../core/api/models.dart';
 import '../../core/theme/icons.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
+import 'line_product.dart';
+import 'order_screen.dart' show signerOf;
+
+/// 306 A gift card's words as they are written on it: the message, then who
+/// signs it (no one for a gift sent anonymously). Null without a message.
+String? cardText(Order order) {
+  final d = order.delivery;
+  final message = d?.giftMessage;
+  if (d == null || message == null) return null;
+  final signer = d.anonymous ? null : signerOf(d.signedBy, order.buyerName);
+  return [message.trim(), ?signer].join('\n');
+}
 
 /// 207 An order as text, to send to a courier, a colleague or a printer
-/// app: its number, each item, the total, who ordered and where it goes.
+/// app: its number, each item with what was chosen, its code and its link
+/// (306), the card's words, the total, who ordered and where it goes.
 String orderText(BuildContext context, Order order) {
   final l10n = context.l10n;
   final comma = context.lang == 'ar' ? '، ' : ', ';
@@ -22,11 +35,20 @@ String orderText(BuildContext context, Order order) {
   ].whereType<String>().where((t) => t.trim().isNotEmpty).join(comma);
   return [
     l10n.orderTextTitle(order.label),
-    for (final line in order.lines)
+    for (final line in order.lines) ...[
       [
         '${line.quantity} × ${line.name}',
-        if (line.options.isNotEmpty) '(${line.options.join(comma)})',
+        if (lineChoices(line, named: false) case final chosen
+            when chosen.isNotEmpty)
+          '(${chosen.join(comma)})',
       ].join(' '),
+      if (line.product case final product?) ...[
+        for (final d in product.details)
+          if (d.value == product.sku) '  ${d.label}: ${d.value}',
+        if (product.url case final url?) '  $url',
+      ],
+    ],
+    if (cardText(order) case final card?) l10n.orderTextCard(card),
     l10n.orderTextTotal(order.total.formatted),
     if (name != null && name.trim().isNotEmpty) l10n.orderTextName(name),
     if (phone != null && phone.trim().isNotEmpty) l10n.orderTextPhone(phone),

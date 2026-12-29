@@ -159,7 +159,7 @@ describe("132.113 the emails of a move", () => {
   it("gives the code, both accounts, the choices and one button, for real inboxes", () => {
     const mail = moveMail({ ...input, kind: "approval", lang: "en" });
     expect(mail.subject).toBe("Approve moving Petal House to another account");
-    expect(mail.html).toContain('<meta name="color-scheme" content="light dark" />');
+    expect(mail.html).toContain('<meta name="color-scheme" content="light only" />');
     expect(mail.html).toContain("max-width:600px");
     expect(mail.html).toContain("482913");
     expect(mail.html).toContain("Data: Stays");

@@ -20,11 +20,17 @@ class LocalSettings {
   static const _lockAfter = 'yb.lock_after_minutes';
   static const _business = 'yb.business_name';
   static const _teamSide = 'yb.team_side';
+  static const _giftCard = 'yb.gift_card.';
 
   /// 301 Someone on Yallapp's team who has an app too: the side they were on
   /// last (the team's unless they changed).
   bool get teamSide => _prefs.getBool(_teamSide) ?? true;
   Future<void> setTeamSide(bool on) => _prefs.setBool(_teamSide, on);
+
+  /// 306 The gift card an app printed last, shown first the next time.
+  String? giftCard(String appId) => _prefs.getString('$_giftCard$appId');
+  Future<void> setGiftCard(String appId, String design) =>
+      _prefs.setString('$_giftCard$appId', design);
 
   String? get selectedApp => _prefs.getString(_app);
   Future<void> setSelectedApp(String? id) =>

@@ -4,7 +4,7 @@ Tags: lms, mobile app, tutor lms, digits, otp
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.62
+Stable tag: 0.4.63
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,12 @@ Yallapp is the service that builds and runs your apps; the plugin needs it to wo
   currency; never an order, a customer or a product.
 * App pages (every 15 minutes and on request): the license key and site address,
   to get the pages and look you published in your Yallapp dashboard.
+* A WooCommerce shop's orders, when they are placed or change, and once those of the
+  last 30 days, so you and your team see them in Yallapp Business and your Yallapp
+  dashboard: the order's number, status, amounts and dates, its payment method's
+  title (no payment details), the customer's name, phone, email and address, and its
+  products (name, quantity, what was chosen, picture, link, code, description,
+  categories, attributes, weight and size).
 * Sign-in codes, when Yallapp sends them (the default): the phone number or email
   address and the code to deliver, for each code a person asks for in the app.
   Yallapp sends the message and keeps neither.
@@ -155,6 +161,9 @@ Symbols Rounded by Google (the material-design-icons project),
 under the Apache License 2.0, included as inline SVG.
 
 == Changelog ==
+
+= 0.4.63 =
+* A website order in Yallapp Business and on its printed sheet shows each product in full: its picture, what the customer chose, its code (SKU), its description, its categories, brand, attributes, weight and size, and its page to open. The orders of the last 30 days get them once after the update.
 
 = 0.4.62 =
 * Tutor LMS: the app opens a course's lessons to the same people your website does. Site administrators and a course's instructors who are not enrolled get in only when Tutor's "Course Content Access" setting is on, and a public course's lessons open to everyone only while the course is free. A lesson shown as your website's page no longer lands on the course page.

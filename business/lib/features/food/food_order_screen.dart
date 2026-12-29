@@ -9,6 +9,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/contact.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
+import '../orders/food_line_row.dart';
 import '../studio/status_words.dart';
 import '../studio/rating_card.dart';
 import '../studio/studio_widgets.dart';
@@ -226,6 +227,10 @@ class _Body extends ConsumerWidget {
                   address: customer.address,
                   lat: customer.lat,
                   lng: customer.lng,
+                  personName: customer.name.isEmpty
+                      ? o.customerName
+                      : customer.name,
+                  personPhone: customer.phone,
                   detail: o.distanceKm == null
                       ? null
                       : km(context, o.distanceKm!),
@@ -241,38 +246,7 @@ class _Body extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final l in detail.lines) ...[
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text.rich(
-                        TextSpan(
-                          style: line,
-                          children: [
-                            TextSpan(
-                              text: '${context.number(l.quantity)} ×',
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            TextSpan(text: ' ${l.name}'),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Text(l.total.formatted, style: line),
-                  ],
-                ),
-                if (l.options.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: Text(
-                      l.options.join(' · '),
-                      style: TextStyle(fontSize: 13, color: c.ink2),
-                    ),
-                  ),
-                const SizedBox(height: 8),
-              ],
+              for (final l in detail.lines) FoodLineRow(line: l),
               Divider(color: c.line, height: 5),
               const SizedBox(height: 6),
               Row(

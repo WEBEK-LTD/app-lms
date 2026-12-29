@@ -1,4 +1,5 @@
 import type { CustomerLang } from "../i18n/customer-lang";
+import { KEEP_COLOURS } from "./keep-colours";
 
 /**
  * 198, 199 The look of the emails a client's app sends its own customers
@@ -8,8 +9,8 @@ import type { CustomerLang } from "../i18n/customer-lang";
  * the customer's language (Arabic right to left), by day and by night: the
  * email says it has both looks (`color-scheme`), a mail app in dark mode
  * takes the dark colours (`prefers-color-scheme`, Outlook's `[data-ogsc]`),
- * and the light colours stay readable where a mail app turns them around by
- * itself (Gmail). Tables and inline styles, at most 600 px wide.
+ * and Gmail leaves them as they are (301.13); they stay readable where a mail
+ * app turns them around by itself. Tables and inline styles, at most 600 px wide.
  */
 
 export interface AppEmailShell {
@@ -100,7 +101,7 @@ export function appEmailHtml(shell: AppEmailShell): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="x-apple-disable-message-reformatting">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="${KEEP_COLOURS}">
 <meta name="supported-color-schemes" content="light dark">
 <title>${escapeHtml(shell.title)}</title>
 <style>

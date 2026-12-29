@@ -9,6 +9,9 @@ import { orderDeliveryJson } from "../selling/gifts";
 import { bouquetPartJson } from "../selling/bouquet";
 import { offerLabel } from "../catalog/offers";
 import type { Lang } from "@/i18n/config";
+import type { DashT } from "@/i18n/dashboard";
+import { assetUrl } from "../assets";
+import { lineProductJson, type LineProducts } from "./line-product";
 import { money } from "./sales";
 
 /**
@@ -223,14 +226,28 @@ function saleTitle(sale: Sale, lang: Lang): string {
   return text(sale.titles?.[lang]) ?? sale.title;
 }
 
-/** `Order.lines`: each with its product (an add-on's `addon_of` names its item's), its total and the flash sale it was bought at. */
+/**
+ * `Order.lines`: each with its product (an add-on's `addon_of` names its
+ * item's), its total and the flash sale it was bought at; 306 its picture,
+ * and on an order's own page (`full`) the product in full.
+ */
 export function orderLinesJson(
   order: CatalogOrder,
   extras: Pick<OrderExtras, "sales" | "lang">,
+  full?: { t: DashT; baseUrl: string; found: LineProducts },
 ) {
   const m = (cents: number) => money(cents, order.currency);
   return order.lines.map((l) => {
     const sale = l.flashSaleId ? extras.sales.get(l.flashSaleId) : undefined;
+    const product = full
+      ? lineProductJson(
+          { t: full.t, lang: extras.lang, baseUrl: full.baseUrl },
+          order.appId,
+          order.currency,
+          l,
+          full.found,
+        )
+      : null;
     return {
       product_id: l.productId,
       name: l.name,
@@ -240,6 +257,10 @@ export function orderLinesJson(
       options: (l.options ?? []).map((o) => `${o.group}: ${o.name}`),
       variant: l.variant ?? null,
       digital: l.digital,
+      image_url: l.imageAssetId
+        ? assetUrl(l.imageAssetId)
+        : (product?.images[0] ?? null),
+      ...(full ? { product } : {}),
       // 131 A gift add-on's line says the product it went with.
       ...(l.addonOf ? { addon_of: l.addonOf } : {}),
       // 162 A line of a bouquet the customer built: the bouquet, its part, the card's message.
