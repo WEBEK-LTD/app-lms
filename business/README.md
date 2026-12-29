@@ -300,6 +300,11 @@ the API client (token refresh, errors, pages, the media gate).
 
 ## Releases (Google Play and the App Store)
 
+308 A build already on internal testing and TestFlight is sent for review by
+the same workflow with **send_build** (lanes `business_play_send` and
+`business_appstore` with `submit:true`): nothing is built. Google Play needs
+the service account's right to release to production.
+
 Roadmap 65. Actions › **Yallapp Business release** › Run workflow
 (`.github/workflows/business-release.yml`): which stores, the Google Play
 track (internal, alpha or beta; production is promoted in Play Console) and

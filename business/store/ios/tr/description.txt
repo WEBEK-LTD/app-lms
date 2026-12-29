@@ -30,6 +30,6 @@ Son 7, 30 veya 90 günün ya da seçtiğiniz tarihlerin kullanıcıları, uygula
 VE DAHA FAZLASI
 Uygulamanızı önizlemede deneyin, derlemelerini ve mağazalarda yayınlanmasını takip edin, ekibinizi her kişinin ihtiyaç duyduğu erişimle davet edin, yeni sipariş, rezervasyon ve mesajlar için bildirim alın.
 
-Her ekran yalnızca uygulamanızda karşılığı olduğunda görünür. Yallapp Business Türkçe, İngilizce ve Arapça, açık ve koyu temada çalışır; parmak izi veya yüzle kilitlenebilir.
+Her ekran yalnızca uygulamanızda karşılığı olduğunda görünür. Yallapp Business 13 dilde (Türkçe, İngilizce, Arapça, Fransızca, Almanca, İspanyolca, Hintçe, Urduca, Rusça, Ukraynaca, Çince, Korece ve Japonca), açık ve koyu temada çalışır; parmak izi veya yüzle kilitlenebilir.
 
 Yallapp Business'ı kullanmak için üzerinde bir uygulama olan bir Yallapp hesabı gerekir. Uygulama hiçbir şey satmaz, uygulama içi satın alma yoktur.

@@ -95,6 +95,34 @@ platform :android do
     end
   end
 
+  # 308 Sends a build that is already on internal testing to Google Play's production, for
+  # everyone: Google reviews it, then it is public. Its release notes go with it. Builds and
+  # uploads nothing.
+  #
+  # options: json_key (as business_play), build (its number), summary (a file the result is added
+  #          to), app (as business_play)
+  lane :business_play_send do |options|
+    begin
+      upload_to_play_store(
+        package_name: release_app(options)[:id],
+        json_key: options[:json_key],
+        track: "internal",
+        version_code: options[:build].to_i,
+        track_promote_to: "production",
+        track_promote_release_status: "completed",
+        skip_upload_apk: true,
+        skip_upload_aab: true,
+        skip_upload_metadata: true,
+        skip_upload_changelogs: true,
+        skip_upload_images: true,
+        skip_upload_screenshots: true,
+      )
+    rescue => error
+      File.write(options[:summary], "- **Google Play didn't take it.** #{play_send_refused(error.message)}\n", mode: "a") if options[:summary]
+      raise
+    end
+  end
+
   # 65 Checks the Google Play sign-in before a release: a token for the release service account
   # through Workload Identity Federation, then an edit opened on the app and thrown away (nothing
   # changes on Google Play).
@@ -129,6 +157,18 @@ platform :android do
       end
       UI.user_error!("Google Play: #{message}")
     end
+  end
+end
+
+# 308 Why Google Play didn't take a build for production, in words that say what to do.
+def play_send_refused(message)
+  first = message.to_s.lines.first.to_s.strip
+  if first =~ /permission/i
+    "The release service account may not release to production: Play Console › Users and permissions › the account › App permissions › the app › tick **Release to production, exclude devices, and use Play App Signing** › Apply. Then run this again. (#{first})"
+  elsif first =~ /doesn't have any releases|track doesn't exist/i
+    "This build isn't on internal testing: run the release first, or check the build number. (#{first})"
+  else
+    first
   end
 end
 
@@ -193,6 +233,47 @@ def app_store_listing_kept(states, testflight_only)
   return "The build is on TestFlight only, as asked: the App Store listing and its versions stay as they are." if testflight_only.to_s == "true"
   version, state = states.find { |_, s| WITH_APP_REVIEW.include?(s) }
   version && "Version #{version} is with App Review (#{state}): its listing and build stay as they are. The new build is on TestFlight. Run this again once Apple has answered."
+end
+
+# 308 Whether the version's page was filled by the release that uploaded this build: that one
+# chooses the build last, after the texts and the screenshots.
+def app_store_page_ready?(edit, version, build)
+  !edit.nil? && edit.version_string == version.to_s && edit.build&.version.to_s == build.to_s
+end
+
+# 308 What App Review's details lack, by name (never their values: the logs are public).
+def app_review_missing(detail)
+  return ["contact and demo account"] if detail.nil?
+  missing = []
+  missing << "contact name" if detail.contact_first_name.to_s.empty? || detail.contact_last_name.to_s.empty?
+  missing << "contact phone" if detail.contact_phone.to_s.empty?
+  missing << "contact email" if detail.contact_email.to_s.empty?
+  missing << "demo account" if detail.demo_account_name.to_s.empty? || detail.demo_account_required == false
+  missing
+end
+
+# 308 The version to take back from App Review's queue, or nil. Only one still waiting: a version
+# Apple is reading, or has said yes to, is left to finish.
+def waiting_for_review(states)
+  states.find { |_, state| state == "WAITING_FOR_REVIEW" }
+end
+
+# 308 Takes the version waiting for App Review back and gives the states after it. Apple needs a
+# moment for it: a version is changed only once its state says so.
+def take_back_from_review(app, states)
+  version, = waiting_for_review(states)
+  return states unless version
+  platform = Spaceship::ConnectAPI::Platform::IOS
+  submission = app.get_in_progress_review_submission(platform: platform)
+  UI.user_error!("App Store Connect shows no open submission for version #{version}: take it back by hand (the version › Remove this version from review).") unless submission
+  submission.cancel_submission
+  UI.important("Version #{version} was taken back from App Review.")
+  20.times do
+    states = app_store_states(app)
+    return states unless waiting_for_review(states) || app.get_in_progress_review_submission(platform: platform)
+    sleep(15)
+  end
+  UI.user_error!("Apple hasn't let go of version #{version} after five minutes: run this again.")
 end
 
 # 275 Turns App Groups on for an App ID of Yallapp Business (the app and its widget) when it isn't.
@@ -645,14 +726,15 @@ platform :ios do
 
   # 65 The App Store listing of Yallapp Business: texts, screenshots, age rating, App Review's
   # details, and the build chosen for the version. Submits for review only with submit:true
-  # (the release workflow's `submit` input, off by default): otherwise that stays a click in
+  # (308 the release workflow's `send_build`): otherwise that stays a click in
   # App Store Connect. What's new is sent only once a version is live (Apple refuses it on
   # the first one). App Review's details only with the demo account: without it deliver would
   # mark the demo account as not needed.
   #
   # options: asc, store (business_store.py appstore's folder), version, build, app (as business_play), submit,
   #          testflight_only (303 "true": nothing changes in the App Store), kept (303 a file that says why
-  #          the listing stayed as it was)
+  #          the listing stayed as it was), replace_review (308 "true": a version waiting for App Review is
+  #          taken back first, and this one goes in its place)
   lane :business_appstore do |options|
     submit = options[:submit].to_s == "true"
     app_id = release_app(options)[:id]
@@ -665,6 +747,7 @@ platform :ios do
     # would start its review again.
     states = app_store_states(app)
     states.each { |version, state| UI.message("App Store: version #{version} is #{state}.") }
+    states = take_back_from_review(app, states) if options[:replace_review].to_s == "true" && options[:testflight_only].to_s != "true"
     kept = app_store_listing_kept(states, options[:testflight_only])
     if kept
       UI.important(kept)
@@ -696,6 +779,18 @@ platform :ios do
       end
     end
 
+    # 308 Sending: what App Review can't do without is there first, and the screenshots the
+    # build's own release put on the page aren't uploaded again (Apple takes up to half an hour).
+    page_ready = false
+    if submit
+      edit = app.get_edit_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
+      page_ready = app_store_page_ready?(edit, options[:version], options[:build])
+      unless review
+        missing = app_review_missing(edit&.version_string == options[:version] ? edit.fetch_app_store_review_detail : nil)
+        UI.user_error!("App Review's details for version #{options[:version]} have no #{missing.join(", ")}: fill them in App Store Connect › the version › App Review Information, then run this again.") unless missing.empty?
+      end
+    end
+
     deliver(
       api_key: api_key,
       app_identifier: app_id,
@@ -703,7 +798,8 @@ platform :ios do
       app_version: options[:version],
       metadata_path: File.join(store, "metadata"),
       screenshots_path: File.join(store, "screenshots"),
-      overwrite_screenshots: true,
+      overwrite_screenshots: !page_ready,
+      skip_screenshots: page_ready,
       skip_binary_upload: true,
       skip_app_version_update: false,
       release_notes: release_notes,
@@ -717,7 +813,9 @@ platform :ios do
       force: true,
     )
 
-    # The build just processed, chosen for the version, so submitting is one click.
+    # The build just processed, chosen for the version, so submitting is one click. A version
+    # sent for review has it already.
+    next if submit
     begin
       version = app.get_edit_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
       build = Spaceship::ConnectAPI::Build.all(app_id: app.id, version: options[:version], build_number: options[:build].to_s, platform: Spaceship::ConnectAPI::Platform::IOS).first
