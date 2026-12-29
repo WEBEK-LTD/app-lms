@@ -6,8 +6,8 @@ import { defineConfig } from "drizzle-kit";
  */
 export default defineConfig({
   dialect: "mysql",
-  // 301 Yallapp Business for the team too. 231 Yallapp Community keeps its tables in their own file.
-  schema: ["./src/lib/db/schema.ts", "./src/lib/db/community-schema.ts", "./src/lib/db/community-b2-schema.ts", "./src/lib/db/community-engage-schema.ts", "./src/lib/db/staff-schema.ts"],
+  // 309 The real estate company. 301 Yallapp Business for the team too. 231 Yallapp Community keeps its tables in their own file.
+  schema: ["./src/lib/db/schema.ts", "./src/lib/db/community-schema.ts", "./src/lib/db/community-b2-schema.ts", "./src/lib/db/community-engage-schema.ts", "./src/lib/db/staff-schema.ts", "./src/lib/db/realty-schema.ts"],
   out: "./drizzle",
   strict: true,
   verbose: true,

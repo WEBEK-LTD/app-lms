@@ -6340,3 +6340,22 @@ the same day, so nothing had to be taken back).
 | [x] | 308.4 Before it sends, App Review's contact and demo account are there; the screenshots the build's own release uploaded aren't sent again | `test_send_for_review.py` |
 | [x] | 308.5 TestFlight and the App Store's page: 1.0.9, build 231, sent to App Review on 29 December; released by hand once Apple approves it | runs 52497279974, 52509653559 |
 | [ ] | 308.6 Google Play: internal testing (from `main`), then the sending | the runs |
+
+## Phase 309: A real estate company, with its own CRM (Studio)
+
+The owner (29 December): a new app type in Studio for real estate, a complete
+system with a CRM of its own, much further than the existing real estate app,
+which stays as it is. The look and the screens were agreed on a working
+prototype first. It begins as a brokerage office's, with projects and
+instalments from the first day; a developer's and a portal of several offices
+come later on the same ground. The new type is off until the owner turns it on.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 309.1 The ground (migration 0214): projects, buildings, models, units and properties; prices by the metre and the storey, instalments that add up to the price; units from the office's own Excel or CSV file, told line by line what can't be read; clients, their history, who gets the next one, who is late, and what suits them. A unit goes to one client, whoever is first | `phase309-realty.test.ts`, the same store suite on MariaDB in `phase309-realty-mysql.test.ts` |
+| [ ] | 309.2 The type itself: in Studio's list (off), its plan feature, the team's permission, copying and deleting an app | |
+| [ ] | 309.3 The dashboard: the clients' board and a client's page, projects with a step-by-step maker, units, settings, importing | |
+| [ ] | 309.4 The customer's app: the agreed look, the building whose storeys are tapped, rooms in 360 degrees, instalments, booking a visit, comparing | |
+| [ ] | 309.5 The agent's phone in Yallapp Business: their day, their clients, a call and what was said | |
+| [ ] | 309.6 Contracts, instalments due, commissions, reports | |
+| [ ] | 309.7 The full demo app | |
