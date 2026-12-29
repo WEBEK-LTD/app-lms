@@ -6345,9 +6345,9 @@ the same day, so nothing had to be taken back).
 
 The owner (29 December), with a recording of an academy's app on an iPhone:
 an exam on another site, in a frame in the lesson, ended after its second
-answer and could not be scrolled. The exam says its page's height as it
-opens, before the question is drawn; the app sized the frame to it and left
-every drag to the lesson.
+answer and could not be scrolled. The exam says its page's height once, as
+it starts, before the question is drawn (1155, then 1449 high); the app sized
+the frame to it and left every drag to the lesson.
 
 | | Step | Checks |
 |---|---|---|

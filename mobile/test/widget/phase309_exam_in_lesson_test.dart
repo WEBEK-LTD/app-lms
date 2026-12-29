@@ -83,7 +83,7 @@ void main() {
   Finder lesson() =>
       find.ancestor(of: card, matching: find.byType(ListView)).first;
 
-  /// The page says it is [height] high, as the exam does as it opens.
+  /// The page says it is [height] high, as the exam does as it starts.
   Future<void> says(WidgetTester tester, TestApp app, double height) async {
     app.webViews.requests.last.onHeight!(height);
     await tester.pump();
