@@ -6341,7 +6341,7 @@ the same day, so nothing had to be taken back).
 | [x] | 308.5 TestFlight and the App Store's page: 1.0.9, build 231, sent to App Review on 29 December; released by hand once Apple approves it | runs 52497279974, 52509653559 |
 | [ ] | 308.6 Google Play: internal testing (from `main`), then the sending | the runs |
 
-## Phase 309: A real estate company, with its own CRM (Studio)
+## Phase 310: A real estate company, with its own CRM (Studio)
 
 The owner (29 December): a new app type in Studio for real estate, a complete
 system with a CRM of its own, much further than the existing real estate app,
@@ -6352,11 +6352,11 @@ come later on the same ground. The new type is off until the owner turns it on.
 
 | | Step | Checks |
 |---|---|---|
-| [x] | 309.1 The ground (migration 0214): projects, buildings, models, units and properties; prices by the metre and the storey, instalments that add up to the price; units from the office's own Excel or CSV file, told line by line what can't be read; clients, their history, who gets the next one, who is late, and what suits them. A unit goes to one client, whoever is first | `phase309-realty.test.ts`, the same store suite on MariaDB in `phase309-realty-mysql.test.ts` |
-| [x] | 309.2 The type itself: in Studio's list, off (Admin › Switches), and named nowhere public while it is being built (`building`, `PUBLIC_KINDS`); copying an app takes its projects with every unit free, never its clients | `phase309-realty-desk.test.ts`, `app-tables.test.ts`, `kinds.test.ts` |
-| [x] | 309.3 The dashboard: the clients' board, moved by hand or from a card's menu; a client's page with what was said, the next follow-up, their unit and the ones that suit them; projects made in six steps, their units made at once or brought from a file, the building's storeys marked on its picture; properties; the office's settings. Someone of the team without the settings sees only the clients given to them | `phase309-realty-desk.test.ts`, and every page opened in a browser: Arabic, dark, a phone |
-| [ ] | 309.8 The plan feature and its price, before it is turned on | the owner |
-| [ ] | 309.4 The customer's app: the agreed look, the building whose storeys are tapped, rooms in 360 degrees, instalments, booking a visit, comparing | |
-| [ ] | 309.5 The agent's phone in Yallapp Business: their day, their clients, a call and what was said | |
-| [ ] | 309.6 Contracts, instalments due, commissions, reports | |
-| [ ] | 309.7 The full demo app | |
+| [x] | 310.1 The ground (migration 0214): projects, buildings, models, units and properties; prices by the metre and the storey, instalments that add up to the price; units from the office's own Excel or CSV file, told line by line what can't be read; clients, their history, who gets the next one, who is late, and what suits them. A unit goes to one client, whoever is first | `phase310-realty.test.ts`, the same store suite on MariaDB in `phase310-realty-mysql.test.ts` |
+| [x] | 310.2 The type itself: in Studio's list, off (Admin › Switches), and named nowhere public while it is being built (`building`, `PUBLIC_KINDS`); copying an app takes its projects with every unit free, never its clients | `phase310-realty-desk.test.ts`, `app-tables.test.ts`, `kinds.test.ts` |
+| [x] | 310.3 The dashboard: the clients' board, moved by hand or from a card's menu; a client's page with what was said, the next follow-up, their unit and the ones that suit them; projects made in six steps, their units made at once or brought from a file, the building's storeys marked on its picture; properties; the office's settings. Someone of the team without the settings sees only the clients given to them | `phase310-realty-desk.test.ts`, and every page opened in a browser: Arabic, dark, a phone |
+| [ ] | 310.8 The plan feature and its price, before it is turned on | the owner |
+| [ ] | 310.4 The customer's app: the agreed look, the building whose storeys are tapped, rooms in 360 degrees, instalments, booking a visit, comparing | |
+| [ ] | 310.5 The agent's phone in Yallapp Business: their day, their clients, a call and what was said | |
+| [ ] | 310.6 Contracts, instalments due, commissions, reports | |
+| [ ] | 310.7 The full demo app | |

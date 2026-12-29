@@ -250,7 +250,7 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   // 260 A car showroom's cars and settings.
   showroom_settings: "content",
   showroom_vehicles: "content",
-  // 309 A real estate company's settings, projects and units (lib/db/realty-schema.ts).
+  // 310 A real estate company's settings, projects and units (lib/db/realty-schema.ts).
   realty_settings: "content",
   realty_projects: "content",
   realty_buildings: "content",
@@ -363,7 +363,7 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   showroom_test_drives: "orders",
   showroom_sell_requests: "orders",
   showroom_inquiries: "orders",
-  // 309 Its clients and what was said to them.
+  // 310 Its clients and what was said to them.
   realty_leads: "customers",
   realty_lead_events: "customers",
   listing_inquiries: "orders",

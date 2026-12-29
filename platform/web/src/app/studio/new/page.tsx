@@ -100,7 +100,7 @@ export default async function NewStudioProjectPage({ searchParams }: PageProps<"
       : { id: "travel", name: t("studio.kindTravel"), icon: "travel_explore", sources: [], text: t("studio.soon"), soon: true },
     // 235 Only while Admin › Switches has app_type:community on (it is off until then), so no "Soon" card either.
     ...(community && offered.includes(community) ? [{ ...choiceOf(community), name: t("studio.kindCommunity"), icon: "groups", text: t("studio.kindCommunityText"), soon: false }] : []),
-    // 309 The same for the real estate company, while it is being built.
+    // 310 The same for the real estate company, while it is being built.
     ...(realty && offered.includes(realty) ? [{ ...choiceOf(realty), name: t("studio.kindRealty"), icon: "location_city", text: t("studio.kindRealtyText"), soon: false }] : []),
     // 260.8 The car showroom, launched: offered while app_type:car_showroom is on (it is by default), else soon, as the others.
     showroom && offered.includes(showroom)

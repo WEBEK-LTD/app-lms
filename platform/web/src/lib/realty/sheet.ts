@@ -1,6 +1,6 @@
 import { isZip, openZip } from "../studio/import/zip";
 
-/** 309 Reads the first sheet of an Excel file (.xlsx) or a CSV file as rows of text. Null when it is neither. */
+/** 310 Reads the first sheet of an Excel file (.xlsx) or a CSV file as rows of text. Null when it is neither. */
 export async function readSheet(bytes: Uint8Array, maxRows: number): Promise<string[][] | null> {
   if (isZip(bytes)) return readXlsx(bytes, maxRows);
   // An old .xls, a PDF, a picture: not text.

@@ -1,6 +1,6 @@
 import type { Strings } from "../types";
 
-/** 309 The real estate company: its clients (CRM), projects, units, properties and settings. */
+/** 310 The real estate company: its clients (CRM), projects, units, properties and settings. */
 export const en = {
   notHere: "These pages are for Real estate company projects in Yallapp Studio.",
   clients: "Clients",

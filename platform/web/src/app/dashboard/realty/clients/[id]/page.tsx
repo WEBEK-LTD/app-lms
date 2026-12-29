@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const ICONS: Record<RealtyEventKind, IconName> = { created: "person_add", asked: "chat", note: "edit_note", call: "call", whatsapp: "chat", stage: "flag", assigned: "person", followup: "schedule", unit: "home" };
 
-/** 309 A client: call or write, what was said, what they want, and the units that suit them. */
+/** 310 A client: call or write, what was said, what they want, and the units that suit them. */
 export default async function RealtyClientPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ again?: string }> }) {
   const desk = await realtyPage("messages");
   const text = await dashboardText();

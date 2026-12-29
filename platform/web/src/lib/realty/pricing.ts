@@ -3,7 +3,7 @@ import { currencyDigits } from "../money/currencies";
 import type { CatalogCurrency } from "../data/types";
 import type { RealtyModelData, RealtyPlan, RealtyUnitData } from "./types";
 
-/** 309 A unit's price from its area: the metre's price, more for each storey above the first. In whole units of money. */
+/** 310 A unit's price from its area: the metre's price, more for each storey above the first. In whole units of money. */
 export function unitPrice(area: number, perMetreCents: number, floorPercent: number, floor: number): number {
   const raise = 1 + (floorPercent / 100) * Math.max(0, floor - 1);
   return Math.round((area * perMetreCents * raise) / 100) * 100;

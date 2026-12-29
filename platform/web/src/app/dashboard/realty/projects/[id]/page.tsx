@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("realty.project") };
 }
 
-/** 309 A project: each building from its top storey down, every home in its state's colour. */
+/** 310 A project: each building from its top storey down, every home in its state's colour. */
 export default async function RealtyProjectPage({ params }: { params: Promise<{ id: string }> }) {
   const desk = await realtyPage("catalog");
   const { t, lang } = await dashboardText();

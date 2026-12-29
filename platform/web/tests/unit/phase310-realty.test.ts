@@ -13,11 +13,11 @@ import { EMPTY_UNIT, buildingMarks, planUnits } from "@/lib/realty/units";
 import { EMPTY_WISH } from "@/lib/realty/leads";
 import { realtyStoreSuite } from "./realty-store-suite";
 
-/** 309 The real estate company (Studio): its units and prices, its files and its clients. */
+/** 310 The real estate company (Studio): its units and prices, its files and its clients. */
 
-realtyStoreSuite("309 the real estate store in memory", async () => ({ store: new MemoryRealtyStore(), app: "app-1", other: "app-2", agents: ["agent-1", "agent-2"] }));
+realtyStoreSuite("310 the real estate store in memory", async () => ({ store: new MemoryRealtyStore(), app: "app-1", other: "app-2", agents: ["agent-1", "agent-2"] }));
 
-describe("309 prices", () => {
+describe("310 prices", () => {
   it("raises a unit's price with its storey, never below the first", () => {
     expect(unitPrice(120, 50_000_00, 2, 1)).toBe(6_000_000_00);
     expect(unitPrice(120, 50_000_00, 2, 0)).toBe(6_000_000_00);
@@ -38,7 +38,7 @@ describe("309 prices", () => {
   });
 });
 
-describe("309 a project's units", () => {
+describe("310 a project's units", () => {
   it("numbers them by storey, with the building's letter only when there are several", () => {
     const one = planUnits({ buildings: [{ name: "البرج", floors: 11 }], slots: [null, null], firstFloor: 1, perMetreCents: 0, floorPercent: 0, purpose: "sale" })!;
     expect(one.units).toHaveLength(22);
@@ -95,7 +95,7 @@ function xlsx(sheet: string, shared: string): Uint8Array {
   return new Uint8Array(Buffer.concat([...parts, directory, end]));
 }
 
-describe("309 the office's files", () => {
+describe("310 the office's files", () => {
   it("reads Excel: shared and inline text, empty cells, numbers as Excel keeps them", async () => {
     const shared = "<sst><si><t>رقم الوحدة</t></si><si><r><t>الس</t></r><r><t xml:space=\"preserve\">عر</t></r></si><si><t>A &amp; B</t></si></sst>";
     const sheet = '<worksheet><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="C1" t="s"><v>1</v></c></row><row r="2"/><row r="3"><c r="A3" s="1"><v>701</v></c><c r="B3"/><c r="C3"><v>1.25E7</v></c><c r="D3"><f>1+1</f><v>120.30000000000001</v></c></row><row r="4"><c r="A4" t="inlineStr"><is><t>7&#48;2</t></is></c><c r="C4" t="s"><v>2</v></c></row></sheetData></worksheet>';
@@ -150,7 +150,7 @@ describe("309 the office's files", () => {
   });
 });
 
-describe("309 who gets a client, who is late, and what suits them", () => {
+describe("310 who gets a client, who is late, and what suits them", () => {
   const at = (n: number) => new Date(n * 1000);
   it("takes turns, or gives to whoever has the fewest; never to someone who left", () => {
     const loads = [{ agentId: "a", open: 1, lastAssignedAt: at(9) }, { agentId: "b", open: 5, lastAssignedAt: at(3) }, { agentId: "c", open: 0, lastAssignedAt: null }];
@@ -181,7 +181,7 @@ describe("309 who gets a client, who is late, and what suits them", () => {
   });
 });
 
-describe("309 money as the pages show it", () => {
+describe("310 money as the pages show it", () => {
   it("fills a price's field so that it reads back the same, in every currency", () => {
     for (const currency of CATALOG_CURRENCIES) for (const cents of [25_000_000, 24_500_000_00, 100_00, 999_00]) expect(parsePrice(priceField(cents, currency), currency), `${currency} ${priceField(cents, currency)}`).toBe(cents);
     expect(priceField(24_500_000_50, "EGP")).toBe("24,500,000.50");

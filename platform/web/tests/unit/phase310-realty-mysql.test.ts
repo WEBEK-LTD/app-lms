@@ -5,10 +5,10 @@ import { createPool, MysqlStore } from "@/lib/data/mysql";
 import { MysqlRealtyStore } from "@/lib/realty/store/mysql";
 import { realtyStoreSuite } from "./realty-store-suite";
 
-/** 309 The same suite on MySQL or MariaDB (migration 0214). Runs only with YALLAPP_TEST_DATABASE_URL. */
+/** 310 The same suite on MySQL or MariaDB (migration 0214). Runs only with YALLAPP_TEST_DATABASE_URL. */
 const url = process.env.YALLAPP_TEST_DATABASE_URL;
 
-describe.skipIf(!url)("309 on MySQL", () => {
+describe.skipIf(!url)("310 on MySQL", () => {
   const pool = createPool({ url: url ?? "mysql://none@127.0.0.1/none", ssl: "disabled" });
   afterAll(() => pool.end());
   const store = new MysqlStore(pool);

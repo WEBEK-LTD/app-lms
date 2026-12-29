@@ -6,7 +6,7 @@ import { useDashT } from "@/components/dashboard-i18n";
 import type { RealtyProjectStatus } from "@/lib/realty/types";
 import { SureButton, useRealtyAction } from "../../fields";
 
-/** 309 Showing a project in the app, taking it back, and deleting it. */
+/** 310 Showing a project in the app, taking it back, and deleting it. */
 export function ProjectSteps({ id, name, status }: { id: number; name: string; status: RealtyProjectStatus }) {
   const t = useDashT();
   const router = useRouter();

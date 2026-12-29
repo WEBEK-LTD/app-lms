@@ -3,7 +3,7 @@ import type { DashboardText } from "@/lib/dashboard-words";
 import { isLate } from "@/lib/realty/leads";
 import type { RealtyLead, RealtySettings } from "@/lib/realty/types";
 
-/** 309 When a client came, is due or is late, as a person says it, on the office's own clock. */
+/** 310 When a client came, is due or is late, as a person says it, on the office's own clock. */
 
 export function ago(text: Pick<DashboardText, "lang" | "t">, from: Date, now: Date): string {
   const minutes = Math.round((from.getTime() - now.getTime()) / 60_000);

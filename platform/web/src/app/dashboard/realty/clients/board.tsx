@@ -25,7 +25,7 @@ export interface BoardLead {
 const COLUMNS = REALTY_STAGES.filter((s) => s !== "lost");
 
 /**
- * 309 The clients in columns, one for each stage. A card is dragged to
+ * 310 The clients in columns, one for each stage. A card is dragged to
  * another stage, or moved from its own menu (a phone, a keyboard); it moves
  * at once, and goes back with the reason when the office can't have it there.
  */

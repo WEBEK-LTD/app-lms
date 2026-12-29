@@ -119,7 +119,7 @@ export interface KindInfo {
   icon: IconName;
   /** The picker's icon tile (Tailwind classes). */
   tile: string;
-  /** 309 Still being built: never named on the public pages, in the bot or in the prices, whatever its switch says. */
+  /** 310 Still being built: never named on the public pages, in the bot or in the prices, whatever its switch says. */
   building?: true;
   /** The marketing site: /solutions/<slug>, and the icon on its cards and on /demo. */
   marketing: { slug: string; icon: IconName };
@@ -1076,7 +1076,7 @@ export const ENGINES: Record<AppType, EngineInfo> = {
     // 278 Its demo (Majd Motors), on /demo/studio only.
     demo: { slug: "car-showroom" },
   },
-  // 309 Real estate company: a brokerage office's projects, units and properties with its own CRM, set in the dashboard, on the hosted API only. Apart from `real_estate` (a list of properties). Admin › Switches app_type:realty is off until the team turns it on.
+  // 310 Real estate company: a brokerage office's projects, units and properties with its own CRM, set in the dashboard, on the hosted API only. Apart from `real_estate` (a list of properties). Admin › Switches app_type:realty is off until the team turns it on.
   realty: {
     id: "realty",
     name: "Real estate company",
@@ -1542,7 +1542,7 @@ export const KINDS: readonly KindInfo[] = [
       "People browse the showroom's cars for sale and for rent, ask about a car, book a test drive and offer their own car; a car for rent is booked for some days and paid on the showroom's payment page. The review account sees the sample cars and can rent one and cancel it. No account is needed to browse.",
   },
   {
-    // 309 The real estate company engine's one kind.
+    // 310 The real estate company engine's one kind.
     id: "realty",
     engine: "realty",
     vertical: null,
@@ -1557,7 +1557,7 @@ export const KINDS: readonly KindInfo[] = [
   },
 ];
 
-/** 309 The kinds Yallapp says it makes: all but one still being built. */
+/** 310 The kinds Yallapp says it makes: all but one still being built. */
 export const PUBLIC_KINDS: readonly KindInfo[] = KINDS.filter((kind) => !kind.building);
 
 /** Every engine id, in order. */

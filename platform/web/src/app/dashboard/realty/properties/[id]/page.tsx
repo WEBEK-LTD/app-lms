@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("realty.property") };
 }
 
-/** 309 A property sold or rented by itself (or a new one: `/properties/new`). */
+/** 310 A property sold or rented by itself (or a new one: `/properties/new`). */
 export default async function RealtyPropertyPage({ params }: { params: Promise<{ id: string }> }) {
   const desk = await realtyPage("catalog");
   const { t } = await dashboardText();

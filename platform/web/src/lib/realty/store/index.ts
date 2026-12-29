@@ -21,7 +21,7 @@ import type {
   RealtyUnitStatus,
 } from "../types";
 
-/** 309 The real estate company's projects, units and clients. Every call names the app, and never reaches another's rows. */
+/** 310 The real estate company's projects, units and clients. Every call names the app, and never reaches another's rows. */
 export interface RealtyStore {
   getSettings(appId: string): Promise<RealtySettings | null>;
   saveSettings(appId: string, settings: RealtySettings, now: Date): Promise<void>;

@@ -66,7 +66,7 @@ export const LIST_PAGE: Record<SampleList, string> = {
 export function canHaveSamples(app: Pick<App, "appType" | "backend" | "connector" | "demo">): boolean {
   if (app.demo || app.backend !== "hosted" || !isAppType(app.appType)) return false;
   // 235 A community's content is its members' (the community engine), never sample entries.
-  // 309 Nor does a real estate company's: its projects are made step by step.
+  // 310 Nor does a real estate company's: its projects are made step by step.
   if (app.appType === "community" || app.appType === "realty") return false;
   return app.connector?.kind === ENGINES[app.appType].ownContent.kind;
 }

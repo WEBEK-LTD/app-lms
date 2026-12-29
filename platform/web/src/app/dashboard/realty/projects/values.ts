@@ -3,7 +3,7 @@ import { priceField } from "@/lib/realty/pricing";
 import type { RealtyBuilding, RealtyModel, RealtyProject, RealtySettings, RealtyUnit } from "@/lib/realty/types";
 import type { WizardValues } from "./wizard";
 
-/** 309 A project as its wizard opens it: a new one with one building of ten storeys and two homes on each, or a draft where it was left. */
+/** 310 A project as its wizard opens it: a new one with one building of ten storeys and two homes on each, or a draft where it was left. */
 export function wizardValues(t: DashT, settings: RealtySettings, had?: { project: RealtyProject; buildings: RealtyBuilding[]; models: RealtyModel[]; units: RealtyUnit[] }): WizardValues {
   const p = had?.project;
   const models = had?.models ?? [];

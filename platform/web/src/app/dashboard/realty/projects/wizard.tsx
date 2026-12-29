@@ -54,7 +54,7 @@ const DEFAULT_BANDS: RealtyBands = { top: 12, bottom: 82, left: 24, right: 76 };
 const newModel = (name: string): WizardModel => ({ id: null, name, area: "", bedrooms: "", bathrooms: "", description: "", photos: [], floorPlan: null });
 
 /**
- * 309 A project, step by step: what it is, its buildings, its models, its
+ * 310 A project, step by step: what it is, its buildings, its models, its
  * prices, how it is shown and publishing it. Every step is saved as it is
  * left, so a draft can be gone back to.
  */

@@ -37,7 +37,7 @@ export const en = {
   keptNoteForeverNoPlan: "Until it has a plan, this app keeps daily totals until it's deleted, and single events (each app open, screen or search) for {days}.",
   // 132.65 The English of shared code (lib/app/kinds.ts, lib/plans.ts) the Studio-only kinds show, translated by its words: their descriptions, their setup steps, their store listing and two of their menus' pages.
   known: {
-    // 309 The real estate company.
+    // 310 The real estate company.
     kind_realty_name: "Real estate company",
     kind_realty_desc: "People explore your projects and properties and book a visit. Everyone who asks becomes a client your team follows up, to the sale.",
     realty_requires: "No website needed: you add your projects here in the dashboard",

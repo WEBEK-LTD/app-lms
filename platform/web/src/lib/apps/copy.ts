@@ -33,7 +33,7 @@ export interface CopyDeps {
   copyBlob: ((key: string) => Promise<string | null>) | null;
   /** The Media library's storage; null when media isn't set up (the files aren't copied then). */
   media: MediaStorage | null;
-  /** 309 The real estate company's own store; left out, its content isn't copied. */
+  /** 310 The real estate company's own store; left out, its content isn't copied. */
   realty?: RealtyStore;
 }
 
@@ -700,7 +700,7 @@ export const COPIERS: { tables: string[]; copy: Copier }[] = [
     },
   },
   {
-    // 309 A real estate company's settings, projects and units, all free again (never its clients, nor who follows them up).
+    // 310 A real estate company's settings, projects and units, all free again (never its clients, nor who follows them up).
     tables: ["realty_settings", "realty_projects", "realty_buildings", "realty_models", "realty_units"],
     copy: async (ctx) => {
       const { now } = ctx;

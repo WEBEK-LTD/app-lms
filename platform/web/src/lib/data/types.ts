@@ -412,7 +412,7 @@ export type ConnectorConfig =
   | { kind: "community" }
   /** 260 The car showroom: one showroom's cars for sale and for rent, rentals, test drives, cars offered to it and inquiries in the showroom_* tables (lib/showroom). */
   | { kind: "showroom" }
-  /** 309 The real estate company: projects, units, properties and its CRM in the realty_* tables (lib/realty). */
+  /** 310 The real estate company: projects, units, properties and its CRM in the realty_* tables (lib/realty). */
   | { kind: "realty" }
   /**
    * A platform connected with keys (ikas, Ticimax, IdeaSoft, Wix, Teachable,

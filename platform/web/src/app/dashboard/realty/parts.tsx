@@ -5,7 +5,7 @@ import { Icon } from "@/components/icon";
 import type { DashKey, DashT } from "@/i18n/dashboard";
 import { REALTY_UNIT_STATUSES, type RealtyUnitStatus } from "@/lib/realty/types";
 
-/** 309 What the real estate company's pages share. */
+/** 310 What the real estate company's pages share. */
 
 export function RealtyPage({ title, intro, back, actions, children }: { title: ReactNode; intro?: ReactNode; back?: { href: string; label: string }; actions?: ReactNode; children: ReactNode }) {
   return (

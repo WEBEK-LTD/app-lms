@@ -5,7 +5,7 @@ import { EMPTY_UNIT, type NewBuilding } from "./units";
 import { REALTY_LIMITS, type RealtyBuilding, type RealtyModel, type RealtyPurpose, type RealtySource, type RealtyUnit, type RealtyUnitInput, type RealtyUnitStatus } from "./types";
 
 /**
- * 309 Units and clients from the office's own Excel or CSV files: the columns
+ * 310 Units and clients from the office's own Excel or CSV files: the columns
  * are known by their headings, in Arabic, English or Turkish, in any order,
  * and every line that can't be read is told with its number and why.
  */
@@ -101,7 +101,7 @@ const TIMES: [RegExp, number][] = [
   [/^(مليون|ملايين|million|mn|mln|m|milyon)$/, 1_000_000],
   [/^(الف|الاف|thousand|k|bin)$/, 1000],
 ];
-/** An amount as an office writes it: "4,500,000 EGP", "٤٬٥٠٠٬٠٠٠ جنيه", "4.5 مليون", "850k". Cents, or null when it can't be sure. */
+/** An amount as an office writes it: "4,500,000 EGP", the same in Arabic digits, "4.5 مليون", "850k". Cents, or null when it can't be sure. */
 export function readAmount(text: string, currency: CatalogCurrency): number | null {
   const words = (text.match(/\p{L}+/gu) ?? []).map(plain);
   const times = TIMES.filter(([word]) => words.some((w) => word.test(w)));
@@ -166,7 +166,7 @@ export function readUnitRows(rows: string[][], currency: CatalogCurrency): { ok:
       row[key] = Math.floor(n);
     }
     if (cell("price")) {
-      // "4,500,000 EGP", "٤٬٥٠٠٬٠٠٠ جنيه": the amount without its words.
+      // "4,500,000 EGP", the same in Arabic digits: the amount without its words.
       const cents = readAmount(cell("price"), currency);
       if (cents === null) return wrong("price", cell("price"));
       row.priceCents = cents;

@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("realty.projects") };
 }
 
-/** 309 The company's projects, each with its picture and how much of it is sold. */
+/** 310 The company's projects, each with its picture and how much of it is sold. */
 export default async function RealtyProjectsPage() {
   const desk = await realtyPage("catalog");
   const { t } = await dashboardText();

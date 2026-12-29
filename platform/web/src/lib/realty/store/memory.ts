@@ -6,7 +6,7 @@ const clone = <T>(value: T): T => structuredClone(value);
 const has = (text: string | null, q: string) => (text ?? "").toLowerCase().includes(q);
 const isOpen = (stage: RealtyStage) => (REALTY_OPEN_STAGES as readonly RealtyStage[]).includes(stage);
 
-/** 309 The real estate company's store in memory: tests and local runs. */
+/** 310 The real estate company's store in memory: tests and local runs. */
 export class MemoryRealtyStore implements RealtyStore {
   private settings = new Map<string, RealtySettings>();
   private projects = new Map<number, RealtyProject>();

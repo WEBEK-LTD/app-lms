@@ -11,7 +11,7 @@ import { getRealtyStore } from "./store/server";
 import type { RealtyLead } from "./types";
 
 /**
- * 309 Who sees which clients: whoever may change the office's settings (the
+ * 310 Who sees which clients: whoever may change the office's settings (the
  * owner, a manager) sees them all; anyone else of the team who has the
  * clients' area sees only the ones given to them.
  */

@@ -32,7 +32,7 @@ const LEAD_COLUMNS = ["appId", "userId", "name", "phone", "source", "stage", "ag
 const flat = <R extends { data: object }>({ data, ...row }: R) => ({ ...data, ...row }) as unknown;
 const changed = (r: { affectedRows: number }) => r.affectedRows === 1;
 
-/** 309 The real estate company's store on MySQL or MariaDB, on the site's one pool (lib/data `retryingPool`). */
+/** 310 The real estate company's store on MySQL or MariaDB, on the site's one pool (lib/data `retryingPool`). */
 export class MysqlRealtyStore implements RealtyStore {
   private db: Db;
   constructor(pool: mysql.Pool) {

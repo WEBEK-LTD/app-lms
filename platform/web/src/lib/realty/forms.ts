@@ -5,7 +5,7 @@ import type { CatalogCurrency } from "../data/types";
 import { REALTY_ASSIGN, REALTY_LIMITS, REALTY_PLAN_MONTHS, REALTY_PURPOSES, REALTY_SOURCES, REALTY_VIEWS } from "./types";
 
 /**
- * 309 What the dashboard's pages send, checked. Each field answers with one
+ * 310 What the dashboard's pages send, checked. Each field answers with one
  * of a few words for what is wrong (`realty.e_…` in the dashboard's
  * language), so the browser and the server say the same.
  */

@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("realty.properties") };
 }
 
-/** 309 What the office sells or rents one by one, outside its projects. */
+/** 310 What the office sells or rents one by one, outside its projects. */
 export default async function RealtyPropertiesPage({ searchParams }: { searchParams: Promise<{ status?: string; q?: string }> }) {
   const desk = await realtyPage("catalog");
   const { t, lang } = await dashboardText();

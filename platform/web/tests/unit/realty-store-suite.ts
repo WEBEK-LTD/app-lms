@@ -5,7 +5,7 @@ import type { RealtyStore } from "@/lib/realty/store";
 import type { RealtyProject, RealtyUnitInput } from "@/lib/realty/types";
 import { EMPTY_UNIT, planUnits } from "@/lib/realty/units";
 
-/** 309 What the real estate company's store promises, the same in memory and on MySQL. `ids`: two apps and two team members. */
+/** 310 What the real estate company's store promises, the same in memory and on MySQL. `ids`: two apps and two team members. */
 export function realtyStoreSuite(name: string, setup: () => Promise<{ store: RealtyStore; app: string; other: string; agents: [string, string] }>) {
   describe(name, () => {
     const now = new Date("2026-12-29T09:00:00.123Z");

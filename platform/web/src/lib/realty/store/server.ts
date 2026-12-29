@@ -5,7 +5,7 @@ import { MemoryRealtyStore } from "./memory";
 
 const kept = globalThis as unknown as { __yallappRealtyStore?: Promise<RealtyStore> };
 
-/** 309 The real estate company's store for this process, on the site's own database pool. */
+/** 310 The real estate company's store for this process, on the site's own database pool. */
 export function getRealtyStore(): Promise<RealtyStore> {
   kept.__yallappRealtyStore ??= create().catch((error: unknown) => {
     kept.__yallappRealtyStore = undefined;

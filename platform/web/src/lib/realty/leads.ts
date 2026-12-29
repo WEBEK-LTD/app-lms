@@ -2,7 +2,7 @@ import type { RealtyStore } from "./store";
 import { REALTY_OPEN_STAGES, type RealtyAgentLoad, type RealtyCallResult, type RealtyLead, type RealtyLeadInput, type RealtyLeadPatch, type RealtySettings, type RealtySource, type RealtyStage, type RealtyUnitStatus, type RealtyWish } from "./types";
 
 /**
- * 309 The office's work with its clients. Whatever is done to a client is
+ * 310 The office's work with its clients. Whatever is done to a client is
  * kept in their history, and the unit they are taking follows them: reserved
  * in negotiation, sold when won, free again when they go back or are lost. A
  * unit is always taken before the client is changed, and taking one that is

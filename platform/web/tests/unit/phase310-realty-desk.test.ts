@@ -11,7 +11,7 @@ import { MemoryRealtyStore } from "@/lib/realty/store/memory";
 import { appTypeOn } from "@/lib/switches";
 import { NOW } from "./helpers";
 
-/** 309.3 The office's desk: its actions, who may do them, and what a team member sees. */
+/** 310.3 The office's desk: its actions, who may do them, and what a team member sees. */
 
 const state = {} as { store: MemoryStore; realty: RealtyStore; app: App; client: Client; owner: User; member: User | null };
 
@@ -50,7 +50,7 @@ const ok = async <T,>(reply: Promise<actions.RealtyReply<T & object>>) => {
   return r;
 };
 
-describe("309 the office's desk", () => {
+describe("310 the office's desk", () => {
   let karim: User, salma: User;
   beforeEach(async () => {
     state.store = new MemoryStore();

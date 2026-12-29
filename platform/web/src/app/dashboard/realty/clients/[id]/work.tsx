@@ -10,7 +10,7 @@ import { Choice, SelectField, SureButton, TextField, useRealtyAction } from "../
 
 const STEPS = REALTY_STAGES.filter((s) => s !== "lost");
 
-/** 309 Where the client stands: the stages in a row, and losing them with the reason. */
+/** 310 Where the client stands: the stages in a row, and losing them with the reason. */
 export function Stages({ id, stage }: { id: number; stage: RealtyStage }) {
   const t = useDashT();
   const { run, pending, notice } = useRealtyAction();
