@@ -1,7 +1,7 @@
-import { builtInText, DICTIONARY_LANGUAGES, DICTIONARY_VERSION, SERVED_LANGUAGES } from "../i18n/builtin";
+import { builtInText, DICTIONARY_LANGUAGES, DICTIONARY_VERSION, SERVED_LANGUAGES, SERVED_ONLY_LANGUAGES } from "../i18n/builtin";
 import { yallappPageTexts } from "../i18n/yallapp-texts";
 import { withFilledTexts } from "./fill-texts";
-import { FRENCH, frenchWord, withFrenchPages } from "./french";
+import { servedWord, withServedPages } from "./served-words";
 import type { Layout, LayoutContent } from "./types";
 
 /**
@@ -12,11 +12,12 @@ import type { Layout, LayoutContent } from "./types";
  * their own. A default language with them gets them as the main text, so
  * an Arabic-first app doesn't open on "Home". Owner texts always win. The
  * hosted API and the plugin then apply `translations` as before. 304 The
- * French of Studio's pages too (./french.ts).
+ * words of Studio's pages in French and the languages after it too
+ * (./served-words.ts).
  */
 export function withBuiltInTexts(layout: Layout): Layout {
   const languages = layout.languages.available.filter((l) => SERVED_LANGUAGES.includes(l));
-  const filled = withFrenchPages(withFilledTexts(layout, languages, (text, lang) => (lang === FRENCH ? frenchWord(text) : builtInText(text, lang))));
+  const filled = withServedPages(withFilledTexts(layout, languages, (text, lang) => (SERVED_ONLY_LANGUAGES.includes(lang) ? servedWord(text, lang) : builtInText(text, lang))));
   if (filled === layout) return layout;
   // The version changes with Yallapp's translations, so apps and the plugin fetch them again.
   return { ...filled, version: `${layout.version}~t${DICTIONARY_VERSION}` };

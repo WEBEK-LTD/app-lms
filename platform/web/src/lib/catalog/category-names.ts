@@ -1,3 +1,4 @@
+import { MORE_LANGS } from "../i18n/more/languages";
 import type { CatalogCategory, LangText } from "../data/types";
 
 /**
@@ -10,14 +11,14 @@ import type { CatalogCategory, LangText } from "../data/types";
  */
 
 /** The languages a category can be named in besides its main name. */
-export const CATEGORY_LANGS = ["ar", "tr", "fr"] as const;
+export const CATEGORY_LANGS = ["ar", "tr", "fr", ...MORE_LANGS] as const;
 
 export function categoryNameIn(category: Pick<CatalogCategory, "name" | "names">, lang: string | null | undefined): string {
   const code = (lang ?? "").trim().toLowerCase().split(/[-_]/)[0] ?? "";
   return category.names?.[code]?.trim() || category.name;
 }
 
-/** The names typed in the form (`name_ar`, `name_tr`, `name_fr`), 80 characters each; null when none. */
+/** The names typed in the form (`name_ar`, `name_tr`, …), 80 characters each; null when none. */
 export function readCategoryNames(read: (field: string) => string): LangText | null {
   const names: LangText = {};
   for (const lang of CATEGORY_LANGS) {

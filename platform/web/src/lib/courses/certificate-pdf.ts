@@ -1,5 +1,5 @@
 import PDFDocument from "pdfkit";
-import { Layout, receiptFonts, type ReceiptFonts } from "../receipts/pdf";
+import { Layout, receiptFonts, registerScripts, type ReceiptFonts } from "../receipts/pdf";
 import { CERTIFICATE_TEXT, certificateDate, type CertificateLang } from "./certificates";
 
 /**
@@ -48,6 +48,7 @@ export async function renderCertificatePdf(c: CertificatePdf, fontFiles?: Receip
   doc.registerFont("latin-bold", files.latinBold);
   doc.registerFont("arabic-regular", files.arabic);
   doc.registerFont("arabic-bold", files.arabicBold);
+  await registerScripts(doc, JSON.stringify({ ...c, logo: null }));
   const chunks: Buffer[] = [];
   doc.on("data", (chunk: Buffer) => chunks.push(chunk));
   const done = new Promise<Buffer>((resolve, reject) => {

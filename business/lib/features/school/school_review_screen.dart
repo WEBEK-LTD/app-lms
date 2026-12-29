@@ -32,9 +32,11 @@ String dayRange(BuildContext context, String from, String to) {
   final a = DateTime.tryParse(from);
   final b = DateTime.tryParse(to);
   if (a == null || b == null) return from == to ? from : '$from – $to';
-  final full = DateFormat('d MMM', context.lang);
+  final full = DateFormat(datePattern('d MMM', context.lang), context.lang);
   if (a == b) return full.format(a);
-  if (a.month == b.month && a.year == b.year) {
+  // Where the month comes first (Chinese), both days are written whole.
+  final monthFirst = !datePattern('d MMM', context.lang).startsWith('d');
+  if (!monthFirst && a.month == b.month && a.year == b.year) {
     return '${DateFormat('d', context.lang).format(a)}–${full.format(b)}';
   }
   return '${full.format(a)} – ${full.format(b)}';

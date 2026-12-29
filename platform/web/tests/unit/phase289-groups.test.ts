@@ -757,7 +757,7 @@ describe("289.16 copying an app", () => {
 describe("289.16 Studio's `group_price` card element", () => {
   it("is a bind a card's text can take, worded in the canvas's language as the app words it", () => {
     expect(STUDIO_BINDS).toContain("group_price");
-    expect(["en", "ar-EG", "tr", "de", null].map((lang) => canvasLabel("₺350", lang))).toEqual(["Group price ₺350", "سعر المجموعة \u200e₺350", "Grup fiyatı ₺350", "Group price ₺350", "Group price ₺350"]);
+    expect(["en", "ar-EG", "tr", "it", null].map((lang) => canvasLabel("₺350", lang))).toEqual(["Group price ₺350", "سعر المجموعة \u200e₺350", "Grup fiyatı ₺350", "Group price ₺350", "Group price ₺350"]);
     expect(groupPriceLabel).toBe(canvasLabel);
   });
 

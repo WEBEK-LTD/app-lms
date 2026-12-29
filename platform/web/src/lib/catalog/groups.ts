@@ -1,4 +1,5 @@
 import { customerLang, customerLangOrNull, type CustomerLang } from "../i18n/customer-lang";
+import { everyLangIn } from "../i18n/every-lang";
 import { appCustomerLang } from "../bookings/reschedule";
 import { hmacSha256, sha256Hex } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
@@ -59,7 +60,7 @@ export interface GroupDeps {
 
 type Event = "ordered" | "out_of_stock" | "unavailable" | "failed" | "ended" | "cancelled";
 
-const WORDS: Record<Event, Record<CustomerLang, (product: string, extra: string) => Words>> = {
+const WORDS: Record<Event, Record<CustomerLang, (product: string, extra: string) => Words>> = everyLangIn({
   ordered: {
     en: (product, price) => ({ title: "Your group is complete", body: `${product} at ${price}. Pay within 24 hours to get it.` }),
     ar: (product, price) => ({ title: "اكتملت مجموعتك", body: `${product} بسعر ${keepSum(price)}. ادفع خلال 24 ساعة لتحصل عليه.` }),
@@ -96,7 +97,7 @@ const WORDS: Record<Event, Record<CustomerLang, (product: string, extra: string)
     tr: (product, number) => ({ title: "Grup siparişi iptal edildi", body: `${product} için ${number} numaralı sipariş 24 saat içinde ödenmediği için iptal edildi.` }),
     fr: (product, number) => ({ title: "Commande groupée annulée", body: `La commande ${number} pour ${product} n'a pas été payée sous 24 heures, elle a donc été annulée.` }),
   },
-};
+});
 
 /** The words of a piece of news in a language (the tests read them). */
 export const groupWords = (event: Event, lang: CustomerLang, product: string, extra = ""): Words => WORDS[event][lang](product, extra);

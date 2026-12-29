@@ -1,3 +1,4 @@
+import { isArabicScript } from "../i18n/more/languages";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import PDFDocument from "pdfkit";
@@ -101,6 +102,60 @@ export function receiptFonts(): Promise<ReceiptFonts> {
   return fonts;
 }
 
+/**
+ * 307 Letters neither of those fonts has, each with its own: Cyrillic in IBM
+ * Plex Sans, Devanagari in Noto Sans Devanagari, Chinese, Japanese and
+ * Korean in the everyday characters of Noto Sans SC, JP and KR (GB 2312, JIS
+ * X 0208, KS X 1001; one weight). Read only for a document that has them.
+ */
+const SCRIPTS = {
+  cyrillic: { letters: /\p{Script=Cyrillic}/u, files: ["IBMPlexSans-Medium.ttf", "IBMPlexSans-Bold.ttf"] },
+  devanagari: { letters: /\p{Script=Devanagari}/u, files: ["NotoSansDevanagari-Medium.ttf", "NotoSansDevanagari-Bold.ttf"] },
+  korean: { letters: /\p{Script=Hangul}/u, files: ["NotoSansKR-Medium.ttf", "NotoSansKR-Medium.ttf"] },
+  japanese: { letters: /[\p{Script=Hiragana}\p{Script=Katakana}]/u, files: ["NotoSansJP-Medium.ttf", "NotoSansJP-Medium.ttf"] },
+  chinese: { letters: /\p{Script=Han}/u, files: ["NotoSansSC-Medium.ttf", "NotoSansSC-Medium.ttf"] },
+} as const;
+type Script = keyof typeof SCRIPTS;
+const EAST_ASIAN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303f\uff01-\uff60]/u;
+
+const scriptFiles = new Map<string, Promise<Buffer>>();
+const documentScripts = new WeakMap<PDFKit.PDFDocument, Set<Script>>();
+
+/** 307 Registers the fonts of the other scripts in `text` (everything the document says), before it is drawn. Chinese characters in a Japanese or Korean document are drawn in its own forms. */
+export async function registerScripts(doc: PDFKit.PDFDocument, text: string, lang?: string): Promise<void> {
+  const wanted = new Set((Object.keys(SCRIPTS) as Script[]).filter((s) => SCRIPTS[s].letters.test(text)));
+  if (lang === "ja" && wanted.has("chinese")) wanted.add("japanese");
+  for (const script of wanted) {
+    for (const [i, weight] of (["regular", "bold"] as const).entries()) {
+      const file = SCRIPTS[script].files[i]!;
+      let read = scriptFiles.get(file);
+      if (!read) scriptFiles.set(file, (read = readFile(path.join(process.cwd(), FONT_DIR, file))));
+      doc.registerFont(`${script}-${weight}`, await read);
+    }
+  }
+  documentScripts.set(doc, wanted);
+}
+
+/** A run cut where its letters need another font; spaces and signs go with the letters before them. */
+function scriptParts(text: string, scripts: ReadonlySet<Script>): { text: string; script: Script | null }[] {
+  if (!scripts.size) return [{ text, script: null }];
+  const east: Script | null = scripts.has("japanese") ? "japanese" : scripts.has("chinese") ? "chinese" : scripts.has("korean") ? "korean" : null;
+  const of = (c: string): Script | null | undefined => {
+    if (/[\s\p{P}\p{S}\p{M}\d]/u.test(c) && !EAST_ASIAN.test(c)) return undefined;
+    if (scripts.has("korean") && SCRIPTS.korean.letters.test(c)) return "korean";
+    if (EAST_ASIAN.test(c)) return east;
+    return (["cyrillic", "devanagari"] as const).find((s) => scripts.has(s) && SCRIPTS[s].letters.test(c)) ?? null;
+  };
+  const out: { text: string; script: Script | null }[] = [];
+  for (const c of text) {
+    const last = out.at(-1);
+    const script = of(c);
+    if (last && (script === undefined || script === last.script)) last.text += c;
+    else out.push({ text: c, script: script ?? null });
+  }
+  return out;
+}
+
 // docs/BRAND.md: Midnight text, Ember only as a small accent.
 const INK = "#0E0D24";
 const MUTED = "#5E5A73";
@@ -192,7 +247,7 @@ export class Layout {
     lang: CustomerLang,
     page: LayoutPage = {},
   ) {
-    this.rtl = lang === "ar";
+    this.rtl = isArabicScript(lang);
     this.margin = page.margin ?? MARGIN;
     this.content = (page.width ?? PAGE.width) - 2 * this.margin;
     this.bottom = page.bottom ?? BOTTOM;
@@ -200,7 +255,8 @@ export class Layout {
     this.auto = page.auto ?? false;
   }
 
-  private fontOf(text: string, rtl: boolean, weight: Weight): string {
+  private fontOf(text: string, rtl: boolean, weight: Weight, script: Script | null): string {
+    if (script) return `${script}-${weight === "card" ? "regular" : weight}`;
     // Arabic text, and neutral characters inside it, in IBM Plex Sans Arabic; the rest in Bricolage Grotesque.
     const arabic = hasArabic(text) || (rtl && !/[A-Za-z0-9]/.test(text));
     return `${arabic ? "arabic" : "latin"}-${weight}`;
@@ -209,9 +265,11 @@ export class Layout {
   /** The pieces of one line in visual order, each with its font and width. */
   private pieces(line: string, size: number, weight: Weight) {
     const rtl = (this.auto ? writtenRtl(line) : null) ?? this.rtl;
+    const scripts = documentScripts.get(this.doc) ?? new Set<Script>();
     const runs = bidiRuns(line, rtl ? "rtl" : "ltr").flatMap((run) => {
-      if (!this.emoji) return [{ ...run, emoji: false }];
-      const parts = emojiParts(run.text).map((p) => ({ ...p, rtl: run.rtl }));
+      const parts = (this.emoji ? emojiParts(run.text) : [{ text: run.text, emoji: false }]).flatMap((p) =>
+        p.emoji || run.rtl ? [{ ...p, rtl: run.rtl, script: null }] : scriptParts(p.text, scripts).map((q) => ({ ...q, emoji: false, rtl: false })),
+      );
       return run.rtl ? parts.reverse() : parts;
     });
     return runs.map((run) => {
@@ -219,7 +277,7 @@ export class Layout {
         this.doc.font("emoji").fontSize(size);
         return { font: "emoji", core: run.text, lead: 0, width: this.doc.widthOfString(run.text, WHOLE_RUN) };
       }
-      const font = this.fontOf(run.text, run.rtl, weight);
+      const font = this.fontOf(run.text, run.rtl, weight, run.script);
       // A right-to-left run with Arabic letters goes to the font engine in reading order (it shapes it and lays it out from its end);
       // one without them (punctuation between Arabic words) is turned around here, with its brackets mirrored.
       const arabic = run.rtl && hasArabic(run.text);
@@ -370,6 +428,7 @@ export async function renderReceiptPdf(receipt: ReceiptDocument, fontFiles?: Rec
     doc.on("error", reject);
   });
 
+  await registerScripts(doc, JSON.stringify(receipt), receipt.lang);
   const page = new Layout(doc, receipt.lang);
   const half = (CONTENT - 24) / 2;
 

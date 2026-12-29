@@ -1,13 +1,15 @@
 import { isLang, type Lang } from "@/i18n/config";
+import { MORE_LANGS } from "./more/languages";
 
 /**
  * 304 The languages Yallapp writes to an app's customers in: its pushes,
  * emails, payment page and labels. Yallapp's own pages and the dashboard
- * have three (i18n/config.ts `LANGS`); the apps also have French. A text
- * without its French yet is said in English, as it was before.
+ * have three (i18n/config.ts `LANGS`); the apps also have French, and 307
+ * the languages of ./more. The code writes its words in four and
+ * `everyLang` (./every-lang.ts) gives them in all of them.
  */
 
-export const CUSTOMER_LANGS = ["en", "ar", "tr", "fr"] as const;
+export const CUSTOMER_LANGS = ["en", "ar", "tr", "fr", ...MORE_LANGS] as const;
 export type CustomerLang = (typeof CUSTOMER_LANGS)[number];
 
 /** A language tag ("fr", "fr-MA", "FR_ma") as one Yallapp writes in, or null. */

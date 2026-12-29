@@ -1,4 +1,5 @@
 import { CUSTOMER_LANGS, type CustomerLang } from "../i18n/customer-lang";
+import { everyLangIn } from "../i18n/every-lang";
 import { appCustomerLang as appLang } from "../bookings/reschedule";
 import type { DataStore } from "../data/store";
 import type { App, Courier, HostedDevice, PushAudience, Shipment, ShipmentStatus } from "../data/types";
@@ -28,7 +29,7 @@ export interface DeliveryNotifyDeps {
 
 export type Words = { title: string; body: string };
 
-const CUSTOMER: Partial<Record<ShipmentStatus, Record<CustomerLang, (ref: string, courier: string) => Words>>> = {
+const CUSTOMER: Partial<Record<ShipmentStatus, Record<CustomerLang, (ref: string, courier: string) => Words>>> = everyLangIn({
   pending: {
     en: (ref) => ({ title: "We got your shipment", body: `${ref} is waiting for a courier. We'll tell you when one is on the way.` }),
     ar: (ref) => ({ title: "استلمنا شحنتك", body: `${ref} بانتظار مندوب. سنخبرك حين يكون في الطريق.` }),
@@ -71,9 +72,9 @@ const CUSTOMER: Partial<Record<ShipmentStatus, Record<CustomerLang, (ref: string
     tr: (ref) => ({ title: "Gönderi iptal edildi", body: `${ref} iptal edildi.` }),
     fr: (ref) => ({ title: "Envoi annulé", body: `${ref} a été annulé.` }),
   },
-};
+});
 
-const COURIER: Record<"given" | "waiting", Record<CustomerLang, (ref: string, place: string) => Words>> = {
+const COURIER: Record<"given" | "waiting", Record<CustomerLang, (ref: string, place: string) => Words>> = everyLangIn({
   given: {
     en: (ref, place) => ({ title: "New job for you", body: `${ref}: pick it up at ${place}.` }),
     ar: (ref, place) => ({ title: "مهمة جديدة لك", body: `${ref}: الاستلام من ${place}.` }),
@@ -86,7 +87,7 @@ const COURIER: Record<"given" | "waiting", Record<CustomerLang, (ref: string, pl
     tr: (ref, place) => ({ title: "Yeni bir iş bekliyor", body: `${place} adresinden ${ref}. Uygulamadan alın.` }),
     fr: (ref, place) => ({ title: "Une mission vous attend", body: `${ref}, retrait : ${place}. Acceptez-la dans l'appli.` }),
   },
-};
+});
 
 export const asLang = (code: string | null | undefined): CustomerLang | null => CUSTOMER_LANGS.find((l) => l === code) ?? null;
 

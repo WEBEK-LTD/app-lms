@@ -1,4 +1,6 @@
 import data from "./app-strings.json";
+import { moreAppStrings } from "./more/app";
+import { isMoreLang } from "./more/languages";
 import { checkTranslation } from "./icu";
 import { isLanguageCode, languageName } from "./locales";
 import { LAYOUT_LIMITS, type InterfaceStrings } from "../pages/types";
@@ -6,7 +8,8 @@ import { LAYOUT_LIMITS, type InterfaceStrings } from "../pages/types";
 /**
  * 43 The app's own interface strings (every key of mobile/lib/l10n/app_en.arb,
  * copied by scripts/app-strings.mjs): the English text, Yallapp's Arabic,
- * Turkish and French, a description and the placeholders the app passes. The
+ * Turkish and French, a description and the placeholders the app passes (307
+ * its other languages are in ./more/app, read when asked for). The
  * owner's translations of them live in the layout (`strings`) and reach the
  * app as string packs (lib/i18n/packs.ts).
  */
@@ -37,7 +40,7 @@ export function builtInString(entry: AppString, lang: string): string | null {
   if (lang === "ar") return entry.ar;
   if (lang === "tr") return entry.tr;
   if (lang === "fr") return entry.fr ?? null;
-  return null;
+  return isMoreLang(lang) ? (moreAppStrings(lang)[entry.key] ?? null) : null;
 }
 
 /**

@@ -6,6 +6,7 @@ import { assetUrl } from "@/lib/assets";
 import { requireClient } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { offeredMoreLangs } from "@/lib/i18n/offered";
 import { AddCategoryForm } from "../forms";
 import { CatalogTabs } from "../tabs";
 import { CategoriesList, type CategoryRow } from "./categories-list";
@@ -27,7 +28,7 @@ export default async function CatalogCategoriesPage() {
   const restaurant = app.vertical === "restaurant";
   const kind = restaurant ? "restaurant" : "shop";
   const store = await getStore();
-  const [categories, products] = await Promise.all([store.listCatalogCategories(app.id), store.listCatalogProducts(app.id)]);
+  const [categories, products, languages] = await Promise.all([store.listCatalogCategories(app.id), store.listCatalogProducts(app.id), offeredMoreLangs(store, app.id)]);
   const rows: CategoryRow[] = categories.map((c) => {
     const inIt = products.filter((p) => p.categoryIds.includes(c.id));
     const pictured = inIt.find((p) => p.imageAssetIds.length > 0);
@@ -47,7 +48,7 @@ export default async function CatalogCategoriesPage() {
           <AddCategoryForm mains={restaurant ? [] : categories.filter((c) => !c.parentId).map((c) => ({ id: c.id, name: c.name }))} />
         </div>
         {rows.length ? (
-          <CategoriesList categories={rows} restaurant={restaurant} subs={!restaurant} />
+          <CategoriesList categories={rows} restaurant={restaurant} subs={!restaurant} languages={languages} />
         ) : (
           <div className="px-5 pb-6 sm:px-6">
             <EmptyState icon="category" title={t("manage.noCategories")}>

@@ -38,8 +38,8 @@ const nextConfig: NextConfig = {
   // mysql2 and nodemailer are loaded at runtime from node_modules on Netlify.
   // 71 PDFKit (the receipts' PDFs) too: its font engine stays as published.
   serverExternalPackages: ["mysql2", "nodemailer", "pdfkit"],
-  // 32 The share images (opengraph-image) and 71 the receipts' PDFs read their font files at runtime.
-  outputFileTracingIncludes: { "/**": ["./src/app/fonts/og/*.ttf"] },
+  // 32 The share images (opengraph-image) and 71 the receipts' PDFs read their font files at runtime; 307 so are the languages' dictionaries (lib/i18n/more/read.ts).
+  outputFileTracingIncludes: { "/**": ["./src/app/fonts/og/*.ttf", "./src/lib/i18n/more/*/*.json"] },
   // 239 Netlify's server function holds at most 250 MB, and public/ (about 70 MB of photos) is
   // served as static files anyway: the demos read their photos with lib/demo/public-file.ts, from
   // disk where public/ is there, else from the deploy's own address. scripts/handler-size.mjs (CI)

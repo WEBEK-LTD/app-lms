@@ -1,4 +1,5 @@
 import type { CustomerLang } from "../i18n/customer-lang";
+import { everyLang, everyLangIn } from "../i18n/every-lang";
 import { appCustomerLang as appLang } from "../bookings/reschedule";
 import type { App, HostedUser, PushAudience, SchoolPerson, SchoolReport } from "../data/types";
 import { staffPushAudience } from "./staff-app";
@@ -36,7 +37,7 @@ export function pushSchoolReportSent(deps: OwnerPushDeps, app: App, report: Scho
   );
 }
 
-const TEACHER: Record<"comment" | "return" | "approve", Record<CustomerLang, (title: string) => Words>> = {
+const TEACHER: Record<"comment" | "return" | "approve", Record<CustomerLang, (title: string) => Words>> = everyLangIn({
   comment: {
     en: (title) => ({ title: "A comment on your report", body: `The school commented on “${title}”.` }),
     ar: (title) => ({ title: "تعليق على تقريرك", body: `علّقت المدرسة على «${title}».` }),
@@ -55,7 +56,7 @@ const TEACHER: Record<"comment" | "return" | "approve", Record<CustomerLang, (ti
     tr: (title) => ({ title: "Raporunuz onaylandı", body: `Okul “${title}” raporunuzu onayladı.` }),
     fr: (title) => ({ title: "Rapport approuvé", body: `L'école a approuvé « ${title} ».` }),
   },
-};
+});
 
 /** The teacher, of the administration's comment, send-back or approval. */
 export async function tellTeacherReport(deps: DeliveryNotifyDeps, teacher: SchoolPerson, report: SchoolReport, action: "comment" | "return" | "approve"): Promise<number> {
@@ -65,12 +66,12 @@ export async function tellTeacherReport(deps: DeliveryNotifyDeps, teacher: Schoo
   return deliver(deps, user.id, words, { type: "school_report", report_id: String(report.id) }, false);
 }
 
-const SHARED: Record<CustomerLang, (name: string, title: string) => Words> = {
+const SHARED: Record<CustomerLang, (name: string, title: string) => Words> = everyLang({
   en: (name, title) => ({ title: `A report on ${name}`, body: `The school shared “${title}” with you.` }),
   ar: (name, title) => ({ title: `تقرير عن ${name}`, body: `شاركت المدرسة معك «${title}».` }),
   tr: (name, title) => ({ title: `${name} hakkında bir rapor`, body: `Okul “${title}” raporunu sizinle paylaştı.` }),
   fr: (name, title) => ({ title: `Un rapport sur ${name}`, body: `L'école a partagé « ${title} » avec vous.` }),
-};
+});
 
 /** The student's parents (not the student), of a report the school shared with them. */
 export async function tellParentsReportShared(deps: DeliveryNotifyDeps, student: SchoolPerson, report: SchoolReport): Promise<number> {

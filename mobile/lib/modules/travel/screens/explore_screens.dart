@@ -717,8 +717,9 @@ class StaysHomeScreen extends ConsumerWidget {
                             t: t,
                             icon: Symbols.calendar_month_rounded,
                             label: l.travelNights(stay.nights ?? 0),
-                            value:
-                                '${shortDay(stay.checkIn)} – ${stay.checkOut == null ? '' : stay.checkOut!.day}',
+                            value: monthFirst
+                                ? dayRange(stay.checkIn, stay.checkOut)
+                                : '${shortDay(stay.checkIn)} – ${stay.checkOut == null ? '' : stay.checkOut!.day}',
                             onTap: () async {
                               final range = await pickDates(
                                 context,

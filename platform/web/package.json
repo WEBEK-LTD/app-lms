@@ -4,6 +4,12 @@
   "private": true,
   "description": "yallapp.com.tr: website, client dashboard, super admin and license API",
   "license": "UNLICENSED",
+  "imports": {
+    "#more-words": {
+      "browser": "./src/lib/i18n/more/none.ts",
+      "default": "./src/lib/i18n/more/index.ts"
+    }
+  },
   "engines": {
     "node": ">=22"
   },

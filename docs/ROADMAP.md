@@ -6305,3 +6305,22 @@ The owner (28 December), with a picture of an order whose lines were a name and 
 | [x] | 306.8 A marketplace's orders: each line's product (a restaurant's dish) with its pictures, description, code, barcode and brand | `phase125.test.ts`, `phase306_site_food_products_test.dart` |
 | [ ] | 306.9 On real phones: the print window, an order and a card printed on a real printer; the plugin on a real WooCommerce shop before its release | the owner |
 | [ ] | 306.10 The shopper chooses the card's look in the shop's own app when they write its message, if the owner wants it | |
+
+## Phase 307: German, Spanish, Hindi, Urdu, Russian, Ukrainian, Chinese, Korean and Japanese
+
+The owner (29 December): every app in these nine languages, merged together
+at the end; the new builds of Yallapp Community and Yallapp Courier wait for
+them. As French (304), nothing is saved in a layout: an app that offers one
+has it with no new build.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 307.1 Words written in the code are given in every language from their English (`lib/i18n/every-lang.ts`): the pushes, emails, receipts, the payment page, labels. Each language's words are in a file of its own (`lib/i18n/more`), read only when an app that offers it asks, and never sent to the browser | `languages-more.test.ts` |
+| [x] | 307.2 All 3,910 strings of the app, every page text, Studio word and message, in the nine; plurals by each language's own rules | `languages-more.test.ts`, `languages_test.dart` |
+| [x] | 307.3 The demo apps' products, choices, facts and categories; an owner's shop started like a demo keeps the four languages it had | `languages-more.test.ts` |
+| [x] | 307.4 Yallapp Business and Yallapp Community, a choice of the phone's, as French is | `strings_test.dart` |
+| [x] | 307.5 The receipts, gift cards and certificates (PDF) in Cyrillic, Devanagari, Chinese, Japanese and Korean letters, and Urdu right to left | `languages-more.test.ts` |
+| [x] | 307.6 A word with two senses ("Home", the tab and the house) said rightly in each, in French too (`lib/i18n/builtin/senses.ts`) | `languages-more.test.ts` |
+| [x] | 307.7 The dashboard's names and descriptions of products, categories and the download page take the app's new languages | |
+| [ ] | 307.8 New builds of Yallapp Business, Community and Courier with all the languages, when the owner asks | the owner |
+| [ ] | 307.9 Someone whose mother tongue it is reads each language | the owner |

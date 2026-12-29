@@ -16,6 +16,9 @@ import { initialFormState } from "@/lib/forms";
 import { formatNumber } from "@/i18n/format";
 import { richText } from "@/i18n/rich";
 import { AddonFields, Check, DetailsFields, OptionGroupsEditor, VariantsEditor, type ProductFormValues } from "./forms";
+import { appLanguageName } from "@/lib/i18n/language-names";
+import { isRtl } from "@/lib/i18n/locales";
+import { isMoreLang } from "@/lib/i18n/more/languages";
 import { productWords, PRODUCT_LANGS } from "@/lib/catalog/product-langs";
 import type { ProductTranslations } from "@/lib/data/types";
 import { keepChoice } from "@/lib/keep-choice";
@@ -54,15 +57,16 @@ function savedChoices(product: ProductFormValues) {
  * its name, its description and its choices' words (as saved: a choice
  * added now is translated after saving). Empty: the main text.
  */
-function ProductLanguages({ translations, words }: { translations: ProductTranslations | null; words: string[] }) {
+function ProductLanguages({ translations, words, offered }: { translations: ProductTranslations | null; words: string[]; offered: readonly string[] }) {
   const t = useDashT();
+  const dashboard = useDashLang();
   return (
     <div className="flex flex-col gap-2">
       <input type="hidden" name="langWords" value={JSON.stringify(words)} />
-      {PRODUCT_LANGS.map((lang) => {
+      {PRODUCT_LANGS.filter((l) => !isMoreLang(l) || offered.includes(l) || translations?.[l]).map((lang) => {
         const own = translations?.[lang];
-        const language = t(`shopFeatures.lang_${lang}`);
-        const textDir = lang === "ar" ? "rtl" : "ltr";
+        const language = isMoreLang(lang) ? appLanguageName(lang, dashboard) : t(`shopFeatures.lang_${lang}`);
+        const textDir = isRtl(lang) ? "rtl" : "ltr";
         return (
           <details key={lang} className="rounded-xl border border-line-soft px-3.5 py-2.5" open={Boolean(own)}>
             <summary className="cursor-pointer text-[15px] font-semibold">{language}</summary>
@@ -258,6 +262,7 @@ export function ProductEditor({
   products,
   share,
   boutiques = [],
+  languages = [],
 }: {
   product: ProductFormValues;
   categories: { id: number; name: string }[];
@@ -269,6 +274,8 @@ export function ProductEditor({
   share: string | null;
   /** 289 The store's boutiques (none: no seller to choose). */
   boutiques?: { id: number; name: string }[];
+  /** 307 The app's languages after French: a fold each for the product's words. */
+  languages?: readonly string[];
 }) {
   const t = useDashT();
   const lang = useDashLang();
@@ -402,7 +409,7 @@ export function ProductEditor({
 
           {/* 212 Its name, description and choices in the app's other languages, and its brand. */}
           <Card id="p-langs" icon="translate" title={t("shopFeatures.langs")} description={t("shopFeatures.langsHint")}>
-            <ProductLanguages translations={product.translations ?? null} words={productWords(savedChoices(product))} />
+            <ProductLanguages translations={product.translations ?? null} words={productWords(savedChoices(product))} offered={languages} />
             <Field label={t("shopFeatures.brand")} name="brand" maxLength={80} defaultValue={product.brand ?? ""} hint={t("shopFeatures.brandHint")} error={errors.brand} className="sm:max-w-[360px]" />
           </Card>
 

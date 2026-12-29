@@ -1,4 +1,5 @@
 import type { CustomerLang } from "../i18n/customer-lang";
+import { everyLang } from "../i18n/every-lang";
 import { appEmailHtml, cardRow, escapeHtml, heading, hexColour, paragraph, pill, sides, tintColour } from "./app-email-shell";
 
 /**
@@ -47,7 +48,7 @@ interface Words {
   footer: (shop: string) => string;
 }
 
-const WORDS: Record<CustomerLang, Words> = {
+const WORDS: Record<CustomerLang, Words> = everyLang({
   en: {
     subject: (shop, order) => `Your receipt from ${shop} · order ${order}`,
     preheader: (order) => `Payment received for order ${order}. Your receipt is attached.`,
@@ -100,7 +101,7 @@ const WORDS: Record<CustomerLang, Words> = {
     keep: (shop) => `Conservez cet e-mail. Pour toute question sur votre commande, contactez ${shop} en indiquant le numéro de commande ci-dessus.`,
     footer: (shop) => `Envoyé par ${shop}`,
   },
-};
+});
 
 /** A line "Name × 1: ₺10.00" as its words and its amount (the last ": " splits them). */
 function splitLine(line: string): { label: string; amount: string } {

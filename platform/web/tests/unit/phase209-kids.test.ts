@@ -245,7 +245,7 @@ describe("209 Toota, the kids' clothes shop's demo", () => {
       expect(categories).toHaveLength(KIDS_CATEGORIES.length + 1 + KIDS_CATEGORIES.reduce((n, c) => n + c.subs.length, 0));
       const girls = categories.find((c) => c.name === "Girls")!;
       expect(categories.find((c) => c.name === "Dresses")?.parentId).toBe(girls.id);
-      expect(girls.names).toEqual({ ar: "البنات", tr: "Kız çocuk", fr: "Filles" });
+      expect(girls.names).toMatchObject({ ar: "البنات", tr: "Kız çocuk", fr: "Filles" });
       const products = await store.listCatalogProducts(app.id);
       expect(products).toHaveLength(KIDS_PRODUCTS.length);
       const box = products.find((p) => p.sku === "KD-601")!;

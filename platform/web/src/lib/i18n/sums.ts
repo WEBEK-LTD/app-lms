@@ -74,5 +74,5 @@ export function signLast(text: string): string {
 
 /** A sum that stands alone on a page, or that code puts after a word ("−$12", "+5"): only where the page reads right to left. */
 export function sumFor(lang: string, value: string): string {
-  return lang === "ar" ? arabicLines(keepSum(value)) : value;
+  return lang === "ar" || lang === "ur" ? arabicLines(keepSum(value)) : value;
 }

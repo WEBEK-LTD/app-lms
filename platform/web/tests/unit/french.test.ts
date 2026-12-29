@@ -19,10 +19,9 @@ import { FLOWER_PRODUCTS_FR } from "@/lib/i18n/builtin/flowers-fr";
 import { customerLang } from "@/lib/i18n/customer-lang";
 import { checkTranslation } from "@/lib/i18n/icu";
 import { languageList, stringPack } from "@/lib/i18n/packs";
-import { interfaceRows, progress } from "@/lib/i18n/translations";
 import { withBuiltInTexts } from "@/lib/pages/builtin";
 import { BUILT_IN_APP_DEFAULTS, defaultLayout } from "@/lib/pages/defaults";
-import { withFrenchScreens } from "@/lib/pages/french";
+import { withServedScreens } from "@/lib/pages/served-words";
 import { withLanguageButton, withLanguageSwitch } from "@/lib/pages/language-switch";
 import { withFreshTranslations } from "@/lib/pages/layout";
 import { itemSourcesFor } from "@/lib/pages/sources";
@@ -146,15 +145,15 @@ describe("304 the flower shop's pages in French", () => {
   });
 
   it("has the sign-in's words, the shop's categories, and each bouquet with its sizes", () => {
-    const screens = withFrenchScreens(demoStudioScreens("flowers", "https://yallapp.test"), LANGS);
+    const screens = withServedScreens(demoStudioScreens("flowers", "https://yallapp.test"), LANGS);
     expect(screens.sign_in?.title.fr).toBe("Des fleurs pour chaque instant");
     expect(screens.sign_in?.subtitle.fr).toContain("Connectez-vous");
     // Look B's words too.
     for (const l of ["a", "b"] as const) {
-      const words = JSON.stringify(withFrenchScreens(TEMPLATES.find((t) => t.id === `flowers_signature_${l}`)!.project!.screens("https://yallapp.test"), LANGS));
+      const words = JSON.stringify(withServedScreens(TEMPLATES.find((t) => t.id === `flowers_signature_${l}`)!.project!.screens("https://yallapp.test"), LANGS));
       expect(words.match(/"tr":/g)?.length, l).toBe(words.match(/"fr":/g)?.length);
     }
-    expect(withFrenchScreens(demoStudioScreens("flowers", "https://yallapp.test"), ["en"]).sign_in?.title.fr).toBeUndefined();
+    expect(withServedScreens(demoStudioScreens("flowers", "https://yallapp.test"), ["en"]).sign_in?.title.fr).toBeUndefined();
     for (const name of [...FLOWER_CATEGORIES, ...FLOWER_SIZES]) expect(builtInText(name, "fr"), name).not.toBeNull();
     expect(Object.keys(FLOWER_PRODUCTS_FR).sort()).toEqual(FLOWER_PRODUCTS.map((p) => p.sku).sort());
   });
@@ -205,7 +204,7 @@ describe("304 the language button", () => {
 describe("304 what the server says to a customer in French", () => {
   it("answers, takes the payment, emails and pushes in French", () => {
     expect(customerLang("fr-MA")).toBe("fr");
-    expect(customerLang("de")).toBe("en");
+    expect(customerLang("it")).toBe("en");
     expect(serverMessage("Choose a delivery time.", "fr")).toBe("Choisissez une heure de livraison.");
     expect(payLangOf({ lang: "fr-MA" })).toBe("fr");
     expect(payWords("fr").thankYou).toBe(`Merci${NNBSP}!`);

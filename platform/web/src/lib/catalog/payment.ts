@@ -1,3 +1,4 @@
+import { isLang } from "@/i18n/config";
 import { appPhoneCode } from "../hosted/country-code";
 import { allocate } from "../market/currency";
 import { centsStep } from "../money/currencies";
@@ -31,8 +32,8 @@ import { offerLabel, providerLineCents } from "./offers";
 import { formatCents } from "./money";
 import { getDashT } from "@/i18n/dashboard";
 import { formatDate } from "@/i18n/format";
-import type { Lang } from "@/i18n/config";
-import { dashboardLang, type CustomerLang } from "../i18n/customer-lang";
+import { CUSTOMER_LANGS, dashboardLang, type CustomerLang } from "../i18n/customer-lang";
+import { everyLang } from "../i18n/every-lang";
 import { sumFor } from "../i18n/sums";
 import { optionsText } from "./options";
 import { catalogSettings, orderNumber, type CheckoutAccount } from "./settings";
@@ -342,17 +343,38 @@ export async function approvePayout(deps: PaymentDeps & { order: CatalogOrder })
   return true;
 }
 
+/** How a restaurant's order is collected, in the languages the dashboard's catalog doesn't have (`type`: "delivery" or "pickup"; no time: as soon as possible). */
+const collect = (words: { delivery: (when: string) => string; pickup: (when: string) => string; at: (time: string, day: string) => string; soon: string }, place: string) => (type: string, time: string, day: string, address: string) => {
+  const when = time ? words.at(time, day) : words.soon;
+  return `${type === "delivery" ? words.delivery(when) : words.pickup(when)}${address ? place + address : ""}`;
+};
+const COLLECT_WORDS = everyLang({
+  en: { delivery: (when: string) => `Delivery ${when}`, pickup: (when: string) => `Pickup ${when}`, at: (time: string, day: string) => `at ${time}, ${day}`, soon: "as soon as possible", colon: ":" },
+  ar: { delivery: (when) => when, pickup: (when) => when, at: (time) => time, soon: "", colon: ":" },
+  tr: { delivery: (when) => when, pickup: (when) => when, at: (time) => time, soon: "", colon: ":" },
+  fr: { delivery: (when) => `Livraison ${when}`, pickup: (when) => `Retrait en boutique ${when}`, at: (time, day) => `à ${time}, ${day}`, soon: "dès que possible", colon: "\u00a0:" },
+});
+const COLLECT = Object.fromEntries(CUSTOMER_LANGS.map((l) => [l, collect(COLLECT_WORDS[l], `${COLLECT_WORDS[l].colon} `)])) as Record<CustomerLang, ReturnType<typeof collect>>;
+
+/** The lines of an order's email under its products. */
+const ORDER_LINES = everyLang({
+  en: { colon: ":", deliveryFee: "Delivery fee", shipping: "Shipping", coupon: (code: string) => `Coupon ${code}`, points: (n: string) => `Loyalty points (${n})`, includes: "Includes" },
+  // The dashboard's catalog has these two (`newOrderMailValues`).
+  ar: { colon: ":", deliveryFee: "", shipping: "", coupon: (code) => code, points: (n) => n, includes: "" },
+  tr: { colon: ":", deliveryFee: "", shipping: "", coupon: (code) => code, points: (n) => n, includes: "" },
+  fr: { colon: "\u00a0:", deliveryFee: "Frais de livraison", shipping: "Livraison", coupon: (code) => `Code promo ${code}`, points: (n) => `Points de fidélité (${n})`, includes: "Dont" },
+});
+
 /** 26 "Pickup at 13:30 on Tue 13 Oct", "Delivery as soon as possible: Moda Cd. 12, Moda": how a restaurant's order is collected; 56 in a language. */
 export function fulfilmentLine(fulfilment: CatalogFulfilment, timezone: string, lang: CustomerLang = "en"): string {
   const place = fulfilment.address
     ? `${[fulfilment.address.address, fulfilment.address.district].filter(Boolean).join(", ")}${fulfilment.address.notes ? ` (${fulfilment.address.notes})` : ""}`
     : "";
-  if (lang === "fr") {
+  if (!isLang(lang)) {
     const at = fulfilment.scheduledFor ? new Date(fulfilment.scheduledFor) : null;
-    const when = at
-      ? `à ${formatDate(lang, at, { timeZone: timezone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" })}, ${formatDate(lang, at, { timeZone: timezone, weekday: "short", day: "numeric", month: "short" })}`
-      : "dès que possible";
-    return `${fulfilment.type === "delivery" ? "Livraison" : "Retrait en boutique"} ${when}${place ? `\u00a0: ${place}` : ""}`;
+    const time = at ? formatDate(lang, at, { timeZone: timezone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }) : "";
+    const day = at ? formatDate(lang, at, { timeZone: timezone, weekday: "short", day: "numeric", month: "short" }) : "";
+    return COLLECT[lang](fulfilment.type, time, day, place);
   }
   if (lang !== "en") {
     const t = getDashT(lang);
@@ -387,15 +409,14 @@ export function scheduledText(iso: string, timezone: string): string {
 export function newOrderMailValues(order: CatalogOrder, appName: string, dashboardUrl: string, timezone = "Europe/Istanbul", lang: CustomerLang = "en"): Record<string, string> {
   const money = (cents: number) => formatCents(cents, order.currency);
   const t = getDashT(dashboardLang(lang));
-  const fr = lang === "fr";
-  const colon = fr ? "\u00a0:" : ":";
-  const shipping = (amount: string) =>
-    fr ? `${order.fulfilment ? "Frais de livraison" : "Livraison"}${colon} ${amount}` : lang === "en" ? `${order.fulfilment ? "Delivery fee" : "Shipping"}: ${amount}` : t(order.fulfilment ? "emails.deliveryFee" : "emails.shipping", { amount });
-  const discount = (amount: string) =>
-    fr ? `Code promo ${order.couponCode}${colon} -${amount}` : lang === "en" ? `Coupon ${order.couponCode}: -${amount}` : t("emails.coupon", { code: order.couponCode ?? "", amount });
-  const points = (n: number, amount: string) => (fr ? `Points de fidélité (${n})${colon} -${amount}` : lang === "en" ? `Loyalty points (${n}): -${amount}` : t("emails.points", { points: String(n), amount }));
+  // Written here: English, French and the languages after it; Arabic and Turkish in the dashboard's catalog.
+  const w = lang === "ar" || lang === "tr" ? null : ORDER_LINES[lang];
+  const colon = w?.colon ?? ":";
+  const shipping = (amount: string) => (w ? `${order.fulfilment ? w.deliveryFee : w.shipping}${colon} ${amount}` : t(order.fulfilment ? "emails.deliveryFee" : "emails.shipping", { amount }));
+  const discount = (amount: string) => (w ? `${w.coupon(order.couponCode ?? "")}${colon} -${amount}` : t("emails.coupon", { code: order.couponCode ?? "", amount }));
+  const points = (n: number, amount: string) => (w ? `${w.points(String(n))}${colon} -${amount}` : t("emails.points", { points: String(n), amount }));
   // 289.14 Each "Buy X, get Y" offer and what it took off.
-  const offer = (label: string, amount: string) => (fr || lang === "en" ? `${label}${colon} -${amount}` : t("emails.offer", { offer: label, amount }));
+  const offer = (label: string, amount: string) => (w ? `${label}${colon} -${amount}` : t("emails.offer", { offer: label, amount }));
   const c = order.customer;
   return {
     app_name: appName,
@@ -409,7 +430,7 @@ export function newOrderMailValues(order: CatalogOrder, appName: string, dashboa
       ...(order.points?.discountCents ? [points(order.points.used, money(order.points.discountCents))] : []),
       ...(order.shippingCents > 0 ? [shipping(money(order.shippingCents))] : []),
       // 91.5 The tax, added or inside the total.
-      ...(order.tax ? [`${order.tax.included ? (fr ? "Dont " : lang === "en" ? "Includes " : `${t("emails.includes")} `) : ""}${taxLabel(order.tax)}${colon} ${sumFor(lang, money(order.tax.cents))}`] : []),
+      ...(order.tax ? [`${order.tax.included ? `${w ? w.includes : t("emails.includes")} ` : ""}${taxLabel(order.tax)}${colon} ${sumFor(lang, money(order.tax.cents))}`] : []),
       ...(order.fulfilment ? ["", fulfilmentLine(order.fulfilment, timezone, lang)] : []),
     ].join("\n"),
     customer: c ? `${[c.name, c.phone, c.email, `${c.address}, ${c.city}`].join("\n")}\n\n` : "",

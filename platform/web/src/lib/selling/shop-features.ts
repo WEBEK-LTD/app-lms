@@ -1,3 +1,4 @@
+import { everyLang } from "../i18n/every-lang";
 import { REVIEW_LIMIT } from "../courses/community";
 import { customerLang } from "../i18n/customer-lang";
 import type { DataStore } from "../data/store";
@@ -531,12 +532,12 @@ export async function stockAlertCounts(store: DataStore, appId: string): Promise
 }
 
 /** "It's back" in the customer's language (Modern Standard Arabic). */
-export const BACK_IN_STOCK_MAIL = {
+export const BACK_IN_STOCK_MAIL = everyLang({
   en: (product: string, shop: string) => ({ subject: `${product} is back in stock`, text: `Good news: ${product} is back in stock at ${shop}. Open the app to order it before it runs out again.` }),
   ar: (product: string, shop: string) => ({ subject: `عاد ${product} إلى المخزون`, text: `خبر سار: عاد ${product} متوفرًا لدى ${shop}. افتح التطبيق واطلبه قبل أن ينفد مرة أخرى.` }),
   tr: (product: string, shop: string) => ({ subject: `${product} yeniden stokta`, text: `Müjde: ${product}, ${shop} mağazasında yeniden stokta. Tükenmeden sipariş vermek için uygulamayı açın.` }),
   fr: (product: string, shop: string) => ({ subject: `${product} est de nouveau disponible`, text: `Bonne nouvelle : ${product} est de nouveau disponible chez ${shop}. Ouvrez l'application pour le commander avant qu'il ne soit épuisé.` }),
-};
+});
 
 export interface StockRunDeps extends AutoDeps {
   /** The app's store connector (the products' pages), or null when it has none. */

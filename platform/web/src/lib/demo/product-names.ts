@@ -1,3 +1,6 @@
+import type { CustomerLang } from "../i18n/customer-lang";
+import { moreDemoWords } from "../i18n/more/demo";
+import { MORE_LANGS, type MoreLang } from "../i18n/more/languages";
 import { productWords } from "../catalog/product-langs";
 import type { ProductTranslation } from "../data/shop-features-types";
 import type { ProductDetails, ProductSpec } from "../data/types";
@@ -29,7 +32,7 @@ export function namedTranslations(names: ProductNames | undefined, sku: string, 
   // 228.7 Its choices' names and values too ("Colour" → "اللون", "Sand" → "رملي"), and its facts', lines' and specs' words.
   const words = productWords(choices);
   const facts = factTexts(choices);
-  const lang = (l: "ar" | "tr" | "fr", name: string, description: string | undefined) => {
+  const lang = (l: Exclude<CustomerLang, "en">, name: string, description: string | undefined) => {
     const w = { ...choiceWordsIn(words, l), ...factWordsIn(facts, l) };
     return { name, ...(description ? { description } : {}), ...(Object.keys(w).length ? { words: w } : {}) };
   };
@@ -38,7 +41,27 @@ export function namedTranslations(names: ProductNames | undefined, sku: string, 
 }
 
 type Named = ProductTranslation & { name: string };
-type NamedTranslations = { ar: Named; tr: Named; fr?: Named };
+type NamedTranslations = { ar: Named; tr: Named } & { [L in "fr" | MoreLang]?: Named };
+
+/** The same for a demo's product, 307 in the languages after French too; not for an owner's own shop started like it. */
+export function demoTranslations(demo: boolean, names: ProductNames | undefined, sku: string, choices: ChoiceSource = {}): NamedTranslations | null {
+  const named = namedTranslations(names, sku, choices);
+  if (!named || !demo) return named;
+  return { ...named, ...moreTranslations(sku, choices) };
+}
+
+/** 307 A demo product's words in the languages after French, by its SKU. */
+export function moreTranslations(sku: string, choices: ChoiceSource): { [L in MoreLang]?: Named } {
+  const [words, facts] = [productWords(choices), factTexts(choices)];
+  return Object.fromEntries(
+    MORE_LANGS.flatMap((l) => {
+      const own = moreDemoWords(l).products[sku];
+      if (!own) return [];
+      const w = { ...choiceWordsIn(words, l), ...factWordsIn(facts, l) };
+      return [[l, { ...own, ...(Object.keys(w).length ? { words: w } : {}) }]];
+    }),
+  );
+}
 
 /** What a product's words are made of: its variations' attributes and its option groups, its details and its specs. */
 type ChoiceSource = Parameters<typeof productWords>[0] & { details?: ProductDetails | null; specs?: readonly ProductSpec[] | null };

@@ -1,3 +1,4 @@
+import { customerLocale } from "../i18n/more/languages";
 import type { CatalogCurrency } from "../data/types";
 import { signLast } from "../i18n/sums";
 import { currencyDigits, ISO_CURRENCIES } from "../money/currencies";
@@ -35,7 +36,7 @@ export interface MoneyFormat {
  * letters ("E£", "US$") reads as it is written on an Arabic page.
  */
 export function formatCents(cents: number, currency: CatalogCurrency, lang?: string | null, format: MoneyFormat = {}): string {
-  const locale = lang === "ar" ? "ar-EG-u-nu-latn" : lang === "tr" ? "tr-TR" : lang === "fr" ? "fr-FR" : "en-US";
+  const locale = customerLocale(lang);
   // Amounts are hundredths in every currency (a dinar's thousandths aren't kept): whole when a hundred divides it.
   const digits = !format.exact && cents % 100 === 0 ? 0 : currencyDigits(currency);
   const key = `${locale}|${currency}|${digits}`;

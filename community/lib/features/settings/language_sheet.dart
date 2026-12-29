@@ -14,6 +14,7 @@ Future<void> showLanguageSheet(BuildContext context) =>
     showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (context) => const _LanguageSheet(),
     );
@@ -31,6 +32,8 @@ class _LanguageSheet extends ConsumerWidget {
       ('ar', l.langArabic),
       ('tr', l.langTurkish),
       ('fr', l.langFrench),
+      for (final MapEntry(:key, :value) in moreLanguageNames.entries)
+        (key, value),
     ];
     return SafeArea(
       child: Container(
@@ -58,36 +61,47 @@ class _LanguageSheet extends ConsumerWidget {
                   ),
                 ),
               ),
-              for (final (code, name) in options)
-                ListTile(
-                  key: ValueKey('language-$code'),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  title: Text(
-                    name,
-                    style: TextStyle(fontWeight: FontWeight.w600, color: p.ink),
-                  ),
-                  trailing: code == current
-                      ? const Sym(
-                          Symbols.check_circle_rounded,
-                          size: 22,
-                          fill: true,
-                          color: Brand.orange,
-                        )
-                      : null,
-                  onTap: () {
-                    ref.read(languageProvider.notifier).set(code);
-                    if (ref.read(meProvider) != null &&
-                        contentLanguages.contains(code)) {
-                      ref
-                          .read(communityApiProvider)
-                          .updateMe(language: code)
-                          .ignore();
-                    }
-                    Navigator.of(context).pop();
-                  },
+              Flexible(
+                child: ListView(
+                  shrinkWrap: true,
+                  padding: EdgeInsets.zero,
+                  children: [
+                    for (final (code, name) in options)
+                      ListTile(
+                        key: ValueKey('language-$code'),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        title: Text(
+                          name,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            color: p.ink,
+                          ),
+                        ),
+                        trailing: code == current
+                            ? const Sym(
+                                Symbols.check_circle_rounded,
+                                size: 22,
+                                fill: true,
+                                color: Brand.orange,
+                              )
+                            : null,
+                        onTap: () {
+                          ref.read(languageProvider.notifier).set(code);
+                          if (ref.read(meProvider) != null &&
+                              contentLanguages.contains(code)) {
+                            ref
+                                .read(communityApiProvider)
+                                .updateMe(language: code)
+                                .ignore();
+                          }
+                          Navigator.of(context).pop();
+                        },
+                      ),
+                  ],
                 ),
+              ),
             ],
           ),
         ),

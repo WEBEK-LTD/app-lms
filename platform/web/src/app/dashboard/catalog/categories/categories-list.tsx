@@ -5,7 +5,10 @@ import { useState, useTransition } from "react";
 import { deleteCategoryAction, renameCategoryAction, reorderCategoriesAction } from "@/app/actions/catalog";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
-import { useDashT } from "@/components/dashboard-i18n";
+import { useDashLang, useDashT } from "@/components/dashboard-i18n";
+import { appLanguageName } from "@/lib/i18n/language-names";
+import { isRtl } from "@/lib/i18n/locales";
+import { MORE_LANGS } from "@/lib/i18n/more/languages";
 import { DefaultSelect } from "@/components/default-select";
 import { SortableList, SortControls } from "@/components/manage-kit-client";
 import { sameCategoryName } from "@/lib/catalog/category-names";
@@ -28,8 +31,9 @@ const TINTS = ["bg-tile-1", "bg-tile-2", "bg-tile-3", "bg-tile-4", "bg-tile-5"];
  * with the arrow keys and buttons) into place, renamed where they are, with
  * their products' count (a link to them) and the first one's photo.
  */
-export function CategoriesList({ categories, restaurant, subs = false }: { categories: CategoryRow[]; restaurant: boolean; /** 208 A store's: each category may sit inside a main one. */ subs?: boolean }) {
+export function CategoriesList({ categories, restaurant, subs = false, languages = [] }: { /** 307 The app's languages after French, each with its own field. */ languages?: readonly string[]; categories: CategoryRow[]; restaurant: boolean; /** 208 A store's: each category may sit inside a main one. */ subs?: boolean }) {
   const t = useDashT();
+  const dashboard = useDashLang();
   const kind = restaurant ? "restaurant" : "shop";
   const [saving, start] = useTransition();
   const [said, setSaid] = useState("");
@@ -97,7 +101,7 @@ export function CategoriesList({ categories, restaurant, subs = false }: { categ
                 </label>
               ) : null}
               {/* 175 Its names in the app's other languages, served to customers in theirs. */}
-              <details className="group text-[13px]" open={Boolean(c.names?.ar || c.names?.tr || c.names?.fr)}>
+              <details className="group text-[13px]" open={Boolean(c.names && Object.keys(c.names).length)}>
                 <summary className="inline-flex cursor-pointer list-none items-center gap-1 font-semibold text-muted hover:text-midnight [&::-webkit-details-marker]:hidden">
                   <Icon name="translate" size={16} />
                   {t("shop.categoryOtherNames")}
@@ -106,6 +110,9 @@ export function CategoriesList({ categories, restaurant, subs = false }: { categ
                   <input name="name_ar" dir="rtl" lang="ar" defaultValue={c.names?.ar ?? ""} maxLength={80} aria-label={t("shop.categoryNameAr")} placeholder={t("shop.categoryNameAr")} className="input input-sm min-w-0" />
                   <input name="name_tr" lang="tr" defaultValue={c.names?.tr ?? ""} maxLength={80} aria-label={t("shop.categoryNameTr")} placeholder={t("shop.categoryNameTr")} className="input input-sm min-w-0" />
                   <input name="name_fr" lang="fr" defaultValue={c.names?.fr ?? ""} maxLength={80} aria-label={t("shop.categoryNameFr")} placeholder={t("shop.categoryNameFr")} className="input input-sm min-w-0" />
+                  {MORE_LANGS.filter((l) => languages.includes(l) || c.names?.[l]).map((l) => (
+                    <input key={l} name={`name_${l}`} dir={isRtl(l) ? "rtl" : "ltr"} lang={l} defaultValue={c.names?.[l] ?? ""} maxLength={80} aria-label={appLanguageName(l, dashboard)} placeholder={appLanguageName(l, dashboard)} className="input input-sm min-w-0" />
+                  ))}
                 </span>
               </details>
             </form>

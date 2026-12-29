@@ -235,10 +235,44 @@ final uploadTransportProvider = Provider<UploadTransport>((ref) {
   return HttpUploadTransport();
 });
 
-const supportedLanguages = ['en', 'ar', 'tr', 'fr'];
+const supportedLanguages = [
+  'en',
+  'ar',
+  'tr',
+  'fr',
+  'de',
+  'es',
+  'hi',
+  'ur',
+  'ru',
+  'uk',
+  'zh',
+  'ko',
+  'ja',
+];
+
+/// Each language in its own words, as the pickers list them.
+const languageNames = {
+  'en': 'English',
+  'ar': 'العربية',
+  'tr': 'Türkçe',
+  'fr': 'Français',
+  'de': 'Deutsch',
+  'es': 'Español',
+  'hi': 'हिन्दी',
+  'ur': 'اردو',
+  'ru': 'Русский',
+  'uk': 'Українська',
+  'zh': '中文',
+  'ko': '한국어',
+  'ja': '日本語',
+};
+
+/// The languages of Yallapp's dashboard and server.
+const serverLanguages = ['en', 'ar', 'tr'];
 
 /// A language of this app that Yallapp's dashboard doesn't have.
-bool phoneOnly(String? code) => code == 'fr';
+bool phoneOnly(String? code) => code != null && !serverLanguages.contains(code);
 
 /// The language of what Yallapp's server and the home-screen widget write.
 String serverLanguage(String code) => phoneOnly(code) ? 'en' : code;

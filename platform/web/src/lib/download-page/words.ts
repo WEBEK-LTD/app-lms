@@ -1,3 +1,6 @@
+import { CUSTOMER_LANGS } from "../i18n/customer-lang";
+import { everyLang } from "../i18n/every-lang";
+import { localeInfo } from "../i18n/locales";
 import type { DownloadPageLang } from "../data/types";
 
 /**
@@ -73,7 +76,7 @@ export interface DownloadWords {
   };
 }
 
-export const DOWNLOAD_WORDS: Record<DownloadPageLang, DownloadWords> = {
+export const DOWNLOAD_WORDS: Record<DownloadPageLang, DownloadWords> = everyLang({
   en: {
     appStoreLine: "Download on the",
     googlePlayLine: "Get it on",
@@ -326,10 +329,31 @@ export const DOWNLOAD_WORDS: Record<DownloadPageLang, DownloadWords> = {
       footer: (app) => `Envoyé pour ${app}`,
     },
   },
-};
+});
 
 /** The page's languages, in the switcher's order. */
-export const DOWNLOAD_LANGS: readonly DownloadPageLang[] = ["en", "ar", "tr", "fr"];
+export const DOWNLOAD_LANGS: readonly DownloadPageLang[] = CUSTOMER_LANGS;
 
 /** Each language's own name, for the switcher. */
-export const DOWNLOAD_LANG_NAMES: Record<DownloadPageLang, string> = { en: "English", ar: "العربية", tr: "Türkçe", fr: "Français" };
+export const DOWNLOAD_LANG_NAMES: Record<DownloadPageLang, string> = Object.fromEntries(CUSTOMER_LANGS.map((l) => [l, localeInfo(l)?.nativeName ?? l])) as Record<DownloadPageLang, string>;
+
+/** What the "Send me the link" form shows, in its language: texts alone (`{to}` where the number or email goes), for the browser. */
+export function sendFormWords(w: DownloadWords) {
+  return {
+    sendTitle: w.sendTitle,
+    sendText: w.sendText,
+    sendTextEmailOnly: w.sendTextEmailOnly,
+    field: w.field,
+    fieldEmailOnly: w.fieldEmailOnly,
+    placeholder: w.placeholder,
+    placeholderEmailOnly: w.placeholderEmailOnly,
+    send: w.send,
+    sending: w.sending,
+    privacy: w.privacy,
+    sent: w.sent,
+    sentText: w.sentText("{to}"),
+    sendAnother: w.sendAnother,
+    errors: w.errors,
+  };
+}
+export type SendFormWords = ReturnType<typeof sendFormWords>;

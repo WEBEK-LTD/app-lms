@@ -25,6 +25,44 @@ DateTime? parseIsoDate(String value) {
 DateTime addDays(DateTime day, int days) =>
     DateTime(day.year, day.month, day.day + days);
 
+/// 307 [pattern] in the order the language writes a date: the month before
+/// the day in Chinese, Japanese and Korean ("10月12日"), "12. Oktober" in
+/// German, "12 de octubre" in Spanish, a month on its own in the nominative
+/// in Russian and Ukrainian ("Октябрь 2026"). Other languages keep it.
+String datePattern(String pattern, String locale) {
+  final language = locale.split(RegExp('[_-]')).first;
+  switch (language) {
+    case 'zh' || 'ja' || 'ko':
+      final korean = language == 'ko';
+      final day = korean ? 'M월 d일' : 'M月d日';
+      final year = korean ? 'y년 ' : 'y年';
+      final weekday = language == 'zh' ? ' EEE' : ' (EEE)';
+      return switch (pattern) {
+        'd MMM' || 'd MMMM' => day,
+        'd MMM y' || 'd MMMM y' => '$year$day',
+        'EEE d MMM' => '$day$weekday',
+        'EEEE d MMMM' || 'EEEE, d MMMM' => '$day EEEE',
+        'd MMM, HH:mm' => '$day HH:mm',
+        'MMMM y' => korean ? 'y년 M월' : 'y年M月',
+        _ => pattern,
+      };
+    case 'de':
+      return pattern.replaceFirst('d MMM', 'd. MMM');
+    case 'es':
+      return pattern
+          .replaceFirst('d MMMM', "d 'de' MMMM")
+          .replaceFirst('MMMM y', "MMMM 'de' y");
+    case 'ru' || 'uk':
+      return switch (pattern) {
+        'MMMM' => 'LLLL',
+        'MMMM y' => 'LLLL y',
+        _ => pattern,
+      };
+    default:
+      return pattern;
+  }
+}
+
 /// Formats [day] with an `intl` [pattern] in the app's language.
 String _format(String pattern, DateTime day) {
   final locale = currentL10n.localeName;
@@ -32,7 +70,10 @@ String _format(String pattern, DateTime day) {
   initializeDateFormatting(locale);
   // 110 Latin digits in every language, like the prices, order numbers and
   // times the app shows ("١٩ أكتوبر" next to "₺1,290" mixed two kinds).
-  return (DateFormat(pattern, locale)..useNativeDigits = false).format(day);
+  return (DateFormat(
+    datePattern(pattern, locale),
+    locale,
+  )..useNativeDigits = false).format(day);
 }
 
 /// "Monday, 12 October".
@@ -63,6 +104,14 @@ String shortMonth(DateTime day) => _format('MMM', day);
 
 /// "Mon 12 Oct".
 String shortDayLabel(DateTime day) => _format('EEE d MMM', day);
+
+/// "12 Oct".
+String dayMonth(DateTime day) => _format('d MMM', day);
+
+/// 307 Whether the app's language writes the month before the day
+/// ("10月12日"), where "12 – 16 Oct" is two whole days.
+bool get monthFirst =>
+    !datePattern('d MMM', currentL10n.localeName).startsWith('d');
 
 /// "12 Oct 2026".
 String shortDate(DateTime time) => _format('d MMM y', time.toLocal());

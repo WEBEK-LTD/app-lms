@@ -145,7 +145,7 @@ describe("208 a clothes shop's size chart and Complete the look", () => {
 
   it("serves the chart in the language asked for, and only a well-made one", () => {
     expect(sizeChartJson(CLOTHES_SIZE_CHART, "ar")!.headers[0]).toBe("المقاس");
-    expect(sizeChartJson(CLOTHES_SIZE_CHART, "de")!.headers[0]).toBe("Size");
+    expect(sizeChartJson(CLOTHES_SIZE_CHART, "it")!.headers[0]).toBe("Size");
     expect(sizeChartJson(null, "en")).toBeNull();
     expect(sizeChartOf({ headers: ["Size"], rows: [["S"]] })).toBeNull();
     expect(sizeChartOf({ headers: ["Size", "Bust"], rows: [["S", "84", "x"]] })).toBeNull();
@@ -266,7 +266,7 @@ describe("208 Lujain, the clothes shop's demo", () => {
       const dresses = categories.find((c) => c.name === "Dresses")!;
       expect(categories.find((c) => c.name === "Midi dresses")?.parentId).toBe(dresses.id);
       expect(dresses.parentId ?? null).toBeNull();
-      expect(dresses.names).toEqual({ ar: "فساتين", tr: "Elbiseler", fr: "Robes" });
+      expect(dresses.names).toMatchObject({ ar: "فساتين", tr: "Elbiseler", fr: "Robes" });
       expect(await store.listCatalogProducts(app.id)).toHaveLength(CLOTHES_PRODUCTS.length);
     });
 

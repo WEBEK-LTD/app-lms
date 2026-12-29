@@ -1,4 +1,6 @@
+import { customerLocale } from "../i18n/more/languages";
 import type { CustomerLang } from "../i18n/customer-lang";
+import { everyLangIn } from "../i18n/every-lang";
 import { appCustomerLang as appLang } from "../bookings/reschedule";
 import type { DataStore } from "../data/store";
 import type { MarketClubMember, MarketClubPlan, MarketComplaint, MarketOrder, MarketOrderStatus, PushAudience } from "../data/types";
@@ -28,15 +30,15 @@ import { marketSettingsOf, marketTimezone } from "./settings";
 type OrderText = Record<CustomerLang, (ref: string, vendor: string, extra: string) => Words>;
 
 /** Why the vendor turned it down, as the customer reads it. */
-const REJECTIONS: Record<string, Record<CustomerLang, string>> = {
+const REJECTIONS: Record<string, Record<CustomerLang, string>> = everyLangIn({
   closing: { en: "The place is closing.", ar: "المكان على وشك الإغلاق.", tr: "İşletme kapanıyor.", fr: "L'établissement ferme." },
   too_busy: { en: "The place is too busy right now.", ar: "المكان مشغول جدًا الآن.", tr: "İşletme şu an çok yoğun.", fr: "L'établissement a trop de commandes en ce moment." },
   items_unavailable: { en: "Some of what you ordered isn't available.", ar: "بعض ما طلبته غير متوفر.", tr: "Siparişinizdeki bazı ürünler yok.", fr: "Certains articles de votre commande ne sont pas disponibles." },
   outside_area: { en: "Your address is outside its delivery area.", ar: "عنوانك خارج منطقة التوصيل.", tr: "Adresiniz teslimat bölgesinin dışında.", fr: "Votre adresse est hors de la zone de livraison." },
   other: { en: "The place couldn't take it.", ar: "لم يتمكن المكان من قبوله.", tr: "İşletme siparişi alamadı.", fr: "L'établissement n'a pas pu prendre la commande." },
-};
+});
 
-const CUSTOMER: Partial<Record<MarketOrderStatus | "picked", OrderText>> = {
+const CUSTOMER: Partial<Record<MarketOrderStatus | "picked", OrderText>> = everyLangIn({
   scheduled: {
     en: (ref, v, at) => ({ title: "Your order is booked", body: `${ref} from ${v} is booked for ${at}. We'll tell you when they start on it.` }),
     ar: (ref, v, at) => ({ title: "تم حجز طلبك", body: `حُجز ${ref} من ${v} لموعد ${at}. سنخبرك حين يبدأ تحضيره.` }),
@@ -103,9 +105,9 @@ const CUSTOMER: Partial<Record<MarketOrderStatus | "picked", OrderText>> = {
     tr: (ref) => ({ title: "Sipariş iptal edildi", body: `${ref} iptal edildi.` }),
     fr: (ref) => ({ title: "Commande annulée", body: `${ref} a été annulée.` }),
   },
-};
+});
 
-const VENDOR: Record<"new" | "released", Record<CustomerLang, (ref: string, items: string, at: string) => Words>> = {
+const VENDOR: Record<"new" | "released", Record<CustomerLang, (ref: string, items: string, at: string) => Words>> = everyLangIn({
   new: {
     en: (ref, items) => ({ title: "New order", body: `${ref}: ${items}. Accept it in the app.` }),
     ar: (ref, items) => ({ title: "طلب جديد", body: `${ref}: ${items}. اقبله من التطبيق.` }),
@@ -118,9 +120,9 @@ const VENDOR: Record<"new" | "released", Record<CustomerLang, (ref: string, item
     tr: (ref, items, at) => ({ title: "Planlanmış bir siparişin zamanı geldi", body: `${at} için ${ref}: ${items}. Uygulamada kabul edin.` }),
     fr: (ref, items, at) => ({ title: "Commande programmée à préparer", body: `${ref} pour le ${at} : ${items}. Acceptez-la dans l'appli.` }),
   },
-};
+});
 
-const COMPLAINT: Record<"reply" | "decision", Record<CustomerLang, (ref: string, text: string) => Words>> = {
+const COMPLAINT: Record<"reply" | "decision", Record<CustomerLang, (ref: string, text: string) => Words>> = everyLangIn({
   reply: {
     en: (ref, text) => ({ title: "Support answered your complaint", body: `${ref}: ${text}` }),
     ar: (ref, text) => ({ title: "ردّ الدعم على شكواك", body: `${ref}: ${text}` }),
@@ -133,9 +135,9 @@ const COMPLAINT: Record<"reply" | "decision", Record<CustomerLang, (ref: string,
     tr: (ref, text) => ({ title: "Şikâyetiniz sonuçlandı", body: `${ref}: ${text}` }),
     fr: (ref, text) => ({ title: "Décision sur votre réclamation", body: `${ref} : ${text}` }),
   },
-};
+});
 
-const CLUB: Record<"soon" | "today", Record<CustomerLang, (plan: string, end: string) => Words>> = {
+const CLUB: Record<"soon" | "today", Record<CustomerLang, (plan: string, end: string) => Words>> = everyLangIn({
   soon: {
     en: (plan, end) => ({ title: "Your club membership ends soon", body: `${plan} ends on ${end}. Renew it in the app to keep its delivery benefit.` }),
     ar: (plan, end) => ({ title: "تنتهي عضويتك في النادي قريبًا", body: `تنتهي ${plan} في ${end}. جدّدها من التطبيق لتحتفظ بميزة التوصيل.` }),
@@ -148,7 +150,7 @@ const CLUB: Record<"soon" | "today", Record<CustomerLang, (plan: string, end: st
     tr: (plan, end) => ({ title: "Kulüp üyeliğiniz bugün bitiyor", body: `${plan} bugün ${end} saatinde bitiyor. Teslimat avantajını korumak için uygulamada yenileyin.` }),
     fr: (plan, end) => ({ title: "Votre abonnement au club finit aujourd'hui", body: `${plan} se termine aujourd'hui à ${end}. Renouvelez-le dans l'appli pour garder son avantage livraison.` }),
   },
-};
+});
 
 /** The reminders before a club plan's paid period ends: 3 days before, and on its last day. */
 export const CLUB_REMINDERS = [
@@ -167,7 +169,7 @@ function clock(at: Date | null, timezone: string): string {
 
 /** "21 Nov 14:30" (a day and a time) in the app's time zone, in the reader's language. */
 function dayAndTime(at: Date, timezone: string, lang: CustomerLang): string {
-  const day = new Intl.DateTimeFormat(lang === "ar" ? "ar-EG-u-nu-latn" : lang === "en" ? "en-GB" : lang, { timeZone: timezone, day: "numeric", month: "short" }).format(at);
+  const day = new Intl.DateTimeFormat(customerLocale(lang, "en-GB"), { timeZone: timezone, day: "numeric", month: "short" }).format(at);
   return `${day}${lang === "fr" ? " à " : " "}${clock(at, timezone)}`;
 }
 

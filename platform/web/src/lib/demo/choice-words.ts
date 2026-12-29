@@ -1,3 +1,6 @@
+import type { CustomerLang } from "../i18n/customer-lang";
+import { moreDemoWords } from "../i18n/more/demo";
+import { isMoreLang } from "../i18n/more/languages";
 import { FRENCH_CHOICES } from "./french";
 import { measureIn } from "./measures";
 
@@ -161,10 +164,10 @@ export const CHOICE_WORDS: Readonly<Record<string, { ar: string; tr: string }>> 
 const WORN = /^(?:X{0,3}[SL]|M|\d{2}|\d{1,2}–\d{1,2}[MY])$/;
 
 /** A product's choice words (lib/catalog/product-langs.ts `productWords`) in `lang`, those this list has; none: null. */
-export function choiceWordsIn(words: readonly string[], lang: "ar" | "tr" | "fr"): Record<string, string> | null {
+export function choiceWordsIn(words: readonly string[], lang: Exclude<CustomerLang, "en">): Record<string, string> | null {
   const out: Record<string, string> = {};
   for (const w of words) {
-    const t = (lang === "fr" ? FRENCH_CHOICES[w] : CHOICE_WORDS[w]?.[lang]) ?? measureIn(w, lang);
+    const t = (isMoreLang(lang) ? moreDemoWords(lang).choices[w] : lang === "fr" ? FRENCH_CHOICES[w] : CHOICE_WORDS[w]?.[lang]) ?? measureIn(w, lang);
     if (t) out[w] = t;
   }
   // 295.10 Turkish has a word for the size of clothes alone: a television's inches and a bouquet's stems are its "boyut".

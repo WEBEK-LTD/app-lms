@@ -1,3 +1,5 @@
+import { moreText } from "../i18n/every-lang";
+
 /**
  * 131 The card messages a new store starts with, by occasion, in English,
  * Arabic (Modern Standard), Turkish and French: copied into the store's own gift
@@ -53,7 +55,12 @@ export const GIFT_BEGINNINGS: readonly Words[] = [
 
 /** 169 Yallapp's beginnings in a language (English for one it doesn't have). */
 export function giftBeginningsIn(lang: string): string[] {
-  return GIFT_BEGINNINGS.map((w) => (w as Record<string, string>)[lang] ?? w.en);
+  return GIFT_BEGINNINGS.map((w) => giftWord(w, lang) ?? w.en);
+}
+
+/** Yallapp's words in a language: one of the four written here, or 307 another of its languages; null for any other. */
+export function giftWord(words: Words, lang: string): string | null {
+  return (words as Record<string, string>)[lang] ?? moreText(words.en, lang);
 }
 
 /** The starting messages: two or three per occasion. */

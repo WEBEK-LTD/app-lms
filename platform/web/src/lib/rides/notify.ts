@@ -1,4 +1,5 @@
 import type { CustomerLang } from "../i18n/customer-lang";
+import { everyLang, everyLangIn } from "../i18n/every-lang";
 import { appCustomerLang as appLang } from "../bookings/reschedule";
 import type { DataStore } from "../data/store";
 import type { Courier, Ride, RideStatus } from "../data/types";
@@ -13,7 +14,7 @@ import { sampleWords } from "./sample";
  * and phones, in their language or the app's.
  */
 
-const RIDER: Partial<Record<RideStatus, Record<CustomerLang, (ref: string, driver: string, extra: string) => Words>>> = {
+const RIDER: Partial<Record<RideStatus, Record<CustomerLang, (ref: string, driver: string, extra: string) => Words>>> = everyLangIn({
   accepted: {
     en: (ref, driver, car) => ({ title: "Your driver is on the way", body: `${driver} accepted ${ref}${car ? ` (${car})` : ""}.` }),
     ar: (ref, driver, car) => ({ title: "السائق في الطريق إليك", body: `قبل ${driver} الرحلة ${ref}${car ? ` (${car})` : ""}.` }),
@@ -44,17 +45,17 @@ const RIDER: Partial<Record<RideStatus, Record<CustomerLang, (ref: string, drive
     tr: (ref) => ({ title: "Müsait sürücü yok", body: `${ref} için sürücü bulamadık. Birkaç dakika sonra tekrar deneyin.` }),
     fr: (ref) => ({ title: "Aucun chauffeur disponible", body: `Aucun chauffeur trouvé pour ${ref}. Réessayez dans quelques minutes.` }),
   },
-};
+});
 
 /** A driver taking a ride back to look for another one: the rider hears they're looking again. */
-const LOOKING: Record<CustomerLang, (ref: string) => Words> = {
+const LOOKING: Record<CustomerLang, (ref: string) => Words> = everyLang({
   en: (ref) => ({ title: "Finding you another driver", body: `Your driver couldn't make it. We're looking for another one for ${ref}.` }),
   ar: (ref) => ({ title: "نبحث لك عن سائق آخر", body: `تعذّر على السائق الحضور. نبحث عن سائق آخر للرحلة ${ref}.` }),
   tr: (ref) => ({ title: "Size başka bir sürücü arıyoruz", body: `Sürücünüz gelemedi. ${ref} için başka bir sürücü arıyoruz.` }),
   fr: (ref) => ({ title: "Recherche d'un autre chauffeur", body: `Votre chauffeur a un empêchement. Nous en cherchons un autre pour ${ref}.` }),
-};
+});
 
-const DRIVER: Record<"offer" | "given" | "cancelled", Record<CustomerLang, (ref: string, place: string) => Words>> = {
+const DRIVER: Record<"offer" | "given" | "cancelled", Record<CustomerLang, (ref: string, place: string) => Words>> = everyLangIn({
   offer: {
     en: (ref, place) => ({ title: "New ride request", body: `${ref}: pickup at ${place}. Accept it in the app.` }),
     ar: (ref, place) => ({ title: "طلب رحلة جديد", body: `${ref}: الانطلاق من ${place}. اقبله من التطبيق.` }),
@@ -73,7 +74,7 @@ const DRIVER: Record<"offer" | "given" | "cancelled", Record<CustomerLang, (ref:
     tr: (ref) => ({ title: "Yolculuk iptal edildi", body: `Yolcu ${ref} yolculuğunu iptal etti.` }),
     fr: (ref) => ({ title: "Course annulée", body: `Le passager a annulé ${ref}.` }),
   },
-};
+});
 
 /** "White Toyota Corolla · ABC 123". */
 export function carText(driver: Courier | null, k?: (english: string) => string): string {

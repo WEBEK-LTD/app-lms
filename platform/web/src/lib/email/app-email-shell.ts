@@ -1,3 +1,4 @@
+import { isArabicScript } from "../i18n/more/languages";
 import type { CustomerLang } from "../i18n/customer-lang";
 import { KEEP_COLOURS } from "./keep-colours";
 
@@ -52,7 +53,7 @@ export function tintColour(colour: string, t: number): string {
 
 /** Which side a line starts and ends on in this language. */
 export function sides(lang: CustomerLang): { dir: "rtl" | "ltr"; start: "right" | "left"; end: "left" | "right" } {
-  return lang === "ar" ? { dir: "rtl", start: "right", end: "left" } : { dir: "ltr", start: "left", end: "right" };
+  return isArabicScript(lang) ? { dir: "rtl", start: "right", end: "left" } : { dir: "ltr", start: "left", end: "right" };
 }
 
 /** A padded row of the card. */
@@ -81,7 +82,7 @@ export function paragraph(text: string, options: { muted?: boolean; strong?: boo
 /** The whole email. */
 export function appEmailHtml(shell: AppEmailShell): string {
   const { dir } = sides(shell.lang);
-  const rtl = shell.lang === "ar";
+  const rtl = isArabicScript(shell.lang);
   const brand = hexColour(shell.brand);
   const name = escapeHtml(shell.appName);
   const font = rtl ? "Tahoma,'Segoe UI',Arial,sans-serif" : "-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";

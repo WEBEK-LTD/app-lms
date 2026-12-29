@@ -1,11 +1,11 @@
 import { catalogSettings } from "../catalog/settings";
 import type { DataStore } from "../data/store";
 import type { App, CatalogCurrency, CatalogSettings, CatalogVariants, ProductDimensions, ProductMakeDays } from "../data/types";
-import { withFrenchName } from "./french";
+import { withServedNames } from "./french";
 import type { ShopTypeDemo } from "./constants";
 import { priceFor, type EntryDeps } from "./entries";
 import { unchanged } from "./rows";
-import { namedTranslations, type ProductNames } from "./product-names";
+import { demoTranslations, type ProductNames } from "./product-names";
 import type { KitPhoto } from "./shop-photos";
 
 /**
@@ -121,13 +121,13 @@ export async function demoKitProducts(deps: EntryDeps, app: App, kit: ShopKit): 
   for (const main of kit.categories) {
     wanted.add(main.name);
     const found = categories.find((c) => c.name === main.name);
-    const mainId = found ? found.id : (await store.createCatalogCategory({ appId: app.id, name: main.name, names: withFrenchName(main.name, main.names), now, ...marked })).id;
+    const mainId = found ? found.id : (await store.createCatalogCategory({ appId: app.id, name: main.name, names: withServedNames(main.name, main.names, !deps.sample), now, ...marked })).id;
     if (found && found.parentId) await store.setCatalogCategoryParent(app.id, found.id, null);
     categoryIds.set(main.name, mainId);
     for (const sub of main.subs) {
       wanted.add(sub.name);
       const had = categories.find((c) => c.name === sub.name);
-      const subId = had ? had.id : (await store.createCatalogCategory({ appId: app.id, name: sub.name, names: withFrenchName(sub.name, sub.names), parentId: mainId, now, ...marked })).id;
+      const subId = had ? had.id : (await store.createCatalogCategory({ appId: app.id, name: sub.name, names: withServedNames(sub.name, sub.names, !deps.sample), parentId: mainId, now, ...marked })).id;
       if (had && had.parentId !== mainId) await store.setCatalogCategoryParent(app.id, had.id, mainId);
       categoryIds.set(sub.name, subId);
     }
@@ -162,7 +162,7 @@ export async function demoKitProducts(deps: EntryDeps, app: App, kit: ShopKit): 
       dimensions: seed.dimensions ?? null,
       makeDays: seed.makeDays ?? null,
       // 224 Its name in Arabic and Turkish, where the kit names its products (missing: left out, as before).
-      ...(kit.productNames ? { translations: namedTranslations(kit.productNames, seed.sku, { variants: kitVariants(seed, kit.products.indexOf(seed)) }) } : {}),
+      ...(kit.productNames ? { translations: demoTranslations(!deps.sample, kit.productNames, seed.sku, { variants: kitVariants(seed, kit.products.indexOf(seed)) }) } : {}),
       addon: Boolean(seed.addon),
       addonFor: seed.addon && seed.addon.categories.length ? { offerWith: "categories" as const, categoryIds: seed.addon.categories.map((c) => categoryIds.get(c)!).filter(Boolean), productIds: [] } : null,
       ...marked,

@@ -41,7 +41,7 @@ class AppConfig {
   final FirebaseConfig? firebase;
 
   /// A page of the website in the person's language (`/ar/…`, `/tr/…`);
-  /// the website has no French, so French opens the English page.
+  /// the website has these alone, so the app's others open the English page.
   String websitePage(String path, String language) {
     final prefix = websiteLanguages.contains(language) ? '/$language' : '';
     if (path == '/') return prefix.isEmpty ? websiteUrl : '$websiteUrl$prefix';

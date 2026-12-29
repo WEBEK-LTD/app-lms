@@ -1,3 +1,4 @@
+import { everyLang } from "../i18n/every-lang";
 import { emailTemplate, renderTemplate } from "../email/templates";
 import type { DataStore } from "../data/store";
 import type { App, HostedNotification, HostedUser, Listing, ListingInquiry } from "../data/types";
@@ -30,18 +31,16 @@ export function newInquiryMail(input: { listing: Listing; user: HostedUser; text
   return { subject: subject.slice(0, 150), text };
 }
 
+const REPLIED = everyLang({
+  en: (officeName: string) => `${officeName} replied`,
+  ar: (officeName) => `ردّ ${officeName} على رسالتك`,
+  tr: (officeName) => `${officeName} yanıt verdi`,
+  fr: (officeName) => `Réponse de ${officeName}`,
+});
+
 /** 180.4 The notification's title in the app's language (English, Arabic, Turkish or French), as a moved appointment's is. */
 export function repliedTitle(lang: CustomerLang, officeName: string): string {
-  switch (lang) {
-    case "ar":
-      return `ردّ ${officeName} على رسالتك`;
-    case "tr":
-      return `${officeName} yanıt verdi`;
-    case "fr":
-      return `Réponse de ${officeName}`;
-    default:
-      return `${officeName} replied`;
-  }
+  return REPLIED[lang](officeName);
 }
 
 const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text);

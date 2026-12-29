@@ -12,27 +12,24 @@ Map<String, dynamic> arb(String code) =>
         as Map<String, dynamic>;
 
 void main() {
-  test(
-    'every English string has an Arabic, a Turkish and a French translation',
-    () {
-      final english = arb('en').keys.where((k) => !k.startsWith('@')).toSet();
-      for (final code in ['ar', 'tr', 'fr']) {
-        final translated = arb(code).keys.where((k) => !k.startsWith('@'));
+  test('every English string has its translation in every language', () {
+    final english = arb('en').keys.where((k) => !k.startsWith('@')).toSet();
+    for (final code in supportedLanguages.where((c) => c != 'en')) {
+      final strings = arb(code);
+      expect(
+        english.difference(strings.keys.toSet()),
+        isEmpty,
+        reason: 'missing in $code',
+      );
+      for (final key in english) {
         expect(
-          english.difference(translated.toSet()),
-          isEmpty,
-          reason: 'missing in $code',
+          (strings[key] as String).trim(),
+          isNotEmpty,
+          reason: '$code $key',
         );
-        for (final key in english) {
-          expect(
-            (arb(code)[key] as String).trim(),
-            isNotEmpty,
-            reason: '$code $key',
-          );
-        }
       }
-    },
-  );
+    }
+  });
 
   test('plurals and placeholders format in every language', () {
     for (final code in supportedLanguages) {
@@ -58,11 +55,30 @@ void main() {
     expect(fr.bouquetStems(12), '12 tiges');
   });
 
+  test('307 and the languages after it, each with its own plurals', () {
+    final ru = lookupAppLocalizations(const Locale('ru'));
+    // One, few, many: 1 and 21, 2 to 4, 5 to 20.
+    final forms = {
+      for (final n in [1, 21, 2, 3, 5, 11])
+        n: ru.lessonCount(n).replaceAll('$n', '#'),
+    };
+    expect(forms[1], forms[21]);
+    expect(forms[2], forms[3]);
+    expect(forms[5], forms[11]);
+    expect({forms[1], forms[2], forms[5]}, hasLength(3));
+    expect(
+      lookupAppLocalizations(const Locale('ja')).lessonCount(1),
+      contains('1'),
+    );
+  });
+
   test('language names are in their own language', () {
     expect(languageName('en'), 'English');
     expect(languageName('ar'), 'العربية');
     expect(languageName('tr'), 'Türkçe');
     expect(languageName('fr'), 'Français');
+    expect(languageName('ur'), 'اردو');
+    expect(languageName('ja'), '日本語');
   });
 
   group('resolveLanguage', () {
@@ -97,7 +113,7 @@ void main() {
         'fr',
       );
       expect(
-        resolveLanguage(saved: null, device: ['de'], languages: null),
+        resolveLanguage(saved: null, device: ['it'], languages: null),
         'en',
       );
     });

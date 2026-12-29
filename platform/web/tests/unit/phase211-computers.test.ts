@@ -148,7 +148,7 @@ describe("211 Nawah, the computers shop's demo", () => {
       expect(categories).toHaveLength(COMPUTERS_CATEGORIES.length + COMPUTERS_CATEGORIES.reduce((n, c) => n + c.subs.length, 0));
       const parts = categories.find((c) => c.name === "PC parts")!;
       expect(categories.find((c) => c.name === "Processors")?.parentId).toBe(parts.id);
-      expect(parts.names).toEqual({ ar: "القطع والمكونات", tr: "Bilgisayar parçaları", fr: "Composants PC" });
+      expect(parts.names).toMatchObject({ ar: "القطع والمكونات", tr: "Bilgisayar parçaları", fr: "Composants PC" });
       const products = await store.listCatalogProducts(app.id);
       expect(products).toHaveLength(COMPUTERS_PRODUCTS.length);
       expect(products.find((p) => p.sku === "PC-401")?.specs).toEqual(seed("PC-401").specs);
