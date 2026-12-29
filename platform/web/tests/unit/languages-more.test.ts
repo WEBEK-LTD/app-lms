@@ -23,13 +23,14 @@ import { payMessage, payWords } from "@/lib/catalog/pay-words";
 import { appCodeEmail } from "@/lib/email/app-user-emails";
 import { autoText } from "@/lib/hosted/auto-notifications";
 import { deliveryDayLabel } from "@/lib/selling/delivery";
+import savedVersions from "@/lib/i18n/more/versions.json";
 import { SENSES } from "@/lib/i18n/builtin/senses";
 import { withServedScreens } from "@/lib/pages/served-words";
 import { renderReceiptPdf } from "@/lib/receipts/pdf";
 import { giftBeginningsIn, GIFT_OCCASIONS, GIFT_STARTERS } from "@/lib/selling/gift-starters";
 import { APP_WORDS } from "@/lib/studio/app-words";
 // @ts-expect-error A plain ES module script, without types.
-import { versionOf, wordsFile } from "../../scripts/more-version.mjs";
+import { versions } from "../../scripts/more-version.mjs";
 // @ts-expect-error A plain ES module script, without types.
 import { moreFile, moreStrings } from "../../scripts/app-strings.mjs";
 import { writtenKeys } from "./written-words";
@@ -93,9 +94,8 @@ describe("307 every text in every language", () => {
         if (SCRIPT[lang] && (english.replace(/\{\w+\}|<[^>]*>/g, "").match(/\b[a-z]{4,}\b/g)?.length ?? 0) > 2 && !SCRIPT[lang]!.test(text)) wrong.push(`letters: ${english}`);
       }
       expect(wrong, lang).toEqual([]);
-      const source = readFileSync(wordsFile(lang), "utf8");
-      expect(/VERSION = "([^"]*)"/.exec(source)?.[1], `node scripts/more-version.mjs (${lang})`).toBe(versionOf(source));
     }
+    expect(savedVersions, "node scripts/more-version.mjs").toEqual(versions());
   });
 });
 

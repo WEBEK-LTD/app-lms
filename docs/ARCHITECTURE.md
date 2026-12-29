@@ -3937,8 +3937,9 @@ without a new build. The app renders whatever the API sends.
   - **The languages after French (Phase 307).** `MORE_LANGS`
     (`lib/i18n/more/languages.ts`) are served as French is
     (`lib/pages/served-words.ts`), from one dictionary a language
-    (`lib/i18n/more/words`, `app`, `demo`), each behind a function so that it
-    is read only once asked for. The code writes its customers' words in four
+    (`lib/i18n/more/words`, `app`, `demo`): JSON files read from disk once
+    asked for (`more/read.ts`), as modules the build copied them into every
+    part of the server function. The code writes its customers' words in four
     languages in `everyLang({ en, ar, tr, fr })`, which makes the others from
     the English: a text is its key, and a function is asked with `{0}` in
     place of what it is given. A new text needs its nine translations

@@ -1,0 +1,2652 @@
+{
+ "products": {
+  "BT-101": {
+   "name": "Sérum iluminador con vitamina C",
+   "description": "Un sérum ligero con 15 % de vitamina C estable que unifica el tono de la piel y le devuelve el brillo en cuatro semanas.\n\nSin fragancia, en un frasco de vidrio ámbar que mantiene fresca la vitamina C."
+  },
+  "BT-102": {
+   "name": "Crema de hidratación profunda",
+   "description": "Una crema rica con agua de rosas, manteca de karité y ácido hialurónico que mantiene suave la piel seca de la mañana a la noche."
+  },
+  "BT-103": {
+   "name": "Sérum de niacinamida y zinc",
+   "description": "10 % de niacinamida con 1 % de zinc para equilibrar la grasa y afinar el aspecto de los poros, en un sérum ultraligero."
+  },
+  "BT-104": {
+   "name": "Crema barrera con ceramidas",
+   "description": "Tres ceramidas y colesterol reconstruyen la barrera de la piel para que retenga el agua y se calme."
+  },
+  "BT-105": {
+   "name": "Aceite facial de escualano puro",
+   "description": "Escualano 100 % vegetal de aceituna: ligerísimo, suaviza la piel sin obstruirla."
+  },
+  "BT-106": {
+   "name": "Bálsamo limpiador de coco",
+   "description": "Un bálsamo que se funde en aceite y retira el maquillaje y el protector solar, y se enjuaga como una leche."
+  },
+  "BT-107": {
+   "name": "Barra limpiadora suave de avena",
+   "description": "Una barra sin jabón con avena coloidal que limpia sin tirantez y respeta la barrera de la piel."
+  },
+  "BT-108": {
+   "name": "Protector solar diario transparente SPF 50+",
+   "description": "Un fluido transparente con SPF 50+ de amplio espectro que no deja rastro blanco, pensado para el sol del Golfo cada día."
+  },
+  "BT-109": {
+   "name": "Sérum de ácido hialurónico",
+   "description": "Ácido hialurónico de tres tamaños que hidrata la piel en tres niveles, para una piel tersa y cómoda todo el día."
+  },
+  "BT-110": {
+   "name": "Aceite facial de rosas",
+   "description": "Rosa mosqueta y rosa de Damasco en un aceite dorado que nutre la piel seca durante la noche."
+  },
+  "BT-111": {
+   "name": "Sérum de noche con retinol 0,3 %",
+   "description": "Un retinol suave al 0,3 % con bakuchiol que suaviza las líneas finas y unifica la textura mientras duermes."
+  },
+  "BT-112": {
+   "name": "Hidratante ligera en gel",
+   "description": "Un gel-crema sin aceites que hidrata y deja la piel fresca y mate, nunca brillante."
+  },
+  "BT-201": {
+   "name": "Base cushion aterciopelada SPF 25",
+   "description": "Cobertura media y modulable con acabado suave y aterciopelado, en doce tonos, con esponja y SPF 25.\n\n¿No sabes tu tono? El buscador de tonos del inicio lo encuentra."
+  },
+  "BT-202": {
+   "name": "Bálsamo de rosa para labios y mejillas",
+   "description": "Un bálsamo cremoso con cera de rosa que da a labios y mejillas un suave toque de color."
+  },
+  "BT-203": {
+   "name": "Bálsamo labial con color",
+   "description": "Karité y jojoba en un tono translúcido que mantiene los labios suaves todo el día."
+  },
+  "BT-204": {
+   "name": "Esmalte de uñas en gel",
+   "description": "Un color en gel de larga duración que seca sin lámpara y brilla hasta diez días."
+  },
+  "BT-205": {
+   "name": "Labial mate aterciopelado",
+   "description": "Un color mate suave como el terciopelo que no reseca los labios, en cinco tonos."
+  },
+  "BT-206": {
+   "name": "Paleta de sombras Atardecer rosado",
+   "description": "Doce tonos de rosa, cobre y ciruela, mates y brillantes, para el día y la noche."
+  },
+  "BT-207": {
+   "name": "Paleta de sombras ahumadas",
+   "description": "Nueve tonos fríos, del gris paloma al azul noche, para un ahumado suave o intenso."
+  },
+  "BT-208": {
+   "name": "Paleta de sombras nude",
+   "description": "Ocho nudes cálidos que favorecen a todos los tonos de piel, desde un velo suave hasta un pliegue definido."
+  },
+  "BT-209": {
+   "name": "Brocha kabuki para polvos",
+   "description": "Una kabuki densa y suave para polvos, bronceador y base difuminada, con mango corto de madera."
+  },
+  "BT-210": {
+   "name": "Rubor compacto",
+   "description": "Un rubor compacto sedoso que se funde en un rubor natural, con brocha en el estuche."
+  },
+  "BT-211": {
+   "name": "Delineador de ojos en plumón",
+   "description": "Una punta fina de fieltro en negro intenso que traza una línea precisa y dura todo el día."
+  },
+  "BT-212": {
+   "name": "Bálsamo labial de seda en barra",
+   "description": "Una barra transparente con aceite de rosa y vitamina E para labios suaves, antes del labial o sola."
+  },
+  "BT-301": {
+   "name": "Eau de parfum Rosa de terciopelo",
+   "description": "Rosa de Taif y pimienta rosa sobre un fondo cálido de ámbar y almizcle: la firma de la casa."
+  },
+  "BT-302": {
+   "name": "Eau de parfum Pétalo",
+   "description": "Una rosa fresca con peonía y almizcle blanco, lo bastante ligera para cada día."
+  },
+  "BT-303": {
+   "name": "Varillas de incienso de oud",
+   "description": "Cuarenta varillas de oud y sándalo enrolladas a mano que perfuman una habitación toda una velada."
+  },
+  "BT-304": {
+   "name": "Vela aromática de ámbar",
+   "description": "Una vela de cera de soja con ámbar, vainilla y un toque de oud, en un frasco de vidrio con tapa."
+  },
+  "BT-305": {
+   "name": "Vela de higo y cedro",
+   "description": "Higo verde y madera de cedro en una vela de cera de soja para veladas tranquilas."
+  },
+  "BT-401": {
+   "name": "Dúo de sales de baño minerales",
+   "description": "Sales del mar Muerto y de Epsom con eucalipto y azahar, para un baño que alivia los músculos cansados."
+  },
+  "BT-402": {
+   "name": "Jabón artesanal de aceite de oliva",
+   "description": "Jabón de aceite de oliva prensado en frío y curado seis semanas, suave para rostro y cuerpo."
+  },
+  "BT-403": {
+   "name": "Jabón spa de lavanda",
+   "description": "Una barra relajante de lavanda y manteca de karité para el cuerpo."
+  },
+  "BT-404": {
+   "name": "Set ritual de spa",
+   "description": "Piedras de masaje, un aceite corporal y una vela pequeña para una tarde de spa en casa."
+  },
+  "BT-405": {
+   "name": "Set de bomba de baño y toalla",
+   "description": "Una bomba de baño efervescente de sal marina y leche de coco con una toalla suave de algodón, envuelta para regalo."
+  },
+  "BT-501": {
+   "name": "Aceite capilar de argán",
+   "description": "Aceite de argán prensado en frío que controla el frizz y aporta brillo sin apelmazar."
+  },
+  "BT-502": {
+   "name": "Champú y acondicionador reparadores",
+   "description": "Un champú sin sulfatos y un acondicionador con queratina y proteína de arroz para el cabello dañado."
+  },
+  "BT-503": {
+   "name": "Sérum calmante para el cuero cabelludo",
+   "description": "La niacinamida y el romero calman el cuero cabelludo y ayudan a que el cabello crezca más fuerte."
+  },
+  "BT-504": {
+   "name": "Aceite para barba",
+   "description": "Jojoba y cedro suavizan la barba y calman la piel que hay debajo."
+  },
+  "BT-505": {
+   "name": "Crema de afeitar",
+   "description": "Una crema rica con aloe para un afeitado apurado y suave."
+  },
+  "BT-701": {
+   "name": "Set de brochas para rostro",
+   "description": "Cuatro brochas para base, polvo, rubor y ojos, en un estuche suave, envueltas para regalo."
+  },
+  "BT-601": {
+   "name": "Rutina de mañana para piel mixta",
+   "description": "Cuatro pasos para una mañana fresca y equilibrada: limpia, luminosa, ligera y protegida.\n\nLa rutina, paso a paso:\n1. Limpiar: Barra limpiadora suave de avena (Noor Skin)\n2. Tratar: Sérum iluminador con vitamina C (Noor Skin)\n3. Hidratar: Hidratante ligera en gel (Rosé Lab)\n4. Proteger: Protector solar diario transparente SPF 50+ (Naqa Lab)\n\nEn conjunto cuesta menos que cada producto por separado."
+  },
+  "BT-602": {
+   "name": "Rutina de noche para piel seca",
+   "description": "Tres pasos que retiran el día y devuelven el agua, para amanecer con la piel suave.\n\nLa rutina, paso a paso:\n1. Limpiar: Bálsamo limpiador de coco (Pure Formula)\n2. Tratar: Sérum de ácido hialurónico (Naqa Lab)\n3. Hidratar: Crema de hidratación profunda (Rosé Lab)\n\nEn conjunto cuesta menos que cada producto por separado."
+  },
+  "BT-603": {
+   "name": "Rutina piel limpia para piel grasa",
+   "description": "Cuatro pasos que equilibran la grasa y afinan los poros sin resecar la piel.\n\nLa rutina, paso a paso:\n1. Limpiar: Barra limpiadora suave de avena (Noor Skin)\n2. Tratar: Sérum de niacinamida y zinc (Naqa Lab)\n3. Hidratar: Hidratante ligera en gel (Rosé Lab)\n4. Proteger: Protector solar diario transparente SPF 50+ (Naqa Lab)\n\nEn conjunto cuesta menos que cada producto por separado."
+  },
+  "BT-604": {
+   "name": "Rutina calmante para piel sensible",
+   "description": "Tres pasos suaves y sin fragancia que calman la piel y reconstruyen su barrera.\n\nLa rutina, paso a paso:\n1. Limpiar: Bálsamo limpiador de coco (Pure Formula)\n2. Hidratar: Crema barrera con ceramidas (Naqa Lab)\n3. Proteger: Protector solar diario transparente SPF 50+ (Naqa Lab)\n\nEn conjunto cuesta menos que cada producto por separado."
+  },
+  "CL-101": {
+   "name": "Vestido camisero a rayas",
+   "description": "Un vestido camisero de algodón fresco a rayas marcadas, con mangas amplias y lazo en la cintura, que cae justo bajo la rodilla.\n\nAbotonado de arriba abajo y con bolsillos profundos."
+  },
+  "CL-107": {
+   "name": "Vestido línea A de lunares",
+   "description": "Un vestido ligero de algodón con cintura entallada y falda amplia, con lunares blancos sobre azul."
+  },
+  "CL-104": {
+   "name": "Vestido largo crema con volantes",
+   "description": "Volantes suaves de voile de algodón, lazo en el cuello y libertad de movimiento."
+  },
+  "CL-110": {
+   "name": "Vestidito negro",
+   "description": "El vestido que todo armario necesita: escote limpio y corte ajustado, para el día y la noche."
+  },
+  "CL-102": {
+   "name": "Vestido midi rojo con abertura",
+   "description": "Un midi ajustado de crepé elástico con abertura delantera y escote de gota."
+  },
+  "CL-103": {
+   "name": "Vestido midi cruzado camel",
+   "description": "Un vestido cruzado que se mueve contigo, atado a la cintura, en crepé suave."
+  },
+  "CL-108": {
+   "name": "Vestido suéter negro",
+   "description": "Un punto grueso para llevar solo o sobre jeans, holgado y abrigador."
+  },
+  "CL-109": {
+   "name": "Enterizo corto floral",
+   "description": "Mangas cortas, cintura con cinturón y estampado de flores sobre negro."
+  },
+  "CL-111": {
+   "name": "Vestido de punto arena",
+   "description": "Un punto acanalado fino que sigue la silueta, con mangas largas."
+  },
+  "CL-106": {
+   "name": "Vestido de terciopelo burdeos",
+   "description": "Terciopelo burdeos intenso con mangas largas, para la noche."
+  },
+  "CL-201": {
+   "name": "Abaya negra Atardecer",
+   "description": "Una abaya negra fluida de crepé ligero, abierta por delante con lazo."
+  },
+  "CL-202": {
+   "name": "Abaya negra abierta",
+   "description": "Una abaya larga y abierta con mangas amplias, fácil de combinar con todo."
+  },
+  "CL-203": {
+   "name": "Abaya kimono floral",
+   "description": "Mangas kimono y un estampado floral suave, para llevar abierta o atada."
+  },
+  "CL-301": {
+   "name": "Chaqueta verde oliva con botones",
+   "description": "Una chaqueta estructurada con una fila de botones delante y cuello alto."
+  },
+  "CL-302": {
+   "name": "Gabardina rosa con cinturón",
+   "description": "Una gabardina clásica en rosa suave, con cinturón y bolsillos profundos."
+  },
+  "CL-303": {
+   "name": "Abrigo de lana marrón",
+   "description": "Un abrigo largo de mezcla de lana en un marrón cálido e intenso, con cuello alto para levantar."
+  },
+  "CL-304": {
+   "name": "Chaqueta camel con pelo sintético",
+   "description": "Una chaqueta camel con delantero y cuello de pelo sintético, cortada a la cintura."
+  },
+  "CL-305": {
+   "name": "Abrigo teddy naranja",
+   "description": "Un abrigo teddy acogedor en naranja vivo, cálido sin pesar."
+  },
+  "CL-306": {
+   "name": "Abrigo de lana negro",
+   "description": "Un abrigo negro largo de líneas limpias, hecho para durar."
+  },
+  "CL-307": {
+   "name": "Abrigo largo oscuro",
+   "description": "Un abrigo largo con solapas anchas y cinturón."
+  },
+  "CL-308": {
+   "name": "Chaqueta bomber estampada",
+   "description": "Una bomber de estampado llamativo con puños acanalados."
+  },
+  "CL-401": {
+   "name": "Top halter negro",
+   "description": "Un top de cuello halter y corte ajustado, en jersey elástico suave."
+  },
+  "CL-402": {
+   "name": "Top con escote de encaje",
+   "description": "Un fino escote de encaje sobre un top negro suave."
+  },
+  "CL-403": {
+   "name": "Blusa crema con volantes",
+   "description": "Volantes en los hombros y cuello alto, en un crema claro."
+  },
+  "CL-404": {
+   "name": "Top negro acanalado",
+   "description": "Un top acanalado y ceñido que va con todo."
+  },
+  "CL-405": {
+   "name": "Suéter polar crema",
+   "description": "Polar suave, corte holgado y cuello alto."
+  },
+  "CL-406": {
+   "name": "Camisa de franela a cuadros",
+   "description": "Una camisa de franela cepillada a cuadros rojos y negros, holgada para llevar abierta."
+  },
+  "CL-407": {
+   "name": "Camiseta de tirantes con cierre",
+   "description": "Una camiseta acanalada de tirantes con cierre delantero."
+  },
+  "CL-501": {
+   "name": "Jeans de pierna ancha",
+   "description": "Jeans de tiro alto y pierna ancha en lavado claro."
+  },
+  "CL-502": {
+   "name": "Jeans azules clásicos",
+   "description": "Jeans de corte recto en lavado medio, con un poco de elasticidad."
+  },
+  "CL-601": {
+   "name": "Sandalias nude con pulsera al tobillo",
+   "description": "Sandalias de tiras con tacón fino y correa en el tobillo."
+  },
+  "CL-602": {
+   "name": "Tacones negros de tiras",
+   "description": "Tacones en punta con tiras finas sobre el pie."
+  },
+  "CL-603": {
+   "name": "Zapatos de salón rojos de charol",
+   "description": "Zapatos de salón de charol con tacón alto, en rojo vivo."
+  },
+  "CL-604": {
+   "name": "Zapatillas blancas de cuero",
+   "description": "Zapatillas blancas y limpias de cuero suave."
+  },
+  "CL-605": {
+   "name": "Zapatillas bajas de lona",
+   "description": "Zapatillas bajas de lona con suela de goma."
+  },
+  "CL-701": {
+   "name": "Bolso de cuero negro",
+   "description": "Un bolso de cuero suave con cierre superior y correa larga."
+  },
+  "CL-702": {
+   "name": "Bolso de hombro floral",
+   "description": "Un bolso de hombro estructurado con estampado floral y broche dorado."
+  },
+  "CL-703": {
+   "name": "Clutch de charol",
+   "description": "Un clutch de charol brillante para la noche."
+  },
+  "CL-704": {
+   "name": "Bolso satchel de cuero marrón",
+   "description": "Un satchel de cuero amplio con hebillas."
+  },
+  "CL-705": {
+   "name": "Mochila mini crema",
+   "description": "Una mochila pequeña en crema suave, con cierre de cordón."
+  },
+  "CL-801": {
+   "name": "Lentes de sol redondos negros",
+   "description": "Montura redonda con cristales oscuros, UV400."
+  },
+  "CL-802": {
+   "name": "Lentes de sol carey",
+   "description": "Montura tipo ojo de gato con estampado carey."
+  },
+  "CL-803": {
+   "name": "Anillo de oro rosa",
+   "description": "Un anillo fino de oro rosa con una piedra pequeña."
+  },
+  "CL-804": {
+   "name": "Collar de cadena fina",
+   "description": "Una cadena larga y fina con un pequeño colgante."
+  },
+  "CL-805": {
+   "name": "Pulseras apilables",
+   "description": "Un conjunto de pulseras finas para llevar juntas."
+  },
+  "CL-806": {
+   "name": "Cadena de mano dorada",
+   "description": "Una cadena delicada de la muñeca al dedo."
+  },
+  "PC-101": {
+   "name": "Ofuq 16 Pro",
+   "description": "Una laptop gamer de 16 pulgadas que sigue silenciosa bajo carga: N9 y GX 470 refrigerados por cámara de vapor, pantalla de 165 Hz y teclado iluminado tecla por tecla.\n\nDos ranuras de memoria y dos de SSD, fáciles de abrir."
+  },
+  "PC-102": {
+   "name": "Vanta Blade 15",
+   "description": "Una laptop gamer delgada de aluminio con pantalla de 240 Hz para shooters rápidos y espacio para ampliar memoria y almacenamiento."
+  },
+  "PC-103": {
+   "name": "Kestrel GX 17",
+   "description": "Una computadora de escritorio en una laptop: K9 y GX 490 en una pantalla QHD de 17 pulgadas, para editar en 4K y los juegos más exigentes."
+  },
+  "PC-111": {
+   "name": "Ofuq 14 Air",
+   "description": "Tan ligera que la olvidas en la mochila, con pantalla OLED y una batería que aguanta un largo día de estudio o trabajo."
+  },
+  "PC-112": {
+   "name": "Lumen Slate 13",
+   "description": "Una laptop de 13 pulgadas para el día a día, en carcasa plateada mate, con teclado retroiluminado y lector de huella."
+  },
+  "PC-113": {
+   "name": "Orbit Book 14",
+   "description": "Una laptop fiable para la escuela y la oficina, con todos los puertos para no necesitar adaptadores."
+  },
+  "PC-121": {
+   "name": "Nawah Studio 16",
+   "description": "La laptop de Nawah para creadores: pantalla mini-LED calibrada, lector de tarjetas rápido y potencia para editar en 4K donde sea."
+  },
+  "PC-122": {
+   "name": "Lumen Pro 15 Creator",
+   "description": "Una pantalla OLED 4K con negros puros, pensada para fotógrafos y diseñadores."
+  },
+  "PC-123": {
+   "name": "Orbit Canvas 14",
+   "description": "Una pantalla táctil que se pliega hasta quedar plana, con lápiz en la caja, para bocetos y notas."
+  },
+  "PC-201": {
+   "name": "PC Nawah Arena 1440p",
+   "description": "Armada y probada en nuestro taller de Yeda: 165 FPS en los juegos de hoy a 1440p, cables ordenados, lista para enchufar.\n\nCada PC pasa 24 horas de pruebas de estrés antes de enviarse."
+  },
+  "PC-202": {
+   "name": "PC Nawah Core 1080p",
+   "description": "Nuestra primera PC para nuevos jugadores: 120 FPS a 1080p, silenciosa y pequeña para cualquier escritorio."
+  },
+  "PC-203": {
+   "name": "PC Nawah Apex 4K",
+   "description": "Nuestra PC más potente: 4K con altos FPS, refrigeración líquida y gabinete de cristal para lucirla."
+  },
+  "PC-211": {
+   "name": "Estación de trabajo Nawah Studio",
+   "description": "Para video, 3D y código: muchos núcleos, mucha memoria y almacenamiento rápido, silenciosa para un estudio."
+  },
+  "PC-301": {
+   "name": "Lumen 27″ 5K Studio",
+   "description": "5K nítido con color profesional, y carga tu laptop con un solo cable USB-C."
+  },
+  "PC-302": {
+   "name": "Vanta 32″ curvo 165 Hz",
+   "description": "Una curva amplia que llena tu vista, con panel rápido y sincronización adaptativa para juegos fluidos."
+  },
+  "PC-303": {
+   "name": "Orbit 27″ QHD 240 Hz",
+   "description": "Un panel QHD de 240 Hz con 1 ms de respuesta, en una base que gira, se inclina y sube."
+  },
+  "PC-401": {
+   "name": "Procesador Nawah N7 de 12 núcleos",
+   "description": "Doce núcleos rápidos para jugar y transmitir a la vez, en el socket AM-X."
+  },
+  "PC-402": {
+   "name": "Procesador Nawah N5 de 8 núcleos",
+   "description": "El punto ideal para una PC gamer: ocho núcleos de bajo consumo, en el socket AM-X."
+  },
+  "PC-403": {
+   "name": "Procesador Kestrel K9 de 16 núcleos",
+   "description": "Dieciséis núcleos para render y código exigentes, en el socket LG-18."
+  },
+  "PC-411": {
+   "name": "Placa base Orbit X-Arc ATX",
+   "description": "Una placa AM-X de tamaño completo con cuatro ranuras M.2, Wi-Fi 7 y un disipador blanco impecable."
+  },
+  "PC-412": {
+   "name": "Placa base Orbit B-Lite Micro-ATX",
+   "description": "Una placa AM-X compacta con todo lo que una PC gamer necesita, para gabinetes pequeños."
+  },
+  "PC-413": {
+   "name": "Placa base Vanta Z18 Pro ATX",
+   "description": "Una placa LG-18 para memoria DDR4: una buena forma de conservar la memoria que ya tienes."
+  },
+  "PC-421": {
+   "name": "Kit Nawah Swift 32 GB DDR5-6000",
+   "description": "Dos módulos de 16 GB de perfil bajo ajustados para procesadores AM-X, con disipador negro mate."
+  },
+  "PC-422": {
+   "name": "Kit Kestrel 32 GB DDR4-3600",
+   "description": "DDR4 rápida para LG-18 y placas anteriores."
+  },
+  "PC-423": {
+   "name": "Memoria para laptop Flux 16 GB DDR5-5600",
+   "description": "Un módulo para laptop que duplica tu memoria en minutos."
+  },
+  "PC-431": {
+   "name": "Tarjeta gráfica GX 470 de 12 GB",
+   "description": "La tarjeta para 1440p con altos FPS, con tres ventiladores silenciosos."
+  },
+  "PC-432": {
+   "name": "Tarjeta gráfica GX 490 de 16 GB",
+   "description": "Para 4K y ray tracing: nuestra tarjeta más rápida, que pide una fuente potente."
+  },
+  "PC-441": {
+   "name": "SSD portátil Archive 2 TB",
+   "description": "De bolsillo, de aluminio y lo bastante rápido para editar desde él."
+  },
+  "PC-442": {
+   "name": "SSD Nawah 2 TB NVMe Gen4",
+   "description": "Los juegos cargan en segundos: un disco Gen4 rápido para tu PC."
+  },
+  "PC-443": {
+   "name": "Set de memorias de bolsillo Orbit",
+   "description": "Una memoria USB pequeña y una tarjeta rápida, con lector para ambas."
+  },
+  "PC-451": {
+   "name": "Disipador de aire Tayyar Pro",
+   "description": "Seis heat pipes y un ventilador de 120 mm: silencioso y compatible con ambos sockets."
+  },
+  "PC-461": {
+   "name": "Fuente de poder Nawah 550 W Bronze",
+   "description": "Suficiente para una PC 1080p con procesador de 8 núcleos."
+  },
+  "PC-462": {
+   "name": "Fuente de poder Nawah 750 W Gold",
+   "description": "Totalmente modular, silenciosa y suficiente para una PC con GX 470."
+  },
+  "PC-463": {
+   "name": "Fuente de poder Nawah 1000 W Platinum",
+   "description": "Para la GX 490 y el K9 juntos, con margen de sobra."
+  },
+  "PC-471": {
+   "name": "Gabinete Orbit Air ATX",
+   "description": "Una media torre blanca con frente de malla, espacio para tarjetas largas y tres ventiladores incluidos."
+  },
+  "PC-472": {
+   "name": "Gabinete Orbit Mini Micro-ATX",
+   "description": "Un gabinete pequeño en el que aun así cabe una tarjeta gráfica de tamaño completo."
+  },
+  "PC-501": {
+   "name": "Teclado mecánico RGB Vanta",
+   "description": "Switches lineales silenciosos, teclas iluminadas una a una y rueda de volumen."
+  },
+  "PC-502": {
+   "name": "Teclado inalámbrico Vanta Low",
+   "description": "Teclas bajas de pulsación suave, que cambian entre tres dispositivos con un toque."
+  },
+  "PC-503": {
+   "name": "Teclado Kestrel TKL Pro",
+   "description": "Un teclado compacto sin bloque numérico para juego competitivo, con 8000 Hz de sondeo."
+  },
+  "PC-504": {
+   "name": "Teclado retroiluminado Kestrel",
+   "description": "Un teclado de aluminio con luz blanca para trabajar hasta tarde."
+  },
+  "PC-511": {
+   "name": "Ratón Orbit Ergo",
+   "description": "Con forma para la mano, rueda rápida y clics silenciosos."
+  },
+  "PC-601": {
+   "name": "Auriculares Orbit Studio",
+   "description": "Sonido de estudio cerrado con cable desmontable, ligeros para sesiones largas."
+  },
+  "PC-602": {
+   "name": "Auriculares inalámbricos Orbit ANC",
+   "description": "Cancelación activa de ruido para la oficina y enlace de baja latencia para jugar."
+  },
+  "PC-603": {
+   "name": "Auriculares gamer Kestrel Pro",
+   "description": "Sonido direccional para oír cada paso y micrófono desmontable y claro."
+  },
+  "PC-611": {
+   "name": "Micrófono de transmisión Echo",
+   "description": "Un micrófono para directos y pódcast, por USB o XLR."
+  },
+  "PC-701": {
+   "name": "Control Madar Pro",
+   "description": "Vibración precisa, botones traseros y 40 horas de batería, para computadora y consola."
+  },
+  "PC-702": {
+   "name": "Pack de controles Madar Duo",
+   "description": "Dos controles y una base de carga, para jugar en compañía."
+  },
+  "PC-711": {
+   "name": "Palanca arcade de lucha",
+   "description": "Botones arcade y palanca con bola sobre una base pesada que no se mueve."
+  },
+  "CR-101": {
+   "name": "Cárdigan Dafa",
+   "description": "Un cárdigan grueso de merino tejido a crochet en una sola pieza, con bolsillos profundos y botones de madera. Hecho a tu medida en el color que elijas."
+  },
+  "CR-102": {
+   "name": "Suéter nórdico Ghaba",
+   "description": "Un suéter con motivo nórdico en verde bosque y crema, abrigador sin pesar."
+  },
+  "CR-103": {
+   "name": "Suéter gofrado Rimal",
+   "description": "Un suéter suave en punto gofre color arena, de corte holgado y hombros caídos."
+  },
+  "CR-104": {
+   "name": "Cárdigan grueso Hekaya",
+   "description": "Un cárdigan oversize de hilo grueso color topo, largo para llevar sobre un vestido."
+  },
+  "CR-111": {
+   "name": "Bufanda acanalada Qirfa",
+   "description": "Una bufanda larga acanalada de merino, 180 cm, en canela u oliva."
+  },
+  "CR-112": {
+   "name": "Bufanda con flecos Layali",
+   "description": "Una bufanda ligera con flecos largos, tejida a crochet en mezcla suave de algodón."
+  },
+  "CR-121": {
+   "name": "Gorro con pompón Bunn",
+   "description": "Un gorro acanalado con un gran pompón de pelo sintético, ceñido y calentito."
+  },
+  "CR-122": {
+   "name": "Gorro caído Talj",
+   "description": "Un gorro caído de lana azul hielo, con pompón de hilo."
+  },
+  "CR-131": {
+   "name": "Calcetines a rayas Mudfi'a",
+   "description": "Calcetines gruesos de casa a rayas, en lana suave, hechos a tu número de calzado."
+  },
+  "CR-132": {
+   "name": "Manoplas Hodn",
+   "description": "Manoplas trenzadas de lana cepillada suave, abrigadas para una mañana de invierno."
+  },
+  "CR-133": {
+   "name": "Pantuflas nórdicas Shita",
+   "description": "Calcetines pantufla con motivo nórdico, puño suave y suela antideslizante."
+  },
+  "CR-201": {
+   "name": "Set de mantas Zaytoon",
+   "description": "Tres mantas en oliva, gris y crema, tejidas para combinar en el sofá o la cama."
+  },
+  "CR-202": {
+   "name": "Manta de punto grueso",
+   "description": "Una manta grande de punto grueso, 120 por 150 cm, en el color de tu habitación."
+  },
+  "CR-203": {
+   "name": "Cobija de bebé Ghaim",
+   "description": "Una cobija de bebé de algodón delicado, lavable y ligera. Añade el nombre del bebé bordado."
+  },
+  "CR-301": {
+   "name": "Oso de peluche Bundu",
+   "description": "Un oso amigurumi de algodón suave con su propio suéter azul. 30 cm de alto, ojos de seguridad bien cosidos."
+  },
+  "CR-311": {
+   "name": "Conejo Jazara",
+   "description": "Un conejo con aspecto de lino y lazo verde salvia, tejido a mano y relleno de fibra suave."
+  },
+  "CR-321": {
+   "name": "Gnomos de invierno, set de tres",
+   "description": "Tres gnomos pequeños con gorros rojos y crema, para la repisa o la mesa en invierno."
+  },
+  "CR-322": {
+   "name": "Muñeco de nieve Thalj",
+   "description": "Un muñeco de nieve suave con bufanda rosa y gorro, un regalo para los más pequeños."
+  },
+  "CR-401": {
+   "name": "Sombrero de rafia Sahil",
+   "description": "Un sombrero de ala ancha tejido a crochet en rafia natural, con cordón negro."
+  },
+  "CR-402": {
+   "name": "Sombrero de rafia bicolor",
+   "description": "Un sombrero de rafia en crema y café, ligero y tan suave que se puede doblar."
+  },
+  "CR-411": {
+   "name": "Bolso cesta Souk",
+   "description": "Un bolso cesta resistente de yute y algodón, para el mercado o para guardar mantas en casa."
+  },
+  "CR-501": {
+   "name": "Fundas para taza, set de dos",
+   "description": "Dos fundas trenzadas para tus tazas, para que el café siga caliente un poco más."
+  },
+  "CR-502": {
+   "name": "Funda de cojín gofre",
+   "description": "Una funda de cojín en punto gofre con botones atrás, 45 por 45 cm."
+  },
+  "CR-601": {
+   "name": "Hilo de algodón egipcio, 100 g",
+   "description": "Algodón egipcio suave y fácil de lavar: para tops de verano, cobijas de bebé y amigurumi. 100 g, unos 170 m."
+  },
+  "CR-602": {
+   "name": "Hilo de algodón, pack de cinco",
+   "description": "Cinco ovillos de algodón egipcio de un color, suficientes para una cobija de bebé."
+  },
+  "CR-611": {
+   "name": "Lana merino, 50 g",
+   "description": "Una merino cálida y ligera que no pica: para bufandas, gorros y cárdigans. 50 g, unos 120 m."
+  },
+  "CR-612": {
+   "name": "Lana gruesa, 200 g",
+   "description": "Una lana gruesa para mantas que avanzan rápido. 200 g, unos 80 m."
+  },
+  "CR-621": {
+   "name": "Rafia natural, 100 g",
+   "description": "Rafia de papel para sombreros y bolsos, resistente y ligera. 100 g, unos 80 m."
+  },
+  "CR-631": {
+   "name": "Agujas y ganchillos de madera",
+   "description": "Agujas y ganchillos de bambú en cuatro tamaños, ligeros en la mano."
+  },
+  "CR-632": {
+   "name": "Hilo de coser, diez colores",
+   "description": "Diez carretes de hilo resistente para coser tus piezas."
+  },
+  "CR-633": {
+   "name": "Botones de madera, 30 piezas",
+   "description": "Treinta botones de madera y resina, de varios tamaños, para cárdigans y bolsos."
+  },
+  "CR-641": {
+   "name": "Kit de inicio para bufanda",
+   "description": "Todo para tu primera bufanda: hilo, agujas y un patrón en árabe e inglés. Para principiantes."
+  },
+  "CR-642": {
+   "name": "Kit de oso amigurumi",
+   "description": "El hilo, un ganchillo, ojos de seguridad, relleno y el patrón para hacer tu propio osito."
+  },
+  "CR-701": {
+   "name": "Crochet básico para principiantes",
+   "description": "Tus primeros puntos en tres horas en el taller de Zamalek, el primer sábado de cada mes a las 16:00. Incluye hilo, ganchillo y té; te vas con tu primer posavasos."
+  },
+  "CR-702": {
+   "name": "Juguetes amigurumi",
+   "description": "Dos tardes en línea para tejer tu primer juguetito, si ya conoces los puntos básicos. El kit se entrega antes de la clase."
+  },
+  "CR-703": {
+   "name": "Una manta gruesa en un día",
+   "description": "Un día entero en el taller para hacer una manta gruesa con tus manos; lana y almuerzo incluidos."
+  },
+  "CR-901": {
+   "name": "Envoltorio de regalo con tarjeta escrita a mano",
+   "description": "Tu pieza envuelta a mano en papel de algodón y atada con hilo, con una tarjeta escrita por quien la hizo."
+  },
+  "DC-101": {
+   "name": "Orquídea en maceta de cerámica blanca",
+   "description": "Una orquídea phalaenopsis blanca con dos varas en flor, en maceta de cerámica esmaltada blanca. Florece semanas con luz indirecta intensa; riégala una vez por semana."
+  },
+  "DC-102": {
+   "name": "Mesa de comedor Blanc",
+   "description": "Una mesa cuadrada para dos a cuatro: tablero blanco mate sobre estructura de acero cepillado. Pensada para un rincón comedor pequeño o la cocina."
+  },
+  "DC-103": {
+   "name": "Silla de comedor Nord",
+   "description": "Asiento moldeado sobre patas de haya con tirantes de acero negro. Ligera de mover, fácil de limpiar y cómoda en una cena larga."
+  },
+  "DC-201": {
+   "name": "Sillón Reem",
+   "description": "Un sillón profundo en jacquard azafrán sobre patas de nogal macizo, con asiento de muelles y cojín de respaldo relleno de pluma."
+  },
+  "DC-202": {
+   "name": "Butaca Hudoo",
+   "description": "Una estructura de abedul curvado que cede un poco al reclinarte, con un cojín grueso desmontable de algodón estampado con hojas."
+  },
+  "DC-203": {
+   "name": "Sillón capitoné de terciopelo",
+   "description": "Un sillón clásico capitoné en terciopelo suave color humo, con estructura tallada de haya teñida oscura."
+  },
+  "DC-210": {
+   "name": "Jarrón de cerámica acanalado",
+   "description": "Un jarrón alto y mate con estrías finas, torneado en gres y esmaltado por dentro para contener agua para flores frescas."
+  },
+  "DC-211": {
+   "name": "Jarrón rosado con hierba de pampa",
+   "description": "Un jarrón acanalado rosado en arcilla mate, con un ramo de hierba de pampa seca que conserva el color durante meses."
+  },
+  "DC-212": {
+   "name": "Jarrones gemelos sobre bandeja de roble",
+   "description": "Dos jarrones esbeltos de porcelana en blanco suave sobre una bandeja curva de roble: una naturaleza muerta para la mesa o una repisa."
+  },
+  "DC-214": {
+   "name": "Florero mate pequeño",
+   "description": "Un florero pequeño de porcelana mate para una sola flor o una ramita, en la mesita de noche o el escritorio."
+  },
+  "DC-215": {
+   "name": "Jarra de porcelana blanca",
+   "description": "Una jarra de porcelana brillante con pico generoso, para el agua en la mesa o unas ramas de eucalipto."
+  },
+  "DC-216": {
+   "name": "Jarrones botella esmaltados en verde salvia",
+   "description": "Jarrones botella con esmalte reactivo verde salvia, cada uno sale algo distinto del horno. Bonitos solos o en grupo."
+  },
+  "DC-217": {
+   "name": "Florero rosado",
+   "description": "Un florero redondo en esmalte rosa suave, del tamaño justo para una rosa de jardín."
+  },
+  "DC-220": {
+   "name": "Fundas de cojín Ola, par",
+   "description": "Dos fundas de algodón lavado con motivo de ola tejido y cierre oculto. Rellenos no incluidos."
+  },
+  "DC-221": {
+   "name": "Fundas de cojín a cuadros, par",
+   "description": "Dos fundas de algodón cepillado a cuadros grises y blancos, suaves para un sofá de lectura. Rellenos no incluidos."
+  },
+  "DC-301": {
+   "name": "Juego de cama de lino lavado",
+   "description": "Una funda nórdica y dos fundas de almohada de lino lavado a la piedra que se suaviza con cada lavado; fresco en verano y cálido en invierno."
+  },
+  "DC-302": {
+   "name": "Lámpara de escritorio Nawwar",
+   "description": "Una lámpara de brazo largo que gira y se inclina, en acero negro mate con articulación de latón, para el escritorio o la mesita."
+  },
+  "DC-303": {
+   "name": "Espejo barroco dorado",
+   "description": "Un espejo ovalado con marco tallado a mano y acabado en pan de oro envejecido: una pieza que marca el tono de toda una pared."
+  },
+  "DC-304": {
+   "name": "Espejo redondo con correa de cuero",
+   "description": "Un espejo redondo con marco fino de acero negro, colgado de una correa de cuero canela en un gancho de latón (incluido)."
+  },
+  "DC-401": {
+   "name": "Cuencos de cerámica estampados, set de tres",
+   "description": "Tres cuencos apilables, cada uno pintado a mano con su motivo en amarillo, coral y azul. Para ensaladas, fruta o dátiles."
+  },
+  "DC-403": {
+   "name": "Platos blancos ondulados, set de cuatro",
+   "description": "Cuatro platos llanos de porcelana blanca con borde ondulado, aptos para lavavajillas y microondas."
+  },
+  "DC-404": {
+   "name": "Lámpara colgante de macramé Qamar",
+   "description": "Una cúpula de aluminio cepillado sobre una falda de macramé de algodón anudada a mano, para iluminar la mesa del comedor."
+  },
+  "DC-405": {
+   "name": "Lámpara colgante cúbica de lino",
+   "description": "Una pantalla cuadrada de lino que convierte cualquier bombilla en un brillo cálido y parejo; el cable se ajusta de 60 a 150 cm."
+  },
+  "DC-406": {
+   "name": "Silla de roble Fjord",
+   "description": "Una silla de roble macizo con respaldo curvo y asiento tejido a mano en cordel de papel, aceitada para mantener la veta natural."
+  },
+  "DC-501": {
+   "name": "Lámpara de pie Duha",
+   "description": "Una lámpara de pie alta con pantalla inclinable de acero color carbón mate: un foco de luz sobre el sillón."
+  },
+  "DC-502": {
+   "name": "Mesa auxiliar Tronco",
+   "description": "Una rodaja de acacia sellada sobre tres patas negras tipo horquilla: espacio para un libro, una lámpara y una taza de té."
+  },
+  "DC-503": {
+   "name": "Mesa de centro brillante",
+   "description": "Una mesa cuadrada baja en lacado blanco brillante sobre una base retranqueada, que parece flotar sobre la alfombra."
+  },
+  "DC-504": {
+   "name": "Cómoda Misk de seis cajones",
+   "description": "Una cómoda pequeña de roble macizo con seis cajones y tiradores de cerámica pintados a mano, para un pasillo o un rincón de lectura."
+  },
+  "DC-601": {
+   "name": "Aloe en cesta tejida",
+   "description": "Un aloe sano en una cesta de fibra marina tejida con forro impermeable. Le encanta el sol y pide poca agua."
+  },
+  "DC-602": {
+   "name": "Vaso de vidrio para esquejes",
+   "description": "Una bombilla de vidrio en un soporte de madera clara para cultivar esquejes en agua y ver crecer las raíces."
+  },
+  "DC-603": {
+   "name": "Terrario colgante de vidrio",
+   "description": "Un globo de vidrio soplado con plantas del aire sobre musgo, colgado de un cordón de yute. Solo pide una ligera pulverización por semana."
+  },
+  "DC-604": {
+   "name": "Ramas de sauce secas en vidrio",
+   "description": "Ramas altas de sauce atadas con rafia en un jarrón de vidrio transparente: una pieza escultórica para un rincón que nunca necesita agua."
+  },
+  "DC-701": {
+   "name": "Farol geométrico de latón",
+   "description": "Un farol de vidrio transparente con marco de latón cepillado para una vela o una guirnalda de luces: luz cálida para las noches de Ramadán."
+  },
+  "DC-702": {
+   "name": "Vajilla de gres Cosecha",
+   "description": "Doce piezas de gres moteado color crema, cuatro platos llanos, cuatro de postre y cuatro cuencos, para una mesa de fiesta."
+  },
+  "DC-801": {
+   "name": "Trío de floreros en caja de regalo",
+   "description": "Tres floreros de vidrio transparente de distintas alturas en una caja de regalo forrada de lino, listos para obsequiar."
+  },
+  "DC-901": {
+   "name": "Envoltorio de regalo con tarjeta",
+   "description": "Tu pieza envuelta a mano en nuestro papel verde oliva con cinta de lino, y una tarjeta con tu mensaje."
+  },
+  "EL-101": {
+   "name": "ZENRA X1 Pro",
+   "description": "Una cámara profesional en tu bolsillo: tres lentes de clase 50 megapíxeles que conservan el detalle de noche, zoom periscópico 5× y el chip Z3 que alarga la batería a dos días de uso normal.\n\nMarco de titanio, pantalla OLED de 6,7 pulgadas a 120 Hz y carga rápida de 65 W."
+  },
+  "EL-102": {
+   "name": "ZENRA X1",
+   "description": "El chip y la pantalla del X1 en un teléfono más pequeño que se maneja bien con una mano, con cámara principal que graba 4K a 60 fps."
+  },
+  "EL-103": {
+   "name": "VELLO Edge",
+   "description": "Pantalla curva de borde a borde, carga completa en una media hora y un cuerpo delgado de menos de 190 gramos."
+  },
+  "EL-104": {
+   "name": "VELLO Lite 5G",
+   "description": "5G, pantalla AMOLED brillante y batería de dos días, a un precio sensato para el día a día."
+  },
+  "EL-201": {
+   "name": "ARCLINE Air 14",
+   "description": "Una laptop que olvidas que llevas: 1,2 kg, diseño silencioso sin ventilador y hasta 18 horas por carga, con una nítida pantalla 2,8K para trabajar y ver películas."
+  },
+  "EL-202": {
+   "name": "ARCLINE Pro 16",
+   "description": "Rendimiento que nunca baja: el Arc X2 Max para editar video 8K y compilar grandes proyectos, pantalla Mini-LED con negros profundos y batería para más de una jornada."
+  },
+  "EL-203": {
+   "name": "ARCLINE Pro 14",
+   "description": "La potencia del Pro en 14 pulgadas, para fotógrafos y desarrolladores en movimiento."
+  },
+  "EL-204": {
+   "name": "ARCLINE Night 15",
+   "description": "Más pantalla sin más peso: 15 pulgadas, 1,5 kg y un teclado que se ilumina suavemente de noche."
+  },
+  "EL-205": {
+   "name": "ARCLINE Slate 13",
+   "description": "Ligera y sencilla, para estudiar y el día a día: pantalla de 13,6 pulgadas y un día entero con una carga."
+  },
+  "EL-301": {
+   "name": "VELLO Tab 11 Pro",
+   "description": "Una tablet para dibujar y tomar notas: el lápiz viene en la caja, la pantalla OLED responde sin retraso y la batería dura toda la semana."
+  },
+  "EL-302": {
+   "name": "VELLO Tab Air",
+   "description": "Una tablet ligera para películas, lectura y videollamadas con la familia."
+  },
+  "EL-311": {
+   "name": "KOVA S3 · 45 mm",
+   "description": "Tu salud en la muñeca: frecuencia cardiaca, sueño, oxígeno en sangre y más de cien deportes, con una pantalla visible a pleno sol."
+  },
+  "EL-312": {
+   "name": "KOVA S3 · 41 mm",
+   "description": "El S3 en tamaño más pequeño, ligero en la muñeca día y noche."
+  },
+  "EL-313": {
+   "name": "KOVA S3 Cellular",
+   "description": "Llamadas y mensajes sin el teléfono, con su propia eSIM, para correr y nadar."
+  },
+  "EL-401": {
+   "name": "LUMORA OLED C5",
+   "description": "Negro puro y colores que no se apagan: cada píxel se ilumina solo, así que una escena nocturna sigue siendo nocturna. 120 Hz para jugar y montaje en pared gratis en Riad."
+  },
+  "EL-501": {
+   "name": "AUREL Studio ANC",
+   "description": "Cancelación activa de ruido que silencia la cabina de un avión, sonido cálido ajustado en estudio y 40 horas de música por carga."
+  },
+  "EL-502": {
+   "name": "AUREL Heritage",
+   "description": "Cuero natural y aluminio pulido, sonido hi-fi con o sin cable."
+  },
+  "EL-503": {
+   "name": "AUREL One",
+   "description": "Auriculares inalámbricos ligeros y plegables para cada día, con 40 horas por carga."
+  },
+  "EL-504": {
+   "name": "AUREL Studio Pro",
+   "description": "El Studio con sonido sin pérdidas por cable y una cancelación de ruido más precisa."
+  },
+  "EL-511": {
+   "name": "AUREL Buds Pro",
+   "description": "Cancelación de ruido en unos audífonos que desaparecen en el oído, con estuche que se carga en cualquier base inalámbrica."
+  },
+  "EL-512": {
+   "name": "AUREL Buds Air",
+   "description": "Audífonos ligeros para llamadas y música; un toque para contestar."
+  },
+  "EL-601": {
+   "name": "RYOKU R7 sin espejo",
+   "description": "Una cámara full-frame para fotos y video 4K, con autofoco que sigue ojos, animales y autos, y estabilización en el cuerpo."
+  },
+  "EL-602": {
+   "name": "Objetivo RYOKU 35 mm f/1.4",
+   "description": "Un objetivo luminoso para retratos y calle, con fondo suave y nitidez donde importa."
+  },
+  "EL-603": {
+   "name": "Objetivo RYOKU 24–70 mm f/2.8",
+   "description": "El único zoom para bodas, viajes y todo lo demás."
+  },
+  "EL-604": {
+   "name": "Objetivo RYOKU 50 mm f/1.8",
+   "description": "Un fijo pequeño y ligero para dar el primer paso más allá del objetivo del kit."
+  },
+  "EL-611": {
+   "name": "Dron RYOKU Mini 4",
+   "description": "Menos de 250 gramos, video 4K y 34 minutos en el aire, plegado cabe en un bolsillo."
+  },
+  "EL-612": {
+   "name": "Dron RYOKU Air 3",
+   "description": "Dos cámaras, gran angular y zoom 3×, y 46 minutos de vuelo para las tomas largas."
+  },
+  "EL-701": {
+   "name": "Control KOVA Pulse",
+   "description": "Un control inalámbrico con agarre suave y barra de luz, para consola y PC."
+  },
+  "EL-702": {
+   "name": "Control KOVA Pulse Edge",
+   "description": "Paletas traseras, sticks intercambiables y gatillos de recorrido ajustable, para juego competitivo."
+  },
+  "EL-711": {
+   "name": "Visor VR VELLO Vision",
+   "description": "Juegos, películas y ejercicio a tu alrededor, sin cables ni computadora."
+  },
+  "EL-801": {
+   "name": "Cafetera espresso automática HAUSEN Barista",
+   "description": "Del grano a la taza con un toque: espresso, capuchino y flat white, con la leche espumada por la máquina y el grano recién molido cada vez."
+  },
+  "EL-802": {
+   "name": "Lavadora de vapor HAUSEN 10 kg",
+   "description": "Un ciclo de vapor suave que quita arrugas y alérgenos, 10 kg por carga, clase energética A+++. Entrega e instalación gratis en Riad."
+  },
+  "EL-803": {
+   "name": "Microondas HAUSEN Combi",
+   "description": "Microondas, grill y horno de convección en uno, 32 litros."
+  },
+  "EL-804": {
+   "name": "Horno empotrable HAUSEN",
+   "description": "Un horno de 71 litros con vapor, sonda para carne y ciclo de autolimpieza. Instalación gratis en Riad."
+  },
+  "EL-811": {
+   "name": "KOVA Home Cam 360",
+   "description": "Ve cada rincón de la habitación desde tu teléfono, con alertas cuando algo se mueve."
+  },
+  "EL-901": {
+   "name": "Teclado inalámbrico ARCLINE Slim",
+   "description": "Teclas bajas y silenciosas y tres dispositivos a la vez: cambia de la laptop a la tablet con un toque."
+  },
+  "EL-902": {
+   "name": "Teclado RGB KOVA Glow",
+   "description": "Un teclado retroiluminado de perfil bajo en todos los colores que quieras, para el escritorio y los juegos."
+  },
+  "EL-911": {
+   "name": "SSD portátil ARCLINE",
+   "description": "Toda una biblioteca de fotos en el bolsillo, copiada a más de un gigabyte por segundo."
+  },
+  "FU-101": {
+   "name": "Sofá de cuero Najd, 3 plazas",
+   "description": "Un sofá de tres plazas bajo y profundo en cuero natural suave sobre base fina de acero, el corazón del juego Najd. Entrega y montaje gratis en Riad."
+  },
+  "FU-102": {
+   "name": "Sillón Najd",
+   "description": "Un sillón de líneas entalladas con respaldo firme y patas cónicas, hecho para acompañar al sofá Najd."
+  },
+  "FU-103": {
+   "name": "Mesa de centro Najd",
+   "description": "Una mesa de centro cuadrada con tablero lacado y estructura de acero cepillado; se limpia en un momento."
+  },
+  "FU-104": {
+   "name": "Sofá Sadeer, 3 plazas",
+   "description": "Mullido, cuadrado y generoso: tres plazas sobre base de madera maciza, con cojines rellenos de pluma y espuma. Elige la tela y el color."
+  },
+  "FU-105": {
+   "name": "Sofá modular Mada",
+   "description": "Ármalo pieza por pieza: recto, con brazo, en L o con puf. Hecho por encargo en tu tela y color en nuestro taller de Riad."
+  },
+  "FU-106": {
+   "name": "Sofá de terciopelo Layali",
+   "description": "Terciopelo profundo, brazos redondeados y un zócalo cálido de nogal: un sofá para largas veladas."
+  },
+  "FU-107": {
+   "name": "Sofá biplaza Sakoon",
+   "description": "Dos plazas para un rincón de lectura o un majlis pequeño, con respaldo alto y funda desmontable."
+  },
+  "FU-108": {
+   "name": "Sillón Reem",
+   "description": "Un sillón de estilo mid-century en jacquard tejido sobre patas de nogal macizo; da color a una sala tranquila."
+  },
+  "FU-109": {
+   "name": "Butaca Hudoo",
+   "description": "Estructura de madera curvada y asiento profundo de bouclé: la butaca donde leerás cada noche."
+  },
+  "FU-110": {
+   "name": "Sillón orejero Waha",
+   "description": "Un orejero clásico, capitoné a mano y hecho por encargo en la tela que elijas."
+  },
+  "FU-111": {
+   "name": "Mesa auxiliar Qamar",
+   "description": "Una rodaja de madera maciza sobre tres patas finas de acero, junto al sofá o la cama."
+  },
+  "FU-112": {
+   "name": "Mueble de TV flotante Ufuq",
+   "description": "Un mueble largo y bajo que flota en la pared, con puertas de apertura por presión y canal oculto para cables. Nosotros lo instalamos."
+  },
+  "FU-201": {
+   "name": "Cama tapizada Ghaim",
+   "description": "Cabecero acolchado cosido en cuadros y somier de láminas macizo. El colchón se vende aparte."
+  },
+  "FU-202": {
+   "name": "Cama de nogal Dafa con banco",
+   "description": "Estructura de nogal con cabecero bajo y un banco a juego a los pies de la cama."
+  },
+  "FU-203": {
+   "name": "Cama Nada",
+   "description": "Una cama tapizada y ligera para una habitación luminosa, con cabecero suave y redondeado."
+  },
+  "FU-204": {
+   "name": "Cama Sadu con cabecero de roble",
+   "description": "Un cabecero ancho de tablones de roble aceitado, hecho por encargo a la medida de tu pared."
+  },
+  "FU-205": {
+   "name": "Cama plataforma de roble",
+   "description": "Una plataforma baja de roble macizo con cabecero de panel sencillo."
+  },
+  "FU-211": {
+   "name": "Armario corredero Marsa",
+   "description": "Dos puertas correderas, estantes, barra y zapatero interior. Nuestro equipo lo monta en tu habitación."
+  },
+  "FU-212": {
+   "name": "Armario de roble, 3 puertas",
+   "description": "Tres puertas altas de roble claro con tiradores largos de latón, una barra y cuatro estantes."
+  },
+  "FU-221": {
+   "name": "Mesita de noche Hamsa",
+   "description": "Dos cajones de cierre suave con tiradores empotrados, junto a cualquiera de nuestras camas."
+  },
+  "FU-301": {
+   "name": "Mesa de comedor Diwan, 8 plazas",
+   "description": "Una mesa larga de roble tratado sobre patas talladas, para ocho y para las reuniones familiares."
+  },
+  "FU-302": {
+   "name": "Mesa rústica Bidr",
+   "description": "Pino recuperado, con todos sus nudos, sobre una estructura firme: una mesa de campo para seis."
+  },
+  "FU-303": {
+   "name": "Mesa redonda Halaqa",
+   "description": "Una mesa redonda sobre un pie escultural: cuatro alrededor y sin choques de rodillas."
+  },
+  "FU-304": {
+   "name": "Juego de comedor Nuqta para dos",
+   "description": "Una mesa cuadrada blanca y dos sillas moldeadas, para un rincón de cocina o un piso pequeño."
+  },
+  "FU-311": {
+   "name": "Silla de comedor Nuqta",
+   "description": "Asiento moldeado sobre patas de haya con cruceta de acero: ligera, resistente y fácil de limpiar."
+  },
+  "FU-312": {
+   "name": "Silla tapizada Diwan",
+   "description": "Respaldo alto capitoné y asiento acolchado, hecha para largas sobremesas en la mesa Diwan."
+  },
+  "FU-313": {
+   "name": "Silla de nogal Saffa",
+   "description": "Un respaldo curvo de nogal que te sostiene bien, sobre una estructura esbelta."
+  },
+  "FU-401": {
+   "name": "Escritorio Satr",
+   "description": "Un escritorio blanco de líneas limpias sobre caballetes ligeros, con espacio para pantalla y lámpara."
+  },
+  "FU-402": {
+   "name": "Escritorio de roble Maktab",
+   "description": "Un escritorio de roble macizo con dos cajones y bandeja para cables debajo."
+  },
+  "FU-411": {
+   "name": "Silla de escritorio Satr",
+   "description": "Carcasa moldeada sobre patas de madera: tan buena en el escritorio como en la mesa."
+  },
+  "FU-501": {
+   "name": "Sillón de mimbre Dhilal",
+   "description": "Mimbre sintético que aguanta el sol, con cojín resistente al agua."
+  },
+  "FU-502": {
+   "name": "Set de exterior Majlis",
+   "description": "Un banco, dos sillas plegables y una mesa baja de teca, con cojines para las tardes frescas."
+  },
+  "FU-503": {
+   "name": "Silla de ratán Waha",
+   "description": "Ratán natural curvado en un asiento redondo y amplio sobre estructura de acero negro."
+  },
+  "FU-504": {
+   "name": "Silla Adirondack",
+   "description": "La tumbona de brazos anchos para apoyar una taza, en madera pintada resistente a la intemperie."
+  },
+  "FU-505": {
+   "name": "Sillas de mimbre Cocoon, par",
+   "description": "Dos sillas redondas tejidas con sus cojines, para un balcón o una ventana soleada."
+  },
+  "FU-511": {
+   "name": "Juego de comedor de terraza, 6 plazas",
+   "description": "Una mesa de aluminio con tablero de listones y seis sillas apilables que nunca se oxidan."
+  },
+  "FU-512": {
+   "name": "Set bistró de ratán",
+   "description": "Una mesa redonda de teca y dos sillas de ratán, para tomar café en el jardín."
+  },
+  "FU-901": {
+   "name": "Montaje profesional",
+   "description": "Nuestro equipo monta tus muebles en su sitio el día que llegan y se lleva el embalaje. Gratis en pedidos de más de 1500 SAR."
+  },
+  "FU-902": {
+   "name": "Retiro de muebles viejos",
+   "description": "Nos llevamos tu sofá, cama o mesa viejos cuando traemos los nuevos."
+  },
+  "KD-306": {
+   "name": "Suéter de merino con botones de madera",
+   "description": "Un punto fino de merino que abriga sin picar, con botones de madera en el hombro para ponerlo fácilmente."
+  },
+  "KD-201": {
+   "name": "Vestido de algodón con volantes",
+   "description": "Volantes ligeros de algodón orgánico en colores alegres, con cuerpo forrado y suave y botones en la espalda."
+  },
+  "KD-307": {
+   "name": "Impermeable con capucha",
+   "description": "Un impermeable de costuras selladas, capucha amplia y broches que las manitas pueden manejar."
+  },
+  "KD-101": {
+   "name": "Set orgánico de recién nacido, 3 piezas",
+   "description": "Un body, un pantalón con pies y un gorro con nudo en el algodón orgánico más suave, para las primeras semanas en casa."
+  },
+  "KD-302": {
+   "name": "Chaqueta acolchada a cuadros",
+   "description": "Una chaqueta a cuadros abrigada con relleno ligero, cuello alto y dos bolsillos profundos."
+  },
+  "KD-205": {
+   "name": "Cárdigan trenzado crema",
+   "description": "Un cárdigan grueso trenzado de algodón con un toque de cachemira, abotonado de arriba abajo."
+  },
+  "KD-208": {
+   "name": "Bata de rizo con capucha",
+   "description": "Una bata gruesa de rizo con capucha y cinturón, calentita al salir del baño."
+  },
+  "KD-203": {
+   "name": "Pijama rosa a rayas",
+   "description": "Un pijama clásico con vivos, botones delante y cintura elástica, en algodón fino que transpira."
+  },
+  "KD-103": {
+   "name": "Body estampado y gorro para el sol",
+   "description": "Un body de manga corta con broches abajo y un gorro a juego de ala ancha."
+  },
+  "KD-204": {
+   "name": "Abrigo de invierno de terciopelo",
+   "description": "Un abrigo calentito en terciopelo suave de algodón con forro acolchado y botones forrados."
+  },
+  "KD-301": {
+   "name": "Sudadera polar gris con capucha",
+   "description": "Una sudadera de polar cepillado con bolsillo canguro y puños elásticos, para ir al cole y al parque."
+  },
+  "KD-207": {
+   "name": "Vestido de verano para jugar",
+   "description": "Un vestido de jersey cómodo para correr, con braguita a juego."
+  },
+  "KD-104": {
+   "name": "Pijama enterizo a rayas",
+   "description": "Un pijama con pies en canalé suave y cierre de doble sentido, para cambios nocturnos sin despertar a nadie."
+  },
+  "KD-303": {
+   "name": "Chaqueta de mezclilla",
+   "description": "Una chaqueta clásica de mezclilla suave lavada con bolsillos en el pecho y botones metálicos."
+  },
+  "KD-304": {
+   "name": "Camisa de franela a cuadros",
+   "description": "Una camisa de franela cepillada para llevar sobre una camiseta, con broches."
+  },
+  "KD-305": {
+   "name": "Overol de mezclilla suave",
+   "description": "Overol con tirantes ajustables y broches en las piernas para cambios rápidos."
+  },
+  "KD-105": {
+   "name": "Manta tejida para bebé",
+   "description": "Una manta suave de punto trenzado, 80 × 100 cm, para el cochecito, la cuna y las primeras fotos."
+  },
+  "KD-106": {
+   "name": "Arrullos de muselina, pack de 2",
+   "description": "Dos cuadrados ligeros de muselina, 120 × 120 cm, para arropar, dar sombra en el cochecito y abrazar."
+  },
+  "KD-107": {
+   "name": "Leggings de punto con pies",
+   "description": "Leggings suaves con pies y cintura ancha que no aprieta la barriguita."
+  },
+  "KD-108": {
+   "name": "Enterizo suave de bebé",
+   "description": "Un enterizo ligero con broches entre las piernas, fresco para los meses cálidos."
+  },
+  "KD-202": {
+   "name": "Vestido blanco de fiesta",
+   "description": "Un vestido de fiesta con cuerpo de algodón y falda suave de tul, para el Eid y cualquier celebración."
+  },
+  "KD-401": {
+   "name": "Zapatillas con brillos",
+   "description": "Zapatillas que brillan, con suela flexible antideslizante y cordones que no se desatan."
+  },
+  "KD-402": {
+   "name": "Zapatos de lona primeros pasos",
+   "description": "Zapatos ligeros de lona con suela blanda y flexible para los primerísimos pasos."
+  },
+  "KD-403": {
+   "name": "Pantuflas de conejito",
+   "description": "Pantuflas peluditas de conejo con suela antideslizante para las escaleras."
+  },
+  "KD-501": {
+   "name": "Gorro de lana con pompón",
+   "description": "Un gorro abrigado con un gran pompón y forro polar en las orejas."
+  },
+  "KD-502": {
+   "name": "Gorro de punto verde",
+   "description": "Un gorro de punto ajustado con dos pompones, para las primeras mañanas frías."
+  },
+  "KD-503": {
+   "name": "Sombrero de paja",
+   "description": "Un sombrero ligero de paja de ala ancha con barboquejo que aguanta el viento."
+  },
+  "KD-504": {
+   "name": "Calcetines de lana a rayas, pack de 3",
+   "description": "Tres pares de calcetines abrigados a rayas con puño suave que no aprieta."
+  },
+  "KD-505": {
+   "name": "Medias a rayas, pack de 2",
+   "description": "Dos pares de medias suaves de algodón a rayas marcadas."
+  },
+  "KD-506": {
+   "name": "Manoplas tejidas",
+   "description": "Manoplas calentitas unidas por un cordón, para que no se pierda ninguna."
+  },
+  "KD-601": {
+   "name": "Primera caja de regalo para recién nacido",
+   "description": "Nuestro regalo favorito para un bebé: cuatro piezas suaves en una caja kraft atada con lazo. Añade envoltorio y una tarjeta con tu mensaje."
+  },
+  "KD-602": {
+   "name": "Caja rosa de bienvenida al bebé",
+   "description": "Una caja rosa con lo primero: un pijama enterizo, un arrullo de muselina y un babero, con una tarjeta."
+  },
+  "KD-603": {
+   "name": "Caja de regalo de invierno",
+   "description": "Todo para un invierno calentito: gorro, manoplas y calcetines, en caja y listos para regalar."
+  },
+  "KD-604": {
+   "name": "Osito con suéter de punto",
+   "description": "Un osito achuchable con suéter tejido a mano, un amigo desde el primer día."
+  },
+  "KD-701": {
+   "name": "Conjunto de fin de semana: chaqueta a cuadros, gorro y overol",
+   "description": "Todo el look de fin de semana, vendido junto: la chaqueta acolchada a cuadros, el gorro con pompón y el overol de mezclilla, en la misma talla."
+  },
+  "KD-702": {
+   "name": "Conjunto de fiesta: vestido con volantes y medias",
+   "description": "Un atuendo de fiesta, vendido junto: el vestido de algodón con volantes y un par de medias a rayas."
+  },
+  "KD-703": {
+   "name": "Conjunto Eid: vestido blanco y lazo",
+   "description": "El vestido blanco de fiesta con un lazo de raso para el pelo, listo para la mañana del Eid."
+  },
+  "KD-704": {
+   "name": "Conjunto de llegada a casa, 5 piezas",
+   "description": "Todo para el primer día en casa: un body, un pantalón con pies, un gorro, manoplas y un arrullo de muselina."
+  },
+  "KD-705": {
+   "name": "Conjunto escolar: suéter y camisa",
+   "description": "El suéter de merino sobre la camisa de franela a cuadros, vendidos juntos para un día de cole abrigado."
+  },
+  "KD-901": {
+   "name": "Envoltorio de regalo",
+   "description": "Envuelto a mano en papel kraft con cinta de algodón y una ramita."
+  },
+  "KD-902": {
+   "name": "Tarjeta de felicitación",
+   "description": "Una tarjeta doblada con tu mensaje escrito a mano."
+  },
+  "MB-101": {
+   "name": "Veyra X3 Pro",
+   "description": "Una cámara para llevar a todas partes: sensor principal de 200 MP, periscopio 5x y fotos nocturnas que conservan el color.\n\nMarco de titanio, pantalla de 6,7″ que alcanza 2600 nits al aire libre y batería de dos días de uso normal."
+  },
+  "MB-102": {
+   "name": "Orbit Nine 5G",
+   "description": "Un teléfono delgado con gran batería: 5500 mAh y carga de 80 W, de cero a tope en 35 minutos.\n\nPantalla plana y brillante de 6,6″ y cámara afinada para retratos."
+  },
+  "MB-103": {
+   "name": "Lumen 12 Pro",
+   "description": "La mejor pantalla de Lumen hasta ahora, un panel de 6,8″ con acabado mate que evita reflejos, y un lápiz que se guarda en el marco."
+  },
+  "MB-104": {
+   "name": "Veyra X3",
+   "description": "Todo lo que hace del X3 Pro un placer, en un teléfono más ligero que cabe en una mano."
+  },
+  "MB-105": {
+   "name": "Orbit Eight Pro",
+   "description": "El buque insignia del año pasado a un precio nuevo: la misma triple cámara de 50 MP y pantalla curva de 6,7″."
+  },
+  "MB-106": {
+   "name": "Lumen 12",
+   "description": "Un teléfono limpio y ligero, con una cámara que hace el trabajo por ti y la promesa de cinco años de actualizaciones."
+  },
+  "MB-107": {
+   "name": "Kaira A5",
+   "description": "Gran batería, pantalla brillante y precio justo: el teléfono para regalar a tus padres o a un estudiante."
+  },
+  "MB-108": {
+   "name": "Zenta Note 7",
+   "description": "Pantalla de 6,7″ para películas y lectura, altavoces estéreo y batería para días largos fuera."
+  },
+  "MB-109": {
+   "name": "Orbit Nine Lite",
+   "description": "El diseño del Nine y su 5G en un teléfono más ligero, con modo noche para los cielos del atardecer."
+  },
+  "MB-201": {
+   "name": "Orbit Eight Pro, usado certificado",
+   "description": "Revisado en 72 puntos por nuestros técnicos, limpio y restablecido, con cargador nuevo en la caja y 12 meses de garantía."
+  },
+  "MB-202": {
+   "name": "Lumen 11, usado certificado",
+   "description": "Unas marcas leves en el marco y pantalla impecable; probado, restablecido y con 12 meses de garantía."
+  },
+  "MB-203": {
+   "name": "Veyra X2 Pro, usado certificado",
+   "description": "La cámara del X2 Pro a un precio mucho menor: un teléfono casi nuevo, revisado y con 12 meses de garantía."
+  },
+  "MB-204": {
+   "name": "Orbit Seven, usado certificado",
+   "description": "Señales leves de uso en la parte trasera, todo funciona como nuevo; un buen teléfono a un precio justo."
+  },
+  "MB-205": {
+   "name": "Veyra Tab 10, usada certificada",
+   "description": "Una tablet para la familia, revisada y restablecida, con cable nuevo y 12 meses de garantía."
+  },
+  "MB-301": {
+   "name": "Veyra Tab 11",
+   "description": "Pantalla de 11″ a 120 Hz y lápiz en la caja: notas, dibujos y películas en una tablet ligera."
+  },
+  "MB-302": {
+   "name": "Orbit Pad Air",
+   "description": "Una tablet delgada con nítida pantalla de 11,5″ y cuatro altavoces, hecha para estudiar y ver series."
+  },
+  "MB-303": {
+   "name": "Lumen Tab Mini",
+   "description": "Una tablet de 8,7″ que cabe en el bolso, para leer, seguir recetas y hacer llamadas apoyada."
+  },
+  "MB-401": {
+   "name": "Orbit Watch 4",
+   "description": "GPS, frecuencia cardiaca y sueño en una caja de aluminio de 44 mm, con dos días entre cargas."
+  },
+  "MB-402": {
+   "name": "Veyra Watch S",
+   "description": "Un reloj cuadrado de bordes redondeados con correa suave, para llevar día y noche."
+  },
+  "MB-403": {
+   "name": "Lumen Trail Pro",
+   "description": "Un reloj resistente para la montaña y el mar: GPS de doble banda, mapas y 14 días por carga."
+  },
+  "MB-404": {
+   "name": "Orbit Watch 4 Sport",
+   "description": "El Watch 4 con correa deportiva transpirable, para correr, el gimnasio y la piscina."
+  },
+  "MB-405": {
+   "name": "Kaira Band 3",
+   "description": "Pasos, frecuencia cardiaca y sueño en una pulsera ligera que olvidas que llevas, con dos semanas por carga."
+  },
+  "MB-501": {
+   "name": "Lumen Buds Pro",
+   "description": "Cancelación de ruido que se adapta al entorno, llamadas claras y 30 horas con el estuche."
+  },
+  "MB-502": {
+   "name": "Veyra Buds 2",
+   "description": "Audífonos ligeros de diseño abierto, con sonido espacial y estuche que se carga en cualquier base."
+  },
+  "MB-503": {
+   "name": "Auriculares Orbit Studio",
+   "description": "Auriculares de diadema con cancelación de ruido profunda y silenciosa, espuma viscoelástica suave y 40 horas de música."
+  },
+  "MB-504": {
+   "name": "Auriculares Lumen Air",
+   "description": "Auriculares inalámbricos plegables, ligeros para todo el día."
+  },
+  "MB-601": {
+   "name": "Base de carga inalámbrica Lumen",
+   "description": "Una base de corcho y aluminio que carga un teléfono o audífonos a 15 W, con cable y enchufe."
+  },
+  "MB-602": {
+   "name": "Funda folio de cuero Veyra",
+   "description": "Una funda folio de cuero natural con bolsillo para dos tarjetas, para Veyra X3 y X3 Pro."
+  },
+  "MB-603": {
+   "name": "Audífonos USB-C Veyra",
+   "description": "Audífonos con cable, control y micrófono, para teléfonos sin entrada de audífonos."
+  },
+  "MB-604": {
+   "name": "Cargador y cable Orbit 65 W",
+   "description": "Un cargador compacto de 65 W con cable USB-C trenzado: un teléfono de 0 a 70 % en media hora."
+  },
+  "TY-301": {
+   "name": "Conejo de lino Zahr",
+   "description": "Un conejo de orejas caídas en lino suave con bufanda tejida, el primer amigo de un recién nacido.\n\nHecho a mano en pequeñas tandas."
+  },
+  "TY-302": {
+   "name": "Oso clásico Lulu, 40 cm",
+   "description": "Nuestro oso clásico, suave como una nube, con lazo rojo y cara dulce."
+  },
+  "TY-305": {
+   "name": "Osito con suéter azul",
+   "description": "Un oso dorado con un suéter acogedor tejido a mano, para llevarlo a todas partes."
+  },
+  "TY-303": {
+   "name": "Oso Hazel con lazo, 30 cm",
+   "description": "Un osito marrón de peluche aterciopelado con lazo rojo, del tamaño justo para bracitos pequeños."
+  },
+  "TY-306": {
+   "name": "Oso gigante, compañero de sueños",
+   "description": "Un oso grande y suave para la hora de dormir: pelo largo, patas con peso y un abrazo que dura toda la noche."
+  },
+  "TY-304": {
+   "name": "Muñeco de nieve tejido Thalouj",
+   "description": "Un alegre muñeco de nieve tejido con bufanda rosa y botones de madera, para la repisa de invierno y para jugar."
+  },
+  "TY-101": {
+   "name": "Figuras de madera Familia del bosque",
+   "description": "Seis figuras de madera, toda una familia para inventar historias, torneadas y pintadas a mano."
+  },
+  "TY-102": {
+   "name": "Bloques de madera arcoíris, 48 piezas",
+   "description": "Cuarenta y ocho bloques de ocho formas en suaves colores arcoíris: torres, puentes y casas, una y otra vez."
+  },
+  "TY-103": {
+   "name": "Set para clasificar Conejo Arnoub",
+   "description": "Un conejo amarillo y tres huevos de madera para clasificar, contar y esconder: un primer juego de tamaños."
+  },
+  "TY-104": {
+   "name": "Avión de madera Sirb",
+   "description": "Un avioncito rojo con hélice que gira y ruedas que ruedan por la mesa."
+  },
+  "TY-105": {
+   "name": "Torre del pequeño arquitecto, 36 piezas",
+   "description": "Arcos, ventanas y columnas para construir torres más altas que un niño de dos años."
+  },
+  "TY-201": {
+   "name": "Set de construcción Mawj, 620 piezas",
+   "description": "Seiscientas veinte piezas con los colores del mar: un puerto, un faro y un barco para construir, y luego lo que quieras."
+  },
+  "TY-202": {
+   "name": "Caja grande de bloques, 1000 piezas",
+   "description": "Mil bloques en doce colores, con ruedas, ventanas y puertas: suficientes para construir en familia."
+  },
+  "TY-401": {
+   "name": "Backgammon familiar de nogal",
+   "description": "Un juego de backgammon de nogal auténtico para toda la familia, que se cierra en su propio estuche."
+  },
+  "TY-402": {
+   "name": "Ajedrez de caballeros",
+   "description": "Caballeros, torres y reyes tallados sobre un tablero plegable: el primer ajedrez para guardar toda la vida."
+  },
+  "TY-106": {
+   "name": "Sellos de letras de madera, 56 letras",
+   "description": "Cincuenta y seis sellos de madera con letras árabes y latinas y números, para estampar nombres, tarjetas y primeras palabras."
+  },
+  "TY-403": {
+   "name": "Caja de juegos de dados",
+   "description": "Diez dados y doce juegos para la mesa, el auto o las vacaciones."
+  },
+  "TY-501": {
+   "name": "Telescopio para principiantes Madar",
+   "description": "Un telescopio de verdad a la medida de jóvenes astrónomos: los cráteres de la Luna y los anillos de Saturno desde el balcón."
+  },
+  "TY-502": {
+   "name": "Globo terráqueo Atlas",
+   "description": "Un globo clásico que gira sobre su base, con países y mares en colores serenos, para las preguntas de sobremesa."
+  },
+  "TY-503": {
+   "name": "Brújula de explorador de latón",
+   "description": "Una brújula de latón que se cierra con un clic, para paseos, mapas y búsquedas del tesoro."
+  },
+  "TY-504": {
+   "name": "Kit de explorador",
+   "description": "Brújula, mapa y cuaderno de campo en un bolso de lona: todo lo que lleva un joven explorador."
+  },
+  "TY-601": {
+   "name": "Lápices de colores Tayf, 24 colores",
+   "description": "Veinticuatro lápices suaves e intensos en una lata, para dibujos que llaman la atención."
+  },
+  "TY-602": {
+   "name": "Kit de arte con cuentas",
+   "description": "Tres mil cuentas en veinticuatro colores para hacer posavasos, llaveros y cuadros."
+  },
+  "TY-603": {
+   "name": "Ukelele para principiantes Nagham",
+   "description": "Un ukelele soprano de verdad para manos pequeñas, con tabla de acordes para tocar hoy la primera canción."
+  },
+  "TY-701": {
+   "name": "Cometa arcoíris",
+   "description": "Una gran cometa arcoíris que vuela con poca brisa, fácil de armar en la playa."
+  },
+  "TY-702": {
+   "name": "Set de varitas para burbujas gigantes",
+   "description": "Dos varitas de madera para burbujas tan grandes como un niño, y la mezcla para empezar."
+  },
+  "TY-703": {
+   "name": "Balón de fútbol clásico de cuero, talla 3",
+   "description": "Un balón cosido a mano, con el tamaño y peso justos para jugadores pequeños."
+  },
+  "TY-704": {
+   "name": "Triciclo rojo",
+   "description": "Un triciclo rojo con timbre y asiento ajustable: el primer paseo al parque."
+  },
+  "TY-705": {
+   "name": "Carpa de juego de algodón",
+   "description": "Un tipi de algodón para un rincón de lectura, un escondite o una noche de cuentos con linterna."
+  },
+  "TY-801": {
+   "name": "Móvil de cuna Ghaima, tejido a mano",
+   "description": "Tres corderitos suaves tejidos a mano que giran despacio sobre la cuna."
+  },
+  "TY-802": {
+   "name": "Laberinto de cuentas",
+   "description": "Cuentas de colores para deslizar por los aros, para manitas que aprenden a agarrar y seguir."
+  },
+  "TY-901": {
+   "name": "Caja de regalo para recién nacido, 4 piezas",
+   "description": "Cuatro piezas para los primeros meses, envueltas en kraft y rosa con una tarjeta con tus palabras."
+  },
+  "TY-902": {
+   "name": "Caja de cumpleaños Pequeño explorador",
+   "description": "Un globo terráqueo, una brújula y un cuaderno de campo en una caja de regalo blanca con lazo dorado y tarjeta."
+  },
+  "TY-903": {
+   "name": "Caja de cumpleaños Constructor",
+   "description": "Para quien ama construir: el set Mawj y la torre de arquitecto en una caja de regalo negra y dorada."
+  },
+  "TY-951": {
+   "name": "Envoltorio kraft y rosa",
+   "description": "Papel kraft, cinta rosa y una ramita de flores secas."
+  },
+  "TY-952": {
+   "name": "Envoltorio negro y dorado",
+   "description": "Una caja negra con cinta de raso dorada."
+  },
+  "TY-953": {
+   "name": "Envoltorio blanco de celebración",
+   "description": "Una caja blanca, un lazo y confeti dentro."
+  },
+  "TY-954": {
+   "name": "Tarjeta de cumpleaños con tus palabras",
+   "description": "Una tarjeta doblada con tu mensaje escrito a mano."
+  },
+  "LQ-101": {
+   "name": "Jardín rosado",
+   "description": "Rosas rosadas, lisianthus y eucalipto, preparado el mismo día de la entrega y envuelto en nuestro papel rosado con lazo de seda.\n\nEl clásico lleva 12 tallos, el Deluxe 24 y el Grande 36."
+  },
+  "LQ-102": {
+   "name": "Rosas rojas de terciopelo",
+   "description": "Rosas de un rojo intenso y nada más: la forma más sencilla de decirlo.\n\nEl clásico lleva 12 tallos, el Deluxe 24 y el Grande 36."
+  },
+  "LQ-103": {
+   "name": "Tulipanes de la mañana",
+   "description": "Tulipanes en sus colores de primavera, envueltos en papel rosa. Siguen abriéndose durante días en un jarrón."
+  },
+  "LQ-104": {
+   "name": "Nube de ranúnculos",
+   "description": "Ranúnculos rosa suave y blancos en temporada, con un poco de verde. Cada uno se abre en una nube de pétalos."
+  },
+  "LQ-105": {
+   "name": "Serenidad blanca",
+   "description": "Lirios y rosas blancas, serenos y discretos, con una tarjeta para las palabras difíciles de decir."
+  },
+  "LQ-106": {
+   "name": "Rayito de sol",
+   "description": "Flores amarillas y blancas alegres para una llegada o un día feliz, en un pequeño ramo atado a mano."
+  },
+  "LQ-107": {
+   "name": "Nube azul",
+   "description": "Paniculata en azul suave, envuelta en papel blanco con borde ondulado."
+  },
+  "LQ-108": {
+   "name": "Elegancia de orquídea",
+   "description": "Una orquídea cattleya de pétalos violetas rizados, en maceta, que florece durante semanas con un poco de agua una vez por semana."
+  },
+  "LQ-109": {
+   "name": "Campo de girasoles",
+   "description": "Girasoles con flores silvestres y paniculata, como recién recogidos de camino."
+  },
+  "LQ-110": {
+   "name": "Jarra de jardín",
+   "description": "Flores rosas y blancas en una jarra esmaltada con etiqueta escrita a mano, lista para regalar: sin necesidad de jarrón."
+  },
+  "LQ-301": {
+   "name": "Rosa roja",
+   "description": "Una rosa de rojo intenso y tallo largo, con precio por tallo."
+  },
+  "LQ-302": {
+   "name": "Ranúnculo rosado",
+   "description": "Un ranúnculo rosa suave que se abre en una nube de pétalos, con precio por tallo."
+  },
+  "LQ-303": {
+   "name": "Lirio blanco",
+   "description": "Un lirio blanco con capullos aún por abrir, con precio por tallo."
+  },
+  "LQ-304": {
+   "name": "Girasol",
+   "description": "Un girasol radiante, con precio por tallo."
+  },
+  "LQ-305": {
+   "name": "Paniculata",
+   "description": "Una rama de paniculata para completar el ramo, con precio por tallo."
+  },
+  "LQ-401": {
+   "name": "Envoltorio de papel kraft",
+   "description": "Papel kraft natural atado con cordel."
+  },
+  "LQ-402": {
+   "name": "Envoltorio de papel rosado",
+   "description": "Nuestro papel rosado en capas suaves, con lazo de seda."
+  },
+  "LQ-201": {
+   "name": "Jarrón de cerámica",
+   "description": "Un jarrón de cerámica blanca para un ramo Clásico o Deluxe."
+  },
+  "LQ-202": {
+   "name": "Caja de chocolates",
+   "description": "Una caja de chocolates surtidos para acompañar las flores."
+  },
+  "LQ-203": {
+   "name": "Tarjeta de felicitación",
+   "description": "Una tarjeta doblada con tu mensaje escrito a mano."
+  }
+ },
+ "choices": {
+  "Small": "Pequeño",
+  "Medium": "Mediano",
+  "Large": "Grande",
+  "Storage": "Almacenamiento",
+  "Memory": "Memoria",
+  "Colour": "Color",
+  "Warranty": "Garantía",
+  "Oak": "Roble",
+  "Walnut": "Nogal",
+  "Linen": "Lino",
+  "Bouclé": "Bouclé",
+  "Velvet": "Terciopelo",
+  "Terracotta": "Terracota",
+  "Sage": "Salvia",
+  "Sand": "Arena",
+  "Blush": "Rosa pálido",
+  "Olive": "Oliva",
+  "Camel": "Camel",
+  "Cream": "Crema",
+  "Size": "Talla",
+  "Material": "Material",
+  "Caramel": "Caramelo",
+  "Natural": "Natural",
+  "Titanium": "Titanio",
+  "Black": "Negro",
+  "Silver": "Plata",
+  "Blue": "Azul",
+  "Memory and storage": "Memoria y almacenamiento",
+  "Warranty and protection": "Garantía y protección",
+  "Shade": "Tono",
+  "Kit": "Kit",
+  "Local": "Local",
+  "International": "Internacional",
+  "Madar Care: one more year": "Madar Care: un año más",
+  "Screen and liquid cover, 2 years": "Protección de pantalla y líquidos, 2 años",
+  "Body only": "Solo el cuerpo",
+  "With 24–70 mm": "Con 24–70 mm",
+  "White": "Blanco",
+  "Grey": "Gris",
+  "Light grey": "Gris claro",
+  "Stone grey": "Gris piedra",
+  "Space grey": "Gris espacial",
+  "Charcoal": "Carbón",
+  "Graphite": "Grafito",
+  "Gold": "Dorado",
+  "Steel": "Acero",
+  "Starlight": "Blanco estrella",
+  "Midnight": "Medianoche",
+  "Midnight blue": "Azul medianoche",
+  "Deep blue": "Azul profundo",
+  "Light blue": "Azul claro",
+  "Mid blue": "Azul medio",
+  "Dark blue": "Azul oscuro",
+  "Ice blue": "Azul hielo",
+  "Sky blue": "Azul cielo",
+  "Sky": "Celeste",
+  "Navy": "Azul marino",
+  "Ocean": "Océano",
+  "Aqua": "Aguamarina",
+  "Green": "Verde",
+  "Mint": "Menta",
+  "Lime": "Lima",
+  "Forest": "Verde bosque",
+  "Emerald": "Esmeralda",
+  "Red": "Rojo",
+  "Classic red": "Rojo clásico",
+  "Cherry": "Cereza",
+  "Cranberry": "Arándano",
+  "Burgundy": "Borgoña",
+  "Merlot": "Merlot",
+  "Berry": "Frutos rojos",
+  "Plum": "Ciruela",
+  "Mauve": "Malva",
+  "Violet": "Violeta",
+  "Pink": "Rosa",
+  "Rose": "Rosado",
+  "Nude rose": "Rosa nude",
+  "Rosewood": "Palo de rosa",
+  "Peony": "Peonía",
+  "Petal": "Pétalo",
+  "Coral": "Coral",
+  "Nude": "Nude",
+  "Sunset": "Atardecer",
+  "Orange": "Naranja",
+  "Rust": "Óxido",
+  "Saffron": "Azafrán",
+  "Yellow": "Amarillo",
+  "Honey": "Miel",
+  "Beige": "Beige",
+  "Oat": "Avena",
+  "Ivory": "Marfil",
+  "Taupe": "Topo",
+  "Brown": "Marrón",
+  "Chestnut": "Castaño",
+  "Cinnamon": "Canela",
+  "Coffee": "Café",
+  "Espresso": "Espresso",
+  "Natural oak": "Roble natural",
+  "Smoked oak": "Roble ahumado",
+  "Grey oak": "Roble gris",
+  "Treated oak": "Roble tratado",
+  "Beech": "Haya",
+  "White lacquer": "Lacado blanco",
+  "Rainbow": "Arcoíris",
+  "Navy check": "Cuadros azul marino",
+  "Red check": "Cuadros rojos",
+  "Red plaid": "Tartán rojo",
+  "Green plaid": "Tartán verde",
+  "Grey stripe": "Rayas grises",
+  "Blue stripe": "Rayas azules",
+  "Brown stripe": "Rayas marrones",
+  "Navy & red": "Azul marino y rojo",
+  "Cream & grey": "Crema y gris",
+  "Cream & coffee": "Crema y café",
+  "Natural & black": "Natural y negro",
+  "Black and brass": "Negro y latón",
+  "All black": "Todo negro",
+  "Olive set": "Set verde oliva",
+  "Grey set": "Set gris",
+  "Saffron jacquard": "Jacquard azafrán",
+  "Leaf print": "Estampado de hojas",
+  "Fabric": "Tela",
+  "Jacquard": "Jacquard",
+  "Single": "Individual",
+  "Queen": "Queen",
+  "King": "King",
+  "0–3M": "0–3 m",
+  "3–6M": "3–6 m",
+  "6–12M": "6–12 m",
+  "12–18M": "12–18 m",
+  "18–24M": "18–24 m",
+  "2–3Y": "2–3 años",
+  "3–4Y": "3–4 años",
+  "4–5Y": "4–5 años",
+  "5–6Y": "5–6 años",
+  "7–8Y": "7–8 años",
+  "9–10Y": "9–10 años",
+  "11–12Y": "11–12 años"
+ },
+ "facts": {
+  "Notes": "Notas",
+  "Brand": "Marca",
+  "Weight": "Peso",
+  "1 year": "1 año",
+  "2 years": "2 años",
+  "3 years": "3 años",
+  "Lifetime": "De por vida",
+  "14 days": "14 días",
+  "Velvet": "Terciopelo",
+  "Serum": "Sérum",
+  "Vitamin C 15%": "Vitamina C 15 %",
+  "Hyaluronic acid 2%": "Ácido hialurónico 2 %",
+  "Hyaluronic acid": "Ácido hialurónico",
+  "Shades": "Tonos",
+  "Cream": "Crema",
+  "2 days": "2 días",
+  "Pieces": "Piezas",
+  "Loose": "Holgada",
+  "Size": "Talla",
+  "Material": "Material",
+  "Fit": "Corte",
+  "Relaxed": "Holgado",
+  "Dry": "Seca",
+  "Combination": "Mixta",
+  "Oily": "Grasa",
+  "Sensitive": "Sensible",
+  "Organic cotton": "Algodón orgánico",
+  "0–12 months": "0–12 meses",
+  "Sizes": "Tallas",
+  "Certified used": "Usados certificados",
+  "Brands": "Marcas",
+  "Fabric": "Tela",
+  "Hair": "Cabello",
+  "Skin type": "Tipo de piel",
+  "0–3M to 18–24M": "De 0–3 m a 18–24 m",
+  "0–3M to 3–6M": "De 0–3 m a 3–6 m",
+  "0–3M to 6–12M": "De 0–3 m a 6–12 m",
+  "1 TB or 2 TB": "1 TB o 2 TB",
+  "1 bath bomb, 1 towel": "1 bomba de baño, 1 toalla",
+  "1 year, agent": "1 año, distribuidor",
+  "1 year, local agent": "1 año, distribuidor local",
+  "1+ year": "1 año o más",
+  "1. Cleanse. Lather the bar between wet hands, massage the lather over the face for 30 seconds and rinse. Let the bar dry between uses.\n2. Treat. Every morning, after cleansing, press 3 drops into the face and neck. Follow with your moisturiser and a sunscreen.\n3. Moisturise. Morning and night, smooth a pea-sized amount over the face after your serum.\n4. Protect. Every morning, as the last step, apply two finger lengths to the face and neck. Apply again every two hours in the sun.": "1. Limpia. Haz espuma con la barra entre las manos mojadas, masajea el rostro durante 30 segundos y enjuaga. Deja secar la barra entre usos.\n2. Trata. Cada mañana, después de limpiar, aplica 3 gotas en rostro y cuello. Sigue con tu hidratante y un protector solar.\n3. Hidrata. Mañana y noche, extiende una porción del tamaño de un guisante sobre el rostro después del sérum.\n4. Protege. Cada mañana, como último paso, aplica dos dedos de producto en rostro y cuello. Reaplica cada dos horas al sol.",
+  "1. Cleanse. Lather the bar between wet hands, massage the lather over the face for 30 seconds and rinse. Let the bar dry between uses.\n2. Treat. Morning and night, smooth 2 to 3 drops over the face before your creams. Use it with vitamin C on different nights.\n3. Moisturise. Morning and night, smooth a pea-sized amount over the face after your serum.\n4. Protect. Every morning, as the last step, apply two finger lengths to the face and neck. Apply again every two hours in the sun.": "1. Limpia. Haz espuma con la barra entre las manos mojadas, masajea el rostro durante 30 segundos y enjuaga. Deja secar la barra entre usos.\n2. Trata. Mañana y noche, extiende 2 o 3 gotas sobre el rostro antes de las cremas. Úsalo en noches distintas a las de la vitamina C.\n3. Hidrata. Mañana y noche, extiende una porción del tamaño de un guisante sobre el rostro después del sérum.\n4. Protege. Cada mañana, como último paso, aplica dos dedos de producto en rostro y cuello. Reaplica cada dos horas al sol.",
+  "1. Cleanse. On dry skin, massage a scoop over the face and eyes, add a little water to turn it milky, then rinse.\n2. Moisturise. Morning and night, after your serum, smooth it over the face. On very dry areas, add a second layer at night.\n3. Protect. Every morning, as the last step, apply two finger lengths to the face and neck. Apply again every two hours in the sun.": "1. Limpia. Sobre la piel seca, masajea una porción en rostro y ojos, añade un poco de agua hasta que se vuelva lechoso y enjuaga.\n2. Hidrata. Mañana y noche, después del sérum, extiende sobre el rostro. En las zonas muy secas, aplica una segunda capa por la noche.\n3. Protege. Cada mañana, como último paso, aplica dos dedos de producto en rostro y cuello. Reaplica cada dos horas al sol.",
+  "1. Cleanse. On dry skin, massage a scoop over the face and eyes, add a little water to turn it milky, then rinse.\n2. Treat. Morning and night, smooth 3 drops over damp skin, then seal it in with your moisturiser.\n3. Moisturise. Morning and night, warm a pea-sized amount between your fingers and press it into the face and neck.": "1. Limpia. Sobre la piel seca, masajea una porción en rostro y ojos, añade un poco de agua hasta que se vuelva lechoso y enjuaga.\n2. Trata. Mañana y noche, extiende 3 gotas sobre la piel húmeda y séllalas con tu hidratante.\n3. Hidrata. Mañana y noche, calienta entre los dedos una porción del tamaño de un guisante y presiónala sobre rostro y cuello.",
+  "1.3″ transflective": "1,3″ transflectiva",
+  "1.7″ AMOLED, always on": "AMOLED de 1,7″, siempre activa",
+  "1.9″ AMOLED, always on": "AMOLED de 1,9″, siempre activa",
+  "10 dice, a book of 12 games": "10 dados y un libro con 12 juegos",
+  "10 years": "10 años",
+  "10 years on the motor, 2 years on the rest": "10 años en el motor, 2 años en el resto",
+  "100% Egyptian cotton terry": "Rizo 100 % algodón egipcio",
+  "100% Egyptian cotton terry.": "Rizo 100 % algodón egipcio.",
+  "1000 W Platinum": "1000 W Platinum",
+  "12 MP, wide": "12 MP, gran angular",
+  "12 cores · 24 threads, up to 5.4 GHz": "12 núcleos · 24 hilos, hasta 5,4 GHz",
+  "12 months, Nova": "12 meses, Nova",
+  "128 GB or 256 GB": "128 GB o 256 GB",
+  "12–18M to 3–4Y": "De 12–18 m a 3–4 años",
+  "12–18M to 4–5Y": "De 12–18 m a 4–5 años",
+  "14 cm wingspan": "14 cm de envergadura",
+  "14″ 2.8K OLED touch": "Táctil OLED 2,8K de 14″",
+  "14″ Mini-LED, 120 Hz": "Mini-LED de 14″, 120 Hz",
+  "15 W wireless": "15 W inalámbrica",
+  "16 cores · 32 threads, up to 5.6 GHz": "16 núcleos · 32 hilos, hasta 5,6 GHz",
+  "160 cm tall, 120 cm wide": "160 cm de alto, 120 cm de ancho",
+  "16″ 3.2K mini-LED, 100% DCI-P3": "Mini-LED 3,2K de 16″, 100 % DCI-P3",
+  "16″ Mini-LED, 120 Hz": "Mini-LED de 16″, 120 Hz",
+  "18 to 21": "18 a 21",
+  "18+ months": "18 meses o más",
+  "19-core graphics": "Gráfica de 19 núcleos",
+  "2 wands, 1 tray": "2 varitas, 1 bandeja",
+  "2 years, agent": "2 años, distribuidor",
+  "2 years, at home": "2 años, a domicilio",
+  "2 years, local agent": "2 años, distribuidor local",
+  "2+ years": "2 años o más",
+  "2.5 Gb Ethernet, 3 × M.2": "Ethernet 2,5 Gb, 3 × M.2",
+  "24 pencils in a tin.": "24 lápices en una lata.",
+  "24 to 30": "24 a 30",
+  "25 W wired": "25 W con cable",
+  "25 cm across": "25 cm de diámetro",
+  "256 GB drive + 128 GB card": "Disco de 256 GB + tarjeta de 128 GB",
+  "256 GB to 1 TB": "256 GB a 1 TB",
+  "26 to 34": "26 a 34",
+  "2K, 360° pan, night vision": "2K, giro 360°, visión nocturna",
+  "2–3Y to 4–5Y": "De 2–3 a 4–5 años",
+  "2–3Y to 5–6Y": "De 2–3 a 5–6 años",
+  "2–3Y to 7–8Y": "De 2–3 a 7–8 años",
+  "2–5 years": "2–5 años",
+  "3 stones, 100 ml oil, 1 candle": "3 piedras, 100 ml de aceite, 1 vela",
+  "3 years, Nawah service": "3 años, servicio Nawah",
+  "3 years, agent": "3 años, distribuidor",
+  "3 × USB-C, HDMI, SD card": "3 × USB-C, HDMI, tarjeta SD",
+  "3+ years": "3 años o más",
+  "3,000 beads, 4 boards": "3000 cuentas, 4 bases",
+  "3,000 beads, 4 pegboards, ironing paper and 20 patterns.": "3000 cuentas, 4 bases perforadas, papel de planchado y 20 plantillas.",
+  "3.2″ tilting touch screen": "Pantalla táctil abatible de 3,2″",
+  "3.5 mm · detachable cable": "3,5 mm · cable desmontable",
+  "30 counters, 2 dice": "30 fichas, 2 dados",
+  "32″ QHD VA, curved 1000R": "VA QHD de 32″, curvo 1000R",
+  "33 MP full-frame": "Full-frame de 33 MP",
+  "33 W wired": "33 W con cable",
+  "36 hours": "36 horas",
+  "3–4Y to 7–8Y": "De 3–4 a 7–8 años",
+  "3–4Y to 9–10Y": "De 3–4 a 9–10 años",
+  "3–6M to 12–18M": "De 3–6 m a 12–18 m",
+  "3–6M to 18–24M": "De 3–6 m a 18–24 m",
+  "4 brushes, 1 pouch": "4 brochas, 1 estuche",
+  "4+ years": "4 años o más",
+  "4.3 g each": "4,3 g cada uno",
+  "40 hours": "40 horas",
+  "40 sticks": "40 varillas",
+  "40-core graphics": "Gráfica de 40 núcleos",
+  "45 W wired": "45 W con cable",
+  "45 W wired, 15 W wireless": "45 W con cable, 15 W inalámbrica",
+  "45 hours": "45 horas",
+  "48 MP, 4K at 60 fps": "48 MP, 4K a 60 fps",
+  "48 blocks in 8 shapes and a cotton storage bag.": "48 bloques de 8 formas y una bolsa de algodón para guardarlos.",
+  "4–5Y to 9–10Y": "De 4–5 a 9–10 años",
+  "5 g each": "5 g cada uno",
+  "5 years": "5 años",
+  "5+ years": "5 años o más",
+  "53 cm (soprano)": "53 cm (soprano)",
+  "550 W Bronze": "550 W Bronze",
+  "56 stamps, 2 ink pads": "56 sellos, 2 almohadillas de tinta",
+  "57 Wh · up to 12 hours": "57 Wh · hasta 12 horas",
+  "5–6Y to 11–12Y": "De 5–6 a 11–12 años",
+  "6 figures": "6 figuras",
+  "6 h, 28 h with the case": "6 h, 28 h con el estuche",
+  "6 hours, 24 with the case": "6 horas, 24 con el estuche",
+  "6+ years": "6 años o más",
+  "6.6″ curved OLED, 120 Hz": "OLED curvo de 6,6″, 120 Hz",
+  "6.7″ AMOLED, curved": "AMOLED de 6,7″, curvo",
+  "6.8″ OLED, matte": "OLED de 6,8″, mate",
+  "60 Wh · up to 14 hours": "60 Wh · hasta 14 horas",
+  "620 bricks, a building guide with 3 models and a storage box.": "620 piezas, una guía con 3 modelos y una caja para guardarlas.",
+  "65 W wired, 25 W wireless": "65 W con cable, 25 W inalámbrica",
+  "67 W wired": "67 W con cable",
+  "7 h, 30 h with the case": "7 h, 30 h con el estuche",
+  "7+ years": "7 años o más",
+  "70 Wh · up to 18 hours": "70 Wh · hasta 18 horas",
+  "70 mm lens, tripod up to 120 cm": "Lente de 70 mm, trípode de hasta 120 cm",
+  "75 Wh · up to 15 hours": "75 Wh · hasta 15 horas",
+  "750 W Gold": "750 W Gold",
+  "8 cores · 16 threads, up to 4.9 GHz": "8 núcleos · 16 hilos, hasta 4,9 GHz",
+  "8 hours, 30 with the case": "8 horas, 30 con el estuche",
+  "8+ years": "8 años o más",
+  "80 Plus Bronze": "80 Plus Bronze",
+  "80 Plus Gold · modular": "80 Plus Gold · modular",
+  "80 Plus Platinum · modular": "80 Plus Platinum · modular",
+  "80 W wired": "80 W con cable",
+  "80 Wh · up to 7 hours": "80 Wh · hasta 7 horas",
+  "850 W Gold": "850 W Gold",
+  "86 Wh · up to 10 hours": "86 Wh · hasta 10 horas",
+  "90 Wh · up to 9 hours": "90 Wh · hasta 9 horas",
+  "99 Wh · up to 11 hours": "99 Wh · hasta 11 horas",
+  "99 Wh · up to 6 hours": "99 Wh · hasta 6 horas",
+  "A beech base, coated steel wires and wooden beads that never come off.": "Base de haya, alambres de acero recubierto y cuentas de madera que no se sueltan.",
+  "A bodysuit and a sun hat.": "Un body y un gorro para el sol.",
+  "A bodysuit, a knotted hat, a knitted blanket and a soft toy.": "Un body, un gorro con nudo, una manta tejida y un peluche.",
+  "A bodysuit, footed trousers, a knotted hat, scratch mittens and a muslin swaddle.": "Un body, un pantalón con pies, un gorro con nudo, manoplas antiarañazos y un arrullo de muselina.",
+  "A brass compass, a folding map, a field notebook and a canvas bag.": "Una brújula de latón, un mapa plegable, un cuaderno de campo y un bolso de lona.",
+  "A compass, a map, a notebook, a pencil and a canvas bag.": "Una brújula, un mapa, un cuaderno, un lápiz y un bolso de lona.",
+  "A golden plush bear in a hand-knitted wool jumper you can take off.": "Un oso de peluche dorado con un suéter de lana tejido a mano que puedes quitarle.",
+  "A knitted hat, mittens and a pair of socks.": "Un gorro tejido, manoplas y un par de calcetines.",
+  "A long-sleeved bodysuit, footed trousers and a knotted hat.": "Un body de manga larga, un pantalón con pies y un gorro con nudo.",
+  "A mahogany body and neck with nylon strings, tuned like a real ukulele.": "Cuerpo y mástil de caoba con cuerdas de nailon, afinado como un ukelele de verdad.",
+  "A powder-coated steel frame, rubber tyres and a padded seat.": "Estructura de acero con pintura en polvo, ruedas de goma y asiento acolchado.",
+  "A printed globe on a turned metal stand.": "Un globo terráqueo impreso sobre una base de metal torneado.",
+  "A sleepsuit, a muslin swaddle, a bib and a card.": "Un pijama enterizo, un arrullo de muselina, un babero y una tarjeta.",
+  "A solid brass case with a glass face and a liquid-free needle.": "Caja de latón macizo con cristal y aguja sin líquido.",
+  "A telescope, a tripod, two eyepieces (up to 90×), a moon map and a cloth.": "Un telescopio, un trípode, dos oculares (hasta 90×), un mapa lunar y un paño.",
+  "A tricycle, a bell and the tools to put it together.": "Un triciclo, un timbre y las herramientas para armarlo.",
+  "A ukulele, a soft case and a chord chart.": "Un ukelele, una funda blanda y una tabla de acordes.",
+  "A walnut board inlaid by hand, wooden counters, a brass clasp and handle.": "Tablero de nogal con incrustaciones a mano, fichas de madera, cierre y asa de latón.",
+  "A · Excellent": "A · Excelente",
+  "A+ · Like new": "A+ · Como nuevo",
+  "ABS plastic and wood": "Plástico ABS y madera",
+  "ABS plastic, free of BPA": "Plástico ABS, sin BPA",
+  "Age": "Edad",
+  "All skin types": "Todo tipo de piel",
+  "Aloe vera": "Aloe vera",
+  "Aluminium and glass": "Aluminio y vidrio",
+  "Apply on bare lips as often as you like.": "Aplica sobre los labios desnudos cuantas veces quieras.",
+  "Arc X1, 8 cores": "Arc X1, 8 núcleos",
+  "Arc X2 Max, 16 cores": "Arc X2 Max, 16 núcleos",
+  "Arc X2 Pro, 12 cores": "Arc X2 Pro, 12 núcleos",
+  "Arc X2, 10 cores": "Arc X2, 10 núcleos",
+  "Arcline OS": "Arcline OS",
+  "At night, warm 3 drops between your palms and press them into clean skin.": "Por la noche, calienta 3 gotas entre las palmas y presiónalas sobre la piel limpia.",
+  "Atlas globe, brass compass, field notebook and a card in your words.": "Globo terráqueo Atlas, brújula de latón, cuaderno de campo y una tarjeta con tus palabras.",
+  "B · Very good": "B · Muy bueno",
+  "Balm to oil": "De bálsamo a aceite",
+  "Batteries": "Pilas",
+  "Beech stamps with natural rubber letters; inks made from plants.": "Sellos de haya con letras de caucho natural; tintas de origen vegetal.",
+  "Beech wood": "Madera de haya",
+  "Beech wood and rubber": "Madera de haya y caucho",
+  "Beech wood painted in water-based red, with wheels that turn.": "Madera de haya pintada en rojo al agua, con ruedas que giran.",
+  "Blocks of 3 to 9 cm, in a cotton bag": "Bloques de 3 a 9 cm, en una bolsa de algodón",
+  "Bluetooth 5.2": "Bluetooth 5.2",
+  "Bluetooth 5.3": "Bluetooth 5.3",
+  "Bluetooth 5.3 · 2.4 GHz": "Bluetooth 5.3 · 2,4 GHz",
+  "Bluetooth 5.3, 3.5 mm": "Bluetooth 5.3, 3,5 mm",
+  "Bluetooth 5.3, NFC": "Bluetooth 5.3, NFC",
+  "Bluetooth 5.3, multipoint": "Bluetooth 5.3, multipunto",
+  "Bluetooth 5.4, lossless over USB-C": "Bluetooth 5.4, sin pérdidas por USB-C",
+  "Bluetooth · 3 devices": "Bluetooth · 3 dispositivos",
+  "Bluetooth, USB-C": "Bluetooth, USB-C",
+  "Bluetooth, Wi-Fi, NFC": "Bluetooth, wifi, NFC",
+  "Bluetooth, three devices": "Bluetooth, tres dispositivos",
+  "Board 40 × 40 cm, king 9 cm": "Tablero 40 × 40 cm, rey de 9 cm",
+  "Box 30 × 22 cm": "Caja de 30 × 22 cm",
+  "Box 35 × 25 cm": "Caja de 35 × 25 cm",
+  "Box 38 × 26 cm": "Caja de 38 × 26 cm",
+  "Box 40 × 30 cm": "Caja de 40 × 30 cm",
+  "Brass and glass": "Latón y vidrio",
+  "Brass, paper and canvas": "Latón, papel y lona",
+  "Bristles": "Cerdas",
+  "Brown velvet plush": "Peluche aterciopelado marrón",
+  "Brushed cotton flannel": "Franela de algodón cepillado",
+  "Brushed cotton flannel.": "Franela de algodón cepillado.",
+  "Brushed cotton fleece": "Polar de algodón cepillado",
+  "Brushed cotton fleece.": "Polar de algodón cepillado.",
+  "Build the colour from the lash line upwards, blending the edges with a clean brush.": "Intensifica el color desde la línea de las pestañas hacia arriba, difuminando los bordes con una brocha limpia.",
+  "Bunny 12 cm, eggs 6 cm": "Conejo de 12 cm, huevos de 6 cm",
+  "Burn for two hours the first time so the wax melts to the edge. Trim the wick to 5 mm before each use.": "La primera vez, déjala encendida dos horas para que la cera se derrita hasta el borde. Recorta la mecha a 5 mm antes de cada uso.",
+  "Burn for two hours the first time; keep the wick trimmed and never leave it burning alone.": "La primera vez, déjala encendida dos horas; mantén la mecha recortada y nunca la dejes ardiendo sin vigilancia.",
+  "Burns for": "Duración de la llama",
+  "Canvas bag 25 × 18 cm": "Bolso de lona 25 × 18 cm",
+  "Canvas, 5 poles, a floor mat and a storage bag.": "Lona, 5 postes, una colchoneta y una bolsa para guardarla.",
+  "Cardioid": "Cardioide",
+  "Carved wood": "Madera tallada",
+  "Cedar pencils with soft, bright leads made from non-toxic pigments.": "Lápices de cedro con minas suaves e intensas hechas con pigmentos no tóxicos.",
+  "Cedarwood": "Madera de cedro",
+  "Ceramides 3%": "Ceramidas 3 %",
+  "Clear": "Transparente",
+  "Coated glass optics in an aluminium tube, on an adjustable aluminium tripod.": "Ópticas de vidrio tratado en un tubo de aluminio, sobre un trípode de aluminio ajustable.",
+  "Coconut oil": "Aceite de coco",
+  "Colloidal oat": "Avena coloidal",
+  "Combination, Oily": "Mixta, grasa",
+  "Concentration": "Concentración",
+  "Contents": "Contenido",
+  "Cotton and cashmere": "Algodón y cachemira",
+  "Cotton and cashmere.": "Algodón y cachemira.",
+  "Cotton canvas and pine poles": "Lona de algodón y postes de pino",
+  "Cotton canvas in a grey pattern on five pine poles, with a padded floor mat.": "Lona de algodón con estampado gris sobre cinco postes de pino, con colchoneta acolchada.",
+  "Cotton canvas, soft sole": "Lona de algodón, suela blanda",
+  "Cotton canvas, soft sole.": "Lona de algodón, suela blanda.",
+  "Cotton jersey": "Jersey de algodón",
+  "Cotton jersey.": "Jersey de algodón.",
+  "Cotton knit": "Punto de algodón",
+  "Cotton knit.": "Punto de algodón.",
+  "Cotton muslin": "Muselina de algodón",
+  "Cotton muslin.": "Muselina de algodón.",
+  "Cotton poplin": "Popelina de algodón",
+  "Cotton poplin.": "Popelina de algodón.",
+  "Cotton velvet, quilted lining": "Terciopelo de algodón, forro acolchado",
+  "Cotton velvet, quilted lining.": "Terciopelo de algodón, forro acolchado.",
+  "Cotton with a little stretch": "Algodón con un poco de elasticidad",
+  "Cotton with a little stretch.": "Algodón con un poco de elasticidad.",
+  "Cotton with a tulle skirt": "Algodón con falda de tul",
+  "Cotton with a tulle skirt.": "Algodón con falda de tul.",
+  "Coverage": "Cobertura",
+  "Dab it on the lips with a fingertip, then tap what is left on the cheeks and blend upwards.": "Aplícalo en los labios con la yema del dedo, luego da toques con el resto en las mejillas y difumina hacia arriba.",
+  "Damaged": "Dañado",
+  "Dead Sea salt": "Sal del mar Muerto",
+  "Dewy": "Luminoso",
+  "Dice 16 mm": "Dados de 16 mm",
+  "DisplayPort, 2 × HDMI": "DisplayPort, 2 × HDMI",
+  "Dissolve two handfuls in a warm bath and soak for 20 minutes.": "Disuelve dos puñados en un baño tibio y relájate 20 minutos.",
+  "Draw short strokes along the lash line from the inner corner, then join them. Lift the end for a wing.": "Traza líneas cortas a lo largo de las pestañas desde el lagrimal y luego únelas. Alarga el extremo para un delineado alado.",
+  "Drop the bath bomb in a warm bath and soak while it fizzes.": "Echa la bomba en un baño tibio y relájate mientras burbujea.",
+  "Dry and frizzy": "Seco y con frizz",
+  "Dry oil": "Aceite seco",
+  "Dry, Combination, Oily": "Seca, mixta, grasa",
+  "Dry, Combination, Sensitive": "Seca, mixta, sensible",
+  "Dry, Sensitive": "Seca, sensible",
+  "Dual-band GPS, Bluetooth": "GPS de doble banda, Bluetooth",
+  "Dust gently; spot clean the lambs.": "Quita el polvo con suavidad; limpia las manchas de los corderitos.",
+  "Eau de parfum": "Eau de parfum",
+  "Embroidered eyes and nose, no small parts that come off. Suitable from birth.": "Ojos y nariz bordados, sin piezas pequeñas que se suelten. Apto desde el nacimiento.",
+  "Every morning, after cleansing, press 3 drops into the face and neck. Follow with your moisturiser and a sunscreen.": "Cada mañana, después de limpiar, aplica 3 gotas en rostro y cuello. Sigue con tu hidratante y un protector solar.",
+  "Every morning, as the last step, apply two finger lengths to the face and neck. Apply again every two hours in the sun.": "Cada mañana, como último paso, aplica dos dedos de producto en rostro y cuello. Reaplica cada dos horas al sol.",
+  "Faux fur, non-slip sole": "Pelo sintético, suela antideslizante",
+  "Faux fur, non-slip sole.": "Pelo sintético, suela antideslizante.",
+  "Finish": "Acabado",
+  "Fits the Veyra X3 and X3 Pro": "Compatible con Veyra X3 y X3 Pro",
+  "Fitted waist, full skirt": "Cintura entallada, falda amplia",
+  "Food-grade ABS plastic bricks in 12 colours, compatible with the leading brick systems.": "Bloques de plástico ABS de grado alimentario en 12 colores, compatibles con las principales marcas de bloques.",
+  "Food-grade ABS plastic bricks in sea blues, compatible with the leading brick systems.": "Bloques de plástico ABS de grado alimentario en azules marinos, compatibles con las principales marcas de bloques.",
+  "From birth": "Desde el nacimiento",
+  "Fuse beads in 24 colours, four pegboards and ironing paper.": "Cuentas para planchar en 24 colores, cuatro bases perforadas y papel de planchado.",
+  "GPS, Bluetooth 5.3": "GPS, Bluetooth 5.3",
+  "Gel cream": "Gel-crema",
+  "Gel serum": "Gel-sérum",
+  "Ghaima crib mobile, Lulu bear, a rolling bead maze and a card in your words.": "Móvil de cuna Ghaima, oso Lulu, un laberinto de cuentas y una tarjeta con tus palabras.",
+  "Glide it over the lips whenever they feel dry, and before bed.": "Pásalo por los labios cuando los sientas secos y antes de dormir.",
+  "Glitter upper, rubber sole": "Parte superior con brillantina, suela de goma",
+  "Glitter upper, rubber sole.": "Parte superior con brillantina, suela de goma.",
+  "Gloss": "Brillo",
+  "Green tea": "Té verde",
+  "Hand wash cold or machine wash on a gentle cycle in a laundry bag; dry flat.": "Lava a mano en frío o en lavadora en ciclo delicado dentro de una bolsa; seca en plano.",
+  "Hand wash cold or on the wool cycle. Dry flat and never hang; no bleach.": "Lava a mano en frío o en ciclo de lana. Seca en plano y nunca colgado; sin lejía.",
+  "Hand-carved pieces in two woods on a folding wooden board.": "Piezas talladas a mano en dos maderas sobre un tablero de madera plegable.",
+  "Hand-knitted merino lambs on a beech frame.": "Corderitos de lana merino tejidos a mano sobre un marco de haya.",
+  "Hand-stitched leather panels around a soft bladder.": "Paneles de cuero cosidos a mano alrededor de una cámara blanda.",
+  "Handle": "Asa",
+  "Hangs 60 cm": "Cuelga 60 cm",
+  "Integrated Arc graphics": "Gráfica Arc integrada",
+  "Integrated graphics": "Gráfica integrada",
+  "Integrated, 10 cores": "Integrada, 10 núcleos",
+  "Invisible": "Invisible",
+  "K9 · 16 cores": "K9 · 16 núcleos",
+  "K9 · 16 cores, up to 5.6 GHz": "K9 · 16 núcleos, hasta 5,6 GHz",
+  "Kaira K5, 6 nm": "Kaira K5, 6 nm",
+  "Kaira OS 4": "Kaira OS 4",
+  "Keep away from heat and damp; wipe the strings after playing.": "Mantener lejos del calor y la humedad; limpia las cuerdas después de tocar.",
+  "Keep the lens caps on; clean the lens with the cloth provided.": "Deja puestas las tapas del lente; límpialo con el paño incluido.",
+  "Key ingredient": "Ingrediente principal",
+  "Knitted wool and felt": "Lana tejida y fieltro",
+  "Knitted wool body, felt patches and wooden buttons sewn on firmly.": "Cuerpo de lana tejida, parches de fieltro y botones de madera bien cosidos.",
+  "Lather a little on wet skin with your fingers or a brush, shave with the grain and rinse with cool water.": "Haz un poco de espuma sobre la piel mojada con los dedos o una brocha, afeita a favor del pelo y enjuaga con agua fría.",
+  "Lather in wet hands or on a sponge, wash and rinse.": "Haz espuma en las manos mojadas o en una esponja, lava y enjuaga.",
+  "Lather in wet hands, wash and rinse. Keep it on a draining dish.": "Haz espuma en las manos mojadas, lava y enjuaga. Guárdalo en una jabonera con drenaje.",
+  "Lather the bar between wet hands, massage the lather over the face for 30 seconds and rinse. Let the bar dry between uses.": "Haz espuma con la barra entre las manos mojadas, masajea el rostro durante 30 segundos y enjuaga. Deja secar la barra entre usos.",
+  "Lavender oil": "Aceite de lavanda",
+  "Light serum": "Sérum ligero",
+  "Light the tip, let it flame for a few seconds, then blow it out. Burn in a holder, away from what can catch fire.": "Enciende la punta, deja que arda unos segundos y apaga la llama. Quémalo en un soporte, lejos de todo lo inflamable.",
+  "Lime wood blocks with arches and windows, painted with water-based colours.": "Bloques de madera de tilo con arcos y ventanas, pintados con colores al agua.",
+  "Line the lips from the centre outwards, then fill in. Blot once for a softer look.": "Delinea los labios del centro hacia fuera y rellena. Retira el exceso una vez para un efecto más suave.",
+  "Long, with a belt": "Largo, con cinturón",
+  "Long-pile plush": "Peluche de pelo largo",
+  "Long-pile plush and a soft fibre filling, weighted lightly at the feet so it sits up.": "Peluche de pelo largo y relleno de fibra suave, con algo de peso en los pies para que se quede sentado.",
+  "Loose and twirly": "Suelto y con vuelo",
+  "Lumen L1": "Lumen L1",
+  "Lumen L1, 5 nm": "Lumen L1, 5 nm",
+  "Lumen L2, 4 nm": "Lumen L2, 4 nm",
+  "Lumen L3, 3 nm": "Lumen L3, 3 nm",
+  "Lumen OS 14": "Lumen OS 14",
+  "Lumora TV OS": "Lumora TV OS",
+  "Lumora α8 processor": "Procesador Lumora α8",
+  "Machine wash at 30°C with the zip closed. Hang to dry; do not iron.": "Lava en lavadora a 30 °C con el cierre cerrado. Seca colgado; no planches.",
+  "Machine wash at 30°C, inside out, with similar colours. Dry flat in the shade; iron on low.": "Lava en lavadora a 30 °C, del revés, con colores similares. Seca en plano a la sombra; plancha a baja temperatura.",
+  "Mahogany and nylon strings": "Caoba y cuerdas de nailon",
+  "Massage the shampoo into wet hair and rinse; smooth the conditioner over the lengths, leave it for two minutes and rinse.": "Masajea el champú en el cabello mojado y enjuaga; extiende el acondicionador de medios a puntas, deja actuar dos minutos y enjuaga.",
+  "Matte": "Mate",
+  "Matte and satin": "Mate y satinado",
+  "Matte and shimmer": "Mate y brillante",
+  "Matte black": "Negro mate",
+  "Mawj building set, little architect tower and a card in your words.": "Set de construcción Mawj, torre del pequeño arquitecto y una tarjeta con tus palabras.",
+  "Medium, buildable": "Media, modulable",
+  "Merino wool and beech": "Lana merino y haya",
+  "Merino wool, cotton flannel": "Lana merino, franela de algodón",
+  "Merino wool, cotton flannel.": "Lana merino, franela de algodón.",
+  "Micro-ATX": "Micro-ATX",
+  "Mohair-look plush and wool": "Peluche efecto mohair y lana",
+  "Morning and night, after your serum, smooth it over the face. On very dry areas, add a second layer at night.": "Mañana y noche, después del sérum, extiende sobre el rostro. En las zonas muy secas, aplica una segunda capa por la noche.",
+  "Morning and night, smooth 2 to 3 drops over the face before your creams. Use it with vitamin C on different nights.": "Mañana y noche, extiende 2 o 3 gotas sobre el rostro antes de las cremas. Úsalo en noches distintas a las de la vitamina C.",
+  "Morning and night, smooth 3 drops over damp skin, then seal it in with your moisturiser.": "Mañana y noche, extiende 3 gotas sobre la piel húmeda y séllalas con tu hidratante.",
+  "Morning and night, smooth a pea-sized amount over the face after your serum.": "Mañana y noche, extiende una porción del tamaño de un guisante sobre el rostro después del sérum.",
+  "Morning and night, warm a pea-sized amount between your fingers and press it into the face and neck.": "Mañana y noche, calienta entre los dedos una porción del tamaño de un guisante y presiónala sobre rostro y cuello.",
+  "N3 · 6 cores, up to 4.4 GHz": "N3 · 6 núcleos, hasta 4,4 GHz",
+  "N5 · 8 cores": "N5 · 8 núcleos",
+  "N5 · 8 cores, up to 4.6 GHz": "N5 · 8 núcleos, hasta 4,6 GHz",
+  "N5 · 8 cores, up to 4.9 GHz": "N5 · 8 núcleos, hasta 4,9 GHz",
+  "N7 · 12 cores": "N7 · 12 núcleos",
+  "N7 · 12 cores, up to 4.8 GHz": "N7 · 12 núcleos, hasta 4,8 GHz",
+  "N7 · 12 cores, up to 5.0 GHz": "N7 · 12 núcleos, hasta 5,0 GHz",
+  "N9 · 16 cores, up to 5.4 GHz": "N9 · 16 núcleos, hasta 5,4 GHz",
+  "Natural and painted wood": "Madera natural y pintada",
+  "Natural lime wood, sanded smooth and dipped in water-based colours.": "Madera de tilo natural, lijada y bañada en colores al agua.",
+  "Natural straw, cotton band": "Paja natural, cinta de algodón",
+  "Natural straw, cotton band.": "Paja natural, cinta de algodón.",
+  "Natural wood": "Madera natural",
+  "Niacinamide 10%": "Niacinamida 10 %",
+  "None needed": "No necesita",
+  "Octa-core, 4 nm": "Ocho núcleos, 4 nm",
+  "Octa-core, 6 nm": "Ocho núcleos, 6 nm",
+  "Oil": "Aceite",
+  "Oily, Combination": "Grasa, mixta",
+  "Olive oil": "Aceite de oliva",
+  "On clean nails, apply two thin coats and let each dry for two minutes. Finish with a top coat.": "Sobre las uñas limpias, aplica dos capas finas y deja secar cada una dos minutos. Termina con un top coat.",
+  "On dry skin, massage a scoop over the face and eyes, add a little water to turn it milky, then rinse.": "Sobre la piel seca, masajea una porción en rostro y ojos, añade un poco de agua hasta que se vuelva lechoso y enjuaga.",
+  "Open 48 × 38 cm": "Abierto: 48 × 38 cm",
+  "Orbit Core 5, 6 nm": "Orbit Core 5, 6 nm",
+  "Orbit Core 6": "Orbit Core 6",
+  "Orbit Core 6, 5 nm": "Orbit Core 6, 5 nm",
+  "Orbit Core 7, 4 nm": "Orbit Core 7, 4 nm",
+  "Orbit Core 8, 4 nm": "Orbit Core 8, 4 nm",
+  "Orbit UI 5": "Orbit UI 5",
+  "Organic Pima cotton": "Algodón Pima orgánico",
+  "Organic Pima cotton. Grown without pesticides and dyed with dyes kind to a baby's skin.": "Algodón Pima orgánico. Cultivado sin pesticidas y teñido con tintes suaves con la piel del bebé.",
+  "Organic cotton and linen": "Algodón orgánico y lino",
+  "Organic cotton and linen outside, a soft recycled fibre filling inside. Hand-finished scarf.": "Algodón orgánico y lino por fuera, relleno suave de fibra reciclada por dentro. Bufanda rematada a mano.",
+  "Organic cotton knit": "Punto de algodón orgánico",
+  "Organic cotton knit. Grown without pesticides and dyed with dyes kind to a baby's skin.": "Punto de algodón orgánico. Cultivado sin pesticidas y teñido con tintes suaves con la piel del bebé.",
+  "Organic cotton pieces": "Piezas de algodón orgánico",
+  "Organic cotton pieces. Grown without pesticides and dyed with dyes kind to a baby's skin.": "Piezas de algodón orgánico. Cultivado sin pesticidas y teñido con tintes suaves con la piel del bebé.",
+  "Organic cotton rib": "Canalé de algodón orgánico",
+  "Organic cotton rib. Grown without pesticides and dyed with dyes kind to a baby's skin.": "Canalé de algodón orgánico. Cultivado sin pesticidas y teñido con tintes suaves con la piel del bebé.",
+  "Organic cotton. Grown without pesticides and dyed with dyes kind to a baby's skin.": "Algodón orgánico. Cultivado sin pesticidas y teñido con tintes suaves con la piel del bebé.",
+  "Oud, sandalwood": "Oud, sándalo",
+  "PCIe 4.0 · 3 × DisplayPort, HDMI": "PCIe 4.0 · 3 × DisplayPort, HDMI",
+  "Painted beech": "Haya pintada",
+  "Paper, brass and canvas": "Papel, latón y lona",
+  "Part the hair and apply a dropper along the parts, then massage it in. Don't rinse.": "Separa el cabello, aplica un gotero en las rayas y masajea. No enjuagues.",
+  "Pima cotton": "Algodón Pima",
+  "Pima cotton.": "Algodón Pima.",
+  "Plastic beads and pegboards": "Cuentas de plástico y bases perforadas",
+  "Plush with a cotton knit jumper": "Peluche con suéter de punto de algodón",
+  "Plush with a cotton knit jumper.": "Peluche con suéter de punto de algodón.",
+  "Press the sponge into the cushion and tap it over the face from the centre outwards. Add a second layer where you need more cover.": "Presiona la esponja en el cushion y da toques sobre el rostro del centro hacia fuera. Añade una segunda capa donde necesites más cobertura.",
+  "Printed paper on a metal stand": "Papel impreso sobre base de metal",
+  "Protection": "Protección",
+  "Regular": "Regular",
+  "Relaxed, adjustable straps": "Holgado, tirantes ajustables",
+  "Relaxed, room to grow": "Holgado, con espacio para crecer",
+  "Resin dice and a cotton bag": "Dados de resina y una bolsa de algodón",
+  "Retinol 0.3%": "Retinol 0,3 %",
+  "Rich cream": "Crema rica",
+  "Ripstop nylon and fibreglass": "Nailon ripstop y fibra de vidrio",
+  "Ripstop nylon sail, fibreglass rods and a 30 m line on a winder.": "Vela de nailon ripstop, varillas de fibra de vidrio e hilo de 30 m en carrete.",
+  "Room for a sweater underneath": "Con espacio para un suéter debajo",
+  "Rose, peony, white musk": "Rosa, peonía, almizcle blanco",
+  "Rose, pink pepper, amber": "Rosa, pimienta rosa, ámbar",
+  "Rosehip oil": "Aceite de rosa mosqueta",
+  "Rosemary and niacinamide": "Romero y niacinamida",
+  "Rub 3 drops between your palms and work them through the beard to the skin.": "Frota 3 gotas entre las palmas y repártelas por la barba hasta la piel.",
+  "Satin": "Satinado",
+  "Scent": "Aroma",
+  "Seat 45 cm high": "Asiento a 45 cm de altura",
+  "Sheer": "Translúcido",
+  "Size 3, 58 cm around": "Talla 3, 58 cm de contorno",
+  "Smile, sweep the colour over the apples of the cheeks and blend up towards the temples.": "Sonríe, extiende el color en los pómulos y difumina hacia las sienes.",
+  "Smooth resin dice and a cotton bag to keep them.": "Dados de resina pulida y una bolsa de algodón para guardarlos.",
+  "Snug": "Ceñido",
+  "Snug, footed": "Ceñido, con pies",
+  "Soap-free bar": "Barra sin jabón",
+  "Soft and roomy": "Suave y amplio",
+  "Soft matte": "Mate suave",
+  "Soft merino wool": "Lana merino suave",
+  "Soft merino wool.": "Lana merino suave.",
+  "Soft plush": "Peluche suave",
+  "Soft plush outside, a hypoallergenic fibre filling inside, a satin bow sewn on.": "Peluche suave por fuera, relleno de fibra hipoalergénica por dentro, con lazo de raso cosido.",
+  "Soft synthetic": "Sintéticas suaves",
+  "Soft washed denim": "Mezclilla suave lavada",
+  "Soft washed denim.": "Mezclilla suave lavada.",
+  "Solid beech eggs and a painted bunny, finished with beeswax.": "Huevos de haya maciza y un conejo pintado, acabados con cera de abeja.",
+  "Solid beech from sustainably managed forests, painted with water-based colours.": "Haya maciza de bosques gestionados de forma sostenible, pintada con colores al agua.",
+  "Spot clean the canvas; the floor mat's cover is machine washable.": "Limpia las manchas de la lona; la funda de la colchoneta se lava en lavadora.",
+  "Spot clean with a damp cloth.": "Limpia las manchas con un paño húmedo.",
+  "Spray on the pulse points; a mist on the hair lasts longer.": "Aplica en los puntos de pulso; un poco en el cabello dura más.",
+  "Spray on the wrists and the neck from 15 cm away. Don't rub it in: let it settle on the skin.": "Pulveriza en muñecas y cuello desde 15 cm. No frotes: deja que se asiente en la piel.",
+  "Squalane 100%": "Escualano 100 %",
+  "Stamps 3 cm": "Sellos de 3 cm",
+  "Start two nights a week, then every other night: 3 drops on dry skin, then your moisturiser. Always wear a sunscreen the next morning.": "Empieza dos noches por semana y luego noche sí, noche no: 3 gotas sobre la piel seca y después tu hidratante. Usa siempre protector solar a la mañana siguiente.",
+  "Steel and rubber": "Acero y caucho",
+  "Steps": "Pasos",
+  "Stitched leather": "Cuero cosido",
+  "Stretch cotton denim": "Mezclilla de algodón elástica",
+  "Stretch cotton denim.": "Mezclilla de algodón elástica.",
+  "Surface wash with a damp cloth and mild soap; dry in the air.": "Limpia la superficie con un paño húmedo y jabón suave; seca al aire.",
+  "Sweep a matte shade over the lid, deepen the crease with a darker one and tap a shimmer on the centre of the lid.": "Aplica un tono mate en el párpado, profundiza el pliegue con uno más oscuro y da toques de brillo en el centro.",
+  "Swirl it in powder, tap off the excess and buff in small circles. Wash it once a week with a gentle shampoo and let it dry flat.": "Gírala en el polvo, sacude el exceso y aplica en círculos pequeños. Lávala una vez por semana con un champú suave y déjala secar en plano.",
+  "Tested to EN 71 and ASTM F963 for children's toys. Water-based, non-toxic paints and smooth, rounded edges.": "Probado según EN 71 y ASTM F963 para juguetes. Pinturas al agua, no tóxicas, y bordes lisos y redondeados.",
+  "Tested to EN 71 and ASTM F963 for children's toys. Water-based, non-toxic paints and smooth, rounded edges. Warning: not suitable for children under 3 years. Small parts: choking hazard. Adult supervision recommended.": "Probado según EN 71 y ASTM F963 para juguetes. Pinturas al agua, no tóxicas, y bordes lisos y redondeados. Advertencia: no apto para menores de 3 años. Piezas pequeñas: peligro de asfixia. Se recomienda la supervisión de un adulto.",
+  "Tested to EN 71 and ASTM F963. Free of BPA and phthalates. Warning: not suitable for children under 3 years. Small parts: choking hazard. Adult supervision recommended.": "Probado según EN 71 y ASTM F963. Sin BPA ni ftalatos. Advertencia: no apto para menores de 3 años. Piezas pequeñas: peligro de asfixia. Se recomienda la supervisión de un adulto.",
+  "Tested to EN 71 and free of lead and heavy metals.": "Probado según EN 71, sin plomo ni metales pesados.",
+  "Tested to EN 71 for children's toys.": "Probado según EN 71 para juguetes.",
+  "Tested to EN 71 for children's toys. Embroidered eyes and nose, no buttons or small parts: safe from birth.": "Probado según EN 71 para juguetes. Ojos y nariz bordados, sin botones ni piezas pequeñas: seguro desde el nacimiento.",
+  "Tested to EN 71 for children's toys. Warning: not suitable for children under 3 years. Small parts: choking hazard. Adult supervision recommended.": "Probado según EN 71 para juguetes. Advertencia: no apto para menores de 3 años. Piezas pequeñas: peligro de asfixia. Se recomienda la supervisión de un adulto.",
+  "Tested to EN 71. Always ride with a helmet and an adult nearby.": "Probado según EN 71. Usa siempre casco y con un adulto cerca.",
+  "Tested to EN 71. Fabric meets the flammability standard for toys.": "Probado según EN 71. La tela cumple la norma de inflamabilidad para juguetes.",
+  "Tested to EN 71. Fly away from power lines and roads, with an adult.": "Probado según EN 71. Vuela lejos de cables eléctricos y carreteras, con un adulto.",
+  "Tested to EN 71. Hang out of the baby's reach; remove when the baby can sit up.": "Probado según EN 71. Cuelga fuera del alcance del bebé; retíralo cuando el bebé ya pueda sentarse.",
+  "Tested to EN 71. Never look at the sun through it.": "Probado según EN 71. Nunca mires al sol a través de él.",
+  "Tested to EN 71. Plant-based, washable inks. Warning: not suitable for children under 3 years. Small parts: choking hazard. Adult supervision recommended.": "Probado según EN 71. Tintas vegetales y lavables. Advertencia: no apto para menores de 3 años. Piezas pequeñas: peligro de asfixia. Se recomienda la supervisión de un adulto.",
+  "Tested to EN 71. The bubble mix is non-toxic; keep out of eyes and mouth.": "Probado según EN 71. La mezcla para burbujas no es tóxica; evita el contacto con ojos y boca.",
+  "Tested to EN 71. Warning: not suitable for children under 3 years. Small parts: choking hazard. Adult supervision recommended.": "Probado según EN 71. Advertencia: no apto para menores de 3 años. Piezas pequeñas: peligro de asfixia. Se recomienda la supervisión de un adulto.",
+  "Texture": "Textura",
+  "The Atlas globe, the brass compass and the field notebook in a white gift box.": "El globo terráqueo Atlas, la brújula de latón y el cuaderno de campo en una caja de regalo blanca.",
+  "The Mawj building set, the architect tower and a black gift box with a gold ribbon.": "El set de construcción Mawj, la torre de arquitecto y una caja de regalo negra con lazo dorado.",
+  "The crib mobile, the Lulu bear, the bead maze and a kraft gift box with a card.": "El móvil de cuna, el oso Lulu, el laberinto de cuentas y una caja de regalo kraft con tarjeta.",
+  "The merino sweater and the check flannel shirt.": "El suéter de merino y la camisa de franela a cuadros.",
+  "The padded check jacket, the pom-pom beanie and the denim overalls.": "La chaqueta acolchada a cuadros, el gorro con pompón y el overol de mezclilla.",
+  "The tiered cotton dress and a pair of striped tights.": "El vestido de algodón con volantes y un par de medias a rayas.",
+  "The white party dress and a satin hair bow.": "El vestido blanco de fiesta y un lazo de raso para el pelo.",
+  "Three pairs of socks.": "Tres pares de calcetines.",
+  "Tower up to 45 cm": "Torre de hasta 45 cm",
+  "True to size": "Talla fiel",
+  "Two 48 MP cameras, 4K HDR": "Dos cámaras de 48 MP, 4K HDR",
+  "Two muslin swaddles.": "Dos arrullos de muselina.",
+  "Two pairs of tights.": "Dos pares de medias.",
+  "USB-A and USB-C": "USB-A y USB-C",
+  "USB-C 10 Gbps": "USB-C 10 Gbps",
+  "USB-C 96 W, DisplayPort, HDMI": "USB-C 96 W, DisplayPort, HDMI",
+  "USB-C and 2.4 GHz": "USB-C y 2,4 GHz",
+  "USB-C and wireless": "USB-C e inalámbrico",
+  "USB-C front port, 2 fans": "Puerto USB-C frontal, 2 ventiladores",
+  "USB-C front port, 3 fans": "Puerto USB-C frontal, 3 ventiladores",
+  "USB-C in": "Entrada USB-C",
+  "USB-C · 7.1 sound": "USB-C · sonido 7.1",
+  "USB-C · Bluetooth": "USB-C · Bluetooth",
+  "USB-C · wireless 2.4 GHz": "USB-C · inalámbrico 2,4 GHz",
+  "USB-C, 10 min for 5 h": "USB-C, 10 min dan 5 h",
+  "USB-C, 10 min for 5 hours": "USB-C, 10 min dan 5 horas",
+  "USB-C, wireless": "USB-C, inalámbrica",
+  "Up to 12 cm tall": "Hasta 12 cm de alto",
+  "Up to 15 hours": "Hasta 15 horas",
+  "Up to 18 hours": "Hasta 18 horas",
+  "Up to 2 days": "Hasta 2 días",
+  "Up to 2.5 hours": "Hasta 2,5 horas",
+  "Up to 20 hours": "Hasta 20 horas",
+  "Up to 22 hours": "Hasta 22 horas",
+  "Up to 250 W": "Hasta 250 W",
+  "Up to 3 days": "Hasta 3 días",
+  "Up to 3 months": "Hasta 3 meses",
+  "Up to 30 hours": "Hasta 30 horas",
+  "Up to 30 hours each": "Hasta 30 horas cada uno",
+  "Up to 34 minutes": "Hasta 34 minutos",
+  "Up to 40 hours": "Hasta 40 horas",
+  "Up to 46 minutes": "Hasta 46 minutos",
+  "Up to 50 hours": "Hasta 50 horas",
+  "Up to 580 shots": "Hasta 580 fotos",
+  "Up to 70 days": "Hasta 70 días",
+  "Up to 80 hours": "Hasta 80 horas",
+  "Use the flat brush for foundation, the round one for powder, the angled one for blush and the small one for the eyes. Wash them weekly.": "Usa la brocha plana para la base, la redonda para el polvo, la angulada para el rubor y la pequeña para los ojos. Lávalas cada semana.",
+  "Use the lightest shade under the brow, the middle shades on the lid and the deepest along the lash line.": "Usa el tono más claro bajo la ceja, los medios en el párpado y el más oscuro junto a las pestañas.",
+  "Vello OS 4": "Vello OS 4",
+  "Velvet plush outside, fibre filling inside, a red ribbon bow stitched in place.": "Peluche aterciopelado por fuera, relleno de fibra por dentro, con un lazo rojo cosido.",
+  "Veyra OS 6": "Veyra OS 6",
+  "Veyra V6": "Veyra V6",
+  "Veyra V8": "Veyra V8",
+  "Veyra V8, 4 nm": "Veyra V8, 4 nm",
+  "Veyra V9, 3 nm": "Veyra V9, 3 nm",
+  "Volume": "Volumen",
+  "Walnut wood": "Madera de nogal",
+  "Wands 45 cm": "Varitas de 45 cm",
+  "Warm 2 drops between your palms and press them into the face as the last step at night, or mix one drop into your cream.": "Calienta 2 gotas entre las palmas y presiónalas sobre el rostro como último paso de la noche, o mezcla una gota en tu crema.",
+  "Warm 2 drops in your palms and smooth them over the lengths of damp or dry hair.": "Calienta 2 gotas en las palmas y extiéndelas por medios y puntas, con el cabello húmedo o seco.",
+  "Warm the stones in hot water, oil the skin and glide them in long strokes. Light the candle for the scent.": "Calienta las piedras en agua caliente, aplica aceite en la piel y deslízalas con pasadas largas. Enciende la vela para perfumar el ambiente.",
+  "Wash in warm soapy water in a laundry bag; dry in the air.": "Lava en agua tibia con jabón dentro de una bolsa; seca al aire.",
+  "Water-light serum": "Sérum ultraligero",
+  "Waterproof shell, cotton lining": "Exterior impermeable, forro de algodón",
+  "Waterproof shell, cotton lining.": "Exterior impermeable, forro de algodón.",
+  "Wi-Fi 7, 2.5 Gb Ethernet, 4 × M.2": "Wi-Fi 7, Ethernet 2,5 Gb, 4 × M.2",
+  "Wi-Fi, Bluetooth, USB-C": "Wifi, Bluetooth, USB-C",
+  "Wi-Fi, the Hausen app": "Wifi, con la app Hausen",
+  "Windows 11": "Windows 11",
+  "Windows 11 Pro": "Windows 11 Pro",
+  "Wipe clean with a damp cloth and let them dry away from heat.": "Limpia con un paño húmedo y deja secar lejos del calor.",
+  "Wipe clean with a damp cloth; do not soak in water.": "Limpia con un paño húmedo; no lo sumerjas en agua.",
+  "Wipe clean; keep indoors when it rains.": "Limpia con un paño; guárdalo dentro cuando llueva.",
+  "Wireless · 6-month battery": "Inalámbrico · batería de 6 meses",
+  "Wireless · USB-C": "Inalámbrico · USB-C",
+  "Wood": "Madera",
+  "Wood and cotton rope": "Madera y cuerda de algodón",
+  "Wood and pigment": "Madera y pigmento",
+  "Wood and steel wire": "Madera y alambre de acero",
+  "Wooden wands with cotton rope, a tray and a concentrate for 2 litres of bubble mix.": "Varitas de madera con cuerda de algodón, una bandeja y concentrado para 2 litros de mezcla para burbujas.",
+  "Wool and cotton": "Lana y algodón",
+  "Wool and cotton.": "Lana y algodón.",
+  "Wool blend": "Mezcla de lana",
+  "Wool blend knits": "Punto en mezcla de lana",
+  "Wool blend knits.": "Punto en mezcla de lana.",
+  "Wool blend, cotton denim": "Mezcla de lana, mezclilla de algodón",
+  "Wool blend, cotton denim.": "Mezcla de lana, mezclilla de algodón.",
+  "Wool blend, fleece lining": "Mezcla de lana, forro polar",
+  "Wool blend, fleece lining.": "Mezcla de lana, forro polar.",
+  "Wool blend.": "Mezcla de lana.",
+  "Wool, plush and wood": "Lana, peluche y madera",
+  "Wool-blend check, padded lining": "Cuadros en mezcla de lana, forro acolchado",
+  "Wool-blend check, padded lining.": "Cuadros en mezcla de lana, forro acolchado.",
+  "Z3, 3 nm": "Z3, 3 nm",
+  "ZenOS 5": "ZenOS 5",
+  "Zenta OS 3": "Zenta OS 3",
+  "Zenta Z7, 6 nm": "Zenta Z7, 6 nm",
+  "eSIM, Bluetooth, Wi-Fi, NFC": "eSIM, Bluetooth, wifi, NFC"
+ },
+ "categories": {
+  "Kitchen": "Cocina",
+  "Storage": "Almacenamiento",
+  "Memory": "Memoria",
+  "Office": "Oficina",
+  "Gift sets": "Sets de regalo",
+  "Bedroom": "Dormitorio",
+  "Outdoor": "Exterior",
+  "Sofas": "Sofás",
+  "Armchairs": "Sillones",
+  "Coffee & side tables": "Mesas de centro y auxiliares",
+  "TV units": "Muebles de TV",
+  "Beds": "Camas",
+  "Wardrobes": "Armarios",
+  "Nightstands": "Mesillas de noche",
+  "Dining tables": "Mesas de comedor",
+  "Desks": "Escritorios",
+  "Office chairs": "Sillas de oficina",
+  "Outdoor dining": "Comedor de exterior",
+  "Living room": "Salón",
+  "Dining room": "Comedor",
+  "Reading corner": "Rincón de lectura",
+  "Plants & terrariums": "Plantas y terrarios",
+  "Gifts": "Regalos",
+  "Accessories": "Accesorios",
+  "Abayas": "Abayas",
+  "Coats": "Abrigos",
+  "Denim": "Denim",
+  "Bags": "Bolsos",
+  "Sneakers": "Zapatillas",
+  "Dry": "Seca",
+  "Combination": "Mixta",
+  "Oily": "Grasa",
+  "Sensitive": "Sensible",
+  "Bath salts": "Sales de baño",
+  "Scented candles": "Velas aromáticas",
+  "Lips": "Labios",
+  "Women's perfume": "Perfumes de mujer",
+  "Routines": "Rutinas",
+  "Serums": "Sérums",
+  "Moisturisers": "Hidratantes",
+  "Sunscreen": "Protección solar",
+  "Cleansers": "Limpiadores",
+  "Rosé Lab": "Rosé Lab",
+  "Noor Skin": "Noor Skin",
+  "Vela": "Vela",
+  "Maison Aura": "Maison Aura",
+  "Naqa Lab": "Naqa Lab",
+  "Pure Formula": "Pure Formula",
+  "By age": "Por edad",
+  "Girls": "Niñas",
+  "Boys": "Niños",
+  "Baby & newborn": "Bebé y recién nacido",
+  "Shoes": "Calzado",
+  "Newborn gifts": "Regalos para recién nacidos",
+  "0–12 months": "0–12 meses",
+  "1–2 years": "1–2 años",
+  "3–5 years": "3–5 años",
+  "6–8 years": "6–8 años",
+  "9+ years": "9 años o más",
+  "Birthday gifts": "Regalos de cumpleaños",
+  "Play tents": "Tiendas de juego",
+  "Astronomy": "Astronomía",
+  "Geography": "Geografía",
+  "Ramadan": "Ramadán",
+  "New year": "Año nuevo",
+  "Dresses": "Vestidos",
+  "Coats & jackets": "Abrigos y chaquetas",
+  "Tops & knitwear": "Tops y punto",
+  "Cotton yarn": "Hilo de algodón",
+  "Merino & wool": "Merino y lana",
+  "Raffia": "Rafia",
+  "Workshops": "Talleres",
+  "Kits": "Kits",
+  "Hooks & tools": "Ganchillos y accesorios",
+  "Wooden toys": "Juguetes de madera",
+  "Building": "Construcción",
+  "Plush": "Peluches",
+  "Arts & music": "Arte y música",
+  "Puzzles & games": "Puzles y juegos",
+  "Baby & toddler": "Bebés y niños pequeños",
+  "Letters & numbers": "Letras y números",
+  "Phones": "Teléfonos",
+  "Audio": "Audio",
+  "Watches": "Relojes",
+  "Gaming": "Gaming",
+  "Drones": "Drones",
+  "Workstations": "Estaciones de trabajo",
+  "Certified used": "Usados certificados",
+  "Headphones": "Auriculares",
+  "Controllers": "Controles",
+  "Arcade sticks": "Palancas arcade",
+  "Brands": "Marcas",
+  "Skincare": "Cuidado de la piel",
+  "Face oils": "Aceites faciales",
+  "Makeup": "Maquillaje",
+  "Face": "Rostro",
+  "Eyes": "Ojos",
+  "Nails": "Uñas",
+  "Brushes & tools": "Brochas y accesorios",
+  "Fragrance": "Fragancias",
+  "Oud & incense": "Oud e incienso",
+  "Body & bath": "Cuerpo y baño",
+  "Natural soap": "Jabón natural",
+  "Spa rituals": "Rituales de spa",
+  "Hair": "Cabello",
+  "Hair care": "Cuidado del cabello",
+  "Hair oils": "Aceites capilares",
+  "Beard care": "Cuidado de la barba",
+  "Gifts & sets": "Regalos y sets",
+  "Makeup sets": "Sets de maquillaje",
+  "Skin type": "Tipo de piel",
+  "Midi dresses": "Vestidos midi",
+  "Maxi dresses": "Vestidos largos",
+  "Mini dresses": "Vestidos cortos",
+  "Classic abayas": "Abayas clásicas",
+  "Kimono abayas": "Abayas kimono",
+  "Trench coats": "Gabardinas",
+  "Wool coats": "Abrigos de lana",
+  "Jackets": "Chaquetas",
+  "Tops": "Tops",
+  "Knitwear": "Prendas de punto",
+  "Jeans": "Jeans",
+  "Heels": "Tacones",
+  "Handbags": "Bolsos",
+  "Backpacks": "Mochilas",
+  "Sunglasses": "Lentes de sol",
+  "Jewellery": "Joyería",
+  "Laptops": "Laptops",
+  "Gaming laptops": "Laptops gamer",
+  "Thin & light": "Delgadas y ligeras",
+  "Creator laptops": "Laptops para creadores",
+  "Desktops & builds": "PC de escritorio",
+  "Gaming builds": "PC gamer",
+  "Monitors": "Monitores",
+  "Gaming monitors": "Monitores gamer",
+  "Design monitors": "Monitores de diseño",
+  "PC parts": "Componentes de PC",
+  "Processors": "Procesadores",
+  "Motherboards": "Placas base",
+  "Graphics cards": "Tarjetas gráficas",
+  "Coolers": "Refrigeración",
+  "Power supplies": "Fuentes de poder",
+  "Cases": "Gabinetes",
+  "Keyboards & mice": "Teclados y ratones",
+  "Keyboards": "Teclados",
+  "Mice": "Ratones",
+  "Audio & streaming": "Audio y streaming",
+  "Headsets": "Auriculares",
+  "Microphones": "Micrófonos",
+  "Gaming gear": "Equipo gamer",
+  "Clothing": "Ropa",
+  "Cardigans & sweaters": "Cárdigans y suéteres",
+  "Scarves": "Bufandas",
+  "Beanies": "Gorros",
+  "Socks & mittens": "Calcetines y manoplas",
+  "Blankets & throws": "Cobijas y mantas",
+  "Throws": "Mantas",
+  "Baby blankets": "Cobijas de bebé",
+  "Amigurumi toys": "Muñecos amigurumi",
+  "Bears": "Osos",
+  "Bunnies & animals": "Conejos y animales",
+  "Seasonal": "De temporada",
+  "Bags & hats": "Bolsos y sombreros",
+  "Summer hats": "Sombreros de verano",
+  "Bags & baskets": "Bolsos y cestas",
+  "Home pieces": "Para el hogar",
+  "Cup cozies": "Fundas para tazas",
+  "Cushions": "Cojines",
+  "Yarn & tools": "Lana y herramientas",
+  "In the studio": "En el taller",
+  "Online classes": "Clases en línea",
+  "Vases & bowls": "Jarrones y cuencos",
+  "Cushions & throws": "Cojines y mantas",
+  "Accent chairs": "Sillones decorativos",
+  "Bed linen": "Ropa de cama",
+  "Table lamps": "Lámparas de mesa",
+  "Mirrors": "Espejos",
+  "Tableware": "Vajilla",
+  "Pendant lights": "Lámparas colgantes",
+  "Tables & chairs": "Mesas y sillas",
+  "Floor lamps": "Lámparas de pie",
+  "Side tables": "Mesas auxiliares",
+  "Potted plants": "Plantas en maceta",
+  "Terrariums": "Terrarios",
+  "Dried stems": "Flores secas",
+  "Seasons": "Temporadas",
+  "Wrapping & cards": "Envoltorios y tarjetas",
+  "Flagship phones": "Teléfonos de gama alta",
+  "Everyday phones": "Teléfonos para el día a día",
+  "Pro laptops": "Laptops pro",
+  "Tablets & watches": "Tablets y relojes",
+  "Tablets": "Tablets",
+  "Smartwatches": "Relojes inteligentes",
+  "TVs & screens": "TV y pantallas",
+  "OLED TVs": "TV OLED",
+  "Earbuds": "Audífonos",
+  "Cameras & drones": "Cámaras y drones",
+  "Cameras": "Cámaras",
+  "Lenses": "Objetivos",
+  "VR": "Realidad virtual",
+  "Home appliances": "Electrodomésticos",
+  "Laundry": "Lavado",
+  "Smart home": "Hogar inteligente",
+  "Dining chairs": "Sillas de comedor",
+  "Outdoor lounge": "Sala exterior",
+  "Gift wrapping & cards": "Envoltorios de regalo y tarjetas",
+  "Newborn sets": "Sets de recién nacido",
+  "Bodysuits & rompers": "Bodies y enterizos",
+  "Sleepwear": "Ropa de dormir",
+  "Blankets & swaddles": "Cobijas y arrullos",
+  "Girls' knitwear": "Punto para niñas",
+  "Pyjamas & robes": "Pijamas y batas",
+  "Hoodies & knitwear": "Sudaderas y punto",
+  "Shirts": "Camisas",
+  "Jeans & overalls": "Jeans y overoles",
+  "First steps": "Primeros pasos",
+  "Slippers": "Pantuflas",
+  "Hats": "Sombreros",
+  "Socks & tights": "Calcetines y medias",
+  "Mittens": "Manoplas",
+  "Gift boxes": "Cajas de regalo",
+  "Soft toys": "Peluches",
+  "Ready sets": "Sets listos",
+  "Everyday sets": "Sets de diario",
+  "Occasion sets": "Sets para ocasiones",
+  "Used phones": "Teléfonos usados",
+  "Used tablets": "Tablets usadas",
+  "Large tablets": "Tablets grandes",
+  "Compact tablets": "Tablets compactas",
+  "Smart watches": "Relojes inteligentes",
+  "Fitness bands": "Pulseras de actividad",
+  "Chargers": "Cargadores",
+  "Cables & earphones": "Cables y auriculares",
+  "Figures & houses": "Figuras y casitas",
+  "Wooden blocks": "Bloques de madera",
+  "Sorting & stacking": "Clasificar y apilar",
+  "Wooden vehicles": "Vehículos de madera",
+  "Building bricks": "Bloques de construcción",
+  "Big boxes": "Cajas grandes",
+  "Bunnies": "Conejos",
+  "Sleep buddies": "Amigos para dormir",
+  "Seasonal friends": "Amigos de temporada",
+  "Board games": "Juegos de mesa",
+  "Chess": "Ajedrez",
+  "Family games": "Juegos en familia",
+  "Science & STEM": "Ciencia y STEM",
+  "Explorer tools": "Herramientas de explorador",
+  "Drawing & colouring": "Dibujar y colorear",
+  "Beads & crafts": "Cuentas y manualidades",
+  "Musical instruments": "Instrumentos musicales",
+  "Kites": "Cometas",
+  "Bubbles": "Burbujas",
+  "Balls & sport": "Pelotas y deporte",
+  "Ride-ons": "Correpasillos",
+  "Crib mobiles": "Móviles de cuna",
+  "Activity toys": "Juguetes de actividades",
+  "Birthday favourites": "Favoritos para cumpleaños"
+ }
+}

@@ -1,13 +1,6 @@
 import type { MoreLang } from "./languages";
-import * as de from "./words/de";
-import * as es from "./words/es";
-import * as hi from "./words/hi";
-import * as ja from "./words/ja";
-import * as ko from "./words/ko";
-import * as ru from "./words/ru";
-import * as uk from "./words/uk";
-import * as ur from "./words/ur";
-import * as zh from "./words/zh";
+import { readMore } from "./read";
+import versions from "./versions.json";
 
 /**
  * 307 Yallapp's words in the languages of ./languages.ts, by their English:
@@ -16,8 +9,8 @@ import * as zh from "./words/zh";
  * - `words`: what the code writes to customers (pushes, emails, receipts,
  *   labels), as `everyLang` (../every-lang.ts) asks for them.
  *
- * Each file gives its words from a function, so a language is read only
- * once an app that offers it asks. For the server: the browser gets
+ * A language is a file (./words/de.json) read only once an app that
+ * offers it asks (./read.ts). For the server: the browser gets
  * ./none.ts instead (package.json `imports`, "#more-words").
  */
 export interface MoreWords {
@@ -26,16 +19,13 @@ export interface MoreWords {
   words: Record<string, string>;
 }
 
-const FILES: Readonly<Record<MoreLang, { VERSION: string; words: () => MoreWords }>> = { de, es, hi, ur, ru, uk, zh, ko, ja };
 const read = new Map<MoreLang, MoreWords>();
 
 export function moreWords(lang: MoreLang): MoreWords | null {
   let words = read.get(lang);
-  if (!words) read.set(lang, (words = FILES[lang].words()));
+  if (!words) read.set(lang, (words = readMore<MoreWords>("words", lang)));
   return words;
 }
 
 /** Changes whenever one of these languages' words do; known without reading them. */
-export const MORE_VERSION = Object.values(FILES)
-  .map((f) => f.VERSION)
-  .join("");
+export const MORE_VERSION = Object.values(versions).join("");

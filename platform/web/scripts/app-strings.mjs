@@ -40,11 +40,10 @@ export function appStringsJson(arbDir = ARB_DIR) {
 
 /** 307 The languages after French, each in a file of its own that is read only when an app offers it (src/lib/i18n/more/app). */
 export const MORE = ["de", "es", "hi", "ur", "ru", "uk", "zh", "ko", "ja"];
-export const moreFile = (lang) => join(here, `../src/lib/i18n/more/app/${lang}.ts`);
+export const moreFile = (lang) => join(here, `../src/lib/i18n/more/app/${lang}.json`);
 export function moreStrings(lang, arbDir = ARB_DIR) {
   const strings = Object.entries(JSON.parse(readFileSync(join(arbDir, `app_${lang}.arb`), "utf8"))).filter(([key]) => !key.startsWith("@"));
-  const lines = strings.map(([key, text]) => `  ${key}: ${JSON.stringify(text)},\n`).join("");
-  return `/** 307 Written by scripts/app-strings.mjs from mobile/lib/l10n: not by hand. */\nexport const strings = (): Record<string, string> => ({\n${lines}});\n`;
+  return `${JSON.stringify(Object.fromEntries(strings), null, 1)}\n`;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

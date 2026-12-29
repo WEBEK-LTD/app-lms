@@ -1,13 +1,5 @@
 import type { MoreLang } from "../languages";
-import { demo as de } from "./de";
-import { demo as es } from "./es";
-import { demo as hi } from "./hi";
-import { demo as ja } from "./ja";
-import { demo as ko } from "./ko";
-import { demo as ru } from "./ru";
-import { demo as uk } from "./uk";
-import { demo as ur } from "./ur";
-import { demo as zh } from "./zh";
+import { readMore } from "../read";
 
 /**
  * 307 The demo shops' products (by SKU), choices, facts and category names
@@ -21,11 +13,10 @@ export interface MoreDemoWords {
   categories: Record<string, string>;
 }
 
-const FILES: Readonly<Record<MoreLang, () => MoreDemoWords>> = { de, es, hi, ur, ru, uk, zh, ko, ja };
 const read = new Map<MoreLang, MoreDemoWords>();
 
 export function moreDemoWords(lang: MoreLang): MoreDemoWords {
   let words = read.get(lang);
-  if (!words) read.set(lang, (words = FILES[lang]()));
+  if (!words) read.set(lang, (words = readMore<MoreDemoWords>("demo", lang)));
   return words;
 }
