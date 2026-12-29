@@ -177,8 +177,8 @@ Uygulamanızın simgenin altındaki adı, simgesi ve mağaza sayfası bir derlem
   },
   languages: {
     title: "Diller ve çeviriler",
-    description: "Uygulamanızı her dilde sunun: Yallapp İngilizce, Arapça, Türkçe ve Fransızcayı sizin için çevirir; diğer dilleri kendiniz çevirirsiniz.",
-    body: `Her Yallapp uygulaması İngilizcedir. Yallapp onu **Arapça**, **Türkçe** ve **Fransızca**'ya da çevirir: uygulamanın kendi düğmeleri ve mesajları ile Yallapp'in sizin için yazdığı sekme adları, sayfa başlıkları ve örnek metinler. Uygulamanın gösterebildiği **başka herhangi bir dili**, örneğin Almanca, İspanyolca, Farsça veya Urduca'yı ekleyip kendiniz çevirebilirsiniz. İnsanlar dillerini uygulama ayarlarında seçer; orada her dil kendi adıyla görünür.
+    description: "Uygulamanızı her dilde sunun: Yallapp onu sizin için 13 dile çevirir; diğer dilleri kendiniz çevirirsiniz.",
+    body: `Her Yallapp uygulaması İngilizcedir. Yallapp onu şu dillere de çevirir: **Arapça**, **Türkçe**, **Fransızca**, **Almanca**, **İspanyolca**, **Hintçe**, **Urduca**, **Rusça**, **Ukraynaca**, **Çince**, **Korece** ve **Japonca**. Çevrilenler, uygulamanın kendi düğmeleri ve mesajları ile Yallapp'in sizin için yazdığı sekme adları, sayfa başlıkları ve örnek metinlerdir. Uygulamanın gösterebildiği **başka herhangi bir dili**, örneğin İtalyanca, Farsça, Felemenkçe veya Endonezceyi ekleyip kendiniz çevirebilirsiniz. İnsanlar dillerini uygulama ayarlarında seçer; orada her dil kendi adıyla görünür.
 
 ## Dil ekleyin
 
@@ -199,7 +199,7 @@ Diller sayfasının **Çeviriler** bölümü, seçtiğiniz dilde uygulamanızın
 
 Her metni altındaki kutuya yazın. **Göster: Eksik** hâlâ çeviri gerektirenleri listeler, **Ara** bir kelimeyi, metni veya anahtarı bulur. **İngilizceyi kopyala**, olduğu gibi bıraktığınız marka adları için İngilizceyi doldurur. **Çevirileri kaydet**'i, ardından **Yayınla**'yı seçin. **Şu dilde önizle**, yayınlamadan önce uygulamanızı o dilde açar (web sitesi olmayan uygulamalar; diğerleri yayınlanmış olanı gösterir).
 
-Çevirmediğiniz bir metin Arapça, Türkçe ve Fransızcada Yallapp'in çevirisini, aksi halde sayfalarınız için varsayılan dili, uygulamanın kendi metinleri için İngilizceyi gösterir. Sizin çeviriniz her zaman önceliklidir, Yallapp'inkinden de: Arapça, Türkçe ve Fransızcada onun metninden başlamak için **Yallapp'inkini değiştir**'i seçin. Yallapp'in yazdığı bir metni, örneğin bir sekme adını değiştirirseniz, onu çevirmek size kalır.
+Çevirmediğiniz bir metin bu dillerde Yallapp'in çevirisini, aksi halde sayfalarınız için varsayılan dili, uygulamanın kendi metinleri için İngilizceyi gösterir. Sizin çeviriniz her zaman önceliklidir, Yallapp'inkinden de: bu dillerde onun metninden başlamak için **Yallapp'inkini değiştir**'i seçin. Yallapp'in yazdığı bir metni, örneğin bir sekme adını değiştirirseniz, onu çevirmek size kalır.
 
 ## Yer tutucular ve sayılar
 

@@ -1,5 +1,6 @@
 import { templateForms } from "../i18n/builtin/template-forms";
 import { builtInText, SERVED_ONLY_LANGUAGES } from "../i18n/builtin";
+import { senseOf } from "../i18n/builtin/senses";
 import { isLanguageCode } from "../i18n/locales";
 import type { LayoutContent, Translations } from "./types";
 
@@ -56,7 +57,9 @@ function filled(value: Record<string, unknown>, main: string, langs: readonly st
       const text = value[field];
       if (typeof text !== "string" || translations[lang]?.[field]?.trim()) continue;
       // A text in an app whose main language this is is still in one of the template's languages.
-      const words = main === lang ? (servedWord(text, lang) ?? servedTextOf(text, "ar", lang, translations.en?.[field])) : servedTextOf(text, main, lang, translations.en?.[field]);
+      const english = main === "en" ? text : (translations.en?.[field] ?? templateForms().get(text.trim()) ?? "");
+      const sense = senseOf(english, main === "ar" ? text : translations.ar?.[field], lang);
+      const words = sense ?? (main === lang ? (servedWord(text, lang) ?? servedTextOf(text, "ar", lang, translations.en?.[field])) : servedTextOf(text, main, lang, translations.en?.[field]));
       if (words !== null && words !== text) own[field] = words;
     }
     if (!Object.keys(own).length) continue;
@@ -122,7 +125,7 @@ function textsIn(value: unknown, langs: readonly string[]): unknown {
     const texts = value as Record<string, string>;
     if (!texts.en) return value;
     const added = langs.flatMap((lang) => {
-      const words = texts[lang]?.trim() ? null : servedTextOf(texts.en!, "en", lang);
+      const words = texts[lang]?.trim() ? null : (senseOf(texts.en!, texts.ar, lang) ?? servedTextOf(texts.en!, "en", lang));
       return words === null ? [] : [[lang, words] as const];
     });
     return added.length ? { ...texts, ...Object.fromEntries(added) } : value;

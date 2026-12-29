@@ -205,7 +205,7 @@ describe("304 the language button", () => {
 describe("304 what the server says to a customer in French", () => {
   it("answers, takes the payment, emails and pushes in French", () => {
     expect(customerLang("fr-MA")).toBe("fr");
-    expect(customerLang("de")).toBe("en");
+    expect(customerLang("it")).toBe("en");
     expect(serverMessage("Choose a delivery time.", "fr")).toBe("Choisissez une heure de livraison.");
     expect(payLangOf({ lang: "fr-MA" })).toBe("fr");
     expect(payWords("fr").thankYou).toBe(`Merci${NNBSP}!`);

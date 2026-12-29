@@ -2,8 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yallapp_business/core/providers.dart';
 
-/// 304 Every string of the app has its Arabic, Turkish and French, with the
+/// 304 Every string of the app has its translation in each language, with the
 /// same `{values}`.
 void main() {
   Map<String, String> strings(String lang) => {
@@ -17,7 +18,7 @@ void main() {
   };
 
   final english = strings('en');
-  for (final lang in ['ar', 'tr', 'fr']) {
+  for (final lang in supportedLanguages.where((l) => l != 'en')) {
     test('$lang has every string', () {
       final own = strings(lang);
       expect(own.keys.toSet(), english.keys.toSet());

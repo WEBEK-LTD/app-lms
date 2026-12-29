@@ -177,7 +177,7 @@ describe("28 events and tickets on the hosted API", () => {
     };
     expect(await list("tr")).toEqual(["Ücretsiz", "₺350 ve üzeri", "Ücretsiz · ₺150 ve üzeri"]);
     expect(await list("ar")).toEqual(["مجاني", "ابتداءً من ⁦₺350⁩", "مجاني · ابتداءً من ⁦₺150⁩"]);
-    expect(await list("de")).toEqual(["Free", "From ₺350", "Free · from ₺150"]);
+    expect(await list("it")).toEqual(["Free", "From ₺350", "Free · from ₺150"]);
   });
 
   it("serves an event with what each ticket's button does on each platform", async () => {

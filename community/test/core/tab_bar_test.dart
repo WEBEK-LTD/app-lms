@@ -10,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// The bar fits a 320-point phone in every language, whichever tab is
 /// open, its label readable (never the no-Material warning style).
 void main() {
-  for (final language in ['en', 'ar', 'tr', 'fr']) {
+  for (final language in supportedLanguages) {
     for (final tab in ShellTab.values) {
       for (final width in [320.0, 390.0]) {
         testWidgets('$language, $tab open, ${width.toInt()} wide', (

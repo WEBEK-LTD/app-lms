@@ -3930,10 +3930,22 @@ without a new build. The app renders whatever the API sends.
     it has French for every kind of app, and the tests ask for it with every
     new text. What Yallapp writes to customers itself
     (pushes, emails, the payment page) takes its language from
-    `lib/i18n/customer-lang.ts` (the dashboard's three, and French). In
+    `lib/i18n/customer-lang.ts` (the dashboard's three, French and those after it). In
     Yallapp Business and Yallapp Community French is this phone's choice
     alone: the server has none, so the account's language isn't changed and
     what the server writes there is in English.
+  - **The languages after French (Phase 307).** `MORE_LANGS`
+    (`lib/i18n/more/languages.ts`) are served as French is
+    (`lib/pages/served-words.ts`), from one dictionary a language
+    (`lib/i18n/more/words`, `app`, `demo`), each behind a function so that it
+    is read only once asked for. The code writes its customers' words in four
+    languages in `everyLang({ en, ar, tr, fr })`, which makes the others from
+    the English: a text is its key, and a function is asked with `{0}` in
+    place of what it is given. A new text needs its nine translations
+    (`languages-more.test.ts` lists those missing); after an edit run
+    `node scripts/more-version.mjs`, and `node scripts/app-strings.mjs` after
+    one in the app's ARB files. The browser gets no dictionary (package.json
+    `imports`, `#more-words`): what it shows of these is given by the server.
   - **The language button (Phase 304).** The flower shop's apps (started from
     `flowers_signature_a` or `_b`) with more than one language get one in the
     home's header and on the sign-in screen, added when served

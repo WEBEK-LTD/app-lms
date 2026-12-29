@@ -87,7 +87,7 @@ describe("43 Yallapp's own texts in Arabic and Turkish", () => {
     expect(builtInText("48 h", "tr")).toBe("48 sa");
     // The owner's own text, and languages without Yallapp's translations.
     expect(builtInText("Start here", "ar")).toBeNull();
-    expect(builtInText("Home", "de")).toBeNull();
+    expect(builtInText("Home", "it")).toBeNull();
     expect(builtInText("Home", "en")).toBeNull();
     expect(DICTIONARY_LANGUAGES).toEqual(["ar", "tr"]);
   });
@@ -135,7 +135,7 @@ describe("43 Yallapp's own texts in Arabic and Turkish", () => {
     expect(serverMessage("Course not found.", "ar")).toBe("الدورة غير موجودة.");
     expect(serverMessage("Write a message of up to 2000 characters.", "tr")).toBe("En fazla 2000 karakterlik bir mesaj yazın.");
     expect(serverMessage("Nile Homes is paused right now. Please contact Nile Homes to bring it back.", "ar")).toBe("Nile Homes متوقف مؤقتًا الآن. يُرجى التواصل مع Nile Homes لإعادة تشغيله.");
-    expect(serverMessage("Course not found.", "de")).toBeNull();
+    expect(serverMessage("Course not found.", "it")).toBeNull();
     expect(requestLanguage("ar-EG,ar;q=0.9,en;q=0.8")).toBe("ar");
     expect(requestLanguage("fil_PH")).toBe("fil");
     expect(requestLanguage(null)).toBeNull();
@@ -151,7 +151,7 @@ describe("43 Yallapp's translations in served layouts", () => {
   }
 
   it("fills Arabic and Turkish where the owner wrote none, and the owner's always wins", () => {
-    const base = layout({ languages: { default: "en", available: ["en", "ar", "tr", "de"] } });
+    const base = layout({ languages: { default: "en", available: ["en", "ar", "tr", "it"] } });
     base.tabs[0] = { ...base.tabs[0]!, translations: { ar: { label: "البداية" } } };
     base.tabs[1] = { ...base.tabs[1]!, label: "Lessons" };
     const served = withBuiltInTexts(base);
@@ -160,8 +160,8 @@ describe("43 Yallapp's translations in served layouts", () => {
     expect(translated(served.tabs[0]!, "tr", "en").label).toBe("Ana sayfa");
     // A name the owner changed is theirs: no translation.
     expect(translated(served.tabs[1]!, "ar", "en").label).toBe("Lessons");
-    // German has no Yallapp texts: English shows until the owner translates.
-    expect(translated(served.tabs[2]!, "de", "en").label).toBe("My courses");
+    // Italian has no Yallapp texts: English shows until the owner translates.
+    expect(translated(served.tabs[2]!, "it", "en").label).toBe("My courses");
     expect(translated(served.tabs[2]!, "ar", "en").label).toBe("دوراتي");
     expect(translated(served.pages[0]!.blocks[0]!, "ar", "en").html).toBe("<h2>مرحبًا بك في Nile Academy</h2>");
     // The stored layout isn't changed.
@@ -175,10 +175,10 @@ describe("43 Yallapp's translations in served layouts", () => {
   });
 
   it("gives the dashboard's phone preview the same texts, with the app's name", () => {
-    const texts = builtInSuggestions("Nile & Co", ["en", "ar", "tr", "de"]);
+    const texts = builtInSuggestions("Nile & Co", ["en", "ar", "tr", "it"]);
     expect(texts.Home).toEqual({ ar: "الرئيسية", tr: "Ana sayfa" });
     expect(texts["<h2>Welcome to Nile &amp; Co</h2>"]?.ar).toBe("<h2>مرحبًا بك في Nile &amp; Co</h2>");
-    expect(builtInSuggestions("Nile", ["en", "de"])).toEqual({});
+    expect(builtInSuggestions("Nile", ["en", "it"])).toEqual({});
   });
 
   it("leaves an English-only layout as it is", () => {
@@ -227,10 +227,10 @@ describe("43 any language", () => {
 
   it("takes any of them, in the owner's order", () => {
     expect(parseLanguages({ default: "fr", available: ["en", "fr", "ar", "fa"] })).toEqual({ default: "fr", available: ["en", "fr", "ar", "fa"] });
-    expect(parseLanguages({ default: "de", available: ["en"] })).toEqual({ default: "de", available: ["de", "en"] });
+    expect(parseLanguages({ default: "it", available: ["en"] })).toEqual({ default: "it", available: ["it", "en"] });
     const languages = { default: "en", available: ["en", "fr", "ar"] };
     expect(pickLanguage("fr-CA,fr;q=0.9", languages)).toBe("fr");
-    expect(pickLanguage("de", languages)).toBe("en");
+    expect(pickLanguage("it", languages)).toBe("en");
   });
 
   it("counts every language in the plan's limit, keeping the owner's order", () => {
@@ -282,29 +282,29 @@ describe("43 the app's own texts", () => {
 describe("43 the Translations page", () => {
   function draft(): LayoutContent {
     const app = { ...newApp("c", null, NOW, "lms"), appName: "Nile Academy", backend: "hosted" as const };
-    return { ...defaultLayout(app, BUILT_IN_APP_DEFAULTS, NOW), languages: { default: "en", available: ["en", "ar", "de"] } };
+    return { ...defaultLayout(app, BUILT_IN_APP_DEFAULTS, NOW), languages: { default: "en", available: ["en", "ar", "it"] } };
   }
 
   it("lists the owner's texts and the app's, with Yallapp's where it has one", () => {
     const layout = draft();
     const ar = contentRows(layout, "ar");
     expect(ar.find((r) => r.id === "tab|home|label")).toMatchObject({ source: "Home", value: "", builtin: "الرئيسية" });
-    expect(contentRows(layout, "de").find((r) => r.id === "tab|home|label")).toMatchObject({ builtin: null });
+    expect(contentRows(layout, "it").find((r) => r.id === "tab|home|label")).toMatchObject({ builtin: null });
     expect(contentRows(layout, "en")).toEqual([]);
-    const de = interfaceRows(layout, "de");
-    expect(de).toHaveLength(APP_STRINGS.length);
-    expect(de.find((r) => r.id === "itemCount")).toMatchObject({ builtin: null, placeholders: { count: "int" } });
-    expect(progress([...contentRows(layout, "de"), ...de]).done).toBe(0);
+    const own = interfaceRows(layout, "it");
+    expect(own).toHaveLength(APP_STRINGS.length);
+    expect(own.find((r) => r.id === "itemCount")).toMatchObject({ builtin: null, placeholders: { count: "int" } });
+    expect(progress([...contentRows(layout, "it"), ...own]).done).toBe(0);
     const arProgress = progress([...ar, ...interfaceRows(layout, "ar")]);
     expect(arProgress.done).toBe(arProgress.total);
   });
 
   it("saves translations of both kinds; empty brings back the fallback", () => {
-    let layout = applyTranslations(draft(), "de", { "tab|home|label": "Startseite", tabHome: "Startseite", "page|home|title": "Startseite", "block|home|welcome|html": "<h2>Willkommen</h2>" });
-    expect(layout.tabs[0]!.translations).toEqual({ de: { label: "Startseite" } });
-    expect(layout.pages[0]!.blocks[0]!.translations).toEqual({ de: { html: "<h2>Willkommen</h2>" } });
-    expect(layout.strings).toEqual({ de: { tabHome: "Startseite" } });
-    layout = applyTranslations(layout, "de", { "tab|home|label": "", tabHome: "" });
+    let layout = applyTranslations(draft(), "it", { "tab|home|label": "Startseite", tabHome: "Startseite", "page|home|title": "Startseite", "block|home|welcome|html": "<h2>Willkommen</h2>" });
+    expect(layout.tabs[0]!.translations).toEqual({ it: { label: "Startseite" } });
+    expect(layout.pages[0]!.blocks[0]!.translations).toEqual({ it: { html: "<h2>Willkommen</h2>" } });
+    expect(layout.strings).toEqual({ it: { tabHome: "Startseite" } });
+    layout = applyTranslations(layout, "it", { "tab|home|label": "", tabHome: "" });
     expect(layout.tabs[0]).not.toHaveProperty("translations");
     expect(layout.strings).toEqual({});
     // Yallapp's own text isn't stored as the owner's.
@@ -355,10 +355,10 @@ describe("43 string packs and the fallback chain", () => {
     platformUrl: "https://yallapp.test",
   });
 
-  it("serves the owner's German over English, Yallapp's Arabic, and a pack for the app's own texts", async () => {
+  it("serves the owner's Italian over English, Yallapp's Arabic, and a pack for the app's own texts", async () => {
     const record = await loadLayout(store, app, NOW);
-    let content: LayoutContent = { ...record.draft, languages: { default: "en", available: ["en", "de", "ar"] } };
-    content = applyTranslations(content, "de", { "tab|home|label": "Startseite", tabHome: "Startseite", itemCount: "{count, plural, =1{1 Artikel} other{{count} Artikel}}" });
+    let content: LayoutContent = { ...record.draft, languages: { default: "en", available: ["en", "it", "ar"] } };
+    content = applyTranslations(content, "it", { "tab|home|label": "Startseite", tabHome: "Startseite", itemCount: "{count, plural, =1{1 Artikel} other{{count} Artikel}}" });
     const published = await publishLayout(store, app, { ...content, strings: content.strings }, "owner@nile.test", NOW);
     expect(published.ok).toBe(true);
 
@@ -367,11 +367,11 @@ describe("43 string packs and the fallback chain", () => {
     const languages = (config.body as { languages: { list: { code: string; native_name: string; direction: string; strings: { url: string; version: string } | null }[] } }).languages;
     expect(languages.list.map((l) => [l.code, l.native_name, l.direction])).toEqual([
       ["en", "English", "ltr"],
-      ["de", "Deutsch", "ltr"],
+      ["it", "Italiano", "ltr"],
       ["ar", "العربية", "rtl"],
     ]);
     const version = packVersion({ tabHome: "Startseite", itemCount: "{count, plural, =1{1 Artikel} other{{count} Artikel}}" })!;
-    expect(languages.list[1]!.strings).toEqual({ url: `https://yallapp.test/api/app/${app.id}/strings/de?v=${version}`, version });
+    expect(languages.list[1]!.strings).toEqual({ url: `https://yallapp.test/api/app/${app.id}/strings/it?v=${version}`, version });
     expect(languages.list[0]!.strings).toBeNull();
 
     const nav = async (lang: string) =>
@@ -379,12 +379,12 @@ describe("43 string packs and the fallback chain", () => {
         await handleHosted(context(), { method: "GET", path: ["pages"], query: new URLSearchParams({ platform: "android" }), body: undefined, token: null, headers: new Headers({ "accept-language": lang }) })
       ).body as { tabs: { label: string }[] };
     // The owner's string, then Yallapp's for that language, then the default (English).
-    expect((await nav("de")).tabs.map((t) => t.label)).toEqual(["Startseite", "Courses", "My courses", "Account"]);
+    expect((await nav("it")).tabs.map((t) => t.label)).toEqual(["Startseite", "Courses", "My courses", "Account"]);
     expect((await nav("ar")).tabs.map((t) => t.label)).toEqual(["الرئيسية", "الدورات", "دوراتي", "الحساب"]);
     expect((await nav("en")).tabs.map((t) => t.label)).toEqual(["Home", "Courses", "My courses", "Account"]);
 
     const saved = await loadLayout(store, app, NOW);
-    expect(stringPack(saved.published?.strings, "de")).toEqual({ language: "de", version, strings: { tabHome: "Startseite", itemCount: "{count, plural, =1{1 Artikel} other{{count} Artikel}}" } });
+    expect(stringPack(saved.published?.strings, "it")).toEqual({ language: "it", version, strings: { tabHome: "Startseite", itemCount: "{count, plural, =1{1 Artikel} other{{count} Artikel}}" } });
     expect(stringPack(saved.published?.strings, "ar")).toEqual({ language: "ar", version: "empty", strings: {} });
   });
 

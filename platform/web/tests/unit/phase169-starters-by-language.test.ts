@@ -74,7 +74,7 @@ describe("169 beginnings to tap in each language", () => {
     expect(GIFT_BEGINNINGS.length).toBeLessThanOrEqual(6);
     expect(giftBeginningsIn("ar")).toContain("عيد مبارك!");
     expect(giftBeginningsIn("tr")).toContain("Bayramın mübarek olsun!");
-    expect(giftBeginningsIn("de")).toEqual(giftBeginningsIn("en"));
+    expect(giftBeginningsIn("it")).toEqual(giftBeginningsIn("en"));
     expect(FLOWER_COMMERCE.gifts!.starters).toEqual(giftBeginningsIn("en"));
     expect(FLOWER_COMMERCE.gifts!.starterTexts).toEqual({ ar: giftBeginningsIn("ar"), tr: giftBeginningsIn("tr"), fr: giftBeginningsIn("fr") });
   });
