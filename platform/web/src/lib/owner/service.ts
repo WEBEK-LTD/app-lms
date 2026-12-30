@@ -19,6 +19,7 @@ import * as requests from "./requests";
 import * as team from "./team";
 import * as engines from "./engines";
 import * as realty from "./realty";
+import * as realtyEdit from "./realty-edit";
 import * as realtyOffice from "./realty-office";
 import * as market from "./market";
 import * as boutiques from "./boutiques";
@@ -203,6 +204,28 @@ export const ROUTES: Route[] = [
   route("GET", "apps/:app_id/realty/contracts", realtyOffice.listContracts),
   route("GET", "apps/:app_id/realty/contracts/:contract_id", realtyOffice.getContract),
   route("GET", "apps/:app_id/realty/report", realtyOffice.report),
+  // 310.9 The office changed from the phone.
+  route("POST", "apps/:app_id/realty/photos", realtyEdit.addPhoto),
+  route("POST", "apps/:app_id/realty/projects", realtyEdit.addProject),
+  route("GET", "apps/:app_id/realty/projects/:project_id", realtyEdit.getProject),
+  route("PATCH", "apps/:app_id/realty/projects/:project_id", realtyEdit.editProject),
+  route("DELETE", "apps/:app_id/realty/projects/:project_id", realtyEdit.removeProject),
+  route("POST", "apps/:app_id/realty/projects/:project_id/status", realtyEdit.showProject),
+  route("PUT", "apps/:app_id/realty/projects/:project_id/models", realtyEdit.editModels),
+  route("POST", "apps/:app_id/realty/projects/:project_id/units", realtyEdit.makeUnits),
+  route("POST", "apps/:app_id/realty/units", realtyEdit.addUnit),
+  route("GET", "apps/:app_id/realty/units/:unit_id", realtyEdit.getUnit),
+  route("PATCH", "apps/:app_id/realty/units/:unit_id", realtyEdit.editUnit),
+  route("DELETE", "apps/:app_id/realty/units/:unit_id", realtyEdit.removeUnit),
+  route("GET", "apps/:app_id/realty/clients/:lead_id/form", realtyEdit.clientForm),
+  route("PATCH", "apps/:app_id/realty/clients/:lead_id", realtyEdit.editClient),
+  route("DELETE", "apps/:app_id/realty/clients/:lead_id", realtyEdit.deleteClient),
+  route("GET", "apps/:app_id/realty/clients/:lead_id/contract", realtyEdit.contractStart),
+  route("POST", "apps/:app_id/realty/clients/:lead_id/contract", realtyEdit.writeContract),
+  route("GET", "apps/:app_id/realty/contracts/:contract_id/form", realtyEdit.contractForm),
+  route("PATCH", "apps/:app_id/realty/contracts/:contract_id", realtyEdit.rewriteContract),
+  route("POST", "apps/:app_id/realty/contracts/:contract_id/step", realtyEdit.stepContract),
+  route("POST", "apps/:app_id/realty/contracts/:contract_id/payments/:payment_id", realtyEdit.markPayment),
   route("GET", "apps/:app_id/market/orders", market.listMarketOrders),
   route("GET", "apps/:app_id/market/orders/:market_order_id", market.getMarketOrder),
   route("GET", "apps/:app_id/market/complaints", market.listComplaints),

@@ -226,4 +226,83 @@ describe("310.5 the agent's phone", () => {
     expect(read).toMatchObject({ clients: report.clients, visits: report.visits, contracts: 1, sold: expect.stringContaining("3 million"), commissions: [{ agent: "Karim", amount: expect.stringContaining("75,000") }] });
     expect(owed).toHaveLength(1);
   });
+
+  it("adds and changes projects, models, units and properties, for whoever keeps them", async () => {
+    const [owner, agent] = [await signIn("hoda@realty.test"), await signIn("karim@realty.test")];
+    for (const [m, path, params] of [["POST", "projects", {}], ["POST", "units", {}], ["PATCH", "units/{unit_id}", { unit_id: unit.id }], ["DELETE", "units/{unit_id}", { unit_id: unit.id }]] as const) expect((await call(m, `${P}/${path}`, { token: agent, params, body: {} })).status, path).toBe(403);
+
+    expect((await call("POST", `${P}/projects`, { token: owner, body: { name: "" } })).body).toMatchObject({ errors: { name: "Needed." } });
+    const made = await call("POST", `${P}/projects`, { token: owner, body: { name: "Nasma", city: "Cairo", features: ["Pool", "Garden"], plan: { down_percent: "10", years: "5", every: 3 }, price: { per_metre: "20,000", floor_percent: "1" } } });
+    expect(made).toMatchObject({ status: 201, body: { status: "draft", units: 0, price: { per_metre: "20,000", floor_percent: "1" }, plan: { years: "5" } } });
+    expect((await call("POST", `${P}/projects`, { token: owner, body: { name: "X", plan: { down_percent: "200", years: "5", every: 3 }, price: { per_metre: "x", floor_percent: "0" } } })).body.errors).toEqual({ "plan.down_percent": expect.any(String), "price.per_metre": expect.any(String) });
+    const at = { token: owner, params: { project_id: made.body.id as unknown as number } };
+    // Someone else's picture is refused.
+    expect((await call("PATCH", `${P}/projects/{project_id}`, { ...at, body: { photos: ["3f1c2d4e-5a6b-4c7d-8e9f-0a1b2c3d4e5f"] } })).status).toBe(409);
+    // Only what is sent changes.
+    expect((await call("PATCH", `${P}/projects/{project_id}`, { ...at, body: { city: "Giza" } })).body).toMatchObject({ name: "Nasma", city: "Giza", features: ["Pool", "Garden"] });
+
+    const models = (await call("PUT", `${P}/projects/{project_id}/models`, { ...at, body: { models: [{ name: "A", area: "150", bedrooms: "3" }, { name: "B", area: "٩٠" }] } })).body.models as unknown as { id: number; area: string }[];
+    expect(models.map((m) => m.area)).toEqual(["150", "90"]);
+    const layout = { buildings: [{ name: "Tower", floors: 3 }], slots: [0, 1], first_floor: 1 };
+    expect((await call("POST", `${P}/projects/{project_id}/units`, { ...at, body: layout })).body).toMatchObject({ units: 6, taken: 0, slots: [0, 1], buildings: [{ name: "Tower", floors: 3 }] });
+    const homes = await realty.listUnits({ appId: app.id, projectId: at.params.project_id });
+    expect(homes.find((u) => u.code === "301")?.priceCents).toBe(150 * 20_000_00 * 1.02);
+    // A model left out goes; the other keeps its ID.
+    expect((await call("PUT", `${P}/projects/{project_id}/models`, { ...at, body: { models: [models[0]] } })).body.models).toMatchObject([{ id: models[0]!.id }]);
+
+    expect((await call("POST", `${P}/projects/{project_id}/status`, { ...at, body: { status: "published" } })).body.status).toBe("published");
+    await realty.moveUnit(app.id, homes[0]!.id, { statuses: ["available"] }, { status: "reserved", leadId: sara.id }, NOW);
+    expect(await call("POST", `${P}/projects/{project_id}/units`, { ...at, body: layout })).toMatchObject({ status: 409 });
+    expect(await call("DELETE", `${P}/projects/{project_id}`, at)).toMatchObject({ status: 409, body: { message: "A unit is reserved for a client. Free it first." } });
+
+    // A property by itself.
+    const home = await call("POST", `${P}/units`, { token: owner, body: { code: "R-1", title: "Garden villa", price: "4,500,000", area: "300", active: true } });
+    expect(home).toMatchObject({ status: 201, body: { project_id: null, price: "4,500,000", status: "available" } });
+    const h = { token: owner, params: { unit_id: home.body.id as unknown as number } };
+    expect((await call("PATCH", `${P}/units/{unit_id}`, { ...h, body: { price: "4,200,000", held: true } })).body).toMatchObject({ title: "Garden villa", price: "4,200,000", held: true, status: "held" });
+    expect((await call("PATCH", `${P}/units/{unit_id}`, { ...h, body: { code: "V-1" } })).body).toMatchObject({ errors: { code: "This number is already used." } });
+    expect((await call("DELETE", `${P}/units/{unit_id}`, h)).status).toBe(204);
+    expect((await call("DELETE", `${P}/units/{unit_id}`, { token: owner, params: { unit_id: homes[0]!.id } })).status).toBe(409);
+  });
+
+  it("changes a client, and only the office deletes one", async () => {
+    const [owner, agent] = [await signIn("hoda@realty.test"), await signIn("karim@realty.test")];
+    const at = { token: agent, params: { lead_id: sara.id } };
+    expect((await call("GET", `${P}/clients/{lead_id}/form`, at)).body).toMatchObject({ name: "Sara", can_delete: false, wish: { bedrooms: "3", budget_max: "5,200,000" } });
+    expect((await call("PATCH", `${P}/clients/{lead_id}`, { ...at, body: { name: "Sara Adel", wish: { city: "Zayed" } } })).body).toMatchObject({ name: "Sara Adel", phone: "+201000000001" });
+    expect((await realty.getLead(app.id, sara.id))!.wish).toMatchObject({ bedrooms: 3, city: "Zayed", budgetMaxCents: 5_200_000_00 });
+    expect((await call("PATCH", `${P}/clients/{lead_id}`, { ...at, body: { phone: "12" } })).body).toMatchObject({ errors: { phone: "This phone number isn't right." } });
+    expect((await call("DELETE", `${P}/clients/{lead_id}`, at)).status).toBe(403);
+    expect((await call("DELETE", `${P}/clients/{lead_id}`, { ...at, token: owner })).status).toBe(204);
+    expect(await realty.getLead(app.id, sara.id)).toBeNull();
+  });
+
+  it("writes a contract, sends it, has it signed and marks the money, by who may", async () => {
+    const [owner, agent] = [await signIn("hoda@realty.test"), await signIn("karim@realty.test")];
+    const at = { token: agent, params: { lead_id: sara.id } };
+    expect((await call("GET", `${P}/clients/{lead_id}/contract`, at)).status).toBe(409);
+    expect((await call("POST", `${P}/clients/{lead_id}/unit`, { ...at, body: { unit_id: unit.id } })).body.can_write_contract).toBe(true);
+    expect((await call("GET", `${P}/clients/{lead_id}/contract`, at)).body).toMatchObject({ price: "5,000,000", currency: "EGP" });
+    expect((await call("POST", `${P}/clients/{lead_id}/contract`, { ...at, body: { price: "4,800,000", down: "5,000,000" } })).body).toMatchObject({ code: "invalid_request", errors: { down: expect.any(String) } });
+    const made = await call("POST", `${P}/clients/{lead_id}/contract`, { ...at, body: { price: "4,800,000", down: "800,000", years: "4", every: 3 } });
+    expect(made).toMatchObject({ status: 201, body: { status: "draft", can: ["edit", "sign", "cancel", "send"] } });
+    expect((await call("GET", `${P}/clients/{lead_id}`, at)).body.can_write_contract).toBe(false);
+    const c = { token: agent, params: { contract_id: made.body.id as unknown as number } };
+    expect((await call("PATCH", `${P}/contracts/{contract_id}`, { ...c, body: { down: "600,000" } })).body.price).toContain("4,800,000");
+    expect((await call("GET", `${P}/contracts/{contract_id}/form`, c)).body).toMatchObject({ down: "600,000", years: "4" });
+    const step = (token: string, what: string) => call("POST", `${P}/contracts/{contract_id}/step`, { ...c, token, body: { do: what } });
+    expect((await step(agent, "send")).body.status).toBe("sent");
+    expect(told).toEqual([[7, "contract_sent"]]);
+    const signed = (await step(agent, "sign")).body as unknown as { status: string; can: string[]; payments: { id: number }[] };
+    expect(signed).toMatchObject({ status: "signed", can: [] });
+    // Money, and taking back a signed one, are the office's.
+    const pay = (token: string, paid: boolean) => call("POST", `${P}/contracts/{contract_id}/payments/{payment_id}`, { token, params: { ...c.params, payment_id: signed.payments[0]!.id }, body: { paid } });
+    for (const what of ["cancel", "commission_paid"]) expect((await step(agent, what)).status, what).toBe(403);
+    expect((await pay(agent, true)).status).toBe(403);
+    expect((await pay(owner, true)).body).toMatchObject({ paid: expect.stringContaining("600,000"), can: ["cancel", "pay", "commission_paid"] });
+    expect((await pay(owner, true)).status).toBe(200);
+    expect((await pay(owner, false)).body.paid_percent).toBe(0);
+    expect((await step(owner, "commission_paid")).body).toMatchObject({ commission: { paid: true } });
+    expect((await step(owner, "cancel")).body).toMatchObject({ status: "cancelled", can: [] });
+  });
 });

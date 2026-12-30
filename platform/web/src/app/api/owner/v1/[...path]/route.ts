@@ -14,6 +14,8 @@ import { handleOwner } from "@/lib/owner/service";
 const MAX_BODY = 131_072;
 /** 301 An email with its attachments (4 MB together, in base64). */
 const MAX_EMAIL = 5_700_000;
+/** 310.9 A photo of a real estate office's, in base64; the phone makes it smaller first. */
+const MAX_PHOTO = 5_000_000;
 
 /**
  * 58 The Owner API (docs/api/owner.yaml, server
@@ -24,7 +26,8 @@ const MAX_EMAIL = 5_700_000;
 async function handle(request: Request, { params }: RouteContext<"/api/owner/v1/[...path]">): Promise<Response> {
   const { path } = await params;
   const raw = request.method === "GET" || request.method === "DELETE" ? "" : await request.text();
-  if (raw.length > (path.join("/") === "staff/mail/send" ? MAX_EMAIL : MAX_BODY)) return errorResponse(413, "invalid_request", "The request is too large.");
+  const max = path.join("/") === "staff/mail/send" ? MAX_EMAIL : /^apps\/[^/]+\/realty\/photos$/.test(path.join("/")) ? MAX_PHOTO : MAX_BODY;
+  if (raw.length > max) return errorResponse(413, "invalid_request", "The request is too large.");
   let body: unknown;
   if (raw.trim() !== "") {
     try {

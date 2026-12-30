@@ -783,7 +783,7 @@ describe("79.3 one client never reaches another's data through the Owner API", (
     const theirContract = (await writeContract(desk, lead, theirHome, { project: theirProject, area: null }, { priceCents: 1_000_000_00, downCents: 100_000_00, years: 1, every: 3, startsOn: "2026-11-01", commissionPercent: 2, terms: MARK }))!;
     await sendContract(desk, theirContract);
     const realtyIds = { project_id: String(theirProject.id), unit_id: String(theirHome.id), viewing_id: String(theirVisit.id), contract_id: String(theirContract.id) };
-    Object.assign(ids, { ...realtyIds, lead_id: String(lead.id), visit_id: realtyIds.viewing_id });
+    Object.assign(ids, { ...realtyIds, lead_id: String(lead.id), visit_id: realtyIds.viewing_id, payment_id: String((await realty.listInstalments({ appId: office, contractId: theirContract.id }))[0]!.id) });
     Object.assign(hostedIds, realtyIds);
     Object.assign(hostedIds, {
       vehicle_id: String(theirCar.id),

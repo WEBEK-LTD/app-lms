@@ -2,20 +2,16 @@
 
 import { revalidatePath } from "next/cache";
 import { recordStaffChange } from "@/lib/admin/audit";
-import { getBlobStore } from "@/lib/blobs";
-import { newId } from "@/lib/crypto/tokens";
 import { getStore } from "@/lib/data";
-import { imageType } from "@/lib/images";
 import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 import { maySee, realtyAction, realtyPeople, settingsOf, type RealtyDesk } from "@/lib/realty/access";
-import { errorsOf, layoutSchema, leadSchema, modelSchema, projectSchema, settingsSchema, unitSchema, wishSchema, type RealtyErrors } from "@/lib/realty/forms";
+import { errorsOf, leadSchema, settingsSchema, type RealtyErrors } from "@/lib/realty/forms";
 import { codeOf, mergeRows, readLeadRows, readPhone, readUnitRows, type ImportError, type ImportFailure } from "@/lib/realty/import";
 import { addLead, assignLead, chooseUnit, logContact, moveLead, removeLead, type Contact, type Deps, type LeadResult } from "@/lib/realty/leads";
+import { buildUnits, deleteProject, deleteUnit, PICTURE_MAX_BYTES, saveLead, saveModels, savePhoto, saveProject, saveUnit, setProjectStatus, type Done, type Office } from "@/lib/realty/office";
 import { readSheet } from "@/lib/realty/sheet";
 import { getRealtyStore } from "@/lib/realty/store/server";
-import { REALTY_CALL_RESULTS, REALTY_LIMITS, REALTY_PROJECT_STATUSES, REALTY_STAGES, type RealtyLead, type RealtyModel, type RealtyProjectStatus, type RealtySettings, type RealtyStage } from "@/lib/realty/types";
-import { EMPTY_UNIT, planUnits } from "@/lib/realty/units";
-import { z } from "zod";
+import { REALTY_CALL_RESULTS, REALTY_LIMITS, REALTY_STAGES, type RealtyLead, type RealtyModel, type RealtyProjectStatus, type RealtyStage } from "@/lib/realty/types";
 
 /**
  * 310 The real estate company's pages: Clients, Projects, Properties and
@@ -24,9 +20,8 @@ import { z } from "zod";
  */
 
 /** `reason`: one of the words of `realty.why_…` (i18n/dashboard/realty.ts). */
-export type RealtyReply<T = object> = ({ ok: true } & T) | { ok: false; reason: string; errors?: RealtyErrors };
+export type RealtyReply<T = object> = Done<T>;
 
-const PICTURE_MAX_BYTES = 5 * 1024 * 1024;
 const FILE_MAX_BYTES = 5 * 1024 * 1024;
 
 function refresh() {
@@ -35,11 +30,13 @@ function refresh() {
 const no = (reason: string, errors?: RealtyErrors) => ({ ok: false as const, reason, ...(errors ? { errors } : {}) });
 const isId = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n > 0;
 
-/** Whether every picture named is this account's own. */
-async function ownPictures(desk: RealtyDesk, ids: (string | null)[]): Promise<boolean> {
-  const store = await getStore();
-  const found = await Promise.all([...new Set(ids.filter((id): id is string => !!id))].map((id) => store.getAsset(id)));
-  return found.every((asset) => asset?.clientId === desk.context.client.id);
+const officeOf = async (desk: RealtyDesk): Promise<Office> => ({ ...(await depsOf(desk)), app: desk.app, data: await getStore(), settings: await settingsOf(desk.app), log: (what) => recordStaffChange(desk.context, what) });
+
+/** What was changed is seen at once. */
+async function done<T>(result: Promise<RealtyReply<T>>): Promise<RealtyReply<T>> {
+  const reply = await result;
+  if (reply.ok) refresh();
+  return reply;
 }
 
 /** One picture (the browser makes a large one smaller first). */
@@ -48,140 +45,41 @@ export async function uploadRealtyPhotoAction(formData: FormData): Promise<Realt
   const file = formData.get("file");
   if (!file || typeof file === "string" || file.size === 0) return no("photo");
   if (file.size > PICTURE_MAX_BYTES) return no("photoBig");
-  const data = Buffer.from(await file.arrayBuffer());
-  const type = imageType(data);
-  if (!type) return no("photo");
-  const id = newId();
-  const blobKey = `assets/${context.client.id}/${id}.${type.extension}`;
-  await getBlobStore().put(blobKey, data, type.contentType);
-  await (await getStore()).createAsset({ id, clientId: context.client.id, kind: "product_image", blobKey, contentType: type.contentType, size: data.length, createdAt: new Date() });
-  return { ok: true, id };
+  return savePhoto(await getStore(), context.client.id, Buffer.from(await file.arrayBuffer()), new Date());
 }
 
 // Projects
 
 export async function saveRealtyProjectAction(id: number | null, input: unknown): Promise<RealtyReply<{ id: number }>> {
-  const desk = await realtyAction("catalog");
-  const store = await getRealtyStore();
-  const settings = await settingsOf(desk.app);
-  const parsed = projectSchema(settings.currency).safeParse(input);
-  if (!parsed.success) return no("check", errorsOf(parsed.error));
-  if (!(await ownPictures(desk, [...parsed.data.photos, parsed.data.picture]))) return no("photo");
-  const now = new Date();
-  if (id !== null) {
-    if (!isId(id) || !(await store.getProject(desk.app.id, id))) return no("gone");
-    await store.updateProject(desk.app.id, id, { ...parsed.data, sample: false }, now);
-    refresh();
-    return { ok: true, id };
-  }
-  const all = await store.listProjects(desk.app.id);
-  if (all.length >= REALTY_LIMITS.projects) return no("many");
-  const made = await store.createProject({ ...parsed.data, appId: desk.app.id, status: "draft", sample: false, position: all.reduce((n, p) => Math.max(n, p.position), 0) + 1 }, now);
-  await recordStaffChange(desk.context, `Added the project "${made.name}"`);
-  refresh();
-  return { ok: true, id: made.id };
+  return done(saveProject(await officeOf(await realtyAction("catalog")), id, input));
 }
 
 /** The wizard's models, as one list: what isn't in it any more is deleted. */
 export async function saveRealtyModelsAction(projectId: number, input: unknown): Promise<RealtyReply<{ models: RealtyModel[] }>> {
-  const desk = await realtyAction("catalog");
-  const store = await getRealtyStore();
-  const app = desk.app.id;
-  if (!isId(projectId) || !(await store.getProject(app, projectId))) return no("gone");
-  const parsed = z.array(modelSchema).max(REALTY_LIMITS.models, "long").safeParse(input);
-  if (!parsed.success) return no("check", errorsOf(parsed.error));
-  if (!(await ownPictures(desk, parsed.data.flatMap((m) => [...m.photos, m.floorPlan, ...m.rooms.map((r) => r.picture)])))) return no("photo");
-  const had = new Map((await store.listModels(app, projectId)).map((m) => [m.id, m]));
-  for (const [position, { id, ...model }] of parsed.data.entries()) {
-    if (id !== null && had.has(id)) {
-      await store.updateModel(app, id, { ...model, position });
-      had.delete(id);
-    } else await store.createModel({ ...model, appId: app, projectId, position });
-  }
-  for (const id of had.keys()) await store.deleteModel(app, id);
-  refresh();
-  return { ok: true, models: await store.listModels(app, projectId) };
+  return done(saveModels(await officeOf(await realtyAction("catalog")), projectId, input));
 }
 
 /** Makes the project's units from its buildings, what is on a storey and its prices, in place of the ones it has. */
 export async function buildRealtyUnitsAction(projectId: number, input: unknown): Promise<RealtyReply<{ count: number }>> {
-  const desk = await realtyAction("catalog");
-  const store = await getRealtyStore();
-  const app = desk.app.id;
-  const project = isId(projectId) ? await store.getProject(app, projectId) : null;
-  if (!project) return no("gone");
-  const parsed = layoutSchema.safeParse(input);
-  if (!parsed.success) return no("check", errorsOf(parsed.error));
-  const models = await store.listModels(app, projectId);
-  const { buildings, slots, firstFloor, purpose } = parsed.data;
-  const plan = planUnits({ buildings, slots: slots.map((at) => (at === null ? null : (models[at] ?? null))), firstFloor, purpose, perMetreCents: project.price?.perMetreCents ?? 0, floorPercent: project.price?.floorPercent ?? 0 });
-  if (!plan) return no("many");
-  const made = await store.replaceUnits(app, projectId, plan.buildings, plan.units, new Date());
-  if (!made.ok) return no("unitsTaken");
-  await recordStaffChange(desk.context, `Made ${made.count} units of "${project.name}"`);
-  refresh();
-  return { ok: true, count: made.count };
+  return done(buildUnits(await officeOf(await realtyAction("catalog")), projectId, input));
 }
 
 export async function setRealtyProjectStatusAction(id: number, status: RealtyProjectStatus): Promise<RealtyReply> {
-  const desk = await realtyAction("catalog");
-  const store = await getRealtyStore();
-  const project = isId(id) ? await store.getProject(desk.app.id, id) : null;
-  if (!project || !REALTY_PROJECT_STATUSES.includes(status)) return no("gone");
-  await store.updateProject(desk.app.id, id, { status }, new Date());
-  await recordStaffChange(desk.context, `Set the project "${project.name}" to ${status}`);
-  refresh();
-  return { ok: true };
+  return done(setProjectStatus(await officeOf(await realtyAction("catalog")), id, status));
 }
 
 export async function deleteRealtyProjectAction(id: number): Promise<RealtyReply> {
-  const desk = await realtyAction("catalog");
-  const store = await getRealtyStore();
-  const project = isId(id) ? await store.getProject(desk.app.id, id) : null;
-  if (!project) return no("gone");
-  if ((await store.countUnits(desk.app.id)).some((c) => c.projectId === id && c.status === "reserved")) return no("unitsReserved");
-  await store.deleteProject(desk.app.id, id);
-  await recordStaffChange(desk.context, `Deleted the project "${project.name}"`);
-  refresh();
-  return { ok: true };
+  return done(deleteProject(await officeOf(await realtyAction("catalog")), id));
 }
 
 // Units and properties
 
 export async function saveRealtyUnitAction(where: { id: number | null; projectId: number | null }, input: unknown): Promise<RealtyReply<{ id: number }>> {
-  const desk = await realtyAction("catalog");
-  const store = await getRealtyStore();
-  const app = desk.app.id;
-  const settings = await settingsOf(desk.app);
-  const parsed = unitSchema(settings.currency).safeParse(input);
-  if (!parsed.success) return no("check", errorsOf(parsed.error));
-  const { price, held, ...unit } = parsed.data;
-  if (!(await ownPictures(desk, [...unit.photos, ...unit.rooms.map((r) => r.picture)]))) return no("photo");
-  const now = new Date();
-  const row = { ...EMPTY_UNIT, ...unit, priceCents: price };
-  if (where.id !== null) {
-    const old = isId(where.id) ? await store.getUnit(app, where.id) : null;
-    if (!old) return no("gone");
-    if (!(await store.updateUnit(app, old.id, { ...row, sample: false }, now))) return no("check", { code: "taken" });
-    if (old.status === "available" || old.status === "held") await store.moveUnit(app, old.id, { statuses: ["available", "held"], leadId: null }, { status: held ? "held" : "available", leadId: null }, now);
-    refresh();
-    return { ok: true, id: old.id };
-  }
-  const { projectId } = where;
-  if (projectId !== null && (!isId(projectId) || !(await store.getProject(app, projectId)))) return no("gone");
-  const siblings = await store.listUnits({ appId: app, projectId });
-  if (siblings.length >= (projectId === null ? REALTY_LIMITS.properties : REALTY_LIMITS.units)) return no("many");
-  const made = await store.createUnit({ ...row, appId: app, projectId, buildingId: null, modelId: null, status: held ? "held" : "available", leadId: null, sample: false, position: siblings.length }, now);
-  if (!made) return no("check", { code: "taken" });
-  refresh();
-  return { ok: true, id: made.id };
+  return done(saveUnit(await officeOf(await realtyAction("catalog")), where, input));
 }
 
 export async function deleteRealtyUnitAction(id: number): Promise<RealtyReply> {
-  const desk = await realtyAction("catalog");
-  if (!isId(id) || !(await (await getRealtyStore()).deleteUnit(desk.app.id, id))) return no("unitTaken");
-  refresh();
-  return { ok: true };
+  return done(deleteUnit(await officeOf(await realtyAction("catalog")), id));
 }
 
 export interface ImportReport {
@@ -283,18 +181,8 @@ export async function chooseRealtyUnitAction(id: number, unitId: number | null):
 
 export async function saveRealtyLeadAction(id: number, input: unknown, wish: unknown): Promise<RealtyReply> {
   const desk = await realtyAction("messages");
-  const found = await lead(desk, id);
-  if (!found) return no("gone");
-  const settings = await settingsOf(desk.app);
-  const person = leadSchema.safeParse(input);
-  const wants = wishSchema(settings.currency).safeParse(wish);
-  if (!person.success || !wants.success) return no("check", { ...(person.error ? errorsOf(person.error) : {}), ...(wants.error ? errorsOf(wants.error) : {}) });
-  const phone = person.data.phone ? readPhone(person.data.phone, codeOf(settings)) : null;
-  if (person.data.phone && !phone) return no("check", { phone: "phone" });
-  const { budgetMin, budgetMax, ...rest } = wants.data;
-  const saved = await (await getRealtyStore()).updateLead(desk.app.id, id, { ...person.data, phone, wish: { ...rest, budgetMinCents: budgetMin, budgetMaxCents: budgetMax } }, new Date());
-  refresh();
-  return saved ? { ok: true } : no("gone");
+  if (!(await lead(desk, id))) return no("gone");
+  return done(saveLead(await officeOf(desk), id, input, wish));
 }
 
 export async function deleteRealtyLeadAction(id: number): Promise<RealtyReply> {

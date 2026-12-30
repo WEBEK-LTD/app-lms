@@ -49,6 +49,7 @@ export async function listProjects(ctx: OwnerContext, params: Record<string, str
         photo_url: picture(ctx, p.photos[0] ?? p.picture),
         units: count(units.filter((u) => u.projectId === p.id)),
       })),
+      // Whether this person adds and changes projects and units.
       // What is sold or rented one by one, outside the projects.
       properties: count(units.filter((u) => u.projectId === null)),
     },
@@ -141,47 +142,56 @@ export async function listContracts(ctx: OwnerContext, params: Record<string, st
 
 export async function getContract(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {
   const w = await workOf(ctx, params);
+  return { status: 200, body: await contractDetail(w, intParam(params.contract_id)) };
+}
+
+export async function contractDetail(w: Work, id: number) {
   const { t, date } = w.text;
-  const c = await w.realty.getContract(w.app.id, intParam(params.contract_id));
+  const c = await w.realty.getContract(w.app.id, id);
   if (!c || !mine(w, c)) throw notFound();
   const [payments, lead] = await Promise.all([w.realty.listInstalments({ appId: w.app.id, contractId: c.id }), c.leadId === null ? null : w.realty.getLead(w.app.id, c.leadId)]);
   const today = utcToLocal(w.now, w.settings.timeZone).date;
   const state = paymentsState(payments, today);
   const signed = c.status === "signed";
+  const open = c.status === "draft" || c.status === "sent";
   return {
-    status: 200,
-    body: {
-      id: c.id,
-      number: c.number,
-      status: c.status,
-      status_label: t(`realty.contract_${c.status}` as DashKey),
-      client: c.clientName,
-      phone: c.clientPhone,
-      lead_id: lead && mine(w, lead) ? lead.id : null,
-      unit: placeOf(c),
-      place: c.place,
-      area: c.area === null ? null : t(`realty.area_${w.settings.areaUnit}`, { area: c.area }),
-      price: money(w, c.priceCents),
-      signed: signed && c.signedAt ? t(c.signed?.by === "app" ? "realty.signedInApp" : "realty.signedOnPaper", { name: c.signed?.name ?? c.clientName, day: date(c.signedAt, { day: "numeric", month: "long", year: "numeric", timeZone: w.settings.timeZone }) }) : null,
-      // What was received, once it is signed.
-      paid: signed ? money(w, state.paidCents) : null,
-      left: signed ? money(w, state.leftCents) : null,
-      late: signed && state.late ? money(w, state.lateCents) : null,
-      paid_percent: signed && c.priceCents > 0 ? Math.round((state.paidCents / c.priceCents) * 100) : 0,
-      payments: payments.map((p) => ({
-        id: p.id,
-        label: p.seq === 0 ? t("realty.downPayment") : t("realty.instalmentN", { n: p.seq }),
-        day: dayText(w, p.dueOn),
-        amount: money(w, p.amountCents),
-        paid: p.paidAt !== null,
-        late: signed && p.paidAt === null && p.dueOn < today,
-      })),
-      commission:
-        c.commissionCents > 0 && c.status !== "cancelled"
-          ? { amount: money(w, c.commissionCents), agent: c.agentId ? (w.nameOf.get(c.agentId) ?? t("realty.someone")) : null, paid: c.commissionPaidAt !== null, says: t(c.commissionPaidAt ? "realty.commissionPaid" : signed ? "realty.commissionDue" : "realty.commissionAfter") }
-          : null,
-      terms: c.terms,
-    },
+    id: c.id,
+    number: c.number,
+    status: c.status,
+    status_label: t(`realty.contract_${c.status}` as DashKey),
+    client: c.clientName,
+    phone: c.clientPhone,
+    lead_id: lead && mine(w, lead) ? lead.id : null,
+    unit: placeOf(c),
+    place: c.place,
+    area: c.area === null ? null : t(`realty.area_${w.settings.areaUnit}`, { area: c.area }),
+    price: money(w, c.priceCents),
+    signed: signed && c.signedAt ? t(c.signed?.by === "app" ? "realty.signedInApp" : "realty.signedOnPaper", { name: c.signed?.name ?? c.clientName, day: date(c.signedAt, { day: "numeric", month: "long", year: "numeric", timeZone: w.settings.timeZone }) }) : null,
+    // What was received, once it is signed.
+    paid: signed ? money(w, state.paidCents) : null,
+    left: signed ? money(w, state.leftCents) : null,
+    late: signed && state.late ? money(w, state.lateCents) : null,
+    paid_percent: signed && c.priceCents > 0 ? Math.round((state.paidCents / c.priceCents) * 100) : 0,
+    payments: payments.map((p) => ({
+      id: p.id,
+      label: p.seq === 0 ? t("realty.downPayment") : t("realty.instalmentN", { n: p.seq }),
+      day: dayText(w, p.dueOn),
+      amount: money(w, p.amountCents),
+      paid: p.paidAt !== null,
+      late: signed && p.paidAt === null && p.dueOn < today,
+    })),
+    commission:
+      c.commissionCents > 0 && c.status !== "cancelled"
+        ? { amount: money(w, c.commissionCents), agent: c.agentId ? (w.nameOf.get(c.agentId) ?? t("realty.someone")) : null, paid: c.commissionPaidAt !== null, says: t(c.commissionPaidAt ? "realty.commissionPaid" : signed ? "realty.commissionDue" : "realty.commissionAfter") }
+        : null,
+    terms: c.terms,
+    // What this person can do with it now.
+    can: [
+      ...(open ? ["edit", "sign", "cancel"] : []),
+      ...(c.status === "draft" && lead && mine(w, lead) && lead.userId !== null ? ["send"] : []),
+      ...(signed && w.all ? ["cancel", "pay"] : []),
+      ...(signed && w.all && c.commissionCents > 0 ? [c.commissionPaidAt ? "commission_unpaid" : "commission_paid"] : []),
+    ],
   };
 }
 

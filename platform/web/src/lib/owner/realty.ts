@@ -43,10 +43,12 @@ const depsOf = (w: Work) => ({ store: w.realty, now: w.now, by: w.me });
 const visitDeps = (ctx: OwnerContext, w: Work): VisitDeps => ({ ...depsOf(w), app: w.app, data: ctx.deps.store, settings: w.settings });
 
 /** A sentence of the dashboard's, already in the person's language. */
-const refuse = (w: Work, why: string) => new OwnerError(409, "conflict", w.text.t(`realty.why_${why}` as DashKey));
-const wrong = (w: Work, errors: Record<string, string>) => invalid(Object.fromEntries(Object.entries(errors).map(([field, e]) => [field, w.text.t(`realty.e_${e}` as DashKey)])), w.text.t("realty.why_check"));
+export const refuse = (w: Work, why: string) => new OwnerError(409, "conflict", w.text.t(`realty.why_${why}` as DashKey));
+/** `plan.downPercent` as the API names it: `plan.down_percent`. */
+const wire = (field: string) => field.replace(/Cents$/, "").replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
+export const wrong = (w: Work, errors: Record<string, string>) => invalid(Object.fromEntries(Object.entries(errors).map(([field, e]) => [wire(field), w.text.t(`realty.e_${e}` as DashKey)])), w.text.t("realty.why_check"));
 
-async function clientOf(w: Work, params: Record<string, string>): Promise<RealtyLead> {
+export async function clientOf(w: Work, params: Record<string, string>): Promise<RealtyLead> {
   const lead = await w.realty.getLead(w.app.id, intParam(params.lead_id));
   if (!lead || !mine(w, lead)) throw notFound();
   return lead;
@@ -133,7 +135,7 @@ export async function listClients(ctx: OwnerContext, params: Record<string, stri
   return { status: 200, body: { ...pageJson(page, found.total), items: found.items.map((l) => clientJson(w, l, units)), counts } };
 }
 
-async function detail(ctx: OwnerContext, w: Work, id: number): Promise<OwnerResult> {
+export async function detail(ctx: OwnerContext, w: Work, id: number): Promise<OwnerResult> {
   const { realty, app, now, settings, text } = w;
   const { t, lang } = text;
   const lead = await realty.getLead(app.id, id);
@@ -157,6 +159,8 @@ async function detail(ctx: OwnerContext, w: Work, id: number): Promise<OwnerResu
     body: {
       ...clientJson(w, lead, new Map(unit ? [[unit.id, unit]] : [])),
       email: lead.email,
+      // A contract of their unit can be written now: it is for sale, theirs to take, and has none.
+      can_write_contract: unit !== null && unit.purpose === "sale" && lead.stage !== "lost" && (unit.leadId === null || unit.leadId === lead.id) && !contracts.some((c) => c.unitId === unit.id && c.status !== "cancelled"),
       next_at: iso(lead.nextAt),
       lost_reason: lead.lostReason,
       wish,
