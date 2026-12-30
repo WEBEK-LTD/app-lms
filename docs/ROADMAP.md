@@ -6356,8 +6356,6 @@ the frame to it and left every drag to the lesson.
 | [x] | 309.3 Reaches the apps in the stores with `CLIENT_APP_RELEASE` 21, as the owner asked (every active app, 4 an hour) | `publish-for-all.test.ts` |
 | [ ] | 309.4 The exam tried on a real iPhone | the owner |
 
-<<<<<<< HEAD
-=======
 ## Phase 311: Seven store looks with living scenes
 
 The owner (30 December): the seven designs of their own shop theme (صبغة,
@@ -6382,7 +6380,6 @@ the owner opens them: nothing in Studio, /start or the market changes before.
 | [x] | 311.10 Opened on the owner's word (30 December), beside the designs there were: none is replaced or removed | `phase311-store-looks.test.ts` |
 | [ ] | 311.8 The apps in the stores draw the scenes only from the next `CLIENT_APP_RELEASE` | the owner |
 
->>>>>>> origin/main
 ## Phase 312: the school as a model, in real 3D
 
 The owner (30 December): a new look for the school's app, different from the
@@ -6402,8 +6399,6 @@ they are, and the demo stays look A.
 | [ ] | 312.7 On the live site after the deploy the owner approved on 30 December ("تمام انشر الموقع", with 311 and 313): the model's pictures answer, the school's page and /start show the model first and its other looks after it | |
 | [ ] | 312.8 The school's demo app moves to the model, once the demo app's own build has its parts (312.5) | the owner |
 
-<<<<<<< HEAD
-=======
 ## Phase 313: The flower shop's looks Ruban, Majorelle, Herbier and Atelier
 
 The owner (30 December): the four templates of their florist's WordPress
@@ -6427,7 +6422,6 @@ used. (310 to 312 are other work.)
 | [ ] | 313.9 In the clients' apps with the next `CLIENT_APP_RELEASE`, once the owner says so; until then an app already built shows the lists as cards and leaves the gift sentence out | the owner |
 | [ ] | 313.10 Tried on a real iPhone and Android phone | the owner |
 
->>>>>>> origin/main
 ## Phase 314: an iPhone app never given up for want of a Mac
 
 The owner (30 December), after four builds of an app in a row ended without
