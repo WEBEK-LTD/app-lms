@@ -93,7 +93,16 @@ PushTarget pushTarget(Map<String, dynamic> data) {
   final storeRequest = value('store_request_id');
   // 272 A website's WooCommerce order (kind new_site_order).
   final siteOrder = id('site_order_id');
-  final location = foodOrder != null
+  // 315 An entry of what the app holds (a test drive, a trip) opens itself.
+  final contentKind = value('content_kind');
+  final contentId = value('content_id');
+  final location = contentKind != null && contentId != null
+      ? Paths.contentItem(
+          contentKind,
+          contentId,
+          parent: value('content_parent'),
+        )
+      : foodOrder != null
       ? Paths.foodOrder(foodOrder)
       : shipment != null
       ? Paths.shipment(shipment)

@@ -1,3 +1,4 @@
+import type { NewRequest } from "../owner/requests-push";
 import { courierWho } from "../delivery/service";
 import { currencyCodeOf, currencyDigits, currencyOptions } from "../money/currencies";
 import { cleanPrices } from "../money/clean";
@@ -134,6 +135,8 @@ export interface HostedContext {
   plan?: PlanInfo | null;
   /** 13.2 Called with the app's number of users after a sign-up, or a sign-up refused at the limit (owner notices). */
   onUsersCounted?: (count: number) => Promise<void>;
+  /** 315 What a customer sent without an order (a device to trade in): a push to the business. */
+  onRequest?: (request: NewRequest) => Promise<void>;
   now: Date;
   ip: string;
   /** 85.1 The country the request came from (lib/geo.ts), kept on the phone for campaigns' audiences. */

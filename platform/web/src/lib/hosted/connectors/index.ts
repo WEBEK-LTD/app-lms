@@ -1,4 +1,5 @@
 import { decrypt, encrypt } from "../../crypto/encryption";
+import type { NewRequest } from "../../owner/requests-push";
 import type { DataStore } from "../../data/store";
 import type { App, ConnectorConfig } from "../../data/types";
 import type { BookingAppointment } from "../../data/types";
@@ -72,6 +73,8 @@ export function connectorFor(
     platformUrl: string;
     onBooked?: (appointment: BookingAppointment) => Promise<void>;
     onInquiry?: ListingsDeps["onInquiry"];
+    /** 315 What a customer sent: a test drive, a trip, a place in a class (pushes to the business's phones). */
+    onRequest?: (request: NewRequest) => Promise<void>;
     /** 63 A course question or review (pushes to the business's phones). */
     onQuestion?: CoursesDeps["onQuestion"];
     onReview?: CoursesDeps["onReview"];

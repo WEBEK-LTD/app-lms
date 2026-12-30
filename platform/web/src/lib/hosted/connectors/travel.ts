@@ -1,4 +1,5 @@
 import { randomInt } from "node:crypto";
+import type { NewRequest } from "../../owner/requests-push";
 import { paymentsSetUp } from "../../catalog/settings";
 import { parsePrice } from "../../catalog/money";
 import type { DataStore } from "../../data/store";
@@ -50,6 +51,8 @@ export interface TravelConnectorDeps {
   cardPayments?: boolean;
   /** Signs the boarding passes' codes and the pay links (each app's key is made from it); read from the environment when left out. */
   signingSecret?: string;
+  /** 315 Told of what a customer sent (a push to the business); failures don't fail the request. */
+  onRequest?: (request: NewRequest) => Promise<void>;
 }
 
 const signIn = () => error(401, "invalid_token", "Your session has ended. Please sign in again.");
@@ -339,6 +342,8 @@ export class TravelConnector implements Connector {
     if (extras.payment === "now" && (!ctx.settings.payNow || !this.canTakeCards)) return error(503, "payments_unavailable", "Paying in the app isn't available right now. Please try again later.");
     const made = await this.deps.store.createTravelBooking(newBooking(ctx, request.user, priced.priced, extras, newReference((n) => randomInt(n)), request.lang ?? null), priced.check, request.now);
     if (!made.ok) return error(409, "not_available", "That's no longer free. Please choose again.");
+    // Paid at the hotel, it is booked now; paid in the app, once it is paid (lib/catalog/payment.ts).
+    if (extras.payment === "at_hotel") await this.deps.onRequest?.({ trip: made.booking }).catch(() => undefined);
     return { status: 201, body: await this.json(ctx, made.booking) };
   }
 
