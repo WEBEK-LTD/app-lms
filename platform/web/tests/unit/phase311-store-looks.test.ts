@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { newApp } from "@/lib/app/setup";
-import { detailsFormText, parseDetailsForm, valuePhoto } from "@/lib/catalog/details";
+import { detailsFormText, optionExtras, parseDetailsForm, valuePhoto } from "@/lib/catalog/details";
 import { encryptPaymentKeys } from "@/lib/catalog/settings";
 import { DEFAULT_CATALOG_SETTINGS, DEFAULT_HOSTED_SETTINGS, type App } from "@/lib/data/types";
 import type { MemoryStore } from "@/lib/data/memory";
@@ -15,11 +15,12 @@ import { itemSourcesFor } from "@/lib/pages/sources";
 import { LOOK_SCENES, STORE_LOOKS, type StudioNode, type StudioPage } from "@/lib/pages/types";
 import { parseStudioPage } from "@/lib/pages/validate";
 import { APP_WORDS } from "@/lib/studio/app-words";
-import { ELEMENTS, newNode } from "@/lib/studio/elements";
+import { ELEMENTS, LOOK_SCENE_ELEMENT, newNode } from "@/lib/studio/elements";
 import { shopTypeOfDesign } from "@/lib/studio/shop-types";
 import { TEMPLATES, type SectionContext, type SectionWord } from "@/lib/studio/sections";
 import { startLayout } from "@/lib/studio/start";
-import { lookOfTemplate, STORE_LOOK_IDS, STORE_LOOKS_SPEC, storeLookProject } from "@/lib/studio/store-looks";
+import { lookOfTemplate, STORE_LOOK_IDS, STORE_LOOKS_SPEC, storeLookProject, storeLookTemplates } from "@/lib/studio/store-looks";
+import { STORE_LOOKS_OPEN } from "@/lib/studio/store-looks-open";
 import { dashboardMessages } from "@/i18n/dashboard";
 import { expectContract } from "./contract";
 import { KEY, setupClient } from "./helpers";
@@ -95,7 +96,7 @@ async function shop(design: string): Promise<{ store: MemoryStore; app: App; pol
   ] as const) await make(name, category, [photo], price, sale);
   const polo = await make("بولو مضلّع", "بولو", Object.values(COLOURS).map(([f]) => `polo-${f}`), 890, null, {
     variants: { attributes: [{ name: "المقاس", values: SIZES }, { name: "اللون", values: names }], items },
-    details: { swatches: Object.fromEntries(names.map((n) => [n, COLOURS[n]![1]])), valuePhotos: Object.fromEntries(names.map((n, i) => [n, i + 1])) },
+    details: { swatches: Object.fromEntries(names.map((n) => [n, COLOURS[n]![1]])), valuePhotos: Object.fromEntries(names.map((n, i) => [n, i + 1])), sizeWeights: { S: [58, 66], M: [66, 75], L: [75, 85], XL: [85, 95], "2XL": [95, 105], "3XL": [105, 115] } },
   });
   return { store, app: (await store.getAppById(app.id))!, polo: polo.id };
 }
@@ -104,7 +105,7 @@ describe("311 the look_scene element", () => {
   const ok = (node: unknown, app: Pick<App, "appType" | "backend" | "vertical"> = STORE_APP) => parseStudioPage({ body: { id: "root", type: "column", children: [node] } } as StudioPage, app, LANGS);
 
   it("is a clothes shop's, starts as the dye bath and takes every look's every scene", () => {
-    expect(ELEMENTS.find((e) => e.type === "look_scene")).toMatchObject({ only: "store" });
+    expect(LOOK_SCENE_ELEMENT).toMatchObject({ type: "look_scene", only: "store" });
     expect(ok(newNode("look_scene", { source: "products", brand: "#000000", text: () => "", newId: () => "l1" })).ok).toBe(true);
     for (const look of STORE_LOOKS) for (const scene of LOOK_SCENES) expect(ok({ id: "l", type: "look_scene", look_scene: { look, scene, count: 4, product_id: 7 }, text: "تسوّق" }).ok, `${look}/${scene}`).toBe(true);
   });
@@ -137,11 +138,23 @@ describe("311 a photo for each colour", () => {
   });
 });
 
+describe("311 the weight each size is for", () => {
+  it("is written from-to in kg, kept, served with the size, and refused when wrong", () => {
+    const parsed = parseDetailsForm({ detailSizeWeights: "M: 66-75\nL: 75 – 85" });
+    expect(parsed).toEqual({ ok: true, value: { sizeWeights: { M: [66, 75], L: [75, 85] } } });
+    if (!parsed.ok) return;
+    expect(detailsFormText(parsed.value).sizeWeights).toBe("M: 66-75\nL: 75-85");
+    expect(optionExtras(parsed.value, "M")).toEqual({ weight_kg: { min: 66, max: 75 } });
+    expect(optionExtras(parsed.value, "S")).toEqual({});
+    for (const wrong of ["M: 75-66", "M: heavy", "M: 0-20", "66-75"]) expect(parseDetailsForm({ detailSizeWeights: wrong }).ok, wrong).toBe(false);
+  });
+});
+
 describe("311 the seven store looks", () => {
   it("are templates of the clothes shop, named in the dashboard's three languages", () => {
     expect(STORE_LOOK_IDS.map(lookOfTemplate)).toEqual([...STORE_LOOKS]);
     for (const id of STORE_LOOK_IDS) {
-      expect(TEMPLATES.find((t) => t.id === id), id).toMatchObject({ fits: { types: ["store"], plain: true }, isNew: true });
+      expect(storeLookTemplates().find((t) => t.id === id), id).toMatchObject({ fits: { types: ["store"], plain: true }, isNew: true });
       expect(shopTypeOfDesign(id)?.id).toBe("clothes");
       for (const lang of ["en", "ar", "tr"] as const) {
         const studio = dashboardMessages(lang).studio as unknown as Record<string, string>;
@@ -149,6 +162,12 @@ describe("311 the seven store looks", () => {
         expect(studio[`tplText_${id}`], `${id} ${lang}`).toBeTruthy();
       }
     }
+  });
+
+  it("are offered nowhere until they open", () => {
+    expect(STORE_LOOKS_OPEN).toBe(false);
+    expect(ELEMENTS).not.toContain(LOOK_SCENE_ELEMENT);
+    expect(TEMPLATES.filter((t) => (STORE_LOOK_IDS as readonly string[]).includes(t.id))).toEqual([]);
   });
 
   it("have words that read on their buttons and pages, by day and by night", () => {
@@ -163,7 +182,7 @@ describe("311 the seven store looks", () => {
 
   it.each(STORE_LOOK_IDS)("%s: a project started from it saves and is served whole, each scene where it belongs", async (id) => {
     const look = lookOfTemplate(id);
-    const template = TEMPLATES.find((t) => t.id === id)!;
+    const template = storeLookTemplates().find((t) => t.id === id)!;
     for (const lang of ["en", "ar", "tr"] as const) {
       const parsed = parseStudioPage(template.make(ctxOf(lang)), STORE_APP, { ...LANGS, default: lang });
       expect(parsed.ok, JSON.stringify(parsed).slice(0, 300)).toBe(true);

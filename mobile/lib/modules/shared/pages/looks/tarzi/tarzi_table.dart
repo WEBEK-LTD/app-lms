@@ -30,9 +30,8 @@ double _settle(double t) => t >= 1
 /// pulled, they let the headline out like a seam and pick a size. A loose
 /// thread hangs at the hem; pull it and the garment comes apart again.
 ///
-/// The tapes do not measure a fit. The shop's sizes carry no weights, so
-/// the two figures only point at one of the piece's own sizes, in the order
-/// the shop lists them: see [_TarziTableState._pointed].
+/// The weight tape finds the size by the weights the shop wrote for its
+/// sizes ([LookSize.kg]); without them there are no tapes, only the sizes.
 class TarziTable extends StatefulWidget {
   const TarziTable(this.a, {super.key});
 
@@ -303,25 +302,26 @@ class _TarziTableState extends State<TarziTable>
 
   /* ---- The tapes ---- */
 
-  /// The size the tapes point at. The two figures are only a place between
-  /// a small and a large person, three parts weight and one part height,
-  /// and that place is taken in the list of the piece's sizes from its
-  /// first to its last. One that is sold out gives way to the next larger
-  /// one, then to the next smaller.
+  /// The size the shop says is for this weight: the first whose range holds
+  /// it, else the one whose range is nearest. One that is sold out isn't
+  /// swapped for another: a wrong size is worse than none.
   int? _pointed() {
-    final n = _sizes.length;
-    if (n < 2) return null;
-    final at =
-        ((_weight - 45) / 70).clamp(0.0, 1.0) * .75 +
-        ((_high - 155) / 45).clamp(0.0, 1.0) * .25;
-    final i = (at * (n - 1)).round();
-    for (var k = i; k < n; k++) {
-      if (_sizes[k].inStock) return k;
+    int? best;
+    var far = double.infinity;
+    for (final (i, s) in _sizes.indexed) {
+      final kg = s.kg;
+      if (kg == null) continue;
+      final off = _weight < kg.$1
+          ? kg.$1 - _weight
+          : _weight > kg.$2
+          ? _weight - kg.$2
+          : 0.0;
+      if (off < far) {
+        far = off;
+        best = i;
+      }
     }
-    for (var k = i; k >= 0; k--) {
-      if (_sizes[k].inStock) return k;
-    }
-    return null;
+    return best != null && far <= 3 && _sizes[best].inStock ? best : null;
   }
 
   void _rested(int _) {
@@ -336,7 +336,10 @@ class _TarziTableState extends State<TarziTable>
   Widget build(BuildContext context) {
     final cloth = Cloth.of(a);
     final screen = MediaQuery.sizeOf(context).height;
-    final tapes = _sizes.length > 1 && a.onSize != null;
+    final tapes =
+        _sizes.length > 1 &&
+        a.onSize != null &&
+        _sizes.every((s) => s.kg != null);
     final table = a.height != null
         ? math.max(320.0, a.height! - a.topInset - (tapes ? 400 : 240))
         : (screen - 282).clamp(372.0, 860.0) + (tapes ? 0 : 60);

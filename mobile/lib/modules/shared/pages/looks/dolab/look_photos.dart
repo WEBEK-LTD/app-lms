@@ -45,13 +45,23 @@ class ScenePhoto {
   }
 
   /// A picture the app drew itself; it lies free on nothing.
-  static ScenePhoto drawn(ui.Image image, {Color mean = const Color(0xFFB59775)}) =>
-      ScenePhoto._(image, const Rect.fromLTWH(0, 0, 1, 1), true, mean, _shade(image));
+  static ScenePhoto drawn(
+    ui.Image image, {
+    Color mean = const Color(0xFFB59775),
+  }) => ScenePhoto._(
+    image,
+    const Rect.fromLTWH(0, 0, 1, 1),
+    true,
+    mean,
+    _shade(image),
+  );
 
   /// Reads the picture small. Takes [image] over.
   static Future<ScenePhoto> read(ui.Image image) async {
     const w = 40;
-    final h = math.max(1, (w * image.height / image.width).round()).clamp(1, 160);
+    final h = math
+        .max(1, (w * image.height / image.width).round())
+        .clamp(1, 160);
     final recorder = ui.PictureRecorder();
     Canvas(recorder).drawImageRect(
       image,
@@ -84,7 +94,14 @@ class ScenePhoto {
       }
     }
     final cut = clear > edge * .45;
-    var l = w, t = h, r = 0, b = 0, sum = 0.0, red = 0.0, green = 0.0, blue = 0.0;
+    var l = w,
+        t = h,
+        r = 0,
+        b = 0,
+        sum = 0.0,
+        red = 0.0,
+        green = 0.0,
+        blue = 0.0;
     for (var y = 0; y < h; y++) {
       for (var x = 0; x < w; x++) {
         final i = (y * w + x) * 4, a = px[i + 3];
@@ -102,7 +119,8 @@ class ScenePhoto {
     final ink = !cut || r <= l || b <= t
         ? const Rect.fromLTWH(0, 0, 1, 1)
         : Rect.fromLTRB(l / w, t / h, r / w, b / h);
-    int mean(double v) => sum == 0 ? 128 : (v / sum * 255).round().clamp(0, 255);
+    int mean(double v) =>
+        sum == 0 ? 128 : (v / sum * 255).round().clamp(0, 255);
     return ScenePhoto._(
       image,
       ink,
@@ -142,7 +160,13 @@ class ScenePhoto {
     final picture = recorder.endRecording();
     final out = picture.toImageSync(w.round(), h.round());
     picture.dispose();
-    return ScenePhoto._(out, const Rect.fromLTWH(0, 0, 1, 1), false, mean, _shade(out));
+    return ScenePhoto._(
+      out,
+      const Rect.fromLTWH(0, 0, 1, 1),
+      false,
+      mean,
+      _shade(out),
+    );
   }
 
   static ui.Image _shade(ui.Image image) {
@@ -156,8 +180,15 @@ class ScenePhoto {
       Rect.fromLTWH(w * pad, h * pad, w, h),
       Paint()
         ..filterQuality = FilterQuality.medium
-        ..colorFilter = const ColorFilter.mode(Color(0xFF000000), BlendMode.srcIn)
-        ..imageFilter = ui.ImageFilter.blur(sigmaX: 4, sigmaY: 4, tileMode: TileMode.decal),
+        ..colorFilter = const ColorFilter.mode(
+          Color(0xFF000000),
+          BlendMode.srcIn,
+        )
+        ..imageFilter = ui.ImageFilter.blur(
+          sigmaX: 4,
+          sigmaY: 4,
+          tileMode: TileMode.decal,
+        ),
     );
     final picture = recorder.endRecording();
     final out = picture.toImageSync(width.ceil(), math.max(1, height.ceil()));

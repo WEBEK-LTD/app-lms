@@ -20,11 +20,19 @@ class LookDye {
 }
 
 class LookSize {
-  const LookSize({required this.key, required this.name, this.inStock = true});
+  const LookSize({
+    required this.key,
+    required this.name,
+    this.inStock = true,
+    this.kg,
+  });
 
   final String key;
   final String name;
   final bool inStock;
+
+  /// The body weight it is for, from and to, as the shop wrote it.
+  final (double, double)? kg;
 }
 
 class LookPiece {

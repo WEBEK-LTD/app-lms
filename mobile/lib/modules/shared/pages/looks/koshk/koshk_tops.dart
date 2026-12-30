@@ -14,7 +14,13 @@ import 'koshk_film.dart';
 import 'koshk_hero.dart';
 import 'koshk_ink.dart';
 
-Widget _word(String text, FitText fit, String face, Color color, {TextAlign? align}) => Semantics(
+Widget _word(
+  String text,
+  FitText fit,
+  String face,
+  Color color, {
+  TextAlign? align,
+}) => Semantics(
   header: true,
   child: Text(
     text,
@@ -51,7 +57,8 @@ class KoshkShop extends StatelessWidget {
                 maxSize: math.min(w * .36, 170),
                 lines: 1,
               );
-        final height = a.height ?? a.topInset + (fit == null ? 18 : fit.size + 34) + strip;
+        final height =
+            a.height ?? a.topInset + (fit == null ? 18 : fit.size + 34) + strip;
         return SizedBox(
           height: height,
           child: Stack(
@@ -61,7 +68,8 @@ class KoshkShop extends StatelessWidget {
                 shader: Riso.shader,
                 id: 'red',
                 size: Size(w, height),
-                paint: (canvas, s, p) => layInk(canvas, p, Offset.zero & s, Riso.red),
+                paint: (canvas, s, p) =>
+                    layInk(canvas, p, Offset.zero & s, Riso.red),
               ),
               if (fit != null)
                 PositionedDirectional(
@@ -91,7 +99,12 @@ class KoshkShop extends StatelessWidget {
     );
   }
 
-  static Widget _patch(LookDye d, int i, LookSceneArgs a, {required bool foot}) => Semantics(
+  static Widget _patch(
+    LookDye d,
+    int i,
+    LookSceneArgs a, {
+    required bool foot,
+  }) => Semantics(
     button: true,
     selected: foot,
     label: d.name,
@@ -116,14 +129,21 @@ class _PatchPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final r = Offset.zero & size;
-    canvas.drawRect(Rect.fromLTRB(-.5, 0, r.right + .5, r.bottom), Paint()..color = color);
+    canvas.drawRect(
+      Rect.fromLTRB(-.5, 0, r.right + .5, r.bottom),
+      Paint()..color = color,
+    );
     if (foot) {
-      canvas.drawRect(Rect.fromLTRB(-.5, r.bottom - 8, r.right + .5, r.bottom), Paint()..color = Riso.black);
+      canvas.drawRect(
+        Rect.fromLTRB(-.5, r.bottom - 8, r.right + .5, r.bottom),
+        Paint()..color = Riso.black,
+      );
     }
   }
 
   @override
-  bool shouldRepaint(_PatchPainter old) => old.color != color || old.foot != foot;
+  bool shouldRepaint(_PatchPainter old) =>
+      old.color != color || old.foot != foot;
 }
 
 /// 311 The bag's top: its word as wide as the page, and the thin striped bag
@@ -137,7 +157,8 @@ class KoshkCart extends StatefulWidget {
   State<KoshkCart> createState() => _KoshkCartState();
 }
 
-class _KoshkCartState extends State<KoshkCart> with SingleTickerProviderStateMixin {
+class _KoshkCartState extends State<KoshkCart>
+    with SingleTickerProviderStateMixin {
   late final Ticker _ticker = createTicker(_tick);
   final _clock = ValueNotifier<int>(0);
   double _push = -99;
@@ -147,7 +168,9 @@ class _KoshkCartState extends State<KoshkCart> with SingleTickerProviderStateMix
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final on = !MediaQuery.disableAnimationsOf(context) && TickerMode.valuesOf(context).enabled;
+    final on =
+        !MediaQuery.disableAnimationsOf(context) &&
+        TickerMode.valuesOf(context).enabled;
     if (on && !_ticker.isActive) unawaited(_ticker.start());
     if (!on && _ticker.isActive) _ticker.stop();
   }
@@ -186,7 +209,8 @@ class _KoshkCartState extends State<KoshkCart> with SingleTickerProviderStateMix
                 shader: Riso.shader,
                 id: 'red',
                 size: Size(w, height),
-                paint: (canvas, s, p) => layInk(canvas, p, Offset.zero & s, Riso.red),
+                paint: (canvas, s, p) =>
+                    layInk(canvas, p, Offset.zero & s, Riso.red),
               ),
               if (fit != null)
                 PositionedDirectional(
@@ -205,7 +229,9 @@ class _KoshkCartState extends State<KoshkCart> with SingleTickerProviderStateMix
                   excludeFromSemantics: true,
                   onTap: () => _push = _clock.value.toDouble(),
                   child: RepaintBoundary(
-                    child: CustomPaint(painter: _SackPainter(_clock, () => _push)),
+                    child: CustomPaint(
+                      painter: _SackPainter(_clock, () => _push),
+                    ),
                   ),
                 ),
               ),
@@ -263,7 +289,8 @@ class _SackPainter extends CustomPainter {
     final path = Path();
     for (final m in RegExp(r'([MLCZ])([^MLCZ]*)').allMatches(d)) {
       final n = [
-        for (final x in RegExp(r'-?[\d.]+').allMatches(m[2]!)) double.parse(x[0]!),
+        for (final x in RegExp(r'-?[\d.]+').allMatches(m[2]!))
+          double.parse(x[0]!),
       ];
       switch (m[1]) {
         case 'M':
@@ -281,23 +308,53 @@ class _SackPainter extends CustomPainter {
 
   /// One upright stripe: it follows both sides of the bag.
   static Path _stripe(int i) {
-    const rows = [(-4.0, 115.0, 485.0), (214.0, 58.0, 545.0), (488.0, 33.0, 571.0), (762.0, 72.0, 535.0)];
-    double at(int row, double t) => rows[row].$2 + (rows[row].$3 - rows[row].$2) * t;
+    const rows = [
+      (-4.0, 115.0, 485.0),
+      (214.0, 58.0, 545.0),
+      (488.0, 33.0, 571.0),
+      (762.0, 72.0, 535.0),
+    ];
+    double at(int row, double t) =>
+        rows[row].$2 + (rows[row].$3 - rows[row].$2) * t;
     final a = i / 8.55, b = a + .062;
     final path = Path()..moveTo(at(0, a), -4);
     void down(double t) {
       path
-        ..quadraticBezierTo(at(1, t) + (at(0, t) - at(1, t)) * .3, 130, at(1, t), 214)
+        ..quadraticBezierTo(
+          at(1, t) + (at(0, t) - at(1, t)) * .3,
+          130,
+          at(1, t),
+          214,
+        )
         ..cubicTo(at(2, t), 330, at(2, t), 420, at(2, t), 488)
-        ..cubicTo(at(2, t), 580, at(3, t) + (at(2, t) - at(3, t)) * .5, 680, at(3, t), 762);
+        ..cubicTo(
+          at(2, t),
+          580,
+          at(3, t) + (at(2, t) - at(3, t)) * .5,
+          680,
+          at(3, t),
+          762,
+        );
     }
 
     down(a);
     path.lineTo(at(3, b), 762);
     path
-      ..cubicTo(at(3, b) + (at(2, b) - at(3, b)) * .5, 680, at(2, b), 580, at(2, b), 488)
+      ..cubicTo(
+        at(3, b) + (at(2, b) - at(3, b)) * .5,
+        680,
+        at(2, b),
+        580,
+        at(2, b),
+        488,
+      )
       ..cubicTo(at(2, b), 420, at(2, b), 330, at(1, b), 214)
-      ..quadraticBezierTo(at(1, b) + (at(0, b) - at(1, b)) * .3, 130, at(0, b), -4)
+      ..quadraticBezierTo(
+        at(1, b) + (at(0, b) - at(1, b)) * .3,
+        130,
+        at(0, b),
+        -4,
+      )
       ..close();
     return path;
   }
@@ -307,8 +364,11 @@ class _SackPainter extends CustomPainter {
     final s = size.height / 800, t = clock.value / 12;
     // Twelve pictures a second: it swings, leans and fills.
     final since = (clock.value - push()) / 12;
-    final knock = since >= 0 && since < 1.6 ? math.sin(since * 9) * math.exp(-since * 2.4) * .22 : 0.0;
-    final wind = math.sin(t * 1.5) * .10 + math.sin(t * 2.9 + 1) * .035 + .05 + knock;
+    final knock = since >= 0 && since < 1.6
+        ? math.sin(since * 9) * math.exp(-since * 2.4) * .22
+        : 0.0;
+    final wind =
+        math.sin(t * 1.5) * .10 + math.sin(t * 2.9 + 1) * .035 + .05 + knock;
     canvas
       ..save()
       ..translate(size.width / 2, 12)
@@ -331,7 +391,10 @@ class _SackPainter extends CustomPainter {
       ..drawPath(_shape, Paint()..color = const Color(0x21FFFAF0))
       ..drawPath(_light, Paint()..color = const Color(0x9EFFFFFF))
       ..restore()
-      ..drawPath(_inside, Paint()..color = Color.alphaBlend(const Color(0x8014110F), Riso.red));
+      ..drawPath(
+        _inside,
+        Paint()..color = Color.alphaBlend(const Color(0x8014110F), Riso.red),
+      );
     Paint line(double w) => Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = w
@@ -361,7 +424,8 @@ class KoshkPacket extends StatefulWidget {
   State<KoshkPacket> createState() => _KoshkPacketState();
 }
 
-class _KoshkPacketState extends State<KoshkPacket> with ScenePhotos, FoldedCloth {
+class _KoshkPacketState extends State<KoshkPacket>
+    with ScenePhotos, FoldedCloth {
   final _packet = GlobalKey<WrappedState>();
 
   @override
@@ -409,7 +473,8 @@ class _KoshkPacketState extends State<KoshkPacket> with ScenePhotos, FoldedCloth
                 lines: 1,
               );
         final word = fit == null ? 0.0 : fit.size + 6;
-        final height = a.height ?? a.topInset + word + math.min(w * .84, 520) + 6 + under;
+        final height =
+            a.height ?? a.topInset + word + math.min(w * .84, 520) + 6 + under;
         final sheet = Size(w, height - a.topInset - word - under);
         final d = (sheet.height * .32).clamp(84.0, 132.0);
         final seal = Offset(w - 13 - d / 2, sheet.height - 16 - d / 2);
@@ -425,9 +490,19 @@ class _KoshkPacketState extends State<KoshkPacket> with ScenePhotos, FoldedCloth
                 id: (plates.ground, ground, under),
                 size: Size(w, height),
                 paint: (canvas, s, program) {
-                  layInk(canvas, program, Rect.fromLTWH(0, 0, w, height - under), plates.ground);
+                  layInk(
+                    canvas,
+                    program,
+                    Rect.fromLTWH(0, 0, w, height - under),
+                    plates.ground,
+                  );
                   if (under > 0) {
-                    layInk(canvas, program, Rect.fromLTWH(0, height - under, w, under), ground);
+                    layInk(
+                      canvas,
+                      program,
+                      Rect.fromLTWH(0, height - under, w, under),
+                      ground,
+                    );
                   }
                 },
               ),
@@ -474,8 +549,11 @@ class _KoshkPacketState extends State<KoshkPacket> with ScenePhotos, FoldedCloth
                             onTap: a.onOpen,
                             child: Stamp(
                               clock: clock,
-                              since: () => math.max(clock.opened, clock.printed),
-                              kind: clock.printed > clock.opened ? StampKind.drop : StampKind.free,
+                              since: () =>
+                                  math.max(clock.opened, clock.printed),
+                              kind: clock.printed > clock.opened
+                                  ? StampKind.drop
+                                  : StampKind.free,
                               child: RepaintBoundary(
                                 child: CustomPaint(
                                   size: Size.infinite,
@@ -581,7 +659,11 @@ class _KoshkPacketState extends State<KoshkPacket> with ScenePhotos, FoldedCloth
       SizedBox(
         height: 54,
         child: CustomPaint(
-          painter: _StripPainter(dyes, on, rtl: Directionality.of(context) == TextDirection.rtl),
+          painter: _StripPainter(
+            dyes,
+            on,
+            rtl: Directionality.of(context) == TextDirection.rtl,
+          ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -621,20 +703,30 @@ class _StripPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width / dyes.length, black = Paint()..color = Riso.black;
     canvas.drawRect(Rect.fromLTRB(0, 7, size.width, 51), black);
-    Rect at(int i) => Rect.fromLTWH(rtl ? size.width - w * (i + 1) : w * i, 9, w, 40);
+    Rect at(int i) =>
+        Rect.fromLTWH(rtl ? size.width - w * (i + 1) : w * i, 9, w, 40);
     for (final (i, d) in dyes.indexed) {
       final r = at(i);
       canvas.drawRect(
-        Rect.fromLTRB(math.max(2, r.left - .3), r.top, math.min(size.width - 2, r.right + .3), r.bottom),
+        Rect.fromLTRB(
+          math.max(2, r.left - .3),
+          r.top,
+          math.min(size.width - 2, r.right + .3),
+          r.bottom,
+        ),
         Paint()..color = d.color,
       );
     }
     final r = at(on);
     canvas
       ..drawRect(Rect.fromLTRB(r.left - 1, 0, r.right + 1, 57), black)
-      ..drawRect(Rect.fromLTRB(r.left + 1, 2, r.right - 1, 50), Paint()..color = dyes[on].color);
+      ..drawRect(
+        Rect.fromLTRB(r.left + 1, 2, r.right - 1, 50),
+        Paint()..color = dyes[on].color,
+      );
   }
 
   @override
-  bool shouldRepaint(_StripPainter old) => old.dyes != dyes || old.on != on || old.rtl != rtl;
+  bool shouldRepaint(_StripPainter old) =>
+      old.dyes != dyes || old.on != on || old.rtl != rtl;
 }

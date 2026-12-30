@@ -71,7 +71,8 @@ class _DolabHeroState extends State<DolabHero>
   bool _hurry = false;
 
   @override
-  ScenePhoto printed(ScenePhoto photo) => photo.print(paper: OakTone.of(dark: false).paper);
+  ScenePhoto printed(ScenePhoto photo) =>
+      photo.print(paper: OakTone.of(dark: false).paper);
 
   @override
   void initState() {
@@ -147,10 +148,17 @@ class _DolabHeroState extends State<DolabHero>
             sizes: p.sizes,
           ),
         for (final i in a.items.where((i) => i.id != p?.id).take(13))
-          _Hung(name: i.name, price: i.price, was: i.wasPrice, url: i.imageUrl, item: i.id),
+          _Hung(
+            name: i.name,
+            price: i.price,
+            was: i.wasPrice,
+            url: i.imageUrl,
+            item: i.id,
+          ),
       ],
     ];
-    final sort = [for (final h in list) '${h.dye}/${h.item}/${h.url}'].join('|');
+    final sort = [for (final h in list) '${h.dye}/${h.item}/${h.url}']
+        .join('|');
     final n = list.length;
     final on = dyes.length > 1 ? a.dye.clamp(0, n - 1) : 0;
     if (sort != _sort) {
@@ -299,7 +307,10 @@ class _DolabHeroState extends State<DolabHero>
           final neck = wide ? 14.0 : 12.0;
           final gh = math.max(
             120.0,
-            math.min((caseH - 52 - rail - neck - 14) * 1.03, w * (wide ? .72 : 1.06)),
+            math.min(
+              (caseH - 52 - rail - neck - 14) * 1.03,
+              w * (wide ? .72 : 1.06),
+            ),
           );
           final gw = gh * .9217, cx = left + room / 2;
           if (_lastWidth != w + gh) {
@@ -309,10 +320,15 @@ class _DolabHeroState extends State<DolabHero>
               ..gh = gh
               ..gw = gw
               ..open = gw * (wide ? .43 : .37)
-              ..sp = ((room / 2 - gw * .4 - gw * .2) / half)
-                  .clamp(gw * .05, gw * .17)
+              ..sp = ((room / 2 - gw * .4 - gw * .2) / half).clamp(
+                gw * .05,
+                gw * .17,
+              )
               ..rest();
-            if (!_calm && _door < 1) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _run() : null);
+            if (!_calm && _door < 1)
+              WidgetsBinding.instance.addPostFrameCallback(
+                (_) => mounted ? _run() : null,
+              );
           }
           final pieceBox = Size(gw * .94, gh * .925);
           final front = _hung.isEmpty ? null : _hung[_rail.at];
@@ -356,7 +372,12 @@ class _DolabHeroState extends State<DolabHero>
                           y: rail,
                           neck: neck,
                           box: pieceBox,
-                          mark: Object.hashAll([_sort, _oak, for (final h in _hung) (photoOf(h.url), coming(h.url))]),
+                          mark: Object.hashAll([
+                            _sort,
+                            _oak,
+                            for (final h in _hung)
+                              (photoOf(h.url), coming(h.url)),
+                          ]),
                         ),
                       ),
                     ),
@@ -366,11 +387,16 @@ class _DolabHeroState extends State<DolabHero>
                 for (final it in _rail.items)
                   _spot(it, left, room, cx, rail, gw, gh),
                 if (front != null)
-                  _tagOn(front, cx, rail + neck + gh * .45, gw, gh, left, sill.top),
-                Positioned.fromRect(
-                  rect: sill,
-                  child: _sill(front, tone),
-                ),
+                  _tagOn(
+                    front,
+                    cx,
+                    rail + neck + gh * .45,
+                    gw,
+                    gh,
+                    left,
+                    sill.top,
+                  ),
+                Positioned.fromRect(rect: sill, child: _sill(front, tone)),
                 if (fit != null)
                   PositionedDirectional(
                     start: 17,
@@ -399,7 +425,8 @@ class _DolabHeroState extends State<DolabHero>
                       shader: Oak.shader,
                       id: (a.dark, 'door', screen.height),
                       size: Size(w / 2, caseH),
-                      paint: (canvas, size, p) => _leaf(canvas, size, p, tone, screen.height),
+                      paint: (canvas, size, p) =>
+                          _leaf(canvas, size, p, tone, screen.height),
                       builder: (_, image) => RepaintBoundary(
                         child: CustomPaint(
                           painter: _DoorPainter(
@@ -443,7 +470,9 @@ class _DolabHeroState extends State<DolabHero>
       excludeFromSemantics: true,
       onTapUp: _hung.isEmpty
           ? null
-          : (d) => _press(_under(d.localPosition.dx - cx, d.localPosition.dy - rail)),
+          : (d) => _press(
+              _under(d.localPosition.dx - cx, d.localPosition.dy - rail),
+            ),
       onHorizontalDragStart: _hung.isEmpty
           ? null
           : (d) {
@@ -480,7 +509,15 @@ class _DolabHeroState extends State<DolabHero>
     ),
   );
 
-  Widget _spot(Hanger it, double left, double room, double cx, double rail, double gw, double gh) {
+  Widget _spot(
+    Hanger it,
+    double left,
+    double room,
+    double cx,
+    double rail,
+    double gw,
+    double gh,
+  ) {
     final h = _hung[it.i], u = it.i - _rail.at;
     final x = cx + _rail.place(u.toDouble());
     final r = u == 0
@@ -522,7 +559,8 @@ class _DolabHeroState extends State<DolabHero>
     double left,
     double foot,
   ) {
-    final em = (gh / 25).clamp(12.5, 15.0), wide = em * 9.8 * (_turned ? 1.24 : 1);
+    final em = (gh / 25).clamp(12.5, 15.0),
+        wide = em * 9.8 * (_turned ? 1.24 : 1);
     // It hangs from the sleeve's seam, higher where the sill comes too near.
     final low = foot - em * 1.15 * 10.4 - (h.sizes.isEmpty ? 6 : 50);
     final top = math.max(28.0, math.min(y, low));
@@ -596,7 +634,9 @@ class _DolabHeroState extends State<DolabHero>
                               child: FittedBox(
                                 fit: BoxFit.scaleDown,
                                 child: ConstrainedBox(
-                                  constraints: const BoxConstraints(maxWidth: 260),
+                                  constraints: const BoxConstraints(
+                                    maxWidth: 260,
+                                  ),
                                   child: Text(
                                     label,
                                     maxLines: 1,
@@ -637,7 +677,12 @@ class _DolabHeroState extends State<DolabHero>
         label: _said(by),
         onTap: on ? () => _go(to) : null,
         // Left is left here, in both directions.
-        child: Icon(icon, size: 26, color: OakTone.pen, textDirection: TextDirection.ltr),
+        child: Icon(
+          icon,
+          size: 26,
+          color: OakTone.pen,
+          textDirection: TextDirection.ltr,
+        ),
       ),
     );
   }
@@ -653,7 +698,15 @@ class _DolabHeroState extends State<DolabHero>
     Color? page,
   }) {
     final all = Offset.zero & size;
-    Oak.lay(canvas, p, all, Oak.plaster, tone.wall, lit: tone.lit, sun: tone.sun);
+    Oak.lay(
+      canvas,
+      p,
+      all,
+      Oak.plaster,
+      tone.wall,
+      lit: tone.lit,
+      sun: tone.sun,
+    );
     final back = Rect.fromLTRB(box.left, 0, box.right, box.bottom - 52);
     final sill = Rect.fromLTRB(box.left, back.bottom, box.right, box.bottom);
     canvas.drawRect(
@@ -685,17 +738,22 @@ class _DolabHeroState extends State<DolabHero>
     }
   }
 
-  static void _leaf(Canvas canvas, Size size, ui.FragmentProgram? p, OakTone tone, double view) =>
-      Oak.lay(
-        canvas,
-        p,
-        Offset.zero & size,
-        Oak.fluted,
-        tone.oak,
-        sun: tone.sun,
-        seed: 3,
-        view: Size(size.width * 2, view),
-      );
+  static void _leaf(
+    Canvas canvas,
+    Size size,
+    ui.FragmentProgram? p,
+    OakTone tone,
+    double view,
+  ) => Oak.lay(
+    canvas,
+    p,
+    Offset.zero & size,
+    Oak.fluted,
+    tone.oak,
+    sun: tone.sun,
+    seed: 3,
+    view: Size(size.width * 2, view),
+  );
 }
 
 /// All that hangs, the furthest first.
@@ -752,7 +810,11 @@ class _RailPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_RailPainter old) =>
-      old.rail != rail || old.box != box || old.cx != cx || old.y != y || old.mark != mark;
+      old.rail != rail ||
+      old.box != box ||
+      old.cx != cx ||
+      old.y != y ||
+      old.mark != mark;
 }
 
 /// The two leaves on one vanishing point; the one on the reading side stays
@@ -778,7 +840,8 @@ class _DoorPainter extends CustomPainter {
     if (t < 1) {
       canvas.drawRect(
         Rect.fromLTWH(0, 0, size.width, caseH),
-        Paint()..color = const Color(0xFF0E0701).withValues(alpha: .74 * (1 - t)),
+        Paint()
+          ..color = const Color(0xFF0E0701).withValues(alpha: .74 * (1 - t)),
       );
     }
     for (final right in [false, true]) {
@@ -795,7 +858,9 @@ class _DoorPainter extends CustomPainter {
     final past = angle > math.pi / 2 - .16;
     final open = past ? 1.0 : math.cos(angle);
     const eye = 1700.0;
-    final deep = past ? .055 : -math.sin(angle) * w / (eye + math.sin(angle) * w) * -1;
+    final deep = past
+        ? .055
+        : -math.sin(angle) * w / (eye + math.sin(angle) * w) * -1;
     final near = past ? strip : w * open;
     final grow = 1 + deep * (past ? 1 : .9);
     final hinge = right ? width : 0.0, tip = right ? width - near : near;
@@ -810,7 +875,8 @@ class _DoorPainter extends CustomPainter {
       Offset(hinge, yAt(caseH, gh)),
     ];
     final iw = leaf.width.toDouble(), ih = leaf.height.toDouble();
-    final u0 = right ? iw : 0.0, u1 = past ? (right ? iw * .6 : iw * .4) : (right ? 0.0 : iw);
+    final u0 = right ? iw : 0.0,
+        u1 = past ? (right ? iw * .6 : iw * .4) : (right ? 0.0 : iw);
     final shade = past ? .92 : 1 - .45 * math.sin(angle);
     final v = (255 * shade).round();
     const steps = 8;
@@ -914,7 +980,11 @@ class _Paper extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(2),
         boxShadow: const [
-          BoxShadow(color: Color(0x521E1206), blurRadius: 6, offset: Offset(2, 3)),
+          BoxShadow(
+            color: Color(0x521E1206),
+            blurRadius: 6,
+            offset: Offset(2, 3),
+          ),
         ],
       ),
       child: Material(
@@ -968,7 +1038,11 @@ class _Tag extends StatelessWidget {
           top: 0,
           height: em * 2.55,
           child: const Center(
-            child: SizedBox(width: 1, height: double.infinity, child: ColoredBox(color: Color(0xFFD8C9A8))),
+            child: SizedBox(
+              width: 1,
+              height: double.infinity,
+              child: ColoredBox(color: Color(0xFFD8C9A8)),
+            ),
           ),
         ),
         Padding(
@@ -998,7 +1072,11 @@ class _Tag extends StatelessWidget {
       color: const Color(0xFFF8F3E8),
       borderRadius: BorderRadius.circular(2),
       boxShadow: const [
-        BoxShadow(color: Color(0x57140A00), blurRadius: 14, offset: Offset(8, 12)),
+        BoxShadow(
+          color: Color(0x57140A00),
+          blurRadius: 14,
+          offset: Offset(8, 12),
+        ),
       ],
     ),
     child: Stack(
@@ -1012,7 +1090,10 @@ class _Tag extends StatelessWidget {
               width: 8,
               height: 8,
               child: DecoratedBox(
-                decoration: BoxDecoration(shape: BoxShape.circle, color: Color(0xFF4A3A2B)),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Color(0xFF4A3A2B),
+                ),
               ),
             ),
           ),
@@ -1025,14 +1106,17 @@ class _Tag extends StatelessWidget {
     ),
   );
 
-  TextStyle _text(double size, FontWeight weight, [Color color = OakTone.pen]) =>
-      TextStyle(
-        fontFamily: a.textFace,
-        fontSize: em * size,
-        height: 1.15,
-        fontWeight: weight,
-        color: color,
-      );
+  TextStyle _text(
+    double size,
+    FontWeight weight, [
+    Color color = OakTone.pen,
+  ]) => TextStyle(
+    fontFamily: a.textFace,
+    fontSize: em * size,
+    height: 1.15,
+    fontWeight: weight,
+    color: color,
+  );
 
   Widget _face() {
     final chosen = h.sizes.where((s) => s.key == a.size).firstOrNull;
@@ -1072,13 +1156,20 @@ class _Tag extends StatelessWidget {
                 children: [
                   Text(
                     h.price!,
-                    style: _text(1.25, FontWeight.w800, h.was == null ? OakTone.pen : OakTone.sale),
+                    style: _text(
+                      1.25,
+                      FontWeight.w800,
+                      h.was == null ? OakTone.pen : OakTone.sale,
+                    ),
                   ),
                   if (h.was != null)
                     Text(
                       h.was!,
-                      style: _text(.88, FontWeight.w400, OakTone.pencil)
-                          .copyWith(decoration: TextDecoration.lineThrough),
+                      style: _text(
+                        .88,
+                        FontWeight.w400,
+                        OakTone.pencil,
+                      ).copyWith(decoration: TextDecoration.lineThrough),
                     ),
                 ],
               ),
@@ -1105,13 +1196,23 @@ class _Tag extends StatelessWidget {
                           Expanded(
                             child: Text(
                               chosen?.name ??
-                                  h.sizes.where((s) => s.inStock).map((s) => s.name).join('  '),
+                                  h.sizes
+                                      .where((s) => s.inStock)
+                                      .map((s) => s.name)
+                                      .join('  '),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: _text(chosen == null ? 1 : 1.25, FontWeight.w700),
+                              style: _text(
+                                chosen == null ? 1 : 1.25,
+                                FontWeight.w700,
+                              ),
                             ),
                           ),
-                          Icon(Symbols.repeat_rounded, size: em * 1.4, color: OakTone.pen),
+                          Icon(
+                            Symbols.repeat_rounded,
+                            size: em * 1.4,
+                            color: OakTone.pen,
+                          ),
                         ],
                       ),
                     ),
@@ -1151,7 +1252,11 @@ class _Tag extends StatelessWidget {
           width: double.infinity,
           child: Align(
             alignment: AlignmentDirectional.centerEnd,
-            child: Icon(Symbols.repeat_rounded, size: em * 1.4, color: OakTone.pen),
+            child: Icon(
+              Symbols.repeat_rounded,
+              size: em * 1.4,
+              color: OakTone.pen,
+            ),
           ),
         ),
       ),
@@ -1225,7 +1330,11 @@ class _Stitch extends CustomPainter {
       ..color = OakTone.stitch
       ..strokeWidth = 1.5;
     for (var x = 0.0; x < size.width; x += 7) {
-      canvas.drawLine(Offset(x, .75), Offset(math.min(size.width, x + 4), .75), paint);
+      canvas.drawLine(
+        Offset(x, .75),
+        Offset(math.min(size.width, x + 4), .75),
+        paint,
+      );
     }
   }
 

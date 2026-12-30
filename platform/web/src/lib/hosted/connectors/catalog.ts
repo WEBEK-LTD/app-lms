@@ -1,4 +1,4 @@
-import { detailsJson, factAttributesJson, productDetails, swatchFor, valuePhoto } from "../../catalog/details";
+import { detailsJson, factAttributesJson, optionExtras, productDetails, valuePhoto } from "../../catalog/details";
 import { checkFulfilment, FULFILMENT_LABELS, fulfilmentConfigJson, fulfilmentOf, orderTimesJson } from "../../catalog/fulfilment";
 import { categoryNameIn } from "../../catalog/category-names";
 import { SERVED_ONLY_LANGUAGES, builtInText } from "../../i18n/builtin";
@@ -688,7 +688,7 @@ export class CatalogConnector implements Connector {
         // 212 Their names and labels in the app's language; their values stay the main ones.
         // 209 Each option's swatch colour where it has one, then its facts as attributes not chosen.
         attributes: [
-          ...(variants ? translatedAttributes(product, this.lang, attributesJson(variants)) : []).map((a) => ({ ...a, options: a.options.map((o) => (swatchFor(details, o.value) ? { ...o, swatch: swatchFor(details, o.value) } : o)) })),
+          ...(variants ? translatedAttributes(product, this.lang, attributesJson(variants)) : []).map((a) => ({ ...a, options: a.options.map((o) => ({ ...o, ...optionExtras(details, o.value) })) })),
           // 228.7 Its facts' names and values in the app's language too.
           ...translatedAttributes(product, this.lang, factAttributesJson(details)),
         ],

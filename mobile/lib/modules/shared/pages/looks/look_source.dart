@@ -103,6 +103,7 @@ LookPiece lookPieceOf(ProductPageController c, Color brand) {
             key: o.value,
             name: o.label,
             inStock: !c.soldOut(sizes.slug, o.value),
+            kg: o.weightKg,
           ),
     ],
   );

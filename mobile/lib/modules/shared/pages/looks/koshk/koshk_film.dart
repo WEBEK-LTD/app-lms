@@ -40,17 +40,26 @@ class _Peel {
   double pressed = 0;
   bool pressing = false;
 
-  double far(double a) => [
-    Offset.zero,
-    Offset(size.width, 0),
-    Offset(0, size.height),
-    Offset(size.width, size.height),
-  ].map((c) => (c.dx - mid.dx) * math.cos(a) + (c.dy - mid.dy) * math.sin(a)).reduce(math.max);
+  double far(double a) =>
+      [
+            Offset.zero,
+            Offset(size.width, 0),
+            Offset(0, size.height),
+            Offset(size.width, size.height),
+          ]
+          .map(
+            (c) =>
+                (c.dx - mid.dx) * math.cos(a) + (c.dy - mid.dy) * math.sin(a),
+          )
+          .reduce(math.max);
 
-  static double _angle(double a, double b) => math.atan2(math.sin(a - b), math.cos(a - b));
+  static double _angle(double a, double b) =>
+      math.atan2(math.sin(a - b), math.cos(a - b));
   static double _to(double dt, double k) => 1 - math.exp(-dt * k);
 
-  void hold() => phase = phase == _Phase.rest || phase == _Phase.back ? _Phase.stretch : _Phase.pull;
+  void hold() => phase = phase == _Phase.rest || phase == _Phase.back
+      ? _Phase.stretch
+      : _Phase.pull;
 
   /// The hand lets go, with a speed along the pull.
   void let(double speed) {
@@ -73,7 +82,8 @@ class _Peel {
 
   /// Opens by itself.
   void open() {
-    if (phase == _Phase.open || phase == _Phase.fly || phase == _Phase.auto) return;
+    if (phase == _Phase.open || phase == _Phase.fly || phase == _Phase.auto)
+      return;
     if (phase == _Phase.pull || phase == _Phase.loose) return fly();
     phase = _Phase.auto;
     clock = 0;
@@ -95,7 +105,9 @@ class _Peel {
         // The corner is a little up, and lifts now and then.
         clock += dt;
         final t = (clock - .9) % 4.6;
-        final up = clock > .9 && t < 1.2 ? math.pow(math.sin(t / 1.2 * math.pi), 2) : 0;
+        final up = clock > .9 && t < 1.2
+            ? math.pow(math.sin(t / 1.2 * math.pi), 2)
+            : 0;
         final want = .44 + up * .42;
         if ((want - lift).abs() > .0015) {
           lift += (want - lift) * _to(dt, 14);
@@ -144,9 +156,14 @@ class _Peel {
         final speed = (along - d).abs() / math.max(dt, .004), before = d;
         d = along;
         var tube = (2 * fold - along) / math.pi;
-        final yields = round * (.5 + .22 * math.sin(fold / (13 * k)) * math.sin(fold / (31 * k)));
+        final yields =
+            round *
+            (.5 + .22 * math.sin(fold / (13 * k)) * math.sin(fold / (31 * k)));
         if (fold < torn - 2) {
-          fold = math.min(torn, fold + ((along + math.pi * round) / 2 - fold) * _to(dt, 24));
+          fold = math.min(
+            torn,
+            fold + ((along + math.pi * round) / 2 - fold) * _to(dt, 24),
+          );
           slip = false;
         } else if (tube < yields) {
           slip = true;
@@ -169,7 +186,9 @@ class _Peel {
           (along + math.pi * round * 1.45) / 2,
         );
         curl = (2 * fold - along) / math.pi;
-        pull += (.16 + shock * .55 + math.max(0, 1 - curl / round) * .5 - pull) * _to(dt, 20);
+        pull +=
+            (.16 + shock * .55 + math.max(0, 1 - curl / round) * .5 - pull) *
+            _to(dt, 20);
         if ((before - along).abs() > .05 || slip || shock > .02) dirty = true;
         if (fold > far(a) * .8) fly(speed);
       case _Phase.loose:
@@ -197,7 +216,11 @@ class _Peel {
           onOpen();
         }
         if (fold > all) fade = math.max(0, fade - dt * 1.2);
-        if (d > all + math.sqrt(size.width * size.width + size.height * size.height)) {
+        if (d >
+            all +
+                math.sqrt(
+                  size.width * size.width + size.height * size.height,
+                )) {
           phase = _Phase.open;
         }
     }
@@ -262,29 +285,44 @@ class Stamp extends StatelessWidget {
 
   /// Opacity, size, turn in degrees and place, [t] seconds in.
   (double, double, double, Offset) _at(double t) {
-    if (t < 0) return kind == StampKind.free || kind == StampKind.drop ? _none : (0, 1, 0, Offset.zero);
+    if (t < 0)
+      return kind == StampKind.free || kind == StampKind.drop
+          ? _none
+          : (0, 1, 0, Offset.zero);
     final (length, frames) = switch (kind) {
-      StampKind.slap => (.42, const [
-        (.0, (0.0, 1.7, 12.0, Offset.zero)),
-        (.25, (1.0, 1.5, 9.0, Offset.zero)),
-        (.5, (1.0, .92, 0.0, Offset.zero)),
-        (.75, (1.0, 1.04, 0.0, Offset.zero)),
-      ]),
-      StampKind.print => (.3, const [
-        (.0, (0.0, 1.0, 0.0, Offset.zero)),
-        (.34, (.5, 1.0, 0.0, Offset(9, -6))),
-        (.67, (1.0, 1.0, 0.0, Offset(-3, 2))),
-      ]),
-      StampKind.drop => (.34, const [
-        (.0, (1.0, 1.0, 2.4, Offset(0, -22))),
-        (.3, (1.0, 1.0, -1.0, Offset(0, 5))),
-        (.6, (1.0, 1.0, 0.0, Offset(0, -3))),
-      ]),
-      StampKind.free => (.34, const [
-        (.0, (1.0, 1.045, -1.2, Offset.zero)),
-        (.3, (1.0, .985, .5, Offset.zero)),
-        (.6, (1.0, 1.012, 0.0, Offset.zero)),
-      ]),
+      StampKind.slap => (
+        .42,
+        const [
+          (.0, (0.0, 1.7, 12.0, Offset.zero)),
+          (.25, (1.0, 1.5, 9.0, Offset.zero)),
+          (.5, (1.0, .92, 0.0, Offset.zero)),
+          (.75, (1.0, 1.04, 0.0, Offset.zero)),
+        ],
+      ),
+      StampKind.print => (
+        .3,
+        const [
+          (.0, (0.0, 1.0, 0.0, Offset.zero)),
+          (.34, (.5, 1.0, 0.0, Offset(9, -6))),
+          (.67, (1.0, 1.0, 0.0, Offset(-3, 2))),
+        ],
+      ),
+      StampKind.drop => (
+        .34,
+        const [
+          (.0, (1.0, 1.0, 2.4, Offset(0, -22))),
+          (.3, (1.0, 1.0, -1.0, Offset(0, 5))),
+          (.6, (1.0, 1.0, 0.0, Offset(0, -3))),
+        ],
+      ),
+      StampKind.free => (
+        .34,
+        const [
+          (.0, (1.0, 1.045, -1.2, Offset.zero)),
+          (.3, (1.0, .985, .5, Offset.zero)),
+          (.6, (1.0, 1.012, 0.0, Offset.zero)),
+        ],
+      ),
     };
     final u = t / length;
     if (u >= 1) return _none;
@@ -356,7 +394,12 @@ class Wrapped extends StatefulWidget {
   /// How far past the packet the loose film is still drawn.
   final double bleed;
   final VoidCallback? onOpen;
-  final Widget Function(BuildContext context, PressClock clock, {required bool sealed}) builder;
+  final Widget Function(
+    BuildContext context,
+    PressClock clock, {
+    required bool sealed,
+  })
+  builder;
 
   @override
   State<Wrapped> createState() => WrappedState();
@@ -415,7 +458,10 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
   void _scrolled() {
     final p = _peel, at = _scroll;
     if (p == null || !_sealed || at == null || !at.hasPixels) return;
-    p.aim = Offset(p.aim.dx, (at.pixels / math.max(1, at.viewportDimension)).clamp(-1.0, 1.0) * .3);
+    p.aim = Offset(
+      p.aim.dx,
+      (at.pixels / math.max(1, at.viewportDimension)).clamp(-1.0, 1.0) * .3,
+    );
     if (widget.bleed == 0 && at.pixels > at.viewportDimension * .22) open();
   }
 
@@ -435,7 +481,8 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
     final on =
         !_calm &&
         TickerMode.valuesOf(context).enabled &&
-        ((_sealed || _peel?.phase == _Phase.fly) && _program != null || clock.busy);
+        ((_sealed || _peel?.phase == _Phase.fly) && _program != null ||
+            clock.busy);
     if (on && !_ticker.isActive) {
       _before = Duration.zero;
       unawaited(_ticker.start());
@@ -506,8 +553,12 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
     _moved = false;
     if (p == null) return;
     _grip = e.position - Offset(p.x, p.y);
-    _speed = VelocityTracker.withKind(e.kind)..addPosition(e.timeStamp, e.position);
-    if (p.phase == _Phase.rest || p.phase == _Phase.back || p.phase == _Phase.loose) p.hold();
+    _speed = VelocityTracker.withKind(e.kind)
+      ..addPosition(e.timeStamp, e.position);
+    if (p.phase == _Phase.rest ||
+        p.phase == _Phase.back ||
+        p.phase == _Phase.loose)
+      p.hold();
   }
 
   void _moveTo(PointerMoveEvent e) {
@@ -542,7 +593,15 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
   void _make() {
     final program = _program;
     final ratio = math.min(2.0, MediaQuery.devicePixelRatioOf(context));
-    final id = (program, widget.size, widget.seal, widget.radius, widget.stickerId, widget.printId, ratio);
+    final id = (
+      program,
+      widget.size,
+      widget.seal,
+      widget.radius,
+      widget.stickerId,
+      widget.printId,
+      ratio,
+    );
     if (program == null || !_sealed || id == _made) return;
     _made = id;
     // Another word or price keeps the sheet; another size folds a new one.
@@ -551,11 +610,21 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
       _cut = cut;
       _peel = _Peel(widget.size, widget.seal, widget.radius);
       _folds?.dispose();
-      _folds = foldSheet(program, widget.size, seed: widget.seed, mid: widget.seal, r: widget.radius);
+      _folds = foldSheet(
+        program,
+        widget.size,
+        seed: widget.seed,
+        mid: widget.seal,
+        r: widget.radius,
+      );
     }
     _peel!.dirty = true;
     _round?.dispose();
-    _round = bakeImage(Size.square(widget.radius * 2), ratio * 1.2, null, (canvas, size, _) {
+    _round = bakeImage(Size.square(widget.radius * 2), ratio * 1.2, null, (
+      canvas,
+      size,
+      _,
+    ) {
       canvas.translate(widget.radius, widget.radius);
       widget.sticker(canvas);
     });
@@ -577,8 +646,15 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     _make();
     final p = _peel, program = _program;
-    final film = p != null && program != null && _folds != null && p.phase != _Phase.open && !_calm;
-    final loose = p != null && p.phase == _Phase.loose ? Offset(p.x, p.y) : Offset.zero;
+    final film =
+        p != null &&
+        program != null &&
+        _folds != null &&
+        p.phase != _Phase.open &&
+        !_calm;
+    final loose = p != null && p.phase == _Phase.loose
+        ? Offset(p.x, p.y)
+        : Offset.zero;
     final r = math.max(widget.radius, 24.0);
     return SizedBox.fromSize(
       size: widget.size,
@@ -628,10 +704,9 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
                   // The hand holds the sticker, so the page keeps still.
                   gestures: {
                     EagerGestureRecognizer:
-                        GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(
-                          EagerGestureRecognizer.new,
-                          (_) {},
-                        ),
+                        GestureRecognizerFactoryWithHandlers<
+                          EagerGestureRecognizer
+                        >(EagerGestureRecognizer.new, (_) {}),
                   },
                   child: Listener(
                     key: const ValueKey('look-seal'),
@@ -642,7 +717,12 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
                     onPointerCancel: _up,
                     child: film
                         ? const SizedBox.expand()
-                        : CustomPaint(painter: _SealPainter(widget.sticker, widget.stickerId)),
+                        : CustomPaint(
+                            painter: _SealPainter(
+                              widget.sticker,
+                              widget.stickerId,
+                            ),
+                          ),
                   ),
                 ),
               ),
@@ -681,7 +761,8 @@ class _SealPainter extends CustomPainter {
 }
 
 class _FilmPainter extends CustomPainter {
-  _FilmPainter(this.of, this.p, this.program, Listenable film) : super(repaint: film);
+  _FilmPainter(this.of, this.p, this.program, Listenable film)
+    : super(repaint: film);
 
   final WrappedState of;
   final _Peel p;

@@ -43,6 +43,8 @@ interface LookSpec {
   text: string;
   /** Corners of buttons and boxes. */
   radius: number;
+  /** The figures' own face (the pitch's lamps); missing, `text`. */
+  digits?: string;
   hero: SectionWord;
   fresh: SectionWord;
   bar: TabBarStyle;
@@ -87,7 +89,7 @@ export const STORE_LOOKS_SPEC: Record<StoreLook, LookSpec> = {
   malaab: {
     ink: { page: "#060B0C", darkPage: "#060B0C", surface: "#0E1617", darkSurface: "#0E1617", line: "#2B3736", darkLine: "#2B3736", ink: "#F4F1E4", darkInk: "#F4F1E4", muted: "#A3AEA6", darkMuted: "#A3AEA6", accent: "#D9FF3F", darkAccent: "#D9FF3F", onAccent: "#0B1206" },
     fill: "#D9FF3F", onFill: "#0B1206", darkFill: "#D9FF3F", darkOnFill: "#0B1206", over: "#F4F1E4",
-    face: "Kufam", text: "Readex Pro", radius: 0, night: true, hero: "lkMalaabHero", fresh: "lkMalaabNew", variants: "grid",
+    face: "Kufam", text: "Readex Pro", digits: "Handjet", radius: 0, night: true, board: { day: "#0B1213", night: "#0B1213", ink: "#F4F1E4", nightInk: "#F4F1E4" }, hero: "lkMalaabHero", fresh: "lkMalaabNew", variants: "grid",
     bar: { design: "dot", radius: 0, margin: 0, labels: "always", background: "#0B1213", dark_background: "#0B1213", active: "#D9FF3F", dark_active: "#D9FF3F", inactive: "#A3AEA6", dark_inactive: "#A3AEA6" },
   },
   tarzi: {
@@ -159,7 +161,7 @@ function productPage(ctx: SectionContext, look: StoreLook) {
     dark_background: k.darkPage,
     parts: [
       { type: "product_title", look: "rating", node: { ...ink, font: { family: s.face, size: 27, weight: 700, line_height: 1.35 }, margin: gap(20) } },
-      { type: "product_price", look: "from", node: { ...ink, font: { family: s.text, size: 21, weight: 700 }, margin: gap(4) } },
+      { type: "product_price", look: "from", node: { ...ink, font: { family: s.digits ?? s.text, size: s.digits ? 28 : 21, weight: 700 }, margin: gap(4) } },
       { type: "product_variants", look: s.variants, ...button, node: { ...ink, margin: gap(20) } },
       { type: "product_quantity", look: "pill", node: { ...ink, margin: gap(16) } },
       { type: "product_delivery", look: "card", accent: k.accent, dark_accent: k.darkAccent, node: { ...ink, margin: gap(20), padding: sides(16, 16, 16, 16), radius: Math.min(18, s.radius), background: k.surface, dark_background: k.darkSurface } },

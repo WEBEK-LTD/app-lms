@@ -4829,7 +4829,17 @@
   "Deluxe · 24 stems": "Делюкс · 24 цветка",
   "Grand · 36 stems": "Гранд · 36 цветов",
   "Blush hour": "Розовый час",
-  "<p><strong>This is a demo app.</strong> Sign in with {0} and the code {1}. Anything you add is deleted after a day.</p>": "<p><strong>Это демоприложение.</strong> Войдите с номером {0} и кодом {1}. Всё, что вы добавите, удалится через день.</p>"
+  "<p><strong>This is a demo app.</strong> Sign in with {0} and the code {1}. Anything you add is deleted after a day.</p>": "<p><strong>Это демоприложение.</strong> Войдите с номером {0} и кодом {1}. Всё, что вы добавите, удалится через день.</p>",
+  "Pick a dye. The cloth drinks it.": "Выберите цвет, и ткань впитает его.",
+  "Fresh out of the bath": "Только что из красильни",
+  "Elegance begins with simplicity": "Элегантность начинается с простоты",
+  "Make yourself at home": "Чувствуйте себя как дома",
+  "What will you wear tomorrow?": "Что вы наденете завтра?",
+  "Brand new": "Совсем новое",
+  "Pull to open": "Потяните, чтобы открыть",
+  "You are the coach": "Тренер здесь вы",
+  "New signings": "Новые игроки",
+  "Cut to your size": "По вашему размеру"
  },
  "messages": {
   "Your session has ended. Please sign in again.": "Сеанс завершён. Войдите снова.",

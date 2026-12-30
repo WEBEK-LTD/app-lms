@@ -80,7 +80,10 @@ mixin _Hanging<T extends StatefulWidget> on State<T>, TickerProvider {
   }
 
   void run() {
-    final on = !calm && TickerMode.valuesOf(context).enabled && (moving || !swing.quiet);
+    final on =
+        !calm &&
+        TickerMode.valuesOf(context).enabled &&
+        (moving || !swing.quiet);
     if (on && !_ticker.isActive) {
       _before = Duration.zero;
       unawaited(_ticker.start());
@@ -111,30 +114,33 @@ mixin _Hanging<T extends StatefulWidget> on State<T>, TickerProvider {
   double _from = 0, _arm = 200;
 
   /// A finger takes the cloth [arm] under the hook and swings it.
-  Widget grip({required double hookY, required Widget child}) => GestureDetector(
-    behavior: HitTestBehavior.opaque,
-    onHorizontalDragStart: (d) {
-      if (calm) return;
-      _from = d.localPosition.dx - swing.a * _arm;
-      _arm = math.max(90, d.localPosition.dy - hookY);
-      swing.held = swing.a;
-      run();
-    },
-    onHorizontalDragUpdate: (d) {
-      if (swing.held == null) return;
-      swing.held = math.asin(((d.localPosition.dx - _from) / _arm).clamp(-.6, .6));
-      run();
-    },
-    onHorizontalDragEnd: (d) {
-      swing.held = null;
-      run();
-    },
-    onHorizontalDragCancel: () {
-      swing.held = null;
-      if (mounted) run();
-    },
-    child: child,
-  );
+  Widget grip({required double hookY, required Widget child}) =>
+      GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onHorizontalDragStart: (d) {
+          if (calm) return;
+          _from = d.localPosition.dx - swing.a * _arm;
+          _arm = math.max(90, d.localPosition.dy - hookY);
+          swing.held = swing.a;
+          run();
+        },
+        onHorizontalDragUpdate: (d) {
+          if (swing.held == null) return;
+          swing.held = math.asin(
+            ((d.localPosition.dx - _from) / _arm).clamp(-.6, .6),
+          );
+          run();
+        },
+        onHorizontalDragEnd: (d) {
+          swing.held = null;
+          run();
+        },
+        onHorizontalDragCancel: () {
+          swing.held = null;
+          if (mounted) run();
+        },
+        child: child,
+      );
 
   @override
   void dispose() {
@@ -161,7 +167,13 @@ class _Word extends StatelessWidget {
         height: 1.15,
         color: OakTone.of(dark: a.dark).ink,
       );
-      final fit = FitText.of(text, style, width: box.maxWidth, maxSize: max, lines: 1);
+      final fit = FitText.of(
+        text,
+        style,
+        width: box.maxWidth,
+        maxSize: max,
+        lines: 1,
+      );
       return Semantics(
         header: true,
         child: Text(
@@ -229,25 +241,47 @@ class _DolabShopState extends State<DolabShop>
                 size: Size(w, height),
                 paint: (canvas, size, p) {
                   Oak.lay(
-                    canvas, p, Rect.fromLTWH(0, 0, w, slot), Oak.plaster, tone.wall,
-                    lit: tone.lit, sun: tone.sun, view: Size(w, view),
+                    canvas,
+                    p,
+                    Rect.fromLTWH(0, 0, w, slot),
+                    Oak.plaster,
+                    tone.wall,
+                    lit: tone.lit,
+                    sun: tone.sun,
+                    view: Size(w, view),
                   );
                   Oak.gap(canvas, Rect.fromLTWH(0, slot, w, 4));
                   if (dyes.length > 1) {
                     final felt = Rect.fromLTWH(0, slot + 4, w, drawer - 32);
                     canvas.drawRect(felt, Paint()..color = OakTone.felt);
                     Oak.shade(
-                      canvas, felt, felt.topLeft, felt.bottomLeft,
-                      const [Color(0x99000000), Color(0x00000000), Color(0x40000000)],
+                      canvas,
+                      felt,
+                      felt.topLeft,
+                      felt.bottomLeft,
+                      const [
+                        Color(0x99000000),
+                        Color(0x00000000),
+                        Color(0x40000000),
+                      ],
                       const [0, .5, 1],
                     );
                   }
                   Oak.lay(
-                    canvas, p,
-                    Rect.fromLTRB(0, dyes.length > 1 ? height - 28 : slot + 4, w, height - 3),
-                    Oak.lying, tone.oak, seed: 4,
+                    canvas,
+                    p,
+                    Rect.fromLTRB(
+                      0,
+                      dyes.length > 1 ? height - 28 : slot + 4,
+                      w,
+                      height - 3,
+                    ),
+                    Oak.lying,
+                    tone.oak,
+                    seed: 4,
                   );
-                  if (dyes.length > 1) Oak.gap(canvas, Rect.fromLTWH(0, height - 30, w, 2));
+                  if (dyes.length > 1)
+                    Oak.gap(canvas, Rect.fromLTWH(0, height - 30, w, 2));
                   Oak.gap(canvas, Rect.fromLTWH(0, height - 3, w, 3));
                 },
               ),
@@ -283,7 +317,8 @@ mixin _Rolls<T extends StatefulWidget> on _Hanging<T> {
   LookSceneArgs get args;
   final _up = <double>[], _speed = <double>[];
 
-  int get _on => args.dye.clamp(0, math.max(0, (args.piece?.dyes.length ?? 1) - 1));
+  int get _on =>
+      args.dye.clamp(0, math.max(0, (args.piece?.dyes.length ?? 1) - 1));
 
   void _count() {
     final n = args.piece?.dyes.length ?? 0;
@@ -299,7 +334,8 @@ mixin _Rolls<T extends StatefulWidget> on _Hanging<T> {
   @override
   bool get moving {
     for (final (i, u) in _up.indexed) {
-      if ((u - (i == _on ? 1 : 0)).abs() > .004 || _speed[i].abs() > .02) return true;
+      if ((u - (i == _on ? 1 : 0)).abs() > .004 || _speed[i].abs() > .02)
+        return true;
     }
     return false;
   }
@@ -333,7 +369,8 @@ mixin _Rolls<T extends StatefulWidget> on _Hanging<T> {
 
   Widget rolls(double width, {required double low, required double high}) {
     _count();
-    final dyes = args.piece!.dyes, rtl = Directionality.of(context) == TextDirection.rtl;
+    final dyes = args.piece!.dyes,
+        rtl = Directionality.of(context) == TextDirection.rtl;
     final pitch = math.min(46.0, (width - 22) / dyes.length);
     return Stack(
       children: [
@@ -412,8 +449,14 @@ class _DolabCartState extends State<DolabCart>
                 size: Size(w, height),
                 paint: (canvas, size, p) {
                   Oak.lay(
-                    canvas, p, Offset.zero & size, Oak.plaster, tone.wall,
-                    lit: tone.lit, sun: tone.sun, view: Size(w, view),
+                    canvas,
+                    p,
+                    Offset.zero & size,
+                    Oak.plaster,
+                    tone.wall,
+                    lit: tone.lit,
+                    sun: tone.sun,
+                    view: Size(w, view),
                   );
                   Oak.rail(canvas, 0, w, rail);
                   _fade(canvas, size, a.page, 30);
@@ -515,7 +558,8 @@ class _DolabPegState extends State<DolabPeg>
   int get photoWidth => 1200;
 
   @override
-  ScenePhoto printed(ScenePhoto photo) => photo.print(paper: const Color(0xFFFDFAF3));
+  ScenePhoto printed(ScenePhoto photo) =>
+      photo.print(paper: const Color(0xFFFDFAF3));
 
   @override
   void initState() {
@@ -536,7 +580,9 @@ class _DolabPegState extends State<DolabPeg>
     if (old.a.dye != widget.a.dye) push(widget.a.dye > old.a.dye ? -.9 : .9);
   }
 
-  void _listen() => listenTo([for (final d in widget.a.piece?.dyes ?? const <LookDye>[]) d.imageUrl]);
+  void _listen() => listenTo([
+    for (final d in widget.a.piece?.dyes ?? const <LookDye>[]) d.imageUrl,
+  ]);
 
   @override
   void dispose() {
@@ -584,21 +630,38 @@ class _DolabPegState extends State<DolabPeg>
                 size: Size(w, height),
                 paint: (canvas, size, p) {
                   Oak.lay(
-                    canvas, p, Rect.fromLTWH(0, 0, w, board), Oak.plaster, tone.wall,
-                    lit: tone.lit, sun: tone.sun, view: Size(w, view * .62),
+                    canvas,
+                    p,
+                    Rect.fromLTWH(0, 0, w, board),
+                    Oak.plaster,
+                    tone.wall,
+                    lit: tone.lit,
+                    sun: tone.sun,
+                    view: Size(w, view * .62),
                   );
                   if (many) {
                     final slot = Rect.fromLTWH(0, board - 17, w, 17);
                     Oak.shade(
-                      canvas, slot, slot.topLeft, slot.bottomLeft,
-                      const [Color(0xFF8A6F50), Color(0xFF3D2D1D)], const [0, .6],
+                      canvas,
+                      slot,
+                      slot.topLeft,
+                      slot.bottomLeft,
+                      const [Color(0xFF8A6F50), Color(0xFF3D2D1D)],
+                      const [0, .6],
                     );
                     canvas.drawRect(
                       Rect.fromLTWH(0, board - 18, w, 1),
                       Paint()..color = const Color(0xFFC7AB86),
                     );
                   }
-                  Oak.lay(canvas, p, Rect.fromLTWH(0, board, w, 41), Oak.lying, tone.oak, seed: 5);
+                  Oak.lay(
+                    canvas,
+                    p,
+                    Rect.fromLTWH(0, board, w, 41),
+                    Oak.lying,
+                    tone.oak,
+                    seed: 5,
+                  );
                   Oak.gap(canvas, Rect.fromLTWH(0, board - 2, w, 2));
                   Oak.gap(canvas, Rect.fromLTWH(0, height - 3, w, 3));
                   canvas
@@ -607,9 +670,16 @@ class _DolabPegState extends State<DolabPeg>
                       7.5,
                       Paint()
                         ..color = const Color(0x663C2610)
-                        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
+                        ..maskFilter = const MaskFilter.blur(
+                          BlurStyle.normal,
+                          3,
+                        ),
                     )
-                    ..drawCircle(Offset(w / 2, peg), 7.5, Paint()..color = const Color(0xFF7D6446));
+                    ..drawCircle(
+                      Offset(w / 2, peg),
+                      7.5,
+                      Paint()..color = const Color(0xFF7D6446),
+                    );
                 },
               ),
               Positioned(
@@ -661,7 +731,11 @@ class _DolabPegState extends State<DolabPeg>
                       decoration: const BoxDecoration(
                         color: Color(0xFFF8F3E8),
                         boxShadow: [
-                          BoxShadow(color: Color(0x5C1E1206), blurRadius: 3, offset: Offset(1, 2)),
+                          BoxShadow(
+                            color: Color(0x5C1E1206),
+                            blurRadius: 3,
+                            offset: Offset(1, 2),
+                          ),
                         ],
                       ),
                       child: Text(
@@ -669,7 +743,8 @@ class _DolabPegState extends State<DolabPeg>
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.center,
-                        textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2),
+                        textScaler: MediaQuery.textScalerOf(context)
+                            .clamp(maxScaleFactor: 1.2),
                         style: TextStyle(
                           fontFamily: a.textFace,
                           fontSize: 19,
@@ -722,7 +797,10 @@ class _PegPainter extends CustomPainter {
       ..color = c;
     canvas
       ..drawPath(wire, line(const Color(0xFF7A5C31), 3.4))
-      ..drawPath(wire.shift(const Offset(-.6, -.5)), line(const Color(0xFFDCC38F), 1.2))
+      ..drawPath(
+        wire.shift(const Offset(-.6, -.5)),
+        line(const Color(0xFFDCC38F), 1.2),
+      )
       ..restore();
     final cloth = photo;
     if (cloth == null) return;
@@ -772,9 +850,24 @@ class DolabRails extends StatelessWidget {
           size: Size(w, row),
           paint: (canvas, size, p) {
             final back = Rect.fromLTWH(0, 0, w, row - 17);
-            Oak.lay(canvas, p, back, Oak.standing, tone.wood, sun: tone.sun, seed: 6);
+            Oak.lay(
+              canvas,
+              p,
+              back,
+              Oak.standing,
+              tone.wood,
+              sun: tone.sun,
+              seed: 6,
+            );
             Oak.rail(canvas, 0, w, 40);
-            Oak.lay(canvas, p, Rect.fromLTWH(0, row - 17, w, 13), Oak.lying, tone.oak, seed: 7);
+            Oak.lay(
+              canvas,
+              p,
+              Rect.fromLTWH(0, row - 17, w, 13),
+              Oak.lying,
+              tone.oak,
+              seed: 7,
+            );
             Oak.gap(canvas, Rect.fromLTWH(0, row - 4, w, 4));
           },
           builder: (context, image) => Column(
@@ -854,7 +947,9 @@ class DolabRails extends StatelessWidget {
                       fontSize: 18,
                       height: 1.35,
                       fontWeight: FontWeight.w700,
-                      color: item.wasPrice == null ? OakTone.cream : OakTone.saleOnWood,
+                      color: item.wasPrice == null
+                          ? OakTone.cream
+                          : OakTone.saleOnWood,
                     ),
                   ),
                   if (item.wasPrice != null) ...[
@@ -910,7 +1005,8 @@ class _HungPhotoState extends State<HungPhoto> with ScenePhotos {
   int get photoWidth => 640;
 
   @override
-  ScenePhoto printed(ScenePhoto photo) => photo.print(paper: const Color(0xFFFDFAF3));
+  ScenePhoto printed(ScenePhoto photo) =>
+      photo.print(paper: const Color(0xFFFDFAF3));
 
   @override
   void didChangeDependencies() {
@@ -979,7 +1075,10 @@ class _HungPainter extends CustomPainter {
       return;
     }
     final g = hungSize(photo, Size(size.width * 1.02, tall));
-    final step = math.min((size.width - g.width * .62 - 24) / (copies - 1), g.width * .2);
+    final step = math.min(
+      (size.width - g.width * .62 - 24) / (copies - 1),
+      g.width * .2,
+    );
     final all = step * (copies - 1) + g.width * .55;
     final x = (size.width - all) / 2 + g.width * .27;
     for (var i = copies - 1; i >= 0; i--) {
@@ -1000,5 +1099,8 @@ class _HungPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_HungPainter old) =>
-      old.photo != photo || old.tall != tall || old.copies != copies || old.rail != rail;
+      old.photo != photo ||
+      old.tall != tall ||
+      old.copies != copies ||
+      old.rail != rail;
 }

@@ -18244,6 +18244,7 @@ components:
                         value: { type: string, example: large }
                         label: { type: string, example: Large }
                         swatch: { type: string, pattern: '^#[0-9A-Fa-f]{6}$', description: "209 The option's colour (a lipstick's shade, a foundation's): the app draws the choice as swatches. Missing: none." }
+                        weight_kg: { type: object, required: [min, max], properties: { min: { type: integer, minimum: 1 }, max: { type: integer, minimum: 1 } }, description: "311 The body weight a size is for, in kg, as the shop wrote it: the app helps people find their size with it. Missing: not known." }
             default_attributes:
               type: object
               additionalProperties: { type: string }

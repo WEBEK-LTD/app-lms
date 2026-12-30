@@ -4829,7 +4829,17 @@
   "Deluxe · 24 stems": "디럭스 · 24송이",
   "Grand · 36 stems": "그랜드 · 36송이",
   "Blush hour": "노을빛 시간",
-  "<p><strong>This is a demo app.</strong> Sign in with {0} and the code {1}. Anything you add is deleted after a day.</p>": "<p><strong>데모 앱입니다.</strong> {0}와(과) 코드 {1}(으)로 로그인하세요. 추가한 내용은 하루 뒤 삭제돼요.</p>"
+  "<p><strong>This is a demo app.</strong> Sign in with {0} and the code {1}. Anything you add is deleted after a day.</p>": "<p><strong>데모 앱입니다.</strong> {0}와(과) 코드 {1}(으)로 로그인하세요. 추가한 내용은 하루 뒤 삭제돼요.</p>",
+  "Pick a dye. The cloth drinks it.": "색을 고르면 천이 머금어요.",
+  "Fresh out of the bath": "막 염색을 마친 옷",
+  "Elegance begins with simplicity": "우아함은 단순함에서 시작됩니다",
+  "Make yourself at home": "내 집처럼 편하게",
+  "What will you wear tomorrow?": "내일은 무엇을 입을까요?",
+  "Brand new": "완전 새것",
+  "Pull to open": "당겨서 열기",
+  "You are the coach": "감독은 바로 당신",
+  "New signings": "새로 합류한 옷",
+  "Cut to your size": "내 사이즈에 딱 맞게"
  },
  "messages": {
   "Your session has ended. Please sign in again.": "로그인이 만료됐어요. 다시 로그인해 주세요.",

@@ -34,14 +34,6 @@ const PICTURES: Record<string, string> = {
   bedo_pro: "/screens/bedo-pro-home.png",
   // 289 Maarad's home as the app draws it (mobile/test/screenshots/maarad_screenshots_test.dart).
   clothes_maarad: "/screens/maarad-home.webp",
-  // 311 The store looks', as the app draws them.
-  clothes_sabgha: "/screens/look-sabgha-home.webp",
-  clothes_asli: "/screens/look-asli-home.webp",
-  clothes_bayt: "/screens/look-bayt-home.webp",
-  clothes_dolab: "/screens/look-dolab-home.webp",
-  clothes_koshk: "/screens/look-koshk-home.webp",
-  clothes_malaab: "/screens/look-malaab-home.webp",
-  clothes_tarzi: "/screens/look-tarzi-home.webp",
   // 295 The five showrooms' (mobile/test/screenshots/showroom_*_test.dart), as their public page has them.
   showroom_diwan: "/screens/showroom-diwan-home.webp",
   showroom_mizan: "/screens/showroom-mizan-home.webp",

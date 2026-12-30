@@ -63,7 +63,12 @@ class DolabCabinet extends StatelessWidget {
           final across = math.min(items.length, w > 900 ? 5 : 4);
           for (var i = 0; i < items.length; i += across) {
             rows.add(
-              _row(context, items.sublist(i, math.min(items.length, i + across)), i, 300),
+              _row(
+                context,
+                items.sublist(i, math.min(items.length, i + across)),
+                i,
+                300,
+              ),
             );
           }
         }
@@ -89,7 +94,12 @@ class DolabCabinet extends StatelessWidget {
     );
   }
 
-  Widget _row(BuildContext context, List<LookItem> items, int from, double tall) => Row(
+  Widget _row(
+    BuildContext context,
+    List<LookItem> items,
+    int from,
+    double tall,
+  ) => Row(
     children: [
       for (final (i, item) in items.indexed) ...[
         if (i > 0) const SizedBox(width: _gap),
@@ -117,10 +127,21 @@ class DolabCabinet extends StatelessWidget {
             id: (a.dark, 'niche'),
             size: Size(w, height),
             paint: (canvas, size, p) {
-              Oak.lay(canvas, p, Offset.zero & size, Oak.lying, tone.oak, seed: 8);
               Oak.lay(
-                canvas, p, (Offset.zero & size).deflate(8), Oak.plaster,
-                a.dark ? tone.wall : tone.lit, seed: 2,
+                canvas,
+                p,
+                Offset.zero & size,
+                Oak.lying,
+                tone.oak,
+                seed: 8,
+              );
+              Oak.lay(
+                canvas,
+                p,
+                (Offset.zero & size).deflate(8),
+                Oak.plaster,
+                a.dark ? tone.wall : tone.lit,
+                seed: 2,
               );
             },
           ),
@@ -165,26 +186,60 @@ class DolabCabinet extends StatelessWidget {
                   id: (a.dark, i % 5, lip),
                   size: Size(w, tall),
                   paint: (canvas, size, p) {
-                    Oak.lay(canvas, p, Rect.fromLTWH(0, 0, w, inside), Oak.lying, tone.oak, seed: 1.0 + i % 5);
+                    Oak.lay(
+                      canvas,
+                      p,
+                      Rect.fromLTWH(0, 0, w, inside),
+                      Oak.lying,
+                      tone.oak,
+                      seed: 1.0 + i % 5,
+                    );
                     final back = Rect.fromLTRB(6, 6, w - 6, inside);
-                    Oak.lay(canvas, p, back, Oak.plaster, tone.back, seed: i % 5);
+                    Oak.lay(
+                      canvas,
+                      p,
+                      back,
+                      Oak.plaster,
+                      tone.back,
+                      seed: i % 5,
+                    );
                     Oak.shade(
-                      canvas, back, back.topLeft, back.topRight,
-                      const [Color(0x75180E07), Color(0x1A180E07), Color(0x00180E07)],
+                      canvas,
+                      back,
+                      back.topLeft,
+                      back.topRight,
+                      const [
+                        Color(0x75180E07),
+                        Color(0x1A180E07),
+                        Color(0x00180E07),
+                      ],
                       const [0, .22, .48],
                     );
                     Oak.shade(
-                      canvas, back, back.topLeft, back.bottomLeft,
-                      const [Color(0x70180E07), Color(0x00180E07)], const [0, .3],
+                      canvas,
+                      back,
+                      back.topLeft,
+                      back.bottomLeft,
+                      const [Color(0x70180E07), Color(0x00180E07)],
+                      const [0, .3],
                     );
                     Oak.rail(canvas, 6, w - 6, 34, thick: 9);
                     final edge = Rect.fromLTWH(0, inside, w, lip);
                     Oak.shade(
-                      canvas, Rect.fromLTWH(6, inside - 14, w - 12, 12),
-                      Offset(0, inside - 14), Offset(0, inside - 2),
+                      canvas,
+                      Rect.fromLTWH(6, inside - 14, w - 12, 12),
+                      Offset(0, inside - 14),
+                      Offset(0, inside - 2),
                       const [Color(0x00180E06), Color(0x66180E06)],
                     );
-                    Oak.lay(canvas, p, edge, Oak.lying, tone.oak, seed: 2.0 + i % 5);
+                    Oak.lay(
+                      canvas,
+                      p,
+                      edge,
+                      Oak.lying,
+                      tone.oak,
+                      seed: 2.0 + i % 5,
+                    );
                     canvas.drawRect(
                       Rect.fromLTWH(0, inside - 2, w, 2),
                       Paint()..color = const Color(0x80180E06),
@@ -205,7 +260,11 @@ class DolabCabinet extends StatelessWidget {
                         gradient: RadialGradient(
                           center: Alignment.topCenter,
                           radius: .9,
-                          colors: [Color(0xB3FFE9C2), Color(0x40FFDEAA), Color(0x00FFDEAA)],
+                          colors: [
+                            Color(0xB3FFE9C2),
+                            Color(0x40FFDEAA),
+                            Color(0x00FFDEAA),
+                          ],
                           stops: [0, .52, 1],
                         ),
                       ),
@@ -259,7 +318,12 @@ class DolabCabinet extends StatelessWidget {
 
 /// A place to press that knows a finger is on it.
 class _Lit extends StatefulWidget {
-  const _Lit({super.key, required this.label, required this.onTap, required this.builder});
+  const _Lit({
+    super.key,
+    required this.label,
+    required this.onTap,
+    required this.builder,
+  });
 
   final String label;
   final VoidCallback onTap;

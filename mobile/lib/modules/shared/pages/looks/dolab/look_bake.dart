@@ -127,7 +127,12 @@ class PicturePainter extends CustomPainter {
     final w = _own.width.toDouble(), h = _own.height.toDouble();
     canvas.drawImageRect(
       _own,
-      Rect.fromLTWH(0, 0, w, crop ? math.min(h, w * size.height / size.width) : h),
+      Rect.fromLTWH(
+        0,
+        0,
+        w,
+        crop ? math.min(h, w * size.height / size.width) : h,
+      ),
       Offset.zero & size,
       Paint()..filterQuality = FilterQuality.medium,
     );

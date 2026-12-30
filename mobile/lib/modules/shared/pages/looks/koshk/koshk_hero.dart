@@ -76,7 +76,10 @@ class _KoshkHeroState extends State<KoshkHero> with ScenePhotos, FoldedCloth {
                 key: _packet,
                 size: size,
                 sealed: _sealed,
-                seal: Offset(w - (wide ? 40 : 18) - r, height - (wide ? 54 : 26) - r),
+                seal: Offset(
+                  w - (wide ? 40 : 18) - r,
+                  height - (wide ? 54 : 26) - r,
+                ),
                 radius: r,
                 label: sticker,
                 stickerId: (sticker, r, a.face),
@@ -92,7 +95,9 @@ class _KoshkHeroState extends State<KoshkHero> with ScenePhotos, FoldedCloth {
                 right: 0,
                 bottom: 0,
                 height: 9,
-                child: IgnorePointer(child: CustomPaint(painter: TeethPainter(a.page))),
+                child: IgnorePointer(
+                  child: CustomPaint(painter: TeethPainter(a.page)),
+                ),
               ),
             ],
           );
@@ -173,7 +178,10 @@ class _KoshkHeroState extends State<KoshkHero> with ScenePhotos, FoldedCloth {
         lines: 1,
       );
       TextPainter paint(Color c) => TextPainter(
-        text: TextSpan(text: line, style: Riso.poster(widget.a.face, fit.size, c)),
+        text: TextSpan(
+          text: line,
+          style: Riso.poster(widget.a.face, fit.size, c),
+        ),
         textDirection: Directionality.of(context),
         maxLines: 1,
       )..layout();
@@ -182,9 +190,7 @@ class _KoshkHeroState extends State<KoshkHero> with ScenePhotos, FoldedCloth {
       final x = (last == rtl) ? side : size.width - side - over.width;
       final at = Offset(
         x,
-        last
-            ? size.height - 20 - fit.size * .92
-            : widget.a.topInset + 10,
+        last ? size.height - 20 - fit.size * .92 : widget.a.topInset + 10,
       );
       under.paint(canvas, at + const Offset(2, -2));
       over.paint(canvas, at);
@@ -205,7 +211,13 @@ class _KoshkHeroState extends State<KoshkHero> with ScenePhotos, FoldedCloth {
     final wide = w >= 640;
     final name = (dye?.name ?? '').trim().isEmpty ? p.name : dye!.name;
     final style = Riso.poster(a.face, 100, plates.second);
-    final fit = FitText.of(name, style, width: w - 40, maxSize: h * .17, lines: 1);
+    final fit = FitText.of(
+      name,
+      style,
+      width: w - 40,
+      maxSize: h * .17,
+      lines: 1,
+    );
     // From the foot up: the button, the sizes, the colours, the name.
     final buys = a.onBuy != null;
     final button = wide ? 76.0 : 62.0;
@@ -213,8 +225,13 @@ class _KoshkHeroState extends State<KoshkHero> with ScenePhotos, FoldedCloth {
     final buyTop = y -= buys ? button : 0;
     final disc = wide ? 80.0 : 62.0, gap = wide ? 10.0 : (w < 360 ? 4.0 : 6.0);
     final n = p.sizes.length;
-    final perRow = math.max(1, math.min(n, ((w - 32 + gap) / (44 + gap)).floor()));
-    final d = n == 0 ? 0.0 : math.min(disc, (w - 32 - gap * (perRow - 1)) / perRow);
+    final perRow = math.max(
+      1,
+      math.min(n, ((w - 32 + gap) / (44 + gap)).floor()),
+    );
+    final d = n == 0
+        ? 0.0
+        : math.min(disc, (w - 32 - gap * (perRow - 1)) / perRow);
     final rows = n == 0 ? 0 : (n / perRow).ceil();
     if (rows > 0) y -= 12 + rows * d + (rows - 1) * gap;
     final sizesTop = y;
@@ -238,8 +255,13 @@ class _KoshkHeroState extends State<KoshkHero> with ScenePhotos, FoldedCloth {
 
     double since() => clock.opened;
     double latest() => math.max(clock.opened, clock.printed);
-    Widget print(Widget child, double delay) =>
-        Stamp(clock: clock, since: latest, kind: StampKind.print, delay: delay, child: child);
+    Widget print(Widget child, double delay) => Stamp(
+      clock: clock,
+      since: latest,
+      kind: StampKind.print,
+      delay: delay,
+      child: child,
+    );
 
     final piece = photo != null
         ? PlatePainter.place(photo, fig.size).shift(fig.topLeft)
@@ -296,9 +318,13 @@ class _KoshkHeroState extends State<KoshkHero> with ScenePhotos, FoldedCloth {
               child: Stamp(
                 clock: clock,
                 since: latest,
-                kind: clock.printed > clock.opened ? StampKind.drop : StampKind.free,
+                kind: clock.printed > clock.opened
+                    ? StampKind.drop
+                    : StampKind.free,
                 child: RepaintBoundary(
-                  child: CustomPaint(painter: PlatePainter(photo, plates.second)),
+                  child: CustomPaint(
+                    painter: PlatePainter(photo, plates.second),
+                  ),
                 ),
               ),
             ),
@@ -362,12 +388,19 @@ class _KoshkHeroState extends State<KoshkHero> with ScenePhotos, FoldedCloth {
                       p.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2),
-                      style: Riso.poster(a.face, wide ? 34 : 25.6, plates.on, height: 1.2).copyWith(
-                        decoration: TextDecoration.underline,
-                        decorationColor: plates.on,
-                        decorationThickness: 1.2,
-                      ),
+                      textScaler: MediaQuery.textScalerOf(context)
+                          .clamp(maxScaleFactor: 1.2),
+                      style:
+                          Riso.poster(
+                            a.face,
+                            wide ? 34 : 25.6,
+                            plates.on,
+                            height: 1.2,
+                          ).copyWith(
+                            decoration: TextDecoration.underline,
+                            decorationColor: plates.on,
+                            decorationThickness: 1.2,
+                          ),
                     ),
                   ),
                 ),
@@ -438,7 +471,12 @@ class _KoshkHeroState extends State<KoshkHero> with ScenePhotos, FoldedCloth {
                           child: Text(
                             a.buyLabel,
                             maxLines: 1,
-                            style: Riso.poster(a.face, wide ? 33 : 27, plates.pressed, height: 1.15),
+                            style: Riso.poster(
+                              a.face,
+                              wide ? 33 : 27,
+                              plates.pressed,
+                              height: 1.15,
+                            ),
                           ),
                         ),
                       ),
@@ -457,7 +495,12 @@ class _KoshkHeroState extends State<KoshkHero> with ScenePhotos, FoldedCloth {
 
   static double _priceSize(bool wide) => wide ? 140 : 100;
 
-  Widget _colours(double w, Plates plates, PressClock clock, {required bool wide}) {
+  Widget _colours(
+    double w,
+    Plates plates,
+    PressClock clock, {
+    required bool wide,
+  }) {
     final pitch = math.min(wide ? 60.0 : 44.0, (w - 20) / _dyes.length);
     final dot = math.min(wide ? 46.0 : 34.0, pitch - 9);
     return Row(
@@ -546,9 +589,13 @@ class _DyePainter extends CustomPainter {
       ..drawCircle(c, r, Paint()..color = dye.color);
     if (!dye.inStock) {
       final d = Offset(r, -r) * .7;
-      canvas.drawLine(c - d, c + d, Paint()
-        ..color = Riso.paper
-        ..strokeWidth = 2.5);
+      canvas.drawLine(
+        c - d,
+        c + d,
+        Paint()
+          ..color = Riso.paper
+          ..strokeWidth = 2.5,
+      );
     }
   }
 
@@ -576,7 +623,12 @@ class _Round extends StatelessWidget {
     ),
     child: FittedBox(
       fit: BoxFit.scaleDown,
-      child: Text(text, maxLines: 1, textScaler: TextScaler.noScaling, style: Riso.poster(face, size * .4, Riso.black)),
+      child: Text(
+        text,
+        maxLines: 1,
+        textScaler: TextScaler.noScaling,
+        style: Riso.poster(face, size * .4, Riso.black),
+      ),
     ),
   );
 }
@@ -632,7 +684,11 @@ class SizeSticker extends StatelessWidget {
                 s.name,
                 maxLines: 1,
                 textScaler: TextScaler.noScaling,
-                style: Riso.poster(face, size * .35, !s.inStock ? on : (chosen ? Riso.paper : Riso.black)),
+                style: Riso.poster(
+                  face,
+                  size * .35,
+                  !s.inStock ? on : (chosen ? Riso.paper : Riso.black),
+                ),
               ),
             ),
           ),
@@ -649,7 +705,8 @@ class _Struck extends Decoration {
   final Color color;
 
   @override
-  BoxPainter createBoxPainter([VoidCallback? onChanged]) => _StruckPainter(color);
+  BoxPainter createBoxPainter([VoidCallback? onChanged]) =>
+      _StruckPainter(color);
 }
 
 class _StruckPainter extends BoxPainter {
@@ -659,10 +716,16 @@ class _StruckPainter extends BoxPainter {
 
   @override
   void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
-    final r = configuration.size!.width / 2, c = offset + Offset(r, r), d = Offset(r, r) * .7071;
-    canvas.drawLine(c - d, c + d, Paint()
-      ..color = color
-      ..strokeWidth = 2);
+    final r = configuration.size!.width / 2,
+        c = offset + Offset(r, r),
+        d = Offset(r, r) * .7071;
+    canvas.drawLine(
+      c - d,
+      c + d,
+      Paint()
+        ..color = color
+        ..strokeWidth = 2,
+    );
   }
 }
 
@@ -728,7 +791,16 @@ class PriceSticker extends StatelessWidget {
                         decorationThickness: 2,
                       ),
                     ),
-                  Text(figure, maxLines: 1, style: Riso.poster(face, size * .36, Riso.black, height: .95)),
+                  Text(
+                    figure,
+                    maxLines: 1,
+                    style: Riso.poster(
+                      face,
+                      size * .36,
+                      Riso.black,
+                      height: .95,
+                    ),
+                  ),
                   if (unit.isNotEmpty)
                     Text(
                       unit,

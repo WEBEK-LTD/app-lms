@@ -1,3 +1,4 @@
+import { STORE_LOOKS_OPEN } from "./store-looks-open";
 import type { ItemSource, StudioLiveStatus, StudioNode, StudioNodeType } from "../pages/types";
 // 129 Premium motion & media.
 import { PREMIUM_MOTION_ELEMENTS, premiumMotionNode, type PremiumWord } from "./premium-motion";
@@ -39,6 +40,9 @@ export interface ElementInfo {
 /** 129 The ready looks the Premium group offers: the slider's (129.1) and a layout's card style (129.18). */
 /** 208 `category_menu`: the categories element drawn as the category menu (`rows`). */
 export type ElementPreset = "hero_slider" | "card_carousel" | "glass_card" | "category_menu";
+
+/** 311 A look's living scene; in the list once the looks open. */
+export const LOOK_SCENE_ELEMENT: ElementInfo = { type: "look_scene", group: "premium", icon: "palette", keywords: "look scene living hero dye bath wardrobe kiosk pitch tailor house original clothes colours fashion", only: "store", shops: ["clothes", "kids_clothes"] };
 
 export const ELEMENTS: readonly ElementInfo[] = [
   { type: "row", group: "layout", icon: "view_column", keywords: "horizontal side by side flex" },
@@ -119,7 +123,7 @@ export const ELEMENTS: readonly ElementInfo[] = [
   // 289.17 The shop's live shopping (Store › Live) as a banner opening the live.
   { type: "live_shopping", group: "premium", icon: "live_tv", keywords: "live shopping stream video youtube facebook broadcast watch now showing products remind", only: "store" },
   // 311 A living scene of a store look (صبغة, الأصلي, البيت, دولاب, كشك, ملعب, ترزي), drawn by the app from the shop's products.
-  { type: "look_scene", group: "premium", icon: "palette", keywords: "look scene living hero dye bath wardrobe kiosk pitch tailor house original clothes colours fashion", only: "store", shops: ["clothes", "kids_clothes"] },
+  ...(STORE_LOOKS_OPEN ? [LOOK_SCENE_ELEMENT] : []),
   // 212 The listing filters, for every shop type: sizes, colours, price, brand.
   { type: "listing_filters", group: "premium", icon: "tune", keywords: "filter filters sizes colours colors price brand sort refine listing shop products", only: "store" },
   // 228 The product page's elements, each bound to the product the page is opened on.

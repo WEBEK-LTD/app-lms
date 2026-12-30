@@ -4829,7 +4829,17 @@
   "Deluxe · 24 stems": "デラックス・24本",
   "Grand · 36 stems": "グランド・36本",
   "Blush hour": "ほんのりピンクの時間",
-  "<p><strong>This is a demo app.</strong> Sign in with {0} and the code {1}. Anything you add is deleted after a day.</p>": "<p><strong>これはデモアプリです。</strong>{0}とコード{1}でログインしてください。追加した内容は1日後に削除されます。</p>"
+  "<p><strong>This is a demo app.</strong> Sign in with {0} and the code {1}. Anything you add is deleted after a day.</p>": "<p><strong>これはデモアプリです。</strong>{0}とコード{1}でログインしてください。追加した内容は1日後に削除されます。</p>",
+  "Pick a dye. The cloth drinks it.": "色を選べば、布が染まります。",
+  "Fresh out of the bath": "染め上がったばかり",
+  "Elegance begins with simplicity": "エレガンスはシンプルから",
+  "Make yourself at home": "わが家のようにくつろいで",
+  "What will you wear tomorrow?": "明日は何を着ますか？",
+  "Brand new": "まっさらな新品",
+  "Pull to open": "引っぱって開ける",
+  "You are the coach": "監督はあなたです",
+  "New signings": "新加入",
+  "Cut to your size": "あなたのサイズに合わせて"
  },
  "messages": {
   "Your session has ended. Please sign in again.": "セッションが終了しました。もう一度ログインしてください。",

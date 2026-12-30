@@ -9,6 +9,9 @@ import 'package:yallapp/modules/shared/pages/looks/look_scene.dart';
 const _look = 'tarzi';
 const _scenes = ['hero', 'shop', 'cart', 'product', 'products', 'categories'];
 
+/// Whether the shop wrote the weight each size is for.
+var weights = true;
+
 void main() {
   final told = <String>[];
 
@@ -69,7 +72,17 @@ void main() {
                         ],
                         sizes: [
                           for (var i = 0; i < sizes; i++)
-                            LookSize(key: 's$i', name: 'S$i', inStock: i != 1),
+                            LookSize(
+                              key: 's$i',
+                              name: 'S$i',
+                              inStock: i != 1,
+                              kg: weights
+                                  ? (
+                                      40.0 + i * 20,
+                                      60.0 + i * 20 + (i == 3 ? 60 : 0),
+                                    )
+                                  : null,
+                            ),
                         ],
                       ),
                       dye: dye,
@@ -214,6 +227,19 @@ void main() {
     expect(told.last, 'size s3');
     expect(told, isNot(contains('size s1')));
     expect(tester.binding.hasScheduledFrame, isFalse);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('without the weights of its sizes there are no tapes', (
+    tester,
+  ) async {
+    weights = false;
+    addTearDown(() => weights = true);
+    await show(tester, 'hero', side: TextDirection.ltr);
+    await settle(tester);
+    expect(find.byKey(const ValueKey('look-tape-weight')), findsNothing);
+    expect(find.byKey(const ValueKey('look-tape-height')), findsNothing);
+    expect(find.byKey(const ValueKey('look-size-s0')), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 }

@@ -279,6 +279,15 @@ export function DetailsFields({ product, errors }: { product: ProductFormValues;
         </span>
         <FieldError id="f-detailValuePhotos-error" error={errors.detailValuePhotos} />
       </label>
+      {/* 311 The weight each size is for. */}
+      <label className="flex flex-col gap-1.5">
+        <span className="text-sm font-semibold">{t("shopTypes.detailsSizeWeights")}</span>
+        <textarea name="detailSizeWeights" defaultValue={d?.sizeWeights ?? ""} rows={3} dir="ltr" className={area} aria-describedby="f-detailSizeWeights-hint" />
+        <span id="f-detailSizeWeights-hint" className="text-[13px] text-muted">
+          {t("shopTypes.detailsSizeWeightsHint")}
+        </span>
+        <FieldError id="f-detailSizeWeights-error" error={errors.detailSizeWeights} />
+      </label>
     </div>
   );
 }

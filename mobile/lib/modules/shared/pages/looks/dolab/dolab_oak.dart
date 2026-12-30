@@ -120,7 +120,13 @@ class Oak {
   }
 
   /// The brass rail over the whole width, its middle at [y].
-  static void rail(Canvas canvas, double left, double right, double y, {double thick = 12}) {
+  static void rail(
+    Canvas canvas,
+    double left,
+    double right,
+    double y, {
+    double thick = 12,
+  }) {
     final r = Rect.fromLTRB(left, y - thick / 2, right, y + thick / 2);
     canvas
       ..drawRect(
@@ -147,7 +153,13 @@ class Oak {
       );
   }
 
-  static void hook(Canvas canvas, double x, double top, double bottom, {double wide = 4}) {
+  static void hook(
+    Canvas canvas,
+    double x,
+    double top,
+    double bottom, {
+    double wide = 4,
+  }) {
     final r = Rect.fromLTRB(x - wide / 2, top, x + wide / 2, bottom);
     canvas.drawRRect(
       RRect.fromRectAndCorners(
@@ -189,43 +201,48 @@ class Oak {
     const Size(132, 208),
     1,
     program,
-    (canvas, size, p) => lay(canvas, p, Offset.zero & size, 4, const Color(0xFFFFFFFF)),
+    (canvas, size, p) =>
+        lay(canvas, p, Offset.zero & size, 4, const Color(0xFFFFFFFF)),
   );
 
   static ui.Image _cloth(ui.FragmentProgram program) => _sheet ??= bakeImage(
     const Size(480, 600),
     1,
     program,
-    (canvas, size, p) => lay(canvas, p, Offset.zero & size, 5, const Color(0xFFFFFFFF)),
+    (canvas, size, p) =>
+        lay(canvas, p, Offset.zero & size, 5, const Color(0xFFFFFFFF)),
   );
 
   /// A length of cloth in [dye], for a piece without a photo.
-  static ScenePhoto sheet(ui.FragmentProgram? program, Color dye) => ScenePhoto.drawn(
-    bakeImage(const Size(480, 600), 1, program, (canvas, size, p) {
-      if (p == null) {
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            const Rect.fromLTWH(6, 24, 468, 566),
-            const Radius.circular(8),
-          ),
-          Paint()..color = dye,
-        );
-        return;
-      }
-      canvas.drawImage(_cloth(p), Offset.zero, tint(dye));
-    }),
-    mean: dye,
-  );
+  static ScenePhoto sheet(ui.FragmentProgram? program, Color dye) =>
+      ScenePhoto.drawn(
+        bakeImage(const Size(480, 600), 1, program, (canvas, size, p) {
+          if (p == null) {
+            canvas.drawRRect(
+              RRect.fromRectAndRadius(
+                const Rect.fromLTWH(6, 24, 468, 566),
+                const Radius.circular(8),
+              ),
+              Paint()..color = dye,
+            );
+            return;
+          }
+          canvas.drawImage(_cloth(p), Offset.zero, tint(dye));
+        }),
+        mean: dye,
+      );
 
   /// Grey cloth in a colour; a near-black keeps a little of its folds.
   static Paint tint(Color dye) => Paint()
     ..filterQuality = FilterQuality.medium
-    ..colorFilter = ColorFilter.matrix([
-      dye.r * .93, 0, 0, 0, 16, //
-      0, dye.g * .93, 0, 0, 16,
-      0, 0, dye.b * .93, 0, 16,
-      0, 0, 0, 1, 0,
-    ].map((v) => v.toDouble()).toList());
+    ..colorFilter = ColorFilter.matrix(
+      [
+        dye.r * .93, 0, 0, 0, 16, //
+        0, dye.g * .93, 0, 0, 16,
+        0, 0, dye.b * .93, 0, 16,
+        0, 0, 0, 1, 0,
+      ].map((v) => v.toDouble()).toList(),
+    );
 
   /// The bare wooden hanger, its hook over the rail at the origin.
   static void hanger(Canvas canvas, double width) {
@@ -260,8 +277,14 @@ class Oak {
       ..color = c;
     canvas
       ..drawPath(wire, line(const Color(0xFF6D5532), 10))
-      ..drawPath(wire.shift(const Offset(-1.5, -1)), line(const Color(0xFFC6AA79), 5))
-      ..drawPath(wire.shift(const Offset(-2.5, -1.5)), line(const Color(0xFFEBDDBE), 1.6))
+      ..drawPath(
+        wire.shift(const Offset(-1.5, -1)),
+        line(const Color(0xFFC6AA79), 5),
+      )
+      ..drawPath(
+        wire.shift(const Offset(-2.5, -1.5)),
+        line(const Color(0xFFEBDDBE), 1.6),
+      )
       ..drawPath(
         wood,
         Paint()
@@ -280,14 +303,27 @@ class Oak {
       canvas.drawPath(
         Path()
           ..moveTo(0, 262 + d)
-          ..quadraticBezierTo(200, 150 + d + 6 * math.sin(i * 2.1), 280, 128 + d)
-          ..quadraticBezierTo(360, 150 + d + 6 * math.cos(i * 1.7), 560, 262 + d),
+          ..quadraticBezierTo(
+            200,
+            150 + d + 6 * math.sin(i * 2.1),
+            280,
+            128 + d,
+          )
+          ..quadraticBezierTo(
+            360,
+            150 + d + 6 * math.cos(i * 1.7),
+            560,
+            262 + d,
+          ),
         line(const Color(0x2E4A2A0C), 2.2),
       );
     }
     canvas
       ..drawPath(wood, line(const Color(0x66482A10), 7))
-      ..drawPath(wood.shift(const Offset(2, 7)), line(const Color(0x59F2CF9C), 5))
+      ..drawPath(
+        wood.shift(const Offset(2, 7)),
+        line(const Color(0x59F2CF9C), 5),
+      )
       ..restore()
       ..restore();
   }
@@ -318,7 +354,8 @@ void drawHung(
   final eye = box.height * .4;
   Offset at(double u, double v) {
     final lx = (u - .5) * w * scale, ly = (neck + v * h) * scale;
-    final a = swing + hem * v * v * (photo.cut ? 1 : .3), y = ui.lerpDouble(turn, hemTurn, v)!;
+    final a = swing + hem * v * v * (photo.cut ? 1 : .3),
+        y = ui.lerpDouble(turn, hemTurn, v)!;
     final sx = lx * math.cos(y) + wave * math.sin(v * 5 + u * 4) * v * 3;
     final d = 1500 / (1500 + lx * math.sin(y));
     final x = sx * math.cos(a) + ly * math.sin(a);
@@ -395,7 +432,13 @@ void drawHung(
       out: out,
     );
   }
-  Oak.hook(canvas, hook.dx, hook.dy - 9, hook.dy + (neck + 34) * scale, wide: hookWide);
+  Oak.hook(
+    canvas,
+    hook.dx,
+    hook.dy - 9,
+    hook.dy + (neck + 34) * scale,
+    wide: hookWide,
+  );
   final l = (255 * light).round().clamp(0, 255);
   cloth(
     photo.paint,
@@ -438,7 +481,13 @@ class RollsPainter extends CustomPainter {
   final double low;
   final double high;
 
-  static double left(int i, int n, double width, double pitch, {required bool rtl}) {
+  static double left(
+    int i,
+    int n,
+    double width,
+    double pitch, {
+    required bool rtl,
+  }) {
     final x = (width - n * pitch) / 2 + i * pitch;
     return rtl ? width - x - pitch : x;
   }
@@ -470,13 +519,15 @@ class RollsPainter extends CustomPainter {
         roll,
         Rect.fromLTWH(0, 0, 132, math.min(208, 132 * r.height / r.width)),
         r,
-        Oak.tint(d.color)
-          ..color = Color.fromRGBO(0, 0, 0, d.inStock ? 1 : .55),
+        Oak.tint(d.color)..color = Color.fromRGBO(0, 0, 0, d.inStock ? 1 : .55),
       );
     }
   }
 
   @override
   bool shouldRepaint(RollsPainter old) =>
-      old.program != program || old.dyes != dyes || old.pitch != pitch || old.rtl != rtl;
+      old.program != program ||
+      old.dyes != dyes ||
+      old.pitch != pitch ||
+      old.rtl != rtl;
 }

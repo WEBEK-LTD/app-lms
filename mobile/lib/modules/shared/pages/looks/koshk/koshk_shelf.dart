@@ -37,7 +37,12 @@ class KoshkShelf extends StatelessWidget {
           } else {
             final n = math.min(across, left);
             rows.add(
-              _line([for (var k = 0; k < n; k++) (items[i + k], i + k)], w, low, n == across || n > 1 ? n : across),
+              _line(
+                [for (var k = 0; k < n; k++) (items[i + k], i + k)],
+                w,
+                low,
+                n == across || n > 1 ? n : across,
+              ),
             );
             i += n;
           }
@@ -47,7 +52,12 @@ class KoshkShelf extends StatelessWidget {
     );
   }
 
-  Widget _line(List<(LookItem, int)> items, double w, double tall, int across) => SizedBox(
+  Widget _line(
+    List<(LookItem, int)> items,
+    double w,
+    double tall,
+    int across,
+  ) => SizedBox(
     height: tall,
     child: Row(
       mainAxisAlignment: MainAxisAlignment.start,
@@ -117,7 +127,12 @@ class _PacketState extends State<_Packet> with ScenePhotos, FoldedCloth {
     // Without a photo the inks take turns.
     final photo = shown(
       item.imageUrl,
-      const [Color(0xFF3B281E), Color(0xFF1C4032), Color(0xFFF2F0EC), Color(0xFFA9743A)][widget.which % 4],
+      const [
+        Color(0xFF3B281E),
+        Color(0xFF1C4032),
+        Color(0xFFF2F0EC),
+        Color(0xFFA9743A),
+      ][widget.which % 4],
     );
     final plates = Plates.of(photo?.mean ?? Riso.paper);
     final large = widget.large, program = _program;
@@ -138,7 +153,13 @@ class _PacketState extends State<_Packet> with ScenePhotos, FoldedCloth {
                   Positioned.fill(
                     child: RepaintBoundary(
                       child: CustomPaint(
-                        painter: _PacketPainter(plates, photo, still, w * .1, 48 * k),
+                        painter: _PacketPainter(
+                          plates,
+                          photo,
+                          still,
+                          w * .1,
+                          48 * k,
+                        ),
                       ),
                     ),
                   ),
@@ -150,11 +171,18 @@ class _PacketState extends State<_Packet> with ScenePhotos, FoldedCloth {
                       item.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
-                      style: Riso.poster(a.face, large ? 25 : 18, plates.on, height: 1.2).copyWith(
-                        decoration: TextDecoration.underline,
-                        decorationColor: plates.on,
-                      ),
+                      textScaler: MediaQuery.textScalerOf(context)
+                          .clamp(maxScaleFactor: 1.3),
+                      style:
+                          Riso.poster(
+                            a.face,
+                            large ? 25 : 18,
+                            plates.on,
+                            height: 1.2,
+                          ).copyWith(
+                            decoration: TextDecoration.underline,
+                            decorationColor: plates.on,
+                          ),
                     ),
                   ),
                   if ((item.price ?? '').isNotEmpty)
@@ -214,7 +242,9 @@ class _PacketPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_PacketPainter old) =>
-      old.photo != photo || old.film != film || old.plates.ground != plates.ground;
+      old.photo != photo ||
+      old.film != film ||
+      old.plates.ground != plates.ground;
 }
 
 /// 311 The categories set like a poster in wood type: every name as wide as
@@ -234,11 +264,23 @@ class KoshkCaps extends StatelessWidget {
         final title = (a.title ?? '').trim();
         final rows = [
           for (final (i, item) in a.items.indexed)
-            _Cap(item, a, width: line, turned: i.isOdd && !wide, ring: const [Riso.red, Riso.blue, Riso.paper][i % 3], which: i),
+            _Cap(
+              item,
+              a,
+              width: line,
+              turned: i.isOdd && !wide,
+              ring: const [Riso.red, Riso.blue, Riso.paper][i % 3],
+              which: i,
+            ),
         ];
         final fit = title.isEmpty
             ? null
-            : FitText.of(title, Riso.poster(a.face, 100, Riso.black), width: w, maxSize: 74);
+            : FitText.of(
+                title,
+                Riso.poster(a.face, 100, Riso.black),
+                width: w,
+                maxSize: 74,
+              );
         return ColoredBox(
           color: Riso.yolk,
           child: Padding(
@@ -257,7 +299,12 @@ class KoshkCaps extends StatelessWidget {
                         fit.lines.join('\n'),
                         softWrap: false,
                         textScaler: TextScaler.noScaling,
-                        style: Riso.poster(a.face, fit.size, Riso.black, height: 1.02),
+                        style: Riso.poster(
+                          a.face,
+                          fit.size,
+                          Riso.black,
+                          height: 1.02,
+                        ),
                       ),
                     ),
                   ),
@@ -299,13 +346,16 @@ class _CapState extends State<_Cap> with ScenePhotos {
   int get photoWidth => 480;
 
   @override
-  ScenePhoto printed(ScenePhoto photo) => photo.print(paper: widget.ring, ratio: 1, margin: 0, foot: 0);
+  ScenePhoto printed(ScenePhoto photo) =>
+      photo.print(paper: widget.ring, ratio: 1, margin: 0, foot: 0);
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     listenTo([widget.item.imageUrl]);
-    _scroll = MediaQuery.disableAnimationsOf(context) ? null : Scrollable.maybeOf(context)?.position;
+    _scroll = MediaQuery.disableAnimationsOf(context)
+        ? null
+        : Scrollable.maybeOf(context)?.position;
   }
 
   @override
@@ -376,7 +426,8 @@ class _CapState extends State<_Cap> with ScenePhotos {
 
 /// A crown cork: a crimped rim of painted tin, the piece under lacquer.
 class _CapPainter extends CustomPainter {
-  _CapPainter(this.photo, this.ring, this.scroll, this.way) : super(repaint: scroll);
+  _CapPainter(this.photo, this.ring, this.scroll, this.way)
+    : super(repaint: scroll);
 
   final ScenePhoto? photo;
   final Color ring;
@@ -415,27 +466,45 @@ class _CapPainter extends CustomPainter {
       ..clipPath(rim);
     for (var i = 0; i < _teeth; i++) {
       final a = (i + .5) / _teeth * 2 * math.pi;
-      Offset at(double b, double d) => Offset(math.cos(b), math.sin(b)) * (r * d);
+      Offset at(double b, double d) =>
+          Offset(math.cos(b), math.sin(b)) * (r * d);
       Paint line(Color c, double w) => Paint()
         ..color = c
         ..strokeWidth = r * w;
       canvas
         ..drawLine(at(a, .8), at(a, 1), line(const Color(0x5C000000), .055))
-        ..drawLine(at(a + .11, .82), at(a + .11, 1), line(const Color(0x73FFFFFF), .04));
+        ..drawLine(
+          at(a + .11, .82),
+          at(a + .11, 1),
+          line(const Color(0x73FFFFFF), .04),
+        );
     }
     canvas.restore();
     final face = r * .81;
     canvas
-      ..drawCircle(Offset.zero, face * 1.03, Paint()..color = const Color(0x52000000))
+      ..drawCircle(
+        Offset.zero,
+        face * 1.03,
+        Paint()..color = const Color(0x52000000),
+      )
       ..drawCircle(Offset.zero, face, Paint()..color = ring);
     final p = photo;
     if (p != null) {
       final w = p.image.width.toDouble(), h = p.image.height.toDouble();
       final good = Paint()..filterQuality = FilterQuality.medium;
       if (p.cut) {
-        final from = Rect.fromLTRB(p.ink.left * w, p.ink.top * h, p.ink.right * w, p.ink.bottom * h);
+        final from = Rect.fromLTRB(
+          p.ink.left * w,
+          p.ink.top * h,
+          p.ink.right * w,
+          p.ink.bottom * h,
+        );
         final k = math.min(face * 2.1 / from.width, face * 2.1 / from.height);
-        final to = Rect.fromCenter(center: Offset(0, -face * .06), width: from.width * k, height: from.height * k);
+        final to = Rect.fromCenter(
+          center: Offset(0, -face * .06),
+          width: from.width * k,
+          height: from.height * k,
+        );
         canvas
           ..drawImageRect(
             p.image,
@@ -443,13 +512,18 @@ class _CapPainter extends CustomPainter {
             to.shift(Offset(r * .03, r * .055)),
             Paint()
               ..filterQuality = FilterQuality.medium
-              ..colorFilter = const ColorFilter.mode(Color(0x6114110F), BlendMode.srcIn),
+              ..colorFilter = const ColorFilter.mode(
+                Color(0x6114110F),
+                BlendMode.srcIn,
+              ),
           )
           ..drawImageRect(p.image, from, to, good);
       } else {
         canvas
           ..save()
-          ..clipPath(Path()..addOval(Rect.fromCircle(center: Offset.zero, radius: face)))
+          ..clipPath(
+            Path()..addOval(Rect.fromCircle(center: Offset.zero, radius: face)),
+          )
           ..drawImageRect(
             p.image,
             Rect.fromLTWH(0, 0, w, h),
@@ -480,11 +554,10 @@ class _CapPainter extends CustomPainter {
         Offset.zero,
         face * .62,
         Paint()
-          ..shader = ui.Gradient.radial(
-            Offset.zero,
-            face * .62,
-            const [Color(0x73FFFFFF), Color(0x00FFFFFF)],
-          ),
+          ..shader = ui.Gradient.radial(Offset.zero, face * .62, const [
+            Color(0x73FFFFFF),
+            Color(0x00FFFFFF),
+          ]),
       )
       ..restore()
       ..restore();

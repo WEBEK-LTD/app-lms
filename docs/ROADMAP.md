@@ -6355,3 +6355,25 @@ the frame to it and left every drag to the lesson.
 | [x] | 309.2 The premium and Studio lessons measure that area (they counted no bars, so a frame was taller than what is in view), with a strip of the lesson left to scroll by | `phase309_exam_in_lesson_test.dart` |
 | [x] | 309.3 Reaches the apps in the stores with `CLIENT_APP_RELEASE` 21, as the owner asked (every active app, 4 an hour) | `publish-for-all.test.ts` |
 | [ ] | 309.4 The exam tried on a real iPhone | the owner |
+
+## Phase 311: Seven store looks with living scenes
+
+The owner (30 December): the seven designs of their own shop theme (صبغة,
+الأصلي, البيت, دولاب, كشك, ملعب, ترزي) as templates of the clothes shop,
+"نفس الشكل بالضبط", for every client with their own products, without a link
+to the theme's shop. What makes each one is drawn by the app itself, from the
+shop's products, colours and photos (`look_scene`,
+`mobile/lib/modules/shared/pages/looks`); the rest is Studio's own elements
+in the look's colours and faces. They stay closed (`STORE_LOOKS_OPEN`) until
+the owner opens them: nothing in Studio, /start or the market changes before.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 311.1 The dye bath: a pool that mirrors the word and the garment, beads that fall, a dye that climbs the wall and the cloth; a still scene where a phone can't draw it or asks for less motion | the pictures of `test/looks/look_shots.dart` |
+| [x] | 311.2 The six scenes of each look: the home's first screen, the shop's and the cart's top, the product's stage, its products and its categories | `look_asli_test.dart`, `look_bayt_test.dart`, `look_dolab_test.dart`, `look_koshk_test.dart`, `look_malaab_test.dart`, `look_tarzi_test.dart`, `look_sabgha_test.dart` |
+| [x] | 311.3 `look_scene` on a page: under the status bar and a clear header, over the shop's and the cart's screens too; the product the page is open on, else the shop's first with colours; the bag as the product page fills it | `phase311-store-looks.test.ts` |
+| [x] | 311.4 A photo for each colour of a product and the weight each size is for (`ProductDetails.valuePhotos`, `sizeWeights`; Catalogue › the product); the tailor's tape finds a size by those weights only, and isn't there without them | `phase311-store-looks.test.ts`, `look_tarzi_test.dart` |
+| [x] | 311.5 The seven templates, whole projects, their words in the 13 languages | `phase311-store-looks.test.ts`, `languages-more.test.ts` |
+| [ ] | 311.6 On a real Android phone and a real iPhone: how smoothly each scene moves (the house and the kiosk are the heaviest), and what it asks of the battery | the owner |
+| [ ] | 311.7 Each template's cover and its words on the market, from photos the owner chooses, then `STORE_LOOKS_OPEN` | the owner |
+| [ ] | 311.8 The apps in the stores draw the scenes only from the next `CLIENT_APP_RELEASE` | the owner |

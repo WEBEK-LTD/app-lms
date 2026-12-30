@@ -4829,7 +4829,17 @@
   "Deluxe · 24 stems": "Deluxe · 24 tallos",
   "Grand · 36 stems": "Grande · 36 tallos",
   "Blush hour": "Hora rosada",
-  "<p><strong>This is a demo app.</strong> Sign in with {0} and the code {1}. Anything you add is deleted after a day.</p>": "<p><strong>Esta es una app de demostración.</strong> Inicia sesión con {0} y el código {1}. Todo lo que añadas se elimina al cabo de un día.</p>"
+  "<p><strong>This is a demo app.</strong> Sign in with {0} and the code {1}. Anything you add is deleted after a day.</p>": "<p><strong>Esta es una app de demostración.</strong> Inicia sesión con {0} y el código {1}. Todo lo que añadas se elimina al cabo de un día.</p>",
+  "Pick a dye. The cloth drinks it.": "Elige un color y la tela lo absorbe.",
+  "Fresh out of the bath": "Recién salido del baño de tinte",
+  "Elegance begins with simplicity": "La elegancia empieza por la sencillez",
+  "Make yourself at home": "Estás en tu casa",
+  "What will you wear tomorrow?": "¿Qué te pondrás mañana?",
+  "Brand new": "A estrenar",
+  "Pull to open": "Tira para abrir",
+  "You are the coach": "Tú diriges el equipo",
+  "New signings": "Nuevos fichajes",
+  "Cut to your size": "A tu medida"
  },
  "messages": {
   "Your session has ended. Please sign in again.": "Tu sesión ha terminado. Vuelve a iniciar sesión.",

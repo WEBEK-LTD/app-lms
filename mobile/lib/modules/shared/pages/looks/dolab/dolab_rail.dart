@@ -38,9 +38,7 @@ class RailHand {
 /// [c] is which piece is in the middle, as a running number.
 class RailBody {
   RailBody(int count, {required int at, List<double>? mass})
-    : items = [
-        for (var i = 0; i < count; i++) Hanger(i, mass: mass?[i] ?? 1),
-      ],
+    : items = [for (var i = 0; i < count; i++) Hanger(i, mass: mass?[i] ?? 1)],
       at = at.clamp(0, math.max(0, count - 1)),
       c = at.clamp(0, math.max(0, count - 1)).toDouble();
 
@@ -127,16 +125,14 @@ class RailBody {
     hand = null;
     final speed = (-vx / (open * .62)).clamp(-24.0, 24.0);
     h.it.v = vx.clamp(-2600.0, 2600.0) * .5;
-    go(
-      (c + speed * .2 + (dx.abs() > 24 ? (-dx).sign * .3 : 0)).round(),
-      speed,
-    );
+    go((c + speed * .2 + (dx.abs() > 24 ? (-dx).sign * .3 : 0)).round(), speed);
   }
 
   /// The doors open: a slow wave of air through the clothes, once.
   void breeze() {
     for (final it in items) {
-      it.w += (.62 + .3 * math.sin(it.i * 1.7)) * (it.i < at ? -1 : 1) / it.mass;
+      it.w +=
+          (.62 + .3 * math.sin(it.i * 1.7)) * (it.i < at ? -1 : 1) / it.mass;
     }
   }
 

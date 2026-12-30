@@ -20,18 +20,27 @@ class Riso {
   /// The still shadow of a sticker.
   static const lift = [
     BoxShadow(color: Color(0x3814110F), blurRadius: 1, offset: Offset(1, 1)),
-    BoxShadow(color: Color(0x6114110F), blurRadius: 9, spreadRadius: -2, offset: Offset(3, 6)),
+    BoxShadow(
+      color: Color(0x6114110F),
+      blurRadius: 9,
+      spreadRadius: -2,
+      offset: Offset(3, 6),
+    ),
   ];
 
   /// Every line of the poster face stands in a box as high as itself.
-  static TextStyle poster(String face, double size, Color color, {double height = 1}) =>
-      TextStyle(
-        fontFamily: face,
-        fontSize: size,
-        height: height,
-        leadingDistribution: TextLeadingDistribution.even,
-        color: color,
-      );
+  static TextStyle poster(
+    String face,
+    double size,
+    Color color, {
+    double height = 1,
+  }) => TextStyle(
+    fontFamily: face,
+    fontSize: size,
+    height: height,
+    leadingDistribution: TextLeadingDistribution.even,
+    color: color,
+  );
 
   static List<double> _lab(Color c) {
     double lin(double v) =>
@@ -58,7 +67,14 @@ class Riso {
 /// the ink over it, the ink of the words on its cellophane, of its button
 /// and of its text. The same dye always gets the same poster.
 class Plates {
-  const Plates._(this.ground, this.second, this.words, this.press, this.pressed, this.on);
+  const Plates._(
+    this.ground,
+    this.second,
+    this.words,
+    this.press,
+    this.pressed,
+    this.on,
+  );
 
   factory Plates.of(Color dye) {
     final lab = Riso._lab(dye), l = lab[0], a = lab[1], b = lab[2];
@@ -225,31 +241,32 @@ ui.Image foldSheet(
 
 /// Two stills of cellophane, shared by every packet on the shelf.
 final _stills = <int, ui.Image>{};
-ui.Image stillFilm(ui.FragmentProgram program, int which) => _stills[which % 3] ??= () {
-  const size = Size(300, 375);
-  final seed = 3.0 + (which % 3) * 7.3;
-  final folds = foldSheet(program, size, seed: seed);
-  final image = bakeImage(
-    size,
-    1.7,
-    program,
-    (canvas, s, p) => canvas.drawRect(
-      Offset.zero & s,
-      Paint()
-        ..shader = koshkShader(
-          p!,
-          mode: 1,
-          size: s,
-          seed: seed,
-          scale: filmScale(s),
-          band: 9,
-          folds: folds,
+ui.Image stillFilm(ui.FragmentProgram program, int which) =>
+    _stills[which % 3] ??= () {
+      const size = Size(300, 375);
+      final seed = 3.0 + (which % 3) * 7.3;
+      final folds = foldSheet(program, size, seed: seed);
+      final image = bakeImage(
+        size,
+        1.7,
+        program,
+        (canvas, s, p) => canvas.drawRect(
+          Offset.zero & s,
+          Paint()
+            ..shader = koshkShader(
+              p!,
+              mode: 1,
+              size: s,
+              seed: seed,
+              scale: filmScale(s),
+              band: 9,
+              folds: folds,
+            ),
         ),
-    ),
-  );
-  folds.dispose();
-  return image;
-}();
+      );
+      folds.dispose();
+      return image;
+    }();
 
 final ui.Image _dots = bakeImage(const Size(7, 7), 4, null, (canvas, size, _) {
   final paint = Paint()..color = const Color(0xFF000000);
@@ -292,7 +309,12 @@ class PlatePainter extends CustomPainter {
     if (p == null || size.isEmpty) return;
     final to = place(p, size);
     final w = p.image.width.toDouble(), h = p.image.height.toDouble();
-    final from = Rect.fromLTRB(p.ink.left * w, p.ink.top * h, p.ink.right * w, p.ink.bottom * h);
+    final from = Rect.fromLTRB(
+      p.ink.left * w,
+      p.ink.top * h,
+      p.ink.right * w,
+      p.ink.bottom * h,
+    );
     final good = Paint()..filterQuality = FilterQuality.medium;
     if (!p.cut) {
       canvas
@@ -326,17 +348,27 @@ class PlatePainter extends CustomPainter {
           )
           ..colorFilter = ColorFilter.mode(second, BlendMode.srcIn),
       )
-      ..drawImageRect(p.image, from, shade, Paint()
-        ..blendMode = BlendMode.dstIn
-        ..filterQuality = FilterQuality.medium)
+      ..drawImageRect(
+        p.image,
+        from,
+        shade,
+        Paint()
+          ..blendMode = BlendMode.dstIn
+          ..filterQuality = FilterQuality.medium,
+      )
       ..restore()
       ..drawImageRect(p.image, from, to, good);
   }
 
-  static final Float64List _quarter = Matrix4.diagonal3Values(.25, .25, 1).storage;
+  static final Float64List _quarter = Matrix4.diagonal3Values(
+    .25,
+    .25,
+    1,
+  ).storage;
 
   @override
-  bool shouldRepaint(PlatePainter old) => old.photo != photo || old.second != second;
+  bool shouldRepaint(PlatePainter old) =>
+      old.photo != photo || old.second != second;
 }
 
 /// 311 A piece without a photo: folded cloth in its dye, as a packet holds it.
@@ -346,9 +378,14 @@ mixin FoldedCloth<T extends StatefulWidget> on ScenePhotos<T> {
   /// The photo, or its cloth; nothing while the photo may still come.
   ScenePhoto? shown(String? url, Color dye) => coming(url)
       ? null
-      : photoOf(url) ?? (_cloths[dye] ??= ScenePhoto.drawn(_fold(dye), mean: dye));
+      : photoOf(url) ??
+            (_cloths[dye] ??= ScenePhoto.drawn(_fold(dye), mean: dye));
 
-  static ui.Image _fold(Color dye) => bakeImage(const Size(400, 460), 1, null, (canvas, size, _) {
+  static ui.Image _fold(Color dye) => bakeImage(const Size(400, 460), 1, null, (
+    canvas,
+    size,
+    _,
+  ) {
     final body = RRect.fromLTRBR(22, 20, 378, 440, const Radius.circular(26));
     canvas
       ..drawRRect(body, Paint()..color = dye)
@@ -358,12 +395,42 @@ mixin FoldedCloth<T extends StatefulWidget> on ScenePhotos<T> {
         canvas.drawRect(r, Paint()..shader = ui.Gradient.linear(a, b, c));
     const clear = Color(0x00000000);
     // Both sides are turned in behind, the lower half lies up over them.
-    soft(const Rect.fromLTRB(22, 20, 70, 440), const Offset(22, 0), const Offset(70, 0), const [Color(0x47000000), clear]);
-    soft(const Rect.fromLTRB(300, 20, 378, 440), const Offset(300, 0), const Offset(378, 0), const [clear, Color(0x57000000)]);
-    soft(const Rect.fromLTRB(22, 236, 378, 262), const Offset(0, 236), const Offset(0, 262), const [clear, Color(0x52000000)]);
-    soft(const Rect.fromLTRB(22, 262, 378, 300), const Offset(0, 262), const Offset(0, 300), const [Color(0x3DFFFFFF), Color(0x00FFFFFF)]);
-    soft(const Rect.fromLTRB(22, 390, 378, 440), const Offset(0, 390), const Offset(0, 440), const [clear, Color(0x4D000000)]);
-    soft(const Rect.fromLTRB(22, 20, 378, 236), const Offset(200, 20), const Offset(200, 200), const [Color(0x24FFFFFF), Color(0x00FFFFFF)]);
+    soft(
+      const Rect.fromLTRB(22, 20, 70, 440),
+      const Offset(22, 0),
+      const Offset(70, 0),
+      const [Color(0x47000000), clear],
+    );
+    soft(
+      const Rect.fromLTRB(300, 20, 378, 440),
+      const Offset(300, 0),
+      const Offset(378, 0),
+      const [clear, Color(0x57000000)],
+    );
+    soft(
+      const Rect.fromLTRB(22, 236, 378, 262),
+      const Offset(0, 236),
+      const Offset(0, 262),
+      const [clear, Color(0x52000000)],
+    );
+    soft(
+      const Rect.fromLTRB(22, 262, 378, 300),
+      const Offset(0, 262),
+      const Offset(0, 300),
+      const [Color(0x3DFFFFFF), Color(0x00FFFFFF)],
+    );
+    soft(
+      const Rect.fromLTRB(22, 390, 378, 440),
+      const Offset(0, 390),
+      const Offset(0, 440),
+      const [clear, Color(0x4D000000)],
+    );
+    soft(
+      const Rect.fromLTRB(22, 20, 378, 236),
+      const Offset(200, 20),
+      const Offset(200, 200),
+      const [Color(0x24FFFFFF), Color(0x00FFFFFF)],
+    );
     canvas.restore();
   });
 

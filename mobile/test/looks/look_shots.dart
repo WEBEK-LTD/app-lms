@@ -115,7 +115,19 @@ void main() {
                                 '2XL',
                                 '3XL',
                               ])
-                                LookSize(key: s, name: s, inStock: s != '2XL'),
+                                LookSize(
+                                  key: s,
+                                  name: s,
+                                  inStock: s != '2XL',
+                                  kg: const {
+                                    'S': (58.0, 66.0),
+                                    'M': (66.0, 75.0),
+                                    'L': (75.0, 85.0),
+                                    'XL': (85.0, 95.0),
+                                    '2XL': (95.0, 105.0),
+                                    '3XL': (105.0, 115.0),
+                                  }[s],
+                                ),
                             ],
                           ),
                           dye: dye,

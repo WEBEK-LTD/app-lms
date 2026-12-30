@@ -4829,7 +4829,17 @@
   "Deluxe · 24 stems": "डीलक्स · 24 डंडियाँ",
   "Grand · 36 stems": "ग्रैंड · 36 डंडियाँ",
   "Blush hour": "गुलाबी घड़ी",
-  "<p><strong>This is a demo app.</strong> Sign in with {0} and the code {1}. Anything you add is deleted after a day.</p>": "<p><strong>यह डेमो ऐप है।</strong> {0} और कोड {1} से साइन इन करें। आप जो भी जोड़ेंगे, वह एक दिन बाद डिलीट हो जाएगा।</p>"
+  "<p><strong>This is a demo app.</strong> Sign in with {0} and the code {1}. Anything you add is deleted after a day.</p>": "<p><strong>यह डेमो ऐप है।</strong> {0} और कोड {1} से साइन इन करें। आप जो भी जोड़ेंगे, वह एक दिन बाद डिलीट हो जाएगा।</p>",
+  "Pick a dye. The cloth drinks it.": "रंग चुनिए, कपड़ा उसे सोख लेगा।",
+  "Fresh out of the bath": "रंगाई से अभी-अभी निकला",
+  "Elegance begins with simplicity": "सुंदरता सादगी से शुरू होती है",
+  "Make yourself at home": "इसे अपना ही घर समझें",
+  "What will you wear tomorrow?": "कल क्या पहनेंगे?",
+  "Brand new": "बिल्कुल नया",
+  "Pull to open": "खोलने के लिए खींचें",
+  "You are the coach": "कोच आप हैं",
+  "New signings": "नए खिलाड़ी",
+  "Cut to your size": "आपके साइज़ के मुताबिक"
  },
  "messages": {
   "Your session has ended. Please sign in again.": "आपका सेशन खत्म हो गया है। कृपया फिर से साइन इन करें।",

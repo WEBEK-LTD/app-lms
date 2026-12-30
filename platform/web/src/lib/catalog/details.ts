@@ -20,6 +20,7 @@ export const DETAILS_FORM_ERRORS = {
   facts: "Write each fact on its own line as Name: value.",
   swatches: "Write each swatch on its own line as Value: #RRGGBB.",
   valuePhotos: "Write each colour's photo on its own line as Value: 2 (the photo's place among the product's photos).",
+  sizeWeights: "Write each size's weight on its own line as M: 66-75 (kg).",
   expiry: "Write the expiry as a year and a month (2027-06).",
   age: "Write the ages in months, 0 to 216, the first not over the second.",
 } as const;
@@ -41,6 +42,9 @@ function block(v: unknown, max: number): string | null {
 }
 
 const months = (v: unknown): number | null => (typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= DETAILS_LIMITS.months ? v : null);
+
+/** A weight range in kg, whole numbers, the first not over the second. */
+const weightRange = (v: unknown): [number, number] | null => (Array.isArray(v) && v.length === 2 && v.every((n) => Number.isInteger(n) && n >= 1 && n <= 300) && v[0] <= v[1] ? [v[0] as number, v[1] as number] : null);
 
 /** A photo's place among the product's, from 1. */
 const photoPlace = (v: unknown): number | null => (typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= DETAILS_LIMITS.photos ? v : null);
@@ -85,6 +89,15 @@ export function detailsOf(raw: unknown): ProductDetails | null {
       .slice(0, DETAILS_LIMITS.swatches);
     if (photos.length) out.valuePhotos = Object.fromEntries(photos);
   }
+  if (d.sizeWeights && typeof d.sizeWeights === "object" && !Array.isArray(d.sizeWeights)) {
+    const weights = Object.entries(d.sizeWeights as Record<string, unknown>)
+      .flatMap(([k, v]): [string, [number, number]][] => {
+        const range = weightRange(v);
+        return line(k, DETAILS_LIMITS.value_key) === k && range ? [[k, range]] : [];
+      })
+      .slice(0, DETAILS_LIMITS.swatches);
+    if (weights.length) out.sizeWeights = Object.fromEntries(weights);
+  }
   return Object.keys(out).length ? out : null;
 }
 
@@ -128,6 +141,13 @@ export function swatchFor(details: ProductDetails | null, value: string): string
   return details?.swatches?.[value] ?? null;
 }
 
+/** 311 What an option carries besides its name: its swatch and the weight it is for. */
+export function optionExtras(details: ProductDetails | null, value: string): { swatch?: string; weight_kg?: { min: number; max: number } } {
+  const swatch = swatchFor(details, value);
+  const kg = details?.sizeWeights?.[value];
+  return { ...(swatch ? { swatch } : {}), ...(kg ? { weight_kg: { min: kg[0], max: kg[1] } } : {}) };
+}
+
 /** 311 The photo of a variation with these values: the first of them that has one of its own among the product's photos; null: none. */
 export function valuePhoto<T>(details: ProductDetails | null, values: readonly string[], photos: readonly T[]): T | null {
   for (const v of values) {
@@ -156,7 +176,7 @@ function pairs(text: string): [string, string][] | null {
  * (each part's words), `detailBadge_<badge>` (on), `detailExpiry`
  * (YYYY-MM), `detailAgeMin` / `detailAgeMax` (months; the second empty: and
  * up), `detailSwatches` (Value: #RRGGBB lines) and 311
- * `detailValuePhotos` (Value: the photo's place lines).
+ * `detailValuePhotos` (Value: the photo's place lines) and `detailSizeWeights` (Size: from-to lines, kg).
  */
 export function parseDetailsForm(v: Record<string, string | undefined>): Parsed<ProductDetails | null> {
   const errors: Record<string, string> = {};
@@ -184,6 +204,10 @@ export function parseDetailsForm(v: Record<string, string | undefined>): Parsed<
   const photos = pairs(v.detailValuePhotos ?? "");
   if (!photos || photos.length > DETAILS_LIMITS.swatches || photos.some(([k, n]) => !k || k.length > DETAILS_LIMITS.value_key || !/^\d{1,2}$/.test(n) || photoPlace(Number(n)) === null)) errors.detailValuePhotos = DETAILS_FORM_ERRORS.valuePhotos;
   else if (photos.length) raw.valuePhotos = Object.fromEntries(photos.map(([k, n]) => [k, Number(n)]));
+  // 311 The weight each size is for.
+  const weights = pairs(v.detailSizeWeights ?? "")?.map(([k, r]) => [k, /^(\d{1,3})\s*[-–]\s*(\d{1,3})$/.exec(r)] as const);
+  if (!weights || weights.length > DETAILS_LIMITS.swatches || weights.some(([k, m]) => !k || k.length > DETAILS_LIMITS.value_key || !m || !weightRange([Number(m[1]), Number(m[2])]))) errors.detailSizeWeights = DETAILS_FORM_ERRORS.sizeWeights;
+  else if (weights.length) raw.sizeWeights = Object.fromEntries(weights.map(([k, m]) => [k, [Number(m![1]), Number(m![2])]]));
   if (Object.keys(errors).length) return { ok: false, errors };
   return { ok: true, value: detailsOf(raw) };
 }
@@ -199,6 +223,9 @@ export function detailsFormText(details: ProductDetails | null) {
     ageMax: details?.ageMonths?.max != null ? String(details.ageMonths.max) : "",
     swatches: Object.entries(details?.swatches ?? {})
       .map(([k, c]) => `${k}: ${c}`)
+      .join("\n"),
+    sizeWeights: Object.entries(details?.sizeWeights ?? {})
+      .map(([k, [min, max]]) => `${k}: ${min}-${max}`)
       .join("\n"),
     valuePhotos: Object.entries(details?.valuePhotos ?? {})
       .map(([k, n]) => `${k}: ${n}`)
