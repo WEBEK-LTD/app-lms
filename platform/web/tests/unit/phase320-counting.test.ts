@@ -13,6 +13,7 @@ import { accountsForContracts, contractTick, neededOncePaid, processContractSync
 import { accountServices } from "@/lib/contracts/services";
 import type { ContractDeps } from "@/lib/contracts/service";
 import { newId } from "@/lib/crypto/tokens";
+import { linkedApps } from "@/lib/community/yallapp";
 import type { MemoryStore } from "@/lib/data/memory";
 import { collectLiveEvents } from "@/lib/live-activity/feed";
 import { LIVE_DEFAULTS } from "@/lib/live-activity/types";
@@ -178,6 +179,16 @@ describe("320 the website's card", () => {
     const t = await trialing();
     await charge(t);
     expect((await paymentsOf(t.store, t.client.id)).filter((p) => p.showOnSite)).toEqual([]);
+  });
+});
+
+describe("320 the Community's Green badge", () => {
+  it("is for an app whose plan was paid", async () => {
+    const t = await trialing();
+    const green = async (now: Date) => (await linkedApps(t.store, t.user.id, now)).map((a) => a.paidPlan);
+    expect(await green(NOW)).toEqual([false]);
+    await charge(t);
+    expect(await green(LATER)).toEqual([true]);
   });
 });
 
