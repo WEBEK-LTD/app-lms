@@ -270,6 +270,15 @@ export function DetailsFields({ product, errors }: { product: ProductFormValues;
         </span>
         <FieldError id="f-detailSwatches-error" error={errors.detailSwatches} />
       </label>
+      {/* 311 Each colour's own photo. */}
+      <label className="flex flex-col gap-1.5">
+        <span className="text-sm font-semibold">{t("shopTypes.detailsValuePhotos")}</span>
+        <textarea name="detailValuePhotos" defaultValue={d?.valuePhotos ?? ""} rows={3} dir="ltr" className={area} aria-describedby="f-detailValuePhotos-hint" />
+        <span id="f-detailValuePhotos-hint" className="text-[13px] text-muted">
+          {t("shopTypes.detailsValuePhotosHint")}
+        </span>
+        <FieldError id="f-detailValuePhotos-error" error={errors.detailValuePhotos} />
+      </label>
     </div>
   );
 }

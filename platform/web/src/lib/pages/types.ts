@@ -128,6 +128,27 @@ export const STUDIO_PRODUCT_SCREEN = "product" as const;
  */
 export const STUDIO_PREMIUM_BANNERS = ["video_hero", "parallax_banner"] as const;
 export const STUDIO_LAYOUT_TYPES = ["row", "column", "stack", "grid", "slider", "spacer", "accordion", "tabs", ...STUDIO_COVER_TYPES, ...STUDIO_PREMIUM_BANNERS, ...STUDIO_PREMIUM_CARD_TYPES] as const;
+/**
+ * 311 The store looks with living scenes the app draws itself (mobile/lib/modules/shared/pages/looks), and their scenes:
+ * `hero` the home's first screen, `shop` and `cart` the shop's and the bag's top, `product` the product page's stage,
+ * `products` a list of products and `categories` the shop's categories, each as the look draws them.
+ */
+export const STORE_LOOKS = ["sabgha", "asli", "bayt", "dolab", "koshk", "malaab", "tarzi"] as const;
+export type StoreLook = (typeof STORE_LOOKS)[number];
+export const LOOK_SCENES = ["hero", "shop", "cart", "product", "products", "categories"] as const;
+export type LookScene = (typeof LOOK_SCENES)[number];
+export const LOOK_SCENE_COUNT = { min: 1, max: 12 } as const;
+export interface StudioLookScene {
+  look: StoreLook;
+  scene: LookScene;
+  /** The product on the stage; missing, the shop's own first with colours. */
+  product_id?: number;
+  /** For `products`: one category's only. */
+  category_id?: number;
+  /** For `products` and `categories`: the most it shows; missing, 8. */
+  count?: number;
+}
+
 export const STUDIO_CONTENT_TYPES = [
   "text",
   "image",
@@ -175,6 +196,8 @@ export const STUDIO_CONTENT_TYPES = [
   "spin_wheel",
   // 289.17 The shop's live shopping as a banner (its `text` the title): "Live now" or the next live's time, opening the live; hidden while there's none.
   "live_shopping",
+  // 311 A living scene of a store look (`look_scene`): the home's, the shop's, the bag's or the product page's top, its products or its categories.
+  "look_scene",
   // 212 The listing filters: the shop's sizes (or colours) as chips opening the shop filtered, and its Filters.
   "listing_filters",
   // 228 The product page's elements, bound to the product it is opened on.
@@ -1708,6 +1731,8 @@ export interface StudioNode {
   /** 211 For the tech elements (`STUDIO_TECH_TYPES`): what they show; the servers fill `tech_served`. */
   tech?: StudioTech | null;
   tech_served?: StudioTechServed | null;
+  /** 311 For `look_scene`: which scene of which look, and of what. Its words are the element's `text` (the scene's) and `title` (its button's), its pictures `images`. */
+  look_scene?: StudioLookScene | null;
   /** 228 For the product page's elements (`STUDIO_PRODUCT_TYPES`): their look and options. */
   product_part?: StudioProductPart | null;
   /** 112.4 For `coupon`: the code people copy. */

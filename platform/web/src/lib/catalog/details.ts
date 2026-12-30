@@ -13,12 +13,13 @@ import { PRODUCT_BADGES, PRODUCT_INFO_KINDS, type CatalogProduct, type ProductBa
  * whatever was saved. An app before 209 shows none of it, as before.
  */
 
-export const DETAILS_LIMITS = { facts: 12, name: 40, value: 120, info: 2000, swatches: 40, value_key: 60, months: 216 } as const;
+export const DETAILS_LIMITS = { facts: 12, name: 40, value: 120, info: 2000, swatches: 40, value_key: 60, months: 216, photos: 20 } as const;
 
 /** The form's messages, in the dashboard's words (translated as known texts). */
 export const DETAILS_FORM_ERRORS = {
   facts: "Write each fact on its own line as Name: value.",
   swatches: "Write each swatch on its own line as Value: #RRGGBB.",
+  valuePhotos: "Write each colour's photo on its own line as Value: 2 (the photo's place among the product's photos).",
   expiry: "Write the expiry as a year and a month (2027-06).",
   age: "Write the ages in months, 0 to 216, the first not over the second.",
 } as const;
@@ -40,6 +41,9 @@ function block(v: unknown, max: number): string | null {
 }
 
 const months = (v: unknown): number | null => (typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= DETAILS_LIMITS.months ? v : null);
+
+/** A photo's place among the product's, from 1. */
+const photoPlace = (v: unknown): number | null => (typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= DETAILS_LIMITS.photos ? v : null);
 
 /** A saved product's details as its page may show them; null when there are none. */
 export function detailsOf(raw: unknown): ProductDetails | null {
@@ -74,6 +78,12 @@ export function detailsOf(raw: unknown): ProductDetails | null {
       .slice(0, DETAILS_LIMITS.swatches)
       .map(([k, v]) => [k, (v as string).toUpperCase()] as const);
     if (sw.length) out.swatches = Object.fromEntries(sw);
+  }
+  if (d.valuePhotos && typeof d.valuePhotos === "object" && !Array.isArray(d.valuePhotos)) {
+    const photos = Object.entries(d.valuePhotos as Record<string, unknown>)
+      .filter((e): e is [string, number] => line(e[0], DETAILS_LIMITS.value_key) === e[0] && photoPlace(e[1]) !== null)
+      .slice(0, DETAILS_LIMITS.swatches);
+    if (photos.length) out.valuePhotos = Object.fromEntries(photos);
   }
   return Object.keys(out).length ? out : null;
 }
@@ -118,6 +128,15 @@ export function swatchFor(details: ProductDetails | null, value: string): string
   return details?.swatches?.[value] ?? null;
 }
 
+/** 311 The photo of a variation with these values: the first of them that has one of its own among the product's photos; null: none. */
+export function valuePhoto<T>(details: ProductDetails | null, values: readonly string[], photos: readonly T[]): T | null {
+  for (const v of values) {
+    const at = details?.valuePhotos?.[v];
+    if (at && photos[at - 1] !== undefined) return photos[at - 1]!;
+  }
+  return null;
+}
+
 type Parsed<T> = { ok: true; value: T } | { ok: false; errors: Record<string, string> };
 
 function pairs(text: string): [string, string][] | null {
@@ -136,7 +155,8 @@ function pairs(text: string): [string, string][] | null {
  * The dashboard's form: `detailFacts` (Name: value lines), `detailInfo_<kind>`
  * (each part's words), `detailBadge_<badge>` (on), `detailExpiry`
  * (YYYY-MM), `detailAgeMin` / `detailAgeMax` (months; the second empty: and
- * up) and `detailSwatches` (Value: #RRGGBB lines).
+ * up), `detailSwatches` (Value: #RRGGBB lines) and 311
+ * `detailValuePhotos` (Value: the photo's place lines).
  */
 export function parseDetailsForm(v: Record<string, string | undefined>): Parsed<ProductDetails | null> {
   const errors: Record<string, string> = {};
@@ -160,6 +180,10 @@ export function parseDetailsForm(v: Record<string, string | undefined>): Parsed<
   const swatches = pairs(v.detailSwatches ?? "");
   if (!swatches || swatches.length > DETAILS_LIMITS.swatches || swatches.some(([k, c]) => !k || k.length > DETAILS_LIMITS.value_key || !HEX.test(c))) errors.detailSwatches = DETAILS_FORM_ERRORS.swatches;
   else if (swatches.length) raw.swatches = Object.fromEntries(swatches);
+  // 311 Each colour's own photo.
+  const photos = pairs(v.detailValuePhotos ?? "");
+  if (!photos || photos.length > DETAILS_LIMITS.swatches || photos.some(([k, n]) => !k || k.length > DETAILS_LIMITS.value_key || !/^\d{1,2}$/.test(n) || photoPlace(Number(n)) === null)) errors.detailValuePhotos = DETAILS_FORM_ERRORS.valuePhotos;
+  else if (photos.length) raw.valuePhotos = Object.fromEntries(photos.map(([k, n]) => [k, Number(n)]));
   if (Object.keys(errors).length) return { ok: false, errors };
   return { ok: true, value: detailsOf(raw) };
 }
@@ -175,6 +199,9 @@ export function detailsFormText(details: ProductDetails | null) {
     ageMax: details?.ageMonths?.max != null ? String(details.ageMonths.max) : "",
     swatches: Object.entries(details?.swatches ?? {})
       .map(([k, c]) => `${k}: ${c}`)
+      .join("\n"),
+    valuePhotos: Object.entries(details?.valuePhotos ?? {})
+      .map(([k, n]) => `${k}: ${n}`)
       .join("\n"),
   };
 }

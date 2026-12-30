@@ -94,10 +94,14 @@ export const en = {
   detailsAgeHint: "36 months is 3 years. The second empty: and up.",
   detailsSwatches: "Swatches",
   detailsSwatchesHint: "One per line, a value of its choices then its colour (3W: #D7A887). The app shows those choices as swatches.",
+  // 311 Each colour's own photo.
+  detailsValuePhotos: "Photo of each colour",
+  detailsValuePhotosHint: "One per line, a value of its choices then its photo's place among the product's photos (Navy: 2). The app shows that photo when the colour is chosen.",
   known: {
     // lib/catalog/details.ts
     detailsFacts: "Write each fact on its own line as Name: value.",
     detailsSwatches: "Write each swatch on its own line as Value: #RRGGBB.",
+    detailsValuePhotos: "Write each colour's photo on its own line as Value: 2 (the photo's place among the product's photos).",
     detailsExpiry: "Write the expiry as a year and a month (2027-06).",
     detailsAge: "Write the ages in months, 0 to 216, the first not over the second.",
     // lib/selling/fashion.ts
@@ -193,10 +197,14 @@ export const ar: Messages = {
   detailsAgeHint: "36 شهر يعني 3 سنين. لو التانية فاضية: وأكبر.",
   detailsSwatches: "الألوان",
   detailsSwatchesHint: "كل واحد في سطر: اختيار من اختياراته وبعده لونه (3W: #D7A887). التطبيق بيعرض الاختيارات دي كألوان.",
+  // 311 Each colour's own photo.
+  detailsValuePhotos: "صورة كل لون",
+  detailsValuePhotosHint: "كل واحدة في سطر: اللون وبعده ترتيب صورته في صور المنتج (كحلي: 2). لما العميل يختار اللون، التطبيق بيعرض صورته.",
   known: {
     // lib/catalog/details.ts
     detailsFacts: "اكتب كل معلومة في سطر لوحدها: الاسم: القيمة.",
     detailsSwatches: "اكتب كل لون في سطر لوحده: الاختيار: #RRGGBB.",
+    detailsValuePhotos: "اكتب صورة كل لون في سطر لوحده: اللون: 2 (ترتيب الصورة في صور المنتج).",
     detailsExpiry: "اكتب الصلاحية سنة وشهر (2027-06).",
     detailsAge: "اكتب الأعمار بالشهور، من 0 لـ 216، والأولى مش أكبر من التانية.",
     fashionChart: "اكتب جدول المقاسات صفوف من خانات بينها |، وأول سطر فيه عناوين الأعمدة.",
@@ -289,10 +297,14 @@ export const tr: Messages = {
   detailsAgeHint: "36 ay 3 yaştır. İkincisi boşsa: ve üzeri.",
   detailsSwatches: "Renk tonları",
   detailsSwatchesHint: "Her satıra bir tane: seçeneklerinden bir değer, sonra rengi (3W: #D7A887). Uygulama bu seçenekleri renk olarak gösterir.",
+  // 311 Each colour's own photo.
+  detailsValuePhotos: "Her rengin fotoğrafı",
+  detailsValuePhotosHint: "Her satıra bir tane: seçeneklerinden bir değer, sonra ürün fotoğrafları arasındaki sırası (Lacivert: 2). Renk seçilince uygulama o fotoğrafı gösterir.",
   known: {
     // lib/catalog/details.ts
     detailsFacts: "Her bilgiyi kendi satırına Ad: değer olarak yazın.",
     detailsSwatches: "Her rengi kendi satırına Değer: #RRGGBB olarak yazın.",
+    detailsValuePhotos: "Her rengin fotoğrafını kendi satırına Değer: 2 olarak yazın (ürün fotoğrafları arasındaki sırası).",
     detailsExpiry: "Son kullanmayı yıl ve ay olarak yazın (2027-06).",
     detailsAge: "Yaşları ay olarak yazın, 0 ile 216 arası, ilki ikinciden büyük olmadan.",
     fashionChart: "Beden tablosunu | ile ayrılmış hücre satırları olarak yazın, ilk satır sütun başlıkları.",

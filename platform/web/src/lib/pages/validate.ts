@@ -176,6 +176,11 @@ import {
   // 289 A store's boutiques.
   STUDIO_BOUTIQUE_COUNT,
   STUDIO_BOUTIQUE_STYLES,
+  // 311 The store looks' living scenes.
+  LOOK_SCENE_COUNT,
+  LOOK_SCENES,
+  STORE_LOOKS,
+  type StudioLookScene,
   type StudioBoutiques,
   type StudioSaleBadge,
   STUDIO_CTA_STYLES,
@@ -2152,6 +2157,34 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
       if (!ctx.sources.includes("products")) bad("only a shop has live shopping.");
       const text = c.optionalText(where, v.text, L.titleChars, "The live shopping banner's title");
       if (text) node.text = text;
+      const translations = parseTranslations(ctx, where, v.translations, TRANSLATABLE.studio, { text: L.titleChars, title: L.titleChars });
+      if (translations) node.translations = translations;
+      break;
+    }
+    case "look_scene": {
+      // 311 A look's living scene: a shop's only; its look, its scene, what it is of, its words and its pictures.
+      if (!ctx.sources.includes("products")) bad("only a shop has these scenes.");
+      const o = v.look_scene !== undefined && v.look_scene !== null ? record(v.look_scene) : null;
+      if (!o || !oneOf(STORE_LOOKS, o.look) || !oneOf(LOOK_SCENES, o.scene)) {
+        bad("choose the look and its scene.");
+        break;
+      }
+      const scene: StudioLookScene = { look: o.look as StudioLookScene["look"], scene: o.scene as StudioLookScene["scene"] };
+      for (const key of ["product_id", "category_id"] as const) {
+        const id = studioNumber(o[key], 1, Number.MAX_SAFE_INTEGER);
+        if (id !== undefined && (Number.isNaN(id) || !Number.isInteger(id))) bad(key === "product_id" ? "choose the product again." : "choose the category again.");
+        else if (id !== undefined) scene[key] = id;
+      }
+      const count = studioNumber(o.count, LOOK_SCENE_COUNT.min, LOOK_SCENE_COUNT.max);
+      if (count !== undefined && (Number.isNaN(count) || !Number.isInteger(count))) bad(`it shows ${LOOK_SCENE_COUNT.min} to ${LOOK_SCENE_COUNT.max}.`);
+      else if (count !== undefined) scene.count = count;
+      node.look_scene = scene;
+      const text = c.optionalText(where, v.text, L.titleChars, "The scene's words");
+      if (text) node.text = text;
+      const title = c.optionalText(where, v.title, L.titleChars, "The button's words");
+      if (title) node.title = title;
+      const images = v.images === undefined || v.images === null ? [] : parsePremiumImages(ctx, where, v.images, 0);
+      if (images.length) node.images = images;
       const translations = parseTranslations(ctx, where, v.translations, TRANSLATABLE.studio, { text: L.titleChars, title: L.titleChars });
       if (translations) node.translations = translations;
       break;

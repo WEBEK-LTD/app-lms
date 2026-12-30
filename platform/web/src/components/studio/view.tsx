@@ -62,6 +62,8 @@ import { CategoryMenuCanvas, DeliverySlotsCanvas, ListingFiltersCanvas, SizeChar
 import { BoutiquesCanvas } from "./boutiques";
 // 289.15 The shop's spin wheel.
 import { SpinWheelCanvas } from "./spin-wheel";
+// 311 The store looks' living scenes.
+import { LookSceneCanvas } from "./look-scene";
 // 289.17 The shop's live shopping.
 import { LiveShoppingCanvas } from "./live-shopping";
 import { QuizCanvas, SizeFinderCanvas, SwatchesCanvas } from "./shop-helpers";
@@ -250,11 +252,14 @@ function sizeStyle(size: StudioSize | undefined, axis: "width" | "height", paren
  * parallax banner, or a picture with a scrim (the app's `studioStartsWithCover`, mobile studio_page.dart). Under a transparent header only such a page reaches
  * under the status bar with the app's name over it; older pages, which have none of these, look as before.
  */
+/** 311 A look's scene that is a page's top (not its lists), as the app's `_isLookTop`. */
+const isLookTop = (n: StudioNode) => n.type === "look_scene" && !!n.look_scene && n.look_scene.scene !== "products" && n.look_scene.scene !== "categories";
+
 export function startsWithCover(body: StudioNode): boolean {
   const first = (body.children ?? []).find((n) => (n.pin ?? "none") === "none" && !n.hidden);
   // 130 And 129's video hero and parallax banner, covers too.
   // 228 And the product page's photos as a full-bleed pager.
-  return !!first && (first.type === "photo_hero" || first.type === "map_header" || first.type === "video_hero" || first.type === "parallax_banner" || !!first.scrim || (first.type === "product_gallery" && (first.product_part?.look ?? "pager") === "pager"));
+  return !!first && (first.type === "photo_hero" || first.type === "map_header" || first.type === "video_hero" || first.type === "parallax_banner" || !!first.scrim || (first.type === "product_gallery" && (first.product_part?.look ?? "pager") === "pager") || isLookTop(first));
 }
 
 /** 295.21 What the canvas leaves for the phone's status bar, with the camera in its middle. */
@@ -268,7 +273,7 @@ const STATUS_BAR = 30;
 export function coverUnderBar(body: StudioNode): StudioNode | null {
   const first = (body.children ?? []).find((n) => (n.pin ?? "none") === "none");
   if (!first || Object.values(first.margin ?? {}).some(Boolean)) return null;
-  return first.type === "photo_hero" || first.type === "map_header" || (first.type === "product_gallery" && (first.product_part?.look ?? "pager") === "pager") ? first : null;
+  return first.type === "photo_hero" || first.type === "map_header" || (first.type === "product_gallery" && (first.product_part?.look ?? "pager") === "pager") || isLookTop(first) ? first : null;
 }
 
 /**
@@ -993,6 +998,9 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       case "spin_wheel":
         // 289.15 The shop's spin wheel as the app's banner: a small wheel, its title and Spin.
         return <SpinWheelCanvas dark={dark} lang={lang} title={text || null} color={color} />;
+      case "look_scene":
+        // 311 A look's living scene: a still of it; the app draws it alive with the shop's own products.
+        return <LookSceneCanvas node={n} lang={lang} title={text || null} />;
       case "live_shopping":
         // 289.17 The shop's live shopping as the app's banner while a live is on: Live now, its title and Watch.
         return <LiveShoppingCanvas dark={dark} lang={lang} title={text || null} color={color} />;

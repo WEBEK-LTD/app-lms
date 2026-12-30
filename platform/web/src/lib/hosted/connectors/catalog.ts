@@ -1,4 +1,4 @@
-import { detailsJson, factAttributesJson, productDetails, swatchFor } from "../../catalog/details";
+import { detailsJson, factAttributesJson, productDetails, swatchFor, valuePhoto } from "../../catalog/details";
 import { checkFulfilment, FULFILMENT_LABELS, fulfilmentConfigJson, fulfilmentOf, orderTimesJson } from "../../catalog/fulfilment";
 import { categoryNameIn } from "../../catalog/category-names";
 import { SERVED_ONLY_LANGUAGES, builtInText } from "../../i18n/builtin";
@@ -720,7 +720,8 @@ export class CatalogConnector implements Connector {
                     on_sale: onSale,
                     range: false,
                   },
-                  image_url: null,
+                  // 311 Its colour's own photo, when the shop chose one.
+                  image_url: ((id) => (id ? this.deps.assetUrl(id) : null))(valuePhoto(details, v.values, product.imageAssetIds)),
                   stock_status: max === null || max > 0 ? "in_stock" : "out_of_stock",
                   max_quantity: max !== null && max > 0 ? max : null,
                   purchasable: (max === null || max > 0) && this.canSell,
