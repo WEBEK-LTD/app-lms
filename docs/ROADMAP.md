@@ -6396,6 +6396,8 @@ they are, and the demo stays look A.
 | [ ] | 312.4 Tried on a real mid-range Android phone: the bus's movement and the first opening | |
 | [ ] | 312.5 Reaches the schools' apps with the next `CLIENT_APP_RELEASE`, when the owner says; an app before it leaves the new parts out | the owner |
 | [x] | 312.6 Shown first wherever the school's looks are listed (/start, Studio, the market, the school's story page), every look before it kept; the demo app stays look A (the owner, 30 December: "دا هيبقا الي بيتعرض الاول اه بس التاني يفضل موجود بردو") | `phase223-look-order.test.ts`, `signature-looks.test.ts`, `start-picker.test.ts` |
+| [ ] | 312.7 On the live site after the deploy the owner approved on 30 December ("تمام انشر الموقع", with 311 and 313): the model's pictures answer, the school's page and /start show the model first and its other looks after it | |
+| [ ] | 312.8 The school's demo app moves to the model, once the demo app's own build has its parts (312.5) | the owner |
 
 ## Phase 313: The flower shop's looks Ruban, Majorelle, Herbier and Atelier
 
