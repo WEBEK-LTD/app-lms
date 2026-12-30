@@ -466,6 +466,17 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get trialEndedTitle => 'انتهت الفترة التجريبية المجانية';
+
+  @override
+  String trialEndedMessage(String name) {
+    return 'يعود $name إلى العمل بمجرد أن يختار مالكه باقة ويدفع ثمنها.';
+  }
+
+  @override
+  String get trialEndedChoose => 'اختر باقة';
+
+  @override
   String contactOwner(String name) {
     return 'تواصل مع $name';
   }

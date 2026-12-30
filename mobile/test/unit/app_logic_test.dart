@@ -113,6 +113,49 @@ void main() {
       );
       expect(gateStateForError(err('not_enrolled')), isNull);
     });
+
+    test('320 a free trial that is over comes with its page, over https', () {
+      GatePaused paused(Object? trial, {String code = 'license_inactive'}) =>
+          gateStateForError(
+                ApiException.fromResponse(503, {
+                  'code': code,
+                  'message': 'm',
+                  'contact': {'name': 'Rose Shop'},
+                  'trial': ?trial,
+                }),
+              )!
+              as GatePaused;
+      const url = 'https://platform.example/dashboard/open/app-1?to=license';
+      const ended = '2027-01-06T10:00:00.000Z';
+
+      final over = paused({'ended_at': ended, 'plan_url': url});
+      expect(over.trial?.planUrl, url);
+      expect(over.contact?.name, 'Rose Shop');
+      // Any other plan that ended, a suspended account, and a page the app
+      // wouldn't open: the common paused screen.
+      expect(paused(null).trial, isNull);
+      expect(
+        paused({
+          'ended_at': ended,
+          'plan_url': url,
+        }, code: 'account_suspended').trial,
+        isNull,
+      );
+      for (final other in [
+        'http://platform.example/plans',
+        'intent://plans#Intent;end',
+        'https://',
+        '',
+        null,
+      ]) {
+        expect(
+          paused({'ended_at': ended, 'plan_url': other}).trial,
+          isNull,
+          reason: '$other',
+        );
+      }
+      expect(paused('yes').trial, isNull);
+    });
   });
 
   test('115.22 a marketplace\'s push taps open the right screen', () {

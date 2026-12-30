@@ -460,6 +460,17 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get trialEndedTitle => 'Безкоштовний пробний період закінчився';
+
+  @override
+  String trialEndedMessage(String name) {
+    return '$name знову запрацює, щойно власник вибере й оплатить тариф.';
+  }
+
+  @override
+  String get trialEndedChoose => 'Вибрати тариф';
+
+  @override
   String contactOwner(String name) {
     return 'Зв’язатися з $name';
   }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,6 +9,8 @@ import '../app_environment.dart';
 import '../auth/auth_controller.dart';
 import '../preview/preview.dart';
 import '../providers.dart';
+import '../../modules/courier_hub/data/courier_hub.dart'
+    show courierHubLinkProvider;
 import '../../modules/shared/shared_routes.dart' show rootNavigatorKey;
 import '../services/external_links.dart';
 import '../services/version_check.dart';
@@ -15,6 +19,7 @@ import '../launch/launch_store.dart';
 import '../storage/local_settings.dart';
 import '../theme/app_icons.dart';
 import '../theme/palette.dart';
+import '../widgets/buttons.dart';
 import '../widgets/common.dart';
 import 'app_gate.dart';
 import 'owner_contact.dart';
@@ -64,8 +69,9 @@ class GateView extends ConsumerWidget {
         actionLabel: l10n.updateNow,
         onAction: () => openExternal(link ?? storeUrl(env)),
       ),
-      GatePaused(:final contact) => _PausedScreen(
+      GatePaused(:final contact, :final trial) => _PausedScreen(
         contact: resolveOwnerContact(ref, contact),
+        trial: _saysTrial(env, ref) ? trial : null,
         onRetry: retry,
       ),
       GateFailed(:final error) => _StateScreen(
@@ -93,6 +99,15 @@ bool _previewBlocked(AppEnvironment env, Object error) {
   final e = unwrapError(error);
   return e is ApiException && e.code == ApiException.networkError;
 }
+
+/// 320 Whether this install may say that the app's free trial is over: an
+/// Android app put on the phone from its file, all a trial gives. People who
+/// have an app from a store, or a company in Yallapp Courier, never read of
+/// plans or payment, and an iPhone app has no such links (Apple's rules).
+bool _saysTrial(AppEnvironment env, WidgetRef ref) =>
+    env.isAndroid &&
+    (env.installStore == null || env.installStore == 'other') &&
+    ref.watch(courierHubLinkProvider) == null;
 
 class _StateScreen extends StatelessWidget {
   const _StateScreen({
@@ -128,10 +143,17 @@ class _StateScreen extends StatelessWidget {
 /// still delete their account here: the API answers `DELETE /me` (and the
 /// session's renewal) while the app is paused. The screen sits above the
 /// app's navigator, so it asks and answers in place rather than in a dialog.
+/// 320 With [trial], it says that the free trial is over, and its main button
+/// opens the page the owner chooses a plan on, in the phone's browser.
 class _PausedScreen extends ConsumerStatefulWidget {
-  const _PausedScreen({required this.contact, required this.onRetry});
+  const _PausedScreen({
+    required this.contact,
+    required this.onRetry,
+    this.trial,
+  });
 
   final OwnerContact contact;
+  final TrialEnded? trial;
   final VoidCallback onRetry;
 
   @override
@@ -158,6 +180,11 @@ class _PausedScreenState extends ConsumerState<_PausedScreen> {
       _confirming = false;
       _result = result;
     });
+  }
+
+  void _choosePlan(TrialEnded trial) {
+    ref.read(appGateProvider.notifier).planOpened = true;
+    unawaited(ref.read(openExternalProvider)(trial.planUrl));
   }
 
   Widget? _footer(BuildContext context) {
@@ -228,19 +255,35 @@ class _PausedScreenState extends ConsumerState<_PausedScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: OwnerMessageView(
-        icon: AppIcons.paused,
-        title: context.l10n.appPausedTitle(widget.contact.name),
-        message: context.l10n.appPausedMessage(widget.contact.name),
-        contact: widget.contact,
-        secondaryLabel: context.l10n.tryAgain,
-        onSecondary: widget.onRetry,
-        footer: _footer(context),
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final name = widget.contact.name;
+    final trial = widget.trial;
+    return Scaffold(
+      body: SafeArea(
+        child: OwnerMessageView(
+          icon: trial == null ? AppIcons.paused : AppIcons.schedule,
+          title: trial == null
+              ? l10n.appPausedTitle(name)
+              : l10n.trialEndedTitle,
+          message: trial == null
+              ? l10n.appPausedMessage(name)
+              : l10n.trialEndedMessage(name),
+          contact: widget.contact,
+          primary: trial == null
+              ? null
+              : PrimaryButton(
+                  label: l10n.trialEndedChoose,
+                  icon: AppIcons.openInNew,
+                  onPressed: () => _choosePlan(trial),
+                ),
+          secondaryLabel: l10n.tryAgain,
+          onSecondary: widget.onRetry,
+          footer: _footer(context),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// The start-up screen. 124.15 The launch screen its owner chose in Yallapp

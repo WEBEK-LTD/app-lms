@@ -459,6 +459,17 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get trialEndedTitle => 'Бесплатный пробный период закончился';
+
+  @override
+  String trialEndedMessage(String name) {
+    return '$name снова заработает, как только владелец выберет и оплатит тариф.';
+  }
+
+  @override
+  String get trialEndedChoose => 'Выбрать тариф';
+
+  @override
   String contactOwner(String name) {
     return 'Связаться с $name';
   }

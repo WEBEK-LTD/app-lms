@@ -451,6 +451,17 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get trialEndedTitle => 'Ücretsiz deneme süresi sona erdi';
+
+  @override
+  String trialEndedMessage(String name) {
+    return '$name, sahibi bir paket seçip ödemesini yapar yapmaz yeniden çalışır.';
+  }
+
+  @override
+  String get trialEndedChoose => 'Paket seç';
+
+  @override
   String contactOwner(String name) {
     return '$name ile iletişime geç';
   }

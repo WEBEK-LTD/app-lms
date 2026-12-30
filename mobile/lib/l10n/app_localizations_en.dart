@@ -450,6 +450,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get trialEndedTitle => 'The free trial has ended';
+
+  @override
+  String trialEndedMessage(String name) {
+    return '$name works again as soon as its owner chooses a plan and pays for it.';
+  }
+
+  @override
+  String get trialEndedChoose => 'Choose a plan';
+
+  @override
   String contactOwner(String name) {
     return 'Contact $name';
   }
