@@ -10355,6 +10355,17 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String studioSchoolOnBus(String name) {
+    return '$name في الحافلة';
+  }
+
+  @override
+  String get studioSchoolFollowBus => 'تتبّع الحافلة';
+
+  @override
+  String get studioSchoolMinutes => 'دقيقة';
+
+  @override
   String get studioSchoolDayOff => 'لا دراسة اليوم';
 
   @override
@@ -15066,6 +15077,154 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get roadPayNote =>
       'يُحسب أجرك بحسب ما حددته شركتك، وهي التي تدفعه لك. أما النقد فلشركتك.';
+
+  @override
+  String giftSentenceName(String name) {
+    return 'ورود لـ $name';
+  }
+
+  @override
+  String giftSentenceOccasion(String words) {
+    return 'لأقول $words';
+  }
+
+  @override
+  String giftSentenceCity(String city) {
+    return 'في $city';
+  }
+
+  @override
+  String giftSentenceWhen(String when) {
+    return 'تصل $when';
+  }
+
+  @override
+  String get giftSentenceNameHint => 'الاسم';
+
+  @override
+  String get giftSentenceOccasionHint => 'كلمة طيبة';
+
+  @override
+  String get giftSentenceCityHint => 'المدينة';
+
+  @override
+  String get giftSentenceWhenHint => 'في يوم تختاره';
+
+  @override
+  String get giftSentenceNameTitle => 'لمن هذه الورود؟';
+
+  @override
+  String get giftSentenceOccasionTitle => 'ماذا تودّ أن تقول؟';
+
+  @override
+  String get giftSentenceCityTitle => 'إلى أين نوصّلها؟';
+
+  @override
+  String get giftSentenceWhenTitle => 'متى تصل؟';
+
+  @override
+  String get giftSentenceShow => 'اعرض الورود';
+
+  @override
+  String get giftSentenceKept => 'إجاباتك تملأ بيانات الطلب عنك.';
+
+  @override
+  String get giftPhraseLove => 'أحبك';
+
+  @override
+  String get giftPhraseBirthday => 'عيد ميلاد سعيد';
+
+  @override
+  String get giftPhraseAnniversary => 'ذكرى سعيدة';
+
+  @override
+  String get giftPhraseCongratulations => 'مبارك';
+
+  @override
+  String get giftPhraseBaby => 'أهلًا بالمولود';
+
+  @override
+  String get giftPhraseGetWell => 'سلامتك';
+
+  @override
+  String get giftPhraseThanks => 'شكرًا';
+
+  @override
+  String get giftPhraseSorry => 'أعتذر منك';
+
+  @override
+  String get giftPhraseSympathy => 'قلبي معك';
+
+  @override
+  String get giftPhraseEid => 'عيد مبارك';
+
+  @override
+  String get giftPhraseMothers => 'كل عام وأنتِ بخير يا أمي';
+
+  @override
+  String giftCardWrites(String name) {
+    return 'بطاقة لـ $name';
+  }
+
+  @override
+  String get giftCardSomeone => 'من تحب';
+
+  @override
+  String get giftCardUse => 'استخدم هذه البطاقة';
+
+  @override
+  String get giftCardAnother => 'عبارة أخرى';
+
+  @override
+  String get giftCardKept => 'حُفظت لطلبك';
+
+  @override
+  String get showcaseTurnHint => 'لُفّ الزهرة: كل بتلة باقة';
+
+  @override
+  String get flowerRed => 'أحمر';
+
+  @override
+  String get flowerPink => 'وردي';
+
+  @override
+  String get flowerOrange => 'برتقالي';
+
+  @override
+  String get flowerYellow => 'أصفر';
+
+  @override
+  String get flowerWhite => 'أبيض';
+
+  @override
+  String get flowerPurple => 'بنفسجي';
+
+  @override
+  String get flowerBlue => 'أزرق';
+
+  @override
+  String giftClock(int hours, int minutes) {
+    return 'اطلب خلال $hours س $minutes د لتصل اليوم';
+  }
+
+  @override
+  String flowerStems(int count) {
+    return '$count وردة';
+  }
+
+  @override
+  String flowerEach(String price) {
+    return '$price للوردة';
+  }
+
+  @override
+  String get flowerShopTitle => 'كل الباقات';
+
+  @override
+  String get flowerViewCards => 'بطاقات';
+
+  @override
+  String get flowerViewIndex => 'فهرس';
 
   @override
   String get realtyTabHome => 'استكشف';

@@ -24,6 +24,11 @@ import { phonesFor, type PhonesData } from "@/lib/studio-market/phones";
 import { publicTemplate } from "@/lib/studio-market/public";
 import { sharedSamples } from "@/lib/studio-market/shared-samples";
 import { TEMPLATE_LANGS } from "@/lib/studio-market/templates";
+import { STORE_LOOK_IDS } from "@/lib/studio/store-looks";
+import { STORE_LOOKS_OPEN } from "@/lib/studio/store-looks-open";
+
+/** 311 The seven store looks, once they are open. */
+const LOOKS: readonly string[] = STORE_LOOKS_OPEN ? STORE_LOOK_IDS : [];
 
 /**
  * 295.9 The phones of Studio Market and /templates show an app that is full:
@@ -97,7 +102,7 @@ beforeAll(async () => {
 beforeEach(() => void vi.useFakeTimers({ now: NOW, toFake: ["Date"] }));
 afterEach(() => void vi.useRealTimers());
 
-describe("295.9 the 67 templates' phones", () => {
+describe("295.9 the 68 templates' phones", () => {
   it("every page of every one is full in English, Arabic and Turkish, by day and by night", () => {
     const wrong: string[] = [];
     let drawn = 0;
@@ -113,8 +118,9 @@ describe("295.9 the 67 templates' phones", () => {
           }
     }
     expect(wrong).toEqual([]);
-    expect(houseVersions()).toHaveLength(68);
-    expect(drawn).toBeGreaterThan(67 * 11 * 6);
+    // 313 And the flower shop's four more; 310.8 Nasma.
+    expect(houseVersions()).toHaveLength(73 + LOOKS.length);
+    expect(drawn).toBeGreaterThan(72 * 11 * 6);
   }, 120_000);
 
   it("each shows its own demo's content, in the phone's language, and nothing is sent that no phone shows", () => {
@@ -197,7 +203,7 @@ describe("295.9 what a page of phones carries", () => {
       for (const [key, by] of Object.entries(phones.contents)) expect(Object.keys(by!), key).toEqual([lang]);
       expect(Object.keys(phones.words)).toEqual([lang]);
       for (const card of cards) expect(unfinished(draw(phones, card.cover!)), card.slug).toEqual(unfinished(draw(phones, card.cover!)).filter((text) => /^\[\D/.test(text)));
-      // About 60 KB for the 67 (5% of the page); a card's page itself weighs 20.
+      // About 60 KB for the 68 (5% of the page); a card's page itself weighs 20.
       expect(bytes(phones), lang).toBeLessThan(75_000);
     }
   }, 60_000);
@@ -230,7 +236,7 @@ describe("295.9 what a page of phones carries", () => {
         expect(draw(phones, card.cover!) === draw(phones, { ...card.cover!, page }), `${card.slug} ${lang}`).toBe(true);
         vi.useRealTimers();
       }
-      // The 67 pages whole: about 1.4 MB.
+      // The 68 pages whole: about 1.4 MB.
       expect(sent / whole, lang).toBeLessThan(0.85);
     }
   }, 120_000);

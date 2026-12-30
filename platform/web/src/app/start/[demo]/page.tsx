@@ -16,7 +16,7 @@ import { DEMO_SIGN_IN, demoKind, type DemoId } from "@/lib/demo/constants";
 import { DEMO_BRANDS } from "@/lib/demo/content";
 import { liveLanguage } from "@/lib/demo/loops";
 import { demoFacts, demoOfSlug, pickerPath, productOf, sameBusiness, slugOf } from "@/lib/demo/picker";
-import { isDemoItself, startTemplateOf, startTemplates, templateNightShot, templatePages, templatePath, templateScreens, templateShot, type StartTemplate } from "@/lib/demo/start-templates";
+import { isDemoItself, isFirst, startTemplateOf, startTemplates, templateNightShot, templateItems, templatePages, templatePath, templateScreens, templateShot, type StartTemplate } from "@/lib/demo/start-templates";
 import { appUrl, signingSecret } from "@/lib/env";
 import { demoGuideFor, screenAltFor } from "@/lib/marketing-lang";
 import { createPreviewToken, previewAppPath, previewKey } from "@/lib/preview/token";
@@ -58,7 +58,7 @@ export default async function PickPage({ params, searchParams }: PageProps<"/sta
   const other = chosen && !isDemoItself(chosen) ? { ...templateWords(text, chosen), template: chosen } : null;
   // 295 One that isn't a look of the demo (Raya, Maarad) goes by its own name.
   const named = other && !other.template.look ? other.name : null;
-  const facts = { ...demoFacts(demo), ...(chosen ? { pages: templatePages(chosen) } : {}) };
+  const facts = { ...demoFacts(demo), ...(chosen ? { pages: templatePages(chosen), items: templateItems(chosen) } : {}) };
   const screens = other ? templatePhones(text, other.template, named ?? `${brand.appName} · ${other.name}`) : demoScreens(text, demo);
   const [center, left, right] = other && screens.length === 2 ? [screens[0]!, null, screens[1]!] : [screens[0]!, screens[1] ?? null, screens[2] ?? null];
   const guide = demoGuideFor(lang, demo);
@@ -228,7 +228,7 @@ function TemplateChooser({ text, demo, chosen, adding }: { text: DashboardText; 
                   {inner}
                 </div>
               ) : (
-                <Link href={isDemoItself(template) ? pickerPath({ demo, adding }) : templatePath(template, { adding })} scroll={false} className={box} style={{ background: "var(--pk-surface)", outline: "1px solid var(--pk-line)" }}>
+                <Link href={isFirst(template) ? pickerPath({ demo, adding }) : templatePath(template, { adding })} scroll={false} className={box} style={{ background: "var(--pk-surface)", outline: "1px solid var(--pk-line)" }}>
                   {inner}
                 </Link>
               )}

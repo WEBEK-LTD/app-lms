@@ -72,7 +72,7 @@ export function ProductControls({ node, onChange, lang, defaultLang, onProductPa
           <select value={part.related ?? "related"} onChange={(e) => set({ related: e.target.value === "related" ? undefined : (e.target.value as StudioProductPart["related"]) })} className="h-9 rounded-lg px-1.5 font-normal" style={FIELD}>
             {STUDIO_PRODUCT_RELATED.map((r) => (
               <option key={r} value={r}>
-                {t(r === "related" ? "studio.prodRelatedRelated" : "studio.prodRelatedLook")}
+                {t(r === "related" ? "studio.prodRelatedRelated" : r === "addons" ? "studio.prodRelatedAddons" : "studio.prodRelatedLook")}
               </option>
             ))}
           </select>

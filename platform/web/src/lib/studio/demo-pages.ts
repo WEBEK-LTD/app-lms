@@ -82,6 +82,11 @@ const TAB_WORDS: Record<string, SectionWord> = {
   Cars: "srCars",
   // 310 A real estate company's own tab.
   "My home": "rnTabMine",
+  // 313 The flower looks' tabs.
+  Greenhouse: "flGreenhouse",
+  Index: "flIndex",
+  "Send a gift": "flSendGift",
+  Favorites: "flFavorites",
 };
 
 /** The word over a screen and its icon; a screen that is all its own (the search, the club, the ride map) has none. */

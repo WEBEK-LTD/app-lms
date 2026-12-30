@@ -19,7 +19,7 @@ export interface CanvasWords {
 }
 
 const LEARNING = ["lessonOf", "minutesLeft", "streak", "days", "live", "liveWhen", "week", "weekChange", "sampleCourse", "sampleTeacher", "sampleLive", "liveDay", "liveMonth", "weekdays", "photoChip", "liveAt", "photoCourse", "ringChip", "ringKicker", "ringLine", "ringResume"] as const;
-const SCHOOL = ["hello", "childOne", "childTwo", "checkedIn", "onTime", "now", "next", "bus", "busRoute"] as const;
+const SCHOOL = ["hello", "childOne", "childTwo", "checkedIn", "onTime", "now", "next", "bus", "busRoute", "onBus", "minutes", "followBus", "homework", "fees", "news"] as const;
 
 export function canvasWords(t: DashT): CanvasWords {
   return {

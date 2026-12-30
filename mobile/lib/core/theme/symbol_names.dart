@@ -10,6 +10,7 @@ import 'app_icons.dart';
 const symbolsByName = <String, IconData>{
   // Used in the app already.
   'home': AppIcons.home,
+  'menu': Symbols.menu_rounded,
   'menu_book': AppIcons.courses,
   'play_circle': AppIcons.myCourses,
   'person': AppIcons.account,

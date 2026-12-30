@@ -210,6 +210,8 @@ export function ScreensEditor({
   const [system, setSystem] = useState<SystemScreensLook | null>(initial?.system ?? null);
   // 130.52 The course screens' look; null, as before.
   const [courseLook, setCourseLook] = useState<CourseScreens | null>(initial?.courses ?? null);
+  // 313 The shop's look comes with the design and stays with it.
+  const shopLook = initial?.shop ?? null;
   // 131.25 The checkout's look; null, as before.
   const [checkout, setCheckout] = useState<CheckoutLook | null>(initial?.checkout ?? null);
   // 132.6 Which screen the preview shows: sign-in, the code or a new account.
@@ -267,8 +269,10 @@ export function ScreensEditor({
       ...(courses && courseLook ? { courses: courseLook } : {}),
       // 131.25
       ...(store && checkout ? { checkout } : {}),
+      // 313
+      ...(store && shopLook ? { shop: shopLook } : {}),
     }),
-    [look, header, accent, entries, listTiles, settingsLook, searchLook, courses, card, coursePage, looks, launch, launchOwn, system, courseLook, store, checkout],
+    [look, header, accent, entries, listTiles, settingsLook, searchLook, courses, card, coursePage, looks, launch, launchOwn, system, courseLook, store, checkout, shopLook],
   );
 
   const move = (index: number, by: number) =>
