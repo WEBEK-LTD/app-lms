@@ -17,7 +17,9 @@ export interface LegalDefault {
 
 export const LEGAL_UPDATED = "24 December 2026";
 /** 298 The terms and the refund policy say how a subscription is cancelled and what a coupon lowers, and that the 3 days count from the first payment. */
-export const TERMS_UPDATED = "28 December 2026";
+export const TERMS_UPDATED = "30 December 2026";
+/** 298.13 The refund policy's. */
+export const REFUND_UPDATED = "28 December 2026";
 
 export const PRIVACY: LegalDefault = {
   key: "privacy",
@@ -154,7 +156,7 @@ Your apps are published under your own developer accounts with each store you ch
 
 ## 9. Signing keys
 
-We create your Android signing key, give you a copy and keep an encrypted copy so we can build your updates. Keep your copy safe. A lost key can prevent future updates to your app.
+We create your Android signing key and keep it encrypted so we can build your updates. You can ask us for a copy, or for your iPhone app’s file, in your dashboard. Our team checks each request first, to protect your app and your account, and tells you if it can’t be approved and why. Keep your copy safe. A lost key can prevent future updates to your app.
 
 ## 10. Acceptable use
 
@@ -198,7 +200,7 @@ export const REFUND: LegalDefault = {
   key: "refund",
   path: "/refund",
   title: "Refund policy",
-  updated: TERMS_UPDATED,
+  updated: REFUND_UPDATED,
   body: `## 1. How payments work
 
 You pay for Yallapp plans in your dashboard in US dollars, by card through Stripe or with PayPal, to YALLAPP LTD, the company that runs Yallapp. You can also pay as arranged with our team. A plan paid by card, and a monthly or yearly plan paid with PayPal, renews on its own at the end of each period until you cancel the subscription; every other payment covers one period, and a lifetime plan is paid once.

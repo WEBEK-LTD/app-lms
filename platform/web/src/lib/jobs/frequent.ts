@@ -3,6 +3,8 @@ import { runAutoScreenshots } from "../app/auto-screenshots-jobs";
 import { runAppReleaseBuilds, type AppReleaseReport } from "../builds/app-release";
 import { askPipelineAgain, type AskAgainReport } from "../builds/ask-again";
 import type { PipelineRuns } from "../builds/dispatch";
+import { runIphoneBuildsAgain, type IphoneAgainReport } from "../builds/mac-wait";
+import { alertNoMac } from "../watch/watch";
 import { queueBuild } from "../app/setup";
 import { runAppReviewSubmissions, type AppReviewReport } from "../publishing/app-review-submit";
 import { noteAppReviewSent, notifyPublishingWork } from "../publishing/service";
@@ -74,6 +76,8 @@ export interface FrequentReport {
   appReview: AppReviewReport;
   /** 138 Builds queued for a new release of Yallapp's own app, apps waiting their turn, builds that couldn't be queued. */
   appRelease: AppReleaseReport;
+  /** 314 iPhone apps GitHub had no Mac for, queued on their own. */
+  iphoneAgain: IphoneAgainReport;
   /** 140 Builds queued 10 minutes or more, and whether GitHub was asked again to start the build workflow. */
   pipeline: AskAgainReport;
   /** 91.2 Order watches looked at, people told of an order update, watches that ended. */
@@ -122,6 +126,8 @@ export async function runFrequentJobs(deps: {
   platformUrl?: string;
   /** 87.4 The checks before the automatic builds, and how the pipeline is started. */
   preflight?: PreflightDeps;
+  /** 314 Emails the team's alerts. */
+  teamMail?: TeamMail | null;
   startPipeline?: () => Promise<unknown>;
   /** 140 The build workflow's latest runs (null: GitHub can't say); with startPipeline, a build waiting 10 minutes asks again. */
   pipelineRuns?: () => Promise<PipelineRuns | null>;
@@ -209,6 +215,20 @@ export async function runFrequentJobs(deps: {
     console.error("[frequent] app release builds", error instanceof Error ? error.message : String(error));
   }
   done("app release builds");
+  // 314 The iPhone apps GitHub had no Mac for: each queued on its own until it's built.
+  let iphoneAgain: IphoneAgainReport = { queued: 0, refused: 0 };
+  try {
+    iphoneAgain = await runIphoneBuildsAgain({
+      store: deps.store,
+      now: deps.now,
+      start: deps.startPipeline ?? (async () => undefined),
+      queue: async (input) => queueBuild(deps.store, { ...input, only: "ios", cause: "no_mac", ...(input.from?.release?.appRelease ? { appRelease: input.from.release.appRelease } : {}) }, deps.now, assetUrl, deps.preflight),
+      tell: (build, reason) => alertNoMac(deps.store, build, deps.now, deps.teamMail, reason),
+    });
+  } catch (error) {
+    console.error("[frequent] iphone builds again", error instanceof Error ? error.message : String(error));
+  }
+  done("iphone builds again");
   // 140 A build still queued after 10 minutes, with no run of the build workflow going: GitHub is asked again.
   let pipeline: AskAgainReport = { waiting: 0, asked: false };
   if (deps.startPipeline && deps.pipelineRuns) {
@@ -429,5 +449,5 @@ export async function runFrequentJobs(deps: {
     }
     done("release uploads");
   }
-  return { notifications, announcements, ended, campaigns, automatic, builds, screenshots, reviews, appReview, appRelease, pipeline, orders, stock, storeProducts, storePurchases, rides, market, library, school, mail, prime, summaries, ...(lives.lives > 0 ? { lives } : {}), ...(firebase ? { firebase } : {}), ...(releaseUploads ? { releaseUploads } : {}), ...(groups ? { groups } : {}) };
+  return { notifications, announcements, ended, campaigns, automatic, builds, screenshots, reviews, appReview, appRelease, iphoneAgain, pipeline, orders, stock, storeProducts, storePurchases, rides, market, library, school, mail, prime, summaries, ...(lives.lives > 0 ? { lives } : {}), ...(firebase ? { firebase } : {}), ...(releaseUploads ? { releaseUploads } : {}), ...(groups ? { groups } : {}) };
 }

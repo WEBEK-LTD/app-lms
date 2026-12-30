@@ -64,6 +64,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         // 125 VIP: calls with the account managers.
         { href: "/admin/calls", label: "Calls", icon: "call", badge: { count: callsAsked, label: callsAsked === 1 ? "call to confirm" : "calls to confirm" } },
         { href: "/admin/builds", label: "Build queue", icon: "build" },
+        // 316 The upload key and the iPhone file, given only when the team says yes.
+        { href: "/admin/file-requests", label: "File requests", icon: "key", badge: { count: waiting.fileRequests, label: waiting.fileRequests === 1 ? "request to answer" : "requests to answer" } },
         { href: "/admin/crashes", label: "Crashes", icon: "warning" },
         // 255 Apps of their own made for clients, and who is built from them.
         { href: "/admin/custom-apps", label: "Custom apps", icon: "design_services" },
