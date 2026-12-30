@@ -2341,6 +2341,114 @@ enum StudioNodeType {
   // 289.17 The shop's live shopping as a banner opening the live (its `text`
   // the title): "Live now" or the next live's time; nothing without one.
   liveShopping,
+  // 313 The flower looks' gift sentence ("Flowers for Nadia, to say I love
+  // you, in Cairo, today"), its card and its bar (StudioGiftSentencePart):
+  // what the person answers is the checkout's.
+  giftSentence,
+  // 311 A living scene of a store look (modules/shared/pages/looks): the
+  // home's, the shop's, the bag's and the product page's top, its list of
+  // products and its categories; nothing for a scene this app doesn't know.
+  lookScene,
+}
+
+/// 313 Which part of the gift sentence an element shows: the sentence, the
+/// card that writes itself, or the bar with the answers over the tabs.
+///
+/// `clock`: how long is left to order for today; `note`: the card small,
+/// tucked at a bouquet's side.
+enum StudioGiftSentencePart { sentence, card, bar, clock, note }
+
+/// 313 How a list of products shows them off: one at a time on a stage
+/// under a big word, or each a petal of a flower to turn.
+enum StudioShowcaseStyle { stage, bloom }
+
+/// 313 The button on a showcase's card: Add to cart, or an arrow that opens
+/// the product.
+enum StudioShowcaseButton { cart, open }
+
+/// 313 A products list's showcase (`StudioNode.showcase`); an app before it
+/// draws the list by its layout.
+class StudioShowcase {
+  const StudioShowcase({
+    required this.style,
+    this.height = 400,
+    this.petals = true,
+    this.button,
+    this.facts = false,
+    this.accent,
+    this.darkAccent,
+  });
+
+  static StudioShowcase? tryParse(Object? value) {
+    if (value is! Map) return null;
+    final json = asJson(value);
+    final style = enumOrNull(StudioShowcaseStyle.values, json['style']);
+    if (style == null) return null;
+    return StudioShowcase(
+      style: style,
+      height: (optDouble(json, 'height') ?? 400).clamp(200, 640).toDouble(),
+      petals: boolOr(json, 'petals', true),
+      button: enumOrNull(StudioShowcaseButton.values, json['button']),
+      facts: boolOr(json, 'facts', false),
+      accent: optString(json, 'accent'),
+      darkAccent: optString(json, 'dark_accent'),
+    );
+  }
+
+  final StudioShowcaseStyle style;
+
+  /// How tall the stage is, how wide the flower.
+  final double height;
+
+  /// The button on the card; null, Add to cart under it where the shop's
+  /// cards carry one.
+  final StudioShowcaseButton? button;
+
+  /// A line over the card's name: on the stage how many stems the name says
+  /// and the price of each, on the flower the bouquet's colour.
+  final bool facts;
+
+  /// Petals drifting over the stage.
+  final bool petals;
+  final String? accent;
+  final String? darkAccent;
+}
+
+/// 311 Which scene of which look a `look_scene` is, and what it is of.
+class StudioLook {
+  const StudioLook({
+    required this.look,
+    required this.scene,
+    this.productId,
+    this.category,
+    this.count,
+  });
+
+  static StudioLook? tryParse(Object? value) {
+    if (value is! Map) return null;
+    final json = asJson(value);
+    final look = optString(json, 'look'), scene = optString(json, 'scene');
+    if (look == null || scene == null) return null;
+    return StudioLook(
+      look: look,
+      scene: scene,
+      productId: optInt(json, 'product_id'),
+      category: optInt(json, 'category_id'),
+      count: optInt(json, 'count')?.clamp(1, 12),
+    );
+  }
+
+  final String look;
+  final String scene;
+
+  /// The product on the stage; null: the shop's own first with colours.
+  final int? productId;
+
+  /// For its list of products: one category's only, and how many at most.
+  final int? category;
+  final int? count;
+
+  String get id => '$look/$scene';
 }
 
 /// 228 The product page's elements' types (`StudioNode.productPart`).
@@ -2366,6 +2474,7 @@ class StudioProductPart {
   const StudioProductPart({
     this.look,
     this.completeLook = false,
+    this.addons = false,
     this.rows,
     this.accent,
     this.darkAccent,
@@ -2378,6 +2487,7 @@ class StudioProductPart {
     return StudioProductPart(
       look: optString(json, 'look'),
       completeLook: json['related'] == 'complete_look',
+      addons: json['related'] == 'addons',
       rows: optInt(json, 'rows')?.clamp(1, 40),
       accent: optString(json, 'accent'),
       darkAccent: optString(json, 'dark_accent'),
@@ -2390,6 +2500,9 @@ class StudioProductPart {
 
   /// For a related list: Complete the look rather than You may also like.
   final bool completeLook;
+
+  /// 313 For a related list: the gift add-ons offered with it, to tick.
+  final bool addons;
   final int? rows;
 
   /// `#RRGGBB`; null: the app's main colour.
@@ -2448,8 +2561,20 @@ class StudioScrim {
 /// 128 Which part of the family's school day a `school` element is: the
 /// greeting with today's date, the children to switch between, or today's
 /// card of the chosen child (in at the gate, the class now and next, the
-/// bus home).
-enum StudioSchoolSection { greeting, children, today }
+/// bus home). 312 Today's date alone, the school as a model with its bus on
+/// the road, what the child is doing now, and the family's homework, fees
+/// and news as things of their own.
+enum StudioSchoolSection {
+  greeting,
+  children,
+  today,
+  date,
+  model,
+  now,
+  homework,
+  fees,
+  news,
+}
 
 /// 123 Which of the student's cards a `learning` element is: the course
 /// they are taking, their streak, their next live class, or this week's
@@ -3077,9 +3202,16 @@ class StudioNode {
     this.swatchSize = 36,
     this.quizQuestions = const [],
     this.deliverySlots = const StudioDeliverySlots(),
+    this.giftSentence = StudioGiftSentencePart.sentence,
+    this.showcase,
+    this.cutout = false,
+    this.compactAdd = false,
+    this.noAdd = false,
+    this.cartCount = false,
     this.tech = const StudioTech(),
     this.productPart = const StudioProductPart(),
     this.boutiques,
+    this.look,
     this.techServed,
     this.code,
     this.recent = false,
@@ -3260,11 +3392,24 @@ class StudioNode {
             ? StudioEntry.listFrom((json['quiz'] as Map)['questions'])
             : const [],
         deliverySlots: StudioDeliverySlots.tryParse(json['delivery_slots']),
+        giftSentence: enumFrom(
+          StudioGiftSentencePart.values,
+          json['gift_sentence'] is Map
+              ? (json['gift_sentence'] as Map)['part']
+              : null,
+          StudioGiftSentencePart.sentence,
+        ),
+        showcase: StudioShowcase.tryParse(json['showcase']),
+        cutout: boolOr(json, 'cutout', false),
+        compactAdd: json['add_button'] == 'compact',
+        noAdd: json['add_button'] == 'none',
+        cartCount: boolOr(json, 'cart_count', false),
         tech: StudioTech.tryParse(json['tech']),
         productPart: StudioProductPart.tryParse(json['product_part']),
         boutiques: type == StudioNodeType.boutiques
             ? StudioBoutiques.tryParse(json)
             : null,
+        look: StudioLook.tryParse(json['look_scene']),
         techServed: StudioTechServed.tryParse(json['tech_served']),
         code: optString(json, 'code'),
         recent: boolOr(json, 'recent', false),
@@ -3612,6 +3757,26 @@ class StudioNode {
   /// the answers one per line; answer n counts for result n, the entries).
   final List<StudioEntry> quizQuestions;
 
+  /// 313 For `gift_sentence`: which part of it this is.
+  final StudioGiftSentencePart giftSentence;
+
+  /// 313 For `items` of products: shown off on a stage or as a flower.
+  final StudioShowcase? showcase;
+
+  /// 313 For `image`: the photo without its plain white backdrop, on the
+  /// element's own colour.
+  final bool cutout;
+
+  /// 313 For `items` of products whose cards carry Add to cart: a round +
+  /// beside each row in place of the wide button under it.
+  final bool compactAdd;
+
+  /// 313 No Add to cart on its cards (one bouquet shown to be opened).
+  final bool noAdd;
+
+  /// 313 For `icon`: how many are in the cart in its place, once there are.
+  final bool cartCount;
+
   /// 210 For `delivery_slots`: its days and whether it says the team assembles.
   final StudioDeliverySlots deliverySlots;
 
@@ -3623,6 +3788,9 @@ class StudioNode {
 
   /// 289 A `boutiques` element's style, count and title; null for others.
   final StudioBoutiques? boutiques;
+
+  /// 311 For [StudioNodeType.lookScene].
+  final StudioLook? look;
   final StudioTechServed? techServed;
 
   /// 112.4 For a coupon: the code people copy.

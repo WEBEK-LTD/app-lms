@@ -10172,6 +10172,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String studioSchoolOnBus(String name) {
+    return '$name est dans le bus';
+  }
+
+  @override
+  String get studioSchoolFollowBus => 'Suivre le bus';
+
+  @override
+  String get studioSchoolMinutes => 'min';
+
+  @override
   String get studioSchoolDayOff => 'Pas d\'école aujourd\'hui';
 
   @override
@@ -14777,4 +14788,154 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get roadPayNote =>
       'Votre paie est calculée aux tarifs de votre société, qui vous la verse. Les espèces appartiennent à votre société.';
+
+  @override
+  String giftSentenceName(String name) {
+    return 'Des fleurs pour $name';
+  }
+
+  @override
+  String giftSentenceOccasion(String words) {
+    return 'pour dire $words';
+  }
+
+  @override
+  String giftSentenceCity(String city) {
+    return 'à $city';
+  }
+
+  @override
+  String giftSentenceWhen(String when) {
+    return 'livrées $when';
+  }
+
+  @override
+  String get giftSentenceNameHint => 'son nom';
+
+  @override
+  String get giftSentenceOccasionHint => 'un mot doux';
+
+  @override
+  String get giftSentenceCityHint => 'sa ville';
+
+  @override
+  String get giftSentenceWhenHint => 'le jour choisi';
+
+  @override
+  String get giftSentenceNameTitle => 'Pour qui sont les fleurs ?';
+
+  @override
+  String get giftSentenceOccasionTitle => 'Que souhaitez-vous dire ?';
+
+  @override
+  String get giftSentenceCityTitle => 'Où les livrer ?';
+
+  @override
+  String get giftSentenceWhenTitle => 'Quand doivent-elles arriver ?';
+
+  @override
+  String get giftSentenceShow => 'Voir les fleurs';
+
+  @override
+  String get giftSentenceKept =>
+      'Vos réponses remplissent la commande pour vous.';
+
+  @override
+  String get giftPhraseLove => 'je t\'aime';
+
+  @override
+  String get giftPhraseBirthday => 'joyeux anniversaire';
+
+  @override
+  String get giftPhraseAnniversary => 'joyeux anniversaire à nous';
+
+  @override
+  String get giftPhraseCongratulations => 'félicitations';
+
+  @override
+  String get giftPhraseBaby => 'bienvenue, petit ange';
+
+  @override
+  String get giftPhraseGetWell => 'bon rétablissement';
+
+  @override
+  String get giftPhraseThanks => 'merci';
+
+  @override
+  String get giftPhraseSorry => 'pardon';
+
+  @override
+  String get giftPhraseSympathy => 'je pense à toi';
+
+  @override
+  String get giftPhraseEid => 'Aïd Moubarak';
+
+  @override
+  String get giftPhraseMothers => 'bonne fête maman';
+
+  @override
+  String giftCardWrites(String name) {
+    return 'Une carte pour $name';
+  }
+
+  @override
+  String get giftCardSomeone => 'quelqu\'un que vous aimez';
+
+  @override
+  String get giftCardUse => 'Utiliser cette carte';
+
+  @override
+  String get giftCardAnother => 'Un autre mot';
+
+  @override
+  String get giftCardKept => 'Gardée pour votre commande';
+
+  @override
+  String get showcaseTurnHint =>
+      'Tournez la fleur : chaque pétale est un bouquet';
+
+  @override
+  String get flowerRed => 'Rouge';
+
+  @override
+  String get flowerPink => 'Rose';
+
+  @override
+  String get flowerOrange => 'Orange';
+
+  @override
+  String get flowerYellow => 'Jaune';
+
+  @override
+  String get flowerWhite => 'Blanc';
+
+  @override
+  String get flowerPurple => 'Violet';
+
+  @override
+  String get flowerBlue => 'Bleu';
+
+  @override
+  String giftClock(int hours, int minutes) {
+    return 'Commandez dans les $hours h $minutes min pour une livraison aujourd\'hui';
+  }
+
+  @override
+  String flowerStems(int count) {
+    return '$count tiges';
+  }
+
+  @override
+  String flowerEach(String price) {
+    return '$price la tige';
+  }
+
+  @override
+  String get flowerShopTitle => 'Tous les bouquets';
+
+  @override
+  String get flowerViewCards => 'Cartes';
+
+  @override
+  String get flowerViewIndex => 'Index';
 }

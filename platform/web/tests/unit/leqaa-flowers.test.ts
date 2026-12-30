@@ -175,7 +175,8 @@ describe("131.20 its two Signature looks: whole store templates, marked new", ()
 
   it("are a store's first templates (never a restaurant's), recommended and new, every slider and section of theirs a ready section", () => {
     const store = templatesFor({ type: "store", vertical: null }).map((t) => t.id);
-    expect(store.slice(0, 2)).toEqual(["flowers_signature_a", "flowers_signature_b"]);
+    // 313 The demo first, the looks C to F after it, then B.
+    expect(store.slice(0, 6)).toEqual(["flowers_signature_a", "flowers_signature_c", "flowers_signature_d", "flowers_signature_e", "flowers_signature_f", "flowers_signature_b"]);
     expect(templatesFor({ type: "store", vertical: "restaurant" }).map((t) => t.id)).not.toContain("flowers_signature_a");
     for (const id of ["flowers_signature_a", "flowers_signature_b"]) expect(TEMPLATES.find((t) => t.id === id)).toMatchObject({ demo: FLOWER_SHOP_DEMO, recommended: true, isNew: true });
     expect(LEQAA_SECTIONS.length).toBeGreaterThanOrEqual(14);

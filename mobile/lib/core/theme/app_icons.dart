@@ -167,6 +167,7 @@ abstract final class AppIcons {
   static const calendarAdd = Symbols.calendar_add_on_rounded;
   static const online = Symbols.videocam_rounded;
   static const list = Symbols.view_list_rounded;
+  static const gridView = Symbols.grid_view_rounded;
   static const eventBusy = Symbols.event_busy_rounded;
 
   // Charity & donations apps (29).

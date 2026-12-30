@@ -1181,7 +1181,7 @@ For delivery, ride, taxi and travel apps. **What it follows**: **Their shipment 
 
 ## School day
 
-For schools: one part of a family's school day, from the parent's own children. **Which part**: **The greeting with today's date**, **The children to switch between**, or **Today: check-in, class and bus** for the chosen child: in at the gate, the class now and the next, and the bus home.
+For schools: one part of a family's school day, from the parent's own children. **Which part**: **The greeting with today's date**, **The children to switch between**, or **Today: check-in, class and bus** for the chosen child: in at the gate, the class now and the next, and the bus home. The school in 3D has its own parts: **The school as a model, with the bus** (your school's name on its brass plaque, and the child's bus on the road, as far as the stops it has passed), **What the child is doing now** (with the minutes while the bus comes and a button to it on the map), **Today's date**, and **Homework: the notebook**, **Fees: the card** and **News: the bell**, each over what waits there. The notebook and the card take your app's main colour. Apps published before these parts leave them out until they are updated.
 
 ## The student's cards on a photo
 

@@ -10044,6 +10044,17 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String studioSchoolOnBus(String name) {
+    return '$name serviste';
+  }
+
+  @override
+  String get studioSchoolFollowBus => 'Servisi takip et';
+
+  @override
+  String get studioSchoolMinutes => 'dk';
+
+  @override
   String get studioSchoolDayOff => 'Bugün okul yok';
 
   @override
@@ -14540,4 +14551,152 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get roadPayNote =>
       'Ücretiniz şirketinizin belirlediği tutarlarla hesaplanır ve size şirketiniz öder. Nakit şirketinize aittir.';
+
+  @override
+  String giftSentenceName(String name) {
+    return '$name için çiçekler';
+  }
+
+  @override
+  String giftSentenceOccasion(String words) {
+    return '$words demek için';
+  }
+
+  @override
+  String giftSentenceCity(String city) {
+    return 'yer: $city';
+  }
+
+  @override
+  String giftSentenceWhen(String when) {
+    return 'teslimat $when';
+  }
+
+  @override
+  String get giftSentenceNameHint => 'adı';
+
+  @override
+  String get giftSentenceOccasionHint => 'güzel bir söz';
+
+  @override
+  String get giftSentenceCityHint => 'şehir';
+
+  @override
+  String get giftSentenceWhenHint => 'seçtiğiniz gün';
+
+  @override
+  String get giftSentenceNameTitle => 'Çiçekler kime?';
+
+  @override
+  String get giftSentenceOccasionTitle => 'Ne söylemek istersiniz?';
+
+  @override
+  String get giftSentenceCityTitle => 'Nereye gidiyor?';
+
+  @override
+  String get giftSentenceWhenTitle => 'Ne zaman ulaşsın?';
+
+  @override
+  String get giftSentenceShow => 'Çiçekleri göster';
+
+  @override
+  String get giftSentenceKept => 'Yanıtlarınız siparişi sizin için doldurur.';
+
+  @override
+  String get giftPhraseLove => 'seni seviyorum';
+
+  @override
+  String get giftPhraseBirthday => 'iyi ki doğdun';
+
+  @override
+  String get giftPhraseAnniversary => 'nice mutlu yıllara';
+
+  @override
+  String get giftPhraseCongratulations => 'tebrikler';
+
+  @override
+  String get giftPhraseBaby => 'hoş geldin bebek';
+
+  @override
+  String get giftPhraseGetWell => 'geçmiş olsun';
+
+  @override
+  String get giftPhraseThanks => 'teşekkür ederim';
+
+  @override
+  String get giftPhraseSorry => 'özür dilerim';
+
+  @override
+  String get giftPhraseSympathy => 'yanındayım';
+
+  @override
+  String get giftPhraseEid => 'hayırlı bayramlar';
+
+  @override
+  String get giftPhraseMothers => 'anneler günün kutlu olsun';
+
+  @override
+  String giftCardWrites(String name) {
+    return '$name için bir kart';
+  }
+
+  @override
+  String get giftCardSomeone => 'sevdiğiniz biri';
+
+  @override
+  String get giftCardUse => 'Bu kartı kullan';
+
+  @override
+  String get giftCardAnother => 'Başka bir söz';
+
+  @override
+  String get giftCardKept => 'Siparişiniz için saklandı';
+
+  @override
+  String get showcaseTurnHint => 'Çiçeği çevirin: her yaprak bir buket';
+
+  @override
+  String get flowerRed => 'Kırmızı';
+
+  @override
+  String get flowerPink => 'Pembe';
+
+  @override
+  String get flowerOrange => 'Turuncu';
+
+  @override
+  String get flowerYellow => 'Sarı';
+
+  @override
+  String get flowerWhite => 'Beyaz';
+
+  @override
+  String get flowerPurple => 'Mor';
+
+  @override
+  String get flowerBlue => 'Mavi';
+
+  @override
+  String giftClock(int hours, int minutes) {
+    return 'Bugün teslim için $hours sa $minutes dk içinde sipariş verin';
+  }
+
+  @override
+  String flowerStems(int count) {
+    return '$count dal';
+  }
+
+  @override
+  String flowerEach(String price) {
+    return 'dalı $price';
+  }
+
+  @override
+  String get flowerShopTitle => 'Tüm buketler';
+
+  @override
+  String get flowerViewCards => 'Kartlar';
+
+  @override
+  String get flowerViewIndex => 'Dizin';
 }

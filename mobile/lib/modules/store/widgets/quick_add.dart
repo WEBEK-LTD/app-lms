@@ -30,7 +30,25 @@ double quickAddHeight(BuildContext context) =>
 /// options opens its page to choose them, so the wrong one never goes in.
 /// Out of stock, or a shop that can't sell, the button is off.
 class QuickAddButton extends ConsumerStatefulWidget {
-  const QuickAddButton({super.key, required this.productId, this.summary});
+  const QuickAddButton({
+    super.key,
+    required this.productId,
+    this.summary,
+    this.compact = false,
+    this.pill = false,
+    this.fill,
+    this.ink,
+  });
+
+  /// 313 The round +'s own colours; null, the shop's.
+  final Color? fill;
+  final Color? ink;
+
+  /// 313 A dark pill, its words and a + on the shop's colour, on a card.
+  final bool pill;
+
+  /// 313 A round + alone, beside a row of a list.
+  final bool compact;
 
   final int productId;
 
@@ -127,6 +145,82 @@ class _QuickAddButtonState extends ConsumerState<QuickAddButton> {
     final p = context.palette;
     final scheme = Theme.of(context).colorScheme;
     final off = _off;
+    if (widget.pill) {
+      final fill = Color.lerp(scheme.primary, const Color(0xFF1A1020), 0.72)!;
+      return Material(
+        color: fill,
+        shape: const StadiumBorder(),
+        child: InkWell(
+          key: ValueKey('quick-add-${widget.productId}'),
+          customBorder: const StadiumBorder(),
+          onTap: off || _busy ? null : _add,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 5, 5, 5),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  off ? context.l10n.outOfStock : context.l10n.addToCart,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: inkOn(fill),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Container(
+                  width: 34,
+                  height: 34,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: scheme.primary,
+                    shape: BoxShape.circle,
+                  ),
+                  child: _busy
+                      ? SizedBox.square(
+                          dimension: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: scheme.onPrimary,
+                          ),
+                        )
+                      : AppIcon(
+                          AppIcons.add,
+                          size: 20,
+                          color: scheme.onPrimary,
+                        ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+    if (widget.compact) {
+      final fill = widget.fill ?? scheme.primary;
+      final ink = widget.ink ?? scheme.onPrimary;
+      return IconButton.filled(
+        key: ValueKey('quick-add-${widget.productId}'),
+        onPressed: off || _busy ? null : _add,
+        tooltip: off ? context.l10n.outOfStock : context.l10n.addToCart,
+        constraints: const BoxConstraints.tightFor(width: 44, height: 44),
+        style: IconButton.styleFrom(
+          backgroundColor: fill,
+          foregroundColor: ink,
+          disabledBackgroundColor: p.surfaceMuted,
+        ),
+        icon: _busy
+            ? SizedBox.square(
+                dimension: 16,
+                child: CircularProgressIndicator(strokeWidth: 2, color: ink),
+              )
+            : AppIcon(
+                AppIcons.add,
+                size: 20,
+                color: off ? p.textTertiary : ink,
+              ),
+      );
+    }
     return SizedBox(
       height: MediaQuery.textScalerOf(context).scale(16) + 24,
       child: FilledButton(

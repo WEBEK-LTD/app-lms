@@ -4,7 +4,7 @@ import { dashboardText, pageHead } from "@/lib/dashboard-lang";
 import { DEMO_BRANDS } from "@/lib/demo/content";
 import { demoFacts, demoOfSlug, lookColour, pickerPath, productOf, slugOf } from "@/lib/demo/picker";
 import { DEMO_NAME_MAX, demoLanguages } from "@/lib/demo/start";
-import { isDemoItself, startTemplateOf, templateColour, templatePages, templatePath, templateShot } from "@/lib/demo/start-templates";
+import { isDemoItself, startTemplateOf, templateColour, templateItems, templatePages, templatePath, templateShot } from "@/lib/demo/start-templates";
 import { swatchesFor } from "@/lib/brand-colour";
 import { appLanguageName } from "@/lib/i18n/language-names";
 import { pickerContext } from "../../context";
@@ -40,7 +40,7 @@ export default async function MakePage({ params, searchParams }: PageProps<"/sta
   const words = chosen ? templateWords(text, chosen) : null;
   // 295 One that isn't a look of the demo (Raya, Maarad) goes by its own name.
   const name = chosen && words && !chosen.look && !isDemoItself(chosen) ? words.name : brand.appName;
-  const facts = { ...demoFacts(demo), ...(chosen ? { pages: templatePages(chosen) } : {}) };
+  const facts = { ...demoFacts(demo), ...(chosen ? { pages: templatePages(chosen), items: templateItems(chosen) } : {}) };
   const list = new Intl.ListFormat(lang === "ar" ? "ar" : lang, { style: "long", type: "conjunction" });
   // 223 The template's own colour first and by default (a project from look D starts in D's colour).
   const colour = chosen ? templateColour(chosen) : lookColour(demo, null);

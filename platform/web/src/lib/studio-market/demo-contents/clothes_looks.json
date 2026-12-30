@@ -1,0 +1,80 @@
+{
+ "en": {
+  "items": {
+   "products": [
+    {"id":"10","title":"Ribbed polo","imageUrl":"/looks-photos/polo-burgundy.webp","price":"SAR 200"},
+    {"id":"9","title":"Heavy T-shirt","imageUrl":"/looks-photos/tee-white.webp","price":"SAR 115"},
+    {"id":"8","title":"Long-sleeve polo","imageUrl":"/looks-photos/longsleeve-forest.webp","price":"SAR 235"},
+    {"id":"7","title":"Straight trousers","imageUrl":"/looks-photos/trousers-sand.webp","price":"SAR 220"},
+    {"id":"6","title":"Overshirt","imageUrl":"/looks-photos/overshirt-camel.webp","price":"SAR 285","sale":{"was":"SAR 335","now":"SAR 285","percentOff":15}}
+   ]
+  },
+  "lists": {"products":["10","9","8","7","6"]},
+  "productPage": {
+   "id": "10",
+   "price": "SAR 200",
+   "from": "SAR 200",
+   "images": [],
+   "choices": [
+    {"name":"Size","options":[{"label":"S"},{"label":"M"},{"label":"L"},{"label":"XL"},{"label":"2XL"},{"label":"3XL"}]},
+    {"name":"Colour","options":[{"label":"Burgundy","swatch":"#5B1622"},{"label":"Forest","swatch":"#1C4032"},{"label":"Navy","swatch":"#1C2747"},{"label":"Black","swatch":"#17171A"},{"label":"Sand","swatch":"#C4A986"},{"label":"Camel","swatch":"#A9743A"},{"label":"Espresso","swatch":"#3B281E"},{"label":"White","swatch":"#F2F0EC"}]}
+   ],
+   "text": ["Ribbed knit cotton with an open collar."],
+   "details": [],
+   "related": [],
+   "look": []
+  }
+ },
+ "ar": {
+  "items": {
+   "products": [
+    {"id":"10","title":"بولو مضلّع","imageUrl":"/looks-photos/polo-burgundy.webp","price":"SAR 200"},
+    {"id":"9","title":"تيشيرت ثقيل","imageUrl":"/looks-photos/tee-white.webp","price":"SAR 115"},
+    {"id":"8","title":"بولو بكم طويل","imageUrl":"/looks-photos/longsleeve-forest.webp","price":"SAR 235"},
+    {"id":"7","title":"بنطلون مستقيم","imageUrl":"/looks-photos/trousers-sand.webp","price":"SAR 220"},
+    {"id":"6","title":"أوفرشيرت","imageUrl":"/looks-photos/overshirt-camel.webp","price":"SAR 285","sale":{"was":"SAR 335","now":"SAR 285","percentOff":15}}
+   ]
+  },
+  "lists": {"products":["10","9","8","7","6"]},
+  "productPage": {
+   "id": "10",
+   "price": "SAR 200",
+   "from": "SAR 200",
+   "images": [],
+   "choices": [
+    {"name":"المقاس","options":[{"label":"S"},{"label":"M"},{"label":"L"},{"label":"XL"},{"label":"2XL"},{"label":"3XL"}]},
+    {"name":"اللون","options":[{"label":"نبيتي","swatch":"#5B1622"},{"label":"أخضر","swatch":"#1C4032"},{"label":"كحلي","swatch":"#1C2747"},{"label":"أسود","swatch":"#17171A"},{"label":"رملي","swatch":"#C4A986"},{"label":"جملي","swatch":"#A9743A"},{"label":"إسبريسو","swatch":"#3B281E"},{"label":"أبيض","swatch":"#F2F0EC"}]}
+   ],
+   "text": ["قطن محبوك مضلّع بياقة مفتوحة."],
+   "details": [],
+   "related": [],
+   "look": []
+  }
+ },
+ "tr": {
+  "items": {
+   "products": [
+    {"id":"10","title":"Fitilli polo","imageUrl":"/looks-photos/polo-burgundy.webp","price":"SAR 200"},
+    {"id":"9","title":"Kalın tişört","imageUrl":"/looks-photos/tee-white.webp","price":"SAR 115"},
+    {"id":"8","title":"Uzun kollu polo","imageUrl":"/looks-photos/longsleeve-forest.webp","price":"SAR 235"},
+    {"id":"7","title":"Düz pantolon","imageUrl":"/looks-photos/trousers-sand.webp","price":"SAR 220"},
+    {"id":"6","title":"Gömlek ceket","imageUrl":"/looks-photos/overshirt-camel.webp","price":"SAR 285","sale":{"was":"SAR 335","now":"SAR 285","percentOff":15}}
+   ]
+  },
+  "lists": {"products":["10","9","8","7","6"]},
+  "productPage": {
+   "id": "10",
+   "price": "SAR 200",
+   "from": "SAR 200",
+   "images": [],
+   "choices": [
+    {"name":"Beden","options":[{"label":"S"},{"label":"M"},{"label":"L"},{"label":"XL"},{"label":"2XL"},{"label":"3XL"}]},
+    {"name":"Renk","options":[{"label":"Bordo","swatch":"#5B1622"},{"label":"Yeşil","swatch":"#1C4032"},{"label":"Lacivert","swatch":"#1C2747"},{"label":"Siyah","swatch":"#17171A"},{"label":"Kum","swatch":"#C4A986"},{"label":"Deve tüyü","swatch":"#A9743A"},{"label":"Espresso","swatch":"#3B281E"},{"label":"Beyaz","swatch":"#F2F0EC"}]}
+   ],
+   "text": ["Açık yakalı, fitilli örme pamuk."],
+   "details": [],
+   "related": [],
+   "look": []
+  }
+ }
+}

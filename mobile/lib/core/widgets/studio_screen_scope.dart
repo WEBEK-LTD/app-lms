@@ -7,10 +7,19 @@ class StudioScreenScope extends InheritedWidget {
   const StudioScreenScope({
     super.key,
     required this.hidesTitle,
+    this.named = false,
     required super.child,
   });
 
   final bool hidesTitle;
+
+  /// 311 Whether a look's scene over the screen says its name in large
+  /// letters, so the bag doesn't say it again.
+  final bool named;
+
+  static bool namedOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<StudioScreenScope>()?.named ??
+      false;
 
   /// Whether the screen's own title is left out here.
   static bool hidesTitleOf(BuildContext context) =>
@@ -21,7 +30,7 @@ class StudioScreenScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(StudioScreenScope oldWidget) =>
-      hidesTitle != oldWidget.hidesTitle;
+      hidesTitle != oldWidget.hidesTitle || named != oldWidget.named;
 }
 
 /// 120.4 A screen's own app bar, left out under a Studio page's header,

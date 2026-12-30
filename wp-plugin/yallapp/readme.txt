@@ -4,7 +4,7 @@ Tags: lms, mobile app, tutor lms, digits, otp
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.63
+Stable tag: 0.4.64
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -161,6 +161,9 @@ Symbols Rounded by Google (the material-design-icons project),
 under the Apache License 2.0, included as inline SVG.
 
 == Changelog ==
+
+= 0.4.64 =
+* For a flower shop designed in Yallapp Studio: the new looks Ruban, Majorelle, Herbier and Atelier, with the sentence that asks who the flowers are for, the card that writes itself, bouquets on a stage and the flower to turn.
 
 = 0.4.63 =
 * A website order in Yallapp Business and on its printed sheet shows each product in full: its picture, what the customer chose, its code (SKU), its description, its categories, brand, attributes, weight and size, and its page to open. The orders of the last 30 days get them once after the update.

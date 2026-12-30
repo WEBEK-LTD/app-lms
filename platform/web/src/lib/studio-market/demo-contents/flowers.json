@@ -8,6 +8,7 @@
     {"id":"30","title":"Ranunculus Cloud","imageUrl":"/flower-photos/ranunculus.jpg","price":"E£2,400 – E£4,500"},
     {"id":"29","title":"White Serenity","imageUrl":"/flower-photos/white-lilies.jpg","price":"E£1,650 – E£2,950"},
     {"id":"28","title":"Little Sunshine","imageUrl":"/flower-photos/sunshine.jpg","price":"E£950 – E£1,750"},
+    {"id":"27","title":"Blue Cloud","imageUrl":"/flower-photos/baby-breath.jpg","price":"E£1,750 – E£3,150"},
     {"id":"26","title":"Orchid Elegance","imageUrl":"/flower-photos/orchid.jpg","price":"E£2,200"},
     {"id":"24","title":"Garden Jug","imageUrl":"/flower-photos/garden-jug.jpg","price":"E£2,900"}
    ]
@@ -18,7 +19,23 @@
    "products|featured|popular": ["33","32","30","26","24"]
   },
   "sales": [{"id":1,"title":"Blush hour","percentOff":25,"remaining":4,"total":12,"productIds":[33]}],
-  "coupons": [{"code":"LEQAA10","percentOff":10}]
+  "coupons": [{"code":"LEQAA10","percentOff":10}],
+  "productPage": {
+   "id": "33",
+   "price": "E£1,575",
+   "was": "E£2,100",
+   "images": ["/flower-photos/blush-bouquet.jpg"],
+   "choices": [
+    {"name":"Size","options":[{"label":"Classic · 12 stems"},{"label":"Deluxe · 24 stems"},{"label":"Grand · 36 stems"}],"chosen":1}
+   ],
+   "text": [
+    "Blush roses, lisianthus and eucalyptus, made on the day it is delivered and wrapped in our blush paper with a silk ribbon.",
+    "Classic has 12 stems, Deluxe 24 and Grand 36."
+   ],
+   "details": [],
+   "related": ["32","31","30","29","28","27"],
+   "look": []
+  }
  },
  "ar": {
   "items": {
@@ -29,6 +46,7 @@
     {"id":"30","title":"سحابة الحوذان","imageUrl":"/flower-photos/ranunculus.jpg","price":"E£2,400 – E£4,500"},
     {"id":"29","title":"سكينة بيضاء","imageUrl":"/flower-photos/white-lilies.jpg","price":"E£1,650 – E£2,950"},
     {"id":"28","title":"شمس صغيرة","imageUrl":"/flower-photos/sunshine.jpg","price":"E£950 – E£1,750"},
+    {"id":"27","title":"سحابة زرقاء","imageUrl":"/flower-photos/baby-breath.jpg","price":"E£1,750 – E£3,150"},
     {"id":"26","title":"أناقة الأوركيد","imageUrl":"/flower-photos/orchid.jpg","price":"E£2,200"},
     {"id":"24","title":"إبريق الحديقة","imageUrl":"/flower-photos/garden-jug.jpg","price":"E£2,900"}
    ]
@@ -39,7 +57,23 @@
    "products|featured|popular": ["33","32","30","26","24"]
   },
   "sales": [{"id":1,"title":"ساعة الورد","percentOff":25,"remaining":4,"total":12,"productIds":[33]}],
-  "coupons": [{"code":"LEQAA10","percentOff":10}]
+  "coupons": [{"code":"LEQAA10","percentOff":10}],
+  "productPage": {
+   "id": "33",
+   "price": "E£1,575",
+   "was": "E£2,100",
+   "images": ["/flower-photos/blush-bouquet.jpg"],
+   "choices": [
+    {"name":"Size","options":[{"label":"Classic · 12 stems"},{"label":"Deluxe · 24 stems"},{"label":"Grand · 36 stems"}],"chosen":1}
+   ],
+   "text": [
+    "Blush roses, lisianthus and eucalyptus, made on the day it is delivered and wrapped in our blush paper with a silk ribbon.",
+    "Classic has 12 stems, Deluxe 24 and Grand 36."
+   ],
+   "details": [],
+   "related": ["32","31","30","29","28","27"],
+   "look": []
+  }
  },
  "tr": {
   "items": {
@@ -50,6 +84,7 @@
     {"id":"30","title":"Düğün Çiçeği Bulutu","imageUrl":"/flower-photos/ranunculus.jpg","price":"E£2,400 – E£4,500"},
     {"id":"29","title":"Beyaz Huzur","imageUrl":"/flower-photos/white-lilies.jpg","price":"E£1,650 – E£2,950"},
     {"id":"28","title":"Küçük Güneş","imageUrl":"/flower-photos/sunshine.jpg","price":"E£950 – E£1,750"},
+    {"id":"27","title":"Mavi Bulut","imageUrl":"/flower-photos/baby-breath.jpg","price":"E£1,750 – E£3,150"},
     {"id":"26","title":"Orkide Zarafeti","imageUrl":"/flower-photos/orchid.jpg","price":"E£2,200"},
     {"id":"24","title":"Bahçe Sürahisi","imageUrl":"/flower-photos/garden-jug.jpg","price":"E£2,900"}
    ]
@@ -60,6 +95,22 @@
    "products|featured|popular": ["33","32","30","26","24"]
   },
   "sales": [{"id":1,"title":"Pembe saat","percentOff":25,"remaining":4,"total":12,"productIds":[33]}],
-  "coupons": [{"code":"LEQAA10","percentOff":10}]
+  "coupons": [{"code":"LEQAA10","percentOff":10}],
+  "productPage": {
+   "id": "33",
+   "price": "E£1,575",
+   "was": "E£2,100",
+   "images": ["/flower-photos/blush-bouquet.jpg"],
+   "choices": [
+    {"name":"Size","options":[{"label":"Classic · 12 stems"},{"label":"Deluxe · 24 stems"},{"label":"Grand · 36 stems"}],"chosen":1}
+   ],
+   "text": [
+    "Blush roses, lisianthus and eucalyptus, made on the day it is delivered and wrapped in our blush paper with a silk ribbon.",
+    "Classic has 12 stems, Deluxe 24 and Grand 36."
+   ],
+   "details": [],
+   "related": ["32","31","30","29","28","27"],
+   "look": []
+  }
  }
 }

@@ -1,3 +1,4 @@
+import { STORE_LOOKS_OPEN } from "../studio/store-looks-open";
 import type { PhoneContent } from "./phone-contents";
 
 /**
@@ -23,6 +24,8 @@ const FILES: Readonly<Record<string, () => Promise<{ default: unknown }>>> = {
   flowers: () => import("./demo-contents/flowers.json"),
   clothes: () => import("./demo-contents/clothes.json"),
   clothes_maarad: () => import("./demo-contents/clothes_maarad.json"),
+  // 311 The seven store looks', once they open.
+  ...(STORE_LOOKS_OPEN ? { clothes_looks: () => import("./demo-contents/clothes_looks.json") } : {}),
   beauty: () => import("./demo-contents/beauty.json"),
   kids: () => import("./demo-contents/kids.json"),
   toys: () => import("./demo-contents/toys.json"),
