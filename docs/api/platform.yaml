@@ -33,6 +33,10 @@ info:
     - When a plan ends, the platform's frequent job (every 5 minutes) asks the
       site to check at once (`POST /license/refresh`), once per end date, so
       the site hears of it within minutes instead of at its next check.
+    - Roadmap 320. When what ended is the app's free trial, never paid for,
+      the status also carries `trial`. From plugin 0.4.64 the site passes it
+      on in its 503 `license_inactive`, so the app says that its owner
+      chooses a plan (docs/api/openapi.yaml, `TrialEnded`).
     - A deleted app (roadmap 73): once the owner deletes the app in the
       Yallapp dashboard, its license is gone for the plugin at once:
       `/licenses/activate`, `/licenses/check`, `/licenses/media`,
@@ -2243,6 +2247,20 @@ components:
             `active` and the platform can't be reached. Roadmap 238: with a
             `product`, when that product ends (its plan's end, or the bought
             year's).
+        trial:
+          type: [object, 'null']
+          description: |
+            Roadmap 320. With `status: expired` only: what ended is the app's
+            free trial and nothing was ever paid for it, so the app works
+            again once its owner chooses a plan and pays. Null for every other
+            plan that ended and for an agency's client. The plugin (0.4.64 and
+            later) serves it as the app API's `Error.trial` while the app is
+            paused (docs/api/openapi.yaml); an older one serves the paused
+            answer without it. Missing on older platforms.
+          required: [ended_at, plan_url]
+          properties:
+            ended_at: { type: string, format: date-time, description: When the app stopped (`expires_at`). }
+            plan_url: { type: string, format: uri, description: The page where the owner chooses the app's plan in the Yallapp dashboard (https)., example: 'https://yallapp.com.tr/dashboard/open/8f7c1a52-3f0e-4a55-9d3b-2f6f0a1c9b10?to=license' }
         checked_at: { type: string, format: date-time }
         message: { type: [string, 'null'], description: Shown to the site admin. }
 
