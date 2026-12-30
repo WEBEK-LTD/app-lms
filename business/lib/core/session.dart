@@ -329,15 +329,17 @@ class SessionController extends Notifier<SessionState> {
 
   /// 214 The home-screen widget reads with a token of its own (read-only,
   /// for its figures only, tied to this phone's sign-in): minted after
-  /// signing in, and again with the language.
+  /// signing in, and again with the language. 315 The watch's comes along.
   Future<void> _configureWidget() async {
     final widget = ref.read(homeWidgetProvider);
     try {
-      final token = await ref.read(apiProvider).widgetToken();
+      final api = ref.read(apiProvider);
+      final (token, watch) = await (api.widgetToken(), api.watchToken()).wait;
       if (token == null) return;
       await widget.configure(
         api: ref.read(configProvider).apiBaseUrl,
         token: token,
+        watch: watch,
         lang: serverLanguage(ref.read(languageCodeProvider)),
       );
     } on Object {
@@ -372,6 +374,7 @@ class SessionController extends Notifier<SessionState> {
           .configure(
             api: ref.read(configProvider).apiBaseUrl,
             token: null,
+            watch: null,
             lang: serverLanguage(ref.read(languageCodeProvider)),
           ),
     );

@@ -303,12 +303,14 @@ void main() {
       await app.pump(tester);
       expect(app.api.calls, contains('widgetToken'));
       final first = app.homeWidget.configured.last;
+      expect(first.watch, startsWith('yh1.'));
       expect(first.token, 'yw1.demo-device.0.demo');
       expect(first.api, 'https://yallapp.com.tr/api/owner/v1');
       expect(first.lang, 'ar');
       await app.container.read(sessionProvider.notifier).signOut();
       await settle(tester);
       expect(app.homeWidget.configured.last.token, isNull);
+      expect(app.homeWidget.configured.last.watch, isNull);
     });
 
     testWidgets('tapped, it opens its app\'s orders', (tester) async {

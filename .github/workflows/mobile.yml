@@ -371,8 +371,57 @@ jobs:
       - name: Install packages
         run: flutter pub get --enforce-lockfile
 
-      - name: Build for the iOS simulator (no signing)
-        run: flutter build ios --simulator --debug --no-codesign
+      # 315 With the Apple Watch app inside, Flutter builds for one simulator only: Xcode itself
+      # builds for any.
+      - name: Build for the iOS simulator, with the Apple Watch app (no signing)
+        run: |
+          flutter build ios --simulator --debug --config-only --no-codesign
+          xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/derived" \
+            -quiet CODE_SIGNING_ALLOWED=NO build
+          test -d "$RUNNER_TEMP/derived/Build/Products/Debug-iphonesimulator/Runner.app/Watch/WatchApp.app/PlugIns/WatchWidget.appex"
+
+      # 315 The watch's screens on a made-up shop (ios/WatchApp/WatchDemo.swift), to look at.
+      - name: Pictures of the Apple Watch app
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/watch"
+          app="$RUNNER_TEMP/derived/Build/Products/Debug-iphonesimulator/Runner.app/Watch/WatchApp.app"
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          python3 - "$RUNNER_TEMP/devices.json" > "$RUNNER_TEMP/watches.txt" <<'PY'
+          import json, sys
+          found = {}
+          for runtime, devices in json.load(open(sys.argv[1]))["devices"].items():
+              if "watchOS" in runtime:
+                  for d in devices:
+                      found[d["name"]] = d["udid"]
+          ultra = [n for n in sorted(found) if "Ultra" in n][-1:]
+          series = [n for n in sorted(found) if "Series" in n and "46mm" in n][-1:]
+          for name in ultra + series:
+              print(found[name], name.replace(" ", "-"))
+          PY
+          cat "$RUNNER_TEMP/watches.txt"
+          while read -r id name; do
+            xcrun simctl boot "$id"
+            xcrun simctl bootstatus "$id"
+            xcrun simctl install "$id" "$app"
+            for lang in en ar tr; do
+              for screen in today order; do
+                xcrun simctl launch --terminate-running-process "$id" tr.com.yallapp.business.watchkitapp -YBDemo "$screen" -YBLang "$lang"
+                sleep 8
+                xcrun simctl io "$id" screenshot "$RUNNER_TEMP/watch/$name-$lang-$screen.png"
+              done
+            done
+            xcrun simctl shutdown "$id"
+          done < "$RUNNER_TEMP/watches.txt"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ !cancelled() }}
+        with:
+          name: yallapp-business-apple-watch
+          path: ${{ runner.temp }}/watch
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Build for an iPhone, release (no signing)
         run: flutter build ios --release --no-codesign
@@ -452,6 +501,15 @@ jobs:
           flutter build apk --release --dart-define=YB_DEMO=true
           mv build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/yallapp-business-demo.apk"
 
+      # 315 The watch (business/wear), a Gradle project of its own, with the
+      # phone's Gradle (its gradlew comes with the builds above).
+      - name: Test and build the Wear OS app
+        env:
+          YB_WATCH_SHOTS: ${{ runner.temp }}/watch-pictures
+        run: |
+          android/gradlew -p wear --console=plain :app:testDebugUnitTest :app:assembleRelease
+          mv wear/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/yallapp-business-watch.apk"
+
       - name: Upload the APKs
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -459,6 +517,8 @@ jobs:
           path: |
             ${{ runner.temp }}/yallapp-business.apk
             ${{ runner.temp }}/yallapp-business-demo.apk
+            ${{ runner.temp }}/yallapp-business-watch.apk
+            ${{ runner.temp }}/watch-pictures
           if-no-files-found: error
           retention-days: 14
 
@@ -475,7 +535,7 @@ jobs:
               --title "Yallapp Business test build" \
               --notes "Debug-signed APKs to try on a phone, replaced by every build (they can't go to Google Play). yallapp-business.apk works against yallapp.com.tr; yallapp-business-demo.apk runs on sample data (owner@example.com / yallapp-demo). yallapp-business.aab, when there, is the release App Bundle signed with the upload key, from the Yallapp Business release workflow, for Google Play."
           fi
-          gh release upload "$tag" "$RUNNER_TEMP/yallapp-business.apk" "$RUNNER_TEMP/yallapp-business-demo.apk" -R "$GITHUB_REPOSITORY" --clobber
+          gh release upload "$tag" "$RUNNER_TEMP/yallapp-business.apk" "$RUNNER_TEMP/yallapp-business-demo.apk" "$RUNNER_TEMP/yallapp-business-watch.apk" -R "$GITHUB_REPOSITORY" --clobber
 
   # 231 Yallapp Community (community/), the community's own app: the same
   # checks as Yallapp Business. The demo APK (sample data, debug-signed) is

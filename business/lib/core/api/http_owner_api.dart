@@ -417,6 +417,16 @@ class HttpOwnerApi implements OwnerApi {
   }
 
   @override
+  Future<String?> watchToken() async {
+    try {
+      final token = (await _post('/me/watch-token'))['token'];
+      return token is String && token.isNotEmpty ? token : null;
+    } on ApiException {
+      return null;
+    }
+  }
+
+  @override
   Future<void> setLiveActivity(LiveTokens tokens) => _put('/me/live-activity', {
     'start_token': tokens.start,
     'orders': [for (final o in tokens.orders.take(20)) o.toJson()],

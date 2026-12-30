@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 315 Saatte Yallapp Business. -->
+<resources>
+    <string name="tile_name">Bugünkü satışlar</string>
+    <string name="tile_description">Bugünkü satışlar ve sizi bekleyen siparişler</string>
+    <string name="complication_name">Bekleyen siparişler</string>
+    <string name="sales_today">Bugünkü satışlar</string>
+    <string name="orders">Siparişler</string>
+    <string name="waiting">Bekleyen</string>
+    <string name="last_days">Son 7 gün</string>
+    <string name="latest">Son siparişler</string>
+    <string name="no_orders">Henüz sipariş yok</string>
+    <string name="updated">Güncellendi %1$s</string>
+    <string name="refresh">Yenile</string>
+    <string name="choose_app">Uygulamalarınız</string>
+    <string name="sign_in">Telefonunuzda Yallapp Business\'ı açıp giriş yapın. Saatiniz de bağlanır.</string>
+    <string name="offline">Bağlanılamadı. Bağlantıyı kontrol edip yeniden deneyin.</string>
+    <string name="offline_short">Güncellenemedi</string>
+    <string name="retry">Yeniden dene</string>
+    <string name="open_phone">Telefonda aç</string>
+    <string name="opened_phone">Telefonunuza bakın</string>
+    <string name="no_phone">Telefonunuz yakında değil</string>
+    <string name="contract">Önce telefonunuzdaki Yallapp Business\'ta sözleşmeyi onaylayın.</string>
+    <string name="total">Toplam</string>
+    <string name="customer">Müşteri</string>
+    <string name="address">Adres</string>
+    <string name="note">Not</string>
+    <string name="call">Ara</string>
+    <string name="how_long">Kaç dakika?</string>
+    <string name="minutes">%1$s dk</string>
+    <string name="done">Tamam</string>
+    <string name="website">Web sitesi</string>
+    <string name="food">Yemek</string>
+    <string name="market">Pazar yeri</string>
+    <string name="delivery">Gönderi</string>
+    <string name="ride">Yolculuk</string>
+</resources>

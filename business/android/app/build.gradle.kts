@@ -61,3 +61,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // 315 The watch (WatchLink.kt, business/wear).
+    implementation("com.google.android.gms:play-services-wearable:20.0.1")
+}

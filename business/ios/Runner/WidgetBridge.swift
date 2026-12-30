@@ -24,6 +24,8 @@ import ActivityKit
 ///   channel's `initial` and `opened`, as a tapped push.
 enum WidgetBridge {
   static func register(_ registry: FlutterPluginRegistry) {
+    // 315 The Apple Watch hears of what the widget does.
+    WatchBridge.shared.start()
     if let registrar = registry.registrar(forPlugin: "YallappWidget") {
       let channel = FlutterMethodChannel(
         name: "tr.com.yallapp.business/widget", binaryMessenger: registrar.messenger())
@@ -39,9 +41,11 @@ enum WidgetBridge {
           // 275 Signed out: nothing of the shop stays in the App Group either.
           if config.token == nil, WidgetShared.groupDefaults != nil { WidgetAPI.clearCache() }
           WidgetSnapshot.reload()
+          WatchBridge.shared.configure(api: api, token: args?["watch"] as? String, lang: lang)
           result(nil)
         case "refresh":
           WidgetSnapshot.reload()
+          WatchBridge.shared.refresh()
           result(nil)
         default:
           result(FlutterMethodNotImplemented)
@@ -119,6 +123,7 @@ final class WidgetPush: NSObject, FlutterPlugin {
     // 275 Read anew: the figures kept a moment ago are older than this order.
     WidgetAPI.expire()
     WidgetCenter.shared.reloadAllTimelines()
+    WatchBridge.shared.refresh()
     return false
   }
 }

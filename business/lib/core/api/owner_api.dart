@@ -124,6 +124,10 @@ abstract class OwnerApi {
   /// handed to the widget; null when the server has none to give.
   Future<String?> widgetToken();
 
+  /// 315 The watch's own token (`/watch` only: the day, an order and its next
+  /// step); null from a server from before it.
+  Future<String?> watchToken();
+
   /// 214 This iPhone's Live Activity push tokens (`PUT /me/live-activity`).
   Future<void> setLiveActivity(LiveTokens tokens);
 

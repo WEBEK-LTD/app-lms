@@ -134,6 +134,8 @@ object WidgetData {
 
     /** Every widget again, from the network (a new order, the app opened, the alarm). */
     fun refreshAll(context: Context) {
+        // 315 The watch's tile and its watch face too.
+        WatchLink.refresh(context)
         // Read anew: the widgets of one shop then share that one read.
         val p = prefs(context)
         val edit = p.edit()

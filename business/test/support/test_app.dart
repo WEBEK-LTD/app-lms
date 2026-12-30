@@ -340,15 +340,18 @@ class FakeRinger implements Ringer {
 
 /// 214 The home-screen widget: what it was told.
 class FakeHomeWidget implements HomeWidget {
-  final configured = <({String api, String? token, String lang})>[];
+  final configured =
+      <({String api, String? token, String? watch, String lang})>[];
   int refreshes = 0;
 
   @override
   Future<void> configure({
     required String api,
     required String? token,
+    required String? watch,
     required String lang,
-  }) async => configured.add((api: api, token: token, lang: lang));
+  }) async =>
+      configured.add((api: api, token: token, watch: watch, lang: lang));
 
   @override
   Future<void> refresh() async => refreshes += 1;

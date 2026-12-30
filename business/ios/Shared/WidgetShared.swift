@@ -1,12 +1,13 @@
 import Foundation
 import Security
 
-#if canImport(ActivityKit)
+#if canImport(ActivityKit) && os(iOS)
 import ActivityKit
 #endif
 
 /// 214 What the app and its widget extension (ShopWidget) share, compiled
-/// into both targets.
+/// into both targets; 315 and into the watch's app and its widget (WatchApp,
+/// WatchWidget), where the keychain item is the watch's own.
 ///
 /// The widget's settings (the Owner API's address, the widget's own
 /// read-only token and the app's language) are one keychain item in the
@@ -52,6 +53,8 @@ enum WidgetShared {
     var api: String
     var token: String?
     var lang: String
+    /// 315 On the watch: the app chosen there, for its widget too.
+    var app: String?
   }
 
   static var accessGroup: String? {
@@ -243,6 +246,14 @@ enum WidgetAPI {
   /// A read this recent is used again: the widgets of one shop reload together.
   private static let fresh: TimeInterval = 5
 
+  /// 315 The watch reads the same figures, with more of the latest orders, at
+  /// a path and with a token of its own.
+  #if os(watchOS)
+  static let path = "/watch"
+  #else
+  static let path = "/widget"
+  #endif
+
   static func cached(_ appId: String?) -> WidgetDay? {
     guard let data = defaults.data(forKey: "cache_\(appId ?? "default")") else { return nil }
     return try? JSONDecoder().decode(WidgetDay.self, from: data)
@@ -261,7 +272,7 @@ enum WidgetAPI {
     }
   }
 
-  private static func keep(_ data: Data, _ key: String) {
+  static func keep(_ data: Data, _ key: String) {
     defaults.set(data, forKey: "cache_\(key)")
     defaults.set(Date().timeIntervalSince1970, forKey: "cache_at_\(key)")
   }
@@ -273,7 +284,7 @@ enum WidgetAPI {
     let at = defaults.double(forKey: "cache_at_\(key)")
     if at > 0, Date().timeIntervalSince1970 - at < fresh, let day = cached(appId) { return day }
     guard let config = given ?? WidgetShared.read(), let token = config.token,
-      var c = URLComponents(string: config.api + "/widget")
+      var c = URLComponents(string: config.api + path)
     else {
       // The app's figures stay while it says it is signed in (275: its token in the keychain unread here).
       if !WidgetShared.signedInByApp { clearCache() }
@@ -318,7 +329,7 @@ enum WidgetAPI {
   }
 }
 
-#if canImport(ActivityKit)
+#if canImport(ActivityKit) && os(iOS)
 /// 214 A new order on the lock screen and the Dynamic Island until it is
 /// accepted or opened. The field names are the push's `attributes` and
 /// `content-state` keys (lib/owner/live-activity.ts); times in seconds since

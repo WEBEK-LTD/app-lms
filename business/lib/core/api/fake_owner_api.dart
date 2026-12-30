@@ -2219,6 +2219,12 @@ class FakeOwnerApi
     return 'yw1.demo-device.0.demo';
   }
 
+  @override
+  Future<String?> watchToken() async {
+    await _call('watchToken');
+    return 'yh1.demo-device.0.demo';
+  }
+
   /// 214 The Live Activity tokens the phone sent.
   LiveTokens? liveTokens;
 
