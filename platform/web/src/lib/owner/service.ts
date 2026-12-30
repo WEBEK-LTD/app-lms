@@ -105,7 +105,7 @@ export const ROUTES: Route[] = [
   route("PATCH", "apps/:app_id/articles/:article_id", catalog.updateArticle),
   route("GET", "apps/:app_id/listings", catalog.listListings),
   route("PATCH", "apps/:app_id/listings/:listing_id", catalog.updateListing),
-  // 310 Everything the app's type holds: cars, hotels, homes, courses…, and what its people send.
+  // 315 Everything the app's type holds: cars, hotels, homes, courses…, and what its people send.
   route("GET", "apps/:app_id/content", content.listCollections),
   route("POST", "apps/:app_id/content-pictures", uploadPicture),
   route("GET", "apps/:app_id/content/:collection", content.listItems),

@@ -14,9 +14,9 @@ import { handleOwner } from "@/lib/owner/service";
 const MAX_BODY = 131_072;
 /** 301 An email with its attachments (4 MB together, in base64). */
 const MAX_EMAIL = 5_700_000;
-/** 310 One photo of 3 MB in base64. */
+/** 315 One photo of 3 MB in base64. */
 const MAX_PICTURE = 4_300_000;
-/** 310 An entry with long texts (a course, an article). */
+/** 315 An entry with long texts (a course, an article). */
 const MAX_ENTRY = 1_000_000;
 
 function mostOf(path: string[]): number {

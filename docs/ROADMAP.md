@@ -6356,7 +6356,7 @@ the frame to it and left every drag to the lesson.
 | [x] | 309.3 Reaches the apps in the stores with `CLIENT_APP_RELEASE` 21, as the owner asked (every active app, 4 an hour) | `publish-for-all.test.ts` |
 | [ ] | 309.4 The exam tried on a real iPhone | the owner |
 
-## Phase 310: Yallapp Business for every app type, in full
+## Phase 315: Yallapp Business for every app type, in full
 
 The owner (30 December): check every app type and category in Yallapp
 Business, Studio's too, for data that is missing or cut; every order, course,
@@ -6383,10 +6383,10 @@ How it works:
 
 | Status | Step | Checks |
 |---|---|---|
-| [x] | 310.1 The engine and its contract; photos from the phone; the car showroom as the first type | `owner-content-showroom.test.ts` |
-| [ ] | 310.2 Every other type: shops, restaurants' menus, academies, bookings, gyms, homes, news, events, charities, deliveries, food companies, marketplaces, rides, schools, travel | |
-| [ ] | 310.3 The app: the lists, an entry in full, forms with photos, the buttons; in every app's menu | |
-| [ ] | 310.4 What was cut in the screens there are (orders, bookings, events, donations, shipments, rides, food and marketplace orders) | |
-| [ ] | 310.5 The settings kept on the website, opened inside the app signed in, by role: the business's and the admin's | |
-| [ ] | 310.6 Sideways and on tablets: a side bar and two panes | |
-| [ ] | 310.7 Apple Watch and Wear OS | |
+| [x] | 315.1 The engine and its contract; photos from the phone; the car showroom as the first type | `owner-content-showroom.test.ts` |
+| [ ] | 315.2 Every other type: shops, restaurants' menus, academies, bookings, gyms, homes, news, events, charities, deliveries, food companies, marketplaces, rides, schools, travel | |
+| [ ] | 315.3 The app: the lists, an entry in full, forms with photos, the buttons; in every app's menu | |
+| [ ] | 315.4 What was cut in the screens there are (orders, bookings, events, donations, shipments, rides, food and marketplace orders) | |
+| [ ] | 315.5 The settings kept on the website, opened inside the app signed in, by role: the business's and the admin's | |
+| [ ] | 315.6 Sideways and on tablets: a side bar and two panes | |
+| [ ] | 315.7 Apple Watch and Wear OS | |

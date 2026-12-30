@@ -6,7 +6,7 @@ import { bodyObject, invalid, rateLimited, type OwnerContext, type OwnerResult }
 import { appScope } from "../sales";
 
 /**
- * 310 Photos on their way from the phone to an entry: each is sent on its own
+ * 315 Photos on their way from the phone to an entry: each is sent on its own
  * (a list of them would be over a request's size), waits here, and is handed
  * to the dashboard's action as the browser's file input would. One that is
  * never saved is deleted by the daily job after a day.

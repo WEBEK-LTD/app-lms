@@ -11,7 +11,7 @@ import { SHOWROOM_LIMITS, showroomSettingsOf } from "../../../showroom/settings"
 import { count, day, dayTime, fact, field, idOf, joined, options, person, pictures, price, removedPhotos, saves, section } from "../build";
 import type { Collection, Content, PageQuery, Tone } from "../types";
 
-/** 310 The car showroom (260): its cars, and what customers ask for, as Dashboard › Showroom has them. */
+/** 315 The car showroom (260): its cars, and what customers ask for, as Dashboard › Showroom has them. */
 
 const has = (app: App) => app.connector?.kind === "showroom";
 const carName = (v: { make: string; model: string; year: number }) => `${v.make} ${v.model} ${v.year}`;

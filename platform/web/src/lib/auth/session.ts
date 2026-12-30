@@ -138,7 +138,7 @@ export function isSuperAdmin(user: Pick<User, "email">): boolean {
  * team, "Sign out of all devices").
  */
 export async function getCurrentUser(): Promise<User | null> {
-  // 310 A phone of Yallapp Business: the person its token signed in (lib/auth/acting.ts).
+  // 315 A phone of Yallapp Business: the person its token signed in (lib/auth/acting.ts).
   const acting = actingNow();
   if (acting) return acting.kind === "admin" ? acting.user : actorOf(acting.context);
   return currentUserOfCookies();

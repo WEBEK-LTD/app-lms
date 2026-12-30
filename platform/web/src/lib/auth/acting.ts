@@ -5,7 +5,7 @@ import type { AdminRole } from "../admin/permissions";
 import type { ClientContext } from "./session";
 
 /**
- * 310 Who the dashboard's (or the admin's) own server actions work for when
+ * 315 Who the dashboard's (or the admin's) own server actions work for when
  * they are run for a phone of Yallapp Business: the person the Owner API
  * signed in by their token, with the same business, app and permissions a
  * browser's session would give. `clientFor`, `requireClient` and

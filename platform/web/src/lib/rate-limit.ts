@@ -156,7 +156,7 @@ export const RATE_LIMITS = {
   // 51 Uploads an owner starts in the Media library, per app.
   mediaUploads: { name: "media-uploads:app", limit: 200, windowSeconds: 60 * 60 },
   // 58 Yallapp Business renewing its tokens (POST /api/owner/v1/auth/refresh), per IP. Signing in counts with the website's (signInIp, signInEmail).
-  /** 310 Photos sent from Yallapp Business for an entry. */
+  /** 315 Photos sent from Yallapp Business for an entry. */
   ownerPictures: { name: "owner-pictures:user", limit: 300, windowSeconds: 60 * 60 },
   ownerRefreshIp: { name: "owner-refresh:ip", limit: 60, windowSeconds: 10 * 60 },
   // 301 The team's mailboxes, per person: testing a connection signs in to a mail server, a refresh too, and what is sent.

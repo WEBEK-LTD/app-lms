@@ -269,7 +269,7 @@ tags:
 
   - name: Content
     description: |
-      Roadmap 310. What each app type holds, described by the server and
+      Roadmap 315. What each app type holds, described by the server and
       drawn by the phone: lists, an entry in full, its form and its buttons.
       Saving runs the dashboard's own checks; `errors` name the form's
       fields. Texts are in the person's language.
@@ -1952,7 +1952,7 @@ paths:
       operationId: listContent
       summary: What the app's type holds, for the person
       description: |
-        Roadmap 310. Cars, hotels, homes, courses, dishes… and what customers
+        Roadmap 315. Cars, hotels, homes, courses, dishes… and what customers
         send (rentals, inquiries…). The phone draws any of them, so a new kind
         needs no new version of the app. Only what the person's role allows.
       parameters:
@@ -6271,18 +6271,18 @@ components:
       name: collection
       in: path
       required: true
-      description: 310 One of `ContentMenu.items`, or of an entry's `children`.
+      description: 315 One of `ContentMenu.items`, or of an entry's `children`.
       schema: { type: string }
     ContentItem:
       name: item
       in: path
       required: true
-      description: 310 An entry's `id`.
+      description: 315 An entry's `id`.
       schema: { type: string }
     ContentParent:
       name: parent
       in: query
-      description: 310 The entry it belongs to (a room's hotel).
+      description: 315 The entry it belongs to (a room's hotel).
       schema: { type: string }
     VendorId:
       name: vendor_id

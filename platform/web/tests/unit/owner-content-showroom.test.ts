@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { purgeWaitingPictures } from "@/lib/owner/content/pictures";
 import { NOW } from "./helpers";
 
-/** 310 A car showroom in Yallapp Business: its cars, and what customers ask for. */
+/** 315 A car showroom in Yallapp Business: its cars, and what customers ask for. */
 
 let phone: Phone;
 let at: string;
@@ -14,7 +14,7 @@ beforeEach(async () => {
 
 const CAR = { make: "Toyota", model: "Land Cruiser", year: "2024", price: "250000", description: "One owner" };
 
-describe("310 the showroom's cars from the phone", () => {
+describe("315 the showroom's cars from the phone", () => {
   it("lists what the app has, in the person's language", async () => {
     const menu = await phone.call("GET", at);
     expect(menu.body.items.map((i: { id: string }) => i.id)).toEqual(["vehicles", "rentals", "test-drives", "cars-offered", "showroom-inquiries", "showroom-settings"]);

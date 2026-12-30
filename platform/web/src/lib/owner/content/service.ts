@@ -9,7 +9,7 @@ import { runAction } from "./run";
 import type { Action, Collection, Content, Detail, Field, Form, Row, Section, Sent } from "./types";
 
 /**
- * 310 `/apps/{app_id}/content…` (docs/api/owner.yaml): what the app holds and
+ * 315 `/apps/{app_id}/content…` (docs/api/owner.yaml): what the app holds and
  * what its people send, by collection (collections/), for a phone that draws
  * any of them. The person's permission is the dashboard page's; the changes
  * run the dashboard's own actions, which check it once more.

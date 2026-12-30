@@ -4,7 +4,7 @@ import { dots } from "../../i18n/sums";
 import { LANG_INFO } from "@/i18n/config";
 import type { Content, Fact, Field, FieldType, Option, Picture, Runs, Sent } from "./types";
 
-/** 310 Short ways to describe an entry's form and facts (collections/). */
+/** 315 Short ways to describe an entry's form and facts (collections/). */
 
 type More = Omit<Field, "name" | "type" | "label">;
 const of = (type: FieldType) => (name: string, label: string, more: More = {}): Field => ({ name, type, label, ...more });

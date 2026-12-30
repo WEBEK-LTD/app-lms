@@ -7,7 +7,7 @@ import type { TeamPermission } from "../../team/permissions";
 import type { OwnerContext } from "../http";
 
 /**
- * 310 What an app holds, for Yallapp Business: every kind of entry an app
+ * 315 What an app holds, for Yallapp Business: every kind of entry an app
  * type has (cars, hotels, homes, courses, dishes…) and what its people send
  * (rentals, inquiries…), described once here and drawn by the phone without
  * knowing the type. A new kind needs no new version of the app.
