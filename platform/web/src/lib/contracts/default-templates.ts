@@ -44,7 +44,7 @@ Yallapp provides the client with a technical service only: the technology to bui
 - Publishing help: Yallapp gives publishing guides, and uploads the app's builds to the stores under the client's own store accounts when the client gives access to them.
 - Updates: Yallapp makes new builds of the app when the client asks for them (or automatically, where the plan includes it), and keeps the Yallapp platform and plugin up to date.
 - Technical support: Yallapp answers on WhatsApp and by email about how to use the platform and about technical faults in it.
-- Signing key: Yallapp makes the app's Android signing key, gives the client a copy and keeps an encrypted copy so it can build updates.
+- Signing key: Yallapp makes the app's Android signing key and keeps it encrypted so it can build updates. The client can ask for a copy in their dashboard; Yallapp checks each request first.
 - {{our_duties}}
 
 ## 5. Connecting the client's website and systems is the client's job
@@ -78,7 +78,7 @@ When Yallapp's team helps the client in the dashboard at the client's request, i
 - Licences: holding valid licences for the plugins, platforms and services their website and app use.
 - The law: making sure their business, app, products, prices and content follow the laws that apply to them, including consumer, tax, e-commerce and data protection laws, and giving their app's users their own privacy notice.
 - Their customers: everything between the client and their customers: products, quality, delivery, prices, refunds, warranties, complaints and disputes.
-- Safe keeping: keeping their passwords, team members' access and their copy of the signing key safe.
+- Safe keeping: keeping their passwords, team members' access and any copy of the signing key they were given safe.
 - Paying: paying Yallapp the price above on time.
 - {{client_duties}}
 
@@ -136,7 +136,7 @@ const AR: DefaultTemplate = {
 - المساعدة في النشر: تقدّم Yallapp أدلّة النشر، وترفع نسخ التطبيق إلى المتاجر على حسابات العميل الخاصة حين يمنحها العميل الوصول إليها.
 - التحديثات: تصدر Yallapp نسخًا جديدة من التطبيق حين يطلبها العميل (أو تلقائيًا حين تشمل الباقة ذلك)، وتحافظ على تحديث منصّة Yallapp وإضافتها.
 - الدعم الفني: تردّ Yallapp على واتساب وبالبريد الإلكتروني في طريقة استخدام المنصّة وفي الأعطال التقنية فيها.
-- مفتاح التوقيع: تنشئ Yallapp مفتاح توقيع تطبيق أندرويد، وتعطي العميل نسخة منه، وتحتفظ بنسخة مشفّرة لتتمكّن من بناء التحديثات.
+- مفتاح التوقيع: تنشئ Yallapp مفتاح توقيع تطبيق أندرويد وتحتفظ به مشفّرًا لتتمكّن من بناء التحديثات. ويمكن للعميل أن يطلب نسخة منه من لوحة التحكم، وتراجع Yallapp كل طلب أولًا.
 - {{our_duties}}
 
 ## 5. ربط موقع العميل وأنظمته مسؤولية العميل
@@ -170,7 +170,7 @@ const AR: DefaultTemplate = {
 - التراخيص: امتلاك تراخيص سارية للإضافات والمنصّات والخدمات التي يستخدمها موقعه وتطبيقه.
 - القانون: التأكّد من أن نشاطه وتطبيقه ومنتجاته وأسعاره ومحتواه تلتزم بالقوانين التي تنطبق عليه، ومنها قوانين حماية المستهلك والضرائب والتجارة الإلكترونية وحماية البيانات، وتقديم سياسة الخصوصية الخاصة به لمستخدمي تطبيقه.
 - عملاؤه: كل ما بين العميل وعملائه: المنتجات وجودتها والتوصيل والأسعار والاسترداد والضمان والشكاوى والنزاعات.
-- الحفظ الآمن: حفظ كلمات مروره وصلاحيات أعضاء فريقه ونسخته من مفتاح التوقيع في مكان آمن.
+- الحفظ الآمن: حفظ كلمات مروره وصلاحيات أعضاء فريقه وأي نسخة تسلّمها من مفتاح التوقيع في مكان آمن.
 - الدفع: دفع السعر المذكور أعلاه لـYallapp في موعده.
 - {{client_duties}}
 
@@ -228,7 +228,7 @@ Yallapp müşteriye yalnızca teknik bir hizmet verir: müşterinin uygulamasın
 - Yayın yardımı: Yallapp yayın rehberleri verir; müşteri kendi mağaza hesaplarına erişim verdiğinde uygulamanın derlemelerini bu hesaplara yükler.
 - Güncellemeler: Yallapp müşteri istediğinde (planında varsa kendiliğinden) uygulamanın yeni derlemelerini yapar; Yallapp platformunu ve eklentisini güncel tutar.
 - Teknik destek: Yallapp platformun nasıl kullanılacağı ve platformdaki teknik arızalar hakkında WhatsApp'tan ve e-postayla yanıt verir.
-- İmza anahtarı: Yallapp uygulamanın Android imza anahtarını oluşturur, bir kopyasını müşteriye verir, güncellemeleri derleyebilmek için şifreli bir kopyasını saklar.
+- İmza anahtarı: Yallapp uygulamanın Android imza anahtarını oluşturur ve güncellemeleri derleyebilmek için şifreli olarak saklar. Müşteri, panelinden bir kopyasını isteyebilir; Yallapp önce her isteği inceler.
 - {{our_duties}}
 
 ## 5. Müşterinin sitesini ve sistemlerini bağlamak müşterinin işidir
@@ -262,7 +262,7 @@ Yallapp ekibi müşterinin isteğiyle panelde yardım ettiğinde müşterinin ta
 - Lisanslar: sitesinin ve uygulamasının kullandığı eklentiler, platformlar ve hizmetler için geçerli lisanslara sahip olmak.
 - Mevzuat: işinin, uygulamasının, ürünlerinin, fiyatlarının ve içeriğinin kendisine uygulanan yasalara (tüketici, vergi, e-ticaret ve kişisel verilerin korunması yasaları dahil) uygun olmasını sağlamak ve uygulamasının kullanıcılarına kendi gizlilik bildirimini vermek.
 - Kendi müşterileri: müşteri ile müşterileri arasındaki her şey: ürünler, kalite, teslimat, fiyatlar, iadeler, garantiler, şikâyetler ve anlaşmazlıklar.
-- Güvenli saklama: parolalarını, ekip üyelerinin erişimlerini ve imza anahtarının kendi kopyasını güvenle saklamak.
+- Güvenli saklama: parolalarını, ekip üyelerinin erişimlerini ve kendisine verildiyse imza anahtarının kopyasını güvenle saklamak.
 - Ödeme: yukarıdaki fiyatı Yallapp'e zamanında ödemek.
 - {{client_duties}}
 

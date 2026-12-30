@@ -8,7 +8,7 @@ import { hasFeature } from "../plans";
 import { bumpPatch } from "../semver";
 import type { PreflightDeps } from "./preflight";
 import { behindAppRelease } from "./app-release";
-import { buildOnly, isInProgress } from "./view";
+import { blocksNext, buildOnly } from "./view";
 
 /**
  * 87.4 Automatic builds (plans with `auto_rebuild`) only for what a new build
@@ -82,7 +82,7 @@ export async function runAutoBuilds(deps: AutoBuildDeps): Promise<{ queued: numb
       continue;
     }
     // A build is running: this one waits for it.
-    if (isInProgress(last, now)) {
+    if (blocksNext(last, now)) {
       await store.updateApp(app.id, { autoBuildDueAt: new Date(now.getTime() + AUTO_BUILD_WAIT_MINUTES * 60_000) }, now);
       later += 1;
       continue;

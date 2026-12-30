@@ -28,6 +28,8 @@ export interface AdminWaiting {
   addonTasks: number;
   /** 252 Contracts sent and not signed yet (a new version included). */
   unsignedContracts: number;
+  /** 316 Clients asking for their upload key or iPhone file. */
+  fileRequests: number;
 }
 
 /**
@@ -39,7 +41,7 @@ export const adminWaiting = cache(async (): Promise<AdminWaiting> => waitingIn(a
 
 /** The same counts from a given store (301: Yallapp Business asks for them too). */
 export async function waitingIn(store: DataStore): Promise<AdminWaiting> {
-  const [publishing, deletions, calls, appDeletions, alerts, marketInReview, payouts, checks, designers, addons, contracts] = await Promise.all([
+  const [publishing, deletions, calls, appDeletions, alerts, marketInReview, payouts, checks, designers, addons, contracts, fileRequests] = await Promise.all([
     store.listManagedPublishingRequests(),
     store.listAccountDeletionRequests(["pending"], 200),
     store.listAccountManagerCalls({ statuses: ["requested"], fromDate: new Date().toISOString().slice(0, 10), limit: 200 }),
@@ -51,6 +53,7 @@ export async function waitingIn(store: DataStore): Promise<AdminWaiting> {
     store.listTemplateDesigners(),
     store.listAppAddons({ taskStatus: ["new", "in_progress"], limit: 200 }),
     store.listContracts({ statuses: ["sent", "opened", "new_version"], limit: 500 }),
+    store.countFileRequests("pending"),
   ]);
   return {
     publishing: openPublishingCount(publishing),
@@ -64,5 +67,6 @@ export async function waitingIn(store: DataStore): Promise<AdminWaiting> {
     designerProfiles: designers.filter((d) => d.profileReview === "pending").length,
     addonTasks: addons.length,
     unsignedContracts: contracts.length,
+    fileRequests,
   };
 }

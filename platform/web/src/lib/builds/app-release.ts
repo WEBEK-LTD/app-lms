@@ -6,7 +6,7 @@ import { accountsOfApps } from "../jobs/accounts";
 import { appIsActive } from "../license/status";
 import { bumpPatch } from "../semver";
 import type { PreflightDeps } from "./preflight";
-import { buildOnly, isInProgress } from "./view";
+import { blocksNext, buildOnly } from "./view";
 
 /**
  * 138 Yallapp's own app updates reach every client's app by themselves.
@@ -267,7 +267,7 @@ export async function runAppReleaseBuilds(deps: AppReleaseDeps): Promise<AppRele
   for (const { app, client, license } of active) {
     const all = buildsOf.get(app.id) ?? [];
     // One build at a time for the app, whichever of its apps.
-    if (isInProgress(all[0] ?? null, now)) {
+    if (blocksNext(all[0] ?? null, now)) {
       report.waiting += 1;
       continue;
     }
@@ -281,7 +281,7 @@ export async function runAppReleaseBuilds(deps: AppReleaseDeps): Promise<AppRele
       const tried = newest.release?.appReleaseTried;
       if (tried && tried.release === current && now.getTime() - Date.parse(tried.at) < APP_RELEASE_RETRY_HOURS * HOUR) continue;
       // 274.6 Asked again just before: the owner may have started one since the read above.
-      if (room <= 0 || isInProgress((await store.listBuildsByApp(app.id, 1, "all"))[0] ?? null, now)) {
+      if (room <= 0 || blocksNext((await store.listBuildsByApp(app.id, 1, "all"))[0] ?? null, now)) {
         report.waiting += 1;
         break;
       }

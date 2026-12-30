@@ -86,6 +86,7 @@ const CHANGES: readonly (readonly [string, AdminPermission])[] = [
   ["/admin/contracts", "contracts.manage"],
   ["/admin/calls", "clients.edit"],
   ["/admin/builds", "builds.manage"],
+  ["/admin/file-requests", "builds.manage"],
   ["/admin/crashes", "builds.manage"],
   ["/admin/custom-apps", "custom_apps.manage"],
   ["/admin/agencies", "agencies.manage"],

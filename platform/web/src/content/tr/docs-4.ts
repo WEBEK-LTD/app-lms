@@ -42,7 +42,7 @@ Android uygulamanız her pakette Samsung Galaxy Store, Huawei AppGallery ve Xiao
 ## Başlamadan önce
 
 - Bir Google Play geliştirici hesabı ([Geliştirici hesapları](/docs/developer-accounts) rehberine bakın)
-- [Derlemeler ve indirmeler](/dashboard/builds) sayfasından Android App Bundle (.aab) ve imzalama anahtarınız
+- [Derlemeler ve indirmeler](/dashboard/builds) sayfasından Android App Bundle dosyanız (.aab)
 - Mağaza görselleriniz: simge, öne çıkan görsel ve ekran görüntüleri
 - Web sitenizde ya da herkese açık herhangi bir yerde bir gizlilik politikası sayfası
 
@@ -72,7 +72,7 @@ Google Play hesabınız 13 Kasım 2023'ten sonra açılmış kişisel bir hesaps
 
 ## Üretime yayınlayın
 
-Aynı .aab ile bir üretim sürümü oluşturun, sürüm notlarını ekleyin ve incelemeye gönderin. İmzalama anahtarınızı güvende tutun: gelecekteki her güncelleme onunla imzalanmalıdır.
+Aynı .aab ile bir üretim sürümü oluşturun, sürüm notlarını ekleyin ve incelemeye gönderin. Gelecekteki her güncelleme aynı anahtarla imzalanmalıdır: anahtarınızı biz saklar ve her derlemeyi onunla imzalarız.
 
 ## Her güncellemeyi bize yükletin {#let-us-upload-every-update}
 
@@ -100,7 +100,7 @@ Bundan sonra her derleme, **Derlemeler ve indirmeler**'de bir ilk pay ya da dahi
 
 - Bir Apple Developer Program üyeliği ([Geliştirici hesapları](/docs/developer-accounts) rehberine bakın)
 - **Yayın** adımında App Store Connect API anahtarınız: iOS derlemenizi imzalamak için buna ihtiyacımız var
-- [Derlemeler ve indirmeler](/dashboard/builds) sayfasından iOS derlemeniz (.ipa) ya da sizin için yaptığımız TestFlight yüklemesi
+- Sizin için yaptığımız TestFlight yüklemesi ya da [bizden istediğiniz](/docs/builds) iOS derlemesi (.ipa)
 - Mağaza görselleriniz ve iPhone ekran görüntüleriniz ile bir gizlilik politikası sayfası
 
 ## App Store Connect'te uygulamayı oluşturun
@@ -109,7 +109,7 @@ App Store Connect'te **Apps**'i açın, **+ › New App**'i seçin, iOS'u işare
 
 ## Derlemeyi yükleyin
 
-Kendiniz yayınladığınızda .ipa dosyasını bir Mac'te Apple'ın **Transporter** uygulamasıyla yükleyin. App Store Connect anahtarınızla onu sizin için TestFlight'a biz yükleriz. Derleme, Apple işledikten sonra App Store Connect'te görünür.
+App Store Connect anahtarınızla derlemeyi sizin için TestFlight'a biz yükleriz. Kendiniz yüklemek isterseniz .ipa dosyasını **Derlemeler ve indirmeler** sayfasından isteyin ve bir Mac'te Apple'ın **Transporter** uygulamasıyla gönderin. Derleme, Apple işledikten sonra App Store Connect'te görünür.
 
 ## App Store sayfasını doldurun
 
@@ -242,7 +242,7 @@ Geliştirici hesabınızda otomatik yayın sayfası yoksa yüklemeler elle kalı
   },
   builds: {
     title: "Derlemeler ve indirmeler",
-    description: "Derlemelerinizi izleyin ve APK, App Bundle, iOS derlemesi, imzalama anahtarı ve mağaza görsellerinizi indirin.",
+    description: "Derlemelerinizi izleyin ve APK, App Bundle ve mağaza görsellerinizi indirin; yükleme anahtarınızı veya iPhone dosyanızı isteyin.",
     body: `Panelinizdeki **Derlemeler ve indirmeler** sayfası, uygulamanızın her derlemesini sürümü ve durumuyla birlikte ve indirilecek dosyalarla listeler.
 
 ## Derlemeler ne zaman başlar
@@ -282,12 +282,20 @@ Otomatik derlemeli paketlerde, uygulamanın kendisini (adını, simgesini, renkl
 
 - **APK**: denemek için doğrudan bir Android telefona kurun.
 - **App Bundle (.aab)**: Google Play'e yüklediğiniz dosya.
-- **iOS derlemesi (.ipa)**: App Store Connect'e yüklediğiniz dosya. Growth ve üzeri paketlerle gelir ve Yayın adımında App Store Connect API anahtarı gerektirir. Onu sizin için TestFlight'a yükler ve App Review'a göndeririz.
-- **Android yükleme anahtarı**: anahtar deposu ve şifreleri. Google Play'deki gelecekteki her güncelleme bu aynı anahtara ihtiyaç duyar: bir kopyasını güvenli bir yerde saklayın.
 - **Mağaza görselleri**: mağaza simgeleri, öne çıkan görsel, ekran görüntüleriniz ve sayfa metniniz.
 - WordPress sitelerinde **WordPress eklentisi** (.zip).
 
 İndirme bağlantıları sayfa her açıldığında yeniden oluşturulur ve birkaç dakika sonra geçersiz olur. Yenileri için sayfayı yenileyin.
+
+iPhone uygulaması Growth ve üzeri paketlerle gelir ve Yayın adımında App Store Connect API anahtarı gerektirir. Onu sizin için TestFlight'a yükler ve App Review'a göndeririz.
+
+## Yükleme anahtarınızı veya iPhone dosyanızı isteyin
+
+Uygulamanızı korumak için iki dosya istek üzerine verilir: **Android yükleme anahtarı** (anahtar deposu ve şifreleri) ve **iOS derlemesi (.ipa)**. **Derlemeler ve indirmeler** sayfasında **Dosya isteyin**'i açın, dosyayı seçin, ne için gerektiğini yazın ve gönderin. Ekibimiz her isteği inceler ve size orada ve e-postayla yanıt verir. Onaylandıktan sonra **İndir** 7 gün açık kalır; sonra yeniden isteyin. Dosyayı güvenli bir yerde saklayın: ona sahip olan kişi uygulamanızın güncellemelerini imzalayabilir.
+
+## Derleme geçmişi
+
+**Derleme geçmişi**, Android ve iPhone için son başarılı derlemeyi ve tamamlanmayan son derlemeyi gösterir. Geri dönebileceğiniz eski sürümler **Geri dönebileceğiniz önceki sürümler** altındadır.
 
 ## İmzalama anahtarınız güvende
 
@@ -309,7 +317,7 @@ APK'yı bir Android telefona kurun (telefon sorduğunda tarayıcınızdan veya d
 
 ## Yeni sürümü yayınlayın
 
-Kendiniz yayınladığınızda yeni .aab'yi (ve .ipa'yı) indirin, ardından Google Play Console'da yeni bir sürüm (ve App Store Connect'te yeni bir versiyon) oluşturun. Her pakette yeni sürümü sizin için Google Play'de üretime, iPhone uygulaması için de App Review'a biz yükleriz ve her adımı Derlemeler ve indirmeler sayfasında izleyebilirsiniz. Yallapp'in kendi uygulaması iyileştiğinde uygulamanız da kendiliğinden yeni bir derleme alır. Growth ve üzerinde uygulamanızın ayarlarını değiştirdiğinizde yeni bir derleme kendiliğinden başlar.
+Kendiniz yayınladığınızda yeni .aab'yi indirin (.ipa'yı bizden isteyin), ardından Google Play Console'da yeni bir sürüm (ve App Store Connect'te yeni bir versiyon) oluşturun. Her pakette yeni sürümü sizin için Google Play'de üretime, iPhone uygulaması için de App Review'a biz yükleriz ve her adımı Derlemeler ve indirmeler sayfasında izleyebilirsiniz. Yallapp'in kendi uygulaması iyileştiğinde uygulamanız da kendiliğinden yeni bir derleme alır. Growth ve üzerinde uygulamanızın ayarlarını değiştirdiğinizde yeni bir derleme kendiliğinden başlar.
 
 > Her zaman aynı Android imzalama anahtarını kullanın. Google Play farklı bir anahtarla imzalanmış güncellemeleri reddeder.
 

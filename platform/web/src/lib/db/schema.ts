@@ -113,7 +113,7 @@ import type {
   StoreGroupPlace,
 } from "../data/types";
 // 11.6 and 11.8
-import type { AutoScreenshots, BuildFailure, BuildRelease, BuildVariant, LangText, ListingTranslation, ReviewsRow, RolloutState, ScreenshotFrame, StagedRelease } from "../data/types";
+import type { AutoScreenshots, BuildFailure, BuildRelease, BuildVariant, FileRequestKind, FileRequestStatus, LangText, ListingTranslation, ReviewsRow, RolloutState, ScreenshotFrame, StagedRelease } from "../data/types";
 import type { ApiWebhookData, OwnFontFile, StorePurchaseEventKind, StoreAccountSource, StoreBillingItem, StoreBillingSettings, StorePlatform, StoreProductKind, StoreProductSync } from "../data/types";
 import type { AnnouncementAudience, AnnouncementKind, AnnouncementSeverity, CouponDiscount, CouponRedemption } from "../data/types";
 import type { CustomAppStatus } from "../data/types";
@@ -4312,6 +4312,46 @@ export const accountDeletionRequests = mysqlTable(
     uniqueIndex("account_deletion_requests_open_unique").on(t.openClientId),
     index("account_deletion_requests_status_idx").on(t.status, t.requestedAt),
     index("account_deletion_requests_client_idx").on(t.clientId, t.requestedAt),
+  ],
+);
+
+/**
+ * 316 A client's request for the Android upload key or the iPhone app's file
+ * (Dashboard › Builds & downloads), answered in Admin › File requests.
+ * `open_key` ("<app>:<variant>:<kind>") is set while it waits and null once
+ * it is answered, so a file has at most one waiting request (unique; MySQL
+ * allows many nulls).
+ */
+export const fileRequests = mysqlTable(
+  "file_requests",
+  {
+    id: id("id").primaryKey(),
+    clientId: id("client_id")
+      .notNull()
+      .references(() => clients.id, { onDelete: "cascade" }),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    variant: varchar("variant", { length: 8 }).notNull().$type<BuildVariant>(),
+    kind: varchar("kind", { length: 16 }).notNull().$type<FileRequestKind>(),
+    status: varchar("status", { length: 12 }).notNull().$type<FileRequestStatus>(),
+    openKey: varchar("open_key", { length: 80 }),
+    note: text("note"),
+    askedBy: varchar("asked_by", { length: 191 }).notNull(),
+    askedName: varchar("asked_name", { length: 120 }).notNull(),
+    lang: varchar("lang", { length: 8 }).notNull(),
+    askedAt: time("asked_at").notNull(),
+    answeredAt: time("answered_at"),
+    answeredBy: varchar("answered_by", { length: 191 }),
+    answer: text("answer"),
+    openUntil: time("open_until"),
+    downloadedAt: time("downloaded_at"),
+    downloads: int("downloads").notNull(),
+  },
+  (t) => [
+    uniqueIndex("file_requests_open_unique").on(t.openKey),
+    index("file_requests_status_idx").on(t.status, t.askedAt),
+    index("file_requests_app_idx").on(t.appId, t.askedAt),
   ],
 );
 

@@ -8947,6 +8947,7 @@ components:
               finished_at: { type: [string, 'null'], format: date-time }
               files:
                 type: array
+                description: What the build made. The Android upload key and the iPhone app's file (.ipa) are listed only while our team's approval of a request for them is open.
                 items:
                   type: object
                   required: [kind, label, url]

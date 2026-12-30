@@ -17,17 +17,38 @@ export const QUEUED_STALL_MS = 24 * 60 * 60 * 1000;
  */
 export const BUILDING_STALL_MS = 3 * 60 * 60 * 1000;
 
+/** What says whether a build moves; `release` for one that waits for a Mac (314). */
+type Moving = Pick<Build, "status" | "createdAt" | "updatedAt"> & Partial<Pick<Build, "release">>;
+
+/** 314 GitHub had no Mac for this iPhone app, and it's back in the queue (lib/builds/mac-wait.ts). */
+export function waitsForMac(build: Pick<Build, "status"> & Partial<Pick<Build, "release">>): boolean {
+  return build.status === "queued" && Boolean(build.release?.macWait);
+}
+
+/** Since when a queued build waits: 314 since it last went back to the queue, when it did. */
+export function queuedSince(build: Moving): Date {
+  return waitsForMac(build) ? new Date(build.release!.macWait!.last) : build.createdAt;
+}
+
 /** True when a queued or building build stopped moving: it no longer blocks a new build. */
-export function isStalled(build: Pick<Build, "status" | "createdAt" | "updatedAt">, now: Date): boolean {
-  if (build.status === "queued") return now.getTime() - build.createdAt.getTime() > QUEUED_STALL_MS;
+export function isStalled(build: Moving, now: Date): boolean {
+  if (build.status === "queued") return now.getTime() - queuedSince(build).getTime() > QUEUED_STALL_MS;
   if (build.status === "building") return now.getTime() - build.updatedAt.getTime() > BUILDING_STALL_MS;
   return false;
 }
 
 /** Queued or building, and not stalled: the app's next build waits for it. */
-export function isInProgress(build: Pick<Build, "status" | "createdAt" | "updatedAt"> | null | undefined, now: Date): boolean {
+export function isInProgress(build: Moving | null | undefined, now: Date): boolean {
   return Boolean(build && (build.status === "queued" || build.status === "building") && !isStalled(build, now));
 }
+
+/** Whether the app's next build has to wait for this one: 314 not for an iPhone app waiting for a Mac, which makes room. */
+export function blocksNext(build: Moving | null | undefined, now: Date): boolean {
+  return isInProgress(build, now) && !waitsForMac(build!);
+}
+
+/** 314 One sentence for an iPhone app waiting for a Mac, in words app owners know. */
+export const WAITS_FOR_MAC = "The iPhone app is waiting for its turn to be built. It keeps trying by itself until it's done, so there's nothing you need to do; we email you then.";
 
 /** What a stalled build says once it's closed. */
 export const STALLED_MESSAGE = "This build stopped without finishing, so nothing was published. Start it again with Try again.";
@@ -41,12 +62,13 @@ export const BUILD_STATUS_LABEL: Record<BuildStatus, string> = {
 };
 
 /** One sentence under the label. */
-export function statusExplanation(build: Pick<Build, "status" | "createdAt" | "updatedAt">, now: Date): string {
+export function statusExplanation(build: Moving, now: Date): string {
   if (isStalled(build, now)) {
     return "This build is taking much longer than usual and has probably stopped. You can start it again; our team has been told.";
   }
   switch (build.status) {
     case "queued":
+      if (waitsForMac(build)) return WAITS_FOR_MAC;
       return "Your build is in the queue and starts within a few minutes. This page shows each step as it runs.";
     case "building":
       return "Your apps are being built and signed. It usually takes 15 to 45 minutes; we email you when it's done.";
@@ -166,8 +188,8 @@ export function buildOnly(build: Pick<Build, "release">): BuildPlatform | null {
  * 151 Whether the notice of an iPhone app GitHub had no Mac for offers
  * "iPhone only" on a ready build (the Android app was made): when a build
  * can start now and the app can have its iPhone app. A build of the iPhone
- * app alone that didn't finish has Try again, which makes it alone. Never
- * started by itself: only the owner's press.
+ * app alone that didn't finish has Try again, which makes it alone. 314 It also
+ * starts by itself within minutes (lib/builds/mac-wait.ts).
  */
 export function iphoneOnlyAgain(build: Pick<Build, "status" | "failure">, input: { canStart: boolean; iosAvailable: boolean }): boolean {
   return noMacRunner(build) && build.status === "ready" && input.canStart && input.iosAvailable;

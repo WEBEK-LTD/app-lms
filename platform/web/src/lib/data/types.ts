@@ -198,12 +198,16 @@ export interface BuildRelease {
   appReview?: AppReviewState | null;
   /** 138 The release of Yallapp's own app code it was made with (lib/builds/app-release.ts); missing: before 138. */
   appRelease?: number;
-  /** 138 Queued because Yallapp's own app changed, not by the owner. */
-  cause?: "app_release";
+  /** 138 Queued because Yallapp's own app changed, or 314 because GitHub had no Mac for the iPhone app of the build before; not by the owner. */
+  cause?: "app_release" | "no_mac";
   /** 138 The Yallapp release a rebuild of this one was last tried for, and when (it didn't queue). */
   appReleaseTried?: { release: number; at: string } | null;
   /** 142 Only this platform's app, when the owner started it alone (Builds › Android only / iPhone only); missing: both. */
   only?: BuildPlatform;
+  /** 314 GitHub had no Mac for this iPhone app: how many times, since when, and when it last went back to the queue (lib/builds/mac-wait.ts). */
+  macWait?: { times: number; since: string; last: string } | null;
+  /** 314 When queueing this build's iPhone app again was last refused. */
+  macWaitTried?: string | null;
   /** 202 When the daily job removed its folder from the files host (its `artifacts` are then empty: lib/builds/retention.ts); missing: its files are as reported. */
   filesRemovedAt?: string | null;
 }
@@ -1152,7 +1156,7 @@ export type BuildHead = Pick<Build, "id" | "appId" | "number" | "versionName" | 
  * 87.2 docs/api/pipeline.yaml FailureCode. 151 The iPhone app's: a bundle ID
  * another Apple account has, the account's distribution certificates all
  * used, no app in App Store Connect yet, and `ios_no_mac_runner`: GitHub had
- * no Mac for the iOS job (our side, not the app's; nothing retries it).
+ * no Mac for the iOS job (our side, not the app's; 314 asked for again by itself).
  */
 export const FAILURE_CODES = [
   "icon",
@@ -7157,6 +7161,42 @@ export interface AccountDeletionClose {
   teamNote: string | null;
 }
 
+// 316 The files of an app that leave Yallapp only on a request our team approves
+/** The Android upload key and the iPhone app's file: asked for, never a plain download. */
+export type FileRequestKind = Extract<ArtifactKind, "keystore" | "ipa">;
+export type FileRequestStatus = "pending" | "approved" | "rejected";
+
+/** 316 A client's request for one of its app's files (lib/builds/file-requests.ts). */
+export interface FileRequest {
+  id: string;
+  /** The account that asked: an approval doesn't follow an app moved to another account. */
+  clientId: string;
+  appId: string;
+  /** The app's own file, or its couriers', vendors' or staff's app's. */
+  variant: BuildVariant;
+  kind: FileRequestKind;
+  status: FileRequestStatus;
+  /** What the client needs it for, if they said. */
+  note: string | null;
+  /** The email of the person who asked, and their dashboard language: the answer goes to them. */
+  askedBy: string;
+  askedName: string;
+  lang: string;
+  askedAt: Date;
+  answeredAt: Date | null;
+  /** Our team member's email. */
+  answeredBy: string | null;
+  /** What our team tells the client with the answer. */
+  answer: string | null;
+  /** Approved: the file can be downloaded until then. */
+  openUntil: Date | null;
+  /** The last time it was downloaded, and how often. */
+  downloadedAt: Date | null;
+  downloads: number;
+}
+
+export type FileRequestAnswer = Pick<FileRequest, "answeredBy" | "answer" | "openUntil"> & { status: Exclude<FileRequestStatus, "pending">; answeredAt: Date };
+
 // 70 Two-step sign-in and sessions kept on the server
 
 /** 70 A website session: the SHA-256 of the random ID in the session cookie. */
@@ -7432,6 +7472,8 @@ export type TeamAlertKind =
   | "build_waiting"
   | "build_stalled"
   | "build_no_mac"
+  // 316 A client asks for the Android upload key or the iPhone app's file.
+  | "file_request"
   | "job_missing"
   | "job_failed"
   | "crash_spike"

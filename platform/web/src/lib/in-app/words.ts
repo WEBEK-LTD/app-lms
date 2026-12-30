@@ -17,6 +17,7 @@ const WORDS: readonly (readonly [string, string, string])[] = [
   ["Contracts", "العقود", "Sözleşmeler"],
   ["Calls", "المكالمات", "Görüşmeler"],
   ["Build queue", "طابور النسخ", "Derleme sırası"],
+  ["File requests", "طلبات الملفات", "Dosya talepleri"],
   ["Crashes", "الأعطال", "Çökmeler"],
   ["Custom apps", "التطبيقات الخاصة", "Özel uygulamalar"],
   ["Agencies", "الوكالات", "Ajanslar"],

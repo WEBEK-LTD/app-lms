@@ -228,7 +228,9 @@ test("the pipeline reads the config and the client starts a new build", async ({
   expect(Math.abs(expires - (Math.floor(Date.now() / 1000) + 15 * 60))).toBeLessThan(120);
   expect(match![2]).toBe(createHmac("sha256", E2E.filesSigningSecret).update(`/test/app.apk?expires=${expires}`).digest("hex"));
   expect((await request.get(button, { maxRedirects: 0 })).headers()["location"]).toMatch(/\/sign-in$/);
-  await expect(page.getByRole("button", { name: "Download Android upload key (keep it safe)" })).toBeDisabled();
+  // 316 The upload key isn't among the files: it's asked for, once a build made it.
+  await expect(page.locator('[data-file="keystore"]')).toHaveCount(0);
+  await expect(page.locator("[data-file-requests]")).toHaveCount(0);
   await expect(page.getByRole("textbox", { name: "App version" })).toHaveValue("1.0.1");
   // 102 Builds wait for the account the store reviewers sign in with.
   const reviewCheck = page.locator('[data-check="review"]');

@@ -268,6 +268,7 @@ import type { PaymentRefund, RefundKind } from "./types";
 import type { OwnerDevice, OwnerDevicePatch, OwnerPushSounds, OwnerSessionRow } from "./types";
 import type { TeamActivity, TeamInvitation, TeamInvitationPatch, TeamMember, TeamMemberRow } from "./types";
 import type { AccountDeletionClose, AccountDeletionRequest, AccountDeletionStatus } from "./types";
+import type { FileRequest, FileRequestAnswer, FileRequestStatus } from "./types";
 import type { CouponClaimLimits, UserSession, UserTwoFactor } from "./types";
 import type { BookingAppointmentMove, PaidTotals, ScheduledNotification, ScheduledNotificationPatch, ScheduledNotificationStatus } from "./types";
 import type { CampaignSend, HostedCart, HostedOrderWatch, NotificationCampaign, NotificationCampaignPatch, NotificationCampaignStatus } from "./types";
@@ -1349,6 +1350,17 @@ export class MysqlStore implements DataStore {
         .where(lte(placed.place, limit))
         .orderBy(desc(b.number));
     });
+  }
+
+  async listAppsWithoutMac(since: Date): Promise<string[]> {
+    const b = schema.builds;
+    const rows = await this.run((db) =>
+      db
+        .selectDistinct({ appId: b.appId })
+        .from(b)
+        .where(and(inArray(b.status, ["ready", "failed"]), gte(b.createdAt, since), sql`${b.failure} like ${'%"code":"ios_no_mac_runner"%'}`)),
+    );
+    return rows.map((row) => row.appId);
   }
 
   async listBuilds(input: { status?: BuildStatus; limit: number; newestFirst?: boolean }): Promise<Build[]> {
@@ -11202,6 +11214,67 @@ export class MysqlStore implements DataStore {
     return result.affectedRows === 1;
   }
 
+  // 316 Requests for an app's upload key or iPhone file
+
+  async createFileRequest(request: FileRequest): Promise<boolean> {
+    // `open_key` is unique: a second waiting request for the same file is refused by the database.
+    const openKey = request.status === "pending" ? `${request.appId}:${request.variant}:${request.kind}` : null;
+    try {
+      await this.run((db) => db.insert(schema.fileRequests).values({ ...request, openKey }));
+      return true;
+    } catch (error) {
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+  }
+
+  async getFileRequest(id: string): Promise<FileRequest | null> {
+    const t = schema.fileRequests;
+    const [row] = await this.run((db) => db.select().from(t).where(eq(t.id, id)).limit(1));
+    return row ? toFileRequest(row) : null;
+  }
+
+  async listAppFileRequests(appId: string, limit: number): Promise<FileRequest[]> {
+    const t = schema.fileRequests;
+    const rows = await this.run((db) => db.select().from(t).where(eq(t.appId, appId)).orderBy(desc(t.askedAt), desc(t.id)).limit(limit));
+    return rows.map(toFileRequest);
+  }
+
+  async listFileRequests(statuses: FileRequestStatus[], limit: number): Promise<FileRequest[]> {
+    const t = schema.fileRequests;
+    const rows = await this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(statuses.length ? inArray(t.status, statuses) : undefined)
+        .orderBy(desc(t.askedAt), desc(t.id))
+        .limit(limit),
+    );
+    return rows.map(toFileRequest);
+  }
+
+  async countFileRequests(status: FileRequestStatus): Promise<number> {
+    const t = schema.fileRequests;
+    const [row] = await this.run((db) => db.select({ n: count() }).from(t).where(eq(t.status, status)));
+    return Number(row?.n ?? 0);
+  }
+
+  async answerFileRequest(id: string, answer: FileRequestAnswer): Promise<boolean> {
+    const t = schema.fileRequests;
+    const [result] = await this.run((db) =>
+      db
+        .update(t)
+        .set({ ...answer, openKey: null })
+        .where(and(eq(t.id, id), eq(t.status, "pending"))),
+    );
+    return result.affectedRows === 1;
+  }
+
+  async countFileRequestDownload(id: string, at: Date): Promise<void> {
+    const t = schema.fileRequests;
+    await this.run((db) => db.update(t).set({ downloadedAt: at, downloads: sql`${t.downloads} + 1` }).where(eq(t.id, id)));
+  }
+
   // 70 Sessions kept on the server, and two-step sign-in
 
   async createUserSession(session: UserSession): Promise<void> {
@@ -15018,6 +15091,10 @@ function toAppDeletion(row: typeof schema.appDeletions.$inferSelect): AppDeletio
     closedBy: row.closedBy,
     pendingBuilds: row.pendingBuilds ?? [],
   };
+}
+
+function toFileRequest({ openKey: _, ...row }: typeof schema.fileRequests.$inferSelect): FileRequest {
+  return row;
 }
 
 function toAccountDeletion(row: typeof schema.accountDeletionRequests.$inferSelect): AccountDeletionRequest {
