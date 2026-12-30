@@ -12,8 +12,11 @@ Confirm, decline, move or cancel appointments, and mark them done or no-show.
 AT THE DOOR
 Scan tickets with the camera or type their code: each ticket lets one person in, once. Gyms check members in by their code or by name.
 
-DONATIONS AND CATALOG
-Follow donations and each campaign's total. Change prices, stock and what's sold out, publish courses and articles, and add lessons.
+YOUR APP'S CONTENT
+Add, edit and delete what your app shows, with photos from your phone: products, menus, courses, articles, services, homes, cars, events, campaigns and more. Open any of them in full with its link, change prices, stock and what's sold out, add lessons, and follow each campaign's donations.
+
+SETTINGS
+The pages of your dashboard open inside the app, as your role allows.
 
 MEDIA
 Upload pictures and videos from your camera or gallery to your app's Media, with pause and resume.
@@ -26,6 +29,9 @@ Send a notification to everyone who uses your app, now or later, and see how it 
 
 STATS
 Users, app opens, sales, retention, platforms, countries and screens for the last 7, 30 or 90 days or the dates you choose.
+
+ON A BIGGER SCREEN
+Turn your tablet sideways: a side bar, and the list beside the entry you opened.
 
 AND MORE
 Try your app in a preview, follow its builds and store publishing, invite your team with the access each person needs, and get alerts for new orders, bookings and messages.

@@ -6553,3 +6553,15 @@ Found on 30 December while Yallapp Business got the dashboard's pages (315), eac
 | [x] | 317.8 A payment, an order or any other write the database undid because two servers waited for each other (a deadlock) is run again, up to five times; a donation confirmed by six servers at once failed 15 times in 400 before, none after | `phase284-db-connect.test.ts`, `donations-mysql.test.ts` |
 | [x] | 317.9 The account and the app the dashboard works on change on a click only: the agency's panel open in one tab read "Your own apps" ahead, and the client's dashboard open in another went back to the agency's own account; a build's link in the notifications changed the app the same way | `phase317-prefetch.test.ts`, `agencies.spec.ts` (failed without it) |
 | [x] | 317.10 "Build pipeline (asks for builds) hasn't run" told the team of a fault when GitHub's hourly schedule had only slept (6 to 8 hours between two runs on 29 and 30 December): the platform starts the pipeline itself after 3 quiet hours, so the alert comes only when its runs never reach the platform | `phase140-pipeline.test.ts` |
+
+## Phase 318: Yallapp Business 1.0.10, sent for review
+
+The owner (30 December), once 1.0.9 was on both stores: "ابعت 1.0.10 للمراجعة
+على جوجل وابل". It holds phase 315.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 318.1 The version 1.0.10 and its texts for both stores: the app's content from the phone, the settings inside the app, the sideways screens, and the watch on the App Store alone (Wear OS isn't turned on in Play Console) | `test_business_store.py` |
+| [x] | 318.2 The Apple Watch's pictures in three languages; App Review's notes say what is new in 1.0.10 | `test_business_store.py` |
+| [ ] | 318.3 TestFlight, with the watch app inside, then App Review; released by hand once Apple approves it | the runs |
+| [ ] | 318.4 Google Play: internal testing (from `main`), then production | the runs |
