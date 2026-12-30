@@ -5,6 +5,7 @@ import { CONTRACT_APP_DAYS, inAppState, readContractPdfLink } from "@/lib/contra
 import { remindContracts } from "@/lib/contracts/remind";
 import { cancelContract } from "@/lib/contracts/service";
 import { hashPassword } from "@/lib/auth/password";
+import { newId } from "@/lib/crypto/tokens";
 import { handleOwner } from "@/lib/owner/service";
 import { MemoryStaffStore } from "@/lib/staff/store/memory";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
@@ -83,11 +84,15 @@ beforeEach(async () => {
   now = NOW;
   phone = await phoneWith({ appType: "store", connector: { kind: "catalog" }, appName: "Kaya" });
   await world.store.setPlatformSetting("contractParty", PARTY as never, "test", NOW);
+  // 317.13 The day the team has to mark who needs none is over.
+  await world.store.setPlatformSetting("contractsStart", { at: new Date(NOW.getTime() - DAY).toISOString() }, "test", NOW);
 });
 const pay = () => recordBankTransfer({ store: world.store, now, encryptionKey: KEY }, { client: phone.client, app: phone.app, plan: "pro", months: 12, amountCents: 50_000, currency: "USD", reference: "REF-1", recordedBy: "team@yallapp.test" });
 
 describe("315 the contract in the app", () => {
-  it("asks nothing of an account without a paid plan", async () => {
+  it("asks nothing of an account without a plan running", async () => {
+    const [license] = await world.store.listLicensesByClient(phone.client.id);
+    await world.store.updateLicense(license!.id, { expiresAt: new Date(NOW.getTime() - DAY) }, NOW);
     expect((await ask("GET", "contract")).body).toEqual({ to_sign: null, signed: [] });
     expect(await world.store.listContracts({})).toEqual([]);
   });
@@ -104,6 +109,20 @@ describe("315 the contract in the app", () => {
     expect((await ask("GET", "contract", undefined, last)).body.to_sign.overdue).toBe(true);
     expect(inAppState((await world.store.listContracts({}))[0]!, now)).toBe("late");
     expect(await world.store.listContracts({})).toHaveLength(1);
+  });
+
+  it("asks nothing in the first day, nor of an account that needs none or of an agency's client", async () => {
+    await pay();
+    await world.store.setPlatformSetting("contractsStart", { at: NOW.toISOString() }, "test", NOW);
+    expect((await ask("GET", "contract")).body.to_sign).toBeNull();
+    expect(await world.store.listContracts({})).toEqual([]);
+    const next = await later(1);
+    expect((await ask("GET", "contract", undefined, next)).body.to_sign).not.toBeNull();
+    await world.store.updateClient(phone.client.id, { agencyId: newId() }, now);
+    const token = await later(8);
+    expect((await ask("GET", "contract", undefined, token)).body.to_sign).toBeNull();
+    await world.store.updateClient(phone.client.id, { agencyId: null, contractChoice: "not_needed" }, now);
+    expect((await ask("GET", "contract", undefined, token)).body.to_sign).toBeNull();
   });
 
   it("signs with the emailed code, and keeps the signed copy to open", async () => {

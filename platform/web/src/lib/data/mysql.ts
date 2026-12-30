@@ -10348,7 +10348,7 @@ export class MysqlStore implements DataStore {
     );
   }
 
-  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note" | "appShownAt">>): Promise<void> {
+  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note" | "appShownAt" | "autoClientId">>): Promise<void> {
     if (!Object.keys(patch).length) return;
     const c = schema.contracts;
     await this.run((db) => db.update(c).set(patch).where(eq(c.id, id)));

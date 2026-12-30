@@ -4428,5 +4428,10 @@ Where the documentation lives, for whoever brings it up to date next:
   of the plan and of buying away.
 - **The contract in the app** (`lib/contracts/in-app.ts`):
   `contracts.app_shown_at` starts the week and is cleared by the signature.
+  Everyone with a plan running gets one by itself (`lib/contracts/auto.ts`):
+  the setting `contractsStart` keeps when Yallapp's details were first there,
+  the queue sends a day after it, and `clients.contract_choice`
+  (`not_needed`) keeps an account out, as `signsWithYallapp` does an agency's
+  client and the demo account.
 - **The watch** (`lib/owner/watch.ts`): a token of its own (`yh1.`), its orders
   read and moved by the phone's handlers.

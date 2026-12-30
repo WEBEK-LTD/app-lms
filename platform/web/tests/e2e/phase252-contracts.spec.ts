@@ -88,7 +88,9 @@ test("a client signs up, and the team saves Yallapp's details and makes a draft 
 
   await admin.goto("/admin/contracts");
   await expect(admin.getByRole("heading", { name: "Contracts", level: 1 })).toBeVisible();
-  await expect(admin.getByText("Read Yallapp's details below, which start with the company's, and save them before sending a contract.")).toBeVisible();
+  // 317.13 First on the page until they are saved: everyone's contract waits for them.
+  await expect(admin.getByText("Save these once, and every subscriber gets their contract by itself.")).toBeVisible();
+  await expect(admin.getByRole("button", { name: "Send to everyone now" })).toHaveCount(0);
   const party = admin.getByRole("form", { name: "Yallapp's contract details" });
   // 292 The company that runs Yallapp, until the team saves the details.
   await expect(party.getByLabel("Legal name")).toHaveValue(LEGAL_COMPANY.name);
@@ -108,8 +110,10 @@ test("a client signs up, and the team saves Yallapp's details and makes a draft 
 
   await admin.goto("/admin/contracts/new");
   const form = admin.getByRole("form", { name: "New contract" });
-  await form.getByLabel("A client's account on Yallapp").check();
-  await form.getByLabel("Client ID or the owner's email").fill(client.email);
+  // 317.13 The client is chosen from the list, never typed.
+  await expect(form.getByLabel("A client on Yallapp")).toBeChecked();
+  await form.getByLabel("Client", { exact: true }).fill(client.email);
+  await form.getByRole("list", { name: "Clients" }).getByRole("button", { name: client.name }).click();
   await expect(form.getByLabel("Template")).toContainText("Service agreement (English, version 1)");
   await expect(form.getByLabel("Template")).not.toContainText("Draft, have a lawyer review");
   await form.getByLabel("Client company").fill("Nour Academy Ltd");

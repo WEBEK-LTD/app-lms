@@ -113,6 +113,8 @@ export interface Client {
   teamNote?: string | null;
   /** 92 The agency the client came through, whose people work on its account; null or missing: Yallapp's own client. */
   agencyId?: string | null;
+  /** 317.13 "not_needed": the team said this account has no contract to sign (a free or a test account); null or missing: as everyone (lib/contracts/auto.ts). */
+  contractChoice?: "not_needed" | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -7240,6 +7242,8 @@ export interface PlatformSettingValues {
 export interface PlatformSettingValues {
   /** 252 Yallapp's name, registration, address and email on its contracts (Admin › Contracts); unset until the team saves them. */
   contractParty: ContractPartySetting;
+  /** 317.13 Since when contracts go by themselves (ISO): the first time Yallapp's details were there to use (lib/contracts/auto.ts `contractsStart`). */
+  contractsStart: { at: string };
 }
 
 /** 70 The limits a coupon's use is claimed against (lib/billing/coupons.ts). */

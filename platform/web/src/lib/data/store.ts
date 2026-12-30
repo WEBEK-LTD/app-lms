@@ -378,7 +378,7 @@ export type HostedDevicePatch = Partial<Pick<HostedDevice, "platform" | "name" |
 export type ClaimResult = { ok: true; activation: Activation } | { ok: false; existing: Activation };
 
 export type UserPatch = Partial<Pick<User, "name" | "passwordHash" | "sessionVersion" | "lastSignInAt" | "language" | "emailVerifiedAt">>;
-export type ClientPatch = Partial<Pick<Client, "whatsapp" | "siteUrl" | "status" | "paymentNote" | "activatedAt" | "country" | "accountManagerId" | "teamNote" | "agencyId">>;
+export type ClientPatch = Partial<Pick<Client, "whatsapp" | "siteUrl" | "status" | "paymentNote" | "activatedAt" | "country" | "accountManagerId" | "teamNote" | "agencyId" | "contractChoice">>;
 export type LicensePatch = Partial<Pick<License, "plan" | "expiresAt" | "keyHash" | "keyEncrypted" | "keyLast4" | "nextPlan" | "nextPlanAt">>;
 /** 291.12 A license as it was read: a change worked out from it is written only while these are still so. */
 export type LicenseRead = Pick<License, "id" | "plan" | "expiresAt" | "nextPlan" | "nextPlanAt">;
@@ -2353,7 +2353,7 @@ export interface DataStore {
   /** Newest change first; at most `limit` (default 500). */
   listContracts(filter: ContractFilter): Promise<Contract[]>;
   /** The contract's state as the lists show it. */
-  updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note" | "appShownAt">>): Promise<void>;
+  updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note" | "appShownAt" | "autoClientId">>): Promise<void>;
   /** Oldest first. */
   listContractVersions(contractId: string): Promise<ContractVersion[]>;
   getContractVersion(id: string): Promise<ContractVersion | null>;

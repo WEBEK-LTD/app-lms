@@ -1,6 +1,7 @@
 "use server";
 
-import { afterPaidForContract } from "@/lib/contracts/auto-env";
+import { setContractNeeded } from "@/lib/contracts/auto";
+import { afterPaidForContract, contractDeps } from "@/lib/contracts/auto-env";
 import { releaseFileBase } from "@/lib/license/service";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -111,7 +112,10 @@ export async function activateClientAction(_: FormState, formData: FormData): Pr
   );
   // 291 Arranged with our team: the app's plan subscription, if any, stops renewing (its paid period still runs), so it isn't charged as well.
   const renewals = await stopReplacedPlanRenewals({ store, now, encryptionKey: encryptionKey(), urls: paymentApiUrls() }, { clientId: client.id, appId: outcome.app?.id ?? null });
-  // 254 A plan the team activated by hand: the automatic contract follows when the account has paid for it.
+  // 317.13 "Send them the contract to sign", asked where the account hasn't paid on the platform: unticked, a free or a test account.
+  const contract = formData.get("contractAsked") === "yes" ? formData.get("contract") === "yes" : null;
+  if (contract !== null) await setContractNeeded(contractDeps(store, now), client.id, contract, admin.email);
+  // 254 A plan the team activated by hand: the account's automatic contract follows.
   await afterPaidForContract(store, client.id);
   const planLabel = (await getPlans(store))[parsed.data.plan].name;
   const until = formatDate(activeUntil);
@@ -121,7 +125,7 @@ export async function activateClientAction(_: FormState, formData: FormData): Pr
     action: activated ? "client.activate" : "client.renew",
     target: app ? { type: "app", id: app.id } : { type: "client", id: client.id },
     clientId: client.id,
-    summary: `${activated ? "Activated" : "Saved"} ${user?.name ?? "the client"} on ${planLabel} until ${until}${parsed.data.paymentNote ? ` (${parsed.data.paymentNote})` : ""}${onApp(app)}${renewals.stopped.length ? `; stopped its renewal on its own (${renewals.stopped.length})` : ""}${renewals.failed.length ? `; its renewal on its own couldn't be stopped at ${renewals.failed.map((f) => f.subscription.provider === "stripe" ? "Stripe" : "PayPal").join(", ")}: stop it there` : ""}`,
+    summary: `${activated ? "Activated" : "Saved"} ${user?.name ?? "the client"} on ${planLabel} until ${until}${parsed.data.paymentNote ? ` (${parsed.data.paymentNote})` : ""}${onApp(app)}${renewals.stopped.length ? `; stopped its renewal on its own (${renewals.stopped.length})` : ""}${renewals.failed.length ? `; its renewal on its own couldn't be stopped at ${renewals.failed.map((f) => f.subscription.provider === "stripe" ? "Stripe" : "PayPal").join(", ")}: stop it there` : ""}${contract === false ? "; no contract needed" : ""}`,
     before: { status: client.status, plan: before?.plan ?? null, expiresAt: before?.expiresAt ?? null },
     after: { status: "active", plan: parsed.data.plan, expiresAt: activeUntil },
   });

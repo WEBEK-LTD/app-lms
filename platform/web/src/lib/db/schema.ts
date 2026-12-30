@@ -338,6 +338,8 @@ export const clients = mysqlTable(
     teamNote: text("team_note"),
     // 92 The agency the client came through; null: Yallapp's own client.
     agencyId: id("agency_id").references((): AnyMySqlColumn => agencies.id, { onDelete: "set null" }),
+    // 317.13 The account has no contract to sign (a free or a test account), as the team said; null: as everyone.
+    contractChoice: varchar("contract_choice", { length: 12 }).$type<"not_needed">(),
     createdAt: time("created_at").notNull(),
     updatedAt: time("updated_at").notNull(),
   },

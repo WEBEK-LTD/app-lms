@@ -5,7 +5,9 @@ import { changeContractAction, createContractAction, saveContractPartyAction, sa
 import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
+import type { ContractClient } from "@/lib/contracts/clients";
 import { keepChoice } from "@/lib/keep-choice";
+import { ClientPicker } from "./client-picker";
 
 const area = "min-h-[96px] w-full rounded-[10px] border border-line-strong bg-white px-3 py-2 text-sm leading-relaxed";
 const select = "h-10 w-full rounded-[10px] border border-line-strong bg-white px-2 text-sm";
@@ -103,11 +105,18 @@ function TemplateSelect({ templates, value, error }: { templates: TemplateChoice
   );
 }
 
-/** 252 A new contract: for a client's account, or a company and an email not on Yallapp yet. */
-export function NewContractForm({ templates, account }: { templates: TemplateChoice[]; account: string }) {
+/**
+ * 252 A new contract: for a client chosen from the list, or a company and
+ * an email not on Yallapp yet. 317.13 A client with a plan has the automatic
+ * one: only a note is added to it.
+ */
+export function NewContractForm({ templates, client }: { templates: TemplateChoice[]; client: ContractClient | null }) {
   const [state, action] = useActionState(createContractAction, initialFormState);
   const v = state.values ?? {};
-  const [who, setWho] = useState(v.who ?? (account ? "account" : "company"));
+  const [who, setWho] = useState(v.who ?? "account");
+  // Kept here, outside the form that starts again with each answer.
+  const [chosen, setChosen] = useState(client);
+  const theirs = who === "account" && chosen?.subscriber === true;
   return (
     <form key={JSON.stringify(v)} action={action} noValidate className="flex flex-col gap-4" aria-label="New contract">
       <FormMessage message={state.message} ok={state.ok} />
@@ -115,37 +124,43 @@ export function NewContractForm({ templates, account }: { templates: TemplateCho
         <legend className="mb-1 text-sm font-semibold">Who it is for</legend>
         <label className="flex items-center gap-2 text-sm">
           <input type="radio" name="who" value="account" checked={who === "account"} ref={keepChoice} onChange={() => setWho("account")} className="h-4 w-4" />
-          A client&apos;s account on Yallapp
+          A client on Yallapp
         </label>
         <label className="flex items-center gap-2 text-sm">
           <input type="radio" name="who" value="company" checked={who === "company"} ref={keepChoice} onChange={() => setWho("company")} className="h-4 w-4" />
-          A company not on Yallapp yet (a company and an email)
+          A company not on Yallapp yet
         </label>
       </fieldset>
-      <div className="grid gap-3.5 sm:grid-cols-2">
-        {who === "account" ? <Field label="Client ID or the owner's email" name="account" defaultValue={v.account ?? account} error={state.errors?.account} small /> : null}
-        <Field
-          label="Email the contract goes to"
-          name="email"
-          type="email"
-          defaultValue={v.email ?? ""}
-          error={state.errors?.email}
-          hint={who === "account" ? "Empty: the account owner's email. The signer confirms it with a code." : "The signer confirms it with a code."}
-          small
-        />
-      </div>
-      <p className="m-0 rounded-xl bg-ivory px-4 py-3 text-[13px]">
-        An account with a paid subscription (or a subscriber&apos;s email) gets its automatic contract, made from its services and sent at once: the template and the fields below aren&apos;t used, only the note.
-      </p>
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="f-note" className="text-sm font-semibold">
-          Note for a subscriber&apos;s contract (optional)
-        </label>
-        <textarea id="f-note" name="note" maxLength={1000} defaultValue={v.note ?? ""} className={area} />
-      </div>
-      <TemplateSelect templates={templates} value={v.template ?? templates[0]?.id ?? ""} error={state.errors?.template} />
-      <ContractFields values={v} errors={state.errors} />
-      <SubmitButton className="h-10 w-fit px-5">Create the draft</SubmitButton>
+      {who === "account" ? <ClientPicker chosen={chosen} onChoose={setChosen} error={state.errors?.account} /> : null}
+      {theirs ? (
+        <>
+          <p className="m-0 rounded-xl bg-ivory px-4 py-3 text-[13px]">
+            This client has a plan: their contract is made from what they have with us, and goes to their email and to Yallapp Business. Here you can only add a note to it, and send it now.
+          </p>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="f-note" className="text-sm font-semibold">
+              Note on their contract (optional)
+            </label>
+            <textarea id="f-note" name="note" maxLength={1000} defaultValue={v.note ?? ""} className={area} />
+          </div>
+          <SubmitButton className="h-10 w-fit px-5">Send their contract</SubmitButton>
+        </>
+      ) : (
+        <>
+          <Field
+            label={who === "account" ? "Email the contract goes to (optional)" : "Email the contract goes to"}
+            name="email"
+            type="email"
+            defaultValue={v.email ?? ""}
+            error={state.errors?.email}
+            hint={who === "account" ? "Empty: the client's own email. The signer confirms it with a code." : "The signer confirms it with a code."}
+            small
+          />
+          <TemplateSelect templates={templates} value={v.template ?? templates[0]?.id ?? ""} error={state.errors?.template} />
+          <ContractFields values={v} errors={state.errors} />
+          <SubmitButton className="h-10 w-fit px-5">Create the draft</SubmitButton>
+        </>
+      )}
     </form>
   );
 }

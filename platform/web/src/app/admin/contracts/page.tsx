@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "@/app/admin/link";
-import { retryContractSyncAction, sendToCurrentSubscribersAction } from "@/app/actions/admin-contracts";
+import { retryContractSyncAction, sendToCurrentSubscribersAction, setContractNeededAction } from "@/app/actions/admin-contracts";
 import { Icon } from "@/components/icon";
 import { ConfirmSubmit } from "@/components/studio-market/confirm";
+import { accountsForContracts, CONTRACTS_WAIT_HOURS, everyoneFrom } from "@/lib/contracts/auto";
 import { CONTRACT_APP_DAYS, contractRows, type ContractRowState } from "@/lib/contracts/in-app";
 import { contractTime } from "@/lib/contracts/pdf";
 import { ReadOnly } from "@/components/read-only";
@@ -10,10 +11,12 @@ import { Badge, btn, formatDate } from "@/components/ui";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { LEGAL_COMPANY } from "@/lib/company";
-import { NOT_SIGNED, partyReady, yallappParty } from "@/lib/contracts/service";
+import { CONTRACT_REFUSALS, NOT_SIGNED, partyReady, yallappParty } from "@/lib/contracts/service";
 import { CONTRACT_STATUSES, type ContractStatus } from "@/lib/contracts/types";
 import { getStore } from "@/lib/data";
+import { getPlans } from "@/lib/settings/platform";
 import { ContractPartyForm } from "./forms";
+import { NeededButton, WaitingRow } from "./waiting";
 import { LANG_NAME, STATUS_LABEL, STATUS_TONE } from "./labels";
 import { AdminTitle } from "@/app/admin/title";
 import { EmptyRow, tabClass, tabsBox } from "@/app/admin/kit";
@@ -24,7 +27,7 @@ const RETRIED: Record<string, string> = {
   created: "Done: the contract was made and sent.",
   new_version: "Done: a new version was made and sent.",
   unchanged: "Done: the contract already matches the account's services.",
-  no_subscription: "The account has no paid plan now: there is nothing to make.",
+  no_subscription: "The account has no plan now, or needs no contract: there is nothing to make.",
   cancelled: "The account's contract was cancelled: nothing was made.",
   failed: "It failed again. The error is below.",
 };
@@ -37,7 +40,7 @@ const IN_APP: readonly { id: ContractRowState; label: string; text: string; tone
   { id: "late", label: "Late", text: "The week is over: Yallapp Business opens only to the contract.", tone: "danger" },
   { id: "shown", label: "In their week", text: "They saw it in Yallapp Business and can still use the app.", tone: "warn" },
   { id: "not_shown", label: "Not seen yet", text: "Sent; they haven't opened Yallapp Business since.", tone: "neutral" },
-  { id: "no_contract", label: "No contract yet", text: "Subscribers from before: theirs is made when they open Yallapp Business.", tone: "neutral" },
+  { id: "no_contract", label: "No contract yet", text: "They have a plan and get theirs by themselves: see above when.", tone: "neutral" },
   { id: "signed", label: "Signed", text: "Agreed and signed.", tone: "success" },
 ];
 
@@ -56,13 +59,16 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
   const filter = typeof query.status === "string" && FILTERS.some((f) => f.id === query.status) ? query.status : "all";
   const store = await getStore();
   const now = new Date();
-  const [all, party, syncs, inApp] = await Promise.all([store.listContracts({ limit: 1000 }), yallappParty(store), store.listContractSyncs(), contractRows(store, now)]);
-  const waitingSubscribers = inApp.filter((r) => r.state === "no_contract");
+  const [all, party, syncs, { missing, notNeeded }, from] = await Promise.all([store.listContracts({ limit: 1000 }), yallappParty(store), store.listContractSyncs(), accountsForContracts(store, now), everyoneFrom(store, now)]);
+  const inApp = await contractRows(store, now, missing);
+  const ready = partyReady(party);
+  const plans = await getPlans(store);
   const seen = IN_APP.find((s) => s.id === query.app) ?? null;
   // 254 Automatic contracts that failed, with their account, for the team to retry.
   const failures = await Promise.all(
     syncs
-      .filter((s) => s.lastError)
+      // 317.13 Before the details are saved nothing is wrong with these: they go with everyone's.
+      .filter((s) => s.lastError && (ready || s.lastError !== CONTRACT_REFUSALS.no_party))
       .map(async (s) => {
         const client = await store.getClientById(s.clientId);
         const user = client ? await store.getUserById(client.userId) : null;
@@ -74,12 +80,30 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
   const count = (id: string) => (id === "all" ? all.length : id === "not_signed" ? all.filter((c) => NOT_SIGNED.includes(c.status)).length : all.filter((c) => c.status === id).length);
   const rows = filter === "all" ? all : filter === "not_signed" ? all.filter((c) => NOT_SIGNED.includes(c.status)) : all.filter((c) => c.status === (filter as ContractStatus));
   const manage = can(adminRole, "contracts.manage");
+  const hoursLeft = from ? Math.ceil((from.getTime() - now.getTime()) / 3_600_000) : 0;
+  // 317.13 First on the page until they are saved: everything waits for them.
+  const details = (
+    <ReadOnly when={!manage} what="change Yallapp's contract details">
+      <section aria-labelledby="h-party" className={`flex flex-col gap-4 rounded-2xl border bg-white p-5 sm:p-6 ${ready ? "border-line" : "border-midnight"}`}>
+        <div className="flex flex-col gap-1">
+          <h2 id="h-party" className="m-0 text-[19px] font-bold">
+            Yallapp&apos;s details
+          </h2>
+          <p className="m-0 text-[13px] text-muted">
+            {ready ? "Yallapp's side on every new contract and new version. Each version keeps the details it was sent with." : "Save these once, and every subscriber gets their contract by itself."}
+          </p>
+        </div>
+        {/* 292 Until the team saves its own, the form starts with the company's details; no contract is sent before they're saved. */}
+        <ContractPartyForm saved={party.name || party.registration || party.address ? party : { ...party, ...COMPANY_PARTY }} />
+      </section>
+    </ReadOnly>
+  );
   return (
     <>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1.5">
           <AdminTitle>Contracts</AdminTitle>
-          <span className="text-[15px] text-muted">Contracts between Yallapp and its clients: sent by email, confirmed with a code and signed online or in Yallapp Business. A client who hasn&apos;t signed {CONTRACT_APP_DAYS} days after seeing it there can open Yallapp Business only to sign it; their app, its customers and their payments never wait for it.</span>
+          <span className="text-[15px] text-muted">Contracts between Yallapp and its clients. Every subscriber gets theirs by itself: sent by email, confirmed with a code and signed online or in Yallapp Business. A client who hasn&apos;t signed {CONTRACT_APP_DAYS} days after seeing it there can open Yallapp Business only to sign it; their app, its customers and their payments never wait for it.</span>
         </div>
         {manage ? (
           <div className="flex flex-wrap gap-2">
@@ -95,12 +119,18 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
         ) : null}
       </div>
 
-      {!partyReady(party) ? (
-        <p role="status" className="m-0 rounded-xl bg-warn-bg px-4 py-3 text-sm font-semibold text-warn">
-          Read Yallapp&apos;s details below, which start with the company&apos;s, and save them before sending a contract. No contract goes out until then.
+      {ready ? null : details}
+
+      {query.saved === "first" && ready ? (
+        <p role="status" className="m-0 rounded-xl bg-success-bg px-4 py-3 text-sm font-semibold text-success">
+          Saved. New contracts and new versions use these details, and every subscriber below gets theirs by itself. Mark the accounts that need none before then.
         </p>
       ) : null}
-
+      {query.needed === "yes" || query.needed === "no" ? (
+        <p role="status" className="m-0 rounded-xl bg-ivory px-4 py-3 text-sm font-semibold">
+          {query.needed === "no" ? "Done: no contract goes to this account, and Yallapp Business never asks for one." : "Done: this account gets its contract by itself, like everyone."}
+        </p>
+      ) : null}
       {retried ? (
         <p role="status" className="m-0 rounded-xl bg-ivory px-4 py-3 text-sm font-semibold">
           {retried}
@@ -148,27 +178,55 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
         </section>
       ) : null}
 
-      {manage ? (
-        <section aria-labelledby="h-subscribers" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white p-5">
+      {/* 317.13 Who gets theirs by itself, and when. */}
+      <section aria-labelledby="h-subscribers" className="flex flex-col rounded-2xl border border-line bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line-soft px-5 py-4">
           <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1">
-            <h2 id="h-subscribers" className="m-0 text-[17px] font-bold">
-              Automatic contracts
+            <h2 id="h-subscribers" className="m-0 text-[19px] font-bold">
+              Subscribers who will get theirs ({missing.length})
             </h2>
             <p className="m-0 text-[13px] text-muted">
-              An account&apos;s first paid plan makes its contract from its services and sends it; a change to its services makes a new version to sign. Subscribers from before get theirs when they open Yallapp Business, or when you send it here.
+              {!ready
+                ? `Everyone here gets their contract by itself, by email and in Yallapp Business, ${CONTRACTS_WAIT_HOURS} hours after Yallapp's details are saved.`
+                : from && from.getTime() > now.getTime()
+                  ? `Everyone here gets their contract by itself in ${hoursLeft} ${hoursLeft === 1 ? "hour" : "hours"} (${contractTime(from)}), by email and in Yallapp Business.`
+                  : "A new subscriber gets theirs by itself, by email and in Yallapp Business. Anyone here gets it within a day."}{" "}
+              {missing.length ? "Press “Not needed” for a free or a test account, like the one App Review signs in with." : ""}
             </p>
           </div>
-          <form action={sendToCurrentSubscribersAction}>
-            <ConfirmSubmit
-              confirm={`Send a contract to ${waitingSubscribers.length} current ${waitingSubscribers.length === 1 ? "subscriber" : "subscribers"} without one? Each gets an email to sign it.`}
-              className={`${btn.secondary} h-10 cursor-pointer text-sm`}
-            >
-              <Icon name="send" size={18} />
-              Send to current subscribers without a contract ({waitingSubscribers.length})
-            </ConfirmSubmit>
-          </form>
-        </section>
-      ) : null}
+          {manage && ready && missing.length ? (
+            <form action={sendToCurrentSubscribersAction}>
+              <ConfirmSubmit confirm={`Send ${missing.length === 1 ? "the contract to 1 subscriber" : `their contracts to ${missing.length} subscribers`} now? Each gets an email to sign it.`} className={`${btn.secondary} h-10 cursor-pointer text-sm`}>
+                <Icon name="send" size={18} />
+                Send to everyone now
+              </ConfirmSubmit>
+            </form>
+          ) : null}
+        </div>
+        {missing.length ? (
+          <ul className="m-0 max-h-[520px] list-none overflow-y-auto p-0" aria-label="Subscribers who will get theirs">
+            {missing.slice(0, 500).map((row) => (
+              <WaitingRow key={row.client.id} row={row} now={now} plans={plans}>
+                {manage ? <NeededButton clientId={row.client.id} needed={false} name={row.user.name} action={setContractNeededAction} /> : null}
+              </WaitingRow>
+            ))}
+          </ul>
+        ) : (
+          <EmptyRow icon="check_circle">Every subscriber has their contract.</EmptyRow>
+        )}
+        {notNeeded.length ? (
+          <details className="border-t border-line-soft">
+            <summary className="cursor-pointer px-5 py-3.5 text-sm font-semibold">Not needed ({notNeeded.length})</summary>
+            <ul className="m-0 list-none border-t border-line-soft p-0" aria-label="Not needed">
+              {notNeeded.slice(0, 500).map((row) => (
+                <WaitingRow key={row.client.id} row={row} now={now} plans={plans}>
+                  {manage ? <NeededButton clientId={row.client.id} needed name={row.user.name} action={setContractNeededAction} /> : null}
+                </WaitingRow>
+              ))}
+            </ul>
+          </details>
+        ) : null}
+      </section>
 
       {/* 315 Who agreed and who didn't, as Yallapp Business sees it. */}
       <section aria-labelledby="h-app" className="flex flex-col rounded-2xl border border-line bg-white">
@@ -260,18 +318,7 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
         )}
       </section>
 
-      <ReadOnly when={!manage} what="change Yallapp's contract details">
-        <section aria-labelledby="h-party" className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
-          <div className="flex flex-col gap-1">
-            <h2 id="h-party" className="m-0 text-[19px] font-bold">
-              Yallapp&apos;s details
-            </h2>
-            <p className="m-0 text-[13px] text-muted">Yallapp&apos;s side on every new contract and new version. Each version keeps the details it was sent with.</p>
-          </div>
-          {/* 292 Until the team saves its own, the form starts with the company's details; no contract is sent before they're saved. */}
-          <ContractPartyForm saved={party.name || party.registration || party.address ? party : { ...party, ...COMPANY_PARTY }} />
-        </section>
-      </ReadOnly>
+      {ready ? details : null}
     </>
   );
 }

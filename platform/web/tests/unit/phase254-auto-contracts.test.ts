@@ -3,9 +3,12 @@ import { newApp } from "@/lib/app/setup";
 import { registerClient } from "@/lib/auth/accounts";
 import { recordBankTransfer } from "@/lib/billing/bank-transfer";
 import { deletePayments, restorePayments } from "@/lib/billing/deleted-payments";
-import { processContractSync, requestContractSync, requestDailyContractChecks, runDueContractSyncs, sendToCurrentSubscribers, setAutoContractNote, subscribersWithoutContract } from "@/lib/contracts/auto";
+import { activateClient, suspendClient } from "@/lib/admin/clients";
+import { accountsForContracts, contractsStart, contractTick, processContractSync, requestContractSync, requestDailyContractChecks, runDueContractSyncs, sendToCurrentSubscribers, setAutoContractNote, setContractNeeded, startContracts, subscribersWithoutContract } from "@/lib/contracts/auto";
+import { clientForContract, clientsForContract } from "@/lib/contracts/clients";
+import { contractRows, showContract } from "@/lib/contracts/in-app";
 import { accountServices, servicesFields, servicesKey } from "@/lib/contracts/services";
-import { CONTRACT_REFUSALS, signingView, versionIntact, type ContractDeps, type Mail } from "@/lib/contracts/service";
+import { cancelContract, CONTRACT_REFUSALS, signingView, versionIntact, type ContractDeps, type Mail } from "@/lib/contracts/service";
 import { newId } from "@/lib/crypto/tokens";
 import { MemoryStore } from "@/lib/data/memory";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
@@ -15,8 +18,10 @@ import { KEY } from "./helpers";
  * 254 Automatic contracts for subscribers: made at the first paid plan from
  * the account's real services and sent at once; a new version when the
  * services change (not on a plain renewal), changes in a row making one;
- * one per account whatever retries; nothing on a deploy, the owner's button
- * for current subscribers; a failure kept for the team, never thrown.
+ * one per account whatever retries; a failure kept for the team, never
+ * thrown. 317.13 Everyone with a plan gets theirs by itself, a day after
+ * Yallapp's details are saved: paid on the platform or given by hand, since
+ * whenever; not an agency's client, the demo account, or "Not needed".
  */
 
 const T0 = new Date("2026-12-06T09:00:00Z");
@@ -213,22 +218,21 @@ describe("254 the automatic contract", () => {
     await setAutoContractNote(s.store, contract, "Onboarding call included");
     expect(await processContractSync(s.deps(), s.client.id, { force: true })).toBe("new_version");
     expect((await s.store.listContractVersions(contract.id))[1]!.body).toContain("Note: Onboarding call included");
-    const { cancelContract } = await import("@/lib/contracts/service");
     await cancelContract(s.deps(), contract.id, "a", "");
     await s.pay("pro", 12, 240_000);
     expect(await processContractSync(s.deps(), s.client.id)).toBe("cancelled");
   });
 
-  it("sends nothing on its own to current subscribers: the owner's button does, once", async () => {
+  it("sends everyone theirs at once with the owner's button, once each", async () => {
     process.env.CONTRACT_SYNC_DEBOUNCE_MINUTES = "0";
     const s = await setup();
     await s.party();
     // A subscriber from before: paid, and no contract (nothing asked for it).
     await s.pay("growth", 12, 120_000);
-    expect(await subscribersWithoutContract(s.store, T0)).toEqual([s.client.id]);
+    expect(await missing(s.store, T0)).toEqual([s.client.id]);
     expect(s.sent).toEqual([]);
     expect(await sendToCurrentSubscribers(s.deps())).toEqual({ requested: 1, done: 1 });
-    expect(await subscribersWithoutContract(s.store, T0)).toEqual([]);
+    expect(await missing(s.store, T0)).toEqual([]);
     expect(await sendToCurrentSubscribers(s.deps())).toEqual({ requested: 0, done: 0 });
     expect(s.sent.filter((m) => m.key === "contract_sent")).toHaveLength(1);
     // The daily job checks it against the account: nothing changed, nothing made.
@@ -236,5 +240,228 @@ describe("254 the automatic contract", () => {
     expect(await runDueContractSyncs(s.deps())).toMatchObject({ unchanged: 1 });
     const view = await signingView(s.store, "x".repeat(40));
     expect(view).toBeNull();
+  });
+});
+
+const missing = async (store: MemoryStore, now: Date) => (await subscribersWithoutContract(store, now)).map((row) => row.client.id);
+const DAY = 24 * 60;
+const who = { ip: "198.51.100.7", userAgent: "test" };
+
+describe("317.13 everyone with a plan gets theirs", () => {
+  type Setup = Awaited<ReturnType<typeof setup>>;
+  const until = new Date(T0.getTime() + 200 * 86_400_000);
+  /** Admin › Clients: a plan the team gives by hand (paid in cash or on WhatsApp). */
+  const give = (s: Setup, input: { appId?: string; plan?: "growth" | "pro"; at?: Date } = {}) =>
+    activateClient(s.store, { clientId: s.client.id, appId: input.appId ?? s.app.id, plan: input.plan ?? "growth", activeUntil: until, paymentNote: "Paid in cash" }, KEY, input.at ?? T0);
+  const made = (s: Setup) => s.store.getAutoContract(s.client.id);
+
+  it("counts a plan given by hand, without an amount, in the three languages", async () => {
+    for (const [lang, price, period] of [
+      ["en", "Nour App: as agreed with Yallapp and paid to it directly", "Nour App: until 2027-06-24"],
+      ["ar", "Nour App: حسب الاتفاق مع Yallapp، ويُدفع لها مباشرةً", "Nour App: حتى 2027-06-24"],
+      ["tr", "Nour App: Yallapp ile kararlaştırıldığı gibi, doğrudan Yallapp'e ödenir", "Nour App: 2027-06-24 tarihine kadar"],
+    ] as const) {
+      const s = await setup(lang);
+      await give(s);
+      const services = (await accountServices(s.store, s.client.id, T0))!;
+      expect(services.apps).toMatchObject([{ appName: "Nour App", plan: "growth", givenAt: T0 }]);
+      const fields = await servicesFields(s.store, services, null);
+      expect(fields.price).toBe(price);
+      expect(fields.period).toBe(period);
+    }
+  });
+
+  it("keeps the key of an account that paid as it was", async () => {
+    const s = await setup();
+    await s.pay("growth", 12, 120_000);
+    // The key made for the same services before this change: written out, so nothing changes it unseen.
+    const { createHash } = await import("node:crypto");
+    const before = createHash("sha256").update(JSON.stringify({ apps: [`${s.app.id}:growth:12`], addons: [], yalla: [], offer: null })).digest("hex");
+    expect(servicesKey((await accountServices(s.store, s.client.id, T0))!)).toBe(before);
+  });
+
+  it("goes by itself a day after the details are saved, not before, and once", async () => {
+    const s = await setup();
+    await give(s);
+    // Asked for before the details were there: it couldn't be sent, and it waits the day with everyone.
+    expect(await processContractSync(s.deps(), s.client.id)).toBe("failed");
+    expect(await requestDailyContractChecks(s.deps())).toBe(0);
+    await s.party();
+    await startContracts(s.deps());
+    s.at(DAY - 1);
+    await requestDailyContractChecks(s.deps());
+    expect(await runDueContractSyncs(s.deps())).toEqual({ created: 0, new_version: 0, unchanged: 0, no_subscription: 0, cancelled: 0, failed: 0 });
+    expect(await showContract(s.deps(), s.client, s.user, who)).toBeNull();
+    expect((await contractRows(s.store, T0)).map((r) => r.state)).toEqual(["no_contract"]);
+    s.at(DAY);
+    expect(await runDueContractSyncs(s.deps())).toMatchObject({ created: 1 });
+    const contract = (await made(s))!;
+    expect(contract.status).toBe("sent");
+    expect((await s.store.listContractVersions(contract.id))[0]!.body).toContain("Price: Nour App: as agreed with Yallapp and paid to it directly");
+    s.at(3 * DAY);
+    await requestDailyContractChecks(s.deps());
+    expect(await runDueContractSyncs(s.deps())).toMatchObject({ created: 0, new_version: 0, unchanged: 1 });
+    expect(s.sent.filter((m) => m.key === "contract_sent")).toHaveLength(1);
+  });
+
+  it("counts the day from the first look when the details were saved before, and from the first save after that", async () => {
+    const s = await setup();
+    await s.party();
+    await s.pay("growth", 12, 120_000);
+    s.at(60);
+    expect(await requestDailyContractChecks(s.deps())).toBe(1);
+    expect((await s.store.getContractSync(s.client.id))!.dueAt).toEqual(new Date(T0.getTime() + (60 + DAY) * 60_000));
+    s.at(5 * 60);
+    expect(await contractsStart(s.store, s.deps().now)).toEqual(new Date(T0.getTime() + 60 * 60_000));
+    // The next day it is late for nobody: due at its time.
+    s.at(60 + DAY);
+    expect(await runDueContractSyncs(s.deps())).toMatchObject({ created: 1 });
+  });
+
+  it("opens in the app a day after the details are saved, for a subscriber the job hasn't reached", async () => {
+    const s = await setup();
+    await s.party();
+    await give(s);
+    expect(await showContract(s.deps(), s.client, s.user, who)).toBeNull();
+    s.at(DAY);
+    expect((await showContract(s.deps(), s.client, s.user, who))?.contract.autoClientId).toBe(s.client.id);
+  });
+
+  it("reaches a subscriber whose payments our team deleted from its lists", async () => {
+    const s = await setup();
+    await s.party();
+    await s.pay("growth", 12, 120_000);
+    await deletePayments(s.store, { ids: (await s.store.listPlanPayments({ clientId: s.client.id, limit: 10 })).map((p) => p.id) }, "admin@yallapp.test", T0);
+    expect(await missing(s.store, T0)).toEqual([s.client.id]);
+    await sendToCurrentSubscribers(s.deps());
+    expect((await s.store.listContractVersions((await made(s))!.id))[0]!.body).toContain("$1,200 for 12 months");
+  });
+
+  it("never asks an agency's client, the demo account, a suspended account or one whose plan ended", async () => {
+    const s = await setup();
+    await s.party();
+    await s.pay("growth", 12, 120_000);
+    s.at(2 * DAY);
+    const none = async () => {
+      expect(await missing(s.store, s.deps().now)).toEqual([]);
+      expect(await showContract(s.deps(), s.client, s.user, who)).toBeNull();
+      expect(await sendToCurrentSubscribers(s.deps())).toEqual({ requested: 0, done: 0 });
+      expect(await made(s)).toBeNull();
+    };
+    await contractsStart(s.store, T0);
+    const agencyOwner = await registerClient(s.store, { name: "Agency", email: `agency-${newId()}@agency.test`, whatsapp: "+201000002541", siteUrl: "https://agency.test", password: null }, T0);
+    const agencyId = newId();
+    await s.store.updateClient(s.client.id, { agencyId }, T0);
+    expect(agencyOwner.client.id).not.toBe(s.client.id);
+    await none();
+    expect(await contractTick(s.store, (await s.store.getClientById(s.client.id))!)).toBeNull();
+    await s.store.updateClient(s.client.id, { agencyId: null }, T0);
+    await s.store.setPlatformSetting("demo", { clientId: s.client.id }, "a", T0);
+    clearPlatformSettingsCache();
+    await none();
+    await s.store.setPlatformSetting("demo", { clientId: newId() }, "a", T0);
+    clearPlatformSettingsCache();
+    expect(await missing(s.store, s.deps().now)).toEqual([s.client.id]);
+    await suspendClient(s.store, s.client.id, T0);
+    expect(await missing(s.store, s.deps().now)).toEqual([]);
+    await s.store.updateClient(s.client.id, { status: "active" }, T0);
+    s.at(400 * DAY);
+    expect(await missing(s.store, s.deps().now)).toEqual([]);
+  });
+
+  it("doesn't show what an agency paid for the client before it left the agency", async () => {
+    const s = await setup();
+    await s.pay("growth", 12, 77_700);
+    const [payment] = await s.store.listPlanPayments({ clientId: s.client.id, limit: 1 });
+    await s.store.createPlanPayment({ ...payment!, id: newId(), tokenHash: newId(), agencyId: newId(), amountCents: 11_100, paidAt: new Date(T0.getTime() + 60_000) });
+    const fields = await servicesFields(s.store, (await accountServices(s.store, s.client.id, T0))!, null);
+    expect(fields.price).toBe("Nour App: $777 for 12 months");
+  });
+
+  it("“Not needed”: no contract by any way, what waited is cancelled, and back again makes a new one", async () => {
+    const s = await setup();
+    await s.party();
+    await contractsStart(s.store, T0);
+    await give(s);
+    await sendToCurrentSubscribers(s.deps());
+    const first = (await made(s))!;
+    s.at(30 * DAY);
+    await s.store.updateContract(first.id, { appShownAt: T0 });
+    expect((await contractRows(s.store, s.deps().now)).map((r) => r.state)).toEqual(["late"]);
+    expect(await setContractNeeded(s.deps(), s.client.id, false, "a")).toEqual({ cancelled: [first.number] });
+    expect(await contractRows(s.store, s.deps().now)).toEqual([]);
+    expect(await accountServices(s.store, s.client.id, s.deps().now)).toBeNull();
+    expect(await showContract(s.deps(), s.client, s.user, who)).toBeNull();
+    await requestDailyContractChecks(s.deps());
+    await runDueContractSyncs(s.deps());
+    expect(await sendToCurrentSubscribers(s.deps())).toEqual({ requested: 0, done: 0 });
+    expect((await s.store.listContracts({ clientId: s.client.id })).map((c) => c.status)).toEqual(["cancelled"]);
+    expect((await accountsForContracts(s.store, s.deps().now)).notNeeded.map((r) => r.client.id)).toEqual([s.client.id]);
+    expect(await contractTick(s.store, (await s.store.getClientById(s.client.id))!)).toBe(false);
+    // They need one after all.
+    await setContractNeeded(s.deps(), s.client.id, true, "a");
+    expect(await missing(s.store, s.deps().now)).toEqual([s.client.id]);
+    await requestDailyContractChecks(s.deps());
+    expect(await runDueContractSyncs(s.deps())).toMatchObject({ created: 1 });
+    expect((await made(s))!.id).not.toBe(first.id);
+  });
+
+  it("leaves a contract the team cancelled cancelled, and a signed one signed", async () => {
+    const s = await setup();
+    await s.party();
+    await give(s);
+    await sendToCurrentSubscribers(s.deps());
+    const contract = (await made(s))!;
+    await cancelContract(s.deps(), contract.id, "a", "");
+    s.at(3 * DAY);
+    expect(await missing(s.store, s.deps().now)).toEqual([]);
+    await requestDailyContractChecks(s.deps());
+    await runDueContractSyncs(s.deps());
+    expect(await s.store.listContracts({ clientId: s.client.id })).toHaveLength(1);
+    await s.store.updateContract(contract.id, { status: "signed", cancelledAt: null });
+    expect(await setContractNeeded(s.deps(), s.client.id, false, "a")).toEqual({ cancelled: [] });
+    expect((await made(s))!.status).toBe("signed");
+  });
+
+  it("sends no new version only because a plan given by hand before is counted now; one given since does", async () => {
+    const s = await setup();
+    await s.party();
+    await s.pay("growth", 12, 120_000);
+    const second = { ...newApp(s.client.id, "https://two.test", T0), appName: "Nour Shop" };
+    const third = { ...newApp(s.client.id, "https://three.test", T0), appName: "Nour Cafe" };
+    await s.store.createApp(second);
+    await s.store.createApp(third);
+    expect(await processContractSync(s.deps(), s.client.id)).toBe("created");
+    const contract = (await made(s))!;
+    // Given by hand a while ago, when such plans didn't count; then this change's first look.
+    await give(s, { appId: second.id, at: new Date(T0.getTime() + 5 * 60_000) });
+    s.at(10);
+    expect(await contractsStart(s.store, s.deps().now)).toEqual(s.deps().now);
+    s.at(DAY);
+    expect(await processContractSync(s.deps(), s.client.id)).toBe("unchanged");
+    await give(s, { appId: third.id, at: s.deps().now });
+    expect(await processContractSync(s.deps(), s.client.id)).toBe("new_version");
+    const body = (await s.store.listContractVersions(contract.id)).at(-1)!.body;
+    expect(body).toContain("Nour Shop: as agreed with Yallapp");
+    expect(body).toContain("Nour Cafe: as agreed with Yallapp");
+    expect(await processContractSync(s.deps(), s.client.id)).toBe("unchanged");
+  });
+
+  it("asks on the activation form only where nothing was paid on the platform", async () => {
+    const s = await setup();
+    const client = async () => (await s.store.getClientById(s.client.id))!;
+    expect(await contractTick(s.store, await client())).toBe(true);
+    await s.pay("growth", 12, 120_000);
+    expect(await contractTick(s.store, await client())).toBeNull();
+  });
+
+  it("finds the client a contract is for by name, app or email, and says who has theirs already", async () => {
+    const s = await setup();
+    const shown = { id: s.client.id, name: "Nour Academy", email: s.user.email, apps: "Nour App", subscriber: false };
+    for (const query of ["", "nour ac", "Nour App", s.user.email]) expect(await clientsForContract(s.store, query, T0)).toEqual([shown]);
+    expect(await clientsForContract(s.store, "nobody", T0)).toEqual([]);
+    await give(s);
+    expect(await clientForContract(s.store, s.client.id, T0)).toEqual({ ...shown, subscriber: true });
+    expect(await clientForContract(s.store, newId(), T0)).toBeNull();
   });
 });

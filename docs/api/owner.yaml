@@ -2159,8 +2159,10 @@ paths:
       operationId: getContract
       summary: 315 The account's contract with Yallapp
       description: |
-        For the account's owner alone; everyone else gets nothing to sign. A
-        subscriber without a contract gets theirs made. The first time one is
+        For the account's owner alone; everyone else gets nothing to sign, nor
+        does an agency's client or an account the team said needs none. A
+        subscriber without a contract gets theirs made, from a day after
+        Yallapp's own details are saved. The first time one is
         shown a week starts: the app works as always until `due_at`, then it
         opens only to the contract until it is signed.
       responses:
@@ -7990,7 +7992,7 @@ components:
             type: object
             required: [state, client_id, contract_id, number, name, email, shown_at, due_at, signed_at]
             properties:
-              state: { type: string, enum: [late, shown, not_shown, no_contract, signed], description: '`late`: the app opens only to the contract; `shown`: in their week; `not_shown`: they have not opened the app since; `no_contract`: made when they open it.' }
+              state: { type: string, enum: [late, shown, not_shown, no_contract, signed], description: '`late`: the app opens only to the contract; `shown`: in their week; `not_shown`: they have not opened the app since; `no_contract`: theirs goes by itself.' }
               client_id: { type: [string, 'null'] }
               contract_id: { type: [string, 'null'] }
               number: { type: [string, 'null'] }

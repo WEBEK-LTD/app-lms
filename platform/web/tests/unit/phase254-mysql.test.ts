@@ -1,10 +1,14 @@
 import { afterAll, describe, expect, it } from "vitest";
+import { activateClient } from "@/lib/admin/clients";
 import { registerClient } from "@/lib/auth/accounts";
+import { accountsForContracts, setContractNeeded } from "@/lib/contracts/auto";
+import { accountServices } from "@/lib/contracts/services";
 import type { Contract, ContractVersion } from "@/lib/contracts/types";
 import { newId } from "@/lib/crypto/tokens";
 import { createPool, MysqlStore } from "@/lib/data/mysql";
+import { KEY } from "./helpers";
 
-/** 254 Automatic contracts on MySQL or MariaDB (migration 0187): one per account (a unique key), the requests' wait, failures. Runs only with YALLAPP_TEST_DATABASE_URL. */
+/** 254 Automatic contracts on MySQL or MariaDB (migration 0187; 0221 the account's own word): one per account (a unique key), the requests' wait, failures. Runs only with YALLAPP_TEST_DATABASE_URL. */
 const url = process.env.YALLAPP_TEST_DATABASE_URL;
 
 describe.skipIf(!url)("254 automatic contracts on MySQL", () => {
@@ -19,7 +23,7 @@ describe.skipIf(!url)("254 automatic contracts on MySQL", () => {
 
   async function account() {
     const { client } = await registerClient(store, { name: "Acme", email: `acme-${newId()}@acme.test`, whatsapp: "+201000002540", siteUrl: "https://acme.test", password: null }, at);
-    return client;
+    return { client };
   }
 
   function contract(clientId: string): Contract {
@@ -31,7 +35,7 @@ describe.skipIf(!url)("254 automatic contracts on MySQL", () => {
   }
 
   it("keeps one automatic contract per account, with its note and services key", async () => {
-    const client = await account();
+    const { client } = await account();
     const c = contract(client.id);
     const v = version(c.id);
     await store.createContract(c, v);
@@ -50,7 +54,7 @@ describe.skipIf(!url)("254 automatic contracts on MySQL", () => {
   });
 
   it("keeps the earlier due time of requests in a row, lists the due ones, and records failures", async () => {
-    const client = await account();
+    const { client } = await account();
     const later = new Date(at.getTime() + 10 * 60_000);
     await store.requestContractSync(client.id, later, at);
     await store.requestContractSync(client.id, new Date(at.getTime() + 20 * 60_000), at);
@@ -67,5 +71,37 @@ describe.skipIf(!url)("254 automatic contracts on MySQL", () => {
     expect(await store.getContractSync(client.id)).toBeNull();
     // An unknown account: nothing kept, no error.
     await store.requestContractSync(newId(), at, at);
+  });
+
+  it("317.13 lists who has a plan and no contract, and frees the place of one marked not needed", async () => {
+    const { client } = await account();
+    const now = new Date(at.getTime() + 86_400_000);
+    const listed = async () => {
+      const { missing, notNeeded } = await accountsForContracts(store, now);
+      const mine = (rows: { client: { id: string } }[]) => rows.some((r) => r.client.id === client.id);
+      return { missing: mine(missing), notNeeded: mine(notNeeded) };
+    };
+    expect(await listed()).toEqual({ missing: false, notNeeded: false });
+    // A plan the team gave by hand, before their first app.
+    await activateClient(store, { clientId: client.id, plan: "growth", activeUntil: new Date(at.getTime() + 300 * 86_400_000), paymentNote: "Paid in cash" }, KEY, at);
+    expect((await accountServices(store, client.id, now))?.apps).toMatchObject([{ appId: null, plan: "growth", givenAt: at }]);
+    expect(await listed()).toEqual({ missing: true, notNeeded: false });
+    const c = { ...contract(client.id), status: "sent" as const };
+    await store.createContract(c, { ...version(c.id), status: "sent", sentAt: at });
+    expect(await listed()).toEqual({ missing: false, notNeeded: false });
+
+    expect(await setContractNeeded({ store, now }, client.id, false, "team@yallapp.test")).toEqual({ cancelled: [c.number] });
+    expect((await store.getClientById(client.id))?.contractChoice).toBe("not_needed");
+    expect(await store.getContract(c.id)).toMatchObject({ status: "cancelled", autoClientId: null, clientId: client.id });
+    expect(await store.getAutoContract(client.id)).toBeNull();
+    expect(await accountServices(store, client.id, now)).toBeNull();
+    expect(await listed()).toEqual({ missing: false, notNeeded: true });
+
+    await setContractNeeded({ store, now }, client.id, true, "team@yallapp.test");
+    expect((await store.getClientById(client.id))?.contractChoice).toBeNull();
+    expect(await listed()).toEqual({ missing: true, notNeeded: false });
+    const again = contract(client.id);
+    await store.createContract(again, version(again.id));
+    expect((await store.getAutoContract(client.id))?.id).toBe(again.id);
   });
 });

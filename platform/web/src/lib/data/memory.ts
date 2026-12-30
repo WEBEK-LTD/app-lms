@@ -8175,7 +8175,7 @@ export class MemoryStore implements DataStore {
       .map(clone);
   }
 
-  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note" | "appShownAt">>): Promise<void> {
+  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note" | "appShownAt" | "autoClientId">>): Promise<void> {
     const c = this.contracts.get(id);
     if (c) this.contracts.set(id, { ...c, ...clone(patch) });
   }
