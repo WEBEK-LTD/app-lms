@@ -4474,6 +4474,9 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "بطاقة اليوم في عطلة أو إجازة؛ واسمها تحتها.",
     tr: "Tatil ya da arada bugün kartı; adı altında yazar.",
   },
+  "312 The school home: the child is on the school bus now": { ar: "الصفحة الرئيسية للمدرسة: الابن في حافلة المدرسة الآن.", tr: "Okulun ana sayfası: çocuk şu anda okul servisinde." },
+  "312 The button that opens the school bus on the map": { ar: "الزر الذي يفتح حافلة المدرسة على الخريطة.", tr: "Okul servisini haritada açan düğme." },
+  "312 Under a large number: the minutes until the bus reaches the child's stop": { ar: "تحت رقم كبير: الدقائق حتى تصل الحافلة إلى محطة الابن.", tr: "Büyük bir sayının altında: servisin çocuğun durağına varmasına kalan dakika." },
   "123 The greeting header in the morning, with the person's first name.": {
     en: "The greeting at the top of the home in the morning, with the person's first name.",
     ar: "التحية أعلى الصفحة الرئيسية صباحًا، مع الاسم الأول للشخص.",

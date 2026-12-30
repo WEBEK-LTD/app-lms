@@ -63,6 +63,8 @@ import { CategoryMenuCanvas, DeliverySlotsCanvas, ListingFiltersCanvas, SizeChar
 import { BoutiquesCanvas } from "./boutiques";
 // 289.15 The shop's spin wheel.
 import { SpinWheelCanvas } from "./spin-wheel";
+// 311 The store looks' living scenes.
+import { LookSceneCanvas } from "./look-scene";
 // 289.17 The shop's live shopping.
 import { LiveShoppingCanvas } from "./live-shopping";
 import { QuizCanvas, SizeFinderCanvas, SwatchesCanvas } from "./shop-helpers";
@@ -94,6 +96,8 @@ export interface StudioLook {
   accent?: string | null;
   /** 258 The look's page colours by day and by night; one left out, the app's own. */
   pageColours?: PageColours;
+  /** 311 The app is always in its dark mode (`onlyNight`): the canvas too, whatever it is asked. */
+  nightOnly?: boolean;
 }
 
 export interface StudioEditing {
@@ -251,11 +255,14 @@ function sizeStyle(size: StudioSize | undefined, axis: "width" | "height", paren
  * parallax banner, or a picture with a scrim (the app's `studioStartsWithCover`, mobile studio_page.dart). Under a transparent header only such a page reaches
  * under the status bar with the app's name over it; older pages, which have none of these, look as before.
  */
+/** 311 A look's scene that is a page's top (not its lists), as the app's `_isLookTop`. */
+const isLookTop = (n: StudioNode) => n.type === "look_scene" && !!n.look_scene && n.look_scene.scene !== "products" && n.look_scene.scene !== "categories";
+
 export function startsWithCover(body: StudioNode): boolean {
   const first = (body.children ?? []).find((n) => (n.pin ?? "none") === "none" && !n.hidden);
   // 130 And 129's video hero and parallax banner, covers too.
   // 228 And the product page's photos as a full-bleed pager.
-  return !!first && (first.type === "photo_hero" || first.type === "map_header" || first.type === "video_hero" || first.type === "parallax_banner" || !!first.scrim || (first.type === "product_gallery" && (first.product_part?.look ?? "pager") === "pager"));
+  return !!first && (first.type === "photo_hero" || first.type === "map_header" || first.type === "video_hero" || first.type === "parallax_banner" || !!first.scrim || (first.type === "product_gallery" && (first.product_part?.look ?? "pager") === "pager") || isLookTop(first));
 }
 
 /** 295.21 What the canvas leaves for the phone's status bar, with the camera in its middle. */
@@ -269,7 +276,7 @@ const STATUS_BAR = 30;
 export function coverUnderBar(body: StudioNode): StudioNode | null {
   const first = (body.children ?? []).find((n) => (n.pin ?? "none") === "none");
   if (!first || Object.values(first.margin ?? {}).some(Boolean)) return null;
-  return first.type === "photo_hero" || first.type === "map_header" || (first.type === "product_gallery" && (first.product_part?.look ?? "pager") === "pager") ? first : null;
+  return first.type === "photo_hero" || first.type === "map_header" || (first.type === "product_gallery" && (first.product_part?.look ?? "pager") === "pager") || isLookTop(first) ? first : null;
 }
 
 /**
@@ -293,7 +300,8 @@ function withSchoolData(props: ViewProps, news: readonly string[] | undefined, f
 /** 295.10 The app's cards, lines and words in this look, for the parts drawn without a design of their own. */
 const paletteOf = (look: StudioLook, dark: boolean) => appPalette(dark, look.brand, look.accent ?? null, look.pageColours);
 
-export function StudioView(givenProps: ViewProps) {
+export function StudioView(asked: ViewProps) {
+  const givenProps = asked.look.nightOnly && !asked.dark ? { ...asked, dark: true } : asked;
   // 165 The story elements from Dashboard › Stories show its stories, as the app does now.
   const storied = withDashboardStories(givenProps.page, givenProps.pickable?.stories, givenProps.lang, givenProps.defaultLang, new Date());
   const viewProps = storied === givenProps.page ? givenProps : { ...givenProps, page: storied };
@@ -997,6 +1005,9 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       case "spin_wheel":
         // 289.15 The shop's spin wheel as the app's banner: a small wheel, its title and Spin.
         return <SpinWheelCanvas dark={dark} lang={lang} title={text || null} color={color} />;
+      case "look_scene":
+        // 311 A look's living scene: its place in the look's colours; the app draws it alive with the shop's own products.
+        return <LookSceneCanvas node={n} title={text || null} dark={dark} name={p.editing ? (n.name ?? null) : null} />;
       case "live_shopping":
         // 289.17 The shop's live shopping as the app's banner while a live is on: Live now, its title and Watch.
         return <LiveShoppingCanvas dark={dark} lang={lang} title={text || null} color={color} />;
@@ -1013,7 +1024,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         return <LiveStatusCard node={n} color={color ?? null} words={p.liveWords ?? LIVE_STATUS_WORDS_EN} />;
       case "school":
         // 128 The family's school day as the app draws it, with a sample family.
-        return <SchoolCard node={n} dark={dark} brand={look.brand} color={color ?? null} words={{ ...(p.schoolWords ?? SCHOOL_WORDS_EN), ...(p.greeting ? { date: p.greeting.date } : {}) }} title={text || null} />;
+        return <SchoolCard node={n} dark={dark} brand={look.brand} color={color ?? null} words={{ ...(p.schoolWords ?? SCHOOL_WORDS_EN), ...(p.greeting ? { date: p.greeting.date } : {}) }} title={text || null} app={look.name} />;
       case "market":
         // 115.14 The section as the app draws it, from the project's marketplace (the app's samples where it has none).
         return <MarketSection node={n} lang={lang} defaultLang={defaultLang} dark={dark} brand={look.brand} accent={look.accent} pageColours={look.pageColours} color={color} data={p.market} />;

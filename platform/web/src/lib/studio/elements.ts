@@ -1,3 +1,4 @@
+import { STORE_LOOKS_OPEN } from "./store-looks-open";
 import type { ItemSource, StudioLiveStatus, StudioNode, StudioNodeType } from "../pages/types";
 // 129 Premium motion & media.
 import { PREMIUM_MOTION_ELEMENTS, premiumMotionNode, type PremiumWord } from "./premium-motion";
@@ -40,6 +41,9 @@ export interface ElementInfo {
 /** 208 `category_menu`: the categories element drawn as the category menu (`rows`). */
 export type ElementPreset = "hero_slider" | "card_carousel" | "glass_card" | "category_menu" | "stage" | "bloom";
 
+/** 311 A look's living scene; in the list once the looks open. */
+export const LOOK_SCENE_ELEMENT: ElementInfo = { type: "look_scene", group: "premium", icon: "palette", keywords: "look scene living hero dye bath wardrobe kiosk pitch tailor house original clothes colours fashion", only: "store", shops: ["clothes", "kids_clothes"] };
+
 export const ELEMENTS: readonly ElementInfo[] = [
   { type: "row", group: "layout", icon: "view_column", keywords: "horizontal side by side flex" },
   { type: "column", group: "layout", icon: "view_agenda", keywords: "vertical stack under" },
@@ -67,7 +71,7 @@ export const ELEMENTS: readonly ElementInfo[] = [
   // 123 The student's own cards: the course they are taking, their streak, their next live class, this week's learning.
   { type: "learning", group: "content", icon: "school", keywords: "learning continue course progress streak live class week time student", only: "academy" },
   // 128 The family's school day: the greeting with today's date, the children to switch between, today's card.
-  { type: "school", group: "content", icon: "family_restroom", keywords: "school family parent child children today check in class bus greeting", only: "school" },
+  { type: "school", group: "content", icon: "family_restroom", keywords: "school family parent child children today check in class bus greeting model 3d homework fees news", only: "school" },
   { type: "market", group: "content", icon: "storefront", keywords: "marketplace vendors restaurants supermarket shops offers club cuisines address reorder", only: "marketplace" },
   // 128 The person's order on its way (food delivery and marketplaces), from the app's own data.
   { type: "live_status", group: "content", icon: "two_wheeler", keywords: "live status order on its way tracking delivery minutes progress", only: "orders" },
@@ -118,6 +122,8 @@ export const ELEMENTS: readonly ElementInfo[] = [
   { type: "spin_wheel", group: "premium", icon: "donut_large", keywords: "spin wheel lucky wheel fortune prize win discount code coupon game reward", only: "store" },
   // 289.17 The shop's live shopping (Store › Live) as a banner opening the live.
   { type: "live_shopping", group: "premium", icon: "live_tv", keywords: "live shopping stream video youtube facebook broadcast watch now showing products remind", only: "store" },
+  // 311 A living scene of a store look (صبغة, الأصلي, البيت, دولاب, كشك, ملعب, ترزي), drawn by the app from the shop's products.
+  ...(STORE_LOOKS_OPEN ? [LOOK_SCENE_ELEMENT] : []),
   // 212 The listing filters, for every shop type: sizes, colours, price, brand.
   { type: "listing_filters", group: "premium", icon: "tune", keywords: "filter filters sizes colours colors price brand sort refine listing shop products", only: "store" },
   // 313 The gift sentence, its card and its bar; and a shop's products shown off on a stage, or as a flower to turn.
@@ -253,6 +259,9 @@ export function newNode(
     // 289.17 The live shopping banner, the same way.
     case "live_shopping":
       return { id, type, padding: { top: 8, end: 16, bottom: 8, start: 16 } };
+    // 311 A look's scene: the dye bath, the home's first screen.
+    case "look_scene":
+      return { id, type, look_scene: { look: "sabgha", scene: "hero" }, font: { family: "Reem Kufi" } };
     case "size_chart":
       return { id, type, radius: 18, padding: { top: 12, end: 12, bottom: 12, start: 12 }, margin: { top: 8, end: 16, bottom: 8, start: 16 }, border_color: "#E4DFD6", border_width: 1 };
     // 209 The size finder: the shop's chart by age, a button to the shop.

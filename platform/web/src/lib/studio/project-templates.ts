@@ -6,7 +6,7 @@ import { withLook, withProjectLook } from "../fonts/look";
 import { defaultLayout } from "../pages/defaults";
 import { appDefaults, loadLayout, saveDraft, type DesignMode } from "../pages/layout";
 import { itemSourcesFor } from "../pages/sources";
-import type { Appearance, LayoutContent } from "../pages/types";
+import { STORE_LOOKS, type Appearance, type LayoutContent } from "../pages/types";
 import type { ParseResult } from "../pages/validate";
 import { seedForDesign } from "../samples/server";
 import { siteAddress } from "./academy";
@@ -40,6 +40,8 @@ const PICTURES: Record<string, string> = {
   showroom_layan: "/screens/showroom-layan-home.webp",
   showroom_majd: "/screens/showroom-majd-home.webp",
   showroom_raya: "/screens/showroom-raya-home.webp",
+  // 311 The seven store looks' (mobile/test/looks/look_app_shots.dart).
+  ...Object.fromEntries(STORE_LOOKS.map((look) => [`clothes_${look}`, `/screens/look-${look}-home.webp`])),
 };
 
 /** 130 A Signature look's picture: `<demo's address>-sig-<look>-home.png` (lib/demo/picker.ts LOOK_SHOTS), the eighteen alike. */

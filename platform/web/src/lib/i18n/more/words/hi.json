@@ -2956,6 +2956,8 @@
   "Your rides, day and night": "आपकी राइड, दिन-रात",
   "At school this week": "इस हफ़्ते स्कूल में",
   "All news": "सभी खबरें",
+  "Your child's day, live": "आपके बच्चे का दिन, लाइव",
+  "The bus on its way, homework, fees and the school's news, in one place.": "रास्ते में बस, होमवर्क, फ़ीस और स्कूल की ख़बरें, सब एक जगह।",
   "Science fair on Friday": "शुक्रवार को विज्ञान मेला",
   "Parents' evening": "अभिभावक-शिक्षक बैठक",
   "Learn from people who do it": "काम करने वालों से सीखें",
@@ -4856,7 +4858,17 @@
   "Who are the flowers for today?": "आज फूल किसके लिए हैं?",
   "Greenhouse": "ग्रीनहाउस",
   "Send a gift": "उपहार भेजें",
-  "Arrives\ntoday": "आज\nपहुँचेगा"
+  "Arrives\ntoday": "आज\nपहुँचेगा",
+  "Pick a dye. The cloth drinks it.": "रंग चुनिए, कपड़ा उसे सोख लेगा।",
+  "Fresh out of the bath": "रंगाई से अभी-अभी निकला",
+  "Elegance begins with simplicity": "सुंदरता सादगी से शुरू होती है",
+  "Make yourself at home": "इसे अपना ही घर समझें",
+  "What will you wear tomorrow?": "कल क्या पहनेंगे?",
+  "Brand new": "बिल्कुल नया",
+  "Pull to open": "खोलने के लिए खींचें",
+  "You are the coach": "कोच आप हैं",
+  "New signings": "नए खिलाड़ी",
+  "Cut to your size": "आपके साइज़ के मुताबिक"
  },
  "messages": {
   "Your session has ended. Please sign in again.": "आपका सेशन खत्म हो गया है। कृपया फिर से साइन इन करें।",

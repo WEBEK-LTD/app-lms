@@ -2345,6 +2345,10 @@ enum StudioNodeType {
   // you, in Cairo, today"), its card and its bar (StudioGiftSentencePart):
   // what the person answers is the checkout's.
   giftSentence,
+  // 311 A living scene of a store look (modules/shared/pages/looks): the
+  // home's, the shop's, the bag's and the product page's top, its list of
+  // products and its categories; nothing for a scene this app doesn't know.
+  lookScene,
 }
 
 /// 313 Which part of the gift sentence an element shows: the sentence, the
@@ -2408,6 +2412,43 @@ class StudioShowcase {
   final bool petals;
   final String? accent;
   final String? darkAccent;
+}
+
+/// 311 Which scene of which look a `look_scene` is, and what it is of.
+class StudioLook {
+  const StudioLook({
+    required this.look,
+    required this.scene,
+    this.productId,
+    this.category,
+    this.count,
+  });
+
+  static StudioLook? tryParse(Object? value) {
+    if (value is! Map) return null;
+    final json = asJson(value);
+    final look = optString(json, 'look'), scene = optString(json, 'scene');
+    if (look == null || scene == null) return null;
+    return StudioLook(
+      look: look,
+      scene: scene,
+      productId: optInt(json, 'product_id'),
+      category: optInt(json, 'category_id'),
+      count: optInt(json, 'count')?.clamp(1, 12),
+    );
+  }
+
+  final String look;
+  final String scene;
+
+  /// The product on the stage; null: the shop's own first with colours.
+  final int? productId;
+
+  /// For its list of products: one category's only, and how many at most.
+  final int? category;
+  final int? count;
+
+  String get id => '$look/$scene';
 }
 
 /// 228 The product page's elements' types (`StudioNode.productPart`).
@@ -2520,8 +2561,20 @@ class StudioScrim {
 /// 128 Which part of the family's school day a `school` element is: the
 /// greeting with today's date, the children to switch between, or today's
 /// card of the chosen child (in at the gate, the class now and next, the
-/// bus home).
-enum StudioSchoolSection { greeting, children, today }
+/// bus home). 312 Today's date alone, the school as a model with its bus on
+/// the road, what the child is doing now, and the family's homework, fees
+/// and news as things of their own.
+enum StudioSchoolSection {
+  greeting,
+  children,
+  today,
+  date,
+  model,
+  now,
+  homework,
+  fees,
+  news,
+}
 
 /// 123 Which of the student's cards a `learning` element is: the course
 /// they are taking, their streak, their next live class, or this week's
@@ -3158,6 +3211,7 @@ class StudioNode {
     this.tech = const StudioTech(),
     this.productPart = const StudioProductPart(),
     this.boutiques,
+    this.look,
     this.techServed,
     this.code,
     this.recent = false,
@@ -3355,6 +3409,7 @@ class StudioNode {
         boutiques: type == StudioNodeType.boutiques
             ? StudioBoutiques.tryParse(json)
             : null,
+        look: StudioLook.tryParse(json['look_scene']),
         techServed: StudioTechServed.tryParse(json['tech_served']),
         code: optString(json, 'code'),
         recent: boolOr(json, 'recent', false),
@@ -3733,6 +3788,9 @@ class StudioNode {
 
   /// 289 A `boutiques` element's style, count and title; null for others.
   final StudioBoutiques? boutiques;
+
+  /// 311 For [StudioNodeType.lookScene].
+  final StudioLook? look;
   final StudioTechServed? techServed;
 
   /// 112.4 For a coupon: the code people copy.

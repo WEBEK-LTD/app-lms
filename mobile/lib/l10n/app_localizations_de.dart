@@ -10168,6 +10168,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String studioSchoolOnBus(String name) {
+    return '$name ist im Bus';
+  }
+
+  @override
+  String get studioSchoolFollowBus => 'Bus verfolgen';
+
+  @override
+  String get studioSchoolMinutes => 'Min.';
+
+  @override
   String get studioSchoolDayOff => 'Heute schulfrei';
 
   @override

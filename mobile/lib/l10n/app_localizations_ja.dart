@@ -9802,6 +9802,17 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String studioSchoolOnBus(String name) {
+    return '$nameさんはバスに乗っています';
+  }
+
+  @override
+  String get studioSchoolFollowBus => 'バスの位置を見る';
+
+  @override
+  String get studioSchoolMinutes => '分';
+
+  @override
   String get studioSchoolDayOff => '今日は休校です';
 
   @override

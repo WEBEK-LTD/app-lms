@@ -490,8 +490,8 @@ test("130.49 a Studio kind's solution page shows its demo as it is now, in its t
   await expect(looks.locator("figcaption")).toHaveText(["Look A · Light", "Look A · Dark", "Look B · Light", "Look B · Dark"]);
   for (const screen of ["delivery-sig-a-home-dark", "delivery-sig-b-home", "delivery-sig-b-home-dark"]) await expect(looks.locator(`img[src*="${screen}.png"]`)).toHaveCount(1);
   await page.goto("/ar/solutions/school");
-  // 267 The school's third look, The crest (C), comes first, as a C does (223).
-  await expect(page.locator('#looks [data-studio-looks="school"] figcaption').first()).toHaveText("الشكل C · فاتح");
+  // 312 The school's model, its look D, comes first; its other looks after it.
+  await expect(page.locator('#looks [data-studio-looks="school"] figcaption').first()).toHaveText("الشكل D · فاتح");
   for (const screen of ["delivery-send", "school-today", "school-homework"]) await expect(page.locator(`main img[src*="${screen}.png"]`)).toHaveCount(0);
 });
 

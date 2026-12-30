@@ -24,8 +24,9 @@ describe("223 the looks' order", () => {
       // 267 Nakhla School keeps its look A, the demo, first; its new look C after it.
       const order = SIGNATURE_LOOKS.filter((l) => looks.includes(l));
       // 313 And Leqaa its look A.
-      expect(looks).toEqual(demo === "school" || demo === "flowers" ? ["a", ...order.filter((l) => l !== "a")] : order);
-      expect(looks[0] ?? "a").toBe(mainLookOf(demo));
+      expect(looks).toEqual(demo === "school" ? ["d", "a", ...order.filter((l) => l !== "a" && l !== "d")] : demo === "flowers" ? ["a", ...order.filter((l) => l !== "a")] : order);
+      // 312 The school's look D is shown first; the demo itself stays its look A.
+      expect(demo === "school" ? "a" : (looks[0] ?? "a")).toBe(mainLookOf(demo));
       expect(startLooks(demo)).toEqual(looks);
       expect(houseTemplates().filter((h) => h.demo === demo && h.look).map((h) => h.look)).toEqual(looks);
     }

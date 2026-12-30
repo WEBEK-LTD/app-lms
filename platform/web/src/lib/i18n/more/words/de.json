@@ -2956,6 +2956,8 @@
   "Your rides, day and night": "Ihre Fahrten, Tag und Nacht",
   "At school this week": "Diese Woche in der Schule",
   "All news": "Alle News",
+  "Your child's day, live": "Der Tag Ihres Kindes, live",
+  "The bus on its way, homework, fees and the school's news, in one place.": "Der Bus unterwegs, Hausaufgaben, Gebühren und Neuigkeiten der Schule an einem Ort.",
   "Science fair on Friday": "Wissenschaftstag am Freitag",
   "Parents' evening": "Elternabend",
   "Learn from people who do it": "Von Menschen aus der Praxis lernen",
@@ -4856,7 +4858,17 @@
   "Who are the flowers for today?": "Für wen sind die Blumen heute?",
   "Greenhouse": "Gewächshaus",
   "Send a gift": "Verschenken",
-  "Arrives\ntoday": "Kommt\nheute"
+  "Arrives\ntoday": "Kommt\nheute",
+  "Pick a dye. The cloth drinks it.": "Wähle eine Farbe, der Stoff trinkt sie.",
+  "Fresh out of the bath": "Frisch aus dem Farbbad",
+  "Elegance begins with simplicity": "Eleganz beginnt mit Schlichtheit",
+  "Make yourself at home": "Fühl dich wie zu Hause",
+  "What will you wear tomorrow?": "Was trägst du morgen?",
+  "Brand new": "Brandneu",
+  "Pull to open": "Zum Öffnen ziehen",
+  "You are the coach": "Du bist der Coach",
+  "New signings": "Neuzugänge",
+  "Cut to your size": "Auf deine Größe zugeschnitten"
  },
  "messages": {
   "Your session has ended. Please sign in again.": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",

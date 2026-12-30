@@ -2956,6 +2956,8 @@
   "Your rides, day and night": "Ваші поїздки вдень і вночі",
   "At school this week": "У школі цього тижня",
   "All news": "Усі новини",
+  "Your child's day, live": "День вашої дитини наживо",
+  "The bus on its way, homework, fees and the school's news, in one place.": "Автобус у дорозі, домашні завдання, оплата та новини школи в одному місці.",
   "Science fair on Friday": "Наукова ярмарка в п’ятницю",
   "Parents' evening": "Батьківські збори",
   "Learn from people who do it": "Вчіться в тих, хто це робить",
@@ -4856,7 +4858,17 @@
   "Who are the flowers for today?": "Для кого квіти сьогодні?",
   "Greenhouse": "Оранжерея",
   "Send a gift": "Подарувати",
-  "Arrives\ntoday": "Доставимо\nсьогодні"
+  "Arrives\ntoday": "Доставимо\nсьогодні",
+  "Pick a dye. The cloth drinks it.": "Оберіть колір, і тканина вбере його.",
+  "Fresh out of the bath": "Щойно з фарбування",
+  "Elegance begins with simplicity": "Елегантність починається з простоти",
+  "Make yourself at home": "Почувайтеся як удома",
+  "What will you wear tomorrow?": "Що ви вдягнете завтра?",
+  "Brand new": "Зовсім нове",
+  "Pull to open": "Потягніть, щоб відкрити",
+  "You are the coach": "Тренер тут ви",
+  "New signings": "Нові гравці",
+  "Cut to your size": "За вашим розміром"
  },
  "messages": {
   "Your session has ended. Please sign in again.": "Сеанс завершено. Увійдіть знову.",

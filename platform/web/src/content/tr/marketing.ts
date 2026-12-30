@@ -256,6 +256,8 @@ export const TR_MARKETING: MarketingTranslation = {
     "computers-sig-d-home-dark": "Nawah'ın iş istasyonu gece: özellik sayfası, karşılaştırma tablosu ve kurumsal teklif",
     "school-sig-c-home": "Nakhla School üçüncü görünümüyle, Okul arması: okulun üzerinde tırnaklı bir yazıyla ailenin selamı, çocuklar, okulda bugün ve canlı okul servisi",
     "school-sig-c-home-dark": "Nakhla School'un arması karanlık modda: okulun üzerinde selam, koyu yeşil üzerinde okulda bugün ve canlı okul servisi",
+    "school-sig-d-home": "Nakhla School dördüncü görünümüyle, Maket: gerçekçi bir 3D maket olarak okul ve çevresindeki yolda çocuğun servisi, çocuğun şu an ne yaptığı ve defter, kart ve çan olarak ödevler, ücretler ve haberler",
+    "school-sig-d-home-dark": "Nakhla School'un maketi karanlık modda: koyu petrol üzerinde okul ve servisi, servisteki çocuk ve durağına kalan dakikalar",
     "school-c-home": "Arma görünümünde ana sayfanın devamı: okulda bugün, canlı okul servisi, ödevler, ücretler, okuldan alma ve kütüphane, ve okulun haberleri",
     "school-c-parent": "Arma görünümünde velinin sekmesi: çocuğun kapıdaki girişi, bugün onu kimin alacağı ve dersleri, tırnaklı bir başlığın altında",
     "school-c-bus": "Arma görünümünde okul servisi: haritada sabah seferi, geçtiği duraklar ve çocuğun durağına kalan dakikalar",

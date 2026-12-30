@@ -1579,7 +1579,7 @@ class Block_Resolver {
 			case 'school':
 				// 128.10 A part of the family's school day (a school's own: the app shows the greeting alone without one).
 				$section = $raw['school']['section'] ?? null;
-				if ( ! in_array( $section, array( 'greeting', 'children', 'today' ), true ) ) {
+				if ( ! in_array( $section, array( 'greeting', 'children', 'today', 'date', 'model', 'now', 'homework', 'fees', 'news' ), true ) ) {
 					return null;
 				}
 				$node['school'] = array( 'section' => $section );

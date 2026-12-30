@@ -8,7 +8,7 @@ import { demoKind } from "../demo/constants";
 import { innerScreenName } from "../pages/inner-screens";
 import { APP_WORDS } from "../studio/app-words";
 import type { DesignFile } from "../studio/design-file";
-import { pageColoursOf } from "../studio/page-colours";
+import { onlyNight, pageColoursOf } from "../studio/page-colours";
 import { plainScreen, type PlainScreen } from "../studio/plain-screens";
 import { screenDrawing, type ScreenDrawing } from "../studio/screen-drawing";
 import type { StudioScreens } from "../studio/screens";
@@ -135,6 +135,7 @@ function viewOf(template: PhoneTemplate, cover: MarketTemplateCover, languages: 
       ...(cover.tabBar ? { tabBar: cover.tabBar as TabBarStyle } : {}),
       accent: cover.accent,
       ...(Object.keys(pageColours).length ? { pageColours } : {}),
+      ...(onlyNight(design?.appearance ?? {}) ? { nightOnly: true } : {}),
     },
     content: own ? houseContent(own) : SHARED_CONTENT,
     ...(design && quickAddOn(engineOf(template), design.file.look?.screens?.checkout) ? { quickAdd: true as const } : {}),

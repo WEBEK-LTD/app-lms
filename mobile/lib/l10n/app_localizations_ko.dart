@@ -9802,6 +9802,17 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String studioSchoolOnBus(String name) {
+    return '$name 학생이 버스에 탔어요';
+  }
+
+  @override
+  String get studioSchoolFollowBus => '버스 위치 보기';
+
+  @override
+  String get studioSchoolMinutes => '분';
+
+  @override
   String get studioSchoolDayOff => '오늘은 학교가 쉬어요';
 
   @override

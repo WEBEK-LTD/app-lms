@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -810,6 +811,8 @@ DemoApi nakhlaStudioApi({
   StudioDemo? look,
   // 267 The look's own main colour (look C's palm green).
   String primaryColor = '#1F4E79',
+  // 312 Lina on her way home on the bus, near her stop (look D).
+  bool onBus = false,
 }) {
   String day(int ago) => DateTime.now()
       .subtract(Duration(days: ago, hours: 2))
@@ -869,6 +872,45 @@ DemoApi nakhlaStudioApi({
       },
     ],
   };
+  if (onBus) {
+    final bus = (api.childDay['bus'] as List).first as Map<String, dynamic>;
+    Map<String, dynamic> passed(int id, String name, String time) => {
+      'id': id,
+      'name': name,
+      'lat': 29.97,
+      'lng': 31.25,
+      'time': time,
+      'passed': true,
+    };
+    api.childDay = {
+      ...api.childDay,
+      'bus': [
+        {
+          ...bus,
+          'stops': [
+            passed(9, 'Nakhla School', '14:20'),
+            passed(1, 'Corniche', '14:28'),
+            passed(2, 'Victoria Square', '14:33'),
+            stop,
+          ],
+          'run': {
+            'id': 71,
+            'status': 'running',
+            'started_at': '2026-11-02T12:20:00Z',
+            'ended_at': null,
+            'bus': null,
+            'eta_minutes': 11,
+            'distance_m': 2900,
+            'student': {
+              'status': 'boarded',
+              'boarded_at': '2026-11-02T12:18:00Z',
+              'off_at': null,
+            },
+          },
+        },
+      ],
+    };
+  }
   return (look ?? StudioDemo.nakhla).apply(
     api,
     appName: 'Nakhla School',
@@ -1063,4 +1105,24 @@ Future<void> prepareSafra(WidgetTester tester) async {
       ),
     );
   }
+}
+
+/// 312 The school model's pictures (assets/school3d), read before the shot
+/// is drawn.
+Future<void> prepareSchoolModel(WidgetTester tester) async {
+  await tester.runAsync(() async {
+    for (final file in Directory('assets/school3d').listSync()) {
+      final name = file.uri.pathSegments.last;
+      final stream = AssetImage('assets/school3d/$name')
+          .resolve(ImageConfiguration.empty);
+      final done = Completer<void>();
+      final listener = ImageStreamListener(
+        (_, _) => done.isCompleted ? null : done.complete(),
+        onError: (_, _) => done.isCompleted ? null : done.complete(),
+      );
+      stream.addListener(listener);
+      await done.future;
+      stream.removeListener(listener);
+    }
+  });
 }

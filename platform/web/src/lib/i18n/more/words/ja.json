@@ -2956,6 +2956,8 @@
   "Your rides, day and night": "昼夜の乗車履歴",
   "At school this week": "今週の学校",
   "All news": "全お知らせ",
+  "Your child's day, live": "お子さまの一日をリアルタイムで",
+  "The bus on its way, homework, fees and the school's news, in one place.": "バスの位置、宿題、学費、学校のお知らせを一か所で。",
   "Science fair on Friday": "金曜日は科学フェア",
   "Parents' evening": "保護者面談",
   "Learn from people who do it": "現役のプロから学ぶ",
@@ -4856,7 +4858,17 @@
   "Who are the flowers for today?": "今日はどなたへのお花ですか？",
   "Greenhouse": "温室",
   "Send a gift": "ギフト",
-  "Arrives\ntoday": "本日\nお届け"
+  "Arrives\ntoday": "本日\nお届け",
+  "Pick a dye. The cloth drinks it.": "色を選べば、布が染まります。",
+  "Fresh out of the bath": "染め上がったばかり",
+  "Elegance begins with simplicity": "エレガンスはシンプルから",
+  "Make yourself at home": "わが家のようにくつろいで",
+  "What will you wear tomorrow?": "明日は何を着ますか？",
+  "Brand new": "まっさらな新品",
+  "Pull to open": "引っぱって開ける",
+  "You are the coach": "監督はあなたです",
+  "New signings": "新加入",
+  "Cut to your size": "あなたのサイズに合わせて"
  },
  "messages": {
   "Your session has ended. Please sign in again.": "セッションが終了しました。もう一度ログインしてください。",

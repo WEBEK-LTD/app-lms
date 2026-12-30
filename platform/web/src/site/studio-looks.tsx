@@ -4,9 +4,9 @@ import { DEMO_SLUGS, type StudioDemoId } from "@/lib/demo/constants";
 import { screenAltFor } from "@/lib/marketing-lang";
 import { signatureLooksOf } from "@/lib/studio/demo-designs";
 import { messagesFor, type Lang } from "@/i18n";
-import { LOOK_SHOT_KEYS, lookScreen, type LookShotKey } from "./look-shots";
+import { lookKeysOf, lookScreen, type LookShotKey } from "./look-shots";
 
-export { LOOK_SHOT_KEYS, lookScreen, otherLookKeys, studioDemoOfSlug, type LookShotKey } from "./look-shots";
+export { lookKeysOf, lookScreen, otherLookKeys, studioDemoOfSlug, type LookShotKey } from "./look-shots";
 
 /** "Look A · Dark", in the page's language. */
 export function lookCaption(lang: Lang, key: LookShotKey): string {
@@ -16,7 +16,7 @@ export function lookCaption(lang: Lang, key: LookShotKey): string {
 }
 
 /** 130.49 A Studio demo's Signature looks (site/look-shots.ts; 223 C, D, A, B): their phones with their captions, light and dark, in a card. */
-export function StudioLooks({ id, lang, keys = LOOK_SHOT_KEYS, size = "sm", className = "" }: { id: StudioDemoId; lang: Lang; keys?: readonly LookShotKey[]; size?: "xs" | "sm"; className?: string }) {
+export function StudioLooks({ id, lang, keys = lookKeysOf(id), size = "sm", className = "" }: { id: StudioDemoId; lang: Lang; keys?: readonly LookShotKey[]; size?: "xs" | "sm"; className?: string }) {
   const m = messagesFor(lang).studio;
   const alt = screenAltFor(lang);
   const shots = keys.flatMap((key) => {

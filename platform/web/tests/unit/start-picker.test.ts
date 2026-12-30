@@ -235,7 +235,8 @@ describe("starting from a demo", () => {
     expect(startLooks("car_showroom")).toEqual([]);
     for (const id of LOOKED) {
       expect(startLooks(id)).toEqual(signatureLooksOf(id));
-      expect(startLooks(id)[0]).toBe(mainLookOf(id));
+      // 312 The school's model is offered first; its demo stays look A.
+      expect(startLooks(id)[0]).toBe(id === "school" ? "d" : mainLookOf(id));
       expect(startLooks(id)).toEqual(expect.arrayContaining(["a", "b"]));
       expect(lookShotName(id, "b")).toBe(`${slugOf(id)}-sig-b-home`);
       expect(lookShotName(id, "a", true)).toBe(`${slugOf(id)}-sig-a-home-dark`);

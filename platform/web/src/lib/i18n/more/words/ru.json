@@ -2956,6 +2956,8 @@
   "Your rides, day and night": "Ваши поездки днём и ночью",
   "At school this week": "В школе на этой неделе",
   "All news": "Все новости",
+  "Your child's day, live": "День вашего ребёнка в реальном времени",
+  "The bus on its way, homework, fees and the school's news, in one place.": "Автобус в пути, домашние задания, оплата и новости школы в одном месте.",
   "Science fair on Friday": "Научная ярмарка в пятницу",
   "Parents' evening": "Родительское собрание",
   "Learn from people who do it": "Учитесь у практиков",
@@ -4856,7 +4858,17 @@
   "Who are the flowers for today?": "Для кого цветы сегодня?",
   "Greenhouse": "Оранжерея",
   "Send a gift": "Подарить",
-  "Arrives\ntoday": "Доставим\nсегодня"
+  "Arrives\ntoday": "Доставим\nсегодня",
+  "Pick a dye. The cloth drinks it.": "Выберите цвет, и ткань впитает его.",
+  "Fresh out of the bath": "Только что из красильни",
+  "Elegance begins with simplicity": "Элегантность начинается с простоты",
+  "Make yourself at home": "Чувствуйте себя как дома",
+  "What will you wear tomorrow?": "Что вы наденете завтра?",
+  "Brand new": "Совсем новое",
+  "Pull to open": "Потяните, чтобы открыть",
+  "You are the coach": "Тренер здесь вы",
+  "New signings": "Новые игроки",
+  "Cut to your size": "По вашему размеру"
  },
  "messages": {
   "Your session has ended. Please sign in again.": "Сеанс завершён. Войдите снова.",

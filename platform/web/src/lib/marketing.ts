@@ -299,6 +299,9 @@ export const APP_SCREENS = [
   // 267 Nakhla School's third look, The crest: its homes and its screens (public/screens/school-sig-c-*.png, school-c-*.png).
   "school-sig-c-home",
   "school-sig-c-home-dark",
+  // 312 Look D, the school as a model.
+  "school-sig-d-home",
+  "school-sig-d-home-dark",
   "school-c-home",
   "school-c-parent",
   "school-c-bus",
@@ -661,6 +664,8 @@ export const SCREEN_ALT: Record<AppScreen | DashboardScreen, string> = {
   "electronics-sig-d-home-dark": "Madar's colour stage by night: the devices on coral, blue, gold and emerald, the lists on colour tiles",
   "school-sig-c-home": "Nakhla School in its third look, The crest: the family's greeting over the school in a serif, the children, today at school and the live school bus",
   "school-sig-c-home-dark": "Nakhla School's crest by night: the greeting over the school, today at school on deep green and the live school bus",
+  "school-sig-d-home": "Nakhla School in its fourth look, The model: the school as a realistic 3D model with the child's bus on the road round it, what the child is doing now, and the homework, the fees and the news as a notebook, a card and a bell",
+  "school-sig-d-home-dark": "Nakhla School's model by night: the school and its bus on deep petrol, the child on the bus and the minutes to their stop",
   "school-c-home": "Further down Nakhla School's crest: today at school, the live school bus, homework, fees, pick-up and the library, and the school's news",
   "school-c-parent": "A parent's tab in the crest look: the child's check-in at the gate, who picks her up today and her lessons under a serif title",
   "school-c-bus": "The school bus in the crest look: the morning trip on the map, the stops it passed and the minutes to the child's stop",

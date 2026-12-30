@@ -6356,6 +6356,47 @@ the frame to it and left every drag to the lesson.
 | [x] | 309.3 Reaches the apps in the stores with `CLIENT_APP_RELEASE` 21, as the owner asked (every active app, 4 an hour) | `publish-for-all.test.ts` |
 | [ ] | 309.4 The exam tried on a real iPhone | the owner |
 
+## Phase 311: Seven store looks with living scenes
+
+The owner (30 December): the seven designs of their own shop theme (صبغة,
+الأصلي, البيت, دولاب, كشك, ملعب, ترزي) as templates of the clothes shop,
+"نفس الشكل بالضبط", for every client with their own products, without a link
+to the theme's shop. What makes each one is drawn by the app itself, from the
+shop's products, colours and photos (`look_scene`,
+`mobile/lib/modules/shared/pages/looks`); the rest is Studio's own elements
+in the look's colours and faces. They stay closed (`STORE_LOOKS_OPEN`) until
+the owner opens them: nothing in Studio, /start or the market changes before.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 311.1 The dye bath: a pool that mirrors the word and the garment, beads that fall, a dye that climbs the wall and the cloth; a still scene where a phone can't draw it or asks for less motion | the pictures of `test/looks/look_shots.dart` |
+| [x] | 311.2 The six scenes of each look: the home's first screen, the shop's and the cart's top, the product's stage, its products and its categories | `look_asli_test.dart`, `look_bayt_test.dart`, `look_dolab_test.dart`, `look_koshk_test.dart`, `look_malaab_test.dart`, `look_tarzi_test.dart`, `look_sabgha_test.dart` |
+| [x] | 311.3 `look_scene` on a page: under the status bar and a clear header, over the shop's and the cart's screens too; the product the page is open on, else the shop's first with colours; the bag as the product page fills it | `phase311-store-looks.test.ts` |
+| [x] | 311.4 A photo for each colour of a product and the weight each size is for (`ProductDetails.valuePhotos`, `sizeWeights`; Catalogue › the product); the tailor's tape finds a size by those weights only, and isn't there without them | `phase311-store-looks.test.ts`, `look_tarzi_test.dart` |
+| [x] | 311.5 The seven templates, whole projects, their words in the 13 languages | `phase311-store-looks.test.ts`, `languages-more.test.ts` |
+| [x] | 311.6 The scenes on the owner's phone, under 30 pictures a second: moving, a scene is worked out with fewer dots, fewer still on a phone that falls behind; standing still it is kept as a picture (`look_pace.dart`). Three times fewer costs in the same browser; the phone's own number after it is still to be read | `look_pace_test.dart` |
+| [x] | 311.7 Each template's cover, its words on the market and its own content there; a project started from one gets five cut-out garments in its language (`public/looks-photos`, the owner's own photos), with colours, sizes and weights, and /start says that number | `phase311-store-looks.test.ts`, `phase295-start-templates.test.ts`, `phase295-market-phones.test.ts` (run with the looks open and closed) |
+| [x] | 311.9 To try in a browser before they open: `mobile/test/looks/demo_main.dart` | opened in Chromium at a phone's size |
+| [x] | 311.10 Opened on the owner's word (30 December), beside the designs there were: none is replaced or removed | `phase311-store-looks.test.ts` |
+| [ ] | 311.8 The apps in the stores draw the scenes only from the next `CLIENT_APP_RELEASE` | the owner |
+
+## Phase 312: the school as a model, in real 3D
+
+The owner (30 December): a new look for the school's app, different from the
+others, in 3D, very realistic and premium, proposed as one picture; approved
+the same day ("حلو اوي ابدء اشتغل"), without black, then the plastic made
+metal and the glass real. It stands beside looks A, B and C, which stay as
+they are, and the demo stays look A.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 312.1 The scene, modelled and rendered from nothing (`design/school-3d`): a school of stone, glass and timber on a wooden base with a brass plaque, the bus in painted steel, a notebook, a metal card and a brass bell; its pictures in layers (`mobile/assets/school3d`), the credits in its README | `phase312_school_model_test.dart` (every picture there, their whole size) |
+| [x] | 312.2 The `school` element's new parts, in the app, Studio's canvas and inspector, the API's contract and the WordPress plugin: `date`, `model` (the school's name on the plaque, the child's bus on the road by the stops it passed), `now` (what the child is doing, the minutes, the bus on the map), `homework`, `fees`, `news` (what is painted on them in the app's main colour) | `phase312_school_model_test.dart` |
+| [x] | 312.3 Nakhla School's look D, "The model" (`nakhla-model-signature.ts`, template `school_signature_d`), by day and in a deep petrol night | `signature-looks.test.ts`, `studio-signature-learn.test.ts`, `studio-designs.test.ts` |
+| [ ] | 312.4 Tried on a real mid-range Android phone: the bus's movement and the first opening | |
+| [ ] | 312.5 Reaches the schools' apps with the next `CLIENT_APP_RELEASE`, when the owner says; an app before it leaves the new parts out | the owner |
+| [x] | 312.6 Shown first wherever the school's looks are listed (/start, Studio, the market, the school's story page), every look before it kept; the demo app stays look A (the owner, 30 December: "دا هيبقا الي بيتعرض الاول اه بس التاني يفضل موجود بردو") | `phase223-look-order.test.ts`, `signature-looks.test.ts`, `start-picker.test.ts` |
+
 ## Phase 313: The flower shop's looks Ruban, Majorelle, Herbier and Atelier
 
 The owner (30 December): the four templates of their florist's WordPress

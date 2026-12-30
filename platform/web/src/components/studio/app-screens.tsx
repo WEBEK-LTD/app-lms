@@ -70,7 +70,7 @@ interface Palette {
 export function appPalette(dark: boolean, brand: string, accent: string | null, colours?: PageColours | null): Palette {
   const night = dark && colours?.dark_background ? (colours.dark_surface ?? mix(colours.dark_background, "#FFFFFF", 0.06)) : null;
   const primary = dark ? visibleOn(brand, night ?? "#17162E") : brand;
-  const onPrimary = luminance(primary) > 0.45 ? "#0E0D24" : "#FFFFFF";
+  const onPrimary = luminance(primary) > 0.45 || inkOn(primary) !== "#FFFFFF" ? "#0E0D24" : "#FFFFFF";
   const second = accent ?? "#FF5A1F";
   if (dark) {
     return {

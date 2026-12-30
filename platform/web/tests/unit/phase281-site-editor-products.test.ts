@@ -189,6 +189,7 @@ const AROUND: Record<string, (lang: L) => Promise<ReactNode> | ReactNode> = {
  * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
  * 302 The developers page counts one more endpoint, the courier's days.
  * 295.8 And for Studio's words about its demos' looks: some have more than two.
+ * 312 And Nakhla School's look D among the school's: its only change.
  * 313 The Studio demos page shows the flower shop's looks C to F too, under its "More looks".
  */
 const BEFORE: Record<string, Record<L, string>> = {
@@ -196,12 +197,12 @@ const BEFORE: Record<string, Record<L, string>> = {
   "yallapp-courier": { en: "bd6969b44acba3fb5be9c99d79737bc8b82b7ee9f67128c357e24b98a722dc1e", ar: "0e427180a71a496ec11f14b8a03992e5e7ca2d2953630ea60952261ee82386f5", tr: "054cfee4fa799c4a7f3d49e52abe173a3f922a2456289acecacf276d707c1e62" },
   "yallapp-community": { en: "031d6b74f9ac6faf439244ec4042f3308fde41980d9c7e03c01c168ed8daaf38", ar: "ada76f42397c28bed7154c7ca8f5fd0e66326ec1d059d2fc5533a64e4cc0bea9", tr: "123640ef59e1591dd86b2956ededf96b9194a8a9f7df4239685cf2094af76d3c" },
   demo: { en: "dfbbb87be9ebded17d9d54d676d0cf0714ec492c3ab31c6c66972cf69df2a51c", ar: "c7fec839c8f4d7f3aff71525ef292e1c15792e5959cfce2b89606227675b7494", tr: "2c0e96e20a7c636396403fa9d83a1990b7a886160adb35794f0a0632fa4e4f7c" },
-  "demo-studio": { en: "8761ce4483b7a240638e018b8c32977a0287706023389043facbec7403b58eb4", ar: "07bf0ce1f515da8bcbeb3d674d4d95b5d488df9cdc29767b991ab6436370378e", tr: "b7ffddfb0cf3f1e1f774f361e0f1007e59a10e8ad2138976ce0a3f88be5df688" },
+  "demo-studio": { en: "deb014149c65c6008a26ece2cca488ba9c444f7a36031c82cfa808fc47107ee5", ar: "71dd79a7ecb2c3ea2afaa959fc24827eea1168b2b27134a79ae9b7c7754e4577", tr: "9cda3c2ab1a464ed0ef07d91c3edcc4c4b557dbb83cd7299c0c52193c622f4ed" },
   designers: { en: "9ddf8be46d85bc32ece94eaf7ee13ff48fc0eb581f8cc72377e61880bb68f475", ar: "ba18fd63254b950740d120a975d2d6649da5b8767c5f3172c88569f697cbfb6c", tr: "4850b6e94db65ab264210b6c5eb201857ef0675916a100d2427e86f1dcfb704b" },
   developers: { en: "b876dd6a9063cd871b71f12f521ccd8e2f375afacc7e768c2e0985596b6ed351", ar: "052f7bcf0d011036a73f29e0ea855adf84de0dd8d07383c1fa4487e87ac079e9", tr: "23e2cc7be8c678749fb60ad421b0ccf250f503ead8a90484880a03ca9e8ba208" },
   compare: { en: "f4e6729f53d246164bb8f317a590d669ecbaa370212f7832d8a48cd4aa95a152", ar: "da0a89efef3404c57c440ae7d4e923e689b7dc13ffb0434ee67fb2fc70236304", tr: "29d86bd5daff6d6c29ac037398c7aa648bc32b61fe04f9d6c2754b2a5f6e077a" },
   "demo-unavailable": { en: "7e5f63b82b35eeba0ac2213e285842b9413b2de21795b8c3df6c3bb46deadb11", ar: "b11149b4409466f25486f43ccffb4a37dca58b6dd9a392a773ddd851c7c2ed79", tr: "c8b2dcbfa8c58839f38551141885302c9195579cf057f3b4bae0a506a7ac9194" },
-  "demo-studio-unavailable": { en: "171b212491b8a8b25f93b7f6390121e23f28ae038f13053a574a1f6a945f0abf", ar: "c59f29e81d1ce56d26a9580da98b6d2605138f51e3e7f1a0b9cd417a908b6278", tr: "fabe1984f3accf2efd0b6a22d4988ec0ac02787c55994839cde10963aa0a0514" },
+  "demo-studio-unavailable": { en: "be5d89561365efd40af030e6b875e0c9d4882b4f282ccdf31ef381e87634d3c8", ar: "a12252034243a59b95cf0c27155c3576415cac19360e1cc14dce21785c9292d0", tr: "45080fe81c0f65152f3152230d801e3d4cd49e3c3d73a363fe235f4d06f54922" },
   "compare-one": { en: "4dab0d22b2d86576b2a34d0b88de4923338532235a3c3e7bbe51764efee764db", ar: "d013cd580b8e88bba80f1b7d732ad6826c22f5cc406d14c5f6beeb621de3c99e", tr: "f7eeec0b3da9cc933ab09cdaf0bd3b29963b848b13ccc8ac59be5dc3cc7ab938" },
   "compare-duo": { en: "4ba922ca992d530510391aeaa0c32d8ddee4ada1452f0fc3bb1b4a380d9b8078", ar: "8670682fcbc2a9af474b34e369b7e96cb26cb38fe911b643478559519df61d0a", tr: "6559c6b11a4ba97540b74220de40a64dc1f1b90f6829a985811eceaa3bbeb11d" },
 };
