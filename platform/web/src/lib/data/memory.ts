@@ -287,6 +287,7 @@ import type { TeamActivity, TeamInvitation, TeamInvitationPatch, TeamMember, Tea
 import type { BookingAppointmentMove, PaidTotals, ScheduledNotification, ScheduledNotificationPatch, ScheduledNotificationStatus } from "./types";
 import type { DemoPurgeCounts } from "./types";
 import type { AccountDeletionClose, AccountDeletionRequest, AccountDeletionStatus } from "./types";
+import type { FileRequest, FileRequestAnswer, FileRequestStatus } from "./types";
 import type { AppDeletion, AppDeletionStatus, AppMoveRequest, AppMoveStatus, KeptBillingRecord } from "./types";
 import { assetIdsIn } from "./asset-ids";
 import type { CourseAnswer, CourseAnswerInput, CourseQuestion, CourseQuestionInput, CourseQuestionStatus, CourseReview, CourseReviewPatch, MemberCheckIn } from "./types";
@@ -1013,6 +1014,11 @@ export class MemoryStore implements DataStore {
         return taken.get(of)! <= limit;
       })
       .map((b) => clone({ id: b.id, appId: b.appId, variant: b.variant ?? "app", number: b.number, versionName: b.versionName, versionCode: b.versionCode, status: b.status, release: b.release ?? null, createdAt: b.createdAt, updatedAt: b.updatedAt, finishedAt: b.finishedAt }));
+  }
+
+  async listAppsWithoutMac(since: Date): Promise<string[]> {
+    const builds = [...this.builds.values()].filter((b) => (b.status === "ready" || b.status === "failed") && b.failure?.code === "ios_no_mac_runner" && b.createdAt >= since);
+    return [...new Set(builds.map((b) => b.appId))];
   }
 
   async listBuilds(input: { status?: BuildStatus; limit: number; newestFirst?: boolean }): Promise<Build[]> {
@@ -8928,6 +8934,55 @@ export class MemoryStore implements DataStore {
     if (!request || request.status !== "pending") return false;
     this.accountDeletions.set(id, clone({ ...request, ...close }));
     return true;
+  }
+
+  // 316 Requests for an app's upload key or iPhone file
+
+  private fileRequests = new Map<string, FileRequest>();
+
+  private newestFileRequests(match: (request: FileRequest) => boolean, limit: number): FileRequest[] {
+    return [...this.fileRequests.values()]
+      .filter(match)
+      .sort((a, b) => b.askedAt.getTime() - a.askedAt.getTime() || b.id.localeCompare(a.id))
+      .slice(0, limit)
+      .map(clone);
+  }
+
+  async createFileRequest(request: FileRequest): Promise<boolean> {
+    for (const r of this.fileRequests.values()) {
+      if (r.status === "pending" && r.appId === request.appId && r.variant === request.variant && r.kind === request.kind) return false;
+    }
+    this.fileRequests.set(request.id, clone(request));
+    return true;
+  }
+
+  async getFileRequest(id: string): Promise<FileRequest | null> {
+    const request = this.fileRequests.get(id);
+    return request ? clone(request) : null;
+  }
+
+  async listAppFileRequests(appId: string, limit: number): Promise<FileRequest[]> {
+    return this.newestFileRequests((r) => r.appId === appId, limit);
+  }
+
+  async listFileRequests(statuses: FileRequestStatus[], limit: number): Promise<FileRequest[]> {
+    return this.newestFileRequests((r) => !statuses.length || statuses.includes(r.status), limit);
+  }
+
+  async countFileRequests(status: FileRequestStatus): Promise<number> {
+    return [...this.fileRequests.values()].filter((r) => r.status === status).length;
+  }
+
+  async answerFileRequest(id: string, answer: FileRequestAnswer): Promise<boolean> {
+    const request = this.fileRequests.get(id);
+    if (!request || request.status !== "pending") return false;
+    this.fileRequests.set(id, clone({ ...request, ...answer }));
+    return true;
+  }
+
+  async countFileRequestDownload(id: string, at: Date): Promise<void> {
+    const request = this.fileRequests.get(id);
+    if (request) this.fileRequests.set(id, { ...request, downloadedAt: at, downloads: request.downloads + 1 });
   }
 
   // 70 Sessions kept on the server, and two-step sign-in

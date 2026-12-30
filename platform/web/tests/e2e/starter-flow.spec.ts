@@ -255,10 +255,24 @@ test("138 Growth publishes too: the store keys reach the pipeline, and its build
     },
   });
   await page.goto("/dashboard/builds");
-  const keyLink = page.getByRole("link", { name: "Download Android upload key (keep it safe)" });
-  await expect(keyLink).toHaveAttribute("href", `/api/dashboard/builds/${build.id}/files/keystore`);
-  const download = await page.request.get((await keyLink.getAttribute("href"))!, { maxRedirects: 0 });
-  expect(download.headers()["location"]).toMatch(/^https:\/\/files\.yallapp\.com\.tr\/grace\/upload-key\.zip\?expires=\d+&sig=[0-9a-f]{64}$/);
+  // 316 The upload key has no download: its address answers with the page and what to do, and the client asks for it.
+  const keyHref = `/api/dashboard/builds/${build.id}/files/keystore`;
+  await expect(page.getByRole("link", { name: "Download Android APK" })).toBeVisible();
+  await expect(page.locator(`a[href="${keyHref}"]`)).toHaveCount(0);
+  const early = await page.request.get(keyHref, { maxRedirects: 0 });
+  expect(early.headers()["location"]).toMatch(/\/dashboard\/builds\?download=request$/);
+  await page.goto(keyHref);
+  await expect(page.getByText("This file is given on request.")).toBeVisible();
+  await page.locator("[data-ask-file] summary").click();
+  // Only the file a build made.
+  await expect(page.locator("[data-ask-file]").getByRole("radio")).toHaveCount(1);
+  await page.locator("[data-ask-file]").getByLabel("What do you need it for? (optional)").fill("To keep a copy with our accountant.");
+  await page.getByRole("button", { name: "Send the request" }).click();
+  await expect(page.getByText("Your request was sent. Our team answers you here and by email.")).toBeVisible();
+  await expect(page.locator('[data-file-request="pending"]')).toContainText("Android upload key");
+  // It waits for our team: still closed, and nothing left to ask for.
+  expect((await page.request.get(keyHref, { maxRedirects: 0 })).headers()["location"]).toMatch(/\/dashboard\/builds\?download=request$/);
+  await expect(page.locator("[data-ask-file]")).toHaveCount(0);
 
   // 142 Both apps here (iOS on the plan, the App Store Connect key saved): each can be built alone, Start new build makes both.
   // 102 Builds wait for the account the store reviewers sign in with.
@@ -283,8 +297,44 @@ test("138 Growth publishes too: the store keys reach the pipeline, and its build
   });
   await page.goto("/dashboard/builds");
   // Each file from the last build that made its app: the Android ones stay those of build #1.
-  await expect(page.getByRole("link", { name: "Download iOS build (.ipa)" })).toHaveAttribute("href", `/api/dashboard/builds/${iphone.id}/files/ipa`);
-  await expect(page.getByRole("link", { name: "Download Android upload key (keep it safe)" })).toHaveAttribute("href", `/api/dashboard/builds/${build.id}/files/keystore`);
+  await expect(page.getByRole("link", { name: "Download Android APK" })).toHaveAttribute("href", `/api/dashboard/builds/${build.id}/files/apk`);
+  // 316 The iPhone app's file is asked for too; the history shows the last build of each app.
+  expect((await page.request.get(`/api/dashboard/builds/${iphone.id}/files/ipa`, { maxRedirects: 0 })).headers()["location"]).toMatch(/download=request$/);
+  await page.locator("[data-ask-file] summary").click();
+  await page.locator("[data-ask-file]").getByRole("radio", { name: /iOS build/ }).check();
+  await page.getByRole("button", { name: "Send the request" }).click();
+  await expect(page.locator('[data-file-request="pending"]')).toHaveCount(2);
+  await expect(page.locator("[data-build]")).toHaveCount(2);
+});
+
+test("316 the team approves the upload key and rejects the iPhone file; only then the key downloads", async ({ page, browser }) => {
+  await signIn(page, E2E.starterAdminEmail, E2E.adminPassword);
+  await page.goto("/admin/file-requests");
+  const key = page.getByRole("region", { name: "Android upload key", exact: false }).filter({ hasText: client.email });
+  await expect(key).toContainText("To keep a copy with our accountant.");
+  await key.getByRole("button", { name: "Approve" }).click();
+  await expect(page.getByText("Approved: they can download the file for 7 days, and were emailed.")).toBeVisible();
+  const ipa = page.getByRole("region", { name: "iOS build", exact: false }).filter({ hasText: client.email });
+  await ipa.getByLabel("What to tell the client", { exact: false }).fill("We send it to TestFlight for you.");
+  await ipa.getByRole("button", { name: "Reject" }).click();
+  await expect(page.getByText("Rejected: the file stays closed, and they were emailed.")).toBeVisible();
+  await page.goto("/admin/audit");
+  await expect(page.getByText(/Approved the request of .* for Android upload key/)).toBeVisible();
+
+  const own = await (await browser.newContext()).newPage();
+  await signIn(own, client.email, client.password);
+  await own.goto("/dashboard/builds");
+  const approved = own.locator('[data-file-request="approved"]');
+  await expect(approved).toContainText("Approved. You can download it until");
+  const href = (await approved.getByRole("link", { name: "Download Android upload key" }).getAttribute("href"))!;
+  expect(href).toMatch(/^\/api\/dashboard\/builds\/[0-9a-f-]{36}\/files\/keystore$/);
+  const download = await own.request.get(href, { maxRedirects: 0 });
+  expect(download.headers()["location"]).toMatch(/^https:\/\/files\.yallapp\.com\.tr\/grace\/upload-key\.zip\?expires=\d+&sig=[0-9a-f]{64}$/);
+  const rejected = own.locator('[data-file-request="rejected"]');
+  await expect(rejected).toContainText("Our team says: We send it to TestFlight for you.");
+  await own.context().close();
+  await page.goto("/admin/file-requests?show=approved");
+  await expect(page.getByRole("region", { name: "Android upload key", exact: false }).filter({ hasText: client.email })).toContainText("Downloaded once");
 });
 
 test("the super admin sees signed file links in the build queue", async ({ page }) => {

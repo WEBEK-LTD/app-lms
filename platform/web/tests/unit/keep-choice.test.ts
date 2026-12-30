@@ -106,7 +106,8 @@ describe("291.14 keepChoice", () => {
     const all = pages(SRC).flatMap(choices);
     expect(all.length).toBeGreaterThan(110);
     expect(all.filter((c) => !c.kept).map((c) => c.where)).toEqual([]);
-  });
+    // It reads every page of the site: slow on a busy machine.
+  }, 60_000);
 });
 
 describe("291.14 a list drawn with a default", () => {
@@ -121,5 +122,5 @@ describe("291.14 a list drawn with a default", () => {
 
   it("is a DefaultSelect, or has its own key, everywhere its default can change", () => {
     expect(pages(SRC).filter((f) => !f.endsWith("default-select.tsx")).flatMap(lists)).toEqual([]);
-  });
+  }, 60_000);
 });

@@ -79,6 +79,9 @@ export type EmailTemplateKey =
   | "account_deletion_request"
   | "account_deletion_received"
   | "account_deletion_done"
+  // 316 The upload key or the iPhone file a client asked for
+  | "file_request_approved"
+  | "file_request_rejected"
   // 70 Two-step sign-in
   | "two_step_on"
   | "two_step_off"
@@ -284,6 +287,40 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     body:
       "Hello {{name}},\n\nBuild #{{build_number}} of {{app_name}} (version {{version}}) didn't finish, so nothing was published.\n\n{{reason}}\n\n" +
       "Our team has been told and will look into it. You can also start it again with Try again on the Builds & downloads page:\n{{builds_url}}" +
+      SIGNATURE,
+  },
+  {
+    key: "file_request_approved",
+    name: "File request approved",
+    description: "316 To a client who asked for their Android upload key or iPhone app's file, when the team approves it in Admin › File requests.",
+    placeholders: [
+      NAME,
+      APP_NAME,
+      { name: "file", description: "The file they asked for", sample: "Android upload key" },
+      { name: "open_until", description: "The last day they can download it", sample: "6 Jan 2027" },
+      { name: "answer_line", description: "What the team wrote and a blank line, when they did; empty otherwise", sample: "Keep it somewhere safe.\n\n" },
+      { name: "builds_url", description: "The app's Builds & downloads page", sample: "https://yallapp.com.tr/dashboard/open/0f8e?to=builds" },
+    ],
+    subject: "{{app_name}}: your file is ready to download",
+    body:
+      "Hello {{name}},\n\nYour request for this file of {{app_name}} was approved: {{file}}.\n\n{{answer_line}}You can download it until {{open_until}} on the Builds & downloads page:\n{{builds_url}}\n\n" +
+      "Keep it somewhere safe and don't share it: whoever has it can sign updates of your app." +
+      SIGNATURE,
+  },
+  {
+    key: "file_request_rejected",
+    name: "File request not approved",
+    description: "316 To a client who asked for their Android upload key or iPhone app's file, when the team rejects it in Admin › File requests.",
+    placeholders: [
+      NAME,
+      APP_NAME,
+      { name: "file", description: "The file they asked for", sample: "Android upload key" },
+      { name: "answer_line", description: "What the team wrote and a blank line, when they did; empty otherwise", sample: "Renew your plan first, then ask again.\n\n" },
+      { name: "builds_url", description: "The app's Builds & downloads page", sample: "https://yallapp.com.tr/dashboard/open/0f8e?to=builds" },
+    ],
+    subject: "{{app_name}}: about the file you asked for",
+    body:
+      "Hello {{name}},\n\nWe looked at your request for this file of {{app_name}} and couldn't approve it: {{file}}.\n\n{{answer_line}}Your app and its updates carry on as before. If you still need it, reply to us or ask again on the Builds & downloads page:\n{{builds_url}}" +
       SIGNATURE,
   },
   {

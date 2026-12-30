@@ -3,7 +3,8 @@ import { validApplePayMerchantId } from "../payments/owner-keys";
 import { blocking, preflightChecks, type PreflightCheck, type PreflightDeps } from "../builds/preflight";
 import { newId } from "../crypto/tokens";
 import { BuildRunningError, type DataStore } from "../data/store";
-import { buildOnly, isInProgress, STALLED_MESSAGE } from "../builds/view";
+import { madeRoom } from "../builds/mac-wait";
+import { blocksNext, buildOnly, STALLED_MESSAGE, waitsForMac } from "../builds/view";
 import type { App, AppType, AppVertical, Build, BuildPlatform, BuildRelease, BuildStages, BuildVariant, Client, License, StoreListing } from "../data/types";
 import { courierBuildConfig, courierListing, firebaseHasCourierApp, hasSecondApp, secondAppRoleOf } from "../delivery/courier-app";
 import { isDemoApp } from "../demo/apps";
@@ -332,7 +333,8 @@ export async function queueBuild(
     /** 104.6 "courier": the delivery company's courier app, built from the same app. */
     variant?: BuildVariant;
     /** 138 Queued because Yallapp's own app changed (lib/builds/app-release.ts), for this release of it (else the current one). */
-    cause?: "app_release";
+    /** 314 "no_mac": the iPhone app GitHub had no Mac for, on its own (lib/builds/mac-wait.ts). */
+    cause?: "app_release" | "no_mac";
     appRelease?: number;
     /** 142 Only this platform's app (the owner's Android only / iPhone only); a rebuild as it was keeps its build's. Missing: both. */
     only?: BuildPlatform;
@@ -381,7 +383,7 @@ export async function queueBuild(
   }
   // One build at a time per app, whichever of its apps; versions go up within each.
   const running = (await store.listBuildsByApp(app.id, 1, "all"))[0];
-  if (isInProgress(running, now)) return { ok: false, reason: "build_running" };
+  if (blocksNext(running, now)) return { ok: false, reason: "build_running" };
   const last = (await store.listBuildsByApp(app.id, 1, variant))[0];
   if (last && compareVersions(input.versionName, last.versionName) < 0) return { ok: false, reason: "version_too_low" };
 
@@ -425,7 +427,8 @@ export async function queueBuild(
   const autoPublish = hasFeature(plan, "auto_publish");
   const ios = hasFeature(plan, "ios");
   // 142 One platform's app alone: the main app only; an iPhone one needs iOS on the plan and the App Store Connect key.
-  const only = variant === "app" ? (input.only ?? (input.from ? buildOnly(input.from) : null) ?? undefined) : undefined;
+  // 314 And the second apps' iPhone app, when GitHub had no Mac for it.
+  const only = variant === "app" || input.cause === "no_mac" ? (input.only ?? (input.from ? buildOnly(input.from) : null) ?? undefined) : undefined;
   if (only === "ios" && !iosBuildAvailable(app, plan)) return { ok: false, reason: "ios_unavailable" };
   // 87.1 What the build would trip over: errors stop it here, with what to do.
   // 142 Android alone: what only the iPhone app would trip over doesn't stop it.
@@ -433,7 +436,8 @@ export async function queueBuild(
   if (blocking(checks).length > 0) return { ok: false, reason: "preflight", checks };
   // A build that stopped without reporting (a cancelled or crashed run) mustn't block the app for ever: close it.
   if (running && (running.status === "queued" || running.status === "building")) {
-    await store.updateBuild(running.id, { status: "failed", message: STALLED_MESSAGE, finishedAt: now }, now);
+    // 314 An iPhone app waiting for a Mac makes room, and is queued again after this one unless this one makes it.
+    await store.updateBuild(running.id, waitsForMac(running) ? madeRoom(running, now) : { status: "failed", message: STALLED_MESSAGE, finishedAt: now }, now);
   }
   // 255 The app's custom app, as assigned now (the main app only; a rebuild follows today's assignment too).
   // Its store kit fills what the client's listing doesn't have (screenshots, the Arabic listing); the client's own wins.
@@ -463,7 +467,7 @@ export async function queueBuild(
         release: autoPublish
           ? { ...buildReleaseOf(app), appRelease: input.appRelease ?? CLIENT_APP_RELEASE, ...(input.cause ? { cause: input.cause } : {}), ...(only ? { only } : {}) }
           : only
-            ? { androidRollout: null, iosPhased: false, only }
+            ? { androidRollout: null, iosPhased: false, only, ...(input.cause ? { cause: input.cause } : {}) }
             : null,
         createdAt: now,
         startedAt: null,
