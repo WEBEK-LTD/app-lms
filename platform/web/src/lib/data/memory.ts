@@ -7844,6 +7844,13 @@ export class MemoryStore implements DataStore {
     return file && file.appId === appId ? clone(file) : null;
   }
 
+  async getMediaFiles(appId: string, ids: readonly string[]): Promise<MediaFile[]> {
+    return [...new Set(ids)].flatMap((id) => {
+      const file = this.mediaFiles.get(id);
+      return file && file.appId === appId ? [clone(file)] : [];
+    });
+  }
+
   async getMediaFileById(id: string): Promise<MediaFile | null> {
     const file = this.mediaFiles.get(id);
     return file ? clone(file) : null;

@@ -23,7 +23,7 @@ const label = "flex flex-col gap-1 text-[13px] font-semibold text-ink-3";
 /** 115.12 Studio › Offers & club: the owner's coupons and automatic offers, and the delivery club's plans. */
 export default async function OffersPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { app } = await requireClient("orders");
-  const { t, lang } = await dashboardText();
+  const { t, k, lang } = await dashboardText();
   if (!isFood(app)) return <NotMarket title={t("market.offers")} t={t} />;
   const error = (await searchParams).error;
   const store = await getStore();
@@ -39,7 +39,7 @@ export default async function OffersPage({ searchParams }: { searchParams: Promi
       <PageHeader title={t("market.offers")} description={t("market.offersIntro")} />
       {error ? (
         <Notice tone="danger" icon="error">
-          {error}
+          {k(error)}
         </Notice>
       ) : null}
 

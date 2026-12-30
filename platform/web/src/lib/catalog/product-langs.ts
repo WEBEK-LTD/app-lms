@@ -96,6 +96,20 @@ export function readProductTranslations(read: (field: string) => string, words: 
   return Object.keys(out).length ? out : null;
 }
 
+/**
+ * 317 The form asks for the choices' words only: the product's other translated words (its details'
+ * lines and its specifications' values, 228.7) stay as they were saved. A choice that is gone goes with its words.
+ */
+export function keptWords(saved: Parameters<typeof productWords>[0] & Pick<CatalogProduct, "translations"> | null, asked: readonly string[], typed: ProductTranslations | null): ProductTranslations | null {
+  const choices = new Set([...asked, ...(saved ? productWords(saved) : [])]);
+  const out: ProductTranslations = { ...typed };
+  for (const [lang, t] of Object.entries(saved?.translations ?? {})) {
+    const others = Object.entries(t?.words ?? {}).filter(([word]) => !choices.has(word));
+    if (others.length) out[lang] = { ...out[lang], words: { ...Object.fromEntries(others), ...out[lang]?.words } };
+  }
+  return Object.keys(out).length ? out : null;
+}
+
 /** Translations as JSON from the owner's API (Yallapp Business), checked; undefined when not valid. */
 export function parseProductTranslations(value: unknown): ProductTranslations | null | undefined {
   if (value === null) return null;

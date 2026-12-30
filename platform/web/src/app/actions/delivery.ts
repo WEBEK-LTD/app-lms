@@ -17,7 +17,7 @@ import { courierMayHave, reviewUserId } from "@/lib/delivery/review";
 import { parseCourierForm, parseDeliverySettings, parseServiceForm } from "@/lib/delivery/forms";
 import { COMPANY_STEPS, shipmentReference } from "@/lib/delivery/service";
 import { DELIVERY_LIMITS, deliverySettingsOf } from "@/lib/delivery/settings";
-import { formValues, type FormState } from "@/lib/forms";
+import { contactOf, formValues, type FormState } from "@/lib/forms";
 import { hostedSignInMethods } from "@/lib/hosted/sign-in-methods";
 import { imageType } from "@/lib/images";
 import type { TeamPermission } from "@/lib/team/permissions";
@@ -195,7 +195,7 @@ export async function updateCourierAction(_: FormState, formData: FormData): Pro
   if (!courier) return { message: "This courier doesn't exist anymore." };
   const parsed = parseCourierForm(values, appPhoneCode(app, context.client.country), signsInByEmailOnly(app));
   if (!parsed.ok) return { errors: parsed.errors, values };
-  const saved = await store.updateCourier(app.id, courier.id, parsed.value, new Date());
+  const saved = await store.updateCourier(app.id, courier.id, { ...parsed.value, ...contactOf(formData, parsed.value, courier) }, new Date());
   if (!saved.ok) return { errors: { phone: "You already have a courier with this number or email." }, values };
   await recordStaffChange(context, `Edited the courier ${parsed.value.name}`);
   refresh();

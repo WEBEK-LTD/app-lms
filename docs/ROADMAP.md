@@ -6355,3 +6355,17 @@ the frame to it and left every drag to the lesson.
 | [x] | 309.2 The premium and Studio lessons measure that area (they counted no bars, so a frame was taller than what is in view), with a strip of the lesson left to scroll by | `phase309_exam_in_lesson_test.dart` |
 | [x] | 309.3 Reaches the apps in the stores with `CLIENT_APP_RELEASE` 21, as the owner asked (every active app, 4 an hour) | `publish-for-all.test.ts` |
 | [ ] | 309.4 The exam tried on a real iPhone | the owner |
+
+## Phase 317: the dashboard's saves keep what their form doesn't show
+
+Found on 30 December while Yallapp Business got the dashboard's pages (315), each checked in the code and shown by a test that fails without its fix.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 317.1 Delivery settings of a marketplace or a food company: its country, taxes, ways to pay, areas and couriers' terms were erased by any save on that page | `phase317-dashboard-saves.test.ts` |
+| [x] | 317.2 A courier, a driver or a teacher: the contact the form doesn't ask for (the email, where people sign in by number) was erased by a save | the same |
+| [x] | 317.3 A school's people: unticking Active was never saved | the same |
+| [x] | 317.4 A product's variations in KWD, BHD, OMR and other currencies of three digits: any price of their own was refused | the same |
+| [x] | 317.5 A product's translated detail lines, and a restaurant's dish's size, days and file mark, stay after a save | the same |
+| [x] | 317.6 A student's PDF, an excuse's and a leave's document open from the dashboard (they answered 403) | the same |
+| [x] | 317.7 What the marketplace's offers, settings, couriers' terms, complaints and joining forms answer, in Arabic and Turkish | the same |

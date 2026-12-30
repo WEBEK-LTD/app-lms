@@ -21,6 +21,17 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
   return errors;
 }
 
+/**
+ * 317 A person's mobile number and email after a save: a form that asks for one of them only (the way
+ * people sign in to that app) leaves the other as it was.
+ */
+export function contactOf<T extends { phone: string | null; email: string | null }>(formData: FormData, typed: T, saved: { phone: string | null; email: string | null } | null): { phone: string | null; email: string | null } {
+  return {
+    phone: formData.has("phone") || !saved ? typed.phone : saved.phone,
+    email: formData.has("email") || !saved ? typed.email : saved.email,
+  };
+}
+
 /** String values from FormData, skipping files and the listed secret fields. */
 export function formValues(formData: FormData, omit: string[] = []): Record<string, string> {
   const values: Record<string, string> = {};

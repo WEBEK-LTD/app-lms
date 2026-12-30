@@ -9967,6 +9967,12 @@ export class MysqlStore implements DataStore {
     return row ?? null;
   }
 
+  async getMediaFiles(appId: string, ids: readonly string[]): Promise<MediaFile[]> {
+    if (!ids.length) return [];
+    const m = schema.mediaFiles;
+    return this.run((db) => db.select().from(m).where(and(eq(m.appId, appId), inArray(m.id, [...new Set(ids)]))));
+  }
+
   async getMediaFileById(id: string): Promise<MediaFile | null> {
     const [row] = await this.run((db) => db.select().from(schema.mediaFiles).where(eq(schema.mediaFiles.id, id)).limit(1));
     return row ?? null;

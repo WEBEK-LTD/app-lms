@@ -12,7 +12,7 @@ import { newId } from "@/lib/crypto/tokens";
 import { getStore } from "@/lib/data";
 import type { App, CourseSetup } from "@/lib/data/types";
 import { notifyDeps } from "@/lib/delivery/flow";
-import { formValues, type FormState } from "@/lib/forms";
+import { contactOf, formValues, type FormState } from "@/lib/forms";
 import { hostedSignInMethods } from "@/lib/hosted/sign-in-methods";
 import { imageType } from "@/lib/images";
 import { publishCourse, returnCourse } from "@/lib/teachers/courses";
@@ -77,7 +77,8 @@ export async function saveTeacherAction(_: FormState, formData: FormData): Promi
   const picture = await photo(context, formData.get("photo"), now);
   if ("error" in picture) return { errors: { photo: picture.error }, values };
   const photoAssetId = picture.assetId ?? (formData.get("removePhoto") === "on" ? null : (existing?.photoAssetId ?? null));
-  const { name, phone, email, bio, subjects, shareBp, featured } = parsed.value;
+  const { phone, email } = contactOf(formData, parsed.value, existing);
+  const { name, bio, subjects, shareBp, featured } = parsed.value;
   if (existing) {
     // Saving an application approves it.
     const saved = await store.updateTeacher(app.id, existing.id, { name, phone, email, bio, subjects, shareBp, featured, photoAssetId, sample: false, ...(existing.status === "applied" ? { status: "active" as const, note: null } : {}) }, now);

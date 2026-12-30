@@ -34,7 +34,7 @@ const label = "text-[13px] font-semibold text-ink-3";
 export default async function ComplaintPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string }> }) {
   const context = await requireClient("orders");
   const { app } = context;
-  const { t, lang } = await dashboardText();
+  const { t, k, lang } = await dashboardText();
   if (!isFood(app)) return <NotMarket title={t("market.complaints")} t={t} />;
   const { id } = await params;
   if (!/^\d{1,15}$/.test(id)) notFound();
@@ -59,7 +59,7 @@ export default async function ComplaintPage({ params, searchParams }: { params: 
     <>
       {error ? (
         <Notice tone="danger" icon="error">
-          {error}
+          {k(error)}
         </Notice>
       ) : null}
       <Section titleId="h-what" title={t(`market.r_${c.reason}` as DashKey)} actions={<ComplaintStatusBadge status={c.status} t={t} />}>
