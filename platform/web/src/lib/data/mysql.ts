@@ -426,10 +426,19 @@ export const CONNECT_TRIES = 3;
 const RETRYABLE = new Set(["PROTOCOL_CONNECTION_LOST", "ECONNRESET", "EPIPE", "ETIMEDOUT", "ER_CON_COUNT_ERROR"]);
 
 /**
+ * 317 Tries for a query or a transaction the database gave up on because two
+ * of them waited for each other (a deadlock: six servers confirming the same
+ * donation at once). It undoes the whole transaction and asks for it to be
+ * run again, so nothing is applied twice.
+ */
+export const DEADLOCK_TRIES = 5;
+
+/**
  * Runs a query, trying it once more when its connection failed (as before),
  * and 284 up to CONNECT_TRIES in all when the connect itself failed: a
  * connect that timed out or a server with no connection free, where the
- * query was never sent.
+ * query was never sent. 317 A deadlock is tried again after a short wait, up
+ * to DEADLOCK_TRIES in all.
  */
 export async function withRetry<T>(call: () => Promise<T>): Promise<T> {
   for (let attempt = 1; ; attempt += 1) {
@@ -437,6 +446,11 @@ export async function withRetry<T>(call: () => Promise<T>): Promise<T> {
       return await call();
     } catch (error) {
       const code = errorCode(error);
+      if (code === "ER_LOCK_DEADLOCK" && attempt < DEADLOCK_TRIES) {
+        // Not all at the same moment again: each waits a little of its own.
+        await new Promise((resolve) => setTimeout(resolve, attempt * 10 + Math.random() * 40));
+        continue;
+      }
       if (!code || !RETRYABLE.has(code)) throw error;
       if (attempt >= (connectFailed(error) ? CONNECT_TRIES : 2)) throw error;
     }

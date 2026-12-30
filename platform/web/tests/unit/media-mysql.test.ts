@@ -38,6 +38,10 @@ describe.skipIf(!url)("51 media on MySQL", () => {
     await store.updateMediaFile(app.id, a.id, { name: "Renamed.mp4", public: true, updatedAt: NOW });
     expect(await store.getMediaFileById(a.id)).toMatchObject({ name: "Renamed.mp4", public: true });
     expect(await store.getMediaFile("another-app", a.id)).toBeNull();
+    // 317 Several at once, each app's own only.
+    expect((await store.getMediaFiles(a.appId, [a.id, b.id, a.id, "gone"])).map((file) => file.id).sort()).toEqual([a, b].filter((file) => file.appId === a.appId).map((file) => file.id).sort());
+    expect(await store.getMediaFiles("another-app", [a.id, b.id])).toEqual([]);
+    expect(await store.getMediaFiles(a.appId, [])).toEqual([]);
     await store.deleteMediaFile(app.id, b.id);
     expect(await store.mediaUsage(app.id)).toBe(3_000_000_000);
 

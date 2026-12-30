@@ -6401,3 +6401,4 @@ Found on 30 December while Yallapp Business got the dashboard's pages (315), eac
 | [x] | 317.5 A product's translated detail lines, and a restaurant's dish's size, days and file mark, stay after a save | the same |
 | [x] | 317.6 A student's PDF, an excuse's and a leave's document open from the dashboard (they answered 403) | the same |
 | [x] | 317.7 What the marketplace's offers, settings, couriers' terms, complaints and joining forms answer, in Arabic and Turkish | the same |
+| [x] | 317.8 A payment, an order or any other write the database undid because two servers waited for each other (a deadlock) is run again, up to five times; a donation confirmed by six servers at once failed 15 times in 400 before, none after | `phase284-db-connect.test.ts`, `donations-mysql.test.ts` |
