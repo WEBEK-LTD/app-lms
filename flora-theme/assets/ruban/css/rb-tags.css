@@ -40,7 +40,7 @@ html[dir="rtl"] .rb-tagw { --tilt-dir: -1; }
 }
 .rb-tag__im img { max-height: 112%; max-width: 92%; width: auto; height: auto; filter: drop-shadow(0 10px 10px rgba(43, 22, 51, .2)); margin-bottom: 6px; transition: transform .5s var(--rb-ease); }
 .rb-tag__im img.is-photo { width: 100%; height: 100%; max-height: none; max-width: none; object-fit: cover; border-radius: 12px; margin: 0; }
-.rb-tag__n { position: absolute; left: 7%; right: 7%; top: 68%; font: 400 clamp(15px, 13cqi, 19.5px)/1.02 var(--rb-serif); text-align: center; letter-spacing: -.01em; }
+.rb-tag__n { position: absolute; left: 7%; right: 7%; top: 68%; font: 400 clamp(13px, 13cqi, 19.5px)/1.02 var(--rb-serif); text-align: center; letter-spacing: -.01em; }
 html[dir="rtl"] .rb-tag__n { font-weight: 700; letter-spacing: 0; line-height: 1.2; }
 .rb-tag__c { position: absolute; left: 0; right: 0; bottom: 6%; text-align: center; font: 600 11px var(--rb-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--rb-mute); }
 html[dir="rtl"] .rb-tag__c { letter-spacing: 0; font-size: 12px; }
@@ -70,6 +70,14 @@ html[dir="rtl"] .rb-tag__c { letter-spacing: 0; font-size: 12px; }
 
 @media (max-width: 1080px) {
 	.rb-tags__row { min-height: 0; }
+}
+/* Tablets: eight narrow tags, so each is taller and its number stays on one line under the name. */
+@media (min-width: 768px) and (max-width: 1180px) {
+	.rb-tag { aspect-ratio: 152 / 330; }
+	.rb-tag__im { height: 43%; }
+	.rb-tag__n { top: 62%; left: 4%; right: 4%; }
+	.rb-tag__c { font-size: 10px; letter-spacing: .02em; white-space: nowrap; }
+	html[dir="rtl"] .rb-tag__c { font-size: 11px; }
 }
 @media (max-width: 767px) {
 	.rb-tags { padding: 40px 0 10px; }

@@ -3,7 +3,7 @@ Contributors: yallapp
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,11 @@ Yes. Orders keep the same delivery, sender, recipient and gift-message fields, a
 Products, categories and pages have French and Arabic tabs in their edit screens. Theme texts are in languages/ (fr_FR and ar) and can be changed in Flora Admin › Languages › Strings.
 
 == Changelog ==
+
+= 1.4.1 =
+* Majorelle: long collection names such as "Anniversaire" stay whole in the open panel, the names of closed panels stand under their numbers, and the open panel is straight in Arabic.
+* Ruban: on tablets the gift tags are taller, so a name never covers the number of gifts.
+* Atelier: occasion and little-extra names stay whole on phones.
 
 = 1.4.0 =
 * New: Flora Admin › Email campaigns. Twelve ready designs in English, French and Arabic, and a full visual editor to change one or draw one from an empty page. Send to all members, customers, a list or one person, now or on a date in the shop's time. Import contacts from a CSV or Excel file. Results show opens, clicks and goodbyes; every email carries an unsubscribe link. It sends through the SMTP set in Flora Admin › Emails › Sending.

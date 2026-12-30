@@ -514,9 +514,10 @@
 .mj-panelsec{padding-block:clamp(72px,8vw,110px) clamp(60px,6vw,90px)}
 .mj-panels{display:flex;gap:12px;block-size:clamp(360px,34vw,480px);margin:0;padding:0;list-style:none;perspective:1400px}
 .mj-pan{position:relative;flex:1;min-inline-size:0;border-radius:var(--mj-radius);background:linear-gradient(160deg,color-mix(in srgb,var(--bg) 70%,#fff),var(--bg));transform:rotateY(-24deg);transform-origin:left center;transition:flex .8s var(--mj-ease-out),transform .8s var(--mj-ease-out),box-shadow .5s;overflow:hidden}
-:root[dir="rtl"] .mj-pan{transform:rotateY(24deg);transform-origin:right center}
+:root[dir="rtl"] .mj-pan:not(.is-open){transform:rotateY(24deg)}
+:root[dir="rtl"] .mj-pan{transform-origin:right center}
 .mj-pan.is-open{flex:3.4;transform:none;box-shadow:var(--mj-shadow)}
-.mj-pan__in{position:absolute;inset:0;display:block;text-decoration:none;color:var(--mj-ink)}
+.mj-pan__in{position:absolute;inset:0;display:block;container-type:inline-size;text-decoration:none;color:var(--mj-ink)}
 .mj-pan__top{position:absolute;inset-inline:18px;inset-block-start:18px;display:flex;justify-content:space-between;color:rgba(28,20,24,.7)}
 .mj-pan__obj{position:absolute;inset-inline-start:50%;inset-block-end:30px;inline-size:84%;block-size:62%;display:flex;align-items:flex-end;justify-content:center;transform:translateX(-50%) translateY(20px);transition:all .8s var(--mj-ease-out)}
 :root[dir="rtl"] .mj-pan__obj{transform:translateX(50%) translateY(20px)}
@@ -526,12 +527,20 @@
 :root[dir="rtl"] .mj-pan.is-open .mj-pan__obj{transform:translateX(50%)}
 .mj-pan__name{position:absolute;inset-inline-start:18px;inset-block-end:18px;font:700 clamp(1.5rem,1.2rem + .8vw,2.25rem)/1 var(--mj-display);font-stretch:80%;letter-spacing:-.005em;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
 :root[dir="rtl"] .mj-pan__name{transform:none;letter-spacing:0}
-.mj-pan.is-open .mj-pan__name{writing-mode:horizontal-tb;transform:none;inset-inline-start:26px;inset-block-end:24px;max-inline-size:52%;font-size:clamp(2.5rem,1.6rem + 2.4vw,4.375rem);line-height:.9;white-space:normal}
+/* A closed panel: the upright name starts under the number; a narrow one keeps the number only. */
+@media (min-width:761px){
+	.mj-pan:not(.is-open) .mj-pan__name{inset:46px auto auto 16px}
+	:root[dir="rtl"] .mj-pan:not(.is-open) .mj-pan__name{inset:46px 16px auto auto}
+	@container (max-width:150px){.mj-pan__top .mj-num+.mj-num{display:none}}
+}
+.mj-pan.is-open .mj-pan__name{writing-mode:horizontal-tb;transform:none;inset-inline-start:26px;inset-block-end:24px;max-inline-size:56%;font-size:clamp(2.5rem,1.6rem + 2.4vw,4.375rem);line-height:.9;white-space:normal}
+/* The longest word (--long letters) stays whole: the name is set smaller when the panel is narrow. */
+@supports (width:1cqi){.mj-pan.is-open .mj-pan__name{font-size:min(clamp(2.5rem,1.6rem + 2.4vw,4.375rem),calc(56cqi / (var(--long,8) * .45)))}}
 .mj-pan__go{position:absolute;inset-inline-end:22px;inset-block-end:24px;inline-size:64px;block-size:64px;opacity:0;transform:scale(.6);transition:all .5s var(--mj-spring)}
 .mj-pan.is-open .mj-pan__go{opacity:1;transform:none}
 @media (max-width:760px){
 	.mj-panels{display:grid;grid-auto-flow:column;grid-auto-columns:72%;block-size:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;perspective:none}
-	.mj-pan,.mj-pan.is-open{transform:none;block-size:380px;scroll-snap-align:start}
+	.mj-pan,.mj-pan.is-open,:root[dir="rtl"] .mj-pan:not(.is-open){transform:none;block-size:380px;scroll-snap-align:start}
 	.mj-pan .mj-pan__name{writing-mode:horizontal-tb;transform:none;font-size:2rem;max-inline-size:70%}
 	.mj-pan .mj-pan__obj{inset-inline-start:50%;block-size:62%;inline-size:76%}
 }

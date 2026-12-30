@@ -46,7 +46,7 @@ $tints = array( '#FFF1C9', '#FFD6E2', '#FFE0C7', '#F8D9EE', '#E4ECE2', '#E2E7F6'
 						?>
 					</span></span>
 					<span class="mj-pan__obj"><?php echo yf_mj_obj( $it['d'], '', array( 'alt' => '', 'sizes' => '(min-width: 900px) 320px, 60vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-					<span class="mj-pan__name"><?php echo esc_html( $it['name'] ); ?></span>
+					<span class="mj-pan__name" style="--long:<?php echo (int) max( array_map( 'mb_strlen', preg_split( '/[\s\-]+/u', (string) $it['name'] ) ?: array( '' ) ) ); ?>"><?php echo esc_html( $it['name'] ); ?></span>
 					<span class="mj-round mj-round--rose mj-pan__go" aria-hidden="true"><?php echo yf_mj_arrow(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				</a>
 			</li>

@@ -185,6 +185,7 @@ a:hover>.yf-s-arrow,a:focus-visible>.yf-s-arrow,a:hover .yf-s-cats__meta .yf-s-a
 .yf-s-occ__link:hover .yf-s-occ__arch img{transform:scale(1.05)}
 .yf-s-occ__link:hover .yf-s-occ__name,.yf-s-occ__link:focus-visible .yf-s-occ__name{background:var(--yf-blush);border-color:var(--yf-blush);color:var(--yf-wine)}
 .yf-s-occ__link:focus-visible{outline:none}
+@media (max-width:599px){.yf-s-occ__name{padding-inline:5px;font-size:13px}} /* long words stay whole */
 .yf-s-occ__link:focus-visible .yf-s-occ__arch{box-shadow:var(--yf-focus)}
 @media (min-width:600px){.yf-s-occ__track{--yf-track-w:22%}}
 @media (min-width:900px){.yf-s-occ__track{--yf-track-w:calc((100% - 7 * var(--yf-gap)) / 8)}.yf-s-occ__name{font-size:var(--yf-fs-md)}}
@@ -387,6 +388,7 @@ a:hover>.yf-s-arrow,a:focus-visible>.yf-s-arrow,a:hover .yf-s-cats__meta .yf-s-a
 .yf-s-extras__add:focus-visible{outline:none;box-shadow:var(--yf-focus)}
 .yf-s-extras__add.loading{opacity:.5;pointer-events:none}
 .yf-s-extras__add.added{background:var(--yf-moss);border-color:var(--yf-moss);color:var(--yf-on-dark)}
+@media (max-width:599px){.yf-s-extras__item{grid-template-columns:minmax(0,1fr);justify-items:start}} /* the button goes under the name */
 .yf-s-extras__item .added_to_cart{grid-column:1 / -1;font-size:var(--yf-fs-xs);color:var(--yf-rose)}
 @media (min-width:600px){.yf-s-extras__track{--yf-track-w:28%}}
 @media (min-width:1024px){
