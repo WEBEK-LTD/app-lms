@@ -16438,6 +16438,24 @@ abstract class AppLocalizations {
   /// **'{route} · {stop} stop'**
   String studioSchoolBusRoute(String route, String stop);
 
+  /// 312 The school home: the child is on the school bus now
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is on the bus'**
+  String studioSchoolOnBus(String name);
+
+  /// 312 The button that opens the school bus on the map
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the bus'**
+  String get studioSchoolFollowBus;
+
+  /// 312 Under a large number: the minutes until the bus reaches the child's stop
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get studioSchoolMinutes;
+
   /// 128 Today's card on a holiday or break; its name is under it.
   ///
   /// In en, this message translates to:

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { StudioNode } from "@/lib/pages/types";
+import { phonePicture } from "@/lib/studio-market/phone-pictures";
 import { mix } from "./inks";
 import { ARABIC_SCRIPT, leadingFor } from "./leading";
 
@@ -22,6 +23,13 @@ export interface SchoolWords {
   next: string;
   bus: string;
   busRoute: string;
+  // 312 The model, what the child is doing now, and the family's things.
+  onBus: string;
+  minutes: string;
+  followBus: string;
+  homework: string;
+  fees: string;
+  news: string;
 }
 
 export const SCHOOL_WORDS_EN: SchoolWords = {
@@ -35,6 +43,12 @@ export const SCHOOL_WORDS_EN: SchoolWords = {
   next: "Next: Arabic at 08:50",
   bus: "Bus home leaves 14:20",
   busRoute: "Route 1 · Road 9 stop",
+  onBus: "Lina is on the bus",
+  minutes: "min",
+  followBus: "Follow the bus",
+  homework: "Homework",
+  fees: "Fees",
+  news: "School news",
 };
 
 /** The approved card's colours by day and by night. */
@@ -47,7 +61,28 @@ function initials(label: string): string {
   return name.slice(0, 1).toUpperCase() + (ARABIC_SCRIPT.test(name) ? "ح" : "H");
 }
 
-export function SchoolCard({ node, dark, brand, color, words, title }: { node: StudioNode; dark: boolean; brand: string; color: string | null; words: SchoolWords; title: string | null }) {
+/** 312 The model's pictures (public/school-3d, the app's own: design/school-3d), at the size the canvas shows them. */
+const picture = (name: string, width: number) => `url("${phonePicture(`/school-3d/${name}.webp`, "", width)}")`;
+
+/** 312 One of the family's things: its picture, what is painted on it in the app's main colour, and its name (the app writes what waits there under it). */
+function Thing({ thing, brand, ink, muted, name }: { thing: "homework" | "fees" | "news"; brand: string; ink: string; muted: string; name: string }) {
+  const mask = `${picture(`${thing}_paint`, 170)} center / contain no-repeat`;
+  const clip: CSSProperties = { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" };
+  return (
+    <div style={{ textAlign: "center", minWidth: 0, width: "100%" }}>
+      <div style={{ position: "relative", aspectRatio: "390 / 312", background: `${picture(thing, 170)} center / contain no-repeat` }}>
+        {thing === "news" ? null : (
+          <div style={{ position: "absolute", inset: 0, isolation: "isolate", WebkitMask: mask, mask, background: mask }}>
+            <div style={{ position: "absolute", inset: 0, background: brand, mixBlendMode: "multiply" }} />
+          </div>
+        )}
+      </div>
+      <div style={{ ...clip, fontSize: 15, lineHeight: 1.45, fontWeight: 700, color: ink, marginTop: 2 }}>{name}</div>
+    </div>
+  );
+}
+
+export function SchoolCard({ node, dark, brand, color, words, title, app }: { node: StudioNode; dark: boolean; brand: string; color: string | null; words: SchoolWords; title: string | null; app?: string }) {
   const c = dark ? NIGHT : DAY;
   const section = node.school?.section ?? "today";
   if (section === "greeting") {
@@ -83,6 +118,54 @@ export function SchoolCard({ node, dark, brand, color, words, title }: { node: S
             {label}
           </span>
         ))}
+      </div>
+    );
+  }
+  if (section === "date") return <div style={{ fontSize: 14, lineHeight: 1.5, color: color ?? c.ink2 }}>{words.date}</div>;
+  if (section === "model") {
+    // The bus on the road, as the app draws it near the end of its route; the school's name on the plaque.
+    return (
+      <div style={{ position: "relative", aspectRatio: "1170 / 912", containerType: "inline-size", background: `${picture("bus", 360)} 0 0 / 100% 100%, ${picture("model", 360)} 0 0 / 100% 100%` }}>
+        <div dir="auto" style={{ position: "absolute", left: "38.6%", width: "22.8%", top: "91.2%", height: "4%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "2.7cqw", fontWeight: 700, color: "#55390F", whiteSpace: "nowrap", overflow: "hidden" }}>
+          {app}
+        </div>
+      </div>
+    );
+  }
+  if (section === "homework" || section === "fees" || section === "news") {
+    return <Thing thing={section} brand={brand} ink={color ?? c.ink} muted={c.ink2} name={title ?? words[section]} />;
+  }
+  if (section === "now") {
+    const ink = color ?? c.ink;
+    const kid = (on: boolean): CSSProperties => ({ height: 34, lineHeight: "34px", padding: "0 16px", borderRadius: 17, fontSize: 14, fontWeight: 700, background: on ? brand : undefined, color: on ? "#FFFFFF" : c.ink2 });
+    return (
+      <div style={{ padding: 16 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", borderRadius: 24, padding: "5px 4px", background: mix(dark ? "#143F4A" : "#FFFFFF", ink, 0.06) }}>
+            {[words.childOne, words.childTwo].map((label, i) => (
+              <span key={label} style={kid(i === 0)}>
+                {label.split("·")[0]!.trim()}
+              </span>
+            ))}
+          </div>
+          <span style={{ fontSize: 14, color: c.ink2 }}>{words.childOne.split("·")[1]?.trim()}</span>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 10 }}>
+          <div style={{ flexGrow: 1 }}>
+            <div style={{ fontSize: 20, lineHeight: 1.4, fontWeight: 800, color: ink }}>{words.onBus}</div>
+            <div style={{ fontSize: 14, lineHeight: 1.5, color: c.ink2 }}>{words.busRoute}</div>
+          </div>
+          <div style={{ textAlign: "center" }}>
+            <div style={{ fontSize: 32, lineHeight: 1.1, fontWeight: 800, color: ink }}>11</div>
+            <div style={{ fontSize: 13, color: c.ink2 }}>{words.minutes}</div>
+          </div>
+        </div>
+        <div style={{ marginTop: 14, height: 48, borderRadius: 16, background: brand, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 16, fontWeight: 700 }}>
+          <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 22 }}>
+            directions_bus
+          </span>
+          {words.followBus}
+        </div>
       </div>
     );
   }

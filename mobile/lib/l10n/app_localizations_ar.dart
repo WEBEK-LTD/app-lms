@@ -10355,6 +10355,17 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String studioSchoolOnBus(String name) {
+    return '$name في الحافلة';
+  }
+
+  @override
+  String get studioSchoolFollowBus => 'تتبّع الحافلة';
+
+  @override
+  String get studioSchoolMinutes => 'دقيقة';
+
+  @override
   String get studioSchoolDayOff => 'لا دراسة اليوم';
 
   @override

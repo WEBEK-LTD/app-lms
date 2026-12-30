@@ -78,6 +78,10 @@ export type SignatureWord =
   | "ncLibrary"
   | "ncNews"
   | "ncAllNews"
+  // 312 Its look D (The model), signed out.
+  | "ndFollow"
+  | "ndFollowText"
+  | "ndSignIn"
   | "raTitle1"
   | "raTitle2"
   | "raFaculty"

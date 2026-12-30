@@ -85,7 +85,8 @@ describe("130 the Signature looks: one registry, twenty looks", () => {
       if (looks.includes("c") || looks.includes("d")) expect(isStoreTemplateDemo(demo) || demo === "school", demo).toBe(true);
     }
     expect(LOOKS).toHaveLength(40 + LOOKED_DEMOS.reduce((n, d) => n + signatureLooksOf(d).length - 2, 0));
-    expect(signatureLooksOf("school")).toEqual(["a", "c", "b"]);
+    // 312 And D, the model, after C.
+    expect(signatureLooksOf("school")).toEqual(["a", "c", "d", "b"]);
     expect(signatureDesigns().map((d) => `${d.demo}_signature_${d.variant}`).sort()).toEqual(LOOKS.map(([demo, look]) => `${demo}_signature_${look}`).sort());
     for (const [demo, look] of LOOKS) {
       const id = `${demo}_signature_${look}`;

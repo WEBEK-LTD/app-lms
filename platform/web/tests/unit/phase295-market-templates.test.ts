@@ -100,6 +100,7 @@ const digest = (value: unknown) => createHash("sha256").update(JSON.stringify(va
  * line here. The ids and addresses themselves never change.
  * 299.11 Taken again on 25 December 2026: their short line says "the whole
  * design, free", their only change (the versions are the same).
+ * 312 And Nakhla School's look D after its look C: the other looks' rows are the same.
  */
 const LOOKS: Record<string, string> = {
   delivery: "4fc502943c08c373",
@@ -107,7 +108,7 @@ const LOOKS: Record<string, string> = {
   marketplace: "17eaaa14a6ec0a15",
   rides: "d95957b663030cca",
   taxi: "d64609ace1e3d51b",
-  school: "f1f785acae51254f",
+  school: "0eba1a5f42f9a63e",
   instructors: "a546a07856d91d4c",
   travel: "3b17a60937ad4ba0",
   premium_academy: "4c8c5dc73fd819c5",
@@ -125,7 +126,7 @@ const LOOKS: Record<string, string> = {
   computers: "6acc6314d63cec48",
 };
 /** Their ids alone, in the market's order. */
-const LOOKS_ORDER = "2f79c2dc59a2f0bb";
+const LOOKS_ORDER = "7fa175faae56c361";
 
 describe("295.7 the looks' listings stay as they were", () => {
   it("each look's id, address, version, kinds and words, in the same order and before the templates of their own", () => {

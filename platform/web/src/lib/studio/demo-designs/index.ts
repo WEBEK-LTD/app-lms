@@ -20,6 +20,8 @@ import { MASAR_A, MASAR_B } from "./masar-signature";
 import { NAKHLA_A, NAKHLA_B } from "./nakhla-signature";
 // 267 Nakhla School's look C, the crest: new beside A and B (the demo stays look A).
 import { NAKHLA_C } from "./nakhla-crest-signature";
+// 312 And its look D, the school as a model.
+import { NAKHLA_D } from "./nakhla-model-signature";
 import { RAWAQ_A, RAWAQ_B } from "./rawaq-signature";
 import { SAFRA_A, SAFRA_B } from "./safra-signature";
 import { SAHM_A, SAHM_B } from "./sahm-signature";
@@ -203,7 +205,8 @@ const SIGNATURE_DESIGNS: Record<StudioDemoId, Partial<Record<SignatureLook, Sign
   travel: { a: SAFRA_A, b: SAFRA_B },
   // 130.13 130.14 Nakhla School: A the morning edition, B the family passes.
   // 267 C the crest, new: offered after the demo (look A, which stays its main look: KEPT_MAIN_LOOKS).
-  school: { c: NAKHLA_C, a: NAKHLA_A, b: NAKHLA_B },
+  // 312 D the model, new, after it.
+  school: { c: NAKHLA_C, d: NAKHLA_D, a: NAKHLA_A, b: NAKHLA_B },
   // 130.15 130.16 Rawaq Academy: A the faculty index, B on air.
   instructors: { a: RAWAQ_A, b: RAWAQ_B },
   // 130.17 130.18 Ufuq Academy (the premium academy): A night cinema, B the gold ring.

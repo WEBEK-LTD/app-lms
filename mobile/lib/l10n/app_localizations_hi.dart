@@ -10086,6 +10086,17 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String studioSchoolOnBus(String name) {
+    return '$name बस में है';
+  }
+
+  @override
+  String get studioSchoolFollowBus => 'बस को ट्रैक करें';
+
+  @override
+  String get studioSchoolMinutes => 'मिनट';
+
+  @override
   String get studioSchoolDayOff => 'आज स्कूल बंद है';
 
   @override

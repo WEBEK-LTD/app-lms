@@ -97,7 +97,7 @@ beforeAll(async () => {
 beforeEach(() => void vi.useFakeTimers({ now: NOW, toFake: ["Date"] }));
 afterEach(() => void vi.useRealTimers());
 
-describe("295.9 the 67 templates' phones", () => {
+describe("295.9 the 68 templates' phones", () => {
   it("every page of every one is full in English, Arabic and Turkish, by day and by night", () => {
     const wrong: string[] = [];
     let drawn = 0;
@@ -113,8 +113,8 @@ describe("295.9 the 67 templates' phones", () => {
           }
     }
     expect(wrong).toEqual([]);
-    expect(houseVersions()).toHaveLength(67);
-    expect(drawn).toBeGreaterThan(67 * 11 * 6);
+    expect(houseVersions()).toHaveLength(68);
+    expect(drawn).toBeGreaterThan(68 * 11 * 6);
   }, 120_000);
 
   it("each shows its own demo's content, in the phone's language, and nothing is sent that no phone shows", () => {
@@ -197,7 +197,7 @@ describe("295.9 what a page of phones carries", () => {
       for (const [key, by] of Object.entries(phones.contents)) expect(Object.keys(by!), key).toEqual([lang]);
       expect(Object.keys(phones.words)).toEqual([lang]);
       for (const card of cards) expect(unfinished(draw(phones, card.cover!)), card.slug).toEqual(unfinished(draw(phones, card.cover!)).filter((text) => /^\[\D/.test(text)));
-      // About 60 KB for the 67 (5% of the page); a card's page itself weighs 20.
+      // About 60 KB for the 68 (5% of the page); a card's page itself weighs 20.
       expect(bytes(phones), lang).toBeLessThan(75_000);
     }
   }, 60_000);
@@ -230,7 +230,7 @@ describe("295.9 what a page of phones carries", () => {
         expect(draw(phones, card.cover!) === draw(phones, { ...card.cover!, page }), `${card.slug} ${lang}`).toBe(true);
         vi.useRealTimers();
       }
-      // The 67 pages whole: about 1.4 MB.
+      // The 68 pages whole: about 1.4 MB.
       expect(sent / whole, lang).toBeLessThan(0.85);
     }
   }, 120_000);

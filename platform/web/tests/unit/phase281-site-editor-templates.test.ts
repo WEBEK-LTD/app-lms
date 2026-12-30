@@ -87,11 +87,12 @@ const PAGES: Record<string, (lang: L) => Promise<ReactNode>> = {
  * 295.7 And for every template on Studio Market: the car showroom's page (its five templates), the docs' list and Studio's guide (any of Studio's templates, 21 demos), and in Arabic and Turkish the templates themselves (a name with Arabic words is written right to left, and the home is called by its name). 295.8 And for Studio's words about its demos' looks: some have more than two.
  * 295.11 And a template's own page: each card of what it includes has a class of its own (`mk-incl-item`), its only change.
  * 307 And the docs' list, whose words about languages name the nine more: its only change.
+ * 312 And Nakhla School's look D among the school's: its only change.
  */
 const BEFORE: Record<string, Record<L, string>> = {
   "solutions": { en: "bba2968ba0bbde4f0d5f3281f2db70ec2d09d5202023a2c62e19d07f90c79b5b", ar: "637cfa56b701a5df554c33b04d8764f2706ec68b3b05afd8f7d1986465fc6408", tr: "04855defd0bb36d44aae2ff3d8c7c5f7d2e3161c7519635db68841d48db3f6bc" },
   "solution:academy": { en: "a367429923fcaa3792b930c66fa284094e3e9ad0a271b23d0144d835a58faaac", ar: "5e0c580ecd3dee157efe0d5c0cc1dee2ffb624c0b48c08e6d8ce83c05c54e4cb", tr: "0fdf4d01cc81e9a45347624700fa2b742b1199afe29a9716dc3d756342ee53ef" },
-  "solution:school": { en: "c2c299e8fd508d806e499e935b3d692afe536d38ea9c6b160ae2551c3c2551ed", ar: "3e414f4a1f8deef3da10add9f93c5f93807c33b655e04d4f758b214464b39606", tr: "701be94852abe2fc1e90e77d19e040ae403692ac36474b3ee3df76be7a0cf842" },
+  "solution:school": { en: "5625f5e5316d30d1a3e19312a7289abcdb286bbf3de795c57a7733bc2a353c8d", ar: "5f21dbe9be7801e3c29547738a7768218b2c408a95d6166fa3b9cea49ff9e653", tr: "179513ee1796f17626c80f24dc575607da20cf4aedba8954847db2c7afe018f5" },
   "solution:delivery": { en: "8b2cdb37b195c64112fc3f56a67741d17f2cd9157986d2a44a3b5290068e1ef0", ar: "476f38a33abcc17a9f3f52640fdcc6f350b919f26136ac7ca55ea5ba728a432d", tr: "a919399756b0ece297726c98271080a21522ba963ba2f611f00dedc17cd2f95a" },
   "solution:car-showroom": { en: "d995553bb677d3b5b34eb40af9ce7d2ec38cf5bcad1c06a4c72add152094cebe", ar: "91bddffe461c7a72fdcb01676a86aa746a29c57ebbd9ed1c928d2040c8e533d1", tr: "47d78c9187e0d25cc6a217569981032440814c62d26704cee62fa7c349508f70" },
   "templates": { en: "56f3189298609bc1d4d6dff5a156c8ff320b97319a7bbc00106d9bc6d05eada2", ar: "92dc0ef1ae303111f725a546d9cb51bd2cc268818f1acbc633f02d506b3fea22", tr: "958d3e5a9c8e51d298bdebc6c8a6e65f51c6daf532a3adb507711c781ddec1cc" },

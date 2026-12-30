@@ -10262,6 +10262,17 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String studioSchoolOnBus(String name) {
+    return '$name в автобусі';
+  }
+
+  @override
+  String get studioSchoolFollowBus => 'Стежити за автобусом';
+
+  @override
+  String get studioSchoolMinutes => 'хв';
+
+  @override
   String get studioSchoolDayOff => 'Сьогодні вихідний';
 
   @override

@@ -46,8 +46,8 @@ describe("108.7 whole designs", () => {
     for (const kind of KINDS) {
       const demo = studioDemoOf({ type: kind.engine, vertical: kind.vertical });
       const designs = designsFor({ type: kind.engine, vertical: kind.vertical });
-      // 130 The demo (its look A), then its Signature look B (267 the school's C between them).
-      expect(designs.filter((d) => d.demo).map((d) => [d.demo, d.look ?? "a"]), kind.id).toEqual(demo ? (demo === "school" ? ["a", "c", "b"] : ["a", "b"]).map((look) => [demo, look]) : []);
+      // 130 The demo (its look A), then its Signature look B (267 312 the school's C and D between them).
+      expect(designs.filter((d) => d.demo).map((d) => [d.demo, d.look ?? "a"]), kind.id).toEqual(demo ? (demo === "school" ? ["a", "c", "d", "b"] : ["a", "b"]).map((look) => [demo, look]) : []);
       if (!demo) continue;
       // The demo's design starts with the very page the demo shows, as it is.
       const ctx = { brand: "#1F4E5F", source: null, w: (word: SectionWord) => `[${word}]`, newId: (() => { let n = 0; return () => `n${++n}`; })() };
