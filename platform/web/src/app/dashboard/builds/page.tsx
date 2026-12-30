@@ -20,6 +20,7 @@ import { requireClient } from "@/lib/auth/session";
 import {
   buildOnly,
   failureReason,
+  blocksNext,
   iphoneOnlyAgain,
   fileDescription,
   fileUnavailableReason,
@@ -31,7 +32,7 @@ import {
 } from "@/lib/builds/view";
 import { ourPages, supportContact } from "@/lib/agencies/current";
 import { getStore } from "@/lib/data";
-import type { ArtifactKind, Build } from "@/lib/data/types";
+import type { ArtifactKind, Build, FileRequest } from "@/lib/data/types";
 import { ARTIFACT_LABEL, dashboardFileHref, fileLink } from "@/lib/files";
 import { latestRelease } from "@/lib/license/service";
 import { hasFeature, lowestPlanWith, planName } from "@/lib/plans";
@@ -59,6 +60,9 @@ import { hasVendorApp, vendorAppNameOf, vendorBundleIdOf, vendorPackageOf } from
 import { hasStaffApp, staffAppKindOf, staffAppNameOf, staffAppOnPlan, staffBundleIdOf, staffPackageOf } from "@/lib/school/staff-app";
 import { isStudioProject, studioPathFor } from "@/lib/studio/section";
 import { liveStoreLinks, storeLinkFor } from "@/lib/builds/retention";
+import { buildHistory, PLATFORMS, resultFor, type HistoryRow } from "@/lib/builds/history";
+import { FILE_NAME, shownRequests } from "@/lib/builds/file-requests";
+import { AskFileForm } from "./ask-file";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("builds.title") };
@@ -73,7 +77,8 @@ const STORE_GUIDES = [
   ["xiaomi-getapps", "builds.guideXiaomi"],
 ] as const;
 
-const FILES: { kind: ArtifactKind; highlight?: boolean }[] = [{ kind: "apk" }, { kind: "aab" }, { kind: "ipa" }, { kind: "keystore", highlight: true }];
+/** The app's own files; 316 the upload key and the iPhone app's file aren't among them: they're asked for (FileRequests). */
+const FILES: ArtifactKind[] = ["apk", "aab"];
 
 /** 132.141 Each file's picture on its row. */
 const FILE_ICON: Record<ArtifactKind | "plugin", IconName> = { apk: "android", aab: "android", ipa: "phone_iphone", keystore: "key", store_assets: "photo_library", plugin: "code" };
@@ -86,7 +91,6 @@ function DownloadRow({
   text,
   href,
   unavailable,
-  highlight,
   t,
 }: {
   id: string;
@@ -96,7 +100,6 @@ function DownloadRow({
   text: string;
   href: string | null;
   unavailable: string | null;
-  highlight?: boolean;
 }) {
   const hintId = `na-${id}`;
   const label = richText(t("builds.download", { title }), { sr: (chunk) => <span className="sr-only">{chunk}</span> });
@@ -106,7 +109,7 @@ function DownloadRow({
         <KitThumb icon={icon} size={40} dim={!href} />
         <span className="flex min-w-0 flex-col gap-0.5">
           <span className="text-[15px] font-semibold text-(--sp-ink)">{title}</span>
-          <span className={`text-[13px] ${highlight ? "font-semibold text-warn" : "text-(--sp-muted)"}`}>{text}</span>
+          <span className="text-[13px] text-(--sp-muted)">{text}</span>
         </span>
       </span>
       {href ? (
@@ -145,6 +148,76 @@ function StoreRow({ platform, href, t }: { platform: "android" | "ios"; href: st
         {t("builds.openStore", { store })}
       </a>
     </li>
+  );
+}
+
+/** A quiet row of the files that has nothing to download: what it is and what it needs. */
+function NoteRow({ id, icon, title, text }: { id: string; icon: IconName; title: string; text: string }) {
+  return (
+    <li className="flex items-center gap-4 border-t border-(--sp-line-soft) px-3 py-3 first:border-t-0 sm:px-4" data-file={id}>
+      <KitThumb icon={icon} size={40} dim />
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <span className="text-[15px] font-semibold text-(--sp-ink)">{title}</span>
+        <span className="text-[13px] text-(--sp-muted)">{text}</span>
+      </span>
+    </li>
+  );
+}
+
+/**
+ * 316 The Android upload key and the iPhone apps' files, which leave Yallapp
+ * only when our team approves a request: each one asked for with its answer
+ * (Download while it's open), and the form to ask for another, folded.
+ */
+function FileRequests({ requests, files, text }: { requests: { request: FileRequest; label: string; href: string | null }[]; files: { value: string; label: string; text: string }[]; text: DashboardText }) {
+  const { t, lang } = text;
+  if (requests.length === 0 && files.length === 0) return null;
+  return (
+    <div className="flex flex-col gap-3 border-t border-(--sp-line) px-5 py-4 sm:px-8" data-file-requests="">
+      <div className="flex items-center gap-4">
+        <KitThumb icon="lock" size={40} />
+        <span className="flex min-w-0 flex-col gap-0.5">
+          <span className="text-[15px] font-semibold text-(--sp-ink)">{t("builds.askTitle")}</span>
+          <span className="text-[13px] text-(--sp-muted)">{t("builds.askText")}</span>
+        </span>
+      </div>
+      {requests.length ? (
+        <ul className="m-0 flex list-none flex-col rounded-[14px] border border-(--sp-line) p-0">
+          {requests.map(({ request, label, href }) => (
+            <li key={request.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-(--sp-line) px-4 py-3 first:border-t-0" data-file-request={request.status}>
+              <span className="flex min-w-0 flex-[1_1_260px] flex-col gap-0.5">
+                <span className="text-[14.5px] font-semibold text-(--sp-ink)">{label}</span>
+                <span className="text-[13px] text-(--sp-muted)">
+                  {request.status === "pending"
+                    ? t("builds.askWaiting", { date: formatDate(request.askedAt, lang) })
+                    : request.status === "approved"
+                      ? t("builds.askApproved", { date: formatDateTime(request.openUntil, lang) })
+                      : t("builds.askRejected", { date: formatDate(request.answeredAt, lang) })}
+                </span>
+                {request.answer ? (
+                  <span className="text-[13px] whitespace-pre-wrap text-(--sp-ink-2)" dir="auto">
+                    {t("builds.askAnswer", { answer: request.answer })}
+                  </span>
+                ) : null}
+              </span>
+              {href ? (
+                <a href={href} className={kit.row}>
+                  <Icon name="download" size={16} />
+                  {richText(t("builds.download", { title: label }), { sr: (chunk) => <span className="sr-only">{chunk}</span> })}
+                </a>
+              ) : (
+                <KitStatus tone={request.status === "pending" ? "warn" : "neutral"}>{t(request.status === "pending" ? "builds.askWaitingPill" : "builds.askRejectedPill")}</KitStatus>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {files.length ? (
+        <KitFold summary={t("builds.askOpen")} icon="send" data-ask-file="">
+          <AskFileForm files={files} />
+        </KitFold>
+      ) : null}
+    </div>
   );
 }
 
@@ -273,7 +346,7 @@ function SecondApp({
 export default async function BuildsPage({ searchParams }: PageProps<"/dashboard/builds">) {
   const { app, license, state } = await requireClient("settings");
   if (!app) redirect("/dashboard/app-type");
-  const { started, download, queued, back, pages } = await searchParams;
+  const { started, download, queued, back, pages, asked } = await searchParams;
   const text = await dashboardText();
   const { t, k, lang } = text;
   // 92.14 Whom this client asks, and our guides for the stores: a white-labelled agency's client has its agency, and none.
@@ -307,7 +380,9 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
 
   // Each Download button opens a route that signs a fresh 15-minute link when clicked, so it never expires on an open page.
   // 142 Each file from the last ready build that made its app: one started for the other platform alone left it as it was.
-  const readyFor = (kind: ArtifactKind): Build | null => builds.find((b) => b.status === "ready" && buildOnly(b) !== (kind === "ipa" ? "android" : "ios")) ?? null;
+  // 314 And the second apps' files, whose iPhone app can come from a build of its own.
+  const readyOf = (list: Build[] | undefined, kind: ArtifactKind): Build | null => list?.find((b) => b.status === "ready" && buildOnly(b) !== (kind === "ipa" ? "android" : "ios")) ?? null;
+  const readyFor = (kind: ArtifactKind): Build | null => readyOf(builds, kind);
   const fileRow = (kind: ArtifactKind) => {
     const source = readyFor(kind);
     const url = source?.artifacts.find((a) => a.kind === kind)?.url;
@@ -323,7 +398,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
   const checks = currentPlan ? await preflightChecks(preflightDeps(store), app, { ios: hasFeature(currentPlan, "ios"), autoPublish: hasFeature(currentPlan, "auto_publish") }) : [];
   const setupDone = isSetupComplete(app, plan, effective);
   // 104.6 One build at a time for the app, its courier app's included.
-  const running = isInProgress((await store.listBuildsByApp(app.id, 1, "all"))[0] ?? null, now);
+  const running = blocksNext((await store.listBuildsByApp(app.id, 1, "all"))[0] ?? null, now);
   const stalled = current !== null && isStalled(current, now);
   const licenseName = k(licensePageName(app));
   const licenseProblem =
@@ -372,10 +447,11 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
   const vendorReady = vendorApp?.builds.find((b) => b.status === "ready") ?? null;
   const vendorStalled = vendorCurrent !== null && isStalled(vendorCurrent, now);
   const vendorFileRow = (kind: ArtifactKind) => {
-    const url = vendorReady?.artifacts.find((a) => a.kind === kind)?.url;
+    const source = readyOf(vendorApp?.builds, kind);
+    const url = source?.artifacts.find((a) => a.kind === kind)?.url;
     const link = url ? fileLink(url, now) : null;
-    const unavailable = fileUnavailableReason({ kind, build: vendorReady, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", filesRemoved: Boolean(vendorReady?.release?.filesRemovedAt) });
-    return { href: unavailable === null && vendorReady ? dashboardFileHref(vendorReady.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
+    const unavailable = fileUnavailableReason({ kind, build: source, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", filesRemoved: Boolean(source?.release?.filesRemovedAt) });
+    return { href: unavailable === null && source ? dashboardFileHref(source.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
   };
   // 116 A school's or academy's staff app, when the owner put the staff in an app of their own.
   const staffApp = hasStaffApp(app)
@@ -393,10 +469,11 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
   const staffReady = staffApp?.builds.find((b) => b.status === "ready") ?? null;
   const staffStalled = staffCurrent !== null && isStalled(staffCurrent, now);
   const staffFileRow = (kind: ArtifactKind) => {
-    const url = staffReady?.artifacts.find((a) => a.kind === kind)?.url;
+    const source = readyOf(staffApp?.builds, kind);
+    const url = source?.artifacts.find((a) => a.kind === kind)?.url;
     const link = url ? fileLink(url, now) : null;
-    const unavailable = fileUnavailableReason({ kind, build: staffReady, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", filesRemoved: Boolean(staffReady?.release?.filesRemovedAt) });
-    return { href: unavailable === null && staffReady ? dashboardFileHref(staffReady.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
+    const unavailable = fileUnavailableReason({ kind, build: source, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", filesRemoved: Boolean(source?.release?.filesRemovedAt) });
+    return { href: unavailable === null && source ? dashboardFileHref(source.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
   };
   const courierCurrent = courier?.builds[0] ?? null;
   const courierReady = courier?.builds.find((b) => b.status === "ready") ?? null;
@@ -404,10 +481,11 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
   const ck = (key: "Title" | "Text" | "Off" | "FirebaseAndroidOk" | "FirebaseAndroidMissing" | "FirebaseIosOk" | "FirebaseIosMissing" | "Latest" | "None" | "Files"): DashKey => `builds.${courier?.role ?? "courier"}${key}`;
   const courierStalled = courierCurrent !== null && isStalled(courierCurrent, now);
   const courierFileRow = (kind: ArtifactKind) => {
-    const url = courierReady?.artifacts.find((a) => a.kind === kind)?.url;
+    const source = readyOf(courier?.builds, kind);
+    const url = source?.artifacts.find((a) => a.kind === kind)?.url;
     const link = url ? fileLink(url, now) : null;
-    const unavailable = fileUnavailableReason({ kind, build: courierReady, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", filesRemoved: Boolean(courierReady?.release?.filesRemovedAt) });
-    return { href: unavailable === null && courierReady ? dashboardFileHref(courierReady.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
+    const unavailable = fileUnavailableReason({ kind, build: source, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", filesRemoved: Boolean(source?.release?.filesRemovedAt) });
+    return { href: unavailable === null && source ? dashboardFileHref(source.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
   };
 
   // 132.141 The premium kit: the header with Start new build as its one main action; the latest build in one hero card (its
@@ -420,21 +498,41 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
   const filesTitle = lastReady ? t("builds.filesFrom", { number: lastReady.number, version: lastReady.versionName }) : t("builds.filesLatest");
   const secondFiles = (title: string, row: (kind: ArtifactKind) => { href: string | null; unavailable: string | null }, prefix: string) => ({
     title,
-    rows: (["apk", "aab", "ipa"] as const).map((kind) => (
+    rows: FILES.map((kind) => (
       <DownloadRow key={kind} id={`${prefix}-${kind}`} icon={FILE_ICON[kind]} t={t} title={k(ARTIFACT_LABEL[kind])} text={k(fileDescription(kind, autoPublish))} {...row(kind)} />
     )),
   });
+  // 316 What is asked for: the upload key, and the iPhone app's file of each of the project's apps, once a build made it.
+  const requests = shownRequests(await store.listAppFileRequests(app.id, 50), app, now);
+  const wanted = [
+    { variant: "app" as const, kind: "keystore" as const, name: null, ...fileRow("keystore") },
+    { variant: "app" as const, kind: "ipa" as const, name: null, ...fileRow("ipa") },
+    ...(courier ? [{ variant: "courier" as const, kind: "ipa" as const, name: courier.name, ...courierFileRow("ipa") }] : []),
+    ...(vendorApp ? [{ variant: "vendor" as const, kind: "ipa" as const, name: vendorApp.name, ...vendorFileRow("ipa") }] : []),
+    ...(staffApp ? [{ variant: "staff" as const, kind: "ipa" as const, name: staffApp.name, ...staffFileRow("ipa") }] : []),
+  ].map((file) => ({ ...file, value: `${file.variant}:${file.kind}`, label: file.name ? `${k(FILE_NAME[file.kind])} · ${file.name}` : k(FILE_NAME[file.kind]) }));
+  const fileOf = (request: FileRequest) => wanted.find((file) => file.variant === request.variant && file.kind === request.kind);
+  const fileRequests = (
+    <FileRequests
+      text={text}
+      requests={requests.map((request) => ({ request, label: fileOf(request)?.label ?? k(FILE_NAME[request.kind]), href: request.status === "approved" ? (fileOf(request)?.href ?? null) : null }))}
+      files={wanted
+        .filter((file) => file.href !== null && !requests.some((r) => r.status !== "rejected" && r.variant === file.variant && r.kind === file.kind))
+        .map((file) => ({ value: file.value, label: file.label, text: k(fileDescription(file.kind, autoPublish)) }))}
+    />
+  );
   // 138 On when the owner chose something other than everyone at once: a first share, internal testing, or Apple's phased release.
   const stagedOn = Boolean(app.stagedRelease?.androidPercent != null || app.stagedRelease?.androidInternal || app.stagedRelease?.iosPhased);
   const fileRows = (
     <>
-      {FILES.map((file) => {
-        // 202 One store row for the platform's files; the upload key stays a download.
-        const platform = file.kind === "ipa" ? "ios" : "android";
-        const storeHref = file.kind === "keystore" ? null : onStore[platform];
-        if (storeHref) return file.kind === "aab" ? null : <StoreRow key={file.kind} platform={platform} href={storeHref} t={t} />;
-        return <DownloadRow key={file.kind} id={file.kind} icon={FILE_ICON[file.kind]} t={t} title={k(ARTIFACT_LABEL[file.kind])} text={k(fileDescription(file.kind, autoPublish))} highlight={file.highlight} {...fileRow(file.kind)} />;
-      })}
+      {/* 202 One store row in place of the platform's files. */}
+      {onStore.android ? (
+        <StoreRow platform="android" href={onStore.android} t={t} />
+      ) : (
+        FILES.map((kind) => <DownloadRow key={kind} id={kind} icon={FILE_ICON[kind]} t={t} title={k(ARTIFACT_LABEL[kind])} text={k(fileDescription(kind, autoPublish))} {...fileRow(kind)} />)
+      )}
+      {/* 316 The iPhone app: its page on the App Store, or what it still needs; its file is asked for below. */}
+      {onStore.ios ? <StoreRow platform="ios" href={onStore.ios} t={t} /> : lastReady && fileRow("ipa").unavailable ? <NoteRow id="ipa" icon={FILE_ICON.ipa} title={k(ARTIFACT_LABEL.ipa)} text={fileRow("ipa").unavailable!} /> : null}
       {plugin ? (
         <DownloadRow
           id="plugin"
@@ -451,6 +549,98 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
       )}
     </>
   );
+  // 316 The last build that worked and the last that failed for each app; earlier ones to go back to behind a closed line.
+  const history = buildHistory(builds, now);
+  const historyColumns = [
+    { label: t("builds.colVersion"), width: "minmax(0,1fr)" },
+    { label: t("builds.colPlatform"), width: "150px", phone: "sub" as const },
+    { label: t("builds.queued"), width: "170px", phone: "sub" as const },
+    { label: t("builds.colState"), width: "140px", phone: "end" as const },
+  ];
+  // 132.172 A build as a row (its version, its apps, when, how it went); its details, its stages, what went wrong and its log,
+  // and making it again, in the inspector.
+  const historyRow = ({ build, platforms, ok }: HistoryRow) => {
+    const remake = build.status === "ready" && build.sourceCommit && !licenseProblem && !running;
+    return {
+      id: ok ? build.id : `${build.id}:failed`,
+      name: `#${build.number} · ${build.versionName}`,
+      data: { "data-build": String(build.number), "data-result": ok ? "ok" : "failed" },
+      cells: [
+        <span key="name" className="contents">
+          <KitThumb icon={!ok ? "error" : build.status === "ready" ? "task_alt" : "schedule"} size={40} />
+          <span className="min-w-0 truncate text-[14.5px] font-bold">
+            #{build.number} · <bdi dir="ltr">{build.versionName}</bdi> <span className="text-[13px] font-normal text-(--sp-muted)">({build.versionCode})</span>
+          </span>
+        </span>,
+        <span key="platforms" className="flex items-center gap-1.5 text-(--sp-ink-2)">
+          {platforms.map((key) => (
+            <span key={key} className="inline-flex items-center gap-1">
+              <Icon name={key === "android" ? "android" : "phone_iphone"} size={17} className="text-(--sp-muted)" />
+              {key === "android" ? "Android" : "iOS"}
+            </span>
+          ))}
+        </span>,
+        formatDateTime(build.createdAt, lang),
+        ok ? <BuildPill key="state" build={build} text={text} /> : <KitStatus key="state" tone={BUILD_TONE.failed}>{k(BUILD_STATUS_LABEL.failed)}</KitStatus>,
+      ],
+      inspector: {
+        title: t("builds.colVersion"),
+        // 87.3 A ready build made from known code can be made again as it was; 89.3 an earlier one gone back to.
+        footer: remake ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <RebuildForm buildId={build.id} number={build.number} />
+            {build.id !== builds[0]?.id ? <GoBackForm buildId={build.id} number={build.number} /> : null}
+          </div>
+        ) : undefined,
+        body: (
+          <KitInspectorBody data-inspector-build={String(build.number)}>
+            <KitInspectorHead badges={<BuildPill build={build} text={text} />} title={t("builds.buildTitle", { number: build.number, version: build.versionName })} line={t("builds.versionCode", { code: build.versionCode })} />
+            <Times build={build} now={now} text={text} />
+            <BuildStages stages={build.stages} lang={lang} look="pills" />
+            {build.status === "queued" || build.status === "building" ? <p className="m-0 text-sm text-(--sp-muted)">{k(statusExplanation(build, now))}</p> : null}
+            {build.status === "failed" ? (
+              <KitCallout tone={noMacRunner(build) ? "warn" : "danger"} icon={noMacRunner(build) ? "schedule" : "error"}>
+                {k(failureReason(build))}
+              </KitCallout>
+            ) : null}
+            {build.status === "ready" && build.message ? (
+              <KitCallout tone={Object.values(build.stages).includes("failed") ? "warn" : "info"} icon="info">
+                {k(build.message)}
+              </KitCallout>
+            ) : null}
+            {/* 151 Why a part of a ready build didn't work, as on the latest build. */}
+            {build.status === "ready" && failureExplanation(build) ? (
+              <KitCallout tone="warn" icon={noMacRunner(build) ? "schedule" : "info"}>
+                {k(failureExplanation(build)!.text)}
+              </KitCallout>
+            ) : null}
+            {build.rebuildOf ? <p className="m-0 text-[13px] text-(--sp-muted)">{t("builds.rebuildOf", { number: build.rebuildOf })}</p> : null}
+            {/* 202 Its folder left the files host. */}
+            {build.release?.filesRemovedAt ? (
+              <p className="m-0 flex items-center gap-1.5 text-[13px] text-(--sp-muted)" data-files-removed="">
+                <Icon name="cloud_off" size={16} />
+                {t("builds.filesRemoved", { date: formatDateTime(new Date(build.release.filesRemovedAt), lang) })}
+              </p>
+            ) : null}
+            {clientSeesFailureLog(build) && build.failure?.log ? (
+              <KitFold summary={t("builds.failureLog")} icon="code">
+                <p className="m-0 text-xs text-(--sp-muted)">{t("builds.failureLogText")}</p>
+                <pre dir="ltr" className="on-dark m-0 max-h-[320px] overflow-auto rounded-xl bg-midnight p-3 text-xs leading-relaxed whitespace-pre-wrap text-white">
+                  {build.failure.log}
+                </pre>
+              </KitFold>
+            ) : null}
+            {build.id === lastReady?.id ? (
+              <a href="#files" className={`${kit.quiet} self-start`}>
+                <Icon name="download" size={18} />
+                {filesTitle}
+              </a>
+            ) : null}
+          </KitInspectorBody>
+        ),
+      },
+    };
+  };
   return (
     <KitPage>
       <KitHeader
@@ -523,6 +713,18 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
       {download === "plan" ? (
         <KitCallout tone="warn" icon="lock" role="alert">
           {richText(t("builds.needsPlan"), { plan: (chunk) => <Link href="/dashboard/license#change-plan">{chunk}</Link> })}
+        </KitCallout>
+      ) : null}
+
+      {/* 316 The upload key and the iPhone app's file, on request. */}
+      {download === "request" ? (
+        <KitCallout tone="warn" icon="lock" role="alert" action={<a href="#files" className={kit.quiet}>{t("builds.askOpen")}</a>}>
+          {t("builds.askFirst")}
+        </KitCallout>
+      ) : null}
+      {asked === "1" ? (
+        <KitCallout tone="success" icon="check_circle" role="status">
+          {t("builds.askSent")}
         </KitCallout>
       ) : null}
 
@@ -637,7 +839,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
               {k(current.message)}
             </KitCallout>
           ) : null}
-          {/* 151 GitHub had no Mac for the iPhone app: on our side, said without technical words; tried again only when the owner chooses. */}
+          {/* 151 GitHub had no Mac for the iPhone app: on our side, said without technical words; 314 it builds again by itself. */}
           {failed && noMacRunner(current) ? (
             <KitCallout tone="warn" icon="schedule" data-no-mac="">
               {k(failureReason(current))}
@@ -709,110 +911,27 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
         </KitSection>
       ) : null}
 
-      {/* 132.172 The builds as a table (the version, the platforms, when, the state); a build's details, its stages, what went
-          wrong and its log, and making it again, in the inspector. */}
-      {builds.length ? (
+      {history.rows.length ? (
         <KitTable
           label={t("builds.history")}
           title={t("builds.history")}
           titleId="h-history"
           toolbar={<span className="text-[13px] text-(--sp-muted)">{t("builds.historyText")}</span>}
-          columns={[
-            { label: t("builds.colVersion"), width: "minmax(0,1fr)" },
-            { label: t("builds.colPlatform"), width: "150px", wide: true },
-            { label: t("builds.queued"), width: "170px", phone: "sub" },
-            { label: t("builds.colState"), width: "140px", phone: "end" },
-          ]}
-          rows={builds.map((build) => {
-            const platforms = (["android", "ios"] as const).filter((key) => build.stages[key] && build.stages[key] !== "skipped");
-            const remake = build.status === "ready" && build.sourceCommit && !licenseProblem && !running;
-            return {
-              id: build.id,
-              name: `#${build.number} · ${build.versionName}`,
-              data: { "data-build": String(build.number) },
-              cells: [
-                <span key="name" className="contents">
-                  <KitThumb icon={build.status === "ready" ? "task_alt" : build.status === "failed" ? "error" : "schedule"} size={40} />
-                  <span className="min-w-0 truncate text-[14.5px] font-bold">
-                    #{build.number} · <bdi dir="ltr">{build.versionName}</bdi> <span className="text-[13px] font-normal text-(--sp-muted)">({build.versionCode})</span>
-                  </span>
-                </span>,
-                <span key="platforms" className="flex items-center gap-1.5 text-(--sp-ink-2)">
-                  {platforms.map((key) => (
-                    <span key={key} className="inline-flex items-center gap-1">
-                      <Icon name={key === "android" ? "android" : "phone_iphone"} size={17} className="text-(--sp-muted)" />
-                      {key === "android" ? "Android" : "iOS"}
-                    </span>
-                  ))}
-                </span>,
-                formatDateTime(build.createdAt, lang),
-                <BuildPill key="state" build={build} text={text} />,
-              ],
-              inspector: {
-                title: t("builds.colVersion"),
-                // 87.3 A ready build made from known code can be made again as it was; 89.3 an earlier one gone back to.
-                footer: remake ? (
-                  <div className="flex flex-wrap items-center gap-2">
-                    <RebuildForm buildId={build.id} number={build.number} />
-                    {build.id !== builds[0]?.id ? <GoBackForm buildId={build.id} number={build.number} /> : null}
-                  </div>
-                ) : undefined,
-                body: (
-                  <KitInspectorBody data-inspector-build={String(build.number)}>
-                    <KitInspectorHead badges={<BuildPill build={build} text={text} />} title={t("builds.buildTitle", { number: build.number, version: build.versionName })} line={t("builds.versionCode", { code: build.versionCode })} />
-                    <Times build={build} now={now} text={text} />
-                    <BuildStages stages={build.stages} lang={lang} look="pills" />
-                    {build.status === "queued" || build.status === "building" ? <p className="m-0 text-sm text-(--sp-muted)">{k(statusExplanation(build, now))}</p> : null}
-                    {build.status === "failed" ? (
-                      <KitCallout tone={noMacRunner(build) ? "warn" : "danger"} icon={noMacRunner(build) ? "schedule" : "error"}>
-                        {k(failureReason(build))}
-                      </KitCallout>
-                    ) : null}
-                    {build.status === "ready" && build.message ? (
-                      <KitCallout tone={Object.values(build.stages).includes("failed") ? "warn" : "info"} icon="info">
-                        {k(build.message)}
-                      </KitCallout>
-                    ) : null}
-                    {/* 151 Why a part of a ready build didn't work, as on the latest build. */}
-                    {build.status === "ready" && failureExplanation(build) ? (
-                      <KitCallout tone="warn" icon={noMacRunner(build) ? "schedule" : "info"}>
-                        {k(failureExplanation(build)!.text)}
-                      </KitCallout>
-                    ) : null}
-                    {build.rebuildOf ? <p className="m-0 text-[13px] text-(--sp-muted)">{t("builds.rebuildOf", { number: build.rebuildOf })}</p> : null}
-                    {/* 202 Its folder left the files host. */}
-                    {build.release?.filesRemovedAt ? (
-                      <p className="m-0 flex items-center gap-1.5 text-[13px] text-(--sp-muted)" data-files-removed="">
-                        <Icon name="cloud_off" size={16} />
-                        {t("builds.filesRemoved", { date: formatDateTime(new Date(build.release.filesRemovedAt), lang) })}
-                      </p>
-                    ) : null}
-                    {clientSeesFailureLog(build) && build.failure?.log ? (
-                      <KitFold summary={t("builds.failureLog")} icon="code">
-                        <p className="m-0 text-xs text-(--sp-muted)">{t("builds.failureLogText")}</p>
-                        <pre dir="ltr" className="on-dark m-0 max-h-[320px] overflow-auto rounded-xl bg-midnight p-3 text-xs leading-relaxed whitespace-pre-wrap text-white">
-                          {build.failure.log}
-                        </pre>
-                      </KitFold>
-                    ) : null}
-                    {build.id === lastReady?.id ? (
-                      <a href="#files" className={`${kit.quiet} self-start`}>
-                        <Icon name="download" size={18} />
-                        {filesTitle}
-                      </a>
-                    ) : null}
-                  </KitInspectorBody>
-                ),
-              },
-            };
-          })}
+          columns={historyColumns}
+          rows={history.rows.map(historyRow)}
         />
+      ) : null}
+      {history.earlier.length ? (
+        <KitFold summary={t("builds.earlier", { count: history.earlier.length })} icon="history" data-earlier="">
+          <KitTable label={t("builds.earlierLabel")} columns={historyColumns} rows={history.earlier.map((build) => historyRow({ build, platforms: PLATFORMS.filter((p) => resultFor(build, p) === "made"), ok: true }))} />
+        </KitFold>
       ) : null}
 
       {/* The files of the latest ready build; 132.172 folded until a build is ready. */}
       {lastReady ? (
         <KitSection titleId="h-files" id="files" title={filesTitle} description={t("builds.filesFinished", { date: formatDateTime(lastReady.finishedAt ?? lastReady.updatedAt, lang) })} flush>
           <ul className="m-0 flex list-none flex-col px-2 sm:px-4">{fileRows}</ul>
+          {fileRequests}
         </KitSection>
       ) : (
         <div id="files" className="scroll-mt-6">

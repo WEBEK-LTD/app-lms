@@ -3064,9 +3064,31 @@ app opens on the site's links (`<site>/a/page/<slug>`).
   151 The client's words never name GitHub, a Mac, a runner or the pipeline;
   the iPhone app's output is shown in the admin only (`BuildCause`, with the
   code and `adminFailureDetail`). An iOS job GitHub had no Mac for writes no
-  result: the report job reads the run's jobs and sends `ios_no_mac_runner`;
-  the status report raises the team's one alert for the build
-  (`lib/watch/watch.ts` `alertNoMac`), and nothing retries it.
+  result: the report job reads the run's jobs and sends `ios_no_mac_runner`.
+  314 Such an iPhone app is never given up (`lib/builds/mac-wait.ts`): a build
+  of the iPhone app alone goes back to the queue as it was (`release.macWait`:
+  how many times, since when), and `askPipelineAgain` starts the pipeline for
+  it on the next frequent job; a build of both apps ends with its Android app,
+  and the frequent job queues its iPhone app on its own (`cause: "no_mac"`).
+  Each time the pipeline asks for GitHub's other kind of Mac (`mac` in the
+  queue: `xcode-27`, `macos-26`), as GitHub runs out of them apart; macos-26
+  has Xcode 26, which Apple takes until the end of March 2027, so the app has
+  to compile with both until then. It holds nothing: the queue gives it last,
+  and a new build of the app takes its place (`blocksNext`, `madeRoom`). The
+  team's one alert (`lib/watch/watch.ts` `alertNoMac`) comes after half a day
+  of waiting, or when it can't be queued.
+- **Files given on request** (316, `lib/builds/file-requests.ts`): with the
+  Android upload key or the iPhone app's file (.ipa) an app can be updated
+  without Yallapp, so the client asks for them (`file_requests`, migration
+  0218: one waiting request per app, variant and kind, kept by the unique
+  `open_key`) and Admin › File requests answers. An approval opens the file
+  for `FILE_OPEN_DAYS` (7) to the account that asked. The rule is where the
+  files leave: the dashboard's download route (`mayHaveFile`) and the owner
+  API's list of a build's files (`filesWithoutAsking`); the admin's own route
+  isn't asked. A new way to hand out a build's files needs the same check.
+- **The build history** (316, `lib/builds/history.ts`): the last build that
+  worked and the last that failed of each app; the earlier ones that can be
+  gone back to in a closed list; every build in the admin's queue.
 - **Rebuild as it was** (87.3): the jobs report `source_commit`; a rebuild
   carries the earlier build's commit as `source_ref` (checked out instead of
   the workflow's commit), its config and listing, with a new version

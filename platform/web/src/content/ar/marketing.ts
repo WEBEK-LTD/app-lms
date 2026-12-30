@@ -1315,7 +1315,7 @@ export const AR_MARKETING: MarketingTranslation = {
         {
           title: "يُنشر كتطبيقك الخاص",
           text: `تُنشر تطبيقات Android وiOS الخاصة بك باسم حساباتك على ${STORES}.`,
-          details: ["اسم الحزمة ومعرّف الحزمة الخاصان بك", "عنوانك في المتجر وأوصافك ولقطات الشاشة", "مفتاح توقيع Android الخاص بك، جاهز للتنزيل"],
+          details: ["اسم الحزمة ومعرّف الحزمة الخاصان بك", "عنوانك في المتجر وأوصافك ولقطات الشاشة", "مفتاح توقيع Android خاص بك، محفوظ بأمان لكل تحديث"],
         },
       ],
     },
@@ -1446,7 +1446,7 @@ export const AR_MARKETING: MarketingTranslation = {
       features: [
         {
           title: "كل ملف تحتاج إليه",
-          text: "ملف APK وApp Bundle لنظام Android، وإصدار iOS، ومفتاح التوقيع، وملفات المتجر.",
+          text: "ملف APK وApp Bundle لنظام Android، وتطبيق iPhone مرفوعًا إلى TestFlight، وملفات المتجر.",
           details: [
             "ملف APK للتثبيت على هاتف وتجربته، ولمتاجر Galaxy Store وAppGallery وGetApps",
             "ملف App Bundle (AAB) لمتجر Google Play",
@@ -1544,7 +1544,7 @@ export const AR_MARKETING: MarketingTranslation = {
     {
       topic: "مَن يملك التطبيق",
       typical: "يُنشر أحيانًا باسم حساب المنصة",
-      yallapp: "يُنشر باسم حساباتك على متاجر التطبيقات الخمسة، مع مفتاح التوقيع الخاص بك للتنزيل",
+      yallapp: "يُنشر باسم حساباتك على متاجر التطبيقات الخمسة، بمفتاح توقيع خاص بك",
     },
     {
       topic: "تعديل التطبيق",

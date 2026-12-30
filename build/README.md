@@ -76,8 +76,11 @@ talks to the platform through [`docs/api/pipeline.yaml`](../docs/api/pipeline.ya
    151 An iOS job GitHub had no Mac for (cancelled in the queue before any
    step ran) can't report itself: the report job reads the run's jobs
    (`actions: read`) and sends `ios_no_mac_runner`. The client is told it's a
-   temporary problem on our side and can try again with iPhone only; the
-   team gets one alert. Nothing builds it again by itself.
+   temporary problem on our side. 314 The platform puts the iPhone app back
+   in the queue by itself until a Mac takes it, asking for GitHub's two kinds
+   (`xcode-27`, `macos-26`) in turn; the team gets one alert after half a day
+   of it. Only taking the builds is one run at a time, so a run that waits
+   for a Mac holds no other app's build.
 6. A run that's cancelled or crashes before reporting leaves the build
    `building`: after 6 hours without a report the platform treats it as
    stopped, closes it when the client starts a new build, and the team can

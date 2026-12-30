@@ -42,6 +42,9 @@ export const AUDIT_ACTIONS = {
   "client.notification": "Notification sent",
   "build.rerun": "Build run again",
   "build.mark_failed": "Build marked as not finished",
+  // 316
+  "file_request.approved": "File request approved",
+  "file_request.rejected": "File request rejected",
   // 46
   "crash.status": "Crash marked resolved or opened again",
   // 78.3

@@ -15,7 +15,7 @@ export const en = {
   teamAccess: "Your team loses access, and every phone signed in to Yallapp Business with your account is signed out as soon as you ask.",
   stores:
     "We don't remove your apps from Google Play, the App Store or the other stores where they're published under your own developer accounts: remove or unpublish them there.",
-  keepFiles: "If you'll need them, download your app files and the Android upload key from <builds>Builds & downloads</builds> first: every update on Google Play needs that same key.",
+  keepFiles: "If you'll need them, download your app files from <builds>Builds & downloads</builds> first, and ask us there for the Android upload key: every update on Google Play needs that same key.",
   plans:
     "{count, plural, one {{count} of your apps has a plan that is still running.} other {{count} of your apps have a plan that is still running.}} Deleting the account ends it: nothing renews or is charged afterwards. Payments already made are refunded only as the <refund>Refund policy</refund> says.",
   kept: "We keep only the billing records that accounting and tax laws require, and a record of your request. More in the <privacy>Privacy policy</privacy>.",
@@ -75,7 +75,7 @@ export const ar: Messages = {
     "يُحذف كل ما يحتفظ به Yallapp لتطبيقاتك: إعداداتها وصفحاتها وإصداراتها وملفات الوسائط، والمحتوى والطلبات والحجوزات ومستخدمو التطبيق المحفوظون في لوحة التحكم.",
   teamAccess: "يفقد فريقك الوصول، ويُسجَّل الخروج من Yallapp Business على كل هاتف سجّل الدخول بحسابك فور طلبك.",
   stores: "لا نزيل تطبيقاتك من Google Play أو App Store أو المتاجر الأخرى التي نُشرت فيها بحسابات المطوّر الخاصة بك: أزلها أو أوقف نشرها من هناك.",
-  keepFiles: "إن كنت ستحتاج إليها، فنزّل ملفات تطبيقك ومفتاح رفع Android من <builds>الإصدارات والتنزيلات</builds> أولًا: يحتاج كل تحديث على Google Play إلى هذا المفتاح نفسه.",
+  keepFiles: "إن كنت ستحتاج إليها، فنزّل ملفات تطبيقك من <builds>الإصدارات والتنزيلات</builds> أولًا، واطلب منا هناك مفتاح رفع Android: يحتاج كل تحديث على Google Play إلى هذا المفتاح نفسه.",
   plans:
     "{count, plural, other {عدد تطبيقاتك التي ما زالت باقتها سارية: {count}.}} يُنهي حذف الحساب هذه الباقات، فلا يُجدَّد شيء ولا يُخصم أي مبلغ بعد ذلك. ولا تُستردّ المدفوعات السابقة إلا وفق <refund>سياسة الاسترداد</refund>.",
   kept: "لا نحتفظ إلا بسجلات الفوترة التي تشترطها قوانين المحاسبة والضرائب، وبسجلّ لطلبك. المزيد في <privacy>سياسة الخصوصية</privacy>.",
@@ -130,7 +130,7 @@ export const tr: Messages = {
   teamAccess: "Ekibiniz erişimini kaybeder ve hesabınızla Yallapp Business'a giriş yapmış her telefonun oturumu, istediğiniz anda kapatılır.",
   stores:
     "Kendi geliştirici hesaplarınızla yayınlanan uygulamalarınızı Google Play, App Store veya diğer mağazalardan biz kaldırmayız: onları oradan kaldırın veya yayından çekin.",
-  keepFiles: "Gerekecekse önce <builds>Derlemeler ve indirmeler</builds> sayfasından uygulama dosyalarınızı ve Android yükleme anahtarını indirin: Google Play'deki her güncelleme aynı anahtara ihtiyaç duyar.",
+  keepFiles: "Gerekecekse önce <builds>Derlemeler ve indirmeler</builds> sayfasından uygulama dosyalarınızı indirin ve Android yükleme anahtarını oradan bizden isteyin: Google Play'deki her güncelleme aynı anahtara ihtiyaç duyar.",
   plans:
     "{count, plural, other {Paketi hâlâ süren uygulama sayınız: {count}.}} Hesabı silmek bu paketleri sona erdirir: sonrasında hiçbir şey yenilenmez veya ücretlendirilmez. Daha önce yapılan ödemeler yalnızca <refund>İade politikası</refund> kapsamında iade edilir.",
   kept: "Yalnızca muhasebe ve vergi yasalarının gerektirdiği fatura kayıtlarını ve isteğinizin bir kaydını saklarız. Ayrıntılar için: <privacy>Gizlilik politikası</privacy>.",

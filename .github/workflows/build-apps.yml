@@ -12,10 +12,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: build-apps-queue
-  cancel-in-progress: false
-
 # 79.4/69.14 The pipeline token and the files host's login are given only to the
 # steps that call the platform or upload, never to the setup actions.
 env:
@@ -26,6 +22,11 @@ jobs:
     name: Take queued builds
     runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     if: vars.PLATFORM_API_URL != ''
+    # Two runs never take the same build. 314 Only this job, not the whole run: a run whose iPhone
+    # app waits for a Mac doesn't hold the other apps' builds.
+    concurrency:
+      group: build-apps-queue
+      cancel-in-progress: false
     outputs:
       builds: ${{ steps.take.outputs.builds }}
       # 142 The builds each job makes: Android unless started for the iPhone only; iOS when the
@@ -134,7 +135,8 @@ jobs:
     needs: queue
     # 142 No Mac for a build without the iOS app: the report says why.
     if: needs.queue.outputs.ios != '[]' && needs.queue.outputs.ios != ''
-    runs-on: xcode-27
+    # 314 xcode-27, or macos-26 when GitHub had no xcode-27 for it the time before (lib/builds/mac-wait.ts).
+    runs-on: ${{ matrix.build.mac }}
     timeout-minutes: 90
     strategy:
       fail-fast: false
@@ -182,17 +184,19 @@ jobs:
         name: Which app (the Yallapp app, or a custom app)
         run: python3 build/scripts/app_code.py env "$CUSTOM_APP" >> "$GITHUB_OUTPUT"
       # From April 2027 Apple takes only uploads built with the iOS 27 SDK
-      # (ITMS-90725): use the newest released Xcode, 27 or later, on GitHub's
-      # xcode-27 runner.
+      # (ITMS-90725): use the newest released Xcode on the runner, 27 on GitHub's
+      # xcode-27; until then 26 is taken too (314 macos-26 has no newer one).
       - if: steps.check.outputs.ios == 'yes'
-        name: Use the newest Xcode (27 or later)
+        name: Use the newest Xcode
         run: |
           # The newest released Xcode on the runner (a beta or release candidate
-          # never counts), and never older than 27.
+          # never counts), and never older than Apple takes.
+          least=27
+          if [ "$(date -u +%Y%m%d)" -lt 20270401 ]; then least=26; fi
           xcode=$(ls -d /Applications/Xcode_[0-9]*.app 2>/dev/null | grep -Eiv 'beta|release_candidate' | sort -V | tail -n 1)
           major=$(basename "$xcode" .app | sed -E 's/^Xcode_([0-9]+).*/\1/')
-          if [ -z "$xcode" ] || [ "${major:-0}" -lt 27 ]; then
-            echo "::error::This runner has no released Xcode 27 or later (a beta does not count)."
+          if [ -z "$xcode" ] || [ "${major:-0}" -lt "$least" ]; then
+            echo "::error::This runner has no released Xcode $least or later (a beta does not count)."
             ls -d /Applications/Xcode*.app
             exit 1
           fi
@@ -243,7 +247,8 @@ jobs:
     if: always() && needs.queue.outputs.builds != '[]' && needs.queue.outputs.builds != ''
     runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     # 151 Reads this run's jobs: an iOS job GitHub had no Mac for (cancelled in the queue, before
-    # any step ran) can't report itself, so the report says why from here.
+    # any step ran) can't report itself, so the report says why from here. 314 The platform then
+    # puts it back in the queue.
     permissions:
       contents: read
       actions: read

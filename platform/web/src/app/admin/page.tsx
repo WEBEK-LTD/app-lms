@@ -312,6 +312,7 @@ export default async function OverviewPage({ searchParams }: PageProps<"/admin">
           { label: "Clients waiting for activation", count: states.pending, href: "/admin/clients?filter=pending", icon: "pending" },
           { label: "Open alerts", count: waiting.alerts, href: "/admin/watching", icon: "monitoring" },
           { label: "Publishing requests", count: waiting.publishing, href: "/admin/publishing", icon: "publish" },
+          { label: "Upload keys and iPhone files asked for", count: waiting.fileRequests, href: "/admin/file-requests", icon: "key" },
           { label: "Failed builds this week", count: buildsWeek.failed, href: "/admin/builds?status=failed", icon: "error" },
           { label: "Calls to confirm", count: waiting.calls, href: "/admin/calls", icon: "call" },
           { label: "Contracts waiting for a signature", count: waiting.unsignedContracts, href: "/admin/contracts", icon: "signature" },

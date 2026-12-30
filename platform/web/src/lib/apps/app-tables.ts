@@ -172,6 +172,8 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   builds: "builds",
   publishing_requests: "builds",
   publishing_events: "builds",
+  // 316 Requests for the upload key or the iPhone file: an approval is the asking account's (it doesn't follow a move).
+  file_requests: "builds",
   store_products: "builds",
   store_billing_items: "builds",
   // 136 The app's apps in Yallapp's Firebase, by package name and bundle ID: its identity, like its store listing.

@@ -3912,7 +3912,7 @@ GitHub's macOS runners sometimes have no Mac for the iOS job: it waits in the qu
 | [x] | 151.2 Builds & downloads (the dashboard and Studio): the latest build says "The iPhone app wasn't built this time because of a temporary problem on our side, not in your app. Our team has been told. Try again later with iPhone only." with an **iPhone only** button (the same version, the iPhone app alone, only when a build can start and the app has its iPhone app); an iPhone-only build has its Try again, which builds it alone; a warning, not an error, and the same words in the build's details; English, Egyptian Arabic and Turkish. The ready build's email says it too (`readyNote`: the pipeline's note, then why a part didn't work, once) | `phase151-no-mac.test.ts` |
 | [x] | 151.3 The admin (Build queue, the client's page) shows each build's cause (`BuildCause`): the reason code and stage, what it means ("GitHub had no macOS runner for the iOS job…", `adminFailureDetail`), and what the build printed; the run's link as before | `phase151-no-mac.test.ts` |
 | [x] | 151.4 The team's alert (`build_no_mac`, `alertNoMac` from the status report): one per build (`build_no_mac:<build>`), emailed once, with the cause and the run's link; it closes by itself once a later build of the app made its iPhone app. No "Build problem (team)" email for it: the alert is the one notice | `phase151-no-mac.test.ts` |
-| [x] | 151.5 Nothing builds it again by itself: the report leaves the other iPhone stages as they were (an automatic build after a save doesn't read a store newly connected), the automatic builds and the Yallapp release see nothing new in such a build, and the workflow has no re-run; only the owner's iPhone only (or Start new build), or the team's Run again | `phase151-no-mac.test.ts`, `test_scripts.py` |
+| [x] | 151.5 (Until Phase 314, which builds it again by itself) Nothing builds it again by itself: the report leaves the other iPhone stages as they were (an automatic build after a save doesn't read a store newly connected), the automatic builds and the Yallapp release see nothing new in such a build, and the workflow has no re-run; only the owner's iPhone only (or Start new build), or the team's Run again | `phase151-no-mac.test.ts`, `test_scripts.py` |
 | [x] | 151.6 Every iPhone failure in plain words with where to fix it: new causes from the build's output (`diagnose.py`): a bundle ID another Apple account has (`ios_bundle_id_taken`, the Store listing step), the account's distribution certificates all used (`ios_certificates_full`, developer.apple.com or the Publishing step), no app in App Store Connect yet (`ios_app_missing`); a TestFlight upload with a known cause no longer guesses "create the app first" (`ios.sh`); the iOS job's own messages (no key, a key that can't be read, TestFlight, the App Store listing) are known texts in Arabic and Turkish. The iPhone app's build output (Xcode's and fastlane's words) is no longer shown to the client, only to the admin; the Android app's stays | `phase151-no-mac.test.ts`, `test_diagnose.py`, `test_scripts.py` |
 | [ ] | 151.7 On a real run: the next iOS job GitHub has no Mac for shows the notice on Builds, the cause in the admin and one alert (needs `actions: read` allowed for `GITHUB_TOKEN` in the repository's Actions settings, as it is by default) | the owner |
 
@@ -6378,3 +6378,35 @@ used. (310 to 312 are other work.)
 | [x] | 313.8 The looks' pictures, drawn by the app in light and dark, on /start and the website | `start-picker.test.ts`, `phase313-flower-looks.test.ts` |
 | [ ] | 313.9 In the clients' apps with the next `CLIENT_APP_RELEASE`, once the owner says so; until then an app already built shows the lists as cards and leaves the gift sentence out | the owner |
 | [ ] | 313.10 Tried on a real iPhone and Android phone | the owner |
+
+## Phase 314: an iPhone app never given up for want of a Mac
+
+The owner (30 December), after four builds of an app in a row ended without
+its iPhone app: "دي المحاولة 4 ونفس المشكله", then "مش عايزو يلغي خالص لان
+كدا هنخسر كتير". GitHub cancels a job none of its Macs took within 15
+minutes; about half of the last two days' jobs on `xcode-27` ended so, and
+until now nothing asked again (his choice of 18 November, 151.5).
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 314.1 A build of the iPhone app alone goes back to the queue as it was, as many times as it takes, and the pipeline is started again within minutes; it never counts as stopped, and the client reads that it goes on by itself (en, ar, tr) | `phase314-mac-wait.test.ts` |
+| [x] | 314.2 A build of both apps ends with its Android app, which waits for nothing; its iPhone app is queued on its own, from the same commit and settings. The ones given up in the two weeks before are taken up too | `phase314-mac-wait.test.ts` |
+| [x] | 314.3 Each time it asks for GitHub's other kind of Mac: `xcode-27`, then `macos-26` (Xcode 26, until Apple stops taking it in April 2027) | `phase314-mac-wait.test.ts`, `test_release.py` |
+| [x] | 314.4 It holds nothing: the queue gives it last, a new build of the app takes its place, and a run that waits for a Mac doesn't hold other apps' builds | `phase314-mac-wait.test.ts`, `test_scripts.py` |
+| [x] | 314.5 The team's alert only after half a day of waiting, or when it can't be queued; the admin's build queue says how many times GitHub had none | `phase314-mac-wait.test.ts` |
+| [ ] | 314.6 On a real run: an iPhone app GitHub had no Mac for comes back by itself and is built | after the merge |
+
+## Phase 316: a short build history, and the files given on request
+
+The owner (30 December), about Builds & downloads: the history took too much
+room ("الشخص يشوف اخر بناء ناجح للاندرويد واخر بناء ناجح للايفون / والفاشل
+يبان واحد لدا وواحد لدا بس"), and the Android upload key and the iPhone app's
+file are to be asked for, with the team saying yes or no: "دا لحماية
+اشتراكاتنا".
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 316.1 The history shows the last build that worked and the last that failed of each app, four lines at most; the earlier ones to go back to wait behind one closed line, and the admin's build queue keeps every build | `phase316-builds.test.ts`, `publishing.spec.ts` |
+| [x] | 316.2 The Android upload key and the .ipa (the second apps' too) have no download: the client asks for one with a reason, and the download itself refuses without an approval, on the dashboard and in Yallapp Business's list | `phase316-builds.test.ts`, `phase316-mysql.test.ts`, `starter-flow.spec.ts` |
+| [x] | 316.3 Admin › File requests: who asks, what for, whether the app has a running plan; approve (open for 7 days) or reject with a line for the client, who is emailed (en, ar, tr); an alert to the team, a count in the menu, the audit log | `starter-flow.spec.ts` |
+| [x] | 316.4 The guides, the public pages, the terms (§9) and the contracts' template say the files are given on request | `legal-updates.test.ts` |
