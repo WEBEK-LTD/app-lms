@@ -78,6 +78,12 @@ flutter:
   # Interface strings: lib/l10n/app_*.arb (English is the template).
   generate: true
 
+  # 311 The living scenes of the store looks (lib/modules/shared/pages/looks).
+  shaders:
+    - shaders/look_ripples.frag
+    - shaders/look_dye.frag
+    - shaders/look_bead.frag
+
   fonts:
     # Variable fonts from github.com/google/fonts (SIL OFL 1.1, licence files
     # next to each font). Bundled so the app never downloads fonts at runtime.
