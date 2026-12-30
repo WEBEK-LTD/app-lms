@@ -62,6 +62,15 @@ class Fastlane(unittest.TestCase):
         """
         self.assertEqual(self.helpers(code), [True, False, False, False, False])
 
+    def test_the_watch_goes_on_its_own_tracks_with_its_own_number(self):
+        lane = FASTFILE[FASTFILE.index("  lane :business_play_send do |options|"):FASTFILE.index("  # 65 Checks the Google Play sign-in")]
+        code = "def lane(name); $lane = ->(o) { yield o }; end\ndef release_app(_) = { id: 'app' }\ndef upload_to_play_store(**o) = $sent = o\n" + lane
+        sent = lambda **o: ruby(code + "\n$lane.(JSON.parse(ARGV[0], symbolize_names: true))\nputs JSON.generate($sent)", json.dumps(o))
+        phone, watch = sent(build="311"), sent(build="311", wear="true")
+        self.assertEqual((phone["track"], phone["version_code"], phone["track_promote_to"]), ("internal", 311, "production"))
+        self.assertEqual((watch["track"], watch["version_code"], watch["track_promote_to"]), ("wear:internal", 500000311, "wear:production"))
+        self.assertIn("versionCode = 500_000_000 + appBuild", (ROOT / "business" / "wear" / "app" / "build.gradle.kts").read_text())
+
     def test_a_version_without_a_demo_account_is_not_sent(self):
         code = """
         full = { contact_first_name: 'A', contact_last_name: 'B', contact_phone: '1', contact_email: 'a@b.c', demo_account_name: 'secret-name', demo_account_required: true }
