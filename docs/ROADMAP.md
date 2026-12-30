@@ -6401,6 +6401,7 @@ the owner opens them: nothing in Studio, /start or the market changes before.
 | [x] | 311.7 Each template's cover, its words on the market and its own content there; a project started from one gets five cut-out garments in its language (`public/looks-photos`, the owner's own photos), with colours, sizes and weights, and /start says that number | `phase311-store-looks.test.ts`, `phase295-start-templates.test.ts`, `phase295-market-phones.test.ts` (run with the looks open and closed) |
 | [x] | 311.9 To try in a browser before they open: `mobile/test/looks/demo_main.dart` | opened in Chromium at a phone's size |
 | [x] | 311.10 Opened on the owner's word (30 December), beside the designs there were: none is replaced or removed | `phase311-store-looks.test.ts` |
+| [x] | 311.11 The market's phones and Studio's canvas show each scene as the app draws it (`public/looks-scenes`, 216 pictures in three languages, by day and by night, `mobile/test/looks/look_scene_pictures.dart`) while its words are the template's; with the owner's own words, its colours, face and garment as before. "Shop" and "Cart" over those screens are written in each of the app's languages | `phase311-store-looks.test.ts` |
 | [ ] | 311.8 The apps in the stores draw the scenes only from the next `CLIENT_APP_RELEASE` | the owner |
 
 ## Phase 312: the school as a model, in real 3D
