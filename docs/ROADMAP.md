@@ -6356,6 +6356,33 @@ the frame to it and left every drag to the lesson.
 | [x] | 309.3 Reaches the apps in the stores with `CLIENT_APP_RELEASE` 21, as the owner asked (every active app, 4 an hour) | `publish-for-all.test.ts` |
 | [ ] | 309.4 The exam tried on a real iPhone | the owner |
 
+<<<<<<< HEAD
+=======
+## Phase 311: Seven store looks with living scenes
+
+The owner (30 December): the seven designs of their own shop theme (صبغة,
+الأصلي, البيت, دولاب, كشك, ملعب, ترزي) as templates of the clothes shop,
+"نفس الشكل بالضبط", for every client with their own products, without a link
+to the theme's shop. What makes each one is drawn by the app itself, from the
+shop's products, colours and photos (`look_scene`,
+`mobile/lib/modules/shared/pages/looks`); the rest is Studio's own elements
+in the look's colours and faces. They stay closed (`STORE_LOOKS_OPEN`) until
+the owner opens them: nothing in Studio, /start or the market changes before.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 311.1 The dye bath: a pool that mirrors the word and the garment, beads that fall, a dye that climbs the wall and the cloth; a still scene where a phone can't draw it or asks for less motion | the pictures of `test/looks/look_shots.dart` |
+| [x] | 311.2 The six scenes of each look: the home's first screen, the shop's and the cart's top, the product's stage, its products and its categories | `look_asli_test.dart`, `look_bayt_test.dart`, `look_dolab_test.dart`, `look_koshk_test.dart`, `look_malaab_test.dart`, `look_tarzi_test.dart`, `look_sabgha_test.dart` |
+| [x] | 311.3 `look_scene` on a page: under the status bar and a clear header, over the shop's and the cart's screens too; the product the page is open on, else the shop's first with colours; the bag as the product page fills it | `phase311-store-looks.test.ts` |
+| [x] | 311.4 A photo for each colour of a product and the weight each size is for (`ProductDetails.valuePhotos`, `sizeWeights`; Catalogue › the product); the tailor's tape finds a size by those weights only, and isn't there without them | `phase311-store-looks.test.ts`, `look_tarzi_test.dart` |
+| [x] | 311.5 The seven templates, whole projects, their words in the 13 languages | `phase311-store-looks.test.ts`, `languages-more.test.ts` |
+| [x] | 311.6 The scenes on the owner's phone, under 30 pictures a second: moving, a scene is worked out with fewer dots, fewer still on a phone that falls behind; standing still it is kept as a picture (`look_pace.dart`). Three times fewer costs in the same browser; the phone's own number after it is still to be read | `look_pace_test.dart` |
+| [x] | 311.7 Each template's cover, its words on the market and its own content there; a project started from one gets five cut-out garments in its language (`public/looks-photos`, the owner's own photos), with colours, sizes and weights, and /start says that number | `phase311-store-looks.test.ts`, `phase295-start-templates.test.ts`, `phase295-market-phones.test.ts` (run with the looks open and closed) |
+| [x] | 311.9 To try in a browser before they open: `mobile/test/looks/demo_main.dart` | opened in Chromium at a phone's size |
+| [x] | 311.10 Opened on the owner's word (30 December), beside the designs there were: none is replaced or removed | `phase311-store-looks.test.ts` |
+| [ ] | 311.8 The apps in the stores draw the scenes only from the next `CLIENT_APP_RELEASE` | the owner |
+
+>>>>>>> origin/main
 ## Phase 312: the school as a model, in real 3D
 
 The owner (30 December): a new look for the school's app, different from the
@@ -6372,7 +6399,35 @@ they are, and the demo stays look A.
 | [ ] | 312.4 Tried on a real mid-range Android phone: the bus's movement and the first opening | |
 | [ ] | 312.5 Reaches the schools' apps with the next `CLIENT_APP_RELEASE`, when the owner says; an app before it leaves the new parts out | the owner |
 | [x] | 312.6 Shown first wherever the school's looks are listed (/start, Studio, the market, the school's story page), every look before it kept; the demo app stays look A (the owner, 30 December: "دا هيبقا الي بيتعرض الاول اه بس التاني يفضل موجود بردو") | `phase223-look-order.test.ts`, `signature-looks.test.ts`, `start-picker.test.ts` |
+| [ ] | 312.7 On the live site after the deploy the owner approved on 30 December ("تمام انشر الموقع", with 311 and 313): the model's pictures answer, the school's page and /start show the model first and its other looks after it | |
+| [ ] | 312.8 The school's demo app moves to the model, once the demo app's own build has its parts (312.5) | the owner |
 
+<<<<<<< HEAD
+=======
+## Phase 313: The flower shop's looks Ruban, Majorelle, Herbier and Atelier
+
+The owner (30 December): the four templates of their florist's WordPress
+theme, as they look on a phone, each a whole app with its details; not tied
+to the theme, since the plugin already links a WordPress shop. They approved
+one picture of the four and asked to build them all. Leqaa's looks A and B
+and its demo stay as they are; no real shop's name, products or details are
+used. (310 to 312 are other work.)
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 313.1 Four looks of the flower shop beside Leqaa's, `flowers_signature_c` to `_f`: C Ruban (a gift being tied), D Majorelle (a lit stage), E Herbier (a greenhouse), F Atelier (a magazine), each with its home, shop, product, cart, orders, account, sign-in, gift checkout, bar, colours, face and night; Studio's looks go to F (`SIGNATURE_LOOKS`), and the demo stays look A | `phase313-flower-looks.test.ts`, `signature-looks.test.ts`, `phase223-look-order.test.ts` |
+| [x] | 313.2 The gift sentence (`gift_sentence`): who the flowers are for, what they say, where and when, each a ribbon that opens its question, only what the shop has set; the card that writes the shop's own words; the bar with the answers; the time left for today's delivery (`clock`) and the small card with the recipient's name (`note`). The checkout opens with them, and a cart already open follows | `phase313_flower_looks_test.dart`, `phase313-flower-looks.test.ts` |
+| [x] | 313.3 Products shown off (`items` `showcase`): on a stage under a big word with petals drifting, or as a flower to turn, each petal a product in its own photo's colour, with the colours as chips. The card carries Add to cart or an arrow (`button`), and says the stems and the price of one, or the colour, when they can be known (`facts`). An app before it shows the list as cards | the same |
+| [x] | 313.4 A photo's plain white backdrop taken away on the phone (`image` `cutout`); a photo taken anywhere else is never cut. An icon can carry the cart's count (`icon` `cart_count`) | the same |
+| [x] | 313.5 A round Add to cart beside a row (`add_button` `compact`); the gift add-ons on a Studio product page (`product_related` `addons`), going in the cart with the bouquet | the same |
+| [x] | 313.6 Studio: the three in its library with their settings, in English, Egyptian Arabic and Turkish; the app's words in its 13 languages | `languages-more.test.ts`, `phase313-flower-looks.test.ts` |
+| [x] | 313.7 Plugin 0.4.64 serves them to a WordPress shop; a product there opens in the app's own page of it, as with every Studio look | `FlowerLooks313Test.php` |
+| [x] | 313.11 The owner (30 December): the products' pages weren't the theme's. The shop and every product's card in each look (`Config.screens.shop`): the bouquet without its backdrop on a petal, on its own colour, on glass (with the index of names) or in an arch, a round + on it, today's delivery and the stems where known; the search and filters in one capsule, how many there are, the order. A product's page with the same frames (`product_gallery` `petal`, `orbit`, `glass`, `arch`), its last word in the look's colour (`product_title` `accent`), the add-ons as small cards (`addons` `grid`) and one capsule to buy (`product_buy` `bar`). An app before them shows its own shop and a plain gallery | `phase313_flower_shop_test.dart`, `phase313-flower-looks.test.ts`, `phase228-7-*.test.ts` |
+| [x] | 313.8 The looks' pictures, drawn by the app in light and dark, on /start and the website | `start-picker.test.ts`, `phase313-flower-looks.test.ts` |
+| [ ] | 313.9 In the clients' apps with the next `CLIENT_APP_RELEASE`, once the owner says so; until then an app already built shows the lists as cards and leaves the gift sentence out | the owner |
+| [ ] | 313.10 Tried on a real iPhone and Android phone | the owner |
+
+>>>>>>> origin/main
 ## Phase 314: an iPhone app never given up for want of a Mac
 
 The owner (30 December), after four builds of an app in a row ended without

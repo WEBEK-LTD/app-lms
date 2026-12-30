@@ -14235,4 +14235,152 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get roadPayNote => '급여는 회사 기준으로 계산되며 회사에서 지급해요. 현금은 회사의 돈이에요.';
+
+  @override
+  String giftSentenceName(String name) {
+    return '$name에게 보내는 꽃';
+  }
+
+  @override
+  String giftSentenceOccasion(String words) {
+    return '$words 전하는 마음';
+  }
+
+  @override
+  String giftSentenceCity(String city) {
+    return '$city(으)로';
+  }
+
+  @override
+  String giftSentenceWhen(String when) {
+    return '$when 도착';
+  }
+
+  @override
+  String get giftSentenceNameHint => '이름';
+
+  @override
+  String get giftSentenceOccasionHint => '따뜻한 한마디';
+
+  @override
+  String get giftSentenceCityHint => '도시';
+
+  @override
+  String get giftSentenceWhenHint => '원하는 날';
+
+  @override
+  String get giftSentenceNameTitle => '누구에게 보내는 꽃인가요?';
+
+  @override
+  String get giftSentenceOccasionTitle => '어떤 말을 전하고 싶으세요?';
+
+  @override
+  String get giftSentenceCityTitle => '어디로 보낼까요?';
+
+  @override
+  String get giftSentenceWhenTitle => '언제 도착하면 좋을까요?';
+
+  @override
+  String get giftSentenceShow => '꽃 보기';
+
+  @override
+  String get giftSentenceKept => '답변이 주문서에 자동으로 입력됩니다.';
+
+  @override
+  String get giftPhraseLove => '사랑해요';
+
+  @override
+  String get giftPhraseBirthday => '생일 축하해요';
+
+  @override
+  String get giftPhraseAnniversary => '기념일 축하해요';
+
+  @override
+  String get giftPhraseCongratulations => '축하해요';
+
+  @override
+  String get giftPhraseBaby => '아가야 반가워';
+
+  @override
+  String get giftPhraseGetWell => '빨리 나으세요';
+
+  @override
+  String get giftPhraseThanks => '고마워요';
+
+  @override
+  String get giftPhraseSorry => '미안해요';
+
+  @override
+  String get giftPhraseSympathy => '곁에 있을게요';
+
+  @override
+  String get giftPhraseEid => '이드 무바라크';
+
+  @override
+  String get giftPhraseMothers => '어머니날 축하해요';
+
+  @override
+  String giftCardWrites(String name) {
+    return '$name에게 쓰는 카드';
+  }
+
+  @override
+  String get giftCardSomeone => '소중한 사람';
+
+  @override
+  String get giftCardUse => '이 카드 사용';
+
+  @override
+  String get giftCardAnother => '다른 문구';
+
+  @override
+  String get giftCardKept => '주문을 위해 저장했어요';
+
+  @override
+  String get showcaseTurnHint => '꽃을 돌려 보세요: 꽃잎마다 꽃다발이 있어요';
+
+  @override
+  String get flowerRed => '빨강';
+
+  @override
+  String get flowerPink => '분홍';
+
+  @override
+  String get flowerOrange => '주황';
+
+  @override
+  String get flowerYellow => '노랑';
+
+  @override
+  String get flowerWhite => '하양';
+
+  @override
+  String get flowerPurple => '보라';
+
+  @override
+  String get flowerBlue => '파랑';
+
+  @override
+  String giftClock(int hours, int minutes) {
+    return '$hours시간 $minutes분 안에 주문하면 오늘 도착';
+  }
+
+  @override
+  String flowerStems(int count) {
+    return '$count송이';
+  }
+
+  @override
+  String flowerEach(String price) {
+    return '송이당 $price';
+  }
+
+  @override
+  String get flowerShopTitle => '모든 꽃다발';
+
+  @override
+  String get flowerViewCards => '카드';
+
+  @override
+  String get flowerViewIndex => '색인';
 }

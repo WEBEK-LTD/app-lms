@@ -16661,5 +16661,224 @@
   "roadPayNote": "Your pay is counted by your company's rates, and your company pays it to you. The cash belongs to your company.",
   "@roadPayNote": {
     "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "giftSentenceName": "Flowers for {name}",
+  "@giftSentenceName": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "giftSentenceOccasion": "to say {words}",
+  "@giftSentenceOccasion": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "giftSentenceCity": "in {city}",
+  "@giftSentenceCity": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "giftSentenceWhen": "arriving {when}",
+  "@giftSentenceWhen": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "giftSentenceNameHint": "their name",
+  "@giftSentenceNameHint": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftSentenceOccasionHint": "something kind",
+  "@giftSentenceOccasionHint": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftSentenceCityHint": "their city",
+  "@giftSentenceCityHint": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftSentenceWhenHint": "on a day you pick",
+  "@giftSentenceWhenHint": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftSentenceNameTitle": "Who are the flowers for?",
+  "@giftSentenceNameTitle": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftSentenceOccasionTitle": "What would you like to say?",
+  "@giftSentenceOccasionTitle": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftSentenceCityTitle": "Where are they going?",
+  "@giftSentenceCityTitle": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftSentenceWhenTitle": "When should they arrive?",
+  "@giftSentenceWhenTitle": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftSentenceShow": "Show me the flowers",
+  "@giftSentenceShow": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftSentenceKept": "Your answers fill in the checkout for you.",
+  "@giftSentenceKept": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftPhraseLove": "I love you",
+  "@giftPhraseLove": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftPhraseBirthday": "happy birthday",
+  "@giftPhraseBirthday": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftPhraseAnniversary": "happy anniversary",
+  "@giftPhraseAnniversary": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftPhraseCongratulations": "congratulations",
+  "@giftPhraseCongratulations": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftPhraseBaby": "welcome, little one",
+  "@giftPhraseBaby": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftPhraseGetWell": "get well soon",
+  "@giftPhraseGetWell": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftPhraseThanks": "thank you",
+  "@giftPhraseThanks": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftPhraseSorry": "I’m sorry",
+  "@giftPhraseSorry": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftPhraseSympathy": "I’m with you",
+  "@giftPhraseSympathy": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftPhraseEid": "a blessed Eid",
+  "@giftPhraseEid": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftPhraseMothers": "happy Mother’s Day",
+  "@giftPhraseMothers": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftCardWrites": "A card for {name}",
+  "@giftCardWrites": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "giftCardSomeone": "someone you love",
+  "@giftCardSomeone": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftCardUse": "Use this card",
+  "@giftCardUse": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftCardAnother": "Another line",
+  "@giftCardAnother": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftCardKept": "Kept for your checkout",
+  "@giftCardKept": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "showcaseTurnHint": "Turn the flower: every petal is a bouquet",
+  "@showcaseTurnHint": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "flowerRed": "Red",
+  "@flowerRed": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "flowerPink": "Pink",
+  "@flowerPink": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "flowerOrange": "Orange",
+  "@flowerOrange": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "flowerYellow": "Yellow",
+  "@flowerYellow": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "flowerWhite": "White",
+  "@flowerWhite": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "flowerPurple": "Purple",
+  "@flowerPurple": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "flowerBlue": "Blue",
+  "@flowerBlue": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftClock": "Order within {hours} h {minutes} min for delivery today",
+  "@giftClock": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "flowerStems": "{count} stems",
+  "@flowerStems": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flowerEach": "{price} a stem",
+  "@flowerEach": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "flowerShopTitle": "All bouquets",
+  "@flowerShopTitle": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "flowerViewCards": "Cards",
+  "@flowerViewCards": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "flowerViewIndex": "Index",
+  "@flowerViewIndex": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
   }
 }

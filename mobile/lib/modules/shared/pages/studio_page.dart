@@ -43,6 +43,7 @@ import 'side_menu.dart';
 import '../../../core/widgets/sale_widgets.dart';
 import 'studio_coupon_looks.dart';
 import 'studio_flash_sale.dart';
+import 'studio_flower_cut.dart';
 import 'studio_covers.dart';
 import 'studio_live.dart';
 import 'studio_live_status.dart';
@@ -50,8 +51,10 @@ import 'studio_live_status.dart';
 import 'studio_live_looks.dart';
 // 129 Premium motion & media: the slider's looks, stories, a ticker, a video
 // or parallax banner, a gallery, before and after, entrances on first show.
+import 'looks/look_source.dart';
 import 'studio_before_after.dart';
 import 'studio_gallery.dart';
+import 'studio_gift_sentence.dart';
 import 'studio_marquee.dart';
 import 'studio_media_covers.dart';
 import 'studio_motion.dart';
@@ -64,10 +67,12 @@ import '../../../core/widgets/premium_chrome.dart';
 import 'premium/studio_premium_header.dart';
 import '../../../core/format/text_case.dart';
 import '../account/sign_out.dart' show AccountPageEnd;
+import '../../store/data/cart_controller.dart' show cartCountProvider;
 import '../../store/widgets/quick_add.dart';
 // 208 The category menu and the size chart.
 import 'studio_category_menu.dart';
 import 'studio_shop_helpers.dart';
+import 'studio_showcase.dart';
 import 'studio_size_chart.dart';
 // 228 The product page's elements.
 import 'studio_product.dart';
@@ -137,7 +142,9 @@ class StudioPageView extends ConsumerWidget {
             (first.type == StudioNodeType.photoHero ||
                 first.type == StudioNodeType.mapHeader ||
                 // 228 The product page's photos as a full-bleed pager.
-                _isPagerGallery(first)) &&
+                _isPagerGallery(first) ||
+                // 311 A look's scene at the page's top.
+                _isLookTop(first)) &&
             first.margin == null
         ? first
         : null;
@@ -146,11 +153,18 @@ class StudioPageView extends ConsumerWidget {
     // and the app's name over it; any other page as before: its elements
     // below the bar, the buttons alone.
     final overCover = overlay && studioStartsWithCover(body);
+    // 311 A look's scene under a transparent header keeps what is read
+    // clear of the header too.
+    final lookTop = overCover ? _lookTopOf(body) : null;
     final scope = StudioScope(
       pageSlug: pageSlug,
       dark: dark,
-      bleedId: bleed?.id,
-      topInset: bleed == null ? 0 : top,
+      bleedId: bleed?.id ?? lookTop?.id,
+      topInset: lookTop != null
+          ? top + _lookHeader
+          : bleed == null
+          ? 0
+          : top,
     );
     bool pinned(StudioNode n) => n.pin != StudioPin.none;
     final pinnedTop = [
@@ -326,8 +340,21 @@ class StudioPageView extends ConsumerWidget {
           dark ? (page.darkBackground ?? page.background) : page.background,
         ) ??
         p.background;
-    final scope = StudioScope(pageSlug: pageSlug, dark: dark);
     final header = page.header;
+    // 311 A look's scene over the screen (the shop's, the bag's top), under
+    // the status bar and a transparent header, or without a header.
+    final lookTop =
+        header == null ||
+            (header.type == StudioHeaderType.transparent &&
+                header.style == null)
+        ? _lookTopOf(body)
+        : null;
+    final scope = StudioScope(
+      pageSlug: pageSlug,
+      dark: dark,
+      bleedId: lookTop?.id,
+      topInset: lookTop == null ? 0 : top + (header == null ? 0 : _lookHeader),
+    );
 
     final pinnedTop = [
       for (final n in body.children)
@@ -346,7 +373,11 @@ class StudioPageView extends ConsumerWidget {
       builder: (context) => MediaQuery.removePadding(
         context: context,
         removeTop: true,
-        child: StudioScreenScope(hidesTitle: header != null, child: hosted),
+        child: StudioScreenScope(
+          hidesTitle: header != null,
+          named: (lookTop?.text ?? '').trim().isNotEmpty,
+          child: hosted,
+        ),
       ),
     );
     final Widget rest = over.children.isEmpty
@@ -384,17 +415,19 @@ class StudioPageView extends ConsumerWidget {
         : Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              StatusBarOn(
-                color: background,
-                child: header != null
-                    ? StudioHeaderView(
-                        header: header,
-                        top: top,
-                        scope: scope,
-                        back: pushed && header.type == StudioHeaderType.title,
-                      )
-                    : SizedBox(height: top),
-              ),
+              // 311 The scene has its place, the header lies over it.
+              if (lookTop == null)
+                StatusBarOn(
+                  color: background,
+                  child: header != null
+                      ? StudioHeaderView(
+                          header: header,
+                          top: top,
+                          scope: scope,
+                          back: pushed && header.type == StudioHeaderType.title,
+                        )
+                      : SizedBox(height: top),
+                ),
               if (pinnedTop.isNotEmpty) _pinnedColumn(pinnedTop, scope),
               Expanded(child: rest),
             ],
@@ -425,6 +458,31 @@ class StudioPageView extends ConsumerWidget {
               },
             ),
           ),
+          if (lookTop != null)
+            PositionedDirectional(
+              top: 0,
+              start: 0,
+              end: 0,
+              child: Builder(
+                builder: (context) {
+                  final under = _ScrolledUnder.of(context);
+                  return header == null
+                      ? AnimatedContainer(
+                          duration: const Duration(milliseconds: 180),
+                          height: top,
+                          color: background.withValues(alpha: under ? 1 : 0),
+                        )
+                      : StudioHeaderView(
+                          header: header,
+                          top: top,
+                          scope: scope,
+                          overCover: true,
+                          scrolledUnder: under,
+                          pageBackground: background,
+                        );
+                },
+              ),
+            ),
           // The title header has its own; without a header the screen has
           // (130.20 a premium header has its round one).
           if (pushed &&
@@ -441,9 +499,10 @@ class StudioPageView extends ConsumerWidget {
     );
     // 124.7 Opened on top of the tabs, the page is over the screen's own
     // Scaffold, not in one: its header's words need the app's text style.
+    final shown = lookTop == null ? view : _ScrolledUnder(child: view);
     return pushed
-        ? Material(type: MaterialType.transparency, child: view)
-        : view;
+        ? Material(type: MaterialType.transparency, child: shown)
+        : shown;
   }
 
   Widget _pinnedColumn(List<StudioNode> nodes, StudioScope scope) => Column(
@@ -575,8 +634,25 @@ bool studioStartsWithCover(StudioNode body) {
       first.type == StudioNodeType.parallaxBanner ||
       // 228 And the product page's photos as a full-bleed pager.
       _isPagerGallery(first) ||
+      _isLookTop(first) ||
       first.scrim != null;
 }
+
+/// 311 The height of a transparent header over a look's scene.
+const _lookHeader = 60.0;
+
+/// 311 The look's scene a page starts with, if it starts with one.
+StudioNode? _lookTopOf(StudioNode body) {
+  final first = body.children
+      .where((n) => n.pin == StudioPin.none && !n.hidden)
+      .firstOrNull;
+  return first != null && _isLookTop(first) ? first : null;
+}
+
+/// 311 A look's scene that is a page's top (not its lists).
+bool _isLookTop(StudioNode node) =>
+    node.type == StudioNodeType.lookScene &&
+    const {'hero', 'shop', 'cart', 'product'}.contains(node.look?.scene);
 
 /// 228 A product page's photos drawn as a full-bleed pager (its first look).
 bool _isPagerGallery(StudioNode node) =>
@@ -1333,7 +1409,7 @@ class StudioNodeView extends ConsumerWidget {
       StudioNodeType.school =>
         node.school != null && studioSchoolShows(node.school!, ref),
       StudioNodeType.items =>
-        node.card != null
+        node.card != null || node.showcase != null
             ? node.items.isNotEmpty
             : PageBlockView.shows(_itemsBlock(node), ref),
       // 208 The category menu: the shop's main categories, sent with it.
@@ -1352,6 +1428,8 @@ class StudioNodeView extends ConsumerWidget {
       StudioNodeType.quiz => StudioQuiz.shows(node),
       // 210 The shop's delivery days, when it has them on.
       StudioNodeType.deliverySlots => StudioDeliverySlotsView.shows(ref),
+      // 313 The gift sentence, its card and its bar, in a shop.
+      StudioNodeType.giftSentence => StudioGiftSentenceView.shows(node, ref),
       // 211 The tech elements, once they have something to show.
       StudioNodeType.specTable ||
       StudioNodeType.compare ||
@@ -1460,7 +1538,10 @@ class StudioNodeView extends ConsumerWidget {
         : _content(context, ref, color);
     // 129.16 / 129.20 A profile card and a call-to-action bar draw their own
     // space inside, background and button.
-    final own = premiumDrawsItself(node.type);
+    // 313 And the gift sentence.
+    final own =
+        premiumDrawsItself(node.type) ||
+        node.type == StudioNodeType.giftSentence;
     final padding = cover || own ? null : _insets(node.padding);
     if (padding != null) child = Padding(padding: padding, child: child);
     final border = parseHexColor(
@@ -1891,6 +1972,16 @@ class StudioNodeView extends ConsumerWidget {
         final url = entry != null && node.bind == StudioBind.image
             ? entry.imageUrl
             : node.imageUrl;
+        // 313 The bouquet without its plain backdrop, on the element's colour.
+        if (node.cutout) {
+          final flower = FlowerPicture(
+            url: url,
+            padding: const EdgeInsets.all(10),
+          );
+          return node.height?.fixed == null && node.aspectRatio == null
+              ? AspectRatio(aspectRatio: 1, child: flower)
+              : flower;
+        }
         // 129.1 Growing slowly in a slider's open slide (Ken Burns).
         // 130.61 In black and white with `tone` mono.
         final image = StudioKenBurns.wrap(
@@ -1933,6 +2024,22 @@ class StudioNodeView extends ConsumerWidget {
       case StudioNodeType.icon:
         // 128 Without its own colour, the colour of what holds it (the
         // dark ink of a white "Now" pill, by night too).
+        // 313 The cart's count in place of its bag, once it has some.
+        if (node.cartCount) {
+          final count = ref.watch(cartCountProvider);
+          if (count > 0) {
+            return Text(
+              count > 99 ? '99+' : '$count',
+              textScaler: TextScaler.noScaling,
+              style: TextStyle(
+                fontSize: node.iconSize * 0.8,
+                height: 1.2,
+                fontWeight: FontWeight.w700,
+                color: color ?? _StudioInk.of(context) ?? p.text,
+              ),
+            );
+          }
+        }
         final symbol = symbolByName(node.icon);
         final glyph = AppIcon(
           symbol,
@@ -1951,6 +2058,16 @@ class StudioNodeView extends ConsumerWidget {
         final entries = node.recent
             ? ref.watch(recentlyViewedProvider).take(30).toList()
             : node.items;
+        // 313 Shown off on a stage, or as a flower to turn.
+        if (node.showcase != null) {
+          return StudioShowcaseView(
+            node: node,
+            scope: scope,
+            title: node.title,
+            style: _textStyle(ref, color),
+            color: color,
+          );
+        }
         if (node.card == null) {
           final block = PageBlockView(
             block: _itemsBlock(node, entries),
@@ -2103,6 +2220,23 @@ class StudioNodeView extends ConsumerWidget {
                 : node.borderColor,
           ),
         );
+      case StudioNodeType.giftSentence:
+        // 313 Who the flowers are for, what they say, where and when.
+        return StudioGiftSentenceView(
+          node: node,
+          style: _textStyle(ref, color),
+          color: color,
+          accent: parseHexColor(
+            scope.dark
+                ? (node.darkBorderColor ?? node.borderColor)
+                : node.borderColor,
+          ),
+          surface: parseHexColor(
+            scope.dark
+                ? (node.darkBackground ?? node.background)
+                : node.background,
+          ),
+        );
       case StudioNodeType.specTable:
       case StudioNodeType.compare:
       case StudioNodeType.specFilter:
@@ -2128,6 +2262,14 @@ class StudioNodeView extends ConsumerWidget {
       case StudioNodeType.spinWheel:
         // 289.15 The shop's spin wheel's banner.
         return StudioWheelBanner(title: _text(context), color: color);
+      case StudioNodeType.lookScene:
+        // 311 Under a header lying over it, its top is the header's too.
+        return StudioLookScene(
+          node: node,
+          scope: scope,
+          style: _textStyle(ref, color),
+          topInset: scope.bleedId == node.id ? scope.topInset : 0,
+        );
       case StudioNodeType.liveShopping:
         // 289.17 The shop's live shopping's banner.
         return StudioLiveBanner(title: _text(context), color: color);
@@ -2872,10 +3014,20 @@ class _CustomCards extends ConsumerWidget {
     // 193 Leqaa's shops: Add to cart under each product's card.
     final quick = quickAddShown(ref);
     Widget withAdd(PageItem entry, {bool fill = false}) {
-      final id = quick && entry.source == ItemSource.products
+      final id = quick && !node.noAdd && entry.source == ItemSource.products
           ? int.tryParse(entry.id)
           : null;
       if (id == null) return cardOf(entry);
+      // 313 A round + beside the row.
+      if (node.compactAdd && node.layout == ItemsLayout.list) {
+        return Row(
+          children: [
+            Expanded(child: cardOf(entry)),
+            const SizedBox(width: 10),
+            QuickAddButton(productId: id, compact: true),
+          ],
+        );
+      }
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: fill ? MainAxisSize.max : MainAxisSize.min,
@@ -2891,6 +3043,8 @@ class _CustomCards extends ConsumerWidget {
     switch (node.layout) {
       case ItemsLayout.list:
         return Column(
+          // 313 Its own height, so one placed in a stack sits at its place.
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final (i, entry) in entries.indexed) ...[

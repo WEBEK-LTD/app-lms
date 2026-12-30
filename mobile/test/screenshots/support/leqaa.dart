@@ -40,6 +40,109 @@ final leqaaPhotoPaths = [
     '/flower-photos/$name.jpg',
 ];
 
+/// 313 What the flower looks' pictures show: the shop owner's own bouquets
+/// without their backdrop (public/flower-photos/looks), as a shop's photos on
+/// plain white stand once the app takes it away: (photo, name, now, was).
+const _looks = [
+  (
+    'hundred-pink',
+    ('100 Pink Roses', '100 وردة وردية', '100 Pembe Gül'),
+    1799,
+    1999,
+  ),
+  ('garden-pot', ('Whisper', 'باقة همسة', 'Fısıltı'), 850, null),
+  (
+    'orange-vase',
+    (
+      '12 Orange Roses in a Vase',
+      '12 وردة برتقالية في مزهرية',
+      'Vazoda 12 Turuncu Gül',
+    ),
+    620,
+    null,
+  ),
+  (
+    'fifty-red',
+    ('50 Red Roses', '50 وردة حمراء', '50 Kırmızı Gül'),
+    1290,
+    1490,
+  ),
+  (
+    'white-in-pink',
+    ('White in Pink', 'أبيض في وردي', 'Pembede Beyaz'),
+    690,
+    null,
+  ),
+  ('mixed-meadow', ('Meadow', 'مرج الزهور', 'Çayır'), 580, null),
+  ('heart-box', ('Heart Box', 'صندوق القلب', 'Kalp Kutusu'), 1450, null),
+  (
+    'white-lily-vase',
+    ('White Lilies', 'زنابق بيضاء', 'Beyaz Zambaklar'),
+    760,
+    null,
+  ),
+  (
+    'twelve-pink',
+    ('12 Pink Roses', '12 وردة زهرية', '12 Pembe Gül'),
+    540,
+    null,
+  ),
+  (
+    'fuchsia-wrap',
+    ('24 Fuchsia Roses', '24 وردة فوشيا', '24 Fuşya Gül'),
+    920,
+    null,
+  ),
+  ('red-in-fuchsia', ('Five for Love', 'خمس للحب', 'Aşk İçin Beş'), 450, null),
+  ('pink-vase', ('Morning Bouquet', 'باقة الصباح', 'Sabah Buketi'), 720, null),
+];
+final leqaaLookPaths = [
+  for (final (photo, _, _, _) in _looks) '/flower-photos/looks/$photo.webp',
+];
+
+/// Them as the shop lists them, [first] the best seller.
+List<Map<String, dynamic>> _lookProducts(
+  String base,
+  String lang,
+  String first,
+) {
+  final all = [
+    for (final (i, (photo, name, now, was)) in _looks.indexed)
+      {
+        ..._product(base, 201, now, lang, was: was),
+        'id': 301 + i,
+        'name': _pick(name, lang),
+        'sale': was == null
+            ? null
+            : {..._sale(was, now, lang), 'ends_at': null},
+        'image_url': '$base/flower-photos/looks/$photo.webp',
+      },
+  ];
+  final at = _looks.indexWhere((l) => l.$1 == first);
+  return [all.removeAt(at), ...all];
+}
+
+/// 313 The first of them as its page shows it: one size, its own photo.
+Map<String, dynamic> _lookBouquet(
+  String base,
+  String lang,
+  List<Map<String, dynamic>> products,
+) => {
+  ...leqaaBouquet(base, lang: lang),
+  ...products.first,
+  'type': 'simple',
+  'images': [
+    for (final p in products.take(1)) {'url': p['image_url'], 'alt': null},
+  ],
+  'attributes': <Object>[],
+  'variations': <Object>[],
+  'default_attributes': <String, String>{},
+  'related': products.skip(1).take(4).toList(),
+};
+
+/// The id of the look's product whose photo is [photo].
+int leqaaLookId(String photo) => 301 + _looks.indexWhere((l) => l.$1 == photo);
+
 /// The products' names in the shop's three languages.
 const _names = {
   101: ('Blush Garden', 'حديقة الورد', 'Pembe Bahçe'),
@@ -465,13 +568,18 @@ DemoApi leqaaStudioApi({
   required StudioDemo look,
   String primaryColor = '#8E2445',
   String lang = 'en',
+  String? first,
+  String? name,
 }) {
   final base = look.base;
-  final products = leqaaProducts(base, lang: lang);
+  final own = leqaaProducts(base, lang: lang);
+  final products = first == null ? own : _lookProducts(base, lang, first);
   final api = DemoApi.leqaa()
     ..shopProducts = products
     ..shopCategories = _categories(base, lang)
-    ..product = leqaaBouquet(base, lang: lang)
+    ..product = first == null
+        ? leqaaBouquet(base, lang: lang)
+        : _lookBouquet(base, lang, products)
     ..cartQuote = _quote(base, lang)
     ..deliverySlotsJson = [
       for (final (id, label, fee) in _slots)
@@ -506,6 +614,7 @@ DemoApi leqaaStudioApi({
     'subtitle': null,
     'image_url': p['image_url'],
     'price_label': (p['price'] as Map)['formatted'],
+    'price': p['price'],
     'badge': null,
     'sale': ?p['sale'],
     'action': {
@@ -515,7 +624,7 @@ DemoApi leqaaStudioApi({
   };
   return look.apply(
     api,
-    appName: lang == 'ar' ? 'لقاء' : 'Leqaa',
+    appName: name ?? (lang == 'ar' ? 'لقاء' : 'Leqaa'),
     primaryColor: primaryColor,
     items: {
       'products': [for (final p in products) item(p)],
@@ -532,7 +641,7 @@ DemoApi leqaaStudioApi({
       },
       'items': [
         for (final (id, _, _) in _onSale)
-          item(products.firstWhere((p) => p['id'] == id)),
+          item(own.firstWhere((p) => p['id'] == id)),
       ],
     },
     couponOffer: {

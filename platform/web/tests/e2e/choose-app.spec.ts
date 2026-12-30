@@ -29,7 +29,7 @@ const EDITOR = ["lms", "store", "restaurant", "booking", "clinic", "fitness", "r
 /**
  * 295 Yallapp Studio's twenty-one demos in the page's order, by what a business does (teaching, food, delivery and rides,
  * cars, then the shops' sections), with how many templates stand on each one's shelf: its looks, and those that aren't one
- * (the five showrooms, Maarad with the clothes shop). The shelf's first is the demo itself: its only a[data-demo].
+ * (the five showrooms; Maarad and 311 the seven store looks with the clothes shop); 313 the flower shop has six looks. The shelf's first is the demo itself: its only a[data-demo].
  */
 const SHELVES: Record<string, number> = {
   premium_academy: 2,
@@ -42,14 +42,14 @@ const SHELVES: Record<string, number> = {
   taxi: 2,
   travel: 2,
   car_showroom: 5,
-  clothes: 5,
+  clothes: 12,
   kids: 4,
   beauty: 4,
   decor: 4,
   crochet: 4,
   furniture: 4,
   toys: 4,
-  flowers: 2,
+  flowers: 6,
   electronics: 4,
   mobiles: 4,
   computers: 4,
@@ -131,16 +131,27 @@ test("a new account chooses Nour Academy and gets the whole demo in the app edit
   // 295 Each of Studio's with every template an app of its kind can start from, each template once.
   for (const [id, count] of Object.entries(SHELVES)) await expect(own.locator(`[data-shelf="${id}"] a[data-template]`), id).toHaveCount(count);
   const templates = await own.locator("a[data-template]").evaluateAll((links) => links.map((a) => a.getAttribute("data-template")));
+<<<<<<< HEAD
   expect(TEMPLATES).toBe(68);
   expect(templates).toHaveLength(TEMPLATES);
   expect(new Set(templates).size).toBe(TEMPLATES);
   await expect(own.locator("[data-template-count]")).toHaveText("68 templates");
+=======
+  expect(TEMPLATES).toBe(79);
+  expect(templates).toHaveLength(TEMPLATES);
+  expect(new Set(templates).size).toBe(TEMPLATES);
+  await expect(own.locator("[data-template-count]")).toHaveText("79 templates");
+>>>>>>> origin/main
   // All of them are in the page as it comes, before any script.
   const page = await (await own.request.get("/start")).text();
   expect(page.match(/ data-template="/g)).toHaveLength(TEMPLATES);
   // The buttons show one kind of business, and the address keeps it.
   const kinds = own.getByRole("group", { name: "Show the templates for" });
+<<<<<<< HEAD
   await expect(kinds.getByRole("button", { name: "All 68" })).toHaveAttribute("aria-pressed", "true");
+=======
+  await expect(kinds.getByRole("button", { name: "All 79" })).toHaveAttribute("aria-pressed", "true");
+>>>>>>> origin/main
   await kinds.getByRole("button", { name: "Cars 5" }).click();
   await expect.poll(() => shelvesShown(own)).toEqual(["car_showroom"]);
   for (const id of ["majd", "diwan", "mizan", "layan", "raya"]) await expect(own.locator(`a[data-template="showroom_${id}"]`)).toBeVisible();
@@ -151,7 +162,11 @@ test("a new account chooses Nour Academy and gets the whole demo in the app edit
   await kinds.getByRole("button", { name: "Kids & toys 8" }).click();
   await expect.poll(() => shelvesShown(own)).toEqual(["kids", "toys"]);
   await fitsPhone(own);
+<<<<<<< HEAD
   await kinds.getByRole("button", { name: "All 68" }).click();
+=======
+  await kinds.getByRole("button", { name: "All 79" }).click();
+>>>>>>> origin/main
   await expect.poll(() => shelvesShown(own)).toEqual(STUDIO);
   await expect(own).toHaveURL(/\/start$/);
   await own.locator("[data-classic] > summary").click();
@@ -319,7 +334,11 @@ test("in Arabic and dark, Studio's New project opens the same page with Studio c
   await expect(own.locator('[data-section="studio"]')).toBeVisible();
   await expect(own.locator('[data-section="editor"]')).toBeHidden();
   expect(await demosIn(own, "studio")).toEqual(STUDIO);
+<<<<<<< HEAD
   await expect(own.locator("[data-template-count]")).toHaveText("68 تمبلت");
+=======
+  await expect(own.locator("[data-template-count]")).toHaveText("79 تمبلت");
+>>>>>>> origin/main
   await expect(own.getByRole("group", { name: "اعرض تمبلتات" }).getByRole("button", { name: "العربيات 5" })).toBeVisible();
   // Dark: the page in Midnight, Studio's cards dark with gold.
   await expect.poll(() => own.locator("[data-picker-step]").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(14, 13, 36)");
@@ -428,7 +447,7 @@ test("Maarad, shown with the clothes shops, becomes a project with its own bouti
   await expect(own.locator("[data-live-phone]")).toHaveAttribute("data-live-phone", "shot");
   await expect(own.locator("[data-live-frame], [data-live-try], [data-try-phone]")).toHaveCount(0);
   await expect(own.locator('[data-demo-page] img[src="/screens/maarad-home.webp"]')).toBeVisible();
-  await expect(own.locator("[data-looks] li")).toHaveCount(5);
+  await expect(own.locator("[data-looks] li")).toHaveCount(SHELVES.clothes!);
   await expect(own.locator('[data-looks] li[data-template="clothes_maarad"] [aria-current="true"]')).toContainText("Maarad");
   await fitsPhone(own);
   await own.getByRole("link", { name: "Start with this app" }).click();
@@ -442,5 +461,26 @@ test("Maarad, shown with the clothes shops, becomes a project with its own bouti
   // Back leads to the group it was chosen in.
   await own.goto("/start?new=1&for=studio&show=fashion");
   await expect(own.locator('[data-show="fashion"]')).toHaveAttribute("aria-pressed", "true");
+  expect(problems).toEqual([]);
+});
+
+// 311 The seven store looks stand with the clothes shops, beside the looks there were.
+test("a store look becomes a project with the garments its scenes draw", async () => {
+  await own.goto("/start?new=1&for=studio&show=fashion");
+  for (const look of ["sabgha", "asli", "bayt", "dolab", "koshk", "malaab", "tarzi"]) await expect(own.locator(`a[data-template="clothes_${look}"] img`)).toHaveAttribute("src", shown(`look-${look}-home.webp`));
+  await own.locator('a[data-template="clothes_sabgha"]').click();
+  await expect(own.getByRole("heading", { level: 1, name: "Sabgha" })).toBeVisible();
+  await expect(own.locator('[data-demo-page] img[src="/screens/look-sabgha-home.webp"]')).toBeVisible();
+  // The five pieces it brings, not the clothes demo's.
+  await expect(own.locator("[data-demo-page]")).toContainText("products inside5");
+  await fitsPhone(own);
+  await own.getByRole("link", { name: "Start with this app" }).click();
+  await own.getByLabel("Your app's name").fill("Selin Dye");
+  await own.getByRole("button", { name: "Create my app" }).click();
+  await expect(own).toHaveURL(/\/studio\/editor\?from=demo$/);
+  await expect(own.locator('[data-look-scene="sabgha/hero"]').first()).toBeVisible();
+  await expect(own.locator('[data-look-scene="sabgha/hero"] img').first()).toBeVisible();
+  await expect(own.locator("[data-first-steps]")).toContainText("Sabgha");
+  await expect(own.locator("[data-first-steps]")).toContainText("5 products");
   expect(problems).toEqual([]);
 });

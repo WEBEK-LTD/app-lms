@@ -242,7 +242,9 @@ describe("starting from a demo", () => {
       expect(lookShotName(id, "a", true)).toBe(`${slugOf(id)}-sig-a-home-dark`);
       expect(lookOf(id, "b")).toBe("b");
       expect(lookOf(id, "c")).toBe(signatureLooksOf(id).includes("c") ? "c" : null);
-      expect(lookOf(id, "e")).toBeNull();
+      // 313 Only the flower shop has six.
+      expect(lookOf(id, "e")).toBe(id === "flowers" ? "e" : null);
+      expect(lookOf(id, "g")).toBeNull();
       expect(pickerPath({ demo: id, make: true, adding: true, look: "b" })).toBe(`/start/${slugOf(id)}/make?new=1&look=b`);
       expect(pickerPath({ demo: id, look: "a" })).toBe(`/start/${slugOf(id)}?look=a`);
     }

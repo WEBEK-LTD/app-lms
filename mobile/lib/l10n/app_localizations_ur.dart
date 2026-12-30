@@ -14687,4 +14687,152 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get roadPayNote =>
       'آپ کی تنخواہ آپ کی کمپنی کے ریٹس کے حساب سے گنی جاتی ہے، اور کمپنی آپ کو ادا کرتی ہے۔ نقد رقم کمپنی کی ہے۔';
+
+  @override
+  String giftSentenceName(String name) {
+    return '$name کے لیے پھول';
+  }
+
+  @override
+  String giftSentenceOccasion(String words) {
+    return '$words کہنے کے لیے';
+  }
+
+  @override
+  String giftSentenceCity(String city) {
+    return '$city میں';
+  }
+
+  @override
+  String giftSentenceWhen(String when) {
+    return 'پہنچیں $when';
+  }
+
+  @override
+  String get giftSentenceNameHint => 'نام';
+
+  @override
+  String get giftSentenceOccasionHint => 'کوئی پیاری بات';
+
+  @override
+  String get giftSentenceCityHint => 'شہر';
+
+  @override
+  String get giftSentenceWhenHint => 'آپ کے منتخب دن';
+
+  @override
+  String get giftSentenceNameTitle => 'پھول کس کے لیے ہیں؟';
+
+  @override
+  String get giftSentenceOccasionTitle => 'آپ کیا کہنا چاہیں گے؟';
+
+  @override
+  String get giftSentenceCityTitle => 'انہیں کہاں بھیجنا ہے؟';
+
+  @override
+  String get giftSentenceWhenTitle => 'یہ کب پہنچیں؟';
+
+  @override
+  String get giftSentenceShow => 'پھول دکھائیں';
+
+  @override
+  String get giftSentenceKept => 'آپ کے جوابات آرڈر کی تفصیل خود بھر دیتے ہیں۔';
+
+  @override
+  String get giftPhraseLove => 'محبت ہے آپ سے';
+
+  @override
+  String get giftPhraseBirthday => 'سالگرہ مبارک';
+
+  @override
+  String get giftPhraseAnniversary => 'شادی کی سالگرہ مبارک';
+
+  @override
+  String get giftPhraseCongratulations => 'مبارک ہو';
+
+  @override
+  String get giftPhraseBaby => 'ننھے مہمان خوش آمدید';
+
+  @override
+  String get giftPhraseGetWell => 'جلد صحت یاب ہوں';
+
+  @override
+  String get giftPhraseThanks => 'شکریہ';
+
+  @override
+  String get giftPhraseSorry => 'معذرت';
+
+  @override
+  String get giftPhraseSympathy => 'میں ساتھ ہوں';
+
+  @override
+  String get giftPhraseEid => 'عید مبارک';
+
+  @override
+  String get giftPhraseMothers => 'ماؤں کا دن مبارک';
+
+  @override
+  String giftCardWrites(String name) {
+    return '$name کے لیے کارڈ';
+  }
+
+  @override
+  String get giftCardSomeone => 'کسی اپنے';
+
+  @override
+  String get giftCardUse => 'یہ کارڈ استعمال کریں';
+
+  @override
+  String get giftCardAnother => 'کوئی اور جملہ';
+
+  @override
+  String get giftCardKept => 'آپ کے آرڈر کے لیے محفوظ';
+
+  @override
+  String get showcaseTurnHint => 'پھول گھمائیں: ہر پنکھڑی ایک گلدستہ ہے';
+
+  @override
+  String get flowerRed => 'سرخ';
+
+  @override
+  String get flowerPink => 'گلابی';
+
+  @override
+  String get flowerOrange => 'نارنجی';
+
+  @override
+  String get flowerYellow => 'پیلا';
+
+  @override
+  String get flowerWhite => 'سفید';
+
+  @override
+  String get flowerPurple => 'جامنی';
+
+  @override
+  String get flowerBlue => 'نیلا';
+
+  @override
+  String giftClock(int hours, int minutes) {
+    return 'آج ڈیلیوری کے لیے $hours گھنٹے $minutes منٹ میں آرڈر کریں';
+  }
+
+  @override
+  String flowerStems(int count) {
+    return '$count پھول';
+  }
+
+  @override
+  String flowerEach(String price) {
+    return '$price فی پھول';
+  }
+
+  @override
+  String get flowerShopTitle => 'تمام گلدستے';
+
+  @override
+  String get flowerViewCards => 'کارڈز';
+
+  @override
+  String get flowerViewIndex => 'فہرست';
 }

@@ -111,6 +111,7 @@ export const RESERVED_SLUGS: ReadonlySet<string> = new Set([
   "gift-cards",
   "furniture-photos",
   "kids-photos",
+  "looks-photos",
   "loops",
   // 289 Maarad's boutique marks.
   "maarad",

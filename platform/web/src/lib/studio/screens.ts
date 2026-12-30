@@ -205,9 +205,20 @@ export interface StudioScreens {
   settings?: SettingsLook | null;
   /** 258 C The academy's search on a page of its own: the line to type in at the top, then words to try; missing, the catalog's search. */
   search?: SearchLook | null;
+  /** 313 The shop and every product's card in a flower look (`SHOP_LOOKS`); missing, the app's own. */
+  shop?: { look: ShopLookName } | null;
   /** 304 A language button on the sign-in screen: the flower shop's apps (lib/pages/language-switch.ts `withLanguageButton`); only served, never saved. */
   language_switch?: boolean;
 }
+
+/**
+ * 313 How the app draws the shop's screen and every product's card in the
+ * flower looks: the bouquet without its plain backdrop on a petal (`petal`),
+ * on its own colour (`tint`), on glass with an index of names beside the
+ * cards (`glass`), or in an arch (`arch`).
+ */
+export const SHOP_LOOKS = ["petal", "tint", "glass", "arch"] as const;
+export type ShopLookName = (typeof SHOP_LOOKS)[number];
 
 /** 258 C The alerts Settings shows in its cards look (academies), in the owner's order, names and lines. */
 export const SETTINGS_ALERTS = ["new_lessons", "announcements", "daily_reminder"] as const;
@@ -593,6 +604,9 @@ export function parseStudioScreens(input: unknown, options: ScreensParseOptions 
   // 131 The store checkout's look (131.25 its premium gift look too).
   const checkout = parseCheckoutLook(v.checkout, problems);
   if (checkout) screens.checkout = checkout;
+  // 313 The shop in a flower look.
+  const shop = v.shop && typeof v.shop === "object" ? (v.shop as Record<string, unknown>).look : null;
+  if ((SHOP_LOOKS as readonly unknown[]).includes(shop)) screens.shop = { look: shop as ShopLookName };
   // 258 C Settings' cards and the search page.
   const st = v.settings && typeof v.settings === "object" ? (v.settings as Record<string, unknown>) : null;
   if (st && st.look === "cards") {
@@ -680,5 +694,7 @@ export function screensConfig(
   if (saved.search) screens.search = saved.search;
   // 131 The store checkout's look (131.25 its premium gift look too).
   if (saved.checkout) screens.checkout = saved.checkout;
+  // 313 The shop in a flower look.
+  if (saved.shop) screens.shop = saved.shop;
   return Object.keys(screens).length ? { screens } : {};
 }

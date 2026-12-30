@@ -11,7 +11,7 @@ export { lookKeysOf, lookScreen, otherLookKeys, studioDemoOfSlug, type LookShotK
 /** "Look A · Dark", in the page's language. */
 export function lookCaption(lang: Lang, key: LookShotKey): string {
   const m = messagesFor(lang).studio;
-  const look = { a: m.lookA, b: m.lookB, c: m.lookC, d: m.lookD }[key.split("-")[0] as "a" | "b" | "c" | "d"];
+  const look = { a: m.lookA, b: m.lookB, c: m.lookC, d: m.lookD, e: m.lookE, f: m.lookF }[key.split("-")[0] as "a" | "b" | "c" | "d" | "e" | "f"];
   return `${look} · ${key.endsWith("dark") ? m.lookNight : m.lookDay}`;
 }
 

@@ -33,6 +33,7 @@ import type { ScreenDrawing } from "@/lib/studio/screen-drawing";
 import { listCount, listEntries } from "@/lib/studio/list-entries";
 import { plainScreen, type PlainScreen } from "@/lib/studio/plain-screens";
 import { AppScreen, appPalette } from "./app-screens";
+import { BloomCanvas, CutPhoto, GiftSentenceCanvas, StageCanvas } from "./flower-elements";
 import { contrast, inkOn, luminance, readableOn } from "./inks";
 import { Lines } from "./lines";
 import { PlainScreenDrawing } from "./plain-screen";
@@ -62,6 +63,8 @@ import { CategoryMenuCanvas, DeliverySlotsCanvas, ListingFiltersCanvas, SizeChar
 import { BoutiquesCanvas } from "./boutiques";
 // 289.15 The shop's spin wheel.
 import { SpinWheelCanvas } from "./spin-wheel";
+// 311 The store looks' living scenes.
+import { LookSceneCanvas } from "./look-scene";
 // 289.17 The shop's live shopping.
 import { LiveShoppingCanvas } from "./live-shopping";
 import { QuizCanvas, SizeFinderCanvas, SwatchesCanvas } from "./shop-helpers";
@@ -93,6 +96,8 @@ export interface StudioLook {
   accent?: string | null;
   /** 258 The look's page colours by day and by night; one left out, the app's own. */
   pageColours?: PageColours;
+  /** 311 The app is always in its dark mode (`onlyNight`): the canvas too, whatever it is asked. */
+  nightOnly?: boolean;
 }
 
 export interface StudioEditing {
@@ -250,11 +255,14 @@ function sizeStyle(size: StudioSize | undefined, axis: "width" | "height", paren
  * parallax banner, or a picture with a scrim (the app's `studioStartsWithCover`, mobile studio_page.dart). Under a transparent header only such a page reaches
  * under the status bar with the app's name over it; older pages, which have none of these, look as before.
  */
+/** 311 A look's scene that is a page's top (not its lists), as the app's `_isLookTop`. */
+const isLookTop = (n: StudioNode) => n.type === "look_scene" && !!n.look_scene && n.look_scene.scene !== "products" && n.look_scene.scene !== "categories";
+
 export function startsWithCover(body: StudioNode): boolean {
   const first = (body.children ?? []).find((n) => (n.pin ?? "none") === "none" && !n.hidden);
   // 130 And 129's video hero and parallax banner, covers too.
   // 228 And the product page's photos as a full-bleed pager.
-  return !!first && (first.type === "photo_hero" || first.type === "map_header" || first.type === "video_hero" || first.type === "parallax_banner" || !!first.scrim || (first.type === "product_gallery" && (first.product_part?.look ?? "pager") === "pager"));
+  return !!first && (first.type === "photo_hero" || first.type === "map_header" || first.type === "video_hero" || first.type === "parallax_banner" || !!first.scrim || (first.type === "product_gallery" && (first.product_part?.look ?? "pager") === "pager") || isLookTop(first));
 }
 
 /** 295.21 What the canvas leaves for the phone's status bar, with the camera in its middle. */
@@ -268,7 +276,7 @@ const STATUS_BAR = 30;
 export function coverUnderBar(body: StudioNode): StudioNode | null {
   const first = (body.children ?? []).find((n) => (n.pin ?? "none") === "none");
   if (!first || Object.values(first.margin ?? {}).some(Boolean)) return null;
-  return first.type === "photo_hero" || first.type === "map_header" || (first.type === "product_gallery" && (first.product_part?.look ?? "pager") === "pager") ? first : null;
+  return first.type === "photo_hero" || first.type === "map_header" || (first.type === "product_gallery" && (first.product_part?.look ?? "pager") === "pager") || isLookTop(first) ? first : null;
 }
 
 /**
@@ -292,7 +300,8 @@ function withSchoolData(props: ViewProps, news: readonly string[] | undefined, f
 /** 295.10 The app's cards, lines and words in this look, for the parts drawn without a design of their own. */
 const paletteOf = (look: StudioLook, dark: boolean) => appPalette(dark, look.brand, look.accent ?? null, look.pageColours);
 
-export function StudioView(givenProps: ViewProps) {
+export function StudioView(asked: ViewProps) {
+  const givenProps = asked.look.nightOnly && !asked.dark ? { ...asked, dark: true } : asked;
   // 165 The story elements from Dashboard › Stories show its stories, as the app does now.
   const storied = withDashboardStories(givenProps.page, givenProps.pickable?.stories, givenProps.lang, givenProps.defaultLang, new Date());
   const viewProps = storied === givenProps.page ? givenProps : { ...givenProps, page: storied };
@@ -960,6 +969,9 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       case "delivery_slots":
         // 210 The shop's next delivery days and times, kept for the checkout.
         return <DeliverySlotsCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} color={color} />;
+      case "gift_sentence":
+        // 313 Who the flowers are for, what they say, where and when.
+        return <GiftSentenceCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} brand={look.brand} color={color} />;
       // 211 A product's specs, two or three products compared, a spec's values, the trade-in estimator, Build your PC.
       case "spec_table":
         return <SpecTableCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} pageColours={look.pageColours} />;
@@ -993,6 +1005,9 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       case "spin_wheel":
         // 289.15 The shop's spin wheel as the app's banner: a small wheel, its title and Spin.
         return <SpinWheelCanvas dark={dark} lang={lang} title={text || null} color={color} />;
+      case "look_scene":
+        // 311 A look's living scene: its place in the look's colours; the app draws it alive with the shop's own products.
+        return <LookSceneCanvas node={n} title={text || null} dark={dark} name={p.editing ? (n.name ?? null) : null} />;
       case "live_shopping":
         // 289.17 The shop's live shopping as the app's banner while a live is on: Live now, its title and Watch.
         return <LiveShoppingCanvas dark={dark} lang={lang} title={text || null} color={color} />;
@@ -1093,6 +1108,8 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
           </span>
         );
       case "image":
+        // 313 The photo without its white backdrop, on the element's own colour.
+        if (n.cutout && n.image_url) return <span style={{ display: "block", width: "100%", height: "100%", padding: 10, isolation: "auto" }}><CutPhoto url={n.image_url} /></span>;
         return n.image_url ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element -- any picture's link, drawn as the app draws it */}
@@ -1387,6 +1404,15 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
     const entries = listEntries(p.pickable, n.source, n.query, lang);
     const count = listCount(n.query);
     const shown: PickableEntry[] = entries.length ? entries.slice(0, count) : Array.from({ length: count }, (_, i) => ({ id: String(i), title: `[${i + 1}]`, price: p.words.price }));
+    // 313 Shown off on a stage, or as a flower to turn, the open product's card under it.
+    if (n.showcase) {
+      const card = (i: number) => {
+        const entry = shown[i];
+        if (!entry) return null;
+        return n.card ? <CardOf {...p} node={n.card} entry={{ id: entry.id, title: entry.title, price: entry.price ?? "", subtitle: entry.subtitle ?? "", imageUrl: entry.imageUrl ?? null, badge: entry.badge ?? "", rating: entry.rating ?? null, sale: entry.sale ?? null, tag: entry.tag ?? null, offer: entry.offer ?? null, groupPrice: entry.groupPrice ?? null }} /> : <span style={{ textAlign: "center", fontWeight: 700 }}>{entry.title}</span>;
+      };
+      return n.showcase.style === "stage" ? <StageCanvas node={n} entries={shown.slice(0, 8)} word={titleIn(n, lang, defaultLang) || null} dark={dark} brand={look.brand} lang={lang} card={card} /> : <BloomCanvas node={n} entries={shown.slice(0, 24)} dark={dark} brand={look.brand} lang={lang} card={card} />;
+    }
     const layout = n.layout ?? "grid";
     const wrap: CSSProperties =
       layout === "grid"
@@ -1399,7 +1425,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
     // 131 A sale's chip in the owner's colour for it, else the app's second colour, as the app draws it.
     const saleColour = n.sale_badge?.color ?? look.accent ?? "#FF5A1F";
     // 193 Add to cart under each product's card, as the app draws it on Leqaa's looks.
-    const quickAdd = Boolean(p.quickAdd) && n.source === "products";
+    const quickAdd = Boolean(p.quickAdd) && n.source === "products" && n.add_button !== "none";
     const addButton = (
       <span data-studio-quick-add="" style={{ marginTop: 8, height: 34, borderRadius: 12, background: look.brand, color: inkOn(look.brand), display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 12, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden" }}>
         <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 16 }}>
@@ -1412,9 +1438,10 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       <span style={wrap}>
         {shown.map((entry, i) =>
           n.card ? (
-            <span key={entry.id} style={layout === "carousel" ? { flex: `0 0 ${typeof n.card.width === "number" ? n.card.width : 160}px` } : quickAdd ? { display: "flex", flexDirection: "column" } : undefined}>
+            // 313 The round + beside the card.
+            <span key={entry.id} style={quickAdd && n.add_button === "compact" && layout === "list" ? { display: "grid", gridTemplateColumns: "minmax(0, 1fr) 40px", alignItems: "center", gap: 10 } : layout === "carousel" ? { flex: `0 0 ${typeof n.card.width === "number" ? n.card.width : 160}px` } : quickAdd ? { display: "flex", flexDirection: "column" } : undefined}>
               <CardOf {...p} node={n.card} entry={{ id: entry.id, title: entry.title, price: entry.price ?? "", subtitle: entry.subtitle ?? "", imageUrl: entry.imageUrl ?? null, badge: entry.badge ?? "", rating: entry.rating ?? null, sale: entry.sale ?? null, tag: entry.tag ?? null, enrolled: entry.enrolled === true, line: entry.line ?? null, offer: entry.offer ?? null, groupPrice: entry.groupPrice ?? null }} />
-              {quickAdd ? addButton : null}
+              {quickAdd ? (n.add_button === "compact" && layout === "list" ? <span data-studio-quick-add="compact" className="material-symbols-rounded" aria-hidden="true" style={{ width: 40, height: 40, borderRadius: 99, background: look.brand, color: inkOn(look.brand), display: "flex", alignItems: "center", justifyContent: "center", fontSize: 21 }}>add</span> : addButton) : null}
             </span>
           ) : (
             <span key={entry.id} data-studio-entry={entry.id} style={{ background: app.surface, borderRadius: 14, padding: 8, boxShadow: "0 2px 6px rgba(20,54,31,0.08)", display: layout === "list" ? "flex" : "block", gap: 8, minWidth: 0, ...(layout === "carousel" ? { flex: "0 0 60%" } : {}) }}>

@@ -2368,6 +2368,10 @@ export interface ProductDetails {
   ageMonths?: { min: number; max: number | null } | null;
   /** A swatch colour ("#RRGGBB") for each value of its choices that has one (a lipstick's shades). */
   swatches?: Record<string, string>;
+  /** 311 The photo of each value of its choices that has its own (a colour's), as its place among the product's photos, from 1. */
+  valuePhotos?: Record<string, number>;
+  /** 311 The body weight each size is for, in kg, from and to. */
+  sizeWeights?: Record<string, [number, number]>;
 }
 
 /** 210 Where a custom-order request is: new, answered with a price and time (quoted), accepted, declined or done. */

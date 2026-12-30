@@ -14,8 +14,8 @@ import { LOOK_SHOT_KEYS, lookScreen } from "@/site/look-shots";
  * B, the main look (the demo itself) first: C where the demo has it, else A.
  */
 describe("223 the looks' order", () => {
-  it("is C, D, A, B", () => {
-    expect([...SIGNATURE_LOOKS]).toEqual(["c", "d", "a", "b"]);
+  it("is C, D, 313 E, F, then A, B", () => {
+    expect([...SIGNATURE_LOOKS]).toEqual(["c", "d", "e", "f", "a", "b"]);
   });
 
   it("lists every demo's looks in that order, its main look first, on /start and in Studio Market", () => {
@@ -23,7 +23,12 @@ describe("223 the looks' order", () => {
       const looks = signatureLooksOf(demo);
       // 267 Nakhla School keeps its look A, the demo, first; its new look C after it.
       const order = SIGNATURE_LOOKS.filter((l) => looks.includes(l));
+<<<<<<< HEAD
       expect(looks).toEqual(demo === "school" ? ["d", "a", ...order.filter((l) => l !== "a" && l !== "d")] : order);
+=======
+      // 313 And Leqaa its look A.
+      expect(looks).toEqual(demo === "school" ? ["d", "a", ...order.filter((l) => l !== "a" && l !== "d")] : demo === "flowers" ? ["a", ...order.filter((l) => l !== "a")] : order);
+>>>>>>> origin/main
       // 312 The school's look D is shown first; the demo itself stays its look A.
       expect(demo === "school" ? "a" : (looks[0] ?? "a")).toBe(mainLookOf(demo));
       expect(startLooks(demo)).toEqual(looks);

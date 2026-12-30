@@ -26,6 +26,8 @@ import { SHOWROOM_PREMIUM_WORDS } from "./words/showroom-premium";
 import { MAARAD_WORDS } from "./words/maarad";
 // 289.15 The spin wheel's banner.
 import { WHEEL_WORDS } from "./words/wheel";
+// 311 The seven store looks.
+import { STORE_LOOK_WORDS } from "./words/store-looks";
 // 289.17 The live shopping banner.
 import { LIVES_WORDS } from "./words/lives";
 // 225 Furniture's and home decor's looks C and D, each type's in a file of its own.
@@ -43,6 +45,8 @@ import { CROCHET_CD_WORDS } from "./words/crochet-cd";
 // 227 Madar's and Nawah's looks C and D (electronics `eb` `es`, computers `pb` `pw`).
 import { ELECTRONICS_CD_WORDS } from "./words/electronics-cd";
 import { COMPUTERS_CD_WORDS } from "./words/computers-cd";
+// 313 The flower shop's looks C to F.
+import { FLORA_WORDS } from "./words/flora";
 // 211 Madar's words (the electronics type), in a file of their own.
 import { EL_AR, EL_EN, EL_TR } from "./demo-designs/electronics-words";
 
@@ -1698,6 +1702,7 @@ export const en = {
   // 289 Maarad, the clothes marketplace.
   ...MAARAD_WORDS.en,
   ...WHEEL_WORDS.en,
+  ...STORE_LOOK_WORDS.en,
   ...LIVES_WORDS.en,
   ...FURNITURE_CD_WORDS.en,
   ...DECOR_CD_WORDS.en,
@@ -1705,6 +1710,7 @@ export const en = {
   ...CROCHET_CD_WORDS.en,
   ...ELECTRONICS_CD_WORDS.en,
   ...COMPUTERS_CD_WORDS.en,
+  ...FLORA_WORDS.en,
   // ——— 211 Nova, the mobiles shop: its two Signature looks, its pages and ready sections (lib/studio/demo-designs/mobiles-signature.ts) ———
   mbWordmark: "{app}",
   mbSearch: "Search a phone, a watch or earbuds…",
@@ -3595,6 +3601,7 @@ export const ar: Record<AppWord, string> = {
   // 289 Maarad, the clothes marketplace.
   ...MAARAD_WORDS.ar,
   ...WHEEL_WORDS.ar,
+  ...STORE_LOOK_WORDS.ar,
   ...LIVES_WORDS.ar,
   ...FURNITURE_CD_WORDS.ar,
   ...DECOR_CD_WORDS.ar,
@@ -3602,6 +3609,7 @@ export const ar: Record<AppWord, string> = {
   ...CROCHET_CD_WORDS.ar,
   ...ELECTRONICS_CD_WORDS.ar,
   ...COMPUTERS_CD_WORDS.ar,
+  ...FLORA_WORDS.ar,
   // ——— 211 Nova ———
   mbWordmark: "{app}",
   mbSearch: "ابحث عن هاتف أو ساعة أو سماعة…",
@@ -5487,6 +5495,7 @@ export const tr: Record<AppWord, string> = {
   // 289 Maarad, the clothes marketplace.
   ...MAARAD_WORDS.tr,
   ...WHEEL_WORDS.tr,
+  ...STORE_LOOK_WORDS.tr,
   ...LIVES_WORDS.tr,
   ...FURNITURE_CD_WORDS.tr,
   ...DECOR_CD_WORDS.tr,
@@ -5494,6 +5503,7 @@ export const tr: Record<AppWord, string> = {
   ...CROCHET_CD_WORDS.tr,
   ...ELECTRONICS_CD_WORDS.tr,
   ...COMPUTERS_CD_WORDS.tr,
+  ...FLORA_WORDS.tr,
   // ——— 211 Nova ———
   mbWordmark: "{app}",
   mbSearch: "Telefon, saat ya da kulaklık arayın…",
