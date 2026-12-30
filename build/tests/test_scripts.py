@@ -1,14 +1,21 @@
 """Tests for the build pipeline's Python scripts. Run: python3 -m unittest discover build/tests"""
+import contextlib
+import io
 import json
+import os
+import re
 import shutil
 import sys
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "build" / "scripts"))
 
+import no_mac  # noqa: E402
 import report  # noqa: E402
 
 
@@ -198,8 +205,23 @@ class NoMacTest(unittest.TestCase):
         self.assertIn("contents: read", report_job)
         self.assertIn("GITHUB_TOKEN: ${{ github.token }}", report_job)
         self.assertNotIn("actions: write", workflow)
-        # No automatic retry: no job builds the iPhone app again by itself.
         self.assertNotIn("rerun", workflow)
+
+    def test_314_every_try_without_a_mac_is_said_once(self):
+        tries = [
+            job("b1", **NO_MAC_JOB, labels=["xcode-27"]),
+            job("b1", **NO_MAC_JOB, labels=["macos-26"], name="iOS b1 (try 2)", created_at="2026-11-17T19:26:00Z", completed_at="2026-11-17T19:41:00Z"),
+        ]
+        _, ios = self.results(jobs=tries)
+        self.assertEqual("ios_no_mac_runner", ios["failure"]["code"])
+        self.assertIn("no xcode-27 or macos-26 runner", ios["failure"]["log"])
+        self.assertIn("asked 2 times, it was cancelled after 30 minutes", ios["failure"]["log"])
+        # A later try that ran and failed is a build failure, whatever the first was.
+        _, ios = self.results(jobs=[tries[0], job("b1", name="iOS b1 (try 2)", conclusion="failure")])
+        self.assertEqual(report.FAILED["ios"], ios)
+        # Another build whose id starts the same isn't this one's.
+        _, ios = self.results(jobs=[job("b11", **NO_MAC_JOB)])
+        self.assertEqual(report.FAILED["ios"], ios)
 
     def test_a_testflight_upload_says_its_known_cause(self):
         """151 The guess "create the app first" only when the upload's output says nothing known."""
@@ -216,6 +238,72 @@ class NoMacTest(unittest.TestCase):
         self.assertFalse(report.no_runner(job("b1", **{**NO_MAC_JOB, "conclusion": "skipped"})))
         self.assertEqual(15, report.waited_minutes(job("b1")))
         self.assertIsNone(report.waited_minutes({"created_at": None}))
+
+
+class AskAgainTest(unittest.TestCase):
+    """314 The run asks for a Mac again by itself, for the builds no Mac took."""
+
+    BUILDS = [{"id": "b1"}, {"id": "b2"}, {"id": "b3"}, {"id": "b4"}]
+
+    def test_only_the_builds_no_mac_took_wait(self):
+        jobs = [
+            job("b1", **NO_MAC_JOB),
+            job("b2"),
+            job("b3", conclusion="failure"),
+            # Cancelled by hand after a minute: not asked for again.
+            job("b4", **NO_MAC_JOB, completed_at="2026-11-17T19:11:34Z"),
+        ]
+        self.assertEqual([{"id": "b1"}], no_mac.left(self.BUILDS, jobs))
+        # Its second try got one: nothing waits, whether it built or not.
+        for conclusion in ("success", "failure"):
+            self.assertEqual([], no_mac.left(self.BUILDS, [*jobs, job("b1", name="iOS b1 (try 2)", conclusion=conclusion)]))
+        again = job("b1", **NO_MAC_JOB, name="iOS b1 (try 2)", created_at="2026-11-17T19:26:00Z", completed_at="2026-11-17T19:41:00Z")
+        self.assertEqual([{"id": "b1"}], no_mac.left(self.BUILDS, [*jobs, again]))
+        # The run's jobs can't be read: nothing is built twice.
+        self.assertEqual([], no_mac.left(self.BUILDS, None))
+
+    def test_the_two_kinds_of_mac_in_turn_until_apple_needs_xcode_27(self):
+        before, after = date(2027, 3, 31), date(2027, 4, 1)
+        self.assertEqual(["xcode-27", "macos-26"] * 4, [no_mac.mac_for(n, before) for n in range(1, 9)])
+        self.assertEqual({"xcode-27"}, {no_mac.mac_for(n, after) for n in range(1, 9)})
+
+    def test_what_it_writes_for_the_next_try(self):
+        def written(attempt, jobs):
+            sent = []
+            env = {"BUILDS": json.dumps(self.BUILDS), "TRY": str(attempt)}
+            with mock.patch.dict(os.environ, env), mock.patch.object(no_mac.report, "run_jobs", lambda: jobs), mock.patch.object(
+                no_mac.subprocess, "run", lambda command, **_: sent.append(command[-2:])
+            ), contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+                no_mac.main()
+            return dict(line.split("=", 1) for line in out.getvalue().splitlines()), sent
+
+        out, sent = written(1, [job("b1", **NO_MAC_JOB)])
+        self.assertEqual([{"id": "b1"}], json.loads(out["ios"]))
+        self.assertIn(out["mac"], ("macos-26", "xcode-27"))
+        # The platform hears that the build still goes on.
+        self.assertEqual([["b1", '{"status": "building"}']], sent)
+        self.assertEqual("[]", written(1, [job("b1")])[0]["ios"])
+        # After the last try nobody waits any more: the report says why.
+        self.assertEqual(("[]", []), (written(no_mac.TRIES, [job("b1", **NO_MAC_JOB)])[0]["ios"], written(no_mac.TRIES, [job("b1", **NO_MAC_JOB)])[1]))
+
+    def test_the_workflow_has_every_try_with_the_same_steps(self):
+        workflow = (ROOT / ".github" / "workflows" / "build-apps.yml").read_text()
+        report_needs = re.search(r"\n  report:\n.*?needs: \[(.*?)\]", workflow, re.S).group(1).split(", ")
+        for n in range(2, no_mac.TRIES + 1):
+            block = re.search(rf"\n  ios_{n}:\n(.*?)(?=\n  \w+:\n)", workflow, re.S).group(1)
+            self.assertIn(f"name: iOS ${{{{ matrix.build.id }}}} (try {n})", block)
+            self.assertIn(f"runs-on: ${{{{ needs.no_mac_{n - 1}.outputs.mac }}}}", block)
+            self.assertIn(f"build: ${{{{ fromJSON(needs.no_mac_{n - 1}.outputs.ios) }}}}", block)
+            self.assertIn("env: *ios_env", block)
+            self.assertIn("steps: *ios_steps", block)
+            self.assertIn(f"TRY: {n - 1}\n", workflow)
+            self.assertIn(f"ios_{n}", report_needs)
+        self.assertNotIn(f"ios_{no_mac.TRIES + 1}:", workflow)
+        self.assertEqual(1, workflow.count("runs-on: xcode-27"))
+        # A run that waits for a Mac doesn't hold the queue: only taking the builds is one at a time.
+        self.assertLess(workflow.index("\njobs:"), workflow.index("group: build-apps-queue"))
+        self.assertLess(workflow.index("group: build-apps-queue"), workflow.index("\n  android:"))
+
 
 @unittest.skipUnless(shutil.which("python3"), "python3 missing")
 class IconsTest(unittest.TestCase):

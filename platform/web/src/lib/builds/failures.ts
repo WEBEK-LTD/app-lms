@@ -67,7 +67,7 @@ export function failureExplanation(build: Pick<Build, "failure">): { text: strin
   return build.failure?.team ? null : causeText(build.failure);
 }
 
-/** 151 GitHub had no Mac for the build's iOS job: on our side, tried again only by the client (iPhone only). */
+/** 151 GitHub had no Mac for the build's iOS job: on our side. The run asked eight times by itself (314); from here the client starts it again (iPhone only). */
 export function noMacRunner(build: Pick<Build, "failure">): boolean {
   return build.failure?.code === "ios_no_mac_runner";
 }
@@ -95,7 +95,7 @@ export function clientSeesFailureLog(build: Pick<Build, "failure">): boolean {
 /** 151 The technical side of a cause, for our team only (the admin, the team alert). */
 const ADMIN_TEXT: Partial<Record<FailureCode, string>> = {
   ios_no_mac_runner:
-    "GitHub had no macOS runner for the iOS job: it waited in the queue and GitHub cancelled it before any step ran. Not a build failure; nothing retries it. The client was told to try again later with iPhone only. If it keeps happening, look at GitHub › Actions (macOS capacity, the account's spending limit or concurrency).",
+    "GitHub had no macOS runner for the iOS job: each time it waited in the queue and GitHub cancelled it before any step ran. The run asks up to eight times by itself, for about two hours. Not a build failure. The client was told to try again later with iPhone only. If it keeps happening, look at GitHub › Actions (macOS capacity, the account's spending limit or concurrency).",
   ios_bundle_id_taken: "Apple refused to register the App ID: the bundle ID belongs to another team.",
   ios_certificates_full: "fastlane couldn't create a distribution certificate: the Apple team has the most it may have.",
   ios_app_missing: "The upload found no app record with this bundle ID in App Store Connect.",

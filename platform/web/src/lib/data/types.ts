@@ -1152,7 +1152,7 @@ export type BuildHead = Pick<Build, "id" | "appId" | "number" | "versionName" | 
  * 87.2 docs/api/pipeline.yaml FailureCode. 151 The iPhone app's: a bundle ID
  * another Apple account has, the account's distribution certificates all
  * used, no app in App Store Connect yet, and `ios_no_mac_runner`: GitHub had
- * no Mac for the iOS job (our side, not the app's; nothing retries it).
+ * no Mac for the iOS job on any of the run's tries (our side, not the app's).
  */
 export const FAILURE_CODES = [
   "icon",

@@ -43,7 +43,7 @@ export async function POST(request: Request, { params }: RouteContext<"/api/v1/b
     });
     await notifyBuildFinished(store, told).catch(() => undefined);
   }
-  // 151 GitHub had no Mac for the iOS job: the team's one alert for this build (never built again by itself).
+  // 151 GitHub had no Mac for the iOS job: the team's one alert for this build (314 the run already asked for a Mac eight times).
   if (finished) await alertNoMac(store, result.build, new Date(), teamMail).catch(() => undefined);
   // 78 The first build, the first that worked, the first upload to a store.
   if (result.build.status !== build.status) await noteMilestones(store, build.clientId);
