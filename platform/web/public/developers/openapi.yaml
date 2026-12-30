@@ -20389,13 +20389,23 @@ components:
         school's screens too; `today` the chosen child's day: in at the gate
         (on time or late, away, not yet), the lesson now and the next (or
         the first, or that lessons are over) and the bus home (when it
-        leaves, or on its way with the minutes to the child's stop). The
-        element's colours, corners and background are the card's. Nothing
-        but the greeting is drawn signed out or without anything to show.
+        leaves, or on its way with the minutes to the child's stop). `date`
+        today's date alone; `model` the school as a model with the app's
+        name on its plaque and the chosen child's bus on the road round it,
+        as far as the stops it passed (parked signed out or with no trip
+        on); `now` what the child is doing now (on the bus with the minutes
+        to their stop, in a lesson, away, gone home) with the children to
+        switch between and a button to the bus on the map; `homework`,
+        `fees` and `news` a notebook, a card and a hand bell in the app's
+        main colour over their names (or the element's `text`) and what
+        waits there (the homework due, the fees due, the latest news).
+        The element's colours, corners and background are the card's. Only
+        the greeting, `date`, `model` and the three things are drawn signed
+        out; nothing is drawn without anything to show.
         Apps leave out a section they don't know.
       required: [section]
       properties:
-        section: { type: string, enum: [greeting, children, today] }
+        section: { type: string, enum: [greeting, children, today, date, model, now, homework, fees, news] }
 
     StudioMarket:
       type: [object, 'null']

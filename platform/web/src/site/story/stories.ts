@@ -103,7 +103,7 @@ export const STORIES: Record<StoryId, StoryShape> = {
     solutions: ["school", "university"],
     needs: ["school"],
     related: ["academy", "rides", "delivery"],
-    hero: { photo: "school-dawn", screens: ["school-sig-c-home", "school-c-bus"] },
+    hero: { photo: "school-dawn", screens: ["school-sig-d-home", "school-c-bus"] },
     chapters: [
       { screen: "school-c-parent", icon: "child_care" },
       { photo: "school-bus", screen: "school-c-bus", icon: "directions_bus", art: "route" },
@@ -144,7 +144,7 @@ export const STORIES: Record<StoryId, StoryShape> = {
       },
     ],
     bundle: ["smartphone", "dashboard_customize", "phone_iphone"],
-    finale: { photo: "school-graduation-1", screen: "school-sig-c-home" },
+    finale: { photo: "school-graduation-1", screen: "school-sig-d-home" },
   },
   rides: {
     id: "rides",

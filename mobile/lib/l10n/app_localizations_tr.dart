@@ -10044,6 +10044,17 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String studioSchoolOnBus(String name) {
+    return '$name serviste';
+  }
+
+  @override
+  String get studioSchoolFollowBus => 'Servisi takip et';
+
+  @override
+  String get studioSchoolMinutes => 'dk';
+
+  @override
   String get studioSchoolDayOff => 'Bugün okul yok';
 
   @override

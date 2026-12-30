@@ -1224,9 +1224,15 @@ export interface StudioScrim {
  * from the signed-in parent's own children (`StudioSchool`): the greeting
  * with today's date, the children to switch between, or today's card (the
  * chosen child's check-in at the gate, the class now and next, the bus
- * home).
+ * home). 312 And today's date alone (`date`); the school as a model with
+ * its name on a plaque and the chosen child's bus on the road, as far as
+ * the stops it passed (`model`, shown signed out too, the bus parked);
+ * what the child is doing now with the children to switch between and the
+ * way to the bus on the map (`now`); the homework, the fees and the news as
+ * a notebook, a card and a bell over their names and what waits there
+ * (`homework`, `fees`, `news`; the element's `text` in place of the name).
  */
-export const STUDIO_SCHOOL_SECTIONS = ["greeting", "children", "today"] as const;
+export const STUDIO_SCHOOL_SECTIONS = ["greeting", "children", "today", "date", "model", "now", "homework", "fees", "news"] as const;
 export interface StudioSchool {
   section: (typeof STUDIO_SCHOOL_SECTIONS)[number];
 }

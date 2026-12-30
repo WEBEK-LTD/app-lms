@@ -825,6 +825,8 @@ export const STUDIO_TEXTS_FR: Record<string, string> = {
   "Your rides, day and night": "Vos courses, jour et nuit",
   "At school this week": "Cette semaine à l'école",
   "All news": "Toutes les actus",
+  "Your child's day, live": "La journée de votre enfant, en direct",
+  "The bus on its way, homework, fees and the school's news, in one place.": "Le bus en route, les devoirs, les frais et les actus de l'école, au même endroit.",
   "Science fair on Friday": "Fête de la science vendredi",
   "Parents' evening": "Réunion parents-profs",
   "Learn from people who do it": "Apprenez avec des gens de métier",

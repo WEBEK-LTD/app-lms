@@ -2489,8 +2489,20 @@ class StudioScrim {
 /// 128 Which part of the family's school day a `school` element is: the
 /// greeting with today's date, the children to switch between, or today's
 /// card of the chosen child (in at the gate, the class now and next, the
-/// bus home).
-enum StudioSchoolSection { greeting, children, today }
+/// bus home). 312 Today's date alone, the school as a model with its bus on
+/// the road, what the child is doing now, and the family's homework, fees
+/// and news as things of their own.
+enum StudioSchoolSection {
+  greeting,
+  children,
+  today,
+  date,
+  model,
+  now,
+  homework,
+  fees,
+  news,
+}
 
 /// 123 Which of the student's cards a `learning` element is: the course
 /// they are taking, their streak, their next live class, or this week's

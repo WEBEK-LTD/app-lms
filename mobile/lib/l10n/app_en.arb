@@ -11453,6 +11453,23 @@
       }
     }
   },
+  "studioSchoolOnBus": "{name} is on the bus",
+  "@studioSchoolOnBus": {
+    "description": "312 The school home: the child is on the school bus now",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "studioSchoolFollowBus": "Follow the bus",
+  "@studioSchoolFollowBus": {
+    "description": "312 The button that opens the school bus on the map"
+  },
+  "studioSchoolMinutes": "min",
+  "@studioSchoolMinutes": {
+    "description": "312 Under a large number: the minutes until the bus reaches the child's stop"
+  },
   "studioSchoolDayOff": "No school today",
   "@studioSchoolDayOff": {
     "description": "128 Today's card on a holiday or break; its name is under it."
