@@ -12,21 +12,30 @@ import '../../core/theme/icons.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import '../../core/widgets/digits.dart';
+import '../content/content_common.dart';
 import '../boutiques/boutiques_screen.dart';
 import '../shell/home_shell.dart';
 
-final productsProvider = FutureProvider.autoDispose<List<Product>>(
-  (ref) => ref.watch(apiProvider).products(ref.watch(appIdProvider)),
-);
-final coursesProvider = FutureProvider.autoDispose<List<Course>>(
-  (ref) => ref.watch(apiProvider).courses(ref.watch(appIdProvider)),
-);
-final articlesProvider = FutureProvider.autoDispose<List<Article>>(
-  (ref) => ref.watch(apiProvider).articles(ref.watch(appIdProvider)),
-);
-final listingsProvider = FutureProvider.autoDispose<List<Listing>>(
-  (ref) => ref.watch(apiProvider).listings(ref.watch(appIdProvider)),
-);
+final productsProvider = FutureProvider.autoDispose<List<Product>>((ref) {
+  // 315 Changed on its own page: read again.
+  ref.watch(contentChangesProvider);
+  return ref.watch(apiProvider).products(ref.watch(appIdProvider));
+});
+final coursesProvider = FutureProvider.autoDispose<List<Course>>((ref) {
+  // 315 Changed on its own page: read again.
+  ref.watch(contentChangesProvider);
+  return ref.watch(apiProvider).courses(ref.watch(appIdProvider));
+});
+final articlesProvider = FutureProvider.autoDispose<List<Article>>((ref) {
+  // 315 Changed on its own page: read again.
+  ref.watch(contentChangesProvider);
+  return ref.watch(apiProvider).articles(ref.watch(appIdProvider));
+});
+final listingsProvider = FutureProvider.autoDispose<List<Listing>>((ref) {
+  // 315 Changed on its own page: read again.
+  ref.watch(contentChangesProvider);
+  return ref.watch(apiProvider).listings(ref.watch(appIdProvider));
+});
 
 /// 59 Quick edits from the phone: products or the menu (price, stock,
 /// available or sold out), courses (publish, add a lesson), articles and
@@ -42,10 +51,16 @@ class CatalogScreen extends ConsumerWidget {
     final f = app.features;
     final tabs = [
       if (f.products)
-        (app.isRestaurant ? l10n.menu : l10n.products, const _ProductsTab()),
-      if (f.courses) (l10n.courses, const _CoursesTab()),
-      if (f.articles) (l10n.articles, const _ArticlesTab()),
-      if (f.listings) (l10n.listings, const _ListingsTab()),
+        (
+          app.isRestaurant ? l10n.menu : l10n.products,
+          const _Tab(kind: 'products', child: _ProductsTab()),
+        ),
+      if (f.courses)
+        (l10n.courses, const _Tab(kind: 'courses', child: _CoursesTab())),
+      if (f.articles)
+        (l10n.articles, const _Tab(kind: 'articles', child: _ArticlesTab())),
+      if (f.listings)
+        (l10n.listings, const _Tab(kind: 'listings', child: _ListingsTab())),
     ];
     if (tabs.isEmpty) {
       return Scaffold(
@@ -84,6 +99,52 @@ class CatalogScreen extends ConsumerWidget {
   }
 }
 
+/// 315 Whether the server describes the entries of [kind] (its page in full,
+/// its form); an older one doesn't.
+bool _whole(WidgetRef ref, String kind) =>
+    ref
+        .watch(contentKindsProvider)
+        .value
+        ?.any((k) => k.id == kind && k.canAdd) ??
+    false;
+
+/// 315 A tab with its Add button.
+class _Tab extends ConsumerWidget {
+  const _Tab({required this.kind, required this.child});
+
+  final String kind;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final app = ref.watch(currentAppProvider);
+    if (!(app?.features.content ?? false) || !_whole(ref, kind)) return child;
+    return Scaffold(
+      floatingActionButton: FloatingActionButton.extended(
+        key: ValueKey('catalog-add-$kind'),
+        heroTag: 'catalog-add-$kind',
+        onPressed: () => context.push(Paths.contentForm(kind)),
+        icon: const Icon(AppIcons.add),
+        label: Text(context.l10n.addNew),
+      ),
+      body: child,
+    );
+  }
+}
+
+/// 315 Opens an entry in full, when the server has its page.
+VoidCallback? _openWhole(
+  BuildContext context,
+  WidgetRef ref,
+  String kind,
+  int id,
+) {
+  final app = ref.watch(currentAppProvider);
+  return (app?.features.content ?? false) && _whole(ref, kind)
+      ? () => context.push(Paths.contentItem(kind, '$id'))
+      : null;
+}
+
 Widget _list<T>(
   WidgetRef ref,
   AsyncValue<List<T>> value,
@@ -99,7 +160,7 @@ Widget _list<T>(
     builder: (items) => items.isEmpty
         ? empty
         : ListView.separated(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
             itemCount: items.length,
             separatorBuilder: (_, _) => const SizedBox(height: 10),
             itemBuilder: (_, i) => item(items[i]),
@@ -385,6 +446,17 @@ class _ProductSheetState extends ConsumerState<ProductSheet> {
               onPressed: _busy ? null : _save,
               child: Text(l10n.save),
             ),
+            // 315 Its photos, choices, words and the rest.
+            if (_openWhole(context, ref, 'products', widget.product.id)
+                case final open?)
+              TextButton(
+                key: const ValueKey('product-whole'),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  open();
+                },
+                child: Text(l10n.allDetails),
+              ),
           ],
         ),
       ),
@@ -420,6 +492,7 @@ class _CourseCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final c = course;
     return Panel(
+      onTap: _openWhole(context, ref, 'courses', c.id),
       padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 8, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -537,6 +610,7 @@ class _ArticlesTab extends ConsumerWidget {
       () => ref.refresh(articlesProvider.future),
       EmptyState(icon: AppIcons.articles, title: l10n.noArticles),
       (a) => Panel(
+        onTap: _openWhole(context, ref, 'articles', a.id),
         padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 4, 12),
         child: Row(
           children: [
@@ -617,6 +691,7 @@ class _ListingsTab extends ConsumerWidget {
       () => ref.refresh(listingsProvider.future),
       EmptyState(icon: AppIcons.listings, title: l10n.noListings),
       (l) => Panel(
+        onTap: _openWhole(context, ref, 'listings', l.id),
         padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 4, 12),
         child: Row(
           children: [

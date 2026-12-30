@@ -2337,7 +2337,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cancelFoodText =>
-      'Клиент получит уведомление. Оплата картой вернётся.';
+      'Клиент получит уведомление. Если оплата была картой, деньги возвращаете вы.';
 
   @override
   String get cancelConfirm => 'Отменить';
@@ -5852,6 +5852,119 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get contractTitle => 'Договор с Yallapp';
+
+  @override
+  String get contractCard => 'Прочитайте договор и примите его';
+
+  @override
+  String get contractOverdue => 'Неделя истекла';
+
+  @override
+  String get contractWeekText =>
+      'Неделю всё работает как обычно. Затем приложение откроется после принятия договора.';
+
+  @override
+  String get contractBlockedText =>
+      'Примите договор, чтобы пользоваться приложением дальше. Ваше собственное приложение и клиенты не затронуты.';
+
+  @override
+  String get contractLater => 'Позже';
+
+  @override
+  String get contractAgree => 'Принять и подписать';
+
+  @override
+  String get contractNone => 'Договора пока нет';
+
+  @override
+  String get contractSigned => 'Подписанные';
+
+  @override
+  String get contractOpenCopy => 'Открыть подписанный экземпляр';
+
+  @override
+  String contractCodeText(String email) {
+    return 'Чтобы подтвердить, что это вы, на $email придёт код из 6 цифр.';
+  }
+
+  @override
+  String get contractSendCode => 'Отправить код';
+
+  @override
+  String get contractCode => 'Код';
+
+  @override
+  String get contractCodeAgain => 'Отправить новый код';
+
+  @override
+  String get contractConfirm => 'Подтвердить';
+
+  @override
+  String get contractName => 'Ваше полное имя';
+
+  @override
+  String get contractRole => 'Ваша должность';
+
+  @override
+  String get contractRoleHint => 'Например, владелец или управляющий.';
+
+  @override
+  String get contractSignature => 'Ваша подпись';
+
+  @override
+  String get contractSignHere => 'Распишитесь здесь пальцем.';
+
+  @override
+  String get contractRead => 'Прочитано, с договором соглашаюсь';
+
+  @override
+  String get contractNameMissing => 'Напишите полное имя.';
+
+  @override
+  String get contractRoleMissing => 'Напишите должность.';
+
+  @override
+  String get contractAgreeMissing => 'Отметьте, чтобы согласиться.';
+
+  @override
+  String get contractSignatureMissing => 'Нарисуйте подпись.';
+
+  @override
+  String get contractThanks => 'Подписано. Копия придёт на почту.';
+
+  @override
+  String get tmContracts => 'Договоры';
+
+  @override
+  String get tmContractLate => 'Просрочен';
+
+  @override
+  String get tmContractShown => 'В течение недели';
+
+  @override
+  String get tmContractNotShown => 'Ещё не видел';
+
+  @override
+  String get tmContractNone => 'Без договора';
+
+  @override
+  String get tmContractSigned => 'Принят';
+
+  @override
+  String tmContractSignedOn(String date) {
+    return 'Подписан $date';
+  }
+
+  @override
+  String tmContractUntil(String date) {
+    return 'До $date';
+  }
+
+  @override
+  String get allDetails => 'Все данные';
+
+  @override
   String get allSettings => 'Все настройки';
 
   @override
@@ -6000,6 +6113,99 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get makeMainPhoto => 'Сделать главным фото';
+
+  @override
+  String get moreNotLoaded => 'Остальные сведения не загрузились. Повторить';
+
+  @override
+  String get waybillField => 'Накладная (номер или ссылка)';
+
+  @override
+  String get openWaybill => 'Открыть накладную';
+
+  @override
+  String waybillLine(String waybill) {
+    return 'Накладная: $waybill';
+  }
+
+  @override
+  String get paymentOverdue => 'Не оплачен больше суток';
+
+  @override
+  String refundOutsideText(String method) {
+    return 'Оплачено вне приложения ($method). Верните деньги сами и отметьте это здесь.';
+  }
+
+  @override
+  String refundThrough(String provider) {
+    return 'Вернуть через $provider';
+  }
+
+  @override
+  String refundInPanel(String provider) {
+    return 'Уже возвращено в $provider';
+  }
+
+  @override
+  String get whyOptional => 'Причина (необязательно)';
+
+  @override
+  String get whyCustomerSees => 'Клиент её увидит.';
+
+  @override
+  String get openCourierJob => 'Доставка курьера';
+
+  @override
+  String get shipOnTheWay => 'В пути';
+
+  @override
+  String get shipBackToWaiting => 'Вернуть в ожидание';
+
+  @override
+  String get deliveredByApp => 'Доставляют ваши курьеры';
+
+  @override
+  String get deliveredByPlace => 'Доставляет само заведение';
+
+  @override
+  String get decisionTitle => 'Решение';
+
+  @override
+  String get whoPaysForIt => 'Кто платит';
+
+  @override
+  String get thePlace => 'Заведение';
+
+  @override
+  String get shareWithPlace => 'Показать заведению вашу заметку';
+
+  @override
+  String get openTheOrder => 'Открыть заказ';
+
+  @override
+  String freezesBetween(String from, String back) {
+    return 'Заморозка с $from, снова с $back';
+  }
+
+  @override
+  String memberFrom(String date) {
+    return 'с $date';
+  }
+
+  @override
+  String get schoolAnswer => 'Ваш ответ';
+
+  @override
+  String get reportPeriod => 'Период';
+
+  @override
+  String get refuseNeedsNote => 'Напишите, почему отказываете.';
+
+  @override
+  String get noteNeededRefuse => 'Нужна только при отказе';
+
+  @override
+  String get roleTeacher => 'Учитель';
 
   @override
   String minutesAgo(int count) {
@@ -6779,6 +6985,19 @@ class AppLocalizationsRu extends AppLocalizations {
       many: 'Просмотрено $count раз',
       few: 'Просмотрено $count раза',
       one: 'Просмотрено $count раз',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysInAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня',
+      many: '$count дней',
+      few: '$count дня',
+      one: '$count день',
     );
     return '$_temp0';
   }

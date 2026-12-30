@@ -297,18 +297,21 @@ Future<RideDetail?> cancelRide(
   Ride ride,
 ) async {
   final l10n = context.l10n;
-  final ok = await confirm(
+  final why = await askWhy(
     context,
     title: l10n.cancelTitle(ride.reference),
     text: l10n.cancelRideText,
     action: l10n.cancelRide,
-    destructive: true,
   );
-  if (!ok || !context.mounted) return null;
+  if (why == null || !context.mounted) return null;
   try {
     final after = await ref
         .read(apiProvider)
-        .cancelRide(ref.read(appIdProvider), ride.id);
+        .cancelRide(
+          ref.read(appIdProvider),
+          ride.id,
+          note: why.isEmpty ? null : why,
+        );
     if (context.mounted) {
       showMessage(context, l10n.rideCancelled(ride.reference));
     }

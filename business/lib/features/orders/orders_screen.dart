@@ -279,7 +279,7 @@ class OrderCard extends ConsumerWidget {
                 ],
               ),
             ),
-          if (order.payOutside != null)
+          if (order.waitsForPayment)
             Padding(
               padding: const EdgeInsets.only(top: 2),
               child: Text(
@@ -288,12 +288,7 @@ class OrderCard extends ConsumerWidget {
               ),
             ),
           const SizedBox(height: 2),
-          Text(
-            orderSummary(context, order),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodySmall,
-          ),
+          Text(orderSummary(context, order), style: theme.textTheme.bodySmall),
           const SizedBox(height: 8),
           Text(order.total.formatted, style: theme.textTheme.titleSmall),
           // 132 A store order's next stage; its other stages on its page.

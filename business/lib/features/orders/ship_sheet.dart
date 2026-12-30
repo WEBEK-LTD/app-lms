@@ -31,6 +31,9 @@ class _ShipSheetState extends ConsumerState<ShipSheet> {
   late final _url = TextEditingController(
     text: widget.order.shipment?.trackingUrl ?? '',
   );
+  late final _waybill = TextEditingController(
+    text: widget.order.shipment?.waybill ?? '',
+  );
   Map<String, String> _errors = const {};
   bool _busy = false;
 
@@ -39,6 +42,7 @@ class _ShipSheetState extends ConsumerState<ShipSheet> {
     _carrier.dispose();
     _number.dispose();
     _url.dispose();
+    _waybill.dispose();
     super.dispose();
   }
 
@@ -49,7 +53,9 @@ class _ShipSheetState extends ConsumerState<ShipSheet> {
 
   Future<void> _save() async {
     final l10n = context.l10n;
-    if (_text(_number) == null && _text(_url) == null) {
+    if (_text(_number) == null &&
+        _text(_url) == null &&
+        _text(_waybill) == null) {
       setState(() => _errors = {'tracking_number': l10n.shipNeedsTracking});
       return;
     }
@@ -67,6 +73,7 @@ class _ShipSheetState extends ConsumerState<ShipSheet> {
               carrier: _text(_carrier),
               trackingNumber: _text(_number),
               trackingUrl: _text(_url),
+              waybill: _text(_waybill),
             ),
           );
       if (!mounted) return;
@@ -121,7 +128,7 @@ class _ShipSheetState extends ConsumerState<ShipSheet> {
               textDirection: TextDirection.ltr,
               decoration: InputDecoration(
                 labelText: l10n.trackingNumberField,
-                errorText: _errors['tracking_number'] ?? _errors['waybill'],
+                errorText: _errors['tracking_number'],
               ),
             ),
             TextField(
@@ -133,6 +140,16 @@ class _ShipSheetState extends ConsumerState<ShipSheet> {
               decoration: InputDecoration(
                 labelText: l10n.trackingLinkField,
                 errorText: _errors['tracking_url'],
+              ),
+            ),
+            TextField(
+              key: const ValueKey('ship-waybill'),
+              controller: _waybill,
+              maxLength: 500,
+              textDirection: TextDirection.ltr,
+              decoration: InputDecoration(
+                labelText: l10n.waybillField,
+                errorText: _errors['waybill'],
               ),
             ),
             const SizedBox(height: 8),

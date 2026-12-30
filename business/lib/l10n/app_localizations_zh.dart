@@ -2280,7 +2280,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get cancelFoodText => '系统会通知顾客，银行卡付款将退款。';
+  String get cancelFoodText => '会通知顾客。如果是刷卡付款，需由您退款。';
 
   @override
   String get cancelConfirm => '确认取消';
@@ -5709,6 +5709,117 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get contractTitle => '与 Yallapp 的合同';
+
+  @override
+  String get contractCard => '请阅读并同意您的合同';
+
+  @override
+  String get contractOverdue => '一周期限已到';
+
+  @override
+  String get contractWeekText => '一周内一切照常使用。之后需同意合同才能打开应用。';
+
+  @override
+  String get contractBlockedText => '同意合同后即可继续使用。您自己的应用和顾客不受影响。';
+
+  @override
+  String get contractLater => '稍后';
+
+  @override
+  String get contractAgree => '同意并签署';
+
+  @override
+  String get contractNone => '暂无合同';
+
+  @override
+  String get contractSigned => '已签署';
+
+  @override
+  String get contractOpenCopy => '打开已签署的副本';
+
+  @override
+  String contractCodeText(String email) {
+    return '为确认是您本人，将向 $email 发送 6 位验证码。';
+  }
+
+  @override
+  String get contractSendCode => '发送验证码';
+
+  @override
+  String get contractCode => '验证码';
+
+  @override
+  String get contractCodeAgain => '重新发送验证码';
+
+  @override
+  String get contractConfirm => '确认';
+
+  @override
+  String get contractName => '您的全名';
+
+  @override
+  String get contractRole => '您在企业中的职务';
+
+  @override
+  String get contractRoleHint => '例如所有者或经理。';
+
+  @override
+  String get contractSignature => '您的签名';
+
+  @override
+  String get contractSignHere => '请用手指在此签名。';
+
+  @override
+  String get contractRead => '我已阅读并同意合同';
+
+  @override
+  String get contractNameMissing => '请填写您的全名。';
+
+  @override
+  String get contractRoleMissing => '请填写您的职务。';
+
+  @override
+  String get contractAgreeMissing => '请勾选表示同意。';
+
+  @override
+  String get contractSignatureMissing => '请画出您的签名。';
+
+  @override
+  String get contractThanks => '已签署。副本将发送到您的邮箱。';
+
+  @override
+  String get tmContracts => '合同';
+
+  @override
+  String get tmContractLate => '已逾期';
+
+  @override
+  String get tmContractShown => '一周期限内';
+
+  @override
+  String get tmContractNotShown => '尚未查看';
+
+  @override
+  String get tmContractNone => '暂无合同';
+
+  @override
+  String get tmContractSigned => '已同意';
+
+  @override
+  String tmContractSignedOn(String date) {
+    return '$date 签署';
+  }
+
+  @override
+  String tmContractUntil(String date) {
+    return '截止 $date';
+  }
+
+  @override
+  String get allDetails => '全部详情';
+
+  @override
   String get allSettings => '所有设置';
 
   @override
@@ -5852,6 +5963,99 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get makeMainPhoto => '设为主图';
+
+  @override
+  String get moreNotLoaded => '其余详情未能加载。重试';
+
+  @override
+  String get waybillField => '运单（编号或链接）';
+
+  @override
+  String get openWaybill => '打开运单';
+
+  @override
+  String waybillLine(String waybill) {
+    return '运单：$waybill';
+  }
+
+  @override
+  String get paymentOverdue => '超过一天未付款';
+
+  @override
+  String refundOutsideText(String method) {
+    return '在应用外付款（$method）。请自行退款，然后在此记录。';
+  }
+
+  @override
+  String refundThrough(String provider) {
+    return '通过 $provider 退款';
+  }
+
+  @override
+  String refundInPanel(String provider) {
+    return '我已在 $provider 退款';
+  }
+
+  @override
+  String get whyOptional => '原因（可选）';
+
+  @override
+  String get whyCustomerSees => '顾客会看到。';
+
+  @override
+  String get openCourierJob => '骑手的配送';
+
+  @override
+  String get shipOnTheWay => '配送中';
+
+  @override
+  String get shipBackToWaiting => '恢复为等待';
+
+  @override
+  String get deliveredByApp => '由您的骑手配送';
+
+  @override
+  String get deliveredByPlace => '由商家自行配送';
+
+  @override
+  String get decisionTitle => '处理决定';
+
+  @override
+  String get whoPaysForIt => '由谁承担';
+
+  @override
+  String get thePlace => '商家';
+
+  @override
+  String get shareWithPlace => '向商家显示您的备注';
+
+  @override
+  String get openTheOrder => '打开订单';
+
+  @override
+  String freezesBetween(String from, String back) {
+    return '$from 冻结，$back 恢复';
+  }
+
+  @override
+  String memberFrom(String date) {
+    return '自 $date';
+  }
+
+  @override
+  String get schoolAnswer => '您的答复';
+
+  @override
+  String get reportPeriod => '时段';
+
+  @override
+  String get refuseNeedsNote => '请写明拒绝的原因。';
+
+  @override
+  String get noteNeededRefuse => '仅在拒绝时需要';
+
+  @override
+  String get roleTeacher => '教师';
 
   @override
   String minutesAgo(int count) {
@@ -6452,6 +6656,16 @@ class AppLocalizationsZh extends AppLocalizations {
       count,
       locale: localeName,
       other: '看过 $count 次',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysInAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天',
     );
     return '$_temp0';
   }

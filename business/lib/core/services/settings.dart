@@ -142,7 +142,18 @@ class LocalSettings {
           jsonEncode([for (final u in uploads) u.toJson()]),
         );
 
+  static const _contractDue = 'yb.contract_due';
+
+  /// 315 The last day to sign the contract that waits, as the server said it
+  /// last: it counts without a connection too.
+  DateTime? get contractDue =>
+      DateTime.tryParse(_prefs.getString(_contractDue) ?? '');
+  Future<void> setContractDue(DateTime? at) async => at == null
+      ? _prefs.remove(_contractDue)
+      : _prefs.setString(_contractDue, at.toUtc().toIso8601String());
+
   Future<void> clearAccount() async {
+    await _prefs.remove(_contractDue);
     await _prefs.remove(_app);
     await _prefs.remove(_business);
     await _prefs.remove(_uploads);

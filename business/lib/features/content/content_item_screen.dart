@@ -184,13 +184,18 @@ class _ContentItemScreenState extends ConsumerState<ContentItemScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final item = _item;
+    final kind = ref
+        .watch(contentKindsProvider)
+        .value
+        ?.where((k) => k.id == widget.kind)
+        .firstOrNull;
     ref.listen(contentChangesProvider, (_, _) {
       if (!_mine) unawaited(_load());
     });
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: widget.onGone == null,
-        title: Text(item?.title ?? ''),
+        title: Text(kind?.label ?? item?.title ?? ''),
         actions: [
           if (item?.canEdit ?? false)
             IconButton(
@@ -312,7 +317,7 @@ class _Body extends StatelessWidget {
               if (item.actions.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-                  child: _Buttons(
+                  child: ContentButtons(
                     actions: item.actions,
                     busy: busy,
                     onAction: onAction,
@@ -404,8 +409,10 @@ class _LinkCard extends ConsumerWidget {
   }
 }
 
-class _Buttons extends StatelessWidget {
-  const _Buttons({
+/// The dashboard's buttons for an entry.
+class ContentButtons extends StatelessWidget {
+  const ContentButtons({
+    super.key,
     required this.actions,
     required this.busy,
     required this.onAction,
@@ -426,7 +433,10 @@ class _Buttons extends StatelessWidget {
           for (final a in actions)
             SizedBox(
               // The main one, or a long name, takes the line.
-              width: a.tone == 'primary' || a.label.length > half / 10
+              width:
+                  actions.length == 1 ||
+                      a.tone == 'primary' ||
+                      a.label.length > half / 10
                   ? box.maxWidth
                   : half,
               child: BigButton(
@@ -446,9 +456,16 @@ class _Buttons extends StatelessWidget {
 
 /// A titled group of an entry's facts, text and lines.
 class ContentSectionView extends StatelessWidget {
-  const ContentSectionView({super.key, required this.section});
+  const ContentSectionView({
+    super.key,
+    required this.section,
+    this.padded = false,
+  });
 
   final ContentSection section;
+
+  /// Inside a list with its own padding.
+  final bool padded;
 
   @override
   Widget build(BuildContext context) {
@@ -457,11 +474,11 @@ class ContentSectionView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (section.title != null)
-          SectionTitle(section.title!)
+          SectionTitle(section.title!, start: padded ? 4 : 20)
         else
           const SizedBox(height: 16),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: EdgeInsets.symmetric(horizontal: padded ? 0 : 16),
           child: Panel(
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Column(

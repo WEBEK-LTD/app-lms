@@ -239,15 +239,100 @@ Future<FoodOrderDetail?> cancelFoodOrder(
   FoodOrderDetail detail,
 ) async {
   final l10n = context.l10n;
-  final ok = await confirm(
+  final why = await askWhy(
     context,
     title: l10n.cancelTitle(detail.order.reference),
     text: l10n.cancelFoodText,
     action: l10n.cancelConfirm,
-    destructive: true,
   );
-  if (!ok || !context.mounted) return null;
-  return foodStep(context, ref, detail, 'cancel');
+  if (why == null || !context.mounted) return null;
+  return foodStep(
+    context,
+    ref,
+    detail,
+    'cancel',
+    note: why.isEmpty ? null : why,
+  );
+}
+
+/// 315 Asks before something is cancelled or failed, with why (it may stay
+/// empty; the customer reads it); null: not done.
+Future<String?> askWhy(
+  BuildContext context, {
+  required String title,
+  String? text,
+  required String action,
+}) => showDialog<String>(
+  context: context,
+  builder: (_) => _WhyDialog(title: title, text: text, action: action),
+);
+
+class _WhyDialog extends StatefulWidget {
+  const _WhyDialog({required this.title, this.text, required this.action});
+
+  final String title;
+  final String? text;
+  final String action;
+
+  @override
+  State<_WhyDialog> createState() => _WhyDialogState();
+}
+
+class _WhyDialogState extends State<_WhyDialog> {
+  final _why = TextEditingController();
+
+  @override
+  void dispose() {
+    _why.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(widget.title),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (widget.text != null) ...[
+              Text(widget.text!),
+              const SizedBox(height: 16),
+            ],
+            TextField(
+              key: const ValueKey('why'),
+              controller: _why,
+              maxLength: 300,
+              minLines: 1,
+              maxLines: 4,
+              decoration: InputDecoration(
+                labelText: l10n.whyOptional,
+                helperText: l10n.whyCustomerSees,
+                helperMaxLines: 3,
+                counterText: '',
+              ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          style: FilledButton.styleFrom(
+            backgroundColor: context.yb.danger,
+            foregroundColor: context.yb.onDanger,
+          ),
+          onPressed: () => Navigator.pop(context, _why.text.trim()),
+          child: Text(widget.action),
+        ),
+      ],
+    );
+  }
 }
 
 /// One step of a food order, said in a snack bar.

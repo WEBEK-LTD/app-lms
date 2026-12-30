@@ -2332,7 +2332,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get cancelFoodText =>
-      'گاہک کو بتا دیا جاتا ہے۔ کارڈ کی ادائیگی ریفنڈ ہو جاتی ہے۔';
+      'گاہک کو بتا دیا جاتا ہے۔ اگر کارڈ سے ادائیگی ہوئی تو رقم آپ کو واپس کرنی ہے۔';
 
   @override
   String get cancelConfirm => 'منسوخ کریں';
@@ -5834,6 +5834,120 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get contractTitle => 'Yallapp کے ساتھ معاہدہ';
+
+  @override
+  String get contractCard => 'اپنا معاہدہ پڑھیں اور منظور کریں';
+
+  @override
+  String get contractOverdue => 'ایک ہفتہ مکمل ہو گیا';
+
+  @override
+  String get contractWeekText =>
+      'ایک ہفتے تک سب کچھ معمول کے مطابق چلے گا۔ اس کے بعد معاہدہ منظور کرنے پر ایپ کھلے گی۔';
+
+  @override
+  String get contractBlockedText =>
+      'ایپ کا استعمال جاری رکھنے کے لیے معاہدہ منظور کریں۔ آپ کی اپنی ایپ اور گاہک متاثر نہیں ہوتے۔';
+
+  @override
+  String get contractLater => 'بعد میں';
+
+  @override
+  String get contractAgree => 'منظور کریں اور دستخط کریں';
+
+  @override
+  String get contractNone => 'ابھی کوئی معاہدہ نہیں';
+
+  @override
+  String get contractSigned => 'دستخط شدہ';
+
+  @override
+  String get contractOpenCopy => 'دستخط شدہ کاپی کھولیں';
+
+  @override
+  String contractCodeText(String email) {
+    return 'تصدیق کے لیے $email پر 6 ہندسوں کا کوڈ بھیجا جائے گا۔';
+  }
+
+  @override
+  String get contractSendCode => 'کوڈ بھیجیں';
+
+  @override
+  String get contractCode => 'کوڈ';
+
+  @override
+  String get contractCodeAgain => 'دوسرا کوڈ بھیجیں';
+
+  @override
+  String get contractConfirm => 'تصدیق کریں';
+
+  @override
+  String get contractName => 'آپ کا پورا نام';
+
+  @override
+  String get contractRole => 'کاروبار میں آپ کا عہدہ';
+
+  @override
+  String get contractRoleHint => 'جیسے مالک یا مینیجر۔';
+
+  @override
+  String get contractSignature => 'آپ کے دستخط';
+
+  @override
+  String get contractSignHere => 'یہاں انگلی سے دستخط کریں۔';
+
+  @override
+  String get contractRead => 'میں نے معاہدہ پڑھ لیا ہے اور منظور کرتا/کرتی ہوں';
+
+  @override
+  String get contractNameMissing => 'اپنا پورا نام لکھیں۔';
+
+  @override
+  String get contractRoleMissing => 'اپنا عہدہ لکھیں۔';
+
+  @override
+  String get contractAgreeMissing => 'منظوری کے لیے نشان لگائیں۔';
+
+  @override
+  String get contractSignatureMissing => 'اپنے دستخط بنائیں۔';
+
+  @override
+  String get contractThanks =>
+      'دستخط ہو گئے۔ ایک کاپی آپ کی ای میل پر آ رہی ہے۔';
+
+  @override
+  String get tmContracts => 'معاہدے';
+
+  @override
+  String get tmContractLate => 'تاخیر';
+
+  @override
+  String get tmContractShown => 'مہلت میں';
+
+  @override
+  String get tmContractNotShown => 'ابھی نہیں دیکھا';
+
+  @override
+  String get tmContractNone => 'معاہدہ نہیں';
+
+  @override
+  String get tmContractSigned => 'منظور';
+
+  @override
+  String tmContractSignedOn(String date) {
+    return '$date کو دستخط';
+  }
+
+  @override
+  String tmContractUntil(String date) {
+    return 'آخری تاریخ $date';
+  }
+
+  @override
+  String get allDetails => 'تمام تفصیلات';
+
+  @override
   String get allSettings => 'تمام ترتیبات';
 
   @override
@@ -5982,6 +6096,99 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get makeMainPhoto => 'مرکزی تصویر بنائیں';
+
+  @override
+  String get moreNotLoaded => 'باقی تفصیل لوڈ نہیں ہوئی۔ دوبارہ کوشش کریں';
+
+  @override
+  String get waybillField => 'وے بل (نمبر یا لنک)';
+
+  @override
+  String get openWaybill => 'وے بل کھولیں';
+
+  @override
+  String waybillLine(String waybill) {
+    return 'وے بل: $waybill';
+  }
+
+  @override
+  String get paymentOverdue => 'ایک دن سے زیادہ سے ادائیگی نہیں ہوئی';
+
+  @override
+  String refundOutsideText(String method) {
+    return 'ایپ کے باہر ادائیگی ہوئی ($method)۔ رقم خود واپس کریں، پھر یہاں درج کریں۔';
+  }
+
+  @override
+  String refundThrough(String provider) {
+    return '$provider کے ذریعے واپس کریں';
+  }
+
+  @override
+  String refundInPanel(String provider) {
+    return 'میں $provider میں پہلے ہی واپس کر چکا ہوں';
+  }
+
+  @override
+  String get whyOptional => 'وجہ (اختیاری)';
+
+  @override
+  String get whyCustomerSees => 'گاہک اسے دیکھتا ہے۔';
+
+  @override
+  String get openCourierJob => 'کورئیر کی ڈیلیوری';
+
+  @override
+  String get shipOnTheWay => 'راستے میں';
+
+  @override
+  String get shipBackToWaiting => 'واپس انتظار میں';
+
+  @override
+  String get deliveredByApp => 'آپ کے کورئیر پہنچاتے ہیں';
+
+  @override
+  String get deliveredByPlace => 'دکان خود پہنچاتی ہے';
+
+  @override
+  String get decisionTitle => 'فیصلہ';
+
+  @override
+  String get whoPaysForIt => 'اس کا خرچ کون اٹھائے گا';
+
+  @override
+  String get thePlace => 'دکان';
+
+  @override
+  String get shareWithPlace => 'دکان کو اپنا نوٹ دکھائیں';
+
+  @override
+  String get openTheOrder => 'آرڈر کھولیں';
+
+  @override
+  String freezesBetween(String from, String back) {
+    return '$from سے منجمد، $back کو واپس';
+  }
+
+  @override
+  String memberFrom(String date) {
+    return '$date سے';
+  }
+
+  @override
+  String get schoolAnswer => 'آپ کا جواب';
+
+  @override
+  String get reportPeriod => 'مدت';
+
+  @override
+  String get refuseNeedsNote => 'لکھیں کہ آپ کیوں انکار کر رہے ہیں۔';
+
+  @override
+  String get noteNeededRefuse => 'صرف انکار پر ضروری';
+
+  @override
+  String get roleTeacher => 'استاد';
 
   @override
   String minutesAgo(int count) {
@@ -6641,6 +6848,17 @@ class AppLocalizationsUr extends AppLocalizations {
       locale: localeName,
       other: '$count بار دیکھا گیا',
       one: '$count بار دیکھا گیا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysInAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دن',
+      one: '$count دن',
     );
     return '$_temp0';
   }

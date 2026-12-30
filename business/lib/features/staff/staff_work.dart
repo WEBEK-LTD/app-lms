@@ -45,6 +45,13 @@ class StaffWorkScreen extends ConsumerWidget {
         waiting['alerts'] ?? 0,
       ),
       (AppIcons.phone, l10n.tmCalls, TeamPaths.calls, waiting['calls'] ?? 0),
+      // 315 Who signed their contract and who didn't.
+      (
+        AppIcons.contract,
+        l10n.tmContracts,
+        TeamPaths.contracts,
+        waiting['contracts'] ?? 0,
+      ),
       (AppIcons.star, l10n.tmReviews, TeamPaths.reviews, 0),
     ];
     return Scaffold(

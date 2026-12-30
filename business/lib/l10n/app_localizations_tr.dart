@@ -2343,7 +2343,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cancelFoodText =>
-      'Müşteriye bildirilir. Kartla yapılan ödeme iade edilir.';
+      'Müşteriye bildirilir. Kartla ödediyse iadeyi siz yaparsınız.';
 
   @override
   String get cancelConfirm => 'İptal et';
@@ -5852,6 +5852,119 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get contractTitle => 'Yallapp sözleşmesi';
+
+  @override
+  String get contractCard => 'Sözleşmenizi okuyup onaylayın';
+
+  @override
+  String get contractOverdue => 'Bir haftalık süre doldu';
+
+  @override
+  String get contractWeekText =>
+      'Bir hafta boyunca her şey her zamanki gibi çalışır. Sonrasında uygulama sözleşmeyi onayladığınızda açılır.';
+
+  @override
+  String get contractBlockedText =>
+      'Uygulamayı kullanmaya devam etmek için sözleşmeyi onaylayın. Kendi uygulamanız ve müşterileriniz etkilenmez.';
+
+  @override
+  String get contractLater => 'Daha sonra';
+
+  @override
+  String get contractAgree => 'Onayla ve imzala';
+
+  @override
+  String get contractNone => 'Henüz sözleşme yok';
+
+  @override
+  String get contractSigned => 'İmzalananlar';
+
+  @override
+  String get contractOpenCopy => 'İmzalı kopyayı aç';
+
+  @override
+  String contractCodeText(String email) {
+    return 'Siz olduğunuzu doğrulamak için $email adresine 6 haneli bir kod gönderilir.';
+  }
+
+  @override
+  String get contractSendCode => 'Kodu gönder';
+
+  @override
+  String get contractCode => 'Kod';
+
+  @override
+  String get contractCodeAgain => 'Yeni kod gönder';
+
+  @override
+  String get contractConfirm => 'Doğrula';
+
+  @override
+  String get contractName => 'Adınız ve soyadınız';
+
+  @override
+  String get contractRole => 'İşletmedeki göreviniz';
+
+  @override
+  String get contractRoleHint => 'Örneğin sahibi veya yönetici.';
+
+  @override
+  String get contractSignature => 'İmzanız';
+
+  @override
+  String get contractSignHere => 'Parmağınızla burayı imzalayın.';
+
+  @override
+  String get contractRead => 'Sözleşmeyi okudum ve kabul ediyorum';
+
+  @override
+  String get contractNameMissing => 'Adınızı ve soyadınızı yazın.';
+
+  @override
+  String get contractRoleMissing => 'Görevinizi yazın.';
+
+  @override
+  String get contractAgreeMissing => 'Onaylamak için işaretleyin.';
+
+  @override
+  String get contractSignatureMissing => 'İmzanızı çizin.';
+
+  @override
+  String get contractThanks => 'İmzalandı. Bir kopyası e-postanıza geliyor.';
+
+  @override
+  String get tmContracts => 'Sözleşmeler';
+
+  @override
+  String get tmContractLate => 'Gecikti';
+
+  @override
+  String get tmContractShown => 'Süresi içinde';
+
+  @override
+  String get tmContractNotShown => 'Henüz görmedi';
+
+  @override
+  String get tmContractNone => 'Sözleşmesi yok';
+
+  @override
+  String get tmContractSigned => 'Onayladı';
+
+  @override
+  String tmContractSignedOn(String date) {
+    return '$date tarihinde imzalandı';
+  }
+
+  @override
+  String tmContractUntil(String date) {
+    return 'Son gün $date';
+  }
+
+  @override
+  String get allDetails => 'Tüm ayrıntılar';
+
+  @override
   String get allSettings => 'Tüm ayarlar';
 
   @override
@@ -6001,6 +6114,99 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get makeMainPhoto => 'Ana fotoğraf yap';
+
+  @override
+  String get moreNotLoaded => 'Diğer ayrıntılar yüklenmedi. Tekrar deneyin';
+
+  @override
+  String get waybillField => 'İrsaliye (numara veya bağlantı)';
+
+  @override
+  String get openWaybill => 'İrsaliyeyi aç';
+
+  @override
+  String waybillLine(String waybill) {
+    return 'İrsaliye: $waybill';
+  }
+
+  @override
+  String get paymentOverdue => 'Bir günden uzun süredir ödenmedi';
+
+  @override
+  String refundOutsideText(String method) {
+    return 'Uygulama dışında ödendi ($method). Parayı kendiniz iade edin, sonra buraya kaydedin.';
+  }
+
+  @override
+  String refundThrough(String provider) {
+    return '$provider üzerinden iade et';
+  }
+
+  @override
+  String refundInPanel(String provider) {
+    return '$provider panelinden zaten iade ettim';
+  }
+
+  @override
+  String get whyOptional => 'Neden (isteğe bağlı)';
+
+  @override
+  String get whyCustomerSees => 'Müşteri bunu görür.';
+
+  @override
+  String get openCourierJob => 'Kuryenin teslimatı';
+
+  @override
+  String get shipOnTheWay => 'Yolda';
+
+  @override
+  String get shipBackToWaiting => 'Beklemeye al';
+
+  @override
+  String get deliveredByApp => 'Kuryeleriniz teslim eder';
+
+  @override
+  String get deliveredByPlace => 'İşletme kendisi teslim eder';
+
+  @override
+  String get decisionTitle => 'Karar';
+
+  @override
+  String get whoPaysForIt => 'Bedelini kim öder';
+
+  @override
+  String get thePlace => 'İşletme';
+
+  @override
+  String get shareWithPlace => 'Notunuzu işletmeye göster';
+
+  @override
+  String get openTheOrder => 'Siparişi aç';
+
+  @override
+  String freezesBetween(String from, String back) {
+    return '$from tarihinde dondurulur, $back tarihinde döner';
+  }
+
+  @override
+  String memberFrom(String date) {
+    return '$date tarihinden';
+  }
+
+  @override
+  String get schoolAnswer => 'Yanıtınız';
+
+  @override
+  String get reportPeriod => 'Dönem';
+
+  @override
+  String get refuseNeedsNote => 'Neden reddettiğinizi yazın.';
+
+  @override
+  String get noteNeededRefuse => 'Yalnızca reddederken gerekir';
+
+  @override
+  String get roleTeacher => 'Öğretmen';
 
   @override
   String minutesAgo(int count) {
@@ -6578,6 +6784,16 @@ class AppLocalizationsTr extends AppLocalizations {
       locale: localeName,
       other: '$count kez görüldü',
       one: '1 kez görüldü',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysInAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün',
     );
     return '$_temp0';
   }

@@ -17,6 +17,9 @@ import '../../features/catalog/catalog_screen.dart';
 import '../../features/chat/chat_conversation_screen.dart';
 import '../../features/chat/chat_reports_screen.dart';
 import '../../features/chat/chat_screen.dart';
+import '../../features/contract/contract_data.dart';
+import '../../features/contract/contract_screen.dart';
+import '../../features/contract/contract_sign_screen.dart';
 import '../../features/content/content_form_screen.dart';
 import '../../features/content/content_home_screen.dart';
 import '../../features/content/content_item_screen.dart';
@@ -73,6 +76,7 @@ import '../../features/staff/mail_thread_screen.dart';
 import '../../features/staff/mailbox_form_screen.dart';
 import '../../features/staff/mailboxes_screen.dart';
 import '../../features/staff/staff_clients.dart';
+import '../../features/staff/staff_contracts_screen.dart';
 import '../../features/staff/staff_home_screen.dart';
 import '../../features/staff/staff_more_screen.dart';
 import '../../features/staff/staff_shell.dart';
@@ -147,6 +151,18 @@ String? gateFor(Ref ref, String location) {
       if (me.state.blocked || me.apps.isEmpty) {
         return path == Paths.account ? null : Paths.account;
       }
+      // 315 The contract's week is over: it is signed before anything else.
+      if (contractBlocks(ref)) {
+        return const {
+              Paths.contractFirst,
+              Paths.contractSign,
+              Paths.language,
+              Paths.appearance,
+            }.contains(path)
+            ? null
+            : Paths.contractFirst;
+      }
+      if (path == Paths.contractFirst) return Paths.today;
       final app = ref.read(currentAppProvider);
       if (app == null) return path == Paths.apps ? null : Paths.apps;
       if (path == Paths.apps) return null;
@@ -224,6 +240,7 @@ Widget _panes(Widget list, IconData icon) => DetailPanes(
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier(0);
   ref.listen(sessionProvider, (_, _) => refresh.value++);
+  ref.listen(contractProvider, (_, _) => refresh.value++);
   ref.listen(openingDoneProvider, (_, _) => refresh.value++);
   ref.listen(currentAppProvider, (previous, next) {
     if (previous?.id != next?.id) refresh.value++;
@@ -589,6 +606,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       full(Paths.primeReviews, (_) => const PrimeReviewsScreen()),
       full(Paths.quickActions, (_) => const QuickActionsScreen()),
       full(Paths.vip, (_) => const VipScreen()),
+      // 315 The contract with Yallapp.
+      full(Paths.contract, (_) => const ContractScreen()),
+      full(Paths.contractSign, (_) => const ContractSignScreen()),
+      full(Paths.contractFirst, (_) => const ContractScreen(blocking: true)),
+      full(TeamPaths.contracts, (_) => const StaffContractsScreen()),
       // 315 The website's own pages, inside the app.
       full(Paths.allSettings, (_) => const SitePagesScreen(), wide: true),
       full(

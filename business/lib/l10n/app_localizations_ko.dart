@@ -2292,7 +2292,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get cancelFoodText => '고객에게 알려요. 카드 결제는 환불돼요.';
+  String get cancelFoodText => '고객에게 알립니다. 카드로 결제했다면 환불은 직접 해야 합니다.';
 
   @override
   String get cancelConfirm => '취소하기';
@@ -5737,6 +5737,119 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get contractTitle => 'Yallapp 계약';
+
+  @override
+  String get contractCard => '계약을 읽고 동의하세요';
+
+  @override
+  String get contractOverdue => '일주일이 지났습니다';
+
+  @override
+  String get contractWeekText =>
+      '일주일 동안은 평소처럼 사용할 수 있습니다. 이후에는 계약에 동의해야 앱이 열립니다.';
+
+  @override
+  String get contractBlockedText =>
+      '계약에 동의하면 앱을 계속 사용할 수 있습니다. 내 앱과 고객에게는 영향이 없습니다.';
+
+  @override
+  String get contractLater => '나중에';
+
+  @override
+  String get contractAgree => '동의하고 서명';
+
+  @override
+  String get contractNone => '아직 계약이 없습니다';
+
+  @override
+  String get contractSigned => '서명 완료';
+
+  @override
+  String get contractOpenCopy => '서명된 사본 열기';
+
+  @override
+  String contractCodeText(String email) {
+    return '본인 확인을 위해 $email(으)로 6자리 코드를 보냅니다.';
+  }
+
+  @override
+  String get contractSendCode => '코드 보내기';
+
+  @override
+  String get contractCode => '코드';
+
+  @override
+  String get contractCodeAgain => '코드 다시 보내기';
+
+  @override
+  String get contractConfirm => '확인';
+
+  @override
+  String get contractName => '성명';
+
+  @override
+  String get contractRole => '회사에서의 직책';
+
+  @override
+  String get contractRoleHint => '예: 대표 또는 매니저';
+
+  @override
+  String get contractSignature => '서명';
+
+  @override
+  String get contractSignHere => '손가락으로 여기에 서명하세요.';
+
+  @override
+  String get contractRead => '계약을 읽었으며 동의합니다';
+
+  @override
+  String get contractNameMissing => '성명을 입력하세요.';
+
+  @override
+  String get contractRoleMissing => '직책을 입력하세요.';
+
+  @override
+  String get contractAgreeMissing => '동의하려면 체크하세요.';
+
+  @override
+  String get contractSignatureMissing => '서명을 그려 주세요.';
+
+  @override
+  String get contractThanks => '서명했습니다. 사본을 이메일로 보내드립니다.';
+
+  @override
+  String get tmContracts => '계약';
+
+  @override
+  String get tmContractLate => '기한 지남';
+
+  @override
+  String get tmContractShown => '기한 내';
+
+  @override
+  String get tmContractNotShown => '아직 못 봄';
+
+  @override
+  String get tmContractNone => '계약 없음';
+
+  @override
+  String get tmContractSigned => '동의함';
+
+  @override
+  String tmContractSignedOn(String date) {
+    return '$date 서명';
+  }
+
+  @override
+  String tmContractUntil(String date) {
+    return '기한 $date';
+  }
+
+  @override
+  String get allDetails => '모든 정보';
+
+  @override
   String get allSettings => '모든 설정';
 
   @override
@@ -5881,6 +5994,99 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get makeMainPhoto => '대표 사진으로 지정';
+
+  @override
+  String get moreNotLoaded => '나머지 세부 정보를 불러오지 못했습니다. 다시 시도';
+
+  @override
+  String get waybillField => '운송장 (번호 또는 링크)';
+
+  @override
+  String get openWaybill => '운송장 열기';
+
+  @override
+  String waybillLine(String waybill) {
+    return '운송장: $waybill';
+  }
+
+  @override
+  String get paymentOverdue => '하루 넘게 결제되지 않음';
+
+  @override
+  String refundOutsideText(String method) {
+    return '앱 밖에서 결제됨($method). 직접 환불한 뒤 여기에 기록하세요.';
+  }
+
+  @override
+  String refundThrough(String provider) {
+    return '$provider(으)로 환불';
+  }
+
+  @override
+  String refundInPanel(String provider) {
+    return '$provider에서 이미 환불했습니다';
+  }
+
+  @override
+  String get whyOptional => '이유(선택)';
+
+  @override
+  String get whyCustomerSees => '고객에게 보입니다.';
+
+  @override
+  String get openCourierJob => '배달원의 배달';
+
+  @override
+  String get shipOnTheWay => '배송 중';
+
+  @override
+  String get shipBackToWaiting => '대기로 되돌리기';
+
+  @override
+  String get deliveredByApp => '내 배달원이 배달';
+
+  @override
+  String get deliveredByPlace => '매장이 직접 배달';
+
+  @override
+  String get decisionTitle => '결정';
+
+  @override
+  String get whoPaysForIt => '비용 부담';
+
+  @override
+  String get thePlace => '매장';
+
+  @override
+  String get shareWithPlace => '매장에 메모 보여주기';
+
+  @override
+  String get openTheOrder => '주문 열기';
+
+  @override
+  String freezesBetween(String from, String back) {
+    return '$from 정지, $back 재개';
+  }
+
+  @override
+  String memberFrom(String date) {
+    return '$date부터';
+  }
+
+  @override
+  String get schoolAnswer => '내 답변';
+
+  @override
+  String get reportPeriod => '기간';
+
+  @override
+  String get refuseNeedsNote => '거절하는 이유를 적으세요.';
+
+  @override
+  String get noteNeededRefuse => '거절할 때만 필요';
+
+  @override
+  String get roleTeacher => '교사';
 
   @override
   String minutesAgo(int count) {
@@ -6481,6 +6687,16 @@ class AppLocalizationsKo extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count번 확인됨',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysInAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count일',
     );
     return '$_temp0';
   }

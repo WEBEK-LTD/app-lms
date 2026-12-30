@@ -342,6 +342,74 @@ mixin _FakeContent implements OwnerApi {
     return id;
   }
 
+  /// 315 The contract that waits for the owner; none unless a test adds one.
+  ContractState contractState = const ContractState();
+  ContractSignature? signedContract;
+  static const contractCode = '246810';
+
+  /// One waiting, with [daysLeft] of its week.
+  void addContract({int daysLeft = 5, String language = 'en'}) =>
+      contractState = ContractState(
+        toSign: ContractToSign(
+          id: 'contract-1',
+          number: 'YC-7Q2K9D',
+          version: 1,
+          language: language,
+          title: 'Service agreement',
+          yallapp: 'Yallapp',
+          client: 'Layla Haddad',
+          blocks: const [
+            (ContractBlockKind.heading, '1. The service'),
+            (ContractBlockKind.paragraph, 'Yallapp makes and runs the app.'),
+            (ContractBlockKind.point, 'Updates and support.'),
+          ],
+          contentHash: 'hash-1',
+          email: 'o***@example.com',
+          dueAt: DateTime.now().add(Duration(days: daysLeft)),
+        ),
+      );
+
+  @override
+  Future<ContractState> contract() async {
+    await _call('contract');
+    return contractState;
+  }
+
+  @override
+  Future<void> sendContractCode() => _call('sendContractCode');
+
+  @override
+  Future<String> checkContractCode(String code) async {
+    await _call('checkContractCode');
+    if (code != contractCode) {
+      throw const ApiException(
+        code: 'invalid_request',
+        message: "That code isn't right.",
+        statusCode: 400,
+        fieldErrors: {'code': "That code isn't right."},
+      );
+    }
+    return 'proof-1';
+  }
+
+  @override
+  Future<ContractState> signContract(ContractSignature signature) async {
+    await _call('signContract');
+    signedContract = signature;
+    return contractState = ContractState(
+      signed: [
+        SignedContract(
+          number: 'YC-7Q2K9D',
+          version: 1,
+          title: 'Service agreement',
+          signedAt: DateTime.now(),
+          signer: signature.name,
+          pdfUrl: 'https://yallapp.com.tr/api/in-app/contract?t=1',
+        ),
+      ],
+    );
+  }
+
   /// The pages opened, by their address.
   final openedPages = <String>[];
 

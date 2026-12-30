@@ -8,11 +8,13 @@ import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/pharaonic_widgets.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/contact.dart';
 import '../../core/widgets/digits.dart';
 import '../../core/widgets/l10n.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/widgets/states.dart';
+import '../content/more_details.dart';
 import '../food/food_sheets.dart' show FootPanel;
 import '../studio/studio_widgets.dart' show IconLine;
 import 'line_product.dart';
@@ -66,7 +68,12 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
     final isNew = order.kitchen?.step == 'received';
     if (!isNew || !order.nextStatuses.contains('preparing')) return;
     final updated = await changeOrderStatus(context, ref, order, 'preparing');
-    if (updated != null && mounted) ref.invalidate(orderProvider(orderId));
+    if (updated != null && mounted) _changed();
+  }
+
+  void _changed([Order? _]) {
+    ref.invalidate(orderProvider(orderId));
+    detailChanged(context);
   }
 
   @override
@@ -106,10 +113,7 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
           // 132 A store order's delivery stages, Cancel order with them.
           : loaded.nextStages.isNotEmpty
           ? FootPanel(
-              child: StageActions(
-                order: loaded,
-                onChanged: (_) => ref.invalidate(orderProvider(orderId)),
-              ),
+              child: StageActions(order: loaded, onChanged: _changed),
             )
           : loaded.nextStatuses.isEmpty
           ? null
@@ -117,7 +121,7 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
               child: OrderActions(
                 order: loaded,
                 large: true,
-                onChanged: (_) => ref.invalidate(orderProvider(orderId)),
+                onChanged: _changed,
               ),
             ),
       body: RefreshIndicator(
@@ -128,7 +132,7 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
         child: AsyncBody(
           value: order,
           onRetry: () => ref.invalidate(orderProvider(orderId)),
-          builder: (order) => _OrderBody(order: order),
+          builder: (order) => _OrderBody(order: order, onChanged: _changed),
         ),
       ),
     );
@@ -142,9 +146,10 @@ String deliveryWhen(BuildContext context, OrderDelivery d) => [
 ].join(' · ');
 
 class _OrderBody extends ConsumerWidget {
-  const _OrderBody({required this.order});
+  const _OrderBody({required this.order, required this.onChanged});
 
   final Order order;
+  final void Function([Order? updated]) onChanged;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -156,18 +161,28 @@ class _OrderBody extends ConsumerWidget {
     final d = order.delivery;
     final kitchen = order.kitchen;
     final refund = order.refund;
-    void changed(Order _) => ref.invalidate(orderProvider(order.id));
+    // 315 The rest of it, with every refund in full: drawn at the end.
+    final more = ref.watch(moreItemProvider(('more-orders', '${order.id}')));
 
+    // 315 A gift's sender who isn't the one who paid is a person of their own.
+    final sender = d?.sender;
+    final other =
+        sender != null &&
+        customer != null &&
+        customer.source == 'checkout' &&
+        (sender.name.trim() != (customer.name ?? '').trim() ||
+            sender.phone != customer.phone);
     // Who ordered: a gift's sender is marked as such, an account's too.
     final customerLabel = d?.recipient != null
-        ? l10n.giftSender
+        ? (other ? null : l10n.giftSender)
         : customer?.source == 'account'
         ? l10n.fromAccount
         : null;
     final buyerPhone = customer?.phone ?? d?.sender?.phone;
     final buyerEmail = customer?.email ?? d?.sender?.email;
-    // An address with nothing to deliver (a course bought) stays with the customer.
-    final customerAddress = to == null
+    // The customer's own address, when it isn't where the order goes (a
+    // course bought, a gift to someone else).
+    final customerAddress = to == null || to.address != customer?.address
         ? [customer?.address, customer?.city].whereType<String>().join(', ')
         : '';
 
@@ -204,25 +219,33 @@ class _OrderBody extends ConsumerWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                order.paidAt == null
-                    ? l10n.placedAt(context.dateTime(order.createdAt))
-                    : l10n.paidAt(context.dateTime(order.paidAt!)),
+                l10n.placedAt(context.dateTime(order.createdAt)),
                 style: theme.textTheme.bodySmall,
               ),
-              if (order.payOutside != null) ...[
+              if (order.paidAt != null)
+                Text(
+                  l10n.paidAt(context.dateTime(order.paidAt!)),
+                  style: theme.textTheme.bodySmall,
+                ),
+              if (order.waitsForPayment) ...[
                 const SizedBox(height: 8),
                 Text(
                   order.payOutside!.dueAt == null
                       ? l10n.payOutsideWaiting(isolate(order.payOutside!.name))
                       : l10n.payOutsideDue(
                           isolate(order.payOutside!.name),
-                          context.date(order.payOutside!.dueAt!),
+                          context.dateTime(order.payOutside!.dueAt!),
                         ),
                   style: TextStyle(
                     color: c.warning,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
+                if (order.payOutside!.dueAt?.isBefore(DateTime.now()) ??
+                    false) ...[
+                  const SizedBox(height: 8),
+                  StatusChip(l10n.paymentOverdue, tone: Tone.warn),
+                ],
               ],
             ],
           ),
@@ -243,6 +266,16 @@ class _OrderBody extends ConsumerWidget {
                 if (customerAddress.isNotEmpty) ...[
                   const SizedBox(height: 12),
                   IconLine(AppIcons.location, customerAddress),
+                ],
+                if (other) ...[
+                  Divider(height: 28, color: c.line),
+                  PersonCard(
+                    name: sender.name,
+                    label: l10n.giftSender,
+                    phone: sender.phone,
+                    email: sender.email,
+                    icon: AppIcons.gift,
+                  ),
                 ],
               ],
             ),
@@ -306,7 +339,7 @@ class _OrderBody extends ConsumerWidget {
                 : null,
           ),
           Panel(
-            child: RefundDuePanel(order: order, onChanged: changed),
+            child: RefundDuePanel(order: order, onChanged: onChanged),
           ),
         ],
         if (d != null && d.hasCard) ...[
@@ -375,7 +408,7 @@ class _OrderBody extends ConsumerWidget {
                   key: const ValueKey('ship-order'),
                   icon: const Icon(AppIcons.shipping),
                   label: Text(l10n.shipWithTracking),
-                  onPressed: () => _ship(context, ref, order),
+                  onPressed: () => _ship(context, order, onChanged),
                 ),
               ],
             ),
@@ -393,9 +426,23 @@ class _OrderBody extends ConsumerWidget {
                     order.shipment!.carrier,
                     order.shipment!.trackingNumber,
                     if (order.shipment!.shippedAt != null)
-                      context.date(order.shipment!.shippedAt!),
+                      context.dateTime(order.shipment!.shippedAt!),
                   ].whereType<String>().map(isolate).join(' · '),
                 ),
+                if (order.shipment!.waybill case final waybill?) ...[
+                  const SizedBox(height: 10),
+                  if (waybill.startsWith(RegExp('https?://')))
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: ActionPill(
+                        icon: AppIcons.note,
+                        label: l10n.openWaybill,
+                        onPressed: () => openLink(context, ref, waybill),
+                      ),
+                    )
+                  else
+                    IconText(AppIcons.note, l10n.waybillLine(isolate(waybill))),
+                ],
                 if (order.shipment!.trackingUrl != null) ...[
                   const SizedBox(height: 10),
                   Align(
@@ -414,7 +461,7 @@ class _OrderBody extends ConsumerWidget {
                     alignment: AlignmentDirectional.centerStart,
                     child: TextButton(
                       key: const ValueKey('ship-change'),
-                      onPressed: () => _ship(context, ref, order),
+                      onPressed: () => _ship(context, order, onChanged),
                       child: Text(l10n.changeTracking),
                     ),
                   ),
@@ -423,21 +470,34 @@ class _OrderBody extends ConsumerWidget {
             ),
           ),
         ],
-        if (order.refunds.isNotEmpty) ...[
+        // 315 With who made each and how, once the rest of it is there.
+        if (order.refunds.isNotEmpty && more.value == null) ...[
           SectionTitle(l10n.refunds),
           Panel(
             child: Column(
               children: [
                 for (final r in order.refunds)
                   AmountRow(
-                    '${context.date(r.createdAt)} · ${r.method == 'manual' ? l10n.refundManual : l10n.refundByProvider}',
+                    [
+                      context.dateTime(r.createdAt),
+                      refund?.reasons
+                          .where((x) => x.id == r.reason)
+                          .firstOrNull
+                          ?.label,
+                      r.method == 'manual'
+                          ? l10n.refundManual
+                          : l10n.refundByProvider,
+                    ].whereType<String>().join(' · '),
                     r.amount.formatted,
                   ),
               ],
             ),
           ),
         ],
-        if (refund != null && order.refundDue == null) ...[
+        // 132 What a failed delivery owes has its own button.
+        if (refund != null &&
+            (order.refundDue == null ||
+                (!order.needsRefund && refund.refundable))) ...[
           SectionTitle(l10n.refund),
           Panel(
             child: refund.refundable
@@ -456,7 +516,7 @@ class _OrderBody extends ConsumerWidget {
                             builder: (_) =>
                                 RefundSheet(order: order, options: refund),
                           );
-                          if (updated != null) changed(updated);
+                          if (updated != null) onChanged(updated);
                         },
                       ),
                     ],
@@ -467,6 +527,12 @@ class _OrderBody extends ConsumerWidget {
                   ),
           ),
         ],
+        MoreDetails(
+          kind: 'more-orders',
+          id: '${order.id}',
+          version: order,
+          onChanged: onChanged,
+        ),
       ],
     );
   }
@@ -882,6 +948,7 @@ class OrderPayment extends StatelessWidget {
     final parts = <Widget>[
       if (a != null) ...[
         AmountRow(l10n.subtotalLabel, a.subtotal.formatted),
+        for (final o in a.offers) AmountRow(isolate(o.label), minus(o.amount)),
         if (a.discount != null)
           AmountRow(
             a.couponCode == null
@@ -1031,6 +1098,10 @@ class _RefundSheetState extends ConsumerState<RefundSheet> {
               l10n.refundLeft(o.left.formatted),
               style: Theme.of(context).textTheme.bodySmall,
             ),
+            if (o.paidOutside != null) ...[
+              const SizedBox(height: 8),
+              Text(l10n.refundOutsideText(isolate(o.paidOutside!))),
+            ],
             const SizedBox(height: 16),
             TextField(
               controller: _amount,
@@ -1076,11 +1147,19 @@ class _RefundSheetState extends ConsumerState<RefundSheet> {
                   children: [
                     RadioListTile(
                       value: 'api',
-                      title: Text(l10n.refundByProvider),
+                      title: Text(
+                        o.providerName == null
+                            ? l10n.refundByProvider
+                            : l10n.refundThrough(isolate(o.providerName!)),
+                      ),
                     ),
                     RadioListTile(
                       value: 'manual',
-                      title: Text(l10n.refundManual),
+                      title: Text(
+                        o.providerName == null
+                            ? l10n.refundManual
+                            : l10n.refundInPanel(isolate(o.providerName!)),
+                      ),
                     ),
                   ],
                 ),
@@ -1138,12 +1217,16 @@ String? signerOf(String? signedBy, String? buyer) {
 }
 
 /// 207 The ship sheet; the order shows what changed.
-Future<void> _ship(BuildContext context, WidgetRef ref, Order order) async {
+Future<void> _ship(
+  BuildContext context,
+  Order order,
+  void Function([Order? updated]) onChanged,
+) async {
   final updated = await showModalBottomSheet<Order>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
     builder: (_) => ShipSheet(order: order),
   );
-  if (updated != null) ref.invalidate(orderProvider(order.id));
+  if (updated != null) onChanged(updated);
 }

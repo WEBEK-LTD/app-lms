@@ -357,12 +357,7 @@ class _FoodOrderCardState extends ConsumerState<FoodOrderCard> {
             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
-          Text(
-            o.summary,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 13, color: c.ink2),
-          ),
+          Text(o.summary, style: TextStyle(fontSize: 13, color: c.ink2)),
           const SizedBox(height: 8),
           Text.rich(
             TextSpan(

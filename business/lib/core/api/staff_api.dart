@@ -47,6 +47,9 @@ abstract class StaffApi {
     String? date,
     String? time,
   });
+
+  /// 315 Who signed their contract and who didn't.
+  Future<Paged<StaffContract>> contracts({int page = 1, String? state});
   Future<List<StaffReview>> reviews();
   Future<List<StaffReview>> hideReview(String id, {required bool hidden});
 
@@ -108,6 +111,13 @@ class HttpStaffApi implements StaffApi {
   HttpStaffApi(this._http);
 
   final HttpOwnerApi _http;
+
+  @override
+  Future<Paged<StaffContract>> contracts({int page = 1, String? state}) async =>
+      Paged.fromJson(
+        await _ask('GET', 'contracts', query: {'page': page, 'state': ?state}),
+        StaffContract.fromJson,
+      );
 
   @override
   Future<List<WebPageGroup>> adminPages() async =>

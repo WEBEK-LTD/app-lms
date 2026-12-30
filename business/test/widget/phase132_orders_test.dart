@@ -107,7 +107,7 @@ void main() {
   testWidgets(
     'a gift order: the sender, the recipient with the map, when, the card, the add-ons, the payment',
     (tester) async {
-      final app = await _open(tester, '/orders/2051', height: 4400);
+      final app = await _open(tester, '/orders/2051', height: 6400);
       expect(find.text('#2051'), findsOneWidget);
       expect(find.text('Gift'), findsOneWidget);
       // Who ordered: the gift's sender, with Call and WhatsApp.

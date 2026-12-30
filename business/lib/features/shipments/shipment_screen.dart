@@ -8,9 +8,11 @@ import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/contact.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
+import '../content/more_details.dart';
 import '../food/food_sheets.dart';
 import '../studio/status_words.dart';
 import '../studio/studio_widgets.dart';
@@ -26,7 +28,9 @@ final shipmentProvider = FutureProvider.autoDispose
 String shipmentStep(BuildContext context, String status) {
   final l10n = context.l10n;
   return switch (status) {
+    'pending' => l10n.shipBackToWaiting,
     'picked_up' => l10n.shipPickedUp,
+    'on_the_way' => l10n.shipOnTheWay,
     'delivered' => l10n.shipDelivered,
     'failed' => l10n.shipFailed,
     'cancelled' => l10n.shipCancel,
@@ -59,30 +63,40 @@ class ShipmentScreen extends ConsumerStatefulWidget {
 class _ShipmentScreenState extends ConsumerState<ShipmentScreen> {
   bool _busy = false;
 
+  void _changed() {
+    ref.invalidate(shipmentProvider(widget.shipmentId));
+    detailChanged(context);
+  }
+
   Future<void> _give(Shipment s) async {
     setState(() => _busy = true);
     final after = await giveToCourier(context, ref, s);
     if (!mounted) return;
     setState(() => _busy = false);
-    if (after != null) ref.invalidate(shipmentProvider(widget.shipmentId));
+    if (after != null) _changed();
   }
 
   Future<void> _move(Shipment s, String status) async {
     final l10n = context.l10n;
+    String? why;
     if (status == 'cancelled' || status == 'failed') {
-      final ok = await confirm(
+      why = await askWhy(
         context,
         title: '${s.reference}: ${shipmentStep(context, status)}',
         action: shipmentStep(context, status),
-        destructive: true,
       );
-      if (!ok || !mounted) return;
+      if (why == null || !mounted) return;
     }
     setState(() => _busy = true);
     try {
       final after = await ref
           .read(apiProvider)
-          .moveShipment(ref.read(appIdProvider), s.id, status);
+          .moveShipment(
+            ref.read(appIdProvider),
+            s.id,
+            status,
+            note: why == null || why.isEmpty ? null : why,
+          );
       if (!mounted) return;
       showMessage(
         context,
@@ -95,7 +109,7 @@ class _ShipmentScreenState extends ConsumerState<ShipmentScreen> {
           ),
         ),
       );
-      ref.invalidate(shipmentProvider(widget.shipmentId));
+      _changed();
     } on Object catch (e) {
       if (mounted) showError(context, e);
     } finally {
@@ -171,7 +185,7 @@ class _ShipmentScreenState extends ConsumerState<ShipmentScreen> {
         builder: (d) => RefreshIndicator(
           onRefresh: () =>
               ref.refresh(shipmentProvider(widget.shipmentId).future),
-          child: _ShipmentBody(detail: d),
+          child: _ShipmentBody(detail: d, onChanged: _changed),
         ),
       ),
     );
@@ -179,9 +193,10 @@ class _ShipmentScreenState extends ConsumerState<ShipmentScreen> {
 }
 
 class _ShipmentBody extends ConsumerWidget {
-  const _ShipmentBody({required this.detail});
+  const _ShipmentBody({required this.detail, required this.onChanged});
 
   final ShipmentDetail detail;
+  final VoidCallback onChanged;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -209,6 +224,13 @@ class _ShipmentBody extends ConsumerWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
       children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: Text(
+            l10n.sentWhen(context.dateTime(s.createdAt)),
+            style: TextStyle(fontSize: 13, color: c.ink2),
+          ),
+        ),
         // 132 Each end: the person with Call and WhatsApp, the place with the map and Copy.
         SectionTitle(l10n.pickupLabel),
         Box(
@@ -406,6 +428,12 @@ class _ShipmentBody extends ConsumerWidget {
           SectionTitle(l10n.historyTitle),
           TimelineList(entries: detail.timeline, words: shipmentStatusLabel),
         ],
+        MoreDetails(
+          kind: 'more-shipments',
+          id: s.id,
+          version: detail,
+          onChanged: onChanged,
+        ),
       ],
     );
   }

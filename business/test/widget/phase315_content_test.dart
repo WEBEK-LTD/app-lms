@@ -2,7 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yallapp_business/core/api/content_models.dart';
 import 'package:yallapp_business/core/api/fake_owner_api.dart';
+import 'package:yallapp_business/core/api/models.dart';
 import 'package:yallapp_business/core/services/media_picker.dart';
 import 'package:yallapp_business/core/routing/paths.dart';
 import 'package:yallapp_business/features/content/content_fields.dart';
@@ -111,7 +113,7 @@ void main() {
     ]);
     expect(sent.pictures['photos']!.added, hasLength(1));
     // Its page, from the list it was added in.
-    expect(find.text('Honda Civic'), findsWidgets);
+    expect(find.text('Honda Civic'), findsOneWidget);
     expect(key('content-edit'), findsOneWidget);
     await t.pageBack();
     await settle(t);
@@ -238,6 +240,50 @@ void main() {
     await t.tap(find.text('Manage'));
     await settle(t);
     expect(find.text('Cars'), findsOneWidget);
+  });
+
+  testWidgets('homes open whole from their own tab, and one is added', (
+    t,
+  ) async {
+    final api = FakeOwnerApi();
+    api
+      ..apps = const [
+        AppSummary(
+          id: FakeOwnerApi.homesId,
+          name: 'Homes',
+          type: 'real_estate',
+          typeName: 'Real estate',
+          backend: 'hosted',
+          state: AccountState.active,
+          features: AppFeatures(listings: true, content: true),
+        ),
+      ]
+      ..contentKindsOf[FakeOwnerApi.homesId] = [
+        FakeKind(
+          id: 'listings',
+          label: 'Listings',
+          icon: 'home',
+          addLabel: 'Add a home',
+          title: const ['title'],
+          fields: const [
+            ContentField(name: 'title', kind: FieldKind.text, label: 'Title'),
+          ],
+          entries: [
+            for (final l in await api.listings(FakeOwnerApi.homesId))
+              FakeEntry('${l.id}')..values['title'] = 'Whole ${l.title}',
+          ],
+        ),
+      ];
+    final app = TestApp(api: api, appId: FakeOwnerApi.homesId);
+    await app.pump(t);
+    await go(t, app, Paths.catalog);
+    final first = (await api.listings(FakeOwnerApi.homesId)).first;
+    await tapOn(t, find.text(first.title));
+    expect(find.text('Whole ${first.title}'), findsWidgets);
+    await t.pageBack();
+    await settle(t);
+    await tapOn(t, key('catalog-add-listings'));
+    expect(find.text('Add a home'), findsOneWidget);
   });
 
   test('a place is read from what is pasted', () {

@@ -103,7 +103,11 @@ class ContentFields extends StatelessWidget {
   };
 }
 
-String fieldLabel(ContentField f) => f.required ? '${f.label} *' : f.label;
+String fieldLabel(ContentField f) => [
+  f.label,
+  if (f.unit != null) '(${isolate(f.unit!)})',
+  if (f.required) '*',
+].join(' ');
 
 /// One field that keeps a text: typed, chosen or switched.
 class ContentFieldInput extends StatelessWidget {
@@ -251,7 +255,6 @@ class _TypedState extends State<_Typed> {
         helperMaxLines: 5,
         errorText: widget.error,
         errorMaxLines: 4,
-        suffixText: f.unit,
       ),
     );
   }

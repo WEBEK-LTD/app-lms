@@ -2350,7 +2350,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cancelFoodText =>
-      'Le client est prévenu. Un paiement par carte est remboursé.';
+      'Le client est prévenu. S\'il a payé par carte, le remboursement est à votre charge.';
 
   @override
   String get cancelConfirm => 'Annuler';
@@ -5888,6 +5888,119 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get contractTitle => 'Contrat avec Yallapp';
+
+  @override
+  String get contractCard => 'Lisez votre contrat et acceptez-le';
+
+  @override
+  String get contractOverdue => 'La semaine est écoulée';
+
+  @override
+  String get contractWeekText =>
+      'Tout fonctionne comme d\'habitude pendant une semaine. Ensuite, l\'appli s\'ouvre dès que vous acceptez le contrat.';
+
+  @override
+  String get contractBlockedText =>
+      'Acceptez le contrat pour continuer à utiliser l\'appli. Votre propre appli et vos clients ne sont pas concernés.';
+
+  @override
+  String get contractLater => 'Plus tard';
+
+  @override
+  String get contractAgree => 'Accepter et signer';
+
+  @override
+  String get contractNone => 'Pas encore de contrat';
+
+  @override
+  String get contractSigned => 'Signés';
+
+  @override
+  String get contractOpenCopy => 'Ouvrir la copie signée';
+
+  @override
+  String contractCodeText(String email) {
+    return 'Pour confirmer que c\'est vous, un code à 6 chiffres est envoyé à $email.';
+  }
+
+  @override
+  String get contractSendCode => 'Envoyer le code';
+
+  @override
+  String get contractCode => 'Code';
+
+  @override
+  String get contractCodeAgain => 'Envoyer un autre code';
+
+  @override
+  String get contractConfirm => 'Confirmer';
+
+  @override
+  String get contractName => 'Votre nom complet';
+
+  @override
+  String get contractRole => 'Votre fonction dans l\'entreprise';
+
+  @override
+  String get contractRoleHint => 'Par exemple, propriétaire ou gérant.';
+
+  @override
+  String get contractSignature => 'Votre signature';
+
+  @override
+  String get contractSignHere => 'Signez ici avec le doigt.';
+
+  @override
+  String get contractRead => 'J\'ai lu le contrat et je l\'accepte';
+
+  @override
+  String get contractNameMissing => 'Écrivez votre nom complet.';
+
+  @override
+  String get contractRoleMissing => 'Écrivez votre fonction.';
+
+  @override
+  String get contractAgreeMissing => 'Cochez pour accepter.';
+
+  @override
+  String get contractSignatureMissing => 'Dessinez votre signature.';
+
+  @override
+  String get contractThanks => 'Signé. Une copie arrive par e-mail.';
+
+  @override
+  String get tmContracts => 'Contrats';
+
+  @override
+  String get tmContractLate => 'En retard';
+
+  @override
+  String get tmContractShown => 'Dans leur semaine';
+
+  @override
+  String get tmContractNotShown => 'Pas encore vu';
+
+  @override
+  String get tmContractNone => 'Sans contrat';
+
+  @override
+  String get tmContractSigned => 'Accepté';
+
+  @override
+  String tmContractSignedOn(String date) {
+    return 'Signé le $date';
+  }
+
+  @override
+  String tmContractUntil(String date) {
+    return 'Échéance $date';
+  }
+
+  @override
+  String get allDetails => 'Tous les détails';
+
+  @override
   String get allSettings => 'Tous les réglages';
 
   @override
@@ -6040,6 +6153,100 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get makeMainPhoto => 'Définir comme photo principale';
+
+  @override
+  String get moreNotLoaded =>
+      'Les autres détails n\'ont pas été chargés. Réessayer';
+
+  @override
+  String get waybillField => 'Bordereau d\'envoi (numéro ou lien)';
+
+  @override
+  String get openWaybill => 'Ouvrir le bordereau';
+
+  @override
+  String waybillLine(String waybill) {
+    return 'Bordereau : $waybill';
+  }
+
+  @override
+  String get paymentOverdue => 'Impayée depuis plus d\'un jour';
+
+  @override
+  String refundOutsideText(String method) {
+    return 'Payé hors de l\'application ($method). Rendez l\'argent vous-même, puis notez-le ici.';
+  }
+
+  @override
+  String refundThrough(String provider) {
+    return 'Rembourser via $provider';
+  }
+
+  @override
+  String refundInPanel(String provider) {
+    return 'Je l\'ai déjà remboursé dans $provider';
+  }
+
+  @override
+  String get whyOptional => 'Raison (facultatif)';
+
+  @override
+  String get whyCustomerSees => 'Le client la voit.';
+
+  @override
+  String get openCourierJob => 'La livraison du coursier';
+
+  @override
+  String get shipOnTheWay => 'En route';
+
+  @override
+  String get shipBackToWaiting => 'Remettre en attente';
+
+  @override
+  String get deliveredByApp => 'Livraison par vos coursiers';
+
+  @override
+  String get deliveredByPlace => 'Livraison par l\'établissement lui-même';
+
+  @override
+  String get decisionTitle => 'La décision';
+
+  @override
+  String get whoPaysForIt => 'Qui paie';
+
+  @override
+  String get thePlace => 'L\'établissement';
+
+  @override
+  String get shareWithPlace => 'Montrer votre note à l\'établissement';
+
+  @override
+  String get openTheOrder => 'Ouvrir la commande';
+
+  @override
+  String freezesBetween(String from, String back) {
+    return 'Suspension le $from, reprise le $back';
+  }
+
+  @override
+  String memberFrom(String date) {
+    return 'depuis le $date';
+  }
+
+  @override
+  String get schoolAnswer => 'Votre réponse';
+
+  @override
+  String get reportPeriod => 'Période';
+
+  @override
+  String get refuseNeedsNote => 'Écrivez pourquoi vous refusez.';
+
+  @override
+  String get noteNeededRefuse => 'Nécessaire seulement si vous refusez';
+
+  @override
+  String get roleTeacher => 'Enseignant';
 
   @override
   String minutesAgo(int count) {
@@ -6701,6 +6908,17 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Vu $count fois',
       one: 'Vu une fois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysInAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours',
+      one: '$count jour',
     );
     return '$_temp0';
   }

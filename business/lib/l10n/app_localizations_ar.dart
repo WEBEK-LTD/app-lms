@@ -2327,7 +2327,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cancelFoodText =>
-      'سيُبلَّغ العميل، ويُسترد المبلغ المدفوع بالبطاقة.';
+      'يُبلَّغ العميل. إذا دفع بالبطاقة فإعادة المبلغ عليك.';
 
   @override
   String get cancelConfirm => 'إلغاؤه';
@@ -5816,6 +5816,119 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get contractTitle => 'العقد مع Yallapp';
+
+  @override
+  String get contractCard => 'اقرأ عقدك ووافق عليه';
+
+  @override
+  String get contractOverdue => 'انتهت مهلة الأسبوع';
+
+  @override
+  String get contractWeekText =>
+      'كل شيء يعمل كالمعتاد لمدة أسبوع. بعد ذلك يفتح التطبيق بعد موافقتك على العقد.';
+
+  @override
+  String get contractBlockedText =>
+      'وافق على العقد لتكمل استخدام التطبيق. تطبيقك وعملاؤك لا يتأثرون بشيء.';
+
+  @override
+  String get contractLater => 'لاحقًا';
+
+  @override
+  String get contractAgree => 'الموافقة والتوقيع';
+
+  @override
+  String get contractNone => 'لا يوجد عقد بعد';
+
+  @override
+  String get contractSigned => 'العقود الموقّعة';
+
+  @override
+  String get contractOpenCopy => 'فتح النسخة الموقّعة';
+
+  @override
+  String contractCodeText(String email) {
+    return 'للتأكد من هويتك نرسل رمزًا من 6 أرقام إلى $email.';
+  }
+
+  @override
+  String get contractSendCode => 'إرسال الرمز';
+
+  @override
+  String get contractCode => 'الرمز';
+
+  @override
+  String get contractCodeAgain => 'إرسال رمز آخر';
+
+  @override
+  String get contractConfirm => 'تأكيد';
+
+  @override
+  String get contractName => 'اسمك الكامل';
+
+  @override
+  String get contractRole => 'صفتك في الشركة';
+
+  @override
+  String get contractRoleHint => 'مثل: المالك أو المدير.';
+
+  @override
+  String get contractSignature => 'توقيعك';
+
+  @override
+  String get contractSignHere => 'وقّع هنا بإصبعك.';
+
+  @override
+  String get contractRead => 'قرأت العقد وأوافق عليه';
+
+  @override
+  String get contractNameMissing => 'اكتب اسمك الكامل.';
+
+  @override
+  String get contractRoleMissing => 'اكتب صفتك.';
+
+  @override
+  String get contractAgreeMissing => 'ضع علامة هنا للموافقة.';
+
+  @override
+  String get contractSignatureMissing => 'ارسم توقيعك.';
+
+  @override
+  String get contractThanks => 'تم التوقيع. ستصلك نسخة على بريدك.';
+
+  @override
+  String get tmContracts => 'العقود';
+
+  @override
+  String get tmContractLate => 'متأخر';
+
+  @override
+  String get tmContractShown => 'في مهلة الأسبوع';
+
+  @override
+  String get tmContractNotShown => 'لم يره بعد';
+
+  @override
+  String get tmContractNone => 'بدون عقد بعد';
+
+  @override
+  String get tmContractSigned => 'وافق';
+
+  @override
+  String tmContractSignedOn(String date) {
+    return 'وُقّع في $date';
+  }
+
+  @override
+  String tmContractUntil(String date) {
+    return 'آخر موعد $date';
+  }
+
+  @override
+  String get allDetails => 'كل التفاصيل';
+
+  @override
   String get allSettings => 'كل الإعدادات';
 
   @override
@@ -5962,6 +6075,99 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get makeMainPhoto => 'اجعلها الصورة الرئيسية';
+
+  @override
+  String get moreNotLoaded => 'لم تُحمّل بقية التفاصيل. أعد المحاولة';
+
+  @override
+  String get waybillField => 'بوليصة الشحن (رقم أو رابط)';
+
+  @override
+  String get openWaybill => 'فتح بوليصة الشحن';
+
+  @override
+  String waybillLine(String waybill) {
+    return 'بوليصة الشحن: $waybill';
+  }
+
+  @override
+  String get paymentOverdue => 'لم يُدفع منذ أكثر من يوم';
+
+  @override
+  String refundOutsideText(String method) {
+    return 'دُفع خارج التطبيق ($method). أعد المبلغ بنفسك ثم سجّله هنا.';
+  }
+
+  @override
+  String refundThrough(String provider) {
+    return 'إعادته عبر $provider';
+  }
+
+  @override
+  String refundInPanel(String provider) {
+    return 'أعدته بالفعل من $provider';
+  }
+
+  @override
+  String get whyOptional => 'السبب (اختياري)';
+
+  @override
+  String get whyCustomerSees => 'يظهر للعميل.';
+
+  @override
+  String get openCourierJob => 'توصيلة المندوب';
+
+  @override
+  String get shipOnTheWay => 'في الطريق';
+
+  @override
+  String get shipBackToWaiting => 'إعادة إلى الانتظار';
+
+  @override
+  String get deliveredByApp => 'التوصيل عبر مندوبيك';
+
+  @override
+  String get deliveredByPlace => 'التوصيل من المتجر نفسه';
+
+  @override
+  String get decisionTitle => 'القرار';
+
+  @override
+  String get whoPaysForIt => 'من يتحمّل المبلغ';
+
+  @override
+  String get thePlace => 'المتجر';
+
+  @override
+  String get shareWithPlace => 'إظهار ملاحظتك للمتجر';
+
+  @override
+  String get openTheOrder => 'فتح الطلب';
+
+  @override
+  String freezesBetween(String from, String back) {
+    return 'يتجمّد في $from ويعود في $back';
+  }
+
+  @override
+  String memberFrom(String date) {
+    return 'من $date';
+  }
+
+  @override
+  String get schoolAnswer => 'ردّك';
+
+  @override
+  String get reportPeriod => 'الفترة';
+
+  @override
+  String get refuseNeedsNote => 'اكتب سبب الرفض.';
+
+  @override
+  String get noteNeededRefuse => 'مطلوبة عند الرفض فقط';
+
+  @override
+  String get roleTeacher => 'معلّم';
 
   @override
   String minutesAgo(int count) {
@@ -6813,6 +7019,20 @@ class AppLocalizationsAr extends AppLocalizations {
       few: 'ظهر $count مرات',
       two: 'ظهر مرتين',
       one: 'ظهر مرة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysInAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
     );
     return '$_temp0';
   }

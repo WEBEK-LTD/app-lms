@@ -113,6 +113,12 @@ abstract final class Paths {
   static const quickActions = '/prime-actions';
   static const vip = '/vip';
 
+  // 315 The contract with Yallapp, signing it, and when nothing else opens
+  // until it is signed.
+  static const contract = '/contract';
+  static const contractSign = '/contract/sign';
+  static const contractFirst = '/contract-first';
+
   /// 315 Every page of the dashboard, and one inside the app.
   static const allSettings = '/all-settings';
   static String sitePage(String path, String title) => Uri(
@@ -168,6 +174,8 @@ abstract final class TeamPaths {
       '/yallapp/publishing/${Uri.encodeComponent(id)}';
   static const alerts = '/yallapp/alerts';
   static const calls = '/yallapp/calls';
+  // 315 Who signed their contract and who didn't.
+  static const contracts = '/yallapp/contracts';
   // 315 Every page of the admin, and one inside the app.
   static const pages = '/yallapp/pages';
   static String page(String path, String title) => Uri(

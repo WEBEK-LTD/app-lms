@@ -5,6 +5,7 @@ import '../widgets/digits.dart';
 import 'api_exception.dart';
 import '../services/live_activity.dart';
 import 'content_models.dart';
+import 'contract_models.dart';
 import 'fake_gift_cards.dart';
 import 'models.dart';
 import 'shop_models.dart';
@@ -1237,6 +1238,14 @@ class FakeOwnerApi
 
   String? _businessId;
 
+  /// 315 Every app says it answers what it holds (`features.content`).
+  bool everyContent = false;
+
+  void turnContentOn() {
+    everyContent = true;
+    joinAs(TeamRole.owner);
+  }
+
   /// Makes the signed-in person a Manager or Staff with [areas]: the apps say
   /// so (`access`) and lose what the role doesn't allow, as the server does.
   void joinAs(TeamRole role, {List<String> areas = const []}) {
@@ -1288,7 +1297,7 @@ class FakeOwnerApi
             prime: a.features.prime && has('analytics'),
             vip: a.features.vip,
             siteOrders: a.features.siteOrders && has('orders'),
-            content: a.features.content && has('catalog'),
+            content: (a.features.content || everyContent) && has('catalog'),
           ),
           access: AppAccess(
             role: role,
@@ -2270,7 +2279,8 @@ class FakeOwnerApi
     }
     final number = shipment.trackingNumber?.trim() ?? '';
     final url = shipment.trackingUrl?.trim() ?? '';
-    if (number.isEmpty && url.isEmpty) {
+    final waybill = shipment.waybill?.trim() ?? '';
+    if (number.isEmpty && url.isEmpty && waybill.isEmpty) {
       throw const ApiException(
         code: 'invalid_shipment',
         message: 'Enter the tracking link, the tracking number or the waybill.',
@@ -2286,6 +2296,7 @@ class FakeOwnerApi
         carrier: shipment.carrier,
         trackingNumber: number.isEmpty ? null : number,
         trackingUrl: url.isEmpty ? null : url,
+        waybill: waybill.isEmpty ? null : waybill,
         shippedAt: DateTime.now(),
       ),
     );

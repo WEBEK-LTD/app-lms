@@ -229,6 +229,7 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen> {
                 label: Text(add),
               ),
         body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (_searching)
               Padding(
@@ -364,11 +365,13 @@ class _Filters extends StatelessWidget {
   Widget build(BuildContext context) {
     final at = filters.indexWhere((f) => f.value == selected);
     return FilterTabs(
-      labels: [context.l10n.filterAll, for (final f in filters) f.label],
-      counts: {
-        for (final (i, f) in filters.indexed)
-          if (f.count != null) i + 1: f.count!,
-      },
+      labels: [
+        context.l10n.filterAll,
+        for (final f in filters)
+          (f.count ?? 0) > 0
+              ? '${f.label} (${context.number(f.count!)})'
+              : f.label,
+      ],
       selected: at + 1,
       onSelected: (i) => onSelected(i == 0 ? null : filters[i - 1].value),
     );

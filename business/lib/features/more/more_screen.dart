@@ -281,6 +281,13 @@ class MoreScreen extends ConsumerWidget {
                 title: Text(l10n.planAndStorage),
                 subtitle: Text('${l10n.askOwner}. ${l10n.planOwnerOnly}'),
               ),
+            // 315 The contract with Yallapp, the owner's to read and sign.
+            if (me.role == TeamRole.owner)
+              tile(
+                AppIcons.contract,
+                l10n.contractTitle,
+                () => context.push(Paths.contract),
+              ),
             tile(
               AppIcons.bell,
               l10n.updatesTitle,

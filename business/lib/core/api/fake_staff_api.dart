@@ -763,6 +763,52 @@ class FakeStaffApi implements StaffApi {
     ];
   }
 
+  @override
+  Future<Paged<StaffContract>> contracts({int page = 1, String? state}) async {
+    await _call('contracts');
+    final all = [
+      StaffContract(
+        state: 'late',
+        name: 'Layla Haddad',
+        email: 'layla@example.com',
+        clientId: 'c-1',
+        dueAt: now.subtract(const Duration(days: 2)),
+      ),
+      StaffContract(
+        state: 'shown',
+        name: 'Karim Said',
+        email: 'karim@example.com',
+        clientId: 'c-2',
+        dueAt: now.add(const Duration(days: 4)),
+      ),
+      const StaffContract(
+        state: 'no_contract',
+        name: 'Mina Adel',
+        email: 'mina@example.com',
+        clientId: 'c-3',
+      ),
+      StaffContract(
+        state: 'signed',
+        name: 'Hana Omar',
+        email: 'hana@example.com',
+        clientId: 'c-4',
+        signedAt: now.subtract(const Duration(days: 9)),
+      ),
+    ];
+    final items = [
+      for (final c in all)
+        if (state == null || c.state == state) c,
+    ];
+    return Paged(
+      items: items,
+      total: items.length,
+      counts: {
+        for (final s in StaffContract.states)
+          s: all.where((c) => c.state == s).length,
+      },
+    );
+  }
+
   /// The admin's pages opened, by their address.
   final openedPages = <String>[];
 

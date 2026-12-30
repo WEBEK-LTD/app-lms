@@ -152,10 +152,10 @@ class DetailPanesState extends State<DetailPanes> {
     setState(() => _detail = null);
   }
 
-  @override
-  void dispose() {
+  /// The entry shown was changed: its list reads again, the entry stays.
+  void changed() {
     _left?.complete();
-    super.dispose();
+    _left = null;
   }
 
   @override
@@ -175,6 +175,10 @@ Future<void> openDetail(BuildContext context, String location) async {
   final beside = DetailPanes.of(context)?.open(location);
   await (beside ?? context.push<void>(location));
 }
+
+/// An entry was changed on its own page: a list beside it reads again (one
+/// under it does when it is left).
+void detailChanged(BuildContext context) => DetailPanes.of(context)?.changed();
 
 /// Leaves an entry that is gone: beside its list, or a screen of its own.
 void leaveDetail(BuildContext context) {

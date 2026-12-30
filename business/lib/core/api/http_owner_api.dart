@@ -7,6 +7,7 @@ import '../auth/token_manager.dart';
 import '../widgets/digits.dart';
 import 'api_exception.dart';
 import 'content_models.dart';
+import 'contract_models.dart';
 import 'json.dart';
 import '../services/live_activity.dart';
 import 'models.dart';
@@ -1520,6 +1521,21 @@ class HttpOwnerApi implements OwnerApi {
         }),
         'id',
       );
+
+  @override
+  Future<ContractState> contract() async =>
+      ContractState.fromJson(await _get('/contract'));
+
+  @override
+  Future<void> sendContractCode() => _post('/contract/code');
+
+  @override
+  Future<String> checkContractCode(String code) async =>
+      str(await _post('/contract/verify', {'code': code}), 'proof');
+
+  @override
+  Future<ContractState> signContract(ContractSignature signature) async =>
+      ContractState.fromJson(await _post('/contract/sign', signature.toJson()));
 
   @override
   Future<List<WebPageGroup>> webPages(String appId) async =>
