@@ -10,6 +10,7 @@ import 'json.dart';
 import '../services/live_activity.dart';
 import 'models.dart';
 import 'owner_api.dart';
+import 'realty_models.dart';
 import 'shop_models.dart';
 import 'staff_models.dart';
 
@@ -1283,6 +1284,126 @@ class HttpOwnerApi implements OwnerApi {
     await _get('${_app(appId)}/drivers', query: {'ride_id': rideId}),
     'items',
     Driver.fromJson,
+  );
+
+  // 310 A real estate office's agents.
+
+  String _realty(String appId, String path) => '${_app(appId)}/realty/$path';
+
+  Future<RealtyClientDetail> _realtyPost(
+    String appId,
+    String path,
+    Json body,
+  ) async =>
+      RealtyClientDetail.fromJson(await _post(_realty(appId, path), body));
+
+  @override
+  Future<RealtyDay> realtyDay(String appId) async =>
+      RealtyDay.fromJson(await _get(_realty(appId, 'day')));
+
+  @override
+  Future<Paged<RealtyClient>> realtyClients(
+    String appId, {
+    String stage = 'open',
+    String? query,
+    int page = 1,
+  }) async => Paged.fromJson(
+    await _get(
+      _realty(appId, 'clients'),
+      query: _listQuery('stage', stage, query, page),
+    ),
+    RealtyClient.fromJson,
+  );
+
+  @override
+  Future<RealtyClientDetail> realtyClient(String appId, String id) async =>
+      RealtyClientDetail.fromJson(
+        await _get(_realty(appId, 'clients/${_id(id)}')),
+      );
+
+  @override
+  Future<RealtyClientDetail> addRealtyClient(
+    String appId, {
+    required String name,
+    required String phone,
+    required String source,
+    String? note,
+  }) => _realtyPost(
+    appId,
+    'clients',
+    _withNote({
+      'name': name,
+      'phone': latinDigits(phone),
+      'source': source,
+    }, note),
+  );
+
+  @override
+  Future<RealtyClientDetail> logRealtyContact(
+    String appId,
+    String id, {
+    required String kind,
+    String? result,
+    String? text,
+    DateTime? nextAt,
+  }) => _realtyPost(appId, 'clients/${_id(id)}/contact', {
+    'kind': kind,
+    'result': ?result,
+    if (text != null && text.trim().isNotEmpty) 'text': text.trim(),
+    if (nextAt != null) 'next_at': nextAt.toUtc().toIso8601String(),
+  });
+
+  @override
+  Future<RealtyClientDetail> moveRealtyClient(
+    String appId,
+    String id,
+    String stage, {
+    String? reason,
+  }) => _realtyPost(appId, 'clients/${_id(id)}/stage', {
+    'stage': stage,
+    if (reason != null && reason.trim().isNotEmpty) 'reason': reason.trim(),
+  });
+
+  @override
+  Future<RealtyClientDetail> chooseRealtyUnit(
+    String appId,
+    String id,
+    String? unitId,
+  ) => _realtyPost(appId, 'clients/${_id(id)}/unit', {
+    'unit_id': unitId == null ? null : wireId(unitId),
+  });
+
+  @override
+  Future<RealtyClientDetail> giveRealtyClient(
+    String appId,
+    String id,
+    String agentId,
+  ) => _realtyPost(appId, 'clients/${_id(id)}/agent', {'agent_id': agentId});
+
+  @override
+  Future<RealtyClientDetail> addRealtyVisit(
+    String appId,
+    String id, {
+    required DateTime at,
+    required RealtyPlace place,
+    String? note,
+  }) => _realtyPost(
+    appId,
+    'clients/${_id(id)}/visits',
+    _withNote({
+      'at': at.toUtc().toIso8601String(),
+      'unit_id': place.unitId,
+      'project_id': place.projectId,
+    }, note),
+  );
+
+  @override
+  Future<RealtyVisit> answerRealtyVisit(
+    String appId,
+    String id,
+    String status,
+  ) async => RealtyVisit.fromJson(
+    await _post(_realty(appId, 'visits/${_id(id)}/status'), {'status': status}),
   );
 
   // 125 The marketplace.

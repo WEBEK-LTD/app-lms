@@ -5872,6 +5872,216 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get realtyClients => 'Kunden';
+
+  @override
+  String get realtyNewToday => 'Neue Kunden heute';
+
+  @override
+  String get realtyDay => 'Heute';
+
+  @override
+  String get realtyAll => 'Alle Kunden';
+
+  @override
+  String get realtyLate => 'Noch nicht angerufen';
+
+  @override
+  String get realtyVisits => 'Besichtigungen';
+
+  @override
+  String get realtyDue => 'Heute zu kontaktieren';
+
+  @override
+  String get realtyNothing => 'Nichts wartet auf Sie';
+
+  @override
+  String get realtyNothingText =>
+      'Neue Kunden, Besichtigungen und heutige Anrufe erscheinen hier.';
+
+  @override
+  String get realtyNoClients => 'Hier sind keine Kunden';
+
+  @override
+  String get realtyOpen => 'Offen';
+
+  @override
+  String get realtyStageNew => 'Neu';
+
+  @override
+  String get realtyStageContacted => 'Kontaktiert';
+
+  @override
+  String get realtyStageViewing => 'Besichtigung';
+
+  @override
+  String get realtyStageNegotiation => 'Verhandlung';
+
+  @override
+  String get realtyStageWon => 'Verkauft';
+
+  @override
+  String get realtyStageLost => 'Verloren';
+
+  @override
+  String get realtyAdd => 'Kunde hinzufügen';
+
+  @override
+  String get realtyName => 'Name';
+
+  @override
+  String get realtyPhone => 'Telefon';
+
+  @override
+  String get realtyFrom => 'Woher sie kommen';
+
+  @override
+  String get realtyFromPhone => 'Anruf';
+
+  @override
+  String get realtyFromWalkIn => 'Kam ins Büro';
+
+  @override
+  String get realtyFromReferral => 'Empfehlung';
+
+  @override
+  String get realtyFromAd => 'Anzeige';
+
+  @override
+  String get realtyFromOther => 'Andere';
+
+  @override
+  String get realtyAsks => 'Was sie suchen';
+
+  @override
+  String realtyAdded(String name) {
+    return '$name wurde hinzugefügt';
+  }
+
+  @override
+  String get realtySaid => 'Was passiert ist';
+
+  @override
+  String get realtyHow => 'Wie lief es?';
+
+  @override
+  String get realtyInterested => 'Interessiert';
+
+  @override
+  String get realtyThinking => 'Überlegt noch';
+
+  @override
+  String get realtyNoAnswer => 'Keine Antwort';
+
+  @override
+  String get realtyNotInterested => 'Kein Interesse';
+
+  @override
+  String get realtyWhatSaid => 'Was gesagt wurde';
+
+  @override
+  String get realtyNext => 'Nächster Kontakt';
+
+  @override
+  String get realtyInHour => 'In einer Stunde';
+
+  @override
+  String get realtyTomorrow => 'Morgen';
+
+  @override
+  String get realtyIn3Days => 'In 3 Tagen';
+
+  @override
+  String get realtyInWeek => 'In einer Woche';
+
+  @override
+  String get realtyPickTime => 'Andere Zeit';
+
+  @override
+  String get realtyKept => 'Im Verlauf gespeichert';
+
+  @override
+  String realtyMoved(String name, String stage) {
+    return '$name: $stage';
+  }
+
+  @override
+  String realtyWonTitle(String name) {
+    return 'Hat $name gekauft?';
+  }
+
+  @override
+  String get realtyWonText => 'Die Einheit wird als verkauft markiert.';
+
+  @override
+  String realtyLostTitle(String name) {
+    return 'Macht $name nicht weiter?';
+  }
+
+  @override
+  String get realtyLostWhy => 'Warum? (optional)';
+
+  @override
+  String get realtyTheirUnit => 'Ihre Einheit';
+
+  @override
+  String get realtyDropUnit => 'Andere wählen';
+
+  @override
+  String get realtySuits => 'Passende Einheiten';
+
+  @override
+  String get realtyPick => 'Wählen';
+
+  @override
+  String get realtyOver => 'etwas über dem Budget';
+
+  @override
+  String get realtyAddVisit => 'Besichtigung hinzufügen';
+
+  @override
+  String get realtyVisitWhat => 'Was besichtigt wird';
+
+  @override
+  String get realtyVisitWhen => 'Wann';
+
+  @override
+  String get realtyVisitSave => 'Besichtigung bestätigen';
+
+  @override
+  String get realtyVisitSaved => 'Die Besichtigung ist bestätigt';
+
+  @override
+  String get realtyConfirm => 'Bestätigen';
+
+  @override
+  String get realtyCame => 'War da';
+
+  @override
+  String get realtyMissed => 'Kam nicht';
+
+  @override
+  String get realtyCancelVisit => 'Besichtigung absagen';
+
+  @override
+  String get realtyCancelVisitText => 'Der Kunde wird in der App informiert.';
+
+  @override
+  String get realtyWish => 'Was sie suchen';
+
+  @override
+  String get realtyContracts => 'Verträge';
+
+  @override
+  String get realtyAgent => 'Betreut von';
+
+  @override
+  String get realtyGive => 'An jemand anderen geben';
+
+  @override
+  String get realtyNote => 'Notiz schreiben';
+
+  @override
   String minutesAgo(int count) {
     return 'vor $count Min.';
   }
@@ -6529,6 +6739,39 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$count-mal gesehen',
       one: '$count-mal gesehen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kunden noch nicht angerufen',
+      one: '$count Kunde noch nicht angerufen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyVisits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Besichtigungen warten auf Ihre Antwort',
+      one: '$count Besichtigung wartet auf Ihre Antwort',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kunden heute zu kontaktieren',
+      one: '$count Kunde heute zu kontaktieren',
     );
     return '$_temp0';
   }

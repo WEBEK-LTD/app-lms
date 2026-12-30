@@ -1,4 +1,5 @@
 import { utcToLocal, localToUtc } from "../bookings/time";
+import type { RealtyStore } from "./store";
 import type { RealtyContract, RealtyLeadCount, RealtySource, RealtyViewing } from "./types";
 
 /** 310 The office's reports: a time, where its clients came from, and what each of the team did in it. */
@@ -63,4 +64,18 @@ export function reportOf(counts: RealtyLeadCount[], contracts: Pick<RealtyContra
   const lines = [...agents.values()].sort((a, b) => b.soldCents - a.soldCents || b.won - a.won || b.clients - a.clients);
   const sum = (key: Exclude<keyof AgentLine, "agentId">) => lines.reduce((n, l) => n + l[key], 0);
   return { clients: sum("clients"), won: sum("won"), visits: done.length, contracts: contracts.length, soldCents: sum("soldCents"), commissionCents: sum("commissionCents"), sources: [...sources.values()].sort((a, b) => b.clients - a.clients), agents: lines };
+}
+
+/** The office's report of a time, and the signed contracts whose commission is still to pay. The dashboard and the phone read the same. */
+export async function readReport(store: RealtyStore, appId: string, period: RealtyPeriod, now: Date, timeZone: string): Promise<{ report: Report; owed: RealtyContract[] }> {
+  const { from, to } = periodOf(period, now, timeZone);
+  const [counts, contracts, signed, visits] = await Promise.all([
+    store.leadCounts(appId, from, to),
+    store.listContracts({ appId, status: "signed", signedFrom: from, signedTo: to }),
+    store.listContracts({ appId, status: "signed" }),
+    store.listViewings({ appId, statuses: ["done"], from, to, limit: 5000 }),
+  ]);
+  const agents = new Map((await Promise.all([...new Set(visits.map((v) => v.leadId))].map((id) => store.getLead(appId, id)))).flatMap((l) => (l ? [[l.id, l.agentId] as const] : [])));
+  const report = reportOf(counts, contracts, visits.map((viewing) => ({ viewing, agentId: agents.get(viewing.leadId) ?? null })));
+  return { report, owed: signed.filter((c) => c.commissionCents > 0 && c.commissionPaidAt === null) };
 }

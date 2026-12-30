@@ -254,6 +254,8 @@ export const APP_AREA_PERMISSION: Record<keyof AppAreas, TeamPermission> = {
   rides: "orders",
   market: "orders",
   school: "settings",
+  // 310 A real estate company's clients, as in the dashboard: only their own for someone without its settings.
+  realty: "messages",
   prime: "analytics",
 };
 

@@ -1,11 +1,11 @@
 import "server-only";
 import { redirect } from "next/navigation";
 import { appZone } from "../analytics/zone";
-import { memberAccess } from "../team/service";
-import { teamCan, type TeamPermission } from "../team/permissions";
+import type { TeamPermission } from "../team/permissions";
 import { clientFor, contextCan, mayUseDashboard, requireClient, type ClientContext } from "../auth/session";
 import { getStore } from "../data";
-import type { App, User } from "../data/types";
+import type { App } from "../data/types";
+import { peopleOf } from "./people";
 import { startingSettings } from "./settings";
 import { getRealtyStore } from "./store/server";
 import type { RealtyLead } from "./types";
@@ -51,8 +51,4 @@ export async function settingsOf(app: Pick<App, "id" | "catalogSettings" | "time
 }
 
 /** Everyone who can work on the app's clients: the owner, then the team, by name. */
-export async function realtyPeople(context: ClientContext & { app: App }): Promise<Pick<User, "id" | "name">[]> {
-  const team = await (await getStore()).listTeamMembers(context.client.id);
-  const members = team.filter(({ member, user }) => user.id !== context.user.id && teamCan(memberAccess(member), "messages", context.app.id)).map(({ user }) => ({ id: user.id, name: user.name }));
-  return [{ id: context.user.id, name: context.user.name }, ...members.sort((a, b) => a.name.localeCompare(b.name))];
-}
+export const realtyPeople = async (context: ClientContext & { app: App }) => peopleOf(await getStore(), context.app, context.user);

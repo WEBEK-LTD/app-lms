@@ -5816,6 +5816,216 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get realtyClients => 'العملاء';
+
+  @override
+  String get realtyNewToday => 'عملاء جداد النهارده';
+
+  @override
+  String get realtyDay => 'النهارده';
+
+  @override
+  String get realtyAll => 'كل العملاء';
+
+  @override
+  String get realtyLate => 'لسه محدش كلمهم';
+
+  @override
+  String get realtyVisits => 'المعاينات';
+
+  @override
+  String get realtyDue => 'متابعة النهارده';
+
+  @override
+  String get realtyNothing => 'مفيش حاجة مستنياك';
+
+  @override
+  String get realtyNothingText =>
+      'العملاء الجداد والمعاينات واللي معاد مكالمتهم النهارده بيظهروا هنا.';
+
+  @override
+  String get realtyNoClients => 'مفيش عملاء هنا';
+
+  @override
+  String get realtyOpen => 'الحاليين';
+
+  @override
+  String get realtyStageNew => 'جديد';
+
+  @override
+  String get realtyStageContacted => 'اتكلمنا';
+
+  @override
+  String get realtyStageViewing => 'معاينة';
+
+  @override
+  String get realtyStageNegotiation => 'تفاوض';
+
+  @override
+  String get realtyStageWon => 'تم البيع';
+
+  @override
+  String get realtyStageLost => 'مكملش';
+
+  @override
+  String get realtyAdd => 'ضيف عميل';
+
+  @override
+  String get realtyName => 'الاسم';
+
+  @override
+  String get realtyPhone => 'الموبايل';
+
+  @override
+  String get realtyFrom => 'جه منين';
+
+  @override
+  String get realtyFromPhone => 'مكالمة';
+
+  @override
+  String get realtyFromWalkIn => 'جه المكتب';
+
+  @override
+  String get realtyFromReferral => 'ترشيح';
+
+  @override
+  String get realtyFromAd => 'إعلان';
+
+  @override
+  String get realtyFromOther => 'حاجة تانية';
+
+  @override
+  String get realtyAsks => 'عايز إيه';
+
+  @override
+  String realtyAdded(String name) {
+    return 'اتضاف $name';
+  }
+
+  @override
+  String get realtySaid => 'حصل إيه';
+
+  @override
+  String get realtyHow => 'رده إيه؟';
+
+  @override
+  String get realtyInterested => 'مهتم';
+
+  @override
+  String get realtyThinking => 'بيفكر';
+
+  @override
+  String get realtyNoAnswer => 'مردش';
+
+  @override
+  String get realtyNotInterested => 'مش مهتم';
+
+  @override
+  String get realtyWhatSaid => 'اتقال إيه';
+
+  @override
+  String get realtyNext => 'تكلمه تاني إمتى';
+
+  @override
+  String get realtyInHour => 'بعد ساعة';
+
+  @override
+  String get realtyTomorrow => 'بكرة';
+
+  @override
+  String get realtyIn3Days => 'بعد 3 أيام';
+
+  @override
+  String get realtyInWeek => 'بعد أسبوع';
+
+  @override
+  String get realtyPickTime => 'معاد تاني';
+
+  @override
+  String get realtyKept => 'اتحفظ في سجله';
+
+  @override
+  String realtyMoved(String name, String stage) {
+    return '$name: $stage';
+  }
+
+  @override
+  String realtyWonTitle(String name) {
+    return '$name اشترى؟';
+  }
+
+  @override
+  String get realtyWonText => 'وحدته هتتسجل مباعة.';
+
+  @override
+  String realtyLostTitle(String name) {
+    return '$name مش هيكمل؟';
+  }
+
+  @override
+  String get realtyLostWhy => 'ليه؟ (اختياري)';
+
+  @override
+  String get realtyTheirUnit => 'وحدته';
+
+  @override
+  String get realtyDropUnit => 'اختار غيرها';
+
+  @override
+  String get realtySuits => 'وحدات تناسبه';
+
+  @override
+  String get realtyPick => 'اختارها';
+
+  @override
+  String get realtyOver => 'أعلى من الميزانية شوية';
+
+  @override
+  String get realtyAddVisit => 'ضيف معاينة';
+
+  @override
+  String get realtyVisitWhat => 'هيعاين إيه';
+
+  @override
+  String get realtyVisitWhen => 'إمتى';
+
+  @override
+  String get realtyVisitSave => 'أكّد المعاينة';
+
+  @override
+  String get realtyVisitSaved => 'اتأكدت المعاينة';
+
+  @override
+  String get realtyConfirm => 'أكّد';
+
+  @override
+  String get realtyCame => 'جه';
+
+  @override
+  String get realtyMissed => 'مجاش';
+
+  @override
+  String get realtyCancelVisit => 'الغي المعاينة';
+
+  @override
+  String get realtyCancelVisitText => 'العميل هيوصله إشعار في التطبيق.';
+
+  @override
+  String get realtyWish => 'بيدوّر على إيه';
+
+  @override
+  String get realtyContracts => 'العقود';
+
+  @override
+  String get realtyAgent => 'متابعة';
+
+  @override
+  String get realtyGive => 'اديه لحد تاني';
+
+  @override
+  String get realtyNote => 'اكتب ملاحظة';
+
+  @override
   String minutesAgo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -6665,6 +6875,48 @@ class AppLocalizationsAr extends AppLocalizations {
       few: 'ظهر $count مرات',
       two: 'ظهر مرتين',
       one: 'ظهر مرة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عميل لسه محدش كلمهم',
+      many: '$count عميل لسه محدش كلمهم',
+      few: '$count عملاء لسه محدش كلمهم',
+      two: 'عميلين لسه محدش كلمهم',
+      one: 'عميل واحد لسه محدش كلمه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyVisits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count معاينة مستنية ردك',
+      many: '$count معاينة مستنية ردك',
+      few: '$count معاينات مستنية ردك',
+      two: 'معاينتين مستنيين ردك',
+      one: 'معاينة واحدة مستنية ردك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عميل معاد متابعتهم النهارده',
+      many: '$count عميل معاد متابعتهم النهارده',
+      few: '$count عملاء معاد متابعتهم النهارده',
+      two: 'عميلين معاد متابعتهم النهارده',
+      one: 'عميل واحد معاد متابعته النهارده',
     );
     return '$_temp0';
   }

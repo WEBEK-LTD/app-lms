@@ -57,6 +57,8 @@ import '../../features/prime/insights_screen.dart';
 import '../../features/prime/look_screen.dart';
 import '../../features/prime/prime_more.dart';
 import '../../features/prime/prime_locked_screen.dart';
+import '../../features/realty/client_screen.dart';
+import '../../features/realty/clients_screen.dart';
 import '../../features/rides/ride_screen.dart';
 import '../../features/rides/rides_screen.dart';
 import '../../features/school/school_review_screen.dart';
@@ -316,6 +318,18 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: ':id',
                 parentNavigatorKey: rootNavigatorKey,
                 builder: (_, s) => RideScreen(rideId: s.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: Paths.realty,
+            builder: (_, _) => const RealtyClientsScreen(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                parentNavigatorKey: rootNavigatorKey,
+                builder: (_, s) =>
+                    RealtyClientScreen(clientId: s.pathParameters['id']!),
               ),
             ],
           ),

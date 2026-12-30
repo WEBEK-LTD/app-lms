@@ -97,6 +97,12 @@ class MoreScreen extends ConsumerWidget {
         ),
       if (f.rides && !inTabs.contains(Paths.rides))
         tile(AppIcons.rides, l10n.ridesTitle, () => context.go(Paths.rides)),
+      if (f.realty && !inTabs.contains(Paths.realty))
+        tile(
+          AppIcons.users,
+          l10n.realtyClients,
+          () => context.go(Paths.realty),
+        ),
       if (f.rides)
         tile(
           AppIcons.drivers,

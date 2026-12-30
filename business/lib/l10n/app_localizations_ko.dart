@@ -5737,6 +5737,215 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get realtyClients => '고객';
+
+  @override
+  String get realtyNewToday => '오늘 새 고객';
+
+  @override
+  String get realtyDay => '오늘';
+
+  @override
+  String get realtyAll => '모든 고객';
+
+  @override
+  String get realtyLate => '아직 연락 안 함';
+
+  @override
+  String get realtyVisits => '방문';
+
+  @override
+  String get realtyDue => '오늘 연락할 고객';
+
+  @override
+  String get realtyNothing => '기다리는 일이 없습니다';
+
+  @override
+  String get realtyNothingText => '새 고객, 방문, 오늘 걸 전화가 여기에 표시됩니다.';
+
+  @override
+  String get realtyNoClients => '고객이 없습니다';
+
+  @override
+  String get realtyOpen => '진행 중';
+
+  @override
+  String get realtyStageNew => '신규';
+
+  @override
+  String get realtyStageContacted => '연락함';
+
+  @override
+  String get realtyStageViewing => '방문';
+
+  @override
+  String get realtyStageNegotiation => '협상';
+
+  @override
+  String get realtyStageWon => '판매됨';
+
+  @override
+  String get realtyStageLost => '놓침';
+
+  @override
+  String get realtyAdd => '고객 추가';
+
+  @override
+  String get realtyName => '이름';
+
+  @override
+  String get realtyPhone => '전화번호';
+
+  @override
+  String get realtyFrom => '유입 경로';
+
+  @override
+  String get realtyFromPhone => '전화';
+
+  @override
+  String get realtyFromWalkIn => '사무실 방문';
+
+  @override
+  String get realtyFromReferral => '소개';
+
+  @override
+  String get realtyFromAd => '광고';
+
+  @override
+  String get realtyFromOther => '기타';
+
+  @override
+  String get realtyAsks => '원하는 것';
+
+  @override
+  String realtyAdded(String name) {
+    return '$name 추가됨';
+  }
+
+  @override
+  String get realtySaid => '있었던 일';
+
+  @override
+  String get realtyHow => '어땠나요?';
+
+  @override
+  String get realtyInterested => '관심 있음';
+
+  @override
+  String get realtyThinking => '고민 중';
+
+  @override
+  String get realtyNoAnswer => '응답 없음';
+
+  @override
+  String get realtyNotInterested => '관심 없음';
+
+  @override
+  String get realtyWhatSaid => '나눈 이야기';
+
+  @override
+  String get realtyNext => '다음 연락';
+
+  @override
+  String get realtyInHour => '1시간 후';
+
+  @override
+  String get realtyTomorrow => '내일';
+
+  @override
+  String get realtyIn3Days => '3일 후';
+
+  @override
+  String get realtyInWeek => '1주 후';
+
+  @override
+  String get realtyPickTime => '다른 시간';
+
+  @override
+  String get realtyKept => '기록에 저장됨';
+
+  @override
+  String realtyMoved(String name, String stage) {
+    return '$name: $stage';
+  }
+
+  @override
+  String realtyWonTitle(String name) {
+    return '$name 님이 구매했나요?';
+  }
+
+  @override
+  String get realtyWonText => '해당 세대가 판매됨으로 표시됩니다.';
+
+  @override
+  String realtyLostTitle(String name) {
+    return '$name 님은 진행하지 않나요?';
+  }
+
+  @override
+  String get realtyLostWhy => '이유 (선택)';
+
+  @override
+  String get realtyTheirUnit => '선택한 세대';
+
+  @override
+  String get realtyDropUnit => '다른 세대 선택';
+
+  @override
+  String get realtySuits => '맞는 세대';
+
+  @override
+  String get realtyPick => '선택';
+
+  @override
+  String get realtyOver => '예산보다 조금 높음';
+
+  @override
+  String get realtyAddVisit => '방문 추가';
+
+  @override
+  String get realtyVisitWhat => '방문할 곳';
+
+  @override
+  String get realtyVisitWhen => '언제';
+
+  @override
+  String get realtyVisitSave => '방문 확정';
+
+  @override
+  String get realtyVisitSaved => '방문이 확정되었습니다';
+
+  @override
+  String get realtyConfirm => '확정';
+
+  @override
+  String get realtyCame => '방문함';
+
+  @override
+  String get realtyMissed => '안 옴';
+
+  @override
+  String get realtyCancelVisit => '방문 취소';
+
+  @override
+  String get realtyCancelVisitText => '고객에게 앱으로 알립니다.';
+
+  @override
+  String get realtyWish => '찾는 조건';
+
+  @override
+  String get realtyContracts => '계약';
+
+  @override
+  String get realtyAgent => '담당자';
+
+  @override
+  String get realtyGive => '다른 사람에게 넘기기';
+
+  @override
+  String get realtyNote => '메모 쓰기';
+
+  @override
   String minutesAgo(int count) {
     return '$count분 전';
   }
@@ -6335,6 +6544,36 @@ class AppLocalizationsKo extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count번 확인됨',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '아직 연락하지 않은 고객 $count명',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyVisits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '답변을 기다리는 방문 $count건',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '오늘 연락할 고객 $count명',
     );
     return '$_temp0';
   }

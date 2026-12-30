@@ -18,8 +18,8 @@ class NavTab {
 }
 
 /// 59 The app's main tool, the second tab: what its owner does most. 125 A
-/// Studio app's engine first: food orders, the marketplace, rides, a
-/// school, then shipments.
+/// Studio app's engine first: food orders, the marketplace, rides, 310 an
+/// office's clients, a school, then shipments.
 NavTab? workTab(BuildContext context, AppSummary app) {
   final l10n = context.l10n;
   final f = app.features;
@@ -28,6 +28,9 @@ NavTab? workTab(BuildContext context, AppSummary app) {
   }
   if (f.market) return NavTab(Paths.market, AppIcons.store, l10n.marketTab);
   if (f.rides) return NavTab(Paths.rides, AppIcons.rides, l10n.ridesTitle);
+  if (f.realty) {
+    return NavTab(Paths.realty, AppIcons.users, l10n.realtyClients);
+  }
   if (f.school) return NavTab(Paths.school, AppIcons.school, l10n.schoolTitle);
   if (f.shipments) {
     return NavTab(Paths.shipments, AppIcons.shipments, l10n.shipmentsTitle);

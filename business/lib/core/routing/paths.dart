@@ -74,6 +74,7 @@ abstract final class Paths {
   static const foodOrders = '/food-orders';
   static const shipments = '/shipments';
   static const rides = '/rides';
+  static const realty = '/clients';
   static const market = '/market';
   static const school = '/school';
 
@@ -88,6 +89,8 @@ abstract final class Paths {
   static const couriers = '/couriers';
   static String ride(String id) => '/rides/${Uri.encodeComponent(id)}';
   static const drivers = '/drivers';
+  static String realtyClient(String id) =>
+      '/clients/${Uri.encodeComponent(id)}';
   static String marketTab(String tab) => '/market?tab=$tab';
   static String marketOrder(String id) =>
       '/market/orders/${Uri.encodeComponent(id)}';
@@ -167,6 +170,7 @@ const tabRoots = {
   Paths.foodOrders,
   Paths.shipments,
   Paths.rides,
+  Paths.realty,
   Paths.market,
   Paths.school,
   Paths.notifyTab,

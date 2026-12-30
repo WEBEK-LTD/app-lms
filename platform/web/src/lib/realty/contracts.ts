@@ -1,3 +1,5 @@
+import { addDays } from "../bookings/time";
+import type { RealtyStore } from "./store";
 import type { RealtyInstalmentInput, RealtyPlanMonths } from "./types";
 
 /** 310 "C-0007". */
@@ -44,4 +46,17 @@ export function paymentsState(payments: { dueOn: string; amountCents: number; pa
   const sum = (list: { amountCents: number }[]) => list.reduce((n, p) => n + p.amountCents, 0);
   const late = open.filter((p) => p.dueOn < today);
   return { paidCents: sum(payments.filter((p) => p.paidAt !== null)), leftCents: sum(open), lateCents: sum(late), late: late.length, next: open[0] ? { dueOn: open[0].dueOn, amountCents: open[0].amountCents } : null };
+}
+
+/** Payments shown: late ones, and those of the next days. */
+export const AHEAD_DAYS = 30;
+
+/** Contracts (one team member's, or everyone's) and the money due on them. Someone who sees only their own hears only of theirs. */
+export async function readContracts(store: RealtyStore, appId: string, agentId: string | undefined, today: string) {
+  const [all, due] = await Promise.all([store.listContracts({ appId, agentId }), store.listInstalments({ appId, open: true, dueBy: addDays(today, AHEAD_DAYS), limit: 500 })]);
+  const of = new Map(all.map((c) => [c.id, c]));
+  const payments = due.filter((p) => of.has(p.contractId));
+  const sum = (list: { amountCents: number }[]) => list.reduce((n, p) => n + p.amountCents, 0);
+  const lateCents = sum(payments.filter((p) => p.dueOn < today));
+  return { all, of, payments, lateCents, soonCents: sum(payments) - lateCents };
 }

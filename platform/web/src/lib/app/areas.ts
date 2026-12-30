@@ -45,6 +45,8 @@ export interface AppAreas {
   market: boolean;
   /** 125 A school's day and what waits for its administration. */
   school: boolean;
+  /** 310 A real estate company's clients: the agent's day, what was said and the visits. */
+  realty: boolean;
   /** 125 Prime: the app's plan is a Studio plan. It needs the license, so `appAreas` leaves it false and the Owner API sets it (lib/owner/sales.ts `appScope`). */
   prime: boolean;
 }
@@ -116,6 +118,7 @@ export function appAreas(app: Pick<App, "connector" | "backend" | "vertical" | "
     rides: kind === "rides",
     market: kind === "restaurants" && app.vertical === "marketplace",
     school: kind === "school",
+    realty: kind === "realty",
     prime: false,
   };
 }

@@ -8,11 +8,11 @@ import type { DashKey } from "@/i18n/dashboard";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { maySee, realtyPage, realtyPeople, settingsOf } from "@/lib/realty/access";
 import { hasWish, matchUnits } from "@/lib/realty/match";
-import { priceField, realtyMoney, unitSize } from "@/lib/realty/pricing";
+import { priceField, realtyMoney } from "@/lib/realty/pricing";
 import { getRealtyStore } from "@/lib/realty/store/server";
 import type { RealtyEvent, RealtyEventKind, RealtyUnit } from "@/lib/realty/types";
 import { Card, NotRealty, RealtyPage } from "../../parts";
-import { ago, dayAndTime, leadWhen } from "../words";
+import { ago, dayAndTime, eventLine, leadWhen, unitLine, visitPlaces } from "@/lib/realty/words";
 import { AddVisit, VisitAnswers } from "../../visits/work";
 import { AgentPicker, ClientDetails, ContactForm, Stages, TakeUnit } from "./work";
 
@@ -49,22 +49,9 @@ export default async function RealtyClientPage({ params, searchParams }: { param
   const nameOf = new Map(people.map((p) => [p.id, p.name]));
   const projectOf = new Map(projects.map((p) => [p.id, p.name]));
   const { when, late } = leadWhen(text, lead, settings, now);
-  const unitLine = (u: RealtyUnit) => {
-    const size = unitSize(u, models.find((m) => m.id === u.modelId));
-    return [u.projectId === null ? u.title : projectOf.get(u.projectId), size.area ? t(`realty.area_${settings.areaUnit}`, { area: size.area }) : null, size.bedrooms !== null ? t("realty.bedroomsN", { count: size.bedrooms }) : null, u.floor !== null ? t("realty.floorN", { floor: u.floor }) : null].filter(Boolean).join(" · ");
-  };
-  const said = (e: RealtyEvent): string => {
-    const { data } = e;
-    if (e.kind === "stage") return t("realty.ev_stage", { stage: t(`realty.stage_${data.to ?? "new"}` as DashKey) });
-    if (e.kind === "assigned") return data.agentId ? t("realty.ev_assigned", { name: nameOf.get(data.agentId) ?? t("realty.someone") }) : t("realty.ev_unassigned");
-    if (e.kind === "unit") return data.unitId ? t("realty.ev_unit", { code: data.unit ?? "" }) : t("realty.ev_noUnit");
-    if (e.kind === "viewing" && data.viewing) return t(`realty.ev_viewing_${data.viewing.status}`, { what: data.unit ?? "", when: dayAndTime(text, new Date(data.viewing.at), now, settings.timeZone) });
-    if (e.kind === "contract" && data.contract) return t(`realty.ev_contract_${data.contract.status}`, { number: data.contract.number, unit: data.unit ?? "" });
-    if (e.kind === "created" || e.kind === "asked") return t(`realty.ev_${e.kind}`, { source: t(`realty.source_${data.source ?? "other"}` as DashKey) });
-    const what = t(`realty.ev_${e.kind}` as DashKey);
-    return data.result ? `${what}: ${t(`realty.result_${data.result}` as DashKey)}` : what;
-  };
-  const places = [...(unit ? [{ value: `unit:${unit.id}`, label: [t("realty.unitN", { code: unit.title ?? unit.code }), unit.projectId === null ? null : projectOf.get(unit.projectId)].filter(Boolean).join(" · ") }] : []), ...projects.filter((p) => p.status === "published").map((p) => ({ value: `project:${p.id}`, label: p.name })), { value: "office:", label: t("realty.visitOffice") }];
+  const lineOf = (u: RealtyUnit) => unitLine(text, u, { projectOf, models, areaUnit: settings.areaUnit });
+  const said = (e: RealtyEvent) => eventLine(text, e, { nameOf, now, timeZone: settings.timeZone });
+  const places = visitPlaces(text, unit, projects).map((p) => ({ value: p.unitId !== null ? `unit:${p.unitId}` : p.projectId !== null ? `project:${p.projectId}` : "office:", label: p.label }));
   const openVisits = visits.filter((v) => v.status === "requested" || v.status === "confirmed").sort((a, b) => a.at.getTime() - b.at.getTime());
   // One contract at a time for a unit: a cancelled one leaves it free for another.
   const mayWrite = unit !== null && unit.purpose === "sale" && lead.stage !== "lost" && (unit.leadId === null || unit.leadId === lead.id) && !contracts.some((c) => c.unitId === unit.id && c.status !== "cancelled");
@@ -133,7 +120,7 @@ export default async function RealtyClientPage({ params, searchParams }: { param
                     <span className="rl-dot" data-s={unit.status} />
                     {t("realty.unitN", { code: unit.code })}
                   </p>
-                  <p className="m-0 mt-1 text-[14.5px] text-(--sp-muted)">{unitLine(unit)}</p>
+                  <p className="m-0 mt-1 text-[14.5px] text-(--sp-muted)">{lineOf(unit)}</p>
                   {unit.priceCents !== null ? <p className="m-0 mt-1 text-[17px] font-semibold">{realtyMoney(unit.priceCents, settings.currency, lang)}</p> : null}
                   <p className="m-0 mt-2 text-[14px] text-(--sp-muted)">{t(unit.leadId === lead.id ? `realty.held_${unit.status}` as DashKey : unit.leadId !== null || unit.status === "sold" ? "realty.takenByOther" : "realty.heldLater")}</p>
                 </div>
@@ -198,7 +185,7 @@ export default async function RealtyClientPage({ params, searchParams }: { param
                     <li key={u.id} className="flex flex-wrap items-center justify-between gap-3">
                       <div className="min-w-0">
                         <p className="m-0 text-[16px] font-bold">{t("realty.unitN", { code: u.code })}</p>
-                        <p className="m-0 text-[14px] text-(--sp-muted)">{unitLine(u)}</p>
+                        <p className="m-0 text-[14px] text-(--sp-muted)">{lineOf(u)}</p>
                         {u.priceCents !== null ? (
                           <p className="m-0 text-[15px]">
                             {realtyMoney(u.priceCents, settings.currency, lang)} {over ? <span className="rl-late text-[13px]">{t("realty.overBudget")}</span> : null}

@@ -5836,6 +5836,216 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get realtyClients => 'ग्राहक';
+
+  @override
+  String get realtyNewToday => 'आज के नए ग्राहक';
+
+  @override
+  String get realtyDay => 'आज';
+
+  @override
+  String get realtyAll => 'सभी ग्राहक';
+
+  @override
+  String get realtyLate => 'अभी कॉल नहीं हुई';
+
+  @override
+  String get realtyVisits => 'विज़िट';
+
+  @override
+  String get realtyDue => 'आज संपर्क करना है';
+
+  @override
+  String get realtyNothing => 'आपके लिए कुछ बाकी नहीं';
+
+  @override
+  String get realtyNothingText =>
+      'नए ग्राहक, विज़िट और आज के कॉल यहाँ दिखेंगे।';
+
+  @override
+  String get realtyNoClients => 'यहाँ कोई ग्राहक नहीं';
+
+  @override
+  String get realtyOpen => 'जारी';
+
+  @override
+  String get realtyStageNew => 'नया';
+
+  @override
+  String get realtyStageContacted => 'संपर्क हुआ';
+
+  @override
+  String get realtyStageViewing => 'विज़िट';
+
+  @override
+  String get realtyStageNegotiation => 'बातचीत';
+
+  @override
+  String get realtyStageWon => 'बिक गया';
+
+  @override
+  String get realtyStageLost => 'छूट गया';
+
+  @override
+  String get realtyAdd => 'ग्राहक जोड़ें';
+
+  @override
+  String get realtyName => 'नाम';
+
+  @override
+  String get realtyPhone => 'फ़ोन';
+
+  @override
+  String get realtyFrom => 'कैसे आए';
+
+  @override
+  String get realtyFromPhone => 'कॉल';
+
+  @override
+  String get realtyFromWalkIn => 'ऑफ़िस आए';
+
+  @override
+  String get realtyFromReferral => 'सिफ़ारिश';
+
+  @override
+  String get realtyFromAd => 'विज्ञापन';
+
+  @override
+  String get realtyFromOther => 'अन्य';
+
+  @override
+  String get realtyAsks => 'क्या चाहिए';
+
+  @override
+  String realtyAdded(String name) {
+    return '$name जोड़ दिए गए';
+  }
+
+  @override
+  String get realtySaid => 'क्या हुआ';
+
+  @override
+  String get realtyHow => 'कैसा रहा?';
+
+  @override
+  String get realtyInterested => 'रुचि है';
+
+  @override
+  String get realtyThinking => 'सोच रहे हैं';
+
+  @override
+  String get realtyNoAnswer => 'जवाब नहीं मिला';
+
+  @override
+  String get realtyNotInterested => 'रुचि नहीं';
+
+  @override
+  String get realtyWhatSaid => 'क्या बात हुई';
+
+  @override
+  String get realtyNext => 'अगला संपर्क';
+
+  @override
+  String get realtyInHour => 'एक घंटे में';
+
+  @override
+  String get realtyTomorrow => 'कल';
+
+  @override
+  String get realtyIn3Days => '3 दिन में';
+
+  @override
+  String get realtyInWeek => 'एक हफ़्ते में';
+
+  @override
+  String get realtyPickTime => 'कोई और समय';
+
+  @override
+  String get realtyKept => 'इतिहास में सहेजा गया';
+
+  @override
+  String realtyMoved(String name, String stage) {
+    return '$name: $stage';
+  }
+
+  @override
+  String realtyWonTitle(String name) {
+    return 'क्या $name ने खरीदा?';
+  }
+
+  @override
+  String get realtyWonText => 'उनकी यूनिट बिकी हुई दिखेगी।';
+
+  @override
+  String realtyLostTitle(String name) {
+    return '$name आगे नहीं बढ़ेंगे?';
+  }
+
+  @override
+  String get realtyLostWhy => 'क्यों? (वैकल्पिक)';
+
+  @override
+  String get realtyTheirUnit => 'उनकी यूनिट';
+
+  @override
+  String get realtyDropUnit => 'दूसरी चुनें';
+
+  @override
+  String get realtySuits => 'उनके लिए सही यूनिट';
+
+  @override
+  String get realtyPick => 'चुनें';
+
+  @override
+  String get realtyOver => 'बजट से थोड़ा ऊपर';
+
+  @override
+  String get realtyAddVisit => 'विज़िट जोड़ें';
+
+  @override
+  String get realtyVisitWhat => 'क्या देखेंगे';
+
+  @override
+  String get realtyVisitWhen => 'कब';
+
+  @override
+  String get realtyVisitSave => 'विज़िट पक्की करें';
+
+  @override
+  String get realtyVisitSaved => 'विज़िट पक्की हुई';
+
+  @override
+  String get realtyConfirm => 'पक्का करें';
+
+  @override
+  String get realtyCame => 'आए';
+
+  @override
+  String get realtyMissed => 'नहीं आए';
+
+  @override
+  String get realtyCancelVisit => 'विज़िट रद्द करें';
+
+  @override
+  String get realtyCancelVisitText => 'ग्राहक को ऐप में बता दिया जाएगा।';
+
+  @override
+  String get realtyWish => 'क्या ढूँढ रहे हैं';
+
+  @override
+  String get realtyContracts => 'अनुबंध';
+
+  @override
+  String get realtyAgent => 'देखरेख';
+
+  @override
+  String get realtyGive => 'किसी और को दें';
+
+  @override
+  String get realtyNote => 'नोट लिखें';
+
+  @override
   String minutesAgo(int count) {
     return '$count मिनट पहले';
   }
@@ -6493,6 +6703,39 @@ class AppLocalizationsHi extends AppLocalizations {
       locale: localeName,
       other: '$count बार देखा गया',
       one: '$count बार देखा गया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ग्राहकों को अभी कॉल नहीं हुई',
+      one: '$count ग्राहक को अभी कॉल नहीं हुई',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyVisits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count विज़िट आपके जवाब के इंतज़ार में',
+      one: '$count विज़िट आपके जवाब के इंतज़ार में',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'आज $count ग्राहकों से संपर्क करना है',
+      one: 'आज $count ग्राहक से संपर्क करना है',
     );
     return '$_temp0';
   }

@@ -1,8 +1,9 @@
 import { latinDigits, parsePrice } from "../catalog/money";
 import type { CatalogCurrency } from "../data/types";
+import { callingCodeOf, countryOfCurrency } from "../hosted/country-code";
 import { parsePhone } from "../hosted/phone";
 import { EMPTY_UNIT, type NewBuilding } from "./units";
-import { REALTY_LIMITS, type RealtyBuilding, type RealtyModel, type RealtyPurpose, type RealtySource, type RealtyUnit, type RealtyUnitInput, type RealtyUnitStatus } from "./types";
+import { REALTY_LIMITS, type RealtyBuilding, type RealtyModel, type RealtyPurpose, type RealtySettings, type RealtySource, type RealtyUnit, type RealtyUnitInput, type RealtyUnitStatus } from "./types";
 
 /**
  * 310 Units and clients from the office's own Excel or CSV files: the columns
@@ -278,6 +279,9 @@ export function readLeadRows(rows: string[][], currency: CatalogCurrency, countr
   });
   return { ok: true, rows: out, errors };
 }
+
+/** The country code a phone without one is read with: the country of the office's currency. */
+export const codeOf = (settings: Pick<RealtySettings, "currency">) => (callingCodeOf(countryOfCurrency(settings.currency)) ?? "").replace("+", "");
 
 /** A phone as people write it: with its country's code ("+20 10…", "0020…") or without ("010…", and "10…" once Excel took the zero). E.164. */
 export function readPhone(text: string, countryCode: string): string | null {

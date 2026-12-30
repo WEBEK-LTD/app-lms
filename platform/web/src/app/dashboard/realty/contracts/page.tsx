@@ -2,9 +2,10 @@ export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { DashKey } from "@/i18n/dashboard";
-import { addDays, utcToLocal } from "@/lib/bookings/time";
+import { utcToLocal } from "@/lib/bookings/time";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { realtyPage, realtyPeople, settingsOf } from "@/lib/realty/access";
+import { AHEAD_DAYS, readContracts } from "@/lib/realty/contracts";
 import { realtyMoney } from "@/lib/realty/pricing";
 import { getRealtyStore } from "@/lib/realty/store/server";
 import { REALTY_CONTRACT_STATUSES } from "@/lib/realty/types";
@@ -15,9 +16,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("realty.contracts") };
 }
 
-/** Payments shown: late ones, and those of the next days. */
-const AHEAD_DAYS = 30;
-
 /** 310 The office's contracts, and the money that is due on them. */
 export default async function RealtyContractsPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const desk = await realtyPage("messages");
@@ -27,17 +25,12 @@ export default async function RealtyContractsPage({ searchParams }: { searchPara
   const app = desk.app.id;
   const settings = await settingsOf(desk.app);
   const today = utcToLocal(new Date(), settings.timeZone).date;
-  const [all, due, people] = await Promise.all([store.listContracts({ appId: app, ...(desk.all ? {} : { agentId: desk.me ?? "" }) }), store.listInstalments({ appId: app, open: true, dueBy: addDays(today, AHEAD_DAYS), limit: 500 }), realtyPeople(desk.context)]);
+  const [{ all, of, payments, lateCents, soonCents }, people] = await Promise.all([readContracts(store, app, desk.all ? undefined : (desk.me ?? ""), today), realtyPeople(desk.context)]);
   const { status: asked } = await searchParams;
   const status = REALTY_CONTRACT_STATUSES.find((s) => s === asked);
   const shown = status ? all.filter((c) => c.status === status) : all.filter((c) => c.status !== "cancelled");
-  const of = new Map(all.map((c) => [c.id, c]));
   const nameOf = new Map(people.map((p) => [p.id, p.name]));
-  // Someone who sees only their own hears only of theirs.
-  const payments = due.filter((p) => of.has(p.contractId));
-  const late = payments.filter((p) => p.dueOn < today);
   const money = (cents: number, short = false) => realtyMoney(cents, settings.currency, lang, short);
-  const sum = (list: { amountCents: number }[]) => list.reduce((n, p) => n + p.amountCents, 0);
   const day = (iso: string) => date(new Date(`${iso}T12:00:00Z`), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   return (
     <RealtyPage title={t("realty.contracts")} intro={t("realty.contractsIntro")}>
@@ -60,11 +53,11 @@ export default async function RealtyContractsPage({ searchParams }: { searchPara
               <span>{t("realty.contractsSigned")}</span>
             </li>
             <li className="rl-card rl-stat">
-              <b className="!text-[24px]">{money(sum(payments) - sum(late), true)}</b>
+              <b className="!text-[24px]">{money(soonCents, true)}</b>
               <span>{t("realty.dueSoon", { days: AHEAD_DAYS })}</span>
             </li>
-            <li className="rl-card rl-stat" data-late={late.length ? "" : undefined}>
-              <b className="!text-[24px]">{money(sum(late), true)}</b>
+            <li className="rl-card rl-stat" data-late={lateCents ? "" : undefined}>
+              <b className="!text-[24px]">{money(lateCents, true)}</b>
               <span>{t("realty.lateMoney")}</span>
             </li>
           </ul>

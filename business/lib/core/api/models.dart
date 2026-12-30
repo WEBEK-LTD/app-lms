@@ -462,6 +462,7 @@ class AppFeatures {
     this.rides = false,
     this.market = false,
     this.school = false,
+    this.realty = false,
     this.prime = false,
     this.vip = false,
     this.siteOrders = false,
@@ -496,6 +497,7 @@ class AppFeatures {
     rides: boolean(json, 'rides'),
     market: boolean(json, 'market'),
     school: boolean(json, 'school'),
+    realty: boolean(json, 'realty'),
     prime: boolean(json, 'prime'),
     vip: boolean(json, 'vip'),
     siteOrders: boolean(json, 'site_orders'),
@@ -553,6 +555,9 @@ class AppFeatures {
 
   /// 125 A school's day: check-in, excuses, reports, leave.
   final bool school;
+
+  /// 310 A real estate office's clients: the agent's day, calls and visits.
+  final bool realty;
 
   /// 125 Prime: the app is a Studio app (and the person has Analytics).
   final bool prime;
@@ -814,6 +819,7 @@ class TodayCounts {
     this.tickets,
     this.checkIns,
     this.memberCheckIns,
+    this.realtyClients,
     this.donations,
     this.newUsers,
     this.appOpens,
@@ -825,6 +831,7 @@ class TodayCounts {
     tickets: optInt(json, 'tickets'),
     checkIns: optInt(json, 'check_ins'),
     memberCheckIns: optInt(json, 'member_check_ins'),
+    realtyClients: optInt(json, 'realty_clients'),
     donations: optInt(json, 'donations'),
     newUsers: optInt(json, 'new_users'),
     appOpens: optInt(json, 'app_opens'),
@@ -837,6 +844,9 @@ class TodayCounts {
 
   /// 63 A gym's members who came in today.
   final int? memberCheckIns;
+
+  /// 310 Clients who came to a real estate office today.
+  final int? realtyClients;
   final int? donations;
   final int? newUsers;
 
@@ -862,7 +872,8 @@ class NeedsYou {
   /// orders_in_progress, appointments_to_confirm, unanswered_messages,
   /// questions_to_answer (63), notice; 125 food_orders_new,
   /// shipments_waiting, rides_searching, complaints_waiting,
-  /// school_excuses, school_reports, school_leave.
+  /// school_excuses, school_reports, school_leave; 310 realty_late,
+  /// realty_visits, realty_due.
   final String kind;
   final int count;
   final String title;

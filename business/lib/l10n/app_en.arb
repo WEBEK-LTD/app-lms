@@ -3682,6 +3682,104 @@
       }
     }
   },
+  "realtyClients": "Clients",
+  "realtyNewToday": "New clients today",
+  "realtyDay": "The day",
+  "realtyAll": "All clients",
+  "realtyLate": "Nobody has called",
+  "realtyVisits": "Visits",
+  "realtyDue": "To contact today",
+  "realtyNothing": "Nothing is waiting for you",
+  "realtyNothingText": "New clients, visits and whoever is due a call today appear here.",
+  "realtyNoClients": "No clients here",
+  "realtyOpen": "Open",
+  "realtyStageNew": "New",
+  "realtyStageContacted": "Contacted",
+  "realtyStageViewing": "Viewing",
+  "realtyStageNegotiation": "Negotiation",
+  "realtyStageWon": "Sold",
+  "realtyStageLost": "Lost",
+  "realtyAdd": "Add a client",
+  "realtyName": "Name",
+  "realtyPhone": "Phone",
+  "realtyFrom": "How they came",
+  "realtyFromPhone": "A call",
+  "realtyFromWalkIn": "Came to the office",
+  "realtyFromReferral": "Recommended",
+  "realtyFromAd": "An ad",
+  "realtyFromOther": "Other",
+  "realtyAsks": "What they ask for",
+  "realtyAdded": "{name} was added",
+  "@realtyAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "realtySaid": "What happened",
+  "realtyHow": "How did it go?",
+  "realtyInterested": "Interested",
+  "realtyThinking": "Thinking",
+  "realtyNoAnswer": "No answer",
+  "realtyNotInterested": "Not interested",
+  "realtyWhatSaid": "What was said",
+  "realtyNext": "Contact them next",
+  "realtyInHour": "In an hour",
+  "realtyTomorrow": "Tomorrow",
+  "realtyIn3Days": "In 3 days",
+  "realtyInWeek": "In a week",
+  "realtyPickTime": "Another time",
+  "realtyKept": "Saved to their history",
+  "realtyMoved": "{name}: {stage}",
+  "@realtyMoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyWonTitle": "Did {name} buy?",
+  "@realtyWonTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyWonText": "Their unit is marked as sold.",
+  "realtyLostTitle": "{name} won't go on?",
+  "@realtyLostTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyLostWhy": "Why? (optional)",
+  "realtyTheirUnit": "Their unit",
+  "realtyDropUnit": "Choose another",
+  "realtySuits": "Units that suit them",
+  "realtyPick": "Choose",
+  "realtyOver": "a little over the budget",
+  "realtyAddVisit": "Add a visit",
+  "realtyVisitWhat": "What they will see",
+  "realtyVisitWhen": "When",
+  "realtyVisitSave": "Confirm the visit",
+  "realtyVisitSaved": "The visit is confirmed",
+  "realtyConfirm": "Confirm",
+  "realtyCame": "They came",
+  "realtyMissed": "Didn't come",
+  "realtyCancelVisit": "Cancel the visit",
+  "realtyCancelVisitText": "The client is told in the app.",
+  "realtyWish": "What they look for",
+  "realtyContracts": "Contracts",
+  "realtyAgent": "Followed up by",
+  "realtyGive": "Give to someone else",
+  "realtyNote": "Write a note",
   "minutesAgo": "{count} min ago",
   "@minutesAgo": {
     "placeholders": {
@@ -4170,6 +4268,30 @@
   },
   "tmAlertTimes": "{count, plural, =1{Seen once} other{Seen {count} times}}",
   "@tmAlertTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "needsRealtyLate": "{count, plural, =1{1 client nobody has called} other{{count} clients nobody has called}}",
+  "@needsRealtyLate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "needsRealtyVisits": "{count, plural, =1{1 visit waiting for your answer} other{{count} visits waiting for your answer}}",
+  "@needsRealtyVisits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "needsRealtyDue": "{count, plural, =1{1 client to contact today} other{{count} clients to contact today}}",
+  "@needsRealtyDue": {
     "placeholders": {
       "count": {
         "type": "int"

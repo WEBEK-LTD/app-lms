@@ -7,7 +7,7 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { realtyPage, realtyPeople, settingsOf } from "@/lib/realty/access";
 import { getRealtyStore } from "@/lib/realty/store/server";
 import type { RealtyViewing } from "@/lib/realty/types";
-import { dayAndTime } from "../clients/words";
+import { dayAndTime } from "@/lib/realty/words";
 import { Card, Empty, NotRealty, RealtyPage } from "../parts";
 import { VisitAnswers } from "./work";
 

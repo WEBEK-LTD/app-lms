@@ -11,7 +11,7 @@ import { ImportSheet } from "../import-sheet";
 import { Empty, NotRealty, RealtyPage } from "../parts";
 import { AddClient } from "./add";
 import { Board, type BoardLead } from "./board";
-import { leadWhen, wishLine } from "./words";
+import { leadWhen, wishLine } from "@/lib/realty/words";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("realty.clients") };

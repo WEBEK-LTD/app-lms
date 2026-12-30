@@ -37,6 +37,7 @@ import { orderRefundOptions, readRefundForm, refundOrder, type RefundDeps } from
 import type { AccountState } from "../license/status";
 import { appStateOf, requireActive } from "./account";
 import { bodyObject, intParam, invalid, iso, notAllowed, notAvailable, notFound, OwnerError, pageJson, paging, type OwnerContext, type OwnerResult } from "./http";
+import { realtyWaits } from "./realty-desk";
 import { allowedAreas, APP_AREA_PERMISSION, teamCan } from "../team/permissions";
 import { currentPlanId } from "../billing/plan-change";
 import { isPlan, planFamily } from "../plans";
@@ -254,6 +255,13 @@ async function engineToday(
     await sold("market", "market_orders");
     const waiting = (await store.listMarketComplaints({ appId: app.id, statuses: ["open", "in_review"], limit: 0, offset: 0 })).total;
     need("complaints_waiting", waiting, ctx.t("owner.needs.complaints", { count: waiting }));
+  }
+  if (areas.realty) {
+    const waits = await realtyWaits(ctx, app);
+    out.counts.realty_clients = waits.today;
+    need("realty_late", waits.late, ctx.t("owner.needs.realtyLate", { count: waits.late }));
+    need("realty_visits", waits.visits, ctx.t("owner.needs.realtyVisits", { count: waits.visits }));
+    need("realty_due", waits.due, ctx.t("owner.needs.realtyDue", { count: waits.due }));
   }
   if (areas.school) {
     const [excuses, reports, leave] = await Promise.all([

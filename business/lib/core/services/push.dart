@@ -86,6 +86,8 @@ PushTarget pushTarget(Map<String, dynamic> data) {
   final ride = value('ride_id');
   final complaint = value('complaint_id');
   final marketOrder = value('market_order_id');
+  // 310 A real estate office's client.
+  final realtyClient = value('lead_id');
   final excuse = value('school_excuse_id');
   final report = value('school_report_id');
   final leave = value('leave_id');
@@ -103,6 +105,8 @@ PushTarget pushTarget(Map<String, dynamic> data) {
       ? Paths.complaint(complaint)
       : marketOrder != null
       ? Paths.marketOrder(marketOrder)
+      : realtyClient != null
+      ? Paths.realtyClient(realtyClient)
       : excuse != null
       ? Paths.schoolReview('excuses', excuse)
       : report != null

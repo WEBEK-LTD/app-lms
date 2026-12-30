@@ -10,8 +10,8 @@ import type { Deps } from "@/lib/realty/leads";
 import { tellClient } from "@/lib/realty/notify";
 import { unitSize } from "@/lib/realty/pricing";
 import { getRealtyStore } from "@/lib/realty/store/server";
-import type { RealtyContract, RealtyLead, RealtySettings, RealtyViewing } from "@/lib/realty/types";
-import { bookViewing, setViewing } from "@/lib/realty/viewings";
+import type { RealtyContract, RealtyLead, RealtySettings } from "@/lib/realty/types";
+import { answerVisit, writeVisit, type VisitDeps } from "@/lib/realty/visits";
 import type { RealtyReply } from "./realty";
 
 /**
@@ -27,14 +27,11 @@ const no = (reason: string, errors?: Extract<RealtyReply, { ok: false }>["errors
 const isId = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n > 0;
 const depsOf = async (desk: RealtyDesk): Promise<Deps> => ({ store: await getRealtyStore(), now: new Date(), by: desk.me });
 
+const visitDeps = async (desk: RealtyDesk, settings: RealtySettings): Promise<VisitDeps> => ({ ...(await depsOf(desk)), app: desk.app, data: await getStore(), settings });
+
 async function leadOf(desk: RealtyDesk, id: number | null): Promise<RealtyLead | null> {
   const lead = isId(id) ? await (await getRealtyStore()).getLead(desk.app.id, id) : null;
   return lead && maySee(desk, lead) ? lead : null;
-}
-
-async function tellVisit(desk: RealtyDesk, settings: RealtySettings, viewing: RealtyViewing, lead: RealtyLead) {
-  if (viewing.status !== "confirmed" && viewing.status !== "cancelled") return;
-  await tellClient(await getStore(), desk.app, { userId: viewing.userId ?? lead.userId, lang: viewing.lang }, viewing.status === "confirmed" ? "viewing_confirmed" : "viewing_cancelled", { what: viewing.what, at: viewing.at, timeZone: settings.timeZone, viewingId: viewing.id });
 }
 
 /** A visit the office writes: agreed already. `unitId` null: the project, or the office itself. */
@@ -42,35 +39,20 @@ export async function addRealtyVisitAction(leadId: number, input: { at: string; 
   const desk = await realtyAction("messages");
   const lead = await leadOf(desk, leadId);
   if (!lead) return no("gone");
-  const at = new Date(input.at);
-  if (!input.at || Number.isNaN(at.getTime())) return no("check", { at: "date" });
-  if (at.getTime() < Date.now() - 3_600_000) return no("visitPast", { at: "date" });
-  const store = await getRealtyStore();
-  const unit = input.unitId === null ? null : isId(input.unitId) ? await store.getUnit(desk.app.id, input.unitId) : null;
-  const projectId = unit ? unit.projectId : isId(input.projectId) ? input.projectId : null;
-  const project = projectId === null ? null : await store.getProject(desk.app.id, projectId);
-  if ((input.unitId !== null && !unit) || (projectId !== null && !project)) return no("gone");
   const settings = await settingsOf(desk.app);
-  const what = [unit ? (unit.title ?? unit.code) : null, project?.name].filter(Boolean).join(" · ") || settings.name || desk.app.appName || "—";
-  const made = await bookViewing(await depsOf(desk), lead, { unitId: unit?.id ?? null, projectId: project?.id ?? null, what, at, note: input.note, status: "confirmed" }, settings);
-  if (typeof made === "string") return no("many");
-  await tellVisit(desk, settings, made, lead);
+  const made = await writeVisit(await visitDeps(desk, settings), lead, input);
+  if (made !== "ok") return made === "date" ? no("check", { at: "date" }) : no(made, made === "visitPast" ? { at: "date" } : undefined);
   refresh();
   return { ok: true };
 }
 
 export async function setRealtyVisitAction(id: number, status: "confirmed" | "done" | "missed" | "cancelled"): Promise<RealtyReply> {
   const desk = await realtyAction("messages");
-  const store = await getRealtyStore();
-  const viewing = isId(id) ? await store.getViewing(desk.app.id, id) : null;
+  const viewing = isId(id) ? await (await getRealtyStore()).getViewing(desk.app.id, id) : null;
   const lead = viewing ? await leadOf(desk, viewing.leadId) : null;
   if (!viewing || !lead || !["confirmed", "done", "missed", "cancelled"].includes(status)) return no("gone");
-  // What hasn't happened yet can't have been done.
-  if ((status === "done" || status === "missed") && viewing.at > new Date()) return no("visitAhead");
-  const next = await setViewing(await depsOf(desk), desk.app.id, id, status);
-  if (!next) return no("gone");
-  // Nobody is told of a visit whose time has passed.
-  if (next.at > new Date()) await tellVisit(desk, await settingsOf(desk.app), next, lead);
+  const done = await answerVisit(await visitDeps(desk, await settingsOf(desk.app)), viewing, lead, status);
+  if (done !== "ok") return no(done);
   refresh();
   return { ok: true };
 }

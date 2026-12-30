@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import '../services/live_activity.dart';
 import 'models.dart';
+import 'realty_models.dart';
 import 'shop_models.dart';
 import 'staff_models.dart';
 
@@ -462,6 +463,62 @@ abstract class OwnerApi {
   Future<RideDetail> assignRide(String appId, String id, String driverId);
   Future<RideDetail> cancelRide(String appId, String id, {String? note});
   Future<List<Driver>> drivers(String appId, {String? rideId});
+
+  // 310 A real estate office's agents.
+  Future<RealtyDay> realtyDay(String appId);
+
+  /// [stage]: one of them, `open` or `all`.
+  Future<Paged<RealtyClient>> realtyClients(
+    String appId, {
+    String stage = 'open',
+    String? query,
+    int page = 1,
+  });
+  Future<RealtyClientDetail> realtyClient(String appId, String id);
+  Future<RealtyClientDetail> addRealtyClient(
+    String appId, {
+    required String name,
+    required String phone,
+    required String source,
+    String? note,
+  });
+
+  /// What was said: [kind] call, whatsapp or note; [nextAt] when to talk
+  /// next (null: as it was).
+  Future<RealtyClientDetail> logRealtyContact(
+    String appId,
+    String id, {
+    required String kind,
+    String? result,
+    String? text,
+    DateTime? nextAt,
+  });
+  Future<RealtyClientDetail> moveRealtyClient(
+    String appId,
+    String id,
+    String stage, {
+    String? reason,
+  });
+
+  /// Null: no unit any more.
+  Future<RealtyClientDetail> chooseRealtyUnit(
+    String appId,
+    String id,
+    String? unitId,
+  );
+  Future<RealtyClientDetail> giveRealtyClient(
+    String appId,
+    String id,
+    String agentId,
+  );
+  Future<RealtyClientDetail> addRealtyVisit(
+    String appId,
+    String id, {
+    required DateTime at,
+    required RealtyPlace place,
+    String? note,
+  });
+  Future<RealtyVisit> answerRealtyVisit(String appId, String id, String status);
 
   // 125 The marketplace.
   Future<Paged<MarketOrder>> marketOrders(

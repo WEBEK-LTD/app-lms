@@ -5852,6 +5852,216 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get realtyClients => 'Клиенты';
+
+  @override
+  String get realtyNewToday => 'Новые клиенты сегодня';
+
+  @override
+  String get realtyDay => 'День';
+
+  @override
+  String get realtyAll => 'Все клиенты';
+
+  @override
+  String get realtyLate => 'Ещё не звонили';
+
+  @override
+  String get realtyVisits => 'Показы';
+
+  @override
+  String get realtyDue => 'Связаться сегодня';
+
+  @override
+  String get realtyNothing => 'Вас ничего не ждёт';
+
+  @override
+  String get realtyNothingText =>
+      'Здесь появятся новые клиенты, показы и звонки на сегодня.';
+
+  @override
+  String get realtyNoClients => 'Здесь нет клиентов';
+
+  @override
+  String get realtyOpen => 'В работе';
+
+  @override
+  String get realtyStageNew => 'Новый';
+
+  @override
+  String get realtyStageContacted => 'Связались';
+
+  @override
+  String get realtyStageViewing => 'Показ';
+
+  @override
+  String get realtyStageNegotiation => 'Переговоры';
+
+  @override
+  String get realtyStageWon => 'Продано';
+
+  @override
+  String get realtyStageLost => 'Потерян';
+
+  @override
+  String get realtyAdd => 'Добавить клиента';
+
+  @override
+  String get realtyName => 'Имя';
+
+  @override
+  String get realtyPhone => 'Телефон';
+
+  @override
+  String get realtyFrom => 'Откуда пришёл';
+
+  @override
+  String get realtyFromPhone => 'Звонок';
+
+  @override
+  String get realtyFromWalkIn => 'Пришёл в офис';
+
+  @override
+  String get realtyFromReferral => 'По рекомендации';
+
+  @override
+  String get realtyFromAd => 'Реклама';
+
+  @override
+  String get realtyFromOther => 'Другое';
+
+  @override
+  String get realtyAsks => 'Что ищет';
+
+  @override
+  String realtyAdded(String name) {
+    return '$name: добавлено';
+  }
+
+  @override
+  String get realtySaid => 'Что произошло';
+
+  @override
+  String get realtyHow => 'Как прошло?';
+
+  @override
+  String get realtyInterested => 'Заинтересован';
+
+  @override
+  String get realtyThinking => 'Думает';
+
+  @override
+  String get realtyNoAnswer => 'Не ответил';
+
+  @override
+  String get realtyNotInterested => 'Не интересно';
+
+  @override
+  String get realtyWhatSaid => 'О чём говорили';
+
+  @override
+  String get realtyNext => 'Следующий контакт';
+
+  @override
+  String get realtyInHour => 'Через час';
+
+  @override
+  String get realtyTomorrow => 'Завтра';
+
+  @override
+  String get realtyIn3Days => 'Через 3 дня';
+
+  @override
+  String get realtyInWeek => 'Через неделю';
+
+  @override
+  String get realtyPickTime => 'Другое время';
+
+  @override
+  String get realtyKept => 'Сохранено в истории';
+
+  @override
+  String realtyMoved(String name, String stage) {
+    return '$name: $stage';
+  }
+
+  @override
+  String realtyWonTitle(String name) {
+    return '$name: покупка состоялась?';
+  }
+
+  @override
+  String get realtyWonText => 'Его объект будет отмечен как проданный.';
+
+  @override
+  String realtyLostTitle(String name) {
+    return '$name не продолжит?';
+  }
+
+  @override
+  String get realtyLostWhy => 'Почему? (необязательно)';
+
+  @override
+  String get realtyTheirUnit => 'Его объект';
+
+  @override
+  String get realtyDropUnit => 'Выбрать другой';
+
+  @override
+  String get realtySuits => 'Подходящие объекты';
+
+  @override
+  String get realtyPick => 'Выбрать';
+
+  @override
+  String get realtyOver => 'чуть выше бюджета';
+
+  @override
+  String get realtyAddVisit => 'Добавить показ';
+
+  @override
+  String get realtyVisitWhat => 'Что смотрим';
+
+  @override
+  String get realtyVisitWhen => 'Когда';
+
+  @override
+  String get realtyVisitSave => 'Подтвердить показ';
+
+  @override
+  String get realtyVisitSaved => 'Показ подтверждён';
+
+  @override
+  String get realtyConfirm => 'Подтвердить';
+
+  @override
+  String get realtyCame => 'Пришёл';
+
+  @override
+  String get realtyMissed => 'Не пришёл';
+
+  @override
+  String get realtyCancelVisit => 'Отменить показ';
+
+  @override
+  String get realtyCancelVisitText => 'Клиент узнает об этом в приложении.';
+
+  @override
+  String get realtyWish => 'Что ищет';
+
+  @override
+  String get realtyContracts => 'Договоры';
+
+  @override
+  String get realtyAgent => 'Ведёт';
+
+  @override
+  String get realtyGive => 'Передать другому';
+
+  @override
+  String get realtyNote => 'Написать заметку';
+
+  @override
   String minutesAgo(int count) {
     return '$count мин назад';
   }
@@ -6629,6 +6839,45 @@ class AppLocalizationsRu extends AppLocalizations {
       many: 'Просмотрено $count раз',
       few: 'Просмотрено $count раза',
       one: 'Просмотрено $count раз',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count клиента ещё не звонили',
+      many: '$count клиентам ещё не звонили',
+      few: '$count клиентам ещё не звонили',
+      one: '$count клиенту ещё не звонили',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyVisits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count показа ждут вашего ответа',
+      many: '$count показов ждут вашего ответа',
+      few: '$count показа ждут вашего ответа',
+      one: '$count показ ждёт вашего ответа',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count клиента: связаться сегодня',
+      many: '$count клиентов: связаться сегодня',
+      few: '$count клиента: связаться сегодня',
+      one: '$count клиент: связаться сегодня',
     );
     return '$_temp0';
   }

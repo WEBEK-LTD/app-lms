@@ -5852,6 +5852,216 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get realtyClients => 'Müşteriler';
+
+  @override
+  String get realtyNewToday => 'Bugünkü yeni müşteriler';
+
+  @override
+  String get realtyDay => 'Bugün';
+
+  @override
+  String get realtyAll => 'Tüm müşteriler';
+
+  @override
+  String get realtyLate => 'Henüz aranmadı';
+
+  @override
+  String get realtyVisits => 'Ziyaretler';
+
+  @override
+  String get realtyDue => 'Bugün aranacak';
+
+  @override
+  String get realtyNothing => 'Sizi bekleyen bir şey yok';
+
+  @override
+  String get realtyNothingText =>
+      'Yeni müşteriler, ziyaretler ve bugün aranacaklar burada görünür.';
+
+  @override
+  String get realtyNoClients => 'Burada müşteri yok';
+
+  @override
+  String get realtyOpen => 'Açık';
+
+  @override
+  String get realtyStageNew => 'Yeni';
+
+  @override
+  String get realtyStageContacted => 'Görüşüldü';
+
+  @override
+  String get realtyStageViewing => 'Yer gösterme';
+
+  @override
+  String get realtyStageNegotiation => 'Pazarlık';
+
+  @override
+  String get realtyStageWon => 'Satış';
+
+  @override
+  String get realtyStageLost => 'Kaybedildi';
+
+  @override
+  String get realtyAdd => 'Müşteri ekle';
+
+  @override
+  String get realtyName => 'Ad';
+
+  @override
+  String get realtyPhone => 'Telefon';
+
+  @override
+  String get realtyFrom => 'Nereden geldi';
+
+  @override
+  String get realtyFromPhone => 'Telefon';
+
+  @override
+  String get realtyFromWalkIn => 'Ofise geldi';
+
+  @override
+  String get realtyFromReferral => 'Tavsiye';
+
+  @override
+  String get realtyFromAd => 'Reklam';
+
+  @override
+  String get realtyFromOther => 'Diğer';
+
+  @override
+  String get realtyAsks => 'Ne istiyor';
+
+  @override
+  String realtyAdded(String name) {
+    return '$name eklendi';
+  }
+
+  @override
+  String get realtySaid => 'Ne oldu';
+
+  @override
+  String get realtyHow => 'Nasıl geçti?';
+
+  @override
+  String get realtyInterested => 'İlgileniyor';
+
+  @override
+  String get realtyThinking => 'Düşünüyor';
+
+  @override
+  String get realtyNoAnswer => 'Cevap yok';
+
+  @override
+  String get realtyNotInterested => 'İlgilenmiyor';
+
+  @override
+  String get realtyWhatSaid => 'Ne konuşuldu';
+
+  @override
+  String get realtyNext => 'Sonraki görüşme';
+
+  @override
+  String get realtyInHour => 'Bir saat sonra';
+
+  @override
+  String get realtyTomorrow => 'Yarın';
+
+  @override
+  String get realtyIn3Days => '3 gün sonra';
+
+  @override
+  String get realtyInWeek => 'Bir hafta sonra';
+
+  @override
+  String get realtyPickTime => 'Başka zaman';
+
+  @override
+  String get realtyKept => 'Geçmişine kaydedildi';
+
+  @override
+  String realtyMoved(String name, String stage) {
+    return '$name: $stage';
+  }
+
+  @override
+  String realtyWonTitle(String name) {
+    return '$name satın aldı mı?';
+  }
+
+  @override
+  String get realtyWonText => 'Dairesi satıldı olarak işaretlenir.';
+
+  @override
+  String realtyLostTitle(String name) {
+    return '$name devam etmeyecek mi?';
+  }
+
+  @override
+  String get realtyLostWhy => 'Neden? (isteğe bağlı)';
+
+  @override
+  String get realtyTheirUnit => 'Dairesi';
+
+  @override
+  String get realtyDropUnit => 'Başka seç';
+
+  @override
+  String get realtySuits => 'Ona uygun daireler';
+
+  @override
+  String get realtyPick => 'Seç';
+
+  @override
+  String get realtyOver => 'bütçenin biraz üstünde';
+
+  @override
+  String get realtyAddVisit => 'Ziyaret ekle';
+
+  @override
+  String get realtyVisitWhat => 'Neyi görecek';
+
+  @override
+  String get realtyVisitWhen => 'Ne zaman';
+
+  @override
+  String get realtyVisitSave => 'Ziyareti onayla';
+
+  @override
+  String get realtyVisitSaved => 'Ziyaret onaylandı';
+
+  @override
+  String get realtyConfirm => 'Onayla';
+
+  @override
+  String get realtyCame => 'Geldi';
+
+  @override
+  String get realtyMissed => 'Gelmedi';
+
+  @override
+  String get realtyCancelVisit => 'Ziyareti iptal et';
+
+  @override
+  String get realtyCancelVisitText => 'Müşteriye uygulamadan bildirilir.';
+
+  @override
+  String get realtyWish => 'Ne arıyor';
+
+  @override
+  String get realtyContracts => 'Sözleşmeler';
+
+  @override
+  String get realtyAgent => 'Takip eden';
+
+  @override
+  String get realtyGive => 'Başkasına ver';
+
+  @override
+  String get realtyNote => 'Not yaz';
+
+  @override
   String minutesAgo(int count) {
     return '$count dk önce';
   }
@@ -6427,6 +6637,39 @@ class AppLocalizationsTr extends AppLocalizations {
       locale: localeName,
       other: '$count kez görüldü',
       one: '1 kez görüldü',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kimsenin aramadığı $count müşteri',
+      one: 'Kimsenin aramadığı 1 müşteri',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyVisits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Yanıtınızı bekleyen $count ziyaret',
+      one: 'Yanıtınızı bekleyen 1 ziyaret',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bugün aranacak $count müşteri',
+      one: 'Bugün aranacak 1 müşteri',
     );
     return '$_temp0';
   }

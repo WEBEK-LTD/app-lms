@@ -5,12 +5,11 @@ import { recordStaffChange } from "@/lib/admin/audit";
 import { getBlobStore } from "@/lib/blobs";
 import { newId } from "@/lib/crypto/tokens";
 import { getStore } from "@/lib/data";
-import { callingCodeOf, countryOfCurrency } from "@/lib/hosted/country-code";
 import { imageType } from "@/lib/images";
 import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 import { maySee, realtyAction, realtyPeople, settingsOf, type RealtyDesk } from "@/lib/realty/access";
 import { errorsOf, layoutSchema, leadSchema, modelSchema, projectSchema, settingsSchema, unitSchema, wishSchema, type RealtyErrors } from "@/lib/realty/forms";
-import { mergeRows, readLeadRows, readPhone, readUnitRows, type ImportError, type ImportFailure } from "@/lib/realty/import";
+import { codeOf, mergeRows, readLeadRows, readPhone, readUnitRows, type ImportError, type ImportFailure } from "@/lib/realty/import";
 import { addLead, assignLead, chooseUnit, logContact, moveLead, removeLead, type Contact, type Deps, type LeadResult } from "@/lib/realty/leads";
 import { readSheet } from "@/lib/realty/sheet";
 import { getRealtyStore } from "@/lib/realty/store/server";
@@ -35,7 +34,6 @@ function refresh() {
 }
 const no = (reason: string, errors?: RealtyErrors) => ({ ok: false as const, reason, ...(errors ? { errors } : {}) });
 const isId = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n > 0;
-const codeOf = (settings: RealtySettings) => (callingCodeOf(countryOfCurrency(settings.currency)) ?? "").replace("+", "");
 
 /** Whether every picture named is this account's own. */
 async function ownPictures(desk: RealtyDesk, ids: (string | null)[]): Promise<boolean> {

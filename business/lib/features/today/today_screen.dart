@@ -324,6 +324,9 @@ class _Kpis extends StatelessWidget {
           l10n.memberCheckInsToday,
           count(c.memberCheckIns),
         ),
+      // 310 Who came to a real estate office today.
+      if (c.realtyClients != null)
+        Kpi(AppIcons.users, l10n.realtyNewToday, count(c.realtyClients)),
       if (app.features.donations)
         Kpi(AppIcons.donations, l10n.donationsToday, money(today.donations)),
       if (c.newUsers != null)
@@ -478,6 +481,10 @@ String needsYouTitle(BuildContext context, NeedsYou item) {
     'food_orders_new' => l10n.needsFoodNew(item.count),
     'shipments_waiting' => l10n.needsShipments(item.count),
     'rides_searching' => l10n.needsRides(item.count),
+    // 310 A real estate office's agent.
+    'realty_late' => l10n.needsRealtyLate(item.count),
+    'realty_visits' => l10n.needsRealtyVisits(item.count),
+    'realty_due' => l10n.needsRealtyDue(item.count),
     'complaints_waiting' => l10n.needsComplaints(item.count),
     'school_excuses' => l10n.needsExcuses(item.count),
     'school_reports' => l10n.needsReports(item.count),
@@ -497,6 +504,7 @@ String needsTarget(String kind) => switch (kind) {
   'food_orders_new' => Paths.foodOrders,
   'shipments_waiting' => Paths.shipments,
   'rides_searching' => Paths.rides,
+  'realty_late' || 'realty_visits' || 'realty_due' => Paths.realty,
   'complaints_waiting' => Paths.marketTab('complaints'),
   'school_excuses' => Paths.schoolReview('excuses'),
   'school_reports' => Paths.schoolReview('reports'),
@@ -512,6 +520,9 @@ IconData needsIcon(String kind) => switch (kind) {
   'questions_to_answer' => AppIcons.question,
   'shipments_waiting' => AppIcons.shipments,
   'rides_searching' => AppIcons.rides,
+  'realty_late' => AppIcons.phone,
+  'realty_visits' => AppIcons.when,
+  'realty_due' => AppIcons.schedule,
   'complaints_waiting' => AppIcons.complaint,
   'school_excuses' => AppIcons.excuse,
   'school_reports' => AppIcons.report,

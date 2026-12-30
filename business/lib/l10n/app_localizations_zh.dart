@@ -5709,6 +5709,215 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get realtyClients => '客户';
+
+  @override
+  String get realtyNewToday => '今日新客户';
+
+  @override
+  String get realtyDay => '今日';
+
+  @override
+  String get realtyAll => '全部客户';
+
+  @override
+  String get realtyLate => '尚未联系';
+
+  @override
+  String get realtyVisits => '看房';
+
+  @override
+  String get realtyDue => '今日需联系';
+
+  @override
+  String get realtyNothing => '没有待办事项';
+
+  @override
+  String get realtyNothingText => '新客户、看房和今天要打的电话会显示在这里。';
+
+  @override
+  String get realtyNoClients => '这里没有客户';
+
+  @override
+  String get realtyOpen => '跟进中';
+
+  @override
+  String get realtyStageNew => '新客户';
+
+  @override
+  String get realtyStageContacted => '已联系';
+
+  @override
+  String get realtyStageViewing => '看房';
+
+  @override
+  String get realtyStageNegotiation => '洽谈';
+
+  @override
+  String get realtyStageWon => '已成交';
+
+  @override
+  String get realtyStageLost => '已流失';
+
+  @override
+  String get realtyAdd => '添加客户';
+
+  @override
+  String get realtyName => '姓名';
+
+  @override
+  String get realtyPhone => '电话';
+
+  @override
+  String get realtyFrom => '来源';
+
+  @override
+  String get realtyFromPhone => '来电';
+
+  @override
+  String get realtyFromWalkIn => '到店';
+
+  @override
+  String get realtyFromReferral => '他人推荐';
+
+  @override
+  String get realtyFromAd => '广告';
+
+  @override
+  String get realtyFromOther => '其他';
+
+  @override
+  String get realtyAsks => '需求';
+
+  @override
+  String realtyAdded(String name) {
+    return '已添加$name';
+  }
+
+  @override
+  String get realtySaid => '沟通情况';
+
+  @override
+  String get realtyHow => '结果如何？';
+
+  @override
+  String get realtyInterested => '有意向';
+
+  @override
+  String get realtyThinking => '考虑中';
+
+  @override
+  String get realtyNoAnswer => '无人接听';
+
+  @override
+  String get realtyNotInterested => '无意向';
+
+  @override
+  String get realtyWhatSaid => '沟通内容';
+
+  @override
+  String get realtyNext => '下次联系';
+
+  @override
+  String get realtyInHour => '一小时后';
+
+  @override
+  String get realtyTomorrow => '明天';
+
+  @override
+  String get realtyIn3Days => '3天后';
+
+  @override
+  String get realtyInWeek => '一周后';
+
+  @override
+  String get realtyPickTime => '其他时间';
+
+  @override
+  String get realtyKept => '已保存到记录';
+
+  @override
+  String realtyMoved(String name, String stage) {
+    return '$name：$stage';
+  }
+
+  @override
+  String realtyWonTitle(String name) {
+    return '$name已购买？';
+  }
+
+  @override
+  String get realtyWonText => '其房源将标记为已售。';
+
+  @override
+  String realtyLostTitle(String name) {
+    return '$name不再继续？';
+  }
+
+  @override
+  String get realtyLostWhy => '原因（选填）';
+
+  @override
+  String get realtyTheirUnit => '意向房源';
+
+  @override
+  String get realtyDropUnit => '另选';
+
+  @override
+  String get realtySuits => '适合的房源';
+
+  @override
+  String get realtyPick => '选择';
+
+  @override
+  String get realtyOver => '略超预算';
+
+  @override
+  String get realtyAddVisit => '添加看房';
+
+  @override
+  String get realtyVisitWhat => '看哪里';
+
+  @override
+  String get realtyVisitWhen => '时间';
+
+  @override
+  String get realtyVisitSave => '确认看房';
+
+  @override
+  String get realtyVisitSaved => '看房已确认';
+
+  @override
+  String get realtyConfirm => '确认';
+
+  @override
+  String get realtyCame => '已到访';
+
+  @override
+  String get realtyMissed => '未到访';
+
+  @override
+  String get realtyCancelVisit => '取消看房';
+
+  @override
+  String get realtyCancelVisitText => '客户会在应用中收到通知。';
+
+  @override
+  String get realtyWish => '找什么';
+
+  @override
+  String get realtyContracts => '合同';
+
+  @override
+  String get realtyAgent => '跟进人';
+
+  @override
+  String get realtyGive => '转给他人';
+
+  @override
+  String get realtyNote => '写备注';
+
+  @override
   String minutesAgo(int count) {
     return '$count 分钟前';
   }
@@ -6307,6 +6516,36 @@ class AppLocalizationsZh extends AppLocalizations {
       count,
       locale: localeName,
       other: '看过 $count 次',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 位客户尚未联系',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyVisits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个看房待您答复',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '今天需联系 $count 位客户',
     );
     return '$_temp0';
   }

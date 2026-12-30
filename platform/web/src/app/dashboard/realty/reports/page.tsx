@@ -5,7 +5,7 @@ import type { DashKey } from "@/i18n/dashboard";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { realtyPage, realtyPeople, settingsOf } from "@/lib/realty/access";
 import { realtyMoney } from "@/lib/realty/pricing";
-import { periodOf, REALTY_PERIODS, reportOf } from "@/lib/realty/report";
+import { readReport, REALTY_PERIODS } from "@/lib/realty/report";
 import { getRealtyStore } from "@/lib/realty/store/server";
 import { CommissionButton } from "../contracts/work";
 import { Card, NotRealty, RealtyPage } from "../parts";
@@ -24,20 +24,10 @@ export default async function RealtyReportsPage({ searchParams }: { searchParams
   const store = await getRealtyStore();
   const app = desk.app.id;
   const settings = await settingsOf(desk.app);
-  const { from, to } = periodOf(period, new Date(), settings.timeZone);
-  const [counts, contracts, signed, visits, people] = await Promise.all([
-    store.leadCounts(app, from, to),
-    store.listContracts({ appId: app, status: "signed", signedFrom: from, signedTo: to }),
-    store.listContracts({ appId: app, status: "signed" }),
-    store.listViewings({ appId: app, statuses: ["done"], from, to, limit: 5000 }),
-    realtyPeople(desk.context),
-  ]);
-  const agents = new Map((await Promise.all([...new Set(visits.map((v) => v.leadId))].map((id) => store.getLead(app, id)))).flatMap((l) => (l ? [[l.id, l.agentId] as const] : [])));
-  const report = reportOf(counts, contracts, visits.map((viewing) => ({ viewing, agentId: agents.get(viewing.leadId) ?? null })));
+  const [{ report, owed }, people] = await Promise.all([readReport(store, app, period, new Date(), settings.timeZone), realtyPeople(desk.context)]);
   const nameOf = new Map(people.map((p) => [p.id, p.name]));
   const who = (id: string | null) => (id === null ? t("realty.nobody") : (nameOf.get(id) ?? t("realty.someone")));
   const money = (cents: number, short = false) => realtyMoney(cents, settings.currency, lang, short);
-  const owed = signed.filter((c) => c.commissionCents > 0 && c.commissionPaidAt === null);
   const most = Math.max(1, ...report.sources.map((s) => s.clients));
   return (
     <RealtyPage title={t("realty.reports")}>
