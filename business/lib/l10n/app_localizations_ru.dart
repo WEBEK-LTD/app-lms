@@ -5852,6 +5852,134 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get manageText =>
+      'Добавляйте, меняйте и удаляйте содержимое приложения и его настройки.';
+
+  @override
+  String get manageTitle => 'Управление';
+
+  @override
+  String get manageEmpty => 'Здесь пока нечем управлять.';
+
+  @override
+  String get manageContent => 'В вашем приложении';
+
+  @override
+  String get manageRequests => 'От ваших клиентов';
+
+  @override
+  String get addNew => 'Добавить';
+
+  @override
+  String get changeOrder => 'Изменить порядок';
+
+  @override
+  String get orderDone => 'Готово';
+
+  @override
+  String get moveUp => 'Выше';
+
+  @override
+  String get moveDown => 'Ниже';
+
+  @override
+  String get chooseFromList => 'Выберите из списка, чтобы увидеть здесь.';
+
+  @override
+  String get nothingFound => 'Ничего не найдено';
+
+  @override
+  String get nothingYet => 'Здесь пока пусто';
+
+  @override
+  String get filterAll => 'Все';
+
+  @override
+  String deleteEntryTitle(String name) {
+    return 'Удалить $name?';
+  }
+
+  @override
+  String get deleteEntryText => 'Сразу исчезнет из приложения, вернуть нельзя.';
+
+  @override
+  String get entryDeleted => 'Удалено';
+
+  @override
+  String get webLink => 'Ссылка';
+
+  @override
+  String get openLinkAction => 'Открыть';
+
+  @override
+  String get emailAction => 'Написать письмо';
+
+  @override
+  String get copyValue => 'Скопировать';
+
+  @override
+  String get valueCopied => 'Скопировано';
+
+  @override
+  String photoOf(String n, String total) {
+    return 'Фото $n из $total';
+  }
+
+  @override
+  String get photosStillSending => 'Подождите: фото ещё отправляются.';
+
+  @override
+  String get photoNotSent =>
+      'Одно фото не отправлено. Повторите или уберите его.';
+
+  @override
+  String get checkFields => 'Проверьте поля, отмеченные красным.';
+
+  @override
+  String get leaveFormTitle => 'Выйти без сохранения?';
+
+  @override
+  String get leaveFormText => 'Изменения будут потеряны.';
+
+  @override
+  String get leaveForm => 'Выйти';
+
+  @override
+  String get clearValue => 'Очистить';
+
+  @override
+  String get placeNotRead =>
+      'Здесь нет места. Вставьте числа или полную ссылку Google Карт.';
+
+  @override
+  String get placeHint =>
+      'В приложении карт удерживайте место, скопируйте числа (например, 30.0444, 31.2357) и вставьте сюда.';
+
+  @override
+  String get openMaps => 'Открыть карты';
+
+  @override
+  String get seeOnMap => 'Показать на карте';
+
+  @override
+  String get addRow => 'Добавить ещё';
+
+  @override
+  String get removeRow => 'Убрать';
+
+  @override
+  String get addPhotos => 'Добавить фото';
+
+  @override
+  String get removePhoto => 'Убрать фото';
+
+  @override
+  String get mainPhoto => 'Главное фото';
+
+  @override
+  String get makeMainPhoto => 'Сделать главным фото';
+
+  @override
   String minutesAgo(int count) {
     return '$count мин назад';
   }

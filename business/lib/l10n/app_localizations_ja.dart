@@ -5730,6 +5730,131 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get manageText => 'アプリの内容の追加・変更・削除と設定。';
+
+  @override
+  String get manageTitle => '管理';
+
+  @override
+  String get manageEmpty => 'まだ管理する項目はありません。';
+
+  @override
+  String get manageContent => 'アプリの内容';
+
+  @override
+  String get manageRequests => 'お客様から';
+
+  @override
+  String get addNew => '追加';
+
+  @override
+  String get changeOrder => '並べ替え';
+
+  @override
+  String get orderDone => '完了';
+
+  @override
+  String get moveUp => '上へ';
+
+  @override
+  String get moveDown => '下へ';
+
+  @override
+  String get chooseFromList => '一覧から選ぶとここに表示されます。';
+
+  @override
+  String get nothingFound => '見つかりませんでした';
+
+  @override
+  String get nothingYet => 'まだ何もありません';
+
+  @override
+  String get filterAll => 'すべて';
+
+  @override
+  String deleteEntryTitle(String name) {
+    return '$nameを削除しますか？';
+  }
+
+  @override
+  String get deleteEntryText => 'アプリからすぐに消え、元に戻せません。';
+
+  @override
+  String get entryDeleted => '削除しました';
+
+  @override
+  String get webLink => 'リンク';
+
+  @override
+  String get openLinkAction => '開く';
+
+  @override
+  String get emailAction => 'メールを送る';
+
+  @override
+  String get copyValue => 'コピー';
+
+  @override
+  String get valueCopied => 'コピーしました';
+
+  @override
+  String photoOf(String n, String total) {
+    return '写真 $n / $total';
+  }
+
+  @override
+  String get photosStillSending => '少しお待ちください。写真を送信中です。';
+
+  @override
+  String get photoNotSent => '送信できなかった写真があります。もう一度試すか、外してください。';
+
+  @override
+  String get checkFields => '赤い項目を確認してください。';
+
+  @override
+  String get leaveFormTitle => '保存せずに戻りますか？';
+
+  @override
+  String get leaveFormText => '変更した内容は失われます。';
+
+  @override
+  String get leaveForm => '戻る';
+
+  @override
+  String get clearValue => 'クリア';
+
+  @override
+  String get placeNotRead => '場所が含まれていません。座標か Google マップの完全なリンクを貼り付けてください。';
+
+  @override
+  String get placeHint =>
+      '地図アプリで場所を長押しし、座標（例: 30.0444, 31.2357）をコピーしてここに貼り付けてください。';
+
+  @override
+  String get openMaps => '地図アプリを開く';
+
+  @override
+  String get seeOnMap => '地図で見る';
+
+  @override
+  String get addRow => 'もう1つ追加';
+
+  @override
+  String get removeRow => '外す';
+
+  @override
+  String get addPhotos => '写真を追加';
+
+  @override
+  String get removePhoto => '写真を外す';
+
+  @override
+  String get mainPhoto => 'メイン写真';
+
+  @override
+  String get makeMainPhoto => 'メイン写真にする';
+
+  @override
   String minutesAgo(int count) {
     return '$count分前';
   }

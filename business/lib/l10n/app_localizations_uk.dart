@@ -5862,6 +5862,135 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get manageText =>
+      'Додавайте, змінюйте й видаляйте вміст застосунку та його налаштування.';
+
+  @override
+  String get manageTitle => 'Керування';
+
+  @override
+  String get manageEmpty => 'Тут поки нічим керувати.';
+
+  @override
+  String get manageContent => 'У вашому застосунку';
+
+  @override
+  String get manageRequests => 'Від ваших клієнтів';
+
+  @override
+  String get addNew => 'Додати';
+
+  @override
+  String get changeOrder => 'Змінити порядок';
+
+  @override
+  String get orderDone => 'Готово';
+
+  @override
+  String get moveUp => 'Вище';
+
+  @override
+  String get moveDown => 'Нижче';
+
+  @override
+  String get chooseFromList => 'Виберіть зі списку, щоб побачити тут.';
+
+  @override
+  String get nothingFound => 'Нічого не знайдено';
+
+  @override
+  String get nothingYet => 'Тут поки порожньо';
+
+  @override
+  String get filterAll => 'Усі';
+
+  @override
+  String deleteEntryTitle(String name) {
+    return 'Видалити $name?';
+  }
+
+  @override
+  String get deleteEntryText =>
+      'Одразу зникне із застосунку, повернути не можна.';
+
+  @override
+  String get entryDeleted => 'Видалено';
+
+  @override
+  String get webLink => 'Посилання';
+
+  @override
+  String get openLinkAction => 'Відкрити';
+
+  @override
+  String get emailAction => 'Написати листа';
+
+  @override
+  String get copyValue => 'Скопіювати';
+
+  @override
+  String get valueCopied => 'Скопійовано';
+
+  @override
+  String photoOf(String n, String total) {
+    return 'Фото $n з $total';
+  }
+
+  @override
+  String get photosStillSending => 'Зачекайте: фото ще надсилаються.';
+
+  @override
+  String get photoNotSent =>
+      'Одне фото не надіслано. Спробуйте ще раз або приберіть його.';
+
+  @override
+  String get checkFields => 'Перевірте поля, позначені червоним.';
+
+  @override
+  String get leaveFormTitle => 'Вийти без збереження?';
+
+  @override
+  String get leaveFormText => 'Зміни буде втрачено.';
+
+  @override
+  String get leaveForm => 'Вийти';
+
+  @override
+  String get clearValue => 'Очистити';
+
+  @override
+  String get placeNotRead =>
+      'Тут немає місця. Вставте числа або повне посилання Google Карт.';
+
+  @override
+  String get placeHint =>
+      'У застосунку карт утримуйте місце, скопіюйте числа (наприклад, 30.0444, 31.2357) і вставте сюди.';
+
+  @override
+  String get openMaps => 'Відкрити карти';
+
+  @override
+  String get seeOnMap => 'Показати на карті';
+
+  @override
+  String get addRow => 'Додати ще';
+
+  @override
+  String get removeRow => 'Прибрати';
+
+  @override
+  String get addPhotos => 'Додати фото';
+
+  @override
+  String get removePhoto => 'Прибрати фото';
+
+  @override
+  String get mainPhoto => 'Головне фото';
+
+  @override
+  String get makeMainPhoto => 'Зробити головним фото';
+
+  @override
   String minutesAgo(int count) {
     return '$count хв тому';
   }

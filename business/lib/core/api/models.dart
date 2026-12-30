@@ -465,6 +465,7 @@ class AppFeatures {
     this.prime = false,
     this.vip = false,
     this.siteOrders = false,
+    this.content = false,
   });
 
   factory AppFeatures.fromJson(Json json) => AppFeatures(
@@ -499,7 +500,12 @@ class AppFeatures {
     prime: boolean(json, 'prime'),
     vip: boolean(json, 'vip'),
     siteOrders: boolean(json, 'site_orders'),
+    content: boolean(json, 'content'),
   );
+
+  /// 315 The person can manage something of what the app holds (Manage).
+  /// Missing on older servers: false.
+  final bool content;
 
   final bool orders;
   final bool kitchen;

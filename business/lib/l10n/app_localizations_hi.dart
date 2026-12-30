@@ -5836,6 +5836,135 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get manageText =>
+      'ऐप की सामग्री जोड़ें, बदलें, हटाएँ और उसकी सेटिंग करें।';
+
+  @override
+  String get manageTitle => 'प्रबंधन';
+
+  @override
+  String get manageEmpty => 'यहाँ प्रबंधित करने के लिए अभी कुछ नहीं है।';
+
+  @override
+  String get manageContent => 'आपके ऐप में';
+
+  @override
+  String get manageRequests => 'आपके ग्राहकों से';
+
+  @override
+  String get addNew => 'जोड़ें';
+
+  @override
+  String get changeOrder => 'क्रम बदलें';
+
+  @override
+  String get orderDone => 'हो गया';
+
+  @override
+  String get moveUp => 'ऊपर ले जाएँ';
+
+  @override
+  String get moveDown => 'नीचे ले जाएँ';
+
+  @override
+  String get chooseFromList => 'यहाँ देखने के लिए सूची से चुनें।';
+
+  @override
+  String get nothingFound => 'कुछ नहीं मिला';
+
+  @override
+  String get nothingYet => 'अभी यहाँ कुछ नहीं है';
+
+  @override
+  String get filterAll => 'सभी';
+
+  @override
+  String deleteEntryTitle(String name) {
+    return '$name हटाएँ?';
+  }
+
+  @override
+  String get deleteEntryText =>
+      'यह तुरंत आपके ऐप से हट जाएगा और वापस नहीं लाया जा सकता।';
+
+  @override
+  String get entryDeleted => 'हटाया गया';
+
+  @override
+  String get webLink => 'इसका लिंक';
+
+  @override
+  String get openLinkAction => 'खोलें';
+
+  @override
+  String get emailAction => 'ईमेल भेजें';
+
+  @override
+  String get copyValue => 'कॉपी करें';
+
+  @override
+  String get valueCopied => 'कॉपी हो गया';
+
+  @override
+  String photoOf(String n, String total) {
+    return 'फ़ोटो $n / $total';
+  }
+
+  @override
+  String get photosStillSending => 'एक पल रुकें: फ़ोटो अभी भेजी जा रही हैं।';
+
+  @override
+  String get photoNotSent =>
+      'एक फ़ोटो नहीं भेजी गई। फिर कोशिश करें या उसे हटाएँ।';
+
+  @override
+  String get checkFields => 'लाल रंग वाले फ़ील्ड देखें।';
+
+  @override
+  String get leaveFormTitle => 'बिना सहेजे बाहर जाएँ?';
+
+  @override
+  String get leaveFormText => 'यहाँ किए गए बदलाव खो जाएँगे।';
+
+  @override
+  String get leaveForm => 'बाहर जाएँ';
+
+  @override
+  String get clearValue => 'मिटाएँ';
+
+  @override
+  String get placeNotRead =>
+      'इसमें कोई स्थान नहीं है। अंक या पूरा Google Maps लिंक चिपकाएँ।';
+
+  @override
+  String get placeHint =>
+      'मैप ऐप में जगह को दबाकर रखें, उसके अंक (जैसे 30.0444, 31.2357) कॉपी करें और यहाँ चिपकाएँ।';
+
+  @override
+  String get openMaps => 'मैप ऐप खोलें';
+
+  @override
+  String get seeOnMap => 'मैप पर देखें';
+
+  @override
+  String get addRow => 'एक और जोड़ें';
+
+  @override
+  String get removeRow => 'हटाएँ';
+
+  @override
+  String get addPhotos => 'फ़ोटो जोड़ें';
+
+  @override
+  String get removePhoto => 'फ़ोटो हटाएँ';
+
+  @override
+  String get mainPhoto => 'मुख्य फ़ोटो';
+
+  @override
+  String get makeMainPhoto => 'मुख्य फ़ोटो बनाएँ';
+
+  @override
   String minutesAgo(int count) {
     return '$count मिनट पहले';
   }

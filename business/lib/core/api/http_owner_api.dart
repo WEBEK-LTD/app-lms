@@ -6,6 +6,7 @@ import 'package:dio/dio.dart';
 import '../auth/token_manager.dart';
 import '../widgets/digits.dart';
 import 'api_exception.dart';
+import 'content_models.dart';
 import 'json.dart';
 import '../services/live_activity.dart';
 import 'models.dart';
@@ -1402,6 +1403,122 @@ class HttpOwnerApi implements OwnerApi {
       query: {'month': ?month},
     ),
   );
+
+  // 315 Everything the app holds.
+
+  String _content(String appId, String kind, [String? item]) =>
+      '${_app(appId)}/content/${Uri.encodeComponent(kind)}'
+      '${item == null ? '' : '/items/${Uri.encodeComponent(item)}'}';
+
+  @override
+  Future<List<ContentKind>> contentKinds(String appId) async => listOf(
+    await _get('${_app(appId)}/content'),
+    'items',
+    ContentKind.fromJson,
+  );
+
+  @override
+  Future<ContentPage> contentList(
+    String appId,
+    String kind, {
+    int page = 1,
+    String? filter,
+    String? search,
+    String? parent,
+  }) async => ContentPage.fromJson(
+    await _get(
+      _content(appId, kind),
+      query: {
+        'page': page,
+        'filter': ?filter,
+        if (search != null && search.isNotEmpty) 'q': search,
+        'parent': ?parent,
+      },
+    ),
+  );
+
+  @override
+  Future<ContentItem> contentItem(
+    String appId,
+    String kind,
+    String id, {
+    String? parent,
+  }) async => ContentItem.fromJson(
+    await _get(_content(appId, kind, id), query: {'parent': ?parent}),
+  );
+
+  @override
+  Future<ContentForm> contentForm(
+    String appId,
+    String kind, {
+    String? item,
+    String? parent,
+  }) async => ContentForm.fromJson(
+    await _get(
+      '${_content(appId, kind)}/form',
+      query: {'item': ?item, 'parent': ?parent},
+    ),
+  );
+
+  @override
+  Future<ContentSaved> saveContent(
+    String appId,
+    String kind,
+    ContentInput input, {
+    String? item,
+    String? parent,
+    bool single = false,
+  }) async {
+    final body = {...input.toJson(), 'parent': ?parent};
+    final path = _content(appId, kind, item);
+    return ContentSaved.fromJson(
+      item != null || single ? await _put(path, body) : await _post(path, body),
+    );
+  }
+
+  @override
+  Future<void> deleteContent(
+    String appId,
+    String kind,
+    String id, {
+    String? parent,
+  }) => _send('DELETE', _content(appId, kind, id), query: {'parent': ?parent});
+
+  @override
+  Future<void> moveContent(
+    String appId,
+    String kind,
+    String id, {
+    required bool up,
+    String? parent,
+  }) => _post('${_content(appId, kind, id)}/move', {
+    'step': up ? 'up' : 'down',
+    'parent': ?parent,
+  });
+
+  @override
+  Future<ContentActed> actOnContent(
+    String appId,
+    String kind,
+    String id,
+    String action, {
+    Map<String, String> values = const {},
+    String? parent,
+  }) async => ContentActed.fromJson(
+    await _post(
+      '${_content(appId, kind, id)}/actions/${Uri.encodeComponent(action)}',
+      {'values': values, 'parent': ?parent},
+    ),
+  );
+
+  @override
+  Future<String> uploadContentPicture(String appId, Uint8List bytes) async =>
+      str(
+        await _post('${_app(appId)}/content-pictures', {
+          'content': base64Encode(bytes),
+        }),
+        'id',
+      );
 
   // 125 A school's day.
 

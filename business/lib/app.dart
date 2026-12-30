@@ -263,7 +263,12 @@ class _BusinessAppState extends ConsumerState<BusinessApp>
         return Stack(
           fit: StackFit.expand,
           children: [
-            ?child,
+            // 315 Turned sideways, nothing under the camera at the side.
+            if (child != null)
+              ColoredBox(
+                color: Theme.of(context).scaffoldBackgroundColor,
+                child: SafeArea(top: false, bottom: false, child: child),
+              ),
             if (ringing != null)
               RingCard(
                 notice: ringing,

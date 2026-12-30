@@ -10470,6 +10470,246 @@ abstract class AppLocalizations {
   /// **'Gift card message: {message}'**
   String orderTextCard(String message);
 
+  /// No description provided for @manageText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add, change and delete what your app shows, and its settings.'**
+  String get manageText;
+
+  /// No description provided for @manageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get manageTitle;
+
+  /// No description provided for @manageEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to manage here yet.'**
+  String get manageEmpty;
+
+  /// No description provided for @manageContent.
+  ///
+  /// In en, this message translates to:
+  /// **'In your app'**
+  String get manageContent;
+
+  /// No description provided for @manageRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'From your customers'**
+  String get manageRequests;
+
+  /// No description provided for @addNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addNew;
+
+  /// No description provided for @changeOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the order'**
+  String get changeOrder;
+
+  /// No description provided for @orderDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get orderDone;
+
+  /// No description provided for @moveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get moveUp;
+
+  /// No description provided for @moveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get moveDown;
+
+  /// No description provided for @chooseFromList.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one from the list to see it here.'**
+  String get chooseFromList;
+
+  /// No description provided for @nothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get nothingFound;
+
+  /// No description provided for @nothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get nothingYet;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @deleteEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteEntryTitle(String name);
+
+  /// No description provided for @deleteEntryText.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes from your app at once and can\'t be brought back.'**
+  String get deleteEntryText;
+
+  /// No description provided for @entryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get entryDeleted;
+
+  /// No description provided for @webLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Its link'**
+  String get webLink;
+
+  /// No description provided for @openLinkAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openLinkAction;
+
+  /// No description provided for @emailAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send an email'**
+  String get emailAction;
+
+  /// No description provided for @copyValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copyValue;
+
+  /// No description provided for @valueCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get valueCopied;
+
+  /// No description provided for @photoOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {n} of {total}'**
+  String photoOf(String n, String total);
+
+  /// No description provided for @photosStillSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a moment: the photos are still being sent.'**
+  String get photosStillSending;
+
+  /// No description provided for @photoNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'A photo wasn\'t sent. Try it again or remove it.'**
+  String get photoNotSent;
+
+  /// No description provided for @checkFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the fields marked in red.'**
+  String get checkFields;
+
+  /// No description provided for @leaveFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get leaveFormTitle;
+
+  /// No description provided for @leaveFormText.
+  ///
+  /// In en, this message translates to:
+  /// **'What you changed here will be lost.'**
+  String get leaveFormText;
+
+  /// No description provided for @leaveForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get leaveForm;
+
+  /// No description provided for @clearValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearValue;
+
+  /// No description provided for @placeNotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no location in this. Paste the numbers or a full Google Maps link.'**
+  String get placeNotRead;
+
+  /// No description provided for @placeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In your maps app, press and hold the place, copy its numbers (like 30.0444, 31.2357) and paste them here.'**
+  String get placeHint;
+
+  /// No description provided for @openMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the maps app'**
+  String get openMaps;
+
+  /// No description provided for @seeOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'See it on the map'**
+  String get seeOnMap;
+
+  /// No description provided for @addRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another'**
+  String get addRow;
+
+  /// No description provided for @removeRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeRow;
+
+  /// No description provided for @addPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get addPhotos;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the photo'**
+  String get removePhoto;
+
+  /// No description provided for @mainPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Main photo'**
+  String get mainPhoto;
+
+  /// No description provided for @makeMainPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it the main photo'**
+  String get makeMainPhoto;
+
   /// No description provided for @minutesAgo.
   ///
   /// In en, this message translates to:

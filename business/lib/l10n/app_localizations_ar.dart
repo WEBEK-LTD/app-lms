@@ -5816,6 +5816,132 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get manageText => 'أضف محتوى تطبيقك وعدّله واحذفه، واضبط إعداداته.';
+
+  @override
+  String get manageTitle => 'الإدارة';
+
+  @override
+  String get manageEmpty => 'لا يوجد ما تديره هنا بعد.';
+
+  @override
+  String get manageContent => 'محتوى تطبيقك';
+
+  @override
+  String get manageRequests => 'من عملائك';
+
+  @override
+  String get addNew => 'إضافة';
+
+  @override
+  String get changeOrder => 'تغيير الترتيب';
+
+  @override
+  String get orderDone => 'تم';
+
+  @override
+  String get moveUp => 'إلى أعلى';
+
+  @override
+  String get moveDown => 'إلى أسفل';
+
+  @override
+  String get chooseFromList => 'اختر من القائمة لعرضه هنا.';
+
+  @override
+  String get nothingFound => 'لا توجد نتائج';
+
+  @override
+  String get nothingYet => 'لا يوجد شيء هنا بعد';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String deleteEntryTitle(String name) {
+    return 'حذف $name؟';
+  }
+
+  @override
+  String get deleteEntryText => 'يختفي من تطبيقك فورًا ولا يمكن استرجاعه.';
+
+  @override
+  String get entryDeleted => 'تم الحذف';
+
+  @override
+  String get webLink => 'الرابط';
+
+  @override
+  String get openLinkAction => 'فتح';
+
+  @override
+  String get emailAction => 'إرسال بريد';
+
+  @override
+  String get copyValue => 'نسخ';
+
+  @override
+  String get valueCopied => 'تم النسخ';
+
+  @override
+  String photoOf(String n, String total) {
+    return 'صورة $n من $total';
+  }
+
+  @override
+  String get photosStillSending => 'انتظر لحظة، ما زالت الصور تُرسل.';
+
+  @override
+  String get photoNotSent => 'لم تُرسل إحدى الصور. أعد المحاولة أو احذفها.';
+
+  @override
+  String get checkFields => 'راجع الخانات المعلّمة بالأحمر.';
+
+  @override
+  String get leaveFormTitle => 'الخروج بدون حفظ؟';
+
+  @override
+  String get leaveFormText => 'سيضيع ما غيّرته هنا.';
+
+  @override
+  String get leaveForm => 'خروج';
+
+  @override
+  String get clearValue => 'مسح';
+
+  @override
+  String get placeNotRead =>
+      'لا يوجد موقع في هذا النص. الصق الأرقام أو رابط خرائط Google كاملًا.';
+
+  @override
+  String get placeHint =>
+      'في تطبيق الخرائط اضغط مطولًا على المكان، انسخ أرقامه (مثل 30.0444, 31.2357) والصقها هنا.';
+
+  @override
+  String get openMaps => 'فتح تطبيق الخرائط';
+
+  @override
+  String get seeOnMap => 'عرضه على الخريطة';
+
+  @override
+  String get addRow => 'إضافة عنصر';
+
+  @override
+  String get removeRow => 'إزالة';
+
+  @override
+  String get addPhotos => 'إضافة صور';
+
+  @override
+  String get removePhoto => 'إزالة الصورة';
+
+  @override
+  String get mainPhoto => 'الصورة الرئيسية';
+
+  @override
+  String get makeMainPhoto => 'اجعلها الصورة الرئيسية';
+
+  @override
   String minutesAgo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

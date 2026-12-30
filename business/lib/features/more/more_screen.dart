@@ -64,6 +64,14 @@ class MoreScreen extends ConsumerWidget {
     );
 
     final tools = [
+      // 315 Everything the app holds, when it isn't a tab.
+      if (f.content && !inTabs.contains(Paths.manage))
+        tile(
+          AppIcons.manage,
+          l10n.manageTitle,
+          () => context.go(Paths.manage),
+          subtitle: l10n.manageText,
+        ),
       // 125 Studio apps' tools that aren't tabs.
       if (f.foodOrders && !inTabs.contains(Paths.foodOrders))
         tile(

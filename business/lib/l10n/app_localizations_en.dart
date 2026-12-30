@@ -5845,6 +5845,135 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get manageText =>
+      'Add, change and delete what your app shows, and its settings.';
+
+  @override
+  String get manageTitle => 'Manage';
+
+  @override
+  String get manageEmpty => 'There is nothing to manage here yet.';
+
+  @override
+  String get manageContent => 'In your app';
+
+  @override
+  String get manageRequests => 'From your customers';
+
+  @override
+  String get addNew => 'Add';
+
+  @override
+  String get changeOrder => 'Change the order';
+
+  @override
+  String get orderDone => 'Done';
+
+  @override
+  String get moveUp => 'Move up';
+
+  @override
+  String get moveDown => 'Move down';
+
+  @override
+  String get chooseFromList => 'Choose one from the list to see it here.';
+
+  @override
+  String get nothingFound => 'Nothing found';
+
+  @override
+  String get nothingYet => 'Nothing here yet';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String deleteEntryTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteEntryText =>
+      'It goes from your app at once and can\'t be brought back.';
+
+  @override
+  String get entryDeleted => 'Deleted';
+
+  @override
+  String get webLink => 'Its link';
+
+  @override
+  String get openLinkAction => 'Open';
+
+  @override
+  String get emailAction => 'Send an email';
+
+  @override
+  String get copyValue => 'Copy';
+
+  @override
+  String get valueCopied => 'Copied';
+
+  @override
+  String photoOf(String n, String total) {
+    return 'Photo $n of $total';
+  }
+
+  @override
+  String get photosStillSending =>
+      'Wait a moment: the photos are still being sent.';
+
+  @override
+  String get photoNotSent => 'A photo wasn\'t sent. Try it again or remove it.';
+
+  @override
+  String get checkFields => 'Check the fields marked in red.';
+
+  @override
+  String get leaveFormTitle => 'Leave without saving?';
+
+  @override
+  String get leaveFormText => 'What you changed here will be lost.';
+
+  @override
+  String get leaveForm => 'Leave';
+
+  @override
+  String get clearValue => 'Clear';
+
+  @override
+  String get placeNotRead =>
+      'There is no location in this. Paste the numbers or a full Google Maps link.';
+
+  @override
+  String get placeHint =>
+      'In your maps app, press and hold the place, copy its numbers (like 30.0444, 31.2357) and paste them here.';
+
+  @override
+  String get openMaps => 'Open the maps app';
+
+  @override
+  String get seeOnMap => 'See it on the map';
+
+  @override
+  String get addRow => 'Add another';
+
+  @override
+  String get removeRow => 'Remove';
+
+  @override
+  String get addPhotos => 'Add photos';
+
+  @override
+  String get removePhoto => 'Remove the photo';
+
+  @override
+  String get mainPhoto => 'Main photo';
+
+  @override
+  String get makeMainPhoto => 'Make it the main photo';
+
+  @override
   String minutesAgo(int count) {
     return '$count min ago';
   }

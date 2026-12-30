@@ -5852,6 +5852,135 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get manageText =>
+      'Uygulamanızdakileri ekleyin, değiştirin, silin ve ayarlarını yapın.';
+
+  @override
+  String get manageTitle => 'Yönet';
+
+  @override
+  String get manageEmpty => 'Burada henüz yönetilecek bir şey yok.';
+
+  @override
+  String get manageContent => 'Uygulamanızda';
+
+  @override
+  String get manageRequests => 'Müşterilerinizden';
+
+  @override
+  String get addNew => 'Ekle';
+
+  @override
+  String get changeOrder => 'Sırayı değiştir';
+
+  @override
+  String get orderDone => 'Bitti';
+
+  @override
+  String get moveUp => 'Yukarı taşı';
+
+  @override
+  String get moveDown => 'Aşağı taşı';
+
+  @override
+  String get chooseFromList => 'Burada görmek için listeden birini seçin.';
+
+  @override
+  String get nothingFound => 'Sonuç bulunamadı';
+
+  @override
+  String get nothingYet => 'Henüz bir şey yok';
+
+  @override
+  String get filterAll => 'Tümü';
+
+  @override
+  String deleteEntryTitle(String name) {
+    return '$name silinsin mi?';
+  }
+
+  @override
+  String get deleteEntryText =>
+      'Uygulamanızdan hemen kalkar ve geri getirilemez.';
+
+  @override
+  String get entryDeleted => 'Silindi';
+
+  @override
+  String get webLink => 'Bağlantısı';
+
+  @override
+  String get openLinkAction => 'Aç';
+
+  @override
+  String get emailAction => 'E-posta gönder';
+
+  @override
+  String get copyValue => 'Kopyala';
+
+  @override
+  String get valueCopied => 'Kopyalandı';
+
+  @override
+  String photoOf(String n, String total) {
+    return 'Fotoğraf $n / $total';
+  }
+
+  @override
+  String get photosStillSending => 'Bir dakika, fotoğraflar hâlâ gönderiliyor.';
+
+  @override
+  String get photoNotSent =>
+      'Bir fotoğraf gönderilemedi. Tekrar deneyin veya kaldırın.';
+
+  @override
+  String get checkFields => 'Kırmızıyla işaretli alanları kontrol edin.';
+
+  @override
+  String get leaveFormTitle => 'Kaydetmeden çıkılsın mı?';
+
+  @override
+  String get leaveFormText => 'Burada yaptığınız değişiklikler kaybolur.';
+
+  @override
+  String get leaveForm => 'Çık';
+
+  @override
+  String get clearValue => 'Temizle';
+
+  @override
+  String get placeNotRead =>
+      'Burada bir konum yok. Sayıları veya tam Google Haritalar bağlantısını yapıştırın.';
+
+  @override
+  String get placeHint =>
+      'Harita uygulamasında yere basılı tutun, sayılarını (30.0444, 31.2357 gibi) kopyalayıp buraya yapıştırın.';
+
+  @override
+  String get openMaps => 'Harita uygulamasını aç';
+
+  @override
+  String get seeOnMap => 'Haritada gör';
+
+  @override
+  String get addRow => 'Bir tane daha ekle';
+
+  @override
+  String get removeRow => 'Kaldır';
+
+  @override
+  String get addPhotos => 'Fotoğraf ekle';
+
+  @override
+  String get removePhoto => 'Fotoğrafı kaldır';
+
+  @override
+  String get mainPhoto => 'Ana fotoğraf';
+
+  @override
+  String get makeMainPhoto => 'Ana fotoğraf yap';
+
+  @override
   String minutesAgo(int count) {
     return '$count dk önce';
   }

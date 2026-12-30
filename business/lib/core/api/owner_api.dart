@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import '../services/live_activity.dart';
+import 'content_models.dart';
 import 'models.dart';
 import 'shop_models.dart';
 import 'staff_models.dart';
@@ -515,6 +516,73 @@ abstract class OwnerApi {
     int boutiqueId, {
     String? month,
   });
+
+  // 315 Everything the app holds, whatever its type
+  // (`/apps/{app_id}/content…`), changed with the dashboard's rules. An entry
+  // that belongs to another (a hotel's room) needs that one as [parent].
+
+  Future<List<ContentKind>> contentKinds(String appId);
+  Future<ContentPage> contentList(
+    String appId,
+    String kind, {
+    int page = 1,
+    String? filter,
+    String? search,
+    String? parent,
+  });
+  Future<ContentItem> contentItem(
+    String appId,
+    String kind,
+    String id, {
+    String? parent,
+  });
+
+  /// A new entry's form, [item]'s, or a page of settings.
+  Future<ContentForm> contentForm(
+    String appId,
+    String kind, {
+    String? item,
+    String? parent,
+  });
+
+  /// Adds one, changes [item], or saves a page of settings ([single]). Field
+  /// errors as [ApiException.fieldErrors], by the fields' names.
+  Future<ContentSaved> saveContent(
+    String appId,
+    String kind,
+    ContentInput input, {
+    String? item,
+    String? parent,
+    bool single = false,
+  });
+  Future<void> deleteContent(
+    String appId,
+    String kind,
+    String id, {
+    String? parent,
+  });
+
+  /// Up or down in its list.
+  Future<void> moveContent(
+    String appId,
+    String kind,
+    String id, {
+    required bool up,
+    String? parent,
+  });
+
+  /// Presses one of the entry's buttons.
+  Future<ContentActed> actOnContent(
+    String appId,
+    String kind,
+    String id,
+    String action, {
+    Map<String, String> values = const {},
+    String? parent,
+  });
+
+  /// Sends a photo for an entry; its ID goes with the form.
+  Future<String> uploadContentPicture(String appId, Uint8List bytes);
 
   // 125 A school's day.
   Future<SchoolToday> schoolToday(String appId);

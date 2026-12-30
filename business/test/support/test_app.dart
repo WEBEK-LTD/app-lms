@@ -460,6 +460,18 @@ class FakePicker implements MediaPicker {
     return next;
   }
 
+  /// 315 The photos chosen for an entry.
+  List<Uint8List> chosen = [];
+
+  @override
+  Future<List<Uint8List>> photos({
+    required bool camera,
+    required int max,
+  }) async {
+    sources.add(camera ? PickSource.cameraPhoto : PickSource.gallery);
+    return chosen.take(max).toList();
+  }
+
   @override
   Future<PickedFile?> reopen(
     String path,

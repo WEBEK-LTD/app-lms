@@ -207,6 +207,10 @@ abstract final class AppIcons {
   static const alerts = Symbols.monitoring_rounded;
   static const contract = Symbols.contract_rounded;
   static const pictures = Symbols.imagesmode_rounded;
+  // 315 What the app holds (features/content).
+  static const manage = Symbols.category_rounded;
+  static const order = Symbols.swap_vert_rounded;
+  static const addPhoto = Symbols.add_a_photo_rounded;
 }
 
 /// Icons that point a way (back, forward, send) turn round in Arabic.

@@ -17,6 +17,10 @@ import '../../features/catalog/catalog_screen.dart';
 import '../../features/chat/chat_conversation_screen.dart';
 import '../../features/chat/chat_reports_screen.dart';
 import '../../features/chat/chat_screen.dart';
+import '../../features/content/content_form_screen.dart';
+import '../../features/content/content_home_screen.dart';
+import '../../features/content/content_item_screen.dart';
+import '../../features/content/content_list_screen.dart';
 import '../../features/donations/donations_screen.dart';
 import '../../features/events/events_screen.dart';
 import '../../features/events/scanner_screen.dart';
@@ -344,6 +348,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (_, _) => const NotifyScreen(),
           ),
           GoRoute(path: Paths.stats, builder: (_, _) => const StatsScreen()),
+          // 315 Everything the app holds.
+          GoRoute(
+            path: Paths.manage,
+            builder: (_, _) => const ContentHomeScreen(),
+          ),
           GoRoute(path: Paths.more, builder: (_, _) => const MoreScreen()),
         ],
       ),
@@ -501,6 +510,36 @@ final routerProvider = Provider<GoRouter>((ref) {
       full(Paths.primeReviews, (_) => const PrimeReviewsScreen()),
       full(Paths.quickActions, (_) => const QuickActionsScreen()),
       full(Paths.vip, (_) => const VipScreen()),
+      // 315 Everything the app holds.
+      full(
+        '/content/:kind',
+        (s) => ContentListScreen(
+          key: ValueKey(s.uri.toString()),
+          kind: s.pathParameters['kind']!,
+          parent: s.uri.queryParameters['parent'],
+        ),
+      ),
+      full(
+        '/content/:kind/form',
+        (s) => ContentFormScreen(
+          kind: s.pathParameters['kind']!,
+          item: s.uri.queryParameters['item'],
+          parent: s.uri.queryParameters['parent'],
+        ),
+      ),
+      full(
+        '/content/:kind/settings',
+        (s) => ContentFormScreen(kind: s.pathParameters['kind']!, single: true),
+      ),
+      full(
+        '/content/:kind/items/:id',
+        (s) => ContentItemScreen(
+          key: ValueKey(s.uri.toString()),
+          kind: s.pathParameters['kind']!,
+          id: s.pathParameters['id']!,
+          parent: s.uri.queryParameters['parent'],
+        ),
+      ),
     ],
   );
   ref.onDispose(router.dispose);

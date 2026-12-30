@@ -5834,6 +5834,134 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get manageText =>
+      'ایپ کا مواد شامل کریں، بدلیں، حذف کریں اور ترتیبات کریں۔';
+
+  @override
+  String get manageTitle => 'انتظام';
+
+  @override
+  String get manageEmpty => 'یہاں ابھی انتظام کے لیے کچھ نہیں۔';
+
+  @override
+  String get manageContent => 'آپ کی ایپ میں';
+
+  @override
+  String get manageRequests => 'آپ کے گاہکوں کی طرف سے';
+
+  @override
+  String get addNew => 'شامل کریں';
+
+  @override
+  String get changeOrder => 'ترتیب بدلیں';
+
+  @override
+  String get orderDone => 'مکمل';
+
+  @override
+  String get moveUp => 'اوپر کریں';
+
+  @override
+  String get moveDown => 'نیچے کریں';
+
+  @override
+  String get chooseFromList => 'یہاں دیکھنے کے لیے فہرست سے چنیں۔';
+
+  @override
+  String get nothingFound => 'کچھ نہیں ملا';
+
+  @override
+  String get nothingYet => 'یہاں ابھی کچھ نہیں';
+
+  @override
+  String get filterAll => 'سب';
+
+  @override
+  String deleteEntryTitle(String name) {
+    return '$name حذف کریں؟';
+  }
+
+  @override
+  String get deleteEntryText =>
+      'یہ فوراً آپ کی ایپ سے ہٹ جائے گا اور واپس نہیں آ سکے گا۔';
+
+  @override
+  String get entryDeleted => 'حذف ہو گیا';
+
+  @override
+  String get webLink => 'اس کا لنک';
+
+  @override
+  String get openLinkAction => 'کھولیں';
+
+  @override
+  String get emailAction => 'ای میل بھیجیں';
+
+  @override
+  String get copyValue => 'کاپی کریں';
+
+  @override
+  String get valueCopied => 'کاپی ہو گیا';
+
+  @override
+  String photoOf(String n, String total) {
+    return 'تصویر $n از $total';
+  }
+
+  @override
+  String get photosStillSending => 'ایک لمحہ: تصاویر ابھی بھیجی جا رہی ہیں۔';
+
+  @override
+  String get photoNotSent => 'ایک تصویر نہیں گئی۔ دوبارہ کوشش کریں یا ہٹا دیں۔';
+
+  @override
+  String get checkFields => 'سرخ نشان والے خانے دیکھیں۔';
+
+  @override
+  String get leaveFormTitle => 'محفوظ کیے بغیر جائیں؟';
+
+  @override
+  String get leaveFormText => 'یہاں کی گئی تبدیلیاں ضائع ہو جائیں گی۔';
+
+  @override
+  String get leaveForm => 'جائیں';
+
+  @override
+  String get clearValue => 'صاف کریں';
+
+  @override
+  String get placeNotRead =>
+      'اس میں کوئی مقام نہیں۔ نمبر یا مکمل Google Maps لنک چسپاں کریں۔';
+
+  @override
+  String get placeHint =>
+      'نقشے کی ایپ میں جگہ کو دبا کر رکھیں، اس کے نمبر (جیسے 30.0444, 31.2357) کاپی کر کے یہاں چسپاں کریں۔';
+
+  @override
+  String get openMaps => 'نقشے کی ایپ کھولیں';
+
+  @override
+  String get seeOnMap => 'نقشے پر دیکھیں';
+
+  @override
+  String get addRow => 'ایک اور شامل کریں';
+
+  @override
+  String get removeRow => 'ہٹائیں';
+
+  @override
+  String get addPhotos => 'تصاویر شامل کریں';
+
+  @override
+  String get removePhoto => 'تصویر ہٹائیں';
+
+  @override
+  String get mainPhoto => 'مرکزی تصویر';
+
+  @override
+  String get makeMainPhoto => 'مرکزی تصویر بنائیں';
+
+  @override
   String minutesAgo(int count) {
     return '$count منٹ پہلے';
   }

@@ -5872,6 +5872,137 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get manageText =>
+      'Inhalte deiner App hinzufügen, ändern und löschen, und ihre Einstellungen.';
+
+  @override
+  String get manageTitle => 'Verwalten';
+
+  @override
+  String get manageEmpty => 'Hier gibt es noch nichts zu verwalten.';
+
+  @override
+  String get manageContent => 'In deiner App';
+
+  @override
+  String get manageRequests => 'Von deinen Kunden';
+
+  @override
+  String get addNew => 'Hinzufügen';
+
+  @override
+  String get changeOrder => 'Reihenfolge ändern';
+
+  @override
+  String get orderDone => 'Fertig';
+
+  @override
+  String get moveUp => 'Nach oben';
+
+  @override
+  String get moveDown => 'Nach unten';
+
+  @override
+  String get chooseFromList =>
+      'Wähle etwas aus der Liste, um es hier zu sehen.';
+
+  @override
+  String get nothingFound => 'Nichts gefunden';
+
+  @override
+  String get nothingYet => 'Noch nichts vorhanden';
+
+  @override
+  String get filterAll => 'Alle';
+
+  @override
+  String deleteEntryTitle(String name) {
+    return '$name löschen?';
+  }
+
+  @override
+  String get deleteEntryText =>
+      'Es verschwindet sofort aus deiner App und kann nicht wiederhergestellt werden.';
+
+  @override
+  String get entryDeleted => 'Gelöscht';
+
+  @override
+  String get webLink => 'Link';
+
+  @override
+  String get openLinkAction => 'Öffnen';
+
+  @override
+  String get emailAction => 'E-Mail senden';
+
+  @override
+  String get copyValue => 'Kopieren';
+
+  @override
+  String get valueCopied => 'Kopiert';
+
+  @override
+  String photoOf(String n, String total) {
+    return 'Foto $n von $total';
+  }
+
+  @override
+  String get photosStillSending =>
+      'Einen Moment: Die Fotos werden noch gesendet.';
+
+  @override
+  String get photoNotSent =>
+      'Ein Foto wurde nicht gesendet. Versuche es erneut oder entferne es.';
+
+  @override
+  String get checkFields => 'Prüfe die rot markierten Felder.';
+
+  @override
+  String get leaveFormTitle => 'Ohne Speichern verlassen?';
+
+  @override
+  String get leaveFormText => 'Deine Änderungen gehen verloren.';
+
+  @override
+  String get leaveForm => 'Verlassen';
+
+  @override
+  String get clearValue => 'Leeren';
+
+  @override
+  String get placeNotRead =>
+      'Darin ist kein Ort. Füge die Zahlen oder einen vollständigen Google-Maps-Link ein.';
+
+  @override
+  String get placeHint =>
+      'Halte in deiner Karten-App den Ort gedrückt, kopiere die Zahlen (wie 30.0444, 31.2357) und füge sie hier ein.';
+
+  @override
+  String get openMaps => 'Karten-App öffnen';
+
+  @override
+  String get seeOnMap => 'Auf der Karte ansehen';
+
+  @override
+  String get addRow => 'Weitere hinzufügen';
+
+  @override
+  String get removeRow => 'Entfernen';
+
+  @override
+  String get addPhotos => 'Fotos hinzufügen';
+
+  @override
+  String get removePhoto => 'Foto entfernen';
+
+  @override
+  String get mainPhoto => 'Hauptfoto';
+
+  @override
+  String get makeMainPhoto => 'Als Hauptfoto festlegen';
+
+  @override
   String minutesAgo(int count) {
     return 'vor $count Min.';
   }

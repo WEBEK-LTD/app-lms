@@ -3682,6 +3682,63 @@
       }
     }
   },
+  "manageText": "Add, change and delete what your app shows, and its settings.",
+  "manageTitle": "Manage",
+  "manageEmpty": "There is nothing to manage here yet.",
+  "manageContent": "In your app",
+  "manageRequests": "From your customers",
+  "addNew": "Add",
+  "changeOrder": "Change the order",
+  "orderDone": "Done",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "chooseFromList": "Choose one from the list to see it here.",
+  "nothingFound": "Nothing found",
+  "nothingYet": "Nothing here yet",
+  "filterAll": "All",
+  "deleteEntryTitle": "Delete {name}?",
+  "@deleteEntryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteEntryText": "It goes from your app at once and can't be brought back.",
+  "entryDeleted": "Deleted",
+  "webLink": "Its link",
+  "openLinkAction": "Open",
+  "emailAction": "Send an email",
+  "copyValue": "Copy",
+  "valueCopied": "Copied",
+  "photoOf": "Photo {n} of {total}",
+  "@photoOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "photosStillSending": "Wait a moment: the photos are still being sent.",
+  "photoNotSent": "A photo wasn't sent. Try it again or remove it.",
+  "checkFields": "Check the fields marked in red.",
+  "leaveFormTitle": "Leave without saving?",
+  "leaveFormText": "What you changed here will be lost.",
+  "leaveForm": "Leave",
+  "clearValue": "Clear",
+  "placeNotRead": "There is no location in this. Paste the numbers or a full Google Maps link.",
+  "placeHint": "In your maps app, press and hold the place, copy its numbers (like 30.0444, 31.2357) and paste them here.",
+  "openMaps": "Open the maps app",
+  "seeOnMap": "See it on the map",
+  "addRow": "Add another",
+  "removeRow": "Remove",
+  "addPhotos": "Add photos",
+  "removePhoto": "Remove the photo",
+  "mainPhoto": "Main photo",
+  "makeMainPhoto": "Make it the main photo",
   "minutesAgo": "{count} min ago",
   "@minutesAgo": {
     "placeholders": {

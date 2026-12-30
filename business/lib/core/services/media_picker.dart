@@ -1,4 +1,6 @@
 import 'dart:io';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:image_picker/image_picker.dart';
 
@@ -16,6 +18,10 @@ enum PickSource { cameraPhoto, cameraVideo, gallery }
 
 abstract class MediaPicker {
   Future<PickedFile?> pick(PickSource source);
+
+  /// 315 Photos for an entry (a product, a hotel), small enough to send:
+  /// one from the camera, or up to [max] from the gallery.
+  Future<List<Uint8List>> photos({required bool camera, required int max});
 
   /// The file of an upload that was left unfinished, if it's still there.
   Future<PickedFile?> reopen(String path, String name, int size, String type);
@@ -81,6 +87,33 @@ class ImagePickerMediaPicker implements MediaPicker {
     return DiskFile(file.path, file.name, await file.length(), type);
   }
 
+  static const _side = 2000.0;
+
+  @override
+  Future<List<Uint8List>> photos({
+    required bool camera,
+    required int max,
+  }) async {
+    final List<XFile> files;
+    if (camera || max == 1) {
+      final one = await _picker.pickImage(
+        source: camera ? ImageSource.camera : ImageSource.gallery,
+        maxWidth: _side,
+        maxHeight: _side,
+        imageQuality: 85,
+      );
+      files = [?one];
+    } else {
+      files = await _picker.pickMultiImage(
+        maxWidth: _side,
+        maxHeight: _side,
+        imageQuality: 85,
+        limit: max,
+      );
+    }
+    return [for (final f in files) await fitPhoto(await f.readAsBytes())];
+  }
+
   @override
   Future<PickedFile?> reopen(
     String path,
@@ -92,4 +125,40 @@ class ImagePickerMediaPicker implements MediaPicker {
     if (!await file.exists() || await file.length() != size) return null;
     return DiskFile(path, name, size, type);
   }
+}
+
+/// 315 The largest photo the server takes for an entry.
+const photoBytes = 3 * 1024 * 1024;
+
+/// A photo in a form the server takes: a JPEG or a PNG of 3 MB at most. The
+/// phone made it smaller already; what is still too big (a PNG) or of
+/// another kind (WebP) is drawn again.
+Future<Uint8List> fitPhoto(Uint8List bytes) async {
+  bool known(Uint8List b) =>
+      b.length > 4 &&
+      ((b[0] == 0xFF && b[1] == 0xD8) || (b[0] == 0x89 && b[1] == 0x50));
+  if (bytes.length <= photoBytes && known(bytes)) return bytes;
+  for (final side in const [1600, 1200, 800]) {
+    final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
+    final codec = await ui.instantiateImageCodecWithSize(
+      buffer,
+      getTargetSize: (width, height) {
+        final scale = side / (width > height ? width : height);
+        return scale >= 1
+            ? ui.TargetImageSize(width: width, height: height)
+            : ui.TargetImageSize(
+                width: (width * scale).round(),
+                height: (height * scale).round(),
+              );
+      },
+    );
+    final image = (await codec.getNextFrame()).image;
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    image.dispose();
+    codec.dispose();
+    if (data != null && data.lengthInBytes <= photoBytes) {
+      return data.buffer.asUint8List();
+    }
+  }
+  return bytes;
 }

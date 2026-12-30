@@ -18,6 +18,8 @@ abstract final class Paths {
   static const chat = '/chat';
   static const stats = '/stats';
   static const more = '/more';
+  // 315 Everything the app holds.
+  static const manage = '/manage';
 
   // Full screens.
   static const updates = '/updates';
@@ -110,6 +112,22 @@ abstract final class Paths {
   static const primeReviews = '/prime-reviews';
   static const quickActions = '/prime-actions';
   static const vip = '/vip';
+
+  // 315 The entries of a kind, one in full, its form (a new one without
+  // [item]), and a page of settings. [parent]: the entry they belong to.
+  static String contentList(String kind, {String? parent}) =>
+      _content(kind, '', {'parent': ?parent});
+  static String contentItem(String kind, String id, {String? parent}) =>
+      _content(kind, '/items/${Uri.encodeComponent(id)}', {'parent': ?parent});
+  static String contentForm(String kind, {String? item, String? parent}) =>
+      _content(kind, '/form', {'item': ?item, 'parent': ?parent});
+  static String contentSettings(String kind) => _content(kind, '/settings', {});
+
+  static String _content(String kind, String rest, Map<String, String> query) =>
+      Uri(
+        path: '/content/${Uri.encodeComponent(kind)}$rest',
+        queryParameters: query.isEmpty ? null : query,
+      ).toString();
 }
 
 /// 301 The screens of Yallapp's own team.
@@ -163,6 +181,7 @@ const tabRoots = {
   Paths.chat,
   Paths.stats,
   Paths.more,
+  Paths.manage,
   // 125
   Paths.foodOrders,
   Paths.shipments,

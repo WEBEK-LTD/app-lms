@@ -5709,6 +5709,130 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get manageText => '添加、修改和删除应用内容，并进行设置。';
+
+  @override
+  String get manageTitle => '管理';
+
+  @override
+  String get manageEmpty => '这里还没有可管理的内容。';
+
+  @override
+  String get manageContent => '应用内容';
+
+  @override
+  String get manageRequests => '来自顾客';
+
+  @override
+  String get addNew => '添加';
+
+  @override
+  String get changeOrder => '调整顺序';
+
+  @override
+  String get orderDone => '完成';
+
+  @override
+  String get moveUp => '上移';
+
+  @override
+  String get moveDown => '下移';
+
+  @override
+  String get chooseFromList => '从列表中选择一项，在此查看。';
+
+  @override
+  String get nothingFound => '未找到结果';
+
+  @override
+  String get nothingYet => '这里还没有内容';
+
+  @override
+  String get filterAll => '全部';
+
+  @override
+  String deleteEntryTitle(String name) {
+    return '删除$name？';
+  }
+
+  @override
+  String get deleteEntryText => '将立即从应用中移除，且无法恢复。';
+
+  @override
+  String get entryDeleted => '已删除';
+
+  @override
+  String get webLink => '链接';
+
+  @override
+  String get openLinkAction => '打开';
+
+  @override
+  String get emailAction => '发送邮件';
+
+  @override
+  String get copyValue => '复制';
+
+  @override
+  String get valueCopied => '已复制';
+
+  @override
+  String photoOf(String n, String total) {
+    return '第 $n 张，共 $total 张';
+  }
+
+  @override
+  String get photosStillSending => '请稍候，照片仍在上传。';
+
+  @override
+  String get photoNotSent => '有一张照片未发送。请重试或移除。';
+
+  @override
+  String get checkFields => '请检查标红的字段。';
+
+  @override
+  String get leaveFormTitle => '不保存就离开？';
+
+  @override
+  String get leaveFormText => '您所做的更改将会丢失。';
+
+  @override
+  String get leaveForm => '离开';
+
+  @override
+  String get clearValue => '清除';
+
+  @override
+  String get placeNotRead => '其中没有位置。请粘贴坐标或完整的 Google 地图链接。';
+
+  @override
+  String get placeHint => '在地图应用中长按该位置，复制坐标（如 30.0444, 31.2357）并粘贴到这里。';
+
+  @override
+  String get openMaps => '打开地图应用';
+
+  @override
+  String get seeOnMap => '在地图上查看';
+
+  @override
+  String get addRow => '再添加一项';
+
+  @override
+  String get removeRow => '移除';
+
+  @override
+  String get addPhotos => '添加照片';
+
+  @override
+  String get removePhoto => '移除照片';
+
+  @override
+  String get mainPhoto => '主图';
+
+  @override
+  String get makeMainPhoto => '设为主图';
+
+  @override
   String minutesAgo(int count) {
     return '$count 分钟前';
   }
