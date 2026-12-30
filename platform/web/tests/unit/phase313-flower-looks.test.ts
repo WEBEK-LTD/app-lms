@@ -1,12 +1,15 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { flowerColour } from "@/components/studio/flower-elements";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { backdropOf, CutPhoto, flowerColour, FlowerShop } from "@/components/studio/flower-elements";
 import { newApp } from "@/lib/app/setup";
 import type { App } from "@/lib/data/types";
 import { startLooks } from "@/lib/demo/picker";
 import type { StudioNode } from "@/lib/pages/types";
 import { parseStudioPage } from "@/lib/pages/validate";
 import { ar, en, tr } from "@/lib/studio/app-words";
+import { plainScreen, shopScreen } from "@/lib/studio/plain-screens";
 import { parseStudioScreens } from "@/lib/studio/screens";
 import type { SectionContext } from "@/lib/studio/sections";
 import { mainLookOf, signatureDesign, signatureLooksOf } from "@/lib/studio/demo-designs";
@@ -159,5 +162,32 @@ describe("313.11 the shop and a product's page in each look", () => {
       expect(nodes.some((node) => node.product_part?.related === "addons"), look).toBe(true);
     }
     expect(frames.size).toBe(4);
+  });
+});
+
+describe("313.12 the looks drawn on the website and in Studio as the app draws them", () => {
+  const picture = (inside: number[], edge: number[]) => new Uint8ClampedArray(Array.from({ length: 100 }, (_, i) => (i % 10 && i % 10 < 9 && i > 9 && i < 90 ? inside : edge)).flat());
+
+  it("tells a photo's backdrop by its edges, and never cuts one taken anywhere", () => {
+    expect(backdropOf(picture([200, 20, 40, 255], [255, 255, 255, 255]), 10, 10)).toBe("white");
+    expect(backdropOf(picture([200, 20, 40, 255], [0, 0, 0, 0]), 10, 10)).toBe("clear");
+    expect(backdropOf(picture([255, 255, 255, 255], [90, 60, 40, 255]), 10, 10)).toBe("photo");
+    const garden = renderToStaticMarkup(createElement(CutPhoto, { url: "/flower-photos/blush-bouquet.jpg", inset: 10 }));
+    expect(garden).toContain("object-fit:cover");
+    expect(garden).not.toMatch(/multiply|padding:10px/);
+    expect(renderToStaticMarkup(createElement(CutPhoto, { url: "/flower-photos/looks/fifty-red.webp", inset: 10 }))).toContain("object-fit:contain");
+  });
+
+  it("draws a flower look's shop in its own cards, every other shop as before", () => {
+    expect(shopScreen("search", "store", { shop: { look: "arch" } })).toMatchObject({ look: "cards", from: "products", shop: "arch" });
+    expect(shopScreen("search", "store", {})).toBeNull();
+    expect(shopScreen("favorites", "store", { shop: { look: "arch" } })).toBeNull();
+    expect(plainScreen("search", "store")).not.toHaveProperty("shop");
+    for (const look of ["petal", "tint", "glass", "arch"] as const) {
+      const html = renderToStaticMarkup(createElement(FlowerShop, { look, entries: [{ id: "1", title: "50 Red Roses", price: "E£1,290", imageUrl: "/flower-photos/looks/fifty-red.webp" }], filters: ["Roses"], dark: false, lang: "en", brand: "#C9472A", search: "Search", top: 0 }));
+      expect(html).toContain(`data-studio-flower-card="${look}"`);
+      expect(html).toContain("data-studio-flower-add");
+      expect(html.includes("50 stems"), look).toBe(look === "tint");
+    }
   });
 });

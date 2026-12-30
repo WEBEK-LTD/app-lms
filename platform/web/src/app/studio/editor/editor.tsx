@@ -11,6 +11,7 @@ import { useDashLang, useDashT, useKnownText } from "@/components/dashboard-i18n
 import { useOurPages } from "@/components/our-pages";
 import { StudioView, type ScreenPartInfo, type StudioEditing, type StudioLook } from "@/components/studio/view";
 import { quickAddOn } from "@/components/studio/quick-add";
+import { shopScreen } from "@/lib/studio/plain-screens";
 import { screenDrawing, screenLookSection } from "@/lib/studio/screen-drawing";
 import { screenEntries } from "@/lib/studio/screen-entries";
 import { launchPictures, withLaunchPictures, type StudioScreens } from "@/lib/studio/screens";
@@ -335,6 +336,8 @@ export function StudioEditor(props: StudioEditorProps) {
         words: { drawnLook: t("studio.screenDrawnLook"), drawnOwn: t("studio.screenDrawnOwn"), open: t("studio.screenOpenLooks"), hint: t("studio.screenDrawnHint", { screen: screenName }) },
         // 127 The screen's real content where the project has it (else its samples), not grey rows.
         entries: screenEntries(studio.screen, props.pickable, editLang),
+        // 313 The shop in the project's flower look.
+        plain: shopScreen(studio.screen, props.kind.type, studioScreens) ?? undefined,
       }
     : undefined;
   const words = { price: t("studio.price"), addPicture: t("studio.addPicture"), addVideo: t("studio.addVideo"), send: t("studio.send"), search: t("studio.search"), days: t("studio.days"), hours: t("studio.hours"), minutes: t("studio.minutes"), seconds: t("studio.seconds"), copy: t("studio.copyCode") };

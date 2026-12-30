@@ -13,6 +13,9 @@ interface FlowerWords {
   show: string;
   clock: string;
   add: string;
+  /** The shop's first filter, and how many stems a bouquet has. */
+  all: string;
+  stems: string;
   cardFor: string;
   cardText: string;
   cardUse: string;
@@ -33,6 +36,8 @@ export const FLOWER_WORDS: Record<"en" | "ar" | "tr", FlowerWords> = {
     show: "Show me the flowers",
     clock: "Order within 2 h 14 min for delivery today",
     add: "Add to cart",
+    all: "All",
+    stems: "{n} stems",
     cardFor: "A card for Nadia",
     cardText: "Every day with you feels like spring.",
     cardUse: "Use this card",
@@ -51,6 +56,8 @@ export const FLOWER_WORDS: Record<"en" | "ar" | "tr", FlowerWords> = {
     show: "اعرض الورود",
     clock: "اطلب خلال 2 س 14 د لتصل اليوم",
     add: "أضف إلى السلة",
+    all: "الكل",
+    stems: "{n} وردة",
     cardFor: "بطاقة لـ نادية",
     cardText: "كل يوم معك يشبه الربيع.",
     cardUse: "استخدم هذه البطاقة",
@@ -69,6 +76,8 @@ export const FLOWER_WORDS: Record<"en" | "ar" | "tr", FlowerWords> = {
     show: "Çiçekleri göster",
     clock: "Bugün teslim için 2 sa 14 dk içinde sipariş verin",
     add: "Sepete ekle",
+    all: "Tümü",
+    stems: "{n} dal",
     cardFor: "Nadia için bir kart",
     cardText: "Seninle her gün bahar gibi.",
     cardUse: "Bu kartı kullan",

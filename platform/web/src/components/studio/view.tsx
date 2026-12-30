@@ -857,6 +857,8 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
   if (node.type === "photo_hero" || node.type === "map_header" || node.type === "video_hero" || node.type === "parallax_banner") {
     for (const key of ["height", "paddingTop", "paddingBottom", "paddingInlineStart", "paddingInlineEnd", "background", "backgroundImage", "borderRadius", "overflow", "flexShrink"] as const) delete style[key];
   }
+  // 313 The gift sentence's parts draw their own paper, and its border colour is its ribbons', never a box around it, as in the app.
+  if (node.type === "gift_sentence") for (const key of ["border", "background", "boxShadow"] as const) delete style[key];
   // ——— 129.11–129.20 The premium elements' own cards and corners; a layout's premium card style. ———
   if (isPremiumContent(node.type)) {
     // 295.10 A card around one of them has its corners, as in the app; nothing is cut at them (a tile's shadow, the ring of the step now).
@@ -1109,7 +1111,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         );
       case "image":
         // 313 The photo without its white backdrop, on the element's own colour.
-        if (n.cutout && n.image_url) return <span style={{ display: "block", width: "100%", height: "100%", padding: 10, isolation: "auto" }}><CutPhoto url={n.image_url} /></span>;
+        if (n.cutout && n.image_url) return <CutPhoto url={n.image_url} inset={10} dark={dark} />;
         return n.image_url ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element -- any picture's link, drawn as the app draws it */}

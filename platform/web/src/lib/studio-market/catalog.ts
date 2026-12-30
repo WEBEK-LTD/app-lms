@@ -9,7 +9,7 @@ import { innerScreenName } from "../pages/inner-screens";
 import { APP_WORDS } from "../studio/app-words";
 import type { DesignFile } from "../studio/design-file";
 import { onlyNight, pageColoursOf } from "../studio/page-colours";
-import { plainScreen, type PlainScreen } from "../studio/plain-screens";
+import { plainScreen, shopScreen, type PlainScreen } from "../studio/plain-screens";
 import { screenDrawing, type ScreenDrawing } from "../studio/screen-drawing";
 import type { StudioScreens } from "../studio/screens";
 import { designerInitials, designerTint } from "./designers";
@@ -101,7 +101,7 @@ export function phoneScreen(page: StudioPage, engine: string, screens: StudioScr
   if (!page.screen || (page.screen === "product" && page.body.children?.length)) return undefined;
   const drawing = screenDrawing(page.screen, engine, screens);
   if (drawing) return { drawing };
-  const plain = plainScreen(page.screen, engine);
+  const plain = shopScreen(page.screen, engine, screens) ?? plainScreen(page.screen, engine);
   return { plain, ...(plain.look === "own" && nameIn ? { names: Object.fromEntries(languages.map((l) => [l, nameIn(l)])) } : {}) };
 }
 
