@@ -29,7 +29,7 @@ function AnnouncementLink({ announcement, text }: { announcement: Announcement; 
   if (!announcement.linkUrl) return null;
   const label = announcement.linkLabel ? inBrand(announcement.linkLabel, "en", text) : text.t("common.learnMore");
   return announcement.linkUrl.startsWith("/") ? (
-    <Link href={announcement.linkUrl} className="flex items-center gap-1 self-start font-semibold">
+    <Link href={announcement.linkUrl} prefetch={false} className="flex items-center gap-1 self-start font-semibold">
       {label}
       <Icon name="arrow_forward" size={18} />
     </Link>
