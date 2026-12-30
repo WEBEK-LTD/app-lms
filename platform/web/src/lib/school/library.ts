@@ -1,4 +1,5 @@
-import type { Lang } from "@/i18n/config";
+import type { CustomerLang } from "../i18n/customer-lang";
+import { everyLang, everyLangIn } from "../i18n/every-lang";
 import { addDays, utcToLocal } from "../bookings/time";
 import type { DataStore } from "../data/store";
 import type { App, SchoolBook, SchoolBookCopy, SchoolBookHold, SchoolBookLoan, SchoolLibrarySettings, SchoolPerson, SchoolSettings } from "../data/types";
@@ -73,24 +74,27 @@ export async function bookShelf(store: DataStore, appId: string, bookId: number,
   return { copies, onLoan, heldFor, free: copies.filter((c) => !onLoan.has(c.id) && !heldFor.has(c.id)), waiting: holds.filter((h) => h.status === "waiting") };
 }
 
-const READY: Record<Lang, (title: string, until: string) => Words> = {
+const READY: Record<CustomerLang, (title: string, until: string) => Words> = everyLang({
   en: (title, until) => ({ title: "Your book is waiting", body: `${title} is held for you at the library until ${until}.` }),
   ar: (title, until) => ({ title: "كتابك بانتظارك", body: `كتاب ${title} محجوز لك في المكتبة حتى ${until}.` }),
   tr: (title, until) => ({ title: "Kitabınız sizi bekliyor", body: `${title}, ${until} tarihine kadar kütüphanede sizin için ayrıldı.` }),
-};
+  fr: (title, until) => ({ title: "Votre livre vous attend", body: `${title} est réservé pour vous à la bibliothèque jusqu'au ${until}.` }),
+});
 
-const DUE: Record<"soon" | "overdue", Record<Lang, (name: string, title: string, due: string) => Words>> = {
+const DUE: Record<"soon" | "overdue", Record<CustomerLang, (name: string, title: string, due: string) => Words>> = everyLangIn({
   soon: {
     en: (name, title, due) => ({ title: "A library book is due soon", body: `${name}: ${title} goes back to the library by ${due}.` }),
     ar: (name, title, due) => ({ title: "موعد إعادة كتاب المكتبة قريب", body: `${name}: يُعاد كتاب ${title} إلى المكتبة قبل ${due}.` }),
     tr: (name, title, due) => ({ title: "Kütüphane kitabının iade günü yaklaşıyor", body: `${name}: ${title}, ${due} tarihine kadar kütüphaneye iade edilmeli.` }),
+    fr: (name, title, due) => ({ title: "Livre à rendre bientôt", body: `${name} : ${title} est à rendre à la bibliothèque avant le ${due}.` }),
   },
   overdue: {
     en: (name, title, due) => ({ title: "A library book is overdue", body: `${name}: ${title} was due back on ${due}. Please return it to the library.` }),
     ar: (name, title, due) => ({ title: "تأخرت إعادة كتاب المكتبة", body: `${name}: كان موعد إعادة كتاب ${title} يوم ${due}. يُرجى إعادته إلى المكتبة.` }),
     tr: (name, title, due) => ({ title: "Kütüphane kitabının iadesi gecikti", body: `${name}: ${title} ${due} tarihinde iade edilmeliydi. Lütfen kütüphaneye iade edin.` }),
+    fr: (name, title, due) => ({ title: "Livre en retard", body: `${name} : ${title} était à rendre le ${due}. Rapportez-le à la bibliothèque.` }),
   },
-};
+});
 
 async function safely(task: () => Promise<unknown>): Promise<void> {
   try {

@@ -25,6 +25,7 @@ import 'services/home_widget.dart';
 import 'services/links.dart';
 import 'services/live_activity.dart';
 import 'services/media_picker.dart';
+import 'services/print.dart';
 import 'services/privacy.dart';
 import 'services/push.dart';
 import 'services/ringtones.dart';
@@ -55,6 +56,11 @@ final biometricsProvider = Provider<Biometrics>((ref) => LocalBiometrics());
 /// 132 Hidden in the app switcher while the lock is on.
 final privacyProvider = Provider<PrivacyGuard>(
   (ref) => const PlatformPrivacyGuard(),
+);
+
+/// 306 The phone's print window; the tests replace it.
+final pdfPrinterProvider = Provider<PdfPrinter>(
+  (ref) => const PlatformPdfPrinter(),
 );
 
 final pushServiceProvider = Provider<PushService>(
@@ -116,20 +122,33 @@ class RingSettingsController extends Notifier<RingSettings> {
     await ref.read(ringNativeProvider).configure(state, words);
   }
 
-  /// Sends the choices unless the server has them (after sign-in, and after
-  /// each change while signed in).
-  Future<void> sendToServer({bool force = false}) async {
+  Future<void>? _sending;
+
+  /// Sends the choices unless the server has them: after sign-in, after each
+  /// change, and when the app comes back in front. 305 One at a time, so
+  /// that of two sounds tapped quickly the last one stays on the server.
+  Future<void> sendToServer() =>
+      _sending ??= _send().whenComplete(() => _sending = null);
+
+  Future<void> _send() async {
     final settings = ref.read(settingsProvider);
-    if (!force && settings.ringSettingsSent) return;
-    if (ref.read(sessionProvider) is! SignedIn) return;
+    if (settings.ringSettingsSent) return;
+    // 305 Whichever side is open: their own app's orders come to this phone
+    // on the team's side too.
+    if (!await ref.read(tokenManagerProvider).hasSession) return;
     try {
       final zone = await ref.read(ringNativeProvider).timeZone();
-      await ref
-          .read(apiProvider)
-          .setPushSounds(state.toApiJson(timeZone: zone));
-      await settings.setRingSettingsSent(true);
+      RingSettings sent;
+      do {
+        sent = state;
+        await ref
+            .read(apiProvider)
+            .setPushSounds(sent.toApiJson(timeZone: zone));
+        // Changed meanwhile: that one goes too.
+        if (identical(sent, state)) await settings.setRingSettingsSent(true);
+      } while (!identical(sent, state));
     } on Object {
-      // Tried again at the next start.
+      // Tried again when the app is next in front, or at its next start.
     }
   }
 }
@@ -216,7 +235,47 @@ final uploadTransportProvider = Provider<UploadTransport>((ref) {
   return HttpUploadTransport();
 });
 
-const supportedLanguages = ['en', 'ar', 'tr'];
+const supportedLanguages = [
+  'en',
+  'ar',
+  'tr',
+  'fr',
+  'de',
+  'es',
+  'hi',
+  'ur',
+  'ru',
+  'uk',
+  'zh',
+  'ko',
+  'ja',
+];
+
+/// Each language in its own words, as the pickers list them.
+const languageNames = {
+  'en': 'English',
+  'ar': 'العربية',
+  'tr': 'Türkçe',
+  'fr': 'Français',
+  'de': 'Deutsch',
+  'es': 'Español',
+  'hi': 'हिन्दी',
+  'ur': 'اردو',
+  'ru': 'Русский',
+  'uk': 'Українська',
+  'zh': '中文',
+  'ko': '한국어',
+  'ja': '日本語',
+};
+
+/// The languages of Yallapp's dashboard and server.
+const serverLanguages = ['en', 'ar', 'tr'];
+
+/// A language of this app that Yallapp's dashboard doesn't have.
+bool phoneOnly(String? code) => code != null && !serverLanguages.contains(code);
+
+/// The language of what Yallapp's server and the home-screen widget write.
+String serverLanguage(String code) => phoneOnly(code) ? 'en' : code;
 
 /// The language picked in Settings (or on the sign-in screen); null follows
 /// the phone.

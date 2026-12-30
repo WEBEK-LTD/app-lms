@@ -561,7 +561,7 @@ export const STORIES_EN: StoryCopy = {
             ["Calls and directions", "Call the customer; open the way in the phone's maps app."],
             ["Position, only when needed", "Shared while a parcel is on the way and the screen is open."],
             ["Its own store app", "\"Sahm Express Courier\": its own listing, icon and notifications, unlisted on the App Store for your couriers only."],
-            ["Or Yallapp Courier", "One app for couriers who ride for several companies; it's coming to Google Play and the App Store."],
+            ["Or Yallapp Courier", "One app for couriers who ride for several companies; it's on Google Play, and coming to the App Store."],
           ],
         },
         {

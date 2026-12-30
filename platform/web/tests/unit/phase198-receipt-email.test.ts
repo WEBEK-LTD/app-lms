@@ -22,7 +22,7 @@ describe("198 the order receipt email", () => {
   it("has the business's logo, says it has a light and a dark look, and has dark colours", () => {
     const html = orderReceiptHtml(base);
     expect(html).toContain('<img src="https://yallapp.com.tr/api/v1/assets/logo-1"');
-    expect(html).toContain('<meta name="color-scheme" content="light dark">');
+    expect(html).toContain('<meta name="color-scheme" content="light only">');
     expect(html).toContain('<meta name="supported-color-schemes" content="light dark">');
     expect(html).toContain("@media (prefers-color-scheme: dark)");
     expect(html).toContain("[data-ogsc]");

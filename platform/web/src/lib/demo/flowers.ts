@@ -46,8 +46,8 @@ export const FLOWER_COMMERCE: Pick<CatalogSettings, "delivery" | "gifts" | "area
       { id: "s4", start: "19:00", end: "22:00", capacity: null, feeCents: 80_00 },
     ],
   },
-  // 169 Yallapp's beginnings to tap, in English (the demo's main language), Arabic and Turkish.
-  gifts: { checkout: "gift", message: true, maxLength: 300, starters: giftBeginningsIn("en"), starterTexts: { ar: giftBeginningsIn("ar"), tr: giftBeginningsIn("tr") }, recipient: true, anonymous: true },
+  // 169 Yallapp's beginnings to tap, in English (the demo's main language), Arabic, Turkish and French.
+  gifts: { checkout: "gift", message: true, maxLength: 300, starters: giftBeginningsIn("en"), starterTexts: { ar: giftBeginningsIn("ar"), tr: giftBeginningsIn("tr"), fr: giftBeginningsIn("fr") }, recipient: true, anonymous: true },
   areas: [{ country: "EG", cities: ["Cairo", "Giza", "New Cairo"] }],
   shippingMode: "distance",
   // From the shop in Zamalek.
@@ -55,7 +55,7 @@ export const FLOWER_COMMERCE: Pick<CatalogSettings, "delivery" | "gifts" | "area
 };
 
 /** The demo's flash sale: Blush Garden a quarter off for 26 hours (made again each day), 12 bouquets at that price and 8 of them gone (4 left, as the story tells it). */
-export const FLOWER_FLASH_SALE = { title: "Blush hour", titles: { ar: "ساعة الورد", tr: "Pembe saat" }, percent: 25, hours: 26, limit: 12, sold: 8, skus: ["LQ-101"] } as const;
+export const FLOWER_FLASH_SALE = { title: "Blush hour", titles: { ar: "ساعة الورد", tr: "Pembe saat", fr: "L'heure rose" }, percent: 25, hours: 26, limit: 12, sold: 8, skus: ["LQ-101"] } as const;
 
 /** The demo's code shown in the app: 10% off a first bouquet from E£ 1,000 (the looks' coupon element). */
 export const FLOWER_COUPON = { code: "LEQAA10", percent: 10, minOrderCents: 1000_00 } as const;

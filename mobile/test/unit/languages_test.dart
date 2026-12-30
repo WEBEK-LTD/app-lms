@@ -12,18 +12,18 @@ Map<String, dynamic> arb(String code) =>
         as Map<String, dynamic>;
 
 void main() {
-  test('every English string has an Arabic and a Turkish translation', () {
+  test('every English string has its translation in every language', () {
     final english = arb('en').keys.where((k) => !k.startsWith('@')).toSet();
-    for (final code in ['ar', 'tr']) {
-      final translated = arb(code).keys.where((k) => !k.startsWith('@'));
+    for (final code in supportedLanguages.where((c) => c != 'en')) {
+      final strings = arb(code);
       expect(
-        english.difference(translated.toSet()),
+        english.difference(strings.keys.toSet()),
         isEmpty,
         reason: 'missing in $code',
       );
       for (final key in english) {
         expect(
-          (arb(code)[key] as String).trim(),
+          (strings[key] as String).trim(),
           isNotEmpty,
           reason: '$code $key',
         );
@@ -48,10 +48,37 @@ void main() {
     expect(en.countryName('EG'), 'Egypt');
   });
 
+  test('304 the app speaks French, with French plurals', () {
+    final fr = lookupAppLocalizations(const Locale('fr'));
+    expect(fr.tabCart, 'Panier');
+    expect(fr.bouquetStems(1), '1 tige');
+    expect(fr.bouquetStems(12), '12 tiges');
+  });
+
+  test('307 and the languages after it, each with its own plurals', () {
+    final ru = lookupAppLocalizations(const Locale('ru'));
+    // One, few, many: 1 and 21, 2 to 4, 5 to 20.
+    final forms = {
+      for (final n in [1, 21, 2, 3, 5, 11])
+        n: ru.lessonCount(n).replaceAll('$n', '#'),
+    };
+    expect(forms[1], forms[21]);
+    expect(forms[2], forms[3]);
+    expect(forms[5], forms[11]);
+    expect({forms[1], forms[2], forms[5]}, hasLength(3));
+    expect(
+      lookupAppLocalizations(const Locale('ja')).lessonCount(1),
+      contains('1'),
+    );
+  });
+
   test('language names are in their own language', () {
     expect(languageName('en'), 'English');
     expect(languageName('ar'), 'العربية');
     expect(languageName('tr'), 'Türkçe');
+    expect(languageName('fr'), 'Français');
+    expect(languageName('ur'), 'اردو');
+    expect(languageName('ja'), '日本語');
   });
 
   group('resolveLanguage', () {
@@ -80,8 +107,13 @@ void main() {
         resolveLanguage(saved: null, device: ['tr'], languages: null),
         'tr',
       );
+      // 304 Yallapp Courier, which has no server to say, in French too.
       expect(
-        resolveLanguage(saved: null, device: ['de'], languages: null),
+        resolveLanguage(saved: null, device: ['fr'], languages: null),
+        'fr',
+      );
+      expect(
+        resolveLanguage(saved: null, device: ['it'], languages: null),
         'en',
       );
     });

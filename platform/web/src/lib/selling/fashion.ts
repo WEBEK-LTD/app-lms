@@ -1,3 +1,4 @@
+import { moreText } from "../i18n/every-lang";
 import type { App, CatalogCategory, CatalogProduct, FashionSettings, SizeChart } from "../data/types";
 
 /**
@@ -56,7 +57,7 @@ export function fashionOf(app: Pick<App, "catalogSettings" | "appType" | "vertic
 /** `StoreConfig.size_chart`: its titles in the language asked for when the shop has them, else its own. */
 export function sizeChartJson(chart: SizeChart | null, lang: string | null): { headers: string[]; rows: string[][]; unit: "cm" | "in" } | null {
   if (!chart) return null;
-  const titles = (lang && chart.translations?.[lang]) || chart.headers;
+  const titles = (lang && chart.translations?.[lang]) || chart.headers.map((h) => moreText(h, lang) ?? h);
   return { headers: [...titles], rows: chart.rows.map((r) => [...r]), unit: chart.unit };
 }
 

@@ -1,4 +1,6 @@
+import { everyLang } from "../i18n/every-lang";
 import type { Lang } from "@/i18n/config";
+import { customerLang, dashboardLang, type CustomerLang } from "../i18n/customer-lang";
 import { formatDate } from "@/i18n/format";
 import type { DataStore } from "../data/store";
 import { ACTIVE_BOOKING_STATUSES, type App, type BookingAppointment } from "../data/types";
@@ -106,31 +108,35 @@ export async function rescheduleAppointment(deps: MoveDeps, appointment: Booking
   return { ok: false, code: "slot_taken", message: "This time isn't free. Please choose another one." };
 }
 
-/** What the customer reads, in the app's language (English, Arabic or Turkish; English otherwise). */
-export function movedMessage(lang: Lang, appointment: Pick<BookingAppointment, "serviceName" | "staffName" | "startAt">, timeZone: string): { title: string; body: string } {
+const MOVED = everyLang({
+  en: (service: string, staff: string, when: string) => ({ title: "Your appointment moved", body: `Your ${service} with ${staff} is now on ${when}.` }),
+  ar: (service, staff, when) => ({ title: "تم تغيير موعدك", body: `موعدك (${service}) مع ${staff} أصبح في ${when}.` }),
+  tr: (service, staff, when) => ({ title: "Randevunuzun saati değişti", body: `${staff} ile ${service} randevunuz artık ${when}.` }),
+  fr: (service, staff, when) => ({ title: "Rendez-vous déplacé", body: `${service} avec ${staff} : nouvel horaire le ${when}.` }),
+});
+
+/** What the customer reads, in the app's language (English, Arabic, Turkish or French; English otherwise). */
+export function movedMessage(lang: CustomerLang, appointment: Pick<BookingAppointment, "serviceName" | "staffName" | "startAt">, timeZone: string): { title: string; body: string } {
   const when = formatDate(lang, appointment.startAt, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone });
   const { serviceName: service, staffName: staff } = appointment;
-  switch (lang) {
-    case "ar":
-      return { title: "تم تغيير موعدك", body: `موعدك (${service}) مع ${staff} أصبح في ${when}.` };
-    case "tr":
-      return { title: "Randevunuzun saati değişti", body: `${staff} ile ${service} randevunuz artık ${when}.` };
-    default:
-      return { title: "Your appointment moved", body: `Your ${service} with ${staff} is now on ${when}.` };
-  }
+  return MOVED[lang](service, staff, when);
 }
 
-/** The app's main language (its published pages', else the draft's), when it is one we write. */
-export async function appLang(store: Pick<DataStore, "getAppLayout">, appId: string): Promise<Lang> {
+/** 304 The app's main language (its published pages', else the draft's), when it is one Yallapp writes to customers in. */
+export async function appCustomerLang(store: Pick<DataStore, "getAppLayout">, appId: string): Promise<CustomerLang> {
   const layout = await store.getAppLayout(appId);
-  const lang = (layout?.published ?? layout?.draft)?.languages.default;
-  return lang === "ar" || lang === "tr" ? lang : "en";
+  return customerLang((layout?.published ?? layout?.draft)?.languages.default);
+}
+
+/** The same as one of the dashboard's languages, for the texts without French yet. */
+export async function appLang(store: Pick<DataStore, "getAppLayout">, appId: string): Promise<Lang> {
+  return dashboardLang(await appCustomerLang(store, appId));
 }
 
 async function tellCustomer(deps: MoveDeps, appointment: BookingAppointment, timeZone: string): Promise<{ notified: boolean; pushed: number }> {
   const { store, app, now } = deps;
   if (appointment.userId === null) return { notified: false, pushed: 0 };
-  const message = movedMessage(await appLang(store, app.id), appointment, timeZone);
+  const message = movedMessage(await appCustomerLang(store, app.id), appointment, timeZone);
   const title = message.title.slice(0, NOTIFICATION_TITLE_MAX);
   const body = message.body.slice(0, NOTIFICATION_BODY_MAX);
   const notification = await store.createHostedNotification({ appId: app.id, userId: appointment.userId, title, body, createdAt: now });

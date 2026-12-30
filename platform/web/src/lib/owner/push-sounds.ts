@@ -1,4 +1,5 @@
 import type { OwnerDevice, OwnerPushKind, OwnerPushSounds } from "../data/types";
+import { compareVersions } from "../semver";
 
 /**
  * 207 Yallapp Business's ringtones: which sound each kind of push plays on a
@@ -10,7 +11,10 @@ import type { OwnerDevice, OwnerPushKind, OwnerPushSounds } from "../data/types"
  *   (`yb_title`, `yb_body`, `yb_group`, `yb_sound`, `yb_ring`) and shows it
  *   itself, on the chosen sound's notification channel, ringing on until it
  *   is opened when `yb_ring` is "1" (the app's own receiver). A phone that
- *   never saved them (an older app) gets the push as before.
+ *   never saved them (an older app) gets the push as before. 305 An app that
+ *   has ringtones (1.0.4) and whose choice isn't here yet still gets them so:
+ *   on Android the phone's own settings decide, an iPhone gets the app's
+ *   first sounds.
  * - iOS: the sound bundled in the app (`yb_ring_<id>.caf`, or the 25-second
  *   `yb_ring_<id>_long.caf` for a push that rings on), "default", or none.
  *   Orders are time-sensitive (a phone without that capability shows them as
@@ -95,6 +99,14 @@ export const OWNER_SUMMARY_AT = "23:00";
 /** The settings of a phone that saved none (only for reading back: such a phone gets pushes as before). */
 export function defaultPushSounds(): OwnerPushSounds {
   return { sounds: {}, ring: ["orders"], ringMinutes: 3, vibrate: true, alarmVolume: false, quiet: null, timeZone: null };
+}
+
+/** 305 The first Yallapp Business with ringtones of its own (Phase 207). */
+const FIRST_WITH_SOUNDS = "1.0.4";
+
+/** 305 Whether the app that signed in on this phone has ringtones (null or an odd version: it's taken as an older one). */
+function hasRingtones(version: string | null | undefined): boolean {
+  return Boolean(version) && compareVersions(version!, FIRST_WITH_SOUNDS) >= 0;
 }
 
 const isChoice = (value: unknown): value is OwnerSoundChoice => value === "default" || value === "silent" || (OWNER_RINGTONES as readonly string[]).includes(value as string);
@@ -236,8 +248,8 @@ export function soundByValue(bands: OwnerPushSounds["byValue"], value: number | 
 }
 
 /** `value`: 214 a new order's total in whole units, for ringing by order value. */
-export function pushDelivery(device: Pick<OwnerDevice, "platform" | "pushProvider" | "pushSounds">, kind: OwnerPushKind, now: Date, value: number | null = null): PushDelivery | null {
-  const saved = device.pushSounds ?? null;
+export function pushDelivery(device: Pick<OwnerDevice, "platform" | "pushProvider" | "pushSounds"> & Partial<Pick<OwnerDevice, "appVersion">>, kind: OwnerPushKind, now: Date, value: number | null = null): PushDelivery | null {
+  const saved = device.pushSounds ?? (hasRingtones(device.appVersion) ? defaultPushSounds() : null);
   if (!saved) return null;
   const group = OWNER_SOUND_GROUP_OF[kind];
   const quiet = group !== "orders" && inQuietHours(saved, now);

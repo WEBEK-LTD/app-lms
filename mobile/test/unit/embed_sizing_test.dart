@@ -74,10 +74,28 @@ void main() {
         embed: embed(provider: EmbedProvider.sameSite, height: '400'),
         contentWidth: 350,
         viewportHeight: 674,
-        reportedHeight: 812.4,
+        reportedHeight: 512.4,
       );
-      expect(size.height, 812.4);
+      expect(size.height, 512.4);
       expect(size.source, EmbedHeightSource.reported);
+      expect(size.capped, isFalse);
+    });
+
+    test('309 a reported height is capped and the page still scrolls', () {
+      final size = computeEmbedSize(
+        embed: embed(height: '400'),
+        contentWidth: 350,
+        viewportHeight: 674,
+        reportedHeight: 928,
+      );
+      expect(size.height, 674);
+      expect(size.source, EmbedHeightSource.reported);
+      expect(size.capped, isTrue);
+      expect(
+        size.sizedToContent,
+        isFalse,
+        reason: 'the page may have grown since it said its height',
+      );
     });
 
     test('3. provider aspect ratio: YouTube and Vimeo are 16:9', () {

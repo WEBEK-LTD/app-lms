@@ -1,3 +1,5 @@
+import { customerLangOrNull, type CustomerLang } from "../i18n/customer-lang";
+import { everyLangIn } from "../i18n/every-lang";
 import type { ProductSpec } from "../data/types";
 
 /**
@@ -52,32 +54,32 @@ export const SPEC_KEYS = [
 ] as const;
 export type SpecKey = (typeof SPEC_KEYS)[number];
 
-/** Each key's name in the app's three languages (the website's Arabic, MSA). */
-export const SPEC_NAMES: Record<SpecKey, { en: string; ar: string; tr: string }> = {
-  screen: { en: "Screen", ar: "الشاشة", tr: "Ekran" },
-  cpu: { en: "Processor", ar: "المعالج", tr: "İşlemci" },
-  gpu: { en: "Graphics", ar: "كرت الشاشة", tr: "Ekran kartı" },
-  ram: { en: "Memory", ar: "الذاكرة", tr: "Bellek" },
-  storage: { en: "Storage", ar: "السعة", tr: "Depolama" },
-  camera: { en: "Main camera", ar: "الكاميرا الخلفية", tr: "Arka kamera" },
-  front_camera: { en: "Front camera", ar: "الكاميرا الأمامية", tr: "Ön kamera" },
-  battery: { en: "Battery", ar: "البطارية", tr: "Batarya" },
-  charging: { en: "Charging", ar: "الشحن", tr: "Şarj" },
-  os: { en: "System", ar: "النظام", tr: "İşletim sistemi" },
-  refresh: { en: "Refresh rate", ar: "معدل التحديث", tr: "Yenileme hızı" },
-  connectivity: { en: "Connectivity", ar: "الاتصال", tr: "Bağlantı" },
-  water: { en: "Water resistance", ar: "مقاومة الماء", tr: "Suya dayanıklılık" },
-  weight: { en: "Weight", ar: "الوزن", tr: "Ağırlık" },
-  socket: { en: "Socket", ar: "المقبس", tr: "Soket" },
-  memory_type: { en: "Memory type", ar: "نوع الذاكرة", tr: "Bellek türü" },
-  watts: { en: "Power draw", ar: "استهلاك الطاقة", tr: "Güç tüketimi" },
-  psu_watts: { en: "Power supply", ar: "قدرة المزوّد", tr: "Güç kaynağı" },
-  form_factor: { en: "Form factor", ar: "المقاس", tr: "Form faktörü" },
-  condition: { en: "Condition", ar: "الحالة", tr: "Durum" },
-  grade: { en: "Grade", ar: "الدرجة", tr: "Sınıf" },
-  battery_health: { en: "Battery health", ar: "صحة البطارية", tr: "Pil sağlığı" },
-  warranty: { en: "Warranty", ar: "الضمان", tr: "Garanti" },
-};
+/** Each key's name in the app's languages (the website's Arabic, MSA). */
+export const SPEC_NAMES: Record<SpecKey, Record<CustomerLang, string>> = everyLangIn({
+  screen: { en: "Screen", ar: "الشاشة", tr: "Ekran", fr: "Écran" },
+  cpu: { en: "Processor", ar: "المعالج", tr: "İşlemci", fr: "Processeur" },
+  gpu: { en: "Graphics", ar: "كرت الشاشة", tr: "Ekran kartı", fr: "Carte graphique" },
+  ram: { en: "Memory", ar: "الذاكرة", tr: "Bellek", fr: "Mémoire vive" },
+  storage: { en: "Storage", ar: "السعة", tr: "Depolama", fr: "Stockage" },
+  camera: { en: "Main camera", ar: "الكاميرا الخلفية", tr: "Arka kamera", fr: "Appareil photo principal" },
+  front_camera: { en: "Front camera", ar: "الكاميرا الأمامية", tr: "Ön kamera", fr: "Caméra avant" },
+  battery: { en: "Battery", ar: "البطارية", tr: "Batarya", fr: "Batterie" },
+  charging: { en: "Charging", ar: "الشحن", tr: "Şarj", fr: "Charge" },
+  os: { en: "System", ar: "النظام", tr: "İşletim sistemi", fr: "Système" },
+  refresh: { en: "Refresh rate", ar: "معدل التحديث", tr: "Yenileme hızı", fr: "Taux de rafraîchissement" },
+  connectivity: { en: "Connectivity", ar: "الاتصال", tr: "Bağlantı", fr: "Connectivité" },
+  water: { en: "Water resistance", ar: "مقاومة الماء", tr: "Suya dayanıklılık", fr: "Résistance à l'eau" },
+  weight: { en: "Weight", ar: "الوزن", tr: "Ağırlık", fr: "Poids" },
+  socket: { en: "Socket", ar: "المقبس", tr: "Soket", fr: "Socket" },
+  memory_type: { en: "Memory type", ar: "نوع الذاكرة", tr: "Bellek türü", fr: "Type de mémoire" },
+  watts: { en: "Power draw", ar: "استهلاك الطاقة", tr: "Güç tüketimi", fr: "Consommation électrique" },
+  psu_watts: { en: "Power supply", ar: "قدرة المزوّد", tr: "Güç kaynağı", fr: "Alimentation" },
+  form_factor: { en: "Form factor", ar: "المقاس", tr: "Form faktörü", fr: "Format" },
+  condition: { en: "Condition", ar: "الحالة", tr: "Durum", fr: "État" },
+  grade: { en: "Grade", ar: "الدرجة", tr: "Sınıf", fr: "Grade" },
+  battery_health: { en: "Battery health", ar: "صحة البطارية", tr: "Pil sağlığı", fr: "État de la batterie" },
+  warranty: { en: "Warranty", ar: "الضمان", tr: "Garanti", fr: "Garantie" },
+});
 
 /** The words an owner may write for each key (lower case, any of the three languages), its own names included. */
 const SYNONYMS: Partial<Record<SpecKey, readonly string[]>> = {
@@ -119,8 +121,8 @@ export function specKeyOf(label: string): SpecKey | null {
 /** A spec's name in a language: a known key's own name, else the owner's words. */
 export function specLabel(spec: Pick<ProductSpec, "key" | "label">, lang: string | null | undefined): string {
   if (isSpecKey(spec.key)) {
-    const names = SPEC_NAMES[spec.key];
-    return lang === "ar" ? names.ar : lang === "tr" ? names.tr : lang === "en" ? names.en : spec.label;
+    const known = customerLangOrNull(lang);
+    return known ? SPEC_NAMES[spec.key][known] : spec.label;
   }
   return spec.label;
 }

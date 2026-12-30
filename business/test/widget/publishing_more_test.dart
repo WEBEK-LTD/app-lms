@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yallapp_business/core/api/fake_owner_api.dart';
 import 'package:yallapp_business/core/api/models.dart';
+import 'package:yallapp_business/core/providers.dart';
+import 'package:yallapp_business/core/session.dart';
 
 import '../support/nav.dart';
 import '../support/test_app.dart';
@@ -155,6 +157,25 @@ void main() {
     await go(tester, app, '/today');
     await seeOnToday(tester, find.text('Şimdi sizi bekleyenler'));
     expect(find.text('Şimdi sizi bekleyenler'), findsOneWidget);
+  });
+
+  testWidgets('304 Language: French is this phone\'s, not the dashboard\'s', (
+    tester,
+  ) async {
+    final app = TestApp();
+    await app.pump(tester);
+    await push(tester, app, '/settings/language');
+    await tapOn(tester, find.text('Français'));
+    // The account keeps the language it had, and doesn't bring it back.
+    expect(app.api.language, isNull);
+    app.api.language = 'tr';
+    await app.container.read(sessionProvider.notifier).refreshMe();
+    await tester.pump();
+    expect(app.container.read(languageCodeProvider), 'fr');
+    expect(find.text('Langue'), findsOneWidget);
+    await go(tester, app, '/today');
+    await seeOnToday(tester, find.text('À traiter maintenant'));
+    expect(find.text('À traiter maintenant'), findsOneWidget);
   });
 
   testWidgets('Legal links follow the language', (tester) async {

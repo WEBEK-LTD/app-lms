@@ -1,5 +1,6 @@
-import type { Lang } from "@/i18n/config";
-import { appLang } from "../bookings/reschedule";
+import type { CustomerLang } from "../i18n/customer-lang";
+import { everyLang } from "../i18n/every-lang";
+import { appCustomerLang as appLang } from "../bookings/reschedule";
 import type { DataStore } from "../data/store";
 import type { App, SchoolBehaviourAlerts, SchoolBehaviourCategory, SchoolBehaviourKind, SchoolBehaviourNote, SchoolPerson } from "../data/types";
 import type { SchoolDirectory } from "./service";
@@ -16,7 +17,7 @@ import { schoolSettingsOf } from "./settings";
 export const BEHAVIOUR_LIMITS = { categories: 40, name: 60, note: 500, points: 100 } as const;
 
 /** The categories a school starts with, in the app's language; the school changes them on Behaviour. */
-const SUGGESTED: Record<Lang, { name: string; kind: SchoolBehaviourKind; points: number }[]> = {
+const SUGGESTED: Record<CustomerLang, { name: string; kind: SchoolBehaviourKind; points: number }[]> = everyLang({
   en: [
     { name: "Helping others", kind: "positive", points: 2 },
     { name: "Great work", kind: "positive", points: 1 },
@@ -41,9 +42,17 @@ const SUGGESTED: Record<Lang, { name: string; kind: SchoolBehaviourKind; points:
     { name: "Ödev yapılmadı", kind: "negative", points: -1 },
     { name: "Dersi bölme", kind: "negative", points: -2 },
   ],
-};
+  fr: [
+    { name: "Entraide", kind: "positive", points: 2 },
+    { name: "Excellent travail", kind: "positive", points: 1 },
+    { name: "Participation", kind: "positive", points: 1 },
+    { name: "Retard en classe", kind: "negative", points: -1 },
+    { name: "Devoirs non faits", kind: "negative", points: -1 },
+    { name: "Perturbation du cours", kind: "negative", points: -2 },
+  ],
+});
 
-export function suggestedCategories(lang: Lang) {
+export function suggestedCategories(lang: CustomerLang) {
   return SUGGESTED[lang];
 }
 

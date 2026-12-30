@@ -5,6 +5,7 @@ import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../../core/api/models/models.dart';
 import '../../../../core/auth/auth_controller.dart';
+import '../../../../core/format/dates.dart' show datePattern;
 import '../../../../core/gate/app_gate.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/providers.dart';
@@ -18,6 +19,8 @@ import '../../../../core/widgets/premium_chrome.dart';
 import '../../../lms/data/lms_providers.dart' show unreadNotificationsProvider;
 import '../app_header.dart';
 import '../content_blocks.dart' show pageClockProvider;
+import '../../../../core/l10n/language.dart';
+import '../../account/choice_sheet.dart';
 import '../page_actions.dart' show headerMenuPage, openHeaderMenuPage;
 import '../side_menu.dart';
 
@@ -139,6 +142,18 @@ class StudioPremiumHeader extends ConsumerWidget {
           header: background,
           onPressed: () => openSideMenu(context),
         ),
+      // 304 The app's languages (the flower shop's home), across from the
+      // search and the bag, so the name in the middle keeps its room.
+      if (header.buttons.contains(StudioHeaderButton.language) &&
+          ref.watch(availableLanguagesProvider).length > 1)
+        ChromeGlassButton(
+          key: const ValueKey('studio-header-language'),
+          icon: AppIcons.web,
+          label: l10n.language,
+          onColour: onColour,
+          header: background,
+          onPressed: () => pickLanguage(context, ref),
+        ),
     ];
     final trailing = <Widget>[
       for (final b in header.buttons)
@@ -239,7 +254,10 @@ class StudioPremiumHeader extends ConsumerWidget {
             : title,
         subtitle: style == ChromeHeaderStyle.masthead
             ? DateFormat(
-                'EEEE d MMMM',
+                datePattern(
+                  'EEEE d MMMM',
+                  Localizations.localeOf(context).languageCode,
+                ),
                 Localizations.localeOf(context).languageCode,
               ).format(ref.watch(pageClockProvider)())
             : header.subtitle,
@@ -285,7 +303,7 @@ class StudioPremiumHeader extends ConsumerWidget {
   }
 
   static HeaderIcon? _iconOf(StudioHeaderButton b) => switch (b) {
-    StudioHeaderButton.menu => null,
+    StudioHeaderButton.menu || StudioHeaderButton.language => null,
     StudioHeaderButton.search => HeaderIcon.search,
     StudioHeaderButton.cart => HeaderIcon.cart,
     StudioHeaderButton.notifications => HeaderIcon.notifications,

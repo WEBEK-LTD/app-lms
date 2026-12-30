@@ -55,6 +55,7 @@ abstract final class AppIcons {
   static const forward = Symbols.chevron_right_rounded;
   static const back = Symbols.arrow_back_rounded;
   static const expand = Symbols.expand_more_rounded;
+  static const collapse = Symbols.expand_less_rounded;
   static const swap = Symbols.swap_horiz_rounded;
   static const search = Symbols.search_rounded;
   static const send = Symbols.send_rounded;
@@ -73,6 +74,8 @@ abstract final class AppIcons {
   static const freeze = Symbols.pause_circle_rounded;
   static const play = Symbols.play_arrow_rounded;
   static const copy = Symbols.content_copy_rounded;
+  static const copyAll = Symbols.copy_all_rounded;
+  static const print = Symbols.print_rounded;
   static const add = Symbols.add_rounded;
   static const edit = Symbols.edit_rounded;
   static const star = Symbols.star_rounded;

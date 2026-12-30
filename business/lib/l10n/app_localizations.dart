@@ -6,8 +6,18 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_hi.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_ko.dart';
+import 'app_localizations_ru.dart';
 import 'app_localizations_tr.dart';
+import 'app_localizations_uk.dart';
+import 'app_localizations_ur.dart';
+import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -96,8 +106,18 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
+    Locale('de'),
     Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('hi'),
+    Locale('ja'),
+    Locale('ko'),
+    Locale('ru'),
     Locale('tr'),
+    Locale('uk'),
+    Locale('ur'),
+    Locale('zh'),
   ];
 
   /// No description provided for @appTitle.
@@ -10354,6 +10374,102 @@ abstract class AppLocalizations {
   /// **'To'**
   String get tmQuietTo;
 
+  /// No description provided for @copyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy number'**
+  String get copyNumber;
+
+  /// No description provided for @numberCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Number copied'**
+  String get numberCopied;
+
+  /// No description provided for @copyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get copyAll;
+
+  /// No description provided for @allCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, number and address copied'**
+  String get allCopied;
+
+  /// No description provided for @printOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the order'**
+  String get printOrder;
+
+  /// No description provided for @printCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the gift card'**
+  String get printCard;
+
+  /// No description provided for @chooseCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the card'**
+  String get chooseCard;
+
+  /// No description provided for @cardOccasions.
+  ///
+  /// In en, this message translates to:
+  /// **'The occasion'**
+  String get cardOccasions;
+
+  /// No description provided for @printThisCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Print this card'**
+  String get printThisCard;
+
+  /// No description provided for @printUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone can\'t print right now.'**
+  String get printUnavailable;
+
+  /// No description provided for @openProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the product'**
+  String get openProduct;
+
+  /// No description provided for @showEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Show everything'**
+  String get showEverything;
+
+  /// No description provided for @showLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLess;
+
+  /// No description provided for @copyCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the message'**
+  String get copyCard;
+
+  /// No description provided for @cardCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'The message was copied'**
+  String get cardCopied;
+
+  /// No description provided for @orderTextCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift card message: {message}'**
+  String orderTextCard(String message);
+
   /// No description provided for @minutesAgo.
   ///
   /// In en, this message translates to:
@@ -10731,8 +10847,21 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['ar', 'en', 'tr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'ar',
+    'de',
+    'en',
+    'es',
+    'fr',
+    'hi',
+    'ja',
+    'ko',
+    'ru',
+    'tr',
+    'uk',
+    'ur',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -10743,10 +10872,30 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'ar':
       return AppLocalizationsAr();
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'ko':
+      return AppLocalizationsKo();
+    case 'ru':
+      return AppLocalizationsRu();
     case 'tr':
       return AppLocalizationsTr();
+    case 'uk':
+      return AppLocalizationsUk();
+    case 'ur':
+      return AppLocalizationsUr();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(

@@ -1,3 +1,5 @@
+import { customerLang } from "../i18n/customer-lang";
+import { everyLang } from "../i18n/every-lang";
 import type { ProductDimensions, ProductMakeDays } from "../data/types";
 
 /**
@@ -52,20 +54,21 @@ export function readProductDetails(v: { width?: string; depth?: string; height?:
   return { errors, dimensions, makeDays };
 }
 
-const WORDS = {
+const WORDS = everyLang({
   en: { w: "W", d: "D", h: "H", cm: "cm", day: "Made in 1 day", days: "Made in {n} days" },
   ar: { w: "", d: "", h: "", cm: "سم", day: "يُصنع في يوم واحد", days: "" },
   tr: { w: "G", d: "D", h: "Y", cm: "cm", day: "1 günde yapılır", days: "{n} günde yapılır" },
-} as const;
+  fr: { w: "L", d: "P", h: "H", cm: "cm", day: "Fabriqué en 1 jour", days: "Fabriqué en {n} jours" },
+});
 
-const wordsIn = (lang: string | null | undefined) => (lang === "ar" || lang === "tr" ? WORDS[lang] : WORDS.en);
+const wordsIn = (lang: string | null | undefined) => WORDS[customerLang(lang)];
 const num = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
 /**
  * "W 220 × D 95 × H 82 cm" in the app's language (only the sizes it has);
  * null without any. Arabic has no standard letters for them: "220 × 95 × 82
  * سم", the order width, depth, height, carried by the words around it
- * (228.8). Turkish keeps G, D and Y.
+ * (228.8). Turkish keeps G, D and Y, and French L, P and H.
  */
 export function dimensionsLine(d: ProductDimensions | null | undefined, lang: string | null | undefined): string | null {
   if (!d) return null;

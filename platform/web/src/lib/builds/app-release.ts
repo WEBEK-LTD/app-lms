@@ -24,7 +24,7 @@ import { buildOnly, isInProgress } from "./view";
  * build config: the app's build config is checked key by key by mobile/'s
  * tool, and nothing in the app changes with the number itself.
  */
-export const CLIENT_APP_RELEASE = 20;
+export const CLIENT_APP_RELEASE = 21;
 /*
  * The releases:
  * 1  Builds before Phase 138.
@@ -170,6 +170,17 @@ export const CLIENT_APP_RELEASE = 20;
  *    Bedo Pro's leftovers (#595): an exam inside its lesson, the course
  *    sheet with its details only, and no currency picker for an academy
  *    that sells nothing in the app.
+ * 20 271 A link opened inside the app shows only the close button above the
+ *    page.
+ * 21 309 An exam on another site, in a frame inside a lesson, scrolls to its
+ *    end (it was cut after its second answer). With it, what was ready
+ *    since 20: 263 no black screen when a protected lesson opens on an
+ *    iPhone; 289 the shops' boutiques, offers, spin wheel, group buying and
+ *    live shopping; 295 every template's pages readable on dark cards and
+ *    the prices' signs on their own side in Arabic; 304 and 307 the app in
+ *    French, German, Spanish, Hindi, Urdu, Russian, Ukrainian, Chinese,
+ *    Korean and Japanese, for the owners who offer them, with the language
+ *    button.
  */
 
 /** Builds made before 138 count as this release, so shipping 138 rebuilds nothing by itself. */

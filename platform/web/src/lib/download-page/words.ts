@@ -1,3 +1,6 @@
+import { CUSTOMER_LANGS } from "../i18n/customer-lang";
+import { everyLang } from "../i18n/every-lang";
+import { localeInfo } from "../i18n/locales";
 import type { DownloadPageLang } from "../data/types";
 
 /**
@@ -73,7 +76,7 @@ export interface DownloadWords {
   };
 }
 
-export const DOWNLOAD_WORDS: Record<DownloadPageLang, DownloadWords> = {
+export const DOWNLOAD_WORDS: Record<DownloadPageLang, DownloadWords> = everyLang({
   en: {
     appStoreLine: "Download on the",
     googlePlayLine: "Get it on",
@@ -263,10 +266,94 @@ export const DOWNLOAD_WORDS: Record<DownloadPageLang, DownloadWords> = {
       footer: (app) => `${app} adına gönderildi`,
     },
   },
-};
+  fr: {
+    appStoreLine: "Télécharger dans l'",
+    googlePlayLine: "Disponible sur",
+    appStoreLabel: (app) => `Télécharger ${app} dans l'App Store`,
+    googlePlayLabel: (app) => `Obtenir ${app} sur Google Play`,
+    newTab: "(s'ouvre dans un nouvel onglet)",
+    scanTitle: "Scannez pour télécharger",
+    scanText: "Visez le code avec l'appareil photo de votre téléphone. La bonne boutique d'applications s'ouvre.",
+    qrLabel: (app) => `Code QR pour télécharger ${app}`,
+    sendTitle: "Envoyer le lien sur votre téléphone",
+    sendText: "Saisissez votre numéro WhatsApp ou votre e-mail pour recevoir le lien de téléchargement.",
+    sendTextEmailOnly: "Saisissez votre e-mail pour recevoir le lien de téléchargement.",
+    field: "Numéro WhatsApp ou e-mail",
+    fieldEmailOnly: "E-mail",
+    placeholder: "+33 6 12 34 56 78 ou vous@example.com",
+    placeholderEmailOnly: "vous@example.com",
+    send: "Recevoir le lien",
+    sending: "Envoi…",
+    privacy: "Utilisé une seule fois pour envoyer ce lien, puis oublié.",
+    sent: "Envoyé",
+    sentText: (to) => `Le lien est en route vers ${to}. Ouvrez-le sur votre téléphone.`,
+    sendAnother: "Envoyer à un autre numéro ou e-mail",
+    errors: {
+      invalid: "Saisissez un numéro WhatsApp avec l'indicatif du pays, comme +33 6 12 34 56 78, ou une adresse e-mail.",
+      invalid_email: "Saisissez une adresse e-mail, comme vous@example.com.",
+      unavailable: "L'envoi par WhatsApp est impossible pour le moment. Saisissez plutôt votre e-mail.",
+      rate_limited: "Trop de tentatives. Patientez un peu, puis réessayez.",
+      already_sent: "Le lien a déjà été envoyé à cette adresse aujourd'hui. Consultez vos messages ou scannez le code.",
+      failed: "Impossible d'envoyer le lien pour le moment. Réessayez ou scannez le code.",
+    },
+    screenshots: (app) => `Captures d'écran de ${app}`,
+    screenshot: (n, total) => `Capture d'écran ${n} sur ${total}`,
+    scanHint: "Scannez avec l'appareil photo",
+    scanHintText: "La bonne boutique s'ouvre.",
+    inside: "Dans l'application",
+    previous: "Écrans précédents",
+    next: "Écrans suivants",
+    highlights: (app) => `Ce que ${app} vous offre`,
+    getTitle: (app) => `Obtenir ${app}`,
+    getText: "Sur votre téléphone en un instant : touchez votre boutique, scannez le code ou recevez le lien.",
+    labels: { screens: "Écrans", highlights: "Points forts", download: "Télécharger" },
+    privacyPolicy: "Politique de confidentialité",
+    support: "Assistance",
+    deleteAccount: "Supprimer votre compte",
+    languages: "Langue",
+    madeWith: "Créé avec Yallapp",
+    madeWithAround: ["Créé avec", ""],
+    message: (app, url) => `Voici le lien pour télécharger ${app} :\n${url}`,
+    messageNoName: (url) => `Voici le lien pour télécharger l'application :\n${url}`,
+    badgeLine: "Télécharger l'appli",
+    badgeAlt: (app) => `Télécharger l'application ${app}`,
+    email: {
+      subject: (app) => `Votre lien pour télécharger ${app}`,
+      preheader: (app) => `Ouvrez cet e-mail sur votre téléphone pour obtenir ${app}.`,
+      pill: "Lien de téléchargement",
+      title: (app) => `${app} sur votre téléphone`,
+      intro: (app) => `Ouvrez cet e-mail sur votre téléphone et touchez le bouton. Il vous mène à ${app} dans la boutique d'applications de votre téléphone.`,
+      button: "Télécharger l'application",
+      orCopy: "Ou ouvrez ce lien sur votre téléphone :",
+      why: (app) => `Vous avez demandé ce lien sur la page de téléchargement de ${app}. Votre adresse a seulement servi à l'envoyer et n'est pas conservée.`,
+      footer: (app) => `Envoyé pour ${app}`,
+    },
+  },
+});
 
 /** The page's languages, in the switcher's order. */
-export const DOWNLOAD_LANGS: readonly DownloadPageLang[] = ["en", "ar", "tr"];
+export const DOWNLOAD_LANGS: readonly DownloadPageLang[] = CUSTOMER_LANGS;
 
 /** Each language's own name, for the switcher. */
-export const DOWNLOAD_LANG_NAMES: Record<DownloadPageLang, string> = { en: "English", ar: "العربية", tr: "Türkçe" };
+export const DOWNLOAD_LANG_NAMES: Record<DownloadPageLang, string> = Object.fromEntries(CUSTOMER_LANGS.map((l) => [l, localeInfo(l)?.nativeName ?? l])) as Record<DownloadPageLang, string>;
+
+/** What the "Send me the link" form shows, in its language: texts alone (`{to}` where the number or email goes), for the browser. */
+export function sendFormWords(w: DownloadWords) {
+  return {
+    sendTitle: w.sendTitle,
+    sendText: w.sendText,
+    sendTextEmailOnly: w.sendTextEmailOnly,
+    field: w.field,
+    fieldEmailOnly: w.fieldEmailOnly,
+    placeholder: w.placeholder,
+    placeholderEmailOnly: w.placeholderEmailOnly,
+    send: w.send,
+    sending: w.sending,
+    privacy: w.privacy,
+    sent: w.sent,
+    sentText: w.sentText("{to}"),
+    sendAnother: w.sendAnother,
+    errors: w.errors,
+  };
+}
+export type SendFormWords = ReturnType<typeof sendFormWords>;

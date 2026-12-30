@@ -32,7 +32,10 @@ class SchoolScreen extends ConsumerWidget {
       final day = DateTime.tryParse(data.date);
       final date = day == null
           ? data.date
-          : DateFormat('EEEE d MMMM', context.lang).format(day);
+          : DateFormat(
+              datePattern('EEEE d MMMM', context.lang),
+              context.lang,
+            ).format(day);
       subtitle = data.closesAt == null
           ? date
           : l10n.schoolDateLine(date, data.closesAt!);

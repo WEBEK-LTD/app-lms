@@ -1,6 +1,9 @@
 import { detailsJson, factAttributesJson, productDetails, swatchFor } from "../../catalog/details";
 import { checkFulfilment, FULFILMENT_LABELS, fulfilmentConfigJson, fulfilmentOf, orderTimesJson } from "../../catalog/fulfilment";
 import { categoryNameIn } from "../../catalog/category-names";
+import { SERVED_ONLY_LANGUAGES, builtInText } from "../../i18n/builtin";
+import { customerLang, type CustomerLang } from "../../i18n/customer-lang";
+import { everyLang } from "../../i18n/every-lang";
 import { serverMessage } from "../../i18n/builtin";
 import { LOYALTY_HISTORY, loyaltyConfigJson, loyaltyOf, orderPointsJson, pointsAccountJson, usablePoints } from "../../catalog/loyalty";
 import { taxCents, taxLabel, taxOf } from "../../catalog/tax";
@@ -88,18 +91,20 @@ export interface CatalogDeps {
 }
 
 /** 228.7 What the owner's preview says at checkout while the shop has no payment method, in the app's language. */
-export const PREVIEW_CHECKOUT_NOTICE: Readonly<Record<"en" | "ar" | "tr", string>> = {
+export const PREVIEW_CHECKOUT_NOTICE: Readonly<Record<CustomerLang, string>> = everyLang({
   en: "This is a preview: turn on a payment method in your dashboard to start selling.",
   ar: "هذه معاينة: فعّل وسيلة دفع من لوحة التحكم لتبدأ البيع.",
   tr: "Bu bir önizleme: satışa başlamak için kontrol panelinden bir ödeme yöntemi etkinleştirin.",
-};
+  fr: "Ceci est un aperçu : activez un moyen de paiement dans votre tableau de bord pour commencer à vendre.",
+});
 
 /** 228.7 And while it has one but its plan doesn't include selling in the app. */
-export const PREVIEW_CHECKOUT_PLAN_NOTICE: Readonly<Record<"en" | "ar" | "tr", string>> = {
+export const PREVIEW_CHECKOUT_PLAN_NOTICE: Readonly<Record<CustomerLang, string>> = everyLang({
   en: "This is a preview: your current plan doesn't include selling in the app. Upgrade it from your dashboard to start selling.",
   ar: "هذه معاينة: خطتك الحالية لا تشمل البيع داخل التطبيق. رقِّها من لوحة التحكم لتبدأ البيع.",
   tr: "Bu bir önizleme: mevcut planınız uygulama içi satışı kapsamıyor. Satışa başlamak için kontrol panelinden planınızı yükseltin.",
-};
+  fr: "Ceci est un aperçu : votre formule actuelle ne comprend pas la vente dans l'application. Changez-en depuis votre tableau de bord pour commencer à vendre.",
+});
 
 type OrderBy = "newest" | "popular" | "rating" | "price_asc" | "price_desc" | "title";
 const ORDERS: OrderBy[] = ["newest", "popular", "rating", "price_asc", "price_desc", "title"];
@@ -475,7 +480,9 @@ export class CatalogConnector implements Connector {
     // 175 In the app's language when the owner named it so.
     // 208 Inside its main category, when that is one of the shop's.
     const parent = c.parentId && all.some((x) => x.id === c.parentId) ? c.parentId : null;
-    return { id: c.id, name: categoryNameIn(c, this.lang), count, parent_id: parent, image_url: pictured ? this.deps.assetUrl(pictured.imageAssetIds[0]!) : null };
+    // 304 A name without French (307 or a language after it) that is one of Yallapp's words ("Birthday") has Yallapp's.
+    const name = (this.lang && SERVED_ONLY_LANGUAGES.includes(this.lang) && !c.names?.[this.lang]?.trim() ? builtInText(c.name, this.lang) : null) ?? categoryNameIn(c, this.lang);
+    return { id: c.id, name, count, parent_id: parent, image_url: pictured ? this.deps.assetUrl(pictured.imageAssetIds[0]!) : null };
   }
 
   // Catalog
@@ -1041,7 +1048,7 @@ export class CatalogConnector implements Connector {
       const lang = (request.lang ?? "").toLowerCase().split(/[-_]/)[0];
       // What is missing: a payment method (with or without the plan's selling), else the plan's selling in the app.
       const notice = paymentsSetUp(this.deps.app) ? PREVIEW_CHECKOUT_PLAN_NOTICE : PREVIEW_CHECKOUT_NOTICE;
-      return error(409, "preview_checkout", notice[lang === "ar" || lang === "tr" ? lang : "en"]);
+      return error(409, "preview_checkout", notice[customerLang(lang)]);
     }
     if (this.deps.cardPayments === false) return error(403, "feature_disabled", "Ordering isn't available in this app.");
     if (this.fulfilment && !request.user) return error(401, "unauthorized", "Please sign in to order.");

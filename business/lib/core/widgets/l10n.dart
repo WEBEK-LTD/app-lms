@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 
 import '../../l10n/app_localizations.dart';
 
@@ -8,9 +8,76 @@ import '../../l10n/app_localizations.dart';
 /// first-strong isolate, so its words and numbers stay together and in order.
 String isolate(String text) => '\u2068$text\u2069';
 
+/// 306 A longer text somebody wrote (a product's description), in its own
+/// direction, so an English one keeps its full stops at its end on an Arabic
+/// screen; it stays at the start of the screen's side.
+class OwnText extends StatelessWidget {
+  const OwnText(this.text, {super.key, this.style, this.maxLines});
+
+  final String text;
+  final TextStyle? style;
+
+  /// The lines shown before "…"; all of them when null.
+  final int? maxLines;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    maxLines: maxLines,
+    overflow: maxLines == null ? null : TextOverflow.ellipsis,
+    textDirection: Bidi.startsWithRtl(text)
+        ? TextDirection.rtl
+        : Bidi.startsWithLtr(text)
+        ? TextDirection.ltr
+        : null,
+    textAlign: Directionality.of(context) == TextDirection.rtl
+        ? TextAlign.right
+        : TextAlign.left,
+    style: style,
+  );
+}
+
 extension L10nContext on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
   String get lang => Localizations.localeOf(this).languageCode;
+}
+
+/// 307 [pattern] in the order the language writes a date: the month before
+/// the day in Chinese, Japanese and Korean ("10月12日"), "12. Oktober" in
+/// German, "12 de octubre" in Spanish, a month on its own in the nominative
+/// in Russian and Ukrainian ("Октябрь 2026"). Other languages keep it.
+String datePattern(String pattern, String locale) {
+  final language = locale.split(RegExp('[_-]')).first;
+  switch (language) {
+    case 'zh' || 'ja' || 'ko':
+      final korean = language == 'ko';
+      final day = korean ? 'M월 d일' : 'M月d日';
+      final year = korean ? 'y년 ' : 'y年';
+      final weekday = language == 'zh' ? ' EEE' : ' (EEE)';
+      return switch (pattern) {
+        'd MMM' || 'd MMMM' => day,
+        'd MMM y' || 'd MMMM y' => '$year$day',
+        'EEE d MMM' => '$day$weekday',
+        'EEEE d MMMM' || 'EEEE, d MMMM' => '$day EEEE',
+        'd MMM, HH:mm' => '$day HH:mm',
+        'MMMM y' => korean ? 'y년 M월' : 'y年M月',
+        _ => pattern,
+      };
+    case 'de':
+      return pattern.replaceFirst('d MMM', 'd. MMM');
+    case 'es':
+      return pattern
+          .replaceFirst('d MMMM', "d 'de' MMMM")
+          .replaceFirst('MMMM y', "MMMM 'de' y");
+    case 'ru' || 'uk':
+      return switch (pattern) {
+        'MMMM' => 'LLLL',
+        'MMMM y' => 'LLLL y',
+        _ => pattern,
+      };
+    default:
+      return pattern;
+  }
 }
 
 /// 59 Dates and times in the person's language.

@@ -1,4 +1,6 @@
-import type { Lang } from "@/i18n/config";
+import { isArabicScript } from "../i18n/more/languages";
+import type { CustomerLang } from "../i18n/customer-lang";
+import { KEEP_COLOURS } from "./keep-colours";
 
 /**
  * 198, 199 The look of the emails a client's app sends its own customers
@@ -8,12 +10,12 @@ import type { Lang } from "@/i18n/config";
  * the customer's language (Arabic right to left), by day and by night: the
  * email says it has both looks (`color-scheme`), a mail app in dark mode
  * takes the dark colours (`prefers-color-scheme`, Outlook's `[data-ogsc]`),
- * and the light colours stay readable where a mail app turns them around by
- * itself (Gmail). Tables and inline styles, at most 600 px wide.
+ * and Gmail leaves them as they are (301.13); they stay readable where a mail
+ * app turns them around by itself. Tables and inline styles, at most 600 px wide.
  */
 
 export interface AppEmailShell {
-  lang: Lang;
+  lang: CustomerLang;
   /** The app's name. */
   appName: string;
   /** The app's logo, else its icon, as a public address; null for none. */
@@ -50,12 +52,12 @@ export function tintColour(colour: string, t: number): string {
 }
 
 /** Which side a line starts and ends on in this language. */
-export function sides(lang: Lang): { dir: "rtl" | "ltr"; start: "right" | "left"; end: "left" | "right" } {
-  return lang === "ar" ? { dir: "rtl", start: "right", end: "left" } : { dir: "ltr", start: "left", end: "right" };
+export function sides(lang: CustomerLang): { dir: "rtl" | "ltr"; start: "right" | "left"; end: "left" | "right" } {
+  return isArabicScript(lang) ? { dir: "rtl", start: "right", end: "left" } : { dir: "ltr", start: "left", end: "right" };
 }
 
 /** A padded row of the card. */
-export function cardRow(lang: Lang, inner: string, padding = "0 32px"): string {
+export function cardRow(lang: CustomerLang, inner: string, padding = "0 32px"): string {
   const { dir, start } = sides(lang);
   return `<tr><td class="ylp-pad" style="padding:${padding};text-align:${start}" dir="${dir}">${inner}</td></tr>`;
 }
@@ -80,7 +82,7 @@ export function paragraph(text: string, options: { muted?: boolean; strong?: boo
 /** The whole email. */
 export function appEmailHtml(shell: AppEmailShell): string {
   const { dir } = sides(shell.lang);
-  const rtl = shell.lang === "ar";
+  const rtl = isArabicScript(shell.lang);
   const brand = hexColour(shell.brand);
   const name = escapeHtml(shell.appName);
   const font = rtl ? "Tahoma,'Segoe UI',Arial,sans-serif" : "-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
@@ -100,7 +102,7 @@ export function appEmailHtml(shell: AppEmailShell): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="x-apple-disable-message-reformatting">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="${KEEP_COLOURS}">
 <meta name="supported-color-schemes" content="light dark">
 <title>${escapeHtml(shell.title)}</title>
 <style>

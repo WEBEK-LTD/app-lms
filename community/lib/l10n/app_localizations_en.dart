@@ -63,6 +63,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get langTurkish => 'Türkçe';
 
   @override
+  String get langFrench => 'Français';
+
+  @override
   String get authHeadline1 => 'Build apps.';
 
   @override

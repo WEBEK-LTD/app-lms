@@ -1029,6 +1029,168 @@ class LineSale {
   final int? percent;
 }
 
+/// 306 The product a line sold, in full, as the shop has it today: its
+/// pictures, the link a customer opens it with, its description and
+/// everything written about it, each under its name (the server's words).
+class LineProduct {
+  const LineProduct({
+    this.url,
+    this.sku,
+    this.images = const [],
+    this.description,
+    this.details = const [],
+    this.info = const [],
+  });
+
+  static LineProduct? tryParse(Json? json) => json == null
+      ? null
+      : LineProduct(
+          url: optStr(json, 'url'),
+          sku: optStr(json, 'sku'),
+          images: strings(json, 'images'),
+          description: optStr(json, 'description'),
+          details: listOf(
+            json,
+            'details',
+            (d) => (label: str(d, 'label'), value: str(d, 'value')),
+          ),
+          info: listOf(
+            json,
+            'info',
+            (d) => (title: str(d, 'title'), text: str(d, 'text')),
+          ),
+        );
+
+  final String? url;
+
+  /// The shop's code of what was ordered (also among [details]).
+  final String? sku;
+  final List<String> images;
+  final String? description;
+  final List<({String label, String value})> details;
+  final List<({String title, String text})> info;
+}
+
+/// 306 Left, top, width and height, each a part of a gift card's page (0 to 1).
+typedef CardBox = (double, double, double, double);
+
+CardBox _cardBox(Object? value) {
+  final at = [
+    for (final n in value is List ? value : const [])
+      n is num ? n.toDouble() : 0.0,
+  ];
+  return at.length == 4 ? (at[0], at[1], at[2], at[3]) : (0.1, 0.1, 0.8, 0.6);
+}
+
+int _cardColor(String value) =>
+    0xFF000000 | (int.tryParse(value.replaceFirst('#', ''), radix: 16) ?? 0);
+
+/// 306 A gift card to print: an A6 page on its side ([page], in points), its
+/// picture without a word on it, and where the customer's words and the
+/// shop's logo go.
+class GiftCardDesign {
+  const GiftCardDesign({
+    required this.id,
+    required this.group,
+    required this.name,
+    this.picture,
+    this.marks = const [],
+    required this.words,
+    required this.foot,
+    required this.ink,
+    required this.soft,
+    this.largest = 26,
+    this.logo = true,
+  });
+
+  factory GiftCardDesign.fromJson(Json json) => GiftCardDesign(
+    id: str(json, 'id'),
+    group: str(json, 'group'),
+    name: str(json, 'name'),
+    picture: optStr(json, 'preview_url'),
+    marks: listOf(
+      json,
+      'marks',
+      (m) => (box: _cardBox(m['box']), line: (m['line'] as num?)?.toDouble()),
+    ),
+    words: _cardBox(json['words']),
+    foot: _cardBox(json['foot']),
+    ink: _cardColor(str(json, 'ink')),
+    soft: _cardColor(str(json, 'soft')),
+    largest: (json['largest'] as num?)?.toDouble() ?? 26,
+    logo: json['logo'] != false,
+  );
+
+  static const page = (width: 419.53, height: 297.64);
+
+  final String id;
+  final String group;
+  final String name;
+
+  /// Null: a plain card, drawn from [marks] in the shop's colour.
+  final String? picture;
+
+  /// Rectangles, filled, or a line that wide (in points) round them.
+  final List<({CardBox box, double? line})> marks;
+  final CardBox words;
+  final CardBox foot;
+  final int ink;
+  final int soft;
+
+  /// The largest letters, in points.
+  final double largest;
+
+  /// The shop's logo stands at the foot; its name on a dark card.
+  final bool logo;
+}
+
+/// 306 The gift cards a shop chooses from, by group (the occasions).
+class GiftCards {
+  const GiftCards({
+    required this.groups,
+    required this.designs,
+    required this.standard,
+    required this.shopName,
+    required this.shopColor,
+    this.shopLogo,
+  });
+
+  factory GiftCards.fromJson(Json json) {
+    final shop = json['shop'] as Json? ?? const {};
+    return GiftCards(
+      groups: listOf(
+        json,
+        'groups',
+        (g) => (id: str(g, 'id'), name: str(g, 'name')),
+      ),
+      designs: listOf(json, 'designs', GiftCardDesign.fromJson),
+      standard: str(json, 'default'),
+      shopName: str(shop, 'name'),
+      shopColor: _cardColor(str(shop, 'color')),
+      shopLogo: optStr(shop, 'logo_url'),
+    );
+  }
+
+  final List<({String id, String name})> groups;
+  final List<GiftCardDesign> designs;
+
+  /// The design used until another is chosen.
+  final String standard;
+  final String shopName;
+  final int shopColor;
+  final String? shopLogo;
+
+  /// The card named [id], else the one used until another is chosen.
+  GiftCardDesign? design(String? id) {
+    for (final asked in [id, standard]) {
+      for (final d in designs) {
+        if (d.id == asked) return d;
+      }
+    }
+    return designs.firstOrNull;
+  }
+}
+
 class OrderLine {
   const OrderLine({
     required this.name,
@@ -1041,6 +1203,8 @@ class OrderLine {
     this.addonOf,
     this.flashSale,
     this.bouquet,
+    this.imageUrl,
+    this.product,
   });
 
   factory OrderLine.fromJson(Json json) {
@@ -1056,6 +1220,8 @@ class OrderLine {
       addonOf: optInt(json, 'addon_of'),
       flashSale: sale == null ? null : LineSale.fromJson(sale),
       bouquet: LineBouquet.tryParse(optObject(json, 'bouquet')),
+      imageUrl: optStr(json, 'image_url'),
+      product: LineProduct.tryParse(optObject(json, 'product')),
     );
   }
 
@@ -1075,6 +1241,11 @@ class OrderLine {
   /// 131 A gift add-on: the product of the line it goes with.
   final int? addonOf;
   final LineSale? flashSale;
+
+  /// 306 Its picture; and on an order's own page its product in full (null
+  /// in lists, once it was deleted, and on older servers).
+  final String? imageUrl;
+  final LineProduct? product;
 }
 
 /// 162 Which bouquet a line is part of, which part (`flower`, `wrap`,

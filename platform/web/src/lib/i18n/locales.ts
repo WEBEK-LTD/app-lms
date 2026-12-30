@@ -1,3 +1,5 @@
+import { MORE_LANGS } from "./more/languages";
+
 /**
  * 43 The languages an app can offer: every language the app's system
  * widgets come in (Flutter's GlobalMaterialLocalizations and
@@ -6,8 +8,8 @@
  * (mobile/lib/core/l10n/locales.dart); a unit test keeps them equal.
  *
  * Yallapp ships its own translations of the app and of the texts it writes
- * in English, Arabic and Turkish (`BUILT_IN_LANGUAGES`); any other language
- * starts in English and the owner translates it.
+ * in English, Arabic, Turkish, French and the languages of ./more/languages.ts
+ * (`BUILT_IN_LANGUAGES`); any other language starts in English and the owner translates it.
  */
 
 export interface LocaleInfo {
@@ -115,7 +117,7 @@ const BY_CODE = new Map(LOCALES.map((l) => [l.code, l]));
 export const MAX_LANGUAGES = 20;
 
 /** Languages Yallapp ships its own translations in. */
-export const BUILT_IN_LANGUAGES = ["en", "ar", "tr"] as const;
+export const BUILT_IN_LANGUAGES = ["en", "ar", "tr", "fr", ...MORE_LANGS] as const;
 
 export function isLanguageCode(value: unknown): value is string {
   return typeof value === "string" && BY_CODE.has(value);

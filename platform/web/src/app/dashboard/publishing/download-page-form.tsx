@@ -3,10 +3,14 @@
 import { useActionState } from "react";
 import { saveDownloadPageAction } from "@/app/actions/publishing";
 import { FieldError, FormMessage, SubmitButton } from "@/components/form";
-import { useDashT } from "@/components/dashboard-i18n";
+import { useDashLang, useDashT } from "@/components/dashboard-i18n";
+import type { DownloadPageLang } from "@/lib/data/types";
+import { appLanguageName } from "@/lib/i18n/language-names";
+import { isRtl } from "@/lib/i18n/locales";
+import { isMoreLang, MORE_LANGS } from "@/lib/i18n/more/languages";
 import { initialFormState } from "@/lib/forms";
 
-type PageLang = "en" | "ar" | "tr";
+type PageLang = DownloadPageLang;
 
 /**
  * 262 The download page's own headline and words, one pair per language:
@@ -15,29 +19,33 @@ type PageLang = "en" | "ar" | "tr";
 export function DownloadTextsForm({
   current,
   listing,
+  languages,
   headlineMax,
   wordsMax,
 }: {
   current: Record<PageLang, { headline: string; words: string }>;
   listing: Record<PageLang, { headline: string; words: string }>;
+  /** 307 The app's languages after French. */
+  languages: readonly string[];
   headlineMax: number;
   wordsMax: number;
 }) {
   const t = useDashT();
   const [state, action] = useActionState(saveDownloadPageAction, initialFormState);
   const e = state.errors ?? {};
-  const langs: PageLang[] = ["en", "ar", "tr"];
+  const dashboard = useDashLang();
+  const langs: PageLang[] = ["en", "ar", "tr", "fr", ...MORE_LANGS.filter((l) => languages.includes(l) || current[l].headline || current[l].words)];
   const value = (name: "headline" | "words", lang: PageLang) => state.values?.[`${name}_${lang}`] ?? current[lang][name];
   return (
     <form action={action} noValidate className="flex flex-col gap-4" aria-label={t("downloadPage.textsTitle")} key={JSON.stringify(state.values ?? {})}>
-      <div className="grid gap-3 lg:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         {langs.map((lang) => {
-          const dir = lang === "ar" ? "rtl" : "ltr";
+          const dir = isRtl(lang) ? "rtl" : "ltr";
           const headlineId = `f-dl-headline-${lang}`;
           const wordsId = `f-dl-words-${lang}`;
           return (
             <fieldset key={lang} className="flex min-w-0 flex-col gap-3 rounded-xl border border-(--sp-line) p-3.5">
-              <legend className="px-1 text-sm font-bold text-(--sp-ink)">{t(`downloadPage.lang_${lang}`)}</legend>
+              <legend className="px-1 text-sm font-bold text-(--sp-ink)">{isMoreLang(lang) ? appLanguageName(lang, dashboard) : t(`downloadPage.lang_${lang}`)}</legend>
               <div className="flex min-w-0 flex-col gap-1.5">
                 <label htmlFor={headlineId} className="text-[13px] font-semibold text-(--sp-muted)">
                   {t("downloadPage.headline")}

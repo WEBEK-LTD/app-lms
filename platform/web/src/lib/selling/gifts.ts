@@ -1,3 +1,4 @@
+import { moreText } from "../i18n/every-lang";
 import type { App, GiftSettings, OrderDelivery } from "../data/types";
 
 /**
@@ -61,7 +62,8 @@ export function startersByLanguageJson(texts: GiftSettings["starterTexts"]): Rec
 /** 169 The beginnings a customer sees in [lang]: that language's when the owner wrote some, else the main language's. */
 export function startersIn(g: Pick<GiftSettings, "starters" | "starterTexts">, lang: string | null | undefined): string[] {
   const own = lang ? startersByLanguageJson(g.starterTexts)?.[lang] : undefined;
-  return (own ?? g.starters).slice(0, GIFT_LIMITS.starters);
+  // 307 Yallapp's own beginnings, where the owner wrote none in this language.
+  return (own ?? g.starters.map((line) => moreText(line, lang) ?? line)).slice(0, GIFT_LIMITS.starters);
 }
 
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;

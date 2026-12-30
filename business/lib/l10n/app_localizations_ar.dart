@@ -5766,6 +5766,56 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tmQuietTo => 'إلى';
 
   @override
+  String get copyNumber => 'نسخ الرقم';
+
+  @override
+  String get numberCopied => 'تم نسخ الرقم';
+
+  @override
+  String get copyAll => 'نسخ الكل';
+
+  @override
+  String get allCopied => 'تم نسخ الاسم والرقم والعنوان';
+
+  @override
+  String get printOrder => 'طباعة الطلب';
+
+  @override
+  String get printCard => 'طباعة بطاقة الهدية';
+
+  @override
+  String get chooseCard => 'اختر البطاقة';
+
+  @override
+  String get cardOccasions => 'المناسبة';
+
+  @override
+  String get printThisCard => 'طباعة هذه البطاقة';
+
+  @override
+  String get printUnavailable => 'لا يمكن الطباعة من هذا الهاتف الآن.';
+
+  @override
+  String get openProduct => 'فتح المنتج';
+
+  @override
+  String get showEverything => 'عرض كل التفاصيل';
+
+  @override
+  String get showLess => 'عرض أقل';
+
+  @override
+  String get copyCard => 'نسخ الرسالة';
+
+  @override
+  String get cardCopied => 'تم نسخ الرسالة';
+
+  @override
+  String orderTextCard(String message) {
+    return 'رسالة بطاقة الهدية: $message';
+  }
+
+  @override
   String minutesAgo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

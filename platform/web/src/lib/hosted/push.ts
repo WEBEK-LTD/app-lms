@@ -88,8 +88,8 @@ export interface LiveActivityPush {
   /** "start": the ActivityAttributes type and its fields. */
   attributesType?: string;
   attributes?: Record<string, unknown>;
-  /** "start": what the phone shows (and says) as it starts. */
-  alert?: { title: string; body: string } | null;
+  /** "start": what the phone shows (and says) as it starts, and 305 its sound: without one iOS plays the phone's own. */
+  alert?: { title: string; body: string; sound?: string } | null;
   /** "end": when it leaves the lock screen (seconds since 1970). */
   dismissalDate?: number;
 }
@@ -101,7 +101,7 @@ export function liveActivityAps(live: LiveActivityPush): Record<string, unknown>
     event: live.event,
     "content-state": live.contentState,
     ...(live.attributesType ? { "attributes-type": live.attributesType, attributes: live.attributes ?? {} } : {}),
-    ...(live.alert ? { alert: { title: live.alert.title, body: live.alert.body } } : {}),
+    ...(live.alert ? { alert: { title: live.alert.title, body: live.alert.body, ...(live.alert.sound ? { sound: live.alert.sound } : {}) } } : {}),
     ...(live.dismissalDate !== undefined ? { "dismissal-date": live.dismissalDate } : {}),
   };
 }

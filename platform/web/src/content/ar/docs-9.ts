@@ -82,7 +82,7 @@ export const AR_DOCS_9: Record<string, DocTranslation> = {
   "yallapp-courier": {
     title: "Yallapp Courier لمناديبك",
     description: "كيف يعمل مناديب شركة التوصيل في Yallapp Courier: اختياره، وإضافة مناديبك، وما يفعله المندوب لتسجيل الدخول والتوصيل.",
-    body: `Yallapp Courier هو تطبيق Yallapp الخاص بالمناديب، لكل شركة توصيل مصنوعة في [Yallapp Studio](/docs/yallapp-studio) تختاره. يسجّل مناديبك الدخول إليه مرة واحدة، ويختارون شركتك ويعملون على مهامك، باسمك وشعارك. ولا تنشئ لهم شيئًا ولا تنشره. وهو في طريقه إلى Google Play وApp Store.
+    body: `Yallapp Courier هو تطبيق Yallapp الخاص بالمناديب، لكل شركة توصيل مصنوعة في [Yallapp Studio](/docs/yallapp-studio) تختاره. يسجّل مناديبك الدخول إليه مرة واحدة، ويختارون شركتك ويعملون على مهامك، باسمك وشعارك. ولا تنشئ لهم شيئًا ولا تنشره. وهو متاح على Google Play وفي طريقه إلى App Store.
 
 ## اختيار Yallapp Courier
 

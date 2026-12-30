@@ -30,6 +30,6 @@ Users, app opens, sales, retention, platforms, countries and screens for the las
 AND MORE
 Try your app in a preview, follow its builds and store publishing, invite your team with the access each person needs, and get alerts for new orders, bookings and messages.
 
-Each screen shows only when your app has it. Yallapp Business works in English, Arabic and Turkish, in light and dark, and can lock with your fingerprint or face.
+Each screen shows only when your app has it. Yallapp Business works in 13 languages (English, Arabic, Turkish, French, German, Spanish, Hindi, Urdu, Russian, Ukrainian, Chinese, Korean and Japanese), in light and dark, and can lock with your fingerprint or face.
 
 You need a Yallapp account with an app on it to use Yallapp Business. The app sells nothing and has no in-app purchases.

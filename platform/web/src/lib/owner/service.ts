@@ -72,6 +72,11 @@ export const ROUTES: Route[] = [
   route("GET", "apps/:app_id/today", sales.today),
   route("GET", "apps/:app_id/orders", sales.listOrders),
   route("GET", "apps/:app_id/orders/:order_id", sales.getOrder),
+  // 306 The order on paper: a PDF for the phone's print window.
+  route("GET", "apps/:app_id/orders/:order_id/print", sales.printOneOrder),
+  route("GET", "apps/:app_id/site-orders/:order_id/print", siteOrders.printSiteOrder),
+  // 306 The gift cards to print, for every occasion.
+  route("GET", "apps/:app_id/gift-cards", sales.listGiftCards),
   // 272 One of the website's WooCommerce orders (read-only).
   route("GET", "apps/:app_id/site-orders/:order_id", siteOrders.getSiteOrder),
   // 272.8 Its status changed on the website (processing, on hold, completed, cancelled).

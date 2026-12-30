@@ -8,7 +8,8 @@ enum EmbedHeightSource {
   /// 1. Measured from the embedded page (same site only).
   measured,
 
-  /// 2. Reported by the embedded page through `postMessage`.
+  /// 2. Reported by the embedded page through `postMessage`, capped to the
+  /// visible screen (309).
   reported,
 
   /// 3. The provider's aspect ratio (16:9 for YouTube and Vimeo) or the
@@ -38,10 +39,11 @@ class EmbedSize {
   /// inside the frame and a full-screen button helps.
   final bool capped;
 
-  /// Content-sized frames don't need to scroll themselves.
-  bool get sizedToContent =>
-      source == EmbedHeightSource.measured ||
-      source == EmbedHeightSource.reported;
+  /// Content-sized frames don't need to scroll themselves: only a page the
+  /// app measures itself. 309 The height another site's page reports can be
+  /// too small (an exam that says it before its answers are drawn), and what
+  /// is under it could never be reached.
+  bool get sizedToContent => source == EmbedHeightSource.measured;
 
   @override
   bool operator ==(Object other) =>
@@ -99,8 +101,9 @@ double? embedAspectRatio(Embed embed) {
 /// - Width always equals [contentWidth]: values set in the lesson such as
 ///   "100%" or "640" never make the frame wider than the screen.
 /// - Height follows [mode]:
-///   - `auto`: measured (same site) → reported → aspect ratio → lesson
-///     height capped to [viewportHeight] → [viewportHeight];
+///   - `auto`: measured (same site) → reported, capped to
+///     [viewportHeight] → aspect ratio → lesson height capped to
+///     [viewportHeight] → [viewportHeight];
 ///   - `fit_screen`: [viewportHeight];
 ///   - `as_set`: the lesson height capped to [viewportHeight], else the
 ///     aspect ratio, else [viewportHeight].
@@ -157,7 +160,11 @@ EmbedSize computeEmbedSize({
         return sized(measured, EmbedHeightSource.measured);
       }
       final reported = _usable(reportedHeight);
-      if (reported != null) return sized(reported, EmbedHeightSource.reported);
+      if (reported != null) {
+        return reported > viewport
+            ? sized(viewport, EmbedHeightSource.reported, capped: true)
+            : sized(reported, EmbedHeightSource.reported);
+      }
       return fromAspect() ?? fromLesson() ?? viewportSize();
   }
 }

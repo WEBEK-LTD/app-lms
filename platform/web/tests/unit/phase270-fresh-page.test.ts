@@ -13,7 +13,7 @@ const ORIGIN = "https://yallapp.com.tr";
 const GONE = `${ORIGIN}/_next/static/chunks/439v4w6w0lnk-.js?dpl=old`;
 
 /** The script in a browser of its own: what it asks, where it goes, what it leaves in the address. */
-function visit(address: string, answers: Record<string, number> = { [GONE]: 404 }) {
+function visit(address: string, answers: Record<string, number> = { [GONE]: 404 }, sheets: { href: string; sheet: { cssRules: unknown } | null }[] = []) {
   const url = new URL(address);
   const heard: Record<string, ((e: unknown) => void) | undefined> = {};
   const seen = { asked: [] as string[], went: [] as string[], address: [] as string[] };
@@ -25,11 +25,12 @@ function visit(address: string, answers: Record<string, number> = { [GONE]: 404 
     if (!answers[to]) throw new Error("no network");
     return { status: answers[to] };
   };
-  new Function("location", "history", "fetch", "addEventListener", "removeEventListener", "setTimeout", FRESH_SCRIPT)(
+  new Function("location", "history", "fetch", "addEventListener", "removeEventListener", "setTimeout", "document", FRESH_SCRIPT)(
     location, history, fetcher,
     (type: string, f: (e: unknown) => void) => (heard[type] = f),
     (type: string) => delete heard[type],
     (f: () => void) => (later = f),
+    { querySelectorAll: () => sheets },
   );
   const fails = async (target: Record<string, string>) => {
     heard.error?.({ target });
@@ -48,6 +49,23 @@ describe("270.8 a page whose files an update took away", () => {
     const home = visit(`${ORIGIN}/`);
     await home.fails({ tagName: "LINK", rel: "stylesheet", href: GONE });
     expect(home.went[0]).toMatch(/^\/\?fresh=\d{13}$/);
+  });
+
+  it("sees a style sheet that failed before it could listen, and asks nothing about those that came", async () => {
+    const css = (name: string) => `${ORIGIN}/_next/static/chunks/${name}.css?dpl=old`;
+    const came = { href: css("here"), sheet: { cssRules: [{}] } };
+    // Chrome gives the link a sheet that can't be read; others give it none.
+    const unreadable = { get cssRules(): unknown { throw new Error("SecurityError"); } };
+    for (const sheet of [null, unreadable]) {
+      const page = visit(`${ORIGIN}/pricing`, { [css("gone")]: 404 }, [came, { href: css("gone"), sheet }]);
+      await new Promise((r) => setTimeout(r, 0));
+      expect(page.asked).toEqual([css("gone")]);
+      expect(page.went[0]).toMatch(/^\/pricing\?fresh=\d{13}$/);
+    }
+    const slow = visit(`${ORIGIN}/pricing`, { [css("slow")]: 200 }, [{ href: css("slow"), sheet: null }, { href: "https://fonts.example/a.css", sheet: unreadable }]);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(slow.asked).toEqual([css("slow")]);
+    expect(slow.went).toEqual([]);
   });
 
   it("puts the address back, and doesn't ask a second time", async () => {

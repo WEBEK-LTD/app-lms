@@ -1,7 +1,8 @@
 import { catalogSettings } from "../catalog/settings";
 import type { DataStore } from "../data/store";
 import type { App } from "../data/types";
-import { CLOTHES_PRODUCT_NAMES, namedTranslations } from "./product-names";
+import { withServedNames } from "./french";
+import { CLOTHES_PRODUCT_NAMES, demoTranslations } from "./product-names";
 import { unchanged } from "./rows";
 import { priceFor, type EntryDeps } from "./entries";
 import { CLOTHES_CATEGORIES, CLOTHES_COMMERCE, CLOTHES_COUPON, CLOTHES_CURRENCY, CLOTHES_FLASH_SALE, CLOTHES_PRODUCTS, clothesMainOf, clothesVariants } from "./clothes";
@@ -26,13 +27,13 @@ export async function demoClothesProducts(deps: EntryDeps, app: App): Promise<vo
   for (const main of CLOTHES_CATEGORIES) {
     wanted.add(main.name);
     const found = categories.find((c) => c.name === main.name);
-    const mainId = found ? found.id : (await store.createCatalogCategory({ appId: app.id, name: main.name, names: { ...main.names }, now, ...marked })).id;
+    const mainId = found ? found.id : (await store.createCatalogCategory({ appId: app.id, name: main.name, names: withServedNames(main.name, main.names, !deps.sample), now, ...marked })).id;
     if (found && found.parentId) await store.setCatalogCategoryParent(app.id, found.id, null);
     categoryIds.set(main.name, mainId);
     for (const sub of main.subs) {
       wanted.add(sub.name);
       const had = categories.find((c) => c.name === sub.name);
-      const subId = had ? had.id : (await store.createCatalogCategory({ appId: app.id, name: sub.name, names: { ...sub.names }, parentId: mainId, now, ...marked })).id;
+      const subId = had ? had.id : (await store.createCatalogCategory({ appId: app.id, name: sub.name, names: withServedNames(sub.name, sub.names, !deps.sample), parentId: mainId, now, ...marked })).id;
       if (had && had.parentId !== mainId) await store.setCatalogCategoryParent(app.id, had.id, mainId);
       categoryIds.set(sub.name, subId);
     }
@@ -68,7 +69,7 @@ export async function demoClothesProducts(deps: EntryDeps, app: App): Promise<vo
       addon: false,
       addonFor: null,
       // 223 Its name in Arabic and Turkish too.
-      translations: namedTranslations(CLOTHES_PRODUCT_NAMES, seed.sku, { variants: clothesVariants(seed, CLOTHES_PRODUCTS.indexOf(seed)) }),
+      translations: demoTranslations(!deps.sample, CLOTHES_PRODUCT_NAMES, seed.sku, { variants: clothesVariants(seed, CLOTHES_PRODUCTS.indexOf(seed)) }),
       ...marked,
     };
     if (deps.sample) {

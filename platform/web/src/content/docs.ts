@@ -1439,9 +1439,9 @@ Before your first payout, **Earnings** in your designer area asks for your name 
     slug: "languages",
     section: "Your app",
     title: "Languages and translations",
-    description: "Offer your app in any language: Yallapp translates English, Arabic and Turkish for you, and you translate any other language yourself.",
+    description: "Offer your app in any language: Yallapp translates it into 13 languages for you, and you translate any other language yourself.",
     steps: false,
-    body: `Every Yallapp app is in English. Yallapp also translates it into **Arabic** and **Turkish**: the app's own buttons and messages, and the tab names, page titles and sample texts Yallapp writes for you. You can add **any other language** the app can show, such as French, German, Persian or Urdu, and translate it yourself. People pick their language in the app's settings, where each language shows its own name.
+    body: `Every Yallapp app is in English. Yallapp also translates it into **Arabic**, **Turkish**, **French**, **German**, **Spanish**, **Hindi**, **Urdu**, **Russian**, **Ukrainian**, **Chinese**, **Korean** and **Japanese**: the app's own buttons and messages, and the tab names, page titles and sample texts Yallapp writes for you. You can add **any other language** the app can show, such as Italian, Persian, Dutch or Indonesian, and translate it yourself. People pick their language in the app's settings, where each language shows its own name.
 
 ## Add languages
 
@@ -1462,7 +1462,7 @@ The **Translations** part of the Languages page lists every text your app shows 
 
 Write each text in the box under it. **Show: Missing** lists what still needs a translation, and **Search** finds a word, a text or a key. **Copy English** fills in the English, for brand names you keep as they are. Select **Save translations**, then **Publish**. **Preview in** opens your app in that language before you publish (apps without a website; others show what's published).
 
-A text you haven't translated shows Yallapp's translation in Arabic and Turkish, else the default language for your pages and English for the app's own texts. Your translation always wins, also over Yallapp's: in Arabic and Turkish, select **Change Yallapp's** to start from its text. If you change a text Yallapp wrote, such as a tab name, it's yours to translate.
+A text you haven't translated shows Yallapp's translation in those languages, else the default language for your pages and English for the app's own texts. Your translation always wins, also over Yallapp's: in those languages, select **Change Yallapp's** to start from its text. If you change a text Yallapp wrote, such as a tab name, it's yours to translate.
 
 ## Placeholders and numbers
 
@@ -1934,7 +1934,7 @@ Select **Sign out** next to a phone you no longer use or don't recognise; it sto
     title: "Yallapp Courier for your couriers",
     description: "How a delivery company's couriers work in Yallapp Courier: choosing it, adding your couriers, and what a courier does to sign in and deliver.",
     steps: false,
-    body: `Yallapp Courier is Yallapp's own app for couriers, for every delivery company made in [Yallapp Studio](/docs/yallapp-studio) that chooses it. Your couriers sign in to it once, choose your company and work on your jobs, with your name and logo. You build and publish nothing for them. It is coming to Google Play and the App Store.
+    body: `Yallapp Courier is Yallapp's own app for couriers, for every delivery company made in [Yallapp Studio](/docs/yallapp-studio) that chooses it. Your couriers sign in to it once, choose your company and work on your jobs, with your name and logo. You build and publish nothing for them. It is on Google Play, and it is coming to the App Store.
 
 ## Choosing Yallapp Courier
 

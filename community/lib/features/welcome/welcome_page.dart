@@ -33,7 +33,8 @@ class WelcomePage extends ConsumerWidget {
     final languageName = switch (language) {
       'ar' => l.langArabic,
       'tr' => l.langTurkish,
-      _ => l.langEnglish,
+      'fr' => l.langFrench,
+      final code => moreLanguageNames[code] ?? l.langEnglish,
     };
     return Scaffold(
       backgroundColor: Brand.night,

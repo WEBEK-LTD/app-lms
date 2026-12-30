@@ -17,7 +17,7 @@ import { appScope, money } from "./sales";
  * lesson with a video from Media), articles and listings (publish, feature).
  */
 
-function assetLink(baseUrl: string, assetId: string | undefined): string | null {
+export function assetLink(baseUrl: string, assetId: string | null | undefined): string | null {
   if (!assetId) return null;
   if (assetId.startsWith(MEDIA_ASSET_PREFIX)) return `${baseUrl}/m/${assetId.slice(MEDIA_ASSET_PREFIX.length)}`;
   return `${baseUrl}/api/v1/assets/${assetId}`;

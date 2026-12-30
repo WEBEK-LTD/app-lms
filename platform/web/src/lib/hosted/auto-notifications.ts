@@ -2,9 +2,10 @@ import { appZone, zoneOf } from "../analytics/zone";
 import { platformDefinition } from "./connectors/platforms";
 import { dayOf } from "../analytics/days";
 import { appAreas } from "../app/areas";
-import type { Lang } from "@/i18n/config";
+import { customerLangOrNull, type CustomerLang } from "../i18n/customer-lang";
+import { everyLang, everyLangIn } from "../i18n/every-lang";
 import { formatDate } from "@/i18n/format";
-import { appLang } from "../bookings/reschedule";
+import { appCustomerLang as appLang } from "../bookings/reschedule";
 import { utcToLocal } from "../bookings/time";
 import type { DataStore } from "../data/store";
 import { orderNumber } from "../catalog/settings";
@@ -94,58 +95,68 @@ export function autoOn(app: Pick<App, "hostedSettings">, kind: AutoKind): boolea
 type Values = Record<string, string>;
 type Text = (v: Values) => { title: string; body: string };
 
-/** The words, in English, Arabic and Turkish. */
-export const AUTO_TEXT: Record<AutoKind, Record<Lang, Text>> = {
+/** The words, in English, Arabic, Turkish and French. */
+export const AUTO_TEXT: Record<AutoKind, Record<CustomerLang, Text>> = everyLangIn<AutoKind, Text>({
   new_lesson: {
     en: (v) => ({ title: `New lesson in ${v.course}`, body: `${v.lesson} is ready for you.` }),
     ar: (v) => ({ title: `درس جديد في ${v.course}`, body: `${v.lesson} جاهز لك الآن.` }),
     tr: (v) => ({ title: `${v.course}: yeni ders`, body: `${v.lesson} sizi bekliyor.` }),
+    fr: (v) => ({ title: `Nouvelle leçon : ${v.course}`, body: `${v.lesson} vous attend.` }),
   },
   appointment_confirmed: {
     en: (v) => ({ title: "Your appointment is confirmed", body: `${v.service} with ${v.staff}, ${v.when}.` }),
     ar: (v) => ({ title: "تم تأكيد موعدك", body: `${v.service} مع ${v.staff}، ${v.when}.` }),
     tr: (v) => ({ title: "Randevunuz onaylandı", body: `${v.staff} ile ${v.service}, ${v.when}.` }),
+    fr: (v) => ({ title: "Rendez-vous confirmé", body: `${v.service} avec ${v.staff}, ${v.when}.` }),
   },
   appointment_reminder: {
     en: (v) => ({ title: "Your appointment is coming up", body: `${v.service} with ${v.staff}, ${v.when}.` }),
     ar: (v) => ({ title: "تذكير بموعدك", body: `${v.service} مع ${v.staff}، ${v.when}.` }),
     tr: (v) => ({ title: "Randevu hatırlatması", body: `${v.staff} ile ${v.service}, ${v.when}.` }),
+    fr: (v) => ({ title: "Votre rendez-vous approche", body: `${v.service} avec ${v.staff}, ${v.when}.` }),
   },
   class_soon: {
     en: (v) => ({ title: `${v.class} starts soon`, body: `${v.class} with ${v.coach} starts at ${v.time}.` }),
     ar: (v) => ({ title: `${v.class} يبدأ قريبًا`, body: `يبدأ ${v.class} مع ${v.coach} الساعة ${v.time}.` }),
     tr: (v) => ({ title: `${v.class} birazdan başlıyor`, body: `${v.coach} ile ${v.class}. Başlangıç: ${v.time}.` }),
+    fr: (v) => ({ title: `${v.class} commence bientôt`, body: `${v.class} avec ${v.coach} commence à ${v.time}.` }),
   },
   event_soon: {
     en: (v) => ({ title: `${v.event} is coming up`, body: `It starts ${v.when}. Your tickets are in the app.` }),
     ar: (v) => ({ title: `${v.event} قريبًا`, body: `يبدأ ${v.when}. تذاكرك في التطبيق.` }),
     tr: (v) => ({ title: `${v.event} yaklaşıyor`, body: `Başlangıç: ${v.when}. Biletleriniz uygulamada.` }),
+    fr: (v) => ({ title: `${v.event} approche`, body: `Début : ${v.when}. Vos billets sont dans l'appli.` }),
   },
   membership_ending: {
     en: (v) => ({ title: "Your membership ends soon", body: `${v.plan} ends on ${v.date}. Renew it in the app to keep booking classes.` }),
     ar: (v) => ({ title: "عضويتك تنتهي قريبًا", body: `تنتهي ${v.plan} في ${v.date}. جدّدها من التطبيق لتواصل حجز الحصص.` }),
     tr: (v) => ({ title: "Üyeliğiniz yakında bitiyor", body: `${v.plan}, ${v.date} tarihinde bitiyor. Ders ayırmaya devam etmek için uygulamadan yenileyin.` }),
+    fr: (v) => ({ title: "Abonnement bientôt terminé", body: `${v.plan} se termine le ${v.date}. Renouvelez dans l'appli pour continuer à réserver des cours.` }),
   },
   cart_left: {
     en: () => ({ title: "You left something in your cart", body: "Your cart is waiting for you. Finish your order whenever you're ready." }),
     ar: () => ({ title: "نسيت شيئًا في سلتك", body: "سلتك بانتظارك. أكمل طلبك متى شئت." }),
     tr: () => ({ title: "Sepetinizde ürün kaldı", body: "Sepetiniz sizi bekliyor. Hazır olduğunuzda siparişinizi tamamlayın." }),
+    fr: () => ({ title: "Votre panier vous attend", body: "Il reste des articles dans votre panier. Finalisez votre commande quand vous voulez." }),
   },
   study_reminder: {
     en: (v) => ({ title: "Time to study", body: `A few minutes today keeps you going in ${v.course}.` }),
     ar: (v) => ({ title: "حان وقت الدراسة", body: `دقائق قليلة اليوم تُبقيك مستمرًا في ${v.course}.` }),
     tr: (v) => ({ title: "Ders zamanı", body: `Bugün birkaç dakika, ${v.course} kursunda ilerlemenizi sürdürür.` }),
+    fr: (v) => ({ title: "C'est l'heure d'étudier", body: `Quelques minutes aujourd'hui pour avancer dans ${v.course}.` }),
   },
   // 112.5
   live_class_soon: {
     en: (v) => ({ title: `Live class at ${v.time}`, body: `${v.live} in ${v.course}. Open it in the app to join.` }),
     ar: (v) => ({ title: `حصة مباشرة الساعة ${v.time}`, body: `${v.live} في ${v.course}. افتحها في التطبيق للانضمام.` }),
     tr: (v) => ({ title: `Canlı ders saat ${v.time}`, body: `${v.course}: ${v.live}. Katılmak için uygulamada açın.` }),
+    fr: (v) => ({ title: `Cours en direct à ${v.time}`, body: `${v.live} dans ${v.course}. Ouvrez-le dans l'appli pour le rejoindre.` }),
   },
   back_in_stock: {
     en: (v) => ({ title: "Back in stock", body: `${v.product} is back. Order it before it runs out again.` }),
     ar: (v) => ({ title: "عاد إلى المخزون", body: `عاد ${v.product} متوفرًا. اطلبه قبل أن ينفد مرة أخرى.` }),
     tr: (v) => ({ title: "Yeniden stokta", body: `${v.product} yeniden stokta. Tükenmeden sipariş verin.` }),
+    fr: (v) => ({ title: "De nouveau disponible", body: `${v.product} est de nouveau disponible. Commandez-le avant qu'il ne soit épuisé.` }),
   },
   assignment_graded: {
     en: (v) => ({
@@ -159,6 +170,10 @@ export const AUTO_TEXT: Record<AutoKind, Record<Lang, Text>> = {
     tr: (v) => ({
       title: v.returned === "1" ? `${v.assignment}: tekrar deneyin` : `${v.assignment} notlandırıldı`,
       body: v.returned === "1" ? `Öğretmeniniz bir notla geri gönderdi. Görmek için ${v.course} kursunu açın.` : `Puanınız: ${v.score}. Öğretmeninizin notu için ${v.course} kursunu açın.`,
+    }),
+    fr: (v) => ({
+      title: v.returned === "1" ? `${v.assignment} : à refaire` : `Note disponible : ${v.assignment}`,
+      body: v.returned === "1" ? `Votre enseignant vous l'a renvoyé avec un commentaire. Ouvrez ${v.course} pour le voir.` : `Vous avez obtenu ${v.score}. Ouvrez ${v.course} pour lire le commentaire de votre enseignant.`,
     }),
   },
   // 91.2 An order shipped (connected platforms; the shops' own are told by lib/catalog/shipping.ts), completed, cancelled or refunded.
@@ -181,9 +196,9 @@ export const AUTO_TEXT: Record<AutoKind, Record<Lang, Text>> = {
               : v.status === "delivered"
                 ? "Your order was delivered. Thank you!"
                 : v.status === "postponed"
-                  ? `Your delivery moved to ${stageDay("en", v)}${STAGE_REASON.en[v.reason ?? ""] ? ` (${STAGE_REASON.en[v.reason!]})` : ""}.`
+                  ? `Your delivery moved to ${v.day}${v.why ? ` (${v.why})` : ""}.`
                   : v.status === "failed"
-                    ? `We couldn't deliver your order${STAGE_REASON.en[v.reason ?? ""] ? `: ${STAGE_REASON.en[v.reason!]}` : ""}. ${v.next === "retry" ? `We'll try again on ${stageDay("en", v)}.` : v.next === "return" ? "It's going back to the shop, which will contact you." : "The order was cancelled."}`
+                    ? `We couldn't deliver your order${v.why ? `: ${v.why}` : ""}. ${v.next === "retry" ? `We'll try again on ${v.day}.` : v.next === "return" ? "It's going back to the shop, which will contact you." : "The order was cancelled."}`
                     : "Your order is complete. Thank you!",
     }),
     ar: (v) => ({
@@ -232,15 +247,46 @@ export const AUTO_TEXT: Record<AutoKind, Record<Lang, Text>> = {
                     ? `Siparişiniz teslim edilemedi${STAGE_REASON.tr[v.reason ?? ""] ? `: ${STAGE_REASON.tr[v.reason!]}` : ""}. ${v.next === "retry" ? `${stageDay("tr", v)} tarihinde tekrar deneyeceğiz.` : v.next === "return" ? "Sipariş mağazaya dönüyor; mağaza sizinle iletişime geçecek." : "Sipariş iptal edildi."}`
                     : "Siparişiniz tamamlandı. Teşekkürler!",
     }),
+    fr: (v) => ({ title: `Commande ${v.number}`, body: orderUpdateFr(v) }),
   },
-};
+});
+
+/** 304 A shop order's news in French. */
+function orderUpdateFr(v: Values): string {
+  const reply = v.reply ? ` ${v.reply}` : "";
+  const reason = STAGE_REASON.fr[v.reason ?? ""];
+  switch (v.status) {
+    case "return_approved":
+      return `Votre retour a été accepté.${reply}`;
+    case "return_declined":
+      return `Votre retour a été refusé.${reply}`;
+    case "shipped":
+      return `Votre commande est en route${v.tracking ? ` : ${v.tracking}` : ""}.${v.email ? "" : " Touchez pour la suivre."}`;
+    case "cancelled":
+      return "Votre commande a été annulée.";
+    case "refunded":
+      return "Votre commande a été remboursée.";
+    case "refund_sent":
+      return `Nous vous avons remboursé ${v.amount}. Le montant peut mettre quelques jours à vous parvenir.`;
+    case "delivered":
+      return "Votre commande a été livrée. Merci !";
+    case "postponed":
+      return `Votre livraison est reportée au ${stageDay("fr", v)}${reason ? ` (${reason})` : ""}.`;
+    case "failed": {
+      const next = v.next === "retry" ? `Nouvelle tentative le ${stageDay("fr", v)}.` : v.next === "return" ? "Elle retourne à la boutique, qui vous contactera." : "La commande a été annulée.";
+      return `Nous n'avons pas pu livrer votre commande${reason ? ` : ${reason}` : ""}. ${next}`;
+    }
+    default:
+      return "Votre commande est terminée. Merci !";
+  }
+}
 
 /**
  * 132 Why a delivery moved or failed, as the customer reads it: never the
  * team's note, never the recipient's details (a gift's sender is the
  * customer). "other" says nothing more.
  */
-export const STAGE_REASON: Record<Lang, Record<string, string>> = {
+export const STAGE_REASON: Record<CustomerLang, Record<string, string>> = everyLang({
   en: {
     customer_asked: "as you asked",
     recipient_away: "the recipient isn't available",
@@ -268,12 +314,26 @@ export const STAGE_REASON: Record<Lang, Record<string, string>> = {
     refused: "kapıda teslim alınmadı",
     unreachable: "telefona kimse cevap vermedi",
   },
-};
+  fr: {
+    customer_asked: "à votre demande",
+    recipient_away: "destinataire absent",
+    shop_asked: "à la demande de la boutique",
+    weather: "à cause de la météo",
+    wrong_address: "adresse erronée ou incomplète",
+    refused: "refusée à la livraison",
+    unreachable: "personne n'a répondu au téléphone",
+  },
+});
 
 /** "Fri 20 Nov, 10:00–13:00": a stage's new day and slot in the language. */
-function stageDay(lang: Lang, v: Values): string {
+function stageDay(lang: CustomerLang, v: Values): string {
   const day = v.date ? deliveryDayLabel(v.date, lang) : "";
   return v.slot ? `${day}${lang === "ar" ? "، " : ", "}${v.slot}` : day;
+}
+
+/** What a kind says in a language. English, and the languages made from it, take the day and the reason already in the customer's words (`day`, `why`). */
+export function autoText(kind: AutoKind, lang: CustomerLang, values: Values): { title: string; body: string } {
+  return AUTO_TEXT[kind][lang]({ ...values, day: stageDay(lang, values), why: STAGE_REASON[lang][values.reason ?? ""] ?? "" });
 }
 
 /** Which of the phone's choices (the app's settings) allows each kind. */
@@ -288,9 +348,8 @@ function phoneAllows(device: HostedDevice, kind: AutoKind): boolean {
   return prefs.announcements !== false;
 }
 
-function langOf(devices: HostedDevice[], fallback: Lang): Lang {
-  const lang = devices.find((d) => d.language === "en" || d.language === "ar" || d.language === "tr")?.language;
-  return (lang as Lang | undefined) ?? fallback;
+function langOf(devices: HostedDevice[], fallback: CustomerLang): CustomerLang {
+  return customerLangOrNull(devices.find((d) => customerLangOrNull(d.language))?.language) ?? fallback;
 }
 
 export interface AutoDeps {
@@ -306,7 +365,7 @@ export interface AutoDeps {
 export type GuestMailer = (app: App, to: string, mail: { subject: string; text: string }) => Promise<unknown>;
 
 /** 175 The words around a guest's order email, in the customer's language (Modern Standard Arabic). */
-const GUEST_MAIL: Record<Lang, { hello: (name: string) => string; footer: (shop: string, number: string) => string }> = {
+const GUEST_MAIL: Record<CustomerLang, { hello: (name: string) => string; footer: (shop: string, number: string) => string }> = everyLang({
   en: {
     hello: (name) => (name ? `Dear ${name},` : "Hello,"),
     footer: (shop, number) => `If you have a question about your order, contact ${shop} and give the order number ${number}.`,
@@ -319,12 +378,16 @@ const GUEST_MAIL: Record<Lang, { hello: (name: string) => string; footer: (shop:
     hello: (name) => (name ? `Sayın ${name},` : "Merhaba,"),
     footer: (shop, number) => `Siparişinizle ilgili bir sorunuz olursa ${shop} ile iletişime geçin ve sipariş numarasını (${number}) belirtin.`,
   },
-};
+  fr: {
+    hello: (name) => (name ? `Bonjour ${name},` : "Bonjour,"),
+    footer: (shop, number) => `Pour toute question sur votre commande, contactez ${shop} en indiquant le numéro de commande ${number}.`,
+  },
+});
 
 /** 175 The language of a guest's emails: the one they checked out in when the app has it, else the app's. */
-async function guestLang(store: DataStore, app: App, wanted: string | null | undefined): Promise<Lang> {
-  const asked = wanted?.trim().toLowerCase().split(/[-_]/)[0] ?? "";
-  if (asked === "en" || asked === "ar" || asked === "tr") {
+async function guestLang(store: DataStore, app: App, wanted: string | null | undefined): Promise<CustomerLang> {
+  const asked = customerLangOrNull(wanted);
+  if (asked) {
     const layout = await store.getAppLayout(app.id);
     const available = (layout?.published ?? layout?.draft)?.languages.available;
     if (!available || (available as readonly string[]).includes(asked)) return asked;
@@ -379,7 +442,7 @@ export async function notifyAuto(deps: AutoDeps, app: App, kind: AutoKind, items
   for (const item of items) {
     if (!(await store.claimAutoNotice({ appId: app.id, kind, ref: item.ref, userId: item.userId, now }))) continue;
     const devices = await store.listHostedPushDevices(app.id, [item.userId]);
-    const text = AUTO_TEXT[kind][langOf(devices, fallback)](item.values);
+    const text = autoText(kind, langOf(devices, fallback), item.values);
     const title = text.title.slice(0, NOTIFICATION_TITLE_MAX);
     const body = text.body.slice(0, NOTIFICATION_BODY_MAX);
     const data = { ...item.data, type: kind };
@@ -404,7 +467,7 @@ export async function notifyAuto(deps: AutoDeps, app: App, kind: AutoKind, items
   return out;
 }
 
-function when(lang: Lang, at: Date, zone: string): string {
+function when(lang: CustomerLang, at: Date, zone: string): string {
   return formatDate(lang, at, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zone });
 }
 
@@ -556,7 +619,7 @@ export async function runAutoNotifications(deps: AutoDeps): Promise<AutoRunRepor
   });
   for (const { app, kinds, zone } of active) {
     // 274.6 The app's language is read once there is something to tell.
-    let read: Promise<Lang> | undefined;
+    let read: Promise<CustomerLang> | undefined;
     const langOf = () => (read ??= appLang(store, app.id));
     try {
       if (kinds.includes("appointment_reminder")) {

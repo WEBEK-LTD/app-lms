@@ -75,7 +75,17 @@
    "available": [
     "en",
     "ar",
-    "tr"
+    "tr",
+    "fr",
+    "de",
+    "es",
+    "hi",
+    "ur",
+    "ru",
+    "uk",
+    "zh",
+    "ko",
+    "ja"
    ]
   },
   "tabs": [
@@ -911,6 +921,9 @@
            },
            "tr": {
             "text": "Bu bir demo uygulamasıdır. +1 202 555 0123 numarası ve 246810 koduyla giriş yapın. Eklediğiniz her şey bir gün sonra silinir."
+           },
+           "fr": {
+            "text": "Ceci est une appli de démonstration. Connectez-vous avec le +1 202 555 0123 et le code 246810. Tout ce que vous ajoutez est supprimé au bout d'un jour."
            }
           }
          }

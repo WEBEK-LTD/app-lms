@@ -70,6 +70,14 @@ describe("207 ringtones", () => {
     expect(pushDelivery({ platform: "ios", pushProvider: "fcm", pushSounds: { ...SOUNDS, ring: [] } }, "new_order", NOW)).toMatchObject({ apnsSound: "yb_ring_rush_hour.caf", data: { yb_ring: "0" } });
   });
 
+  it("305 rings an app with ringtones whose choice isn't here yet: on Android by the phone's own settings, on an iPhone with the app's first sounds", () => {
+    const phone = (platform: "android" | "ios", appVersion: string | null) => pushDelivery({ platform, pushProvider: "fcm", pushSounds: null, appVersion }, "new_order", NOW);
+    expect(phone("android", "1.0.8")).toMatchObject({ dataOnly: true, data: { yb_group: "orders" } });
+    expect(phone("ios", "1.0.4")).toMatchObject({ dataOnly: false, apnsSound: "yb_ring_counter_bell_long.caf", timeSensitive: true });
+    // An app from before the ringtones can't: as before.
+    for (const version of ["1.0.3", null, "dev"]) for (const platform of ["android", "ios"] as const) expect(phone(platform, version)).toBeNull();
+  });
+
   it("builds FCM's message: data only with the words in the data, or the notification with its sound", () => {
     const base = { title: "New order 1042", body: "Moda Café: ₺1.250,00", data: { kind: "new_order" } };
     expect(fcmMessage("t1", { ...base, dataOnly: true })).toEqual({ token: "t1", data: { kind: "new_order", yb_title: "New order 1042", yb_body: "Moda Café: ₺1.250,00" }, android: { priority: "high" } });

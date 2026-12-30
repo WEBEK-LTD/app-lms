@@ -55,7 +55,7 @@ void main() {
     tester,
   ) async {
     final app = TestApp(appId: FakeOwnerApi.flowersId);
-    await app.pump(tester);
+    await app.pump(tester, size: const Size(400, 1800));
     await go(tester, app, '/orders');
     expect(find.text('Custom orders'), findsOneWidget);
     expect(find.text('1 new request'), findsOneWidget);

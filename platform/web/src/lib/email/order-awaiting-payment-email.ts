@@ -1,4 +1,5 @@
-import type { Lang } from "@/i18n/config";
+import type { CustomerLang } from "../i18n/customer-lang";
+import { everyLang } from "../i18n/every-lang";
 import { keepSum } from "../i18n/sums";
 import { appEmailHtml, cardRow, escapeHtml, heading, hexColour, paragraph, pill, sides, tintColour } from "./app-email-shell";
 import { metaRow, orderLinesTable, totalBox } from "./order-receipt-email";
@@ -13,7 +14,7 @@ import { metaRow, orderLinesTable, totalBox } from "./order-receipt-email";
  */
 
 export interface AwaitingPaymentEmailInput {
-  lang: Lang;
+  lang: CustomerLang;
   /** The business's name (the app's name). */
   shopName: string;
   /** The app's logo, else its icon, as a public address; null for none. */
@@ -50,7 +51,7 @@ interface Words {
   bankTransfer: string;
 }
 
-const WORDS: Record<Lang, Words> = {
+const WORDS: Record<CustomerLang, Words> = everyLang({
   en: {
     subject: (shop, order) => `Your order ${order} from ${shop}: how to pay`,
     preheader: (total, due) => `Please pay ${total} by ${due}.`,
@@ -99,29 +100,46 @@ const WORDS: Record<Lang, Words> = {
     footer: (shop) => `${shop} tarafından gönderildi`,
     bankTransfer: "Banka havalesi",
   },
-};
+  fr: {
+    subject: (shop, order) => `Votre commande ${order} chez ${shop} : comment payer`,
+    preheader: (total, due) => `Veuillez payer ${total} avant le ${due}.`,
+    badge: "En attente de paiement",
+    title: "Merci pour votre commande",
+    hello: (name) => `Bonjour ${name},`,
+    intro: (shop, method) => `Merci pour votre commande chez ${shop}. Mode de paiement choisi : ${method}.`,
+    order: "Commande",
+    method: "Paiement",
+    total: "Total",
+    payBy: (total, due) => `Veuillez payer ${total} avant le ${due} :`,
+    reference: (order) => `Indiquez le numéro de commande ${order} avec votre paiement.`,
+    then: (shop) => `${shop} confirmera votre commande dès réception du paiement, et vous recevrez alors votre reçu.`,
+    footer: (shop) => `Envoyé par ${shop}`,
+    bankTransfer: "Virement bancaire",
+  },
+});
 
 /** "Bank transfer" in the customer's language (the business names its own method itself). */
-export function bankTransferName(lang: Lang): string {
+export function bankTransferName(lang: CustomerLang): string {
   return WORDS[lang].bankTransfer;
 }
 
 /** The subject in the customer's language. */
-export function awaitingPaymentSubject(lang: Lang, shopName: string, orderNumber: string): string {
+export function awaitingPaymentSubject(lang: CustomerLang, shopName: string, orderNumber: string): string {
   return WORDS[lang].subject(shopName, orderNumber);
 }
 
 /** The text part, for mail apps without HTML: the same words. */
 export function awaitingPaymentText(input: AwaitingPaymentEmailInput): string {
   const w = WORDS[input.lang];
+  const colon = input.lang === "fr" ? "\u00a0:" : ":";
   return [
     w.hello(input.customerName),
     "",
     w.intro(input.shopName, input.method),
     "",
     ...input.lines,
-    `${w.total}: ${input.total}`,
-    `${w.order}: ${input.orderNumber}`,
+    `${w.total}${colon} ${input.total}`,
+    `${w.order}${colon} ${input.orderNumber}`,
     "",
     w.payBy(input.total, input.dueDate),
     "",

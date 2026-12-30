@@ -14,6 +14,7 @@ import '../../../core/theme/palette.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/common.dart';
 import 'content/html_content.dart';
+import 'embeds/inline_embed.dart' show LessonChrome;
 import '../../shared/account/notifications_screen.dart' show timeAgo;
 import '../learning/learning_providers.dart';
 import '../learning/lesson_tools.dart' show showLessonNotes;
@@ -129,155 +130,158 @@ class _PremiumLessonBodyState extends ConsumerState<PremiumLessonBody> {
       );
     }
 
-    return ListView(
-      key: const ValueKey('premium-lesson'),
-      padding: EdgeInsets.fromLTRB(
-        20,
-        16,
-        20,
-        24 + MediaQuery.paddingOf(context).bottom,
-      ),
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                where,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 11.5, color: p.textSecondary),
+    return _VisibleLesson(
+      bottom: MediaQuery.paddingOf(context).bottom,
+      child: ListView(
+        key: const ValueKey('premium-lesson'),
+        padding: EdgeInsets.fromLTRB(
+          20,
+          16,
+          20,
+          24 + MediaQuery.paddingOf(context).bottom,
+        ),
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  where,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 11.5, color: p.textSecondary),
+                ),
+              ),
+              widget.download,
+              if (notes) _Bookmark(lesson: lesson),
+            ],
+          ),
+          const SizedBox(height: 2),
+          // 130.52 How far through the course, and the way to the lessons
+          // either side.
+          if (widget.studio case final studio?) ...[
+            if (studio.lesson.shows(LessonPart.progress) &&
+                (widget.topics?.isNotEmpty ?? false)) ...[
+              const SizedBox(height: 8),
+              _CourseProgress(
+                look: studio,
+                topics: widget.topics!,
+                lessonId: lesson.id,
+                completed: widget.completed,
+              ),
+              const SizedBox(height: 14),
+            ],
+          ],
+          Text(
+            lesson.title,
+            key: const ValueKey('premium-lesson-title'),
+            style: TextStyle(
+              fontSize: 23,
+              height: 1.3,
+              fontWeight: FontWeight.w800,
+              color: p.text,
+            ),
+          ),
+          if (widget.studio != null &&
+              (position.previous != null || position.next != null)) ...[
+            const SizedBox(height: 14),
+            _Steps(position: position, courseId: lesson.courseId),
+          ],
+          if (chips.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            SizedBox(
+              height: 32,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: chips.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                itemBuilder: (context, i) {
+                  final chip = chips[i];
+                  final (label, icon) = switch (chip) {
+                    _Chip.notes => (l10n.myNotes, Symbols.edit_note_rounded),
+                    _Chip.files => (
+                      '${widget.studio != null ? l10n.courseLookResources : l10n.lessonFiles} ${files.length}',
+                      Symbols.folder_rounded,
+                    ),
+                    _Chip.discussion => (
+                      '${l10n.lessonDiscussion} $discussion',
+                      Symbols.forum_rounded,
+                    ),
+                    _Chip.overview => (
+                      l10n.lessonOverview,
+                      Symbols.article_rounded,
+                    ),
+                  };
+                  return _InkChip(
+                    key: ValueKey('lesson-chip-${chip.name}'),
+                    label: label,
+                    icon: icon,
+                    on: chip == open,
+                    onTap: () => chip == _Chip.discussion
+                        ? context.push(Paths.lessonDiscussion(lesson.id))
+                        : setState(() => _open = chip),
+                  );
+                },
               ),
             ),
-            widget.download,
-            if (notes) _Bookmark(lesson: lesson),
           ],
-        ),
-        const SizedBox(height: 2),
-        // 130.52 How far through the course, and the way to the lessons
-        // either side.
-        if (widget.studio case final studio?) ...[
-          if (studio.lesson.shows(LessonPart.progress) &&
-              (widget.topics?.isNotEmpty ?? false)) ...[
-            const SizedBox(height: 8),
-            _CourseProgress(
-              look: studio,
-              topics: widget.topics!,
-              lessonId: lesson.id,
-              completed: widget.completed,
+          const SizedBox(height: 14),
+          ?switch (open) {
+            _Chip.notes => _Notes(
+              lesson: lesson,
+              videoPosition: widget.videoPosition,
             ),
-            const SizedBox(height: 14),
+            _Chip.files => _Files(attachments: files),
+            _Chip.overview => HtmlContent(
+              html: lesson.html ?? '',
+              embeds: lesson.embeds,
+              title: lesson.title,
+              embedHeight: lesson.embedHeight,
+            ),
+            _ => null,
+          },
+          if (upNext &&
+              next != null &&
+              next.type == CurriculumItemType.lesson) ...[
+            const SizedBox(height: 12),
+            _NextCard(
+              item: next,
+              image: widget.courseImage,
+              onTap: () => openCurriculumItem(
+                context,
+                next,
+                courseId: lesson.courseId,
+                replace: true,
+              ),
+            ),
+          ],
+          if (upNext && quiz != null) ...[
+            const SizedBox(height: 12),
+            _QuizCard(
+              item: quiz,
+              onTap: () => openCurriculumItem(
+                context,
+                quiz,
+                courseId: lesson.courseId,
+                replace: true,
+              ),
+            ),
+          ],
+          if (open != _Chip.files && files.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _Files(attachments: files),
+          ],
+          if (signedIn && !widget.completed) ...[
+            const SizedBox(height: 18),
+            PrimaryButton(
+              key: const ValueKey('premium-lesson-complete'),
+              label: l10n.markComplete,
+              icon: Symbols.check_circle_rounded,
+              loading: widget.completing,
+              onPressed: widget.onComplete,
+            ),
           ],
         ],
-        Text(
-          lesson.title,
-          key: const ValueKey('premium-lesson-title'),
-          style: TextStyle(
-            fontSize: 23,
-            height: 1.3,
-            fontWeight: FontWeight.w800,
-            color: p.text,
-          ),
-        ),
-        if (widget.studio != null &&
-            (position.previous != null || position.next != null)) ...[
-          const SizedBox(height: 14),
-          _Steps(position: position, courseId: lesson.courseId),
-        ],
-        if (chips.isNotEmpty) ...[
-          const SizedBox(height: 14),
-          SizedBox(
-            height: 32,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: chips.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 8),
-              itemBuilder: (context, i) {
-                final chip = chips[i];
-                final (label, icon) = switch (chip) {
-                  _Chip.notes => (l10n.myNotes, Symbols.edit_note_rounded),
-                  _Chip.files => (
-                    '${widget.studio != null ? l10n.courseLookResources : l10n.lessonFiles} ${files.length}',
-                    Symbols.folder_rounded,
-                  ),
-                  _Chip.discussion => (
-                    '${l10n.lessonDiscussion} $discussion',
-                    Symbols.forum_rounded,
-                  ),
-                  _Chip.overview => (
-                    l10n.lessonOverview,
-                    Symbols.article_rounded,
-                  ),
-                };
-                return _InkChip(
-                  key: ValueKey('lesson-chip-${chip.name}'),
-                  label: label,
-                  icon: icon,
-                  on: chip == open,
-                  onTap: () => chip == _Chip.discussion
-                      ? context.push(Paths.lessonDiscussion(lesson.id))
-                      : setState(() => _open = chip),
-                );
-              },
-            ),
-          ),
-        ],
-        const SizedBox(height: 14),
-        ?switch (open) {
-          _Chip.notes => _Notes(
-            lesson: lesson,
-            videoPosition: widget.videoPosition,
-          ),
-          _Chip.files => _Files(attachments: files),
-          _Chip.overview => HtmlContent(
-            html: lesson.html ?? '',
-            embeds: lesson.embeds,
-            title: lesson.title,
-            embedHeight: lesson.embedHeight,
-          ),
-          _ => null,
-        },
-        if (upNext &&
-            next != null &&
-            next.type == CurriculumItemType.lesson) ...[
-          const SizedBox(height: 12),
-          _NextCard(
-            item: next,
-            image: widget.courseImage,
-            onTap: () => openCurriculumItem(
-              context,
-              next,
-              courseId: lesson.courseId,
-              replace: true,
-            ),
-          ),
-        ],
-        if (upNext && quiz != null) ...[
-          const SizedBox(height: 12),
-          _QuizCard(
-            item: quiz,
-            onTap: () => openCurriculumItem(
-              context,
-              quiz,
-              courseId: lesson.courseId,
-              replace: true,
-            ),
-          ),
-        ],
-        if (open != _Chip.files && files.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          _Files(attachments: files),
-        ],
-        if (signedIn && !widget.completed) ...[
-          const SizedBox(height: 18),
-          PrimaryButton(
-            key: const ValueKey('premium-lesson-complete'),
-            label: l10n.markComplete,
-            icon: Symbols.check_circle_rounded,
-            loading: widget.completing,
-            onPressed: widget.onComplete,
-          ),
-        ],
-      ],
+      ),
     );
   }
 }
@@ -953,6 +957,23 @@ class _Kind extends StatelessWidget {
   }
 }
 
+/// 309 The lesson's scrolling part, telling what it embeds how much of it is
+/// in view ([bottom]: what the phone's own bar covers of it).
+class _VisibleLesson extends StatelessWidget {
+  const _VisibleLesson({required this.child, this.bottom = 0});
+
+  final Widget child;
+  final double bottom;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => LessonChrome.visible(
+      visible: constraints.maxHeight - bottom,
+      child: child,
+    ),
+  );
+}
+
 /// 258 B The ledger lesson (`lesson.layout` `ledger`, Bedo Pro's): the
 /// look's kicker over the lesson's name, an outlined Mark as done, the
 /// lesson's words in the quieter colour, and the lessons either side
@@ -1003,97 +1024,99 @@ class _LedgerLesson extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
-            children: [
-              Text(
-                arabic ? kicker : kicker.toUpperCase(),
-                style: arabic
-                    ? TextStyle(
-                        fontSize: 12.5,
-                        height: 1.3,
-                        fontWeight: FontWeight.w700,
-                        color: accent,
-                      )
-                    : TextStyle(
-                        fontSize: 11,
-                        height: 1.2,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.6,
-                        color: accent,
-                      ),
-              ),
-              const SizedBox(height: 8),
-              Semantics(
-                header: true,
-                child: Text(
-                  lesson.title,
-                  style: TextStyle(
-                    fontSize: 26,
-                    height: arabic ? 1.35 : 1.1,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: arabic ? 0 : -0.9,
-                    color: p.text,
-                  ),
+          child: _VisibleLesson(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
+              children: [
+                Text(
+                  arabic ? kicker : kicker.toUpperCase(),
+                  style: arabic
+                      ? TextStyle(
+                          fontSize: 12.5,
+                          height: 1.3,
+                          fontWeight: FontWeight.w700,
+                          color: accent,
+                        )
+                      : TextStyle(
+                          fontSize: 11,
+                          height: 1.2,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 1.6,
+                          color: accent,
+                        ),
                 ),
-              ),
-              if (signedIn) const SizedBox(height: 20),
-              if (signedIn)
+                const SizedBox(height: 8),
                 Semantics(
-                  button: true,
-                  checked: completed,
-                  child: InkWell(
-                    key: const ValueKey('ledger-lesson-done'),
-                    borderRadius: BorderRadius.circular(14),
-                    onTap: completed || completing ? null : onComplete,
-                    child: Container(
-                      height: 52,
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      decoration: BoxDecoration(
-                        color: p.surface,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: p.border, width: 1.4),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            completed
-                                ? Symbols.check_circle_rounded
-                                : Symbols.radio_button_unchecked_rounded,
-                            size: 22,
-                            fill: completed ? 1 : 0,
-                            color: completed ? p.link : p.textSecondary,
-                          ),
-                          const SizedBox(width: 12),
-                          Text(
-                            completed
-                                ? l10n.completed
-                                : (look.word('mark_done', language) ??
-                                      l10n.ledgerMarkDone),
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                              color: p.text,
-                            ),
-                          ),
-                        ],
-                      ),
+                  header: true,
+                  child: Text(
+                    lesson.title,
+                    style: TextStyle(
+                      fontSize: 26,
+                      height: arabic ? 1.35 : 1.1,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: arabic ? 0 : -0.9,
+                      color: p.text,
                     ),
                   ),
                 ),
-              if (hasText) ...[
-                const SizedBox(height: 24),
-                // 258 With what the lesson embeds (an exam on another site in a frame).
-                HtmlContent(
-                  html: lesson.html ?? '',
-                  embeds: lesson.embeds,
-                  title: lesson.title,
-                  embedHeight: lesson.embedHeight,
-                  color: p.textSecondary,
-                  lightHeadings: true,
-                ),
+                if (signedIn) const SizedBox(height: 20),
+                if (signedIn)
+                  Semantics(
+                    button: true,
+                    checked: completed,
+                    child: InkWell(
+                      key: const ValueKey('ledger-lesson-done'),
+                      borderRadius: BorderRadius.circular(14),
+                      onTap: completed || completing ? null : onComplete,
+                      child: Container(
+                        height: 52,
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        decoration: BoxDecoration(
+                          color: p.surface,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: p.border, width: 1.4),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              completed
+                                  ? Symbols.check_circle_rounded
+                                  : Symbols.radio_button_unchecked_rounded,
+                              size: 22,
+                              fill: completed ? 1 : 0,
+                              color: completed ? p.link : p.textSecondary,
+                            ),
+                            const SizedBox(width: 12),
+                            Text(
+                              completed
+                                  ? l10n.completed
+                                  : (look.word('mark_done', language) ??
+                                        l10n.ledgerMarkDone),
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                                color: p.text,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                if (hasText) ...[
+                  const SizedBox(height: 24),
+                  // 258 With what the lesson embeds (an exam on another site in a frame).
+                  HtmlContent(
+                    html: lesson.html ?? '',
+                    embeds: lesson.embeds,
+                    title: lesson.title,
+                    embedHeight: lesson.embedHeight,
+                    color: p.textSecondary,
+                    lightHeadings: true,
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
         Container(

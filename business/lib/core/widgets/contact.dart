@@ -36,8 +36,26 @@ String whatsappUrl(String phone) =>
 String telUrl(String phone) =>
     'tel:${phone.replaceAll(RegExp(r'[^0-9+]'), '')}';
 
+/// 306 Puts [text] on the clipboard and says what was copied.
+Future<void> copyText(BuildContext context, String text, String said) async {
+  await Clipboard.setData(ClipboardData(text: text));
+  if (context.mounted) showMessage(context, said);
+}
+
+/// 306 A person with where they are, a line each, to paste as one: the name,
+/// the number, the address and what was written about it (floor, landmark).
+String contactText({
+  String? name,
+  String? phone,
+  String? address,
+  String? notes,
+}) => [
+  for (final line in [name, phone, address, notes])
+    if (line != null && line.trim().isNotEmpty) line.trim(),
+].join('\n');
+
 /// 132 A person on an order: their name, and their phone with Call and
-/// WhatsApp; the email opens the mail app.
+/// WhatsApp, 306 and Copy number; the email opens the mail app.
 class PersonCard extends ConsumerWidget {
   const PersonCard({
     super.key,
@@ -47,7 +65,12 @@ class PersonCard extends ConsumerWidget {
     this.email,
     this.note,
     this.icon = AppIcons.person,
+    this.address,
   });
+
+  /// 306 Their address, when it is drawn with no [PlaceCard] of its own:
+  /// Copy all takes the name, the number and it together.
+  final String? address;
 
   final String? name;
 
@@ -109,22 +132,39 @@ class PersonCard extends ConsumerWidget {
             ),
           ],
         ),
-        if (phone != null) ...[
+        if (phone != null || (address?.isNotEmpty ?? false)) ...[
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
-              ActionPill(
-                icon: AppIcons.phone,
-                label: l10n.call,
-                onPressed: () => openLink(context, ref, telUrl(phone!)),
-              ),
-              ActionPill(
-                icon: AppIcons.whatsapp,
-                label: l10n.whatsappAction,
-                onPressed: () => openLink(context, ref, whatsappUrl(phone!)),
-              ),
+              if (phone != null) ...[
+                ActionPill(
+                  icon: AppIcons.phone,
+                  label: l10n.call,
+                  onPressed: () => openLink(context, ref, telUrl(phone!)),
+                ),
+                ActionPill(
+                  icon: AppIcons.whatsapp,
+                  label: l10n.whatsappAction,
+                  onPressed: () => openLink(context, ref, whatsappUrl(phone!)),
+                ),
+                ActionPill(
+                  icon: AppIcons.copy,
+                  label: l10n.copyNumber,
+                  onPressed: () => copyText(context, phone!, l10n.numberCopied),
+                ),
+              ],
+              if (address?.isNotEmpty ?? false)
+                ActionPill(
+                  icon: AppIcons.copyAll,
+                  label: l10n.copyAll,
+                  onPressed: () => copyText(
+                    context,
+                    contactText(name: name, phone: phone, address: address),
+                    l10n.allCopied,
+                  ),
+                ),
             ],
           ),
         ],
@@ -134,7 +174,8 @@ class PersonCard extends ConsumerWidget {
 }
 
 /// 132 Where something goes: the address, with Open in Maps and Copy
-/// address.
+/// address, 306 and Copy all: who takes it there ([personName],
+/// [personPhone]) with the address and its [notes].
 class PlaceCard extends ConsumerWidget {
   const PlaceCard({
     super.key,
@@ -144,7 +185,14 @@ class PlaceCard extends ConsumerWidget {
     this.lat,
     this.lng,
     this.icon = AppIcons.location,
+    this.personName,
+    this.personPhone,
+    this.notes,
   });
+
+  final String? personName;
+  final String? personPhone;
+  final String? notes;
 
   /// The full address ("14 Brazil St, Zamalek, Cairo"); may be empty with a pin.
   final String address;
@@ -215,12 +263,24 @@ class PlaceCard extends ConsumerWidget {
                 ActionPill(
                   icon: AppIcons.copy,
                   label: l10n.copyAddress,
-                  onPressed: () async {
-                    await Clipboard.setData(ClipboardData(text: address));
-                    if (context.mounted) {
-                      showMessage(context, l10n.addressCopied);
-                    }
-                  },
+                  onPressed: () =>
+                      copyText(context, address, l10n.addressCopied),
+                ),
+              if (address.isNotEmpty &&
+                  (personName != null || personPhone != null))
+                ActionPill(
+                  icon: AppIcons.copyAll,
+                  label: l10n.copyAll,
+                  onPressed: () => copyText(
+                    context,
+                    contactText(
+                      name: personName,
+                      phone: personPhone,
+                      address: address,
+                      notes: notes,
+                    ),
+                    l10n.allCopied,
+                  ),
                 ),
             ],
           ),

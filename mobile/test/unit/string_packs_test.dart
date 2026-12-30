@@ -61,21 +61,21 @@ void main() {
     test(
       "the owner's string, else the app's in that language, else English",
       () {
-        final fr = localizationsFor('fr', {
+        final de = localizationsFor('it', {
           'tabHome': 'Accueil',
           'itemCount':
               '{count, plural, one{{count} article} other{{count} articles}}',
           'maintenanceMessage': '{name} est en maintenance.',
         });
-        expect(fr, isA<OverlayLocalizations>());
-        expect(fr.localeName, 'fr');
-        expect(fr.tabHome, 'Accueil');
-        expect(fr.itemCount(0), '0 article');
-        expect(fr.itemCount(4), '4 articles');
-        expect(fr.maintenanceMessage('Nil'), 'Nil est en maintenance.');
+        expect(de, isA<OverlayLocalizations>());
+        expect(de.localeName, 'it');
+        expect(de.tabHome, 'Accueil');
+        expect(de.itemCount(0), '0 articles');
+        expect(de.itemCount(4), '4 articles');
+        expect(de.maintenanceMessage('Nil'), 'Nil est en maintenance.');
         // Not translated: English.
-        expect(fr.tabCourses, 'Courses');
-        expect(fr.lessonCount(2), '2 lessons');
+        expect(de.tabCourses, 'Courses');
+        expect(de.lessonCount(2), '2 lessons');
 
         final ar = localizationsFor('ar', {'tabHome': 'البداية'});
         expect(ar.tabHome, 'البداية');
@@ -84,7 +84,8 @@ void main() {
 
         // No pack: the app's own strings.
         expect(localizationsFor('tr').tabHome, 'Ana sayfa');
-        expect(localizationsFor('de').tabHome, 'Home');
+        expect(localizationsFor('fr').tabHome, 'Accueil');
+        expect(localizationsFor('it').tabHome, 'Home');
       },
     );
 
@@ -271,7 +272,7 @@ void main() {
 
     test('ignores a pack for another language or a broken one', () async {
       server['https://p.test/fr?v=1'] = {
-        'language': 'de',
+        'language': 'it',
         'version': '1',
         'strings': {'tabHome': 'Startseite'},
       };

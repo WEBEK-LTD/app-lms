@@ -14,6 +14,8 @@ import '../../../core/web/web_page_screen.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../travel/travel_paths.dart';
 import '../../car_showroom/showroom_paths.dart';
+import '../../../core/l10n/language.dart';
+import '../account/choice_sheet.dart';
 import '../account/sign_out.dart';
 import 'more_tabs.dart';
 import 'screen_page.dart';
@@ -30,6 +32,13 @@ bool runPageAction(BuildContext context, WidgetRef ref, PageAction? action) {
       // 162 Build your bouquet, when the shop has it set up; else its shop.
       if (opensBouquet(ref, action)) {
         context.push(Paths.bouquet);
+        return true;
+      }
+      // 304 The app's languages, over the settings that list them.
+      if (action.flow == ActionFlow.language &&
+          action.screen == BuiltInScreen.settings &&
+          ref.read(availableLanguagesProvider).length > 1) {
+        pickLanguage(context, ref);
         return true;
       }
       // 211 The trade-in estimator, or Build your PC, when the shop has it.

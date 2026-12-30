@@ -114,7 +114,7 @@ void main() {
       api: FakeOwnerApi()..addSiteShop(statusChanges: false),
       appId: FakeOwnerApi.siteShopId,
     );
-    await app.pump(tester);
+    await app.pump(tester, size: const Size(400, 1800));
     await go(tester, app, Paths.orders);
     await tester.tap(find.text('#4521'));
     await settle(tester);

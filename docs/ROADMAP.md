@@ -4150,6 +4150,7 @@ The owner (18 November, top priority), on the full-screen occasion stories of Le
 | [ ] | 165.9 A video story's video in the viewer is played only on apps from release 9; older apps show its first picture (or the ring's colour without one) | — |
 | [ ] | 165.10 For the owner: open Dashboard › Stories for Leqaa and Kech Flora once deployed, check the copied stories, then change one and see it in the app (LAUNCH-CHECKLIST Phase 165) | the owner |
 | [x] | 165.11 An owner's edit is never lost (the coordinator's decision, 18 November): until the owner saves the stories in Dashboard › Stories (`apps.stories_saved_at`, in 165's migration 0144; set when they add, change, reorder or remove one, never by the copy from Studio), the story elements follow the Studio design, the owner's edits there included (157's categories and 161's links over them); once saved, the dashboard's. Studio says which: "Until you save the stories in Dashboard › Stories…" with the rings' own controls, then "These rings come from Dashboard › Stories" with a link and no edits that wouldn't show (en, Egyptian Arabic, Turkish) | `phase165-stories.test.ts`, `app-stories-store-suite.ts`, `phase157-app-categories.test.ts`, `phase161-app-currency.test.ts` |
+| [x] | 165.12 A move pressed at the very moment the move before was answered went back one place: the answer put its own order on the screen between the press and the next drawing. The list takes each new order at once, so an earlier answer goes under it | `dashboard-stories.spec.ts` |
 
 ## Phase 167: Sign out always there, whatever draws the Account
 
@@ -5643,6 +5644,7 @@ The owner (14 December 2026): cache the slow pages. The public pages made per re
 | [x] | 270.6 The pages Next.js makes ahead of time (the documentation, the solutions, the comparisons, contact, features and the like: 327 addresses in the three languages) waited for the server at nearly every visit that came more than five minutes after the last one: 0.2 to 1 s, and 4 to 7 s when it had to start (the live SEO check of 25 December: 10 of 627 pages at 3.8 s and more, all of them these; 0.7 to 1.5 s when fetched again). Next.js answered such a visit with the old page, marked stale, and Netlify's runtime tells its cache to keep nothing of a stale answer. Now a page older than five minutes is made again before it's answered (`expireTime`), and Netlify's cache keeps it from that first visit (`CDN-Cache-Control` on `KEPT_PAGES`, `lib/geo-vary.ts`): served at once from then on, made again in the background once it's five minutes old, even after a week without a visit. Tried with Netlify's own runtime on this build, its saved pages made older by hand: all 327 kept at the first visit after a deploy, ten minutes later and when Netlify renews its copy, each answering 200 though the database never answered; no copy of the documentation's search | `phase270-kept-pages.test.ts` |
 | [x] | 270.7 270.6 on the live site after its deploy of 28 December: all 627 pages of the sitemap visited again and again. A page past its five minutes is served at once from the kept copy and made again behind the visitor (12 of 12 looked at one by one). A deploy empties the kept pages, and each of the network's cache copies fills with its own first visit, so it settles over the first half hour | the slowest page: 9.3 s right after the deploy, 8.6 s a quarter of an hour later, 2.5 s after half an hour; half of the pages in 0.26 s, 90% in 0.92 s; `seo-live-check.mjs`: 627 of 627 without a fault |
 | [x] | 270.8 A page kept from before an update: seen on the home page for five minutes after the deploy of 28 December (14:57 UTC), "This page couldn't load". Publishing empties Netlify's cache, but a visit the earlier version was still answering is kept after that, and asks for scripts that are gone. The page now asks for itself again, once, past the cache | `phase270-fresh-page.test.ts`, `tests/e2e/fresh-page.spec.ts` |
+| [x] | 270.9 The same page when what is gone is a style sheet: the style sheets stand before the script that looks, so one that is gone had failed before it listened, and the page stayed without part of its look. Seen after the deploy of 28 December 19:49 UTC (one style sheet and two scripts of the home page before it were gone; the scripts were covered). The script now looks at the style sheets itself; tried 12 times of 12 in Chromium on the live home page asking for the file that is gone | `phase270-fresh-page.test.ts`, `fresh-page.spec.ts` |
 
 ## Phase 271: The in-app browser without the site's address
 
@@ -6205,6 +6207,7 @@ How it works:
 | [ ] | 301.10 Gmail, Yandex and Zoho with real accounts; the app and its pushes on a real phone | |
 | [x] | 301.11 An email that isn't sent says why: a mistyped big host (gmail.con) is asked about before it goes, a refused address is named with the server's own answer, and `refused` lists who didn't get one that went to the others (the app shows it from its next version) | `staff-api.test.ts`, `staff-mail-imap.test.ts` |
 | [x] | 301.12 The look of an email the team sends from Yallapp's own addresses: the logo in the middle, the signature with WhatsApp, a footer with the three numbers and the company; Arabic, English and Turkish by the words written | `staff-mail.test.ts`, drawn from the real code on a phone and a computer; not yet seen in a real inbox |
+| [x] | 301.13 The team's email at night (the owner's pictures, 28 December): Gmail turned its colours around, so the logo's band became light and the logo on it couldn't be seen. Every email says `color-scheme: light only`, the one value Gmail's apps stop for, so it looks the same day and night; Apple Mail keeps the night colours of the emails that have them. In the team's email, a Gmail that turns colours around all the same keeps both bands Midnight with light words, and the logo carries its own band | `staff-mail.test.ts`, the email drawn with its colours turned as in the owner's picture; Gmail itself: not tried yet |
 
 ## Phase 302: Yallapp Courier's new design
 
@@ -6251,3 +6254,104 @@ TestFlight; publishing stays a click in the consoles.
 | [x] | 303.3 The store pictures of both apps: no clock, signal, Wi-Fi, battery or camera drawn over the screens; the courier's vehicle in the picture's own language | `courier_store_screenshots_test.dart`, `store_screenshots_test.dart` |
 | [ ] | 303.4 The runs: TestFlight, then Google Play's internal testing (from `main` only) | the runs |
 | [ ] | 303.5 Both on a real Android phone and an iPhone: signing in, a push, the team's mailboxes, a courier's job from end to end | the owner |
+| [x] | 303.8 Yallapp Courier is on Google Play (1.0.1, its public page seen on 28 December 2026): the website, the guides, the community's starter posts, the dashboard and the ready email say so; the App Store stays "coming" | `website-seo.test.ts`, `llms.test.ts` |
+
+## Phase 304: French
+
+The owner (28 December): every app in French, then the next language they
+pick. Leqaa and Kech Flora first; the other apps on a branch until the owner's
+word, given the same day. And a language button on the sign-in screen
+and in the home's header, in the flower shop's apps only.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 304.1 The app's strings a shop shows (1,320 of 3,910) in French, in the app and in the pack an app already installed downloads: French with no new build | `french.test.ts`, `languages_test.dart` |
+| [x] | 304.2 The flower shop's two looks, their pages, tabs, sign-in words and cut-off in French, filled in when served: a shop made before has them without a page rebuilt; what the owner wrote is theirs | `french.test.ts` |
+| [x] | 304.3 What the server says to a shop's customers: messages, the payment page, order pushes and emails, the code and welcome emails, delivery stages, gift messages, offers, prices and dates the French way | `french.test.ts` |
+| [x] | 304.4 Leqaa's bouquets in French, and French fields beside Arabic and Turkish on the dashboard's products and categories | `leqaa-flowers.test.ts` |
+| [x] | 304.5 The language button: in look A's top row, look B's header and on the sign-in screen, in light, dark and right to left. An app built before opens Settings from the home's button; the sign-in's needs a new build | `phase304_language_switch_test.dart`, `french.test.ts` |
+| [ ] | 304.6 For the owner: French added to Kech Flora on Dashboard › Languages, its products' French names, Refresh on Leqaa's demo app, and the next builds of both | the owner |
+| [x] | 304.7 Every other kind of app, the owner's word on 28 December: all 3,910 strings of the app (Yallapp Courier's too), every page text, message and Studio word, the pushes, receipts and customers' emails and the app's download page. The tests ask for French wherever they ask for Arabic and Turkish | `translations.test.ts`, `french.test.ts`, `languages_test.dart` |
+| [x] | 304.8 The demo apps in French: 397 products with their descriptions, choices, facts, categories, sales and card beginnings (`lib/demo/french.ts`); a demo made before has them after Refresh | `phase228-7-demo-polish.test.ts` |
+| [x] | 304.9 Yallapp Business and Yallapp Community in French (1,770 and 510 strings), a choice of the phone's: the dashboard, the website and the community have no French, so what they write there is in English and the account keeps its language | `strings_test.dart`, `publishing_more_test.dart`, `settings_test.dart` |
+| [ ] | 304.10 New builds for the strings kept in the apps themselves (Yallapp Business, Yallapp Community, Yallapp Courier, and an app opened offline before its first pack), when the owner asks for them | the owner |
+| [ ] | 304.11 Still in English or another of the three: the donation, refund, shipped and account deletion emails, the home-screen widget of Yallapp Business | |
+
+## Phase 305: A new order rings with the sound chosen in Yallapp Business
+
+The owner (28 December): in the app, a new order arrives with another ring than the one chosen in Settings › Ringtones. The choice could be lost on its way to the server, and an iPhone played its own sound over it.
+
+| Status | Item | Tests |
+|---|---|---|
+| [x] | 305.1 iPhone: a new order also starts a card on the lock screen, by a push of its own that iOS wants an alert for; an alert without a sound plays the phone's default one, over the order's ring. It names the phone's chosen sound now (by the order's value too). A phone whose orders are silent gets no such push: its card starts once the app is open | `phase214-business.test.ts` |
+| [x] | 305.2 The choice reaches the server: sent again after every sign-in (a session that ended without a sign-out left "sent" behind while the server had a new phone without sounds), once more by every phone after this update, on the team's side too, one at a time (of two sounds tapped quickly the last one stays), and when the app comes back in front after a try that failed | `phase207_ringtones_test.dart` |
+| [x] | 305.3 On the server, for the apps already on phones: signing in again on the same phone keeps its sounds, and an app with ringtones (1.0.4 and later) whose choice isn't there rings by the phone's own settings on Android and with the app's first sounds on an iPhone, in place of the phone's default | `phase207-push-sounds.test.ts`, `owner-api.test.ts` |
+| [x] | 305.4 Settings › Ringtones: when new orders ring by their value the row says so, and a sound chosen for new orders is the one they ring with from then on | `phase207_ringtones_test.dart` |
+| [ ] | 305.5 A build of the app with 305.2 and 305.4 to testing, and a real order heard on an iPhone and an Android phone, the app open, closed and the phone locked | on real phones |
+
+## Phase 306: An order in Yallapp Business shows, copies and prints everything
+
+The owner (28 December), with a picture of an order whose lines were a name and a price: each line shows all the shop wrote about the product (its picture, name, details, link, price and the rest), the gift card's message, the recipient's number and the whole of their details can be copied, the order prints as a page designed for paper, and the gift card prints alone in a look chosen in the app, for flower shops and ordinary ones and for every occasion.
+
+| Status | Item | Tests |
+|---|---|---|
+| [x] | 306.1 An order's lines in full, in the person's language: pictures, what was chosen, the code, category, brand, description, facts and longer texts, today's price and stock, the product's link to open or copy. A product deleted since keeps what it was ordered with | `phase306-order-products.test.ts`, `phase306_order_products_test.dart` |
+| [x] | 306.2 One tap copies the card's message with who signs it, a phone number, or the name, number and address together; the text a whole order copies as has the codes, the links and the card | `phase306_order_products_test.dart` |
+| [x] | 306.3 The order on paper (A4, English, Arabic and Turkish): the shop's logo, when, who and where, each product with its picture, the money, the card's message. It opens the phone's own print window on Android and iPhone | `phase306-order-print.test.ts` |
+| [x] | 306.4 The gift card alone (A6): 57 designs in 16 groups (simple, premium, flowers, love, birthday, wedding, new baby, thank you, congratulations, graduation, Eid and Ramadan, Mother's Day, New Year, gifts, get well, sympathy), 53 with art at 300 dots an inch and four drawn in the shop's colour. Without words of their own, so any language suits them; new ones come from the server without an update of the app (`scripts/gift-cards`, `src/lib/cards`) | `phase306-gift-cards.test.ts`: every design with a short and the longest message, in English and Arabic |
+| [x] | 306.5 The chooser: by occasion, each card with the customer's own words, the chosen one large; the one printed last is first the next time | `phase306_order_products_test.dart` |
+| [x] | 306.6 Website orders (WooCommerce) the same, from plugin 0.4.63: it sends each line's product, and once more the orders of the last 30 days; their pictures print through the checked connections only | `phase306-site-order-products.test.ts`, `SiteOrders272Test.php` |
+| [x] | 306.7 A restaurant's order: each dish with its picture and description | `phase306_site_food_products_test.dart` |
+| [x] | 306.8 A marketplace's orders: each line's product (a restaurant's dish) with its pictures, description, code, barcode and brand | `phase125.test.ts`, `phase306_site_food_products_test.dart` |
+| [ ] | 306.9 On real phones: the print window, an order and a card printed on a real printer; the plugin on a real WooCommerce shop before its release | the owner |
+| [ ] | 306.10 The shopper chooses the card's look in the shop's own app when they write its message, if the owner wants it | |
+
+## Phase 307: German, Spanish, Hindi, Urdu, Russian, Ukrainian, Chinese, Korean and Japanese
+
+The owner (29 December): every app in these nine languages, merged together
+at the end; the new builds of Yallapp Community and Yallapp Courier wait for
+them. As French (304), nothing is saved in a layout: an app that offers one
+has it with no new build.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 307.1 Words written in the code are given in every language from their English (`lib/i18n/every-lang.ts`): the pushes, emails, receipts, the payment page, labels. Each language's words are in a file of its own (`lib/i18n/more`), read only when an app that offers it asks, and never sent to the browser | `languages-more.test.ts` |
+| [x] | 307.2 All 3,910 strings of the app, every page text, Studio word and message, in the nine; plurals by each language's own rules | `languages-more.test.ts`, `languages_test.dart` |
+| [x] | 307.3 The demo apps' products, choices, facts and categories; an owner's shop started like a demo keeps the four languages it had | `languages-more.test.ts` |
+| [x] | 307.4 Yallapp Business and Yallapp Community, a choice of the phone's, as French is | `strings_test.dart` |
+| [x] | 307.5 The receipts, gift cards and certificates (PDF) in Cyrillic, Devanagari, Chinese, Japanese and Korean letters, and Urdu right to left | `languages-more.test.ts` |
+| [x] | 307.6 A word with two senses ("Home", the tab and the house) said rightly in each, in French too (`lib/i18n/builtin/senses.ts`) | `languages-more.test.ts` |
+| [x] | 307.7 The dashboard's names and descriptions of products, categories and the download page take the app's new languages | |
+| [ ] | 307.8 New builds of Yallapp Business, Community and Courier with all the languages, when the owner asks | the owner |
+| [ ] | 307.9 Someone whose mother tongue it is reads each language | the owner |
+
+## Phase 308: Yallapp Business 1.0.9, and sending it for review from here
+
+The owner (29 December): "جهز نسخة 1.0.9 للآيفون بكل الجديد", then "ابعته
+للمراجعة على جوجل وابل". Google Play has 1.0.8 (build 221) for everyone; the
+App Store's 1.0.8 is an older build, without 305 to 307 (Apple approved it
+the same day, so nothing had to be taken back).
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 308.1 The version 1.0.9 and its texts for both stores: the order in full, printing, the gift cards, the ring, and the app's 13 languages (the descriptions said three) | `test_business_store.py` |
+| [x] | 308.2 The release workflow sends a build that is already in testing for review, without building it again: Google Play's production, and App Review with the version's page. Off unless its number is given | `test_send_for_review.py` |
+| [x] | 308.3 A version still waiting for App Review stops it, or is taken back when asked; one Apple is reading is left to finish | `test_send_for_review.py` |
+| [x] | 308.4 Before it sends, App Review's contact and demo account are there; the screenshots the build's own release uploaded aren't sent again | `test_send_for_review.py` |
+| [x] | 308.5 TestFlight and the App Store's page: 1.0.9, build 231, sent to App Review on 29 December; released by hand once Apple approves it | runs 52497279974, 52509653559 |
+| [x] | 308.6 Google Play: internal testing (from `main`), then the sending | the runs |
+
+## Phase 309: an exam inside a lesson, whole
+
+The owner (29 December), with a recording of an academy's app on an iPhone:
+an exam on another site, in a frame in the lesson, ended after its second
+answer and could not be scrolled. The exam says its page's height once, as
+it starts, before the question is drawn (1155, then 1449 high); the app sized
+the frame to it and left every drag to the lesson.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 309.1 The height another site's page says is capped to the area between the lesson's bars, and the page always scrolls inside its frame; the academy's own pages are still measured and shown whole | `embed_sizing_test.dart`, `phase309_exam_in_lesson_test.dart` |
+| [x] | 309.2 The premium and Studio lessons measure that area (they counted no bars, so a frame was taller than what is in view), with a strip of the lesson left to scroll by | `phase309_exam_in_lesson_test.dart` |
+| [x] | 309.3 Reaches the apps in the stores with `CLIENT_APP_RELEASE` 21, as the owner asked (every active app, 4 an hour) | `publish-for-all.test.ts` |
+| [ ] | 309.4 The exam tried on a real iPhone | the owner |

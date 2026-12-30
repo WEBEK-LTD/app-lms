@@ -206,7 +206,7 @@ describe("168 the payment page in the customer's language", async () => {
   it("takes the order's language: Arabic, Turkish, else English", () => {
     expect(payLangOf({ lang: "ar" })).toBe("ar");
     expect(payLangOf({ lang: "tr-TR" })).toBe("tr");
-    expect(payLangOf({ lang: "fr" })).toBe("en");
+    expect(payLangOf({ lang: "it" })).toBe("en");
     expect(payLangOf({ lang: null })).toBe("en");
     expect(payLangOf(null)).toBe("en");
   });

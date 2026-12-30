@@ -68,7 +68,7 @@ export function wantsPage(view: string | string[] | null | undefined): boolean {
 /**
  * The page's language: the one asked for (`?lang=`) or the browser's, when
  * the app is in it; else the app's main language; English when that isn't
- * English, Arabic or Turkish (the app's receipts choose the same way).
+ * English, Arabic, Turkish or French (the app's receipts choose the same way).
  */
 export async function pageLang(store: DataStore, app: App, asked: string | null | undefined, acceptLanguage: string | null | undefined): Promise<DownloadPageLang> {
   const languages = (await publishedLayout(store, app.id))?.languages ?? null;
@@ -80,7 +80,7 @@ export async function pageLang(store: DataStore, app: App, asked: string | null 
   return isPageLang(chosen) ? chosen : "en";
 }
 
-/** The languages the page offers in its switcher: the app's, among English, Arabic and Turkish. */
+/** The languages the page offers in its switcher: the app's, among English, Arabic, Turkish and French. */
 export async function pageLangs(store: DataStore, app: App): Promise<DownloadPageLang[]> {
   const available = (await publishedLayout(store, app.id))?.languages?.available ?? null;
   const own = available ? DOWNLOAD_LANGS.filter((l) => available.includes(l)) : [];

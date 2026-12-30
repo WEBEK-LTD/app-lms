@@ -108,11 +108,18 @@ website uses (`the_content`: blocks, shortcodes, oEmbeds), then:
 Width always matches the content width. Height, in order of preference:
 
 1. measured from the embedded page when it is on the same site;
-2. reported by the embedded page through `postMessage` (iframe-resizer style);
+2. reported by the embedded page through `postMessage` (iframe-resizer
+   style), capped to the visible screen (309): the page still scrolls inside
+   its frame, as an exam that says its height before its answers are drawn
+   would otherwise be cut there;
 3. the provider's aspect ratio (16:9 for YouTube and Vimeo);
 4. the height set in the lesson, capped to the visible screen, with a
    full-screen button;
 5. otherwise, the visible screen height.
+
+The visible screen is the area between the lesson's bars (309: measured in
+the premium and Studio lessons), less the frame's name and the lesson's foot,
+so a strip of the lesson stays in reach to scroll it by.
 
 Height is measured again on rotation and when the keyboard opens. Pages that
 refuse to be framed show an "Open" card that opens them full screen.
@@ -3920,6 +3927,39 @@ without a new build. The app renders whatever the API sends.
     the owner's string, else the app's in that language, else English. A
     string that doesn't parse or uses an unknown placeholder is ignored.
     The preview gets the draft's pack.
+  - **French (Phase 304).** Yallapp's own French reaches an app that offers
+    French with no new build: its strings (`app_fr.arb`, copied into
+    `app-strings.json`) are the base of the French pack
+    (`lib/i18n/packs.ts`), and its page texts, Studio's words and messages
+    (`lib/i18n/builtin/fr.ts`) are filled in when the pages are served
+    (`lib/pages/french.ts`), at any depth of a Studio page, only where the
+    text is still Yallapp's word. Nothing of it is saved in a layout. All of
+    it has French for every kind of app, and the tests ask for it with every
+    new text. What Yallapp writes to customers itself
+    (pushes, emails, the payment page) takes its language from
+    `lib/i18n/customer-lang.ts` (the dashboard's three, French and those after it). In
+    Yallapp Business and Yallapp Community French is this phone's choice
+    alone: the server has none, so the account's language isn't changed and
+    what the server writes there is in English.
+  - **The languages after French (Phase 307).** `MORE_LANGS`
+    (`lib/i18n/more/languages.ts`) are served as French is
+    (`lib/pages/served-words.ts`), from one dictionary a language
+    (`lib/i18n/more/words`, `app`, `demo`): JSON files read from disk once
+    asked for (`more/read.ts`), as modules the build copied them into every
+    part of the server function. The code writes its customers' words in four
+    languages in `everyLang({ en, ar, tr, fr })`, which makes the others from
+    the English: a text is its key, and a function is asked with `{0}` in
+    place of what it is given. A new text needs its nine translations
+    (`languages-more.test.ts` lists those missing); after an edit run
+    `node scripts/more-version.mjs`, and `node scripts/app-strings.mjs` after
+    one in the app's ARB files. The browser gets no dictionary (package.json
+    `imports`, `#more-words`): what it shows of these is given by the server.
+  - **The language button (Phase 304).** The flower shop's apps (started from
+    `flowers_signature_a` or `_b`) with more than one language get one in the
+    home's header and on the sign-in screen, added when served
+    (`lib/pages/language-switch.ts`, `Config.screens.language_switch`). It
+    is `settings` with `flow: language`: the languages in a sheet, and
+    Settings in an app built before it.
 - **Purchases.** The iOS rule applies to every block: no purchase actions for
   paid content on iOS. Prices are display text only.
 

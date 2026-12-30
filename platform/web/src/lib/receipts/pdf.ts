@@ -1,8 +1,9 @@
+import { isArabicScript } from "../i18n/more/languages";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import PDFDocument from "pdfkit";
 import { bidiRuns, hasArabic, ltrSpan, mirrored } from "../arabic-shape";
-import type { Lang } from "@/i18n/config";
+import type { CustomerLang } from "../i18n/customer-lang";
 
 /**
  * 71 A receipt as a PDF, made on the server with PDFKit (pure JavaScript; its
@@ -47,7 +48,7 @@ export interface ReceiptTotal {
 }
 
 export interface ReceiptDocument {
-  lang: Lang;
+  lang: CustomerLang;
   /** "Receipt", "Donation receipt". */
   title: string;
   /** "No. YA-1A2B3C4D". */
@@ -101,6 +102,60 @@ export function receiptFonts(): Promise<ReceiptFonts> {
   return fonts;
 }
 
+/**
+ * 307 Letters neither of those fonts has, each with its own: Cyrillic in IBM
+ * Plex Sans, Devanagari in Noto Sans Devanagari, Chinese, Japanese and
+ * Korean in the everyday characters of Noto Sans SC, JP and KR (GB 2312, JIS
+ * X 0208, KS X 1001; one weight). Read only for a document that has them.
+ */
+const SCRIPTS = {
+  cyrillic: { letters: /\p{Script=Cyrillic}/u, files: ["IBMPlexSans-Medium.ttf", "IBMPlexSans-Bold.ttf"] },
+  devanagari: { letters: /\p{Script=Devanagari}/u, files: ["NotoSansDevanagari-Medium.ttf", "NotoSansDevanagari-Bold.ttf"] },
+  korean: { letters: /\p{Script=Hangul}/u, files: ["NotoSansKR-Medium.ttf", "NotoSansKR-Medium.ttf"] },
+  japanese: { letters: /[\p{Script=Hiragana}\p{Script=Katakana}]/u, files: ["NotoSansJP-Medium.ttf", "NotoSansJP-Medium.ttf"] },
+  chinese: { letters: /\p{Script=Han}/u, files: ["NotoSansSC-Medium.ttf", "NotoSansSC-Medium.ttf"] },
+} as const;
+type Script = keyof typeof SCRIPTS;
+const EAST_ASIAN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303f\uff01-\uff60]/u;
+
+const scriptFiles = new Map<string, Promise<Buffer>>();
+const documentScripts = new WeakMap<PDFKit.PDFDocument, Set<Script>>();
+
+/** 307 Registers the fonts of the other scripts in `text` (everything the document says), before it is drawn. Chinese characters in a Japanese or Korean document are drawn in its own forms. */
+export async function registerScripts(doc: PDFKit.PDFDocument, text: string, lang?: string): Promise<void> {
+  const wanted = new Set((Object.keys(SCRIPTS) as Script[]).filter((s) => SCRIPTS[s].letters.test(text)));
+  if (lang === "ja" && wanted.has("chinese")) wanted.add("japanese");
+  for (const script of wanted) {
+    for (const [i, weight] of (["regular", "bold"] as const).entries()) {
+      const file = SCRIPTS[script].files[i]!;
+      let read = scriptFiles.get(file);
+      if (!read) scriptFiles.set(file, (read = readFile(path.join(process.cwd(), FONT_DIR, file))));
+      doc.registerFont(`${script}-${weight}`, await read);
+    }
+  }
+  documentScripts.set(doc, wanted);
+}
+
+/** A run cut where its letters need another font; spaces and signs go with the letters before them. */
+function scriptParts(text: string, scripts: ReadonlySet<Script>): { text: string; script: Script | null }[] {
+  if (!scripts.size) return [{ text, script: null }];
+  const east: Script | null = scripts.has("japanese") ? "japanese" : scripts.has("chinese") ? "chinese" : scripts.has("korean") ? "korean" : null;
+  const of = (c: string): Script | null | undefined => {
+    if (/[\s\p{P}\p{S}\p{M}\d]/u.test(c) && !EAST_ASIAN.test(c)) return undefined;
+    if (scripts.has("korean") && SCRIPTS.korean.letters.test(c)) return "korean";
+    if (EAST_ASIAN.test(c)) return east;
+    return (["cyrillic", "devanagari"] as const).find((s) => scripts.has(s) && SCRIPTS[s].letters.test(c)) ?? null;
+  };
+  const out: { text: string; script: Script | null }[] = [];
+  for (const c of text) {
+    const last = out.at(-1);
+    const script = of(c);
+    if (last && (script === undefined || script === last.script)) last.text += c;
+    else out.push({ text: c, script: script ?? null });
+  }
+  return out;
+}
+
 // docs/BRAND.md: Midnight text, Ember only as a small accent.
 const INK = "#0E0D24";
 const MUTED = "#5E5A73";
@@ -114,7 +169,42 @@ const MARGIN = 50;
 const CONTENT = PAGE.width - 2 * MARGIN;
 const BOTTOM = PAGE.height - 70;
 
-export type Weight = "regular" | "bold";
+/** "card": 306 a gift card's words (lib/owner/order-sheet.ts), whose document registers its fonts. */
+export type Weight = "regular" | "bold" | "card";
+
+/** 306 Emoji, whole (skin tones, joined and flag sequences); not the signs that are letters elsewhere (©, ®, ™). */
+const EMOJI = /(?:(?![©®™])[\p{Extended_Pictographic}\p{Regional_Indicator}][\uFE0F\u200D\u{1F3FB}-\u{1F3FF}\u{E0020}-\u{E007F}]*)+/gu;
+
+/** A run cut around its emoji, in reading order. */
+function emojiParts(text: string): { text: string; emoji: boolean }[] {
+  const out: { text: string; emoji: boolean }[] = [];
+  let from = 0;
+  for (const m of text.matchAll(EMOJI)) {
+    if (m.index > from) out.push({ text: text.slice(from, m.index), emoji: false });
+    out.push({ text: m[0].replaceAll("\uFE0F", ""), emoji: true });
+    from = m.index + m[0].length;
+  }
+  if (from < text.length) out.push({ text: text.slice(from), emoji: false });
+  return out;
+}
+
+const FIRST_LETTER = /[\u200E\u200F\p{L}]/u;
+/** 306 The direction a text is written in, by its first letter (HTML's `dir="auto"`); null for one without letters. */
+function writtenRtl(text: string): boolean | null {
+  const first = FIRST_LETTER.exec(text)?.[0];
+  return first === undefined ? null : first === "\u200F" || hasArabic(first);
+}
+
+/** 306 A page other than the receipts' A4 (an order's sheet, a gift card), and whether its document has the "emoji" font. */
+export interface LayoutPage {
+  /** Each paragraph reads in its own direction, whatever the page's: a shop's or a customer's own words. */
+  auto?: boolean;
+  margin?: number;
+  width?: number;
+  /** Where a new page starts instead. */
+  bottom?: number;
+  emoji?: boolean;
+}
 
 /**
  * Without `features`, PDFKit lays a text out word by word and puts the words
@@ -144,16 +234,29 @@ function colour(value: string | null | undefined, fallback: string): string {
 /** The receipt's layout; 112.5 also the certificates' (lib/courses/certificate-pdf.ts). */
 export class Layout {
   readonly rtl: boolean;
+  readonly margin: number;
+  /** The width inside the margins. */
+  readonly content: number;
+  private readonly bottom: number;
+  private readonly emoji: boolean;
+  private readonly auto: boolean;
   y = 0;
 
   constructor(
     private readonly doc: PDFKit.PDFDocument,
-    lang: Lang,
+    lang: CustomerLang,
+    page: LayoutPage = {},
   ) {
-    this.rtl = lang === "ar";
+    this.rtl = isArabicScript(lang);
+    this.margin = page.margin ?? MARGIN;
+    this.content = (page.width ?? PAGE.width) - 2 * this.margin;
+    this.bottom = page.bottom ?? BOTTOM;
+    this.emoji = page.emoji ?? false;
+    this.auto = page.auto ?? false;
   }
 
-  private fontOf(text: string, rtl: boolean, weight: Weight): string {
+  private fontOf(text: string, rtl: boolean, weight: Weight, script: Script | null): string {
+    if (script) return `${script}-${weight === "card" ? "regular" : weight}`;
     // Arabic text, and neutral characters inside it, in IBM Plex Sans Arabic; the rest in Bricolage Grotesque.
     const arabic = hasArabic(text) || (rtl && !/[A-Za-z0-9]/.test(text));
     return `${arabic ? "arabic" : "latin"}-${weight}`;
@@ -161,8 +264,20 @@ export class Layout {
 
   /** The pieces of one line in visual order, each with its font and width. */
   private pieces(line: string, size: number, weight: Weight) {
-    return bidiRuns(line, this.rtl ? "rtl" : "ltr").map((run) => {
-      const font = this.fontOf(run.text, run.rtl, weight);
+    const rtl = (this.auto ? writtenRtl(line) : null) ?? this.rtl;
+    const scripts = documentScripts.get(this.doc) ?? new Set<Script>();
+    const runs = bidiRuns(line, rtl ? "rtl" : "ltr").flatMap((run) => {
+      const parts = (this.emoji ? emojiParts(run.text) : [{ text: run.text, emoji: false }]).flatMap((p) =>
+        p.emoji || run.rtl ? [{ ...p, rtl: run.rtl, script: null }] : scriptParts(p.text, scripts).map((q) => ({ ...q, emoji: false, rtl: false })),
+      );
+      return run.rtl ? parts.reverse() : parts;
+    });
+    return runs.map((run) => {
+      if (run.emoji) {
+        this.doc.font("emoji").fontSize(size);
+        return { font: "emoji", core: run.text, lead: 0, width: this.doc.widthOfString(run.text, WHOLE_RUN) };
+      }
+      const font = this.fontOf(run.text, run.rtl, weight, run.script);
       // A right-to-left run with Arabic letters goes to the font engine in reading order (it shapes it and lays it out from its end);
       // one without them (punctuation between Arabic words) is turned around here, with its brackets mirrored.
       const arabic = run.rtl && hasArabic(run.text);
@@ -194,6 +309,9 @@ export class Layout {
   wrap(text: string, width: number, size: number, weight: Weight): string[] {
     const out: string[] = [];
     for (const paragraph of text.split("\n")) {
+      // 306 Every line of a paragraph keeps the paragraph's direction (the mark isn't drawn).
+      const own = this.auto ? writtenRtl(paragraph) : null;
+      const from = out.length;
       let line = "";
       // Spaces inside a left-to-right span (a phone number) don't break the line, unless it's longer than one (an address).
       const words = (paragraph.match(/(?:\u2066[^\u2069]*\u2069?|\S)+/g) ?? []).flatMap((word) => this.spanLines(word, width, size, weight));
@@ -213,6 +331,7 @@ export class Layout {
         }
       }
       out.push(line);
+      if (own !== null) for (let i = from; i < out.length; i++) out[i] = `${own ? "\u200F" : "\u200E"}${out[i]}`;
     }
     return out;
   }
@@ -250,15 +369,15 @@ export class Layout {
   }
 
   /** The page's own left of a box `width` wide at `x` from the start. */
-  private leftOf(x: number, width: number): number {
-    return this.rtl ? MARGIN + CONTENT - x - width : MARGIN + x;
+  leftOf(x: number, width: number): number {
+    return this.rtl ? this.margin + this.content - x - width : this.margin + x;
   }
 
   /** Text at the current height; returns the height it took, and moves down unless `stay`. */
   text(text: string, options: TextOptions = {}, stay = false): number {
     const size = options.size ?? 10.5;
     const weight = options.weight ?? "regular";
-    const width = options.width ?? CONTENT - (options.x ?? 0);
+    const width = options.width ?? this.content - (options.x ?? 0);
     const step = size * (options.leading ?? (this.rtl || hasArabic(text) ? 1.55 : 1.35));
     const lines = this.wrap(text, width, size, weight);
     const left = this.leftOf(options.x ?? 0, width);
@@ -271,7 +390,7 @@ export class Layout {
   }
 
   rule(color = LINE, thickness = 0.8) {
-    this.doc.moveTo(MARGIN, this.y).lineTo(MARGIN + CONTENT, this.y).lineWidth(thickness).strokeColor(color).stroke();
+    this.doc.moveTo(this.margin, this.y).lineTo(this.margin + this.content, this.y).lineWidth(thickness).strokeColor(color).stroke();
   }
 
   box(x: number, width: number, height: number, fill: string, radius = 0) {
@@ -280,9 +399,9 @@ export class Layout {
 
   /** A new page when less than `height` is left. */
   room(height: number) {
-    if (this.y + height <= BOTTOM) return;
+    if (this.y + height <= this.bottom) return;
     this.doc.addPage();
-    this.y = MARGIN;
+    this.y = this.margin;
   }
 }
 
@@ -309,6 +428,7 @@ export async function renderReceiptPdf(receipt: ReceiptDocument, fontFiles?: Rec
     doc.on("error", reject);
   });
 
+  await registerScripts(doc, JSON.stringify(receipt), receipt.lang);
   const page = new Layout(doc, receipt.lang);
   const half = (CONTENT - 24) / 2;
 
@@ -433,7 +553,7 @@ export async function renderReceiptPdf(receipt: ReceiptDocument, fontFiles?: Rec
  */
 export function readableLigatures(doc: PDFKit.PDFDocument): void {
   const families = (doc as unknown as { _fontFamilies?: Record<string, { unicode?: unknown }> })._fontFamilies ?? {};
-  for (const key of ["arabic-regular", "arabic-bold"]) {
+  for (const key of ["arabic-regular", "arabic-bold", "arabic-card"]) {
     const unicode = families[key]?.unicode;
     if (!Array.isArray(unicode)) continue;
     unicode.forEach((points: unknown, gid) => {

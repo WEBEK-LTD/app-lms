@@ -175,7 +175,11 @@ export function StoriesEditor(props: Props) {
             idOf={(s) => s.id}
             hint={t("manage.dragKeys")}
             moved={(place, count) => t("stories.moved", { place, count })}
-            onReorder={(ids) => run(() => reorderStoriesAction(ids.map(Number)), t("stories.orderSaved"))}
+            onReorder={(ids) => {
+              // The new order is the list at once: the answer to the move before, arriving as this one is made, goes under it and takes nothing back.
+              setStories((all) => ids.flatMap((id) => all.filter((s) => s.id === id)));
+              run(() => reorderStoriesAction(ids.map(Number)), t("stories.orderSaved"));
+            }}
             itemClassName="border-t border-line-soft first:border-t-0"
             render={(s, sortable) => {
               const name = nameOf(s);

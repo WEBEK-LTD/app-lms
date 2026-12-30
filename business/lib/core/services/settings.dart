@@ -20,11 +20,17 @@ class LocalSettings {
   static const _lockAfter = 'yb.lock_after_minutes';
   static const _business = 'yb.business_name';
   static const _teamSide = 'yb.team_side';
+  static const _giftCard = 'yb.gift_card.';
 
   /// 301 Someone on Yallapp's team who has an app too: the side they were on
   /// last (the team's unless they changed).
   bool get teamSide => _prefs.getBool(_teamSide) ?? true;
   Future<void> setTeamSide(bool on) => _prefs.setBool(_teamSide, on);
+
+  /// 306 The gift card an app printed last, shown first the next time.
+  String? giftCard(String appId) => _prefs.getString('$_giftCard$appId');
+  Future<void> setGiftCard(String appId, String design) =>
+      _prefs.setString('$_giftCard$appId', design);
 
   String? get selectedApp => _prefs.getString(_app);
   Future<void> setSelectedApp(String? id) =>
@@ -55,7 +61,7 @@ class LocalSettings {
       ? _prefs.remove(_business)
       : _prefs.setString(_business, name);
 
-  /// The language picked on this phone before signing in (en, ar, tr).
+  /// The language picked on this phone before signing in (en, ar, tr, fr).
   String? get language => _prefs.getString(_language);
   Future<void> setLanguage(String? code) => code == null
       ? _prefs.remove(_language)
@@ -85,7 +91,9 @@ class LocalSettings {
 
   /// 207 Settings › Ringtones (kept on this phone, sent to the server).
   static const _ring = 'yb.ring_settings';
-  static const _ringSent = 'yb.ring_settings_sent';
+  // 305 A new name, so that each phone sends its choice once more: one that
+  // had signed in again kept "sent" while the server had nothing.
+  static const _ringSent = 'yb.ring_settings_sent_2';
 
   RingSettings get ringSettings {
     final raw = _prefs.getString(_ring);

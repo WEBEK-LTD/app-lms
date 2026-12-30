@@ -1,5 +1,6 @@
-import type { Lang } from "@/i18n/config";
-import { appLang } from "../bookings/reschedule";
+import { CUSTOMER_LANGS, type CustomerLang } from "../i18n/customer-lang";
+import { everyLangIn } from "../i18n/every-lang";
+import { appCustomerLang as appLang } from "../bookings/reschedule";
 import type { DataStore } from "../data/store";
 import type { App, Courier, HostedDevice, PushAudience, Shipment, ShipmentStatus } from "../data/types";
 import { NOTIFICATION_BODY_MAX, NOTIFICATION_TITLE_MAX } from "../hosted/notify";
@@ -28,58 +29,67 @@ export interface DeliveryNotifyDeps {
 
 export type Words = { title: string; body: string };
 
-const CUSTOMER: Partial<Record<ShipmentStatus, Record<Lang, (ref: string, courier: string) => Words>>> = {
+const CUSTOMER: Partial<Record<ShipmentStatus, Record<CustomerLang, (ref: string, courier: string) => Words>>> = everyLangIn({
   pending: {
     en: (ref) => ({ title: "We got your shipment", body: `${ref} is waiting for a courier. We'll tell you when one is on the way.` }),
     ar: (ref) => ({ title: "استلمنا شحنتك", body: `${ref} بانتظار مندوب. سنخبرك حين يكون في الطريق.` }),
     tr: (ref) => ({ title: "Gönderiniz alındı", body: `${ref} bir kurye bekliyor. Kurye yola çıkınca size haber vereceğiz.` }),
+    fr: (ref) => ({ title: "Envoi bien reçu", body: `${ref} attend un livreur. Nous vous préviendrons dès qu'il sera en route.` }),
   },
   assigned: {
     en: (ref, courier) => ({ title: "A courier has your shipment", body: `${courier} is coming to pick up ${ref}.` }),
     ar: (ref, courier) => ({ title: "مندوب في طريقه إليك", body: `${courier} في الطريق لاستلام ${ref}.` }),
     tr: (ref, courier) => ({ title: "Gönderiniz bir kuryede", body: `${courier}, ${ref} gönderisini almaya geliyor.` }),
+    fr: (ref, courier) => ({ title: "Un livreur prend votre colis", body: `${courier} vient chercher ${ref}.` }),
   },
   picked_up: {
     en: (ref) => ({ title: "Your parcel was picked up", body: `${ref} is with the courier.` }),
     ar: (ref) => ({ title: "تم استلام الطرد", body: `${ref} مع المندوب الآن.` }),
     tr: (ref) => ({ title: "Paketiniz alındı", body: `${ref} kuryede.` }),
+    fr: (ref) => ({ title: "Colis récupéré", body: `${ref} est avec le livreur.` }),
   },
   on_the_way: {
     en: (ref) => ({ title: "Your parcel is on the way", body: `${ref} is on its way to the drop-off.` }),
     ar: (ref) => ({ title: "الطرد في الطريق", body: `${ref} في الطريق إلى مكان التسليم.` }),
     tr: (ref) => ({ title: "Paketiniz yolda", body: `${ref} teslimat adresine gidiyor.` }),
+    fr: (ref) => ({ title: "Votre colis est en route", body: `${ref} est en route vers l'adresse de livraison.` }),
   },
   delivered: {
     en: (ref) => ({ title: "Delivered", body: `${ref} was delivered. Thank you for sending with us.` }),
     ar: (ref) => ({ title: "تم التسليم", body: `تم تسليم ${ref}. شكرًا لثقتك بنا.` }),
     tr: (ref) => ({ title: "Teslim edildi", body: `${ref} teslim edildi. Bizi tercih ettiğiniz için teşekkürler.` }),
+    fr: (ref) => ({ title: "Colis livré", body: `${ref} a été livré. Merci de nous avoir confié votre envoi.` }),
   },
   failed: {
     en: (ref) => ({ title: "We couldn't deliver your parcel", body: `${ref} couldn't be delivered. We'll get in touch with you.` }),
     ar: (ref) => ({ title: "تعذّر تسليم الطرد", body: `تعذّر تسليم ${ref}. سنتواصل معك.` }),
     tr: (ref) => ({ title: "Paketiniz teslim edilemedi", body: `${ref} teslim edilemedi. Sizinle iletişime geçeceğiz.` }),
+    fr: (ref) => ({ title: "Livraison impossible", body: `${ref} n'a pas pu être livré. Nous vous contacterons.` }),
   },
   cancelled: {
     en: (ref) => ({ title: "Shipment cancelled", body: `${ref} was cancelled.` }),
     ar: (ref) => ({ title: "تم إلغاء الشحنة", body: `تم إلغاء ${ref}.` }),
     tr: (ref) => ({ title: "Gönderi iptal edildi", body: `${ref} iptal edildi.` }),
+    fr: (ref) => ({ title: "Envoi annulé", body: `${ref} a été annulé.` }),
   },
-};
+});
 
-const COURIER: Record<"given" | "waiting", Record<Lang, (ref: string, place: string) => Words>> = {
+const COURIER: Record<"given" | "waiting", Record<CustomerLang, (ref: string, place: string) => Words>> = everyLangIn({
   given: {
     en: (ref, place) => ({ title: "New job for you", body: `${ref}: pick it up at ${place}.` }),
     ar: (ref, place) => ({ title: "مهمة جديدة لك", body: `${ref}: الاستلام من ${place}.` }),
     tr: (ref, place) => ({ title: "Size yeni bir iş", body: `${ref}: ${place} adresinden alın.` }),
+    fr: (ref, place) => ({ title: "Nouvelle mission pour vous", body: `${ref} : retrait à cette adresse : ${place}.` }),
   },
   waiting: {
     en: (ref, place) => ({ title: "A new job is waiting", body: `${ref} from ${place}. Take it in the app.` }),
     ar: (ref, place) => ({ title: "مهمة جديدة بانتظار مندوب", body: `${ref} من ${place}. استلمها من التطبيق.` }),
     tr: (ref, place) => ({ title: "Yeni bir iş bekliyor", body: `${place} adresinden ${ref}. Uygulamadan alın.` }),
+    fr: (ref, place) => ({ title: "Une mission vous attend", body: `${ref}, retrait : ${place}. Acceptez-la dans l'appli.` }),
   },
-};
+});
 
-export const asLang = (code: string | null | undefined): Lang | null => (code === "en" || code === "ar" || code === "tr" ? code : null);
+export const asLang = (code: string | null | undefined): CustomerLang | null => CUSTOMER_LANGS.find((l) => l === code) ?? null;
 
 /** To the person's inbox and phones (`onlyOrders`: those that allow order updates); returns the phones reached. */
 /** 112.3 The pushes for the couriers' and drivers' own app only; every other one is the customers' app's. */

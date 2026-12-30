@@ -1,3 +1,5 @@
+import { customerLang } from "../i18n/customer-lang";
+import { everyLang } from "../i18n/every-lang";
 import { centsToDecimal, formatCents, parsePrice } from "../catalog/money";
 import { distanceKm } from "../delivery/pricing";
 import type { CatalogCurrency, CatalogSettings, DeliveryArea, DistancePricing, WeightPricing } from "../data/types";
@@ -274,18 +276,21 @@ export function shippingConfigJson(r: ShippingRules, currency: string, lang: str
   };
 }
 
-/** 168 A breakdown line's words for the customer: Yallapp's in Arabic and Turkish, else its English label (a city's name stays as the owner wrote it). */
-const LINE_WORDS: Record<"ar" | "tr", Record<"base" | "minimum" | "free" | "delivery" | "km" | "kg" | "included", string>> = {
+/** 168 A breakdown line's words for the customer: Yallapp's in Arabic, Turkish and French, else its English label (a city's name stays as the owner wrote it). */
+const LINE_WORDS = everyLang({
+  en: { base: "Base fee", minimum: "Minimum fee", free: "Free delivery", delivery: "Delivery", km: "{n} km", kg: "{n} kg", included: "{label} (includes {n} kg)" },
   ar: { base: "الرسوم الأساسية", minimum: "الحد الأدنى للرسوم", free: "توصيل مجاني", delivery: "التوصيل", km: "{n} كم", kg: "{n} كغ", included: "{label} (يشمل {n} كغ)" },
   tr: { base: "Sabit ücret", minimum: "Asgari ücret", free: "Ücretsiz teslimat", delivery: "Teslimat", km: "{n} km", kg: "{n} kg", included: "{label} ({n} kg dahil)" },
-};
+  fr: { base: "Frais de base", minimum: "Frais minimum", free: "Livraison offerte", delivery: "Livraison", km: "{n} km", kg: "{n} kg", included: "{label} ({n} kg inclus)" },
+});
 
 /** A line's words as kept on an order (lib/data/types.ts `OrderDelivery.shipping`). */
 export type StoredLineWords = { kind: string; km?: number; grams?: number; includedKg?: number };
 
 export function shippingLineLabel(line: { label: string; words?: StoredLineWords }, lang: string | null | undefined): string {
   const w = line.words;
-  const words = lang === "ar" || lang === "tr" ? LINE_WORDS[lang] : null;
+  const own = customerLang(lang);
+  const words = own === "en" ? null : LINE_WORDS[own];
   if (!w || !words) return line.label;
   if (w.kind === "km" && typeof w.km === "number") return words.km.replace("{n}", String(w.km));
   if (w.kind === "kg" && typeof w.grams === "number") {

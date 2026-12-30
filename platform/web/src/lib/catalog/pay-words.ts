@@ -1,21 +1,22 @@
+import { everyLang, type WrittenLang } from "../i18n/every-lang";
 import type { CatalogOrder } from "../data/types";
 import { serverMessage } from "../i18n/builtin";
+import { customerLang, type CustomerLang } from "../i18n/customer-lang";
 import { fillIn } from "../i18n/sums";
 
 /**
  * 168 The payment page an app opens at checkout (`/pay/<token>`), in the
  * customer's language: the app's language when they checked out
  * (`CatalogOrder.lang`, from its `Accept-Language`), in English, Arabic
- * (Modern Standard, right to left) or Turkish; English for any other.
+ * (Modern Standard, right to left), Turkish or 304 French; English for any other.
  * Words with `{name}` take values (`fill`). English is as the page always
  * said it.
  */
 
-export type PayLang = "en" | "ar" | "tr";
+export type PayLang = CustomerLang;
 
 export function payLangOf(order: Pick<CatalogOrder, "lang"> | null | undefined): PayLang {
-  const lang = (order?.lang ?? "").toLowerCase().split(/[-_]/)[0];
-  return lang === "ar" || lang === "tr" ? lang : "en";
+  return customerLang(order?.lang);
 }
 
 /** `{name}` in `text` with `values[name]`. */
@@ -283,14 +284,98 @@ const TR: PayWords = {
   sheetPay: "{total} öde",
 };
 
-const WORDS: Record<PayLang, PayWords> = { en: EN, ar: AR, tr: TR };
+const FR: PayWords = {
+  checkout: "Paiement",
+  linkInvalidTitle: "Lien non valide",
+  linkInvalidText: "Ce lien de paiement n'est pas valide. Retournez dans l'application et validez de nouveau votre commande.",
+  orderClosedTitle: "Commande fermée",
+  orderClosedText: "Cette commande est fermée. Retournez dans l'application et validez de nouveau votre commande.",
+  linkExpiredTitle: "Lien expiré",
+  linkExpiredText: "Ce lien de paiement a expiré. Retournez dans l'application et validez de nouveau votre commande.",
+  placesReleasedTitle: "Places libérées",
+  placesReleasedText: "Les places réservées pour cette commande ont été libérées. Retournez dans l'application et reprenez vos billets.",
+  paymentsOffTitle: "Paiements désactivés",
+  paymentsOffText: "Cette boutique ne peut pas recevoir de paiements pour le moment. Réessayez plus tard.",
+  demoBold: "Démo.",
+  demoText: "Ceci est une application de démonstration : aucune carte n'est demandée et rien n'est débité. Dans votre propre application, les clients paient ici par carte.",
+  payFailed: "Le paiement n'a pas abouti. Vérifiez les informations de votre carte et réessayez.",
+  payPending: "Votre paiement n'est pas encore confirmé. Si vous avez payé, votre commande sera confirmée dans quelques minutes ; sinon, réessayez.",
+  order: "Commande {number}",
+  coupon: "Code promo {code}",
+  points: "Points de fidélité ({count})",
+  deliveryTime: "Heure de livraison",
+  shipping: "Livraison",
+  deliveryFee: "Frais de livraison",
+  total: "Total",
+  quoteNote: "Les frais de livraison et les taxes de votre adresse sont ajoutés avant le paiement.",
+  chargedIn: "Débité en {currency} : {amount} ({rate}, taux du {date})",
+  approx: "≈ {amount} · vous payez {total}",
+  includes: "Dont {amount} de {tax}",
+  delivery: "Livraison",
+  pickup: "Retrait",
+  asap: "dès que possible",
+  toPlace: " à {place}",
+  atPlace: " à {place}",
+  deliveryOn: "Livraison {day}",
+  toName: " pour {name}",
+  placeDemo: "Passer la commande de démonstration",
+  securedBy: "Les paiements par carte sont traités de façon sécurisée par {provider}.",
+  card: "Carte",
+  yourCard: "Votre carte",
+  cardIntro: "Saisissez votre carte pour payer {total}. Elle est transmise directement à {provider} : la boutique ne voit jamais son numéro.",
+  stripeNotLoaded: "Le formulaire de carte ne s'est pas chargé ici. Payez plutôt sur la page sécurisée de Stripe.",
+  iyzicoNotLoaded: "Le formulaire de carte ne s'est pas chargé ici. Payez plutôt sur la page sécurisée d'iyzico.",
+  kashierNotShowing: "Le formulaire de carte ne s'affiche pas ? Payez plutôt sur la page sécurisée de Kashier.",
+  payOn: "Payer {total} sur {provider}",
+  opening: "Ouverture du paiement…",
+  changeDetails: "Modifier vos informations",
+  howPay: "Comment souhaitez-vous payer ?",
+  manualNote: "Passez votre commande, puis payez {total} de cette façon. La boutique confirme votre commande dès réception du paiement.",
+  fullName: "Nom complet",
+  mobile: "Numéro de mobile",
+  email: "E-mail",
+  city: "Ville",
+  cityOptional: "Ville (facultatif)",
+  address: "Adresse",
+  pay: "Payer {total}",
+  placeOrder: "Commander · {total}",
+  placing: "Commande en cours…",
+  orderReceived: "Commande reçue",
+  thankYou: "Merci !",
+  placedOnPlatform: "Votre paiement est bien reçu et votre commande {number} est passée chez {app}. Vous la retrouverez dans vos commandes, dans l'application.",
+  paymentReceived: "Paiement reçu",
+  willConfirm: "Nous avons bien reçu votre paiement de {amount}. {app} confirmera votre commande sous peu.",
+  noPlacesTitle: "Plus de places",
+  noPlacesText: "Votre paiement pour la commande {number} est arrivé après la libération des places qui vous étaient réservées, et l'événement est maintenant complet : aucun billet n'a été émis. {app} vous remboursera.",
+  orderPlaced: "Commande passée",
+  waitingPayment: "Votre commande {number} attend votre paiement. Payez {amount} avant le {date} comme indiqué ci-dessous, en précisant le numéro de commande. {app} confirme votre commande dès réception du paiement, et vous recevez alors votre reçu.",
+  emailed: "Nous vous avons aussi envoyé ces informations par e-mail.",
+  membershipDemo: "Votre abonnement de démonstration (commande {number}) est actif. Rien n'a été débité. Retournez dans l'application pour réserver vos cours.",
+  membership: "Votre abonnement (commande {number}) est payé et actif. Retournez dans l'application pour réserver vos cours.",
+  demoOrder: "Votre commande de démonstration {number} est passée. Rien n'a été débité. Vous la retrouverez dans vos commandes, dans l'application.",
+  paidOrder: "Votre commande {number} est passée et payée. Vous la retrouverez dans vos commandes, dans l'application.",
+  receipt: "Télécharger le reçu (PDF)",
+  backToApp: "Retour à l'application",
+  notPaidTitle: "Commande non payée",
+  notPaidText: "Nous n'avons pas pu confirmer de paiement pour cette commande. Retournez dans l'application et validez-la de nouveau.",
+  theShop: "La boutique",
+  theShopLower: "la boutique",
+  theOrganiser: "L'organisateur",
+  sheetTitle: "Payer dans l'application",
+  sheetOpening: "Ouverture du paiement sécurisé…",
+  sheetIntro: "Payez {total} par carte, Apple Pay ou Google Pay dans la fenêtre sécurisée Stripe de l'application.",
+  sheetCanceled: "Le paiement n'a pas été finalisé. Rien n'a été débité.",
+  sheetPay: "Payer {total}",
+};
+
+const WORDS: Record<PayLang, PayWords> = everyLang({ en: EN as PayWords, ar: AR, tr: TR, fr: FR });
 
 export function payWords(lang: PayLang): PayWords {
   return WORDS[lang];
 }
 
-/** What the page's form says back (its checks, the payment's start) in Arabic and Turkish; the hosted API's dictionary for the rest. */
-const MESSAGES: Record<"ar" | "tr", Record<string, string>> = {
+/** What the page's form says back (its checks, the payment's start) in Arabic, Turkish and French; the hosted API's dictionary for the rest. */
+const WRITTEN_MESSAGES: Record<Exclude<WrittenLang, "en">, Record<string, string>> = {
   ar: {
     "Enter your first and last name.": "أدخل اسمك الأول واسم العائلة.",
     "Enter a valid mobile number.": "أدخل رقم جوال صحيحًا.",
@@ -321,7 +406,22 @@ const MESSAGES: Record<"ar" | "tr", Record<string, string>> = {
     // 289.16 A group order whose product sold out before it was paid.
     "This product has sold out, so this group order can't be paid.": "Bu ürün tükendi, bu yüzden bu grup siparişi ödenemez.",
   },
+  fr: {
+    "Enter your first and last name.": "Saisissez votre prénom et votre nom.",
+    "Enter a valid mobile number.": "Saisissez un numéro de mobile valide.",
+    "Enter a valid email address.": "Saisissez une adresse e-mail valide.",
+    "Enter your city.": "Saisissez votre ville.",
+    "Enter your full address.": "Saisissez votre adresse complète.",
+    "This payment link isn't valid.": "Ce lien de paiement n'est pas valide.",
+    "This payment link has expired. Go back to the app and check out again.": FR.linkExpiredText,
+    "The places held for this order were released. Go back to the app and get your tickets again.": FR.placesReleasedText,
+    "This payment method isn't offered any more. Choose another one.": "Ce moyen de paiement n'est plus proposé. Choisissez-en un autre.",
+    "This shop can't take payments right now. Please try again later.": FR.paymentsOffText,
+    "The card payment couldn't start. Please try again in a moment.": "Le paiement par carte n'a pas pu démarrer. Réessayez dans un instant.",
+    "This product has sold out, so this group order can't be paid.": "Ce produit est épuisé, cette commande groupée ne peut donc pas être payée.",
+  },
 };
+const MESSAGES = everyLang({ en: Object.fromEntries(Object.keys(WRITTEN_MESSAGES.ar).map((m) => [m, m])), ...WRITTEN_MESSAGES });
 
 /** A message of the payment page's form in `lang`; English as it is. */
 export function payMessage(message: string, lang: PayLang): string {

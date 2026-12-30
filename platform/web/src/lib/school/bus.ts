@@ -1,4 +1,6 @@
-import type { Lang } from "@/i18n/config";
+import { customerLocale } from "../i18n/more/languages";
+import type { CustomerLang } from "../i18n/customer-lang";
+import { everyLang, everyLangIn } from "../i18n/every-lang";
 import { minutesOf, timeOf, utcToLocal } from "../bookings/time";
 import type { DataStore } from "../data/store";
 import type {
@@ -182,41 +184,51 @@ export function runSummaryJson(run: SchoolBusRun, riders: readonly SchoolBusRide
 
 // Pushes
 
-const NEAR: Record<Lang, (name: string, stop: string, how: { meters: number; minutes: number }, byDistance: boolean) => Words> = {
-  en: (name, stop, how, byDistance) => ({
+/** `distance`: "350 m" in the language, for a stop told by how far it is; empty: by the minutes. */
+const NEAR: Record<CustomerLang, (name: string, stop: string, minutes: number, distance: string) => Words> = everyLang({
+  en: (name, stop, minutes, distance) => ({
     title: "The bus is near",
-    body: byDistance ? `${name}'s bus is about ${distanceText(how.meters, "en")} from ${stop}.` : `${name}'s bus is about ${how.minutes} min from ${stop}.`,
+    body: distance ? `${name}'s bus is about ${distance} from ${stop}.` : `${name}'s bus is about ${minutes} min from ${stop}.`,
   }),
-  ar: (name, stop, how, byDistance) => ({
+  ar: (name, stop, minutes, distance) => ({
     title: "الحافلة قريبة",
-    body: byDistance ? `حافلة ${name} على بُعد نحو ${distanceText(how.meters, "ar")} من ${stop}.` : `حافلة ${name} على بُعد نحو ${how.minutes} دقيقة من ${stop}.`,
+    body: distance ? `حافلة ${name} على بُعد نحو ${distance} من ${stop}.` : `حافلة ${name} على بُعد نحو ${minutes} دقيقة من ${stop}.`,
   }),
-  tr: (name, stop, how, byDistance) => ({
+  tr: (name, stop, minutes, distance) => ({
     title: "Servis yaklaştı",
-    body: byDistance ? `${name} adlı öğrencinin servisi ${stop} durağına yaklaşık ${distanceText(how.meters, "tr")} uzakta.` : `${name} adlı öğrencinin servisi ${stop} durağına yaklaşık ${how.minutes} dk uzakta.`,
+    body: distance ? `${name} adlı öğrencinin servisi ${stop} durağına yaklaşık ${distance} uzakta.` : `${name} adlı öğrencinin servisi ${stop} durağına yaklaşık ${minutes} dk uzakta.`,
   }),
-};
+  fr: (name, stop, minutes, distance) => ({
+    title: "Le bus approche",
+    body: distance ? `${name} : le bus est à environ ${distance} de l'arrêt ${stop}.` : `${name} : le bus est à environ ${minutes} min de l'arrêt ${stop}.`,
+  }),
+});
 
-function distanceText(meters: number, lang: Lang): string {
-  if (meters < 1000) return lang === "ar" ? `${Math.max(50, Math.round(meters / 50) * 50)} متر` : `${Math.max(50, Math.round(meters / 50) * 50)} m`;
-  const km = (Math.round(meters / 100) / 10).toString();
-  return lang === "ar" ? `${km} كم` : `${km} km`;
+const METERS = everyLang({ en: "m", ar: "متر", tr: "m", fr: "m" });
+const KM = everyLang({ en: "km", ar: "كم", tr: "km", fr: "km" });
+
+function distanceText(meters: number, lang: CustomerLang): string {
+  if (meters < 1000) return `${Math.max(50, Math.round(meters / 50) * 50)} ${METERS[lang]}`;
+  const km = Math.round(meters / 100) / 10;
+  return `${lang === "ar" || lang === "tr" ? km : new Intl.NumberFormat(customerLocale(lang)).format(km)} ${KM[lang]}`;
 }
 
-const ON_OFF: Record<"boarded" | "off", Record<Lang, (name: string, where: string) => Words>> = {
+const ON_OFF: Record<"boarded" | "off", Record<CustomerLang, (name: string, where: string) => Words>> = everyLangIn({
   boarded: {
     en: (name, where) => ({ title: `${name} got on the bus`, body: `At ${where}.` }),
     ar: (name, where) => ({ title: `صعد ${name} إلى الحافلة`, body: `في ${where}.` }),
     tr: (name, where) => ({ title: `${name} servise bindi`, body: `${where} durağında.` }),
+    fr: (name, where) => ({ title: `${name} est dans le bus`, body: `Lieu : ${where}.` }),
   },
   off: {
     en: (name, where) => ({ title: `${name} got off the bus`, body: `At ${where}.` }),
     ar: (name, where) => ({ title: `نزل ${name} من الحافلة`, body: `في ${where}.` }),
     tr: (name, where) => ({ title: `${name} servisten indi`, body: `${where} durağında.` }),
+    fr: (name, where) => ({ title: `${name} a quitté le bus`, body: `Lieu : ${where}.` }),
   },
-};
+});
 
-const SCHOOL_WORD: Record<Lang, string> = { en: "school", ar: "المدرسة", tr: "okul" };
+const SCHOOL_WORD: Record<CustomerLang, string> = everyLang({ en: "school", ar: "المدرسة", tr: "okul", fr: "école" });
 
 async function safely(task: () => Promise<unknown>): Promise<void> {
   try {
@@ -266,7 +278,7 @@ export async function busMoved(deps: FlowDeps, run: SchoolBusRun, route: SchoolB
         const waiting = run.trip === "morning" ? mark === undefined : mark === "boarded";
         if (!child?.active || !waiting) continue;
         await safely(async () =>
-          tellUsers(push, await parentUsers(store, child), (lang) => NEAR[lang](child.name, stop.name, eta, settings.nearBy === "distance"), {
+          tellUsers(push, await parentUsers(store, child), (lang) => NEAR[lang](child.name, stop.name, eta.minutes, settings.nearBy === "distance" ? distanceText(eta.meters, lang) : ""), {
             type: "school_bus",
             student_id: String(child.id),
           }),

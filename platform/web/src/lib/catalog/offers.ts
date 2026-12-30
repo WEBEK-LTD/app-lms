@@ -1,4 +1,6 @@
+import { everyLang } from "../i18n/every-lang";
 import type { CatalogCurrency, OrderOffer, StoreOffer, StoreOfferScope, StoreOfferTerms } from "../data/types";
+import { customerLang } from "../i18n/customer-lang";
 import { centsStep } from "../money/currencies";
 import { centsToDecimal, formatCents } from "./money";
 
@@ -212,23 +214,16 @@ export function bestOfferFor(offers: readonly StoreOffer[], product: OfferProduc
   return best;
 }
 
-type OfferLang = "en" | "ar" | "tr";
-const langOf = (lang: string | null | undefined): OfferLang => {
-  const code = (lang ?? "").toLowerCase().split(/[-_]/)[0];
-  return code === "ar" || code === "tr" ? code : "en";
-};
+const OFFER_WORDS = everyLang({
+  en: (o: { buy: number; get: number; percent: number }) => (o.percent >= 100 ? `Buy ${o.buy}, get ${o.get} free` : `Buy ${o.buy}, get ${o.get} at ${o.percent}% off`),
+  ar: (o) => (o.percent >= 100 ? `اشترِ ${o.buy} واحصل على ${o.get} مجانًا` : `اشترِ ${o.buy} واحصل على ${o.get} بخصم ${o.percent}%`),
+  tr: (o) => (o.percent >= 100 ? `${o.buy} alana ${o.get} bedava` : `${o.buy} alana ${o.get} %${o.percent} indirimli`),
+  fr: (o) => (o.percent >= 100 ? `${o.buy} achetés = ${o.get} offert${o.get > 1 ? "s" : ""}` : `${o.buy} achetés, ${o.get} à -${o.percent} %`),
+});
 
-/** "Buy 2, get 1 free", "Buy 3, get 1 at 50% off", in English, Arabic or Turkish (any other language: English). Latin digits. */
+/** "Buy 2, get 1 free", "Buy 3, get 1 at 50% off", in the customer's language (English for one Yallapp hasn't). Latin digits. */
 export function offerLabel(o: StoreOfferTerms, lang?: string | null): string {
-  const free = o.percent >= 100;
-  switch (langOf(lang)) {
-    case "ar":
-      return free ? `اشترِ ${o.buy} واحصل على ${o.get} مجانًا` : `اشترِ ${o.buy} واحصل على ${o.get} بخصم ${o.percent}%`;
-    case "tr":
-      return free ? `${o.buy} alana ${o.get} bedava` : `${o.buy} alana ${o.get} %${o.percent} indirimli`;
-    default:
-      return free ? `Buy ${o.buy}, get ${o.get} free` : `Buy ${o.buy}, get ${o.get} at ${o.percent}% off`;
-  }
+  return OFFER_WORDS[customerLang(lang)](o);
 }
 
 /** `ProductOffer` in the contract: a product's badge. */

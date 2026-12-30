@@ -552,7 +552,9 @@ class _WeekBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final end = addDays(start, 6);
-    final label = start.month == end.month
+    final label = monthFirst
+        ? '${dayMonth(start)} – ${dayMonth(end)}'
+        : start.month == end.month
         ? '${start.day} – ${end.day} ${shortMonth(end)}'
         : '${start.day} ${shortMonth(start)} – ${end.day} ${shortMonth(end)}';
     return Row(

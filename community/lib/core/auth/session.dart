@@ -70,7 +70,12 @@ class SessionController extends Notifier<AuthState> {
 
   void _adopt(Account? account) {
     if (account == null) return;
-    ref.read(languageProvider.notifier).set(account.language);
+    // 304 French and 307 those after it are this phone's choice: the
+    // account has none of them.
+    final chosen = ref.read(languageProvider);
+    if (contentLanguages.contains(chosen)) {
+      ref.read(languageProvider.notifier).set(account.language);
+    }
     ref.read(themeModeProvider.notifier).set(switch (account.theme) {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,

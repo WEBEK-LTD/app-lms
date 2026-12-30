@@ -1013,7 +1013,7 @@ class StudioHeaderView extends ConsumerWidget {
   }
 
   static HeaderIcon? _iconOf(StudioHeaderButton b) => switch (b) {
-    StudioHeaderButton.menu => null,
+    StudioHeaderButton.menu || StudioHeaderButton.language => null,
     StudioHeaderButton.search => HeaderIcon.search,
     StudioHeaderButton.cart => HeaderIcon.cart,
     StudioHeaderButton.notifications => HeaderIcon.notifications,

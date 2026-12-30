@@ -27,7 +27,7 @@ export const BEAUTY_FREE_SHIPPING_OVER_CENTS = 150_00;
 export const BEAUTY_COMMERCE: Pick<CatalogSettings, "returnDays" | "fashion"> = { returnDays: 14, fashion: { sizeChart: null, completeLook: true } };
 
 /** The flash sale: a few products at their share off for 30 hours (made again each day), 24 at that price and 17 gone. */
-export const BEAUTY_FLASH_SALE = { title: "Flash deals", titles: { ar: "عروض الساعة", tr: "Saatin fırsatları" }, percent: 30, hours: 30, limit: 24, sold: 17, skus: ["BT-204", "BT-209", "BT-206"] } as const;
+export const BEAUTY_FLASH_SALE = { title: "Flash deals", titles: { ar: "عروض الساعة", tr: "Saatin fırsatları", fr: "Ventes flash" }, percent: 30, hours: 30, limit: 24, sold: 17, skus: ["BT-204", "BT-209", "BT-206"] } as const;
 
 /** The code shown in the app: 10% off a first order from 250 AED. */
 export const BEAUTY_COUPON = { code: "VELOURS10", percent: 10, minOrderCents: 250_00 } as const;

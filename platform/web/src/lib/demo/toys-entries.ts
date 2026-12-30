@@ -1,4 +1,5 @@
-import { namedTranslations, TOYS_PRODUCT_NAMES } from "./product-names";
+import { withServedNames } from "./french";
+import { demoTranslations, TOYS_PRODUCT_NAMES } from "./product-names";
 import { catalogSettings } from "../catalog/settings";
 import type { DataStore } from "../data/store";
 import type { App } from "../data/types";
@@ -28,13 +29,13 @@ export async function demoToysProducts(deps: EntryDeps, app: App): Promise<void>
   for (const main of TOYS_CATEGORIES) {
     wanted.add(main.name);
     const found = categories.find((c) => c.name === main.name);
-    const mainId = found ? found.id : (await store.createCatalogCategory({ appId: app.id, name: main.name, names: { ...main.names }, now, ...marked })).id;
+    const mainId = found ? found.id : (await store.createCatalogCategory({ appId: app.id, name: main.name, names: withServedNames(main.name, main.names, !deps.sample), now, ...marked })).id;
     if (found && found.parentId) await store.setCatalogCategoryParent(app.id, found.id, null);
     categoryIds.set(main.name, mainId);
     for (const sub of main.subs) {
       wanted.add(sub.name);
       const had = categories.find((c) => c.name === sub.name);
-      const subId = had ? had.id : (await store.createCatalogCategory({ appId: app.id, name: sub.name, names: { ...sub.names }, parentId: mainId, now, ...marked })).id;
+      const subId = had ? had.id : (await store.createCatalogCategory({ appId: app.id, name: sub.name, names: withServedNames(sub.name, sub.names, !deps.sample), parentId: mainId, now, ...marked })).id;
       if (had && had.parentId !== mainId) await store.setCatalogCategoryParent(app.id, had.id, mainId);
       categoryIds.set(sub.name, subId);
     }
@@ -67,7 +68,7 @@ export async function demoToysProducts(deps: EntryDeps, app: App): Promise<void>
         addonFor: null,
         details: null,
         // 226 Its name in Arabic and Turkish too.
-        translations: namedTranslations(TOYS_PRODUCT_NAMES, a.sku),
+        translations: demoTranslations(!deps.sample, TOYS_PRODUCT_NAMES, a.sku),
       },
     })),
     ...[...TOYS_PRODUCTS].reverse().map((seed) => {
@@ -93,7 +94,7 @@ export async function demoToysProducts(deps: EntryDeps, app: App): Promise<void>
           // Its age, safety, materials and what it promises, as its page shows them.
           details: structuredClone(seed.details),
           // 226 Its name in Arabic and Turkish too.
-          translations: namedTranslations(TOYS_PRODUCT_NAMES, seed.sku, { details: seed.details }),
+          translations: demoTranslations(!deps.sample, TOYS_PRODUCT_NAMES, seed.sku, { details: seed.details }),
         },
       };
     }),

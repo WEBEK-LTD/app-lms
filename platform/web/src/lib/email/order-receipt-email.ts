@@ -1,4 +1,5 @@
-import type { Lang } from "@/i18n/config";
+import type { CustomerLang } from "../i18n/customer-lang";
+import { everyLang } from "../i18n/every-lang";
 import { appEmailHtml, cardRow, escapeHtml, heading, hexColour, paragraph, pill, sides, tintColour } from "./app-email-shell";
 
 /**
@@ -15,7 +16,7 @@ import { appEmailHtml, cardRow, escapeHtml, heading, hexColour, paragraph, pill,
  */
 
 export interface OrderReceiptEmailInput {
-  lang: Lang;
+  lang: CustomerLang;
   /** The business's name (the app's name). */
   shopName: string;
   /** The app's logo, else its icon, as a public address; null for none. */
@@ -47,7 +48,7 @@ interface Words {
   footer: (shop: string) => string;
 }
 
-const WORDS: Record<Lang, Words> = {
+const WORDS: Record<CustomerLang, Words> = everyLang({
   en: {
     subject: (shop, order) => `Your receipt from ${shop} · order ${order}`,
     preheader: (order) => `Payment received for order ${order}. Your receipt is attached.`,
@@ -87,31 +88,46 @@ const WORDS: Record<Lang, Words> = {
     keep: (shop) => `Bu e-postayı kayıtlarınız için saklayın. Siparişinizle ilgili bir sorunuz olursa ${shop} ile iletişime geçin ve yukarıdaki sipariş numarasını belirtin.`,
     footer: (shop) => `${shop} tarafından gönderildi`,
   },
-};
+  fr: {
+    subject: (shop, order) => `Votre reçu de ${shop} · commande ${order}`,
+    preheader: (order) => `Paiement reçu pour la commande ${order}. Votre reçu est joint.`,
+    title: "Merci pour votre commande",
+    hello: (name) => `Bonjour ${name},`,
+    intro: (shop) => `Merci pour votre commande chez ${shop}. Nous avons bien reçu votre paiement.`,
+    order: "Commande",
+    date: "Date",
+    total: "Total",
+    attached: "Votre reçu est joint à cet e-mail au format PDF.",
+    keep: (shop) => `Conservez cet e-mail. Pour toute question sur votre commande, contactez ${shop} en indiquant le numéro de commande ci-dessus.`,
+    footer: (shop) => `Envoyé par ${shop}`,
+  },
+});
 
 /** A line "Name × 1: ₺10.00" as its words and its amount (the last ": " splits them). */
 function splitLine(line: string): { label: string; amount: string } {
   const at = line.lastIndexOf(": ");
-  return at > 0 ? { label: line.slice(0, at), amount: line.slice(at + 2) } : { label: line, amount: "" };
+  // French writes a no-break space before its colon.
+  return at > 0 ? { label: line.slice(0, at).replace(/\u00a0$/, ""), amount: line.slice(at + 2) } : { label: line, amount: "" };
 }
 
 /** The receipt email's subject in the customer's language. */
-export function orderReceiptSubject(lang: Lang, shopName: string, orderNumber: string): string {
+export function orderReceiptSubject(lang: CustomerLang, shopName: string, orderNumber: string): string {
   return WORDS[lang].subject(shopName, orderNumber);
 }
 
 /** The text part, for mail apps without HTML: the same words, and no link. */
 export function orderReceiptText(input: OrderReceiptEmailInput): string {
   const w = WORDS[input.lang];
+  const colon = input.lang === "fr" ? "\u00a0:" : ":";
   return [
     w.hello(input.customerName),
     "",
     w.intro(input.shopName),
     "",
     ...input.lines,
-    `${w.total}: ${input.total}`,
-    `${w.date}: ${input.date}`,
-    `${w.order}: ${input.orderNumber}`,
+    `${w.total}${colon} ${input.total}`,
+    `${w.date}${colon} ${input.date}`,
+    `${w.order}${colon} ${input.orderNumber}`,
     ...(input.note ? ["", input.note] : []),
     "",
     w.attached,
@@ -120,7 +136,7 @@ export function orderReceiptText(input: OrderReceiptEmailInput): string {
 }
 
 /** 200 The order's lines as a table: the words at the start, the amount at the end. */
-export function orderLinesTable(lang: Lang, lines: readonly string[]): string {
+export function orderLinesTable(lang: CustomerLang, lines: readonly string[]): string {
   const { dir, start, end } = sides(lang);
   const rows = lines
     .map(splitLine)
@@ -134,7 +150,7 @@ export function orderLinesTable(lang: Lang, lines: readonly string[]): string {
 }
 
 /** 200 The total in the app's soft colour. */
-export function totalBox(lang: Lang, brand: string, label: string, total: string): string {
+export function totalBox(lang: CustomerLang, brand: string, label: string, total: string): string {
   const { dir, start, end } = sides(lang);
   return (
     `<table role="presentation" class="ylp-sum" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${tintColour(brand, 0.9)};border-radius:14px" dir="${dir}"><tr>` +
@@ -144,7 +160,7 @@ export function totalBox(lang: Lang, brand: string, label: string, total: string
 }
 
 /** 200 Two labelled values side by side (Order, Date). */
-export function metaRow(lang: Lang, pairs: ReadonlyArray<readonly [string, string]>): string {
+export function metaRow(lang: CustomerLang, pairs: ReadonlyArray<readonly [string, string]>): string {
   const { dir, start } = sides(lang);
   const cell = ([label, value]: readonly [string, string]) =>
     `<td class="ylp-meta" style="vertical-align:top;text-align:${start}"><div class="ylp-muted" style="font-size:12px;letter-spacing:0.4px;text-transform:uppercase;color:#6E6A85">${escapeHtml(label)}</div>` +

@@ -1,5 +1,5 @@
 # Interface strings (step 10.8). English is the template; every key has an
-# Arabic and a Turkish translation. `flutter pub get` regenerates
+# Arabic, a Turkish, (304) a French translation and (307) nine more. `flutter pub get` regenerates
 # lib/l10n/app_localizations*.dart from the ARB files.
 arb-dir: lib/l10n
 output-dir: lib/l10n

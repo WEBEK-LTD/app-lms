@@ -1,6 +1,9 @@
 import { createHash } from "node:crypto";
 import type { AppLanguage, Languages, LayoutContent } from "../pages/types";
+import { APP_STRINGS } from "./app-strings";
 import { isRtl, localeInfo } from "./locales";
+import { moreAppStrings } from "./more/app";
+import { isMoreLang } from "./more/languages";
 
 /**
  * 43 String packs: the owner's translations of the app's own interface
@@ -19,10 +22,36 @@ export function packVersion(strings: Record<string, string> | undefined | null):
   return createHash("sha256").update(JSON.stringify(sorted)).digest("hex").slice(0, 16);
 }
 
+/**
+ * 304 Languages whose pack also carries Yallapp's own strings: French, and
+ * 307 those after it, came after apps were installed, so their packs bring
+ * them, with no new build. The owner's own strings are laid over them.
+ */
+const PACKED = new Map<string, { strings: Record<string, string>; version: string | null } | null>();
+
+function packedBase(lang: string): { strings: Record<string, string>; version: string | null } | null {
+  let base = PACKED.get(lang);
+  if (base === undefined) {
+    const strings = lang === "fr" ? Object.fromEntries(APP_STRINGS.flatMap((s) => (s.fr ? [[s.key, s.fr] as const] : []))) : isMoreLang(lang) ? moreAppStrings(lang) : null;
+    PACKED.set(lang, (base = strings && Object.keys(strings).length ? { strings, version: packVersion(strings) } : null));
+  }
+  return base;
+}
+
+/** The strings an app downloads for a language: Yallapp's where a pack brings them, and the owner's. */
+function packed(strings: LayoutContent["strings"], lang: string): { strings: Record<string, string>; version: string | null } {
+  const own = strings?.[lang];
+  const base = packedBase(lang);
+  if (!base) return { strings: own ?? {}, version: packVersion(own) };
+  // Yallapp's alone: its version is known, without reading thousands of strings at each request.
+  if (!own || !Object.keys(own).length) return base;
+  return { strings: { ...base.strings, ...own }, version: `${packVersion(own)}${base.version ?? ""}` };
+}
+
 /** `StringPack`: what `GET /strings/{language}` answers. A language without strings has an empty pack. */
 export function stringPack(strings: LayoutContent["strings"], lang: string): { language: string; version: string; strings: Record<string, string> } {
-  const own = strings?.[lang] ?? {};
-  return { language: lang, version: packVersion(own) ?? "empty", strings: own };
+  const pack = packed(strings, lang);
+  return { language: lang, version: pack.version ?? "empty", strings: pack.strings };
 }
 
 /** Where the app downloads a language's pack. `draft`: the Pages & look draft, for the preview. */
@@ -38,7 +67,7 @@ export function languageList(
 ): AppLanguage[] {
   return languages.available.map((code) => {
     const info = localeInfo(code);
-    const version = packVersion(strings?.[code]);
+    const { version } = packed(strings, code);
     return {
       code,
       name: info?.name ?? code,

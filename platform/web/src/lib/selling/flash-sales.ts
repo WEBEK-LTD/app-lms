@@ -1,3 +1,4 @@
+import { moreText } from "../i18n/every-lang";
 import { centsToDecimal, formatCents, parsePrice } from "../catalog/money";
 import { normalizeCouponCode } from "../catalog/coupons";
 import type { CatalogCurrency, StoreFlashSale } from "../data/types";
@@ -224,7 +225,7 @@ export function flashSaleJson(sale: StoreFlashSale, products: unknown[], now: Da
   return {
     id: sale.id,
     // 131 In the app's language when the owner wrote it there.
-    title: (lang ? sale.titles?.[lang] : undefined) ?? sale.title,
+    title: (lang ? (sale.titles?.[lang] ?? moreText(sale.title, lang)) : undefined) ?? sale.title,
     titles: sale.titles ?? null,
     starts_at: sale.startsAt.toISOString(),
     ends_at: sale.endsAt.toISOString(),

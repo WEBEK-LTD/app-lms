@@ -1,4 +1,5 @@
-import { MOBILES_PRODUCT_NAMES, namedTranslations } from "./product-names";
+import { withServedNames } from "./french";
+import { MOBILES_PRODUCT_NAMES, demoTranslations } from "./product-names";
 import { catalogSettings } from "../catalog/settings";
 import type { DataStore } from "../data/store";
 import type { App, TechSettings } from "../data/types";
@@ -27,14 +28,14 @@ export async function demoMobilesProducts(deps: EntryDeps, app: App): Promise<vo
   for (const main of MOBILES_CATEGORIES) {
     wanted.add(main.name);
     const found = categories.find((c) => c.name === main.name && !c.parentId);
-    const mainId = found ? found.id : (await store.createCatalogCategory({ appId: app.id, name: main.name, names: { ...main.names }, now, ...marked })).id;
+    const mainId = found ? found.id : (await store.createCatalogCategory({ appId: app.id, name: main.name, names: withServedNames(main.name, main.names, !deps.sample), now, ...marked })).id;
     categoryIds.set(main.name, mainId);
     for (const sub of main.subs) {
       // A sub-category may share its main one's name ("Smart watches"): told apart by its parent.
       const key = `${main.name}/${sub.name}`;
       wanted.add(key);
       const had = categories.find((c) => c.name === sub.name && c.parentId === mainId) ?? categories.find((c) => c.name === sub.name && c.id !== mainId && !MOBILES_CATEGORIES.some((m) => m.name === c.name));
-      const subId = had ? had.id : (await store.createCatalogCategory({ appId: app.id, name: sub.name, names: { ...sub.names }, parentId: mainId, now, ...marked })).id;
+      const subId = had ? had.id : (await store.createCatalogCategory({ appId: app.id, name: sub.name, names: withServedNames(sub.name, sub.names, !deps.sample), parentId: mainId, now, ...marked })).id;
       if (had && had.parentId !== mainId) await store.setCatalogCategoryParent(app.id, had.id, mainId);
       categoryIds.set(key, subId);
     }
@@ -76,7 +77,7 @@ export async function demoMobilesProducts(deps: EntryDeps, app: App): Promise<vo
       addonFor: null,
       specs: seed.specs.map((s) => ({ ...s })),
       // 226 Its name in Arabic and Turkish too.
-      translations: namedTranslations(MOBILES_PRODUCT_NAMES, seed.sku, { variants, specs: seed.specs }),
+      translations: demoTranslations(!deps.sample, MOBILES_PRODUCT_NAMES, seed.sku, { variants, specs: seed.specs }),
       ...marked,
     };
     if (deps.sample) {

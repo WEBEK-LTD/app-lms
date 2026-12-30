@@ -644,7 +644,8 @@ export type CardStyle = (typeof CARD_STYLES)[number];
 export type StudioNodeType = (typeof STUDIO_NODE_TYPES)[number];
 export type StudioLayoutType = (typeof STUDIO_LAYOUT_TYPES)[number];
 export type StudioHeaderType = (typeof STUDIO_HEADER_TYPES)[number];
-export type StudioHeaderButton = (typeof STUDIO_HEADER_BUTTONS)[number];
+/** 304 `language` is only served, never saved (lib/pages/language-switch.ts). */
+export type StudioHeaderButton = (typeof STUDIO_HEADER_BUTTONS)[number] | "language";
 export type StudioAlign = (typeof STUDIO_ALIGNS)[number];
 export type StudioCross = (typeof STUDIO_CROSS)[number];
 export type StudioTextAlign = (typeof STUDIO_TEXT_ALIGNS)[number];
@@ -783,9 +784,10 @@ export interface Action {
   /**
    * 162 A store's screen action (the shop, `search`) that opens Build your
    * bouquet when the store has it set up (`StoreConfig.bouquet`); else, and
-   * in an older app, its screen.
+   * in an older app, its screen. 304 `language`, on `settings`: the app's
+   * languages; only served, never saved (lib/pages/language-switch.ts).
    */
-  flow?: (typeof ACTION_FLOWS)[number];
+  flow?: (typeof ACTION_FLOWS)[number] | "language";
 }
 
 /** 162 What a screen action may open first, when the app can: Build your bouquet. */

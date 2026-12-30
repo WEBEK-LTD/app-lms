@@ -109,10 +109,7 @@ class SessionController extends Notifier<SessionState> {
   Future<void> _loadTeam() async {
     try {
       final me = await ref.read(staffApiProvider).me();
-      final language = me.language;
-      if (language != null && language != ref.read(languageProvider)) {
-        ref.read(languageProvider.notifier).set(language);
-      }
+      _follow(me.language);
       state = TeamSide(
         me,
         canSwitch: await ref.read(tokenManagerProvider).hasSession,
@@ -229,12 +226,16 @@ class SessionController extends Notifier<SessionState> {
     await load();
   }
 
+  /// The dashboard language the person chose follows them here, unless they
+  /// picked one the dashboard hasn't on this phone (304 French, 307 more).
+  void _follow(String? language) {
+    final chosen = ref.read(languageProvider);
+    if (language == null || language == chosen || phoneOnly(chosen)) return;
+    ref.read(languageProvider.notifier).set(language);
+  }
+
   void _apply(Me me) {
-    // The dashboard language the person chose follows them here.
-    final language = me.user.language;
-    if (language != null && language != ref.read(languageProvider)) {
-      ref.read(languageProvider.notifier).set(language);
-    }
+    _follow(me.user.language);
     final selected = ref.read(selectedAppProvider);
     if (selected != null && !me.apps.any((a) => a.id == selected)) {
       ref.read(selectedAppProvider.notifier).select(null);
@@ -258,6 +259,9 @@ class SessionController extends Notifier<SessionState> {
         .signIn(email: email, password: password, device: device, otp: otp);
     if (result.owner case final owner?) {
       await ref.read(tokenManagerProvider).save(owner);
+      // 305 A new sign-in is a new phone to the server: it needs the
+      // ringtones again, also when the one before ended without signing out.
+      await ref.read(settingsProvider).setRingSettingsSent(false);
     }
     if (result.team case final team?) {
       await ref.read(teamTokenManagerProvider).save(team);
@@ -333,7 +337,7 @@ class SessionController extends Notifier<SessionState> {
       await widget.configure(
         api: ref.read(configProvider).apiBaseUrl,
         token: token,
-        lang: ref.read(languageCodeProvider),
+        lang: serverLanguage(ref.read(languageCodeProvider)),
       );
     } on Object {
       // Offline or an older server: the widget keeps what it has.
@@ -367,7 +371,7 @@ class SessionController extends Notifier<SessionState> {
           .configure(
             api: ref.read(configProvider).apiBaseUrl,
             token: null,
-            lang: ref.read(languageCodeProvider),
+            lang: serverLanguage(ref.read(languageCodeProvider)),
           ),
     );
     await ref.read(tokenManagerProvider).clear();
@@ -387,6 +391,11 @@ class SessionController extends Notifier<SessionState> {
 
   Future<void> setLanguage(String? code) async {
     ref.read(languageProvider.notifier).set(code);
+    // The dashboard keeps its own language when this one is only the app's.
+    if (phoneOnly(code)) {
+      if (state is SignedIn) unawaited(_configureWidget());
+      return;
+    }
     if (state case TeamSide(:final canSwitch)) {
       try {
         state = TeamSide(

@@ -1,6 +1,7 @@
-import type { Lang } from "@/i18n/config";
 import { STAGE_REASON } from "../hosted/auto-notifications";
 import type { CatalogOrder, DeliveryStage, FailedNextStep, OrderStageEntry } from "../data/types";
+import { customerLang as pick, type CustomerLang } from "../i18n/customer-lang";
+import { everyLang } from "../i18n/every-lang";
 import { deliveryDayLabel, slotLabel } from "../selling/delivery";
 
 /**
@@ -12,16 +13,15 @@ import { deliveryDayLabel, slotLabel } from "../selling/delivery";
  * their own for the codes they know.
  */
 
-const pick = (lang: string): Lang => (lang === "ar" || lang === "tr" ? lang : "en");
-
-export const STAGE_WORDS: Record<Lang, Record<DeliveryStage, string>> = {
+export const STAGE_WORDS: Record<CustomerLang, Record<DeliveryStage, string>> = everyLang({
   en: { preparing: "Preparing", shipped: "Out for delivery", postponed: "Delivery postponed", failed: "Delivery failed", returned: "Returned to shop", delivered: "Delivered" },
   ar: { preparing: "قيد التجهيز", shipped: "خرج للتوصيل", postponed: "تم تأجيل التوصيل", failed: "تعذّر التوصيل", returned: "أُعيد إلى المتجر", delivered: "تم التوصيل" },
   tr: { preparing: "Hazırlanıyor", shipped: "Dağıtımda", postponed: "Teslimat ertelendi", failed: "Teslimat başarısız", returned: "Mağazaya döndü", delivered: "Teslim edildi" },
-};
+  fr: { preparing: "En préparation", shipped: "En cours de livraison", postponed: "Livraison reportée", failed: "Échec de la livraison", returned: "Retourné à la boutique", delivered: "Livré" },
+});
 
 /** Why, as the team chose it. */
-export const STAGE_REASON_WORDS: Record<Lang, Record<string, string>> = {
+export const STAGE_REASON_WORDS: Record<CustomerLang, Record<string, string>> = everyLang({
   en: {
     customer_asked: "Customer asked",
     recipient_away: "Recipient not available",
@@ -52,21 +52,33 @@ export const STAGE_REASON_WORDS: Record<Lang, Record<string, string>> = {
     unreachable: "Telefonla ulaşılamadı",
     other: "Diğer",
   },
-};
+  fr: {
+    customer_asked: "À la demande du client",
+    recipient_away: "Destinataire absent",
+    shop_asked: "À la demande de la boutique",
+    weather: "Météo",
+    wrong_address: "Adresse erronée ou incomplète",
+    refused: "Refusé par le destinataire",
+    unreachable: "Injoignable par téléphone",
+    other: "Autre",
+  },
+});
 
 /** What happens after a failed attempt, as the team chose it. */
-export const NEXT_STEP_WORDS: Record<Lang, Record<FailedNextStep, string>> = {
+export const NEXT_STEP_WORDS: Record<CustomerLang, Record<FailedNextStep, string>> = everyLang({
   en: { retry: "Try again on another day", return: "Return to shop", cancel: "Cancel the order" },
   ar: { retry: "المحاولة مجددًا في يوم آخر", return: "الإعادة إلى المتجر", cancel: "إلغاء الطلب" },
   tr: { retry: "Başka bir gün tekrar dene", return: "Mağazaya geri gönder", cancel: "Siparişi iptal et" },
-};
+  fr: { retry: "Réessayer un autre jour", return: "Retourner à la boutique", cancel: "Annuler la commande" },
+});
 
 /** What happens after a failed attempt, as the customer reads it. */
-const CUSTOMER_NEXT: Record<Lang, Record<FailedNextStep, string>> = {
+const CUSTOMER_NEXT: Record<CustomerLang, Record<FailedNextStep, string>> = everyLang({
   en: { retry: "We'll try again", return: "It's going back to the shop, which will contact you", cancel: "The order was cancelled" },
   ar: { retry: "سنحاول التوصيل مجددًا", return: "سيعود الطلب إلى المتجر، وسيتواصل معك", cancel: "تم إلغاء الطلب" },
   tr: { retry: "Tekrar deneyeceğiz", return: "Sipariş mağazaya dönüyor; mağaza sizinle iletişime geçecek", cancel: "Sipariş iptal edildi" },
-};
+  fr: { retry: "Nous réessaierons", return: "Votre commande retourne à la boutique, qui vous contactera", cancel: "La commande a été annulée" },
+});
 
 const upperFirst = (s: string) => (s ? s[0]!.toLocaleUpperCase() + s.slice(1) : s);
 

@@ -288,7 +288,7 @@ class _BookCallState extends ConsumerState<_BookCall> {
                           date: DateTime.tryParse(open[i].date) == null
                               ? open[i].label
                               : DateFormat(
-                                  'd MMM',
+                                  datePattern('d MMM', context.lang),
                                   context.lang,
                                 ).format(DateTime.parse(open[i].date)),
                           label: open[i].label,

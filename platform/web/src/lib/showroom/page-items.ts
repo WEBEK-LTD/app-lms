@@ -4,41 +4,45 @@ import type { DataStore } from "../data/store";
 import type { CatalogCurrency, ShowroomVehicle } from "../data/types";
 import type { Item } from "../hosted/pages/items";
 import type { ItemsQuery } from "../pages/types";
+import { CUSTOMER_LANGS, type CustomerLang } from "../i18n/customer-lang";
+import { everyLang, everyLangIn } from "../i18n/every-lang";
+import { customerLocale } from "../i18n/more/languages";
 import { shownVehicles, vehicleTitle } from "./catalog";
 import { showroomSettingsOf } from "./settings";
 
 const MAX_ITEMS = 30;
 
 /** The badge words a car's card shows (its listing, or sold), in the app's language. */
-const BADGES: Record<"new" | "used" | "rent" | "sold", Record<"en" | "ar" | "tr", string>> = {
-  new: { en: "New", ar: "جديدة", tr: "Sıfır" },
-  used: { en: "Used", ar: "مستعملة", tr: "İkinci el" },
-  rent: { en: "For rent", ar: "للإيجار", tr: "Kiralık" },
-  sold: { en: "Sold", ar: "مُباعة", tr: "Satıldı" },
-};
+const BADGES: Record<"new" | "used" | "rent" | "sold", Record<CustomerLang, string>> = everyLangIn({
+  new: { en: "New", ar: "جديدة", tr: "Sıfır", fr: "Neuf" },
+  used: { en: "Used", ar: "مستعملة", tr: "İkinci el", fr: "Occasion" },
+  rent: { en: "For rent", ar: "للإيجار", tr: "Kiralık", fr: "À louer" },
+  sold: { en: "Sold", ar: "مُباعة", tr: "Satıldı", fr: "Vendu" },
+});
 
 /** " / day" after a car for rent's daily price. */
-const PER_DAY: Record<"en" | "ar" | "tr", string> = { en: " / day", ar: " / يوم", tr: " / gün" };
+const PER_DAY: Record<CustomerLang, string> = everyLang({ en: " / day", ar: " / يوم", tr: " / gün", fr: " / jour" });
 
-const langOf = (lang: string): "en" | "ar" | "tr" => (lang === "ar" || lang === "tr" ? lang : "en");
+const KM = everyLang({ en: "km", ar: "كم", tr: "km", fr: "km" });
+const HP = everyLang({ en: "hp", ar: "حصان", tr: "hp", fr: "ch" });
+const GEARBOX = everyLangIn({ automatic: { en: "Automatic", ar: "أوتوماتيك", tr: "Otomatik", fr: "Automatique" }, manual: { en: "Manual", ar: "عادي", tr: "Manuel", fr: "Manuelle" } });
+
+const langOf = (lang: string): CustomerLang => CUSTOMER_LANGS.find((l) => l === lang) ?? "en";
 
 /** What of a car its card shows. */
 type CardCar = Pick<ShowroomVehicle, "make" | "model" | "year" | "trim" | "listing" | "condition" | "status" | "mileageKm" | "engine" | "horsepower" | "transmission" | "priceCents" | "dailyCents">;
 
 /** The car's line under its name: the year, the kilometres of a used car, the trim. */
-function lineOf(v: CardCar, lang: "en" | "ar" | "tr"): string {
-  const km = { en: "km", ar: "كم", tr: "km" }[lang];
+function lineOf(v: CardCar, lang: CustomerLang): string {
   const parts = [String(v.year)];
-  if (v.condition === "used" && v.mileageKm > 0) parts.push(`${new Intl.NumberFormat("en-US").format(v.mileageKm)} ${km}`);
+  if (v.condition === "used" && v.mileageKm > 0) parts.push(`${new Intl.NumberFormat(lang === "ar" || lang === "tr" ? "en-US" : customerLocale(lang)).format(v.mileageKm)} ${KM[lang]}`);
   if (v.trim) parts.push(v.trim);
   return parts.join(" · ");
 }
 
 /** The car's specs in a line (a card's `line`): the engine, its horsepower, the gearbox. */
-function specsOf(v: CardCar, lang: "en" | "ar" | "tr"): string | null {
-  const hp = { en: "hp", ar: "حصان", tr: "hp" }[lang];
-  const gearbox = { automatic: { en: "Automatic", ar: "أوتوماتيك", tr: "Otomatik" }, manual: { en: "Manual", ar: "عادي", tr: "Manuel" } }[v.transmission][lang];
-  const parts = [v.engine?.trim() || null, v.horsepower ? `${v.horsepower} ${hp}` : null, gearbox].filter((p): p is string => !!p);
+function specsOf(v: CardCar, lang: CustomerLang): string | null {
+  const parts = [v.engine?.trim() || null, v.horsepower ? `${v.horsepower} ${HP[lang]}` : null, GEARBOX[v.transmission][lang]].filter((p): p is string => !!p);
   return parts.length ? parts.join(" · ") : null;
 }
 

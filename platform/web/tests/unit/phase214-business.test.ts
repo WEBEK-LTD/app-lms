@@ -418,6 +418,34 @@ describe("214 a new order's Live Activity", () => {
     // Once only.
     expect(await endOrderActivities(deps, app, "new_order", "42")).toBe(0);
   });
+
+  it("305 plays the sound the phone chose for its orders, never the phone's own over it", async () => {
+    const { store, client, user } = await setupClient({ plan: "pro" });
+    const app: App = { ...newApp(client.id, null, NOW, "store", "restaurant"), backend: "hosted", appName: "Moda Café", connector: { kind: "catalog" } };
+    await store.createApp(app);
+    const iphone = async (n: number, pushSounds: OwnerPushSounds | null) =>
+      store.createOwnerDevice({ id: `${String(n).repeat(8)}-3333-4333-8333-333333333333`, userId: user.id, clientId: client.id, name: `iPhone ${n}`, platform: "ios", appVersion: null, language: "en", refreshHash: sha256Hex(`i${n}`), refreshExpiresAt: days(60), sessionVersion: user.sessionVersion, pushToken: `fcm-${n}`, pushProvider: "fcm", pushPreferences: null, pushSounds, liveActivity: { start: String(n).repeat(64), orders: [] }, createdAt: NOW, lastSeenAt: NOW });
+    await iphone(1, { ...defaultPushSounds(), sounds: { orders: "harp" } });
+    await iphone(2, { ...defaultPushSounds(), byValue: [{ from: 0, sound: "pop" }, { from: 200, sound: "cha_ching" }] });
+    await iphone(3, { ...defaultPushSounds(), sounds: { orders: "silent" } });
+    await iphone(4, null);
+    const sent: { target: string; message: Parameters<typeof sendPush>[2] }[] = [];
+    const send = (async (_a, targets, message) => {
+      for (const target of targets) sent.push({ target: String(target), message });
+      return { sent: targets.length, invalidTokens: [] };
+    }) as typeof sendPush;
+    await pushNewOrder({ store, now: NOW, account: ACCOUNT, send }, app, { id: 42, totalCents: 25000, currency: "TRY", createdAt: NOW } as CatalogOrder);
+    const order = (n: number) => sent.find((s) => s.target === `fcm-${n}` && !s.message.liveActivity)!.message.apnsSound;
+    const card = (n: number) => sent.find((s) => s.target === `fcm-${n}` && s.message.liveActivity)?.message;
+    for (const [n, sound] of [[1, "yb_ring_harp_long.caf"], [2, "yb_ring_cha_ching_long.caf"]] as const) {
+      expect(order(n)).toBe(sound);
+      expect(fcmMessage("t", card(n)!)).toMatchObject({ apns: { payload: { aps: { event: "start", alert: { title: "New order 1042", sound } } } } });
+    }
+    // Silent orders: nothing on the lock screen that would sound. One that never chose: the phone's own, as its push.
+    expect(order(3)).toBeNull();
+    expect(card(3)).toBeUndefined();
+    expect(card(4)!.liveActivity!.alert).toMatchObject({ sound: "default" });
+  });
 });
 
 describe("214 Time Sensitive (iPhone)", () => {

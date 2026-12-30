@@ -653,8 +653,9 @@ describe("SEO pages for Studio's kinds of business", () => {
       expect(s.faq!.length, lang).toBeGreaterThanOrEqual(3);
       expect(s.faq).toHaveLength(studio.faq!.length);
       const text = [s.summary, ...s.highlights.map((h) => h.text), ...s.faq!.map((f) => f.a)].join(" ");
-      // Not claimed: Yallapp Courier in the stores today, or fares by road distance.
-      expect(text, lang).not.toMatch(/available on Google Play|متاح على Google Play|Google Play'de mevcut|road distance/i);
+      // 303.8 Yallapp Courier is on Google Play; not claimed: in the App Store today, or fares by road distance.
+      if (studio.id === "delivery") expect(text, lang).toMatch(/Yallapp Courier is on Google Play|Yallapp Courier متاح على Google Play|Yallapp Courier Google Play'de/);
+      expect(text, lang).not.toMatch(/on Google Play and the App Store|متاح على (Google Play و)?App Store|App Store'da mevcut|road distance/i);
       expect(isLocalizedPath(`/solutions/${studio.id}`)).toBe(true);
     }
     // The regular kinds' list (home, /solutions) stays the regular kinds.

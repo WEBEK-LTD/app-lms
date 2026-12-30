@@ -1,3 +1,4 @@
+import { MORE_LANGS } from "../i18n/more/languages";
 import type { AppTemplate, BookingRules, CatalogCurrency, CatalogOptionGroup, FulfilmentSettings, IntakeField, ListingPurpose, ListingSettings, TimeRange } from "../data/types";
 import type { DemoId } from "./constants";
 import type { AppFont } from "../build-config/types";
@@ -24,6 +25,8 @@ export interface DemoBrand {
   corners: Corners;
   cards: CardStyle;
   languages: LanguageCode[];
+  /** 304 Languages the demo app itself also speaks; an app started from it, and its template on the market, have `languages`. */
+  alsoIn?: LanguageCode[];
   icon: PictureName;
   banner: { picture: PictureName; heading: string; subheading: string };
   /** The app stores' listing. */
@@ -493,6 +496,9 @@ export const DEMO_GUIDES: Record<DemoId, DemoGuide> = {
 
 const PRIVACY_NOTE = "This is a demo app made by Yallapp to show what an app built with Yallapp can do. Everything in it is sample content.";
 
+/** 304 French, and 307 the languages after it: every demo app speaks them. */
+const SERVED_ALSO: LanguageCode[] = ["fr", ...MORE_LANGS];
+
 export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
   lms: {
     appName: "Nour Academy",
@@ -505,6 +511,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "soft",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-academy",
     banner: { picture: "banner-academy", heading: "Learn something new this week", subheading: "Short lessons from people who do it every day." },
     androidPackage: "com.yallapp.demo.academy",
@@ -524,6 +531,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "elevated",
     languages: ["en", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-store",
     banner: { picture: "banner-store", heading: "Fresh flowers, delivered today", subheading: "Free delivery on orders over ₺1,500." },
     androidPackage: "com.yallapp.demo.store",
@@ -543,6 +551,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "elevated",
     languages: ["en", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-restaurant",
     banner: { picture: "banner-restaurant", heading: "Breakfast all day, coffee all night", subheading: "Order ahead for pickup, or have it delivered in Moda." },
     androidPackage: "com.yallapp.demo.restaurant",
@@ -562,6 +571,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "flat",
     languages: ["en", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-bookings",
     banner: { picture: "banner-bookings", heading: "Book your next visit", subheading: "Hair, spa, nails and brows. Pick a time that suits you." },
     androidPackage: "com.yallapp.demo.bookings",
@@ -581,6 +591,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "soft",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-clinic",
     banner: { picture: "banner-clinic", heading: "Book your visit in a minute", subheading: "Choose your doctor and a time. Answer a few questions before you come." },
     androidPackage: "com.yallapp.demo.clinic",
@@ -600,6 +611,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "elevated",
     languages: ["en", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-fitness",
     banner: { picture: "banner-fitness", heading: "Your week of classes", subheading: "Yoga, spin, HIIT and pilates. Book a spot, come and move." },
     androidPackage: "com.yallapp.demo.fitness",
@@ -619,6 +631,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "elevated",
     languages: ["en", "ar"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-realestate",
     banner: { picture: "banner-realestate", heading: "Find your next home in Cairo", subheading: "Apartments, villas and offices for sale and for rent." },
     androidPackage: "com.yallapp.demo.realestate",
@@ -638,6 +651,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "soft",
     cards: "flat",
     languages: ["en", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-news",
     banner: { picture: "banner-news", heading: "News from your side of the water", subheading: "The city, its people and what's on, every day." },
     androidPackage: "com.yallapp.demo.news",
@@ -657,6 +671,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "elevated",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-events",
     banner: { picture: "banner-events", heading: "Something on every week", subheading: "Concerts, films, workshops and talks at the centre and online." },
     androidPackage: "com.yallapp.demo.events",
@@ -676,6 +691,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-charity",
     banner: { picture: "banner-charity", heading: "No family in our city goes hungry", subheading: "Food parcels, hot meals and school lunches, given by neighbours." },
     androidPackage: "com.yallapp.demo.charity",
@@ -695,6 +711,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "elevated",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-delivery",
     banner: { picture: "banner-delivery", heading: "Across Cairo, the same day", subheading: "Picked up from your door, delivered to theirs. Follow it all the way." },
     androidPackage: "com.yallapp.demo.delivery",
@@ -715,6 +732,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "elevated",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-food",
     banner: { picture: "banner-food", heading: "Tonight’s table is set.", subheading: "Grills, pizza and koshary from the restaurants near you." },
     androidPackage: "com.yallapp.demo.food",
@@ -736,6 +754,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "elevated",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-food",
     banner: { picture: "banner-food", heading: "Dinner and groceries, one app", subheading: "Grills, pizza and a supermarket near you, delivered or ready for pick-up." },
     androidPackage: "com.yallapp.demo.multivendor",
@@ -755,6 +774,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "elevated",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-rides",
     banner: { picture: "banner-rides", heading: "Where to?", subheading: "See the fare first, follow your driver and share your ride." },
     androidPackage: "com.yallapp.demo.rides",
@@ -774,6 +794,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "elevated",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-taxi",
     banner: { picture: "banner-taxi", heading: "Your taxi, live on the map", subheading: "See the free taxis around you and follow yours to the door." },
     androidPackage: "com.yallapp.demo.taxi",
@@ -794,6 +815,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "soft",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-school",
     banner: { picture: "banner-school", heading: "The school day in one app", subheading: "Timetable, homework, grades and news for students, parents and teachers." },
     androidPackage: "com.yallapp.demo.school",
@@ -814,6 +836,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "soft",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-teachers",
     banner: { picture: "banner-teachers", heading: "Learn from people who do it every day", subheading: "Seven teachers and their courses in design, business, languages and code." },
     androidPackage: "com.yallapp.demo.teachers",
@@ -834,6 +857,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "soft",
     cards: "flat",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-showroom",
     banner: { picture: "banner-showroom", heading: "The collection, by appointment", subheading: "New and used cars for sale, cars by the day, and an offer for your own." },
     androidPackage: "com.yallapp.demo.showroom",
@@ -855,6 +879,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "soft",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-academy",
     banner: { picture: "banner-academy", heading: "Learn what changes your path", subheading: "Courses with the best teachers, wherever you are." },
     androidPackage: "com.yallapp.demo.ufuq",
@@ -874,6 +899,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-travel",
     banner: { picture: "banner-travel", heading: "Your next trip, in one app", subheading: "Hotels and flights, together for one price." },
     androidPackage: "com.yallapp.demo.travel",
@@ -894,6 +920,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-store",
     banner: { picture: "banner-store", heading: "Flowers for every moment", subheading: "Bouquets for every occasion, delivered across Cairo today or on the day you pick." },
     androidPackage: "com.yallapp.demo.flowers",
@@ -914,6 +941,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-clothes",
     banner: { picture: "banner-store", heading: "A house of women's fashion", subheading: "Dresses, abayas, coats and shoes in every size, delivered across Riyadh." },
     androidPackage: "com.yallapp.demo.clothes",
@@ -934,6 +962,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-beauty",
     banner: { picture: "banner-store", heading: "Your beauty house", subheading: "Skincare, makeup and fragrance, genuine and delivered across Dubai." },
     androidPackage: "com.yallapp.demo.beauty",
@@ -954,6 +983,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-kids",
     banner: { picture: "banner-store", heading: "Soft clothes for little ones", subheading: "From birth to 12, in sizes by age, delivered across Cairo." },
     androidPackage: "com.yallapp.demo.kids",
@@ -975,6 +1005,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-toys",
     banner: { picture: "banner-store", heading: "Toys that grow with them", subheading: "Wooden toys, plush, building sets and science kits for every age, gift-wrapped across Dubai." },
     androidPackage: "com.yallapp.demo.toys",
@@ -995,6 +1026,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-decor",
     banner: { picture: "banner-store", heading: "Calm, warm homes", subheading: "Vases, lighting and textiles, shopped by room and delivered across Riyadh." },
     androidPackage: "com.yallapp.demo.decor",
@@ -1015,6 +1047,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-crochet",
     banner: { picture: "banner-store", heading: "Made by hand, stitch by stitch", subheading: "Blankets, cardigans and toys, yarn and tools, and pieces made to your order." },
     androidPackage: "com.yallapp.demo.crochet",
@@ -1035,6 +1068,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-furniture",
     banner: { picture: "banner-store", heading: "Furniture that lasts", subheading: "Sofas, beds and dining tables, delivered and assembled on the day you pick." },
     androidPackage: "com.yallapp.demo.furniture",
@@ -1055,6 +1089,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-electronics",
     banner: { picture: "banner-store", heading: "Electronics, all in one place", subheading: "Phones, laptops, screens and appliances with their warranty, delivered across Riyadh." },
     androidPackage: "com.yallapp.demo.electronics",
@@ -1075,6 +1110,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-mobiles",
     banner: { picture: "banner-store", heading: "Phones and what goes with them", subheading: "New and certified used phones, watches and earbuds, delivered across Cairo." },
     androidPackage: "com.yallapp.demo.mobiles",
@@ -1095,6 +1131,7 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     corners: "round",
     cards: "outlined",
     languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
     icon: "icon-computers",
     banner: { picture: "banner-store", heading: "Computers, parts and gaming", subheading: "Laptops, ready builds and every part to build your own, delivered across Jeddah." },
     androidPackage: "com.yallapp.demo.computers",

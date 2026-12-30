@@ -14,6 +14,7 @@ import type { TeamAccess, TeamPermission } from "../team/permissions";
 import type { Business, TeamMail } from "../team/service";
 import type { MailDeps } from "../staff/mail/boxes";
 import type { StaffStore } from "../staff/store";
+import type { PictureService } from "./print-pictures";
 
 /**
  * 58 The Owner API's plumbing: what a handler gets, what it answers, and
@@ -50,6 +51,8 @@ export interface OwnerDeps {
   site?: WooSiteDeps["site"];
   /** 301 Yallapp's own team in Yallapp Business (lib/staff); without it the team is sent to the website. */
   staff?: StaffStore;
+  /** 306 The shop's pictures as a printed page draws them (lib/owner/print-pictures.ts); none in tests. */
+  printPictures?: PictureService;
   /** 301 Runs after the answer went out (Next's `after`); without it, before. */
   later?: (run: () => Promise<void>) => void;
   /** 301 How mail servers are reached (tests: a fake one). */

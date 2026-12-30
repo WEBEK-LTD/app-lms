@@ -1,5 +1,5 @@
-import type { Lang } from "@/i18n/config";
-import { appLang } from "../bookings/reschedule";
+import type { CustomerLang } from "../i18n/customer-lang";
+import { appCustomerLang as appLang } from "../bookings/reschedule";
 import type { DataStore } from "../data/store";
 import type { App, HostedUser, PushAudience, SchoolPerson } from "../data/types";
 import { asLang, deliver, type DeliveryNotifyDeps, type Words } from "../delivery/notify";
@@ -31,13 +31,13 @@ export async function borrowerUsers(store: DataStore, person: SchoolPerson): Pro
   return user ? [user] : [];
 }
 
-async function langOf(deps: DeliveryNotifyDeps, user: HostedUser, audience: PushAudience): Promise<Lang> {
+async function langOf(deps: DeliveryNotifyDeps, user: HostedUser, audience: PushAudience): Promise<CustomerLang> {
   const devices = await deps.store.listHostedPushDevices(deps.app.id, [user.id], audience);
   return asLang(devices[0]?.language) ?? (await appLang(deps.store, deps.app.id));
 }
 
 /** Tells each account, in its language; returns the phones reached. 116 `audience`: whose app's phones (a teacher's or staff's loans: the staff app's). */
-export async function tellUsers(deps: DeliveryNotifyDeps, users: readonly HostedUser[], words: (lang: Lang) => Words, data: Record<string, string>, audience: PushAudience = "customers"): Promise<number> {
+export async function tellUsers(deps: DeliveryNotifyDeps, users: readonly HostedUser[], words: (lang: CustomerLang) => Words, data: Record<string, string>, audience: PushAudience = "customers"): Promise<number> {
   let reached = 0;
   for (const user of users) reached += await deliver(deps, user.id, words(await langOf(deps, user, audience)), data, false, audience);
   return reached;

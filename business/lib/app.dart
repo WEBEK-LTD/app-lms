@@ -91,6 +91,8 @@ class _BusinessAppState extends ConsumerState<BusinessApp>
       session.settled();
       // 207 The app is open: a notification ringing in the background stops.
       unawaited(ref.read(ringNativeProvider).stopRinging());
+      // 305 A ringtone chosen while offline goes now.
+      unawaited(ref.read(ringSettingsProvider.notifier).sendToServer());
       final since = _backgroundAt;
       _backgroundAt = null;
       final after = Duration(
@@ -143,7 +145,10 @@ class _BusinessAppState extends ConsumerState<BusinessApp>
     }
     // 214 A new order shows on the lock screen too (iPhones; the server's
     // push starts it when the app isn't open).
-    final live = liveStartArgs(notice.data, ref.read(languageCodeProvider));
+    final live = liveStartArgs(
+      notice.data,
+      serverLanguage(ref.read(languageCodeProvider)),
+    );
     if (live != null) unawaited(ref.read(liveActivitiesProvider).start(live));
     // 125 The morning brief also shows on Today.
     final appId = '${notice.data['app_id'] ?? ''}';

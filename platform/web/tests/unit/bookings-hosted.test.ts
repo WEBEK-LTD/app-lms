@@ -258,7 +258,7 @@ describe("bookings on the hosted API", () => {
     expect(await titles("tr-TR")).toEqual(["Sıradaki randevunuz", "Kategoriler", "Hizmetler", "Ekibimiz"]);
     // English, and any other language, as before.
     expect(await titles()).toEqual(["Your next appointment", "Categories", "Services", "Our team"]);
-    expect(await titles("de")).toEqual(["Your next appointment", "Categories", "Services", "Our team"]);
+    expect(await titles("it")).toEqual(["Your next appointment", "Categories", "Services", "Our team"]);
     const list = (await call("GET", "/me/appointments", { token, lang: "tr" })).body as { items: { status_label: string }[] };
     expect(list.items[0]!.status_label).toBe("Onaylandı");
     const cancelled = await call("POST", "/me/appointments/{appointment_id}/cancel", { token, lang: "ar", params: [String((booked.body as { id: number }).id)] });

@@ -1,4 +1,5 @@
-import type { Lang } from "@/i18n/config";
+import { everyLang } from "../i18n/every-lang";
+import type { CustomerLang } from "../i18n/customer-lang";
 import { formatDate } from "@/i18n/format";
 import { addDays, dayOf, daysBetween, isDay } from "../analytics/days";
 import type { DataStore } from "../data/store";
@@ -6,7 +7,7 @@ import type { App, Membership } from "../data/types";
 import { NOTIFICATION_BODY_MAX, NOTIFICATION_TITLE_MAX } from "../hosted/notify";
 import { pushTarget, sendPush, type ServiceAccount } from "../hosted/push";
 import { membershipActive, membershipFreezeSet, membershipFrozen } from "./memberships";
-import { appLang } from "./reschedule";
+import { appCustomerLang as appLang } from "./reschedule";
 import { bookingSetup } from "./setup";
 import { localToUtc, utcToLocal } from "./time";
 
@@ -66,16 +67,16 @@ export interface FreezeNotify {
   send?: typeof sendPush;
 }
 
+const RELEASED = everyLang({
+  en: (className: string, when: string) => ({ title: "Your class booking is cancelled", body: `${className} on ${when}: your membership is frozen that day, so your spot was given back, with any class credit it used.` }),
+  ar: (className, when) => ({ title: "أُلغي حجز حصتك", body: `${className}، ${when}: عضويتك مجمّدة في ذلك اليوم، فأُعيد مكانك وأي رصيد حصص استُخدم له.` }),
+  tr: (className, when) => ({ title: "Ders rezervasyonunuz iptal edildi", body: `${className}, ${when}: üyeliğiniz o gün dondurulmuş olduğundan yeriniz ve kullandığı ders hakkı geri verildi.` }),
+  fr: (className, when) => ({ title: "Réservation de cours annulée", body: `${className}, ${when} : votre abonnement est suspendu ce jour-là. Votre place vous est rendue, ainsi que tout crédit utilisé.` }),
+});
+
 /** What the member reads when a freeze cancels a class they booked, in the app's language. */
-export function freezeReleasedMessage(lang: Lang, className: string, when: string): { title: string; body: string } {
-  switch (lang) {
-    case "ar":
-      return { title: "أُلغي حجز حصتك", body: `${className}، ${when}: عضويتك مجمّدة في ذلك اليوم، فأُعيد مكانك وأي رصيد حصص استُخدم له.` };
-    case "tr":
-      return { title: "Ders rezervasyonunuz iptal edildi", body: `${className}, ${when}: üyeliğiniz o gün dondurulmuş olduğundan yeriniz ve kullandığı ders hakkı geri verildi.` };
-    default:
-      return { title: "Your class booking is cancelled", body: `${className} on ${when}: your membership is frozen that day, so your spot was given back, with any class credit it used.` };
-  }
+export function freezeReleasedMessage(lang: CustomerLang, className: string, when: string): { title: string; body: string } {
+  return RELEASED[lang](className, when);
 }
 
 /**

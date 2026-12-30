@@ -3,7 +3,7 @@
 import { useId, useState, type FormEvent } from "react";
 import { Icon } from "@/components/icon";
 import type { DownloadPageLang } from "@/lib/data/types";
-import { DOWNLOAD_WORDS } from "@/lib/download-page/words";
+import type { SendFormWords } from "@/lib/download-page/words";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; to: string } | { kind: "error"; message: string };
 
@@ -15,8 +15,7 @@ const ERRORS = ["invalid", "invalid_email", "unavailable", "rate_limited", "alre
  * /get/<slug>/send. The field people don't see is left empty by them and
  * filled by bots. What's typed is used once and not kept, as the form says.
  */
-export function SendLinkForm({ slug, lang, whatsapp }: { slug: string; lang: DownloadPageLang; whatsapp: boolean }) {
-  const words = DOWNLOAD_WORDS[lang];
+export function SendLinkForm({ slug, lang, whatsapp, words }: { slug: string; lang: DownloadPageLang; whatsapp: boolean; words: SendFormWords }) {
   const id = useId();
   const [value, setValue] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -54,7 +53,7 @@ export function SendLinkForm({ slug, lang, whatsapp }: { slug: string; lang: Dow
           {words.sent}
         </p>
         <p className="m-0 text-[15px] leading-relaxed text-[#55526a]">
-          {words.sentText(status.to)}
+          {words.sentText.replace("{to}", () => status.to)}
         </p>
         <button type="button" onClick={() => setStatus({ kind: "idle" })} className="cursor-pointer border-0 bg-transparent p-0 text-[14px] font-semibold text-[var(--brand-ink)] underline underline-offset-4">
           {words.sendAnother}

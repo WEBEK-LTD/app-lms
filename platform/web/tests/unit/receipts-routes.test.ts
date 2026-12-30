@@ -304,11 +304,12 @@ describe("71 the customers' receipt links", () => {
     const paid = await donation(app, true);
     const pending = await donation(app, false);
     await expectPdf(await donationPdf(request(), params({ code: paid.receiptCode })), ["Donation receipt", "D-1", "Mona Hassan"]);
-    // The language asked for (`lang`, else the browser's), when it is English, Arabic or Turkish.
+    // The language asked for (`lang`, else the browser's), when it is one of the built-in languages; English for another.
     const ar = await donationPdf(request("http://localhost/x?lang=ar"), params({ code: paid.receiptCode }));
     expect(squash(await pdfAllText(new Uint8Array(await ar.arrayBuffer())))).toContain("إيصالتبرع");
     await expectPdf(await donationPdf(request("http://localhost/x", { "accept-language": "tr-TR,tr;q=0.9,en;q=0.8" }), params({ code: paid.receiptCode })), ["Bağış makbuzu"]);
-    await expectPdf(await donationPdf(request("http://localhost/x?lang=fr"), params({ code: paid.receiptCode })), ["Donation receipt"]);
+    await expectPdf(await donationPdf(request("http://localhost/x?lang=it"), params({ code: paid.receiptCode })), ["Donation receipt"]);
+    await expectPdf(await donationPdf(request("http://localhost/x?lang=de"), params({ code: paid.receiptCode })), ["Spendenbeleg"]);
     expect((await donationPdf(request(), params({ code: pending.receiptCode }))).status).toBe(404);
     expect((await donationPdf(request(), params({ code: "x".repeat(32) }))).status).toBe(404);
     expect((await donationPdf(request(), params({ code: "short" }))).status).toBe(404);
@@ -338,7 +339,7 @@ describe("71 payment emails carry the receipt", () => {
     expect(mail!.text).not.toContain("/receipts/");
     expect(mail!.html).not.toContain("/receipts/");
     // 198 The premium email in the business's look, light and dark.
-    expect(mail!.html).toContain('<meta name="color-scheme" content="light dark">');
+    expect(mail!.html).toContain('<meta name="color-scheme" content="light only">');
     expect(mail!.html).toContain(">Harbour Books<");
     expect(mail!.text).not.toContain(orderReceiptCode(app.id, paid.id, signingSecret()));
     expect(mail!.text).toContain("Atlas × 1: ₺450");

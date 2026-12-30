@@ -13,6 +13,7 @@ import { parseLayoutContent, type BlockIssue, type ParseResult } from "./validat
 import type { PlanInfo } from "../plans";
 import { languagesForPlan, layoutForPlan, planLayoutErrors } from "./plan";
 import { inMainLanguage, withBuiltInTexts } from "./builtin";
+import { withLanguageSwitch } from "./language-switch";
 import { withLanguageList } from "../i18n/packs";
 import { designFitsApp, findDesign } from "./designs/catalog";
 import { scheduleAutoScreenshots } from "../app/auto-screenshots";
@@ -465,6 +466,11 @@ async function schoolNews<T extends Layout>(store: DataStore, app: App, layout: 
  * draft's languages), with a version that changes when the defaults do.
  */
 export async function servedLayout(store: DataStore, app: App, plan: PlanInfo | null = null, options: { draft?: boolean; now?: Date } = {}): Promise<Layout> {
+  // 304 With the flower shop's language button in its home's header.
+  return withLanguageSwitch(await layoutServed(store, app, plan, options), app);
+}
+
+async function layoutServed(store: DataStore, app: App, plan: PlanInfo | null, options: { draft?: boolean; now?: Date }): Promise<Layout> {
   // 43 With Yallapp's own translations of the texts it wrote, where the owner has none.
   // 17 The app preview can show the draft, with the plan's limits like the published layout.
   // 156 Without the template's translations of the texts the owner changed: their own text in every language.

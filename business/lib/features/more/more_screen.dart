@@ -349,11 +349,7 @@ class MoreScreen extends ConsumerWidget {
               AppIcons.language,
               l10n.language,
               () => context.push(Paths.language),
-              subtitle: switch (ref.watch(languageCodeProvider)) {
-                'ar' => 'العربية',
-                'tr' => 'Türkçe',
-                _ => 'English',
-              },
+              subtitle: languageNames[ref.watch(languageCodeProvider)],
             ),
             tile(
               AppIcons.appearance,
