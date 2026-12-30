@@ -6565,3 +6565,15 @@ The owner (30 December), once 1.0.9 was on both stores: "ابعت 1.0.10 للم�
 | [x] | 318.2 The Apple Watch's pictures in three languages; App Review's notes say what is new in 1.0.10 | `test_business_store.py` |
 | [ ] | 318.3 TestFlight, with the watch app inside, then App Review; released by hand once Apple approves it | the runs |
 | [ ] | 318.4 Google Play: internal testing (from `main`), then production | the runs |
+
+## Phase 319: Yallapp Business for Wear OS, sent on its own
+
+The owner turned Wear OS on in Play Console (30 December) once 1.0.10 was
+with the stores' reviews. The watch's App Bundle was built and signed in that
+release; it goes to Google Play from there, and the phone app isn't touched.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 319.1 The workflow "Yallapp Business for Wear OS": the bundle of a release from main to the watch's internal testing, then that build to production | `test_send_for_review.py` |
+| [x] | 319.2 Google Play's pictures of the watch, in English, Arabic and Turkish | `StorePicturesTest.kt`, `test_business_store.py` |
+| [ ] | 319.3 1.0.10 on the watch's testing track, then Google's review | after the merge |

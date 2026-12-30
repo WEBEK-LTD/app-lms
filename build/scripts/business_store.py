@@ -17,6 +17,10 @@ Firebase options). Nothing here prints a secret.
       icon and feature graphic from brand/stores, the phone and (74) tablet
       screenshots (the tablet ones serve 7" and 10" tablets).
 
+  business_store.py wear <out-dir>
+      315 The same folder with the Wear OS app's screenshots alone, for the
+      watch sent on its own (business-wear.yml).
+
   business_store.py appstore <out-dir> <screenshots-dir>
       For fastlane deliver: <out>/metadata (business/store/ios without the
       release notes), <out>/release_notes/<locale>.txt (sent only once a
@@ -267,6 +271,24 @@ def frame_screenshot(source, target):
     framed(source).save(target, "PNG", optimize=True)
 
 
+def wear_screenshots(target, lang, play):
+    """315 The Wear OS app's pictures, kept in the repository (business/store/wear/<lang>, drawn by
+    business/wear's StorePicturesTest): Google Play asks for them once the app has a watch app."""
+    found = screenshots(STORE, "wear", lang)[:PLAY_MAX_SHOTS]
+    folder = target / "images" / "wearScreenshots"
+    for index, shot in enumerate(found, 1):
+        folder.mkdir(parents=True, exist_ok=True)
+        copy_screenshot(shot, folder / f"{index}_{play}.png")
+    return len(found)
+
+
+def cmd_wear(out):
+    """Only the watch's pictures, for the Wear OS app sent on its own (business-wear.yml)."""
+    for lang, play, _ in LANGUAGES:
+        print(f"Google Play {play}: {wear_screenshots(Path(out) / play, lang, play)} watch screenshots")
+    return 0
+
+
 def cmd_play(out, shots):
     out = Path(out)
     for lang, play, _ in LANGUAGES:
@@ -287,6 +309,7 @@ def cmd_play(out, shots):
                     else:
                         copy_screenshot(shot, images / folder / f"{index}_{play}.png")
             counts.append(f"{len(found)} {device}")
+        counts.append(f"{wear_screenshots(target, lang, play)} watch")
         print(f"Google Play {play}: listing, icon, feature graphic, {', '.join(counts)} screenshots")
     return 0
 
@@ -411,6 +434,8 @@ def main(argv):
         return cmd_firebase(argv[1], argv[2])
     if len(argv) == 3 and argv[0] == "play":
         return cmd_play(argv[1], argv[2])
+    if len(argv) == 2 and argv[0] == "wear":
+        return cmd_wear(argv[1])
     if len(argv) == 3 and argv[0] == "appstore":
         return cmd_appstore(argv[1], argv[2])
     if argv == ["check"]:
