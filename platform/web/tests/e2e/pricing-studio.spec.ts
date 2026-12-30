@@ -208,15 +208,15 @@ test("154 compact cards, Studio's plans on a night band, only the plans for sale
   await expect(page.locator("#studio")).toHaveCSS("background-color", "rgb(14, 13, 36)");
   const studioCard = page.locator(`#studio [data-plan="${STUDIO}"]`);
   await expect(studioCard).toHaveCSS("background-color", "rgb(23, 21, 47)");
-  // Only the plans for sale: Studio Pro alone, none of the design's samples.
-  await expect(page.locator("#studio [data-plan]")).toHaveCount(1);
+  // Only the plans for sale: Studio Pro and 310 the real estate company's own, none of the design's samples.
+  await expect(page.locator("#studio [data-plan]")).toHaveCount(2);
   await expect(page.getByRole("main")).not.toContainText(/Studio Start|Studio Business/);
-  // One Studio plan: what every Studio plan has widens to fill the row, its list in columns.
+  // Two Studio plans: what every Studio plan has widens to fill the row, its list in columns.
   const basics = page.locator("#studio [data-studio-basics]");
   await expect(basics.getByRole("heading", { name: "Every Studio plan has" })).toBeVisible();
   const [card, wide] = [(await studioCard.boundingBox())!, (await basics.boundingBox())!];
   expect(Math.abs(card.y - wide.y)).toBeLessThan(2);
-  expect(wide.width).toBeGreaterThan(card.width * 2.5);
+  expect(wide.width).toBeGreaterThan(card.width * 1.9);
   // Compact: four highlights, the rest folded under "See everything (+N)".
   const pro = page.locator('#regular [data-plan="pro"]');
   await expect(pro.locator(".pr-plan-list").first().locator("li")).toHaveCount(4);

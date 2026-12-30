@@ -106,7 +106,8 @@ test("the landing page has the plans, the steps and the full footer", async ({ p
 
   // 32 Four plan cards with prices, limits, highlights and a button each.
   await expect(page.getByRole("heading", { level: 2, name: "A plan for every app" })).toBeVisible();
-  const plans = page.getByRole("list", { name: "Plans" });
+  // Not "Studio's own plans", which stand on the page too (310 the real estate company's is offered from the start).
+  const plans = page.getByRole("list", { name: "Plans", exact: true });
   for (const name of ["Starter", "Growth", "Pro", "Business"]) {
     await expect(plans.getByRole("heading", { level: 3, name, exact: true })).toBeVisible();
     // 299.18 The plan goes with the visitor to the sign-up.
@@ -404,10 +405,10 @@ test("103R the Studio demo has its own page; the regular demo stays as it is", a
   // 130.49 Each Studio demo in its two looks, light and dark, in place of the café.
   await expect(page.getByRole("heading", { level: 2, name: "A café designed in Studio" })).toHaveCount(0);
   // 131.20 And Leqaa, the flower shop: ten; 208 and Lujain, the clothes shop: eleven; 209 210 211 and the nine other shop types: twenty.
-  // 278 Majd Motors has no looks of its own (its template Majd): still twenty.
+  // 278 Majd Motors has no looks of its own (its template Majd), 310 nor has Nasma, the real estate company: still twenty.
   await expect(page.locator("[data-studio-looks]")).toHaveCount(20);
   // 299.11 The apps listed at the top, each leading to its own part, and each one's other looks folded under one button.
-  await expect(page.locator("[data-demo-list] a")).toHaveCount(21);
+  await expect(page.locator("[data-demo-list] a")).toHaveCount(22);
   await page.locator("[data-demo-list]").getByRole("link", { name: "Lamha Taxi" }).click();
   await expect(page).toHaveURL(/\/demo\/studio#taxi$/);
   await expect(page.locator("#h-taxi")).toBeInViewport();
