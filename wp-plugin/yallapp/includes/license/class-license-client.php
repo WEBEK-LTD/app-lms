@@ -573,7 +573,7 @@ class License_Client {
 	/**
 	 * The last known status.
 	 *
-	 * @return array{status: string, plan: string|null, features: string[], sign_in_methods: string[]|null, email_sign_in: string|null, offline_downloads: bool|null, screen_protection: string|null, app_type: string|null, vertical: string|null, app_links: array|null, review_prompt: bool, crash_reports: bool, hide_video_branding: bool, chat: array|null, store_billing: array|null, screens: array|null, switches: array<string, bool>, push: string, expires_at: string|null, checked_at: string|null, message: string|null, contacted_at: int}
+	 * @return array{status: string, plan: string|null, features: string[], sign_in_methods: string[]|null, email_sign_in: string|null, offline_downloads: bool|null, screen_protection: string|null, app_type: string|null, vertical: string|null, app_links: array|null, review_prompt: bool, crash_reports: bool, hide_video_branding: bool, chat: array|null, store_billing: array|null, screens: array|null, switches: array<string, bool>, push: string, expires_at: string|null, trial: array|null, checked_at: string|null, message: string|null, contacted_at: int}
 	 */
 	public function status() {
 		$stored = get_option( self::STATUS_OPTION, array() );
@@ -599,6 +599,7 @@ class License_Client {
 				'push'                => 'own',
 				'switches'            => array(),
 				'expires_at'          => null,
+				'trial'               => null,
 				'checked_at'          => null,
 				'message'             => null,
 				'contacted_at'        => 0,
@@ -852,6 +853,8 @@ class License_Client {
 			// 83.3 The team's switches for the app's modules and new features.
 			'switches'            => self::switches_of( $result ),
 			'expires_at'          => isset( $result['expires_at'] ) ? sanitize_text_field( (string) $result['expires_at'] ) : null,
+			// 320 What ended is the app's free trial, never paid for: the paused app says so.
+			'trial'               => self::trial_of( $result ),
 			'checked_at'          => gmdate( 'c' ),
 			'message'             => isset( $result['message'] ) ? sanitize_text_field( (string) $result['message'] ) : null,
 			'contacted_at'        => time(),
@@ -976,6 +979,30 @@ class License_Client {
 		return array(
 			'base_url' => untrailingslashit( esc_url_raw( $url ) ),
 			'groups'   => true === ( $chat['groups'] ?? false ),
+		);
+	}
+
+	/**
+	 * 320 The app's free trial that is over and was never paid for (`LicenseStatus.trial`): when
+	 * the app stopped, and the page its owner chooses a plan on, over https. Null for every other
+	 * status, and from older platforms, which send nothing. Pure.
+	 *
+	 * @param array $result License status from the platform.
+	 * @return array{ended_at: string, plan_url: string}|null
+	 */
+	public static function trial_of( array $result ) {
+		$trial = $result['trial'] ?? null;
+		if ( 'expired' !== ( $result['status'] ?? null ) || ! is_array( $trial ) || ! is_string( $trial['plan_url'] ?? null ) || ! is_string( $trial['ended_at'] ?? null ) ) {
+			return null;
+		}
+		$url   = trim( $trial['plan_url'] );
+		$ended = strtotime( $trial['ended_at'] );
+		if ( false === $ended || 'https' !== wp_parse_url( $url, PHP_URL_SCHEME ) || '' === (string) wp_parse_url( $url, PHP_URL_HOST ) || strlen( $url ) > 500 ) {
+			return null;
+		}
+		return array(
+			'ended_at' => gmdate( 'c', $ended ),
+			'plan_url' => esc_url_raw( $url ),
 		);
 	}
 

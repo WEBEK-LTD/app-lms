@@ -62,7 +62,7 @@ $settings->update(
 		'support_email'    => 'help@ada.test',
 	)
 );
-$status = static function ( $state, $expires_at ) {
+$status = static function ( $state, $expires_at, $trial = null ) {
 	update_option(
 		License_Client::STATUS_OPTION,
 		array(
@@ -70,6 +70,7 @@ $status = static function ( $state, $expires_at ) {
 			'plan'         => 'growth',
 			'features'     => array( 'push', 'offline_downloads' ),
 			'expires_at'   => $expires_at,
+			'trial'        => $trial,
 			'checked_at'   => gmdate( 'c' ),
 			'contacted_at' => time(),
 		),
@@ -97,6 +98,21 @@ $check( 'paused: /config 503 license_inactive with the contact', 503 === $code &
 $check( 'paused: the message names the app', 'Ada Academy is paused right now. Please contact Ada Academy to bring it back.' === ( $data['message'] ?? '' ), $data );
 list( $code, $data ) = $request( 'GET', '/courses' );
 $check( 'paused: content routes 503 license_inactive', 503 === $code && 'license_inactive' === ( $data['code'] ?? '' ), array( $code, $data ) );
+$check( 'paused: a plan that ended says nothing of a trial', ! array_key_exists( 'trial', $data ), $data );
+// 320 The platform said that what ended is the app's free trial, never paid for.
+$trial = array(
+	'ended_at' => gmdate( 'c', time() - HOUR_IN_SECONDS ),
+	'plan_url' => 'https://platform.example/dashboard/open/app-1?to=license',
+);
+$status( 'expired', $trial['ended_at'], $trial );
+foreach ( array( '/config' => $config, '/courses' => array() ) as $route => $query ) {
+	list( $code, $data ) = $request( 'GET', $route, $query );
+	$check( 'paused: ' . $route . ' carries the free trial that ended', 503 === $code && 'license_inactive' === ( $data['code'] ?? '' ) && $trial === ( $data['trial'] ?? null ) && 'Ada Academy' === ( $data['contact']['name'] ?? '' ), array( $code, $data ) );
+}
+$status( 'suspended', $trial['ended_at'], $trial );
+list( $code, $data ) = $request( 'GET', '/config', $config );
+$check( 'paused: a suspended account does not', 503 === $code && 'account_suspended' === ( $data['code'] ?? '' ) && ! array_key_exists( 'trial', $data ), array( $code, $data ) );
+$status( 'active', gmdate( 'c', time() - HOUR_IN_SECONDS ) );
 list( $code, $data ) = $request( 'GET', '/me' );
 $check( 'paused: GET /me 503', 503 === $code, array( $code, $data ) );
 $r = new WP_REST_Request( 'POST', '/yallapp/v1/auth/otp/request' );
