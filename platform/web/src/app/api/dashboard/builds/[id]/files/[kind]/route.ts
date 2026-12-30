@@ -3,7 +3,8 @@ import { contextCan, getClientContext, mayUseDashboard } from "@/lib/auth/sessio
 import { getStore } from "@/lib/data";
 import { appUrl } from "@/lib/env";
 import { mayHaveFile } from "@/lib/builds/file-requests";
-import { planNeededFor } from "@/lib/builds/view";
+import { trialHolds } from "@/lib/billing/trial";
+import { heldInTrial, planNeededFor } from "@/lib/builds/view";
 import { buildFileRedirect } from "@/lib/files";
 import { appPlanActive } from "@/lib/license/status";
 
@@ -14,7 +15,8 @@ import { appPlanActive } from "@/lib/license/status";
  * a page left open for a while never hands out an expired link. 187 The app's
  * own files (APK, AAB, IPA, store files) only while it has a paid plan. 316
  * The Android upload key and the iPhone app's file only while our team's
- * approval of a request is open (lib/builds/file-requests.ts).
+ * approval of a request is open (lib/builds/file-requests.ts). 320 None of
+ * the files to publish during the plan's free trial.
  */
 export async function GET(_: Request, { params }: RouteContext<"/api/dashboard/builds/[id]/files/[kind]">): Promise<Response> {
   const { id, kind } = await params;
@@ -28,10 +30,12 @@ export async function GET(_: Request, { params }: RouteContext<"/api/dashboard/b
   const app = build ? context.apps.find((a) => a.id === build.appId) : undefined;
   const own = build !== null && build.clientId === context.client.id && app !== undefined;
   const now = new Date();
-  const refused = (why: "plan" | "request") => new Response(null, { status: 303, headers: { location: new URL(`/dashboard/builds?download=${why}`, appUrl()).toString(), "cache-control": "no-store" } });
+  const refused = (why: "plan" | "trial" | "request") => new Response(null, { status: 303, headers: { location: new URL(`/dashboard/builds?download=${why}`, appUrl()).toString(), "cache-control": "no-store" } });
   if (own && app && !context.staff) {
     // 187 The app itself only while it has a paid plan (our team managing the account aside).
     if (planNeededFor(kind) && !(await appPlanActive(store, app, now))) return refused("plan");
+    // 320 The files to publish open with the plan's first payment, not during its free trial.
+    if (heldInTrial(kind) && (await trialHolds(store, app))) return refused("trial");
     // One the build doesn't have can't be asked for either: "not available", below.
     if (build.artifacts.some((file) => file.kind === kind)) {
       const { ok, request } = await mayHaveFile(store, app, { kind, variant: build.variant }, now);

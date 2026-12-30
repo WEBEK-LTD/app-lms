@@ -5,9 +5,12 @@ import { KitBar, KitCallout, KitHeader, KitPage, KitSection, KitStatus } from "@
 import { appLabel } from "@/lib/app/label";
 import { hasStoreKeys } from "@/lib/app/setup";
 import { requireClient } from "@/lib/auth/session";
+import { trialHolds } from "@/lib/billing/trial";
+import { getStore } from "@/lib/data";
 import { XIAOMI_DEFAULT_RELEASE_NOTES, XIAOMI_RELEASE_NOTES_MAX } from "@/lib/publishing/more-stores";
 import { GalaxyStoreForm, HuaweiForm, XiaomiForm } from "./forms";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { licensePath } from "@/lib/studio/section";
 import { ourPages } from "@/lib/agencies/current";
 import { richText } from "@/i18n/rich";
 import { PublishingTabs } from "../tabs";
@@ -25,9 +28,10 @@ export async function generateMetadata(): Promise<Metadata> {
  * Play and the App Store only (the Publishing page).
  */
 export default async function MoreStoresPage() {
-  const { app } = await requireClient("settings");
+  const { app, state } = await requireClient("settings");
   if (!app) redirect("/dashboard/app-type");
   const keys = hasStoreKeys(app);
+  const held = state === "active" && (await trialHolds(await getStore(), app));
   const { t, k, lang } = await dashboardText();
   const galaxyGuide = (await ourPages(lang))("/docs/galaxy-store");
   const builds = { link: (chunk: string) => <Link href="/dashboard/builds">{chunk}</Link> };
@@ -48,6 +52,12 @@ export default async function MoreStoresPage() {
       <KitBar>
         <PublishingTabs more />
       </KitBar>
+      {/* 320 Not during the plan's free trial. */}
+      {held ? (
+        <KitCallout icon="lock" role="status">
+          {richText(t("trial.publishing"), { plan: (chunk) => <Link href={licensePath(app, "#subscription")}>{chunk}</Link> })}
+        </KitCallout>
+      ) : null}
       {/* 138 A feature of every plan: connected once, every new version goes there by itself. */}
       <KitCallout tone="success" icon="cloud_upload">
         <span data-more-stores-benefit="">{richText(t("stores.moreYours"), builds)}</span>

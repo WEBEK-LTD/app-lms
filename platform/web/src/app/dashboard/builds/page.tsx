@@ -38,6 +38,7 @@ import { latestRelease } from "@/lib/license/service";
 import { hasFeature, lowestPlanWith, planName } from "@/lib/plans";
 import { upgradeHref } from "@/components/upgrade";
 import { currentPlanId } from "@/lib/billing/plan-change";
+import { trialHolds } from "@/lib/billing/trial";
 import { effectivePlans } from "@/lib/entitlements";
 import { getPlans } from "@/lib/settings/platform";
 import { clientSeesFailureLog, failureExplanation, noMacRunner } from "@/lib/builds/failures";
@@ -58,7 +59,7 @@ import { TwoApps } from "@/components/two-apps";
 import { twoAppsOf } from "@/lib/delivery/two-apps";
 import { hasVendorApp, vendorAppNameOf, vendorBundleIdOf, vendorPackageOf } from "@/lib/market/vendor-app";
 import { hasStaffApp, staffAppKindOf, staffAppNameOf, staffAppOnPlan, staffBundleIdOf, staffPackageOf } from "@/lib/school/staff-app";
-import { isStudioProject, studioPathFor } from "@/lib/studio/section";
+import { isStudioProject, licensePath, studioPathFor } from "@/lib/studio/section";
 import { liveStoreLinks, storeLinkFor } from "@/lib/builds/retention";
 import { buildHistory, PLATFORMS, resultFor, type HistoryRow } from "@/lib/builds/history";
 import { FILE_NAME, shownRequests } from "@/lib/builds/file-requests";
@@ -368,7 +369,9 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
   const plan = license ? currentPlanId(license, now) : null;
   const currentPlan = plan ? effective[plan] : null;
   const iphoneRules = iphoneRuleOf(app, currentPlan);
-  const autoPublish = currentPlan ? hasFeature(currentPlan, "auto_publish") : false;
+  // 320 The plan's free trial keeps the app from the stores, and the files to publish closed, until its first payment.
+  const held = state === "active" && (await trialHolds(store, app));
+  const autoPublish = currentPlan ? hasFeature(currentPlan, "auto_publish") && !held : false;
   // 89.3 The versions people use (the app's statistics, last 7 days). 92.15 Counted from the app's visits: up to now, not up to last night's count.
   const zone = await appZone(store, app);
   await refreshVisitedDays(store, app.id, now, zone);
@@ -387,7 +390,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
     const source = readyFor(kind);
     const url = source?.artifacts.find((a) => a.kind === kind)?.url;
     const link = url ? fileLink(url, now) : null;
-    const unavailable = fileUnavailableReason({ kind, build: source, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", filesRemoved: Boolean(source?.release?.filesRemovedAt) });
+    const unavailable = fileUnavailableReason({ kind, build: source, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", held, filesRemoved: Boolean(source?.release?.filesRemovedAt) });
     return { href: unavailable === null && source ? dashboardFileHref(source.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
   };
   // 202 The app live on Google Play or the App Store with the latest build there: the store's link in place of its files.
@@ -395,7 +398,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
   const onStore = { android: storeLinkFor(readyFor("apk"), "android", storeLinks), ios: storeLinkFor(readyFor("ipa"), "ios", storeLinks) };
 
   // 87.1 What the next build would trip over.
-  const checks = currentPlan ? await preflightChecks(preflightDeps(store), app, { ios: hasFeature(currentPlan, "ios"), autoPublish: hasFeature(currentPlan, "auto_publish") }) : [];
+  const checks = currentPlan ? await preflightChecks(preflightDeps(store), app, { ios: hasFeature(currentPlan, "ios"), autoPublish }) : [];
   const setupDone = isSetupComplete(app, plan, effective);
   // 104.6 One build at a time for the app, its courier app's included.
   const running = blocksNext((await store.listBuildsByApp(app.id, 1, "all"))[0] ?? null, now);
@@ -450,7 +453,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
     const source = readyOf(vendorApp?.builds, kind);
     const url = source?.artifacts.find((a) => a.kind === kind)?.url;
     const link = url ? fileLink(url, now) : null;
-    const unavailable = fileUnavailableReason({ kind, build: source, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", filesRemoved: Boolean(source?.release?.filesRemovedAt) });
+    const unavailable = fileUnavailableReason({ kind, build: source, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", held, filesRemoved: Boolean(source?.release?.filesRemovedAt) });
     return { href: unavailable === null && source ? dashboardFileHref(source.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
   };
   // 116 A school's or academy's staff app, when the owner put the staff in an app of their own.
@@ -472,7 +475,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
     const source = readyOf(staffApp?.builds, kind);
     const url = source?.artifacts.find((a) => a.kind === kind)?.url;
     const link = url ? fileLink(url, now) : null;
-    const unavailable = fileUnavailableReason({ kind, build: source, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", filesRemoved: Boolean(source?.release?.filesRemovedAt) });
+    const unavailable = fileUnavailableReason({ kind, build: source, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", held, filesRemoved: Boolean(source?.release?.filesRemovedAt) });
     return { href: unavailable === null && source ? dashboardFileHref(source.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
   };
   const courierCurrent = courier?.builds[0] ?? null;
@@ -484,7 +487,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
     const source = readyOf(courier?.builds, kind);
     const url = source?.artifacts.find((a) => a.kind === kind)?.url;
     const link = url ? fileLink(url, now) : null;
-    const unavailable = fileUnavailableReason({ kind, build: source, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", filesRemoved: Boolean(source?.release?.filesRemovedAt) });
+    const unavailable = fileUnavailableReason({ kind, build: source, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", held, filesRemoved: Boolean(source?.release?.filesRemovedAt) });
     return { href: unavailable === null && source ? dashboardFileHref(source.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
   };
 
@@ -714,6 +717,15 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
         <KitCallout tone="warn" icon="lock" role="alert">
           {richText(t("builds.needsPlan"), { plan: (chunk) => <Link href="/dashboard/license#change-plan">{chunk}</Link> })}
         </KitCallout>
+      ) : null}
+
+      {/* 320 During the free trial: what waits for the first payment, and the page that starts the plan. */}
+      {held ? (
+        <div data-trial-hold="builds">
+          <KitCallout tone={download === "trial" ? "warn" : "info"} icon="lock" role={download === "trial" ? "alert" : "status"}>
+            {richText(t("trial.builds"), { plan: (chunk) => <Link href={licensePath(app, "#subscription")}>{chunk}</Link> })}
+          </KitCallout>
+        </div>
       ) : null}
 
       {/* 316 The upload key and the iPhone app's file, on request. */}

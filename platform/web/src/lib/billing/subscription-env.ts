@@ -16,7 +16,7 @@ import { isLifetimeEnd } from "./periods";
 import { sendPlanPaidMail } from "./plan-mail";
 import { deliverPaidPlanPayment, type DeliveredPlanPayment } from "./plan-payment";
 import { formatAmount } from "./prices";
-import { renewalDate, renewalsUrl, type SubscriptionDeps, type YallappWebhookDeps } from "./subscriptions";
+import { nextChargeOf, renewalDate, renewalsUrl, type SubscriptionDeps, type YallappWebhookDeps } from "./subscriptions";
 
 /**
  * 291.4 What the subscriptions need on the server: delivering a renewal as
@@ -61,7 +61,8 @@ export async function sendRenewalFailedMail(store: DataStore, subscription: Yall
       name: user.name,
       app_name: app ? appLabel(app) : "Yallapp",
       item: await itemOf(store, subscription, lang),
-      amount: formatAmount(subscription.amountCents, subscription.currency),
+      // 320 The first charge after a free trial is less the coupon it was started with.
+      amount: formatAmount(await nextChargeOf(store, subscription), subscription.currency),
       pay_url: subscription.payUrl ?? planUrl,
       plan_url: planUrl,
     },

@@ -127,6 +127,11 @@ export function planNeededFor(kind: string): boolean {
   return kind === "apk" || kind === "aab" || kind === "ipa" || kind === "store_assets";
 }
 
+/** 320 The files a free trial holds until the plan's first payment: the ones the stores take, and the upload key. The APK stays: it's how the app is tried on a phone. */
+export function heldInTrial(kind: string): boolean {
+  return kind === "aab" || kind === "ipa" || kind === "store_assets" || kind === "keystore";
+}
+
 export function fileUnavailableReason(input: {
   kind: ArtifactKind;
   /** The latest ready build, or null. */
@@ -139,12 +144,15 @@ export function fileUnavailableReason(input: {
   linkProblem: string | null;
   /** 187 The app has a paid plan running now (lib/license/status.ts appPlanActive); left out: as before. */
   planActive?: boolean;
+  /** 320 The app's free trial holds the files to publish (lib/billing/trial.ts trialHolds). */
+  held?: boolean;
   /** 202 The build's folder was removed from the files host (lib/builds/retention.ts). */
   filesRemoved?: boolean;
 }): string | null {
   const { kind, build } = input;
   // 187 No plan, no app to download: the app's files wait for its plan (the upload key stays the owner's).
   if (input.planActive === false && planNeededFor(kind)) return "Choose a plan for this app to download it";
+  if (input.held && heldInTrial(kind)) return "Opens with your plan's first payment, after the free trial";
   if (!build) return "Available after your first successful build";
   if (!build.artifacts.some((a) => a.kind === kind)) {
     if (input.filesRemoved) return FILES_REMOVED;

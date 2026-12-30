@@ -124,6 +124,9 @@ export async function activateClient(
   let license = await store.getLicenseForApp(client.id, app?.id ?? null);
   // 187 Whether the app had a plan running before this one.
   const hadPlan = appIsActive(license, client, now);
+  // 320 Or its free trial, which held a request to publish it: a plan our team gives past it opens that.
+  const { trialHolds } = await import("../billing/trial");
+  const held = hadPlan && app !== null && (await trialHolds(store, app));
   const created = !license;
   const next = { nextPlan: input.nextPlan ?? null, nextPlanAt: input.nextPlan ? (input.nextPlanAt ?? null) : null };
   let licenseKey: string;
@@ -136,7 +139,7 @@ export async function activateClient(
     await store.createLicense(made.license);
     ({ license, licenseKey } = made);
   }
-  await accountActivated(store, { client, app, note: input.paymentNote, started: !hadPlan && input.activeUntil.getTime() > now.getTime() }, now);
+  await accountActivated(store, { client, app, note: input.paymentNote, started: (!hadPlan || (held && !(await trialHolds(store, app)))) && input.activeUntil.getTime() > now.getTime() }, now);
   return { license, licenseKey, created, app };
 }
 

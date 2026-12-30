@@ -1,6 +1,7 @@
 import type { DataStore } from "../data/store";
 import type { App, Client, PlanPayment, PlanTrialSetting } from "../data/types";
 import type { PaymentAccount } from "../payments/provider";
+import { daysUntil } from "../license/status";
 import { platformSetting } from "../settings/platform";
 import type { PeriodKey } from "./periods";
 import { paymentMonthsOf } from "./periods";
@@ -24,11 +25,12 @@ import { renewsBy } from "./subscriptions";
  */
 export const DEFAULT_TRIAL: PlanTrialSetting = { days: 7, publishing: false };
 
-/** The longest trial the team can set. */
-export const MAX_TRIAL_DAYS = 30;
-
-/** The longest with a coupon: Stripe keeps the lowered price for the month a subscription starts in, and the shortest one has 28 days (payments/stripe.ts). */
-export const COUPON_TRIAL_DAYS = 27;
+/**
+ * The longest trial the team can set: the first charge then falls inside the
+ * month Stripe keeps a coupon's lowered price for, from the day the
+ * subscription starts (payments/stripe.ts), and the shortest month has 28 days.
+ */
+export const MAX_TRIAL_DAYS = 27;
 
 /** The trial as the team set it: whole days between 0 (none) and the most allowed. */
 export async function planTrial(store: DataStore, options: { fresh?: boolean } = {}): Promise<PlanTrialSetting> {
@@ -66,19 +68,13 @@ export async function trialOffered(store: DataStore, client: Pick<Client, "id" |
   return days > 0 && (await neverHadPlan(store, client)) ? days : 0;
 }
 
-/** With a coupon, the days its lowered price can wait for the first charge. */
-export function trialWithCoupon(days: number): number {
-  return Math.min(days, COUPON_TRIAL_DAYS);
-}
-
 /** The days this plan payment starts with, or 0: the account's first, by Stripe, for a period that renews, paid by the client. */
 export async function trialFor(
   store: DataStore,
-  input: { client: Pick<Client, "id" | "agencyId">; period: PeriodKey; provider: PaymentAccount["provider"]; /** 92.5 Its agency pays it. */ agency?: boolean; /** A coupon lowers its first period. */ coupon?: boolean },
+  input: { client: Pick<Client, "id" | "agencyId">; period: PeriodKey; provider: PaymentAccount["provider"]; /** 92.5 Its agency pays it. */ agency?: boolean },
 ): Promise<number> {
   if (input.agency || !trialPossible(input.provider, input.period)) return 0;
-  const days = await trialOffered(store, input.client, input.provider, { fresh: true });
-  return input.coupon ? trialWithCoupon(days) : days;
+  return trialOffered(store, input.client, input.provider, { fresh: true });
 }
 
 /** The trial an app's plan is in: its payment, and when it's over. */
@@ -100,6 +96,11 @@ export async function appTrial(store: DataStore, app: { id: string | null; clien
   if (!time || plans.some((p) => !p.trialDays)) return null;
   const license = await store.getLicenseForApp(app.clientId, app.id);
   return license && license.expiresAt.getTime() > time.until.getTime() ? null : { payment, ...time };
+}
+
+/** The whole days left of a trial: 0 on the day it ends. */
+export function trialDaysLeft(trial: TrialTime, now: Date): number {
+  return trial.ends.toISOString().slice(0, 10) === now.toISOString().slice(0, 10) ? 0 : Math.max(0, daysUntil(trial.ends, now));
 }
 
 /** The app's license for a coupon "for a first payment only": none while the app only had its trial, which paid nothing. */

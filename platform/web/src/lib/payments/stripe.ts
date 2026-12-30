@@ -292,7 +292,7 @@ export interface StripeSessionStarted {
  * a restricted key needs "Coupons: Write" of its own beside Checkout's. 320
  * After a free trial it's for the month the subscription starts in: "once"
  * could be spent on the trial's own invoice of 0. The trial is shorter than
- * that month and the shortest period isn't (trial.ts COUPON_TRIAL_DAYS), so it
+ * that month and the shortest period isn't (trial.ts MAX_TRIAL_DAYS), so it
  * lowers the first charge alone.
  */
 async function firstPeriodDiscount(keys: StripeKeys, request: { off: number; currency: string; coupon: string; reference: string; until: Date; key: string; trial: boolean }, options: Options): Promise<string | null> {

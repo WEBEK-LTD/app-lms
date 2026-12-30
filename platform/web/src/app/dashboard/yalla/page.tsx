@@ -12,6 +12,8 @@ import { formatAmount } from "@/lib/billing/prices";
 import { getStore } from "@/lib/data";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { sumFor } from "@/lib/i18n/sums";
+import { richText } from "@/i18n/rich";
+import { licensePath } from "@/lib/studio/section";
 import { effectivePlans } from "@/lib/entitlements";
 import { encryptionKey } from "@/lib/env";
 import { supportContact } from "@/lib/agencies/current";
@@ -20,7 +22,7 @@ import { licenseState } from "@/lib/license/status";
 import { needsBillingAddress, PROVIDER_NAME } from "@/lib/payments/provider";
 import { yallappPlanAccount } from "@/lib/settings/platform";
 import { paymentWhat } from "@/lib/billing/receipt";
-import { accountYalla, includedByLicense, type YallaSource } from "@/lib/yalla/access";
+import { accountYalla, licenseProducts, type YallaSource } from "@/lib/yalla/access";
 import { yallaCatalog } from "@/lib/yalla/catalog";
 import { maskYallaCode, releaseAllowance, sitesOfCode } from "@/lib/yalla/codes";
 import { yallaOffer } from "@/lib/yalla/offer";
@@ -76,9 +78,11 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
   const productNames = (products: readonly YallaProduct[]) => products.map((p) => t(ITEM_NAME[p])).join(" · ");
   const forGood = (p: YallaProduct) => Boolean(account.owned[p] && isLifetimeEnd(account.owned[p]!.activeUntil));
   // The products this page is about: those on sale, and any the account has or had.
-  const shownProducts = YALLA_PRODUCTS.filter((p) => catalog.items.includes(p) || account.included[p] || account.entitlements.some((e) => e.product === p));
+  const shownProducts = YALLA_PRODUCTS.filter((p) => catalog.items.includes(p) || account.included[p] || account.held.includes(p) || account.entitlements.some((e) => e.product === p));
   const includedAll = shownProducts.every((p) => account.included[p]);
-  const sellable = offer.items.filter((i) => !productsOf(i.item).some((p) => account.included[p]));
+  // 320 What the plan includes and its free trial holds isn't sold either: it opens with the plan's first payment.
+  const waits = (item: YallaItem) => productsOf(item).some((p) => account.held.includes(p));
+  const sellable = offer.items.filter((i) => !waits(i.item) && !productsOf(i.item).some((p) => account.included[p]));
   const ownsAny = YALLA_PRODUCTS.some((p) => account.owned[p] || account.entitlements.some((e) => e.product === p));
   // 92.6b A client under an active agency buys Yalla LMS from its agency, at its prices (its plan page), never from Yallapp.
   const viaAgency = client.agencyId ? await store.getAgency(client.agencyId).then((a) => (a?.status === "active" ? a : null)) : null;
@@ -102,11 +106,11 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
   // 251 The apps' codes (their licence keys by another name), read from the licences: what each has, where it works.
   const appCodes = await Promise.all(
     licenses.map(async (license) => {
-      const [own, activation] = await Promise.all([includedByLicense(store, client, license, plans, now, catalog.setting), store.getActivation(license.id)]);
+      const [{ included: own, held: closed }, activation] = await Promise.all([licenseProducts(store, client, license, plans, now, catalog.setting), store.getActivation(license.id)]);
       const app = context.apps.find((a) => a.id === license.appId) ?? null;
       const products = YALLA_PRODUCTS.filter((p) => own[p] || account.owned[p]);
       const sources = [...new Set(products.map((p): YallaSource => own[p]?.source ?? "purchase"))];
-      return { license, app, activation, products, sources, state: licenseState(client, license, now) };
+      return { license, app, activation, products, sources, closed: closed.length > 0 && !products.length, state: licenseState(client, license, now) };
     }),
   );
 
@@ -235,6 +239,14 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
           {query.download === "expired" ? t("yalla.downloadExpired") : query.download === "limit" ? t("yalla.downloadLimit") : t("yalla.downloadFailed")}
         </KitCallout>
       ) : null}
+      {/* 320 The plan includes them, and its free trial holds them. */}
+      {account.held.length ? (
+        <div data-trial-hold="yalla">
+          <KitCallout icon="lock" role="status">
+            {richText(t("trial.yalla", { products: productNames(account.held) }), { plan: (chunk) => <Link href={licensePath(context.app, "#subscription")}>{chunk}</Link> })}
+          </KitCallout>
+        </div>
+      ) : null}
       {!account.activePlan && !includedAll && !ownsAny && !viaAgency ? <KitCallout icon="info">{t("yalla.planless")}</KitCallout> : null}
       {viaAgency && !includedAll ? (
         <KitCallout
@@ -296,7 +308,7 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
                   meta={
                     <>
                       <span className="block">{i.item === "bundle" ? t("yalla.bundleOf", { items: productNames(products) }) : t(ITEM_TEXT[i.item])}</span>
-                      {i.included || lifetime || viaAgency ? null : priceLine(i)}
+                      {i.included || lifetime || viaAgency || waits(i.item) ? null : priceLine(i)}
                     </>
                   }
                   aside={
@@ -306,10 +318,12 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
                       </KitStatus>
                     ) : lifetime ? (
                       <KitStatus tone="success">{t("yalla.ownedForGood")}</KitStatus>
+                    ) : waits(i.item) ? (
+                      <KitStatus tone="info">{t("trial.opensLater")}</KitStatus>
                     ) : null
                   }
                   actions={
-                    i.included || lifetime ? null : (
+                    i.included || lifetime || waits(i.item) ? null : (
                       <Link href={buyHref(i.item)} className={kit.row}>
                         {ownedAll ? t("yalla.renew") : t("yalla.buy")}
                       </Link>
@@ -428,13 +442,14 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
             </div>
           </div>
         ) : null}
-        {appCodes.map(({ license, app, activation, products, sources, state }) => {
+        {appCodes.map(({ license, app, activation, products, sources, closed, state }) => {
           // A plan given before the account's first app: its licence's code, for the app to come.
           const name = app ? appLabel(app) : (plans[license.plan]?.name ?? license.plan);
           return (
             <div key={license.id} data-yalla-app-code-row={license.id} className="flex flex-col gap-3 border-t border-(--sp-line) pt-4 first:border-t-0 first:pt-0">
               <h3 className="m-0 text-[14.5px] font-bold text-(--sp-ink)">{app ? t("yalla.appCodeOf", { app: name }) : t("yalla.planCodeOf", { plan: name })}</h3>
-              <YallaCodeReveal masked={maskYallaCode(license.keyLast4)} canReveal={owner} license={license.id} />
+              <YallaCodeReveal masked={maskYallaCode(license.keyLast4)} canReveal={owner && !closed} license={license.id} />
+              {closed ? <span className="text-[13px] text-(--sp-muted)">{t("trial.opensLater")}</span> : null}
               {codeFacts([
                 [t("yalla.products"), products.length ? productNames(products) : t("yalla.noProducts")],
                 [t("yalla.until"), isLifetimeEnd(license.expiresAt) ? t("yalla.forGood") : formatDate(license.expiresAt, lang)],

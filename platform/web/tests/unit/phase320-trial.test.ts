@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { activateClient } from "@/lib/admin/clients";
-import { registerClient } from "@/lib/auth/accounts";
 import { recordBankTransfer } from "@/lib/billing/bank-transfer";
 import { checkCoupon, type CouponCheck } from "@/lib/billing/coupons";
 import { paidPeriods, planChangeFor } from "@/lib/billing/plan-change";
@@ -27,7 +26,8 @@ import { PLAN_INFO, plansWith } from "@/lib/plans";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { newApp } from "@/lib/app/setup";
 import { days, KEY, licenseOf, NOW, paidRow, setupClient } from "./helpers";
-import { fakeStripeBilling, PLANS, renewalDeps, saveAccounts, settle, startPaying, STRIPE, webhookDeps, WHSEC } from "./phase291-fakes";
+import { fakeStripeBilling, PLANS, renewalDeps, settle, startPaying, STRIPE, webhookDeps, WHSEC } from "./phase291-fakes";
+import { newcomer, trialing, type Newcomer, type Trialing } from "./phase320-helpers";
 
 /**
  * 320 The free trial of an account's first plan by Stripe: who has one,
@@ -42,32 +42,10 @@ const TRIAL_UNTIL = new Date("2026-10-22T23:59:59.999Z");
 
 const endOfDay = (d: string) => new Date(`${d}T23:59:59.999Z`);
 
-/** An account that never had a plan, with its app. */
-async function newcomer(store = new MemoryStore(), email = "new@academy.test") {
-  const { user, client } = await registerClient(store, { name: "Ada", email, whatsapp: "+905446731942", siteUrl: "", password: null }, NOW);
-  const app = newApp(client.id, null, NOW);
-  await store.createApp(app);
-  await saveAccounts(store);
-  return { store, user, client, app };
-}
-
-type Newcomer = Awaited<ReturnType<typeof newcomer>>;
-
-/** Its trial of Growth ($20 a month), started and given. */
-async function trialing(input: Partial<Parameters<typeof startPaying>[3]> = {}, setup?: Newcomer) {
-  const who = setup ?? (await newcomer());
-  const stripe = fakeStripeBilling();
-  const { payment } = await startPaying(who, STRIPE, stripe.fetcher, { appId: who.app.id, trialDays: 7, ...input });
-  stripe.pay();
-  const outcome = await settle(who, STRIPE, stripe.fetcher, payment);
-  const subscription = (await who.store.getYallappSubscriptionByRef("stripe", "sub_1"))!;
-  return { ...who, stripe, payment, outcome, subscription };
-}
-
 const at = (n: number, minutes = 5) => new Date(days(n).getTime() + minutes * 60_000);
 const paymentsOf = (store: MemoryStore, clientId: string) => store.listPlanPayments({ clientId, deleted: "with", limit: 50 });
 const renewalsOf = async (store: MemoryStore, clientId: string) => (await paymentsOf(store, clientId)).filter((p) => p.renewalOf);
-const kept = (t: Awaited<ReturnType<typeof trialing>>) => t.store.getYallappSubscription(t.subscription.id).then((s) => s!);
+const kept = (t: Trialing) => t.store.getYallappSubscription(t.subscription.id).then((s) => s!);
 const stopDeps = (store: MemoryStore, fetcher: typeof fetch, now = NOW) => ({ store, now, encryptionKey: KEY, fetcher });
 
 beforeEach(() => clearPlatformSettingsCache());
@@ -98,9 +76,8 @@ describe("320 who starts with a trial", () => {
     await set({ days: 14, publishing: true });
     expect(await ask(who)).toBe(14);
     await set({ days: 90, publishing: false });
-    expect(await ask(who)).toBe(30);
-    // Stripe keeps a coupon's price for a month: the trial has to be over by then.
-    expect(await ask(who, { coupon: true })).toBe(27);
+    // Stripe keeps a coupon's price for the month a subscription starts in: the first charge has to fall in it.
+    expect(await ask(who)).toBe(27);
     await set({ days: 0, publishing: false });
     expect(await ask(who)).toBe(0);
   });
@@ -513,7 +490,7 @@ describe("320 when a call is lost", () => {
     await startPaying(who, STRIPE, stripe.fetcher, { appId: who.app.id, trialDays: 7 });
     stripe.pay();
     stripe.chargeTrial();
-    expect(await stripeInvoicePaid(webhookDeps(who.store, STRIPE, stripe.fetcher, { now: at(7) }), "in_charge")).toBe("renewed");
+    expect(await stripeInvoicePaid({ ...webhookDeps(who.store, STRIPE, stripe.fetcher, { now: at(7) }), account: STRIPE }, "in_charge")).toBe("renewed");
     const payments = await paymentsOf(who.store, who.client.id);
     expect(payments.map((p) => [p.status, p.amountCents, p.trialDays ?? null]).sort()).toEqual([["paid", 0, 7], ["paid", 2000, null]]);
     expect((await licenseOf(who.store, who.client.id))?.expiresAt).toEqual(endOfDay("2026-11-22"));
