@@ -1,4 +1,4 @@
-import { createElement } from "react";
+import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { VariantsEditor } from "@/app/dashboard/catalog/forms";
@@ -120,7 +120,7 @@ describe("317 a save keeps what its form doesn't show", () => {
   it("a variation's price in a currency of three digits is read as the product's own price is", () => {
     const sent = (price: string, currency: string) => {
       const initial = { attributes: [{ name: "Size", values: "S" }], items: [{ values: ["S"], price, sale: "", stock: "", sku: "", active: true }] };
-      const html = renderToStaticMarkup(createElement(DashboardI18n, { lang: "en", messages: dashboardMessages("en"), knownEnglish: {}, children: null }, createElement(VariantsEditor, { initial, currency })));
+      const html = renderToStaticMarkup(createElement(DashboardI18n, { lang: "en", messages: dashboardMessages("en"), knownEnglish: {} } as ComponentProps<typeof DashboardI18n>, createElement(VariantsEditor, { initial, currency })));
       const value = /name="variants" value="([^"]*)"/.exec(html)![1]!.replaceAll("&quot;", '"');
       return (JSON.parse(value) as { items: { priceCents: unknown }[] }).items[0]!.priceCents;
     };
