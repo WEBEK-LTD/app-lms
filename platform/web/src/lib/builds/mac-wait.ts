@@ -1,7 +1,7 @@
 import type { App, Build, BuildVariant, Client, License } from "../data/types";
 import type { DataStore } from "../data/store";
 import { noMacRunner } from "./failures";
-import { isInProgress, waitsForMac } from "./view";
+import { buildOnly, isInProgress, waitsForMac } from "./view";
 
 /**
  * 314 An iPhone app GitHub had no Mac for is never given up (the owner, 30
@@ -32,7 +32,7 @@ export function nextInQueue(queued: Build[], limit: number): Build[] {
 
 /** The no-Mac end of a build that makes the iPhone app alone: what puts it back in the queue; null for every other report. */
 export function backInQueue(build: Build, after: Pick<Build, "status" | "stages" | "failure">, now: Date): Pick<Build, "status" | "stages" | "message" | "failure" | "startedAt" | "finishedAt" | "release"> | null {
-  if (after.status !== "failed" || !noMacRunner(after) || after.stages.android !== "skipped") return null;
+  if (after.status !== "failed" || !noMacRunner(after) || buildOnly(build) !== "ios") return null;
   const before = build.release?.macWait;
   return {
     status: "queued",

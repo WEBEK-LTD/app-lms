@@ -16,8 +16,8 @@ export interface AskAgainReport {
  * 140 Builds never left in the queue: a build still queued 10 minutes after it
  * was queued, with no run of the build workflow going, has GitHub asked to
  * start a run again (the frequent job, every 5 minutes). A run takes 5 builds
- * (`platform.py queue`) and runs go one at a time, so asks made while one runs
- * are folded into a single waiting run, and GitHub's hourly schedule often
+ * (`platform.py queue`) and takes them one run at a time, so asks made at
+ * once are folded into a single waiting run, and GitHub's hourly schedule often
  * doesn't run at all: a build left over waited for the next build queued.
  * With a run going, nothing is asked: it, or the run waiting its turn, takes
  * the queue when it starts. Nor within 10 minutes of the latest run: it took
