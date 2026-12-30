@@ -2,6 +2,7 @@ import { deflateSync } from "node:zlib";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { recordBankTransfer } from "@/lib/billing/bank-transfer";
 import { CONTRACT_APP_DAYS, inAppState, readContractPdfLink } from "@/lib/contracts/in-app";
+import { remindContracts } from "@/lib/contracts/remind";
 import { cancelContract } from "@/lib/contracts/service";
 import { hashPassword } from "@/lib/auth/password";
 import { handleOwner } from "@/lib/owner/service";
@@ -161,5 +162,22 @@ describe("315 the contract in the app", () => {
     now = new Date(now.getTime() + 8 * DAY);
     expect((await list())[0][0]).toBe("late");
     vi.unstubAllEnvs();
+  });
+});
+
+describe("315 the contract's reminders", () => {
+  it("tells the owner as the week ends, and stops once it is signed or long past", async () => {
+    await pay();
+    await phone.call("PUT", "me/push-token", { body: { token: "phone-token-1" } });
+    await ask("GET", "contract");
+    const at = async (days: number) => {
+      const seen: { title: string; data: Record<string, string> }[] = [];
+      await remindContracts({ store: world.store, now: new Date(NOW.getTime() + days * DAY), account: null, capture: async (p) => void seen.push(p.message) });
+      return seen;
+    };
+    expect(await at(3)).toEqual([]);
+    expect(await at(5.5)).toMatchObject([{ title: "Your contract with Yallapp", data: { kind: "account_notices", open: "contract" } }]);
+    expect(await at(7.5)).toHaveLength(1);
+    expect(await at(9)).toEqual([]);
   });
 });

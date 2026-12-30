@@ -19,6 +19,8 @@ import { noticeEndedPacks } from "@/lib/media/usage";
 import { runAccountDeletions } from "@/lib/account/purge";
 import { purgeContractsOfDeletedAccounts } from "@/lib/contracts/service";
 import { requestDailyContractChecks } from "@/lib/contracts/auto";
+import { remindContracts } from "@/lib/contracts/remind";
+import { ownerPushDeps } from "@/lib/owner/push-env";
 import { contractDeps } from "@/lib/contracts/auto-env";
 import { runAppPurges } from "@/lib/apps/deletion";
 import { accountPurgeDeps, filesRemover, purgeDeps } from "@/lib/apps/purge-env";
@@ -236,6 +238,8 @@ function dailySteps(store: DataStore, now: Date): DailyStep[] {
     { name: "deleted accounts", run: async () => finished(await runAccountDeletions(accountPurgeDeps(store, now))) },
     // 254 Every automatic contract checked against its account's services (a plan that changed or ended, an add-on gone).
     { name: "contract checks", run: async () => finished(await logged("contract checks", requestDailyContractChecks(contractDeps(store, now)))) },
+    // 315 The contract's week in Yallapp Business is about to end, or just did.
+    { name: "contract reminders", run: async () => finished(await logged("contract reminders", ownerPushDeps(now, store).then(remindContracts))) },
     // 252 Contracts of accounts deleted more than 90 days ago.
     { name: "contracts", run: async () => finished(await logged("contracts", purgeContractsOfDeletedAccounts(store, now))) },
     // 202 Old build files leave the files host: each app keeps its latest build's, until the store has it and the app is live there.

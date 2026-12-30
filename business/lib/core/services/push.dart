@@ -96,7 +96,10 @@ PushTarget pushTarget(Map<String, dynamic> data) {
   // 315 An entry of what the app holds (a test drive, a trip) opens itself.
   final contentKind = value('content_kind');
   final contentId = value('content_id');
-  final location = contentKind != null && contentId != null
+  // 315 The contract with Yallapp, whose week ends.
+  final location = value('open') == 'contract'
+      ? Paths.contract
+      : contentKind != null && contentId != null
       ? Paths.contentItem(
           contentKind,
           contentId,
