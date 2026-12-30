@@ -78,6 +78,8 @@ export interface Contract {
   autoClientId: string | null;
   /** 254 The team's note on an automatic contract, added to its services. */
   note: string | null;
+  /** 315 When what waits for a signature was first shown in Yallapp Business (lib/contracts/in-app.ts); null: not shown yet, or signed. */
+  appShownAt?: Date | null;
 }
 
 /** Each side as the version names it (Yallapp's from Admin › Contracts › Yallapp's details). */

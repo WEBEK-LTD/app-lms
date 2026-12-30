@@ -1946,6 +1946,89 @@ paths:
         '403': { $ref: '#/components/responses/AccountNotActive' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /contract:
+    get:
+      tags: [Account]
+      operationId: getContract
+      summary: 315 The account's contract with Yallapp
+      description: |
+        For the account's owner alone; everyone else gets nothing to sign. A
+        subscriber without a contract gets theirs made. The first time one is
+        shown a week starts: the app works as always until `due_at`, then it
+        opens only to the contract until it is signed.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContractState' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /contract/code:
+    post:
+      tags: [Account]
+      operationId: sendContractCode
+      summary: 315 A 6-digit code to the contract's email, needed to sign
+      responses:
+        '200':
+          description: Sent
+          content:
+            application/json:
+              schema: { type: object, required: [email], properties: { email: { type: string, description: 'Where it went, partly hidden.' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /contract/verify:
+    post:
+      tags: [Account]
+      operationId: checkContractCode
+      summary: 315 The code typed; its proof signs within half an hour
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [code], properties: { code: { type: string } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [proof], properties: { proof: { type: string } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /contract/sign:
+    post:
+      tags: [Account]
+      operationId: signContract
+      summary: 315 Signs the contract
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [proof, name, title, agree, image, content_hash]
+              properties:
+                proof: { type: string }
+                name: { type: string, minLength: 2, maxLength: 120 }
+                title: { type: string, maxLength: 120, description: The signer's role in the company. }
+                agree: { type: boolean, const: true }
+                image: { type: string, description: 'The signature drawn, a PNG data URL of 300 KB at most.' }
+                content_hash: { type: string, description: The hash of the words shown. }
+      responses:
+        '200':
+          description: Signed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContractState' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
   /apps/{app_id}/pages:
     get:
       tags: [Content]
@@ -5430,6 +5513,25 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
 
+  /staff/contracts:
+    get:
+      tags: [Yallapp team]
+      operationId: staffContracts
+      summary: "315 Who signed their contract with Yallapp and who didn't"
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: per_page, in: query, schema: { type: integer, minimum: 1, maximum: 50 } }
+        - { name: q, in: query, schema: { type: string } }
+        - { name: state, in: query, schema: { type: string, enum: [late, shown, not_shown, no_contract, signed] } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffContracts' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
   /staff/pages:
     get:
       tags: [Yallapp team]
@@ -6636,6 +6738,75 @@ components:
       properties:
         url: { type: string, format: uri }
         ticket: { type: string, description: 'Sent once, in the header `x-yallapp-ticket`, within a minute.' }
+
+    StaffContracts:
+      type: object
+      description: 315 Late first, signed last. `counts` are by state whatever the filter.
+      required: [items, page, per_page, total, total_pages, counts]
+      properties:
+        page: { type: integer }
+        per_page: { type: integer }
+        total: { type: integer }
+        total_pages: { type: integer }
+        counts: { type: object, additionalProperties: { type: integer } }
+        items:
+          type: array
+          items:
+            type: object
+            required: [state, client_id, contract_id, number, name, email, shown_at, due_at, signed_at]
+            properties:
+              state: { type: string, enum: [late, shown, not_shown, no_contract, signed], description: '`late`: the app opens only to the contract; `shown`: in their week; `not_shown`: they have not opened the app since; `no_contract`: made when they open it.' }
+              client_id: { type: [string, 'null'] }
+              contract_id: { type: [string, 'null'] }
+              number: { type: [string, 'null'] }
+              name: { type: string }
+              email: { type: string }
+              shown_at: { type: [string, 'null'], format: date-time }
+              due_at: { type: [string, 'null'], format: date-time }
+              signed_at: { type: [string, 'null'], format: date-time }
+
+    ContractState:
+      type: object
+      description: 315 What waits for the owner's signature, and what was signed.
+      required: [to_sign, signed]
+      properties:
+        to_sign:
+          type: [object, 'null']
+          required: [id, number, version, language, title, parties, blocks, content_hash, email, due_at, overdue]
+          properties:
+            id: { type: string }
+            number: { type: string, example: YC-7Q2K9D }
+            version: { type: integer }
+            language: { type: string, enum: [en, ar, tr] }
+            title: { type: string }
+            parties:
+              type: object
+              required: [yallapp, client]
+              properties: { yallapp: { type: string }, client: { type: string } }
+            blocks:
+              type: array
+              items:
+                type: object
+                required: [kind, text]
+                properties:
+                  kind: { type: string, enum: [heading, point, paragraph] }
+                  text: { type: string }
+            content_hash: { type: string, description: Sent back when signing. }
+            email: { type: string, description: 'Where the code goes, partly hidden.' }
+            due_at: { type: string, format: date-time }
+            overdue: { type: boolean, description: The app opens only to the contract. }
+        signed:
+          type: array
+          items:
+            type: object
+            required: [number, version, title, signed_at, signer, pdf_url]
+            properties:
+              number: { type: string }
+              version: { type: integer }
+              title: { type: string }
+              signed_at: { type: string, format: date-time }
+              signer: { type: string }
+              pdf_url: { type: string, format: uri, description: "The signed copy, for the phone's browser, for 15 minutes." }
 
     ContentMenu:
       type: object

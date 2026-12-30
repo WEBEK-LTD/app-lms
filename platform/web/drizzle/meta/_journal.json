@@ -1380,6 +1380,13 @@
       "when": 1798424564222,
       "tag": "0213_staff_mailboxes",
       "breakpoints": true
+    },
+    {
+      "idx": 198,
+      "version": "5",
+      "when": 1798597609292,
+      "tag": "0217_contract_in_app",
+      "breakpoints": true
     }
   ]
 }

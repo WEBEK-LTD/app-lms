@@ -22,6 +22,8 @@ const MAX_ENTRY = 1_000_000;
 function mostOf(path: string[]): number {
   if (path.join("/") === "staff/mail/send") return MAX_EMAIL;
   if (path[0] === "apps" && path[2] === "content-pictures") return MAX_PICTURE;
+  // 315 A contract with the signature drawn on it.
+  if (path.join("/") === "contract/sign") return MAX_ENTRY;
   return path[0] === "apps" && path[2] === "content" ? MAX_ENTRY : MAX_BODY;
 }
 
@@ -61,6 +63,7 @@ async function handle(request: Request, { params }: RouteContext<"/api/owner/v1/
       chatPushes,
       refreshSites: refreshSitesSoon,
       site: { testSiteUrl: licenseRefreshTestUrl() },
+      contractMail: (key, to, values, options) => sendTemplate(key, to, values, options),
       staff: await getStaffStore(),
       later: (run) => after(run),
       printPictures: sitePictures(appUrl()),

@@ -3,6 +3,7 @@ import { errorBody, notFound, OwnerError, type OwnerDeps, type OwnerRequest, typ
 import { acceptedLang, ownerLang } from "../../owner/lang";
 import { listAdminPages, openAdminPage } from "../../in-app/pages";
 import { roleRefuses, staffRoute, type StaffRoute } from "./http";
+import { listContracts } from "./contracts";
 import * as mail from "./mail";
 import * as session from "./session";
 import * as work from "./work";
@@ -36,6 +37,8 @@ export const STAFF_ROUTES: StaffRoute[] = [
   staffRoute("GET", "publishing", work.listPublishing),
   staffRoute("GET", "publishing/:app_id", work.getPublishing),
   staffRoute("PUT", "publishing/:app_id/notes", work.setPublishingNotes, "publishing.manage"),
+  // 315 Who signed their contract and who didn't.
+  staffRoute("GET", "contracts", listContracts),
   staffRoute("GET", "alerts", work.listAlerts),
   staffRoute("POST", "alerts/:alert_id/done", work.closeAlert, "builds.manage"),
   staffRoute("GET", "calls", work.listCalls),

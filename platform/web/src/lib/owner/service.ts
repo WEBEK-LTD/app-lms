@@ -30,6 +30,7 @@ import * as pause from "./pause";
 import { handleStaff } from "../staff/api/service";
 import { getDaySummary } from "./daily-summary";
 import { listOwnerPages, openOwnerPage } from "../in-app/pages";
+import * as contract from "./contract";
 import * as content from "./content/service";
 import { uploadPicture } from "./content/pictures";
 import { setLiveActivity } from "./live-activity";
@@ -106,6 +107,11 @@ export const ROUTES: Route[] = [
   route("PATCH", "apps/:app_id/articles/:article_id", catalog.updateArticle),
   route("GET", "apps/:app_id/listings", catalog.listListings),
   route("PATCH", "apps/:app_id/listings/:listing_id", catalog.updateListing),
+  // 315 The contract with Yallapp: read and signed by the account's owner.
+  route("GET", "contract", contract.getContract),
+  route("POST", "contract/code", contract.sendContractCode),
+  route("POST", "contract/verify", contract.checkContractCode),
+  route("POST", "contract/sign", contract.signContractHere),
   // 315 The dashboard's pages inside the app, signed in (lib/in-app).
   route("GET", "apps/:app_id/pages", listOwnerPages),
   route("POST", "apps/:app_id/pages/open", openOwnerPage),
