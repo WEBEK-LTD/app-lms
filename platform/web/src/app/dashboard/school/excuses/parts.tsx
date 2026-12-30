@@ -5,8 +5,6 @@ import { Thumb } from "@/components/page-kit";
 import type { DashKey, DashT } from "@/i18n/dashboard";
 import { utcToLocal } from "@/lib/bookings/time";
 import type { SchoolExcuse, SchoolExcuseStatus, SchoolPerson } from "@/lib/data/types";
-import { appUrl } from "@/lib/env";
-import { mediaLink } from "@/lib/media/files";
 import { PARENT_LIMITS } from "@/lib/school/parent";
 import { daysBetween } from "@/lib/school/staff";
 import { SchoolForm } from "../forms";
@@ -15,7 +13,7 @@ export const EXCUSE_KEYS: Record<SchoolExcuseStatus, DashKey> = { pending: "pare
 export const EXCUSE_TONES: Record<SchoolExcuseStatus, "success" | "warn" | "danger" | "neutral"> = { pending: "warn", accepted: "success", declined: "danger", cancelled: "neutral" };
 
 /** 113.4 One excuse: the child, the days, the reason and its document, who sent it; the answer form while it waits. */
-export function ExcuseItem({ excuse, student, parent, className, t, timezone }: { excuse: SchoolExcuse; student: SchoolPerson | undefined; parent: SchoolPerson | undefined; className: string | null; t: DashT; timezone: string }) {
+export function ExcuseItem({ excuse, student, parent, className, openFile, t, timezone }: { excuse: SchoolExcuse; student: SchoolPerson | undefined; parent: SchoolPerson | undefined; className: string | null; openFile: (id: string) => string; t: DashT; timezone: string }) {
   const sent = utcToLocal(excuse.createdAt, timezone).date;
   const answered = excuse.answeredAt ? utcToLocal(excuse.answeredAt, timezone).date : null;
   return (
@@ -33,7 +31,7 @@ export function ExcuseItem({ excuse, student, parent, className, t, timezone }: 
           <span className="text-[13px] text-muted">{[className, t("parents.excuseLine", { from: excuse.startsOn, to: excuse.endsOn, days: daysBetween(excuse.startsOn, excuse.endsOn) })].filter(Boolean).join(" · ")}</span>
           <span className="text-[14px] whitespace-pre-line text-ink-4">{excuse.reason}</span>
           {excuse.file ? (
-            <a href={mediaLink(appUrl(), excuse.file.fileId)} target="_blank" rel="noreferrer" className="text-[14px]">
+            <a href={openFile(excuse.file.fileId)} target="_blank" rel="noreferrer" className="text-[14px]">
               {t("parents.document")}: {excuse.file.name}
             </a>
           ) : null}

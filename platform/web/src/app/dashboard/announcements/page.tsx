@@ -26,7 +26,7 @@ const BODY = "flex flex-col gap-2 text-[15px] leading-relaxed text-(--sp-ink) [&
 function ItemLink({ item, label, text }: { item: UpdateItem; label: string | null; text: DashboardText }) {
   if (!item.linkUrl || !label) return null;
   return item.linkUrl.startsWith("/") ? (
-    <Link href={item.linkUrl} className={`${kit.main} w-full`}>
+    <Link href={item.linkUrl} prefetch={false} className={`${kit.main} w-full`}>
       {label}
       <Icon name="arrow_forward" size={18} />
     </Link>

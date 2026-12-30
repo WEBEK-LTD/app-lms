@@ -6458,7 +6458,7 @@ until now nothing asked again (his choice of 18 November, 151.5).
 | [x] | 314.3 Each time it asks for GitHub's other kind of Mac: `xcode-27`, then `macos-26` (Xcode 26, until Apple stops taking it in April 2027) | `phase314-mac-wait.test.ts`, `test_release.py` |
 | [x] | 314.4 It holds nothing: the queue gives it last, a new build of the app takes its place, and a run that waits for a Mac doesn't hold other apps' builds | `phase314-mac-wait.test.ts`, `test_scripts.py` |
 | [x] | 314.5 The team's alert only after half a day of waiting, or when it can't be queued; the admin's build queue says how many times GitHub had none | `phase314-mac-wait.test.ts` |
-| [ ] | 314.6 On a real run: an iPhone app GitHub had no Mac for comes back by itself and is built | after the merge |
+| [x] | 314.6 On a real run: an iPhone app GitHub had no Mac for comes back by itself and is built | 30 December: Bedo Pro, given up at 01:45, was queued again by itself at 03:45, got an `xcode-27` Mac at 03:54 and its upload to TestFlight ended at 04:13 (run 52673512770) |
 
 ## Phase 316: a short build history, and the files given on request
 
@@ -6532,3 +6532,19 @@ marketplace settings (`lib/delivery/forms.ts`).
 
 Left on the website: removing all the samples at once, CSV and PDF files, and
 the `.plist` of an app's notifications.
+
+## Phase 317: the dashboard's saves keep what their form doesn't show
+
+Found on 30 December while Yallapp Business got the dashboard's pages (315), each checked in the code and shown by a test that fails without its fix.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 317.1 Delivery settings of a marketplace or a food company: its country, taxes, ways to pay, areas and couriers' terms were erased by any save on that page | `phase317-dashboard-saves.test.ts` |
+| [x] | 317.2 A courier, a driver or a teacher: the contact the form doesn't ask for (the email, where people sign in by number) was erased by a save | the same |
+| [x] | 317.3 A school's people: unticking Active was never saved | the same |
+| [x] | 317.4 A product's variations in KWD, BHD, OMR and other currencies of three digits: any price of their own was refused | the same |
+| [x] | 317.5 A product's translated detail lines, and a restaurant's dish's size, days and file mark, stay after a save | the same |
+| [x] | 317.6 A student's PDF, an excuse's and a leave's document open from the dashboard (they answered 403) | the same |
+| [x] | 317.7 What the marketplace's offers, settings, couriers' terms, complaints and joining forms answer, in Arabic and Turkish | the same |
+| [x] | 317.8 A payment, an order or any other write the database undid because two servers waited for each other (a deadlock) is run again, up to five times; a donation confirmed by six servers at once failed 15 times in 400 before, none after | `phase284-db-connect.test.ts`, `donations-mysql.test.ts` |
+| [x] | 317.9 The account and the app the dashboard works on change on a click only: the agency's panel open in one tab read "Your own apps" ahead, and the client's dashboard open in another went back to the agency's own account; a build's link in the notifications changed the app the same way | `phase317-prefetch.test.ts`, `agencies.spec.ts` (failed without it) |

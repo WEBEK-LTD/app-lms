@@ -135,6 +135,8 @@ export async function saveSchoolPersonAction(_: FormState, formData: FormData): 
   const existing = id !== null ? await store.getSchoolPerson(app.id, id) : null;
   if (id !== null && !existing) return { message: "This person isn't on your list anymore." };
   const classes = await store.listSchoolClasses(app.id);
+  // 317 The form of someone on the list has "Active": a browser sends nothing for a box that isn't ticked.
+  if (existing) values.active = formData.get("active") === "on" ? "on" : "";
   const parsed = parsePersonForm(values, appPhoneCode(app, context.client.country), ids(classes), existing?.role ?? null);
   // 113.3 A teacher's or staff member's job, department, working hours and duties.
   const works = parsed.ok && (parsed.value.role === "teacher" || parsed.value.role === "staff");

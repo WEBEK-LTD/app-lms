@@ -1,6 +1,7 @@
 "use client";
 
 import type { detailsFormText } from "@/lib/catalog/details";
+import { parsePrice } from "@/lib/catalog/money";
 import { PRODUCT_BADGES, PRODUCT_INFO_KINDS } from "@/lib/data/types";
 import type { DashKey } from "@/i18n/dashboard";
 import type { ProductTranslations } from "@/lib/data/types";
@@ -80,12 +81,8 @@ export interface EditorVariants {
 }
 
 const splitValues = (text: string) => [...new Set(text.split(",").map((v) => v.replace(/\s+/g, " ").trim()).filter(Boolean))];
-/** "450", "450.50" or "450,50" in cents; empty: null; anything else is sent as typed for the server to refuse. */
-const cents = (text: string): number | null | string => {
-  const t = text.trim().replace(",", ".");
-  if (t === "") return null;
-  return /^\d{1,7}(\.\d{1,2})?$/.test(t) ? Math.round(Number(t) * 100) : t;
-};
+/** 317 A price in cents, read as the product's own is (the currency's digits: "1.250" is a KWD price); empty: null; anything else is sent as typed for the server to refuse. */
+const cents = (text: string, currency: string): number | null | string => (text.trim() === "" ? null : (parsePrice(text, currency) ?? text.trim()));
 const whole = (text: string): number | null | string => (text.trim() === "" ? null : /^\d{1,7}$/.test(text.trim()) ? Number(text.trim()) : text.trim());
 
 /** 91.5 The variations of a shop's product (not a restaurant's): Size and Colour, and each combination's price and stock. */
@@ -102,7 +99,7 @@ export function VariantsEditor({ initial, currency, error }: { initial: EditorVa
   const missing = combos.filter((c) => !live.some((item) => item.values.join("\u0000") === c.join("\u0000")));
   const payload = {
     attributes: attributes.map((a) => ({ name: a.name, values: splitValues(a.values) })),
-    items: live.map((i) => ({ id: i.id, values: i.values, priceCents: cents(i.price), salePriceCents: cents(i.sale), stock: whole(i.stock), sku: i.sku, active: i.active })),
+    items: live.map((i) => ({ id: i.id, values: i.values, priceCents: cents(i.price, currency), salePriceCents: cents(i.sale, currency), stock: whole(i.stock), sku: i.sku, active: i.active })),
   };
   const update = (k: number, patch: Partial<EditorVariants["items"][number]>) => setItems((all) => all.map((x) => (x === live[k] ? { ...x, ...patch } : x)));
   return (

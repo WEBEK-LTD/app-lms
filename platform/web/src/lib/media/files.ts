@@ -122,6 +122,29 @@ export function fileUrl(storage: MediaStorage, file: MediaFile, options: { ttlSe
   });
 }
 
+/** How long a person's file opens from the dashboard page that lists it. */
+export const DASHBOARD_LINK_SECONDS = 3600;
+
+/**
+ * 317 The links of files people sent (homework, an excuse's or a leave's document), for the dashboard
+ * page that lists them: a PDF isn't public, so its own link (`mediaLink`) answers 403. Only the app's
+ * own files; one that is gone keeps its own link, which says so.
+ */
+export async function sentFileLinks(
+  store: Pick<DataStore, "getMediaFiles">,
+  storage: MediaStorage | null,
+  appId: string,
+  baseUrl: string,
+  sent: readonly ({ fileId: string; kind: string } | null)[],
+): Promise<(id: string) => string> {
+  const links = new Map<string, string>();
+  const ids = sent.flatMap((f) => (f && f.kind !== "image" && isMediaId(f.fileId) ? [f.fileId] : []));
+  if (storage && ids.length) {
+    for (const file of await store.getMediaFiles(appId, ids)) if (file.status === "ready") links.set(file.id, fileUrl(storage, file, { ttlSeconds: DASHBOARD_LINK_SECONDS }).url);
+  }
+  return (id) => links.get(id) ?? mediaLink(baseUrl, id);
+}
+
 export type StartResult =
   | { ok: true; file: MediaFile; uploadUrl: string; chunkBytes: number }
   | { ok: false; code: "type" | "too_big" | "storage_full" | "empty"; message: string };

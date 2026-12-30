@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { requireClient } from "@/lib/auth/session";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
+import { appUrl } from "@/lib/env";
+import { sentFileLinks } from "@/lib/media/files";
+import { getMediaStorage } from "@/lib/media/storage";
 import { appPlan } from "@/lib/entitlements";
 import { schoolSettingsOf } from "@/lib/school/settings";
 import { EmptyState } from "@/components/ui";
@@ -31,6 +34,7 @@ export default async function SchoolExcusesPage() {
   const className = new Map(classes.map((c) => [c.id, c.name]));
   const waiting = excuses.filter((e) => e.status === "pending").sort((a, b) => a.startsOn.localeCompare(b.startsOn) || a.id - b.id);
   const ordered = [...waiting, ...excuses.filter((e) => e.status !== "pending")].slice(0, 200);
+  const openFile = await sentFileLinks(store, getMediaStorage(), app.id, appUrl(), ordered.map((e) => e.file));
   const classOf = (id: number) => {
     const student = byId.get(id);
     return student?.classId ? (className.get(student.classId) ?? null) : null;
@@ -65,7 +69,7 @@ export default async function SchoolExcusesPage() {
               id: e.id,
               text: [byId.get(e.studentId)?.name, classOf(e.studentId), e.reason].filter(Boolean).join(" "),
               group: e.status,
-              node: <ExcuseItem excuse={e} student={byId.get(e.studentId)} parent={e.parentId !== null ? byId.get(e.parentId) : undefined} className={classOf(e.studentId)} t={t} timezone={settings.timezone} />,
+              node: <ExcuseItem excuse={e} openFile={openFile} student={byId.get(e.studentId)} parent={e.parentId !== null ? byId.get(e.parentId) : undefined} className={classOf(e.studentId)} t={t} timezone={settings.timezone} />,
             }))}
           />
         )}

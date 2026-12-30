@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { APP_COOKIE, getClientContext } from "@/lib/auth/session";
 import { appUrl, secureCookies } from "@/lib/env";
+import { isPrefetch, nothingAhead } from "@/lib/prefetch";
 
 /** The pages an email may open on a given app. */
 const PAGES: Record<string, string> = {
@@ -28,6 +29,8 @@ const PAGES: Record<string, string> = {
  * visitor keeps it through signing in.
  */
 export async function GET(request: Request, { params }: RouteContext<"/dashboard/open/[appId]">): Promise<Response> {
+  // 317.9 Only a click chooses the app.
+  if (isPrefetch(request)) return nothingAhead();
   const { appId } = await params;
   const to = PAGES[new URL(request.url).searchParams.get("to") ?? ""] ?? "/dashboard";
   const context = await getClientContext();

@@ -180,6 +180,14 @@ test("the agency adds a client, opens its dashboard and goes back", async () => 
   await expect(own).toHaveURL(/\/dashboard$/);
   const banner = own.locator("[data-working-as-agency]");
   await expect(banner).toContainText(`You're in ${customer.name}'s account for ${studio.agency}`);
+  // 317.9 The panel open in another tab: the browser reads its menu's links ahead, and "Your own apps" changes the account that is open. Only a click may.
+  const tab = await own.context().newPage();
+  await tab.goto("/agency/clients");
+  await tab.getByRole("link", { name: "Your own apps" }).hover();
+  await tab.waitForLoadState("networkidle");
+  await tab.close();
+  await own.reload();
+  await expect(banner).toContainText(`You're in ${customer.name}'s account for ${studio.agency}`);
   await banner.getByRole("button", { name: "Back to your agency" }).click();
   await expect(own).toHaveURL(/\/agency$/);
   await expect(own.locator("[data-working-as-agency]")).toHaveCount(0);
