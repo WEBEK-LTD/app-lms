@@ -19,7 +19,7 @@ Firebase options). Nothing here prints a secret.
 
   business_store.py wear <out-dir>
       315 The same folder with the Wear OS app's screenshots alone, for the
-      watch sent on its own (business-wear.yml).
+      watch sent on its own (business-release.yml's wear_run).
 
   business_store.py appstore <out-dir> <screenshots-dir>
       For fastlane deliver: <out>/metadata (business/store/ios without the
@@ -283,7 +283,7 @@ def wear_screenshots(target, lang, play):
 
 
 def cmd_wear(out):
-    """Only the watch's pictures, for the Wear OS app sent on its own (business-wear.yml)."""
+    """Only the watch's pictures, for the Wear OS app sent on its own (business-release.yml's wear_run)."""
     for lang, play, _ in LANGUAGES:
         print(f"Google Play {play}: {wear_screenshots(Path(out) / play, lang, play)} watch screenshots")
     return 0
