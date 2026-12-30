@@ -85,8 +85,8 @@ test("the company makes a Delivery & couriers project in Yallapp Studio, not amo
   await admin.getByRole("link", { name: client.name, exact: true }).click();
   await admin.waitForURL(/\/admin\/clients\/[0-9a-f-]{36}$/);
   const plan = admin.getByRole("region", { name: client.name }).getByRole("region", { name: "Plan and license" });
-  // Studio's plans only.
-  await expect(plan.getByLabel("Plan").locator("option")).toHaveCount(3);
+  // Studio's plans only: 310 the real estate company's own among them.
+  await expect(plan.getByLabel("Plan").locator("option")).toHaveCount(4);
   await expect(plan.getByLabel("Plan").locator("option", { hasText: "Starter" })).toHaveCount(0);
   await plan.getByLabel("Plan").selectOption("studio_1");
   await plan.getByRole("button", { name: "Activate & send license" }).click();
