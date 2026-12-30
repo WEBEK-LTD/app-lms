@@ -16,7 +16,6 @@ struct WatchApp: App {
     WindowGroup {
       RootView()
         .environmentObject(model)
-        .environment(\.layoutDirection, model.lang == "ar" ? .rightToLeft : .leftToRight)
         .environment(\.locale, WidgetShared.locale(model.lang))
         .tint(Look.ember)
         // From the watch face: the shop it shows.
@@ -60,6 +59,9 @@ final class WatchModel: ObservableObject {
   }
 
   var lang: String { config?.lang ?? Locale.current.language.languageCode?.identifier ?? "en" }
+  /// The app's language's, for what the screens draw: the bar with the time
+  /// and Back is the watch's, and keeps its own.
+  var direction: LayoutDirection { lang == "ar" ? .rightToLeft : .leftToRight }
   var signedIn: Bool { config?.token != nil }
 
   func word(_ key: String) -> String { WidgetShared.word(key, lang) }

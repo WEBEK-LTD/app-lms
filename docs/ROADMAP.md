@@ -6500,7 +6500,7 @@ How it works:
 | [x] | 315.4 What was cut in the screens there are (orders, bookings, events, donations, shipments, rides, food and marketplace orders) | `owner-content-more.test.ts`, `phase315_whole_test.dart` |
 | [x] | 315.5 The settings kept on the website, opened inside the app signed in, by role: the business's and the admin's | `in-app-pages.test.ts`, `phase315_pages_test.dart` |
 | [x] | 315.6 Sideways and on tablets: a side bar and two panes | `phase315_wide_test.dart` |
-| [ ] | 315.7 Apple Watch (`ios/WatchApp`, `ios/WatchWidget`) and Wear OS (`business/wear`). Wear OS is built and tested; the Apple Watch app is compiled only by the Mobile workflow's Mac | `owner-watch.test.ts`, `WatchTest.kt`, Mobile › Yallapp Business iOS compile |
+| [x] | 315.7 Apple Watch (`ios/WatchApp`, `ios/WatchWidget`) and Wear OS (`business/wear`). Wear OS is built and tested; the Apple Watch app is compiled, and its pictures taken, by the Mobile workflow's Mac | `owner-watch.test.ts`, `WatchTest.kt`, Mobile › Yallapp Business iOS compile |
 | [x] | 315.8 The contract in the app: a week, then required; who agreed, for the team | `owner-contract.test.ts`, `phase315_contract_test.dart` |
 | [x] | 315.9 A push for test drives, cars offered, inquiries, rentals, trips, classes and trade-ins, opening the entry itself | `owner-requests-push.test.ts` |
 
