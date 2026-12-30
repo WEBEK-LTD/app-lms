@@ -6371,7 +6371,7 @@ until now nothing asked again (his choice of 18 November, 151.5).
 | [x] | 314.3 Each time it asks for GitHub's other kind of Mac: `xcode-27`, then `macos-26` (Xcode 26, until Apple stops taking it in April 2027) | `phase314-mac-wait.test.ts`, `test_release.py` |
 | [x] | 314.4 It holds nothing: the queue gives it last, a new build of the app takes its place, and a run that waits for a Mac doesn't hold other apps' builds | `phase314-mac-wait.test.ts`, `test_scripts.py` |
 | [x] | 314.5 The team's alert only after half a day of waiting, or when it can't be queued; the admin's build queue says how many times GitHub had none | `phase314-mac-wait.test.ts` |
-| [ ] | 314.6 On a real run: an iPhone app GitHub had no Mac for comes back by itself and is built | after the merge |
+| [x] | 314.6 On a real run: an iPhone app GitHub had no Mac for comes back by itself and is built | 30 December: Bedo Pro, given up at 01:45, was queued again by itself at 03:45, got an `xcode-27` Mac at 03:54 and its upload to TestFlight ended at 04:13 (run 52673512770) |
 
 ## Phase 316: a short build history, and the files given on request
 
