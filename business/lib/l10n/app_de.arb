@@ -1825,5 +1825,12 @@
   "removePhoto": "Foto entfernen",
   "mainPhoto": "Hauptfoto",
   "makeMainPhoto": "Als Hauptfoto festlegen",
-  "manageText": "Inhalte deiner App hinzufügen, ändern und löschen, und ihre Einstellungen."
+  "manageText": "Inhalte deiner App hinzufügen, ändern und löschen, und ihre Einstellungen.",
+  "allSettings": "Alle Einstellungen",
+  "allSettingsText": "Alle Seiten deines Dashboards, hier in der App.",
+  "adminPages": "Die ganze Verwaltung",
+  "adminPagesText": "Kunden, Geld, Inhalte und Einstellungen, soweit deine Rolle es erlaubt.",
+  "viewOnly": "Nur ansehen",
+  "closePage": "Seite schließen",
+  "okAction": "OK"
 }

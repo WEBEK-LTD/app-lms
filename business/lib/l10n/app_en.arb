@@ -3682,6 +3682,13 @@
       }
     }
   },
+  "allSettings": "All settings",
+  "allSettingsText": "Every page of your dashboard, here in the app.",
+  "adminPages": "The whole admin",
+  "adminPagesText": "Clients, money, content and settings, as your role allows.",
+  "viewOnly": "View only",
+  "closePage": "Close the page",
+  "okAction": "OK",
   "manageText": "Add, change and delete what your app shows, and its settings.",
   "manageTitle": "Manage",
   "manageEmpty": "There is nothing to manage here yet.",

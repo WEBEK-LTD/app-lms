@@ -1825,5 +1825,12 @@
   "removePhoto": "사진 제거",
   "mainPhoto": "대표 사진",
   "makeMainPhoto": "대표 사진으로 지정",
-  "manageText": "앱 내용을 추가, 수정, 삭제하고 설정하세요."
+  "manageText": "앱 내용을 추가, 수정, 삭제하고 설정하세요.",
+  "allSettings": "모든 설정",
+  "allSettingsText": "대시보드의 모든 페이지를 앱에서.",
+  "adminPages": "전체 관리자",
+  "adminPagesText": "역할에 따라 고객, 결제, 콘텐츠, 설정을 관리합니다.",
+  "viewOnly": "보기 전용",
+  "closePage": "페이지 닫기",
+  "okAction": "확인"
 }

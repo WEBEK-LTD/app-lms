@@ -342,6 +342,41 @@ mixin _FakeContent implements OwnerApi {
     return id;
   }
 
+  /// The pages opened, by their address.
+  final openedPages = <String>[];
+
+  @override
+  Future<List<WebPageGroup>> webPages(String appId) async {
+    await _call('webPages');
+    return const [
+      WebPageGroup(null, [
+        WebPageLink(label: 'Setup', path: '/dashboard/setup', icon: 'tune'),
+        WebPageLink(
+          label: 'Languages',
+          path: '/dashboard/languages',
+          icon: 'language',
+        ),
+      ]),
+      WebPageGroup('Publish', [
+        WebPageLink(
+          label: 'Publishing',
+          path: '/dashboard/publishing',
+          icon: 'publish',
+        ),
+      ]),
+    ];
+  }
+
+  @override
+  Future<WebPageTicket> openWebPage(String appId, String path) async {
+    await _call('openWebPage');
+    openedPages.add(path);
+    return WebPageTicket(
+      'https://yallapp.com.tr/api/in-app/open',
+      'ticket-${openedPages.length}',
+    );
+  }
+
   AppSummary _contentApp(
     String id,
     String name,

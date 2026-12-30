@@ -2,6 +2,7 @@ import 'api_exception.dart';
 import 'models.dart';
 import 'staff_api.dart';
 import 'staff_models.dart';
+import 'web_page_models.dart';
 
 /// 301 The team's side in memory: the demo (`YB_DEMO=true`, signing in as
 /// [demoEmail]) and the widget tests. Every name in it is made up.
@@ -760,6 +761,50 @@ class FakeStaffApi implements StaffApi {
       for (final b in buildList)
         if (status == null || b.status == status) b,
     ];
+  }
+
+  /// The admin's pages opened, by their address.
+  final openedPages = <String>[];
+
+  @override
+  Future<List<WebPageGroup>> adminPages() async {
+    await _call('adminPages');
+    final may = _permissions[role] ?? const [];
+    return [
+      WebPageGroup('Clients and apps', [
+        WebPageLink(
+          label: 'Clients',
+          path: '/admin/clients',
+          icon: 'groups',
+          readOnly: !may.contains('clients.edit'),
+        ),
+        WebPageLink(
+          label: 'Publishing',
+          path: '/admin/publishing',
+          icon: 'publish',
+          count: 2,
+          readOnly: !may.contains('publishing.manage'),
+        ),
+      ]),
+      WebPageGroup('Settings', [
+        WebPageLink(
+          label: 'Payments',
+          path: '/admin/settings/payments',
+          icon: 'credit_card',
+          readOnly: role != 'owner',
+        ),
+      ]),
+    ];
+  }
+
+  @override
+  Future<WebPageTicket> openAdminPage(String path) async {
+    await _call('openAdminPage');
+    openedPages.add(path);
+    return WebPageTicket(
+      'https://yallapp.com.tr/api/in-app/open',
+      'ticket-${openedPages.length}',
+    );
   }
 
   @override

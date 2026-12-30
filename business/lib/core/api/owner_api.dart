@@ -5,6 +5,7 @@ import 'content_models.dart';
 import 'models.dart';
 import 'shop_models.dart';
 import 'staff_models.dart';
+import 'web_page_models.dart';
 
 /// 59 Every call of the Owner API (docs/api/owner.yaml) that Yallapp
 /// Business makes. [HttpOwnerApi] talks to yallapp.com.tr; [FakeOwnerApi]
@@ -583,6 +584,10 @@ abstract class OwnerApi {
 
   /// Sends a photo for an entry; its ID goes with the form.
   Future<String> uploadContentPicture(String appId, Uint8List bytes);
+
+  /// 315 The dashboard's pages that open inside the app, and a ticket for one.
+  Future<List<WebPageGroup>> webPages(String appId);
+  Future<WebPageTicket> openWebPage(String appId, String path);
 
   // 125 A school's day.
   Future<SchoolToday> schoolToday(String appId);

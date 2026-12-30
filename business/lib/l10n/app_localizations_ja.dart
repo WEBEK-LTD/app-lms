@@ -5730,6 +5730,27 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get allSettings => 'すべての設定';
+
+  @override
+  String get allSettingsText => 'ダッシュボードのすべてのページをアプリで。';
+
+  @override
+  String get adminPages => '管理画面のすべて';
+
+  @override
+  String get adminPagesText => '役割に応じて、顧客・お金・コンテンツ・設定を管理します。';
+
+  @override
+  String get viewOnly => '閲覧のみ';
+
+  @override
+  String get closePage => 'ページを閉じる';
+
+  @override
+  String get okAction => 'OK';
+
+  @override
   String get manageText => 'アプリの内容の追加・変更・削除と設定。';
 
   @override

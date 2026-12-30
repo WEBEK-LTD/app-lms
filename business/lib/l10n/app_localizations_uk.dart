@@ -5862,6 +5862,28 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get allSettings => 'Усі налаштування';
+
+  @override
+  String get allSettingsText => 'Усі сторінки панелі — тут, у застосунку.';
+
+  @override
+  String get adminPages => 'Уся адмінпанель';
+
+  @override
+  String get adminPagesText =>
+      'Клієнти, гроші, вміст і налаштування — за вашою роллю.';
+
+  @override
+  String get viewOnly => 'Лише перегляд';
+
+  @override
+  String get closePage => 'Закрити сторінку';
+
+  @override
+  String get okAction => 'ОК';
+
+  @override
   String get manageText =>
       'Додавайте, змінюйте й видаляйте вміст застосунку та його налаштування.';
 

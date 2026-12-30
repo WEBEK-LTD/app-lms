@@ -64,6 +64,14 @@ class MoreScreen extends ConsumerWidget {
     );
 
     final tools = [
+      // 315 Every page of the dashboard, inside the app.
+      if (f.content)
+        tile(
+          AppIcons.chatSettings,
+          l10n.allSettings,
+          () => context.push(Paths.allSettings),
+          subtitle: l10n.allSettingsText,
+        ),
       // 315 Everything the app holds, when it isn't a tab.
       if (f.content && !inTabs.contains(Paths.manage))
         tile(

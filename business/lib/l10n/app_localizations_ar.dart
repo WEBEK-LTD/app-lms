@@ -5816,6 +5816,28 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get allSettings => 'كل الإعدادات';
+
+  @override
+  String get allSettingsText => 'كل صفحات لوحة التحكم، هنا في التطبيق.';
+
+  @override
+  String get adminPages => 'لوحة الإدارة كاملة';
+
+  @override
+  String get adminPagesText =>
+      'العملاء والأموال والمحتوى والإعدادات، حسب دورك.';
+
+  @override
+  String get viewOnly => 'للعرض فقط';
+
+  @override
+  String get closePage => 'إغلاق الصفحة';
+
+  @override
+  String get okAction => 'حسنًا';
+
+  @override
   String get manageText => 'أضف محتوى تطبيقك وعدّله واحذفه، واضبط إعداداته.';
 
   @override

@@ -1825,5 +1825,12 @@
   "removePhoto": "写真を外す",
   "mainPhoto": "メイン写真",
   "makeMainPhoto": "メイン写真にする",
-  "manageText": "アプリの内容の追加・変更・削除と設定。"
+  "manageText": "アプリの内容の追加・変更・削除と設定。",
+  "allSettings": "すべての設定",
+  "allSettingsText": "ダッシュボードのすべてのページをアプリで。",
+  "adminPages": "管理画面のすべて",
+  "adminPagesText": "役割に応じて、顧客・お金・コンテンツ・設定を管理します。",
+  "viewOnly": "閲覧のみ",
+  "closePage": "ページを閉じる",
+  "okAction": "OK"
 }

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'api/api_exception.dart';
 import 'api/models.dart';
 import 'api/staff_models.dart';
+import '../features/web/site_page_view.dart' show forgetSitePagesProvider;
 import 'providers.dart';
 import 'services/biometrics.dart';
 
@@ -374,6 +375,8 @@ class SessionController extends Notifier<SessionState> {
             lang: serverLanguage(ref.read(languageCodeProvider)),
           ),
     );
+    // 315 Nor the website's session in the app's own browser.
+    unawaited(ref.read(forgetSitePagesProvider)());
     await ref.read(tokenManagerProvider).clear();
     await ref.read(teamTokenManagerProvider).clear();
     await ref.read(settingsProvider).clearAccount();

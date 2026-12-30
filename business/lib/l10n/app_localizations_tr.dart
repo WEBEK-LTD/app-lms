@@ -5852,6 +5852,28 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get allSettings => 'Tüm ayarlar';
+
+  @override
+  String get allSettingsText => 'Panelinizin tüm sayfaları, burada uygulamada.';
+
+  @override
+  String get adminPages => 'Tüm yönetim paneli';
+
+  @override
+  String get adminPagesText =>
+      'Müşteriler, para, içerik ve ayarlar, rolünüzün izin verdiği kadar.';
+
+  @override
+  String get viewOnly => 'Yalnızca görüntüleme';
+
+  @override
+  String get closePage => 'Sayfayı kapat';
+
+  @override
+  String get okAction => 'Tamam';
+
+  @override
   String get manageText =>
       'Uygulamanızdakileri ekleyin, değiştirin, silin ve ayarlarını yapın.';
 

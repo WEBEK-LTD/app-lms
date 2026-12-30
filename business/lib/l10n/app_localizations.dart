@@ -10470,6 +10470,48 @@ abstract class AppLocalizations {
   /// **'Gift card message: {message}'**
   String orderTextCard(String message);
 
+  /// No description provided for @allSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'All settings'**
+  String get allSettings;
+
+  /// No description provided for @allSettingsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Every page of your dashboard, here in the app.'**
+  String get allSettingsText;
+
+  /// No description provided for @adminPages.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole admin'**
+  String get adminPages;
+
+  /// No description provided for @adminPagesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients, money, content and settings, as your role allows.'**
+  String get adminPagesText;
+
+  /// No description provided for @viewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'View only'**
+  String get viewOnly;
+
+  /// No description provided for @closePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the page'**
+  String get closePage;
+
+  /// No description provided for @okAction.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get okAction;
+
   /// No description provided for @manageText.
   ///
   /// In en, this message translates to:

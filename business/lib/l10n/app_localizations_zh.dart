@@ -5709,6 +5709,27 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get allSettings => '所有设置';
+
+  @override
+  String get allSettingsText => '控制台的所有页面，都在应用中。';
+
+  @override
+  String get adminPages => '完整管理后台';
+
+  @override
+  String get adminPagesText => '客户、资金、内容和设置，按您的角色显示。';
+
+  @override
+  String get viewOnly => '仅可查看';
+
+  @override
+  String get closePage => '关闭页面';
+
+  @override
+  String get okAction => '好';
+
+  @override
   String get manageText => '添加、修改和删除应用内容，并进行设置。';
 
   @override

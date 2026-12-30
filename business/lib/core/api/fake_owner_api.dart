@@ -11,6 +11,7 @@ import 'shop_models.dart';
 import 'owner_api.dart';
 import 'fake_staff_api.dart';
 import 'staff_models.dart';
+import 'web_page_models.dart';
 
 part 'fake_boutiques_api.dart';
 part 'fake_content_api.dart';

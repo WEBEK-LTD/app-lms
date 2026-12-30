@@ -5737,6 +5737,27 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get allSettings => '모든 설정';
+
+  @override
+  String get allSettingsText => '대시보드의 모든 페이지를 앱에서.';
+
+  @override
+  String get adminPages => '전체 관리자';
+
+  @override
+  String get adminPagesText => '역할에 따라 고객, 결제, 콘텐츠, 설정을 관리합니다.';
+
+  @override
+  String get viewOnly => '보기 전용';
+
+  @override
+  String get closePage => '페이지 닫기';
+
+  @override
+  String get okAction => '확인';
+
+  @override
   String get manageText => '앱 내용을 추가, 수정, 삭제하고 설정하세요.';
 
   @override

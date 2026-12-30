@@ -5834,6 +5834,28 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get allSettings => 'تمام ترتیبات';
+
+  @override
+  String get allSettingsText => 'آپ کے ڈیش بورڈ کے تمام صفحات، یہیں ایپ میں۔';
+
+  @override
+  String get adminPages => 'مکمل ایڈمن';
+
+  @override
+  String get adminPagesText =>
+      'گاہک، رقم، مواد اور ترتیبات، آپ کے کردار کے مطابق۔';
+
+  @override
+  String get viewOnly => 'صرف دیکھنا';
+
+  @override
+  String get closePage => 'صفحہ بند کریں';
+
+  @override
+  String get okAction => 'ٹھیک ہے';
+
+  @override
   String get manageText =>
       'ایپ کا مواد شامل کریں، بدلیں، حذف کریں اور ترتیبات کریں۔';
 

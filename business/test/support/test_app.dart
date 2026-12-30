@@ -28,6 +28,7 @@ import 'package:yallapp_business/features/launch/opening_screen.dart';
 import 'package:yallapp_business/features/media/uploads.dart';
 import 'package:yallapp_business/features/preview/preview_screen.dart';
 import 'package:yallapp_business/features/staff/mail_thread_screen.dart';
+import 'package:yallapp_business/features/web/site_page_view.dart';
 
 /// 59 Runs Yallapp Business on the fake API, with every phone service faked.
 class TestApp {
@@ -80,6 +81,9 @@ class TestApp {
   final picker = FakePicker();
   final scanner = FakeScanner();
   late ProviderContainer container;
+  SitePageEvents? siteEvents;
+  bool sitePageBack = false;
+  int siteForgotten = 0;
 
   static final session = Session(
     accessToken: 'access-0',
@@ -131,6 +135,13 @@ class TestApp {
     webPageProvider.overrideWithValue(
       (url) => Container(key: ValueKey('web:$url'), color: Colors.grey),
     ),
+    // 315 A page of the website: what it was given, and what it says.
+    sitePageProvider.overrideWithValue((ticket, events, onReady) {
+      siteEvents = events;
+      onReady(() async => sitePageBack);
+      return Container(key: ValueKey('site:${ticket.ticket}'));
+    }),
+    forgetSitePagesProvider.overrideWithValue(() async => siteForgotten += 1),
     deviceInfoProvider.overrideWithValue(
       () async => const DeviceInfo(
         name: 'Pixel 8',

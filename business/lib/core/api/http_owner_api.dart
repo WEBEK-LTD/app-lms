@@ -13,6 +13,7 @@ import 'models.dart';
 import 'owner_api.dart';
 import 'shop_models.dart';
 import 'staff_models.dart';
+import 'web_page_models.dart';
 
 const _publicKey = 'yb.public';
 const _retriedKey = 'yb.retried';
@@ -1518,6 +1519,16 @@ class HttpOwnerApi implements OwnerApi {
           'content': base64Encode(bytes),
         }),
         'id',
+      );
+
+  @override
+  Future<List<WebPageGroup>> webPages(String appId) async =>
+      WebPageGroup.listFrom(await _get('${_app(appId)}/pages'));
+
+  @override
+  Future<WebPageTicket> openWebPage(String appId, String path) async =>
+      WebPageTicket.fromJson(
+        await _post('${_app(appId)}/pages/open', {'path': path}),
       );
 
   // 125 A school's day.

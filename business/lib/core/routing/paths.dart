@@ -113,6 +113,13 @@ abstract final class Paths {
   static const quickActions = '/prime-actions';
   static const vip = '/vip';
 
+  /// 315 Every page of the dashboard, and one inside the app.
+  static const allSettings = '/all-settings';
+  static String sitePage(String path, String title) => Uri(
+    path: '/site-page',
+    queryParameters: {'path': path, 'title': title},
+  ).toString();
+
   // 315 The entries of a kind, one in full, its form (a new one without
   // [item]), and a page of settings. [parent]: the entry they belong to.
   static String contentList(String kind, {String? parent}) =>
@@ -161,6 +168,12 @@ abstract final class TeamPaths {
       '/yallapp/publishing/${Uri.encodeComponent(id)}';
   static const alerts = '/yallapp/alerts';
   static const calls = '/yallapp/calls';
+  // 315 Every page of the admin, and one inside the app.
+  static const pages = '/yallapp/pages';
+  static String page(String path, String title) => Uri(
+    path: '/yallapp/page',
+    queryParameters: {'path': path, 'title': title},
+  ).toString();
   static const reviews = '/yallapp/reviews';
 
   static const tabs = {home, mail, clients, work, more};

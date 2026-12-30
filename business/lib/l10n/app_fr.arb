@@ -1825,5 +1825,12 @@
   "removePhoto": "Retirer la photo",
   "mainPhoto": "Photo principale",
   "makeMainPhoto": "Définir comme photo principale",
-  "manageText": "Ajoutez, modifiez et supprimez le contenu de votre appli, et ses réglages."
+  "manageText": "Ajoutez, modifiez et supprimez le contenu de votre appli, et ses réglages.",
+  "allSettings": "Tous les réglages",
+  "allSettingsText": "Toutes les pages de votre tableau de bord, ici dans l'appli.",
+  "adminPages": "Toute l'administration",
+  "adminPagesText": "Clients, argent, contenu et réglages, selon votre rôle.",
+  "viewOnly": "Lecture seule",
+  "closePage": "Fermer la page",
+  "okAction": "OK"
 }

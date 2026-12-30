@@ -5875,6 +5875,29 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get allSettings => 'Todos los ajustes';
+
+  @override
+  String get allSettingsText =>
+      'Todas las páginas de tu panel, aquí en la app.';
+
+  @override
+  String get adminPages => 'Toda la administración';
+
+  @override
+  String get adminPagesText =>
+      'Clientes, dinero, contenido y ajustes, según tu rol.';
+
+  @override
+  String get viewOnly => 'Solo ver';
+
+  @override
+  String get closePage => 'Cerrar la página';
+
+  @override
+  String get okAction => 'Aceptar';
+
+  @override
   String get manageText =>
       'Añade, cambia y elimina lo que muestra tu app, y sus ajustes.';
 

@@ -5836,6 +5836,28 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get allSettings => 'सभी सेटिंग';
+
+  @override
+  String get allSettingsText => 'आपके डैशबोर्ड के सभी पेज, यहीं ऐप में।';
+
+  @override
+  String get adminPages => 'पूरा एडमिन';
+
+  @override
+  String get adminPagesText =>
+      'ग्राहक, पैसा, सामग्री और सेटिंग, आपकी भूमिका के अनुसार।';
+
+  @override
+  String get viewOnly => 'केवल देखना';
+
+  @override
+  String get closePage => 'पेज बंद करें';
+
+  @override
+  String get okAction => 'ठीक है';
+
+  @override
   String get manageText =>
       'ऐप की सामग्री जोड़ें, बदलें, हटाएँ और उसकी सेटिंग करें।';
 

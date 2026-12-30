@@ -5872,6 +5872,29 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get allSettings => 'Alle Einstellungen';
+
+  @override
+  String get allSettingsText =>
+      'Alle Seiten deines Dashboards, hier in der App.';
+
+  @override
+  String get adminPages => 'Die ganze Verwaltung';
+
+  @override
+  String get adminPagesText =>
+      'Kunden, Geld, Inhalte und Einstellungen, soweit deine Rolle es erlaubt.';
+
+  @override
+  String get viewOnly => 'Nur ansehen';
+
+  @override
+  String get closePage => 'Seite schließen';
+
+  @override
+  String get okAction => 'OK';
+
+  @override
   String get manageText =>
       'Inhalte deiner App hinzufügen, ändern und löschen, und ihre Einstellungen.';
 

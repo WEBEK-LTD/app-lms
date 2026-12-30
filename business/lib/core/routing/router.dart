@@ -77,6 +77,8 @@ import '../../features/staff/staff_home_screen.dart';
 import '../../features/staff/staff_more_screen.dart';
 import '../../features/staff/staff_shell.dart';
 import '../../features/staff/staff_work.dart';
+import '../../features/web/site_page_screen.dart';
+import '../../features/web/site_pages_screen.dart';
 import '../../features/vip/vip_screen.dart';
 import '../api/models.dart';
 import '../session.dart';
@@ -510,6 +512,24 @@ final routerProvider = Provider<GoRouter>((ref) {
       full(Paths.primeReviews, (_) => const PrimeReviewsScreen()),
       full(Paths.quickActions, (_) => const QuickActionsScreen()),
       full(Paths.vip, (_) => const VipScreen()),
+      // 315 The website's own pages, inside the app.
+      full(Paths.allSettings, (_) => const SitePagesScreen()),
+      full(
+        '/site-page',
+        (s) => SitePageScreen(
+          path: s.uri.queryParameters['path'] ?? '',
+          title: s.uri.queryParameters['title'],
+        ),
+      ),
+      full(TeamPaths.pages, (_) => const SitePagesScreen(team: true)),
+      full(
+        '/yallapp/page',
+        (s) => SitePageScreen(
+          path: s.uri.queryParameters['path'] ?? '',
+          title: s.uri.queryParameters['title'],
+          team: true,
+        ),
+      ),
       // 315 Everything the app holds.
       full(
         '/content/:kind',

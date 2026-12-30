@@ -5888,6 +5888,29 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get allSettings => 'Tous les réglages';
+
+  @override
+  String get allSettingsText =>
+      'Toutes les pages de votre tableau de bord, ici dans l\'appli.';
+
+  @override
+  String get adminPages => 'Toute l\'administration';
+
+  @override
+  String get adminPagesText =>
+      'Clients, argent, contenu et réglages, selon votre rôle.';
+
+  @override
+  String get viewOnly => 'Lecture seule';
+
+  @override
+  String get closePage => 'Fermer la page';
+
+  @override
+  String get okAction => 'OK';
+
+  @override
   String get manageText =>
       'Ajoutez, modifiez et supprimez le contenu de votre appli, et ses réglages.';
 

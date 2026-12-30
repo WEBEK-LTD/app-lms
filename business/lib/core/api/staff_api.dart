@@ -4,6 +4,7 @@ import 'http_owner_api.dart';
 import 'json.dart';
 import 'models.dart';
 import 'staff_models.dart';
+import 'web_page_models.dart';
 
 /// 301 The team's side of the Owner API (`/staff/…`).
 abstract class StaffApi {
@@ -48,6 +49,10 @@ abstract class StaffApi {
   });
   Future<List<StaffReview>> reviews();
   Future<List<StaffReview>> hideReview(String id, {required bool hidden});
+
+  /// 315 Every page of the admin, and a ticket that opens one in the app.
+  Future<List<WebPageGroup>> adminPages();
+  Future<WebPageTicket> openAdminPage(String path);
 
   Future<Mailboxes> mailboxes();
   Future<ManagedMailboxes> managedMailboxes();
@@ -103,6 +108,16 @@ class HttpStaffApi implements StaffApi {
   HttpStaffApi(this._http);
 
   final HttpOwnerApi _http;
+
+  @override
+  Future<List<WebPageGroup>> adminPages() async =>
+      WebPageGroup.listFrom(await _ask('GET', 'pages'));
+
+  @override
+  Future<WebPageTicket> openAdminPage(String path) async =>
+      WebPageTicket.fromJson(
+        await _ask('POST', 'pages/open', body: {'path': path}),
+      );
 
   Future<Json> _ask(
     String method,

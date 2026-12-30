@@ -1825,5 +1825,12 @@
   "removePhoto": "Quitar la foto",
   "mainPhoto": "Foto principal",
   "makeMainPhoto": "Convertir en foto principal",
-  "manageText": "Añade, cambia y elimina lo que muestra tu app, y sus ajustes."
+  "manageText": "Añade, cambia y elimina lo que muestra tu app, y sus ajustes.",
+  "allSettings": "Todos los ajustes",
+  "allSettingsText": "Todas las páginas de tu panel, aquí en la app.",
+  "adminPages": "Toda la administración",
+  "adminPagesText": "Clientes, dinero, contenido y ajustes, según tu rol.",
+  "viewOnly": "Solo ver",
+  "closePage": "Cerrar la página",
+  "okAction": "Aceptar"
 }

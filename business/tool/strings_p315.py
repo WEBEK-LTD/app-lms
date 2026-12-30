@@ -1,6 +1,13 @@
 """315 Everything the app holds: its lists, an entry in full, forms and photos (features/content)."""
 
 S = [
+("allSettings", "All settings", "كل الإعدادات", "Tüm ayarlar"),
+("allSettingsText", "Every page of your dashboard, here in the app.", "كل صفحات لوحة التحكم، هنا في التطبيق.", "Panelinizin tüm sayfaları, burada uygulamada."),
+("adminPages", "The whole admin", "لوحة الإدارة كاملة", "Tüm yönetim paneli"),
+("adminPagesText", "Clients, money, content and settings, as your role allows.", "العملاء والأموال والمحتوى والإعدادات، حسب دورك.", "Müşteriler, para, içerik ve ayarlar, rolünüzün izin verdiği kadar."),
+("viewOnly", "View only", "للعرض فقط", "Yalnızca görüntüleme"),
+("closePage", "Close the page", "إغلاق الصفحة", "Sayfayı kapat"),
+("okAction", "OK", "حسنًا", "Tamam"),
 ("manageText", "Add, change and delete what your app shows, and its settings.", "أضف محتوى تطبيقك وعدّله واحذفه، واضبط إعداداته.", "Uygulamanızdakileri ekleyin, değiştirin, silin ve ayarlarını yapın."),
 ("manageTitle", "Manage", "الإدارة", "Yönet"),
 ("manageEmpty", "There is nothing to manage here yet.", "لا يوجد ما تديره هنا بعد.", "Burada henüz yönetilecek bir şey yok."),

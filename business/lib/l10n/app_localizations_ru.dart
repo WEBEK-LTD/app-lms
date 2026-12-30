@@ -5852,6 +5852,28 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get allSettings => 'Все настройки';
+
+  @override
+  String get allSettingsText => 'Все страницы панели — здесь, в приложении.';
+
+  @override
+  String get adminPages => 'Вся админка';
+
+  @override
+  String get adminPagesText =>
+      'Клиенты, деньги, контент и настройки — по вашей роли.';
+
+  @override
+  String get viewOnly => 'Только просмотр';
+
+  @override
+  String get closePage => 'Закрыть страницу';
+
+  @override
+  String get okAction => 'ОК';
+
+  @override
   String get manageText =>
       'Добавляйте, меняйте и удаляйте содержимое приложения и его настройки.';
 

@@ -1825,5 +1825,12 @@
   "removePhoto": "移除照片",
   "mainPhoto": "主图",
   "makeMainPhoto": "设为主图",
-  "manageText": "添加、修改和删除应用内容，并进行设置。"
+  "manageText": "添加、修改和删除应用内容，并进行设置。",
+  "allSettings": "所有设置",
+  "allSettingsText": "控制台的所有页面，都在应用中。",
+  "adminPages": "完整管理后台",
+  "adminPagesText": "客户、资金、内容和设置，按您的角色显示。",
+  "viewOnly": "仅可查看",
+  "closePage": "关闭页面",
+  "okAction": "好"
 }
