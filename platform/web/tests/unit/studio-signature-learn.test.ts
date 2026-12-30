@@ -53,7 +53,7 @@ function projectOf(id: string, lang: "en" | "ar" | "tr" = "en"): { app: App; lay
 describe("130.13–130.18 the Signature looks of Nakhla School, Rawaq Academy and Ufuq Academy", () => {
   it("has two looks for each, A and B (267 312 the school two more, C and D, after its main look A)", () => {
     for (const demo of MINE) {
-      const looks = demo === "school" ? (["a", "c", "d", "b"] as const) : (["a", "b"] as const);
+      const looks = demo === "school" ? (["d", "a", "c", "b"] as const) : (["a", "b"] as const);
       expect(signatureLooksOf(demo), demo).toEqual(looks);
       for (const look of looks) expect(idOf(signatureDesign(demo, look)!)).toBe(`${demo}_signature_${look}`);
     }

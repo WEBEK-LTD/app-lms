@@ -3,7 +3,7 @@ import { getImageProps } from "next/image";
 import Link from "next/link";
 import { demoLoop, type DemoLoop as DemoLoopFiles } from "@/lib/demo/loops";
 import { pickerPath } from "@/lib/demo/picker";
-import { isDemoItself, SHELF_GROUPS, templatePath, templateShelves, templateShot, type ShelfGroup, type StartTemplate, type TemplateShelf } from "@/lib/demo/start-templates";
+import { isDemoItself, isFirst, SHELF_GROUPS, templatePath, templateShelves, templateShot, type ShelfGroup, type StartTemplate, type TemplateShelf } from "@/lib/demo/start-templates";
 import { SHOP_SECTIONS, shopTypeOfDemo, type ShopSection } from "@/lib/studio/shop-types";
 import type { DashboardText } from "@/lib/dashboard-lang";
 import { DemoLoop } from "./demo-loop";
@@ -108,7 +108,7 @@ function Tile({ text, template, adding }: { text: DashboardText; template: Start
   const filmed = template.look ? template.look === "a" : own;
   return (
     <Link
-      href={own ? pickerPath({ demo: template.demo, adding }) : templatePath(template, { adding })}
+      href={isFirst(template) ? pickerPath({ demo: template.demo, adding }) : templatePath(template, { adding })}
       data-template={template.id}
       data-demo={own ? template.demo : undefined}
       className="group/tpl flex h-full flex-col items-center gap-2.5 rounded-[20px] no-underline"

@@ -235,7 +235,8 @@ describe("starting from a demo", () => {
     expect(startLooks("car_showroom")).toEqual([]);
     for (const id of LOOKED) {
       expect(startLooks(id)).toEqual(signatureLooksOf(id));
-      expect(startLooks(id)[0]).toBe(mainLookOf(id));
+      // 312 The school's model is offered first; its demo stays look A.
+      expect(startLooks(id)[0]).toBe(id === "school" ? "d" : mainLookOf(id));
       expect(startLooks(id)).toEqual(expect.arrayContaining(["a", "b"]));
       expect(lookShotName(id, "b")).toBe(`${slugOf(id)}-sig-b-home`);
       expect(lookShotName(id, "a", true)).toBe(`${slugOf(id)}-sig-a-home-dark`);
@@ -274,9 +275,9 @@ describe("starting from a demo", () => {
     for (const p of headed) expect(p.studio!.header!.style, p.slug).toBeTruthy();
     expect(headed.filter((p) => p.studio!.header!.style === design.chrome.header).length).toBeGreaterThan(2);
     expect(app.design).toBe(`${id}_signature_b`);
-    // The main look (223 C where it has one, else A; or none chosen) is the demo itself.
+    // None chosen: the first look offered (223 the demo itself, C where it has one, else A; 312 the school's model).
     const a = await makeFromDemo(store, maker("Lale"), { demo: id, name: "Lale", colour: "#B4235A", logoAssetId: null, iconAssetId: null }, NOW);
-    expect((await store.getAppLayout(a.app.id))!.draft.tab_bar).toEqual(savedBar(signatureDesign(id, mainLookOf(id))!.bar));
+    expect((await store.getAppLayout(a.app.id))!.draft.tab_bar).toEqual(savedBar(signatureDesign(id, startLooks(id)[0])!.bar));
   });
 
   it("shortens the name under the icon", () => {

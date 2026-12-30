@@ -6371,3 +6371,4 @@ they are, and the demo stays look A.
 | [x] | 312.3 Nakhla School's look D, "The model" (`nakhla-model-signature.ts`, template `school_signature_d`), by day and in a deep petrol night | `signature-looks.test.ts`, `studio-signature-learn.test.ts`, `studio-designs.test.ts` |
 | [ ] | 312.4 Tried on a real mid-range Android phone: the bus's movement and the first opening | |
 | [ ] | 312.5 Reaches the schools' apps with the next `CLIENT_APP_RELEASE`, when the owner says; an app before it leaves the new parts out | the owner |
+| [x] | 312.6 Shown first wherever the school's looks are listed (/start, Studio, the market, the school's story page), every look before it kept; the demo app stays look A (the owner, 30 December: "دا هيبقا الي بيتعرض الاول اه بس التاني يفضل موجود بردو") | `phase223-look-order.test.ts`, `signature-looks.test.ts`, `start-picker.test.ts` |

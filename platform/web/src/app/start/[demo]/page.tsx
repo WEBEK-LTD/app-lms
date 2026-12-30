@@ -16,7 +16,7 @@ import { DEMO_SIGN_IN, demoKind, type DemoId } from "@/lib/demo/constants";
 import { DEMO_BRANDS } from "@/lib/demo/content";
 import { liveLanguage } from "@/lib/demo/loops";
 import { demoFacts, demoOfSlug, pickerPath, productOf, sameBusiness, slugOf } from "@/lib/demo/picker";
-import { isDemoItself, startTemplateOf, startTemplates, templateNightShot, templatePages, templatePath, templateScreens, templateShot, type StartTemplate } from "@/lib/demo/start-templates";
+import { isDemoItself, isFirst, startTemplateOf, startTemplates, templateNightShot, templatePages, templatePath, templateScreens, templateShot, type StartTemplate } from "@/lib/demo/start-templates";
 import { appUrl, signingSecret } from "@/lib/env";
 import { demoGuideFor, screenAltFor } from "@/lib/marketing-lang";
 import { createPreviewToken, previewAppPath, previewKey } from "@/lib/preview/token";
@@ -228,7 +228,7 @@ function TemplateChooser({ text, demo, chosen, adding }: { text: DashboardText; 
                   {inner}
                 </div>
               ) : (
-                <Link href={isDemoItself(template) ? pickerPath({ demo, adding }) : templatePath(template, { adding })} scroll={false} className={box} style={{ background: "var(--pk-surface)", outline: "1px solid var(--pk-line)" }}>
+                <Link href={isFirst(template) ? pickerPath({ demo, adding }) : templatePath(template, { adding })} scroll={false} className={box} style={{ background: "var(--pk-surface)", outline: "1px solid var(--pk-line)" }}>
                   {inner}
                 </Link>
               )}

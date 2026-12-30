@@ -2,6 +2,7 @@ import type { AppScreen } from "../marketing";
 import { projectTemplatePicture } from "../studio/project-templates";
 import { TEMPLATES, type TemplateInfo } from "../studio/sections";
 import { SECTION_DEMOS, SHOP_SECTIONS, SHOP_TYPES, shopTypeOfDemo } from "../studio/shop-types";
+import { mainLookOf } from "../studio/demo-designs";
 import type { SignatureLook } from "../studio/demo-designs/signature";
 import { demoKind, isStudioDemo, PREMIUM_ACADEMY_TEMPLATE, STUDIO_DEMO_TYPES, type DemoId, type StudioDemoId } from "./constants";
 import { demoPageCount, lookColour, lookShotName, pickerPath, pickerSections, startLooks, studioDemoTemplate } from "./picker";
@@ -51,7 +52,7 @@ function byDemo(): ReadonlyMap<StudioDemoId, readonly StartTemplate[]> {
     const demo = offeredOnStart(t) ? demoOf(t) : null;
     if (demo) map.get(demo)!.push({ id: t.id, demo, look: t.look ?? null });
   }
-  // The demo itself first (its main look; the showroom's own, Majd), the others in Studio's order.
+  // The demo itself first (its main look; the showroom's own, Majd; 312 the school's model before it), the others in Studio's order.
   for (const [demo, list] of map) {
     const own = studioDemoTemplate(demo, startLooks(demo)[0]).id;
     list.sort((a, b) => Number(b.id === own) - Number(a.id === own));
@@ -73,6 +74,12 @@ export function startTemplateOf(id: DemoId, asked: { look?: unknown; template?: 
 
 /** Whether it is the demo itself: what the demo app (its live preview, its screens) shows. */
 export function isDemoItself(t: StartTemplate): boolean {
+  // 312 A look, when it is the demo's main one: the school's list opens with a newer look, the demo app stays look A.
+  return t.look ? t.look === mainLookOf(t.demo) : isFirst(t);
+}
+
+/** 312 Whether it is the one its demo's page opens with, so its address needs no name. */
+export function isFirst(t: StartTemplate): boolean {
   return startTemplates(t.demo)[0]?.id === t.id;
 }
 

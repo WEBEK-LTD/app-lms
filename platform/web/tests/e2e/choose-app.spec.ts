@@ -381,8 +381,8 @@ test("in Arabic and dark, Studio's New project opens the same page with Studio c
 // 130 The Studio demos' Signature looks, 295 each a template on /start.
 test("Masar Rides started in its look B is the horizon", async () => {
   await own.goto("/start?new=1&for=studio");
-  // 267 The school has a third look, The crest, between its A and B; 312 a fourth, The model, after it.
-  expect(await own.locator('[data-shelf="school"] a[data-template]').evaluateAll((links) => links.map((a) => a.getAttribute("data-template")))).toEqual(["school_signature_a", "school_signature_c", "school_signature_d", "school_signature_b"]);
+  // 267 The school has a third look, The crest, between its A and B; 312 a fourth, The model, before them all.
+  expect(await own.locator('[data-shelf="school"] a[data-template]').evaluateAll((links) => links.map((a) => a.getAttribute("data-template")))).toEqual(["school_signature_d", "school_signature_a", "school_signature_c", "school_signature_b"]);
   await expect(own.locator('[data-shelf="school"]')).toContainText("3 templates");
   // A look opens its demo's page with it chosen; the demo itself, the page as it is.
   await expect(own.locator('a[data-template="rides_signature_b"]')).toHaveAttribute("href", "/start/rides?new=1&look=b");
