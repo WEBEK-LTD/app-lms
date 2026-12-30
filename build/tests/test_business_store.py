@@ -129,6 +129,26 @@ class AssembleTest(unittest.TestCase):
             with Image.open(out / "ar" / "images" / "phoneScreenshots" / "1_ar.png") as image:
                 self.assertEqual("RGB", image.mode)  # no alpha
 
+    def test_the_watchs_pictures_alone_and_with_the_phones(self):
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(0, store.main(["wear", str(Path(tmp) / "wear")]))
+            self.shots(Path(tmp) / "shots")
+            store.cmd_play(Path(tmp) / "play", Path(tmp) / "shots")
+            for _, play, _ in store.LANGUAGES:
+                # Nothing of the phone's in the watch's own folder: supply would replace it.
+                self.assertEqual(["wearScreenshots"], [p.name for p in (Path(tmp) / "wear" / play / "images").iterdir()])
+                for out in ("wear", "play"):
+                    shots = list((Path(tmp) / out / play / "images" / "wearScreenshots").iterdir())
+                    self.assertGreaterEqual(len(shots), 1)
+                    for shot in shots:
+                        with Image.open(shot) as image:
+                            # Google Play: square, 384 at least, no transparency.
+                            self.assertEqual("RGB", image.mode)
+                            self.assertEqual(image.size[0], image.size[1])
+                            self.assertGreaterEqual(image.size[0], 384)
+
     def test_play_takes_the_first_eight_in_their_order(self):
         from PIL import Image
 

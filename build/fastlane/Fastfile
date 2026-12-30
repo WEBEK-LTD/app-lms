@@ -96,9 +96,10 @@ platform :android do
   end
 
   # 315 Yallapp Business on Wear OS (business/wear): its App Bundle to the watch's own track of the
-  # same app. The listing is the phone's.
+  # same app. The listing is the phone's; with metadata (business_store.py wear's folder), its
+  # pictures of the watch too, and only those: the phone's stay.
   #
-  # options: aab, track (internal, alpha or beta), json_key (as business_play)
+  # options: aab, track (internal, alpha or beta), json_key (as business_play), metadata
   lane :business_play_wear do |options|
     upload_to_play_store(
       package_name: release_app(options)[:id],
@@ -109,7 +110,9 @@ platform :android do
       skip_upload_metadata: true,
       skip_upload_changelogs: true,
       skip_upload_images: true,
-      skip_upload_screenshots: true,
+      metadata_path: options[:metadata],
+      skip_upload_screenshots: options[:metadata].to_s.empty?,
+      sync_image_upload: true,
     )
   end
 
@@ -118,15 +121,18 @@ platform :android do
   # uploads nothing.
   #
   # options: json_key (as business_play), build (its number), summary (a file the result is added
-  #          to), app (as business_play)
+  #          to), app (as business_play), wear ("true": the Wear OS build of that number, on the
+  #          watch's own tracks; its number on Google Play is the phone's + 500000000,
+  #          business/wear/app/build.gradle.kts)
   lane :business_play_send do |options|
+    watch = options[:wear].to_s == "true"
     begin
       upload_to_play_store(
         package_name: release_app(options)[:id],
         json_key: options[:json_key],
-        track: "internal",
-        version_code: options[:build].to_i,
-        track_promote_to: "production",
+        track: watch ? "wear:internal" : "internal",
+        version_code: options[:build].to_i + (watch ? 500_000_000 : 0),
+        track_promote_to: watch ? "wear:production" : "production",
         track_promote_release_status: "completed",
         skip_upload_apk: true,
         skip_upload_aab: true,
