@@ -14642,6 +14642,17 @@ components:
                       hidden: { type: boolean }
                       title: { type: object, additionalProperties: { type: string, maxLength: 40 }, description: "Its name per language code; missing, the app's own." }
                       line: { type: object, additionalProperties: { type: string, maxLength: 80 }, description: "The line under it per language code; missing, none." }
+            shop:
+              type: object
+              description: |
+                313 The shop's screen and every product's card in a flower look: the photo
+                without its plain white backdrop on a petal (`petal`), on its flowers' own
+                colour (`tint`), on glass with an index of names beside the cards (`glass`)
+                or in an arch (`arch`). Missing, or in an app that doesn't know it, the
+                app's own shop.
+              required: [look]
+              properties:
+                look: { type: string, enum: [petal, tint, glass, arch] }
             language_switch: { type: boolean, description: "A language button on the sign-in screen and in the home's header (the flower shop's apps), when the app has more than one language; missing, none." }
             search:
               type: object
@@ -19372,7 +19383,7 @@ components:
         id: { type: string, maxLength: 64 }
         type:
           type: string
-          enum: [row, column, stack, grid, slider, spacer, accordion, tabs, text, image, button, icon, items, categories, video, form, map, ratings, search, divider, countdown, bullets, coupon, market, learning, live_status, school, photo_hero, map_header, tracking, greeting, stories, marquee, video_hero, parallax_banner, gallery, before_after, segments, testimonials, pricing, stats, progress, timeline, profile_card, bento, badge_text, cta_bar, flash_sale, size_chart, size_finder, swatches, quiz, delivery_slots, spec_table, compare, spec_filter, trade_in, pc_builder, boutiques, spin_wheel, live_shopping, look_scene, listing_filters, product_gallery, product_title, product_price, product_variants, product_quantity, product_buy, product_description, product_specs, product_reviews, product_related, product_delivery]
+          enum: [row, column, stack, grid, slider, spacer, accordion, tabs, text, image, button, icon, items, categories, video, form, map, ratings, search, divider, countdown, bullets, coupon, market, learning, live_status, school, photo_hero, map_header, tracking, greeting, stories, marquee, video_hero, parallax_banner, gallery, before_after, segments, testimonials, pricing, stats, progress, timeline, profile_card, bento, badge_text, cta_bar, flash_sale, size_chart, size_finder, swatches, quiz, delivery_slots, spec_table, compare, spec_filter, trade_in, pc_builder, boutiques, spin_wheel, live_shopping, look_scene, gift_sentence, listing_filters, product_gallery, product_title, product_price, product_variants, product_quantity, product_buy, product_description, product_specs, product_reviews, product_related, product_delivery]
           description: "289.15 A `spin_wheel` is the shop's spin wheel as a banner (its `text` the title; missing: the app's own), opening the wheel's screen: the app reads `GET /store/wheel` and hides it while the wheel isn't open; apps before it skip it. 289.17 A `live_shopping` is the shop's live shopping as a banner (its `text` the title; missing: the app's own): \"Live now\" while a live is on, else when the next one starts, opening the live's screen; the app reads `GET /store/lives` and hides it while there's none on or upcoming; apps before it skip it."
         name: { type: [string, 'null'], maxLength: 80, description: "The owner's name for it in the editor's layers; not shown in the app. 159 What a screen reader says for an element that opens something without words of its own (a round search or bag); without it, what it opens, in the app's language." }
         children:
@@ -19562,6 +19573,29 @@ components:
           properties:
             days: { type: integer, minimum: 3, maximum: 10, default: 5 }
             assembly: { type: boolean, default: false }
+        gift_sentence:
+          type: [object, 'null']
+          description: "313 For `gift_sentence`, in a store: which part of it. `sentence`: who the flowers are for, what they say (the occasions of `GET /store/gift-messages`, when the store's orders take a card), where (the cities of `StoreConfig.shipping`) and when (`StoreConfig.delivery_date`), each answer a ribbon that opens its question; `card`: the store's own words for the occasion, writing themselves on a card; `bar`: the answers in one line, opening the shop; `clock`: how long is left to order for today (`StoreConfig.delivery_date.same_day_cutoff`), nothing without one; `note`: the card small, at a bouquet's side. The answers are kept on the phone and fill in the checkout. `color` is its ink, `border_color` the ribbons' and buttons', `background` the bar's fill or the card's paper. Apps before it skip the element."
+          properties:
+            part: { type: string, enum: [sentence, card, bar, clock, note], default: sentence }
+        showcase:
+          type: [object, 'null']
+          description: "313 For `items` of products: shown off one at a time on a stage under a big word (`stage`; the word is the element's `title`), or each a petal of a flower to turn, in the colour of its own photo (`bloom`), the open product's `card` under it. `height`: how tall the stage, how wide the flower. `petals` false: none drifting over the stage. `accent`: the word's, the petals' and the pointer's colour (`dark_accent` in dark mode). Apps before it draw the list by its `layout`."
+          required: [style]
+          properties:
+            style: { type: string, enum: [stage, bloom] }
+            height: { type: number, minimum: 200, maximum: 640, default: 400 }
+            petals: { type: boolean, default: true }
+            button: { type: [string, 'null'], enum: [cart, open, null], description: "On the open product's card: Add to cart, or an arrow opening it; missing, Add to cart under the card where the store's cards carry one." }
+            facts: { type: boolean, default: false, description: "A line over its name: how many stems the name says and the price of each (`stage`), its colour (`bloom`)." }
+            accent: { type: [string, 'null'] }
+            dark_accent: { type: [string, 'null'] }
+        add_button:
+          type: [string, 'null']
+          enum: [compact, none, null]
+          description: "313 For an `items` list of products whose cards carry Add to cart: a round + beside each row in place of the wide button under it; `none`: no button. Apps before it keep the wide button."
+        cart_count: { type: boolean, default: false, description: "313 For `icon`: how many are in the cart in its place, once there are some." }
+        cutout: { type: boolean, default: false, description: "313 For `image`: the app takes a plain white backdrop away from the photo, so what is in it stands on the element's own `background`; a photo taken anywhere else fills its frame as before." }
         category_menu:
           type: [object, 'null']
           description: "208 For `categories` drawn as `rows`: `lead` a tall card of the main category first (its number, name, count and an arrow over its photo), the sub-categories' photos with their names under them; `label` the number, name and count over the row, \"All\" on its first card. `numbers` false: no 01, 02. `radius`: the cards' corners (0 to 40, 18)."
@@ -19619,10 +19653,13 @@ components:
             `look`, missing the first of each:
             `product_gallery` its photos (`pager` a full-bleed pager, `card`
             an inset card, `thumbs` the photo with its thumbnails under it,
-            `stacked` one under the other; `aspect_ratio` theirs, `radius`
+            `stacked` one under the other; 313 without the plain white
+            backdrop `petal` on a petal, `orbit` in circles and `glass` in a
+            glass frame with its stems, colour and today's delivery where
+            known, `arch` in an arch; `aspect_ratio` theirs, `radius`
             their corners, 0 to 40);
             `product_title` its name (`plain`, `rating` with its stars and
-            count);
+            count, 313 `accent` as `rating` with its last word in `accent`);
             `product_price` (`single` its price, `from` "From" the lowest of
             its variations', `sale` the sale price with the one before it
             struck through and the share off);
@@ -19633,7 +19670,8 @@ components:
             choice);
             `product_quantity` (`stepper` its word and − +, `pill`);
             `product_buy` Add to cart (`cart`; `buy_now` with Buy now beside
-            it, which adds and opens the cart; `price` the price beside it;
+            it, which adds and opens the cart; `price` the price beside it; 313
+            `bar` one capsule with the price and a +;
             `text` and `title` the two buttons' words; pinned at the bottom
             with `pin`; out of stock, Notify me where the shop offers it);
             `product_description` (`plain`, `accordion`);
@@ -19655,7 +19693,7 @@ components:
             product has nothing for it (no specs, no reviews, no related).
           properties:
             look: { type: string, enum: [pager, card, thumbs, stacked, plain, rating, single, from, sale, chips, swatches, grid, stepper, pill, cart, buy_now, price, accordion, table, list, dimensions, summary, bars, carousel, rows] }
-            related: { type: string, enum: [related, complete_look], default: related }
+            related: { type: string, enum: [related, complete_look, addons], default: related, description: "313 `addons`: the gift add-ons offered with it (`ProductDetail.addons`), ticked to go in the cart as lines linked to it; an app before it shows the related products." }
             rows: { type: integer, minimum: 1, maximum: 40 }
             accent: { type: [string, 'null'] }
             dark_accent: { type: [string, 'null'] }

@@ -23607,6 +23607,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your pay is counted by your company\'s rates, and your company pays it to you. The cash belongs to your company.'**
   String get roadPayNote;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Flowers for {name}'**
+  String giftSentenceName(String name);
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'to say {words}'**
+  String giftSentenceOccasion(String words);
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'in {city}'**
+  String giftSentenceCity(String city);
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'arriving {when}'**
+  String giftSentenceWhen(String when);
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'their name'**
+  String get giftSentenceNameHint;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'something kind'**
+  String get giftSentenceOccasionHint;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'their city'**
+  String get giftSentenceCityHint;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'on a day you pick'**
+  String get giftSentenceWhenHint;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Who are the flowers for?'**
+  String get giftSentenceNameTitle;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to say?'**
+  String get giftSentenceOccasionTitle;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are they going?'**
+  String get giftSentenceCityTitle;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'When should they arrive?'**
+  String get giftSentenceWhenTitle;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me the flowers'**
+  String get giftSentenceShow;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers fill in the checkout for you.'**
+  String get giftSentenceKept;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'I love you'**
+  String get giftPhraseLove;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'happy birthday'**
+  String get giftPhraseBirthday;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'happy anniversary'**
+  String get giftPhraseAnniversary;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'congratulations'**
+  String get giftPhraseCongratulations;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'welcome, little one'**
+  String get giftPhraseBaby;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'get well soon'**
+  String get giftPhraseGetWell;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'thank you'**
+  String get giftPhraseThanks;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m sorry'**
+  String get giftPhraseSorry;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m with you'**
+  String get giftPhraseSympathy;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'a blessed Eid'**
+  String get giftPhraseEid;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'happy Mother’s Day'**
+  String get giftPhraseMothers;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'A card for {name}'**
+  String giftCardWrites(String name);
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'someone you love'**
+  String get giftCardSomeone;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this card'**
+  String get giftCardUse;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Another line'**
+  String get giftCardAnother;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept for your checkout'**
+  String get giftCardKept;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the flower: every petal is a bouquet'**
+  String get showcaseTurnHint;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get flowerRed;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get flowerPink;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get flowerOrange;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get flowerYellow;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get flowerWhite;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple'**
+  String get flowerPurple;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get flowerBlue;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Order within {hours} h {minutes} min for delivery today'**
+  String giftClock(int hours, int minutes);
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stems'**
+  String flowerStems(int count);
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} a stem'**
+  String flowerEach(String price);
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'All bouquets'**
+  String get flowerShopTitle;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get flowerViewCards;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Index'**
+  String get flowerViewIndex;
 }
 
 class _AppLocalizationsDelegate

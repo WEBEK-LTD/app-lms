@@ -6078,6 +6078,11 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "عدد أعضاء المجموعة.",
     tr: "Bir grubun üye sayısı.",
   },
+  "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.": {
+    en: "The flower shop's looks: the gift sentence, the card that writes itself and the flower to turn.",
+    ar: "أشكال محل الورد: جملة الهدية، والكارت اللي بيتكتب لوحده، والوردة اللي بتتلف.",
+    tr: "Çiçekçinin görünümleri: hediye cümlesi, kendi kendine yazılan kart ve çevrilen çiçek.",
+  },
 };
 
 /** A developer's description without the app's code names: "… lib/core/x.dart uses it …", "(vertical_wording.dart)", a leading roadmap number. */

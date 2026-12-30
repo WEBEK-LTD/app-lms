@@ -1,3 +1,4 @@
+import type { FLORA_WORDS } from "./words/flora";
 import type { AppType, AppVertical } from "../data/types";
 import type { Action, ItemSource, LayoutBlock, StudioMarket, StudioNode, StudioPage } from "../pages/types";
 import type { StudioDemoId } from "../demo/constants";
@@ -56,6 +57,8 @@ import { ELECTRONICS_SECTIONS } from "./demo-designs/electronics-signature";
  */
 
 export type SectionWord =
+  // 313 The flower shop's looks C to F.
+  | keyof (typeof FLORA_WORDS)["en"]
   // 311 The seven store looks (./words/store-looks.ts).
   | keyof typeof import("./words/store-looks").STORE_LOOK_WORDS.en
   | "heroTitle"

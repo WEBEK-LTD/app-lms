@@ -88,7 +88,7 @@ export function demoScreens({ lang, brand }: DashboardText, id: DemoId): { src: 
 // ——— 130 The Studio demos' Signature looks, and 295 their other templates ———
 
 /** 223 Each look's label ("Look C"). */
-const LOOK_LABELS = { a: "start.lookA", b: "start.lookB", c: "start.lookC", d: "start.lookD" } as const satisfies Record<SignatureLook, DashKey>;
+const LOOK_LABELS = { a: "start.lookA", b: "start.lookB", c: "start.lookC", d: "start.lookD", e: "start.lookE", f: "start.lookF" } as const satisfies Record<SignatureLook, DashKey>;
 
 export interface TemplateWords {
   /** "Look C", when it is one of its demo's looks. */

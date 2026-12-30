@@ -20,13 +20,16 @@ import '../../../core/widgets/sale_widgets.dart';
 import '../../lms/courses/community_widgets.dart' show StarRow;
 import '../../lms/lesson/content/html_content.dart';
 import '../../store/data/cart_controller.dart';
+import '../../store/widgets/addon_widgets.dart';
 import '../../store/widgets/boutique_widgets.dart';
+import '../../store/widgets/flower_card.dart' show shopLookOf;
 import '../../store/widgets/group_widgets.dart';
 import '../../store/widgets/option_sheet.dart';
 import '../../store/widgets/product_details.dart';
 import '../../store/widgets/product_widgets.dart';
 import '../../store/widgets/quick_add.dart';
 import '../../store/widgets/shop_features.dart';
+import 'studio_flower_gallery.dart';
 import 'studio_page.dart' show StudioScope;
 import 'studio_size_chart.dart' show showSizeGuide;
 
@@ -60,6 +63,14 @@ class ProductPageController extends ChangeNotifier {
   final Map<String, String> chosen = {};
   int quantity = 1;
   int image = 0;
+
+  /// 313 The gift add-ons ticked, to go in the cart with it.
+  final Set<int> addons = {};
+
+  void tickAddon(int id, {required bool on}) {
+    on ? addons.add(id) : addons.remove(id);
+    notifyListeners();
+  }
 
   /// 208 Whether no variation with [value] for [slug] (and the other
   /// choices made) is left to buy.
@@ -176,6 +187,9 @@ bool studioProductShows(BuildContext context, WidgetRef ref, StudioNode node) {
           (product.reviewsPreview?.summary.ratingCount ?? 0) > 0 ||
           product.reviewsPreview?.mine != null ||
           (product.reviewsPreview?.canReview ?? false),
+    // 313 The gift add-ons offered with it.
+    StudioNodeType.productRelated when node.productPart.addons =>
+      AddonPicker.offered(product.addons).isNotEmpty,
     StudioNodeType.productRelated =>
       (node.productPart.completeLook ? product.completeLook : product.related)
           .isNotEmpty,
@@ -251,6 +265,7 @@ class StudioProductView extends ConsumerWidget {
           inks: inks,
           look: look,
           accent: own,
+          centred: node.textAlign == StudioTextAlign.center,
         );
         // 289.16 Its group deal under the price: the group price, the open
         // group's seats and time left, Join or Leave, Invite friends.
@@ -332,6 +347,16 @@ class StudioProductView extends ConsumerWidget {
           bars: look == 'bars',
           star: own,
         );
+      case StudioNodeType.productRelated when node.productPart.addons:
+        final checkout = ref.watch(appConfigProvider).screens?.checkout;
+        return AddonPicker(
+          tiles: look == 'grid',
+          addons: c.product.addons,
+          selected: c.addons,
+          look: checkout,
+          title: title.isEmpty ? null : title,
+          onChanged: (a, on) => c.tickAddon(a.id, on: on),
+        );
       case StudioNodeType.productRelated:
         return _Related(
           controller: c,
@@ -385,6 +410,9 @@ Widget _heading(String text, Color ink) => Semantics(
     style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: ink),
   ),
 );
+
+/// 313 The flower looks' frames, drawn by [FlowerGallery].
+const _flowerFrames = {'petal', 'orbit', 'glass', 'arch'};
 
 class _Gallery extends StatelessWidget {
   const _Gallery({
@@ -463,6 +491,16 @@ class _Gallery extends StatelessWidget {
       end: 14,
       child: WishlistHeart(productId: c.product.id, size: 22),
     );
+    if (_flowerFrames.contains(look)) {
+      return FlowerGallery(
+        key: ValueKey('product-gallery-$look'),
+        look: look,
+        controller: c,
+        accent: accent,
+        ratio: node.aspectRatio,
+        id: node.id,
+      );
+    }
     switch (look) {
       case 'stacked':
         return Column(
@@ -592,22 +630,45 @@ class _Title extends ConsumerWidget {
   /// 228.8 Its alignment (`StudioNode.text_align`): a polaroid's name centred.
   final TextAlign align;
 
+  /// 313 `accent`: a name of more than one word ends in the look's colour.
+  Text _words(String name, TextStyle style) {
+    const key = ValueKey('product-title');
+    final at = name.trim().lastIndexOf(' ');
+    if (look != 'accent' || star == null || at < 0) {
+      return Text(name, key: key, textAlign: align, style: style);
+    }
+    return Text.rich(
+      TextSpan(
+        text: name.trim().substring(0, at + 1),
+        children: [
+          TextSpan(
+            text: name.trim().substring(at + 1),
+            style: TextStyle(color: star),
+          ),
+        ],
+      ),
+      key: key,
+      textAlign: align,
+      style: style,
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final summary = controller.product.summary;
     final rated =
-        look == 'rating' && summary.rating != null && summary.ratingCount > 0;
+        (look == 'rating' || look == 'accent') &&
+        summary.rating != null &&
+        summary.ratingCount > 0;
     final reviews = ref.watch(appConfigProvider).store?.reviews ?? false;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Semantics(
           header: true,
-          child: Text(
+          child: _words(
             controller.product.name,
-            key: const ValueKey('product-title'),
-            textAlign: align,
-            style: TextStyle(
+            TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w800,
               height: 1.3,
@@ -652,7 +713,11 @@ class _Price extends StatelessWidget {
     required this.inks,
     required this.look,
     this.accent,
+    this.centred = false,
   });
+
+  /// 313 In the page's middle, under a centred name.
+  final bool centred;
 
   final ProductPageController controller;
   final TextStyle style;
@@ -687,6 +752,7 @@ class _Price extends StatelessWidget {
     final was = price.onSale ? price.shownRegular : null;
     return Wrap(
       key: const ValueKey('product-price'),
+      alignment: centred ? WrapAlignment.center : WrapAlignment.start,
       spacing: 10,
       runSpacing: 6,
       crossAxisAlignment: WrapCrossAlignment.center,
@@ -1040,6 +1106,46 @@ class _Buy extends ConsumerWidget {
     }
 
     final Widget action = switch (cta) {
+      // 313 One capsule: its words and the price, a + at its end.
+      ProductCta.addToCart when look == 'bar' => Material(
+        key: const ValueKey('product-buy-bar'),
+        color: accent,
+        shape: const StadiumBorder(),
+        child: InkWell(
+          key: const ValueKey('product-add-to-cart'),
+          customBorder: const StadiumBorder(),
+          onTap: () => addProductPageToCart(context, ref, c, lift: _lift(node)),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(22, 7, 7, 7),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '$cartWords · ${isolate(c.price.shown)}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: inkOn(accent),
+                    ),
+                  ),
+                ),
+                Container(
+                  width: 44,
+                  height: 44,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: inkOn(accent).withValues(alpha: 0.2),
+                    shape: BoxShape.circle,
+                  ),
+                  child: AppIcon(AppIcons.add, size: 22, color: inkOn(accent)),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
       ProductCta.addToCart => Row(
         children: [
           button(
@@ -1211,6 +1317,25 @@ Future<void> addProductPageToCart(
         maxQuantity: c.maxQuantity,
       ),
     );
+  }
+  // 313 The add-ons ticked go in as lines linked to it.
+  if (added && c.addons.isNotEmpty) {
+    for (final a in AddonPicker.offered(product.addons)) {
+      if (!c.addons.contains(a.id)) continue;
+      cart.toggleAddon(
+        CartItem(
+          productId: a.id,
+          quantity: 1,
+          name: a.name,
+          imageUrl: a.imageUrl,
+          price: a.sale?.shopNowFormatted ?? a.price.formatted,
+          shownPrice: a.sale?.nowFormatted ?? a.price.shown,
+          shownCurrency: a.price.display?.currency,
+        ),
+        product.id,
+        true,
+      );
+    }
   }
   if (!context.mounted) return;
   if (added && thenCart) {
@@ -1635,6 +1760,23 @@ class _Related extends ConsumerWidget {
                   children: [for (final s in items) card(s, width: width)],
                 );
               },
+            ),
+          )
+        else if (shopLookOf(ref) != null)
+          // 313 The flower looks' cards, each as tall as the tallest.
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            clipBehavior: Clip.none,
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final (i, s) in items.indexed) ...[
+                    if (i > 0) const SizedBox(width: 12),
+                    card(s, width: 164),
+                  ],
+                ],
+              ),
             ),
           )
         else

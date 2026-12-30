@@ -81,7 +81,7 @@ describe("130 the Signature looks: one registry, twenty looks", () => {
       expect(looks, demo).toEqual(expect.arrayContaining(["a", "b"]));
       // 267 Nakhla School's new look C after its look A, which stays the demo; 312 its look D before both.
       const order = SIGNATURE_LOOKS.filter((l) => looks.includes(l));
-      expect(looks, demo).toEqual(demo === "school" ? ["d", "a", ...order.filter((l) => l !== "a" && l !== "d")] : order);
+      expect(looks, demo).toEqual(demo === "school" ? ["d", "a", ...order.filter((l) => l !== "a" && l !== "d")] : demo === "flowers" ? ["a", ...order.filter((l) => l !== "a")] : order);
       if (looks.includes("c") || looks.includes("d")) expect(isStoreTemplateDemo(demo) || demo === "school", demo).toBe(true);
     }
     expect(LOOKS).toHaveLength(40 + LOOKED_DEMOS.reduce((n, d) => n + signatureLooksOf(d).length - 2, 0));
@@ -118,8 +118,8 @@ describe("130 the Signature looks: one registry, twenty looks", () => {
   it("makes every demo's main look the demo (223: C where it has one, else A): its home, bar, screens and chrome", () => {
     for (const demo of LOOKED_DEMOS) {
       const main = mainLookOf(demo);
-      // 267 Nakhla School's demo stays its look A beside its new look C.
-      expect(main).toBe(signatureLooksOf(demo).includes("c") && demo !== "school" ? "c" : "a");
+      // 267 Nakhla School's demo stays its look A beside its new look C; 313 Leqaa too, beside the flower shop's looks C to F.
+      expect(main).toBe(signatureLooksOf(demo).includes("c") && demo !== "school" && demo !== "flowers" ? "c" : "a");
       expect(DEMO_HOME_TEMPLATES[demo]).toBe(`${demo}_signature_${main}`);
       expect(mainTemplateOf(demo)).toBe(`${demo}_signature_${main}`);
       expect(studioDemoDesign(demo)).toEqual(signatureDesign(demo, main));

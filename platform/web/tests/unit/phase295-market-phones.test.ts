@@ -118,8 +118,9 @@ describe("295.9 the 68 templates' phones", () => {
           }
     }
     expect(wrong).toEqual([]);
-    expect(houseVersions()).toHaveLength(68 + LOOKS.length);
-    expect(drawn).toBeGreaterThan(68 * 11 * 6);
+    // 313 And the flower shop's four more.
+    expect(houseVersions()).toHaveLength(72 + LOOKS.length);
+    expect(drawn).toBeGreaterThan(72 * 11 * 6);
   }, 120_000);
 
   it("each shows its own demo's content, in the phone's language, and nothing is sent that no phone shows", () => {

@@ -63,6 +63,9 @@ import {
   STORE_LOOKS,
   STUDIO_BOUTIQUE_COUNT,
   STUDIO_BOUTIQUE_STYLES,
+  STUDIO_GIFT_SENTENCE_PARTS,
+  STUDIO_SHOWCASES,
+  STUDIO_SHOWCASE_BUTTONS,
 } from "@/lib/pages/types";
 // 174 The field is in the direction of the language being edited (Arabic right to left, whatever the dashboard's).
 import { isRtl } from "@/lib/i18n/locales";
@@ -937,6 +940,7 @@ function DesignTab(props: Props & { node: StudioNode }) {
       {/* 129.1 A photo growing slowly, again and again. */}
       {node.type === "photo_hero" || node.type === "image" || node.type === "video_hero" || node.type === "parallax_banner" ? <Check label={t("studio.pmKenBurnsLoop")} checked={Boolean(node.ken_burns)} onChange={(on) => onChange({ ken_burns: on || undefined })} /> : null}
       {/* 130.61 The photo in black and white. */}
+      {node.type === "image" ? <Check label={t("studio.cutout")} checked={Boolean(node.cutout)} onChange={(on) => onChange({ cutout: on || undefined })} /> : null}
       {node.type === "photo_hero" || node.type === "image" || node.type === "parallax_banner" ? <Check label={t("studio.toneMono")} checked={node.tone === "mono"} onChange={(on) => onChange({ tone: on ? "mono" : undefined })} /> : null}
       {node.type === "school" ? <SchoolControls node={node} onChange={onChange} /> : null}
       {/* 129.11–129.20 The premium elements, and (129.18) any layout's premium card style. */}
@@ -1000,6 +1004,15 @@ function DesignTab(props: Props & { node: StudioNode }) {
           <TextInApp value={node} field="text" lang={props.lang} defaultLang={props.defaultLang} languages={props.languages} appName={props.appName} />
           <span className="text-xs font-normal" style={{ color: "var(--sf-muted)" }}>
             {t("studio.liveShoppingHint")}
+          </span>
+        </div>
+      ) : null}
+      {/* 313 The gift sentence: which part of it; what it asks is set in Store › Delivery & offers. */}
+      {node.type === "gift_sentence" ? (
+        <div className="flex flex-col gap-2" data-gift-sentence-controls="">
+          <Segments label={t("studio.giftPart")} value={node.gift_sentence?.part ?? "sentence"} onChange={(part) => onChange({ gift_sentence: { part } })} options={STUDIO_GIFT_SENTENCE_PARTS.map((value) => ({ value, label: t(`studio.giftPart_${value}`) }))} />
+          <span className="text-xs font-normal" style={{ color: "var(--sf-muted)" }}>
+            {t("studio.giftPartHint")}
           </span>
         </div>
       ) : null}
@@ -1658,6 +1671,16 @@ function DataTab(props: Props & { node: StudioNode }) {
         {node.source === "products" ? (
           <>
             <Check label={t("studio.onlyOnSale")} checked={q.on_sale === true} onChange={(on) => onChange({ query: { ...q, on_sale: on || undefined } })} />
+            {/* 313 One at a time on a stage, or each a petal of a flower to turn. */}
+            <Segments
+              label={t("studio.showcase")}
+              value={node.showcase?.style ?? "none"}
+              onChange={(style) => onChange({ showcase: style === "none" ? undefined : { ...node.showcase, style } })}
+              options={(["none", ...STUDIO_SHOWCASES] as const).map((value) => ({ value, label: t(`studio.showcase_${value}`) }))}
+            />
+            {node.showcase ? <Segments label={t("studio.showcaseButton")} value={node.showcase.button ?? "none"} onChange={(b) => onChange({ showcase: { ...node.showcase!, button: b === "none" ? undefined : b } })} options={(["none", ...STUDIO_SHOWCASE_BUTTONS] as const).map((value) => ({ value, label: t(`studio.showcaseButton_${value}`) }))} /> : null}
+            {node.showcase ? <Check label={t("studio.showcaseFacts")} checked={node.showcase.facts === true} onChange={(on) => onChange({ showcase: { ...node.showcase!, facts: on || undefined } })} /> : null}
+            {node.showcase?.style === "stage" ? <Check label={t("studio.showcasePetals")} checked={node.showcase.petals !== false} onChange={(on) => onChange({ showcase: { ...node.showcase!, petals: on ? undefined : false } })} /> : null}
             <Check label={t("studio.recentOnly")} checked={node.recent === true} onChange={(recent) => onChange({ recent: recent || undefined })} />
             {node.recent ? (
               <span className="text-xs" style={{ color: "var(--sf-muted)" }}>

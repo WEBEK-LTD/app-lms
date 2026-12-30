@@ -12,6 +12,7 @@ import '../../../core/widgets/common.dart';
 import '../../../core/widgets/offer_widgets.dart';
 import '../../../core/widgets/sale_widgets.dart';
 import '../../../core/l10n/l10n.dart';
+import 'flower_card.dart';
 import 'quick_add.dart';
 import 'shop_features.dart';
 
@@ -145,6 +146,9 @@ String _a11y(ProductSummary product) => [
 double productCardTextHeight(BuildContext context, {bool twoPrices = false}) =>
     MediaQuery.textScalerOf(context).scale(twoPrices ? 152 : 136);
 
+/// What a product's card reads out.
+String productCardLabel(ProductSummary product) => _a11y(product);
+
 /// 161 Whether the cards show the price in the customer's currency with the
 /// shop's under it: a currency of their own allowed by the owner, not the
 /// shop's.
@@ -207,7 +211,24 @@ class ProductCard extends StatelessWidget {
   final bool plain;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Consumer(
+    builder: (context, ref, _) {
+      // 313 The flower looks' own card, on every list of products.
+      final look = shopLookOf(ref);
+      if (look == null) return _card(context);
+      final card = FlowerProductCard(
+        product: product,
+        look: look,
+        onTap: onTap,
+        label: _a11y(product),
+        quickAdd: quickAdd,
+        heart: heart,
+      );
+      return width == null ? card : SizedBox(width: width, child: card);
+    },
+  );
+
+  Widget _card(BuildContext context) {
     final p = context.palette;
     final picture = AppNetworkImage(
       url: product.imageUrl,

@@ -15671,4 +15671,180 @@ class OverlayLocalizations extends AppLocalizations {
 
   @override
   String get roadPayNote => overlay.text('roadPayNote') ?? base.roadPayNote;
+
+  @override
+  String giftSentenceName(String name) =>
+      overlay.format('giftSentenceName', {'name': name}) ??
+      base.giftSentenceName(name);
+
+  @override
+  String giftSentenceOccasion(String words) =>
+      overlay.format('giftSentenceOccasion', {'words': words}) ??
+      base.giftSentenceOccasion(words);
+
+  @override
+  String giftSentenceCity(String city) =>
+      overlay.format('giftSentenceCity', {'city': city}) ??
+      base.giftSentenceCity(city);
+
+  @override
+  String giftSentenceWhen(String when) =>
+      overlay.format('giftSentenceWhen', {'when': when}) ??
+      base.giftSentenceWhen(when);
+
+  @override
+  String get giftSentenceNameHint =>
+      overlay.text('giftSentenceNameHint') ?? base.giftSentenceNameHint;
+
+  @override
+  String get giftSentenceOccasionHint =>
+      overlay.text('giftSentenceOccasionHint') ?? base.giftSentenceOccasionHint;
+
+  @override
+  String get giftSentenceCityHint =>
+      overlay.text('giftSentenceCityHint') ?? base.giftSentenceCityHint;
+
+  @override
+  String get giftSentenceWhenHint =>
+      overlay.text('giftSentenceWhenHint') ?? base.giftSentenceWhenHint;
+
+  @override
+  String get giftSentenceNameTitle =>
+      overlay.text('giftSentenceNameTitle') ?? base.giftSentenceNameTitle;
+
+  @override
+  String get giftSentenceOccasionTitle =>
+      overlay.text('giftSentenceOccasionTitle') ??
+      base.giftSentenceOccasionTitle;
+
+  @override
+  String get giftSentenceCityTitle =>
+      overlay.text('giftSentenceCityTitle') ?? base.giftSentenceCityTitle;
+
+  @override
+  String get giftSentenceWhenTitle =>
+      overlay.text('giftSentenceWhenTitle') ?? base.giftSentenceWhenTitle;
+
+  @override
+  String get giftSentenceShow =>
+      overlay.text('giftSentenceShow') ?? base.giftSentenceShow;
+
+  @override
+  String get giftSentenceKept =>
+      overlay.text('giftSentenceKept') ?? base.giftSentenceKept;
+
+  @override
+  String get giftPhraseLove =>
+      overlay.text('giftPhraseLove') ?? base.giftPhraseLove;
+
+  @override
+  String get giftPhraseBirthday =>
+      overlay.text('giftPhraseBirthday') ?? base.giftPhraseBirthday;
+
+  @override
+  String get giftPhraseAnniversary =>
+      overlay.text('giftPhraseAnniversary') ?? base.giftPhraseAnniversary;
+
+  @override
+  String get giftPhraseCongratulations =>
+      overlay.text('giftPhraseCongratulations') ??
+      base.giftPhraseCongratulations;
+
+  @override
+  String get giftPhraseBaby =>
+      overlay.text('giftPhraseBaby') ?? base.giftPhraseBaby;
+
+  @override
+  String get giftPhraseGetWell =>
+      overlay.text('giftPhraseGetWell') ?? base.giftPhraseGetWell;
+
+  @override
+  String get giftPhraseThanks =>
+      overlay.text('giftPhraseThanks') ?? base.giftPhraseThanks;
+
+  @override
+  String get giftPhraseSorry =>
+      overlay.text('giftPhraseSorry') ?? base.giftPhraseSorry;
+
+  @override
+  String get giftPhraseSympathy =>
+      overlay.text('giftPhraseSympathy') ?? base.giftPhraseSympathy;
+
+  @override
+  String get giftPhraseEid =>
+      overlay.text('giftPhraseEid') ?? base.giftPhraseEid;
+
+  @override
+  String get giftPhraseMothers =>
+      overlay.text('giftPhraseMothers') ?? base.giftPhraseMothers;
+
+  @override
+  String giftCardWrites(String name) =>
+      overlay.format('giftCardWrites', {'name': name}) ??
+      base.giftCardWrites(name);
+
+  @override
+  String get giftCardSomeone =>
+      overlay.text('giftCardSomeone') ?? base.giftCardSomeone;
+
+  @override
+  String get giftCardUse => overlay.text('giftCardUse') ?? base.giftCardUse;
+
+  @override
+  String get giftCardAnother =>
+      overlay.text('giftCardAnother') ?? base.giftCardAnother;
+
+  @override
+  String get giftCardKept => overlay.text('giftCardKept') ?? base.giftCardKept;
+
+  @override
+  String get showcaseTurnHint =>
+      overlay.text('showcaseTurnHint') ?? base.showcaseTurnHint;
+
+  @override
+  String get flowerRed => overlay.text('flowerRed') ?? base.flowerRed;
+
+  @override
+  String get flowerPink => overlay.text('flowerPink') ?? base.flowerPink;
+
+  @override
+  String get flowerOrange => overlay.text('flowerOrange') ?? base.flowerOrange;
+
+  @override
+  String get flowerYellow => overlay.text('flowerYellow') ?? base.flowerYellow;
+
+  @override
+  String get flowerWhite => overlay.text('flowerWhite') ?? base.flowerWhite;
+
+  @override
+  String get flowerPurple => overlay.text('flowerPurple') ?? base.flowerPurple;
+
+  @override
+  String get flowerBlue => overlay.text('flowerBlue') ?? base.flowerBlue;
+
+  @override
+  String giftClock(int hours, int minutes) =>
+      overlay.format('giftClock', {'hours': hours, 'minutes': minutes}) ??
+      base.giftClock(hours, minutes);
+
+  @override
+  String flowerStems(int count) =>
+      overlay.format('flowerStems', {'count': count}) ??
+      base.flowerStems(count);
+
+  @override
+  String flowerEach(String price) =>
+      overlay.format('flowerEach', {'price': price}) ?? base.flowerEach(price);
+
+  @override
+  String get flowerShopTitle =>
+      overlay.text('flowerShopTitle') ?? base.flowerShopTitle;
+
+  @override
+  String get flowerViewCards =>
+      overlay.text('flowerViewCards') ?? base.flowerViewCards;
+
+  @override
+  String get flowerViewIndex =>
+      overlay.text('flowerViewIndex') ?? base.flowerViewIndex;
 }

@@ -43,6 +43,7 @@ import 'side_menu.dart';
 import '../../../core/widgets/sale_widgets.dart';
 import 'studio_coupon_looks.dart';
 import 'studio_flash_sale.dart';
+import 'studio_flower_cut.dart';
 import 'studio_covers.dart';
 import 'studio_live.dart';
 import 'studio_live_status.dart';
@@ -53,6 +54,7 @@ import 'studio_live_looks.dart';
 import 'looks/look_source.dart';
 import 'studio_before_after.dart';
 import 'studio_gallery.dart';
+import 'studio_gift_sentence.dart';
 import 'studio_marquee.dart';
 import 'studio_media_covers.dart';
 import 'studio_motion.dart';
@@ -65,10 +67,12 @@ import '../../../core/widgets/premium_chrome.dart';
 import 'premium/studio_premium_header.dart';
 import '../../../core/format/text_case.dart';
 import '../account/sign_out.dart' show AccountPageEnd;
+import '../../store/data/cart_controller.dart' show cartCountProvider;
 import '../../store/widgets/quick_add.dart';
 // 208 The category menu and the size chart.
 import 'studio_category_menu.dart';
 import 'studio_shop_helpers.dart';
+import 'studio_showcase.dart';
 import 'studio_size_chart.dart';
 // 228 The product page's elements.
 import 'studio_product.dart';
@@ -1405,7 +1409,7 @@ class StudioNodeView extends ConsumerWidget {
       StudioNodeType.school =>
         node.school != null && studioSchoolShows(node.school!, ref),
       StudioNodeType.items =>
-        node.card != null
+        node.card != null || node.showcase != null
             ? node.items.isNotEmpty
             : PageBlockView.shows(_itemsBlock(node), ref),
       // 208 The category menu: the shop's main categories, sent with it.
@@ -1424,6 +1428,8 @@ class StudioNodeView extends ConsumerWidget {
       StudioNodeType.quiz => StudioQuiz.shows(node),
       // 210 The shop's delivery days, when it has them on.
       StudioNodeType.deliverySlots => StudioDeliverySlotsView.shows(ref),
+      // 313 The gift sentence, its card and its bar, in a shop.
+      StudioNodeType.giftSentence => StudioGiftSentenceView.shows(node, ref),
       // 211 The tech elements, once they have something to show.
       StudioNodeType.specTable ||
       StudioNodeType.compare ||
@@ -1532,7 +1538,10 @@ class StudioNodeView extends ConsumerWidget {
         : _content(context, ref, color);
     // 129.16 / 129.20 A profile card and a call-to-action bar draw their own
     // space inside, background and button.
-    final own = premiumDrawsItself(node.type);
+    // 313 And the gift sentence.
+    final own =
+        premiumDrawsItself(node.type) ||
+        node.type == StudioNodeType.giftSentence;
     final padding = cover || own ? null : _insets(node.padding);
     if (padding != null) child = Padding(padding: padding, child: child);
     final border = parseHexColor(
@@ -1963,6 +1972,16 @@ class StudioNodeView extends ConsumerWidget {
         final url = entry != null && node.bind == StudioBind.image
             ? entry.imageUrl
             : node.imageUrl;
+        // 313 The bouquet without its plain backdrop, on the element's colour.
+        if (node.cutout) {
+          final flower = FlowerPicture(
+            url: url,
+            padding: const EdgeInsets.all(10),
+          );
+          return node.height?.fixed == null && node.aspectRatio == null
+              ? AspectRatio(aspectRatio: 1, child: flower)
+              : flower;
+        }
         // 129.1 Growing slowly in a slider's open slide (Ken Burns).
         // 130.61 In black and white with `tone` mono.
         final image = StudioKenBurns.wrap(
@@ -2005,6 +2024,22 @@ class StudioNodeView extends ConsumerWidget {
       case StudioNodeType.icon:
         // 128 Without its own colour, the colour of what holds it (the
         // dark ink of a white "Now" pill, by night too).
+        // 313 The cart's count in place of its bag, once it has some.
+        if (node.cartCount) {
+          final count = ref.watch(cartCountProvider);
+          if (count > 0) {
+            return Text(
+              count > 99 ? '99+' : '$count',
+              textScaler: TextScaler.noScaling,
+              style: TextStyle(
+                fontSize: node.iconSize * 0.8,
+                height: 1.2,
+                fontWeight: FontWeight.w700,
+                color: color ?? _StudioInk.of(context) ?? p.text,
+              ),
+            );
+          }
+        }
         final symbol = symbolByName(node.icon);
         final glyph = AppIcon(
           symbol,
@@ -2023,6 +2058,16 @@ class StudioNodeView extends ConsumerWidget {
         final entries = node.recent
             ? ref.watch(recentlyViewedProvider).take(30).toList()
             : node.items;
+        // 313 Shown off on a stage, or as a flower to turn.
+        if (node.showcase != null) {
+          return StudioShowcaseView(
+            node: node,
+            scope: scope,
+            title: node.title,
+            style: _textStyle(ref, color),
+            color: color,
+          );
+        }
         if (node.card == null) {
           final block = PageBlockView(
             block: _itemsBlock(node, entries),
@@ -2173,6 +2218,23 @@ class StudioNodeView extends ConsumerWidget {
             scope.dark
                 ? (node.darkBorderColor ?? node.borderColor)
                 : node.borderColor,
+          ),
+        );
+      case StudioNodeType.giftSentence:
+        // 313 Who the flowers are for, what they say, where and when.
+        return StudioGiftSentenceView(
+          node: node,
+          style: _textStyle(ref, color),
+          color: color,
+          accent: parseHexColor(
+            scope.dark
+                ? (node.darkBorderColor ?? node.borderColor)
+                : node.borderColor,
+          ),
+          surface: parseHexColor(
+            scope.dark
+                ? (node.darkBackground ?? node.background)
+                : node.background,
           ),
         );
       case StudioNodeType.specTable:
@@ -2952,10 +3014,20 @@ class _CustomCards extends ConsumerWidget {
     // 193 Leqaa's shops: Add to cart under each product's card.
     final quick = quickAddShown(ref);
     Widget withAdd(PageItem entry, {bool fill = false}) {
-      final id = quick && entry.source == ItemSource.products
+      final id = quick && !node.noAdd && entry.source == ItemSource.products
           ? int.tryParse(entry.id)
           : null;
       if (id == null) return cardOf(entry);
+      // 313 A round + beside the row.
+      if (node.compactAdd && node.layout == ItemsLayout.list) {
+        return Row(
+          children: [
+            Expanded(child: cardOf(entry)),
+            const SizedBox(width: 10),
+            QuickAddButton(productId: id, compact: true),
+          ],
+        );
+      }
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: fill ? MainAxisSize.max : MainAxisSize.min,
@@ -2971,6 +3043,8 @@ class _CustomCards extends ConsumerWidget {
     switch (node.layout) {
       case ItemsLayout.list:
         return Column(
+          // 313 Its own height, so one placed in a stack sits at its place.
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final (i, entry) in entries.indexed) ...[

@@ -39,7 +39,7 @@ export interface ElementInfo {
 
 /** 129 The ready looks the Premium group offers: the slider's (129.1) and a layout's card style (129.18). */
 /** 208 `category_menu`: the categories element drawn as the category menu (`rows`). */
-export type ElementPreset = "hero_slider" | "card_carousel" | "glass_card" | "category_menu";
+export type ElementPreset = "hero_slider" | "card_carousel" | "glass_card" | "category_menu" | "stage" | "bloom";
 
 /** 311 A look's living scene; in the list once the looks open. */
 export const LOOK_SCENE_ELEMENT: ElementInfo = { type: "look_scene", group: "premium", icon: "palette", keywords: "look scene living hero dye bath wardrobe kiosk pitch tailor house original clothes colours fashion", only: "store", shops: ["clothes", "kids_clothes"] };
@@ -126,6 +126,10 @@ export const ELEMENTS: readonly ElementInfo[] = [
   ...(STORE_LOOKS_OPEN ? [LOOK_SCENE_ELEMENT] : []),
   // 212 The listing filters, for every shop type: sizes, colours, price, brand.
   { type: "listing_filters", group: "premium", icon: "tune", keywords: "filter filters sizes colours colors price brand sort refine listing shop products", only: "store" },
+  // 313 The gift sentence, its card and its bar; and a shop's products shown off on a stage, or as a flower to turn.
+  { type: "gift_sentence", group: "premium", icon: "edit_note", keywords: "gift sentence flowers for name occasion city day ribbon recipient card message checkout send", only: "store" },
+  { type: "items", group: "premium", icon: "panorama", keywords: "stage showcase hero products bouquet spotlight petals big word", only: "store", preset: "stage" },
+  { type: "items", group: "premium", icon: "local_florist", keywords: "bloom flower wheel turn petals colour color products showcase", only: "store", preset: "bloom" },
   // 228 The product page's elements, each bound to the product the page is opened on.
   { type: "product_gallery", group: "product", icon: "photo_library", keywords: "product gallery photos images pager carousel thumbnails stacked", only: "store" },
   { type: "product_title", group: "product", icon: "title", keywords: "product name title heading rating stars", only: "store" },
@@ -226,6 +230,11 @@ export function newNode(
         shadow: "medium",
       };
     case "items":
+      if (options.preset === "stage" || options.preset === "bloom") {
+        // 313 The shop's best sellers shown off, each its name and price under it.
+        const part = (bind: "title" | "price", size: number): StudioNode => ({ id: (options.newId ?? newNodeId)(), type: "text", bind, text_align: "center", max_lines: 2, font: { size, weight: 700 } });
+        return { id, type, source: options.source ?? undefined, layout: "carousel", showcase: { style: options.preset }, query: { limit: options.preset === "bloom" ? 20 : 6, category_id: null, featured: false, sort: "popular", ids: [] }, margin: { top: 8, end: 16, bottom: 8, start: 16 }, card: { id: (options.newId ?? newNodeId)(), type: "column", gap: 4, children: [part("title", 19), part("price", 16)] } };
+      }
       return { id, type, source: options.source ?? undefined, layout: "grid", columns: 2, query: { limit: 4, category_id: null, featured: false, sort: "newest", ids: [] }, gap: 10, padding: { top: 6, end: 10, bottom: 6, start: 10 } };
     case "categories":
       // 208 The category menu: the shop's main categories as rows of cards.
@@ -293,6 +302,8 @@ export function newNode(
         margin: { top: 10, end: 16, bottom: 10, start: 16 },
       };
     // 210 The shop's next delivery days and times, on a card.
+    case "gift_sentence":
+      return { id, type, gift_sentence: { part: "sentence" }, font: { size: 32, weight: 700 }, margin: { top: 12, end: 18, bottom: 12, start: 18 } };
     case "delivery_slots":
       return { id, type, delivery_slots: { days: 5 }, radius: 18, padding: { top: 12, end: 12, bottom: 12, start: 12 }, margin: { top: 8, end: 16, bottom: 8, start: 16 } };
     // 228 The product page's elements: each starts in its first look, spaced as the app's product screen.

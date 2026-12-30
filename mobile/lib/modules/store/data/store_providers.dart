@@ -128,6 +128,38 @@ final cartDeliveryProvider =
       CartDeliveryController.new,
     );
 
+/// 313 Who the flowers are for and what they say, as answered in the gift
+/// sentence on a page (its city, day and time are [cartDeliveryProvider]'s):
+/// the checkout opens with them.
+typedef GiftIntent = ({String name, String? occasion, String? message});
+
+class GiftIntentController extends Notifier<GiftIntent> {
+  @override
+  GiftIntent build() => (name: '', occasion: null, message: null);
+
+  void name(String value) => state = (
+    name: value.trim(),
+    occasion: state.occasion,
+    message: state.message,
+  );
+
+  void occasion(String? id) =>
+      state = (name: state.name, occasion: id, message: state.message);
+
+  /// The card's words, chosen with the occasion they are for.
+  void message(String? text, {String? occasion}) => state = (
+    name: state.name,
+    occasion: occasion ?? state.occasion,
+    message: text,
+  );
+
+  void clear() => state = build();
+}
+
+final giftIntentProvider = NotifierProvider<GiftIntentController, GiftIntent>(
+  GiftIntentController.new,
+);
+
 /// The cart as the shop prices it now, with the customer's coupon (91.4 and
 /// points). Reloads when the cart, the coupon or the points choice changes;
 /// 131 and the delivery day, slot and place.

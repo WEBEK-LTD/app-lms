@@ -30,6 +30,8 @@ import { UFUQ_A, UFUQ_B } from "./ufuq-signature";
 import { ZAD_A, ZAD_B } from "./zad-signature";
 // 131.20 Leqaa, the flower shop: A rose hour, B botanical press.
 import { LEQAA_A, LEQAA_B } from "./leqaa-signature";
+// 313 The flower shop's looks C Ruban, D Majorelle, E Herbier and F Atelier.
+import { ATELIER_F, HERBIER_E, MAJORELLE_D, RUBAN_C } from "./flora-signature";
 // 208 Lujain, the clothes shop: A LUJAIN the boutique, B NOUN streetwear.
 import { LUJAIN_A, NOUN_B } from "./clothes-signature";
 // 223 Lujain's templates C (RUNWAY, its main one) and D (the outfit builder).
@@ -212,7 +214,8 @@ const SIGNATURE_DESIGNS: Record<StudioDemoId, Partial<Record<SignatureLook, Sign
   // 130.17 130.18 Ufuq Academy (the premium academy): A night cinema, B the gold ring.
   premium_academy: { a: UFUQ_A, b: UFUQ_B },
   // 131.20 Leqaa, the flower shop (a store): A rose hour, B botanical press.
-  flowers: { a: LEQAA_A, b: LEQAA_B },
+  // 313 C Ruban, D Majorelle, E Herbier, F Atelier: offered after the demo (look A, which stays its main look: KEPT_MAIN_LOOKS).
+  flowers: { c: RUBAN_C, d: MAJORELLE_D, e: HERBIER_E, f: ATELIER_F, a: LEQAA_A, b: LEQAA_B },
   // 208 Lujain, the clothes shop (a store): A the black and white boutique, B NOUN's streetwear.
   // 223 C RUNWAY, its main template (the demo), and D the outfit builder before them.
   clothes: { c: RUNWAY_C, d: OUTFIT_D, a: LUJAIN_A, b: NOUN_B },
@@ -258,9 +261,9 @@ export function signatureDesign(demo: StudioDemoId, look?: SignatureLook): Signa
  * 267 The demos whose main look stays the one it was when a look before it
  * in Studio's order was added (the owner, 14 December 2026): Nakhla
  * School's demo, its template and its pictures stay its look A beside its
- * new look C.
+ * new look C. 313 And Leqaa beside the flower shop's looks C to F.
  */
-const KEPT_MAIN_LOOKS: Partial<Record<StudioDemoId, SignatureLook>> = { school: "a" };
+const KEPT_MAIN_LOOKS: Partial<Record<StudioDemoId, SignatureLook>> = { school: "a", flowers: "a" };
 
 /**
  * 312 The look shown first everywhere looks are listed, where that isn't the
