@@ -53,11 +53,11 @@ describe("313 the flower shop's looks", () => {
 
   it("gives each its own element, face, bar and page of a product", () => {
     const has = (look: "c" | "d" | "e" | "f", test: (n: StudioNode) => boolean) => nodesOf(look).some(test);
-    for (const part of ["sentence", "card", "bar", "clock", "note"]) expect(has("c", (node) => node.type === "gift_sentence" && n.gift_sentence?.part === part), part).toBe(true);
+    for (const part of ["sentence", "card", "bar", "clock", "note"]) expect(has("c", (node) => node.type === "gift_sentence" && node.gift_sentence?.part === part), part).toBe(true);
     expect(has("d", (n) => n.showcase?.style === "stage" && Boolean(n.title))).toBe(true);
     expect(has("e", (n) => n.showcase?.style === "bloom")).toBe(true);
     for (const look of ["c", "d", "e", "f"] as const) {
-      expect(has(look, (node) => node.type === "product_related" && n.product_part?.related === "addons"), look).toBe(true);
+      expect(has(look, (node) => node.type === "product_related" && node.product_part?.related === "addons"), look).toBe(true);
       expect(has(look, (node) => node.type === "flash_sale"), look).toBe(true);
     }
     const looks = (["c", "d", "e", "f"] as const).map((l) => signatureDesign("flowers", l)!);
