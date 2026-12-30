@@ -1097,6 +1097,22 @@ function findPage(ctx: SectionContext): StudioPage {
   ]);
 }
 
+/** Majorelle's account, opened from the menu: its bar has no tab for it. Its Sign out as every demo's (lib/studio/demo-pages.ts `accountSignOut`). */
+const accountPage = (ctx: SectionContext) => ({
+  slug: "account",
+  title: "tabAccount" as SectionWord,
+  studio: {
+    body: {
+      id: idOf(ctx)(),
+      type: "column",
+      children: [
+        { id: idOf(ctx)(), type: "button", name: "Sign out", text: ctx.w("signOut"), action: { type: "sign_out" }, visibility: "signed_in", width: "fill", height: 48, radius: 14, border_color: "#B42318", dark_border_color: "#F0907F", border_width: 1.5, color: "#B42318", dark_color: "#F0907F", font: { size: 15, weight: 700 }, text_align: "center", margin: sides(16, 16, 16, 16) },
+      ],
+    },
+    screen: "account",
+  } satisfies StudioPage,
+});
+
 // ——— The four designs ———
 
 const checkout = (l: Flora, chips: CheckoutLook["chips"], radius: number): CheckoutLook => ({ look: "gift", mode: "gift", style: "steps", chips, surface: "plain", radius, accent: l.k.fill, dark_accent: l.k.darkFill });
@@ -1144,7 +1160,7 @@ export const MAJORELLE_D: SignatureDesign = {
   home: majorelleHome,
   over: floraOver(D, P("blush-bouquet")),
   tabs: majorelleTabs,
-  pages: (ctx) => [{ slug: FIND_PAGE, title: "flFind" as SectionWord, studio: findPage(ctx) }, productPage(ctx, D, { frame: "orbit" })],
+  pages: (ctx) => [{ slug: FIND_PAGE, title: "flFind" as SectionWord, studio: findPage(ctx) }, accountPage(ctx), productPage(ctx, D, { frame: "orbit" })],
   bar: signatureBar(D.k, { design: "minimal", background: D.k.surface, dark_background: D.k.darkSurface, labels: "always", radius: 32, margin: 16 }),
   look: pagesLook(D),
   chrome: { header: "glass", system: "glass" },

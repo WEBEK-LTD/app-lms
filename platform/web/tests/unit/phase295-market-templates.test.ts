@@ -112,7 +112,8 @@ const LOOKS: Record<string, string> = {
   travel: "3b17a60937ad4ba0",
   premium_academy: "4c8c5dc73fd819c5",
   // 299.8 flowers, crochet, furniture and computers: a Turkish line of each says "siz" as well; their versions are as they were.
-  flowers: "794812df7a666e17",
+  // 313 And four more flower looks, C to F; A and B, and every other listing, are as they were (compared with the code before).
+  flowers: "17e206b1844ff09a",
   clothes: "8923091b75b080e1",
   beauty: "e3e08fd791e75b43",
   kids: "a55db9f80b032589",
@@ -125,7 +126,7 @@ const LOOKS: Record<string, string> = {
   computers: "6acc6314d63cec48",
 };
 /** Their ids alone, in the market's order. */
-const LOOKS_ORDER = "2f79c2dc59a2f0bb";
+const LOOKS_ORDER = "9ae8350e4c13588f";
 
 describe("295.7 the looks' listings stay as they were", () => {
   it("each look's id, address, version, kinds and words, in the same order and before the templates of their own", () => {

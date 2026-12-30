@@ -631,17 +631,25 @@ class _Title extends ConsumerWidget {
   final TextAlign align;
 
   /// 313 `accent`: a name of more than one word ends in the look's colour.
-  TextSpan _words(String name) {
+  Text _words(String name, TextStyle style) {
+    const key = ValueKey('product-title');
     final at = name.trim().lastIndexOf(' ');
-    if (look != 'accent' || star == null || at < 0) return TextSpan(text: name);
-    return TextSpan(
-      text: name.trim().substring(0, at + 1),
-      children: [
-        TextSpan(
-          text: name.trim().substring(at + 1),
-          style: TextStyle(color: star),
-        ),
-      ],
+    if (look != 'accent' || star == null || at < 0) {
+      return Text(name, key: key, textAlign: align, style: style);
+    }
+    return Text.rich(
+      TextSpan(
+        text: name.trim().substring(0, at + 1),
+        children: [
+          TextSpan(
+            text: name.trim().substring(at + 1),
+            style: TextStyle(color: star),
+          ),
+        ],
+      ),
+      key: key,
+      textAlign: align,
+      style: style,
     );
   }
 
@@ -658,11 +666,9 @@ class _Title extends ConsumerWidget {
       children: [
         Semantics(
           header: true,
-          child: Text.rich(
-            _words(controller.product.name),
-            key: const ValueKey('product-title'),
-            textAlign: align,
-            style: TextStyle(
+          child: _words(
+            controller.product.name,
+            TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w800,
               height: 1.3,

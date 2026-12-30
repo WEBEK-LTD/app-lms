@@ -176,8 +176,8 @@
      "native_name": "Français",
      "direction": "ltr",
      "strings": {
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/fr?v=503932db73bb1776",
-      "version": "503932db73bb1776"
+      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/fr?v=057328f16a76868b",
+      "version": "057328f16a76868b"
      }
     },
     {
@@ -186,8 +186,8 @@
      "native_name": "Deutsch",
      "direction": "ltr",
      "strings": {
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/de?v=fcbe15c61413746f",
-      "version": "fcbe15c61413746f"
+      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/de?v=b01270be7455460e",
+      "version": "b01270be7455460e"
      }
     },
     {
@@ -196,8 +196,8 @@
      "native_name": "Español",
      "direction": "ltr",
      "strings": {
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/es?v=4528f5069d6f3330",
-      "version": "4528f5069d6f3330"
+      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/es?v=b516e4310d4e7e89",
+      "version": "b516e4310d4e7e89"
      }
     },
     {
@@ -206,8 +206,8 @@
      "native_name": "हिन्दी",
      "direction": "ltr",
      "strings": {
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/hi?v=6cbcc21d1d4ed316",
-      "version": "6cbcc21d1d4ed316"
+      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/hi?v=6c4f187ab3b42b32",
+      "version": "6c4f187ab3b42b32"
      }
     },
     {
@@ -216,8 +216,8 @@
      "native_name": "اردو",
      "direction": "rtl",
      "strings": {
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/ur?v=103a726fc283de30",
-      "version": "103a726fc283de30"
+      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/ur?v=389bc1095ade3a0c",
+      "version": "389bc1095ade3a0c"
      }
     },
     {
@@ -226,8 +226,8 @@
      "native_name": "Русский",
      "direction": "ltr",
      "strings": {
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/ru?v=f540c0de30519173",
-      "version": "f540c0de30519173"
+      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/ru?v=cd9acfe64d11b02f",
+      "version": "cd9acfe64d11b02f"
      }
     },
     {
@@ -236,8 +236,8 @@
      "native_name": "Українська",
      "direction": "ltr",
      "strings": {
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/uk?v=72d884a921192f3d",
-      "version": "72d884a921192f3d"
+      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/uk?v=64d970c39e3ece42",
+      "version": "64d970c39e3ece42"
      }
     },
     {
@@ -246,8 +246,8 @@
      "native_name": "中文",
      "direction": "ltr",
      "strings": {
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/zh?v=b389e09ca373ea8f",
-      "version": "b389e09ca373ea8f"
+      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/zh?v=2839c5247063bfa9",
+      "version": "2839c5247063bfa9"
      }
     },
     {
@@ -256,8 +256,8 @@
      "native_name": "한국어",
      "direction": "ltr",
      "strings": {
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/ko?v=9c0d9debdfafd445",
-      "version": "9c0d9debdfafd445"
+      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/ko?v=df9cbd2c719335e0",
+      "version": "df9cbd2c719335e0"
      }
     },
     {
@@ -266,8 +266,8 @@
      "native_name": "日本語",
      "direction": "ltr",
      "strings": {
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/ja?v=9a4d527ae9543d56",
-      "version": "9a4d527ae9543d56"
+      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/ja?v=283e9c309f099a84",
+      "version": "283e9c309f099a84"
      }
     }
    ]

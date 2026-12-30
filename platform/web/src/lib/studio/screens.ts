@@ -694,5 +694,7 @@ export function screensConfig(
   if (saved.search) screens.search = saved.search;
   // 131 The store checkout's look (131.25 its premium gift look too).
   if (saved.checkout) screens.checkout = saved.checkout;
+  // 313 The shop in a flower look.
+  if (saved.shop) screens.shop = saved.shop;
   return Object.keys(screens).length ? { screens } : {};
 }

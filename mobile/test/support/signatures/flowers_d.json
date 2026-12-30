@@ -1723,7 +1723,7 @@
     },
     "studio": {
      "body": {
-      "id": "sig-123",
+      "id": "sig-125",
       "type": "column",
       "children": []
      },
@@ -1774,7 +1774,7 @@
     },
     "studio": {
      "body": {
-      "id": "sig-124",
+      "id": "sig-126",
       "type": "column",
       "children": []
      },
@@ -1825,11 +1825,11 @@
     },
     "studio": {
      "body": {
-      "id": "sig-125",
+      "id": "sig-127",
       "type": "column",
       "children": [
        {
-        "id": "sig-126",
+        "id": "sig-128",
         "type": "row",
         "name": "Pick the delivery day and write the card below, then pay.",
         "gap": 12,
@@ -1851,7 +1851,7 @@
         "dark_background": "#2C1923",
         "children": [
          {
-          "id": "sig-127",
+          "id": "sig-129",
           "type": "icon",
           "icon": "redeem",
           "icon_size": 22,
@@ -1868,7 +1868,7 @@
           }
          },
          {
-          "id": "sig-128",
+          "id": "sig-130",
           "type": "text",
           "text": "Pick the delivery day and write the card below, then pay.",
           "font": {
@@ -1892,7 +1892,7 @@
         ]
        },
        {
-        "id": "sig-129",
+        "id": "sig-131",
         "type": "coupon",
         "name": "A code for your first bouquet",
         "code": "WELCOME",
@@ -2490,6 +2490,69 @@
     "blocks": []
    },
    {
+    "slug": "account",
+    "title": "Account",
+    "translations": {
+     "ar": {
+      "title": "حسابي"
+     },
+     "tr": {
+      "title": "Hesabım"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-111",
+      "type": "column",
+      "children": [
+       {
+        "id": "sig-112",
+        "type": "button",
+        "name": "Sign out",
+        "text": "Sign out",
+        "action": {
+         "type": "sign_out"
+        },
+        "visibility": "signed_in",
+        "width": "fill",
+        "height": 48,
+        "radius": 14,
+        "border_color": "#B42318",
+        "dark_border_color": "#F0907F",
+        "border_width": 1.5,
+        "color": "#B42318",
+        "dark_color": "#F0907F",
+        "font": {
+         "size": 15,
+         "weight": 700
+        },
+        "text_align": "center",
+        "margin": {
+         "top": 16,
+         "end": 16,
+         "bottom": 16,
+         "start": 16
+        },
+        "translations": {
+         "ar": {
+          "text": "تسجيل الخروج"
+         },
+         "tr": {
+          "text": "Çıkış yap"
+         }
+        }
+       }
+      ]
+     },
+     "screen": "account",
+     "background": "#FCF3F2",
+     "dark_background": "#1D0F17"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
     "slug": "product",
     "title": "Product page",
     "translations": {
@@ -2506,12 +2569,12 @@
      "show_tabs": false,
      "screen": "product",
      "body": {
-      "id": "sig-112",
+      "id": "sig-114",
       "type": "column",
       "gap": 0,
       "children": [
        {
-        "id": "sig-113",
+        "id": "sig-115",
         "type": "product_title",
         "font": {
          "family": "Readex Pro",
@@ -2534,7 +2597,7 @@
         "dark_color": "#FBEDF1"
        },
        {
-        "id": "sig-114",
+        "id": "sig-116",
         "type": "product_price",
         "font": {
          "size": 21,
@@ -2553,7 +2616,7 @@
         "dark_color": "#FBEDF1"
        },
        {
-        "id": "sig-115",
+        "id": "sig-117",
         "type": "product_gallery",
         "aspect_ratio": 1,
         "product_part": {
@@ -2569,7 +2632,7 @@
         }
        },
        {
-        "id": "sig-116",
+        "id": "sig-118",
         "type": "product_variants",
         "margin": {
          "top": 20,
@@ -2586,7 +2649,7 @@
         "dark_color": "#FBEDF1"
        },
        {
-        "id": "sig-117",
+        "id": "sig-119",
         "type": "product_delivery",
         "margin": {
          "top": 22,
@@ -2621,7 +2684,7 @@
         }
        },
        {
-        "id": "sig-118",
+        "id": "sig-120",
         "type": "product_related",
         "margin": {
          "top": 22,
@@ -2637,7 +2700,7 @@
         "dark_color": "#FBEDF1"
        },
        {
-        "id": "sig-119",
+        "id": "sig-121",
         "type": "product_description",
         "margin": {
          "top": 26,
@@ -2661,7 +2724,7 @@
         }
        },
        {
-        "id": "sig-120",
+        "id": "sig-122",
         "type": "product_reviews",
         "margin": {
          "top": 26,
@@ -2678,7 +2741,7 @@
         "dark_color": "#FBEDF1"
        },
        {
-        "id": "sig-121",
+        "id": "sig-123",
         "type": "product_related",
         "margin": {
          "top": 30,
@@ -2703,7 +2766,7 @@
         }
        },
        {
-        "id": "sig-122",
+        "id": "sig-124",
         "type": "product_buy",
         "pin": "bottom",
         "radius": 14,
@@ -2741,11 +2804,11 @@
     },
     "studio": {
      "body": {
-      "id": "sig-130",
+      "id": "sig-132",
       "type": "column",
       "children": [
        {
-        "id": "sig-137",
+        "id": "sig-139",
         "type": "image",
         "image_url": "http://localhost:3000/flower-photos/blush-bouquet.jpg",
         "fit": "cover",
@@ -2760,7 +2823,7 @@
         }
        },
        {
-        "id": "sig-138",
+        "id": "sig-140",
         "type": "row",
         "name": "How your flowers travel",
         "cross": "end",
@@ -2773,13 +2836,13 @@
         },
         "children": [
          {
-          "id": "sig-139",
+          "id": "sig-141",
           "type": "column",
           "width": "fill",
           "gap": 4,
           "children": [
            {
-            "id": "sig-140",
+            "id": "sig-142",
             "type": "text",
             "text": "How your flowers travel",
             "font": {
@@ -2805,7 +2868,7 @@
         ]
        },
        {
-        "id": "sig-141",
+        "id": "sig-143",
         "type": "timeline",
         "name": "How your flowers travel",
         "timeline": {
@@ -2935,7 +2998,7 @@
     },
     "studio": {
      "body": {
-      "id": "sig-131",
+      "id": "sig-133",
       "type": "column",
       "children": []
      },
@@ -2983,7 +3046,7 @@
     },
     "studio": {
      "body": {
-      "id": "sig-132",
+      "id": "sig-134",
       "type": "column",
       "children": []
      },
@@ -3031,7 +3094,7 @@
     },
     "studio": {
      "body": {
-      "id": "sig-133",
+      "id": "sig-135",
       "type": "column",
       "children": []
      },
@@ -3079,7 +3142,7 @@
     },
     "studio": {
      "body": {
-      "id": "sig-134",
+      "id": "sig-136",
       "type": "column",
       "children": []
      },
@@ -3119,7 +3182,7 @@
     "title": "Change password",
     "studio": {
      "body": {
-      "id": "sig-135",
+      "id": "sig-137",
       "type": "column",
       "children": []
      },
@@ -3136,7 +3199,7 @@
     "title": "A conversation",
     "studio": {
      "body": {
-      "id": "sig-136",
+      "id": "sig-138",
       "type": "column",
       "children": []
      },
