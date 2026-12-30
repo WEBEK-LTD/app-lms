@@ -848,13 +848,13 @@ Rehber: [Studio Market: şablon satın almak, uygulamak ve satmak](/docs/studio-
       en: `Your account is active from the moment you sign up. Each app has its own plan and price, and is renewed on its own.
 
 **Before you pay**
-You can set up your app, design it, add its content and try it on **Preview your app**. Building it, downloading its files and having us publish it need the app's own paid plan: a **Publish it for me** request reaches our team once the app's plan is paid.
+You can set up your app, design it, add its content and try it on **Preview your app**. Building it, downloading its files and having us publish it need the app's own plan: a **Publish it for me** request reaches our team once the app's plan is paid for.
 
 **Which plans**
 - Regular apps are on the regular plans: Starter, Growth, Pro or Business.
 - Projects made in Yallapp Studio are on Studio's own plans.
 
-A Studio project can't be on a regular plan, and a regular app can't be on a Studio plan. The [pricing page](/pricing) has the current prices and what each plan includes.
+A Studio project can't be on a regular plan, and a regular app can't be on a Studio plan. The [pricing page](/pricing) has the current prices, what each plan includes and any free trial.
 
 **Pay for an app**
 1. Choose the app in the app menu at the top of your dashboard.
@@ -871,13 +871,13 @@ Guides: [Plans, billing and coupons](/docs/plans-and-billing) and [Several apps 
       ar: `يصبح حسابك نشطًا منذ لحظة التسجيل. ولكل تطبيق باقته وسعره، ويُجدَّد وحده.
 
 **قبل الدفع**
-يمكنك إعداد تطبيقك وتصميمه وإضافة محتواه وتجربته في **معاينة تطبيقك**. أما بناؤه وتنزيل ملفاته ونشرنا له فتحتاج إلى باقة مدفوعة خاصة بالتطبيق: إذ يصل طلب **انشره بدالي** إلى فريقنا بعد دفع باقة التطبيق.
+يمكنك إعداد تطبيقك وتصميمه وإضافة محتواه وتجربته في **معاينة تطبيقك**. أما بناؤه وتنزيل ملفاته ونشرنا له فتحتاج إلى باقة خاصة بالتطبيق: إذ يصل طلب **انشره بدالي** إلى فريقنا بعد دفع باقة التطبيق.
 
 **أي الباقات**
 - التطبيقات العادية على الباقات العادية: Starter أو Growth أو Pro أو Business.
 - المشاريع المصنوعة في Yallapp Studio على باقات Studio الخاصة.
 
-لا يمكن أن يكون مشروع Studio على باقة عادية، ولا أن يكون تطبيق عادي على باقة Studio. وتعرض [صفحة الأسعار](/pricing) الأسعار الحالية وما تتضمنه كل باقة.
+لا يمكن أن يكون مشروع Studio على باقة عادية، ولا أن يكون تطبيق عادي على باقة Studio. وتعرض [صفحة الأسعار](/pricing) الأسعار الحالية وما تتضمنه كل باقة وأي فترة تجريبية مجانية.
 
 **ادفع عن تطبيق**
 1. اختر التطبيق من قائمة التطبيقات أعلى لوحة التحكم.
@@ -894,13 +894,13 @@ Guides: [Plans, billing and coupons](/docs/plans-and-billing) and [Several apps 
       tr: `Hesabınız kaydolduğunuz andan itibaren etkindir. Her uygulamanın kendi paketi ve fiyatı vardır ve kendi başına yenilenir.
 
 **Ödemeden önce**
-Uygulamanızı kurabilir, tasarlayabilir, içeriğini ekleyebilir ve **Uygulamanızı önizleyin**'de deneyebilirsiniz. Onu derlemek, dosyalarını indirmek ve bizim yayınlamamız için uygulamanın kendi ücretli paketi gerekir: bir **Benim için yayınlayın** talebi, uygulamanın paketi ödendiğinde ekibimize ulaşır.
+Uygulamanızı kurabilir, tasarlayabilir, içeriğini ekleyebilir ve **Uygulamanızı önizleyin**'de deneyebilirsiniz. Onu derlemek, dosyalarını indirmek ve bizim yayınlamamız için uygulamanın kendi paketi gerekir: bir **Benim için yayınlayın** talebi, uygulamanın paketi ödendiğinde ekibimize ulaşır.
 
 **Hangi paketler**
 - Normal uygulamalar normal paketlerdedir: Starter, Growth, Pro veya Business.
 - Yallapp Studio'da yapılan projeler Studio'nun kendi paketlerindedir.
 
-Bir Studio projesi normal bir pakette, normal bir uygulama da bir Studio paketinde olamaz. [Fiyatlandırma sayfası](/pricing) güncel fiyatları ve her paketin neleri içerdiğini gösterir.
+Bir Studio projesi normal bir pakette, normal bir uygulama da bir Studio paketinde olamaz. [Fiyatlandırma sayfası](/pricing) güncel fiyatları, her paketin neleri içerdiğini ve varsa ücretsiz denemeyi gösterir.
 
 **Bir uygulama için ödeyin**
 1. Panelinizin üstündeki uygulama menüsünden uygulamayı seçin.

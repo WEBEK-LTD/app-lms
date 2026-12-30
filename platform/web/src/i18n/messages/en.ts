@@ -339,7 +339,7 @@ export const en = {
     stores:
       "<b>App stores:</b> every plan builds the Android app for Google Play, Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps; the iOS app for the App Store comes with Growth and up. On every plan we publish your app and every update on Google Play and the App Store for you; on Galaxy Store, AppGallery and GetApps you publish yourself with our guides, or add your keys there and every build uploads by itself.",
     fees:
-      "Google Play and the App Store charge their own developer account fees, paid directly to Google and Apple; Samsung, Huawei and Xiaomi accounts are free. You can cancel within 3 days of your first plan payment for a full refund. See our <link>Refund policy</link>.",
+      "Google Play and the App Store charge their own developer account fees, paid directly to Google and Apple; Samsung, Huawei and Xiaomi accounts are free. You can cancel within 3 days of your first plan charge for a full refund. See our <link>Refund policy</link>.",
     /** 146 The pricing page: the app and Studio side by side. */
     productsLabel: "Yallapp's two products",
     appName: "Yallapp app",
@@ -1036,7 +1036,7 @@ export const en = {
     privacyTitle: "Privacy policy",
     privacyDescription: "What personal data Yallapp collects, why, who it's shared with, how long it's kept, and your rights.",
     refundTitle: "Refund policy",
-    refundDescription: "Cancel within 3 days of your first plan payment for a full refund. How refunds and renewals work.",
+    refundDescription: "Cancel within 3 days of your first plan charge for a full refund. How refunds and renewals work.",
     deleteAccountTitle: "Deleting your Yallapp account",
     deleteAccountDescription: "How to delete your Yallapp account and its apps' data, what we delete, what we keep and for how long.",
     notFoundTitle: "Page not found",

@@ -1917,7 +1917,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "İptal edebilir miyim?",
-          a: "Paketinizin yenilenmesini istediğiniz zaman panelinizden durdurabilirsiniz; ödediğiniz sürenin sonuna kadar devam eder. Paketiniz için yaptığınız ilk ödemeden sonraki 3 gün içinde iptal ederek tam iade alabilirsiniz. Bankanıza bağlı olarak iadeler 5 ila 14 iş günü sürer. [İade politikamıza](/refund) bakın.",
+          a: "Paketinizin yenilenmesini istediğiniz zaman panelinizden durdurabilirsiniz; ödediğiniz sürenin sonuna kadar devam eder. Paketiniz için sizden alınan ilk ücretten sonraki 3 gün içinde iptal ederek tam iade alabilirsiniz. Bankanıza bağlı olarak iadeler 5 ila 14 iş günü sürer. [İade politikamıza](/refund) bakın.",
         },
       ],
     },

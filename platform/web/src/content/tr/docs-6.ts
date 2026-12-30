@@ -278,7 +278,7 @@ Bir ödeme, süresini mevcut paketinizin sonuna ekler; böylece erken yenilediğ
 
 ## İadeler
 
-Paketiniz için yaptığınız ilk ödemeden sonraki 3 gün içinde iptal ederek tam iade alabilirsiniz. Bankanıza bağlı olarak iadeler 5 ila 14 iş günü sürer. [İade politikası](/refund) sayfasına bakın.
+Paketiniz için sizden alınan ilk ücretten sonraki 3 gün içinde iptal ederek tam iade alabilirsiniz. Bankanıza bağlı olarak iadeler 5 ila 14 iş günü sürer. [İade politikası](/refund) sayfasına bakın.
 
 > Google Play ve Apple geliştirici hesaplarının ücretleri bize değil, Google ve Apple'a ödenir.
 `,

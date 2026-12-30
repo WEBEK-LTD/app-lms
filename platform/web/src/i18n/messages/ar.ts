@@ -327,7 +327,7 @@ export const ar: Messages = {
     stores:
       "<b>متاجر التطبيقات:</b> كل باقة تبني تطبيق Android لمتاجر Google Play وSamsung Galaxy Store وHuawei AppGallery وXiaomi GetApps، ويأتي تطبيق iOS لمتجر App Store مع باقة Growth وما فوقها. وفي كل باقة ننشر تطبيقك وكل تحديث له على Google Play وApp Store نيابةً عنك؛ أما Galaxy Store وAppGallery وGetApps فتنشر عليها بنفسك بإرشاداتنا، أو تضيف مفاتيحك فيُرفع إليها كل إصدار تلقائيًا.",
     fees:
-      "يفرض Google Play وApp Store رسومًا خاصة بحسابات المطوّرين تُدفع مباشرةً إلى Google وApple، أما حسابات Samsung وHuawei وXiaomi فمجانية. يمكنك الإلغاء خلال 3 أيام من أول دفعة لك مقابل باقة واسترداد المبلغ كاملًا. اطّلع على <link>سياسة الاسترداد</link>.",
+      "يفرض Google Play وApp Store رسومًا خاصة بحسابات المطوّرين تُدفع مباشرةً إلى Google وApple، أما حسابات Samsung وHuawei وXiaomi فمجانية. يمكنك الإلغاء خلال 3 أيام من تحصيل أول دفعة منك مقابل باقة واسترداد المبلغ كاملًا. اطّلع على <link>سياسة الاسترداد</link>.",
     /** 146 The pricing page: the app and Studio side by side. */
     productsLabel: "منتجان من Yallapp",
     appName: "تطبيق Yallapp",
@@ -1006,7 +1006,7 @@ export const ar: Messages = {
     privacyTitle: "سياسة الخصوصية",
     privacyDescription: "البيانات الشخصية التي يجمعها Yallapp، ولماذا، ومع من تُشارَك، ومدة الاحتفاظ بها، وحقوقك.",
     refundTitle: "سياسة الاسترداد",
-    refundDescription: "ألغِ خلال 3 أيام من أول دفعة لك مقابل باقة لاسترداد المبلغ كاملًا. تعرّف على طريقة عمل الاسترداد والتجديد.",
+    refundDescription: "ألغِ خلال 3 أيام من تحصيل أول دفعة منك مقابل باقة لاسترداد المبلغ كاملًا. تعرّف على طريقة عمل الاسترداد والتجديد.",
     deleteAccountTitle: "حذف حسابك في Yallapp",
     deleteAccountDescription: "كيف تحذف حسابك في Yallapp وبيانات تطبيقاته، وما الذي نحذفه، وما الذي نحتفظ به وإلى متى.",
     notFoundTitle: "الصفحة غير موجودة",
