@@ -11,8 +11,8 @@
  "ar": {
   "items": {
    "realty_projects": [
-    {"id":"15","title":"Rawda Tower","subtitle":"New Cairo","imageUrl":"/realty-photos/tower.jpg","price":"تبدأ من ‏5,594,400 ج.م.‏"},
-    {"id":"1","title":"Waha Villas","subtitle":"Sheikh Zayed","imageUrl":"/realty-photos/villa.jpg","price":"تبدأ من ‏18,582,000 ج.م.‏","badge":"جاهز للسكن"}
+    {"id":"15","title":"برج الروضة","subtitle":"القاهرة الجديدة","imageUrl":"/realty-photos/tower.jpg","price":"تبدأ من ‏5,594,400 ج.م.‏"},
+    {"id":"1","title":"فلل الواحة","subtitle":"الشيخ زايد","imageUrl":"/realty-photos/villa.jpg","price":"تبدأ من ‏18,582,000 ج.م.‏","badge":"جاهز للسكن"}
    ]
   },
   "lists": {"realty_projects":["15","1"]}
@@ -20,8 +20,8 @@
  "tr": {
   "items": {
    "realty_projects": [
-    {"id":"15","title":"Rawda Tower","subtitle":"New Cairo","imageUrl":"/realty-photos/tower.jpg","price":"EGP 5.594.400 itibarıyla"},
-    {"id":"1","title":"Waha Villas","subtitle":"Sheikh Zayed","imageUrl":"/realty-photos/villa.jpg","price":"EGP 18.582.000 itibarıyla","badge":"Taşınmaya hazır"}
+    {"id":"15","title":"Ravza Kule","subtitle":"Yeni Kahire","imageUrl":"/realty-photos/tower.jpg","price":"EGP 5.594.400 itibarıyla"},
+    {"id":"1","title":"Vaha Villaları","subtitle":"Şeyh Zayed","imageUrl":"/realty-photos/villa.jpg","price":"EGP 18.582.000 itibarıyla","badge":"Taşınmaya hazır"}
    ]
   },
   "lists": {"realty_projects":["15","1"]}

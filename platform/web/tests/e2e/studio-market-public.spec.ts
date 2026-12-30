@@ -387,7 +387,8 @@ test("295.9 a template's phones show the demo it is made from: its products with
   expect(await cards.filter({ hasNot: v.locator("[data-studio-node]") }).count()).toBeGreaterThan((await cards.count()) / 2);
   for (const card of await cards.all()) {
     await card.locator(".mk-phone").scrollIntoViewIfNeeded();
-    await expect(card.locator("[data-studio-node]").first()).toBeVisible();
+    // 310 The real estate company's home is the app's own screen alone: its projects are drawn, with no element of the owner's yet.
+    await expect(card.locator("[data-studio-node], [data-studio-screen-entries]").filter({ visible: true }).first()).toBeVisible();
   }
   await expect(cards.locator('img[src*="-photos"]:not([src^="/_next/image?"])')).toHaveCount(0);
   expect(await v.locator("main").innerText()).not.toMatch(empty);

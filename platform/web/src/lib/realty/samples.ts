@@ -108,7 +108,7 @@ export const REALTY_SAMPLE_PROJECTS: readonly SampleProject[] = [
   },
   {
     name: t3("Waha Villas", "فلل الواحة", "Vaha Villaları"),
-    city: t3("Sheikh Zayed", "الشيخ زايد", "Şeyh Zayid"),
+    city: t3("Sheikh Zayed", "الشيخ زايد", "Şeyh Zayed"),
     address: t3("The west gate", "البوابة الغربية", "Batı kapısı"),
     description: t3("Six villas among old palms, each with its own pool and garden, ready to move in.", "ست فلل بين نخيل قديم، لكل منها مسبح وحديقة، جاهزة للسكن.", "Yaşlı palmiyeler arasında altı villa; her birinin kendi havuzu ve bahçesi var, taşınmaya hazır."),
     features: [t3("Private pool", "مسبح خاص", "Özel havuz"), t3("Garden", "حديقة", "Bahçe"), t3("Two parking spaces", "موقفان للسيارات", "İki araçlık otopark"), t3("Guest room", "غرفة ضيوف", "Misafir odası")],
@@ -196,7 +196,7 @@ export const REALTY_SAMPLE_PROPERTIES: readonly SampleProperty[] = [
     code: "R-103",
     title: t3("A home with a terrace over the garden", "بيت بتراس على الحديقة", "Bahçeye bakan teraslı ev"),
     type: t3("Penthouse", "بنتهاوس", "Çatı dubleks"),
-    city: t3("Sheikh Zayed", "الشيخ زايد", "Şeyh Zayid"),
+    city: t3("Sheikh Zayed", "الشيخ زايد", "Şeyh Zayed"),
     address: t3("Lake district", "حي البحيرة", "Göl bölgesi"),
     description: t3("The whole last storey, with a terrace as long as the home.", "الدور الأخير كاملاً، بتراس بطول البيت.", "Evin boyunca uzanan terasıyla son katın tamamı."),
     features: [t3("Terrace", "تراس", "Teras"), LIFT, t3("Two parking spaces", "موقفان للسيارات", "İki araçlık otopark")],
