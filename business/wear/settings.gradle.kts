@@ -1,9 +1,13 @@
 // 315 Yallapp Business on Wear OS: a Gradle project of its own beside the
 // phone's (business/android), so building the phone app never builds the
 // watch's. README.md › Watches.
+//
+// Maven Central turns GitHub's machines away at busy times (429): Google's
+// copy of it is asked first.
 pluginManagement {
     repositories {
         google()
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         mavenCentral()
         gradlePluginPortal()
     }
@@ -19,6 +23,7 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         mavenCentral()
     }
 }
