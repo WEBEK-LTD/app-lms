@@ -12,6 +12,8 @@ export interface DashboardNavItem {
   label: string;
   icon: IconName;
   external?: boolean;
+  /** 317.9 False for a link that changes something when it is opened (the account the dashboard works on). */
+  prefetch?: false;
   /** Also current for paths that start with this prefix. */
   prefix?: string;
   exact?: boolean;
@@ -153,7 +155,7 @@ export function DashboardSidebar({
                           {content}
                         </a>
                       ) : (
-                        <Link href={item.href} aria-current={current ? "page" : undefined} className={className}>
+                        <Link href={item.href} prefetch={item.prefetch} aria-current={current ? "page" : undefined} className={className}>
                           {content}
                         </Link>
                       )}

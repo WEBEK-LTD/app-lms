@@ -6401,6 +6401,7 @@ the owner opens them: nothing in Studio, /start or the market changes before.
 | [x] | 311.7 Each template's cover, its words on the market and its own content there; a project started from one gets five cut-out garments in its language (`public/looks-photos`, the owner's own photos), with colours, sizes and weights, and /start says that number | `phase311-store-looks.test.ts`, `phase295-start-templates.test.ts`, `phase295-market-phones.test.ts` (run with the looks open and closed) |
 | [x] | 311.9 To try in a browser before they open: `mobile/test/looks/demo_main.dart` | opened in Chromium at a phone's size |
 | [x] | 311.10 Opened on the owner's word (30 December), beside the designs there were: none is replaced or removed | `phase311-store-looks.test.ts` |
+| [x] | 311.11 The market's phones and Studio's canvas show each scene as the app draws it (`public/looks-scenes`, 216 pictures in three languages, by day and by night, `mobile/test/looks/look_scene_pictures.dart`) while its words are the template's; with the owner's own words, its colours, face and garment as before. "Shop" and "Cart" over those screens are written in each of the app's languages | `phase311-store-looks.test.ts` |
 | [ ] | 311.8 The apps in the stores draw the scenes only from the next `CLIENT_APP_RELEASE` | the owner |
 
 ## Phase 312: the school as a model, in real 3D
@@ -6441,6 +6442,7 @@ used. (310 to 312 are other work.)
 | [x] | 313.6 Studio: the three in its library with their settings, in English, Egyptian Arabic and Turkish; the app's words in its 13 languages | `languages-more.test.ts`, `phase313-flower-looks.test.ts` |
 | [x] | 313.7 Plugin 0.4.64 serves them to a WordPress shop; a product there opens in the app's own page of it, as with every Studio look | `FlowerLooks313Test.php` |
 | [x] | 313.11 The owner (30 December): the products' pages weren't the theme's. The shop and every product's card in each look (`Config.screens.shop`): the bouquet without its backdrop on a petal, on its own colour, on glass (with the index of names) or in an arch, a round + on it, today's delivery and the stems where known; the search and filters in one capsule, how many there are, the order. A product's page with the same frames (`product_gallery` `petal`, `orbit`, `glass`, `arch`), its last word in the look's colour (`product_title` `accent`), the add-ons as small cards (`addons` `grid`) and one capsule to buy (`product_buy` `bar`). An app before them shows its own shop and a plain gallery | `phase313_flower_shop_test.dart`, `phase313-flower-looks.test.ts`, `phase228-7-*.test.ts` |
+| [x] | 313.12 The looks drawn on the market's pages and in Studio as the app draws them: no box around the gift sentence and its clock, a flower look's shop in its own cards, a photo with a place behind it filling its frame (only a plain white or empty backdrop is cut) | `phase313-flower-looks.test.ts` |
 | [x] | 313.8 The looks' pictures, drawn by the app in light and dark, on /start and the website | `start-picker.test.ts`, `phase313-flower-looks.test.ts` |
 | [ ] | 313.9 In the clients' apps with the next `CLIENT_APP_RELEASE`, once the owner says so; until then an app already built shows the lists as cards and leaves the gift sentence out | the owner |
 | [ ] | 313.10 Tried on a real iPhone and Android phone | the owner |
@@ -6460,7 +6462,7 @@ until now nothing asked again (his choice of 18 November, 151.5).
 | [x] | 314.3 Each time it asks for GitHub's other kind of Mac: `xcode-27`, then `macos-26` (Xcode 26, until Apple stops taking it in April 2027) | `phase314-mac-wait.test.ts`, `test_release.py` |
 | [x] | 314.4 It holds nothing: the queue gives it last, a new build of the app takes its place, and a run that waits for a Mac doesn't hold other apps' builds | `phase314-mac-wait.test.ts`, `test_scripts.py` |
 | [x] | 314.5 The team's alert only after half a day of waiting, or when it can't be queued; the admin's build queue says how many times GitHub had none | `phase314-mac-wait.test.ts` |
-| [ ] | 314.6 On a real run: an iPhone app GitHub had no Mac for comes back by itself and is built | after the merge |
+| [x] | 314.6 On a real run: an iPhone app GitHub had no Mac for comes back by itself and is built | 30 December: Bedo Pro, given up at 01:45, was queued again by itself at 03:45, got an `xcode-27` Mac at 03:54 and its upload to TestFlight ended at 04:13 (run 52673512770) |
 
 ## Phase 316: a short build history, and the files given on request
 
@@ -6534,3 +6536,32 @@ marketplace settings (`lib/delivery/forms.ts`).
 
 Left on the website: removing all the samples at once, CSV and PDF files, and
 the `.plist` of an app's notifications.
+
+## Phase 317: the dashboard's saves keep what their form doesn't show
+
+Found on 30 December while Yallapp Business got the dashboard's pages (315), each checked in the code and shown by a test that fails without its fix.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 317.1 Delivery settings of a marketplace or a food company: its country, taxes, ways to pay, areas and couriers' terms were erased by any save on that page | `phase317-dashboard-saves.test.ts` |
+| [x] | 317.2 A courier, a driver or a teacher: the contact the form doesn't ask for (the email, where people sign in by number) was erased by a save | the same |
+| [x] | 317.3 A school's people: unticking Active was never saved | the same |
+| [x] | 317.4 A product's variations in KWD, BHD, OMR and other currencies of three digits: any price of their own was refused | the same |
+| [x] | 317.5 A product's translated detail lines, and a restaurant's dish's size, days and file mark, stay after a save | the same |
+| [x] | 317.6 A student's PDF, an excuse's and a leave's document open from the dashboard (they answered 403) | the same |
+| [x] | 317.7 What the marketplace's offers, settings, couriers' terms, complaints and joining forms answer, in Arabic and Turkish | the same |
+| [x] | 317.8 A payment, an order or any other write the database undid because two servers waited for each other (a deadlock) is run again, up to five times; a donation confirmed by six servers at once failed 15 times in 400 before, none after | `phase284-db-connect.test.ts`, `donations-mysql.test.ts` |
+| [x] | 317.9 The account and the app the dashboard works on change on a click only: the agency's panel open in one tab read "Your own apps" ahead, and the client's dashboard open in another went back to the agency's own account; a build's link in the notifications changed the app the same way | `phase317-prefetch.test.ts`, `agencies.spec.ts` (failed without it) |
+| [x] | 317.10 "Build pipeline (asks for builds) hasn't run" told the team of a fault when GitHub's hourly schedule had only slept (6 to 8 hours between two runs on 29 and 30 December): the platform starts the pipeline itself after 3 quiet hours, so the alert comes only when its runs never reach the platform | `phase140-pipeline.test.ts` |
+
+## Phase 318: Yallapp Business 1.0.10, sent for review
+
+The owner (30 December), once 1.0.9 was on both stores: "ابعت 1.0.10 للمراجعة
+على جوجل وابل". It holds phase 315.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 318.1 The version 1.0.10 and its texts for both stores: the app's content from the phone, the settings inside the app, the sideways screens, and the watch on the App Store alone (Wear OS isn't turned on in Play Console) | `test_business_store.py` |
+| [x] | 318.2 The Apple Watch's pictures in three languages; App Review's notes say what is new in 1.0.10 | `test_business_store.py` |
+| [ ] | 318.3 TestFlight, with the watch app inside, then App Review; released by hand once Apple approves it | the runs |
+| [ ] | 318.4 Google Play: internal testing (from `main`), then production | the runs |

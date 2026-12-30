@@ -12,8 +12,11 @@ Randevuları onaylayın, reddedin, taşıyın veya iptal edin; tamamlandı ya da
 KAPIDA
 Biletleri kamerayla tarayın veya kodunu yazın: her bilet bir kişiyi bir kez içeri alır. Spor salonları üyelerini kodlarıyla veya adlarıyla içeri alır.
 
-BAĞIŞLAR VE KATALOG
-Bağışları ve her kampanyanın toplamını takip edin. Fiyatları, stoku ve tükenenleri değiştirin, kursları ve yazıları yayınlayın, ders ekleyin.
+UYGULAMANIZIN İÇERİĞİ
+Uygulamanızda görünenleri telefonunuzdaki fotoğraflarla ekleyin, düzenleyin ve silin: ürünler, menüler, kurslar, yazılar, hizmetler, konutlar, araçlar, etkinlikler, kampanyalar ve daha fazlası. Her birini bağlantısıyla eksiksiz açın; fiyatları, stoku ve tükenenleri değiştirin, ders ekleyin, her kampanyanın bağışlarını takip edin.
+
+AYARLAR
+Panelinizin sayfaları, yetkinize göre uygulamanın içinde açılır.
 
 MEDYA
 Kameranızdan veya galerinizden fotoğraf ve videoları uygulamanızın Medya bölümüne yükleyin; duraklatın ve kaldığı yerden devam ettirin.
@@ -26,6 +29,9 @@ Uygulamanızı kullanan herkese şimdi veya daha sonra bildirim gönderin; önce
 
 ANALİTİK
 Son 7, 30 veya 90 günün ya da seçtiğiniz tarihlerin kullanıcıları, uygulama açılışları, satışları, geri dönüşleri, platformları, ülkeleri ve ekranları.
+
+DAHA BÜYÜK EKRANDA
+Tabletinizi yan çevirin: kenar çubuğu ve açtığınız kaydın yanında liste.
 
 VE DAHA FAZLASI
 Uygulamanızı önizlemede deneyin, derlemelerini ve mağazalarda yayınlanmasını takip edin, ekibinizi her kişinin ihtiyaç duyduğu erişimle davet edin, yeni sipariş, rezervasyon ve mesajlar için bildirim alın.

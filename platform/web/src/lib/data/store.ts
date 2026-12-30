@@ -2254,6 +2254,8 @@ export interface DataStore {
   createMediaFile(file: MediaFile): Promise<void>;
   /** One app's file. */
   getMediaFile(appId: string, id: string): Promise<MediaFile | null>;
+  /** 317 The app's files with these ids, in one read (a page that lists many). */
+  getMediaFiles(appId: string, ids: readonly string[]): Promise<MediaFile[]>;
   /** Any app's file, for its public link and the plugin's signed links (the caller checks the app). */
   getMediaFileById(id: string): Promise<MediaFile | null>;
   /** Newest first. */

@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/icon-names";
+import type { ShopLookName, StudioScreens } from "./screens";
 import type { AppType } from "../data/types";
 import type { ScreenRows } from "../hosted/pages/pickable";
 import type { ItemSource } from "../pages/types";
@@ -18,8 +19,8 @@ import type { ItemSource } from "../pages/types";
 export type PlainRows = ItemSource | ScreenRows;
 
 export type PlainScreen =
-  /** Two by two, as the app lists products and cars, a row each, or each large across the screen, as it shows a company's projects (310); `search`: under the app's search field. */
-  | { look: "cards" | "rows" | "large"; from: PlainRows; most: number; search?: true }
+  /** Two by two, as the app lists products and cars, a row each, or each large across the screen, as it shows a company's projects (310); `search`: under the app's search field; 313 `shop`: a shop in a flower look. */
+  | { look: "cards" | "rows" | "large"; from: PlainRows; most: number; search?: true; shop?: ShopLookName }
   /** One entry large, then what it holds. */
   | { look: "one"; from: PlainRows; rows?: PlainRows; most?: number }
   | { look: "chat" }
@@ -197,6 +198,12 @@ export function plainScreen(screen: string, engine?: string | null): PlainScreen
   if (screen === "cart") return rows(engine === "food" ? "dishes" : "products", 3);
   const drawn = SCREENS[screen] ?? own("person");
   return drawn.look === "own" ? { ...drawn, id: screen } : drawn;
+}
+
+/** 313 The shop's own screen in the project's flower look, where it has one (Studio's `screens.shop`); null for every other screen. */
+export function shopScreen(screen: string | null | undefined, engine: string | null | undefined, screens: Pick<StudioScreens, "shop"> | null | undefined): PlainScreen | null {
+  if (screen !== "search" || engine !== "store" || !screens?.shop) return null;
+  return { look: "cards", from: "products", most: 6, search: true, shop: screens.shop.look };
 }
 
 const ICONS: Partial<Record<PlainRows, IconName>> = {

@@ -1,12 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { newApp } from "@/lib/app/setup";
 import type { BuildConfig } from "@/lib/build-config/types";
-import { ASK_AGAIN_AFTER_MS, askPipelineAgain } from "@/lib/builds/ask-again";
+import { ASK_AGAIN_AFTER_MS, WAKE_AFTER_MS, askPipelineAgain } from "@/lib/builds/ask-again";
 import { pipelineRuns } from "@/lib/builds/dispatch";
 import { MemoryStore } from "@/lib/data/memory";
 import type { DataStore } from "@/lib/data/store";
 import type { App, Build } from "@/lib/data/types";
 import { runFrequentJobs } from "@/lib/jobs/frequent";
+import { JOB_EXPECTED_MS, notePipelinePoll } from "@/lib/watch/runs";
+import { runWatch } from "@/lib/watch/watch";
 
 /**
  * 140 Builds never left in the queue: a build still queued 10 minutes after it
@@ -149,5 +151,71 @@ describe("140 the build workflow's latest runs", () => {
     expect(await pipelineRuns()).toBeNull();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("not json", { status: 200 })));
     expect(await pipelineRuns()).toBeNull();
+  });
+});
+
+describe("317.10 a pipeline that sleeps with nothing in the queue", () => {
+  const HOUR = 60 * MIN;
+
+  it("is started after 3 quiet hours, at most once an hour, a run waiting for a Mac or not", async () => {
+    const { store } = await storeWithApp();
+    const start = vi.fn().mockResolvedValue(true);
+    const runs = vi.fn().mockResolvedValue({ going: false, latestAt: ago(8 * HOUR) });
+    const ask = () => askPipelineAgain({ store, now: NOW, start, runs });
+
+    // Never asked for builds: not set up here, nothing to wake.
+    expect(await ask()).toEqual({ waiting: 0, asked: false });
+    await notePipelinePoll(store, ago(8 * HOUR), 0);
+    expect(await ask()).toEqual({ waiting: 0, asked: true });
+    runs.mockResolvedValue({ going: true, latestAt: ago(5 * HOUR) });
+    expect(await ask()).toEqual({ waiting: 0, asked: true });
+    expect(start).toHaveBeenCalledTimes(2);
+
+    // Started 40 minutes ago and still silent: it can't reach the platform, and isn't started every 5 minutes.
+    runs.mockResolvedValue({ going: false, latestAt: ago(40 * MIN) });
+    expect(await ask()).toEqual({ waiting: 0, asked: false });
+    // GitHub can't say: left to the watch.
+    runs.mockResolvedValue(null);
+    expect(await ask()).toEqual({ waiting: 0, asked: false });
+    expect(start).toHaveBeenCalledTimes(2);
+
+    // It asked less than 3 hours ago: GitHub isn't even read.
+    runs.mockClear();
+    await notePipelinePoll(store, ago(WAKE_AFTER_MS - MIN), 0);
+    expect(await ask()).toEqual({ waiting: 0, asked: false });
+    expect(runs).not.toHaveBeenCalled();
+  });
+
+  it("raises no alert on a day GitHub's schedule sleeps, and still does when the runs never reach the platform", async () => {
+    const watchDay = async (reaches: boolean) => {
+      const { store } = await storeWithApp();
+      const begin = ago(12 * HOUR);
+      await notePipelinePoll(store, begin, 0);
+      let latestAt = begin;
+      let alerts = 0;
+      let starts = 0;
+      // Every 5 minutes for 12 hours, as the frequent job does.
+      for (let at = begin.getTime(); at <= NOW.getTime(); at += 5 * MIN) {
+        const now = new Date(at);
+        await askPipelineAgain({
+          store,
+          now,
+          runs: async () => ({ going: false, latestAt }),
+          start: async () => {
+            starts++;
+            latestAt = now;
+            if (reaches) await notePipelinePoll(store, now, 0);
+          },
+        });
+        alerts += (await runWatch({ store, now, mail: undefined, jobs: ["pipeline"], dispatch: true, crashes: false })).alerts;
+      }
+      return { alerts, starts, open: await store.listTeamAlerts({ open: true, limit: 5 }) };
+    };
+    expect(await watchDay(true)).toEqual({ alerts: 0, starts: 4, open: [] });
+    const stopped = await watchDay(false);
+    expect(stopped.starts).toBe(10);
+    expect(stopped.open).toHaveLength(1);
+    expect(stopped.open[0]).toMatchObject({ key: "job_missing:pipeline", detail: expect.stringContaining("starts it by itself after 3 quiet hours") });
+    expect(JOB_EXPECTED_MS.pipeline).toBeGreaterThan(2 * WAKE_AFTER_MS);
   });
 });

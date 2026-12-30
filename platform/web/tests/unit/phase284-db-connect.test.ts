@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type mysql from "mysql2/promise";
-import { CONNECT_TIMEOUT_MS, CONNECT_TRIES, createPool, retryingPool, withRetry } from "@/lib/data/mysql";
+import { CONNECT_TIMEOUT_MS, CONNECT_TRIES, createPool, DEADLOCK_TRIES, retryingPool, withRetry } from "@/lib/data/mysql";
 
 /**
  * 284 The dashboard hung for 20 seconds now and then: a new function
@@ -49,6 +49,17 @@ describe("284 a connect gives up sooner and is tried again", () => {
       await expect(withRetry(call)).rejects.toThrow("Failed query");
       expect(call).toHaveBeenCalledTimes(2);
     }
+  });
+
+  it("317 runs a transaction again when the database undid it because of a deadlock", async () => {
+    const deadlock = () => Object.assign(new Error("Failed query: update …"), { cause: Object.assign(new Error("Deadlock found"), { code: "ER_LOCK_DEADLOCK", errno: 1213 }) });
+    const call = vi.fn().mockRejectedValueOnce(deadlock()).mockRejectedValueOnce(deadlock()).mockResolvedValueOnce(true);
+    expect(await withRetry(call)).toBe(true);
+    expect(call).toHaveBeenCalledTimes(3);
+
+    const never = vi.fn().mockRejectedValue(deadlock());
+    await expect(withRetry(never)).rejects.toThrow("Failed query");
+    expect(never).toHaveBeenCalledTimes(DEADLOCK_TRIES);
   });
 
   it("never tries again a query the database refused", async () => {

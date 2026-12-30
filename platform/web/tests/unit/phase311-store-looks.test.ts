@@ -1,6 +1,10 @@
 import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { LookSceneCanvas } from "@/components/studio/look-scene";
+import { LOOK_SCENE_HEIGHTS } from "@/lib/studio/look-scene-heights";
 import { newApp } from "@/lib/app/setup";
 import { detailsFormText, optionExtras, parseDetailsForm, valuePhoto } from "@/lib/catalog/details";
 import { encryptPaymentKeys } from "@/lib/catalog/settings";
@@ -80,7 +84,7 @@ async function shop(design: string, lang: SampleLang): Promise<{ store: MemorySt
     connector: { kind: "catalog" },
     primaryColor: project.primary,
     hostedSettings: { ...DEFAULT_HOSTED_SETTINGS, ...base.hostedSettings, defaultCountryCode: "+20", studioScreens: project.screens(BASE) },
-    catalogSettings: { ...DEFAULT_CATALOG_SETTINGS, currency: "EGP", shippingCents: 6000, freeShippingOverCents: 150000, payment: encryptPaymentKeys(APP_ID, "sandbox-api", "sandbox-secret", true, KEY) },
+    catalogSettings: { ...DEFAULT_CATALOG_SETTINGS, currency: process.env.YALLAPP_LOOK_CURRENCY ?? "EGP", shippingCents: 6000, freeShippingOverCents: 150000, payment: encryptPaymentKeys(APP_ID, "sandbox-api", "sandbox-secret", true, KEY) },
   };
   await store.createApp(app);
   await makeLookSamples({ store, now: NOW, lang, photo: async (name) => name }, app);
@@ -236,6 +240,40 @@ describe("311 the looks' covers, market words and samples", () => {
         const own = (m.marketHouse.own as Record<string, { app: string; name: string; text: string }>)[t.id];
         expect(own?.name && own.text && own.app, `${t.id} ${lang}`).toBeTruthy();
       }
+    }
+  });
+
+  it("has a picture of every scene as the app draws it, in three languages, by night too, for the canvas and the market's phones", () => {
+    for (const look of STORE_LOOKS)
+      for (const scene of LOOK_SCENES)
+        for (const lang of ["en", "ar", "tr"] as const) {
+          const name = `${look}-${scene}-${lang}`;
+          expect(LOOK_SCENE_HEIGHTS[name], name).toBeGreaterThan(100);
+          for (const file of STORE_LOOKS_SPEC[look].night ? [name] : [name, `${name}-night`]) {
+            expect(existsSync(pub(`looks-scenes/${file}.webp`)), file).toBe(true);
+            expect(statSync(pub(`looks-scenes/${file}.webp`)).size, file).toBeLessThan(90_000);
+          }
+        }
+  });
+
+  it("is drawn with that picture while its words are the template's, and with the owner's own words without it", () => {
+    const at = (word: string | null, lang: string, dark = false, scene: (typeof LOOK_SCENES)[number] = "shop") =>
+      renderToStaticMarkup(createElement(LookSceneCanvas, { node: { id: "l", type: "look_scene", look_scene: { look: "sabgha", scene } }, title: word, dark, name: null, lang }));
+    expect(at("تسوّق", "ar")).toContain("sabgha-shop-ar.webp");
+    expect(at("Shop", "en", true)).toContain("sabgha-shop-en-night.webp");
+    expect(at(null, "tr", false, "product")).toContain("sabgha-product-tr.webp");
+    expect(at("Our shelves", "en")).not.toContain("looks-scenes");
+    expect(at("Our shelves", "en")).toContain("Our shelves");
+    expect(at("Boutique", "fr")).not.toContain("looks-scenes");
+  });
+
+  it("says the shop's and the cart's word in each of the app's languages", () => {
+    for (const id of STORE_LOOK_IDS) {
+      const t = storeLookTemplates().find((x) => x.id === id)!;
+      const layout = startLayout({ ...STORE_APP, id: "a", appName: "Lujain" } as App, t, { ...defaultLayout(STORE_APP as App, BUILT_IN_APP_DEFAULTS, NOW), languages: { ...LANGS, default: "en" } }, NOW, ctxOf("en"), null);
+      const words = layout.pages.flatMap((p) => (p.studio ? all(p.studio.body) : [])).filter((n) => n.look_scene?.scene === "shop" || n.look_scene?.scene === "cart");
+      expect(words.map((n) => n.translations?.ar?.text).sort(), id).toEqual(["السلة", "تسوّق"]);
+      expect(words.map((n) => n.translations?.tr?.text).sort(), id).toEqual(["Mağaza", "Sepet"]);
     }
   });
 

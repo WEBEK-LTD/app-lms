@@ -62,7 +62,8 @@ export const JOB_EXPECTED_MS: Record<WatchedJob, number> = {
   // Every 5 minutes.
   frequent: 20 * 60_000,
   webhooks: 20 * 60_000,
-  // GitHub runs the hourly schedule late, often hours late; the platform starts it at once with GITHUB_DISPATCH_TOKEN.
+  // GitHub runs the hourly schedule late, often hours late; the platform starts it at once with GITHUB_DISPATCH_TOKEN,
+  // and 317.10 again after 3 quiet hours (`askPipelineAgain`): 8 hours without a run is a fault.
   pipeline: 8 * 3_600_000,
   // 79.2 Runs only when values need moving to the current key; never watched for being late.
   rekey: 365 * 86_400_000,

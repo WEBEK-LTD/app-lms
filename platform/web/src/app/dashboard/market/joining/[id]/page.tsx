@@ -57,7 +57,7 @@ function QuestionFields({ q, t }: { q?: ApplicationField; t: (key: DashKey) => s
 /** 115.12 Studio › Joining › a form: its words, kinds and link, and its questions in order. */
 export default async function JoinFormPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string }> }) {
   const { app } = await requireClient("orders");
-  const { t } = await dashboardText();
+  const { t, k } = await dashboardText();
   if (!isFood(app)) return <NotMarket title={t("market.joinForm")} t={t} />;
   const form = await (await getStore()).getMarketApplicationForm(app.id, Number((await params).id));
   if (!form) notFound();
@@ -73,7 +73,7 @@ export default async function JoinFormPage({ params, searchParams }: { params: P
       <PageHeader title={form.title} description={t("market.joinFormIntro")} actions={<Badge tone={form.open ? "success" : "neutral"}>{t(form.open ? "market.formOpen" : "market.formClosed")}</Badge>} />
       {error ? (
         <Notice tone="danger" icon="error">
-          {error}
+          {k(error)}
         </Notice>
       ) : null}
 

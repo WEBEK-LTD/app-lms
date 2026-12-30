@@ -11,7 +11,8 @@ import { getStore } from "@/lib/data";
 import type { AssignmentStatus } from "@/lib/data/types";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { appUrl } from "@/lib/env";
-import { mediaLink } from "@/lib/media/files";
+import { sentFileLinks } from "@/lib/media/files";
+import { getMediaStorage } from "@/lib/media/storage";
 import { rubricResult } from "@/lib/courses/grading";
 import { GradeForm } from "../../builder-forms";
 
@@ -45,6 +46,7 @@ export default async function CourseAssignmentsPage({ params, searchParams }: Pa
   // 112.5 Due dates count from the student's cohort's start.
   const enrolled = new Map((await store.listCourseEnrollments({ appId: app.id, courseId: course.id })).map((e) => [e.userId, learningStart(course, e)]));
   const users = new Map((await Promise.all([...new Set(shown.map((s) => s.userId))].map((uid) => store.getHostedUser(app.id, uid)))).filter((u) => u !== null).map((u) => [u.id, u]));
+  const openFile = await sentFileLinks(store, getMediaStorage(), app.id, appUrl(), shown.map((s) => s.file));
   const label: Record<(typeof FILTERS)[number], string> = { submitted: t("lms.waitingGrade"), returned: t("lms.sentBack"), graded: t("lms.graded"), all: t("community.all") };
   const status: Record<AssignmentStatus, { text: string; tone: "info" | "neutral" | "success" }> = {
     submitted: { text: t("lms.waitingGrade"), tone: "info" },
@@ -112,7 +114,7 @@ export default async function CourseAssignmentsPage({ params, searchParams }: Pa
                       </div>
                       {s.text ? <p className="m-0 rounded-xl bg-sand p-3.5 text-[15px] leading-relaxed whitespace-pre-wrap">{s.text}</p> : null}
                       {s.file ? (
-                        <a href={mediaLink(appUrl(), s.file.fileId)} target="_blank" rel="noreferrer" className="flex w-fit items-center gap-1.5 rounded-[10px] border border-line px-3 py-2 text-sm font-semibold no-underline hover:bg-sand">
+                        <a href={openFile(s.file.fileId)} target="_blank" rel="noreferrer" className="flex w-fit items-center gap-1.5 rounded-[10px] border border-line px-3 py-2 text-sm font-semibold no-underline hover:bg-sand">
                           <Icon name={s.file.kind === "pdf" ? "description" : "image"} size={18} />
                           {s.file.name}
                         </a>

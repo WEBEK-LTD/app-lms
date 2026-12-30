@@ -18,6 +18,16 @@
    "products": ["33","32","31","30","29","28"],
    "products|featured|popular": ["33","32","30","26","24"]
   },
+  "categories": {
+   "products": [
+    {"id":"1","name":"Signature bouquets"},
+    {"id":"2","name":"Roses"},
+    {"id":"3","name":"In season"},
+    {"id":"4","name":"Plants"},
+    {"id":"5","name":"Gift sets"},
+    {"id":"6","name":"Loose stems"}
+   ]
+  },
   "sales": [{"id":1,"title":"Blush hour","percentOff":25,"remaining":4,"total":12,"productIds":[33]}],
   "coupons": [{"code":"LEQAA10","percentOff":10}],
   "productPage": {
@@ -56,6 +66,16 @@
    "products": ["33","32","31","30","29","28"],
    "products|featured|popular": ["33","32","30","26","24"]
   },
+  "categories": {
+   "products": [
+    {"id":"1","name":"الباقات المميّزة"},
+    {"id":"2","name":"الورود"},
+    {"id":"3","name":"زهور الموسم"},
+    {"id":"4","name":"النباتات"},
+    {"id":"5","name":"مجموعات الهدايا"},
+    {"id":"6","name":"زهور بالساق"}
+   ]
+  },
   "sales": [{"id":1,"title":"ساعة الورد","percentOff":25,"remaining":4,"total":12,"productIds":[33]}],
   "coupons": [{"code":"LEQAA10","percentOff":10}],
   "productPage": {
@@ -93,6 +113,16 @@
    "products|popular": ["33","32","31","30","29","28"],
    "products": ["33","32","31","30","29","28"],
    "products|featured|popular": ["33","32","30","26","24"]
+  },
+  "categories": {
+   "products": [
+    {"id":"1","name":"İmza buketler"},
+    {"id":"2","name":"Güller"},
+    {"id":"3","name":"Mevsimin çiçekleri"},
+    {"id":"4","name":"Bitkiler"},
+    {"id":"5","name":"Hediye setleri"},
+    {"id":"6","name":"Tek dal çiçekler"}
+   ]
   },
   "sales": [{"id":1,"title":"Pembe saat","percentOff":25,"remaining":4,"total":12,"productIds":[33]}],
   "coupons": [{"code":"LEQAA10","percentOff":10}],

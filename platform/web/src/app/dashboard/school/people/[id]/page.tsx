@@ -11,7 +11,8 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { appUrl } from "@/lib/env";
 import { dots } from "@/lib/i18n/sums";
-import { mediaLink } from "@/lib/media/files";
+import { mediaLink, sentFileLinks } from "@/lib/media/files";
+import { getMediaStorage } from "@/lib/media/storage";
 import { PARENT_LIMITS, PICKUP_DAYS_AHEAD, slipFor } from "@/lib/school/parent";
 import { schoolToday } from "@/lib/school/service";
 import { schoolSettingsOf } from "@/lib/school/settings";
@@ -48,6 +49,7 @@ export default async function SchoolStudentPage({ params }: { params: Promise<{ 
     store.listSchoolExcuses(app.id, { studentId: student.id }),
   ]);
   const settings = schoolSettingsOf(saved, app);
+  const openFile = await sentFileLinks(store, getMediaStorage(), app.id, appUrl(), excuses.slice(0, 20).map((e) => e.file));
   const today = schoolToday(settings, now);
   const [notes, slips] = await Promise.all([store.listSchoolPickupNotes(app.id, { studentId: student.id, from: today }), store.listSchoolSlips(app.id, { from: today })]);
   const byClass = new Map(classes.map((c) => [c.id, c]));
@@ -171,7 +173,7 @@ export default async function SchoolStudentPage({ params }: { params: Promise<{ 
         {excuses.length === 0 ? <p className="m-0 px-5 py-4 text-[15px] text-muted sm:px-6">{t("parents.noExcuses")}</p> : null}
         <ul className="m-0 flex list-none flex-col p-0">
           {excuses.slice(0, 20).map((e) => (
-            <ExcuseItem key={e.id} excuse={e} student={student} parent={e.parentId !== null ? byId.get(e.parentId) : undefined} className={className} t={t} timezone={settings.timezone} />
+            <ExcuseItem key={e.id} excuse={e} openFile={openFile} student={student} parent={e.parentId !== null ? byId.get(e.parentId) : undefined} className={className} t={t} timezone={settings.timezone} />
           ))}
         </ul>
       </Panel>
