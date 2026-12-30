@@ -1,0 +1,49 @@
+name: Mac probe
+
+# 314 Temporary, on this branch only: which of GitHub's Macs are free, how long each takes to start,
+# and whether the clients' app compiles for the iPhone on the macOS 26 image. No signing, no secrets.
+
+on:
+  push:
+    branches: [wip-ios-mac]
+    paths: [.github/workflows/mac-probe.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  free:
+    name: Free ${{ matrix.mac }} ${{ matrix.n }}
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-26, macos-15, xcode-27]
+        n: [1]
+    steps:
+      - run: sw_vers; ls -d /Applications/Xcode_*.app
+
+  compile:
+    name: Compile on macos-26
+    runs-on: macos-26
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Use the newest Xcode 26
+        run: |
+          xcode=$(ls -d /Applications/Xcode_26*.app | grep -Eiv 'beta|release_candidate' | sort -V | tail -n 1)
+          sudo xcode-select -s "$xcode/Contents/Developer"
+          xcodebuild -version
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          flutter-version: 3.47.5
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: dart run tool/apply_config.dart config/example.json
+      - name: Build for an iPhone, release (no signing)
+        run: flutter build ios --release --no-codesign
