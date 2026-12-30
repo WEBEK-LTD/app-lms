@@ -192,9 +192,10 @@ describe("315 bookings from the phone", () => {
     expect((await phone.save("timetable", { staffId: "" })).body.errors).toEqual({ staffId: "Choose a coach." });
     const made = await phone.save("timetable", { serviceId: "3", staffId: "4", weekday: "3", time: "07:30", duration: "45", capacity: "10" });
     expect(made.body).toMatchObject({ id: "20", message: "Added Spin to the timetable. Its classes for the next 8 weeks are in the app." });
-    expect((await world.store.listClassSessions({ appId: phone.app.id })).filter((s) => s.templateId === 20).length).toBeGreaterThanOrEqual(8);
+    // Seven once this week's class is over (a Wednesday after 07:30).
+    expect((await world.store.listClassSessions({ appId: phone.app.id })).filter((s) => s.templateId === 20).length).toBeGreaterThanOrEqual(7);
     expect((await get("timetable", { filter: "3" })).items).toMatchObject([{ title: "Spin", subtitle: "Wednesday 07:30", meta: ["Selin · 45 min · 10 spots"] }]);
-    expect((await get("timetable/items/20")).sections.at(-1).lines.length).toBeGreaterThanOrEqual(8);
+    expect((await get("timetable/items/20")).sections.at(-1).lines.length).toBeGreaterThanOrEqual(7);
     await phone.save("timetable", { active: "" }, { item: "20" });
     expect((await saved()).classTemplates[1]).toMatchObject({ active: false, capacity: 10, time: "07:30" });
     expect((await phone.call("DELETE", `${at}/timetable/items/20`)).status).toBe(204);

@@ -22,7 +22,7 @@ export const kind = (c: Content) => ({ kind: kindOf(c.app) });
 export const setupOf = (c: Content) => bookingSetup(c.app);
 
 /** A dashboard text without the parts only its page draws (words for screen readers, links, bold). */
-export const plain = (text: string): string => text.replace(/<sr>.*?<\/sr>/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+export const plain = (text: string): string => text.replace(/<sr>.*?<\/sr>/g, "").replace(/<[^>]+>|[<>]/g, "").replace(/\s+/g, " ").trim();
 export const words = (c: Content, key: DashKey, values?: Record<string, string | number>): string => plain(c.t(key, values));
 
 /** Simple HTML as the business wrote it, as paragraphs to read. */

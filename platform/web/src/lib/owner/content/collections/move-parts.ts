@@ -26,7 +26,7 @@ export const settingsOf = async (c: Content): Promise<DeliverySettings> => deliv
 export const bare = (label: string) => label.replace(/\s*[(（][^()（）]*[)）]\s*$/, "");
 
 /** A dashboard text with a link in it, as plain words. */
-export const plain = (text: string) => text.replace(/<\/?\w+>/g, "");
+export const plain = (text: string) => text.replace(/<\/?\w+>|[<>]/g, "");
 
 /** Marketplace amounts: whole minor units of any currency, as its pages write them. */
 export const minor = (c: Content, amount: number | null | undefined, currency: string, exact = false): string | null => (amount === null || amount === undefined ? null : formatMinor(amount, currency, LANG_INFO[c.lang].intl, exact ? { exact: true } : {}));
