@@ -100,6 +100,20 @@ describe("316 a file asked for", () => {
     expect(shownRequests(all, s.app, later(31))).toEqual([]);
   });
 
+  it("an app that moved to another account: its old owner's waiting request doesn't stand in the new one's way", async () => {
+    const s = await academy();
+    await s.ready(["keystore"]);
+    const key = { kind: "keystore", variant: "app" as const, note: "" };
+    const old = await askForFile(s.deps(), s.asker, key);
+    if (!old.ok) throw new Error(old.message);
+    const buyer = { ...s.client, id: "another-account" };
+    const moved = { ...s.app, clientId: buyer.id };
+    expect(await askForFile(s.deps(), { ...s.asker, client: buyer, app: moved }, key)).toMatchObject({ ok: true, request: { clientId: buyer.id } });
+    expect(await s.store.getFileRequest(old.request.id)).toMatchObject({ status: "rejected" });
+    expect((await s.store.listTeamAlerts({ open: true, limit: 10 })).filter((a) => a.kind === "file_request")).toHaveLength(1);
+    expect(s.sent).toEqual([]);
+  });
+
   it("asks only for a file a build made, of a kind given on request, with a short reason", async () => {
     const s = await academy();
     expect(await askForFile(s.deps(), s.asker, { kind: "keystore", variant: "app", note: "" })).toEqual({ ok: false, field: "file", message: FILE_REQUEST_MESSAGES.missing });

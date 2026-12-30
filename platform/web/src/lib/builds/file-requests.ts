@@ -111,7 +111,13 @@ export async function askForFile(
   if (note.length > NOTE_MAX) return { ok: false, field: "note", message: FILE_REQUEST_MESSAGES.note };
   const builds = await store.listBuildsByApp(asker.app.id, 50, variant);
   if (!builds.some((b) => b.status === "ready" && b.artifacts.some((a) => a.kind === kind))) return { ok: false, field: "file", message: FILE_REQUEST_MESSAGES.missing };
-  if (openFileRequest(await store.listAppFileRequests(asker.app.id, 50), { app: asker.app, kind, variant }, now)) return { ok: false, field: "file", message: FILE_REQUEST_MESSAGES.open };
+  const earlier = await store.listAppFileRequests(asker.app.id, 50);
+  if (openFileRequest(earlier, { app: asker.app, kind, variant }, now)) return { ok: false, field: "file", message: FILE_REQUEST_MESSAGES.open };
+  // The app moved to this account while its old owner's request waited: that one closes, or this one couldn't be sent.
+  for (const old of earlier.filter((r) => r.status === "pending" && r.clientId !== asker.app.clientId && r.kind === kind && r.variant === variant)) {
+    await store.answerFileRequest(old.id, { status: "rejected", answeredAt: now, answeredBy: null, answer: null, openUntil: null });
+    await closeAlerts(store, [`${FILE_REQUEST_ALERT}${old.id}`], now);
+  }
   const request: FileRequest = {
     id: newId(),
     clientId: asker.client.id,
