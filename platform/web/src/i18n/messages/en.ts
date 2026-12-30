@@ -623,6 +623,8 @@ export const en = {
     lookB: "Look B",
     lookC: "Look C",
     lookD: "Look D",
+    lookE: "Look E",
+    lookF: "Look F",
     lookDay: "Light",
     lookNight: "Dark",
     demoEditorTitle: "The editor behind them",

@@ -602,6 +602,8 @@ export const tr: Messages = {
     lookB: "Görünüm B",
     lookC: "Görünüm C",
     lookD: "Görünüm D",
+    lookE: "Görünüm E",
+    lookF: "Görünüm F",
     lookDay: "Açık",
     lookNight: "Karanlık",
     demoEditorTitle: "Arkalarındaki düzenleyici",

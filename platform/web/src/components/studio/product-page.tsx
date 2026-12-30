@@ -125,6 +125,7 @@ export function productPartShows(node: StudioNode, pickable: Pickable, own: stri
     case "product_specs":
       return node.product_part?.look === "dimensions" ? Boolean(page.size) : page.details.length > 0;
     case "product_related":
+      if (node.product_part?.related === "addons") return false;
       return (node.product_part?.related === "complete_look" ? look : related).length > 0;
     case "product_delivery":
       return deliveryLines(page, linesOf(own), sized, wordsOf("en")).length > 0;
@@ -489,6 +490,23 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, pageColou
       );
     }
     case "product_related": {
+      // 313 The gift add-ons offered with it (Store › Delivery & offers): the shop's own in the app, samples here.
+      if (node.product_part?.related === "addons") {
+        return (
+          <span {...mark} data-studio-addons="" style={{ display: "flex", flexDirection: "column", gap: 10, opacity: 0.7 }}>
+            <Heading text={title || w.pRelated} ink={p.ink} />
+            <span style={{ display: "flex", gap: 10 }}>
+              {["redeem", "edit_note", "local_florist"].map((icon) => (
+                <span key={icon} style={{ flex: 1, height: 84, borderRadius: 14, border: `1px solid ${p.line}`, display: "flex", alignItems: "center", justifyContent: "center", color: own ?? p.ink }}>
+                  <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 26 }}>
+                    {icon}
+                  </span>
+                </span>
+              ))}
+            </span>
+          </span>
+        );
+      }
       const goes = node.product_part?.related === "complete_look" ? product.look : product.related;
       const shown = goes.length ? goes : [1, 2, 3, 4].map(() => ({ title: w.pSampleTitle, price: "1,250", imageUrl: null }));
       const items = shown.slice(0, node.product_part?.rows ?? (look === "grid" ? 4 : 6));

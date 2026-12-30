@@ -602,6 +602,8 @@ export const ar: Messages = {
     lookB: "الشكل B",
     lookC: "الشكل C",
     lookD: "الشكل D",
+    lookE: "الشكل E",
+    lookF: "الشكل F",
     lookDay: "فاتح",
     lookNight: "داكن",
     demoEditorTitle: "المحرر وراءها",

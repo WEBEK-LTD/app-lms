@@ -103,7 +103,8 @@ export const STUDIO_PRODUCT_LOOKS = {
   product_delivery: ["rows", "card"],
 } as const satisfies Record<StudioProductType, readonly string[]>;
 /** 228 What the related products element shows: the shop's "You may also like", or Complete the look (a piece of each other main category). */
-export const STUDIO_PRODUCT_RELATED = ["related", "complete_look"] as const;
+/** 313 `addons`: the gift add-ons offered with it, ticked to go in the cart with it. */
+export const STUDIO_PRODUCT_RELATED = ["related", "complete_look", "addons"] as const;
 /** 228 For the product page's elements (`STUDIO_PRODUCT_TYPES`): their look and options. */
 export interface StudioProductPart {
   look?: string;
@@ -177,6 +178,8 @@ export const STUDIO_CONTENT_TYPES = [
   "live_shopping",
   // 212 The listing filters: the shop's sizes (or colours) as chips opening the shop filtered, and its Filters.
   "listing_filters",
+  // 313 The flower looks' gift sentence ("Flowers for Nadia, to say I love you, in Cairo, today"), its card and its bar.
+  "gift_sentence",
   // 228 The product page's elements, bound to the product it is opened on.
   ...STUDIO_PRODUCT_TYPES,
 ] as const;
@@ -1102,6 +1105,35 @@ export interface StudioDeliverySlots {
   assembly?: boolean;
 }
 
+/** 313 Which part of the gift sentence an element shows: the sentence, the card that writes itself, or the bar with the answers over the tabs. */
+export const STUDIO_GIFT_SENTENCE_PARTS = ["sentence", "card", "bar"] as const;
+/**
+ * 313 For `gift_sentence`, in a shop: who the flowers are for, what they say
+ * (the shop's card messages), where (the cities it lists) and when (its
+ * delivery days), each asked only when the shop has it; the answers fill in
+ * the checkout. `color` is its ink, `border_color` the ribbons' and the
+ * buttons', `background` the bar's fill and the card's paper. Older apps
+ * leave it out.
+ */
+export interface StudioGiftSentence {
+  part?: (typeof STUDIO_GIFT_SENTENCE_PARTS)[number];
+}
+
+/** 313 How a list of products shows them off: one at a time on a stage under a big word (its `title`), or each a petal of a flower to turn. */
+export const STUDIO_ADD_BUTTONS = ["compact"] as const;
+export const STUDIO_SHOWCASES = ["stage", "bloom"] as const;
+/** 313 For `items` of products: a showcase, the open product's `card` under it. Older apps draw the list by its `layout`. */
+export interface StudioShowcase {
+  style: (typeof STUDIO_SHOWCASES)[number];
+  /** How tall the stage is, how wide the flower: 200 to 640; missing, 400. The card is under it. */
+  height?: number;
+  /** False: no petals drifting over the stage. */
+  petals?: boolean;
+  /** The word's, the petals' and the pointer's colour; missing, the app's main colour. */
+  accent?: string | null;
+  dark_accent?: string | null;
+}
+
 /**
  * 123 For `learning`, in academies: one card drawn from the signed-in
  * student's own learning (`StudioLearning`): the course they are taking,
@@ -1737,6 +1769,14 @@ export interface StudioNode {
   form?: StudioForm | null;
   /** 210 For `delivery_slots`: how many days and whether it says the team assembles. */
   delivery_slots?: StudioDeliverySlots | null;
+  /** 313 For `gift_sentence`: which part of it. */
+  gift_sentence?: StudioGiftSentence | null;
+  /** 313 For `items` of products: shown off on a stage or as a flower to turn. */
+  showcase?: StudioShowcase | null;
+  /** 313 For `items` of products in a shop whose cards carry Add to cart (193): `compact`, a round + beside the card in place of the wide button under it. */
+  add_button?: (typeof STUDIO_ADD_BUTTONS)[number];
+  /** 313 For `image`: the app takes a plain white backdrop away from the photo, so what is in it stands on the element's own colour. */
+  cutout?: boolean;
   map?: StudioMap | null;
   /** 115.14 For `market`: the marketplace section (its title and text are the element's own). */
   market?: StudioMarket | null;

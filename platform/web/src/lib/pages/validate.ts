@@ -24,6 +24,9 @@ import {
   type FigmaLook,
   type FigmaPicture,
   ITEMS_LAYOUTS,
+  STUDIO_GIFT_SENTENCE_PARTS,
+  STUDIO_ADD_BUTTONS,
+  STUDIO_SHOWCASES,
   ITEMS_SORTS,
   LAYOUT_LIMITS,
   BLOCK_ALIGNS,
@@ -1881,6 +1884,7 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
       if (url) node.image_url = url;
       const fit = pick("fit", STUDIO_FITS, "choose how the picture fits.");
       if (fit && fit !== "cover") node.fit = fit;
+      if (v.cutout === true) node.cutout = true;
       break;
     }
     case "icon":
@@ -2011,6 +2015,21 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
         else {
           const color = optionalColor(c, where, o.color, "the sale's colour");
           node.sale_badge = { style: o.style as StudioSaleBadge["style"], ...(o.countdown === true ? { countdown: true } : {}), ...(color ? { color } : {}) };
+        }
+      }
+      const add = pick("add_button", STUDIO_ADD_BUTTONS, "choose the Add to cart button.");
+      if (add) node.add_button = add;
+      // 313 Shown off on a stage, or as a flower to turn.
+      if (v.showcase !== undefined && v.showcase !== null) {
+        const o = record(v.showcase);
+        if (!o || !oneOf(STUDIO_SHOWCASES, o.style)) bad("choose how the products are shown off.");
+        else if (v.source !== "products") bad("only products are shown off.");
+        else {
+          const accent = optionalColor(c, where, o.accent, "the showcase's colour");
+          const dark = optionalColor(c, where, o.dark_accent, "the showcase's colour in dark mode");
+          const height = studioNumber(o.height, 200, 640);
+          if (Number.isNaN(height)) bad("a showcase is 200 to 640 tall.");
+          node.showcase = { style: o.style, ...(height !== undefined && !Number.isNaN(height) ? { height: Math.round(height) } : {}), ...(o.petals === false ? { petals: false } : {}), ...(accent ? { accent } : {}), ...(dark ? { dark_accent: dark } : {}) };
         }
       }
       // 112.4 The products this person opened lately, kept on the phone.
@@ -2209,6 +2228,14 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
       const days = studioNumber(d.days, 3, 10);
       if (Number.isNaN(days)) bad("show 3 to 10 days.");
       node.delivery_slots = { ...(days !== undefined && !Number.isNaN(days) ? { days: Math.round(days) } : {}), ...(d.assembly === true ? { assembly: true } : {}) };
+      break;
+    }
+    case "gift_sentence": {
+      // 313 The gift sentence, its card or its bar: a shop's only.
+      if (!ctx.sources.includes("products")) bad("only a shop has the gift sentence.");
+      const g = record(v.gift_sentence) ?? {};
+      if (g.part !== undefined && g.part !== null && !oneOf(STUDIO_GIFT_SENTENCE_PARTS, g.part)) bad("choose which part of the gift sentence it shows.");
+      node.gift_sentence = { part: oneOf(STUDIO_GIFT_SENTENCE_PARTS, g.part) ? g.part : "sentence" };
       break;
     }
     case "map": {

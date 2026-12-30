@@ -33,6 +33,7 @@ import type { ScreenDrawing } from "@/lib/studio/screen-drawing";
 import { listCount, listEntries } from "@/lib/studio/list-entries";
 import { plainScreen, type PlainScreen } from "@/lib/studio/plain-screens";
 import { AppScreen, appPalette } from "./app-screens";
+import { BloomCanvas, CutPhoto, GiftSentenceCanvas, StageCanvas } from "./flower-elements";
 import { contrast, inkOn, luminance, readableOn } from "./inks";
 import { Lines } from "./lines";
 import { PlainScreenDrawing } from "./plain-screen";
@@ -960,6 +961,9 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       case "delivery_slots":
         // 210 The shop's next delivery days and times, kept for the checkout.
         return <DeliverySlotsCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} color={color} />;
+      case "gift_sentence":
+        // 313 Who the flowers are for, what they say, where and when.
+        return <GiftSentenceCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} brand={look.brand} color={color} />;
       // 211 A product's specs, two or three products compared, a spec's values, the trade-in estimator, Build your PC.
       case "spec_table":
         return <SpecTableCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} pageColours={look.pageColours} />;
@@ -1093,6 +1097,8 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
           </span>
         );
       case "image":
+        // 313 The photo without its white backdrop, on the element's own colour.
+        if (n.cutout && n.image_url) return <span style={{ display: "block", width: "100%", height: "100%", padding: 10, isolation: "auto" }}><CutPhoto url={n.image_url} /></span>;
         return n.image_url ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element -- any picture's link, drawn as the app draws it */}
@@ -1387,6 +1393,15 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
     const entries = listEntries(p.pickable, n.source, n.query, lang);
     const count = listCount(n.query);
     const shown: PickableEntry[] = entries.length ? entries.slice(0, count) : Array.from({ length: count }, (_, i) => ({ id: String(i), title: `[${i + 1}]`, price: p.words.price }));
+    // 313 Shown off on a stage, or as a flower to turn, the open product's card under it.
+    if (n.showcase) {
+      const card = (i: number) => {
+        const entry = shown[i];
+        if (!entry) return null;
+        return n.card ? <CardOf {...p} node={n.card} entry={{ id: entry.id, title: entry.title, price: entry.price ?? "", subtitle: entry.subtitle ?? "", imageUrl: entry.imageUrl ?? null, badge: entry.badge ?? "", rating: entry.rating ?? null, sale: entry.sale ?? null, tag: entry.tag ?? null, offer: entry.offer ?? null, groupPrice: entry.groupPrice ?? null }} /> : <span style={{ textAlign: "center", fontWeight: 700 }}>{entry.title}</span>;
+      };
+      return n.showcase.style === "stage" ? <StageCanvas node={n} entries={shown.slice(0, 8)} word={titleIn(n, lang, defaultLang) || null} dark={dark} brand={look.brand} card={card} /> : <BloomCanvas node={n} entries={shown.slice(0, 24)} dark={dark} brand={look.brand} card={card} />;
+    }
     const layout = n.layout ?? "grid";
     const wrap: CSSProperties =
       layout === "grid"
@@ -1412,9 +1427,10 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       <span style={wrap}>
         {shown.map((entry, i) =>
           n.card ? (
-            <span key={entry.id} style={layout === "carousel" ? { flex: `0 0 ${typeof n.card.width === "number" ? n.card.width : 160}px` } : quickAdd ? { display: "flex", flexDirection: "column" } : undefined}>
+            // 313 The round + beside the card.
+            <span key={entry.id} style={quickAdd && n.add_button === "compact" && layout === "list" ? { display: "grid", gridTemplateColumns: "minmax(0, 1fr) 40px", alignItems: "center", gap: 10 } : layout === "carousel" ? { flex: `0 0 ${typeof n.card.width === "number" ? n.card.width : 160}px` } : quickAdd ? { display: "flex", flexDirection: "column" } : undefined}>
               <CardOf {...p} node={n.card} entry={{ id: entry.id, title: entry.title, price: entry.price ?? "", subtitle: entry.subtitle ?? "", imageUrl: entry.imageUrl ?? null, badge: entry.badge ?? "", rating: entry.rating ?? null, sale: entry.sale ?? null, tag: entry.tag ?? null, enrolled: entry.enrolled === true, line: entry.line ?? null, offer: entry.offer ?? null, groupPrice: entry.groupPrice ?? null }} />
-              {quickAdd ? addButton : null}
+              {quickAdd ? (n.add_button === "compact" && layout === "list" ? <span data-studio-quick-add="compact" className="material-symbols-rounded" aria-hidden="true" style={{ width: 40, height: 40, borderRadius: 99, background: look.brand, color: inkOn(look.brand), display: "flex", alignItems: "center", justifyContent: "center", fontSize: 21 }}>add</span> : addButton) : null}
             </span>
           ) : (
             <span key={entry.id} data-studio-entry={entry.id} style={{ background: app.surface, borderRadius: 14, padding: 8, boxShadow: "0 2px 6px rgba(20,54,31,0.08)", display: layout === "list" ? "flex" : "block", gap: 8, minWidth: 0, ...(layout === "carousel" ? { flex: "0 0 60%" } : {}) }}>

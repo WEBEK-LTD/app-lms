@@ -40,6 +40,22 @@ final leqaaPhotoPaths = [
     '/flower-photos/$name.jpg',
 ];
 
+/// 313 The photos standing without their backdrop, as a shop's on plain
+/// white do once the app takes it away (public/flower-photos/cut).
+const _cuts = {
+  101: 'stems',
+  102: 'red-rose',
+  103: 'ceramic-vase',
+  104: 'ranunculus',
+  107: 'baby-breath',
+  108: 'orchid',
+  109: 'sunflowers',
+  110: 'garden-jug',
+};
+final leqaaCutPaths = [
+  for (final name in _cuts.values) '/flower-photos/cut/$name.webp',
+];
+
 /// The products' names in the shop's three languages.
 const _names = {
   101: ('Blush Garden', 'حديقة الورد', 'Pembe Bahçe'),
@@ -465,9 +481,21 @@ DemoApi leqaaStudioApi({
   required StudioDemo look,
   String primaryColor = '#8E2445',
   String lang = 'en',
+  bool cut = false,
 }) {
   final base = look.base;
-  final products = leqaaProducts(base, lang: lang);
+  Map<String, dynamic> shown(Map<String, dynamic> p) => cut
+      ? {
+          ...p,
+          if (_cuts[p['id']] case final name?)
+            'image_url': '$base/flower-photos/cut/$name.webp',
+        }
+      : p;
+  final products = [
+    for (final p in leqaaProducts(base, lang: lang))
+      // 313 Only what stands on its own, on the looks that show it so.
+      if (!cut || _cuts.containsKey(p['id'])) shown(p),
+  ];
   final api = DemoApi.leqaa()
     ..shopProducts = products
     ..shopCategories = _categories(base, lang)

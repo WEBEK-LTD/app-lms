@@ -2921,6 +2921,16 @@ class _CustomCards extends ConsumerWidget {
           ? int.tryParse(entry.id)
           : null;
       if (id == null) return cardOf(entry);
+      // 313 A round + beside the row.
+      if (node.compactAdd && node.layout == ItemsLayout.list) {
+        return Row(
+          children: [
+            Expanded(child: cardOf(entry)),
+            const SizedBox(width: 10),
+            QuickAddButton(productId: id, compact: true),
+          ],
+        );
+      }
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: fill ? MainAxisSize.max : MainAxisSize.min,

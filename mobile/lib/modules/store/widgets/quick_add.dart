@@ -30,7 +30,15 @@ double quickAddHeight(BuildContext context) =>
 /// options opens its page to choose them, so the wrong one never goes in.
 /// Out of stock, or a shop that can't sell, the button is off.
 class QuickAddButton extends ConsumerStatefulWidget {
-  const QuickAddButton({super.key, required this.productId, this.summary});
+  const QuickAddButton({
+    super.key,
+    required this.productId,
+    this.summary,
+    this.compact = false,
+  });
+
+  /// 313 A round + alone, beside a row of a list.
+  final bool compact;
 
   final int productId;
 
@@ -127,6 +135,32 @@ class _QuickAddButtonState extends ConsumerState<QuickAddButton> {
     final p = context.palette;
     final scheme = Theme.of(context).colorScheme;
     final off = _off;
+    if (widget.compact) {
+      return IconButton.filled(
+        key: ValueKey('quick-add-${widget.productId}'),
+        onPressed: off || _busy ? null : _add,
+        tooltip: off ? context.l10n.outOfStock : context.l10n.addToCart,
+        constraints: const BoxConstraints.tightFor(width: 44, height: 44),
+        style: IconButton.styleFrom(
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
+          disabledBackgroundColor: p.surfaceMuted,
+        ),
+        icon: _busy
+            ? SizedBox.square(
+                dimension: 16,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: scheme.onPrimary,
+                ),
+              )
+            : AppIcon(
+                AppIcons.add,
+                size: 20,
+                color: off ? p.textTertiary : scheme.onPrimary,
+              ),
+      );
+    }
     return SizedBox(
       height: MediaQuery.textScalerOf(context).scale(16) + 24,
       child: FilledButton(

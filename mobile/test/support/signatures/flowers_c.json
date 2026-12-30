@@ -1,0 +1,3690 @@
+{
+ "screens": {
+  "sign_in": {
+   "style": "photo",
+   "image_url": "http://localhost:3000/flower-photos/ranunculus.jpg",
+   "title": {
+    "en": "Who are the flowers for?",
+    "ar": "لمن هذه الزهور؟",
+    "tr": "Çiçekler kime?"
+   },
+   "subtitle": {
+    "en": "Sign in to send flowers, follow your orders and keep your cards.",
+    "ar": "سجّل الدخول لترسل الزهور وتتابع طلباتك وتحتفظ ببطاقاتك.",
+    "tr": "Çiçek göndermek, siparişlerinizi izlemek ve kartlarınızı saklamak için giriş yapın."
+   },
+   "show_logo": true
+  },
+  "account_menu": {
+   "header": "card",
+   "items": [
+    {
+     "key": "orders",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "wishlist",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "notifications",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "settings",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "help",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "privacy",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "terms",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    }
+   ]
+  },
+  "checkout": {
+   "look": "gift",
+   "mode": "gift",
+   "style": "steps",
+   "chips": "pill",
+   "surface": "plain",
+   "radius": 24,
+   "accent": "#C9472A",
+   "dark_accent": "#FF9466"
+  },
+  "system": {
+   "look": "large",
+   "font": {
+    "family": "Aref Ruqaa",
+    "weight": 700
+   }
+  }
+ },
+ "layout": {
+  "appearance": {
+   "template": "classic",
+   "theme_mode": "system",
+   "user_can_change_mode": true,
+   "font": "DM Sans",
+   "corners": "round",
+   "cards": "outlined",
+   "secondary_color": "#3B2145",
+   "font_family": "Instrument Sans",
+   "arabic_font": "Almarai",
+   "light_background": "#F6F2FA",
+   "light_surface": "#FFFFFF",
+   "dark_background": "#1C1122",
+   "dark_surface": "#2A1B32",
+   "font_files": [
+    {
+     "url": "http://localhost:3000/api/v1/fonts/ofl/instrumentsans/InstrumentSans%5Bwdth%2Cwght%5D.ttf",
+     "weight": null
+    }
+   ],
+   "arabic_font_files": [
+    {
+     "url": "http://localhost:3000/api/v1/fonts/ofl/almarai/Almarai-Regular.ttf",
+     "weight": 400
+    },
+    {
+     "url": "http://localhost:3000/api/v1/fonts/ofl/almarai/Almarai-Bold.ttf",
+     "weight": 600
+    }
+   ],
+   "page_fonts": [
+    {
+     "family": "Aref Ruqaa",
+     "files": [
+      {
+       "url": "http://localhost:3000/api/v1/fonts/ofl/arefruqaa/ArefRuqaa-Regular.ttf",
+       "weight": 400
+      },
+      {
+       "url": "http://localhost:3000/api/v1/fonts/ofl/arefruqaa/ArefRuqaa-Bold.ttf",
+       "weight": 600
+      }
+     ]
+    }
+   ]
+  },
+  "languages": {
+   "default": "en",
+   "available": [
+    "en"
+   ]
+  },
+  "tabs": [
+   {
+    "id": "home",
+    "label": "Home",
+    "icon": "home",
+    "target": {
+     "type": "page",
+     "page_slug": "home"
+    },
+    "translations": {
+     "ar": {
+      "label": "الرئيسية"
+     },
+     "tr": {
+      "label": "Ana sayfa"
+     }
+    }
+   },
+   {
+    "id": "shop",
+    "label": "Bouquets",
+    "icon": "local_florist",
+    "target": {
+     "type": "page",
+     "page_slug": "shop"
+    },
+    "translations": {
+     "ar": {
+      "label": "الباقات"
+     },
+     "tr": {
+      "label": "Buketler"
+     }
+    }
+   },
+   {
+    "id": "cart",
+    "label": "Send",
+    "icon": "redeem",
+    "target": {
+     "type": "page",
+     "page_slug": "cart"
+    },
+    "translations": {
+     "ar": {
+      "label": "إرسال"
+     },
+     "tr": {
+      "label": "Gönder"
+     }
+    }
+   },
+   {
+    "id": "orders",
+    "label": "Orders",
+    "icon": "local_shipping",
+    "target": {
+     "type": "page",
+     "page_slug": "orders"
+    },
+    "translations": {
+     "ar": {
+      "label": "الطلبات"
+     },
+     "tr": {
+      "label": "Siparişler"
+     }
+    }
+   },
+   {
+    "id": "account",
+    "label": "Account",
+    "icon": "person",
+    "target": {
+     "type": "page",
+     "page_slug": "account"
+    },
+    "translations": {
+     "ar": {
+      "label": "حسابي"
+     },
+     "tr": {
+      "label": "Hesabım"
+     }
+    }
+   }
+  ],
+  "pages": [
+   {
+    "slug": "home",
+    "title": "Home",
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": [],
+    "studio": {
+     "header": {
+      "type": "logo_actions",
+      "title": "Leqaa",
+      "buttons": [
+       "search",
+       "cart"
+      ],
+      "background": "#F6F2FA",
+      "color": "#2B1633",
+      "dark_background": "#1C1122",
+      "dark_color": "#F5ECF8",
+      "font": {
+       "family": "Aref Ruqaa",
+       "size": 25,
+       "weight": 700,
+       "line_height": 1.3
+      },
+      "style": "glass",
+      "translations": {
+       "ar": {
+        "title": "لقاء"
+       },
+       "tr": {
+        "title": "Leqaa"
+       }
+      }
+     },
+     "background": "#F6F2FA",
+     "dark_background": "#1C1122",
+     "body": {
+      "id": "sig-135",
+      "type": "column",
+      "padding": {
+       "top": 0,
+       "end": 0,
+       "bottom": 40,
+       "start": 0
+      },
+      "children": [
+       {
+        "id": "sig-1",
+        "type": "gift_sentence",
+        "name": "Who are the flowers for?",
+        "gift_sentence": {
+         "part": "sentence"
+        },
+        "font": {
+         "family": "Aref Ruqaa",
+         "size": 34,
+         "weight": 700,
+         "line_height": 1.3
+        },
+        "color": "#2B1633",
+        "dark_color": "#F5ECF8",
+        "border_color": "#C9472A",
+        "dark_border_color": "#FF9466",
+        "border_width": 1,
+        "margin": {
+         "top": 10,
+         "end": 20,
+         "bottom": 0,
+         "start": 20
+        }
+       },
+       {
+        "id": "sig-2",
+        "type": "items",
+        "name": "Loved most",
+        "source": "products",
+        "layout": "list",
+        "margin": {
+         "top": 20,
+         "end": 30,
+         "bottom": 0,
+         "start": 30
+        },
+        "query": {
+         "limit": 1,
+         "category_id": null,
+         "featured": false,
+         "sort": "popular",
+         "ids": []
+        },
+        "card": {
+         "id": "sig-3",
+         "type": "stack",
+         "height": 350,
+         "children": [
+          {
+           "id": "sig-4",
+           "type": "image",
+           "bind": "image",
+           "width": "fill",
+           "height": 326,
+           "fit": "cover",
+           "cutout": true,
+           "corners": {
+            "top_start": 26,
+            "top_end": 170,
+            "bottom_end": 26,
+            "bottom_start": 170
+           },
+           "background": "#F7DDE6",
+           "dark_background": "#45283B"
+          },
+          {
+           "id": "sig-5",
+           "type": "image",
+           "image_url": "http://localhost:3000/flower-photos/satin-bow.png",
+           "fit": "contain",
+           "width": 150,
+           "height": 138,
+           "place": {
+            "x": 27,
+            "y": 56
+           }
+          },
+          {
+           "id": "sig-6",
+           "type": "column",
+           "gap": 2,
+           "radius": 16,
+           "background": "#FFFFFF",
+           "dark_background": "#2A1B32",
+           "shadow": "soft",
+           "padding": {
+            "top": 11,
+            "end": 16,
+            "bottom": 11,
+            "start": 16
+           },
+           "place": {
+            "x": 44,
+            "y": 78
+           },
+           "width": 178,
+           "children": [
+            {
+             "id": "sig-7",
+             "type": "text",
+             "bind": "title",
+             "max_lines": 1,
+             "color": "#2B1633",
+             "dark_color": "#F5ECF8",
+             "font": {
+              "size": 14.5,
+              "weight": 700,
+              "line_height": 1.35
+             }
+            },
+            {
+             "id": "sig-8",
+             "type": "row",
+             "gap": 8,
+             "cross": "center",
+             "align": "start",
+             "children": [
+              {
+               "id": "sig-9",
+               "type": "text",
+               "bind": "price",
+               "max_lines": 1,
+               "color": "#B8401F",
+               "dark_color": "#FFA37D",
+               "font": {
+                "size": 13.5,
+                "weight": 700
+               }
+              },
+              {
+               "id": "sig-10",
+               "type": "text",
+               "bind": "was_price",
+               "max_lines": 1,
+               "color": "#6B5776",
+               "dark_color": "#C3B0CC",
+               "font": {
+                "size": 12
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "id": "sig-11",
+        "type": "row",
+        "name": "Ready to be sent",
+        "cross": "end",
+        "gap": 12,
+        "padding": {
+         "top": 34,
+         "end": 18,
+         "bottom": 14,
+         "start": 18
+        },
+        "children": [
+         {
+          "id": "sig-12",
+          "type": "column",
+          "width": "fill",
+          "gap": 4,
+          "children": [
+           {
+            "id": "sig-13",
+            "type": "text",
+            "text": "Ready to be sent",
+            "font": {
+             "family": "Aref Ruqaa",
+             "size": 27,
+             "weight": 700,
+             "line_height": 1.3
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "max_lines": 3,
+            "translations": {
+             "ar": {
+              "text": "جاهزة للإرسال"
+             },
+             "tr": {
+              "text": "Gönderilmeye hazır"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "sig-14",
+          "type": "text",
+          "text": "Shop all",
+          "font": {
+           "size": 13,
+           "weight": 700
+          },
+          "color": "#B8401F",
+          "dark_color": "#FFA37D",
+          "action": {
+           "type": "screen",
+           "screen": "search"
+          },
+          "padding": {
+           "top": 0,
+           "end": 0,
+           "bottom": 5,
+           "start": 0
+          },
+          "translations": {
+           "ar": {
+            "text": "تسوّق الكل"
+           },
+           "tr": {
+            "text": "Tümünü gör"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "sig-15",
+        "type": "items",
+        "name": "Ready to be sent",
+        "source": "products",
+        "layout": "carousel",
+        "gap": 14,
+        "padding": {
+         "top": 0,
+         "end": 18,
+         "bottom": 0,
+         "start": 18
+        },
+        "query": {
+         "limit": 10,
+         "category_id": null,
+         "featured": false,
+         "sort": "newest",
+         "ids": []
+        },
+        "card": {
+         "id": "sig-16",
+         "type": "column",
+         "width": 164,
+         "gap": 8,
+         "children": [
+          {
+           "id": "sig-17",
+           "type": "stack",
+           "width": 164,
+           "height": 190,
+           "children": [
+            {
+             "id": "sig-18",
+             "type": "image",
+             "bind": "image",
+             "width": 164,
+             "height": 190,
+             "fit": "cover",
+             "cutout": true,
+             "corners": {
+              "top_start": 85.28,
+              "top_end": 22,
+              "bottom_end": 85.28,
+              "bottom_start": 22
+             },
+             "background": "#F3E3EE",
+             "dark_background": "#3A2643"
+            },
+            {
+             "id": "sig-19",
+             "type": "text",
+             "bind": "sale",
+             "font": {
+              "size": 11.5,
+              "weight": 700
+             },
+             "color": "#FFFFFF",
+             "dark_color": "#2B1633",
+             "background": "#C9472A",
+             "dark_background": "#FF9466",
+             "radius": 40,
+             "padding": {
+              "top": 4,
+              "end": 10,
+              "bottom": 4,
+              "start": 10
+             },
+             "place": {
+              "x": 6,
+              "y": 86
+             }
+            }
+           ]
+          },
+          {
+           "id": "sig-20",
+           "type": "text",
+           "bind": "title",
+           "max_lines": 2,
+           "color": "#2B1633",
+           "dark_color": "#F5ECF8",
+           "font": {
+            "size": 14.5,
+            "weight": 600,
+            "line_height": 1.35
+           }
+          },
+          {
+           "id": "sig-21",
+           "type": "row",
+           "gap": 8,
+           "cross": "center",
+           "align": "start",
+           "children": [
+            {
+             "id": "sig-22",
+             "type": "text",
+             "bind": "price",
+             "max_lines": 1,
+             "color": "#B8401F",
+             "dark_color": "#FFA37D",
+             "font": {
+              "size": 14,
+              "weight": 700
+             }
+            },
+            {
+             "id": "sig-23",
+             "type": "text",
+             "bind": "was_price",
+             "max_lines": 1,
+             "color": "#6B5776",
+             "dark_color": "#C3B0CC",
+             "font": {
+              "size": 12.5
+             }
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "id": "sig-24",
+        "type": "row",
+        "name": "Or start with what you want to say",
+        "cross": "end",
+        "gap": 12,
+        "padding": {
+         "top": 34,
+         "end": 18,
+         "bottom": 14,
+         "start": 18
+        },
+        "children": [
+         {
+          "id": "sig-25",
+          "type": "column",
+          "width": "fill",
+          "gap": 4,
+          "children": [
+           {
+            "id": "sig-26",
+            "type": "text",
+            "text": "Or start with what you want to say",
+            "font": {
+             "family": "Aref Ruqaa",
+             "size": 24,
+             "weight": 700,
+             "line_height": 1.3
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "max_lines": 3,
+            "translations": {
+             "ar": {
+              "text": "أو ابدأ بما تودّ أن تقوله"
+             },
+             "tr": {
+              "text": "Ya da söylemek istediğinizle başlayın"
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sig-27",
+        "type": "column",
+        "name": "Every occasion",
+        "padding": {
+         "top": 0,
+         "end": 18,
+         "bottom": 0,
+         "start": 18
+        },
+        "children": [
+         {
+          "id": "sig-28",
+          "type": "row",
+          "name": "Love",
+          "cross": "center",
+          "gap": 12,
+          "padding": {
+           "top": 10,
+           "end": 0,
+           "bottom": 10,
+           "start": 0
+          },
+          "action": {
+           "type": "screen",
+           "screen": "search"
+          },
+          "children": [
+           {
+            "id": "sig-29",
+            "type": "text",
+            "text": "Love",
+            "font": {
+             "family": "Aref Ruqaa",
+             "size": 27,
+             "weight": 700,
+             "line_height": 1.3
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "width": "fill",
+            "translations": {
+             "ar": {
+              "text": "حب"
+             },
+             "tr": {
+              "text": "Aşk"
+             }
+            }
+           },
+           {
+            "id": "sig-30",
+            "type": "icon",
+            "icon": "arrow_forward",
+            "icon_size": 21,
+            "color": "#B8401F",
+            "dark_color": "#FFA37D",
+            "mirror": true
+           }
+          ]
+         },
+         {
+          "id": "sig-31",
+          "type": "divider",
+          "height": 1,
+          "background": "#E4DAEC",
+          "dark_background": "#43304D"
+         },
+         {
+          "id": "sig-32",
+          "type": "row",
+          "name": "Birthday",
+          "cross": "center",
+          "gap": 12,
+          "padding": {
+           "top": 10,
+           "end": 0,
+           "bottom": 10,
+           "start": 0
+          },
+          "action": {
+           "type": "screen",
+           "screen": "search"
+          },
+          "children": [
+           {
+            "id": "sig-33",
+            "type": "text",
+            "text": "Birthday",
+            "font": {
+             "family": "Aref Ruqaa",
+             "size": 27,
+             "weight": 700,
+             "line_height": 1.3
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "width": "fill",
+            "translations": {
+             "ar": {
+              "text": "عيد ميلاد"
+             },
+             "tr": {
+              "text": "Doğum günü"
+             }
+            }
+           },
+           {
+            "id": "sig-34",
+            "type": "icon",
+            "icon": "arrow_forward",
+            "icon_size": 21,
+            "color": "#B8401F",
+            "dark_color": "#FFA37D",
+            "mirror": true
+           }
+          ]
+         },
+         {
+          "id": "sig-35",
+          "type": "divider",
+          "height": 1,
+          "background": "#E4DAEC",
+          "dark_background": "#43304D"
+         },
+         {
+          "id": "sig-36",
+          "type": "row",
+          "name": "New baby",
+          "cross": "center",
+          "gap": 12,
+          "padding": {
+           "top": 10,
+           "end": 0,
+           "bottom": 10,
+           "start": 0
+          },
+          "action": {
+           "type": "screen",
+           "screen": "search"
+          },
+          "children": [
+           {
+            "id": "sig-37",
+            "type": "text",
+            "text": "New baby",
+            "font": {
+             "family": "Aref Ruqaa",
+             "size": 27,
+             "weight": 700,
+             "line_height": 1.3
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "width": "fill",
+            "translations": {
+             "ar": {
+              "text": "مولود جديد"
+             },
+             "tr": {
+              "text": "Yeni bebek"
+             }
+            }
+           },
+           {
+            "id": "sig-38",
+            "type": "icon",
+            "icon": "arrow_forward",
+            "icon_size": 21,
+            "color": "#B8401F",
+            "dark_color": "#FFA37D",
+            "mirror": true
+           }
+          ]
+         },
+         {
+          "id": "sig-39",
+          "type": "divider",
+          "height": 1,
+          "background": "#E4DAEC",
+          "dark_background": "#43304D"
+         },
+         {
+          "id": "sig-40",
+          "type": "row",
+          "name": "Sympathy",
+          "cross": "center",
+          "gap": 12,
+          "padding": {
+           "top": 10,
+           "end": 0,
+           "bottom": 10,
+           "start": 0
+          },
+          "action": {
+           "type": "screen",
+           "screen": "search"
+          },
+          "children": [
+           {
+            "id": "sig-41",
+            "type": "text",
+            "text": "Sympathy",
+            "font": {
+             "family": "Aref Ruqaa",
+             "size": 27,
+             "weight": 700,
+             "line_height": 1.3
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "width": "fill",
+            "translations": {
+             "ar": {
+              "text": "مواساة"
+             },
+             "tr": {
+              "text": "Taziye"
+             }
+            }
+           },
+           {
+            "id": "sig-42",
+            "type": "icon",
+            "icon": "arrow_forward",
+            "icon_size": 21,
+            "color": "#B8401F",
+            "dark_color": "#FFA37D",
+            "mirror": true
+           }
+          ]
+         },
+         {
+          "id": "sig-43",
+          "type": "divider",
+          "height": 1,
+          "background": "#E4DAEC",
+          "dark_background": "#43304D"
+         },
+         {
+          "id": "sig-44",
+          "type": "row",
+          "name": "Congratulations",
+          "cross": "center",
+          "gap": 12,
+          "padding": {
+           "top": 10,
+           "end": 0,
+           "bottom": 10,
+           "start": 0
+          },
+          "action": {
+           "type": "screen",
+           "screen": "search"
+          },
+          "children": [
+           {
+            "id": "sig-45",
+            "type": "text",
+            "text": "Congratulations",
+            "font": {
+             "family": "Aref Ruqaa",
+             "size": 27,
+             "weight": 700,
+             "line_height": 1.3
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "width": "fill",
+            "translations": {
+             "ar": {
+              "text": "تهنئة"
+             },
+             "tr": {
+              "text": "Tebrikler"
+             }
+            }
+           },
+           {
+            "id": "sig-46",
+            "type": "icon",
+            "icon": "arrow_forward",
+            "icon_size": 21,
+            "color": "#B8401F",
+            "dark_color": "#FFA37D",
+            "mirror": true
+           }
+          ]
+         },
+         {
+          "id": "sig-47",
+          "type": "divider",
+          "height": 1,
+          "background": "#E4DAEC",
+          "dark_background": "#43304D"
+         }
+        ]
+       },
+       {
+        "id": "sig-48",
+        "type": "row",
+        "name": "The card writes itself",
+        "cross": "end",
+        "gap": 12,
+        "padding": {
+         "top": 34,
+         "end": 18,
+         "bottom": 14,
+         "start": 18
+        },
+        "children": [
+         {
+          "id": "sig-49",
+          "type": "column",
+          "width": "fill",
+          "gap": 4,
+          "children": [
+           {
+            "id": "sig-50",
+            "type": "text",
+            "text": "The card writes itself",
+            "font": {
+             "family": "Aref Ruqaa",
+             "size": 27,
+             "weight": 700,
+             "line_height": 1.3
+            },
+            "color": "#B8401F",
+            "dark_color": "#FFA37D",
+            "max_lines": 3,
+            "translations": {
+             "ar": {
+              "text": "البطاقة تكتب نفسها"
+             },
+             "tr": {
+              "text": "Kart kendini yazar"
+             }
+            }
+           },
+           {
+            "id": "sig-51",
+            "type": "text",
+            "text": "Choose the occasion and the words, and it goes with the flowers.",
+            "font": {
+             "size": 13.5,
+             "line_height": 1.5
+            },
+            "color": "#6B5776",
+            "dark_color": "#C3B0CC",
+            "max_lines": 3,
+            "translations": {
+             "ar": {
+              "text": "اختر المناسبة والكلمات، فتصل مع الورود."
+             },
+             "tr": {
+              "text": "Vesileyi ve sözleri seçin, çiçeklerle birlikte gitsin."
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sig-52",
+        "type": "gift_sentence",
+        "name": "The card writes itself",
+        "gift_sentence": {
+         "part": "card"
+        },
+        "font": {
+         "family": "Aref Ruqaa",
+         "size": 25,
+         "weight": 400,
+         "line_height": 1.3
+        },
+        "color": "#2B1633",
+        "dark_color": "#F5ECF8",
+        "border_color": "#C9472A",
+        "dark_border_color": "#FF9466",
+        "border_width": 1,
+        "background": "#FFFEFB",
+        "dark_background": "#2A1B32",
+        "margin": {
+         "top": 0,
+         "end": 18,
+         "bottom": 0,
+         "start": 18
+        }
+       },
+       {
+        "id": "sig-53",
+        "type": "row",
+        "name": "Choose by what's inside",
+        "cross": "end",
+        "gap": 12,
+        "padding": {
+         "top": 34,
+         "end": 18,
+         "bottom": 14,
+         "start": 18
+        },
+        "children": [
+         {
+          "id": "sig-54",
+          "type": "column",
+          "width": "fill",
+          "gap": 4,
+          "children": [
+           {
+            "id": "sig-55",
+            "type": "text",
+            "text": "Choose by what's inside",
+            "font": {
+             "family": "Aref Ruqaa",
+             "size": 27,
+             "weight": 700,
+             "line_height": 1.3
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "max_lines": 3,
+            "translations": {
+             "ar": {
+              "text": "اختر حسب ما بداخلها"
+             },
+             "tr": {
+              "text": "İçindekine göre seçin"
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sig-56",
+        "type": "column",
+        "name": "Collections",
+        "children": [
+         {
+          "id": "sig-57",
+          "type": "row",
+          "height": 13,
+          "width": "fill",
+          "background": "#C9472A",
+          "dark_background": "#FF9466",
+          "children": []
+         },
+         {
+          "id": "sig-58",
+          "type": "row",
+          "scroll": true,
+          "gap": 14,
+          "cross": "start",
+          "padding": {
+           "top": 0,
+           "end": 18,
+           "bottom": 12,
+           "start": 18
+          },
+          "children": [
+           {
+            "id": "sig-59",
+            "type": "column",
+            "name": "Roses",
+            "width": 132,
+            "cross": "center",
+            "action": {
+             "type": "screen",
+             "screen": "search"
+            },
+            "children": [
+             {
+              "id": "sig-60",
+              "type": "row",
+              "width": 2,
+              "height": 18,
+              "background": "#C9472A",
+              "dark_background": "#FF9466",
+              "children": []
+             },
+             {
+              "id": "sig-61",
+              "type": "column",
+              "width": 132,
+              "gap": 9,
+              "cross": "center",
+              "background": "#FFFEFB",
+              "dark_background": "#2A1B32",
+              "corners": {
+               "top_start": 26,
+               "top_end": 26,
+               "bottom_end": 9,
+               "bottom_start": 9
+              },
+              "shadow": "soft",
+              "padding": {
+               "top": 10,
+               "end": 9,
+               "bottom": 14,
+               "start": 9
+              },
+              "rotation": -1.5,
+              "children": [
+               {
+                "id": "sig-62",
+                "type": "row",
+                "width": 11,
+                "height": 11,
+                "radius": 6,
+                "background": "#F6F2FA",
+                "dark_background": "#1C1122",
+                "border_color": "#E4DAEC",
+                "dark_border_color": "#43304D",
+                "border_width": 1,
+                "children": []
+               },
+               {
+                "id": "sig-63",
+                "type": "image",
+                "image_url": "http://localhost:3000/flower-photos/red-rose.jpg",
+                "fit": "cover",
+                "width": 114,
+                "height": 112,
+                "radius": 10
+               },
+               {
+                "id": "sig-64",
+                "type": "text",
+                "text": "Roses",
+                "font": {
+                 "family": "Aref Ruqaa",
+                 "size": 18,
+                 "weight": 700,
+                 "line_height": 1.3
+                },
+                "color": "#2B1633",
+                "dark_color": "#F5ECF8",
+                "text_align": "center",
+                "max_lines": 2,
+                "translations": {
+                 "ar": {
+                  "text": "الورود"
+                 },
+                 "tr": {
+                  "text": "Güller"
+                 }
+                }
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "id": "sig-65",
+            "type": "column",
+            "name": "Signature bouquets",
+            "width": 132,
+            "cross": "center",
+            "action": {
+             "type": "screen",
+             "screen": "search"
+            },
+            "children": [
+             {
+              "id": "sig-66",
+              "type": "row",
+              "width": 2,
+              "height": 34,
+              "background": "#C9472A",
+              "dark_background": "#FF9466",
+              "children": []
+             },
+             {
+              "id": "sig-67",
+              "type": "column",
+              "width": 132,
+              "gap": 9,
+              "cross": "center",
+              "background": "#FFFEFB",
+              "dark_background": "#2A1B32",
+              "corners": {
+               "top_start": 26,
+               "top_end": 26,
+               "bottom_end": 9,
+               "bottom_start": 9
+              },
+              "shadow": "soft",
+              "padding": {
+               "top": 10,
+               "end": 9,
+               "bottom": 14,
+               "start": 9
+              },
+              "rotation": 1,
+              "children": [
+               {
+                "id": "sig-68",
+                "type": "row",
+                "width": 11,
+                "height": 11,
+                "radius": 6,
+                "background": "#F6F2FA",
+                "dark_background": "#1C1122",
+                "border_color": "#E4DAEC",
+                "dark_border_color": "#43304D",
+                "border_width": 1,
+                "children": []
+               },
+               {
+                "id": "sig-69",
+                "type": "image",
+                "image_url": "http://localhost:3000/flower-photos/blush-bouquet.jpg",
+                "fit": "cover",
+                "width": 114,
+                "height": 112,
+                "radius": 10
+               },
+               {
+                "id": "sig-70",
+                "type": "text",
+                "text": "Signature bouquets",
+                "font": {
+                 "family": "Aref Ruqaa",
+                 "size": 18,
+                 "weight": 700,
+                 "line_height": 1.3
+                },
+                "color": "#2B1633",
+                "dark_color": "#F5ECF8",
+                "text_align": "center",
+                "max_lines": 2,
+                "translations": {
+                 "ar": {
+                  "text": "الباقات المميّزة"
+                 },
+                 "tr": {
+                  "text": "İmza buketler"
+                 }
+                }
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "id": "sig-71",
+            "type": "column",
+            "name": "In season",
+            "width": 132,
+            "cross": "center",
+            "action": {
+             "type": "screen",
+             "screen": "search"
+            },
+            "children": [
+             {
+              "id": "sig-72",
+              "type": "row",
+              "width": 2,
+              "height": 24,
+              "background": "#C9472A",
+              "dark_background": "#FF9466",
+              "children": []
+             },
+             {
+              "id": "sig-73",
+              "type": "column",
+              "width": 132,
+              "gap": 9,
+              "cross": "center",
+              "background": "#FFFEFB",
+              "dark_background": "#2A1B32",
+              "corners": {
+               "top_start": 26,
+               "top_end": 26,
+               "bottom_end": 9,
+               "bottom_start": 9
+              },
+              "shadow": "soft",
+              "padding": {
+               "top": 10,
+               "end": 9,
+               "bottom": 14,
+               "start": 9
+              },
+              "rotation": -0.5,
+              "children": [
+               {
+                "id": "sig-74",
+                "type": "row",
+                "width": 11,
+                "height": 11,
+                "radius": 6,
+                "background": "#F6F2FA",
+                "dark_background": "#1C1122",
+                "border_color": "#E4DAEC",
+                "dark_border_color": "#43304D",
+                "border_width": 1,
+                "children": []
+               },
+               {
+                "id": "sig-75",
+                "type": "image",
+                "image_url": "http://localhost:3000/flower-photos/ranunculus.jpg",
+                "fit": "cover",
+                "width": 114,
+                "height": 112,
+                "radius": 10
+               },
+               {
+                "id": "sig-76",
+                "type": "text",
+                "text": "In season",
+                "font": {
+                 "family": "Aref Ruqaa",
+                 "size": 18,
+                 "weight": 700,
+                 "line_height": 1.3
+                },
+                "color": "#2B1633",
+                "dark_color": "#F5ECF8",
+                "text_align": "center",
+                "max_lines": 2,
+                "translations": {
+                 "ar": {
+                  "text": "زهور الموسم"
+                 },
+                 "tr": {
+                  "text": "Mevsimin çiçekleri"
+                 }
+                }
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "id": "sig-77",
+            "type": "column",
+            "name": "Gift sets",
+            "width": 132,
+            "cross": "center",
+            "action": {
+             "type": "screen",
+             "screen": "search"
+            },
+            "children": [
+             {
+              "id": "sig-78",
+              "type": "row",
+              "width": 2,
+              "height": 40,
+              "background": "#C9472A",
+              "dark_background": "#FF9466",
+              "children": []
+             },
+             {
+              "id": "sig-79",
+              "type": "column",
+              "width": 132,
+              "gap": 9,
+              "cross": "center",
+              "background": "#FFFEFB",
+              "dark_background": "#2A1B32",
+              "corners": {
+               "top_start": 26,
+               "top_end": 26,
+               "bottom_end": 9,
+               "bottom_start": 9
+              },
+              "shadow": "soft",
+              "padding": {
+               "top": 10,
+               "end": 9,
+               "bottom": 14,
+               "start": 9
+              },
+              "rotation": 1.5,
+              "children": [
+               {
+                "id": "sig-80",
+                "type": "row",
+                "width": 11,
+                "height": 11,
+                "radius": 6,
+                "background": "#F6F2FA",
+                "dark_background": "#1C1122",
+                "border_color": "#E4DAEC",
+                "dark_border_color": "#43304D",
+                "border_width": 1,
+                "children": []
+               },
+               {
+                "id": "sig-81",
+                "type": "image",
+                "image_url": "http://localhost:3000/flower-photos/garden-jug.jpg",
+                "fit": "cover",
+                "width": 114,
+                "height": 112,
+                "radius": 10
+               },
+               {
+                "id": "sig-82",
+                "type": "text",
+                "text": "Gift sets",
+                "font": {
+                 "family": "Aref Ruqaa",
+                 "size": 18,
+                 "weight": 700,
+                 "line_height": 1.3
+                },
+                "color": "#2B1633",
+                "dark_color": "#F5ECF8",
+                "text_align": "center",
+                "max_lines": 2,
+                "translations": {
+                 "ar": {
+                  "text": "مجموعات الهدايا"
+                 },
+                 "tr": {
+                  "text": "Hediye setleri"
+                 }
+                }
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "id": "sig-83",
+            "type": "column",
+            "name": "Plants",
+            "width": 132,
+            "cross": "center",
+            "action": {
+             "type": "screen",
+             "screen": "search"
+            },
+            "children": [
+             {
+              "id": "sig-84",
+              "type": "row",
+              "width": 2,
+              "height": 20,
+              "background": "#C9472A",
+              "dark_background": "#FF9466",
+              "children": []
+             },
+             {
+              "id": "sig-85",
+              "type": "column",
+              "width": 132,
+              "gap": 9,
+              "cross": "center",
+              "background": "#FFFEFB",
+              "dark_background": "#2A1B32",
+              "corners": {
+               "top_start": 26,
+               "top_end": 26,
+               "bottom_end": 9,
+               "bottom_start": 9
+              },
+              "shadow": "soft",
+              "padding": {
+               "top": 10,
+               "end": 9,
+               "bottom": 14,
+               "start": 9
+              },
+              "rotation": -1,
+              "children": [
+               {
+                "id": "sig-86",
+                "type": "row",
+                "width": 11,
+                "height": 11,
+                "radius": 6,
+                "background": "#F6F2FA",
+                "dark_background": "#1C1122",
+                "border_color": "#E4DAEC",
+                "dark_border_color": "#43304D",
+                "border_width": 1,
+                "children": []
+               },
+               {
+                "id": "sig-87",
+                "type": "image",
+                "image_url": "http://localhost:3000/flower-photos/orchid.jpg",
+                "fit": "cover",
+                "width": 114,
+                "height": 112,
+                "radius": 10
+               },
+               {
+                "id": "sig-88",
+                "type": "text",
+                "text": "Plants",
+                "font": {
+                 "family": "Aref Ruqaa",
+                 "size": 18,
+                 "weight": 700,
+                 "line_height": 1.3
+                },
+                "color": "#2B1633",
+                "dark_color": "#F5ECF8",
+                "text_align": "center",
+                "max_lines": 2,
+                "translations": {
+                 "ar": {
+                  "text": "النباتات"
+                 },
+                 "tr": {
+                  "text": "Bitkiler"
+                 }
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sig-89",
+        "type": "flash_sale",
+        "name": "Flash sale",
+        "text": "Fresh picks at sale prices",
+        "flash_sale": {
+         "look": "banner",
+         "limit": 6,
+         "countdown": true,
+         "stock_bar": true,
+         "accent": "#C9472A"
+        },
+        "radius": 24,
+        "margin": {
+         "top": 30,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        },
+        "translations": {
+         "ar": {
+          "text": "اختيارات طازجة بأسعار مخفّضة"
+         },
+         "tr": {
+          "text": "İndirimli taze seçimler"
+         }
+        }
+       },
+       {
+        "id": "sig-90",
+        "type": "coupon",
+        "name": "A code for your first bouquet",
+        "code": "WELCOME",
+        "coupon": {
+         "look": "ticket",
+         "bind": "public"
+        },
+        "radius": 18,
+        "color": "#C9472A",
+        "margin": {
+         "top": 16,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        }
+       },
+       {
+        "id": "sig-91",
+        "type": "row",
+        "name": "The most sent",
+        "cross": "end",
+        "gap": 12,
+        "padding": {
+         "top": 34,
+         "end": 18,
+         "bottom": 14,
+         "start": 18
+        },
+        "children": [
+         {
+          "id": "sig-92",
+          "type": "column",
+          "width": "fill",
+          "gap": 4,
+          "children": [
+           {
+            "id": "sig-93",
+            "type": "text",
+            "text": "The most sent",
+            "font": {
+             "family": "Aref Ruqaa",
+             "size": 27,
+             "weight": 700,
+             "line_height": 1.3
+            },
+            "color": "#B8401F",
+            "dark_color": "#FFA37D",
+            "max_lines": 3,
+            "translations": {
+             "ar": {
+              "text": "الأكثر إهداءً"
+             },
+             "tr": {
+              "text": "En çok gönderilenler"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "sig-94",
+          "type": "text",
+          "text": "Shop all",
+          "font": {
+           "size": 13,
+           "weight": 700
+          },
+          "color": "#B8401F",
+          "dark_color": "#FFA37D",
+          "action": {
+           "type": "screen",
+           "screen": "search"
+          },
+          "padding": {
+           "top": 0,
+           "end": 0,
+           "bottom": 5,
+           "start": 0
+          },
+          "translations": {
+           "ar": {
+            "text": "تسوّق الكل"
+           },
+           "tr": {
+            "text": "Tümünü gör"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "sig-95",
+        "type": "items",
+        "name": "The most sent",
+        "source": "products",
+        "layout": "list",
+        "add_button": "compact",
+        "gap": 0,
+        "padding": {
+         "top": 0,
+         "end": 18,
+         "bottom": 0,
+         "start": 18
+        },
+        "query": {
+         "limit": 5,
+         "category_id": null,
+         "featured": false,
+         "sort": "popular",
+         "ids": []
+        },
+        "card": {
+         "id": "sig-96",
+         "type": "column",
+         "children": [
+          {
+           "id": "sig-97",
+           "type": "row",
+           "gap": 14,
+           "cross": "center",
+           "padding": {
+            "top": 11,
+            "end": 0,
+            "bottom": 11,
+            "start": 0
+           },
+           "children": [
+            {
+             "id": "sig-98",
+             "type": "image",
+             "bind": "image",
+             "width": 58,
+             "height": 58,
+             "fit": "cover",
+             "cutout": true,
+             "radius": 24,
+             "background": "#F3E3EE",
+             "dark_background": "#3A2643"
+            },
+            {
+             "id": "sig-99",
+             "type": "text",
+             "bind": "title",
+             "max_lines": 2,
+             "color": "#2B1633",
+             "dark_color": "#F5ECF8",
+             "font": {
+              "size": 15,
+              "weight": 600,
+              "line_height": 1.35
+             },
+             "width": "fill"
+            },
+            {
+             "id": "sig-100",
+             "type": "text",
+             "bind": "price",
+             "max_lines": 1,
+             "color": "#B8401F",
+             "dark_color": "#FFA37D",
+             "font": {
+              "size": 14,
+              "weight": 700
+             }
+            }
+           ]
+          },
+          {
+           "id": "sig-101",
+           "type": "divider",
+           "height": 1,
+           "background": "#E4DAEC",
+           "dark_background": "#43304D"
+          }
+         ]
+        }
+       },
+       {
+        "id": "sig-102",
+        "type": "column",
+        "name": "Build your bouquet",
+        "gap": 14,
+        "radius": 24,
+        "padding": {
+         "top": 22,
+         "end": 20,
+         "bottom": 22,
+         "start": 20
+        },
+        "margin": {
+         "top": 34,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        },
+        "background": "#F3E3EE",
+        "dark_background": "#2A1B32",
+        "action": {
+         "type": "screen",
+         "screen": "search",
+         "flow": "bouquet"
+        },
+        "children": [
+         {
+          "id": "sig-103",
+          "type": "column",
+          "gap": 4,
+          "children": [
+           {
+            "id": "sig-104",
+            "type": "text",
+            "text": "Build your bouquet",
+            "font": {
+             "family": "Aref Ruqaa",
+             "size": 27,
+             "weight": 700,
+             "line_height": 1.3
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "translations": {
+             "ar": {
+              "text": "صمّم باقتك"
+             },
+             "tr": {
+              "text": "Buketinizi oluşturun"
+             }
+            }
+           },
+           {
+            "id": "sig-105",
+            "type": "text",
+            "text": "Choose the flowers, the wrap and the card.",
+            "font": {
+             "size": 13.5,
+             "line_height": 1.5
+            },
+            "color": "#6B5776",
+            "dark_color": "#C3B0CC",
+            "translations": {
+             "ar": {
+              "text": "اختر الزهور والتغليف والبطاقة."
+             },
+             "tr": {
+              "text": "Çiçekleri, ambalajı ve kartı seçin."
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "sig-106",
+          "type": "row",
+          "gap": 8,
+          "children": [
+           {
+            "id": "sig-107",
+            "type": "column",
+            "width": "fill",
+            "gap": 7,
+            "cross": "center",
+            "children": [
+             {
+              "id": "sig-108",
+              "type": "icon",
+              "icon": "local_florist",
+              "icon_size": 22,
+              "color": "#B8401F",
+              "dark_color": "#FFA37D",
+              "background": "#FFFFFF",
+              "dark_background": "#1C1122",
+              "radius": 40,
+              "padding": {
+               "top": 13,
+               "end": 13,
+               "bottom": 13,
+               "start": 13
+              }
+             },
+             {
+              "id": "sig-109",
+              "type": "text",
+              "text": "Flowers",
+              "font": {
+               "size": 12.5,
+               "weight": 600
+              },
+              "color": "#2B1633",
+              "dark_color": "#F5ECF8",
+              "text_align": "center",
+              "translations": {
+               "ar": {
+                "text": "الزهور"
+               },
+               "tr": {
+                "text": "Çiçekler"
+               }
+              }
+             }
+            ]
+           },
+           {
+            "id": "sig-110",
+            "type": "column",
+            "width": "fill",
+            "gap": 7,
+            "cross": "center",
+            "children": [
+             {
+              "id": "sig-111",
+              "type": "icon",
+              "icon": "redeem",
+              "icon_size": 22,
+              "color": "#B8401F",
+              "dark_color": "#FFA37D",
+              "background": "#FFFFFF",
+              "dark_background": "#1C1122",
+              "radius": 40,
+              "padding": {
+               "top": 13,
+               "end": 13,
+               "bottom": 13,
+               "start": 13
+              }
+             },
+             {
+              "id": "sig-112",
+              "type": "text",
+              "text": "Wrap",
+              "font": {
+               "size": 12.5,
+               "weight": 600
+              },
+              "color": "#2B1633",
+              "dark_color": "#F5ECF8",
+              "text_align": "center",
+              "translations": {
+               "ar": {
+                "text": "التغليف"
+               },
+               "tr": {
+                "text": "Ambalaj"
+               }
+              }
+             }
+            ]
+           },
+           {
+            "id": "sig-113",
+            "type": "column",
+            "width": "fill",
+            "gap": 7,
+            "cross": "center",
+            "children": [
+             {
+              "id": "sig-114",
+              "type": "icon",
+              "icon": "edit_note",
+              "icon_size": 22,
+              "color": "#B8401F",
+              "dark_color": "#FFA37D",
+              "background": "#FFFFFF",
+              "dark_background": "#1C1122",
+              "radius": 40,
+              "padding": {
+               "top": 13,
+               "end": 13,
+               "bottom": 13,
+               "start": 13
+              }
+             },
+             {
+              "id": "sig-115",
+              "type": "text",
+              "text": "Card",
+              "font": {
+               "size": 12.5,
+               "weight": 600
+              },
+              "color": "#2B1633",
+              "dark_color": "#F5ECF8",
+              "text_align": "center",
+              "translations": {
+               "ar": {
+                "text": "البطاقة"
+               },
+               "tr": {
+                "text": "Kart"
+               }
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "sig-116",
+          "type": "button",
+          "name": "Start",
+          "text": "Start",
+          "icon": "arrow_forward",
+          "icon_position": "end",
+          "width": "hug",
+          "height": 48,
+          "radius": 24,
+          "padding": {
+           "top": 0,
+           "end": 22,
+           "bottom": 0,
+           "start": 22
+          },
+          "self_align": "start",
+          "background": "#C9472A",
+          "dark_background": "#FF9466",
+          "color": "#FFFFFF",
+          "dark_color": "#2B1633",
+          "font": {
+           "size": 15,
+           "weight": 700
+          },
+          "motion": {
+           "press": "shrink"
+          },
+          "action": {
+           "type": "screen",
+           "screen": "search",
+           "flow": "bouquet"
+          },
+          "translations": {
+           "ar": {
+            "text": "ابدأ"
+           },
+           "tr": {
+            "text": "Başla"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "sig-117",
+        "type": "row",
+        "name": "All the flowers",
+        "cross": "end",
+        "gap": 12,
+        "padding": {
+         "top": 34,
+         "end": 18,
+         "bottom": 14,
+         "start": 18
+        },
+        "children": [
+         {
+          "id": "sig-118",
+          "type": "column",
+          "width": "fill",
+          "gap": 4,
+          "children": [
+           {
+            "id": "sig-119",
+            "type": "text",
+            "text": "All the flowers",
+            "font": {
+             "family": "Aref Ruqaa",
+             "size": 27,
+             "weight": 700,
+             "line_height": 1.3
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "max_lines": 3,
+            "translations": {
+             "ar": {
+              "text": "كل الورود"
+             },
+             "tr": {
+              "text": "Bütün çiçekler"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "sig-120",
+          "type": "text",
+          "text": "Shop all",
+          "font": {
+           "size": 13,
+           "weight": 700
+          },
+          "color": "#B8401F",
+          "dark_color": "#FFA37D",
+          "action": {
+           "type": "screen",
+           "screen": "search"
+          },
+          "padding": {
+           "top": 0,
+           "end": 0,
+           "bottom": 5,
+           "start": 0
+          },
+          "translations": {
+           "ar": {
+            "text": "تسوّق الكل"
+           },
+           "tr": {
+            "text": "Tümünü gör"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "sig-121",
+        "type": "items",
+        "name": "All the flowers",
+        "source": "products",
+        "layout": "grid",
+        "columns": 2,
+        "gap": 14,
+        "padding": {
+         "top": 0,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        },
+        "query": {
+         "limit": 6,
+         "category_id": null,
+         "featured": false,
+         "sort": "newest",
+         "ids": []
+        },
+        "card": {
+         "id": "sig-122",
+         "type": "column",
+         "gap": 8,
+         "children": [
+          {
+           "id": "sig-123",
+           "type": "stack",
+           "width": "fill",
+           "height": 190,
+           "children": [
+            {
+             "id": "sig-124",
+             "type": "image",
+             "bind": "image",
+             "width": "fill",
+             "height": 190,
+             "fit": "cover",
+             "cutout": true,
+             "corners": {
+              "top_start": 88.4,
+              "top_end": 22,
+              "bottom_end": 88.4,
+              "bottom_start": 22
+             },
+             "background": "#F3E3EE",
+             "dark_background": "#3A2643"
+            },
+            {
+             "id": "sig-125",
+             "type": "text",
+             "bind": "sale",
+             "font": {
+              "size": 11.5,
+              "weight": 700
+             },
+             "color": "#FFFFFF",
+             "dark_color": "#2B1633",
+             "background": "#C9472A",
+             "dark_background": "#FF9466",
+             "radius": 40,
+             "padding": {
+              "top": 4,
+              "end": 10,
+              "bottom": 4,
+              "start": 10
+             },
+             "place": {
+              "x": 6,
+              "y": 86
+             }
+            }
+           ]
+          },
+          {
+           "id": "sig-126",
+           "type": "text",
+           "bind": "title",
+           "max_lines": 2,
+           "color": "#2B1633",
+           "dark_color": "#F5ECF8",
+           "font": {
+            "size": 14.5,
+            "weight": 600,
+            "line_height": 1.35
+           }
+          },
+          {
+           "id": "sig-127",
+           "type": "row",
+           "gap": 8,
+           "cross": "center",
+           "align": "start",
+           "children": [
+            {
+             "id": "sig-128",
+             "type": "text",
+             "bind": "price",
+             "max_lines": 1,
+             "color": "#B8401F",
+             "dark_color": "#FFA37D",
+             "font": {
+              "size": 14,
+              "weight": 700
+             }
+            },
+            {
+             "id": "sig-129",
+             "type": "text",
+             "bind": "was_price",
+             "max_lines": 1,
+             "color": "#6B5776",
+             "dark_color": "#C3B0CC",
+             "font": {
+              "size": 12.5
+             }
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "id": "sig-130",
+        "type": "row",
+        "name": "Kind words",
+        "cross": "end",
+        "gap": 12,
+        "padding": {
+         "top": 34,
+         "end": 18,
+         "bottom": 14,
+         "start": 18
+        },
+        "children": [
+         {
+          "id": "sig-131",
+          "type": "column",
+          "width": "fill",
+          "gap": 4,
+          "children": [
+           {
+            "id": "sig-132",
+            "type": "text",
+            "text": "Kind words",
+            "font": {
+             "family": "Aref Ruqaa",
+             "size": 27,
+             "weight": 700,
+             "line_height": 1.3
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "max_lines": 3,
+            "translations": {
+             "ar": {
+              "text": "كلمات طيبة"
+             },
+             "tr": {
+              "text": "Güzel sözler"
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sig-133",
+        "type": "testimonials",
+        "name": "Kind words",
+        "testimonials": {
+         "style": "stacked"
+        },
+        "gap": 12,
+        "radius": 24,
+        "color": "#2B1633",
+        "dark_color": "#F5ECF8",
+        "padding": {
+         "top": 0,
+         "end": 18,
+         "bottom": 0,
+         "start": 18
+        },
+        "entries": [
+         {
+          "text": "[What a customer says about you]",
+          "title": "[Customer name]",
+          "subtitle": "[What they sent]",
+          "value": null,
+          "translations": {
+           "ar": {
+            "text": "[رأي أحد العملاء فيك]",
+            "title": "[اسم العميل]",
+            "subtitle": "[ما أرسله]"
+           },
+           "tr": {
+            "text": "[Bir müşterinin sizin hakkınızdaki sözü]",
+            "title": "[Müşterinin adı]",
+            "subtitle": "[Ne gönderdi]"
+           }
+          }
+         },
+         {
+          "text": "[Another customer's words]",
+          "title": "[Customer name]",
+          "subtitle": "[What they sent]",
+          "value": null,
+          "translations": {
+           "ar": {
+            "text": "[كلمات عميل آخر]",
+            "title": "[اسم العميل]",
+            "subtitle": "[ما أرسله]"
+           },
+           "tr": {
+            "text": "[Başka bir müşterinin sözleri]",
+            "title": "[Müşterinin adı]",
+            "subtitle": "[Ne gönderdi]"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "sig-134",
+        "type": "gift_sentence",
+        "name": "Who are the flowers for?",
+        "gift_sentence": {
+         "part": "bar"
+        },
+        "pin": "bottom",
+        "background": "#3B2145",
+        "dark_background": "#4A2F55",
+        "border_color": "#E5673D",
+        "dark_border_color": "#FF9466",
+        "border_width": 1,
+        "margin": {
+         "top": 4,
+         "end": 14,
+         "bottom": 8,
+         "start": 14
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "slug": "shop",
+    "title": "Bouquets",
+    "translations": {
+     "ar": {
+      "title": "الباقات"
+     },
+     "tr": {
+      "title": "Buketler"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-148",
+      "type": "column",
+      "children": [
+       {
+        "id": "sig-149",
+        "type": "row",
+        "name": "Find the right flowers",
+        "cross": "end",
+        "gap": 12,
+        "padding": {
+         "top": 8,
+         "end": 18,
+         "bottom": 14,
+         "start": 18
+        },
+        "children": [
+         {
+          "id": "sig-150",
+          "type": "column",
+          "width": "fill",
+          "gap": 4,
+          "children": [
+           {
+            "id": "sig-151",
+            "type": "text",
+            "text": "Find the right flowers",
+            "font": {
+             "family": "Aref Ruqaa",
+             "size": 29,
+             "weight": 700,
+             "line_height": 1.3
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "max_lines": 3,
+            "translations": {
+             "ar": {
+              "text": "اعثر على الزهور المناسبة"
+             },
+             "tr": {
+              "text": "Doğru çiçekleri bulun"
+             }
+            }
+           },
+           {
+            "id": "sig-152",
+            "type": "text",
+            "text": "By occasion, by colour, by collection.",
+            "font": {
+             "size": 13.5,
+             "line_height": 1.5
+            },
+            "color": "#6B5776",
+            "dark_color": "#C3B0CC",
+            "max_lines": 3,
+            "translations": {
+             "ar": {
+              "text": "حسب المناسبة واللون والمجموعة."
+             },
+             "tr": {
+              "text": "Vesileye, renge, koleksiyona göre."
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sig-153",
+        "type": "row",
+        "name": "Every occasion",
+        "scroll": true,
+        "gap": 14,
+        "cross": "start",
+        "padding": {
+         "top": 0,
+         "end": 18,
+         "bottom": 0,
+         "start": 18
+        },
+        "children": [
+         {
+          "id": "sig-154",
+          "type": "column",
+          "name": "Love",
+          "width": 78,
+          "gap": 8,
+          "cross": "center",
+          "action": {
+           "type": "screen",
+           "screen": "search"
+          },
+          "children": [
+           {
+            "id": "sig-155",
+            "type": "image",
+            "image_url": "http://localhost:3000/flower-photos/blush-bouquet.jpg",
+            "fit": "cover",
+            "width": 78,
+            "height": 78,
+            "corners": {
+             "top_start": 40,
+             "top_end": 14,
+             "bottom_end": 40,
+             "bottom_start": 14
+            }
+           },
+           {
+            "id": "sig-156",
+            "type": "text",
+            "text": "Love",
+            "font": {
+             "size": 13.5,
+             "weight": 600
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "text_align": "center",
+            "max_lines": 1,
+            "translations": {
+             "ar": {
+              "text": "حب"
+             },
+             "tr": {
+              "text": "Aşk"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "sig-157",
+          "type": "column",
+          "name": "Birthday",
+          "width": 78,
+          "gap": 8,
+          "cross": "center",
+          "action": {
+           "type": "screen",
+           "screen": "search"
+          },
+          "children": [
+           {
+            "id": "sig-158",
+            "type": "image",
+            "image_url": "http://localhost:3000/flower-photos/tulips.jpg",
+            "fit": "cover",
+            "width": 78,
+            "height": 78,
+            "corners": {
+             "top_start": 40,
+             "top_end": 14,
+             "bottom_end": 40,
+             "bottom_start": 14
+            }
+           },
+           {
+            "id": "sig-159",
+            "type": "text",
+            "text": "Birthday",
+            "font": {
+             "size": 13.5,
+             "weight": 600
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "text_align": "center",
+            "max_lines": 1,
+            "translations": {
+             "ar": {
+              "text": "عيد ميلاد"
+             },
+             "tr": {
+              "text": "Doğum günü"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "sig-160",
+          "type": "column",
+          "name": "New baby",
+          "width": 78,
+          "gap": 8,
+          "cross": "center",
+          "action": {
+           "type": "screen",
+           "screen": "search"
+          },
+          "children": [
+           {
+            "id": "sig-161",
+            "type": "image",
+            "image_url": "http://localhost:3000/flower-photos/sunshine.jpg",
+            "fit": "cover",
+            "width": 78,
+            "height": 78,
+            "corners": {
+             "top_start": 40,
+             "top_end": 14,
+             "bottom_end": 40,
+             "bottom_start": 14
+            }
+           },
+           {
+            "id": "sig-162",
+            "type": "text",
+            "text": "New baby",
+            "font": {
+             "size": 13.5,
+             "weight": 600
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "text_align": "center",
+            "max_lines": 1,
+            "translations": {
+             "ar": {
+              "text": "مولود جديد"
+             },
+             "tr": {
+              "text": "Yeni bebek"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "sig-163",
+          "type": "column",
+          "name": "Sympathy",
+          "width": 78,
+          "gap": 8,
+          "cross": "center",
+          "action": {
+           "type": "screen",
+           "screen": "search"
+          },
+          "children": [
+           {
+            "id": "sig-164",
+            "type": "image",
+            "image_url": "http://localhost:3000/flower-photos/white-lilies.jpg",
+            "fit": "cover",
+            "width": 78,
+            "height": 78,
+            "corners": {
+             "top_start": 40,
+             "top_end": 14,
+             "bottom_end": 40,
+             "bottom_start": 14
+            }
+           },
+           {
+            "id": "sig-165",
+            "type": "text",
+            "text": "Sympathy",
+            "font": {
+             "size": 13.5,
+             "weight": 600
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "text_align": "center",
+            "max_lines": 1,
+            "translations": {
+             "ar": {
+              "text": "مواساة"
+             },
+             "tr": {
+              "text": "Taziye"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "sig-166",
+          "type": "column",
+          "name": "Congratulations",
+          "width": 78,
+          "gap": 8,
+          "cross": "center",
+          "action": {
+           "type": "screen",
+           "screen": "search"
+          },
+          "children": [
+           {
+            "id": "sig-167",
+            "type": "image",
+            "image_url": "http://localhost:3000/flower-photos/ranunculus.jpg",
+            "fit": "cover",
+            "width": 78,
+            "height": 78,
+            "corners": {
+             "top_start": 40,
+             "top_end": 14,
+             "bottom_end": 40,
+             "bottom_start": 14
+            }
+           },
+           {
+            "id": "sig-168",
+            "type": "text",
+            "text": "Congratulations",
+            "font": {
+             "size": 13.5,
+             "weight": 600
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "text_align": "center",
+            "max_lines": 1,
+            "translations": {
+             "ar": {
+              "text": "تهنئة"
+             },
+             "tr": {
+              "text": "Tebrikler"
+             }
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "screen": "search",
+     "header": {
+      "type": "title",
+      "title": "Bouquets",
+      "buttons": [
+       "notifications"
+      ],
+      "translations": {
+       "ar": {
+        "title": "الباقات"
+       },
+       "tr": {
+        "title": "Buketler"
+       }
+      },
+      "background": "#F6F2FA",
+      "color": "#2B1633",
+      "dark_background": "#1C1122",
+      "dark_color": "#F5ECF8",
+      "font": {
+       "family": "Aref Ruqaa",
+       "size": 22,
+       "weight": 700,
+       "line_height": 1.3
+      },
+      "style": "large"
+     },
+     "background": "#F6F2FA",
+     "dark_background": "#1C1122"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "cart",
+    "title": "Send",
+    "translations": {
+     "ar": {
+      "title": "إرسال"
+     },
+     "tr": {
+      "title": "Gönder"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-169",
+      "type": "column",
+      "children": [
+       {
+        "id": "sig-170",
+        "type": "row",
+        "name": "Pick the delivery day and write the card below, then pay.",
+        "gap": 12,
+        "cross": "center",
+        "radius": 24,
+        "padding": {
+         "top": 14,
+         "end": 16,
+         "bottom": 14,
+         "start": 14
+        },
+        "margin": {
+         "top": 10,
+         "end": 16,
+         "bottom": 4,
+         "start": 16
+        },
+        "background": "#F3E3EE",
+        "dark_background": "#2A1B32",
+        "children": [
+         {
+          "id": "sig-171",
+          "type": "icon",
+          "icon": "redeem",
+          "icon_size": 22,
+          "color": "#FFFFFF",
+          "dark_color": "#2B1633",
+          "background": "#C9472A",
+          "dark_background": "#FF9466",
+          "radius": 40,
+          "padding": {
+           "top": 10,
+           "end": 10,
+           "bottom": 10,
+           "start": 10
+          }
+         },
+         {
+          "id": "sig-172",
+          "type": "text",
+          "text": "Pick the delivery day and write the card below, then pay.",
+          "font": {
+           "size": 13.5,
+           "weight": 600,
+           "line_height": 1.45
+          },
+          "color": "#2B1633",
+          "dark_color": "#F5ECF8",
+          "width": "fill",
+          "max_lines": 3,
+          "translations": {
+           "ar": {
+            "text": "اختر يوم التوصيل واكتب البطاقة في الأسفل، ثم ادفع."
+           },
+           "tr": {
+            "text": "Teslimat gününü seçin ve kartı aşağıya yazın, sonra ödeyin."
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "sig-173",
+        "type": "coupon",
+        "name": "A code for your first bouquet",
+        "code": "WELCOME",
+        "coupon": {
+         "look": "ticket",
+         "bind": "public"
+        },
+        "radius": 18,
+        "color": "#C9472A",
+        "margin": {
+         "top": 16,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        }
+       }
+      ]
+     },
+     "screen": "cart",
+     "header": {
+      "type": "title",
+      "title": "Send",
+      "buttons": [
+       "notifications"
+      ],
+      "translations": {
+       "ar": {
+        "title": "إرسال"
+       },
+       "tr": {
+        "title": "Gönder"
+       }
+      },
+      "background": "#F6F2FA",
+      "color": "#2B1633",
+      "dark_background": "#1C1122",
+      "dark_color": "#F5ECF8",
+      "font": {
+       "family": "Aref Ruqaa",
+       "size": 22,
+       "weight": 700,
+       "line_height": 1.3
+      },
+      "style": "large"
+     },
+     "background": "#F6F2FA",
+     "dark_background": "#1C1122"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "orders",
+    "title": "Orders",
+    "translations": {
+     "ar": {
+      "title": "الطلبات"
+     },
+     "tr": {
+      "title": "Siparişler"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-174",
+      "type": "column",
+      "children": [
+       {
+        "id": "sig-175",
+        "type": "image",
+        "image_url": "http://localhost:3000/flower-photos/ranunculus.jpg",
+        "fit": "cover",
+        "width": "fill",
+        "height": 150,
+        "radius": 24,
+        "margin": {
+         "top": 8,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        }
+       },
+       {
+        "id": "sig-176",
+        "type": "row",
+        "name": "How your flowers travel",
+        "cross": "end",
+        "gap": 12,
+        "padding": {
+         "top": 18,
+         "end": 18,
+         "bottom": 8,
+         "start": 18
+        },
+        "children": [
+         {
+          "id": "sig-177",
+          "type": "column",
+          "width": "fill",
+          "gap": 4,
+          "children": [
+           {
+            "id": "sig-178",
+            "type": "text",
+            "text": "How your flowers travel",
+            "font": {
+             "family": "Aref Ruqaa",
+             "size": 27,
+             "weight": 700,
+             "line_height": 1.3
+            },
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "max_lines": 3,
+            "translations": {
+             "ar": {
+              "text": "رحلة زهورك إليهم"
+             },
+             "tr": {
+              "text": "Çiçekleriniz nasıl yol alır"
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sig-179",
+        "type": "timeline",
+        "name": "How your flowers travel",
+        "timeline": {
+         "style": "vertical",
+         "source": "latest_order"
+        },
+        "color": "#2B1633",
+        "dark_color": "#F5ECF8",
+        "background": "#FFFFFF",
+        "dark_background": "#2A1B32",
+        "radius": 24,
+        "padding": {
+         "top": 16,
+         "end": 14,
+         "bottom": 16,
+         "start": 14
+        },
+        "margin": {
+         "top": 0,
+         "end": 16,
+         "bottom": 6,
+         "start": 16
+        },
+        "entries": [
+         {
+          "title": "Order placed",
+          "text": "We have your order and your card.",
+          "highlight": true,
+          "translations": {
+           "ar": {
+            "title": "تم الطلب",
+            "text": "وصلنا طلبك وبطاقتك."
+           },
+           "tr": {
+            "title": "Sipariş alındı",
+            "text": "Siparişiniz ve kartınız bize ulaştı."
+           }
+          }
+         },
+         {
+          "title": "Arranged",
+          "text": "Your bouquet is made on the day.",
+          "translations": {
+           "ar": {
+            "title": "تُنسَّق",
+            "text": "تُصنع باقتك في يوم التوصيل."
+           },
+           "tr": {
+            "title": "Hazırlanıyor",
+            "text": "Buketiniz teslimat günü hazırlanır."
+           }
+          }
+         },
+         {
+          "title": "On its way",
+          "text": "In the slot you chose.",
+          "translations": {
+           "ar": {
+            "title": "في الطريق",
+            "text": "في الموعد الذي اخترته."
+           },
+           "tr": {
+            "title": "Yolda",
+            "text": "Seçtiğiniz saat aralığında."
+           }
+          }
+         },
+         {
+          "title": "Delivered",
+          "text": "Handed over with your card.",
+          "translations": {
+           "ar": {
+            "title": "تم التوصيل",
+            "text": "سُلِّمت مع بطاقتك."
+           },
+           "tr": {
+            "title": "Teslim edildi",
+            "text": "Kartınızla birlikte teslim edildi."
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "screen": "orders",
+     "header": {
+      "type": "title",
+      "title": "Orders",
+      "buttons": [
+       "notifications"
+      ],
+      "translations": {
+       "ar": {
+        "title": "الطلبات"
+       },
+       "tr": {
+        "title": "Siparişler"
+       }
+      },
+      "background": "#F6F2FA",
+      "color": "#2B1633",
+      "dark_background": "#1C1122",
+      "dark_color": "#F5ECF8",
+      "font": {
+       "family": "Aref Ruqaa",
+       "size": 22,
+       "weight": 700,
+       "line_height": 1.3
+      },
+      "style": "large"
+     },
+     "background": "#F6F2FA",
+     "dark_background": "#1C1122"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "account",
+    "title": "Account",
+    "translations": {
+     "ar": {
+      "title": "حسابي"
+     },
+     "tr": {
+      "title": "Hesabım"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-181",
+      "type": "column",
+      "children": [
+       {
+        "id": "sig-180",
+        "type": "button",
+        "name": "Sign out",
+        "text": "Sign out",
+        "translations": {
+         "ar": {
+          "text": "تسجيل الخروج"
+         },
+         "tr": {
+          "text": "Çıkış yap"
+         }
+        },
+        "action": {
+         "type": "sign_out"
+        },
+        "visibility": "signed_in",
+        "width": "fill",
+        "height": 48,
+        "radius": 14,
+        "border_color": "#B42318",
+        "dark_border_color": "#F0907F",
+        "border_width": 1.5,
+        "color": "#B42318",
+        "dark_color": "#F0907F",
+        "font": {
+         "size": 15,
+         "weight": 700
+        },
+        "text_align": "center",
+        "margin": {
+         "top": 16,
+         "end": 16,
+         "bottom": 16,
+         "start": 16
+        }
+       }
+      ]
+     },
+     "screen": "account",
+     "background": "#F6F2FA",
+     "dark_background": "#1C1122"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "product",
+    "title": "Product page",
+    "translations": {
+     "ar": {
+      "title": "صفحة المنتج"
+     },
+     "tr": {
+      "title": "Ürün sayfası"
+     }
+    },
+    "studio": {
+     "background": "#F6F2FA",
+     "dark_background": "#1C1122",
+     "show_tabs": false,
+     "screen": "product",
+     "body": {
+      "id": "sig-136",
+      "type": "column",
+      "gap": 0,
+      "children": [
+       {
+        "id": "sig-137",
+        "type": "product_gallery",
+        "aspect_ratio": 0.92,
+        "product_part": {
+         "look": "card",
+         "radius": 24
+        },
+        "margin": {
+         "top": 0,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        }
+       },
+       {
+        "id": "sig-138",
+        "type": "product_title",
+        "font": {
+         "family": "Aref Ruqaa",
+         "size": 29,
+         "weight": 700,
+         "line_height": 1.3
+        },
+        "margin": {
+         "top": 22,
+         "end": 20,
+         "bottom": 0,
+         "start": 20
+        },
+        "product_part": {
+         "look": "rating"
+        },
+        "color": "#2B1633",
+        "dark_color": "#F5ECF8"
+       },
+       {
+        "id": "sig-139",
+        "type": "product_price",
+        "font": {
+         "size": 20,
+         "weight": 700
+        },
+        "margin": {
+         "top": 8,
+         "end": 20,
+         "bottom": 0,
+         "start": 20
+        },
+        "product_part": {
+         "look": "sale",
+         "accent": "#C9472A",
+         "dark_accent": "#FF9466"
+        },
+        "color": "#B8401F",
+        "dark_color": "#FFA37D"
+       },
+       {
+        "id": "sig-140",
+        "type": "product_variants",
+        "margin": {
+         "top": 22,
+         "end": 20,
+         "bottom": 0,
+         "start": 20
+        },
+        "product_part": {
+         "look": "chips",
+         "accent": "#C9472A",
+         "dark_accent": "#FF9466"
+        },
+        "color": "#2B1633",
+        "dark_color": "#F5ECF8"
+       },
+       {
+        "id": "sig-141",
+        "type": "product_quantity",
+        "margin": {
+         "top": 18,
+         "end": 20,
+         "bottom": 0,
+         "start": 20
+        },
+        "product_part": {
+         "look": "pill",
+         "accent": "#C9472A",
+         "dark_accent": "#FF9466"
+        },
+        "color": "#2B1633",
+        "dark_color": "#F5ECF8"
+       },
+       {
+        "id": "sig-142",
+        "type": "product_related",
+        "margin": {
+         "top": 24,
+         "end": 20,
+         "bottom": 0,
+         "start": 20
+        },
+        "product_part": {
+         "related": "addons"
+        },
+        "color": "#2B1633",
+        "dark_color": "#F5ECF8"
+       },
+       {
+        "id": "sig-143",
+        "type": "product_delivery",
+        "margin": {
+         "top": 24,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        },
+        "product_part": {
+         "look": "card",
+         "accent": "#C9472A",
+         "dark_accent": "#FF9466"
+        },
+        "title": "Today or tomorrow, in the time slot you choose.",
+        "color": "#2B1633",
+        "dark_color": "#F5ECF8",
+        "background": "#F3E3EE",
+        "dark_background": "#2A1B32",
+        "radius": 24,
+        "padding": {
+         "top": 14,
+         "end": 16,
+         "bottom": 14,
+         "start": 16
+        },
+        "translations": {
+         "ar": {
+          "title": "اليوم أو غدًا، في الموعد الذي تختاره."
+         },
+         "tr": {
+          "title": "Bugün ya da yarın, seçtiğiniz saat aralığında."
+         }
+        }
+       },
+       {
+        "id": "sig-144",
+        "type": "product_description",
+        "margin": {
+         "top": 26,
+         "end": 20,
+         "bottom": 0,
+         "start": 20
+        },
+        "product_part": {
+         "look": "plain"
+        },
+        "text": "About this bouquet",
+        "color": "#2B1633",
+        "dark_color": "#F5ECF8",
+        "translations": {
+         "ar": {
+          "text": "عن هذه الباقة"
+         },
+         "tr": {
+          "text": "Bu buket hakkında"
+         }
+        }
+       },
+       {
+        "id": "sig-145",
+        "type": "product_reviews",
+        "margin": {
+         "top": 26,
+         "end": 20,
+         "bottom": 0,
+         "start": 20
+        },
+        "product_part": {
+         "look": "summary",
+         "accent": "#C9472A",
+         "dark_accent": "#FF9466"
+        },
+        "color": "#2B1633",
+        "dark_color": "#F5ECF8"
+       },
+       {
+        "id": "sig-146",
+        "type": "product_related",
+        "margin": {
+         "top": 30,
+         "end": 20,
+         "bottom": 28,
+         "start": 20
+        },
+        "product_part": {
+         "look": "carousel",
+         "rows": 8
+        },
+        "text": "Goes well with it",
+        "color": "#2B1633",
+        "dark_color": "#F5ECF8",
+        "translations": {
+         "ar": {
+          "text": "يليق بها أيضًا"
+         },
+         "tr": {
+          "text": "Yanına yakışanlar"
+         }
+        }
+       },
+       {
+        "id": "sig-147",
+        "type": "product_buy",
+        "pin": "bottom",
+        "radius": 26,
+        "padding": {
+         "top": 12,
+         "end": 18,
+         "bottom": 12,
+         "start": 18
+        },
+        "product_part": {
+         "look": "price",
+         "accent": "#C9472A",
+         "dark_accent": "#FF9466"
+        },
+        "background": "#FFFFFF",
+        "dark_background": "#2A1B32",
+        "color": "#2B1633",
+        "dark_color": "#F5ECF8"
+       }
+      ]
+     }
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "settings",
+    "title": "Settings",
+    "translations": {
+     "ar": {
+      "title": "الإعدادات"
+     },
+     "tr": {
+      "title": "Ayarlar"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-182",
+      "type": "column",
+      "children": []
+     },
+     "screen": "settings",
+     "header": {
+      "type": "title",
+      "title": "Settings",
+      "translations": {
+       "ar": {
+        "title": "الإعدادات"
+       },
+       "tr": {
+        "title": "Ayarlar"
+       }
+      },
+      "background": "#F6F2FA",
+      "color": "#2B1633",
+      "dark_background": "#1C1122",
+      "dark_color": "#F5ECF8",
+      "font": {
+       "family": "Aref Ruqaa",
+       "size": 22,
+       "weight": 700,
+       "line_height": 1.3
+      },
+      "style": "large"
+     },
+     "background": "#F6F2FA",
+     "dark_background": "#1C1122"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "notifications",
+    "title": "Notifications",
+    "translations": {
+     "ar": {
+      "title": "الإشعارات"
+     },
+     "tr": {
+      "title": "Bildirimler"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-183",
+      "type": "column",
+      "children": []
+     },
+     "screen": "notifications",
+     "header": {
+      "type": "title",
+      "title": "Notifications",
+      "translations": {
+       "ar": {
+        "title": "الإشعارات"
+       },
+       "tr": {
+        "title": "Bildirimler"
+       }
+      },
+      "background": "#F6F2FA",
+      "color": "#2B1633",
+      "dark_background": "#1C1122",
+      "dark_color": "#F5ECF8",
+      "font": {
+       "family": "Aref Ruqaa",
+       "size": 22,
+       "weight": 700,
+       "line_height": 1.3
+      },
+      "style": "large"
+     },
+     "background": "#F6F2FA",
+     "dark_background": "#1C1122"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "favorites",
+    "title": "Wishlist",
+    "translations": {
+     "ar": {
+      "title": "المفضلة"
+     },
+     "tr": {
+      "title": "Favoriler"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-184",
+      "type": "column",
+      "children": []
+     },
+     "screen": "favorites",
+     "header": {
+      "type": "title",
+      "title": "Wishlist",
+      "translations": {
+       "ar": {
+        "title": "المفضلة"
+       },
+       "tr": {
+        "title": "Favoriler"
+       }
+      },
+      "background": "#F6F2FA",
+      "color": "#2B1633",
+      "dark_background": "#1C1122",
+      "dark_color": "#F5ECF8",
+      "font": {
+       "family": "Aref Ruqaa",
+       "size": 22,
+       "weight": 700,
+       "line_height": 1.3
+      },
+      "style": "large"
+     },
+     "background": "#F6F2FA",
+     "dark_background": "#1C1122"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "edit-profile",
+    "title": "Edit profile",
+    "translations": {
+     "ar": {
+      "title": "تعديل الملف الشخصي"
+     },
+     "tr": {
+      "title": "Profili düzenle"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-185",
+      "type": "column",
+      "children": []
+     },
+     "screen": "edit_profile",
+     "header": {
+      "type": "title",
+      "title": "Edit profile",
+      "translations": {
+       "ar": {
+        "title": "تعديل الملف الشخصي"
+       },
+       "tr": {
+        "title": "Profili düzenle"
+       }
+      },
+      "background": "#F6F2FA",
+      "color": "#2B1633",
+      "dark_background": "#1C1122",
+      "dark_color": "#F5ECF8",
+      "font": {
+       "family": "Aref Ruqaa",
+       "size": 22,
+       "weight": 700,
+       "line_height": 1.3
+      },
+      "style": "large"
+     },
+     "background": "#F6F2FA",
+     "dark_background": "#1C1122"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "devices",
+    "title": "Devices",
+    "translations": {
+     "ar": {
+      "title": "الأجهزة"
+     },
+     "tr": {
+      "title": "Cihazlar"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-186",
+      "type": "column",
+      "children": []
+     },
+     "screen": "devices",
+     "header": {
+      "type": "title",
+      "title": "Devices",
+      "translations": {
+       "ar": {
+        "title": "الأجهزة"
+       },
+       "tr": {
+        "title": "Cihazlar"
+       }
+      },
+      "background": "#F6F2FA",
+      "color": "#2B1633",
+      "dark_background": "#1C1122",
+      "dark_color": "#F5ECF8",
+      "font": {
+       "family": "Aref Ruqaa",
+       "size": 22,
+       "weight": 700,
+       "line_height": 1.3
+      },
+      "style": "large"
+     },
+     "background": "#F6F2FA",
+     "dark_background": "#1C1122"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "change-password",
+    "title": "Change password",
+    "studio": {
+     "body": {
+      "id": "sig-187",
+      "type": "column",
+      "children": []
+     },
+     "screen": "change_password",
+     "background": "#F6F2FA",
+     "dark_background": "#1C1122"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "chat-conversation",
+    "title": "A conversation",
+    "studio": {
+     "body": {
+      "id": "sig-188",
+      "type": "column",
+      "children": []
+     },
+     "screen": "chat_conversation",
+     "background": "#F6F2FA",
+     "dark_background": "#1C1122"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   }
+  ],
+  "tab_bar": {
+   "background": "#F6F2FA",
+   "dark_background": "#1C1122",
+   "active": "#B8401F",
+   "dark_active": "#FFA37D",
+   "inactive": "#6B5776",
+   "dark_inactive": "#C3B0CC",
+   "design": "minimal",
+   "labels": "always"
+  }
+ }
+}

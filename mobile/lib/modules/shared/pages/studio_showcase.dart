@@ -177,7 +177,7 @@ class _StageState extends ConsumerState<_Stage> {
   Widget build(BuildContext context) {
     final items = _items;
     final open = _open.clamp(0, items.length - 1);
-    final height = widget.node.height?.fixed ?? 400;
+    final height = widget.node.showcase!.height;
     final word = widget.word?.trim() ?? '';
     final accent = widget.accent;
     final dark = widget.scope.dark;
@@ -231,7 +231,7 @@ class _StageState extends ConsumerState<_Stage> {
               if (widget.node.showcase!.petals)
                 Positioned.fill(child: _Petals(color: accent)),
               Positioned.fill(
-                top: height * 0.2,
+                top: height * 0.25,
                 bottom: 18,
                 child: PageView.builder(
                   controller: _pages,
@@ -576,10 +576,7 @@ class _BloomState extends ConsumerState<_Bloom>
       children: [
         LayoutBuilder(
           builder: (context, box) {
-            final side = math.min(
-              box.maxWidth,
-              widget.node.height?.fixed ?? 400,
-            );
+            final side = math.min(box.maxWidth, widget.node.showcase!.height);
             final middle = Offset(side / 2, side / 2);
             return Center(
               child: SizedBox.square(
@@ -768,8 +765,8 @@ class _BloomPainter extends CustomPainter {
       for (var k = 0; k < each; k++) {
         final a = turn + i * step + (k - (each - 1) / 2) * step / each;
         final seed = ((i * 37 + k * 53) % 19) / 19;
-        final length = r * (0.72 + seed * 0.17 + near * 0.05) - 12;
-        final wide = math.min(10.0, inner * step / each * 0.9);
+        final length = r * (0.78 + seed * 0.17 + near * 0.05) - 12;
+        final wide = math.min(13.0, inner * step / each * 1.35);
         final c = HSLColor.fromColor(colours[i]);
         final shade = c
             .withLightness(
@@ -782,7 +779,7 @@ class _BloomPainter extends CustomPainter {
           ..drawPath(
             Path()
               ..moveTo(0, -inner)
-              ..cubicTo(wide, -length * 0.72, wide * 0.7, -length, 0, -length)
+              ..cubicTo(wide, -length * 0.66, wide * 0.8, -length, 0, -length)
               ..cubicTo(-wide * 0.7, -length, -wide, -length * 0.72, 0, -inner),
             Paint()..color = shade,
           )

@@ -20,6 +20,7 @@ import '../../../core/widgets/sale_widgets.dart';
 import '../../lms/courses/community_widgets.dart' show StarRow;
 import '../../lms/lesson/content/html_content.dart';
 import '../../store/data/cart_controller.dart';
+import '../../store/widgets/addon_widgets.dart';
 import '../../store/widgets/boutique_widgets.dart';
 import '../../store/widgets/group_widgets.dart';
 import '../../store/widgets/option_sheet.dart';
@@ -60,6 +61,14 @@ class ProductPageController extends ChangeNotifier {
   final Map<String, String> chosen = {};
   int quantity = 1;
   int image = 0;
+
+  /// 313 The gift add-ons ticked, to go in the cart with it.
+  final Set<int> addons = {};
+
+  void tickAddon(int id, {required bool on}) {
+    on ? addons.add(id) : addons.remove(id);
+    notifyListeners();
+  }
 
   /// 208 Whether no variation with [value] for [slug] (and the other
   /// choices made) is left to buy.
@@ -176,6 +185,9 @@ bool studioProductShows(BuildContext context, WidgetRef ref, StudioNode node) {
           (product.reviewsPreview?.summary.ratingCount ?? 0) > 0 ||
           product.reviewsPreview?.mine != null ||
           (product.reviewsPreview?.canReview ?? false),
+    // 313 The gift add-ons offered with it.
+    StudioNodeType.productRelated when node.productPart.addons =>
+      AddonPicker.offered(product.addons).isNotEmpty,
     StudioNodeType.productRelated =>
       (node.productPart.completeLook ? product.completeLook : product.related)
           .isNotEmpty,
@@ -331,6 +343,15 @@ class StudioProductView extends ConsumerWidget {
           title: title,
           bars: look == 'bars',
           star: own,
+        );
+      case StudioNodeType.productRelated when node.productPart.addons:
+        final checkout = ref.watch(appConfigProvider).screens?.checkout;
+        return AddonPicker(
+          addons: c.product.addons,
+          selected: c.addons,
+          look: checkout,
+          title: title.isEmpty ? null : title,
+          onChanged: (a, on) => c.tickAddon(a.id, on: on),
         );
       case StudioNodeType.productRelated:
         return _Related(
@@ -1211,6 +1232,25 @@ Future<void> addProductPageToCart(
         maxQuantity: c.maxQuantity,
       ),
     );
+  }
+  // 313 The add-ons ticked go in as lines linked to it.
+  if (added && c.addons.isNotEmpty) {
+    for (final a in AddonPicker.offered(product.addons)) {
+      if (!c.addons.contains(a.id)) continue;
+      cart.toggleAddon(
+        CartItem(
+          productId: a.id,
+          quantity: 1,
+          name: a.name,
+          imageUrl: a.imageUrl,
+          price: a.sale?.shopNowFormatted ?? a.price.formatted,
+          shownPrice: a.sale?.nowFormatted ?? a.price.shown,
+          shownCurrency: a.price.display?.currency,
+        ),
+        product.id,
+        true,
+      );
+    }
   }
   if (!context.mounted) return;
   if (added && thenCart) {

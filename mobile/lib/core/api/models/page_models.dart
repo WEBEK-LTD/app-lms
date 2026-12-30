@@ -2360,6 +2360,7 @@ enum StudioShowcaseStyle { stage, bloom }
 class StudioShowcase {
   const StudioShowcase({
     required this.style,
+    this.height = 400,
     this.petals = true,
     this.accent,
     this.darkAccent,
@@ -2372,6 +2373,7 @@ class StudioShowcase {
     if (style == null) return null;
     return StudioShowcase(
       style: style,
+      height: (optDouble(json, 'height') ?? 400).clamp(200, 640).toDouble(),
       petals: boolOr(json, 'petals', true),
       accent: optString(json, 'accent'),
       darkAccent: optString(json, 'dark_accent'),
@@ -2379,6 +2381,9 @@ class StudioShowcase {
   }
 
   final StudioShowcaseStyle style;
+
+  /// How tall the stage is, how wide the flower.
+  final double height;
 
   /// Petals drifting over the stage.
   final bool petals;
@@ -2409,6 +2414,7 @@ class StudioProductPart {
   const StudioProductPart({
     this.look,
     this.completeLook = false,
+    this.addons = false,
     this.rows,
     this.accent,
     this.darkAccent,
@@ -2421,6 +2427,7 @@ class StudioProductPart {
     return StudioProductPart(
       look: optString(json, 'look'),
       completeLook: json['related'] == 'complete_look',
+      addons: json['related'] == 'addons',
       rows: optInt(json, 'rows')?.clamp(1, 40),
       accent: optString(json, 'accent'),
       darkAccent: optString(json, 'dark_accent'),
@@ -2433,6 +2440,9 @@ class StudioProductPart {
 
   /// For a related list: Complete the look rather than You may also like.
   final bool completeLook;
+
+  /// 313 For a related list: the gift add-ons offered with it, to tick.
+  final bool addons;
   final int? rows;
 
   /// `#RRGGBB`; null: the app's main colour.
@@ -3123,6 +3133,7 @@ class StudioNode {
     this.giftSentence = StudioGiftSentencePart.sentence,
     this.showcase,
     this.cutout = false,
+    this.compactAdd = false,
     this.tech = const StudioTech(),
     this.productPart = const StudioProductPart(),
     this.boutiques,
@@ -3315,6 +3326,7 @@ class StudioNode {
         ),
         showcase: StudioShowcase.tryParse(json['showcase']),
         cutout: boolOr(json, 'cutout', false),
+        compactAdd: json['add_button'] == 'compact',
         tech: StudioTech.tryParse(json['tech']),
         productPart: StudioProductPart.tryParse(json['product_part']),
         boutiques: type == StudioNodeType.boutiques
@@ -3676,6 +3688,10 @@ class StudioNode {
   /// 313 For `image`: the photo without its plain white backdrop, on the
   /// element's own colour.
   final bool cutout;
+
+  /// 313 For `items` of products whose cards carry Add to cart: a round +
+  /// beside each row in place of the wide button under it.
+  final bool compactAdd;
 
   /// 210 For `delivery_slots`: its days and whether it says the team assembles.
   final StudioDeliverySlots deliverySlots;
