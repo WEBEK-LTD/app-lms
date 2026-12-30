@@ -36,6 +36,8 @@ export const APP_REVIEW_CHECK_MINUTES = 10;
 export const IN_REVIEW_CHECK_MINUTES = 30;
 /** Something someone has to do in App Store Connect: looked at again each hour, so a fix is picked up. */
 export const BLOCKED_CHECK_MINUTES = 60;
+/** 317.12 Apple's own "try again later": asked again quietly this long before anyone is told. */
+export const APPLE_LATER_HOURS = 3;
 /** Apple usually processes a build in minutes; after this long it's a problem to look at. */
 export const PROCESSING_GIVE_UP_HOURS = 24;
 /** Builds older than this aren't sent any more. */
@@ -250,7 +252,8 @@ function siteOf(url: string | null | undefined): string | null {
 
 export type SubmitOutcome =
   | { state: "submitted"; versionId: string; submissionId: string | null }
-  | { state: "waiting"; reason: "processing" | "in_review"; versionId?: string | null }
+  /** `refused`: Apple's words when it said to try again later (317.12). */
+  | { state: "waiting"; reason: "processing" | "in_review"; versionId?: string | null; refused?: string }
   | { state: "blocked"; reason: AppReviewReason; detail?: string | null; versionId?: string | null };
 
 function attr(resource: Resource | null | undefined, name: string): unknown {
@@ -411,6 +414,8 @@ export async function submitForReview(api: AppleApi, input: SubmitInput): Promis
 export function outcomeOfRefusal(error: AppleRefusal): SubmitOutcome {
   if (error.status === 0 || error.status >= 500 || error.status === 429) return { state: "waiting", reason: "processing" };
   const reason = reasonOf(error.status, error.words);
+  // 317.12 "Could not complete this action, please try again later": nothing to do in App Store Connect, only to ask again.
+  if (reason === "other" && /try again later/i.test(error.words)) return { state: "waiting", reason: "processing", refused: plain(error.words) };
   return { state: "blocked", reason, detail: reason === "other" ? plain(error.words) : null };
 }
 
@@ -508,8 +513,12 @@ export async function runAppReviewSubmissions(deps: AppReviewDeps): Promise<AppR
         } else outcome = outcomeOfRefusal(error);
       }
     }
+    // 317.12 Apple said "try again later": so it is, every few minutes. Still saying it hours later, someone looks.
+    const refused = outcome.state === "waiting" ? (outcome.refused ?? null) : null;
+    const refusedSince = refused ? (previous?.refusedSince ?? now.toISOString()) : null;
+    if (refused && now.getTime() - Date.parse(refusedSince!) >= APPLE_LATER_HOURS * 3_600_000) outcome = { state: "blocked", reason: "other", detail: refused };
     // Apple taking more than a day to process it is a problem to look at.
-    if (outcome.state === "waiting" && outcome.reason === "processing" && now.getTime() - Date.parse(base.since) > PROCESSING_GIVE_UP_HOURS * 3_600_000) {
+    if (!refused && outcome.state === "waiting" && outcome.reason === "processing" && now.getTime() - Date.parse(base.since) > PROCESSING_GIVE_UP_HOURS * 3_600_000) {
       outcome = { state: "blocked", reason: "processing" };
     }
     if (outcome.state === "submitted") {
@@ -517,6 +526,8 @@ export async function runAppReviewSubmissions(deps: AppReviewDeps): Promise<AppR
       await store.updateBuild(build.id, { stages: { ...build.stages, app_review: "done" }, release: withState(build.release, state) }, now);
       report.submitted += 1;
       if (app && deps.sent) await deps.sent(app, build, now).catch(() => undefined);
+      // 317.12 Whoever was told it couldn't go is told that it went.
+      if (app && deps.tell && previous?.emailed) await deps.tell(app, `has its iPhone version (${build.versionName}) with App Review now: what we wrote about before is solved, and nothing is left to do`).catch(() => undefined);
       continue;
     }
     const state: AppReviewState = {
@@ -525,6 +536,7 @@ export async function runAppReviewSubmissions(deps: AppReviewDeps): Promise<AppR
       reason: outcome.reason,
       detail: outcome.state === "blocked" ? (outcome.detail ?? null) : null,
       versionId: outcome.versionId ?? base.versionId,
+      ...(refusedSince ? { refusedSince } : {}),
     };
     // Blocked: the stage stays pending, so a fix in App Store Connect is picked up later (checked like a wait); the team is told once.
     const tell = outcome.state === "blocked" && TELL_TEAM.includes(outcome.reason) && base.emailed !== outcome.reason;

@@ -259,6 +259,8 @@ export interface AppReviewState {
   emailed?: AppReviewReason | null;
   /** Since when it waits (processing gives up after a while). */
   since: string;
+  /** 317.12 Since when Apple answers "try again later", while it does. */
+  refusedSince?: string | null;
 }
 
 /**

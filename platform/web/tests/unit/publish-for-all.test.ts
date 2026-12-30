@@ -18,7 +18,7 @@ import { FEATURE_SWITCHES, LICENSE_FEATURE_SWITCHES } from "@/lib/switches";
 import { ACCOUNT_STEP_IDS, ACCOUNT_STEP_TEXT, accountStepLines, accountSteps, apnsKeyState } from "@/lib/publishing/account-steps";
 import { accountCounts, accountsOf, DEFAULT_ACCOUNT_LIMIT, moveAppAccount, newAccount, noticeEmailsFor, pickAccount, publishingEmailFor, type AccountDeps } from "@/lib/publishing/accounts";
 import { APP_REVIEW_TEXT, appleWords, keywordsOf, listingFillOf, reasonOf, runAppReviewSubmissions } from "@/lib/publishing/app-review-submit";
-import { notePlayRelease, notifyPublishingTeam, publishingTeamEmail } from "@/lib/publishing/service";
+import { notePlayRelease, notifyPublishingTeam, publishingTeamEmail, shortEvent } from "@/lib/publishing/service";
 import { days, KEY, licenseOf, NOW, setupClient } from "./helpers";
 
 const assetUrl = (id: string) => `https://yallapp.com.tr/api/v1/assets/${id}`;
@@ -319,6 +319,44 @@ describe("138.3 the iPhone version sent to App Review", () => {
     expect(told).toHaveLength(1);
     // Export compliance: the build has an answer already, so it's left as it is.
     expect(apple.state.encryption).toBe(false);
+  });
+
+  it("asks again when Apple says to try again later, and tells the team only when it keeps saying it", async () => {
+    const LATER = { status: 409, body: { errors: [{ status: "409", code: "STATE_ERROR.ENTITY_STATE_INVALID", title: "apps with id '0000' is not in valid state.", detail: "This resource cannot be reviewed, please check associated errors to see why.", meta: { associatedErrors: { "/v1/apps/0000": [{ detail: "Could not complete this action, please try again later." }] } } }] } };
+    const minutes = (n: number) => new Date(NOW.getTime() + n * 60_000);
+    // It goes through on a later try: nobody hears of the first one.
+    const one = await iphoneBuild();
+    const options: { itemError?: typeof LATER } = { itemError: LATER };
+    const apple = fakeAppStore(options);
+    const told: string[] = [];
+    const deps = (now: Date) => ({ store: one.store, key: KEY, now, fetcher: apple.fetcher, tell: async (_app: App, event: string) => void told.push(event) });
+    expect(await runAppReviewSubmissions(deps(NOW))).toMatchObject({ waiting: 1, blocked: 0 });
+    expect((await one.store.getBuild(one.build.id))!.release?.appReview).toMatchObject({ state: "waiting", reason: "processing", detail: null, refusedSince: NOW.toISOString() });
+    options.itemError = undefined;
+    expect(await runAppReviewSubmissions(deps(minutes(11)))).toMatchObject({ submitted: 1 });
+    expect(told).toEqual([]);
+
+    // Still refused after three hours: the team is told once, with Apple's words, and again when it has gone.
+    const two = await iphoneBuild();
+    const slowOptions: { itemError?: typeof LATER } = { itemError: LATER };
+    const slow = fakeAppStore(slowOptions);
+    const heard: string[] = [];
+    const again = (now: Date) => ({ store: two.store, key: KEY, now, fetcher: slow.fetcher, tell: async (_app: App, event: string) => void heard.push(event) });
+    for (const at of [0, 11, 90, 170]) expect(await runAppReviewSubmissions(again(minutes(at)))).toMatchObject({ waiting: 1 });
+    expect(heard).toEqual([]);
+    expect(await runAppReviewSubmissions(again(minutes(181)))).toMatchObject({ blocked: 1 });
+    expect(await runAppReviewSubmissions(again(minutes(242)))).toMatchObject({ blocked: 1 });
+    expect(heard).toHaveLength(1);
+    expect(heard[0]).toContain("has an iPhone version (1.0.1) that can't go to App Review yet: ");
+    expect(heard[0]).toContain("please try again later");
+    slowOptions.itemError = undefined;
+    expect(await runAppReviewSubmissions(again(minutes(303)))).toMatchObject({ submitted: 1 });
+    expect(heard[1]).toBe("has its iPhone version (1.0.1) with App Review now: what we wrote about before is solved, and nothing is left to do");
+    // The email's subject says what happened, and leaves Apple's words to the email itself.
+    expect(shortEvent(heard[0]!)).toBe("has an iPhone version (1.0.1) that can't go to App Review yet");
+    expect(shortEvent(heard[1]!)).toBe("has its iPhone version (1.0.1) with App Review now");
+    expect(shortEvent("asked us to publish their app")).toBe("asked us to publish their app");
+    expect(shortEvent("word ".repeat(40)).length).toBeLessThanOrEqual(91);
   });
 
   it("reads Apple's errors as reasons, and keeps the reasons in the dashboard's languages", () => {
