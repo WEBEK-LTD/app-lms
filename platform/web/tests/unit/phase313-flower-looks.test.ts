@@ -7,6 +7,8 @@ import { startLooks } from "@/lib/demo/picker";
 import type { StudioNode } from "@/lib/pages/types";
 import { parseStudioPage } from "@/lib/pages/validate";
 import { ar, en, tr } from "@/lib/studio/app-words";
+import { parseStudioScreens } from "@/lib/studio/screens";
+import type { SectionContext } from "@/lib/studio/sections";
 import { mainLookOf, signatureDesign, signatureLooksOf } from "@/lib/studio/demo-designs";
 import { ELEMENTS, newNode } from "@/lib/studio/elements";
 import { FLORA_WORDS } from "@/lib/studio/words/flora";
@@ -51,12 +53,12 @@ describe("313 the flower shop's looks", () => {
 
   it("gives each its own element, face, bar and page of a product", () => {
     const has = (look: "c" | "d" | "e" | "f", test: (n: StudioNode) => boolean) => nodesOf(look).some(test);
-    for (const part of ["sentence", "card", "bar", "clock", "note"]) expect(has("c", (n) => n.type === "gift_sentence" && n.gift_sentence?.part === part), part).toBe(true);
+    for (const part of ["sentence", "card", "bar", "clock", "note"]) expect(has("c", (node) => node.type === "gift_sentence" && n.gift_sentence?.part === part), part).toBe(true);
     expect(has("d", (n) => n.showcase?.style === "stage" && Boolean(n.title))).toBe(true);
     expect(has("e", (n) => n.showcase?.style === "bloom")).toBe(true);
     for (const look of ["c", "d", "e", "f"] as const) {
-      expect(has(look, (n) => n.type === "product_related" && n.product_part?.related === "addons"), look).toBe(true);
-      expect(has(look, (n) => n.type === "flash_sale"), look).toBe(true);
+      expect(has(look, (node) => node.type === "product_related" && n.product_part?.related === "addons"), look).toBe(true);
+      expect(has(look, (node) => node.type === "flash_sale"), look).toBe(true);
     }
     const looks = (["c", "d", "e", "f"] as const).map((l) => signatureDesign("flowers", l)!);
     // As the approved picture has them: their own tabs, Ruban's home with its bar alone.
@@ -122,5 +124,40 @@ describe("313 their elements", () => {
     expect(flowerColour(px([[600, [255, 255, 255]], [300, [40, 120, 50]], [200, [200, 30, 50]]]))).toBe("rgb(200 30 50)");
     expect(flowerColour(px([[900, [250, 248, 240]], [100, [40, 120, 50]]]))).toBe("#EFE9D8");
     expect(flowerColour(px([[100, [20, 20, 20]]]))).toBeNull();
+  });
+});
+
+describe("313.11 the shop and a product's page in each look", () => {
+  const looks = [
+    ["c", "petal"],
+    ["d", "tint"],
+    ["e", "glass"],
+    ["f", "arch"],
+  ] as const;
+
+  it("keeps the shop's look when the screens are saved, and nothing it doesn't know", () => {
+    for (const [, look] of looks) expect(parseStudioScreens({ shop: { look } }).screens.shop).toEqual({ look });
+    expect(parseStudioScreens({ shop: { look: "vase" } }).screens.shop).toBeUndefined();
+    expect(parseStudioScreens({ shop: "petal" }).screens.shop).toBeUndefined();
+  });
+
+  it("gives each look its own card in the shop, its own frame on the product's page and one capsule to buy", () => {
+    const frames = new Set<string>();
+    let n = 0;
+    for (const [look, card] of looks) {
+      const d = signatureDesign("flowers", look)!;
+      expect(d.project.screens("https://yallapp.test").shop, look).toEqual({ look: card });
+      const made = d.pages!({ w: (word) => (en as Record<string, string>)[word] ?? word, newId: () => `id${++n}` } as SectionContext).find((p) => p.slug === "product")!.studio;
+      const nodes: StudioNode[] = [];
+      const walk = (node: StudioNode) => {
+        nodes.push(node);
+        (node.children ?? []).forEach(walk);
+      };
+      walk(made.body);
+      frames.add(nodes.find((node) => node.type === "product_gallery")!.product_part!.look!);
+      expect(nodes.find((node) => node.type === "product_buy")!.product_part!.look, look).toBe("bar");
+      expect(nodes.some((node) => node.product_part?.related === "addons"), look).toBe(true);
+    }
+    expect(frames.size).toBe(4);
   });
 });

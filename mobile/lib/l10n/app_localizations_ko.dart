@@ -14363,4 +14363,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String flowerEach(String price) {
     return '송이당 $price';
   }
+
+  @override
+  String get flowerShopTitle => '모든 꽃다발';
+
+  @override
+  String get flowerViewCards => '카드';
+
+  @override
+  String get flowerViewIndex => '색인';
 }

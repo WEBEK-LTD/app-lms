@@ -15112,4 +15112,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String flowerEach(String price) {
     return '$price за стебло';
   }
+
+  @override
+  String get flowerShopTitle => 'Усі букети';
+
+  @override
+  String get flowerViewCards => 'Картки';
+
+  @override
+  String get flowerViewIndex => 'Покажчик';
 }

@@ -10,6 +10,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/palette.dart';
 import '../../store/data/store_providers.dart';
+import '../../store/widgets/flower_facts.dart';
 import '../../store/widgets/gift_checkout.dart';
 import 'page_actions.dart';
 import 'studio_motion.dart';
@@ -249,9 +250,6 @@ class _Note extends ConsumerWidget {
   }
 }
 
-/// The phone's clock, for the shop's cut-off; a test's own.
-final giftClockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
-
 /// What an occasion says in the sentence: Yallapp's own occasions their
 /// phrase, one of the owner's its name.
 String giftPhrase(AppLocalizations l10n, GiftOccasion o) => switch (o.id) {
@@ -289,12 +287,8 @@ String? _when(BuildContext context, WidgetRef ref) {
   final slot = rules.slots.where((s) => s.id == picked.slot).firstOrNull;
   return slot == null
       ? word
-      : '$word \u2066${_hour(slot.start)}–${_hour(slot.end)}\u2069';
+      : '$word \u2066${shortHour(slot.start)}–${shortHour(slot.end)}\u2069';
 }
-
-/// "13:00" as "13", "13:30" whole.
-String _hour(String time) =>
-    time.endsWith(':00') ? time.substring(0, time.length - 3) : time;
 
 List<({String country, String city})> _cities(WidgetRef ref) {
   final shipping = ref.watch(appConfigProvider).store?.shipping;

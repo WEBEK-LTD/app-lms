@@ -14679,4 +14679,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String flowerEach(String price) {
     return 'dalı $price';
   }
+
+  @override
+  String get flowerShopTitle => 'Tüm buketler';
+
+  @override
+  String get flowerViewCards => 'Kartlar';
+
+  @override
+  String get flowerViewIndex => 'Dizin';
 }

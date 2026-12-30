@@ -15822,4 +15822,16 @@ class OverlayLocalizations extends AppLocalizations {
   @override
   String flowerEach(String price) =>
       overlay.format('flowerEach', {'price': price}) ?? base.flowerEach(price);
+
+  @override
+  String get flowerShopTitle =>
+      overlay.text('flowerShopTitle') ?? base.flowerShopTitle;
+
+  @override
+  String get flowerViewCards =>
+      overlay.text('flowerViewCards') ?? base.flowerViewCards;
+
+  @override
+  String get flowerViewIndex =>
+      overlay.text('flowerViewIndex') ?? base.flowerViewIndex;
 }

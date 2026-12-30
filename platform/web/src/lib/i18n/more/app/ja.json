@@ -3949,5 +3949,8 @@
  "flowerBlue": "青",
  "giftClock": "あと{hours}時間{minutes}分以内のご注文で本日お届け",
  "flowerStems": "{count}本",
- "flowerEach": "1本 {price}"
+ "flowerEach": "1本 {price}",
+ "flowerShopTitle": "すべての花束",
+ "flowerViewCards": "カード",
+ "flowerViewIndex": "索引"
 }

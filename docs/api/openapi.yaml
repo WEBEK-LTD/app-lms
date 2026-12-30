@@ -14642,6 +14642,17 @@ components:
                       hidden: { type: boolean }
                       title: { type: object, additionalProperties: { type: string, maxLength: 40 }, description: "Its name per language code; missing, the app's own." }
                       line: { type: object, additionalProperties: { type: string, maxLength: 80 }, description: "The line under it per language code; missing, none." }
+            shop:
+              type: object
+              description: |
+                313 The shop's screen and every product's card in a flower look: the photo
+                without its plain white backdrop on a petal (`petal`), on its flowers' own
+                colour (`tint`), on glass with an index of names beside the cards (`glass`)
+                or in an arch (`arch`). Missing, or in an app that doesn't know it, the
+                app's own shop.
+              required: [look]
+              properties:
+                look: { type: string, enum: [petal, tint, glass, arch] }
             language_switch: { type: boolean, description: "A language button on the sign-in screen and in the home's header (the flower shop's apps), when the app has more than one language; missing, none." }
             search:
               type: object
@@ -19622,10 +19633,13 @@ components:
             `look`, missing the first of each:
             `product_gallery` its photos (`pager` a full-bleed pager, `card`
             an inset card, `thumbs` the photo with its thumbnails under it,
-            `stacked` one under the other; `aspect_ratio` theirs, `radius`
+            `stacked` one under the other; 313 without the plain white
+            backdrop `petal` on a petal, `orbit` in circles and `glass` in a
+            glass frame with its stems, colour and today's delivery where
+            known, `arch` in an arch; `aspect_ratio` theirs, `radius`
             their corners, 0 to 40);
             `product_title` its name (`plain`, `rating` with its stars and
-            count);
+            count, 313 `accent` as `rating` with its last word in `accent`);
             `product_price` (`single` its price, `from` "From" the lowest of
             its variations', `sale` the sale price with the one before it
             struck through and the share off);
@@ -19636,7 +19650,8 @@ components:
             choice);
             `product_quantity` (`stepper` its word and − +, `pill`);
             `product_buy` Add to cart (`cart`; `buy_now` with Buy now beside
-            it, which adds and opens the cart; `price` the price beside it;
+            it, which adds and opens the cart; `price` the price beside it; 313
+            `bar` one capsule with the price and a +;
             `text` and `title` the two buttons' words; pinned at the bottom
             with `pin`; out of stock, Notify me where the shop offers it);
             `product_description` (`plain`, `accordion`);

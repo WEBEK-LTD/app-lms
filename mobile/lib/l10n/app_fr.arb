@@ -3950,5 +3950,8 @@
   "flowerBlue": "Bleu",
   "giftClock": "Commandez dans les {hours} h {minutes} min pour une livraison aujourd'hui",
   "flowerStems": "{count} tiges",
-  "flowerEach": "{price} la tige"
+  "flowerEach": "{price} la tige",
+  "flowerShopTitle": "Tous les bouquets",
+  "flowerViewCards": "Cartes",
+  "flowerViewIndex": "Index"
 }

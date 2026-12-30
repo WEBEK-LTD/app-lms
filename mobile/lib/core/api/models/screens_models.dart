@@ -252,6 +252,26 @@ class SearchPageLook {
   final List<Map<String, String>> suggestions;
 }
 
+/// 313 How the flower looks draw the shop and every product's card
+/// (`Config.screens.shop`): the bouquet on a petal, on its own colour, on
+/// glass or in an arch.
+enum ShopLookStyle { petal, tint, glass, arch }
+
+class ShopLook {
+  const ShopLook({required this.style});
+
+  /// Null for a look this app doesn't know: the app's own shop.
+  static ShopLook? tryParse(Object? value) {
+    if (value is! Map) return null;
+    final style = ShopLookStyle.values
+        .where((s) => s.name == value['look'])
+        .firstOrNull;
+    return style == null ? null : ShopLook(style: style);
+  }
+
+  final ShopLookStyle style;
+}
+
 /// 122 How a course shows in the lists (the catalog, My courses, a
 /// teacher's and a bundle's courses): `classic` a row, `rich` a larger row
 /// with the teacher's photo and the price in the accent, `cover` a wide
@@ -365,6 +385,7 @@ class StudioScreens {
     this.settings,
     this.search,
     this.languageSwitch = false,
+    this.shop,
   });
 
   static StudioScreens? fromJson(Object? value) {
@@ -402,8 +423,12 @@ class StudioScreens {
       settings: SettingsCardsLook.tryParse(value['settings']),
       search: SearchPageLook.tryParse(value['search']),
       languageSwitch: value['language_switch'] == true,
+      shop: ShopLook.tryParse(value['shop']),
     );
   }
+
+  /// 313 The shop in a flower look; null, the app's own.
+  final ShopLook? shop;
 
   /// 304 A language button on the sign-in screen (the flower shop's apps).
   final bool languageSwitch;

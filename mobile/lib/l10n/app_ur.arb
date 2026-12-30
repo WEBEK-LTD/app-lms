@@ -3950,5 +3950,8 @@
   "flowerBlue": "نیلا",
   "giftClock": "آج ڈیلیوری کے لیے {hours} گھنٹے {minutes} منٹ میں آرڈر کریں",
   "flowerStems": "{count} پھول",
-  "flowerEach": "{price} فی پھول"
+  "flowerEach": "{price} فی پھول",
+  "flowerShopTitle": "تمام گلدستے",
+  "flowerViewCards": "کارڈز",
+  "flowerViewIndex": "فہرست"
 }

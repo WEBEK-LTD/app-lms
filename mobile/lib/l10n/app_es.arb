@@ -3950,5 +3950,8 @@
   "flowerBlue": "Azul",
   "giftClock": "Pide en {hours} h {minutes} min y llega hoy",
   "flowerStems": "{count} tallos",
-  "flowerEach": "{price} por tallo"
+  "flowerEach": "{price} por tallo",
+  "flowerShopTitle": "Todos los ramos",
+  "flowerViewCards": "Tarjetas",
+  "flowerViewIndex": "Índice"
 }

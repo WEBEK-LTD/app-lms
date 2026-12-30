@@ -14363,4 +14363,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String flowerEach(String price) {
     return '1本 $price';
   }
+
+  @override
+  String get flowerShopTitle => 'すべての花束';
+
+  @override
+  String get flowerViewCards => 'カード';
+
+  @override
+  String get flowerViewIndex => '索引';
 }

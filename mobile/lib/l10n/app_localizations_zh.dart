@@ -14319,4 +14319,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String flowerEach(String price) {
     return '每枝 $price';
   }
+
+  @override
+  String get flowerShopTitle => '全部花束';
+
+  @override
+  String get flowerViewCards => '卡片';
+
+  @override
+  String get flowerViewIndex => '索引';
 }

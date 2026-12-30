@@ -8,7 +8,7 @@ import 'package:yallapp/core/config/build_config_data.dart';
 import 'package:yallapp/core/routing/app_router.dart';
 import 'package:yallapp/core/routing/paths.dart';
 import 'package:yallapp/modules/shared/pages/studio_flower_cut.dart';
-import 'package:yallapp/modules/shared/pages/studio_gift_sentence.dart';
+import 'package:yallapp/modules/store/widgets/flower_facts.dart';
 import 'package:yallapp/modules/shared/pages/studio_showcase.dart';
 import 'package:yallapp/modules/store/data/cart_controller.dart';
 import 'package:yallapp/modules/store/data/store_providers.dart';

@@ -6,11 +6,10 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/models/models.dart';
-import '../../../core/format/bidi.dart';
-import '../../../core/format/money.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/palette.dart';
+import '../../store/widgets/flower_facts.dart';
 import '../../store/widgets/quick_add.dart';
 import 'page_actions.dart';
 import 'studio_flower_cut.dart';
@@ -80,13 +79,6 @@ class _OpenCard extends ConsumerWidget {
   /// The bouquet's colour in words, on the flower.
   final String? colour;
 
-  /// "100" of "Bouquet of 100 pink roses": how many stems the name says.
-  static int? stemsIn(String name) {
-    final found = RegExp(r'\d+').firstMatch(name)?.group(0);
-    final n = found == null ? null : int.tryParse(found);
-    return n == null || n < 3 || n > 999 ? null : n;
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final p = context.palette;
@@ -105,17 +97,12 @@ class _OpenCard extends ConsumerWidget {
         : [
             if (stems != null) context.l10n.flowerStems(stems),
             if (stems != null && price != null)
-              context.l10n.flowerEach(
-                isolate(
-                  _like(
-                    price.shown,
-                    formatMoney(
-                      ((centsOf(price.amount) / stems) / 100).round() * 100,
-                      price.currency,
-                    ),
-                    (centsOf(price.amount) / stems / 100).round(),
-                  ),
-                ),
+              eachStem(
+                context,
+                stems,
+                shown: price.shown,
+                amount: price.amount,
+                currency: price.currency,
               ),
           ];
     final fill = parseHexColor(
@@ -238,14 +225,6 @@ class _OpenCard extends ConsumerWidget {
         ],
       ),
     );
-  }
-
-  /// [whole] written as the shop writes its prices ("18 ج.م" beside
-  /// "1,799 ج.م"); [plain] when its price isn't one number.
-  static String _like(String shown, String plain, int whole) {
-    final numbers = RegExp(r'\d[\d,.]*').allMatches(shown).toList();
-    if (numbers.length != 1) return plain;
-    return shown.replaceRange(numbers.first.start, numbers.first.end, '$whole');
   }
 }
 
@@ -562,7 +541,10 @@ FlowerFamily flowerFamily(Color? colour) {
   if (c.saturation < 0.2) return FlowerFamily.white;
   final h = c.hue;
   if (h >= 345 || h < 14) {
-    return c.saturation < 0.55 ? FlowerFamily.pink : FlowerFamily.red;
+    // A bright coral rose is told as pink, a deep one as red.
+    return c.saturation < (c.value > 0.85 ? 0.72 : 0.55)
+        ? FlowerFamily.pink
+        : FlowerFamily.red;
   }
   if (h < 42) return FlowerFamily.orange;
   if (h < 75) return FlowerFamily.yellow;
@@ -571,6 +553,21 @@ FlowerFamily flowerFamily(Color? colour) {
   if (h < 295) return FlowerFamily.purple;
   return FlowerFamily.pink;
 }
+
+/// A family in the app's language.
+String familyWord(AppLocalizations l10n, FlowerFamily f) => switch (f) {
+  FlowerFamily.red => l10n.flowerRed,
+  FlowerFamily.orange => l10n.flowerOrange,
+  FlowerFamily.yellow => l10n.flowerYellow,
+  FlowerFamily.white => l10n.flowerWhite,
+  FlowerFamily.blue => l10n.flowerBlue,
+  FlowerFamily.purple => l10n.flowerPurple,
+  FlowerFamily.pink => l10n.flowerPink,
+};
+
+/// 313 A flower's colour in words.
+String flowerWord(AppLocalizations l10n, Color? colour) =>
+    familyWord(l10n, flowerFamily(colour));
 
 class _Bloom extends ConsumerStatefulWidget {
   const _Bloom({
@@ -682,15 +679,8 @@ class _BloomState extends ConsumerState<_Bloom>
     super.dispose();
   }
 
-  String _name(BuildContext context, FlowerFamily f) => switch (f) {
-    FlowerFamily.red => context.l10n.flowerRed,
-    FlowerFamily.orange => context.l10n.flowerOrange,
-    FlowerFamily.yellow => context.l10n.flowerYellow,
-    FlowerFamily.white => context.l10n.flowerWhite,
-    FlowerFamily.blue => context.l10n.flowerBlue,
-    FlowerFamily.purple => context.l10n.flowerPurple,
-    FlowerFamily.pink => context.l10n.flowerPink,
-  };
+  String _name(BuildContext context, FlowerFamily f) =>
+      familyWord(context.l10n, f);
 
   static const _swatch = {
     FlowerFamily.red: Color(0xFFC2213A),

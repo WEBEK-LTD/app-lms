@@ -16851,5 +16851,17 @@
         "type": "String"
       }
     }
+  },
+  "flowerShopTitle": "All bouquets",
+  "@flowerShopTitle": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "flowerViewCards": "Cards",
+  "@flowerViewCards": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "flowerViewIndex": "Index",
+  "@flowerViewIndex": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
   }
 }

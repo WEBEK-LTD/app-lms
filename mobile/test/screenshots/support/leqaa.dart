@@ -122,6 +122,27 @@ List<Map<String, dynamic>> _lookProducts(
   return [all.removeAt(at), ...all];
 }
 
+/// 313 The first of them as its page shows it: one size, its own photo.
+Map<String, dynamic> _lookBouquet(
+  String base,
+  String lang,
+  List<Map<String, dynamic>> products,
+) => {
+  ...leqaaBouquet(base, lang: lang),
+  ...products.first,
+  'type': 'simple',
+  'images': [
+    for (final p in products.take(1)) {'url': p['image_url'], 'alt': null},
+  ],
+  'attributes': <Object>[],
+  'variations': <Object>[],
+  'default_attributes': <String, String>{},
+  'related': products.skip(1).take(4).toList(),
+};
+
+/// The id of the look's product whose photo is [photo].
+int leqaaLookId(String photo) => 301 + _looks.indexWhere((l) => l.$1 == photo);
+
 /// The products' names in the shop's three languages.
 const _names = {
   101: ('Blush Garden', 'حديقة الورد', 'Pembe Bahçe'),
@@ -556,7 +577,9 @@ DemoApi leqaaStudioApi({
   final api = DemoApi.leqaa()
     ..shopProducts = products
     ..shopCategories = _categories(base, lang)
-    ..product = leqaaBouquet(base, lang: lang)
+    ..product = first == null
+        ? leqaaBouquet(base, lang: lang)
+        : _lookBouquet(base, lang, products)
     ..cartQuote = _quote(base, lang)
     ..deliverySlotsJson = [
       for (final (id, label, fee) in _slots)

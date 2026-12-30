@@ -267,8 +267,10 @@ export function ScreensEditor({
       ...(courses && courseLook ? { courses: courseLook } : {}),
       // 131.25
       ...(store && checkout ? { checkout } : {}),
+      // 313 The shop's look comes with the design and stays with it.
+      ...(store && initial?.shop ? { shop: initial.shop } : {}),
     }),
-    [look, header, accent, entries, listTiles, settingsLook, searchLook, courses, card, coursePage, looks, launch, launchOwn, system, courseLook, store, checkout],
+    [look, header, accent, entries, listTiles, settingsLook, searchLook, courses, card, coursePage, looks, launch, launchOwn, system, courseLook, store, checkout, initial?.shop],
   );
 
   const move = (index: number, by: number) =>

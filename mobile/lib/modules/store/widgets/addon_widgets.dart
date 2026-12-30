@@ -21,7 +21,11 @@ class AddonPicker extends StatelessWidget {
     this.title,
     this.look,
     this.step,
+    this.tiles = false,
   });
+
+  /// 313 Small cards in a row that slides, not one under the other.
+  final bool tiles;
 
   final List<ProductSummary> addons;
 
@@ -51,23 +55,45 @@ class AddonPicker extends StatelessWidget {
       look: look,
       step: step,
       icon: AppIcons.gift,
-      child: Column(
-        children: [
-          for (final (i, a) in list.indexed) ...[
-            if (i > 0) const SizedBox(height: 8),
-            _AddonRow(
-              addon: a,
-              on: selected.contains(a.id),
-              onChanged: (v) => onChanged(a, v),
-              radius: look?.radius,
-              // 131.25 In the look's colour, by day and by night.
-              accent: parseHexColor(
-                look?.accentFor(dark: context.palette.isDark),
+      child: tiles
+          ? SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (i, a) in list.indexed) ...[
+                      if (i > 0) const SizedBox(width: 8),
+                      _AddonTile(
+                        addon: a,
+                        on: selected.contains(a.id),
+                        onChanged: (v) => onChanged(a, v),
+                        accent: parseHexColor(
+                          look?.accentFor(dark: context.palette.isDark),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
               ),
+            )
+          : Column(
+              children: [
+                for (final (i, a) in list.indexed) ...[
+                  if (i > 0) const SizedBox(height: 8),
+                  _AddonRow(
+                    addon: a,
+                    on: selected.contains(a.id),
+                    onChanged: (v) => onChanged(a, v),
+                    radius: look?.radius,
+                    // 131.25 In the look's colour, by day and by night.
+                    accent: parseHexColor(
+                      look?.accentFor(dark: context.palette.isDark),
+                    ),
+                  ),
+                ],
+              ],
             ),
-          ],
-        ],
-      ),
     );
   }
 }
@@ -157,6 +183,104 @@ class _AddonRow extends StatelessWidget {
                   onChanged: (v) => onChanged(v ?? false),
                 ),
               ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 313 An add-on as a small card: its photo, its name, its price, ticked
+/// at the corner.
+class _AddonTile extends StatelessWidget {
+  const _AddonTile({
+    required this.addon,
+    required this.on,
+    required this.onChanged,
+    this.accent,
+  });
+
+  final ProductSummary addon;
+  final bool on;
+  final ValueChanged<bool> onChanged;
+  final Color? accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final sale = addon.sale?.liveAt(DateTime.now()) == true ? addon.sale : null;
+    final tone = accent ?? p.accent;
+    final r = BorderRadius.circular(16);
+    return Semantics(
+      checked: on,
+      label: context.l10n.addonAdd(addon.name),
+      excludeSemantics: true,
+      child: Material(
+        color: on ? tone.withValues(alpha: 0.10) : p.surfaceMuted,
+        shape: RoundedRectangleBorder(
+          borderRadius: r,
+          side: BorderSide(color: on ? tone : Colors.transparent, width: 1.5),
+        ),
+        child: InkWell(
+          key: ValueKey('addon-${addon.id}'),
+          borderRadius: r,
+          onTap: () => onChanged(!on),
+          child: SizedBox(
+            width: 112,
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Stack(
+                    children: [
+                      AppNetworkImage(
+                        url: addon.imageUrl,
+                        seed: addon.id,
+                        width: 96,
+                        height: 76,
+                        radius: 10,
+                        placeholderIcon: AppIcons.gift,
+                      ),
+                      PositionedDirectional(
+                        top: 4,
+                        end: 4,
+                        child: Container(
+                          width: 24,
+                          height: 24,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: on ? tone : p.surface,
+                            shape: BoxShape.circle,
+                          ),
+                          child: AppIcon(
+                            on ? AppIcons.check : AppIcons.add,
+                            size: 15,
+                            color: on ? inkOn(tone) : p.text,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 7),
+                  Text(
+                    addon.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      height: 1.3,
+                      fontWeight: FontWeight.w600,
+                      color: p.text,
+                    ),
+                  ),
+                  Text(
+                    addedPrice(sale?.nowFormatted ?? addon.price.shown),
+                    style: TextStyle(fontSize: 12, color: p.textSecondary),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

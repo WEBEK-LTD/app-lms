@@ -3971,7 +3971,9 @@ app only (`giftIntentProvider`), are offered from what the shop has set in
 Delivery & offers, and open the checkout already filled in; the server is sent
 the same order fields as before. A photo's white backdrop
 (`studio_flower_cut.dart`) is taken away on the phone, only when its edges are
-plain white; the shop's file never changes. An app without these elements
+plain white; the shop's file never changes. `Config.screens.shop` draws the shop and every
+`ProductCard` in the look (`flower_card.dart`); it comes with the design and
+the Screens page keeps it. An app without these elements
 shows a showcase as its list and leaves the sentence out.
 
 ## Links, ratings and crash reports (Phase 46)

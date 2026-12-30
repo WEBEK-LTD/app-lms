@@ -3949,5 +3949,8 @@
  "flowerBlue": "Синий",
  "giftClock": "Закажите за {hours} ч {minutes} мин — доставим сегодня",
  "flowerStems": "Стеблей: {count}",
- "flowerEach": "{price} за стебель"
+ "flowerEach": "{price} за стебель",
+ "flowerShopTitle": "Все букеты",
+ "flowerViewCards": "Карточки",
+ "flowerViewIndex": "Указатель"
 }

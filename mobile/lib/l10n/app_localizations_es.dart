@@ -14872,4 +14872,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String flowerEach(String price) {
     return '$price por tallo';
   }
+
+  @override
+  String get flowerShopTitle => 'Todos los ramos';
+
+  @override
+  String get flowerViewCards => 'Tarjetas';
+
+  @override
+  String get flowerViewIndex => 'Índice';
 }

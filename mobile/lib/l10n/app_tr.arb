@@ -3950,5 +3950,8 @@
   "flowerBlue": "Mavi",
   "giftClock": "Bugün teslim için {hours} sa {minutes} dk içinde sipariş verin",
   "flowerStems": "{count} dal",
-  "flowerEach": "dalı {price}"
+  "flowerEach": "dalı {price}",
+  "flowerShopTitle": "Tüm buketler",
+  "flowerViewCards": "Kartlar",
+  "flowerViewIndex": "Dizin"
 }

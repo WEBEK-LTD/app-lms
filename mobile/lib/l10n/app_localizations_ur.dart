@@ -14815,4 +14815,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String flowerEach(String price) {
     return '$price فی پھول';
   }
+
+  @override
+  String get flowerShopTitle => 'تمام گلدستے';
+
+  @override
+  String get flowerViewCards => 'کارڈز';
+
+  @override
+  String get flowerViewIndex => 'فہرست';
 }

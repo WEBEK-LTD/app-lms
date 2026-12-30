@@ -80,9 +80,11 @@ export type StudioProductType = (typeof STUDIO_PRODUCT_TYPES)[number];
 /** 228 The looks each product element can take; the first is what it starts as. */
 export const STUDIO_PRODUCT_LOOKS = {
   // A full-bleed pager, an inset card, a photo with its thumbnails under it, the photos one under the other.
-  product_gallery: ["pager", "card", "thumbs", "stacked"],
+  // 313 And the flower looks' frames, the photo without its plain backdrop: on a petal, in circles, in a glass frame, in an arch.
+  product_gallery: ["pager", "card", "thumbs", "stacked", "petal", "orbit", "glass", "arch"],
   // The name alone, or with its stars and how many rated it.
-  product_title: ["plain", "rating"],
+  // 313 `accent`: as `rating`, its last word in the part's colour.
+  product_title: ["plain", "rating", "accent"],
   // Its price; "From" the lowest of its sizes; the sale's price with the one before it struck through and the share off.
   product_price: ["single", "from", "sale"],
   // The options as chips, as colour swatches, or as a grid of equal cells (sizes).
@@ -90,7 +92,8 @@ export const STUDIO_PRODUCT_LOOKS = {
   // Its words and − / + beside them, or a pill of − n + alone.
   product_quantity: ["stepper", "pill"],
   // Add to cart; Add to cart and Buy now side by side; the price beside Add to cart.
-  product_buy: ["cart", "buy_now", "price"],
+  // 313 `bar`: one capsule with the words and the price, a + at its end.
+  product_buy: ["cart", "buy_now", "price", "bar"],
   // Its words open, or under a title that opens them.
   product_description: ["plain", "accordion"],
   // Its specs and facts as a table of two columns, or as a list of lines; 228.8 its size (W × D × H) as the headline figure.

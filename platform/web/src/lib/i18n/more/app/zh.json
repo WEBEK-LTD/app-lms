@@ -3949,5 +3949,8 @@
  "flowerBlue": "蓝色",
  "giftClock": "{hours} 小时 {minutes} 分钟内下单，今日送达",
  "flowerStems": "{count} 枝",
- "flowerEach": "每枝 {price}"
+ "flowerEach": "每枝 {price}",
+ "flowerShopTitle": "全部花束",
+ "flowerViewCards": "卡片",
+ "flowerViewIndex": "索引"
 }

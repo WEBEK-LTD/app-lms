@@ -6,6 +6,7 @@ import { signatureScreens, type SignatureDesign } from "./signature";
 import { inked, sides, sigEntry, sigImage, sigPhoto, signatureBar, signatureHeader, type SignatureInk } from "./food-signature-parts";
 import { BUILD_BOUQUET, leqaaTabs } from "./leqaa-signature";
 import { mixedProductPage, type ProductPageItem } from "./product-page-mix";
+import { productPart, type ProductPagePart } from "../product-page";
 
 /**
  * 313 The flower shop's looks C to F (the owner, 30 December 2026): the four
@@ -983,12 +984,6 @@ function floraOver(l: Flora, photo: string) {
   return (name: string, ctx: SectionContext): StudioNode[] | null => {
     const id = idOf(ctx);
     switch (name) {
-      case "search":
-      case "courses":
-        return [
-          headOf(ctx, l, "lqShopHead", { line: "lqShopLine", size: 29, padding: sides(8, 18, 14, 18) }),
-          arches(ctx, l, 78, l === F ? 98 : 78, l === F ? { top_start: 39, top_end: 39, bottom_end: 5, bottom_start: 5 } : l === C ? { top_start: 40, top_end: 14, bottom_end: 40, bottom_start: 14 } : even(l === D ? 39 : 18)),
-        ];
       case "cart":
         return [
           {
@@ -1036,29 +1031,38 @@ function floraOver(l: Flora, photo: string) {
   };
 }
 
-/** The look's page of a product: its photos, its name and price in the look's face, its sizes, when it arrives, its words and what goes with it. */
-function productPage(ctx: SectionContext, l: Flora, o: { gallery: "pager" | "card" | "thumbs"; buy: "cart" | "price"; story?: "first"; reviews?: "bars"; title?: "plain" }) {
+/** The look's page of a product: its photo in the look's frame, its name with its last word in the look's colour, its price, what goes with it, one capsule to buy it. */
+function productPage(ctx: SectionContext, l: Flora, o: { frame: "petal" | "orbit" | "glass" | "arch" }) {
   const ink = { color: l.k.ink, dark_color: l.k.darkInk } as const;
   const lit = { accent: l.k.fill, dark_accent: l.k.darkFill } as const;
+  const tone = { accent: l.k.accent, dark_accent: l.k.darkAccent } as const;
   const gap = (top: number) => sides(top, 20, 0, 20);
-  const story: ProductPageItem = { type: "product_description", look: "plain", text: "flAbout", node: { ...ink, margin: gap(26) } };
-  // Atelier's name is the headline over its picture, as a magazine's page.
-  const name: ProductPageItem = { type: "product_title", look: o.title ?? "rating", node: { ...ink, font: face(l, o.story === "first" ? 34 : 29), margin: o.story === "first" ? sides(60, 24, 18, 24) : gap(22) } };
-  return mixedProductPage(ctx, { background: l.k.page, dark_background: l.k.darkPage }, [
-    ...(o.story === "first" ? [name] : []),
-    { type: "product_gallery", look: o.gallery, radius: l.radius, node: { aspect_ratio: 0.92, ...(o.gallery === "card" ? { margin: sides(0, 16, 0, 16) } : {}) } },
-    ...(o.story === "first" ? [] : [name]),
-    { type: "product_price", look: "sale", ...lit, node: { color: l.k.accent, dark_color: l.k.darkAccent, font: { size: 20, weight: 700 }, margin: gap(o.story === "first" ? 22 : 8) } },
-    ...(o.story === "first" ? [story] : []),
-    { type: "product_variants", look: "chips", ...lit, node: { ...ink, margin: gap(22) } },
-    { type: "product_quantity", look: "pill", ...lit, node: { ...ink, margin: gap(18) } },
-    { type: "product_related", related: "addons", node: { ...ink, margin: gap(24) } },
-    { type: "product_delivery", look: "card", ...lit, node: { ...ink, background: l.tint.day, dark_background: l.k.darkSurface, radius: l.radius, margin: sides(24, 16, 0, 16), padding: sides(14, 16, 14, 16) }, title: "lqDeliveryLine" },
-    ...(o.story === "first" ? [] : [story]),
-    { type: "product_reviews", look: o.reviews ?? "summary", ...lit, node: { ...ink, margin: gap(26) } },
-    { type: "product_related", look: "carousel", rows: 8, text: "flGoesWell", node: { ...ink, margin: sides(30, 20, 28, 20) } },
-    { type: "product_buy", look: o.buy, ...lit, node: { pin: "bottom", radius: 26, padding: sides(12, 18, 12, 18), background: l.k.surface, dark_background: l.k.darkSurface, ...ink } },
-  ]);
+  const centred = l === F;
+  // Under the round Back over the page's top.
+  const photo: ProductPagePart = { type: "product_gallery", look: o.frame, ...tone, node: { aspect_ratio: l === F ? 0.98 : l === D ? 1 : 1.04, margin: sides(l === D ? 0 : 60, 0, l === C || l === F ? 14 : 0, 0) } };
+  // Ruban's satin bow at the petal's foot, Atelier's wax seal on the arch.
+  const sign = l === C ? sigPhoto(ctx, BOW) : l === F ? sigPhoto(ctx, SEAL) : null;
+  const gallery: ProductPageItem = sign
+    ? { id: idOf(ctx)(), type: "stack", children: [productPart(ctx, photo), { id: idOf(ctx)(), type: "image", image_url: sign, fit: "contain", ...(l === C ? { width: 168, height: 92, place: { x: 50, y: 100 } } : { width: 84, height: 84, margin: sides(0, 14, 0, 0), place: { x: 100, y: 78 } }) }] }
+    : photo;
+  const name: ProductPageItem = { type: "product_title", look: "accent", ...tone, node: { ...ink, font: face(l, centred ? 34 : 29), margin: l === D ? sides(62, 20, 0, 20) : gap(18), ...(centred ? { text_align: "center" } : {}) } };
+  const price: ProductPageItem = { type: "product_price", look: "sale", node: { ...ink, font: { size: 21, weight: 700 }, margin: gap(6), ...(centred ? { text_align: "center" as const } : {}) } };
+  const sizes: ProductPageItem = { type: "product_variants", look: "chips", ...lit, node: { ...ink, margin: gap(20) } };
+  const more: ProductPageItem = { type: "product_related", related: "addons", look: "grid", node: { ...ink, margin: gap(22) } };
+  const when: ProductPageItem = { type: "product_delivery", look: "card", ...tone, node: { ...ink, background: l.tint.day, dark_background: l.k.darkSurface, radius: l.radius, margin: sides(22, 16, 0, 16), padding: sides(14, 16, 14, 16) }, title: "lqDeliveryLine" };
+  const about: ProductPageItem = { type: "product_description", look: l === D ? "accordion" : "plain", text: "flAbout", node: { ...ink, margin: gap(26) } };
+  const said: ProductPageItem = { type: "product_reviews", look: l === F ? "bars" : "summary", ...lit, node: { ...ink, margin: gap(26) } };
+  const goes: ProductPageItem = { type: "product_related", look: l === E ? "grid" : "carousel", rows: l === E ? 4 : 8, text: "flGoesWell", node: { ...ink, margin: sides(30, 20, 28, 20) } };
+  const card = sentence(ctx, l, "card", { font: face(l, 25, { weight: 400 }), color: l.k.ink, dark_color: l.k.darkInk, border_color: l.k.fill, dark_border_color: l.k.darkFill, border_width: 1, background: "#FFFEFB", dark_background: l.k.darkSurface, margin: sides(24, 18, 0, 18) });
+  const buy: ProductPageItem = { type: "product_buy", look: "bar", ...lit, node: { pin: "bottom", padding: sides(8, 14, 8, 14), ...ink } };
+  const order: Record<typeof o.frame, ProductPageItem[]> = {
+    // Ruban ties the gift: what goes with it and the card before the words.
+    petal: [gallery, name, price, sizes, card, more, when, about, said, goes, buy],
+    orbit: [name, price, gallery, sizes, when, more, about, said, goes, buy],
+    glass: [gallery, name, price, about, sizes, when, more, goes, said, buy],
+    arch: [gallery, name, price, about, sizes, more, card, when, said, goes, buy],
+  };
+  return mixedProductPage(ctx, { background: l.k.page, dark_background: l.k.darkPage }, order[o.frame]);
 }
 
 /** Atelier's page of the shop's story, in the owner's words. */
@@ -1121,7 +1125,7 @@ export const RUBAN_C: SignatureDesign = {
   home: rubanHome,
   over: floraOver(C, P("ranunculus")),
   tabs: leqaaTabs,
-  pages: (ctx) => [productPage(ctx, C, { gallery: "card", buy: "price" })],
+  pages: (ctx) => [productPage(ctx, C, { frame: "petal" })],
   bar: signatureBar(C.k, { design: "minimal", labels: "always", active: C.k.accent, dark_active: C.k.darkAccent }),
   look: pagesLook(C),
   chrome: { header: "large", system: "large" },
@@ -1129,7 +1133,7 @@ export const RUBAN_C: SignatureDesign = {
   project: {
     primary: C.k.fill,
     appearance: { secondary_color: "#3B2145", font: "DM Sans", font_family: "Instrument Sans", arabic_font: "Almarai", ...pageColours(C) },
-    screens: (platform) => ({ ...RUBAN_SCREENS(platform), checkout: checkout(C, "pill", 24) }),
+    screens: (platform) => ({ ...RUBAN_SCREENS(platform), shop: { look: "petal" }, checkout: checkout(C, "pill", 24) }),
   },
 };
 
@@ -1140,7 +1144,7 @@ export const MAJORELLE_D: SignatureDesign = {
   home: majorelleHome,
   over: floraOver(D, P("blush-bouquet")),
   tabs: majorelleTabs,
-  pages: (ctx) => [{ slug: FIND_PAGE, title: "flFind" as SectionWord, studio: findPage(ctx) }, productPage(ctx, D, { gallery: "pager", buy: "price", title: "plain" })],
+  pages: (ctx) => [{ slug: FIND_PAGE, title: "flFind" as SectionWord, studio: findPage(ctx) }, productPage(ctx, D, { frame: "orbit" })],
   bar: signatureBar(D.k, { design: "minimal", background: D.k.surface, dark_background: D.k.darkSurface, labels: "always", radius: 32, margin: 16 }),
   look: pagesLook(D),
   chrome: { header: "glass", system: "glass" },
@@ -1148,7 +1152,7 @@ export const MAJORELLE_D: SignatureDesign = {
   project: {
     primary: D.k.fill,
     appearance: { secondary_color: "#4A2438", font: "DM Sans", font_family: "Readex Pro", arabic_font: "Readex Pro", ...pageColours(D) },
-    screens: (platform) => ({ ...MAJORELLE_SCREENS(platform), checkout: checkout(D, "pill", 26) }),
+    screens: (platform) => ({ ...MAJORELLE_SCREENS(platform), shop: { look: "tint" }, checkout: checkout(D, "pill", 26) }),
   },
 };
 
@@ -1159,7 +1163,7 @@ export const HERBIER_E: SignatureDesign = {
   home: herbierHome,
   over: floraOver(E, P("stems")),
   tabs: herbierTabs,
-  pages: (ctx) => [productPage(ctx, E, { gallery: "thumbs", buy: "cart" })],
+  pages: (ctx) => [productPage(ctx, E, { frame: "glass" })],
   bar: signatureBar(E.k, { design: "minimal", background: E.k.surface, dark_background: E.k.darkSurface, labels: "always", radius: 26 }),
   look: pagesLook(E),
   chrome: { header: "brand", system: "brand" },
@@ -1167,7 +1171,7 @@ export const HERBIER_E: SignatureDesign = {
   project: {
     primary: E.k.fill,
     appearance: { secondary_color: "#DE4327", font: "DM Sans", font_family: "Alexandria", arabic_font: "Alexandria", ...pageColours(E) },
-    screens: (platform) => ({ ...HERBIER_SCREENS(platform), checkout: checkout(E, "square", 22) }),
+    screens: (platform) => ({ ...HERBIER_SCREENS(platform), shop: { look: "glass" }, checkout: checkout(E, "square", 22) }),
   },
 };
 
@@ -1178,7 +1182,7 @@ export const ATELIER_F: SignatureDesign = {
   home: atelierHome,
   over: floraOver(F, P("atelier")),
   tabs: atelierTabs,
-  pages: (ctx) => [{ slug: STORY_PAGE, title: "flStory" as SectionWord, studio: storyPage(ctx) }, productPage(ctx, F, { gallery: "card", buy: "price", story: "first", reviews: "bars", title: "plain" })],
+  pages: (ctx) => [{ slug: STORY_PAGE, title: "flStory" as SectionWord, studio: storyPage(ctx) }, productPage(ctx, F, { frame: "arch" })],
   bar: signatureBar(F.k, { design: "minimal", labels: "always" }),
   look: pagesLook(F),
   chrome: { header: "brand", system: "brand" },
@@ -1186,6 +1190,6 @@ export const ATELIER_F: SignatureDesign = {
   project: {
     primary: F.k.fill,
     appearance: { secondary_color: "#C08A4A", font: "DM Sans", font_family: "DM Sans", arabic_font: "IBM Plex Sans Arabic", ...pageColours(F) },
-    screens: (platform) => ({ ...ATELIER_SCREENS(platform), checkout: checkout(F, "square", 8) }),
+    screens: (platform) => ({ ...ATELIER_SCREENS(platform), shop: { look: "arch" }, checkout: checkout(F, "square", 8) }),
   },
 };

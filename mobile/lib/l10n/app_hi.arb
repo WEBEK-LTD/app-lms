@@ -3950,5 +3950,8 @@
   "flowerBlue": "नीला",
   "giftClock": "आज डिलीवरी के लिए {hours} घं {minutes} मि में ऑर्डर करें",
   "flowerStems": "{count} फूल",
-  "flowerEach": "{price} प्रति फूल"
+  "flowerEach": "{price} प्रति फूल",
+  "flowerShopTitle": "सभी गुलदस्ते",
+  "flowerViewCards": "कार्ड",
+  "flowerViewIndex": "सूची"
 }

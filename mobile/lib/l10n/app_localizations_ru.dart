@@ -15130,4 +15130,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String flowerEach(String price) {
     return '$price за стебель';
   }
+
+  @override
+  String get flowerShopTitle => 'Все букеты';
+
+  @override
+  String get flowerViewCards => 'Карточки';
+
+  @override
+  String get flowerViewIndex => 'Указатель';
 }

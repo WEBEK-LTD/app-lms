@@ -23,7 +23,7 @@ import 'package:yallapp/core/config/build_config_data.dart';
 import 'package:yallapp/core/theme/fonts/font_cache.dart';
 import 'package:yallapp/core/theme/fonts/remote_fonts.dart';
 import 'package:yallapp/modules/shared/pages/studio_flower_cut.dart';
-import 'package:yallapp/modules/shared/pages/studio_gift_sentence.dart';
+import 'package:yallapp/modules/store/widgets/flower_facts.dart';
 
 import '../support/test_app.dart';
 import 'support/leqaa.dart';
@@ -193,7 +193,7 @@ final _shots = <Shot>[
       if (look == 'c') _shot(look, 'answered', mode, _phone),
       _shot(look, 'whole', mode, const Size(390, 5200)),
       for (final (page, location) in [
-        ('product', '/product/101'),
+        ('product', '/product/${leqaaLookId(_first[look]!)}'),
         ('shop', '/page/shop'),
         ('cart', '/page/cart'),
         ('orders', '/page/orders'),

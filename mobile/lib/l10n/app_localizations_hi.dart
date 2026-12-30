@@ -14795,4 +14795,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String flowerEach(String price) {
     return '$price प्रति फूल';
   }
+
+  @override
+  String get flowerShopTitle => 'सभी गुलदस्ते';
+
+  @override
+  String get flowerViewCards => 'कार्ड';
+
+  @override
+  String get flowerViewIndex => 'सूची';
 }

@@ -15205,4 +15205,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String flowerEach(String price) {
     return '$price للوردة';
   }
+
+  @override
+  String get flowerShopTitle => 'كل الباقات';
+
+  @override
+  String get flowerViewCards => 'بطاقات';
+
+  @override
+  String get flowerViewIndex => 'فهرس';
 }

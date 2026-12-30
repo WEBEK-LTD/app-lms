@@ -158,6 +158,45 @@ function Photo({ url, dark, radius = 0, style }: { url: string | null; dark: boo
   return <span style={{ display: "block", borderRadius: radius, background: url ? `center / cover no-repeat url("${url}")` : dark ? PHOTO.night : PHOTO.day, ...style }} />;
 }
 
+/** 313 The flower frames' shapes: the picture's corners and its sides. */
+const FLOWER_FRAMES: Record<string, { corners: string; sides: number } | undefined> = {
+  petal: { corners: "170px 34px 170px 34px", sides: 20 },
+  orbit: { corners: "26px", sides: 0 },
+  glass: { corners: "30px", sides: 24 },
+  arch: { corners: "190px 190px 10px 10px", sides: 38 },
+};
+
+/** 313 The first photo in a flower look's frame, without its white backdrop as the app cuts it (here only laid over the frame's colour). */
+function FlowerFrame({ mark, look, frame, url, many, ratio, dark, accent, surface }: { mark: Record<string, string>; look: string; frame: { corners: string; sides: number }; url: string | null; many: boolean; ratio: number; dark: boolean; accent: string; surface: string }) {
+  const fill = look === "petal" ? (dark ? surface : "linear-gradient(#E2D5F0, #F6DDE9)") : look === "arch" ? (dark ? surface : "#F1E4DA") : look === "glass" ? surface : `radial-gradient(circle closest-side, ${alpha(accent, 0.2)}, transparent)`;
+  return (
+    <span {...mark} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <span style={{ display: "block", boxSizing: "border-box", margin: `0 ${frame.sides}px`, aspectRatio: `${ratio}`, borderRadius: frame.corners, overflow: "hidden", background: fill, padding: look === "orbit" ? "34px 52px" : 26, border: look === "glass" ? `9px solid ${alpha(surface, 0.6)}` : undefined }}>
+        <span style={{ display: "block", width: "100%", height: "100%", background: url ? `center / contain no-repeat url("${url}")` : undefined, mixBlendMode: dark ? undefined : "multiply" }} />
+      </span>
+      {many ? (
+        <span style={{ display: "flex", justifyContent: "center", gap: 6 }}>
+          {[0, 1, 2].map((i) => (
+            <span key={i} style={{ width: i === 0 ? 18 : 6, height: 6, borderRadius: 3, background: i === 0 ? accent : alpha(accent, 0.25) }} />
+          ))}
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
+/** 313 A name whose last word is in the look's colour, when it has more than one. */
+function LastWord({ text, color }: { text: string; color: string }) {
+  const at = text.trim().lastIndexOf(" ");
+  if (at < 0) return <>{text}</>;
+  return (
+    <>
+      {text.trim().slice(0, at + 1)}
+      <span style={{ color }}>{text.trim().slice(at + 1)}</span>
+    </>
+  );
+}
+
 function Stars({ rating, size, color }: { rating: number; size: number; color: string }) {
   return (
     <span aria-hidden style={{ display: "inline-flex", gap: 1, color }}>
@@ -228,6 +267,9 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, pageColou
             ) : null}
           </span>
         );
+      // 313 The flower looks' frames.
+      const frame = FLOWER_FRAMES[look];
+      if (frame) return <FlowerFrame mark={mark} look={look} frame={frame} url={product.photos[0] ?? null} many={product.photos.length > 1} ratio={node.aspect_ratio ?? 1} dark={dark} accent={accent} surface={p.box.face} />;
       const dots = (
         <span style={{ position: "absolute", insetInline: 0, bottom: 12, display: "flex", justifyContent: "center", gap: 6 }}>
           {product.photos.map((_, i) => (
@@ -247,8 +289,8 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, pageColou
     case "product_title":
       return (
         <span {...mark} style={{ display: "flex", flexDirection: "column", gap: 6, opacity: quiet }}>
-          <span style={{ fontSize: font.size ?? 22, fontWeight: font.weight ?? 800, lineHeight: leadingFor(font.line_height ?? 1.3, product.title), color: p.ink }}>{product.title}</span>
-          {look === "rating" ? (
+          <span style={{ fontSize: font.size ?? 22, fontWeight: font.weight ?? 800, lineHeight: leadingFor(font.line_height ?? 1.3, product.title), color: p.ink }}>{look === "accent" ? <LastWord text={product.title} color={own ?? p.ink} /> : product.title}</span>
+          {look !== "plain" ? (
             <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: p.soft }}>
               <Stars rating={product.rating} size={16} color={own ?? p.star} />
               {product.rating.toFixed(1)} · {w.pReviewCount.replace("{count}", String(product.ratingCount))}
@@ -376,6 +418,17 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, pageColou
     }
     case "product_buy": {
       const radius = node.radius ?? 14;
+      if (look === "bar")
+        return (
+          <span {...mark} style={{ display: "flex", alignItems: "center", gap: 10, height: 58, borderRadius: 999, background: accent, color: inkOn(accent), paddingInline: "22px 7px", boxSizing: "border-box" }}>
+            <span style={{ ...ONE_LINE, flex: 1, fontSize: 16, fontWeight: 700 }}>
+              {title || w.pAddToCart} · <bdi>{product.price}</bdi>
+            </span>
+            <span className="material-symbols-rounded" style={{ width: 44, height: 44, flex: "none", borderRadius: 999, background: alpha(inkOn(accent), 0.2), display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22 }}>
+              add
+            </span>
+          </span>
+        );
       const filled = { flex: "1 1 0", height: 52, borderRadius: radius, background: accent, color: inkOn(accent), display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontWeight: 800, fontSize: 15 } as const;
       return (
         <span {...mark} style={{ display: "flex", alignItems: "center", gap: 10 }}>
