@@ -210,8 +210,7 @@ describe("20 app kinds registry", () => {
     // 29 The charity, last: the donations engine's demo, its default kind. 110.5 Studio's live taxi app, school and academy with many teachers. 123 The premium academy. 131.20 Leqaa, the flower shop. 208 Lujain, the clothes shop. 209 Velours, Toota and Toot. 210 Sakan, Ghurza and Rukn. 211 Madar, Nova and Nawah. 278 Majd Motors, the car showroom.
     expect(DEMO_TYPES).toEqual(["lms", "store", "restaurant", "booking", "clinic", "fitness", "real_estate", "news", "events", "donations"]);
     expect(DEMO_SLUGS).toEqual({ ...BEFORE.demoSlugs, clinic: "clinic", news: "news", restaurant: "restaurant", fitness: "fitness", events: "events", donations: "charity", delivery: "delivery", food: "food-delivery", marketplace: "multi-vendor", rides: "rides", taxi: "taxi", school: "school", instructors: "teachers", premium_academy: "premium-academy", travel: "travel", flowers: "flowers", clothes: "clothes", beauty: "beauty", kids: "kids", toys: "toys", decor: "decor", crochet: "crochet", furniture: "furniture", electronics: "electronics", mobiles: "mobiles", computers: "computers", car_showroom: "car-showroom", realty: "real-estate-company" });
-    // 310.7 Nasma has its address already, and answers there once its kind is offered.
-    expect(demoTypeOfSlug("real-estate-company")).toBeNull();
+    expect(demoTypeOfSlug("real-estate-company")).toBe("realty");
     expect(demoTypeOfSlug("fitness")).toBe("fitness");
     expect(demoTypeOfSlug("charity")).toBe("donations");
     expect(engineOfDemoSlug("charity")).toBe("donations");
@@ -364,8 +363,9 @@ describe("20 app kinds registry", () => {
       ["solution-instructors", "Solutions: Academy with many teachers", "/solutions/instructors"],
       // 260.8
       ["solution-car-showroom", "Solutions: Car showroom", "/solutions/car-showroom"],
+      ["solution-real-estate-company", "Solutions: Real estate company", "/solutions/real-estate-company"],
     ]);
-    expect(headers.map((p) => p.defaults.eyebrow)).toEqual(["Academy apps", "Store apps", "Restaurant & café apps", "Bookings apps", "Clinic apps", "Gym & fitness apps", "Services & company apps", "Real estate apps", "News & blog apps", "Events & tickets apps", "Charity & donation apps", "Delivery apps", "Food delivery apps", "Multi-vendor apps", "Ride hailing and taxi apps", "School apps", "University apps", "Apps for academies with many teachers", "Car showroom apps"]);
+    expect(headers.map((p) => p.defaults.eyebrow)).toEqual(["Academy apps", "Store apps", "Restaurant & café apps", "Bookings apps", "Clinic apps", "Gym & fitness apps", "Services & company apps", "Real estate apps", "News & blog apps", "Events & tickets apps", "Charity & donation apps", "Delivery apps", "Food delivery apps", "Multi-vendor apps", "Ride hailing and taxi apps", "School apps", "University apps", "Apps for academies with many teachers", "Car showroom apps", "Real estate company apps"]);
     const names = new Set(KINDS.map((k) => k.name));
     for (const group of INTEGRATION_GROUPS) for (const item of group.items) for (const t of item.types) expect(names, `${item.name}: ${t}`).toContain(t);
   });

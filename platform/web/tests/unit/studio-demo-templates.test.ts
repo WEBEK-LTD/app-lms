@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { KINDS } from "@/lib/app/kinds";
 import { newApp } from "@/lib/app/setup";
 import { ar as appAr, en as appEn } from "@/lib/studio/app-words";
-import { demoKind, isStoreTemplateDemo, PREMIUM_ACADEMY_DEMO, SHOWROOM_DEMO, SHOWROOM_DEMO_TEMPLATE, STORE_TEMPLATE_DEMOS, PREMIUM_ACADEMY_TEMPLATE, STUDIO_DEMO_TYPES, type StudioDemoId } from "@/lib/demo/constants";
+import { demoKind, isStoreTemplateDemo, PREMIUM_ACADEMY_DEMO, REALTY_DEMO, SHOWROOM_DEMO, SHOWROOM_DEMO_TEMPLATE, STORE_TEMPLATE_DEMOS, PREMIUM_ACADEMY_TEMPLATE, STUDIO_DEMO_TYPES, type StudioDemoId } from "@/lib/demo/constants";
 import { DEMO_BRANDS } from "@/lib/demo/content";
 import { demoDesign, demoStudioContext } from "@/lib/demo/look";
 import { designLayout } from "@/lib/pages/layout";
@@ -19,7 +19,7 @@ import { PLAN_INFO } from "@/lib/plans";
 import { itemSourcesFor, screenOptionsFor, categorySourcesFor } from "@/lib/pages/sources";
 import type { LayoutContent, LayoutPage, StudioNode, StudioPage } from "@/lib/pages/types";
 import { parseLayoutContent, parseStudioPage } from "@/lib/pages/validate";
-import { sourcesIn } from "@/lib/samples/lists";
+import { sourcesIn } from "@/lib/samples/sources";
 import { designPages, picturesIn, type DesignFile } from "@/lib/studio/design-file";
 import { DEMO_FACTS, DEMO_HOME_TEMPLATES, DEMO_NOTE_COLORS, demoTemplateId, paragraphsOf, studioDemoOf, studioNoteOf, withDemoFacts } from "@/lib/studio/demo-templates";
 import { designedTabs, signatureLooksOf } from "@/lib/studio/demo-designs";
@@ -53,7 +53,7 @@ function demoApp(id: StudioDemoId): App {
 }
 
 /** The demos that are their kind's own template; 123 the premium academy is a template's demo (below), 131.20 and Leqaa (leqaa-flowers.test.ts), 208 and Lujain (phase208-clothes.test.ts), 278 and Majd Motors (phase278-showroom-demo.test.ts). */
-const KIND_DEMOS = STUDIO_DEMO_TYPES.filter((id) => id !== PREMIUM_ACADEMY_DEMO && id !== SHOWROOM_DEMO && !isStoreTemplateDemo(id));
+const KIND_DEMOS = STUDIO_DEMO_TYPES.filter((id) => id !== PREMIUM_ACADEMY_DEMO && id !== SHOWROOM_DEMO && id !== REALTY_DEMO && !isStoreTemplateDemo(id));
 
 /** 278 Car makes (Majd's row of them) are the same words in every language. */
 const makesOnly = (text: string | null | undefined): boolean => !!text && text.split("\n").every((m) => (MAKES as readonly string[]).includes(m));
@@ -492,7 +492,8 @@ describe("128 Sofra Eats and Zad: the photo-first homes approved on 13 November 
 describe("templates = demos: the demos' pages in Arabic and Turkish", () => {
   it("writes them in the dashboard's language, the others kept as translations the page checker takes", () => {
     const languages = { default: "ar" as const, available: ["ar" as const, "en" as const, "tr" as const] };
-    for (const id of STUDIO_DEMO_TYPES) {
+    // 310.7 Nasma's home is the app's own screen, without words of its own.
+    for (const id of STUDIO_DEMO_TYPES.filter((d) => d !== REALTY_DEMO)) {
       const app = { ...demoApp(id), appName: "Nour" };
       const ctx: SectionContext = { brand: "#123456", source: itemSourcesFor(app)[0] ?? null, app: "Nour", lang: "ar", w: (word) => String(appAr[word]).replaceAll("{app}", "Nour") };
       const page = demoStudioPage(id, ctx);

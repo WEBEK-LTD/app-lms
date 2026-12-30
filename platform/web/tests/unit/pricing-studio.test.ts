@@ -68,7 +68,8 @@ describe("146 Studio's plans have the regular plans' billing periods", () => {
   it("offers one choice of period for both products: every period either one has", () => {
     const regular = plansForSale(plans, "regular");
     const studios = plansForSale(plans, "studio");
-    expect(studios.map((p) => p.id)).toEqual(["studio_2"]);
+    // 310.8 And the real estate company's own.
+    expect(studios.map((p) => p.id)).toEqual(["studio_2", "studio_9"]);
     expect(periodsAmong(studios, POUNDS_VIEW)).toEqual(["1", "12", "24", "36", "lifetime"]);
     expect(periodsAmong([...regular, ...studios], POUNDS_VIEW)).toEqual(["1", "6", "12", "24", "36", "lifetime"]);
     // The period asked for (?period=24), when either product has it.

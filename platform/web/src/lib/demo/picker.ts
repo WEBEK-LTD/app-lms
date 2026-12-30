@@ -95,6 +95,8 @@ const DEMO_BUSINESS: Partial<Record<DemoId, string>> = {
   travel: "travel",
   // 278 Majd Motors, a business of its own (the car showroom's).
   car_showroom: "car_showroom",
+  // 310.8 Nasma, a real estate company.
+  realty: "real_estate",
   // 131.20 Leqaa is a shop, with the store's own demo and Zad.
   flowers: "shop",
   // 208 Lujain, the clothes shop, too.

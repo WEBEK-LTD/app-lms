@@ -169,7 +169,7 @@ describe("310 the office's desk", () => {
     expect((await state.realty.getSettings(app.id))!.leads.agents).toEqual([]);
   });
 
-  it("is off until the team turns it on", () => {
-    expect(appTypeOn(null, "realty")).toBe(false);
+  it("is on, as the other types, until the team turns it off (310.8)", () => {
+    expect(appTypeOn(null, "realty")).toBe(true);
   });
 });

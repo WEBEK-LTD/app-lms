@@ -34,7 +34,7 @@ export const en = {
   templates: "{count, plural, one {{count} template} other {{count} templates}}",
   templatesFor: "Show the templates for",
   allTemplates: "All",
-  groups: { teaching: "Teaching", food: "Food & groceries", rides: "Delivery, rides & travel", cars: "Cars" },
+  groups: { teaching: "Teaching", food: "Food & groceries", rides: "Delivery, rides & travel", cars: "Cars", property: "Real estate" },
   badgeEditor: "App editor",
   badgeStudio: "STUDIO",
   notSureTitle: "Not sure, or something else?",
@@ -69,6 +69,8 @@ export const en = {
     travel: { name: "Hotels and flights", line: "Stays, your own flights and both as one trip" },
     // 278 Majd Motors.
     car_showroom: { name: "Car showroom", line: "Cars for sale and rent, test drives and a deposit in the app" },
+    // 310.8 Nasma.
+    realty: { name: "Real estate company", line: "Projects, units, instalments, visits and a CRM" },
     flowers: { name: "Flower shop", line: "Bouquets, delivery days and a gift checkout" },
     clothes: { name: "Clothes shop", line: "Sizes and colours, the category menu and complete the look" },
     // 209 Cosmetics
@@ -256,7 +258,7 @@ export const ar: Messages = {
   templates: "{count, plural, one {تمبلت واحد} two {تمبلتين} few {{count} تمبلتات} many {{count} تمبلت} other {{count} تمبلت}}",
   templatesFor: "اعرض تمبلتات",
   allTemplates: "الكل",
-  groups: { teaching: "التعليم", food: "الأكل والبقالة", rides: "التوصيل والمشاوير والسفر", cars: "العربيات" },
+  groups: { teaching: "التعليم", food: "الأكل والبقالة", rides: "التوصيل والمشاوير والسفر", cars: "العربيات", property: "العقارات" },
   badgeEditor: "محرر التطبيق",
   badgeStudio: "STUDIO",
   notSureTitle: "مش متأكد، أو شغلك حاجة تانية؟",
@@ -290,6 +292,8 @@ export const ar: Messages = {
     school: { name: "مدرسة", line: "أولياء أمور ومدرسين وفصول ومصاريف والباص" },
     travel: { name: "فنادق وطيران", line: "إقامة وطياراتك وجوه رحلة واحدة" },
     car_showroom: { name: "معرض عربيات", line: "عربيات للبيع والإيجار وتجربة قيادة وعربون في التطبيق" },
+    // 310.8 Nasma.
+    realty: { name: "شركة عقارات", line: "مشاريع ووحدات وأقساط ومعاينات ونظام متابعة العملاء" },
     flowers: { name: "محل ورد", line: "بوكيهات ومواعيد توصيل ودفع كهدية" },
     clothes: { name: "محل هدوم", line: "مقاسات وألوان، وقايمة الأقسام، وكمّل الإطلالة" },
     // 209 Cosmetics
@@ -472,7 +476,7 @@ export const tr: Messages = {
   templates: "{count, plural, other {{count} şablon}}",
   templatesFor: "Şablonları göster",
   allTemplates: "Tümü",
-  groups: { teaching: "Eğitim", food: "Yemek ve market", rides: "Kurye, yolculuk ve seyahat", cars: "Otomobil" },
+  groups: { teaching: "Eğitim", food: "Yemek ve market", rides: "Kurye, yolculuk ve seyahat", cars: "Otomobil", property: "Gayrimenkul" },
   badgeEditor: "Uygulama düzenleyicisi",
   badgeStudio: "STUDIO",
   notSureTitle: "Emin değil misiniz, ya da başka bir iş mi?",
@@ -506,6 +510,8 @@ export const tr: Messages = {
     school: { name: "Okul", line: "Veliler, öğretmenler, sınıflar, ücretler ve servis" },
     travel: { name: "Otel ve uçuş", line: "Konaklama, kendi uçuşlarınız ve ikisi tek seyahatte" },
     car_showroom: { name: "Oto galerisi", line: "Satılık ve kiralık araçlar, test sürüşü ve uygulamada kapora" },
+    // 310.8 Nasma.
+    realty: { name: "Gayrimenkul şirketi", line: "Projeler, daireler, taksitler, ziyaretler ve CRM" },
     flowers: { name: "Çiçekçi", line: "Buketler, teslimat günleri ve hediye ödemesi" },
     clothes: { name: "Giyim mağazası", line: "Beden ve renkler, kategori menüsü ve görünümü tamamla" },
     // 209 Cosmetics

@@ -144,6 +144,12 @@ const SOLUTION_HEADERS: Record<string, { eyebrow: string; title: string; intro: 
     title: "Your showroom, open on every customer's phone",
     intro: "New and used cars for sale, cars for rent paid in the app, test drives and cars people offer you, all managed in Yallapp Studio.",
   },
+  // 310.8
+  realty: {
+    eyebrow: "Real estate company apps",
+    title: "Your projects in people's hands, every client followed to the contract",
+    intro: "Projects floor by floor, homes in 360° photos, instalments, visits and contracts in your own app, with a CRM for your sales team, all managed in Yallapp Studio.",
+  },
   // SEO: Studio's delivery companies.
   delivery: {
     eyebrow: "Delivery apps",

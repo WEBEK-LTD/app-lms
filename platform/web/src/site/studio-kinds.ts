@@ -42,6 +42,7 @@ export function studioKindCards(lang: Lang): StudioKindCard[] {
     instructors: { title: m.academyTitle, text: m.academyText, screen: "rawaq-home", ...demo("instructors") },
     travel: { title: m.travelTitle, text: m.travelText, screen: "safra-explore", ...demo("travel") },
     car_showroom: { title: m.showroomTitle, text: m.showroomText, screen: shownScreen(STORIES["car-showroom"], lang, "showroom-majd-home"), ...story("car-showroom") },
+    realty: { title: m.realtyTitle, text: m.realtyText, screen: "realty-nasma-home", ...demo("realty") },
   };
   return PUBLIC_KINDS.filter((kind) => STUDIO_ONLY_KINDS.has(kind.id) && cards[kind.id]).flatMap((kind) => {
     const card = { id: kind.id, icon: kind.marketing.icon, ...cards[kind.id]! };

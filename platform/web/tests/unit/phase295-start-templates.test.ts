@@ -1,7 +1,9 @@
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+import type { RealtyStore } from "@/lib/realty/store";
+import { MemoryRealtyStore } from "@/lib/realty/store/memory";
 import { getDashT, type DashKey } from "@/i18n/dashboard";
 import { MemoryStore } from "@/lib/data/memory";
 import { DEMO_TYPES, demoKind, STUDIO_DEMO_TYPES } from "@/lib/demo/constants";
@@ -29,6 +31,12 @@ import { countList, sampleTotal } from "@/lib/samples/lists";
 import { TEMPLATES } from "@/lib/studio/sections";
 import { allNodes } from "@/lib/studio/tree";
 
+const state = vi.hoisted(() => ({}) as { realty: RealtyStore });
+vi.mock("@/lib/realty/store/get", () => ({ getRealtyStore: async () => state.realty }));
+beforeEach(() => {
+  state.realty = new MemoryRealtyStore();
+});
+
 /**
  * 295 Yallapp Studio's templates on /start: every template for a whole app
  * is on the page, once, with its own picture and words, and an app can be
@@ -47,8 +55,7 @@ const every = shelves.flatMap((s) => s.templates);
 
 describe("the templates the page shows", () => {
   it("are every template for a whole app that any account may take, each once", () => {
-    // 310 The real estate company's waits until its kind is finished.
-    const whole = TEMPLATES.filter((t) => t.project && !t.sites && t.id !== "realty_nasma").map((t) => t.id);
+    const whole = TEMPLATES.filter((t) => t.project && !t.sites).map((t) => t.id);
     const shown = every.map((t) => t.id);
     expect(new Set(shown).size).toBe(shown.length);
     // All but the premium academy's first template: its demo's look A draws the same home, with the newer headers.
@@ -63,7 +70,8 @@ describe("the templates the page shows", () => {
   it("stand with every Studio demo, the demo itself first, and with none of the App editor's", () => {
     expect(shelves.map((s) => s.demo).sort()).toEqual([...STUDIO_DEMO_TYPES].sort());
     for (const { demo, templates } of shelves) {
-      expect(templates.length, demo).toBeGreaterThan(1);
+      // 310.8 Nasma is the real estate company's one template.
+      expect(templates.length, demo).toBeGreaterThan(demo === "realty" ? 0 : 1);
       expect(templates).toEqual(startTemplates(demo));
       expect(templates[0]!.id, demo).toBe(studioDemoTemplate(demo, startLooks(demo)[0]).id);
       expect(templates.map(isDemoItself), demo).toEqual(templates.map((_, i) => i === 0));

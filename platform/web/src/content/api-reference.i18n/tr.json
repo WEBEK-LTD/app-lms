@@ -229,6 +229,11 @@
    "name": "Galeri",
    "description": "Yallapp'in barındırılan API'si üzerinde otomobil galerisi uygulamaları (uygulama başına bir galeri). Galeri, satılık yeni ve ikinci el araçlarını ve kiralık araçlarını (marka, model, yıl, donanım, kasa tipi, yakıt, vites, kilometre, renk, fiyat ya da günlük ve haftalık ücretler, fotoğraflar, özellikler, ikinci el bir aracın ekspertizi) panelden girer. Kişiler araçları arar, filtreler, kaydeder ve yalnızca iletişim yoluyla satın alır: bir araç hakkında soru sorar ya da fiyat teklifi veya geri arama ister, satılık bir araç için test sürüşü ayırtır ya da kendi aracını fotoğraflarıyla galeriye teklif eder; satılık bir araç için uygulamada hiçbir ödeme yapılmaz. Kiralık bir araç birkaç günlüğüne ayırtılır (aynı gün asla iki kez değil) ve ödemesi uygulamada, galerinin kendi ödeme sayfasında, galerinin kendi hesabına yapılır: galerinin seçimine göre tamamı ya da bir kapora (kiranın bir yüzdesi veya sabit bir tutar) ve kalanı teslim alırken, ayrıca galeri uygulamada (veya galeride) istediğinde iade edilen bir güvence bedeli. Galerinin yanıtları `showroom_update` bildirimleri olarak gelir. Galeriyle mesajlaşma sohbet üzerinden yapılır (`/chat`).",
    "source": "5acff6a5"
+  },
+  "Realty": {
+   "name": "Gayrimenkul şirketi",
+   "description": "Yallapp'in barındırdığı API üzerinde gayrimenkul şirketi uygulamaları. Şirket, projelerini (binaları, tipleri ve daireleriyle) ve tek tek sattığı veya kiraladığı mülkleri panelde girer. İnsanlar bunları görür, bir evin odalarını gezer, arama yapar, ev kaydeder, bir ev hakkında soru sorar ve ofisin saatlerinde ziyaret ayarlar; soran veya ziyaret ayarlayan herkes, şirket ekibinin takip ettiği bir müşteri olur. Beklemede, rezerve veya satılmış bir ev bunu fiyatı olmadan söyler. Ofisin gönderdiği sözleşme uygulamada okunur ve müşterinin adıyla onaylanır, sonra neyin ödendiğini ve sırada neyin olduğunu gösterir; uygulamada hiçbir şey ödenmez. Ofisin yanıtları `realty_update` bildirimleri olarak gelir. Ofisle mesajlaşma sohbeti kullanır (`/chat`). Tutarlar ofisin para biriminin yüzde biri cinsindendir.",
+   "source": "ac8e4b2e"
   }
  },
  "endpoints": {
@@ -2586,6 +2591,71 @@
    "summary": "Bir canlı yayın için hatırlatmayı kaldırmak",
    "description": "Müşterinin \"Bana hatırlat\" isteğini geri alır; geri alınacak bir şey yoksa hiçbir şey değişmez.",
    "source": "78132717"
+  },
+  "getRealtyHome": {
+   "summary": "Şirketin projeleri ve mülkleri",
+   "description": "Yayımlanan projeler, en fazla 12 boş müstakil mülk ve aramanın sundukları.",
+   "source": "430b9d6f"
+  },
+  "getRealtyProject": {
+   "summary": "Binalarındaki her evle birlikte bir proje",
+   "description": null,
+   "source": "702d2046"
+  },
+  "getRealtyUnit": {
+   "summary": "Bir ev",
+   "description": null,
+   "source": "593be6a2"
+  },
+  "searchRealty": {
+   "summary": "Boş evlerde arama",
+   "description": "Kelimeler ad, numara, tür, proje ve yerde her yazımıyla bulunur.",
+   "source": "1755f4cd"
+  },
+  "listRealtySlots": {
+   "summary": "Ziyaret ayarlanabilecek gün ve saatler",
+   "description": "Ofis uygulamada ziyaret almıyorsa gün yoktur. Saatler ofisin saatidir.",
+   "source": "a652f9db"
+  },
+  "getMyRealty": {
+   "summary": "Kişinin ziyaretleri ve sözleşmeleri",
+   "description": "Ofisin gönderdiği veya imzalanmış sözleşmeler; taslak burada hiç görünmez.",
+   "source": "5b401752"
+  },
+  "listRealtySaved": {
+   "summary": "Kişinin kaydettiği evler",
+   "description": "Artık gösterilmeyen evler yer almaz.",
+   "source": "13ec8e6e"
+  },
+  "saveRealtyUnit": {
+   "summary": "Bir evi kaydet",
+   "description": null,
+   "source": "bf85dfa6"
+  },
+  "unsaveRealtyUnit": {
+   "summary": "Bir evi kaydetmeyi bırak",
+   "description": null,
+   "source": "d88eb6cb"
+  },
+  "askRealty": {
+   "summary": "Ofise bir ev, bir proje veya kendisi hakkında sor",
+   "description": null,
+   "source": "d618f2a2"
+  },
+  "bookRealtyVisit": {
+   "summary": "Ziyaret ayarla",
+   "description": "Ofis onaylayana kadar `requested` (`realty_update` bildirimi). `409`: `slot_unavailable` (o günün saati değil), `slot_taken` (bu arada alındı), `too_many` (zaten 5 bekleyen var).",
+   "source": "0c63f8d5"
+  },
+  "cancelRealtyVisit": {
+   "summary": "Ziyareti iptal et",
+   "description": "Başlamadan önce. Aksi hâlde `409 not_cancellable`.",
+   "source": "0e3b9d51"
+  },
+  "signRealtyContract": {
+   "summary": "Sözleşmeyi onayla",
+   "description": "Ofis bu arada değiştirdiyse `409 not_available`. Zaten imzalıysa olduğu gibi yanıtlanır.",
+   "source": "b99250d7"
   }
  }
 }

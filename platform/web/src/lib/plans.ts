@@ -33,9 +33,14 @@ export const REGULAR_PLANS_SHOWN = DEFAULT_REGULAR_PLANS.length;
  * offered by the team in Admin › Plans › Yallapp Studio. A Studio project is
  * paid on a Studio plan only, a regular app on a regular plan only.
  */
-export const STUDIO_PLANS = ["studio_1", "studio_2", "studio_3", "studio_4", "studio_5", "studio_6", "studio_7", "studio_8"] as const;
+export const STUDIO_PLANS = ["studio_1", "studio_2", "studio_3", "studio_4", "studio_5", "studio_6", "studio_7", "studio_8", "studio_9"] as const;
 /** 103R The Studio plans Admin › Plans always shows; the team adds the others one at a time. */
 export const STUDIO_PLANS_SHOWN = 3;
+/**
+ * 310.8 The real estate company's own plan, ready without the team adding it:
+ * its name, price and features are here until the team saves it in Admin › Plans.
+ */
+export const REALTY_PLAN = "studio_9" as const satisfies StudioPlan;
 /** Every plan a license can be on. */
 export const PLANS = [...REGULAR_PLANS, ...STUDIO_PLANS] as const;
 export type Plan = (typeof PLANS)[number];
@@ -79,7 +84,7 @@ export function isAddedPlan(plan: Plan): boolean {
  */
 export function plansShown(family: PlanFamily, saved: Partial<Record<string, unknown>> | null | undefined, current?: Plan): Plan[] {
   const always = plansAlwaysShown(family);
-  return plansOfFamily(family).filter((p, i) => i < always || Boolean(saved?.[p]) || p === current);
+  return plansOfFamily(family).filter((p, i) => i < always || p === REALTY_PLAN || Boolean(saved?.[p]) || p === current);
 }
 
 /** Each plan's place in its family by default, lower to higher (133 the team can reorder them: `PlanInfo.order`). */
@@ -95,6 +100,13 @@ export function planRank(plan: Plan, plans?: Partial<Record<Plan, Pick<PlanInfo,
 /** 133 A family's plans in the team's order, lower to higher. */
 export function plansInOrder<P extends Plan>(ids: readonly P[], plans: Partial<Record<Plan, Pick<PlanInfo, "order">>> | null | undefined): P[] {
   return [...ids].sort((a, b) => planRank(a, plans) - planRank(b, plans));
+}
+
+/**
+ * 310.8 The plans an app with these needs is told of: the real estate company's own plan only for one.
+ */
+export function plansForNeeds<P extends Pick<PlanInfo, "id">>(plans: readonly P[], needs: readonly PlanFeature[]): P[] {
+  return needs.includes("realty") ? [...plans] : plans.filter((p) => p.id !== REALTY_PLAN);
 }
 
 /** 133 The plans clients can choose now, in order: offered (shown) and not archived. */
@@ -448,6 +460,19 @@ export const PLAN_INFO: Record<Plan, PlanInfo> = {
   studio_6: studioPlan("studio_6", "Studio plan 6"),
   studio_7: studioPlan("studio_7", "Studio plan 7"),
   studio_8: studioPlan("studio_8", "Studio plan 8"),
+  // 310.8 The owner's price: $3,999 a year. Its pounds are the dollars at the team's rate (lib/settings/platform.ts `getPlans`).
+  studio_9: {
+    ...studioPlan("studio_9", "Studio App Real Estate"),
+    tagline: "For real estate companies, with their own CRM",
+    features: [...STUDIO_BASE_FEATURES, "ios", "realty", "studio_motion", "studio_templates"],
+    limits: { ...BASE_LIMITS, appUsers: null, languages: null, sources: null, storageGb: 50, analyticsMonths: 24, studioPages: null, teamMembers: null, support: "dedicated" },
+    usdCents: 3999_00,
+    onRequest: false,
+    billingMonths: 12,
+    offered: true,
+    writtenIn: ["en", "ar", "tr"],
+    translations: { ar: { tagline: "لشركات العقارات، ومعها نظام متابعة العملاء" }, tr: { tagline: "Gayrimenkul şirketleri için, kendi CRM'iyle" } },
+  },
 };
 
 /**
@@ -983,7 +1008,7 @@ export function plansWith(settings: Partial<Record<Plan, PlanSetting>> | null | 
   const merge = (plan: Plan): PlanInfo => {
     const base = PLAN_INFO[plan];
     const edit = settings?.[plan];
-    if (!edit) return base;
+    if (!edit) return base.writtenIn ? withLinesNow(base) : base;
     const cents = (x: unknown) => (typeof x === "number" && Number.isInteger(x) && x > 0 ? x : null);
     // 52 An edit from before Phase 52 named its currency: only pounds are charged now.
     const legacy = typeof edit.currency === "string" && edit.currency !== "EGP" ? edit.currency : null;

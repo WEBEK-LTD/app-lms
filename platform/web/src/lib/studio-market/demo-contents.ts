@@ -19,6 +19,7 @@ const FILES: Readonly<Record<string, () => Promise<{ default: unknown }>>> = {
   instructors: () => import("./demo-contents/instructors.json"),
   travel: () => import("./demo-contents/travel.json"),
   car_showroom: () => import("./demo-contents/car_showroom.json"),
+  realty: () => import("./demo-contents/realty.json"),
   premium_academy: () => import("./demo-contents/premium_academy.json"),
   flowers: () => import("./demo-contents/flowers.json"),
   clothes: () => import("./demo-contents/clothes.json"),

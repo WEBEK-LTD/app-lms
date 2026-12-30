@@ -1,0 +1,29 @@
+{
+ "en": {
+  "items": {
+   "realty_projects": [
+    {"id":"15","title":"Rawda Tower","subtitle":"New Cairo","imageUrl":"/realty-photos/tower.jpg","price":"From EGP 5,594,400"},
+    {"id":"1","title":"Waha Villas","subtitle":"Sheikh Zayed","imageUrl":"/realty-photos/villa.jpg","price":"From EGP 18,582,000","badge":"Ready to move in"}
+   ]
+  },
+  "lists": {"realty_projects":["15","1"]}
+ },
+ "ar": {
+  "items": {
+   "realty_projects": [
+    {"id":"15","title":"Rawda Tower","subtitle":"New Cairo","imageUrl":"/realty-photos/tower.jpg","price":"تبدأ من ‏5,594,400 ج.م.‏"},
+    {"id":"1","title":"Waha Villas","subtitle":"Sheikh Zayed","imageUrl":"/realty-photos/villa.jpg","price":"تبدأ من ‏18,582,000 ج.م.‏","badge":"جاهز للسكن"}
+   ]
+  },
+  "lists": {"realty_projects":["15","1"]}
+ },
+ "tr": {
+  "items": {
+   "realty_projects": [
+    {"id":"15","title":"Rawda Tower","subtitle":"New Cairo","imageUrl":"/realty-photos/tower.jpg","price":"EGP 5.594.400 itibarıyla"},
+    {"id":"1","title":"Waha Villas","subtitle":"Sheikh Zayed","imageUrl":"/realty-photos/villa.jpg","price":"EGP 18.582.000 itibarıyla","badge":"Taşınmaya hazır"}
+   ]
+  },
+  "lists": {"realty_projects":["15","1"]}
+ }
+}

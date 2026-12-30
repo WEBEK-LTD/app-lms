@@ -113,7 +113,7 @@ describe("295.9 the 67 templates' phones", () => {
           }
     }
     expect(wrong).toEqual([]);
-    expect(houseVersions()).toHaveLength(67);
+    expect(houseVersions()).toHaveLength(68);
     expect(drawn).toBeGreaterThan(67 * 11 * 6);
   }, 120_000);
 

@@ -85,7 +85,7 @@ describe("299.7 the features page counts what the app has", () => {
 describe("299.7 the kinds come from the registry, in every language", () => {
   it("each kind in how it works, those only Studio makes in the FAQ and on the Solutions page", async () => {
     const studioOnly = PUBLIC_KINDS.filter((kind) => STUDIO_ONLY_KINDS.has(kind.id));
-    expect(studioOnly).toHaveLength([...STUDIO_ONLY_KINDS].filter((id) => id !== "realty").length);
+    expect(studioOnly).toHaveLength(STUDIO_ONLY_KINDS.size);
     for (const lang of LANGS) {
       const line = stepsFor(lang)[1]!.details[0]!;
       for (const kind of PUBLIC_KINDS) expect(line, lang).toContain(kindNameFor(lang, kind.name));

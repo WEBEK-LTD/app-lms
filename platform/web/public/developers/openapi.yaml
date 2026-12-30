@@ -373,7 +373,6 @@ tags:
       `showroom_update` pushes. Messages with the showroom use the chat
       (`/chat`).
   - name: Realty
-    x-building: true
     description: |
       Real estate company apps, on Yallapp's hosted API. The
       company enters its projects (their buildings, models and homes) and the

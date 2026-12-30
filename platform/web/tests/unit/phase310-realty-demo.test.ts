@@ -39,13 +39,13 @@ describe("310.7 Nasma, the real estate company's demo", () => {
     state.realty = new MemoryRealtyStore();
   });
 
-  it("is on none of our pages, and made for nobody, until the kind is offered", async () => {
-    expect(BUILDING_DEMO_TYPES).toEqual([REALTY_DEMO]);
+  it("is with Studio's demos, by its own address (310.8)", async () => {
+    expect(BUILDING_DEMO_TYPES).toEqual([]);
     expect(isStudioDemo(REALTY_DEMO)).toBe(true);
-    for (const list of [ALL_DEMO_TYPES, STUDIO_DEMO_TYPES, pickerSections().studio, pickerSections().editor]) expect(list).not.toContain(REALTY_DEMO);
+    for (const list of [ALL_DEMO_TYPES, STUDIO_DEMO_TYPES, pickerSections().studio]) expect(list).toContain(REALTY_DEMO);
+    expect(pickerSections().editor).not.toContain(REALTY_DEMO);
     expect(DEMO_SLUGS.realty).toBe("real-estate-company");
-    expect(demoTypeOfSlug("real-estate-company")).toBeNull();
-    // What it will show then is here already.
+    expect(demoTypeOfSlug("real-estate-company")).toBe(REALTY_DEMO);
     expect(studioDemoTemplate(REALTY_DEMO).id).toBe("realty_nasma");
     for (const screen of DEMO_GUIDES.realty.screens) expect(existsSync(join(process.cwd(), "public", screenSrc(screen))), screen).toBe(true);
     // The home is the app's own screen, so how to sign in is on the sign-in screen.

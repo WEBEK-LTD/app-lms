@@ -1568,7 +1568,6 @@ export const KINDS: readonly KindInfo[] = [
     icon: "location_city",
     tile: "bg-tile-1 text-[#24476B]",
     marketing: { slug: "real-estate-company", icon: "location_city" },
-    building: true,
     reviewNote: "People explore the company's projects and properties, work out their instalments and ask for a visit. No account is needed to browse.",
   },
 ];
