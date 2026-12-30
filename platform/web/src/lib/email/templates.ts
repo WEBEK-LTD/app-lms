@@ -97,6 +97,8 @@ export type EmailTemplateKey =
   // 320 A plan's free trial, and two days before its first charge
   | "trial_started"
   | "trial_ending"
+  // 320.8 Its first charge was declined: the app stopped
+  | "trial_unpaid"
   // 133 Add-ons
   | "addon_added"
   | "addon_ends_soon"
@@ -1026,7 +1028,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     subject: "{{app_name}}: your free trial has started",
     body:
       "Hello {{name}},\n\nThe {{plan}} plan of {{app_name}} is on, free until {{end_date}}. Nothing was charged today.\n\n" +
-      "On {{end_date}}, {{amount}} for {{period}} will be charged through Stripe and the plan goes on. To pay nothing, cancel before that day: {{plan_url}}\n\n" +
+      "On {{end_date}}, {{amount}} for {{period}} will be charged through Stripe and the plan goes on. To pay nothing, cancel before that day: {{plan_url}}\n\nWhen the free trial is over, the app stops until the plan is paid.\n\n" +
       "{{hold_line}}{{key_line}}Set up your app and build it in your dashboard: {{dashboard_url}}" +
       SIGNATURE,
   },
@@ -1046,7 +1048,25 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     subject: "{{app_name}}: your free trial ends on {{end_date}}",
     body:
       "Hello {{name}},\n\nThe free trial of the {{plan}} plan of {{app_name}} ends on {{end_date}}. {{amount}} for {{period}} will be charged through Stripe that day and the plan goes on. There's nothing to do to keep it.\n\n" +
-      "To cancel and pay nothing, or to change the card, before that day: {{plan_url}}" +
+      "To cancel and pay nothing, or to change the card, before that day: {{plan_url}}\n\nWhen the free trial is over, the app stops until the plan is paid." +
+      SIGNATURE,
+  },
+  {
+    key: "trial_unpaid",
+    name: "Free trial over, card declined",
+    description: "To a client when their free trial is over and Stripe couldn't take the plan's first payment (once per failed payment): the app has stopped, and the link pays it now.",
+    placeholders: [
+      NAME,
+      APP_NAME,
+      { name: "item", description: "What is paid for", sample: "The Pro plan" },
+      { name: "amount", description: "What is charged, with its currency", sample: "$290" },
+      { name: "pay_url", description: "Where to pay it: Stripe's page for the invoice, or the app's Plan page", sample: "https://invoice.stripe.com/i/acct_1/test_0f8e" },
+      { name: "plan_url", description: "The app's Plan page, where the card or the plan is changed", sample: "https://yallapp.com.tr/dashboard/license" },
+    ],
+    subject: "{{app_name}} has stopped: the payment didn't go through",
+    body:
+      "Hello {{name}},\n\nThe free trial of {{app_name}} is over, and we couldn't take the payment of {{amount}} for {{item}}. Your card may have expired or been declined. The app has stopped until the plan is paid.\n\n" +
+      "Pay it now, with this card or another, and the app is back at once:\n{{pay_url}}\n\nWe'll also try the card again over the next few days. Your plan: {{plan_url}}" +
       SIGNATURE,
   },
   // 133 Add-ons

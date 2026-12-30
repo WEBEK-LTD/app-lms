@@ -94,13 +94,14 @@ export interface AppOffer {
  * with Stripe and PayPal, pounds with the local ones), 298 when it charges
  * the next one on its own and how much, and what a payment does to the app's
  * plan and renews with it (`appOffer`; none before the first app). 320
- * `trial`: the free days the account's first plan starts with (trialOffered).
+ * `trial`: the free days the account's first plan starts with (trialOffered);
+ * `trialClosed`: publishing waits for its first payment.
  */
 export function chooserWay(
   provider: PaymentProviderId,
   plans: CardPlan[],
   { t, k, lang }: Pick<DashboardText, "t" | "k" | "lang">,
-  input: { plans: Record<Plan, PlanInfo>; view: PriceView; now: Date; appOffer?: (plan: Plan, period: PeriodKey) => AppOffer; trial?: number },
+  input: { plans: Record<Plan, PlanInfo>; view: PriceView; now: Date; appOffer?: (plan: Plan, period: PeriodKey) => AppOffer; trial?: number; trialClosed?: boolean },
 ): ChooserWay {
   const name = PROVIDER_NAME[provider];
   const { view, now } = input;
@@ -113,7 +114,7 @@ export function chooserWay(
     const full = price && renewsBy(provider, months) ? offerFor(price, view.display, provider, view.egpPerUsd) : null;
     const next = nextCharge(months, app?.until ?? null, now);
     // 320 Not with storage packs to renew: those are paid with the plan, today.
-    const trial = input.trial && full && trialPossible(provider, key) && !app?.storage && !app?.wait ? { days: input.trial, ends: trialEnds } : null;
+    const trial = input.trial && full && trialPossible(provider, key) && !app?.storage && !app?.wait ? { days: input.trial, ends: trialEnds, closed: input.trialClosed === true } : null;
     return {
       charge: charge ? k(charge) : null,
       note: app?.note ?? null,

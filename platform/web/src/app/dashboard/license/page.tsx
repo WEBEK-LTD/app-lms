@@ -34,7 +34,7 @@ import { addonsPath, licensePath } from "@/lib/studio/section";
 import { getPlans, platformSetting, yallappPlanAccounts } from "@/lib/settings/platform";
 import type { PaymentAccount } from "@/lib/payments/provider";
 import { nextChargeOf, renewsBy } from "@/lib/billing/subscriptions";
-import { appTrial, trialDaysLeft, trialHolds, trialOffered } from "@/lib/billing/trial";
+import { appTrial, planTrial, trialDaysLeft, trialHolds, trialOffered } from "@/lib/billing/trial";
 import { appRenewals } from "@/lib/billing/plan-standing";
 import { planRunsUntil, renewalPayPath, type RenewalState } from "@/lib/billing/renewal-rows";
 import { priceView } from "@/lib/billing/display";
@@ -161,11 +161,18 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const ownPlanRow = planSubscription?.plan === currentId;
   const planRenews = state === "active" && standing.kind === "renews";
   // 320 The free trial this plan is in: what is charged first, when, and what waits for it.
-  const freeTrial = state === "active" && license ? await appTrial(store, { id: app?.id ?? null, clientId: client.id }) : null;
+  const itsTrial = (state === "active" || state === "expired") && license ? await appTrial(store, { id: app?.id ?? null, clientId: client.id }) : null;
+  const freeTrial = state === "active" ? itsTrial : null;
   const held = freeTrial !== null && (await trialHolds(store, { id: app?.id ?? null, clientId: client.id }));
   const trial: PlanTrialView | null =
     freeTrial && planSubscription && planSubscription.firstPaymentId === freeTrial.payment.id
       ? { days: trialDaysLeft(freeTrial, now), cents: await nextChargeOf(store, planSubscription), held }
+      : null;
+  // 320.8 Over and never paid: the app stopped, and with a card that was declined that charge is there to pay.
+  const trialEnded = state === "expired" && itsTrial !== null;
+  const unpaid =
+    trialEnded && standing.kind === "failed" && planSubscription && planSubscription.firstPaymentId === itsTrial.payment.id
+      ? formatAmount(await nextChargeOf(store, planSubscription), planSubscription.currency)
       : null;
   const firstCharge = trial && planSubscription ? formatAmount(trial.cents, planSubscription.currency) : null;
   // Not one that a newer subscription or payment replaced: nothing of it is left to charge, or to do.
@@ -214,6 +221,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   };
   // 320 The days the account's first plan by Stripe starts with, for free; 0 once it had a plan or its trial.
   const offeredDays = gateways.some((g) => g.provider === "stripe") ? await trialOffered(store, client, "stripe") : 0;
+  const trialClosed = offeredDays > 0 && !(await planTrial(store)).publishing;
   // 291.3 Each way to pay, with what it does and charges for each plan's period (dollars with Stripe and PayPal, pounds with Kashier), 298 and its next charge.
   const ways: ChooserWay[] = gateways
     .map((account) =>
@@ -222,6 +230,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
         view,
         now,
         trial: offeredDays,
+        trialClosed,
         appOffer: (id, period) => {
           const months = paymentMonthsOf(period);
           const change = changeFor(plans[id], months, renewsBy(account.provider, months));
@@ -474,6 +483,10 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
             <KitNext icon="hourglass_top" tone="warn">
               {richText(t(plugin ? (payable.length ? "license.notActivatedPay" : "license.notActivated") : payable.length ? "license.notActivatedPayPlan" : "license.notActivatedPlan"), tags)}
             </KitNext>
+          ) : unpaid ? undefined : trialEnded && payable.length ? (
+            <KitNext icon="warning" tone="warn">
+              {richText(t("trial.over", { date: date(license?.expiresAt) }), tags)}
+            </KitNext>
           ) : state === "expired" ? (
             <KitNext icon="warning" tone="warn">
               {richText(
@@ -559,13 +572,14 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
           <PlanSubscription
             standing={standing}
             item={planSubscription ? (subscriptionItem.get(planSubscription.id) ?? "") : ""}
-            until={planRow?.until ?? null}
+            until={trial && freeTrial ? freeTrial.ends : (planRow?.until ?? null)}
             own={ownPlanRow}
             again={Boolean(planSubscription && back.has(planSubscription.id))}
             payPath={planSubscription ? renewalPayPath(app, planSubscription, { plans: payable, viaAgency: Boolean(viaAgency) }) : null}
             renewPath={currentId && payable.includes(currentId) ? licensePath(app, `?plan=${currentId}${planSubscription && ownPeriod ? `&period=${ownPeriod}` : ""}#renew`) : null}
             staff={Boolean(staff)}
             trial={trial}
+            unpaid={unpaid}
             supportUrl={support.url}
             t={t}
             date={date}

@@ -5,6 +5,7 @@ import { DashboardI18n } from "@/components/dashboard-i18n";
 import { dashboardMessages, knownTranslator } from "@/i18n/dashboard";
 import { activateClient } from "@/lib/admin/clients";
 import { newApp } from "@/lib/app/setup";
+import { stripeInvoiceFailed, stripeInvoicePaid } from "@/lib/billing/subscriptions";
 import { registerClient } from "@/lib/auth/accounts";
 import { newId } from "@/lib/crypto/tokens";
 import { MemoryStore } from "@/lib/data/memory";
@@ -16,7 +17,7 @@ import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { OWNER_ACCESS } from "@/lib/team/permissions";
 import { getDashT } from "@/i18n/dashboard";
 import { days, KEY, licenseOf, NOW } from "./helpers";
-import { fakeStripeBilling, saveAccounts, settle, STRIPE } from "./phase291-fakes";
+import { fakeStripeBilling, renewalDeps, saveAccounts, settle, STRIPE } from "./phase291-fakes";
 
 /**
  * 320 The free trial on the pages: what each plan says before it's chosen,
@@ -27,6 +28,9 @@ import { fakeStripeBilling, saveAccounts, settle, STRIPE } from "./phase291-fake
  */
 
 const state: { store: MemoryStore; clientId: string; appId: string | null; staff: User | null; coupon: unknown } = { store: null as never, clientId: "", appId: null, staff: null, coupon: null };
+
+/** What would be emailed. */
+const mails: { key: string; values: Record<string, string> }[] = [];
 
 class Redirected extends Error {
   constructor(readonly url: string) {
@@ -55,7 +59,7 @@ vi.mock("@/lib/auth/session", async (importOriginal) => ({
 }));
 vi.mock("@/lib/data", () => ({ getStore: async () => state.store }));
 vi.mock("@/lib/env", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/env")>()), encryptionKey: () => Buffer.alloc(32, 7) }));
-vi.mock("@/lib/email/send", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/email/send")>()), sendTemplate: async () => undefined }));
+vi.mock("@/lib/email/send", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/email/send")>()), sendTemplate: async (key: string, _: string, values: Record<string, string>) => void mails.push({ key, values }) }));
 vi.mock("@/components/announcements", () => ({ AnnouncementBanner: () => null }));
 vi.mock("@/components/account-deletion", () => ({ AccountDeletion: () => null }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => ({ get: () => undefined }) }));
@@ -78,6 +82,7 @@ const { default: PendingPage } = await import("@/app/pending/page");
 const { default: InvoicesPage } = await import("@/app/dashboard/invoices/page");
 const { GET: buildFile } = await import("@/app/api/dashboard/builds/[id]/files/[kind]/route");
 const { license: ownerLicense } = await import("@/lib/owner/insights");
+const { sendRenewalFailedMail } = await import("@/lib/billing/subscription-env");
 
 const OFF = { on: false, egpCents: null, usdCents: null };
 const coupon = (code: string, percent: number): Coupon => ({ id: `co-${code}`, code, note: "", discount: { kind: "percent", percent }, plans: null, periods: null, validFrom: null, validUntil: null, maxRedemptions: null, maxPerClient: null, firstPaymentOnly: false, active: true, createdAt: NOW, updatedAt: NOW, createdBy: "admin" });
@@ -250,7 +255,10 @@ describe("320 the plan page during the trial", () => {
     const page = await html(LicensePage, { payment: "paid" });
     expect(words(page)).toContain("Your free trial has started, and nothing was charged. $20 is charged on 19 Oct 2026, unless you cancel before then.");
     expect(line(page)).toContain("7 days left of your free trial. $20 is charged on 19 Oct 2026, through Stripe, and the plan goes on. Cancel before then and pay nothing.");
-    expect(line(page)).toContain("Until the first payment your app isn't sent to the stores");
+    expect(line(page)).toContain("When the free trial is over, the app stops until the plan is paid.");
+    expect(line(page)).toContain("Until the first payment you have the app as an Android APK file only");
+    // The day the trial ends, not the hours its charge is waited for.
+    expect(page).toContain("The Growth plan works until the free trial ends on 19 Oct 2026. Then the app stops until a plan is paid.");
     expect(line(page)).toContain("Start the plan now");
     expect(line(page)).toContain("Cancel subscription");
     expect(words(page)).toContain("Free trial");
@@ -274,11 +282,47 @@ describe("320 the plan page during the trial", () => {
     expect(await goes(stopRenewingAction(form({ subscription: subscription.id })))).toBe("/dashboard/license?renewal=stopped");
     const page = await html(LicensePage, { renewal: "stopped" });
     expect(words(page)).toContain("Done: the free trial is cancelled and nothing will be charged.");
-    expect(line(page)).toContain("The free trial is cancelled: nothing is charged, and the app pauses after 22 Oct 2026.");
+    expect(line(page)).toContain("The free trial is cancelled: nothing is charged. It ends on 19 Oct 2026, and then the app stops until a plan is paid.");
     expect(line(page)).toContain("$20 is charged on 19 Oct 2026, when the free trial ends.");
     expect(line(page)).not.toContain("Start the plan now");
     expect(await goes(resumeRenewingAction(form({ subscription: subscription.id })))).toBe("/dashboard/license?renewal=resumed");
     expect(line(await html(LicensePage))).toContain("7 days left of your free trial.");
+    // Cancelled again, and over: the app stopped that minute, and any plan brings it back, paid that day.
+    await goes(stopRenewingAction(form({ subscription: subscription.id })));
+    vi.setSystemTime(new Date("2026-10-19T10:01:00Z"));
+    const over = await html(LicensePage, { period: "1" });
+    expect(words(over)).toContain("Your free trial ended on 19 Oct 2026, and the app has stopped. It's back as soon as a plan is paid: choose one below");
+    expect(over).not.toContain("data-plan-trial");
+    expect(over).not.toContain("data-plan-subscription");
+  });
+
+  it("320.8 the first charge declined: the app stopped, the amount is there to pay on Stripe's page, and it's back once it is", async () => {
+    const who = await nour();
+    const { stripe, subscription } = await start(who);
+    vi.setSystemTime(new Date("2026-10-19T11:05:00Z"));
+    stripe.chargeTrial("in_charge", "sub_1", { status: "open" });
+    mails.length = 0;
+    await stripeInvoiceFailed(renewalDeps(who.store, STRIPE, stripe.fetcher, { now: new Date(), failed: (s) => sendRenewalFailedMail(who.store, s) }), "in_charge");
+    // Its own words, not a renewal's: the app stopped.
+    expect(mails).toMatchObject([{ key: "trial_unpaid", values: { item: "The Growth plan", amount: "$20", pay_url: "https://invoice.stripe.test/in_charge" } }]);
+    expect(await who.store.getYallappSubscription(subscription.id)).toMatchObject({ status: "past_due" });
+    const page = await html(LicensePage);
+    expect(line(page)).toContain("Your free trial is over and your card was declined for $20, so the app has stopped. Pay it now and the app is back at once.");
+    expect(line(page)).toContain("Stripe tries the card again on its own too.");
+    expect(page).toContain("https://invoice.stripe.test/in_charge");
+    expect(words(page)).not.toContain("The last renewal didn't go through");
+    Object.assign(stripe.state.invoices.get("in_charge")!, { status: "paid", amount_paid: 2000 });
+    vi.setSystemTime(new Date("2026-10-23T11:05:00Z"));
+    await stripeInvoicePaid(renewalDeps(who.store, STRIPE, stripe.fetcher, { now: new Date() }), "in_charge");
+    const back = await html(LicensePage);
+    expect(words(back)).not.toContain("free trial");
+    expect((await licenseOf(who.store, who.client.id))!.expiresAt).toEqual(new Date("2026-11-26T23:59:59.999Z"));
+    // A later renewal declined is told as any plan's: it runs its three days.
+    vi.setSystemTime(new Date("2026-11-19T11:05:00Z"));
+    stripe.chargeTrial("in_next", "sub_1", { status: "open" });
+    await stripeInvoiceFailed(renewalDeps(who.store, STRIPE, stripe.fetcher, { now: new Date(), failed: (s) => sendRenewalFailedMail(who.store, s) }), "in_next");
+    expect(mails.map((m) => m.key)).toEqual(["trial_unpaid", "renewal_failed"]);
+    expect(line(await html(LicensePage))).toContain("The last renewal didn't go through.");
   });
 
   it("started now: charged what the page said, and an ordinary plan from then on", async () => {
@@ -338,15 +382,34 @@ describe("320 the files to publish, from the dashboard", () => {
     await who.store.createBuild({
       ...({ id, appId: who.app.id, clientId: who.client.id, versionName: "1.0.0", stages: { android: "done" }, error: null, release: null, sourceCommit: null } as unknown as Build),
       status: "ready",
-      artifacts: (["apk", "aab"] as const).map((kind) => ({ kind, url: `https://files.yallapp.test/${kind}` })) as Build["artifacts"],
+      artifacts: (["apk", "aab", "ipa", "keystore", "store_assets"] as const).map((kind) => ({ kind, url: `https://files.yallapp.test/${kind}` })) as Build["artifacts"],
       createdAt: NOW,
     });
     const ask = async (kind: string) => (await buildFile(new Request("https://yallapp.test/x"), { params: Promise.resolve({ id, kind }) } as never)).headers.get("location");
-    expect(await ask("aab")).toContain("/dashboard/builds?download=trial");
+    // The addresses are the same whoever copied them, and whenever: each is asked again on the server.
+    for (const kind of ["aab", "ipa", "keystore", "store_assets"]) expect(await ask(kind), kind).toContain("/dashboard/builds?download=trial");
     expect((await ask("apk")) ?? "").not.toContain("download=trial");
     vi.stubGlobal("fetch", stripe.fetcher);
     await goes(startPlanNowAction(form({ subscription: subscription.id, amount: "2000" })));
     expect((await ask("aab")) ?? "").not.toContain("download=trial");
+  });
+
+  it("320.8 the couriers' APK is there too, and no file at all once the trial is over", async () => {
+    const who = await nour();
+    const { stripe, subscription } = await start(who);
+    const id = newId();
+    await who.store.createBuild({
+      ...({ id, appId: who.app.id, clientId: who.client.id, versionName: "1.0.0", variant: "courier", stages: { android: "done" }, error: null, release: null, sourceCommit: null } as unknown as Build),
+      status: "ready",
+      artifacts: (["apk", "aab"] as const).map((kind) => ({ kind, url: `https://files.yallapp.test/${kind}` })) as Build["artifacts"],
+      createdAt: NOW,
+    });
+    const ask = async (kind: string) => new URL((await buildFile(new Request("https://yallapp.test/x"), { params: Promise.resolve({ id, kind }) } as never)).headers.get("location")!).searchParams.get("download");
+    expect([await ask("apk"), await ask("aab")]).toEqual([null, "trial"]);
+    vi.stubGlobal("fetch", stripe.fetcher);
+    await goes(stopRenewingAction(form({ subscription: subscription.id })));
+    vi.setSystemTime(new Date("2026-10-19T10:01:00Z"));
+    expect([await ask("apk"), await ask("aab")]).toEqual(["plan", "plan"]);
   });
 });
 
@@ -362,10 +425,10 @@ describe("320 the Business app's plan page", () => {
     const during = await said();
     expect(during.plan).toMatchObject({ name: "Growth · Free trial", days_left: 7 });
     expect(during.plan.expires_at.slice(0, 10)).toBe("2026-10-19");
-    expect(during.trial).toMatchObject({ days_left: 7, first_charge: { amount_cents: 2000, currency: "USD" }, text: "7 days left of your free trial. $20 is charged on 19 Oct 2026, through Stripe, and the plan goes on. Cancel before then and pay nothing." });
+    expect(during.trial).toMatchObject({ days_left: 7, first_charge: { amount_cents: 2000, currency: "USD" }, text: "7 days left of your free trial. $20 is charged on 19 Oct 2026, through Stripe, and the plan goes on. Cancel before then and pay nothing. When the free trial is over, the app stops until the plan is paid." });
     vi.stubGlobal("fetch", stripe.fetcher);
     await goes(stopRenewingAction(form({ subscription: subscription.id })));
-    expect((await said()).trial).toMatchObject({ first_charge: null, text: "The free trial is cancelled: nothing is charged, and the app pauses after 22 Oct 2026." });
+    expect((await said()).trial).toMatchObject({ first_charge: null, text: "The free trial is cancelled: nothing is charged. It ends on 19 Oct 2026, and then the app stops until a plan is paid." });
     await goes(resumeRenewingAction(form({ subscription: subscription.id })));
     await goes(startPlanNowAction(form({ subscription: subscription.id, amount: "2000" })));
     const after = await said();

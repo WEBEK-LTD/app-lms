@@ -100,6 +100,7 @@ export function PlanSubscription({
   renewPath,
   staff,
   trial,
+  unpaid,
   supportUrl,
   t,
   date,
@@ -120,6 +121,8 @@ export function PlanSubscription({
   staff: boolean;
   /** 320 Set while this plan is in its free trial. */
   trial: PlanTrialView | null;
+  /** 320.8 The first charge after its free trial when the card was declined: the app stopped until it's paid. */
+  unpaid: string | null;
   supportUrl: string;
   t: T;
   date: Day;
@@ -153,7 +156,7 @@ export function PlanSubscription({
       return [
         "warning",
         "warn",
-        [state.payUrl ? t("license.pastDue", { provider }) : t("license.pastDueHere")],
+        unpaid ? [t("trial.unpaid", { amount: unpaid }), t("trial.unpaidLater", { provider })] : [state.payUrl ? t("license.pastDue", { provider }) : t("license.pastDueHere")],
         <>
           <PayRenewal payUrl={state.payUrl} path={payPath} supportUrl={supportUrl} t={t} />
           {manage}

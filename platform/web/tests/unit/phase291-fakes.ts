@@ -49,6 +49,8 @@ export interface FakeSubscription {
   reference: string;
   /** 320 Its price each period, in cents. */
   price?: number;
+  /** 320.8 The last invoice made for it. */
+  latest_invoice?: string;
 }
 
 export interface FakeInvoice {
@@ -95,6 +97,7 @@ export function fakeStripeBilling() {
     customer: customerOf(id),
     metadata: { reference: s.reference },
     items: { data: [{ current_period_end: s.current_period_end, price: { unit_amount: s.price ?? 2000, currency: "usd" } }] },
+    latest_invoice: s.latest_invoice ?? null,
   });
   const invoiceJson = (id: string, i: FakeInvoice) => {
     const of = i.subscription ?? "sub_1";
@@ -238,7 +241,7 @@ export function fakeStripeBilling() {
       const form = sessions.get(`cs_${id.split("_")[1]}`)!.form;
       const from = new Date(found.current_period_end * 1000);
       const end = periodAfter(form, from);
-      Object.assign(found, { status: over.status === "open" ? "past_due" : "active", current_period_end: end });
+      Object.assign(found, { status: over.status === "open" ? "past_due" : "active", current_period_end: end, latest_invoice: invoiceId });
       state.invoices.set(invoiceId, { status: "paid", amount_paid: over.status === "open" ? 0 : totalOf(form), billing_reason: "subscription_cycle", period_start: unix(from), period_end: end, subscription: id, ...over });
     },
     /** The calls that asked Stripe to stop a subscription: at the period's end, or at once. */

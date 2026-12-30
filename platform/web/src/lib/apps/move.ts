@@ -1,5 +1,6 @@
 import { randomInt } from "node:crypto";
 import { stopRenewals, type RenewalsStopped, type RenewalStopDeps } from "../billing/subscriptions";
+import { appTrial } from "../billing/trial";
 import { hmacSha256, newId, safeEqual } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
 import type { App, AppMoveRequest, Asset, PlanPayment, User, YallappSubscription } from "../data/types";
@@ -69,7 +70,9 @@ export type MoveRefusal =
   | "same_app"
   | "no_app"
   | "target_has_plan"
-  | "plan_section";
+  | "plan_section"
+  // 320 Its plan is a free trial: nothing was paid for it.
+  | "in_trial";
 
 export const MOVE_REFUSALS: Record<MoveRefusal, string> = {
   same_account: "The app is already in that account. Choose another account.",
@@ -86,6 +89,7 @@ export const MOVE_REFUSALS: Record<MoveRefusal, string> = {
   target_has_plan:
     "That app has a plan (or had one) already. An app has one plan, and there is no safe way to join two plans into one: it would mean working out days and money. Move the plan to an app without one, or ask the owner of Yallapp what to do.",
   plan_section: "A Yallapp Studio plan goes on a Studio project, and a regular plan on a regular app. Choose an app of the same kind.",
+  in_trial: "This app's plan is its free trial, and nothing was paid for it yet, so it can't go to another account or app. Move the app without its plan, or wait for the plan's first payment.",
 };
 
 export interface MoveDeps {
@@ -110,6 +114,7 @@ export async function requestAppMove(
   if (!(await store.getClientById(input.toClientId))) return { ok: false, reason: "no_account" };
   if (await store.getOpenAppMoveRequest(app.id)) return { ok: false, reason: "waiting" };
   if (await paymentWaiting(store, app.id, now)) return { ok: false, reason: "payment_pending" };
+  if (input.moveSubscription && (await appTrial(store, app))) return { ok: false, reason: "in_trial" };
   if (!(await hitRateLimit(store, RATE_LIMITS.appMoveCode, app.clientId, now)).allowed) return { ok: false, reason: "too_many" };
   const id = newId();
   const code = newMoveCode();
@@ -241,6 +246,7 @@ export async function performMove(deps: PerformDeps, request: AppMoveRequest): P
   if (!(await store.getClientById(request.toClientId))) return fail("The account it goes to no longer exists.");
   // Nothing is charged or refunded: a payment still pending stops it here too.
   if (await paymentWaiting(store, app.id, deps.now)) return fail(MOVE_REFUSALS.payment_pending);
+  if (request.moveSubscription && (await appTrial(store, app))) return fail(MOVE_REFUSALS.in_trial);
   // Read before anything moves: the plan's go to the record left behind with it.
   const renewing = await renewalsOfOthers(store, app.id, request.toClientId);
 
@@ -372,6 +378,7 @@ export async function planMoveRefusal(store: DataStore, app: App, toApp: App | n
   if (toApp.id === app.id) return "same_app";
   const license = await store.getLicenseForApp(app.clientId, app.id);
   if (!license) return "no_plan";
+  if (await appTrial(store, app)) return "in_trial";
   if (await store.getLicenseForApp(toApp.clientId, toApp.id)) return "target_has_plan";
   if ((app.section === "studio") !== (toApp.section === "studio")) return "plan_section";
   for (const id of [app.id, toApp.id]) if (await paymentWaiting(store, id, now)) return "payment_pending";

@@ -111,6 +111,8 @@ export interface StripeSubscription {
   reference: string | null;
   /** 320 What each period costs, before any coupon; null when Stripe doesn't name one price. */
   price: { cents: number; currency: string } | null;
+  /** 320.8 Its last invoice, paid or not. */
+  latestInvoice: string | null;
 }
 
 function subscriptionOf(json: Record<string, unknown>, fallbackId: string): StripeSubscription {
@@ -126,6 +128,7 @@ function subscriptionOf(json: Record<string, unknown>, fallbackId: string): Stri
     customer: idOf(json.customer),
     reference: text(record(json.metadata)?.reference),
     price: priceOf(record(item?.price)),
+    latestInvoice: idOf(json.latest_invoice),
   };
 }
 

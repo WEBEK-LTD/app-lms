@@ -235,6 +235,8 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
                 An account&apos;s first plan starts free: the client enters a card, pays nothing that day, and Stripe charges the whole period when these days are over,
                 unless they cancel before. Once per account, for every plan and period that renews on its own. Not for a plan for life, a bank transfer, a plan the team
                 gives by hand or an agency&apos;s payment, nor for an account that had a plan before. A coupon lowers the first charge.
+                When the days are over the app stops until the plan is paid: at once when the client cancelled or the card is declined, and it&apos;s back as soon as
+                it&apos;s paid.
               </p>
             </div>
             {stripeReady ? null : (

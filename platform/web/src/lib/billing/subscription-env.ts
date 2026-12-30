@@ -17,6 +17,7 @@ import { sendPlanPaidMail } from "./plan-mail";
 import { deliverPaidPlanPayment, type DeliveredPlanPayment } from "./plan-payment";
 import { formatAmount } from "./prices";
 import { nextChargeOf, renewalDate, renewalsUrl, type SubscriptionDeps, type YallappWebhookDeps } from "./subscriptions";
+import { trialOver } from "./trial";
 
 /**
  * 291.4 What the subscriptions need on the server: delivering a renewal as
@@ -46,7 +47,7 @@ async function itemOf(store: DataStore, subscription: YallappSubscription, lang:
   return first?.addon?.name ?? "";
 }
 
-/** 291.6 A failed renewal: the client's email with Stripe's page to pay it, or our Plan page when the gateway has none (PayPal). */
+/** 291.6 A failed renewal: the client's email with Stripe's page to pay it, or our Plan page when the gateway has none (PayPal). 320.8 The first charge after a free trial has its own: the app stopped. */
 export async function sendRenewalFailedMail(store: DataStore, subscription: YallappSubscription): Promise<void> {
   const client = await store.getClientById(subscription.clientId);
   const user = client ? await store.getUserById(client.userId) : null;
@@ -54,8 +55,10 @@ export async function sendRenewalFailedMail(store: DataStore, subscription: Yall
   const app = subscription.appId ? await store.getAppById(subscription.appId) : null;
   const lang = emailLangOf(user);
   const planUrl = renewalsUrl(appUrl(), subscription.appId, subscription.purpose);
+  const its = { id: subscription.appId, clientId: client.id };
+  const stopped = subscription.purpose === "plan" && (await trialOver(store, its, await store.getLicenseForApp(client.id, its.id), subscription.failedAt ?? new Date()));
   await sendTemplate(
-    "renewal_failed",
+    stopped ? "trial_unpaid" : "renewal_failed",
     user.email,
     {
       name: user.name,

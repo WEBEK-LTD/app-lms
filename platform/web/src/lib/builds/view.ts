@@ -127,9 +127,9 @@ export function planNeededFor(kind: string): boolean {
   return kind === "apk" || kind === "aab" || kind === "ipa" || kind === "store_assets";
 }
 
-/** 320 The files a free trial holds until the plan's first payment: the ones the stores take, and the upload key. The APK stays: it's how the app is tried on a phone. */
+/** 320 The files a free trial holds until the plan's first payment: 320.8 every one but the APK, which is how the app is tried on a phone (the couriers' and drivers' own app too). */
 export function heldInTrial(kind: string): boolean {
-  return kind === "aab" || kind === "ipa" || kind === "store_assets" || kind === "keystore";
+  return kind !== "apk";
 }
 
 export function fileUnavailableReason(input: {
