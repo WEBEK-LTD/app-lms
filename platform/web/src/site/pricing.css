@@ -896,7 +896,12 @@ details[open] > summary .pr-chev {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 46px;
+  /* 320 One line as a rule; a long plan name in a narrow card takes two. */
+  min-height: 46px;
+  padding: 6px 12px;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
   border-radius: 12px;
   font-size: 15px;
   font-weight: 700;
