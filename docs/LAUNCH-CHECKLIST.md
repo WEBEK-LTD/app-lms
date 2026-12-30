@@ -858,10 +858,10 @@ never in a chat or an issue.
       settings › Form factors (the owner, 30 December 2026).
 - [ ] The watch's App Bundle is built and signed by every Android release. To
       put it on Google Play without touching the phone app: Actions ›
-      **Yallapp Business for Wear OS** › the release run's number, first
-      **test** (the watch's internal testing, with the pictures in
-      `business/store/wear`), then **review** (that build to production). Or
-      tick **wear** in the release itself.
+      **Yallapp Business release** › **wear_run** with that release run's
+      number, first with **test** (the watch's internal testing, with the
+      pictures in `business/store/wear`), then with **review** (that build to
+      production). Or tick **wear** in the release itself.
 - [ ] **Apple Watch**: nothing to turn on. The first release registers the App
       IDs `tr.com.yallapp.business.watchkitapp` and
       `tr.com.yallapp.business.watchkitapp.WatchWidget` and their profiles by
