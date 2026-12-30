@@ -43,6 +43,7 @@ import 'side_menu.dart';
 import '../../../core/widgets/sale_widgets.dart';
 import 'studio_coupon_looks.dart';
 import 'studio_flash_sale.dart';
+import 'studio_flower_cut.dart';
 import 'studio_covers.dart';
 import 'studio_live.dart';
 import 'studio_live_status.dart';
@@ -52,6 +53,7 @@ import 'studio_live_looks.dart';
 // or parallax banner, a gallery, before and after, entrances on first show.
 import 'studio_before_after.dart';
 import 'studio_gallery.dart';
+import 'studio_gift_sentence.dart';
 import 'studio_marquee.dart';
 import 'studio_media_covers.dart';
 import 'studio_motion.dart';
@@ -68,6 +70,7 @@ import '../../store/widgets/quick_add.dart';
 // 208 The category menu and the size chart.
 import 'studio_category_menu.dart';
 import 'studio_shop_helpers.dart';
+import 'studio_showcase.dart';
 import 'studio_size_chart.dart';
 // 228 The product page's elements.
 import 'studio_product.dart';
@@ -1333,7 +1336,7 @@ class StudioNodeView extends ConsumerWidget {
       StudioNodeType.school =>
         node.school != null && studioSchoolShows(node.school!, ref),
       StudioNodeType.items =>
-        node.card != null
+        node.card != null || node.showcase != null
             ? node.items.isNotEmpty
             : PageBlockView.shows(_itemsBlock(node), ref),
       // 208 The category menu: the shop's main categories, sent with it.
@@ -1352,6 +1355,8 @@ class StudioNodeView extends ConsumerWidget {
       StudioNodeType.quiz => StudioQuiz.shows(node),
       // 210 The shop's delivery days, when it has them on.
       StudioNodeType.deliverySlots => StudioDeliverySlotsView.shows(ref),
+      // 313 The gift sentence, its card and its bar, in a shop.
+      StudioNodeType.giftSentence => StudioGiftSentenceView.shows(node, ref),
       // 211 The tech elements, once they have something to show.
       StudioNodeType.specTable ||
       StudioNodeType.compare ||
@@ -1460,7 +1465,10 @@ class StudioNodeView extends ConsumerWidget {
         : _content(context, ref, color);
     // 129.16 / 129.20 A profile card and a call-to-action bar draw their own
     // space inside, background and button.
-    final own = premiumDrawsItself(node.type);
+    // 313 And the gift sentence.
+    final own =
+        premiumDrawsItself(node.type) ||
+        node.type == StudioNodeType.giftSentence;
     final padding = cover || own ? null : _insets(node.padding);
     if (padding != null) child = Padding(padding: padding, child: child);
     final border = parseHexColor(
@@ -1891,6 +1899,16 @@ class StudioNodeView extends ConsumerWidget {
         final url = entry != null && node.bind == StudioBind.image
             ? entry.imageUrl
             : node.imageUrl;
+        // 313 The bouquet without its plain backdrop, on the element's colour.
+        if (node.cutout) {
+          final flower = FlowerPicture(
+            url: url,
+            padding: const EdgeInsets.all(10),
+          );
+          return node.height?.fixed == null && node.aspectRatio == null
+              ? AspectRatio(aspectRatio: 1, child: flower)
+              : flower;
+        }
         // 129.1 Growing slowly in a slider's open slide (Ken Burns).
         // 130.61 In black and white with `tone` mono.
         final image = StudioKenBurns.wrap(
@@ -1951,6 +1969,16 @@ class StudioNodeView extends ConsumerWidget {
         final entries = node.recent
             ? ref.watch(recentlyViewedProvider).take(30).toList()
             : node.items;
+        // 313 Shown off on a stage, or as a flower to turn.
+        if (node.showcase != null) {
+          return StudioShowcaseView(
+            node: node,
+            scope: scope,
+            title: node.title,
+            style: _textStyle(ref, color),
+            color: color,
+          );
+        }
         if (node.card == null) {
           final block = PageBlockView(
             block: _itemsBlock(node, entries),
@@ -2101,6 +2129,23 @@ class StudioNodeView extends ConsumerWidget {
             scope.dark
                 ? (node.darkBorderColor ?? node.borderColor)
                 : node.borderColor,
+          ),
+        );
+      case StudioNodeType.giftSentence:
+        // 313 Who the flowers are for, what they say, where and when.
+        return StudioGiftSentenceView(
+          node: node,
+          style: _textStyle(ref, color),
+          color: color,
+          accent: parseHexColor(
+            scope.dark
+                ? (node.darkBorderColor ?? node.borderColor)
+                : node.borderColor,
+          ),
+          surface: parseHexColor(
+            scope.dark
+                ? (node.darkBackground ?? node.background)
+                : node.background,
           ),
         );
       case StudioNodeType.specTable:

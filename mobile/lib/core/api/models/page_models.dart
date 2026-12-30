@@ -2341,6 +2341,49 @@ enum StudioNodeType {
   // 289.17 The shop's live shopping as a banner opening the live (its `text`
   // the title): "Live now" or the next live's time; nothing without one.
   liveShopping,
+  // 313 The flower looks' gift sentence ("Flowers for Nadia, to say I love
+  // you, in Cairo, today"), its card and its bar (StudioGiftSentencePart):
+  // what the person answers is the checkout's.
+  giftSentence,
+}
+
+/// 313 Which part of the gift sentence an element shows: the sentence, the
+/// card that writes itself, or the bar with the answers over the tabs.
+enum StudioGiftSentencePart { sentence, card, bar }
+
+/// 313 How a list of products shows them off: one at a time on a stage
+/// under a big word, or each a petal of a flower to turn.
+enum StudioShowcaseStyle { stage, bloom }
+
+/// 313 A products list's showcase (`StudioNode.showcase`); an app before it
+/// draws the list by its layout.
+class StudioShowcase {
+  const StudioShowcase({
+    required this.style,
+    this.petals = true,
+    this.accent,
+    this.darkAccent,
+  });
+
+  static StudioShowcase? tryParse(Object? value) {
+    if (value is! Map) return null;
+    final json = asJson(value);
+    final style = enumOrNull(StudioShowcaseStyle.values, json['style']);
+    if (style == null) return null;
+    return StudioShowcase(
+      style: style,
+      petals: boolOr(json, 'petals', true),
+      accent: optString(json, 'accent'),
+      darkAccent: optString(json, 'dark_accent'),
+    );
+  }
+
+  final StudioShowcaseStyle style;
+
+  /// Petals drifting over the stage.
+  final bool petals;
+  final String? accent;
+  final String? darkAccent;
 }
 
 /// 228 The product page's elements' types (`StudioNode.productPart`).
@@ -3077,6 +3120,9 @@ class StudioNode {
     this.swatchSize = 36,
     this.quizQuestions = const [],
     this.deliverySlots = const StudioDeliverySlots(),
+    this.giftSentence = StudioGiftSentencePart.sentence,
+    this.showcase,
+    this.cutout = false,
     this.tech = const StudioTech(),
     this.productPart = const StudioProductPart(),
     this.boutiques,
@@ -3260,6 +3306,15 @@ class StudioNode {
             ? StudioEntry.listFrom((json['quiz'] as Map)['questions'])
             : const [],
         deliverySlots: StudioDeliverySlots.tryParse(json['delivery_slots']),
+        giftSentence: enumFrom(
+          StudioGiftSentencePart.values,
+          json['gift_sentence'] is Map
+              ? (json['gift_sentence'] as Map)['part']
+              : null,
+          StudioGiftSentencePart.sentence,
+        ),
+        showcase: StudioShowcase.tryParse(json['showcase']),
+        cutout: boolOr(json, 'cutout', false),
         tech: StudioTech.tryParse(json['tech']),
         productPart: StudioProductPart.tryParse(json['product_part']),
         boutiques: type == StudioNodeType.boutiques
@@ -3611,6 +3666,16 @@ class StudioNode {
   /// 209 For a quiz: its questions (each `title` the question, its `text`
   /// the answers one per line; answer n counts for result n, the entries).
   final List<StudioEntry> quizQuestions;
+
+  /// 313 For `gift_sentence`: which part of it this is.
+  final StudioGiftSentencePart giftSentence;
+
+  /// 313 For `items` of products: shown off on a stage or as a flower.
+  final StudioShowcase? showcase;
+
+  /// 313 For `image`: the photo without its plain white backdrop, on the
+  /// element's own colour.
+  final bool cutout;
 
   /// 210 For `delivery_slots`: its days and whether it says the team assembles.
   final StudioDeliverySlots deliverySlots;

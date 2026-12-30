@@ -14180,4 +14180,128 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get roadPayNote => '您的报酬按公司费率计算，由公司支付给您。现金属于公司。';
+
+  @override
+  String giftSentenceName(String name) {
+    return '送给$name的花';
+  }
+
+  @override
+  String giftSentenceOccasion(String words) {
+    return '想说$words';
+  }
+
+  @override
+  String giftSentenceCity(String city) {
+    return '送到$city';
+  }
+
+  @override
+  String giftSentenceWhen(String when) {
+    return '$when送达';
+  }
+
+  @override
+  String get giftSentenceNameHint => '名字';
+
+  @override
+  String get giftSentenceOccasionHint => '一句心里话';
+
+  @override
+  String get giftSentenceCityHint => '城市';
+
+  @override
+  String get giftSentenceWhenHint => '所选日期';
+
+  @override
+  String get giftSentenceNameTitle => '花送给谁？';
+
+  @override
+  String get giftSentenceOccasionTitle => '您想说什么？';
+
+  @override
+  String get giftSentenceCityTitle => '送到哪里？';
+
+  @override
+  String get giftSentenceWhenTitle => '什么时候送达？';
+
+  @override
+  String get giftSentenceShow => '查看花束';
+
+  @override
+  String get giftSentenceKept => '您的回答会自动填入订单。';
+
+  @override
+  String get giftPhraseLove => '我爱你';
+
+  @override
+  String get giftPhraseBirthday => '生日快乐';
+
+  @override
+  String get giftPhraseAnniversary => '周年快乐';
+
+  @override
+  String get giftPhraseCongratulations => '恭喜你';
+
+  @override
+  String get giftPhraseBaby => '欢迎小宝贝';
+
+  @override
+  String get giftPhraseGetWell => '早日康复';
+
+  @override
+  String get giftPhraseThanks => '谢谢你';
+
+  @override
+  String get giftPhraseSorry => '对不起';
+
+  @override
+  String get giftPhraseSympathy => '我与你同在';
+
+  @override
+  String get giftPhraseEid => '开斋节快乐';
+
+  @override
+  String get giftPhraseMothers => '母亲节快乐';
+
+  @override
+  String giftCardWrites(String name) {
+    return '给$name的卡片';
+  }
+
+  @override
+  String get giftCardSomeone => '你爱的人';
+
+  @override
+  String get giftCardUse => '使用这张卡片';
+
+  @override
+  String get giftCardAnother => '换一句';
+
+  @override
+  String get giftCardKept => '已为您的订单保存';
+
+  @override
+  String get showcaseTurnHint => '转动花朵：每片花瓣都是一束花';
+
+  @override
+  String get flowerRed => '红色';
+
+  @override
+  String get flowerPink => '粉色';
+
+  @override
+  String get flowerOrange => '橙色';
+
+  @override
+  String get flowerYellow => '黄色';
+
+  @override
+  String get flowerWhite => '白色';
+
+  @override
+  String get flowerPurple => '紫色';
+
+  @override
+  String get flowerBlue => '蓝色';
 }

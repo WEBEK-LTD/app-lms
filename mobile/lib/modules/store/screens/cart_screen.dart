@@ -128,6 +128,47 @@ class _CartScreenState extends ConsumerState<CartScreen> {
       _deliveryDate = day;
       _deliverySlot = picked.slot;
     }
+    // 313 And who they are for, the card and the city, from the gift sentence.
+    _fromSentence(ref.read(giftIntentProvider));
+    _toCity(picked);
+  }
+
+  /// 313 The gift sentence's name and card, over what it filled in before.
+  void _fromSentence(GiftIntent next, [GiftIntent? before]) {
+    final name = _giftForm.recipientName;
+    if (next.name.isNotEmpty &&
+        (name.text.isEmpty || name.text == before?.name)) {
+      name.text = next.name;
+    }
+    final words = next.message;
+    if (words != null &&
+        (_gift.text.isEmpty || _gift.text == before?.message)) {
+      _gift.text = words;
+    }
+  }
+
+  void _toCity(CartDelivery picked) {
+    if (picked.city case final city? when city != _giftForm.city) {
+      _giftForm
+        ..country = picked.country
+        ..city = city;
+    }
+  }
+
+  /// 313 A day, time or city chosen on a page while the cart is open behind it.
+  void _fromPage(CartDelivery next) {
+    final day = next.date == null ? null : DateTime.tryParse(next.date!);
+    final now = _deliveryDate == null ? null : isoDate(_deliveryDate!);
+    if (next.date == now &&
+        next.slot == _deliverySlot &&
+        (next.city == null || next.city == _giftForm.chosenCity)) {
+      return;
+    }
+    setState(() {
+      _deliveryDate = day;
+      _deliverySlot = next.slot;
+      _toCity(next);
+    });
   }
 
   void _changed() => setState(() {});
@@ -385,6 +426,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
       _later = false;
     });
     ref.read(cartDeliveryProvider.notifier).clear();
+    ref.read(giftIntentProvider.notifier).clear();
     if (note) showMessage(context, context.l10n.orderPlaced);
     // 46 A good moment to ask for a rating.
     reportGoodMoment(ref, GoodMoment.orderPlaced);
@@ -398,6 +440,12 @@ class _CartScreenState extends ConsumerState<CartScreen> {
     final store = ref.watch(appConfigProvider).store;
     final items = ref.watch(cartProvider);
     final quote = ref.watch(cartQuoteProvider);
+    ref
+      ..listen(
+        giftIntentProvider,
+        (before, next) => _fromSentence(next, before),
+      )
+      ..listen(cartDeliveryProvider, (_, next) => _fromPage(next));
 
     if (store == null) {
       return Scaffold(
