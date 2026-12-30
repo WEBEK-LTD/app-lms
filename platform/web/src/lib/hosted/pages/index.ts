@@ -10,7 +10,7 @@ import { servedLayout } from "../../pages/layout";
 import { etagValues } from "../../pages/plugin";
 import { appOpensScreen, itemSourcesFor, sameScreenAs } from "../../pages/sources";
 import { moreTab, splitTabs } from "../../pages/tab-bar";
-import { pickLanguage, translated, translatedBlock } from "../../pages/translate";
+import { pickLanguage, translated, translatedBlock, translatedForm } from "../../pages/translate";
 import { ENTRY_LISTS, STUDIO_PAGE_SCREENS, STUDIO_PRODUCT_SCREEN, STUDIO_TECH_TYPES, type Action, type ScreenName, type EntryList, type ItemSource, type ItemsQuery, type LanguageCode, type Layout, type LayoutBlock, type LayoutTab, type StudioNode, type Translations, type StudioPage } from "../../pages/types";
 import { centsToDecimal, formatCents } from "../../catalog/money";
 import { cleanPrices } from "../../money/clean";
@@ -145,6 +145,8 @@ async function servedStudio(pc: PageContext, page: StudioPage): Promise<StudioPa
     }
     // 209 A quiz's questions in the language asked for too.
     if (node.type === "quiz" && shown.quiz?.questions) (shown as Record<string, unknown>).quiz = { questions: shown.quiz.questions.map((q) => (({ translations: _q, ...rest }) => (void _q, rest))(translated(q, pc.lang, def))) };
+    // 318.5 A form's questions, choices, button and text after sending in the language asked for too.
+    if (node.type === "form" && shown.form) (shown as StudioNode).form = translatedForm(shown.form, pc.lang, def);
     // 209 A size finder is left out while the shop has no size chart to read.
     if (node.type === "size_finder" && !(pc.ctx.app.appType === "store" && fashionOf(pc.ctx.app)?.sizeChart)) return null;
     // 165 Dashboard › Stories in the language asked for; left out while none is shown.

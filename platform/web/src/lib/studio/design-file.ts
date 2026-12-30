@@ -1,6 +1,7 @@
 import type { SignatureLook } from "./demo-designs/signature";
-import type { Action, Languages, LanguageCode, LayoutPage, LayoutTab, StudioNode, StudioPage, TabBarStyle, Translations } from "../pages/types";
+import { TRANSLATABLE, TRANSLATABLE_ENTRIES, type Action, type Languages, type LanguageCode, type LayoutPage, type LayoutTab, type StudioNode, type StudioPage, type TabBarStyle, type Translations } from "../pages/types";
 import { uniqueSlug } from "../pages/model";
+import { withMainOptions } from "../pages/translate";
 import type { StudioDemoId } from "../demo/constants";
 import { forPaste, type PasteContext } from "./clipboard";
 import type { StudioScreens } from "./screens";
@@ -163,30 +164,41 @@ const TRANSLATED = ["text", "title"] as const;
  */
 export function inLanguages(node: StudioNode, from: Languages, to: Languages): StudioNode {
   return mapNode(node, (n) => {
-    if (!TRANSLATED.some((f) => n[f]) && !n.translations) return n;
-    const value = (lang: LanguageCode, field: (typeof TRANSLATED)[number]): string | undefined => {
-      if (lang === from.default) return n[field] ?? undefined;
-      return n.translations?.[lang]?.[field] || undefined;
-    };
-    const next: StudioNode = { ...n };
-    for (const field of TRANSLATED) {
-      const main = value(to.default, field) ?? value(from.default, field);
-      if (main !== undefined) next[field] = main;
+    const next = textsIn(n, TRANSLATED, from, to);
+    // 318.5 A form's button, its text after sending, its questions and their choices.
+    if (n.form) {
+      const fields = n.form.fields.map((f) => textsIn(withMainOptions(f, from.default, to.default, to.available), TRANSLATABLE_ENTRIES.fields, from, to));
+      return { ...next, form: { ...textsIn(n.form, TRANSLATABLE.studioForm, from, to), fields } };
     }
-    const translations: Partial<Translations> = {};
-    for (const lang of to.available) {
-      if (lang === to.default) continue;
-      const entry: Record<string, string> = {};
-      for (const field of TRANSLATED) {
-        const v = value(lang, field);
-        if (v !== undefined) entry[field] = v;
-      }
-      if (Object.keys(entry).length) translations[lang] = entry;
-    }
-    if (Object.keys(translations).length) next.translations = translations as Translations;
-    else delete next.translations;
     return next;
   });
+}
+
+function textsIn<T extends { translations?: Translations }>(n: T, fields: readonly string[], from: Languages, to: Languages): T {
+  const own = n as Record<string, unknown>;
+  if (!fields.some((f) => own[f]) && !n.translations) return n;
+  const value = (lang: LanguageCode, field: string): string | undefined => {
+    if (lang === from.default) return (own[field] as string | null | undefined) ?? undefined;
+    return n.translations?.[lang]?.[field] || undefined;
+  };
+  const next: Record<string, unknown> = { ...n };
+  for (const field of fields) {
+    const main = value(to.default, field) ?? value(from.default, field);
+    if (main !== undefined) next[field] = main;
+  }
+  const translations: Translations = {};
+  for (const lang of to.available) {
+    if (lang === to.default) continue;
+    const entry: Record<string, string> = {};
+    for (const field of fields) {
+      const v = value(lang, field);
+      if (v !== undefined) entry[field] = v;
+    }
+    if (Object.keys(entry).length) translations[lang] = entry;
+  }
+  if (Object.keys(translations).length) next.translations = translations;
+  else delete next.translations;
+  return next as T;
 }
 
 function pageTranslations(page: DesignFilePage, from: Languages, to: Languages): { title: string; translations?: Translations } {

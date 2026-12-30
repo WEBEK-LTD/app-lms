@@ -251,6 +251,50 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('318.5 choices show in the person\'s language, a few as a list '
+        'and more in a menu, and go in the app\'s own', (tester) async {
+      usePhone(tester, const Size(390, 1600));
+      Map<String, dynamic> choice(
+        String id,
+        List<String> options,
+        List<String> labels,
+      ) => {
+        'id': id,
+        'kind': 'choice',
+        'label': id,
+        'required': true,
+        'options': options,
+        'option_labels': labels,
+      };
+      final app = TestApp(
+        api: pageApi([
+          {
+            ...formJson(),
+            'fields': [
+              choice('day', ['Saturday', 'Sunday'], ['السبت', 'الأحد']),
+              choice(
+                'piece',
+                ['Blanket', 'Cardigan', 'Scarf', 'Bag', 'Toy'],
+                ['بطانية', 'كارديجان', 'سكارف', 'شنطة', 'لعبة'],
+              ),
+            ],
+          },
+        ]),
+        signedIn: true,
+      );
+      await app.pump(tester);
+      expect(find.text('Sunday'), findsNothing);
+      await tester.tap(find.text('الأحد'));
+      await tester.pump();
+      await tester.tap(field('piece'));
+      await tester.pumpAndSettle();
+      expect(find.text('Bag'), findsNothing);
+      await tester.tap(find.text('شنطة').last);
+      await tester.pumpAndSettle();
+      await tapSend(tester);
+      expect(app.api.formAnswers['home/f1'], {'day': 'Sunday', 'piece': 'Bag'});
+    });
+
     testWidgets("the server's word for a field shows under it", (tester) async {
       final app = await pumpForm(tester);
       app.api.failures['sendFormAnswers'] = const ApiException(

@@ -1036,47 +1036,105 @@
              "kind": "text",
              "label": "Company name",
              "required": true,
-             "options": null
+             "options": null,
+             "translations": {
+              "ar": {
+               "label": "اسم الشركة"
+              },
+              "tr": {
+               "label": "Şirket adı"
+              }
+             }
             },
             {
              "id": "q2",
              "kind": "text",
              "label": "Your name",
              "required": true,
-             "options": null
+             "options": null,
+             "translations": {
+              "ar": {
+               "label": "اسمك"
+              },
+              "tr": {
+               "label": "Adınız"
+              }
+             }
             },
             {
              "id": "q3",
              "kind": "email",
              "label": "Work email",
              "required": true,
-             "options": null
+             "options": null,
+             "translations": {
+              "ar": {
+               "label": "بريد العمل"
+              },
+              "tr": {
+               "label": "İş e-postası"
+              }
+             }
             },
             {
              "id": "q4",
              "kind": "phone",
              "label": "Phone",
              "required": false,
-             "options": null
+             "options": null,
+             "translations": {
+              "ar": {
+               "label": "الهاتف"
+              },
+              "tr": {
+               "label": "Telefon"
+              }
+             }
             },
             {
              "id": "q5",
              "kind": "number",
              "label": "Quantity",
              "required": true,
-             "options": null
+             "options": null,
+             "translations": {
+              "ar": {
+               "label": "الكمية"
+              },
+              "tr": {
+               "label": "Adet"
+              }
+             }
             },
             {
              "id": "q6",
              "kind": "long_text",
              "label": "Models and what they are for",
              "required": false,
-             "options": null
+             "options": null,
+             "translations": {
+              "ar": {
+               "label": "الطرازات واستخدامها"
+              },
+              "tr": {
+               "label": "Modeller ve kullanım amacı"
+              }
+             }
             }
            ],
            "submit_label": "Request the quote",
            "success_text": "Thank you. Your quote will reach you within one working day.",
-           "send_to": "email"
+           "send_to": "email",
+           "translations": {
+            "ar": {
+             "submit_label": "اطلب العرض",
+             "success_text": "شكرًا لك. سيصلك العرض خلال يوم عمل واحد."
+            },
+            "tr": {
+             "submit_label": "Teklif iste",
+             "success_text": "Teşekkürler. Teklifiniz bir iş günü içinde size ulaşacak."
+            }
+           }
           },
           "color": "#0F1E33",
           "dark_color": "#E6ECF4",
@@ -3113,47 +3171,105 @@
              "kind": "text",
              "label": "Company name",
              "required": true,
-             "options": null
+             "options": null,
+             "translations": {
+              "ar": {
+               "label": "اسم الشركة"
+              },
+              "tr": {
+               "label": "Şirket adı"
+              }
+             }
             },
             {
              "id": "q2",
              "kind": "text",
              "label": "Your name",
              "required": true,
-             "options": null
+             "options": null,
+             "translations": {
+              "ar": {
+               "label": "اسمك"
+              },
+              "tr": {
+               "label": "Adınız"
+              }
+             }
             },
             {
              "id": "q3",
              "kind": "email",
              "label": "Work email",
              "required": true,
-             "options": null
+             "options": null,
+             "translations": {
+              "ar": {
+               "label": "بريد العمل"
+              },
+              "tr": {
+               "label": "İş e-postası"
+              }
+             }
             },
             {
              "id": "q4",
              "kind": "phone",
              "label": "Phone",
              "required": false,
-             "options": null
+             "options": null,
+             "translations": {
+              "ar": {
+               "label": "الهاتف"
+              },
+              "tr": {
+               "label": "Telefon"
+              }
+             }
             },
             {
              "id": "q5",
              "kind": "number",
              "label": "Quantity",
              "required": true,
-             "options": null
+             "options": null,
+             "translations": {
+              "ar": {
+               "label": "الكمية"
+              },
+              "tr": {
+               "label": "Adet"
+              }
+             }
             },
             {
              "id": "q6",
              "kind": "long_text",
              "label": "Models and what they are for",
              "required": false,
-             "options": null
+             "options": null,
+             "translations": {
+              "ar": {
+               "label": "الطرازات واستخدامها"
+              },
+              "tr": {
+               "label": "Modeller ve kullanım amacı"
+              }
+             }
             }
            ],
            "submit_label": "Request the quote",
            "success_text": "Thank you. Your quote will reach you within one working day.",
-           "send_to": "email"
+           "send_to": "email",
+           "translations": {
+            "ar": {
+             "submit_label": "اطلب العرض",
+             "success_text": "شكرًا لك. سيصلك العرض خلال يوم عمل واحد."
+            },
+            "tr": {
+             "submit_label": "Teklif iste",
+             "success_text": "Teşekkürler. Teklifiniz bir iş günü içinde size ulaşacak."
+            }
+           }
           },
           "color": "#0F1E33",
           "dark_color": "#E6ECF4",

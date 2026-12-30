@@ -9,6 +9,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../look_face.dart';
 import '../look_piece.dart';
 import '../look_scene.dart';
 import '../look_word.dart';
@@ -550,7 +551,7 @@ class _Layout {
   final Size size;
   final bool rtl;
   final String title;
-  final String face;
+  final LookFace face;
   final Color color;
   final CutPhoto? photo;
   late final String first, rest;
@@ -633,7 +634,8 @@ class _TablePainter extends CustomPainter {
       text: TextSpan(
         text: t,
         style: TextStyle(
-          fontFamily: l.face,
+          fontFamily: l.face.family,
+          fontFamilyFallback: l.face.fallback,
           fontWeight: FontWeight.w800,
           fontSize: s,
           height: 1.4,
@@ -962,7 +964,8 @@ class _TablePainter extends CustomPainter {
       text: TextSpan(
         text: name,
         style: TextStyle(
-          fontFamily: s.a.textFace,
+          fontFamily: s.a.textFace.family,
+          fontFamilyFallback: s.a.textFace.fallback,
           fontSize: name.length < 2 ? 44 : (name.length < 4 ? 34 : 22),
           height: 1.1,
           fontWeight: FontWeight.w800,
@@ -1053,7 +1056,8 @@ class _Answer extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontFamily: a.textFace,
+                          fontFamily: a.textFace.family,
+                          fontFamilyFallback: a.textFace.fallback,
                           fontSize: 17,
                           fontWeight: FontWeight.w700,
                           color: cloth.ink,
@@ -1069,7 +1073,8 @@ class _Answer extends StatelessWidget {
               Text(
                 p.price,
                 style: TextStyle(
-                  fontFamily: a.textFace,
+                  fontFamily: a.textFace.family,
+                  fontFamilyFallback: a.textFace.fallback,
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
                   color: p.wasPrice == null ? cloth.ink : cloth.sale,
@@ -1081,7 +1086,8 @@ class _Answer extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontFamily: a.textFace,
+                    fontFamily: a.textFace.family,
+                    fontFamilyFallback: a.textFace.fallback,
                     fontSize: 13,
                     color: cloth.muted,
                     decoration: TextDecoration.lineThrough,

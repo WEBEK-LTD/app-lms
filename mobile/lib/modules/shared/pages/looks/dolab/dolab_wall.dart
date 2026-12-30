@@ -162,7 +162,8 @@ class _Word extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final style = TextStyle(
-        fontFamily: a.face,
+        fontFamily: a.face.family,
+        fontFamilyFallback: a.face.fallback,
         fontWeight: FontWeight.w900,
         height: 1.15,
         color: OakTone.of(dark: a.dark).ink,
@@ -748,7 +749,8 @@ class _DolabPegState extends State<DolabPeg>
                         textScaler: MediaQuery.textScalerOf(context)
                             .clamp(maxScaleFactor: 1.2),
                         style: TextStyle(
-                          fontFamily: a.textFace,
+                          fontFamily: a.textFace.family,
+                          fontFamilyFallback: a.textFace.fallback,
                           fontSize: 19,
                           height: 1.2,
                           fontWeight: FontWeight.w700,
@@ -924,7 +926,8 @@ class DolabRails extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontFamily: a.textFace,
+              fontFamily: a.textFace.family,
+              fontFamilyFallback: a.textFace.fallback,
               fontSize: 18,
               height: 1.25,
               fontWeight: FontWeight.w700,
@@ -945,7 +948,8 @@ class DolabRails extends StatelessWidget {
                   Text(
                     item.price!,
                     style: TextStyle(
-                      fontFamily: a.textFace,
+                      fontFamily: a.textFace.family,
+                      fontFamilyFallback: a.textFace.fallback,
                       fontSize: 18,
                       height: 1.35,
                       fontWeight: FontWeight.w700,
@@ -959,7 +963,8 @@ class DolabRails extends StatelessWidget {
                     Text(
                       item.wasPrice!,
                       style: TextStyle(
-                        fontFamily: a.textFace,
+                        fontFamily: a.textFace.family,
+                        fontFamilyFallback: a.textFace.fallback,
                         fontSize: 15.5,
                         height: 1.45,
                         color: const Color(0xFFC9B99F),

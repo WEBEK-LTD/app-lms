@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import '../dolab/look_bake.dart';
 import '../dolab/look_photos.dart';
+import '../look_face.dart';
 
 /// 311 The kiosk's three inks, its paper and its black.
 class Riso {
@@ -30,12 +31,13 @@ class Riso {
 
   /// Every line of the poster face stands in a box as high as itself.
   static TextStyle poster(
-    String face,
+    LookFace face,
     double size,
     Color color, {
     double height = 1,
   }) => TextStyle(
-    fontFamily: face,
+    fontFamily: face.family,
+    fontFamilyFallback: face.fallback,
     fontSize: size,
     height: height,
     leadingDistribution: TextLeadingDistribution.even,

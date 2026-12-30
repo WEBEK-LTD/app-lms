@@ -89,11 +89,25 @@ class StudioDemo {
         ],
       };
     }
+    // 318.5 A form's button and text after sending, its questions and what
+    // their choices read.
+    if (out['form'] case final Map<String, dynamic> form) {
+      out['form'] = localized(form);
+    }
+    if (out['options'] case final List options) {
+      final words =
+          (out.remove('option_translations') as Map?)?[language] as Map?;
+      if (words != null) {
+        out['option_labels'] = [for (final o in options) words[o] ?? o];
+      }
+    }
     for (final list in _entryLists) {
       if (out[list] case final List entries) {
         out[list] = [
           for (final e in entries)
-            e is Map<String, dynamic> && e.containsKey('translations')
+            e is Map<String, dynamic> &&
+                    (e.containsKey('translations') ||
+                        e.containsKey('option_translations'))
                 ? localized(e)
                 : e,
         ];

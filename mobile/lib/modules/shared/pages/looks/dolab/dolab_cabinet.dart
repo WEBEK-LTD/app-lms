@@ -111,7 +111,8 @@ class DolabCabinet extends StatelessWidget {
   /// The title's own compartment, open to the light.
   Widget _niche(String title, double w, OakTone tone) {
     final style = TextStyle(
-      fontFamily: a.face,
+      fontFamily: a.face.family,
+      fontFamilyFallback: a.face.fallback,
       fontWeight: FontWeight.w900,
       height: 1.12,
       color: tone.ink,
@@ -298,7 +299,8 @@ class DolabCabinet extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       textScaler: scale,
                       style: TextStyle(
-                        fontFamily: a.textFace,
+                        fontFamily: a.textFace.family,
+                        fontFamilyFallback: a.textFace.fallback,
                         fontSize: 22,
                         height: 1.15,
                         fontWeight: FontWeight.w800,

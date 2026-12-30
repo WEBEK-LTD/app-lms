@@ -182,11 +182,10 @@ function bestTile(ctx: SectionContext): StudioNode {
           gap: 1,
           padding: sides(8, 10, 9, 10),
           corners: { top_start: 0, top_end: 0, bottom_start: TILE_RADIUS, bottom_end: TILE_RADIUS },
-          background: K.surface,
-          dark_background: K.darkSurface,
-          // 295.10 Frosted glass is white by day whatever its colour, so its words are the page's graphite ink then.
+          // 295.10 Frosted glass is white by day, so its words are the page's graphite ink then. 318.5 No colour of its own: the app paints one over the glass, and the words were dark on dark.
           surface: { glass: 16, tint: 0.62 },
-          place: { x: 0, y: 72 },
+          // 318.5 At the very foot: `y` places the strip within the room left over it, so less than 100 leaves the photo showing below it.
+          place: { x: 0, y: 100 },
           children: [
             { id: id(), type: "text", bind: "title", max_lines: 1, ...PAGE_INK, font: { family: PLEX, size: 12, weight: 600 } },
             { id: id(), type: "text", bind: "price", max_lines: 2, ...PAGE_INK, font: { family: PLEX, size: 14, weight: 700 } },

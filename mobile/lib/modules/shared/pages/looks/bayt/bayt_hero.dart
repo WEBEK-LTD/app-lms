@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
+import '../look_face.dart';
 import '../look_pace.dart';
 import '../look_piece.dart';
 import '../look_scene.dart';
@@ -49,7 +50,7 @@ class _BaytHeroState extends State<BaytHero>
   double _turn = 1;
 
   BaytWord? _word;
-  (String, String, Rect)? _wordFor;
+  (String, LookFace, Rect)? _wordFor;
 
   LookSceneArgs get a => widget.a;
   List<LookDye> get _dyes => a.piece?.dyes ?? const [];
@@ -436,7 +437,8 @@ class _BaytHeroState extends State<BaytHero>
                 p.price,
                 maxLines: 1,
                 style: TextStyle(
-                  fontFamily: a.textFace,
+                  fontFamily: a.textFace.family,
+                  fontFamilyFallback: a.textFace.fallback,
                   fontSize: 17 * u,
                   height: 1.4,
                   fontWeight: FontWeight.w600,
@@ -492,7 +494,8 @@ class BaytSizes extends StatelessWidget {
                         s.name,
                         maxLines: 1,
                         style: TextStyle(
-                          fontFamily: a.face,
+                          fontFamily: a.face.family,
+                          fontFamilyFallback: a.face.fallback,
                           fontSize: 17 * scale,
                           fontWeight: FontWeight.w600,
                           height: 1.2,

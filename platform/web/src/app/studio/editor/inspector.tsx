@@ -46,6 +46,7 @@ import {
   type StudioHeader,
   type StudioMarket,
   type StudioFont,
+  type StudioForm,
   type StudioNode,
   type StudioPage,
   type StudioSize,
@@ -68,6 +69,7 @@ import {
   STUDIO_SHOWCASE_BUTTONS,
 } from "@/lib/pages/types";
 // 174 The field is in the direction of the language being edited (Arabic right to left, whatever the dashboard's).
+import { textIn as listTextIn, withText as withListText } from "@/lib/pages/model";
 import { isRtl } from "@/lib/i18n/locales";
 import { TextInApp } from "./text-in-app";
 import { holdsChildren, placeOf } from "@/lib/studio/edit";
@@ -890,7 +892,7 @@ function DesignTab(props: Props & { node: StudioNode }) {
         </div>
       ) : null}
       {node.type === "ratings" ? <RangeField label={t("studio.stars")} value={node.rating ?? 5} min={0} max={5} step={0.5} unit="★" fallback={5} onChange={(rating) => onChange({ rating })} /> : null}
-      {node.type === "form" ? <FormEditor node={node} onChange={onChange} /> : null}
+      {node.type === "form" ? <FormEditor node={node} onChange={onChange} lang={props.lang} defaultLang={props.defaultLang} /> : null}
       {node.type === "slider" ? (
         <div className="flex flex-col gap-2">
           <Segments
@@ -1398,16 +1400,19 @@ function DesignTab(props: Props & { node: StudioNode }) {
   );
 }
 
-function FormEditor({ node, onChange }: { node: StudioNode; onChange: (patch: Partial<StudioNode>) => void }) {
+function FormEditor({ node, onChange, lang, defaultLang }: { node: StudioNode; onChange: (patch: Partial<StudioNode>) => void; lang: LanguageCode; defaultLang: LanguageCode }) {
   const t = useDashT();
-  const form = node.form ?? { send_to: "email" as const, fields: [] };
+  const form: StudioForm = node.form ?? { send_to: "email" as const, fields: [] };
   const set = (patch: Partial<typeof form>) => onChange({ form: { ...form, ...patch } });
+  // 318.5 In the language being edited, as every other text; the main language's shows until it has its own.
+  const main = lang === defaultLang;
+  const say = (field: "submit_label" | "success_text", text: string) => onChange({ form: main ? { ...form, [field]: text || null } : withListText(form, field, text, lang, defaultLang) });
   return (
     <div className="flex flex-col gap-2">
       <Heading>{t("studio.formQuestions")}</Heading>
       {form.fields.map((f, i) => (
         <div key={f.id} className="flex flex-col gap-1 rounded-lg p-2" style={{ border: "1px solid var(--sf-line)" }}>
-          <input aria-label={t("studio.question")} value={f.label} onChange={(e) => set({ fields: form.fields.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)) })} className="h-8 rounded-md px-2" style={{ border: "1px solid var(--sf-line)" }} />
+          <input aria-label={t("studio.question")} value={listTextIn(f, "label", lang, defaultLang)} placeholder={main ? undefined : f.label} onChange={(e) => set({ fields: form.fields.map((x, j) => (j === i ? withListText(x, "label", e.target.value, lang, defaultLang) : x)) })} className="h-8 rounded-md px-2" style={{ border: "1px solid var(--sf-line)" }} />
           <div className="flex items-center justify-between gap-2">
             <select aria-label={t("studio.question")} value={f.kind} onChange={(e) => set({ fields: form.fields.map((x, j) => (j === i ? { ...x, kind: e.target.value as typeof f.kind } : x)) })} className="h-8 rounded-md px-1" style={{ border: "1px solid var(--sf-line)" }}>
               {(["text", "long_text", "email", "phone", "number"] as const).map((k) => (
@@ -1435,8 +1440,8 @@ function FormEditor({ node, onChange }: { node: StudioNode; onChange: (patch: Pa
           <option value="chat">{t("studio.sendChat")}</option>
         </select>
       </label>
-      <input aria-label={t("studio.submitLabel")} placeholder={t("studio.submitLabel")} value={form.submit_label ?? ""} onChange={(e) => set({ submit_label: e.target.value || null })} className="h-8 rounded-md px-2" style={{ border: "1px solid var(--sf-line)" }} />
-      <input aria-label={t("studio.successText")} placeholder={t("studio.successText")} value={form.success_text ?? ""} onChange={(e) => set({ success_text: e.target.value || null })} className="h-8 rounded-md px-2" style={{ border: "1px solid var(--sf-line)" }} />
+      <input aria-label={t("studio.submitLabel")} placeholder={(main ? null : form.submit_label) ?? t("studio.submitLabel")} value={listTextIn(form, "submit_label", lang, defaultLang)} onChange={(e) => say("submit_label", e.target.value)} className="h-8 rounded-md px-2" style={{ border: "1px solid var(--sf-line)" }} />
+      <input aria-label={t("studio.successText")} placeholder={(main ? null : form.success_text) ?? t("studio.successText")} value={listTextIn(form, "success_text", lang, defaultLang)} onChange={(e) => say("success_text", e.target.value)} className="h-8 rounded-md px-2" style={{ border: "1px solid var(--sf-line)" }} />
     </div>
   );
 }

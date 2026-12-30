@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import '../../../../../core/theme/app_theme.dart' show overlayStyleOn;
 import '../dolab/look_bake.dart';
 import '../dolab/look_photos.dart';
+import '../look_face.dart';
 import '../look_piece.dart';
 import '../look_scene.dart';
 import 'koshk_film.dart';
@@ -17,7 +18,7 @@ import 'koshk_ink.dart';
 Widget _word(
   String text,
   FitText fit,
-  String face,
+  LookFace face,
   Color color, {
   TextAlign? align,
 }) => Semantics(
@@ -533,7 +534,14 @@ class _KoshkPacketState extends State<KoshkPacket>
                   band: 13,
                   bleed: 30,
                   label: p.price,
-                  stickerId: (p.price, p.wasPrice, plates.sticker, d, a.face),
+                  stickerId: (
+                    p.price,
+                    p.wasPrice,
+                    plates.sticker,
+                    d,
+                    a.face,
+                    a.textFace,
+                  ),
                   sticker: (canvas) => _price(canvas, p, d, plates.sticker),
                   builder: (context, clock, {required sealed}) => Stack(
                     children: [
@@ -621,7 +629,8 @@ class _KoshkPacketState extends State<KoshkPacket>
         (
           unit,
           TextStyle(
-            fontFamily: widget.a.textFace,
+            fontFamily: widget.a.textFace.family,
+            fontFamilyFallback: widget.a.textFace.fallback,
             fontSize: math.max(11, d * .15),
             height: 1.1,
             fontWeight: FontWeight.w700,

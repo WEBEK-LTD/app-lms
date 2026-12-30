@@ -18,6 +18,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yallapp/modules/shared/pages/looks/dye_bath.dart';
+import 'package:yallapp/modules/shared/pages/looks/look_face.dart';
 import 'package:yallapp/modules/shared/pages/looks/look_piece.dart';
 import 'package:yallapp/modules/shared/pages/looks/look_scene.dart';
 
@@ -81,8 +82,8 @@ void main() {
                           scene: scene,
                           page: page,
                           dark: false,
-                          face: env('FACE', 'Reem Kufi'),
-                          textFace: env('TEXT', 'Readex Pro'),
+                          face: LookFace(env('FACE', 'Reem Kufi')),
+                          textFace: LookFace(env('TEXT', 'Readex Pro')),
                           title: env('TITLE_$scene'),
                           topInset: scene == 'products' || scene == 'categories'
                               ? 0

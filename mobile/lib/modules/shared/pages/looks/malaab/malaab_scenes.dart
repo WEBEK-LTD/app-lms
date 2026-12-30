@@ -7,6 +7,7 @@ import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 
 import '../dye_bath.dart';
+import '../look_face.dart';
 import '../look_piece.dart';
 import '../look_scene.dart';
 import '../tarzi/cut_photo.dart';
@@ -31,7 +32,7 @@ final Map<String, LookSceneBuilder> malaabScenes = {
 /// A word as large as [width] and [size] allow, on one or two lines.
 TextPainter _word(
   String text,
-  String face, {
+  LookFace face, {
   required double width,
   required double size,
   Color color = const Color(0xFFFFFFFF),
@@ -43,7 +44,8 @@ TextPainter _word(
     text: TextSpan(
       text: t,
       style: TextStyle(
-        fontFamily: face,
+        fontFamily: face.family,
+        fontFamilyFallback: face.fallback,
         fontSize: s,
         height: height,
         fontWeight: FontWeight.w900,
@@ -725,7 +727,8 @@ class _CardState extends State<_Card> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontFamily: a.face,
+                  fontFamily: a.face.family,
+                  fontFamilyFallback: a.face.fallback,
                   fontSize: 23,
                   height: 1.3,
                   fontWeight: FontWeight.w900,
@@ -996,7 +999,8 @@ class _SheetState extends State<_Sheet> {
                                 maxLines: long ? 2 : 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontFamily: widget.a.face,
+                                  fontFamily: widget.a.face.family,
+                                  fontFamilyFallback: widget.a.face.fallback,
                                   fontSize: long ? points * .66 : points,
                                   height: 1.4,
                                   fontWeight: FontWeight.w900,

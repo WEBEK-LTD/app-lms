@@ -273,6 +273,35 @@ void main() {
     final form = block(formJson())! as FormBlock;
     PageFormField field(String id) => form.fields.firstWhere((f) => f.id == id);
 
+    test('318.5 a choice reads in the person\'s language and is sent in the '
+        'app\'s own', () {
+      PageFormField? choice(Object? labels) => PageFormField.tryParse({
+        'id': 'piece',
+        'kind': 'choice',
+        'label': 'أي قطعة؟',
+        'required': true,
+        'options': ['Blanket', 'Bag'],
+        'option_labels': ?labels,
+      });
+      final piece = choice(['بطانية', 'شنطة'])!;
+      expect(piece.options, ['Blanket', 'Bag']);
+      expect(piece.options.map(piece.labelOf), ['بطانية', 'شنطة']);
+      expect(piece.problem('Bag'), isNull);
+      // A server before them, and a list that isn't one for each option.
+      for (final labels in [
+        null,
+        ['بطانية'],
+        'بطانية',
+      ]) {
+        final plain = choice(labels)!;
+        expect(plain.options.map(plain.labelOf), ['Blanket', 'Bag']);
+      }
+      expect(choice(['', 3])!.options.map(choice(['', 3])!.labelOf), [
+        'Blanket',
+        'Bag',
+      ]);
+    });
+
     test('each kind is checked as the server checks it', () {
       expect(field('name').problem('  '), FormProblem.missing);
       expect(field('name').problem(' Ayşe '), isNull);

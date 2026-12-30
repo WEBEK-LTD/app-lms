@@ -79,7 +79,8 @@ Widget asliTitle(
     maxLines: lines,
     overflow: TextOverflow.ellipsis,
     style: TextStyle(
-      fontFamily: a.face,
+      fontFamily: a.face.family,
+      fontFamilyFallback: a.face.fallback,
       fontSize: size,
       height: height,
       fontWeight: FontWeight.w400,

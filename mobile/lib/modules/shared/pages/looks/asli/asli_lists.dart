@@ -68,7 +68,8 @@ class AsliRounds extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontFamily: a.textFace,
+                            fontFamily: a.textFace.family,
+                            fontFamilyFallback: a.textFace.fallback,
                             fontSize: small ? 13.5 : 15,
                             height: 1.5,
                             color: inks.ink,
@@ -188,7 +189,8 @@ class _AsliRowState extends State<AsliRow> {
       double size = 16,
       FontWeight weight = FontWeight.w400,
     ]) => TextStyle(
-      fontFamily: a.textFace,
+      fontFamily: a.textFace.family,
+      fontFamilyFallback: a.textFace.fallback,
       fontSize: size,
       height: 1.6,
       fontWeight: weight,

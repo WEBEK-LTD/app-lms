@@ -537,6 +537,10 @@ class Rich_Blocks {
 	/**
 	 * 99.4 A FormField, or null: an id, a kind, a label, and for a choice 2 to 10 options.
 	 *
+	 * 318.5 The options stay as the owner wrote them, as an answer is checked against them;
+	 * `option_labels` is what each reads in the language asked for (Translator's `option_words`),
+	 * left out when none has words of its own there.
+	 *
 	 * @param array $entry Field from the layout.
 	 * @return array|null
 	 */
@@ -560,13 +564,25 @@ class Rich_Blocks {
 				return null;
 			}
 		}
-		return array(
+		$field = array(
 			'id'       => $id,
 			'kind'     => $kind,
 			'label'    => $label,
 			'required' => true === ( $entry['required'] ?? false ),
 			'options'  => $options,
 		);
+		$words = isset( $entry['option_words'] ) && is_array( $entry['option_words'] ) ? $entry['option_words'] : array();
+		if ( $options && $words ) {
+			$labels = array();
+			foreach ( $options as $option ) {
+				$word     = $words[ $option ] ?? null;
+				$labels[] = ( is_string( $word ) ? Block_Resolver::text( $word ) : null ) ?? $option;
+			}
+			if ( $labels !== $options ) {
+				$field['option_labels'] = $labels;
+			}
+		}
+		return $field;
 	}
 
 	/**

@@ -22,6 +22,7 @@ import { offerLabel } from "@/lib/catalog/offers";
 import { groupPriceLabel } from "@/lib/catalog/group-words";
 import type { LayoutTab, StudioHeader, StudioNode, StudioPage, StudioSides, StudioSize, TabBarStyle } from "@/lib/pages/types";
 import { splitTabs } from "@/lib/pages/tab-bar";
+import { translatedForm } from "@/lib/pages/translate";
 import type { MarketCanvas } from "@/lib/studio/market-canvas";
 import { MarketSection } from "./market";
 import { LEARNING_WORDS_EN, LearningCard, type LearningWords } from "./learning";
@@ -1234,15 +1235,17 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         return Items(p);
       case "form": {
         const app = paletteOf(look, dark);
+        // 318.5 In the language the canvas shows, as the app has it.
+        const form = n.form ? translatedForm(n.form, p.lang, p.defaultLang) : null;
         return (
           <span style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            {(n.form?.fields ?? []).map((f) => (
+            {(form?.fields ?? []).map((f) => (
               <span key={f.id} style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 12 }}>
                 {f.label}
                 <span style={{ height: 34, borderRadius: 10, border: `1px solid ${app.border}`, background: app.surface }} />
               </span>
             ))}
-            <span style={{ height: 40, borderRadius: 12, background: look.brand, color: inkOn(look.brand), display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14 }}>{n.form?.submit_label ?? p.words.send}</span>
+            <span style={{ height: 40, borderRadius: 12, background: look.brand, color: inkOn(look.brand), display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14 }}>{form?.submit_label ?? p.words.send}</span>
           </span>
         );
       }

@@ -24,7 +24,7 @@ function whereIn(where: string, known: (english: string) => string): string {
   return where
     .split(" › ")
     .map((part) => {
-      const entry = part.match(/^(Slide|Link|Quote|Question|Person|Number) (\d+) (.+)$/);
+      const entry = part.match(/^(Slide|Link|Quote|Question|Person|Number|Field) (\d+) (.+)$/);
       return entry ? `${known(entry[1]!)} ${entry[2]} ${known(entry[3]!)}` : known(part);
     })
     .join(" › ");

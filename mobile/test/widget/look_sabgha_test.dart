@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yallapp/modules/shared/pages/looks/look_face.dart';
 import 'package:yallapp/modules/shared/pages/looks/look_piece.dart';
 import 'package:yallapp/modules/shared/pages/looks/look_scene.dart';
 import 'package:yallapp/modules/shared/pages/looks/look_word.dart';
@@ -53,8 +54,8 @@ void main() {
                       scene: scene,
                       page: const Color(0xFFF4F1EC),
                       dark: false,
-                      face: 'Outfit',
-                      textFace: 'Outfit',
+                      face: const LookFace('Outfit'),
+                      textFace: const LookFace('Outfit'),
                       title: title,
                       topInset: 90,
                       piece: LookPiece(
