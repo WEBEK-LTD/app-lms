@@ -62,7 +62,9 @@ describe("the API reference on /developers", () => {
     expect(tags.filter((t) => !t.description?.trim()).map((t) => t.name), "tags without a description").toEqual([]);
 
     const shown = buildApiReference(parsed).tags.flatMap((t) => t.endpoints.map((e) => `${t.name}: ${e.id}`));
-    expect(shown.sort()).toEqual(operations.map((o) => `${o.tags![0]}: ${o.operationId}`).sort());
+    // 310 The tag of a kind of app still being built waits (`x-building`).
+    const waiting = new Set((tags as { name: string; "x-building"?: boolean }[]).filter((t) => t["x-building"]).map((t) => t.name));
+    expect(shown.sort()).toEqual(operations.filter((o) => !waiting.has(o.tags![0]!)).map((o) => `${o.tags![0]}: ${o.operationId}`).sort());
   });
 
   it("293.7 leaves out the phases of the team's plan the contract names, in each language", () => {

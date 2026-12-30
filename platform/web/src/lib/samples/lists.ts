@@ -2,6 +2,7 @@ import { ENGINES, isAppType } from "../app/kinds";
 import type { DataStore } from "../data/store";
 import { DEFAULT_BOOKING_SETUP, DEFAULT_COURSE_SETUP, type App } from "../data/types";
 import type { ItemSource } from "../pages/types";
+import { getRealtyStore } from "../realty/store/get";
 
 /**
  * 110.2 Sample entries: the lists that get them, and how many each has.
@@ -9,7 +10,7 @@ import type { ItemSource } from "../pages/types";
  * products, a salon's services, its team, …).
  */
 
-export const SAMPLE_LISTS = ["teachers", "courses", "products", "services", "staff", "listings", "articles", "events", "campaigns", "delivery_services", "restaurants", "vehicle_types", "school", "school_news", "hotels", "flights", "showroom_cars"] as const;
+export const SAMPLE_LISTS = ["teachers", "courses", "products", "services", "staff", "listings", "articles", "events", "campaigns", "delivery_services", "restaurants", "vehicle_types", "school", "school_news", "hotels", "flights", "showroom_cars", "realty_projects"] as const;
 export type SampleList = (typeof SAMPLE_LISTS)[number];
 
 export function isSampleList(value: unknown): value is SampleList {
@@ -34,6 +35,8 @@ const LISTS_OF_SOURCE: Partial<Record<ItemSource, SampleList[]>> = {
   hotels: ["hotels", "flights"],
   // 260 B A car showroom's cars (for sale and for rent).
   showroom_cars: ["showroom_cars"],
+  // 310 A real estate company's projects, with its properties by themselves.
+  realty_projects: ["realty_projects"],
 };
 
 /** The dashboard page of each list, where its banner shows. */
@@ -55,6 +58,7 @@ export const LIST_PAGE: Record<SampleList, string> = {
   hotels: "/dashboard/travel/hotels",
   flights: "/dashboard/travel/flights",
   showroom_cars: "/dashboard/showroom/vehicles",
+  realty_projects: "/dashboard/realty/projects",
 };
 
 /**
@@ -66,8 +70,7 @@ export const LIST_PAGE: Record<SampleList, string> = {
 export function canHaveSamples(app: Pick<App, "appType" | "backend" | "connector" | "demo">): boolean {
   if (app.demo || app.backend !== "hosted" || !isAppType(app.appType)) return false;
   // 235 A community's content is its members' (the community engine), never sample entries.
-  // 310 Nor does a real estate company's: its projects are made step by step.
-  if (app.appType === "community" || app.appType === "realty") return false;
+  if (app.appType === "community") return false;
   return app.connector?.kind === ENGINES[app.appType].ownContent.kind;
 }
 
@@ -167,6 +170,10 @@ export async function countList(store: DataStore, app: App, list: SampleList): P
       return counted(await store.listTravelFlights(app.id));
     case "showroom_cars":
       return counted(await store.listShowroomVehicles(app.id));
+    case "realty_projects": {
+      const realty = await getRealtyStore();
+      return counted([...(await realty.listProjects(app.id)), ...(await realty.listUnits({ appId: app.id, projectId: null }))]);
+    }
   }
 }
 

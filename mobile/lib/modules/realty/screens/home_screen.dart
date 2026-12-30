@@ -95,120 +95,125 @@ class _FrontState extends State<_Front> {
           480.0,
           1000.0,
         );
-        return CustomScrollView(
-          controller: _scroll,
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            if (projects.isNotEmpty)
-              SliverToBoxAdapter(
-                child: SizedBox(
-                  height: hero,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      // The picture goes up slower than the page.
-                      ClipRRect(
-                        borderRadius: const BorderRadius.vertical(
-                          bottom: Radius.circular(realtyPanel),
-                        ),
-                        child: AnimatedBuilder(
-                          animation: _scroll,
-                          builder: (context, child) => Transform.translate(
-                            offset: Offset(
-                              0,
-                              _scroll.hasClients
-                                  ? _scroll.offset.clamp(0, hero) * 0.35
-                                  : 0,
-                            ),
-                            child: child,
+        return ClockVeil(
+          after: hero - 60,
+          child: CustomScrollView(
+            controller: _scroll,
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              if (projects.isNotEmpty)
+                SliverToBoxAdapter(
+                  child: SizedBox(
+                    height: hero,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        // The picture goes up slower than the page.
+                        ClipRRect(
+                          borderRadius: const BorderRadius.vertical(
+                            bottom: Radius.circular(realtyPanel),
                           ),
-                          child: PageView.builder(
-                            controller: _pages,
-                            itemCount: projects.length,
-                            onPageChanged: (i) => setState(() => _at = i),
-                            itemBuilder: (context, i) => DriftingPhoto(
-                              key: ValueKey(projects[i].id),
-                              url: projects[i].cover,
-                              seed: projects[i].id,
+                          child: AnimatedBuilder(
+                            animation: _scroll,
+                            builder: (context, child) => Transform.translate(
+                              offset: Offset(
+                                0,
+                                _scroll.hasClients
+                                    ? _scroll.offset.clamp(0, hero) * 0.35
+                                    : 0,
+                              ),
+                              child: child,
                             ),
-                          ),
-                        ),
-                      ),
-                      PositionedDirectional(
-                        top: MediaQuery.paddingOf(context).top + 12,
-                        end: 16,
-                        child: GlassButton(
-                          icon: AppIcons.search,
-                          label: l10n.tabSearch,
-                          onPressed: () => context.go(RealtyPaths.search),
-                        ),
-                      ),
-                      Positioned(
-                        left: 14,
-                        right: 14,
-                        bottom: 14,
-                        child: Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 560),
-                            child: RiseIn(
-                              child: _ProjectPanel(
-                                project: projects[_at],
-                                count: projects.length,
-                                at: _at,
+                            child: PageView.builder(
+                              controller: _pages,
+                              itemCount: projects.length,
+                              onPageChanged: (i) => setState(() => _at = i),
+                              itemBuilder: (context, i) => DriftingPhoto(
+                                key: ValueKey(projects[i].id),
+                                url: projects[i].cover,
+                                seed: projects[i].id,
                               ),
                             ),
                           ),
                         ),
-                      ),
+                        PositionedDirectional(
+                          top: MediaQuery.paddingOf(context).top + 12,
+                          end: 16,
+                          child: GlassButton(
+                            icon: AppIcons.search,
+                            label: l10n.tabSearch,
+                            onPressed: () => context.go(RealtyPaths.search),
+                          ),
+                        ),
+                        Positioned(
+                          left: 14,
+                          right: 14,
+                          bottom: 14,
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 560),
+                              child: RiseIn(
+                                child: _ProjectPanel(
+                                  project: projects[_at],
+                                  count: projects.length,
+                                  at: _at,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              else
+                SliverToBoxAdapter(
+                  child: SizedBox(
+                    height: MediaQuery.paddingOf(context).top + 8,
+                  ),
+                ),
+              if (projects.length > 1) ...[
+                _heading(l10n.realtyProjects),
+                SliverToBoxAdapter(
+                  child: ChipRow(
+                    children: [
+                      for (final (i, project) in projects.indexed)
+                        _ProjectThumb(
+                          project: project,
+                          onTap: () {
+                            if (i == _at) {
+                              context.push(RealtyPaths.project(project.id));
+                              return;
+                            }
+                            _pages.jumpToPage(i);
+                            _scroll.animateTo(
+                              0,
+                              duration: const Duration(milliseconds: 520),
+                              curve: Curves.easeOutCubic,
+                            );
+                          },
+                        ),
                     ],
                   ),
                 ),
-              )
-            else
-              SliverToBoxAdapter(
-                child: SizedBox(height: MediaQuery.paddingOf(context).top + 8),
-              ),
-            if (projects.length > 1) ...[
-              _heading(l10n.realtyProjects),
-              SliverToBoxAdapter(
-                child: ChipRow(
-                  children: [
-                    for (final (i, project) in projects.indexed)
-                      _ProjectThumb(
-                        project: project,
-                        onTap: () {
-                          if (i == _at) {
-                            context.push(RealtyPaths.project(project.id));
-                            return;
-                          }
-                          _pages.jumpToPage(i);
-                          _scroll.animateTo(
-                            0,
-                            duration: const Duration(milliseconds: 520),
-                            curve: Curves.easeOutCubic,
-                          );
-                        },
-                      ),
-                  ],
+              ],
+              if (properties.isNotEmpty) ...[
+                _heading(l10n.realtyProperties),
+                SliverToBoxAdapter(
+                  child: ChipRow(
+                    children: [
+                      for (final unit in properties)
+                        UnitCard(unit: unit, width: 278),
+                    ],
+                  ),
                 ),
+              ],
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(20, 30, 20, endRoom(context, 28)),
+                sliver: const SliverToBoxAdapter(child: OfficeCard()),
               ),
             ],
-            if (properties.isNotEmpty) ...[
-              _heading(l10n.realtyProperties),
-              SliverToBoxAdapter(
-                child: ChipRow(
-                  children: [
-                    for (final unit in properties)
-                      UnitCard(unit: unit, width: 278),
-                  ],
-                ),
-              ),
-            ],
-            SliverPadding(
-              padding: EdgeInsets.fromLTRB(20, 30, 20, endRoom(context, 28)),
-              sliver: const SliverToBoxAdapter(child: OfficeCard()),
-            ),
-          ],
+          ),
         );
       },
     );

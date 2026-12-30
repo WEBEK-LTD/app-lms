@@ -1,0 +1,698 @@
+{
+ "app_name": {
+  "en": "Masaken",
+  "ar": "مساكن",
+  "tr": "Masaken"
+ },
+ "screens": {
+  "sign_in": {
+   "style": "photo",
+   "image_url": "https://demo.yallapp.test/realty-photos/balcony.jpg",
+   "title": {
+    "en": "Welcome home.",
+    "ar": "أهلاً بك في بيتك.",
+    "tr": "Evine hoş geldin."
+   },
+   "subtitle": {
+    "en": "Your saved homes, visits and contract in one place.",
+    "ar": "وحداتك المحفوظة ومعايناتك وعقدك في مكان واحد.",
+    "tr": "Kaydettiğin evler, ziyaretlerin ve sözleşmen tek yerde."
+   },
+   "show_logo": true
+  },
+  "launch": {
+   "look": "signature",
+   "background": {
+    "type": "color",
+    "color": "#F3F6F5",
+    "from": null,
+    "to": null,
+    "direction": "vertical",
+    "image_url": null,
+    "overlay": null,
+    "text_color": "#2A3735"
+   },
+   "background_dark": null,
+   "logo": "icon",
+   "logo_url": "https://demo.yallapp.test/realty-photos/mark-nasma.png",
+   "logo_size": "l",
+   "logo_shape": "rounded",
+   "title": {},
+   "subtitle": {
+    "en": "Find the home that suits you.",
+    "ar": "اعثر على البيت الذي يناسبك.",
+    "tr": "Sana uyan evi bul."
+   },
+   "loader": "bar",
+   "theme": "light",
+   "main_color": "#2A3735",
+   "second_color": "#35504B"
+  },
+  "system": {
+   "look": "glass"
+  }
+ },
+ "layout": {
+  "appearance": {
+   "template": "minimal",
+   "theme_mode": "light",
+   "user_can_change_mode": true,
+   "font": "DM Sans",
+   "corners": "round",
+   "cards": "flat",
+   "secondary_color": "#35504B",
+   "font_family": "Zain",
+   "arabic_font": "Zain",
+   "dark_background": "#1C2625",
+   "dark_surface": "#263230",
+   "light_background": "#F3F6F5",
+   "light_surface": "#FFFFFF",
+   "light_link": "#35504B",
+   "font_files": [
+    {
+     "url": "https://demo.yallapp.test/api/v1/fonts/ofl/zain/Zain-Regular.ttf",
+     "weight": 400
+    },
+    {
+     "url": "https://demo.yallapp.test/api/v1/fonts/ofl/zain/Zain-Bold.ttf",
+     "weight": 600
+    }
+   ],
+   "arabic_font_files": [
+    {
+     "url": "https://demo.yallapp.test/api/v1/fonts/ofl/zain/Zain-Regular.ttf",
+     "weight": 400
+    },
+    {
+     "url": "https://demo.yallapp.test/api/v1/fonts/ofl/zain/Zain-Bold.ttf",
+     "weight": 600
+    }
+   ]
+  },
+  "languages": {
+   "default": "ar",
+   "available": [
+    "ar",
+    "en",
+    "tr"
+   ]
+  },
+  "tabs": [
+   {
+    "id": "home",
+    "label": "Home",
+    "icon": "apartment",
+    "target": {
+     "type": "page",
+     "page_slug": "home"
+    },
+    "translations": {
+     "ar": {
+      "label": "الرئيسية"
+     },
+     "tr": {
+      "label": "Ana sayfa"
+     }
+    }
+   },
+   {
+    "id": "search",
+    "label": "Search",
+    "icon": "search",
+    "target": {
+     "type": "page",
+     "page_slug": "search"
+    },
+    "translations": {
+     "ar": {
+      "label": "البحث"
+     },
+     "tr": {
+      "label": "Ara"
+     }
+    }
+   },
+   {
+    "id": "saved",
+    "label": "Saved",
+    "icon": "favorite",
+    "target": {
+     "type": "page",
+     "page_slug": "saved"
+    },
+    "translations": {
+     "ar": {
+      "label": "المحفوظة"
+     },
+     "tr": {
+      "label": "Kaydedilenler"
+     }
+    }
+   },
+   {
+    "id": "mine",
+    "label": "My home",
+    "icon": "key",
+    "target": {
+     "type": "page",
+     "page_slug": "mine"
+    },
+    "translations": {
+     "ar": {
+      "label": "منزلي"
+     },
+     "tr": {
+      "label": "Evim"
+     }
+    }
+   },
+   {
+    "id": "account",
+    "label": "Account",
+    "icon": "person",
+    "target": {
+     "type": "page",
+     "page_slug": "account"
+    },
+    "translations": {
+     "ar": {
+      "label": "حسابي"
+     },
+     "tr": {
+      "label": "Hesabım"
+     }
+    }
+   }
+  ],
+  "pages": [
+   {
+    "slug": "home",
+    "title": "Home",
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": [],
+    "studio": {
+     "body": {
+      "id": "rn-1",
+      "type": "column",
+      "children": []
+     },
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625",
+     "screen": "realty_home"
+    }
+   },
+   {
+    "slug": "search",
+    "title": "Search",
+    "translations": {
+     "ar": {
+      "title": "البحث"
+     },
+     "tr": {
+      "title": "Ara"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "rn-2",
+      "type": "column",
+      "children": []
+     },
+     "screen": "realty_search",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "saved",
+    "title": "Saved",
+    "translations": {
+     "ar": {
+      "title": "المحفوظة"
+     },
+     "tr": {
+      "title": "Kaydedilenler"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "rn-3",
+      "type": "column",
+      "children": []
+     },
+     "screen": "realty_saved",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "mine",
+    "title": "My home",
+    "translations": {
+     "ar": {
+      "title": "منزلي"
+     },
+     "tr": {
+      "title": "Evim"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "rn-4",
+      "type": "column",
+      "children": []
+     },
+     "screen": "my_realty",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "account",
+    "title": "Account",
+    "translations": {
+     "ar": {
+      "title": "حسابي"
+     },
+     "tr": {
+      "title": "Hesabım"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "rn-6",
+      "type": "column",
+      "children": [
+       {
+        "id": "rn-5",
+        "type": "button",
+        "name": "Sign out",
+        "text": "Sign out",
+        "translations": {
+         "ar": {
+          "text": "تسجيل الخروج"
+         },
+         "tr": {
+          "text": "Çıkış yap"
+         }
+        },
+        "action": {
+         "type": "sign_out"
+        },
+        "visibility": "signed_in",
+        "width": "fill",
+        "height": 48,
+        "radius": 14,
+        "border_color": "#B42318",
+        "dark_border_color": "#F0907F",
+        "border_width": 1.5,
+        "color": "#B42318",
+        "dark_color": "#F0907F",
+        "font": {
+         "size": 15,
+         "weight": 700
+        },
+        "text_align": "center",
+        "margin": {
+         "top": 16,
+         "end": 16,
+         "bottom": 16,
+         "start": 16
+        }
+       }
+      ]
+     },
+     "screen": "account",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "messages",
+    "title": "Messages",
+    "translations": {
+     "ar": {
+      "title": "الرسائل"
+     },
+     "tr": {
+      "title": "Mesajlar"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Messages",
+      "translations": {
+       "ar": {
+        "title": "الرسائل"
+       },
+       "tr": {
+        "title": "Mesajlar"
+       }
+      },
+      "background": "#F3F6F5",
+      "color": "#2A3735",
+      "dark_background": "#1C2625",
+      "dark_color": "#EDF2F0"
+     },
+     "body": {
+      "id": "rn-7",
+      "type": "column",
+      "children": []
+     },
+     "screen": "messages",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "settings",
+    "title": "Settings",
+    "translations": {
+     "ar": {
+      "title": "الإعدادات"
+     },
+     "tr": {
+      "title": "Ayarlar"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Settings",
+      "translations": {
+       "ar": {
+        "title": "الإعدادات"
+       },
+       "tr": {
+        "title": "Ayarlar"
+       }
+      },
+      "background": "#F3F6F5",
+      "color": "#2A3735",
+      "dark_background": "#1C2625",
+      "dark_color": "#EDF2F0"
+     },
+     "body": {
+      "id": "rn-8",
+      "type": "column",
+      "children": []
+     },
+     "screen": "settings",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "notifications",
+    "title": "Notifications",
+    "translations": {
+     "ar": {
+      "title": "الإشعارات"
+     },
+     "tr": {
+      "title": "Bildirimler"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Notifications",
+      "translations": {
+       "ar": {
+        "title": "الإشعارات"
+       },
+       "tr": {
+        "title": "Bildirimler"
+       }
+      },
+      "background": "#F3F6F5",
+      "color": "#2A3735",
+      "dark_background": "#1C2625",
+      "dark_color": "#EDF2F0"
+     },
+     "body": {
+      "id": "rn-9",
+      "type": "column",
+      "children": []
+     },
+     "screen": "notifications",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "edit-profile",
+    "title": "Edit profile",
+    "translations": {
+     "ar": {
+      "title": "تعديل الملف الشخصي"
+     },
+     "tr": {
+      "title": "Profili düzenle"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Edit profile",
+      "translations": {
+       "ar": {
+        "title": "تعديل الملف الشخصي"
+       },
+       "tr": {
+        "title": "Profili düzenle"
+       }
+      },
+      "background": "#F3F6F5",
+      "color": "#2A3735",
+      "dark_background": "#1C2625",
+      "dark_color": "#EDF2F0"
+     },
+     "body": {
+      "id": "rn-10",
+      "type": "column",
+      "children": []
+     },
+     "screen": "edit_profile",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "devices",
+    "title": "Devices",
+    "translations": {
+     "ar": {
+      "title": "الأجهزة"
+     },
+     "tr": {
+      "title": "Cihazlar"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Devices",
+      "translations": {
+       "ar": {
+        "title": "الأجهزة"
+       },
+       "tr": {
+        "title": "Cihazlar"
+       }
+      },
+      "background": "#F3F6F5",
+      "color": "#2A3735",
+      "dark_background": "#1C2625",
+      "dark_color": "#EDF2F0"
+     },
+     "body": {
+      "id": "rn-11",
+      "type": "column",
+      "children": []
+     },
+     "screen": "devices",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "change-password",
+    "title": "Change password",
+    "studio": {
+     "body": {
+      "id": "rn-12",
+      "type": "column",
+      "children": []
+     },
+     "screen": "change_password",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "chat-conversation",
+    "title": "A conversation",
+    "studio": {
+     "body": {
+      "id": "rn-13",
+      "type": "column",
+      "children": []
+     },
+     "screen": "chat_conversation",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "realty-project",
+    "title": "A project's page",
+    "studio": {
+     "body": {
+      "id": "rn-14",
+      "type": "column",
+      "children": []
+     },
+     "screen": "realty_project",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "realty-unit",
+    "title": "A home's page",
+    "studio": {
+     "body": {
+      "id": "rn-15",
+      "type": "column",
+      "children": []
+     },
+     "screen": "realty_unit",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "realty-tour",
+    "title": "Inside a home (360°)",
+    "studio": {
+     "body": {
+      "id": "rn-16",
+      "type": "column",
+      "children": []
+     },
+     "screen": "realty_tour",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "realty-visit",
+    "title": "Booking a visit",
+    "studio": {
+     "body": {
+      "id": "rn-17",
+      "type": "column",
+      "children": []
+     },
+     "screen": "realty_visit",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "realty-compare",
+    "title": "Comparing homes",
+    "studio": {
+     "body": {
+      "id": "rn-18",
+      "type": "column",
+      "children": []
+     },
+     "screen": "realty_compare",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "realty-contract",
+    "title": "A contract",
+    "studio": {
+     "body": {
+      "id": "rn-19",
+      "type": "column",
+      "children": []
+     },
+     "screen": "realty_contract",
+     "background": "#F3F6F5",
+     "dark_background": "#1C2625"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   }
+  ],
+  "tab_bar": {
+   "design": "glass",
+   "radius": 30,
+   "margin": 14,
+   "labels": "active",
+   "background": "#FFFFFF",
+   "dark_background": "#263230",
+   "active": "#35504B",
+   "dark_active": "#A9C4BC",
+   "inactive": "#6B7B78",
+   "dark_inactive": "#A3B2AE"
+  }
+ }
+}

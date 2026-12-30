@@ -22,6 +22,8 @@ import { FURNITURE_WORDS } from "./words/furniture";
 import { SHOWROOM_WORDS } from "./words/showroom";
 // 266 Its two premium templates (Majd, Raya).
 import { SHOWROOM_PREMIUM_WORDS } from "./words/showroom-premium";
+// 310 The real estate company.
+import { REALTY_WORDS } from "./words/realty";
 // 289 Maarad, the clothes marketplace.
 import { MAARAD_WORDS } from "./words/maarad";
 // 289.15 The spin wheel's banner.
@@ -1692,6 +1694,7 @@ export const en = {
   ...FURNITURE_WORDS.en,
   ...SHOWROOM_WORDS.en,
   ...SHOWROOM_PREMIUM_WORDS.en,
+  ...REALTY_WORDS.en,
   // 289 Maarad, the clothes marketplace.
   ...MAARAD_WORDS.en,
   ...WHEEL_WORDS.en,
@@ -3586,6 +3589,7 @@ export const ar: Record<AppWord, string> = {
   ...FURNITURE_WORDS.ar,
   ...SHOWROOM_WORDS.ar,
   ...SHOWROOM_PREMIUM_WORDS.ar,
+  ...REALTY_WORDS.ar,
   // 289 Maarad, the clothes marketplace.
   ...MAARAD_WORDS.ar,
   ...WHEEL_WORDS.ar,
@@ -5475,6 +5479,7 @@ export const tr: Record<AppWord, string> = {
   ...FURNITURE_WORDS.tr,
   ...SHOWROOM_WORDS.tr,
   ...SHOWROOM_PREMIUM_WORDS.tr,
+  ...REALTY_WORDS.tr,
   // 289 Maarad, the clothes marketplace.
   ...MAARAD_WORDS.tr,
   ...WHEEL_WORDS.tr,

@@ -26,7 +26,7 @@ export function OfficeForm({ initial, people }: { initial: RealtySettings; peopl
     };
   const leads = (patch: Partial<typeof form.leads>) => set("leads")({ ...form.leads, ...patch });
   const visits = (patch: Partial<typeof form.viewings>) => set("viewings")({ ...form.viewings, ...patch });
-  const days = Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : lang, { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 0, 4 + i))));
+  const days = Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(lang === "ar" ? "ar-EG-u-nu-latn" : lang, { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 0, 4 + i))));
   return (
     <form
       noValidate

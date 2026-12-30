@@ -1,3 +1,4 @@
+import { getRealtyStore } from "../realty/store/get";
 import { syncClassSessions } from "../bookings/classes";
 import { bookingSetup } from "../bookings/setup";
 import { courseSetup } from "../courses/setup";
@@ -229,6 +230,25 @@ const REMOVERS: Record<SampleList, (deps: RemoveDeps, app: App) => Promise<Remov
     const samples = (await store.listShowroomVehicles(app.id)).filter((v) => v.sample);
     for (const v of samples) await store.deleteShowroomVehicle(app.id, v.id);
     return { removed: samples.length, assets: samples.flatMap((v) => v.photos) };
+  },
+  // 310 A sample project goes with its buildings, models and homes, and a sample property; the ones a client took stay, theirs.
+  async realty_projects(_, app) {
+    const realty = await getRealtyStore();
+    const [projects, units, models] = await Promise.all([realty.listProjects(app.id), realty.listUnits({ appId: app.id }), realty.listModels(app.id)]);
+    const assets: string[] = [];
+    let removed = 0;
+    for (const p of projects.filter((p) => p.sample && !units.some((u) => u.projectId === p.id && u.leadId !== null))) {
+      await realty.deleteProject(app.id, p.id);
+      const own = models.filter((m) => m.projectId === p.id);
+      assets.push(...p.photos, ...(p.picture ? [p.picture] : []), ...own.flatMap((m) => [...m.photos, ...(m.floorPlan ? [m.floorPlan] : []), ...(m.rooms ?? []).map((r) => r.picture)]));
+      removed += 1;
+    }
+    for (const u of units.filter((u) => u.sample && u.projectId === null && u.leadId === null)) {
+      if (!(await realty.deleteUnit(app.id, u.id))) continue;
+      assets.push(...u.photos, ...(u.rooms ?? []).map((r) => r.picture));
+      removed += 1;
+    }
+    return { removed, assets };
   },
 };
 

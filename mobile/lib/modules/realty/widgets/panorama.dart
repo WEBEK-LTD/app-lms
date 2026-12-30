@@ -152,7 +152,7 @@ class _PanoramaState extends State<Panorama>
 /// much they see from top to bottom ([fov]), in radians.
 @immutable
 class PanoramaView {
-  const PanoramaView({this.yaw = 0, this.pitch = 0, this.fov = 1.3});
+  const PanoramaView({this.yaw = 0, this.pitch = 0, this.fov = 1.55});
 
   final double yaw;
   final double pitch;

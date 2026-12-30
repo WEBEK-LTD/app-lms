@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/format/dates.dart';
-import '../../../core/format/money.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/palette.dart';
@@ -44,41 +43,44 @@ class RealtyMineScreen extends ConsumerWidget {
             actionLabel: l10n.realtyTabHome,
             onAction: () => context.go(RealtyPaths.home),
           ),
-        AsyncData(:final value?) => RefreshIndicator(
-          onRefresh: () => ref.refresh(realtyMineProvider.future),
-          child: ListView(
-            padding: EdgeInsets.fromLTRB(
-              20,
-              MediaQuery.paddingOf(context).top + 20,
-              20,
-              endRoom(context, 28),
-            ),
-            children: [
-              Text(
-                l10n.realtyTabMine,
-                style: TextStyle(
-                  fontSize: 32,
-                  fontWeight: FontWeight.w700,
-                  color: p.text,
-                ),
+        AsyncData(:final value?) => ClockVeil(
+          after: 8,
+          child: RefreshIndicator(
+            onRefresh: () => ref.refresh(realtyMineProvider.future),
+            child: ListView(
+              padding: EdgeInsets.fromLTRB(
+                20,
+                MediaQuery.paddingOf(context).top + 20,
+                20,
+                endRoom(context, 28),
               ),
-              const SizedBox(height: 16),
-              for (final (i, c) in value.contracts.indexed)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: RiseIn(
-                    order: i,
-                    child: _ContractCard(contract: c),
+              children: [
+                Text(
+                  l10n.realtyTabMine,
+                  style: TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.w700,
+                    color: p.text,
                   ),
                 ),
-              if (value.visits.isNotEmpty) ...[
-                RealtyHeading(
-                  l10n.realtyVisits,
-                  top: value.contracts.isEmpty ? 4 : 14,
-                ),
-                for (final v in value.visits) _VisitCard(visit: v),
+                const SizedBox(height: 16),
+                for (final (i, c) in value.contracts.indexed)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: RiseIn(
+                      order: i,
+                      child: _ContractCard(contract: c),
+                    ),
+                  ),
+                if (value.visits.isNotEmpty) ...[
+                  RealtyHeading(
+                    l10n.realtyVisits,
+                    top: value.contracts.isEmpty ? 4 : 14,
+                  ),
+                  for (final v in value.visits) _VisitCard(visit: v),
+                ],
               ],
-            ],
+            ),
           ),
         ),
         AsyncError(:final error) => ErrorView(
@@ -119,7 +121,7 @@ class _ContractCard extends ConsumerWidget {
                 style: TextStyle(fontSize: 15, color: p.textSecondary),
               ),
               Text(
-                c.unit,
+                contractHome(l10n, c),
                 style: TextStyle(
                   fontSize: 28,
                   height: 1.2,
@@ -134,7 +136,7 @@ class _ContractCard extends ConsumerWidget {
                   const SizedBox(height: 16),
                   Text(
                     l10n.realtyNextPayment(
-                      formatMoney(c.nextAmount!, currency),
+                      realtyMoney(l10n, c.nextAmount!, currency),
                       _day(c.nextOn!),
                     ),
                     style: TextStyle(
@@ -154,6 +156,10 @@ class _ContractCard extends ConsumerWidget {
     );
   }
 }
+
+/// "Home 701" for a project's; a property's own name.
+String contractHome(AppLocalizations l10n, RealtyContract c) =>
+    c.project == null ? c.unit : l10n.realtyUnit(c.unit);
 
 String _day(String iso) {
   final day = parseIsoDate(iso);
@@ -177,7 +183,7 @@ class PaidBar extends ConsumerWidget {
       children: [
         Text(label, style: TextStyle(fontSize: 14, color: p.textSecondary)),
         Text(
-          formatMoney(cents, currency),
+          realtyMoney(l10n, cents, currency),
           style: TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.w700,
@@ -201,7 +207,7 @@ class PaidBar extends ConsumerWidget {
               value: v,
               minHeight: 12,
               color: p.primary,
-              backgroundColor: p.primarySoft,
+              backgroundColor: p.accentSoft,
               semanticsLabel: l10n.realtyPaid,
               semanticsValue: '${(part * 100).round()}%',
             ),
@@ -287,7 +293,7 @@ class _VisitCard extends ConsumerWidget {
                   width: 66,
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   decoration: BoxDecoration(
-                    color: v.canCancel ? p.primarySoft : p.surfaceMuted,
+                    color: v.canCancel ? p.accentSoft : p.surfaceMuted,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Column(
@@ -298,16 +304,14 @@ class _VisitCard extends ConsumerWidget {
                           fontSize: 25,
                           height: 1.1,
                           fontWeight: FontWeight.w700,
-                          color: v.canCancel ? p.onPrimarySoft : p.text,
+                          color: v.canCancel ? p.primary : p.text,
                         ),
                       ),
                       Text(
                         shortMonth(v.at),
                         style: TextStyle(
                           fontSize: 14,
-                          color: v.canCancel
-                              ? p.onPrimarySoft
-                              : p.textSecondary,
+                          color: v.canCancel ? p.primary : p.textSecondary,
                         ),
                       ),
                     ],
@@ -422,7 +426,7 @@ class _RealtyContractScreenState extends ConsumerState<RealtyContractScreen> {
     final p = context.palette;
     final l10n = context.l10n;
     final config = ref.watch(realtyConfigProvider);
-    String money(int cents) => formatMoney(cents, config.currency);
+    String money(int cents) => realtyMoney(l10n, cents, config.currency);
     Widget line(String label, String value) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 9),
       child: Row(
@@ -468,7 +472,7 @@ class _RealtyContractScreenState extends ConsumerState<RealtyContractScreen> {
           style: TextStyle(fontSize: 16, color: p.textSecondary),
         ),
         Text(
-          [c.unit, c.project].nonNulls.join(' · '),
+          [contractHome(l10n, c), c.project].nonNulls.join(' · '),
           style: TextStyle(
             fontSize: 28,
             height: 1.25,
@@ -578,14 +582,21 @@ class _RealtyContractScreenState extends ConsumerState<RealtyContractScreen> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  value: _agree,
-                  onChanged: (v) => setState(() => _agree = v ?? false),
-                  title: Text(
-                    l10n.realtyAgree,
-                    style: TextStyle(fontSize: 16, height: 1.4, color: p.text),
+                Material(
+                  type: MaterialType.transparency,
+                  child: CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    value: _agree,
+                    onChanged: (v) => setState(() => _agree = v ?? false),
+                    title: Text(
+                      l10n.realtyAgree,
+                      style: TextStyle(
+                        fontSize: 16,
+                        height: 1.4,
+                        color: p.text,
+                      ),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 10),

@@ -667,6 +667,9 @@ enum ItemSource {
 
   /// 260 A car showroom's cars (each opens the car's page).
   showroomCars,
+
+  /// 310 A real estate company's projects (each opens the project's page).
+  realtyProjects,
 }
 
 /// An entry from a list source, for `item` actions.

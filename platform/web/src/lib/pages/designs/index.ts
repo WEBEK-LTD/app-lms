@@ -13,6 +13,8 @@ import { TRAVEL_DESIGNS } from "./travel";
 import { COMMUNITY_DESIGNS } from "./community";
 // 260 B The car showroom.
 import { SHOWROOM_DESIGNS } from "./showroom";
+// 310 The real estate company.
+import { REALTY_DESIGNS } from "./realty";
 import { DELIVERY_DESIGNS, FOOD_DESIGNS, MARKET_DESIGNS, RIDES_DESIGNS, TAXI_DESIGNS } from "./transport";
 import { RESTAURANT_DESIGNS, STORE_DESIGNS } from "./store";
 
@@ -81,6 +83,7 @@ export const DESIGNS: readonly Design[] = [
   ...TRAVEL_DESIGNS,
   ...COMMUNITY_DESIGNS,
   ...SHOWROOM_DESIGNS,
+  ...REALTY_DESIGNS,
 ]
   .map(withHeader)
   .map(withCompanyPages);

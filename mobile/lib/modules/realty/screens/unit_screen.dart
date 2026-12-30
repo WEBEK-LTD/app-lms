@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/api/models/models.dart';
-import '../../../core/format/money.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/services/external_links.dart';
 import '../../../core/theme/app_icons.dart';
@@ -67,136 +66,140 @@ class _Unit extends ConsumerWidget {
     return Column(
       children: [
         Expanded(
-          child: ListView(
-            padding: EdgeInsets.zero,
-            children: [
-              Stack(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 46),
-                    child: SizedBox(
-                      height: MediaQuery.sizeOf(context).height * 0.5,
-                      child: PhotoPager(photos: d.photos, seed: u.id),
+          child: ClockVeil(
+            after: MediaQuery.sizeOf(context).height * 0.4,
+            child: ListView(
+              padding: EdgeInsets.zero,
+              children: [
+                Stack(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 46),
+                      child: SizedBox(
+                        height: MediaQuery.sizeOf(context).height * 0.5,
+                        child: PhotoPager(photos: d.photos, seed: u.id),
+                      ),
                     ),
-                  ),
-                  PositionedDirectional(
-                    top: top + 12,
-                    start: 16,
-                    child: const GlassBack(),
-                  ),
-                  PositionedDirectional(
-                    top: top + 12,
-                    end: 16,
-                    child: HeartButton(unit: u),
-                  ),
-                  Positioned(
-                    left: 14,
-                    right: 14,
-                    bottom: 0,
-                    child: RiseIn(
-                      child: Frosted(
-                        strength: 0.9,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            if ((u.projectName ?? u.city) != null)
-                              Text(
-                                [u.projectName, u.city].nonNulls.join(' · '),
-                                style: TextStyle(
-                                  fontSize: 15.5,
-                                  color: p.textSecondary,
-                                ),
-                              ),
-                            Text(
-                              realtyUnitName(l10n, u),
-                              style: TextStyle(
-                                fontSize: 30,
-                                height: 1.18,
-                                fontWeight: FontWeight.w700,
-                                color: p.text,
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    price ?? realtyStatusLabel(l10n, u.status),
-                                    style: TextStyle(
-                                      fontSize: 21,
-                                      fontWeight: FontWeight.w700,
-                                      color: p.text,
-                                    ),
+                    PositionedDirectional(
+                      top: top + 12,
+                      start: 16,
+                      child: const GlassBack(),
+                    ),
+                    PositionedDirectional(
+                      top: top + 12,
+                      end: 16,
+                      child: HeartButton(unit: u),
+                    ),
+                    Positioned(
+                      left: 14,
+                      right: 14,
+                      bottom: 0,
+                      child: RiseIn(
+                        child: Frosted(
+                          strength: 0.9,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              if ((u.projectName ?? u.city) != null)
+                                Text(
+                                  [u.projectName, u.city].nonNulls.join(' · '),
+                                  style: TextStyle(
+                                    fontSize: 15.5,
+                                    color: p.textSecondary,
                                   ),
                                 ),
-                                if (u.forRent)
-                                  Text(
-                                    l10n.realtyForRent,
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      color: p.textSecondary,
+                              Text(
+                                realtyUnitName(l10n, u),
+                                style: TextStyle(
+                                  fontSize: 30,
+                                  height: 1.18,
+                                  fontWeight: FontWeight.w700,
+                                  color: p.text,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      price ??
+                                          realtyStatusLabel(l10n, u.status),
+                                      style: TextStyle(
+                                        fontSize: 21,
+                                        fontWeight: FontWeight.w700,
+                                        color: p.text,
+                                      ),
                                     ),
-                                  )
-                                else if (free)
-                                  _State(status: u.status),
-                              ],
-                            ),
-                          ],
+                                  ),
+                                  if (u.forRent)
+                                    Text(
+                                      l10n.realtyForRent,
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        color: p.textSecondary,
+                                      ),
+                                    )
+                                  else if (free)
+                                    _State(status: u.status),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                ],
-              ),
-              Padding(
-                padding: readablePadding(context, top: 20, bottom: 30),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _Facts(unit: u, config: config),
-                    if (d.rooms.isNotEmpty) ...[
-                      const SizedBox(height: 14),
-                      _TourCard(id: u.id, room: d.rooms.first),
-                    ],
-                    if (d.plan != null && u.price != null)
-                      PlanCard(
-                        plan: d.plan!,
-                        price: u.price!,
-                        currency: config.currency,
-                      ),
-                    if (d.description != null) ...[
-                      RealtyHeading(l10n.realtyAbout),
-                      Text(
-                        d.description!,
-                        style: TextStyle(
-                          fontSize: 16.5,
-                          height: 1.65,
-                          color: p.textBody,
-                        ),
-                      ),
-                    ],
-                    if (d.video != null) ...[
-                      const SizedBox(height: 18),
-                      VideoButton(url: d.video!),
-                    ],
-                    if (d.floorPlan != null) ...[
-                      RealtyHeading(l10n.realtyFloorPlan),
-                      _FloorPlan(url: d.floorPlan!),
-                    ],
-                    if (d.features.isNotEmpty) ...[
-                      RealtyHeading(l10n.realtyFeatures),
-                      FeatureList(d.features),
-                    ],
-                    const SizedBox(height: 30),
-                    PlaceCard(
-                      place: [d.address, u.city].nonNulls.join(' · '),
-                      lat: d.lat,
-                      lng: d.lng,
                     ),
                   ],
                 ),
-              ),
-            ],
+                Padding(
+                  padding: readablePadding(context, top: 20, bottom: 30),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _Facts(unit: u, config: config),
+                      if (d.rooms.isNotEmpty) ...[
+                        const SizedBox(height: 14),
+                        _TourCard(id: u.id, room: d.rooms.first),
+                      ],
+                      if (d.plan != null && u.price != null)
+                        PlanCard(
+                          plan: d.plan!,
+                          price: u.price!,
+                          currency: config.currency,
+                        ),
+                      if (d.description != null) ...[
+                        RealtyHeading(l10n.realtyAbout),
+                        Text(
+                          d.description!,
+                          style: TextStyle(
+                            fontSize: 16.5,
+                            height: 1.65,
+                            color: p.textBody,
+                          ),
+                        ),
+                      ],
+                      if (d.video != null) ...[
+                        const SizedBox(height: 18),
+                        VideoButton(url: d.video!),
+                      ],
+                      if (d.floorPlan != null) ...[
+                        RealtyHeading(l10n.realtyFloorPlan),
+                        _FloorPlan(url: d.floorPlan!),
+                      ],
+                      if (d.features.isNotEmpty) ...[
+                        RealtyHeading(l10n.realtyFeatures),
+                        FeatureList(d.features),
+                      ],
+                      const SizedBox(height: 30),
+                      PlaceCard(
+                        place: [d.address, u.city].nonNulls.join(' · '),
+                        lat: d.lat,
+                        lng: d.lng,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
         BottomActionBar(
@@ -218,8 +221,8 @@ class _Unit extends ConsumerWidget {
                   size: 56,
                   radius: 22,
                   bordered: false,
-                  background: p.primarySoft,
-                  foreground: p.onPrimarySoft,
+                  background: p.accentSoft,
+                  foreground: p.primary,
                   onPressed: () => _ask(context, ref),
                 ),
               ] else
@@ -443,7 +446,7 @@ class _PlanCardState extends State<PlanCard> {
       12 => l10n.realtyEvery12,
       _ => l10n.realtyEvery3,
     };
-    String money(int cents) => formatMoney(cents, widget.currency);
+    String money(int cents) => realtyMoney(l10n, cents, widget.currency);
     // From the office's own down payment up, in steps of five.
     final most = plan.downPercent >= 70 ? plan.downPercent : 70;
     final steps = (most - plan.downPercent + 4) ~/ 5;
@@ -474,13 +477,13 @@ class _PlanCardState extends State<PlanCard> {
                 style: TextStyle(fontSize: 16, color: p.textSecondary),
               ),
               const SizedBox(height: 18),
-              Row(
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: 12,
                 children: [
-                  Expanded(
-                    child: Text(
-                      l10n.realtyDown,
-                      style: TextStyle(fontSize: 16, color: p.text),
-                    ),
+                  Text(
+                    l10n.realtyDown,
+                    style: TextStyle(fontSize: 16, color: p.text),
                   ),
                   Text(
                     '${money(s.down)} · $_down%',
@@ -512,10 +515,11 @@ class _PlanCardState extends State<PlanCard> {
                     for (final y in {
                       for (var k = 1; k <= 4; k++) (plan.years * k / 4).ceil(),
                     })
-                      ChoiceChip(
-                        label: Text(l10n.realtyOverYears(y)),
+                      CalmChip(
+                        label: l10n.realtyOverYears(y),
                         selected: y == _years,
-                        onSelected: (_) => setState(() => _years = y),
+                        onCard: true,
+                        onTap: () => setState(() => _years = y),
                       ),
                   ],
                 ),

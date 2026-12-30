@@ -8,6 +8,7 @@ import { moveLead } from "@/lib/realty/leads";
 import { DEFAULT_REALTY_SETTINGS, EMPTY_PROJECT } from "@/lib/realty/settings";
 import { MemoryRealtyStore } from "@/lib/realty/store/memory";
 import { EMPTY_UNIT, planUnits } from "@/lib/realty/units";
+import { expectContract } from "./contract";
 
 /** 310.4 The hosted API of a real estate company's app: what anyone sees, and what is a person's own. */
 
@@ -20,7 +21,11 @@ describe("310 the real estate company's hosted API", () => {
   const settings = { ...DEFAULT_REALTY_SETTINGS, currency: "EGP" as const, name: "أبراج", timeZone: "Africa/Cairo", leads: { ...DEFAULT_REALTY_SETTINGS.leads, agents: ["agent"] }, viewings: { ...DEFAULT_REALTY_SETTINGS.viewings, atOnce: 1 } };
   const call = async (method: string, path: string, user: HostedUser | null = null, body: unknown = null, now = NOW): Promise<{ status: number; body: any }> => {
     const url = new URL(path, "http://x");
-    return (await api.handle({ method, path: url.pathname.slice(1).split("/"), query: url.searchParams, body, user, now, lang: "ar" })) as never;
+    const answer = (await api.handle({ method, path: url.pathname.slice(1).split("/"), query: url.searchParams, body, user, now, lang: "ar" })) as { status: number; body?: unknown };
+    // As the app's contract says it (docs/api/openapi.yaml).
+    const route = url.pathname.replace(/^\/realty\/(project|unit)s\/\d+$/, "/realty/$1s/{$1_id}").replace(/saved\/\d+$/, "saved/{unit_id}").replace(/(viewing|contract)s\/\d+/, "$1s/{$1_id}");
+    expectContract(method, route, answer);
+    return answer as never;
   };
   const get = async (path: string, user: HostedUser | null = null) => (await call("GET", path, user)).body;
 

@@ -3,6 +3,9 @@ import { makeTravelSamples } from "../travel/samples";
 import { saveTravelPhoto } from "../demo/travel";
 // 260 B A car showroom's samples.
 import { makeShowroomSamples, saveShowroomPhoto } from "../showroom/samples";
+// 310 A real estate company's samples.
+import { makeRealtySamples, saveRealtyPhoto } from "../realty/samples";
+import { getRealtyStore } from "../realty/store/get";
 // 289 Maarad's boutiques and their pieces.
 import { isMaarad, makeMaaradSamples, saveMaaradLogo } from "./maarad";
 import { addDays, localToUtc, utcToLocal } from "../bookings/time";
@@ -125,6 +128,8 @@ const SEEDERS: Record<SampleList, (s: Seeding) => Promise<boolean>> = {
   flights: (s) => seedTravel(s, "flights"),
   // 260 B The showroom's sample cars (lib/showroom/samples.ts), with its settings' rental examples where it has none.
   showroom_cars: seedShowroom,
+  // 310 The real estate company's projects and properties (lib/realty/samples.ts).
+  realty_projects: seedRealty,
 };
 
 async function seedShowroom(s: Seeding): Promise<boolean> {
@@ -135,6 +140,18 @@ async function seedShowroom(s: Seeding): Promise<boolean> {
     lang: s.lang,
     sample: true,
     photo: (name) => saveShowroomPhoto(s.deps, { clientId: s.app.clientId, appId: s.app.id }, name, "product_image"),
+  });
+  return made > 0;
+}
+
+async function seedRealty(s: Seeding): Promise<boolean> {
+  const made = await makeRealtySamples({
+    realty: await getRealtyStore(),
+    app: s.app,
+    now: s.deps.now,
+    lang: s.lang,
+    sample: true,
+    photo: (name) => saveRealtyPhoto(s.deps, { clientId: s.app.clientId, appId: s.app.id }, name, "product_image"),
   });
   return made > 0;
 }

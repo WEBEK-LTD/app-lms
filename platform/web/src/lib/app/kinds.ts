@@ -1107,13 +1107,25 @@ export const ENGINES: Record<AppType, EngineInfo> = {
       },
     },
     pages: {
-      source: "posts",
+      // 310 The company's projects (each opens its page), its screens (mobile/lib/modules/realty) and its tabs: the search, the homes kept and the person's own visits and contract.
+      source: "realty_projects",
       read: null,
       blocks: [],
-      screens: ["account", "settings", "notifications"],
-      aliases: {},
-      tabs: [],
-      home: [],
+      screens: ["realty_home", "realty_search", "realty_saved", "my_realty", "messages", "account", "settings", "notifications"],
+      aliases: { courses: "realty_home", search: "realty_search", favorites: "realty_saved", orders: "my_realty" },
+      tabs: [tab("search", "Search", "search", "realty_search"), tab("saved", "Saved", "favorite", "realty_saved"), tab("mine", "My home", "key", "my_realty")],
+      home: [
+        {
+          id: "projects",
+          type: "items",
+          visibility: "everyone",
+          title: "Our projects",
+          source: "realty_projects",
+          layout: "list",
+          see_all: { type: "screen", screen: "realty_home" },
+          query: newest(10),
+        },
+      ],
     },
     categories: { play: "House & Home", appStore: "Lifestyle" },
     words: {
@@ -1657,7 +1669,8 @@ const MAIN_SCREENS: Readonly<Record<string, ScreenName>> = {
   community: "community_feed",
   // 260 The showroom's cars.
   car_showroom: "showroom_cars",
-  realty: "account",
+  // 310 The company's projects and homes.
+  realty: "realty_home",
   rides: "ride",
   taxi: "ride",
   school: "school",

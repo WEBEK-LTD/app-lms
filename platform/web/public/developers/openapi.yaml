@@ -372,6 +372,20 @@ tags:
       app (or at the showroom). The showroom's answers come as
       `showroom_update` pushes. Messages with the showroom use the chat
       (`/chat`).
+  - name: Realty
+    x-building: true
+    description: |
+      Real estate company apps, on Yallapp's hosted API. The
+      company enters its projects (their buildings, models and homes) and the
+      properties it sells or rents one by one in the dashboard. People see
+      them, look around a home's rooms, search, save homes, ask about one and
+      book a visit in the office's hours; whoever asks or books becomes a
+      client the company's team follows up. A home put on hold, reserved or
+      sold says so without its price. A contract the office sends is read and
+      agreed to in the app by the client's name, then shows what is paid and
+      what is due next; nothing is paid in the app. The office's answers come
+      as `realty_update` pushes. Messages with the office use the chat
+      (`/chat`). Amounts are in hundredths of the office's currency.
   - name: Rides
     description: |
       Ride hailing, on Yallapp's hosted API. The rider sets the
@@ -9545,6 +9559,327 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
 
+  /realty/home:
+    get:
+      tags: [Realty]
+      operationId: getRealtyHome
+      summary: The company's projects and properties
+      security: []
+      description: |
+        Published projects, up to 12 free properties by themselves, and what the
+        search offers.
+      responses:
+        '200':
+          description: Home
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RealtyHome'
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /realty/projects/{project_id}:
+    get:
+      tags: [Realty]
+      operationId: getRealtyProject
+      summary: One project, with every home of its buildings
+      security: []
+      parameters:
+        - { name: project_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: The project
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RealtyProjectDetail'
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /realty/units/{unit_id}:
+    get:
+      tags: [Realty]
+      operationId: getRealtyUnit
+      summary: One home
+      security: []
+      parameters:
+        - { name: unit_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: The home
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RealtyUnitDetail'
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /realty/search:
+    get:
+      tags: [Realty]
+      operationId: searchRealty
+      summary: Search the free homes
+      security: []
+      description: |
+        Words are found in any spelling, in the name, number, kind, project and place.
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - { name: q, in: query, schema: { type: string, maxLength: 80 } }
+        - { name: purpose, in: query, schema: { type: string, enum: [sale, rent] } }
+        - { name: type, in: query, schema: { type: string } }
+        - { name: city, in: query, schema: { type: string } }
+        - { name: project_id, in: query, schema: { type: integer } }
+        - { name: min_cents, in: query, schema: { type: integer } }
+        - { name: max_cents, in: query, schema: { type: integer } }
+        - { name: bedrooms, in: query, schema: { type: integer, description: At least. } }
+        - { name: area_min, in: query, schema: { type: integer } }
+        - { name: sort, in: query, schema: { type: string, enum: [new, price_low, price_high, area] } }
+      responses:
+        '200':
+          description: Homes
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Page'
+                  - type: object
+                    required: [items]
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: '#/components/schemas/RealtyUnit' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /realty/slots:
+    get:
+      tags: [Realty]
+      operationId: listRealtySlots
+      summary: The days and times a visit can be booked
+      security: []
+      description: |
+        No days when the office takes no visits in the app. Times are the office's.
+      responses:
+        '200':
+          description: Days
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [minutes, days]
+                properties:
+                  minutes: { type: integer }
+                  days:
+                    type: array
+                    items:
+                      type: object
+                      required: [date, slots]
+                      properties:
+                        date: { type: string, format: date }
+                        slots:
+                          type: array
+                          items:
+                            type: object
+                            required: [time, at, free]
+                            properties:
+                              time: { type: string, example: '10:00' }
+                              at: { type: string, format: date-time }
+                              free: { type: boolean }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /me/realty:
+    get:
+      tags: [Realty]
+      operationId: getMyRealty
+      summary: The person's visits and contracts
+      description: |
+        Contracts the office sent or that are signed; a draft is never here.
+      responses:
+        '200':
+          description: Theirs
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [viewings, contracts]
+                properties:
+                  viewings:
+                    type: array
+                    items: { $ref: '#/components/schemas/RealtyVisit' }
+                  contracts:
+                    type: array
+                    items: { $ref: '#/components/schemas/RealtyContract' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /me/realty/saved:
+    get:
+      tags: [Realty]
+      operationId: listRealtySaved
+      summary: The person's saved homes
+      description: |
+        Homes no longer shown are left out.
+      responses:
+        '200':
+          description: Saved homes
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/RealtyUnit' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /me/realty/saved/{unit_id}:
+    put:
+      tags: [Realty]
+      operationId: saveRealtyUnit
+      summary: Save a home
+      parameters:
+        - { name: unit_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '204': { description: Saved }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    delete:
+      tags: [Realty]
+      operationId: unsaveRealtyUnit
+      summary: Stop saving a home
+      parameters:
+        - { name: unit_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '204': { description: No longer saved }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /me/realty/questions:
+    post:
+      tags: [Realty]
+      operationId: askRealty
+      summary: Ask the office about a home, a project or itself
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message: { type: string, maxLength: 2000 }
+                unit_id: { type: [integer, 'null'] }
+                project_id: { type: [integer, 'null'] }
+      responses:
+        '201':
+          description: Sent
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok: { type: boolean }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /me/realty/viewings:
+    post:
+      tags: [Realty]
+      operationId: bookRealtyVisit
+      summary: Book a visit
+      description: |
+        `requested` until the office confirms it (`realty_update` push). `409`:
+        `slot_unavailable` (not a slot of that day), `slot_taken` (taken
+        meanwhile), `too_many` (5 waiting already).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [date, time]
+              properties:
+                date: { type: string, format: date }
+                time: { type: string, example: '10:00' }
+                unit_id: { type: [integer, 'null'] }
+                project_id: { type: [integer, 'null'] }
+                note: { type: [string, 'null'], maxLength: 1000 }
+      responses:
+        '201':
+          description: The visit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RealtyVisit'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /me/realty/viewings/{viewing_id}/cancel:
+    post:
+      tags: [Realty]
+      operationId: cancelRealtyVisit
+      summary: Cancel a visit
+      description: |
+        Before it starts. `409 not_cancellable` otherwise.
+      parameters:
+        - { name: viewing_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: The cancelled visit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RealtyVisit'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /me/realty/contracts/{contract_id}/sign:
+    post:
+      tags: [Realty]
+      operationId: signRealtyContract
+      summary: Agree to a contract
+      description: |
+        `409 not_available` when the office changed it meanwhile. Signed already:
+        answered as it is.
+      parameters:
+        - { name: contract_id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [agree, name]
+              properties:
+                agree: { type: boolean, const: true }
+                name: { type: string, minLength: 3, maxLength: 120, description: "The person's full name, kept with the contract." }
+      responses:
+        '200':
+          description: The contract
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RealtyContract'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
   /rides/estimate:
     post:
       tags: [Rides]
@@ -13870,7 +14205,7 @@ components:
       description: >-
         The type of the app asking (its build config's `app_type`). Default pages are built
         for it. Unknown values are ignored.
-      schema: { type: string, enum: [lms, store, booking, real_estate, news, events, donations, delivery, food, rides, school, travel, car_showroom] }
+      schema: { type: string, enum: [lms, store, booking, real_estate, news, events, donations, delivery, food, rides, school, travel, car_showroom, realty] }
     ConversationId:
       name: conversation_id
       in: path
@@ -15008,6 +15343,7 @@ components:
         rides: { $ref: '#/components/schemas/RidesConfig' }
         school: { $ref: '#/components/schemas/SchoolConfig' }
         travel: { $ref: '#/components/schemas/TravelConfig' }
+        realty: { $ref: '#/components/schemas/RealtyConfig', description: 'Present for real estate company apps.' }
         showroom: { $ref: '#/components/schemas/ShowroomConfig', description: 'Present for car showroom apps.' }
         community: { type: object, description: "Present (empty for now) for Community apps: the app's own community is the Community API under this app, https://yallapp.com.tr/api/app/{app_id}/community/v1; a customer gets its token with POST /auth/app there." }
         taxi:
@@ -16440,7 +16776,7 @@ components:
         body: { type: string }
         type:
           type: string
-          enum: [new_lesson, announcement, enrolled, qna_answer, article, event, campaign_update, appointment_confirmed, appointment_reminder, class_soon, event_soon, membership_ending, cart_left, study_reminder, order_update, shipment_update, courier_job, food_order_update, restaurant_order, market_order_update, vendor_order, complaint_update, club_renewal, ride_update, ride_offer, new_course, teacher_course, teacher_question, school_absence, school_homework, school_grade, school_announcement, school_fee, live_class_soon, assignment_graded, school_exam, school_behaviour, school_bus, school_library, school_checkin, school_staff, school_leave, school_report, school_report_shared, school_slip, school_excuse, uni_registration, uni_seat, uni_results, uni_advisee, travel_update, travel_alert, showroom_update, group_update]
+          enum: [new_lesson, announcement, enrolled, qna_answer, article, event, campaign_update, appointment_confirmed, appointment_reminder, class_soon, event_soon, membership_ending, cart_left, study_reminder, order_update, shipment_update, courier_job, food_order_update, restaurant_order, market_order_update, vendor_order, complaint_update, club_renewal, ride_update, ride_offer, new_course, teacher_course, teacher_question, school_absence, school_homework, school_grade, school_announcement, school_fee, live_class_soon, assignment_graded, school_exam, school_behaviour, school_bus, school_library, school_checkin, school_staff, school_leave, school_report, school_report_shared, school_slip, school_excuse, uni_registration, uni_seat, uni_results, uni_advisee, travel_update, travel_alert, showroom_update, realty_update, group_update]
           description: >-
             Automatic notifications on Yallapp's hosted API have their own types:
             `appointment_confirmed` and `appointment_reminder` (with `appointment_id`), `class_soon`,
@@ -16550,6 +16886,8 @@ components:
         rental_id: { type: [integer, 'null'], description: "For showroom_update about a rental, the rental to open. Missing otherwise." }
         test_drive_id: { type: [integer, 'null'], description: "For showroom_update about a test drive. Missing otherwise." }
         sell_request_id: { type: [integer, 'null'], description: "For showroom_update about a car offered. Missing otherwise." }
+        viewing_id: { type: [integer, 'null'], description: "For realty_update about a visit. Missing otherwise." }
+        contract_id: { type: [integer, 'null'], description: "For realty_update about a contract, the contract to open. Missing otherwise." }
         inquiry_id: { type: [integer, 'null'], description: "For showroom_update about an inquiry. Missing otherwise." }
         group_id: { type: [integer, 'null'], description: "For group_update, the group (`GET /store/groups/{group_id}`). Missing otherwise." }
         group_event: { type: [string, 'null'], enum: [ordered, out_of_stock, unavailable, failed, ended, cancelled, null], description: "For group_update, what happened. Missing otherwise." }
@@ -19196,7 +19534,7 @@ components:
         show_tabs: { type: boolean, default: true, description: "The app's bottom tabs under the page, when it is one of them." }
         screen:
           type: string
-          enum: [courses, my_courses, search, favorites, messages, account, settings, notifications, cart, orders, services, appointments, articles, bookmarks, classes, memberships, events, tickets, campaigns, my_donations, send_parcel, shipments, courier, restaurants, food_orders, club, ride, my_rides, driver, teachers, school, explore, stays, flights, trips, saved, price_alerts, product, edit_profile, devices, change_password, chat_conversation, shipment, restaurant_menu, food_order, food_cart, market_vendor, market_list, market_checkout, market_orders, market_order, market_wallet, market_complain, market_complaint, ride_follow, course, bundle, lesson, quiz, assignment, live, question, learning_paths, learning_path, leaderboard, course_notes, lesson_discussion, teacher_profile, teach_apply, certificates, quiz_results, live_classes, achievements, downloads, parent, parent_slips, parent_excuses, parent_excuse_new, parent_pickup, school_checkin, school_timetable, school_homework, school_grades, school_attendance, school_fees, school_news, school_report_card, school_messages, school_bus, school_library, school_library_loans, school_library_book, school_calendar, school_exams, school_behaviour, school_reports, uni_registration, uni_timetable, uni_results, uni_transcript, uni_plan, travel_hotel, hotel_results, hotel_map, hotel_rooms, hotel_checkout, flight_results, flight_fares, price_calendar, seat_map, flight_extras, trip_bundle, trip_checkout, travel_trip, boarding_pass, manage_booking, review_stay, showroom_cars, showroom_rent, showroom_sell, showroom_saved, my_showroom, showroom_car, showroom_test_drive, showroom_rental]
+          enum: [courses, my_courses, search, favorites, messages, account, settings, notifications, cart, orders, services, appointments, articles, bookmarks, classes, memberships, events, tickets, campaigns, my_donations, send_parcel, shipments, courier, restaurants, food_orders, club, ride, my_rides, driver, teachers, school, explore, stays, flights, trips, saved, price_alerts, product, edit_profile, devices, change_password, chat_conversation, shipment, restaurant_menu, food_order, food_cart, market_vendor, market_list, market_checkout, market_orders, market_order, market_wallet, market_complain, market_complaint, ride_follow, course, bundle, lesson, quiz, assignment, live, question, learning_paths, learning_path, leaderboard, course_notes, lesson_discussion, teacher_profile, teach_apply, certificates, quiz_results, live_classes, achievements, downloads, parent, parent_slips, parent_excuses, parent_excuse_new, parent_pickup, school_checkin, school_timetable, school_homework, school_grades, school_attendance, school_fees, school_news, school_report_card, school_messages, school_bus, school_library, school_library_loans, school_library_book, school_calendar, school_exams, school_behaviour, school_reports, uni_registration, uni_timetable, uni_results, uni_transcript, uni_plan, travel_hotel, hotel_results, hotel_map, hotel_rooms, hotel_checkout, flight_results, flight_fares, price_calendar, seat_map, flight_extras, trip_bundle, trip_checkout, travel_trip, boarding_pass, manage_booking, review_stay, showroom_cars, showroom_rent, showroom_sell, showroom_saved, my_showroom, showroom_car, showroom_test_drive, showroom_rental, realty_home, realty_search, realty_saved, my_realty, realty_project, realty_unit, realty_tour, realty_visit, realty_compare, realty_contract]
           description: |
             After the screens a tab or a button opens come those opened
             from them, which show one thing (`shipment`, `restaurant_menu`,
@@ -20428,7 +20766,7 @@ components:
         screen:
           type: [string, 'null']
           description: For `screen`, a built-in screen.
-          enum: [courses, my_courses, search, favorites, messages, account, settings, notifications, cart, orders, services, appointments, articles, bookmarks, classes, memberships, events, tickets, campaigns, my_donations, send_parcel, shipments, courier, restaurants, food_orders, restaurant, market, market_orders, vendor, complaints, wallet, club, ride, my_rides, driver, teachers, teacher, school, classroom, explore, stays, flights, trips, saved, price_alerts, showroom_cars, showroom_rent, showroom_sell, showroom_saved, my_showroom, null]
+          enum: [courses, my_courses, search, favorites, messages, account, settings, notifications, cart, orders, services, appointments, articles, bookmarks, classes, memberships, events, tickets, campaigns, my_donations, send_parcel, shipments, courier, restaurants, food_orders, restaurant, market, market_orders, vendor, complaints, wallet, club, ride, my_rides, driver, teachers, teacher, school, classroom, explore, stays, flights, trips, saved, price_alerts, showroom_cars, showroom_rent, showroom_sell, showroom_saved, my_showroom, null, realty_home, realty_search, realty_saved, my_realty]
         category_id:
           type: [string, 'null']
           description: |
@@ -20500,7 +20838,7 @@ components:
     ItemSource:
       type: string
       description: Where a list comes from. `courses` needs an LMS; `products` needs WooCommerce or a hosted store; `services` needs a bookings plugin or hosted bookings; `listings` is hosted only; `articles` are a News & blog app's articles (posts on WordPress), opened in the app, while `posts` open on the website; `events` are an Events & tickets app's upcoming events (hosted only); `campaigns` are a Charity & donations app's campaigns (hosted only); `delivery_services` are a delivery company's services, each opening the send screen with it chosen (hosted only); `restaurants` are a food app's restaurants, each opening its menu (hosted only); `vehicle_types` are a ride app's vehicle types, each opening the ride screen with it chosen (hosted only); `school_news` is a school's news to the whole school, newest first, each opening the school's news (hosted only); `bundles` are an academy's course bundles, each opening the bundle's page (courses managed in Yallapp).
-      enum: [courses, products, services, posts, listings, articles, events, campaigns, delivery_services, restaurants, vendors, market_products, vehicle_types, school_news, bundles, hotels, showroom_cars]
+      enum: [courses, products, services, posts, listings, articles, events, campaigns, delivery_services, restaurants, vendors, market_products, vehicle_types, school_news, bundles, hotels, showroom_cars, realty_projects]
 
     Item:
       type: object
@@ -25599,6 +25937,254 @@ components:
           items: { $ref: '#/components/schemas/UniHeldSection' }
         can_decide: { type: boolean }
 
+    RealtyConfig:
+      description: "The real estate company (`Config.realty`)."
+      type: object
+      required: [currency, area_unit, name, address, city, phone, whatsapp, email, time_zone, viewings]
+      properties:
+        currency: { type: string, pattern: '^[A-Z]{3}$' }
+        area_unit: { type: string, enum: [m2, ft2] }
+        name: { type: [string, 'null'] }
+        address: { type: [string, 'null'] }
+        city: { type: [string, 'null'] }
+        phone: { type: [string, 'null'] }
+        whatsapp: { type: [string, 'null'] }
+        email: { type: [string, 'null'] }
+        time_zone: { type: string }
+        viewings:
+          type: [object, 'null']
+          description: Null when visits aren't booked in the app.
+          required: [minutes, days_ahead]
+          properties:
+            minutes: { type: integer }
+            days_ahead: { type: integer }
+    RealtyRange:
+      type: object
+      required: [min, max]
+      properties:
+        min: { type: number }
+        max: { type: number }
+    RealtyPlan:
+      description: A down payment, then equal instalments; no interest is added.
+      type: object
+      required: [down_percent, years, every_months]
+      properties:
+        down_percent: { type: integer }
+        years: { type: integer }
+        every_months: { type: integer, enum: [1, 3, 6, 12] }
+    RealtyRoom:
+      description: A room seen all around.
+      type: object
+      required: [name, picture]
+      properties:
+        name: { type: string }
+        picture: { type: string, format: uri, description: Twice as wide as it is high. }
+    RealtyProject:
+      type: object
+      required: [id, name, city, cover, handover, plan, price_from_cents, area, bedrooms, units_total, units_available]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        city: { type: [string, 'null'] }
+        cover: { type: [string, 'null'], format: uri }
+        handover: { type: [string, 'null'], pattern: '^\d{4}-\d{2}$', description: The month; null when it is ready. }
+        plan:
+          oneOf:
+            - $ref: '#/components/schemas/RealtyPlan'
+            - type: 'null'
+        price_from_cents: { type: [integer, 'null'] }
+        area:
+          oneOf:
+            - $ref: '#/components/schemas/RealtyRange'
+            - type: 'null'
+        bedrooms:
+          oneOf:
+            - $ref: '#/components/schemas/RealtyRange'
+            - type: 'null'
+        units_total: { type: integer }
+        units_available: { type: integer }
+    RealtyProjectDetail:
+      allOf:
+        - $ref: '#/components/schemas/RealtyProject'
+        - type: object
+          required: [address, lat, lng, description, features, photos, video, picture, buildings, models, units]
+          properties:
+            address: { type: [string, 'null'] }
+            lat: { type: [number, 'null'] }
+            lng: { type: [number, 'null'] }
+            description: { type: [string, 'null'] }
+            features: { type: array, items: { type: string } }
+            photos: { type: array, items: { type: string, format: uri } }
+            video: { type: [string, 'null'] }
+            picture:
+              type: [object, 'null']
+              description: The building whose storeys are tapped, and where they stand on it in percent.
+              required: [url, top, bottom, left, right]
+              properties:
+                url: { type: string, format: uri }
+                top: { type: number }
+                bottom: { type: number }
+                left: { type: number }
+                right: { type: number }
+            buildings:
+              type: array
+              items:
+                type: object
+                required: [id, name, floors]
+                properties:
+                  id: { type: integer }
+                  name: { type: string }
+                  floors: { type: integer }
+            models:
+              type: array
+              items:
+                type: object
+                required: [id, name, area, bedrooms, bathrooms, description, photos, floor_plan, rooms]
+                properties:
+                  id: { type: integer }
+                  name: { type: string }
+                  area: { type: [number, 'null'] }
+                  bedrooms: { type: [integer, 'null'] }
+                  bathrooms: { type: [integer, 'null'] }
+                  description: { type: [string, 'null'] }
+                  photos: { type: array, items: { type: string, format: uri } }
+                  floor_plan: { type: [string, 'null'], format: uri }
+                  rooms: { type: array, items: { $ref: '#/components/schemas/RealtyRoom' } }
+            units:
+              type: array
+              items:
+                type: object
+                required: [id, code, building_id, model_id, floor, status, price_cents, purpose, area, bedrooms, bathrooms]
+                properties:
+                  id: { type: integer }
+                  code: { type: string }
+                  building_id: { type: [integer, 'null'] }
+                  model_id: { type: [integer, 'null'] }
+                  floor: { type: [integer, 'null'] }
+                  status: { type: string, enum: [available, reserved, sold] }
+                  price_cents: { type: [integer, 'null'], description: Only of a free home. }
+                  purpose: { type: string, enum: [sale, rent] }
+                  area: { type: [number, 'null'] }
+                  bedrooms: { type: [integer, 'null'] }
+                  bathrooms: { type: [integer, 'null'] }
+    RealtyUnit:
+      description: A home of a project, or a property by itself.
+      type: object
+      required: [id, code, title, type, purpose, status, price_cents, area, bedrooms, bathrooms, floor, city, cover, project, has_tour, saved]
+      properties:
+        id: { type: integer }
+        code: { type: string }
+        title: { type: [string, 'null'] }
+        type: { type: [string, 'null'] }
+        purpose: { type: string, enum: [sale, rent] }
+        status: { type: string, enum: [available, reserved, sold] }
+        price_cents: { type: [integer, 'null'], description: "Only of a free home; a rent's by the month." }
+        area: { type: [number, 'null'] }
+        bedrooms: { type: [integer, 'null'] }
+        bathrooms: { type: [integer, 'null'] }
+        floor: { type: [integer, 'null'] }
+        city: { type: [string, 'null'] }
+        cover: { type: [string, 'null'], format: uri }
+        project:
+          type: [object, 'null']
+          required: [id, name]
+          properties:
+            id: { type: integer }
+            name: { type: string }
+        has_tour: { type: boolean }
+        saved: { type: boolean }
+    RealtyUnitDetail:
+      allOf:
+        - $ref: '#/components/schemas/RealtyUnit'
+        - type: object
+          required: [model, description, features, photos, floor_plan, rooms, video, address, lat, lng, handover, plan]
+          properties:
+            model: { type: [string, 'null'] }
+            description: { type: [string, 'null'] }
+            features: { type: array, items: { type: string } }
+            photos: { type: array, items: { type: string, format: uri } }
+            floor_plan: { type: [string, 'null'], format: uri }
+            rooms: { type: array, items: { $ref: '#/components/schemas/RealtyRoom' } }
+            video: { type: [string, 'null'] }
+            address: { type: [string, 'null'] }
+            lat: { type: [number, 'null'] }
+            lng: { type: [number, 'null'] }
+            handover: { type: [string, 'null'] }
+            plan:
+              oneOf:
+                - $ref: '#/components/schemas/RealtyPlan'
+                - type: 'null'
+    RealtyHome:
+      type: object
+      required: [projects, properties, filters]
+      properties:
+        projects: { type: array, items: { $ref: '#/components/schemas/RealtyProject' } }
+        properties: { type: array, items: { $ref: '#/components/schemas/RealtyUnit' } }
+        filters:
+          type: object
+          description: Only what there is to find.
+          required: [purposes, types, cities, price, bedrooms]
+          properties:
+            purposes: { type: array, items: { type: string, enum: [sale, rent] } }
+            types: { type: array, items: { type: string } }
+            cities: { type: array, items: { type: string } }
+            price:
+              type: [object, 'null']
+              required: [min_cents, max_cents]
+              properties:
+                min_cents: { type: integer }
+                max_cents: { type: integer }
+            bedrooms: { type: integer }
+    RealtyVisit:
+      type: object
+      required: [id, unit_id, project_id, what, at, status, note, can_cancel]
+      properties:
+        id: { type: integer }
+        unit_id: { type: [integer, 'null'] }
+        project_id: { type: [integer, 'null'] }
+        what: { type: string }
+        at: { type: string, format: date-time }
+        status: { type: string, enum: [requested, confirmed, done, missed, cancelled] }
+        note: { type: [string, 'null'] }
+        can_cancel: { type: boolean }
+    RealtyContract:
+      description: "What was agreed, as it was then."
+      type: object
+      required: [id, number, status, unit_id, unit, project, place, area, client_name, price_cents, terms, signed_at, signed_name, paid_cents, left_cents, late, next, payments]
+      properties:
+        id: { type: integer }
+        number: { type: string, example: C-0007 }
+        status: { type: string, enum: [sent, signed] }
+        unit_id: { type: [integer, 'null'] }
+        unit: { type: string }
+        project: { type: [string, 'null'] }
+        place: { type: [string, 'null'] }
+        area: { type: [number, 'null'] }
+        client_name: { type: string }
+        price_cents: { type: integer }
+        terms: { type: [string, 'null'] }
+        signed_at: { type: [string, 'null'], format: date-time }
+        signed_name: { type: [string, 'null'] }
+        paid_cents: { type: integer }
+        left_cents: { type: integer }
+        late: { type: integer, description: Payments past their day. }
+        next:
+          type: [object, 'null']
+          required: [due_on, amount_cents]
+          properties:
+            due_on: { type: string, format: date }
+            amount_cents: { type: integer }
+        payments:
+          type: array
+          items:
+            type: object
+            required: [seq, due_on, amount_cents, paid, late]
+            properties:
+              seq: { type: integer, description: 0 is the down payment. }
+              due_on: { type: string, format: date }
+              amount_cents: { type: integer }
+              paid: { type: boolean }
+              late: { type: boolean }
     ShowroomConfig:
       type: object
       description: |

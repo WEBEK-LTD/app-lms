@@ -63,62 +63,65 @@ class _RealtySavedScreenState extends ConsumerState<RealtySavedScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          RefreshIndicator(
-            onRefresh: () => ref.refresh(realtySavedProvider.future),
-            child: ListView(
-              padding: EdgeInsets.fromLTRB(
-                20,
-                MediaQuery.paddingOf(context).top + 20,
-                20,
-                endRoom(context, chosen == null ? 24 : 110),
-              ),
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        l10n.tabSaved,
-                        style: TextStyle(
-                          fontSize: 32,
-                          fontWeight: FontWeight.w700,
-                          color: p.text,
-                        ),
-                      ),
-                    ),
-                    if (units.length > 1)
-                      CalmChip(
-                        label: chosen == null
-                            ? l10n.realtyCompare
-                            : l10n.cancel,
-                        selected: false,
-                        onTap: () => setState(
-                          () => _chosen = chosen == null ? [] : null,
-                        ),
-                      ),
-                  ],
+          ClockVeil(
+            after: 8,
+            child: RefreshIndicator(
+              onRefresh: () => ref.refresh(realtySavedProvider.future),
+              child: ListView(
+                padding: EdgeInsets.fromLTRB(
+                  20,
+                  MediaQuery.paddingOf(context).top + 20,
+                  20,
+                  endRoom(context, chosen == null ? 24 : 110),
                 ),
-                if (chosen != null)
-                  Text(
-                    l10n.realtyCompareText,
-                    style: TextStyle(fontSize: 16, color: p.textSecondary),
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l10n.tabSaved,
+                          style: TextStyle(
+                            fontSize: 32,
+                            fontWeight: FontWeight.w700,
+                            color: p.text,
+                          ),
+                        ),
+                      ),
+                      if (units.length > 1)
+                        CalmChip(
+                          label: chosen == null
+                              ? l10n.realtyCompare
+                              : l10n.cancel,
+                          selected: false,
+                          onTap: () => setState(
+                            () => _chosen = chosen == null ? [] : null,
+                          ),
+                        ),
+                    ],
                   ),
-                const SizedBox(height: 16),
-                for (final u in units)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: UnitCard(
-                      unit: u,
-                      selected: chosen?.contains(u.id),
-                      onTap: chosen == null
-                          ? null
-                          : () => setState(() {
-                              if (!chosen.remove(u.id) && chosen.length < 3) {
-                                chosen.add(u.id);
-                              }
-                            }),
+                  if (chosen != null)
+                    Text(
+                      l10n.realtyCompareText,
+                      style: TextStyle(fontSize: 16, color: p.textSecondary),
                     ),
-                  ),
-              ],
+                  const SizedBox(height: 16),
+                  for (final u in units)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: UnitCard(
+                        unit: u,
+                        selected: chosen?.contains(u.id),
+                        onTap: chosen == null
+                            ? null
+                            : () => setState(() {
+                                if (!chosen.remove(u.id) && chosen.length < 3) {
+                                  chosen.add(u.id);
+                                }
+                              }),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
           if (chosen != null)

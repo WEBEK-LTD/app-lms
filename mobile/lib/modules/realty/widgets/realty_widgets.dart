@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/api/api_exception.dart';
@@ -79,6 +80,40 @@ String realtyFloorText(AppLocalizations l10n, int floor) =>
 String realtyUnitName(AppLocalizations l10n, RealtyUnit unit) =>
     unit.title ?? l10n.realtyUnit(unit.code);
 
+/// The names of money as homes are priced in Arabic: "5,400,000 جنيه".
+const _arabicMoney = {
+  'EGP': 'جنيه',
+  'SAR': 'ريال',
+  'QAR': 'ريال',
+  'OMR': 'ريال',
+  'AED': 'درهم',
+  'MAD': 'درهم',
+  'KWD': 'دينار',
+  'BHD': 'دينار',
+  'JOD': 'دينار',
+  'IQD': 'دينار',
+  'LYD': 'دينار',
+  'USD': 'دولار',
+  'EUR': 'يورو',
+  'TRY': 'ليرة',
+};
+
+/// A home's price or payment: "E£5,400,000", and in Arabic by the money's
+/// name, as people say it.
+String realtyMoney(AppLocalizations l10n, int cents, String currency) {
+  final name = _arabicMoney[currency.toUpperCase()];
+  if (!l10n.localeName.startsWith('ar') || name == null) {
+    return formatMoney(cents, currency);
+  }
+  final digits = cents % 100 == 0 ? 0 : currencyDigits(currency);
+  final number = NumberFormat.decimalPatternDigits(
+    locale: 'en_US',
+    decimalDigits: digits,
+  ).format(cents / 100);
+  // The number stays before its name inside a sentence of either direction.
+  return '\u2067$number $name\u2069';
+}
+
 /// "EGP 5,400,000", or "Ask for the price"; nothing for a home that is taken.
 String? realtyPrice(
   AppLocalizations l10n,
@@ -86,7 +121,7 @@ String? realtyPrice(
   RealtyStatus status,
   int? cents,
 ) => cents != null
-    ? formatMoney(cents, config.currency)
+    ? realtyMoney(l10n, cents, config.currency)
     : status == RealtyStatus.available
     ? l10n.realtyAskPrice
     : null;
@@ -508,11 +543,15 @@ class CalmChip extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.onCard = false,
   });
 
   final String label;
   final bool selected;
   final VoidCallback? onTap;
+
+  /// Inside a white card, so not white itself.
+  final bool onCard;
 
   @override
   Widget build(BuildContext context) {
@@ -521,7 +560,11 @@ class CalmChip extends StatelessWidget {
       button: true,
       selected: selected,
       child: Material(
-        color: selected ? p.primary : p.surface,
+        color: selected
+            ? p.primary
+            : onCard
+            ? p.background
+            : p.surface,
         borderRadius: BorderRadius.circular(realtyChip),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -529,18 +572,21 @@ class CalmChip extends StatelessWidget {
           child: Container(
             constraints: const BoxConstraints(minHeight: 44, minWidth: 52),
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-            alignment: Alignment.center,
-            child: Text(
-              label,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 15.5,
-                fontWeight: FontWeight.w700,
-                color: selected
-                    ? p.onPrimary
-                    : onTap == null
-                    ? p.textTertiary
-                    : p.text,
+            child: Center(
+              widthFactor: 1,
+              heightFactor: 1,
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 15.5,
+                  fontWeight: FontWeight.w700,
+                  color: selected
+                      ? p.onPrimary
+                      : onTap == null
+                      ? p.textTertiary
+                      : p.text,
+                ),
               ),
             ),
           ),
@@ -548,6 +594,56 @@ class CalmChip extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The phone's clock and battery kept readable once a photo has scrolled
+/// away and words pass under them.
+class ClockVeil extends StatefulWidget {
+  const ClockVeil({super.key, required this.child, this.after = 200});
+
+  final Widget child;
+
+  /// How far down it appears.
+  final double after;
+
+  @override
+  State<ClockVeil> createState() => _ClockVeilState();
+}
+
+class _ClockVeilState extends State<ClockVeil> {
+  bool _on = false;
+
+  @override
+  Widget build(BuildContext context) =>
+      NotificationListener<ScrollUpdateNotification>(
+        onNotification: (n) {
+          final on =
+              n.metrics.axis == Axis.vertical &&
+              n.metrics.pixels > widget.after;
+          if (n.metrics.axis == Axis.vertical && on != _on) {
+            setState(() => _on = on);
+          }
+          return false;
+        },
+        child: Stack(
+          children: [
+            Positioned.fill(child: widget.child),
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: MediaQuery.paddingOf(context).top,
+              child: IgnorePointer(
+                child: AnimatedOpacity(
+                  duration: const Duration(milliseconds: 220),
+                  opacity: _on ? 1 : 0,
+                  child: ColoredBox(color: context.palette.background),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
 }
 
 /// A row of chips that scrolls past the screen's sides.
@@ -586,6 +682,7 @@ Future<void> askOffice(
   }
   final sent = await showModalBottomSheet<bool>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: context.palette.background,
@@ -773,7 +870,7 @@ class CalmButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     return Material(
-      color: p.primarySoft,
+      color: p.accentSoft,
       borderRadius: BorderRadius.circular(24),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -786,7 +883,7 @@ class CalmButton extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (icon != null) ...[
-                AppIcon(icon!, size: 20, color: p.onPrimarySoft),
+                AppIcon(icon!, size: 20, color: p.primary),
                 const SizedBox(width: 8),
               ],
               Flexible(
@@ -795,7 +892,7 @@ class CalmButton extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 15.5,
                     fontWeight: FontWeight.w700,
-                    color: p.onPrimarySoft,
+                    color: p.primary,
                   ),
                 ),
               ),

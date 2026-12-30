@@ -14,6 +14,7 @@ import '../../../core/web/web_page_screen.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../travel/travel_paths.dart';
 import '../../car_showroom/showroom_paths.dart';
+import '../../realty/realty_paths.dart';
 import '../../../core/l10n/language.dart';
 import '../account/choice_sheet.dart';
 import '../account/sign_out.dart';
@@ -421,6 +422,8 @@ String? itemLocation(ItemRef item, AppType appType) {
     (ItemSource.hotels, AppType.travel) => TravelPaths.hotel(id),
     // 260 A car opens on its page.
     (ItemSource.showroomCars, AppType.carShowroom) => ShowroomPaths.car(id),
+    // 310 A real estate project opens on its page.
+    (ItemSource.realtyProjects, AppType.realty) => RealtyPaths.project(id),
     _ => null,
   };
 }
@@ -442,6 +445,7 @@ String? searchLocation(
   (ItemSource.events, AppType.events) => Paths.eventsFiltered(focus: true),
   (ItemSource.hotels, AppType.travel) => TravelPaths.hotels,
   (ItemSource.showroomCars, AppType.carShowroom) => ShowroomPaths.cars,
+  (ItemSource.realtyProjects, AppType.realty) => RealtyPaths.search,
   _ => null,
 };
 

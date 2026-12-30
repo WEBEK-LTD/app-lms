@@ -29,6 +29,7 @@ const LMS = ["lms"] as const;
 const SCHOOL = ["school"] as const;
 const TRAVEL = ["travel"] as const;
 const SHOWROOM = ["car_showroom"] as const;
+const REALTY = ["realty"] as const;
 
 export const INNER_SCREENS: readonly InnerScreen[] = [
   // Every app's account.
@@ -121,6 +122,13 @@ export const INNER_SCREENS: readonly InnerScreen[] = [
   { id: "showroom_car", path: "/showroom/car/:id", types: SHOWROOM, title: null },
   { id: "showroom_test_drive", path: "/showroom/car/:id/test-drive", types: SHOWROOM, title: null },
   { id: "showroom_rental", path: "/showroom/car/:id/rent", types: SHOWROOM, title: null },
+  // 310 A real estate company: a project, a home, its rooms all around, booking a visit, homes side by side and a contract (each screen's top is its own).
+  { id: "realty_project", path: "/realty/project/:id", types: REALTY, title: null },
+  { id: "realty_unit", path: "/realty/home/:id", types: REALTY, title: null },
+  { id: "realty_tour", path: "/realty/home/:id/tour", types: REALTY, title: null },
+  { id: "realty_visit", path: "/realty/visit", types: REALTY, title: null },
+  { id: "realty_compare", path: "/realty/compare", types: REALTY, title: null },
+  { id: "realty_contract", path: "/realty/contract/:id", types: REALTY, title: null },
 ];
 
 export const INNER_SCREEN_IDS = INNER_SCREENS.map((s) => s.id);
@@ -167,6 +175,12 @@ const NAMES: Record<string, { en: string; ar: string; tr: string }> = {
   showroom_car: t("A car's page", "صفحة سيارة", "Bir aracın sayfası"),
   showroom_test_drive: t("Booking a test drive", "حجز تجربة قيادة", "Test sürüşü randevusu"),
   showroom_rental: t("Renting a car", "استئجار سيارة", "Araç kiralama"),
+  realty_project: t("A project's page", "صفحة مشروع", "Bir projenin sayfası"),
+  realty_unit: t("A home's page", "صفحة وحدة", "Bir evin sayfası"),
+  realty_tour: t("Inside a home (360°)", "داخل الوحدة (360°)", "Evin içi (360°)"),
+  realty_visit: t("Booking a visit", "حجز معاينة", "Ziyaret randevusu"),
+  realty_compare: t("Comparing homes", "مقارنة الوحدات", "Evleri karşılaştırma"),
+  realty_contract: t("A contract", "عقد", "Sözleşme"),
 };
 
 /** A screen's name in the editor and in messages (English), or in Arabic or Turkish. */

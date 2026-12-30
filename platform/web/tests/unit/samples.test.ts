@@ -63,6 +63,8 @@ const EXPECTED: Record<SampleList, [number, number]> = {
   flights: [295, 320],
   // 260 B The showroom's eleven cars: nine for sale (new, used, two classics) and two for rent.
   showroom_cars: [11, 11],
+  // 310 Two projects (a tower and six villas) and three properties by themselves.
+  realty_projects: [5, 5],
 };
 
 /** The lists 110.2's samples fill: all but the school demo's own. */
@@ -137,7 +139,7 @@ describe("110.2 seeding sample entries", () => {
     const { store, client, deps } = await world();
     const seen = new Set<SampleList>();
     // 235 A community's sample posts are the community engine's, not these lists.
-    for (const kind of KINDS.filter((k) => k.engine !== "community" && k.engine !== "realty")) {
+    for (const kind of KINDS.filter((k) => k.engine !== "community")) {
       const app = await hostedApp(store, client.id, kind);
       const lists = await seedSamples(deps, app.id);
       expect(lists, kind.id).toEqual(GENERIC(sampleListsOf(app)));

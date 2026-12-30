@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/models/models.dart';
 import '../../../core/data/paged_controller.dart';
-import '../../../core/format/money.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/palette.dart';
@@ -40,6 +39,7 @@ class _RealtySearchScreenState extends ConsumerState<RealtySearchScreen> {
   Future<void> _filter(RealtyFilters filters) async {
     final next = await showModalBottomSheet<RealtyQuery>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: context.palette.background,
@@ -196,9 +196,11 @@ class _RealtySearchScreenState extends ConsumerState<RealtySearchScreen> {
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
         sliver: wide
             ? SliverGrid.builder(
-                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                   maxCrossAxisExtent: 380,
-                  mainAxisExtent: 430,
+                  // The picture, and the words as large as the phone writes them.
+                  mainAxisExtent:
+                      240 + MediaQuery.textScalerOf(context).scale(210),
                   mainAxisSpacing: 16,
                   crossAxisSpacing: 16,
                 ),
@@ -323,7 +325,7 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
           if (prices.isNotEmpty)
             choices<int>(l10n.realtyBudget, _q.maxPrice, [
               for (final c in prices)
-                (c, l10n.realtyUpTo(formatMoney(c, currency))),
+                (c, l10n.realtyUpTo(realtyMoney(l10n, c, currency))),
             ], (v) => _q = _q.copyWith(maxPrice: () => v)),
           if (f.bedrooms > 1)
             choices<int>(l10n.realtyBedroomsLabel, _q.bedrooms, [

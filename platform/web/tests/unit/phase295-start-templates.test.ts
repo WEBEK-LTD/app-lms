@@ -47,7 +47,8 @@ const every = shelves.flatMap((s) => s.templates);
 
 describe("the templates the page shows", () => {
   it("are every template for a whole app that any account may take, each once", () => {
-    const whole = TEMPLATES.filter((t) => t.project && !t.sites).map((t) => t.id);
+    // 310 The real estate company's waits until its kind is finished.
+    const whole = TEMPLATES.filter((t) => t.project && !t.sites && t.id !== "realty_nasma").map((t) => t.id);
     const shown = every.map((t) => t.id);
     expect(new Set(shown).size).toBe(shown.length);
     // All but the premium academy's first template: its demo's look A draws the same home, with the newer headers.

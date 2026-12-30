@@ -80,6 +80,8 @@ const TAB_WORDS: Record<string, SectionWord> = {
   Pieces: "gcPieces",
   // 295.7 A car showroom's cars.
   Cars: "srCars",
+  // 310 A real estate company's own tab.
+  "My home": "rnTabMine",
 };
 
 /** The word over a screen and its icon; a screen that is all its own (the search, the club, the ride map) has none. */

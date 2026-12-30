@@ -272,14 +272,14 @@ class _Booked extends StatelessWidget {
                         width: 84,
                         height: 84,
                         decoration: BoxDecoration(
-                          color: p.primarySoft,
+                          color: p.accentSoft,
                           shape: BoxShape.circle,
                         ),
                         child: Center(
                           child: AppIcon(
                             AppIcons.check,
                             size: 42,
-                            color: p.onPrimarySoft,
+                            color: p.primary,
                           ),
                         ),
                       ),

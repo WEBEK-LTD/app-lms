@@ -1,0 +1,5982 @@
+{
+ "ar": {
+  "app_name": "مساكن",
+  "config": {
+   "currency": "EGP",
+   "area_unit": "m2",
+   "name": "مساكن",
+   "address": null,
+   "city": "القاهرة",
+   "phone": "+447700900100",
+   "whatsapp": "+447700900100",
+   "email": null,
+   "time_zone": "Africa/Cairo",
+   "viewings": {
+    "minutes": 60,
+    "days_ahead": 21
+   }
+  },
+  "home": {
+   "projects": [
+    {
+     "id": 15,
+     "name": "برج الروضة",
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/tower.jpg",
+     "handover": "2028-05",
+     "plan": {
+      "down_percent": 10,
+      "years": 8,
+      "every_months": 3
+     },
+     "price_from_cents": 559440000,
+     "area": {
+      "min": 148,
+      "max": 215
+     },
+     "bedrooms": {
+      "min": 2,
+      "max": 3
+     },
+     "units_total": 22,
+     "units_available": 16
+    },
+    {
+     "id": 1,
+     "name": "فلل الواحة",
+     "city": "الشيخ زايد",
+     "cover": "https://demo.yallapp.test/realty-photos/villa.jpg",
+     "handover": null,
+     "plan": {
+      "down_percent": 20,
+      "years": 5,
+      "every_months": 3
+     },
+     "price_from_cents": 1858200000,
+     "area": {
+      "min": 380,
+      "max": 380
+     },
+     "bedrooms": {
+      "min": 5,
+      "max": 5
+     },
+     "units_total": 6,
+     "units_available": 4
+    }
+   ],
+   "properties": [
+    {
+     "id": 43,
+     "code": "R-101",
+     "title": "شقة مضيئة بجوار المتنزّه",
+     "type": "شقة",
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 511000000,
+     "area": 160,
+     "bedrooms": 3,
+     "bathrooms": 2,
+     "floor": 4,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/hall.jpg",
+     "project": null,
+     "has_tour": false,
+     "saved": false
+    },
+    {
+     "id": 42,
+     "code": "R-102",
+     "title": "بيت مفروش للإيجار",
+     "type": "شقة",
+     "purpose": "rent",
+     "status": "available",
+     "price_cents": 3330000,
+     "area": 130,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 6,
+     "city": "المعادي",
+     "cover": "https://demo.yallapp.test/realty-photos/dining-wide.jpg",
+     "project": null,
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 41,
+     "code": "R-103",
+     "title": "بيت بتراس على الحديقة",
+     "type": "بنتهاوس",
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 1290000000,
+     "area": 260,
+     "bedrooms": 4,
+     "bathrooms": 3,
+     "floor": 9,
+     "city": "الشيخ زايد",
+     "cover": "https://demo.yallapp.test/realty-photos/balcony.jpg",
+     "project": null,
+     "has_tour": true,
+     "saved": false
+    }
+   ],
+   "filters": {
+    "purposes": [
+     "sale",
+     "rent"
+    ],
+    "types": [
+     "شقة",
+     "بنتهاوس"
+    ],
+    "cities": [
+     "القاهرة الجديدة",
+     "الشيخ زايد",
+     "المعادي"
+    ],
+    "price": {
+     "min_cents": 3330000,
+     "max_cents": 1858200000
+    },
+    "bedrooms": 5
+   }
+  },
+  "projects": {
+   "1": {
+    "id": 1,
+    "name": "فلل الواحة",
+    "city": "الشيخ زايد",
+    "cover": "https://demo.yallapp.test/realty-photos/villa.jpg",
+    "handover": null,
+    "plan": {
+     "down_percent": 20,
+     "years": 5,
+     "every_months": 3
+    },
+    "price_from_cents": 1858200000,
+    "area": {
+     "min": 380,
+     "max": 380
+    },
+    "bedrooms": {
+     "min": 5,
+     "max": 5
+    },
+    "units_total": 6,
+    "units_available": 4,
+    "address": "البوابة الغربية",
+    "lat": null,
+    "lng": null,
+    "description": "ست فلل بين نخيل قديم، لكل منها مسبح وحديقة، جاهزة للسكن.",
+    "features": [
+     "مسبح خاص",
+     "حديقة",
+     "موقفان للسيارات",
+     "غرفة ضيوف"
+    ],
+    "photos": [
+     "https://demo.yallapp.test/realty-photos/villa.jpg",
+     "https://demo.yallapp.test/realty-photos/villa-front.jpg"
+    ],
+    "video": null,
+    "picture": null,
+    "buildings": [
+     {
+      "id": 3,
+      "name": "فيلا 1",
+      "floors": 1
+     },
+     {
+      "id": 4,
+      "name": "فيلا 2",
+      "floors": 1
+     },
+     {
+      "id": 5,
+      "name": "فيلا 3",
+      "floors": 1
+     },
+     {
+      "id": 6,
+      "name": "فيلا 4",
+      "floors": 1
+     },
+     {
+      "id": 7,
+      "name": "فيلا 5",
+      "floors": 1
+     },
+     {
+      "id": 8,
+      "name": "فيلا 6",
+      "floors": 1
+     }
+    ],
+    "models": [
+     {
+      "id": 2,
+      "name": "V",
+      "area": 380,
+      "bedrooms": 5,
+      "bathrooms": 5,
+      "description": "خمس غرف نوم في دورين، والصالة مفتوحة على المسبح.",
+      "photos": [
+       "https://demo.yallapp.test/realty-photos/villa.jpg",
+       "https://demo.yallapp.test/realty-photos/villa-front.jpg",
+       "https://demo.yallapp.test/realty-photos/hall.jpg",
+       "https://demo.yallapp.test/realty-photos/bedroom.jpg"
+      ],
+      "floor_plan": null,
+      "rooms": [
+       {
+        "name": "غرفة المعيشة",
+        "picture": "https://demo.yallapp.test/realty-photos/360-living.jpg"
+       },
+       {
+        "name": "السفرة",
+        "picture": "https://demo.yallapp.test/realty-photos/360-dining.jpg"
+       },
+       {
+        "name": "المطبخ",
+        "picture": "https://demo.yallapp.test/realty-photos/360-kitchen.jpg"
+       },
+       {
+        "name": "غرفة النوم الرئيسية",
+        "picture": "https://demo.yallapp.test/realty-photos/360-bedroom.jpg"
+       }
+      ]
+     }
+    ],
+    "units": [
+     {
+      "id": 9,
+      "code": "V1",
+      "building_id": 3,
+      "model_id": 2,
+      "floor": null,
+      "status": "available",
+      "price_cents": 1858200000,
+      "purpose": "sale",
+      "area": 380,
+      "bedrooms": 5,
+      "bathrooms": 5
+     },
+     {
+      "id": 10,
+      "code": "V2",
+      "building_id": 4,
+      "model_id": 2,
+      "floor": null,
+      "status": "reserved",
+      "price_cents": null,
+      "purpose": "sale",
+      "area": 380,
+      "bedrooms": 5,
+      "bathrooms": 5
+     },
+     {
+      "id": 11,
+      "code": "V3",
+      "building_id": 5,
+      "model_id": 2,
+      "floor": null,
+      "status": "available",
+      "price_cents": 1858200000,
+      "purpose": "sale",
+      "area": 380,
+      "bedrooms": 5,
+      "bathrooms": 5
+     },
+     {
+      "id": 12,
+      "code": "V4",
+      "building_id": 6,
+      "model_id": 2,
+      "floor": null,
+      "status": "available",
+      "price_cents": 1858200000,
+      "purpose": "sale",
+      "area": 380,
+      "bedrooms": 5,
+      "bathrooms": 5
+     },
+     {
+      "id": 13,
+      "code": "V5",
+      "building_id": 7,
+      "model_id": 2,
+      "floor": null,
+      "status": "reserved",
+      "price_cents": null,
+      "purpose": "sale",
+      "area": 380,
+      "bedrooms": 5,
+      "bathrooms": 5
+     },
+     {
+      "id": 14,
+      "code": "V6",
+      "building_id": 8,
+      "model_id": 2,
+      "floor": null,
+      "status": "available",
+      "price_cents": 1858200000,
+      "purpose": "sale",
+      "area": 380,
+      "bedrooms": 5,
+      "bathrooms": 5
+     }
+    ]
+   },
+   "15": {
+    "id": 15,
+    "name": "برج الروضة",
+    "city": "القاهرة الجديدة",
+    "cover": "https://demo.yallapp.test/realty-photos/tower.jpg",
+    "handover": "2028-05",
+    "plan": {
+     "down_percent": 10,
+     "years": 8,
+     "every_months": 3
+    },
+    "price_from_cents": 559440000,
+    "area": {
+     "min": 148,
+     "max": 215
+    },
+    "bedrooms": {
+     "min": 2,
+     "max": 3
+    },
+    "units_total": 22,
+    "units_available": 16,
+    "address": "شارع الحديقة، أمام المتنزّه",
+    "lat": null,
+    "lng": null,
+    "description": "أحد عشر دوراً تطل على حديقة ومسبح، وشرفات تحيط بكل بيت، وضوء النهار يدخل من الجهات الأربع. بيتان فقط في كل دور.",
+    "features": [
+     "مسبح",
+     "حديقة",
+     "موقف سيارات تحت الأرض",
+     "حراسة ليلاً ونهاراً",
+     "صالة رياضية"
+    ],
+    "photos": [
+     "https://demo.yallapp.test/realty-photos/tower.jpg",
+     "https://demo.yallapp.test/realty-photos/compound.jpg",
+     "https://demo.yallapp.test/realty-photos/balcony.jpg"
+    ],
+    "video": null,
+    "picture": {
+     "url": "https://demo.yallapp.test/realty-photos/storeys.jpg",
+     "top": 19.2,
+     "bottom": 73.6,
+     "left": 20,
+     "right": 78
+    },
+    "buildings": [
+     {
+      "id": 18,
+      "name": "برج الروضة",
+      "floors": 11
+     }
+    ],
+    "models": [
+     {
+      "id": 16,
+      "name": "A",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "description": "ثلاث غرف نوم حول صالة واحدة طويلة واجهتها زجاج، والمطبخ إلى جانبها.",
+      "photos": [
+       "https://demo.yallapp.test/realty-photos/living.jpg",
+       "https://demo.yallapp.test/realty-photos/dining.jpg",
+       "https://demo.yallapp.test/realty-photos/kitchen.jpg",
+       "https://demo.yallapp.test/realty-photos/bedroom.jpg",
+       "https://demo.yallapp.test/realty-photos/bath.jpg"
+      ],
+      "floor_plan": "https://demo.yallapp.test/realty-photos/plan.jpg",
+      "rooms": [
+       {
+        "name": "غرفة المعيشة",
+        "picture": "https://demo.yallapp.test/realty-photos/360-living.jpg"
+       },
+       {
+        "name": "السفرة",
+        "picture": "https://demo.yallapp.test/realty-photos/360-dining.jpg"
+       },
+       {
+        "name": "المطبخ",
+        "picture": "https://demo.yallapp.test/realty-photos/360-kitchen.jpg"
+       },
+       {
+        "name": "غرفة النوم الرئيسية",
+        "picture": "https://demo.yallapp.test/realty-photos/360-bedroom.jpg"
+       },
+       {
+        "name": "غرفة النوم الثانية",
+        "picture": "https://demo.yallapp.test/realty-photos/360-guest-room.jpg"
+       }
+      ]
+     },
+     {
+      "id": 17,
+      "name": "B",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "description": "غرفتا نوم وصالة مفتوحة، تناسب الأسرة الصغيرة.",
+      "photos": [
+       "https://demo.yallapp.test/realty-photos/sitting.jpg",
+       "https://demo.yallapp.test/realty-photos/dining-wide.jpg",
+       "https://demo.yallapp.test/realty-photos/guest-room.jpg"
+      ],
+      "floor_plan": null,
+      "rooms": [
+       {
+        "name": "غرفة المعيشة",
+        "picture": "https://demo.yallapp.test/realty-photos/360-living.jpg"
+       },
+       {
+        "name": "غرفة النوم الثانية",
+        "picture": "https://demo.yallapp.test/realty-photos/360-guest-room.jpg"
+       }
+      ]
+     }
+    ],
+    "units": [
+     {
+      "id": 39,
+      "code": "1101",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 11,
+      "status": "available",
+      "price_cents": 934605000,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 40,
+      "code": "1102",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 11,
+      "status": "reserved",
+      "price_cents": null,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 37,
+      "code": "1001",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 10,
+      "status": "available",
+      "price_cents": 922414500,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 38,
+      "code": "1002",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 10,
+      "status": "available",
+      "price_cents": 634964400,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 35,
+      "code": "901",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 9,
+      "status": "available",
+      "price_cents": 910224000,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 36,
+      "code": "902",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 9,
+      "status": "reserved",
+      "price_cents": null,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 33,
+      "code": "801",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 8,
+      "status": "reserved",
+      "price_cents": null,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 34,
+      "code": "802",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 8,
+      "status": "available",
+      "price_cents": 618181200,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 31,
+      "code": "701",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 7,
+      "status": "available",
+      "price_cents": 885843000,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 32,
+      "code": "702",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 7,
+      "status": "available",
+      "price_cents": 609789600,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 29,
+      "code": "601",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 6,
+      "status": "available",
+      "price_cents": 873652500,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 30,
+      "code": "602",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 6,
+      "status": "available",
+      "price_cents": 601398000,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 27,
+      "code": "501",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 5,
+      "status": "reserved",
+      "price_cents": null,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 28,
+      "code": "502",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 5,
+      "status": "available",
+      "price_cents": 593006400,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 25,
+      "code": "401",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 4,
+      "status": "available",
+      "price_cents": 849271500,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 26,
+      "code": "402",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 4,
+      "status": "reserved",
+      "price_cents": null,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 23,
+      "code": "301",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 3,
+      "status": "reserved",
+      "price_cents": null,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 24,
+      "code": "302",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 3,
+      "status": "available",
+      "price_cents": 576223200,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 21,
+      "code": "201",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 2,
+      "status": "available",
+      "price_cents": 824890500,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 22,
+      "code": "202",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 2,
+      "status": "available",
+      "price_cents": 567831600,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 19,
+      "code": "101",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 1,
+      "status": "available",
+      "price_cents": 812700000,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 20,
+      "code": "102",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 1,
+      "status": "available",
+      "price_cents": 559440000,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     }
+    ]
+   }
+  },
+  "units": {
+   "9": {
+    "id": 9,
+    "code": "V1",
+    "title": null,
+    "type": null,
+    "purpose": "sale",
+    "status": "available",
+    "price_cents": 1858200000,
+    "area": 380,
+    "bedrooms": 5,
+    "bathrooms": 5,
+    "floor": null,
+    "city": "الشيخ زايد",
+    "cover": "https://demo.yallapp.test/realty-photos/villa.jpg",
+    "project": {
+     "id": 1,
+     "name": "فلل الواحة"
+    },
+    "has_tour": true,
+    "saved": false,
+    "model": "V",
+    "description": "خمس غرف نوم في دورين، والصالة مفتوحة على المسبح.",
+    "features": [
+     "مسبح خاص",
+     "حديقة",
+     "موقفان للسيارات",
+     "غرفة ضيوف"
+    ],
+    "photos": [
+     "https://demo.yallapp.test/realty-photos/villa.jpg",
+     "https://demo.yallapp.test/realty-photos/villa-front.jpg",
+     "https://demo.yallapp.test/realty-photos/hall.jpg",
+     "https://demo.yallapp.test/realty-photos/bedroom.jpg"
+    ],
+    "floor_plan": null,
+    "rooms": [
+     {
+      "name": "غرفة المعيشة",
+      "picture": "https://demo.yallapp.test/realty-photos/360-living.jpg"
+     },
+     {
+      "name": "السفرة",
+      "picture": "https://demo.yallapp.test/realty-photos/360-dining.jpg"
+     },
+     {
+      "name": "المطبخ",
+      "picture": "https://demo.yallapp.test/realty-photos/360-kitchen.jpg"
+     },
+     {
+      "name": "غرفة النوم الرئيسية",
+      "picture": "https://demo.yallapp.test/realty-photos/360-bedroom.jpg"
+     }
+    ],
+    "video": null,
+    "address": "البوابة الغربية",
+    "lat": null,
+    "lng": null,
+    "handover": null,
+    "plan": {
+     "down_percent": 20,
+     "years": 5,
+     "every_months": 3
+    }
+   },
+   "31": {
+    "id": 31,
+    "code": "701",
+    "title": null,
+    "type": null,
+    "purpose": "sale",
+    "status": "available",
+    "price_cents": 885843000,
+    "area": 215,
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "floor": 7,
+    "city": "القاهرة الجديدة",
+    "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+    "project": {
+     "id": 15,
+     "name": "برج الروضة"
+    },
+    "has_tour": true,
+    "saved": false,
+    "model": "A",
+    "description": "ثلاث غرف نوم حول صالة واحدة طويلة واجهتها زجاج، والمطبخ إلى جانبها.",
+    "features": [
+     "مسبح",
+     "حديقة",
+     "موقف سيارات تحت الأرض",
+     "حراسة ليلاً ونهاراً",
+     "صالة رياضية"
+    ],
+    "photos": [
+     "https://demo.yallapp.test/realty-photos/living.jpg",
+     "https://demo.yallapp.test/realty-photos/dining.jpg",
+     "https://demo.yallapp.test/realty-photos/kitchen.jpg",
+     "https://demo.yallapp.test/realty-photos/bedroom.jpg",
+     "https://demo.yallapp.test/realty-photos/bath.jpg"
+    ],
+    "floor_plan": "https://demo.yallapp.test/realty-photos/plan.jpg",
+    "rooms": [
+     {
+      "name": "غرفة المعيشة",
+      "picture": "https://demo.yallapp.test/realty-photos/360-living.jpg"
+     },
+     {
+      "name": "السفرة",
+      "picture": "https://demo.yallapp.test/realty-photos/360-dining.jpg"
+     },
+     {
+      "name": "المطبخ",
+      "picture": "https://demo.yallapp.test/realty-photos/360-kitchen.jpg"
+     },
+     {
+      "name": "غرفة النوم الرئيسية",
+      "picture": "https://demo.yallapp.test/realty-photos/360-bedroom.jpg"
+     },
+     {
+      "name": "غرفة النوم الثانية",
+      "picture": "https://demo.yallapp.test/realty-photos/360-guest-room.jpg"
+     }
+    ],
+    "video": null,
+    "address": "شارع الحديقة، أمام المتنزّه",
+    "lat": null,
+    "lng": null,
+    "handover": "2028-05",
+    "plan": {
+     "down_percent": 10,
+     "years": 8,
+     "every_months": 3
+    }
+   },
+   "32": {
+    "id": 32,
+    "code": "702",
+    "title": null,
+    "type": null,
+    "purpose": "sale",
+    "status": "available",
+    "price_cents": 609789600,
+    "area": 148,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floor": 7,
+    "city": "القاهرة الجديدة",
+    "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+    "project": {
+     "id": 15,
+     "name": "برج الروضة"
+    },
+    "has_tour": true,
+    "saved": false,
+    "model": "B",
+    "description": "غرفتا نوم وصالة مفتوحة، تناسب الأسرة الصغيرة.",
+    "features": [
+     "مسبح",
+     "حديقة",
+     "موقف سيارات تحت الأرض",
+     "حراسة ليلاً ونهاراً",
+     "صالة رياضية"
+    ],
+    "photos": [
+     "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "https://demo.yallapp.test/realty-photos/dining-wide.jpg",
+     "https://demo.yallapp.test/realty-photos/guest-room.jpg"
+    ],
+    "floor_plan": null,
+    "rooms": [
+     {
+      "name": "غرفة المعيشة",
+      "picture": "https://demo.yallapp.test/realty-photos/360-living.jpg"
+     },
+     {
+      "name": "غرفة النوم الثانية",
+      "picture": "https://demo.yallapp.test/realty-photos/360-guest-room.jpg"
+     }
+    ],
+    "video": null,
+    "address": "شارع الحديقة، أمام المتنزّه",
+    "lat": null,
+    "lng": null,
+    "handover": "2028-05",
+    "plan": {
+     "down_percent": 10,
+     "years": 8,
+     "every_months": 3
+    }
+   },
+   "41": {
+    "id": 41,
+    "code": "R-103",
+    "title": "بيت بتراس على الحديقة",
+    "type": "بنتهاوس",
+    "purpose": "sale",
+    "status": "available",
+    "price_cents": 1290000000,
+    "area": 260,
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "floor": 9,
+    "city": "الشيخ زايد",
+    "cover": "https://demo.yallapp.test/realty-photos/balcony.jpg",
+    "project": null,
+    "has_tour": true,
+    "saved": false,
+    "model": null,
+    "description": "الدور الأخير كاملاً، بتراس بطول البيت.",
+    "features": [
+     "تراس",
+     "مصعد",
+     "موقفان للسيارات"
+    ],
+    "photos": [
+     "https://demo.yallapp.test/realty-photos/balcony.jpg",
+     "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "https://demo.yallapp.test/realty-photos/dining.jpg"
+    ],
+    "floor_plan": null,
+    "rooms": [
+     {
+      "name": "غرفة المعيشة",
+      "picture": "https://demo.yallapp.test/realty-photos/360-living.jpg"
+     }
+    ],
+    "video": null,
+    "address": "حي البحيرة",
+    "lat": null,
+    "lng": null,
+    "handover": null,
+    "plan": null
+   },
+   "42": {
+    "id": 42,
+    "code": "R-102",
+    "title": "بيت مفروش للإيجار",
+    "type": "شقة",
+    "purpose": "rent",
+    "status": "available",
+    "price_cents": 3330000,
+    "area": 130,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floor": 6,
+    "city": "المعادي",
+    "cover": "https://demo.yallapp.test/realty-photos/dining-wide.jpg",
+    "project": null,
+    "has_tour": true,
+    "saved": false,
+    "model": null,
+    "description": "كل شيء جاهز: تعال بحقيبتك فقط. سنة على الأقل.",
+    "features": [
+     "مفروشة",
+     "مصعد",
+     "إنترنت"
+    ],
+    "photos": [
+     "https://demo.yallapp.test/realty-photos/dining-wide.jpg",
+     "https://demo.yallapp.test/realty-photos/bedroom.jpg",
+     "https://demo.yallapp.test/realty-photos/bath.jpg"
+    ],
+    "floor_plan": null,
+    "rooms": [
+     {
+      "name": "السفرة",
+      "picture": "https://demo.yallapp.test/realty-photos/360-dining.jpg"
+     },
+     {
+      "name": "غرفة النوم الرئيسية",
+      "picture": "https://demo.yallapp.test/realty-photos/360-bedroom.jpg"
+     }
+    ],
+    "video": null,
+    "address": "قرب ممشى النيل",
+    "lat": null,
+    "lng": null,
+    "handover": null,
+    "plan": null
+   },
+   "43": {
+    "id": 43,
+    "code": "R-101",
+    "title": "شقة مضيئة بجوار المتنزّه",
+    "type": "شقة",
+    "purpose": "sale",
+    "status": "available",
+    "price_cents": 511000000,
+    "area": 160,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floor": 4,
+    "city": "القاهرة الجديدة",
+    "cover": "https://demo.yallapp.test/realty-photos/hall.jpg",
+    "project": null,
+    "has_tour": false,
+    "saved": false,
+    "model": null,
+    "description": "سُكنت عامين فقط وحالتها كالجديدة، وشمس العصر تملأ صالتها.",
+    "features": [
+     "مصعد",
+     "شرفة",
+     "مطبخ مجهّز"
+    ],
+    "photos": [
+     "https://demo.yallapp.test/realty-photos/hall.jpg",
+     "https://demo.yallapp.test/realty-photos/kitchen.jpg",
+     "https://demo.yallapp.test/realty-photos/guest-room.jpg"
+    ],
+    "floor_plan": null,
+    "rooms": [],
+    "video": null,
+    "address": "الحي الخامس",
+    "lat": null,
+    "lng": null,
+    "handover": null,
+    "plan": null
+   }
+  },
+  "search": {
+   "items": [
+    {
+     "id": 43,
+     "code": "R-101",
+     "title": "شقة مضيئة بجوار المتنزّه",
+     "type": "شقة",
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 511000000,
+     "area": 160,
+     "bedrooms": 3,
+     "bathrooms": 2,
+     "floor": 4,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/hall.jpg",
+     "project": null,
+     "has_tour": false,
+     "saved": false
+    },
+    {
+     "id": 42,
+     "code": "R-102",
+     "title": "بيت مفروش للإيجار",
+     "type": "شقة",
+     "purpose": "rent",
+     "status": "available",
+     "price_cents": 3330000,
+     "area": 130,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 6,
+     "city": "المعادي",
+     "cover": "https://demo.yallapp.test/realty-photos/dining-wide.jpg",
+     "project": null,
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 41,
+     "code": "R-103",
+     "title": "بيت بتراس على الحديقة",
+     "type": "بنتهاوس",
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 1290000000,
+     "area": 260,
+     "bedrooms": 4,
+     "bathrooms": 3,
+     "floor": 9,
+     "city": "الشيخ زايد",
+     "cover": "https://demo.yallapp.test/realty-photos/balcony.jpg",
+     "project": null,
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 39,
+     "code": "1101",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 934605000,
+     "area": 215,
+     "bedrooms": 3,
+     "bathrooms": 3,
+     "floor": 11,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+     "project": {
+      "id": 15,
+      "name": "برج الروضة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 38,
+     "code": "1002",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 634964400,
+     "area": 148,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 10,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "project": {
+      "id": 15,
+      "name": "برج الروضة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 37,
+     "code": "1001",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 922414500,
+     "area": 215,
+     "bedrooms": 3,
+     "bathrooms": 3,
+     "floor": 10,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+     "project": {
+      "id": 15,
+      "name": "برج الروضة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 35,
+     "code": "901",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 910224000,
+     "area": 215,
+     "bedrooms": 3,
+     "bathrooms": 3,
+     "floor": 9,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+     "project": {
+      "id": 15,
+      "name": "برج الروضة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 34,
+     "code": "802",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 618181200,
+     "area": 148,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 8,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "project": {
+      "id": 15,
+      "name": "برج الروضة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 32,
+     "code": "702",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 609789600,
+     "area": 148,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 7,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "project": {
+      "id": 15,
+      "name": "برج الروضة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 30,
+     "code": "602",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 601398000,
+     "area": 148,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 6,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "project": {
+      "id": 15,
+      "name": "برج الروضة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 29,
+     "code": "601",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 873652500,
+     "area": 215,
+     "bedrooms": 3,
+     "bathrooms": 3,
+     "floor": 6,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+     "project": {
+      "id": 15,
+      "name": "برج الروضة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 28,
+     "code": "502",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 593006400,
+     "area": 148,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 5,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "project": {
+      "id": 15,
+      "name": "برج الروضة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 25,
+     "code": "401",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 849271500,
+     "area": 215,
+     "bedrooms": 3,
+     "bathrooms": 3,
+     "floor": 4,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+     "project": {
+      "id": 15,
+      "name": "برج الروضة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 24,
+     "code": "302",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 576223200,
+     "area": 148,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 3,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "project": {
+      "id": 15,
+      "name": "برج الروضة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 22,
+     "code": "202",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 567831600,
+     "area": 148,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 2,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "project": {
+      "id": 15,
+      "name": "برج الروضة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 21,
+     "code": "201",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 824890500,
+     "area": 215,
+     "bedrooms": 3,
+     "bathrooms": 3,
+     "floor": 2,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+     "project": {
+      "id": 15,
+      "name": "برج الروضة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 20,
+     "code": "102",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 559440000,
+     "area": 148,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 1,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "project": {
+      "id": 15,
+      "name": "برج الروضة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 19,
+     "code": "101",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 812700000,
+     "area": 215,
+     "bedrooms": 3,
+     "bathrooms": 3,
+     "floor": 1,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+     "project": {
+      "id": 15,
+      "name": "برج الروضة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 14,
+     "code": "V6",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 1858200000,
+     "area": 380,
+     "bedrooms": 5,
+     "bathrooms": 5,
+     "floor": null,
+     "city": "الشيخ زايد",
+     "cover": "https://demo.yallapp.test/realty-photos/villa.jpg",
+     "project": {
+      "id": 1,
+      "name": "فلل الواحة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 12,
+     "code": "V4",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 1858200000,
+     "area": 380,
+     "bedrooms": 5,
+     "bathrooms": 5,
+     "floor": null,
+     "city": "الشيخ زايد",
+     "cover": "https://demo.yallapp.test/realty-photos/villa.jpg",
+     "project": {
+      "id": 1,
+      "name": "فلل الواحة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 11,
+     "code": "V3",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 1858200000,
+     "area": 380,
+     "bedrooms": 5,
+     "bathrooms": 5,
+     "floor": null,
+     "city": "الشيخ زايد",
+     "cover": "https://demo.yallapp.test/realty-photos/villa.jpg",
+     "project": {
+      "id": 1,
+      "name": "فلل الواحة"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 9,
+     "code": "V1",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 1858200000,
+     "area": 380,
+     "bedrooms": 5,
+     "bathrooms": 5,
+     "floor": null,
+     "city": "الشيخ زايد",
+     "cover": "https://demo.yallapp.test/realty-photos/villa.jpg",
+     "project": {
+      "id": 1,
+      "name": "فلل الواحة"
+     },
+     "has_tour": true,
+     "saved": false
+    }
+   ],
+   "page": 1,
+   "per_page": 30,
+   "total": 22,
+   "total_pages": 1
+  },
+  "slots": {
+   "minutes": 60,
+   "days": [
+    {
+     "date": "2027-03-01",
+     "slots": [
+      {
+       "time": "11:00",
+       "at": "2027-03-01T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-01T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-01T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-01T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-01T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-01T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-01T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-02",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-02T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-02T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-02T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-02T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-02T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-02T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-02T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-02T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-03",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-03T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-03T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-03T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-03T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-03T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-03T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-03T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-03T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-04",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-04T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-04T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-04T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-04T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-04T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-04T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-04T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-04T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-06",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-06T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-06T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-06T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-06T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-06T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-06T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-06T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-06T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-07",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-07T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-07T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-07T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-07T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-07T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-07T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-07T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-07T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-08",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-08T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-08T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-08T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-08T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-08T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-08T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-08T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-08T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-09",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-09T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-09T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-09T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-09T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-09T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-09T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-09T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-09T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-10",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-10T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-10T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-10T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-10T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-10T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-10T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-10T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-10T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-11",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-11T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-11T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-11T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-11T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-11T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-11T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-11T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-11T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-13",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-13T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-13T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-13T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-13T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-13T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-13T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-13T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-13T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-14",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-14T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-14T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-14T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-14T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-14T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-14T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-14T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-14T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-15",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-15T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-15T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-15T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-15T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-15T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-15T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-15T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-15T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-16",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-16T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-16T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-16T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-16T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-16T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-16T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-16T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-16T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-17",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-17T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-17T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-17T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-17T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-17T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-17T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-17T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-17T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-18",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-18T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-18T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-18T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-18T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-18T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-18T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-18T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-18T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-20",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-20T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-20T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-20T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-20T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-20T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-20T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-20T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-20T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-21",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-21T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-21T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-21T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-21T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-21T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-21T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-21T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-21T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-22",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-22T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-22T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-22T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-22T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-22T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-22T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-22T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-22T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    }
+   ]
+  },
+  "saved": {
+   "items": [
+    {
+     "id": 43,
+     "code": "R-101",
+     "title": "شقة مضيئة بجوار المتنزّه",
+     "type": "شقة",
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 511000000,
+     "area": 160,
+     "bedrooms": 3,
+     "bathrooms": 2,
+     "floor": 4,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/hall.jpg",
+     "project": null,
+     "has_tour": false,
+     "saved": true
+    },
+    {
+     "id": 31,
+     "code": "701",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "sold",
+     "price_cents": null,
+     "area": 215,
+     "bedrooms": 3,
+     "bathrooms": 3,
+     "floor": 7,
+     "city": "القاهرة الجديدة",
+     "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+     "project": {
+      "id": 15,
+      "name": "برج الروضة"
+     },
+     "has_tour": true,
+     "saved": true
+    },
+    {
+     "id": 9,
+     "code": "V1",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 1858200000,
+     "area": 380,
+     "bedrooms": 5,
+     "bathrooms": 5,
+     "floor": null,
+     "city": "الشيخ زايد",
+     "cover": "https://demo.yallapp.test/realty-photos/villa.jpg",
+     "project": {
+      "id": 1,
+      "name": "فلل الواحة"
+     },
+     "has_tour": true,
+     "saved": true
+    }
+   ]
+  },
+  "visit": {
+   "id": 46,
+   "unit_id": 9,
+   "project_id": 1,
+   "what": "V1 · فلل الواحة",
+   "at": "2027-03-04T09:00:00.000Z",
+   "status": "requested",
+   "note": null,
+   "can_cancel": true
+  },
+  "waiting": {
+   "viewings": [
+    {
+     "id": 46,
+     "unit_id": 9,
+     "project_id": 1,
+     "what": "V1 · فلل الواحة",
+     "at": "2027-03-04T09:00:00.000Z",
+     "status": "requested",
+     "note": null,
+     "can_cancel": true
+    }
+   ],
+   "contracts": [
+    {
+     "id": 50,
+     "number": "C-0001",
+     "status": "sent",
+     "unit_id": 31,
+     "unit": "701",
+     "project": "برج الروضة",
+     "place": "شارع الحديقة، أمام المتنزّه، القاهرة الجديدة",
+     "area": 215,
+     "client_name": "ليلى حسن",
+     "price_cents": 885843000,
+     "terms": "يستلم المشتري الوحدة في موعد التسليم المذكور أعلاه.\nيُسدَّد كل قسط في موعده، ويُمنح المشتري مهلة أسبوعين.\nتتحمل الشركة إصلاح عيوب البناء لمدة عشر سنوات.",
+     "signed_at": null,
+     "signed_name": null,
+     "paid_cents": 0,
+     "left_cents": 885843000,
+     "late": 2,
+     "next": {
+      "due_on": "2026-10-01",
+      "amount_cents": 88584300
+     },
+     "payments": [
+      {
+       "seq": 0,
+       "due_on": "2026-10-01",
+       "amount_cents": 88584300,
+       "paid": false,
+       "late": true
+      },
+      {
+       "seq": 1,
+       "due_on": "2027-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": true
+      },
+      {
+       "seq": 2,
+       "due_on": "2027-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 3,
+       "due_on": "2027-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 4,
+       "due_on": "2027-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 5,
+       "due_on": "2028-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 6,
+       "due_on": "2028-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 7,
+       "due_on": "2028-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 8,
+       "due_on": "2028-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 9,
+       "due_on": "2029-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 10,
+       "due_on": "2029-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 11,
+       "due_on": "2029-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 12,
+       "due_on": "2029-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 13,
+       "due_on": "2030-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 14,
+       "due_on": "2030-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 15,
+       "due_on": "2030-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 16,
+       "due_on": "2030-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 17,
+       "due_on": "2031-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 18,
+       "due_on": "2031-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 19,
+       "due_on": "2031-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 20,
+       "due_on": "2031-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 21,
+       "due_on": "2032-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 22,
+       "due_on": "2032-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 23,
+       "due_on": "2032-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 24,
+       "due_on": "2032-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 25,
+       "due_on": "2033-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 26,
+       "due_on": "2033-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 27,
+       "due_on": "2033-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 28,
+       "due_on": "2033-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 29,
+       "due_on": "2034-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 30,
+       "due_on": "2034-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 31,
+       "due_on": "2034-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 32,
+       "due_on": "2034-10-01",
+       "amount_cents": 24915400,
+       "paid": false,
+       "late": false
+      }
+     ]
+    }
+   ]
+  },
+  "mine": {
+   "viewings": [
+    {
+     "id": 46,
+     "unit_id": 9,
+     "project_id": 1,
+     "what": "V1 · فلل الواحة",
+     "at": "2027-03-04T09:00:00.000Z",
+     "status": "requested",
+     "note": null,
+     "can_cancel": true
+    }
+   ],
+   "contracts": [
+    {
+     "id": 50,
+     "number": "C-0001",
+     "status": "signed",
+     "unit_id": 31,
+     "unit": "701",
+     "project": "برج الروضة",
+     "place": "شارع الحديقة، أمام المتنزّه، القاهرة الجديدة",
+     "area": 215,
+     "client_name": "ليلى حسن",
+     "price_cents": 885843000,
+     "terms": "يستلم المشتري الوحدة في موعد التسليم المذكور أعلاه.\nيُسدَّد كل قسط في موعده، ويُمنح المشتري مهلة أسبوعين.\nتتحمل الشركة إصلاح عيوب البناء لمدة عشر سنوات.",
+     "signed_at": "2026-10-01T08:00:00.000Z",
+     "signed_name": "ليلى حسن",
+     "paid_cents": 113498600,
+     "left_cents": 772344400,
+     "late": 0,
+     "next": {
+      "due_on": "2027-04-01",
+      "amount_cents": 24914300
+     },
+     "payments": [
+      {
+       "seq": 0,
+       "due_on": "2026-10-01",
+       "amount_cents": 88584300,
+       "paid": true,
+       "late": false
+      },
+      {
+       "seq": 1,
+       "due_on": "2027-01-01",
+       "amount_cents": 24914300,
+       "paid": true,
+       "late": false
+      },
+      {
+       "seq": 2,
+       "due_on": "2027-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 3,
+       "due_on": "2027-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 4,
+       "due_on": "2027-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 5,
+       "due_on": "2028-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 6,
+       "due_on": "2028-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 7,
+       "due_on": "2028-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 8,
+       "due_on": "2028-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 9,
+       "due_on": "2029-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 10,
+       "due_on": "2029-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 11,
+       "due_on": "2029-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 12,
+       "due_on": "2029-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 13,
+       "due_on": "2030-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 14,
+       "due_on": "2030-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 15,
+       "due_on": "2030-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 16,
+       "due_on": "2030-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 17,
+       "due_on": "2031-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 18,
+       "due_on": "2031-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 19,
+       "due_on": "2031-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 20,
+       "due_on": "2031-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 21,
+       "due_on": "2032-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 22,
+       "due_on": "2032-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 23,
+       "due_on": "2032-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 24,
+       "due_on": "2032-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 25,
+       "due_on": "2033-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 26,
+       "due_on": "2033-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 27,
+       "due_on": "2033-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 28,
+       "due_on": "2033-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 29,
+       "due_on": "2034-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 30,
+       "due_on": "2034-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 31,
+       "due_on": "2034-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 32,
+       "due_on": "2034-10-01",
+       "amount_cents": 24915400,
+       "paid": false,
+       "late": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "en": {
+  "app_name": "Masaken",
+  "config": {
+   "currency": "EGP",
+   "area_unit": "m2",
+   "name": "Masaken",
+   "address": null,
+   "city": "Cairo",
+   "phone": "+447700900100",
+   "whatsapp": "+447700900100",
+   "email": null,
+   "time_zone": "Africa/Cairo",
+   "viewings": {
+    "minutes": 60,
+    "days_ahead": 21
+   }
+  },
+  "home": {
+   "projects": [
+    {
+     "id": 15,
+     "name": "Rawda Tower",
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/tower.jpg",
+     "handover": "2028-05",
+     "plan": {
+      "down_percent": 10,
+      "years": 8,
+      "every_months": 3
+     },
+     "price_from_cents": 559440000,
+     "area": {
+      "min": 148,
+      "max": 215
+     },
+     "bedrooms": {
+      "min": 2,
+      "max": 3
+     },
+     "units_total": 22,
+     "units_available": 16
+    },
+    {
+     "id": 1,
+     "name": "Waha Villas",
+     "city": "Sheikh Zayed",
+     "cover": "https://demo.yallapp.test/realty-photos/villa.jpg",
+     "handover": null,
+     "plan": {
+      "down_percent": 20,
+      "years": 5,
+      "every_months": 3
+     },
+     "price_from_cents": 1858200000,
+     "area": {
+      "min": 380,
+      "max": 380
+     },
+     "bedrooms": {
+      "min": 5,
+      "max": 5
+     },
+     "units_total": 6,
+     "units_available": 4
+    }
+   ],
+   "properties": [
+    {
+     "id": 43,
+     "code": "R-101",
+     "title": "A bright apartment by the park",
+     "type": "Apartment",
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 511000000,
+     "area": 160,
+     "bedrooms": 3,
+     "bathrooms": 2,
+     "floor": 4,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/hall.jpg",
+     "project": null,
+     "has_tour": false,
+     "saved": false
+    },
+    {
+     "id": 42,
+     "code": "R-102",
+     "title": "A furnished home for rent",
+     "type": "Apartment",
+     "purpose": "rent",
+     "status": "available",
+     "price_cents": 3330000,
+     "area": 130,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 6,
+     "city": "Maadi",
+     "cover": "https://demo.yallapp.test/realty-photos/dining-wide.jpg",
+     "project": null,
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 41,
+     "code": "R-103",
+     "title": "A home with a terrace over the garden",
+     "type": "Penthouse",
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 1290000000,
+     "area": 260,
+     "bedrooms": 4,
+     "bathrooms": 3,
+     "floor": 9,
+     "city": "Sheikh Zayed",
+     "cover": "https://demo.yallapp.test/realty-photos/balcony.jpg",
+     "project": null,
+     "has_tour": true,
+     "saved": false
+    }
+   ],
+   "filters": {
+    "purposes": [
+     "sale",
+     "rent"
+    ],
+    "types": [
+     "Apartment",
+     "Penthouse"
+    ],
+    "cities": [
+     "New Cairo",
+     "Sheikh Zayed",
+     "Maadi"
+    ],
+    "price": {
+     "min_cents": 3330000,
+     "max_cents": 1858200000
+    },
+    "bedrooms": 5
+   }
+  },
+  "projects": {
+   "1": {
+    "id": 1,
+    "name": "Waha Villas",
+    "city": "Sheikh Zayed",
+    "cover": "https://demo.yallapp.test/realty-photos/villa.jpg",
+    "handover": null,
+    "plan": {
+     "down_percent": 20,
+     "years": 5,
+     "every_months": 3
+    },
+    "price_from_cents": 1858200000,
+    "area": {
+     "min": 380,
+     "max": 380
+    },
+    "bedrooms": {
+     "min": 5,
+     "max": 5
+    },
+    "units_total": 6,
+    "units_available": 4,
+    "address": "The west gate",
+    "lat": null,
+    "lng": null,
+    "description": "Six villas among old palms, each with its own pool and garden, ready to move in.",
+    "features": [
+     "Private pool",
+     "Garden",
+     "Two parking spaces",
+     "Guest room"
+    ],
+    "photos": [
+     "https://demo.yallapp.test/realty-photos/villa.jpg",
+     "https://demo.yallapp.test/realty-photos/villa-front.jpg"
+    ],
+    "video": null,
+    "picture": null,
+    "buildings": [
+     {
+      "id": 3,
+      "name": "Villa 1",
+      "floors": 1
+     },
+     {
+      "id": 4,
+      "name": "Villa 2",
+      "floors": 1
+     },
+     {
+      "id": 5,
+      "name": "Villa 3",
+      "floors": 1
+     },
+     {
+      "id": 6,
+      "name": "Villa 4",
+      "floors": 1
+     },
+     {
+      "id": 7,
+      "name": "Villa 5",
+      "floors": 1
+     },
+     {
+      "id": 8,
+      "name": "Villa 6",
+      "floors": 1
+     }
+    ],
+    "models": [
+     {
+      "id": 2,
+      "name": "V",
+      "area": 380,
+      "bedrooms": 5,
+      "bathrooms": 5,
+      "description": "Five bedrooms on two floors, the living room open to the pool.",
+      "photos": [
+       "https://demo.yallapp.test/realty-photos/villa.jpg",
+       "https://demo.yallapp.test/realty-photos/villa-front.jpg",
+       "https://demo.yallapp.test/realty-photos/hall.jpg",
+       "https://demo.yallapp.test/realty-photos/bedroom.jpg"
+      ],
+      "floor_plan": null,
+      "rooms": [
+       {
+        "name": "Living room",
+        "picture": "https://demo.yallapp.test/realty-photos/360-living.jpg"
+       },
+       {
+        "name": "Dining",
+        "picture": "https://demo.yallapp.test/realty-photos/360-dining.jpg"
+       },
+       {
+        "name": "Kitchen",
+        "picture": "https://demo.yallapp.test/realty-photos/360-kitchen.jpg"
+       },
+       {
+        "name": "Main bedroom",
+        "picture": "https://demo.yallapp.test/realty-photos/360-bedroom.jpg"
+       }
+      ]
+     }
+    ],
+    "units": [
+     {
+      "id": 9,
+      "code": "V1",
+      "building_id": 3,
+      "model_id": 2,
+      "floor": null,
+      "status": "available",
+      "price_cents": 1858200000,
+      "purpose": "sale",
+      "area": 380,
+      "bedrooms": 5,
+      "bathrooms": 5
+     },
+     {
+      "id": 10,
+      "code": "V2",
+      "building_id": 4,
+      "model_id": 2,
+      "floor": null,
+      "status": "reserved",
+      "price_cents": null,
+      "purpose": "sale",
+      "area": 380,
+      "bedrooms": 5,
+      "bathrooms": 5
+     },
+     {
+      "id": 11,
+      "code": "V3",
+      "building_id": 5,
+      "model_id": 2,
+      "floor": null,
+      "status": "available",
+      "price_cents": 1858200000,
+      "purpose": "sale",
+      "area": 380,
+      "bedrooms": 5,
+      "bathrooms": 5
+     },
+     {
+      "id": 12,
+      "code": "V4",
+      "building_id": 6,
+      "model_id": 2,
+      "floor": null,
+      "status": "available",
+      "price_cents": 1858200000,
+      "purpose": "sale",
+      "area": 380,
+      "bedrooms": 5,
+      "bathrooms": 5
+     },
+     {
+      "id": 13,
+      "code": "V5",
+      "building_id": 7,
+      "model_id": 2,
+      "floor": null,
+      "status": "reserved",
+      "price_cents": null,
+      "purpose": "sale",
+      "area": 380,
+      "bedrooms": 5,
+      "bathrooms": 5
+     },
+     {
+      "id": 14,
+      "code": "V6",
+      "building_id": 8,
+      "model_id": 2,
+      "floor": null,
+      "status": "available",
+      "price_cents": 1858200000,
+      "purpose": "sale",
+      "area": 380,
+      "bedrooms": 5,
+      "bathrooms": 5
+     }
+    ]
+   },
+   "15": {
+    "id": 15,
+    "name": "Rawda Tower",
+    "city": "New Cairo",
+    "cover": "https://demo.yallapp.test/realty-photos/tower.jpg",
+    "handover": "2028-05",
+    "plan": {
+     "down_percent": 10,
+     "years": 8,
+     "every_months": 3
+    },
+    "price_from_cents": 559440000,
+    "area": {
+     "min": 148,
+     "max": 215
+    },
+    "bedrooms": {
+     "min": 2,
+     "max": 3
+    },
+    "units_total": 22,
+    "units_available": 16,
+    "address": "Garden Street, in front of the park",
+    "lat": null,
+    "lng": null,
+    "description": "Eleven storeys over a garden and a pool, with terraces all around every home and daylight from four sides. Two homes a storey, and nobody above your ceiling but the sky on the last.",
+    "features": [
+     "Pool",
+     "Garden",
+     "Underground parking",
+     "Security day and night",
+     "Gym"
+    ],
+    "photos": [
+     "https://demo.yallapp.test/realty-photos/tower.jpg",
+     "https://demo.yallapp.test/realty-photos/compound.jpg",
+     "https://demo.yallapp.test/realty-photos/balcony.jpg"
+    ],
+    "video": null,
+    "picture": {
+     "url": "https://demo.yallapp.test/realty-photos/storeys.jpg",
+     "top": 19.2,
+     "bottom": 73.6,
+     "left": 20,
+     "right": 78
+    },
+    "buildings": [
+     {
+      "id": 18,
+      "name": "Rawda Tower",
+      "floors": 11
+     }
+    ],
+    "models": [
+     {
+      "id": 16,
+      "name": "A",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "description": "Three bedrooms around one long room of glass, with the kitchen to its side.",
+      "photos": [
+       "https://demo.yallapp.test/realty-photos/living.jpg",
+       "https://demo.yallapp.test/realty-photos/dining.jpg",
+       "https://demo.yallapp.test/realty-photos/kitchen.jpg",
+       "https://demo.yallapp.test/realty-photos/bedroom.jpg",
+       "https://demo.yallapp.test/realty-photos/bath.jpg"
+      ],
+      "floor_plan": "https://demo.yallapp.test/realty-photos/plan.jpg",
+      "rooms": [
+       {
+        "name": "Living room",
+        "picture": "https://demo.yallapp.test/realty-photos/360-living.jpg"
+       },
+       {
+        "name": "Dining",
+        "picture": "https://demo.yallapp.test/realty-photos/360-dining.jpg"
+       },
+       {
+        "name": "Kitchen",
+        "picture": "https://demo.yallapp.test/realty-photos/360-kitchen.jpg"
+       },
+       {
+        "name": "Main bedroom",
+        "picture": "https://demo.yallapp.test/realty-photos/360-bedroom.jpg"
+       },
+       {
+        "name": "Second bedroom",
+        "picture": "https://demo.yallapp.test/realty-photos/360-guest-room.jpg"
+       }
+      ]
+     },
+     {
+      "id": 17,
+      "name": "B",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "description": "Two bedrooms and an open living room, for a small family.",
+      "photos": [
+       "https://demo.yallapp.test/realty-photos/sitting.jpg",
+       "https://demo.yallapp.test/realty-photos/dining-wide.jpg",
+       "https://demo.yallapp.test/realty-photos/guest-room.jpg"
+      ],
+      "floor_plan": null,
+      "rooms": [
+       {
+        "name": "Living room",
+        "picture": "https://demo.yallapp.test/realty-photos/360-living.jpg"
+       },
+       {
+        "name": "Second bedroom",
+        "picture": "https://demo.yallapp.test/realty-photos/360-guest-room.jpg"
+       }
+      ]
+     }
+    ],
+    "units": [
+     {
+      "id": 39,
+      "code": "1101",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 11,
+      "status": "available",
+      "price_cents": 934605000,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 40,
+      "code": "1102",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 11,
+      "status": "reserved",
+      "price_cents": null,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 37,
+      "code": "1001",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 10,
+      "status": "available",
+      "price_cents": 922414500,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 38,
+      "code": "1002",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 10,
+      "status": "available",
+      "price_cents": 634964400,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 35,
+      "code": "901",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 9,
+      "status": "available",
+      "price_cents": 910224000,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 36,
+      "code": "902",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 9,
+      "status": "reserved",
+      "price_cents": null,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 33,
+      "code": "801",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 8,
+      "status": "reserved",
+      "price_cents": null,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 34,
+      "code": "802",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 8,
+      "status": "available",
+      "price_cents": 618181200,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 31,
+      "code": "701",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 7,
+      "status": "available",
+      "price_cents": 885843000,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 32,
+      "code": "702",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 7,
+      "status": "available",
+      "price_cents": 609789600,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 29,
+      "code": "601",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 6,
+      "status": "available",
+      "price_cents": 873652500,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 30,
+      "code": "602",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 6,
+      "status": "available",
+      "price_cents": 601398000,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 27,
+      "code": "501",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 5,
+      "status": "reserved",
+      "price_cents": null,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 28,
+      "code": "502",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 5,
+      "status": "available",
+      "price_cents": 593006400,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 25,
+      "code": "401",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 4,
+      "status": "available",
+      "price_cents": 849271500,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 26,
+      "code": "402",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 4,
+      "status": "reserved",
+      "price_cents": null,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 23,
+      "code": "301",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 3,
+      "status": "reserved",
+      "price_cents": null,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 24,
+      "code": "302",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 3,
+      "status": "available",
+      "price_cents": 576223200,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 21,
+      "code": "201",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 2,
+      "status": "available",
+      "price_cents": 824890500,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 22,
+      "code": "202",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 2,
+      "status": "available",
+      "price_cents": 567831600,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     },
+     {
+      "id": 19,
+      "code": "101",
+      "building_id": 18,
+      "model_id": 16,
+      "floor": 1,
+      "status": "available",
+      "price_cents": 812700000,
+      "purpose": "sale",
+      "area": 215,
+      "bedrooms": 3,
+      "bathrooms": 3
+     },
+     {
+      "id": 20,
+      "code": "102",
+      "building_id": 18,
+      "model_id": 17,
+      "floor": 1,
+      "status": "available",
+      "price_cents": 559440000,
+      "purpose": "sale",
+      "area": 148,
+      "bedrooms": 2,
+      "bathrooms": 2
+     }
+    ]
+   }
+  },
+  "units": {
+   "9": {
+    "id": 9,
+    "code": "V1",
+    "title": null,
+    "type": null,
+    "purpose": "sale",
+    "status": "available",
+    "price_cents": 1858200000,
+    "area": 380,
+    "bedrooms": 5,
+    "bathrooms": 5,
+    "floor": null,
+    "city": "Sheikh Zayed",
+    "cover": "https://demo.yallapp.test/realty-photos/villa.jpg",
+    "project": {
+     "id": 1,
+     "name": "Waha Villas"
+    },
+    "has_tour": true,
+    "saved": false,
+    "model": "V",
+    "description": "Five bedrooms on two floors, the living room open to the pool.",
+    "features": [
+     "Private pool",
+     "Garden",
+     "Two parking spaces",
+     "Guest room"
+    ],
+    "photos": [
+     "https://demo.yallapp.test/realty-photos/villa.jpg",
+     "https://demo.yallapp.test/realty-photos/villa-front.jpg",
+     "https://demo.yallapp.test/realty-photos/hall.jpg",
+     "https://demo.yallapp.test/realty-photos/bedroom.jpg"
+    ],
+    "floor_plan": null,
+    "rooms": [
+     {
+      "name": "Living room",
+      "picture": "https://demo.yallapp.test/realty-photos/360-living.jpg"
+     },
+     {
+      "name": "Dining",
+      "picture": "https://demo.yallapp.test/realty-photos/360-dining.jpg"
+     },
+     {
+      "name": "Kitchen",
+      "picture": "https://demo.yallapp.test/realty-photos/360-kitchen.jpg"
+     },
+     {
+      "name": "Main bedroom",
+      "picture": "https://demo.yallapp.test/realty-photos/360-bedroom.jpg"
+     }
+    ],
+    "video": null,
+    "address": "The west gate",
+    "lat": null,
+    "lng": null,
+    "handover": null,
+    "plan": {
+     "down_percent": 20,
+     "years": 5,
+     "every_months": 3
+    }
+   },
+   "31": {
+    "id": 31,
+    "code": "701",
+    "title": null,
+    "type": null,
+    "purpose": "sale",
+    "status": "available",
+    "price_cents": 885843000,
+    "area": 215,
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "floor": 7,
+    "city": "New Cairo",
+    "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+    "project": {
+     "id": 15,
+     "name": "Rawda Tower"
+    },
+    "has_tour": true,
+    "saved": false,
+    "model": "A",
+    "description": "Three bedrooms around one long room of glass, with the kitchen to its side.",
+    "features": [
+     "Pool",
+     "Garden",
+     "Underground parking",
+     "Security day and night",
+     "Gym"
+    ],
+    "photos": [
+     "https://demo.yallapp.test/realty-photos/living.jpg",
+     "https://demo.yallapp.test/realty-photos/dining.jpg",
+     "https://demo.yallapp.test/realty-photos/kitchen.jpg",
+     "https://demo.yallapp.test/realty-photos/bedroom.jpg",
+     "https://demo.yallapp.test/realty-photos/bath.jpg"
+    ],
+    "floor_plan": "https://demo.yallapp.test/realty-photos/plan.jpg",
+    "rooms": [
+     {
+      "name": "Living room",
+      "picture": "https://demo.yallapp.test/realty-photos/360-living.jpg"
+     },
+     {
+      "name": "Dining",
+      "picture": "https://demo.yallapp.test/realty-photos/360-dining.jpg"
+     },
+     {
+      "name": "Kitchen",
+      "picture": "https://demo.yallapp.test/realty-photos/360-kitchen.jpg"
+     },
+     {
+      "name": "Main bedroom",
+      "picture": "https://demo.yallapp.test/realty-photos/360-bedroom.jpg"
+     },
+     {
+      "name": "Second bedroom",
+      "picture": "https://demo.yallapp.test/realty-photos/360-guest-room.jpg"
+     }
+    ],
+    "video": null,
+    "address": "Garden Street, in front of the park",
+    "lat": null,
+    "lng": null,
+    "handover": "2028-05",
+    "plan": {
+     "down_percent": 10,
+     "years": 8,
+     "every_months": 3
+    }
+   },
+   "32": {
+    "id": 32,
+    "code": "702",
+    "title": null,
+    "type": null,
+    "purpose": "sale",
+    "status": "available",
+    "price_cents": 609789600,
+    "area": 148,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floor": 7,
+    "city": "New Cairo",
+    "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+    "project": {
+     "id": 15,
+     "name": "Rawda Tower"
+    },
+    "has_tour": true,
+    "saved": false,
+    "model": "B",
+    "description": "Two bedrooms and an open living room, for a small family.",
+    "features": [
+     "Pool",
+     "Garden",
+     "Underground parking",
+     "Security day and night",
+     "Gym"
+    ],
+    "photos": [
+     "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "https://demo.yallapp.test/realty-photos/dining-wide.jpg",
+     "https://demo.yallapp.test/realty-photos/guest-room.jpg"
+    ],
+    "floor_plan": null,
+    "rooms": [
+     {
+      "name": "Living room",
+      "picture": "https://demo.yallapp.test/realty-photos/360-living.jpg"
+     },
+     {
+      "name": "Second bedroom",
+      "picture": "https://demo.yallapp.test/realty-photos/360-guest-room.jpg"
+     }
+    ],
+    "video": null,
+    "address": "Garden Street, in front of the park",
+    "lat": null,
+    "lng": null,
+    "handover": "2028-05",
+    "plan": {
+     "down_percent": 10,
+     "years": 8,
+     "every_months": 3
+    }
+   },
+   "41": {
+    "id": 41,
+    "code": "R-103",
+    "title": "A home with a terrace over the garden",
+    "type": "Penthouse",
+    "purpose": "sale",
+    "status": "available",
+    "price_cents": 1290000000,
+    "area": 260,
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "floor": 9,
+    "city": "Sheikh Zayed",
+    "cover": "https://demo.yallapp.test/realty-photos/balcony.jpg",
+    "project": null,
+    "has_tour": true,
+    "saved": false,
+    "model": null,
+    "description": "The whole last storey, with a terrace as long as the home.",
+    "features": [
+     "Terrace",
+     "Lift",
+     "Two parking spaces"
+    ],
+    "photos": [
+     "https://demo.yallapp.test/realty-photos/balcony.jpg",
+     "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "https://demo.yallapp.test/realty-photos/dining.jpg"
+    ],
+    "floor_plan": null,
+    "rooms": [
+     {
+      "name": "Living room",
+      "picture": "https://demo.yallapp.test/realty-photos/360-living.jpg"
+     }
+    ],
+    "video": null,
+    "address": "Lake district",
+    "lat": null,
+    "lng": null,
+    "handover": null,
+    "plan": null
+   },
+   "42": {
+    "id": 42,
+    "code": "R-102",
+    "title": "A furnished home for rent",
+    "type": "Apartment",
+    "purpose": "rent",
+    "status": "available",
+    "price_cents": 3330000,
+    "area": 130,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floor": 6,
+    "city": "Maadi",
+    "cover": "https://demo.yallapp.test/realty-photos/dining-wide.jpg",
+    "project": null,
+    "has_tour": true,
+    "saved": false,
+    "model": null,
+    "description": "Everything is there: come with your bag. A year at least.",
+    "features": [
+     "Furnished",
+     "Lift",
+     "Internet"
+    ],
+    "photos": [
+     "https://demo.yallapp.test/realty-photos/dining-wide.jpg",
+     "https://demo.yallapp.test/realty-photos/bedroom.jpg",
+     "https://demo.yallapp.test/realty-photos/bath.jpg"
+    ],
+    "floor_plan": null,
+    "rooms": [
+     {
+      "name": "Dining",
+      "picture": "https://demo.yallapp.test/realty-photos/360-dining.jpg"
+     },
+     {
+      "name": "Main bedroom",
+      "picture": "https://demo.yallapp.test/realty-photos/360-bedroom.jpg"
+     }
+    ],
+    "video": null,
+    "address": "Near the river walk",
+    "lat": null,
+    "lng": null,
+    "handover": null,
+    "plan": null
+   },
+   "43": {
+    "id": 43,
+    "code": "R-101",
+    "title": "A bright apartment by the park",
+    "type": "Apartment",
+    "purpose": "sale",
+    "status": "available",
+    "price_cents": 511000000,
+    "area": 160,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floor": 4,
+    "city": "New Cairo",
+    "cover": "https://demo.yallapp.test/realty-photos/hall.jpg",
+    "project": null,
+    "has_tour": false,
+    "saved": false,
+    "model": null,
+    "description": "Lived in for two years, kept like new, with the afternoon sun in the living room.",
+    "features": [
+     "Lift",
+     "Balcony",
+     "Fitted kitchen"
+    ],
+    "photos": [
+     "https://demo.yallapp.test/realty-photos/hall.jpg",
+     "https://demo.yallapp.test/realty-photos/kitchen.jpg",
+     "https://demo.yallapp.test/realty-photos/guest-room.jpg"
+    ],
+    "floor_plan": null,
+    "rooms": [],
+    "video": null,
+    "address": "Fifth district",
+    "lat": null,
+    "lng": null,
+    "handover": null,
+    "plan": null
+   }
+  },
+  "search": {
+   "items": [
+    {
+     "id": 43,
+     "code": "R-101",
+     "title": "A bright apartment by the park",
+     "type": "Apartment",
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 511000000,
+     "area": 160,
+     "bedrooms": 3,
+     "bathrooms": 2,
+     "floor": 4,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/hall.jpg",
+     "project": null,
+     "has_tour": false,
+     "saved": false
+    },
+    {
+     "id": 42,
+     "code": "R-102",
+     "title": "A furnished home for rent",
+     "type": "Apartment",
+     "purpose": "rent",
+     "status": "available",
+     "price_cents": 3330000,
+     "area": 130,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 6,
+     "city": "Maadi",
+     "cover": "https://demo.yallapp.test/realty-photos/dining-wide.jpg",
+     "project": null,
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 41,
+     "code": "R-103",
+     "title": "A home with a terrace over the garden",
+     "type": "Penthouse",
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 1290000000,
+     "area": 260,
+     "bedrooms": 4,
+     "bathrooms": 3,
+     "floor": 9,
+     "city": "Sheikh Zayed",
+     "cover": "https://demo.yallapp.test/realty-photos/balcony.jpg",
+     "project": null,
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 39,
+     "code": "1101",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 934605000,
+     "area": 215,
+     "bedrooms": 3,
+     "bathrooms": 3,
+     "floor": 11,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+     "project": {
+      "id": 15,
+      "name": "Rawda Tower"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 38,
+     "code": "1002",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 634964400,
+     "area": 148,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 10,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "project": {
+      "id": 15,
+      "name": "Rawda Tower"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 37,
+     "code": "1001",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 922414500,
+     "area": 215,
+     "bedrooms": 3,
+     "bathrooms": 3,
+     "floor": 10,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+     "project": {
+      "id": 15,
+      "name": "Rawda Tower"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 35,
+     "code": "901",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 910224000,
+     "area": 215,
+     "bedrooms": 3,
+     "bathrooms": 3,
+     "floor": 9,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+     "project": {
+      "id": 15,
+      "name": "Rawda Tower"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 34,
+     "code": "802",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 618181200,
+     "area": 148,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 8,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "project": {
+      "id": 15,
+      "name": "Rawda Tower"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 32,
+     "code": "702",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 609789600,
+     "area": 148,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 7,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "project": {
+      "id": 15,
+      "name": "Rawda Tower"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 30,
+     "code": "602",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 601398000,
+     "area": 148,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 6,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "project": {
+      "id": 15,
+      "name": "Rawda Tower"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 29,
+     "code": "601",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 873652500,
+     "area": 215,
+     "bedrooms": 3,
+     "bathrooms": 3,
+     "floor": 6,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+     "project": {
+      "id": 15,
+      "name": "Rawda Tower"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 28,
+     "code": "502",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 593006400,
+     "area": 148,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 5,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "project": {
+      "id": 15,
+      "name": "Rawda Tower"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 25,
+     "code": "401",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 849271500,
+     "area": 215,
+     "bedrooms": 3,
+     "bathrooms": 3,
+     "floor": 4,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+     "project": {
+      "id": 15,
+      "name": "Rawda Tower"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 24,
+     "code": "302",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 576223200,
+     "area": 148,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 3,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "project": {
+      "id": 15,
+      "name": "Rawda Tower"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 22,
+     "code": "202",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 567831600,
+     "area": 148,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 2,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "project": {
+      "id": 15,
+      "name": "Rawda Tower"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 21,
+     "code": "201",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 824890500,
+     "area": 215,
+     "bedrooms": 3,
+     "bathrooms": 3,
+     "floor": 2,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+     "project": {
+      "id": 15,
+      "name": "Rawda Tower"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 20,
+     "code": "102",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 559440000,
+     "area": 148,
+     "bedrooms": 2,
+     "bathrooms": 2,
+     "floor": 1,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/sitting.jpg",
+     "project": {
+      "id": 15,
+      "name": "Rawda Tower"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 19,
+     "code": "101",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 812700000,
+     "area": 215,
+     "bedrooms": 3,
+     "bathrooms": 3,
+     "floor": 1,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+     "project": {
+      "id": 15,
+      "name": "Rawda Tower"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 14,
+     "code": "V6",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 1858200000,
+     "area": 380,
+     "bedrooms": 5,
+     "bathrooms": 5,
+     "floor": null,
+     "city": "Sheikh Zayed",
+     "cover": "https://demo.yallapp.test/realty-photos/villa.jpg",
+     "project": {
+      "id": 1,
+      "name": "Waha Villas"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 12,
+     "code": "V4",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 1858200000,
+     "area": 380,
+     "bedrooms": 5,
+     "bathrooms": 5,
+     "floor": null,
+     "city": "Sheikh Zayed",
+     "cover": "https://demo.yallapp.test/realty-photos/villa.jpg",
+     "project": {
+      "id": 1,
+      "name": "Waha Villas"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 11,
+     "code": "V3",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 1858200000,
+     "area": 380,
+     "bedrooms": 5,
+     "bathrooms": 5,
+     "floor": null,
+     "city": "Sheikh Zayed",
+     "cover": "https://demo.yallapp.test/realty-photos/villa.jpg",
+     "project": {
+      "id": 1,
+      "name": "Waha Villas"
+     },
+     "has_tour": true,
+     "saved": false
+    },
+    {
+     "id": 9,
+     "code": "V1",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 1858200000,
+     "area": 380,
+     "bedrooms": 5,
+     "bathrooms": 5,
+     "floor": null,
+     "city": "Sheikh Zayed",
+     "cover": "https://demo.yallapp.test/realty-photos/villa.jpg",
+     "project": {
+      "id": 1,
+      "name": "Waha Villas"
+     },
+     "has_tour": true,
+     "saved": false
+    }
+   ],
+   "page": 1,
+   "per_page": 30,
+   "total": 22,
+   "total_pages": 1
+  },
+  "slots": {
+   "minutes": 60,
+   "days": [
+    {
+     "date": "2027-03-01",
+     "slots": [
+      {
+       "time": "11:00",
+       "at": "2027-03-01T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-01T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-01T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-01T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-01T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-01T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-01T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-02",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-02T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-02T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-02T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-02T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-02T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-02T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-02T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-02T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-03",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-03T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-03T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-03T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-03T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-03T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-03T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-03T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-03T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-04",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-04T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-04T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-04T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-04T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-04T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-04T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-04T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-04T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-06",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-06T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-06T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-06T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-06T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-06T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-06T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-06T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-06T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-07",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-07T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-07T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-07T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-07T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-07T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-07T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-07T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-07T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-08",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-08T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-08T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-08T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-08T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-08T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-08T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-08T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-08T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-09",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-09T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-09T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-09T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-09T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-09T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-09T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-09T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-09T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-10",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-10T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-10T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-10T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-10T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-10T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-10T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-10T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-10T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-11",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-11T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-11T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-11T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-11T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-11T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-11T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-11T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-11T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-13",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-13T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-13T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-13T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-13T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-13T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-13T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-13T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-13T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-14",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-14T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-14T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-14T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-14T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-14T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-14T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-14T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-14T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-15",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-15T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-15T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-15T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-15T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-15T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-15T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-15T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-15T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-16",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-16T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-16T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-16T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-16T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-16T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-16T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-16T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-16T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-17",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-17T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-17T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-17T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-17T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-17T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-17T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-17T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-17T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-18",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-18T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-18T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-18T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-18T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-18T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-18T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-18T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-18T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-20",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-20T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-20T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-20T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-20T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-20T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-20T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-20T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-20T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-21",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-21T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-21T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-21T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-21T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-21T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-21T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-21T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-21T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    },
+    {
+     "date": "2027-03-22",
+     "slots": [
+      {
+       "time": "10:00",
+       "at": "2027-03-22T08:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "11:00",
+       "at": "2027-03-22T09:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "12:00",
+       "at": "2027-03-22T10:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "13:00",
+       "at": "2027-03-22T11:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "14:00",
+       "at": "2027-03-22T12:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "15:00",
+       "at": "2027-03-22T13:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "16:00",
+       "at": "2027-03-22T14:00:00.000Z",
+       "free": true
+      },
+      {
+       "time": "17:00",
+       "at": "2027-03-22T15:00:00.000Z",
+       "free": true
+      }
+     ]
+    }
+   ]
+  },
+  "saved": {
+   "items": [
+    {
+     "id": 43,
+     "code": "R-101",
+     "title": "A bright apartment by the park",
+     "type": "Apartment",
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 511000000,
+     "area": 160,
+     "bedrooms": 3,
+     "bathrooms": 2,
+     "floor": 4,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/hall.jpg",
+     "project": null,
+     "has_tour": false,
+     "saved": true
+    },
+    {
+     "id": 31,
+     "code": "701",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "sold",
+     "price_cents": null,
+     "area": 215,
+     "bedrooms": 3,
+     "bathrooms": 3,
+     "floor": 7,
+     "city": "New Cairo",
+     "cover": "https://demo.yallapp.test/realty-photos/living.jpg",
+     "project": {
+      "id": 15,
+      "name": "Rawda Tower"
+     },
+     "has_tour": true,
+     "saved": true
+    },
+    {
+     "id": 9,
+     "code": "V1",
+     "title": null,
+     "type": null,
+     "purpose": "sale",
+     "status": "available",
+     "price_cents": 1858200000,
+     "area": 380,
+     "bedrooms": 5,
+     "bathrooms": 5,
+     "floor": null,
+     "city": "Sheikh Zayed",
+     "cover": "https://demo.yallapp.test/realty-photos/villa.jpg",
+     "project": {
+      "id": 1,
+      "name": "Waha Villas"
+     },
+     "has_tour": true,
+     "saved": true
+    }
+   ]
+  },
+  "visit": {
+   "id": 46,
+   "unit_id": 9,
+   "project_id": 1,
+   "what": "V1 · Waha Villas",
+   "at": "2027-03-04T09:00:00.000Z",
+   "status": "requested",
+   "note": null,
+   "can_cancel": true
+  },
+  "waiting": {
+   "viewings": [
+    {
+     "id": 46,
+     "unit_id": 9,
+     "project_id": 1,
+     "what": "V1 · Waha Villas",
+     "at": "2027-03-04T09:00:00.000Z",
+     "status": "requested",
+     "note": null,
+     "can_cancel": true
+    }
+   ],
+   "contracts": [
+    {
+     "id": 50,
+     "number": "C-0001",
+     "status": "sent",
+     "unit_id": 31,
+     "unit": "701",
+     "project": "Rawda Tower",
+     "place": "Garden Street, in front of the park، New Cairo",
+     "area": 215,
+     "client_name": "Layla Hassan",
+     "price_cents": 885843000,
+     "terms": "The buyer receives the home on the handover date above.\nEach instalment is paid when it is due, with two weeks of grace.\nThe company repairs building defects for ten years.",
+     "signed_at": null,
+     "signed_name": null,
+     "paid_cents": 0,
+     "left_cents": 885843000,
+     "late": 2,
+     "next": {
+      "due_on": "2026-10-01",
+      "amount_cents": 88584300
+     },
+     "payments": [
+      {
+       "seq": 0,
+       "due_on": "2026-10-01",
+       "amount_cents": 88584300,
+       "paid": false,
+       "late": true
+      },
+      {
+       "seq": 1,
+       "due_on": "2027-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": true
+      },
+      {
+       "seq": 2,
+       "due_on": "2027-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 3,
+       "due_on": "2027-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 4,
+       "due_on": "2027-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 5,
+       "due_on": "2028-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 6,
+       "due_on": "2028-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 7,
+       "due_on": "2028-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 8,
+       "due_on": "2028-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 9,
+       "due_on": "2029-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 10,
+       "due_on": "2029-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 11,
+       "due_on": "2029-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 12,
+       "due_on": "2029-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 13,
+       "due_on": "2030-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 14,
+       "due_on": "2030-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 15,
+       "due_on": "2030-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 16,
+       "due_on": "2030-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 17,
+       "due_on": "2031-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 18,
+       "due_on": "2031-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 19,
+       "due_on": "2031-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 20,
+       "due_on": "2031-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 21,
+       "due_on": "2032-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 22,
+       "due_on": "2032-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 23,
+       "due_on": "2032-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 24,
+       "due_on": "2032-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 25,
+       "due_on": "2033-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 26,
+       "due_on": "2033-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 27,
+       "due_on": "2033-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 28,
+       "due_on": "2033-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 29,
+       "due_on": "2034-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 30,
+       "due_on": "2034-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 31,
+       "due_on": "2034-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 32,
+       "due_on": "2034-10-01",
+       "amount_cents": 24915400,
+       "paid": false,
+       "late": false
+      }
+     ]
+    }
+   ]
+  },
+  "mine": {
+   "viewings": [
+    {
+     "id": 46,
+     "unit_id": 9,
+     "project_id": 1,
+     "what": "V1 · Waha Villas",
+     "at": "2027-03-04T09:00:00.000Z",
+     "status": "requested",
+     "note": null,
+     "can_cancel": true
+    }
+   ],
+   "contracts": [
+    {
+     "id": 50,
+     "number": "C-0001",
+     "status": "signed",
+     "unit_id": 31,
+     "unit": "701",
+     "project": "Rawda Tower",
+     "place": "Garden Street, in front of the park، New Cairo",
+     "area": 215,
+     "client_name": "Layla Hassan",
+     "price_cents": 885843000,
+     "terms": "The buyer receives the home on the handover date above.\nEach instalment is paid when it is due, with two weeks of grace.\nThe company repairs building defects for ten years.",
+     "signed_at": "2026-10-01T08:00:00.000Z",
+     "signed_name": "Layla Hassan",
+     "paid_cents": 113498600,
+     "left_cents": 772344400,
+     "late": 0,
+     "next": {
+      "due_on": "2027-04-01",
+      "amount_cents": 24914300
+     },
+     "payments": [
+      {
+       "seq": 0,
+       "due_on": "2026-10-01",
+       "amount_cents": 88584300,
+       "paid": true,
+       "late": false
+      },
+      {
+       "seq": 1,
+       "due_on": "2027-01-01",
+       "amount_cents": 24914300,
+       "paid": true,
+       "late": false
+      },
+      {
+       "seq": 2,
+       "due_on": "2027-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 3,
+       "due_on": "2027-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 4,
+       "due_on": "2027-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 5,
+       "due_on": "2028-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 6,
+       "due_on": "2028-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 7,
+       "due_on": "2028-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 8,
+       "due_on": "2028-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 9,
+       "due_on": "2029-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 10,
+       "due_on": "2029-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 11,
+       "due_on": "2029-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 12,
+       "due_on": "2029-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 13,
+       "due_on": "2030-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 14,
+       "due_on": "2030-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 15,
+       "due_on": "2030-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 16,
+       "due_on": "2030-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 17,
+       "due_on": "2031-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 18,
+       "due_on": "2031-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 19,
+       "due_on": "2031-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 20,
+       "due_on": "2031-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 21,
+       "due_on": "2032-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 22,
+       "due_on": "2032-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 23,
+       "due_on": "2032-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 24,
+       "due_on": "2032-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 25,
+       "due_on": "2033-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 26,
+       "due_on": "2033-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 27,
+       "due_on": "2033-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 28,
+       "due_on": "2033-10-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 29,
+       "due_on": "2034-01-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 30,
+       "due_on": "2034-04-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 31,
+       "due_on": "2034-07-01",
+       "amount_cents": 24914300,
+       "paid": false,
+       "late": false
+      },
+      {
+       "seq": 32,
+       "due_on": "2034-10-01",
+       "amount_cents": 24915400,
+       "paid": false,
+       "late": false
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

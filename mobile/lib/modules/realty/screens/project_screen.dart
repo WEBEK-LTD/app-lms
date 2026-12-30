@@ -106,193 +106,203 @@ class _ProjectState extends ConsumerState<_Project> {
     return Column(
       children: [
         Expanded(
-          child: ListView(
-            padding: EdgeInsets.zero,
-            children: [
-              Stack(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 34),
-                    child: picture != null && floors.isNotEmpty
-                        ? StoreyPicture(
-                            picture: picture,
-                            floors: floors,
-                            floor: _floor,
-                            stateOf: (f) => _stateOf(_homes(f)),
-                            onPick: _pick,
-                            maxHeight: height * 0.72,
-                          )
-                        : SizedBox(
-                            height: height * 0.52,
-                            child: PhotoPager(
-                              photos: d.photos,
-                              seed: project.id,
+          child: ClockVeil(
+            after: height * 0.4,
+            child: ListView(
+              padding: EdgeInsets.zero,
+              children: [
+                Stack(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 34),
+                      child: picture != null && floors.isNotEmpty
+                          ? StoreyPicture(
+                              picture: picture,
+                              floors: floors,
+                              floor: _floor,
+                              stateOf: (f) => _stateOf(_homes(f)),
+                              onPick: _pick,
+                              maxHeight: height * 0.72,
+                            )
+                          : SizedBox(
+                              height: height * 0.52,
+                              child: PhotoPager(
+                                photos: d.photos,
+                                seed: project.id,
+                              ),
                             ),
-                          ),
-                  ),
-                  PositionedDirectional(
-                    top: top + 12,
-                    start: 16,
-                    child: const GlassBack(),
-                  ),
-                  PositionedDirectional(
-                    top: top + 12,
-                    end: 16,
-                    child: GlassButton(
-                      icon: RealtyIcons.ask,
-                      label: l10n.realtyAsk,
-                      onPressed: () => askOffice(
-                        context,
-                        ref,
-                        project: project.id,
-                        from: RealtyPaths.project(project.id),
-                      ),
                     ),
-                  ),
-                  Positioned(
-                    left: 14,
-                    right: 14,
-                    bottom: 0,
-                    child: RiseIn(
-                      child: Frosted(
-                        strength: 0.88,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(
-                              project.name,
-                              style: TextStyle(
-                                fontSize: 32,
-                                height: 1.15,
-                                fontWeight: FontWeight.w700,
-                                color: p.text,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              [
-                                project.city,
-                                realtyHandoverText(l10n, project.handover),
-                                l10n.realtyAvailableCount(project.available),
-                              ].nonNulls.join(' · '),
-                              style: TextStyle(
-                                fontSize: 15.5,
-                                height: 1.4,
-                                color: p.textSecondary,
-                              ),
-                            ),
-                          ],
+                    PositionedDirectional(
+                      top: top + 12,
+                      start: 16,
+                      child: const GlassBack(),
+                    ),
+                    PositionedDirectional(
+                      top: top + 12,
+                      end: 16,
+                      child: GlassButton(
+                        icon: RealtyIcons.ask,
+                        label: l10n.realtyAsk,
+                        onPressed: () => askOffice(
+                          context,
+                          ref,
+                          project: project.id,
+                          from: RealtyPaths.project(project.id),
                         ),
                       ),
                     ),
+                    Positioned(
+                      left: 14,
+                      right: 14,
+                      bottom: 0,
+                      child: RiseIn(
+                        child: Frosted(
+                          strength: 0.88,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(
+                                project.name,
+                                style: TextStyle(
+                                  fontSize: 32,
+                                  height: 1.15,
+                                  fontWeight: FontWeight.w700,
+                                  color: p.text,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                [
+                                  project.city,
+                                  realtyHandoverText(l10n, project.handover),
+                                ].nonNulls.join(' · '),
+                                style: TextStyle(
+                                  fontSize: 15.5,
+                                  height: 1.4,
+                                  color: p.textSecondary,
+                                ),
+                              ),
+                              Text(
+                                l10n.realtyAvailableCount(project.available),
+                                style: TextStyle(
+                                  fontSize: 15.5,
+                                  height: 1.4,
+                                  color: p.textSecondary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                if (d.buildings.length > 1) ...[
+                  const SizedBox(height: 20),
+                  ChipRow(
+                    children: [
+                      for (final b in d.buildings)
+                        CalmChip(
+                          label: b.name,
+                          selected: b.id == _building,
+                          onTap: () => setState(() {
+                            _building = b.id;
+                            _floor = _firstFree();
+                          }),
+                        ),
+                    ],
                   ),
                 ],
-              ),
-              if (d.buildings.length > 1) ...[
-                const SizedBox(height: 20),
-                ChipRow(
-                  children: [
-                    for (final b in d.buildings)
-                      CalmChip(
-                        label: b.name,
-                        selected: b.id == _building,
-                        onTap: () => setState(() {
-                          _building = b.id;
-                          _floor = _firstFree();
-                        }),
-                      ),
-                  ],
-                ),
-              ],
-              if (floors.isNotEmpty) ...[
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 22, 20, 12),
-                  child: Text(
-                    l10n.realtyPickFloor,
-                    style: TextStyle(fontSize: 15.5, color: p.textSecondary),
+                if (floors.isNotEmpty) ...[
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 22, 20, 12),
+                    child: Text(
+                      l10n.realtyPickFloor,
+                      style: TextStyle(fontSize: 15.5, color: p.textSecondary),
+                    ),
                   ),
-                ),
-                ChipRow(
-                  children: [
-                    for (final f in floors)
-                      _FloorChip(
-                        floor: f,
-                        state: _stateOf(_homes(f)),
-                        selected: f == _floor,
-                        onTap: () => _pick(f),
+                  ChipRow(
+                    children: [
+                      for (final f in floors)
+                        _FloorChip(
+                          floor: f,
+                          state: _stateOf(_homes(f)),
+                          selected: f == _floor,
+                          onTap: () => _pick(f),
+                        ),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 280),
+                      child: Column(
+                        key: ValueKey('$_building-$_floor'),
+                        children: [
+                          for (final h in _homes(_floor))
+                            _HomeRow(home: h, config: config, detail: d),
+                        ],
                       ),
-                  ],
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 280),
+                    ),
+                  ),
+                ] else if (d.homes.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
                     child: Column(
-                      key: ValueKey('$_building-$_floor'),
                       children: [
-                        for (final h in _homes(_floor))
+                        for (final h in d.homes.take(60))
                           _HomeRow(home: h, config: config, detail: d),
                       ],
                     ),
                   ),
-                ),
-              ] else if (d.homes.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                  padding: readablePadding(context, bottom: 30),
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      for (final h in d.homes.take(60))
-                        _HomeRow(home: h, config: config, detail: d),
+                      if (d.description != null) ...[
+                        RealtyHeading(l10n.realtyAbout),
+                        Text(
+                          d.description!,
+                          style: TextStyle(
+                            fontSize: 16.5,
+                            height: 1.65,
+                            color: p.textBody,
+                          ),
+                        ),
+                      ],
+                      if (d.video != null) ...[
+                        const SizedBox(height: 18),
+                        VideoButton(url: d.video!),
+                      ],
+                      if (d.features.isNotEmpty) ...[
+                        RealtyHeading(l10n.realtyFeatures),
+                        FeatureList(d.features),
+                      ],
                     ],
                   ),
                 ),
-              Padding(
-                padding: readablePadding(context, bottom: 30),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (d.description != null) ...[
-                      RealtyHeading(l10n.realtyAbout),
-                      Text(
-                        d.description!,
-                        style: TextStyle(
-                          fontSize: 16.5,
-                          height: 1.65,
-                          color: p.textBody,
-                        ),
+                if (picture != null && d.photos.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 30),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(realtyCard),
+                      child: AspectRatio(
+                        aspectRatio: 1.25,
+                        child: PhotoPager(photos: d.photos, seed: project.id),
                       ),
-                    ],
-                    if (d.video != null) ...[
-                      const SizedBox(height: 18),
-                      VideoButton(url: d.video!),
-                    ],
-                    if (d.features.isNotEmpty) ...[
-                      RealtyHeading(l10n.realtyFeatures),
-                      FeatureList(d.features),
-                    ],
-                  ],
-                ),
-              ),
-              if (picture != null && d.photos.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 30),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(realtyCard),
-                    child: AspectRatio(
-                      aspectRatio: 1.25,
-                      child: PhotoPager(photos: d.photos, seed: project.id),
                     ),
                   ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 30),
+                  child: PlaceCard(
+                    place: [d.address, project.city].nonNulls.join(' · '),
+                    lat: d.lat,
+                    lng: d.lng,
+                  ),
                 ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 30),
-                child: PlaceCard(
-                  place: [d.address, project.city].nonNulls.join(' · '),
-                  lat: d.lat,
-                  lng: d.lng,
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
         if (config.visits)
@@ -552,7 +562,7 @@ class _HomeRow extends StatelessWidget {
                     borderRadius: BorderRadius.circular(18),
                     child: photo == null
                         ? ColoredBox(
-                            color: p.primarySoft,
+                            color: p.accentSoft,
                             child: Center(
                               child: Text(
                                 home.code,
@@ -560,7 +570,7 @@ class _HomeRow extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 17,
                                   fontWeight: FontWeight.w700,
-                                  color: p.onPrimarySoft,
+                                  color: p.primary,
                                 ),
                               ),
                             ),

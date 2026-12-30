@@ -1,3 +1,4 @@
+import { REALTY_TEMPLATE_ID } from "../studio/realty-template";
 import type { AppScreen } from "../marketing";
 import { projectTemplatePicture } from "../studio/project-templates";
 import { TEMPLATES, type TemplateInfo } from "../studio/sections";
@@ -29,9 +30,12 @@ export interface StartTemplate {
 /** Drawn as another on the page: the premium academy's first template is its demo's look A, without that look's newer headers. */
 const SAME_AS_A_LOOK: ReadonlySet<string> = new Set([PREMIUM_ACADEMY_TEMPLATE]);
 
+/** 310 Of a kind still being built, which no public page shows yet. */
+const BUILDING: ReadonlySet<string> = new Set([REALTY_TEMPLATE_ID]);
+
 /** Whether /start offers it: a whole app's, that any account may take (a client's own, `sites`, is theirs alone). */
 export function offeredOnStart(t: TemplateInfo): boolean {
-  return Boolean(t.project) && !t.sites && !SAME_AS_A_LOOK.has(t.id);
+  return Boolean(t.project) && !t.sites && !SAME_AS_A_LOOK.has(t.id) && !BUILDING.has(t.id);
 }
 
 /** The demo a template is shown with: its own; its shop type's (Maarad, with the clothes shop); else the demo of its kind (the showrooms, with Majd Motors). */

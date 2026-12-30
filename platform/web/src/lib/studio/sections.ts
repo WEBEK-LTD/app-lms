@@ -5,6 +5,7 @@ import { ACADEMY_PROJECT, academyHome, type TemplateProject } from "./academy";
 import { BEDO_PROJECT, BEDO_SITE, bedoHome } from "./bedo-pro";
 import { showroomTemplates } from "./showroom-templates";
 import { showroomPremiumTemplates } from "./showroom-premium";
+import { realtyTemplates } from "./realty-template";
 import { maaradTemplates } from "./maarad";
 import { DEMO_HOME_TEMPLATES, DEMO_ICONS, demoTemplateId, studioDemoOf, studioNoteOf, translating } from "./demo-templates";
 import { newNodeId } from "./elements";
@@ -438,7 +439,9 @@ export type SectionWord =
   // 260 The car showroom templates (lib/studio/words/showroom.ts).
   | Extract<AppWord, `sr${string}`>
   // 289 Maarad, the clothes marketplace (lib/studio/words/maarad.ts).
-  | Extract<AppWord, `mrd${string}`>;
+  | Extract<AppWord, `mrd${string}`>
+  // 310 The real estate company's own tab (lib/studio/words/realty.ts).
+  | Extract<AppWord, `rn${string}`>;
 
 export interface SectionContext {
   brand: string;
@@ -1428,6 +1431,8 @@ export const TEMPLATES: readonly TemplateInfo[] = [
   ...showroomTemplates(),
   // 266 The car showroom, premium: Majd the night gallery and Raya the bold day, after the three (lib/studio/showroom-premium.ts).
   ...showroomPremiumTemplates(),
+  // 310 The real estate company: Nasma, daylight and calm (lib/studio/realty-template.ts).
+  ...realtyTemplates(),
   // 289 Maarad, the clothes marketplace: the whole project, its boutiques, sale and codes (lib/studio/maarad.ts).
   ...maaradTemplates(),
   typed("courses", "school", { types: ["lms"] }, ["hero", "stats", "products", "review"], { type: "logo_actions", buttons: ["menu", "notifications", "account"] }, { word: "ctaLearn", action: screen("courses") }),
