@@ -88,3 +88,10 @@ export const idOf = (id: string | null | undefined): number | null => {
   const n = Number(id);
   return id && /^\d+$/.test(id) && Number.isSafeInteger(n) && n > 0 ? n : null;
 };
+
+/** A text of the dashboard's dictionary without the tags its page draws (bold, a link), as plain words. */
+export const wordsOnly = (text: string): string =>
+  text
+    .split("<")
+    .map((part, i) => (i === 0 ? part : part.slice(part.indexOf(">") + 1)))
+    .join("");
