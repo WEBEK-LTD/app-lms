@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { saveRealtySettingsAction } from "@/app/actions/realty";
 import { CurrencyPicker } from "@/components/currency-picker";
-import { useDashT } from "@/components/dashboard-i18n";
+import { useDashLang, useDashT } from "@/components/dashboard-i18n";
 import { TimeZonePicker } from "@/components/time-zone-picker";
 import { REALTY_ASSIGN, type RealtySettings } from "@/lib/realty/types";
 import { Choice, TextField, useRealtyAction } from "../fields";
@@ -11,8 +11,12 @@ import { Choice, TextField, useRealtyAction } from "../fields";
 /** 310 The office: who new clients go to, its currency and how to reach it. */
 export function OfficeForm({ initial, people }: { initial: RealtySettings; people: { id: string; name: string }[] }) {
   const t = useDashT();
+  const lang = useDashLang();
   const { run, pending, error, notice } = useRealtyAction();
-  const [form, setForm] = useState({ ...initial, name: initial.name ?? "", address: initial.address ?? "", city: initial.city ?? "", phone: initial.phone ?? "", whatsapp: initial.whatsapp ?? "", email: initial.email ?? "", leads: { ...initial.leads, lateMinutes: String(initial.leads.lateMinutes) } });
+  const [form, setForm] = useState({ ...initial, name: initial.name ?? "", address: initial.address ?? "", city: initial.city ?? "", phone: initial.phone ?? "", whatsapp: initial.whatsapp ?? "", email: initial.email ?? "", leads: { ...initial.leads, lateMinutes: String(initial.leads.lateMinutes) },
+    viewings: { ...initial.viewings, minutes: String(initial.viewings.minutes), atOnce: String(initial.viewings.atOnce), daysAhead: String(initial.viewings.daysAhead) },
+    contracts: { terms: initial.contracts.terms ?? "", commissionPercent: String(initial.contracts.commissionPercent) },
+  });
   const [saved, setSaved] = useState(false);
   const set =
     <K extends keyof typeof form>(key: K) =>
@@ -21,6 +25,8 @@ export function OfficeForm({ initial, people }: { initial: RealtySettings; peopl
       setForm((f) => ({ ...f, [key]: value }));
     };
   const leads = (patch: Partial<typeof form.leads>) => set("leads")({ ...form.leads, ...patch });
+  const visits = (patch: Partial<typeof form.viewings>) => set("viewings")({ ...form.viewings, ...patch });
+  const days = Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : lang, { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 0, 4 + i))));
   return (
     <form
       noValidate
@@ -57,6 +63,41 @@ export function OfficeForm({ initial, people }: { initial: RealtySettings; peopl
         <div className="max-w-[320px]">
           <TextField label={t("realty.lateAfter")} value={form.leads.lateMinutes} onChange={(v) => leads({ lateMinutes: v })} error={error("leads.lateMinutes")} inputMode="numeric" hint={t("realty.lateAfterHint")} />
         </div>
+      </section>
+      <section className="rl-card flex flex-col gap-5 p-5 sm:p-7">
+        <h2 className="m-0 text-[19px] font-bold">{t("realty.visits")}</h2>
+        <div>
+          <button type="button" className="rl-chip" aria-pressed={form.viewings.on} onClick={() => visits({ on: !form.viewings.on })}>
+            {t("realty.visitsOn")}
+          </button>
+        </div>
+        {form.viewings.on ? (
+          <>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <TextField label={t("realty.opens")} value={form.viewings.opens} onChange={(v) => visits({ opens: v })} error={error("viewings.opens")} type="time" />
+              <TextField label={t("realty.closes")} value={form.viewings.closes} onChange={(v) => visits({ closes: v })} error={error("viewings.closes")} type="time" />
+              <TextField label={t("realty.visitMinutes")} value={form.viewings.minutes} onChange={(v) => visits({ minutes: v })} error={error("viewings.minutes")} inputMode="numeric" />
+              <TextField label={t("realty.visitsAtOnce")} value={form.viewings.atOnce} onChange={(v) => visits({ atOnce: v })} error={error("viewings.atOnce")} inputMode="numeric" />
+              <TextField label={t("realty.daysAhead")} value={form.viewings.daysAhead} onChange={(v) => visits({ daysAhead: v })} error={error("viewings.daysAhead")} inputMode="numeric" />
+            </div>
+            <fieldset className="m-0 flex min-w-0 flex-wrap gap-2 border-0 p-0">
+              <legend className="mb-2 p-0 text-sm font-semibold">{t("realty.closedDays")}</legend>
+              {days.map((day, i) => (
+                <label key={day} className="rl-chip">
+                  <input type="checkbox" className="sr-only" checked={form.viewings.closedDays.includes(i)} onChange={(e) => visits({ closedDays: e.target.checked ? [...form.viewings.closedDays, i] : form.viewings.closedDays.filter((d) => d !== i) })} />
+                  {day}
+                </label>
+              ))}
+            </fieldset>
+          </>
+        ) : null}
+      </section>
+      <section className="rl-card flex flex-col gap-5 p-5 sm:p-7">
+        <h2 className="m-0 text-[19px] font-bold">{t("realty.contracts")}</h2>
+        <div className="max-w-[320px]">
+          <TextField label={t("realty.commissionPercent")} value={form.contracts.commissionPercent} onChange={(v) => set("contracts")({ ...form.contracts, commissionPercent: v })} error={error("contracts.commissionPercent")} inputMode="decimal" />
+        </div>
+        <TextField label={t("realty.usualTerms")} value={form.contracts.terms} onChange={(v) => set("contracts")({ ...form.contracts, terms: v })} error={error("contracts.terms")} rows={8} maxLength={20000} hint={t("realty.usualTermsHint")} />
       </section>
       <section className="rl-card flex flex-col gap-5 p-5 sm:p-7">
         <h2 className="m-0 text-[19px] font-bold">{t("realty.office")}</h2>

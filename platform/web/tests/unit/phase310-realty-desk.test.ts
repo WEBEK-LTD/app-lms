@@ -69,7 +69,7 @@ describe("310 the office's desk", () => {
 
   const made = async () => {
     const { id } = await ok(actions.saveRealtyProjectAction(null, PROJECT));
-    const { models } = await ok(actions.saveRealtyModelsAction(id, [{ id: null, name: "A", area: "120", bedrooms: "3", bathrooms: "", description: "", photos: [], floorPlan: null }]));
+    const { models } = await ok(actions.saveRealtyModelsAction(id, [{ id: null, name: "A", area: "120", bedrooms: "3", bathrooms: "", description: "", photos: [], floorPlan: null, rooms: [] }]));
     await ok(actions.buildRealtyUnitsAction(id, { buildings: [{ name: "عمارة A", floors: 3 }], slots: [0, null], firstFloor: 1, purpose: "sale" }));
     return { id, models };
   };
@@ -80,7 +80,7 @@ describe("310 the office's desk", () => {
     const units = await state.realty.listUnits({ appId: state.app.id, projectId: id });
     expect(units.map((u) => [u.code, u.priceCents])).toEqual([["301", 5_562_000_00], ["302", null], ["201", 5_481_000_00], ["202", null], ["101", 5_400_000_00], ["102", null]]);
     expect(await actions.saveRealtyProjectAction(id, { ...PROJECT, name: " ", plan: { downPercent: "120", years: "", every: 3 }, price: { perMetreCents: "كتير", floorPercent: "1" } })).toEqual({ ok: false, reason: "check", errors: { name: "required", "plan.downPercent": "number", "plan.years": "number", "price.perMetreCents": "price" } });
-    expect(await actions.saveRealtyModelsAction(id, [{ id: null, name: "A", area: "", bedrooms: "x", bathrooms: "", description: "", photos: [], floorPlan: null }])).toEqual({ ok: false, reason: "check", errors: { "0.area": "number", "0.bedrooms": "number" } });
+    expect(await actions.saveRealtyModelsAction(id, [{ id: null, name: "A", area: "", bedrooms: "x", bathrooms: "", description: "", photos: [], floorPlan: null, rooms: [] }])).toEqual({ ok: false, reason: "check", errors: { "0.area": "number", "0.bedrooms": "number" } });
   });
 
   it("never takes another account's picture", async () => {
@@ -145,7 +145,7 @@ describe("310 the office's desk", () => {
   });
 
   it("saves the office's settings, with someone for new clients to go to", async () => {
-    const input = { ...DEFAULT_REALTY_SETTINGS, currency: "EGP", name: "", address: "", city: "", phone: "01012345678", whatsapp: "", email: "", leads: { assign: "turns", agents: ["stranger"], lateMinutes: "20" } };
+    const input = { ...DEFAULT_REALTY_SETTINGS, currency: "EGP", name: "", address: "", city: "", phone: "01012345678", whatsapp: "", email: "", leads: { assign: "turns", agents: ["stranger"], lateMinutes: "20" }, contracts: { terms: "", commissionPercent: "2.5" } };
     expect(await actions.saveRealtySettingsAction(input)).toEqual({ ok: false, reason: "check", errors: { "leads.agents": "required" } });
     await ok(actions.saveRealtySettingsAction({ ...input, leads: { ...input.leads, agents: [karim.id, "stranger"] } }));
     expect(await state.realty.getSettings(state.app.id)).toMatchObject({ phone: "+201012345678", leads: { agents: [karim.id], lateMinutes: 20 } });

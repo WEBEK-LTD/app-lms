@@ -52,7 +52,11 @@ final travelModule = AppModule(
     BuiltInScreen.showroomRent ||
     BuiltInScreen.showroomSell ||
     BuiltInScreen.showroomSaved ||
-    BuiltInScreen.myShowroom => null,
+    BuiltInScreen.myShowroom ||
+    BuiltInScreen.realtyHome ||
+    BuiltInScreen.realtySearch ||
+    BuiltInScreen.realtySaved ||
+    BuiltInScreen.myRealty => null,
     BuiltInScreen.messages => config?.chat == null ? null : Paths.chat,
     BuiltInScreen.account => Paths.account,
     BuiltInScreen.settings => Paths.settings,

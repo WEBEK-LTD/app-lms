@@ -1265,6 +1265,17 @@ abstract class YallappApi {
     bool signedIn = false,
   });
 
+  /// 310 Real estate companies: the hosted API's /realty and /me/realty
+  /// endpoints, as they answer (the realty module's realty_api.dart types
+  /// them). [signedIn] for the person's own (`/me/realty`).
+  Future<dynamic> realty(
+    String method,
+    String path, {
+    Map<String, dynamic>? query,
+    Object? body,
+    bool signedIn = false,
+  });
+
   /// 235 Community apps: the app's own community, the community engine
   /// with this app as its tenant (/api/app/{app_id}/community/v1, paths from
   /// `/community/v1`). It signs in with its own token ([bearer]), which the
@@ -4183,6 +4194,24 @@ class HttpYallappApi implements YallappApi {
 
   @override
   Future<dynamic> travel(
+    String method,
+    String path, {
+    Map<String, dynamic>? query,
+    Object? body,
+    bool signedIn = false,
+  }) => _send(
+    method,
+    path,
+    signedIn ? _required : _optional,
+    (data) => data,
+    body: body,
+    query: query,
+  );
+
+  // 310 Real estate companies.
+
+  @override
+  Future<dynamic> realty(
     String method,
     String path, {
     Map<String, dynamic>? query,

@@ -481,6 +481,13 @@ enum BuiltInScreen {
   showroomSell,
   showroomSaved,
   myShowroom,
+
+  /// 310 A real estate company: exploring its projects, the search, the
+  /// saved homes, and the person's visits and contract.
+  realtyHome,
+  realtySearch,
+  realtySaved,
+  myRealty,
 }
 
 enum OpenIn { inApp, browser }

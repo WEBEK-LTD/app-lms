@@ -15658,4 +15658,387 @@ class OverlayLocalizations extends AppLocalizations {
 
   @override
   String get roadPayNote => overlay.text('roadPayNote') ?? base.roadPayNote;
+
+  @override
+  String get realtyTabHome =>
+      overlay.text('realtyTabHome') ?? base.realtyTabHome;
+
+  @override
+  String get realtyTabMine =>
+      overlay.text('realtyTabMine') ?? base.realtyTabMine;
+
+  @override
+  String get realtyProjects =>
+      overlay.text('realtyProjects') ?? base.realtyProjects;
+
+  @override
+  String get realtyProperties =>
+      overlay.text('realtyProperties') ?? base.realtyProperties;
+
+  @override
+  String realtyFrom(String price) =>
+      overlay.format('realtyFrom', {'price': price}) ?? base.realtyFrom(price);
+
+  @override
+  String get realtyAskPrice =>
+      overlay.text('realtyAskPrice') ?? base.realtyAskPrice;
+
+  @override
+  String get realtyForSale =>
+      overlay.text('realtyForSale') ?? base.realtyForSale;
+
+  @override
+  String get realtyForRent =>
+      overlay.text('realtyForRent') ?? base.realtyForRent;
+
+  @override
+  String get realtyReadyNow =>
+      overlay.text('realtyReadyNow') ?? base.realtyReadyNow;
+
+  @override
+  String realtyHandover(String date) =>
+      overlay.format('realtyHandover', {'date': date}) ??
+      base.realtyHandover(date);
+
+  @override
+  String realtyArea(String area) =>
+      overlay.format('realtyArea', {'area': area}) ?? base.realtyArea(area);
+
+  @override
+  String realtyAreaFeet(String area) =>
+      overlay.format('realtyAreaFeet', {'area': area}) ??
+      base.realtyAreaFeet(area);
+
+  @override
+  String realtyFloor(String floor) =>
+      overlay.format('realtyFloor', {'floor': floor}) ??
+      base.realtyFloor(floor);
+
+  @override
+  String get realtyGround => overlay.text('realtyGround') ?? base.realtyGround;
+
+  @override
+  String realtyUnit(String code) =>
+      overlay.format('realtyUnit', {'code': code}) ?? base.realtyUnit(code);
+
+  @override
+  String get realtyAvailable =>
+      overlay.text('realtyAvailable') ?? base.realtyAvailable;
+
+  @override
+  String get realtyReserved =>
+      overlay.text('realtyReserved') ?? base.realtyReserved;
+
+  @override
+  String get realtySold => overlay.text('realtySold') ?? base.realtySold;
+
+  @override
+  String get realtySeeProject =>
+      overlay.text('realtySeeProject') ?? base.realtySeeProject;
+
+  @override
+  String get realtyPickFloor =>
+      overlay.text('realtyPickFloor') ?? base.realtyPickFloor;
+
+  @override
+  String get realtyModels => overlay.text('realtyModels') ?? base.realtyModels;
+
+  @override
+  String get realtyFeatures =>
+      overlay.text('realtyFeatures') ?? base.realtyFeatures;
+
+  @override
+  String get realtyAbout => overlay.text('realtyAbout') ?? base.realtyAbout;
+
+  @override
+  String get realtyLocation =>
+      overlay.text('realtyLocation') ?? base.realtyLocation;
+
+  @override
+  String get realtyOpenMap =>
+      overlay.text('realtyOpenMap') ?? base.realtyOpenMap;
+
+  @override
+  String get realtyFloorPlan =>
+      overlay.text('realtyFloorPlan') ?? base.realtyFloorPlan;
+
+  @override
+  String get realtyTour => overlay.text('realtyTour') ?? base.realtyTour;
+
+  @override
+  String get realtyTourHint =>
+      overlay.text('realtyTourHint') ?? base.realtyTourHint;
+
+  @override
+  String get realtyVideo => overlay.text('realtyVideo') ?? base.realtyVideo;
+
+  @override
+  String get realtyInstalments =>
+      overlay.text('realtyInstalments') ?? base.realtyInstalments;
+
+  @override
+  String get realtyDown => overlay.text('realtyDown') ?? base.realtyDown;
+
+  @override
+  String realtyOverYears(int count) =>
+      overlay.format('realtyOverYears', {'count': count}) ??
+      base.realtyOverYears(count);
+
+  @override
+  String get realtyEvery1 => overlay.text('realtyEvery1') ?? base.realtyEvery1;
+
+  @override
+  String get realtyEvery3 => overlay.text('realtyEvery3') ?? base.realtyEvery3;
+
+  @override
+  String get realtyEvery6 => overlay.text('realtyEvery6') ?? base.realtyEvery6;
+
+  @override
+  String get realtyEvery12 =>
+      overlay.text('realtyEvery12') ?? base.realtyEvery12;
+
+  @override
+  String get realtyPlanNote =>
+      overlay.text('realtyPlanNote') ?? base.realtyPlanNote;
+
+  @override
+  String get realtyBookVisit =>
+      overlay.text('realtyBookVisit') ?? base.realtyBookVisit;
+
+  @override
+  String get realtyAsk => overlay.text('realtyAsk') ?? base.realtyAsk;
+
+  @override
+  String get realtyAskHint =>
+      overlay.text('realtyAskHint') ?? base.realtyAskHint;
+
+  @override
+  String get realtySend => overlay.text('realtySend') ?? base.realtySend;
+
+  @override
+  String get realtyAsked => overlay.text('realtyAsked') ?? base.realtyAsked;
+
+  @override
+  String get realtyChooseDay =>
+      overlay.text('realtyChooseDay') ?? base.realtyChooseDay;
+
+  @override
+  String get realtyChooseTime =>
+      overlay.text('realtyChooseTime') ?? base.realtyChooseTime;
+
+  @override
+  String get realtyNote => overlay.text('realtyNote') ?? base.realtyNote;
+
+  @override
+  String get realtyVisitBooked =>
+      overlay.text('realtyVisitBooked') ?? base.realtyVisitBooked;
+
+  @override
+  String get realtyVisitBookedText =>
+      overlay.text('realtyVisitBookedText') ?? base.realtyVisitBookedText;
+
+  @override
+  String get realtyNoSlots =>
+      overlay.text('realtyNoSlots') ?? base.realtyNoSlots;
+
+  @override
+  String get realtyCall => overlay.text('realtyCall') ?? base.realtyCall;
+
+  @override
+  String get realtySearchHint =>
+      overlay.text('realtySearchHint') ?? base.realtySearchHint;
+
+  @override
+  String get realtyAny => overlay.text('realtyAny') ?? base.realtyAny;
+
+  @override
+  String get realtyBudget => overlay.text('realtyBudget') ?? base.realtyBudget;
+
+  @override
+  String realtyUpTo(String price) =>
+      overlay.format('realtyUpTo', {'price': price}) ?? base.realtyUpTo(price);
+
+  @override
+  String get realtyKind => overlay.text('realtyKind') ?? base.realtyKind;
+
+  @override
+  String get realtyBedroomsLabel =>
+      overlay.text('realtyBedroomsLabel') ?? base.realtyBedroomsLabel;
+
+  @override
+  String get realtyBathroomsLabel =>
+      overlay.text('realtyBathroomsLabel') ?? base.realtyBathroomsLabel;
+
+  @override
+  String get realtyAreaLabel =>
+      overlay.text('realtyAreaLabel') ?? base.realtyAreaLabel;
+
+  @override
+  String get realtyPriceLabel =>
+      overlay.text('realtyPriceLabel') ?? base.realtyPriceLabel;
+
+  @override
+  String get realtyFloorLabel =>
+      overlay.text('realtyFloorLabel') ?? base.realtyFloorLabel;
+
+  @override
+  String realtyAtLeast(int count) =>
+      overlay.format('realtyAtLeast', {'count': count}) ??
+      base.realtyAtLeast(count);
+
+  @override
+  String realtyShowHomes(int count) =>
+      overlay.format('realtyShowHomes', {'count': count}) ??
+      base.realtyShowHomes(count);
+
+  @override
+  String realtyAvailableCount(int count) =>
+      overlay.format('realtyAvailableCount', {'count': count}) ??
+      base.realtyAvailableCount(count);
+
+  @override
+  String realtyBedrooms(int count) =>
+      overlay.format('realtyBedrooms', {'count': count}) ??
+      base.realtyBedrooms(count);
+
+  @override
+  String get realtyClear => overlay.text('realtyClear') ?? base.realtyClear;
+
+  @override
+  String get realtyFilters =>
+      overlay.text('realtyFilters') ?? base.realtyFilters;
+
+  @override
+  String get realtySortArea =>
+      overlay.text('realtySortArea') ?? base.realtySortArea;
+
+  @override
+  String get realtyNothing =>
+      overlay.text('realtyNothing') ?? base.realtyNothing;
+
+  @override
+  String get realtyNothingText =>
+      overlay.text('realtyNothingText') ?? base.realtyNothingText;
+
+  @override
+  String get realtySavedEmpty =>
+      overlay.text('realtySavedEmpty') ?? base.realtySavedEmpty;
+
+  @override
+  String get realtySavedEmptyText =>
+      overlay.text('realtySavedEmptyText') ?? base.realtySavedEmptyText;
+
+  @override
+  String get realtyCompare =>
+      overlay.text('realtyCompare') ?? base.realtyCompare;
+
+  @override
+  String get realtyCompareText =>
+      overlay.text('realtyCompareText') ?? base.realtyCompareText;
+
+  @override
+  String get realtySave => overlay.text('realtySave') ?? base.realtySave;
+
+  @override
+  String get realtyUnsave => overlay.text('realtyUnsave') ?? base.realtyUnsave;
+
+  @override
+  String get realtyVisits => overlay.text('realtyVisits') ?? base.realtyVisits;
+
+  @override
+  String get realtyVisitRequested =>
+      overlay.text('realtyVisitRequested') ?? base.realtyVisitRequested;
+
+  @override
+  String get realtyVisitConfirmed =>
+      overlay.text('realtyVisitConfirmed') ?? base.realtyVisitConfirmed;
+
+  @override
+  String get realtyVisitDone =>
+      overlay.text('realtyVisitDone') ?? base.realtyVisitDone;
+
+  @override
+  String get realtyVisitMissed =>
+      overlay.text('realtyVisitMissed') ?? base.realtyVisitMissed;
+
+  @override
+  String get realtyVisitCancelled =>
+      overlay.text('realtyVisitCancelled') ?? base.realtyVisitCancelled;
+
+  @override
+  String get realtyCancelVisit =>
+      overlay.text('realtyCancelVisit') ?? base.realtyCancelVisit;
+
+  @override
+  String get realtyCancelVisitSure =>
+      overlay.text('realtyCancelVisitSure') ?? base.realtyCancelVisitSure;
+
+  @override
+  String realtyContract(String number) =>
+      overlay.format('realtyContract', {'number': number}) ??
+      base.realtyContract(number);
+
+  @override
+  String get realtyContractRead =>
+      overlay.text('realtyContractRead') ?? base.realtyContractRead;
+
+  @override
+  String get realtyPaid => overlay.text('realtyPaid') ?? base.realtyPaid;
+
+  @override
+  String get realtyLeft => overlay.text('realtyLeft') ?? base.realtyLeft;
+
+  @override
+  String realtyNextPayment(String amount, String date) =>
+      overlay.format('realtyNextPayment', {'amount': amount, 'date': date}) ??
+      base.realtyNextPayment(amount, date);
+
+  @override
+  String get realtyLate => overlay.text('realtyLate') ?? base.realtyLate;
+
+  @override
+  String get realtyPayments =>
+      overlay.text('realtyPayments') ?? base.realtyPayments;
+
+  @override
+  String realtyInstalmentN(String n) =>
+      overlay.format('realtyInstalmentN', {'n': n}) ??
+      base.realtyInstalmentN(n);
+
+  @override
+  String get realtyTerms => overlay.text('realtyTerms') ?? base.realtyTerms;
+
+  @override
+  String get realtyAgree => overlay.text('realtyAgree') ?? base.realtyAgree;
+
+  @override
+  String get realtyFullName =>
+      overlay.text('realtyFullName') ?? base.realtyFullName;
+
+  @override
+  String get realtySign => overlay.text('realtySign') ?? base.realtySign;
+
+  @override
+  String realtySigned(String date, String name) =>
+      overlay.format('realtySigned', {'date': date, 'name': name}) ??
+      base.realtySigned(date, name);
+
+  @override
+  String get realtySignedDone =>
+      overlay.text('realtySignedDone') ?? base.realtySignedDone;
+
+  @override
+  String get realtyMineEmpty =>
+      overlay.text('realtyMineEmpty') ?? base.realtyMineEmpty;
+
+  @override
+  String get realtySignInText =>
+      overlay.text('realtySignInText') ?? base.realtySignInText;
+
+  @override
+  String get realtyNoProjects =>
+      overlay.text('realtyNoProjects') ?? base.realtyNoProjects;
+
+  @override
+  String get realtyOffice => overlay.text('realtyOffice') ?? base.realtyOffice;
 }

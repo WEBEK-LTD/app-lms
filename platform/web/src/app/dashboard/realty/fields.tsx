@@ -151,12 +151,14 @@ export function Stepper({ label, value, onChange, min = 1, max = 99 }: { label: 
 }
 
 const LONGEST = 2400;
+/** A 360° photo is stretched over a whole room: twice as wide as it is high, and larger. */
+const LONGEST_ROUND = 4096;
 
 /** A photo as the app needs it: at most 2,400 pixels a side, so one from a camera goes up quickly. */
-async function smaller(file: File): Promise<Blob> {
+async function smaller(file: File, longest = LONGEST): Promise<Blob> {
   try {
     const bitmap = await createImageBitmap(file);
-    const scale = Math.min(1, LONGEST / Math.max(bitmap.width, bitmap.height));
+    const scale = Math.min(1, longest / Math.max(bitmap.width, bitmap.height));
     if (scale === 1 && file.size < 1_500_000 && /^image\/(png|jpeg)$/.test(file.type)) return file;
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(bitmap.width * scale);
@@ -227,6 +229,60 @@ export function Photos({ label, ids, onChange, single = false, max = 24, hint }:
         ) : null}
       </div>
       {hint ? <span className="text-[13px] text-(--sp-muted)">{hint}</span> : null}
+      {problem ? (
+        <span role="alert" className="text-[13px] font-semibold text-danger">
+          {t(`realty.why_${problem}` as DashKey)}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+/** The rooms seen all around: each a name and its 360° photo, in the order they are walked through. */
+export function Rooms({ rooms, onChange }: { rooms: { name: string; picture: string }[]; onChange: (rooms: { name: string; picture: string }[]) => void }) {
+  const t = useDashT();
+  const [sending, setSending] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const add = async (file: File | undefined) => {
+    if (!file) return;
+    setProblem(null);
+    setSending(true);
+    try {
+      const bitmap = await createImageBitmap(file);
+      const round = Math.abs(bitmap.width / bitmap.height - 2) < 0.1;
+      bitmap.close();
+      if (!round) return setProblem("notRound");
+      const form = new FormData();
+      form.set("file", await smaller(file, LONGEST_ROUND), "room");
+      const reply = await uploadRealtyPhotoAction(form);
+      if (reply.ok) onChange([...rooms, { name: "", picture: reply.id }]);
+      else setProblem(reply.reason);
+    } catch {
+      setProblem("photo");
+    } finally {
+      setSending(false);
+    }
+  };
+  return (
+    <div role="group" aria-label={t("realty.rooms")} className="flex flex-col gap-2">
+      <span className="text-sm font-semibold text-(--sp-ink)">{t("realty.rooms")}</span>
+      <span className="text-[13px] leading-relaxed text-(--sp-muted)">{t("realty.roomsHint")}</span>
+      {rooms.map((room, i) => (
+        <div key={room.picture} className="flex items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element -- an uploaded picture. */}
+          <img src={pictureUrl(room.picture)} alt="" className="h-12 w-24 flex-none rounded-xl object-cover" />
+          <input value={room.name} onChange={(e) => onChange(rooms.map((r, j) => (j === i ? { ...r, name: e.target.value } : r)))} aria-label={t("realty.roomName", { n: i + 1 })} placeholder={t("realty.roomExample")} maxLength={60} className="input !h-11 max-w-[260px]" />
+          <button type="button" className="rl-chip w-10 justify-center !px-0" aria-label={t("realty.roomRemove", { n: i + 1 })} onClick={() => onChange(rooms.filter((_, j) => j !== i))}>
+            <Icon name="close" size={18} />
+          </button>
+        </div>
+      ))}
+      {rooms.length < 20 ? (
+        <label className="rl-quiet self-start focus-within:outline-2">
+          {sending ? t("realty.photoSending", { count: 1 }) : t("realty.roomAdd")}
+          <input type="file" accept="image/jpeg,image/png,image/webp" disabled={sending} className="sr-only" onChange={(e) => (void add(e.target.files?.[0]), (e.target.value = ""))} />
+        </label>
+      ) : null}
       {problem ? (
         <span role="alert" className="text-[13px] font-semibold text-danger">
           {t(`realty.why_${problem}` as DashKey)}

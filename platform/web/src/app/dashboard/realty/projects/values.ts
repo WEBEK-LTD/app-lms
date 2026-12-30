@@ -34,7 +34,7 @@ export function wizardValues(t: DashT, settings: RealtySettings, had?: { project
     buildings: had?.buildings.length ? had.buildings.map((b) => ({ name: b.name, floors: b.floors })) : [{ name: t("realty.buildingLetter", { letter: "A" }), floors: 10 }],
     firstFloor: lowest === 0 ? 0 : 1,
     slots: slots.length ? slots : models.length ? [0, 0] : [null, null],
-    models: models.map((m) => ({ id: m.id, name: m.name, area: n(m.area), bedrooms: n(m.bedrooms), bathrooms: n(m.bathrooms), description: m.description ?? "", photos: m.photos, floorPlan: m.floorPlan })),
+    models: models.map((m) => ({ id: m.id, name: m.name, area: n(m.area), bedrooms: n(m.bedrooms), bathrooms: n(m.bathrooms), description: m.description ?? "", photos: m.photos, floorPlan: m.floorPlan, rooms: m.rooms ?? [] })),
     perMetre: priceField(p?.price?.perMetreCents, settings.currency),
     floorPercent: n(p?.price?.floorPercent) || "1",
     instalments: p ? p.plan !== null || p.price === null : true,

@@ -1,5 +1,5 @@
-import { bigint, boolean, customType, datetime, index, int, mysqlTable, text, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
-import type { RealtyEventData, RealtyEventKind, RealtyLeadData, RealtyModelData, RealtyProjectData, RealtyProjectStatus, RealtyPurpose, RealtySettings, RealtySource, RealtyStage, RealtyUnitData, RealtyUnitStatus } from "../realty/types";
+import { bigint, boolean, customType, datetime, index, int, mysqlTable, primaryKey, text, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+import type { RealtyContractData, RealtyContractStatus, RealtyEventData, RealtyEventKind, RealtyLeadData, RealtyModelData, RealtyProjectData, RealtyProjectStatus, RealtyPurpose, RealtySettings, RealtySource, RealtyStage, RealtyUnitData, RealtyUnitStatus, RealtyViewingStatus } from "../realty/types";
 import { apps, hostedUsers, users } from "./schema";
 
 /**
@@ -146,4 +146,82 @@ export const realtyLeadEvents = mysqlTable(
     createdAt: time("created_at").notNull(),
   },
   (t) => [index("realty_lead_events_lead_idx").on(t.appId, t.leadId, t.id)],
+);
+
+export const realtyViewings = mysqlTable(
+  "realty_viewings",
+  {
+    id: autoId(),
+    appId: appId(),
+    leadId: ref("lead_id")
+      .notNull()
+      .references(() => realtyLeads.id, { onDelete: "cascade" }),
+    userId: ref("user_id").references(() => hostedUsers.id, { onDelete: "set null" }),
+    unitId: ref("unit_id").references(() => realtyUnits.id, { onDelete: "set null" }),
+    projectId: ref("project_id").references(() => realtyProjects.id, { onDelete: "set null" }),
+    at: time("at").notNull(),
+    status: varchar("status", { length: 12 }).notNull().$type<RealtyViewingStatus>(),
+    what: varchar("what", { length: 255 }).notNull(),
+    note: text("note"),
+    lang: varchar("lang", { length: 8 }),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [index("realty_viewings_at_idx").on(t.appId, t.at), index("realty_viewings_user_idx").on(t.appId, t.userId)],
+);
+
+export const realtySaved = mysqlTable(
+  "realty_saved",
+  {
+    appId: appId(),
+    userId: ref("user_id")
+      .notNull()
+      .references(() => hostedUsers.id, { onDelete: "cascade" }),
+    unitId: ref("unit_id")
+      .notNull()
+      .references(() => realtyUnits.id, { onDelete: "cascade" }),
+    createdAt: time("created_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.appId, t.userId, t.unitId] })],
+);
+
+/** Kept when its client, its unit or its team member goes: what it says is its own. */
+export const realtyContracts = mysqlTable(
+  "realty_contracts",
+  {
+    id: autoId(),
+    appId: appId(),
+    number: varchar("number", { length: 20 }).notNull(),
+    leadId: ref("lead_id").references(() => realtyLeads.id, { onDelete: "set null" }),
+    unitId: ref("unit_id").references(() => realtyUnits.id, { onDelete: "set null" }),
+    agentId: varchar("agent_id", { length: 36 }).references(() => users.id, { onDelete: "set null" }),
+    status: varchar("status", { length: 12 }).notNull().$type<RealtyContractStatus>(),
+    priceCents: bigint("price_cents", { mode: "number", unsigned: true }).notNull(),
+    downCents: bigint("down_cents", { mode: "number", unsigned: true }).notNull(),
+    startsOn: varchar("starts_on", { length: 10 }).notNull(),
+    commissionCents: bigint("commission_cents", { mode: "number", unsigned: true }).notNull(),
+    commissionPaidAt: time("commission_paid_at"),
+    sentAt: time("sent_at"),
+    signedAt: time("signed_at"),
+    data: jsonText<RealtyContractData>("data").notNull(),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [uniqueIndex("realty_contracts_number_unique").on(t.appId, t.number), index("realty_contracts_status_idx").on(t.appId, t.status, t.signedAt)],
+);
+
+export const realtyInstalments = mysqlTable(
+  "realty_instalments",
+  {
+    id: autoId(),
+    appId: appId(),
+    contractId: ref("contract_id")
+      .notNull()
+      .references(() => realtyContracts.id, { onDelete: "cascade" }),
+    seq: int("seq").notNull(),
+    dueOn: varchar("due_on", { length: 10 }).notNull(),
+    amountCents: bigint("amount_cents", { mode: "number", unsigned: true }).notNull(),
+    paidAt: time("paid_at"),
+  },
+  (t) => [uniqueIndex("realty_instalments_seq_unique").on(t.contractId, t.seq), index("realty_instalments_due_idx").on(t.appId, t.dueOn)],
 );

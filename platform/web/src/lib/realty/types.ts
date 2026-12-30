@@ -51,6 +51,24 @@ export interface RealtySettings {
     /** A new client nobody contacted within this many minutes is late (15–10,080). */
     lateMinutes: number;
   };
+  /** Visits asked for in the app. */
+  viewings: {
+    on: boolean;
+    opens: string;
+    closes: string;
+    /** Weekdays without visits (0 Sunday … 6 Saturday). */
+    closedDays: number[];
+    /** How long a visit's slot is, how many visits it takes at once, and how far ahead one is asked. */
+    minutes: number;
+    atOnce: number;
+    daysAhead: number;
+  };
+  contracts: {
+    /** What every new contract starts with. */
+    terms: string | null;
+    /** The office's commission of the price, in percent. */
+    commissionPercent: number;
+  };
 }
 export const REALTY_ASSIGN = ["turns", "fewest", "manual"] as const;
 export type RealtyAssign = (typeof REALTY_ASSIGN)[number];
@@ -106,6 +124,12 @@ export interface RealtyBuilding {
 }
 export type RealtyBuildingInput = Omit<RealtyBuilding, "id">;
 
+/** A room seen all around: its name and its 360° photo (twice as wide as it is high). */
+export interface RealtyRoom {
+  name: string;
+  picture: string;
+}
+
 /** A kind of home in a project ("Type A"), described once and used by every unit like it. */
 export interface RealtyModelData {
   area: number;
@@ -114,6 +138,7 @@ export interface RealtyModelData {
   description: string | null;
   photos: string[];
   floorPlan: string | null;
+  rooms: RealtyRoom[];
 }
 export interface RealtyModel extends RealtyModelData {
   id: number;
@@ -139,6 +164,7 @@ export interface RealtyUnitData {
   description: string | null;
   features: string[];
   photos: string[];
+  rooms: RealtyRoom[];
   video: string | null;
   /** The office's own note, never in the app. */
   note: string | null;
@@ -240,7 +266,7 @@ export interface RealtyLead extends RealtyLeadData {
 export type RealtyLeadInput = Omit<RealtyLead, "id" | "createdAt" | "updatedAt">;
 export type RealtyLeadPatch = Partial<Omit<RealtyLeadInput, "appId" | "sample">>;
 
-export const REALTY_EVENT_KINDS = ["created", "asked", "note", "call", "whatsapp", "stage", "assigned", "followup", "unit"] as const;
+export const REALTY_EVENT_KINDS = ["created", "asked", "note", "call", "whatsapp", "stage", "assigned", "followup", "unit", "viewing", "contract"] as const;
 export type RealtyEventKind = (typeof REALTY_EVENT_KINDS)[number];
 
 /** One line of a client's history. */
@@ -264,6 +290,9 @@ export interface RealtyEventData {
   /** The unit's number then, should it be deleted later. */
   unit?: string;
   source?: RealtySource;
+  /** A visit: when, and what became of it. */
+  viewing?: { at: string; status: RealtyViewingStatus };
+  contract?: { number: string; status: RealtyContractStatus };
   /** ISO time of the next follow-up. */
   nextAt?: string | null;
 }
@@ -281,6 +310,107 @@ export interface RealtyLeadQuery {
   userId?: number;
   page?: number;
   perPage?: number;
+}
+
+/** Asked for in the app, or written by the office. */
+export const REALTY_VIEWING_STATUSES = ["requested", "confirmed", "done", "missed", "cancelled"] as const;
+export type RealtyViewingStatus = (typeof REALTY_VIEWING_STATUSES)[number];
+export const REALTY_OPEN_VIEWINGS = ["requested", "confirmed"] as const satisfies readonly RealtyViewingStatus[];
+
+/** A visit to a unit, a property or a project. */
+export interface RealtyViewing {
+  id: number;
+  appId: string;
+  leadId: number;
+  /** Their account in the app, when they asked there. */
+  userId: number | null;
+  unitId: number | null;
+  projectId: number | null;
+  at: Date;
+  status: RealtyViewingStatus;
+  /** What is visited, as it was called then. */
+  what: string;
+  note: string | null;
+  lang: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+export type RealtyViewingInput = Omit<RealtyViewing, "id" | "createdAt" | "updatedAt">;
+export interface RealtyViewingQuery {
+  appId: string;
+  leadId?: number;
+  userId?: number;
+  /** Of the clients this team member follows. */
+  agentId?: string;
+  statuses?: readonly RealtyViewingStatus[];
+  from?: Date;
+  to?: Date;
+  limit?: number;
+}
+
+// Contracts
+
+export const REALTY_CONTRACT_STATUSES = ["draft", "sent", "signed", "cancelled"] as const;
+export type RealtyContractStatus = (typeof REALTY_CONTRACT_STATUSES)[number];
+
+export interface RealtyContractData {
+  /** Who and what, as they were when it was written: a contract never changes with them. */
+  clientName: string;
+  clientPhone: string | null;
+  unit: string;
+  project: string | null;
+  place: string | null;
+  area: number | null;
+  terms: string | null;
+  years: number;
+  every: RealtyPlanMonths;
+  commissionPercent: number;
+  /** How it was agreed to: in the app, by the name they wrote, or on paper. */
+  signed: { by: "app" | "paper"; name: string | null } | null;
+}
+
+export interface RealtyContract extends RealtyContractData {
+  id: number;
+  appId: string;
+  /** "C-0007", one of a kind in the app. */
+  number: string;
+  leadId: number | null;
+  unitId: number | null;
+  /** Who gets the commission (`users.id`). */
+  agentId: string | null;
+  status: RealtyContractStatus;
+  priceCents: number;
+  downCents: number;
+  /** The day the down payment is due, and instalments are counted from ("2027-01-15"). */
+  startsOn: string;
+  commissionCents: number;
+  commissionPaidAt: Date | null;
+  sentAt: Date | null;
+  signedAt: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+export type RealtyContractInput = Omit<RealtyContract, "id" | "number" | "createdAt" | "updatedAt">;
+export type RealtyContractPatch = Partial<Omit<RealtyContractInput, "appId">>;
+
+export interface RealtyInstalment {
+  id: number;
+  appId: string;
+  contractId: number;
+  /** 0 is the down payment. */
+  seq: number;
+  dueOn: string;
+  amountCents: number;
+  paidAt: Date | null;
+}
+export type RealtyInstalmentInput = Pick<RealtyInstalment, "seq" | "dueOn" | "amountCents">;
+
+/** How many clients of each kind came in a time, for the reports. */
+export interface RealtyLeadCount {
+  source: RealtySource;
+  stage: RealtyStage;
+  agentId: string | null;
+  count: number;
 }
 
 /** What decides who gets the next client. */
@@ -302,4 +432,7 @@ export const REALTY_LIMITS = {
   photos: 24,
   features: 30,
   importLeads: 1000,
+  rooms: 20,
+  savedPerPerson: 200,
+  openViewingsPerPerson: 5,
 } as const;

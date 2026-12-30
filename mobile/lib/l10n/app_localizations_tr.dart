@@ -14540,4 +14540,362 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get roadPayNote =>
       'Ücretiniz şirketinizin belirlediği tutarlarla hesaplanır ve size şirketiniz öder. Nakit şirketinize aittir.';
+
+  @override
+  String get realtyTabHome => 'Keşfet';
+
+  @override
+  String get realtyTabMine => 'Evim';
+
+  @override
+  String get realtyProjects => 'Projeler';
+
+  @override
+  String get realtyProperties => 'Gayrimenkuller';
+
+  @override
+  String realtyFrom(String price) {
+    return '$price başlayan';
+  }
+
+  @override
+  String get realtyAskPrice => 'Fiyat sorun';
+
+  @override
+  String get realtyForSale => 'Satılık';
+
+  @override
+  String get realtyForRent => 'Kiralık';
+
+  @override
+  String get realtyReadyNow => 'Şimdi hazır';
+
+  @override
+  String realtyHandover(String date) {
+    return 'Teslim $date';
+  }
+
+  @override
+  String realtyArea(String area) {
+    return '$area m²';
+  }
+
+  @override
+  String realtyAreaFeet(String area) {
+    return '$area ft²';
+  }
+
+  @override
+  String realtyFloor(String floor) {
+    return '$floor. kat';
+  }
+
+  @override
+  String get realtyGround => 'Zemin kat';
+
+  @override
+  String realtyUnit(String code) {
+    return 'Daire $code';
+  }
+
+  @override
+  String get realtyAvailable => 'Müsait';
+
+  @override
+  String get realtyReserved => 'Ayrıldı';
+
+  @override
+  String get realtySold => 'Satıldı';
+
+  @override
+  String get realtySeeProject => 'Projeyi keşfet';
+
+  @override
+  String get realtyPickFloor => 'Dairelerini görmek için bir kata dokunun';
+
+  @override
+  String get realtyModels => 'Daire tipleri';
+
+  @override
+  String get realtyFeatures => 'Özellikler';
+
+  @override
+  String get realtyAbout => 'Hakkında';
+
+  @override
+  String get realtyLocation => 'Konum';
+
+  @override
+  String get realtyOpenMap => 'Haritayı aç';
+
+  @override
+  String get realtyFloorPlan => 'Kat planı';
+
+  @override
+  String get realtyTour => 'İçini gezin';
+
+  @override
+  String get realtyTourHint => 'Çevrenize bakmak için sürükleyin';
+
+  @override
+  String get realtyVideo => 'Videoyu izle';
+
+  @override
+  String get realtyInstalments => 'Taksitleriniz';
+
+  @override
+  String get realtyDown => 'Peşinat';
+
+  @override
+  String realtyOverYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yılda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get realtyEvery1 => 'her ay';
+
+  @override
+  String get realtyEvery3 => 'her 3 ayda';
+
+  @override
+  String get realtyEvery6 => 'her 6 ayda';
+
+  @override
+  String get realtyEvery12 => 'her yıl';
+
+  @override
+  String get realtyPlanNote => 'Peşinat ve taksitlerin toplamı fiyata eşittir.';
+
+  @override
+  String get realtyBookVisit => 'Ziyaret ayırt';
+
+  @override
+  String get realtyAsk => 'Soru sorun';
+
+  @override
+  String get realtyAskHint => 'Ne öğrenmek istersiniz?';
+
+  @override
+  String get realtySend => 'Gönder';
+
+  @override
+  String get realtyAsked => 'Gönderildi. Ofis sizinle iletişime geçecek.';
+
+  @override
+  String get realtyChooseDay => 'Günü seçin';
+
+  @override
+  String get realtyChooseTime => 'Saati seçin';
+
+  @override
+  String get realtyNote => 'Bilmemiz gereken bir şey var mı? (isteğe bağlı)';
+
+  @override
+  String get realtyVisitBooked => 'Ziyaretiniz ayrıldı';
+
+  @override
+  String get realtyVisitBookedText => 'Ofis yakında onaylayacak.';
+
+  @override
+  String get realtyNoSlots =>
+      'Şu anda uygun saat yok. Lütfen ofisle iletişime geçin.';
+
+  @override
+  String get realtyCall => 'Ara';
+
+  @override
+  String get realtySearchHint => 'Proje, semt veya daire no';
+
+  @override
+  String get realtyAny => 'Tümü';
+
+  @override
+  String get realtyBudget => 'Bütçe';
+
+  @override
+  String realtyUpTo(String price) {
+    return 'En çok $price';
+  }
+
+  @override
+  String get realtyKind => 'Tür';
+
+  @override
+  String get realtyBedroomsLabel => 'Yatak odası';
+
+  @override
+  String get realtyBathroomsLabel => 'Banyo';
+
+  @override
+  String get realtyAreaLabel => 'Alan';
+
+  @override
+  String get realtyPriceLabel => 'Fiyat';
+
+  @override
+  String get realtyFloorLabel => 'Kat';
+
+  @override
+  String realtyAtLeast(int count) {
+    return '$count+';
+  }
+
+  @override
+  String realtyShowHomes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count daireyi göster',
+      zero: 'Daire yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyAvailableCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count daire müsait',
+      zero: 'Müsait daire yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyBedrooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yatak odası',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get realtyClear => 'Temizle';
+
+  @override
+  String get realtyFilters => 'Filtrele';
+
+  @override
+  String get realtySortArea => 'Önce en geniş';
+
+  @override
+  String get realtyNothing => 'Sonuç yok';
+
+  @override
+  String get realtyNothingText => 'Aramanızı değiştirin ya da ofise sorun.';
+
+  @override
+  String get realtySavedEmpty => 'Henüz kayıt yok';
+
+  @override
+  String get realtySavedEmptyText =>
+      'Burada saklamak ve karşılaştırmak için kalbe dokunun.';
+
+  @override
+  String get realtyCompare => 'Karşılaştır';
+
+  @override
+  String get realtyCompareText =>
+      'Karşılaştırmak için iki veya üç daire seçin.';
+
+  @override
+  String get realtySave => 'Kaydet';
+
+  @override
+  String get realtyUnsave => 'Kayıtlardan çıkar';
+
+  @override
+  String get realtyVisits => 'Ziyaretlerim';
+
+  @override
+  String get realtyVisitRequested => 'Onay bekleniyor';
+
+  @override
+  String get realtyVisitConfirmed => 'Onaylandı';
+
+  @override
+  String get realtyVisitDone => 'Gezildi';
+
+  @override
+  String get realtyVisitMissed => 'Kaçırıldı';
+
+  @override
+  String get realtyVisitCancelled => 'İptal edildi';
+
+  @override
+  String get realtyCancelVisit => 'Ziyareti iptal et';
+
+  @override
+  String get realtyCancelVisitSure => 'Bu ziyaret iptal edilsin mi?';
+
+  @override
+  String realtyContract(String number) {
+    return 'Sözleşme $number';
+  }
+
+  @override
+  String get realtyContractRead => 'Oku ve onayla';
+
+  @override
+  String get realtyPaid => 'Ödenen';
+
+  @override
+  String get realtyLeft => 'Kalan';
+
+  @override
+  String realtyNextPayment(String amount, String date) {
+    return 'Sonraki ödeme: $amount, $date';
+  }
+
+  @override
+  String get realtyLate => 'Gecikti';
+
+  @override
+  String get realtyPayments => 'Ödemeler';
+
+  @override
+  String realtyInstalmentN(String n) {
+    return '$n. taksit';
+  }
+
+  @override
+  String get realtyTerms => 'Şartlar';
+
+  @override
+  String get realtyAgree => 'Sözleşmeyi okudum ve kabul ediyorum.';
+
+  @override
+  String get realtyFullName => 'Tam adınız';
+
+  @override
+  String get realtySign => 'Onayla ve imzala';
+
+  @override
+  String realtySigned(String date, String name) {
+    return '$name imzaladı, $date';
+  }
+
+  @override
+  String get realtySignedDone => 'İmzalandı. Yeni eviniz hayırlı olsun!';
+
+  @override
+  String get realtyMineEmpty => 'Ziyaretleriniz ve sözleşmeniz burada olacak';
+
+  @override
+  String get realtySignInText =>
+      'Ziyaretlerinizi, sözleşmenizi ve ödemelerinizi takip etmek için giriş yapın.';
+
+  @override
+  String get realtyNoProjects => 'İlk projeler yolda';
+
+  @override
+  String get realtyOffice => 'Bize ulaşın';
 }

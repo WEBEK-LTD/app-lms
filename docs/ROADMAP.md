@@ -6356,8 +6356,6 @@ the frame to it and left every drag to the lesson.
 | [x] | 309.3 Reaches the apps in the stores with `CLIENT_APP_RELEASE` 21, as the owner asked (every active app, 4 an hour) | `publish-for-all.test.ts` |
 | [ ] | 309.4 The exam tried on a real iPhone | the owner |
 
-| [ ] | 308.6 Google Play: internal testing (from `main`), then the sending | the runs |
-
 ## Phase 310: A real estate company, with its own CRM (Studio)
 
 The owner (29 December): a new app type in Studio for real estate, a complete

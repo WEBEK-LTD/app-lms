@@ -17,6 +17,7 @@ export const EMPTY_UNIT: RealtyUnitData = {
   description: null,
   features: [],
   photos: [],
+  rooms: [],
   video: null,
   note: null,
 };

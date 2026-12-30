@@ -61,6 +61,7 @@ export 'vendor_models.dart';
 // 126
 export 'travel_models.dart';
 // 260
+export 'realty_models.dart';
 export 'showroom_models.dart';
 // 289
 export 'boutique_models.dart';

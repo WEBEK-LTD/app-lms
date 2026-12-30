@@ -22,6 +22,7 @@ describe.skipIf(!url)("310 on MySQL", () => {
       await store.createApp(row);
       return row.id;
     };
-    return { store: new MysqlRealtyStore(pool), app: await app(), other: await app(), agents: [a.id, b.id] };
+    const main = await app();
+    return { store: new MysqlRealtyStore(pool), app: main, other: await app(), agents: [a.id, b.id], user: async () => (await store.createHostedUser({ appId: main, phone: `+2010${String(Math.floor(Math.random() * 1e8)).padStart(8, "0")}`, name: "Mona", email: null, city: null, now }))!.id };
   });
 });

@@ -9,7 +9,7 @@ import { latinDigits, parsePrice } from "@/lib/catalog/money";
 import type { CatalogCurrency } from "@/lib/data/types";
 import { realtyMoney, schedule, unitPrice } from "@/lib/realty/pricing";
 import { REALTY_LIMITS, REALTY_PLAN_MONTHS, type RealtyBands, type RealtyPlanMonths, type RealtyProjectStatus, type RealtyView } from "@/lib/realty/types";
-import { Choice, Photos, SelectField, Stepper, TextField, useRealtyAction } from "../fields";
+import { Choice, Photos, Rooms, SelectField, Stepper, TextField, useRealtyAction } from "../fields";
 import { pictureUrl } from "../picture";
 import { WIZARD_STEPS, type WizardStep } from "./wizard-steps";
 
@@ -22,6 +22,7 @@ export interface WizardModel {
   description: string;
   photos: string[];
   floorPlan: string | null;
+  rooms: { name: string; picture: string }[];
 }
 export interface WizardValues {
   name: string;
@@ -51,7 +52,7 @@ export interface WizardValues {
 }
 
 const DEFAULT_BANDS: RealtyBands = { top: 12, bottom: 82, left: 24, right: 76 };
-const newModel = (name: string): WizardModel => ({ id: null, name, area: "", bedrooms: "", bathrooms: "", description: "", photos: [], floorPlan: null });
+const newModel = (name: string): WizardModel => ({ id: null, name, area: "", bedrooms: "", bathrooms: "", description: "", photos: [], floorPlan: null, rooms: [] });
 
 /**
  * 310 A project, step by step: what it is, its buildings, its models, its
@@ -220,6 +221,7 @@ export function ProjectWizard({ id: given, initial, status, units, taken, curren
                     <Photos label={t("realty.photos")} ids={m.photos} onChange={(photos) => edit({ photos })} />
                     <Photos label={t("realty.floorPlan")} ids={m.floorPlan ? [m.floorPlan] : []} onChange={(ids) => edit({ floorPlan: ids[0] ?? null })} single />
                   </div>
+                  <Rooms rooms={m.rooms} onChange={(rooms) => edit({ rooms })} />
                   <button
                     type="button"
                     className="rl-quiet self-start"

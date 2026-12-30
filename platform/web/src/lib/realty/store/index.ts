@@ -1,4 +1,15 @@
 import type {
+  RealtyContract,
+  RealtyContractInput,
+  RealtyContractPatch,
+  RealtyContractStatus,
+  RealtyInstalment,
+  RealtyInstalmentInput,
+  RealtyLeadCount,
+  RealtyViewing,
+  RealtyViewingInput,
+  RealtyViewingQuery,
+  RealtyViewingStatus,
   RealtyAgentLoad,
   RealtyBuilding,
   RealtyBuildingInput,
@@ -35,7 +46,8 @@ export interface RealtyStore {
   deleteProject(appId: string, id: number): Promise<void>;
 
   listBuildings(appId: string, projectId: number): Promise<RealtyBuilding[]>;
-  listModels(appId: string, projectId: number): Promise<RealtyModel[]>;
+  /** A project's, or (left out) every project's. */
+  listModels(appId: string, projectId?: number): Promise<RealtyModel[]>;
   createModel(input: RealtyModelInput): Promise<RealtyModel>;
   updateModel(appId: string, id: number, patch: Partial<Omit<RealtyModelInput, "appId" | "projectId">>): Promise<void>;
   /** Units of it keep what they are, without a model. */
@@ -88,4 +100,35 @@ export interface RealtyStore {
   addEvent(event: RealtyEventInput): Promise<RealtyEvent>;
   /** Latest first. */
   listEvents(appId: string, leadId: number): Promise<RealtyEvent[]>;
+
+  /** Gives the person's account to their clients' rows: the ones with their phone, which the app checked with a code. */
+  claimLeads(appId: string, userId: number, phone: string): Promise<void>;
+  /** Clients who came in a time, by where from, stage and team member. */
+  leadCounts(appId: string, from: Date, to: Date): Promise<RealtyLeadCount[]>;
+
+  /** Null when the slot (visits from `at`, `minutes` long) already has `atOnce`, or the person has as many waiting as they may. As one step. */
+  createViewing(input: RealtyViewingInput, limits: { minutes: number; atOnce: number; perPerson: number }, now: Date): Promise<RealtyViewing | "full" | "many">;
+  getViewing(appId: string, id: number): Promise<RealtyViewing | null>;
+  /** Soonest first. */
+  listViewings(query: RealtyViewingQuery): Promise<RealtyViewing[]>;
+  /** Only from one of `from`; false when it isn't there any more. */
+  moveViewing(appId: string, id: number, from: readonly RealtyViewingStatus[], patch: Partial<Pick<RealtyViewing, "status" | "at" | "note">>, now: Date): Promise<boolean>;
+
+  /** The units a person keeps, latest first. */
+  listSaved(appId: string, userId: number): Promise<number[]>;
+  setSaved(appId: string, userId: number, unitId: number, saved: boolean, now: Date): Promise<void>;
+
+  /** With its number and its payments. Null while its unit has another that isn't cancelled. */
+  createContract(input: RealtyContractInput, payments: RealtyInstalmentInput[], now: Date): Promise<RealtyContract | null>;
+  getContract(appId: string, id: number): Promise<RealtyContract | null>;
+  /** Latest first. */
+  listContracts(query: { appId: string; status?: RealtyContractStatus; leadId?: number; agentId?: string; signedFrom?: Date; signedTo?: Date }): Promise<RealtyContract[]>;
+  /** Only from one of `from`, with its payments again when they are given (never over one that is paid). */
+  moveContract(appId: string, id: number, from: readonly RealtyContractStatus[], patch: RealtyContractPatch, now: Date, payments?: RealtyInstalmentInput[]): Promise<boolean>;
+  /** Only a draft. */
+  deleteContract(appId: string, id: number): Promise<boolean>;
+  /** By the day they are due. `open`: only the unpaid of signed contracts. */
+  listInstalments(query: { appId: string; contractId?: number; open?: boolean; dueBy?: string; limit?: number }): Promise<RealtyInstalment[]>;
+  /** False when it is already so. */
+  payInstalment(appId: string, id: number, paidAt: Date | null): Promise<boolean>;
 }

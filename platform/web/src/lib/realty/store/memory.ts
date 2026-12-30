@@ -1,6 +1,7 @@
 import type { RealtyStore } from ".";
-import { REALTY_OPEN_STAGES, REALTY_STAGES } from "../types";
-import type { RealtyBuilding, RealtyEvent, RealtyEventInput, RealtyLead, RealtyLeadInput, RealtyLeadPatch, RealtyLeadQuery, RealtyModel, RealtyModelInput, RealtyProject, RealtyProjectInput, RealtySettings, RealtyStage, RealtyUnit, RealtyUnitInput, RealtyUnitPatch, RealtyUnitQuery } from "../types";
+import { contractNumber } from "../contracts";
+import { REALTY_OPEN_STAGES, REALTY_OPEN_VIEWINGS, REALTY_STAGES } from "../types";
+import type { RealtyContract, RealtyInstalment, RealtyLeadCount, RealtyViewing, RealtyBuilding, RealtyEvent, RealtyEventInput, RealtyLead, RealtyLeadInput, RealtyLeadPatch, RealtyLeadQuery, RealtyModel, RealtyModelInput, RealtyProject, RealtyProjectInput, RealtySettings, RealtyStage, RealtyUnit, RealtyUnitInput, RealtyUnitPatch, RealtyUnitQuery } from "../types";
 
 const clone = <T>(value: T): T => structuredClone(value);
 const has = (text: string | null, q: string) => (text ?? "").toLowerCase().includes(q);
@@ -15,6 +16,10 @@ export class MemoryRealtyStore implements RealtyStore {
   private units = new Map<number, RealtyUnit>();
   private leads = new Map<number, RealtyLead>();
   private events = new Map<number, RealtyEvent>();
+  private viewings = new Map<number, RealtyViewing>();
+  private contracts = new Map<number, RealtyContract>();
+  private instalments = new Map<number, RealtyInstalment>();
+  private saved: { appId: string; userId: number; unitId: number; at: Date }[] = [];
   private next = 1;
 
   private own<T extends { appId: string }>(rows: Map<number, T>, appId: string, id: number): T | null {
@@ -49,13 +54,14 @@ export class MemoryRealtyStore implements RealtyStore {
     this.projects.delete(id);
     for (const rows of [this.buildings, this.models]) for (const row of [...rows.values()]) if (row.projectId === id) rows.delete(row.id);
     for (const unit of [...this.units.values()]) if (unit.projectId === id) this.dropUnit(unit.id);
+    for (const v of this.viewings.values()) if (v.projectId === id) v.projectId = null;
   }
 
   async listBuildings(appId: string, projectId: number) {
     return clone([...this.buildings.values()].filter((b) => b.appId === appId && b.projectId === projectId).sort((a, b) => a.position - b.position || a.id - b.id));
   }
-  async listModels(appId: string, projectId: number) {
-    return clone([...this.models.values()].filter((m) => m.appId === appId && m.projectId === projectId).sort((a, b) => a.position - b.position || a.id - b.id));
+  async listModels(appId: string, projectId?: number) {
+    return clone([...this.models.values()].filter((m) => m.appId === appId && (projectId === undefined || m.projectId === projectId)).sort((a, b) => a.position - b.position || a.id - b.id));
   }
   async createModel(input: RealtyModelInput) {
     const model: RealtyModel = { ...clone(input), id: this.next++ };
@@ -154,6 +160,8 @@ export class MemoryRealtyStore implements RealtyStore {
   private dropUnit(id: number) {
     this.units.delete(id);
     for (const lead of this.leads.values()) if (lead.unitId === id) lead.unitId = null;
+    for (const row of [...this.viewings.values(), ...this.contracts.values()]) if (row.unitId === id) row.unitId = null;
+    this.saved = this.saved.filter((s) => s.unitId !== id);
   }
   async deleteUnit(appId: string, id: number) {
     const unit = this.own(this.units, appId, id);
@@ -212,6 +220,8 @@ export class MemoryRealtyStore implements RealtyStore {
     if (!this.own(this.leads, appId, id)) return;
     this.leads.delete(id);
     for (const e of [...this.events.values()]) if (e.leadId === id) this.events.delete(e.id);
+    for (const v of [...this.viewings.values()]) if (v.leadId === id) this.viewings.delete(v.id);
+    for (const c of this.contracts.values()) if (c.leadId === id) c.leadId = null;
   }
   async countLeads(appId: string, agentId?: string | null) {
     const counts = Object.fromEntries(REALTY_STAGES.map((s) => [s, 0])) as Record<RealtyStage, number>;
@@ -236,5 +246,137 @@ export class MemoryRealtyStore implements RealtyStore {
   }
   async listEvents(appId: string, leadId: number) {
     return clone([...this.events.values()].filter((e) => e.appId === appId && e.leadId === leadId).sort((a, b) => b.id - a.id));
+  }
+
+  async claimLeads(appId: string, userId: number, phone: string) {
+    for (const lead of this.leads.values()) if (lead.appId === appId && lead.phone === phone && lead.userId === null) lead.userId = userId;
+  }
+  async leadCounts(appId: string, from: Date, to: Date) {
+    const counts = new Map<string, RealtyLeadCount>();
+    for (const { source, stage, agentId, ...l } of this.leads.values()) {
+      if (l.appId !== appId || l.createdAt < from || l.createdAt >= to) continue;
+      const key = `${source}:${stage}:${agentId}`;
+      const row = counts.get(key) ?? { source, stage, agentId, count: 0 };
+      row.count += 1;
+      counts.set(key, row);
+    }
+    return [...counts.values()];
+  }
+
+  async createViewing(...[input, limits, now]: Parameters<RealtyStore["createViewing"]>) {
+    const open = [...this.viewings.values()].filter((v) => v.appId === input.appId && (REALTY_OPEN_VIEWINGS as readonly string[]).includes(v.status) && v.at > now);
+    if (input.userId !== null && open.filter((v) => v.userId === input.userId).length >= limits.perPerson) return "many" as const;
+    if (open.filter((v) => Math.abs(v.at.getTime() - input.at.getTime()) < limits.minutes * 60_000).length >= limits.atOnce) return "full" as const;
+    const viewing: RealtyViewing = { ...clone(input), id: this.next++, createdAt: now, updatedAt: now };
+    this.viewings.set(viewing.id, viewing);
+    return clone(viewing);
+  }
+  async getViewing(appId: string, id: number) {
+    return clone(this.own(this.viewings, appId, id));
+  }
+  async listViewings(query: Parameters<RealtyStore["listViewings"]>[0]) {
+    return clone(
+      [...this.viewings.values()]
+        .filter(
+          (v) =>
+            v.appId === query.appId &&
+            (query.leadId === undefined || v.leadId === query.leadId) &&
+            (query.userId === undefined || v.userId === query.userId) &&
+            (query.agentId === undefined || this.leads.get(v.leadId)?.agentId === query.agentId) &&
+            (!query.statuses || query.statuses.includes(v.status)) &&
+            (!query.from || v.at >= query.from) &&
+            (!query.to || v.at < query.to),
+        )
+        .sort((a, b) => a.at.getTime() - b.at.getTime() || a.id - b.id)
+        .slice(0, query.limit ?? 500),
+    );
+  }
+  async moveViewing(...[appId, id, from, patch, now]: Parameters<RealtyStore["moveViewing"]>) {
+    const viewing = this.own(this.viewings, appId, id);
+    if (!viewing || !from.includes(viewing.status)) return false;
+    Object.assign(viewing, clone(patch), { updatedAt: now });
+    return true;
+  }
+
+  async listSaved(appId: string, userId: number) {
+    return this.saved
+      .filter((s) => s.appId === appId && s.userId === userId)
+      .sort((a, b) => b.at.getTime() - a.at.getTime() || b.unitId - a.unitId)
+      .map((s) => s.unitId);
+  }
+  async setSaved(appId: string, userId: number, unitId: number, saved: boolean, now: Date) {
+    const had = this.saved.some((s) => s.appId === appId && s.userId === userId && s.unitId === unitId);
+    if (saved && !had) this.saved.push({ appId, userId, unitId, at: now });
+    if (!saved) this.saved = this.saved.filter((s) => !(s.appId === appId && s.userId === userId && s.unitId === unitId));
+  }
+
+  async createContract(...[input, payments, now]: Parameters<RealtyStore["createContract"]>) {
+    const mine = [...this.contracts.values()].filter((c) => c.appId === input.appId);
+    if (input.unitId !== null && mine.some((c) => c.unitId === input.unitId && c.status !== "cancelled")) return null;
+    const last = Math.max(0, ...mine.map((c) => Number(c.number.slice(2)) || 0));
+    const contract: RealtyContract = { ...clone(input), id: this.next++, number: contractNumber(last + 1), createdAt: now, updatedAt: now };
+    this.contracts.set(contract.id, contract);
+    this.putPayments(contract, payments);
+    return clone(contract);
+  }
+  private putPayments(contract: RealtyContract, payments: Parameters<RealtyStore["createContract"]>[1]) {
+    for (const p of [...this.instalments.values()]) if (p.contractId === contract.id) this.instalments.delete(p.id);
+    for (const p of payments) {
+      const id = this.next++;
+      this.instalments.set(id, { ...p, id, appId: contract.appId, contractId: contract.id, paidAt: null });
+    }
+  }
+  async getContract(appId: string, id: number) {
+    return clone(this.own(this.contracts, appId, id));
+  }
+  async listContracts(query: Parameters<RealtyStore["listContracts"]>[0]) {
+    return clone(
+      [...this.contracts.values()]
+        .filter(
+          (c) =>
+            c.appId === query.appId &&
+            (query.status === undefined || c.status === query.status) &&
+            (query.leadId === undefined || c.leadId === query.leadId) &&
+            (query.agentId === undefined || c.agentId === query.agentId) &&
+            (!query.signedFrom || (c.signedAt !== null && c.signedAt >= query.signedFrom)) &&
+            (!query.signedTo || (c.signedAt !== null && c.signedAt < query.signedTo)),
+        )
+        .sort((a, b) => b.id - a.id),
+    );
+  }
+  async moveContract(...[appId, id, from, patch, now, payments]: Parameters<RealtyStore["moveContract"]>) {
+    const contract = this.own(this.contracts, appId, id);
+    if (!contract || !from.includes(contract.status)) return false;
+    if (payments && [...this.instalments.values()].some((p) => p.contractId === id && p.paidAt)) return false;
+    Object.assign(contract, clone(patch), { updatedAt: now });
+    if (payments) this.putPayments(contract, payments);
+    return true;
+  }
+  async deleteContract(appId: string, id: number) {
+    const contract = this.own(this.contracts, appId, id);
+    if (contract?.status !== "draft") return false;
+    this.putPayments(contract, []);
+    this.contracts.delete(id);
+    return true;
+  }
+  async listInstalments(query: Parameters<RealtyStore["listInstalments"]>[0]) {
+    return clone(
+      [...this.instalments.values()]
+        .filter(
+          (p) =>
+            p.appId === query.appId &&
+            (query.contractId === undefined || p.contractId === query.contractId) &&
+            (!query.open || (p.paidAt === null && this.contracts.get(p.contractId)?.status === "signed")) &&
+            (!query.dueBy || p.dueOn <= query.dueBy),
+        )
+        .sort((a, b) => a.dueOn.localeCompare(b.dueOn) || a.seq - b.seq || a.id - b.id)
+        .slice(0, query.limit ?? 1000),
+    );
+  }
+  async payInstalment(appId: string, id: number, paidAt: Date | null) {
+    const p = this.own(this.instalments, appId, id);
+    if (!p || (p.paidAt === null) === (paidAt === null)) return false;
+    p.paidAt = paidAt;
+    return true;
   }
 }

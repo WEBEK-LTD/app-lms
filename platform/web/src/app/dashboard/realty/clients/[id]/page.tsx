@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("realty.client") };
 }
 
-const ICONS: Record<RealtyEventKind, IconName> = { created: "person_add", asked: "chat", note: "edit_note", call: "call", whatsapp: "chat", stage: "flag", assigned: "person", followup: "schedule", unit: "home" };
+const ICONS: Record<RealtyEventKind, IconName> = { created: "person_add", asked: "chat", note: "edit_note", call: "call", whatsapp: "chat", stage: "flag", assigned: "person", followup: "schedule", unit: "home", viewing: "event", contract: "assignment" };
 
 /** 310 A client: call or write, what was said, what they want, and the units that suit them. */
 export default async function RealtyClientPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ again?: string }> }) {
@@ -54,6 +54,8 @@ export default async function RealtyClientPage({ params, searchParams }: { param
     if (e.kind === "stage") return t("realty.ev_stage", { stage: t(`realty.stage_${data.to ?? "new"}` as DashKey) });
     if (e.kind === "assigned") return data.agentId ? t("realty.ev_assigned", { name: nameOf.get(data.agentId) ?? t("realty.someone") }) : t("realty.ev_unassigned");
     if (e.kind === "unit") return data.unitId ? t("realty.ev_unit", { code: data.unit ?? "" }) : t("realty.ev_noUnit");
+    if (e.kind === "viewing" && data.viewing) return t(`realty.ev_viewing_${data.viewing.status}`, { what: data.unit ?? "", when: dayAndTime(text, new Date(data.viewing.at), now, settings.timeZone) });
+    if (e.kind === "contract" && data.contract) return t(`realty.ev_contract_${data.contract.status}`, { number: data.contract.number, unit: data.unit ?? "" });
     if (e.kind === "created" || e.kind === "asked") return t(`realty.ev_${e.kind}`, { source: t(`realty.source_${data.source ?? "other"}` as DashKey) });
     const what = t(`realty.ev_${e.kind}` as DashKey);
     return data.result ? `${what}: ${t(`realty.result_${data.result}` as DashKey)}` : what;

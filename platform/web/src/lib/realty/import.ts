@@ -234,6 +234,7 @@ export function mergeRows(rows: UnitRow[], had: { units: RealtyUnit[]; buildings
       description: base.description,
       features: base.features,
       photos: base.photos,
+      rooms: base.rooms,
       video: base.video,
       note: base.note,
     };

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { deleteRealtyUnitAction, saveRealtyUnitAction } from "@/app/actions/realty";
 import { useDashT } from "@/components/dashboard-i18n";
 import type { RealtyUnitStatus } from "@/lib/realty/types";
-import { Choice, Photos, SureButton, TextField, useRealtyAction } from "./fields";
+import { Choice, Photos, Rooms, SureButton, TextField, useRealtyAction } from "./fields";
 
 export interface UnitValues {
   code: string;
@@ -24,6 +24,7 @@ export interface UnitValues {
   description: string;
   features: string[];
   photos: string[];
+  rooms: { name: string; picture: string }[];
   video: string;
   note: string;
   active: boolean;
@@ -79,6 +80,7 @@ export function UnitForm({ id, projectId, initial, status, currency, areaUnit, m
       ) : null}
       <TextField label={t("realty.description")} value={form.description} onChange={set("description")} rows={4} error={error("description")} maxLength={4000} />
       <Photos label={t("realty.photos")} ids={form.photos} onChange={set("photos")} />
+      <Rooms rooms={form.rooms} onChange={set("rooms")} />
       <TextField label={t("realty.video")} value={form.video} onChange={set("video")} error={error("video")} dir="ltr" inputMode="url" placeholder="https://" />
       <TextField label={t("realty.officeNote")} value={form.note} onChange={set("note")} rows={2} error={error("note")} maxLength={1000} hint={t("realty.officeNoteHint")} />
       <div className="flex flex-wrap gap-2">

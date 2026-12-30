@@ -92,7 +92,7 @@ export async function saveRealtyModelsAction(projectId: number, input: unknown):
   if (!isId(projectId) || !(await store.getProject(app, projectId))) return no("gone");
   const parsed = z.array(modelSchema).max(REALTY_LIMITS.models, "long").safeParse(input);
   if (!parsed.success) return no("check", errorsOf(parsed.error));
-  if (!(await ownPictures(desk, parsed.data.flatMap((m) => [...m.photos, m.floorPlan])))) return no("photo");
+  if (!(await ownPictures(desk, parsed.data.flatMap((m) => [...m.photos, m.floorPlan, ...m.rooms.map((r) => r.picture)])))) return no("photo");
   const had = new Map((await store.listModels(app, projectId)).map((m) => [m.id, m]));
   for (const [position, { id, ...model }] of parsed.data.entries()) {
     if (id !== null && had.has(id)) {
@@ -158,7 +158,7 @@ export async function saveRealtyUnitAction(where: { id: number | null; projectId
   const parsed = unitSchema(settings.currency).safeParse(input);
   if (!parsed.success) return no("check", errorsOf(parsed.error));
   const { price, held, ...unit } = parsed.data;
-  if (!(await ownPictures(desk, unit.photos))) return no("photo");
+  if (!(await ownPictures(desk, [...unit.photos, ...unit.rooms.map((r) => r.picture)]))) return no("photo");
   const now = new Date();
   const row = { ...EMPTY_UNIT, ...unit, priceCents: price };
   if (where.id !== null) {

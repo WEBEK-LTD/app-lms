@@ -13,6 +13,8 @@ export const DEFAULT_REALTY_SETTINGS: RealtySettings = {
   timeZone: DEFAULT_ZONE,
   areaUnit: "m2",
   leads: { assign: "turns", agents: [], lateMinutes: 30 },
+  viewings: { on: true, opens: "10:00", closes: "18:00", closedDays: [5], minutes: 60, atOnce: 3, daysAhead: 21 },
+  contracts: { terms: null, commissionPercent: 2.5 },
 };
 
 export const EMPTY_PROJECT: RealtyProjectData = {

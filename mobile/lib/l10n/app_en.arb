@@ -16644,5 +16644,491 @@
   "roadPayNote": "Your pay is counted by your company's rates, and your company pays it to you. The cash belongs to your company.",
   "@roadPayNote": {
     "description": "302 Yallapp Courier's own screens for couriers."
+  },
+  "realtyTabHome": "Explore",
+  "@realtyTabHome": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyTabMine": "My home",
+  "@realtyTabMine": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyProjects": "Projects",
+  "@realtyProjects": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyProperties": "Properties",
+  "@realtyProperties": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyFrom": "From {price}",
+  "@realtyFrom": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyAskPrice": "Ask for the price",
+  "@realtyAskPrice": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyForSale": "For sale",
+  "@realtyForSale": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyForRent": "For rent",
+  "@realtyForRent": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyReadyNow": "Ready now",
+  "@realtyReadyNow": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyHandover": "Handover {date}",
+  "@realtyHandover": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyArea": "{area} m²",
+  "@realtyArea": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments.",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyAreaFeet": "{area} ft²",
+  "@realtyAreaFeet": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments.",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyFloor": "Floor {floor}",
+  "@realtyFloor": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments.",
+    "placeholders": {
+      "floor": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyGround": "Ground floor",
+  "@realtyGround": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyUnit": "Home {code}",
+  "@realtyUnit": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyAvailable": "Available",
+  "@realtyAvailable": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyReserved": "Reserved",
+  "@realtyReserved": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtySold": "Sold",
+  "@realtySold": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtySeeProject": "Explore the project",
+  "@realtySeeProject": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyPickFloor": "Tap a floor to see its homes",
+  "@realtyPickFloor": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyModels": "Kinds of home",
+  "@realtyModels": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyFeatures": "Features",
+  "@realtyFeatures": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyAbout": "About",
+  "@realtyAbout": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyLocation": "Location",
+  "@realtyLocation": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyOpenMap": "Open the map",
+  "@realtyOpenMap": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyFloorPlan": "Floor plan",
+  "@realtyFloorPlan": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyTour": "Walk through it",
+  "@realtyTour": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyTourHint": "Drag to look around",
+  "@realtyTourHint": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyVideo": "Watch the video",
+  "@realtyVideo": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyInstalments": "Your instalments",
+  "@realtyInstalments": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyDown": "Down payment",
+  "@realtyDown": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyOverYears": "{count, plural, one {Over {count} year} other {Over {count} years}}",
+  "@realtyOverYears": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realtyEvery1": "every month",
+  "@realtyEvery1": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyEvery3": "every 3 months",
+  "@realtyEvery3": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyEvery6": "every 6 months",
+  "@realtyEvery6": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyEvery12": "every year",
+  "@realtyEvery12": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyPlanNote": "The down payment and the instalments add up to the price.",
+  "@realtyPlanNote": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyBookVisit": "Book a visit",
+  "@realtyBookVisit": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyAsk": "Ask a question",
+  "@realtyAsk": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyAskHint": "What would you like to know?",
+  "@realtyAskHint": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtySend": "Send",
+  "@realtySend": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyAsked": "Sent. The office will contact you.",
+  "@realtyAsked": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyChooseDay": "Choose the day",
+  "@realtyChooseDay": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyChooseTime": "Choose the time",
+  "@realtyChooseTime": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyNote": "Anything we should know? (optional)",
+  "@realtyNote": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyVisitBooked": "Your visit is booked",
+  "@realtyVisitBooked": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyVisitBookedText": "The office will confirm it soon.",
+  "@realtyVisitBookedText": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyNoSlots": "No times are open right now. Please contact the office.",
+  "@realtyNoSlots": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyCall": "Call",
+  "@realtyCall": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtySearchHint": "Project, area or home number",
+  "@realtySearchHint": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyAny": "Any",
+  "@realtyAny": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyBudget": "Budget",
+  "@realtyBudget": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyUpTo": "Up to {price}",
+  "@realtyUpTo": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyKind": "Type",
+  "@realtyKind": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyBedroomsLabel": "Bedrooms",
+  "@realtyBedroomsLabel": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyBathroomsLabel": "Bathrooms",
+  "@realtyBathroomsLabel": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyAreaLabel": "Area",
+  "@realtyAreaLabel": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyPriceLabel": "Price",
+  "@realtyPriceLabel": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyFloorLabel": "Floor",
+  "@realtyFloorLabel": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyAtLeast": "{count}+",
+  "@realtyAtLeast": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realtyShowHomes": "{count, plural, =0 {No homes} one {Show {count} home} other {Show {count} homes}}",
+  "@realtyShowHomes": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realtyAvailableCount": "{count, plural, =0 {All taken} one {{count} home available} other {{count} homes available}}",
+  "@realtyAvailableCount": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realtyBedrooms": "{count, plural, one {{count} bedroom} other {{count} bedrooms}}",
+  "@realtyBedrooms": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realtyClear": "Clear",
+  "@realtyClear": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyFilters": "Filter",
+  "@realtyFilters": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtySortArea": "Largest first",
+  "@realtySortArea": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyNothing": "Nothing matches",
+  "@realtyNothing": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyNothingText": "Change what you look for, or ask the office.",
+  "@realtyNothingText": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtySavedEmpty": "Nothing saved yet",
+  "@realtySavedEmpty": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtySavedEmptyText": "Tap the heart on a home to keep it here and compare.",
+  "@realtySavedEmptyText": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyCompare": "Compare",
+  "@realtyCompare": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyCompareText": "Choose two or three homes to compare.",
+  "@realtyCompareText": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtySave": "Save",
+  "@realtySave": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyUnsave": "Remove from saved",
+  "@realtyUnsave": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyVisits": "My visits",
+  "@realtyVisits": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyVisitRequested": "Waiting for confirmation",
+  "@realtyVisitRequested": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyVisitConfirmed": "Confirmed",
+  "@realtyVisitConfirmed": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyVisitDone": "Visited",
+  "@realtyVisitDone": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyVisitMissed": "Missed",
+  "@realtyVisitMissed": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyVisitCancelled": "Cancelled",
+  "@realtyVisitCancelled": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyCancelVisit": "Cancel the visit",
+  "@realtyCancelVisit": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyCancelVisitSure": "Cancel this visit?",
+  "@realtyCancelVisitSure": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyContract": "Contract {number}",
+  "@realtyContract": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyContractRead": "Read and agree",
+  "@realtyContractRead": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyPaid": "Paid",
+  "@realtyPaid": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyLeft": "Left",
+  "@realtyLeft": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyNextPayment": "Next payment: {amount}, {date}",
+  "@realtyNextPayment": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyLate": "Overdue",
+  "@realtyLate": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyPayments": "Payments",
+  "@realtyPayments": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyInstalmentN": "Instalment {n}",
+  "@realtyInstalmentN": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyTerms": "Terms",
+  "@realtyTerms": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyAgree": "I have read the contract and I agree to it.",
+  "@realtyAgree": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyFullName": "Your full name",
+  "@realtyFullName": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtySign": "Agree and sign",
+  "@realtySign": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtySigned": "Signed by {name}, {date}",
+  "@realtySigned": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "realtySignedDone": "Signed. Congratulations on your new home!",
+  "@realtySignedDone": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyMineEmpty": "Your visits and your contract will be here",
+  "@realtyMineEmpty": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtySignInText": "Sign in to follow your visits, your contract and your payments.",
+  "@realtySignInText": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyNoProjects": "The first projects are on their way",
+  "@realtyNoProjects": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
+  },
+  "realtyOffice": "Talk to us",
+  "@realtyOffice": {
+    "description": "310 A real estate company: its projects, homes, visits, contracts and payments."
   }
 }

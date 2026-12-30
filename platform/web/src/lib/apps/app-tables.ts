@@ -366,6 +366,10 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   // 310 Its clients and what was said to them.
   realty_leads: "customers",
   realty_lead_events: "customers",
+  realty_saved: "customers",
+  realty_viewings: "orders",
+  realty_contracts: "orders",
+  realty_instalments: "orders",
   listing_inquiries: "orders",
   // 210 A shop's custom-order requests, like a listing's inquiries.
   store_requests: "orders",

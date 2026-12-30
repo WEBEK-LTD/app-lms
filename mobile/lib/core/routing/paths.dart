@@ -357,6 +357,9 @@ abstract final class Paths {
       location.startsWith('$chat/') ||
       // 126 A trip, its boarding passes and its changes are the traveller's.
       location.startsWith('/travel/trip/') ||
+      // 310 A visit is booked, and a contract read, by someone signed in.
+      location.startsWith('/realty/contract/') ||
+      location.startsWith('/realty/visit') ||
       // 260 A showroom's rentals, test drives, cars offered and inquiries.
       location.startsWith('/showroom/rentals') ||
       location.startsWith('/showroom/test-drives') ||

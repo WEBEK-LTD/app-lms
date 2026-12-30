@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../modules/car_showroom/showroom_paths.dart';
+import '../../modules/realty/realty_paths.dart';
 import '../../modules/travel/travel_paths.dart';
 import '../api/models/models.dart';
 import '../config/build_config.dart';
@@ -234,6 +235,12 @@ String pushTargetLocation(Map<String, dynamic> data) {
         return ShowroomPaths.inquiry(inquiry);
       }
       return ShowroomPaths.mine;
+    // 310 A visit confirmed or cancelled, a contract to read, an instalment.
+    case 'realty_update':
+      final contract = id('contract_id');
+      return contract != null
+          ? RealtyPaths.contract(contract)
+          : RealtyPaths.mine;
     case 'chat':
       final conversation = '${data['conversation_id'] ?? ''}'.trim();
       if (conversation.isNotEmpty) return Paths.chatConversation(conversation);

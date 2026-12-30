@@ -22,6 +22,7 @@ export function unitValues(unit: RealtyUnit | null, settings: RealtySettings): U
     description: unit?.description ?? "",
     features: unit?.features ?? [],
     photos: unit?.photos ?? [],
+    rooms: unit?.rooms ?? [],
     video: unit?.video ?? "",
     note: unit?.note ?? "",
     active: unit?.active ?? true,

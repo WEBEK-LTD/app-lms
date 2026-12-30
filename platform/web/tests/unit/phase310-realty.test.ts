@@ -11,11 +11,16 @@ import { MemoryRealtyStore } from "@/lib/realty/store/memory";
 import type { RealtyProject, RealtyUnit } from "@/lib/realty/types";
 import { EMPTY_UNIT, buildingMarks, planUnits } from "@/lib/realty/units";
 import { EMPTY_WISH } from "@/lib/realty/leads";
+import { monthsAfter, paymentsOf, paymentsState } from "@/lib/realty/contracts";
+import { slotsOf } from "@/lib/realty/viewings";
 import { realtyStoreSuite } from "./realty-store-suite";
 
 /** 310 The real estate company (Studio): its units and prices, its files and its clients. */
 
-realtyStoreSuite("310 the real estate store in memory", async () => ({ store: new MemoryRealtyStore(), app: "app-1", other: "app-2", agents: ["agent-1", "agent-2"] }));
+realtyStoreSuite("310 the real estate store in memory", async () => {
+  let people = 0;
+  return { store: new MemoryRealtyStore(), app: "app-1", other: "app-2", agents: ["agent-1", "agent-2"], user: async () => (people += 1) };
+});
 
 describe("310 prices", () => {
   it("raises a unit's price with its storey, never below the first", () => {
@@ -109,7 +114,7 @@ describe("310 the office's files", () => {
     expect(await readSheet(new Uint8Array([0x50, 0x4b, 3, 4, 0, 0, 0]), 10)).toBeNull();
   });
 
-  const had = { units: [] as RealtyUnit[], buildings: [], models: [{ id: 5, appId: "a", projectId: 1, name: "نموذج أ", position: 0, area: 120, bedrooms: 3, bathrooms: 2, description: null, photos: [], floorPlan: null }] };
+  const had = { units: [] as RealtyUnit[], buildings: [], models: [{ id: 5, appId: "a", projectId: 1, name: "نموذج أ", position: 0, area: 120, bedrooms: 3, bathrooms: 2, description: null, photos: [], floorPlan: null, rooms: [] }] };
   it("knows the columns by their Arabic, English or Turkish headings, under a title, and tells what it can't read", () => {
     const read = readUnitRows(
       [["برج النيل - قائمة الأسعار"], ["الدور", "رقم الوحدة", "العمارة", "المساحة", "السعر", "الحالة", "النموذج"], ["٧", "١", "A", "120 م٢", "٤٬٥٠٠٬٠٠٠ جنيه", "متاحة", "نموذج ا"], ["أرضي", "1", "B", "", "", "مُباعة", ""], ["x", "3", "B"], ["2", "1", "A"], ["2", "9", "B", "", "كلمنا"], ["2", "8", "B", "", "", "ممكن"]],
@@ -190,5 +195,39 @@ describe("310 money as the pages show it", () => {
   it("says a large price short", () => {
     expect(realtyMoney(24_500_000_00, "EGP", "ar", true)).toContain("24.5 مليون");
     expect(realtyMoney(5_400_000_00, "EGP", "en")).toContain("5,400,000");
+  });
+});
+
+describe("310 a contract's payments", () => {
+  it("counts months from the first day, and adds up to the price", () => {
+    expect(monthsAfter("2027-01-31", 1)).toBe("2027-02-28");
+    expect(monthsAfter("2028-01-31", 1)).toBe("2028-02-29");
+    expect(monthsAfter("2027-11-30", 3)).toBe("2028-02-29");
+    expect(monthsAfter("2027-12-15", 12)).toBe("2028-12-15");
+    for (const [priceCents, downCents, years, every] of [[7_777_777_77, 1_000_000_00, 7, 3], [3_00, 0, 30, 1], [100_00, 100_00, 5, 1], [100_00, 500_00, 5, 1], [999_00, 0, 0, 3]] as const) {
+      const parts = paymentsOf({ priceCents, downCents, years, every, startsOn: "2027-01-31" });
+      expect(parts.reduce((n, p) => n + p.amountCents, 0)).toBe(priceCents);
+      expect(parts.every((p) => p.amountCents > 0)).toBe(true);
+    }
+  });
+  it("knows what is paid, left, late and next", () => {
+    const p = (dueOn: string, paidAt: Date | null) => ({ dueOn, amountCents: 100, paidAt });
+    expect(paymentsState([p("2027-01-01", new Date(0)), p("2027-02-01", null), p("2027-03-01", null), p("2027-04-01", null)], "2027-03-01")).toEqual({ paidCents: 100, leftCents: 300, lateCents: 100, late: 1, next: { dueOn: "2027-02-01", amountCents: 100 } });
+  });
+});
+
+describe("310 the slots of a day", () => {
+  // Monday 28 December 2026, 12:20 in Cairo.
+  const now = new Date("2026-12-28T10:20:00Z");
+  const settings = { timeZone: "Africa/Cairo", viewings: { on: true, opens: "10:00", closes: "15:30", closedDays: [5], minutes: 60, atOnce: 1, daysAhead: 7 } };
+  it("are the office's hours, from an hour from now, each free while there is room", () => {
+    const booked = [{ at: new Date("2026-12-28T12:30:00Z"), status: "confirmed" as const }, { at: new Date("2026-12-29T08:00:00Z"), status: "cancelled" as const }];
+    expect(slotsOf(settings, "2026-12-28", booked, now).map((s) => [s.time, s.free])).toEqual([["14:00", false]]);
+    expect(slotsOf(settings, "2026-12-29", booked, now).map((s) => [s.time, s.free])).toEqual([["10:00", true], ["11:00", true], ["12:00", true], ["13:00", true], ["14:00", true]]);
+    expect(slotsOf(settings, "2026-12-29", [], now)[0]!.at).toEqual(new Date("2026-12-29T08:00:00Z"));
+  });
+  it("has none on a closed day, in the past, too far ahead, or when visits are off", () => {
+    for (const day of ["2027-01-01", "2026-12-27", "2027-01-05", "2026-02-31", "x"]) expect(slotsOf(settings, day, [], now), day).toEqual([]);
+    expect(slotsOf({ ...settings, viewings: { ...settings.viewings, on: false } }, "2026-12-29", [], now)).toEqual([]);
   });
 });

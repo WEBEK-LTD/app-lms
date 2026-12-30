@@ -26,6 +26,8 @@ const typed = (min: number, max: number, whole = true) =>
     .pipe(z.number().min(min, "number").max(max, "number"));
 const maybe = <T extends z.ZodType>(schema: T) => z.preprocess((v) => (v === "" || v === undefined ? null : v), schema.nullable());
 const asset = z.uuid("required");
+const rooms = z.array(z.object({ name: needed(60), picture: asset })).max(REALTY_LIMITS.rooms, "long");
+const clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "required");
 const lines = (max: number) => z.array(text(80)).max(max, "long").transform((list) => [...new Set(list.filter(Boolean))]);
 const coordinate = (max: number) => maybe(z.union([z.string(), z.number()]).transform((v) => Number(latinDigits(String(v)).trim())).pipe(z.number({ error: "number" }).min(-max, "number").max(max, "number")));
 const link = maybe(z.string().trim().max(500, "long").regex(/^https:\/\/\S+$/, "required"));
@@ -68,6 +70,7 @@ export const modelSchema = z.object({
   description: optional(1000),
   photos: z.array(asset).max(REALTY_LIMITS.photos, "long"),
   floorPlan: maybe(asset),
+  rooms,
 });
 
 export const layoutSchema = z.object({
@@ -96,6 +99,7 @@ export const unitSchema = (currency: CatalogCurrency) =>
     description: optional(4000),
     features: lines(REALTY_LIMITS.features),
     photos: z.array(asset).max(REALTY_LIMITS.photos, "long"),
+    rooms,
     video: link,
     note: optional(1000),
     active: z.boolean(),
@@ -132,6 +136,10 @@ export const settingsSchema = z.object({
   timeZone: z.string().refine(isTimeZone, "required"),
   areaUnit: z.enum(["m2", "ft2"]),
   leads: z.object({ assign: z.enum(REALTY_ASSIGN), agents: z.array(z.string().max(36)).max(200), lateMinutes: typed(15, 10_080) }),
+  viewings: z
+    .object({ on: z.boolean(), opens: clock, closes: clock, closedDays: z.array(z.number().int().min(0).max(6)).max(7), minutes: typed(15, 240), atOnce: typed(1, 50), daysAhead: typed(1, 60) })
+    .refine((v) => v.closes > v.opens, { path: ["closes"], message: "number" }),
+  contracts: z.object({ terms: optional(20_000), commissionPercent: typed(0, 50, false) }),
 });
 
 /** The first thing wrong with each field, by its path ("plan.years", "buildings.0.name"). */
