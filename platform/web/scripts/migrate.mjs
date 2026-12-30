@@ -17,6 +17,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import mysql from "mysql2/promise";
+import { connectWithTries, MIGRATE_CONNECT } from "./migrate-connect.mjs";
 
 const url = process.env.DATABASE_URL;
 if (!url) {
@@ -37,13 +38,15 @@ if (ca && !ca.includes("-----BEGIN CERTIFICATE-----")) {
   process.exit(1);
 }
 
-const connection = await mysql.createConnection({
-  uri: url,
-  timezone: "Z",
-  charset: "utf8mb4_unicode_ci",
-  connectTimeout: 15_000,
-  ssl: sslMode === "required" ? { rejectUnauthorized: true, minVersion: "TLSv1.2", ...(ca ? { ca } : {}) } : undefined,
-});
+const connection = await connectWithTries(() =>
+  mysql.createConnection({
+    uri: url,
+    timezone: "Z",
+    charset: "utf8mb4_unicode_ci",
+    connectTimeout: MIGRATE_CONNECT.timeoutMs,
+    ssl: sslMode === "required" ? { rejectUnauthorized: true, minVersion: "TLSv1.2", ...(ca ? { ca } : {}) } : undefined,
+  }),
+);
 
 try {
   // New tables inherit the database default: make sure it's utf8mb4 (names in any language, emoji).
