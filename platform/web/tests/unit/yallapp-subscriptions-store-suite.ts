@@ -634,4 +634,29 @@ export function yallappSubscriptionsStoreSuite(store: () => DataStore, { atOnce 
     expect(await list({ trial: true })).toEqual([]);
     expect(await list({ trial: false })).toEqual([yearly.id, sub.id]);
   });
+
+  it("320 lists and counts the payments with trials, without them or only them, and never has a trial among what was paid", async () => {
+    const { s, client, app } = await newClient();
+    const trial = pendingTrial(client.id, app.id, { status: "paid", paidAt: NOW });
+    // A plan a coupon took the whole price of isn't a trial, and one paid is neither.
+    const free = pendingTrial(client.id, app.id, { status: "paid", paidAt: NOW, trialDays: null });
+    const charged = pendingTrial(client.id, app.id, { status: "paid", paidAt: at(1), amountCents: 2000, trialDays: null });
+    for (const p of [trial, free, charged]) await s.createPlanPayment(p);
+    const ids = async (filter?: boolean) => (await s.listPlanPayments({ clientId: client.id, status: "paid", trial: filter, limit: 10 })).map((p) => p.id).sort();
+    expect(await ids()).toEqual([trial.id, free.id, charged.id].sort());
+    expect(await ids(true)).toEqual([trial.id]);
+    expect(await ids(false)).toEqual([free.id, charged.id].sort());
+    const [all, only, without] = [await s.countPlanPayments({ status: "paid" }), await s.countPlanPayments({ status: "paid", trial: true }), await s.countPlanPayments({ status: "paid", trial: false })];
+    expect(only).toBeGreaterThan(0);
+    expect(only + without).toBe(all);
+    const since = (await s.listPaidPlanPaymentsSince(at(-1))).filter((p) => p.clientId === client.id).map((p) => p.id);
+    expect(since).not.toContain(trial.id);
+    expect(since).toContain(charged.id);
+    const facts = new Map((await s.listPaymentFacts({ startedSince: at(-1) })).map((p) => [p.id, p.trialDays]));
+    expect([facts.get(trial.id), facts.get(free.id), facts.get(charged.id)]).toEqual([7, null, null]);
+    // Deleting "every invoice" leaves it, by its ids or not.
+    const none = await s.setPlanPaymentsDeleted({ ids: [trial.id, charged.id], trial: false, deleted: { at: at(2), by: "admin" } });
+    expect(none.map((p) => p.id)).toEqual([charged.id]);
+    expect(await ids()).toEqual([trial.id, free.id].sort());
+  });
 }

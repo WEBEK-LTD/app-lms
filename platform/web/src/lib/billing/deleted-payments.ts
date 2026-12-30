@@ -31,10 +31,10 @@ export function tickedSales(values: unknown[]): number[] {
   return [...new Set(values.map(Number).filter((n) => Number.isSafeInteger(n) && n > 0))].slice(0, PAYMENTS_AT_ONCE);
 }
 
-/** Deletes these payments, or every one (`invoices`: every paid one, and what wasn't completed stays). Returns the ones deleted now. */
+/** Deletes these payments, or every one (`invoices`: every paid one; what wasn't completed stays, and 320 a free trial, which has no invoice). Returns the ones deleted now. */
 export async function deletePayments(store: DataStore, what: { ids: string[] } | { all: "payments" | "invoices" }, by: string, now: Date): Promise<PlanPayment[]> {
   const done = await store.setPlanPaymentsDeleted({
-    ...("ids" in what ? { ids: what.ids } : what.all === "invoices" ? { status: "paid" as const } : {}),
+    ...("ids" in what ? { ids: what.ids } : what.all === "invoices" ? { status: "paid" as const, trial: false } : {}),
     deleted: { at: now, by },
   });
   await recountPaid(store, done);

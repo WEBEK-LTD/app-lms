@@ -54,7 +54,7 @@ export default async function AccountDeletionPage({ searchParams }: PageProps<"/
     const [apps, payments, team] = await Promise.all([
       store.listAppsByClient(client.id),
       // 291.11 As the purge keeps them (lib/account/purge.ts): also the ones deleted from the lists.
-      store.listPlanPayments({ clientId: client.id, status: "paid", deleted: "with", limit: 10_000 }),
+      store.listPlanPayments({ clientId: client.id, status: "paid", trial: false, deleted: "with", limit: 10_000 }),
       store.listTeamMembers(client.id),
     ]);
     const builds = (await Promise.all(apps.map((app) => store.listBuildsByApp(app.id, 500, "all")))).flat();

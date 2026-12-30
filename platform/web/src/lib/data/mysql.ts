@@ -4158,18 +4158,18 @@ export class MysqlStore implements DataStore {
     )) as YallappSubscription[];
   }
 
-  async countPlanPayments(input: { status?: PlanPaymentStatus; deleted?: boolean } = {}): Promise<number> {
+  async countPlanPayments(input: { status?: PlanPaymentStatus; deleted?: boolean; trial?: boolean } = {}): Promise<number> {
     const t = schema.planPayments;
     const [row] = await this.run((db) =>
       db
         .select({ n: count() })
         .from(t)
-        .where(and(input.deleted ? isNotNull(t.deletedAt) : isNull(t.deletedAt), input.status ? eq(t.status, input.status) : undefined)),
+        .where(and(input.deleted ? isNotNull(t.deletedAt) : isNull(t.deletedAt), input.status ? eq(t.status, input.status) : undefined, input.trial === undefined ? undefined : input.trial ? isNotNull(t.trialDays) : isNull(t.trialDays))),
     );
     return row?.n ?? 0;
   }
 
-  async setPlanPaymentsDeleted(input: { ids?: string[]; status?: PlanPaymentStatus; deleted: { at: Date; by: string } | null }): Promise<PlanPayment[]> {
+  async setPlanPaymentsDeleted(input: { ids?: string[]; status?: PlanPaymentStatus; trial?: boolean; deleted: { at: Date; by: string } | null }): Promise<PlanPayment[]> {
     if (input.ids?.length === 0) return [];
     const t = schema.planPayments;
     const mark = { deletedAt: input.deleted?.at ?? null, deletedBy: input.deleted?.by.slice(0, 191) ?? null };
@@ -4177,7 +4177,7 @@ export class MysqlStore implements DataStore {
       db
         .select()
         .from(t)
-        .where(and(input.deleted ? isNull(t.deletedAt) : isNotNull(t.deletedAt), input.ids ? inArray(t.id, input.ids) : undefined, input.status ? eq(t.status, input.status) : undefined)),
+        .where(and(input.deleted ? isNull(t.deletedAt) : isNotNull(t.deletedAt), input.ids ? inArray(t.id, input.ids) : undefined, input.status ? eq(t.status, input.status) : undefined, input.trial === undefined ? undefined : input.trial ? isNotNull(t.trialDays) : isNull(t.trialDays))),
     )) as PlanPayment[];
     for (let i = 0; i < rows.length; i += 500) {
       const ids = rows.slice(i, i + 500).map((r) => r.id);
@@ -4186,7 +4186,7 @@ export class MysqlStore implements DataStore {
     return rows.map((r) => ({ ...r, ...mark }));
   }
 
-  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; deleted?: "only" | "with"; limit: number }): Promise<PlanPayment[]> {
+  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; deleted?: "only" | "with"; trial?: boolean; limit: number }): Promise<PlanPayment[]> {
     return (await this.run((db) =>
       db
         .select()
@@ -4199,6 +4199,7 @@ export class MysqlStore implements DataStore {
             input.appId ? eq(schema.planPayments.appId, input.appId) : undefined,
             input.id ? eq(schema.planPayments.id, input.id) : undefined,
             input.status ? eq(schema.planPayments.status, input.status) : undefined,
+            input.trial === undefined ? undefined : input.trial ? isNotNull(schema.planPayments.trialDays) : isNull(schema.planPayments.trialDays),
           ),
         )
         .orderBy(desc(schema.planPayments.createdAt))
@@ -8406,7 +8407,7 @@ export class MysqlStore implements DataStore {
       db
         .select()
         .from(schema.planPayments)
-        .where(and(eq(schema.planPayments.status, "paid"), isNull(schema.planPayments.deletedAt), gte(schema.planPayments.paidAt, since))),
+        .where(and(eq(schema.planPayments.status, "paid"), isNull(schema.planPayments.deletedAt), isNull(schema.planPayments.trialDays), gte(schema.planPayments.paidAt, since))),
     );
   }
 
@@ -12237,7 +12238,7 @@ export class MysqlStore implements DataStore {
         db
           .select({
             id: t.id, clientId: t.clientId, appId: t.appId, agencyId: t.agencyId, purpose: t.purpose, plan: t.plan, months: t.months, amountCents: t.amountCents, currency: t.currency,
-            status: t.status, createdAt: t.createdAt, paidAt: t.paidAt, paymentProvider: t.paymentProvider, method: t.method, renewalOf: t.renewalOf, addon: t.addon,
+            status: t.status, createdAt: t.createdAt, paidAt: t.paidAt, paymentProvider: t.paymentProvider, method: t.method, renewalOf: t.renewalOf, addon: t.addon, trialDays: t.trialDays,
           })
           .from(t)
           .where(and(isNull(t.deletedAt), or(and(eq(t.status, "paid"), isNotNull(t.paidAt)), gte(t.createdAt, input.startedSince)))),

@@ -579,6 +579,8 @@ async function recordRenewal(deps: Pick<SubscriptionDeps, "store" | "now">, subs
   if (!first) return null;
   // Changed at Stripe by our team (a monthly plan made yearly): what was charged is what is given.
   const months = period.months ?? subscription.months;
+  // 320 A trial's first charge is the plan's first payment: the website's card may show it, as the client agreed when the trial started.
+  const paidFirst = Boolean(first.trialDays && first.showOnSite) && !(await store.listPlanPayments({ clientId: first.clientId, status: "paid", deleted: "with", limit: 1000 })).some((p) => p.renewalOf === subscription.id);
   const payment: PlanPayment = {
     ...first,
     id: newId(),
@@ -597,7 +599,7 @@ async function recordRenewal(deps: Pick<SubscriptionDeps, "store" | "now">, subs
     // Charged in the subscription's own currency: nothing else was shown.
     shownCents: null,
     shownCurrency: null,
-    showOnSite: null,
+    showOnSite: paidFirst ? first.showOnSite : null,
     method: null,
     // An add-on's renewal extends the add-on its first period started.
     addon: first.addon ? { ...first.addon, billing: String(months) as AddonBilling, renews: subscription.appAddonId ?? first.addon.renews } : first.addon,

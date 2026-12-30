@@ -302,7 +302,8 @@ export function revenueByMonth(payments: readonly PlanPayment[], now: Date): Rev
   for (const p of payments) {
     const at = paidOn(p);
     // 300.7 Paid from an agency's balance: the money came in with its top-up, which is counted.
-    if (!at || at.getTime() > now.getTime() || p.method === "agency_balance") continue;
+    // 320 A free trial paid nothing.
+    if (!at || at.getTime() > now.getTime() || p.method === "agency_balance" || p.trialDays) continue;
     const i = index.get(at.toISOString().slice(0, 7));
     if (i === undefined) continue;
     const month = months[i]!;
@@ -358,7 +359,8 @@ export function renewalDays(rows: readonly ClientRow[], now: Date, lastPaid: Map
       const day = list[i]!;
       if (!day.names.includes(row.user.name)) day.names.push(row.user.name);
       const paid = lastPaid.get(`${row.client.id}:${l.appId ?? ""}`);
-      if (paid) day.cents[paid.currency] = (day.cents[paid.currency] ?? 0) + paid.amountCents;
+      // 320 A free trial says nothing of what the plan is paid.
+      if (paid && !paid.trialDays) day.cents[paid.currency] = (day.cents[paid.currency] ?? 0) + paid.amountCents;
     }
   }
   return list;

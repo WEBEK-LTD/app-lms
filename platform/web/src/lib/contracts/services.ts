@@ -6,6 +6,7 @@ import { langOf } from "@/i18n/config";
 import { newYearValues } from "@/site/occasions/new-year-offer";
 import { appLabel } from "../app/label";
 import { isLifetimeEnd } from "../billing/periods";
+import { trialTime } from "../billing/plan-change";
 import { formatAmount } from "../billing/prices";
 import type { DataStore } from "../data/store";
 import type { CatalogCurrency, Client, OccasionRecord } from "../data/types";
@@ -106,7 +107,11 @@ export async function accountServices(store: DataStore, clientId: string, now: D
   for (const license of licenses) {
     if (license.expiresAt.getTime() <= now.getTime()) continue;
     // Paid: a confirmed payment for this app's plan (by card, a coupon or a bank transfer). 317.13 None: the team gave it by hand.
-    const paid = planPayments.find((p) => p.appId === license.appId);
+    const last = planPayments.find((p) => p.appId === license.appId);
+    // 320 Its free trial: the contract goes with the first charge. A plan our team gave past the trial counts as one given by hand.
+    const trial = last ? trialTime(last) : null;
+    if (trial && license.expiresAt.getTime() <= trial.until.getTime()) continue;
+    const paid = trial ? undefined : last;
     if (!paid && client.status !== "active") continue;
     appServices.push({
       appId: license.appId,

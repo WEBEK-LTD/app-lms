@@ -3186,13 +3186,13 @@ export class MemoryStore implements DataStore {
       .map(clone);
   }
 
-  async countPlanPayments(input: { status?: PlanPaymentStatus; deleted?: boolean } = {}): Promise<number> {
-    return [...this.planPayments.values()].filter((p) => Boolean(p.deletedAt) === (input.deleted ?? false) && (!input.status || p.status === input.status)).length;
+  async countPlanPayments(input: { status?: PlanPaymentStatus; deleted?: boolean; trial?: boolean } = {}): Promise<number> {
+    return [...this.planPayments.values()].filter((p) => Boolean(p.deletedAt) === (input.deleted ?? false) && (!input.status || p.status === input.status) && (input.trial === undefined || Boolean(p.trialDays) === input.trial)).length;
   }
 
-  async setPlanPaymentsDeleted(input: { ids?: string[]; status?: PlanPaymentStatus; deleted: { at: Date; by: string } | null }): Promise<PlanPayment[]> {
+  async setPlanPaymentsDeleted(input: { ids?: string[]; status?: PlanPaymentStatus; trial?: boolean; deleted: { at: Date; by: string } | null }): Promise<PlanPayment[]> {
     const changed = [...this.planPayments.values()].filter(
-      (p) => Boolean(p.deletedAt) === (input.deleted === null) && (!input.ids || input.ids.includes(p.id)) && (!input.status || p.status === input.status),
+      (p) => Boolean(p.deletedAt) === (input.deleted === null) && (!input.ids || input.ids.includes(p.id)) && (!input.status || p.status === input.status) && (input.trial === undefined || Boolean(p.trialDays) === input.trial),
     );
     return changed.map((p) => {
       const next = { ...p, deletedAt: input.deleted?.at ?? null, deletedBy: input.deleted?.by ?? null };
@@ -3201,7 +3201,7 @@ export class MemoryStore implements DataStore {
     });
   }
 
-  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; deleted?: "only" | "with"; limit: number }): Promise<PlanPayment[]> {
+  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; deleted?: "only" | "with"; trial?: boolean; limit: number }): Promise<PlanPayment[]> {
     return [...this.planPayments.values()]
       .filter(
         (p) =>
@@ -3210,7 +3210,8 @@ export class MemoryStore implements DataStore {
           (!input.clientId || p.clientId === input.clientId) &&
           (!input.appId || p.appId === input.appId) &&
           (!input.id || p.id === input.id) &&
-          (!input.status || p.status === input.status),
+          (!input.status || p.status === input.status) &&
+          (input.trial === undefined || Boolean(p.trialDays) === input.trial),
       )
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
       .slice(0, input.limit)
@@ -7083,7 +7084,7 @@ export class MemoryStore implements DataStore {
   }
 
   async listPaidPlanPaymentsSince(since: Date): Promise<PlanPayment[]> {
-    return [...this.planPayments.values()].filter((p) => p.status === "paid" && !p.deletedAt && p.paidAt && p.paidAt.getTime() >= since.getTime()).map(clone);
+    return [...this.planPayments.values()].filter((p) => p.status === "paid" && !p.deletedAt && !p.trialDays && p.paidAt && p.paidAt.getTime() >= since.getTime()).map(clone);
   }
 
   async listMarketplaceOrdersSince(since: Date): Promise<CatalogOrder[]> {

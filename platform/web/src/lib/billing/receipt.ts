@@ -24,12 +24,14 @@ export function paymentPeriod(payment: Pick<PlanPayment, "months">): string {
 }
 
 /** 51 What a plan payment paid for, in payment lists: "Growth · 1 year", "Storage +25 GB", or "Growth · 1 year · storage +25 GB"; 133 "Growth · 6 months", "Growth · Lifetime", "Add-on +10 pages · 1 year". */
-export function paymentWhat(payment: Pick<PlanPayment, "months" | "purpose" | "storagePacks"> & Partial<Pick<PlanPayment, "addon" | "yalla">>, planName: string): string {
+export function paymentWhat(payment: Pick<PlanPayment, "months" | "purpose" | "storagePacks"> & Partial<Pick<PlanPayment, "addon" | "yalla" | "trialDays">>, planName: string): string {
   if (payment.purpose === "storage") return `Storage ${packList(payment)}`;
   // 238 Yalla LMS, the theme or both, for a year.
   if (payment.purpose === "yalla" && payment.yalla) return `${yallaItemName(payment.yalla.item, payment.yalla.products)} · ${paymentPeriod(payment)}`;
   if (payment.purpose === "addon" && payment.addon) return `Add-on ${payment.addon.name} · ${billingLabel(payment.addon.billing)}`;
   const plan = `${planName} · ${paymentPeriod(payment)}`;
+  // 320 Never charged itself: the plan's first period is, when these days are over.
+  if (payment.trialDays) return `${plan} · free trial, ${payment.trialDays === 1 ? "1 day" : `${payment.trialDays} days`}`;
   return payment.storagePacks?.length ? `${plan} · storage ${packList(payment)}` : plan;
 }
 

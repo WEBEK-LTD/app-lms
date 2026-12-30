@@ -17,6 +17,7 @@ import { appLabel } from "@/lib/app/label";
 import { appTypeName, kindOf } from "@/lib/app/kinds";
 import { requireAdmin } from "@/lib/auth/session";
 import { isLifetimeEnd } from "@/lib/billing/periods";
+import { trialTime } from "@/lib/billing/plan-change";
 import { formatAmount } from "@/lib/billing/prices";
 import { paymentWhat } from "@/lib/billing/receipt";
 import { getStore } from "@/lib/data";
@@ -163,7 +164,9 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
     safe("account manager", loads.manager, null),
     Promise.all(apps.map(async (a) => [a.id, ((await buildsOf.get(a.id)!.catch(() => [])) as Build[])[0] ?? null] as const)).then((l) => new Map(l)),
   ]);
-  const paid = payments.filter((p) => p.status === "paid");
+  // 320 Not a free trial, which paid nothing.
+  const paid = payments.filter((p) => p.status === "paid" && !p.trialDays);
+  const onTrial = !paid.some((p) => !p.purpose || p.purpose === "plan") && payments.some((p) => p.status === "paid" && p.trialDays && trialTime(p)!.until.getTime() > now.getTime());
   const paidTotal: Record<string, number> = {};
   for (const p of paid) paidTotal[p.currency] = (paidTotal[p.currency] ?? 0) + p.amountCents;
   const firstPaid = paid.reduce<Date | null>((first, p) => {
@@ -189,7 +192,9 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
   if (errors.length) needs.push(`${errors.length} ${errors.length === 1 ? "error" : "errors"} in ${APP_ERROR_DAYS} days`);
 
   const since =
-    account === "active"
+    account === "active" && onTrial
+      ? "on the free trial, nothing paid yet"
+      : account === "active"
       ? `paying since ${firstPaid ? firstPaid.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" }) : formatDate(client.activatedAt ?? client.createdAt)}`
       : account === "pending"
         ? `waiting since ${formatDate(client.createdAt)}`
@@ -549,7 +554,7 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
                       {p.renewalOf ? " · Renewed on its own" : ""}
                     </span>
                     {/* 71 The receipt the client got, as a PDF. */}
-                    {p.status === "paid" ? (
+                    {p.status === "paid" && !p.trialDays ? (
                       <a href={`/admin/payments/${p.id}/pdf`} download className="inline-flex items-center gap-1 font-semibold">
                         <Icon name="download" size={16} />
                         Receipt PDF

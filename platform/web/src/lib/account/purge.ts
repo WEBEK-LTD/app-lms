@@ -77,7 +77,8 @@ export async function carryOutAccountDeletion(deps: AccountPurgeDeps, requestId:
       store.listAppsByClientIncludingDeleted(client.id),
     ]);
     const records: KeptBillingRecord[] = [];
-    for (const payment of payments.filter((p) => p.status === "paid")) {
+    // 320 Not a free trial: nothing was paid, so the law asks for no record of it.
+    for (const payment of payments.filter((p) => p.status === "paid" && !p.trialDays)) {
       const coupon = redemptions.find((r) => r.paymentId === payment.id && r.status === "redeemed") ?? null;
       const app = apps.find((a) => a.id === payment.appId) ?? null;
       let receipt: ReceiptDocument | null = null;

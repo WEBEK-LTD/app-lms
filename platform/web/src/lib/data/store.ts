@@ -1012,16 +1012,18 @@ export interface DataStore {
     agencyId?: string;
     /** 291.11 The ones our team deleted: "only" them, or "with" the others (what a subscription renews is read whatever was deleted). Missing: left out. */
     deleted?: "only" | "with";
+    /** 320 Only the free trials (true), or all but them (false): a trial paid nothing. Missing: both. */
+    trial?: boolean;
     limit: number;
   }): Promise<PlanPayment[]>;
   /** 291.11 How many there are, of one status or all: not deleted, or (`deleted`) only the deleted ones. */
-  countPlanPayments(input?: { status?: PlanPaymentStatus; deleted?: boolean }): Promise<number>;
+  countPlanPayments(input?: { status?: PlanPaymentStatus; deleted?: boolean; /** 320 As in listPlanPayments. */ trial?: boolean }): Promise<number>;
   /**
    * 291.11 Deletes these payments (without `ids` every one, or every one of
    * `status`), or brings them back (`deleted` null). Their rows stay: see
    * PlanPayment.deletedAt. Returns the ones it changed, as they are now.
    */
-  setPlanPaymentsDeleted(input: { ids?: string[]; status?: PlanPaymentStatus; deleted: { at: Date; by: string } | null }): Promise<PlanPayment[]>;
+  setPlanPaymentsDeleted(input: { ids?: string[]; status?: PlanPaymentStatus; /** 320 As in listPlanPayments. */ trial?: boolean; deleted: { at: Date; by: string } | null }): Promise<PlanPayment[]>;
   listPlatformSettings(): Promise<PlatformSetting[]>;
   /** Saves a setting, or removes it (back to the Netlify variables) when `value` is null. */
   setPlatformSetting<K extends PlatformSettingKey>(key: K, value: PlatformSettingValues[K] | null, updatedBy: string, now: Date): Promise<void>;
@@ -2092,7 +2094,7 @@ export interface DataStore {
   listBuildsSince(since: Date): Promise<Build[]>;
   /** 301 Accounts made at or after `since`, newest first (the team's pushes). */
   listNewClients(since: Date): Promise<{ client: Client; user: User }[]>;
-  /** Plan payments paid at or after `since`. */
+  /** Plan payments paid at or after `since`: the money received, so 320 never a free trial. */
   listPaidPlanPaymentsSince(since: Date): Promise<PlanPayment[]>;
   /** Orders sold through Yallapp's account (with a commission) paid at or after `since`. */
   listMarketplaceOrdersSince(since: Date): Promise<CatalogOrder[]>;
