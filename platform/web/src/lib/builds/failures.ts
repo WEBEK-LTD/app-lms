@@ -52,7 +52,7 @@ export const FAILURE_TEXT: Record<Exclude<FailureCode, "unknown">, { text: strin
     link: "/dashboard/publishing",
   },
   ios_no_mac_runner: {
-    text: "The iPhone app wasn't built this time because of a temporary problem on our side, not in your app. Our team has been told. Try again later with iPhone only.",
+    text: "The iPhone app wasn't built this time because of a temporary problem on our side, not in your app. We build it again by ourselves until it's done, so there's nothing you need to do.",
     link: null,
   },
 };
@@ -67,7 +67,7 @@ export function failureExplanation(build: Pick<Build, "failure">): { text: strin
   return build.failure?.team ? null : causeText(build.failure);
 }
 
-/** 151 GitHub had no Mac for the build's iOS job: on our side, tried again only by the client (iPhone only). */
+/** 151 GitHub had no Mac for the build's iOS job: on our side. 314 It's built again by itself (lib/builds/mac-wait.ts). */
 export function noMacRunner(build: Pick<Build, "failure">): boolean {
   return build.failure?.code === "ios_no_mac_runner";
 }
@@ -95,7 +95,7 @@ export function clientSeesFailureLog(build: Pick<Build, "failure">): boolean {
 /** 151 The technical side of a cause, for our team only (the admin, the team alert). */
 const ADMIN_TEXT: Partial<Record<FailureCode, string>> = {
   ios_no_mac_runner:
-    "GitHub had no macOS runner for the iOS job: it waited in the queue and GitHub cancelled it before any step ran. Not a build failure; nothing retries it. The client was told to try again later with iPhone only. If it keeps happening, look at GitHub › Actions (macOS capacity, the account's spending limit or concurrency).",
+    "GitHub had no macOS runner for the iOS job: it waited in the queue and GitHub cancelled it before any step ran. Not a build failure: the iPhone app goes back to the queue by itself until GitHub has a Mac. If it takes more than a day, look at GitHub › Actions (macOS capacity, the account's spending limit or concurrency).",
   ios_bundle_id_taken: "Apple refused to register the App ID: the bundle ID belongs to another team.",
   ios_certificates_full: "fastlane couldn't create a distribution certificate: the Apple team has the most it may have.",
   ios_app_missing: "The upload found no app record with this bundle ID in App Store Connect.",

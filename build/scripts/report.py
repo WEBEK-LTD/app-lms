@@ -18,8 +18,8 @@ to read (its job didn't run).
 151 An iOS job GitHub had no Mac for (it waited in the queue, then GitHub
 cancelled it before any step ran: no runner, no steps) leaves no result
 either. Its own reason, `ios_no_mac_runner`, not a build failure: read from
-the run's jobs (GITHUB_TOKEN with `actions: read`). Nothing builds it again
-by itself: the client starts the iPhone app again when they choose.
+the run's jobs (GITHUB_TOKEN with `actions: read`). 314 The platform
+puts the iPhone app back in the queue by itself until a Mac takes it.
 """
 import json
 import os
@@ -51,9 +51,9 @@ NOT_BUILT = {
 NO_IOS = "No iOS app in this build: add your App Store Connect key in App setup › Publishing, on a plan with the iOS app."
 
 # 151 GitHub had no Mac for the iOS job. The client's words never name GitHub, a Mac or a
-# runner: it's on our side (the platform explains it in the client's language, with iPhone only).
+# runner: it's on our side (the platform explains it in the client's language, and 314 queues it again).
 NO_MAC_CODE = "ios_no_mac_runner"
-NO_MAC = "The iPhone app wasn't built this time because of a temporary problem on our side, not in your app. Our team has been told. Try again later with iPhone only."
+NO_MAC = "The iPhone app wasn't built this time because of a temporary problem on our side, not in your app. We build it again by ourselves until it's done, so there's nothing you need to do."
 
 
 def read(results, platform, build_id):
@@ -98,7 +98,7 @@ def no_mac_result(job):
     waited = f" after {minutes} minutes in the queue" if minutes is not None else ""
     detail = (
         f"GitHub had no {labels} runner for the iOS job: it was {job.get('conclusion')}{waited} before any step ran "
-        f"(no runner assigned). Nothing is wrong with the app, and nothing builds it again by itself: the client starts it again with iPhone only."
+        f"(no runner assigned). Nothing is wrong with the app: the platform queues it again by itself until a Mac takes it."
     )
     return {"stages": {"ios": "failed"}, "artifacts": [], "message": NO_MAC, "failure": {"code": NO_MAC_CODE, "stage": "ios", "log": detail}}
 
@@ -155,7 +155,7 @@ def summarize(android, ios, only=""):
         if ios_failed:
             messages.append(ios.get("message") or IOS_FAILED)
     elif ios_failed and is_no_mac(ios):
-        # 151 Only the Android app's words: the platform says why the iPhone app wasn't built, with iPhone only.
+        # 151 Only the Android app's words: the platform says why the iPhone app wasn't built, and 314 queues it on its own.
         messages = [android.get("message")]
     elif ios_failed:
         messages = [

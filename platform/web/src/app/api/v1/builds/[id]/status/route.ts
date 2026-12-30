@@ -1,6 +1,7 @@
 import { applyPipelineStatus, buildSummary, pipelineStatusSchema, saveSigningFacts } from "@/lib/builds/pipeline";
 import { refreshSitesSoon } from "@/lib/license/refresh-soon";
 import { forgetLinkTargets } from "@/lib/links/files";
+import { longMacWait } from "@/lib/builds/mac-wait";
 import { notifyBuildFinished } from "@/lib/builds/notify";
 import { errorResponse, json, readJson } from "@/lib/http";
 import { authorizePipeline } from "@/lib/pipeline-auth";
@@ -43,8 +44,8 @@ export async function POST(request: Request, { params }: RouteContext<"/api/v1/b
     });
     await notifyBuildFinished(store, told).catch(() => undefined);
   }
-  // 151 GitHub had no Mac for the iOS job: the team's one alert for this build (never built again by itself).
-  if (finished) await alertNoMac(store, result.build, new Date(), teamMail).catch(() => undefined);
+  // 151 GitHub had no Mac for the iOS job: 314 it's asked for again by itself, and the team hears of it once, after half a day of waiting.
+  if (longMacWait(result.build, new Date())) await alertNoMac(store, result.build, new Date(), teamMail).catch(() => undefined);
   // 78 The first build, the first that worked, the first upload to a store.
   if (result.build.status !== build.status) await noteMilestones(store, build.clientId);
   return json(buildSummary(result.build));

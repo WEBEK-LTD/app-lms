@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../../core/theme/app_theme.dart' show overlayStyleOn;
 import '../dolab/look_bake.dart';
 import '../dolab/look_photos.dart';
 import '../look_piece.dart';
@@ -480,7 +480,7 @@ class _KoshkPacketState extends State<KoshkPacket>
         final seal = Offset(w - 13 - d / 2, sheet.height - 16 - d / 2);
         final photo = shown(dye?.imageUrl, dye?.color ?? Riso.black);
         final ground = plates.ground == Riso.paper ? Riso.yolk : Riso.paper;
-        return SizedBox(
+        final top = SizedBox(
           height: height,
           child: Stack(
             clipBehavior: Clip.hardEdge,
@@ -591,6 +591,11 @@ class _KoshkPacketState extends State<KoshkPacket>
             ],
           ),
         );
+        // The phone's clock lies on the poster's ink, by night too.
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: overlayStyleOn(plates.ground),
+          child: top,
+        );
       },
     );
   }
@@ -628,7 +633,7 @@ class _KoshkPacketState extends State<KoshkPacket>
       for (final (text, style) in lines)
         TextPainter(
           text: TextSpan(text: text, style: style),
-          textDirection: ui.TextDirection.rtl,
+          textDirection: PriceSticker.way(text),
           maxLines: 1,
         )..layout(),
     ];

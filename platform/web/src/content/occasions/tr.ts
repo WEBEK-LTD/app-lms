@@ -227,7 +227,7 @@ export const BLACK_FRIDAY_TR: OccasionText = {
         text: "Hesabınızdan mağazalara, kendi adınızla.",
         items: [
           ["Beş mağaza", "Google Play, App Store, Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps."],
-          ["İhtiyacınız olan her dosya", "Android APK ve App Bundle, iOS derlemesi, imzalama anahtarınız ve mağaza simgeniz, görselleriniz ve metinleriniz."],
+          ["İhtiyacınız olan her dosya", "Android APK ve App Bundle, TestFlight'a gönderilen iPhone uygulaması ve mağaza simgeniz, görselleriniz ve metinleriniz."],
           ["Sizin yerinize biz yayınlarız", "Her pakette uygulamanızı ve her yeni sürümünü, kendi geliştirici hesaplarınızda sizin yerinize biz yayınlarız: Google Play'de ve paketinizde iOS uygulaması varsa App Store'da. Samsung, Huawei ve Xiaomi'nin mağazalarında ise adım adım rehberlerimizle kendiniz yayınlarsınız."],
           ["Kendi geliştirici hesaplarınız", "Google bir kerelik, Apple yıllık bir ücret alır; bu ücretler bize değil, onlara ödenir. Samsung, Huawei ve Xiaomi hesapları ücretsizdir."],
           ["Güvende tutulan anahtarlar", "Mağaza, ödeme ve imzalama anahtarları şifrelenir ve bir daha gösterilmez; kaydedilen Android imzalama anahtarı asla değiştirilmez, böylece uygulamanızı her zaman güncelleyebilirsiniz."],

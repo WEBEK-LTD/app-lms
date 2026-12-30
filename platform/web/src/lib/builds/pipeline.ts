@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { DataStore } from "../data/store";
 import { playKeyAnswer, withPlayKeyAnswer } from "../publishing/play-auto";
 import { rolloutAfterReport } from "../publishing/rollout";
+import { backInQueue, macFor } from "./mac-wait";
 import { skippedForNoPlayKey, withNoPlayKeyMessage } from "./play-key";
 import { FAILURE_CODES, type Artifact, type Build, type BuildStages, type BuildStatus, type StageKey } from "../data/types";
 
@@ -112,7 +113,7 @@ export async function applyPipelineStatus(
     const app = await store.getAppById(build.appId);
     if (app && skippedForNoPlayKey(build, stages, app)) message = withNoPlayKeyMessage(message);
   }
-  const patch = {
+  const reported = {
     status,
     stages,
     artifacts,
@@ -125,6 +126,8 @@ export async function applyPipelineStatus(
     // 138 Where it went on Google Play, kept with how it's released.
     ...(update.play ? { release: { ...(build.release ?? { androidRollout: null, iosPhased: false }), play: update.play } } : {}),
   };
+  // 314 GitHub had no Mac for the iPhone app: back in the queue as it was, never given up.
+  const patch = { ...reported, ...backInQueue(build, reported, now) };
   await store.updateBuild(build.id, patch, now);
   const updated: Build = { ...build, ...patch, updatedAt: now };
   // 89.2 A staged release starts once its store upload is done: kept on the app for the owner's controls.
@@ -156,7 +159,7 @@ export async function saveSigningFacts(store: DataStore, appId: string, signing:
 }
 
 /** The JSON the pipeline gets about a build (without the config). */
-export function buildSummary(build: Build) {
+export function buildSummary(build: Build, now = new Date()) {
   return {
     id: build.id,
     client_id: build.clientId,
@@ -171,6 +174,8 @@ export function buildSummary(build: Build) {
     // 142 Whether it makes the Android app (not when started for the iPhone only), and the one platform it was started for.
     android: build.stages.android !== "skipped",
     only: build.release?.only ?? null,
+    // 314 The Mac its iOS job asks for.
+    mac: macFor(build, now),
     stages: build.stages,
     artifacts: build.artifacts,
     message: build.message,

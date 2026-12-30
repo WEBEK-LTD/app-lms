@@ -52,7 +52,7 @@ export const STORE_LOOK_WORDS = typeWords({
     lkDolabHero: "Yarın ne giyeceksin?",
     lkKoshkHero: "Yepyeni",
     lkKoshkPull: "Çek ve aç",
-    lkMalaabHero: "Teknik direktör sensin",
+    lkMalaabHero: "Takım senin",
     lkMalaabNew: "Yeni transferler",
     lkTarziHero: "Tam bedenine göre",
     lkRecent: "Son baktıkların",

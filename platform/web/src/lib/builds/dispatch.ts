@@ -22,8 +22,8 @@ export interface PipelineRuns {
 }
 
 /**
- * 140 Reads the build workflow's latest runs. Runs go one at a time, so a run
- * going takes the queue's builds itself or keeps a waiting run from starting.
+ * 140 Reads the build workflow's latest runs. A run going takes the
+ * queue's builds as it starts; 314 one that waits for a Mac holds no other run.
  * null when GitHub can't be asked (no token, a refusal, no answer).
  */
 export async function pipelineRuns(): Promise<PipelineRuns | null> {
@@ -40,7 +40,7 @@ export async function pipelineRuns(): Promise<PipelineRuns | null> {
     }
     const body = (await response.json()) as { workflow_runs?: { status?: string; created_at?: string }[] };
     const runs = body.workflow_runs ?? [];
-    // Newest first: the run going and the one waiting its turn are among the latest, after any replaced waiting runs.
+    // Newest first: the runs going are among the latest.
     const made = runs.map((run) => Date.parse(run.created_at ?? "")).filter((time) => Number.isFinite(time));
     return { going: runs.some((run) => run.status !== "completed"), latestAt: made.length ? new Date(Math.max(...made)) : null };
   } catch (error) {

@@ -760,6 +760,12 @@ class PriceSticker extends StatelessWidget {
     return (figure, price.replaceFirst(m[0]!, ' ').trim());
   }
 
+  /// The way a currency is written: "E£" from the left in an Arabic app too.
+  static TextDirection way(String unit) =>
+      RegExp('[\u0590-\u08FF]').hasMatch(unit)
+      ? TextDirection.rtl
+      : TextDirection.ltr;
+
   @override
   Widget build(BuildContext context) {
     final (figure, unit) = parts(price);
@@ -806,9 +812,7 @@ class PriceSticker extends StatelessWidget {
                       unit,
                       maxLines: 1,
                       // "E£" reads the same way in an Arabic app.
-                      textDirection: RegExp('[\u0590-\u08FF]').hasMatch(unit)
-                          ? TextDirection.rtl
-                          : TextDirection.ltr,
+                      textDirection: way(unit),
                       style: TextStyle(
                         fontFamily: small,
                         fontSize: math.max(11, size * .15),
