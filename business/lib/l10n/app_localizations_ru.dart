@@ -2337,7 +2337,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cancelFoodText =>
-      'Клиент получит уведомление. Оплата картой вернётся.';
+      'Клиент получит уведомление. Если оплата была картой, деньги возвращаете вы.';
 
   @override
   String get cancelConfirm => 'Отменить';
@@ -5852,6 +5852,362 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get contractTitle => 'Договор с Yallapp';
+
+  @override
+  String get contractCard => 'Прочитайте договор и примите его';
+
+  @override
+  String get contractOverdue => 'Неделя истекла';
+
+  @override
+  String get contractWeekText =>
+      'Неделю всё работает как обычно. Затем приложение откроется после принятия договора.';
+
+  @override
+  String get contractBlockedText =>
+      'Примите договор, чтобы пользоваться приложением дальше. Ваше собственное приложение и клиенты не затронуты.';
+
+  @override
+  String get contractLater => 'Позже';
+
+  @override
+  String get contractAgree => 'Принять и подписать';
+
+  @override
+  String get contractNone => 'Договора пока нет';
+
+  @override
+  String get contractSigned => 'Подписанные';
+
+  @override
+  String get contractOpenCopy => 'Открыть подписанный экземпляр';
+
+  @override
+  String contractCodeText(String email) {
+    return 'Чтобы подтвердить, что это вы, на $email придёт код из 6 цифр.';
+  }
+
+  @override
+  String get contractSendCode => 'Отправить код';
+
+  @override
+  String get contractCode => 'Код';
+
+  @override
+  String get contractCodeAgain => 'Отправить новый код';
+
+  @override
+  String get contractConfirm => 'Подтвердить';
+
+  @override
+  String get contractName => 'Ваше полное имя';
+
+  @override
+  String get contractRole => 'Ваша должность';
+
+  @override
+  String get contractRoleHint => 'Например, владелец или управляющий.';
+
+  @override
+  String get contractSignature => 'Ваша подпись';
+
+  @override
+  String get contractSignHere => 'Распишитесь здесь пальцем.';
+
+  @override
+  String get contractRead => 'Прочитано, с договором соглашаюсь';
+
+  @override
+  String get contractNameMissing => 'Напишите полное имя.';
+
+  @override
+  String get contractRoleMissing => 'Напишите должность.';
+
+  @override
+  String get contractAgreeMissing => 'Отметьте, чтобы согласиться.';
+
+  @override
+  String get contractSignatureMissing => 'Нарисуйте подпись.';
+
+  @override
+  String get contractThanks => 'Подписано. Копия придёт на почту.';
+
+  @override
+  String get tmContracts => 'Договоры';
+
+  @override
+  String get tmContractLate => 'Просрочен';
+
+  @override
+  String get tmContractShown => 'В течение недели';
+
+  @override
+  String get tmContractNotShown => 'Ещё не видел';
+
+  @override
+  String get tmContractNone => 'Без договора';
+
+  @override
+  String get tmContractSigned => 'Принят';
+
+  @override
+  String tmContractSignedOn(String date) {
+    return 'Подписан $date';
+  }
+
+  @override
+  String tmContractUntil(String date) {
+    return 'До $date';
+  }
+
+  @override
+  String get allDetails => 'Все данные';
+
+  @override
+  String get allSettings => 'Все настройки';
+
+  @override
+  String get allSettingsText => 'Все страницы панели — здесь, в приложении.';
+
+  @override
+  String get adminPages => 'Вся админка';
+
+  @override
+  String get adminPagesText =>
+      'Клиенты, деньги, контент и настройки — по вашей роли.';
+
+  @override
+  String get viewOnly => 'Только просмотр';
+
+  @override
+  String get closePage => 'Закрыть страницу';
+
+  @override
+  String get okAction => 'ОК';
+
+  @override
+  String get manageText =>
+      'Добавляйте, меняйте и удаляйте содержимое приложения и его настройки.';
+
+  @override
+  String get manageTitle => 'Управление';
+
+  @override
+  String get manageEmpty => 'Здесь пока нечем управлять.';
+
+  @override
+  String get manageContent => 'В вашем приложении';
+
+  @override
+  String get manageRequests => 'От ваших клиентов';
+
+  @override
+  String get addNew => 'Добавить';
+
+  @override
+  String get changeOrder => 'Изменить порядок';
+
+  @override
+  String get orderDone => 'Готово';
+
+  @override
+  String get moveUp => 'Выше';
+
+  @override
+  String get moveDown => 'Ниже';
+
+  @override
+  String get chooseFromList => 'Выберите из списка, чтобы увидеть здесь.';
+
+  @override
+  String get nothingFound => 'Ничего не найдено';
+
+  @override
+  String get nothingYet => 'Здесь пока пусто';
+
+  @override
+  String get filterAll => 'Все';
+
+  @override
+  String deleteEntryTitle(String name) {
+    return 'Удалить $name?';
+  }
+
+  @override
+  String get deleteEntryText => 'Сразу исчезнет из приложения, вернуть нельзя.';
+
+  @override
+  String get entryDeleted => 'Удалено';
+
+  @override
+  String get webLink => 'Ссылка';
+
+  @override
+  String get openLinkAction => 'Открыть';
+
+  @override
+  String get emailAction => 'Написать письмо';
+
+  @override
+  String get copyValue => 'Скопировать';
+
+  @override
+  String get valueCopied => 'Скопировано';
+
+  @override
+  String photoOf(String n, String total) {
+    return 'Фото $n из $total';
+  }
+
+  @override
+  String get photosStillSending => 'Подождите: фото ещё отправляются.';
+
+  @override
+  String get photoNotSent =>
+      'Одно фото не отправлено. Повторите или уберите его.';
+
+  @override
+  String get checkFields => 'Проверьте поля, отмеченные красным.';
+
+  @override
+  String get leaveFormTitle => 'Выйти без сохранения?';
+
+  @override
+  String get leaveFormText => 'Изменения будут потеряны.';
+
+  @override
+  String get leaveForm => 'Выйти';
+
+  @override
+  String get clearValue => 'Очистить';
+
+  @override
+  String get placeNotRead =>
+      'Здесь нет места. Вставьте числа или полную ссылку Google Карт.';
+
+  @override
+  String get placeHint =>
+      'В приложении карт удерживайте место, скопируйте числа (например, 30.0444, 31.2357) и вставьте сюда.';
+
+  @override
+  String get openMaps => 'Открыть карты';
+
+  @override
+  String get seeOnMap => 'Показать на карте';
+
+  @override
+  String get addRow => 'Добавить ещё';
+
+  @override
+  String get removeRow => 'Убрать';
+
+  @override
+  String get addPhotos => 'Добавить фото';
+
+  @override
+  String get removePhoto => 'Убрать фото';
+
+  @override
+  String get mainPhoto => 'Главное фото';
+
+  @override
+  String get makeMainPhoto => 'Сделать главным фото';
+
+  @override
+  String get moreNotLoaded => 'Остальные сведения не загрузились. Повторить';
+
+  @override
+  String get waybillField => 'Накладная (номер или ссылка)';
+
+  @override
+  String get openWaybill => 'Открыть накладную';
+
+  @override
+  String waybillLine(String waybill) {
+    return 'Накладная: $waybill';
+  }
+
+  @override
+  String get paymentOverdue => 'Не оплачен больше суток';
+
+  @override
+  String refundOutsideText(String method) {
+    return 'Оплачено вне приложения ($method). Верните деньги сами и отметьте это здесь.';
+  }
+
+  @override
+  String refundThrough(String provider) {
+    return 'Вернуть через $provider';
+  }
+
+  @override
+  String refundInPanel(String provider) {
+    return 'Уже возвращено в $provider';
+  }
+
+  @override
+  String get whyOptional => 'Причина (необязательно)';
+
+  @override
+  String get whyCustomerSees => 'Клиент её увидит.';
+
+  @override
+  String get openCourierJob => 'Доставка курьера';
+
+  @override
+  String get shipOnTheWay => 'В пути';
+
+  @override
+  String get shipBackToWaiting => 'Вернуть в ожидание';
+
+  @override
+  String get deliveredByApp => 'Доставляют ваши курьеры';
+
+  @override
+  String get deliveredByPlace => 'Доставляет само заведение';
+
+  @override
+  String get decisionTitle => 'Решение';
+
+  @override
+  String get whoPaysForIt => 'Кто платит';
+
+  @override
+  String get thePlace => 'Заведение';
+
+  @override
+  String get shareWithPlace => 'Показать заведению вашу заметку';
+
+  @override
+  String get openTheOrder => 'Открыть заказ';
+
+  @override
+  String freezesBetween(String from, String back) {
+    return 'Заморозка с $from, снова с $back';
+  }
+
+  @override
+  String memberFrom(String date) {
+    return 'с $date';
+  }
+
+  @override
+  String get schoolAnswer => 'Ваш ответ';
+
+  @override
+  String get reportPeriod => 'Период';
+
+  @override
+  String get refuseNeedsNote => 'Напишите, почему отказываете.';
+
+  @override
+  String get noteNeededRefuse => 'Нужна только при отказе';
+
+  @override
+  String get roleTeacher => 'Учитель';
+
+  @override
   String minutesAgo(int count) {
     return '$count мин назад';
   }
@@ -6629,6 +6985,19 @@ class AppLocalizationsRu extends AppLocalizations {
       many: 'Просмотрено $count раз',
       few: 'Просмотрено $count раза',
       one: 'Просмотрено $count раз',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysInAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня',
+      many: '$count дней',
+      few: '$count дня',
+      one: '$count день',
     );
     return '$_temp0';
   }

@@ -199,15 +199,15 @@ void main() {
     expect(find.text('Code (SKU)'), findsWidgets);
     expect(find.textContaining('BG-02-D'), findsOneWidget);
     expect(find.textContaining('Garden roses, ranunculus'), findsOneWidget);
-    // The rest is one tap away, and folds back.
-    expect(find.text('Stems'), findsNothing);
-    await tester.tap(find.text('Show everything'));
-    await settle(tester);
+    // 315 The rest is there at once; it folds and comes back.
     expect(find.text('Stems'), findsOneWidget);
     expect(find.textContaining('Trim the stems'), findsOneWidget);
     await tester.tap(find.text('Show less'));
     await settle(tester);
     expect(find.text('Stems'), findsNothing);
+    await tester.tap(find.text('Show everything'));
+    await settle(tester);
+    expect(find.text('Stems'), findsOneWidget);
 
     await tester.tap(find.text('Copy the link').first);
     await settle(tester);

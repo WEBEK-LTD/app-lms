@@ -64,6 +64,22 @@ class MoreScreen extends ConsumerWidget {
     );
 
     final tools = [
+      // 315 Every page of the dashboard, inside the app.
+      if (f.content)
+        tile(
+          AppIcons.chatSettings,
+          l10n.allSettings,
+          () => context.push(Paths.allSettings),
+          subtitle: l10n.allSettingsText,
+        ),
+      // 315 Everything the app holds, when it isn't a tab.
+      if (f.content && !inTabs.contains(Paths.manage))
+        tile(
+          AppIcons.manage,
+          l10n.manageTitle,
+          () => context.go(Paths.manage),
+          subtitle: l10n.manageText,
+        ),
       // 125 Studio apps' tools that aren't tabs.
       if (f.foodOrders && !inTabs.contains(Paths.foodOrders))
         tile(
@@ -264,6 +280,13 @@ class MoreScreen extends ConsumerWidget {
                 leading: const Icon(AppIcons.lock),
                 title: Text(l10n.planAndStorage),
                 subtitle: Text('${l10n.askOwner}. ${l10n.planOwnerOnly}'),
+              ),
+            // 315 The contract with Yallapp, the owner's to read and sign.
+            if (me.role == TeamRole.owner)
+              tile(
+                AppIcons.contract,
+                l10n.contractTitle,
+                () => context.push(Paths.contract),
               ),
             tile(
               AppIcons.bell,

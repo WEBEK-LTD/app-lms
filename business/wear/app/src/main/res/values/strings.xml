@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 315 Yallapp Business on the watch. -->
+<resources>
+    <string name="tile_name">Sales today</string>
+    <string name="tile_description">Today\'s sales and the orders waiting for you</string>
+    <string name="complication_name">Orders waiting</string>
+    <string name="sales_today">Sales today</string>
+    <string name="orders">Orders</string>
+    <string name="waiting">Waiting</string>
+    <string name="last_days">Last 7 days</string>
+    <string name="latest">Latest orders</string>
+    <string name="no_orders">No orders yet</string>
+    <string name="updated">Updated %1$s</string>
+    <string name="refresh">Refresh</string>
+    <string name="choose_app">Your apps</string>
+    <string name="sign_in">Open Yallapp Business on your phone and sign in. Your watch follows.</string>
+    <string name="offline">Couldn\'t connect. Check the connection and try again.</string>
+    <string name="offline_short">Not updated</string>
+    <string name="retry">Try again</string>
+    <string name="open_phone">Open on phone</string>
+    <string name="opened_phone">Look at your phone</string>
+    <string name="no_phone">Your phone isn\'t nearby</string>
+    <string name="contract">Agree to the contract in Yallapp Business on your phone first.</string>
+    <string name="total">Total</string>
+    <string name="customer">Customer</string>
+    <string name="address">Address</string>
+    <string name="note">Note</string>
+    <string name="call">Call</string>
+    <string name="how_long">How long?</string>
+    <string name="minutes">%1$s min</string>
+    <string name="done">Done</string>
+    <string name="website">Website</string>
+    <string name="food">Food</string>
+    <string name="market">Market</string>
+    <string name="delivery">Shipment</string>
+    <string name="ride">Ride</string>
+</resources>

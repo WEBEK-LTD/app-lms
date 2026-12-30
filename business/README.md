@@ -279,6 +279,37 @@ keeps the person's own. The demo signs in as `team@example.com`;
 screens. Before the release with it: read the stores' data forms again (the
 team's emails are read in the app) and change What's new.
 
+Roadmap 315: every app type in full (strings in `tool/strings_p315.py` and
+`strings_p315b.py`). `lib/features/content/` draws whatever the server
+describes (`GET /apps/{id}/content…`): the lists, an entry with its photos and
+page on the web, its form and its buttons, so a new kind of entry needs no new
+version; `content_icons.dart` holds the icons it may name
+(`python3 tool/content_icons.py`). The orders' own screens end with
+`MoreDetails`, the rest of the order from the same engine. `lib/features/web/`
+opens the dashboard's and the admin's pages in the app, signed in.
+`lib/features/contract/` reads and signs the contract with Yallapp; past its
+week the router opens nothing else. `lib/core/widgets/adaptive.dart`: a side
+bar from 720 and two panes from 840 wide.
+
+### Watches
+
+`POST /me/watch-token` gives the phone a token for its watch (the API's
+`/watch…` paths only); `HomeWidget.configure` hands it over with the widget's.
+
+- **Wear OS**: `wear/`, a Gradle project of its own with the phone's
+  application ID and signature. `WatchLink.kt` on the phone keeps the account
+  in a data item; `Session.kt` on the watch reads it. Screens in `Screens.kt`,
+  the tile and the watch face's number in `Glances.kt`. After a build of the
+  phone app: `android/gradlew -p wear :app:testDebugUnitTest :app:assembleRelease`
+  (`YB_WATCH_SHOTS=dir` keeps pictures of the screens). Its build number is the
+  phone's + 500000000.
+- **Apple Watch**: the targets `WatchApp` and `WatchWidget` in `ios/`, inside
+  the iPhone app. `Runner/WatchBridge.swift` sends the account;
+  `Shared/WidgetShared.swift` is in both. With it, `flutter build ios
+  --simulator` needs a simulator's ID: build with Xcode instead, as the Mobile
+  workflow does. `WatchDemo.swift` (debug builds) draws a made-up shop:
+  `-YBDemo today|order -YBLang en|ar|tr`.
+
 Each screen and quick action is shown only when the app has it
 (`AppSummary.features`): the second tab is the app's main tool (Events,
 Appointments, Orders, Donations or its catalog), Inbox and Stats appear when

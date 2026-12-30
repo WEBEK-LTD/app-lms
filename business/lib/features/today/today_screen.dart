@@ -12,6 +12,7 @@ import '../../core/theme/pharaonic_widgets.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
+import '../contract/contract_screen.dart';
 import '../account/apps_screen.dart';
 import '../prime/prime_state.dart';
 import '../prime/prime_more.dart' show GoalCard;
@@ -83,7 +84,8 @@ class TodayScreen extends ConsumerWidget {
                 ),
               // 214 Pause new orders, or reopen.
               if (canPause(app) && app.state != AccountState.expired)
-                const SliverToBoxAdapter(child: PauseCard()),
+                const SliverToBoxAdapter(child: ContractCard()),
+              const SliverToBoxAdapter(child: PauseCard()),
               ...today.when(
                 skipLoadingOnRefresh: true,
                 skipError: true,

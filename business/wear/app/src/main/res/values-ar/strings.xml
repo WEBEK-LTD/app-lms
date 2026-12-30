@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 315 Yallapp Business على الساعة. -->
+<resources>
+    <string name="tile_name">مبيعات اليوم</string>
+    <string name="tile_description">مبيعات اليوم والطلبات التي تنتظرك</string>
+    <string name="complication_name">طلبات بانتظارك</string>
+    <string name="sales_today">مبيعات اليوم</string>
+    <string name="orders">الطلبات</string>
+    <string name="waiting">بانتظارك</string>
+    <string name="last_days">آخر 7 أيام</string>
+    <string name="latest">أحدث الطلبات</string>
+    <string name="no_orders">لا طلبات بعد</string>
+    <string name="updated">آخر تحديث %1$s</string>
+    <string name="refresh">تحديث</string>
+    <string name="choose_app">تطبيقاتك</string>
+    <string name="sign_in">افتح Yallapp Business على هاتفك وسجّل الدخول، وستتبعه ساعتك.</string>
+    <string name="offline">تعذّر الاتصال. تحقّق من الاتصال وحاول مرة أخرى.</string>
+    <string name="offline_short">لم يُحدَّث</string>
+    <string name="retry">حاول مرة أخرى</string>
+    <string name="open_phone">افتح على الهاتف</string>
+    <string name="opened_phone">انظر إلى هاتفك</string>
+    <string name="no_phone">هاتفك ليس قريبًا</string>
+    <string name="contract">وافق على العقد في Yallapp Business على هاتفك أولًا.</string>
+    <string name="total">الإجمالي</string>
+    <string name="customer">العميل</string>
+    <string name="address">العنوان</string>
+    <string name="note">ملاحظة</string>
+    <string name="call">اتصال</string>
+    <string name="how_long">كم دقيقة؟</string>
+    <string name="minutes">%1$s دقيقة</string>
+    <string name="done">تم</string>
+    <string name="website">الموقع</string>
+    <string name="food">طعام</string>
+    <string name="market">السوق</string>
+    <string name="delivery">شحنة</string>
+    <string name="ride">رحلة</string>
+</resources>

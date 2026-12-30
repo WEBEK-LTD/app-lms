@@ -23,7 +23,18 @@ export interface SessionClaims {
   sessionVersion: number;
   /** 70 The random session ID (only its hash is stored). */
   sessionId: string;
+  /** 315 The phone of Yallapp Business that opened it (lib/in-app): it lasts no longer than the phone's own session. */
+  phone?: SessionPhone;
 }
+
+/** `owner`: a phone on the business's side, which never opens the admin; `team`: one of Yallapp's own team. */
+export interface SessionPhone {
+  side: "owner" | "team";
+  id: string;
+}
+
+/** 315 A session inside the phone app: a working day, then the app opens the page again. */
+export const PHONE_SESSION_TTL_SECONDS = 12 * 60 * 60;
 
 /** 70 Someone who gave the right password and still owes the authenticator code. */
 export interface TwoStepClaims {
@@ -65,13 +76,18 @@ async function unseal(token: string, audience: string, secret: string, now: Date
 }
 
 export async function sealSession(claims: SessionClaims, secret: string, now: Date = new Date()): Promise<string> {
-  return seal({ sv: claims.sessionVersion, sid: claims.sessionId }, claims.userId, AUDIENCE, SESSION_TTL_SECONDS, secret, now);
+  const { phone } = claims;
+  return seal({ sv: claims.sessionVersion, sid: claims.sessionId, ...(phone ? { ph: `${phone.side}:${phone.id}` } : {}) }, claims.userId, AUDIENCE, phone ? PHONE_SESSION_TTL_SECONDS : SESSION_TTL_SECONDS, secret, now);
 }
 
 export async function unsealSession(token: string, secret: string, now: Date = new Date()): Promise<SessionClaims | null> {
   const payload = await unseal(token, AUDIENCE, secret, now);
   if (!payload || typeof payload.sub !== "string" || typeof payload.sv !== "number" || typeof payload.sid !== "string" || !payload.sid) return null;
-  return { userId: payload.sub, sessionVersion: payload.sv, sessionId: payload.sid };
+  const claims: SessionClaims = { userId: payload.sub, sessionVersion: payload.sv, sessionId: payload.sid };
+  if (payload.ph === undefined) return claims;
+  // A mark this version can't read isn't taken for a browser's session.
+  const phone = /^(owner|team):([0-9a-f-]{36})$/.exec(String(payload.ph));
+  return phone ? { ...claims, phone: { side: phone[1] as SessionPhone["side"], id: phone[2]! } } : null;
 }
 
 export async function sealTwoStep(claims: TwoStepClaims, secret: string, now: Date = new Date()): Promise<string> {

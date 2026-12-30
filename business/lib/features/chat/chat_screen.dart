@@ -10,6 +10,7 @@ import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import '../../l10n/app_localizations.dart';
@@ -283,7 +284,7 @@ class _ThreadTile extends ConsumerWidget {
         ],
       ),
       onTap: () async {
-        await context.push(Paths.chatConversation(t.id));
+        await openDetail(context, Paths.chatConversation(t.id));
         ref.invalidate(chatInboxProvider);
       },
     );

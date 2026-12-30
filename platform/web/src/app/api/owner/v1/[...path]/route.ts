@@ -14,6 +14,18 @@ import { handleOwner } from "@/lib/owner/service";
 const MAX_BODY = 131_072;
 /** 301 An email with its attachments (4 MB together, in base64). */
 const MAX_EMAIL = 5_700_000;
+/** 315 One photo of 3 MB in base64. */
+const MAX_PICTURE = 4_300_000;
+/** 315 An entry with long texts (a course, an article). */
+const MAX_ENTRY = 1_000_000;
+
+function mostOf(path: string[]): number {
+  if (path.join("/") === "staff/mail/send") return MAX_EMAIL;
+  if (path[0] === "apps" && path[2] === "content-pictures") return MAX_PICTURE;
+  // 315 A contract with the signature drawn on it.
+  if (path.join("/") === "contract/sign") return MAX_ENTRY;
+  return path[0] === "apps" && path[2] === "content" ? MAX_ENTRY : MAX_BODY;
+}
 
 /**
  * 58 The Owner API (docs/api/owner.yaml, server
@@ -24,7 +36,7 @@ const MAX_EMAIL = 5_700_000;
 async function handle(request: Request, { params }: RouteContext<"/api/owner/v1/[...path]">): Promise<Response> {
   const { path } = await params;
   const raw = request.method === "GET" || request.method === "DELETE" ? "" : await request.text();
-  if (raw.length > (path.join("/") === "staff/mail/send" ? MAX_EMAIL : MAX_BODY)) return errorResponse(413, "invalid_request", "The request is too large.");
+  if (raw.length > mostOf(path)) return errorResponse(413, "invalid_request", "The request is too large.");
   let body: unknown;
   if (raw.trim() !== "") {
     try {
@@ -51,6 +63,7 @@ async function handle(request: Request, { params }: RouteContext<"/api/owner/v1/
       chatPushes,
       refreshSites: refreshSitesSoon,
       site: { testSiteUrl: licenseRefreshTestUrl() },
+      contractMail: (key, to, values, options) => sendTemplate(key, to, values, options),
       staff: await getStaffStore(),
       later: (run) => after(run),
       printPictures: sitePictures(appUrl()),

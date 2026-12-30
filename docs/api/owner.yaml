@@ -267,6 +267,13 @@ tags:
       WhatsApp, calls, or asks for a call at a free time, which Yallapp
       confirms or moves. No outside calendar.
 
+  - name: Content
+    description: |
+      Roadmap 315. What each app type holds, described by the server and
+      drawn by the phone: lists, an entry in full, its form and its buttons.
+      Saving runs the dashboard's own checks; `errors` name the form's
+      fields. Texts are in the person's language.
+
 paths:
   /auth/sign-in:
     post:
@@ -602,6 +609,25 @@ paths:
                   expires_at: { type: string, format: date-time }
         '401': { $ref: '#/components/responses/Unauthorized' }
 
+  /me/watch-token:
+    post:
+      tags: [Account]
+      operationId: getWatchToken
+      summary: 315 A token for the watch
+      description: For `/watch` and its orders only (Apple Watch, Wear OS), for 30 days; it stops when this device is signed out. The app asks for a new one each time it opens and hands it to its watch.
+      responses:
+        '200':
+          description: The token
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token, expires_at]
+                properties:
+                  token: { type: string, example: 'yh1.…' }
+                  expires_at: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
   /me/live-activity:
     put:
       tags: [Account]
@@ -770,6 +796,187 @@ paths:
                                     amount_cents: { type: integer }
                   updated_at: { type: string, format: date-time }
         '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /watch:
+    get:
+      tags: [Today]
+      operationId: getWatch
+      summary: 315 The watch's figures and latest orders
+      description: "As `GET /widget`, with the watch token (`Authorization: Bearer yh1.…`) and more of the latest orders (20). 403 `contract_required` when the account's owner has a contract past its week."
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: app_id
+          in: query
+          schema: { type: string }
+        - name: rates
+          in: query
+          schema: { type: string, enum: ['1'] }
+      responses:
+        '200':
+          description: The figures
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [apps, app, updated_at]
+                properties:
+                  apps:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, name]
+                      properties:
+                        id: { type: string }
+                        name: { type: string }
+                  app:
+                    oneOf:
+                      - type: 'null'
+                      - type: object
+                        required: [id, name, date, sales, orders, waiting]
+                        properties:
+                          id: { type: string }
+                          name: { type: string }
+                          date: { type: string }
+                          sales:
+                            oneOf:
+                              - type: 'null'
+                              - type: object
+                                required: [amount_cents, currency, formatted]
+                                properties:
+                                  amount_cents: { type: integer }
+                                  currency: { type: string }
+                                  formatted: { type: string }
+                          orders: { type: integer }
+                          waiting: { type: integer }
+                          website:
+                            description: 275 The website's part of `orders` and `waiting`; null when the app has no WooCommerce website orders.
+                            oneOf:
+                              - type: 'null'
+                              - type: object
+                                required: [orders, waiting]
+                                properties:
+                                  orders: { type: integer }
+                                  waiting: { type: integer }
+                          other_currencies: { type: boolean, description: "275 Website orders in another currency than the shop's were counted, their amounts left out of `sales` and `week` (275.9 not converted: without `rates=1`, or with no rate for their currency)." }
+                          converted:
+                            description: 275.9 With `rates=1`, when `sales` or `week.total` has website orders converted from another currency (their `formatted` starts with "≈"); null otherwise.
+                            oneOf:
+                              - type: 'null'
+                              - type: object
+                                required: [sales, week, attribution, rates_date]
+                                properties:
+                                  sales: { type: boolean, description: '`sales` has converted money.' }
+                                  week: { type: boolean, description: '`week` has converted money.' }
+                                  attribution: { type: string, description: "The rates' source, in its own words (English in every language), shown under the converted amounts.", example: Rates By Exchange Rate API }
+                                  rates_date: { type: [string, 'null'], description: "The rates' day.", example: '2026-12-15' }
+                          recent:
+                            type: array
+                            maxItems: 20
+                            description: The latest orders, the app's own (`source` app) and the website's (`source` website), 275.8 food orders (`food`), a marketplace's orders (`market`), shipments (`delivery`) and rides (`ride`), newest first. Each opens with its own endpoint (`GET /apps/{app_id}/orders/{order_id}`, `/site-orders/{order_id}`, `/food-orders/{food_order_id}`, `/market/orders/{market_order_id}`, `/shipments/{shipment_id}`, `/rides/{ride_id}`).
+                            items:
+                              type: object
+                              required: [id, source, number, customer, total, status, status_label, waiting, created_at]
+                              properties:
+                                id: { type: integer }
+                                source: { type: string, enum: [app, website, food, market, delivery, ride] }
+                                number: { type: string, description: "The order's number (app, website: shown after #) or the Studio's reference (F-1012, M-1012, S-1012, R-2012).", example: '1042' }
+                                customer: { type: [string, 'null'], description: "The customer's first name." }
+                                total:
+                                  type: object
+                                  required: [amount_cents, currency, formatted]
+                                  properties:
+                                    amount_cents: { type: integer }
+                                    currency: { type: string }
+                                    formatted: { type: string }
+                                status: { type: string, description: "The app's and the website's: pending, processing, completed, cancelled or refunded; 275.8 the Studio's: their own statuses (placed, pending, searching…).", example: processing }
+                                status_label: { type: string }
+                                waiting: { type: boolean, description: "Being handled (the In progress tab); 275.8 a new food order, a shipment waiting for a courier, a ride looking for a driver (as `waiting` counts them)." }
+                                created_at: { type: string, format: date-time }
+                          week:
+                            type: object
+                            required: [currency, total, days]
+                            properties:
+                              currency: { type: [string, 'null'] }
+                              total:
+                                oneOf:
+                                  - type: 'null'
+                                  - type: object
+                                    required: [amount_cents, currency, formatted]
+                                    properties:
+                                      amount_cents: { type: integer }
+                                      currency: { type: string }
+                                      formatted: { type: string }
+                              days:
+                                type: array
+                                minItems: 7
+                                maxItems: 7
+                                items:
+                                  type: object
+                                  required: [date, amount_cents]
+                                  properties:
+                                    date: { type: string, example: '2026-12-15' }
+                                    amount_cents: { type: integer }
+                  updated_at: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+
+  /watch/orders/{source}/{order_id}:
+    parameters:
+      - name: source
+        in: path
+        required: true
+        schema: { type: string, enum: [app, website, food, market, delivery, ride] }
+      - name: order_id
+        in: path
+        required: true
+        schema: { type: integer }
+      - name: app_id
+        in: query
+        required: true
+        schema: { type: string }
+    get:
+      tags: [Orders]
+      operationId: getWatchOrder
+      summary: 315 One of the latest orders, on the watch
+      description: With the watch token. `source` and `order_id` are those of `recent`.
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: The order
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WatchOrder' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [Orders]
+      operationId: moveWatchOrder
+      summary: 315 The order's next step, from the watch
+      description: One of the order's `actions`, done as the phone's own buttons do it (the customer is told as always). Cancelling, refunds and giving a courier stay on the phone.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action: { type: string, example: accept }
+                minutes: { type: integer, description: "Accepting a food order, one of the action's `minutes`." }
+      responses:
+        '200':
+          description: The order, moved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WatchOrder' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '502': { $ref: '#/components/responses/SiteError' }
 
   /apps/{app_id}/pause:
     get:
@@ -1938,6 +2145,380 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/AccountNotActive' }
         '404': { $ref: '#/components/responses/NotFound' }
+
+  /contract:
+    get:
+      tags: [Account]
+      operationId: getContract
+      summary: 315 The account's contract with Yallapp
+      description: |
+        For the account's owner alone; everyone else gets nothing to sign. A
+        subscriber without a contract gets theirs made. The first time one is
+        shown a week starts: the app works as always until `due_at`, then it
+        opens only to the contract until it is signed.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContractState' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /contract/code:
+    post:
+      tags: [Account]
+      operationId: sendContractCode
+      summary: 315 A 6-digit code to the contract's email, needed to sign
+      responses:
+        '200':
+          description: Sent
+          content:
+            application/json:
+              schema: { type: object, required: [email], properties: { email: { type: string, description: 'Where it went, partly hidden.' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /contract/verify:
+    post:
+      tags: [Account]
+      operationId: checkContractCode
+      summary: 315 The code typed; its proof signs within half an hour
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [code], properties: { code: { type: string } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [proof], properties: { proof: { type: string } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /contract/sign:
+    post:
+      tags: [Account]
+      operationId: signContract
+      summary: 315 Signs the contract
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [proof, name, title, agree, image, content_hash]
+              properties:
+                proof: { type: string }
+                name: { type: string, minLength: 2, maxLength: 120 }
+                title: { type: string, maxLength: 120, description: The signer's role in the company. }
+                agree: { type: boolean, const: true }
+                image: { type: string, description: 'The signature drawn, a PNG data URL of 300 KB at most.' }
+                content_hash: { type: string, description: The hash of the words shown. }
+      responses:
+        '200':
+          description: Signed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContractState' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /apps/{app_id}/pages:
+    get:
+      tags: [Content]
+      operationId: listWebPages
+      summary: 315 The dashboard's pages that open inside the app
+      description: |
+        The pages of the app's dashboard the person's role reaches, in the
+        dashboard's own groups, for the settings no screen of the phone has.
+        The plan and what is bought from Yallapp aren't among them.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WebPages' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/pages/open:
+    post:
+      tags: [Content]
+      operationId: openWebPage
+      summary: 315 A page of the dashboard, signed in inside the app
+      description: |
+        A ticket for one page, one phone and one minute, used once. The app
+        opens `url` in its own web view with the ticket in the header
+        `x-yallapp-ticket` (never in the address); the answer signs that
+        browser in and goes to the page. That session lasts 12 hours at most,
+        and ends when the phone signs out.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [path], properties: { path: { type: string, maxLength: 500 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WebPageTicket' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /apps/{app_id}/content:
+    get:
+      tags: [Content]
+      operationId: listContent
+      summary: What the app's type holds, for the person
+      description: |
+        Roadmap 315. Cars, hotels, homes, courses, dishes… and what customers
+        send (rentals, inquiries…). The phone draws any of them, so a new kind
+        needs no new version of the app. Only what the person's role allows.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      responses:
+        '200':
+          description: The collections, in the order to list them
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentMenu' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/content-pictures:
+    post:
+      tags: [Content]
+      operationId: sendContentPicture
+      summary: Send a photo for an entry
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentPictureUpload' }
+      responses:
+        '201':
+          description: Its ID, for `pictures.<field>.added` when the entry is saved; kept a day
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentPictureSent' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /apps/{app_id}/content/{collection}:
+    get:
+      tags: [Content]
+      operationId: listContentItems
+      summary: A collection's entries
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentParent'
+        - { name: q, in: query, schema: { type: string } }
+        - { name: filter, in: query, description: One of the list's `filters`., schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+      responses:
+        '200':
+          description: A page of them
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentPage' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [Content]
+      operationId: addContentItem
+      summary: Add an entry
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentSave' }
+      responses:
+        '201':
+          description: The new entry
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentSaved' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    put:
+      tags: [Content]
+      operationId: saveContentSettings
+      summary: Save a page of settings (`single`)
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentSave' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentSaved' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /apps/{app_id}/content/{collection}/form:
+    get:
+      tags: [Content]
+      operationId: contentForm
+      summary: The form of a new entry, of `item`, or a page of settings
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentParent'
+        - { name: item, in: query, description: The entry to change; without it a new one., schema: { type: string } }
+      responses:
+        '200':
+          description: Its fields with what is saved in them
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentForm' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/content/{collection}/items/{item}:
+    get:
+      tags: [Content]
+      operationId: getContentItem
+      summary: An entry in full
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentItem'
+        - $ref: '#/components/parameters/ContentParent'
+      responses:
+        '200':
+          description: Everything it says, and what can be done with it
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentItem' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Content]
+      operationId: changeContentItem
+      summary: Change an entry
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentItem'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentSave' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentSaved' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    delete:
+      tags: [Content]
+      operationId: deleteContentItem
+      summary: Delete an entry
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentItem'
+        - $ref: '#/components/parameters/ContentParent'
+      responses:
+        '204': { description: Deleted }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /apps/{app_id}/content/{collection}/items/{item}/move:
+    post:
+      tags: [Content]
+      operationId: moveContentItem
+      summary: Move an entry in its list
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentItem'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentMove' }
+      responses:
+        '204': { description: Moved }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/content/{collection}/items/{item}/actions/{action}:
+    post:
+      tags: [Content]
+      operationId: actOnContentItem
+      summary: One of the entry's buttons
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentItem'
+        - { name: action, in: path, required: true, description: One of the entry's `actions`., schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentSave' }
+      responses:
+        '200':
+          description: What was said, and the entry after it (null when it's gone)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentActed' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
 
   /apps/{app_id}/media:
     get:
@@ -5132,6 +5713,59 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
 
+  /staff/contracts:
+    get:
+      tags: [Yallapp team]
+      operationId: staffContracts
+      summary: "315 Who signed their contract with Yallapp and who didn't"
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: per_page, in: query, schema: { type: integer, minimum: 1, maximum: 50 } }
+        - { name: q, in: query, schema: { type: string } }
+        - { name: state, in: query, schema: { type: string, enum: [late, shown, not_shown, no_contract, signed] } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StaffContracts' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/pages:
+    get:
+      tags: [Yallapp team]
+      operationId: staffPages
+      summary: '315 Every page of the admin, with what waits there and whether the role changes anything on it'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WebPages' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/pages/open:
+    post:
+      tags: [Yallapp team]
+      operationId: staffOpenPage
+      summary: '315 A page of the admin, signed in inside the app'
+      description: As `POST /apps/{app_id}/pages/open`, for the paths of `GET /staff/pages` and the admin's own links.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [path], properties: { path: { type: string, maxLength: 500 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WebPageTicket' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
   /staff/home:
     get:
       tags: [Yallapp team]
@@ -6018,6 +6652,23 @@ components:
       required: true
       description: One of the signed-in client's apps (`Me.apps`).
       schema: { type: string, format: uuid }
+    ContentCollection:
+      name: collection
+      in: path
+      required: true
+      description: 315 One of `ContentMenu.items`, or of an entry's `children`.
+      schema: { type: string }
+    ContentItem:
+      name: item
+      in: path
+      required: true
+      description: 315 An entry's `id`.
+      schema: { type: string }
+    ContentParent:
+      name: parent
+      in: query
+      description: 315 The entry it belongs to (a room's hotel).
+      schema: { type: string }
     VendorId:
       name: vendor_id
       in: path
@@ -6255,6 +6906,301 @@ components:
         created_at: { type: string, format: date-time }
         updated_at: { type: string, format: date-time }
 
+    WebPages:
+      type: object
+      description: 315 Pages of the website that open inside the app, in their groups.
+      required: [groups]
+      properties:
+        groups:
+          type: array
+          items:
+            type: object
+            required: [label, items]
+            properties:
+              label: { type: [string, 'null'] }
+              items:
+                type: array
+                items:
+                  type: object
+                  required: [label, text, icon, path, count, read_only]
+                  properties:
+                    label: { type: string }
+                    text: { type: [string, 'null'] }
+                    icon: { type: string, description: A Material Symbols (Rounded) name; an unknown one gets a plain icon. }
+                    path: { type: string, example: /dashboard/languages }
+                    count: { type: [integer, 'null'], description: What waits there. }
+                    read_only: { type: boolean, description: The person's role reads the page and changes nothing on it. }
+
+    WebPageTicket:
+      type: object
+      description: 315 How the app's web view opens a page, signed in.
+      required: [url, ticket]
+      properties:
+        url: { type: string, format: uri }
+        ticket: { type: string, description: 'Sent once, in the header `x-yallapp-ticket`, within a minute.' }
+
+    StaffContracts:
+      type: object
+      description: 315 Late first, signed last. `counts` are by state whatever the filter.
+      required: [items, page, per_page, total, total_pages, counts]
+      properties:
+        page: { type: integer }
+        per_page: { type: integer }
+        total: { type: integer }
+        total_pages: { type: integer }
+        counts: { type: object, additionalProperties: { type: integer } }
+        items:
+          type: array
+          items:
+            type: object
+            required: [state, client_id, contract_id, number, name, email, shown_at, due_at, signed_at]
+            properties:
+              state: { type: string, enum: [late, shown, not_shown, no_contract, signed], description: '`late`: the app opens only to the contract; `shown`: in their week; `not_shown`: they have not opened the app since; `no_contract`: made when they open it.' }
+              client_id: { type: [string, 'null'] }
+              contract_id: { type: [string, 'null'] }
+              number: { type: [string, 'null'] }
+              name: { type: string }
+              email: { type: string }
+              shown_at: { type: [string, 'null'], format: date-time }
+              due_at: { type: [string, 'null'], format: date-time }
+              signed_at: { type: [string, 'null'], format: date-time }
+
+    ContractState:
+      type: object
+      description: 315 What waits for the owner's signature, and what was signed.
+      required: [to_sign, signed]
+      properties:
+        to_sign:
+          type: [object, 'null']
+          required: [id, number, version, language, title, parties, blocks, content_hash, email, due_at, overdue]
+          properties:
+            id: { type: string }
+            number: { type: string, example: YC-7Q2K9D }
+            version: { type: integer }
+            language: { type: string, enum: [en, ar, tr] }
+            title: { type: string }
+            parties:
+              type: object
+              required: [yallapp, client]
+              properties: { yallapp: { type: string }, client: { type: string } }
+            blocks:
+              type: array
+              items:
+                type: object
+                required: [kind, text]
+                properties:
+                  kind: { type: string, enum: [heading, point, paragraph] }
+                  text: { type: string }
+            content_hash: { type: string, description: Sent back when signing. }
+            email: { type: string, description: 'Where the code goes, partly hidden.' }
+            due_at: { type: string, format: date-time }
+            overdue: { type: boolean, description: The app opens only to the contract. }
+        signed:
+          type: array
+          items:
+            type: object
+            required: [number, version, title, signed_at, signer, pdf_url]
+            properties:
+              number: { type: string }
+              version: { type: integer }
+              title: { type: string }
+              signed_at: { type: string, format: date-time }
+              signer: { type: string }
+              pdf_url: { type: string, format: uri, description: "The signed copy, for the phone's browser, for 15 minutes." }
+
+    ContentMenu:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required: [id, label, icon, group, single, can_add]
+            properties:
+              id: { type: string }
+              label: { type: string }
+              icon: { type: string, description: 'A name the phone has a picture for; another one gets a plain picture.' }
+              group: { type: string, enum: [content, requests, settings] }
+              single: { type: boolean, description: 'One form (a page of settings), no list.' }
+              can_add: { type: boolean }
+    ContentStatus:
+      type: [object, 'null']
+      required: [label, tone]
+      properties:
+        label: { type: string }
+        tone: { type: string, enum: [good, warn, bad, info, neutral] }
+    ContentOption:
+      type: object
+      required: [value, label]
+      properties: { value: { type: string }, label: { type: string } }
+    ContentPage:
+      type: object
+      required: [page, per_page, total, total_pages, label, add_label, empty, filters, can_search, can_move, items]
+      properties:
+        page: { type: integer }
+        per_page: { type: integer }
+        total: { type: integer }
+        total_pages: { type: integer }
+        label: { type: string }
+        add_label: { type: [string, 'null'], description: 'The button that adds one; null when they can''t.' }
+        empty: { type: [string, 'null'] }
+        filters:
+          type: array
+          items:
+            type: object
+            required: [value, label, count]
+            properties: { value: { type: string }, label: { type: string }, count: { type: [integer, 'null'] } }
+        can_search: { type: boolean }
+        can_move: { type: boolean }
+        items:
+          type: array
+          items:
+            type: object
+            required: [id, title, subtitle, image_url, status, meta, waiting]
+            properties:
+              id: { type: string }
+              title: { type: string }
+              subtitle: { type: [string, 'null'] }
+              image_url: { type: [string, 'null'] }
+              status: { $ref: '#/components/schemas/ContentStatus' }
+              meta: { type: array, items: { type: string } }
+              waiting: { type: boolean, description: 'Waits for the business.' }
+    ContentItem:
+      type: object
+      required: [id, title, subtitle, image_urls, status, link, sections, actions, children, can_edit, can_delete, delete_text]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        subtitle: { type: [string, 'null'] }
+        image_urls: { type: array, items: { type: string } }
+        status: { $ref: '#/components/schemas/ContentStatus' }
+        link: { type: [string, 'null'], description: 'Its page, to open, copy or share.' }
+        sections:
+          type: array
+          items:
+            type: object
+            required: [title, text, facts, lines]
+            properties:
+              title: { type: [string, 'null'] }
+              text: { type: [string, 'null'] }
+              facts:
+                type: array
+                items:
+                  type: object
+                  required: [label, value, kind]
+                  properties:
+                    label: { type: string }
+                    value: { type: string }
+                    kind: { type: string, enum: [text, phone, email, link, map, code] }
+              lines:
+                type: array
+                items:
+                  type: object
+                  required: [title, detail, amount, image_url]
+                  properties: { title: { type: string }, detail: { type: [string, 'null'] }, amount: { type: [string, 'null'] }, image_url: { type: [string, 'null'] } }
+        actions:
+          type: array
+          items:
+            type: object
+            required: [id, label, tone, confirm, fields, values]
+            properties:
+              id: { type: string }
+              label: { type: string }
+              tone: { type: string, enum: [primary, plain, danger] }
+              confirm: { type: [string, 'null'] }
+              fields: { type: array, items: { $ref: '#/components/schemas/ContentField' } }
+              values: { $ref: '#/components/schemas/ContentValues' }
+        children:
+          type: array
+          items:
+            type: object
+            required: [collection, label, count]
+            properties: { collection: { type: string }, label: { type: string }, count: { type: integer } }
+        can_edit: { type: boolean }
+        can_delete: { type: boolean }
+        delete_text: { type: [string, 'null'] }
+    ContentValues:
+      type: object
+      description: 'By field name, as text; a switch or a ticked box is "on" or "".'
+      additionalProperties: { type: string }
+    ContentField:
+      type: object
+      required: [name, type, label, hint, required, section, options, max, unit, when, ordered, fields]
+      properties:
+        name: { type: string }
+        type:
+          type: string
+          description: 'Draw one you don''t know as `text`. `checks`: each option''s value is a name of its own in `values`. `place`: `lat` and `lng`, or `<name>.lat` and `<name>.lng`. `rows`: a list of entries with `fields`.'
+          enum: [text, long, whole, decimal, money, url, phone, email, date, time, datetime, colour, select, switch, checks, place, pictures, rows]
+        label: { type: string }
+        hint: { type: [string, 'null'] }
+        required: { type: boolean }
+        section: { type: [string, 'null'], description: 'The title of the section it starts.' }
+        options: { type: [array, 'null'], items: { $ref: '#/components/schemas/ContentOption' } }
+        max: { type: [integer, 'null'] }
+        unit: { type: [string, 'null'] }
+        when:
+          type: [object, 'null']
+          description: 'Shown only while `field` has one of these values.'
+          required: [field, is]
+          properties: { field: { type: string }, is: { type: array, items: { type: string } } }
+        ordered: { type: boolean, description: 'The pictures'' order can change.' }
+        fields: { type: [array, 'null'], items: { $ref: '#/components/schemas/ContentField' } }
+    ContentForm:
+      type: object
+      required: [single, title, fields, values, rows, pictures]
+      properties:
+        single: { type: boolean, description: A page of settings. }
+        title: { type: [string, 'null'] }
+        fields: { type: array, items: { $ref: '#/components/schemas/ContentField' } }
+        values: { $ref: '#/components/schemas/ContentValues' }
+        rows: { type: object, additionalProperties: { type: array, items: { $ref: '#/components/schemas/ContentValues' } } }
+        pictures:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: object
+              required: [id, url]
+              properties: { id: { type: string }, url: { type: [string, 'null'] } }
+    ContentSave:
+      type: object
+      properties:
+        values: { $ref: '#/components/schemas/ContentValues' }
+        rows: { type: object, additionalProperties: { type: array, items: { $ref: '#/components/schemas/ContentValues' } } }
+        pictures:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              kept: { type: array, items: { type: string }, description: 'The IDs of the form''s pictures to keep, in order.' }
+              added: { type: array, items: { type: string }, description: 'IDs from `/content-pictures`.' }
+        parent: { type: string, description: 'The entry it belongs to.' }
+    ContentSaved:
+      type: object
+      required: [id, message]
+      properties: { id: { type: [string, 'null'] }, message: { type: [string, 'null'] } }
+    ContentActed:
+      type: object
+      required: [message, item]
+      properties:
+        message: { type: [string, 'null'] }
+        item: { oneOf: [{ $ref: '#/components/schemas/ContentItem' }, { type: 'null' }] }
+    ContentMove:
+      type: object
+      required: [step]
+      properties: { step: { type: string, enum: [up, down] } }
+    ContentPictureUpload:
+      type: object
+      required: [content]
+      properties:
+        content: { type: string, description: 'The file in base64: PNG or JPEG, up to 3 MB. Make it smaller first.' }
+    ContentPictureSent:
+      type: object
+      required: [id]
+      properties: { id: { type: string } }
+
     Error:
       type: object
       required: [code, message]
@@ -6358,6 +7304,46 @@ components:
               commission: { $ref: '#/components/schemas/Money' }
               net: { $ref: '#/components/schemas/Money' }
 
+    WatchOrder:
+      type: object
+      required: [id, source, number, status_label, created_at, lines, customer, phone, address, note, total, payment, actions]
+      properties:
+        id: { type: integer }
+        source: { type: string, enum: [app, website, food, market, delivery, ride] }
+        number: { type: [string, 'null'] }
+        status_label: { type: string }
+        created_at: { type: [string, 'null'], format: date-time }
+        lines:
+          type: array
+          items:
+            type: object
+            required: [quantity, name, note, total]
+            properties:
+              quantity: { type: number }
+              name: { type: string }
+              note: { type: [string, 'null'], description: "Its choices and the customer's note." }
+              total: { type: [string, 'null'] }
+        customer: { type: [string, 'null'] }
+        phone: { type: [string, 'null'] }
+        address: { type: [string, 'null'], description: "Where it goes; a shipment's and a ride's: from → to." }
+        note: { type: [string, 'null'] }
+        total:
+          type: object
+          required: [amount_cents, currency, formatted]
+          properties:
+            amount_cents: { type: integer }
+            currency: { type: string }
+            formatted: { type: string }
+        payment: { type: [string, 'null'] }
+        actions:
+          type: array
+          items:
+            type: object
+            required: [id, label]
+            properties:
+              id: { type: string }
+              label: { type: string }
+              minutes: { type: array, items: { type: integer }, description: "Accepting a food order asks how long it takes, one of these." }
     Money:
       type: object
       description: An amount in the app's own currency (what the owner sells in, not Yallapp's prices).
@@ -6530,6 +7516,7 @@ components:
         orders: { type: boolean, description: "Catalog orders (shops, paid courses, memberships, tickets). 125: no longer true for delivery, food and ride apps, whose orders are `food_orders`, `shipments` and `rides` (their card payment links stay on the dashboard's Paid orders)." }
         site_orders: { type: boolean, description: "272 The website's WooCommerce orders (a WordPress app whose site runs WooCommerce), for the people with Orders: listed with `include=website`. Missing on older servers." }
         site_orders_status: { type: boolean, description: "272.8 The website's orders change status from here (`POST …/site-orders/{order_id}/status`): the site's plugin is 0.4.61 or later. Missing on older servers." }
+        content: { type: boolean, description: "315 The app holds something this person can manage from here (`GET /apps/{app_id}/content`). Missing on older servers." }
         kitchen: { type: boolean, description: A restaurant's orders move through the kitchen's steps. }
         appointments: { type: boolean }
         events: { type: boolean }

@@ -4275,7 +4275,7 @@ abstract class AppLocalizations {
   /// No description provided for @cancelFoodText.
   ///
   /// In en, this message translates to:
-  /// **'The customer is told. A card payment is refunded.'**
+  /// **'The customer is told. If they paid by card, the refund is yours to make.'**
   String get cancelFoodText;
 
   /// No description provided for @cancelConfirm.
@@ -10470,6 +10470,660 @@ abstract class AppLocalizations {
   /// **'Gift card message: {message}'**
   String orderTextCard(String message);
 
+  /// No description provided for @contractTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract with Yallapp'**
+  String get contractTitle;
+
+  /// No description provided for @contractCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Read your contract and agree to it'**
+  String get contractCard;
+
+  /// No description provided for @contractOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'The week is over'**
+  String get contractOverdue;
+
+  /// No description provided for @contractWeekText.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything works as usual for a week. After that, the app opens once you agree to the contract.'**
+  String get contractWeekText;
+
+  /// No description provided for @contractBlockedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree to the contract to go on using the app. Your own app and your customers aren\'t affected.'**
+  String get contractBlockedText;
+
+  /// No description provided for @contractLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get contractLater;
+
+  /// No description provided for @contractAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and sign'**
+  String get contractAgree;
+
+  /// No description provided for @contractNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No contract yet'**
+  String get contractNone;
+
+  /// No description provided for @contractSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed'**
+  String get contractSigned;
+
+  /// No description provided for @contractOpenCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the signed copy'**
+  String get contractOpenCopy;
+
+  /// No description provided for @contractCodeText.
+  ///
+  /// In en, this message translates to:
+  /// **'To confirm it\'s you, a 6-digit code goes to {email}.'**
+  String contractCodeText(String email);
+
+  /// No description provided for @contractSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the code'**
+  String get contractSendCode;
+
+  /// No description provided for @contractCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The code'**
+  String get contractCode;
+
+  /// No description provided for @contractCodeAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Send another code'**
+  String get contractCodeAgain;
+
+  /// No description provided for @contractConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get contractConfirm;
+
+  /// No description provided for @contractName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your full name'**
+  String get contractName;
+
+  /// No description provided for @contractRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role in the business'**
+  String get contractRole;
+
+  /// No description provided for @contractRoleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Like owner or manager.'**
+  String get contractRoleHint;
+
+  /// No description provided for @contractSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Your signature'**
+  String get contractSignature;
+
+  /// No description provided for @contractSignHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign here with your finger.'**
+  String get contractSignHere;
+
+  /// No description provided for @contractRead.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read the contract and agree to it'**
+  String get contractRead;
+
+  /// No description provided for @contractNameMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your full name.'**
+  String get contractNameMissing;
+
+  /// No description provided for @contractRoleMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your role.'**
+  String get contractRoleMissing;
+
+  /// No description provided for @contractAgreeMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick this to agree.'**
+  String get contractAgreeMissing;
+
+  /// No description provided for @contractSignatureMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw your signature.'**
+  String get contractSignatureMissing;
+
+  /// No description provided for @contractThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed. A copy is on its way to your email.'**
+  String get contractThanks;
+
+  /// No description provided for @tmContracts.
+  ///
+  /// In en, this message translates to:
+  /// **'Contracts'**
+  String get tmContracts;
+
+  /// No description provided for @tmContractLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get tmContractLate;
+
+  /// No description provided for @tmContractShown.
+  ///
+  /// In en, this message translates to:
+  /// **'In their week'**
+  String get tmContractShown;
+
+  /// No description provided for @tmContractNotShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not seen yet'**
+  String get tmContractNotShown;
+
+  /// No description provided for @tmContractNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No contract yet'**
+  String get tmContractNone;
+
+  /// No description provided for @tmContractSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreed'**
+  String get tmContractSigned;
+
+  /// No description provided for @tmContractSignedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed on {date}'**
+  String tmContractSignedOn(String date);
+
+  /// No description provided for @tmContractUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String tmContractUntil(String date);
+
+  /// No description provided for @allDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'All details'**
+  String get allDetails;
+
+  /// No description provided for @allSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'All settings'**
+  String get allSettings;
+
+  /// No description provided for @allSettingsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Every page of your dashboard, here in the app.'**
+  String get allSettingsText;
+
+  /// No description provided for @adminPages.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole admin'**
+  String get adminPages;
+
+  /// No description provided for @adminPagesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients, money, content and settings, as your role allows.'**
+  String get adminPagesText;
+
+  /// No description provided for @viewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'View only'**
+  String get viewOnly;
+
+  /// No description provided for @closePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the page'**
+  String get closePage;
+
+  /// No description provided for @okAction.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get okAction;
+
+  /// No description provided for @manageText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add, change and delete what your app shows, and its settings.'**
+  String get manageText;
+
+  /// No description provided for @manageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get manageTitle;
+
+  /// No description provided for @manageEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to manage here yet.'**
+  String get manageEmpty;
+
+  /// No description provided for @manageContent.
+  ///
+  /// In en, this message translates to:
+  /// **'In your app'**
+  String get manageContent;
+
+  /// No description provided for @manageRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'From your customers'**
+  String get manageRequests;
+
+  /// No description provided for @addNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addNew;
+
+  /// No description provided for @changeOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the order'**
+  String get changeOrder;
+
+  /// No description provided for @orderDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get orderDone;
+
+  /// No description provided for @moveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get moveUp;
+
+  /// No description provided for @moveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get moveDown;
+
+  /// No description provided for @chooseFromList.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one from the list to see it here.'**
+  String get chooseFromList;
+
+  /// No description provided for @nothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get nothingFound;
+
+  /// No description provided for @nothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get nothingYet;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @deleteEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteEntryTitle(String name);
+
+  /// No description provided for @deleteEntryText.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes from your app at once and can\'t be brought back.'**
+  String get deleteEntryText;
+
+  /// No description provided for @entryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get entryDeleted;
+
+  /// No description provided for @webLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Its link'**
+  String get webLink;
+
+  /// No description provided for @openLinkAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openLinkAction;
+
+  /// No description provided for @emailAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send an email'**
+  String get emailAction;
+
+  /// No description provided for @copyValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copyValue;
+
+  /// No description provided for @valueCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get valueCopied;
+
+  /// No description provided for @photoOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {n} of {total}'**
+  String photoOf(String n, String total);
+
+  /// No description provided for @photosStillSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a moment: the photos are still being sent.'**
+  String get photosStillSending;
+
+  /// No description provided for @photoNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'A photo wasn\'t sent. Try it again or remove it.'**
+  String get photoNotSent;
+
+  /// No description provided for @checkFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the fields marked in red.'**
+  String get checkFields;
+
+  /// No description provided for @leaveFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get leaveFormTitle;
+
+  /// No description provided for @leaveFormText.
+  ///
+  /// In en, this message translates to:
+  /// **'What you changed here will be lost.'**
+  String get leaveFormText;
+
+  /// No description provided for @leaveForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get leaveForm;
+
+  /// No description provided for @clearValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearValue;
+
+  /// No description provided for @placeNotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no location in this. Paste the numbers or a full Google Maps link.'**
+  String get placeNotRead;
+
+  /// No description provided for @placeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In your maps app, press and hold the place, copy its numbers (like 30.0444, 31.2357) and paste them here.'**
+  String get placeHint;
+
+  /// No description provided for @openMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the maps app'**
+  String get openMaps;
+
+  /// No description provided for @seeOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'See it on the map'**
+  String get seeOnMap;
+
+  /// No description provided for @addRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another'**
+  String get addRow;
+
+  /// No description provided for @removeRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeRow;
+
+  /// No description provided for @addPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get addPhotos;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the photo'**
+  String get removePhoto;
+
+  /// No description provided for @mainPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Main photo'**
+  String get mainPhoto;
+
+  /// No description provided for @makeMainPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it the main photo'**
+  String get makeMainPhoto;
+
+  /// No description provided for @moreNotLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'The other details didn\'t load. Try again'**
+  String get moreNotLoaded;
+
+  /// No description provided for @waybillField.
+  ///
+  /// In en, this message translates to:
+  /// **'Waybill (number or link)'**
+  String get waybillField;
+
+  /// No description provided for @openWaybill.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the waybill'**
+  String get openWaybill;
+
+  /// No description provided for @waybillLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Waybill: {waybill}'**
+  String waybillLine(String waybill);
+
+  /// No description provided for @paymentOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid for more than a day'**
+  String get paymentOverdue;
+
+  /// No description provided for @refundOutsideText.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid outside the app ({method}). Give the money back yourself, then note it here.'**
+  String refundOutsideText(String method);
+
+  /// No description provided for @refundThrough.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it back through {provider}'**
+  String refundThrough(String provider);
+
+  /// No description provided for @refundInPanel.
+  ///
+  /// In en, this message translates to:
+  /// **'I already refunded it in {provider}'**
+  String refundInPanel(String provider);
+
+  /// No description provided for @whyOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Why (optional)'**
+  String get whyOptional;
+
+  /// No description provided for @whyCustomerSees.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer sees it.'**
+  String get whyCustomerSees;
+
+  /// No description provided for @openCourierJob.
+  ///
+  /// In en, this message translates to:
+  /// **'The courier\'s delivery'**
+  String get openCourierJob;
+
+  /// No description provided for @shipOnTheWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get shipOnTheWay;
+
+  /// No description provided for @shipBackToWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to waiting'**
+  String get shipBackToWaiting;
+
+  /// No description provided for @deliveredByApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered by your couriers'**
+  String get deliveredByApp;
+
+  /// No description provided for @deliveredByPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered by the place itself'**
+  String get deliveredByPlace;
+
+  /// No description provided for @decisionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The decision'**
+  String get decisionTitle;
+
+  /// No description provided for @whoPaysForIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Who pays for it'**
+  String get whoPaysForIt;
+
+  /// No description provided for @thePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'The place'**
+  String get thePlace;
+
+  /// No description provided for @shareWithPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the place your note'**
+  String get shareWithPlace;
+
+  /// No description provided for @openTheOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the order'**
+  String get openTheOrder;
+
+  /// No description provided for @freezesBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'Freezes on {from}, back on {back}'**
+  String freezesBetween(String from, String back);
+
+  /// No description provided for @memberFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'from {date}'**
+  String memberFrom(String date);
+
+  /// No description provided for @schoolAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get schoolAnswer;
+
+  /// No description provided for @reportPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get reportPeriod;
+
+  /// No description provided for @refuseNeedsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Write why you refuse it.'**
+  String get refuseNeedsNote;
+
+  /// No description provided for @noteNeededRefuse.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed only when you refuse'**
+  String get noteNeededRefuse;
+
+  /// No description provided for @roleTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get roleTeacher;
+
   /// No description provided for @minutesAgo.
   ///
   /// In en, this message translates to:
@@ -10835,6 +11489,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Seen once} other{Seen {count} times}}'**
   String tmAlertTimes(int count);
+
+  /// No description provided for @daysInAll.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String daysInAll(int count);
 }
 
 class _AppLocalizationsDelegate

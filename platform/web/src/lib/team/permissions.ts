@@ -97,6 +97,8 @@ export function teamCan(access: TeamAccess | null | undefined, permission: TeamP
  */
 export const DASHBOARD_PATHS: readonly (readonly [string, TeamPermission])[] = [
   ["/dashboard/team", "team"],
+  // 315 Where a page of the plan goes inside Yallapp Business.
+  ["/dashboard/on-the-website", "dashboard"],
   ["/dashboard/license", "billing"],
   ["/dashboard/invoices", "billing"],
   // 133.8 Add-ons are bought like the plan (the page asks for billing).

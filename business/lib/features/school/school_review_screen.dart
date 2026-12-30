@@ -11,6 +11,7 @@ import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import '../media/media_screen.dart' show formatBytes;
 import '../studio/studio_widgets.dart';
+import '../content/more_details.dart';
 import 'school_screen.dart';
 
 final _excusesProvider = FutureProvider.autoDispose<List<Excuse>>(
@@ -81,6 +82,10 @@ class _SchoolReviewState extends ConsumerState<SchoolReviewScreen> {
     _note.clear();
     _itemId = null;
     showMessage(context, message);
+    _reload();
+  }
+
+  void _reload() {
     ref
       ..invalidate(_excusesProvider)
       ..invalidate(_reportsProvider)
@@ -240,6 +245,7 @@ class _SchoolReviewState extends ConsumerState<SchoolReviewScreen> {
                   key: ValueKey('report-${r.id}'),
                   report: r,
                   note: _note,
+                  onReturn: _reload,
                 ),
         );
       case 'leave':
@@ -254,6 +260,10 @@ class _SchoolReviewState extends ConsumerState<SchoolReviewScreen> {
                     onPressed: _busy
                         ? null
                         : () => _run(() async {
+                            if (_note.text.trim().isEmpty) {
+                              showMessage(context, l10n.refuseNeedsNote);
+                              return null;
+                            }
                             await api.answerLeave(
                               appId,
                               l.id,
@@ -291,7 +301,7 @@ class _SchoolReviewState extends ConsumerState<SchoolReviewScreen> {
                   title: l10n.noLeave,
                   text: l10n.allAnsweredText,
                 )
-              : _LeaveCard(leave: l, note: _note),
+              : _LeaveCard(leave: l, note: _note, onReturn: _reload),
         );
       default:
         final e = excuses.value == null
@@ -348,7 +358,7 @@ class _SchoolReviewState extends ConsumerState<SchoolReviewScreen> {
                   title: l10n.noExcuses,
                   text: l10n.allAnsweredText,
                 )
-              : _ExcuseCard(excuse: e, note: _note),
+              : _ExcuseCard(excuse: e, note: _note, onReturn: _reload),
         );
     }
     return Scaffold(
@@ -476,7 +486,7 @@ class _NoteField extends StatelessWidget {
       const SizedBox(height: 6),
       TextField(
         controller: controller,
-        maxLength: 500,
+        maxLength: 1000,
         minLines: 1,
         maxLines: 4,
         decoration: InputDecoration(hintText: hint, counterText: ''),
@@ -495,8 +505,102 @@ String _body(Excuse e) {
   return text == e.reasonLabel.trim() ? '' : text;
 }
 
+/// A document somebody sent with it: its name and size, opened by a tap.
+class _File extends ConsumerWidget {
+  const _File({required this.file});
+
+  final Attachment file;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final c = context.yb;
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Semantics(
+        button: true,
+        label: l10n.openFile(file.name),
+        excludeSemantics: true,
+        child: Material(
+          color: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: BorderSide(color: c.line),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () => openLink(context, ref, file.url),
+            child: Padding(
+              padding: const EdgeInsets.all(10),
+              child: Row(
+                children: [
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: c.infoBg,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Icon(AppIcons.pdf, color: c.info),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          file.name,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        if (file.size != null)
+                          Text(
+                            formatBytes(file.size!),
+                            style: TextStyle(fontSize: 12, color: c.ink2),
+                          ),
+                      ],
+                    ),
+                  ),
+                  Icon(AppIcons.web, color: c.ink2),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 315 "Your answer", on one that was answered.
+class _Answer extends StatelessWidget {
+  const _Answer(this.text);
+
+  final String? text;
+
+  @override
+  Widget build(BuildContext context) => text == null || text!.isEmpty
+      ? const SizedBox.shrink()
+      : Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: Text(
+            '${context.l10n.schoolAnswer}: ${isolate(text!)}',
+            style: const TextStyle(fontSize: 14, height: 1.45),
+          ),
+        );
+}
+
 class _ExcuseCard extends ConsumerWidget {
-  const _ExcuseCard({required this.excuse, required this.note});
+  const _ExcuseCard({
+    required this.excuse,
+    required this.note,
+    required this.onReturn,
+  });
+
+  /// Back from all of it: it may be answered now.
+  final VoidCallback onReturn;
 
   final Excuse excuse;
   final TextEditingController note;
@@ -521,7 +625,13 @@ class _ExcuseCard extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
               _Facts([
-                _Fact(l10n.daysLabel, dayRange(context, e.from, e.to)),
+                _Fact(
+                  l10n.daysLabel,
+                  [
+                    dayRange(context, e.from, e.to),
+                    l10n.daysInAll(dayCount(e.from, e.to)),
+                  ].join(' · '),
+                ),
                 _Fact(l10n.reasonLabel, e.reasonLabel),
               ]),
               if (_body(e).isNotEmpty) ...[
@@ -531,85 +641,29 @@ class _ExcuseCard extends ConsumerWidget {
                   style: const TextStyle(fontSize: 14, height: 1.45),
                 ),
               ],
-              if (file != null) ...[
-                const SizedBox(height: 12),
-                Semantics(
-                  button: true,
-                  label: l10n.openFile(file.name),
-                  excludeSemantics: true,
-                  child: Material(
-                    color: Colors.transparent,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      side: BorderSide(color: c.line),
-                    ),
-                    clipBehavior: Clip.antiAlias,
-                    child: InkWell(
-                      onTap: () => openLink(context, ref, file.url),
-                      child: Padding(
-                        padding: const EdgeInsets.all(10),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 48,
-                              height: 48,
-                              decoration: BoxDecoration(
-                                color: c.infoBg,
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Icon(AppIcons.pdf, color: c.info),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    file.name,
-                                    style: const TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  if (file.size != null)
-                                    Text(
-                                      formatBytes(file.size!),
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: c.ink2,
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                            Icon(AppIcons.web, color: c.ink2),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+              if (file != null) _File(file: file),
               const SizedBox(height: 12),
               Text(
                 // The relation and even the name may not be kept.
                 e.sentByName == null
-                    ? l10n.sentWhen(context.ago(e.sentAt))
+                    ? l10n.sentWhen(context.dateTime(e.sentAt))
                     : e.sentByRelation == null
                     ? l10n.sentByOnly(
                         isolate(e.sentByName!),
-                        context.ago(e.sentAt),
+                        context.dateTime(e.sentAt),
                       )
                     : l10n.sentByLine(
                         isolate(e.sentByName!),
                         e.sentByRelation!,
-                        context.ago(e.sentAt),
+                        context.dateTime(e.sentAt),
                       ),
                 style: TextStyle(fontSize: 13, color: c.ink2),
               ),
+              _Answer(e.answer),
             ],
           ),
         ),
+        AllDetailsButton(kind: 'excuses', id: e.id, onReturn: onReturn),
         const SizedBox(height: 12),
         _NoteField(
           controller: note,
@@ -628,7 +682,14 @@ class _ExcuseCard extends ConsumerWidget {
 }
 
 class _ReportCard extends ConsumerStatefulWidget {
-  const _ReportCard({super.key, required this.report, required this.note});
+  const _ReportCard({
+    super.key,
+    required this.report,
+    required this.note,
+    required this.onReturn,
+  });
+
+  final VoidCallback onReturn;
 
   final SchoolReport report;
   final TextEditingController note;
@@ -639,9 +700,10 @@ class _ReportCard extends ConsumerStatefulWidget {
 
 class _ReportCardState extends ConsumerState<_ReportCard> {
   // Opening a report marks it read and brings its fields.
-  late final Future<SchoolReport> _full = ref
-      .read(apiProvider)
-      .report(ref.read(appIdProvider), widget.report.id);
+  late Future<SchoolReport> _full = _read();
+
+  Future<SchoolReport> _read() =>
+      ref.read(apiProvider).report(ref.read(appIdProvider), widget.report.id);
 
   @override
   Widget build(BuildContext context) {
@@ -670,6 +732,11 @@ class _ReportCardState extends ConsumerState<_ReportCard> {
                       l10n.reasonLabel,
                       r.kind == 'class' ? l10n.kindClass : l10n.kindStudent,
                     ),
+                    if (r.periodFrom != null && r.periodTo != null)
+                      _Fact(
+                        l10n.reportPeriod,
+                        dayRange(context, r.periodFrom!, r.periodTo!),
+                      ),
                     for (final f in r.fields) _Fact(f.label, f.value),
                   ]),
                   if (r.text != null) ...[
@@ -705,6 +772,14 @@ class _ReportCardState extends ConsumerState<_ReportCard> {
                 ],
               ),
             ),
+            AllDetailsButton(
+              kind: 'teacher-reports',
+              id: r.id,
+              onReturn: () {
+                setState(() => _full = _read());
+                widget.onReturn();
+              },
+            ),
             const SizedBox(height: 12),
             _NoteField(controller: widget.note, label: l10n.reportCommentHint),
             const SizedBox(height: 12),
@@ -712,7 +787,7 @@ class _ReportCardState extends ConsumerState<_ReportCard> {
               Text(
                 l10n.sentByOnly(
                   isolate(r.teacher.name),
-                  context.ago(r.sentAt!),
+                  context.dateTime(r.sentAt!),
                 ),
                 style: TextStyle(fontSize: 13, color: c.ink2),
               ),
@@ -725,7 +800,14 @@ class _ReportCardState extends ConsumerState<_ReportCard> {
 }
 
 class _LeaveCard extends StatelessWidget {
-  const _LeaveCard({required this.leave, required this.note});
+  const _LeaveCard({
+    required this.leave,
+    required this.note,
+    required this.onReturn,
+  });
+
+  /// Back from all of it: it may be answered now.
+  final VoidCallback onReturn;
 
   final LeaveRequest leave;
   final TextEditingController note;
@@ -744,12 +826,22 @@ class _LeaveCard extends StatelessWidget {
             children: [
               _Who(
                 name: l.personName,
-                line: l.roleLabel,
+                line: switch (l.roleLabel) {
+                  'teacher' => l10n.roleTeacher,
+                  'staff' => l10n.roleStaff,
+                  final other => other,
+                },
                 status: l.statusLabel,
               ),
               const SizedBox(height: 12),
               _Facts([
-                _Fact(l10n.daysLabel, dayRange(context, l.from, l.to)),
+                _Fact(
+                  l10n.daysLabel,
+                  [
+                    dayRange(context, l.from, l.to),
+                    l10n.daysInAll(l.days ?? dayCount(l.from, l.to)),
+                  ].join(' · '),
+                ),
                 _Fact(l10n.reasonLabel, l.reasonLabel),
               ]),
               if (l.text.isNotEmpty) ...[
@@ -759,16 +851,23 @@ class _LeaveCard extends StatelessWidget {
                   style: const TextStyle(fontSize: 14, height: 1.45),
                 ),
               ],
+              if (l.attachment != null) _File(file: l.attachment!),
+              _Answer(l.answer),
               const SizedBox(height: 12),
               Text(
-                context.ago(l.sentAt),
+                l10n.sentWhen(context.dateTime(l.sentAt)),
                 style: TextStyle(fontSize: 13, color: c.ink2),
               ),
             ],
           ),
         ),
+        AllDetailsButton(kind: 'leave-requests', id: l.id, onReturn: onReturn),
         const SizedBox(height: 12),
-        _NoteField(controller: note, label: l10n.noteToPerson),
+        _NoteField(
+          controller: note,
+          label: l10n.noteToPerson,
+          hint: l10n.noteNeededRefuse,
+        ),
         const SizedBox(height: 16),
       ],
     );

@@ -1430,7 +1430,7 @@
       }
     }
   },
-  "cancelFoodText": "The customer is told. A card payment is refunded.",
+  "cancelFoodText": "The customer is told. If they paid by card, the refund is yours to make.",
   "cancelConfirm": "Cancel it",
   "keepIt": "Keep it",
   "foodAccepted": "{reference} accepted · ready in {minutes}",
@@ -3682,6 +3682,198 @@
       }
     }
   },
+  "contractTitle": "Contract with Yallapp",
+  "contractCard": "Read your contract and agree to it",
+  "contractOverdue": "The week is over",
+  "contractWeekText": "Everything works as usual for a week. After that, the app opens once you agree to the contract.",
+  "contractBlockedText": "Agree to the contract to go on using the app. Your own app and your customers aren't affected.",
+  "contractLater": "Later",
+  "contractAgree": "Agree and sign",
+  "contractNone": "No contract yet",
+  "contractSigned": "Signed",
+  "contractOpenCopy": "Open the signed copy",
+  "contractCodeText": "To confirm it's you, a 6-digit code goes to {email}.",
+  "@contractCodeText": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "contractSendCode": "Send the code",
+  "contractCode": "The code",
+  "contractCodeAgain": "Send another code",
+  "contractConfirm": "Confirm",
+  "contractName": "Your full name",
+  "contractRole": "Your role in the business",
+  "contractRoleHint": "Like owner or manager.",
+  "contractSignature": "Your signature",
+  "contractSignHere": "Sign here with your finger.",
+  "contractRead": "I have read the contract and agree to it",
+  "contractNameMissing": "Write your full name.",
+  "contractRoleMissing": "Write your role.",
+  "contractAgreeMissing": "Tick this to agree.",
+  "contractSignatureMissing": "Draw your signature.",
+  "contractThanks": "Signed. A copy is on its way to your email.",
+  "tmContracts": "Contracts",
+  "tmContractLate": "Late",
+  "tmContractShown": "In their week",
+  "tmContractNotShown": "Not seen yet",
+  "tmContractNone": "No contract yet",
+  "tmContractSigned": "Agreed",
+  "tmContractSignedOn": "Signed on {date}",
+  "@tmContractSignedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tmContractUntil": "Due {date}",
+  "@tmContractUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "allDetails": "All details",
+  "allSettings": "All settings",
+  "allSettingsText": "Every page of your dashboard, here in the app.",
+  "adminPages": "The whole admin",
+  "adminPagesText": "Clients, money, content and settings, as your role allows.",
+  "viewOnly": "View only",
+  "closePage": "Close the page",
+  "okAction": "OK",
+  "manageText": "Add, change and delete what your app shows, and its settings.",
+  "manageTitle": "Manage",
+  "manageEmpty": "There is nothing to manage here yet.",
+  "manageContent": "In your app",
+  "manageRequests": "From your customers",
+  "addNew": "Add",
+  "changeOrder": "Change the order",
+  "orderDone": "Done",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "chooseFromList": "Choose one from the list to see it here.",
+  "nothingFound": "Nothing found",
+  "nothingYet": "Nothing here yet",
+  "filterAll": "All",
+  "deleteEntryTitle": "Delete {name}?",
+  "@deleteEntryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteEntryText": "It goes from your app at once and can't be brought back.",
+  "entryDeleted": "Deleted",
+  "webLink": "Its link",
+  "openLinkAction": "Open",
+  "emailAction": "Send an email",
+  "copyValue": "Copy",
+  "valueCopied": "Copied",
+  "photoOf": "Photo {n} of {total}",
+  "@photoOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "photosStillSending": "Wait a moment: the photos are still being sent.",
+  "photoNotSent": "A photo wasn't sent. Try it again or remove it.",
+  "checkFields": "Check the fields marked in red.",
+  "leaveFormTitle": "Leave without saving?",
+  "leaveFormText": "What you changed here will be lost.",
+  "leaveForm": "Leave",
+  "clearValue": "Clear",
+  "placeNotRead": "There is no location in this. Paste the numbers or a full Google Maps link.",
+  "placeHint": "In your maps app, press and hold the place, copy its numbers (like 30.0444, 31.2357) and paste them here.",
+  "openMaps": "Open the maps app",
+  "seeOnMap": "See it on the map",
+  "addRow": "Add another",
+  "removeRow": "Remove",
+  "addPhotos": "Add photos",
+  "removePhoto": "Remove the photo",
+  "mainPhoto": "Main photo",
+  "makeMainPhoto": "Make it the main photo",
+  "moreNotLoaded": "The other details didn't load. Try again",
+  "waybillField": "Waybill (number or link)",
+  "openWaybill": "Open the waybill",
+  "waybillLine": "Waybill: {waybill}",
+  "@waybillLine": {
+    "placeholders": {
+      "waybill": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentOverdue": "Not paid for more than a day",
+  "refundOutsideText": "Paid outside the app ({method}). Give the money back yourself, then note it here.",
+  "@refundOutsideText": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "refundThrough": "Send it back through {provider}",
+  "@refundThrough": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "refundInPanel": "I already refunded it in {provider}",
+  "@refundInPanel": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "whyOptional": "Why (optional)",
+  "whyCustomerSees": "The customer sees it.",
+  "openCourierJob": "The courier's delivery",
+  "shipOnTheWay": "On the way",
+  "shipBackToWaiting": "Back to waiting",
+  "deliveredByApp": "Delivered by your couriers",
+  "deliveredByPlace": "Delivered by the place itself",
+  "decisionTitle": "The decision",
+  "whoPaysForIt": "Who pays for it",
+  "thePlace": "The place",
+  "shareWithPlace": "Show the place your note",
+  "openTheOrder": "Open the order",
+  "freezesBetween": "Freezes on {from}, back on {back}",
+  "@freezesBetween": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "back": {
+        "type": "String"
+      }
+    }
+  },
+  "memberFrom": "from {date}",
+  "@memberFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolAnswer": "Your answer",
+  "reportPeriod": "Period",
+  "refuseNeedsNote": "Write why you refuse it.",
+  "noteNeededRefuse": "Needed only when you refuse",
+  "roleTeacher": "Teacher",
   "minutesAgo": "{count} min ago",
   "@minutesAgo": {
     "placeholders": {
@@ -4170,6 +4362,14 @@
   },
   "tmAlertTimes": "{count, plural, =1{Seen once} other{Seen {count} times}}",
   "@tmAlertTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysInAll": "{count, plural, =1{1 day} other{{count} days}}",
+  "@daysInAll": {
     "placeholders": {
       "count": {
         "type": "int"

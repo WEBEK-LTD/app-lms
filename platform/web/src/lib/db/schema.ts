@@ -7032,6 +7032,8 @@ export const contracts = mysqlTable(
     autoClientId: id("auto_client_id"),
     /** 254 The team's note on an automatic contract. */
     note: varchar("note", { length: 1000 }),
+    /** 315 When the version waiting now was first shown in Yallapp Business: a week later the app opens only to sign it. Null: not shown, or signed. */
+    appShownAt: datetime("app_shown_at", { mode: "date", fsp: 3 }),
   },
   (t) => [uniqueIndex("contracts_auto_client_unique").on(t.autoClientId), index("contracts_account_deleted_idx").on(t.accountDeletedAt), uniqueIndex("contracts_number_unique").on(t.number), index("contracts_client_idx").on(t.clientId), index("contracts_status_idx").on(t.status, t.updatedAt), index("contracts_email_idx").on(t.recipientEmail)],
 );

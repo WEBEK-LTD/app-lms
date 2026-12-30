@@ -8168,7 +8168,7 @@ export class MemoryStore implements DataStore {
       .map(clone);
   }
 
-  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note">>): Promise<void> {
+  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note" | "appShownAt">>): Promise<void> {
     const c = this.contracts.get(id);
     if (c) this.contracts.set(id, { ...c, ...clone(patch) });
   }
@@ -8215,7 +8215,7 @@ export class MemoryStore implements DataStore {
     this.contractVersions.set(v.id, { ...v, status: "signed", signedAt: new Date(signature.signedAt) });
     this.contractSignatures.set(signature.versionId, clone(signature));
     const c = this.contracts.get(v.contractId);
-    if (c) this.contracts.set(c.id, { ...c, status: contractStatus, updatedAt: new Date(signature.signedAt) });
+    if (c) this.contracts.set(c.id, { ...c, status: contractStatus, updatedAt: new Date(signature.signedAt), appShownAt: null });
     return true;
   }
 

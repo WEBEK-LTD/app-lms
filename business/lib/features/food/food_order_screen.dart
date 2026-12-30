@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/api/models.dart';
 import '../../core/providers.dart';
+import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/contact.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
+import '../content/more_details.dart';
 import '../orders/food_line_row.dart';
 import '../studio/status_words.dart';
 import '../studio/rating_card.dart';
@@ -67,6 +71,7 @@ class _FoodOrderScreenState extends ConsumerState<FoodOrderScreen> {
     if (after != null) {
       ref.invalidate(foodOrderProvider(widget.orderId));
       ref.invalidate(restaurantsProvider);
+      detailChanged(context);
     }
   }
 
@@ -156,7 +161,13 @@ class _FoodOrderScreenState extends ConsumerState<FoodOrderScreen> {
         builder: (d) => RefreshIndicator(
           onRefresh: () =>
               ref.refresh(foodOrderProvider(widget.orderId).future),
-          child: _Body(detail: d),
+          child: _Body(
+            detail: d,
+            onChanged: () {
+              ref.invalidate(foodOrderProvider(widget.orderId));
+              detailChanged(context);
+            },
+          ),
         ),
       ),
     );
@@ -164,9 +175,10 @@ class _FoodOrderScreenState extends ConsumerState<FoodOrderScreen> {
 }
 
 class _Body extends ConsumerWidget {
-  const _Body({required this.detail});
+  const _Body({required this.detail, required this.onChanged});
 
   final FoodOrderDetail detail;
+  final VoidCallback onChanged;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -179,7 +191,7 @@ class _Body extends ConsumerWidget {
         (o.courier == null
             ? null
             : CourierContact(id: o.courier!.id, name: o.courier!.name));
-    final placed = context.time(o.placedAt);
+    final placed = context.dateTime(o.placedAt);
     final history = o.status == 'placed'
         ? l10n.placedWaiting(placed)
         : [
@@ -253,6 +265,21 @@ class _Body extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: Text(
+                      l10n.subtotalLabel,
+                      style: line.copyWith(color: c.ink2),
+                    ),
+                  ),
+                  Text(
+                    detail.subtotal.formatted,
+                    style: line.copyWith(color: c.ink2),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
                       l10n.delivery,
                       style: line.copyWith(color: c.ink2),
                     ),
@@ -283,6 +310,15 @@ class _Body extends ConsumerWidget {
                     ),
                   ),
                 ],
+              ),
+              const SizedBox(height: 8),
+              // 315 How it is paid, and whether it was.
+              Text(
+                [
+                  o.payment.cash ? l10n.payCash : l10n.payCard,
+                  o.payment.paid ? l10n.payPaid : l10n.payUnpaid,
+                ].join(' · '),
+                style: TextStyle(fontSize: 13, color: c.ink2),
               ),
               if (detail.cashToCollect != null) ...[
                 const SizedBox(height: 8),
@@ -370,7 +406,31 @@ class _Body extends ConsumerWidget {
             ),
           ),
         ],
-        if (detail.timeline.length > 1 && o.status != 'placed') ...[
+        // 315 The courier's job, with the parcel's own page.
+        if (o.shipmentId != null) ...[
+          const SizedBox(height: 12),
+          Box(
+            radius: 18,
+            onTap: () => context.push(Paths.shipment(o.shipmentId!)),
+            child: Row(
+              children: [
+                Icon(AppIcons.package, color: c.accentText),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    l10n.openCourierJob,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                const DirectionalIcon(AppIcons.forward),
+              ],
+            ),
+          ),
+        ],
+        if (detail.timeline.isNotEmpty) ...[
           SectionTitle(l10n.historyTitle),
           TimelineList(entries: detail.timeline, words: foodStatusLabel),
         ],
@@ -379,6 +439,12 @@ class _Body extends ConsumerWidget {
           SectionTitle(l10n.ratingCardTitle),
           RatingCard(source: 'food', id: o.id, rating: detail.rating!),
         ],
+        MoreDetails(
+          kind: 'more-food-orders',
+          id: o.id,
+          version: detail,
+          onChanged: onChanged,
+        ),
       ],
     );
   }

@@ -29,7 +29,12 @@ import { getPlans } from "../settings/platform";
 import * as pause from "./pause";
 import { handleStaff } from "../staff/api/service";
 import { getDaySummary } from "./daily-summary";
+import { listOwnerPages, openOwnerPage } from "../in-app/pages";
+import * as contract from "./contract";
+import * as content from "./content/service";
+import { uploadPicture } from "./content/pictures";
 import { setLiveActivity } from "./live-activity";
+import { handleWatch, watchToken } from "./watch";
 import { widgetBody, widgetToken } from "./widget";
 
 /**
@@ -58,6 +63,8 @@ export const ROUTES: Route[] = [
   route("PUT", "me/push-sounds", account.setPushSounds, { anyState: true }),
   // 214 The home-screen widget's token.
   route("POST", "me/widget-token", widgetToken),
+  // 315 The watch's token.
+  route("POST", "me/watch-token", watchToken),
   // 214 A new order's Live Activity on an iPhone: its push tokens.
   route("PUT", "me/live-activity", setLiveActivity, { anyState: true }),
   // 125 VIP: a call with the account manager.
@@ -103,6 +110,26 @@ export const ROUTES: Route[] = [
   route("PATCH", "apps/:app_id/articles/:article_id", catalog.updateArticle),
   route("GET", "apps/:app_id/listings", catalog.listListings),
   route("PATCH", "apps/:app_id/listings/:listing_id", catalog.updateListing),
+  // 315 The contract with Yallapp: read and signed by the account's owner.
+  route("GET", "contract", contract.getContract),
+  route("POST", "contract/code", contract.sendContractCode),
+  route("POST", "contract/verify", contract.checkContractCode),
+  route("POST", "contract/sign", contract.signContractHere),
+  // 315 The dashboard's pages inside the app, signed in (lib/in-app).
+  route("GET", "apps/:app_id/pages", listOwnerPages),
+  route("POST", "apps/:app_id/pages/open", openOwnerPage),
+  // 315 Everything the app's type holds: cars, hotels, homes, courses…, and what its people send.
+  route("GET", "apps/:app_id/content", content.listCollections),
+  route("POST", "apps/:app_id/content-pictures", uploadPicture),
+  route("GET", "apps/:app_id/content/:collection", content.listItems),
+  route("POST", "apps/:app_id/content/:collection", content.createItem),
+  route("PUT", "apps/:app_id/content/:collection", content.saveSingle),
+  route("GET", "apps/:app_id/content/:collection/form", content.getForm),
+  route("GET", "apps/:app_id/content/:collection/items/:item", content.getItem),
+  route("PUT", "apps/:app_id/content/:collection/items/:item", content.updateItem),
+  route("DELETE", "apps/:app_id/content/:collection/items/:item", content.deleteItem),
+  route("POST", "apps/:app_id/content/:collection/items/:item/move", content.moveItem),
+  route("POST", "apps/:app_id/content/:collection/items/:item/actions/:action", content.actOnItem),
   route("GET", "apps/:app_id/media", library.listMedia),
   route("POST", "apps/:app_id/media/uploads", library.startMediaUpload),
   route("POST", "apps/:app_id/media/uploads/:media_id/resume", library.resumeMediaUpload),
@@ -245,6 +272,8 @@ async function open(deps: OwnerDeps, req: OwnerRequest): Promise<OwnerResult | n
   // 214 The home-screen widget, with its own token.
   if (path === "widget" && req.method === "GET") return widgetBody(deps, req);
   if (path === "widget") throw new OwnerError(405, "method_not_allowed", "The request isn't valid.");
+  // 315 The watch, with its own token too.
+  if (req.path[0] === "watch") return handleWatch(deps, req);
   return null;
 }
 

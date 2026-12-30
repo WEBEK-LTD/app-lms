@@ -74,5 +74,6 @@ export async function handleTradeIn(ctx: HostedContext, req: HostedRequest, user
     createdAt: ctx.now,
     updatedAt: ctx.now,
   });
+  await ctx.onRequest?.({ tradeIn: saved }).catch(() => undefined);
   return { status: 201, body: { id: saved.id, estimate_cents: estimate, estimate: formatCents(estimate, currency, requestLanguage(req.headers?.get("accept-language"))) } };
 }

@@ -49,6 +49,8 @@ export interface OwnerDeps {
   refreshSites?: (appIds: string[]) => void;
   /** 272.8 How the WordPress sites are reached (tests: a fake fetch, or LICENSE_REFRESH_TEST_URL's site). */
   site?: WooSiteDeps["site"];
+  /** 315 The contracts' own emails (lib/contracts/service.ts), with their attachments. */
+  contractMail?: import("../contracts/service").Mail;
   /** 301 Yallapp's own team in Yallapp Business (lib/staff); without it the team is sent to the website. */
   staff?: StaffStore;
   /** 306 The shop's pictures as a printed page draws them (lib/owner/print-pictures.ts); none in tests. */

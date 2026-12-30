@@ -12,13 +12,15 @@ import { adminRoleOf } from "../admin/team";
 import { ipFromHeaders } from "../http";
 import { appState, clientAccountState, type AccountState } from "../license/status";
 import { businessesOf, businessName } from "../team/service";
+import { actingNow } from "./acting";
 import { agencyBusinessFor, agencyRunBy } from "../agencies/access";
 import { OWNER_ACCESS, scopedApps, teamCan, type TeamAccess, type TeamPermission, type TeamRole } from "../team/permissions";
 import { randomToken, sha256Hex } from "../crypto/tokens";
+import { phoneUser } from "../in-app/open";
 import { recordStaffAction } from "../admin/staff-trail";
 import { safeNext } from "../apps/move-link";
 import { platformSetting } from "../settings/platform";
-import { SESSION_TTL_SECONDS, TWO_STEP_TTL_SECONDS, sealSession, sealTwoStep, unsealSession, unsealTwoStep, type TwoStepClaims } from "./session-token";
+import { PHONE_SESSION_TTL_SECONDS, SESSION_TTL_SECONDS, TWO_STEP_TTL_SECONDS, sealSession, sealTwoStep, unsealSession, unsealTwoStep, type SessionPhone, type TwoStepClaims } from "./session-token";
 import { SIGNED_IN_COOKIE } from "./signed-in-cookie";
 import { hasTwoStep } from "./two-step";
 
@@ -41,11 +43,13 @@ export const TWO_STEP_COOKIE = "yallapp_two_step";
  * step: the password, and the authenticator code when they have one
  * (lib/auth/sign-in.ts › afterPassword is the way in).
  */
-export async function startSession(user: Pick<User, "id" | "sessionVersion">, now: Date = new Date()): Promise<void> {
+export async function startSession(user: Pick<User, "id" | "sessionVersion">, now: Date = new Date(), phone?: SessionPhone): Promise<void> {
   const sessionId = randomToken(32);
   const store = await getStore();
-  await store.createUserSession({ idHash: sha256Hex(sessionId), userId: user.id, createdAt: now, expiresAt: new Date(now.getTime() + SESSION_TTL_SECONDS * 1000) });
-  const token = await sealSession({ userId: user.id, sessionVersion: user.sessionVersion, sessionId }, sessionSecret(), now);
+  // 315 Inside Yallapp Business: shorter, and only while the phone is signed in.
+  const seconds = phone ? PHONE_SESSION_TTL_SECONDS : SESSION_TTL_SECONDS;
+  await store.createUserSession({ idHash: sha256Hex(sessionId), userId: user.id, createdAt: now, expiresAt: new Date(now.getTime() + seconds * 1000) });
+  const token = await sealSession({ userId: user.id, sessionVersion: user.sessionVersion, sessionId, ...(phone ? { phone } : {}) }, sessionSecret(), now);
   const jar = await cookies();
   jar.delete(TWO_STEP_COOKIE);
   jar.set(SESSION_COOKIE, token, {
@@ -53,10 +57,10 @@ export async function startSession(user: Pick<User, "id" | "sessionVersion">, no
     secure: secureCookies(),
     sameSite: "lax",
     path: "/",
-    maxAge: SESSION_TTL_SECONDS,
+    maxAge: seconds,
   });
   // The public pages read this one to show "Dashboard" (lib/auth/signed-in-cookie.ts).
-  jar.set(SIGNED_IN_COOKIE, "1", { httpOnly: false, secure: secureCookies(), sameSite: "lax", path: "/", maxAge: SESSION_TTL_SECONDS });
+  jar.set(SIGNED_IN_COOKIE, "1", { httpOnly: false, secure: secureCookies(), sameSite: "lax", path: "/", maxAge: seconds });
 }
 
 /** Signs out of this browser: 70 the session's row is deleted, so a copy of the cookie stops working too. */
@@ -136,15 +140,32 @@ export function isSuperAdmin(user: Pick<User, "email">): boolean {
  * user's session version unchanged (a password change, being removed from a
  * team, "Sign out of all devices").
  */
-export const getCurrentUser = cache(async (): Promise<User | null> => {
+export async function getCurrentUser(): Promise<User | null> {
+  // 315 A phone of Yallapp Business: the person its token signed in (lib/auth/acting.ts).
+  const acting = actingNow();
+  if (acting) return acting.kind === "admin" ? acting.user : actorOf(acting.context);
+  return currentUserOfCookies();
+}
+
+const sessionClaims = cache(async () => {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!token) return null;
-  const claims = await unsealSession(token, sessionSecret());
+  return token ? unsealSession(token, sessionSecret()) : null;
+});
+
+/** 315 The phone of Yallapp Business whose own browser this is, or null: its pages go without the site's menu, and nothing is bought there. */
+export async function sessionPhone(): Promise<SessionPhone | null> {
+  return actingNow() ? null : ((await sessionClaims())?.phone ?? null);
+}
+
+const currentUserOfCookies = cache(async (): Promise<User | null> => {
+  const claims = await sessionClaims();
   if (!claims) return null;
   const store = await getStore();
   const [session, user] = await Promise.all([store.getUserSession(sha256Hex(claims.sessionId)), store.getUserById(claims.userId)]);
   if (!session || session.userId !== claims.userId || session.expiresAt.getTime() <= Date.now()) return null;
   if (!user || user.sessionVersion !== claims.sessionVersion) return null;
+  // 315 The phone signed out, or was signed out from elsewhere: so is its browser.
+  if (claims.phone && (await phoneUser(store, await getStaffStore(), claims.phone.side, claims.phone.id, new Date()))?.id !== user.id) return null;
   return user;
 });
 
@@ -190,14 +211,28 @@ export async function teamTwoStepRequired(): Promise<boolean> {
 }
 
 /** 70 The signed-in person's two-step sign-in is on. Cached for one request. */
-export const currentHasTwoStep = cache(async (): Promise<boolean> => {
+export async function currentHasTwoStep(): Promise<boolean> {
+  if (!actingNow()) return hasTwoStepByCookies();
+  const user = await getCurrentUser();
+  return user ? hasTwoStep(await getStore(), user.id) : false;
+}
+
+const hasTwoStepByCookies = cache(async (): Promise<boolean> => {
   const user = await getCurrentUser();
   return user ? hasTwoStep(await getStore(), user.id) : false;
 });
 
 /** The signed-in user's role in the admin, or null when they aren't on the team. Cached for one request. */
-export const getAdminRole = cache(async (): Promise<AdminRole | null> => {
+export async function getAdminRole(): Promise<AdminRole | null> {
+  const acting = actingNow();
+  if (acting) return acting.kind === "admin" ? acting.role : null;
+  return adminRoleByCookies();
+}
+
+const adminRoleByCookies = cache(async (): Promise<AdminRole | null> => {
   const user = await getCurrentUser();
+  // 315 A phone on its own business's side isn't the team's, whoever holds it.
+  if ((await sessionPhone())?.side === "owner") return null;
   return user ? adminRoleOf(await getStore(), user) : null;
 });
 
@@ -236,7 +271,11 @@ export interface ClientContext {
  * act as them, so they name both accounts and refuse what would act on the
  * wrong one.
  */
-export const getManagedAccount = cache(async (): Promise<{ client: Client; owner: User } | null> => {
+export async function getManagedAccount(): Promise<{ client: Client; owner: User } | null> {
+  return actingNow() ? null : managedAccountByCookies();
+}
+
+const managedAccountByCookies = cache(async (): Promise<{ client: Client; owner: User } | null> => {
   if (!(await getCurrentUser()) || !(await getAdminRole())) return null;
   const managed = (await cookies()).get(MANAGE_COOKIE)?.value;
   if (!managed || !/^[0-9a-f-]{36}$/i.test(managed)) return null;
@@ -254,7 +293,13 @@ export interface BusinessChoice {
   current: boolean;
 }
 
-export const getClientContext = cache(async (): Promise<ClientContext | null> => {
+export async function getClientContext(): Promise<ClientContext | null> {
+  const acting = actingNow();
+  if (acting) return acting.kind === "client" ? acting.context : null;
+  return clientContextByCookies();
+}
+
+const clientContextByCookies = cache(async (): Promise<ClientContext | null> => {
   const current = await getCurrentUser();
   if (!current) return null;
   const store = await getStore();
@@ -399,7 +444,7 @@ export async function teamOutsideClientPath(): Promise<string> {
 /** Where a signed-in user belongs. */
 export async function homeFor(user: User): Promise<string> {
   const store = await getStore();
-  if (await adminRoleOf(store, user)) return "/admin";
+  if ((await sessionPhone())?.side !== "owner" && (await adminRoleOf(store, user))) return "/admin";
   // 92.3 Someone who runs an agency starts on the agency's own dashboard.
   if (await agencyRunBy(store, user)) return "/agency";
   // 60 Their own client and the teams they joined: someone on several picks one first.

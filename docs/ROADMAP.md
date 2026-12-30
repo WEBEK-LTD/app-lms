@@ -6451,3 +6451,61 @@ file are to be asked for, with the team saying yes or no: "دا لحماية
 | [x] | 316.2 The Android upload key and the .ipa (the second apps' too) have no download: the client asks for one with a reason, and the download itself refuses without an approval, on the dashboard and in Yallapp Business's list | `phase316-builds.test.ts`, `phase316-mysql.test.ts`, `starter-flow.spec.ts` |
 | [x] | 316.3 Admin › File requests: who asks, what for, whether the app has a running plan; approve (open for 7 days) or reject with a line for the client, who is emailed (en, ar, tr); an alert to the team, a count in the menu, the audit log | `starter-flow.spec.ts` |
 | [x] | 316.4 The guides, the public pages, the terms (§9) and the contracts' template say the files are given on request | `legal-updates.test.ts` |
+
+## Phase 315: Yallapp Business for every app type, in full
+
+The owner (30 December): check every app type and category in Yallapp
+Business, Studio's too, for data that is missing or cut; every order, course,
+restaurant, booking, home and car shown whole with its link; adding, changing
+and deleting them from the phone; the screen turned sideways on a tablet or an
+iPad; Apple Watch and Wear OS; and for Yallapp's own admins all of the
+settings their role has.
+
+What the check found: hotels, flights, cars, homes, schools and communities
+had no screens at all; products, courses, articles and homes had a title and a
+price, no page of their own, and could not be added or deleted; services,
+teams, timetables, plans, events, campaigns, menus, couriers, vehicle types
+and settings were on the website only.
+
+How it works:
+
+- **One engine, not a screen for each type.** The server describes each kind
+  of entry (its list, its page, its form, its buttons: `lib/owner/content`),
+  and the phone draws it. A new kind needs no new version of the app.
+- **The dashboard's own rules.** Saving, deleting and every button run the
+  dashboard's server actions for the person the token signed in
+  (`lib/auth/acting.ts`), so limits, messages, roles and notifications are the
+  same in both places.
+
+- **The website's pages in the app, signed in.** A page no screen has opens in
+  the app's own browser with a ticket for one device, one page, one minute and
+  one use, sent in a header (`lib/in-app`). Its session ends with the phone's.
+  What is bought from Yallapp (the plan, add-ons, new apps) stays on the
+  website, as the stores ask.
+- **The contract.** The account's owner sees the contract waiting for them, and
+  a subscriber from before contracts gets theirs made. For 7 days from the
+  first time it is shown the app works as always; then it opens only to the
+  contract. A push reminds them in its last two days and as it ends. Their team isn't asked
+  and keeps working. Yallapp's team sees who agreed and who didn't, in the app
+  and in Admin › Contracts.
+- **The watches** have a token of their own that opens the API's `/watch`
+  paths only: the day, the latest 20 orders, one in full, and its next step.
+  Cancelling, refunds and choosing a courier stay on the phone.
+
+| Status | Step | Checks |
+|---|---|---|
+| [x] | 315.1 The engine and its contract; photos from the phone; the car showroom as the first type | `owner-content-showroom.test.ts` |
+| [x] | 315.2 Every other type: shops, restaurants' menus, academies, bookings, gyms, homes, news, events, charities, deliveries, food companies, marketplaces, rides, schools, travel | `owner-content-*.test.ts` |
+| [x] | 315.3 The app: the lists, an entry in full, forms with photos, the buttons; in every app's menu | `phase315_content_test.dart` |
+| [x] | 315.4 What was cut in the screens there are (orders, bookings, events, donations, shipments, rides, food and marketplace orders) | `owner-content-more.test.ts`, `phase315_whole_test.dart` |
+| [x] | 315.5 The settings kept on the website, opened inside the app signed in, by role: the business's and the admin's | `in-app-pages.test.ts`, `phase315_pages_test.dart` |
+| [x] | 315.6 Sideways and on tablets: a side bar and two panes | `phase315_wide_test.dart` |
+| [ ] | 315.7 Apple Watch (`ios/WatchApp`, `ios/WatchWidget`) and Wear OS (`business/wear`). Wear OS is built and tested; the Apple Watch app is compiled only by the Mobile workflow's Mac | `owner-watch.test.ts`, `WatchTest.kt`, Mobile › Yallapp Business iOS compile |
+| [x] | 315.8 The contract in the app: a week, then required; who agreed, for the team | `owner-contract.test.ts`, `phase315_contract_test.dart` |
+| [x] | 315.9 A push for test drives, cars offered, inquiries, rentals, trips, classes and trade-ins, opening the entry itself | `owner-requests-push.test.ts` |
+
+Also fixed on the way: saving a delivery app's settings no longer erases its
+marketplace settings (`lib/delivery/forms.ts`).
+
+Left on the website: removing all the samples at once, CSV and PDF files, and
+the `.plist` of an app's notifications.

@@ -7,8 +7,10 @@ import '../../core/providers.dart';
 import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
+import '../content/more_details.dart';
 
 final eventsScopeProvider = NotifierProvider<_Scope, String>(_Scope.new);
 
@@ -92,18 +94,28 @@ class EventsScreen extends ConsumerWidget {
   }
 }
 
-class _EventCard extends StatelessWidget {
+class _EventCard extends ConsumerWidget {
   const _EventCard({required this.event, required this.canScan});
 
   final EventSummary event;
   final bool canScan;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final total = event.capacity ?? event.issued;
     return Panel(
+      // 315 All of it, with its tickets and who comes.
+      onTap: hasWhole(ref, 'events')
+          ? () async {
+              await openDetail(
+                context,
+                Paths.contentItem('events', '${event.id}'),
+              );
+              if (context.mounted) ref.invalidate(eventsProvider);
+            }
+          : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

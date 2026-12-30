@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireClient } from "@/lib/auth/session";
+import { parseReason } from "@/lib/community/trust/requests";
+import type { FormState } from "@/lib/forms";
 import { tenantAdmin } from "./source";
 
 /** 235 Dashboard › Community: the client moderates its app's own community (requireClient checks they may manage the app's settings). */
@@ -39,11 +41,16 @@ export async function decideReportAction(form: FormData): Promise<void> {
   back("reports", r.status < 300);
 }
 
-export async function memberStatusAction(form: FormData): Promise<void> {
+/** Suspends a member or restores one. 315 The community keeps why, so a reason is asked for beside its field. */
+export async function memberStatusAction(_: FormState, form: FormData): Promise<FormState> {
   const appId = await appOf();
   const status = str(form, "status") === "suspended" ? "suspended" : "active";
-  const r = await tenantAdmin(appId, "PUT", `/admin/members/${encodeURIComponent(str(form, "id"))}/status`, { status, reason: str(form, "reason") || "—" });
-  back("members", r.status < 300);
+  const values = { reason: str(form, "reason") };
+  const reason = parseReason(values);
+  if (!reason.ok) return { errors: { reason: reason.error }, values };
+  const r = await tenantAdmin(appId, "PUT", `/admin/members/${encodeURIComponent(str(form, "id"))}/status`, { status, reason: reason.value });
+  if (r.status >= 300) return { message: "That didn't work. Please try again.", values };
+  back("members", true);
 }
 
 export async function settingsAction(form: FormData): Promise<void> {

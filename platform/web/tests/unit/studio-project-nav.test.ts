@@ -78,7 +78,8 @@ describe("132.1 the Studio project's menu", () => {
     // The account's pages for a new app or another business, and the regular editor (Studio has its own).
     // 106 Studio Market belongs to the account, apart from any project.
     // 238 Yalla LMS & theme belong to the account too, 252 and so do its contracts with Yallapp.
-    const elsewhere = new Set(["app-type", "builder", "businesses", "pages", "studio-market", "yalla", "contracts"]);
+    // 315 Where the pages of the plan go inside Yallapp Business: no menu has it.
+    const elsewhere = new Set(["app-type", "builder", "businesses", "pages", "studio-market", "yalla", "contracts", "on-the-website"]);
     const reached = new Set<string>();
     const apps = [
       ...KINDS.map((k) => project(k.id)),

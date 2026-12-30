@@ -6,9 +6,11 @@ import '../../core/providers.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/contact.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
+import '../content/more_details.dart';
 import '../food/food_sheets.dart';
 import '../studio/status_words.dart';
 import '../studio/rating_card.dart';
@@ -28,6 +30,11 @@ class RideScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    void changed() {
+      ref.invalidate(rideProvider(rideId));
+      detailChanged(context);
+    }
+
     final l10n = context.l10n;
     final c = context.yb;
     final value = ref.watch(rideProvider(rideId));
@@ -43,8 +50,9 @@ class RideScreen extends ConsumerWidget {
                   label: l10n.cancelRide,
                   danger: true,
                   onPressed: () async {
-                    if (await cancelRide(context, ref, r) != null) {
-                      ref.invalidate(rideProvider(rideId));
+                    if (await cancelRide(context, ref, r) != null &&
+                        context.mounted) {
+                      changed();
                     }
                   },
                 ),
@@ -56,8 +64,9 @@ class RideScreen extends ConsumerWidget {
                 child: BigButton(
                   label: l10n.giveToDriver,
                   onPressed: () async {
-                    if (await giveToDriver(context, ref, r) != null) {
-                      ref.invalidate(rideProvider(rideId));
+                    if (await giveToDriver(context, ref, r) != null &&
+                        context.mounted) {
+                      changed();
                     }
                   },
                 ),
@@ -101,38 +110,23 @@ class RideScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      IconLine(
-                        AppIcons.origin,
-                        [
-                          ride.pickup.name,
-                          if (ride.pickup.address != ride.pickup.name)
-                            ride.pickup.address,
-                        ].where((t) => t.isNotEmpty).map(isolate).join(' · '),
+                      // 315 Both ends whole, each with its map and Copy.
+                      PlaceCard(
+                        title: l10n.pickupLabel,
+                        address: ride.pickup.full,
+                        lat: ride.pickup.lat,
+                        lng: ride.pickup.lng,
+                        icon: AppIcons.origin,
                       ),
-                      const SizedBox(height: 8),
-                      IconLine(
-                        AppIcons.location,
-                        [
-                          isolate(ride.dropoff.name),
-                          if (ride.distanceKm != null)
-                            km(context, ride.distanceKm!),
-                        ].join(' · '),
-                      ),
-                      // 132 The pickup on the map.
-                      const SizedBox(height: 10),
-                      ActionPill(
-                        icon: AppIcons.map,
-                        label: l10n.openInMaps,
-                        onPressed: () => openLink(
-                          context,
-                          ref,
-                          mapsUrl(
-                            Theme.of(context).platform,
-                            query: ride.pickup.address,
-                            lat: ride.pickup.lat,
-                            lng: ride.pickup.lng,
-                          ),
-                        ),
+                      const SizedBox(height: 16),
+                      PlaceCard(
+                        title: l10n.dropoffLabel,
+                        address: ride.dropoff.full,
+                        lat: ride.dropoff.lat,
+                        lng: ride.dropoff.lng,
+                        detail: ride.distanceKm == null
+                            ? null
+                            : km(context, ride.distanceKm!),
                       ),
                       Divider(height: 28, color: c.line),
                       // 132 The rider: Call and WhatsApp, their note to the driver.
@@ -143,6 +137,14 @@ class RideScreen extends ConsumerWidget {
                         note: d.notes == null ? null : '“${isolate(d.notes!)}”',
                       ),
                       const SizedBox(height: 12),
+                      if (ride.vehicleType != null)
+                        Text(
+                          isolate(ride.vehicleType!),
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       Text.rich(
                         TextSpan(
                           style: const TextStyle(fontSize: 14),
@@ -226,6 +228,12 @@ class RideScreen extends ConsumerWidget {
                   SectionTitle(l10n.ratingCardTitle),
                   RatingCard(source: 'ride', id: ride.id, rating: d.rating!),
                 ],
+                MoreDetails(
+                  kind: 'more-rides',
+                  id: ride.id,
+                  version: d,
+                  onChanged: changed,
+                ),
               ],
             ),
           );

@@ -1,0 +1,11 @@
+/.gradle
+/build
+/app/build
+/local.properties
+/.kotlin
+gradlew
+gradlew.bat
+/gradle/wrapper/
+key.properties
+*.jks
+*.keystore

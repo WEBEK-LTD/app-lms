@@ -18,7 +18,7 @@ describe.skipIf(!url)("252 contracts on MySQL", () => {
   const fields = { client_company: "Acme", service: "App", service_details: "", price: "$1", period: "1 year", our_duties: "", client_duties: "" };
 
   function contract(clientId: string | null): Contract {
-    return { id: newId(), number: `YC-${newId().slice(0, 6).toUpperCase()}`, clientId, companyName: "Acme", recipientEmail: `owner-${newId()}@acme.test`, lang: "ar", templateId: null, status: "draft", currentVersion: 1, createdBy: "a", createdAt: at, updatedAt: at, cancelledAt: null, accountDeletedAt: null, autoClientId: null, note: null };
+    return { id: newId(), number: `YC-${newId().slice(0, 6).toUpperCase()}`, clientId, companyName: "Acme", recipientEmail: `owner-${newId()}@acme.test`, lang: "ar", templateId: null, status: "draft", currentVersion: 1, createdBy: "a", createdAt: at, updatedAt: at, cancelledAt: null, accountDeletedAt: null, appShownAt: null, autoClientId: null, note: null };
   }
 
   function version(contractId: string, n: number, status: ContractVersion["status"] = "draft"): ContractVersion {

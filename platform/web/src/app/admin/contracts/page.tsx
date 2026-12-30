@@ -3,7 +3,7 @@ import Link from "@/app/admin/link";
 import { retryContractSyncAction, sendToCurrentSubscribersAction } from "@/app/actions/admin-contracts";
 import { Icon } from "@/components/icon";
 import { ConfirmSubmit } from "@/components/studio-market/confirm";
-import { subscribersWithoutContract } from "@/lib/contracts/auto";
+import { CONTRACT_APP_DAYS, contractRows, type ContractRowState } from "@/lib/contracts/in-app";
 import { contractTime } from "@/lib/contracts/pdf";
 import { ReadOnly } from "@/components/read-only";
 import { Badge, btn, formatDate } from "@/components/ui";
@@ -32,13 +32,23 @@ const RETRIED: Record<string, string> = {
 /** 292 What the form starts with until the team saves Yallapp's side of its contracts. */
 const COMPANY_PARTY = { name: LEGAL_COMPANY.name, registration: `Registered in England and Wales, company number ${LEGAL_COMPANY.number}`, address: LEGAL_COMPANY.office };
 
+/** 315 Where each client stands in Yallapp Business. */
+const IN_APP: readonly { id: ContractRowState; label: string; text: string; tone: "danger" | "warn" | "neutral" | "success" }[] = [
+  { id: "late", label: "Late", text: "The week is over: Yallapp Business opens only to the contract.", tone: "danger" },
+  { id: "shown", label: "In their week", text: "They saw it in Yallapp Business and can still use the app.", tone: "warn" },
+  { id: "not_shown", label: "Not seen yet", text: "Sent; they haven't opened Yallapp Business since.", tone: "neutral" },
+  { id: "no_contract", label: "No contract yet", text: "Subscribers from before: theirs is made when they open Yallapp Business.", tone: "neutral" },
+  { id: "signed", label: "Signed", text: "Agreed and signed.", tone: "success" },
+];
+
 const FILTERS = [{ id: "all", label: "All" }, { id: "not_signed", label: "Not signed" }, ...CONTRACT_STATUSES.map((s) => ({ id: s, label: STATUS_LABEL[s] }))] as const;
 
 /**
  * 252 Admin › Contracts: every contract with its status, "Not signed" first
  * to see who hasn't signed; Yallapp's own details (saved in the database);
- * links to a new contract and the templates. A contract not signed blocks
- * nothing: no app, payment or publishing waits for it.
+ * links to a new contract and the templates. A contract not signed holds no
+ * app, payment or publishing: 315 only Yallapp Business waits for it, a week
+ * after it was shown there.
  */
 export default async function ContractsPage({ searchParams }: PageProps<"/admin/contracts">) {
   const { adminRole } = await requireAdmin();
@@ -46,7 +56,9 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
   const filter = typeof query.status === "string" && FILTERS.some((f) => f.id === query.status) ? query.status : "all";
   const store = await getStore();
   const now = new Date();
-  const [all, party, syncs, waitingSubscribers] = await Promise.all([store.listContracts({ limit: 1000 }), yallappParty(store), store.listContractSyncs(), subscribersWithoutContract(store, now)]);
+  const [all, party, syncs, inApp] = await Promise.all([store.listContracts({ limit: 1000 }), yallappParty(store), store.listContractSyncs(), contractRows(store, now)]);
+  const waitingSubscribers = inApp.filter((r) => r.state === "no_contract");
+  const seen = IN_APP.find((s) => s.id === query.app) ?? null;
   // 254 Automatic contracts that failed, with their account, for the team to retry.
   const failures = await Promise.all(
     syncs
@@ -67,7 +79,7 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1.5">
           <AdminTitle>Contracts</AdminTitle>
-          <span className="text-[15px] text-muted">Contracts between Yallapp and its clients: sent by email, confirmed with a code and signed online. A contract not signed blocks nothing.</span>
+          <span className="text-[15px] text-muted">Contracts between Yallapp and its clients: sent by email, confirmed with a code and signed online or in Yallapp Business. A client who hasn&apos;t signed {CONTRACT_APP_DAYS} days after seeing it there can open Yallapp Business only to sign it; their app, its customers and their payments never wait for it.</span>
         </div>
         {manage ? (
           <div className="flex flex-wrap gap-2">
@@ -143,7 +155,7 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
               Automatic contracts
             </h2>
             <p className="m-0 text-[13px] text-muted">
-              An account&apos;s first paid plan makes its contract from its services and sends it; a change to its services makes a new version to sign. Subscribers from before get theirs only when you send them here.
+              An account&apos;s first paid plan makes its contract from its services and sends it; a change to its services makes a new version to sign. Subscribers from before get theirs when they open Yallapp Business, or when you send it here.
             </p>
           </div>
           <form action={sendToCurrentSubscribersAction}>
@@ -157,6 +169,53 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
           </form>
         </section>
       ) : null}
+
+      {/* 315 Who agreed and who didn't, as Yallapp Business sees it. */}
+      <section aria-labelledby="h-app" className="flex flex-col rounded-2xl border border-line bg-white">
+        <div className="flex flex-col gap-3 border-b border-line-soft px-5 py-4">
+          <div className="flex flex-col gap-1">
+            <h2 id="h-app" className="m-0 text-[19px] font-bold">
+              Who signed in Yallapp Business
+            </h2>
+            <p className="m-0 text-[13px] text-muted">{seen ? seen.text : `Each client sees their contract as they open the app, has ${CONTRACT_APP_DAYS} days, and then has to sign it to go on.`}</p>
+          </div>
+          <nav aria-label="Filter by what they did" className={tabsBox}>
+            {IN_APP.map((s) => (
+              <Link key={s.id} href={seen?.id === s.id ? "/admin/contracts" : `/admin/contracts?app=${s.id}`} aria-current={seen?.id === s.id ? "page" : undefined} className={tabClass(seen?.id === s.id)}>
+                {s.label}
+                <span className="opacity-70">{inApp.filter((r) => r.state === s.id).length}</span>
+              </Link>
+            ))}
+          </nav>
+        </div>
+        {inApp.filter((r) => !seen || r.state === seen.id).length === 0 ? (
+          <EmptyRow icon="signature">Nobody here.</EmptyRow>
+        ) : (
+          <ul className="m-0 max-h-[520px] list-none overflow-y-auto p-0" aria-label="Who signed in Yallapp Business">
+            {inApp
+              .filter((r) => !seen || r.state === seen.id)
+              .slice(0, 500)
+              .map((r) => {
+                const state = IN_APP.find((s) => s.id === r.state)!;
+                return (
+                  <li key={r.contractId ?? r.clientId} data-contract-app={r.state} className="border-b border-line-soft last:border-b-0">
+                    <Link href={r.contractId ? `/admin/contracts/${r.contractId}` : `/admin/clients/${r.clientId}`} className="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-5 py-3 text-midnight no-underline hover:bg-ivory hover:text-midnight">
+                      <span className="flex min-w-0 flex-[1_1_260px] flex-col gap-0.5">
+                        <span className="text-[15px] font-bold break-words">{r.name}</span>
+                        <span className="text-[13px] text-muted">
+                          {r.email}
+                          {r.number ? ` · ${r.number}` : ""}
+                        </span>
+                      </span>
+                      <span className="text-[13px] text-muted">{r.signedAt ? `Signed ${formatDate(r.signedAt)}` : r.dueAt ? `Seen ${formatDate(r.shownAt!)}, ${r.state === "late" ? "due" : "until"} ${formatDate(r.dueAt)}` : ""}</span>
+                      <Badge tone={state.tone}>{state.label}</Badge>
+                    </Link>
+                  </li>
+                );
+              })}
+          </ul>
+        )}
+      </section>
 
       <section aria-labelledby="h-contracts" className="flex flex-col rounded-2xl border border-line bg-white">
         <div className="flex flex-col gap-3 border-b border-line-soft px-5 py-4">

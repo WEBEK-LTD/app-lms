@@ -1,4 +1,5 @@
 import { freeTimes, staffFor } from "../../bookings/availability";
+import type { NewRequest } from "../../owner/requests-push";
 import { busyTimes } from "../../bookings/busy";
 import { hasClasses } from "../../bookings/classes";
 import { checkAnswers, intakeFieldsJson } from "../../bookings/intake";
@@ -35,6 +36,8 @@ interface BookingsDeps {
   assetUrl: (assetId: string) => string;
   /** Tells the business about a new appointment (an email); failures don't fail the booking. */
   onBooked?: (appointment: BookingAppointment) => Promise<void>;
+  /** 315 Told of what a customer sent (a push to the business); failures don't fail the request. */
+  onRequest?: (request: NewRequest) => Promise<void>;
   /** 27 The payment page's address, for memberships. */
   platformUrl?: string;
   /** 27 Card payments in the app are in the app's plan (default true); without them no membership is on sale. */
@@ -480,6 +483,7 @@ export class BookingsConnector implements Connector {
       const [status, code, message] = BookingsConnector.CLASS_ERRORS[result.reason];
       return error(status, code, message);
     }
+    await this.deps.onRequest?.({ session: result.session, name: request.user.name, timeZone: this.setup.rules.timezone }).catch(() => undefined);
     return { status: 200, body: this.classJson(result.session, true, request.now) };
   }
 

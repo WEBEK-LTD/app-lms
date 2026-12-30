@@ -77,6 +77,17 @@ class _Home extends ConsumerWidget {
       'publishing': TeamPaths.publishing,
       'calls': TeamPaths.calls,
       'failed_builds': TeamPaths.builds('failed'),
+      // 315 Who signed and who didn't; the rest is the admin's own page,
+      // inside the app.
+      'contracts': TeamPaths.contracts,
+      for (final (key, page) in const [
+        ('deletions', '/admin/account-deletion'),
+        ('deleted_apps', '/admin/deleted-apps'),
+        ('market_reviews', '/admin/market'),
+        ('addon_tasks', '/admin/addons'),
+        ('payouts', '/admin/market/payouts'),
+      ])
+        key: TeamPaths.page(page, waitingItem(context, key).label),
     };
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),

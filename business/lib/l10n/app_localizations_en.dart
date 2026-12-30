@@ -2341,7 +2341,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancelFoodText =>
-      'The customer is told. A card payment is refunded.';
+      'The customer is told. If they paid by card, the refund is yours to make.';
 
   @override
   String get cancelConfirm => 'Cancel it';
@@ -5845,6 +5845,364 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get contractTitle => 'Contract with Yallapp';
+
+  @override
+  String get contractCard => 'Read your contract and agree to it';
+
+  @override
+  String get contractOverdue => 'The week is over';
+
+  @override
+  String get contractWeekText =>
+      'Everything works as usual for a week. After that, the app opens once you agree to the contract.';
+
+  @override
+  String get contractBlockedText =>
+      'Agree to the contract to go on using the app. Your own app and your customers aren\'t affected.';
+
+  @override
+  String get contractLater => 'Later';
+
+  @override
+  String get contractAgree => 'Agree and sign';
+
+  @override
+  String get contractNone => 'No contract yet';
+
+  @override
+  String get contractSigned => 'Signed';
+
+  @override
+  String get contractOpenCopy => 'Open the signed copy';
+
+  @override
+  String contractCodeText(String email) {
+    return 'To confirm it\'s you, a 6-digit code goes to $email.';
+  }
+
+  @override
+  String get contractSendCode => 'Send the code';
+
+  @override
+  String get contractCode => 'The code';
+
+  @override
+  String get contractCodeAgain => 'Send another code';
+
+  @override
+  String get contractConfirm => 'Confirm';
+
+  @override
+  String get contractName => 'Your full name';
+
+  @override
+  String get contractRole => 'Your role in the business';
+
+  @override
+  String get contractRoleHint => 'Like owner or manager.';
+
+  @override
+  String get contractSignature => 'Your signature';
+
+  @override
+  String get contractSignHere => 'Sign here with your finger.';
+
+  @override
+  String get contractRead => 'I have read the contract and agree to it';
+
+  @override
+  String get contractNameMissing => 'Write your full name.';
+
+  @override
+  String get contractRoleMissing => 'Write your role.';
+
+  @override
+  String get contractAgreeMissing => 'Tick this to agree.';
+
+  @override
+  String get contractSignatureMissing => 'Draw your signature.';
+
+  @override
+  String get contractThanks => 'Signed. A copy is on its way to your email.';
+
+  @override
+  String get tmContracts => 'Contracts';
+
+  @override
+  String get tmContractLate => 'Late';
+
+  @override
+  String get tmContractShown => 'In their week';
+
+  @override
+  String get tmContractNotShown => 'Not seen yet';
+
+  @override
+  String get tmContractNone => 'No contract yet';
+
+  @override
+  String get tmContractSigned => 'Agreed';
+
+  @override
+  String tmContractSignedOn(String date) {
+    return 'Signed on $date';
+  }
+
+  @override
+  String tmContractUntil(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get allDetails => 'All details';
+
+  @override
+  String get allSettings => 'All settings';
+
+  @override
+  String get allSettingsText =>
+      'Every page of your dashboard, here in the app.';
+
+  @override
+  String get adminPages => 'The whole admin';
+
+  @override
+  String get adminPagesText =>
+      'Clients, money, content and settings, as your role allows.';
+
+  @override
+  String get viewOnly => 'View only';
+
+  @override
+  String get closePage => 'Close the page';
+
+  @override
+  String get okAction => 'OK';
+
+  @override
+  String get manageText =>
+      'Add, change and delete what your app shows, and its settings.';
+
+  @override
+  String get manageTitle => 'Manage';
+
+  @override
+  String get manageEmpty => 'There is nothing to manage here yet.';
+
+  @override
+  String get manageContent => 'In your app';
+
+  @override
+  String get manageRequests => 'From your customers';
+
+  @override
+  String get addNew => 'Add';
+
+  @override
+  String get changeOrder => 'Change the order';
+
+  @override
+  String get orderDone => 'Done';
+
+  @override
+  String get moveUp => 'Move up';
+
+  @override
+  String get moveDown => 'Move down';
+
+  @override
+  String get chooseFromList => 'Choose one from the list to see it here.';
+
+  @override
+  String get nothingFound => 'Nothing found';
+
+  @override
+  String get nothingYet => 'Nothing here yet';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String deleteEntryTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteEntryText =>
+      'It goes from your app at once and can\'t be brought back.';
+
+  @override
+  String get entryDeleted => 'Deleted';
+
+  @override
+  String get webLink => 'Its link';
+
+  @override
+  String get openLinkAction => 'Open';
+
+  @override
+  String get emailAction => 'Send an email';
+
+  @override
+  String get copyValue => 'Copy';
+
+  @override
+  String get valueCopied => 'Copied';
+
+  @override
+  String photoOf(String n, String total) {
+    return 'Photo $n of $total';
+  }
+
+  @override
+  String get photosStillSending =>
+      'Wait a moment: the photos are still being sent.';
+
+  @override
+  String get photoNotSent => 'A photo wasn\'t sent. Try it again or remove it.';
+
+  @override
+  String get checkFields => 'Check the fields marked in red.';
+
+  @override
+  String get leaveFormTitle => 'Leave without saving?';
+
+  @override
+  String get leaveFormText => 'What you changed here will be lost.';
+
+  @override
+  String get leaveForm => 'Leave';
+
+  @override
+  String get clearValue => 'Clear';
+
+  @override
+  String get placeNotRead =>
+      'There is no location in this. Paste the numbers or a full Google Maps link.';
+
+  @override
+  String get placeHint =>
+      'In your maps app, press and hold the place, copy its numbers (like 30.0444, 31.2357) and paste them here.';
+
+  @override
+  String get openMaps => 'Open the maps app';
+
+  @override
+  String get seeOnMap => 'See it on the map';
+
+  @override
+  String get addRow => 'Add another';
+
+  @override
+  String get removeRow => 'Remove';
+
+  @override
+  String get addPhotos => 'Add photos';
+
+  @override
+  String get removePhoto => 'Remove the photo';
+
+  @override
+  String get mainPhoto => 'Main photo';
+
+  @override
+  String get makeMainPhoto => 'Make it the main photo';
+
+  @override
+  String get moreNotLoaded => 'The other details didn\'t load. Try again';
+
+  @override
+  String get waybillField => 'Waybill (number or link)';
+
+  @override
+  String get openWaybill => 'Open the waybill';
+
+  @override
+  String waybillLine(String waybill) {
+    return 'Waybill: $waybill';
+  }
+
+  @override
+  String get paymentOverdue => 'Not paid for more than a day';
+
+  @override
+  String refundOutsideText(String method) {
+    return 'Paid outside the app ($method). Give the money back yourself, then note it here.';
+  }
+
+  @override
+  String refundThrough(String provider) {
+    return 'Send it back through $provider';
+  }
+
+  @override
+  String refundInPanel(String provider) {
+    return 'I already refunded it in $provider';
+  }
+
+  @override
+  String get whyOptional => 'Why (optional)';
+
+  @override
+  String get whyCustomerSees => 'The customer sees it.';
+
+  @override
+  String get openCourierJob => 'The courier\'s delivery';
+
+  @override
+  String get shipOnTheWay => 'On the way';
+
+  @override
+  String get shipBackToWaiting => 'Back to waiting';
+
+  @override
+  String get deliveredByApp => 'Delivered by your couriers';
+
+  @override
+  String get deliveredByPlace => 'Delivered by the place itself';
+
+  @override
+  String get decisionTitle => 'The decision';
+
+  @override
+  String get whoPaysForIt => 'Who pays for it';
+
+  @override
+  String get thePlace => 'The place';
+
+  @override
+  String get shareWithPlace => 'Show the place your note';
+
+  @override
+  String get openTheOrder => 'Open the order';
+
+  @override
+  String freezesBetween(String from, String back) {
+    return 'Freezes on $from, back on $back';
+  }
+
+  @override
+  String memberFrom(String date) {
+    return 'from $date';
+  }
+
+  @override
+  String get schoolAnswer => 'Your answer';
+
+  @override
+  String get reportPeriod => 'Period';
+
+  @override
+  String get refuseNeedsNote => 'Write why you refuse it.';
+
+  @override
+  String get noteNeededRefuse => 'Needed only when you refuse';
+
+  @override
+  String get roleTeacher => 'Teacher';
+
+  @override
   String minutesAgo(int count) {
     return '$count min ago';
   }
@@ -6502,6 +6860,17 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Seen $count times',
       one: 'Seen once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysInAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
     );
     return '$_temp0';
   }

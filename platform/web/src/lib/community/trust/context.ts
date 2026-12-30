@@ -9,6 +9,7 @@ import { YALLAPP_TENANT, type CommunityMember } from "../types";
 import { linkedApps, yallappAccountName } from "../yallapp";
 import type { ContentInfo, LinkedAccount, TrustDeps, TrustMember } from "./service";
 import type { ContentKind, TrustStore } from "./store";
+import { isManagement } from "./management";
 import { connectContentInfo, isConnectKind, setConnectStatus } from "../connect/content";
 
 /**
@@ -85,6 +86,8 @@ export function trustDepsOf(ctx: Pick<CommunityContext, "deps" | "store" | "now"
   const filesOf = () => files ?? blobFiles();
   const secret = async () => options.secret ?? ctx.deps.fileSecret ?? (await import("../../env")).signingSecret();
   const member = async (id: string) => {
+    // 315 The app itself, acting from its client's dashboard: no member of the store.
+    if (ctx.req?.tenantAdmin === true && ctx.member?.id === id && isManagement(ctx.store.tenant, id)) return trustMemberOf(ctx.member);
     const m = await base.getMember(id);
     return m ? trustMemberOf(m) : null;
   };

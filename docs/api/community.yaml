@@ -1291,7 +1291,7 @@ paths:
     get:
       tags: [Admin]
       summary: Find members
-      parameters: [{ name: q, in: query, schema: { type: string } }, { name: badge, in: query, schema: { $ref: "#/components/schemas/BadgeKind" } }, { $ref: "#/components/parameters/Cursor" }, { $ref: "#/components/parameters/Limit" }]
+      parameters: [{ name: q, in: query, schema: { type: string } }, { name: status, in: query, description: "315 The active members, or the suspended ones (to restore them).", schema: { type: string, enum: [active, suspended], default: active } }, { name: badge, in: query, schema: { $ref: "#/components/schemas/BadgeKind" } }, { $ref: "#/components/parameters/Cursor" }, { $ref: "#/components/parameters/Limit" }]
       responses:
         "200": { $ref: "#/components/responses/MemberPage" }
         "403": { $ref: "#/components/responses/Forbidden" }

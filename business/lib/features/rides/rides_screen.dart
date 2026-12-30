@@ -8,6 +8,7 @@ import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/paged_list.dart';
 import '../../core/widgets/states.dart';
@@ -169,7 +170,7 @@ class RideCard extends ConsumerWidget {
     final driver = r.driver;
     return Box(
       onTap: () async {
-        await context.push(Paths.ride(r.id));
+        await openDetail(context, Paths.ride(r.id));
         onChanged();
       },
       child: Column(
@@ -296,18 +297,21 @@ Future<RideDetail?> cancelRide(
   Ride ride,
 ) async {
   final l10n = context.l10n;
-  final ok = await confirm(
+  final why = await askWhy(
     context,
     title: l10n.cancelTitle(ride.reference),
     text: l10n.cancelRideText,
     action: l10n.cancelRide,
-    destructive: true,
   );
-  if (!ok || !context.mounted) return null;
+  if (why == null || !context.mounted) return null;
   try {
     final after = await ref
         .read(apiProvider)
-        .cancelRide(ref.read(appIdProvider), ride.id);
+        .cancelRide(
+          ref.read(appIdProvider),
+          ride.id,
+          note: why.isEmpty ? null : why,
+        );
     if (context.mounted) {
       showMessage(context, l10n.rideCancelled(ride.reference));
     }

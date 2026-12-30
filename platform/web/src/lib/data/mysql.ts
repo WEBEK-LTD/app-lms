@@ -10327,7 +10327,7 @@ export class MysqlStore implements DataStore {
     );
   }
 
-  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note">>): Promise<void> {
+  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note" | "appShownAt">>): Promise<void> {
     if (!Object.keys(patch).length) return;
     const c = schema.contracts;
     await this.run((db) => db.update(c).set(patch).where(eq(c.id, id)));
@@ -10384,7 +10384,7 @@ export class MysqlStore implements DataStore {
           .where(and(eq(v.id, signature.versionId), inArray(v.status, ["sent", "opened"])));
         if (result.affectedRows !== 1) return false;
         await tx.insert(schema.contractSignatures).values(signature);
-        await tx.update(schema.contracts).set({ status: contractStatus, updatedAt: signature.signedAt }).where(eq(schema.contracts.id, signature.contractId));
+        await tx.update(schema.contracts).set({ status: contractStatus, updatedAt: signature.signedAt, appShownAt: null }).where(eq(schema.contracts.id, signature.contractId));
         return true;
       }),
     );

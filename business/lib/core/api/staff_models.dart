@@ -1143,3 +1143,41 @@ class OutgoingMail {
   final String text;
   final List<OutgoingFile> files;
 }
+
+/// 315 A client's contract as the team follows it: late (the app opens only
+/// to it), shown (in their week), not_shown, no_contract (made when they open
+/// the app) or signed.
+class StaffContract {
+  const StaffContract({
+    required this.state,
+    required this.name,
+    required this.email,
+    this.clientId,
+    this.contractId,
+    this.number,
+    this.dueAt,
+    this.signedAt,
+  });
+
+  factory StaffContract.fromJson(Json json) => StaffContract(
+    state: str(json, 'state'),
+    name: str(json, 'name'),
+    email: str(json, 'email'),
+    clientId: optStr(json, 'client_id'),
+    contractId: optStr(json, 'contract_id'),
+    number: optStr(json, 'number'),
+    dueAt: optDate(json, 'due_at'),
+    signedAt: optDate(json, 'signed_at'),
+  );
+
+  static const states = ['late', 'shown', 'not_shown', 'no_contract', 'signed'];
+
+  final String state;
+  final String name;
+  final String email;
+  final String? clientId;
+  final String? contractId;
+  final String? number;
+  final DateTime? dueAt;
+  final DateTime? signedAt;
+}

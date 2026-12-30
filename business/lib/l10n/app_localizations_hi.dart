@@ -2335,7 +2335,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get cancelFoodText =>
-      'ग्राहक को बताया जाएगा। कार्ड पेमेंट रिफ़ंड होगा।';
+      'ग्राहक को बताया जाता है। अगर उसने कार्ड से भुगतान किया, तो पैसे आपको लौटाने हैं।';
 
   @override
   String get cancelConfirm => 'रद्द करें';
@@ -5836,6 +5836,364 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get contractTitle => 'Yallapp के साथ अनुबंध';
+
+  @override
+  String get contractCard => 'अपना अनुबंध पढ़ें और सहमति दें';
+
+  @override
+  String get contractOverdue => 'एक सप्ताह पूरा हो गया';
+
+  @override
+  String get contractWeekText =>
+      'एक सप्ताह तक सब कुछ सामान्य चलेगा। उसके बाद अनुबंध पर सहमति देने पर ऐप खुलेगा।';
+
+  @override
+  String get contractBlockedText =>
+      'ऐप का उपयोग जारी रखने के लिए अनुबंध पर सहमति दें। आपके अपने ऐप और ग्राहकों पर कोई असर नहीं है।';
+
+  @override
+  String get contractLater => 'बाद में';
+
+  @override
+  String get contractAgree => 'सहमति दें और हस्ताक्षर करें';
+
+  @override
+  String get contractNone => 'अभी कोई अनुबंध नहीं';
+
+  @override
+  String get contractSigned => 'हस्ताक्षरित';
+
+  @override
+  String get contractOpenCopy => 'हस्ताक्षरित प्रति खोलें';
+
+  @override
+  String contractCodeText(String email) {
+    return 'पुष्टि के लिए $email पर 6 अंकों का कोड भेजा जाएगा।';
+  }
+
+  @override
+  String get contractSendCode => 'कोड भेजें';
+
+  @override
+  String get contractCode => 'कोड';
+
+  @override
+  String get contractCodeAgain => 'दूसरा कोड भेजें';
+
+  @override
+  String get contractConfirm => 'पुष्टि करें';
+
+  @override
+  String get contractName => 'आपका पूरा नाम';
+
+  @override
+  String get contractRole => 'व्यवसाय में आपकी भूमिका';
+
+  @override
+  String get contractRoleHint => 'जैसे मालिक या प्रबंधक।';
+
+  @override
+  String get contractSignature => 'आपके हस्ताक्षर';
+
+  @override
+  String get contractSignHere => 'यहाँ उँगली से हस्ताक्षर करें।';
+
+  @override
+  String get contractRead => 'मैंने अनुबंध पढ़ा है और मैं सहमत हूँ';
+
+  @override
+  String get contractNameMissing => 'अपना पूरा नाम लिखें।';
+
+  @override
+  String get contractRoleMissing => 'अपनी भूमिका लिखें।';
+
+  @override
+  String get contractAgreeMissing => 'सहमति के लिए इसे चुनें।';
+
+  @override
+  String get contractSignatureMissing => 'अपने हस्ताक्षर बनाएँ।';
+
+  @override
+  String get contractThanks =>
+      'हस्ताक्षर हो गए। एक प्रति आपके ईमेल पर आ रही है।';
+
+  @override
+  String get tmContracts => 'अनुबंध';
+
+  @override
+  String get tmContractLate => 'देरी';
+
+  @override
+  String get tmContractShown => 'सप्ताह के भीतर';
+
+  @override
+  String get tmContractNotShown => 'अभी नहीं देखा';
+
+  @override
+  String get tmContractNone => 'अनुबंध नहीं';
+
+  @override
+  String get tmContractSigned => 'सहमत';
+
+  @override
+  String tmContractSignedOn(String date) {
+    return '$date को हस्ताक्षर';
+  }
+
+  @override
+  String tmContractUntil(String date) {
+    return 'अंतिम तिथि $date';
+  }
+
+  @override
+  String get allDetails => 'सभी विवरण';
+
+  @override
+  String get allSettings => 'सभी सेटिंग';
+
+  @override
+  String get allSettingsText => 'आपके डैशबोर्ड के सभी पेज, यहीं ऐप में।';
+
+  @override
+  String get adminPages => 'पूरा एडमिन';
+
+  @override
+  String get adminPagesText =>
+      'ग्राहक, पैसा, सामग्री और सेटिंग, आपकी भूमिका के अनुसार।';
+
+  @override
+  String get viewOnly => 'केवल देखना';
+
+  @override
+  String get closePage => 'पेज बंद करें';
+
+  @override
+  String get okAction => 'ठीक है';
+
+  @override
+  String get manageText =>
+      'ऐप की सामग्री जोड़ें, बदलें, हटाएँ और उसकी सेटिंग करें।';
+
+  @override
+  String get manageTitle => 'प्रबंधन';
+
+  @override
+  String get manageEmpty => 'यहाँ प्रबंधित करने के लिए अभी कुछ नहीं है।';
+
+  @override
+  String get manageContent => 'आपके ऐप में';
+
+  @override
+  String get manageRequests => 'आपके ग्राहकों से';
+
+  @override
+  String get addNew => 'जोड़ें';
+
+  @override
+  String get changeOrder => 'क्रम बदलें';
+
+  @override
+  String get orderDone => 'हो गया';
+
+  @override
+  String get moveUp => 'ऊपर ले जाएँ';
+
+  @override
+  String get moveDown => 'नीचे ले जाएँ';
+
+  @override
+  String get chooseFromList => 'यहाँ देखने के लिए सूची से चुनें।';
+
+  @override
+  String get nothingFound => 'कुछ नहीं मिला';
+
+  @override
+  String get nothingYet => 'अभी यहाँ कुछ नहीं है';
+
+  @override
+  String get filterAll => 'सभी';
+
+  @override
+  String deleteEntryTitle(String name) {
+    return '$name हटाएँ?';
+  }
+
+  @override
+  String get deleteEntryText =>
+      'यह तुरंत आपके ऐप से हट जाएगा और वापस नहीं लाया जा सकता।';
+
+  @override
+  String get entryDeleted => 'हटाया गया';
+
+  @override
+  String get webLink => 'इसका लिंक';
+
+  @override
+  String get openLinkAction => 'खोलें';
+
+  @override
+  String get emailAction => 'ईमेल भेजें';
+
+  @override
+  String get copyValue => 'कॉपी करें';
+
+  @override
+  String get valueCopied => 'कॉपी हो गया';
+
+  @override
+  String photoOf(String n, String total) {
+    return 'फ़ोटो $n / $total';
+  }
+
+  @override
+  String get photosStillSending => 'एक पल रुकें: फ़ोटो अभी भेजी जा रही हैं।';
+
+  @override
+  String get photoNotSent =>
+      'एक फ़ोटो नहीं भेजी गई। फिर कोशिश करें या उसे हटाएँ।';
+
+  @override
+  String get checkFields => 'लाल रंग वाले फ़ील्ड देखें।';
+
+  @override
+  String get leaveFormTitle => 'बिना सहेजे बाहर जाएँ?';
+
+  @override
+  String get leaveFormText => 'यहाँ किए गए बदलाव खो जाएँगे।';
+
+  @override
+  String get leaveForm => 'बाहर जाएँ';
+
+  @override
+  String get clearValue => 'मिटाएँ';
+
+  @override
+  String get placeNotRead =>
+      'इसमें कोई स्थान नहीं है। अंक या पूरा Google Maps लिंक चिपकाएँ।';
+
+  @override
+  String get placeHint =>
+      'मैप ऐप में जगह को दबाकर रखें, उसके अंक (जैसे 30.0444, 31.2357) कॉपी करें और यहाँ चिपकाएँ।';
+
+  @override
+  String get openMaps => 'मैप ऐप खोलें';
+
+  @override
+  String get seeOnMap => 'मैप पर देखें';
+
+  @override
+  String get addRow => 'एक और जोड़ें';
+
+  @override
+  String get removeRow => 'हटाएँ';
+
+  @override
+  String get addPhotos => 'फ़ोटो जोड़ें';
+
+  @override
+  String get removePhoto => 'फ़ोटो हटाएँ';
+
+  @override
+  String get mainPhoto => 'मुख्य फ़ोटो';
+
+  @override
+  String get makeMainPhoto => 'मुख्य फ़ोटो बनाएँ';
+
+  @override
+  String get moreNotLoaded => 'बाकी जानकारी लोड नहीं हुई। फिर से कोशिश करें';
+
+  @override
+  String get waybillField => 'वेबिल (नंबर या लिंक)';
+
+  @override
+  String get openWaybill => 'वेबिल खोलें';
+
+  @override
+  String waybillLine(String waybill) {
+    return 'वेबिल: $waybill';
+  }
+
+  @override
+  String get paymentOverdue => 'एक दिन से ज़्यादा से भुगतान नहीं हुआ';
+
+  @override
+  String refundOutsideText(String method) {
+    return 'ऐप के बाहर भुगतान हुआ ($method)। पैसे खुद लौटाएँ, फिर यहाँ दर्ज करें।';
+  }
+
+  @override
+  String refundThrough(String provider) {
+    return '$provider के ज़रिए लौटाएँ';
+  }
+
+  @override
+  String refundInPanel(String provider) {
+    return 'मैंने इसे $provider में पहले ही लौटा दिया';
+  }
+
+  @override
+  String get whyOptional => 'कारण (वैकल्पिक)';
+
+  @override
+  String get whyCustomerSees => 'ग्राहक को यह दिखता है।';
+
+  @override
+  String get openCourierJob => 'कूरियर की डिलीवरी';
+
+  @override
+  String get shipOnTheWay => 'रास्ते में';
+
+  @override
+  String get shipBackToWaiting => 'वापस प्रतीक्षा में';
+
+  @override
+  String get deliveredByApp => 'आपके कूरियर पहुँचाते हैं';
+
+  @override
+  String get deliveredByPlace => 'दुकान खुद पहुँचाती है';
+
+  @override
+  String get decisionTitle => 'फ़ैसला';
+
+  @override
+  String get whoPaysForIt => 'इसका खर्च कौन उठाएगा';
+
+  @override
+  String get thePlace => 'दुकान';
+
+  @override
+  String get shareWithPlace => 'दुकान को अपना नोट दिखाएँ';
+
+  @override
+  String get openTheOrder => 'ऑर्डर खोलें';
+
+  @override
+  String freezesBetween(String from, String back) {
+    return '$from से रुकेगी, $back को वापस';
+  }
+
+  @override
+  String memberFrom(String date) {
+    return '$date से';
+  }
+
+  @override
+  String get schoolAnswer => 'आपका जवाब';
+
+  @override
+  String get reportPeriod => 'अवधि';
+
+  @override
+  String get refuseNeedsNote => 'लिखें कि आप क्यों मना कर रहे हैं।';
+
+  @override
+  String get noteNeededRefuse => 'केवल मना करने पर ज़रूरी';
+
+  @override
+  String get roleTeacher => 'शिक्षक';
+
+  @override
   String minutesAgo(int count) {
     return '$count मिनट पहले';
   }
@@ -6493,6 +6851,16 @@ class AppLocalizationsHi extends AppLocalizations {
       locale: localeName,
       other: '$count बार देखा गया',
       one: '$count बार देखा गया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysInAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन',
     );
     return '$_temp0';
   }

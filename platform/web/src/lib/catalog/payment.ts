@@ -8,6 +8,7 @@ import { announceOrder } from "../food/flow";
 import { payFoodOrder } from "../food/payment";
 import { payClubMembership, payMarketOrder } from "../market/flow";
 import { pushNewMarketOrder } from "../owner/push";
+import { pushRental, pushTrip } from "../owner/requests-push";
 import { pushOwnerSafely } from "../owner/push-env";
 import { payFee } from "../school/fees";
 import { tellFeePaid } from "../school/flow";
@@ -539,10 +540,17 @@ export async function deliverPaidOrder(store: DataStore, app: App, order: Catalo
   if (ride) await settleFee({ store, app, now }, ride);
   // 126 A travel booking paid online is confirmed, and the traveller told.
   const trip = await payTravelBooking(store, app, order, now);
-  if (trip?.status === "confirmed") await tellTraveller(store, app, trip, "confirmed", now);
+  if (trip?.status === "confirmed") {
+    await tellTraveller(store, app, trip, "confirmed", now);
+    // 315 And its company's phones.
+    await pushTrip(store, app, trip);
+  }
   // 260 A showroom rental paid online is confirmed, and the customer told.
   const rental = await payShowroomRental(store, app, order, now);
-  if (rental?.status === "confirmed") await tellShowroom(store, app, { rental }, "rental_confirmed", rental.reference, "", now);
+  if (rental?.status === "confirmed") {
+    await tellShowroom(store, app, { rental }, "rental_confirmed", rental.reference, "", now);
+    await pushRental(store, app, rental);
+  }
   // 105.4 A school fee is paid, with its receipt, and the family is told.
   const fee = await payFee(store, app, order, now);
   if (fee) await tellFeePaid({ store, app, now }, fee).catch(() => undefined);

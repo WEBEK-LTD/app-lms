@@ -66,6 +66,7 @@ class MainActivity : FlutterFragmentActivity() {
                 when (call.method) {
                     "configure" -> {
                         WidgetData.configure(this, call.argument<String>("api"), call.argument<String>("token"), call.argument<String>("lang"))
+                        WatchLink.configure(this, call.argument<String>("api"), call.argument<String>("watch"), call.argument<String>("lang"))
                         result.success(null)
                     }
                     "refresh" -> {

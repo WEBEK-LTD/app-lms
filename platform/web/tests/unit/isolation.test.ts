@@ -2,7 +2,14 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
+
+// 315 The content of an app is changed by the dashboard's own actions: their store is the test's.
+const world = vi.hoisted(() => ({ store: null as unknown as MemoryStore }));
+vi.mock("@/lib/data", async (real) => ({ ...(await real<object>()), getStore: async () => world.store }));
+vi.mock("next/cache", () => ({ revalidatePath: vi.fn(), revalidateTag: vi.fn(), updateTag: vi.fn(), unstable_cache: (run: unknown) => run }));
+vi.mock("next/server", async (real) => ({ ...(await real<object>()), after: () => undefined }));
+
 import { activateClient } from "@/lib/admin/clients";
 import { registerClient } from "@/lib/auth/accounts";
 import { hashPassword } from "@/lib/auth/password";
@@ -16,6 +23,7 @@ import { encodeJwt } from "@/lib/hosted/jwt";
 import { scheduleAppNotification } from "@/lib/hosted/scheduled-notifications";
 import { handleHosted } from "@/lib/hosted/service";
 import type { OwnerDeps } from "@/lib/owner/http";
+import { COLLECTIONS } from "@/lib/owner/content/collections";
 import { handleOwner, ROUTES } from "@/lib/owner/service";
 import { inviteMember } from "@/lib/team/service";
 import { PLAN_INFO } from "@/lib/plans";
@@ -152,6 +160,7 @@ function rowsOf(store: MemoryStore, ids: string[]): string {
 
 describe("79.3 one client never reaches another's data through the Owner API", () => {
   const store = new MemoryStore();
+  world.store = store;
   let mine: Kinds;
   let theirs: Kinds;
   let them: { user: User; client: Client };
@@ -852,6 +861,10 @@ describe("79.3 one client never reaches another's data through the Owner API", (
       // 132 Their food order's rating, for the reply under it.
       source: "food",
       rating_id: String(foodOrder.id),
+      // 315 An order of theirs through the content of an app; every collection is tried below.
+      collection: "more-orders",
+      item: ids.order_id!,
+      action: "refund",
     });
     theirCustomerIds = [customerDevice, conversation.id];
   });
@@ -885,6 +898,34 @@ describe("79.3 one client never reaches another's data through the Owner API", (
     expect(tried).toBeGreaterThan(60);
     expect(rowsOf(store, theirIds)).toBe(before);
   });
+
+  it("315 no entry of an app's content is the other client's, in any collection", async () => {
+    const token = await signIn("mine@isolation.test");
+    const theirIds = [them.client.id, them.user.id, ...Object.values(theirs).map((a) => a.id)];
+    const before = rowsOf(store, theirIds);
+    const items = [...new Set(Object.values(ids))].filter((id) => /^[\w-]{1,40}$/.test(id));
+    const seen = new Set<string>();
+    const answered = new Set<string>();
+    for (const app of Object.values(mine)) {
+      for (const c of COLLECTIONS.filter((x) => !x.single && x.has(app))) {
+        seen.add(c.id);
+        const at = ["apps", app.id, "content", c.id];
+        for (const item of items) {
+          const tries: [string, string[]][] = [["GET", [...at, "items", item]], ["PUT", [...at, "items", item]], ["DELETE", [...at, "items", item]], ["POST", [...at, "items", item, "move"]], ...Object.keys(c.acts ?? {}).map((a): [string, string[]] => ["POST", [...at, "items", item, "actions", a]])];
+          for (const [method, path] of tries) {
+            const result = await call(method, path, token, { values: { status: "cancelled", reason: "other", note: "x" }, rows: {}, pictures: {}, to: "up" });
+            const where = `${method} /${path.slice(3).join("/")} (${app.appType})`;
+            expect(JSON.stringify(result.body ?? null), where).not.toContain(MARK);
+            if (result.status < 400) answered.add(c.id);
+          }
+        }
+      }
+    }
+    // The ready messages of a gift card are the platform's, the same for everyone.
+    expect([...answered]).toEqual(["card-messages"]);
+    expect(seen.size).toBeGreaterThan(50);
+    expect(rowsOf(store, theirIds)).toBe(before);
+  }, 120_000);
 
   // The hosted API
 

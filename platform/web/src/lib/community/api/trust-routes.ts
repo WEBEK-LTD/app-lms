@@ -185,6 +185,9 @@ async function idProof(ctx: CommunityContext): Promise<CommunityResult> {
 
 async function searchMembers(ctx: CommunityContext): Promise<CommunityResult> {
   const { offset, limit } = pageOf(ctx.query);
+  // 315 Active members, or the suspended ones (to restore them).
+  const status = ctx.query.get("status") ?? "active";
+  if (status !== "active" && status !== "suspended") fail(400, "invalid_request", { status: "trust.field.status" });
   const badge = ctx.query.get("badge");
   if (badge !== null && badge !== "gold" && badge !== "green" && badge !== "blue") fail(400, "invalid_request", { badge: "trust.field.badge" });
   const q = (ctx.query.get("q") ?? "").trim();
@@ -193,7 +196,7 @@ async function searchMembers(ctx: CommunityContext): Promise<CommunityResult> {
   let scan = offset;
   const chunk = 50;
   for (let round = 0; round < 20 && found.length <= limit; round++) {
-    const members = await ctx.store.base.searchMembers(q, badge ? scan : offset, badge ? chunk : limit + 1);
+    const members = await ctx.store.base.searchMembers(q, badge ? scan : offset, badge ? chunk : limit + 1, status as "active" | "suspended");
     if (!badge) {
       found.push(...members.map((m) => m.id));
       break;
@@ -317,24 +320,24 @@ export const TRUST_ROUTES: CommunityRoute[] = [
   { method: "POST", path: "/notifications/read", handler: markRead },
   { method: "GET", path: "/notifications/settings", handler: getNotificationSettings },
   { method: "PUT", path: "/notifications/settings", handler: putNotificationSettings },
-  { method: "GET", path: "/admin/verification-requests", handler: staff("admin", listVerificationRequests) },
-  { method: "POST", path: "/admin/verification-requests/:request_id", handler: staff("admin", decideVerificationRequest) },
-  { method: "GET", path: "/admin/verification-requests/:request_id/id-proof", handler: staff("admin", idProof) },
-  { method: "GET", path: "/admin/members", handler: staff("admin", searchMembers) },
-  { method: "GET", path: "/admin/members/:member/badges", handler: staff("admin", memberBadgesAdmin) },
-  { method: "POST", path: "/admin/members/:member/badges", handler: staff("admin", grantBadge) },
-  { method: "DELETE", path: "/admin/members/:member/badges/:badge", handler: staff("admin", revokeBadge) },
-  { method: "PUT", path: "/admin/members/:member/status", handler: staff("admin", memberStatus) },
-  { method: "GET", path: "/admin/moderators", handler: staff("admin", listModerators) },
-  { method: "PUT", path: "/admin/moderators/:member", handler: staff("admin", grantModerator) },
-  { method: "DELETE", path: "/admin/moderators/:member", handler: staff("admin", revokeModerator) },
-  { method: "GET", path: "/admin/audit-log", handler: staff("admin", auditLog) },
-  { method: "GET", path: "/admin/settings", handler: staff("admin", getSettings) },
-  { method: "PUT", path: "/admin/settings", handler: staff("admin", putSettings) },
-  { method: "GET", path: "/admin/moderation", handler: staff("moderator", moderationQueue) },
-  { method: "POST", path: "/admin/moderation/:item_id", handler: staff("moderator", decideModeration) },
-  { method: "GET", path: "/admin/reports", handler: staff("moderator", listReports) },
-  { method: "POST", path: "/admin/reports/:report_id", handler: staff("moderator", resolveReport) },
+  { method: "GET", path: "/admin/verification-requests", auth: "admin", handler: staff("admin", listVerificationRequests) },
+  { method: "POST", path: "/admin/verification-requests/:request_id", auth: "admin", handler: staff("admin", decideVerificationRequest) },
+  { method: "GET", path: "/admin/verification-requests/:request_id/id-proof", auth: "admin", handler: staff("admin", idProof) },
+  { method: "GET", path: "/admin/members", auth: "admin", handler: staff("admin", searchMembers) },
+  { method: "GET", path: "/admin/members/:member/badges", auth: "admin", handler: staff("admin", memberBadgesAdmin) },
+  { method: "POST", path: "/admin/members/:member/badges", auth: "admin", handler: staff("admin", grantBadge) },
+  { method: "DELETE", path: "/admin/members/:member/badges/:badge", auth: "admin", handler: staff("admin", revokeBadge) },
+  { method: "PUT", path: "/admin/members/:member/status", auth: "admin", handler: staff("admin", memberStatus) },
+  { method: "GET", path: "/admin/moderators", auth: "admin", handler: staff("admin", listModerators) },
+  { method: "PUT", path: "/admin/moderators/:member", auth: "admin", handler: staff("admin", grantModerator) },
+  { method: "DELETE", path: "/admin/moderators/:member", auth: "admin", handler: staff("admin", revokeModerator) },
+  { method: "GET", path: "/admin/audit-log", auth: "admin", handler: staff("admin", auditLog) },
+  { method: "GET", path: "/admin/settings", auth: "admin", handler: staff("admin", getSettings) },
+  { method: "PUT", path: "/admin/settings", auth: "admin", handler: staff("admin", putSettings) },
+  { method: "GET", path: "/admin/moderation", auth: "moderator", handler: staff("moderator", moderationQueue) },
+  { method: "POST", path: "/admin/moderation/:item_id", auth: "moderator", handler: staff("moderator", decideModeration) },
+  { method: "GET", path: "/admin/reports", auth: "moderator", handler: staff("moderator", listReports) },
+  { method: "POST", path: "/admin/reports/:report_id", auth: "moderator", handler: staff("moderator", resolveReport) },
 ];
 
 /** The badge's label in the reader's language (for area F's pages). */

@@ -52,7 +52,7 @@ S = [
 ("rejectOrder", "Reject order", "رفض الطلب", "Siparişi reddet"),
 ("cancelFoodOrder", "Cancel order…", "إلغاء الطلب…", "Siparişi iptal et…"),
 ("cancelTitle", "Cancel {reference}?", "إلغاء {reference}؟", "{reference} iptal edilsin mi?"),
-("cancelFoodText", "The customer is told. A card payment is refunded.", "سيُبلَّغ العميل، ويُسترد المبلغ المدفوع بالبطاقة.", "Müşteriye bildirilir. Kartla yapılan ödeme iade edilir."),
+("cancelFoodText", "The customer is told. If they paid by card, the refund is yours to make.", "يُبلَّغ العميل. إذا دفع بالبطاقة فإعادة المبلغ عليك.", "Müşteriye bildirilir. Kartla ödediyse iadeyi siz yaparsınız."),
 ("cancelConfirm", "Cancel it", "إلغاؤه", "İptal et"),
 ("keepIt", "Keep it", "إبقاؤه", "Kalsın"),
 ("foodAccepted", "{reference} accepted · ready in {minutes}", "قُبل {reference} · جاهز خلال {minutes}", "{reference} kabul edildi · {minutes} içinde hazır"),

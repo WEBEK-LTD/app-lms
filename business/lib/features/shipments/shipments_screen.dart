@@ -9,6 +9,7 @@ import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/paged_list.dart';
 import '../../core/widgets/states.dart';
@@ -170,7 +171,7 @@ class ShipmentCard extends ConsumerWidget {
           final done = await giveToCourier(context, ref, s);
           if (done != null) onChanged();
         } else {
-          await context.push(Paths.shipment(s.id));
+          await openDetail(context, Paths.shipment(s.id));
           onChanged();
         }
       },

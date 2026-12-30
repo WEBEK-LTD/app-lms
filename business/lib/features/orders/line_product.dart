@@ -75,10 +75,12 @@ class LineProductDetails extends ConsumerStatefulWidget {
 }
 
 class _LineProductDetailsState extends ConsumerState<LineProductDetails> {
-  /// Rows and lines of the description shown before "Show everything".
+  /// Rows and lines of the description left by "Show less".
   static const _rows = 6;
   static const _lines = 4;
-  bool _all = false;
+
+  /// 315 Nothing is hidden until asked.
+  bool _all = true;
 
   @override
   Widget build(BuildContext context) {
