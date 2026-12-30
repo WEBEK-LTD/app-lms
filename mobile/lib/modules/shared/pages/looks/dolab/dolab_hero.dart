@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../dye_bath.dart';
+import '../look_face.dart';
 import '../look_piece.dart';
 import '../look_scene.dart';
 import 'dolab_oak.dart';
@@ -283,7 +284,8 @@ class _DolabHeroState extends State<DolabHero>
           final w = box.maxWidth, top = a.topInset;
           final title = (a.title ?? '').trim();
           final style = TextStyle(
-            fontFamily: a.face,
+            fontFamily: a.face.family,
+            fontFamilyFallback: a.face.fallback,
             fontWeight: FontWeight.w900,
             height: 1.07,
             color: tone.ink,
@@ -645,7 +647,8 @@ class _DolabHeroState extends State<DolabHero>
                                     textScaler: MediaQuery.textScalerOf(context)
                                         .clamp(maxScaleFactor: 1.2),
                                     style: TextStyle(
-                                      fontFamily: a.textFace,
+                                      fontFamily: a.textFace.family,
+                                      fontFamilyFallback: a.textFace.fallback,
                                       fontSize: 18,
                                       height: 1.2,
                                       fontWeight: FontWeight.w700,
@@ -1112,7 +1115,8 @@ class _Tag extends StatelessWidget {
     FontWeight weight, [
     Color color = OakTone.pen,
   ]) => TextStyle(
-    fontFamily: a.textFace,
+    fontFamily: a.textFace.family,
+    fontFamilyFallback: a.textFace.fallback,
     fontSize: em * size,
     height: 1.15,
     fontWeight: weight,
@@ -1277,7 +1281,7 @@ class Disc extends StatelessWidget {
 
   final LookSize size;
   final bool chosen;
-  final String face;
+  final LookFace face;
   final VoidCallback onTap;
 
   @override
@@ -1307,7 +1311,8 @@ class Disc extends StatelessWidget {
                 size.name,
                 maxLines: 1,
                 style: TextStyle(
-                  fontFamily: face,
+                  fontFamily: face.family,
+                  fontFamilyFallback: face.fallback,
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                   color: chosen ? const Color(0xFFF8F3E8) : OakTone.pen,

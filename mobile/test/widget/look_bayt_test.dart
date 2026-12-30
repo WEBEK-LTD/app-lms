@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yallapp/modules/shared/pages/looks/look_face.dart';
 import 'package:yallapp/modules/shared/pages/looks/look_piece.dart';
 import 'package:yallapp/modules/shared/pages/looks/look_scene.dart';
 import 'package:yallapp/modules/shared/pages/looks/bayt/bayt_scenes.dart';
@@ -45,8 +46,8 @@ void main() {
                       scene: scene,
                       page: dark ? Colors.black : Colors.white,
                       dark: dark,
-                      face: 'Roboto',
-                      textFace: 'Roboto',
+                      face: const LookFace('Roboto'),
+                      textFace: const LookFace('Roboto'),
                       title: title,
                       height: height,
                       topInset: 90,

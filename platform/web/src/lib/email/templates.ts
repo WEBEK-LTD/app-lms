@@ -705,11 +705,12 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
       { name: "client_name", description: "The client's name", sample: "Ada Lovelace" },
       APP_NAME,
       { name: "event", description: "What happened", sample: "asked us to publish their app" },
+      { name: "event_short", description: "What happened, short enough for a subject", sample: "asked us to publish their app" },
       { name: "email", description: "Their email", sample: "ada@academy.example" },
       { name: "whatsapp", description: "Their WhatsApp number", sample: "+905321234567" },
       { name: "admin_url", description: "The Publishing queue in the admin", sample: "https://yallapp.com.tr/admin/publishing" },
     ],
-    subject: "Publishing: {{client_name}} {{event}}",
+    subject: "Publishing: {{client_name}} {{event_short}}",
     body:
       "{{client_name}} {{event}} ({{app_name}}).\nEmail: {{email}}\nWhatsApp: {{whatsapp}}\n\nThe Publishing queue: {{admin_url}}",
   },

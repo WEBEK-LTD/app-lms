@@ -1,19 +1,20 @@
-import type { DataStore } from "../data/store";
+import type { ClientRow, DataStore } from "../data/store";
 import type { Client, User } from "../data/types";
 import { hmacSha256, randomToken, safeEqual, sha256Hex } from "../crypto/tokens";
 import { hitRateLimit, RATE_LIMITS } from "../rate-limit";
 import { contractsOfAccount } from "./account";
-import { processContractSync, subscribersWithoutContract } from "./auto";
-import { markOpened, partyReady, yallappParty, type ContractDeps, type SigningView } from "./service";
-import { accountServices } from "./services";
+import { countsAsContract, everyoneFrom, processContractSync, subscribersWithoutContract } from "./auto";
+import { markOpened, type ContractDeps, type SigningView } from "./service";
+import { accountServices, demoAccountId, signsWithYallapp } from "./services";
 import type { Contract } from "./types";
 
 /**
  * 315 The contract in Yallapp Business (the owner, 30 December 2026): a
  * client sees the contract waiting for their signature in the app and signs
  * it there, with the website's own steps (the code sent to their email,
- * their name, "I have read and agree" and a signature). A subscriber from
- * before contracts gets theirs made when they open the app. For a week from
+ * their name, "I have read and agree" and a signature). A subscriber
+ * without one gets theirs made when they open the app (317.13 once the day
+ * the team has to mark who needs none is over: lib/contracts/auto.ts). For a week from
  * the first time it is shown the app works as always; then it opens only to
  * the contract until it is signed. Only the account's owner signs, so only
  * they are asked: the people of their team keep working.
@@ -50,21 +51,31 @@ async function viewOf(deps: ContractDeps, contract: Contract): Promise<SigningVi
   return { contract, version: latest, latest, signature: null, state: "sign" };
 }
 
-/** The contract this account's owner has to sign now; null when there is none. */
+/** The contract this account's owner has to sign now; null when there is none, or 317.13 the account has none to sign (an agency's client, a free or a test account). */
 export async function contractWaiting(deps: ContractDeps, clientId: string, owner: Pick<User, "email" | "emailVerifiedAt">): Promise<SigningView | null> {
   for (const c of await contractsOfAccount(deps.store, clientId, owner)) {
     const view = isWaiting(c) ? await viewOf(deps, c) : null;
-    if (view) return view;
+    if (view) return (await asksToSign(deps.store, clientId)) ? view : null;
   }
   return null;
 }
 
-/** The same as the app opens: a subscriber without one gets it made, and the week starts. */
+export async function asksToSign(store: DataStore, clientId: string): Promise<boolean> {
+  const client = await store.getClientById(clientId);
+  return client !== null && signsWithYallapp(client, await demoAccountId(store));
+}
+
+async function everyoneGetsTheirs(store: DataStore, now: Date): Promise<boolean> {
+  const from = await everyoneFrom(store, now);
+  return from !== null && from.getTime() <= now.getTime();
+}
+
+/** The same as the app opens: a subscriber without one gets it made (once everyone's go), and the week starts. */
 export async function showContract(deps: ContractDeps, client: Pick<Client, "id">, owner: Pick<User, "email" | "emailVerifiedAt">, who: { ip: string; userAgent: string }): Promise<SigningView | null> {
   const { store, now } = deps;
   let view = await contractWaiting(deps, client.id, owner);
-  // None at all (not even one the team cancelled): theirs is made now from their services, and sent to their email too.
-  if (!view && !(await store.listContracts({ clientId: client.id })).length && (await accountServices(store, client.id, now)) && partyReady(await yallappParty(store))) {
+  // None at all (nor an automatic one the team cancelled): theirs is made now from their services, and sent to their email too.
+  if (!view && !(await store.listContracts({ clientId: client.id })).some(countsAsContract) && (await accountServices(store, client.id, now)) && (await everyoneGetsTheirs(store, now))) {
     // Two phones opening at once make one, and a failure isn't tried at every start.
     if ((await hitRateLimit(store, RATE_LIMITS.contractInApp, client.id, now)).allowed) {
       await processContractSync(deps, client.id);
@@ -124,17 +135,13 @@ export interface ContractRow {
 }
 
 /** Everyone with a contract sent, and the subscribers without one yet: who is late first, who signed last. */
-export async function contractRows(store: DataStore, now: Date): Promise<ContractRow[]> {
-  const [all, without] = await Promise.all([store.listContracts({ limit: 100_000 }), subscribersWithoutContract(store, now)]);
+export async function contractRows(store: DataStore, now: Date, missing?: readonly ClientRow[]): Promise<ContractRow[]> {
+  const [all, without] = await Promise.all([store.listContracts({ limit: 100_000 }), missing ?? subscribersWithoutContract(store, now)]);
   const rows: ContractRow[] = all.flatMap((c) => {
     const state = inAppState(c, now);
     return state === "none" ? [] : [{ state, clientId: c.clientId, contractId: c.id, number: c.number, name: c.companyName, email: c.recipientEmail, shownAt: c.appShownAt ?? null, dueAt: contractDueAt(c), signedAt: state === "signed" ? c.updatedAt : null }];
   });
-  for (const clientId of without) {
-    const client = await store.getClientById(clientId);
-    const user = client ? await store.getUserById(client.userId) : null;
-    if (user) rows.push({ state: "no_contract", clientId, contractId: null, number: null, name: user.name, email: user.email, shownAt: null, dueAt: null, signedAt: null });
-  }
+  for (const { client, user } of without) rows.push({ state: "no_contract", clientId: client.id, contractId: null, number: null, name: user.name, email: user.email, shownAt: null, dueAt: null, signedAt: null });
   const when = (r: ContractRow) => r.signedAt?.getTime() ?? -(r.dueAt?.getTime() ?? 0);
   return rows.sort((a, b) => CONTRACT_ROW_STATES.indexOf(a.state) - CONTRACT_ROW_STATES.indexOf(b.state) || when(b) - when(a) || a.name.localeCompare(b.name));
 }

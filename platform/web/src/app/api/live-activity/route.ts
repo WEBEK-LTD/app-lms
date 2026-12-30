@@ -1,5 +1,6 @@
 import { getStore } from "@/lib/data";
 import { DEFAULT_LANG, isPrefixedLang } from "@/i18n/config";
+import { varyByQuery } from "@/lib/geo-vary";
 import { json } from "@/lib/http";
 import { liveFeed } from "@/lib/live-activity/feed";
 
@@ -13,7 +14,7 @@ import { liveFeed } from "@/lib/live-activity/feed";
 export async function GET(request: Request): Promise<Response> {
   const asked = new URL(request.url).searchParams.get("lang");
   const lang = isPrefixedLang(asked) ? asked : DEFAULT_LANG;
-  const cache = { "cache-control": "public, max-age=60, s-maxage=60, stale-while-revalidate=60", "x-robots-tag": "noindex" };
+  const cache = { "cache-control": "public, max-age=60, s-maxage=60, stale-while-revalidate=60", "x-robots-tag": "noindex", ...varyByQuery("lang") };
   try {
     return json(await liveFeed(await getStore(), lang), 200, cache);
   } catch (error) {

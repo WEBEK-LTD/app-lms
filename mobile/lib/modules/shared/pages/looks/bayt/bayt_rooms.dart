@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../dye_bath.dart';
+import '../look_face.dart';
 
 /// 311 A room of the house: its wall in the shade and in the sun, and the
 /// low wall in front. A dye has the room it looks best in.
@@ -374,7 +375,7 @@ class BaytPaint extends StatefulWidget {
   });
 
   final String text;
-  final String face;
+  final LookFace face;
   final double size;
   final FontWeight weight;
   final Color color;
@@ -396,7 +397,8 @@ class _BaytPaintState extends State<BaytPaint> with BaytTiled {
       overflow: TextOverflow.ellipsis,
       textAlign: widget.align,
       style: TextStyle(
-        fontFamily: widget.face,
+        fontFamily: widget.face.family,
+        fontFamilyFallback: widget.face.fallback,
         fontSize: widget.size,
         height: widget.height,
         fontWeight: widget.weight,

@@ -61,6 +61,13 @@ export async function tellAccountOfApp(store: DataStore, app: App, account: Publ
 
 type Send = typeof sendTemplate;
 
+/** 317.12 What happened, for an email's subject: what comes before the details, never cut inside a word. */
+export function shortEvent(event: string, max = 90): string {
+  const first = event.split(/: |; |\. /)[0]!.trim();
+  if (first.length <= max) return first;
+  return `${first.slice(0, max).replace(/\s+\S*$/, "")}…`;
+}
+
 /**
  * Tells the publishing team about a new request, a finished checklist or a
  * client who publishes themselves; 138 and the app's publishing account,
@@ -86,6 +93,7 @@ export async function notifyPublishingTeam(
           client_name: input.user.name,
           app_name: appLabel(input.app),
           event: input.event,
+          event_short: shortEvent(input.event),
           email: input.user.email,
           whatsapp: input.client.whatsapp,
           admin_url: `${appUrl()}/admin/publishing`,

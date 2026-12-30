@@ -4,6 +4,7 @@ import 'asli/asli_scenes.dart';
 import 'bayt/bayt_scenes.dart';
 import 'dolab/dolab_scenes.dart';
 import 'koshk/koshk_scenes.dart';
+import 'look_face.dart';
 import 'look_piece.dart';
 import 'malaab/malaab_scenes.dart';
 import 'sabgha/sabgha_scenes.dart';
@@ -43,8 +44,8 @@ class LookSceneArgs {
   final bool dark;
 
   /// The look's display face and the face of everything else.
-  final String face;
-  final String textFace;
+  final LookFace face;
+  final LookFace textFace;
 
   /// The scene's words as the owner wrote them (its big word or headline),
   /// and its button's.

@@ -930,9 +930,17 @@ export interface FormField {
   kind: (typeof FORM_FIELD_KINDS)[number];
   label: string;
   required: boolean;
-  /** For `choice`, 2 to 10; else null. */
+  /** For `choice`, 2 to 10; else null. What the person picks is sent as it is here, whatever language they read. */
   options: string[] | null;
   translations?: Translations;
+  /**
+   * 318.5 The options in other languages: language code, then the option as
+   * `options` has it. By its words and not its place, so an option moved or
+   * changed later never reads as another.
+   */
+  option_translations?: Translations;
+  /** 318.5 As the app gets it, in a language the options have words in: what each of `options` reads, in their order. Never saved. */
+  option_labels?: string[];
 }
 
 export interface Stat {
@@ -1118,6 +1126,8 @@ export interface StudioForm {
    * as any form's, so older apps send them too.
    */
   request?: (typeof FORM_REQUESTS)[number] | null;
+  /** 318.5 Its button and the text after sending in other languages; each question has its own (`FormField.translations`). */
+  translations?: Translations;
 }
 
 /** 210 What a form's answers become besides the email: a custom-order request. */
@@ -2076,6 +2086,8 @@ export const TRANSLATABLE = {
   studio: ["text", "title"],
   // 130.20 And the premium header's line under its title.
   studioHeader: ["title", "subtitle"],
+  // 318.5 A Studio form's button and the text after sending.
+  studioForm: ["submit_label", "success_text"],
   block: ["title", "heading", "subheading", "html", "label", "placeholder", "text", "ended_text", "note", "address", "name", "submit_label", "success_text"],
 } as const;
 

@@ -113,6 +113,7 @@ export const AUDIT_ACTIONS = {
   // 254 Automatic contracts
   "contract.auto_retry": "Automatic contract tried again",
   "contract.auto_note": "Automatic contract's note saved (a new version sent)",
+  "contract.needed": "An account's contract marked not needed, or needed again",
   "contract.subscribers": "Contracts sent to current subscribers without one",
   "switches.save": "Switches changed",
   // 255 Custom apps and who may use them.

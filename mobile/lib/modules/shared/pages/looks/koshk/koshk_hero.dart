@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../dolab/look_bake.dart';
 import '../dolab/look_photos.dart';
+import '../look_face.dart';
 import '../look_piece.dart';
 import '../look_scene.dart';
 import 'koshk_film.dart';
@@ -609,7 +610,8 @@ class _Round extends StatelessWidget {
   const _Round({required this.size, required this.face, required this.text});
 
   final double size;
-  final String face, text;
+  final LookFace face;
+  final String text;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -649,7 +651,7 @@ class SizeSticker extends StatelessWidget {
   final LookSize s;
   final double size, turn;
   final bool chosen;
-  final String face;
+  final LookFace face;
   final Color on;
   final VoidCallback onTap;
 
@@ -747,7 +749,7 @@ class PriceSticker extends StatelessWidget {
   final String price;
   final String? was;
   final double size;
-  final String face, small;
+  final LookFace face, small;
   final Color color;
   final double turn;
   final bool shadow;
@@ -814,7 +816,8 @@ class PriceSticker extends StatelessWidget {
                       // "E£" reads the same way in an Arabic app.
                       textDirection: way(unit),
                       style: TextStyle(
-                        fontFamily: small,
+                        fontFamily: small.family,
+                        fontFamilyFallback: small.fallback,
                         fontSize: math.max(11, size * .15),
                         height: 1.1,
                         fontWeight: FontWeight.w700,

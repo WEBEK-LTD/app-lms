@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../look_face.dart';
+
 /// 311 Where a shirt stands: metres from the centre spot, x to the right and
 /// z towards us.
 typedef Spot = (double x, double z);
@@ -339,7 +341,7 @@ ui.Image crowd(
   required double top,
   required double bottom,
   required double width,
-  required String face,
+  required LookFace face,
   required Color ink,
   Color? paper,
 }) {
@@ -369,7 +371,8 @@ ui.Image crowd(
     text: TextSpan(
       text: t,
       style: TextStyle(
-        fontFamily: face,
+        fontFamily: face.family,
+        fontFamilyFallback: face.fallback,
         fontSize: size,
         height: 1,
         fontWeight: FontWeight.w900,

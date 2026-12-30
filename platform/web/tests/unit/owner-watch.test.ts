@@ -103,6 +103,7 @@ describe("315 the watch", () => {
   it("waits for a contract past its week, as the phone does", async () => {
     const { phone, watch } = await setUp({ appType: "store", connector: { kind: "catalog" }, appName: "Kaya" });
     await world.store.setPlatformSetting("contractParty", { name: "Yallapp Test Company", registration: "Trade register 000000 (test)", address: "Cairo", email: "contracts@yallapp.test" } as never, "test", NOW);
+    await world.store.setPlatformSetting("contractsStart", { at: new Date(NOW.getTime() - 86_400_000).toISOString() }, "t", NOW);
     await recordBankTransfer({ store: world.store, now: NOW, encryptionKey: KEY }, { client: phone.client, app: phone.app, plan: "pro", months: 12, amountCents: 50_000, currency: "USD", reference: "REF-1", recordedBy: "team@yallapp.test" });
     expect((await phone.call("GET", "contract")).body.to_sign).toBeTruthy();
     expect((await watch("GET", "watch")).status).toBe(200);

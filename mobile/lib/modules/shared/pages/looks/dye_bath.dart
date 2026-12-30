@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+import 'look_face.dart';
 import 'look_pace.dart';
 import 'look_piece.dart';
 import 'look_tones.dart';
@@ -75,7 +76,7 @@ class DyeBath extends StatefulWidget {
   final Color page;
 
   /// The face of the word (the look's display face).
-  final String face;
+  final LookFace face;
 
   /// The word that stands in the pool; missing, the dye's own name.
   final String? word;
@@ -252,7 +253,8 @@ class _DyeBathState extends State<DyeBath> with SingleTickerProviderStateMixin {
       final word = LookWord.fit(
         text,
         TextStyle(
-          fontFamily: widget.face,
+          fontFamily: widget.face.family,
+          fontFamilyFallback: widget.face.fallback,
           fontWeight: FontWeight.w700,
           color: Colors.white,
         ),

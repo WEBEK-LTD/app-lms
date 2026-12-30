@@ -1,4 +1,5 @@
 import { fileNames, fontFileUrl, isBundledFont, searchFonts, type FontCategory } from "@/lib/fonts/catalog";
+import { varyByQuery } from "@/lib/geo-vary";
 import { errorResponse, json } from "@/lib/http";
 
 const CATEGORIES: readonly FontCategory[] = ["sans", "serif", "display", "handwriting", "mono"];
@@ -29,6 +30,6 @@ export function GET(request: Request): Response {
       })),
     },
     200,
-    { "cache-control": "public, max-age=3600" },
+    { "cache-control": "public, max-age=3600", ...varyByQuery("q", "arabic", "category", "limit") },
   );
 }

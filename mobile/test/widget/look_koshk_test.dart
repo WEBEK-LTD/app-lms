@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yallapp/modules/shared/pages/looks/koshk/koshk_hero.dart';
+import 'package:yallapp/modules/shared/pages/looks/look_face.dart';
 import 'package:yallapp/modules/shared/pages/looks/look_piece.dart';
 import 'package:yallapp/modules/shared/pages/looks/look_scene.dart';
 
@@ -47,8 +48,8 @@ void main() {
           child: PriceSticker(
             price: price,
             size: 90,
-            face: 'Lalezar',
-            small: 'Zain',
+            face: const LookFace('Lalezar'),
+            small: const LookFace('Zain'),
             color: const Color(0xFFFFC400),
           ),
         ),
@@ -98,8 +99,8 @@ void main() {
                       scene: scene,
                       page: dark ? Colors.black : Colors.white,
                       dark: dark,
-                      face: 'Test',
-                      textFace: 'Test',
+                      face: const LookFace('Test'),
+                      textFace: const LookFace('Test'),
                       title: title,
                       topInset: 90,
                       piece: piece,

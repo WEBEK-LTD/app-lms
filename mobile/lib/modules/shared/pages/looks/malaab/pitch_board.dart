@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../look_face.dart';
 import '../look_piece.dart';
 import '../look_scene.dart';
 import 'pitch_art.dart';
@@ -149,7 +150,7 @@ class _Link extends StatelessWidget {
   });
 
   final String label;
-  final String face;
+  final LookFace face;
   final bool quiet;
   final VoidCallback? onTap;
 
@@ -169,7 +170,8 @@ class _Link extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontFamily: face,
+              fontFamily: face.family,
+              fontFamilyFallback: face.fallback,
               fontSize: quiet ? 14.5 : 17,
               height: 1.4,
               fontWeight: quiet ? FontWeight.w400 : FontWeight.w600,
@@ -199,7 +201,7 @@ class PitchSizes extends StatelessWidget {
   final List<LookSize> sizes;
   final String? chosen;
   final ValueChanged<String>? onChoose;
-  final String face;
+  final LookFace face;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -293,7 +295,7 @@ class PlanTile extends StatelessWidget {
   final Plan plan;
   final int count;
   final Color color;
-  final String face;
+  final LookFace face;
   final VoidCallback onTap;
 
   @override

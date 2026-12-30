@@ -11,10 +11,12 @@ import '../../../../core/providers.dart';
 import '../../../../core/purchase/purchase_rules.dart';
 import '../../../../core/routing/app_router.dart' show openLocation;
 import '../../../../core/routing/paths.dart';
+import '../../../../core/theme/app_theme.dart' show fontFallback;
 import '../../../../core/theme/palette.dart';
 import '../../../store/data/store_providers.dart';
 import '../studio_page.dart' show StudioScope;
 import '../studio_product.dart';
+import 'look_face.dart';
 import 'look_piece.dart';
 import 'look_scene.dart';
 import 'look_tones.dart';
@@ -211,14 +213,18 @@ class _StudioLookSceneState extends ConsumerState<StudioLookScene> {
               : widget.node.background,
         ) ??
         (dark ? palette.background : LookTones.bone);
-    final text = Theme.of(context).textTheme.bodyMedium?.fontFamily;
+    final body = Theme.of(context).textTheme.bodyMedium;
+    final family = body?.fontFamily ?? fontFallback.first;
+    // 318.5 With the fonts that draw what the family doesn't: the words here
+    // are painted, and nothing of the theme reaches them.
+    final fallback = body?.fontFamilyFallback ?? fontFallback;
     return build(
       LookSceneArgs(
         scene: look.scene,
         page: page,
         dark: dark,
-        face: widget.style.fontFamily ?? text ?? 'Readex Pro',
-        textFace: text ?? 'Readex Pro',
+        face: LookFace(widget.style.fontFamily ?? family, fallback),
+        textFace: LookFace(family, fallback),
         title: widget.node.text,
         button: widget.node.title,
         // The home's first screen ends where the tabs' bar begins.

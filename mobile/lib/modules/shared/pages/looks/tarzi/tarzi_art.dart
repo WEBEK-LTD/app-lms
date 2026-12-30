@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../look_face.dart';
 import '../look_scene.dart';
 
 /// 311 The look Tarzi's colours by day and by night: paper is the plan,
@@ -214,7 +215,7 @@ class SewnButton extends StatelessWidget {
   });
 
   final String label;
-  final String face;
+  final LookFace face;
   final VoidCallback onTap;
 
   @override
@@ -240,7 +241,8 @@ class SewnButton extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontFamily: face,
+                    fontFamily: face.family,
+                    fontFamilyFallback: face.fallback,
                     fontSize: 17,
                     height: 1.3,
                     fontWeight: FontWeight.w700,
@@ -296,7 +298,7 @@ class Stitches extends CustomPainter {
 /// A word as wide as [width] and no larger than [size], as it is written.
 TextPainter tarziWord(
   String text,
-  String face, {
+  LookFace face, {
   required double width,
   required double size,
   required Color color,
@@ -305,7 +307,8 @@ TextPainter tarziWord(
     text: TextSpan(
       text: t,
       style: TextStyle(
-        fontFamily: face,
+        fontFamily: face.family,
+        fontFamilyFallback: face.fallback,
         fontSize: s,
         height: 1.24,
         fontWeight: FontWeight.w700,

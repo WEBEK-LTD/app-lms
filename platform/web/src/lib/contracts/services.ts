@@ -8,7 +8,7 @@ import { appLabel } from "../app/label";
 import { isLifetimeEnd } from "../billing/periods";
 import { formatAmount } from "../billing/prices";
 import type { DataStore } from "../data/store";
-import type { CatalogCurrency, OccasionRecord } from "../data/types";
+import type { CatalogCurrency, Client, OccasionRecord } from "../data/types";
 import { effectivePlans } from "../entitlements";
 import { planFor } from "../marketing-lang";
 import { isBundleOccasion, occasionCouponIds } from "../occasions";
@@ -28,6 +28,11 @@ import type { ContractFields } from "./types";
  * Business, with their terms and Yallapp's). Its automatic contract is made
  * from this, and a new version only when the key changes: a plain renewal
  * of the same plan and period keeps it.
+ *
+ * 317.13 A plan the team gave by hand (Admin › Clients: paid in cash, by a
+ * transfer nobody recorded or on WhatsApp) counts as a paid one, without an
+ * amount. An account that never signs with Yallapp has no services here
+ * (`signsWithYallapp`).
  */
 
 export interface AppService {
@@ -35,6 +40,8 @@ export interface AppService {
   appId: string | null;
   appName: string | null;
   plan: Plan;
+  /** 317.13 When the team gave the plan by hand, with no payment on the platform (then `months` and `amountCents` say nothing); null for a paid one. */
+  givenAt: Date | null;
   /** The latest payment's period: months, 0 for life. */
   months: number;
   amountCents: number;
@@ -63,11 +70,26 @@ export interface AccountServices {
   offer: { occasion: OccasionRecord; couponId: string; code: string; lifetime: boolean } | null;
 }
 
-/** The account's paid services now; null when it has no paid plan (no automatic contract). */
+/**
+ * 317.13 Whether an account has a contract with Yallapp at all. Not an
+ * agency's client (they buy from the agency and may never hear of Yallapp),
+ * not the demo account, and not one the team marked "Not needed" (a free or
+ * a test account).
+ */
+export function signsWithYallapp(client: Pick<Client, "id" | "agencyId" | "contractChoice">, demoId: string | null): boolean {
+  return !client.agencyId && client.contractChoice !== "not_needed" && client.id !== demoId;
+}
+
+/** The demo account's id, null before there is one. */
+export async function demoAccountId(store: DataStore): Promise<string | null> {
+  return (await platformSetting(store, "demo"))?.value.clientId ?? null;
+}
+
+/** The account's services now; null when it has no plan running, or no contract with Yallapp (no automatic contract). */
 export async function accountServices(store: DataStore, clientId: string, now: Date): Promise<AccountServices | null> {
   const client = await store.getClientById(clientId);
   const owner = client ? await store.getUserById(client.userId) : null;
-  if (!client || !owner) return null;
+  if (!client || !owner || !signsWithYallapp(client, await demoAccountId(store))) return null;
   const [licenses, apps, payments, addons, entitlements, uses] = await Promise.all([
     store.listLicensesByClient(clientId),
     store.listAppsByClient(clientId),
@@ -77,15 +99,25 @@ export async function accountServices(store: DataStore, clientId: string, now: D
     store.listYallaEntitlements({ clientId }),
     store.listCouponRedemptions({ clientId, deleted: "with" }),
   ]);
-  const planPayments = payments.filter((p) => (p.purpose ?? "plan") === "plan" && p.plan).sort((a, b) => (b.paidAt?.getTime() ?? 0) - (a.paidAt?.getTime() ?? 0));
+  // Not what an agency paid for it before it left the agency: that price was never the client's to see.
+  const planPayments = payments.filter((p) => (p.purpose ?? "plan") === "plan" && p.plan && !p.agencyId).sort((a, b) => (b.paidAt?.getTime() ?? 0) - (a.paidAt?.getTime() ?? 0));
   const appName = (id: string | null) => (id ? appLabel(apps.find((a) => a.id === id)) : null);
   const appServices: AppService[] = [];
   for (const license of licenses) {
     if (license.expiresAt.getTime() <= now.getTime()) continue;
-    // Paid: a confirmed payment for this app's plan (by card, a coupon or a bank transfer); a plan the team only gave isn't.
+    // Paid: a confirmed payment for this app's plan (by card, a coupon or a bank transfer). 317.13 None: the team gave it by hand.
     const paid = planPayments.find((p) => p.appId === license.appId);
-    if (!paid) continue;
-    appServices.push({ appId: license.appId, appName: appName(license.appId), plan: license.plan, months: paid.months, amountCents: paid.amountCents, currency: paid.currency, until: isLifetimeEnd(license.expiresAt) ? null : license.expiresAt });
+    if (!paid && client.status !== "active") continue;
+    appServices.push({
+      appId: license.appId,
+      appName: appName(license.appId),
+      plan: license.plan,
+      givenAt: paid ? null : license.createdAt,
+      months: paid?.months ?? 0,
+      amountCents: paid?.amountCents ?? 0,
+      currency: paid?.currency ?? "USD",
+      until: isLifetimeEnd(license.expiresAt) ? null : license.expiresAt,
+    });
   }
   if (!appServices.length) return null;
   const addonServices: AddonService[] = addons
@@ -110,11 +142,12 @@ export async function accountServices(store: DataStore, clientId: string, now: D
 /**
  * What makes a new version: the plans and their periods, the add-ons, the
  * Yalla products and the offer. Not the dates or the prices: a renewal of
- * the same plan and period changes nothing.
+ * the same plan and period changes nothing. 317.13 A plan given by hand has
+ * no period to change: only the plan counts.
  */
 export function servicesKey(s: Pick<AccountServices, "apps" | "addons" | "yalla" | "offer">): string {
   const key = {
-    apps: s.apps.map((a) => `${a.appId ?? "first"}:${a.plan}:${a.months}`).sort(),
+    apps: s.apps.map((a) => `${a.appId ?? "first"}:${a.plan}:${a.givenAt ? "given" : a.months}`).sort(),
     addons: s.addons.map((a) => `${a.appId}:${a.addonId}`).sort(),
     yalla: [...new Set(s.yalla.map((y) => y.product))].sort(),
     offer: s.offer?.couponId ?? null,
@@ -169,8 +202,8 @@ export async function servicesFields(store: DataStore, s: AccountServices, note:
     client_company: s.ownerName,
     service: t("contracts.auto.service"),
     service_details: details.join("\n"),
-    price: s.apps.map((a) => t("contracts.auto.price", { app: app(a), amount: formatAmount(a.amountCents, a.currency), period: period(a.months) })).join("\n"),
-    period: s.apps.map((a) => t("contracts.auto.period", { app: app(a), period: period(a.months), until: until(a.until) })).join("\n"),
+    price: s.apps.map((a) => (a.givenAt ? t("contracts.auto.priceGiven", { app: app(a) }) : t("contracts.auto.price", { app: app(a), amount: formatAmount(a.amountCents, a.currency), period: period(a.months) }))).join("\n"),
+    period: s.apps.map((a) => (a.givenAt ? t("contracts.auto.periodGiven", { app: app(a), until: until(a.until) }) : t("contracts.auto.period", { app: app(a), period: period(a.months), until: until(a.until) }))).join("\n"),
     our_duties: ours.join("\n"),
     client_duties: theirs.join("\n"),
   };

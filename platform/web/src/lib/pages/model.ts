@@ -2,6 +2,7 @@ import { blockActions, mapBlockActions } from "./block-actions";
 import { newBlockId } from "./defaults";
 import type { ScreenOption } from "./sources";
 import { withTypedTranslation } from "./template-translations";
+import { withMainOptions } from "./translate";
 import {
   ENTRY_LISTS,
   TRANSLATABLE,
@@ -77,14 +78,16 @@ function swapTexts<T extends WithTexts>(value: T, fields: readonly string[], fro
 /**
  * 132.40 A Studio page's texts swapped the same way: each element's, its
  * header's and its lists' entries', at any depth; every field with a
- * translation in some language is one of its texts.
+ * translation in some language is one of its texts. 318.5 And a form's
+ * choices.
  */
 function swapStudio<T>(value: T, from: LanguageCode, to: LanguageCode): T {
   if (Array.isArray(value)) return value.map((v) => swapStudio(v, from, to)) as T;
   if (!value || typeof value !== "object") return value;
   const record = value as Record<string, unknown>;
-  const out: Record<string, unknown> = {};
-  for (const [key, v] of Object.entries(record)) out[key] = key === "translations" ? v : swapStudio(v, from, to);
+  let out: Record<string, unknown> = {};
+  for (const [key, v] of Object.entries(record)) out[key] = key === "translations" || key === "option_translations" ? v : swapStudio(v, from, to);
+  if (out.option_translations) out = { ...withMainOptions(out as unknown as FormField, from, to) };
   const translations = record.translations as Translations | undefined;
   if (!translations || typeof translations !== "object") return out as T;
   const fields = [...new Set(Object.values(translations).flatMap((texts) => (texts && typeof texts === "object" ? Object.keys(texts) : [])))];
@@ -113,7 +116,7 @@ export function switchDefaultLanguage(layout: LayoutContent, to: LanguageCode): 
         // 33 The entries of its lists too.
         for (const list of ENTRY_LISTS) {
           const entries = block[list] as ({ translations?: Translations } & object)[] | undefined;
-          if (entries) (block as unknown as Record<string, unknown>)[list] = entries.map((e) => swapTexts(e, TRANSLATABLE_ENTRIES[list], from, to));
+          if (entries) (block as unknown as Record<string, unknown>)[list] = entries.map((e) => swapTexts(list === "fields" ? withMainOptions(e as FormField, from, to) : e, TRANSLATABLE_ENTRIES[list], from, to));
         }
         return block;
       }),
