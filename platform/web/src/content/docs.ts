@@ -92,7 +92,7 @@ export const DOCS: DocDefault[] = [
 
 - **You set up your app in the dashboard**: its type, where its content comes from, its name, icon, colors and pages.
 - **Your content stays where it is.** With a website or an online platform, the app reads it live. Without one, you add your products, courses, services or listings in the dashboard.
-- **We build your apps.** You get the files for Google Play, the App Store, Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps, your signing key and your store assets.
+- **We build your apps.** You get the files for Google Play, the App Store, Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps, and your store assets. We keep your signing key safe for every update.
 - **We publish them for you under your own name**, on every plan: on Google Play, and on the App Store when your plan includes the iPhone app. On Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps you publish yourself with our guides, or connect your account once and every new version goes there by itself.
 - **You change your app without a new version.** Pages, look, languages and content change from the dashboard and show the next time the app opens.
 
@@ -2078,7 +2078,7 @@ Your Android app can also be on Samsung Galaxy Store, Huawei AppGallery and Xiao
 ## Before you start
 
 - A Google Play developer account (see [Developer accounts](/docs/developer-accounts))
-- Your Android App Bundle (.aab) and signing key from [Builds & downloads](/dashboard/builds)
+- Your Android App Bundle (.aab) from [Builds & downloads](/dashboard/builds)
 - Your store assets: icon, feature graphic and screenshots
 - A privacy policy page on your website, or anywhere public
 
@@ -2108,7 +2108,7 @@ If your Google Play account is a personal one made after 13 November 2023, Googl
 
 ## Release to production
 
-Create a production release with the same .aab, add release notes and send it for review. Keep your signing key safe: every future update must be signed with it.
+Create a production release with the same .aab, add release notes and send it for review. Every future update must be signed with the same key: we keep yours and sign each build with it.
 
 ## Let us upload every update
 
@@ -2140,7 +2140,7 @@ Each build then goes to production for everyone, unless you choose a first share
 
 - An Apple Developer Program membership (see [Developer accounts](/docs/developer-accounts))
 - Your App Store Connect API key on the **Publishing** step: we need it to sign your iOS build
-- Your iOS build (.ipa) from [Builds & downloads](/dashboard/builds), or the TestFlight upload we make for you
+- The TestFlight upload we make for you, or your iOS build (.ipa), which you [ask us for](/docs/builds)
 - Your store assets and iPhone screenshots, and a privacy policy page
 
 ## Create the app in App Store Connect
@@ -2149,7 +2149,7 @@ In App Store Connect, open **Apps**, choose **+ › New App**, select iOS, and e
 
 ## Upload the build
 
-When you publish yourself, upload the .ipa file with Apple’s **Transporter** app on a Mac. With your App Store Connect key, we upload it to TestFlight for you. The build appears in App Store Connect after Apple processes it.
+With your App Store Connect key, we upload the build to TestFlight for you. To upload it yourself, ask us for the .ipa file on **Builds & downloads** and send it with Apple’s **Transporter** app on a Mac. The build appears in App Store Connect after Apple processes it.
 
 ## Fill in the App Store listing
 
@@ -2296,7 +2296,7 @@ If your developer account has no automatic publishing page, uploads stay by hand
     slug: "builds",
     section: "Publishing",
     title: "Builds and downloads",
-    description: "Follow your builds and download your APK, App Bundle, iOS build, signing key and store assets.",
+    description: "Follow your builds and download your APK, App Bundle and store assets; ask us for your upload key or iPhone file.",
     steps: false,
     body: `The **Builds & downloads** page in your dashboard lists every build of your app, with its version and status, and the files to download.
 
@@ -2337,12 +2337,20 @@ On plans with automatic builds, a save that changes the app itself (its name, ic
 
 - **APK**: install it directly on an Android phone to test.
 - **App Bundle (.aab)**: the file you upload to Google Play.
-- **iOS build (.ipa)**: the file you upload to App Store Connect. It comes with the Growth plan and up, and needs the App Store Connect API key on the Publishing step. We upload it to TestFlight and send it to App Review for you.
-- **Android upload key**: the keystore and its passwords. Every future update on Google Play needs this same key: keep a copy somewhere safe.
 - **Store assets**: store icons, the feature graphic, your screenshots and your listing text.
 - **WordPress plugin** (.zip), on WordPress sites.
 
 Download links are made fresh each time the page opens and expire after a few minutes. Reload the page for new ones.
+
+The iPhone app comes with the Growth plan and up, and needs the App Store Connect API key on the Publishing step. We upload it to TestFlight and send it to App Review for you.
+
+## Ask for your upload key or iPhone file
+
+Two files are given on request, to protect your app: the **Android upload key** (the keystore and its passwords) and the **iOS build (.ipa)**. On **Builds & downloads**, open **Request a file**, choose the file, say what you need it for and send. Our team checks each request and answers you there and by email. Once it's approved, **Download** stays open for 7 days; after that, ask again. Keep the file somewhere safe: whoever has it can sign updates of your app.
+
+## The build history
+
+**Build history** shows the last build that worked and the last that didn't, for Android and for the iPhone. Older versions you can go back to are under **Earlier versions you can go back to**.
 
 ## Your signing key is kept safe
 
@@ -2368,7 +2376,7 @@ Open [Builds & downloads](/dashboard/builds), choose **Start new build** and ent
 
 ## Publish the new version
 
-When you publish yourself, download the new .aab (and .ipa), then create a new release in Google Play Console (and a new version in App Store Connect). On every plan we upload the new version for you, to Google Play's production and, for the iPhone app, to App Review, and you can follow each step on the Builds & downloads page. When Yallapp's own app gets better, your app gets a new build by itself too. From Growth up, a new build starts by itself when you change your app's settings.
+When you publish yourself, download the new .aab (and ask us for the .ipa), then create a new release in Google Play Console (and a new version in App Store Connect). On every plan we upload the new version for you, to Google Play's production and, for the iPhone app, to App Review, and you can follow each step on the Builds & downloads page. When Yallapp's own app gets better, your app gets a new build by itself too. From Growth up, a new build starts by itself when you change your app's settings.
 
 > Always use the same Android signing key. Google Play rejects updates signed with a different key.
 
@@ -3634,7 +3642,7 @@ Only the owner can delete an app. Open the app in the dashboard, go to **App set
 - Its plan ends with it: if it renews on its own by card or PayPal, it stops renewing (with its add-ons), and nothing more is charged. Payments already made are refunded only as the [Refund policy](/refund) says, and we keep their records for billing.
 - Its listings on Google Play, the App Store and the other stores stay, under your own developer accounts: remove or unpublish them there.
 
-If you'll ever update the app on Google Play again, download the Android upload key from **Builds & downloads** first (see [Builds and downloads](/docs/builds)). Changed your mind? Write to us within 7 days and we can restore the app as it was. After that, it's gone for good with its files.
+If you'll ever update the app on Google Play again, ask us for the Android upload key on **Builds & downloads** first, and download it once it's approved (see [Builds and downloads](/docs/builds)). Changed your mind? Write to us within 7 days and we can restore the app as it was. After that, it's gone for good with its files.
 
 ## Deleting your Yallapp account
 

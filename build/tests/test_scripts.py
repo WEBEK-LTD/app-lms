@@ -158,7 +158,7 @@ class NoMacTest(unittest.TestCase):
         self.assertEqual(report.NO_MAC, out["message"])
         for word in TECHNICAL:
             self.assertNotIn(word, report.NO_MAC)
-        self.assertIn("iPhone only", report.NO_MAC)
+        self.assertIn("We build it again by ourselves", report.NO_MAC)
 
     def test_a_real_failure_stays_a_failure(self):
         # The job ran (a runner, steps) and wrote no result: the iOS app couldn't be built, as before.
@@ -198,8 +198,11 @@ class NoMacTest(unittest.TestCase):
         self.assertIn("contents: read", report_job)
         self.assertIn("GITHUB_TOKEN: ${{ github.token }}", report_job)
         self.assertNotIn("actions: write", workflow)
-        # No automatic retry: no job builds the iPhone app again by itself.
         self.assertNotIn("rerun", workflow)
+        # 314 The platform queues it again and says which Mac to ask for; one that waits holds nothing else.
+        self.assertIn("runs-on: ${{ matrix.build.mac }}", workflow)
+        self.assertLess(workflow.index("\njobs:"), workflow.index("group: build-apps-queue"))
+        self.assertLess(workflow.index("group: build-apps-queue"), workflow.index("\n  android:"))
 
     def test_a_testflight_upload_says_its_known_cause(self):
         """151 The guess "create the app first" only when the upload's output says nothing known."""

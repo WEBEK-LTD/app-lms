@@ -3,6 +3,7 @@ import { relabel } from "../analytics/localize";
 import { loadReport, rangeFrom, type Kpis, type Share } from "../analytics/report";
 import { analyticsKeep } from "../analytics/retention";
 import { zoneOf } from "../analytics/zone";
+import { filesWithoutAsking } from "../builds/file-requests";
 import { BUILD_STATUS_LABEL } from "../builds/view";
 import { appPlan, effectivePlans } from "../entitlements";
 import { artifactLinks } from "../files";
@@ -152,7 +153,12 @@ export async function preview(ctx: OwnerContext, params: Record<string, string>)
 export async function builds(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {
   const { app } = appScope(ctx, params.app_id, "builds");
   const { store, now } = ctx.deps;
-  const [list, request] = await Promise.all([store.listBuildsByApp(app.id, 10), app.publishingMode === "managed" ? store.getPublishingRequest(app.id) : Promise.resolve(null)]);
+  const [list, request, fileRequests] = await Promise.all([
+    store.listBuildsByApp(app.id, 10),
+    app.publishingMode === "managed" ? store.getPublishingRequest(app.id) : Promise.resolve(null),
+    // 316 The upload key and the iPhone file: only while a request for them is approved.
+    store.listAppFileRequests(app.id, 50),
+  ]);
   return {
     status: 200,
     body: {
@@ -165,7 +171,7 @@ export async function builds(ctx: OwnerContext, params: Record<string, string>):
         message: b.message,
         created_at: b.createdAt.toISOString(),
         finished_at: b.finishedAt?.toISOString() ?? null,
-        files: b.status === "ready" ? artifactLinks(b.artifacts, now).map((f) => ({ kind: f.kind, label: ctx.k(f.label), url: f.href })) : [],
+        files: b.status === "ready" ? artifactLinks(filesWithoutAsking(b.artifacts, fileRequests, app, b.variant, now), now).map((f) => ({ kind: f.kind, label: ctx.k(f.label), url: f.href })) : [],
       })),
       publishing: {
         mode: app.publishingMode ?? "self",

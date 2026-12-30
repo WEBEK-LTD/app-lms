@@ -463,7 +463,7 @@ test("downloads appear only for files the build has, and are signed when clicked
   expect(signed.status()).toBe(303);
   expect(signed.headers()["location"]).toMatch(new RegExp(`^https://files\\.yallapp\\.com\\.tr/builds/${second.id}/app-release\\.aab\\?expires=\\d+&sig=[0-9a-f]{64}$`));
   // No iOS app in this build, and the reason says what to do.
-  await expect(own.getByRole("button", { name: "Download iOS build (.ipa)" })).toBeDisabled();
+  await expect(own.locator('[data-file="ipa"]')).toContainText("iOS build (.ipa)");
   await expect(own.getByText("Add your App Store Connect key in App setup › Publishing to get the iOS app")).toBeVisible();
   // A file the build doesn't have goes back to the page with a notice.
   await own.goto(`/api/dashboard/builds/${second.id}/files/ipa`);
@@ -515,10 +515,13 @@ test("the team closes a build that stopped, and the client can start again", asy
   await expect(own.getByRole("region", { name: "Build #3 · App version 1.0.1" })).toContainText("Didn't finish");
   await expect(own.getByRole("button", { name: "Start new build" })).toBeEnabled();
   await expect(own.getByRole("textbox", { name: "App version" })).toHaveValue("1.0.1");
-  // The history keeps every build, with its times (132.140: each build a row of its list; 132.172 its times in its inspector).
+  // 316 The history: the last build that worked and the last that didn't (132.172 a build's times in its inspector); all of
+  // them in the team's queue.
   const history = own.getByRole("region", { name: "Build history" });
-  await expect(history.getByRole("listitem")).toHaveCount(3);
-  await history.getByRole("listitem").first().getByRole("button", { name: /^#3/ }).click();
+  await expect(history.getByRole("listitem")).toHaveCount(2);
+  await expect(history.locator('[data-build="2"]')).toHaveAttribute("data-result", "ok");
+  await expect(history.locator('[data-build="3"]')).toContainText("Didn't finish");
+  await history.getByRole("button", { name: /^#3/ }).click();
   await expect(own.locator('[data-inspector-build="3"]')).toContainText("Queued");
 });
 

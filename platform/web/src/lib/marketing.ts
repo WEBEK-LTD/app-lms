@@ -2155,7 +2155,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         details: [
           "Your package name and bundle ID",
           "Your store title, descriptions and screenshots",
-          "Your Android signing key, ready to download",
+          "Your own Android signing key, kept safe for every update",
         ],
       },
     ],
@@ -2314,7 +2314,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         icon: "download",
         title: "Every file you need",
-        text: "Android APK and App Bundle, the iOS build, your signing key and your store assets.",
+        text: "Android APK and App Bundle, the iPhone app sent to TestFlight, and your store assets.",
         details: [
           "APK to install on a phone and test, and for Galaxy Store, AppGallery and GetApps",
           "App Bundle (AAB) for Google Play",
@@ -2431,7 +2431,7 @@ export const COMPARISON: { icon: IconName; topic: string; typical: string; yalla
     icon: "workspace_premium",
     topic: "Whose app it is",
     typical: "Sometimes published under the builder's account",
-    yallapp: "Published under your own accounts on all five app stores, with your signing key to download",
+    yallapp: "Published under your own accounts on all five app stores, with a signing key of your own",
   },
   {
     icon: "tune",

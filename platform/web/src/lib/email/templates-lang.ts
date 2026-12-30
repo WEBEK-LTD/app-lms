@@ -52,6 +52,9 @@ export type ClientEmailKey = Extract<
   | "team_invitation"
   | "account_deletion_received"
   | "account_deletion_done"
+  // 316
+  | "file_request_approved"
+  | "file_request_rejected"
   | "two_step_on"
   | "two_step_off"
   | "weekly_summary"
@@ -298,6 +301,19 @@ const AR: Record<ClientEmailKey, TemplateText> = {
       SIGNATURE_AR,
   },
   // 70 Two-step sign-in
+  file_request_approved: {
+    subject: "{{app_name}}: الملف الذي طلبته جاهز للتنزيل",
+    body:
+      "مرحبًا {{name}}،\n\nوافقنا على طلبك لهذا الملف من {{app_name}}: {{file}}.\n\n{{answer_line}}يمكنك تنزيله حتى {{open_until}} من صفحة «الإصدارات والتنزيلات»:\n{{builds_url}}\n\n" +
+      "احتفظ به في مكان آمن ولا تشاركه مع أحد: فمن يملكه يستطيع توقيع تحديثات تطبيقك." +
+      SIGNATURE_AR,
+  },
+  file_request_rejected: {
+    subject: "{{app_name}}: بخصوص الملف الذي طلبته",
+    body:
+      "مرحبًا {{name}}،\n\nراجعنا طلبك لهذا الملف من {{app_name}} ولم نتمكن من الموافقة عليه: {{file}}.\n\n{{answer_line}}يستمر تطبيقك وتحديثاته كما هي. إن كنت لا تزال تحتاج إليه، فردّ على هذه الرسالة أو اطلبه مرة أخرى من صفحة «الإصدارات والتنزيلات»:\n{{builds_url}}" +
+      SIGNATURE_AR,
+  },
   two_step_on: {
     subject: "تسجيل الدخول بخطوتين مفعّل لحسابك في Yallapp",
     body:
@@ -635,6 +651,19 @@ const TR: Record<ClientEmailKey, TemplateText> = {
       SIGNATURE_TR,
   },
   // 70 Two-step sign-in
+  file_request_approved: {
+    subject: "{{app_name}}: istediğiniz dosya indirilmeye hazır",
+    body:
+      "Merhaba {{name}},\n\n{{app_name}} uygulamasının şu dosyası için isteğiniz onaylandı: {{file}}.\n\n{{answer_line}}Dosyayı {{open_until}} tarihine kadar Derlemeler ve indirmeler sayfasından indirebilirsiniz:\n{{builds_url}}\n\n" +
+      "Güvenli bir yerde saklayın ve kimseyle paylaşmayın: bu dosyaya sahip olan kişi uygulamanızın güncellemelerini imzalayabilir." +
+      SIGNATURE_TR,
+  },
+  file_request_rejected: {
+    subject: "{{app_name}}: istediğiniz dosya hakkında",
+    body:
+      "Merhaba {{name}},\n\n{{app_name}} uygulamasının şu dosyası için isteğinizi inceledik ve onaylayamadık: {{file}}.\n\n{{answer_line}}Uygulamanız ve güncellemeleri eskisi gibi devam eder. Dosyaya hâlâ ihtiyacınız varsa bu e-postayı yanıtlayın ya da Derlemeler ve indirmeler sayfasından yeniden isteyin:\n{{builds_url}}" +
+      SIGNATURE_TR,
+  },
   two_step_on: {
     subject: "Yallapp hesabınızda iki adımlı giriş açık",
     body:

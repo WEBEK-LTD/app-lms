@@ -161,7 +161,7 @@ export const en = {
     lookArabic: "Arabic, right to left",
     seeAllFeatures: "See all features",
     setup: "<b>Setup, step by step.</b> App type, content, branding, store listing and publishing, each checked as you go.",
-    builds: "<b>Every build, ready to download.</b> APK, App Bundle, iOS build, signing key and store assets.",
+    builds: "<b>Every build, ready to download.</b> APK, App Bundle and store assets, and the iPhone app sent to TestFlight.",
     howInDetail: "How it works in detail",
     compareFeatures: "Compare all features",
     kindsLabel: "Kinds of apps",

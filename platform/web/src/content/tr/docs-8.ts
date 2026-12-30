@@ -274,7 +274,7 @@ Bir uygulamayı yalnızca sahibi silebilir. Uygulamayı panelde açın, **Uygula
 - Paketi de onunla sona erer: kartla veya PayPal ile kendiliğinden yenileniyorsa yenilemesi (eklentileriyle birlikte) durur ve başka bir ücret alınmaz. Yapılmış ödemeler yalnızca [İade politikası](/refund) kapsamında iade edilir; kayıtlarını faturalama için saklarız.
 - Kendi geliştirici hesaplarınızdaki Google Play, App Store ve diğer mağazalardaki sayfaları kalır: oradan kaldırın veya yayından çekin.
 
-Uygulamayı bir gün Google Play'de yeniden güncelleyecekseniz, önce Android yükleme anahtarını **Derlemeler ve indirmeler** sayfasından indirin (bkz. [Derlemeler ve indirmeler](/docs/builds)). Fikrinizi mi değiştirdiniz? 7 gün içinde bize yazın, uygulamayı olduğu gibi geri getirebiliriz. Sonrasında dosyalarıyla birlikte kalıcı olarak silinir.
+Uygulamayı bir gün Google Play'de yeniden güncelleyecekseniz, önce Android yükleme anahtarını **Derlemeler ve indirmeler** sayfasından bizden isteyin ve onaylanınca indirin (bkz. [Derlemeler ve indirmeler](/docs/builds)). Fikrinizi mi değiştirdiniz? 7 gün içinde bize yazın, uygulamayı olduğu gibi geri getirebiliriz. Sonrasında dosyalarıyla birlikte kalıcı olarak silinir.
 
 ## Yallapp hesabınızı silmek
 

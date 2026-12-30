@@ -1298,7 +1298,7 @@ export const TR_MARKETING: MarketingTranslation = {
         {
           title: "Kendi uygulamanız olarak yayınlanır",
           text: `Android ve iOS uygulamalarınız ${STORES} üzerinde kendi hesaplarınızla yayınlanır.`,
-          details: ["Kendi paket adınız ve bundle ID'niz", "Kendi mağaza başlığınız, açıklamalarınız ve ekran görüntüleriniz", "İndirmeye hazır Android imzalama anahtarınız"],
+          details: ["Kendi paket adınız ve bundle ID'niz", "Kendi mağaza başlığınız, açıklamalarınız ve ekran görüntüleriniz", "Her güncelleme için güvende tutulan kendi Android imzalama anahtarınız"],
         },
       ],
     },
@@ -1429,7 +1429,7 @@ export const TR_MARKETING: MarketingTranslation = {
       features: [
         {
           title: "İhtiyacınız olan her dosya",
-          text: "Android APK ve App Bundle, iOS derlemesi, imzalama anahtarınız ve mağaza görselleriniz.",
+          text: "Android APK ve App Bundle, TestFlight'a gönderilen iPhone uygulaması ve mağaza görselleriniz.",
           details: [
             "Telefona kurup denemek ve Galaxy Store, AppGallery ve GetApps için APK",
             "Google Play için App Bundle (AAB)",
@@ -1527,7 +1527,7 @@ export const TR_MARKETING: MarketingTranslation = {
     {
       topic: "Uygulama kimin",
       typical: "Bazen oluşturucunun hesabıyla yayınlanır",
-      yallapp: "Beş uygulama mağazasının hepsinde kendi hesaplarınızla yayınlanır; imzalama anahtarınızı indirebilirsiniz",
+      yallapp: "Beş uygulama mağazasının hepsinde kendi hesaplarınızla ve kendi imzalama anahtarınızla yayınlanır",
     },
     {
       topic: "Uygulamayı değiştirmek",
