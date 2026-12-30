@@ -311,7 +311,8 @@ function orderJson(ctx: OwnerContext, order: CatalogOrder, extras: OrderExtras, 
     // 175 What Cancel order offers to refund (the owner chooses: refund or not); null when nothing paid is left.
     cancel_refund: cancelRefundJson(order),
     // 96.2 To pay by bank transfer or the owner's own method: waiting (status pending) until marked paid.
-    pay_outside: order.manualPayment
+    // 315 Not once it is paid: the phone says it waits.
+    pay_outside: awaitingManualPayment(order) && order.manualPayment
       ? { method: order.manualPayment.method, name: order.manualPayment.method === "bank_transfer" ? ctx.k("Bank transfer") : order.manualPayment.name, due_at: order.manualPayment.dueAt }
       : null,
   };
@@ -423,7 +424,9 @@ export async function printOneOrder(ctx: OwnerContext, params: Record<string, st
   const { app, order } = await ownOrder(ctx, params);
   const [extras, found] = await Promise.all([orderExtras(ctx.deps.store, app.id, [order], ctx.lang), lineProducts(ctx.deps.store, app.id, [order], ctx.lang)]);
   const pictures = order.lines.map((l) => l.imageAssetId ?? (l.bundle ? null : (found.products.get(l.productId)?.imageAssetIds[0] ?? null)));
-  return printOrder(ctx, app, orderJson(ctx, order, extras, found), pictures);
+  // The sheet says how a paid one was paid too.
+  const outside = order.manualPayment ? { name: order.manualPayment.method === "bank_transfer" ? ctx.k("Bank transfer") : order.manualPayment.name } : null;
+  return printOrder(ctx, app, { ...orderJson(ctx, order, extras, found), pay_outside: outside }, pictures);
 }
 
 /** 306 The gift cards a shop prints, for its own orders and its website's. */

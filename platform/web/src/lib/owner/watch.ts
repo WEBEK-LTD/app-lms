@@ -1,5 +1,6 @@
-import { FULFILMENT_LABELS, type FulfilmentStatus } from "../catalog/fulfilment";
+import { FULFILMENT_LABELS } from "../catalog/fulfilment";
 import { contractDueAt, contractWaiting } from "../contracts/in-app";
+import type { FulfilmentStatus } from "../data/types";
 import { requireActive } from "./account";
 import { authenticateRequest } from "./auth";
 import { getFoodOrder, getRide, getShipment, stepFoodOrder } from "./engines";

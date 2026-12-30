@@ -10,6 +10,8 @@ vi.mock("@/lib/owner/push-env", () => ({
 }));
 
 import { pushRental, tellRequest } from "@/lib/owner/requests-push";
+import { formatDate } from "@/i18n/format";
+import { showroomSettingsOf } from "@/lib/showroom/settings";
 import { NOW } from "./helpers";
 import { phoneWith, world } from "./owner-content-kit";
 
@@ -38,6 +40,18 @@ describe("315 a push for a customer's request", () => {
     await tellRequest(world.store, phone.app, { showroomInquiry: { id: 4, contact, message: "Is it free?", vehicle: null } as never });
     await pushRental(world.store, phone.app, { id: 9, contact, vehicle, reference: "R-1" } as never);
     expect(sent.slice(1).map((m) => [m.data.content_kind, m.data.content_id, m.data.kind])).toEqual([["showroom-inquiries", "4", "new_message"], ["rentals", "9", "new_booking"]]);
+  });
+
+  it("says when in the shop's own time, and which class", async () => {
+    const phone = await shop("en");
+    const { timeZone } = showroomSettingsOf(null, phone.app);
+    const startsAt = new Date("2026-03-04T20:30:00Z");
+    expect(timeZone).not.toBe("UTC");
+    await tellRequest(world.store, phone.app, { testDrive: { id: 1, contact, vehicle, startsAt } as never });
+    expect(sent[0]!.body).toContain(formatDate("en", startsAt, { hour: "2-digit", minute: "2-digit", timeZone }));
+    await tellRequest(world.store, phone.app, { session: { id: 3, serviceName: "Morning yoga", startAt: startsAt } as never, name: "Omar", timeZone: "Asia/Dubai" });
+    expect(sent[1]!.body).toContain("Morning yoga");
+    expect(sent[1]!.body).toContain(formatDate("en", startsAt, { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" }));
   });
 
   it("sends nothing for a demo app", async () => {

@@ -240,7 +240,14 @@ Widget _panes(Widget list, IconData icon) => DetailPanes(
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier(0);
   ref.listen(sessionProvider, (_, _) => refresh.value++);
-  ref.listen(contractProvider, (_, _) => refresh.value++);
+  // Only when the contract starts or stops waiting: every read of it would
+  // take away the page a push just opened.
+  var waits = contractBlocks(ref);
+  ref.listen(contractProvider, (_, _) {
+    final now = contractBlocks(ref);
+    if (now != waits) refresh.value++;
+    waits = now;
+  });
   ref.listen(openingDoneProvider, (_, _) => refresh.value++);
   ref.listen(currentAppProvider, (previous, next) {
     if (previous?.id != next?.id) refresh.value++;

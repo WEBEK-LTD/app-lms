@@ -221,12 +221,14 @@ class AppointmentCard extends ConsumerWidget {
                       '${isolate(a.service)} · ${isolate(a.staff)}',
                       style: theme.textTheme.bodySmall,
                     ),
+                    // 315 Under them: beside a long name it left no room.
+                    const SizedBox(height: 6),
+                    StatusChip(
+                      appointmentStatusLabel(context, a),
+                      tone: StatusChip.toneOf(a.status),
+                    ),
                   ],
                 ),
-              ),
-              StatusChip(
-                appointmentStatusLabel(context, a),
-                tone: StatusChip.toneOf(a.status),
               ),
             ],
           ),
@@ -325,9 +327,7 @@ class AppointmentCard extends ConsumerWidget {
             for (final answer in a.answers)
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),
-                child: Text(
-                  '${isolate(answer.label)}: ${isolate(answer.value)}',
-                ),
+                child: Text('${answer.label}: ${answer.value}'),
               ),
           ],
         ),

@@ -181,6 +181,8 @@ export interface Collection {
   permission: TeamPermission;
   /** Belongs to an entry of another collection, not listed on its own. */
   parent?: string;
+  /** Not in the menu: the rest of an entry whose own page the phone has (an order). */
+  listed?: false;
   has: (app: App) => boolean;
   label: (c: Content) => string;
   /** One of them: "Add a car". */

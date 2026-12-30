@@ -37,8 +37,8 @@ const at = (w: Words, date: Date, timeZone: string) => formatDate(w.lang, date, 
 const car = (v: { make: string; model: string; year?: number } | null) => (v ? [v.make, v.model, v.year].filter(Boolean).join(" ") : "");
 
 export async function pushTestDrive(store: DataStore, app: App, d: ShowroomTestDrive): Promise<void> {
-  const { timezone } = showroomSettingsOf(await store.getShowroomSettings(app.id), app);
-  await tell(store, app, "new_booking", { key: "owner.push.testDrive", name: d.contact.name, about: (w) => `${car(d.vehicle)}, ${at(w, d.startsAt, timezone)}` }, { kind: "test-drives", id: String(d.id) }, "orders");
+  const { timeZone } = showroomSettingsOf(await store.getShowroomSettings(app.id), app);
+  await tell(store, app, "new_booking", { key: "owner.push.testDrive", name: d.contact.name, about: (w) => `${car(d.vehicle)}, ${at(w, d.startsAt, timeZone)}` }, { kind: "test-drives", id: String(d.id) }, "orders");
 }
 
 export const pushCarOffered = (store: DataStore, app: App, s: ShowroomSellRequest) => tell(store, app, "new_message", { key: "owner.push.carOffered", name: s.contact.name, about: () => car(s) }, { kind: "cars-offered", id: String(s.id) }, "messages");
@@ -51,7 +51,7 @@ export const pushRental = (store: DataStore, app: App, r: ShowroomRental) => tel
 export const pushTrip = (store: DataStore, app: App, b: TravelBooking) => tell(store, app, "new_booking", { key: "owner.push.trip", name: b.contact.name, about: () => b.reference }, { kind: "travel-bookings", id: String(b.id) }, "orders");
 
 export const pushClassBooked = (store: DataStore, app: App, s: ClassSession, name: string, timeZone: string) =>
-  tell(store, app, "new_booking", { key: "owner.push.classBooked", name, about: (w) => `${s.name}, ${at(w, s.startAt, timeZone)}` }, { kind: "classes", id: String(s.id) }, "bookings");
+  tell(store, app, "new_booking", { key: "owner.push.classBooked", name, about: (w) => `${s.serviceName}, ${at(w, s.startAt, timeZone)}` }, { kind: "classes", id: String(s.id) }, "bookings");
 
 export const pushTradeIn = (store: DataStore, app: App, r: TradeInRequest) => tell(store, app, "new_message", { key: "owner.push.tradeIn", name: r.name, about: () => `${r.model} ${r.storage}`.trim() }, { kind: "trade-ins", id: String(r.id) }, "catalog");
 
