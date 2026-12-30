@@ -91,7 +91,7 @@ Değişiklikleri burada yayınlar, önemli olanlar hakkında size e-posta gönde
   },
   terms: {
     title: "Hizmet koşulları",
-    updated: "30 Aralık 2026",
+    updated: "31 Aralık 2026",
     body: `## 1. Bu koşullar hakkında
 
 Bu koşullar Yallapp'i kullanımınızı kapsar: yallapp.com.tr'deki web sitesi, müşteri paneli, Yallapp WordPress eklentisi ve sizin için derlediğimiz mobil uygulamalar. Yallapp, İngiltere ve Galler'de 17652807 şirket numarasıyla kayıtlı YALLAPP LTD tarafından işletilir; şirketin kayıtlı adresi 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. Bu koşullarda "biz" ifadesi YALLAPP LTD anlamına gelir. Bir hesap oluşturarak bu koşulları kabul etmiş olursunuz.
@@ -118,9 +118,11 @@ Kaydolurken doğru bilgiler vermelisiniz. Hesabınız, planınızı onayladıkta
 
 Planlar ve fiyatlar fiyatlandırma sayfamızda gösterilir ya da ödeme yapmadan önce ekibimizle kararlaştırılır. Fiyatlar ABD dolarıdır. Günün kuruyla yaklaşık fiyatı görmek için başka bir para birimi seçebilirsiniz, ancak tahsilat ABD doları olarak yapılır. Stripe üzerinden kartla veya PayPal ile ödersiniz; ödeme sayfası ödemeden önce tam tutarı gösterir ve bankanız tutarı kendi kuru ve ücretleriyle çevirebilir. Ödemeyi ekibimizle de ayarlayabilirsiniz. Kartla ödenen bir plan, siz panelinizden aboneliği iptal edene kadar her dönemin sonunda aynı dönem için kendiliğinden yenilenir; PayPal'da aylık ve yıllık planlar bu şekilde yenilenir, diğer dönemler bir kez ödenir. Bir sonraki tahsilatın gününü ve tutarını ödemeden önce size gösteririz: planınızda hâlâ süre olsa bile, ödeme yaptığınız günden bir dönem sonradır. Kalan süre korunur ve planınıza eklenir. Aboneliği istediğiniz zaman iptal edebilirsiniz; planınız ödediğiniz dönemin sonuna kadar devam eder. Kupon ilk dönemin fiyatını düşürür: sonrasında plan, ödemeden önce size gösterdiğimiz tam fiyatıyla yenilenir. Ömür boyu plan bir kez ödenir ve hiç yenilenmez. Ekibimizle kararlaştırılanlar gibi diğer ödemeler tek bir dönemi kapsar: planınız bir sonraki dönem için ödeme yaptığınızda yenilenir. Planınız yenilenmezse lisansınız etkin olmaktan çıkar ve uygulamalarınız eklenti üzerinden içerik yüklemeyi durdurur.
 
+Hesabınız bir plan için Stripe üzerinden kartla ilk kez ödeme yaptığında, plan 7 günlük ücretsiz bir denemeyle başlayabilir. Kart bilgilerinizi verdiğiniz sayfa, siz onaylamadan önce bunu, ilk tahsilatın günü ve tutarıyla birlikte belirtir. Denemeyi başlatmak için kart gerekir ve deneme süresince hiçbir ücret alınmaz. Deneme bittiğinde, daha önce iptal etmediyseniz, seçtiğiniz dönemin tam ücretini (kupon kullandıysanız kuponla düşürülmüş hâliyle) tahsil ederiz ve o dönem başlar. Deneme sırasında iptal ederseniz hiçbir ücret alınmaz ve planınız denemeyle birlikte sona erer. Her hesabın bir denemesi vardır: başka bir uygulama, deneme sırasında yapılan bir yükseltme veya sonraki bir abonelik denemesiz başlar. Ömür boyu planlarda, eklentilerde, depolamada ve diğer ödeme yollarında deneme yoktur. Deneme süresince uygulamanızı tasarlayabilir, derleyebilir ve deneyebilirsiniz. Uygulamayı mağazalarda yayınlama, sürüm dosyalarını indirme ve planınızın içerdiği lisans kodları ile indirmeler, biz daha önce açmazsak ilk tahsilatla açılır.
+
 ## 6. İptal ve iadeler
 
-Bir plan için yaptığınız ilk ödemeden sonraki 3 gün içinde iptal edip tam iade alabilirsiniz. Bundan sonra mevcut dönemin ücreti iade edilmez. Tüm ayrıntılar [İade politikamızda](/refund) yer alır.
+Bir plan için yaptığınız ilk ödemeden sonraki 3 gün içinde iptal edip tam iade alabilirsiniz. Ücretsiz bir denemeden sonra ilk ödeme, deneme bittiğinde yapılan tahsilattır ve 3 gün ondan itibaren sayılır. Bundan sonra mevcut dönemin ücreti iade edilmez. Tüm ayrıntılar [İade politikamızda](/refund) yer alır.
 
 ## 7. Web siteniz, içeriğiniz ve lisanslarınız
 
@@ -173,14 +175,16 @@ YALLAPP LTD, 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5P
   },
   refund: {
     title: "İade politikası",
-    updated: "28 Aralık 2026",
+    updated: "31 Aralık 2026",
     body: `## 1. Ödemeler nasıl yapılır
 
 Yallapp planlarının ücretini panelinizde ABD doları olarak, Stripe üzerinden kartla veya PayPal ile, Yallapp'i işleten şirkete (YALLAPP LTD) ödersiniz. Ekibimizle kararlaştırdığınız şekilde de ödeyebilirsiniz. Kartla ödenen bir plan ile PayPal ile ödenen aylık veya yıllık bir plan, siz aboneliği iptal edene kadar her dönemin sonunda kendiliğinden yenilenir; diğer her ödeme tek bir dönemi kapsar, ömür boyu plan ise bir kez ödenir.
 
+Hesabınızın Stripe üzerinden kartla ödediği ilk plan, her hesap için bir kez olmak üzere 7 günlük ücretsiz bir denemeyle başlayabilir. Başlatmak için kart bilgilerinizi verirsiniz ve deneme süresince hiçbir ücret alınmaz. Deneme bittiğinde, daha önce iptal etmediyseniz, seçtiğiniz dönemin tam ücreti tahsil edilir. Deneme sırasında iptal ederseniz hiçbir ücret alınmaz, dolayısıyla iade edilecek bir şey de olmaz.
+
 ## 2. 3 gün içinde iptal
 
-Bir plan için yaptığınız ilk ödemeden sonraki 3 gün içinde iptal edebilirsiniz. Mevcut dönem için ödediğiniz tutarın tamamını, tahsil edildiği para biriminde iade ederiz. Bankanız ödemeyi çevirdiyse geri aldığınız tutar bankanızın kuruna bağlıdır.
+Bir plan için yaptığınız ilk ödemeden sonraki 3 gün içinde iptal edebilirsiniz. Ücretsiz bir denemeden sonra 3 gün, deneme bittiğinde yapılan ilk tahsilattan itibaren sayılır. Mevcut dönem için ödediğiniz tutarın tamamını, tahsil edildiği para biriminde iade ederiz. Bankanız ödemeyi çevirdiyse geri aldığınız tutar bankanızın kuruna bağlıdır.
 
 ## 3. 3 günden sonra
 
