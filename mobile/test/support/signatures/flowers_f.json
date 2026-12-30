@@ -1205,7 +1205,7 @@
          {
           "id": "sig-61",
           "type": "text",
-          "text": "[A few lines about your shop and the people who tie its bouquets]",
+          "text": "Every bouquet is tied by hand in our workshop in Cairo, on the day it is delivered.",
           "font": {
            "size": 15,
            "line_height": 1.7
@@ -1214,10 +1214,10 @@
           "dark_color": "#C9B7AE",
           "translations": {
            "ar": {
-            "text": "[بضعة أسطر عن متجرك ومن يربطون باقاته]"
+            "text": "كل باقة تُربَط يدويًا في مشغلنا في القاهرة، في يوم توصيلها."
            },
            "tr": {
-            "text": "[Dükkânınız ve buketlerini bağlayanlar hakkında birkaç satır]"
+            "text": "Her buket Kahire'deki atölyemizde, teslim edildiği gün elle bağlanır."
            }
           }
          },
@@ -2647,7 +2647,7 @@
        {
         "id": "sig-101",
         "type": "text",
-        "text": "[A few lines about your shop and the people who tie its bouquets]",
+        "text": "Every bouquet is tied by hand in our workshop in Cairo, on the day it is delivered.",
         "font": {
          "size": 16,
          "line_height": 1.8
@@ -2662,10 +2662,10 @@
         },
         "translations": {
          "ar": {
-          "text": "[بضعة أسطر عن متجرك ومن يربطون باقاته]"
+          "text": "كل باقة تُربَط يدويًا في مشغلنا في القاهرة، في يوم توصيلها."
          },
          "tr": {
-          "text": "[Dükkânınız ve buketlerini bağlayanlar hakkında birkaç satır]"
+          "text": "Her buket Kahire'deki atölyemizde, teslim edildiği gün elle bağlanır."
          }
         }
        },
@@ -2772,6 +2772,27 @@
       "children": [
        {
         "id": "sig-105",
+        "type": "product_title",
+        "font": {
+         "family": "Amiri",
+         "size": 34,
+         "weight": 400,
+         "line_height": 1.3
+        },
+        "margin": {
+         "top": 60,
+         "end": 24,
+         "bottom": 18,
+         "start": 24
+        },
+        "product_part": {
+         "look": "plain"
+        },
+        "color": "#33252A",
+        "dark_color": "#F7EFE6"
+       },
+       {
+        "id": "sig-106",
         "type": "product_gallery",
         "aspect_ratio": 0.92,
         "product_part": {
@@ -2786,27 +2807,6 @@
         }
        },
        {
-        "id": "sig-106",
-        "type": "product_title",
-        "font": {
-         "family": "Amiri",
-         "size": 29,
-         "weight": 400,
-         "line_height": 1.3
-        },
-        "margin": {
-         "top": 22,
-         "end": 20,
-         "bottom": 0,
-         "start": 20
-        },
-        "product_part": {
-         "look": "rating"
-        },
-        "color": "#33252A",
-        "dark_color": "#F7EFE6"
-       },
-       {
         "id": "sig-107",
         "type": "product_price",
         "font": {
@@ -2814,7 +2814,7 @@
          "weight": 700
         },
         "margin": {
-         "top": 8,
+         "top": 22,
          "end": 20,
          "bottom": 0,
          "start": 20
@@ -2829,6 +2829,30 @@
        },
        {
         "id": "sig-108",
+        "type": "product_description",
+        "margin": {
+         "top": 26,
+         "end": 20,
+         "bottom": 0,
+         "start": 20
+        },
+        "product_part": {
+         "look": "plain"
+        },
+        "text": "About this bouquet",
+        "color": "#33252A",
+        "dark_color": "#F7EFE6",
+        "translations": {
+         "ar": {
+          "text": "عن هذه الباقة"
+         },
+         "tr": {
+          "text": "Bu buket hakkında"
+         }
+        }
+       },
+       {
+        "id": "sig-109",
         "type": "product_variants",
         "margin": {
          "top": 22,
@@ -2845,7 +2869,7 @@
         "dark_color": "#F7EFE6"
        },
        {
-        "id": "sig-109",
+        "id": "sig-110",
         "type": "product_quantity",
         "margin": {
          "top": 18,
@@ -2862,7 +2886,7 @@
         "dark_color": "#F7EFE6"
        },
        {
-        "id": "sig-110",
+        "id": "sig-111",
         "type": "product_related",
         "margin": {
          "top": 24,
@@ -2877,7 +2901,7 @@
         "dark_color": "#F7EFE6"
        },
        {
-        "id": "sig-111",
+        "id": "sig-112",
         "type": "product_delivery",
         "margin": {
          "top": 24,
@@ -2912,30 +2936,6 @@
         }
        },
        {
-        "id": "sig-112",
-        "type": "product_description",
-        "margin": {
-         "top": 26,
-         "end": 20,
-         "bottom": 0,
-         "start": 20
-        },
-        "product_part": {
-         "look": "plain"
-        },
-        "text": "About this bouquet",
-        "color": "#33252A",
-        "dark_color": "#F7EFE6",
-        "translations": {
-         "ar": {
-          "text": "عن هذه الباقة"
-         },
-         "tr": {
-          "text": "Bu buket hakkında"
-         }
-        }
-       },
-       {
         "id": "sig-113",
         "type": "product_reviews",
         "margin": {
@@ -2945,7 +2945,7 @@
          "start": 20
         },
         "product_part": {
-         "look": "summary",
+         "look": "bars",
          "accent": "#8E2C48",
          "dark_accent": "#F0A6B8"
         },

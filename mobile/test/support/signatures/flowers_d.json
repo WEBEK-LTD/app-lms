@@ -150,7 +150,7 @@
       "label": "البحث"
      },
      "tr": {
-      "label": "Arama"
+      "label": "Ara"
      }
     }
    },
@@ -2859,7 +2859,7 @@
          "start": 20
         },
         "product_part": {
-         "look": "rating"
+         "look": "plain"
         },
         "color": "#32202A",
         "dark_color": "#FBEDF1"

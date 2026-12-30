@@ -84,7 +84,6 @@ const TAB_WORDS: Record<string, SectionWord> = {
   Greenhouse: "flGreenhouse",
   Index: "flIndex",
   "Send a gift": "flSendGift",
-  Search: "flFind",
   Favorites: "flFavorites",
 };
 

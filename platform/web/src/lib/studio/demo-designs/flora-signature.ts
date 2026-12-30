@@ -5,7 +5,7 @@ import { idOf, screen } from "./parts";
 import { signatureScreens, type SignatureDesign } from "./signature";
 import { inked, sides, sigEntry, sigImage, sigPhoto, signatureBar, signatureHeader, type SignatureInk } from "./food-signature-parts";
 import { BUILD_BOUQUET, leqaaTabs } from "./leqaa-signature";
-import { mixedProductPage } from "./product-page-mix";
+import { mixedProductPage, type ProductPageItem } from "./product-page-mix";
 
 /**
  * 313 The flower shop's looks C to F (the owner, 30 December 2026): the four
@@ -1037,20 +1037,25 @@ function floraOver(l: Flora, photo: string) {
 }
 
 /** The look's page of a product: its photos, its name and price in the look's face, its sizes, when it arrives, its words and what goes with it. */
-function productPage(ctx: SectionContext, l: Flora, o: { gallery: "pager" | "card" | "thumbs"; buy: "cart" | "price" }) {
+function productPage(ctx: SectionContext, l: Flora, o: { gallery: "pager" | "card" | "thumbs"; buy: "cart" | "price"; story?: "first"; reviews?: "bars"; title?: "plain" }) {
   const ink = { color: l.k.ink, dark_color: l.k.darkInk } as const;
   const lit = { accent: l.k.fill, dark_accent: l.k.darkFill } as const;
   const gap = (top: number) => sides(top, 20, 0, 20);
+  const story: ProductPageItem = { type: "product_description", look: "plain", text: "flAbout", node: { ...ink, margin: gap(26) } };
+  // Atelier's name is the headline over its picture, as a magazine's page.
+  const name: ProductPageItem = { type: "product_title", look: o.title ?? "rating", node: { ...ink, font: face(l, o.story === "first" ? 34 : 29), margin: o.story === "first" ? sides(60, 24, 18, 24) : gap(22) } };
   return mixedProductPage(ctx, { background: l.k.page, dark_background: l.k.darkPage }, [
+    ...(o.story === "first" ? [name] : []),
     { type: "product_gallery", look: o.gallery, radius: l.radius, node: { aspect_ratio: 0.92, ...(o.gallery === "card" ? { margin: sides(0, 16, 0, 16) } : {}) } },
-    { type: "product_title", look: "rating", node: { ...ink, font: face(l, 29), margin: gap(22) } },
-    { type: "product_price", look: "sale", ...lit, node: { color: l.k.accent, dark_color: l.k.darkAccent, font: { size: 20, weight: 700 }, margin: gap(8) } },
+    ...(o.story === "first" ? [] : [name]),
+    { type: "product_price", look: "sale", ...lit, node: { color: l.k.accent, dark_color: l.k.darkAccent, font: { size: 20, weight: 700 }, margin: gap(o.story === "first" ? 22 : 8) } },
+    ...(o.story === "first" ? [story] : []),
     { type: "product_variants", look: "chips", ...lit, node: { ...ink, margin: gap(22) } },
     { type: "product_quantity", look: "pill", ...lit, node: { ...ink, margin: gap(18) } },
     { type: "product_related", related: "addons", node: { ...ink, margin: gap(24) } },
     { type: "product_delivery", look: "card", ...lit, node: { ...ink, background: l.tint.day, dark_background: l.k.darkSurface, radius: l.radius, margin: sides(24, 16, 0, 16), padding: sides(14, 16, 14, 16) }, title: "lqDeliveryLine" },
-    { type: "product_description", look: "plain", text: "flAbout", node: { ...ink, margin: gap(26) } },
-    { type: "product_reviews", look: "summary", ...lit, node: { ...ink, margin: gap(26) } },
+    ...(o.story === "first" ? [] : [story]),
+    { type: "product_reviews", look: o.reviews ?? "summary", ...lit, node: { ...ink, margin: gap(26) } },
     { type: "product_related", look: "carousel", rows: 8, text: "flGoesWell", node: { ...ink, margin: sides(30, 20, 28, 20) } },
     { type: "product_buy", look: o.buy, ...lit, node: { pin: "bottom", radius: 26, padding: sides(12, 18, 12, 18), background: l.k.surface, dark_background: l.k.darkSurface, ...ink } },
   ]);
@@ -1135,7 +1140,7 @@ export const MAJORELLE_D: SignatureDesign = {
   home: majorelleHome,
   over: floraOver(D, P("blush-bouquet")),
   tabs: majorelleTabs,
-  pages: (ctx) => [{ slug: FIND_PAGE, title: "flFind" as SectionWord, studio: findPage(ctx) }, productPage(ctx, D, { gallery: "pager", buy: "price" })],
+  pages: (ctx) => [{ slug: FIND_PAGE, title: "flFind" as SectionWord, studio: findPage(ctx) }, productPage(ctx, D, { gallery: "pager", buy: "price", title: "plain" })],
   bar: signatureBar(D.k, { design: "minimal", background: D.k.surface, dark_background: D.k.darkSurface, labels: "always", radius: 32, margin: 16 }),
   look: pagesLook(D),
   chrome: { header: "glass", system: "glass" },
@@ -1173,7 +1178,7 @@ export const ATELIER_F: SignatureDesign = {
   home: atelierHome,
   over: floraOver(F, P("atelier")),
   tabs: atelierTabs,
-  pages: (ctx) => [{ slug: STORY_PAGE, title: "flStory" as SectionWord, studio: storyPage(ctx) }, productPage(ctx, F, { gallery: "card", buy: "price" })],
+  pages: (ctx) => [{ slug: STORY_PAGE, title: "flStory" as SectionWord, studio: storyPage(ctx) }, productPage(ctx, F, { gallery: "card", buy: "price", story: "first", reviews: "bars", title: "plain" })],
   bar: signatureBar(F.k, { design: "minimal", labels: "always" }),
   look: pagesLook(F),
   chrome: { header: "brand", system: "brand" },

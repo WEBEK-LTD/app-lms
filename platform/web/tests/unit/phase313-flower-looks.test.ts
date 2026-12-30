@@ -23,7 +23,7 @@ import { contrast } from "@/components/studio/inks";
 const NOW = new Date("2026-12-30T12:00:00Z");
 const store: App = { ...newApp("a", null, NOW, "store", null), backend: "hosted", section: "studio" } as App;
 const school: App = { ...newApp("b", null, NOW, "lms", null), backend: "hosted", section: "studio" } as App;
-const parse = (node: Record<string, unknown>, app = store) => parseStudioPage({ body: { id: "root", type: "column", children: [{ id: "n", ...node }] } }, app, NOW);
+const parse = (node: Record<string, unknown>, app = store) => parseStudioPage({ body: { id: "root", type: "column", children: [{ id: "n", ...node }] } }, app, { default: "en", available: ["en"] });
 const one = (node: Record<string, unknown>) => {
   const result = parse(node);
   if (!result.ok) throw new Error(result.errors.join("; "));

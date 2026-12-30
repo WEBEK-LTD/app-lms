@@ -14830,7 +14830,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vos réponses remplissent la commande pour vous.';
 
   @override
-  String get giftPhraseLove => 'je t’aime';
+  String get giftPhraseLove => "je t'aime";
 
   @override
   String get giftPhraseBirthday => 'joyeux anniversaire';
@@ -14868,7 +14868,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get giftCardSomeone => 'quelqu’un que vous aimez';
+  String get giftCardSomeone => "quelqu'un que vous aimez";
 
   @override
   String get giftCardUse => 'Utiliser cette carte';
@@ -14906,7 +14906,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String giftClock(int hours, int minutes) {
-    return 'Commandez dans les $hours h $minutes min pour une livraison aujourd’hui';
+    return "Commandez dans les $hours h $minutes min pour une livraison aujourd'hui";
   }
 
   @override

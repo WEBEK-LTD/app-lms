@@ -3924,7 +3924,7 @@
   "giftSentenceWhenTitle": "Quand doivent-elles arriver ?",
   "giftSentenceShow": "Voir les fleurs",
   "giftSentenceKept": "Vos réponses remplissent la commande pour vous.",
-  "giftPhraseLove": "je t’aime",
+  "giftPhraseLove": "je t'aime",
   "giftPhraseBirthday": "joyeux anniversaire",
   "giftPhraseAnniversary": "joyeux anniversaire à nous",
   "giftPhraseCongratulations": "félicitations",
@@ -3936,7 +3936,7 @@
   "giftPhraseEid": "Aïd Moubarak",
   "giftPhraseMothers": "bonne fête maman",
   "giftCardWrites": "Une carte pour {name}",
-  "giftCardSomeone": "quelqu’un que vous aimez",
+  "giftCardSomeone": "quelqu'un que vous aimez",
   "giftCardUse": "Utiliser cette carte",
   "giftCardAnother": "Un autre mot",
   "giftCardKept": "Gardée pour votre commande",
@@ -3948,7 +3948,7 @@
   "flowerWhite": "Blanc",
   "flowerPurple": "Violet",
   "flowerBlue": "Bleu",
-  "giftClock": "Commandez dans les {hours} h {minutes} min pour une livraison aujourd’hui",
+  "giftClock": "Commandez dans les {hours} h {minutes} min pour une livraison aujourd'hui",
   "flowerStems": "{count} tiges",
   "flowerEach": "{price} la tige"
 }
