@@ -1,7 +1,7 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "aed017b9-260a-46c4-9fe8-e4b6edad1d90",
+  "id": "c580c868-bca0-454b-b411-43094bae55b5",
   "prevId": "50243f67-60ef-4386-8a57-6001d6ca0884",
   "tables": {
     "account_deletion_requests": {
@@ -48575,6 +48575,13 @@
           "name": "realty_instalments_due_idx",
           "columns": [
             "app_id",
+            "due_on"
+          ],
+          "isUnique": false
+        },
+        "realty_instalments_day_idx": {
+          "name": "realty_instalments_day_idx",
+          "columns": [
             "due_on"
           ],
           "isUnique": false

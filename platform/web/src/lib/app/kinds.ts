@@ -1100,8 +1100,11 @@ export const ENGINES: Record<AppType, EngineInfo> = {
         label: "Your company",
         items: [
           { href: "/dashboard/realty/clients", label: "Clients", icon: "groups" },
+          { href: "/dashboard/realty/visits", label: "Home visits", icon: "event_available" },
+          { href: "/dashboard/realty/contracts", label: "Contracts", icon: "assignment" },
           { href: "/dashboard/realty/projects", label: "Projects", icon: "apartment" },
           { href: "/dashboard/realty/properties", label: "Properties", icon: "home_work" },
+          { href: "/dashboard/realty/reports", label: "Reports", icon: "monitoring" },
           { href: "/dashboard/realty/settings", label: "Office settings", icon: "tune" },
         ],
       },

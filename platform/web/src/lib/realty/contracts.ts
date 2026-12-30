@@ -26,7 +26,8 @@ export function paymentsOf(contract: { priceCents: number; downCents: number; ye
   return downCents > 0 ? [{ seq: 0, dueOn: startsOn, amountCents: downCents }, ...parts] : parts;
 }
 
-export const commissionOf = (priceCents: number, percent: number) => Math.round((priceCents * percent) / 100);
+/** In whole units of money, as the payments are. */
+export const commissionOf = (priceCents: number, percent: number) => Math.round((priceCents * percent) / 10_000) * 100;
 
 export interface PaymentsState {
   paidCents: number;

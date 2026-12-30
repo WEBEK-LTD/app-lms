@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SampleEntries, type SampleQuery } from "@/components/samples";
 import type { DashKey } from "@/i18n/dashboard";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { realtyPage } from "@/lib/realty/access";
@@ -13,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** 310 The company's projects, each with its picture and how much of it is sold. */
-export default async function RealtyProjectsPage() {
+export default async function RealtyProjectsPage({ searchParams }: { searchParams: Promise<SampleQuery> }) {
   const desk = await realtyPage("catalog");
   const { t } = await dashboardText();
   if (!desk) return <NotRealty title={t("realty.projects")} t={t} />;
@@ -28,6 +29,8 @@ export default async function RealtyProjectsPage() {
   );
   return (
     <RealtyPage title={t("realty.projects")} actions={projects.length ? add : null}>
+      {/* The sample projects and properties it started with, and removing them. */}
+      <SampleEntries app={desk.app} list="realty_projects" query={await searchParams} />
       {projects.length === 0 ? (
         <Empty title={t("realty.noProjects")} action={add}>
           {t("realty.noProjectsText")}

@@ -373,6 +373,14 @@ export class MemoryRealtyStore implements RealtyStore {
         .slice(0, query.limit ?? 1000),
     );
   }
+  async instalmentsDueOn(day: string) {
+    return [...this.instalments.values()]
+      .filter((p) => p.dueOn === day && p.paidAt === null && this.contracts.get(p.contractId)?.status === "signed")
+      .map((p) => {
+        const c = this.contracts.get(p.contractId)!;
+        return { appId: p.appId, contractId: c.id, amountCents: p.amountCents, unit: c.unit, project: c.project, userId: c.leadId === null ? null : (this.leads.get(c.leadId)?.userId ?? null) };
+      });
+  }
   async payInstalment(appId: string, id: number, paidAt: Date | null) {
     const p = this.own(this.instalments, appId, id);
     if (!p || (p.paidAt === null) === (paidAt === null)) return false;

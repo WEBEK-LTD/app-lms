@@ -223,5 +223,5 @@ export const realtyInstalments = mysqlTable(
     amountCents: bigint("amount_cents", { mode: "number", unsigned: true }).notNull(),
     paidAt: time("paid_at"),
   },
-  (t) => [uniqueIndex("realty_instalments_seq_unique").on(t.contractId, t.seq), index("realty_instalments_due_idx").on(t.appId, t.dueOn)],
+  (t) => [uniqueIndex("realty_instalments_seq_unique").on(t.contractId, t.seq), index("realty_instalments_due_idx").on(t.appId, t.dueOn), index("realty_instalments_day_idx").on(t.dueOn)],
 );

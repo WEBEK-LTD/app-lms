@@ -179,6 +179,8 @@ export const DASHBOARD_PATHS: readonly (readonly [string, TeamPermission])[] = [
   ["/dashboard/showroom", "settings"],
   // 310 A real estate company's clients are its messages; its projects and properties its catalog; the rest its settings.
   ["/dashboard/realty/clients", "messages"],
+  ["/dashboard/realty/visits", "messages"],
+  ["/dashboard/realty/contracts", "messages"],
   ["/dashboard/realty/projects", "catalog"],
   ["/dashboard/realty/properties", "catalog"],
   ["/dashboard/realty", "settings"],

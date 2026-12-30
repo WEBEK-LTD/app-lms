@@ -46,7 +46,7 @@ export default async function StudioProjectPage({ searchParams }: PageProps<"/st
   // 104 A delivery company: its prices and payment instead of a content source, and today's shipments and couriers.
   const delivery = app.appType === "delivery" ? await deliveryOverview(store, app, now) : null;
   // 132.62 The owner's own entries in the app's main list (content kept in Yallapp; the demo's samples don't count).
-  const items = !delivery && canHaveSamples(app) ? demoItems(demoIdOf(app)) : null;
+  const items = !delivery && canHaveSamples(app) ? (app.appType === "realty" ? ({ list: "realty_projects", noun: "projects" } as const) : demoItems(demoIdOf(app))) : null;
   const ownItems = items ? (await countList(store, app, items.list)).own : 0;
   const steps = [
     { done: card.home !== null, label: t("studio.checkDesign"), href: "/studio/editor", link: t("studio.continue") },

@@ -45,14 +45,14 @@ const WORDS: Record<RealtyNews, Record<CustomerLang, (what: string, when: string
 
 export const realtyWords = (news: RealtyNews, lang: CustomerLang, what: string, when = ""): Words => WORDS[news][lang](what, when);
 
-export async function tellClient(store: DataStore, app: App, to: { userId: number | null; lang?: string | null }, news: RealtyNews, about: { what: string; at?: Date; timeZone: string; viewingId?: number; contractId?: number }, now = new Date()): Promise<number> {
+export async function tellClient(store: DataStore, app: App, to: { userId: number | null; lang?: string | null }, news: RealtyNews, about: { what: string | ((lang: CustomerLang) => string); at?: Date; timeZone: string; viewingId?: number; contractId?: number }, now = new Date()): Promise<number> {
   if (to.userId === null) return 0;
   try {
     const lang = asLang(to.lang ?? null) ?? (await appCustomerLang(store, app.id));
     const day = news === "payment_due";
     const when = about.at ? formatDate(lang as Parameters<typeof formatDate>[0], about.at, { weekday: "long", day: "numeric", month: "long", ...(day ? {} : { hour: "2-digit", minute: "2-digit", hourCycle: "h23" as const }), timeZone: about.timeZone }) : "";
     const data: Record<string, string> = { type: "realty_update", ...(about.viewingId ? { viewing_id: String(about.viewingId) } : {}), ...(about.contractId ? { contract_id: String(about.contractId) } : {}) };
-    return await deliver(notifyDeps({ store, app, now }), to.userId, realtyWords(news, lang, about.what, when), data, true);
+    return await deliver(notifyDeps({ store, app, now }), to.userId, realtyWords(news, lang, typeof about.what === "string" ? about.what : about.what(lang), when), data, true);
   } catch (e) {
     console.error("[realty] tell", e instanceof Error ? e.message : e);
     return 0;

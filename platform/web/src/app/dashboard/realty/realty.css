@@ -645,3 +645,21 @@ a.rl-stat:hover {
     transition: none !important;
   }
 }
+
+/* A contract printed: the paper itself, without the console around it. */
+@media print {
+  body:has(.rl-print) :is(header, nav, aside, footer):not(.rl *) {
+    display: none !important;
+  }
+  .rl-print {
+    display: block;
+  }
+  .rl-print .rl-card {
+    padding: 0 0 18px;
+    border: 0;
+    break-inside: auto;
+  }
+  .rl-print li {
+    break-inside: avoid;
+  }
+}

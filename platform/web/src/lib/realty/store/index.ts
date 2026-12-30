@@ -129,6 +129,8 @@ export interface RealtyStore {
   deleteContract(appId: string, id: number): Promise<boolean>;
   /** By the day they are due. `open`: only the unpaid of signed contracts. */
   listInstalments(query: { appId: string; contractId?: number; open?: boolean; dueBy?: string; limit?: number }): Promise<RealtyInstalment[]>;
+  /** Every office's unpaid instalments of signed contracts due that day, with whose they are (the daily reminder). */
+  instalmentsDueOn(day: string): Promise<{ appId: string; contractId: number; amountCents: number; unit: string; project: string | null; userId: number | null }[]>;
   /** False when it is already so. */
   payInstalment(appId: string, id: number, paidAt: Date | null): Promise<boolean>;
 }

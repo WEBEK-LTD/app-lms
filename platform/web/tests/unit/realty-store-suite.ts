@@ -220,6 +220,7 @@ export function realtyStoreSuite(name: string, setup: () => Promise<{ store: Rea
       expect(await signContract(deps(later(9)), contract, { by: "app", name: "سارة محمد" })).toBe("ok");
       expect(await store.getContract(app, contract.id)).toMatchObject({ status: "signed", signedAt: later(9), signed: { by: "app", name: "سارة محمد" }, terms: "الشروط" });
       expect((await store.getUnit(app, unit.id))!.status).toBe("sold");
+      expect(await store.instalmentsDueOn("2027-04-30")).toEqual([{ appId: app, contractId: contract.id, amountCents: 225_000_00, unit: "فيلا ١٠٠٪_النخيل", project: null, userId: null }]);
       const [down] = await store.listInstalments({ appId: app, open: true, dueBy: "2027-02-01" });
       expect(await store.payInstalment(app, down!.id, later(10))).toBe(true);
       expect(await store.payInstalment(app, down!.id, later(11))).toBe(false);

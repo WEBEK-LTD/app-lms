@@ -13,7 +13,7 @@ export function RealtyPage({ title, intro, back, actions, children }: { title: R
       <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div className="min-w-0">
           {back ? (
-            <Link href={back.href} className="mb-1 inline-flex min-h-8 items-center gap-1 text-sm font-semibold text-(--sp-muted) no-underline hover:text-(--sp-ink)">
+            <Link href={back.href} className="mb-1 inline-flex min-h-8 print:hidden items-center gap-1 text-sm font-semibold text-(--sp-muted) no-underline hover:text-(--sp-ink)">
               <Icon name="arrow_back" size={18} />
               {back.label}
             </Link>

@@ -440,6 +440,15 @@ export class MysqlRealtyStore implements RealtyStore {
       .limit(query.limit ?? 1000);
     return rows.map((r) => r.p);
   }
+  async instalmentsDueOn(day: string) {
+    const rows = await this.db
+      .select({ appId: instalments.appId, contractId: contracts.id, amountCents: instalments.amountCents, data: contracts.data, userId: leads.userId })
+      .from(instalments)
+      .innerJoin(contracts, eq(contracts.id, instalments.contractId))
+      .leftJoin(leads, eq(leads.id, contracts.leadId))
+      .where(and(eq(instalments.dueOn, day), isNull(instalments.paidAt), eq(contracts.status, "signed")));
+    return rows.map(({ data, ...r }) => ({ ...r, unit: data.unit, project: data.project }));
+  }
   async payInstalment(appId: string, id: number, paidAt: Date | null) {
     const [r] = await this.db.update(instalments).set({ paidAt }).where(and(eq(instalments.appId, appId), eq(instalments.id, id), paidAt ? isNull(instalments.paidAt) : isNotNull(instalments.paidAt)));
     return changed(r);

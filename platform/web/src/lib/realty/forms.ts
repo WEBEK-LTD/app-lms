@@ -125,6 +125,25 @@ export const leadSchema = z.object({
   source: z.enum(REALTY_SOURCES),
 });
 
+const day = z.string().regex(/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, "date").refine((v) => !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().startsWith(v), "date");
+
+export const contractSchema = (currency: CatalogCurrency) =>
+  z
+    .object({
+      price: price(currency),
+      down: maybe(price(currency)).transform((v) => v ?? 0),
+      years: typed(0, 30),
+      every: z.union(REALTY_PLAN_MONTHS.map((n) => z.literal(n))),
+      startsOn: day,
+      commissionPercent: typed(0, 100, false),
+      terms: optional(20_000),
+    })
+    .superRefine((v, ctx) => {
+      if (v.down > v.price) ctx.addIssue({ code: "custom", path: ["down"], message: "number" });
+      // What is left has to be paid over some time.
+      if (v.years === 0 && v.down < v.price && v.down > 0) ctx.addIssue({ code: "custom", path: ["years"], message: "required" });
+    });
+
 export const settingsSchema = z.object({
   currency: z.string().refine((c): c is CatalogCurrency => (CATALOG_CURRENCIES as readonly string[]).includes(c), "required"),
   name: optional(120),

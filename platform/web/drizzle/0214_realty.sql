@@ -186,6 +186,7 @@ ALTER TABLE `realty_viewings` ADD CONSTRAINT `realty_viewings_project_id_realty_
 CREATE INDEX `realty_buildings_project_idx` ON `realty_buildings` (`app_id`,`project_id`,`position`);--> statement-breakpoint
 CREATE INDEX `realty_contracts_status_idx` ON `realty_contracts` (`app_id`,`status`,`signed_at`);--> statement-breakpoint
 CREATE INDEX `realty_instalments_due_idx` ON `realty_instalments` (`app_id`,`due_on`);--> statement-breakpoint
+CREATE INDEX `realty_instalments_day_idx` ON `realty_instalments` (`due_on`);--> statement-breakpoint
 CREATE INDEX `realty_lead_events_lead_idx` ON `realty_lead_events` (`app_id`,`lead_id`,`id`);--> statement-breakpoint
 CREATE INDEX `realty_leads_stage_idx` ON `realty_leads` (`app_id`,`stage`,`updated_at`);--> statement-breakpoint
 CREATE INDEX `realty_leads_agent_idx` ON `realty_leads` (`app_id`,`agent_id`,`stage`);--> statement-breakpoint

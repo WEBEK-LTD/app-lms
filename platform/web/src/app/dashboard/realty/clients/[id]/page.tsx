@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
@@ -12,6 +13,7 @@ import { getRealtyStore } from "@/lib/realty/store/server";
 import type { RealtyEvent, RealtyEventKind, RealtyUnit } from "@/lib/realty/types";
 import { Card, NotRealty, RealtyPage } from "../../parts";
 import { ago, dayAndTime, leadWhen } from "../words";
+import { AddVisit, VisitAnswers } from "../../visits/work";
 import { AgentPicker, ClientDetails, ContactForm, Stages, TakeUnit } from "./work";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,13 +34,15 @@ export default async function RealtyClientPage({ params, searchParams }: { param
   const lead = Number.isSafeInteger(id) && id > 0 ? await store.getLead(app, id) : null;
   if (!lead || !maySee(desk, lead)) notFound();
   const now = new Date();
-  const [settings, people, events, projects, unit, free] = await Promise.all([
+  const [settings, people, events, projects, unit, free, visits, contracts] = await Promise.all([
     settingsOf(desk.app),
     realtyPeople(desk.context),
     store.listEvents(app, id),
     store.listProjects(app),
     lead.unitId === null ? null : store.getUnit(app, lead.unitId),
     hasWish(lead.wish) ? store.listUnits({ appId: app, status: "available", active: true }) : [],
+    store.listViewings({ appId: app, leadId: id }),
+    store.listContracts({ appId: app, leadId: id }),
   ]);
   const models = (await Promise.all([...new Set([...free, ...(unit ? [unit] : [])].flatMap((u) => (u.projectId === null ? [] : [u.projectId])))].map((p) => store.listModels(app, p)))).flat();
   const matches = matchUnits(lead.wish, free, projects, models).filter((m) => m.unit.id !== lead.unitId);
@@ -60,6 +64,10 @@ export default async function RealtyClientPage({ params, searchParams }: { param
     const what = t(`realty.ev_${e.kind}` as DashKey);
     return data.result ? `${what}: ${t(`realty.result_${data.result}` as DashKey)}` : what;
   };
+  const places = [...(unit ? [{ value: `unit:${unit.id}`, label: [t("realty.unitN", { code: unit.title ?? unit.code }), unit.projectId === null ? null : projectOf.get(unit.projectId)].filter(Boolean).join(" · ") }] : []), ...projects.filter((p) => p.status === "published").map((p) => ({ value: `project:${p.id}`, label: p.name })), { value: "office:", label: t("realty.visitOffice") }];
+  const openVisits = visits.filter((v) => v.status === "requested" || v.status === "confirmed").sort((a, b) => a.at.getTime() - b.at.getTime());
+  // One contract at a time for a unit: a cancelled one leaves it free for another.
+  const mayWrite = unit !== null && unit.purpose === "sale" && lead.stage !== "lost" && (unit.leadId === null || unit.leadId === lead.id) && !contracts.some((c) => c.unitId === unit.id && c.status !== "cancelled");
   const whatsapp = lead.phone?.replace(/\D/g, "");
   return (
     <RealtyPage
@@ -140,6 +148,47 @@ export default async function RealtyClientPage({ params, searchParams }: { param
             ) : (
               <p className="m-0 text-[15px] text-(--sp-muted)">{t("realty.noUnitYet")}</p>
             )}
+          </Card>
+          {contracts.length || mayWrite ? (
+            <Card title={t("realty.contracts")}>
+              {contracts.length ? (
+                <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                  {contracts.map((c) => (
+                    <li key={c.id} className="flex flex-wrap items-baseline justify-between gap-3">
+                      <Link href={`/dashboard/realty/contracts/${c.id}`} className="text-[16px] font-bold text-(--sp-ink)">
+                        {t("realty.contractN", { number: c.number })}
+                      </Link>
+                      <span className="text-[14.5px] text-(--sp-muted)">{[c.unit, t(`realty.contract_${c.status}` as DashKey)].join(" · ")}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {mayWrite ? (
+                <Link href={`/dashboard/realty/contracts/new?client=${id}`} className="rl-btn self-start">
+                  {t("realty.cWrite")}
+                </Link>
+              ) : null}
+            </Card>
+          ) : null}
+          <Card title={t("realty.visits")}>
+            {openVisits.length ? (
+              <ul className="m-0 flex list-none flex-col gap-4 p-0">
+                {openVisits.map((v) => (
+                  <li key={v.id} className="flex flex-col gap-2.5">
+                    <div>
+                      <p className="m-0 text-[16px] font-bold">{dayAndTime(text, v.at, now, settings.timeZone)}</p>
+                      <p className="m-0 text-[14.5px] text-(--sp-muted)">
+                        <bdi>{v.what}</bdi> · {t(`realty.visit_${v.status}` as DashKey)}
+                      </p>
+                    </div>
+                    <span className="self-start">
+                      <VisitAnswers id={v.id} answers={v.at <= now ? ["done", "missed"] : v.status === "requested" ? ["confirmed", "cancelled"] : ["cancelled"]} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <AddVisit leadId={id} places={places} />
           </Card>
           {lead.stage === "won" ? null : (
             <Card title={t("realty.suits")}>

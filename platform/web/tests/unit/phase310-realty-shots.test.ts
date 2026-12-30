@@ -52,7 +52,7 @@ async function company(lang: "en" | "ar" | "tr") {
   const app: App = { ...newApp(client.id, null, NOW, "realty"), section: "studio", backend: "hosted", connector: { kind: "realty" }, appName: lang === "ar" ? "مساكن" : "Masaken" };
   await store.createApp(app);
   const settings = { ...DEFAULT_REALTY_SETTINGS, currency: "EGP" as const, name: app.appName, city: lang === "ar" ? "القاهرة" : "Cairo", phone: "+447700900100", whatsapp: "+447700900100", timeZone: "Africa/Cairo", leads: { ...DEFAULT_REALTY_SETTINGS.leads, agents: [owner.id] }, contracts: { terms: lang === "ar" ? "يستلم المشتري الوحدة في موعد التسليم المذكور أعلاه.\nيُسدَّد كل قسط في موعده، ويُمنح المشتري مهلة أسبوعين.\nتتحمل الشركة إصلاح عيوب البناء لمدة عشر سنوات." : "The buyer receives the home on the handover date above.\nEach instalment is paid when it is due, with two weeks of grace.\nThe company repairs building defects for ten years.", commissionPercent: 2.5 } };
-  await realty.saveSettings(app.id, settings, NOW);
+  await realty.saveSettings(app.id, settings);
   const made = await makeRealtySamples({ realty, app, now: NOW, lang, sample: false, photo: async (name) => name });
   const connector = new RealtyConnector({ store, app, assetUrl: photoUrl, realty: async () => realty, settings: async () => settings, people: async () => new Set([owner.id]) });
   const user = (await store.createHostedUser({ appId: app.id, phone: "+447700900101", name: lang === "ar" ? "ليلى حسن" : "Layla Hassan", email: null, city: null, now: NOW }))!;

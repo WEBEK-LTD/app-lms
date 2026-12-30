@@ -143,6 +143,8 @@ export function screensOf(id: DemoId): AppScreen[] {
 
 /** What the entries a demo brings are called. */
 export type ItemNoun =
+  // 310
+  | "projects"
   | "courses"
   | "products"
   | "dishes"
