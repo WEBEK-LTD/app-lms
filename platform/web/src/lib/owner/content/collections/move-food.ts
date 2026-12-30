@@ -432,7 +432,7 @@ export const choiceLines = (sent: Sent): string =>
     .map((r) => {
       const list = (r.choices ?? "")
         .split(/[\r\n]+/)
-        .map((x) => wordsIn(x).replace(/\+\s*([\d.,٠-٩٫٬]+)(?=\s*(?:\(|$))/, (_m, amount: string) => `+${amountIn(amount)}`))
+        .map((x) => wordsIn(x).replace(/\+\s*([\d.,\u0660-\u0669\u066b\u066c]+)(?=\s*(?:\(|$))/, (_m, amount: string) => `+${amountIn(amount)}`))
         .filter(Boolean);
       return `${wordsIn(r.group ?? "")} (${(r.min ?? "").trim() || "0"}-${(r.max ?? "").trim() || "1"}): ${list.join(", ")}`;
     })

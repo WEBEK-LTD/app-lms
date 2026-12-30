@@ -119,7 +119,7 @@ describe("124 Admin › Occasions actions", () => {
   it("has audit labels, and a place in the admin's menu next to Coupons with an icon of the set", () => {
     for (const action of ["occasion.create", "occasion.update", "occasion.next_year", "occasion.delete"]) expect(AUDIT_ACTIONS).toHaveProperty([action]);
     expect(AUDIT_TARGETS).toMatchObject({ occasion: "Occasion" });
-    const layout = readFileSync(path.join(process.cwd(), "src/app/admin/layout.tsx"), "utf8");
+    const layout = readFileSync(path.join(process.cwd(), "src/lib/admin/menu.ts"), "utf8");
     expect(layout).toMatch(/"\/admin\/coupons".*\n.*\n\s*\{ href: "\/admin\/occasions", label: "Occasions", icon: "event" \}/);
     expect(ICON_NAMES).toContain("event");
   });
