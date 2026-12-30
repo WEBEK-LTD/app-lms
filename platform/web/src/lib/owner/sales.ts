@@ -1,4 +1,5 @@
-import { morningBriefJson } from "./prime-jobs";
+import { morningBriefJson, realtyBriefJson } from "./prime-jobs";
+import { getRealtyStore } from "../realty/store/get";
 import { moneyLang } from "./money-lang";
 import { deliverToJson, orderAmountsJson, orderCustomerJson, orderExtras, orderLinesJson, ownerDeliveryJson, type OrderExtras } from "./order-details";
 import { inAppFigures } from "../analytics/sales";
@@ -200,7 +201,7 @@ export async function today(ctx: OwnerContext, params: Record<string, string>): 
   const compare = areas.prime
     ? {
         compare: await todayCompare(ctx, sold, day),
-        morning_brief: await morningBriefJson(sold, day.zone, day.date, ctx.t),
+        morning_brief: areas.realty ? await realtyBriefJson(ctx.deps.realty ?? (await getRealtyStore()), app.id, day.zone, day.date, ctx.t) : await morningBriefJson(sold, day.zone, day.date, ctx.t),
         // 132 The person's sales goal and how far it is.
         goal: await todayGoalJson(ctx, app, sold, goal, day.zone),
       }

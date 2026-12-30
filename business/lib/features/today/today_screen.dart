@@ -628,7 +628,13 @@ class _QuickActions extends StatelessWidget {
       if (f.memberCheckIn) (AppIcons.scan, l10n.actionScan, Paths.memberScan),
       if (f.memberCheckIn) (AppIcons.members, l10n.members, Paths.members),
       if (f.media) (AppIcons.upload, l10n.actionUpload, Paths.media),
-      if (f.preview) (AppIcons.preview, l10n.actionPreview, Paths.preview),
+      // 310 An office's visits have the preview's name in Arabic.
+      if (f.preview)
+        (
+          AppIcons.preview,
+          f.realty ? l10n.realtySeeApp : l10n.actionPreview,
+          Paths.preview,
+        ),
     ];
     if (actions.isEmpty) return const SizedBox.shrink();
     return Column(

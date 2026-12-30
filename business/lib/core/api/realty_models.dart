@@ -184,15 +184,19 @@ class RealtyContractLine {
     required this.unit,
     required this.statusLabel,
     required this.price,
+    this.id,
   });
 
   factory RealtyContractLine.fromJson(Json json) => RealtyContractLine(
+    id: optStr(json, 'id'),
     number: str(json, 'number'),
     unit: str(json, 'unit'),
     statusLabel: str(json, 'status_label'),
     price: str(json, 'price'),
   );
 
+  /// Null when someone else of the team wrote it.
+  final String? id;
   final String number;
   final String unit;
   final String statusLabel;
@@ -298,3 +302,406 @@ List<String> _texts(Object? value) => [
     for (final v in value)
       if (v is String && v.isNotEmpty) v,
 ];
+
+/// How many units are free, on hold, reserved and sold.
+class RealtyUnitCounts {
+  const RealtyUnitCounts({
+    this.available = 0,
+    this.held = 0,
+    this.reserved = 0,
+    this.sold = 0,
+  });
+
+  factory RealtyUnitCounts.read(Json json, String key) {
+    final c = optObject(json, key) ?? const <String, dynamic>{};
+    return RealtyUnitCounts(
+      available: integer(c, 'available'),
+      held: integer(c, 'held'),
+      reserved: integer(c, 'reserved'),
+      sold: integer(c, 'sold'),
+    );
+  }
+
+  final int available;
+  final int held;
+  final int reserved;
+  final int sold;
+
+  int get total => available + held + reserved + sold;
+}
+
+class RealtyProject {
+  const RealtyProject({
+    required this.id,
+    required this.name,
+    required this.statusLabel,
+    required this.units,
+    this.city,
+    this.photoUrl,
+  });
+
+  factory RealtyProject.fromJson(Json json) => RealtyProject(
+    id: str(json, 'id'),
+    name: str(json, 'name'),
+    city: optStr(json, 'city'),
+    statusLabel: str(json, 'status_label'),
+    photoUrl: optStr(json, 'photo_url'),
+    units: RealtyUnitCounts.read(json, 'units'),
+  );
+
+  final String id;
+  final String name;
+  final String? city;
+  final String statusLabel;
+  final String? photoUrl;
+  final RealtyUnitCounts units;
+}
+
+class RealtyProjects {
+  const RealtyProjects({required this.items, required this.properties});
+
+  factory RealtyProjects.fromJson(Json json) => RealtyProjects(
+    items: listOf(json, 'items', RealtyProject.fromJson),
+    properties: RealtyUnitCounts.read(json, 'properties'),
+  );
+
+  final List<RealtyProject> items;
+
+  /// What is sold or rented one by one, outside the projects.
+  final RealtyUnitCounts properties;
+}
+
+/// A unit in the office's list, with whose it is when they may see them.
+class RealtyListUnit {
+  const RealtyListUnit({
+    required this.id,
+    required this.title,
+    required this.line,
+    required this.status,
+    required this.statusLabel,
+    required this.purposeLabel,
+    this.price,
+    this.photoUrl,
+    this.clientId,
+    this.clientName,
+  });
+
+  factory RealtyListUnit.fromJson(Json json) {
+    final client = optObject(json, 'client');
+    return RealtyListUnit(
+      id: str(json, 'id'),
+      title: str(json, 'title'),
+      line: str(json, 'line'),
+      price: optStr(json, 'price'),
+      status: str(json, 'status'),
+      statusLabel: str(json, 'status_label'),
+      purposeLabel: str(json, 'purpose_label'),
+      photoUrl: optStr(json, 'photo_url'),
+      clientId: client == null ? null : str(client, 'id'),
+      clientName: client == null ? null : str(client, 'name'),
+    );
+  }
+
+  final String id;
+  final String title;
+  final String line;
+  final String? price;
+
+  /// available, held, reserved, sold.
+  final String status;
+  final String statusLabel;
+  final String purposeLabel;
+  final String? photoUrl;
+  final String? clientId;
+  final String? clientName;
+}
+
+/// A payment due on some contract.
+class RealtyDuePayment {
+  const RealtyDuePayment({
+    required this.contractId,
+    required this.client,
+    required this.unit,
+    required this.amount,
+    required this.day,
+    this.late = false,
+  });
+
+  factory RealtyDuePayment.fromJson(Json json) => RealtyDuePayment(
+    contractId: str(json, 'contract_id'),
+    client: str(json, 'client'),
+    unit: str(json, 'unit'),
+    amount: str(json, 'amount'),
+    day: str(json, 'day'),
+    late: boolean(json, 'late'),
+  );
+
+  final String contractId;
+  final String client;
+  final String unit;
+  final String amount;
+  final String day;
+  final bool late;
+}
+
+class RealtyContractItem {
+  const RealtyContractItem({
+    required this.id,
+    required this.number,
+    required this.client,
+    required this.unit,
+    required this.price,
+    required this.status,
+    required this.statusLabel,
+    this.agent,
+  });
+
+  factory RealtyContractItem.fromJson(Json json) => RealtyContractItem(
+    id: str(json, 'id'),
+    number: str(json, 'number'),
+    client: str(json, 'client'),
+    unit: str(json, 'unit'),
+    price: str(json, 'price'),
+    status: str(json, 'status'),
+    statusLabel: str(json, 'status_label'),
+    agent: optStr(json, 'agent'),
+  );
+
+  final String id;
+  final String number;
+  final String client;
+  final String unit;
+  final String price;
+
+  /// draft, sent, signed, cancelled.
+  final String status;
+  final String statusLabel;
+  final String? agent;
+}
+
+/// A page of contracts, with the money due on all of them.
+class RealtyContracts {
+  const RealtyContracts({
+    required this.items,
+    required this.dueSoon,
+    required this.dueDays,
+    this.signed = 0,
+    this.late,
+    this.payments = const [],
+    this.hasMore = false,
+  });
+
+  factory RealtyContracts.fromJson(Json json) => RealtyContracts(
+    items: listOf(json, 'items', RealtyContractItem.fromJson),
+    signed: integer(optObject(json, 'counts') ?? const {}, 'signed'),
+    dueSoon: str(json, 'due_soon'),
+    dueDays: integer(json, 'due_days'),
+    late: optStr(json, 'late'),
+    payments: listOf(json, 'payments', RealtyDuePayment.fromJson),
+    hasMore: integer(json, 'page', 1) < integer(json, 'total_pages', 1),
+  );
+
+  final List<RealtyContractItem> items;
+  final int signed;
+  final String dueSoon;
+  final int dueDays;
+  final String? late;
+  final List<RealtyDuePayment> payments;
+  final bool hasMore;
+}
+
+class RealtyPayment {
+  const RealtyPayment({
+    required this.label,
+    required this.day,
+    required this.amount,
+    this.paid = false,
+    this.late = false,
+  });
+
+  factory RealtyPayment.fromJson(Json json) => RealtyPayment(
+    label: str(json, 'label'),
+    day: str(json, 'day'),
+    amount: str(json, 'amount'),
+    paid: boolean(json, 'paid'),
+    late: boolean(json, 'late'),
+  );
+
+  final String label;
+  final String day;
+  final String amount;
+  final bool paid;
+  final bool late;
+}
+
+class RealtyContract {
+  const RealtyContract({
+    required this.number,
+    required this.status,
+    required this.statusLabel,
+    required this.client,
+    required this.unit,
+    required this.price,
+    this.phone,
+    this.leadId,
+    this.place,
+    this.area,
+    this.signed,
+    this.paid,
+    this.left,
+    this.late,
+    this.paidPercent = 0,
+    this.payments = const [],
+    this.commission,
+    this.commissionLine,
+    this.terms,
+  });
+
+  factory RealtyContract.fromJson(Json json) {
+    final c = optObject(json, 'commission');
+    return RealtyContract(
+      number: str(json, 'number'),
+      status: str(json, 'status'),
+      statusLabel: str(json, 'status_label'),
+      client: str(json, 'client'),
+      phone: optStr(json, 'phone'),
+      leadId: optStr(json, 'lead_id'),
+      unit: str(json, 'unit'),
+      place: optStr(json, 'place'),
+      area: optStr(json, 'area'),
+      price: str(json, 'price'),
+      signed: optStr(json, 'signed'),
+      paid: optStr(json, 'paid'),
+      left: optStr(json, 'left'),
+      late: optStr(json, 'late'),
+      paidPercent: integer(json, 'paid_percent'),
+      payments: listOf(json, 'payments', RealtyPayment.fromJson),
+      commission: c == null ? null : str(c, 'amount'),
+      commissionLine: c == null
+          ? null
+          : [?optStr(c, 'agent'), str(c, 'says')].join(' · '),
+      terms: optStr(json, 'terms'),
+    );
+  }
+
+  final String number;
+  final String status;
+  final String statusLabel;
+  final String client;
+  final String? phone;
+
+  /// The client's page, when they may open it.
+  final String? leadId;
+  final String unit;
+  final String? place;
+  final String? area;
+  final String price;
+
+  /// Who signed it, how and when.
+  final String? signed;
+  final String? paid;
+  final String? left;
+  final String? late;
+  final int paidPercent;
+  final List<RealtyPayment> payments;
+  final String? commission;
+  final String? commissionLine;
+  final String? terms;
+}
+
+class RealtyAgentLine {
+  const RealtyAgentLine({
+    required this.name,
+    required this.clients,
+    required this.visits,
+    required this.contracts,
+    required this.sold,
+    required this.commission,
+  });
+
+  factory RealtyAgentLine.fromJson(Json json) => RealtyAgentLine(
+    name: str(json, 'name'),
+    clients: integer(json, 'clients'),
+    visits: integer(json, 'visits'),
+    contracts: integer(json, 'contracts'),
+    sold: str(json, 'sold'),
+    commission: str(json, 'commission'),
+  );
+
+  final String name;
+  final int clients;
+  final int visits;
+  final int contracts;
+  final String sold;
+  final String commission;
+}
+
+class RealtySourceLine {
+  const RealtySourceLine({
+    required this.label,
+    required this.clients,
+    required this.won,
+  });
+
+  factory RealtySourceLine.fromJson(Json json) => RealtySourceLine(
+    label: str(json, 'label'),
+    clients: integer(json, 'clients'),
+    won: integer(json, 'won'),
+  );
+
+  final String label;
+  final int clients;
+  final int won;
+}
+
+/// A commission still to pay.
+class RealtyCommission {
+  const RealtyCommission({
+    required this.contractId,
+    required this.agent,
+    required this.about,
+    required this.amount,
+  });
+
+  factory RealtyCommission.fromJson(Json json) => RealtyCommission(
+    contractId: str(json, 'contract_id'),
+    agent: str(json, 'agent'),
+    about: str(json, 'about'),
+    amount: str(json, 'amount'),
+  );
+
+  final String contractId;
+  final String agent;
+  final String about;
+  final String amount;
+}
+
+class RealtyReport {
+  const RealtyReport({
+    required this.clients,
+    required this.visits,
+    required this.contracts,
+    required this.sold,
+    this.agents = const [],
+    this.sources = const [],
+    this.commissions = const [],
+  });
+
+  factory RealtyReport.fromJson(Json json) => RealtyReport(
+    clients: integer(json, 'clients'),
+    visits: integer(json, 'visits'),
+    contracts: integer(json, 'contracts'),
+    sold: str(json, 'sold'),
+    agents: listOf(json, 'agents', RealtyAgentLine.fromJson),
+    sources: listOf(json, 'sources', RealtySourceLine.fromJson),
+    commissions: listOf(json, 'commissions', RealtyCommission.fromJson),
+  );
+
+  final int clients;
+  final int visits;
+  final int contracts;
+  final String sold;
+  final List<RealtyAgentLine> agents;
+  final List<RealtySourceLine> sources;
+  final List<RealtyCommission> commissions;
+}

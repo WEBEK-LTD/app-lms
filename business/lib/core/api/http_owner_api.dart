@@ -1398,6 +1398,49 @@ class HttpOwnerApi implements OwnerApi {
   );
 
   @override
+  Future<RealtyProjects> realtyProjects(String appId) async =>
+      RealtyProjects.fromJson(await _get(_realty(appId, 'projects')));
+
+  @override
+  Future<Paged<RealtyListUnit>> realtyUnits(
+    String appId, {
+    required String project,
+    String status = 'all',
+    String? query,
+    int page = 1,
+  }) async => Paged.fromJson(
+    await _get(
+      _realty(appId, 'units'),
+      query: {..._listQuery('status', status, query, page), 'project': project},
+    ),
+    RealtyListUnit.fromJson,
+  );
+
+  @override
+  Future<RealtyContracts> realtyContracts(
+    String appId, {
+    String status = 'all',
+    int page = 1,
+  }) async => RealtyContracts.fromJson(
+    await _get(
+      _realty(appId, 'contracts'),
+      query: _listQuery('status', status, null, page),
+    ),
+  );
+
+  @override
+  Future<RealtyContract> realtyContract(String appId, String id) async =>
+      RealtyContract.fromJson(
+        await _get(_realty(appId, 'contracts/${_id(id)}')),
+      );
+
+  @override
+  Future<RealtyReport> realtyReport(String appId, String period) async =>
+      RealtyReport.fromJson(
+        await _get(_realty(appId, 'report'), query: {'period': period}),
+      );
+
+  @override
   Future<RealtyVisit> answerRealtyVisit(
     String appId,
     String id,

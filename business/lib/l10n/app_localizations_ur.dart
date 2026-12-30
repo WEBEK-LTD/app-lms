@@ -6044,6 +6044,124 @@ class AppLocalizationsUr extends AppLocalizations {
   String get realtyNote => 'نوٹ لکھیں';
 
   @override
+  String get realtyOffice => 'دفتر';
+
+  @override
+  String get realtyProjects => 'منصوبے';
+
+  @override
+  String get realtyProperties => 'الگ جائیدادیں';
+
+  @override
+  String get realtyEverything => 'سب';
+
+  @override
+  String get realtyFree => 'دستیاب';
+
+  @override
+  String get realtyHeld => 'ہولڈ پر';
+
+  @override
+  String get realtyReserved => 'محفوظ';
+
+  @override
+  String get realtySoldUnits => 'فروخت';
+
+  @override
+  String get realtyNoUnits => 'یہاں کوئی یونٹ نہیں';
+
+  @override
+  String get realtyFindUnit => 'یونٹ نمبر یا نام';
+
+  @override
+  String get realtyNoContracts => 'یہاں کوئی معاہدہ نہیں';
+
+  @override
+  String get realtyDraft => 'مسودہ';
+
+  @override
+  String get realtySent => 'بھیجا گیا';
+
+  @override
+  String get realtySigned => 'دستخط شدہ';
+
+  @override
+  String get realtyCancelled => 'منسوخ';
+
+  @override
+  String realtyDueSoon(String days) {
+    return '$days دن میں واجب';
+  }
+
+  @override
+  String get realtyLateMoney => 'تاخیر';
+
+  @override
+  String get realtyPaymentsDue => 'واجب ادائیگیاں';
+
+  @override
+  String get realtyPayments => 'ادائیگیاں';
+
+  @override
+  String get realtyPaid => 'ادا شدہ';
+
+  @override
+  String get realtyLeft => 'باقی';
+
+  @override
+  String get realtyCommission => 'کمیشن';
+
+  @override
+  String get realtyCommissionsDue => 'واجب الادا کمیشن';
+
+  @override
+  String get realtyClientPage => 'گاہک کھولیں';
+
+  @override
+  String get realtyTerms => 'شرائط';
+
+  @override
+  String get realtyReport => 'رپورٹس';
+
+  @override
+  String get realtyReportHelp => 'فروخت، ٹیم اور گاہکوں کا ذریعہ';
+
+  @override
+  String get realtySeeApp => 'ایپ دیکھیں';
+
+  @override
+  String get realtyThisMonth => 'اس مہینے';
+
+  @override
+  String get realtyLastMonth => 'پچھلے مہینے';
+
+  @override
+  String get realtyQuarter => '3 مہینے';
+
+  @override
+  String get realtyYear => 'اس سال';
+
+  @override
+  String get realtyNewClients => 'نئے گاہک';
+
+  @override
+  String get realtySoldFor => 'فروخت کی رقم';
+
+  @override
+  String get realtyTeam => 'ٹیم';
+
+  @override
+  String get realtySources => 'گاہک کہاں سے آئے';
+
+  @override
+  String realtyBought(String count) {
+    return '$count نے خریدا';
+  }
+
+  @override
+  String get realtyNoReport => 'اس مدت میں ابھی کچھ نہیں';
+
+  @override
   String minutesAgo(int count) {
     return '$count منٹ پہلے';
   }

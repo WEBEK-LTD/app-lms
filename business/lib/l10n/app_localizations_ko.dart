@@ -5946,6 +5946,124 @@ class AppLocalizationsKo extends AppLocalizations {
   String get realtyNote => '메모 쓰기';
 
   @override
+  String get realtyOffice => '사무실';
+
+  @override
+  String get realtyProjects => '프로젝트';
+
+  @override
+  String get realtyProperties => '개별 매물';
+
+  @override
+  String get realtyEverything => '전체';
+
+  @override
+  String get realtyFree => '분양 가능';
+
+  @override
+  String get realtyHeld => '보류';
+
+  @override
+  String get realtyReserved => '예약됨';
+
+  @override
+  String get realtySoldUnits => '판매됨';
+
+  @override
+  String get realtyNoUnits => '세대가 없습니다';
+
+  @override
+  String get realtyFindUnit => '호수 또는 이름';
+
+  @override
+  String get realtyNoContracts => '계약이 없습니다';
+
+  @override
+  String get realtyDraft => '초안';
+
+  @override
+  String get realtySent => '보냄';
+
+  @override
+  String get realtySigned => '서명됨';
+
+  @override
+  String get realtyCancelled => '취소됨';
+
+  @override
+  String realtyDueSoon(String days) {
+    return '$days일 내 납부';
+  }
+
+  @override
+  String get realtyLateMoney => '연체';
+
+  @override
+  String get realtyPaymentsDue => '납부 예정';
+
+  @override
+  String get realtyPayments => '납부 내역';
+
+  @override
+  String get realtyPaid => '납부됨';
+
+  @override
+  String get realtyLeft => '남음';
+
+  @override
+  String get realtyCommission => '수수료';
+
+  @override
+  String get realtyCommissionsDue => '지급할 수수료';
+
+  @override
+  String get realtyClientPage => '고객 열기';
+
+  @override
+  String get realtyTerms => '조건';
+
+  @override
+  String get realtyReport => '보고서';
+
+  @override
+  String get realtyReportHelp => '판매, 팀, 고객 유입 경로';
+
+  @override
+  String get realtySeeApp => '앱 보기';
+
+  @override
+  String get realtyThisMonth => '이번 달';
+
+  @override
+  String get realtyLastMonth => '지난달';
+
+  @override
+  String get realtyQuarter => '3개월';
+
+  @override
+  String get realtyYear => '올해';
+
+  @override
+  String get realtyNewClients => '새 고객';
+
+  @override
+  String get realtySoldFor => '판매 금액';
+
+  @override
+  String get realtyTeam => '팀';
+
+  @override
+  String get realtySources => '고객 유입 경로';
+
+  @override
+  String realtyBought(String count) {
+    return '$count명 구매';
+  }
+
+  @override
+  String get realtyNoReport => '이 기간에는 아직 없습니다';
+
+  @override
   String minutesAgo(int count) {
     return '$count분 전';
   }

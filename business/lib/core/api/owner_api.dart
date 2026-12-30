@@ -518,6 +518,28 @@ abstract class OwnerApi {
     required RealtyPlace place,
     String? note,
   });
+  Future<RealtyProjects> realtyProjects(String appId);
+
+  /// [project]: its ID, or `none` for the properties outside projects;
+  /// [status]: all, available, held, reserved or sold.
+  Future<Paged<RealtyListUnit>> realtyUnits(
+    String appId, {
+    required String project,
+    String status = 'all',
+    String? query,
+    int page = 1,
+  });
+
+  /// [status]: all, draft, sent, signed or cancelled.
+  Future<RealtyContracts> realtyContracts(
+    String appId, {
+    String status = 'all',
+    int page = 1,
+  });
+  Future<RealtyContract> realtyContract(String appId, String id);
+
+  /// [period]: month, last, quarter or year. Only with the app's settings.
+  Future<RealtyReport> realtyReport(String appId, String period);
   Future<RealtyVisit> answerRealtyVisit(String appId, String id, String status);
 
   // 125 The marketplace.

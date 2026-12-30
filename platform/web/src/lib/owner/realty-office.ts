@@ -4,7 +4,7 @@ import { AHEAD_DAYS, paymentsState, readContracts } from "../realty/contracts";
 import { realtyMoney } from "../realty/pricing";
 import { readReport, REALTY_PERIODS } from "../realty/report";
 import { REALTY_CONTRACT_STATUSES, REALTY_UNIT_STATUSES, type RealtyContract, type RealtyUnit, type RealtyUnitStatus } from "../realty/types";
-import { unitLine } from "../realty/words";
+import { unitDetails, unitName } from "../realty/words";
 import { teamCan } from "../team/permissions";
 import { intParam, invalid, notAllowed, notFound, pageJson, paging, type OwnerContext, type OwnerResult } from "./http";
 import { workOf, type Work } from "./realty";
@@ -85,8 +85,8 @@ export async function listUnits(ctx: OwnerContext, params: Record<string, string
         return {
           id: u.id,
           code: u.code,
-          title: u.title ?? t("realty.unitN", { code: u.code }),
-          line: u.projectId === null ? [u.city, unitLine(w.text, { ...u, title: null }, about)].filter(Boolean).join(" · ") : unitLine(w.text, u, about),
+          title: unitName(w.text, u),
+          line: unitDetails(w.text, u, about),
           price: u.priceCents === null ? null : money(w, u.priceCents),
           status: u.status,
           status_label: t(`realty.unit_${u.status}` as DashKey),

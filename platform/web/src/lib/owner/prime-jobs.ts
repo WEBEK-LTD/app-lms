@@ -10,6 +10,9 @@ import { foodOrderReference } from "../food/service";
 import { queueTimers } from "../market/complaints";
 import { marketOrderReference } from "../market/json";
 import { orderNumber } from "../catalog/settings";
+import type { RealtyStore } from "../realty/store";
+import { getRealtyStore } from "../realty/store/get";
+import { realtyBrief } from "./realty-desk";
 import { rideReference } from "../rides/service";
 import type { CatalogCurrency } from "../data/types";
 import { mainCurrency, saleEvents, salesOf, type SalesRead } from "./prime";
@@ -172,10 +175,11 @@ async function findings(store: DataStore, app: App, alert: PrimeAlertSetting, zo
   }
 }
 
+const yesterdayOf = (zone: string, date: string) => ({ start: localToUtc(addDays(date, -1), "00:00", zone), end: localToUtc(date, "00:00", zone) });
+
 /** Yesterday in a line: sales, orders, the busiest hour and the best seller. */
 async function brief(sales: SalesRead, zone: string, date: string) {
-  const start = localToUtc(addDays(date, -1), "00:00", zone);
-  const end = localToUtc(date, "00:00", zone);
+  const { start, end } = yesterdayOf(zone, date);
   const events = await sales(start, end);
   const currency = mainCurrency(events);
   const mine = currency ? events.filter((e) => e.currency === currency) : [];
@@ -263,7 +267,13 @@ async function briefFor(deps: OwnerPushDeps, app: App, row: PrimeAlerts, zone: s
   const nowMinute = minutesOf(utcToLocal(deps.now, zone).time) ?? 0;
   if (at === null || nowMinute < at || nowMinute >= at + BRIEF_WINDOW_MINUTES) return 0;
   if (!(await deps.store.claimPrimeSend(`brief:${row.userId}:${app.id}:${date}`, deps.now))) return 0;
-  const b = await brief(salesOf(deps.store, app, appAreas(app)), zone, date);
+  const areas = appAreas(app);
+  if (areas.realty) {
+    const b = await realtyBrief(await getRealtyStore(), app.id, yesterdayOf(zone, date));
+    await pushMorningBrief(deps, app, row.userId, (w) => ({ title: w.t("owner.prime.briefTitle"), body: w.t("owner.prime.briefRealty", b) }));
+    return 1;
+  }
+  const b = await brief(salesOf(deps.store, app, areas), zone, date);
   await pushMorningBrief(deps, app, row.userId, (w) => ({ title: w.t("owner.prime.briefTitle"), body: briefLine(w.t, b) }));
   return 1;
 }
@@ -279,4 +289,9 @@ function briefLine(t: DashT, b: Brief): string {
 /** 125 Today's morning brief card on a Prime app: yesterday in the line the push sends, in the person's language. */
 export async function morningBriefJson(sales: SalesRead, zone: string, date: string, t: DashT): Promise<{ title: string; text: string }> {
   return { title: t("owner.prime.briefTitle"), text: briefLine(t, await brief(sales, zone, date)) };
+}
+
+/** 310 The same card for a real estate company: yesterday's clients, visits and contracts, not sales it doesn't have. */
+export async function realtyBriefJson(realty: RealtyStore, appId: string, zone: string, date: string, t: DashT): Promise<{ title: string; text: string }> {
+  return { title: t("owner.prime.briefTitle"), text: t("owner.prime.briefRealty", await realtyBrief(realty, appId, yesterdayOf(zone, date))) };
 }

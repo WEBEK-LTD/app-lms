@@ -7,6 +7,7 @@ import '../../core/providers.dart';
 import '../../core/session.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/contact.dart';
+import '../../core/widgets/digits.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import '../food/food_sheets.dart';
@@ -286,7 +287,7 @@ class _ContactFormState extends ConsumerState<_ContactForm> {
           Padding(
             padding: const EdgeInsets.only(top: 10),
             child: Text(
-              context.dateTime(_at!),
+              latinDigits(context.dateTime(_at!)),
               style: TextStyle(fontSize: 14, color: context.yb.ink2),
             ),
           ),
@@ -393,7 +394,9 @@ class _VisitFormState extends ConsumerState<_VisitForm> {
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: PickPill(
-            label: _at == null ? l10n.chooseTime : context.dateTime(_at!),
+            label: _at == null
+                ? l10n.chooseTime
+                : latinDigits(context.dateTime(_at!)),
             chosen: _at != null,
             onTap: () async {
               final at = await pickMoment(context, _at);

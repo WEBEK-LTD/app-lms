@@ -6026,6 +6026,124 @@ class AppLocalizationsAr extends AppLocalizations {
   String get realtyNote => 'اكتب ملاحظة';
 
   @override
+  String get realtyOffice => 'المكتب';
+
+  @override
+  String get realtyProjects => 'المشاريع';
+
+  @override
+  String get realtyProperties => 'عقارات منفردة';
+
+  @override
+  String get realtyEverything => 'الكل';
+
+  @override
+  String get realtyFree => 'متاحة';
+
+  @override
+  String get realtyHeld => 'موقوفة';
+
+  @override
+  String get realtyReserved => 'محجوزة';
+
+  @override
+  String get realtySoldUnits => 'اتباعت';
+
+  @override
+  String get realtyNoUnits => 'مفيش وحدات هنا';
+
+  @override
+  String get realtyFindUnit => 'رقم الوحدة أو اسمها';
+
+  @override
+  String get realtyNoContracts => 'مفيش عقود هنا';
+
+  @override
+  String get realtyDraft => 'مسودة';
+
+  @override
+  String get realtySent => 'اتبعت';
+
+  @override
+  String get realtySigned => 'اتوقّع';
+
+  @override
+  String get realtyCancelled => 'اتلغى';
+
+  @override
+  String realtyDueSoon(String days) {
+    return 'مستحق خلال $days يوم';
+  }
+
+  @override
+  String get realtyLateMoney => 'متأخر';
+
+  @override
+  String get realtyPaymentsDue => 'دفعات مستحقة';
+
+  @override
+  String get realtyPayments => 'الدفعات';
+
+  @override
+  String get realtyPaid => 'اتدفع';
+
+  @override
+  String get realtyLeft => 'باقي';
+
+  @override
+  String get realtyCommission => 'العمولة';
+
+  @override
+  String get realtyCommissionsDue => 'عمولات لسه متدفعتش';
+
+  @override
+  String get realtyClientPage => 'افتح صفحة العميل';
+
+  @override
+  String get realtyTerms => 'البنود';
+
+  @override
+  String get realtyReport => 'التقارير';
+
+  @override
+  String get realtyReportHelp => 'المبيعات والفريق والعملاء جم منين';
+
+  @override
+  String get realtySeeApp => 'شوف التطبيق';
+
+  @override
+  String get realtyThisMonth => 'الشهر ده';
+
+  @override
+  String get realtyLastMonth => 'الشهر اللي فات';
+
+  @override
+  String get realtyQuarter => '3 شهور';
+
+  @override
+  String get realtyYear => 'السنة دي';
+
+  @override
+  String get realtyNewClients => 'عملاء جداد';
+
+  @override
+  String get realtySoldFor => 'قيمة المبيعات';
+
+  @override
+  String get realtyTeam => 'الفريق';
+
+  @override
+  String get realtySources => 'العملاء جم منين';
+
+  @override
+  String realtyBought(String count) {
+    return '$count اشتروا';
+  }
+
+  @override
+  String get realtyNoReport => 'لسه مفيش حاجة في الفترة دي';
+
+  @override
   String minutesAgo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

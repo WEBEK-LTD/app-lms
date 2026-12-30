@@ -3,15 +3,15 @@ import { dashboardTextFor, type DashboardText } from "../dashboard-words";
 import type { App } from "../data/types";
 import { leadSchema } from "../realty/forms";
 import { codeOf, readPhone } from "../realty/import";
-import { addLead, assignLead, chooseUnit, isLate, isOpenStage, logContact, moveLead, type LeadResult } from "../realty/leads";
+import { addLead, assignLead, chooseUnit, isOpenStage, logContact, moveLead, type LeadResult } from "../realty/leads";
 import { hasWish, matchUnits } from "../realty/match";
 import { peopleOf } from "../realty/people";
 import { realtyMoney } from "../realty/pricing";
 import { REALTY_CALL_RESULTS, REALTY_OPEN_STAGES, REALTY_OPEN_VIEWINGS, REALTY_STAGES, type RealtyLead, type RealtyStage, type RealtyUnit, type RealtyViewing, type RealtyViewingStatus } from "../realty/types";
 import { answerVisit, writeVisit, type VisitDeps } from "../realty/visits";
-import { ago, dayAndTime, eventLine, leadWhen, unitLine, visitPlaces, wishLine } from "../realty/words";
+import { ago, dayAndTime, eventLine, leadWhen, unitDetails, unitName, visitPlaces, wishLine } from "../realty/words";
 import { bodyObject, intParam, invalid, iso, notAllowed, notFound, OwnerError, pageJson, paging, type OwnerContext, type OwnerResult } from "./http";
-import { mine, officeDay, phoneDesk, type PhoneDesk } from "./realty-desk";
+import { mine, phoneDesk, readDay, type PhoneDesk } from "./realty-desk";
 import { appScope } from "./sales";
 import { idFrom } from "./studio";
 
@@ -73,7 +73,7 @@ function clientJson(w: Work, l: RealtyLead, units: ReadonlyMap<number, RealtyUni
     source_label: t(`realty.source_${l.source}` as DashKey),
     when,
     late,
-    line: unit ? t("realty.unitN", { code: unit.title ?? unit.code }) : wishLine(w.text, l),
+    line: unit ? unitName(w.text, unit) : wishLine(w.text, l),
     money: cents === null || cents === undefined ? null : realtyMoney(cents, w.settings.currency, lang, true),
     // Only for whoever sees everyone's clients.
     agent: w.all ? (l.agentId ? (w.nameOf.get(l.agentId) ?? null) : t("realty.nobody")) : null,
@@ -101,23 +101,10 @@ function visitJson(w: Work, v: RealtyViewing, lead: RealtyLead | null) {
 /** A person's day: what is late first, the visits asked for and today's, then who to talk to. */
 export async function day(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {
   const w = await workOf(ctx, params);
-  const { realty, app, agentId, now, settings } = w;
-  const { end } = officeDay(settings, now);
-  const [stages, lateCount, fresh, dueLeads, open] = await Promise.all([
-    realty.countLeads(app.id, agentId),
-    realty.countLate(app.id, new Date(now.getTime() - settings.leads.lateMinutes * 60_000), agentId),
-    realty.listLeads({ appId: app.id, agentId, stages: ["new"], perPage: 200 }),
-    realty.listLeads({ appId: app.id, agentId, stages: REALTY_OPEN_STAGES, dueBy: end, perPage: 50 }),
-    realty.listViewings({ appId: app.id, agentId, statuses: REALTY_OPEN_VIEWINGS }),
-  ]);
-  const visits = open.filter((v) => v.at < end || v.status === "requested").slice(0, 50);
-  const visiting = new Set(visits.map((v) => v.leadId));
-  const late = fresh.items.filter((l) => isLate(l, settings.leads.lateMinutes, now)).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
-  // One place each: whoever comes today is under the visits, whoever is late under the late.
-  const due = dueLeads.items.filter((l) => !visiting.has(l.id) && !late.some((x) => x.id === l.id));
+  const { realty, app, agentId, now } = w;
+  const [stages, { lateCount, late, visits, due }] = await Promise.all([realty.countLeads(app.id, agentId), readDay(w, now)]);
   const units = await unitsOf(w, [...late, ...due]);
-  const known = new Map([...fresh.items, ...dueLeads.items].map((l) => [l.id, l]));
-  const people = await Promise.all(visits.map((v) => known.get(v.leadId) ?? realty.getLead(app.id, v.leadId)));
+  const people = await Promise.all(visits.map((v) => realty.getLead(app.id, v.leadId)));
   return {
     status: 200,
     body: {
@@ -162,7 +149,7 @@ async function detail(ctx: OwnerContext, w: Work, id: number): Promise<OwnerResu
   const models = await realty.listModels(app.id);
   const about = { projectOf: new Map(projects.map((p) => [p.id, p.name])), models, areaUnit: settings.areaUnit };
   const price = (cents: number | null) => (cents === null ? null : realtyMoney(cents, settings.currency, lang));
-  const unitJson = (u: RealtyUnit) => ({ id: u.id, code: u.code, title: t("realty.unitN", { code: u.title ?? u.code }), line: unitLine(text, u, about), price: price(u.priceCents), status: u.status });
+  const unitJson = (u: RealtyUnit) => ({ id: u.id, code: u.code, title: unitName(text, u), line: unitDetails(text, u, about), price: price(u.priceCents), status: u.status });
   const { budgetMinCents: low, budgetMaxCents: high, note } = lead.wish;
   const wish = [wishLine(text, { wish: { ...lead.wish, note: null } }), low !== null && high !== null ? `${price(low)} – ${price(high)}` : price(high ?? low), ...lead.wish.projectIds.map((p) => about.projectOf.get(p)), note].filter((line): line is string => !!line);
   return {

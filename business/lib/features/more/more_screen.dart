@@ -97,6 +97,12 @@ class MoreScreen extends ConsumerWidget {
         ),
       if (f.rides && !inTabs.contains(Paths.rides))
         tile(AppIcons.rides, l10n.ridesTitle, () => context.go(Paths.rides)),
+      if (f.realty && !inTabs.contains(Paths.realtyOffice))
+        tile(
+          AppIcons.listings,
+          l10n.realtyOffice,
+          () => context.go(Paths.realtyOffice),
+        ),
       if (f.realty && !inTabs.contains(Paths.realty))
         tile(
           AppIcons.users,
@@ -281,11 +287,13 @@ class MoreScreen extends ConsumerWidget {
           if (f.prime) ...[
             SectionTitle(l10n.primeTitle),
             group([
-              tile(
-                AppIcons.insights,
-                l10n.insightsTitle,
-                () => context.push(Paths.insights),
-              ),
+              // 310 A real estate office's are its reports (the Office tab).
+              if (!f.realty)
+                tile(
+                  AppIcons.insights,
+                  l10n.insightsTitle,
+                  () => context.push(Paths.insights),
+                ),
               tile(
                 AppIcons.smartAlerts,
                 l10n.smartAlerts,
@@ -297,12 +305,13 @@ class MoreScreen extends ConsumerWidget {
                 () => context.push(Paths.look),
               ),
               // 132 Prime's second set, where the app has each.
-              tile(
-                AppIcons.users,
-                l10n.customersInsights,
-                () => context.push(Paths.primeCustomers),
-                subtitle: l10n.primeMoreCustomersHelp,
-              ),
+              if (!f.realty)
+                tile(
+                  AppIcons.users,
+                  l10n.customersInsights,
+                  () => context.push(Paths.primeCustomers),
+                  subtitle: l10n.primeMoreCustomersHelp,
+                ),
               if (f.products)
                 tile(
                   AppIcons.products,

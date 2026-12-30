@@ -50,17 +50,23 @@ export function eventLine({ t, date }: Pick<DashboardText, "t" | "date">, e: Rea
   return data.result ? `${what}: ${t(`realty.result_${data.result}` as DashKey)}` : what;
 }
 
+/** "Unit A-702", or a property's own title: "A villa with a garden". */
+export const unitName = ({ t }: Pick<DashboardText, "t">, u: Pick<RealtyUnit, "title" | "code">) => u.title ?? t("realty.unitN", { code: u.code });
+
 /** "Nasma · 145 m² · 3 bedrooms · Floor 7". */
 export function unitLine({ t }: Pick<DashboardText, "t">, u: RealtyUnit, about: { projectOf: ReadonlyMap<number, string>; models: RealtyModel[]; areaUnit: RealtySettings["areaUnit"] }): string {
   const size = unitSize(u, about.models.find((m) => m.id === u.modelId));
   return [u.projectId === null ? u.title : about.projectOf.get(u.projectId), size.area ? t(`realty.area_${about.areaUnit}`, { area: size.area }) : null, size.bedrooms !== null ? t("realty.bedroomsN", { count: size.bedrooms }) : null, u.floor !== null ? t("realty.floorN", { floor: u.floor }) : null].filter(Boolean).join(" · ");
 }
 
+/** The same under its own name: a property's city in place of the title it repeats. */
+export const unitDetails = (text: Pick<DashboardText, "t">, u: RealtyUnit, about: Parameters<typeof unitLine>[2]) => (u.projectId === null ? unitLine(text, { ...u, title: u.city }, about) : unitLine(text, u, about));
+
 /** What a client can be shown: the unit they are taking, each project in the app, or the office itself. */
 export function visitPlaces({ t }: Pick<DashboardText, "t">, unit: RealtyUnit | null, projects: { id: number; name: string; status: string }[]): { unitId: number | null; projectId: number | null; label: string }[] {
   const of = unit && projects.find((p) => p.id === unit.projectId);
   return [
-    ...(unit ? [{ unitId: unit.id, projectId: null, label: [t("realty.unitN", { code: unit.title ?? unit.code }), of?.name].filter(Boolean).join(" · ") }] : []),
+    ...(unit ? [{ unitId: unit.id, projectId: null, label: [unitName({ t }, unit), of?.name].filter(Boolean).join(" · ") }] : []),
     ...projects.filter((p) => p.status === "published").map((p) => ({ unitId: null, projectId: p.id, label: p.name })),
     { unitId: null, projectId: null, label: t("realty.visitOffice") },
   ];

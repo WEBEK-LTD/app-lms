@@ -5918,6 +5918,124 @@ class AppLocalizationsZh extends AppLocalizations {
   String get realtyNote => '写备注';
 
   @override
+  String get realtyOffice => '公司';
+
+  @override
+  String get realtyProjects => '项目';
+
+  @override
+  String get realtyProperties => '单独房产';
+
+  @override
+  String get realtyEverything => '全部';
+
+  @override
+  String get realtyFree => '可售';
+
+  @override
+  String get realtyHeld => '暂留';
+
+  @override
+  String get realtyReserved => '已预订';
+
+  @override
+  String get realtySoldUnits => '已售';
+
+  @override
+  String get realtyNoUnits => '这里没有房源';
+
+  @override
+  String get realtyFindUnit => '房号或名称';
+
+  @override
+  String get realtyNoContracts => '这里没有合同';
+
+  @override
+  String get realtyDraft => '草稿';
+
+  @override
+  String get realtySent => '已发送';
+
+  @override
+  String get realtySigned => '已签署';
+
+  @override
+  String get realtyCancelled => '已取消';
+
+  @override
+  String realtyDueSoon(String days) {
+    return '$days 天内到期';
+  }
+
+  @override
+  String get realtyLateMoney => '逾期';
+
+  @override
+  String get realtyPaymentsDue => '应收款';
+
+  @override
+  String get realtyPayments => '付款';
+
+  @override
+  String get realtyPaid => '已付';
+
+  @override
+  String get realtyLeft => '剩余';
+
+  @override
+  String get realtyCommission => '佣金';
+
+  @override
+  String get realtyCommissionsDue => '待付佣金';
+
+  @override
+  String get realtyClientPage => '打开客户';
+
+  @override
+  String get realtyTerms => '条款';
+
+  @override
+  String get realtyReport => '报表';
+
+  @override
+  String get realtyReportHelp => '销售、团队和客户来源';
+
+  @override
+  String get realtySeeApp => '查看应用';
+
+  @override
+  String get realtyThisMonth => '本月';
+
+  @override
+  String get realtyLastMonth => '上月';
+
+  @override
+  String get realtyQuarter => '3个月';
+
+  @override
+  String get realtyYear => '今年';
+
+  @override
+  String get realtyNewClients => '新客户';
+
+  @override
+  String get realtySoldFor => '销售额';
+
+  @override
+  String get realtyTeam => '团队';
+
+  @override
+  String get realtySources => '客户来源';
+
+  @override
+  String realtyBought(String count) {
+    return '$count 人已购买';
+  }
+
+  @override
+  String get realtyNoReport => '此期间暂无数据';
+
+  @override
   String minutesAgo(int count) {
     return '$count 分钟前';
   }

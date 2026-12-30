@@ -12,6 +12,7 @@ import 'package:yallapp_business/core/api/realty_models.dart';
 import 'package:yallapp_business/core/routing/paths.dart';
 import 'package:yallapp_business/core/services/push.dart';
 import 'package:yallapp_business/features/realty/realty_sheets.dart';
+import 'package:yallapp_business/features/studio/studio_widgets.dart';
 
 import '../support/nav.dart';
 import '../support/test_app.dart';
@@ -203,7 +204,7 @@ void main() {
   ) async {
     final app = await _open(tester);
     await go(tester, app, Paths.realty);
-    await tapOn(tester, find.text('Add a client'));
+    await tapOn(tester, find.byTooltip('Add a client'));
     await tester.enterText(find.byType(TextField).at(0), 'Hala Nabil');
     await tester.enterText(find.byType(TextField).at(1), '12');
     await settle(tester);
@@ -258,6 +259,59 @@ void main() {
       scrollable: _down(),
     );
     expect(find.text('Give to someone else'), findsNothing);
+  });
+
+  testWidgets('the office: projects, units, contracts, payments, reports', (
+    tester,
+  ) async {
+    final app = await _open(tester, everyone: true);
+    await go(tester, app, Paths.realtyOffice);
+    expect(find.text('Nasma New Cairo'), findsOneWidget);
+    expect(find.text('18 Available'), findsOneWidget);
+    expect(find.text('23 Sold'), findsOneWidget);
+    await tapOn(tester, find.text('Nasma New Cairo'));
+    expect(app.api.calls, contains('realtyUnits:5:all'));
+    expect(find.text('Unit B-304'), findsOneWidget);
+    expect(find.text('Mona Samir'), findsOneWidget);
+    await tapOn(tester, find.text('Available 1'));
+    expect(find.text('Unit B-304'), findsNothing);
+    expect(find.text('Unit A-702'), findsOneWidget);
+
+    await go(tester, app, Paths.realtyOffice);
+    await tapOn(tester, find.text('Contracts'));
+    expect(find.text('Due in 30 days'), findsOneWidget);
+    expect(find.textContaining('15 Dec 2026'), findsOneWidget);
+    await tapOn(tester, find.text('Mona Samir').first);
+    expect(find.widgetWithText(AppBar, 'C-0007'), findsOneWidget);
+    expect(find.text('EGP 6,100,000'), findsOneWidget);
+    expect(find.text('EGP 5,300,000'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('EGP 152,500'),
+      200,
+      scrollable: _down(),
+    );
+
+    await go(tester, app, Paths.realtyOffice);
+    await tapOn(tester, find.text('Reports'));
+    expect(find.text('EGP 15.7 million'), findsOneWidget);
+    await tapOn(tester, find.text('This year'));
+    expect(app.api.calls, contains('realtyReport:year'));
+    await tester.scrollUntilVisible(
+      find.text('Commissions to pay'),
+      200,
+      scrollable: _down(),
+    );
+  });
+
+  testWidgets('an agent has no reports', (tester) async {
+    final api = FakeOwnerApi();
+    api.apps = [...api.apps, FakeOwnerApi.realtyApp];
+    api.joinAs(TeamRole.staff, areas: ['messages']);
+    final app = TestApp(api: api, appId: FakeOwnerApi.realtyId);
+    await app.pump(tester);
+    await go(tester, app, Paths.realtyOffice);
+    expect(find.text('Contracts'), findsOneWidget);
+    expect(find.text('Reports'), findsNothing);
   });
 
   test('a push about a client opens them', () {
@@ -316,8 +370,22 @@ void main() {
     await settle(tester);
     await _shot(tester, '4-client-more');
     await go(tester, app, Paths.realty);
-    await tapOn(tester, find.text('ضيف عميل'));
+    await tapOn(tester, find.byTooltip('ضيف عميل'));
     await _shot(tester, '5-add');
+    await go(tester, app, Paths.realtyOffice);
+    await tester.tapAt(const Offset(10, 10));
+    await settle(tester);
+    await _shot(tester, '6-projects');
+    await tapOn(tester, find.text('نسمة القاهرة الجديدة'));
+    await _shot(tester, '7-units');
+    await go(tester, app, Paths.realtyOffice);
+    await tapOn(tester, find.text('العقود'));
+    await _shot(tester, '8-contracts');
+    await push(tester, app, Paths.realtyContract('7'));
+    await _shot(tester, '9-contract');
+    await go(tester, app, Paths.realtyOffice);
+    await tapOn(tester, find.text('التقارير'));
+    await _shot(tester, '99-report');
   });
 
   for (final language in ['en', 'de', 'ar']) {
@@ -334,6 +402,29 @@ void main() {
       await push(tester, app, Paths.realtyClient('2'));
       for (var i = 0; i < 4; i++) {
         await tester.drag(_down(), const Offset(0, -400));
+        await settle(tester);
+      }
+      await go(tester, app, Paths.realtyOffice);
+      for (final path in [
+        Paths.realtyUnits('5', 'Nasma New Cairo'),
+        Paths.realtyContract('7'),
+      ]) {
+        await push(tester, app, path);
+        await tester.drag(_down(), const Offset(0, -400));
+        await settle(tester);
+      }
+      await go(tester, app, Paths.realtyOffice);
+      for (final i in [1, 2]) {
+        await tapOn(
+          tester,
+          find
+              .descendant(
+                of: find.byType(Segments),
+                matching: find.byType(InkWell),
+              )
+              .at(i),
+        );
+        await tester.drag(_down(), const Offset(0, -500));
         await settle(tester);
       }
       expect(tester.takeException(), isNull);

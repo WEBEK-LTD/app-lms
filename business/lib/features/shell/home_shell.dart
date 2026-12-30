@@ -80,6 +80,9 @@ List<NavTab> tabsFor(BuildContext context, AppSummary app) {
   final second = [
     if ((f.foodOrders || f.market) && f.shipments)
       NavTab(Paths.shipments, AppIcons.shipments, l10n.shipmentsTitle),
+    // 310 An office's projects, contracts and reports beside its clients.
+    if (f.realty)
+      NavTab(Paths.realtyOffice, AppIcons.listings, l10n.realtyOffice),
     if (f.school && f.notifications)
       NavTab(Paths.notifyTab, AppIcons.notify, l10n.actionNotify),
   ];

@@ -94,11 +94,12 @@ class _RealtyClientsScreenState extends ConsumerState<RealtyClientsScreen> {
                     if (!_searching) _query = null;
                   }),
                 ),
-                HeaderLink(
-                  icon: AppIcons.newUsers,
-                  label: l10n.realtyAdd,
+                IconButton(
+                  tooltip: l10n.realtyAdd,
+                  icon: Icon(AppIcons.newUsers, color: context.yb.accentText),
                   onPressed: _add,
                 ),
+                const SizedBox(width: 8),
               ],
             ),
             if (_searching)

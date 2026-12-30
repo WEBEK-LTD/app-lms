@@ -6085,6 +6085,124 @@ class AppLocalizationsEs extends AppLocalizations {
   String get realtyNote => 'Escribir una nota';
 
   @override
+  String get realtyOffice => 'La oficina';
+
+  @override
+  String get realtyProjects => 'Proyectos';
+
+  @override
+  String get realtyProperties => 'Propiedades sueltas';
+
+  @override
+  String get realtyEverything => 'Todo';
+
+  @override
+  String get realtyFree => 'Disponible';
+
+  @override
+  String get realtyHeld => 'En espera';
+
+  @override
+  String get realtyReserved => 'Reservado';
+
+  @override
+  String get realtySoldUnits => 'Vendido';
+
+  @override
+  String get realtyNoUnits => 'No hay unidades aquí';
+
+  @override
+  String get realtyFindUnit => 'Número o nombre de la unidad';
+
+  @override
+  String get realtyNoContracts => 'No hay contratos aquí';
+
+  @override
+  String get realtyDraft => 'Borrador';
+
+  @override
+  String get realtySent => 'Enviado';
+
+  @override
+  String get realtySigned => 'Firmado';
+
+  @override
+  String get realtyCancelled => 'Cancelado';
+
+  @override
+  String realtyDueSoon(String days) {
+    return 'Vence en $days días';
+  }
+
+  @override
+  String get realtyLateMoney => 'Atrasado';
+
+  @override
+  String get realtyPaymentsDue => 'Pagos pendientes';
+
+  @override
+  String get realtyPayments => 'Pagos';
+
+  @override
+  String get realtyPaid => 'Pagado';
+
+  @override
+  String get realtyLeft => 'Resta';
+
+  @override
+  String get realtyCommission => 'Comisión';
+
+  @override
+  String get realtyCommissionsDue => 'Comisiones por pagar';
+
+  @override
+  String get realtyClientPage => 'Abrir el cliente';
+
+  @override
+  String get realtyTerms => 'Condiciones';
+
+  @override
+  String get realtyReport => 'Informes';
+
+  @override
+  String get realtyReportHelp => 'Ventas, equipo y origen de los clientes';
+
+  @override
+  String get realtySeeApp => 'Ver la app';
+
+  @override
+  String get realtyThisMonth => 'Este mes';
+
+  @override
+  String get realtyLastMonth => 'El mes pasado';
+
+  @override
+  String get realtyQuarter => '3 meses';
+
+  @override
+  String get realtyYear => 'Este año';
+
+  @override
+  String get realtyNewClients => 'Clientes nuevos';
+
+  @override
+  String get realtySoldFor => 'Vendido por';
+
+  @override
+  String get realtyTeam => 'El equipo';
+
+  @override
+  String get realtySources => 'De dónde vinieron los clientes';
+
+  @override
+  String realtyBought(String count) {
+    return '$count compraron';
+  }
+
+  @override
+  String get realtyNoReport => 'Aún nada en este periodo';
+
+  @override
   String minutesAgo(int count) {
     return 'Hace $count min';
   }

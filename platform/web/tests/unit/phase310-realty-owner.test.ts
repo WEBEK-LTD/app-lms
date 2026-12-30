@@ -12,6 +12,7 @@ import { addLead } from "@/lib/realty/leads";
 import { signContract, writeContract } from "@/lib/realty/contract-flow";
 import { readReport } from "@/lib/realty/report";
 import { DEFAULT_REALTY_SETTINGS, EMPTY_PROJECT } from "@/lib/realty/settings";
+import type { RealtyStore } from "@/lib/realty/store";
 import { MemoryRealtyStore } from "@/lib/realty/store/memory";
 import type { RealtyLead, RealtyUnit } from "@/lib/realty/types";
 import { EMPTY_UNIT } from "@/lib/realty/units";
@@ -28,7 +29,7 @@ const MINUTE = 60_000;
 type Body = Record<string, never> & Record<string, unknown>;
 
 describe("310.5 the agent's phone", () => {
-  let store: MemoryStore, realty: MemoryRealtyStore, client: Client, app: App, shop: App, karim: User, salma: User, now: Date, sara: RealtyLead, omar: RealtyLead, unit: RealtyUnit;
+  let store: MemoryStore, realty: RealtyStore, client: Client, app: App, shop: App, karim: User, salma: User, now: Date, sara: RealtyLead, omar: RealtyLead, unit: RealtyUnit;
 
   const deps = () => ({ store, realty, now, ip: "203.0.113.4", signingSecret: "test-signing-secret-0123456789abcdef0123456789", encryptionKey: KEY, baseUrl: "https://yallapp.test", paymentUrls: {}, media: null, mail: async () => undefined }) as unknown as OwnerDeps;
   async function call(method: string, route: string, o: { token: string; params?: Record<string, string | number>; body?: unknown; query?: Record<string, string> }) {
@@ -58,6 +59,7 @@ describe("310.5 the agent's phone", () => {
     const base = newApp(client.id, null, NOW, "realty");
     app = { ...base, section: "studio", backend: "hosted", websiteDoneAt: NOW, ...ownContentSetup("realty", base) };
     await store.createApp(app);
+    await activateClient(store, { clientId: client.id, appId: app.id, plan: "studio_1", activeUntil: days(30), paymentNote: "" }, KEY, NOW);
     shop = { ...newApp(client.id, null, NOW, "store"), backend: "hosted", websiteDoneAt: NOW, connector: { kind: "catalog" } } as App;
     await store.createApp(shop);
     const member = async (name: string) => {
@@ -89,6 +91,10 @@ describe("310.5 the agent's phone", () => {
     // The overview counts the same, for whoever asks.
     const today = (await call("GET", "/apps/{app_id}/today", { token: agent })).body as unknown as { counts: Record<string, number>; needs_you: unknown[] };
     expect(today.counts.realty_clients).toBe(1);
+    // No sales it doesn't have: yesterday at the office.
+    expect((today as unknown as { morning_brief?: { text: string } }).morning_brief?.text ?? "").not.toMatch(/order|₺/);
+    const all = (await call("GET", "/apps/{app_id}/today", { token: owner })).body as unknown as { morning_brief: { text: string } };
+    expect(all.morning_brief.text).toBe("Yesterday: new clients 0 · visits made 0 · contracts signed 0");
     expect(today.needs_you).toMatchObject([{ kind: "realty_late", count: 1, title: "1 client nobody has called" }]);
   });
 
@@ -142,6 +148,9 @@ describe("310.5 the agent's phone", () => {
     const answer = { token, params: { visit_id: visit.id } };
     expect(await call("POST", `${P}/visits/{visit_id}/status`, { ...answer, body: { status: "done" } })).toMatchObject({ status: 409 });
     now = new Date(soon.getTime() + MINUTE);
+    // Its time passed: the first screen asks whether they came, once.
+    const asks = (await call("GET", "/apps/{app_id}/today", { token: await signIn("karim@realty.test") })).body as unknown as { needs_you: { kind: string }[] };
+    expect(asks.needs_you.map((x) => x.kind)).toEqual(["realty_visits"]);
     expect((await call("POST", `${P}/visits/{visit_id}/status`, { ...answer, token: await signIn("karim@realty.test"), body: { status: "done" } })).body).toMatchObject({ status: "done", answers: [] });
     expect(told).toEqual([[7, "viewing_confirmed"]]);
   });

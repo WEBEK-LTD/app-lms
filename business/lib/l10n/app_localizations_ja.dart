@@ -5939,6 +5939,124 @@ class AppLocalizationsJa extends AppLocalizations {
   String get realtyNote => 'メモを書く';
 
   @override
+  String get realtyOffice => '会社';
+
+  @override
+  String get realtyProjects => 'プロジェクト';
+
+  @override
+  String get realtyProperties => '個別の物件';
+
+  @override
+  String get realtyEverything => 'すべて';
+
+  @override
+  String get realtyFree => '販売中';
+
+  @override
+  String get realtyHeld => '保留';
+
+  @override
+  String get realtyReserved => '予約済み';
+
+  @override
+  String get realtySoldUnits => '成約済み';
+
+  @override
+  String get realtyNoUnits => '物件はありません';
+
+  @override
+  String get realtyFindUnit => '部屋番号または名前';
+
+  @override
+  String get realtyNoContracts => '契約はありません';
+
+  @override
+  String get realtyDraft => '下書き';
+
+  @override
+  String get realtySent => '送付済み';
+
+  @override
+  String get realtySigned => '署名済み';
+
+  @override
+  String get realtyCancelled => 'キャンセル';
+
+  @override
+  String realtyDueSoon(String days) {
+    return '$days日以内の支払い';
+  }
+
+  @override
+  String get realtyLateMoney => '延滞';
+
+  @override
+  String get realtyPaymentsDue => '支払い予定';
+
+  @override
+  String get realtyPayments => '支払い';
+
+  @override
+  String get realtyPaid => '支払い済み';
+
+  @override
+  String get realtyLeft => '残り';
+
+  @override
+  String get realtyCommission => '手数料';
+
+  @override
+  String get realtyCommissionsDue => '未払いの手数料';
+
+  @override
+  String get realtyClientPage => '顧客を開く';
+
+  @override
+  String get realtyTerms => '条件';
+
+  @override
+  String get realtyReport => 'レポート';
+
+  @override
+  String get realtyReportHelp => '成約、チーム、顧客の流入元';
+
+  @override
+  String get realtySeeApp => 'アプリを見る';
+
+  @override
+  String get realtyThisMonth => '今月';
+
+  @override
+  String get realtyLastMonth => '先月';
+
+  @override
+  String get realtyQuarter => '3か月';
+
+  @override
+  String get realtyYear => '今年';
+
+  @override
+  String get realtyNewClients => '新規顧客';
+
+  @override
+  String get realtySoldFor => '成約金額';
+
+  @override
+  String get realtyTeam => 'チーム';
+
+  @override
+  String get realtySources => '顧客の流入元';
+
+  @override
+  String realtyBought(String count) {
+    return '$count人が購入';
+  }
+
+  @override
+  String get realtyNoReport => 'この期間はまだありません';
+
+  @override
   String minutesAgo(int count) {
     return '$count分前';
   }

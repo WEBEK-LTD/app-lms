@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/api/realty_models.dart';
 import '../../core/providers.dart';
+import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
@@ -304,6 +306,9 @@ class _RealtyClientScreenState extends ConsumerState<RealtyClientScreen> {
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Box(
+              onTap: k.id == null
+                  ? null
+                  : () => context.push(Paths.realtyContract(k.id!)),
               child: Row(
                 children: [
                   Expanded(
@@ -333,9 +338,11 @@ class _RealtyClientScreenState extends ConsumerState<RealtyClientScreen> {
       if (d.agents.isNotEmpty) ...[
         _Head(l10n.realtyAgent),
         Box(
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
                 child: Text(
                   agent?.name ?? client.agent ?? '—',
                   style: const TextStyle(
@@ -426,7 +433,12 @@ class _Head extends StatelessWidget {
           ),
         ),
         if (action != null)
-          TextButton(onPressed: onAction, child: Text(action!)),
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: MediaQuery.sizeOf(context).width * 0.5,
+            ),
+            child: TextButton(onPressed: onAction, child: Text(action!)),
+          ),
       ],
     ),
   );
@@ -443,9 +455,17 @@ class _UnitBox extends StatelessWidget {
     final c = context.yb;
     final quiet = TextStyle(fontSize: 13, height: 1.4, color: c.ink2);
     return Box(
-      child: Row(
+      // Its button beside it, or under it where there is no room.
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 10,
+        runSpacing: 10,
         children: [
-          Expanded(
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: action == null ? double.infinity : 230,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -490,7 +510,7 @@ class _UnitBox extends StatelessWidget {
               ],
             ),
           ),
-          if (action != null) ...[const SizedBox(width: 10), action!],
+          ?action,
         ],
       ),
     );

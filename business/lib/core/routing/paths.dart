@@ -75,6 +75,7 @@ abstract final class Paths {
   static const shipments = '/shipments';
   static const rides = '/rides';
   static const realty = '/clients';
+  static const realtyOffice = '/office';
   static const market = '/market';
   static const school = '/school';
 
@@ -91,6 +92,13 @@ abstract final class Paths {
   static const drivers = '/drivers';
   static String realtyClient(String id) =>
       '/clients/${Uri.encodeComponent(id)}';
+  static String realtyContract(String id) =>
+      '/office/contracts/${Uri.encodeComponent(id)}';
+
+  /// A project's units, or (`none`) the properties outside projects.
+  static String realtyUnits(String project, String name) =>
+      '/office/units/${Uri.encodeComponent(project)}'
+      '?name=${Uri.encodeComponent(name)}';
   static String marketTab(String tab) => '/market?tab=$tab';
   static String marketOrder(String id) =>
       '/market/orders/${Uri.encodeComponent(id)}';
@@ -171,6 +179,7 @@ const tabRoots = {
   Paths.shipments,
   Paths.rides,
   Paths.realty,
+  Paths.realtyOffice,
   Paths.market,
   Paths.school,
   Paths.notifyTab,

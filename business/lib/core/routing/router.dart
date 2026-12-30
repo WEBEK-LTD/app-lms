@@ -59,6 +59,9 @@ import '../../features/prime/prime_more.dart';
 import '../../features/prime/prime_locked_screen.dart';
 import '../../features/realty/client_screen.dart';
 import '../../features/realty/clients_screen.dart';
+import '../../features/realty/contract_screen.dart';
+import '../../features/realty/office_screen.dart';
+import '../../features/realty/units_screen.dart';
 import '../../features/rides/ride_screen.dart';
 import '../../features/rides/rides_screen.dart';
 import '../../features/school/school_review_screen.dart';
@@ -330,6 +333,27 @@ final routerProvider = Provider<GoRouter>((ref) {
                 parentNavigatorKey: rootNavigatorKey,
                 builder: (_, s) =>
                     RealtyClientScreen(clientId: s.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: Paths.realtyOffice,
+            builder: (_, s) =>
+                RealtyOfficeScreen(initialTab: s.uri.queryParameters['tab']),
+            routes: [
+              GoRoute(
+                path: 'contracts/:id',
+                parentNavigatorKey: rootNavigatorKey,
+                builder: (_, s) =>
+                    RealtyContractScreen(contractId: s.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: 'units/:id',
+                parentNavigatorKey: rootNavigatorKey,
+                builder: (_, s) => RealtyUnitsScreen(
+                  project: s.pathParameters['id']!,
+                  name: s.uri.queryParameters['name'] ?? '',
+                ),
               ),
             ],
           ),

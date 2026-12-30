@@ -6062,6 +6062,124 @@ class AppLocalizationsTr extends AppLocalizations {
   String get realtyNote => 'Not yaz';
 
   @override
+  String get realtyOffice => 'Ofis';
+
+  @override
+  String get realtyProjects => 'Projeler';
+
+  @override
+  String get realtyProperties => 'Tekil mülkler';
+
+  @override
+  String get realtyEverything => 'Tümü';
+
+  @override
+  String get realtyFree => 'Müsait';
+
+  @override
+  String get realtyHeld => 'Beklemede';
+
+  @override
+  String get realtyReserved => 'Ayrıldı';
+
+  @override
+  String get realtySoldUnits => 'Satıldı';
+
+  @override
+  String get realtyNoUnits => 'Burada daire yok';
+
+  @override
+  String get realtyFindUnit => 'Daire numarası veya adı';
+
+  @override
+  String get realtyNoContracts => 'Burada sözleşme yok';
+
+  @override
+  String get realtyDraft => 'Taslak';
+
+  @override
+  String get realtySent => 'Gönderildi';
+
+  @override
+  String get realtySigned => 'İmzalandı';
+
+  @override
+  String get realtyCancelled => 'İptal edildi';
+
+  @override
+  String realtyDueSoon(String days) {
+    return '$days gün içinde ödenecek';
+  }
+
+  @override
+  String get realtyLateMoney => 'Gecikmiş';
+
+  @override
+  String get realtyPaymentsDue => 'Vadesi gelen ödemeler';
+
+  @override
+  String get realtyPayments => 'Ödemeler';
+
+  @override
+  String get realtyPaid => 'Ödendi';
+
+  @override
+  String get realtyLeft => 'Kalan';
+
+  @override
+  String get realtyCommission => 'Komisyon';
+
+  @override
+  String get realtyCommissionsDue => 'Ödenecek komisyonlar';
+
+  @override
+  String get realtyClientPage => 'Müşteriyi aç';
+
+  @override
+  String get realtyTerms => 'Şartlar';
+
+  @override
+  String get realtyReport => 'Raporlar';
+
+  @override
+  String get realtyReportHelp => 'Satışlar, ekip ve müşterilerin kaynağı';
+
+  @override
+  String get realtySeeApp => 'Uygulamayı gör';
+
+  @override
+  String get realtyThisMonth => 'Bu ay';
+
+  @override
+  String get realtyLastMonth => 'Geçen ay';
+
+  @override
+  String get realtyQuarter => '3 ay';
+
+  @override
+  String get realtyYear => 'Bu yıl';
+
+  @override
+  String get realtyNewClients => 'Yeni müşteriler';
+
+  @override
+  String get realtySoldFor => 'Satış tutarı';
+
+  @override
+  String get realtyTeam => 'Ekip';
+
+  @override
+  String get realtySources => 'Müşteriler nereden geldi';
+
+  @override
+  String realtyBought(String count) {
+    return '$count satın aldı';
+  }
+
+  @override
+  String get realtyNoReport => 'Bu dönemde henüz bir şey yok';
+
+  @override
   String minutesAgo(int count) {
     return '$count dk önce';
   }

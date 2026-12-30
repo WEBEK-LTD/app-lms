@@ -3780,6 +3780,58 @@
   "realtyAgent": "Followed up by",
   "realtyGive": "Give to someone else",
   "realtyNote": "Write a note",
+  "realtyOffice": "The office",
+  "realtyProjects": "Projects",
+  "realtyProperties": "Separate properties",
+  "realtyEverything": "All",
+  "realtyFree": "Available",
+  "realtyHeld": "On hold",
+  "realtyReserved": "Reserved",
+  "realtySoldUnits": "Sold",
+  "realtyNoUnits": "No units here",
+  "realtyFindUnit": "Unit number or title",
+  "realtyNoContracts": "No contracts here",
+  "realtyDraft": "Draft",
+  "realtySent": "Sent",
+  "realtySigned": "Signed",
+  "realtyCancelled": "Cancelled",
+  "realtyDueSoon": "Due in {days} days",
+  "@realtyDueSoon": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyLateMoney": "Late",
+  "realtyPaymentsDue": "Payments due",
+  "realtyPayments": "Payments",
+  "realtyPaid": "Paid",
+  "realtyLeft": "Left",
+  "realtyCommission": "Commission",
+  "realtyCommissionsDue": "Commissions to pay",
+  "realtyClientPage": "Open the client",
+  "realtyTerms": "Terms",
+  "realtyReport": "Reports",
+  "realtyReportHelp": "Sales, the team and where clients come from",
+  "realtySeeApp": "See the app",
+  "realtyThisMonth": "This month",
+  "realtyLastMonth": "Last month",
+  "realtyQuarter": "3 months",
+  "realtyYear": "This year",
+  "realtyNewClients": "New clients",
+  "realtySoldFor": "Sold for",
+  "realtyTeam": "The team",
+  "realtySources": "Where clients came from",
+  "realtyBought": "{count} bought",
+  "@realtyBought": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyNoReport": "Nothing in this time yet",
   "minutesAgo": "{count} min ago",
   "@minutesAgo": {
     "placeholders": {

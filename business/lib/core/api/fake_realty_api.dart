@@ -16,6 +16,7 @@ mixin _FakeRealty implements OwnerApi {
     typeName: 'Real estate company',
     backend: 'hosted',
     state: AccountState.active,
+    access: AppAccess(settings: true),
     features: AppFeatures(
       realty: true,
       appUsers: true,
@@ -496,6 +497,200 @@ mixin _FakeRealty implements OwnerApi {
       _moveStage(c, 'viewing');
     }
     return _clientDetail(c);
+  }
+
+  @override
+  Future<RealtyProjects> realtyProjects(String appId) async {
+    await _call('realtyProjects');
+    _app(appId, (f) => f.realty);
+    return RealtyProjects.fromJson({
+      'items': [
+        {
+          'id': 5,
+          'name': _w('Nasma New Cairo', 'نسمة القاهرة الجديدة'),
+          'city': _w('New Cairo', 'القاهرة الجديدة'),
+          'status_label': _w('In the app', 'ظاهر في التطبيق'),
+          'photo_url': null,
+          'units': {'available': 18, 'held': 1, 'reserved': 6, 'sold': 23},
+        },
+      ],
+      'properties': {'available': 3, 'held': 0, 'reserved': 0, 'sold': 1},
+    });
+  }
+
+  @override
+  Future<Paged<RealtyListUnit>> realtyUnits(
+    String appId, {
+    required String project,
+    String status = 'all',
+    String? query,
+    int page = 1,
+  }) async {
+    await _call('realtyUnits:$project:$status');
+    _app(appId, (f) => f.realty);
+    final all = [
+      {..._unitA, 'status_label': _w('Available', 'متاحة')},
+      {
+        ..._unitB,
+        'id': 304,
+        'title': _w('Unit B-304', 'وحدة B-304'),
+        'status': 'reserved',
+        'status_label': _w('Reserved', 'محجوزة'),
+        'client': {'id': 4, 'name': _w('Mona Samir', 'منى سمير')},
+      },
+    ];
+    final q = query?.trim().toLowerCase() ?? '';
+    return Paged(
+      items: [
+        for (final u in all)
+          if ((status == 'all' || u['status'] == status) &&
+              '${u['title']}'.toLowerCase().contains(q))
+            RealtyListUnit.fromJson({
+              ...u,
+              'purpose_label': _w('For sale', 'للبيع'),
+            }),
+      ],
+      counts: const {'available': 1, 'held': 0, 'reserved': 1, 'sold': 0},
+    );
+  }
+
+  @override
+  Future<RealtyContracts> realtyContracts(
+    String appId, {
+    String status = 'all',
+    int page = 1,
+  }) async {
+    await _call('realtyContracts:$status');
+    _app(appId, (f) => f.realty);
+    final client = _w('Mona Samir', 'منى سمير');
+    final unit = _w('B-304 · Nasma New Cairo', 'B-304 · نسمة القاهرة الجديدة');
+    return RealtyContracts.fromJson({
+      'page': page,
+      'total_pages': 1,
+      'counts': {'draft': 0, 'sent': 0, 'signed': 1, 'cancelled': 0},
+      'due_soon': _w('EGP 265,000', '265,000 ج.م.'),
+      'due_days': 30,
+      'late': _w('EGP 265,000', '265,000 ج.م.'),
+      'payments': [
+        for (final (day, late) in [
+          (_w('15 Dec 2026', '15 ديسمبر 2026'), true),
+          (_w('15 Jan 2027', '15 يناير 2027'), false),
+        ])
+          {
+            'contract_id': 7,
+            'client': client,
+            'unit': unit,
+            'amount': _w('EGP 265,000', '265,000 ج.م.'),
+            'day': day,
+            'late': late,
+          },
+      ],
+      'items': [
+        if (status == 'all' || status == 'signed')
+          {
+            'id': 7,
+            'number': 'C-0007',
+            'client': client,
+            'unit': unit,
+            'price': _w('EGP 6,100,000', '6,100,000 ج.م.'),
+            'status': 'signed',
+            'status_label': _w('Signed', 'اتوقّع'),
+            'agent': realtyEveryone ? _w('Karim', 'كريم') : null,
+          },
+      ],
+    });
+  }
+
+  @override
+  Future<RealtyContract> realtyContract(String appId, String id) async {
+    await _call('realtyContract:$id');
+    _app(appId, (f) => f.realty);
+    return RealtyContract.fromJson({
+      'number': 'C-000$id',
+      'status': 'signed',
+      'status_label': _w('Signed', 'اتوقّع'),
+      'client': _w('Mona Samir', 'منى سمير'),
+      'phone': '+201000000004',
+      'lead_id': 4,
+      'unit': _w('B-304 · Nasma New Cairo', 'B-304 · نسمة القاهرة الجديدة'),
+      'place': _w('90th Street, New Cairo', 'شارع التسعين، القاهرة الجديدة'),
+      'area': _w('160 m²', '160 م²'),
+      'price': _w('EGP 6,100,000', '6,100,000 ج.م.'),
+      'signed': _w(
+        'Mona Samir agreed in the app, 15 September 2026',
+        'منى سمير وافقت من التطبيق، 15 سبتمبر 2026',
+      ),
+      'paid': _w('EGP 800,000', '800,000 ج.م.'),
+      'left': _w('EGP 5,300,000', '5,300,000 ج.م.'),
+      'late': _w('EGP 265,000', '265,000 ج.م.'),
+      'paid_percent': 13,
+      'payments': [
+        {
+          'label': _w('Down payment', 'المقدم'),
+          'day': _w('15 Sep 2026', '15 سبتمبر 2026'),
+          'amount': _w('EGP 800,000', '800,000 ج.م.'),
+          'paid': true,
+          'late': false,
+        },
+        for (var i = 1; i <= 4; i++)
+          {
+            'label': _w('Instalment $i', 'القسط $i'),
+            'day': _w('15 Dec 2026', '15 ديسمبر 2026'),
+            'amount': _w('EGP 265,000', '265,000 ج.م.'),
+            'paid': false,
+            'late': i == 1,
+          },
+      ],
+      'commission': {
+        'amount': _w('EGP 152,500', '152,500 ج.م.'),
+        'agent': _w('Karim', 'كريم'),
+        'paid': false,
+        'says': _w('not paid yet', 'لسه متدفعتش'),
+      },
+      'terms': _w('Handover in 2028.', 'التسليم في 2028.'),
+    });
+  }
+
+  @override
+  Future<RealtyReport> realtyReport(String appId, String period) async {
+    await _call('realtyReport:$period');
+    _app(appId, (f) => f.realty);
+    return RealtyReport.fromJson({
+      'clients': 42,
+      'visits': 17,
+      'contracts': 3,
+      'sold': _w('EGP 15.7 million', '15.7 مليون ج.م.'),
+      'agents': [
+        {
+          'name': _w('Karim', 'كريم'),
+          'clients': 25,
+          'visits': 11,
+          'contracts': 2,
+          'sold': _w('EGP 10.9 million', '10.9 مليون ج.م.'),
+          'commission': _w('EGP 272,500', '272,500 ج.م.'),
+        },
+        {
+          'name': _w('Salma', 'سلمى'),
+          'clients': 17,
+          'visits': 6,
+          'contracts': 1,
+          'sold': _w('EGP 4.8 million', '4.8 مليون ج.م.'),
+          'commission': _w('EGP 120,000', '120,000 ج.م.'),
+        },
+      ],
+      'sources': [
+        {'label': _w('The app', 'التطبيق'), 'clients': 28, 'won': 2},
+        {'label': _w('A call', 'مكالمة'), 'clients': 14, 'won': 1},
+      ],
+      'commissions': [
+        {
+          'contract_id': 7,
+          'agent': _w('Karim', 'كريم'),
+          'about': _w('B-304 · Mona Samir', 'B-304 · منى سمير'),
+          'amount': _w('EGP 152,500', '152,500 ج.م.'),
+        },
+      ],
+    });
   }
 
   @override
