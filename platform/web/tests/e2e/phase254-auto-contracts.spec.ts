@@ -172,7 +172,7 @@ test("for a subscriber, the team's new contract only adds a note, in a new versi
   await admin.goto("/admin/contracts/new");
   const form = admin.getByRole("form", { name: "New contract" });
   await form.getByLabel("Client", { exact: true }).fill(client.email);
-  await form.getByRole("list", { name: "Clients" }).getByRole("button", { name: client.name }).click();
+  await form.getByRole("list", { name: "Clients" }).getByRole("button", { name: client.email }).click();
   // Nothing to fill: theirs is made from their services.
   await expect(form.getByLabel("Client company")).toHaveCount(0);
   await form.getByLabel("Note on their contract (optional)").fill("Includes an onboarding call");

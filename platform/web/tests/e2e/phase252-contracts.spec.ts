@@ -113,7 +113,7 @@ test("a client signs up, and the team saves Yallapp's details and makes a draft 
   // 317.13 The client is chosen from the list, never typed.
   await expect(form.getByLabel("A client on Yallapp")).toBeChecked();
   await form.getByLabel("Client", { exact: true }).fill(client.email);
-  await form.getByRole("list", { name: "Clients" }).getByRole("button", { name: client.name }).click();
+  await form.getByRole("list", { name: "Clients" }).getByRole("button", { name: client.email }).click();
   await expect(form.getByLabel("Template")).toContainText("Service agreement (English, version 1)");
   await expect(form.getByLabel("Template")).not.toContainText("Draft, have a lawyer review");
   await form.getByLabel("Client company").fill("Nour Academy Ltd");
