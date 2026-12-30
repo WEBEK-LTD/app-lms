@@ -519,9 +519,9 @@ test("the team closes a build that stopped, and the client can start again", asy
   // them in the team's queue.
   const history = own.getByRole("region", { name: "Build history" });
   await expect(history.getByRole("listitem")).toHaveCount(2);
-  await expect(history.getByRole("listitem").first()).toContainText("Didn't finish");
   await expect(history.locator('[data-build="2"]')).toHaveAttribute("data-result", "ok");
-  await history.getByRole("listitem").first().getByRole("button", { name: /^#3/ }).click();
+  await expect(history.locator('[data-build="3"]')).toContainText("Didn't finish");
+  await history.getByRole("button", { name: /^#3/ }).click();
   await expect(own.locator('[data-inspector-build="3"]')).toContainText("Queued");
 });
 
