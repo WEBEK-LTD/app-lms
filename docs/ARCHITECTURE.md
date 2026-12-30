@@ -3199,7 +3199,8 @@ snapshots hold no personal data and stay when an account is deleted.
   `GITHUB_DISPATCH_TOKEN`; 140 from 10 minutes it has already asked GitHub
   again whenever no run of the build workflow was going), a stalled build, a job with no good run for
   longer than expected (daily 26 h, frequent and webhooks 20 minutes, the
-  pipeline 8 h; the daily job checks the frequent one), an app whose share of
+  pipeline 8 h, 317.10 started by the platform itself after 3 h without a
+  question, as GitHub's hourly schedule can sleep for longer; the daily job checks the frequent one), an app whose share of
   crashed sessions today is 5% or more, at least 5 crashed sessions and three
   times its share of the 7 days before (one a day), and scheduled
   notifications that failed (one a day). A push to Yallapp Business that
