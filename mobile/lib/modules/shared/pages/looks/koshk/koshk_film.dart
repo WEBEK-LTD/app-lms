@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 
 import '../dolab/look_bake.dart';
 import '../dye_bath.dart';
+import '../look_pace.dart';
 import 'koshk_ink.dart';
 
 enum _Phase { rest, back, stretch, auto, pull, loose, fly, open }
@@ -109,10 +110,9 @@ class _Peel {
             ? math.pow(math.sin(t / 1.2 * math.pi), 2)
             : 0;
         final want = .44 + up * .42;
-        if ((want - lift).abs() > .0015) {
-          lift += (want - lift) * _to(dt, 14);
-          dirty = true;
-        }
+        // (Only felt under the finger: at rest the sheet looks the same, and
+        // isn't drawn again for it.)
+        lift += (want - lift) * _to(dt, 14);
         fold = -1.16 * r + r * .95 * lift;
         curl = r * .115;
         a = to;
@@ -409,6 +409,10 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
   late final Ticker _ticker = createTicker(_tick);
   final clock = PressClock();
   final _film = ValueNotifier<int>(0);
+  final _still = LookStill();
+
+  /// Pictures in a row in which nothing of the film moved.
+  int _quiet = 0;
   ui.FragmentProgram? _program;
   ui.Image? _folds, _round, _words;
   Object? _made, _cut;
@@ -462,6 +466,7 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
       p.aim.dx,
       (at.pixels / math.max(1, at.viewportDimension)).clamp(-1.0, 1.0) * .3,
     );
+    _run();
     if (widget.bleed == 0 && at.pixels > at.viewportDimension * .22) open();
   }
 
@@ -471,6 +476,7 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
     _ticker.dispose();
     clock.dispose();
     _film.dispose();
+    _still.dispose();
     _folds?.dispose();
     _round?.dispose();
     _words?.dispose();
@@ -485,6 +491,7 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
             clock.busy);
     if (on && !_ticker.isActive) {
       _before = Duration.zero;
+      _quiet = 0;
       unawaited(_ticker.start());
     } else if (!on && _ticker.isActive) {
       _ticker.stop();
@@ -505,6 +512,9 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
   Duration _before = Duration.zero;
   void _tick(Duration now) {
     final dt = ((now - _before).inMicroseconds / 1e6).clamp(0.0, .05);
+    if (_before > Duration.zero && _quiet == 0) {
+      LookPace.tick((now - _before).inMicroseconds / 1000);
+    }
     _before = now;
     _time += dt;
     clock.advance(dt);
@@ -518,9 +528,20 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
       });
       if (p.dirty) {
         p.dirty = false;
+        _quiet = 0;
         _film.value++;
+      } else {
+        _quiet++;
       }
       if (p.phase == _Phase.open) setState(() {});
+      if (_quiet > 12 &&
+          !clock.busy &&
+          p.phase != _Phase.auto &&
+          p.phase != _Phase.fly) {
+        // Nothing moves: nothing is drawn until a hand or the page does.
+        _ticker.stop();
+        _film.value++;
+      }
     } else if (!clock.busy) {
       clock.settle();
       _ticker.stop();
@@ -559,6 +580,7 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
         p.phase == _Phase.back ||
         p.phase == _Phase.loose)
       p.hold();
+    _run();
   }
 
   void _moveTo(PointerMoveEvent e) {
@@ -571,6 +593,7 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
         ..x = by.dx
         ..y = by.dy
         ..dirty = true;
+      _run();
     }
     if (by.distance > 7) _moved = true;
   }
@@ -588,6 +611,7 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
     final v = _speed?.getVelocity().pixelsPerSecond ?? Offset.zero;
     p.let(v.dx * math.cos(p.a) + v.dy * math.sin(p.a));
     if (p.phase == _Phase.loose) setState(() {});
+    _run();
   }
 
   void _make() {
@@ -685,7 +709,13 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
                 onPointerCancel: (e) => _dent(p, e.localPosition, false),
                 child: RepaintBoundary(
                   child: CustomPaint(
-                    painter: _FilmPainter(this, p, program, _film),
+                    painter: _FilmPainter(
+                      this,
+                      p,
+                      program,
+                      _film,
+                      MediaQuery.devicePixelRatioOf(context),
+                    ),
                   ),
                 ),
               ),
@@ -741,6 +771,7 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
       (at.dx / widget.size.width - .5).clamp(-.5, .5) * -.34,
       (at.dy / widget.size.height - .5).clamp(-.5, .5) * -.26,
     );
+    _run();
   }
 }
 
@@ -761,12 +792,13 @@ class _SealPainter extends CustomPainter {
 }
 
 class _FilmPainter extends CustomPainter {
-  _FilmPainter(this.of, this.p, this.program, Listenable film)
+  _FilmPainter(this.of, this.p, this.program, Listenable film, this.ratio)
     : super(repaint: film);
 
   final WrappedState of;
   final _Peel p;
   final ui.FragmentProgram program;
+  final double ratio;
   ui.FragmentShader? _last;
 
   @override
@@ -774,35 +806,54 @@ class _FilmPainter extends CustomPainter {
     final b = Offset(of.widget.bleed, of.widget.bleed), folds = of._folds;
     if (folds == null || p.fade <= 0) return;
     _last?.dispose();
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()
-        ..shader = _last = koshkShader(
-          program,
-          mode: 1,
-          size: size,
-          sheet: b & of.widget.size,
-          mid: p.mid + b,
-          r: p.r,
-          seed: of.widget.seed,
-          scale: p.k,
-          dir: Offset(math.cos(p.a), math.sin(p.a)),
-          light: p.light,
-          move: p.move,
-          press: p.press + b,
-          pressed: p.pressed,
-          fold: p.fold,
-          torn: p.torn,
-          curl: p.curl,
-          pull: p.pull,
-          band: of.widget.band,
-          flutter: p.flutter,
-          time: of._time % 100,
-          fade: p.fade,
-          folds: folds,
-          sticker: of._round,
-          print: of._words,
-        ),
+    final paint = Paint()
+      ..shader = _last = koshkShader(
+        program,
+        mode: 1,
+        size: size,
+        sheet: b & of.widget.size,
+        mid: p.mid + b,
+        r: p.r,
+        seed: of.widget.seed,
+        scale: p.k,
+        dir: Offset(math.cos(p.a), math.sin(p.a)),
+        light: p.light,
+        move: p.move,
+        press: p.press + b,
+        pressed: p.pressed,
+        fold: p.fold,
+        torn: p.torn,
+        curl: p.curl,
+        pull: p.pull,
+        band: of.widget.band,
+        flutter: p.flutter,
+        time: of._time % 100,
+        fade: p.fade,
+        folds: folds,
+        sticker: of._round,
+        print: of._words,
+      );
+    if (of._ticker.isActive && of._quiet <= 12) {
+      return LookPace.draw(canvas, Offset.zero & size, paint, ratio: ratio);
+    }
+    of._still.draw(
+      canvas,
+      size,
+      ratio,
+      LookKey(
+        [
+          p.light.dx,
+          p.light.dy,
+          p.move.dx,
+          p.move.dy,
+          p.press.dx,
+          p.press.dy, //
+          p.pressed, p.fold > .5 ? p.fold : 0, p.torn, p.curl, p.pull, p.a,
+          p.flutter, p.fade,
+        ],
+        [folds, of._round, of._words],
+      ),
+      (canvas) => canvas.drawRect(Offset.zero & size, paint),
     );
   }
 

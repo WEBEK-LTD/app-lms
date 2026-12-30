@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
+import '../look_pace.dart';
 import '../look_piece.dart';
 import '../look_scene.dart';
 import 'bayt_dyes.dart';
@@ -107,6 +108,7 @@ class _BaytHeroState extends State<BaytHero>
 
   void _tick(Duration d) {
     final t = d.inMicroseconds / 1000, step = (t - _start).clamp(0.0, 50.0);
+    if (_start > 0) LookPace.tick(t - _start);
     _start = t;
     setState(() {
       if (_turn < 1) {
@@ -125,7 +127,9 @@ class _BaytHeroState extends State<BaytHero>
         }
       }
     });
-    if (_turn >= 1 && (_way.isEmpty || _held)) _ticker.stop();
+    if (_turn >= 1 && (_way.isEmpty || _held)) {
+      _ticker.stop();
+    }
   }
 
   /// Its first seconds: the sun shows that it can move.
@@ -279,45 +283,42 @@ class _BaytHeroState extends State<BaytHero>
               clipBehavior: Clip.hardEdge,
               children: [
                 Positioned.fill(
-                  child: RepaintBoundary(
-                    child: CustomPaint(
-                      painter: BaytWallPainter(
-                        BaytWall(
-                          room: here,
-                          sun: sun,
-                          before: was == null
-                              ? null
-                              : BaytRoom.of(_dyes[was].color),
-                          turn: _slow(_turn),
-                          slab: y(-362),
-                          word: words.isEmpty ? null : _word,
-                          band: y(475),
-                          // No words: the light of a window falls there.
-                          window: words.isEmpty
-                              ? room.deflate(room.width * .12)
-                              : Rect.zero,
-                          panes: words.isEmpty,
-                          ledge: ledge,
-                          lip: 10 * u,
-                          go: buys
-                              ? Rect.fromCenter(
-                                  center: goBox.center,
-                                  width: 135 * u,
-                                  height: 50 * u,
-                                )
-                              : Rect.zero,
-                          corner: right(366),
-                          pic: pic,
-                          at: stand(pic),
-                          picBefore: before,
-                          atBefore: stand(before),
-                          depth: 104 * u,
-                          // A print hangs flat: it is seen all the same.
-                          shown: pic != null && !pic.cut ? .9 : 0,
-                        ),
-                        tiles,
-                      ),
+                  child: BaytWallView(
+                    BaytWall(
+                      room: here,
+                      sun: sun,
+                      before: was == null
+                          ? null
+                          : BaytRoom.of(_dyes[was].color),
+                      turn: _slow(_turn),
+                      slab: y(-362),
+                      word: words.isEmpty ? null : _word,
+                      band: y(475),
+                      // No words: the light of a window falls there.
+                      window: words.isEmpty
+                          ? room.deflate(room.width * .12)
+                          : Rect.zero,
+                      panes: words.isEmpty,
+                      ledge: ledge,
+                      lip: 10 * u,
+                      go: buys
+                          ? Rect.fromCenter(
+                              center: goBox.center,
+                              width: 135 * u,
+                              height: 50 * u,
+                            )
+                          : Rect.zero,
+                      corner: right(366),
+                      pic: pic,
+                      at: stand(pic),
+                      picBefore: before,
+                      atBefore: stand(before),
+                      depth: 104 * u,
+                      // A print hangs flat: it is seen all the same.
+                      shown: pic != null && !pic.cut ? .9 : 0,
                     ),
+                    tiles,
+                    moves: _held || _ticker.isActive,
                   ),
                 ),
                 if (words.isNotEmpty)

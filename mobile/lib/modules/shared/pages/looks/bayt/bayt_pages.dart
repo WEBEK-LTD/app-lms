@@ -110,27 +110,23 @@ class _BaytSignState extends State<BaytSign> with BaytTiled<BaytSign> {
             clipBehavior: Clip.hardEdge,
             children: [
               Positioned.fill(
-                child: RepaintBoundary(
-                  child: CustomPaint(
-                    painter: BaytWallPainter(
-                      BaytWall(
-                        room: room,
-                        sun: BaytSun(BaytSun.rest),
-                        slab: -60,
-                        word: lit ? _word : null,
-                        window: words.isEmpty
-                            ? Rect.fromLTRB(
-                                w * .3,
-                                a.topInset + 4,
-                                w * .7,
-                                ledge - 20,
-                              )
-                            : Rect.zero,
-                        ledge: low > 0 ? ledge : 0,
-                      ),
-                      tiles,
-                    ),
+                child: BaytWallView(
+                  BaytWall(
+                    room: room,
+                    sun: BaytSun(BaytSun.rest),
+                    slab: -60,
+                    word: lit ? _word : null,
+                    window: words.isEmpty
+                        ? Rect.fromLTRB(
+                            w * .3,
+                            a.topInset + 4,
+                            w * .7,
+                            ledge - 20,
+                          )
+                        : Rect.zero,
+                    ledge: low > 0 ? ledge : 0,
                   ),
+                  tiles,
                 ),
               ),
               if (words.isNotEmpty)
@@ -209,29 +205,25 @@ class _BaytBenchState extends State<BaytBench> with BaytTiled<BaytBench> {
           child: Stack(
             children: [
               Positioned.fill(
-                child: RepaintBoundary(
-                  child: CustomPaint(
-                    painter: BaytWallPainter(
-                      BaytWall(
-                        room: room,
-                        sun: BaytSun(BaytSun.rest),
-                        slab: -260,
-                        window: Rect.fromCenter(
-                          center: Offset(middle, front / 2 - 20),
-                          width: wide,
-                          height: front + 60,
-                        ),
-                        panes: true,
-                        bar: 5,
-                        cross: front * .56 - (front / 2 - 20),
-                        bench: Offset(back, front),
-                        benchLean: -1.6,
-                        corner: w - 9,
-                        slit: 1.6,
-                      ),
-                      tiles,
+                child: BaytWallView(
+                  BaytWall(
+                    room: room,
+                    sun: BaytSun(BaytSun.rest),
+                    slab: -260,
+                    window: Rect.fromCenter(
+                      center: Offset(middle, front / 2 - 20),
+                      width: wide,
+                      height: front + 60,
                     ),
+                    panes: true,
+                    bar: 5,
+                    cross: front * .56 - (front / 2 - 20),
+                    bench: Offset(back, front),
+                    benchLean: -1.6,
+                    corner: w - 9,
+                    slit: 1.6,
                   ),
+                  tiles,
                 ),
               ),
               if (words.isNotEmpty)
@@ -409,27 +401,24 @@ class _BaytStageState extends State<BaytStage>
                 child: Semantics(
                   image: true,
                   label: a.piece!.name,
-                  child: RepaintBoundary(
-                    child: CustomPaint(
-                      painter: BaytWallPainter(
-                        BaytWall(
-                          room: room,
-                          sun: BaytSun(BaytSun.rest),
-                          slab: top - 170,
-                          window: window.shift(Offset(134 * u, 0)),
-                          panes: true,
-                          cross: top + 160 * u - window.center.dy,
-                          shut: _shutters.value,
-                          ledge: ledge,
-                          lip: 4,
-                          pic: p,
-                          at: at,
-                          depth: 112 * u,
-                          shown: 1 - _shutters.value,
-                        ),
-                        tiles,
-                      ),
+                  child: BaytWallView(
+                    BaytWall(
+                      room: room,
+                      sun: BaytSun(BaytSun.rest),
+                      slab: top - 170,
+                      window: window.shift(Offset(134 * u, 0)),
+                      panes: true,
+                      cross: top + 160 * u - window.center.dy,
+                      shut: _shutters.value,
+                      ledge: ledge,
+                      lip: 4,
+                      pic: p,
+                      at: at,
+                      depth: 112 * u,
+                      shown: 1 - _shutters.value,
                     ),
+                    tiles,
+                    moves: _shutters.isAnimating,
                   ),
                 ),
               ),

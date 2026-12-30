@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../look_pace.dart';
 import 'bayt_photo.dart';
 import 'bayt_rooms.dart';
 import 'bayt_word.dart';
@@ -83,10 +84,23 @@ class BaytWall {
 }
 
 class BaytWallPainter extends CustomPainter {
-  BaytWallPainter(this.wall, this.tiles);
+  BaytWallPainter(
+    this.wall,
+    this.tiles, {
+    this.moving = false,
+    this.ratio = 1,
+    this.still,
+  });
 
   final BaytWall wall;
   final BaytTiles? tiles;
+
+  /// While the sun or the paint moves it is drawn with fewer dots.
+  final bool moving;
+  final double ratio;
+
+  /// Where it is kept while it stands still.
+  final LookStill? still;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -98,7 +112,9 @@ class BaytWallPainter extends CustomPainter {
     final turn = w.before == null ? 1.0 : w.turn;
     final shader = tiles.program.fragmentShader();
     var i = 0;
+    final told = <double>[];
     void put(List<double> values) {
+      told.addAll(values);
       for (final v in values) {
         shader.setFloat(i++, v);
       }
@@ -158,8 +174,25 @@ class BaytWallPainter extends CustomPainter {
       )
       ..setImageSampler(2, was?.image ?? now?.image ?? blank, filterQuality: q)
       ..setImageSampler(3, now?.image ?? blank, filterQuality: q);
-    canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
-    shader.dispose();
+    final paint = Paint()..shader = shader;
+    if (still case final still? when !moving) {
+      still.draw(
+        canvas,
+        size,
+        ratio,
+        LookKey(told, [tiles.wall, w.word?.image, was?.image, now?.image]),
+        (canvas) => canvas.drawRect(Offset.zero & size, paint),
+      );
+    } else {
+      LookPace.draw(
+        canvas,
+        Offset.zero & size,
+        paint,
+        ratio: ratio,
+        dots: moving ? null : ratio,
+      );
+    }
+    LookPace.spend(shader);
   }
 
   /// The same wall without the shader, standing still.
@@ -232,5 +265,41 @@ class BaytWallPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(BaytWallPainter old) =>
-      old.wall != wall || old.tiles != tiles;
+      old.wall != wall || old.tiles != tiles || old.moving != moving;
+}
+
+/// 311 The wall in its place: with few dots while it [moves], kept as a
+/// picture while it stands still.
+class BaytWallView extends StatefulWidget {
+  const BaytWallView(this.wall, this.tiles, {super.key, this.moves = false});
+
+  final BaytWall wall;
+  final BaytTiles? tiles;
+  final bool moves;
+
+  @override
+  State<BaytWallView> createState() => _BaytWallViewState();
+}
+
+class _BaytWallViewState extends State<BaytWallView> {
+  final _still = LookStill();
+
+  @override
+  void dispose() {
+    _still.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: CustomPaint(
+      painter: BaytWallPainter(
+        widget.wall,
+        widget.tiles,
+        moving: widget.moves,
+        ratio: MediaQuery.devicePixelRatioOf(context),
+        still: _still,
+      ),
+    ),
+  );
 }

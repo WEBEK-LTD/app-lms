@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+import 'look_pace.dart';
 import 'look_piece.dart';
 import 'look_tones.dart';
 import 'look_word.dart';
@@ -166,6 +167,7 @@ class _DyeBathState extends State<DyeBath> with SingleTickerProviderStateMixin {
   void _tick(Duration d) {
     final t = d.inMicroseconds / 1e6;
     final step = (t - _before).clamp(0.0, 0.05);
+    if (_before > 0) LookPace.tick((t - _before) * 1000);
     _before = t;
     _clock.value += step;
     if (_next != null && _clock.value - _from > _fall + _climb) {
@@ -311,6 +313,8 @@ class _DyeBathState extends State<DyeBath> with SingleTickerProviderStateMixin {
                   child: CustomPaint(
                     painter: _BathPainter(
                       clock: _clock,
+                      ratio: MediaQuery.devicePixelRatioOf(context),
+                      calm: _calm,
                       dye: _dye,
                       bead: _bead,
                       ripples: _ripples,
@@ -400,6 +404,8 @@ class _Bead {
 class _BathPainter extends CustomPainter {
   _BathPainter({
     required this.clock,
+    required this.ratio,
+    required this.calm,
     required this.dye,
     required this.bead,
     required this.ripples,
@@ -429,6 +435,8 @@ class _BathPainter extends CustomPainter {
   }) : super(repaint: clock);
 
   final ValueNotifier<double> clock;
+  final double ratio;
+  final bool calm;
   final ui.FragmentProgram? dye;
   final ui.FragmentProgram? bead;
   final ui.Image? ripples;
@@ -529,7 +537,29 @@ class _BathPainter extends CustomPainter {
       ..setImageSampler(2, photoNext ?? blank, filterQuality: FilterQuality.low)
       ..setImageSampler(3, word.$2, filterQuality: FilterQuality.low)
       ..setImageSampler(4, wordNext.$2, filterQuality: FilterQuality.low);
-    canvas.drawRect(Offset.zero & size, _none..shader = shader);
+    _none.shader = shader;
+    if (calm) {
+      canvas.drawRect(Offset.zero & size, _none);
+    } else {
+      // What stands in the air keeps its edges; the water, always stirred, is
+      // worked out with fewer dots.
+      final cut = line + 9;
+      LookPace.draw(
+        canvas,
+        Rect.fromLTRB(0, 0, size.width, cut),
+        _none,
+        ratio: ratio,
+        dots: LookPace.share * 1.35,
+      );
+      LookPace.draw(
+        canvas,
+        Rect.fromLTRB(0, cut, size.width, size.height),
+        _none,
+        ratio: ratio,
+        dots: LookPace.share * .8,
+      );
+    }
+    if (!calm) LookPace.spend(shader);
     _beads(canvas, t, b);
   }
 
@@ -577,6 +607,7 @@ class _BathPainter extends CustomPainter {
         ),
         Paint()..shader = shader,
       );
+      if (!calm) LookPace.spend(shader);
     }
   }
 

@@ -8,6 +8,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import '../dye_bath.dart';
+import '../look_pace.dart';
 import '../look_piece.dart';
 import '../look_scene.dart';
 import '../tarzi/cut_photo.dart';
@@ -40,6 +41,7 @@ class _PitchStageState extends State<PitchStage>
     with SingleTickerProviderStateMixin {
   late final Ticker _ticker = createTicker(_tick);
   final _frame = ValueNotifier<int>(0);
+  final _still = LookStill();
   final _boardKey = GlobalKey();
   late final _photos = CutPhotos(_changed);
   late final _team = CutPhotos(_changed, width: 1500);
@@ -265,6 +267,7 @@ class _PitchStageState extends State<PitchStage>
   void _tick(Duration d) {
     final t = d.inMicroseconds / 1e6;
     final dt = (t - _before).clamp(0.0, .04);
+    if (_before > 0 && dt > 0) LookPace.tick((t - _before) * 1000);
     _before = t;
     _time += dt;
     // The game doesn't wait long for its drawing program: until it comes the
@@ -304,6 +307,8 @@ class _PitchStageState extends State<PitchStage>
     // The first frame after a rest has no time in it yet.
     if (dt > 0 && !moving && _flip == null && _at == to && !waits) {
       _ticker.stop();
+      // Once more, now that it stands still, as finely as the phone can.
+      _frame.value++;
     }
   }
 
@@ -721,14 +726,17 @@ class _StagePainter extends CustomPainter {
   ) {
     final shader = program.fragmentShader();
     var i = 0;
+    final told = <double>[];
     void put(List<double> values) {
+      told.addAll(values);
       for (final v in values) {
         shader.setFloat(i++, v);
       }
     }
 
     put([size.width, size.height]);
-    put([s._time, 1, lit, ratio]);
+    final dots = s._ticker.isActive ? math.min(ratio, LookPace.share) : ratio;
+    put([s._time, 1, lit, dots]);
     put([shot.eye.$1, shot.eye.$2, eye.zoom, 0]);
     put([eye.fy, eye.fz, shot.shift, Eye.slope]);
     put([
@@ -755,7 +763,18 @@ class _StagePainter extends CustomPainter {
       ..setImageSampler(0, noise, filterQuality: FilterQuality.low)
       ..setImageSampler(1, now)
       ..setImageSampler(2, s._next ?? now);
-    canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
+    final paint = Paint()..shader = shader;
+    if (!s._ticker.isActive) {
+      return s._still.draw(
+        canvas,
+        size,
+        ratio,
+        LookKey(told, [noise, now, s._next]),
+        (canvas) => canvas.drawRect(Offset.zero & size, paint),
+      );
+    }
+    LookPace.draw(canvas, Offset.zero & size, paint, ratio: ratio, dots: dots);
+    LookPace.spend(shader);
   }
 
   /// Points of the screen a width of the picture takes, for a shirt [metres]

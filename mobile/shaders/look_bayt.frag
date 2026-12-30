@@ -122,7 +122,10 @@ void main() {
     col = mix(col, lit * uWarm * 1.06 * (1. + pl.z * .30 - (pl.x + pl.y) * .55), max(s, lip));
   } else {
     float corner = uKind.w, l;
-    if (corner > 0. && p.x > corner) {
+    vec4 m = picture(p);
+    // Behind the piece nothing of the wall is seen, and none is worked out.
+    if (m.a > .9) col = vec3(0.);
+    else if (corner > 0. && p.x > corner) {
       float e = p.x - corner, under = max(0., p.y - uSun.x), y = uSun.x + under / uSun.z;
       l = uHouse.w > 0. ? 0. : cov((y - uHouse.x + e * 15.7) / 26.);
       col = mix(uSideShade * (.25 + .5 * smoothstep(0., 12., e)), uSideLit * uWarm * (.86 + pl.z * .3), l * smoothstep(0., 1.5, e));
@@ -150,7 +153,6 @@ void main() {
       col = mix(dark, sun, l);
       col *= mix(vec3(1.), vec3(1.12, .90, .86), 4. * l * (1. - l) * .55);
     }
-    vec4 m = picture(p);
     if (m.a > .004) {
       vec3 c = m.rgb / m.a; c *= c;
       float s = mix(light(p + uAway * uBody.x, turn), 1., uBody.w), form = 1.;
