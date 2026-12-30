@@ -94,7 +94,7 @@ describe("315 an owner's pages in the app", () => {
     expect(paths).toEqual(expect.arrayContaining(["/dashboard/setup", "/dashboard/languages", "/dashboard/payments", "/dashboard/selling", "/dashboard/catalog", "/dashboard/team", "/dashboard/publishing"]));
     expect(paths.filter((p) => /license|invoices|addons|yalla|contracts|^\/dashboard$/.test(p))).toEqual([]);
     for (const g of body.groups) for (const i of g.items) expect(i.label, i.path).toMatch(/[\u0600-\u06ff]/);
-    await world.store.updateApp(app.id, { section: "studio" } as never);
+    await world.store.updateApp(app.id, { section: "studio" } as never, new Date());
     const studio = await call("GET", `apps/${app.id}/pages`, { token });
     expect(studio.body.groups.flatMap((g: { items: { path: string }[] }) => g.items.map((i) => i.path))).toEqual(expect.arrayContaining(["/studio/editor", "/studio/project/languages", "/studio/project/catalog"]));
   });

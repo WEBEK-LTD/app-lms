@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:yallapp_business/core/api/fake_owner_api.dart';
 import 'package:yallapp_business/core/api/fake_staff_api.dart';
 import 'package:yallapp_business/core/routing/paths.dart';
+import 'package:yallapp_business/features/content/content_item_screen.dart';
 import 'package:yallapp_business/features/web/site_page_view.dart';
 
 import '../support/nav.dart';
@@ -79,5 +80,18 @@ void main() {
     expect(at('http://yallapp.com.tr/admin'), SiteLink.outside);
     expect(at('mailto:help@example.com'), SiteLink.outside);
     expect(at('about:blank'), SiteLink.stays);
+  });
+
+  test('a paper kept on the dashboard opens in the app, signed in', () {
+    String? at(String url) =>
+        dashboardPageOf('https://yallapp.com.tr/api/owner/v1', url);
+    expect(
+      at('https://yallapp.com.tr/dashboard/drivers/documents/7?side=back'),
+      '/dashboard/drivers/documents/7?side=back',
+    );
+    expect(at('https://yallapp.com.tr/a/kaya/car/7'), isNull);
+    expect(at('https://yallapp.com.tr.evil.test/dashboard'), isNull);
+    expect(at('http://yallapp.com.tr/dashboard'), isNull);
+    expect(at('not a link'), isNull);
   });
 }

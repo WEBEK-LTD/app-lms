@@ -519,6 +519,17 @@ final _pin = RegExp(
   r'^\s*(-?\d{1,3}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$',
 );
 
+/// A page or a file of the dashboard needs its session: it opens in the app,
+/// signed in. Null for any other address.
+String? dashboardPageOf(String api, String value) {
+  final url = Uri.tryParse(value);
+  if (url == null || url.scheme != 'https') return null;
+  if (url.host != Uri.parse(api).host) return null;
+  final first = url.pathSegments.firstOrNull;
+  if (first != 'dashboard' && first != 'studio') return null;
+  return '${url.path}${url.hasQuery ? '?${url.query}' : ''}';
+}
+
 /// A fact, and what a touch does with it: a call, a letter, a map, a copy.
 class FactLine extends ConsumerWidget {
   const FactLine({super.key, required this.fact});
@@ -569,7 +580,17 @@ class FactLine extends ConsumerWidget {
         (
           AppIcons.web,
           l10n.openLinkAction,
-          () => openLink(context, ref, value),
+          () {
+            final page = dashboardPageOf(
+              ref.read(configProvider).apiBaseUrl,
+              value,
+            );
+            if (page == null) {
+              openLink(context, ref, value);
+            } else {
+              context.push(Paths.sitePage(page, fact.label));
+            }
+          },
         ),
       ],
       FactKind.map => [

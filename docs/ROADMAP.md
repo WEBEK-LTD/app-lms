@@ -6381,12 +6381,35 @@ How it works:
   (`lib/auth/acting.ts`), so limits, messages, roles and notifications are the
   same in both places.
 
+- **The website's pages in the app, signed in.** A page no screen has opens in
+  the app's own browser with a ticket for one device, one page, one minute and
+  one use, sent in a header (`lib/in-app`). Its session ends with the phone's.
+  What is bought from Yallapp (the plan, add-ons, new apps) stays on the
+  website, as the stores ask.
+- **The contract.** The account's owner sees the contract waiting for them, and
+  a subscriber from before contracts gets theirs made. For 7 days from the
+  first time it is shown the app works as always; then it opens only to the
+  contract. A push reminds them in its last two days and as it ends. Their team isn't asked
+  and keeps working. Yallapp's team sees who agreed and who didn't, in the app
+  and in Admin › Contracts.
+- **The watches** have a token of their own that opens the API's `/watch`
+  paths only: the day, the latest 20 orders, one in full, and its next step.
+  Cancelling, refunds and choosing a courier stay on the phone.
+
 | Status | Step | Checks |
 |---|---|---|
 | [x] | 315.1 The engine and its contract; photos from the phone; the car showroom as the first type | `owner-content-showroom.test.ts` |
-| [ ] | 315.2 Every other type: shops, restaurants' menus, academies, bookings, gyms, homes, news, events, charities, deliveries, food companies, marketplaces, rides, schools, travel | |
-| [ ] | 315.3 The app: the lists, an entry in full, forms with photos, the buttons; in every app's menu | |
-| [ ] | 315.4 What was cut in the screens there are (orders, bookings, events, donations, shipments, rides, food and marketplace orders) | |
-| [ ] | 315.5 The settings kept on the website, opened inside the app signed in, by role: the business's and the admin's | |
-| [ ] | 315.6 Sideways and on tablets: a side bar and two panes | |
-| [ ] | 315.7 Apple Watch and Wear OS | |
+| [x] | 315.2 Every other type: shops, restaurants' menus, academies, bookings, gyms, homes, news, events, charities, deliveries, food companies, marketplaces, rides, schools, travel | `owner-content-*.test.ts` |
+| [x] | 315.3 The app: the lists, an entry in full, forms with photos, the buttons; in every app's menu | `phase315_content_test.dart` |
+| [x] | 315.4 What was cut in the screens there are (orders, bookings, events, donations, shipments, rides, food and marketplace orders) | `owner-content-more.test.ts`, `phase315_whole_test.dart` |
+| [x] | 315.5 The settings kept on the website, opened inside the app signed in, by role: the business's and the admin's | `in-app-pages.test.ts`, `phase315_pages_test.dart` |
+| [x] | 315.6 Sideways and on tablets: a side bar and two panes | `phase315_wide_test.dart` |
+| [ ] | 315.7 Apple Watch (`ios/WatchApp`, `ios/WatchWidget`) and Wear OS (`business/wear`). Wear OS is built and tested; the Apple Watch app is compiled only by the Mobile workflow's Mac | `owner-watch.test.ts`, `WatchTest.kt`, Mobile › Yallapp Business iOS compile |
+| [x] | 315.8 The contract in the app: a week, then required; who agreed, for the team | `owner-contract.test.ts`, `phase315_contract_test.dart` |
+| [x] | 315.9 A push for test drives, cars offered, inquiries, rentals, trips, classes and trade-ins, opening the entry itself | `owner-requests-push.test.ts` |
+
+Also fixed on the way: saving a delivery app's settings no longer erases its
+marketplace settings (`lib/delivery/forms.ts`).
+
+Left on the website: removing all the samples at once, CSV and PDF files, and
+the `.plist` of an app's notifications.

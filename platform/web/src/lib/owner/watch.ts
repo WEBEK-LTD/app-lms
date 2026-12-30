@@ -54,7 +54,7 @@ export async function handleWatch(deps: OwnerDeps, req: OwnerRequest): Promise<O
 
 /** 315.8 The contract's week is over: the watch waits for it as the phone does (the account's owner only). */
 async function requireContract(ctx: OwnerContext): Promise<void> {
-  if (ctx.client.userId !== ctx.user.id) return;
+  if (ctx.access.role !== "owner") return;
   const { store, now, signingSecret, baseUrl } = ctx.deps;
   const waiting = await contractWaiting({ store, now, secret: signingSecret, baseUrl, mail: async () => undefined }, ctx.client.id, ctx.user);
   const due = waiting && contractDueAt(waiting.contract);

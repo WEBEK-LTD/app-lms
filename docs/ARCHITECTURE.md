@@ -4375,3 +4375,22 @@ Where the documentation lives, for whoever brings it up to date next:
   in `APP_SCREENS` with their words in the three languages.
 - **Elsewhere**: `docs/*.md`, the plugin's `wp-plugin/yallapp/readme.txt`,
   `business/README.md` and the stores' texts in `business/store`.
+
+## Yallapp Business for every app type (Phase 315)
+
+- **Content** (`lib/owner/content`): each kind of entry is a `Collection` (who
+  may see it, its list, its page, its form, its buttons). Saves and buttons
+  build the dashboard's own form and call its server action as the person of
+  the token (`lib/auth/acting.ts`, an `AsyncLocalStorage`), so nothing is
+  written twice. `listed: false` marks what belongs to a screen the phone
+  already has (the rest of an order).
+- **Pages in the app** (`lib/in-app`): `POST …/pages/open` answers with a
+  signed ticket; `/api/in-app/open` takes it in the header `x-yallapp-ticket`,
+  once, and starts a session that carries the phone (`ph`). Each request looks
+  the phone up again: signed out, its session is over. An owner's phone never
+  gets the admin side, even for someone who has it. The proxy turns the pages
+  of the plan and of buying away.
+- **The contract in the app** (`lib/contracts/in-app.ts`):
+  `contracts.app_shown_at` starts the week and is cleared by the signature.
+- **The watch** (`lib/owner/watch.ts`): a token of its own (`yh1.`), its orders
+  read and moved by the phone's handlers.

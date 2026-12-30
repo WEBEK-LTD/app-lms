@@ -964,7 +964,7 @@ paths:
               required: [action]
               properties:
                 action: { type: string, example: accept }
-                minutes: { type: integer, description: Accepting a food order, one of the action's `minutes`. }
+                minutes: { type: integer, description: "Accepting a food order, one of the action's `minutes`." }
       responses:
         '200':
           description: The order, moved
@@ -7343,7 +7343,7 @@ components:
             properties:
               id: { type: string }
               label: { type: string }
-              minutes: { type: array, items: { type: integer }, description: Accepting a food order asks how long it takes, one of these. }
+              minutes: { type: array, items: { type: integer }, description: "Accepting a food order asks how long it takes, one of these." }
     Money:
       type: object
       description: An amount in the app's own currency (what the owner sells in, not Yallapp's prices).

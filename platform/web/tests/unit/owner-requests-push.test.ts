@@ -31,7 +31,7 @@ async function shop(language: "en" | "ar") {
 describe("315 a push for a customer's request", () => {
   it("names what was asked and opens it", async () => {
     const phone = await shop("en");
-    const d = (await world.store.createShowroomTestDrive({ appId: phone.app.id, vehicleId: 1, userId: null, status: "requested", startsAt: NOW, minutes: 30, contact, note: null, vehicle, reply: null, lang: "en", createdAt: NOW } as never, () => null)) as { testDrive: never };
+    const d = (await world.store.createShowroomTestDrive({ appId: phone.app.id, vehicleId: 1, userId: null, status: "requested", startsAt: NOW, minutes: 30, contact, note: null, vehicle, reply: null, lang: "en", createdAt: NOW } as never, () => null)) as unknown as { testDrive: never };
     await tellRequest(world.store, phone.app, { testDrive: d.testDrive });
     expect(sent[0]).toMatchObject({ title: "Test drive asked for", data: { type: "owner", kind: "new_booking", app_id: phone.app.id, content_kind: "test-drives", content_id: "1" } });
     expect(sent[0]!.body).toContain("Nile Cars: Omar, Kia Rio 2024");
