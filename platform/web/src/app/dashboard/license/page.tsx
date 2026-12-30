@@ -33,7 +33,8 @@ import { CurrencyNote } from "@/components/plan-cards";
 import { addonsPath, licensePath } from "@/lib/studio/section";
 import { getPlans, platformSetting, yallappPlanAccounts } from "@/lib/settings/platform";
 import type { PaymentAccount } from "@/lib/payments/provider";
-import { renewsBy } from "@/lib/billing/subscriptions";
+import { nextChargeOf, renewsBy } from "@/lib/billing/subscriptions";
+import { appTrial, trialDaysLeft, trialHolds, trialOffered } from "@/lib/billing/trial";
 import { appRenewals } from "@/lib/billing/plan-standing";
 import { planRunsUntil, renewalPayPath, type RenewalState } from "@/lib/billing/renewal-rows";
 import { priceView } from "@/lib/billing/display";
@@ -46,7 +47,7 @@ import { wordsOf } from "@/lib/app/kinds";
 import { usesRestRoute } from "@/lib/app/rest-base";
 import { UsageSection, type AccountAppRow } from "./usage";
 import { AgencyPay } from "./agency-pay";
-import { BringBack, PayRenewal, PlanSubscription, SubscriptionActions } from "./subscription";
+import { BringBack, PayRenewal, PlanSubscription, SubscriptionActions, type PlanTrialView } from "./subscription";
 import { PROVIDER_NAME } from "@/lib/payments/provider";
 import { ourPages, supportContact } from "@/lib/agencies/current";
 import { appLabel, licensePageName, usesPlugin } from "@/lib/app/label";
@@ -159,6 +160,14 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   // The plan the app is on renews by itself; one that ended all the same (a charge that never came) is the client's to pay again.
   const ownPlanRow = planSubscription?.plan === currentId;
   const planRenews = state === "active" && standing.kind === "renews";
+  // 320 The free trial this plan is in: what is charged first, when, and what waits for it.
+  const freeTrial = state === "active" && license ? await appTrial(store, { id: app?.id ?? null, clientId: client.id }) : null;
+  const held = freeTrial !== null && (await trialHolds(store, { id: app?.id ?? null, clientId: client.id }));
+  const trial: PlanTrialView | null =
+    freeTrial && planSubscription && planSubscription.firstPaymentId === freeTrial.payment.id
+      ? { days: trialDaysLeft(freeTrial, now), cents: await nextChargeOf(store, planSubscription), held }
+      : null;
+  const firstCharge = trial && planSubscription ? formatAmount(trial.cents, planSubscription.currency) : null;
   // Not one that a newer subscription or payment replaced: nothing of it is left to charge, or to do.
   const otherRenewals = [...renewals, ...(early?.rows ?? [])].filter((r) => r !== planRow && !(r.state.kind === "stopped" && r.state.replaced));
   // 52 This app's card payments, with their receipts (before the first app exists, the account's).
@@ -203,6 +212,8 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
     const shorter = id === currentId && planSubscription !== null && months > 0 && months < planSubscription.months;
     return paidUntil && shorter && nextCharge(months, paidUntil, now).ahead ? t("license.shorterLater", { date: date(paidUntil), unit: k(periodUnit(period)) }) : null;
   };
+  // 320 The days the account's first plan by Stripe starts with, for free; 0 once it had a plan or its trial.
+  const offeredDays = gateways.some((g) => g.provider === "stripe") ? await trialOffered(store, client, "stripe") : 0;
   // 291.3 Each way to pay, with what it does and charges for each plan's period (dollars with Stripe and PayPal, pounds with Kashier), 298 and its next charge.
   const ways: ChooserWay[] = gateways
     .map((account) =>
@@ -210,6 +221,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
         plans,
         view,
         now,
+        trial: offeredDays,
         appOffer: (id, period) => {
           const months = paymentMonthsOf(period);
           const change = changeFor(plans[id], months, renewsBy(account.provider, months));
@@ -238,9 +250,11 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
           way: planSubscription.provider,
           text:
             standing.kind === "stopped"
-              ? t("license.bringBackText", { date: date(planSubscription.currentPeriodEnd), amount: formatAmount(planSubscription.amountCents, planSubscription.currency) })
+              ? t(trial ? "trial.bringBackText" : "license.bringBackText", { date: date(planSubscription.currentPeriodEnd), amount: firstCharge ?? formatAmount(planSubscription.amountCents, planSubscription.currency) })
               : planRow?.state.kind === "renews" && planRow.state.on
-                ? t("license.ownRenews", { date: date(planRow.state.on) })
+                ? firstCharge
+                  ? t("trial.card", { date: date(planRow.state.on), amount: firstCharge })
+                  : t("license.ownRenews", { date: date(planRow.state.on) })
                 : t("license.ownRenewsEach"),
           back: standing.kind === "stopped" ? planSubscription.id : null,
         }
@@ -299,7 +313,8 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const plugin = usesPlugin(app);
   const key = license && plugin ? revealLicenseKey(license, encryptionKey()) : null;
   // 237 Yalla LMS's code, when the plan or an add-on has it: the same license, by another name.
-  const lmsCode = key && currentPlan && hasFeature(currentPlan, "yalla_lms") ? yallaLmsCode(key) : null;
+  // 320 Not during the plan's free trial: it opens with the first payment.
+  const lmsCode = key && !held && currentPlan && hasFeature(currentPlan, "yalla_lms") ? yallaLmsCode(key) : null;
   const active = state === "active";
   // 30 What the site runs, as its plugin reports it.
   const site = activation && app ? siteMatch(app, activation) : null;
@@ -345,12 +360,18 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
       ) : null}
       {payment === "paid" ? (
         <KitCallout tone="success" icon="check_circle" role="status">
-          {paidText}
+          {trial && firstCharge && planRow?.state.kind === "renews" && planRow.state.on ? t("trial.started", { amount: firstCharge, date: date(planRow.state.on) }) : paidText}
         </KitCallout>
       ) : null}
       {payment === "failed" ? (
         <KitCallout tone="danger" icon="error" role="alert">
           {t("license.failed")}
+        </KitCallout>
+      ) : null}
+      {/* 320 A second trial of the same account (another tab, another app): nothing was charged. */}
+      {payment === "trial_used" ? (
+        <KitCallout tone="warn" icon="info" role="alert">
+          {t("trial.used")}
         </KitCallout>
       ) : null}
       {payment === "pending" ? (
@@ -381,12 +402,28 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
       ) : null}
       {renewal === "stopped" ? (
         <KitCallout tone="success" icon="check_circle" role="status">
-          {t("license.renewalStopped")}
+          {t(trial ? "trial.stopped" : "license.renewalStopped")}
         </KitCallout>
       ) : null}
       {renewal === "resumed" ? (
         <KitCallout tone="success" icon="check_circle" role="status">
-          {t("license.renewalResumed")}
+          {t(trial ? "trial.resumed" : "license.renewalResumed")}
+        </KitCallout>
+      ) : null}
+      {/* 320 "Start the plan now", during the free trial. */}
+      {renewal === "start_started" ? (
+        <KitCallout tone="success" icon="check_circle" role="status">
+          {t("trial.startDone")}
+        </KitCallout>
+      ) : null}
+      {renewal === "start_pending" ? (
+        <KitCallout icon="schedule" role="status">
+          {t("trial.startPending")}
+        </KitCallout>
+      ) : null}
+      {renewal === "start_declined" || renewal === "start_over" || renewal === "start_changed" || renewal === "start_busy" ? (
+        <KitCallout tone={renewal === "start_declined" ? "danger" : "warn"} icon="warning" role="alert">
+          {t(renewal === "start_declined" ? "trial.startDeclined" : renewal === "start_over" ? "trial.startOver" : renewal === "start_changed" ? "trial.startChanged" : "trial.startBusy")}
         </KitCallout>
       ) : null}
       {renewal === "over" || renewal === "busy" ? (
@@ -426,7 +463,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
       <KitHero
         titleId="h-license"
         heading={plugin ? t("license.license") : t("license.plan")}
-        status={<KitStatus tone={stateTone}>{k(ACCOUNT_STATE_LABEL[state])}</KitStatus>}
+        status={freeTrial ? <KitStatus tone="info">{t("trial.pill")}</KitStatus> : <KitStatus tone={stateTone}>{k(ACCOUNT_STATE_LABEL[state])}</KitStatus>}
         description={app ? richText(t("license.app", { app: name }), { b: (chunk) => <span className="font-semibold text-(--sp-ink)">{chunk}</span> }) : undefined}
         next={
           viaAgency && (state === "pending" || state === "expired") ? (
@@ -479,14 +516,15 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
           </KitFact>
           {/* 133 A lifetime plan never ends. 298 One that renews says when, and for how much: it runs a few days past that day. */}
           {planRenews && ownPlanRow && planSubscription && planRow?.state.kind === "renews" && planRow.state.on ? (
-            <KitFact stacked label={t("license.renewsOnDay")}>
+            <KitFact stacked label={t(trial ? "trial.firstCharge" : "license.renewsOnDay")}>
               {date(planRow.state.on)}
               <span className="mt-1 block text-[13px] font-normal text-(--sp-muted)">
                 <bdi>
-                  {t("license.perPeriod", {
-                    price: formatAmount(planSubscription.amountCents, planSubscription.currency),
-                    period: k(periodUnit(periodOfMonths(planSubscription.months) ?? "1")),
-                  })}
+                  {firstCharge ??
+                    t("license.perPeriod", {
+                      price: formatAmount(planSubscription.amountCents, planSubscription.currency),
+                      period: k(periodUnit(periodOfMonths(planSubscription.months) ?? "1")),
+                    })}
                 </bdi>
               </span>
             </KitFact>
@@ -527,6 +565,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
             payPath={planSubscription ? renewalPayPath(app, planSubscription, { plans: payable, viaAgency: Boolean(viaAgency) }) : null}
             renewPath={currentId && payable.includes(currentId) ? licensePath(app, `?plan=${currentId}${planSubscription && ownPeriod ? `&period=${ownPeriod}` : ""}#renew`) : null}
             staff={Boolean(staff)}
+            trial={trial}
             supportUrl={support.url}
             t={t}
             date={date}
@@ -581,8 +620,8 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
           appName={name}
           heading={{
             title: active ? t(planRenews && ownPlanRow ? "license.changeOnlyTitle" : "license.changeTitle") : currentId ? t("license.renewTitle") : t("license.chooseTitle"),
-            text: active && ways.length ? (planRenews && ownPlanRow ? t("license.payRenews") : payText) : null,
-            help: active ? t("license.changeActive") : null,
+            text: active && ways.length ? (trial ? t("trial.changeText") : planRenews && ownPlanRow ? t("license.payRenews") : payText) : null,
+            help: active && !trial ? t("license.changeActive") : null,
           }}
           plans={cards}
           periods={periods}

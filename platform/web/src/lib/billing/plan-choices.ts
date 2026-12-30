@@ -10,6 +10,7 @@ import { periodPrices, periodsAmong, startPeriod } from "./period-prices";
 import { nextCharge, paymentMonthsOf, type PeriodKey } from "./periods";
 import { formatMoney, offerFor, sumOffers, type Money, type Offer } from "./prices";
 import { renewsBy } from "./subscriptions";
+import { trialPossible } from "./trial";
 
 /**
  * 296 What the plan chooser shows (components/plan-chooser.tsx) on the plan
@@ -92,16 +93,18 @@ export interface AppOffer {
  * 291.3 A way to pay, with what it charges for each plan's period (dollars
  * with Stripe and PayPal, pounds with the local ones), 298 when it charges
  * the next one on its own and how much, and what a payment does to the app's
- * plan and renews with it (`appOffer`; none before the first app).
+ * plan and renews with it (`appOffer`; none before the first app). 320
+ * `trial`: the free days the account's first plan starts with (trialOffered).
  */
 export function chooserWay(
   provider: PaymentProviderId,
   plans: CardPlan[],
   { t, k, lang }: Pick<DashboardText, "t" | "k" | "lang">,
-  input: { plans: Record<Plan, PlanInfo>; view: PriceView; now: Date; appOffer?: (plan: Plan, period: PeriodKey) => AppOffer },
+  input: { plans: Record<Plan, PlanInfo>; view: PriceView; now: Date; appOffer?: (plan: Plan, period: PeriodKey) => AppOffer; trial?: number },
 ): ChooserWay {
   const name = PROVIDER_NAME[provider];
   const { view, now } = input;
+  const trialEnds = formatDate(new Date(now.getTime() + (input.trial ?? 0) * 86_400_000), lang);
   const shown = ({ shown: money }: Pick<Offer, "shown">): ChooserMoney => ({ usd: money.currency === "USD" ? money.cents : null, text: formatMoney(money) });
   const offerOf = (id: Plan, key: PeriodKey, charge: string | null): ChooserOffer => {
     const app = input.appOffer?.(id, key) ?? null;
@@ -109,6 +112,8 @@ export function chooserWay(
     const price = planPriceOf(input.plans[id], key);
     const full = price && renewsBy(provider, months) ? offerFor(price, view.display, provider, view.egpPerUsd) : null;
     const next = nextCharge(months, app?.until ?? null, now);
+    // 320 Not with storage packs to renew: those are paid with the plan, today.
+    const trial = input.trial && full && trialPossible(provider, key) && !app?.storage && !app?.wait ? { days: input.trial, ends: trialEnds } : null;
     return {
       charge: charge ? k(charge) : null,
       note: app?.note ?? null,
@@ -116,6 +121,7 @@ export function chooserWay(
       storage: app?.storage ? k(renewalLabel(app.storage)) : null,
       again: full && { on: formatDate(next.on, lang), ahead: next.ahead, price: shown(full), withStorage: app?.storage ? shown(sumOffers([full, app.storage.offer])) : null },
       wait: app?.wait ?? null,
+      trial,
     };
   };
   return {

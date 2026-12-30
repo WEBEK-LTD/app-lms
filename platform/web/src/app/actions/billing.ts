@@ -40,7 +40,7 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
   if (context.staff) return { message: TEAM_CANT_PAY };
   if (context.client.status === "suspended") return { message: "This account is suspended. Message us on WhatsApp." };
   const values: Record<string, string> = {};
-  for (const name of ["plan", "period", "city", "address", "coupon", "renewStorage", "showOnSite", "gateway"]) values[name] = String(formData.get(name) ?? "").trim();
+  for (const name of ["plan", "period", "city", "address", "coupon", "renewStorage", "showOnSite", "gateway", "trial"]) values[name] = String(formData.get(name) ?? "").trim();
   // The form names the app it was shown for: never pay for another app because the switcher changed in another tab.
   if (String(formData.get("appId") ?? "") !== (context.app?.id ?? "")) {
     return { message: "You switched to another app in the meantime. Reload the page and check which app you're paying for.", values };
@@ -131,6 +131,13 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
     redirect(licensePath(context.app, `?payment=${outcome ? "paid" : "pending"}`));
   }
   if (coupon) offer = loweredOffer(offer, coupon.amountCents);
+  // 320 The account's first plan by Stripe: some days free, then this price. Not with storage packs, which are paid today.
+  const trialDays = storagePacks ? 0 : await trialFor(store, { client: context.client, period, provider: account.provider });
+  // The page offered free days the account had meanwhile (another tab, another app): drawn again with the price, never charged instead.
+  if (values.trial && !trialDays) {
+    revalidatePath("/dashboard", "layout");
+    return { message: "Your account already had its free trial, so this plan is paid now. Check the price, then press again.", values };
+  }
   let url: string;
   try {
     url = await startPlanPayment({
@@ -150,8 +157,7 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
       offer,
       storagePacks,
       showOnSite: values.showOnSite === "on",
-      // 320 The account's first plan by Stripe: some days free, then this price.
-      trialDays: await trialFor(store, { client: context.client, period, provider: account.provider, coupon: Boolean(coupon) }),
+      trialDays,
     });
   } catch (e) {
     if (e instanceof PaymentError) return { message: `The payment couldn't start: ${explainPaymentError(account.provider, e, { whose: "yallapp" })}`, values };

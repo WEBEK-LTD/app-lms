@@ -6,13 +6,14 @@ import { recordStaffChange } from "@/lib/admin/audit";
 import { clientFor } from "@/lib/auth/session";
 import { changeCardUrl } from "@/lib/billing/change-card";
 import { renewalRows } from "@/lib/billing/renewal-rows";
-import { renewAgain, stillRenews, stopRenewals } from "@/lib/billing/subscriptions";
+import { nextChargeOf, renewAgain, startPlanNow, stillRenews, stopRenewals } from "@/lib/billing/subscriptions";
 import { sendSubscriptionCancelledMail, subscriptionDeps } from "@/lib/billing/subscription-env";
 import { getStore } from "@/lib/data";
 import type { DataStore } from "@/lib/data/store";
 import type { App, YallappSubscription } from "@/lib/data/types";
 import { appUrl, encryptionKey, paymentApiUrls } from "@/lib/env";
 import { PaymentError } from "@/lib/payments/errors";
+import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 import { licensePath } from "@/lib/studio/section";
 
 /**
@@ -77,6 +78,30 @@ export async function resumeRenewingAction(formData: FormData): Promise<void> {
   const done = stillRenews(subscription) ? "renews" : await renewAgain({ store, now: new Date(), encryptionKey: encryptionKey(), urls: paymentApiUrls() }, subscription);
   revalidatePath("/dashboard", "layout");
   redirect(licensePath(context.app, `?renewal=${done === "renews" ? "resumed" : done === "over" ? "over" : "busy"}${shownAt(context.app, subscription)}`));
+}
+
+/**
+ * 320 Starts a plan before its free trial is over: Stripe charges its first
+ * period now. The client's own to ask for, after the page named the amount:
+ * nothing is charged when it isn't what they saw (a coupon or a price read
+ * again since), and a card that's declined leaves the trial as it was.
+ */
+export async function startPlanNowAction(formData: FormData): Promise<void> {
+  const { context, store, subscription } = await ownSubscription(formData);
+  if (context.staff) redirect(licensePath(context.app, shownAt(context.app, subscription)));
+  const back = (outcome: string): never => redirect(licensePath(context.app, `?renewal=${outcome}${shownAt(context.app, subscription)}`));
+  if (String(formData.get("amount") ?? "") !== String(await nextChargeOf(store, subscription))) back("start_changed");
+  if (!(await hitRateLimit(store, RATE_LIMITS.planPayment, context.client.id, new Date())).allowed) back("start_busy");
+  const deps = await subscriptionDeps(store, subscription);
+  let done: Awaited<ReturnType<typeof startPlanNow>> | "busy" = "busy";
+  try {
+    if (deps) done = await startPlanNow(deps, subscription);
+  } catch (e) {
+    if (!(e instanceof PaymentError)) throw e;
+    console.error("[billing] the plan wasn't started early", subscription.id, e.message);
+  }
+  revalidatePath("/dashboard", "layout");
+  back(`start_${done}`);
 }
 
 /**
