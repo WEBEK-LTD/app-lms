@@ -64,7 +64,12 @@ android {
     testOptions {
         unitTests.isIncludeAndroidResources = true
         // What Robolectric's own drawing reaches inside Java.
-        unitTests.all { it.jvmArgs("--add-opens=java.base/java.nio=ALL-UNNAMED") }
+        // Android itself, which it downloads, from the same copy of Maven Central (settings.gradle.kts).
+        unitTests.all {
+            it.jvmArgs("--add-opens=java.base/java.nio=ALL-UNNAMED")
+            it.systemProperty("robolectric.dependency.repo.id", "google-maven-central")
+            it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2/")
+        }
     }
 }
 

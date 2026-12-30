@@ -35,9 +35,10 @@ struct RootView: View {
           TodayView()
         }
       }
-      .navigationDestination(for: OrderPlace.self) { OrderView(place: $0) }
+      .environment(\.layoutDirection, model.direction)
+      .navigationDestination(for: OrderPlace.self) { OrderView(place: $0).environment(\.layoutDirection, model.direction) }
       .navigationDestination(for: String.self) { _ in
-        AppsView { path = NavigationPath() }
+        AppsView { path = NavigationPath() }.environment(\.layoutDirection, model.direction)
       }
     }
     .onChange(of: model.signedIn) { _, _ in path = NavigationPath() }
