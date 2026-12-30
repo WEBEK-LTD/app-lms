@@ -53,7 +53,7 @@ const canWrite = (c: Content) => c.app.movedAt === null || c.app.movedAt === und
 export async function listCollections(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {
   const { app } = appScope(ctx, params.app_id);
   const c = contentOf(ctx, app);
-  const theirs = COLLECTIONS.filter((x) => !x.parent && x.has(app) && teamCan(ctx.access, x.permission, app.id));
+  const theirs = collectionsOf(ctx, app);
   const shown = await Promise.all(theirs.map((x) => x.shown?.(c) ?? true));
   const items = theirs.filter((_, i) => shown[i]).map((x) => ({ id: x.id, label: x.label(c), icon: x.icon, group: x.group, single: Boolean(x.single), can_add: canWrite(c) && Boolean(x.save && x.addLabel) }));
   return { status: 200, body: { items } };
@@ -271,12 +271,7 @@ export async function deleteItem(ctx: OwnerContext, params: Record<string, strin
   data.set("id", params.item!);
   if (c.parent) data.set("parent", c.parent);
   // Only what is there can be deleted: the action says nothing when it isn't.
-  if (collection.detail) {
-    const there = await collection.detail(c, params.item!);
-    if (!there) throw notFound();
-    // Nor what the dashboard's page doesn't offer to delete.
-    if (there.canDelete === false) throw notAllowed();
-  }
+  if (collection.detail && !(await collection.detail(c, params.item!))) throw notFound();
   collection.remove.data?.(c, params.item!, data);
   await runAction(ctx, c.app, collection.remove.action, data);
   return { status: 204 };

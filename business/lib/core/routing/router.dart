@@ -82,6 +82,10 @@ import '../../features/web/site_pages_screen.dart';
 import '../../features/vip/vip_screen.dart';
 import '../api/models.dart';
 import '../session.dart';
+import '../theme/icons.dart';
+import '../widgets/adaptive.dart';
+import '../widgets/l10n.dart';
+import '../widgets/states.dart';
 import 'paths.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -158,6 +162,65 @@ String? gateFor(Ref ref, String location) {
   }
 }
 
+/// 315 The screen of an entry's address (an order, a conversation…), over the
+/// tabs or beside its list; null when the address isn't one.
+Widget? entryScreen(Uri uri) {
+  int number(String id) => int.tryParse(id) ?? 0;
+  final accept = uri.queryParameters['accept'] == '1';
+  final key = ValueKey(uri.toString());
+  return switch (uri.pathSegments) {
+    // 272 A website order.
+    ['orders', 'website', final id] => SiteOrderScreen(
+      key: key,
+      orderId: number(id),
+    ),
+    ['orders', final id] => OrderScreen(
+      key: key,
+      orderId: number(id),
+      accept: accept,
+    ),
+    // 63 A student's question in a course.
+    ['inbox', 'questions', final id] => QuestionScreen(
+      key: key,
+      questionId: number(id),
+    ),
+    ['inbox', final id] => InquiryScreen(key: key, inquiryId: number(id)),
+    ['chat', final id] => ChatConversationScreen(key: key, conversationId: id),
+    ['food-orders', final id] => FoodOrderScreen(
+      key: key,
+      orderId: id,
+      accept: accept,
+    ),
+    ['shipments', final id] => ShipmentScreen(key: key, shipmentId: id),
+    ['rides', final id] => RideScreen(key: key, rideId: id),
+    ['market', 'orders', final id] => MarketOrderScreen(key: key, orderId: id),
+    ['market', 'complaints', final id] => ComplaintScreen(
+      key: key,
+      complaintId: id,
+    ),
+    // 301 Yallapp's own team.
+    ['yallapp', 'mail', 'thread', final id] => MailThreadScreen(
+      key: key,
+      threadId: id,
+    ),
+    ['yallapp', 'clients', final id] => StaffClientScreen(
+      key: key,
+      clientId: id,
+    ),
+    _ => null,
+  };
+}
+
+/// A tab's list, with the entry chosen beside it on a wide screen.
+Widget _panes(Widget list, IconData icon) => DetailPanes(
+  list: list,
+  detailOf: (location) => entryScreen(Uri.parse(location)),
+  empty: Builder(
+    builder: (context) =>
+        EmptyState(icon: icon, title: context.l10n.chooseFromList),
+  ),
+);
+
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier(0);
   ref.listen(sessionProvider, (_, _) => refresh.value++);
@@ -167,10 +230,17 @@ final routerProvider = Provider<GoRouter>((ref) {
   });
   ref.onDispose(refresh.dispose);
 
-  GoRoute full(String path, Widget Function(GoRouterState s) build) => GoRoute(
+  // 315 On a tablet, no wider than is comfortable; [wide]: a screen that uses
+  // all of it.
+  GoRoute full(
+    String path,
+    Widget Function(GoRouterState s) build, {
+    bool wide = false,
+  }) => GoRoute(
     path: path,
     parentNavigatorKey: rootNavigatorKey,
-    builder: (context, state) => build(state),
+    builder: (context, state) =>
+        wide ? build(state) : WidePage(child: build(state)),
   );
 
   final router = GoRouter(
@@ -191,171 +261,181 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state, child) =>
             HomeShell(location: state.uri.path, child: child),
         routes: [
-          GoRoute(path: Paths.today, builder: (_, _) => const TodayScreen()),
+          GoRoute(
+            path: Paths.today,
+            builder: (_, _) => const WidePage(child: TodayScreen()),
+          ),
           GoRoute(
             path: Paths.orders,
-            builder: (_, s) =>
-                OrdersScreen(initialStatus: s.uri.queryParameters['status']),
+            builder: (_, s) => _panes(
+              OrdersScreen(initialStatus: s.uri.queryParameters['status']),
+              AppIcons.orders,
+            ),
             routes: [
               // 272 A website order, before an order's ID.
               GoRoute(
                 path: 'website/:id',
                 parentNavigatorKey: rootNavigatorKey,
-                builder: (_, s) => SiteOrderScreen(
-                  orderId: int.tryParse(s.pathParameters['id']!) ?? 0,
-                ),
+                builder: (_, s) => WidePage(child: entryScreen(s.uri)!),
               ),
               GoRoute(
                 path: ':id',
                 parentNavigatorKey: rootNavigatorKey,
-                builder: (_, s) => OrderScreen(
-                  orderId: int.tryParse(s.pathParameters['id']!) ?? 0,
-                  accept: s.uri.queryParameters['accept'] == '1',
-                ),
+                builder: (_, s) => WidePage(child: entryScreen(s.uri)!),
               ),
             ],
           ),
           GoRoute(
             path: Paths.appointments,
-            builder: (_, _) => const AppointmentsScreen(),
+            builder: (_, _) => const WidePage(child: AppointmentsScreen()),
             routes: [
               // 61 Change time.
               GoRoute(
                 path: ':id/move',
                 parentNavigatorKey: rootNavigatorKey,
-                builder: (_, s) => RescheduleScreen(
-                  appointmentId: int.tryParse(s.pathParameters['id']!) ?? 0,
-                  appointment: s.extra is Appointment
-                      ? s.extra! as Appointment
-                      : null,
+                builder: (_, s) => WidePage(
+                  child: RescheduleScreen(
+                    appointmentId: int.tryParse(s.pathParameters['id']!) ?? 0,
+                    appointment: s.extra is Appointment
+                        ? s.extra! as Appointment
+                        : null,
+                  ),
                 ),
               ),
             ],
           ),
-          GoRoute(path: Paths.events, builder: (_, _) => const EventsScreen()),
+          GoRoute(
+            path: Paths.events,
+            builder: (_, _) => const WidePage(child: EventsScreen()),
+          ),
           GoRoute(
             path: Paths.donations,
-            builder: (_, _) => const DonationsScreen(),
+            builder: (_, _) => const WidePage(child: DonationsScreen()),
           ),
           GoRoute(
             path: Paths.catalog,
-            builder: (_, _) => const CatalogScreen(),
+            builder: (_, _) => const WidePage(child: CatalogScreen()),
           ),
           GoRoute(
             path: Paths.inbox,
-            builder: (_, s) =>
-                InboxScreen(initialTab: s.uri.queryParameters['tab']),
+            builder: (_, s) => _panes(
+              InboxScreen(initialTab: s.uri.queryParameters['tab']),
+              AppIcons.inbox,
+            ),
             routes: [
               // 63 A student's question in a course.
               GoRoute(
                 path: 'questions/:id',
                 parentNavigatorKey: rootNavigatorKey,
-                builder: (_, s) => QuestionScreen(
-                  questionId: int.tryParse(s.pathParameters['id']!) ?? 0,
-                ),
+                builder: (_, s) => WidePage(child: entryScreen(s.uri)!),
               ),
               GoRoute(
                 path: ':id',
                 parentNavigatorKey: rootNavigatorKey,
-                builder: (_, s) => InquiryScreen(
-                  inquiryId: int.tryParse(s.pathParameters['id']!) ?? 0,
-                ),
+                builder: (_, s) => WidePage(child: entryScreen(s.uri)!),
               ),
             ],
           ),
           // 77 The app's chat.
           GoRoute(
             path: Paths.chat,
-            builder: (_, _) => const ChatScreen(),
+            builder: (_, _) => _panes(const ChatScreen(), AppIcons.chat),
             routes: [
               GoRoute(
                 path: 'reports',
                 parentNavigatorKey: rootNavigatorKey,
-                builder: (_, _) => const ChatReportsScreen(),
+                builder: (_, _) => const WidePage(child: ChatReportsScreen()),
               ),
               GoRoute(
                 path: ':id',
                 parentNavigatorKey: rootNavigatorKey,
-                builder: (_, s) => ChatConversationScreen(
-                  key: ValueKey(s.pathParameters['id']),
-                  conversationId: s.pathParameters['id']!,
-                ),
+                builder: (_, s) => WidePage(child: entryScreen(s.uri)!),
               ),
             ],
           ),
           // 125 Studio apps' tabs.
           GoRoute(
             path: Paths.foodOrders,
-            builder: (_, s) => FoodOrdersScreen(
-              initialFilter: s.uri.queryParameters['filter'],
+            builder: (_, s) => _panes(
+              FoodOrdersScreen(initialFilter: s.uri.queryParameters['filter']),
+              AppIcons.orders,
             ),
             routes: [
               GoRoute(
                 path: ':id',
                 parentNavigatorKey: rootNavigatorKey,
-                builder: (_, s) => FoodOrderScreen(
-                  orderId: s.pathParameters['id']!,
-                  accept: s.uri.queryParameters['accept'] == '1',
-                ),
+                builder: (_, s) => WidePage(child: entryScreen(s.uri)!),
               ),
             ],
           ),
           GoRoute(
             path: Paths.shipments,
-            builder: (_, s) =>
-                ShipmentsScreen(initialFilter: s.uri.queryParameters['filter']),
+            builder: (_, s) => _panes(
+              ShipmentsScreen(initialFilter: s.uri.queryParameters['filter']),
+              AppIcons.shipments,
+            ),
             routes: [
               GoRoute(
                 path: ':id',
                 parentNavigatorKey: rootNavigatorKey,
-                builder: (_, s) =>
-                    ShipmentScreen(shipmentId: s.pathParameters['id']!),
+                builder: (_, s) => WidePage(child: entryScreen(s.uri)!),
               ),
             ],
           ),
           GoRoute(
             path: Paths.rides,
-            builder: (_, s) =>
-                RidesScreen(initialFilter: s.uri.queryParameters['filter']),
+            builder: (_, s) => _panes(
+              RidesScreen(initialFilter: s.uri.queryParameters['filter']),
+              AppIcons.rides,
+            ),
             routes: [
               GoRoute(
                 path: ':id',
                 parentNavigatorKey: rootNavigatorKey,
-                builder: (_, s) => RideScreen(rideId: s.pathParameters['id']!),
+                builder: (_, s) => WidePage(child: entryScreen(s.uri)!),
               ),
             ],
           ),
           GoRoute(
             path: Paths.market,
-            builder: (_, s) =>
-                MarketScreen(initialTab: s.uri.queryParameters['tab']),
+            builder: (_, s) => _panes(
+              MarketScreen(initialTab: s.uri.queryParameters['tab']),
+              AppIcons.store,
+            ),
             routes: [
               GoRoute(
                 path: 'orders/:id',
                 parentNavigatorKey: rootNavigatorKey,
-                builder: (_, s) =>
-                    MarketOrderScreen(orderId: s.pathParameters['id']!),
+                builder: (_, s) => WidePage(child: entryScreen(s.uri)!),
               ),
               GoRoute(
                 path: 'complaints/:id',
                 parentNavigatorKey: rootNavigatorKey,
-                builder: (_, s) =>
-                    ComplaintScreen(complaintId: s.pathParameters['id']!),
+                builder: (_, s) => WidePage(child: entryScreen(s.uri)!),
               ),
             ],
           ),
-          GoRoute(path: Paths.school, builder: (_, _) => const SchoolScreen()),
+          GoRoute(
+            path: Paths.school,
+            builder: (_, _) => const WidePage(child: SchoolScreen()),
+          ),
           GoRoute(
             path: Paths.notifyTab,
-            builder: (_, _) => const NotifyScreen(),
+            builder: (_, _) => const WidePage(child: NotifyScreen()),
           ),
-          GoRoute(path: Paths.stats, builder: (_, _) => const StatsScreen()),
+          GoRoute(
+            path: Paths.stats,
+            builder: (_, _) => const WidePage(child: StatsScreen()),
+          ),
           // 315 Everything the app holds.
           GoRoute(
             path: Paths.manage,
             builder: (_, _) => const ContentHomeScreen(),
           ),
-          GoRoute(path: Paths.more, builder: (_, _) => const MoreScreen()),
+          GoRoute(
+            path: Paths.more,
+            builder: (_, _) => const WidePage(child: MoreScreen()),
+          ),
         ],
       ),
       // 301 Yallapp's own team.
@@ -365,33 +445,33 @@ final routerProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: TeamPaths.home,
-            builder: (_, _) => const StaffHomeScreen(),
+            builder: (_, _) => const WidePage(child: StaffHomeScreen()),
           ),
-          GoRoute(path: TeamPaths.mail, builder: (_, _) => const MailScreen()),
+          GoRoute(
+            path: TeamPaths.mail,
+            builder: (_, _) => _panes(const MailScreen(), AppIcons.email),
+          ),
           GoRoute(
             path: TeamPaths.clients,
-            builder: (_, s) => StaffClientsScreen(
-              key: ValueKey(s.uri.queryParameters['group']),
-              initialGroup: s.uri.queryParameters['group'],
+            builder: (_, s) => _panes(
+              StaffClientsScreen(
+                key: ValueKey(s.uri.queryParameters['group']),
+                initialGroup: s.uri.queryParameters['group'],
+              ),
+              AppIcons.users,
             ),
           ),
           GoRoute(
             path: TeamPaths.work,
-            builder: (_, _) => const StaffWorkScreen(),
+            builder: (_, _) => const WidePage(child: StaffWorkScreen()),
           ),
           GoRoute(
             path: TeamPaths.more,
-            builder: (_, _) => const StaffMoreScreen(),
+            builder: (_, _) => const WidePage(child: StaffMoreScreen()),
           ),
         ],
       ),
-      full(
-        '${TeamPaths.mail}/thread/:id',
-        (s) => MailThreadScreen(
-          key: ValueKey(s.pathParameters['id']),
-          threadId: s.pathParameters['id']!,
-        ),
-      ),
+      full('${TeamPaths.mail}/thread/:id', (s) => entryScreen(s.uri)!),
       full(
         TeamPaths.compose,
         (s) => ComposeScreen(
@@ -415,10 +495,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       full(TeamPaths.templates, (_) => const TemplatesScreen()),
       full(TeamPaths.notifications, (_) => const StaffNotificationsScreen()),
       full(TeamPaths.devices, (_) => const StaffDevicesScreen()),
-      full(
-        '${TeamPaths.clients}/:id',
-        (s) => StaffClientScreen(clientId: s.pathParameters['id']!),
-      ),
+      full('${TeamPaths.clients}/:id', (s) => entryScreen(s.uri)!),
       full(TeamPaths.payments, (_) => const StaffPaymentsScreen()),
       full(
         '/yallapp/builds',
@@ -434,7 +511,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       full(TeamPaths.calls, (_) => const StaffCallsScreen()),
       full(TeamPaths.reviews, (_) => const StaffReviewsScreen()),
       full(Paths.updates, (_) => const UpdatesScreen()),
-      full(Paths.kitchen, (_) => const KitchenScreen()),
+      full(Paths.kitchen, (_) => const KitchenScreen(), wide: true),
       // 210 Custom-order requests.
       full(
         Paths.requests,
@@ -513,13 +590,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       full(Paths.quickActions, (_) => const QuickActionsScreen()),
       full(Paths.vip, (_) => const VipScreen()),
       // 315 The website's own pages, inside the app.
-      full(Paths.allSettings, (_) => const SitePagesScreen()),
+      full(Paths.allSettings, (_) => const SitePagesScreen(), wide: true),
       full(
         '/site-page',
         (s) => SitePageScreen(
           path: s.uri.queryParameters['path'] ?? '',
           title: s.uri.queryParameters['title'],
         ),
+        wide: true,
       ),
       full(TeamPaths.pages, (_) => const SitePagesScreen(team: true)),
       full(
@@ -529,6 +607,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           title: s.uri.queryParameters['title'],
           team: true,
         ),
+        wide: true,
       ),
       // 315 Everything the app holds.
       full(
@@ -538,6 +617,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           kind: s.pathParameters['kind']!,
           parent: s.uri.queryParameters['parent'],
         ),
+        wide: true,
       ),
       full(
         '/content/:kind/form',
@@ -546,6 +626,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           item: s.uri.queryParameters['item'],
           parent: s.uri.queryParameters['parent'],
         ),
+        wide: true,
       ),
       full(
         '/content/:kind/settings',
@@ -559,6 +640,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           id: s.pathParameters['id']!,
           parent: s.uri.queryParameters['parent'],
         ),
+        wide: true,
       ),
     ],
   );

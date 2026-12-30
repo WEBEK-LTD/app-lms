@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/api/staff_models.dart';
 import '../../core/providers.dart';
 import '../../core/routing/paths.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/contact.dart';
 import '../../core/widgets/digits.dart';
 import '../../core/widgets/l10n.dart';
@@ -163,7 +163,7 @@ class _ClientCard extends StatelessWidget {
                 ),
               )
             : null,
-        onTap: () => context.push(TeamPaths.client(client.id)),
+        onTap: () => openDetail(context, TeamPaths.client(client.id)),
       ),
     );
   }

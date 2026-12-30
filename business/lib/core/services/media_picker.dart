@@ -128,9 +128,9 @@ class ImagePickerMediaPicker implements MediaPicker {
 }
 
 /// 315 The largest photo the server takes for an entry.
-const photoBytes = 3 * 1024 * 1024;
+const photoBytes = 2 * 1024 * 1024;
 
-/// A photo in a form the server takes: a JPEG or a PNG of 3 MB at most. The
+/// A photo in a form the server takes: a JPEG or a PNG of 2 MB at most. The
 /// phone made it smaller already; what is still too big (a PNG) or of
 /// another kind (WebP) is drawn again.
 Future<Uint8List> fitPhoto(Uint8List bytes) async {

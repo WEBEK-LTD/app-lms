@@ -8,6 +8,7 @@ import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/paged_list.dart';
 import '../../core/widgets/states.dart';
@@ -169,7 +170,7 @@ class RideCard extends ConsumerWidget {
     final driver = r.driver;
     return Box(
       onTap: () async {
-        await context.push(Paths.ride(r.id));
+        await openDetail(context, Paths.ride(r.id));
         onChanged();
       },
       child: Column(

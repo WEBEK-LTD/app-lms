@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../app.dart' show pushEventsProvider;
 import '../../core/api/models.dart';
@@ -9,6 +8,7 @@ import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/paged_list.dart';
 import '../../core/widgets/states.dart';
@@ -235,7 +235,7 @@ class ComplaintCard extends ConsumerWidget {
     final mine = k.waitingFor == 'you';
     return Box(
       onTap: () async {
-        await context.push(Paths.complaint(k.id));
+        await openDetail(context, Paths.complaint(k.id));
         onChanged();
       },
       child: Column(
@@ -290,7 +290,7 @@ class ComplaintCard extends ConsumerWidget {
                 SmallButton(
                   label: l10n.complaintReply,
                   onPressed: () async {
-                    await context.push(Paths.complaint(k.id));
+                    await openDetail(context, Paths.complaint(k.id));
                     onChanged();
                   },
                 ),
@@ -323,7 +323,7 @@ class _MarketOrderCard extends StatelessWidget {
     final c = context.yb;
     final o = order;
     return Box(
-      onTap: () => context.push(Paths.marketOrder(o.id)),
+      onTap: () => openDetail(context, Paths.marketOrder(o.id)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

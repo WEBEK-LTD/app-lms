@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 /// 315 Tablets and phones turned sideways.
 
@@ -69,4 +72,116 @@ class ReadingWidth extends StatelessWidget {
       child: child,
     ),
   );
+}
+
+/// A screen no wider than is comfortable on a tablet, in its middle; what it
+/// measures (sheets, grids) is that width.
+class WidePage extends StatelessWidget {
+  const WidePage({super.key, required this.child, this.width = 900});
+
+  final Widget child;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final media = MediaQuery.of(context);
+      final wide = box.maxWidth > width;
+      return ColoredBox(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        child: Center(
+          child: SizedBox(
+            width: wide ? width : box.maxWidth,
+            child: MediaQuery(
+              data: media.copyWith(
+                size: Size(wide ? width : box.maxWidth, media.size.height),
+              ),
+              child: child,
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}
+
+/// A tab's list with the entry chosen from it beside it, when there is room:
+/// [openDetail] opens an entry there, else as a screen of its own.
+class DetailPanes extends StatefulWidget {
+  const DetailPanes({
+    super.key,
+    required this.list,
+    required this.detailOf,
+    required this.empty,
+  });
+
+  final Widget list;
+
+  /// The screen of an address; null when it isn't an entry of this list.
+  final Widget? Function(String location) detailOf;
+  final Widget empty;
+
+  static DetailPanesState? of(BuildContext context) =>
+      context.findAncestorStateOfType<DetailPanesState>();
+
+  @override
+  State<DetailPanes> createState() => DetailPanesState();
+}
+
+class DetailPanesState extends State<DetailPanes> {
+  Widget? _detail;
+  Completer<void>? _left;
+  bool _wide = false;
+
+  /// Shows [location] beside the list, until another one or [close]; null
+  /// when it opens over the screen instead.
+  Future<void>? open(String location) {
+    final detail = _wide ? widget.detailOf(location) : null;
+    if (detail == null) return null;
+    _left?.complete();
+    final left = _left = Completer<void>();
+    setState(
+      () => _detail = KeyedSubtree(key: ValueKey(location), child: detail),
+    );
+    return left.future;
+  }
+
+  void close() {
+    _left?.complete();
+    _left = null;
+    setState(() => _detail = null);
+  }
+
+  @override
+  void dispose() {
+    _left?.complete();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => TwoPanes(
+    list: (wide) {
+      _wide = wide;
+      return widget.list;
+    },
+    detail: _detail,
+    empty: widget.empty,
+  );
+}
+
+/// Opens an entry of a list: beside it where there is room. Completes when
+/// it is left, for the list to read again.
+Future<void> openDetail(BuildContext context, String location) async {
+  final beside = DetailPanes.of(context)?.open(location);
+  await (beside ?? context.push<void>(location));
+}
+
+/// Leaves an entry that is gone: beside its list, or a screen of its own.
+void leaveDetail(BuildContext context) {
+  final panes = DetailPanes.of(context);
+  if (panes != null) {
+    panes.close();
+  } else {
+    context.pop();
+  }
 }
