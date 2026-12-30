@@ -20,7 +20,7 @@ import { pickableContent, readProductPage, type Pickable } from "@/lib/hosted/pa
 import type { ProductPage } from "@/lib/hosted/pages/product-page";
 import type { ItemSource, ItemsQuery, StudioNode } from "@/lib/pages/types";
 import * as SAMPLES from "@/lib/samples/content";
-import { houseContent, houseVersions } from "@/lib/studio-market/house";
+import { houseContent, LOOKS_CONTENT, houseVersions } from "@/lib/studio-market/house";
 import { phoneScreen } from "@/lib/studio-market/catalog";
 import { contentFor, type PhoneContent, type PhoneEntry, type PhonePage } from "@/lib/studio-market/phone-contents";
 import { schoolParts } from "@/lib/studio-market/shared-samples";
@@ -313,6 +313,14 @@ async function maarad(lang: Lang, blob: Demo["blob"]): Promise<Demo> {
   return { app, store, blob, english: false };
 }
 
+/** 311 A shop started from a store look, with the garments its scenes draw. */
+async function looks(lang: Lang, blob: Demo["blob"]): Promise<Demo> {
+  const store = new MemoryStore();
+  const { client } = await registerClient(store, { name: "Looks", email: "looks@yallapp.test", whatsapp: "+966500000000", siteUrl: "", password: null }, NOW);
+  const { app } = await makeFromDemo(store, { clientId: client.id, plan: null, lang }, { demo: "clothes", template: "clothes_sabgha", name: "Sabgha", colour: "#6E1F2C", logoAssetId: null, iconAssetId: null }, NOW);
+  return { app, store, blob, english: false };
+}
+
 /** What the demos show now, only what their templates' pages draw. About ten seconds. */
 export async function demoContentsNow(): Promise<PhoneContents> {
   const folder = mkdtempSync(join(tmpdir(), "yallapp-phones-"));
@@ -334,6 +342,8 @@ export async function demoContentsNow(): Promise<PhoneContents> {
         const demo: Demo =
           key === "clothes_maarad"
             ? await maarad(lang, (k) => (existsSync(join(folder, k)) ? readFileSync(join(folder, k)) : null))
+            : key === LOOKS_CONTENT
+              ? await looks(lang, (k) => (existsSync(join(folder, k)) ? readFileSync(join(folder, k)) : null))
             : { app: (await store.getAppById(made.apps.find((a) => a.type === key)!.appId))!, store, blob: (k) => blobs.get(k) ?? null, english: ENGLISH_ONLY.includes(key) };
         raw.push({ key, lang, demo, content: contentFor(await contentOf(demo, queries, asked, lang), of) });
       }

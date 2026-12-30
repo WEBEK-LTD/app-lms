@@ -9802,6 +9802,17 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String studioSchoolOnBus(String name) {
+    return '$nameさんはバスに乗っています';
+  }
+
+  @override
+  String get studioSchoolFollowBus => 'バスの位置を見る';
+
+  @override
+  String get studioSchoolMinutes => '分';
+
+  @override
   String get studioSchoolDayOff => '今日は休校です';
 
   @override
@@ -14224,4 +14235,152 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get roadPayNote => '報酬は会社の料金設定で計算され、会社から支払われます。現金は会社のものです。';
+
+  @override
+  String giftSentenceName(String name) {
+    return '$nameへのお花';
+  }
+
+  @override
+  String giftSentenceOccasion(String words) {
+    return '$wordsを伝えて';
+  }
+
+  @override
+  String giftSentenceCity(String city) {
+    return '$cityへ';
+  }
+
+  @override
+  String giftSentenceWhen(String when) {
+    return '$whenにお届け';
+  }
+
+  @override
+  String get giftSentenceNameHint => 'お名前';
+
+  @override
+  String get giftSentenceOccasionHint => 'やさしいひとこと';
+
+  @override
+  String get giftSentenceCityHint => '届け先の街';
+
+  @override
+  String get giftSentenceWhenHint => 'ご希望の日';
+
+  @override
+  String get giftSentenceNameTitle => 'どなたへのお花ですか？';
+
+  @override
+  String get giftSentenceOccasionTitle => '何を伝えたいですか？';
+
+  @override
+  String get giftSentenceCityTitle => 'どこへお届けしますか？';
+
+  @override
+  String get giftSentenceWhenTitle => 'いつお届けしますか？';
+
+  @override
+  String get giftSentenceShow => 'お花を見る';
+
+  @override
+  String get giftSentenceKept => 'ご回答は注文内容に自動で入力されます。';
+
+  @override
+  String get giftPhraseLove => '愛しています';
+
+  @override
+  String get giftPhraseBirthday => 'お誕生日おめでとう';
+
+  @override
+  String get giftPhraseAnniversary => '記念日おめでとう';
+
+  @override
+  String get giftPhraseCongratulations => 'おめでとう';
+
+  @override
+  String get giftPhraseBaby => 'ようこそ赤ちゃん';
+
+  @override
+  String get giftPhraseGetWell => 'お大事に';
+
+  @override
+  String get giftPhraseThanks => 'ありがとう';
+
+  @override
+  String get giftPhraseSorry => 'ごめんなさい';
+
+  @override
+  String get giftPhraseSympathy => 'そばにいます';
+
+  @override
+  String get giftPhraseEid => 'イード・ムバラク';
+
+  @override
+  String get giftPhraseMothers => '母の日おめでとう';
+
+  @override
+  String giftCardWrites(String name) {
+    return '$nameへのカード';
+  }
+
+  @override
+  String get giftCardSomeone => '大切な人';
+
+  @override
+  String get giftCardUse => 'このカードにする';
+
+  @override
+  String get giftCardAnother => '別のことば';
+
+  @override
+  String get giftCardKept => 'ご注文用に保存しました';
+
+  @override
+  String get showcaseTurnHint => '花を回してください。花びら一枚が花束です';
+
+  @override
+  String get flowerRed => '赤';
+
+  @override
+  String get flowerPink => 'ピンク';
+
+  @override
+  String get flowerOrange => 'オレンジ';
+
+  @override
+  String get flowerYellow => '黄色';
+
+  @override
+  String get flowerWhite => '白';
+
+  @override
+  String get flowerPurple => '紫';
+
+  @override
+  String get flowerBlue => '青';
+
+  @override
+  String giftClock(int hours, int minutes) {
+    return 'あと$hours時間$minutes分以内のご注文で本日お届け';
+  }
+
+  @override
+  String flowerStems(int count) {
+    return '$count本';
+  }
+
+  @override
+  String flowerEach(String price) {
+    return '1本 $price';
+  }
+
+  @override
+  String get flowerShopTitle => 'すべての花束';
+
+  @override
+  String get flowerViewCards => 'カード';
+
+  @override
+  String get flowerViewIndex => '索引';
 }

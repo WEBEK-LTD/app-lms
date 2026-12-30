@@ -10262,6 +10262,17 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String studioSchoolOnBus(String name) {
+    return '$name в автобусі';
+  }
+
+  @override
+  String get studioSchoolFollowBus => 'Стежити за автобусом';
+
+  @override
+  String get studioSchoolMinutes => 'хв';
+
+  @override
   String get studioSchoolDayOff => 'Сьогодні вихідний';
 
   @override
@@ -14973,4 +14984,152 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get roadPayNote =>
       'Вашу оплату рахують за тарифами компанії, і платить її компанія. Готівка належить компанії.';
+
+  @override
+  String giftSentenceName(String name) {
+    return 'Квіти для $name';
+  }
+
+  @override
+  String giftSentenceOccasion(String words) {
+    return 'щоб сказати $words';
+  }
+
+  @override
+  String giftSentenceCity(String city) {
+    return 'місто: $city';
+  }
+
+  @override
+  String giftSentenceWhen(String when) {
+    return 'доставка $when';
+  }
+
+  @override
+  String get giftSentenceNameHint => 'ім’я';
+
+  @override
+  String get giftSentenceOccasionHint => 'теплі слова';
+
+  @override
+  String get giftSentenceCityHint => 'оберіть';
+
+  @override
+  String get giftSentenceWhenHint => 'в обраний день';
+
+  @override
+  String get giftSentenceNameTitle => 'Для кого квіти?';
+
+  @override
+  String get giftSentenceOccasionTitle => 'Що ви хочете сказати?';
+
+  @override
+  String get giftSentenceCityTitle => 'Куди їх доставити?';
+
+  @override
+  String get giftSentenceWhenTitle => 'Коли їх доставити?';
+
+  @override
+  String get giftSentenceShow => 'Показати квіти';
+
+  @override
+  String get giftSentenceKept => 'Ваші відповіді самі заповнять замовлення.';
+
+  @override
+  String get giftPhraseLove => 'я тебе кохаю';
+
+  @override
+  String get giftPhraseBirthday => 'з днем народження';
+
+  @override
+  String get giftPhraseAnniversary => 'з річницею';
+
+  @override
+  String get giftPhraseCongratulations => 'вітаю';
+
+  @override
+  String get giftPhraseBaby => 'вітаємо, маля';
+
+  @override
+  String get giftPhraseGetWell => 'одужуй';
+
+  @override
+  String get giftPhraseThanks => 'дякую';
+
+  @override
+  String get giftPhraseSorry => 'пробач мені';
+
+  @override
+  String get giftPhraseSympathy => 'я поруч';
+
+  @override
+  String get giftPhraseEid => 'Ід мубарак';
+
+  @override
+  String get giftPhraseMothers => 'з Днем матері';
+
+  @override
+  String giftCardWrites(String name) {
+    return 'Листівка для $name';
+  }
+
+  @override
+  String get giftCardSomeone => 'близької людини';
+
+  @override
+  String get giftCardUse => 'Обрати листівку';
+
+  @override
+  String get giftCardAnother => 'Інші слова';
+
+  @override
+  String get giftCardKept => 'Збережено для замовлення';
+
+  @override
+  String get showcaseTurnHint => 'Поверніть квітку: кожна пелюстка — букет';
+
+  @override
+  String get flowerRed => 'Червоний';
+
+  @override
+  String get flowerPink => 'Рожевий';
+
+  @override
+  String get flowerOrange => 'Помаранчевий';
+
+  @override
+  String get flowerYellow => 'Жовтий';
+
+  @override
+  String get flowerWhite => 'Білий';
+
+  @override
+  String get flowerPurple => 'Фіолетовий';
+
+  @override
+  String get flowerBlue => 'Синій';
+
+  @override
+  String giftClock(int hours, int minutes) {
+    return 'Замовте за $hours год $minutes хв — доставимо сьогодні';
+  }
+
+  @override
+  String flowerStems(int count) {
+    return 'Стебел: $count';
+  }
+
+  @override
+  String flowerEach(String price) {
+    return '$price за стебло';
+  }
+
+  @override
+  String get flowerShopTitle => 'Усі букети';
+
+  @override
+  String get flowerViewCards => 'Картки';
+
+  @override
+  String get flowerViewIndex => 'Покажчик';
 }

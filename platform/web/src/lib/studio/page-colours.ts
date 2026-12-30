@@ -23,6 +23,11 @@ export function pageColoursOf(appearance: PageColours): PageColours {
   return Object.fromEntries(PAGE_COLOUR_KEYS.filter((key) => appearance[key]).map((key) => [key, appearance[key]])) as PageColours;
 }
 
+/** 311 Whether the app only ever opens in its dark mode: its look says so and leaves nobody the choice. */
+export function onlyNight(appearance: Partial<Pick<Appearance, "theme_mode" | "user_can_change_mode">>): boolean {
+  return appearance.theme_mode === "dark" && appearance.user_can_change_mode === false;
+}
+
 /**
  * One colour set or cleared (null). By day, the cards and links need the
  * day's background (the validator refuses them alone): clearing it clears

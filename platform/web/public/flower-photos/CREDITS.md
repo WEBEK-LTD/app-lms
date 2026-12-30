@@ -15,3 +15,7 @@ Leqaa's (the flower shop demo's) photos. All come from Wikimedia Commons, were c
 - **sunshine.jpg**: "Magnificent bouquet from above (Unsplash).jpg" by Chelsea Francis ohhhchelsea, CC0 1.0. https://commons.wikimedia.org/wiki/File:Magnificent_bouquet_from_above_(Unsplash).jpg
 - **tulips.jpg**: "Tulip bouquets in pink paper (Unsplash).jpg" by Caroline Ingebrigtsen icarroi, CC0 1.0. https://commons.wikimedia.org/wiki/File:Tulip_bouquets_in_pink_paper_(Unsplash).jpg
 - **white-lilies.jpg**: "Madonna Lily Beauty (253329187).jpeg" by Dao Hoang Duong, CC0 1.0. https://commons.wikimedia.org/wiki/File:Madonna_Lily_Beauty_(253329187).jpeg
+
+## 313 The flower looks (looks/)
+
+The bouquets (`*.webp`), `workbench.jpg` and `satin-bow.png` are the shop owner's own, from their florist's website theme, theirs to use here (the owner, 30 December 2026); the bouquets stand without their white backdrop. `wax-seal.png` is drawn for these looks. The shop and prices they illustrate are fictional.

@@ -210,7 +210,7 @@ Teslimat, yolculuk, taksi ve seyahat uygulamaları için. **Neyi takip eder**: *
 
 ## Okul günü
 
-Okullar için: ailenin okul gününün bir bölümü, velinin kendi çocuklarından. **Hangi bölüm**: **Bugünün tarihiyle selamlama**, **Aralarında geçilen çocuklar** ya da seçilen çocuk için **Bugün: giriş, ders ve servis**: kapıdan girişi, şimdiki ve sonraki ders ve eve dönüş servisi.
+Okullar için: ailenin okul gününün bir bölümü, velinin kendi çocuklarından. **Hangi bölüm**: **Bugünün tarihiyle selamlama**, **Aralarında geçilen çocuklar** ya da seçilen çocuk için **Bugün: giriş, ders ve servis**: kapıdan girişi, şimdiki ve sonraki ders ve eve dönüş servisi. 3D okulun kendi bölümleri vardır: **Maket olarak okul ve servis** (pirinç levhada okulunuzun adı ve geçtiği duraklar kadar ilerleyen çocuğun servisi), **Çocuk şu an ne yapıyor** (servis gelirken dakikalar ve onu haritada açan düğmeyle), **Bugünün tarihi**, ve her biri altında bekleyenlerle **Ödevler: defter**, **Ücretler: kart** ve **Haberler: çan**. Defter ve kart uygulamanızın ana rengini alır. Bu bölümlerden önce yayımlanan uygulamalar güncellenene kadar onları göstermez.
 
 ## Fotoğraf üzerinde öğrenci kartları
 

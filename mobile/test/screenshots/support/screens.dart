@@ -1214,6 +1214,9 @@ final websiteShots = <Shot>[
     'school-c-home',
     after: (tester, router) async => _scrollDown(tester, 370),
   ),
+  // 312 Look D, the model: its home by day and by night.
+  for (final dark in [false, true])
+    _schoolModel('school-sig-d-home${dark ? '-dark' : ''}', dark: dark),
   _crest(
     'school-c-parent',
     after: (tester, router) async => router.go('/parent'),
@@ -1429,6 +1432,37 @@ Shot _crest(
     mapCenter: mapCenter,
     shadows: true,
     after: after,
+  );
+}
+
+/// 312 A shot of Nakhla School's look D (the model), with Lina on the
+/// school bus.
+Shot _schoolModel(String name, {bool dark = false, String language = 'en'}) {
+  final look = StudioDemo.signature('school', 'd');
+  return Shot(
+    name,
+    dark: dark,
+    language: language,
+    api: () => nakhlaStudioApi(
+      staffApp: true,
+      look: look,
+      primaryColor: '#0E7284',
+      onBus: true,
+    ),
+    appName: 'Nakhla School',
+    appType: AppType.school,
+    prepare: (tester) async {
+      await look.prepare(tester);
+      await prepareSchoolModel(tester);
+    },
+    overrides: [
+      pageClockProvider.overrideWithValue(() {
+        final now = DateTime.now();
+        return DateTime(now.year, now.month, now.day, 14, 34);
+      }),
+      ...pageFontOverrides,
+    ],
+    shadows: true,
   );
 }
 

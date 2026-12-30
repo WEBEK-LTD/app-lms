@@ -1103,6 +1103,8 @@ class Block_Resolver {
 		'cta_bar',
 		// 131 A flash sale with its products at their sale price, its countdown and stock bar.
 		'flash_sale',
+		// 313 The gift sentence, its card and its bar: the app asks what the shop has (its card messages, cities and delivery days).
+		'gift_sentence',
 	);
 	const STUDIO_LAYOUT = array( 'row', 'column', 'stack', 'grid', 'slider', 'accordion', 'tabs', 'photo_hero', 'map_header', 'video_hero', 'parallax_banner', /* 129.16 */ 'profile_card' );
 
@@ -1432,7 +1434,8 @@ class Block_Resolver {
 		}
 		// 129.1 A slider's slow zoom over its photos.
 		// 258 And an icon that turns round right to left.
-		foreach ( array( 'autoplay', 'dots', 'ken_burns', 'mirror' ) as $field ) {
+		// 313 A photo without its white backdrop.
+		foreach ( array( 'autoplay', 'dots', 'ken_burns', 'mirror', 'cutout', 'cart_count' ) as $field ) {
 			if ( isset( $raw[ $field ] ) && is_bool( $raw[ $field ] ) ) {
 				$node[ $field ] = $raw[ $field ];
 			}
@@ -1576,7 +1579,7 @@ class Block_Resolver {
 			case 'school':
 				// 128.10 A part of the family's school day (a school's own: the app shows the greeting alone without one).
 				$section = $raw['school']['section'] ?? null;
-				if ( ! in_array( $section, array( 'greeting', 'children', 'today' ), true ) ) {
+				if ( ! in_array( $section, array( 'greeting', 'children', 'today', 'date', 'model', 'now', 'homework', 'fees', 'news' ), true ) ) {
 					return null;
 				}
 				$node['school'] = array( 'section' => $section );
@@ -1653,6 +1656,14 @@ class Block_Resolver {
 					$node['text'] = sanitize_text_field( $raw['text'] );
 				}
 				return $node;
+			case 'gift_sentence':
+				// 313 A shop's only: which part of it.
+				if ( ! $this->serves( 'products' ) ) {
+					return null;
+				}
+				$part                  = $raw['gift_sentence']['part'] ?? null;
+				$node['gift_sentence'] = array( 'part' => in_array( $part, array( 'card', 'bar', 'clock', 'note' ), true ) ? $part : 'sentence' );
+				return $node;
 			case 'items':
 				// 112.4 What this person opened lately is kept on the phone: sent without entries.
 				if ( true === ( $raw['recent'] ?? false ) ) {
@@ -1678,6 +1689,34 @@ class Block_Resolver {
 				$node['source'] = $list['source'];
 				$node['items']  = $list['items'];
 				$node['layout'] = $node['layout'] ?? 'grid';
+				// 313 The products shown off on a stage or as a flower to turn, and the round Add to cart.
+				if ( 'products' === $list['source'] ) {
+					$show = is_array( $raw['showcase'] ?? null ) ? $raw['showcase'] : array();
+					if ( in_array( $show['style'] ?? null, array( 'stage', 'bloom' ), true ) ) {
+						$node['showcase'] = array( 'style' => $show['style'] );
+						if ( isset( $show['height'] ) && is_numeric( $show['height'] ) ) {
+							$node['showcase']['height'] = max( 200, min( 640, (int) $show['height'] ) );
+						}
+						if ( in_array( $show['button'] ?? null, array( 'cart', 'open' ), true ) ) {
+							$node['showcase']['button'] = $show['button'];
+						}
+						if ( true === ( $show['facts'] ?? false ) ) {
+							$node['showcase']['facts'] = true;
+						}
+						if ( false === ( $show['petals'] ?? true ) ) {
+							$node['showcase']['petals'] = false;
+						}
+						foreach ( array( 'accent', 'dark_accent' ) as $field ) {
+							$color = self::hex( $show[ $field ] ?? null );
+							if ( null !== $color ) {
+								$node['showcase'][ $field ] = $color;
+							}
+						}
+					}
+					if ( in_array( $raw['add_button'] ?? null, array( 'compact', 'none' ), true ) ) {
+						$node['add_button'] = $raw['add_button'];
+					}
+				}
 				// 131 How the cards show a product's sale.
 				$badge = is_array( $raw['sale_badge'] ?? null ) ? $raw['sale_badge'] : null;
 				if ( $badge && 'products' === $list['source'] && in_array( $badge['style'] ?? null, array( 'chip', 'ribbon', 'price' ), true ) ) {

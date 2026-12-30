@@ -24,6 +24,10 @@ import {
   type FigmaLook,
   type FigmaPicture,
   ITEMS_LAYOUTS,
+  STUDIO_GIFT_SENTENCE_PARTS,
+  STUDIO_ADD_BUTTONS,
+  STUDIO_SHOWCASE_BUTTONS,
+  STUDIO_SHOWCASES,
   ITEMS_SORTS,
   LAYOUT_LIMITS,
   BLOCK_ALIGNS,
@@ -176,6 +180,11 @@ import {
   // 289 A store's boutiques.
   STUDIO_BOUTIQUE_COUNT,
   STUDIO_BOUTIQUE_STYLES,
+  // 311 The store looks' living scenes.
+  LOOK_SCENE_COUNT,
+  LOOK_SCENES,
+  STORE_LOOKS,
+  type StudioLookScene,
   type StudioBoutiques,
   type StudioSaleBadge,
   STUDIO_CTA_STYLES,
@@ -1168,7 +1177,8 @@ function parseStudio(ctx: Context, where: string, value: unknown): StudioPage | 
     else if (!appOpensScreen(ctx.app, v.screen)) c.fail(where, `this app has no "${screenName(String(v.screen))}" screen. Choose another screen.`);
     else page.screen = v.screen as StudioPage["screen"];
     // 228 The product page is the page alone (its photos can lie under a header over them).
-    if (page.screen && page.screen !== STUDIO_PRODUCT_SCREEN && page.header?.type === "transparent") c.fail(where, "a page drawn around one of the app's screens can't have the header that lies over the page. Choose another header.");
+    // 311 A look's scene over the screen has its place under such a header.
+    if (page.screen && page.screen !== STUDIO_PRODUCT_SCREEN && page.header?.type === "transparent" && !startsWithLookScene(page)) c.fail(where, "a page drawn around one of the app's screens can't have the header that lies over the page. Choose another header.");
   }
   return page;
 }
@@ -1678,6 +1688,12 @@ function parseMapLooks(c: Checker, where: string, m: Record<string, unknown>, ba
   return out;
 }
 
+/** 311 Whether a page starts with a look's scene made for its top (the app's `_isLookTop`). */
+function startsWithLookScene(page: StudioPage): boolean {
+  const first = (page.body.children ?? []).find((n) => (n.pin ?? "none") === "none" && !n.hidden);
+  return first?.type === "look_scene" && first.look_scene?.scene !== "products" && first.look_scene?.scene !== "categories";
+}
+
 function parseNode(ctx: Context, where: string, value: unknown, state: { count: number; ids: Set<string> }, depth: number, card: boolean): StudioNode | null {
   const { c } = ctx;
   const L = STUDIO_LIMITS;
@@ -1881,11 +1897,13 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
       if (url) node.image_url = url;
       const fit = pick("fit", STUDIO_FITS, "choose how the picture fits.");
       if (fit && fit !== "cover") node.fit = fit;
+      if (v.cutout === true) node.cutout = true;
       break;
     }
     case "icon":
       if (!(typeof v.icon === "string" && ICON_NAME.test(v.icon))) bad("choose an icon.");
       else node.icon = v.icon;
+      if (v.cart_count === true) node.cart_count = true;
       break;
     case "button":
       if (v.icon !== undefined && v.icon !== null && v.icon !== "") {
@@ -2011,6 +2029,21 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
         else {
           const color = optionalColor(c, where, o.color, "the sale's colour");
           node.sale_badge = { style: o.style as StudioSaleBadge["style"], ...(o.countdown === true ? { countdown: true } : {}), ...(color ? { color } : {}) };
+        }
+      }
+      const add = pick("add_button", STUDIO_ADD_BUTTONS, "choose the Add to cart button.");
+      if (add) node.add_button = add;
+      // 313 Shown off on a stage, or as a flower to turn.
+      if (v.showcase !== undefined && v.showcase !== null) {
+        const o = record(v.showcase);
+        if (!o || !oneOf(STUDIO_SHOWCASES, o.style)) bad("choose how the products are shown off.");
+        else if (v.source !== "products") bad("only products are shown off.");
+        else {
+          const accent = optionalColor(c, where, o.accent, "the showcase's colour");
+          const dark = optionalColor(c, where, o.dark_accent, "the showcase's colour in dark mode");
+          const height = studioNumber(o.height, 200, 640);
+          if (Number.isNaN(height)) bad("a showcase is 200 to 640 tall.");
+          node.showcase = { style: o.style, ...(height !== undefined && !Number.isNaN(height) ? { height: Math.round(height) } : {}), ...(oneOf(STUDIO_SHOWCASE_BUTTONS, o.button) ? { button: o.button } : {}), ...(o.facts === true ? { facts: true } : {}), ...(o.petals === false ? { petals: false } : {}), ...(accent ? { accent } : {}), ...(dark ? { dark_accent: dark } : {}) };
         }
       }
       // 112.4 The products this person opened lately, kept on the phone.
@@ -2156,6 +2189,34 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
       if (translations) node.translations = translations;
       break;
     }
+    case "look_scene": {
+      // 311 A look's living scene: a shop's only; its look, its scene, what it is of, its words and its pictures.
+      if (!ctx.sources.includes("products")) bad("only a shop has these scenes.");
+      const o = v.look_scene !== undefined && v.look_scene !== null ? record(v.look_scene) : null;
+      if (!o || !oneOf(STORE_LOOKS, o.look) || !oneOf(LOOK_SCENES, o.scene)) {
+        bad("choose the look and its scene.");
+        break;
+      }
+      const scene: StudioLookScene = { look: o.look as StudioLookScene["look"], scene: o.scene as StudioLookScene["scene"] };
+      for (const key of ["product_id", "category_id"] as const) {
+        const id = studioNumber(o[key], 1, Number.MAX_SAFE_INTEGER);
+        if (id !== undefined && (Number.isNaN(id) || !Number.isInteger(id))) bad(key === "product_id" ? "choose the product again." : "choose the category again.");
+        else if (id !== undefined) scene[key] = id;
+      }
+      const count = studioNumber(o.count, LOOK_SCENE_COUNT.min, LOOK_SCENE_COUNT.max);
+      if (count !== undefined && (Number.isNaN(count) || !Number.isInteger(count))) bad(`it shows ${LOOK_SCENE_COUNT.min} to ${LOOK_SCENE_COUNT.max}.`);
+      else if (count !== undefined) scene.count = count;
+      node.look_scene = scene;
+      const text = c.optionalText(where, v.text, L.titleChars, "The scene's words");
+      if (text) node.text = text;
+      const title = c.optionalText(where, v.title, L.titleChars, "The button's words");
+      if (title) node.title = title;
+      const images = v.images === undefined || v.images === null ? [] : parsePremiumImages(ctx, where, v.images, 0);
+      if (images.length) node.images = images;
+      const translations = parseTranslations(ctx, where, v.translations, TRANSLATABLE.studio, { text: L.titleChars, title: L.titleChars });
+      if (translations) node.translations = translations;
+      break;
+    }
     case "listing_filters":
     case "size_chart": {
       // 208 The shop's size chart; its title (optional) above it. 212 The listing filters' too.
@@ -2209,6 +2270,14 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
       const days = studioNumber(d.days, 3, 10);
       if (Number.isNaN(days)) bad("show 3 to 10 days.");
       node.delivery_slots = { ...(days !== undefined && !Number.isNaN(days) ? { days: Math.round(days) } : {}), ...(d.assembly === true ? { assembly: true } : {}) };
+      break;
+    }
+    case "gift_sentence": {
+      // 313 The gift sentence, its card or its bar: a shop's only.
+      if (!ctx.sources.includes("products")) bad("only a shop has the gift sentence.");
+      const g = record(v.gift_sentence) ?? {};
+      if (g.part !== undefined && g.part !== null && !oneOf(STUDIO_GIFT_SENTENCE_PARTS, g.part)) bad("choose which part of the gift sentence it shows.");
+      node.gift_sentence = { part: oneOf(STUDIO_GIFT_SENTENCE_PARTS, g.part) ? g.part : "sentence" };
       break;
     }
     case "map": {

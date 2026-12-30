@@ -373,6 +373,8 @@ export const DEMO_FACTS: Partial<Record<StudioDemoId, Partial<Record<SectionWord
     lqCutoff: { en: "Order before 4 pm and it arrives today, anywhere in Cairo.", ar: "اطلب قبل الرابعة عصرًا ويصل اليوم إلى أي مكان في القاهرة.", tr: "Saat 16.00'dan önce sipariş verin, bugün Kahire'nin her yerine ulaşsın." },
     lqBouquetTitle: { en: "Blush Garden", ar: "حديقة الورد", tr: "Pembe Bahçe" },
     lqBouquetLine: { en: "Blush roses, lisianthus and eucalyptus, made on the day it is delivered.", ar: "ورد وردي وليزيانثوس وأوكالبتوس، تُصنع في يوم توصيلها.", tr: "Pembe güller, lisianthus ve okaliptüs; teslim edildiği gün hazırlanır." },
+    // 313 Atelier's story.
+    flStoryText: { en: "Every bouquet is tied by hand in our workshop in Cairo, on the day it is delivered.", ar: "كل باقة تُربَط يدويًا في مشغلنا في القاهرة، في يوم توصيلها.", tr: "Her buket Kahire'deki atölyemizde, teslim edildiği gün elle bağlanır." },
   },
   // 211 Nawah's own words where its looks leave the owner brackets: its services, its warranty and returns, how to reach it (lib/demo/computers.ts).
   computers: {

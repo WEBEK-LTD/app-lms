@@ -201,7 +201,8 @@ describe("190 seeded on read, by Yallapp, free", () => {
     expect(shown({ kind: "taxi" }).sort()).toEqual([lookId("taxi", "a"), lookId("taxi", "b")].sort());
     expect(shown({ kind: "store" })).toEqual(expect.arrayContaining([lookId("flowers", "a"), lookId("flowers", "b")]));
     expect(shown({ q: "yallapp" })).toHaveLength(houseIds().length);
-    expect(shown({ q: "Leqaa" }).sort()).toEqual([lookId("flowers", "a"), lookId("flowers", "b")].sort());
+    // 313 The flower shop has six looks.
+    expect(shown({ q: "Leqaa" }).sort()).toEqual((["a", "b", "c", "d", "e", "f"] as const).map((look) => houseTemplateId({ demo: "flowers", look })).sort());
     // Free: no plan to buy.
     for (const t of await store.listMarketTemplates({ ids: houseIds() })) expect(offeredPlans(t)).toEqual([]);
   });

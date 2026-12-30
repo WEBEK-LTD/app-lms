@@ -195,7 +195,8 @@ describe("Studio templates = Studio demos", () => {
   it.each(KIND_DEMOS)("\"Like our demo\" (the %s demo's whole design) makes a project the demo, nothing added", async (id) => {
     const demo = await demoOf(id);
     const app = projectApp(id);
-    const design = designsFor(kindOf(id))[0]!;
+    // 312 The demo's own design (the school's model is listed before it).
+    const design = designsFor(kindOf(id)).find((d) => d.demo && !d.look)!;
     expect(design).toMatchObject({ demo: id, templates: [demoTemplateId(id)] });
     // A project that started blank, with other tabs and look.
     const blank = startLayout(app, TEMPLATES.find((t) => t.id === "blank")!, defaultLayout(app, BUILT_IN_APP_DEFAULTS, NOW), NOW, englishContext(app));

@@ -33,7 +33,8 @@ import type { DemoDesign } from "./index";
  * templates. A demo's main look is the first of these it has: C for a shop
  * type that has it, A for every other demo (`mainLookOf`, ./index.ts).
  */
-export const SIGNATURE_LOOKS = ["c", "d", "a", "b"] as const;
+/** 313 E and F after them: a shop type with more than four (the flower shop). */
+export const SIGNATURE_LOOKS = ["c", "d", "e", "f", "a", "b"] as const;
 export type SignatureLook = (typeof SIGNATURE_LOOKS)[number];
 
 /** The template id of a demo's look: `<demo>_signature_<look>`. */

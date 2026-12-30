@@ -68,7 +68,7 @@ import { fitZoom, ZOOM_STEPS, zoomOf, type ZoomChoice } from "@/lib/studio/zoom"
 import { textColourFor, wordTranslations } from "@/lib/studio/new-text";
 import { nameIn, nodeNameIn, parentName } from "@/lib/studio/layer-names";
 import { designContext } from "@/lib/studio/design-language";
-import { canvasPage, pageColoursOf, withPageColour } from "@/lib/studio/page-colours";
+import { canvasPage, onlyNight, pageColoursOf, withPageColour } from "@/lib/studio/page-colours";
 import { atPageLimit, newPageTitle, pageTitles, PAGE_TITLE_MAX, renamedPage } from "@/lib/studio/page-titles";
 import { LAYOUT_LIMITS } from "@/lib/pages/types";
 import type { EditorRefused } from "@/lib/pages/editor-access";
@@ -305,9 +305,10 @@ export function StudioEditor(props: StudioEditorProps) {
     accent: layout.appearance.secondary_color,
     // 258 The look's page colours by day and by night.
     pageColours: pageColoursOf(layout.appearance),
+    ...(onlyNight(layout.appearance) ? { nightOnly: true } : {}),
   };
   // 258 The phone's page behind the elements: the look's by day or by night, else the app's own.
-  const canvasBackground = canvasPage(dark, look.pageColours);
+  const canvasBackground = canvasPage(dark || !!look.nightOnly, look.pageColours);
   // 124.6 The canvas in the fonts the app draws the page in (the look's and each element's), not the dashboard's.
   useStudioFonts(fontsOfPage(studio?.body, look.font), ownFonts);
   const palette = useMemo(() => [...new Set([brand, layout.appearance.secondary_color, "#FFFFFF", "#0E0D24", "#F4EFE6", "#FF5A1F"].filter((c): c is string => !!c))], [brand, layout.appearance.secondary_color]);

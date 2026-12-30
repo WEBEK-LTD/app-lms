@@ -22,7 +22,9 @@ import { appWords } from "../studio/app-words";
 import type { SignatureLook } from "../studio/demo-designs/signature";
 import { withDemoFacts } from "../studio/demo-templates";
 import { writeDesignFile, type DesignFile } from "../studio/design-file";
+import { onlyNight } from "../studio/page-colours";
 import { templatesFor } from "../studio/sections";
+import { STORE_LOOK_IDS } from "../studio/store-looks";
 import { startLayout } from "../studio/start";
 import { seededUuid } from "./assets";
 import { designerSlug } from "./designers";
@@ -107,9 +109,12 @@ export function houseTemplateOf(templateId: string): HouseTemplate | null {
 
 /** 295.9 The templates of their own whose content isn't the demo's they are shown with: Maarad's boutiques, which /start makes with it. */
 const OWN_CONTENT: readonly string[] = ["clothes_maarad"];
+/** 311 The seven store looks' one content: their cut-out garments (lib/samples/looks.ts). */
+export const LOOKS_CONTENT = "clothes_looks";
 
 /** 295.9 Whose content a template's phones show (phones.ts): its demo's, or its own. */
 export function houseContent(t: HouseTemplate): string {
+  if ((STORE_LOOK_IDS as readonly string[]).includes(t.id)) return LOOKS_CONTENT;
   return OWN_CONTENT.includes(t.id) ? t.id : t.demo;
 }
 
@@ -191,7 +196,7 @@ export function houseProject(t: HouseTemplate, platform: string, name?: string |
  * project from the look has none. 295.7 And how the app opens, for a
  * template of its own.
  */
-export type TemplateLook = Partial<Pick<Appearance, "template" | "font" | "font_family" | "arabic_font" | "secondary_color" | "corners" | "cards" | "dark_background" | "dark_surface" | "light_background" | "light_surface" | "light_link" | "theme_mode">>;
+export type TemplateLook = Partial<Pick<Appearance, "template" | "font" | "font_family" | "arabic_font" | "secondary_color" | "corners" | "cards" | "dark_background" | "dark_surface" | "light_background" | "light_surface" | "light_link" | "theme_mode" | "user_can_change_mode">>;
 
 export interface TemplateLookFile {
   format: "yallapp-template-look";
@@ -247,6 +252,8 @@ export function houseDesign(t: HouseTemplate, platform: string, name?: string | 
       ...(a.light_link ? { light_link: a.light_link } : {}),
       // 295.7 Majd and Mizan open by night, the others as the phone is. No look says it, and their versions stay the ones apps have.
       ...(t.look ? {} : { theme_mode: a.theme_mode }),
+      // 311 And the two store looks that are always by night.
+      ...(!t.look && onlyNight(a) ? { user_can_change_mode: false } : {}),
     },
   };
 }

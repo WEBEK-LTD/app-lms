@@ -7,6 +7,11 @@ import { categorySourcesFor, itemSourcesFor } from "@/lib/pages/sources";
 import { parseStudioPage } from "@/lib/pages/validate";
 import { sectionsFor, templatesFor, type SectionWord } from "@/lib/studio/sections";
 import { NOW } from "./helpers";
+import { STORE_LOOK_IDS } from "@/lib/studio/store-looks";
+import { STORE_LOOKS_OPEN } from "@/lib/studio/store-looks-open";
+
+/** 311 The seven store looks, once they are open. */
+const LOOKS: readonly string[] = STORE_LOOKS_OPEN ? STORE_LOOK_IDS : [];
 
 /** The templates a kind had before its demo's was put first (tests/unit/studio-demo-templates.test.ts). */
 const ownTemplates = (kind: ReturnType<typeof kindOf>) => templatesFor(kind).filter((t) => !t.demo);
@@ -26,7 +31,7 @@ describe("103R.7 Studio's templates and sections for each project type", () => {
     expect(templatesFor(kindOf("store")).filter((t) => t.demo).map((t) => t.id)).toEqual(/* 223–225 every store look in Studio's order, C and D first where a type has them */ (["flowers", "clothes", "beauty", "kids", "toys", "decor", "crochet", "furniture", "electronics", "mobiles", "computers"] as const).flatMap((demo) => signatureLooksOf(demo).map((look) => `${demo}_signature_${look}`)));
     expect(templatesFor(kindOf("restaurant")).some((t) => t.demo)).toBe(false);
     // 112.4 A store's three; 289 then Maarad, the clothes marketplace.
-    expect(ownTemplates(kindOf("store")).map((t) => t.id)).toEqual(["shop", "shop_deals", "shop_looks", "clothes_maarad", "brand", "contact", "blank"]);
+    expect(ownTemplates(kindOf("store")).map((t) => t.id)).toEqual(["shop", "shop_deals", "shop_looks", "clothes_maarad", ...LOOKS, "brand", "contact", "blank"]);
     // A restaurant gets its menu, not the shop.
     expect(ownTemplates(kindOf("restaurant")).map((t) => t.id)).toEqual(["menu", "brand", "contact", "blank"]);
     // 123 The premium academy first, then the courses.

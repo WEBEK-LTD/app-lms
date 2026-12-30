@@ -595,12 +595,20 @@ class AttributeOption {
     required this.value,
     required this.label,
     this.swatch,
+    this.weightKg,
   });
 
   factory AttributeOption.fromJson(Json json) => AttributeOption(
     value: reqString(json, 'value'),
     label: reqString(json, 'label'),
     swatch: _hexColor(optString(json, 'swatch')),
+    weightKg: switch (json['weight_kg']) {
+      {'min': final num min, 'max': final num max} when min <= max => (
+        min.toDouble(),
+        max.toDouble(),
+      ),
+      _ => null,
+    },
   );
 
   final String value;
@@ -608,6 +616,10 @@ class AttributeOption {
 
   /// 209 Its swatch colour (`#RRGGBB`, a lipstick's shade); null: none.
   final String? swatch;
+
+  /// 311 The body weight a size is for, in kg, as the shop wrote it; null:
+  /// not known.
+  final (double, double)? weightKg;
 }
 
 String? _hexColor(String? v) =>

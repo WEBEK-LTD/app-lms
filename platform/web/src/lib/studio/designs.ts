@@ -194,14 +194,17 @@ export function designsFor(kind: ProjectKind | null, shopDemo: StudioDemoId | nu
   const demo = shopDemo ?? studioDemoOf(kind);
   // The demo's pages only: its home (the only page the demo has), nothing generated around it.
   // 130 Its Signature looks first: the demo (its main look, 223 C where it has one), then its others in Studio's order (D, A, B); the six premium designs after them.
+  const shown = demo ? signatureLooksOf(demo) : [];
+  const before = demo ? shown.slice(0, Math.max(0, shown.indexOf(mainLookOf(demo)))) : [];
+  const lookDesign = (look: SignatureLook): WholeDesign => ({ id: `demo-${demo}-${look}`, theme: demoTheme(demo!, look), templates: [signatureTemplateId(demo!, look)], demo: demo!, look, kind: { appType: kind!.type, vertical: kind!.vertical ?? null } });
   const first: WholeDesign[] =
     demo && kind
       ? [
+          // 312 In the order looks are listed in (the school's model before the demo).
+          ...signatureLooksOf(demo).filter((look) => look !== mainLookOf(demo) && before.includes(look)).map(lookDesign),
           // 247 A shop type's demo has no `demo_<id>` home of its own: its main look's is its home.
           { id: `demo-${demo}`, theme: demoTheme(demo), templates: [TEMPLATES.some((t) => t.id === demoTemplateId(demo)) ? demoTemplateId(demo) : signatureTemplateId(demo, mainLookOf(demo))], demo, kind: { appType: kind.type, vertical: kind.vertical ?? null } },
-          ...signatureLooksOf(demo)
-            .filter((look) => look !== mainLookOf(demo))
-            .map((look) => ({ id: `demo-${demo}-${look}`, theme: demoTheme(demo, look), templates: [signatureTemplateId(demo, look)], demo, look, kind: { appType: kind.type, vertical: kind.vertical ?? null } })),
+          ...signatureLooksOf(demo).filter((look) => look !== mainLookOf(demo) && !before.includes(look)).map(lookDesign),
         ]
       : [];
   // 130.30 Each look premium: its home made for the kind first, then the kind's pages, the about page and contact.

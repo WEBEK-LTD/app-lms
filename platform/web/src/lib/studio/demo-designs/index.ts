@@ -20,6 +20,8 @@ import { MASAR_A, MASAR_B } from "./masar-signature";
 import { NAKHLA_A, NAKHLA_B } from "./nakhla-signature";
 // 267 Nakhla School's look C, the crest: new beside A and B (the demo stays look A).
 import { NAKHLA_C } from "./nakhla-crest-signature";
+// 312 And its look D, the school as a model.
+import { NAKHLA_D } from "./nakhla-model-signature";
 import { RAWAQ_A, RAWAQ_B } from "./rawaq-signature";
 import { SAFRA_A, SAFRA_B } from "./safra-signature";
 import { SAHM_A, SAHM_B } from "./sahm-signature";
@@ -28,6 +30,8 @@ import { UFUQ_A, UFUQ_B } from "./ufuq-signature";
 import { ZAD_A, ZAD_B } from "./zad-signature";
 // 131.20 Leqaa, the flower shop: A rose hour, B botanical press.
 import { LEQAA_A, LEQAA_B } from "./leqaa-signature";
+// 313 The flower shop's looks C Ruban, D Majorelle, E Herbier and F Atelier.
+import { ATELIER_F, HERBIER_E, MAJORELLE_D, RUBAN_C } from "./flora-signature";
 // 208 Lujain, the clothes shop: A LUJAIN the boutique, B NOUN streetwear.
 import { LUJAIN_A, NOUN_B } from "./clothes-signature";
 // 223 Lujain's templates C (RUNWAY, its main one) and D (the outfit builder).
@@ -203,13 +207,15 @@ const SIGNATURE_DESIGNS: Record<StudioDemoId, Partial<Record<SignatureLook, Sign
   travel: { a: SAFRA_A, b: SAFRA_B },
   // 130.13 130.14 Nakhla School: A the morning edition, B the family passes.
   // 267 C the crest, new: offered after the demo (look A, which stays its main look: KEPT_MAIN_LOOKS).
-  school: { c: NAKHLA_C, a: NAKHLA_A, b: NAKHLA_B },
+  // 312 D the model, new: shown first (SHOWN_FIRST).
+  school: { c: NAKHLA_C, d: NAKHLA_D, a: NAKHLA_A, b: NAKHLA_B },
   // 130.15 130.16 Rawaq Academy: A the faculty index, B on air.
   instructors: { a: RAWAQ_A, b: RAWAQ_B },
   // 130.17 130.18 Ufuq Academy (the premium academy): A night cinema, B the gold ring.
   premium_academy: { a: UFUQ_A, b: UFUQ_B },
   // 131.20 Leqaa, the flower shop (a store): A rose hour, B botanical press.
-  flowers: { a: LEQAA_A, b: LEQAA_B },
+  // 313 C Ruban, D Majorelle, E Herbier, F Atelier: offered after the demo (look A, which stays its main look: KEPT_MAIN_LOOKS).
+  flowers: { c: RUBAN_C, d: MAJORELLE_D, e: HERBIER_E, f: ATELIER_F, a: LEQAA_A, b: LEQAA_B },
   // 208 Lujain, the clothes shop (a store): A the black and white boutique, B NOUN's streetwear.
   // 223 C RUNWAY, its main template (the demo), and D the outfit builder before them.
   clothes: { c: RUNWAY_C, d: OUTFIT_D, a: LUJAIN_A, b: NOUN_B },
@@ -255,20 +261,27 @@ export function signatureDesign(demo: StudioDemoId, look?: SignatureLook): Signa
  * 267 The demos whose main look stays the one it was when a look before it
  * in Studio's order was added (the owner, 14 December 2026): Nakhla
  * School's demo, its template and its pictures stay its look A beside its
- * new look C.
+ * new look C. 313 And Leqaa beside the flower shop's looks C to F.
  */
-const KEPT_MAIN_LOOKS: Partial<Record<StudioDemoId, SignatureLook>> = { school: "a" };
+const KEPT_MAIN_LOOKS: Partial<Record<StudioDemoId, SignatureLook>> = { school: "a", flowers: "a" };
 
-/** 223 The looks a demo has in Studio's order (./signature.ts SIGNATURE_LOOKS): C, D, A, B (none for a demo without Signature looks); 267 a kept main look first. */
+/**
+ * 312 The look shown first everywhere looks are listed, where that isn't the
+ * demo itself (the owner, 30 December 2026: the school's model first, every
+ * look before it kept). The demo app stays its main look.
+ */
+const SHOWN_FIRST: Partial<Record<StudioDemoId, SignatureLook>> = { school: "d" };
+
+/** 223 The looks a demo has in Studio's order (./signature.ts SIGNATURE_LOOKS): C, D, A, B (none for a demo without Signature looks); 267 a kept main look first; 312 the look shown first before it. */
 export function signatureLooksOf(demo: StudioDemoId): SignatureLook[] {
   const looks = SIGNATURE_LOOKS.filter((look) => SIGNATURE_DESIGNS[demo]?.[look]);
-  const kept = KEPT_MAIN_LOOKS[demo];
-  return kept && looks.includes(kept) ? [kept, ...looks.filter((look) => look !== kept)] : looks;
+  const first = [SHOWN_FIRST[demo], KEPT_MAIN_LOOKS[demo]].filter((look): look is SignatureLook => look !== undefined && looks.includes(look));
+  return [...first, ...looks.filter((look) => !first.includes(look))];
 }
 
-/** 223 A demo's main look, the demo itself: its first look in Studio's order (C for a shop type that has one, else A). */
+/** 223 A demo's main look, the demo itself: its first look in Studio's order (C for a shop type that has one, else A); 267 or the one it kept. */
 export function mainLookOf(demo: StudioDemoId): SignatureLook {
-  return signatureLooksOf(demo)[0] ?? "a";
+  return KEPT_MAIN_LOOKS[demo] ?? signatureLooksOf(demo)[0] ?? "a";
 }
 
 /** 223 The template a demo's main look is (`<demo>_signature_<look>`): the demo app's and its own template's home. */
