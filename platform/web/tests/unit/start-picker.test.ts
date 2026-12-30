@@ -275,9 +275,9 @@ describe("starting from a demo", () => {
     for (const p of headed) expect(p.studio!.header!.style, p.slug).toBeTruthy();
     expect(headed.filter((p) => p.studio!.header!.style === design.chrome.header).length).toBeGreaterThan(2);
     expect(app.design).toBe(`${id}_signature_b`);
-    // None chosen: the first look offered (223 the demo itself, C where it has one, else A; 312 the school's model).
+    // The main look (223 C where it has one, else A; or none chosen) is the demo itself.
     const a = await makeFromDemo(store, maker("Lale"), { demo: id, name: "Lale", colour: "#B4235A", logoAssetId: null, iconAssetId: null }, NOW);
-    expect((await store.getAppLayout(a.app.id))!.draft.tab_bar).toEqual(savedBar(signatureDesign(id, startLooks(id)[0])!.bar));
+    expect((await store.getAppLayout(a.app.id))!.draft.tab_bar).toEqual(savedBar(signatureDesign(id, mainLookOf(id))!.bar));
   });
 
   it("shortens the name under the icon", () => {

@@ -65,7 +65,8 @@ describe("the templates the page shows", () => {
       expect(templates.length, demo).toBeGreaterThan(1);
       expect(templates).toEqual(startTemplates(demo));
       expect(templates[0]!.id, demo).toBe(studioDemoTemplate(demo, startLooks(demo)[0]).id);
-      expect(templates.map(isDemoItself), demo).toEqual(templates.map((_, i) => i === 0));
+      // 312 The school's model is offered before the demo itself, its look A.
+      expect(templates.map(isDemoItself), demo).toEqual(templates.map((_, i) => i === (demo === "school" ? 1 : 0)));
       // Its looks in the order /start has had (223 the main one first), then its other templates.
       expect(templates.flatMap((t) => t.look ?? []), demo).toEqual(startLooks(demo));
     }
