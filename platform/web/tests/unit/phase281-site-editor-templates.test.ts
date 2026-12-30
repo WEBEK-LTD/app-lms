@@ -84,6 +84,7 @@ const PAGES: Record<string, (lang: L) => Promise<ReactNode>> = {
  * templates below; ids the store makes left out). A later change to a page's own content changes these on
  * purpose: print the new ones then.
  * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
+ * 320 Black Friday's again on 30 December 2026: only React's ids, after the free trial's place under the plans.
  * 295.7 And for every template on Studio Market: the car showroom's page (its five templates), the docs' list and Studio's guide (any of Studio's templates, 21 demos), and in Arabic and Turkish the templates themselves (a name with Arabic words is written right to left, and the home is called by its name). 295.8 And for Studio's words about its demos' looks: some have more than two.
  * 295.11 And a template's own page: each card of what it includes has a class of its own (`mk-incl-item`), its only change.
  * 307 And the docs' list, whose words about languages name the nine more: its only change.
@@ -106,8 +107,8 @@ const BEFORE: Record<string, Record<L, string>> = {
   "doc:create-account": { en: "b4fcbc607b518a60152807ce4fc67a0fd421dd55b891865d11e55c16a0645e7b", ar: "7323c2230a441fb87e08b2cf41359eb59cd903a997dbc6e26dbe067aaa2d0c39", tr: "725729b13485b1dc56cc830cc64d42e78398da7aaab4dfe15378616ba53a3f50" },
   "doc:yallapp-business": { en: "4741f246245ca0d332554c1724438f96dbc5ae486dede3ec889cf73cbab7f604", ar: "32d2eb5e91d80af065864264d66f050270220ef28360fd2f97e8b214d22b4e73", tr: "77d99732afd8ede8d37fadf35c8c6b183e83a8a397b85289e49d95ba4f264c87" },
   "doc:yallapp-studio": { en: "d14575521a70bb53b40690cc9d6cde4652cff95eedbb32b7f95cbc261b1fec68", ar: "2e5017b292b3287af9e18feaaf0c575d5c3caa522439c21aaa8b28b32953313c", tr: "2b60d5ba0cd221e3253f944709719cdc4990d4bf9c96566f1938b3c9a75c4411" },
-  "occasion:black-friday": { en: "bf21dd9744d4f4e79b445cca190ab662c4b014c81ff741bc899ddf546f84b951", ar: "83d359cb7b6d8f7be88215eb727356a8ec72e6f2c3aee7f19354bb32d36b70a1", tr: "77e9bdd6c76562412ebf7ee8295d3ae2fa610154f83409dcd51f05f96b9a577c" },
-  "occasion:black-friday@live": { en: "32e695286fa01f8dedf91ed3dce4779dbf4004b1f02f97d34d6860f53f7090c0", ar: "66bc008c67550cf9c3bb91fd6aaac7218048b5f4b2a1a6004ee47de99a8964b9", tr: "7a119ba415d24e4714c66bfa7a116f63bd1d64438e55e405d37c3fa43b1122be" },
+  "occasion:black-friday": { en: "4bb71f747575823de0e3877e691b87244b153ccff7ae0a673afbefb7bb8954d7", ar: "a26a8c05df0983379ab2293bb74377a6d3fd5359e64a46d535e9f9105e043f40", tr: "3225e7cc279fe755f405466dcc0e4ec8ecceaa1d608e1eac268e3073b67b9260" },
+  "occasion:black-friday@live": { en: "2d4c07e627e396a3d564e433e73b063e2bab9349d7855e7c88c76c409ecccc78", ar: "fc71ed2bbbf638b6f19115343b803689749ca30841600609596f3fb92637de7c", tr: "e31d2d19dc60ea022de239b7cc25ef329b65f96f00e176384542feddca0c3538" },
   "occasion:new-year": { en: "01bfe64c0dbbe5e5bf63bfcf2d882b4302944c2798b78330d09439c07aebe4fd", ar: "21a5e7ca794772965b116f5d5390a934c969a25110ab2e70082114f4aaad59f9", tr: "5bc95d62d401c929d0651b68fd8f390b5071bfb629d3836edf35c0ca24dfacf5" },
   "occasion:new-year@upcoming": { en: "01bfe64c0dbbe5e5bf63bfcf2d882b4302944c2798b78330d09439c07aebe4fd", ar: "21a5e7ca794772965b116f5d5390a934c969a25110ab2e70082114f4aaad59f9", tr: "5bc95d62d401c929d0651b68fd8f390b5071bfb629d3836edf35c0ca24dfacf5" },
   "occasion:new-year@live": { en: "8b6249ab1a80f5227904a0434032deb197776ba61ef59f8f185cb62791c885b8", ar: "1630e2db934d3103ca02c8cb9b01073bb418df36eb82442c77e81ec0c236f9f2", tr: "be927a05ad39c25b867409a4c570e4eab9fe389f9362bb399844f0fe222c426e" },
