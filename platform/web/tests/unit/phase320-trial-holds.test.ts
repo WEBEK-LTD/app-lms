@@ -4,6 +4,8 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET as getSecrets } from "@/app/api/v1/builds/[id]/secrets/route";
 import { activateClient } from "@/lib/admin/clients";
+import { MOVE_REFUSALS, performMove, requestAppMove, requestPlanMove } from "@/lib/apps/move";
+import { registerClient } from "@/lib/auth/accounts";
 import { initialStages, newApp, queueBuild } from "@/lib/app/setup";
 import { startPlanNow, stripeInvoicePaid } from "@/lib/billing/subscriptions";
 import { askForFile, FILE_REQUEST_MESSAGES } from "@/lib/builds/file-requests";
@@ -223,7 +225,7 @@ describe("320 a request to publish the app", () => {
     try {
       const t = await onTrial();
       await managed(t);
-      await activateClient(store, { clientId: t.client.id, appId: t.app.id, plan: "growth", activeUntil: days(9), paymentNote: "" }, KEY, NOW);
+      await activateClient(store, { clientId: t.client.id, appId: t.app.id, plan: "growth", activeUntil: days(7), paymentNote: "" }, KEY, NOW);
       expect(await box.subjects()).toEqual([]);
       await activateClient(store, { clientId: t.client.id, appId: t.app.id, plan: "growth", activeUntil: days(60), paymentNote: "" }, KEY, NOW);
       expect(await box.subjects()).toHaveLength(1);
@@ -293,6 +295,28 @@ describe("320 the licence codes and downloads a plan includes", () => {
     expect(await startNow(t)).toBe("started");
     const after = await yallaLicense(store, parsed.value, NOW, "check");
     expect("body" in after && after.body).toMatchObject({ status: "active" });
+  });
+});
+
+describe("320 a trial's plan and other accounts", () => {
+  it("isn't moved to another account or app, where nothing would say it's a trial; the app moves without it, and a paid plan as before", async () => {
+    const t = await onTrial();
+    const other = await registerClient(store, { name: "Lina", email: "lina@move.test", whatsapp: "+905446731942", siteUrl: "", password: null }, NOW);
+    const theirs = newApp(other.client.id, null, NOW);
+    await store.createApp(theirs);
+    const by = { id: "u-1", email: "team@yallapp.test", name: "Team" };
+    const deps = { store, now: NOW, secret: "move-secret" };
+    const move = (moveSubscription: boolean) => requestAppMove(deps, { app: t.app, toClientId: other.client.id, moveData: true, moveSubscription, by });
+    expect(await move(true)).toEqual({ ok: false, reason: "in_trial" });
+    expect(await requestPlanMove(deps, { app: t.app, toApp: theirs, by })).toEqual({ ok: false, reason: "in_trial" });
+    expect((await move(false)).ok).toBe(true);
+    // Asked before the trial started, and approved during it: refused then too.
+    const open = (await store.getOpenAppMoveRequest(t.app.id))!;
+    await store.updateAppMoveRequest(open.id, "waiting", { status: "approved" });
+    const asked = { ...open, status: "approved" as const, moveSubscription: true };
+    expect(await performMove({ ...deps, copyBlob: null }, asked)).toEqual({ ok: false, note: MOVE_REFUSALS.in_trial });
+    const paid = await paidClient();
+    expect((await requestPlanMove(deps, { app: paid.app, toApp: theirs, by })).ok).toBe(true);
   });
 });
 

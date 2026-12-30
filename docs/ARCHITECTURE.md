@@ -2425,6 +2425,27 @@ platform, its own API):
   past the paid period (`RENEWAL_GRACE_DAYS`), once and not added up: a
   gateway charges on the period's last day or some hours later, and tries a
   declined card again, while the app goes on working.
+- **The free trial (320, migration `0222`).** An account's first plan by
+  Stripe starts free for the team's days (`planTrial`, Admin › Plans › Free
+  trial; lib/billing/trial.ts). The trial is a plan payment of its own, paid
+  with 0 and marked `trial_days`; its subscription keeps the plan's price,
+  and what Stripe charges at the trial's end, or when the client starts the
+  plan early, is a renewal of it that gives the whole period from that
+  moment. Once per account: the store's `startPlanTrial` looks again, with
+  the account locked, when the trial's page is completed, and a second one's
+  subscription is stopped before it charges. Until the first charge
+  `trialHolds` keeps the app from the stores, every file but the Android APK
+  and a plan's licence codes closed, and nothing counts the trial as a
+  payment (`listPlanPayments({ trial })`).
+- **A trial has no grace (320.8).** The app stops when the trial is over, until
+  it's paid: at that minute when it was cancelled (`endTrial` in
+  lib/billing/subscriptions.ts, wherever the stop came from), and at once when
+  the first charge is declined, with an email of its own (`trial_unpaid`).
+  Stripe charges about an hour after the trial's end, so while nothing was
+  heard the license runs `TRIAL_CHARGE_HOURS` (12) past it and the hourly
+  check asks. A charge heard in those hours counts from the trial's end; one
+  paid after the app stopped gives its whole period from that day. A plan in
+  its trial isn't moved to another account or app.
 - **Stopping.** `stopRenewals` asks the gateway to stop at the end of the
   paid period, and never fails what asked for it: the client's button, a
   deleted, moved or suspended app or account, a plan paid another way or

@@ -82,8 +82,8 @@ export interface ChooserOffer {
   again: { on: string; ahead: boolean; price: ChooserMoney; withStorage: ChooserMoney | null } | null;
   /** 298 In the button's place: why this period isn't sold now. */
   wait: string | null;
-  /** 320 The account's free trial, when this period starts with it: its days, and the day the price (a coupon's, when one is applied) is charged first. */
-  trial: { days: number; ends: string } | null;
+  /** 320 The account's free trial, when this period starts with it: its days, the day the price (a coupon's, when one is applied) is charged first, and 320.8 whether publishing is closed until then. */
+  trial: { days: number; ends: string; closed: boolean } | null;
 }
 
 /** 291.3 A way to pay the team turned on: its page is where the button leads. */
@@ -248,10 +248,10 @@ export function PlanChooser({
   const failed = state.message ?? state.errors?.plan ?? null;
   const failedPlan = (state.values?.plan as Plan | undefined) ?? pressed;
   // 320 A plan of this period starts with free days: the button leads to where the card is entered, not to a payment.
-  const freeDays = way && period && !lifetime ? Object.entries(way.offers).some(([key, offer]) => offer.trial && key.endsWith(`:${period}`)) : false;
+  const freeDays = way && period && !lifetime ? (Object.entries(way.offers).find(([key, offer]) => offer.trial && key.endsWith(`:${period}`))?.[1].trial ?? null) : null;
   const [title, text] = lifetime
     ? [t("license.lifetimeTitle"), t("license.lifetimeText")]
-    : [heading.title, heading.text ?? (way ? t(freeDays ? "trial.chooseText" : "license.chooseText", { app: appName, provider: way.provider }) : t("license.chooseAskText", { app: appName }))];
+    : [heading.title, heading.text ?? (way ? `${t(freeDays ? "trial.chooseText" : "license.chooseText", { app: appName, provider: way.provider })}${freeDays?.closed ? ` ${t("trial.chooseHeld")}` : ""}` : t("license.chooseAskText", { app: appName }))];
 
   return (
     <section

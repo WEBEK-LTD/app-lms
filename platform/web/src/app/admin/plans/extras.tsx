@@ -109,9 +109,9 @@ export function PlanTrialForm({ days, publishing, most }: { days: number; publis
         <span className="flex flex-col gap-1">
           <span className="font-semibold">Allow publishing during the free trial</span>
           <span className="text-[13px] leading-relaxed text-muted">
-            Off: until the first charge, builds aren&apos;t sent to the stores, publishing requests don&apos;t reach the team, the files to publish (the AAB, the iPhone
-            file, the store kit) can&apos;t be downloaded, and the licence codes and Yalla LMS downloads in a plan stay closed. The client sees why, with a button to
-            start the plan now. Building the app and trying it on a phone work either way.
+            Off: until the first charge the only app file is the Android APK. Builds aren&apos;t sent to the stores, requests to publish or for a file don&apos;t reach the
+            team, every other file (the AAB, the iPhone file, the upload key, the store kit) stays closed, and so do the licence codes and Yalla LMS downloads in a plan.
+            The client sees why, with a button to start the plan now. Building the app and trying it on a phone work either way.
           </span>
         </span>
       </label>

@@ -1,3 +1,4 @@
+import { appTrial } from "../billing/trial";
 import type { DataStore } from "../data/store";
 import type { Client } from "../data/types";
 import { appIsActive } from "../license/status";
@@ -13,7 +14,8 @@ import type { CommunityLinkedApp } from "./types";
  * Not the deleted ones, nor the record an account keeps of an app moved to
  * another account (the app is counted where it is now). Each with its icon, its store pages, whether it was
  * made from a Studio Market template (it counts toward Gold like any app),
- * and whether it is on a paid plan now (Green): its own license is active.
+ * and whether it is on a paid plan now (Green): its own license is active,
+ * 320 past the plan's free trial, where nothing was paid yet.
  */
 export async function linkedApps(platform: DataStore, yallappUserId: string, now: Date): Promise<CommunityLinkedApp[]> {
   const [own, memberships] = await Promise.all([platform.getClientByUserId(yallappUserId), platform.listMembershipsOfUser(yallappUserId)]);
@@ -42,7 +44,7 @@ export async function linkedApps(platform: DataStore, yallappUserId: string, now
             appStoreUrl: links.appStore,
             playStoreUrl: links.googlePlay,
             fromTemplate: templates.length > 0,
-            paidPlan: appIsActive(license, client, now),
+            paidPlan: appIsActive(license, client, now) && !(await appTrial(platform, app)),
           };
         }),
       )),

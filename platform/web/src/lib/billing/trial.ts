@@ -32,6 +32,19 @@ export const DEFAULT_TRIAL: PlanTrialSetting = { days: 7, publishing: false };
  */
 export const MAX_TRIAL_DAYS = 27;
 
+/**
+ * 320.8 The longest an app goes on past its trial while Stripe has said
+ * nothing (the owner: an app nobody paid for stops when the days are over,
+ * until it is paid). Not the three days a renewing plan runs past its period
+ * (periods.ts): those are for a client who paid before. Stripe makes the
+ * first invoice when the trial ends and charges it about an hour later, so
+ * without any an app whose charge goes through would stop and come back; half
+ * a day leaves the hourly check (subscriptions.ts checkDueSubscriptions) its
+ * turns when the webhooks don't come. Cancelled or declined, the app stops
+ * sooner (endTrial).
+ */
+export const TRIAL_CHARGE_HOURS = 12;
+
 /** The trial as the team set it: whole days between 0 (none) and the most allowed. */
 export async function planTrial(store: DataStore, options: { fresh?: boolean } = {}): Promise<PlanTrialSetting> {
   const saved = (await platformSetting(store, "planTrial", options))?.value;
@@ -106,6 +119,25 @@ export async function appTrial(store: DataStore, app: { id: string | null; clien
  */
 export async function trialOver(store: DataStore, app: { id: string | null; clientId: string }, license: Pick<License, "expiresAt"> | null, now: Date): Promise<boolean> {
   return license !== null && license.expiresAt.getTime() <= now.getTime() && (await appTrial(store, app)) !== null;
+}
+
+/**
+ * 320.8 Moves the end of the app's license while it has nothing but its
+ * trial, to what `endOf` says from the trial's time and the end it has now.
+ * Null, or the same end: it stays. An app that was paid for, or that our team
+ * gave longer, keeps its end whatever is asked.
+ */
+export async function moveTrialEnd(store: DataStore, app: { id: string | null; clientId: string }, endOf: (trial: AppTrial, end: Date) => Date | null, now: Date): Promise<void> {
+  // Changed between reading and writing (a payment given that moment): read again.
+  for (let tries = 0; tries < 3; tries++) {
+    const trial = await appTrial(store, app);
+    const license = trial ? await store.getLicenseForApp(app.clientId, app.id) : null;
+    const end = trial && license ? endOf(trial, license.expiresAt) : null;
+    if (!license || !end || end.getTime() === license.expiresAt.getTime()) return;
+    // A lower plan that waits for this one's end waits for the same day.
+    const next = license.nextPlanAt?.getTime() === license.expiresAt.getTime() ? { nextPlanAt: end } : {};
+    if (await store.changeLicense(license, { expiresAt: end, ...next }, now)) return;
+  }
 }
 
 /** The whole days left of a trial: 0 on the day it ends. */
