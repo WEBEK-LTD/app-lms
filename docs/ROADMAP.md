@@ -6558,3 +6558,15 @@ Found on 30 December while Yallapp Business got the dashboard's pages (315), eac
 | [x] | 317.13 Every subscriber gets their contract by itself (the owner, 30 December): paid on the platform or given by hand (cash, WhatsApp), since whenever, a day after Yallapp's details are saved for the first time (migration 0221). Admin › Contracts asks for the details first, lists everyone who will get one with "Not needed" (a free or a test account) and "Send to everyone now"; the activation form asks too; an account marked so that pays for the first time gets its contract after all; not an agency's client nor the demo account; a new contract's client is chosen from a list | `phase254-auto-contracts.test.ts`, `phase254-mysql.test.ts`, `owner-contract.test.ts`, `phase254-auto-contracts.spec.ts` |
 | [x] | 317.14 The site's hosting kept one answer for every query: the live activity's cards reached English and Turkish visitors in Arabic (whoever came first chose the language for a minute), and the dashboard's font search gave one search's fonts for every search, for an hour (both seen on the live site, 30 December). Such an address now names the parts of its query (`varyByQuery`), the store badge too; the Academy certificate's PDF is kept by the browser only | `public-answers.test.ts` |
 | [x] | 317.15 The car showroom's photo (`porsche-rain.jpg`) no longer shows a real car's number: the plate is empty, the rest of the photo is as it was | looked at |
+
+## Phase 318: Yallapp Business 1.0.10, sent for review
+
+The owner (30 December), once 1.0.9 was on both stores: "ابعت 1.0.10 للمراجعة
+على جوجل وابل". It holds phase 315.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 318.1 The version 1.0.10 and its texts for both stores: the app's content from the phone, the settings inside the app, the sideways screens, and the watch on the App Store alone (Wear OS isn't turned on in Play Console) | `test_business_store.py` |
+| [x] | 318.2 The Apple Watch's pictures in three languages; App Review's notes say what is new in 1.0.10 | `test_business_store.py` |
+| [x] | 318.3 TestFlight, with the watch app inside, then App Review (build 291, sent 30 December); released by hand once Apple approves it | runs 52802739931, 52807702779 |
+| [x] | 318.4 Google Play: internal testing (build 311, from `main`), then production, for review (30 December) | runs 52810971900, 52814014783 |
