@@ -16,11 +16,7 @@ import { DEMO_SIGN_IN, demoKind, type DemoId } from "@/lib/demo/constants";
 import { DEMO_BRANDS } from "@/lib/demo/content";
 import { liveLanguage } from "@/lib/demo/loops";
 import { demoFacts, demoOfSlug, pickerPath, productOf, sameBusiness, slugOf } from "@/lib/demo/picker";
-<<<<<<< HEAD
-import { isDemoItself, isFirst, startTemplateOf, startTemplates, templateNightShot, templatePages, templatePath, templateScreens, templateShot, type StartTemplate } from "@/lib/demo/start-templates";
-=======
 import { isDemoItself, isFirst, startTemplateOf, startTemplates, templateNightShot, templateItems, templatePages, templatePath, templateScreens, templateShot, type StartTemplate } from "@/lib/demo/start-templates";
->>>>>>> origin/main
 import { appUrl, signingSecret } from "@/lib/env";
 import { demoGuideFor, screenAltFor } from "@/lib/marketing-lang";
 import { createPreviewToken, previewAppPath, previewKey } from "@/lib/preview/token";

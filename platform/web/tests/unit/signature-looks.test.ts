@@ -81,11 +81,7 @@ describe("130 the Signature looks: one registry, twenty looks", () => {
       expect(looks, demo).toEqual(expect.arrayContaining(["a", "b"]));
       // 267 Nakhla School's new look C after its look A, which stays the demo; 312 its look D before both.
       const order = SIGNATURE_LOOKS.filter((l) => looks.includes(l));
-<<<<<<< HEAD
-      expect(looks, demo).toEqual(demo === "school" ? ["d", "a", ...order.filter((l) => l !== "a" && l !== "d")] : order);
-=======
       expect(looks, demo).toEqual(demo === "school" ? ["d", "a", ...order.filter((l) => l !== "a" && l !== "d")] : demo === "flowers" ? ["a", ...order.filter((l) => l !== "a")] : order);
->>>>>>> origin/main
       if (looks.includes("c") || looks.includes("d")) expect(isStoreTemplateDemo(demo) || demo === "school", demo).toBe(true);
     }
     expect(LOOKS).toHaveLength(40 + LOOKED_DEMOS.reduce((n, d) => n + signatureLooksOf(d).length - 2, 0));

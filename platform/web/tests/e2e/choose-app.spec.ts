@@ -131,27 +131,16 @@ test("a new account chooses Nour Academy and gets the whole demo in the app edit
   // 295 Each of Studio's with every template an app of its kind can start from, each template once.
   for (const [id, count] of Object.entries(SHELVES)) await expect(own.locator(`[data-shelf="${id}"] a[data-template]`), id).toHaveCount(count);
   const templates = await own.locator("a[data-template]").evaluateAll((links) => links.map((a) => a.getAttribute("data-template")));
-<<<<<<< HEAD
-  expect(TEMPLATES).toBe(68);
-  expect(templates).toHaveLength(TEMPLATES);
-  expect(new Set(templates).size).toBe(TEMPLATES);
-  await expect(own.locator("[data-template-count]")).toHaveText("68 templates");
-=======
   expect(TEMPLATES).toBe(79);
   expect(templates).toHaveLength(TEMPLATES);
   expect(new Set(templates).size).toBe(TEMPLATES);
   await expect(own.locator("[data-template-count]")).toHaveText("79 templates");
->>>>>>> origin/main
   // All of them are in the page as it comes, before any script.
   const page = await (await own.request.get("/start")).text();
   expect(page.match(/ data-template="/g)).toHaveLength(TEMPLATES);
   // The buttons show one kind of business, and the address keeps it.
   const kinds = own.getByRole("group", { name: "Show the templates for" });
-<<<<<<< HEAD
-  await expect(kinds.getByRole("button", { name: "All 68" })).toHaveAttribute("aria-pressed", "true");
-=======
   await expect(kinds.getByRole("button", { name: "All 79" })).toHaveAttribute("aria-pressed", "true");
->>>>>>> origin/main
   await kinds.getByRole("button", { name: "Cars 5" }).click();
   await expect.poll(() => shelvesShown(own)).toEqual(["car_showroom"]);
   for (const id of ["majd", "diwan", "mizan", "layan", "raya"]) await expect(own.locator(`a[data-template="showroom_${id}"]`)).toBeVisible();
@@ -162,11 +151,7 @@ test("a new account chooses Nour Academy and gets the whole demo in the app edit
   await kinds.getByRole("button", { name: "Kids & toys 8" }).click();
   await expect.poll(() => shelvesShown(own)).toEqual(["kids", "toys"]);
   await fitsPhone(own);
-<<<<<<< HEAD
-  await kinds.getByRole("button", { name: "All 68" }).click();
-=======
   await kinds.getByRole("button", { name: "All 79" }).click();
->>>>>>> origin/main
   await expect.poll(() => shelvesShown(own)).toEqual(STUDIO);
   await expect(own).toHaveURL(/\/start$/);
   await own.locator("[data-classic] > summary").click();
@@ -334,11 +319,7 @@ test("in Arabic and dark, Studio's New project opens the same page with Studio c
   await expect(own.locator('[data-section="studio"]')).toBeVisible();
   await expect(own.locator('[data-section="editor"]')).toBeHidden();
   expect(await demosIn(own, "studio")).toEqual(STUDIO);
-<<<<<<< HEAD
-  await expect(own.locator("[data-template-count]")).toHaveText("68 تمبلت");
-=======
   await expect(own.locator("[data-template-count]")).toHaveText("79 تمبلت");
->>>>>>> origin/main
   await expect(own.getByRole("group", { name: "اعرض تمبلتات" }).getByRole("button", { name: "العربيات 5" })).toBeVisible();
   // Dark: the page in Midnight, Studio's cards dark with gold.
   await expect.poll(() => own.locator("[data-picker-step]").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(14, 13, 36)");

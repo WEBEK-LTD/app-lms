@@ -78,8 +78,6 @@ flutter:
   # Interface strings: lib/l10n/app_*.arb (English is the template).
   generate: true
 
-<<<<<<< HEAD
-=======
   # 311 The living scenes of the store looks (lib/modules/shared/pages/looks).
   shaders:
     - shaders/look_ripples.frag
@@ -91,7 +89,6 @@ flutter:
     - shaders/look_malaab.frag
     - shaders/look_tarzi.frag
 
->>>>>>> origin/main
   # 312 The school as a model: pictures rendered ahead of time (design/school-3d).
   assets:
     - assets/school3d/

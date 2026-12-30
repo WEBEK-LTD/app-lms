@@ -132,11 +132,7 @@ const LOOKS: Record<string, string> = {
   computers: "6acc6314d63cec48",
 };
 /** Their ids alone, in the market's order. */
-<<<<<<< HEAD
-const LOOKS_ORDER = "fdc18ca25955bf75";
-=======
 const LOOKS_ORDER = "e3ac82430f6543cf";
->>>>>>> origin/main
 
 describe("295.7 the looks' listings stay as they were", () => {
   it("each look's id, address, version, kinds and words, in the same order and before the templates of their own", () => {

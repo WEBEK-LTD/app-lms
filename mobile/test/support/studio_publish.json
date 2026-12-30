@@ -176,13 +176,8 @@
      "native_name": "Français",
      "direction": "ltr",
      "strings": {
-<<<<<<< HEAD
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/fr?v=0383ad9399f8ee36",
-      "version": "0383ad9399f8ee36"
-=======
       "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/fr?v=6f9ebb38ccd286e1",
       "version": "6f9ebb38ccd286e1"
->>>>>>> origin/main
      }
     },
     {
@@ -191,13 +186,8 @@
      "native_name": "Deutsch",
      "direction": "ltr",
      "strings": {
-<<<<<<< HEAD
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/de?v=279bc85016e5ff83",
-      "version": "279bc85016e5ff83"
-=======
       "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/de?v=ecefbbeb189685e1",
       "version": "ecefbbeb189685e1"
->>>>>>> origin/main
      }
     },
     {
@@ -206,13 +196,8 @@
      "native_name": "Español",
      "direction": "ltr",
      "strings": {
-<<<<<<< HEAD
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/es?v=6618d35df2cfd1c0",
-      "version": "6618d35df2cfd1c0"
-=======
       "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/es?v=2ef4e84e1d90af03",
       "version": "2ef4e84e1d90af03"
->>>>>>> origin/main
      }
     },
     {
@@ -221,13 +206,8 @@
      "native_name": "हिन्दी",
      "direction": "ltr",
      "strings": {
-<<<<<<< HEAD
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/hi?v=5025990fc62b98ce",
-      "version": "5025990fc62b98ce"
-=======
       "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/hi?v=c84be4b71445be0c",
       "version": "c84be4b71445be0c"
->>>>>>> origin/main
      }
     },
     {
@@ -236,13 +216,8 @@
      "native_name": "اردو",
      "direction": "rtl",
      "strings": {
-<<<<<<< HEAD
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/ur?v=6c629a58b39a9df6",
-      "version": "6c629a58b39a9df6"
-=======
       "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/ur?v=803a5597d1c237c0",
       "version": "803a5597d1c237c0"
->>>>>>> origin/main
      }
     },
     {
@@ -251,13 +226,8 @@
      "native_name": "Русский",
      "direction": "ltr",
      "strings": {
-<<<<<<< HEAD
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/ru?v=8b67868da2356007",
-      "version": "8b67868da2356007"
-=======
       "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/ru?v=fd884d05a530a869",
       "version": "fd884d05a530a869"
->>>>>>> origin/main
      }
     },
     {
@@ -266,13 +236,8 @@
      "native_name": "Українська",
      "direction": "ltr",
      "strings": {
-<<<<<<< HEAD
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/uk?v=27702906501d74bc",
-      "version": "27702906501d74bc"
-=======
       "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/uk?v=52a159444b88dfaf",
       "version": "52a159444b88dfaf"
->>>>>>> origin/main
      }
     },
     {
@@ -281,13 +246,8 @@
      "native_name": "中文",
      "direction": "ltr",
      "strings": {
-<<<<<<< HEAD
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/zh?v=1c2cdb8551b8d570",
-      "version": "1c2cdb8551b8d570"
-=======
       "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/zh?v=326d49bbccc9f611",
       "version": "326d49bbccc9f611"
->>>>>>> origin/main
      }
     },
     {
@@ -296,13 +256,8 @@
      "native_name": "한국어",
      "direction": "ltr",
      "strings": {
-<<<<<<< HEAD
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/ko?v=c20eaafa557b49d9",
-      "version": "c20eaafa557b49d9"
-=======
       "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/ko?v=2529ca3e71e1e57e",
       "version": "2529ca3e71e1e57e"
->>>>>>> origin/main
      }
     },
     {
@@ -311,13 +266,8 @@
      "native_name": "日本語",
      "direction": "ltr",
      "strings": {
-<<<<<<< HEAD
-      "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/ja?v=2b48bf0c78d6caae",
-      "version": "2b48bf0c78d6caae"
-=======
       "url": "https://yallapp.test/api/app/00000000-0000-4000-8000-000000000156/strings/ja?v=02426383e21fa112",
       "version": "02426383e21fa112"
->>>>>>> origin/main
      }
     }
    ]
@@ -325,15 +275,9 @@
  },
  "first": {
   "en": {
-<<<<<<< HEAD
-   "etag": "\"2026-11-18T10:00:00Z.1~f75f43589~edcf9a7e5500~t4ce8daab~l1.c146f4edc8a\"",
-   "navigation": {
-    "version": "2026-11-18T10:00:00Z.1~f75f43589~edcf9a7e5500~t4ce8daab~l1.c146f4edc8a",
-=======
    "etag": "\"2026-11-18T10:00:00Z.1~f75f43589~edcf9a7e5500~tc3d777f7~l1.c146f4edc8a\"",
    "navigation": {
     "version": "2026-11-18T10:00:00Z.1~f75f43589~edcf9a7e5500~tc3d777f7~l1.c146f4edc8a",
->>>>>>> origin/main
     "tabs": [
      {
       "id": "home",
@@ -2462,15 +2406,9 @@
    }
   },
   "ar": {
-<<<<<<< HEAD
-   "etag": "\"2026-11-18T10:00:00Z.1~f75f43589~edcf9a7e5500~t4ce8daab~l1.ar.c146f4edc8a\"",
-   "navigation": {
-    "version": "2026-11-18T10:00:00Z.1~f75f43589~edcf9a7e5500~t4ce8daab~l1.ar.c146f4edc8a",
-=======
    "etag": "\"2026-11-18T10:00:00Z.1~f75f43589~edcf9a7e5500~tc3d777f7~l1.ar.c146f4edc8a\"",
    "navigation": {
     "version": "2026-11-18T10:00:00Z.1~f75f43589~edcf9a7e5500~tc3d777f7~l1.ar.c146f4edc8a",
->>>>>>> origin/main
     "tabs": [
      {
       "id": "home",
@@ -4601,15 +4539,9 @@
  },
  "second": {
   "en": {
-<<<<<<< HEAD
-   "etag": "\"2026-11-18T10:05:00Z.2~f0fb01edb~2b8030fef99f~t4ce8daab~l1.c146f4edc8a\"",
-   "navigation": {
-    "version": "2026-11-18T10:05:00Z.2~f0fb01edb~2b8030fef99f~t4ce8daab~l1.c146f4edc8a",
-=======
    "etag": "\"2026-11-18T10:05:00Z.2~f0fb01edb~2b8030fef99f~tc3d777f7~l1.c146f4edc8a\"",
    "navigation": {
     "version": "2026-11-18T10:05:00Z.2~f0fb01edb~2b8030fef99f~tc3d777f7~l1.c146f4edc8a",
->>>>>>> origin/main
     "tabs": [
      {
       "id": "home",
