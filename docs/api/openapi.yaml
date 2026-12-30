@@ -20480,7 +20480,7 @@ components:
 
     StudioForm:
       type: [object, 'null']
-      description: "103R For `form`, sent like the form block: `send_to` `email`, the app posts the answers to `POST /forms/{slug}/{node id}`; `chat`, as a chat message to the business."
+      description: "103R For `form`, sent like the form block: `send_to` `email`, the app posts the answers to `POST /forms/{slug}/{node id}`; `chat`, as a chat message to the business. 318.5 Its questions, button and text after sending come in the language asked for, its choices' words in `FormField.option_labels`."
       required: [fields, send_to]
       properties:
         fields:
@@ -21496,7 +21496,19 @@ components:
         required: { type: boolean }
         options:
           type: [array, 'null']
-          description: For `choice`, 2 to 10 options, shown as the person's choices.
+          description: |
+            For `choice`, 2 to 10 options, in the app's main language. An
+            answer is one of these, whatever language the person reads: it is
+            checked against them and reaches the shop in them.
+          items: { type: string }
+        option_labels:
+          type: array
+          description: |
+            318.5 What each of `options` reads in the language asked for, in
+            their order: the app shows these and still sends the one of
+            `options` in the same place. Left out in the main language and
+            when no option has words of its own; an app that doesn't know it
+            shows `options`.
           items: { type: string }
 
     FormAnswers:

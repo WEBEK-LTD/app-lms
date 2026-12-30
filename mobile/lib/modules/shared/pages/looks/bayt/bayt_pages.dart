@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../look_face.dart';
 import '../look_piece.dart';
 import '../look_scene.dart';
 import 'bayt_dyes.dart';
@@ -43,7 +44,7 @@ class BaytSign extends StatefulWidget {
 
 class _BaytSignState extends State<BaytSign> with BaytTiled<BaytSign> {
   BaytWord? _word;
-  (String, String, Rect, bool)? _wordFor;
+  (String, LookFace, Rect, bool)? _wordFor;
 
   @override
   void dispose() {
@@ -436,7 +437,8 @@ class _BaytStageState extends State<BaytStage>
                         dyes[_chosen(a)].name,
                         maxLines: 1,
                         style: TextStyle(
-                          fontFamily: a.textFace,
+                          fontFamily: a.textFace.family,
+                          fontFamilyFallback: a.textFace.fallback,
                           fontSize: 16,
                           height: 1.4,
                           fontWeight: FontWeight.w600,

@@ -2446,10 +2446,13 @@ components:
         lists (`slides`, `links`, `quotes`, `questions`, `people`, `stats`,
         99.4 `cards`, `images`, `fields`)
         carry their own `translations`, like blocks; the plugin applies them
-        and removes them. It drops entries whose action it can't follow
-        (quick links), actions it can't follow elsewhere, and a countdown that
-        has ended without an `ended_text`. A block type the plugin doesn't
-        know is left out, never sent unchecked.
+        and removes them. 318.5 A `choice` field of a form also has
+        `option_translations` (a language, then the option's own words, then
+        what they read there): the plugin leaves `options` as they are and
+        sends `option_labels` (`FormField` in the app API). It drops entries
+        whose action it can't follow (quick links), actions it can't follow
+        elsewhere, and a countdown that has ended without an `ended_text`. A
+        block type the plugin doesn't know is left out, never sent unchecked.
       required: [id, type, visibility]
       additionalProperties: true
       properties:

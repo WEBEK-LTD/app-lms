@@ -3723,6 +3723,17 @@ hands them to `HostedContext.onFormAnswers` (the route emails the
 business); the plugin has its own `Form_Answers`. Answers to the chat are
 sent by the app itself as a chat message.
 
+318.5 A form speaks the app's languages: each field has `translations`
+(its label) and a `choice` field `option_translations`, by the option's own
+words and not its place, so options moved or taken away in the editor keep
+theirs; a Studio form's `translations` hold its button and the text after
+sending. The app is sent `options` in the main language, always, with
+`option_labels` beside them for what a person reads: the answer sent is the
+option itself, so the server checks it as before and the shop reads it in
+its own language. An app older than that shows the options. Studio's
+templates bring the words (`translating`, `lib/studio/demo-templates.ts`);
+an owner changes them on the dashboard's Translations page, choices too.
+
 ### One definition per block (83.1)
 
 Each block type has one definition in `lib/pages/blocks.ts`
@@ -3819,7 +3830,11 @@ without a new build. The app renders whatever the API sends.
   (hosted API, and the layout the plugin pulls, from plugin 0.4.19), never
   stored. The app (`lib/core/theme/fonts`) downloads them once, keeps them
   in its support folder and registers them with `FontLoader`; the web
-  preview lets the browser keep them. The dashboard's font picker
+  preview lets the browser keep them. 318.5 A widget that paints words
+  itself (`TextPainter`, the clothes looks' scenes) gets nothing from the
+  theme: it names the fonts behind the look's as well (`LookFace`,
+  `modules/shared/pages/looks/look_face.dart`), or Arabic letters are
+  empty boxes until the font is there. The dashboard's font picker
   (`components/font-picker.tsx`) searches `GET /api/v1/fonts` and draws
   each name in its own font as it scrolls into view. 97.2 The owner's own
   fonts (`own_fonts`, `lib/fonts/own.ts`): TrueType or OpenType files they

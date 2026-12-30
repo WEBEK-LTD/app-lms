@@ -7314,48 +7314,124 @@
             "Bag",
             "Toy",
             "Something else"
-           ]
+           ],
+           "translations": {
+            "ar": {
+             "label": "ماذا نصنع لكِ؟"
+            },
+            "tr": {
+             "label": "Ne örelim?"
+            }
+           },
+           "option_translations": {
+            "ar": {
+             "Blanket": "بطانية",
+             "Cardigan": "كارديغان",
+             "Scarf": "وشاح",
+             "Bag": "حقيبة",
+             "Toy": "دمية",
+             "Something else": "شيء آخر"
+            },
+            "tr": {
+             "Blanket": "Battaniye",
+             "Cardigan": "Hırka",
+             "Scarf": "Atkı",
+             "Bag": "Çanta",
+             "Toy": "Oyuncak",
+             "Something else": "Başka bir şey"
+            }
+           }
           },
           {
            "id": "f2",
            "kind": "text",
            "label": "Size or measurements",
            "required": false,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "المقاس أو القياسات"
+            },
+            "tr": {
+             "label": "Beden ya da ölçüler"
+            }
+           }
           },
           {
            "id": "f3",
            "kind": "text",
            "label": "Yarn colour",
            "required": true,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "لون الخيط"
+            },
+            "tr": {
+             "label": "İp rengi"
+            }
+           }
           },
           {
            "id": "f4",
            "kind": "long_text",
            "label": "The details",
            "required": false,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "التفاصيل"
+            },
+            "tr": {
+             "label": "Ayrıntılar"
+            }
+           }
           },
           {
            "id": "f5",
            "kind": "text",
            "label": "Your name",
            "required": true,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "اسمك"
+            },
+            "tr": {
+             "label": "Adınız"
+            }
+           }
           },
           {
            "id": "f6",
            "kind": "phone",
            "label": "Your phone",
            "required": true,
-           "options": null
+           "options": null,
+           "translations": {
+            "ar": {
+             "label": "رقم هاتفك"
+            },
+            "tr": {
+             "label": "Telefonunuz"
+            }
+           }
           }
          ],
          "submit_label": "Send my request",
          "success_text": "Thank you! We have your request and will contact you soon with the price and the time.",
          "send_to": "email",
-         "request": "custom_order"
+         "request": "custom_order",
+         "translations": {
+          "ar": {
+           "submit_label": "أرسل طلبي",
+           "success_text": "شكرًا لك! وصلنا طلبك وسنتواصل معك قريبًا بالسعر والموعد."
+          },
+          "tr": {
+           "submit_label": "Talebimi gönder",
+           "success_text": "Teşekkürler! Talebinizi aldık; fiyat ve süre için yakında size ulaşacağız."
+          }
+         }
         },
         "font": {
          "family": "Noto Naskh Arabic"

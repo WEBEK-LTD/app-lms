@@ -167,7 +167,7 @@ function compareTable(ctx: SectionContext, margin = sides(0, 16, 0, 16)): Studio
   return { id: idOf(ctx)(), type: "compare", name: ctx.w("pwCompare"), tech: { accent: K.fill, rows: 6 }, color: K.ink, dark_color: K.darkInk, ...sheet(), padding: sides(12, 12, 12, 12), margin };
 }
 
-/** The business quote request: the `form` element, its answers emailed to the shop. Written in the project's main language, as the editor's forms are. */
+/** The business quote request: the `form` element, its answers emailed to the shop. Written in the project's main language, Studio's others as translations (318.5). */
 function quoteForm(ctx: SectionContext, margin = sides(10, 0, 0, 0)): StudioNode {
   const fields: { kind: FormField["kind"]; label: SectionWord; required: boolean }[] = [
     { kind: "text", label: "pwQuoteCompany", required: true },

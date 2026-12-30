@@ -324,7 +324,7 @@ class _FormViewState extends ConsumerState<FormView> {
         decoration: InputDecoration(errorText: error, errorMaxLines: 3),
         items: [
           for (final option in field.options)
-            DropdownMenuItem(value: option, child: Text(option)),
+            DropdownMenuItem(value: option, child: Text(field.labelOf(option))),
         ],
         onChanged: (value) {
           if (value != null) _pick(field.id, value);
@@ -336,7 +336,7 @@ class _FormViewState extends ConsumerState<FormView> {
       children: [
         for (final option in field.options)
           _Option(
-            label: option,
+            label: field.labelOf(option),
             selected: picked == option,
             onTap: () => _pick(field.id, option),
           ),

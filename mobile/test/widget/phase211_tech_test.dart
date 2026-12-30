@@ -447,6 +447,47 @@ void main() {
     }
   });
 
+  // 318.5 Every chip not chosen has light words on a dark box by day too: the
+  // theme's near-white page colour showed through the clear chip.
+  for (final dark in [false, true]) {
+    testWidgets('the trade-in chips let the page\'s dark box show '
+        '(${dark ? 'dark' : 'light'})', (tester) async {
+      final (app, _) = await open(
+        tester,
+        dark: dark,
+        children: [
+          {
+            'id': 'full',
+            'type': 'trade_in',
+            'tech': {'look': 'full'},
+            'color': '#F1F3FA',
+            'background': '#0B0B10',
+            'padding': {'top': 16, 'end': 16, 'bottom': 16, 'start': 16},
+          },
+        ],
+      );
+      expect(find.byKey(const ValueKey('trade-in-estimator')), findsOneWidget);
+      var clear = 0;
+      for (final chip in find.byType(ChoiceChip).evaluate()) {
+        if ((chip.widget as ChoiceChip).selected) continue;
+        final under = tester.widgetList<PhysicalShape>(
+          find.descendant(
+            of: find.byWidget(chip.widget),
+            matching: find.byType(PhysicalShape),
+          ),
+        );
+        expect(under, isNotEmpty);
+        for (final shape in under) {
+          expect(shape.color.a, 0, reason: '${chip.widget.key}');
+        }
+        clear++;
+      }
+      // A storage and three conditions.
+      expect(clear, greaterThanOrEqualTo(4));
+      app.container.dispose();
+    });
+  }
+
   testWidgets('not set up: trade-in and Build your PC show nothing', (
     tester,
   ) async {

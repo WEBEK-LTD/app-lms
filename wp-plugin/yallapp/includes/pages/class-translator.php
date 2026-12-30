@@ -183,6 +183,12 @@ class Translator {
 				foreach ( $entry[ $list ] as $i => $item ) {
 					if ( is_array( $item ) ) {
 						$entry[ $list ][ $i ] = self::texts( $item, $language, $fields );
+						// 318.5 A form's choice: what its options read in the language, by the option.
+						$words = $item['option_translations'][ $language ] ?? null;
+						unset( $entry[ $list ][ $i ]['option_translations'] );
+						if ( 'fields' === $list && is_array( $words ) ) {
+							$entry[ $list ][ $i ]['option_words'] = $words;
+						}
 					}
 				}
 			}

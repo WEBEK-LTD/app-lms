@@ -118,6 +118,7 @@ const LOOKS: Record<string, string> = {
   travel: "3b17a60937ad4ba0",
   premium_academy: "4c8c5dc73fd819c5",
   // 299.8 flowers, crochet, furniture and computers: a Turkish line of each says "siz" as well; their versions are as they were.
+  // 318.5 crochet, furniture, electronics and computers: their custom forms' words in every language, and the best seller's strip; new versions.
   // 313 And four more flower looks, C to F; A and B, and every other listing, are as they were (compared with the code before).
   flowers: "17e206b1844ff09a",
   clothes: "8923091b75b080e1",
@@ -125,11 +126,11 @@ const LOOKS: Record<string, string> = {
   kids: "a55db9f80b032589",
   toys: "227a7f8113c89171",
   decor: "6c1162eed24ab299",
-  crochet: "7c3443d9e9f34672",
-  furniture: "c867d6c3482ef5b6",
-  electronics: "e62a16c5022d95dd",
+  crochet: "d3280ac3b9e7c36c",
+  furniture: "96cd83a180a1e342",
+  electronics: "a1274fe46a31468c",
   mobiles: "e8ee79e091dda5d0",
-  computers: "6acc6314d63cec48",
+  computers: "9563f467254c6910",
 };
 /** Their ids alone, in the market's order. */
 const LOOKS_ORDER = "e3ac82430f6543cf";

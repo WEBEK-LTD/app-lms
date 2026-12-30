@@ -167,21 +167,33 @@ class _TradeInEstimatorState extends ConsumerState<TradeInEstimator> {
         ),
       ),
     );
-    Widget chip(String text, bool on, VoidCallback tap, Key key) => ChoiceChip(
-      key: key,
-      label: Text(text),
-      selected: on,
-      onSelected: (_) => tap(),
-      showCheckmark: false,
-      shape: const StadiumBorder(),
-      selectedColor: tint,
-      labelStyle: TextStyle(
-        fontWeight: FontWeight.w700,
-        color: on ? inkOn(tint) : box.ink,
-      ),
-      side: BorderSide(color: on ? tint : box.line),
-      backgroundColor: widget.boxed ? Colors.transparent : p.surface,
-    );
+    Widget chip(String text, bool on, VoidCallback tap, Key key) {
+      final chip = ChoiceChip(
+        key: key,
+        label: Text(text),
+        selected: on,
+        onSelected: (_) => tap(),
+        showCheckmark: false,
+        shape: const StadiumBorder(),
+        selectedColor: tint,
+        labelStyle: TextStyle(
+          fontWeight: FontWeight.w700,
+          color: on ? inkOn(tint) : box.ink,
+        ),
+        side: BorderSide(color: on ? tint : box.line),
+        backgroundColor: widget.boxed ? Colors.transparent : p.surface,
+      );
+      if (!widget.boxed) return chip;
+      // 318.5 Under its own colour a chip lies on a Material in the theme's
+      // canvas colour, the page's: through a clear chip that was near-white
+      // by day, under the words of a dark box. Clear as well, so the box
+      // shows.
+      return Theme(
+        data: Theme.of(context).copyWith(canvasColor: Colors.transparent),
+        child: chip,
+      );
+    }
+
     if (_sent != null) {
       return Container(
         key: const ValueKey('trade-in-sent'),

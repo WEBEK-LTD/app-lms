@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 
+import '../look_face.dart';
 import 'tarzi_art.dart';
 
 /// 311 A measuring tape pulled sideways under a fixed line. It rests on a
@@ -30,7 +31,7 @@ class Tape extends StatefulWidget {
   final IconData icon;
   final bool blue;
   final Cloth cloth;
-  final String face;
+  final LookFace face;
 
   /// Every mark that passes while it is pulled, and the one it rests on.
   final ValueChanged<double> onPull;
@@ -151,7 +152,8 @@ class _TapeState extends State<Tape> with SingleTickerProviderStateMixin {
                           maxLines: 1,
                           textScaler: TextScaler.linear(scale.clamp(1, 1.3)),
                           style: TextStyle(
-                            fontFamily: widget.face,
+                            fontFamily: widget.face.family,
+                            fontFamilyFallback: widget.face.fallback,
                             fontSize: 22,
                             height: 1.2,
                             fontWeight: FontWeight.w700,
@@ -247,7 +249,7 @@ class _Marks extends CustomPainter {
   final Color ink;
   final Color figure;
   final Color line;
-  final String face;
+  final LookFace face;
   final bool rtl;
 
   @override
@@ -272,7 +274,8 @@ class _Marks extends CustomPainter {
         text: TextSpan(
           text: '$v',
           style: TextStyle(
-            fontFamily: face,
+            fontFamily: face.family,
+            fontFamilyFallback: face.fallback,
             fontSize: 20,
             height: 1,
             fontWeight: FontWeight.w700,

@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 
+import '../look_face.dart';
 import '../look_word.dart';
 
 /// 311 The words cut through the slab, as the sun lets them fall on the
@@ -53,14 +54,15 @@ class BaytWord {
   /// with a broad chisel held at the sun's angle ([chisel] points wide).
   static Future<BaytWord?> cut(
     String words,
-    String face,
+    LookFace face,
     Rect room, {
     double chisel = 0,
     double ratio = 1.5,
   }) => _draw(
     lines(words),
     TextStyle(
-      fontFamily: face,
+      fontFamily: face.family,
+      fontFamilyFallback: face.fallback,
       fontWeight: FontWeight.w700,
       color: const Color(0xFFFFFFFF),
       // Latin letters stand apart, so that the chisel leaves them whole.
@@ -75,7 +77,7 @@ class BaytWord {
   /// One line in its own letters, in the light, no larger than [size].
   static Future<BaytWord?> sign(
     String words,
-    String face,
+    LookFace face,
     Rect room, {
     required double size,
     required bool right,
@@ -83,7 +85,8 @@ class BaytWord {
   }) => _draw(
     [words],
     TextStyle(
-      fontFamily: face,
+      fontFamily: face.family,
+      fontFamilyFallback: face.fallback,
       fontWeight: FontWeight.w800,
       color: const Color(0xFFFFFFFF),
     ),

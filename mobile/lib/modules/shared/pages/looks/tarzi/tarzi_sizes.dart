@@ -54,7 +54,8 @@ class TarziSizes extends StatelessWidget {
                               s.name,
                               maxLines: 1,
                               style: TextStyle(
-                                fontFamily: a.textFace,
+                                fontFamily: a.textFace.family,
+                                fontFamilyFallback: a.textFace.fallback,
                                 fontSize: 17,
                                 height: 1.3,
                                 fontWeight: FontWeight.w700,

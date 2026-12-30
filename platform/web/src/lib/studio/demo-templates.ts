@@ -1,4 +1,4 @@
-import type { LayoutBlock, StudioEntry, StudioNode, StudioPage } from "../pages/types";
+import { TRANSLATABLE, type FormField, type LayoutBlock, type StudioEntry, type StudioNode, type StudioPage } from "../pages/types";
 import type { ShopTypeDemo, StudioDemoId } from "../demo/constants";
 import { APP_WORDS } from "./app-words";
 import { newNodeId } from "./elements";
@@ -257,7 +257,18 @@ export function translating(ctx: SectionContext): { ctx: SectionContext; transla
     if (node.entries) out.entries = node.entries.map((entry) => listed(entry, ["title", "subtitle", "text", "label"]));
     if (node.slides) out.slides = node.slides.map((slide) => listed(slide, ["heading", "subheading", "label"]));
     if (node.card) out.card = translate(node.card);
+    // 318.5 A form's questions, choices, button and text after sending.
+    if (node.form) out.form = { ...listed(node.form, TRANSLATABLE.studioForm), fields: node.form.fields.map((field) => optioned(listed(field, ["label"]))) };
     return out;
+  };
+  // 318.5 A choice's options, each by its words in the page's language.
+  const optioned = (field: FormField): FormField => {
+    const said = (field.options ?? []).flatMap((option) => {
+      const words = all(option);
+      return words ? [[option, words] as const] : [];
+    });
+    if (!said.length) return field;
+    return { ...field, option_translations: Object.fromEntries(others.map((l) => [l, { ...(field.option_translations?.[l] ?? {}), ...Object.fromEntries(said.map(([option, words]) => [option, words[l]!])) }])) };
   };
   // 128.11 The whole page: its elements and its header's title the template wrote (the premium academy's greeting, signed out), in the other languages too.
   const page = (made: StudioPage): StudioPage => {
