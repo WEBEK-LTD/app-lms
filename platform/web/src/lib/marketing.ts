@@ -320,6 +320,10 @@ export const APP_SCREENS = [
   "showroom-raya-car",
   "showroom-raya-rent",
   "showroom-raya-home-ar",
+  // 310.7 Nasma, the real estate company: its home, the tower by floors and a home, in Arabic (mobile/test/screenshots/realty_screenshots_test.dart).
+  "realty-nasma-home",
+  "realty-nasma-project",
+  "realty-nasma-unit",
   // 289 Maarad, the multi-vendor clothes store: its home (whole, by night and in Arabic), a boutique, a piece, a cart from three boutiques and the boutiques.
   "maarad-home",
   "maarad-home-2",
@@ -358,6 +362,10 @@ export const WEBP_SCREENS: ReadonlySet<string> = new Set<AppScreen>([
   "showroom-raya-car",
   "showroom-raya-rent",
   "showroom-raya-home-ar",
+  // 310.7 Nasma's.
+  "realty-nasma-home",
+  "realty-nasma-project",
+  "realty-nasma-unit",
   // 289 Maarad's.
   "maarad-home",
   "maarad-home-2",
@@ -672,6 +680,9 @@ export const SCREEN_ALT: Record<AppScreen | DashboardScreen, string> = {
   "showroom-raya-car": "A BMW M4's page in Raya: its photos, price and specs, Ask and Book a test drive",
   "showroom-raya-rent": "Renting a Mercedes-Benz E 300 for three days in Raya: the rent and insurance, the deposit paid in the app and the rest at pick-up",
   "showroom-raya-home-ar": "Raya Auto in Arabic, right to left: the headline, new, used and for rent, and the cars sliding by",
+  "realty-nasma-home": "Nasma, a real estate company's app, in Arabic by daylight: a tower with terraces, its price from and Explore the project",
+  "realty-nasma-project": "A tower in Nasma whose floors are tapped on its picture, with the homes still available on each",
+  "realty-nasma-unit": "A home in Nasma: its living room, price, area, bedrooms and floor, and Book a visit",
   // 289 Maarad.
   "maarad-home": "A multi-vendor clothes app on the Maarad template: the offers running by on an ink band, the search, stories and the new season's covers",
   "maarad-home-2": "Further down Maarad's home: a numbered flash sale with its countdown and the stock going, then a 20% code to copy",

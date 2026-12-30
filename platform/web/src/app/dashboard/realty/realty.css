@@ -648,8 +648,14 @@ a.rl-stat:hover {
 
 /* A contract printed: the paper itself, without the console around it. */
 @media print {
-  body:has(.rl-print) :is(header, nav, aside, footer):not(.rl *) {
+  header,
+  nav,
+  aside,
+  footer {
     display: none !important;
+  }
+  .rl > header {
+    display: flex !important;
   }
   .rl-print {
     display: block;

@@ -40,6 +40,8 @@ const PICTURES: Record<string, string> = {
   showroom_layan: "/screens/showroom-layan-home.webp",
   showroom_majd: "/screens/showroom-majd-home.webp",
   showroom_raya: "/screens/showroom-raya-home.webp",
+  // 310.7 Nasma's home as the app draws it (mobile/test/screenshots/realty_screenshots_test.dart).
+  realty_nasma: "/screens/realty-nasma-home.webp",
 };
 
 /** 130 A Signature look's picture: `<demo's address>-sig-<look>-home.png` (lib/demo/picker.ts LOOK_SHOTS), the eighteen alike. */

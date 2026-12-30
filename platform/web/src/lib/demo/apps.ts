@@ -3,7 +3,7 @@ import type { App, Build, Client } from "../data/types";
 import { hasCourierJobs } from "../delivery/courier-app";
 import { hasStaffApp } from "../school/staff-app";
 import { platformSetting } from "../settings/platform";
-import { ALL_DEMO_TYPES, demoIdOf, type DemoId } from "./constants";
+import { ALL_DEMO_TYPES, BUILDING_DEMO_TYPES, demoIdOf, type DemoId } from "./constants";
 
 /**
  * Finding the demo apps (roadmap 16). They belong to the account the admin's
@@ -22,7 +22,7 @@ export async function listDemoApps(store: DataStore, options: { fresh?: boolean 
   const client = await demoClient(store, options);
   if (!client) return [];
   const apps = (await store.listAppsByClient(client.id)).filter((app) => app.demo === true);
-  return ALL_DEMO_TYPES.map((id) => apps.find((app) => demoIdOf(app) === id)).filter((app): app is App => app !== undefined);
+  return [...ALL_DEMO_TYPES, ...BUILDING_DEMO_TYPES].map((id) => apps.find((app) => demoIdOf(app) === id)).filter((app): app is App => app !== undefined);
 }
 
 export async function demoAppOfType(store: DataStore, id: DemoId): Promise<App | null> {

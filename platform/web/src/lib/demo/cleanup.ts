@@ -4,7 +4,9 @@ import type { DataStore } from "../data/store";
 import type { App, DemoPurgeCounts, ListingInquiry } from "../data/types";
 import { platformSetting } from "../settings/platform";
 import { listDemoApps } from "./apps";
-import { DEMO_RETENTION_HOURS, DEMO_SIGN_IN, DEMO_USER_NAME, BEAUTY_DEMO, CLOTHES_DEMO, KIDS_DEMO, TOYS_DEMO, MOBILES_DEMO, COMPUTERS_DEMO, ELECTRONICS_DEMO, demoIdOf, FLOWER_SHOP_DEMO, SHOWROOM_DEMO } from "./constants";
+import { getRealtyStore } from "../realty/store/get";
+import { seedRealtyVisitor } from "./realty";
+import { DEMO_RETENTION_HOURS, DEMO_SIGN_IN, DEMO_USER_NAME, BEAUTY_DEMO, CLOTHES_DEMO, KIDS_DEMO, TOYS_DEMO, MOBILES_DEMO, COMPUTERS_DEMO, ELECTRONICS_DEMO, demoIdOf, FLOWER_SHOP_DEMO, REALTY_DEMO, SHOWROOM_DEMO } from "./constants";
 import { refreshClothesSale } from "./clothes-entries";
 // 209 Cosmetics
 import { refreshBeautySale } from "./beauty-entries";
@@ -102,6 +104,11 @@ export async function cleanDemoActivity(store: DataStore, now: Date): Promise<De
     if (id === SHOWROOM_DEMO) {
       const visitor = await store.getHostedUserByPhone(app.id, DEMO_SIGN_IN.e164);
       if (visitor) await seedShowroomVisitor(store, app, visitor, now);
+    }
+    // 310.7 Nasma: visitors' questions and visits after a day; the demo number's homes, visit and contracts from today.
+    if (id === REALTY_DEMO) {
+      const visitor = await store.getHostedUserByPhone(app.id, DEMO_SIGN_IN.e164);
+      if (visitor) report.deleted += await seedRealtyVisitor(await getRealtyStore(), app, visitor, now);
     }
     // The shared account goes back to its name, should anything have changed it.
     const user = await store.getHostedUserByPhone(app.id, DEMO_SIGN_IN.e164);

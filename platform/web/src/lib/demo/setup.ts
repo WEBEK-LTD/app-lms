@@ -23,7 +23,7 @@ import { demoDesign, demoStudioContext } from "./look";
 import { DEMO_TAB_BARS, demoStudioScreens } from "./screens";
 import type { LayoutBlock, LayoutContent } from "../pages/types";
 import { clearPlatformSettingsCache, platformSetting } from "../settings/platform";
-import { ALL_DEMO_TYPES, BEAUTY_DEMO, CLOTHES_DEMO, KIDS_DEMO, TOYS_DEMO, MOBILES_DEMO, COMPUTERS_DEMO, ELECTRONICS_DEMO, DEMO_ACCOUNT, DEMO_LICENSE_UNTIL, DEMO_SIGN_IN, DEMO_USER_NAME, demoIdOf, demoKind, FLOWER_SHOP_DEMO, isStoreTemplateDemo, isStudioDemo, PREMIUM_ACADEMY_DEMO, PREMIUM_ACADEMY_TEMPLATE, SHOWROOM_DEMO, SHOWROOM_DEMO_TEMPLATE, type DemoId } from "./constants";
+import { ALL_DEMO_TYPES, BUILDING_DEMO_TYPES, BEAUTY_DEMO, CLOTHES_DEMO, KIDS_DEMO, TOYS_DEMO, MOBILES_DEMO, COMPUTERS_DEMO, ELECTRONICS_DEMO, DEMO_ACCOUNT, DEMO_LICENSE_UNTIL, DEMO_SIGN_IN, DEMO_USER_NAME, demoIdOf, demoKind, FLOWER_SHOP_DEMO, isStoreTemplateDemo, isStudioDemo, PREMIUM_ACADEMY_DEMO, PREMIUM_ACADEMY_TEMPLATE, REALTY_DEMO, SHOWROOM_DEMO, SHOWROOM_DEMO_TEMPLATE, type DemoId } from "./constants";
 import { CLOTHES_COMMERCE, CLOTHES_CURRENCY, CLOTHES_FREE_SHIPPING_OVER_CENTS, CLOTHES_SHIPPING_CENTS } from "./clothes";
 // 209 Kids' clothes
 import { KIDS_COMMERCE, KIDS_CURRENCY, KIDS_FREE_SHIPPING_OVER_CENTS, KIDS_SHIPPING_CENTS } from "./kids";
@@ -74,6 +74,9 @@ import { ACADEMY_TEACHERS, syncAcademyTeachers, TEACHERS_CURRENCY } from "./teac
 import { staffAppKindOf } from "../school/staff-app";
 import { seedDemoTrip, syncTravelDemo } from "./travel";
 // 278 Majd Motors, the car showroom's demo.
+import { REALTY_DEMO_CURRENCY, seedRealtyVisitor, syncRealtyDemo } from "./realty";
+import { getRealtyStore } from "../realty/store/get";
+import { REALTY_TEMPLATE_ID } from "../studio/realty-template";
 import { seedShowroomVisitor, SHOWROOM_DEMO_CURRENCY, syncShowroomDemo } from "./showroom";
 
 /**
@@ -186,6 +189,8 @@ async function setupApp(deps: DemoSetupDeps, client: Client, id: DemoId): Promis
     ...(id === PREMIUM_ACADEMY_DEMO ? { design: PREMIUM_ACADEMY_TEMPLATE } : {}),
     // 278 Majd Motors keeps the template it is, Majd (the car showroom's lead template), as a project started from it does.
     ...(id === SHOWROOM_DEMO ? { design: SHOWROOM_DEMO_TEMPLATE } : {}),
+    // 310.7 Nasma keeps its template too.
+    ...(id === REALTY_DEMO ? { design: REALTY_TEMPLATE_ID } : {}),
     // 131.20 Leqaa keeps its look A, which tells it apart from the store's own demo; 208 so does each shop type's demo (223 its main look: C where it has one).
     ...(isStoreTemplateDemo(id) ? { design: mainTemplateOf(id) } : {}),
     appName: brand.appName,
@@ -226,6 +231,8 @@ async function setupApp(deps: DemoSetupDeps, client: Client, id: DemoId): Promis
   } else if (content === "showroom") {
     // 278 Majd Motors' rentals in riyals, paid on the demo payment page.
     patch.catalogSettings = { currency: SHOWROOM_DEMO_CURRENCY, shippingCents: 0, freeShippingOverCents: null, payment: null };
+  } else if (content === "realty") {
+    patch.catalogSettings = { currency: REALTY_DEMO_CURRENCY, shippingCents: 0, freeShippingOverCents: null, payment: null };
   } else if (content === "school") {
     // 110.5 Nakhla School's fees, paid on the demo payment page.
     patch.catalogSettings = { currency: "EGP", shippingCents: 0, freeShippingOverCents: null, payment: null };
@@ -364,6 +371,8 @@ async function setupApp(deps: DemoSetupDeps, client: Client, id: DemoId): Promis
   if (content === "travel") await syncTravelDemo(deps, saved);
   // 278 Majd Motors: its settings and its cars.
   if (content === "showroom") await syncShowroomDemo(deps, client.id, saved);
+  // 310.7 Nasma: its settings, projects and properties.
+  if (content === "realty") await syncRealtyDemo(deps, await getRealtyStore(), client.id, saved);
   await publishPages(deps, client.id, saved);
 
   // The account every visitor signs in to.
@@ -379,6 +388,11 @@ async function setupApp(deps: DemoSetupDeps, client: Client, id: DemoId): Promis
   if (content === "showroom") {
     const visitor = await store.getHostedUserByPhone(saved.id, DEMO_SIGN_IN.e164);
     if (visitor) await seedShowroomVisitor(store, saved, visitor, now);
+  }
+  // 310.7 The demo number's homes at Nasma: one it is paying for, a contract to sign, a visit and two kept.
+  if (content === "realty") {
+    const visitor = await store.getHostedUserByPhone(saved.id, DEMO_SIGN_IN.e164);
+    if (visitor) await seedRealtyVisitor(await getRealtyStore(), saved, visitor, now);
   }
   return { app: saved, created: !existing };
 }
@@ -575,6 +589,8 @@ export async function demoLayout(deps: Pick<DemoSetupDeps, "assetUrl" | "now">, 
   if (demoIdOf(app) === PREMIUM_ACADEMY_DEMO) return premiumAcademyLayout(deps, { ...app, appName: brand.appName }, base, signIn);
   // 278 Majd Motors: the project Majd starts, the same way.
   if (demoIdOf(app) === SHOWROOM_DEMO) return showroomLayout(deps, { ...app, appName: brand.appName }, base, signIn);
+  // 310.7 Nasma: the project its template starts, by day as it is.
+  if (demoIdOf(app) === REALTY_DEMO) return realtyLayout(deps, { ...app, appName: brand.appName }, base);
   const [home, ...rest] = designed.pages;
   // After the welcome banner, as before.
   const blocks = home!.blocks[0]?.id === "demo-banner" ? [home!.blocks[0], signIn, ...home!.blocks.slice(1)] : [signIn, ...home!.blocks];
@@ -650,6 +666,17 @@ function showroomLayout(deps: Pick<DemoSetupDeps, "now">, app: App, base: Layout
   };
 }
 
+/**
+ * 310.7 Nasma is the project its template starts: its tabs, glass bar and
+ * calm look. Its home is the app's own screen, so how to sign in is under
+ * the sign-in screen's title (lib/demo/screens.ts).
+ */
+function realtyLayout(deps: Pick<DemoSetupDeps, "now">, app: App, base: LayoutContent): LayoutContent {
+  const template = TEMPLATES.find((t) => t.id === REALTY_TEMPLATE_ID)!;
+  const started = startLayout(app, template, base, deps.now, demoStudioContext(REALTY_DEMO, appUrl(), itemSourcesFor(app)[0] ?? null), null);
+  return { ...started, languages: { default: "en", available: [...DEMO_BRANDS[REALTY_DEMO].languages] } };
+}
+
 async function publishPages(deps: DemoSetupDeps, clientId: string, app: App): Promise<void> {
   const brand = DEMO_BRANDS[demoIdOf(app)];
   const banner = await picture(deps, clientId, brand.banner.picture, "banner", "product_image");
@@ -662,7 +689,7 @@ async function publishPages(deps: DemoSetupDeps, clientId: string, app: App): Pr
 export async function setupDemoApps(deps: DemoSetupDeps, types: readonly DemoId[] = ALL_DEMO_TYPES): Promise<DemoSetupResult> {
   const { client, created } = await demoAccount(deps);
   const apps: DemoSetupResult["apps"] = [];
-  for (const type of ALL_DEMO_TYPES.filter((t) => types.includes(t))) {
+  for (const type of [...ALL_DEMO_TYPES, ...BUILDING_DEMO_TYPES].filter((t) => types.includes(t))) {
     const result = await setupApp(deps, client, type);
     apps.push({ type, appId: result.app.id, created: result.created });
   }

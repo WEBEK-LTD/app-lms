@@ -359,6 +359,17 @@ export const DEMO_GUIDES: Record<DemoId, DemoGuide> = {
     ],
     screens: ["showroom-majd-home", "showroom-majd-car", "showroom-majd-rent-cars"],
   },
+  // 310.7 Nasma, the real estate company (lib/demo/realty.ts): the project its template starts, with the sample projects.
+  realty: {
+    summary: "A real estate company in Cairo by daylight: a tower whose floors you tap, villas and single homes, 360° rooms, instalments worked out for you, visits booked in the app and your own contract with its payments.",
+    tryThis: [
+      "Open Rawda Tower and tap a floor on its picture to see its homes and their prices",
+      "Open a home: walk its rooms in 360°, then change the first payment and the years to see each instalment",
+      "Book a visit in one of the office's free hours, and keep two homes to compare them",
+      "In My home, see the apartment you are paying for, then read a new contract and sign it: it buys nothing",
+    ],
+    screens: ["realty-nasma-home", "realty-nasma-project", "realty-nasma-unit"],
+  },
   // 123 The premium academy (lib/studio/academy.ts), as its template starts a project.
   premium_academy: {
     summary: "The premium academy in navy and gold: the student's own day on the home, with the course they're taking on its photo, Explore, a course and its lessons with notes, and their week of learning.",
@@ -865,6 +876,27 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     shortDescription: "A showroom's cars for sale and for rent: test drives, quotes and rentals in the app.",
     fullDescription: `Majd Motors brings its showroom in Riyadh to your phone: new and used cars for sale, classics by appointment and cars for rent by the day.\n\nSee each car's photos, specs and inspection, ask about it or for a quote, and book a test drive in a free slot. Rent a car for a few days and pay the deposit in the app, the rest at pick-up. Offer your own car with its photos and get the showroom's offer.\n\n${PRIVACY_NOTE}`,
     welcome: "New, used and classic cars, and cars by the day, in Riyadh.",
+  },
+  // 310.7 Nasma (نسمة), the real estate company: its template's quiet green by daylight.
+  realty: {
+    appName: "Nasma",
+    shortName: "Nasma",
+    primaryColor: "#35504B",
+    splashColor: "#F3F6F5",
+    secondaryColor: "#35504B",
+    template: "minimal",
+    font: "DM Sans",
+    corners: "round",
+    cards: "flat",
+    languages: ["en", "ar", "tr"],
+    alsoIn: SERVED_ALSO,
+    icon: "icon-realty",
+    banner: { picture: "banner-realty", heading: "Find the home that suits you", subheading: "Projects, homes and visits in one place." },
+    androidPackage: "com.yallapp.demo.realty",
+    storeTitle: "Nasma Homes and Projects",
+    shortDescription: "Explore projects floor by floor, work out instalments and book a visit.",
+    fullDescription: `Nasma brings a real estate company's projects to your phone: a tower you explore floor by floor, villas and single homes for sale and for rent.\n\nSee each home's photos and walk its rooms in 360°, work out the instalments with the first payment and the years that suit you, keep the homes you like and compare them. Book a visit in the office's hours, then follow your contract and its payments in the app.\n\n${PRIVACY_NOTE}`,
+    welcome: "Projects and homes in Cairo, floor by floor.",
   },
   // 123 The premium academy: the template's navy and gold, and Alexandria.
   premium_academy: {

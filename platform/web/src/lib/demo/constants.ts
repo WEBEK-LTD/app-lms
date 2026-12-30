@@ -74,6 +74,14 @@ export const SHOWROOM_DEMO = "car_showroom" as const;
 export const SHOWROOM_DEMO_TEMPLATE = "showroom_majd";
 
 /**
+ * 310.7 The real estate company's demo (Nasma): the kind's own demo, the
+ * project its template Nasma starts, which it keeps as its design. Made and
+ * shown once the kind is (`KindInfo.building`): until then only the tests
+ * make it (`BUILDING_DEMO_TYPES`).
+ */
+export const REALTY_DEMO = "realty" as const;
+
+/**
  * 131.20 Leqaa, the flower shop (lib/studio/demo-designs/leqaa-signature.ts):
  * a Studio demo of the store kind (the store engine, no vertical), as the
  * premium academy is of the academy's: a store needs nothing a flower shop
@@ -132,7 +140,7 @@ export const ELECTRONICS_DEMO = "electronics" as const satisfies ShopTypeDemo;
 export const MOBILES_DEMO = "mobiles" as const satisfies ShopTypeDemo;
 export const COMPUTERS_DEMO = "computers" as const satisfies ShopTypeDemo;
 
-export type StudioDemoId = Extract<AppType, "delivery" | "food" | "rides" | "school" | "travel" | "car_showroom"> | Extract<AppVertical, "taxi" | "instructors" | "marketplace"> | typeof PREMIUM_ACADEMY_DEMO | typeof FLOWER_SHOP_DEMO | ShopTypeDemo;
+export type StudioDemoId = Extract<AppType, "delivery" | "food" | "rides" | "school" | "travel" | "car_showroom" | "realty"> | Extract<AppVertical, "taxi" | "instructors" | "marketplace"> | typeof PREMIUM_ACADEMY_DEMO | typeof FLOWER_SHOP_DEMO | ShopTypeDemo;
 
 /** 208 The Studio demos of a template rather than a kind (a store told apart by its look A, 223 or its main look C): Leqaa and the shop types', their look A by their id. */
 export const STORE_TEMPLATE_DEMOS: Readonly<Record<typeof FLOWER_SHOP_DEMO | ShopTypeDemo, string>> = { [FLOWER_SHOP_DEMO]: FLOWER_SHOP_TEMPLATE, ...SHOP_TYPE_DEMOS };
@@ -145,10 +153,10 @@ export function isStoreTemplateDemo(id: string): id is typeof FLOWER_SHOP_DEMO |
   return Object.hasOwn(STORE_TEMPLATE_DEMOS, id);
 }
 // 235 The community engine has no demo app of its own yet (its demo is the Studio template's). 278 The car showroom has (a Studio demo, its template Majd).
-export type DemoId = Exclude<AppType, StudioDemoId | "community" | "realty"> | Extract<AppVertical, "clinic" | "restaurant" | "fitness"> | StudioDemoId;
+export type DemoId = Exclude<AppType, StudioDemoId | "community"> | Extract<AppVertical, "clinic" | "restaurant" | "fitness"> | StudioDemoId;
 
 /** The kinds only Studio offers (lib/studio/section.ts STUDIO_ONLY_KINDS). */
-const STUDIO_DEMO_KINDS: readonly string[] = ["delivery", "food", "rides", "taxi", "school", "instructors", "marketplace", "travel", SHOWROOM_DEMO, PREMIUM_ACADEMY_DEMO, FLOWER_SHOP_DEMO, ...Object.keys(SHOP_TYPE_DEMOS)];
+const STUDIO_DEMO_KINDS: readonly string[] = ["delivery", "food", "rides", "taxi", "school", "instructors", "marketplace", "travel", SHOWROOM_DEMO, REALTY_DEMO, PREMIUM_ACADEMY_DEMO, FLOWER_SHOP_DEMO, ...Object.keys(SHOP_TYPE_DEMOS)];
 
 export function isStudioDemo(id: DemoId): id is StudioDemoId {
   return STUDIO_DEMO_KINDS.includes(id);
@@ -163,13 +171,18 @@ export function demoKind(id: DemoId): KindInfo {
   return isAppType(id) ? defaultKind(id) : KINDS.find((k) => k.vertical === id)!;
 }
 
+const demoOfKind = (k: KindInfo) => (defaultKind(k.engine) === k ? k.engine : k.vertical) as DemoId;
+
+/** 310.7 The demos of kinds still being built: ready, on none of our pages and made for nobody until the kind is offered. */
+export const BUILDING_DEMO_TYPES: readonly DemoId[] = KINDS.filter((k) => demoSlugOfKind(k) !== null && k.building).map(demoOfKind);
+
 /**
  * One demo per engine, and per kind with its own demo, in the registry's
  * order. 29 An engine's default kind is the engine's demo, even with a
  * vertical (the charity is the donations engine's).
  */
 export const ALL_DEMO_TYPES: readonly DemoId[] = [
-  ...KINDS.filter((k) => demoSlugOfKind(k) !== null).map((k) => (defaultKind(k.engine) === k ? (k.engine as DemoId) : (k.vertical as DemoId))),
+  ...KINDS.filter((k) => demoSlugOfKind(k) !== null && !k.building).map(demoOfKind),
   // 123 The premium academy, a template's demo rather than a kind's.
   PREMIUM_ACADEMY_DEMO,
   // 131.20 Leqaa, the flower shop, a template's demo too (the store's).
@@ -185,7 +198,7 @@ export const DEMO_TYPES: readonly DemoId[] = ALL_DEMO_TYPES.filter((id) => !isSt
 export const STUDIO_DEMO_TYPES: readonly StudioDemoId[] = ALL_DEMO_TYPES.filter(isStudioDemo);
 
 /** Each demo's address on /demo (or /demo/studio) and of its download: /demo/download/<slug> (lib/app/kinds.ts). */
-export const DEMO_SLUGS = Object.fromEntries(ALL_DEMO_TYPES.map((id) => [id, id === PREMIUM_ACADEMY_DEMO ? "premium-academy" : isStoreTemplateDemo(id) ? id.replaceAll("_", "-") : demoSlugOfKind(demoKind(id))!])) as Record<DemoId, string>;
+export const DEMO_SLUGS = Object.fromEntries([...ALL_DEMO_TYPES, ...BUILDING_DEMO_TYPES].map((id) => [id, id === PREMIUM_ACADEMY_DEMO ? "premium-academy" : isStoreTemplateDemo(id) ? id.replaceAll("_", "-") : demoSlugOfKind(demoKind(id))!])) as Record<DemoId, string>;
 
 export function demoTypeOfSlug(slug: string): DemoId | null {
   return ALL_DEMO_TYPES.find((id) => DEMO_SLUGS[id] === slug) ?? null;

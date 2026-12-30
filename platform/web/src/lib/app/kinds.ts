@@ -1138,7 +1138,8 @@ export const ENGINES: Record<AppType, EngineInfo> = {
       iphone: null,
       cardPayments: null,
     },
-    demo: null,
+    // 310.7 Nasma (lib/demo/realty.ts), shown once the kind is.
+    demo: { slug: "real-estate-company" },
   },
 };
 

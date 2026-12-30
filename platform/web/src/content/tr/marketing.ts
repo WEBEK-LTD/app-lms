@@ -276,6 +276,9 @@ export const TR_MARKETING: MarketingTranslation = {
     "showroom-raya-car": "Raya'da bir BMW M4'ün sayfası: fotoğrafları, fiyatı ve özellikleri, Sor ve Test sürüşü ayarla",
     "showroom-raya-rent": "Raya'da üç günlüğüne bir Mercedes-Benz E 300 kiralama: kira ve sigorta, uygulamada ödenen kapora ve teslimde kalan",
     "showroom-raya-home-ar": "Arapça, sağdan sola Raya Auto: başlık, sıfır, ikinci el ve kiralık ve kayan araçlar",
+    "realty-nasma-home": "Arapça ve gün ışığında Nasma, bir gayrimenkul şirketinin uygulaması: teraslı bir kule, başlangıç fiyatı ve Projeyi keşfet",
+    "realty-nasma-project": "Nasma'da katları resminin üzerinde dokunularak açılan kule ve her katta müsait daireler",
+    "realty-nasma-unit": "Nasma'da bir daire: salonu, fiyatı, alanı, odaları ve katı, altında Ziyaret ayırt",
     "maarad-home": "Maarad şablonunda çok satıcılı bir giyim uygulaması: koyu bir şeritte akan fırsatlar, arama, hikâyeler ve yeni sezonun kapakları",
     "maarad-home-2": "Maarad ana sayfasının devamı: geri sayımı ve azalan stoğuyla numaralı flaş indirim, ardından kopyalanacak %20 kod",
     "maarad-home-dark": "Gece Maarad: fildişi bir fırsat şeridi, arama, hikâyeler ve neredeyse siyah üzerinde sezonun kapakları",
@@ -2053,6 +2056,16 @@ export const TR_MARKETING: MarketingTranslation = {
         "Galerinin boş saatlerinden birinde test sürüşü ayırtın ya da bir aracı sorun ve galerinin yanıtını Rezervasyonlar'da görün",
         "Audi'yi ya da E 300'ü birkaç günlüğüne kiralayın: sigortalı fiyatı görün, kaporayı ve güvenceyi kart istemeyen demo ödeme sayfasında ödeyin",
         "Aracınızı Arabanı sat bölümünde fotoğraflarıyla teklif edin ve uygulamayı hesaptan Arapçaya ya da açık moda geçirin",
+      ],
+    },
+    // 310.7 Nasma, the real estate company.
+    realty: {
+      summary: "Kahire'de gün ışığında bir gayrimenkul şirketi: katlarına dokunduğunuz bir kule, villalar ve tekil evler, 360° odalar, sizin için hesaplanan taksitler, uygulamadan ayrılan ziyaretler ve ödemeleriyle kendi sözleşmeniz.",
+      tryThis: [
+        "Ravza Kule'yi açın ve dairelerini fiyatlarıyla görmek için resmindeki bir kata dokunun",
+        "Bir daire açın: odalarını 360° gezin, sonra peşinatı ve yılları değiştirip her taksiti görün",
+        "Ofisin boş saatlerinden birinde ziyaret ayırtın ve karşılaştırmak için iki ev kaydedin",
+        "Evim bölümünde ödediğiniz daireyi görün, sonra yeni bir sözleşmeyi okuyup imzalayın: hiçbir şey satın almaz",
       ],
     },
     premium_academy: {

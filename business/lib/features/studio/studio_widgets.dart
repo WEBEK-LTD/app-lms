@@ -150,6 +150,8 @@ class CountTile extends StatelessWidget {
               alignment: AlignmentDirectional.centerStart,
               child: Text(
                 value,
+                maxLines: 1,
+                softWrap: false,
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w700,

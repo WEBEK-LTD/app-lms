@@ -4,7 +4,8 @@ import { ACADEMY_PROJECT } from "../studio/academy";
 import { demoDesignBar, signatureDesign } from "../studio/demo-designs";
 import { signatureScreensOf, type SignatureLook } from "../studio/demo-designs/signature";
 import { MAJD_PROJECT } from "../studio/showroom-premium";
-import { FLOWER_SHOP_DEMO, isStoreTemplateDemo, PREMIUM_ACADEMY_DEMO, SHOWROOM_DEMO, type ShopTypeDemo, type StudioDemoId } from "./constants";
+import { NASMA_PROJECT } from "../studio/realty-template";
+import { DEMO_SIGN_IN, FLOWER_SHOP_DEMO, isStoreTemplateDemo, PREMIUM_ACADEMY_DEMO, REALTY_DEMO, SHOWROOM_DEMO, type ShopTypeDemo, type StudioDemoId } from "./constants";
 
 /**
  * 118.3 Each Studio demo's sign-in screen and account menu, as an owner
@@ -29,7 +30,7 @@ interface DemoScreens {
 /** 123 The premium academy's are its template's (lib/studio/academy.ts), as a project started from it has them. */
 /** 131.20 Leqaa's are its looks' (lib/studio/demo-designs/leqaa-signature.ts), from the start. */
 /** 278 Majd Motors' are its template Majd's (lib/studio/showroom-premium.ts), as the premium academy's are. */
-export const DEMO_SCREENS: Record<Exclude<StudioDemoId, typeof PREMIUM_ACADEMY_DEMO | typeof FLOWER_SHOP_DEMO | ShopTypeDemo | typeof SHOWROOM_DEMO>, DemoScreens> = {
+export const DEMO_SCREENS: Record<Exclude<StudioDemoId, typeof PREMIUM_ACADEMY_DEMO | typeof FLOWER_SHOP_DEMO | ShopTypeDemo | typeof SHOWROOM_DEMO | typeof REALTY_DEMO>, DemoScreens> = {
   delivery: {
     style: "card",
     photo: "/stories/delivery/delivery-shop-owner.jpg",
@@ -144,6 +145,13 @@ export function demoStudioScreens(id: StudioDemoId, platformUrl: string, look?: 
 function demoOwnScreens(id: StudioDemoId, platformUrl: string): StudioScreens {
   if (id === PREMIUM_ACADEMY_DEMO) return ACADEMY_PROJECT.screens(platformUrl);
   // 278 Majd Motors: Majd's sign-in over the Gullwing, its account menu and its launch screen.
+  // 310.7 Nasma's, over a terrace by day; its home is the app's own screen, so the number and the code are here.
+  if (id === REALTY_DEMO) {
+    const own = NASMA_PROJECT.screens(platformUrl);
+    const phone = `\u2066${DEMO_SIGN_IN.display.replaceAll(" ", "\u00A0")}\u2069`;
+    const subtitle = { en: `This is a demo app: sign in with ${phone} and the code ${DEMO_SIGN_IN.code}.`, ar: `هذا تطبيق تجريبي: سجّل الدخول بالرقم ${phone} والرمز ${DEMO_SIGN_IN.code}.`, tr: `Bu bir demo uygulamasıdır: ${phone} numarası ve ${DEMO_SIGN_IN.code} koduyla giriş yapın.` };
+    return { ...own, sign_in: { ...own.sign_in!, subtitle } };
+  }
   if (id === SHOWROOM_DEMO) return MAJD_PROJECT.screens(platformUrl);
   if (isStoreTemplateDemo(id)) return signatureScreensOf(signatureDesign(id)!, platformUrl);
   const d = DEMO_SCREENS[id];
@@ -212,6 +220,7 @@ export const DEMO_TAB_BARS: Record<StudioDemoId, TabBarStyle> = {
   electronics: demoDesignBar("electronics"),
   // 278 Majd Motors' is its template Majd's floating capsule, the open tab in champagne (lib/studio/showroom-premium.ts).
   car_showroom: MAJD_PROJECT.tab_bar,
+  realty: NASMA_PROJECT.tab_bar,
 };
 
 /** 130 A demo's bar in one of its Signature looks (its look's premium bar); without a look, the demo's own (DEMO_TAB_BARS). */
