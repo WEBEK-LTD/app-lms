@@ -150,7 +150,7 @@ export function nakhlaModelHome(ctx: SectionContext): StudioPage {
           type: "row",
           gap: 4,
           cross: "start",
-          padding: { top: 14, end: 10, bottom: 0, start: 10 },
+          padding: { top: 2, end: 10, bottom: 0, start: 10 },
           children: [thing(ctx, "homework", "school-homework", 0), thing(ctx, "fees", "school-fees", 1), thing(ctx, "news", "school-news", 2)],
         },
         {

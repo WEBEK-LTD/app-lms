@@ -139,7 +139,7 @@ export function SchoolCard({ node, dark, brand, color, words, title, app }: { no
     const ink = color ?? c.ink;
     const kid = (on: boolean): CSSProperties => ({ height: 34, lineHeight: "34px", padding: "0 16px", borderRadius: 17, fontSize: 14, fontWeight: 700, background: on ? brand : undefined, color: on ? "#FFFFFF" : c.ink2 });
     return (
-      <div style={{ padding: 16 }}>
+      <div style={{ padding: 14 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", borderRadius: 24, padding: "5px 4px", background: mix(dark ? "#143F4A" : "#FFFFFF", ink, 0.06) }}>
             {[words.childOne, words.childTwo].map((label, i) => (
@@ -160,7 +160,7 @@ export function SchoolCard({ node, dark, brand, color, words, title, app }: { no
             <div style={{ fontSize: 13, color: c.ink2 }}>{words.minutes}</div>
           </div>
         </div>
-        <div style={{ marginTop: 14, height: 48, borderRadius: 16, background: brand, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 16, fontWeight: 700 }}>
+        <div style={{ marginTop: 12, height: 48, borderRadius: 16, background: brand, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 16, fontWeight: 700 }}>
           <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 22 }}>
             directions_bus
           </span>

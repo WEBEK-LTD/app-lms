@@ -724,7 +724,7 @@ class _Now extends ConsumerWidget {
     final className = day.student.className;
     return Padding(
       key: const ValueKey('studio-school-now'),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
@@ -810,7 +810,7 @@ class _Now extends ConsumerWidget {
             ],
           ),
           if (day.bus.isNotEmpty) ...[
-            const SizedBox(height: 14),
+            const SizedBox(height: 12),
             FilledButton.icon(
               key: const ValueKey('studio-school-follow-bus'),
               style: FilledButton.styleFrom(

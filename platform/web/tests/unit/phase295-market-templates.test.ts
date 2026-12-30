@@ -108,7 +108,7 @@ const LOOKS: Record<string, string> = {
   marketplace: "17eaaa14a6ec0a15",
   rides: "d95957b663030cca",
   taxi: "d64609ace1e3d51b",
-  school: "0eba1a5f42f9a63e",
+  school: "b11cae49e45e8307",
   instructors: "a546a07856d91d4c",
   travel: "3b17a60937ad4ba0",
   premium_academy: "4c8c5dc73fd819c5",
