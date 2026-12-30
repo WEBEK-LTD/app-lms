@@ -739,7 +739,7 @@ export const en = {
     whenTitle: "How long it takes",
     when: "We delete your account within {days} days of your request and email you when it's done. Until then you can cancel the request from your dashboard. Once deleted, it can't be brought back.",
     plans:
-      "Deleting your account ends your apps' plans. Plans that renew on their own by card or PayPal stop renewing as soon as you ask, so nothing more is charged. Payments already made are refunded only as the <refund>Refund policy</refund> says.",
+      "Deleting your account ends your apps' plans. Plans that renew on their own stop renewing as soon as you ask, so nothing more is charged. Payments already made are refunded only as the <refund>Refund policy</refund> says.",
     courierTitle: "Couriers on Yallapp Courier",
     courierIntro: "For couriers who sign in to the Yallapp Courier app with their mobile number or email.",
     courierApp:
@@ -788,7 +788,7 @@ export const en = {
     next2Title: "Design and try your app",
     next2Text: "Choose its kind and a design, and see it on your phone.",
     next3Title: "Choose a plan when you're ready",
-    next3Text: "By card, PayPal or with us on WhatsApp. We build your app and publish it in your name.",
+    next3Text: "Pay online or with us on WhatsApp. We build your app and publish it in your name.",
     forgotTitle: "Reset your password",
     forgotText: "Enter your account email and we’ll send you a link to choose a new password.",
     sendLink: "Send reset link",

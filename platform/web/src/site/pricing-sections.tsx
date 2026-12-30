@@ -17,6 +17,7 @@ import { isPeriodKey, periodUnit, type PeriodKey } from "@/lib/billing/periods";
 import { platformSetting } from "@/lib/settings/platform";
 import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
+import { sitePaypal, withPaypal } from "@/lib/site-payments";
 import { siteTrial, trialQuestion } from "@/lib/site-trial";
 import { getContact } from "@/lib/contact";
 import { WhatsAppLink } from "@/components/whatsapp-link";
@@ -722,10 +723,11 @@ const MONEY_QUESTIONS = [
  * 154 A few questions, answered with the page's own notes; lifetime's when a
  * plan is sold for life. 299.18 First how to pay, what happens when a plan
  * ends (it renews, or the app is paused) and how to cancel: nothing on the
- * page said it. 320 After paying, the free trial's, while there is one.
+ * page said it. 320 After paying, the free trial's, while there is one; and
+ * PayPal named only while plans can be paid with it.
  */
 export async function PricingFaq({ lang, w, params }: PageSectionProps) {
-  const { contact, extras, lifetime, trial } = await pricingData(lang, askedPeriod(params));
+  const [{ contact, extras, lifetime, trial }, paypal] = await Promise.all([pricingData(lang, askedPeriod(params)), sitePaypal()]);
   const m = messagesFor(lang).pricing;
   const pl = messagesFor(lang).plans;
   const lp = (path: string) => localePath(lang, path);
@@ -733,7 +735,7 @@ export async function PricingFaq({ lang, w, params }: PageSectionProps) {
   const refund = (chunk: string) => <Link href={lp("/refund")}>{chunk}</Link>;
   const money = MONEY_QUESTIONS.flatMap(({ id, field, question }) => {
     const answer = faqAnswer(lang, question);
-    return answer ? [{ id, q: w(field), a: <MarkdownBlocks blocks={parseMarkdown(answer)} lang={lang} /> }] : [];
+    return answer ? [{ id, q: w(field), a: <MarkdownBlocks blocks={parseMarkdown(withPaypal(lang, answer, paypal))} lang={lang} /> }] : [];
   });
   if (trial) {
     const answer = <MarkdownBlocks blocks={parseMarkdown(trialQuestion(lang, trial).a)} lang={lang} />;

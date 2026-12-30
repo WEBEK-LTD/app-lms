@@ -123,7 +123,7 @@ describe("281 the header and footer as documents", () => {
 describe("281 the pages with the header and footer", () => {
   // Each page's HTML with nothing published, as it was before part 2 (the same mocks and day); the home page's are part 1's.
   // 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
-  // 320 The home and FAQ pages again on 30 December 2026: React's ids after the free trial's place under the plans, and the refund's 3 days counted from the first charge.
+  // 320 The home and FAQ pages again on 30 December 2026: React's ids after the free trial's place under the plans, and the refund's 3 days counted from the first charge; the FAQ's then for how plans are paid, with PayPal not named while it's off.
   const BEFORE: Record<string, string> = {
     "home-en": "deafb069d4f519bca97d69332c6b4b2b47ae4f2afc1c253cf7c876c2169fa25a",
     "home-ar": "747f7d2bb5fbc8962b331165f183244aa213ccfc60c875ae2ab53fa50bf502d7",
@@ -131,9 +131,9 @@ describe("281 the pages with the header and footer", () => {
     "features-en": "6b61917b041e1dc019cc065de53fb4321e18db0f07f4579401905b6c57e8aeef",
     "features-ar": "0258e4fdaa2bc7005c817c4bcca98f19898729d8b2ca240809423bde8624cc5a",
     "features-tr": "20c561089dbb9262169e51f638b6034f837a7fda66a0bf2e420ab3e892a6a968",
-    "faq-en": "9e1b75be1e1909253f9d5c69ad89700f1aedcc4bb1cee57f36801740ff727967",
-    "faq-ar": "22e0acaa6e168c8063bacf89c156777a79a2aa8b256587ceb02e051ceedf05fa",
-    "faq-tr": "7285c9f235d839ef76053c9e5412cd02abf174e438b1aff9365839f35786eb0c",
+    "faq-en": "1faefa4acc03a627dfd87f7e1b2114948b4a0e8c8e2d73ee253d41aeba193da7",
+    "faq-ar": "ec4249e1348354d99457d996db6312eef71b31c89cdb22c2d1f8395dff15be8e",
+    "faq-tr": "52d264b04951fa84eff6bce773cdb522ec3c8d31b482836669e62240b75c7458",
     // The root's "page not found": the short footer.
     notFound: "10da23af745179e95ef0ab451ce5c65a2941aa885f3db774db3c2540005c8a05",
   };

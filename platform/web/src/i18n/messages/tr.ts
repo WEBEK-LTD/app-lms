@@ -716,7 +716,7 @@ export const tr: Messages = {
     whenTitle: "Ne kadar sürer",
     when: "Hesabınızı isteğinizden itibaren {days} gün içinde siler ve bittiğinde size e-posta göndeririz. O zamana kadar isteği panelinizden iptal edebilirsiniz. Silindikten sonra geri getirilemez.",
     plans:
-      "Hesabınızı silmek uygulamalarınızın paketlerini sona erdirir. Kartla veya PayPal ile kendiliğinden yenilenen paketler, istediğiniz anda yenilenmeyi bırakır; başka bir ücret alınmaz. Daha önce yapılan ödemeler yalnızca <refund>İade politikası</refund> kapsamında iade edilir.",
+      "Hesabınızı silmek uygulamalarınızın paketlerini sona erdirir. Kendiliğinden yenilenen paketler, istediğiniz anda yenilenmeyi bırakır; başka bir ücret alınmaz. Daha önce yapılan ödemeler yalnızca <refund>İade politikası</refund> kapsamında iade edilir.",
     courierTitle: "Yallapp Courier'daki kuryeler",
     courierIntro: "Yallapp Courier uygulamasına cep telefonu numarası veya e-postayla giriş yapan kuryeler için.",
     courierApp:
@@ -765,7 +765,7 @@ export const tr: Messages = {
     next2Title: "Uygulamanızı tasarlayıp deneyin",
     next2Text: "Türünü ve tasarımını seçin, telefonunuzda görün.",
     next3Title: "Hazır olduğunuzda paketinizi seçin",
-    next3Text: "Kartla, PayPal ile ya da WhatsApp'tan bizimle. Uygulamanızı derler, sizin adınızla yayınlarız.",
+    next3Text: "Online ya da WhatsApp'tan bizimle ödeyin. Uygulamanızı derler, sizin adınızla yayınlarız.",
     forgotTitle: "Şifrenizi sıfırlayın",
     forgotText: "Hesabınızın e-posta adresini girin; yeni bir şifre belirlemeniz için size bir bağlantı gönderelim.",
     sendLink: "Sıfırlama bağlantısı gönder",

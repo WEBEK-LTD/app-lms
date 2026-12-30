@@ -85,6 +85,7 @@ const PAGES: Record<string, (lang: L) => Promise<ReactNode>> = {
  * purpose: print the new ones then.
  * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
  * 320 Black Friday's again on 30 December 2026: only React's ids, after the free trial's place under the plans.
+ * 320 And the docs' list, whose line about the plans' guide says how to pay without naming PayPal: its only change.
  * 295.7 And for every template on Studio Market: the car showroom's page (its five templates), the docs' list and Studio's guide (any of Studio's templates, 21 demos), and in Arabic and Turkish the templates themselves (a name with Arabic words is written right to left, and the home is called by its name). 295.8 And for Studio's words about its demos' looks: some have more than two.
  * 295.11 And a template's own page: each card of what it includes has a class of its own (`mk-incl-item`), its only change.
  * 307 And the docs' list, whose words about languages name the nine more: its only change.
@@ -102,7 +103,7 @@ const BEFORE: Record<string, Record<L, string>> = {
   "template:quiet-market": { en: "c4e5ddab6b207bd1f3d30c2d5a977a65d4d7e63fa91e2e19b8f87f3faa4abdbd", ar: "b2b1f9307d6b6dcfdbed586ad6ef155c8677c956186c0d2e081c4eba4c398496", tr: "19159df87a6902aa3ea85f9ea719d23a383716a7c525fedfb6f38539eb201480" },
   "story:school": { en: "585974ecfcabe82a705040bb7f03bf218fc8ca0c8087581364090a4bffbf61bb", ar: "f7465a74ae57273c54e0c060c34aee2b100856f2898ff11fb8d5e20fafa0d197", tr: "2cdd7a54e4974df6f4f0e1b2528d606142b6f5d8090b8fd79353b6f84446a7e5" },
   "story:car-showroom": { en: "e6da0f27c44d84f0aefa85d6c4d059035b4677ef2fc07686843c700e04d9969e", ar: "ec4ea33aa91556e627dcab402a28533eb0af8a2d81f6cad93704198246ce7cd8", tr: "98d15686babd0a2fbccc46281d869a93882b2428ae087813cbae5b636099b8e2" },
-  "docs": { en: "594df843229ab343b1f4d67bd7042765664bc915df32d0407ef769107f60daea", ar: "b7eb76affdfa1ed29dd4fad462c8d09d6f238ca0b2fe6750c8892710f65e840f", tr: "4e25a12fed5a9abb1005db426a1167897723f9ff5cc3893ee72f34f494a9a396" },
+  "docs": { en: "3cf97c3f58384b880b0c63700bc33efa8cf8b0f841dc18378a5f9084ea943320", ar: "76756aa11b4b41b87215bdbd7571a60f2136600e1a1655a38e6edcd98a53eaf0", tr: "024a8c0ea548d21f20623693b5b61ee84654f6444242cdf6463b8c7725e4cbf5" },
   "doc:getting-started": { en: "07a58627133527acf01a7e9e05c9d693e92dba30959b3f38af6c304b5cb42f4d", ar: "34146ed4bfc518c597283989e964c8f9fd7b9899522305ca287f33f667982a00", tr: "8174e2547400de796cac78deb6e3442b6e1e093e7603e8c16dbc4c6f32dd2bf1" },
   "doc:create-account": { en: "b4fcbc607b518a60152807ce4fc67a0fd421dd55b891865d11e55c16a0645e7b", ar: "7323c2230a441fb87e08b2cf41359eb59cd903a997dbc6e26dbe067aaa2d0c39", tr: "725729b13485b1dc56cc830cc64d42e78398da7aaab4dfe15378616ba53a3f50" },
   "doc:yallapp-business": { en: "4741f246245ca0d332554c1724438f96dbc5ae486dede3ec889cf73cbab7f604", ar: "32d2eb5e91d80af065864264d66f050270220ef28360fd2f97e8b214d22b4e73", tr: "77d99732afd8ede8d37fadf35c8c6b183e83a8a397b85289e49d95ba4f264c87" },

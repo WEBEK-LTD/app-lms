@@ -1881,7 +1881,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Nasıl öderim?",
-          a: "Fiyat gösterildiğinde panelinizden: ABD doları olarak Stripe üzerinden kartla veya PayPal ile. Ödemeyi WhatsApp'tan ekibimizle de ayarlayabilirsiniz. Paketiniz, ödeme onaylanır onaylanmaz başlar; hesabınız ise kaydolduğunuz günden beri açıktır.",
+          a: "Fiyat gösterildiğinde panelinizden: ABD doları olarak Stripe üzerinden kartla. Ödemeyi WhatsApp'tan ekibimizle de ayarlayabilirsiniz. Paketiniz, ödeme onaylanır onaylanmaz başlar; hesabınız ise kaydolduğunuz günden beri açıktır.",
         },
         {
           q: "Kime öderim?",
@@ -1905,7 +1905,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Paketim bittiğinde ne olur?",
-          a: "Kartla ya da PayPal ile aylık veya yıllık ödenen bir paket, siz panelinizden aboneliği iptal edene kadar her dönem kendiliğinden yenilenir; iptal ettiğinizde ödediğiniz sürenin sonuna kadar devam eder. Diğer paketleri panelinizden yenileyin: her ödeme süresini mevcut paketinizin sonuna ekler; böylece hiçbir gün kaybolmaz. Paket yenilenmezse uygulamanız duraklatılır: açanlar uygulamanın duraklatıldığını ve size nasıl ulaşacaklarını görür, yeni derlemeler de durur. Yenilediğinizde geri gelir.",
+          a: "Kartla ödenen bir paket, siz panelinizden aboneliği iptal edene kadar her dönem kendiliğinden yenilenir; iptal ettiğinizde ödediğiniz sürenin sonuna kadar devam eder. Diğer paketleri panelinizden yenileyin: her ödeme süresini mevcut paketinizin sonuna ekler; böylece hiçbir gün kaybolmaz. Paket yenilenmezse uygulamanız duraklatılır: açanlar uygulamanın duraklatıldığını ve size nasıl ulaşacaklarını görür, yeni derlemeler de durur. Yenilediğinizde geri gelir.",
         },
         {
           q: "Yallapp'ten ayrılırsam uygulamam bende kalır mı?",

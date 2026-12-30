@@ -8,11 +8,10 @@ import { offerFor } from "./billing/prices";
 import { getStore } from "./data";
 import type { DataStore } from "./data/store";
 import type { PlanTrialSetting } from "./data/types";
-import { paymentApiUrls } from "./env";
 import { faqFor } from "./marketing-lang";
 import { FAQ } from "./marketing";
 import { planPeriodOr, planPriceOf, PLANS, type Plan, type PlanInfo, type PriceView } from "./plans";
-import { platformSetting, yallappBilling } from "./settings/platform";
+import { visitorsPayWith } from "./site-payments";
 import { featureOn, getSwitches } from "./switches";
 
 /**
@@ -25,18 +24,11 @@ export interface SiteTrial extends PlanTrialSetting {
   withoutCard: Plan[];
 }
 
-/** Whether a visitor's plan can be paid through Yallapp's Stripe account: turned on, with its keys, and not test keys (those take only the team's testers, `yallappPlanAccounts`), except with the tests' stand-in. */
-async function paidByStripe(store: DataStore): Promise<boolean> {
-  const [billing, stripe] = await Promise.all([yallappBilling(store), platformSetting(store, "stripe")]);
-  if (!stripe || !billing.methods?.includes("stripe")) return false;
-  return !stripe.value.sandbox || Boolean(paymentApiUrls().stripe);
-}
-
 /** The trial the website shows, or null when it says nothing of one: 0 days, no Stripe, or a database that can't be read (a build). */
 export async function siteTrialOf(store: DataStore): Promise<SiteTrial | null> {
   try {
     const trial = await planTrial(store);
-    if (trial.days <= 0 || !(await paidByStripe(store))) return null;
+    if (trial.days <= 0 || !(await visitorsPayWith(store, "stripe"))) return null;
     const switches = await getSwitches(store);
     return { ...trial, withoutCard: PLANS.filter((id) => !featureOn(switches, "plan_card_payments", id)) };
   } catch {
@@ -134,5 +126,5 @@ export function withTrial(key: string, lang: Lang, fields: Record<string, string
   return fields;
 }
 
-/** Whether the trial adds anything to a page's texts. */
-export const saysTrial = (key: string): boolean => key === "faq" || key === PLANS_GUIDE;
+/** Whether a page explains how plans are paid: the texts that follow the trial, and PayPal (lib/site-payments.ts). */
+export const saysPaying = (key: string): boolean => key === "faq" || key === PLANS_GUIDE;

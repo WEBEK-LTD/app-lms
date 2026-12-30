@@ -2,14 +2,15 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import { E2E } from "../../playwright.config";
-import { startYallappStripe } from "./fake-yallapp-billing";
+import { startYallappPaypal, startYallappStripe } from "./fake-yallapp-billing";
 
 /**
  * 320 The website says the free trial of an account's first plan once
  * clients pay by card through Yallapp's Stripe account (a fake): on each
  * plan's card, on its button, under the plans and in the questions, in
  * English, Arabic and Turkish; not for the plans for life, and nothing of it
- * once the team turns Stripe off. The terms and the refund policy describe
+ * once the team turns Stripe off. PayPal is named beside the card only while
+ * plans can be paid with it. The terms and the refund policy describe
  * it always. Prices the test types: none of them is Yallapp's.
  */
 test.describe.configure({ mode: "serial" });
@@ -109,6 +110,56 @@ test("the home page's cards say it too, and the plans for life don't", async ({ 
   await expect(life.locator('#regular [data-plan="growth"]')).toContainText("$299");
   await expect(life.locator("[data-plan-trial], [data-trial-note]")).toHaveCount(0);
   await life.close();
+});
+
+test("the questions name PayPal only while plans can be paid with it", async ({ browser }) => {
+  const paypal = await startYallappPaypal(E2E.paypalPort, "8PT597110X687430LKGECATB");
+  /** The first two answers, how to pay and what happens at the plan's end, in each language: whether they name PayPal. */
+  const named = async (on: boolean) => {
+    for (const address of ["/pricing", "/ar/pricing", "/tr/pricing"]) {
+      const page = await pricing(browser, address);
+      const pay = page.locator('[data-pricing-faq] [data-faq="pay"]');
+      await expect(pay.locator("p").first(), address).toBeVisible();
+      await expect(pay, address).toContainText("Stripe");
+      await expect(pay, address).toContainText("WhatsApp");
+      for (const answer of [pay, page.locator('[data-pricing-faq] [data-faq="ends"]')]) {
+        if (on) await expect(answer, address).toContainText("PayPal");
+        else await expect(answer, address).not.toContainText("PayPal");
+      }
+      if (SHOTS) {
+        mkdirSync(SHOTS, { recursive: true });
+        await seen(page);
+        await page.locator('[data-faq="ends"] summary').click();
+        await part(page, "[data-pricing-faq]", `faq${address.replaceAll("/", "-")}-${on ? "paypal" : "card"}`);
+      }
+      await page.close();
+    }
+  };
+  try {
+    await named(false);
+    await admin.goto("/admin/settings/payments");
+    const account = admin.getByRole("region", { name: "Yallapp's PayPal account" });
+    await account.getByLabel("Client ID").fill("AYallappTrialWebsiteClientId-0123456789");
+    await account.getByLabel("Secret", { exact: true }).fill("EYallappTrialWebsiteSecret-0123456789");
+    await account.getByLabel("Webhook ID").fill("8PT597110X687430LKGECATB");
+    await account.getByRole("button", { name: "Save keys" }).click();
+    await expect(account.getByText("PayPal account saved.")).toBeVisible();
+    // Its keys alone don't put it on the website.
+    await named(false);
+    const billing = admin.getByRole("region", { name: "Yallapp's plan payments" });
+    await billing.getByLabel(/^PayPal, in US dollars/).check();
+    await billing.getByRole("button", { name: "Save plan payments" }).click();
+    await expect(billing.getByText("Plans are paid through Yallapp's Stripe and PayPal accounts.")).toBeVisible();
+    await named(true);
+    await billing.getByLabel(/^PayPal, in US dollars/).uncheck();
+    await billing.getByRole("button", { name: "Save plan payments" }).click();
+    await expect(billing.getByText("Plans are paid through Yallapp's Stripe account.")).toBeVisible();
+    await account.getByRole("button", { name: "Remove keys" }).click();
+    await expect(account.getByText("Now: not set.")).toBeVisible();
+    await named(false);
+  } finally {
+    await paypal.close();
+  }
 });
 
 test("the terms and the refund policy describe it, in every language", async ({ page }) => {

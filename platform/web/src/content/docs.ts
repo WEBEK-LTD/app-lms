@@ -3412,7 +3412,7 @@ The app takes one-off donations. Monthly donations need a card saved for a subsc
     slug: "plans-and-billing",
     section: "Account and billing",
     title: "Plans, billing and coupons",
-    description: "The Starter, Growth, Pro and Business plans, changing plans, paying by card or PayPal, coupons, renewals and refunds.",
+    description: "The Starter, Growth, Pro and Business plans, changing plans, how to pay, coupons, renewals and refunds.",
     steps: false,
     body: `Each app has its own plan. Every plan includes your Android app, push notifications, your own branding and the documentation.
 
@@ -3441,9 +3441,9 @@ On **License & plugin** (called **Plan** for apps without a WordPress site), cho
 
 We email you, and show a notice on your dashboard, 7 days and 1 day before an app's plan ends and on the day it ends, with a link to renew by card. When an app nears or reaches its app users limit, you hear from us too.
 
-## Paying by card or PayPal
+## How to pay
 
-You pay on your app's **License & plugin** page (or **Plan**), for its first period and to renew. Choose the period and how to pay: by card through Stripe or with PayPal, in US dollars. Then press your plan: its button opens the provider's secure page, where you pay. You get an email when the payment is confirmed, and a receipt for each payment under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
+You pay on your app's **License & plugin** page (or **Plan**), for its first period and to renew. Choose the period, then press your plan: its button opens Stripe's secure page, where you pay by card in US dollars. You get an email when the payment is confirmed, and a receipt for each payment under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
 
 Prices are in US dollars. To see an approximate price in another currency at today's rate, choose it on the pricing page or in your dashboard: the charge is still in US dollars, and Stripe can show the amount in your currency at checkout. The receipt shows the amount charged.
 
@@ -3453,11 +3453,11 @@ Have a coupon code? Open **Have a coupon code?** under the plans, enter it and s
 
 ## Renewals
 
-A plan paid by card renews on its own at the end of each period (1, 6, 12, 24 or 36 months) until you cancel it. With PayPal, monthly and yearly plans renew on their own; other periods are paid once. A lifetime plan is paid once and doesn't renew. At the top of **License & plugin** (or **Plan**), you see when your plan renews and for how much, with **Cancel subscription** and, for a card, **Change the card**. The add-ons that renew are further down the page, under **Renewing on their own**. A plan or add-on of 12, 24 or 36 months: we email you 7 days before it renews. We do the same before the first renewal at the full price after a coupon. If a renewal doesn't go through, we email you a link to pay it.
+A plan paid by card renews on its own at the end of each period (1, 6, 12, 24 or 36 months) until you cancel it. A lifetime plan is paid once and doesn't renew. At the top of **License & plugin** (or **Plan**), you see when your plan renews and for how much, with **Cancel subscription** and, for a card, **Change the card**. The add-ons that renew are further down the page, under **Renewing on their own**. A plan or add-on of 12, 24 or 36 months: we email you 7 days before it renews. We do the same before the first renewal at the full price after a coupon. If a renewal doesn't go through, we email you a link to pay it.
 
 ## Cancelling
 
-Press **Cancel subscription** at the top of **License & plugin** (or **Plan**). Nothing more is charged, and the plan runs to the end of what you paid for. If you change your mind before that day, press **Bring the subscription back**: nothing is charged then, and the plan renews as before. PayPal doesn't reopen a cancelled subscription: press **Subscribe again** instead, and the new period starts when the current one ends.
+Press **Cancel subscription** at the top of **License & plugin** (or **Plan**). Nothing more is charged, and the plan runs to the end of what you paid for. If you change your mind before that day, press **Bring the subscription back**: nothing is charged then, and the plan renews as before. If that button isn't there, press **Subscribe again** instead: the new period starts when the current one ends.
 
 ## Paying early
 
@@ -3639,7 +3639,7 @@ Only the owner can delete an app. Open the app in the dashboard, go to **App set
 
 - The app stops at once for the people who use it: its content, sign-in and notifications stop, and the Yallapp plugin on a WordPress site loses its license.
 - Its settings, pages, content, customers with their orders, bookings and messages, its Media files, builds and statistics are deleted.
-- Its plan ends with it: if it renews on its own by card or PayPal, it stops renewing (with its add-ons), and nothing more is charged. Payments already made are refunded only as the [Refund policy](/refund) says, and we keep their records for billing.
+- Its plan ends with it: if it renews on its own, it stops renewing (with its add-ons), and nothing more is charged. Payments already made are refunded only as the [Refund policy](/refund) says, and we keep their records for billing.
 - Its listings on Google Play, the App Store and the other stores stay, under your own developer accounts: remove or unpublish them there.
 
 If you'll ever update the app on Google Play again, ask us for the Android upload key on **Builds & downloads** first, and download it once it's approved (see [Builds and downloads](/docs/builds)). Changed your mind? Write to us within 7 days and we can restore the app as it was. After that, it's gone for good with its files.
@@ -3648,7 +3648,7 @@ If you'll ever update the app on Google Play again, ask us for the Android uploa
 
 **Delete your Yallapp account**, on **Your account**, deletes your account with all its apps and their data. Type your email address and your password, say why you're leaving if you like, and select **Delete my account**. Every phone signed in to Yallapp Business with your account is signed out at once.
 
-Plans and add-ons that renew on their own by card or PayPal stop renewing as soon as you ask, so nothing more is charged. Your account is deleted 7 days after you ask, and we email you when it's done. Until then, **Cancel the request** on the same page keeps it as it is (renew your plans on **License & plugin** when they end, as they no longer renew on their own). Your team loses access. Your apps stay in the stores until you remove them there, and we keep only the billing records the law requires and a record of your request.
+Plans and add-ons that renew on their own stop renewing as soon as you ask, so nothing more is charged. Your account is deleted 7 days after you ask, and we email you when it's done. Until then, **Cancel the request** on the same page keeps it as it is (renew your plans on **License & plugin** when they end, as they no longer renew on their own). Your team loses access. Your apps stay in the stores until you remove them there, and we keep only the billing records the law requires and a record of your request.
 
 Only the owner can delete the account. Someone on your team asks you to remove them from the team; to delete their own sign-in as well, they follow [Delete your account](/delete-account).
 `,

@@ -162,7 +162,7 @@ export const MARKETING_WIDGETS: readonly WidgetInfo[] = [
       line("qFees", "Question about fees", 200),
       line("qUsers", "Question about app users", 200),
     ],
-    "The answers about paying, the plan's end and cancelling are the FAQ page's built-in ones, the others the page's own notes; lifetime's comes from Admin › Plans and shows only when a plan is sold for life. The free trial's question shows only while Admin › Plans gives one and plans are paid by card through Stripe. The WhatsApp number comes from Admin › Settings.",
+    "The answers about paying, the plan's end and cancelling are the FAQ page's built-in ones, the others the page's own notes; lifetime's comes from Admin › Plans and shows only when a plan is sold for life. The free trial's question shows only while Admin › Plans gives one and plans are paid by card through Stripe, and PayPal is named only while plans can be paid with it. The WhatsApp number comes from Admin › Settings.",
   ),
   section("pricing", "pricingContact", "Closing band", "forum", [line("title", "Title"), text("text", "Text", 300)], "The WhatsApp number comes from Admin › Settings.", { fromContent: true }),
 

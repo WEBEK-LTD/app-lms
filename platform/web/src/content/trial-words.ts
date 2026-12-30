@@ -52,7 +52,7 @@ export const TRIAL_WORDS: Record<Lang, TrialWords> = {
       "The first time your account pays for a plan, it starts with {days} free. You enter your card on Stripe's secure page, nothing is charged that day, and your plan starts at once. When the trial ends, the price of the period you chose is charged, and the plan renews on its own from then on. Cancel in your dashboard before the trial ends and you pay nothing.",
     answerStores:
       "During the trial you design, build and try your app on your phone. Publishing to the stores, downloading the release files and the license codes your plan includes open with the first charge: wait for it, or start the plan at once from your dashboard.",
-    answerOnce: "The trial is once per account, for a plan paid by card for a month, 6 months, a year, 2 years or 3 years. A lifetime plan, PayPal, add-ons and a payment arranged with our team have no trial.",
+    answerOnce: "The trial is once per account, for a plan paid by card for a month, 6 months, a year, 2 years or 3 years. A lifetime plan, add-ons and any other way to pay, such as a payment arranged with our team, have no trial.",
     guideTitle: "The free trial",
     guide: `The first time your account pays for a plan by card through Stripe, the plan starts with {days} free. It's the same on the app's plans and on Studio's, for every period that renews: 1, 6, 12, 24 or 36 months.
 
@@ -62,7 +62,7 @@ export const TRIAL_WORDS: Record<Lang, TrialWords> = {
 - With a coupon, the lowered price is the one charged when the trial ends.`,
     guideStores:
       "During the trial you can design, build and try your app on a phone. Publishing to the stores (Google Play, the App Store and TestFlight), downloading the release files, and the license codes and downloads your plan includes open with the first charge. You can also start the plan at once from your dashboard instead of waiting.",
-    guideOnce: "The trial is once per account: another app, an upgrade or a second try starts without one. A lifetime plan, PayPal, a payment arranged with our team, add-ons and storage packs have no trial.",
+    guideOnce: "The trial is once per account: another app, an upgrade or a second try starts without one. A lifetime plan, add-ons, storage packs and any other way to pay, such as a payment arranged with our team, have no trial.",
   },
   ar: {
     days: "{count, plural, =1{يوم واحد} =2{يومين} few{{count} أيام} other{{count} يومًا}}",
@@ -77,7 +77,7 @@ export const TRIAL_WORDS: Record<Lang, TrialWords> = {
       "حين يدفع حسابك مقابل باقة لأول مرة، تبدأ الباقة بـ {days} مجانًا. تُدخل بيانات بطاقتك في صفحة Stripe الآمنة، ولا يُخصم أي مبلغ في ذلك اليوم، وتبدأ باقتك فورًا. وعند انتهاء الفترة التجريبية يُخصم سعر المدة التي اخترتها، ثم تتجدد الباقة تلقائيًا بعد ذلك. وإن ألغيت من لوحة التحكم قبل انتهائها فلن تدفع شيئًا.",
     answerStores:
       "خلال الفترة التجريبية تصمّم تطبيقك وتبنيه وتجرّبه على هاتفك. أما النشر في المتاجر وتنزيل ملفات الإصدار ورموز التراخيص التي تتضمنها باقتك فتُتاح بعد تحصيل أول دفعة: انتظرها، أو ابدأ الباقة فورًا من لوحة التحكم.",
-    answerOnce: "والفترة التجريبية مرة واحدة لكل حساب، لباقة تُدفع بالبطاقة لمدة شهر أو 6 أشهر أو سنة أو سنتين أو 3 سنوات. ولا تشمل الباقة مدى الحياة، ولا الدفع عبر PayPal، ولا الإضافات، ولا الدفع بالترتيب مع فريقنا.",
+    answerOnce: "والفترة التجريبية مرة واحدة لكل حساب، لباقة تُدفع بالبطاقة لمدة شهر أو 6 أشهر أو سنة أو سنتين أو 3 سنوات. ولا تشمل الباقة مدى الحياة، ولا الإضافات، ولا أي طريقة أخرى للدفع، كالدفع بالترتيب مع فريقنا.",
     guideTitle: "الفترة التجريبية المجانية",
     guide: `حين يدفع حسابك بالبطاقة عبر Stripe مقابل باقة لأول مرة، تبدأ الباقة بـ {days} مجانًا. وينطبق ذلك على باقات التطبيق وباقات Studio على السواء، ولكل مدة تتجدد: 1 أو 6 أو 12 أو 24 أو 36 شهرًا.
 
@@ -87,7 +87,7 @@ export const TRIAL_WORDS: Record<Lang, TrialWords> = {
 - ومع القسيمة، يُخصم السعر المخفّض عند انتهاء الفترة التجريبية.`,
     guideStores:
       "خلال الفترة التجريبية يمكنك تصميم تطبيقك وبناؤه وتجربته على هاتف. أما النشر في المتاجر (Google Play وApp Store وTestFlight) وتنزيل ملفات الإصدار ورموز التراخيص والتنزيلات التي تتضمنها باقتك فتُتاح بعد تحصيل أول دفعة. ويمكنك أيضًا بدء الباقة فورًا من لوحة التحكم بدل الانتظار.",
-    guideOnce: "والفترة التجريبية مرة واحدة لكل حساب: فأي تطبيق آخر أو ترقية أو محاولة ثانية تبدأ من دونها. ولا فترة تجريبية للباقة مدى الحياة، ولا للدفع عبر PayPal أو بالترتيب مع فريقنا، ولا للإضافات وحزم التخزين.",
+    guideOnce: "والفترة التجريبية مرة واحدة لكل حساب: فأي تطبيق آخر أو ترقية أو محاولة ثانية تبدأ من دونها. ولا فترة تجريبية للباقة مدى الحياة، ولا للإضافات وحزم التخزين، ولا لأي طريقة أخرى للدفع، كالدفع بالترتيب مع فريقنا.",
   },
   tr: {
     days: "{count} gün",
@@ -102,7 +102,7 @@ export const TRIAL_WORDS: Record<Lang, TrialWords> = {
       "Hesabınız bir paket için ilk kez ödeme yaptığında ilk {days} ücretsizdir. Kartınızı Stripe'ın güvenli sayfasında girersiniz, o gün hiçbir ücret alınmaz ve paketiniz hemen başlar. Deneme bittiğinde seçtiğiniz dönemin ücreti alınır ve paket bundan sonra kendiliğinden yenilenir. Deneme bitmeden panelinizden iptal ederseniz hiçbir şey ödemezsiniz.",
     answerStores:
       "Deneme süresince uygulamanızı tasarlar, derler ve telefonunuzda denersiniz. Mağazalarda yayınlama, sürüm dosyalarını indirme ve paketinizin içerdiği lisans kodları ilk tahsilatla açılır: bunu bekleyin ya da paketi panelinizden hemen başlatın.",
-    answerOnce: "Deneme her hesap için bir kezdir ve kartla ödenen 1 aylık, 6 aylık, 1 yıllık, 2 yıllık ve 3 yıllık paketlerde geçerlidir. Ömür boyu pakette, PayPal ile ödemede, eklentilerde ve ekibimizle kararlaştırılan ödemelerde deneme yoktur.",
+    answerOnce: "Deneme her hesap için bir kezdir ve kartla ödenen 1 aylık, 6 aylık, 1 yıllık, 2 yıllık ve 3 yıllık paketlerde geçerlidir. Ömür boyu pakette, eklentilerde ve ekibimizle kararlaştırılan ödeme gibi diğer ödeme yollarında deneme yoktur.",
     guideTitle: "Ücretsiz deneme",
     guide: `Hesabınız bir paket için Stripe üzerinden kartla ilk kez ödeme yaptığında ilk {days} ücretsizdir. Bu, hem uygulamanın hem Studio'nun paketlerinde ve yenilenen her dönemde aynıdır: 1, 6, 12, 24 veya 36 ay.
 
@@ -112,6 +112,6 @@ export const TRIAL_WORDS: Record<Lang, TrialWords> = {
 - Kuponla, deneme bittiğinde indirimli fiyat alınır.`,
     guideStores:
       "Deneme süresince uygulamanızı tasarlayabilir, derleyebilir ve bir telefonda deneyebilirsiniz. Mağazalarda yayınlama (Google Play, App Store ve TestFlight), sürüm dosyalarını indirme ve paketinizin içerdiği lisans kodları ile indirmeler ilk tahsilatla açılır. Beklemek yerine paketi panelinizden hemen de başlatabilirsiniz.",
-    guideOnce: "Deneme her hesap için bir kezdir: başka bir uygulama, bir yükseltme veya ikinci bir deneme onsuz başlar. Ömür boyu pakette, PayPal ile ödemede, ekibimizle kararlaştırılan ödemelerde, eklentilerde ve depolama paketlerinde deneme yoktur.",
+    guideOnce: "Deneme her hesap için bir kezdir: başka bir uygulama, bir yükseltme veya ikinci bir deneme onsuz başlar. Ömür boyu pakette, eklentilerde, depolama paketlerinde ve ekibimizle kararlaştırılan ödeme gibi diğer ödeme yollarında deneme yoktur.",
   },
 };
