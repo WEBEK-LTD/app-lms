@@ -1,5 +1,5 @@
 import type { DataStore } from "../data/store";
-import type { App, Client, PlanPayment, PlanTrialSetting } from "../data/types";
+import type { App, Client, License, PlanPayment, PlanTrialSetting } from "../data/types";
 import type { PaymentAccount } from "../payments/provider";
 import { daysUntil } from "../license/status";
 import { platformSetting } from "../settings/platform";
@@ -96,6 +96,16 @@ export async function appTrial(store: DataStore, app: { id: string | null; clien
   if (!time || plans.some((p) => !p.trialDays)) return null;
   const license = await store.getLicenseForApp(app.clientId, app.id);
   return license && license.expiresAt.getTime() > time.until.getTime() ? null : { payment, ...time };
+}
+
+/**
+ * Whether the app stopped because its free trial is over and nothing was ever
+ * paid for it: the trial is its only paid plan payment and its license has
+ * ended. False for any other plan that ended, one our team gave after the
+ * trial included, so what the app says ("choose a plan") fits only this one.
+ */
+export async function trialOver(store: DataStore, app: { id: string | null; clientId: string }, license: Pick<License, "expiresAt"> | null, now: Date): Promise<boolean> {
+  return license !== null && license.expiresAt.getTime() <= now.getTime() && (await appTrial(store, app)) !== null;
 }
 
 /** The whole days left of a trial: 0 on the day it ends. */

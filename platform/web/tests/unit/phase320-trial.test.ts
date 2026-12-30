@@ -12,12 +12,13 @@ import {
   remindTrialsEnding,
   renewAgain,
   startPlanNow,
+  stopClientRenewals,
   stopLeftRenewals,
   stopRenewals,
   stripeInvoiceFailed,
   stripeInvoicePaid,
 } from "@/lib/billing/subscriptions";
-import { appTrial, licenseForCoupon, planTrial, trialFor, trialHolds } from "@/lib/billing/trial";
+import { appTrial, licenseForCoupon, planTrial, trialFor, trialHolds, trialOver } from "@/lib/billing/trial";
 import { MemoryStore } from "@/lib/data/memory";
 import type { Coupon, PlanPayment } from "@/lib/data/types";
 import { confirmCheckout } from "@/lib/payments/provider";
@@ -332,6 +333,21 @@ describe("320 cancelled, declined or started sooner", () => {
     expect(await renewAgain(stopDeps(t.store, t.stripe.fetcher, days(8)), await kept(t))).toBe("over");
   });
 
+  it("an account suspended or deleted during the trial is never charged: asked before its end, or in the hour before Stripe charges", async () => {
+    for (const why of ["suspended", "deleted"] as const) {
+      const t = await trialing();
+      expect((await stopClientRenewals(stopDeps(t.store, t.stripe.fetcher, days(2)), t.client.id, why)).failed).toEqual([]);
+      expect(t.stripe.stops()).toEqual(["POST sub_1"]);
+      expect(await renewalsOf(t.store, t.client.id)).toEqual([]);
+    }
+    // The trial is over, and Stripe has named the first period without charging it yet: asked to stop at its end it would still be charged.
+    const late = await trialing();
+    late.stripe.chargeTrial("in_draft", "sub_1", { status: "draft", amount_paid: 0 });
+    expect((await stopClientRenewals(stopDeps(late.store, late.stripe.fetcher, new Date(TRIAL_ENDS.getTime() + 20 * 60_000)), late.client.id, "suspended")).failed).toEqual([]);
+    expect(late.stripe.stops().at(-1)).toBe("DELETE sub_1");
+    expect(late.stripe.subscriptions.get("sub_1")).toMatchObject({ status: "canceled" });
+  });
+
   it("a declined first charge: the failed renewal's email and page, and the plan goes on once it's paid", async () => {
     const t = await trialing();
     t.stripe.chargeTrial("in_charge", "sub_1", { status: "open" });
@@ -448,6 +464,24 @@ describe("320 another plan during the trial", () => {
     expect((await licenseOf(t.store, t.client.id))?.expiresAt).toEqual(endOfDay("2026-11-19"));
     expect(t.stripe.stops()).toEqual(["POST sub_1"]);
     expect(await trialHolds(t.store, t.app)).toBe(false);
+  });
+
+  it("over and never paid is told from any other plan that ended", async () => {
+    const over = async (t: Trialing, now: Date) => trialOver(t.store, t.app, await licenseOf(t.store, t.client.id), now);
+    const t = await trialing();
+    const end = (await licenseOf(t.store, t.client.id))!.expiresAt;
+    expect([await over(t, days(6)), await over(t, new Date(end.getTime() - 1)), await over(t, end)]).toEqual([false, false, true]);
+    expect(await trialOver(t.store, t.app, null, days(60))).toBe(false);
+    // Paid once, and ended since: a plan that ended, as any.
+    t.stripe.chargeTrial();
+    expect(await stripeInvoicePaid(renewalDeps(t.store, STRIPE, t.stripe.fetcher, { now: days(7) }), "in_charge")).toBe("renewed");
+    expect(await over(t, days(90))).toBe(false);
+    // Nor one our team gave after the trial, or an account that never had one.
+    const given = await trialing();
+    await activateClient(given.store, { clientId: given.client.id, appId: given.app.id, plan: "growth", activeUntil: days(30), paymentNote: "" }, KEY, NOW);
+    expect(await over(given, days(40))).toBe(false);
+    const plain = await setupClient({ activeUntil: days(3) });
+    expect(await trialOver(plain.store, { id: null, clientId: plain.client.id }, await licenseOf(plain.store, plain.client.id), days(40))).toBe(false);
   });
 
   it("a plan our team gives for longer ends the hold", async () => {
