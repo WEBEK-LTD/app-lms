@@ -1,5 +1,5 @@
 import type { ClientRow, DataStore } from "../data/store";
-import type { Client } from "../data/types";
+import type { Client, PlanPayment } from "../data/types";
 import { contractSyncDebounceMinutes } from "../env";
 import { clearPlatformSettingsCache, platformSetting } from "../settings/platform";
 import { cancelContract, changeContract, CONTRACT_REFUSALS, createContract, ensureDefaultTemplates, newestTemplates, partyReady, sendContract, yallappParty, type ContractDeps } from "./service";
@@ -226,6 +226,21 @@ export async function contractTick(store: DataStore, client: Client): Promise<bo
   const paid = await store.listPlanPayments({ clientId: client.id, status: "paid", deleted: "with", limit: 1000 });
   if (paid.some((p) => (p.purpose ?? "plan") === "plan" && !p.agencyId)) return null;
   return client.contractChoice !== "not_needed";
+}
+
+/**
+ * 317.13 An account the team marked "Not needed" that pays for its first
+ * plan: it's a customer now, so theirs goes like everyone's. One that had
+ * paid before it was marked stays as the team left it, and a coupon that
+ * makes the plan free isn't a payment.
+ */
+export async function neededOncePaid(store: DataStore, clientId: string, payment: Pick<PlanPayment, "id" | "amountCents">, now: Date): Promise<boolean> {
+  const client = await store.getClientById(clientId);
+  if (client?.contractChoice !== "not_needed" || payment.amountCents <= 0) return false;
+  const paid = await store.listPlanPayments({ clientId, status: "paid", deleted: "with", limit: 1000 });
+  if (paid.some((p) => p.id !== payment.id && p.amountCents > 0 && (p.purpose ?? "plan") === "plan" && !p.agencyId)) return false;
+  await store.updateClient(clientId, { contractChoice: null }, now);
+  return true;
 }
 
 /**

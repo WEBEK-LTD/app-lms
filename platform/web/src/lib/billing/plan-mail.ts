@@ -15,6 +15,7 @@ import { planReceiptPdf, receiptAttachment } from "../receipts/service";
 import type { PlanPayment } from "../data/types";
 import { isLifetimeEnd, periodOfMonths } from "./periods";
 import { notifyWebsiteOwed } from "../occasions/websites";
+import { neededOncePaid } from "../contracts/auto";
 import { afterPaidForContract } from "../contracts/auto-env";
 
 /** 133 A plan payment's period, in the email's language: "6 months", "Lifetime". */
@@ -76,5 +77,7 @@ export async function sendPlanPaidMail(store: DataStore, client: Client, outcome
   // 253 A New Year code on it: the team is told a website is owed (Admin › Occasions lists them).
   await notifyWebsiteOwed(store, client, outcome.payment).catch((error: unknown) => console.error("[occasions] website owed notice failed", error));
   // 254 The account's automatic contract: made at the first paid plan, a new version when its services change (never fails the payment).
+  // 317.13 One marked "Not needed" (a free or a test account) that pays for the first time is a customer now.
+  await neededOncePaid(store, client.id, outcome.payment, new Date()).catch((error: unknown) => console.error("[contracts] back to needed failed", error));
   await afterPaidForContract(store, client.id);
 }

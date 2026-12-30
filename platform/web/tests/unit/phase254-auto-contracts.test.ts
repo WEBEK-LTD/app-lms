@@ -4,7 +4,7 @@ import { registerClient } from "@/lib/auth/accounts";
 import { recordBankTransfer } from "@/lib/billing/bank-transfer";
 import { deletePayments, restorePayments } from "@/lib/billing/deleted-payments";
 import { activateClient, suspendClient } from "@/lib/admin/clients";
-import { accountsForContracts, contractsStart, contractTick, processContractSync, requestContractSync, requestDailyContractChecks, runDueContractSyncs, sendToCurrentSubscribers, setAutoContractNote, setContractNeeded, startContracts, subscribersWithoutContract } from "@/lib/contracts/auto";
+import { accountsForContracts, contractsStart, contractTick, neededOncePaid, processContractSync, requestContractSync, requestDailyContractChecks, runDueContractSyncs, sendToCurrentSubscribers, setAutoContractNote, setContractNeeded, startContracts, subscribersWithoutContract } from "@/lib/contracts/auto";
 import { clientForContract, clientsForContract } from "@/lib/contracts/clients";
 import { contractRows, showContract } from "@/lib/contracts/in-app";
 import { accountServices, servicesFields, servicesKey } from "@/lib/contracts/services";
@@ -404,6 +404,27 @@ describe("317.13 everyone with a plan gets theirs", () => {
     await requestDailyContractChecks(s.deps());
     expect(await runDueContractSyncs(s.deps())).toMatchObject({ created: 1 });
     expect((await made(s))!.id).not.toBe(first.id);
+  });
+
+  it("“Not needed” ends with the account's first payment, not with a free coupon nor for one that had paid before", async () => {
+    const s = await setup();
+    await s.party();
+    await give(s);
+    await setContractNeeded(s.deps(), s.client.id, false, "a");
+    const choice = async () => (await s.store.getClientById(s.client.id))!.contractChoice ?? null;
+    const last = async () => (await s.store.listPlanPayments({ clientId: s.client.id, limit: 10 })).sort((a, b) => b.paidAt!.getTime() - a.paidAt!.getTime())[0];
+    expect(await neededOncePaid(s.store, s.client.id, { id: newId(), amountCents: 0 }, s.deps().now)).toBe(false);
+    expect(await choice()).toBe("not_needed");
+    s.at(DAY);
+    await s.pay("growth", 12, 120_000);
+    expect(await neededOncePaid(s.store, s.client.id, await last(), s.deps().now)).toBe(true);
+    expect(await choice()).toBeNull();
+    // Marked after it had paid: its renewal changes nothing.
+    await setContractNeeded(s.deps(), s.client.id, false, "a");
+    s.at(2 * DAY);
+    await s.pay("growth", 12, 120_000);
+    expect(await neededOncePaid(s.store, s.client.id, await last(), s.deps().now)).toBe(false);
+    expect(await choice()).toBe("not_needed");
   });
 
   it("leaves a contract the team cancelled cancelled, and a signed one signed", async () => {
