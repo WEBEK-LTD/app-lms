@@ -18230,6 +18230,7 @@ components:
                         value: { type: string, example: large }
                         label: { type: string, example: Large }
                         swatch: { type: string, pattern: '^#[0-9A-Fa-f]{6}$', description: "The option's colour (a lipstick's shade, a foundation's): the app draws the choice as swatches. Missing: none." }
+                        weight_kg: { type: object, required: [min, max], properties: { min: { type: integer, minimum: 1 }, max: { type: integer, minimum: 1 } }, description: "The body weight a size is for, in kg, as the shop wrote it: the app helps people find their size with it. Missing: not known." }
             default_attributes:
               type: object
               additionalProperties: { type: string }
@@ -19355,7 +19356,7 @@ components:
         id: { type: string, maxLength: 64 }
         type:
           type: string
-          enum: [row, column, stack, grid, slider, spacer, accordion, tabs, text, image, button, icon, items, categories, video, form, map, ratings, search, divider, countdown, bullets, coupon, market, learning, live_status, school, photo_hero, map_header, tracking, greeting, stories, marquee, video_hero, parallax_banner, gallery, before_after, segments, testimonials, pricing, stats, progress, timeline, profile_card, bento, badge_text, cta_bar, flash_sale, size_chart, size_finder, swatches, quiz, delivery_slots, spec_table, compare, spec_filter, trade_in, pc_builder, boutiques, spin_wheel, live_shopping, listing_filters, product_gallery, product_title, product_price, product_variants, product_quantity, product_buy, product_description, product_specs, product_reviews, product_related, product_delivery]
+          enum: [row, column, stack, grid, slider, spacer, accordion, tabs, text, image, button, icon, items, categories, video, form, map, ratings, search, divider, countdown, bullets, coupon, market, learning, live_status, school, photo_hero, map_header, tracking, greeting, stories, marquee, video_hero, parallax_banner, gallery, before_after, segments, testimonials, pricing, stats, progress, timeline, profile_card, bento, badge_text, cta_bar, flash_sale, size_chart, size_finder, swatches, quiz, delivery_slots, spec_table, compare, spec_filter, trade_in, pc_builder, boutiques, spin_wheel, live_shopping, look_scene, listing_filters, product_gallery, product_title, product_price, product_variants, product_quantity, product_buy, product_description, product_specs, product_reviews, product_related, product_delivery]
           description: "A `spin_wheel` is the shop's spin wheel as a banner (its `text` the title; missing: the app's own), opening the wheel's screen: the app reads `GET /store/wheel` and hides it while the wheel isn't open; apps before it skip it. A `live_shopping` is the shop's live shopping as a banner (its `text` the title; missing: the app's own): \"Live now\" while a live is on, else when the next one starts, opening the live's screen; the app reads `GET /store/lives` and hides it while there's none on or upcoming; apps before it skip it."
         name: { type: [string, 'null'], maxLength: 80, description: "The owner's name for it in the editor's layers; not shown in the app. What a screen reader says for an element that opens something without words of its own (a round search or bag); without it, what it opens, in the app's language." }
         children:
@@ -19574,6 +19575,25 @@ components:
             spec: { type: [string, 'null'] }
             look: { type: string, enum: [card, full], default: card }
             accent: { type: [string, 'null'] }
+        look_scene:
+          type: [object, 'null']
+          description: |
+            For `look_scene`: a living scene of a store look, drawn by the
+            app from the shop's own products: `hero` the home's first screen,
+            `shop` and `cart` the shop's and the bag's top, `product` the
+            product page's stage, `products` a list of products and
+            `categories` the shop's categories. `text` is the scene's words
+            (missing: the scene's own, or none), `title` its button's,
+            `images` its pictures. The product on the stage is the page's,
+            else `product_id`, else the shop's first with colours. An app
+            without the scene shows nothing in its place.
+          required: [look, scene]
+          properties:
+            look: { type: string, enum: [sabgha, asli, bayt, dolab, koshk, malaab, tarzi] }
+            scene: { type: string, enum: [hero, shop, cart, product, products, categories] }
+            product_id: { type: integer, minimum: 1 }
+            category_id: { type: integer, minimum: 1, description: "For `products`: one category's only." }
+            count: { type: integer, minimum: 1, maximum: 12, description: "For `products` and `categories`: the most it shows; missing, 8." }
         product_part:
           type: [object, 'null']
           description: |

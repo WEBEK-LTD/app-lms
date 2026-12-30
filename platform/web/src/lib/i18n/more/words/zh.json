@@ -4831,7 +4831,17 @@
   "Deluxe · 24 stems": "豪华款 · 24 支",
   "Grand · 36 stems": "尊享款 · 36 支",
   "Blush hour": "粉色时刻",
-  "<p><strong>This is a demo app.</strong> Sign in with {0} and the code {1}. Anything you add is deleted after a day.</p>": "<p><strong>这是演示应用。</strong>请使用{0}和验证码 {1}登录。您添加的任何内容将在一天后删除。</p>"
+  "<p><strong>This is a demo app.</strong> Sign in with {0} and the code {1}. Anything you add is deleted after a day.</p>": "<p><strong>这是演示应用。</strong>请使用{0}和验证码 {1}登录。您添加的任何内容将在一天后删除。</p>",
+  "Pick a dye. The cloth drinks it.": "选个颜色，让布料尽情吸收。",
+  "Fresh out of the bath": "刚出染缸",
+  "Elegance begins with simplicity": "优雅始于简约",
+  "Make yourself at home": "就当在自己家",
+  "What will you wear tomorrow?": "明天穿什么？",
+  "Brand new": "全新",
+  "Pull to open": "拉开包装",
+  "You are the coach": "你就是教练",
+  "New signings": "新援登场",
+  "Cut to your size": "合你尺码"
  },
  "messages": {
   "Your session has ended. Please sign in again.": "您的登录已过期，请重新登录。",

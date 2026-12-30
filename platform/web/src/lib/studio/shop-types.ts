@@ -46,7 +46,7 @@ export interface ShopType {
 }
 
 export const SHOP_TYPES: readonly ShopType[] = [
-  { id: "clothes", sections: ["fashion"], icon: "checkroom", demo: CLOTHES_DEMO, liability: "general", templates: ["clothes_maarad"] },
+  { id: "clothes", sections: ["fashion"], icon: "checkroom", demo: CLOTHES_DEMO, liability: "general", templates: ["clothes_maarad", "clothes_sabgha", "clothes_asli", "clothes_bayt", "clothes_dolab", "clothes_koshk", "clothes_malaab", "clothes_tarzi"] },
   { id: "kids_clothes", sections: ["fashion", "kids"], icon: "child_care", demo: KIDS_DEMO, liability: "kids" },
   { id: "cosmetics", sections: ["beauty"], icon: "spa", demo: BEAUTY_DEMO, liability: "cosmetics" },
   { id: "furniture", sections: ["home"], icon: "chair", demo: FURNITURE_DEMO, liability: "warranty", installmentsSoon: true },

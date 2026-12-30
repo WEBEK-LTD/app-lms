@@ -57,6 +57,10 @@ import {
   STUDIO_TECH_TYPES,
   STUDIO_PRODUCT_TYPES,
   // 289 A store's boutiques.
+  // 311 The store looks' living scenes.
+  LOOK_SCENE_COUNT,
+  LOOK_SCENES,
+  STORE_LOOKS,
   STUDIO_BOUTIQUE_COUNT,
   STUDIO_BOUTIQUE_STYLES,
 } from "@/lib/pages/types";
@@ -996,6 +1000,45 @@ function DesignTab(props: Props & { node: StudioNode }) {
           <TextInApp value={node} field="text" lang={props.lang} defaultLang={props.defaultLang} languages={props.languages} appName={props.appName} />
           <span className="text-xs font-normal" style={{ color: "var(--sf-muted)" }}>
             {t("studio.liveShoppingHint")}
+          </span>
+        </div>
+      ) : null}
+      {/* 311 A look's living scene: which one, its words, how many. */}
+      {node.type === "look_scene" && node.look_scene ? (
+        <div className="flex flex-col gap-2" data-look-scene-controls="">
+          <label className="flex flex-col gap-1 font-bold">
+            {t("studio.lookSceneLook")}
+            <select value={node.look_scene.look} onChange={(e) => onChange({ look_scene: { ...node.look_scene!, look: e.target.value as (typeof STORE_LOOKS)[number] } })} className="h-9 rounded-lg px-1.5 font-normal" style={{ border: "1px solid var(--sf-line)" }}>
+              {STORE_LOOKS.map((look) => (
+                <option key={look} value={look}>
+                  {t(`studio.lookName_${look}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex flex-col gap-1 font-bold">
+            {t("studio.lookSceneScene")}
+            <select value={node.look_scene.scene} onChange={(e) => onChange({ look_scene: { ...node.look_scene!, scene: e.target.value as (typeof LOOK_SCENES)[number] } })} className="h-9 rounded-lg px-1.5 font-normal" style={{ border: "1px solid var(--sf-line)" }}>
+              {LOOK_SCENES.map((scene) => (
+                <option key={scene} value={scene}>
+                  {t(`studio.lookScene_${scene}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+          {node.look_scene.scene === "products" || node.look_scene.scene === "categories" ? (
+            <RangeField label={t("studio.howMany")} value={node.look_scene.count ?? 8} min={LOOK_SCENE_COUNT.min} max={LOOK_SCENE_COUNT.max} unit="" onChange={(count) => onChange({ look_scene: { ...node.look_scene!, count } })} />
+          ) : (
+            <>
+              <label className="flex flex-col gap-1 font-bold">
+                {t("studio.lookSceneWords")}
+                <input value={textOf(node, props.lang, props.defaultLang)} maxLength={120} onChange={(e) => onChange(withText(node, e.target.value, props.lang, props.defaultLang))} placeholder={props.lang === props.defaultLang ? t("studio.lookSceneWordsHint") : (node.text ?? "")} className="h-9 rounded-lg px-2.5 font-normal" style={{ border: "1px solid var(--sf-line)" }} />
+              </label>
+              <TextInApp value={node} field="text" lang={props.lang} defaultLang={props.defaultLang} languages={props.languages} appName={props.appName} />
+            </>
+          )}
+          <span className="text-xs font-normal" style={{ color: "var(--sf-muted)" }}>
+            {t("studio.lookSceneHint")}
           </span>
         </div>
       ) : null}

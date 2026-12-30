@@ -27,6 +27,11 @@ import { templateFits } from "@/lib/studio-market/kinds";
 import { publicTemplate, publicTemplateSlugs, templateSitemapEntries } from "@/lib/studio-market/public";
 import { TEMPLATE_LANGS } from "@/lib/studio-market/templates";
 import { titleDir } from "@/lib/studio-market/title-dir";
+import { STORE_LOOK_IDS } from "@/lib/studio/store-looks";
+import { STORE_LOOKS_OPEN } from "@/lib/studio/store-looks-open";
+
+/** 311 The seven store looks, once they are open. */
+const OPEN_LOOKS: readonly string[] = STORE_LOOKS_OPEN ? STORE_LOOK_IDS : [];
 
 /**
  * 295.7 Studio Market and /templates list every template /start shows, from
@@ -157,7 +162,8 @@ describe("295.7 the templates of their own", () => {
   it("have their words in English, Arabic and Turkish (i18n/messages marketHouse.own), and no words are left of a template that is gone", () => {
     for (const lang of TEMPLATE_LANGS) {
       const words: Partial<Record<string, { app: string; name: string; text: string }>> = messagesFor(lang).marketHouse.own;
-      expect(Object.keys(words).sort(), lang).toEqual(own.map((t) => t.id).sort());
+      // 311 (The store looks' are written before they open.)
+      expect(Object.keys(words).sort(), lang).toEqual([...new Set([...own.map((t) => t.id), ...STORE_LOOK_IDS])].sort());
       for (const t of own) {
         expect(words[t.id]!.app, `${lang} ${t.id}`).toBe(houseAppName(t));
         expect(words[t.id]!.name && words[t.id]!.text, `${lang} ${t.id}`).toBeTruthy();
@@ -185,7 +191,7 @@ describe("295.7 the templates of their own", () => {
   });
 
   it("show under their kind: the showroom's under Car showroom, Maarad under Store", () => {
-    for (const t of own) expect(houseKinds(t), t.id).toEqual([t.id === "clothes_maarad" ? "store" : "car_showroom"]);
+    for (const t of own) expect(houseKinds(t), t.id).toEqual([t.id === "clothes_maarad" || OPEN_LOOKS.includes(t.id) ? "store" : "car_showroom"]);
   });
 });
 
@@ -338,7 +344,7 @@ describe("295.7 applied to an app", () => {
     for (const t of own) {
       const listing = (await store.getMarketTemplate(houseTemplateId(t)))!;
       expect(templateFits(listing, cars), t.id).toBe(t.demo === "car_showroom");
-      expect(templateFits(listing, shop), t.id).toBe(t.id === "clothes_maarad");
+      expect(templateFits(listing, shop), t.id).toBe(t.id === "clothes_maarad" || OPEN_LOOKS.includes(t.id));
     }
   });
 

@@ -18,6 +18,11 @@ import { makeStudioProject } from "@/lib/studio/new-project";
 import { kindOfChoice, premiumAcademyChoice, templateAfterChoice } from "@/lib/studio/new-choices";
 import { applyProjectTemplate, chosenProjectDesign, projectDesignId, projectTemplateOf, projectTemplatePicture, projectTemplatesFor } from "@/lib/studio/project-templates";
 import { TEMPLATES, type SectionWord } from "@/lib/studio/sections";
+import { STORE_LOOK_IDS } from "@/lib/studio/store-looks";
+import { STORE_LOOKS_OPEN } from "@/lib/studio/store-looks-open";
+
+/** 311 The seven store looks, once they are open. */
+const LOOKS: readonly string[] = STORE_LOOKS_OPEN ? STORE_LOOK_IDS : [];
 
 /**
  * 124.6 The premium academy (a Studio template for the whole project) in
@@ -72,7 +77,7 @@ describe("124.6 the premium academy in App setup", () => {
     expect(projectTemplatesFor(await project("instructors")).map((t) => t.id)).toEqual(["instructors_signature_a", "instructors_signature_b"]);
     // 131.20 A Studio store gets Leqaa's two looks, the flower shop's; 208 and Lujain's, the clothes shop's; 209 Velours', Toota's and Toot's; 210 Sakan's, Ghurza's and Rukn's; 211 Madar's, Nova's and Nawah's.
     // 289 Then Maarad, the clothes marketplace.
-    expect(projectTemplatesFor(await project("store")).map((t) => t.id)).toEqual([/* 223–225 every store look in Studio's order, C and D first where a type has them */ ...(["flowers", "clothes", "beauty", "kids", "toys", "decor", "crochet", "furniture", "electronics", "mobiles", "computers"] as const).flatMap((demo) => signatureLooksOf(demo).map((look) => `${demo}_signature_${look}`)), "clothes_maarad"]);
+    expect(projectTemplatesFor(await project("store")).map((t) => t.id)).toEqual([/* 223–225 every store look in Studio's order, C and D first where a type has them */ ...(["flowers", "clothes", "beauty", "kids", "toys", "decor", "crochet", "furniture", "electronics", "mobiles", "computers"] as const).flatMap((demo) => signatureLooksOf(demo).map((look) => `${demo}_signature_${look}`)), "clothes_maarad", ...LOOKS]);
     expect(projectTemplatesFor(await project("restaurant"))).toEqual([]);
     // A page design's id or a made-up one isn't a template.
     expect(projectTemplateOf(studio, "academy-kids")).toBeNull();

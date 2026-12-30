@@ -24,6 +24,11 @@ import { phonesFor, type PhonesData } from "@/lib/studio-market/phones";
 import { publicTemplate } from "@/lib/studio-market/public";
 import { sharedSamples } from "@/lib/studio-market/shared-samples";
 import { TEMPLATE_LANGS } from "@/lib/studio-market/templates";
+import { STORE_LOOK_IDS } from "@/lib/studio/store-looks";
+import { STORE_LOOKS_OPEN } from "@/lib/studio/store-looks-open";
+
+/** 311 The seven store looks, once they are open. */
+const LOOKS: readonly string[] = STORE_LOOKS_OPEN ? STORE_LOOK_IDS : [];
 
 /**
  * 295.9 The phones of Studio Market and /templates show an app that is full:
@@ -113,7 +118,7 @@ describe("295.9 the 68 templates' phones", () => {
           }
     }
     expect(wrong).toEqual([]);
-    expect(houseVersions()).toHaveLength(68);
+    expect(houseVersions()).toHaveLength(68 + LOOKS.length);
     expect(drawn).toBeGreaterThan(68 * 11 * 6);
   }, 120_000);
 
