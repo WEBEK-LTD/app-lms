@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { contextCan, getClientContext, mayUseDashboard } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { appUrl } from "@/lib/env";
+import { mayHaveFile } from "@/lib/builds/file-requests";
 import { planNeededFor } from "@/lib/builds/view";
 import { buildFileRedirect } from "@/lib/files";
 import { appPlanActive } from "@/lib/license/status";
@@ -11,7 +12,9 @@ import { appPlanActive } from "@/lib/license/status";
  * & downloads. Checks that the build is one of the signed-in client's apps',
  * then redirects to a link on files.yallapp.com.tr signed at this moment, so
  * a page left open for a while never hands out an expired link. 187 The app's
- * own files (APK, AAB, IPA, store files) only while it has a paid plan.
+ * own files (APK, AAB, IPA, store files) only while it has a paid plan. 316
+ * The Android upload key and the iPhone app's file only while our team's
+ * approval of a request is open (lib/builds/file-requests.ts).
  */
 export async function GET(_: Request, { params }: RouteContext<"/api/dashboard/builds/[id]/files/[kind]">): Promise<Response> {
   const { id, kind } = await params;
@@ -24,9 +27,14 @@ export async function GET(_: Request, { params }: RouteContext<"/api/dashboard/b
   const build = /^[0-9a-f-]{36}$/i.test(id) ? await store.getBuild(id) : null;
   const app = build ? context.apps.find((a) => a.id === build.appId) : undefined;
   const own = build !== null && build.clientId === context.client.id && app !== undefined;
-  // 187 The app itself only while it has a paid plan (our team managing the account aside).
-  if (own && app && !context.staff && planNeededFor(kind) && !(await appPlanActive(store, app, new Date()))) {
-    return new Response(null, { status: 303, headers: { location: new URL("/dashboard/builds?download=plan", appUrl()).toString(), "cache-control": "no-store" } });
+  const now = new Date();
+  const refused = (why: "plan" | "request") => new Response(null, { status: 303, headers: { location: new URL(`/dashboard/builds?download=${why}`, appUrl()).toString(), "cache-control": "no-store" } });
+  if (own && app && !context.staff) {
+    // 187 The app itself only while it has a paid plan (our team managing the account aside).
+    if (planNeededFor(kind) && !(await appPlanActive(store, app, now))) return refused("plan");
+    const { ok, request } = await mayHaveFile(store, app, { kind, variant: build.variant }, now);
+    if (!ok) return refused("request");
+    if (request) await store.countFileRequestDownload(request.id, now);
   }
   return buildFileRedirect(own ? build : null, kind, "/dashboard/builds");
 }

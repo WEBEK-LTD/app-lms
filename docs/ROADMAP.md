@@ -6372,3 +6372,18 @@ until now nothing asked again (his choice of 18 November, 151.5).
 | [x] | 314.4 It holds nothing: the queue gives it last, a new build of the app takes its place, and a run that waits for a Mac doesn't hold other apps' builds | `phase314-mac-wait.test.ts`, `test_scripts.py` |
 | [x] | 314.5 The team's alert only after half a day of waiting, or when it can't be queued; the admin's build queue says how many times GitHub had none | `phase314-mac-wait.test.ts` |
 | [ ] | 314.6 On a real run: an iPhone app GitHub had no Mac for comes back by itself and is built | after the merge |
+
+## Phase 316: a short build history, and the files given on request
+
+The owner (30 December), about Builds & downloads: the history took too much
+room ("الشخص يشوف اخر بناء ناجح للاندرويد واخر بناء ناجح للايفون / والفاشل
+يبان واحد لدا وواحد لدا بس"), and the Android upload key and the iPhone app's
+file are to be asked for, with the team saying yes or no: "دا لحماية
+اشتراكاتنا".
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 316.1 The history shows the last build that worked and the last that failed of each app, four lines at most; the earlier ones to go back to wait behind one closed line, and the admin's build queue keeps every build | `phase316-builds.test.ts`, `publishing.spec.ts` |
+| [x] | 316.2 The Android upload key and the .ipa (the second apps' too) have no download: the client asks for one with a reason, and the download itself refuses without an approval, on the dashboard and in Yallapp Business's list | `phase316-builds.test.ts`, `phase316-mysql.test.ts`, `starter-flow.spec.ts` |
+| [x] | 316.3 Admin › File requests: who asks, what for, whether the app has a running plan; approve (open for 7 days) or reject with a line for the client, who is emailed (en, ar, tr); an alert to the team, a count in the menu, the audit log | `starter-flow.spec.ts` |
+| [x] | 316.4 The guides, the public pages, the terms (§9) and the contracts' template say the files are given on request | `legal-updates.test.ts` |

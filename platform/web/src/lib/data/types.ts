@@ -7161,6 +7161,42 @@ export interface AccountDeletionClose {
   teamNote: string | null;
 }
 
+// 316 The files of an app that leave Yallapp only on a request our team approves
+/** The Android upload key and the iPhone app's file: asked for, never a plain download. */
+export type FileRequestKind = Extract<ArtifactKind, "keystore" | "ipa">;
+export type FileRequestStatus = "pending" | "approved" | "rejected";
+
+/** 316 A client's request for one of its app's files (lib/builds/file-requests.ts). */
+export interface FileRequest {
+  id: string;
+  /** The account that asked: an approval doesn't follow an app moved to another account. */
+  clientId: string;
+  appId: string;
+  /** The app's own file, or its couriers', vendors' or staff's app's. */
+  variant: BuildVariant;
+  kind: FileRequestKind;
+  status: FileRequestStatus;
+  /** What the client needs it for, if they said. */
+  note: string | null;
+  /** The email of the person who asked, and their dashboard language: the answer goes to them. */
+  askedBy: string;
+  askedName: string;
+  lang: string;
+  askedAt: Date;
+  answeredAt: Date | null;
+  /** Our team member's email. */
+  answeredBy: string | null;
+  /** What our team tells the client with the answer. */
+  answer: string | null;
+  /** Approved: the file can be downloaded until then. */
+  openUntil: Date | null;
+  /** The last time it was downloaded, and how often. */
+  downloadedAt: Date | null;
+  downloads: number;
+}
+
+export type FileRequestAnswer = Pick<FileRequest, "answeredBy" | "answer" | "openUntil"> & { status: Exclude<FileRequestStatus, "pending">; answeredAt: Date };
+
 // 70 Two-step sign-in and sessions kept on the server
 
 /** 70 A website session: the SHA-256 of the random ID in the session cookie. */
@@ -7436,6 +7472,8 @@ export type TeamAlertKind =
   | "build_waiting"
   | "build_stalled"
   | "build_no_mac"
+  // 316 A client asks for the Android upload key or the iPhone app's file.
+  | "file_request"
   | "job_missing"
   | "job_failed"
   | "crash_spike"

@@ -3077,6 +3077,18 @@ app opens on the site's links (`<site>/a/page/<slug>`).
   and a new build of the app takes its place (`blocksNext`, `madeRoom`). The
   team's one alert (`lib/watch/watch.ts` `alertNoMac`) comes after half a day
   of waiting, or when it can't be queued.
+- **Files given on request** (316, `lib/builds/file-requests.ts`): with the
+  Android upload key or the iPhone app's file (.ipa) an app can be updated
+  without Yallapp, so the client asks for them (`file_requests`, migration
+  0218: one waiting request per app, variant and kind, kept by the unique
+  `open_key`) and Admin › File requests answers. An approval opens the file
+  for `FILE_OPEN_DAYS` (7) to the account that asked. The rule is where the
+  files leave: the dashboard's download route (`mayHaveFile`) and the owner
+  API's list of a build's files (`filesWithoutAsking`); the admin's own route
+  isn't asked. A new way to hand out a build's files needs the same check.
+- **The build history** (316, `lib/builds/history.ts`): the last build that
+  worked and the last that failed of each app; the earlier ones that can be
+  gone back to in a closed list; every build in the admin's queue.
 - **Rebuild as it was** (87.3): the jobs report `source_commit`; a rebuild
   carries the earlier build's commit as `source_ref` (checked out instead of
   the workflow's commit), its config and listing, with a new version

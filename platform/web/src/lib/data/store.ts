@@ -319,6 +319,8 @@ import type { CampaignSend, HostedCart, HostedOrderWatch, NotificationCampaign, 
 import type { LoyaltyEntry, LoyaltyReason } from "./types";
 // 66 Deleting a Yallapp account
 import type { AccountDeletionClose, AccountDeletionRequest, AccountDeletionStatus } from "./types";
+// 316 The upload key and the iPhone file, on request
+import type { FileRequest, FileRequestAnswer, FileRequestStatus } from "./types";
 // 73 Deleting an app, and the billing records kept when an account goes
 import type { AppDeletion, AppDeletionStatus, AppMoveRequest, AppMoveStatus, KeptBillingRecord } from "./types";
 import type { ChatConversation, ChatConversationKind, ChatConversationPatch, ChatMember, ChatMemberSource, ChatMessage, ChatParticipant, ChatReport, ChatReportOutcome, ChatSession, ChatUploadInfo } from "./types";
@@ -2593,6 +2595,20 @@ export interface DataStore {
   listAccountDeletionRequests(statuses: AccountDeletionStatus[], limit: number): Promise<AccountDeletionRequest[]>;
   /** Closes the request only while it is pending (atomic); false otherwise, with nothing changed. */
   closeAccountDeletionRequest(id: string, close: AccountDeletionClose): Promise<boolean>;
+
+  // 316 Requests for an app's upload key or iPhone file (lib/builds/file-requests.ts)
+  /** Saves a new request; false (nothing saved) when the same file of the app is already asked for (atomic: of two at once, one wins). */
+  createFileRequest(request: FileRequest): Promise<boolean>;
+  getFileRequest(id: string): Promise<FileRequest | null>;
+  /** The app's requests, newest first. */
+  listAppFileRequests(appId: string, limit: number): Promise<FileRequest[]>;
+  /** Requests in these statuses (all when empty), newest first; at most `limit`. */
+  listFileRequests(statuses: FileRequestStatus[], limit: number): Promise<FileRequest[]>;
+  countFileRequests(status: FileRequestStatus): Promise<number>;
+  /** Answers the request only while it is pending (atomic); false otherwise, with nothing changed. */
+  answerFileRequest(id: string, answer: FileRequestAnswer): Promise<boolean>;
+  /** Counts a download of an approved file. */
+  countFileRequestDownload(id: string, at: Date): Promise<void>;
 
   // 70 Sessions kept on the server (lib/auth/session.ts)
   createUserSession(session: UserSession): Promise<void>;
