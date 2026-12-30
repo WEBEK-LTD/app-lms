@@ -12,7 +12,7 @@ import { OwnerError, bodyObject, invalid, rateLimited, type OwnerContext, type O
 import { acceptedLang, ownerLang } from "./lang";
 import { businessesOf, businessFor, type Business } from "../team/service";
 import { scopedApps } from "../team/permissions";
-import { accessKey, createAccessToken, newRefreshToken, readAccessToken, refreshHash, readWidgetToken, widgetKey } from "./tokens";
+import { accessKey, createAccessToken, newRefreshToken, readAccessToken, refreshHash, readWatchToken, readWidgetToken, watchKey, widgetKey } from "./tokens";
 import { siteShops } from "../site-orders/shops";
 import { startStaffSession } from "../staff/api/session";
 
@@ -155,10 +155,16 @@ export async function refresh(deps: OwnerDeps, req: OwnerRequest) {
   return { status: 200, body: await sessionJson(deps, client, device, next) };
 }
 
-/** The person on a request with an access token, or 401. */
-/** `widget`: 214 the home-screen widget's own token (`GET /widget` only), else the access token. */
-export async function authenticateRequest(deps: OwnerDeps, req: OwnerRequest, widget = false): Promise<OwnerContext> {
-  const deviceId = widget ? readWidgetToken(req.token, widgetKey(deps.signingSecret), deps.now) : readAccessToken(req.token, accessKey(deps.signingSecret), deps.now);
+/** The device a token names: the app's access token, 214 the home-screen widget's (`GET /widget` only) or 315 the watch's (`/watch/…` only). */
+function deviceOf(deps: OwnerDeps, token: string | null | undefined, by: "app" | "widget" | "watch"): string | null {
+  if (by === "widget") return readWidgetToken(token, widgetKey(deps.signingSecret), deps.now);
+  if (by === "watch") return readWatchToken(token, watchKey(deps.signingSecret), deps.now);
+  return readAccessToken(token, accessKey(deps.signingSecret), deps.now);
+}
+
+/** The person on a request with a token, or 401. */
+export async function authenticateRequest(deps: OwnerDeps, req: OwnerRequest, by: "app" | "widget" | "watch" = "app"): Promise<OwnerContext> {
+  const deviceId = deviceOf(deps, req.token, by);
   // 274.7 The device, its person and their own account, in one read.
   const session = deviceId ? await deps.store.getOwnerSession({ id: deviceId }) : null;
   if (!session) throw invalidToken();

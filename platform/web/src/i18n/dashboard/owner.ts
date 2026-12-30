@@ -267,7 +267,11 @@ export const en = {
     goal_week: "This week's goal",
     goal_month: "This month's goal",
   },
+  // 315 The watch (lib/owner/watch.ts).
+  watchProcessing: "Mark as in progress",
+  watchHold: "Put on hold",
   known: {
+    contractFirst: "Agree to the contract in Yallapp Business on your phone first.",
     invalidCredentials: "The email or password is incorrect.",
     useWebsite: "Yallapp Business is for the owners of apps on Yallapp. Use yallapp.com.tr to manage Yallapp.",
     signInAgain: "Sign in again.",
@@ -582,7 +586,11 @@ export const ar: Messages = {
     goal_week: "هدف هذا الأسبوع",
     goal_month: "هدف هذا الشهر",
   },
+  // 315 The watch (lib/owner/watch.ts).
+  watchProcessing: "تحديد قيد التنفيذ",
+  watchHold: "تعليق الطلب",
   known: {
+    contractFirst: "وافق على العقد في Yallapp Business على هاتفك أولًا.",
     invalidCredentials: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
     useWebsite: "Yallapp Business مخصّص لأصحاب التطبيقات على Yallapp. استخدم yallapp.com.tr لإدارة Yallapp.",
     signInAgain: "سجّل الدخول مرة أخرى.",
@@ -888,7 +896,11 @@ export const tr: Messages = {
     goal_week: "Bu haftanın hedefi",
     goal_month: "Bu ayın hedefi",
   },
+  // 315 The watch (lib/owner/watch.ts).
+  watchProcessing: "İşleniyor olarak işaretle",
+  watchHold: "Beklemeye al",
   known: {
+    contractFirst: "Önce telefonunuzdaki Yallapp Business'ta sözleşmeyi onaylayın.",
     invalidCredentials: "E-posta veya şifre hatalı.",
     useWebsite: "Yallapp Business, Yallapp'teki uygulamaların sahipleri içindir. Yallapp'i yönetmek için yallapp.com.tr'yi kullanın.",
     signInAgain: "Tekrar giriş yapın.",

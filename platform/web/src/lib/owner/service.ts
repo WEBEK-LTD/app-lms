@@ -34,6 +34,7 @@ import * as contract from "./contract";
 import * as content from "./content/service";
 import { uploadPicture } from "./content/pictures";
 import { setLiveActivity } from "./live-activity";
+import { handleWatch, watchToken } from "./watch";
 import { widgetBody, widgetToken } from "./widget";
 
 /**
@@ -62,6 +63,8 @@ export const ROUTES: Route[] = [
   route("PUT", "me/push-sounds", account.setPushSounds, { anyState: true }),
   // 214 The home-screen widget's token.
   route("POST", "me/widget-token", widgetToken),
+  // 315 The watch's token.
+  route("POST", "me/watch-token", watchToken),
   // 214 A new order's Live Activity on an iPhone: its push tokens.
   route("PUT", "me/live-activity", setLiveActivity, { anyState: true }),
   // 125 VIP: a call with the account manager.
@@ -269,6 +272,8 @@ async function open(deps: OwnerDeps, req: OwnerRequest): Promise<OwnerResult | n
   // 214 The home-screen widget, with its own token.
   if (path === "widget" && req.method === "GET") return widgetBody(deps, req);
   if (path === "widget") throw new OwnerError(405, "method_not_allowed", "The request isn't valid.");
+  // 315 The watch, with its own token too.
+  if (req.path[0] === "watch") return handleWatch(deps, req);
   return null;
 }
 
