@@ -6,6 +6,7 @@ import { BEDO_PROJECT, BEDO_SITE, bedoHome } from "./bedo-pro";
 import { showroomTemplates } from "./showroom-templates";
 import { showroomPremiumTemplates } from "./showroom-premium";
 import { maaradTemplates } from "./maarad";
+import { storeLookTemplates } from "./store-looks";
 import { DEMO_HOME_TEMPLATES, DEMO_ICONS, demoTemplateId, studioDemoOf, studioNoteOf, translating } from "./demo-templates";
 import { newNodeId } from "./elements";
 import { SLIDER_SECTIONS, STORE_SECTIONS } from "./store-sections";
@@ -54,6 +55,8 @@ import { ELECTRONICS_SECTIONS } from "./demo-designs/electronics-signature";
  */
 
 export type SectionWord =
+  // 311 The seven store looks (./words/store-looks.ts).
+  | keyof typeof import("./words/store-looks").STORE_LOOK_WORDS.en
   | "heroTitle"
   | "tabBlog"
   | "acHeadline"
@@ -1430,6 +1433,8 @@ export const TEMPLATES: readonly TemplateInfo[] = [
   ...showroomPremiumTemplates(),
   // 289 Maarad, the clothes marketplace: the whole project, its boutiques, sale and codes (lib/studio/maarad.ts).
   ...maaradTemplates(),
+  // 311 The seven store looks with living scenes.
+  ...storeLookTemplates(),
   typed("courses", "school", { types: ["lms"] }, ["hero", "stats", "products", "review"], { type: "logo_actions", buttons: ["menu", "notifications", "account"] }, { word: "ctaLearn", action: screen("courses") }),
   typed("services", "event_available", { types: ["booking"] }, ["hero", "features", "products", "review"], { type: "logo_center", buttons: ["menu", "notifications"] }, { word: "ctaBook", action: screen("services") }),
   typed("listings", "home_work", { types: ["real_estate"] }, ["search", "hero", "products", "contact"], { type: "logo_actions", buttons: ["menu", "notifications", "account"] }, { word: "ctaListings", action: screen("favorites") }),

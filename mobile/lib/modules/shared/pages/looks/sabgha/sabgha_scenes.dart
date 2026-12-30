@@ -279,7 +279,7 @@ class LookSizes extends StatelessWidget {
 }
 
 /// The new pieces as tall strips of dye, side by side: the shop's photos,
-/// each in the next dye of the piece on the stage.
+/// each standing in its own dye.
 class _Strips extends StatelessWidget {
   const _Strips(this.a);
 
@@ -302,90 +302,96 @@ class _Strips extends StatelessWidget {
           final dye = dyes.isEmpty
               ? LookTones.ink
               : dyes[(i * 3 + 1) % dyes.length].color;
-          final t = LookTones.of(dye);
-          return Semantics(
-            button: true,
-            child: GestureDetector(
-              key: ValueKey('look-item-${item.id}'),
-              onTap: () => a.onItem?.call(item.id),
-              child: Container(
-                width: width * .8,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [t.wall, t.shallow, t.deep],
-                    stops: const [0, .7, 1],
-                  ),
-                ),
-                child: Stack(
-                  children: [
-                    PositionedDirectional(
-                      start: 0,
-                      end: 0,
-                      top: 104,
-                      bottom: 26,
-                      child: item.imageUrl == null
-                          ? const SizedBox.shrink()
-                          : LookPhoto(item.imageUrl!),
-                    ),
-                    PositionedDirectional(
-                      start: 18,
-                      end: 18,
-                      top: 24,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            item.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontFamily: a.face,
-                              fontSize: 30,
-                              height: 1.35,
-                              fontWeight: FontWeight.w700,
-                              color: t.word,
-                            ),
-                          ),
-                          Row(
-                            children: [
-                              Text(
-                                item.price ?? '',
-                                style: TextStyle(
-                                  fontFamily: a.textFace,
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w700,
-                                  color: t.word,
-                                ),
-                              ),
-                              if (item.wasPrice != null) ...[
-                                const SizedBox(width: 10),
-                                Text(
-                                  item.wasPrice!,
-                                  style: TextStyle(
-                                    fontFamily: a.textFace,
-                                    fontSize: 14,
-                                    color: t.word.withValues(alpha: .75),
-                                    decoration: TextDecoration.lineThrough,
-                                    decorationColor: t.word,
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+          return LookPhotoColor(
+            url: item.imageUrl,
+            builder: (context, own) =>
+                _strip(item, LookTones.of(own ?? dye), width),
           );
         },
       ),
     );
   }
+
+  /// One piece in its own dye.
+  Widget _strip(LookItem item, LookTones t, double width) => Semantics(
+    button: true,
+    child: GestureDetector(
+      key: ValueKey('look-item-${item.id}'),
+      onTap: () => a.onItem?.call(item.id),
+      child: Container(
+        width: width * .8,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [t.wall, t.shallow, t.deep],
+            stops: const [0, .7, 1],
+          ),
+        ),
+        child: Stack(
+          children: [
+            PositionedDirectional(
+              start: 0,
+              end: 0,
+              top: 104,
+              bottom: 26,
+              child: item.imageUrl == null
+                  ? const SizedBox.shrink()
+                  : LookPhoto(item.imageUrl!),
+            ),
+            PositionedDirectional(
+              start: 18,
+              end: 18,
+              top: 24,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: a.face,
+                      fontSize: 30,
+                      height: 1.35,
+                      fontWeight: FontWeight.w700,
+                      color: t.word,
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        item.price ?? '',
+                        style: TextStyle(
+                          fontFamily: a.textFace,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                          color: t.word,
+                        ),
+                      ),
+                      if (item.wasPrice != null) ...[
+                        const SizedBox(width: 10),
+                        Text(
+                          item.wasPrice!,
+                          style: TextStyle(
+                            fontFamily: a.textFace,
+                            fontSize: 14,
+                            color: t.word.withValues(alpha: .75),
+                            decoration: TextDecoration.lineThrough,
+                            decorationColor: t.word,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 /// The categories as round wells seen from above, each full of a dye with

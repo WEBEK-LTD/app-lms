@@ -1173,7 +1173,8 @@ function parseStudio(ctx: Context, where: string, value: unknown): StudioPage | 
     else if (!appOpensScreen(ctx.app, v.screen)) c.fail(where, `this app has no "${screenName(String(v.screen))}" screen. Choose another screen.`);
     else page.screen = v.screen as StudioPage["screen"];
     // 228 The product page is the page alone (its photos can lie under a header over them).
-    if (page.screen && page.screen !== STUDIO_PRODUCT_SCREEN && page.header?.type === "transparent") c.fail(where, "a page drawn around one of the app's screens can't have the header that lies over the page. Choose another header.");
+    // 311 A look's scene over the screen has its place under such a header.
+    if (page.screen && page.screen !== STUDIO_PRODUCT_SCREEN && page.header?.type === "transparent" && !startsWithLookScene(page)) c.fail(where, "a page drawn around one of the app's screens can't have the header that lies over the page. Choose another header.");
   }
   return page;
 }
@@ -1681,6 +1682,12 @@ function parseMapLooks(c: Checker, where: string, m: Record<string, unknown>, ba
     }
   }
   return out;
+}
+
+/** 311 Whether a page starts with a look's scene made for its top (the app's `_isLookTop`). */
+function startsWithLookScene(page: StudioPage): boolean {
+  const first = (page.body.children ?? []).find((n) => (n.pin ?? "none") === "none" && !n.hidden);
+  return first?.type === "look_scene" && first.look_scene?.scene !== "products" && first.look_scene?.scene !== "categories";
 }
 
 function parseNode(ctx: Context, where: string, value: unknown, state: { count: number; ids: Set<string> }, depth: number, card: boolean): StudioNode | null {

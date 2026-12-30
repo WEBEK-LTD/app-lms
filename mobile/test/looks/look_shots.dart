@@ -50,9 +50,9 @@ void main() {
       for (final f in env('FACES').split(',').where((f) => f.contains('='))) {
         final [family, file] = f.split('=');
         final bytes = File(file).readAsBytesSync();
-        await (FontLoader(family)
-              ..addFont(Future.value(ByteData.sublistView(bytes))))
-            .load();
+        await (FontLoader(
+          family,
+        )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
       }
     });
     for (final scene in env('SCENES').split(',')) {
@@ -107,7 +107,14 @@ void main() {
                                 ),
                             ],
                             sizes: [
-                              for (final s in ['S', 'M', 'L', 'XL', '2XL', '3XL'])
+                              for (final s in [
+                                'S',
+                                'M',
+                                'L',
+                                'XL',
+                                '2XL',
+                                '3XL',
+                              ])
                                 LookSize(key: s, name: s, inStock: s != '2XL'),
                             ],
                           ),
@@ -120,12 +127,27 @@ void main() {
                           onOpen: () {},
                           items: [
                             for (final (i, (photo, name, price, was)) in const [
-                              ('overshirt-camel', 'أوفرشيرت', '1,266 ج.م', '1,490 ج.م'),
+                              (
+                                'overshirt-camel',
+                                'أوفرشيرت',
+                                '1,266 ج.م',
+                                '1,490 ج.م',
+                              ),
                               ('trousers-sand', 'بنطلون', '980 ج.م', null),
-                              ('longsleeve-forest', 'بولو بكم طويل', '1,050 ج.م', null),
+                              (
+                                'longsleeve-forest',
+                                'بولو بكم طويل',
+                                '1,050 ج.م',
+                                null,
+                              ),
                               ('tee-white', 'تيشيرت ثقيل', '520 ج.م', null),
                               ('polo-navy', 'بولو مضلّع', '890 ج.م', null),
-                              ('trousers-navy', 'بنطلون مستقيم', '980 ج.م', null),
+                              (
+                                'trousers-navy',
+                                'بنطلون مستقيم',
+                                '980 ج.م',
+                                null,
+                              ),
                             ].indexed)
                               LookItem(
                                 id: i + 1,
@@ -163,13 +185,15 @@ void main() {
             key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
         final image = await view.toImage(pixelRatio: 2);
         final png = await image.toByteData(format: ui.ImageByteFormat.png);
-        File('$out/$look-$name.png').writeAsBytesSync(png!.buffer.asUint8List());
+        File('$out/$look-$name.png')
+            .writeAsBytesSync(png!.buffer.asUint8List());
         image.dispose();
       });
       await run(2400);
       await shot(scene);
-      for (final (i, tap)
-          in env('TAPS').split(',').where((t) => t.contains('@')).indexed) {
+      for (final (i, tap) in env(
+        'TAPS',
+      ).split(',').where((t) => t.contains('@')).indexed) {
         final [name, ms] = tap.split('@');
         final target = find.byKey(ValueKey(name));
         if (target.evaluate().isNotEmpty) await tester.tap(target);

@@ -181,6 +181,18 @@ class _StudioLookSceneState extends ConsumerState<StudioLookScene> {
     var dye = piece.dyes.indexWhere((d) => d.key == wanted);
     if (dye < 0) dye = piece.dyes.indexWhere((d) => d.inStock);
     if (dye < 0) dye = 0;
+    // On its own page the colour on the stage is chosen: only the size is
+    // left to choose.
+    if (dyes != null &&
+        look.scene == 'product' &&
+        (c.chosen[dyes.slug] ?? '').isEmpty) {
+      final shown = piece.dyes[dye].key;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && (c.chosen[dyes.slug] ?? '').isEmpty) {
+          c.choose(dyes.slug, shown);
+        }
+      });
+    }
     final cta = resolveProductCta(
       product: c.product.summary,
       platform: ref.watch(appEnvironmentProvider).platform,
@@ -208,10 +220,7 @@ class _StudioLookSceneState extends ConsumerState<StudioLookScene> {
         button: widget.node.title,
         height: widget.node.height?.fixed,
         topInset: widget.topInset,
-        imageUrls: [
-          for (final i in widget.node.images)
-            i.imageUrl,
-        ],
+        imageUrls: [for (final i in widget.node.images) i.imageUrl],
         piece: piece,
         dye: dye,
         onDye: (i) {

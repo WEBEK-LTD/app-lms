@@ -12,9 +12,13 @@ import 'look_word.dart';
 
 /// 311 The scenes' drawing programs, loaded once.
 class LookShaders {
-  static final _programs = <String, Future<ui.FragmentProgram>>{};
-  static Future<ui.FragmentProgram> of(String name) =>
-      _programs[name] ??= ui.FragmentProgram.fromAsset('shaders/$name.frag');
+  static final _programs = <String, ui.FragmentProgram>{};
+  static Future<ui.FragmentProgram> of(String name) async => _programs[name] ??=
+      await ui.FragmentProgram.fromAsset('shaders/$name.frag');
+
+  /// The program when it is loaded already: a page after the first draws
+  /// its scene whole from its first frame.
+  static ui.FragmentProgram? ready(String name) => _programs[name];
 
   /// Where a scene's photos come from (the tests give theirs from a file).
   @visibleForTesting
@@ -120,7 +124,10 @@ class _DyeBathState extends State<DyeBath> with SingleTickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    unawaited(_load());
+    _dye = LookShaders.ready('look_dye');
+    _bead = LookShaders.ready('look_bead');
+    _ripples = LookShaders._ripples;
+    if (_dye == null || _bead == null || _ripples == null) unawaited(_load());
   }
 
   Future<void> _load() async {
@@ -642,4 +649,87 @@ class LookPhoto extends StatelessWidget {
     gaplessPlayback: true,
     errorBuilder: (_, _, _) => const SizedBox.shrink(),
   );
+}
+
+/// 311 The colour of a piece in its photo: the mean of its middle, where
+/// the photo isn't see-through. [builder] gets null until it is known.
+class LookPhotoColor extends StatefulWidget {
+  const LookPhotoColor({super.key, required this.url, required this.builder});
+
+  final String? url;
+  final Widget Function(BuildContext context, Color? color) builder;
+
+  @override
+  State<LookPhotoColor> createState() => _LookPhotoColorState();
+}
+
+class _LookPhotoColorState extends State<LookPhotoColor> {
+  static final _known = <String, Color>{};
+  ImageStream? _stream;
+  late final _listener = ImageStreamListener(_read, onError: (_, _) {});
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _listen();
+  }
+
+  @override
+  void didUpdateWidget(LookPhotoColor old) {
+    super.didUpdateWidget(old);
+    if (old.url != widget.url) _listen();
+  }
+
+  void _listen() {
+    _stream?.removeListener(_listener);
+    _stream = null;
+    final url = widget.url;
+    if (url == null || _known.containsKey(url)) return;
+    _stream = LookShaders.photo(
+      url,
+    ).resolve(createLocalImageConfiguration(context))..addListener(_listener);
+  }
+
+  Future<void> _read(ImageInfo info, bool _) async {
+    final url = widget.url;
+    // A few points are enough: the photo drawn very small.
+    const n = 16;
+    final recorder = ui.PictureRecorder();
+    final image = info.image;
+    Canvas(recorder).drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      const Rect.fromLTWH(0, 0, n * 1.0, n * 1.0),
+      Paint()..filterQuality = FilterQuality.medium,
+    );
+    info.dispose();
+    final small = recorder.endRecording().toImageSync(n, n);
+    final bytes = await small.toByteData();
+    small.dispose();
+    if (bytes == null || url == null) return;
+    var r = 0.0, g = 0.0, b = 0.0, sum = 0.0;
+    for (var y = 5; y < 12; y++) {
+      for (var x = 5; x < 11; x++) {
+        final i = (y * n + x) * 4, a = bytes.getUint8(i + 3);
+        if (a < 200) continue;
+        r += bytes.getUint8(i);
+        g += bytes.getUint8(i + 1);
+        b += bytes.getUint8(i + 2);
+        sum++;
+      }
+    }
+    if (sum == 0) return;
+    _known[url] = Color.fromARGB(255, r ~/ sum, g ~/ sum, b ~/ sum);
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _stream?.removeListener(_listener);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      widget.builder(context, _known[widget.url]);
 }
