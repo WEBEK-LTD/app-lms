@@ -24,6 +24,7 @@ import {
   type PlanLimitDef,
   type PlanSetting,
 } from "@/lib/plans";
+import { MAX_TRIAL_DAYS, planTrial } from "@/lib/billing/trial";
 import { refreshPlanSitesSoon } from "@/lib/license/refresh-soon";
 import { planFor } from "@/lib/marketing-lang";
 import { clearPlatformSettingsCache, platformSetting } from "@/lib/settings/platform";
@@ -231,4 +232,33 @@ export async function savePlanExtrasAction(_: FormState, formData: FormData): Pr
   await recordAudit({ actor: admin, action: "plan.extras", target: { type: "setting", id: "planExtras" }, summary: "Saved the plans' own limits and the lifetime note", before, after: next });
   revalidatePlanPages();
   return { ok: true, message: "Saved. The plans show these limits where a plan has a value for them." };
+}
+
+/**
+ * 320 Admin › Plans › Free trial: the days an account's first plan by Stripe
+ * starts with (0: none), and whether the stores, the files to publish and
+ * the licence codes are open during them. A trial that started keeps its
+ * days; the second part holds for those running too.
+ */
+export async function savePlanTrialAction(_: FormState, formData: FormData): Promise<FormState> {
+  const admin = await requireAdmin("plans.edit");
+  const store = await getStore();
+  const values = { days: str(formData, "days"), publishing: formData.get("publishing") === "on" ? "on" : "" };
+  const days = /^\d{1,3}$/.test(values.days) ? Number(values.days) : NaN;
+  if (!(days >= 0 && days <= MAX_TRIAL_DAYS)) return { errors: { days: `Enter whole days, from 0 to ${MAX_TRIAL_DAYS}. 0 turns the trial off.` }, values, message: "Check the days. Nothing was saved." };
+  const before = await planTrial(store, { fresh: true });
+  const after = { days, publishing: values.publishing === "on" };
+  await store.setPlatformSetting("planTrial", after, admin.email, new Date());
+  clearPlatformSettingsCache();
+  await recordAudit({
+    actor: admin,
+    action: "plan.trial",
+    target: { type: "setting", id: "planTrial" },
+    summary: days ? `Free trial: ${days} ${days === 1 ? "day" : "days"}, publishing ${after.publishing ? "open" : "closed"} during it` : "Free trial turned off",
+    before,
+    after,
+  });
+  // Beside the plans' prices, the website says the trial among its questions and in the plans' guide.
+  revalidatePath("/", "layout");
+  return { ok: true, values, message: days ? "Saved. New accounts' first plan starts with it; a trial already running keeps its days." : "Saved. No plan starts with a free trial now; one already running keeps its days." };
 }

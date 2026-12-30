@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { savePlanExtrasAction } from "@/app/actions/admin-plans";
+import { savePlanExtrasAction, savePlanTrialAction } from "@/app/actions/admin-plans";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { btn } from "@/components/ui";
 import { initialFormState } from "@/lib/forms";
@@ -77,6 +77,47 @@ export function PlanExtrasForm({ limits, note }: { limits: ExtraLimitValues[]; n
       <div className="flex justify-end">
         <SubmitButton className="h-10" pendingText="Saving…">
           Save limits and note
+        </SubmitButton>
+      </div>
+    </form>
+  );
+}
+
+/** 320 Admin › Plans › Free trial: its days, and whether publishing is open during it. */
+export function PlanTrialForm({ days, publishing, most }: { days: number; publishing: boolean; most: number }) {
+  const [state, action] = useActionState(savePlanTrialAction, initialFormState);
+  return (
+    <form action={action} noValidate className="flex flex-col gap-5" aria-label="Free trial">
+      <FormMessage message={state.message} ok={state.ok} />
+      <Field
+        id="trial-days"
+        label="Free days"
+        name="days"
+        type="number"
+        inputMode="numeric"
+        min={0}
+        max={most}
+        step={1}
+        className="max-w-[320px]"
+        hint={`From 1 to ${most}. 0 turns the free trial off.`}
+        defaultValue={state.values?.days ?? String(days)}
+        error={state.errors?.days}
+        small
+      />
+      <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line-soft p-3.5 text-sm">
+        <input key={String(state.values?.publishing ?? publishing)} type="checkbox" name="publishing" defaultChecked={state.values ? state.values.publishing === "on" : publishing} className="mt-0.5 h-4 w-4 shrink-0 accent-midnight" />
+        <span className="flex flex-col gap-1">
+          <span className="font-semibold">Allow publishing during the free trial</span>
+          <span className="text-[13px] leading-relaxed text-muted">
+            Off: until the first charge, builds aren&apos;t sent to the stores, publishing requests don&apos;t reach the team, the files to publish (the AAB, the iPhone
+            file, the store kit) can&apos;t be downloaded, and the licence codes and Yalla LMS downloads in a plan stay closed. The client sees why, with a button to
+            start the plan now. Building the app and trying it on a phone work either way.
+          </span>
+        </span>
+      </label>
+      <div className="flex justify-end">
+        <SubmitButton className="h-10" pendingText="Saving…">
+          Save the free trial
         </SubmitButton>
       </div>
     </form>
