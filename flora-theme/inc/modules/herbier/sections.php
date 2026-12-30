@@ -264,7 +264,7 @@ function yf_hb_ctas( $cta, $class = '' ) {
 			continue;
 		}
 		$ext   = 0 === strpos( (string) ( $c['link'] ?? '' ), 'url:' ) || 'wa' === ( $c['link'] ?? '' );
-		$html .= '<a class="' . ( 0 === $i ? 'hb-btn' : 'hb-btn hb-btn--line' ) . '" href="' . esc_url( $url ) . '"' . ( $ext ? ' target="_blank" rel="noopener"' : '' ) . '><span>' . esc_html( $label ) . '</span><span class="hb-btn__arrow" aria-hidden="true">→</span></a>';
+		$html .= '<a class="' . ( 0 === $i ? 'hb-btn' : 'hb-btn hb-btn--line' ) . '" href="' . esc_url( $url ) . '"' . ( $ext ? ' target="_blank" rel="noopener"' : '' ) . '><span>' . esc_html( $label ) . '</span><span class="hb-btn__arrow" aria-hidden="true">' . yf_hb_icon( 'arrow_forward', 18 ) . '</span></a>';
 		++$i;
 	}
 	return '' === $html ? '' : '<div class="hb-ctas ' . esc_attr( $class ) . '">' . $html . '</div>';

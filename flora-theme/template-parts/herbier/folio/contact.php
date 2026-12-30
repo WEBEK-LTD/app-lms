@@ -30,7 +30,7 @@ if ( '' !== $phone ) {
 	$rows[] = array( __( 'Phone', 'yalla-flora' ), '<a href="' . esc_url( 'tel:' . preg_replace( '/[^\d+]/', '', $phone ) ) . '" dir="ltr">' . esc_html( $phone ) . '</a>' );
 }
 if ( '' !== $wa ) {
-	$rows[] = array( 'WhatsApp', '<a href="' . esc_url( $wa ) . '" target="_blank" rel="noopener">' . esc_html__( 'Write to us', 'yalla-flora' ) . ' →</a>' );
+	$rows[] = array( 'WhatsApp', '<a href="' . esc_url( $wa ) . '" target="_blank" rel="noopener">' . esc_html__( 'Write to us', 'yalla-flora' ) . ' ' . yf_hb_arrow() . '</a>' );
 }
 if ( is_email( $email ) ) {
 	$rows[] = array( __( 'Email', 'yalla-flora' ), '<a href="' . esc_url( 'mailto:' . antispambot( $email ) ) . '">' . esc_html( antispambot( $email ) ) . '</a>' );
@@ -75,6 +75,6 @@ if ( '' !== $hours ) {
 			</select>
 		</p>
 		<p class="hb-field"><label for="hb-c-msg"><span class="hb-mono">04</span> <?php esc_html_e( 'Message', 'yalla-flora' ); ?></label><textarea id="hb-c-msg" name="hb_message" rows="6" required></textarea></p>
-		<p><button type="submit" class="hb-btn"><span><?php esc_html_e( 'Send the message', 'yalla-flora' ); ?></span><span class="hb-btn__arrow" aria-hidden="true">→</span></button></p>
+		<p><button type="submit" class="hb-btn"><span><?php esc_html_e( 'Send the message', 'yalla-flora' ); ?></span><span class="hb-btn__arrow" aria-hidden="true"><?php echo yf_hb_icon( 'arrow_forward', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span></button></p>
 	</form>
 </div>

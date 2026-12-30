@@ -265,10 +265,10 @@ html[lang^="ar"] .hb .yf-auth__title{font-family:var(--hb-sans)!important;font-w
 .hb .yf-auth .yf-btn{border-radius:999px!important;min-height:54px;font:700 16px var(--hb-sans)!important;text-transform:none!important;letter-spacing:0!important}
 .hb .yf-auth .yf-btn--primary{background:var(--hb-ink)!important;color:#fff!important;border:0!important}
 .hb .yf-auth .yf-btn--wa,.hb .yf-auth [data-yf-wa],.hb .yf-auth .yf-auth__wa{background:#1f8f55!important;color:#fff!important;border:0!important}
-.hb .yf-auth__tabs,.hb .yf-auth__switch{border-radius:999px!important;background:rgba(255,255,255,.6)!important;border:1px solid var(--hb-line);padding:4px;display:flex;gap:4px}
-.hb .yf-auth__switch{border:0!important;background:none!important;justify-content:center;margin-top:14px}
-.hb .yf-auth__tabs button,.hb .yf-auth__switch button{border-radius:999px!important;font:600 14px var(--hb-sans);text-transform:none;letter-spacing:0;flex:1;min-height:40px}
-.hb .yf-auth__tabs [aria-selected="true"],.hb .yf-auth__switch .is-on{background:var(--hb-ink)!important;color:#fff!important}
+.hb .yf-auth__tabs{border-radius:999px!important;background:rgba(255,255,255,.6)!important;border:1px solid var(--hb-line);padding:4px;display:flex;gap:4px}
+.hb .yf-auth__switch{margin-top:18px} /* a line of words: "New here? Create an account" */
+.hb .yf-auth__tabs button{border-radius:999px!important;font:600 14px var(--hb-sans);text-transform:none;letter-spacing:0;flex:1;min-height:40px}
+.hb .yf-auth__tabs [aria-selected="true"]{background:var(--hb-ink)!important;color:#fff!important}
 .hb .yf-auth__alt{border-radius:999px!important;border:1px solid var(--hb-line)!important;background:rgba(255,255,255,.7)!important}
 .hb .yf-auth__cc{border-radius:16px!important;border:1px solid var(--hb-line)!important;background:rgba(255,255,255,.85)!important;font-family:var(--hb-mono)}
 .hb .yf-otp input,.hb .yf-auth__otp input{font:700 22px var(--hb-mono)!important;border-radius:14px!important;border:1px solid var(--hb-line)!important;background:rgba(255,255,255,.9)!important;text-align:center}

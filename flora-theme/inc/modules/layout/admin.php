@@ -430,33 +430,18 @@ function yf_layout_admin_subscribers() {
 	global $wpdb;
 	yf_layout_nl_maybe_install();
 	$table  = yf_layout_nl_table();
-	$paged  = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	$per    = 50;
-	$counts = array(
-		'active'       => 0,
-		'pending'      => 0,
-		'unsubscribed' => 0,
-	);
-	foreach ( (array) $wpdb->get_results( "SELECT status, COUNT(*) AS n FROM {$table} GROUP BY status" ) as $r ) { // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery
-		$counts[ $r->status ] = (int) $r->n;
-	}
-	$total = array_sum( $counts );
-	$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT id, email, status, lang, source, created_at FROM {$table} ORDER BY id DESC LIMIT %d OFFSET %d", $per, ( $paged - 1 ) * $per ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery
 	$labels = array(
 		'active'       => __( 'Active', 'yalla-flora' ),
 		'pending'      => __( 'Waiting for confirmation', 'yalla-flora' ),
 		'unsubscribed' => __( 'Unsubscribed', 'yalla-flora' ),
 	);
+	$counts = array_fill_keys( array_keys( $labels ), 0 );
+	foreach ( (array) $wpdb->get_results( "SELECT status, COUNT(*) AS n FROM {$table} GROUP BY status" ) as $r ) { // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery
+		$counts[ $r->status ] = (int) $r->n;
+	}
 	?>
 	<div class="yl-tile yl-card">
-		<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between">
-			<h2 class="yl-h2" style="margin:0"><?php esc_html_e( 'Newsletter subscribers', 'yalla-flora' ); ?></h2>
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<input type="hidden" name="action" value="yf_layout_nl_export">
-				<?php wp_nonce_field( 'yf_layout_nl_export' ); ?>
-				<button class="yl-btn" type="submit"<?php disabled( 0 === $counts['active'] ); ?>><?php yf_ui_e_icon( 'download', 16 ); ?><?php esc_html_e( 'Export active (CSV)', 'yalla-flora' ); ?></button>
-			</form>
-		</div>
+		<h2 class="yl-h2"><?php esc_html_e( 'Newsletter subscribers', 'yalla-flora' ); ?></h2>
 		<p class="yl-mut">
 			<?php
 			foreach ( $labels as $k => $l ) {
@@ -464,93 +449,8 @@ function yf_layout_admin_subscribers() {
 			}
 			?>
 		</p>
-		<?php if ( ! $rows ) : ?>
-			<div class="yl-empty"><b><?php esc_html_e( 'No subscribers yet', 'yalla-flora' ); ?></b><span><?php esc_html_e( 'Addresses appear here when visitors sign up in the footer, a section or a popup.', 'yalla-flora' ); ?></span></div>
-		<?php else : ?>
-			<div style="overflow:auto">
-			<table class="yl-tbl">
-				<thead><tr><th><?php esc_html_e( 'Email', 'yalla-flora' ); ?></th><th><?php esc_html_e( 'Status', 'yalla-flora' ); ?></th><th><?php esc_html_e( 'Language', 'yalla-flora' ); ?></th><th><?php esc_html_e( 'Form', 'yalla-flora' ); ?></th><th><?php esc_html_e( 'Date', 'yalla-flora' ); ?></th><th></th></tr></thead>
-				<tbody>
-				<?php foreach ( $rows as $r ) : ?>
-					<tr>
-						<td><?php echo esc_html( $r->email ); ?></td>
-						<td><?php echo esc_html( isset( $labels[ $r->status ] ) ? $labels[ $r->status ] : $r->status ); ?></td>
-						<td><?php echo esc_html( strtoupper( $r->lang ) ); ?></td>
-						<td><?php echo esc_html( $r->source ); ?></td>
-						<td><?php echo esc_html( mysql2date( get_option( 'date_format' ), get_date_from_gmt( $r->created_at ) ) ); ?></td>
-						<td>
-							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-								<input type="hidden" name="action" value="yf_layout_nl_delete">
-								<input type="hidden" name="id" value="<?php echo (int) $r->id; ?>">
-								<?php wp_nonce_field( 'yf_layout_nl_delete_' . (int) $r->id ); ?>
-								<button class="yl-btn ghost" type="submit" data-yl-confirm="<?php esc_attr_e( 'Delete this address?', 'yalla-flora' ); ?>"><?php esc_html_e( 'Delete', 'yalla-flora' ); ?></button>
-							</form>
-						</td>
-					</tr>
-				<?php endforeach; ?>
-				</tbody>
-			</table>
-			</div>
-			<?php
-			$pages = (int) ceil( $total / $per );
-			if ( $pages > 1 ) {
-				echo '<p style="display:flex;gap:6px;flex-wrap:wrap">';
-				for ( $i = 1; $i <= $pages; $i++ ) {
-					echo '<a class="yl-btn' . ( $i === $paged ? '' : ' ghost' ) . '" href="' . esc_url( yf_admin_url( 'footer', array( 'tab' => 'subscribers', 'paged' => $i ) ) ) . '">' . esc_html( number_format_i18n( $i ) ) . '</a>';
-				}
-				echo '</p>';
-			}
-			?>
-		<?php endif; ?>
+		<p><?php esc_html_e( 'Everyone who signs up in the footer, a section or a popup joins your contacts. Search, sort into lists, export and delete them there, and write to them from Email campaigns.', 'yalla-flora' ); ?></p>
+		<p style="margin-block-end:0"><a class="yl-btn pri" href="<?php echo esc_url( yf_admin_url( 'campaigns', array( 'tab' => 'people' ) ) ); ?>"><?php yf_ui_e_icon( 'users', 16 ); ?><?php esc_html_e( 'Open the contacts', 'yalla-flora' ); ?></a></p>
 	</div>
 	<?php
 }
-
-/**
- * CSV export of active subscribers.
- */
-function yf_layout_admin_nl_export() {
-	check_admin_referer( 'yf_layout_nl_export' );
-	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'You are not allowed to do this.', 'yalla-flora' ) );
-	}
-	global $wpdb;
-	$table = yf_layout_nl_table();
-	$rows  = $wpdb->get_results( "SELECT email, lang, source, created_at, confirmed_at FROM {$table} WHERE status = 'active' ORDER BY id ASC", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery
-	nocache_headers();
-	header( 'Content-Type: text/csv; charset=utf-8' );
-	header( 'Content-Disposition: attachment; filename=subscribers-' . gmdate( 'Y-m-d' ) . '.csv' );
-	$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
-	fputcsv( $out, array( 'email', 'language', 'source', 'subscribed_utc', 'confirmed_utc' ) );
-	foreach ( (array) $rows as $r ) {
-		// Neutralise spreadsheet formulas.
-		$r = array_map(
-			function ( $v ) {
-				$v = (string) $v;
-				return preg_match( '/^[=+\-@]/', $v ) ? "'" . $v : $v;
-			},
-			$r
-		);
-		fputcsv( $out, array_values( $r ) );
-	}
-	fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
-	exit;
-}
-add_action( 'admin_post_yf_layout_nl_export', 'yf_layout_admin_nl_export' );
-
-/**
- * Deletes one subscriber.
- */
-function yf_layout_admin_nl_delete() {
-	$id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked next line.
-	check_admin_referer( 'yf_layout_nl_delete_' . $id );
-	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'You are not allowed to do this.', 'yalla-flora' ) );
-	}
-	global $wpdb;
-	$wpdb->delete( yf_layout_nl_table(), array( 'id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-	yf_admin_flash( 'ok', __( 'Address deleted.', 'yalla-flora' ) );
-	wp_safe_redirect( yf_admin_url( 'footer', array( 'tab' => 'subscribers' ) ) );
-	exit;
-}
-add_action( 'admin_post_yf_layout_nl_delete', 'yf_layout_admin_nl_delete' );

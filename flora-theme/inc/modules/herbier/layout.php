@@ -201,6 +201,16 @@ function yf_hb_lang_pill() {
 }
 
 /**
+ * The small arrow after a link's words, pointing the way the page is read.
+ *
+ * @param bool $back Back instead of on.
+ * @return string
+ */
+function yf_hb_arrow( $back = false ) {
+	return yf_rtl() === (bool) $back ? '→' : '←';
+}
+
+/**
  * The wordmark: the shop's name in lower case, its words joined by a
  * poppy middle dot ("kech·flora").
  *

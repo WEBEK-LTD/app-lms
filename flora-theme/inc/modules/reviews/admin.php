@@ -295,7 +295,7 @@ function yf_reviews_edit_screen( $id ) {
 	$products = yf_reviews_product_options();
 	$problems = $item['author'] || $item['text'] ? yf_reviews_item_problems( $item ) : array();
 	?>
-	<p><a href="<?php echo esc_url( yf_admin_url( 'reviews' ) ); ?>"><?php yf_ui_e_icon( 'arrow-left', 15 ); ?><?php esc_html_e( 'All reviews', 'yalla-flora' ); ?></a></p>
+	<p><a class="yl-btn ghost" href="<?php echo esc_url( yf_admin_url( 'reviews' ) ); ?>"><?php yf_ui_e_icon( 'arrow-left', 15, 'yl-flip' ); ?><?php esc_html_e( 'All reviews', 'yalla-flora' ); ?></a></p>
 	<?php if ( $problems ) : ?>
 		<div class="yl-alert"><?php yf_ui_e_icon( 'triangle-alert', 17 ); ?><span><b><?php esc_html_e( 'Not shown yet:', 'yalla-flora' ); ?></b> <?php echo esc_html( implode( ' ', $problems ) ); ?></span></div>
 	<?php endif; ?>

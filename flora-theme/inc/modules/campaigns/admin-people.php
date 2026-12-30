@@ -136,6 +136,7 @@ function yf_cmp_contacts( array $a ) {
 			'from'   => yf_cmp_source_says( $r->source ),
 			'agreed' => (string) $r->consent_text,
 			'day'    => wp_date( (string) get_option( 'date_format', 'j F Y' ), (int) strtotime( $r->created_at . ' UTC' ) ),
+			'sure'   => $r->confirmed_at ? wp_date( (string) get_option( 'date_format', 'j F Y' ), (int) strtotime( $r->confirmed_at . ' UTC' ) ) : '',
 			'lists'  => array_values( $on[ $r->email ] ?? array() ),
 			'in'     => array_keys( $on[ $r->email ] ?? array() ),
 		);

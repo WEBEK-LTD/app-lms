@@ -398,7 +398,7 @@
 .ys-page.is-people,.ys-page.is-send{overflow:auto;overscroll-behavior:contain;background:radial-gradient(900px 420px at 82% -8%,var(--brand-soft),transparent 72%) no-repeat,var(--bg)}
 .ys-wrap{display:grid;grid-template-columns:minmax(0,1fr) 372px;align-items:start;gap:60px;max-inline-size:1240px;margin-inline:auto;padding:48px 36px 96px}
 .ys-main{min-inline-size:0}
-.ys-main[inert]{opacity:.55}
+.ys-main[inert],.ys-part[inert]{opacity:.55}
 .yl-root .ys-title h1{margin:0;font-size:clamp(30px,3.5vw,48px);line-height:1.03;letter-spacing:-.048em;font-weight:700;text-wrap:balance}
 [dir=rtl] .ys-title h1{letter-spacing:0;line-height:1.22}
 .yl-root .ys-title p{max-inline-size:58ch;margin:14px 0 0;color:var(--mut);font-size:16px;line-height:1.55}

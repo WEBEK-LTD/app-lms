@@ -21,7 +21,7 @@ $hb_ids = function_exists( 'yf_hb_products' ) ? yf_hb_products( 'best', 4 ) : ar
 			<?php yf_hb_part( 'content/searchform' ); ?>
 			<div class="hb-ctas">
 				<?php if ( yf_wc() ) : ?>
-					<a class="hb-btn" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><span><?php esc_html_e( 'Every specimen', 'yalla-flora' ); ?></span><span class="hb-btn__arrow" aria-hidden="true">→</span></a>
+					<a class="hb-btn" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><span><?php esc_html_e( 'Every specimen', 'yalla-flora' ); ?></span><span class="hb-btn__arrow" aria-hidden="true"><?php echo yf_hb_icon( 'arrow_forward', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span></a>
 				<?php endif; ?>
 				<a class="hb-btn hb-btn--line" href="<?php echo esc_url( home_url( '/' ) ); ?>"><span><?php esc_html_e( 'Home', 'yalla-flora' ); ?></span></a>
 			</div>

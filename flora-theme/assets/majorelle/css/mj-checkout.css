@@ -99,6 +99,7 @@
 	.mj .yf-co__rail::-webkit-scrollbar{display:none}
 	.mj .yf-co__rail>*{flex:none}
 	.mj.woocommerce-checkout .mj-tabbar{display:none}
+	body.mj.woocommerce-checkout{--yf-float-offset:0px}
 }
 @media (max-width:760px){.mj .yf-co__bag:not([open])~.yf-co__recap{display:none}.mj .yf-co__bag-n{font-family:var(--mj-mono);font-size:12.5px}}
 .mj-authstage{position:relative;display:grid;place-items:end center;inline-size:100%;aspect-ratio:4/5;max-block-size:560px;border-radius:var(--mj-radius);background:radial-gradient(60% 55% at 50% 45%,var(--mj-tint-1,var(--mj-blush)),rgba(255,255,255,0) 72%),linear-gradient(180deg,#fff,var(--mj-bg));overflow:hidden;isolation:isolate}

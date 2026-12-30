@@ -37,6 +37,9 @@
 .yf-gallery__list img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .yf-rich{background:#fff;border-radius:12px;overflow:hidden;color:#111}
 /* small shared pieces for module screens */
+.yl-root[dir=rtl] .yl-flip{transform:scaleX(-1)}
+/* Arabic letters join: no space is added or taken between them. */
+.yl-root[dir=rtl] :not(input,code,kbd,[dir=ltr],[dir=ltr] *){letter-spacing:0!important}
 .yf-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 .yf-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--chip);color:var(--mut)}
 .yf-pill.ok{background:var(--ok-soft);color:var(--ok)}.yf-pill.w{background:var(--warn-soft);color:var(--warn)}.yf-pill.b{background:var(--bad-soft);color:var(--bad)}

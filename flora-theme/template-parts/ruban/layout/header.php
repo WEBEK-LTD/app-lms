@@ -69,7 +69,7 @@ $rb_chip = yf_rb_chip_words( $rb_st );
 				<label class="screen-reader-text" for="rb-q"><?php esc_html_e( 'Search the shop', 'yalla-flora' ); ?></label>
 				<input id="rb-q" type="search" name="s" placeholder="<?php esc_attr_e( 'Roses, a vase, chocolates…', 'yalla-flora' ); ?>">
 				<?php if ( yf_wc() ) : ?><input type="hidden" name="post_type" value="product"><?php endif; ?>
-				<button type="submit" class="rb-ib rb-ib--ink" aria-label="<?php esc_attr_e( 'Search', 'yalla-flora' ); ?>"><?php yf_e_icon( 'arrow_forward', 20 ); ?></button>
+				<button type="submit" class="rb-ib rb-ib--ink" aria-label="<?php esc_attr_e( 'Search', 'yalla-flora' ); ?>"><?php yf_e_icon( yf_rtl() ? 'arrow_back' : 'arrow_forward', 20 ); ?></button>
 			</form>
 		</details>
 		<?php if ( yf_wc() ) : ?>

@@ -18,8 +18,8 @@ $hb_links = paginate_links(
 		'current'   => max( 1, (int) get_query_var( 'paged' ) ),
 		'type'      => 'array',
 		'mid_size'  => 2,
-		'prev_text' => '← ' . __( 'Previous', 'yalla-flora' ),
-		'next_text' => __( 'Next', 'yalla-flora' ) . ' →',
+		'prev_text' => yf_hb_arrow( true ) . ' ' . __( 'Previous', 'yalla-flora' ),
+		'next_text' => __( 'Next', 'yalla-flora' ) . ' ' . yf_hb_arrow(),
 	)
 );
 if ( ! $hb_links ) {

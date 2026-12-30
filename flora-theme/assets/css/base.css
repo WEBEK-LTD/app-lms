@@ -91,6 +91,9 @@ html.yf-locked body{padding-inline-end:var(--yf-sb,0)}
 [dir="rtl"] :is(.yf-display,.yf-h1,.yf-h2){line-height:var(--yf-lh-head);letter-spacing:0;font-weight:400}
 .yf-accent{font-family:var(--yf-font-accent);font-style:italic;font-weight:inherit;color:var(--yf-rose);letter-spacing:-.01em}
 [dir="rtl"] .yf-accent{font-style:normal;letter-spacing:0}
+/* Arabic letters join: space added or taken between them breaks the words, so there is none, in any template.
+   Latin marks set large, codes and fields keep theirs. */
+html[lang^="ar"] body :not(input,bdi,code,kbd,[dir="ltr"],[lang="en"],[lang="fr"],.yf-logo__word,.rb-ft__big,.rb-ft__big *,.hb-logo,.hb-logo *,.hb-bh__word,.hb-bh__word *,.hb-ss__d,.hb-ss__colon,.hb-app__no,.hb-footer__word,.hb-footer__word *){letter-spacing:0!important}
 :is(.yf-section--wine,.yf-section--moss,.yf-on-dark) .yf-accent{color:var(--yf-blush)}
 .yf-eyebrow{display:inline-flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 var(--yf-s4);font:600 var(--yf-fs-xs)/1.3 var(--yf-font-body);letter-spacing:var(--yf-track-eyebrow);text-transform:uppercase;color:var(--yf-ink-2);text-decoration:none}
 a.yf-eyebrow:hover{color:var(--yf-rose)}

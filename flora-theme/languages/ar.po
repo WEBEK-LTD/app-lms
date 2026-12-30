@@ -16871,3 +16871,16 @@ msgstr "كاملة"
 msgctxt "a popup, an offer"
 msgid "Off"
 msgstr "متوقف"
+
+msgid "Everyone who signs up in the footer, a section or a popup joins your contacts. Search, sort into lists, export and delete them there, and write to them from Email campaigns."
+msgstr "كل من يشترك من التذييل أو من قسم أو من نافذة منبثقة ينضم إلى جهات الاتصال لديك. هناك تبحث عنهم وترتّبهم في قوائم وتصدّرهم وتحذفهم، وتراسلهم من الحملات البريدية."
+
+msgid "Open the contacts"
+msgstr "فتح جهات الاتصال"
+
+msgctxt "date"
+msgid "Confirmed"
+msgstr "تاريخ التأكيد"
+
+msgid "Agreed to"
+msgstr "وافق على"

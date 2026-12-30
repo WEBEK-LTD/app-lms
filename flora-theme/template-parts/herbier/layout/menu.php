@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 $hb_tree = yf_hb_menu_tree( has_nav_menu( 'primary' ) ? 'primary' : 'mobile' );
 ?>
 <div class="hb-menu" id="hb-menu" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Menu', 'yalla-flora' ); ?>" data-yf-layer hidden>
-	<div class="hb-menu__in">
+	<div class="hb-menu__in" data-yf-suggest-scope>
 		<div class="hb-menu__top">
 			<?php echo yf_hb_wordmark(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 			<button type="button" class="hb-pill hb-glass" data-yf-close><?php esc_html_e( 'Close', 'yalla-flora' ); ?><?php echo yf_hb_icon( 'close', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
@@ -19,13 +19,14 @@ $hb_tree = yf_hb_menu_tree( has_nav_menu( 'primary' ) ? 'primary' : 'mobile' );
 		<form class="hb-menu__search hb-glass" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<?php echo yf_hb_icon( 'search', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<label class="hb-vh" for="hb-menu-s"><?php esc_html_e( 'Search the shop', 'yalla-flora' ); ?></label>
-			<input id="hb-menu-s" type="search" name="s" placeholder="<?php esc_attr_e( 'A flower, a colour, a name…', 'yalla-flora' ); ?>" autocomplete="off">
+			<input id="hb-menu-s" type="search" name="s" placeholder="<?php esc_attr_e( 'A flower, a colour, a name…', 'yalla-flora' ); ?>" autocomplete="off" data-yf-suggest-input aria-controls="hb-menu-found" aria-autocomplete="list">
 			<?php if ( yf_wc() ) : ?>
 				<input type="hidden" name="post_type" value="product">
 			<?php endif; ?>
 			<button type="submit" class="hb-bag" aria-label="<?php esc_attr_e( 'Search', 'yalla-flora' ); ?>"><?php echo yf_hb_icon( 'arrow_forward', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 		</form>
-		<nav aria-label="<?php esc_attr_e( 'Main menu', 'yalla-flora' ); ?>">
+		<div class="hb-menu__found" id="hb-menu-found" role="listbox" aria-label="<?php esc_attr_e( 'Suggestions', 'yalla-flora' ); ?>" data-yf-suggest hidden></div>
+		<nav aria-label="<?php esc_attr_e( 'Main menu', 'yalla-flora' ); ?>" data-yf-suggest-idle>
 			<ol class="hb-menu__list">
 				<?php
 				$hb_n = 0;

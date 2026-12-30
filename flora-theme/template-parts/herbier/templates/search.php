@@ -59,7 +59,7 @@ while ( have_posts() ) {
 			<header class="hb-searchres__head">
 				<p class="hb-kick"><span class="hb-mono"><?php echo esc_html( yf_hb_no( max( $hb_more, count( $hb_products ) ) ) ); ?></span> <?php esc_html_e( 'Specimens', 'yalla-flora' ); ?></p>
 				<?php if ( $hb_more > count( $hb_products ) ) : ?>
-					<a class="hb-link" href="<?php echo esc_url( add_query_arg( array( 's' => rawurlencode( $hb_q ), 'post_type' => 'product' ), home_url( '/' ) ) ); ?>"><?php echo esc_html( sprintf( /* translators: %d: number of products */ __( 'See all %d specimens', 'yalla-flora' ), $hb_more ) ); ?> <span aria-hidden="true">→</span></a>
+					<a class="hb-link" href="<?php echo esc_url( add_query_arg( array( 's' => rawurlencode( $hb_q ), 'post_type' => 'product' ), home_url( '/' ) ) ); ?>"><?php echo esc_html( sprintf( /* translators: %d: number of products */ __( 'See all %d specimens', 'yalla-flora' ), $hb_more ) ); ?> <span aria-hidden="true"><?php echo esc_html( yf_hb_arrow() ); ?></span></a>
 				<?php endif; ?>
 			</header>
 			<ul class="hb-panes">

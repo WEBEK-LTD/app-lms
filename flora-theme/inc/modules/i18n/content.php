@@ -295,6 +295,33 @@ function yf_i18n_wc_product_description( $value, $product ) {
 add_filter( 'woocommerce_product_get_description', 'yf_i18n_wc_product_description', 5, 2 );
 
 /**
+ * A search over the translations of the visitor's language, as SQL: every
+ * word has to be there, in any order, as in WordPress's own search.
+ *
+ * @param string[] $words  Words.
+ * @param string[] $fields Fields to look in: title, excerpt, content.
+ * @return string SQL; '' when there is no word to look for.
+ */
+function yf_i18n_search_sql( array $words, array $fields ) {
+	global $wpdb;
+	$keys = array();
+	foreach ( $fields as $field ) {
+		$keys[] = '_yf_tr_' . yf_lang() . '_' . $field;
+	}
+	$in  = implode( ',', array_fill( 0, count( $keys ), '%s' ) );
+	$all = array();
+	foreach ( array_slice( $words, 0, 8 ) as $word ) {
+		$word = trim( (string) $word );
+		if ( '' === $word || '-' === $word[0] ) { // "-rose" leaves roses out: WordPress's part of the search does that.
+			continue;
+		}
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- $in holds one %s for each key.
+		$all[] = $wpdb->prepare( "EXISTS (SELECT 1 FROM {$wpdb->postmeta} yftr WHERE yftr.post_id = {$wpdb->posts}.ID AND yftr.meta_key IN ($in) AND yftr.meta_value LIKE %s)", array_merge( $keys, array( '%' . $wpdb->esc_like( $word ) . '%' ) ) );
+	}
+	return $all ? '( ' . implode( ' AND ', $all ) . ' )' : '';
+}
+
+/**
  * Search also looks in the translations of the visitor's language.
  *
  * @param string   $search SQL.
@@ -305,18 +332,35 @@ function yf_i18n_posts_search( $search, $q ) {
 	if ( '' === $search || ! $q->is_search() || ! yf_i18n_translating() ) {
 		return $search;
 	}
-	$s = trim( (string) $q->get( 's' ) );
-	if ( '' === $s ) {
-		return $search;
-	}
-	global $wpdb;
-	$lang = yf_lang();
-	$keys = array( '_yf_tr_' . $lang . '_title', '_yf_tr_' . $lang . '_excerpt', '_yf_tr_' . $lang . '_content' );
-	$like = '%' . $wpdb->esc_like( $s ) . '%';
-	$or   = $wpdb->prepare( "EXISTS (SELECT 1 FROM {$wpdb->postmeta} yftr WHERE yftr.post_id = {$wpdb->posts}.ID AND yftr.meta_key IN (%s,%s,%s) AND yftr.meta_value LIKE %s)", $keys[0], $keys[1], $keys[2], $like );
-	return ' AND ( ( 1=1 ' . $search . ' ) OR ' . $or . ' ) ';
+	$words = $q->get( 'search_terms' );
+	$tr    = yf_i18n_search_sql( is_array( $words ) && $words ? $words : array( (string) $q->get( 's' ) ), array( 'title', 'excerpt', 'content' ) );
+	return '' === $tr ? $search : ' AND ( ( 1=1 ' . $search . ' ) OR ' . $tr . ' ) ';
 }
 add_filter( 'posts_search', 'yf_i18n_posts_search', 20, 2 );
+
+/**
+ * The suggestions shown while a visitor types come from WooCommerce's Store
+ * API, which compares the search with the name in the shop's main language
+ * only. The translated name counts too.
+ *
+ * @param array    $clauses SQL clauses.
+ * @param WP_Query $q       Query.
+ * @return array
+ */
+function yf_i18n_store_search( $clauses, $q ) {
+	$s = (string) $q->get( 'search' );
+	if ( '' === trim( $s ) || empty( $clauses['where'] ) || ! yf_i18n_translating() ) {
+		return $clauses;
+	}
+	global $wpdb;
+	$name = $wpdb->prepare( "{$wpdb->posts}.post_title LIKE %s", '%' . $wpdb->esc_like( $s ) . '%' );
+	$tr   = yf_i18n_search_sql( (array) preg_split( '/\s+/u', trim( $s ), -1, PREG_SPLIT_NO_EMPTY ), array( 'title' ) );
+	if ( '' !== $tr ) {
+		$clauses['where'] = str_replace( $name, '( ' . $name . ' OR ' . $tr . ' )', $clauses['where'] );
+	}
+	return $clauses;
+}
+add_filter( 'posts_clauses', 'yf_i18n_store_search', 20, 2 );
 
 /* -------------------------------------------------------------- terms */
 

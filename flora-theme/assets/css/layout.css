@@ -171,7 +171,7 @@
 .yf-searchform:focus-within{border-color:var(--yf-rose)}
 .yf-searchform__input::-webkit-search-cancel-button{-webkit-appearance:none}
 .yf-searchform__go{flex:none;padding:8px 0;border:0;background:none;color:inherit;font:600 var(--yf-fs-xs)/1 var(--yf-font-body);letter-spacing:.14em;text-transform:uppercase}
-[dir="rtl"] .yf-searchform__go{letter-spacing:0}
+[dir="rtl"] :is(.yf-searchform__go,.yf-searchform__input){letter-spacing:0}
 .yf-searchform--big{max-width:none}
 .yf-searchform--big .yf-searchform__input{min-height:72px;font:300 clamp(1.6rem,1.1rem + 2.2vw,2.8rem)/1.2 var(--yf-font-display);letter-spacing:-.01em}
 .yf-searchform--band{margin-top:24px}

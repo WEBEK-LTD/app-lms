@@ -1,6 +1,6 @@
 <?php
 /**
- * Herbier: the end of the page (footer, search, menu, scripts).
+ * Herbier: the end of the page (footer, menu, scripts).
  *
  * @package YallaFlora
  */
@@ -13,7 +13,6 @@ defined( 'ABSPATH' ) || exit;
 do_action( 'yf_before_footer' );
 yf_hb_part( 'layout/footer' );
 yf_hb_part( 'layout/menu' );
-yf_hb_part( 'layout/search' );
 yf_hb_part( 'layout/tabbar' );
 wp_footer();
 ?>

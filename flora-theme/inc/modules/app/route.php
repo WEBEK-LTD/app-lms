@@ -113,7 +113,7 @@ function yf_app_route() {
 	}
 	header( 'Vary: User-Agent' );
 	status_header( 200 );
-	yf_app_section_enqueue();
+	add_action( 'wp_enqueue_scripts', 'yf_app_page_enqueue', 45 );
 	add_filter( 'pre_get_document_title', 'yf_app_document_title', 120 );
 	add_filter( 'body_class', 'yf_app_page_body_class' );
 	get_header();
@@ -126,6 +126,17 @@ function yf_app_route() {
 	exit;
 }
 add_action( 'template_redirect', 'yf_app_route', 5 );
+
+/**
+ * The page's files, at their usual turn: after WordPress's and the shop's
+ * own, so that the template's rules win as they do on every other page.
+ */
+function yf_app_page_enqueue() {
+	yf_app_section_enqueue();
+	if ( function_exists( 'yf_sections_enqueue' ) ) {
+		yf_sections_enqueue();
+	}
+}
 
 /**
  * The page's title.

@@ -283,7 +283,7 @@ a:hover>.mj-arrow,.mj-link:hover .mj-arrow{transform:translateX(4px)}
 	.mj .mj-tabbar .yf-cartbtn.mj-tab--bag{flex:none;display:grid;place-items:center;inline-size:52px;block-size:52px;min-block-size:0;border-radius:50%;background:var(--mj-ink);color:#fff;padding:0}
 	.mj-tabbar .mj-tab--bag svg{inline-size:22px;block-size:22px}
 	.mj-tabbar .mj-tab--bag .yf-cartbtn__count{position:absolute;inset-block-start:-4px;inset-inline-end:-4px;min-inline-size:20px;block-size:20px;border-radius:10px;background:var(--mj-accent);color:#fff;font:600 10.5px/20px var(--mj-mono);box-shadow:0 0 0 3px #fff}
-	body.mj{padding-block-end:calc(96px + env(safe-area-inset-bottom))}
+	body.mj{padding-block-end:calc(96px + env(safe-area-inset-bottom));--yf-float-offset:calc(76px + env(safe-area-inset-bottom))} /* what floats stands above the bar */
 	.mj .yf-totop,.mj .yf-wa-float{inset-block-end:calc(96px + env(safe-area-inset-bottom))}
 	.mj-header .yf-tool--cart{display:inline-flex}
 }

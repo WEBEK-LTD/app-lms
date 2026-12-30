@@ -1282,7 +1282,7 @@ function yf_cmp_export() {
 		exit;
 	}
 	$out = yf_cmp_csv_start( __( 'contacts', 'yalla-flora' ) . '-' . wp_date( 'Y-m-d' ) );
-	yf_cmp_csv( $out, array( __( 'Email', 'yalla-flora' ), __( 'First name', 'yalla-flora' ), __( 'Last name', 'yalla-flora' ), __( 'Language', 'yalla-flora' ), __( 'Status', 'yalla-flora' ), __( 'Came from', 'yalla-flora' ), _x( 'Since', 'date', 'yalla-flora' ), __( 'Lists', 'yalla-flora' ) ) );
+	yf_cmp_csv( $out, array( __( 'Email', 'yalla-flora' ), __( 'First name', 'yalla-flora' ), __( 'Last name', 'yalla-flora' ), __( 'Language', 'yalla-flora' ), __( 'Status', 'yalla-flora' ), __( 'Came from', 'yalla-flora' ), _x( 'Since', 'date', 'yalla-flora' ), __( 'Lists', 'yalla-flora' ), _x( 'Confirmed', 'date', 'yalla-flora' ), __( 'Agreed to', 'yalla-flora' ) ) );
 	$args = array(
 		'show' => isset( $_GET['show'] ) ? sanitize_key( wp_unslash( $_GET['show'] ) ) : '',
 		'list' => isset( $_GET['list'] ) ? absint( $_GET['list'] ) : 0,
@@ -1293,7 +1293,7 @@ function yf_cmp_export() {
 	for ( $page = 1; ; $page++ ) {
 		$got = yf_cmp_contacts( $args + array( 'page' => $page ) );
 		foreach ( $got['rows'] as $r ) {
-			yf_cmp_csv( $out, array( $r['email'], $r['first'], $r['last'], $r['lang'], $r['label'], $r['from'], $r['day'], implode( ' | ', $r['lists'] ) ) );
+			yf_cmp_csv( $out, array( $r['email'], $r['first'], $r['last'], $r['lang'], $r['label'], $r['from'], $r['day'], implode( ' | ', $r['lists'] ), $r['sure'], $r['agreed'] ) );
 		}
 		if ( count( $got['rows'] ) < 1000 ) {
 			break;

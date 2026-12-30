@@ -23,7 +23,7 @@ if ( ! $posts ) {
 $more = (int) get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : '';
 ?>
 <div class="hb-wrap">
-	<?php echo yf_hb_sec_head( $s, array( 'extra' => $more ? '<a class="hb-link hb-sec-head__more" href="' . esc_url( $more ) . '">' . esc_html__( 'The whole journal', 'yalla-flora' ) . ' <span aria-hidden="true">→</span></a>' : '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+	<?php echo yf_hb_sec_head( $s, array( 'extra' => $more ? '<a class="hb-link hb-sec-head__more" href="' . esc_url( $more ) . '">' . esc_html__( 'The whole journal', 'yalla-flora' ) . ' <span aria-hidden="true">' . yf_hb_arrow() . '</span></a>' : '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 	<ol class="hb-register">
 		<?php foreach ( $posts as $k => $p ) : ?>
 			<li><?php yf_hb_part( 'content/entry', array( 'post' => $p, 'n' => $k + 1 ) ); ?></li>

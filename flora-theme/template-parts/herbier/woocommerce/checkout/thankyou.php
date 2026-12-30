@@ -22,7 +22,7 @@ if ( $order->has_status( 'failed' ) ) :
 			<p class="hb-label"><?php esc_html_e( 'Not paid', 'yalla-flora' ); ?></p>
 			<p class="hb-receipt__lead"><?php esc_html_e( 'Your bank declined the payment, so the order is not confirmed yet. You can try again.', 'yalla-flora' ); ?></p>
 			<div class="hb-ctas">
-				<a class="hb-btn" href="<?php echo esc_url( $order->get_checkout_payment_url() ); ?>"><span><?php esc_html_e( 'Pay again', 'yalla-flora' ); ?></span><span class="hb-btn__arrow" aria-hidden="true">→</span></a>
+				<a class="hb-btn" href="<?php echo esc_url( $order->get_checkout_payment_url() ); ?>"><span><?php esc_html_e( 'Pay again', 'yalla-flora' ); ?></span><span class="hb-btn__arrow" aria-hidden="true"><?php echo yf_hb_icon( 'arrow_forward', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span></a>
 			</div>
 		</header>
 	</div>
@@ -110,9 +110,9 @@ $hb_details = function_exists( 'yf_delivery_order_details' ) ? yf_delivery_order
 		</div>
 		<div class="hb-ctas">
 			<?php if ( is_user_logged_in() ) : ?>
-				<a class="hb-btn hb-btn--line" href="<?php echo esc_url( $order->get_view_order_url() ); ?>"><span><?php esc_html_e( 'Follow the order', 'yalla-flora' ); ?></span><span class="hb-btn__arrow" aria-hidden="true">→</span></a>
+				<a class="hb-btn hb-btn--line" href="<?php echo esc_url( $order->get_view_order_url() ); ?>"><span><?php esc_html_e( 'Follow the order', 'yalla-flora' ); ?></span><span class="hb-btn__arrow" aria-hidden="true"><?php echo yf_hb_icon( 'arrow_forward', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span></a>
 			<?php endif; ?>
-			<a class="hb-btn" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><span><?php esc_html_e( 'Back to the herbarium', 'yalla-flora' ); ?></span><span class="hb-btn__arrow" aria-hidden="true">→</span></a>
+			<a class="hb-btn" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><span><?php esc_html_e( 'Back to the herbarium', 'yalla-flora' ); ?></span><span class="hb-btn__arrow" aria-hidden="true"><?php echo yf_hb_icon( 'arrow_forward', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span></a>
 		</div>
 	</aside>
 </div>

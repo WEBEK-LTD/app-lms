@@ -60,73 +60,56 @@ function yf_seo_sitemap_excluded() {
 }
 
 /**
- * Meta query that keeps indexable (and, outside the main language, translated) items.
+ * What the search settings and the translations decide for a language's files:
+ * the ids to leave out, and the ids to choose from (null: any).
+ *
+ * The few values it takes are read at once and compared here. The same rules
+ * as a meta query join each product's data with itself three times over, and
+ * a full shop then waits minutes for one file.
  *
  * @param string $lang       Language.
- * @param bool   $translated Require a translation.
+ * @param bool   $translated Only what has a translation.
  * @param string $kind       post | tax.
- * @return array
+ * @return array{out:int[],in:int[]|null}
  */
-function yf_seo_sitemap_meta_query( $lang, $translated, $kind ) {
+function yf_seo_sitemap_pick( $lang, $translated, $kind ) {
+	global $wpdb;
 	$main = yf_default_lang() === $lang;
-	$k    = yf_seo_meta_key( 'noindex' );
-	$kl   = yf_seo_meta_key( 'noindex', $lang );
-	$keep = array(
-		'relation' => 'OR',
-		array(
-			'key'     => $k,
-			'compare' => 'NOT EXISTS',
-		),
-		array(
-			'key'     => $k,
-			'value'   => '1',
-			'compare' => '!=',
-		),
-	);
+	$tax  = 'tax' === $kind;
+	$keys = array( 'all' => yf_seo_meta_key( 'noindex' ) );
 	if ( ! $main ) {
-		$keep[] = array(
-			'key'   => $kl,
-			'value' => '0',
-		);
-	}
-	$mq = array(
-		'relation' => 'AND',
-		$keep,
-	);
-	if ( ! $main ) {
-		$mq[] = array(
-			'relation' => 'OR',
-			array(
-				'key'     => $kl,
-				'compare' => 'NOT EXISTS',
-			),
-			array(
-				'key'     => $kl,
-				'value'   => '1',
-				'compare' => '!=',
-			),
-		);
+		$keys['own'] = yf_seo_meta_key( 'noindex', $lang );
 		if ( $translated ) {
-			$tr = array(
-				'relation' => 'OR',
-				array(
-					'key'     => '_yf_tr_' . $lang . ( 'tax' === $kind ? '_name' : '_title' ),
-					'value'   => '',
-					'compare' => '!=',
-				),
-			);
-			if ( 'post' === $kind ) {
-				$tr[] = array(
-					'key'     => '_yf_tr_' . $lang . '_page',
-					'value'   => 0,
-					'compare' => '>',
-					'type'    => 'NUMERIC',
-				);
+			$keys['name'] = '_yf_tr_' . $lang . ( $tax ? '_name' : '_title' );
+			if ( ! $tax ) {
+				$keys['page'] = '_yf_tr_' . $lang . '_page';
 			}
-			$mq[] = $tr;
 		}
 	}
-	return $mq;
+	$table = $tax ? $wpdb->termmeta : $wpdb->postmeta;
+	$id    = $tax ? 'term_id' : 'post_id';
+	$marks = implode( ',', array_fill( 0, count( $keys ), '%s' ) );
+	// phpcs:ignore WordPress.DB.PreparedSQL, WordPress.DB.PreparedSQLPlaceholders, WordPress.DB.DirectDatabaseQuery -- table and column of WordPress, one %s for each key; the files are cached.
+	$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT $id AS id, meta_key AS k, meta_value AS v FROM $table WHERE meta_key IN ($marks) ORDER BY meta_id DESC", array_values( $keys ) ) );
+	$has  = array();
+	$name = array_flip( $keys );
+	foreach ( $rows as $r ) {
+		$has[ (int) $r->id ][ $name[ $r->k ] ] = trim( (string) $r->v ); // The oldest row wins, as in get_post_meta().
+	}
+	$out = array();
+	$in  = isset( $keys['name'] ) ? array() : null;
+	foreach ( $has as $item => $v ) {
+		$own = $v['own'] ?? '';
+		if ( '1' === $own || ( '1' === ( $v['all'] ?? '' ) && '0' !== $own ) ) {
+			$out[] = $item;
+		} elseif ( null !== $in && ( '' !== ( $v['name'] ?? '' ) || (int) ( $v['page'] ?? 0 ) > 0 ) ) {
+			$in[] = $item;
+		}
+	}
+	return array(
+		'out' => $out,
+		'in'  => $in,
+	);
 }
 
 /**
@@ -148,18 +131,27 @@ function yf_seo_sitemap_needs_translation( $type, $lang ) {
  * @return array
  */
 function yf_seo_sitemap_post_args( $type, $lang ) {
+	$pick = yf_seo_sitemap_pick( $lang, yf_seo_sitemap_needs_translation( $type, $lang ), 'post' );
+	$out  = array_merge( yf_seo_sitemap_excluded(), $pick['out'] );
+	if ( 'page' === $type && 'page' === get_option( 'show_on_front' ) ) {
+		$out[] = (int) get_option( 'page_on_front' );
+	}
 	$args = array(
 		'post_type'           => $type,
 		'post_status'         => 'publish',
 		'has_password'        => false,
-		'post__not_in'        => yf_seo_sitemap_excluded(),
 		'ignore_sticky_posts' => true,
 		'suppress_filters'    => true,
 		'no_found_rows'       => true,
 		'orderby'             => 'modified',
 		'order'               => 'DESC',
-		'meta_query'          => yf_seo_sitemap_meta_query( $lang, yf_seo_sitemap_needs_translation( $type, $lang ), 'post' ), // phpcs:ignore WordPress.DB.SlowDBQuery -- one query per sitemap file, cached.
 	);
+	if ( null === $pick['in'] ) {
+		$args['post__not_in'] = $out;
+	} else { // WP_Query reads one list or the other.
+		$in               = array_values( array_diff( $pick['in'], $out ) );
+		$args['post__in'] = $in ? $in : array( 0 );
+	}
 	if ( 'product' === $type && taxonomy_exists( 'product_visibility' ) ) {
 		$hidden = array( 'exclude-from-catalog' );
 		if ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) ) {
@@ -173,9 +165,6 @@ function yf_seo_sitemap_post_args( $type, $lang ) {
 				'operator' => 'NOT IN',
 			),
 		);
-	}
-	if ( 'page' === $type && 'page' === get_option( 'show_on_front' ) ) {
-		$args['post__not_in'][] = (int) get_option( 'page_on_front' );
 	}
 	return $args;
 }
@@ -191,10 +180,17 @@ function yf_seo_sitemap_term_args( $tax, $lang ) {
 	$args = array(
 		'taxonomy'   => $tax,
 		'hide_empty' => true,
-		'meta_query' => yf_seo_sitemap_meta_query( $lang, yf_seo_sitemap_needs_translation( $tax, $lang ), 'tax' ), // phpcs:ignore WordPress.DB.SlowDBQuery
 	);
+	$pick = yf_seo_sitemap_pick( $lang, yf_seo_sitemap_needs_translation( $tax, $lang ), 'tax' );
+	$out  = $pick['out'];
 	if ( 'product_cat' === $tax ) {
-		$args['exclude'] = array( (int) get_option( 'default_product_cat' ) ); // "Uncategorized".
+		$out[] = (int) get_option( 'default_product_cat' ); // "Uncategorized".
+	}
+	if ( null === $pick['in'] ) {
+		$args['exclude'] = $out;
+	} else {
+		$in              = array_values( array_diff( $pick['in'], $out ) );
+		$args['include'] = $in ? $in : array( PHP_INT_MAX ); // get_terms() reads 0 as "no list".
 	}
 	return $args;
 }

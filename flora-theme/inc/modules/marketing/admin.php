@@ -214,7 +214,7 @@ function yf_mk_when( $status, array $item ) {
 			return __( 'Sold out', 'yalla-flora' );
 		default:
 			if ( $start || $end ) {
-				return trim( ( $start ? yf_marketing_date( $start ) : __( 'Now', 'yalla-flora' ) ) . ' → ' . ( $end ? yf_marketing_date( $end ) : __( 'no end', 'yalla-flora' ) ) );
+				return trim( ( $start ? yf_marketing_date( $start ) : __( 'Now', 'yalla-flora' ) ) . ( is_rtl() ? ' ← ' : ' → ' ) . ( $end ? yf_marketing_date( $end ) : __( 'no end', 'yalla-flora' ) ) );
 			}
 			return __( 'No dates set', 'yalla-flora' );
 	}

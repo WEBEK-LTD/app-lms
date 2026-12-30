@@ -25,7 +25,7 @@ if ( is_array( $s['source'] ?? null ) && ! empty( $s['source']['cat'] ) ) {
 } elseif ( yf_wc() ) {
 	$more = (string) wc_get_page_permalink( 'shop' );
 }
-$extra = '' !== $more ? '<a class="hb-link hb-sec-head__more" href="' . esc_url( $more ) . '">' . esc_html__( 'Open the whole family', 'yalla-flora' ) . ' <span aria-hidden="true">→</span></a>' : '';
+$extra = '' !== $more ? '<a class="hb-link hb-sec-head__more" href="' . esc_url( $more ) . '">' . esc_html__( 'Open the whole family', 'yalla-flora' ) . ' <span aria-hidden="true">' . yf_hb_arrow() . '</span></a>' : '';
 if ( 'carousel' === $layout || 'rail' === $layout ) :
 	?>
 	<div class="hb-pin" data-hb-pin>

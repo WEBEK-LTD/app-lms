@@ -140,7 +140,10 @@ html.hb-root{background:var(--hb-bg);scroll-padding-top:calc(var(--hb-hdr) + 8px
 .hb-scope{background:var(--hb-bg);color:var(--hb-ink);font-family:var(--hb-sans);font-weight:500;font-size:16px;line-height:1.55}
 .hb-root body.hb{background:var(--hb-bg);color:var(--hb-ink);font-family:var(--hb-sans);font-weight:500;font-size:16px;line-height:1.55;letter-spacing:-.005em;font-feature-settings:"kern","liga";overflow-x:clip}
 .hb ::selection{background:var(--hb-poppy);color:var(--hb-on-poppy)}
-:where(.hb) :where(a){color:inherit;text-decoration:none}
+:where(.hb) :where(a){color:inherit}
+/* One step above WordPress's own "links are underlined" (a:where(…)); a link inside a text keeps its line. */
+:where(.hb) a{text-decoration:none}
+:where(.hb) :where(p,label,dd,blockquote,figcaption) a:where(:not([class])),:where(.hb) a:where(.woocommerce-privacy-policy-link,.woocommerce-terms-and-conditions-link,.showlogin,.showcoupon){text-decoration:underline;text-decoration-color:var(--hb-poppy);text-decoration-thickness:1.5px;text-underline-offset:3px}
 :where(.hb) :where(img){max-width:100%;height:auto;display:block}
 :where(.hb) :where(button){font:inherit;color:inherit}
 .hb :focus-visible{outline:2px solid var(--hb-ink);outline-offset:3px;box-shadow:none}
@@ -256,6 +259,16 @@ html[dir="rtl"] .hb-sunclock{padding:10px 14px 10px 20px}
 .hb-sunclock__cut{font-size:14px;font-weight:700;white-space:nowrap}
 .hb-sunclock.is-closed .hb-sunclock__cut{color:var(--hb-mute-t);font-weight:600}
 .hb-sunline{margin:0;text-align:center;color:var(--hb-mute-t);font-size:10.5px}
+/* the shop's clock inside a page: contact, delivery zones */
+.hb-clock{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-family:var(--hb-mono);font-size:12px;line-height:1.5;color:var(--hb-mute-t)}
+.hb-clock__place{text-transform:uppercase;letter-spacing:.08em}
+.hb-clock__time{direction:ltr;color:var(--hb-ink);font-variant-numeric:tabular-nums}
+.hb-clock__s{color:var(--hb-mute-t)}
+.hb-clock__cut{display:inline-flex;align-items:center;gap:8px;color:var(--hb-ink);font-family:var(--hb-sans);font-size:14px;font-weight:600}
+.hb-clock__dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--hb-poppy)}
+.hb-clock.is-closed .hb-clock__dot{background:transparent;box-shadow:inset 0 0 0 1px var(--hb-mute-t)}
+html[dir="rtl"] .hb-clock,html[dir="rtl"] .hb-clock__place{font-family:var(--hb-sans);letter-spacing:0}
+.hb-record+.hb-clock{margin-top:22px}
 
 /* Language: one pill that opens the others. */
 .hb-lang{position:relative}
@@ -276,17 +289,19 @@ html[dir="rtl"] .hb-sunclock{padding:10px 14px 10px 20px}
 	.hb-hdr.is-glass .hb-hdr__in{padding:6px 6px 6px 16px}
 	html[dir="rtl"] .hb-hdr.is-glass .hb-hdr__in{padding:6px 16px 6px 6px}
 	.hb-hdr .hb-sunclock{display:none}
-	.hb-logo{font-size:22px}
+	.hb-logo{font-size:min(22px,6vw)}
 	.hb-hdr .hb-pill{height:44px;padding:0 16px}
 	.hb-hdr .hb-bag{width:44px;height:44px}
 	.hb-hdr .hb-lang{display:none}
 }
 @media (max-width:760px){
-	.hb-hdr .hb-pill--menu{display:none}
+	.hb-hdr__rt{gap:8px}
+	.hb-hdr .hb-pill--menu{height:44px;padding:0 14px 0 16px} /* the one way to the search, the account and the languages here */
+	html[dir="rtl"] .hb-hdr .hb-pill--menu{padding:0 16px 0 14px}
 }
 
-/* ── Menu: a glass sheet under the sky ─────────────────────────────── */
-.hb-menu{position:fixed;inset:0;z-index:90;display:flex;justify-content:flex-end;background:rgba(233,239,232,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* ── Menu: a glass sheet, above an occasion's snow and its pause button ─ */
+.hb-menu{position:fixed;inset:0;z-index:110;display:flex;justify-content:flex-end;background:rgba(233,239,232,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .hb-menu[hidden]{display:none}
 .hb-menu__in{width:min(560px,100%);height:100%;overflow:auto;padding:22px 28px 40px;box-sizing:border-box;background:linear-gradient(180deg,rgba(214,232,243,.92),rgba(243,245,239,.96) 55%);border-inline-start:1px solid var(--hb-glass-edge);box-shadow:-30px 0 60px rgba(30,60,45,.12);display:flex;flex-direction:column;gap:26px;animation:hb-sheet-in .55s var(--hb-ease)}
 html[dir="rtl"] .hb-menu__in{animation-name:hb-sheet-in-rtl}
@@ -297,7 +312,28 @@ html[dir="rtl"] .hb-menu__in{animation-name:hb-sheet-in-rtl}
 .hb-menu__search input{flex:1;min-width:0;height:auto;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;font:600 16px var(--hb-sans);color:var(--hb-ink);outline:0}
 html[dir="rtl"] .hb-menu__search .hb-bag svg{transform:scaleX(-1)}
 .hb-menu__search:focus-within{box-shadow:0 0 0 2px var(--hb-ink),var(--hb-shadow)}
+.hb-menu__search input{text-overflow:ellipsis}
 .hb-menu__search input::placeholder{color:var(--hb-mute-t)}
+.hb-menu__search input::-webkit-search-cancel-button{-webkit-appearance:none;width:22px;height:22px;margin-inline-start:8px;cursor:pointer;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/contain no-repeat}
+/* what the shop finds while a name is typed: it takes the list's place */
+.hb-menu__found[hidden]{display:none}
+.hb-menu__found .yf-eyebrow{margin:0 0 12px;font:400 11px/1.4 var(--hb-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--hb-mute-t)}
+html[dir="rtl"] .hb-menu__found .yf-eyebrow{font-family:var(--hb-sans);font-size:13px;letter-spacing:0}
+.hb-menu__found ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--hb-ink)}
+.hb-menu__found li{border-bottom:1px solid var(--hb-hair);animation:hb-found .55s var(--hb-ease) both}
+.hb-menu__found li:nth-child(2){animation-delay:.05s}.hb-menu__found li:nth-child(3){animation-delay:.1s}.hb-menu__found li:nth-child(4){animation-delay:.15s}.hb-menu__found li:nth-child(5){animation-delay:.2s}.hb-menu__found li:nth-child(6){animation-delay:.25s}
+@keyframes hb-found{from{opacity:0;transform:translateY(16px)}}
+.hb-menu__found .yf-suggest__item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:16px;padding:10px 0;transition:color .3s,transform .35s var(--hb-ease)}
+.hb-menu__found .yf-suggest__item:is(:hover,.is-active){color:var(--hb-poppy-t);transform:translateX(8px)}
+html[dir="rtl"] .hb-menu__found .yf-suggest__item:is(:hover,.is-active){transform:translateX(-8px)}
+.hb-menu__found .yf-suggest__img{display:block;width:64px;height:64px;border-radius:20px;overflow:hidden;background:#fff}
+.hb-menu__found .yf-suggest__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--hb-ease)}
+.hb-menu__found .yf-suggest__item:is(:hover,.is-active) img{transform:scale(1.1)}
+.hb-menu__found .yf-suggest__name{font:700 17px/1.2 var(--hb-display);letter-spacing:-.02em}
+html[dir="rtl"] .hb-menu__found .yf-suggest__name{letter-spacing:0;line-height:1.45}
+.hb-menu__found .yf-suggest__price{font:400 13px/1.3 var(--hb-mono);color:var(--hb-ink);white-space:nowrap}
+.hb-menu__found .yf-suggest__none{margin:0;color:var(--hb-mute-t)}
+.hb-menu__found .yf-suggest__all{display:inline-flex;margin:18px 0 0;padding:0;border:0;background:none;color:var(--hb-ink);text-decoration:underline;text-decoration-color:var(--hb-poppy);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .hb-menu__list{list-style:none;margin:0;padding:0;border-top:1px solid var(--hb-ink)}
 .hb-menu__list>li{border-bottom:1px solid var(--hb-hair)}
 .hb-menu__link,.hb-menu__group>summary{display:flex;align-items:baseline;gap:16px;padding:16px 0;font-family:var(--hb-syne);font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1;letter-spacing:-.04em;cursor:pointer;list-style:none;transition:color .3s,transform .35s var(--hb-ease)}
@@ -362,8 +398,8 @@ html[dir="rtl"] .hb-footer__letter-t{font-weight:700;letter-spacing:0;line-heigh
 	.hb-tabbar .hb-tabbar__bag::after{display:none}
 	.hb-tabbar .hb-tabbar__bag:has(.is-empty){background:transparent;border:1px solid var(--hb-hair)}
 	.hb-tabbar .hb-tabbar__bag .is-empty{color:var(--hb-mute-t)}
-	.hb-root body.hb{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
-	.hb-root body.hb.woocommerce-checkout{padding-bottom:0}
+	.hb-root body.hb{padding-bottom:calc(80px + env(safe-area-inset-bottom));--yf-float-offset:calc(60px + env(safe-area-inset-bottom))} /* what floats stands above the bar */
+	.hb-root body.hb.woocommerce-checkout{padding-bottom:0;--yf-float-offset:0px}
 	.woocommerce-checkout .hb-tabbar{display:none}
 	.hb-footer{padding-bottom:calc(30px + 12px)}
 }
@@ -662,6 +698,7 @@ html[dir="rtl"] .hb-table thead th{font-family:var(--hb-sans);font-size:13px;let
 .hb-zones__facts>div{padding:16px 32px 16px 0;margin-inline-end:32px;border-inline-end:1px solid var(--hb-line)}
 .hb-zones__facts dt{font-family:var(--hb-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--hb-fg-2);margin-bottom:6px}
 html[dir="rtl"] .hb-zones__facts dt{font-family:var(--hb-sans);font-size:12px}
+.hb-zones__facts .hb-clock__place{display:none}
 .hb-zones__facts dd{margin:0;font-size:18px}
 .hb-zones__city th{font-family:var(--hb-display);font-size:1.5rem;padding-top:28px;background:transparent!important}
 .hb-zones__table tbody tr.hb-zones__city:hover{background:transparent}

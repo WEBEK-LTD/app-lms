@@ -792,7 +792,7 @@
 	}
 
 	function send() {
-		var box = h('div', { cls: 'ys-wrap' }), left = h('div', { cls: 'ys-main' }), when = h('div'), checks = h('div', { cls: 'ys-checks', 'aria-live': 'polite' }), env = envelope(), facts = h('dl', { cls: 'ys-letter' }), go, seq = 0, last = null, plan = S.plan, later = plan.at !== '', side, lang = S.lang;
+		var box = h('div', { cls: 'ys-wrap' }), left = h('div', { cls: 'ys-main' }), when = h('div'), moment = h('section', { cls: 'ys-part' }), checks = h('div', { cls: 'ys-checks', 'aria-live': 'polite' }), env = envelope(), facts = h('dl', { cls: 'ys-letter' }), go, seq = 0, last = null, plan = S.plan, later = plan.at !== '', side, lang = S.lang;
 
 		function changed() {
 			S.plan = plan;
@@ -898,11 +898,11 @@
 			go.classList.toggle('is-off', stop > 0);
 		}
 
-		/** Saves, then has the server look everything over. */
+		/** Saves, then has the server look everything over. A planned email too: a flower or a code in it may be gone since. */
 		var look = K.later(function () {
 			var mine = ++seq;
 			box.classList.add('is-busy');
-			S.save().then(function () {
+			(S.locked ? Promise.resolve() : S.save()).then(function () {
 				return K.post('check', { id: S.id, at: plan.at, repeats: plan.repeats });
 			}).then(function (r) {
 				if (mine === seq) {
@@ -964,10 +964,10 @@
 		}
 
 		go = h('button', { type: 'button', cls: 'yl-btn brand lg wide ys-go', onclick: launch });
-		side = h('aside', { cls: 'ys-aside ys-out' }, [env.el, facts, go, h('p', { cls: 'ys-hint', text: t('go_hint') })]);
+		side = h('aside', { cls: 'ys-aside ys-out' }, [env.el, facts, S.locked ? null : go, h('p', { cls: 'ys-hint', text: t('go_hint') })]);
 		K.add(left, [
 			h('div', { cls: 'ys-title' }, [h('h1', { text: t('send_heading') }), h('p', { text: t('send_heading_text') })]),
-			h('section', { cls: 'ys-part' }, [h('header', {}, [h('h2', { text: t('when') })]), when]),
+			K.add(moment, [h('header', {}, [h('h2', { text: t('when') })]), when]),
 			h('section', { cls: 'ys-part' }, [h('header', {}, [h('h2', { text: t('before') }), K.button({ icon: 'refresh-cw', label: t('look_again'), cls: 'ys-tool', size: 17, go: function () {
 				look();
 			} })]), checks, h('div', { cls: 'ys-tryout' }, [icon('mail-send', 22), h('p', {}, [h('b', { text: t('test_first') }), h('small', { text: t('test_first_text') })]), K.button({ text: t('test'), go: test })])])
@@ -975,8 +975,7 @@
 		K.add(box, [left, side]);
 		draw();
 		if (S.locked) {
-			left.setAttribute('inert', '');
-			go.disabled = true;
+			moment.setAttribute('inert', '');
 		}
 		window.addEventListener('focus', function () {
 			if (S.step === 'send' && !S.locked) {
@@ -986,11 +985,7 @@
 		return { el: box, show: function () {
 			lang = S.lang;
 			letter();
-			if (!S.locked) {
-				look();
-			} else {
-				rows([]);
-			}
+			look();
 		} };
 	}
 

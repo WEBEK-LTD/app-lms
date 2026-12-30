@@ -17682,3 +17682,16 @@ msgstr ""
 msgctxt "a popup, an offer"
 msgid "Off"
 msgstr ""
+
+msgid "Everyone who signs up in the footer, a section or a popup joins your contacts. Search, sort into lists, export and delete them there, and write to them from Email campaigns."
+msgstr ""
+
+msgid "Open the contacts"
+msgstr ""
+
+msgctxt "date"
+msgid "Confirmed"
+msgstr ""
+
+msgid "Agreed to"
+msgstr ""
