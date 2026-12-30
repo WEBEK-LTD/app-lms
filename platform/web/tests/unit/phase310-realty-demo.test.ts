@@ -10,6 +10,7 @@ import { pickerSections, studioDemoTemplate } from "@/lib/demo/picker";
 import { demoStudioScreens } from "@/lib/demo/screens";
 import { setupDemoApps, type DemoSetupDeps } from "@/lib/demo/setup";
 import { screenSrc } from "@/lib/marketing";
+import { REALTY_SAMPLE_PROJECTS } from "@/lib/realty/samples";
 import { addLead } from "@/lib/realty/leads";
 import { startingSettings } from "@/lib/realty/settings";
 import type { RealtyStore } from "@/lib/realty/store";
@@ -17,6 +18,8 @@ import { MemoryRealtyStore } from "@/lib/realty/store/memory";
 import { bookViewing } from "@/lib/realty/viewings";
 import { signContract } from "@/lib/realty/contract-flow";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
+import CONTENTS from "@/lib/studio-market/demo-contents/realty.json";
+import { plainScreen } from "@/lib/studio/plain-screens";
 import { existsSync } from "node:fs";
 import { KEY } from "./helpers";
 
@@ -88,5 +91,15 @@ describe("310.7 Nasma, the real estate company's demo", () => {
     const after = await look();
     expect(after).toEqual({ ...first, contracts: [["1002", "signed", "2026-09-15"], ["V3", "sent", "2027-01-26"]], visits: [["Rawda Tower", "confirmed", "2027-01-13T15:00:00.000Z"]] });
     expect(await paid()).toBe(2);
+  });
+
+  it("shows its projects large in the market's phones, named in the reader's language", () => {
+    for (const lang of ["en", "ar", "tr"] as const) {
+      const shown = CONTENTS[lang].items.realty_projects.map((p) => [p.title, p.subtitle]);
+      expect(shown, lang).toEqual(REALTY_SAMPLE_PROJECTS.map((p) => [p.name[lang], p.city[lang]]));
+    }
+    for (const screen of ["realty_home", "realty_search", "realty_saved", "search", "favorites"]) expect(plainScreen(screen, "realty"), screen).toMatchObject({ look: "large", from: "realty_projects" });
+    // The other kinds' stay as they were.
+    expect([plainScreen("search", "car_showroom").look, plainScreen("favorites", "store").look, plainScreen("search", "food").look]).toEqual(["cards", "cards", "rows"]);
   });
 });

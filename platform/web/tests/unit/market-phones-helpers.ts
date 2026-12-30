@@ -20,6 +20,7 @@ import { pickableContent, readProductPage, type Pickable } from "@/lib/hosted/pa
 import type { ProductPage } from "@/lib/hosted/pages/product-page";
 import type { ItemSource, ItemsQuery, StudioNode } from "@/lib/pages/types";
 import * as SAMPLES from "@/lib/samples/content";
+import { REALTY_SAMPLE_PROJECTS } from "@/lib/realty/samples";
 import { houseContent, LOOKS_CONTENT, houseVersions } from "@/lib/studio-market/house";
 import { phoneScreen } from "@/lib/studio-market/catalog";
 import { contentFor, type PhoneContent, type PhoneEntry, type PhonePage } from "@/lib/studio-market/phone-contents";
@@ -122,6 +123,8 @@ function sampleWords(): Map<string, { ar: string; tr: string }[]> {
     } else Object.values(v).forEach(visit);
   };
   Object.entries(SAMPLES).forEach(([name, v]) => (name.startsWith("SAMPLE_") ? visit(v) : undefined));
+  // 310 A real estate company's projects, by their names and their cities.
+  REALTY_SAMPLE_PROJECTS.forEach(({ name, city }) => visit([name, city]));
   return out;
 }
 
@@ -150,7 +153,7 @@ interface Demo {
 }
 
 /** The demos' texts have each language of the app only in the shops' and the showroom's. */
-const ENGLISH_ONLY: readonly string[] = ["delivery", "food", "marketplace", "rides", "taxi", "school", "instructors", "premium_academy", "travel", "flowers"];
+const ENGLISH_ONLY: readonly string[] = ["delivery", "food", "marketplace", "rides", "taxi", "school", "instructors", "premium_academy", "travel", "flowers", "realty"];
 
 /** The pictures the demos draw themselves, by what they are of: the same drawing among the site's files. */
 const DRAWN = new Map([...DEMO_DELIVERY_SERVICES, ...RIDES_DEMO_TYPES, ...TAXI_DEMO_TYPES].flatMap((x) => (x.picture && DESIGN_ART[`art-${x.picture}.png`] ? [[x.name, `/design-pictures/art-${x.picture}.png`] as const] : [])));
@@ -269,13 +272,14 @@ async function contentOf(demo: Demo, queries: ReturnType<typeof queriesOf>, aske
     const { sale, badge, ...rest } = { ...e, ...facts.get(e.id) };
     // A school's news has its day there, which follows the clock.
     const news = source === "school_news" && badge ? { daysAgo: Math.round((Date.parse(NOW.toISOString().slice(0, 10)) - Date.parse(badge)) / DAY) } : null;
+    // A project's badge is the app's own word, in the reader's language already.
     return {
       ...rest,
       title: t(e.title),
       subtitle: e.subtitle ? t(e.subtitle) : null,
       imageUrl: DRAWN.get(e.title) && source !== "products" ? DRAWN.get(e.title) : e.imageUrl,
       ...(rest.tag ? { tag: t(rest.tag) } : {}),
-      ...(news ?? { badge: badge ? t(badge) : null }),
+      ...(news ?? { badge: badge && source !== "realty_projects" ? t(badge) : (badge ?? null) }),
       ...(sale ? { sale: { was: sale.was, now: sale.now, percentOff: sale.percentOff } } : {}),
     };
   };
