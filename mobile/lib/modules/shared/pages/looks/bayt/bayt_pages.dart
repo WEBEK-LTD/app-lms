@@ -15,8 +15,9 @@ import 'bayt_word.dart';
 List<LookDye> _dyesOf(LookSceneArgs a) => a.piece?.dyes ?? const [];
 int _chosen(LookSceneArgs a) =>
     _dyesOf(a).isEmpty ? 0 : a.dye.clamp(0, _dyesOf(a).length - 1);
-BaytRoom _roomOf(LookSceneArgs a) =>
-    _dyesOf(a).isEmpty ? BaytRoom.first : BaytRoom.of(_dyesOf(a)[_chosen(a)].color);
+BaytRoom _roomOf(LookSceneArgs a) => _dyesOf(a).isEmpty
+    ? BaytRoom.first
+    : BaytRoom.of(_dyesOf(a)[_chosen(a)].color);
 
 /// The dyes in one long stroke, as wide as [width] lets them.
 Widget _stroke(LookSceneArgs a, double width, {double high = 64}) {
@@ -58,7 +59,13 @@ class _BaytSignState extends State<BaytSign> with BaytTiled<BaytSign> {
       await null; // Not while the page is being built.
       final word = words.isEmpty
           ? null
-          : await BaytWord.sign(words, widget.a.face, room, size: size, right: right);
+          : await BaytWord.sign(
+              words,
+              widget.a.face,
+              room,
+              size: size,
+              right: right,
+            );
       if (!mounted || _wordFor != key) return word?.image.dispose();
       setState(() {
         _word?.image.dispose();
@@ -73,13 +80,29 @@ class _BaytSignState extends State<BaytSign> with BaytTiled<BaytSign> {
     // Longer names are painted: light needs large letters.
     final lit = words.length <= 12;
     final low = _dyesOf(a).length > 1 ? 88.0 : 0.0;
-    final high = a.height ?? a.topInset + (words.isEmpty ? 90 : lit ? 156 : 120) + low;
+    final high =
+        a.height ??
+        a.topInset +
+            (words.isEmpty
+                ? 90
+                : lit
+                ? 156
+                : 120) +
+            low;
     final right = Directionality.of(context) == TextDirection.rtl;
     return LayoutBuilder(
       builder: (context, box) {
         final w = box.maxWidth, gutter = baytGutter(w), ledge = high - low;
-        final size = (w * .78 / (math.max(3, words.length) * .52)).clamp(84.0, w < 600 ? 128.0 : 160.0);
-        final space = Rect.fromLTRB(gutter, a.topInset + 8, w - gutter, ledge - 22);
+        final size = (w * .78 / (math.max(3, words.length) * .52)).clamp(
+          84.0,
+          w < 600 ? 128.0 : 160.0,
+        );
+        final space = Rect.fromLTRB(
+          gutter,
+          a.topInset + 8,
+          w - gutter,
+          ledge - 22,
+        );
         _write(lit ? words : '', space, right, size);
         return SizedBox(
           height: high,
@@ -96,7 +119,12 @@ class _BaytSignState extends State<BaytSign> with BaytTiled<BaytSign> {
                         slab: -60,
                         word: lit ? _word : null,
                         window: words.isEmpty
-                            ? Rect.fromLTRB(w * .3, a.topInset + 4, w * .7, ledge - 20)
+                            ? Rect.fromLTRB(
+                                w * .3,
+                                a.topInset + 4,
+                                w * .7,
+                                ledge - 20,
+                              )
                             : Rect.zero,
                         ledge: low > 0 ? ledge : 0,
                       ),
@@ -109,14 +137,20 @@ class _BaytSignState extends State<BaytSign> with BaytTiled<BaytSign> {
                 Positioned.fromRect(
                   rect: space,
                   child: lit
-                      ? Semantics(header: true, label: words, child: const SizedBox.expand())
+                      ? Semantics(
+                          header: true,
+                          label: words,
+                          child: const SizedBox.expand(),
+                        )
                       : Align(
                           alignment: AlignmentDirectional.bottomStart,
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
                             alignment: AlignmentDirectional.bottomStart,
                             child: ConstrainedBox(
-                              constraints: BoxConstraints(maxWidth: space.width),
+                              constraints: BoxConstraints(
+                                maxWidth: space.width,
+                              ),
                               child: BaytPaint(
                                 words,
                                 face: a.face,
@@ -212,7 +246,12 @@ class _BaytBenchState extends State<BaytBench> with BaytTiled<BaytBench> {
                       fit: BoxFit.scaleDown,
                       child: Semantics(
                         header: true,
-                        child: BaytPaint(words, face: a.face, size: 44, weight: FontWeight.w800),
+                        child: BaytPaint(
+                          words,
+                          face: a.face,
+                          size: 44,
+                          weight: FontWeight.w800,
+                        ),
                       ),
                     ),
                   ),
@@ -238,7 +277,10 @@ class BaytStage extends StatefulWidget {
 }
 
 class _BaytStageState extends State<BaytStage>
-    with SingleTickerProviderStateMixin, LookPics<BaytStage>, BaytTiled<BaytStage> {
+    with
+        SingleTickerProviderStateMixin,
+        LookPics<BaytStage>,
+        BaytTiled<BaytStage> {
   late final _shutters = AnimationController(vsync: this)..addListener(_draw);
   late int _seen = _chosen(widget.a);
   bool _calm = false;
@@ -246,7 +288,8 @@ class _BaytStageState extends State<BaytStage>
 
   void _draw() => setState(() {});
 
-  String? _photo(int i) => _dyesOf(widget.a).isEmpty ? null : _dyesOf(widget.a)[i].imageUrl;
+  String? _photo(int i) =>
+      _dyesOf(widget.a).isEmpty ? null : _dyesOf(widget.a)[i].imageUrl;
 
   void _ask() => want([for (final d in _dyesOf(widget.a)) d.imageUrl]);
 
@@ -274,7 +317,13 @@ class _BaytStageState extends State<BaytStage>
   void _open() {
     if (_opened || _calm) return;
     _opened = true;
-    unawaited(_shutters.animateTo(0, duration: const Duration(milliseconds: 1300), curve: Curves.easeOutCubic));
+    unawaited(
+      _shutters.animateTo(
+        0,
+        duration: const Duration(milliseconds: 1300),
+        curve: Curves.easeOutCubic,
+      ),
+    );
   }
 
   @override
@@ -289,10 +338,22 @@ class _BaytStageState extends State<BaytStage>
     }
     unawaited(() async {
       try {
-        await _shutters.animateTo(1, duration: const Duration(milliseconds: 260), curve: Curves.easeInOut).orCancel;
+        await _shutters
+            .animateTo(
+              1,
+              duration: const Duration(milliseconds: 260),
+              curve: Curves.easeInOut,
+            )
+            .orCancel;
         if (!mounted) return;
         setState(() => _seen = _chosen(widget.a));
-        await _shutters.animateTo(0, duration: const Duration(milliseconds: 1000), curve: Curves.easeOutCubic).orCancel;
+        await _shutters
+            .animateTo(
+              0,
+              duration: const Duration(milliseconds: 1000),
+              curve: Curves.easeOutCubic,
+            )
+            .orCancel;
       } on TickerCanceled {
         // Another dye was picked meanwhile: it takes over.
       }
@@ -315,7 +376,8 @@ class _BaytStageState extends State<BaytStage>
     return LayoutBuilder(
       builder: (context, box) {
         final w = box.maxWidth, gutter = baytGutter(w);
-        final high = a.height ?? a.topInset - 14 + (w < 600 ? w * .987 : 560) + low;
+        final high =
+            a.height ?? a.topInset - 14 + (w < 600 ? w * .987 : 560) + low;
         final top = a.topInset, ledge = high - low, tall = ledge - top + 14;
         final u = w < 600 ? w / 390 : tall / 385;
         final off = w < 600 ? 0.0 : (w - 390 * u) / 2;
@@ -324,7 +386,12 @@ class _BaytStageState extends State<BaytStage>
         final at = p == null
             ? Rect.zero
             : p.place(
-                Rect.fromLTRB(off + 22 * u, top + 14, off + 348 * u, ledge + (print ? -16 : 1)),
+                Rect.fromLTRB(
+                  off + 22 * u,
+                  top + 14,
+                  off + 348 * u,
+                  ledge + (print ? -16 : 1),
+                ),
                 at: print ? Alignment.center : Alignment.bottomCenter,
               );
         // The window's upper left corner is the head of the page, at the left.

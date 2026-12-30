@@ -8,7 +8,12 @@ import '../dye_bath.dart';
 
 /// 311 One of the shop's photos, and what a scene has to know of it.
 class LookPic {
-  LookPic(this.image, {required this.cut, required this.ink, required this.top});
+  LookPic(
+    this.image, {
+    required this.cut,
+    required this.ink,
+    required this.top,
+  });
 
   final ui.Image image;
 
@@ -60,7 +65,12 @@ class LookPic {
     }
     int a(int x, int y) => data?.getUint8((y * n + x) * 4 + 3) ?? 255;
     final free = [
-      for (final (x, y) in const [(0, 0), (n - 1, 0), (0, n ~/ 3), (n - 1, n ~/ 3)])
+      for (final (x, y) in const [
+        (0, 0),
+        (n - 1, 0),
+        (0, n ~/ 3),
+        (n - 1, n ~/ 3),
+      ])
         a(x, y),
     ].where((v) => v < 40).length;
     var l = n, t = n, r = 0, b = 0;

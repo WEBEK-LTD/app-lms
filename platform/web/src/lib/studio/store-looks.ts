@@ -47,6 +47,8 @@ interface LookSpec {
   fresh: SectionWord;
   bar: TabBarStyle;
   variants: "chips" | "swatches" | "grid";
+  /** Dark walls by day too: the app is always in its dark mode, so its own words read on them. */
+  night?: true;
 }
 
 export const STORE_LOOKS_SPEC: Record<StoreLook, LookSpec> = {
@@ -63,10 +65,10 @@ export const STORE_LOOKS_SPEC: Record<StoreLook, LookSpec> = {
     bar: { design: "line", radius: 0, margin: 0, labels: "always", background: "#FFFFFF", dark_background: "#111318", active: "#0F172A", dark_active: "#F4F1EB", inactive: "#666159", dark_inactive: "#ABA69D" },
   },
   bayt: {
-    ink: { page: "#5A150A", darkPage: "#2A0803", surface: "#4A1008", darkSurface: "#3A0B05", line: "#8A3B25", darkLine: "#6B2B1A", ink: "#FFE3CF", darkInk: "#FFE3CF", muted: "#EAB394", darkMuted: "#DDA586", accent: "#E58A5D", darkAccent: "#E58A5D", onAccent: "#3A0B04" },
+    ink: { page: "#5A150A", darkPage: "#5A150A", surface: "#4A1008", darkSurface: "#4A1008", line: "#8A3B25", darkLine: "#8A3B25", ink: "#FFE3CF", darkInk: "#FFE3CF", muted: "#EAB394", darkMuted: "#EAB394", accent: "#E58A5D", darkAccent: "#E58A5D", onAccent: "#3A0B04" },
     fill: "#E58A5D", onFill: "#3A0B04", darkFill: "#E58A5D", darkOnFill: "#3A0B04", over: "#FFE3CF",
-    face: "Fustat", text: "IBM Plex Sans Arabic", radius: 2, hero: "lkBaytHero", fresh: "lkNew", variants: "chips",
-    bar: { design: "classic", radius: 0, margin: 0, labels: "always", background: "#3A0B05", dark_background: "#220602", active: "#FFC9A5", dark_active: "#FFC9A5", inactive: "#D79C7E", dark_inactive: "#C98F72" },
+    face: "Fustat", text: "IBM Plex Sans Arabic", radius: 2, night: true, hero: "lkBaytHero", fresh: "lkNew", variants: "chips",
+    bar: { design: "classic", radius: 0, margin: 0, labels: "always", background: "#3A0B05", dark_background: "#3A0B05", active: "#FFC9A5", dark_active: "#FFC9A5", inactive: "#D79C7E", dark_inactive: "#C98F72" },
   },
   dolab: {
     ink: { page: "#E9E0D1", darkPage: "#1E1915", surface: "#FAF5EA", darkSurface: "#2A241F", line: "#C9B99F", darkLine: "#4A4036", ink: "#2A2420", darkInk: "#F3EADB", muted: "#66594B", darkMuted: "#B9AB98", accent: "#A03324", darkAccent: "#E79A8C", onAccent: "#F7F0E3" },
@@ -83,7 +85,7 @@ export const STORE_LOOKS_SPEC: Record<StoreLook, LookSpec> = {
   malaab: {
     ink: { page: "#060B0C", darkPage: "#060B0C", surface: "#0E1617", darkSurface: "#0E1617", line: "#2B3736", darkLine: "#2B3736", ink: "#F4F1E4", darkInk: "#F4F1E4", muted: "#A3AEA6", darkMuted: "#A3AEA6", accent: "#D9FF3F", darkAccent: "#D9FF3F", onAccent: "#0B1206" },
     fill: "#D9FF3F", onFill: "#0B1206", darkFill: "#D9FF3F", darkOnFill: "#0B1206", over: "#F4F1E4",
-    face: "Kufam", text: "Readex Pro", radius: 0, hero: "lkMalaabHero", fresh: "lkMalaabNew", variants: "grid",
+    face: "Kufam", text: "Readex Pro", radius: 0, night: true, hero: "lkMalaabHero", fresh: "lkMalaabNew", variants: "grid",
     bar: { design: "dot", radius: 0, margin: 0, labels: "always", background: "#0B1213", dark_background: "#0B1213", active: "#D9FF3F", dark_active: "#D9FF3F", inactive: "#A3AEA6", dark_inactive: "#A3AEA6" },
   },
   tarzi: {
@@ -220,7 +222,7 @@ export function storeLookProject(look: StoreLook): TemplateProject {
     tab_bar: s.bar,
     page_header: { background: k.page, color: k.ink, dark_background: k.darkPage, dark_color: k.darkInk },
     bare_tab_pages: false,
-    appearance: { template: "minimal", secondary_color: k.accent, font: "DM Sans", font_family: s.text, arabic_font: s.text, corners: s.radius > 8 ? "round" : "sharp", cards: "flat", dark_background: k.darkPage, dark_surface: k.darkSurface, light_background: k.page, light_surface: k.surface, light_link: k.accent },
+    appearance: { template: "minimal", secondary_color: k.accent, font: "DM Sans", font_family: s.text, arabic_font: s.text, corners: s.radius > 8 ? "round" : "sharp", cards: "flat", ...(s.night ? { theme_mode: "dark" as const, user_can_change_mode: false } : {}), dark_background: k.darkPage, dark_surface: k.darkSurface, light_background: k.page, light_surface: k.surface, light_link: k.accent },
     tabs: (tabs) => clothesTabs(tabs),
     tab_page: tabPage(look),
     screens: lookScreens(look),

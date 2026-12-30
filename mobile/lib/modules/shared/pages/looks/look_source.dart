@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -218,7 +220,14 @@ class _StudioLookSceneState extends ConsumerState<StudioLookScene> {
         textFace: text ?? 'Readex Pro',
         title: widget.node.text,
         button: widget.node.title,
-        height: widget.node.height?.fixed,
+        // The home's first screen ends where the tabs' bar begins.
+        height:
+            widget.node.height?.fixed ??
+            (look.scene == 'hero'
+                ? (MediaQuery.sizeOf(context).height -
+                          math.max(MediaQuery.paddingOf(context).bottom, 92))
+                      .clamp(540.0, 1100.0)
+                : null),
         topInset: widget.topInset,
         imageUrls: [for (final i in widget.node.images) i.imageUrl],
         piece: piece,

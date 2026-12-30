@@ -19,15 +19,24 @@ class AsliRounds extends StatelessWidget {
     if (a.items.isEmpty) return const SizedBox.shrink();
     final inks = AsliInks.of(a);
     final small = size < 100;
-    final names = MediaQuery.textScalerOf(context).scale(small ? 13.5 : 15) * 1.5;
+    final names =
+        MediaQuery.textScalerOf(context).scale(small ? 13.5 : 15) * 1.5;
     final gap = small ? 14.0 : 18.0;
-    final dyes = small ? const <Color>[] : [for (final d in a.piece?.dyes ?? const <LookDye>[]) d.color];
+    final dyes = small
+        ? const <Color>[]
+        : [for (final d in a.piece?.dyes ?? const <LookDye>[]) d.color];
     return LayoutBuilder(
       builder: (context, box) {
-        final n = a.items.length, all = n * size + (n - 1) * gap + asliGutter * 2;
-        final side = math.max(asliGutter, asliGutter + (small ? 0 : (box.maxWidth - all) / 2));
+        final n = a.items.length,
+            all = n * size + (n - 1) * gap + asliGutter * 2;
+        final side = math.max(
+          asliGutter,
+          asliGutter + (small ? 0 : (box.maxWidth - all) / 2),
+        );
         return SizedBox(
-          height: a.height != null && !small ? a.height : 9 + size + 13 + names.ceilToDouble() + 12,
+          height: a.height != null && !small
+              ? a.height
+              : 9 + size + 13 + names.ceilToDouble() + 12,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.fromLTRB(side, 9, side, 0),
@@ -110,15 +119,30 @@ class _AsliRowState extends State<AsliRow> {
         final w = box.maxWidth, n = a.items.length;
         final each = math.max(w * (w < 700 ? .74 : .40), w / n);
         final fits = each * n <= w + 1;
-        final high = math.min(a.height != null ? a.height! - body - 24 : double.infinity, math.min(each * 1.25, 560.0));
+        final high = math.min(
+          a.height != null ? a.height! - body - 24 : double.infinity,
+          math.min(each * 1.25, 560.0),
+        );
         final words = (a.title ?? '').trim();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (words.isNotEmpty)
               Padding(
-                padding: const EdgeInsets.fromLTRB(asliGutter, 34, asliGutter, 22),
-                child: asliTitle(words, a, size: 29.6, color: inks.ink, lines: 2, height: 1.25),
+                padding: const EdgeInsets.fromLTRB(
+                  asliGutter,
+                  34,
+                  asliGutter,
+                  22,
+                ),
+                child: asliTitle(
+                  words,
+                  a,
+                  size: 29.6,
+                  color: inks.ink,
+                  lines: 2,
+                  height: 1.25,
+                ),
               ),
             SizedBox(
               height: high + body,
@@ -133,10 +157,22 @@ class _AsliRowState extends State<AsliRow> {
             ),
             if (!fits)
               Padding(
-                padding: const EdgeInsets.fromLTRB(asliGutter, 22, asliGutter, 0),
+                padding: const EdgeInsets.fromLTRB(
+                  asliGutter,
+                  22,
+                  asliGutter,
+                  0,
+                ),
                 child: SizedBox(
                   height: 1,
-                  child: CustomPaint(painter: _At(_scroll, w / (each * n), inks, Directionality.of(context))),
+                  child: CustomPaint(
+                    painter: _At(
+                      _scroll,
+                      w / (each * n),
+                      inks,
+                      Directionality.of(context),
+                    ),
+                  ),
                 ),
               ),
           ],
@@ -147,7 +183,11 @@ class _AsliRowState extends State<AsliRow> {
 
   Widget _card(LookSceneArgs a, LookItem item, AsliInks inks, double high) {
     final off = item.wasPrice != null;
-    TextStyle text(Color color, [double size = 16, FontWeight weight = FontWeight.w400]) => TextStyle(
+    TextStyle text(
+      Color color, [
+      double size = 16,
+      FontWeight weight = FontWeight.w400,
+    ]) => TextStyle(
       fontFamily: a.textFace,
       fontSize: size,
       height: 1.6,
@@ -166,14 +206,23 @@ class _AsliRowState extends State<AsliRow> {
             SizedBox(
               height: high,
               width: double.infinity,
-              child: AsliPhoto(item.imageUrl, inks, air: const EdgeInsets.fromLTRB(.09, .13, .09, .11)),
+              child: AsliPhoto(
+                item.imageUrl,
+                inks,
+                air: const EdgeInsets.fromLTRB(.09, .13, .09, .11),
+              ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: text(inks.ink)),
+                  Text(
+                    item.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: text(inks.ink),
+                  ),
                   const SizedBox(height: 2),
                   if (item.price != null)
                     Row(
@@ -183,7 +232,11 @@ class _AsliRowState extends State<AsliRow> {
                             item.price!,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: text(off ? inks.sale : inks.ink, 16, FontWeight.w600),
+                            style: text(
+                              off ? inks.sale : inks.ink,
+                              16,
+                              FontWeight.w600,
+                            ),
                           ),
                         ),
                         if (off) ...[
@@ -225,16 +278,24 @@ class _At extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.drawRect(Offset.zero & size, Paint()..color = inks.line);
     var at = 0.0;
-    if (scroll.hasClients && scroll.position.hasContentDimensions && scroll.position.maxScrollExtent > 0) {
+    if (scroll.hasClients &&
+        scroll.position.hasContentDimensions &&
+        scroll.position.maxScrollExtent > 0) {
       at = (scroll.offset / scroll.position.maxScrollExtent).clamp(0, 1);
     }
     final w = size.width * seen, x = at * (size.width - w);
     canvas.drawRect(
-      Rect.fromLTWH(way == TextDirection.rtl ? size.width - w - x : x, 0, w, size.height),
+      Rect.fromLTWH(
+        way == TextDirection.rtl ? size.width - w - x : x,
+        0,
+        w,
+        size.height,
+      ),
       Paint()..color = inks.ink,
     );
   }
 
   @override
-  bool shouldRepaint(_At old) => old.seen != seen || old.inks != inks || old.way != way;
+  bool shouldRepaint(_At old) =>
+      old.seen != seen || old.inks != inks || old.way != way;
 }

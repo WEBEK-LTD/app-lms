@@ -49,7 +49,12 @@ class AsliInks {
     begin: const Alignment(-1, -.55),
     end: const Alignment(1, .55),
     colors: [
-      for (final c in const [Color(0xFFC6BAAC), Color(0xFFB8AB9B), Color(0xFFA99B8A)]) dim(c),
+      for (final c in const [
+        Color(0xFFC6BAAC),
+        Color(0xFFB8AB9B),
+        Color(0xFFA99B8A),
+      ])
+        dim(c),
     ],
     stops: const [0, .52, 1],
   );
@@ -113,27 +118,43 @@ class AsliPhoto extends StatelessWidget {
   final Color? instead;
 
   @override
-  Widget build(BuildContext context) => pic != null
-      ? _show(context, pic)
-      : LookPicBuilder(url, _show);
+  Widget build(BuildContext context) =>
+      pic != null ? _show(context, pic) : LookPicBuilder(url, _show);
 
-  Widget _show(BuildContext context, LookPic? pic) => TweenAnimationBuilder<double>(
-    tween: Tween(end: pic == null ? 0 : 1),
-    duration: MediaQuery.disableAnimationsOf(context)
-        ? Duration.zero
-        : const Duration(milliseconds: 650),
-    curve: const Cubic(.22, 1, .36, 1),
-    builder: (_, t, _) => RepaintBoundary(
-      child: CustomPaint(
-        painter: _Before(pic, inks, air, at, round, t, (url ?? '').isEmpty ? instead : null),
-        child: const SizedBox.expand(),
-      ),
-    ),
-  );
+  Widget _show(BuildContext context, LookPic? pic) =>
+      TweenAnimationBuilder<double>(
+        tween: Tween(end: pic == null ? 0 : 1),
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 650),
+        curve: const Cubic(.22, 1, .36, 1),
+        builder: (_, t, _) => RepaintBoundary(
+          child: CustomPaint(
+            painter: _Before(
+              pic,
+              inks,
+              air,
+              at,
+              round,
+              t,
+              (url ?? '').isEmpty ? instead : null,
+            ),
+            child: const SizedBox.expand(),
+          ),
+        ),
+      );
 }
 
 class _Before extends CustomPainter {
-  const _Before(this.pic, this.inks, this.air, this.at, this.round, this.t, this.instead);
+  const _Before(
+    this.pic,
+    this.inks,
+    this.air,
+    this.at,
+    this.round,
+    this.t,
+    this.instead,
+  );
 
   final LookPic? pic;
   final AsliInks inks;
@@ -146,9 +167,7 @@ class _Before extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final r = Offset.zero & size, w = size.width;
-    canvas.clipPath(
-      round ? (Path()..addOval(r)) : (Path()..addRect(r)),
-    );
+    canvas.clipPath(round ? (Path()..addOval(r)) : (Path()..addRect(r)));
     canvas.drawRect(r, Paint()..shader = inks.wall.createShader(r));
     final p = pic;
     if (p == null) {
@@ -181,7 +200,10 @@ class _Before extends CustomPainter {
 
   @override
   bool shouldRepaint(_Before old) =>
-      old.pic != pic || old.t != t || old.inks != inks || old.instead != instead;
+      old.pic != pic ||
+      old.t != t ||
+      old.inks != inks ||
+      old.instead != instead;
 }
 
 /// Draws a photograph over all of [r], the part of it at [at].
@@ -290,5 +312,8 @@ class _Ring extends CustomPainter {
 
   @override
   bool shouldRepaint(_Ring old) =>
-      old.color != color || old.dyes != dyes || old.out != out || old.wide != wide;
+      old.color != color ||
+      old.dyes != dyes ||
+      old.out != out ||
+      old.wide != wide;
 }

@@ -19,7 +19,14 @@ class BaytWord {
   /// [words] over at most three lines of about one length.
   static List<String> lines(String words) {
     final all = words.trim().split(RegExp(r'\s+'));
-    final n = math.min(all.length, words.length <= 6 ? 1 : words.length <= 20 ? 2 : 3);
+    final n = math.min(
+      all.length,
+      words.length <= 6
+          ? 1
+          : words.length <= 20
+          ? 2
+          : 3,
+    );
     if (n <= 1) return [all.join(' ')];
     var best = [words.trim()];
     var least = double.infinity;
@@ -75,7 +82,11 @@ class BaytWord {
     double ratio = 1.5,
   }) => _draw(
     [words],
-    TextStyle(fontFamily: face, fontWeight: FontWeight.w800, color: const Color(0xFFFFFFFF)),
+    TextStyle(
+      fontFamily: face,
+      fontWeight: FontWeight.w800,
+      color: const Color(0xFFFFFFFF),
+    ),
     room,
     ratio: ratio,
     size: size,
@@ -98,7 +109,10 @@ class BaytWord {
       final painter = fill && _rtl(line)
           ? LookWord.fit(line, style, width: room.width, maxSize: 400).painter
           : (TextPainter(
-              text: TextSpan(text: line, style: style.copyWith(fontSize: size, height: 1.5)),
+              text: TextSpan(
+                text: line,
+                style: style.copyWith(fontSize: size, height: 1.5),
+              ),
               textDirection: _rtl(line) ? TextDirection.rtl : TextDirection.ltr,
               maxLines: 1,
             )..layout());
@@ -136,7 +150,10 @@ class BaytWord {
         left = room.width - chisel - ink.width * sx;
         top = y + (slot - dy - ink.height * sy) / 2;
       } else {
-        sx = sy = math.min(1, math.min(room.width / ink.width, room.height / ink.height));
+        sx = sy = math.min(
+          1,
+          math.min(room.width / ink.width, room.height / ink.height),
+        );
         left = right ? room.width - ink.width * sx : 0;
         top = room.height - ink.height * sy;
       }
@@ -182,7 +199,8 @@ class BaytWord {
       Offset.zero,
     );
     final picture = recorder.endRecording();
-    final w = ((painter.width + pad * 2) * k).ceil(), h = ((painter.height + pad * 2) * k).ceil();
+    final w = ((painter.width + pad * 2) * k).ceil(),
+        h = ((painter.height + pad * 2) * k).ceil();
     final image = picture.toImageSync(w, h);
     picture.dispose();
     final ByteData? data;

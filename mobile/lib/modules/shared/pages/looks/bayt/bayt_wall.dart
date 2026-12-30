@@ -106,11 +106,26 @@ class BaytWallPainter extends CustomPainter {
 
     void tone(Color c) => put([c.r * c.r, c.g * c.g, c.b * c.b]);
     void rect(Rect r) => put([r.left, r.top, r.width, r.height]);
-    void middle(Rect r) => put([r.center.dx, r.center.dy, r.width / 2, r.height / 2]);
+    void middle(Rect r) =>
+        put([r.center.dx, r.center.dy, r.width / 2, r.height / 2]);
 
     put([size.width, size.height]);
-    put([0, turn >= 1 ? size.width * 2 : turn * (size.width + 30) - 15, turn, w.corner]);
-    for (final c in [a.shade, a.lit, a.low, b.shade, b.lit, b.low, side.shade, side.lit]) {
+    put([
+      0,
+      turn >= 1 ? size.width * 2 : turn * (size.width + 30) - 15,
+      turn,
+      w.corner,
+    ]);
+    for (final c in [
+      a.shade,
+      a.lit,
+      a.low,
+      b.shade,
+      b.lit,
+      b.low,
+      side.shade,
+      side.lit,
+    ]) {
       tone(c);
     }
     rect(w.word?.box ?? Rect.zero);
@@ -126,12 +141,21 @@ class BaytWallPainter extends CustomPainter {
     rect(was == null ? (now == null ? Rect.zero : w.at) : w.atBefore);
     rect(now == null ? Rect.zero : w.at);
     final print = now != null && !now.cut;
-    put([w.depth * (print ? .12 : 1), print ? 5 : 0, was == null && now != null ? 1 : turn, w.shown]);
+    put([
+      w.depth * (print ? .12 : 1),
+      print ? 5 : 0,
+      was == null && now != null ? 1 : turn,
+      w.shown,
+    ]);
     final blank = BaytTiles.pixel;
     const q = FilterQuality.medium;
     shader
       ..setImageSampler(0, tiles.wall, filterQuality: FilterQuality.low)
-      ..setImageSampler(1, w.word?.image ?? blank, filterQuality: FilterQuality.low)
+      ..setImageSampler(
+        1,
+        w.word?.image ?? blank,
+        filterQuality: FilterQuality.low,
+      )
       ..setImageSampler(2, was?.image ?? now?.image ?? blank, filterQuality: q)
       ..setImageSampler(3, now?.image ?? blank, filterQuality: q);
     canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
@@ -152,12 +176,20 @@ class BaytWallPainter extends CustomPainter {
       );
     }
     canvas.save();
-    canvas.clipRect(Rect.fromLTRB(0, 0, size.width, w.bench.dx > 0 ? w.bench.dx : end));
-    if (w.window.width > 0 && w.shut < 1) BaytBrush.sun(canvas, w.window, r.lit, null);
+    canvas.clipRect(
+      Rect.fromLTRB(0, 0, size.width, w.bench.dx > 0 ? w.bench.dx : end),
+    );
+    if (w.window.width > 0 && w.shut < 1)
+      BaytBrush.sun(canvas, w.window, r.lit, null);
     if (w.word case final word?) {
       canvas.drawImageRect(
         word.image,
-        Rect.fromLTWH(0, 0, word.image.width.toDouble(), word.image.height.toDouble()),
+        Rect.fromLTWH(
+          0,
+          0,
+          word.image.width.toDouble(),
+          word.image.height.toDouble(),
+        ),
         word.box,
         Paint()
           ..filterQuality = FilterQuality.low
@@ -165,8 +197,20 @@ class BaytWallPainter extends CustomPainter {
       );
     }
     if (w.pic case final p?) {
-      BaytBrush.shade(canvas, p.image, w.at, r.shade, Offset(w.sun.awayX, w.sun.awayY) * w.depth * (p.cut ? 1 : .12), 3);
-      canvas.drawImageRect(p.image, p.all, w.at, Paint()..filterQuality = FilterQuality.medium);
+      BaytBrush.shade(
+        canvas,
+        p.image,
+        w.at,
+        r.shade,
+        Offset(w.sun.awayX, w.sun.awayY) * w.depth * (p.cut ? 1 : .12),
+        3,
+      );
+      canvas.drawImageRect(
+        p.image,
+        p.all,
+        w.at,
+        Paint()..filterQuality = FilterQuality.medium,
+      );
     }
     canvas.restore();
     if (w.corner > 0) {
@@ -176,11 +220,17 @@ class BaytWallPainter extends CustomPainter {
       );
     }
     if (w.ledge > 0) {
-      BaytBrush.low(canvas, Rect.fromLTRB(0, w.ledge, size.width, size.height), r, null);
+      BaytBrush.low(
+        canvas,
+        Rect.fromLTRB(0, w.ledge, size.width, size.height),
+        r,
+        null,
+      );
       if (w.go.width > 0) BaytBrush.sun(canvas, w.go, r.lit, null);
     }
   }
 
   @override
-  bool shouldRepaint(BaytWallPainter old) => old.wall != wall || old.tiles != tiles;
+  bool shouldRepaint(BaytWallPainter old) =>
+      old.wall != wall || old.tiles != tiles;
 }

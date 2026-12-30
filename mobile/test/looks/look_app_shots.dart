@@ -128,6 +128,7 @@ void main() {
       'cart': (Paths.cart, 0),
     };
     for (final MapEntry(key: name, value: (location, by)) in screens.entries) {
+      if (!env('SCREENS', name).split(',').contains(name)) continue;
       testWidgets('$look $name', (tester) async {
         debugDisableShadows = false;
         final shot = Shot(

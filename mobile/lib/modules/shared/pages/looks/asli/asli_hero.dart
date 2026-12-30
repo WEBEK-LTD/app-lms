@@ -74,7 +74,10 @@ class _AsliHeroState extends State<AsliHero>
 
   // Walls without a photograph of their own.
   static const _wall = [
-    Color(0xFFA89987), Color(0xFFAFA08F), Color(0xFFB1A392), Color(0xFFAC9C8A), //
+    Color(0xFFA89987),
+    Color(0xFFAFA08F),
+    Color(0xFFB1A392),
+    Color(0xFFAC9C8A), //
     Color(0xFFA69683), Color(0xFFA2917F), Color(0xFF8F8272),
   ];
 
@@ -84,9 +87,21 @@ class _AsliHeroState extends State<AsliHero>
     final now = pic(_url);
     if (now != null) _last = now;
     // One that went away with its product is not drawn again.
-    final p = now ?? (_last != null && _dyes.any((d) => identical(pic(d.imageUrl), _last)) ? _last : null);
-    final wall = [for (final c in p == null || p.cut ? _wall : p.top) Color.lerp(c, Colors.black, inks.night * 1.3)!];
-    final lum = wall.fold(0.0, (s, c) => s + (.2126 * c.r + .7152 * c.g + .0722 * c.b) * 255) / 7;
+    final p =
+        now ??
+        (_last != null && _dyes.any((d) => identical(pic(d.imageUrl), _last))
+            ? _last
+            : null);
+    final wall = [
+      for (final c in p == null || p.cut ? _wall : p.top)
+        Color.lerp(c, Colors.black, inks.night * 1.3)!,
+    ];
+    final lum =
+        wall.fold(
+          0.0,
+          (s, c) => s + (.2126 * c.r + .7152 * c.g + .0722 * c.b) * 255,
+        ) /
+        7;
     final dark = lum < 118;
     final ink = dark ? Colors.white : const Color(0xFF0F172A);
     final onInk = dark ? const Color(0xFF0F172A) : Colors.white;
@@ -94,7 +109,9 @@ class _AsliHeroState extends State<AsliHero>
     return LayoutBuilder(
       builder: (context, box) {
         final w = box.maxWidth, phone = w < 700;
-        final fit = p != null && !p.cut && !phone ? w / p.ratio : w * (phone ? 1.25 : .72);
+        final fit = p != null && !p.cut && !phone
+            ? w / p.ratio
+            : w * (phone ? 1.25 : .72);
         final photo = math.min(fit, phone ? 620.0 : 640.0);
         final picture = _picture(p, inks, w, phone);
         final column = Column(
@@ -108,14 +125,24 @@ class _AsliHeroState extends State<AsliHero>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (words.isNotEmpty)
-                    asliTitle(words, a, size: (w * .113).clamp(40.0, phone ? 54.4 : 76.0), color: ink, lines: 3, height: 1.22),
+                    asliTitle(
+                      words,
+                      a,
+                      size: (w * .113).clamp(40.0, phone ? 54.4 : 76.0),
+                      color: ink,
+                      lines: 3,
+                      height: 1.22,
+                    ),
                   if (words.isNotEmpty) const SizedBox(height: 26),
                   _buttons(ink, onInk, w),
                 ],
               ),
             ),
             const SizedBox(height: 16),
-            if (a.height == null) SizedBox(height: photo, child: picture) else Expanded(child: picture),
+            if (a.height == null)
+              SizedBox(height: photo, child: picture)
+            else
+              Expanded(child: picture),
           ],
         );
         return SizedBox(
@@ -135,7 +162,12 @@ class _AsliHeroState extends State<AsliHero>
     final buys = a.onBuy != null;
     final say = own.isNotEmpty ? own : (buys ? a.buyLabel : '');
     final open = a.onOpen != null && p != null && (buys || say.isEmpty);
-    Widget button(String label, VoidCallback? onTap, {required bool full, Key? key}) => Material(
+    Widget button(
+      String label,
+      VoidCallback? onTap, {
+      required bool full,
+      Key? key,
+    }) => Material(
       color: full ? ink : Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(2),
@@ -168,7 +200,12 @@ class _AsliHeroState extends State<AsliHero>
                 ),
                 if (full) ...[
                   const SizedBox(width: 10),
-                  Icon(Symbols.arrow_forward_rounded, size: 18, weight: 300, color: onInk),
+                  Icon(
+                    Symbols.arrow_forward_rounded,
+                    size: 18,
+                    weight: 300,
+                    color: onInk,
+                  ),
                 ],
               ],
             ),
@@ -178,7 +215,12 @@ class _AsliHeroState extends State<AsliHero>
     );
     final all = [
       if (say.isNotEmpty)
-        button(say, buys ? a.onBuy : a.onOpen, full: true, key: buys ? const ValueKey('look-buy') : null),
+        button(
+          say,
+          buys ? a.onBuy : a.onOpen,
+          full: true,
+          key: buys ? const ValueKey('look-buy') : null,
+        ),
       if (open) button(p.name, a.onOpen, full: false),
     ];
     if (all.isEmpty) return const SizedBox.shrink();
@@ -209,7 +251,20 @@ class _AsliHeroState extends State<AsliHero>
         final scene = RepaintBoundary(
           child: CustomPaint(
             size: size,
-            painter: _Men(p, inks, _settle, lens ? _glass ?? Offset(.5 - math.min(size.width, 390) * .16 / size.width, .64) : null, glass / 2, a.page),
+            painter: _Men(
+              p,
+              inks,
+              _settle,
+              lens
+                  ? _glass ??
+                        Offset(
+                          .5 - math.min(size.width, 390) * .16 / size.width,
+                          .64,
+                        )
+                  : null,
+              glass / 2,
+              a.page,
+            ),
           ),
         );
         final dots = !_campaign && _dyes.length > 1;
@@ -259,7 +314,8 @@ class _AsliHeroState extends State<AsliHero>
 
 /// The photograph coming out of the wall, and the glass before it.
 class _Men extends CustomPainter {
-  _Men(this.pic, this.inks, this.settle, this.glass, this.radius, this.page) : super(repaint: settle);
+  _Men(this.pic, this.inks, this.settle, this.glass, this.radius, this.page)
+    : super(repaint: settle);
 
   final LookPic? pic;
   final AsliInks inks;
@@ -279,9 +335,19 @@ class _Men extends CustomPainter {
     if (!p.cut) return asliCover(canvas, p, r, Alignment.bottomCenter, paint);
     if (glass == null) {
       // Free people stand on the lower edge, as wide as the page.
-      return canvas.drawImageRect(p.image, p.all, p.place(r, at: Alignment.bottomCenter), paint);
+      return canvas.drawImageRect(
+        p.image,
+        p.all,
+        p.place(r, at: Alignment.bottomCenter),
+        paint,
+      );
     }
-    final room = Rect.fromLTRB(r.width * .10, r.height * .02, r.width * .90, r.height - 70);
+    final room = Rect.fromLTRB(
+      r.width * .10,
+      r.height * .02,
+      r.width * .90,
+      r.height - 70,
+    );
     canvas.drawImageRect(p.image, p.all, p.place(room), paint);
   }
 
@@ -289,11 +355,21 @@ class _Men extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final p = pic;
     if (p == null) return;
-    final t = Curves.easeOutCubic.transform(settle.value), r = Offset.zero & size;
+    final t = Curves.easeOutCubic.transform(settle.value),
+        r = Offset.zero & size;
     canvas
       ..save()
       ..clipRect(r)
-      ..saveLayer(r, Paint()..color = Color.fromRGBO(0, 0, 0, Curves.easeOut.transform((settle.value * 2).clamp(0, 1))));
+      ..saveLayer(
+        r,
+        Paint()
+          ..color = Color.fromRGBO(
+            0,
+            0,
+            0,
+            Curves.easeOut.transform((settle.value * 2).clamp(0, 1)),
+          ),
+      );
     // It settles: a little nearer at first.
     final near = 1 + .035 * (1 - t);
     canvas
@@ -319,8 +395,13 @@ class _Men extends CustomPainter {
       ..restore()
       ..restore();
     if (glass case final at? when settle.value > .3) {
-      final show = Curves.easeOutCubic.transform(((settle.value - .3) / .7).clamp(0, 1));
-      final c = Offset(at.dx * size.width, at.dy * size.height + 30 * (1 - show));
+      final show = Curves.easeOutCubic.transform(
+        ((settle.value - .3) / .7).clamp(0, 1),
+      );
+      final c = Offset(
+        at.dx * size.width,
+        at.dy * size.height + 30 * (1 - show),
+      );
       final box = Rect.fromCircle(center: c, radius: radius);
       canvas
         ..save()
@@ -345,5 +426,8 @@ class _Men extends CustomPainter {
 
   @override
   bool shouldRepaint(_Men old) =>
-      old.pic != pic || old.glass != glass || old.inks != inks || old.radius != radius;
+      old.pic != pic ||
+      old.glass != glass ||
+      old.inks != inks ||
+      old.radius != radius;
 }

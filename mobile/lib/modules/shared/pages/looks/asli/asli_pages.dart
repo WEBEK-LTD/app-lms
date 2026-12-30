@@ -65,7 +65,14 @@ class AsliHead extends StatelessWidget {
 
 /// A colour to pick: a round of its dye, a ring of ink when it is chosen.
 class AsliDye extends StatelessWidget {
-  const AsliDye({super.key, required this.dye, required this.on, required this.inks, required this.onTap, this.size = 28});
+  const AsliDye({
+    super.key,
+    required this.dye,
+    required this.on,
+    required this.inks,
+    required this.onTap,
+    this.size = 28,
+  });
 
   final LookDye dye;
   final bool on;
@@ -95,7 +102,10 @@ class AsliDye extends StatelessWidget {
             padding: const EdgeInsets.all(3),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: inks.ink.withValues(alpha: on ? 1 : 0), width: 1.5),
+              border: Border.all(
+                color: inks.ink.withValues(alpha: on ? 1 : 0),
+                width: 1.5,
+              ),
             ),
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -136,7 +146,13 @@ class AsliStudio extends StatelessWidget {
           if (words.isNotEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(asliGutter, 0, asliGutter, 16),
-              child: asliTitle(words, a, size: 36.8, color: inks.ink, height: 1.3),
+              child: asliTitle(
+                words,
+                a,
+                size: 36.8,
+                color: inks.ink,
+                height: 1.3,
+              ),
             ),
           if (a.height == null) band else Expanded(child: band),
         ],
@@ -222,14 +238,19 @@ class _AsliStageState extends State<AsliStage> with LookPics<AsliStage> {
     if (now == _shown || !_pages.hasClients) return;
     _shown = now;
     _going = now;
-    if (MediaQuery.disableAnimationsOf(context) || (_pages.page! - now).abs() > 1.5) {
+    if (MediaQuery.disableAnimationsOf(context) ||
+        (_pages.page! - now).abs() > 1.5) {
       _pages.jumpToPage(now);
       _going = null;
       return;
     }
     unawaited(
       _pages
-          .animateToPage(now, duration: const Duration(milliseconds: 450), curve: const Cubic(.22, 1, .36, 1))
+          .animateToPage(
+            now,
+            duration: const Duration(milliseconds: 450),
+            curve: const Cubic(.22, 1, .36, 1),
+          )
           .then((_) => _going = null),
     );
   }
@@ -256,7 +277,9 @@ class _AsliStageState extends State<AsliStage> with LookPics<AsliStage> {
             children: [
               SizedBox(height: a.topInset - 4 > 0 ? a.topInset - 4 : 0),
               SizedBox(
-                height: a.height == null ? high : math.max(180, a.height! - a.topInset - (n > 1 ? 150 : 0)),
+                height: a.height == null
+                    ? high
+                    : math.max(180, a.height! - a.topInset - (n > 1 ? 150 : 0)),
                 child: Stack(
                   children: [
                     Positioned.fill(
@@ -286,14 +309,27 @@ class _AsliStageState extends State<AsliStage> with LookPics<AsliStage> {
                         right: 0,
                         bottom: 0,
                         height: 2,
-                        child: CustomPaint(painter: _Seen(_pages, _shown, n, inks, Directionality.of(context))),
+                        child: CustomPaint(
+                          painter: _Seen(
+                            _pages,
+                            _shown,
+                            n,
+                            inks,
+                            Directionality.of(context),
+                          ),
+                        ),
                       ),
                   ],
                 ),
               ),
               if (n > 1) ...[
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(asliGutter, 20, asliGutter, 14),
+                  padding: const EdgeInsets.fromLTRB(
+                    asliGutter,
+                    20,
+                    asliGutter,
+                    14,
+                  ),
                   child: Text(
                     _dyes[_in(a.dye)].name,
                     maxLines: 1,
@@ -362,7 +398,8 @@ class _AsliStageState extends State<AsliStage> with LookPics<AsliStage> {
 
 /// The edge of the picture: how many there are, and which one is seen.
 class _Seen extends CustomPainter {
-  _Seen(this.pages, this.first, this.n, this.inks, this.way) : super(repaint: pages);
+  _Seen(this.pages, this.first, this.n, this.inks, this.way)
+    : super(repaint: pages);
 
   final PageController pages;
   final int first;
@@ -372,15 +409,26 @@ class _Seen extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = Colors.white.withValues(alpha: .45));
-    final at = pages.hasClients && pages.position.hasContentDimensions ? pages.page! : first.toDouble();
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()..color = Colors.white.withValues(alpha: .45),
+    );
+    final at = pages.hasClients && pages.position.hasContentDimensions
+        ? pages.page!
+        : first.toDouble();
     final w = size.width / n, x = at.clamp(0, n - 1) * w;
     canvas.drawRect(
-      Rect.fromLTWH(way == TextDirection.rtl ? size.width - w - x : x, 0, w, size.height),
+      Rect.fromLTWH(
+        way == TextDirection.rtl ? size.width - w - x : x,
+        0,
+        w,
+        size.height,
+      ),
       Paint()..color = inks.ink,
     );
   }
 
   @override
-  bool shouldRepaint(_Seen old) => old.n != n || old.inks != inks || old.way != way || old.first != first;
+  bool shouldRepaint(_Seen old) =>
+      old.n != n || old.inks != inks || old.way != way || old.first != first;
 }

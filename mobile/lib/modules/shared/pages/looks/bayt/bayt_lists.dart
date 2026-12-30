@@ -13,7 +13,14 @@ Rect _place(LookPic pic, Rect room, Alignment at) =>
     pic.place(pic.cut ? room : room.deflate(10), at: at);
 
 /// Its shade on the wall behind it.
-void _shade(Canvas canvas, LookPic pic, Rect room, Color shade, Offset away, {Alignment at = Alignment.topCenter}) {
+void _shade(
+  Canvas canvas,
+  LookPic pic,
+  Rect room,
+  Color shade,
+  Offset away, {
+  Alignment at = Alignment.topCenter,
+}) {
   final to = _place(pic, room, at);
   if (pic.cut) return BaytBrush.shade(canvas, pic.image, to, shade, away, 3);
   canvas.drawRect(
@@ -25,10 +32,21 @@ void _shade(Canvas canvas, LookPic pic, Rect room, Color shade, Offset away, {Al
 }
 
 /// The photo itself, a print with its pale border.
-void _hang(Canvas canvas, LookPic pic, Rect room, {Alignment at = Alignment.topCenter}) {
+void _hang(
+  Canvas canvas,
+  LookPic pic,
+  Rect room, {
+  Alignment at = Alignment.topCenter,
+}) {
   final to = _place(pic, room, at);
-  if (!pic.cut) canvas.drawRect(to.inflate(5), Paint()..color = const Color(0xFFF3EBDF));
-  canvas.drawImageRect(pic.image, pic.all, to, Paint()..filterQuality = FilterQuality.medium);
+  if (!pic.cut)
+    canvas.drawRect(to.inflate(5), Paint()..color = const Color(0xFFF3EBDF));
+  canvas.drawImageRect(
+    pic.image,
+    pic.all,
+    to,
+    Paint()..filterQuality = FilterQuality.medium,
+  );
 }
 
 /// 311 The products pegged on a washing line before a wall in full sun;
@@ -53,7 +71,8 @@ class _BaytWashingState extends State<BaytWashing>
   void _look() {
     final items = widget.a.items;
     final at = _scroll.hasClients ? _scroll.offset : 0.0;
-    final from = (at / _each).floor() - 1, to = ((at + _wide) / _each).ceil() + 1;
+    final from = (at / _each).floor() - 1,
+        to = ((at + _wide) / _each).ceil() + 1;
     final now = (from.clamp(0, items.length), to.clamp(0, items.length));
     if (now == _seen) return;
     _seen = now;
@@ -126,7 +145,9 @@ class _BaytWashingState extends State<BaytWashing>
                             height: 95,
                             child: Center(
                               child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 10),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                ),
                                 child: _Said(item, a, size: 19, centred: true),
                               ),
                             ),
@@ -197,12 +218,16 @@ class _Said extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, box) => FittedBox(
         fit: BoxFit.scaleDown,
-        alignment: centred ? Alignment.center : AlignmentDirectional.centerStart,
+        alignment: centred
+            ? Alignment.center
+            : AlignmentDirectional.centerStart,
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: box.maxWidth),
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: centred ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+            crossAxisAlignment: centred
+                ? CrossAxisAlignment.center
+                : CrossAxisAlignment.start,
             children: [
               BaytPaint(item.name, face: a.face, size: size, height: 1.5),
               if (item.price != null)
@@ -210,7 +235,12 @@ class _Said extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Flexible(
-                      child: Text(item.price!, maxLines: 1, overflow: TextOverflow.ellipsis, style: text(17)),
+                      child: Text(
+                        item.price!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: text(17),
+                      ),
                     ),
                     if (item.wasPrice != null) ...[
                       const SizedBox(width: 10),
@@ -263,7 +293,13 @@ class _Pegged extends CustomPainter {
     final gone = scroll.hasClients ? scroll.offset : 0.0;
     // Where the long wall begins, seen from here.
     final from = rtl ? w - n * each + gone : -gone;
-    BaytBrush.wall(canvas, Offset.zero & size, room.lit, tiles, at: Offset(from, 0));
+    BaytBrush.wall(
+      canvas,
+      Offset.zero & size,
+      room.lit,
+      tiles,
+      at: Offset(from, 0),
+    );
     double sag(double x) {
       final k = (x - from) / (n * each);
       return rope + 30 * 4 * k * (1 - k);
@@ -275,7 +311,11 @@ class _Pegged extends CustomPainter {
       final x = from + (rtl ? n - 1 - i : i) * each;
       if (pic == null || x > w + 60 || x + each < -90) continue;
       final peg = Offset(x + each / 2, sag(x + each / 2));
-      seen.add((pic, Rect.fromLTRB(x + each * .02, peg.dy - 6, x + each * .98, low.top - 46), peg));
+      seen.add((
+        pic,
+        Rect.fromLTRB(x + each * .02, peg.dy - 6, x + each * .98, low.top - 46),
+        peg,
+      ));
     }
     canvas.save();
     canvas.clipRect(Rect.fromLTRB(0, 0, w, low.top + 4));
@@ -344,7 +384,8 @@ class _BaytWallsState extends State<BaytWalls> with BaytTiled<BaytWalls> {
     return LayoutBuilder(
       builder: (context, box) {
         final w = box.maxWidth;
-        final per = math.min(n, w < 600 ? 2 : 4), high = w < 600 ? w * .68 : w * .4;
+        final per = math.min(n, w < 600 ? 2 : 4),
+            high = w < 600 ? w * .68 : w * .4;
         final rows = (n / per).ceil();
         return Column(
           children: [
@@ -411,7 +452,13 @@ class _Bay extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
     canvas.clipRect(Offset.zero & size);
-    BaytBrush.wall(canvas, Offset.zero & size, room.shade, tiles, at: Offset(70.0 * at, 0));
+    BaytBrush.wall(
+      canvas,
+      Offset.zero & size,
+      room.shade,
+      tiles,
+      at: Offset(70.0 * at, 0),
+    );
     // The band stands a little higher on every other wall.
     final top = h * (at % 4 == 1 || at % 4 == 2 ? .04 : .10);
     final sun = Rect.fromLTRB(-20, top, w + 20, top + h * .69);
@@ -423,11 +470,17 @@ class _Bay extends CustomPainter {
     canvas
       ..save()
       ..clipRect(sun);
-    _shade(canvas, p, to, room.shade, Offset(w * .125, w * .15), at: Alignment.center);
+    _shade(
+      canvas,
+      p,
+      to,
+      room.shade,
+      Offset(w * .125, w * .15),
+      at: Alignment.center,
+    );
     canvas.restore();
     _hang(canvas, p, to, at: Alignment.center);
   }
-
 
   @override
   bool shouldRepaint(_Bay old) =>

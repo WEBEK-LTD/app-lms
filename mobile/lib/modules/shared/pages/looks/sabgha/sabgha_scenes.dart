@@ -44,7 +44,10 @@ class _Bath extends StatelessWidget {
     final tones = LookTones.of(p.dyes[dye].color);
     final screen = MediaQuery.sizeOf(context).height;
     final own = height == null ? null : height! + a.topInset;
-    final tall = a.height ?? own ?? (screen - 92).clamp(560.0, 1100.0) + 84;
+    // The home's torn edge hangs under its first screen.
+    final tall = hero
+        ? (a.height ?? (screen - 92).clamp(560.0, 1100.0)) + 84
+        : a.height ?? own!;
     return DyeBath(
       dyes: p.dyes,
       selected: dye,

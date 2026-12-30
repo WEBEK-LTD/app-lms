@@ -48,7 +48,12 @@ class BaytDyes extends StatelessWidget {
               for (var r = 0; r < rows; r++)
                 Row(
                   children: [
-                    for (var i = r * per; i < math.min(dyes.length, (r + 1) * per); i++) _one(i),
+                    for (
+                      var i = r * per;
+                      i < math.min(dyes.length, (r + 1) * per);
+                      i++
+                    )
+                      _one(i),
                   ],
                 ),
             ],
@@ -78,7 +83,12 @@ class BaytDyes extends StatelessWidget {
             duration: const Duration(milliseconds: 500),
             curve: const Cubic(.3, 0, .1, 1),
             builder: (_, t, _) => CustomPaint(
-              painter: _Dab(d.color.withValues(alpha: d.inStock ? 1 : .45), i + 3, t, columns == 0),
+              painter: _Dab(
+                d.color.withValues(alpha: d.inStock ? 1 : .45),
+                i + 3,
+                t,
+                columns == 0,
+              ),
             ),
           ),
         ),
@@ -97,7 +107,12 @@ class _Lime extends CustomPainter {
     final r = Offset.zero & size;
     canvas.drawPath(
       long
-          ? BaytBrush.dab(r.deflate(1), seed: 7, across: true, rag: math.min(.12, 26 / size.width))
+          ? BaytBrush.dab(
+              r.deflate(1),
+              seed: 7,
+              across: true,
+              rag: math.min(.12, 26 / size.width),
+            )
           : BaytBrush.dab(r, seed: 5, rag: .07),
       Paint()..color = BaytDyes._lime,
     );
@@ -126,7 +141,10 @@ class _Dab extends CustomPainter {
             w * (.79 + .13 * t),
             h * (.84 + .11 * t),
           );
-    canvas.drawPath(BaytBrush.dab(r, seed: seed, rag: .16), Paint()..color = color);
+    canvas.drawPath(
+      BaytBrush.dab(r, seed: seed, rag: .16),
+      Paint()..color = color,
+    );
   }
 
   @override

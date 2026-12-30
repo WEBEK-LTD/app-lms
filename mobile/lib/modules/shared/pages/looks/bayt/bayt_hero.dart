@@ -29,7 +29,10 @@ class BaytHero extends StatefulWidget {
 typedef _Leg = ({double to, double wait, double ms});
 
 class _BaytHeroState extends State<BaytHero>
-    with SingleTickerProviderStateMixin, LookPics<BaytHero>, BaytTiled<BaytHero> {
+    with
+        SingleTickerProviderStateMixin,
+        LookPics<BaytHero>,
+        BaytTiled<BaytHero> {
   late final Ticker _ticker = createTicker(_tick);
   double _hour = BaytSun.rest;
   double _from = BaytSun.rest;
@@ -53,20 +56,23 @@ class _BaytHeroState extends State<BaytHero>
 
   /// The owner's own people stand here, one for each dye, when there are as
   /// many of them; else the piece itself.
-  String? _photo(int i) => a.imageUrls.length == _dyes.length && _dyes.length > 1
+  String? _photo(int i) =>
+      a.imageUrls.length == _dyes.length && _dyes.length > 1
       ? a.imageUrls[i]
       : _dyes.isEmpty
       ? a.imageUrls.firstOrNull
-      : _dyes[i].imageUrl ?? (_dyes.length == 1 ? a.imageUrls.firstOrNull : null);
+      : _dyes[i].imageUrl ??
+            (_dyes.length == 1 ? a.imageUrls.firstOrNull : null);
 
-  void _ask() => want([
-    for (var i = 0; i < math.max(1, _dyes.length); i++) _photo(i),
-  ]);
+  void _ask() =>
+      want([for (var i = 0; i < math.max(1, _dyes.length); i++) _photo(i)]);
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _calm = MediaQuery.disableAnimationsOf(context) || !TickerMode.valuesOf(context).enabled;
+    _calm =
+        MediaQuery.disableAnimationsOf(context) ||
+        !TickerMode.valuesOf(context).enabled;
     if (_calm) _rest();
     _ask();
   }
@@ -186,11 +192,14 @@ class _BaytHeroState extends State<BaytHero>
         // The shot is 390 by 765 and hangs at its lower edge; over it is
         // what the status bar covers.
         final over = math.max(0.0, a.topInset - 66);
-        final high = a.height ??
+        final high =
+            a.height ??
             (phone
                 ? (screen - 8).clamp(w * 1.83 + over, w * 2.06 + over)
                 : (screen - 8).clamp(620.0, w * 1.25));
-        final u = phone ? math.max(w / 390, (high - over) / 765) : (high - over) / 765;
+        final u = phone
+            ? math.max(w / 390, (high - over) / 765)
+            : (high - over) / 765;
         final top = high - 765 * u;
         double left(double x) => phone ? (w - 390 * u) / 2 + x * u : x * u;
         double right(double x) => phone ? left(x) : w - (390 - x) * u;
@@ -198,24 +207,39 @@ class _BaytHeroState extends State<BaytHero>
 
         final sizes = p?.sizes ?? const <LookSize>[];
         final buys = a.onBuy != null && p != null;
-        final ledge = p == null ? high - 46 * u : y(634 + (sizes.isEmpty ? 50 : 0));
+        final ledge = p == null
+            ? high - 46 * u
+            : y(634 + (sizes.isEmpty ? 50 : 0));
         final head = math.max(y(84), a.topInset + 14);
         final words = (a.title ?? '').trim();
-        final space = Rect.fromLTRB(left(52), head, right(364), math.max(head + 90, y(394)));
+        final space = Rect.fromLTRB(
+          left(52),
+          head,
+          right(364),
+          math.max(head + 90, y(394)),
+        );
         // The wide wall: the words keep their shape at its right.
         final room = phone || space.width < space.height * 1.6
             ? space
-            : Rect.fromLTRB(space.right - space.height * 1.6, space.top, space.right, space.bottom);
+            : Rect.fromLTRB(
+                space.right - space.height * 1.6,
+                space.top,
+                space.right,
+                space.bottom,
+              );
         _engrave(words, room, 17 * u);
 
         final now = _in(a.dye);
-        final here = _dyes.isEmpty ? BaytRoom.first : BaytRoom.of(_dyes[now].color);
+        final here = _dyes.isEmpty
+            ? BaytRoom.first
+            : BaytRoom.of(_dyes[now].color);
         final was = _was == null ? null : _in(_was!);
         final pic = pic_(now), before = was == null ? null : pic_(was);
         Rect stand(LookPic? pic) {
           if (pic == null) return Rect.zero;
           // Somebody (a tall picture) is hidden from the hips down.
-          final tall = pic.cut && pic.ink.width * pic.ratio / pic.ink.height < .7;
+          final tall =
+              pic.cut && pic.ink.width * pic.ratio / pic.ink.height < .7;
           if (tall) {
             return pic.place(
               Rect.fromLTWH(left(40), y(346), 172 * u, 460 * u),
@@ -223,7 +247,12 @@ class _BaytHeroState extends State<BaytHero>
             );
           }
           return pic.place(
-            Rect.fromLTRB(left(phone ? 18 : 40), y(360), left(phone ? 236 : 290), ledge - (pic.cut ? 4 : 30) * u),
+            Rect.fromLTRB(
+              left(phone ? 18 : 40),
+              y(360),
+              left(phone ? 236 : 290),
+              ledge - (pic.cut ? 4 : 30) * u,
+            ),
             at: pic.cut ? Alignment.bottomCenter : Alignment.center,
           );
         }
@@ -256,17 +285,27 @@ class _BaytHeroState extends State<BaytHero>
                         BaytWall(
                           room: here,
                           sun: sun,
-                          before: was == null ? null : BaytRoom.of(_dyes[was].color),
+                          before: was == null
+                              ? null
+                              : BaytRoom.of(_dyes[was].color),
                           turn: _slow(_turn),
                           slab: y(-362),
                           word: words.isEmpty ? null : _word,
                           band: y(475),
                           // No words: the light of a window falls there.
-                          window: words.isEmpty ? room.deflate(room.width * .12) : Rect.zero,
+                          window: words.isEmpty
+                              ? room.deflate(room.width * .12)
+                              : Rect.zero,
                           panes: words.isEmpty,
                           ledge: ledge,
                           lip: 10 * u,
-                          go: buys ? Rect.fromCenter(center: goBox.center, width: 135 * u, height: 50 * u) : Rect.zero,
+                          go: buys
+                              ? Rect.fromCenter(
+                                  center: goBox.center,
+                                  width: 135 * u,
+                                  height: 50 * u,
+                                )
+                              : Rect.zero,
                           corner: right(366),
                           pic: pic,
                           at: stand(pic),
@@ -284,7 +323,11 @@ class _BaytHeroState extends State<BaytHero>
                 if (words.isNotEmpty)
                   Positioned.fromRect(
                     rect: room,
-                    child: Semantics(header: true, label: words, child: const SizedBox.expand()),
+                    child: Semantics(
+                      header: true,
+                      label: words,
+                      child: const SizedBox.expand(),
+                    ),
                   ),
                 if (words.isNotEmpty)
                   Positioned(
@@ -301,7 +344,8 @@ class _BaytHeroState extends State<BaytHero>
                   ),
                 if (dab)
                   Positioned(
-                    left: right(361) - cell.width * 2 - BaytDyes.edge.horizontal,
+                    left:
+                        right(361) - cell.width * 2 - BaytDyes.edge.horizontal,
                     top: math.min(y(550) - dabHigh / 2, ledge - dabHigh - 4),
                     child: BaytDyes(
                       dyes: _dyes,
@@ -342,7 +386,9 @@ class _BaytHeroState extends State<BaytHero>
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: BaytPaint(
-                                (a.button ?? '').trim().isEmpty ? a.buyLabel : a.button!.trim(),
+                                (a.button ?? '').trim().isEmpty
+                                    ? a.buyLabel
+                                    : a.button!.trim(),
                                 face: a.face,
                                 size: 18 * u,
                                 color: onLit,
@@ -378,7 +424,13 @@ class _BaytHeroState extends State<BaytHero>
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              BaytPaint(p.name, face: a.face, size: 18 * u, height: 1.35, underline: true),
+              BaytPaint(
+                p.name,
+                face: a.face,
+                size: 18 * u,
+                height: 1.35,
+                underline: true,
+              ),
               Text(
                 p.price,
                 maxLines: 1,
@@ -400,7 +452,13 @@ class _BaytHeroState extends State<BaytHero>
 
 /// The sizes painted in one line; the chosen one lies in the sun.
 class BaytSizes extends StatelessWidget {
-  const BaytSizes(this.a, {super.key, required this.sizes, required this.room, required this.scale});
+  const BaytSizes(
+    this.a, {
+    super.key,
+    required this.sizes,
+    required this.room,
+    required this.scale,
+  });
 
   final LookSceneArgs a;
   final List<LookSize> sizes;
@@ -442,7 +500,9 @@ class BaytSizes extends StatelessWidget {
                             room.onLit,
                             t,
                           )!.withValues(alpha: s.inStock ? 1 : .5),
-                          decoration: s.inStock ? null : TextDecoration.lineThrough,
+                          decoration: s.inStock
+                              ? null
+                              : TextDecoration.lineThrough,
                           decorationColor: BaytRoom.paint,
                         ),
                       ),
@@ -538,7 +598,10 @@ class _Arc extends CustomPainter {
     final w = size.width, h = w * 62 / 120;
     Offset at(double degrees) {
       final t = degrees * math.pi / 180;
-      return Offset(w * (.5 + .517 * math.cos(t)), h * (.982 - .71 * math.sin(t)));
+      return Offset(
+        w * (.5 + .517 * math.cos(t)),
+        h * (.982 - .71 * math.sin(t)),
+      );
     }
 
     final paint = Paint()..color = BaytRoom.paint;
