@@ -1,8 +1,8 @@
 import type { DataStore } from "../data/store";
-import type { License } from "../data/types";
+import type { License, PlanPayment } from "../data/types";
 import { comparePlans, isPlan, mainPeriodOf, planPeriods, planPriceOf, suggestedPlanPrice, type Plan, type PlanInfo } from "../plans";
 import { getPlans } from "../settings/platform";
-import { isLifetimeEnd, LIFETIME_END, LIFETIME_MONTHS, monthsOfPeriod, periodEnd, periodOfMonths, renewingPeriodEnd } from "./periods";
+import { isLifetimeEnd, LIFETIME_END, LIFETIME_MONTHS, monthsOfPeriod, periodEnd, periodOfMonths, RENEWAL_GRACE_DAYS, renewingPeriodEnd } from "./periods";
 
 /**
  * Moving an app to another plan (roadmap 13.3).
@@ -36,6 +36,11 @@ import { isLifetimeEnd, LIFETIME_END, LIFETIME_MONTHS, monthsOfPeriod, periodEnd
  *   upgrade credits what is left of both, each at its own price. A third
  *   plan isn't sold meanwhile (`planPaymentRefusal`); one paid all the same
  *   (a page left open) becomes days of the waiting plan, at its end.
+ * - 320 **A free trial** (`trialTime`): the license runs its days and the few
+ *   more a renewing plan has. Nothing was paid for them, so they are worth
+ *   nothing in an upgrade; a plan paid by hand meanwhile starts when they end;
+ *   and the trial's own first charge gives its period from that day, or from
+ *   today when the client started the plan before.
  * - 291.12 **What a day cost**: the list price of the period it was paid
  *   with (a day of a 3-year period costs less than one of a month), never
  *   more than the main period's. In dollars, the official prices, or in
@@ -90,6 +95,23 @@ export interface PaidPeriod {
   plan: Plan;
   months: number;
   paidAt: Date;
+  /** 320 Not paid: the app's free trial, not charged yet. */
+  trial?: TrialTime;
+}
+
+/** 320 A free trial's time: when it's over (Stripe charges then), and the end its license has, the days a renewing plan runs past its period included. */
+export interface TrialTime {
+  ends: Date;
+  until: Date;
+}
+
+/** 320 The time a free trial's payment gives (its `trialDays`, from when it was confirmed); null for any other payment. */
+export function trialTime(payment: Pick<PlanPayment, "trialDays" | "paidAt" | "createdAt">): TrialTime | null {
+  if (!payment.trialDays) return null;
+  const ends = new Date((payment.paidAt ?? payment.createdAt).getTime() + payment.trialDays * DAY);
+  const until = new Date(ends.getTime() + RENEWAL_GRACE_DAYS * DAY);
+  until.setUTCHours(23, 59, 59, 999);
+  return { ends, until };
 }
 
 /**
@@ -97,16 +119,31 @@ export interface PaidPeriod {
  * its license were paid with. Payments our team deleted count (they gave
  * their time), and what an earlier owner paid before the app moved to this
  * account; one whose time isn't on the license yet doesn't. `appId` null:
- * the client's payments from before their first app.
+ * the client's payments from before their first app. 320 A free trial is one
+ * of them until its first charge gave its own time.
  */
 export async function paidPeriods(store: DataStore, clientId: string, appId: string | null): Promise<PaidPeriod[]> {
   const payments = await store.listPlanPayments({ ...(appId ? { appId } : { clientId }), status: "paid", deleted: "with", limit: 500 });
   // The order their time was added in.
   const at = (p: (typeof payments)[number]) => (p.givenAt ?? p.paidAt ?? p.createdAt).getTime();
-  return payments
-    .filter((p) => (p.purpose ?? "plan") === "plan" && p.appId === appId && (p.givenAt || !p.undeliveredSince))
+  const given = payments.filter((p) => (p.purpose ?? "plan") === "plan" && p.appId === appId && (p.givenAt || !p.undeliveredSince));
+  const charged = given.some((p) => p.renewalOf);
+  return given
     .sort((a, b) => at(b) - at(a))
-    .flatMap((p) => (isPlan(p.plan) ? [{ plan: p.plan, months: p.months, paidAt: p.paidAt ?? p.createdAt }] : []));
+    .flatMap((p) => {
+      const trial = trialTime(p);
+      if (!isPlan(p.plan) || (trial && charged)) return [];
+      return [{ plan: p.plan, months: p.months, paidAt: p.paidAt ?? p.createdAt, ...(trial ? { trial } : {}) }];
+    });
+}
+
+/**
+ * 320 What a free trial does to the app's license when it starts: its days on
+ * the plan. A plan our team gave the app meanwhile stays as it is.
+ */
+export function trialChangeFor(license: PlanTime | null, plan: PlanInfo, trial: TrialTime, now: Date): PlanChange {
+  if (license && active(license, now)) return { kind: "renew", plan: license.plan, activeUntil: license.expiresAt, nextPlan: license.nextPlan ?? null, nextPlanAt: license.nextPlanAt ?? null, creditDays: 0 };
+  return { kind: license ? "renew" : "activate", plan: plan.id, activeUntil: trial.until, nextPlan: null, nextPlanAt: null, creditDays: 0 };
 }
 
 /** 291.12 The prices days are compared in, the first both plans have: dollars, else pounds. */
@@ -160,7 +197,7 @@ function daysWorth(plan: PlanInfo, days: number, history: readonly PaidPeriod[],
   let worth = 0;
   for (const paid of history) {
     if (left <= 0) break;
-    if (paid.plan !== plan.id || paid.months === LIFETIME_MONTHS) continue;
+    if (paid.plan !== plan.id || paid.months === LIFETIME_MONTHS || paid.trial) continue;
     const period = periodWorth(plan, paid.months, now, currency);
     if (period === null) return null;
     const covers = Math.min(left, daysOf(paid.months, now));
@@ -216,17 +253,24 @@ export interface PlanChange {
  * first activation). `months` is the payment's period (133 0: for life).
  * 291.12 `history` is what the days left were paid with (`paidPeriods`);
  * `renews`: the gateway charges the next period on its own, so the paid
- * plan's own time runs a few days past this one (periods.ts).
+ * plan's own time runs a few days past this one (periods.ts). 320 `charged`:
+ * the gateway charged it on its own (a renewal), which for a free trial is the
+ * end of it.
  */
 export function planChangeFor(
-  license: PlanTime | null,
+  held: PlanTime | null,
   paid: PlanInfo,
   months: number,
   plans: Record<Plan, PlanInfo>,
   now: Date,
-  options: { renews?: boolean; history?: PaidPeriod[] } = {},
+  options: { renews?: boolean; history?: PaidPeriod[]; charged?: boolean } = {},
 ): PlanChange {
-  const { renews = false, history = [] } = options;
+  const { renews = false, history = [], charged = false } = options;
+  // 320 A license with nothing but its trial: it ends with the trial itself, and with the first charge when that comes sooner.
+  const free = history.find((p) => p.trial);
+  const trial = free?.trial ?? null;
+  const onlyTrial = held !== null && trial !== null && held.expiresAt.getTime() <= trial.until.getTime();
+  const license = onlyTrial ? { ...held, expiresAt: charged && trial.ends.getTime() > now.getTime() ? now : trial.ends } : held;
   const paidUntil = (end: Date) => (renews ? renewingPeriodEnd(end, months, now) : end);
   if (!license || !active(license, now)) {
     return { kind: license ? "renew" : "activate", plan: paid.id, activeUntil: paidUntil(extendedUntil(license?.expiresAt ?? null, months, now)), nextPlan: null, nextPlanAt: null, creditDays: 0 };
@@ -249,7 +293,9 @@ export function planChangeFor(
     if (months === LIFETIME_MONTHS) return { kind: "upgrade", plan: paid.id, activeUntil: extendedUntil(null, months, now), nextPlan: null, nextPlanAt: null, creditDays: 0 };
     const credit = (plan: Plan, from: Date, to: Date) => (isLifetimeEnd(to) ? 0 : creditOf(plans[plan], paid, to.getTime() - from.getTime(), now, months, history));
     // 291.12 The current plan's days, then those of the lower one already paid.
-    const days = wholeDays(credit(current, now, next?.at ?? license.expiresAt) + (next ? credit(next.plan, next.at, license.expiresAt) : 0));
+    // 320 Nothing was paid for what is left of the plan's trial.
+    const from = trial && free?.plan === current && trial.ends.getTime() > now.getTime() ? trial.ends : now;
+    const days = wholeDays(credit(current, from, next?.at ?? license.expiresAt) + (next ? credit(next.plan, next.at, license.expiresAt) : 0));
     const end = paidUntil(new Date(extendedUntil(null, months, now).getTime() + days * DAY));
     // 291.12 What is paid for life goes on after it.
     if (forLife) return { kind: "upgrade", plan: paid.id, activeUntil: license.expiresAt, nextPlan: next?.plan ?? current, nextPlanAt: end, creditDays: days };

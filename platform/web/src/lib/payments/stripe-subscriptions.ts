@@ -109,6 +109,8 @@ export interface StripeSubscription {
   customer: string | null;
   /** Our reference ("plan-<id>"), from its metadata. */
   reference: string | null;
+  /** 320 What each period costs, before any coupon; null when Stripe doesn't name one price. */
+  price: { cents: number; currency: string } | null;
 }
 
 function subscriptionOf(json: Record<string, unknown>, fallbackId: string): StripeSubscription {
@@ -123,7 +125,16 @@ function subscriptionOf(json: Record<string, unknown>, fallbackId: string): Stri
     currentPeriodEnd,
     customer: idOf(json.customer),
     reference: text(record(json.metadata)?.reference),
+    price: priceOf(record(item?.price)),
   };
+}
+
+/** 320 A subscription item's price in cents. */
+function priceOf(price: Record<string, unknown> | null): StripeSubscription["price"] {
+  const currency = text(price?.currency)?.toUpperCase() ?? null;
+  const amount = price?.unit_amount;
+  const cents = typeof amount === "number" && currency ? centsFromStripe(amount, currency) : null;
+  return cents !== null && currency ? { cents, currency } : null;
 }
 
 /** A subscription as Stripe has it (GET /v1/subscriptions/{id}); null when Stripe has none by this ID. */
@@ -164,6 +175,19 @@ export async function cancelStripeSubscription(keys: StripeKeys, subscriptionId:
   const { status, json } = await stripeRequest(keys, "DELETE", `/v1/subscriptions/${encodeURIComponent(subscriptionId)}`, undefined, options);
   if (status >= 400 || !json) throw new StripeError(stripeErrorOf(json, "Stripe couldn't stop the renewal."));
   return subscriptionOf(json, subscriptionId);
+}
+
+/**
+ * 320 Ends a free trial now (trial_end: now): Stripe charges the first period
+ * at once, and the next ones from today. When the card can't be charged,
+ * Stripe changes nothing and says why (`error_if_incomplete`): the trial goes
+ * on. `key`: the same request sent twice is done once. `invoice`: the one it
+ * made, to be read back.
+ */
+export async function startStripePlanNow(keys: StripeKeys, subscriptionId: string, key: string, options: Options = {}): Promise<{ subscription: StripeSubscription; invoice: string | null }> {
+  const { status, json } = await stripeRequest(keys, "POST", `/v1/subscriptions/${encodeURIComponent(subscriptionId)}`, { trial_end: "now", payment_behavior: "error_if_incomplete" }, { ...options, idempotencyKey: key });
+  if (status >= 400 || !json) throw new StripeError(stripeErrorOf(json, "Stripe couldn't charge the card."), { declined: status === 402 });
+  return { subscription: subscriptionOf(json, subscriptionId), invoice: idOf(json.latest_invoice) };
 }
 
 /** Stripe's events for Yallapp's own account that this phase reads (its webhook endpoint should send these). */

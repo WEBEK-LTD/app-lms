@@ -8,8 +8,9 @@ import { openMailer } from "@/lib/mail";
 import { getPlans } from "@/lib/settings/platform";
 import { runIntegrationChecks } from "@/lib/integrations/schedule";
 import { checkPendingPayments } from "@/lib/payments/pending";
-import { checkDueSubscriptions, remindRenewalsSoon, stopLeftRenewals } from "@/lib/billing/subscriptions";
+import { checkDueSubscriptions, remindRenewalsSoon, remindTrialsEnding, stopLeftRenewals } from "@/lib/billing/subscriptions";
 import { renewalDelivery, sendRenewalSoonMail, subscriptionDeps } from "@/lib/billing/subscription-env";
+import { sendTrialEndingMail } from "@/lib/billing/plan-mail";
 import { finishUndelivered } from "@/lib/billing/undelivered";
 import { fetchWaitingPhotos } from "@/lib/market/photos";
 import { safeFetcher } from "@/lib/net/safe-fetch";
@@ -113,6 +114,8 @@ export async function POST(request: Request): Promise<Response> {
       renewalsToStop: () => budget.part("renewals to stop", (budgetMs) => stopLeftRenewals({ store, now, budgetMs, encryptionKey: encryptionKey(), urls: paymentApiUrls() }), { budgetMs: 5000 }),
       // 291 A renewal of a year or more, told 7 days before it's charged (once).
       renewalsSoon: () => budget.part("renewal reminders", () => remindRenewalsSoon({ store, now, baseUrl: appUrl(), mail: (s) => sendRenewalSoonMail(store, s) })),
+      // 320 A free trial's first charge, told 2 days before it (once).
+      trialsEnding: () => budget.part("trial reminders", () => remindTrialsEnding({ store, now, baseUrl: appUrl(), mail: (s) => sendTrialEndingMail(store, s) })),
       // 115 Picture links from marketplace imports fetched into products' photos, a few each run.
       productPhotos: () => budget.part("product photos", (budgetMs) => fetchWaitingPhotos({ store, now: () => new Date(), fetcher: safeFetcher(), budgetMs, limit: 30 }), { budgetMs: 5000 }),
       // 234 Yallapp Community's events: the day-before and hour-before reminders to those going (push and email).
@@ -125,11 +128,11 @@ export async function POST(request: Request): Promise<Response> {
       (done as Record<string, unknown>)[name] = await tail[name]();
       times.done(name);
     }
-    const { rekey = null, integrations = null, pendingPayments = null, undelivered = null, subscriptions = null, renewalsToStop = null, renewalsSoon = null, productPhotos = null, communityEvents = null, contracts = null } = done;
+    const { rekey = null, integrations = null, pendingPayments = null, undelivered = null, subscriptions = null, renewalsToStop = null, renewalsSoon = null, trialsEnding = null, productPhotos = null, communityEvents = null, contracts = null } = done;
     budget.report();
     const slow = times.line("frequent");
     if (slow) console.log(slow);
-    return { ...jobs, watch, rekey: rekey && { moved: rekey.moved, failed: rekey.failed, done: rekey.done }, integrations, pendingPayments, undelivered, subscriptions, renewalsToStop, renewalsSoon, productPhotos, communityEvents, contracts, later: budget.later };
+    return { ...jobs, watch, rekey: rekey && { moved: rekey.moved, failed: rekey.failed, done: rekey.done }, integrations, pendingPayments, undelivered, subscriptions, renewalsToStop, renewalsSoon, trialsEnding, productPhotos, communityEvents, contracts, later: budget.later };
   });
   return json(report);
 }

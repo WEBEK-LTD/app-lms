@@ -158,6 +158,7 @@ import {
   mysqlTable,
   primaryKey,
   text,
+  smallint,
   tinyint,
   uniqueIndex,
   varchar,
@@ -1141,6 +1142,8 @@ export const planPayments = mysqlTable(
     undeliveredSince: time("undelivered_since"),
     // 291.12 When its time was added to the app's license or add-on, in the same transaction (once, however often it's delivered).
     givenAt: time("given_at"),
+    // 320 A free trial's own payment: how many days it starts with, nothing paid (null: any other payment).
+    trialDays: smallint("trial_days"),
   },
   (t) => [
     uniqueIndex("plan_payments_token_unique").on(t.tokenHash),

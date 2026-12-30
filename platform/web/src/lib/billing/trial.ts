@@ -1,9 +1,10 @@
 import type { DataStore } from "../data/store";
-import type { PlanTrialSetting } from "../data/types";
+import type { App, Client, PlanPayment, PlanTrialSetting } from "../data/types";
 import type { PaymentAccount } from "../payments/provider";
 import { platformSetting } from "../settings/platform";
 import type { PeriodKey } from "./periods";
 import { paymentMonthsOf } from "./periods";
+import { trialTime, type TrialTime } from "./plan-change";
 import { renewsBy } from "./subscriptions";
 
 /**
@@ -14,11 +15,20 @@ import { renewsBy } from "./subscriptions";
  * (Yallapp takes no other for now), and only a period it renews: a plan for
  * life is paid once, so it has no later charge to wait for and is paid as
  * before.
+ *
+ * The trial is a payment of its own, paid with nothing (`trialDays`), as a
+ * coupon for the whole price is; its subscription (subscriptions.ts) keeps
+ * the plan's price, and the first period Stripe charges is a renewal of it.
+ * Until then nothing goes to the stores (`trialHolds`), unless our team
+ * opened that.
  */
 export const DEFAULT_TRIAL: PlanTrialSetting = { days: 7, publishing: false };
 
 /** The longest trial the team can set. */
 export const MAX_TRIAL_DAYS = 30;
+
+/** The longest with a coupon: Stripe keeps the lowered price for the month a subscription starts in, and the shortest one has 28 days (payments/stripe.ts). */
+export const COUPON_TRIAL_DAYS = 27;
 
 /** The trial as the team set it: whole days between 0 (none) and the most allowed. */
 export async function planTrial(store: DataStore, options: { fresh?: boolean } = {}): Promise<PlanTrialSetting> {
@@ -31,4 +41,79 @@ export async function planTrial(store: DataStore, options: { fresh?: boolean } =
 /** Whether this period can start with a trial: one Stripe renews on its own. */
 export function trialPossible(provider: PaymentAccount["provider"], period: PeriodKey): boolean {
   return provider === "stripe" && renewsBy(provider, paymentMonthsOf(period));
+}
+
+/**
+ * Whether the account can still have its trial: no plan or trial of its own
+ * before (one our team deleted since, recorded from a bank transfer, covered
+ * by a coupon or given by hand counts), and not an active agency's client,
+ * whose agency pays. Asked again, with the account locked, when the trial's
+ * payment turns paid (the store's startPlanTrial).
+ */
+async function neverHadPlan(store: DataStore, client: Pick<Client, "id" | "agencyId">): Promise<boolean> {
+  if (client.agencyId && (await store.getAgency(client.agencyId))?.status === "active") return false;
+  if ((await store.listLicensesByClient(client.id)).length > 0) return false;
+  const paid = await store.listPlanPayments({ clientId: client.id, status: "paid", deleted: "with", limit: 500 });
+  if (paid.some((p) => (p.purpose ?? "plan") === "plan")) return false;
+  // One given by hand to an app deleted since: its license went with the app.
+  return (await store.listAuditEntries({ clientId: client.id, action: "client.activate", offset: 0, limit: 1 })).total === 0;
+}
+
+/** The days this account's first plan starts with at this gateway, whichever plan and period it is (trialPossible says which); 0: none. */
+export async function trialOffered(store: DataStore, client: Pick<Client, "id" | "agencyId">, provider: PaymentAccount["provider"], options: { fresh?: boolean } = {}): Promise<number> {
+  if (provider !== "stripe") return 0;
+  const { days } = await planTrial(store, options);
+  return days > 0 && (await neverHadPlan(store, client)) ? days : 0;
+}
+
+/** With a coupon, the days its lowered price can wait for the first charge. */
+export function trialWithCoupon(days: number): number {
+  return Math.min(days, COUPON_TRIAL_DAYS);
+}
+
+/** The days this plan payment starts with, or 0: the account's first, by Stripe, for a period that renews, paid by the client. */
+export async function trialFor(
+  store: DataStore,
+  input: { client: Pick<Client, "id" | "agencyId">; period: PeriodKey; provider: PaymentAccount["provider"]; /** 92.5 Its agency pays it. */ agency?: boolean; /** A coupon lowers its first period. */ coupon?: boolean },
+): Promise<number> {
+  if (input.agency || !trialPossible(input.provider, input.period)) return 0;
+  const days = await trialOffered(store, input.client, input.provider, { fresh: true });
+  return input.coupon ? trialWithCoupon(days) : days;
+}
+
+/** The trial an app's plan is in: its payment, and when it's over. */
+export interface AppTrial extends TrialTime {
+  payment: PlanPayment;
+}
+
+/**
+ * The trial this app's plan still is, or null: it had one, and nothing was
+ * paid for the app since (its first charge, or a plan paid another way), nor
+ * did our team give it a longer plan. `id` null: the plan an account chose
+ * before its first app.
+ */
+export async function appTrial(store: DataStore, app: { id: string | null; clientId: string }): Promise<AppTrial | null> {
+  const paid = await store.listPlanPayments({ ...(app.id ? { appId: app.id } : { clientId: app.clientId }), status: "paid", deleted: "with", limit: 500 });
+  const plans = paid.filter((p) => p.appId === app.id && (p.purpose ?? "plan") === "plan");
+  const payment = plans.find((p) => p.trialDays);
+  const time = payment && trialTime(payment);
+  if (!time || plans.some((p) => !p.trialDays)) return null;
+  const license = await store.getLicenseForApp(app.clientId, app.id);
+  return license && license.expiresAt.getTime() > time.until.getTime() ? null : { payment, ...time };
+}
+
+/** The app's license for a coupon "for a first payment only": none while the app only had its trial, which paid nothing. */
+export async function licenseForCoupon<L>(store: DataStore, app: { id: string | null; clientId: string }, license: L | null): Promise<L | null> {
+  return license && (await appTrial(store, app)) ? null : license;
+}
+
+/**
+ * Whether the app's trial holds what a plan opens beyond Yallapp: sending the
+ * app to the stores and the requests to publish it, the files to publish, and
+ * the licence codes and downloads its plan includes. Each place that opens
+ * one of them asks this, on the server. Never for an app whose plan was paid
+ * or given, nor when our team opened publishing during trials.
+ */
+export async function trialHolds(store: DataStore, app: Pick<App, "id" | "clientId"> | { id: null; clientId: string }): Promise<boolean> {
+  return (await appTrial(store, app)) !== null && !(await planTrial(store)).publishing;
 }

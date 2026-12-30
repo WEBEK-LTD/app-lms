@@ -551,4 +551,87 @@ export function yallappSubscriptionsStoreSuite(store: () => DataStore, { atOnce 
     expect(await s.getLicenseForApp(client.id, next.id)).toMatchObject({ plan: "growth" });
     expect((await s.listPlanPayments({ id: payment.id, limit: 1 }))[0]!.appId).toBe(next.id);
   });
+
+  // 320 The free trial (migration 0222).
+
+  const pendingTrial = (clientId: string, appId: string | null, over: Partial<PlanPayment> = {}): PlanPayment => ({
+    ...{ id: randomUUID(), clientId, appId, plan: "growth", months: 1, amountCents: 0, currency: "USD", status: "pending", tokenHash: randomUUID(), paymentId: null, createdAt: NOW, paidAt: null, paymentProvider: "stripe", trialDays: 7 },
+    ...over,
+  });
+
+  async function newClient() {
+    const s = store();
+    const { client } = await registerClient(s, { name: "Ada", email: `ada-${randomUUID()}@renewals.test`, whatsapp: "+905446731942", siteUrl: "", password: null }, NOW);
+    const app = newApp(client.id, null, NOW);
+    await s.createApp(app);
+    return { s, client, app };
+  }
+
+  it("320 a trial starts once: its payment is paid with nothing, and still to deliver", async () => {
+    const { s, client, app } = await newClient();
+    const trial = pendingTrial(client.id, app.id);
+    await s.createPlanPayment(trial);
+    expect(await s.startPlanTrial(trial.id, "in_0", at(1))).toBe("started");
+    expect((await s.listPlanPayments({ id: trial.id, limit: 1 }))[0]).toMatchObject({ status: "paid", amountCents: 0, trialDays: 7, paymentId: "in_0", paidAt: at(1), undeliveredSince: at(1) });
+    expect(await s.startPlanTrial(trial.id, "in_0", at(2))).toBe("settled");
+    expect(await s.startPlanTrial(randomUUID(), "in_0", at(2))).toBe("settled");
+  });
+
+  it("320 two trials of an account finished at the same moment start one", async () => {
+    const { s, client, app } = await newClient();
+    for (let round = 0; round < 3; round++) {
+      const who = round ? await newClient() : { s, client, app };
+      const trials = [0, 1, 2].map(() => pendingTrial(who.client.id, who.app.id));
+      for (const trial of trials) await s.createPlanPayment(trial);
+      const done = await Promise.all(trials.map((t, i) => s.startPlanTrial(t.id, `in_${i}`, at(1))));
+      expect([...done].sort()).toEqual(["started", "used", "used"]);
+      const payments = await s.listPlanPayments({ clientId: who.client.id, limit: 10 });
+      expect(payments.map((p) => p.status).sort()).toEqual(["paid", "pending", "pending"]);
+    }
+  });
+
+  it("320 no trial for an account that had a plan: paid, deleted since, or given by hand", async () => {
+    const paid = await clientWithPayment();
+    const first = pendingTrial(paid.client.id, paid.app.id);
+    await paid.s.createPlanPayment(first);
+    expect(await paid.s.startPlanTrial(first.id, "in_0", NOW)).toBe("used");
+    await paid.s.setPlanPaymentsDeleted({ ids: [paid.payment.id], deleted: { at: NOW, by: "admin" } });
+    expect(await paid.s.startPlanTrial(first.id, "in_0", NOW)).toBe("used");
+    expect((await paid.s.listPlanPayments({ id: first.id, limit: 1 }))[0]?.status).toBe("pending");
+
+    const given = await newClient();
+    await given.s.createLicense(licenseFor(given.client.id, given.app.id));
+    const second = pendingTrial(given.client.id, given.app.id);
+    await given.s.createPlanPayment(second);
+    expect(await given.s.startPlanTrial(second.id, "in_0", NOW)).toBe("used");
+
+    // Something else paid before isn't a plan.
+    const other = await newClient();
+    await other.s.createPlanPayment(pendingTrial(other.client.id, null, { purpose: "yalla", plan: null, status: "paid", paidAt: NOW, amountCents: 9900, trialDays: null }));
+    const third = pendingTrial(other.client.id, other.app.id);
+    await other.s.createPlanPayment(third);
+    expect(await other.s.startPlanTrial(third.id, "in_0", NOW)).toBe("started");
+  });
+
+  it("320 finds the trials about to be charged, apart from the renewals, until their first charge", async () => {
+    const { s, client, app } = await newClient();
+    const trial = pendingTrial(client.id, app.id, { status: "paid", paidAt: NOW });
+    await s.createPlanPayment(trial);
+    const plain = pendingTrial(client.id, app.id, { status: "paid", paidAt: NOW, amountCents: 20000, months: 12, trialDays: null });
+    await s.createPlanPayment(plain);
+    const sub = subscriptionOf({ clientId: client.id, appId: app.id, firstPaymentId: trial.id }, { months: 12, amountCents: 20000, currentPeriodEnd: at(24 * 7) });
+    const yearly = subscriptionOf({ clientId: client.id, appId: app.id, firstPaymentId: plain.id }, { months: 12, amountCents: 20000, currentPeriodEnd: at(24 * 6) });
+    for (const x of [sub, yearly]) await s.createYallappSubscription(x);
+    const list = async (over: { trial?: boolean; raised?: boolean } = {}) =>
+      (await s.listYallappSubscriptionsRenewing({ from: NOW, to: at(24 * 7), months: [12], limit: 1000, ...over })).filter((x) => x.clientId === client.id).map((x) => x.id);
+    expect(await list()).toEqual([yearly.id, sub.id]);
+    expect(await list({ trial: true })).toEqual([sub.id]);
+    expect(await list({ trial: false })).toEqual([yearly.id]);
+    // Its first charge isn't a coupon's price: nothing to tell as one that goes up.
+    expect(await list({ raised: true })).toEqual([]);
+    const charge: PlanPayment = { ...plain, id: randomUUID(), tokenHash: randomUUID(), renewalOf: sub.id, createdAt: at(1), paidAt: at(1) };
+    expect(await s.createRenewalPayment(charge)).toBe(true);
+    expect(await list({ trial: true })).toEqual([]);
+    expect(await list({ trial: false })).toEqual([yearly.id, sub.id]);
+  });
 }

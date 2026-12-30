@@ -7,6 +7,7 @@ import { givePaidStorage, paidPacks } from "../media/packs";
 import { noteMilestones } from "../milestones/record";
 import { PaymentError } from "../payments/errors";
 import { confirmCheckout, needsBillingAddress, PROVIDER_NAME, providerTakes, startCheckout, type PaymentAccount, type ProviderUrls } from "../payments/provider";
+import { getStripeSubscription, type StripeSubscription } from "../payments/stripe-subscriptions";
 import { mainPeriodOf, planPriceOf, type Plan, type PlanInfo } from "../plans";
 import { paymentMonthsOf, periodLabel, type PeriodKey } from "./periods";
 import { applyPaidAddon } from "../addons/payment";
@@ -14,12 +15,13 @@ import type { AppAddon } from "../addons/types";
 import { getPlans } from "../settings/platform";
 import { couponClaimLimits, CouponUsedUpError, PENDING_HOLD_MS, redemptionOf, type CouponCheck } from "./coupons";
 import { BUNDLE_ONE_USE_ERROR } from "../occasions";
-import { currentPlanId, paidPeriods, planChangeFor, type PlanChange } from "./plan-change";
+import { currentPlanId, paidPeriods, planChangeFor, trialChangeFor, trialTime, type PlanChange } from "./plan-change";
 import type { StorageRenewal } from "../media/packs";
 import { chargedPrice, formatAmount, shownOf, sumOffers, type Money, type Offer } from "./prices";
 import { creditTopUp, linkAgencyPayment, topUpPayment } from "../agencies/ledger";
 import { recordedPayment, takeUpDelivery } from "./delivery";
-import { afterPlanPaid, couponRenewal, readNewSubscription, recordSubscription, renewsBy, stopReplacedAddonRenewals } from "./subscriptions";
+import { afterPlanPaid, couponRenewal, readNewSubscription, recordSubscription, renewsBy, secondTrial, stopReplacedAddonRenewals, stopReplacedPlanRenewals } from "./subscriptions";
+import { planTrial } from "./trial";
 import { paypalPlanFor } from "./paypal-plans";
 import type { Agency } from "../data/types";
 
@@ -109,6 +111,8 @@ export async function startPlanPayment(
     showOnSite?: boolean;
     /** 92.5 Its agency pays it, at the agency's price (`offer`): `user` and `payer` are the agency's person and account. */
     agency?: { id: string; payer: Client } | null;
+    /** 320 The free days it starts with (trial.ts trialFor): the card is taken now, and the price above is charged when they're over. */
+    trialDays?: number;
   },
 ): Promise<string> {
   const { client, user, plan, coupon, account, offer } = deps;
@@ -155,6 +159,7 @@ export async function startPlanPayment(
       ? {
           months: payment.months,
           after,
+          trialDays: deps.trialDays || null,
           paypalPlanId:
             account.provider === "paypal"
               ? await paypalPlanFor(
@@ -197,7 +202,9 @@ export async function startPlanPayment(
     },
     { fetcher: deps.fetcher, urls: deps.urls },
   );
-  const recorded: PlanPayment = { ...payment, providerRef: started.providerRef.slice(0, 191) };
+  // 320 A free trial's payment is of nothing: what is charged later is a renewal's.
+  const trial = started.trial && deps.trialDays ? { amountCents: 0, trialDays: deps.trialDays, shownCents: null, shownCurrency: null } : {};
+  const recorded: PlanPayment = { ...payment, ...trial, providerRef: started.providerRef.slice(0, 191) };
   if (!coupon) await deps.store.createPlanPayment(recorded);
   // 70 With a coupon, the payment is recorded only with its use, while the coupon's limits still allow one (atomic).
   // 253 A New Year code with its other code: one of them per account, claimed under the same locks.
@@ -218,6 +225,8 @@ export type PlanPaymentOutcome =
   /** 92.5 An agency's balance topped up by card. */
   | { kind: "topup_paid"; payment: PlanPayment }
   | { kind: "already_paid" }
+  /** 320 A free trial the account can't have (it had a plan or a trial before): nothing was charged, nor will be. */
+  | { kind: "trial_used" }
   /** 37 Kashier or Fawaterk haven't confirmed it (yet): it stays pending, and their webhook may still confirm it. */
   | { kind: "pending" }
   | { kind: "failed" };
@@ -249,7 +258,8 @@ export async function completePlanPayment(
 ): Promise<PlanPaymentOutcome> {
   const { payment, account } = deps;
   if (payment.status === "paid") return finishPlanPayment(deps);
-  if (payment.status !== "pending") return { kind: "failed" };
+  // 320 A trial is only turned down as a second one (below); its client can come back after the webhook did it.
+  if (payment.status !== "pending") return { kind: payment.trialDays ? "trial_used" : "failed" };
   const provider = payment.paymentProvider ?? "iyzico";
   if (account.provider !== provider) return { kind: "failed" };
   let result;
@@ -266,11 +276,35 @@ export async function completePlanPayment(
     await deps.store.settleCouponRedemption(payment.id, "failed", deps.now);
     return { kind: "failed" };
   }
-  if (!(await deps.store.payPlanPayment(payment.id, result.paymentId, deps.now))) return { kind: "already_paid" };
+  if (payment.trialDays) {
+    // 320 One for an account, whichever of its tabs is done first.
+    const started = await deps.store.startPlanTrial(payment.id, result.paymentId, deps.now);
+    if (started === "used") return endSecondTrial(deps, result.subscription ?? null);
+    if (started === "settled") return { kind: "already_paid" };
+  } else if (!(await deps.store.payPlanPayment(payment.id, result.paymentId, deps.now))) return { kind: "already_paid" };
   return deliverConfirmed(deps, { ...payment, status: "paid", paymentId: result.paymentId, paidAt: deps.now, undeliveredSince: deps.now }, result.subscription ?? null);
 }
 
 type CompleteDeps = Parameters<typeof completePlanPayment>[0];
+
+/** 320 The trial of an account that had one: its subscription ends (subscriptions.ts secondTrial). "pending" while Stripe can't be asked about it: the next trigger goes on. */
+async function endSecondTrial(deps: CompleteDeps, subscription: SubscriptionRef | null): Promise<PlanPaymentOutcome> {
+  try {
+    if (subscription) await secondTrial(deps, { payment: deps.payment, subscription, read: await readTrial(deps, deps.account, subscription) });
+    else await deps.store.failPlanPayment(deps.payment.id);
+  } catch (e) {
+    if (e instanceof PaymentError) return { kind: "pending" };
+    throw e;
+  }
+  return { kind: "trial_used" };
+}
+
+/** 320 A trial's subscription as Stripe has it: what the plan costs and when it's charged. */
+async function readTrial(deps: Pick<Deps, "fetcher" | "urls">, account: PaymentAccount | null, subscription: SubscriptionRef): Promise<StripeSubscription> {
+  const read = account?.provider === "stripe" ? await getStripeSubscription(account.keys, subscription.id, { fetcher: deps.fetcher, baseUrl: deps.urls?.stripe }) : null;
+  if (!read) throw new PaymentError("Stripe has no subscription for this trial.");
+  return read;
+}
 
 /** The provider's own word on a plan payment. */
 function confirmPlanPayment(deps: CompleteDeps) {
@@ -284,6 +318,7 @@ function confirmPlanPayment(deps: CompleteDeps) {
       providerRef: deps.providerRef ?? payment.providerRef ?? null,
       ...(deps.iyzicoToken ? { iyzico: { token: deps.iyzicoToken, conversationId: `plan-${payment.id}`, basketId: payment.id } } : {}),
       between: { from: new Date(payment.createdAt.getTime() - 86_400_000), to: deps.now },
+      trial: Boolean(payment.trialDays),
     },
     { fetcher: deps.fetcher, urls: deps.urls },
   );
@@ -326,7 +361,8 @@ async function deliverConfirmed(deps: DeliveryDeps & { account: PaymentAccount |
   const { store, account } = deps;
   try {
     await store.settleCouponRedemption(paid.id, "redeemed", deps.now);
-    const kept = account && subscription ? await recordSubscription({ store, account, now: deps.now }, { payment: paid, subscription }) : null;
+    const read = account && subscription && paid.trialDays ? await readTrial(deps, account, subscription) : null;
+    const kept = account && subscription ? await recordSubscription({ store, account, now: deps.now }, { payment: paid, subscription, read }) : null;
     const outcome = await deliverPaidPlanPayment(deps, paid, { renews: subscription !== null });
     if (account && kept) {
       // What each renewal extends, known now: the app the plan went to, or the add-on's own row.
@@ -390,6 +426,7 @@ async function appOfPayment(store: DataStore, payment: Pick<PlanPayment, "client
 /** How a plan was paid, as our team reads it in the client's payment notes. */
 async function paidNote(store: DataStore, payment: PlanPayment): Promise<string> {
   const amount = formatAmount(payment.amountCents, payment.currency);
+  if (payment.trialDays) return `Free trial of ${payment.trialDays} ${payment.trialDays === 1 ? "day" : "days"}, nothing paid yet (${PROVIDER_NAME[payment.paymentProvider ?? "stripe"]} ${payment.paymentId})`;
   if (payment.method === "bank_transfer") return `Paid ${amount} by bank transfer${payment.bankReference ? ` (${payment.bankReference})` : ""}, recorded by ${payment.recordedBy ?? "our team"}`;
   if (payment.method === "agency_balance") {
     const agency = payment.agencyId ? await store.getAgency(payment.agencyId) : null;
@@ -445,17 +482,22 @@ export async function deliverPaidPlanPayment(
   const plans = await getPlans(store);
   const plan = plans[payment.plan];
   const how = await paidNote(store, payment);
+  const trial = trialTime(payment);
   const { change: added, ...activation } = await givePlanPeriod(
     store,
     {
       payment,
       app: () => appOfPayment(store, payment),
-      // 291.12 With what the days left were paid with: an upgrade credits what they cost.
-      changeFor: async (license, app) => planChangeFor(license, plan, payment.months, plans, now, { renews, history: license ? await paidPeriods(store, payment.clientId, app?.id ?? null) : [] }),
+      // 291.12 With what the days left were paid with: an upgrade credits what they cost. 320 A trial gives its own days.
+      changeFor: async (license, app) =>
+        trial
+          ? trialChangeFor(license, plan, trial, now)
+          : planChangeFor(license, plan, payment.months, plans, now, { renews, charged: Boolean(payment.renewalOf), history: license ? await paidPeriods(store, payment.clientId, app?.id ?? null) : [] }),
       // 51 Storage packs renewed with the plan run until its new end.
       packs: async (app, until) => (app && payment.storagePacks?.length ? paidPacks(await store.listStoragePacks(app.id), { ...payment, appId: app.id }, until, now).changes : []),
       note: (change) => `${how}${change ? `${payment.renewalOf ? ", renewed on its own" : ""}${noteFor(change, plans)}` : ""}`,
       keepSuspended: Boolean(payment.renewalOf),
+      opensStores: (app) => opensStores(store, payment, app),
     },
     deps.encryptionKey,
     now,
@@ -463,11 +505,26 @@ export async function deliverPaidPlanPayment(
   const appId = activation.app?.id ?? null;
   // 291 Paid another way than the app's plan subscription (or a new one): that one stops renewing. A renewal stops nothing.
   await afterPlanPaid(deps, paid, appId);
+  // 320 Our team gave the app a plan while this trial waited to be given: that one runs, and the trial's isn't charged.
+  if (trial && activation.license.expiresAt.getTime() > trial.until.getTime()) await stopReplacedPlanRenewals(deps, { clientId: payment.clientId, appId });
   // 92.6 A plan its agency paid starts the client's payment to the agency that waited for it.
   await linkAgencyPayment(store, { ...paid, appId }, now);
   // 78 The first payment, or a renewal.
   await noteMilestones(store, payment.clientId, now);
   return { kind: "paid", activation, activeUntil: activation.license.expiresAt, payment: { ...paid, appId }, change: added ?? changeAdded(activation.license, now) };
+}
+
+/**
+ * 320 Whether a plan payment opens publishing to the stores for an app whose
+ * trial held it: the first one paid for it. A trial itself opens it only when
+ * our team lets trials publish. Null for any other payment: its plan opens it
+ * when the app had none running.
+ */
+async function opensStores(store: DataStore, payment: PlanPayment, app: App | null): Promise<boolean | null> {
+  if (payment.trialDays) return (await planTrial(store)).publishing ? null : false;
+  if (!app) return null;
+  const plans = (await store.listPlanPayments({ appId: app.id, status: "paid", deleted: "with", limit: 500 })).filter((p) => (p.purpose ?? "plan") === "plan");
+  return plans.some((p) => p.trialDays) && plans.every((p) => p.trialDays || p.id === payment.id) ? true : null;
 }
 
 /** 291.12 The license as an earlier try of the same payment left it: nothing is added again. */

@@ -10,7 +10,7 @@ import type { Plan } from "../plans";
 import { PaymentError } from "../payments/errors";
 import { PaypalError, type PaypalKeys } from "../payments/paypal";
 import { PROVIDER_NAME, type PaymentAccount, type ProviderUrls } from "../payments/provider";
-import { THIN_EVENT_REFUSED, thinStripeEvent, verifyStripeSignature } from "../payments/stripe";
+import { StripeError, THIN_EVENT_REFUSED, thinStripeEvent, verifyStripeSignature } from "../payments/stripe";
 import { keepCardOfNextPayment } from "../payments/stripe-card";
 import {
   cancelStripeSubscription,
@@ -18,6 +18,7 @@ import {
   getStripeSubscription,
   listPaidStripeInvoices,
   resumeStripeSubscription,
+  startStripePlanNow,
   stopStripeSubscription,
   stripeRecurringOf,
   type StripeInvoice,
@@ -70,6 +71,10 @@ import type { DeliveredPlanPayment } from "./plan-payment";
  * 298 A coupon lowers the first period only: each one after it is charged in
  * full, which the client reads before paying, and in an email 7 days before
  * the first full charge.
+ *
+ * 320 A free trial (trial.ts) is a first payment of nothing: the plan's price
+ * is read from Stripe, the first period it charges is a renewal like any
+ * other, and a second trial of the same account is ended at once.
  *
  * 291.12 What was charged is kept first and given after (`undeliveredSince`,
  * delivery.ts), in the periods' order: a renewal waits for the first payment.
@@ -138,6 +143,23 @@ async function renewalCents(store: DataStore, payment: PlanPayment): Promise<num
   return payment.amountCents + (used?.discountCents ?? 0);
 }
 
+/** 320 The renewals a subscription was charged for (its first payment isn't one). */
+async function renewalsOf(store: DataStore, subscription: Pick<YallappSubscription, "id" | "clientId">): Promise<PlanPayment[]> {
+  return (await store.listPlanPayments({ clientId: subscription.clientId, status: "paid", deleted: "with", limit: 500 })).filter((p) => p.renewalOf === subscription.id);
+}
+
+/** 320 Whether a subscription is in its free trial: it started with one, and nothing was charged for it yet. */
+export async function inTrial(store: DataStore, subscription: Pick<YallappSubscription, "id" | "clientId" | "firstPaymentId">): Promise<boolean> {
+  return Boolean((await paymentOf(store, subscription.firstPaymentId))?.trialDays) && (await renewalsOf(store, subscription)).length === 0;
+}
+
+/** What the next period of a subscription costs: its price, 320 less the coupon a trial was started with, for the first one charged. */
+export async function nextChargeOf(store: DataStore, subscription: Pick<YallappSubscription, "id" | "clientId" | "firstPaymentId" | "amountCents">): Promise<number> {
+  if (!(await inTrial(store, subscription))) return subscription.amountCents;
+  const used = (await store.listCouponRedemptions({ clientId: subscription.clientId, deleted: "with" })).find((r) => r.paymentId === subscription.firstPaymentId);
+  return Math.max(0, subscription.amountCents - (used?.discountCents ?? 0));
+}
+
 const stripeStatus = (status: string): YallappSubscriptionStatus =>
   status === "active" || status === "trialing" ? "active" : status === "past_due" || status === "unpaid" || status === "paused" ? "past_due" : status === "incomplete" ? "incomplete" : "canceled";
 
@@ -157,15 +179,19 @@ const givesNothing = async (): Promise<never> => Promise.reject(new Error("No re
  * charges and renews (the payment, and for an add-on its own row, known once
  * it's given). Null for a payment that isn't a plan or an add-on. Kept
  * before: as it is now. 291.12 Without an end: readNewSubscription reads it,
- * or the hourly check finds what was charged since.
+ * or the hourly check finds what was charged since. 320 A free trial paid
+ * nothing: its price, and its end while it runs, are Stripe's (`read`).
+ * `toStop`: it isn't to renew, whatever happens next (secondTrial).
  */
 export async function recordSubscription(
   deps: Pick<SubscriptionDeps, "store" | "account" | "now">,
-  input: { payment: PlanPayment; subscription: { id: string; customer: string | null }; appAddonId?: string | null },
+  input: { payment: PlanPayment; subscription: { id: string; customer: string | null }; appAddonId?: string | null; read?: StripeSubscription | null; toStop?: boolean },
 ): Promise<YallappSubscription | null> {
   const { payment } = input;
   const { account } = deps;
   if ((account.provider !== "stripe" && account.provider !== "paypal") || (payment.purpose !== "addon" && (payment.purpose ?? "plan") !== "plan")) return null;
+  const trial = payment.trialDays ? (input.read ?? null) : null;
+  if (payment.trialDays && !trial?.price) throw new Error("Stripe doesn't say what this trial's plan costs");
   const subscription: YallappSubscription = {
     id: newId(),
     clientId: payment.clientId,
@@ -178,11 +204,12 @@ export async function recordSubscription(
     plan: payment.plan,
     appAddonId: input.appAddonId ?? payment.addon?.renews ?? null,
     months: payment.months,
-    amountCents: await renewalCents(deps.store, payment),
-    currency: payment.currency,
+    amountCents: trial?.price?.cents ?? (await renewalCents(deps.store, payment)),
+    currency: (trial?.price?.currency as PlanPayment["currency"] | undefined) ?? payment.currency,
     status: "active",
     cancelAtPeriodEnd: false,
-    currentPeriodEnd: null,
+    ...(input.toStop ? { stopAskedAt: deps.now } : {}),
+    currentPeriodEnd: trial?.status === "trialing" ? trial.currentPeriodEnd : null,
     failedAt: null,
     failedRef: null,
     payUrl: null,
@@ -579,6 +606,8 @@ async function recordRenewal(deps: Pick<SubscriptionDeps, "store" | "now">, subs
     deletedBy: null,
     undeliveredSince: now,
     givenAt: null,
+    // 320 Charged: the trial is over.
+    trialDays: null,
   };
   if (!(await store.createRenewalPayment(payment))) {
     const kept = await store.getPlanPaymentByToken(payment.tokenHash);
@@ -794,9 +823,11 @@ async function takeStripeInvoice(deps: SubscriptionDeps, invoice: StripeInvoice)
   const { store } = deps;
   if (!invoice.paid || !invoice.subscription || invoice.amountPaidCents === null || !invoice.currency) return "ignored";
   const starts = invoice.billingReason === "subscription_create";
-  if (!starts && invoice.billingReason !== "subscription_cycle") return "ignored";
-  const subscription = (await store.getYallappSubscriptionByRef("stripe", invoice.subscription)) ?? (await recoverSubscription(deps, invoice.subscription));
+  const changed = invoice.billingReason === "subscription_update";
+  if (!starts && !changed && invoice.billingReason !== "subscription_cycle") return "ignored";
+  const subscription = (await store.getYallappSubscriptionByRef("stripe", invoice.subscription)) ?? (changed ? null : await recoverSubscription(deps, invoice.subscription));
   if (!subscription) return starts ? "first" : "ignored";
+  if (changed && !(await endsTrial(store, subscription, invoice))) return "ignored";
   const recorded = starts
     ? null
     : await recordRenewal(deps, subscription, {
@@ -805,12 +836,25 @@ async function takeStripeInvoice(deps: SubscriptionDeps, invoice: StripeInvoice)
         currency: invoice.currency as PlanPayment["currency"],
         months: invoice.periodStart && invoice.periodEnd ? periodMonthsBetween(invoice.periodStart, invoice.periodEnd) : null,
       });
-  // An older invoice read again doesn't take the end back.
-  if (invoice.periodEnd && (!subscription.currentPeriodEnd || invoice.periodEnd.getTime() > subscription.currentPeriodEnd.getTime())) {
+  // An older invoice read again doesn't take the end back. 320 A plan started before its trial was over runs from that day.
+  if (invoice.periodEnd && (changed || !subscription.currentPeriodEnd || invoice.periodEnd.getTime() > subscription.currentPeriodEnd.getTime())) {
     await store.updateYallappSubscription(subscription.id, { currentPeriodEnd: invoice.periodEnd, updatedAt: deps.now });
   }
   if (starts) return "first";
   return recorded && (await giveRenewal(deps, subscription, recorded)) ? "renewed" : "already";
+}
+
+/**
+ * 320 Whether an invoice for a change made to a subscription is its trial
+ * ended early (startPlanNow): the first whole period it was ever charged for.
+ * Stripe bills any other change (one made in its dashboard) the same way, and
+ * those renew nothing.
+ */
+async function endsTrial(store: DataStore, subscription: YallappSubscription, invoice: StripeInvoice): Promise<boolean> {
+  if (!invoice.amountPaidCents || !invoice.periodStart || !invoice.periodEnd || periodMonthsBetween(invoice.periodStart, invoice.periodEnd) === null) return false;
+  if (!(await paymentOf(store, subscription.firstPaymentId))?.trialDays) return false;
+  const token = renewalToken("stripe", invoice.id);
+  return (await renewalsOf(store, subscription)).every((p) => p.tokenHash === token);
 }
 
 /**
@@ -826,7 +870,8 @@ async function recoverSubscription(deps: SubscriptionDeps, subscriptionId: strin
   if (account.provider !== "stripe" && account.provider !== "paypal") return null;
   const request = { fetcher: deps.fetcher, baseUrl: deps.urls?.[account.provider] };
   let read: { id: string; reference: string | null; customer: string | null } | null = null;
-  if (account.provider === "stripe") read = await getStripeSubscription(account.keys, subscriptionId, request);
+  let stripe: StripeSubscription | null = null;
+  if (account.provider === "stripe") read = stripe = await getStripeSubscription(account.keys, subscriptionId, request);
   else {
     const paypal = await getPaypalSubscription(account.keys, subscriptionId, request);
     read = paypal ? { id: paypal.id, reference: paypal.reference, customer: null } : null;
@@ -842,7 +887,7 @@ async function recoverSubscription(deps: SubscriptionDeps, subscriptionId: strin
   if (payment.status !== "paid" || payment.undeliveredSince) return null;
   const { id, appId, addon: bought } = payment;
   const addon = payment.purpose === "addon" && appId ? (await store.listAppAddons({ appId })).find((a) => a.paymentId === id || a.id === bought?.renews) : undefined;
-  const kept = await recordSubscription(deps, { payment, subscription: { id: read.id, customer: read.customer }, appAddonId: addon?.id });
+  const kept = await recordSubscription(deps, { payment, subscription: { id: read.id, customer: read.customer }, appAddonId: addon?.id, read: stripe });
   if (kept?.purpose === "plan") await afterPlanPaid(deps, payment, appId);
   if (kept && addon) await stopReplacedAddonRenewals(deps, payment, addon);
   return kept && ((await store.getYallappSubscription(kept.id)) ?? kept);
@@ -858,7 +903,8 @@ export async function stripeInvoiceFailed(deps: SubscriptionDeps, invoiceId: str
   const request = { fetcher: deps.fetcher, baseUrl: deps.urls?.stripe };
   const invoice = await getStripeInvoice(deps.account.keys, invoiceId, request);
   // Its first period is paid on Checkout's page, which says so itself.
-  if (!invoice || invoice.paid || !invoice.subscription || invoice.billingReason === "subscription_create") return "ignored";
+  // 320 Nor one Stripe took back, as when a trial couldn't be ended early: there is nothing to pay.
+  if (!invoice || invoice.paid || invoice.status === "void" || !invoice.subscription || invoice.billingReason === "subscription_create") return "ignored";
   const subscription = await deps.store.getYallappSubscriptionByRef("stripe", invoice.subscription);
   if (!subscription) return "ignored";
   await noteFailure(deps, subscription, invoice.id, invoice.hostedUrl);
@@ -872,8 +918,9 @@ export async function stripeInvoiceFailed(deps: SubscriptionDeps, invoiceId: str
  * the end of what was paid. 291.12 At Stripe one ends at once when its
  * current period wasn't paid: Stripe would go on trying the card for a
  * failed one, or charge the one that just began. PayPal's payments are read
- * once more, for nobody asks about a cancelled one later. Throws while it
- * isn't stopped, or it can't be told.
+ * once more, for nobody asks about a cancelled one later. 320 One whose
+ * first payment was turned down (a second trial) also ends at once: nothing
+ * runs with it. Throws while it isn't stopped, or it can't be told.
  */
 export async function stopRenewing(deps: Pick<SubscriptionDeps, "store" | "account" | "fetcher" | "urls" | "now"> & { encryptionKey?: Buffer }, subscription: YallappSubscription): Promise<YallappSubscription> {
   const { account } = deps;
@@ -883,11 +930,14 @@ export async function stopRenewing(deps: Pick<SubscriptionDeps, "store" | "accou
     const { keys } = account;
     let read = await stopStripeSubscription(keys, subscription.providerRef, request);
     const { currentPeriodEnd: end } = read;
+    const refused = (await paymentOf(deps.store, subscription.firstPaymentId))?.status === "failed";
     const unpaid =
+      refused ||
       stripeStatus(read.status) === "past_due" ||
       (end !== null && unseenPeriod(subscription, read) && !(await listPaidStripeInvoices(keys, subscription.providerRef, request)).some((i) => i.periodEnd !== null && i.periodEnd.getTime() >= end.getTime() - HOUR_MS));
     if (unpaid) read = await cancelStripeSubscription(keys, subscription.providerRef, request);
     patch.status = stripeStatus(read.status);
+    if (refused) patch.currentPeriodEnd = null;
   } else if (account.provider === "paypal" && subscription.provider === "paypal") {
     await cancelPaypalSubscription(account.keys, subscription.providerRef, "Stopped from the Yallapp dashboard", request);
     await syncSubscription({ ...deps, encryptionKey: deps.encryptionKey!, deliver: givesNothing }, subscription, { renew: "record" });
@@ -897,6 +947,64 @@ export async function stopRenewing(deps: Pick<SubscriptionDeps, "store" | "accou
   }
   await deps.store.updateYallappSubscription(subscription.id, patch);
   return (await deps.store.getYallappSubscription(subscription.id)) ?? { ...subscription, ...patch };
+}
+
+/**
+ * 320 A trial finished at Stripe by an account that had a plan or a trial
+ * before it (two tabs at once, or a page left open): nothing starts, and its
+ * subscription ends before it charges anything. Kept as one to stop first,
+ * so when Stripe doesn't end it now the frequent job goes on asking, and our
+ * team is told if it still isn't by then (lib/watch/payments.ts). The coupon
+ * it was started with is free again.
+ */
+export async function secondTrial(
+  deps: Pick<SubscriptionDeps, "store" | "account" | "fetcher" | "urls" | "now" | "encryptionKey">,
+  input: { payment: PlanPayment; subscription: { id: string; customer: string | null }; read: StripeSubscription | null },
+): Promise<void> {
+  const { store, now } = deps;
+  const kept = await recordSubscription(deps, { ...input, toStop: true });
+  await store.failPlanPayment(input.payment.id);
+  await store.settleCouponRedemption(input.payment.id, "failed", now);
+  if (kept) await stopRenewals(deps, [kept], "a second trial");
+}
+
+/**
+ * 320 The client starts the plan before its trial is over: Stripe charges
+ * its first period now, and that invoice renews it as the one at the trial's
+ * end would have (once: whichever of this, its webhook or the hourly check
+ * reads it first). "declined": the card wasn't charged and the trial goes on.
+ * "over": it isn't in its trial any more, or was cancelled. "pending": Stripe
+ * was asked and its answer, or what it charged, isn't known yet; its webhook
+ * or the hourly check says it.
+ */
+export async function startPlanNow(deps: SubscriptionDeps, subscription: YallappSubscription): Promise<"started" | "declined" | "over" | "pending"> {
+  const { account, store, now } = deps;
+  if (account.provider !== "stripe" || subscription.provider !== "stripe" || !knownBy(account, subscription)) return "over";
+  if (!stillRenews(subscription) || subscription.stopAskedAt || !(await inTrial(store, subscription))) return "over";
+  const request = { fetcher: deps.fetcher, baseUrl: deps.urls?.stripe };
+  const read = await getStripeSubscription(account.keys, subscription.providerRef, request);
+  if (!read) return "over";
+  if (read.status === "trialing" && read.cancelAtPeriodEnd) return "over";
+  let invoice: string | null = null;
+  if (read.status === "trialing") {
+    try {
+      // Pressed twice within the minute: Stripe does it once.
+      ({ invoice } = await startStripePlanNow(account.keys, subscription.providerRef, `${read.reference ?? subscription.id}-start-${Math.floor(now.getTime() / 60_000)}`, request));
+    } catch (error) {
+      if (!(error instanceof StripeError)) throw error;
+      console.error("[billing] trial not ended early", subscription.id, error.message);
+      return error.declined ? "declined" : "pending";
+    }
+  }
+  try {
+    // Without the invoice's name (or once Stripe had ended the trial already): the ones paid since.
+    if (invoice) await stripeInvoicePaid(deps, invoice);
+    else for (const paid of (await listPaidStripeInvoices(account.keys, subscription.providerRef, request)).reverse()) await takeStripeInvoice(deps, paid);
+  } catch (error) {
+    console.error("[billing] the plan started and isn't given yet", subscription.id, error instanceof Error ? error.message : String(error));
+    return "pending";
+  }
+  return (await renewalsOf(store, subscription)).some((p) => !p.undeliveredSince) ? "started" : "pending";
 }
 
 /** What afterStop reads of an app and its account (`appId` null: what an account paid before its first app), each once however many of the app's renewals are asked about. */
@@ -1054,7 +1162,8 @@ export async function handleYallappStripeWebhook(deps: YallappWebhookDeps, body:
     const payment = await firstPaymentOf(deps.store, reference);
     const settled = payment ? (payment.paymentProvider === "stripe" ? await deps.settleFirst(payment, objectId) : null) : await deps.settleOther?.(reference, objectId);
     if (!settled) return { status: 200, body: { received: true } };
-    if (settled.status === "pending" && object?.payment_status === "paid") return { status: 503, body: { error: "not_settled_yet" } };
+    // 320 A free trial's session asks for nothing.
+    if (settled.status === "pending" && (object?.payment_status === "paid" || (payment?.trialDays && object?.payment_status === "no_payment_required"))) return { status: 503, body: { error: "not_settled_yet" } };
     return { status: 200, body: { received: true, settled: true } };
   }
   if (type === "invoice.paid") return { status: 200, body: { received: true, renewal: await stripeInvoicePaid(sub, objectId) } };
@@ -1241,8 +1350,9 @@ export async function remindRenewalsSoon(deps: {
   const { store, now } = deps;
   const within = { from: now, to: new Date(now.getTime() + RENEWAL_REMINDER_DAYS * 86_400_000), limit: deps.limit ?? 50 };
   const soon = [
-    ...(await store.listYallappSubscriptionsRenewing({ ...within, months: REMINDED_RENEWAL_MONTHS })),
-    ...(await store.listYallappSubscriptionsRenewing({ ...within, months: SHORT_RENEWAL_MONTHS, raised: true })),
+    // 320 A trial has its own reminder (remindTrialsEnding).
+    ...(await store.listYallappSubscriptionsRenewing({ ...within, months: REMINDED_RENEWAL_MONTHS, trial: false })),
+    ...(await store.listYallappSubscriptionsRenewing({ ...within, months: SHORT_RENEWAL_MONTHS, raised: true, trial: false })),
   ];
   let reminded = 0;
   for (const subscription of soon) {
@@ -1287,6 +1397,62 @@ export async function remindRenewalsSoon(deps: {
       }
     } catch (error) {
       console.error("[billing] renewal reminder", subscription.id, error instanceof Error ? error.message : String(error));
+    }
+  }
+  return { reminded };
+}
+
+/** 320 A trial's first charge is told this many days before it. */
+export const TRIAL_REMINDER_DAYS = 2;
+
+/**
+ * 320 The frequent job: two days before a free trial is over, the amount
+ * Stripe will charge and the day, with the page where it's cancelled: a
+ * dashboard notice and an email (`mail`), once. Not for a cancelled one, nor
+ * for a trial that lasts no longer than that: the email it started with has
+ * just said it. Its notice goes away as a renewal's does. Never throws for
+ * one of them.
+ */
+export async function remindTrialsEnding(deps: { store: DataStore; now: Date; baseUrl: string; limit?: number; mail: (subscription: YallappSubscription) => Promise<void> }): Promise<{ reminded: number }> {
+  const { store, now } = deps;
+  const ending = await store.listYallappSubscriptionsRenewing({ from: now, to: new Date(now.getTime() + TRIAL_REMINDER_DAYS * DAY_MS), months: [...PERIOD_MONTHS], trial: true, limit: deps.limit ?? 50 });
+  let reminded = 0;
+  for (const subscription of ending) {
+    try {
+      if (!subscription.currentPeriodEnd || subscription.stopAskedAt) continue;
+      if (((await paymentOf(store, subscription.firstPaymentId))?.trialDays ?? 0) <= TRIAL_REMINDER_DAYS) continue;
+      const dedupeKey = `${reminderOf(subscription.id)}trial`;
+      if (!subscription.appId) {
+        // Its mark is kept for three days, longer than the time it's looked for.
+        if (!(await store.claimPrimeSend(dedupeKey, now))) continue;
+        reminded++;
+        await deps.mail(subscription);
+        continue;
+      }
+      const [app, client] = await Promise.all([store.getAppById(subscription.appId), store.getClientById(subscription.clientId)]);
+      if (!app || !client || app.demo) continue;
+      const day = renewalDate(subscription.currentPeriodEnd);
+      const notice = await store.createOwnerNotice({
+        clientId: client.id,
+        appId: app.id,
+        kind: "renewal_soon",
+        dedupeKey,
+        title: `${appLabel(app)}'s free trial ends on ${day}`,
+        body: `${formatAmount(await nextChargeOf(store, subscription), subscription.currency)} will be charged through Stripe on ${day}, and the plan goes on. Cancel before then and pay nothing.`,
+        linkUrl: renewalsUrl(deps.baseUrl, app.id, "plan"),
+        linkLabel: "See the subscription",
+        tone: "info",
+        createdAt: now,
+        emailedAt: null,
+        dismissedAt: null,
+        resolvedAt: null,
+      });
+      if (!notice) continue;
+      reminded++;
+      await deps.mail(subscription);
+      await store.updateOwnerNotice(client.id, notice.id, { emailedAt: now });
+    } catch (error) {
+      console.error("[billing] trial reminder", subscription.id, error instanceof Error ? error.message : String(error));
     }
   }
   return { reminded };

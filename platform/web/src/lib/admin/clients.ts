@@ -165,6 +165,8 @@ export async function givePlanPeriod(
     note: (change: PlanChange | null) => string;
     /** A renewal charged on its own: an account our team suspended stays suspended. */
     keepSuspended?: boolean;
+    /** 320 Whether a request to publish that waited reaches our team with it, when it isn't as for any plan (null): a free trial holds it, its first charge lets it go. */
+    opensStores?: (app: App | null) => Promise<boolean | null>;
   },
   encryptionKey: Buffer,
   now: Date,
@@ -184,7 +186,7 @@ export async function givePlanPeriod(
     if (given === "changed") continue;
     if (given === "given") {
       const license = made?.license ?? { ...read!, ...time, updatedAt: now };
-      await accountActivated(store, { client, app, note: input.note(change), started: !appIsActive(read, client, now) && change.activeUntil.getTime() > now.getTime(), keepSuspended: input.keepSuspended }, now);
+      await accountActivated(store, { client, app, note: input.note(change), started: (await input.opensStores?.(app)) ?? (!appIsActive(read, client, now) && change.activeUntil.getTime() > now.getTime()), keepSuspended: input.keepSuspended }, now);
       return { license, licenseKey: made?.licenseKey ?? revealLicenseKey(license, encryptionKey), created: made !== null, app, change };
     }
     if (!read) throw new Error("The license this payment paid isn't there any more");
@@ -192,7 +194,7 @@ export async function givePlanPeriod(
     const givenAt = (await store.getPlanPaymentByToken(payment.tokenHash))?.givenAt;
     const created = givenAt?.getTime() === read.createdAt.getTime();
     if (client.status === "pending" || !client.paymentNote?.includes(input.note(null).trim())) {
-      await accountActivated(store, { client, app, note: input.note(null), started: created && read.expiresAt.getTime() > now.getTime(), keepSuspended: input.keepSuspended }, now);
+      await accountActivated(store, { client, app, note: input.note(null), started: (await input.opensStores?.(app)) ?? (created && read.expiresAt.getTime() > now.getTime()), keepSuspended: input.keepSuspended }, now);
     }
     return { license: read, licenseKey: revealLicenseKey(read, encryptionKey), created, app, change: null };
   }

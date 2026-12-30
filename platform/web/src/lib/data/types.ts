@@ -3197,6 +3197,13 @@ export interface PlanPayment {
    * yet, or an agency's top-up (its balance's line is the mark).
    */
   givenAt?: Date | null;
+  /**
+   * 320 The account's free trial: the days its first plan starts with, paid
+   * by nothing (`amountCents` 0), before Stripe charges the plan's first
+   * period (that charge is a renewal of its subscription, `renewalOf`). Null
+   * or missing: any other payment.
+   */
+  trialDays?: number | null;
 }
 
 /** 95.2 "bank_transfer": the client paid into Yallapp's bank account and the team recorded it. */
