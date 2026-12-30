@@ -15115,4 +15115,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get flowerBlue => 'Синий';
+
+  @override
+  String giftClock(int hours, int minutes) {
+    return 'Закажите за $hours ч $minutes мин — доставим сегодня';
+  }
+
+  @override
+  String flowerStems(int count) {
+    return 'Стеблей: $count';
+  }
+
+  @override
+  String flowerEach(String price) {
+    return '$price за стебель';
+  }
 }

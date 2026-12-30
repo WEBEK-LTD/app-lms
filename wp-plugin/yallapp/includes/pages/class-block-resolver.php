@@ -1435,7 +1435,7 @@ class Block_Resolver {
 		// 129.1 A slider's slow zoom over its photos.
 		// 258 And an icon that turns round right to left.
 		// 313 A photo without its white backdrop.
-		foreach ( array( 'autoplay', 'dots', 'ken_burns', 'mirror', 'cutout' ) as $field ) {
+		foreach ( array( 'autoplay', 'dots', 'ken_burns', 'mirror', 'cutout', 'cart_count' ) as $field ) {
 			if ( isset( $raw[ $field ] ) && is_bool( $raw[ $field ] ) ) {
 				$node[ $field ] = $raw[ $field ];
 			}
@@ -1662,7 +1662,7 @@ class Block_Resolver {
 					return null;
 				}
 				$part                  = $raw['gift_sentence']['part'] ?? null;
-				$node['gift_sentence'] = array( 'part' => in_array( $part, array( 'card', 'bar' ), true ) ? $part : 'sentence' );
+				$node['gift_sentence'] = array( 'part' => in_array( $part, array( 'card', 'bar', 'clock', 'note' ), true ) ? $part : 'sentence' );
 				return $node;
 			case 'items':
 				// 112.4 What this person opened lately is kept on the phone: sent without entries.
@@ -1697,6 +1697,12 @@ class Block_Resolver {
 						if ( isset( $show['height'] ) && is_numeric( $show['height'] ) ) {
 							$node['showcase']['height'] = max( 200, min( 640, (int) $show['height'] ) );
 						}
+						if ( in_array( $show['button'] ?? null, array( 'cart', 'open' ), true ) ) {
+							$node['showcase']['button'] = $show['button'];
+						}
+						if ( true === ( $show['facts'] ?? false ) ) {
+							$node['showcase']['facts'] = true;
+						}
 						if ( false === ( $show['petals'] ?? true ) ) {
 							$node['showcase']['petals'] = false;
 						}
@@ -1707,8 +1713,8 @@ class Block_Resolver {
 							}
 						}
 					}
-					if ( 'compact' === ( $raw['add_button'] ?? null ) ) {
-						$node['add_button'] = 'compact';
+					if ( in_array( $raw['add_button'] ?? null, array( 'compact', 'none' ), true ) ) {
+						$node['add_button'] = $raw['add_button'];
 					}
 				}
 				// 131 How the cards show a product's sale.

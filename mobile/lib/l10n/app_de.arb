@@ -3947,5 +3947,8 @@
   "flowerYellow": "Gelb",
   "flowerWhite": "Weiß",
   "flowerPurple": "Lila",
-  "flowerBlue": "Blau"
+  "flowerBlue": "Blau",
+  "giftClock": "Noch {hours} Std. {minutes} Min. für die Lieferung heute",
+  "flowerStems": "{count} Stiele",
+  "flowerEach": "{price} pro Stiel"
 }

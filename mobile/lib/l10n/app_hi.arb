@@ -3947,5 +3947,8 @@
   "flowerYellow": "पीला",
   "flowerWhite": "सफ़ेद",
   "flowerPurple": "बैंगनी",
-  "flowerBlue": "नीला"
+  "flowerBlue": "नीला",
+  "giftClock": "आज डिलीवरी के लिए {hours} घं {minutes} मि में ऑर्डर करें",
+  "flowerStems": "{count} फूल",
+  "flowerEach": "{price} प्रति फूल"
 }

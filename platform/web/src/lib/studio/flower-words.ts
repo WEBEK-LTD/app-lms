@@ -11,6 +11,8 @@ interface FlowerWords {
   city: string;
   day: string;
   show: string;
+  clock: string;
+  add: string;
   cardFor: string;
   cardText: string;
   cardUse: string;
@@ -29,6 +31,8 @@ export const FLOWER_WORDS: Record<"en" | "ar" | "tr", FlowerWords> = {
     city: "Cairo",
     day: "Today 13–16",
     show: "Show me the flowers",
+    clock: "Order within 2 h 14 min for delivery today",
+    add: "Add to cart",
     cardFor: "A card for Nadia",
     cardText: "Every day with you feels like spring.",
     cardUse: "Use this card",
@@ -45,6 +49,8 @@ export const FLOWER_WORDS: Record<"en" | "ar" | "tr", FlowerWords> = {
     city: "القاهرة",
     day: "اليوم 13–16",
     show: "اعرض الورود",
+    clock: "اطلب خلال 2 س 14 د لتصل اليوم",
+    add: "أضف إلى السلة",
     cardFor: "بطاقة لـ نادية",
     cardText: "كل يوم معك يشبه الربيع.",
     cardUse: "استخدم هذه البطاقة",
@@ -61,6 +67,8 @@ export const FLOWER_WORDS: Record<"en" | "ar" | "tr", FlowerWords> = {
     city: "Kahire",
     day: "Bugün 13–16",
     show: "Çiçekleri göster",
+    clock: "Bugün teslim için 2 sa 14 dk içinde sipariş verin",
+    add: "Sepete ekle",
     cardFor: "Nadia için bir kart",
     cardText: "Seninle her gün bahar gibi.",
     cardUse: "Bu kartı kullan",

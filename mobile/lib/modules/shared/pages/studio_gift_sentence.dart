@@ -48,8 +48,21 @@ class StudioGiftSentenceView extends ConsumerWidget {
   /// Whether the shop has what the element shows.
   static bool shows(StudioNode node, WidgetRef ref) {
     if (ref.watch(appConfigProvider).store == null) return false;
-    return node.giftSentence != StudioGiftSentencePart.card ||
-        _occasions(ref).isNotEmpty;
+    return switch (node.giftSentence) {
+      StudioGiftSentencePart.card ||
+      StudioGiftSentencePart.note => _occasions(ref).isNotEmpty,
+      // Only a shop that delivers on the day has a last hour for it.
+      StudioGiftSentencePart.clock => _delivers(ref),
+      _ => true,
+    };
+  }
+
+  static bool _delivers(WidgetRef ref) {
+    final rules = ref.watch(appConfigProvider).store?.deliveryDate;
+    return rules != null &&
+        rules.enabled &&
+        rules.minDays == 0 &&
+        rules.cutoffMinutes != null;
   }
 
   /// The shop's occasions with words to send, when its orders take a card.
@@ -85,9 +98,159 @@ class StudioGiftSentenceView extends ConsumerWidget {
         accent: ribbon,
         occasions: _occasions(ref),
       ),
+      StudioGiftSentencePart.clock => _Clock(
+        style: style.copyWith(color: ink),
+        dot: ribbon,
+      ),
+      StudioGiftSentencePart.note => _Note(
+        style: style,
+        ink: ink,
+        paper: surface ?? const Color(0xFFFFFEFB),
+        occasions: _occasions(ref),
+      ),
     };
   }
 }
+
+/// "Order within 2 h 14 min for delivery today", counted in the shop's
+/// time; after it, that today's orders have closed.
+class _Clock extends ConsumerStatefulWidget {
+  const _Clock({required this.style, required this.dot});
+
+  final TextStyle style;
+  final Color dot;
+
+  @override
+  ConsumerState<_Clock> createState() => _ClockState();
+}
+
+class _ClockState extends ConsumerState<_Clock> {
+  late final Timer _tick = Timer.periodic(
+    const Duration(seconds: 20),
+    (_) => setState(() {}),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _tick.isActive;
+  }
+
+  @override
+  void dispose() {
+    _tick.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final rules = ref.watch(appConfigProvider).store?.deliveryDate;
+    final cutoff = rules?.cutoffMinutes;
+    if (rules == null || cutoff == null) return const SizedBox.shrink();
+    final now = rules.shopNow(ref.watch(giftClockProvider)());
+    final left = cutoff - (now.hour * 60 + now.minute);
+    final open = rules.todayOpen(now) && left > 0;
+    return Row(
+      key: const ValueKey('studio-gift-clock'),
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (open) ...[
+          Container(
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(
+              color: widget.dot,
+              shape: BoxShape.circle,
+            ),
+          ),
+          const SizedBox(width: 8),
+        ],
+        Flexible(
+          child: Text(
+            open
+                ? context.l10n.giftClock(left ~/ 60, left % 60)
+                : context.l10n.deliveryTodayClosed,
+            style: widget.style.copyWith(fontSize: widget.style.fontSize ?? 13),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The card small, tucked at a bouquet's side: who it is for and its words.
+class _Note extends ConsumerWidget {
+  const _Note({
+    required this.style,
+    required this.ink,
+    required this.paper,
+    required this.occasions,
+  });
+
+  final TextStyle style;
+  final Color ink;
+  final Color paper;
+  final List<GiftOccasion> occasions;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final intent = ref.watch(giftIntentProvider);
+    final all = occasions.where((o) => o.templates.isNotEmpty);
+    if (all.isEmpty) return const SizedBox.shrink();
+    final words =
+        intent.message ??
+        all
+            .firstWhere((o) => o.id == intent.occasion, orElse: () => all.first)
+            .templates
+            .first
+            .text;
+    return Container(
+      key: const ValueKey('studio-gift-note'),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 11),
+      decoration: BoxDecoration(
+        color: paper,
+        borderRadius: BorderRadius.circular(7),
+        boxShadow: [
+          BoxShadow(
+            color: ink.withValues(alpha: 0.14),
+            blurRadius: 22,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            l10n.giftCardWrites(
+              intent.name.isEmpty ? l10n.giftCardSomeone : intent.name,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: context.palette.isDark
+                ? TextStyle(fontSize: 11.5, color: ink)
+                : TextStyle(fontSize: 11.5, color: ink.withValues(alpha: 0.72)),
+          ),
+          Text(
+            words,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: style.copyWith(
+              color: ink,
+              fontSize: style.fontSize ?? 18,
+              height: 1.4,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The phone's clock, for the shop's cut-off; a test's own.
+final giftClockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
 /// What an occasion says in the sentence: Yallapp's own occasions their
 /// phrase, one of the owner's its name.
@@ -199,6 +362,18 @@ class _Sentence extends ConsumerWidget {
           open: () => _askWhen(context),
         ),
     ];
+    final language = Localizations.localeOf(context).languageCode;
+    final comma = switch (language) {
+      'ar' || 'ur' => '،',
+      'zh' || 'ja' => '、',
+      _ => ',',
+    };
+    final stop = switch (language) {
+      'zh' || 'ja' => '。',
+      'hi' => '।',
+      'ur' => '۔',
+      _ => '.',
+    };
     final size = style.fontSize ?? 34;
     final text = style.copyWith(fontSize: size, height: 1.25);
     return Column(
@@ -224,15 +399,37 @@ class _Sentence extends ConsumerWidget {
                     if (c.words.split(at).first.trim() case final lead
                         when lead.isNotEmpty)
                       Text(lead, style: text),
-                    _Ribbon(
-                      text: c.answer ?? c.hint,
-                      empty: c.answer == null,
-                      style: text,
-                      colour: ribbon,
-                    ),
-                    if (c.words.split(at).last.trim() case final tail
-                        when tail.isNotEmpty)
-                      Text(tail, style: text),
+                    // Its clause closed close to it, as a sentence's is.
+                    if (c.words.split(at).last.trim() case final tail) ...[
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Flexible(
+                            child: _Ribbon(
+                              text: c.answer ?? c.hint,
+                              empty: c.answer == null,
+                              style: text,
+                              colour: ribbon,
+                            ),
+                          ),
+                          if (tail.isEmpty)
+                            Padding(
+                              padding: const EdgeInsetsDirectional.only(
+                                start: 2,
+                              ),
+                              child: Text(
+                                i == clauses.length - 1 ? stop : comma,
+                                style: text,
+                              ),
+                            ),
+                        ],
+                      ),
+                      if (tail.isNotEmpty)
+                        Text(
+                          '$tail${i == clauses.length - 1 ? stop : comma}',
+                          style: text,
+                        ),
+                    ],
                   ],
                 ),
               ),

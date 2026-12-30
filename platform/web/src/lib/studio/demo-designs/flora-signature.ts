@@ -1,5 +1,5 @@
 import type { CheckoutLook } from "../checkout-look";
-import type { Action, StudioCorners, StudioFont, StudioNode, StudioPage, StudioSides } from "../../pages/types";
+import type { Action, LayoutTab, StudioCorners, StudioFont, StudioNode, StudioPage, StudioSides } from "../../pages/types";
 import type { SectionContext, SectionWord } from "../sections";
 import { idOf, screen } from "./parts";
 import { signatureScreens, type SignatureDesign } from "./signature";
@@ -126,8 +126,11 @@ const E: Flora = { k: HERBIER_INK, family: "Alexandria", weight: 700, tint: { da
 const F: Flora = { k: ATELIER_INK, family: "Amiri", weight: 400, tint: { day: "#F2DFD7", night: "#3B222B" }, frame: (w) => ({ top_start: w / 2, top_end: w / 2, bottom_end: 6, bottom_start: 6 }), radius: 8 };
 
 const P = (name: string) => `/flower-photos/${name}.jpg`;
-/** The satin bow of Ruban (public/flower-photos/satin-bow.png), drawn for the shop owner's own website theme. */
-const BOW = "/flower-photos/satin-bow.png";
+/** The satin bow of Ruban (public/flower-photos/looks/satin-bow.png), drawn for the shop owner's own website theme. */
+const BOW = "/flower-photos/looks/satin-bow.png";
+const SEAL = "/flower-photos/looks/wax-seal.png";
+/** The shop owner's own bouquets without their backdrop (public/flower-photos/looks). */
+const CUT = (name: string) => `/flower-photos/looks/${name}.webp`;
 
 const shop: Action = screen("search");
 const toCart: Action = screen("cart");
@@ -157,7 +160,7 @@ const face = (l: Flora, size: number, extra: Partial<StudioFont> = {}): StudioFo
 const say = (ctx: SectionContext, l: Flora, word: SectionWord, font: StudioFont, extra: Partial<StudioNode> & { muted?: boolean; accent?: boolean } = {}): StudioNode => inked(ctx, l.k, ctx.w(word), font, extra);
 
 /** A section's title in the look's face, a line under it, the way to the shop at its end. */
-function headOf(ctx: SectionContext, l: Flora, title: SectionWord, o: { line?: SectionWord; all?: boolean; size?: number; accent?: boolean; padding?: StudioSides } = {}): StudioNode {
+function headOf(ctx: SectionContext, l: Flora, title: SectionWord, o: { line?: SectionWord; all?: boolean; allWord?: SectionWord; size?: number; accent?: boolean; padding?: StudioSides } = {}): StudioNode {
   const id = idOf(ctx);
   return {
     id: id(),
@@ -174,7 +177,7 @@ function headOf(ctx: SectionContext, l: Flora, title: SectionWord, o: { line?: S
         gap: 4,
         children: [say(ctx, l, title, face(l, o.size ?? 27), { max_lines: 3, ...(o.accent ? { accent: true } : {}) }), ...(o.line ? [say(ctx, l, o.line, { size: 13.5, line_height: 1.5 }, { muted: true, max_lines: 3 })] : [])],
       },
-      ...(o.all ? [say(ctx, l, "lqShopAll", { size: 13, weight: 700 }, { accent: true, action: shop, padding: sides(0, 0, 5, 0) })] : []),
+      ...(o.all || o.allWord ? [say(ctx, l, o.allWord ?? "lqShopAll", { size: 13, weight: 700 }, { accent: true, action: shop, padding: sides(0, 0, 5, 0) })] : []),
     ],
   };
 }
@@ -370,57 +373,93 @@ const page = (l: Flora, ctx: SectionContext, header: StudioPage["header"] | unde
   body: { id: idOf(ctx)(), type: "column", padding: sides(0, 0, foot, 0), children },
 });
 
-/** The home's header: the shop's name between the search and the bag. */
-const homeHeader = (ctx: SectionContext, l: Flora, type: "logo_center" | "logo_actions"): StudioPage["header"] => ({
-  type,
-  title: ctx.w("lqWordmark"),
-  buttons: ["search", "cart"],
-  background: l.k.page,
-  color: l.k.ink,
-  dark_background: l.k.darkPage,
-  dark_color: l.k.darkInk,
-  font: face(l, 25, { weight: 700 }),
-});
+/** A round or bare button of the look's own top bar. */
+function topIcon(ctx: SectionContext, l: Flora, icon: string, action: Action, look: Partial<StudioNode> = {}, count = false): StudioNode {
+  const id = idOf(ctx);
+  return { id: id(), type: "row", name: icon === "menu" ? ctx.w("flMenu") : undefined, width: 44, height: 44, align: "center", cross: "center", action, children: [{ id: id(), type: "icon", icon, icon_size: 24, color: l.k.ink, dark_color: l.k.darkInk, ...(count ? { cart_count: true } : {}) }], ...look };
+}
+
+const account: Action = screen("account");
+
+/** Until when today's orders are taken, counted down. */
+const clock = (ctx: SectionContext, l: Flora, look: Partial<StudioNode>): StudioNode => ({ id: idOf(ctx)(), type: "gift_sentence", name: ctx.w("lqSendToday"), gift_sentence: { part: "clock" }, font: { size: 13 }, color: l.k.muted, dark_color: l.k.darkMuted, border_color: l.k.accent, dark_border_color: l.k.darkAccent, border_width: 1, ...look });
 
 // ——— C · Ruban ———
 
-const sentence = (ctx: SectionContext, l: Flora, part: "sentence" | "card" | "bar", look: Partial<StudioNode>): StudioNode => ({ id: idOf(ctx)(), type: "gift_sentence", name: ctx.w(part === "card" ? "flCardTitle" : "lqAsk"), gift_sentence: { part }, ...look });
+const sentence = (ctx: SectionContext, l: Flora, part: "sentence" | "card" | "bar" | "note", look: Partial<StudioNode>): StudioNode => ({ id: idOf(ctx)(), type: "gift_sentence", name: ctx.w(part === "card" ? "flCardTitle" : "lqAsk"), gift_sentence: { part }, ...look });
 
-/** The best seller in its leaf, tied with the satin bow, its name and price on a label. */
+/** The shop's name beside its bow, the search, the bag and the menu. */
+function rubanTop(ctx: SectionContext): StudioNode {
+  const id = idOf(ctx);
+  const l = C;
+  const bow = sigPhoto(ctx, BOW);
+  return {
+    id: id(),
+    type: "row",
+    name: ctx.w("lqWordmark"),
+    height: 52,
+    cross: "center",
+    gap: 2,
+    padding: sides(2, 10, 0, 20),
+    children: [
+      say(ctx, l, "lqWordmark", face(l, 27), { accent: true, max_lines: 1 }),
+      ...(bow ? [{ id: id(), type: "image", image_url: bow, fit: "contain", width: 38, height: 35 } satisfies StudioNode] : []),
+      { id: id(), type: "row", width: "fill", height: 1, children: [] },
+      topIcon(ctx, l, "search", shop),
+      topIcon(ctx, l, "shopping_bag", toCart, {}, true),
+      topIcon(ctx, l, "menu", account),
+    ],
+  };
+}
+
+/** The best seller in its leaf, tied with the satin bow, its name and price on a label, the card tucked at its side. */
 function tiedGift(ctx: SectionContext): StudioNode {
   const id = idOf(ctx);
   const l = C;
   const bow = sigPhoto(ctx, BOW);
   return {
     id: id(),
-    type: "items",
+    type: "stack",
     name: ctx.w("lqLoved"),
-    source: "products",
-    layout: "list",
-    margin: sides(20, 30, 0, 30),
-    query: query(1),
-    card: {
-      id: id(),
-      type: "stack",
-      height: 350,
-      children: [
-        { id: id(), type: "image", bind: "image", width: "fill", height: 326, fit: "cover", cutout: true, corners: { top_start: 26, top_end: 170, bottom_end: 26, bottom_start: 170 }, background: "#F7DDE6", dark_background: "#45283B" },
-        ...(bow ? [{ id: id(), type: "image", image_url: bow, fit: "contain", width: 150, height: 138, place: { x: 27, y: 56 } } satisfies StudioNode] : []),
-        {
+    height: 372,
+    margin: sides(20, 0, 0, 0),
+    children: [
+      {
+        id: id(),
+        type: "items",
+        name: ctx.w("lqLoved"),
+        source: "products",
+        layout: "list",
+        add_button: "none",
+        width: "fill",
+        query: query(1),
+        card: {
           id: id(),
-          type: "column",
-          gap: 2,
-          radius: 16,
-          background: l.k.surface,
-          dark_background: l.k.darkSurface,
-          shadow: "soft",
-          padding: sides(11, 16, 11, 16),
-          place: { x: 44, y: 78 },
-          width: 178,
-          children: [nameOf(ctx, l, { size: 14.5, weight: 700, line_height: 1.35 }, { max_lines: 1 }), priceRow(ctx, l, 13.5)],
+          type: "stack",
+          height: 372,
+          children: [
+            { id: id(), type: "image", bind: "image", width: "fill", height: 324, fit: "cover", cutout: true, margin: sides(0, 45, 0, 45), corners: { top_start: 170, top_end: 26, bottom_end: 170, bottom_start: 26 }, background: "#F7DDE6", dark_background: "#45283B" },
+            ...(bow ? [{ id: id(), type: "image", image_url: bow, fit: "contain", width: 166, height: 153, place: { x: 50, y: 88 } } satisfies StudioNode] : []),
+            {
+              id: id(),
+              type: "column",
+              gap: 1,
+              radius: 16,
+              background: l.k.surface,
+              dark_background: l.k.darkSurface,
+              shadow: "soft",
+              padding: sides(10, 14, 10, 14),
+              margin: sides(0, 14, 0, 0),
+              place: { x: 100, y: 92 },
+              width: 136,
+              children: [nameOf(ctx, l, { size: 14, weight: 700, line_height: 1.4 }, { max_lines: 1 }), priceRow(ctx, l, 12.5)],
+            },
+          ],
         },
-      ],
-    },
+      },
+      // The card's own: it says the name the customer gave.
+      sentence(ctx, l, "note", { font: face(l, 18, { weight: 400 }), color: l.k.ink, dark_color: l.k.darkInk, background: "#FFFEFB", dark_background: l.k.darkSurface, width: 146, rotation: 4, margin: sides(0, 0, 0, 14), place: { x: 0, y: 86 } }),
+    ],
   };
 }
 
@@ -502,8 +541,10 @@ function hangingTags(ctx: SectionContext): StudioNode {
 
 export function rubanHome(ctx: SectionContext): StudioPage {
   const l = C;
-  return page(l, ctx, homeHeader(ctx, l, "logo_actions"), [
-    sentence(ctx, l, "sentence", { font: face(l, 34), color: l.k.ink, dark_color: l.k.darkInk, border_color: l.k.fill, dark_border_color: l.k.darkFill, border_width: 1, margin: sides(10, 20, 0, 20) }),
+  return { ...page(l, ctx, undefined, [
+    rubanTop(ctx),
+    clock(ctx, l, { margin: sides(2, 20, 0, 20) }),
+    sentence(ctx, l, "sentence", { font: face(l, 36), color: l.k.ink, dark_color: l.k.darkInk, border_color: "#D9552F", dark_border_color: l.k.darkFill, border_width: 1, margin: sides(10, 20, 0, 20) }),
     tiedGift(ctx),
     headOf(ctx, l, "flCanSend", { all: true }),
     rail(ctx, l, "flCanSend", query(10, "newest")),
@@ -522,8 +563,8 @@ export function rubanHome(ctx: SectionContext): StudioPage {
     twoByTwo(ctx, l, "flAllFlowers", query(6, "newest")),
     headOf(ctx, l, "lqKindWords"),
     kindWords(ctx, l, "stacked"),
-    sentence(ctx, l, "bar", { pin: "bottom", background: "#3B2145", dark_background: "#4A2F55", border_color: "#E5673D", dark_border_color: "#FF9466", border_width: 1, margin: sides(4, 14, 8, 14) }),
-  ]);
+    sentence(ctx, l, "bar", { pin: "bottom", background: "#3B2145", dark_background: "#4A2F55", border_color: "#E5673D", dark_border_color: "#FF9466", border_width: 1, margin: sides(4, 16, 10, 16) }),
+  ]), show_tabs: false };
 }
 
 // ——— D · Majorelle ———
@@ -532,6 +573,30 @@ export function rubanHome(ctx: SectionContext): StudioPage {
 function numbered(ctx: SectionContext): StudioNode {
   const l = D;
   return { ...rail(ctx, l, "flMostSent", query(10), 214, 236), gap: 16 };
+}
+
+/** A white capsule: the menu, the shop's name, the bag as its count. */
+function majorelleTop(ctx: SectionContext): StudioNode {
+  const id = idOf(ctx);
+  const l = D;
+  return {
+    id: id(),
+    type: "row",
+    name: ctx.w("lqWordmark"),
+    height: 54,
+    cross: "center",
+    radius: 27,
+    background: l.k.surface,
+    dark_background: l.k.darkSurface,
+    shadow: "soft",
+    padding: sides(0, 7, 0, 7),
+    margin: sides(4, 16, 0, 16),
+    children: [
+      topIcon(ctx, l, "menu", account),
+      say(ctx, l, "lqWordmark", face(l, 21), { width: "fill", text_align: "center", max_lines: 1 }),
+      topIcon(ctx, l, "shopping_bag", toCart, { width: 40, height: 40, radius: 20, background: "#E3245C", dark_background: "#E3245C", children: [{ id: id(), type: "icon", icon: "shopping_bag", icon_size: 21, color: "#FFFFFF", dark_color: "#FFFFFF", cart_count: true }] }),
+    ],
+  };
 }
 
 function stageHero(ctx: SectionContext): StudioNode {
@@ -544,22 +609,23 @@ function stageHero(ctx: SectionContext): StudioNode {
     title: ctx.w("flStageWord"),
     source: "products",
     layout: "carousel",
-    showcase: { style: "stage", height: 410, accent: "#D94A72", dark_accent: "#FF8FAE" },
+    showcase: { style: "stage", height: 376, button: "cart", facts: true, accent: "#D94A72", dark_accent: "#FF8FAE" },
     autoplay: true,
     interval_ms: 6000,
     font: face(l, 40),
+    color: l.k.ink,
+    dark_color: l.k.darkInk,
     query: query(5),
-    margin: sides(4, 16, 0, 16),
+    margin: sides(0, 16, 0, 16),
     card: {
       id: id(),
       type: "column",
-      gap: 6,
+      gap: 10,
       radius: l.radius,
       background: l.k.surface,
       dark_background: l.k.darkSurface,
-      shadow: "soft",
-      padding: sides(16, 20, 16, 20),
-      children: [nameOf(ctx, l, face(l, 20)), priceRow(ctx, l, 17)],
+      padding: sides(3, 20, 20, 20),
+      children: [nameOf(ctx, l, face(l, 19), { max_lines: 1 }), priceRow(ctx, l, 16.5)],
     },
   };
 }
@@ -582,7 +648,9 @@ function bento(ctx: SectionContext, l: Flora): StudioNode {
 
 export function majorelleHome(ctx: SectionContext): StudioPage {
   const l = D;
-  return page(l, ctx, homeHeader(ctx, l, "logo_center"), [
+  return page(l, ctx, undefined, [
+    majorelleTop(ctx),
+    clock(ctx, l, { margin: sides(12, 20, 0, 20), self_align: "center" }),
     stageHero(ctx),
     headOf(ctx, l, "flEveryGift", { size: 26 }),
     bento(ctx, l),
@@ -611,20 +679,19 @@ function bloomHero(ctx: SectionContext): StudioNode {
     name: ctx.w("flTurn"),
     source: "products",
     layout: "carousel",
-    showcase: { style: "bloom", height: 440, accent: "#DE4327", dark_accent: "#FF9177" },
+    showcase: { style: "bloom", height: 392, button: "open", facts: true, accent: "#DE4327", dark_accent: "#FF9177" },
     color: l.k.ink,
     dark_color: l.k.darkInk,
     query: query(20),
-    margin: sides(16, 10, 0, 10),
+    margin: sides(12, 16, 0, 16),
     card: {
       id: id(),
       type: "column",
-      gap: 5,
+      gap: 2,
       radius: l.radius,
       background: l.k.surface,
       dark_background: l.k.darkSurface,
-      shadow: "soft",
-      padding: sides(15, 20, 15, 20),
+      padding: sides(2, 78, 15, 20),
       children: [nameOf(ctx, l, face(l, 17, { line_height: 1.4 })), priceRow(ctx, l, 15.5)],
     },
   };
@@ -678,14 +745,34 @@ function rooms(ctx: SectionContext): StudioNode {
 export function herbierHome(ctx: SectionContext): StudioPage {
   const id = idOf(ctx);
   const l = E;
-  return page(l, ctx, homeHeader(ctx, l, "logo_actions"), [
+  return page(l, ctx, undefined, [
     {
       id: id(),
-      type: "column",
+      type: "stack",
       name: ctx.w("flEveryFlower"),
-      gap: 2,
-      padding: sides(8, 20, 0, 20),
-      children: [say(ctx, l, "flEveryFlower", face(l, 32)), say(ctx, l, "flOneFlower", face(l, 32), { accent: true }), say(ctx, l, "flTurn", { size: 13.5, line_height: 1.5 }, { muted: true, margin: sides(6, 0, 0, 0) })],
+      children: [
+        // The sun over the greenhouse, half out of the page.
+        { id: id(), type: "row", width: 76, height: 128, corners: { top_start: 64, top_end: 0, bottom_end: 0, bottom_start: 64 }, background: "#FBE7B9", dark_background: "#4B4326", place: { x: 100, y: 26 }, children: [] },
+        {
+          id: id(),
+          type: "column",
+          width: "fill",
+          children: [
+            {
+              id: id(),
+              type: "row",
+              name: ctx.w("lqWordmark"),
+              height: 52,
+              cross: "center",
+              padding: sides(2, 18, 0, 22),
+              children: [say(ctx, l, "lqWordmark", face(l, 22), { width: "fill", max_lines: 1 }), topIcon(ctx, l, "shopping_bag", toCart, { radius: 22, background: l.k.surface, dark_background: l.k.darkSurface }, true)],
+            },
+            clock(ctx, l, { margin: sides(4, 22, 0, 22) }),
+            { id: id(), type: "row", gap: 7, cross: "center", padding: sides(4, 22, 0, 22), children: [say(ctx, l, "flEveryFlower", face(l, 26)), say(ctx, l, "flOneFlower", face(l, 26), { accent: true })] },
+            say(ctx, l, "flTurn", { size: 13.5, line_height: 1.5 }, { muted: true, margin: sides(4, 22, 0, 22) }),
+          ],
+        },
+      ],
     },
     bloomHero(ctx),
     headOf(ctx, l, "flWalk", { all: true }),
@@ -728,48 +815,107 @@ function arches(ctx: SectionContext, l: Flora, width: number, height: number, co
   };
 }
 
-/** The photo in the arch with the wax seal on its edge. */
+/** The menu, the shop's name in the magazine's hand, the bag, a hairline under them. */
+function atelierTop(ctx: SectionContext): StudioNode[] {
+  const id = idOf(ctx);
+  const l = F;
+  return [
+    {
+      id: id(),
+      type: "row",
+      name: ctx.w("lqWordmark"),
+      height: 52,
+      cross: "center",
+      padding: sides(2, 12, 0, 12),
+      children: [topIcon(ctx, l, "menu", shop), say(ctx, l, "lqWordmark", face(l, 28, { weight: 700, line_height: 1.2 }), { width: "fill", text_align: "center", accent: true, max_lines: 1 }), topIcon(ctx, l, "shopping_bag", toCart, {}, true)],
+    },
+    { id: id(), type: "divider", height: 1, background: l.k.line, dark_background: l.k.darkLine },
+  ];
+}
+
+/** The photo in the arch, the wax seal on its edge and the newest bouquet on its tag. */
 function archHero(ctx: SectionContext): StudioNode {
   const id = idOf(ctx);
   const l = F;
+  const seal = sigPhoto(ctx, SEAL);
   return {
     id: id(),
     type: "stack",
     name: ctx.w("lqAtelier"),
-    height: 400,
-    margin: sides(22, 34, 0, 34),
-    action: shop,
+    height: 362,
+    margin: sides(18, 0, 0, 0),
     children: [
-      sigImage(ctx, l.k, P("garden-jug"), { width: "fill", height: 400, corners: { top_start: 170, top_end: 170, bottom_end: 6, bottom_start: 6 } }),
+      { ...sigImage(ctx, l.k, "/flower-photos/looks/workbench.jpg", { width: "fill", height: 330, corners: { top_start: 160, top_end: 160, bottom_end: 6, bottom_start: 6 } }), margin: sides(0, 52, 0, 52), action: shop },
       {
         id: id(),
-        type: "column",
-        width: 96,
-        height: 96,
-        radius: 48,
-        align: "center",
-        cross: "center",
-        background: "#7A2440",
-        dark_background: "#7A2440",
-        rotation: -8,
-        place: { x: 68, y: 70 },
+        type: "stack",
+        width: 94,
+        height: 94,
+        margin: sides(0, 20, 0, 0),
+        place: { x: 100, y: 70 },
+        action: shop,
         children: [
-          {
-            id: id(),
-            type: "column",
-            width: 82,
-            height: 82,
-            radius: 41,
-            align: "center",
-            cross: "center",
-            border_color: "#C98FA0",
-            dark_border_color: "#C98FA0",
-            border_width: 1,
-            children: [{ id: id(), type: "text", text: ctx.w("lqSendToday"), color: "#F7EFE6", text_align: "center", max_lines: 2, width: 70, font: face(l, 17, { line_height: 1.2 }) }],
-          },
+          ...(seal ? [{ id: id(), type: "image", image_url: seal, fit: "contain", width: 94, height: 94 } satisfies StudioNode] : [{ id: id(), type: "row", width: 94, height: 94, radius: 47, background: "#7A2440", dark_background: "#7A2440", children: [] } satisfies StudioNode]),
+          { id: id(), type: "text", text: ctx.w("flArrivesToday"), color: "#F7EFE6", dark_color: "#F7EFE6", text_align: "center", max_lines: 2, width: 66, font: face(l, 16, { line_height: 1.35 }), place: { x: 50, y: 50 } },
         ],
       },
+      {
+        id: id(),
+        type: "items",
+        name: ctx.w("lqLoved"),
+        source: "products",
+        layout: "list",
+        add_button: "none",
+        width: 176,
+        margin: sides(0, 0, 0, 20),
+        place: { x: 0, y: 100 },
+        query: query(1),
+        card: {
+          id: id(),
+          type: "row",
+          gap: 10,
+          cross: "center",
+          radius: 6,
+          background: l.k.surface,
+          dark_background: l.k.darkSurface,
+          shadow: "soft",
+          padding: sides(9, 14, 9, 14),
+          children: [
+            { id: id(), type: "row", width: 11, height: 11, radius: 6, border_color: "#C08A4A", dark_border_color: "#C08A4A", border_width: 2, children: [] },
+            { id: id(), type: "column", width: "fill", children: [nameOf(ctx, l, face(l, 18, { weight: 700 }), { max_lines: 1 }), priceRow(ctx, l, 12.5)] },
+          ],
+        },
+      },
     ],
+  };
+}
+
+/** Four occasions across the page, a bouquet of each standing in its arch. */
+function fourArches(ctx: SectionContext): StudioNode {
+  const id = idOf(ctx);
+  const l = F;
+  const four: readonly [string, SectionWord][] = [
+    [CUT("red-in-fuchsia"), "lqLove"],
+    [CUT("mixed-meadow"), "lqBirthday"],
+    [CUT("white-in-pink"), "lqNewBaby"],
+    [CUT("white-lily-vase"), "flGetWell"],
+  ];
+  return {
+    id: id(),
+    type: "row",
+    name: ctx.w("lqOccasions"),
+    gap: 16,
+    padding: sides(0, 20, 0, 20),
+    children: four.map(([photo, word]) => ({
+      id: id(),
+      type: "column",
+      name: ctx.w(word),
+      width: "fill",
+      gap: 4,
+      cross: "center",
+      action: shop,
+      children: [sigImage(ctx, l.k, photo, { width: "fill", height: 78, fit: "contain", cutout: true, corners: { top_start: 40, top_end: 40, bottom_end: 5, bottom_start: 5 }, background: l.tint.day, dark_background: l.tint.night }), say(ctx, l, word, { size: 12.5 }, { text_align: "center", max_lines: 1 })],
+    })),
   };
 }
 
@@ -798,18 +944,23 @@ function storyBlock(ctx: SectionContext): StudioNode {
 export function atelierHome(ctx: SectionContext): StudioPage {
   const id = idOf(ctx);
   const l = F;
-  return page(l, ctx, homeHeader(ctx, l, "logo_center"), [
+  return page(l, ctx, undefined, [
+    ...atelierTop(ctx),
     {
       id: id(),
       type: "column",
       name: ctx.w("flHandTied"),
       gap: 2,
-      padding: sides(16, 24, 0, 24),
-      children: [say(ctx, l, "flHandTied", { size: 13, weight: 600 }, { muted: true, margin: sides(0, 0, 8, 0) }), say(ctx, l, "flThisMorning", face(l, 37)), say(ctx, l, "flByEvening", face(l, 37), { accent: true })],
+      padding: sides(12, 24, 0, 24),
+      children: [
+        { id: id(), type: "row", gap: 10, cross: "center", margin: sides(0, 0, 4, 0), children: [{ id: id(), type: "row", width: 30, height: 1, background: "#4C6553", dark_background: "#A9C3B0", children: [] }, { id: id(), type: "text", text: ctx.w("flHandTied"), font: { size: 13 }, color: "#4C6553", dark_color: "#A9C3B0" }] },
+        say(ctx, l, "flThisMorning", face(l, 34, { line_height: 1.35 })),
+        say(ctx, l, "flByEvening", face(l, 34, { line_height: 1.35 }), { accent: true }),
+      ],
     },
     archHero(ctx),
-    headOf(ctx, l, "lqAsk", { size: 30 }),
-    arches(ctx, l, 92, 118, { top_start: 46, top_end: 46, bottom_end: 5, bottom_start: 5 }),
+    headOf(ctx, l, "flForWhom", { size: 21, allWord: "lqOccasions", padding: sides(14, 20, 8, 20) }),
+    fourArches(ctx),
     headOf(ctx, l, "lqLoved", { all: true, size: 30 }),
     rail(ctx, l, "lqLoved", query(8), 172, 226),
     flash(ctx, l),
@@ -916,6 +1067,27 @@ function storyPage(ctx: SectionContext): StudioPage {
   ]);
 }
 
+/** A look's tabs, by the approved picture: each its words, icon and where it goes. */
+const tab = (id: string, label: string, icon: string, target: LayoutTab["target"]): LayoutTab => ({ id, label, icon, target });
+const to = (name: NonNullable<Action["screen"]>): LayoutTab["target"] => ({ type: "screen", screen: name });
+const HOME: LayoutTab["target"] = { type: "page", page_slug: "home" };
+const FIND_PAGE = "find";
+const majorelleTabs = (): LayoutTab[] => [tab("home", "Home", "home", HOME), tab("shop", "Shop", "grid_view", to("search")), tab(FIND_PAGE, "Search", "search", { type: "page", page_slug: FIND_PAGE }), tab("wishlist", "Saved", "favorite", to("favorites")), tab("cart", "Cart", "shopping_bag", to("cart"))];
+const herbierTabs = (): LayoutTab[] => [tab("home", "Greenhouse", "home", HOME), tab("shop", "Index", "grid_view", to("search")), tab("cart", "Send a gift", "redeem", to("cart")), tab("account", "Account", "person", to("account"))];
+const atelierTabs = (): LayoutTab[] => [tab("home", "Home", "home", HOME), tab("shop", "Shop", "grid_view", to("search")), tab("cart", "Send a gift", "redeem", to("cart")), tab("wishlist", "Favorites", "favorite", to("favorites")), tab("account", "Account", "person", to("account"))];
+
+/** Majorelle's Search: the field, who the flowers are for and the collections. */
+function findPage(ctx: SectionContext): StudioPage {
+  const l = D;
+  return page(l, ctx, { type: "title", buttons: ["cart"], ...signatureHeader(l.k, "glass") }, [
+    { id: idOf(ctx)(), type: "search", source: "products", text: ctx.w("lqShopHead"), height: 52, radius: 26, background: l.k.surface, dark_background: l.k.darkSurface, color: l.k.muted, dark_color: l.k.darkMuted, margin: sides(12, 16, 0, 16) },
+    headOf(ctx, l, "lqAsk"),
+    arches(ctx, l, 96, 96, even(48)),
+    headOf(ctx, l, "flEveryGift", { size: 26 }),
+    bento(ctx, l),
+  ]);
+}
+
 // ——— The four designs ———
 
 const checkout = (l: Flora, chips: CheckoutLook["chips"], radius: number): CheckoutLook => ({ look: "gift", mode: "gift", style: "steps", chips, surface: "plain", radius, accent: l.k.fill, dark_accent: l.k.darkFill });
@@ -947,7 +1119,7 @@ export const RUBAN_C: SignatureDesign = {
   pages: (ctx) => [productPage(ctx, C, { gallery: "card", buy: "price" })],
   bar: signatureBar(C.k, { design: "minimal", labels: "always", active: C.k.accent, dark_active: C.k.darkAccent }),
   look: pagesLook(C),
-  chrome: { header: "large", home: "glass", system: "large" },
+  chrome: { header: "large", system: "large" },
   isNew: true,
   project: {
     primary: C.k.fill,
@@ -962,9 +1134,9 @@ export const MAJORELLE_D: SignatureDesign = {
   template: { id: "flowers_signature_d", icon: "panorama", fits: FITS },
   home: majorelleHome,
   over: floraOver(D, P("blush-bouquet")),
-  tabs: leqaaTabs,
-  pages: (ctx) => [productPage(ctx, D, { gallery: "pager", buy: "price" })],
-  bar: signatureBar(D.k, { design: "float", background: D.k.surface, dark_background: D.k.darkSurface, radius: 32, margin: 14 }),
+  tabs: majorelleTabs,
+  pages: (ctx) => [{ slug: FIND_PAGE, title: "flFind" as SectionWord, studio: findPage(ctx) }, productPage(ctx, D, { gallery: "pager", buy: "price" })],
+  bar: signatureBar(D.k, { design: "minimal", background: D.k.surface, dark_background: D.k.darkSurface, labels: "always", radius: 32, margin: 16 }),
   look: pagesLook(D),
   chrome: { header: "glass", system: "glass" },
   isNew: true,
@@ -981,9 +1153,9 @@ export const HERBIER_E: SignatureDesign = {
   template: { id: "flowers_signature_e", icon: "yard", fits: FITS },
   home: herbierHome,
   over: floraOver(E, P("stems")),
-  tabs: leqaaTabs,
+  tabs: herbierTabs,
   pages: (ctx) => [productPage(ctx, E, { gallery: "thumbs", buy: "cart" })],
-  bar: signatureBar(E.k, { design: "dot", background: E.k.surface, dark_background: E.k.darkSurface, labels: "always" }),
+  bar: signatureBar(E.k, { design: "minimal", background: E.k.surface, dark_background: E.k.darkSurface, labels: "always", radius: 26 }),
   look: pagesLook(E),
   chrome: { header: "brand", system: "brand" },
   isNew: true,
@@ -1000,9 +1172,9 @@ export const ATELIER_F: SignatureDesign = {
   template: { id: "flowers_signature_f", icon: "menu_book", fits: FITS },
   home: atelierHome,
   over: floraOver(F, P("atelier")),
-  tabs: leqaaTabs,
+  tabs: atelierTabs,
   pages: (ctx) => [{ slug: STORY_PAGE, title: "flStory" as SectionWord, studio: storyPage(ctx) }, productPage(ctx, F, { gallery: "card", buy: "price" })],
-  bar: signatureBar(F.k, { design: "line", labels: "always" }),
+  bar: signatureBar(F.k, { design: "minimal", labels: "always" }),
   look: pagesLook(F),
   chrome: { header: "brand", system: "brand" },
   isNew: true,

@@ -26,6 +26,7 @@ import {
   ITEMS_LAYOUTS,
   STUDIO_GIFT_SENTENCE_PARTS,
   STUDIO_ADD_BUTTONS,
+  STUDIO_SHOWCASE_BUTTONS,
   STUDIO_SHOWCASES,
   ITEMS_SORTS,
   LAYOUT_LIMITS,
@@ -1890,6 +1891,7 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
     case "icon":
       if (!(typeof v.icon === "string" && ICON_NAME.test(v.icon))) bad("choose an icon.");
       else node.icon = v.icon;
+      if (v.cart_count === true) node.cart_count = true;
       break;
     case "button":
       if (v.icon !== undefined && v.icon !== null && v.icon !== "") {
@@ -2029,7 +2031,7 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
           const dark = optionalColor(c, where, o.dark_accent, "the showcase's colour in dark mode");
           const height = studioNumber(o.height, 200, 640);
           if (Number.isNaN(height)) bad("a showcase is 200 to 640 tall.");
-          node.showcase = { style: o.style, ...(height !== undefined && !Number.isNaN(height) ? { height: Math.round(height) } : {}), ...(o.petals === false ? { petals: false } : {}), ...(accent ? { accent } : {}), ...(dark ? { dark_accent: dark } : {}) };
+          node.showcase = { style: o.style, ...(height !== undefined && !Number.isNaN(height) ? { height: Math.round(height) } : {}), ...(oneOf(STUDIO_SHOWCASE_BUTTONS, o.button) ? { button: o.button } : {}), ...(o.facts === true ? { facts: true } : {}), ...(o.petals === false ? { petals: false } : {}), ...(accent ? { accent } : {}), ...(dark ? { dark_accent: dark } : {}) };
         }
       }
       // 112.4 The products this person opened lately, kept on the phone.

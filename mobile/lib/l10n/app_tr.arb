@@ -3947,5 +3947,8 @@
   "flowerYellow": "Sarı",
   "flowerWhite": "Beyaz",
   "flowerPurple": "Mor",
-  "flowerBlue": "Mavi"
+  "flowerBlue": "Mavi",
+  "giftClock": "Bugün teslim için {hours} sa {minutes} dk içinde sipariş verin",
+  "flowerStems": "{count} dal",
+  "flowerEach": "dalı {price}"
 }

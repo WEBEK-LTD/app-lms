@@ -14781,4 +14781,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get flowerBlue => 'Blue';
+
+  @override
+  String giftClock(int hours, int minutes) {
+    return 'Order within $hours h $minutes min for delivery today';
+  }
+
+  @override
+  String flowerStems(int count) {
+    return '$count stems';
+  }
+
+  @override
+  String flowerEach(String price) {
+    return '$price a stem';
+  }
 }

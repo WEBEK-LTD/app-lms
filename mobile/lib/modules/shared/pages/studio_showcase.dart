@@ -6,7 +6,10 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/models/models.dart';
+import '../../../core/format/bidi.dart';
+import '../../../core/format/money.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/palette.dart';
 import '../../store/widgets/quick_add.dart';
 import 'page_actions.dart';
@@ -60,22 +63,165 @@ class StudioShowcaseView extends StatelessWidget {
   }
 }
 
-/// The open product's card, its Add to cart under it on the flower looks.
+/// The open product's card: its line of facts and its button on it as the
+/// owner chose, else Add to cart under it on the flower looks.
 class _OpenCard extends ConsumerWidget {
   const _OpenCard({
     required this.node,
     required this.scope,
     required this.entry,
+    this.colour,
   });
 
   final StudioNode node;
   final StudioScope scope;
   final PageItem entry;
 
+  /// The bouquet's colour in words, on the flower.
+  final String? colour;
+
+  /// "100" of "Bouquet of 100 pink roses": how many stems the name says.
+  static int? stemsIn(String name) {
+    final found = RegExp(r'\d+').firstMatch(name)?.group(0);
+    final n = found == null ? null : int.tryParse(found);
+    return n == null || n < 3 || n > 999 ? null : n;
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final p = context.palette;
+    final options = node.showcase!;
     final card = node.card;
-    final id = quickAddShown(ref) ? int.tryParse(entry.id) : null;
+    final button = options.button;
+    final id = button == null && quickAddShown(ref)
+        ? int.tryParse(entry.id)
+        : null;
+    final stems = colour == null ? stemsIn(entry.title) : null;
+    final price = entry.price;
+    final facts = !options.facts
+        ? const <String>[]
+        : colour != null
+        ? [colour!]
+        : [
+            if (stems != null) context.l10n.flowerStems(stems),
+            if (stems != null && price != null)
+              context.l10n.flowerEach(
+                isolate(
+                  _like(
+                    price.shown,
+                    formatMoney(
+                      ((centsOf(price.amount) / stems) / 100).round() * 100,
+                      price.currency,
+                    ),
+                    (centsOf(price.amount) / stems / 100).round(),
+                  ),
+                ),
+              ),
+          ];
+    final fill = parseHexColor(
+      scope.dark
+          ? (card?.darkBackground ?? card?.background)
+          : card?.background,
+    );
+    final name = card == null
+        ? Text(
+            entry.title,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          )
+        : StudioNodeView(
+            node: card,
+            scope: scope.withEntry(entry),
+            parent: null,
+          );
+    final accent = parseHexColor(
+      scope.dark ? (options.darkAccent ?? options.accent) : options.accent,
+    );
+    Widget whole = name;
+    if (facts.isNotEmpty || button != null) {
+      // The facts, the card and its button read as one card.
+      whole = DecoratedBox(
+        decoration: BoxDecoration(
+          color: fill,
+          borderRadius: BorderRadius.circular(card?.radius ?? 0),
+          boxShadow: scope.dark
+              ? null
+              : const [
+                  BoxShadow(
+                    color: Color(0x14000000),
+                    blurRadius: 26,
+                    offset: Offset(0, 10),
+                  ),
+                ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (facts.isNotEmpty)
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 13, 20, 0),
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: 12,
+                  children: [
+                    for (final f in facts)
+                      Text(
+                        f,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          color:
+                              (parseHexColor(
+                                        scope.dark
+                                            ? (node.darkColor ?? node.color)
+                                            : node.color,
+                                      ) ??
+                                      p.text)
+                                  .withValues(alpha: 0.74),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            Stack(
+              children: [
+                name,
+                if (button == StudioShowcaseButton.open)
+                  PositionedDirectional(
+                    end: 14,
+                    top: 0,
+                    bottom: 0,
+                    child: Center(
+                      child: IconButton.filled(
+                        key: const ValueKey('showcase-open'),
+                        tooltip: entry.title,
+                        style: IconButton.styleFrom(
+                          backgroundColor: accent,
+                          foregroundColor: inkOn(accent ?? p.primary),
+                          fixedSize: const Size.square(48),
+                        ),
+                        onPressed: () =>
+                            runPageAction(context, ref, entry.action),
+                        icon: AppIcon(
+                          AppIcons.arrowForward,
+                          size: 22,
+                          color: inkOn(accent ?? p.primary),
+                        ),
+                      ),
+                    ),
+                  ),
+                if (button == StudioShowcaseButton.cart)
+                  if (int.tryParse(entry.id) case final id?)
+                    PositionedDirectional(
+                      end: 14,
+                      bottom: 13,
+                      child: QuickAddButton(productId: id, pill: true),
+                    ),
+              ],
+            ),
+          ],
+        ),
+      );
+    }
     return AnimatedSwitcher(
       duration: MediaQuery.disableAnimationsOf(context)
           ? Duration.zero
@@ -84,18 +230,7 @@ class _OpenCard extends ConsumerWidget {
         key: ValueKey('showcase-card-${entry.id}'),
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (card != null)
-            StudioNodeView(
-              node: card,
-              scope: scope.withEntry(entry),
-              parent: null,
-            )
-          else
-            Text(
-              entry.title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-            ),
+          whole,
           if (id != null) ...[
             const SizedBox(height: 10),
             QuickAddButton(productId: id),
@@ -103,6 +238,14 @@ class _OpenCard extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  /// [whole] written as the shop writes its prices ("18 ج.م" beside
+  /// "1,799 ج.م"); [plain] when its price isn't one number.
+  static String _like(String shown, String plain, int whole) {
+    final numbers = RegExp(r'\d[\d,.]*').allMatches(shown).toList();
+    if (numbers.length != 1) return plain;
+    return shown.replaceRange(numbers.first.start, numbers.first.end, '$whole');
   }
 }
 
@@ -664,14 +807,22 @@ class _BloomState extends ConsumerState<_Bloom>
           },
         ),
         const SizedBox(height: 10),
-        _OpenCard(node: widget.node, scope: widget.scope, entry: open),
+        _OpenCard(
+          node: widget.node,
+          scope: widget.scope,
+          entry: open,
+          colour: widget.node.showcase!.facts ? _name(context, now) : null,
+        ),
         if (families.length > 1) ...[
           const SizedBox(height: 14),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
-                for (final f in FlowerFamily.values)
+                for (final f in [
+                  now,
+                  ...FlowerFamily.values.where((f) => f != now),
+                ])
                   if (families[f] case final first?)
                     Padding(
                       padding: const EdgeInsetsDirectional.only(end: 8),
@@ -752,7 +903,7 @@ class _BloomPainter extends CustomPainter {
     final r = size.width / 2;
     final inner = r * 0.44;
     final n = colours.length;
-    final each = math.max(1, (72 / n).round());
+    final each = math.max(1, (88 / n).round());
     final step = 2 * math.pi / n;
     canvas
       ..save()
@@ -765,8 +916,8 @@ class _BloomPainter extends CustomPainter {
       for (var k = 0; k < each; k++) {
         final a = turn + i * step + (k - (each - 1) / 2) * step / each;
         final seed = ((i * 37 + k * 53) % 19) / 19;
-        final length = r * (0.78 + seed * 0.17 + near * 0.05) - 12;
-        final wide = math.min(13.0, inner * step / each * 1.35);
+        final length = r * (0.70 + seed * 0.26 + near * 0.02) - 10;
+        final wide = math.min(9.0, inner * step / each * 1.15);
         final c = HSLColor.fromColor(colours[i]);
         final shade = c
             .withLightness(

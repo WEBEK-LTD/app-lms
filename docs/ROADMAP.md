@@ -6355,3 +6355,25 @@ the frame to it and left every drag to the lesson.
 | [x] | 309.2 The premium and Studio lessons measure that area (they counted no bars, so a frame was taller than what is in view), with a strip of the lesson left to scroll by | `phase309_exam_in_lesson_test.dart` |
 | [x] | 309.3 Reaches the apps in the stores with `CLIENT_APP_RELEASE` 21, as the owner asked (every active app, 4 an hour) | `publish-for-all.test.ts` |
 | [ ] | 309.4 The exam tried on a real iPhone | the owner |
+
+## Phase 313: The flower shop's looks Ruban, Majorelle, Herbier and Atelier
+
+The owner (30 December): the four templates of their florist's WordPress
+theme, as they look on a phone, each a whole app with its details; not tied
+to the theme, since the plugin already links a WordPress shop. They approved
+one picture of the four and asked to build them all. Leqaa's looks A and B
+and its demo stay as they are; no real shop's name, products or details are
+used. (310 to 312 are other work.)
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 313.1 Four looks of the flower shop beside Leqaa's, `flowers_signature_c` to `_f`: C Ruban (a gift being tied), D Majorelle (a lit stage), E Herbier (a greenhouse), F Atelier (a magazine), each with its home, shop, product, cart, orders, account, sign-in, gift checkout, bar, colours, face and night; Studio's looks go to F (`SIGNATURE_LOOKS`), and the demo stays look A | `phase313-flower-looks.test.ts`, `signature-looks.test.ts`, `phase223-look-order.test.ts` |
+| [x] | 313.2 The gift sentence (`gift_sentence`): who the flowers are for, what they say, where and when, each a ribbon that opens its question, only what the shop has set; the card that writes the shop's own words; the bar with the answers; the time left for today's delivery (`clock`) and the small card with the recipient's name (`note`). The checkout opens with them, and a cart already open follows | `phase313_flower_looks_test.dart`, `phase313-flower-looks.test.ts` |
+| [x] | 313.3 Products shown off (`items` `showcase`): on a stage under a big word with petals drifting, or as a flower to turn, each petal a product in its own photo's colour, with the colours as chips. The card carries Add to cart or an arrow (`button`), and says the stems and the price of one, or the colour, when they can be known (`facts`). An app before it shows the list as cards | the same |
+| [x] | 313.4 A photo's plain white backdrop taken away on the phone (`image` `cutout`); a photo taken anywhere else is never cut. An icon can carry the cart's count (`icon` `cart_count`) | the same |
+| [x] | 313.5 A round Add to cart beside a row (`add_button` `compact`); the gift add-ons on a Studio product page (`product_related` `addons`), going in the cart with the bouquet | the same |
+| [x] | 313.6 Studio: the three in its library with their settings, in English, Egyptian Arabic and Turkish; the app's words in its 13 languages | `languages-more.test.ts`, `phase313-flower-looks.test.ts` |
+| [x] | 313.7 Plugin 0.4.64 serves them to a WordPress shop; a product there opens in the app's own page of it, as with every Studio look | `FlowerLooks313Test.php` |
+| [x] | 313.8 The looks' pictures, drawn by the app in light and dark, on /start and the website | `start-picker.test.ts`, `phase313-flower-looks.test.ts` |
+| [ ] | 313.9 In the clients' apps with the next `CLIENT_APP_RELEASE`, once the owner says so; until then an app already built shows the lists as cards and leaves the gift sentence out | the owner |
+| [ ] | 313.10 Tried on a real iPhone and Android phone | the owner |

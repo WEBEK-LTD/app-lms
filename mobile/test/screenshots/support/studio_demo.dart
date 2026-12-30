@@ -43,6 +43,17 @@ class StudioDemo {
   static StudioDemo signature(String demo, String look) =>
       StudioDemo._load('signatures/${demo}_$look.json');
 
+  /// 313 A look under a shop's name of its own: [names] in place of the
+  /// demo's.
+  static StudioDemo named(String demo, String look, Map<String, String> names) {
+    var text = File('test/support/signatures/${demo}_$look.json')
+        .readAsStringSync();
+    for (final MapEntry(:key, :value) in names.entries) {
+      text = text.replaceAll('"$key"', '"$value"');
+    }
+    return StudioDemo._(jsonDecode(text) as Map<String, dynamic>);
+  }
+
   /// 131.20 Another of test/support's projects (leqaa_demo.json).
   static StudioDemo file(String name) => StudioDemo._load(name);
 

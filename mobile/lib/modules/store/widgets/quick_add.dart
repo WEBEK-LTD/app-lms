@@ -35,7 +35,11 @@ class QuickAddButton extends ConsumerStatefulWidget {
     required this.productId,
     this.summary,
     this.compact = false,
+    this.pill = false,
   });
+
+  /// 313 A dark pill, its words and a + on the shop's colour, on a card.
+  final bool pill;
 
   /// 313 A round + alone, beside a row of a list.
   final bool compact;
@@ -135,6 +139,57 @@ class _QuickAddButtonState extends ConsumerState<QuickAddButton> {
     final p = context.palette;
     final scheme = Theme.of(context).colorScheme;
     final off = _off;
+    if (widget.pill) {
+      final fill = Color.lerp(scheme.primary, const Color(0xFF1A1020), 0.72)!;
+      return Material(
+        color: fill,
+        shape: const StadiumBorder(),
+        child: InkWell(
+          key: ValueKey('quick-add-${widget.productId}'),
+          customBorder: const StadiumBorder(),
+          onTap: off || _busy ? null : _add,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 5, 5, 5),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  off ? context.l10n.outOfStock : context.l10n.addToCart,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: inkOn(fill),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Container(
+                  width: 34,
+                  height: 34,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: scheme.primary,
+                    shape: BoxShape.circle,
+                  ),
+                  child: _busy
+                      ? SizedBox.square(
+                          dimension: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: scheme.onPrimary,
+                          ),
+                        )
+                      : AppIcon(
+                          AppIcons.add,
+                          size: 20,
+                          color: scheme.onPrimary,
+                        ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     if (widget.compact) {
       return IconButton.filled(
         key: ValueKey('quick-add-${widget.productId}'),

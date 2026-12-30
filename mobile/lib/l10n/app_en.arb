@@ -16821,5 +16821,35 @@
   "flowerBlue": "Blue",
   "@flowerBlue": {
     "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn."
+  },
+  "giftClock": "Order within {hours} h {minutes} min for delivery today",
+  "@giftClock": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "flowerStems": "{count} stems",
+  "@flowerStems": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flowerEach": "{price} a stem",
+  "@flowerEach": {
+    "description": "313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
   }
 }

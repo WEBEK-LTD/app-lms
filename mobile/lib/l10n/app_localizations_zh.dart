@@ -14304,4 +14304,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get flowerBlue => '蓝色';
+
+  @override
+  String giftClock(int hours, int minutes) {
+    return '$hours 小时 $minutes 分钟内下单，今日送达';
+  }
+
+  @override
+  String flowerStems(int count) {
+    return '$count 枝';
+  }
+
+  @override
+  String flowerEach(String price) {
+    return '每枝 $price';
+  }
 }

@@ -4851,7 +4851,12 @@
   "About this bouquet": "关于这束花",
   "Welcome to the greenhouse": "欢迎来到花房",
   "Welcome to the atelier": "欢迎来到花艺工坊",
-  "Blooms": "花"
+  "Blooms": "花",
+  "Get well": "早日康复",
+  "Who are the flowers for today?": "今天花送给谁？",
+  "Greenhouse": "花房",
+  "Send a gift": "送礼",
+  "Arrives\ntoday": "今日\n送达"
  },
  "messages": {
   "Your session has ended. Please sign in again.": "您的登录已过期，请重新登录。",

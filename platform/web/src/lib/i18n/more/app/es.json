@@ -3946,5 +3946,8 @@
  "flowerYellow": "Amarillo",
  "flowerWhite": "Blanco",
  "flowerPurple": "Morado",
- "flowerBlue": "Azul"
+ "flowerBlue": "Azul",
+ "giftClock": "Pide en {hours} h {minutes} min y llega hoy",
+ "flowerStems": "{count} tallos",
+ "flowerEach": "{price} por tallo"
 }

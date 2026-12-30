@@ -1400,7 +1400,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         if (!entry) return null;
         return n.card ? <CardOf {...p} node={n.card} entry={{ id: entry.id, title: entry.title, price: entry.price ?? "", subtitle: entry.subtitle ?? "", imageUrl: entry.imageUrl ?? null, badge: entry.badge ?? "", rating: entry.rating ?? null, sale: entry.sale ?? null, tag: entry.tag ?? null, offer: entry.offer ?? null, groupPrice: entry.groupPrice ?? null }} /> : <span style={{ textAlign: "center", fontWeight: 700 }}>{entry.title}</span>;
       };
-      return n.showcase.style === "stage" ? <StageCanvas node={n} entries={shown.slice(0, 8)} word={titleIn(n, lang, defaultLang) || null} dark={dark} brand={look.brand} card={card} /> : <BloomCanvas node={n} entries={shown.slice(0, 24)} dark={dark} brand={look.brand} card={card} />;
+      return n.showcase.style === "stage" ? <StageCanvas node={n} entries={shown.slice(0, 8)} word={titleIn(n, lang, defaultLang) || null} dark={dark} brand={look.brand} lang={lang} card={card} /> : <BloomCanvas node={n} entries={shown.slice(0, 24)} dark={dark} brand={look.brand} lang={lang} card={card} />;
     }
     const layout = n.layout ?? "grid";
     const wrap: CSSProperties =
@@ -1414,7 +1414,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
     // 131 A sale's chip in the owner's colour for it, else the app's second colour, as the app draws it.
     const saleColour = n.sale_badge?.color ?? look.accent ?? "#FF5A1F";
     // 193 Add to cart under each product's card, as the app draws it on Leqaa's looks.
-    const quickAdd = Boolean(p.quickAdd) && n.source === "products";
+    const quickAdd = Boolean(p.quickAdd) && n.source === "products" && n.add_button !== "none";
     const addButton = (
       <span data-studio-quick-add="" style={{ marginTop: 8, height: 34, borderRadius: 12, background: look.brand, color: inkOn(look.brand), display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 12, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden" }}>
         <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 16 }}>

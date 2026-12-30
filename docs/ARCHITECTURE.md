@@ -3963,6 +3963,17 @@ without a new build. The app renders whatever the API sends.
 - **Purchases.** The iOS rule applies to every block: no purchase actions for
   paid content on iOS. Prices are display text only.
 
+**The gift sentence and the showcase (Phase 313).** `gift_sentence` and
+`items.showcase` are Studio elements the app draws natively
+(`studio_gift_sentence.dart`, `studio_showcase.dart`); the canvas has its own
+(`components/studio/flower-elements.tsx`). The sentence's answers live in the
+app only (`giftIntentProvider`), are offered from what the shop has set in
+Delivery & offers, and open the checkout already filled in; the server is sent
+the same order fields as before. A photo's white backdrop
+(`studio_flower_cut.dart`) is taken away on the phone, only when its edges are
+plain white; the shop's file never changes. An app without these elements
+shows a showcase as its list and leaves the sentence out.
+
 ## Links, ratings and crash reports (Phase 46)
 
 - **Links that open the app** (Android App Links, iOS Universal Links;

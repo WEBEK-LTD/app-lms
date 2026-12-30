@@ -2349,11 +2349,18 @@ enum StudioNodeType {
 
 /// 313 Which part of the gift sentence an element shows: the sentence, the
 /// card that writes itself, or the bar with the answers over the tabs.
-enum StudioGiftSentencePart { sentence, card, bar }
+///
+/// `clock`: how long is left to order for today; `note`: the card small,
+/// tucked at a bouquet's side.
+enum StudioGiftSentencePart { sentence, card, bar, clock, note }
 
 /// 313 How a list of products shows them off: one at a time on a stage
 /// under a big word, or each a petal of a flower to turn.
 enum StudioShowcaseStyle { stage, bloom }
+
+/// 313 The button on a showcase's card: Add to cart, or an arrow that opens
+/// the product.
+enum StudioShowcaseButton { cart, open }
 
 /// 313 A products list's showcase (`StudioNode.showcase`); an app before it
 /// draws the list by its layout.
@@ -2362,6 +2369,8 @@ class StudioShowcase {
     required this.style,
     this.height = 400,
     this.petals = true,
+    this.button,
+    this.facts = false,
     this.accent,
     this.darkAccent,
   });
@@ -2375,6 +2384,8 @@ class StudioShowcase {
       style: style,
       height: (optDouble(json, 'height') ?? 400).clamp(200, 640).toDouble(),
       petals: boolOr(json, 'petals', true),
+      button: enumOrNull(StudioShowcaseButton.values, json['button']),
+      facts: boolOr(json, 'facts', false),
       accent: optString(json, 'accent'),
       darkAccent: optString(json, 'dark_accent'),
     );
@@ -2384,6 +2395,14 @@ class StudioShowcase {
 
   /// How tall the stage is, how wide the flower.
   final double height;
+
+  /// The button on the card; null, Add to cart under it where the shop's
+  /// cards carry one.
+  final StudioShowcaseButton? button;
+
+  /// A line over the card's name: on the stage how many stems the name says
+  /// and the price of each, on the flower the bouquet's colour.
+  final bool facts;
 
   /// Petals drifting over the stage.
   final bool petals;
@@ -3134,6 +3153,8 @@ class StudioNode {
     this.showcase,
     this.cutout = false,
     this.compactAdd = false,
+    this.noAdd = false,
+    this.cartCount = false,
     this.tech = const StudioTech(),
     this.productPart = const StudioProductPart(),
     this.boutiques,
@@ -3327,6 +3348,8 @@ class StudioNode {
         showcase: StudioShowcase.tryParse(json['showcase']),
         cutout: boolOr(json, 'cutout', false),
         compactAdd: json['add_button'] == 'compact',
+        noAdd: json['add_button'] == 'none',
+        cartCount: boolOr(json, 'cart_count', false),
         tech: StudioTech.tryParse(json['tech']),
         productPart: StudioProductPart.tryParse(json['product_part']),
         boutiques: type == StudioNodeType.boutiques
@@ -3692,6 +3715,12 @@ class StudioNode {
   /// 313 For `items` of products whose cards carry Add to cart: a round +
   /// beside each row in place of the wide button under it.
   final bool compactAdd;
+
+  /// 313 No Add to cart on its cards (one bouquet shown to be opened).
+  final bool noAdd;
+
+  /// 313 For `icon`: how many are in the cart in its place, once there are.
+  final bool cartCount;
 
   /// 210 For `delivery_slots`: its days and whether it says the team assembles.
   final StudioDeliverySlots deliverySlots;

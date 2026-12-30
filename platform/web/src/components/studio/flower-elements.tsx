@@ -31,8 +31,34 @@ interface Entry {
 
 const accentOf = (n: StudioNode, dark: boolean, brand: string) => (dark ? (n.showcase?.dark_accent ?? n.showcase?.accent) : n.showcase?.accent) ?? brand;
 
+/** The open product's card with its button on it, as the owner chose; the facts over its name are the product's, in the app. */
+function ShowcaseCard({ node, accent, dark, lang, children }: { node: StudioNode; accent: string; dark: boolean; lang: string; children: ReactNode }) {
+  const button = node.showcase?.button;
+  if (!button) return children;
+  const fill = (dark ? (node.card?.dark_background ?? node.card?.background) : node.card?.background) ?? undefined;
+  return (
+    <span data-studio-showcase-button={button} style={{ position: "relative", display: "block", background: fill, borderRadius: node.card?.radius, paddingTop: 12, boxShadow: dark ? undefined : "0 10px 26px rgba(0,0,0,0.08)" }}>
+      {children}
+      {button === "open" ? (
+        <span style={{ position: "absolute", insetInlineEnd: 14, top: "50%", transform: "translateY(-50%)", width: 48, height: 48, borderRadius: 99, background: accent, color: inkOn(accent), display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 22, transform: lang === "ar" ? "scaleX(-1)" : undefined }}>
+            arrow_forward
+          </span>
+        </span>
+      ) : (
+        <span style={{ position: "absolute", insetInlineEnd: 14, bottom: 13, display: "flex", alignItems: "center", gap: 10, padding: 5, paddingInlineStart: 16, borderRadius: 99, background: `color-mix(in srgb, ${accent} 28%, #1A1020)`, color: "#FFFFFF", fontSize: 14, fontWeight: 600 }}>
+          {wordsOf(lang).add}
+          <span className="material-symbols-rounded" aria-hidden="true" style={{ width: 34, height: 34, borderRadius: 99, background: accent, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>
+            add
+          </span>
+        </span>
+      )}
+    </span>
+  );
+}
+
 /** One product at a time under the big word, the others as round photos, the open one's card. */
-export function StageCanvas({ node, entries, word, dark, brand, card }: { node: StudioNode; entries: readonly Entry[]; word: string | null; dark: boolean; brand: string; card: (index: number) => ReactNode }) {
+export function StageCanvas({ node, entries, word, dark, brand, lang, card }: { lang: string; node: StudioNode; entries: readonly Entry[]; word: string | null; dark: boolean; brand: string; card: (index: number) => ReactNode }) {
   const accent = accentOf(node, dark, brand);
   const height = node.showcase?.height ?? 400;
   const soft = `color-mix(in srgb, ${accent} ${dark ? 20 : 13}%, ${dark ? "#1A1216" : "#FFFFFF"})`;
@@ -74,7 +100,9 @@ export function StageCanvas({ node, entries, word, dark, brand, card }: { node: 
           ))}
         </span>
       ) : null}
-      {card(0)}
+      <ShowcaseCard node={node} accent={accent} dark={dark} lang={lang}>
+        {card(0)}
+      </ShowcaseCard>
     </span>
   );
 }
@@ -138,7 +166,7 @@ export function flowerColour(px: Uint8ClampedArray): string | null {
 }
 
 /** The flower to turn: a group of petals for each product, the open one under the pointer and in the middle, its card. */
-export function BloomCanvas({ node, entries, dark, brand, card }: { node: StudioNode; entries: readonly Entry[]; dark: boolean; brand: string; card: (index: number) => ReactNode }) {
+export function BloomCanvas({ node, entries, dark, brand, lang, card }: { lang: string; node: StudioNode; entries: readonly Entry[]; dark: boolean; brand: string; card: (index: number) => ReactNode }) {
   const accent = accentOf(node, dark, brand);
   const colours = useFlowerColours(entries);
   const n = Math.max(1, entries.length);
@@ -163,7 +191,9 @@ export function BloomCanvas({ node, entries, dark, brand, card }: { node: Studio
           <CutPhoto url={entries[0]?.imageUrl} style={dark ? { mixBlendMode: "normal", objectFit: "cover", borderRadius: 999 } : {}} />
         </span>
       </span>
-      {card(0)}
+      <ShowcaseCard node={node} accent={accent} dark={dark} lang={lang}>
+        {card(0)}
+      </ShowcaseCard>
     </span>
   );
 }
@@ -190,6 +220,22 @@ export function GiftSentenceCanvas({ node, pickable, dark, lang, brand, color }:
             arrow_forward
           </span>
         </span>
+      </span>
+    );
+  }
+  if (part === "clock") {
+    return (
+      <span data-studio-gift-sentence="clock" style={{ display: "inline-flex", alignItems: "center", gap: 8, color: ink, fontSize: node.font?.size ?? 13 }}>
+        <span style={{ width: 8, height: 8, borderRadius: 99, background: accent }} />
+        {w.clock}
+      </span>
+    );
+  }
+  if (part === "note") {
+    return (
+      <span data-studio-gift-sentence="note" style={{ display: "flex", flexDirection: "column", padding: "10px 14px 11px", borderRadius: 7, background: surface ?? "#FFFEFB", color: ink, boxShadow: `0 10px 22px color-mix(in srgb, ${ink} 14%, transparent)` }}>
+        <span style={{ fontSize: 11.5, opacity: 0.72 }}>{w.cardFor}</span>
+        <span style={{ fontSize: node.font?.size ?? 18, lineHeight: 1.4 }}>{w.cardText}</span>
       </span>
     );
   }

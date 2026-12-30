@@ -23817,6 +23817,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Blue'**
   String get flowerBlue;
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Order within {hours} h {minutes} min for delivery today'**
+  String giftClock(int hours, int minutes);
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stems'**
+  String flowerStems(int count);
+
+  /// 313 The flower looks: the gift sentence, the card that writes itself and the flower to turn.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} a stem'**
+  String flowerEach(String price);
 }
 
 class _AppLocalizationsDelegate

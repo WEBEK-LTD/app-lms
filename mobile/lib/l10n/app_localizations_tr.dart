@@ -14664,4 +14664,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get flowerBlue => 'Mavi';
+
+  @override
+  String giftClock(int hours, int minutes) {
+    return 'Bugün teslim için $hours sa $minutes dk içinde sipariş verin';
+  }
+
+  @override
+  String flowerStems(int count) {
+    return '$count dal';
+  }
+
+  @override
+  String flowerEach(String price) {
+    return 'dalı $price';
+  }
 }

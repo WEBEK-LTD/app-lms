@@ -2795,4 +2795,12 @@ export const STUDIO_TEXTS_FR: Record<string, string> = {
   "Welcome to the atelier": "Bienvenue à l'atelier",
   // 313 The flower shop's looks C to F.
   "Blooms": "Fleurs",
+  // 313 The flower shop's looks C to F.
+  "Menu": "Menu",
+  "Get well": "Bon rétablissement",
+  "Who are the flowers for today?": "Pour qui sont les fleurs aujourd'hui ?",
+  "Greenhouse": "Serre",
+  "Send a gift": "Offrir",
+  // 313 The flower shop's looks C to F.
+  "Arrives\ntoday": "Livré\naujourd'hui",
 };

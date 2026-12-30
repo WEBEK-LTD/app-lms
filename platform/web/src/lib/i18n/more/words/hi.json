@@ -4851,7 +4851,12 @@
   "About this bouquet": "इस गुलदस्ते के बारे में",
   "Welcome to the greenhouse": "ग्रीनहाउस में आपका स्वागत है",
   "Welcome to the atelier": "एटेलियर में आपका स्वागत है",
-  "Blooms": "फूल"
+  "Blooms": "फूल",
+  "Get well": "जल्द स्वस्थ हों",
+  "Who are the flowers for today?": "आज फूल किसके लिए हैं?",
+  "Greenhouse": "ग्रीनहाउस",
+  "Send a gift": "उपहार भेजें",
+  "Arrives\ntoday": "आज\nपहुँचेगा"
  },
  "messages": {
   "Your session has ended. Please sign in again.": "आपका सेशन खत्म हो गया है। कृपया फिर से साइन इन करें।",

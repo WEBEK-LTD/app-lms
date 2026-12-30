@@ -4851,7 +4851,12 @@
   "About this bouquet": "Sobre este ramo",
   "Welcome to the greenhouse": "Te damos la bienvenida al invernadero",
   "Welcome to the atelier": "Te damos la bienvenida al taller",
-  "Blooms": "Flores"
+  "Blooms": "Flores",
+  "Get well": "Que te mejores",
+  "Who are the flowers for today?": "¿Para quién son las flores hoy?",
+  "Greenhouse": "Invernadero",
+  "Send a gift": "Regalar",
+  "Arrives\ntoday": "Llega\nhoy"
  },
  "messages": {
   "Your session has ended. Please sign in again.": "Tu sesión ha terminado. Vuelve a iniciar sesión.",

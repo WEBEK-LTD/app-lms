@@ -19563,9 +19563,9 @@ components:
             assembly: { type: boolean, default: false }
         gift_sentence:
           type: [object, 'null']
-          description: "313 For `gift_sentence`, in a store: which part of it. `sentence`: who the flowers are for, what they say (the occasions of `GET /store/gift-messages`, when the store's orders take a card), where (the cities of `StoreConfig.shipping`) and when (`StoreConfig.delivery_date`), each answer a ribbon that opens its question; `card`: the store's own words for the occasion, writing themselves on a card; `bar`: the answers in one line, opening the shop. The answers are kept on the phone and fill in the checkout. `color` is its ink, `border_color` the ribbons' and buttons', `background` the bar's fill or the card's paper. Apps before it skip the element."
+          description: "313 For `gift_sentence`, in a store: which part of it. `sentence`: who the flowers are for, what they say (the occasions of `GET /store/gift-messages`, when the store's orders take a card), where (the cities of `StoreConfig.shipping`) and when (`StoreConfig.delivery_date`), each answer a ribbon that opens its question; `card`: the store's own words for the occasion, writing themselves on a card; `bar`: the answers in one line, opening the shop; `clock`: how long is left to order for today (`StoreConfig.delivery_date.same_day_cutoff`), nothing without one; `note`: the card small, at a bouquet's side. The answers are kept on the phone and fill in the checkout. `color` is its ink, `border_color` the ribbons' and buttons', `background` the bar's fill or the card's paper. Apps before it skip the element."
           properties:
-            part: { type: string, enum: [sentence, card, bar], default: sentence }
+            part: { type: string, enum: [sentence, card, bar, clock, note], default: sentence }
         showcase:
           type: [object, 'null']
           description: "313 For `items` of products: shown off one at a time on a stage under a big word (`stage`; the word is the element's `title`), or each a petal of a flower to turn, in the colour of its own photo (`bloom`), the open product's `card` under it. `height`: how tall the stage, how wide the flower. `petals` false: none drifting over the stage. `accent`: the word's, the petals' and the pointer's colour (`dark_accent` in dark mode). Apps before it draw the list by its `layout`."
@@ -19574,12 +19574,15 @@ components:
             style: { type: string, enum: [stage, bloom] }
             height: { type: number, minimum: 200, maximum: 640, default: 400 }
             petals: { type: boolean, default: true }
+            button: { type: [string, 'null'], enum: [cart, open, null], description: "On the open product's card: Add to cart, or an arrow opening it; missing, Add to cart under the card where the store's cards carry one." }
+            facts: { type: boolean, default: false, description: "A line over its name: how many stems the name says and the price of each (`stage`), its colour (`bloom`)." }
             accent: { type: [string, 'null'] }
             dark_accent: { type: [string, 'null'] }
         add_button:
           type: [string, 'null']
-          enum: [compact, null]
-          description: "313 For an `items` list of products whose cards carry Add to cart: a round + beside each row in place of the wide button under it. Apps before it keep the wide button."
+          enum: [compact, none, null]
+          description: "313 For an `items` list of products whose cards carry Add to cart: a round + beside each row in place of the wide button under it; `none`: no button. Apps before it keep the wide button."
+        cart_count: { type: boolean, default: false, description: "313 For `icon`: how many are in the cart in its place, once there are some." }
         cutout: { type: boolean, default: false, description: "313 For `image`: the app takes a plain white backdrop away from the photo, so what is in it stands on the element's own `background`; a photo taken anywhere else fills its frame as before." }
         category_menu:
           type: [object, 'null']

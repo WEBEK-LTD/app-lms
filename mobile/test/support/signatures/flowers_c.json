@@ -228,37 +228,10 @@
     "updated_at": "2026-11-13T18:00:00.000Z",
     "blocks": [],
     "studio": {
-     "header": {
-      "type": "logo_actions",
-      "title": "Leqaa",
-      "buttons": [
-       "search",
-       "cart"
-      ],
-      "background": "#F6F2FA",
-      "color": "#2B1633",
-      "dark_background": "#1C1122",
-      "dark_color": "#F5ECF8",
-      "font": {
-       "family": "Aref Ruqaa",
-       "size": 25,
-       "weight": 700,
-       "line_height": 1.3
-      },
-      "style": "glass",
-      "translations": {
-       "ar": {
-        "title": "لقاء"
-       },
-       "tr": {
-        "title": "Leqaa"
-       }
-      }
-     },
      "background": "#F6F2FA",
      "dark_background": "#1C1122",
      "body": {
-      "id": "sig-135",
+      "id": "sig-148",
       "type": "column",
       "padding": {
        "top": 0,
@@ -269,6 +242,149 @@
       "children": [
        {
         "id": "sig-1",
+        "type": "row",
+        "name": "Leqaa",
+        "height": 52,
+        "cross": "center",
+        "gap": 2,
+        "padding": {
+         "top": 2,
+         "end": 10,
+         "bottom": 0,
+         "start": 20
+        },
+        "children": [
+         {
+          "id": "sig-2",
+          "type": "text",
+          "text": "Leqaa",
+          "font": {
+           "family": "Aref Ruqaa",
+           "size": 27,
+           "weight": 700,
+           "line_height": 1.3
+          },
+          "color": "#B8401F",
+          "dark_color": "#FFA37D",
+          "max_lines": 1,
+          "translations": {
+           "ar": {
+            "text": "لقاء"
+           },
+           "tr": {
+            "text": "Leqaa"
+           }
+          }
+         },
+         {
+          "id": "sig-3",
+          "type": "image",
+          "image_url": "http://localhost:3000/flower-photos/looks/satin-bow.png",
+          "fit": "contain",
+          "width": 38,
+          "height": 35
+         },
+         {
+          "id": "sig-4",
+          "type": "row",
+          "width": "fill",
+          "height": 1,
+          "children": []
+         },
+         {
+          "id": "sig-5",
+          "type": "row",
+          "width": 44,
+          "height": 44,
+          "align": "center",
+          "cross": "center",
+          "action": {
+           "type": "screen",
+           "screen": "search"
+          },
+          "children": [
+           {
+            "id": "sig-6",
+            "type": "icon",
+            "icon": "search",
+            "icon_size": 24,
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8"
+           }
+          ]
+         },
+         {
+          "id": "sig-7",
+          "type": "row",
+          "width": 44,
+          "height": 44,
+          "align": "center",
+          "cross": "center",
+          "action": {
+           "type": "screen",
+           "screen": "cart"
+          },
+          "children": [
+           {
+            "id": "sig-8",
+            "type": "icon",
+            "icon": "shopping_bag",
+            "icon_size": 24,
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8",
+            "cart_count": true
+           }
+          ]
+         },
+         {
+          "id": "sig-9",
+          "type": "row",
+          "name": "Menu",
+          "width": 44,
+          "height": 44,
+          "align": "center",
+          "cross": "center",
+          "action": {
+           "type": "screen",
+           "screen": "account"
+          },
+          "children": [
+           {
+            "id": "sig-10",
+            "type": "icon",
+            "icon": "menu",
+            "icon_size": 24,
+            "color": "#2B1633",
+            "dark_color": "#F5ECF8"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sig-11",
+        "type": "gift_sentence",
+        "name": "Send today",
+        "gift_sentence": {
+         "part": "clock"
+        },
+        "font": {
+         "size": 13
+        },
+        "color": "#6B5776",
+        "dark_color": "#C3B0CC",
+        "border_color": "#B8401F",
+        "dark_border_color": "#FFA37D",
+        "border_width": 1,
+        "margin": {
+         "top": 2,
+         "end": 20,
+         "bottom": 0,
+         "start": 20
+        }
+       },
+       {
+        "id": "sig-12",
         "type": "gift_sentence",
         "name": "Who are the flowers for?",
         "gift_sentence": {
@@ -276,13 +392,13 @@
         },
         "font": {
          "family": "Aref Ruqaa",
-         "size": 34,
+         "size": 36,
          "weight": 700,
          "line_height": 1.3
         },
         "color": "#2B1633",
         "dark_color": "#F5ECF8",
-        "border_color": "#C9472A",
+        "border_color": "#D9552F",
         "dark_border_color": "#FF9466",
         "border_width": 1,
         "margin": {
@@ -293,130 +409,182 @@
         }
        },
        {
-        "id": "sig-2",
-        "type": "items",
+        "id": "sig-13",
+        "type": "stack",
         "name": "Loved most",
-        "source": "products",
-        "layout": "list",
+        "height": 372,
         "margin": {
          "top": 20,
-         "end": 30,
+         "end": 0,
          "bottom": 0,
-         "start": 30
+         "start": 0
         },
-        "query": {
-         "limit": 1,
-         "category_id": null,
-         "featured": false,
-         "sort": "popular",
-         "ids": []
-        },
-        "card": {
-         "id": "sig-3",
-         "type": "stack",
-         "height": 350,
-         "children": [
-          {
-           "id": "sig-4",
-           "type": "image",
-           "bind": "image",
-           "width": "fill",
-           "height": 326,
-           "fit": "cover",
-           "cutout": true,
-           "corners": {
-            "top_start": 26,
-            "top_end": 170,
-            "bottom_end": 26,
-            "bottom_start": 170
-           },
-           "background": "#F7DDE6",
-           "dark_background": "#45283B"
+        "children": [
+         {
+          "id": "sig-14",
+          "type": "items",
+          "name": "Loved most",
+          "source": "products",
+          "layout": "list",
+          "add_button": "none",
+          "width": "fill",
+          "query": {
+           "limit": 1,
+           "category_id": null,
+           "featured": false,
+           "sort": "popular",
+           "ids": []
           },
-          {
-           "id": "sig-5",
-           "type": "image",
-           "image_url": "http://localhost:3000/flower-photos/satin-bow.png",
-           "fit": "contain",
-           "width": 150,
-           "height": 138,
-           "place": {
-            "x": 27,
-            "y": 56
-           }
-          },
-          {
-           "id": "sig-6",
-           "type": "column",
-           "gap": 2,
-           "radius": 16,
-           "background": "#FFFFFF",
-           "dark_background": "#2A1B32",
-           "shadow": "soft",
-           "padding": {
-            "top": 11,
-            "end": 16,
-            "bottom": 11,
-            "start": 16
-           },
-           "place": {
-            "x": 44,
-            "y": 78
-           },
-           "width": 178,
+          "card": {
+           "id": "sig-15",
+           "type": "stack",
+           "height": 372,
            "children": [
             {
-             "id": "sig-7",
-             "type": "text",
-             "bind": "title",
-             "max_lines": 1,
-             "color": "#2B1633",
-             "dark_color": "#F5ECF8",
-             "font": {
-              "size": 14.5,
-              "weight": 700,
-              "line_height": 1.35
+             "id": "sig-16",
+             "type": "image",
+             "bind": "image",
+             "width": "fill",
+             "height": 324,
+             "fit": "cover",
+             "cutout": true,
+             "margin": {
+              "top": 0,
+              "end": 45,
+              "bottom": 0,
+              "start": 45
+             },
+             "corners": {
+              "top_start": 170,
+              "top_end": 26,
+              "bottom_end": 170,
+              "bottom_start": 26
+             },
+             "background": "#F7DDE6",
+             "dark_background": "#45283B"
+            },
+            {
+             "id": "sig-17",
+             "type": "image",
+             "image_url": "http://localhost:3000/flower-photos/looks/satin-bow.png",
+             "fit": "contain",
+             "width": 166,
+             "height": 153,
+             "place": {
+              "x": 50,
+              "y": 88
              }
             },
             {
-             "id": "sig-8",
-             "type": "row",
-             "gap": 8,
-             "cross": "center",
-             "align": "start",
+             "id": "sig-18",
+             "type": "column",
+             "gap": 1,
+             "radius": 16,
+             "background": "#FFFFFF",
+             "dark_background": "#2A1B32",
+             "shadow": "soft",
+             "padding": {
+              "top": 10,
+              "end": 14,
+              "bottom": 10,
+              "start": 14
+             },
+             "margin": {
+              "top": 0,
+              "end": 14,
+              "bottom": 0,
+              "start": 0
+             },
+             "place": {
+              "x": 100,
+              "y": 92
+             },
+             "width": 136,
              "children": [
               {
-               "id": "sig-9",
+               "id": "sig-19",
                "type": "text",
-               "bind": "price",
+               "bind": "title",
                "max_lines": 1,
-               "color": "#B8401F",
-               "dark_color": "#FFA37D",
+               "color": "#2B1633",
+               "dark_color": "#F5ECF8",
                "font": {
-                "size": 13.5,
-                "weight": 700
+                "size": 14,
+                "weight": 700,
+                "line_height": 1.4
                }
               },
               {
-               "id": "sig-10",
-               "type": "text",
-               "bind": "was_price",
-               "max_lines": 1,
-               "color": "#6B5776",
-               "dark_color": "#C3B0CC",
-               "font": {
-                "size": 12
-               }
+               "id": "sig-20",
+               "type": "row",
+               "gap": 8,
+               "cross": "center",
+               "align": "start",
+               "children": [
+                {
+                 "id": "sig-21",
+                 "type": "text",
+                 "bind": "price",
+                 "max_lines": 1,
+                 "color": "#B8401F",
+                 "dark_color": "#FFA37D",
+                 "font": {
+                  "size": 12.5,
+                  "weight": 700
+                 }
+                },
+                {
+                 "id": "sig-22",
+                 "type": "text",
+                 "bind": "was_price",
+                 "max_lines": 1,
+                 "color": "#6B5776",
+                 "dark_color": "#C3B0CC",
+                 "font": {
+                  "size": 11
+                 }
+                }
+               ]
               }
              ]
             }
            ]
           }
-         ]
-        }
+         },
+         {
+          "id": "sig-23",
+          "type": "gift_sentence",
+          "name": "Who are the flowers for?",
+          "gift_sentence": {
+           "part": "note"
+          },
+          "font": {
+           "family": "Aref Ruqaa",
+           "size": 18,
+           "weight": 400,
+           "line_height": 1.3
+          },
+          "color": "#2B1633",
+          "dark_color": "#F5ECF8",
+          "background": "#FFFEFB",
+          "dark_background": "#2A1B32",
+          "width": 146,
+          "rotation": 4,
+          "margin": {
+           "top": 0,
+           "end": 0,
+           "bottom": 0,
+           "start": 14
+          },
+          "place": {
+           "x": 0,
+           "y": 86
+          }
+         }
+        ]
        },
        {
-        "id": "sig-11",
+        "id": "sig-24",
         "type": "row",
         "name": "Ready to be sent",
         "cross": "end",
@@ -429,13 +597,13 @@
         },
         "children": [
          {
-          "id": "sig-12",
+          "id": "sig-25",
           "type": "column",
           "width": "fill",
           "gap": 4,
           "children": [
            {
-            "id": "sig-13",
+            "id": "sig-26",
             "type": "text",
             "text": "Ready to be sent",
             "font": {
@@ -459,7 +627,7 @@
           ]
          },
          {
-          "id": "sig-14",
+          "id": "sig-27",
           "type": "text",
           "text": "Shop all",
           "font": {
@@ -490,7 +658,7 @@
         ]
        },
        {
-        "id": "sig-15",
+        "id": "sig-28",
         "type": "items",
         "name": "Ready to be sent",
         "source": "products",
@@ -510,19 +678,19 @@
          "ids": []
         },
         "card": {
-         "id": "sig-16",
+         "id": "sig-29",
          "type": "column",
          "width": 164,
          "gap": 8,
          "children": [
           {
-           "id": "sig-17",
+           "id": "sig-30",
            "type": "stack",
            "width": 164,
            "height": 190,
            "children": [
             {
-             "id": "sig-18",
+             "id": "sig-31",
              "type": "image",
              "bind": "image",
              "width": 164,
@@ -539,7 +707,7 @@
              "dark_background": "#3A2643"
             },
             {
-             "id": "sig-19",
+             "id": "sig-32",
              "type": "text",
              "bind": "sale",
              "font": {
@@ -565,7 +733,7 @@
            ]
           },
           {
-           "id": "sig-20",
+           "id": "sig-33",
            "type": "text",
            "bind": "title",
            "max_lines": 2,
@@ -578,14 +746,14 @@
            }
           },
           {
-           "id": "sig-21",
+           "id": "sig-34",
            "type": "row",
            "gap": 8,
            "cross": "center",
            "align": "start",
            "children": [
             {
-             "id": "sig-22",
+             "id": "sig-35",
              "type": "text",
              "bind": "price",
              "max_lines": 1,
@@ -597,7 +765,7 @@
              }
             },
             {
-             "id": "sig-23",
+             "id": "sig-36",
              "type": "text",
              "bind": "was_price",
              "max_lines": 1,
@@ -613,7 +781,7 @@
         }
        },
        {
-        "id": "sig-24",
+        "id": "sig-37",
         "type": "row",
         "name": "Or start with what you want to say",
         "cross": "end",
@@ -626,13 +794,13 @@
         },
         "children": [
          {
-          "id": "sig-25",
+          "id": "sig-38",
           "type": "column",
           "width": "fill",
           "gap": 4,
           "children": [
            {
-            "id": "sig-26",
+            "id": "sig-39",
             "type": "text",
             "text": "Or start with what you want to say",
             "font": {
@@ -658,7 +826,7 @@
         ]
        },
        {
-        "id": "sig-27",
+        "id": "sig-40",
         "type": "column",
         "name": "Every occasion",
         "padding": {
@@ -669,7 +837,7 @@
         },
         "children": [
          {
-          "id": "sig-28",
+          "id": "sig-41",
           "type": "row",
           "name": "Love",
           "cross": "center",
@@ -686,7 +854,7 @@
           },
           "children": [
            {
-            "id": "sig-29",
+            "id": "sig-42",
             "type": "text",
             "text": "Love",
             "font": {
@@ -708,7 +876,7 @@
             }
            },
            {
-            "id": "sig-30",
+            "id": "sig-43",
             "type": "icon",
             "icon": "arrow_forward",
             "icon_size": 21,
@@ -719,14 +887,14 @@
           ]
          },
          {
-          "id": "sig-31",
+          "id": "sig-44",
           "type": "divider",
           "height": 1,
           "background": "#E4DAEC",
           "dark_background": "#43304D"
          },
          {
-          "id": "sig-32",
+          "id": "sig-45",
           "type": "row",
           "name": "Birthday",
           "cross": "center",
@@ -743,7 +911,7 @@
           },
           "children": [
            {
-            "id": "sig-33",
+            "id": "sig-46",
             "type": "text",
             "text": "Birthday",
             "font": {
@@ -765,7 +933,7 @@
             }
            },
            {
-            "id": "sig-34",
+            "id": "sig-47",
             "type": "icon",
             "icon": "arrow_forward",
             "icon_size": 21,
@@ -776,14 +944,14 @@
           ]
          },
          {
-          "id": "sig-35",
+          "id": "sig-48",
           "type": "divider",
           "height": 1,
           "background": "#E4DAEC",
           "dark_background": "#43304D"
          },
          {
-          "id": "sig-36",
+          "id": "sig-49",
           "type": "row",
           "name": "New baby",
           "cross": "center",
@@ -800,7 +968,7 @@
           },
           "children": [
            {
-            "id": "sig-37",
+            "id": "sig-50",
             "type": "text",
             "text": "New baby",
             "font": {
@@ -822,7 +990,7 @@
             }
            },
            {
-            "id": "sig-38",
+            "id": "sig-51",
             "type": "icon",
             "icon": "arrow_forward",
             "icon_size": 21,
@@ -833,14 +1001,14 @@
           ]
          },
          {
-          "id": "sig-39",
+          "id": "sig-52",
           "type": "divider",
           "height": 1,
           "background": "#E4DAEC",
           "dark_background": "#43304D"
          },
          {
-          "id": "sig-40",
+          "id": "sig-53",
           "type": "row",
           "name": "Sympathy",
           "cross": "center",
@@ -857,7 +1025,7 @@
           },
           "children": [
            {
-            "id": "sig-41",
+            "id": "sig-54",
             "type": "text",
             "text": "Sympathy",
             "font": {
@@ -879,7 +1047,7 @@
             }
            },
            {
-            "id": "sig-42",
+            "id": "sig-55",
             "type": "icon",
             "icon": "arrow_forward",
             "icon_size": 21,
@@ -890,14 +1058,14 @@
           ]
          },
          {
-          "id": "sig-43",
+          "id": "sig-56",
           "type": "divider",
           "height": 1,
           "background": "#E4DAEC",
           "dark_background": "#43304D"
          },
          {
-          "id": "sig-44",
+          "id": "sig-57",
           "type": "row",
           "name": "Congratulations",
           "cross": "center",
@@ -914,7 +1082,7 @@
           },
           "children": [
            {
-            "id": "sig-45",
+            "id": "sig-58",
             "type": "text",
             "text": "Congratulations",
             "font": {
@@ -936,7 +1104,7 @@
             }
            },
            {
-            "id": "sig-46",
+            "id": "sig-59",
             "type": "icon",
             "icon": "arrow_forward",
             "icon_size": 21,
@@ -947,7 +1115,7 @@
           ]
          },
          {
-          "id": "sig-47",
+          "id": "sig-60",
           "type": "divider",
           "height": 1,
           "background": "#E4DAEC",
@@ -956,7 +1124,7 @@
         ]
        },
        {
-        "id": "sig-48",
+        "id": "sig-61",
         "type": "row",
         "name": "The card writes itself",
         "cross": "end",
@@ -969,13 +1137,13 @@
         },
         "children": [
          {
-          "id": "sig-49",
+          "id": "sig-62",
           "type": "column",
           "width": "fill",
           "gap": 4,
           "children": [
            {
-            "id": "sig-50",
+            "id": "sig-63",
             "type": "text",
             "text": "The card writes itself",
             "font": {
@@ -997,7 +1165,7 @@
             }
            },
            {
-            "id": "sig-51",
+            "id": "sig-64",
             "type": "text",
             "text": "Choose the occasion and the words, and it goes with the flowers.",
             "font": {
@@ -1021,7 +1189,7 @@
         ]
        },
        {
-        "id": "sig-52",
+        "id": "sig-65",
         "type": "gift_sentence",
         "name": "The card writes itself",
         "gift_sentence": {
@@ -1048,7 +1216,7 @@
         }
        },
        {
-        "id": "sig-53",
+        "id": "sig-66",
         "type": "row",
         "name": "Choose by what's inside",
         "cross": "end",
@@ -1061,13 +1229,13 @@
         },
         "children": [
          {
-          "id": "sig-54",
+          "id": "sig-67",
           "type": "column",
           "width": "fill",
           "gap": 4,
           "children": [
            {
-            "id": "sig-55",
+            "id": "sig-68",
             "type": "text",
             "text": "Choose by what's inside",
             "font": {
@@ -1093,12 +1261,12 @@
         ]
        },
        {
-        "id": "sig-56",
+        "id": "sig-69",
         "type": "column",
         "name": "Collections",
         "children": [
          {
-          "id": "sig-57",
+          "id": "sig-70",
           "type": "row",
           "height": 13,
           "width": "fill",
@@ -1107,7 +1275,7 @@
           "children": []
          },
          {
-          "id": "sig-58",
+          "id": "sig-71",
           "type": "row",
           "scroll": true,
           "gap": 14,
@@ -1120,7 +1288,7 @@
           },
           "children": [
            {
-            "id": "sig-59",
+            "id": "sig-72",
             "type": "column",
             "name": "Roses",
             "width": 132,
@@ -1131,7 +1299,7 @@
             },
             "children": [
              {
-              "id": "sig-60",
+              "id": "sig-73",
               "type": "row",
               "width": 2,
               "height": 18,
@@ -1140,7 +1308,7 @@
               "children": []
              },
              {
-              "id": "sig-61",
+              "id": "sig-74",
               "type": "column",
               "width": 132,
               "gap": 9,
@@ -1163,7 +1331,7 @@
               "rotation": -1.5,
               "children": [
                {
-                "id": "sig-62",
+                "id": "sig-75",
                 "type": "row",
                 "width": 11,
                 "height": 11,
@@ -1176,7 +1344,7 @@
                 "children": []
                },
                {
-                "id": "sig-63",
+                "id": "sig-76",
                 "type": "image",
                 "image_url": "http://localhost:3000/flower-photos/red-rose.jpg",
                 "fit": "cover",
@@ -1185,7 +1353,7 @@
                 "radius": 10
                },
                {
-                "id": "sig-64",
+                "id": "sig-77",
                 "type": "text",
                 "text": "Roses",
                 "font": {
@@ -1212,7 +1380,7 @@
             ]
            },
            {
-            "id": "sig-65",
+            "id": "sig-78",
             "type": "column",
             "name": "Signature bouquets",
             "width": 132,
@@ -1223,7 +1391,7 @@
             },
             "children": [
              {
-              "id": "sig-66",
+              "id": "sig-79",
               "type": "row",
               "width": 2,
               "height": 34,
@@ -1232,7 +1400,7 @@
               "children": []
              },
              {
-              "id": "sig-67",
+              "id": "sig-80",
               "type": "column",
               "width": 132,
               "gap": 9,
@@ -1255,7 +1423,7 @@
               "rotation": 1,
               "children": [
                {
-                "id": "sig-68",
+                "id": "sig-81",
                 "type": "row",
                 "width": 11,
                 "height": 11,
@@ -1268,7 +1436,7 @@
                 "children": []
                },
                {
-                "id": "sig-69",
+                "id": "sig-82",
                 "type": "image",
                 "image_url": "http://localhost:3000/flower-photos/blush-bouquet.jpg",
                 "fit": "cover",
@@ -1277,7 +1445,7 @@
                 "radius": 10
                },
                {
-                "id": "sig-70",
+                "id": "sig-83",
                 "type": "text",
                 "text": "Signature bouquets",
                 "font": {
@@ -1304,7 +1472,7 @@
             ]
            },
            {
-            "id": "sig-71",
+            "id": "sig-84",
             "type": "column",
             "name": "In season",
             "width": 132,
@@ -1315,7 +1483,7 @@
             },
             "children": [
              {
-              "id": "sig-72",
+              "id": "sig-85",
               "type": "row",
               "width": 2,
               "height": 24,
@@ -1324,7 +1492,7 @@
               "children": []
              },
              {
-              "id": "sig-73",
+              "id": "sig-86",
               "type": "column",
               "width": 132,
               "gap": 9,
@@ -1347,7 +1515,7 @@
               "rotation": -0.5,
               "children": [
                {
-                "id": "sig-74",
+                "id": "sig-87",
                 "type": "row",
                 "width": 11,
                 "height": 11,
@@ -1360,7 +1528,7 @@
                 "children": []
                },
                {
-                "id": "sig-75",
+                "id": "sig-88",
                 "type": "image",
                 "image_url": "http://localhost:3000/flower-photos/ranunculus.jpg",
                 "fit": "cover",
@@ -1369,7 +1537,7 @@
                 "radius": 10
                },
                {
-                "id": "sig-76",
+                "id": "sig-89",
                 "type": "text",
                 "text": "In season",
                 "font": {
@@ -1396,7 +1564,7 @@
             ]
            },
            {
-            "id": "sig-77",
+            "id": "sig-90",
             "type": "column",
             "name": "Gift sets",
             "width": 132,
@@ -1407,7 +1575,7 @@
             },
             "children": [
              {
-              "id": "sig-78",
+              "id": "sig-91",
               "type": "row",
               "width": 2,
               "height": 40,
@@ -1416,7 +1584,7 @@
               "children": []
              },
              {
-              "id": "sig-79",
+              "id": "sig-92",
               "type": "column",
               "width": 132,
               "gap": 9,
@@ -1439,7 +1607,7 @@
               "rotation": 1.5,
               "children": [
                {
-                "id": "sig-80",
+                "id": "sig-93",
                 "type": "row",
                 "width": 11,
                 "height": 11,
@@ -1452,7 +1620,7 @@
                 "children": []
                },
                {
-                "id": "sig-81",
+                "id": "sig-94",
                 "type": "image",
                 "image_url": "http://localhost:3000/flower-photos/garden-jug.jpg",
                 "fit": "cover",
@@ -1461,7 +1629,7 @@
                 "radius": 10
                },
                {
-                "id": "sig-82",
+                "id": "sig-95",
                 "type": "text",
                 "text": "Gift sets",
                 "font": {
@@ -1488,7 +1656,7 @@
             ]
            },
            {
-            "id": "sig-83",
+            "id": "sig-96",
             "type": "column",
             "name": "Plants",
             "width": 132,
@@ -1499,7 +1667,7 @@
             },
             "children": [
              {
-              "id": "sig-84",
+              "id": "sig-97",
               "type": "row",
               "width": 2,
               "height": 20,
@@ -1508,7 +1676,7 @@
               "children": []
              },
              {
-              "id": "sig-85",
+              "id": "sig-98",
               "type": "column",
               "width": 132,
               "gap": 9,
@@ -1531,7 +1699,7 @@
               "rotation": -1,
               "children": [
                {
-                "id": "sig-86",
+                "id": "sig-99",
                 "type": "row",
                 "width": 11,
                 "height": 11,
@@ -1544,7 +1712,7 @@
                 "children": []
                },
                {
-                "id": "sig-87",
+                "id": "sig-100",
                 "type": "image",
                 "image_url": "http://localhost:3000/flower-photos/orchid.jpg",
                 "fit": "cover",
@@ -1553,7 +1721,7 @@
                 "radius": 10
                },
                {
-                "id": "sig-88",
+                "id": "sig-101",
                 "type": "text",
                 "text": "Plants",
                 "font": {
@@ -1584,7 +1752,7 @@
         ]
        },
        {
-        "id": "sig-89",
+        "id": "sig-102",
         "type": "flash_sale",
         "name": "Flash sale",
         "text": "Fresh picks at sale prices",
@@ -1612,7 +1780,7 @@
         }
        },
        {
-        "id": "sig-90",
+        "id": "sig-103",
         "type": "coupon",
         "name": "A code for your first bouquet",
         "code": "WELCOME",
@@ -1630,7 +1798,7 @@
         }
        },
        {
-        "id": "sig-91",
+        "id": "sig-104",
         "type": "row",
         "name": "The most sent",
         "cross": "end",
@@ -1643,13 +1811,13 @@
         },
         "children": [
          {
-          "id": "sig-92",
+          "id": "sig-105",
           "type": "column",
           "width": "fill",
           "gap": 4,
           "children": [
            {
-            "id": "sig-93",
+            "id": "sig-106",
             "type": "text",
             "text": "The most sent",
             "font": {
@@ -1673,7 +1841,7 @@
           ]
          },
          {
-          "id": "sig-94",
+          "id": "sig-107",
           "type": "text",
           "text": "Shop all",
           "font": {
@@ -1704,7 +1872,7 @@
         ]
        },
        {
-        "id": "sig-95",
+        "id": "sig-108",
         "type": "items",
         "name": "The most sent",
         "source": "products",
@@ -1725,11 +1893,11 @@
          "ids": []
         },
         "card": {
-         "id": "sig-96",
+         "id": "sig-109",
          "type": "column",
          "children": [
           {
-           "id": "sig-97",
+           "id": "sig-110",
            "type": "row",
            "gap": 14,
            "cross": "center",
@@ -1741,7 +1909,7 @@
            },
            "children": [
             {
-             "id": "sig-98",
+             "id": "sig-111",
              "type": "image",
              "bind": "image",
              "width": 58,
@@ -1753,7 +1921,7 @@
              "dark_background": "#3A2643"
             },
             {
-             "id": "sig-99",
+             "id": "sig-112",
              "type": "text",
              "bind": "title",
              "max_lines": 2,
@@ -1767,7 +1935,7 @@
              "width": "fill"
             },
             {
-             "id": "sig-100",
+             "id": "sig-113",
              "type": "text",
              "bind": "price",
              "max_lines": 1,
@@ -1781,7 +1949,7 @@
            ]
           },
           {
-           "id": "sig-101",
+           "id": "sig-114",
            "type": "divider",
            "height": 1,
            "background": "#E4DAEC",
@@ -1791,7 +1959,7 @@
         }
        },
        {
-        "id": "sig-102",
+        "id": "sig-115",
         "type": "column",
         "name": "Build your bouquet",
         "gap": 14,
@@ -1817,12 +1985,12 @@
         },
         "children": [
          {
-          "id": "sig-103",
+          "id": "sig-116",
           "type": "column",
           "gap": 4,
           "children": [
            {
-            "id": "sig-104",
+            "id": "sig-117",
             "type": "text",
             "text": "Build your bouquet",
             "font": {
@@ -1843,7 +2011,7 @@
             }
            },
            {
-            "id": "sig-105",
+            "id": "sig-118",
             "type": "text",
             "text": "Choose the flowers, the wrap and the card.",
             "font": {
@@ -1864,19 +2032,19 @@
           ]
          },
          {
-          "id": "sig-106",
+          "id": "sig-119",
           "type": "row",
           "gap": 8,
           "children": [
            {
-            "id": "sig-107",
+            "id": "sig-120",
             "type": "column",
             "width": "fill",
             "gap": 7,
             "cross": "center",
             "children": [
              {
-              "id": "sig-108",
+              "id": "sig-121",
               "type": "icon",
               "icon": "local_florist",
               "icon_size": 22,
@@ -1893,7 +2061,7 @@
               }
              },
              {
-              "id": "sig-109",
+              "id": "sig-122",
               "type": "text",
               "text": "Flowers",
               "font": {
@@ -1915,14 +2083,14 @@
             ]
            },
            {
-            "id": "sig-110",
+            "id": "sig-123",
             "type": "column",
             "width": "fill",
             "gap": 7,
             "cross": "center",
             "children": [
              {
-              "id": "sig-111",
+              "id": "sig-124",
               "type": "icon",
               "icon": "redeem",
               "icon_size": 22,
@@ -1939,7 +2107,7 @@
               }
              },
              {
-              "id": "sig-112",
+              "id": "sig-125",
               "type": "text",
               "text": "Wrap",
               "font": {
@@ -1961,14 +2129,14 @@
             ]
            },
            {
-            "id": "sig-113",
+            "id": "sig-126",
             "type": "column",
             "width": "fill",
             "gap": 7,
             "cross": "center",
             "children": [
              {
-              "id": "sig-114",
+              "id": "sig-127",
               "type": "icon",
               "icon": "edit_note",
               "icon_size": 22,
@@ -1985,7 +2153,7 @@
               }
              },
              {
-              "id": "sig-115",
+              "id": "sig-128",
               "type": "text",
               "text": "Card",
               "font": {
@@ -2009,7 +2177,7 @@
           ]
          },
          {
-          "id": "sig-116",
+          "id": "sig-129",
           "type": "button",
           "name": "Start",
           "text": "Start",
@@ -2053,7 +2221,7 @@
         ]
        },
        {
-        "id": "sig-117",
+        "id": "sig-130",
         "type": "row",
         "name": "All the flowers",
         "cross": "end",
@@ -2066,13 +2234,13 @@
         },
         "children": [
          {
-          "id": "sig-118",
+          "id": "sig-131",
           "type": "column",
           "width": "fill",
           "gap": 4,
           "children": [
            {
-            "id": "sig-119",
+            "id": "sig-132",
             "type": "text",
             "text": "All the flowers",
             "font": {
@@ -2096,7 +2264,7 @@
           ]
          },
          {
-          "id": "sig-120",
+          "id": "sig-133",
           "type": "text",
           "text": "Shop all",
           "font": {
@@ -2127,7 +2295,7 @@
         ]
        },
        {
-        "id": "sig-121",
+        "id": "sig-134",
         "type": "items",
         "name": "All the flowers",
         "source": "products",
@@ -2148,18 +2316,18 @@
          "ids": []
         },
         "card": {
-         "id": "sig-122",
+         "id": "sig-135",
          "type": "column",
          "gap": 8,
          "children": [
           {
-           "id": "sig-123",
+           "id": "sig-136",
            "type": "stack",
            "width": "fill",
            "height": 190,
            "children": [
             {
-             "id": "sig-124",
+             "id": "sig-137",
              "type": "image",
              "bind": "image",
              "width": "fill",
@@ -2176,7 +2344,7 @@
              "dark_background": "#3A2643"
             },
             {
-             "id": "sig-125",
+             "id": "sig-138",
              "type": "text",
              "bind": "sale",
              "font": {
@@ -2202,7 +2370,7 @@
            ]
           },
           {
-           "id": "sig-126",
+           "id": "sig-139",
            "type": "text",
            "bind": "title",
            "max_lines": 2,
@@ -2215,14 +2383,14 @@
            }
           },
           {
-           "id": "sig-127",
+           "id": "sig-140",
            "type": "row",
            "gap": 8,
            "cross": "center",
            "align": "start",
            "children": [
             {
-             "id": "sig-128",
+             "id": "sig-141",
              "type": "text",
              "bind": "price",
              "max_lines": 1,
@@ -2234,7 +2402,7 @@
              }
             },
             {
-             "id": "sig-129",
+             "id": "sig-142",
              "type": "text",
              "bind": "was_price",
              "max_lines": 1,
@@ -2250,7 +2418,7 @@
         }
        },
        {
-        "id": "sig-130",
+        "id": "sig-143",
         "type": "row",
         "name": "Kind words",
         "cross": "end",
@@ -2263,13 +2431,13 @@
         },
         "children": [
          {
-          "id": "sig-131",
+          "id": "sig-144",
           "type": "column",
           "width": "fill",
           "gap": 4,
           "children": [
            {
-            "id": "sig-132",
+            "id": "sig-145",
             "type": "text",
             "text": "Kind words",
             "font": {
@@ -2295,7 +2463,7 @@
         ]
        },
        {
-        "id": "sig-133",
+        "id": "sig-146",
         "type": "testimonials",
         "name": "Kind words",
         "testimonials": {
@@ -2351,7 +2519,7 @@
         ]
        },
        {
-        "id": "sig-134",
+        "id": "sig-147",
         "type": "gift_sentence",
         "name": "Who are the flowers for?",
         "gift_sentence": {
@@ -2365,13 +2533,14 @@
         "border_width": 1,
         "margin": {
          "top": 4,
-         "end": 14,
-         "bottom": 8,
-         "start": 14
+         "end": 16,
+         "bottom": 10,
+         "start": 16
         }
        }
       ]
-     }
+     },
+     "show_tabs": false
     }
    },
    {
@@ -2387,11 +2556,11 @@
     },
     "studio": {
      "body": {
-      "id": "sig-148",
+      "id": "sig-161",
       "type": "column",
       "children": [
        {
-        "id": "sig-149",
+        "id": "sig-162",
         "type": "row",
         "name": "Find the right flowers",
         "cross": "end",
@@ -2404,13 +2573,13 @@
         },
         "children": [
          {
-          "id": "sig-150",
+          "id": "sig-163",
           "type": "column",
           "width": "fill",
           "gap": 4,
           "children": [
            {
-            "id": "sig-151",
+            "id": "sig-164",
             "type": "text",
             "text": "Find the right flowers",
             "font": {
@@ -2432,7 +2601,7 @@
             }
            },
            {
-            "id": "sig-152",
+            "id": "sig-165",
             "type": "text",
             "text": "By occasion, by colour, by collection.",
             "font": {
@@ -2456,7 +2625,7 @@
         ]
        },
        {
-        "id": "sig-153",
+        "id": "sig-166",
         "type": "row",
         "name": "Every occasion",
         "scroll": true,
@@ -2470,7 +2639,7 @@
         },
         "children": [
          {
-          "id": "sig-154",
+          "id": "sig-167",
           "type": "column",
           "name": "Love",
           "width": 78,
@@ -2482,7 +2651,7 @@
           },
           "children": [
            {
-            "id": "sig-155",
+            "id": "sig-168",
             "type": "image",
             "image_url": "http://localhost:3000/flower-photos/blush-bouquet.jpg",
             "fit": "cover",
@@ -2496,7 +2665,7 @@
             }
            },
            {
-            "id": "sig-156",
+            "id": "sig-169",
             "type": "text",
             "text": "Love",
             "font": {
@@ -2519,7 +2688,7 @@
           ]
          },
          {
-          "id": "sig-157",
+          "id": "sig-170",
           "type": "column",
           "name": "Birthday",
           "width": 78,
@@ -2531,7 +2700,7 @@
           },
           "children": [
            {
-            "id": "sig-158",
+            "id": "sig-171",
             "type": "image",
             "image_url": "http://localhost:3000/flower-photos/tulips.jpg",
             "fit": "cover",
@@ -2545,7 +2714,7 @@
             }
            },
            {
-            "id": "sig-159",
+            "id": "sig-172",
             "type": "text",
             "text": "Birthday",
             "font": {
@@ -2568,7 +2737,7 @@
           ]
          },
          {
-          "id": "sig-160",
+          "id": "sig-173",
           "type": "column",
           "name": "New baby",
           "width": 78,
@@ -2580,7 +2749,7 @@
           },
           "children": [
            {
-            "id": "sig-161",
+            "id": "sig-174",
             "type": "image",
             "image_url": "http://localhost:3000/flower-photos/sunshine.jpg",
             "fit": "cover",
@@ -2594,7 +2763,7 @@
             }
            },
            {
-            "id": "sig-162",
+            "id": "sig-175",
             "type": "text",
             "text": "New baby",
             "font": {
@@ -2617,7 +2786,7 @@
           ]
          },
          {
-          "id": "sig-163",
+          "id": "sig-176",
           "type": "column",
           "name": "Sympathy",
           "width": 78,
@@ -2629,7 +2798,7 @@
           },
           "children": [
            {
-            "id": "sig-164",
+            "id": "sig-177",
             "type": "image",
             "image_url": "http://localhost:3000/flower-photos/white-lilies.jpg",
             "fit": "cover",
@@ -2643,7 +2812,7 @@
             }
            },
            {
-            "id": "sig-165",
+            "id": "sig-178",
             "type": "text",
             "text": "Sympathy",
             "font": {
@@ -2666,7 +2835,7 @@
           ]
          },
          {
-          "id": "sig-166",
+          "id": "sig-179",
           "type": "column",
           "name": "Congratulations",
           "width": 78,
@@ -2678,7 +2847,7 @@
           },
           "children": [
            {
-            "id": "sig-167",
+            "id": "sig-180",
             "type": "image",
             "image_url": "http://localhost:3000/flower-photos/ranunculus.jpg",
             "fit": "cover",
@@ -2692,7 +2861,7 @@
             }
            },
            {
-            "id": "sig-168",
+            "id": "sig-181",
             "type": "text",
             "text": "Congratulations",
             "font": {
@@ -2765,11 +2934,11 @@
     },
     "studio": {
      "body": {
-      "id": "sig-169",
+      "id": "sig-182",
       "type": "column",
       "children": [
        {
-        "id": "sig-170",
+        "id": "sig-183",
         "type": "row",
         "name": "Pick the delivery day and write the card below, then pay.",
         "gap": 12,
@@ -2791,7 +2960,7 @@
         "dark_background": "#2A1B32",
         "children": [
          {
-          "id": "sig-171",
+          "id": "sig-184",
           "type": "icon",
           "icon": "redeem",
           "icon_size": 22,
@@ -2808,7 +2977,7 @@
           }
          },
          {
-          "id": "sig-172",
+          "id": "sig-185",
           "type": "text",
           "text": "Pick the delivery day and write the card below, then pay.",
           "font": {
@@ -2832,7 +3001,7 @@
         ]
        },
        {
-        "id": "sig-173",
+        "id": "sig-186",
         "type": "coupon",
         "name": "A code for your first bouquet",
         "code": "WELCOME",
@@ -2898,11 +3067,11 @@
     },
     "studio": {
      "body": {
-      "id": "sig-174",
+      "id": "sig-187",
       "type": "column",
       "children": [
        {
-        "id": "sig-175",
+        "id": "sig-188",
         "type": "image",
         "image_url": "http://localhost:3000/flower-photos/ranunculus.jpg",
         "fit": "cover",
@@ -2917,7 +3086,7 @@
         }
        },
        {
-        "id": "sig-176",
+        "id": "sig-189",
         "type": "row",
         "name": "How your flowers travel",
         "cross": "end",
@@ -2930,13 +3099,13 @@
         },
         "children": [
          {
-          "id": "sig-177",
+          "id": "sig-190",
           "type": "column",
           "width": "fill",
           "gap": 4,
           "children": [
            {
-            "id": "sig-178",
+            "id": "sig-191",
             "type": "text",
             "text": "How your flowers travel",
             "font": {
@@ -2962,7 +3131,7 @@
         ]
        },
        {
-        "id": "sig-179",
+        "id": "sig-192",
         "type": "timeline",
         "name": "How your flowers travel",
         "timeline": {
@@ -3095,11 +3264,11 @@
     },
     "studio": {
      "body": {
-      "id": "sig-181",
+      "id": "sig-194",
       "type": "column",
       "children": [
        {
-        "id": "sig-180",
+        "id": "sig-193",
         "type": "button",
         "name": "Sign out",
         "text": "Sign out",
@@ -3162,12 +3331,12 @@
      "show_tabs": false,
      "screen": "product",
      "body": {
-      "id": "sig-136",
+      "id": "sig-149",
       "type": "column",
       "gap": 0,
       "children": [
        {
-        "id": "sig-137",
+        "id": "sig-150",
         "type": "product_gallery",
         "aspect_ratio": 0.92,
         "product_part": {
@@ -3182,7 +3351,7 @@
         }
        },
        {
-        "id": "sig-138",
+        "id": "sig-151",
         "type": "product_title",
         "font": {
          "family": "Aref Ruqaa",
@@ -3203,7 +3372,7 @@
         "dark_color": "#F5ECF8"
        },
        {
-        "id": "sig-139",
+        "id": "sig-152",
         "type": "product_price",
         "font": {
          "size": 20,
@@ -3224,7 +3393,7 @@
         "dark_color": "#FFA37D"
        },
        {
-        "id": "sig-140",
+        "id": "sig-153",
         "type": "product_variants",
         "margin": {
          "top": 22,
@@ -3241,7 +3410,7 @@
         "dark_color": "#F5ECF8"
        },
        {
-        "id": "sig-141",
+        "id": "sig-154",
         "type": "product_quantity",
         "margin": {
          "top": 18,
@@ -3258,7 +3427,7 @@
         "dark_color": "#F5ECF8"
        },
        {
-        "id": "sig-142",
+        "id": "sig-155",
         "type": "product_related",
         "margin": {
          "top": 24,
@@ -3273,7 +3442,7 @@
         "dark_color": "#F5ECF8"
        },
        {
-        "id": "sig-143",
+        "id": "sig-156",
         "type": "product_delivery",
         "margin": {
          "top": 24,
@@ -3308,7 +3477,7 @@
         }
        },
        {
-        "id": "sig-144",
+        "id": "sig-157",
         "type": "product_description",
         "margin": {
          "top": 26,
@@ -3332,7 +3501,7 @@
         }
        },
        {
-        "id": "sig-145",
+        "id": "sig-158",
         "type": "product_reviews",
         "margin": {
          "top": 26,
@@ -3349,7 +3518,7 @@
         "dark_color": "#F5ECF8"
        },
        {
-        "id": "sig-146",
+        "id": "sig-159",
         "type": "product_related",
         "margin": {
          "top": 30,
@@ -3374,7 +3543,7 @@
         }
        },
        {
-        "id": "sig-147",
+        "id": "sig-160",
         "type": "product_buy",
         "pin": "bottom",
         "radius": 26,
@@ -3414,7 +3583,7 @@
     },
     "studio": {
      "body": {
-      "id": "sig-182",
+      "id": "sig-195",
       "type": "column",
       "children": []
      },
@@ -3462,7 +3631,7 @@
     },
     "studio": {
      "body": {
-      "id": "sig-183",
+      "id": "sig-196",
       "type": "column",
       "children": []
      },
@@ -3510,7 +3679,7 @@
     },
     "studio": {
      "body": {
-      "id": "sig-184",
+      "id": "sig-197",
       "type": "column",
       "children": []
      },
@@ -3558,7 +3727,7 @@
     },
     "studio": {
      "body": {
-      "id": "sig-185",
+      "id": "sig-198",
       "type": "column",
       "children": []
      },
@@ -3606,7 +3775,7 @@
     },
     "studio": {
      "body": {
-      "id": "sig-186",
+      "id": "sig-199",
       "type": "column",
       "children": []
      },
@@ -3646,7 +3815,7 @@
     "title": "Change password",
     "studio": {
      "body": {
-      "id": "sig-187",
+      "id": "sig-200",
       "type": "column",
       "children": []
      },
@@ -3663,7 +3832,7 @@
     "title": "A conversation",
     "studio": {
      "body": {
-      "id": "sig-188",
+      "id": "sig-201",
       "type": "column",
       "children": []
      },

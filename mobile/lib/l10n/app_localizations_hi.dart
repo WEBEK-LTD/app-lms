@@ -14780,4 +14780,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get flowerBlue => 'नीला';
+
+  @override
+  String giftClock(int hours, int minutes) {
+    return 'आज डिलीवरी के लिए $hours घं $minutes मि में ऑर्डर करें';
+  }
+
+  @override
+  String flowerStems(int count) {
+    return '$count फूल';
+  }
+
+  @override
+  String flowerEach(String price) {
+    return '$price प्रति फूल';
+  }
 }

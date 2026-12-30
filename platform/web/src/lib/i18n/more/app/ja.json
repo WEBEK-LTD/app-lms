@@ -3946,5 +3946,8 @@
  "flowerYellow": "黄色",
  "flowerWhite": "白",
  "flowerPurple": "紫",
- "flowerBlue": "青"
+ "flowerBlue": "青",
+ "giftClock": "あと{hours}時間{minutes}分以内のご注文で本日お届け",
+ "flowerStems": "{count}本",
+ "flowerEach": "1本 {price}"
 }

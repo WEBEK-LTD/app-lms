@@ -4851,7 +4851,12 @@
   "About this bouquet": "이 꽃다발에 대해",
   "Welcome to the greenhouse": "온실에 오신 것을 환영해요",
   "Welcome to the atelier": "아틀리에에 오신 것을 환영해요",
-  "Blooms": "꽃"
+  "Blooms": "꽃",
+  "Get well": "쾌유",
+  "Who are the flowers for today?": "오늘 꽃은 누구에게?",
+  "Greenhouse": "온실",
+  "Send a gift": "선물하기",
+  "Arrives\ntoday": "오늘\n도착"
  },
  "messages": {
   "Your session has ended. Please sign in again.": "로그인이 만료됐어요. 다시 로그인해 주세요.",

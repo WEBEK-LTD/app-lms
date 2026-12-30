@@ -3946,5 +3946,8 @@
  "flowerYellow": "노랑",
  "flowerWhite": "하양",
  "flowerPurple": "보라",
- "flowerBlue": "파랑"
+ "flowerBlue": "파랑",
+ "giftClock": "{hours}시간 {minutes}분 안에 주문하면 오늘 도착",
+ "flowerStems": "{count}송이",
+ "flowerEach": "송이당 {price}"
 }

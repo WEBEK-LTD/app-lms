@@ -15097,4 +15097,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get flowerBlue => 'Синій';
+
+  @override
+  String giftClock(int hours, int minutes) {
+    return 'Замовте за $hours год $minutes хв — доставимо сьогодні';
+  }
+
+  @override
+  String flowerStems(int count) {
+    return 'Стебел: $count';
+  }
+
+  @override
+  String flowerEach(String price) {
+    return '$price за стебло';
+  }
 }

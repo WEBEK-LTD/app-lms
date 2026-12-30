@@ -14348,4 +14348,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get flowerBlue => '青';
+
+  @override
+  String giftClock(int hours, int minutes) {
+    return 'あと$hours時間$minutes分以内のご注文で本日お届け';
+  }
+
+  @override
+  String flowerStems(int count) {
+    return '$count本';
+  }
+
+  @override
+  String flowerEach(String price) {
+    return '1本 $price';
+  }
 }

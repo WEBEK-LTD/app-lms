@@ -1,12 +1,14 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yallapp/core/api/models/models.dart';
 import 'package:yallapp/core/config/build_config_data.dart';
 import 'package:yallapp/core/routing/app_router.dart';
 import 'package:yallapp/core/routing/paths.dart';
 import 'package:yallapp/modules/shared/pages/studio_flower_cut.dart';
+import 'package:yallapp/modules/shared/pages/studio_gift_sentence.dart';
 import 'package:yallapp/modules/shared/pages/studio_showcase.dart';
 import 'package:yallapp/modules/store/data/cart_controller.dart';
 import 'package:yallapp/modules/store/data/store_providers.dart';
@@ -60,6 +62,8 @@ void main() {
     String language = 'en',
     double textScale = 1,
     double width = 390,
+    String? cutoff,
+    List<Override> overrides = const [],
     Map<String, dynamic>? product,
     Map<String, dynamic>? productPage,
   }) async {
@@ -88,6 +92,16 @@ void main() {
                 },
               'store': {
                 ...storeConfigJson(deliveryDate: !plain),
+                if (cutoff != null)
+                  'delivery_date': {
+                    'enabled': true,
+                    'required': false,
+                    'min_days': 0,
+                    'max_days': 14,
+                    'closed_weekdays': <int>[],
+                    'same_day_cutoff': cutoff,
+                    'slots': <Map<String, dynamic>>[],
+                  },
                 if (!plain) ...{
                   'checkout_mode': 'gift',
                   'gift_message': {
@@ -168,6 +182,7 @@ void main() {
       appType: AppType.store,
       api: api,
       signedIn: true,
+      overrides: overrides,
       preferences: {'settings.language': language},
     );
     await app.pump(tester);
@@ -378,6 +393,93 @@ void main() {
     );
     await TestApp.settle(tester, 20);
     expect(find.byKey(const ValueKey('showcase-card-1')), findsNothing);
+    app.container.dispose();
+  });
+
+  testWidgets('the stage\'s card says the stems in the name and the price of '
+      'each, with Add to cart on it', (tester) async {
+    final (app, _) = await open(tester, [
+      products({
+        'items': [
+          {
+            ...item(1, '100 Pink Roses'),
+            'price_label': r'$1,799',
+            'price': {
+              'amount': '1799.00',
+              'currency': 'USD',
+              'formatted': r'$1,799',
+            },
+          },
+          item(2, 'Tulips'),
+        ],
+        'showcase': {'style': 'stage', 'button': 'cart', 'facts': true},
+      }),
+    ]);
+    expect(find.text('100 stems'), findsOneWidget);
+    expect(find.text(r'$18 a stem'), findsOneWidget);
+    expect(find.byKey(const ValueKey('quick-add-1')), findsOneWidget);
+    // A name without a number says nothing.
+    await tester.tap(find.byKey(const ValueKey('stage-thumb-1')));
+    await TestApp.settle(tester, 20);
+    expect(find.textContaining('stem'), findsNothing);
+    app.container.dispose();
+  });
+
+  testWidgets('the flower\'s card says its colour, an arrow opens it', (
+    tester,
+  ) async {
+    final (app, _) = await open(tester, [
+      products({
+        'showcase': {'style': 'bloom', 'button': 'open', 'facts': true},
+      }),
+    ]);
+    expect(find.text('White'), findsWidgets);
+    expect(find.byKey(const ValueKey('showcase-open')), findsOneWidget);
+    expect(find.byType(QuickAddButton), findsNothing);
+    app.container.dispose();
+  });
+
+  testWidgets('how long is left for today, then that today has closed; the '
+      'small card with the name', (tester) async {
+    var now = DateTime(2026, 12, 30, 11, 46);
+    final (app, _) = await open(
+      tester,
+      [sentence('clock'), sentence('note')],
+      cutoff: '14:00',
+      overrides: [giftClockProvider.overrideWithValue(() => now)],
+    );
+    expect(
+      find.text('Order within 2 h 14 min for delivery today'),
+      findsOneWidget,
+    );
+    expect(find.text('A card for someone you love'), findsOneWidget);
+    app.container.read(giftIntentProvider.notifier).name('Nadia');
+    now = DateTime(2026, 12, 30, 14, 5);
+    await tester.pump(const Duration(seconds: 21));
+    expect(find.textContaining('Order within'), findsNothing);
+    expect(find.text('A card for Nadia'), findsOneWidget);
+    app.container.dispose();
+  });
+
+  testWidgets('the bag shows how many are in the cart once there are some', (
+    tester,
+  ) async {
+    final (app, _) = await open(tester, [
+      {'id': 'bag', 'type': 'icon', 'icon': 'shopping_bag', 'cart_count': true},
+    ]);
+    expect(find.text('2'), findsNothing);
+    app.container
+        .read(cartProvider.notifier)
+        .add(
+          const CartItem(
+            productId: 1,
+            quantity: 2,
+            name: 'Roses',
+            price: r'$20',
+          ),
+        );
+    await tester.pump();
+    expect(find.text('2'), findsWidgets);
     app.container.dispose();
   });
 

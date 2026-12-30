@@ -14348,4 +14348,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get flowerBlue => '파랑';
+
+  @override
+  String giftClock(int hours, int minutes) {
+    return '$hours시간 $minutes분 안에 주문하면 오늘 도착';
+  }
+
+  @override
+  String flowerStems(int count) {
+    return '$count송이';
+  }
+
+  @override
+  String flowerEach(String price) {
+    return '송이당 $price';
+  }
 }

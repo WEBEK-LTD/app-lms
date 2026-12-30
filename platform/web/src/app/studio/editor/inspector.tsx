@@ -61,6 +61,7 @@ import {
   STUDIO_BOUTIQUE_STYLES,
   STUDIO_GIFT_SENTENCE_PARTS,
   STUDIO_SHOWCASES,
+  STUDIO_SHOWCASE_BUTTONS,
 } from "@/lib/pages/types";
 // 174 The field is in the direction of the language being edited (Arabic right to left, whatever the dashboard's).
 import { isRtl } from "@/lib/i18n/locales";
@@ -1634,6 +1635,8 @@ function DataTab(props: Props & { node: StudioNode }) {
               onChange={(style) => onChange({ showcase: style === "none" ? undefined : { ...node.showcase, style } })}
               options={(["none", ...STUDIO_SHOWCASES] as const).map((value) => ({ value, label: t(`studio.showcase_${value}`) }))}
             />
+            {node.showcase ? <Segments label={t("studio.showcaseButton")} value={node.showcase.button ?? "none"} onChange={(b) => onChange({ showcase: { ...node.showcase!, button: b === "none" ? undefined : b } })} options={(["none", ...STUDIO_SHOWCASE_BUTTONS] as const).map((value) => ({ value, label: t(`studio.showcaseButton_${value}`) }))} /> : null}
+            {node.showcase ? <Check label={t("studio.showcaseFacts")} checked={node.showcase.facts === true} onChange={(on) => onChange({ showcase: { ...node.showcase!, facts: on || undefined } })} /> : null}
             {node.showcase?.style === "stage" ? <Check label={t("studio.showcasePetals")} checked={node.showcase.petals !== false} onChange={(on) => onChange({ showcase: { ...node.showcase!, petals: on ? undefined : false } })} /> : null}
             <Check label={t("studio.recentOnly")} checked={node.recent === true} onChange={(recent) => onChange({ recent: recent || undefined })} />
             {node.recent ? (

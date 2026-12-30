@@ -3947,5 +3947,8 @@
   "flowerYellow": "أصفر",
   "flowerWhite": "أبيض",
   "flowerPurple": "بنفسجي",
-  "flowerBlue": "أزرق"
+  "flowerBlue": "أزرق",
+  "giftClock": "اطلب خلال {hours} س {minutes} د لتصل اليوم",
+  "flowerStems": "{count} وردة",
+  "flowerEach": "{price} للوردة"
 }

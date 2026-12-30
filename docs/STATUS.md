@@ -4,9 +4,11 @@ The current state of the project: what is released in the code, what still
 needs checking against real services, and what a deployment needs.
 `docs/ROADMAP.md` is the plan; this file is the current state.
 
-Last updated: 28 December 2026.
+Last updated: 30 December 2026.
 
 ## Current release
+
+The flower shop's looks C to F, Ruban, Majorelle, Herbier and Atelier (roadmap 313; on the branch `wip-flower-apps`, not merged or released): the owner's four florist templates as whole Studio apps beside Leqaa's A and B, with the gift sentence that fills the checkout, products on a stage or as a flower to turn, and the gift add-ons on a Studio product page; plugin 0.4.64 serves them to WordPress. No migration. The new parts show in a client's app only after the next `CLIENT_APP_RELEASE`; until then its lists show as cards and the gift sentence is left out. Not tried on a real phone.
 
 Yallapp's team in Yallapp Business, and its mailboxes (roadmap 301; on the site since 28 December 2026; the app's new version isn't released): the team signs in to Yallapp Business and follows clients, payments, builds, publishing, alerts, calls and reviews by role, and reads and answers the company's email from any number of IMAP/SMTP mailboxes; Admin › Mailboxes connects them and says who uses which. Migration `0213_staff_mailboxes`. The first real cPanel mailbox is read every minute (3.6 to 5.1 s a call). Not verified: Gmail, Yandex and Zoho accounts, and pushes and the app on a real phone.
 

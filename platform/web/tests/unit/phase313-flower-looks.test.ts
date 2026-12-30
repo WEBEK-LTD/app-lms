@@ -23,7 +23,7 @@ import { contrast } from "@/components/studio/inks";
 const NOW = new Date("2026-12-30T12:00:00Z");
 const store: App = { ...newApp("a", null, NOW, "store", null), backend: "hosted", section: "studio" } as App;
 const school: App = { ...newApp("b", null, NOW, "lms", null), backend: "hosted", section: "studio" } as App;
-const parse = (node: Record<string, unknown>, app = store) => parseStudioPage({ body: { id: "root", type: "column", children: [{ id: "n", ...node }] } }, app);
+const parse = (node: Record<string, unknown>, app = store) => parseStudioPage({ body: { id: "root", type: "column", children: [{ id: "n", ...node }] } }, app, NOW);
 const one = (node: Record<string, unknown>) => {
   const result = parse(node);
   if (!result.ok) throw new Error(result.errors.join("; "));
@@ -51,7 +51,7 @@ describe("313 the flower shop's looks", () => {
 
   it("gives each its own element, face, bar and page of a product", () => {
     const has = (look: "c" | "d" | "e" | "f", test: (n: StudioNode) => boolean) => nodesOf(look).some(test);
-    for (const part of ["sentence", "card", "bar"]) expect(has("c", (n) => n.type === "gift_sentence" && n.gift_sentence?.part === part), part).toBe(true);
+    for (const part of ["sentence", "card", "bar", "clock", "note"]) expect(has("c", (n) => n.type === "gift_sentence" && n.gift_sentence?.part === part), part).toBe(true);
     expect(has("d", (n) => n.showcase?.style === "stage" && Boolean(n.title))).toBe(true);
     expect(has("e", (n) => n.showcase?.style === "bloom")).toBe(true);
     for (const look of ["c", "d", "e", "f"] as const) {
@@ -59,7 +59,10 @@ describe("313 the flower shop's looks", () => {
       expect(has(look, (n) => n.type === "flash_sale"), look).toBe(true);
     }
     const looks = (["c", "d", "e", "f"] as const).map((l) => signatureDesign("flowers", l)!);
-    expect(new Set(looks.map((l) => l.bar.design)).size).toBe(4);
+    // As the approved picture has them: their own tabs, Ruban's home with its bar alone.
+    expect(looks[1]!.tabs!([]).map((t) => t.label)).toEqual(["Home", "Shop", "Search", "Saved", "Cart"]);
+    expect(looks[2]!.tabs!([]).map((t) => t.label)).toEqual(["Greenhouse", "Index", "Send a gift", "Account"]);
+    expect(looks[3]!.tabs!([]).map((t) => t.label)).toEqual(["Home", "Shop", "Send a gift", "Favorites", "Account"]);
     expect(new Set(looks.map((l) => l.project.primary)).size).toBe(4);
   });
 
@@ -88,7 +91,7 @@ describe("313 their elements", () => {
   });
 
   it("a showcase: a stage or a flower, of products only", () => {
-    expect(one({ ...list, showcase: { style: "stage", height: 410.4, petals: false, accent: "#d94a72", x: 1 } }).showcase).toEqual({ style: "stage", height: 410, petals: false, accent: "#D94A72" });
+    expect(one({ ...list, showcase: { style: "stage", height: 410.4, petals: false, button: "cart", facts: true, accent: "#d94a72", x: 1 } }).showcase).toEqual({ style: "stage", height: 410, button: "cart", facts: true, petals: false, accent: "#D94A72" });
     expect(one({ ...list, showcase: { style: "bloom" } }).showcase).toEqual({ style: "bloom" });
     expect(parse({ ...list, showcase: { style: "wheel" } }).ok).toBe(false);
     expect(parse({ ...list, showcase: { style: "stage", height: 90 } }).ok).toBe(false);
@@ -97,7 +100,9 @@ describe("313 their elements", () => {
 
   it("the round Add to cart, the photo without its backdrop, the add-ons to tick", () => {
     expect(one({ ...list, add_button: "compact" }).add_button).toBe("compact");
+    expect(one({ ...list, add_button: "none" }).add_button).toBe("none");
     expect(parse({ ...list, add_button: "huge" }).ok).toBe(false);
+    expect(one({ type: "icon", icon: "shopping_bag", cart_count: true }).cart_count).toBe(true);
     const image = { type: "image", image_url: "https://a.test/x.jpg" };
     expect(one({ ...image, cutout: true }).cutout).toBe(true);
     expect(one({ ...image, cutout: "yes" }).cutout).toBeUndefined();

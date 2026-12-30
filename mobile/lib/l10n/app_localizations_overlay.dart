@@ -15808,4 +15808,18 @@ class OverlayLocalizations extends AppLocalizations {
 
   @override
   String get flowerBlue => overlay.text('flowerBlue') ?? base.flowerBlue;
+
+  @override
+  String giftClock(int hours, int minutes) =>
+      overlay.format('giftClock', {'hours': hours, 'minutes': minutes}) ??
+      base.giftClock(hours, minutes);
+
+  @override
+  String flowerStems(int count) =>
+      overlay.format('flowerStems', {'count': count}) ??
+      base.flowerStems(count);
+
+  @override
+  String flowerEach(String price) =>
+      overlay.format('flowerEach', {'price': price}) ?? base.flowerEach(price);
 }

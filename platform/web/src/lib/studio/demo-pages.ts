@@ -80,6 +80,12 @@ const TAB_WORDS: Record<string, SectionWord> = {
   Pieces: "gcPieces",
   // 295.7 A car showroom's cars.
   Cars: "srCars",
+  // 313 The flower looks' tabs.
+  Greenhouse: "flGreenhouse",
+  Index: "flIndex",
+  "Send a gift": "flSendGift",
+  Search: "flFind",
+  Favorites: "flFavorites",
 };
 
 /** The word over a screen and its icon; a screen that is all its own (the search, the club, the ride map) has none. */

@@ -66,6 +66,7 @@ import '../../../core/widgets/premium_chrome.dart';
 import 'premium/studio_premium_header.dart';
 import '../../../core/format/text_case.dart';
 import '../account/sign_out.dart' show AccountPageEnd;
+import '../../store/data/cart_controller.dart' show cartCountProvider;
 import '../../store/widgets/quick_add.dart';
 // 208 The category menu and the size chart.
 import 'studio_category_menu.dart';
@@ -1951,6 +1952,22 @@ class StudioNodeView extends ConsumerWidget {
       case StudioNodeType.icon:
         // 128 Without its own colour, the colour of what holds it (the
         // dark ink of a white "Now" pill, by night too).
+        // 313 The cart's count in place of its bag, once it has some.
+        if (node.cartCount) {
+          final count = ref.watch(cartCountProvider);
+          if (count > 0) {
+            return Text(
+              count > 99 ? '99+' : '$count',
+              textScaler: TextScaler.noScaling,
+              style: TextStyle(
+                fontSize: node.iconSize * 0.8,
+                height: 1.2,
+                fontWeight: FontWeight.w700,
+                color: color ?? _StudioInk.of(context) ?? p.text,
+              ),
+            );
+          }
+        }
         final symbol = symbolByName(node.icon);
         final glyph = AppIcon(
           symbol,
@@ -2917,7 +2934,7 @@ class _CustomCards extends ConsumerWidget {
     // 193 Leqaa's shops: Add to cart under each product's card.
     final quick = quickAddShown(ref);
     Widget withAdd(PageItem entry, {bool fill = false}) {
-      final id = quick && entry.source == ItemSource.products
+      final id = quick && !node.noAdd && entry.source == ItemSource.products
           ? int.tryParse(entry.id)
           : null;
       if (id == null) return cardOf(entry);
@@ -2946,6 +2963,8 @@ class _CustomCards extends ConsumerWidget {
     switch (node.layout) {
       case ItemsLayout.list:
         return Column(
+          // 313 Its own height, so one placed in a stack sits at its place.
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final (i, entry) in entries.indexed) ...[

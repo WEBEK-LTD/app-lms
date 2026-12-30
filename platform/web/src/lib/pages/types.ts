@@ -1105,8 +1105,8 @@ export interface StudioDeliverySlots {
   assembly?: boolean;
 }
 
-/** 313 Which part of the gift sentence an element shows: the sentence, the card that writes itself, or the bar with the answers over the tabs. */
-export const STUDIO_GIFT_SENTENCE_PARTS = ["sentence", "card", "bar"] as const;
+/** 313 Which part of the gift sentence an element shows: the sentence, the card that writes itself, the bar with the answers over the tabs, how long is left to order for today (`clock`), or the card small at a bouquet's side (`note`). */
+export const STUDIO_GIFT_SENTENCE_PARTS = ["sentence", "card", "bar", "clock", "note"] as const;
 /**
  * 313 For `gift_sentence`, in a shop: who the flowers are for, what they say
  * (the shop's card messages), where (the cities it lists) and when (its
@@ -1120,13 +1120,18 @@ export interface StudioGiftSentence {
 }
 
 /** 313 How a list of products shows them off: one at a time on a stage under a big word (its `title`), or each a petal of a flower to turn. */
-export const STUDIO_ADD_BUTTONS = ["compact"] as const;
+export const STUDIO_SHOWCASE_BUTTONS = ["cart", "open"] as const;
+export const STUDIO_ADD_BUTTONS = ["compact", "none"] as const;
 export const STUDIO_SHOWCASES = ["stage", "bloom"] as const;
 /** 313 For `items` of products: a showcase, the open product's `card` under it. Older apps draw the list by its `layout`. */
 export interface StudioShowcase {
   style: (typeof STUDIO_SHOWCASES)[number];
   /** How tall the stage is, how wide the flower: 200 to 640; missing, 400. The card is under it. */
   height?: number;
+  /** On the open product's card: Add to cart, or an arrow opening it; missing, Add to cart under the card where the shop's cards carry one. */
+  button?: (typeof STUDIO_SHOWCASE_BUTTONS)[number];
+  /** A line over its name: how many stems its name says and the price of each (`stage`), its colour (`bloom`). */
+  facts?: boolean;
   /** False: no petals drifting over the stage. */
   petals?: boolean;
   /** The word's, the petals' and the pointer's colour; missing, the app's main colour. */
@@ -1773,10 +1778,12 @@ export interface StudioNode {
   gift_sentence?: StudioGiftSentence | null;
   /** 313 For `items` of products: shown off on a stage or as a flower to turn. */
   showcase?: StudioShowcase | null;
-  /** 313 For `items` of products in a shop whose cards carry Add to cart (193): `compact`, a round + beside the card in place of the wide button under it. */
+  /** 313 For `items` of products in a shop whose cards carry Add to cart (193): `compact`, a round + beside the card in place of the wide button under it; `none`, no button. */
   add_button?: (typeof STUDIO_ADD_BUTTONS)[number];
   /** 313 For `image`: the app takes a plain white backdrop away from the photo, so what is in it stands on the element's own colour. */
   cutout?: boolean;
+  /** 313 For `icon`: how many are in the cart in its place, once there are some. */
+  cart_count?: boolean;
   map?: StudioMap | null;
   /** 115.14 For `market`: the marketplace section (its title and text are the element's own). */
   market?: StudioMarket | null;
