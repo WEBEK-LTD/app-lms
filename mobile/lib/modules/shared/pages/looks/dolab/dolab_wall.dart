@@ -280,8 +280,9 @@ class _DolabShopState extends State<DolabShop>
                     tone.oak,
                     seed: 4,
                   );
-                  if (dyes.length > 1)
+                  if (dyes.length > 1) {
                     Oak.gap(canvas, Rect.fromLTWH(0, height - 30, w, 2));
+                  }
                   Oak.gap(canvas, Rect.fromLTWH(0, height - 3, w, 3));
                 },
               ),
@@ -334,8 +335,9 @@ mixin _Rolls<T extends StatefulWidget> on _Hanging<T> {
   @override
   bool get moving {
     for (final (i, u) in _up.indexed) {
-      if ((u - (i == _on ? 1 : 0)).abs() > .004 || _speed[i].abs() > .02)
+      if ((u - (i == _on ? 1 : 0)).abs() > .004 || _speed[i].abs() > .02) {
         return true;
+      }
     }
     return false;
   }

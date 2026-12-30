@@ -39,8 +39,9 @@ void _hang(
   Alignment at = Alignment.topCenter,
 }) {
   final to = _place(pic, room, at);
-  if (!pic.cut)
+  if (!pic.cut) {
     canvas.drawRect(to.inflate(5), Paint()..color = const Color(0xFFF3EBDF));
+  }
   canvas.drawImageRect(
     pic.image,
     pic.all,

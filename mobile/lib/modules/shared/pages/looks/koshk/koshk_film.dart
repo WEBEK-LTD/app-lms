@@ -83,8 +83,9 @@ class _Peel {
 
   /// Opens by itself.
   void open() {
-    if (phase == _Phase.open || phase == _Phase.fly || phase == _Phase.auto)
+    if (phase == _Phase.open || phase == _Phase.fly || phase == _Phase.auto) {
       return;
+    }
     if (phase == _Phase.pull || phase == _Phase.loose) return fly();
     phase = _Phase.auto;
     clock = 0;
@@ -285,10 +286,11 @@ class Stamp extends StatelessWidget {
 
   /// Opacity, size, turn in degrees and place, [t] seconds in.
   (double, double, double, Offset) _at(double t) {
-    if (t < 0)
+    if (t < 0) {
       return kind == StampKind.free || kind == StampKind.drop
           ? _none
           : (0, 1, 0, Offset.zero);
+    }
     final (length, frames) = switch (kind) {
       StampKind.slap => (
         .42,
@@ -578,8 +580,9 @@ class WrappedState extends State<Wrapped> with SingleTickerProviderStateMixin {
       ..addPosition(e.timeStamp, e.position);
     if (p.phase == _Phase.rest ||
         p.phase == _Phase.back ||
-        p.phase == _Phase.loose)
+        p.phase == _Phase.loose) {
       p.hold();
+    }
     _run();
   }
 

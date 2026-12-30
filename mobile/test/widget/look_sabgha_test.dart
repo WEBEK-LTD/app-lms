@@ -8,12 +8,8 @@ import 'package:yallapp/modules/shared/pages/looks/look_word.dart';
 /// with little to show; what is chosen calls back; the word's join.
 void main() {
   test('a word whose letters hang under the line stands higher', () {
-    double lift(String word) => LookWord.fit(
-      word,
-      const TextStyle(),
-      width: 360,
-      maxSize: 100,
-    ).lift;
+    double lift(String word) =>
+        LookWord.fit(word, const TextStyle(), width: 360, maxSize: 100).lift;
     expect(lift('Burgundy'), greaterThan(0));
     expect(lift('Yeşil'), greaterThan(0));
     expect(lift('أحمر'), greaterThan(0));

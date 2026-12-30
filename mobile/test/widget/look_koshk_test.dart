@@ -133,8 +133,14 @@ void main() {
   }
 
   for (final scene in _scenes) {
-    testWidgets('$scene draws at every width, in both directions', (tester) async {
-      for (final size in const [Size(320, 568), Size(390, 844), Size(800, 1200)]) {
+    testWidgets('$scene draws at every width, in both directions', (
+      tester,
+    ) async {
+      for (final size in const [
+        Size(320, 568),
+        Size(390, 844),
+        Size(800, 1200),
+      ]) {
         for (final direction in TextDirection.values) {
           for (final calm in [true, false]) {
             await show(
@@ -160,13 +166,21 @@ void main() {
           }
         }
       }
-      await show(tester, scene, size: const Size(390, 844), piece: null, items: 0);
+      await show(
+        tester,
+        scene,
+        size: const Size(390, 844),
+        piece: null,
+        items: 0,
+      );
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     });
   }
 
-  testWidgets('open, the first screen tells colour, size and buy', (tester) async {
+  testWidgets('open, the first screen tells colour, size and buy', (
+    tester,
+  ) async {
     int? dye;
     String? size;
     var bought = 0;
@@ -191,27 +205,48 @@ void main() {
     expect(bought, 1);
   });
 
-  testWidgets('sealed, nothing under the film can be bought; the sticker opens it', (tester) async {
-    await show(tester, 'hero', size: const Size(390, 844), piece: _piece(dyes: 5), onBuy: () {});
-    expect(find.byKey(const ValueKey('look-buy')), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('look-seal')));
-    for (var i = 0; i < 60; i++) {
-      await tester.pump(const Duration(milliseconds: 50));
-    }
-    expect(find.byKey(const ValueKey('look-buy')), findsOneWidget);
-  });
+  testWidgets(
+    'sealed, nothing under the film can be bought; the sticker opens it',
+    (tester) async {
+      await show(
+        tester,
+        'hero',
+        size: const Size(390, 844),
+        piece: _piece(dyes: 5),
+        onBuy: () {},
+      );
+      expect(find.byKey(const ValueKey('look-buy')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('look-seal')));
+      for (var i = 0; i < 60; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.byKey(const ValueKey('look-buy')), findsOneWidget);
+    },
+  );
 
   testWidgets('the other scenes tell what is tapped', (tester) async {
     int? dye, item;
     for (final scene in ['shop', 'product']) {
       dye = null;
-      await show(tester, scene, size: const Size(390, 844), piece: _piece(dyes: 5), onDye: (i) => dye = i);
+      await show(
+        tester,
+        scene,
+        size: const Size(390, 844),
+        piece: _piece(dyes: 5),
+        onDye: (i) => dye = i,
+      );
       await tester.tap(find.byKey(const ValueKey('look-dye-d2')));
       expect(dye, 2, reason: scene);
     }
     for (final scene in ['products', 'categories']) {
       item = null;
-      await show(tester, scene, size: const Size(390, 844), piece: _piece(dyes: 5), onItem: (i) => item = i);
+      await show(
+        tester,
+        scene,
+        size: const Size(390, 844),
+        piece: _piece(dyes: 5),
+        onItem: (i) => item = i,
+      );
       await tester.tap(find.byKey(const ValueKey('look-item-11')));
       expect(item, 11, reason: scene);
     }

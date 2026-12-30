@@ -325,10 +325,11 @@ class _DolabHeroState extends State<DolabHero>
                 gw * .17,
               )
               ..rest();
-            if (!_calm && _door < 1)
+            if (!_calm && _door < 1) {
               WidgetsBinding.instance.addPostFrameCallback(
                 (_) => mounted ? _run() : null,
               );
+            }
           }
           final pieceBox = Size(gw * .94, gh * .925);
           final front = _hung.isEmpty ? null : _hung[_rail.at];

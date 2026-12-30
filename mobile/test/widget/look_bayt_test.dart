@@ -31,7 +31,10 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: MediaQuery(
-          data: MediaQueryData(size: Size(width, 844), textScaler: TextScaler.linear(text)),
+          data: MediaQueryData(
+            size: Size(width, 844),
+            textScaler: TextScaler.linear(text),
+          ),
           child: Directionality(
             textDirection: way,
             child: Material(
@@ -53,7 +56,12 @@ void main() {
                         price: '12,890.00 EGP',
                         dyes: [
                           for (var i = 0; i < dyes; i++)
-                            LookDye(key: 'd$i', name: 'Dye $i', color: Color(0xFF203040 + i * 0x181008), inStock: i != 2),
+                            LookDye(
+                              key: 'd$i',
+                              name: 'Dye $i',
+                              color: Color(0xFF203040 + i * 0x181008),
+                              inStock: i != 2,
+                            ),
                         ],
                         sizes: [
                           if (sizes)
@@ -104,9 +112,34 @@ void main() {
     });
     testWidgets('$scene with much, by night, without a title', (tester) async {
       for (final width in [320.0, 430.0, 800.0]) {
-        await show(tester, scene, width: width, text: 1.3, dyes: 8, sizes: true, items: 30, dark: true);
-        await show(tester, scene, width: width, dyes: 5, sizes: true, items: 5, title: null);
-        await show(tester, scene, width: width, dyes: 8, sizes: true, items: 5, height: 700);
+        await show(
+          tester,
+          scene,
+          width: width,
+          text: 1.3,
+          dyes: 8,
+          sizes: true,
+          items: 30,
+          dark: true,
+        );
+        await show(
+          tester,
+          scene,
+          width: width,
+          dyes: 5,
+          sizes: true,
+          items: 5,
+          title: null,
+        );
+        await show(
+          tester,
+          scene,
+          width: width,
+          dyes: 8,
+          sizes: true,
+          items: 5,
+          height: 700,
+        );
       }
     });
   }

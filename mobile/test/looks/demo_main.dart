@@ -22,6 +22,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/fake_api.dart';
 import '../support/fixtures.dart';
+
 import 'package:yallapp/app.dart';
 import 'package:yallapp/core/api/models/models.dart';
 import 'package:yallapp/core/api/yallapp_api.dart';
@@ -68,8 +69,7 @@ class _Api extends FakeApi {
 
   @override
   Future<List<ProductCategory>> listProductCategories() async => [
-    for (final (i, c)
-        in ((data['categories'] as Map)['items'] as List).indexed)
+    for (final (i, c) in ((data['categories'] as Map)['items'] as List).indexed)
       ProductCategory.fromJson({
         ...c as Map<String, dynamic>,
         'image_url': c['image_url'] ?? _items[i % _items.length]['image_url'],
@@ -147,10 +147,12 @@ Future<void> main() async {
 
   final look = _look.toDart;
   // The pictures' addresses are the page's own files.
-  final raw = utf8.decode(await load('data/$look.json')).replaceAllMapped(
-    RegExp(r'https://demo\.yallapp\.test/looks/([a-z-]+)\.png'),
-    (m) => base.resolve('photos/${m[1]}.webp').toString(),
-  );
+  final raw = utf8
+      .decode(await load('data/$look.json'))
+      .replaceAllMapped(
+        RegExp(r'https://demo\.yallapp\.test/looks/([a-z-]+)\.png'),
+        (m) => base.resolve('photos/${m[1]}.webp').toString(),
+      );
   final data = jsonDecode(raw) as Map<String, dynamic>;
   SharedPreferences.setPrefix('looks.$look.');
   final prefs = await SharedPreferences.getInstance();
@@ -187,7 +189,10 @@ Future<void> main() async {
         ),
         yallappApiProvider.overrideWithValue(api),
         tokenManagerProvider.overrideWithValue(
-          TokenManager(store: MemoryTokenStore(null), refresh: api.refreshTokens),
+          TokenManager(
+            store: MemoryTokenStore(null),
+            refresh: api.refreshTokens,
+          ),
         ),
         pushServiceProvider.overrideWithValue(const NoopPushService()),
         remoteFontDepsProvider.overrideWithValue(
@@ -195,9 +200,8 @@ Future<void> main() async {
             fetch: (url) async {
               final at = url.path.indexOf('/api/v1/fonts/');
               if (at < 0) return null;
-              final name = Uri.decodeComponent(
-                url.path.split('/').last,
-              ).replaceAll(RegExp(r'\[.*\]'), '');
+              final name = Uri.decodeComponent(url.path.split('/').last)
+                  .replaceAll(RegExp(r'\[.*\]'), '');
               return load('fonts/$name');
             },
             cache: _Cache(),

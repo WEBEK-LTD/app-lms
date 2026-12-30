@@ -212,8 +212,9 @@ class BaytWallPainter extends CustomPainter {
     canvas.clipRect(
       Rect.fromLTRB(0, 0, size.width, w.bench.dx > 0 ? w.bench.dx : end),
     );
-    if (w.window.width > 0 && w.shut < 1)
+    if (w.window.width > 0 && w.shut < 1) {
       BaytBrush.sun(canvas, w.window, r.lit, null);
+    }
     if (w.word case final word?) {
       canvas.drawImageRect(
         word.image,

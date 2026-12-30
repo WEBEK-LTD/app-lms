@@ -108,8 +108,14 @@ void main() {
   }
 
   for (final scene in _scenes) {
-    testWidgets('$scene draws at every width, in both directions', (tester) async {
-      for (final size in const [Size(320, 568), Size(390, 844), Size(800, 1200)]) {
+    testWidgets('$scene draws at every width, in both directions', (
+      tester,
+    ) async {
+      for (final size in const [
+        Size(320, 568),
+        Size(390, 844),
+        Size(800, 1200),
+      ]) {
         for (final direction in TextDirection.values) {
           for (final calm in [true, false]) {
             await show(
@@ -135,13 +141,21 @@ void main() {
           }
         }
       }
-      await show(tester, scene, size: const Size(390, 844), piece: null, items: 0);
+      await show(
+        tester,
+        scene,
+        size: const Size(390, 844),
+        piece: null,
+        items: 0,
+      );
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     });
   }
 
-  testWidgets('the rail tells the colour, the tag the size, the sill the buy', (tester) async {
+  testWidgets('the rail tells the colour, the tag the size, the sill the buy', (
+    tester,
+  ) async {
     int? dye;
     String? size;
     var bought = 0;
@@ -165,23 +179,38 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('look-right')));
     expect(dye, 1);
     await tester.pump();
-    await tester.drag(find.byKey(const ValueKey('look-rail')), const Offset(120, 0));
+    await tester.drag(
+      find.byKey(const ValueKey('look-rail')),
+      const Offset(120, 0),
+    );
     expect(dye, 0);
   });
 
   testWidgets('a hanger thrown aside brings the next one', (tester) async {
     int? dye;
-    await show(tester, 'hero', size: const Size(390, 844), piece: _piece(dyes: 5), onDye: (i) => dye = i);
+    await show(
+      tester,
+      'hero',
+      size: const Size(390, 844),
+      piece: _piece(dyes: 5),
+      onDye: (i) => dye = i,
+    );
     for (var i = 0; i < 40; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    await tester.fling(find.byKey(const ValueKey('look-rail')), const Offset(-160, 0), 900);
+    await tester.fling(
+      find.byKey(const ValueKey('look-rail')),
+      const Offset(-160, 0),
+      900,
+    );
     expect(dye, isNotNull);
     // It comes to rest: nothing runs on a still rail.
     await tester.pumpAndSettle(const Duration(milliseconds: 50));
   });
 
-  testWidgets('with one colour the shop\'s pieces hang on the rail', (tester) async {
+  testWidgets('with one colour the shop\'s pieces hang on the rail', (
+    tester,
+  ) async {
     int? item;
     await show(
       tester,
@@ -201,13 +230,25 @@ void main() {
     int? dye, item;
     for (final scene in ['shop', 'product']) {
       dye = null;
-      await show(tester, scene, size: const Size(390, 844), piece: _piece(dyes: 5), onDye: (i) => dye = i);
+      await show(
+        tester,
+        scene,
+        size: const Size(390, 844),
+        piece: _piece(dyes: 5),
+        onDye: (i) => dye = i,
+      );
       await tester.tap(find.byKey(const ValueKey('look-dye-d2')));
       expect(dye, 2, reason: scene);
     }
     for (final scene in ['products', 'categories']) {
       item = null;
-      await show(tester, scene, size: const Size(390, 844), piece: _piece(dyes: 5), onItem: (i) => item = i);
+      await show(
+        tester,
+        scene,
+        size: const Size(390, 844),
+        piece: _piece(dyes: 5),
+        onItem: (i) => item = i,
+      );
       await tester.tap(find.byKey(const ValueKey('look-item-11')));
       expect(item, 11, reason: scene);
     }
