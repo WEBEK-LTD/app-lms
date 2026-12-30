@@ -7246,6 +7246,19 @@ export interface PlatformSettingValues {
   contractsStart: { at: string };
 }
 
+/** 320 The free trial an account's first plan payment starts with (lib/billing/trial.ts). */
+export interface PlanTrialSetting {
+  /** Free days before the first charge; 0: no trial. */
+  days: number;
+  /** Whether sending to the stores, the apps' files and the licence codes are open during the trial; without it, from the first charge. */
+  publishing: boolean;
+}
+
+export interface PlatformSettingValues {
+  /** 320 The free trial (Admin › Plans); unset: 7 days, with the stores from the first charge. */
+  planTrial: PlanTrialSetting;
+}
+
 /** 70 The limits a coupon's use is claimed against (lib/billing/coupons.ts). */
 export interface CouponClaimLimits {
   maxRedemptions: number | null;
