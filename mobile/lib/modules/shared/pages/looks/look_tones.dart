@@ -66,14 +66,12 @@ class LookTones {
   final Color shallow;
   final Color deep;
 
-  static double _linear(double c) => c <= 0.04045
-      ? c / 12.92
-      : math.pow((c + 0.055) / 1.055, 2.4).toDouble();
+  static double _linear(double c) =>
+      c <= 0.04045 ? c / 12.92 : math.pow((c + 0.055) / 1.055, 2.4).toDouble();
   static double _gamma(double c) => c <= 0.0031308
       ? c * 12.92
       : 1.055 * math.pow(c, 1 / 2.4).toDouble() - 0.055;
-  static double _cbrt(double v) =>
-      v <= 0 ? 0 : math.pow(v, 1 / 3).toDouble();
+  static double _cbrt(double v) => v <= 0 ? 0 : math.pow(v, 1 / 3).toDouble();
 
   static double _contrast(Color a, Color b) {
     final x = a.computeLuminance(), y = b.computeLuminance();

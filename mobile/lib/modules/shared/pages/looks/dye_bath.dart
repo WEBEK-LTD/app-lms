@@ -29,10 +29,9 @@ class LookShaders {
       ..setFloat(0, 256)
       ..setFloat(1, 256);
     final recorder = ui.PictureRecorder();
-    Canvas(recorder).drawRect(
-      const Rect.fromLTWH(0, 0, 256, 256),
-      Paint()..shader = shader,
-    );
+    Canvas(
+      recorder,
+    ).drawRect(const Rect.fromLTWH(0, 0, 256, 256), Paint()..shader = shader);
     return _ripples = recorder.endRecording().toImageSync(256, 256);
   }
 }
@@ -475,7 +474,9 @@ class _BathPainter extends CustomPainter {
       return Offset((p.dx - size.width / 2) * d, f * d);
     }
 
-    final at = splash == Offset.zero ? Offset(size.width / 2, line * 1.2) : splash;
+    final at = splash == Offset.zero
+        ? Offset(size.width / 2, line * 1.2)
+        : splash;
     final where = pool(at);
     final w = word.$1.painter;
     final shader = dye.fragmentShader();
@@ -494,9 +495,19 @@ class _BathPainter extends CustomPainter {
     put([wordLeft, _wordTop(word.$1), letters ? w.width : 0, w.height]);
     final wet = next != null && age > 0 ? .10 * (1 - k) : .012;
     put([k, at.dx, wet, next != null && age > 0 ? 1.2 * (1 - k) : 0]);
-    put([where.dx, where.dy, math.max(0, age), next != null && age > 0 ? 1 : 0]);
+    put([
+      where.dx,
+      where.dy,
+      math.max(0, age),
+      next != null && age > 0 ? 1 : 0,
+    ]);
     final age2 = t - ring2;
-    put([where.dx, where.dy, math.max(0, age2), age2 < 3 && age2 > 0 ? .35 : 0]);
+    put([
+      where.dx,
+      where.dy,
+      math.max(0, age2),
+      age2 < 3 && age2 > 0 ? .35 : 0,
+    ]);
     for (final c in [a.lit, a.wall, a.edge, a.word, a.shallow, a.deep]) {
       tone(c);
     }
@@ -540,7 +551,10 @@ class _BathPainter extends CustomPainter {
       var i = 0;
       for (final v in [
         b.at.dx, y - over.clamp(-1, 1) * r * .5, r, over, //
-        stretch, .30, b.chosen && !(b.falling && since < fall) ? 1.0 : 0.0, show,
+        stretch,
+        .30,
+        b.chosen && !(b.falling && since < fall) ? 1.0 : 0.0,
+        show,
         _sq(b.color.r), _sq(b.color.g), _sq(b.color.b),
         _sq(x.lit.r) + .04, _sq(x.lit.g) + .04, _sq(x.lit.b) + .04,
         _sq(tones.word.r), _sq(tones.word.g), _sq(tones.word.b),
@@ -549,7 +563,11 @@ class _BathPainter extends CustomPainter {
         shader.setFloat(i++, v);
       }
       canvas.drawRect(
-        Rect.fromCenter(center: Offset(b.at.dx, y + r * .4), width: r * 4.6, height: r * 5),
+        Rect.fromCenter(
+          center: Offset(b.at.dx, y + r * .4),
+          width: r * 4.6,
+          height: r * 5,
+        ),
         Paint()..shader = shader,
       );
     }
@@ -560,7 +578,10 @@ class _BathPainter extends CustomPainter {
     final sea = Rect.fromLTRB(0, line, size.width, size.height - tail * .5);
     canvas
       ..drawRect(Offset.zero & size, Paint()..color = page)
-      ..drawRect(Rect.fromLTRB(0, 0, size.width, line), Paint()..color = a.wall);
+      ..drawRect(
+        Rect.fromLTRB(0, 0, size.width, line),
+        Paint()..color = a.wall,
+      );
     if (photo case final image? when !cut.isEmpty) {
       canvas.drawImageRect(
         image,

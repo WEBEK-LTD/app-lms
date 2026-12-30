@@ -20,8 +20,7 @@ class LookWord {
 
   /// How high the word stands over the pool, so a last letter that hangs
   /// under the line (ر, ز, و) is still read.
-  double get lift =>
-      text.isNotEmpty && 'رزو'.contains(text[text.length - 1])
+  double get lift => text.isNotEmpty && 'رزو'.contains(text[text.length - 1])
       ? (painter.text!.style!.fontSize! * 0.16)
       : 0;
 
@@ -67,7 +66,10 @@ class LookWord {
     final plain = paint(text, 100);
     final at = joint(text);
     // The plain word takes at most [share] of the line; the join the rest.
-    var size = math.min(maxSize, width / plain.width * 100 * (at < 0 ? 1 : share));
+    var size = math.min(
+      maxSize,
+      width / plain.width * 100 * (at < 0 ? 1 : share),
+    );
     var out = text;
     if (at >= 0) {
       final one =

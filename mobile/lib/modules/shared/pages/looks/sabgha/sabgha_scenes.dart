@@ -258,8 +258,9 @@ class LookSizes extends StatelessWidget {
                           fontFamily: face,
                           fontSize: 16.5,
                           fontWeight: FontWeight.w600,
-                          color: (s.key == chosen ? onColor : color)
-                              .withValues(alpha: s.inStock ? 1 : .55),
+                          color: (s.key == chosen ? onColor : color).withValues(
+                            alpha: s.inStock ? 1 : .55,
+                          ),
                           decoration: s.inStock
                               ? null
                               : TextDecoration.lineThrough,
@@ -410,7 +411,9 @@ class _Wells extends StatelessWidget {
             _well(
               context,
               item,
-              dyes.isEmpty ? LookTones.ink : dyes[(i * 3 + 2) % dyes.length].color,
+              dyes.isEmpty
+                  ? LookTones.ink
+                  : dyes[(i * 3 + 2) % dyes.length].color,
               size,
             ),
         ],

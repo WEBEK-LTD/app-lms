@@ -50,6 +50,7 @@ import 'studio_live_status.dart';
 import 'studio_live_looks.dart';
 // 129 Premium motion & media: the slider's looks, stories, a ticker, a video
 // or parallax banner, a gallery, before and after, entrances on first show.
+import 'looks/look_source.dart';
 import 'studio_before_after.dart';
 import 'studio_gallery.dart';
 import 'studio_marquee.dart';
@@ -137,7 +138,9 @@ class StudioPageView extends ConsumerWidget {
             (first.type == StudioNodeType.photoHero ||
                 first.type == StudioNodeType.mapHeader ||
                 // 228 The product page's photos as a full-bleed pager.
-                _isPagerGallery(first)) &&
+                _isPagerGallery(first) ||
+                // 311 A look's scene at the page's top.
+                _isLookTop(first)) &&
             first.margin == null
         ? first
         : null;
@@ -146,11 +149,18 @@ class StudioPageView extends ConsumerWidget {
     // and the app's name over it; any other page as before: its elements
     // below the bar, the buttons alone.
     final overCover = overlay && studioStartsWithCover(body);
+    // 311 A look's scene under a transparent header keeps what is read
+    // clear of the header too.
+    final lookTop = overCover ? _lookTopOf(body) : null;
     final scope = StudioScope(
       pageSlug: pageSlug,
       dark: dark,
-      bleedId: bleed?.id,
-      topInset: bleed == null ? 0 : top,
+      bleedId: bleed?.id ?? lookTop?.id,
+      topInset: lookTop != null
+          ? top + _lookHeader
+          : bleed == null
+          ? 0
+          : top,
     );
     bool pinned(StudioNode n) => n.pin != StudioPin.none;
     final pinnedTop = [
@@ -326,8 +336,21 @@ class StudioPageView extends ConsumerWidget {
           dark ? (page.darkBackground ?? page.background) : page.background,
         ) ??
         p.background;
-    final scope = StudioScope(pageSlug: pageSlug, dark: dark);
     final header = page.header;
+    // 311 A look's scene over the screen (the shop's, the bag's top), under
+    // the status bar and a transparent header, or without a header.
+    final lookTop =
+        header == null ||
+            (header.type == StudioHeaderType.transparent &&
+                header.style == null)
+        ? _lookTopOf(body)
+        : null;
+    final scope = StudioScope(
+      pageSlug: pageSlug,
+      dark: dark,
+      bleedId: lookTop?.id,
+      topInset: lookTop == null ? 0 : top + (header == null ? 0 : _lookHeader),
+    );
 
     final pinnedTop = [
       for (final n in body.children)
@@ -384,17 +407,19 @@ class StudioPageView extends ConsumerWidget {
         : Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              StatusBarOn(
-                color: background,
-                child: header != null
-                    ? StudioHeaderView(
-                        header: header,
-                        top: top,
-                        scope: scope,
-                        back: pushed && header.type == StudioHeaderType.title,
-                      )
-                    : SizedBox(height: top),
-              ),
+              // 311 The scene has its place, the header lies over it.
+              if (lookTop == null)
+                StatusBarOn(
+                  color: background,
+                  child: header != null
+                      ? StudioHeaderView(
+                          header: header,
+                          top: top,
+                          scope: scope,
+                          back: pushed && header.type == StudioHeaderType.title,
+                        )
+                      : SizedBox(height: top),
+                ),
               if (pinnedTop.isNotEmpty) _pinnedColumn(pinnedTop, scope),
               Expanded(child: rest),
             ],
@@ -425,6 +450,31 @@ class StudioPageView extends ConsumerWidget {
               },
             ),
           ),
+          if (lookTop != null)
+            PositionedDirectional(
+              top: 0,
+              start: 0,
+              end: 0,
+              child: Builder(
+                builder: (context) {
+                  final under = _ScrolledUnder.of(context);
+                  return header == null
+                      ? AnimatedContainer(
+                          duration: const Duration(milliseconds: 180),
+                          height: top,
+                          color: background.withValues(alpha: under ? 1 : 0),
+                        )
+                      : StudioHeaderView(
+                          header: header,
+                          top: top,
+                          scope: scope,
+                          overCover: true,
+                          scrolledUnder: under,
+                          pageBackground: background,
+                        );
+                },
+              ),
+            ),
           // The title header has its own; without a header the screen has
           // (130.20 a premium header has its round one).
           if (pushed &&
@@ -441,9 +491,10 @@ class StudioPageView extends ConsumerWidget {
     );
     // 124.7 Opened on top of the tabs, the page is over the screen's own
     // Scaffold, not in one: its header's words need the app's text style.
+    final shown = lookTop == null ? view : _ScrolledUnder(child: view);
     return pushed
-        ? Material(type: MaterialType.transparency, child: view)
-        : view;
+        ? Material(type: MaterialType.transparency, child: shown)
+        : shown;
   }
 
   Widget _pinnedColumn(List<StudioNode> nodes, StudioScope scope) => Column(
@@ -575,8 +626,25 @@ bool studioStartsWithCover(StudioNode body) {
       first.type == StudioNodeType.parallaxBanner ||
       // 228 And the product page's photos as a full-bleed pager.
       _isPagerGallery(first) ||
+      _isLookTop(first) ||
       first.scrim != null;
 }
+
+/// 311 The height of a transparent header over a look's scene.
+const _lookHeader = 60.0;
+
+/// 311 The look's scene a page starts with, if it starts with one.
+StudioNode? _lookTopOf(StudioNode body) {
+  final first = body.children
+      .where((n) => n.pin == StudioPin.none && !n.hidden)
+      .firstOrNull;
+  return first != null && _isLookTop(first) ? first : null;
+}
+
+/// 311 A look's scene that is a page's top (not its lists).
+bool _isLookTop(StudioNode node) =>
+    node.type == StudioNodeType.lookScene &&
+    const {'hero', 'shop', 'cart', 'product'}.contains(node.look?.scene);
 
 /// 228 A product page's photos drawn as a full-bleed pager (its first look).
 bool _isPagerGallery(StudioNode node) =>
@@ -2128,6 +2196,14 @@ class StudioNodeView extends ConsumerWidget {
       case StudioNodeType.spinWheel:
         // 289.15 The shop's spin wheel's banner.
         return StudioWheelBanner(title: _text(context), color: color);
+      case StudioNodeType.lookScene:
+        // 311 Under a header lying over it, its top is the header's too.
+        return StudioLookScene(
+          node: node,
+          scope: scope,
+          style: _textStyle(ref, color),
+          topInset: scope.bleedId == node.id ? scope.topInset : 0,
+        );
       case StudioNodeType.liveShopping:
         // 289.17 The shop's live shopping's banner.
         return StudioLiveBanner(title: _text(context), color: color);
