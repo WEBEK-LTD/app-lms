@@ -34,7 +34,7 @@ const EDITOR = ["lms", "store", "restaurant", "booking", "clinic", "fitness", "r
 const SHELVES: Record<string, number> = {
   premium_academy: 2,
   instructors: 2,
-  school: 3,
+  school: 4,
   food: 2,
   marketplace: 2,
   delivery: 2,
@@ -131,16 +131,16 @@ test("a new account chooses Nour Academy and gets the whole demo in the app edit
   // 295 Each of Studio's with every template an app of its kind can start from, each template once.
   for (const [id, count] of Object.entries(SHELVES)) await expect(own.locator(`[data-shelf="${id}"] a[data-template]`), id).toHaveCount(count);
   const templates = await own.locator("a[data-template]").evaluateAll((links) => links.map((a) => a.getAttribute("data-template")));
-  expect(TEMPLATES).toBe(67);
+  expect(TEMPLATES).toBe(68);
   expect(templates).toHaveLength(TEMPLATES);
   expect(new Set(templates).size).toBe(TEMPLATES);
-  await expect(own.locator("[data-template-count]")).toHaveText("67 templates");
+  await expect(own.locator("[data-template-count]")).toHaveText("68 templates");
   // All of them are in the page as it comes, before any script.
   const page = await (await own.request.get("/start")).text();
   expect(page.match(/ data-template="/g)).toHaveLength(TEMPLATES);
   // The buttons show one kind of business, and the address keeps it.
   const kinds = own.getByRole("group", { name: "Show the templates for" });
-  await expect(kinds.getByRole("button", { name: "All 67" })).toHaveAttribute("aria-pressed", "true");
+  await expect(kinds.getByRole("button", { name: "All 68" })).toHaveAttribute("aria-pressed", "true");
   await kinds.getByRole("button", { name: "Cars 5" }).click();
   await expect.poll(() => shelvesShown(own)).toEqual(["car_showroom"]);
   for (const id of ["majd", "diwan", "mizan", "layan", "raya"]) await expect(own.locator(`a[data-template="showroom_${id}"]`)).toBeVisible();
@@ -151,7 +151,7 @@ test("a new account chooses Nour Academy and gets the whole demo in the app edit
   await kinds.getByRole("button", { name: "Kids & toys 8" }).click();
   await expect.poll(() => shelvesShown(own)).toEqual(["kids", "toys"]);
   await fitsPhone(own);
-  await kinds.getByRole("button", { name: "All 67" }).click();
+  await kinds.getByRole("button", { name: "All 68" }).click();
   await expect.poll(() => shelvesShown(own)).toEqual(STUDIO);
   await expect(own).toHaveURL(/\/start$/);
   await own.locator("[data-classic] > summary").click();
@@ -319,7 +319,7 @@ test("in Arabic and dark, Studio's New project opens the same page with Studio c
   await expect(own.locator('[data-section="studio"]')).toBeVisible();
   await expect(own.locator('[data-section="editor"]')).toBeHidden();
   expect(await demosIn(own, "studio")).toEqual(STUDIO);
-  await expect(own.locator("[data-template-count]")).toHaveText("67 تمبلت");
+  await expect(own.locator("[data-template-count]")).toHaveText("68 تمبلت");
   await expect(own.getByRole("group", { name: "اعرض تمبلتات" }).getByRole("button", { name: "العربيات 5" })).toBeVisible();
   // Dark: the page in Midnight, Studio's cards dark with gold.
   await expect.poll(() => own.locator("[data-picker-step]").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(14, 13, 36)");
@@ -383,7 +383,7 @@ test("Masar Rides started in its look B is the horizon", async () => {
   await own.goto("/start?new=1&for=studio");
   // 267 The school has a third look, The crest, between its A and B; 312 a fourth, The model, before them all.
   expect(await own.locator('[data-shelf="school"] a[data-template]').evaluateAll((links) => links.map((a) => a.getAttribute("data-template")))).toEqual(["school_signature_d", "school_signature_a", "school_signature_c", "school_signature_b"]);
-  await expect(own.locator('[data-shelf="school"]')).toContainText("3 templates");
+  await expect(own.locator('[data-shelf="school"]')).toContainText("4 templates");
   // A look opens its demo's page with it chosen; the demo itself, the page as it is.
   await expect(own.locator('a[data-template="rides_signature_b"]')).toHaveAttribute("href", "/start/rides?new=1&look=b");
   await own.locator('[data-section="studio"] a[data-demo="rides"]').click();
