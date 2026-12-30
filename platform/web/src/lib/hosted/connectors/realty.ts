@@ -14,6 +14,8 @@ import type { Connector, ConnectorRequest, ConnectorResult } from "./types";
 export interface RealtyConnectorDeps {
   store: DataStore;
   app: App;
+  /** 310.8 The real estate company is in the app's plan (default true). */
+  on?: boolean;
   assetUrl: (assetId: string) => string;
   realty: () => Promise<RealtyStore>;
   settings: (app: App) => Promise<RealtySettings>;
@@ -51,6 +53,7 @@ export class RealtyConnector implements Connector {
     const p = request.path;
     const mine = p[0] === "me" && p[1] === "realty";
     if (p[0] !== "realty" && !mine) return null;
+    if (this.deps.on === false) return error(403, "feature_disabled", "This isn't available in this app.");
     const route = `${request.method} /${p.map((part, i) => (i >= 2 && /^\d+$/.test(part) ? ":id" : part)).join("/")}`;
     const id = idOf(p.find((part, i) => i >= 2 && /^\d+$/.test(part)));
     switch (route) {

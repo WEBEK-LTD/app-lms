@@ -3,6 +3,7 @@ import type { Strings } from "../types";
 /** 309 The real estate company: its clients (CRM), projects, units, properties and settings. */
 export const en = {
   notHere: "These pages are for Real estate company projects in Yallapp Studio.",
+  notOnPlan: "Real estate companies aren't in this project's plan yet: you can set everything up here, and the app shows your projects once they are. <link>See the plans</link>.",
   clients: "Clients",
   client: "Client",
   projects: "Projects",
@@ -497,6 +498,7 @@ type Messages = Strings<typeof en>;
 
 export const ar: Messages = {
   notHere: "الصفحات دي لمشاريع «شركة عقارات» في Yallapp Studio.",
+  notOnPlan: "شركة العقارات لسه مش ضمن باقة المشروع ده: تقدر تجهّز كل حاجة هنا، والتطبيق هيعرض مشاريعك أول ما تبقى ضمنها. <link>شوف الباقات</link>.",
   clients: "العملاء",
   client: "عميل",
   projects: "المشاريع",
@@ -989,6 +991,7 @@ export const ar: Messages = {
 
 export const tr: Messages = {
   notHere: "Bu sayfalar Yallapp Studio'daki Emlak şirketi projeleri içindir.",
+  notOnPlan: "Gayrimenkul şirketi henüz bu projenin planında yok: her şeyi burada hazırlayabilirsiniz, plana eklendiğinde uygulama projelerinizi gösterir. <link>Planları görün</link>.",
   clients: "Müşteriler",
   client: "Müşteri",
   projects: "Projeler",

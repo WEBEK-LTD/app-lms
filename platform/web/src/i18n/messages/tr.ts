@@ -552,6 +552,7 @@ export const tr: Messages = {
     forUniversity: "üniversiteler",
     forTravel: "seyahat",
     forCarShowroom: "otomobil galerileri",
+    forRealty: "gayrimenkul şirketleri",
     everyPlan: "Her Studio paketinde olanlar",
     base1: "Studio düzenleyicisi ve öğeleri",
     base2: "Anlık bildirimler",

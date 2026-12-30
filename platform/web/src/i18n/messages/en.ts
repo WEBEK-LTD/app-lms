@@ -570,6 +570,7 @@ export const en = {
     forUniversity: "universities",
     forTravel: "travel",
     forCarShowroom: "car showrooms",
+    forRealty: "real estate companies",
     everyPlan: "Every Studio plan has",
     base1: "The Studio editor and its elements",
     base2: "Push notifications",

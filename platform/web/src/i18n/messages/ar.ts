@@ -552,6 +552,7 @@ export const ar: Messages = {
     forUniversity: "الجامعات",
     forTravel: "السفر",
     forCarShowroom: "معارض السيارات",
+    forRealty: "شركات العقارات",
     everyPlan: "تتضمّن كل باقات Studio",
     base1: "محرر Studio وعناصره",
     base2: "الإشعارات الفورية",

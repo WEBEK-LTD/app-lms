@@ -98,7 +98,7 @@ export function connectorFor(
     /** 260 Car showrooms are in the app's plan. */
     showroom?: boolean;
     /** 310 A real estate company's store, settings and team (lib/realty/hosted.ts); left out, its app has no content here. */
-    realty?: Pick<RealtyConnectorDeps, "realty" | "settings" | "people" | "onNews">;
+    realty?: Pick<RealtyConnectorDeps, "realty" | "settings" | "people" | "onNews" | "on">;
     /** 289 A store's boutiques are in the app's plan (lib/market/plan.ts `boutiquesOn`). */
     boutiques?: boolean;
     /** 91.3 A customer asked to return an order. */
