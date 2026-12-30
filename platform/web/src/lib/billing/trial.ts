@@ -9,11 +9,11 @@ import { renewsBy } from "./subscriptions";
 /**
  * 320 A free trial on an account's first plan payment, once (the owner, 30
  * December 2026: "7 days, applied at the first payment only"): the client
- * gives a card or PayPal, pays nothing that day, and the gateway charges the
- * plan by itself when the days are over; cancelled before, it charges
- * nothing. Only where the gateway renews on its own (subscriptions.ts
- * `renewsBy`): a payment made once (for life, a bank transfer, PayPal's 6, 24
- * and 36 months) has no later charge to wait for, and is paid as before.
+ * gives a card, pays nothing that day, and Stripe charges the plan by itself
+ * when the days are over; cancelled before, it charges nothing. Stripe only
+ * (Yallapp takes no other for now), and only a period it renews: a plan for
+ * life is paid once, so it has no later charge to wait for and is paid as
+ * before.
  */
 export const DEFAULT_TRIAL: PlanTrialSetting = { days: 7, publishing: false };
 
@@ -28,7 +28,7 @@ export async function planTrial(store: DataStore, options: { fresh?: boolean } =
   return { days, publishing: saved.publishing === true };
 }
 
-/** Whether a gateway can start this period with a trial. */
+/** Whether this period can start with a trial: one Stripe renews on its own. */
 export function trialPossible(provider: PaymentAccount["provider"], period: PeriodKey): boolean {
-  return renewsBy(provider, paymentMonthsOf(period));
+  return provider === "stripe" && renewsBy(provider, paymentMonthsOf(period));
 }
