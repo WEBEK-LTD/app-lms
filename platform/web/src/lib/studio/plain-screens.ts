@@ -18,8 +18,8 @@ import type { ItemSource } from "../pages/types";
 export type PlainRows = ItemSource | ScreenRows;
 
 export type PlainScreen =
-  /** Two by two, as the app lists products and cars, or a row each; `search`: under the app's search field. */
-  | { look: "cards" | "rows"; from: PlainRows; most: number; search?: true }
+  /** Two by two, as the app lists products and cars, a row each, or each large across the screen, as it shows a company's projects (310); `search`: under the app's search field. */
+  | { look: "cards" | "rows" | "large"; from: PlainRows; most: number; search?: true }
   /** One entry large, then what it holds. */
   | { look: "one"; from: PlainRows; rows?: PlainRows; most?: number }
   | { look: "chat" }
@@ -43,6 +43,7 @@ const LISTS: Partial<Record<AppType, ItemSource>> = {
 
 const rows = (from: PlainRows, most = 6): PlainScreen => ({ look: "rows", from, most });
 const cards = (from: PlainRows, most = 6): PlainScreen => ({ look: "cards", from, most });
+const large = (from: PlainRows, most = 4, search = false): PlainScreen => ({ look: "large", from, most, ...(search ? { search } : {}) });
 const one = (from: PlainRows, held?: PlainRows, most = 4): PlainScreen => ({ look: "one", from, ...(held ? { rows: held, most } : {}) });
 const own = (icon: IconName, from?: PlainRows): PlainScreen => ({ look: "own", icon, ...(from ? { from } : {}) });
 
@@ -162,9 +163,9 @@ const SCREENS: Record<string, PlainScreen> = {
   showroom_sell: own("directions_car"),
   my_showroom: own("directions_car"),
   // 310 A real estate company.
-  realty_home: cards("realty_projects", 4),
-  realty_search: cards("realty_projects"),
-  realty_saved: cards("realty_projects", 4),
+  realty_home: large("realty_projects"),
+  realty_search: large("realty_projects", 4, true),
+  realty_saved: large("realty_projects", 2),
   realty_project: one("realty_projects"),
   realty_unit: one("realty_projects"),
   realty_tour: one("realty_projects"),
@@ -189,9 +190,10 @@ const SCREENS: Record<string, PlainScreen> = {
 export function plainScreen(screen: string, engine?: string | null): PlainScreen {
   const list = LISTS[(engine ?? "store") as AppType] ?? "products";
   // A shop's products and a showroom's cars two by two, the rest a row each.
-  const grid = list === "products" || list === "showroom_cars" || list === "hotels" || list === "realty_projects";
-  if (screen === "search") return { look: grid ? "cards" : "rows", from: list, most: 6, search: true };
-  if (screen === "favorites") return { look: grid ? "cards" : "rows", from: list, most: grid ? 4 : 3 };
+  const grid = list === "products" || list === "showroom_cars" || list === "hotels";
+  const look = list === "realty_projects" ? "large" : grid ? "cards" : "rows";
+  if (screen === "search") return { look, from: list, most: 6, search: true };
+  if (screen === "favorites") return { look, from: list, most: grid ? 4 : 3 };
   if (screen === "cart") return rows(engine === "food" ? "dishes" : "products", 3);
   const drawn = SCREENS[screen] ?? own("person");
   return drawn.look === "own" ? { ...drawn, id: screen } : drawn;

@@ -176,6 +176,7 @@ export function PlainScreenDrawing({ screen, title, pickable, dark, background, 
           {list.map((e) => card(e, screen.from))}
         </span>,
       );
+    else if (screen.look === "large") drawn.push(...list.map((e) => large(e, screen.from)));
     else if (screen.look === "one") drawn.push(...list.map((e) => large(e, screen.from)), ...held.map((e) => row(e, screen.rows!)));
     else drawn.push(...list.map((e) => row(e, screen.from)));
     // The content hasn't what the screen lists: quietly, what it is.
