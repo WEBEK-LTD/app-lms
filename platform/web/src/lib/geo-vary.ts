@@ -63,6 +63,18 @@ export function pageVaryHeaders(): { key: string; value: string }[] {
   return [{ key: "Netlify-Vary", value: `query=${[...CACHE_VARY_QUERY, FRESH_QUERY].join("|")},cookie=${SESSION_VARY_COOKIES.join("|")}` }];
 }
 
+/**
+ * 317.14 For an address that answers `public` and reads its query: Netlify's
+ * Next.js runtime leaves the query out of its cache's key unless it is named
+ * here. Without it the first answer went to everyone for as long as it was
+ * kept: the live activity's cards in the language of whoever came first, and
+ * one search's fonts for every search. `public-answers.test.ts` holds every
+ * such address to it.
+ */
+export function varyByQuery(...names: [string, ...string[]]): { "netlify-vary": string } {
+  return { "netlify-vary": `query=${names.join("|")}` };
+}
+
 /** 268 The cached pages' headers: the cache key above and how long Netlify keeps a copy (browsers keep none). */
 export function cachedPageHeaders(): { key: string; value: string }[] {
   return [...pageVaryHeaders(), { key: "Netlify-CDN-Cache-Control", value: `public, durable, s-maxage=${CACHE_SECONDS}, stale-while-revalidate=86400` }];

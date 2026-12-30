@@ -3,6 +3,7 @@ import { badgeSvg } from "@/lib/download-page/badge";
 import { SLUG_PATTERN } from "@/lib/download-page/slug";
 import { DOWNLOAD_LANGS } from "@/lib/download-page/words";
 import type { DownloadPageLang } from "@/lib/data/types";
+import { varyByQuery } from "@/lib/geo-vary";
 import { errorResponse } from "@/lib/http";
 import { storeLinks } from "@/lib/links/fallback";
 
@@ -27,6 +28,7 @@ export async function GET(request: Request, { params }: RouteContext<"/get/[slug
     headers: {
       "content-type": "image/svg+xml; charset=utf-8",
       "cache-control": "public, max-age=3600",
+      ...varyByQuery("lang"),
       // On other websites: their pages may show it; nothing in it runs.
       "access-control-allow-origin": "*",
       "cross-origin-resource-policy": "cross-origin",
