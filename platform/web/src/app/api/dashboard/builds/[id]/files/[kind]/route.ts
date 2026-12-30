@@ -32,9 +32,12 @@ export async function GET(_: Request, { params }: RouteContext<"/api/dashboard/b
   if (own && app && !context.staff) {
     // 187 The app itself only while it has a paid plan (our team managing the account aside).
     if (planNeededFor(kind) && !(await appPlanActive(store, app, now))) return refused("plan");
-    const { ok, request } = await mayHaveFile(store, app, { kind, variant: build.variant }, now);
-    if (!ok) return refused("request");
-    if (request) await store.countFileRequestDownload(request.id, now);
+    // One the build doesn't have can't be asked for either: "not available", below.
+    if (build.artifacts.some((file) => file.kind === kind)) {
+      const { ok, request } = await mayHaveFile(store, app, { kind, variant: build.variant }, now);
+      if (!ok) return refused("request");
+      if (request) await store.countFileRequestDownload(request.id, now);
+    }
   }
   return buildFileRedirect(own ? build : null, kind, "/dashboard/builds");
 }
