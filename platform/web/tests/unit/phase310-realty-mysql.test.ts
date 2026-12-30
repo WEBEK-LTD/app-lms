@@ -5,7 +5,7 @@ import { createPool, MysqlStore } from "@/lib/data/mysql";
 import { MysqlRealtyStore } from "@/lib/realty/store/mysql";
 import { realtyStoreSuite } from "./realty-store-suite";
 
-/** 310 The same suite on MySQL or MariaDB (migration 0214). Runs only with YALLAPP_TEST_DATABASE_URL. */
+/** 310 The same suite on MySQL or MariaDB (migration 0220). Runs only with YALLAPP_TEST_DATABASE_URL. */
 const url = process.env.YALLAPP_TEST_DATABASE_URL;
 
 describe.skipIf(!url)("310 on MySQL", () => {

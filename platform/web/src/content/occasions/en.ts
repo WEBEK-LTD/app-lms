@@ -227,7 +227,7 @@ export const BLACK_FRIDAY_EN: OccasionText = {
         text: "From your account to the stores, under your own name.",
         items: [
           ["Five stores", "Google Play, the App Store, Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps."],
-          ["Every file you need", "The Android APK and App Bundle, the iOS build, your signing key, and your store icon, graphics and texts."],
+          ["Every file you need", "The Android APK and App Bundle, the iPhone app sent to TestFlight, and your store icon, graphics and texts."],
           ["We publish it for you", "On every plan we publish your app and every new version for you, in your own developer accounts: on Google Play and, when your plan has the iOS app, on the App Store. In Samsung's, Huawei's and Xiaomi's stores you publish it yourself, with our step-by-step guides."],
           ["Your own developer accounts", "Google charges a one-time fee and Apple a yearly one, paid to them, not to us. Samsung, Huawei and Xiaomi accounts are free."],
           ["Keys kept safe", "Store, payment and signing keys are encrypted and never shown again, and a saved Android signing key is never replaced, so you can always update your app."],

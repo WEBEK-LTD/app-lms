@@ -90,6 +90,19 @@ describe.skipIf(!url)("274 on MySQL", () => {
     expect(heads.map((h) => h.number)).toEqual(heads.map((h) => h.number).sort((x, y) => y - x));
     expect(await store.listNewestBuilds([], 3)).toEqual([]);
 
+    // 314 The apps whose iPhone app GitHub had no Mac for, by a finished build's cause; not one back in the queue, nor another cause.
+    const noMac = { code: "ios_no_mac_runner" as const, stage: "ios" as const, log: "GitHub had no xcode-27 runner." };
+    const [firstBuild, secondBuild] = await store.listBuildsByApp(a.app.id, 2, "app");
+    await store.updateBuild(firstBuild!.id, { failure: noMac, status: "ready" }, NOW);
+    await store.updateBuild(secondBuild!.id, { failure: noMac, status: "failed" }, NOW);
+    const [queuedBuild] = await store.listBuildsByApp(b.app.id, 1, "app");
+    await store.updateBuild(queuedBuild!.id, { failure: noMac, status: "queued" }, NOW);
+    const [signingBuild] = await store.listBuildsByApp(other.app.id, 1, "app");
+    await store.updateBuild(signingBuild!.id, { failure: { code: "ios_signing", stage: "ios" }, status: "failed" }, NOW);
+    const theseApps = [a.app.id, b.app.id, other.app.id];
+    expect((await store.listAppsWithoutMac(NOW)).filter((id) => theseApps.includes(id))).toEqual([a.app.id]);
+    expect((await store.listAppsWithoutMac(new Date(NOW.getTime() + 60_000))).filter((id) => theseApps.includes(id))).toEqual([]);
+
     const row = { variant: "customer" as const, firebaseProjectId: "yallapp-push-01", identifier: "com.jobs.app", firebaseAppId: null, status: "pending" as const, operation: null, error: null, apnsConfiguredAt: null, createdAt: NOW, updatedAt: NOW };
     for (const app of [a.app, b.app, other.app]) for (const platform of ["ios", "android"] as const) await store.saveAppFirebaseApp({ ...row, appId: app.id, platform });
     const rows = await store.listFirebaseAppsOfApps([a.app.id, b.app.id]);

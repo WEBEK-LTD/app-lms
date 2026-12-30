@@ -71,6 +71,7 @@ export async function POST(request: Request): Promise<Response> {
       // 87.4 Automatic builds: the checks before them, and the pipeline started at once.
       preflight: preflightDeps(store),
       startPipeline,
+      teamMail,
       // 140 A build waiting 10 minutes with no run going: the pipeline asked again.
       pipelineRuns,
       // 139 The store screenshots' workflow, started once when a run was queued.

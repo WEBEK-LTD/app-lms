@@ -154,7 +154,7 @@ export const tr: Messages = {
     lookArabic: "Arapça, sağdan sola",
     seeAllFeatures: "Tüm özellikleri görün",
     setup: "<b>Adım adım kurulum.</b> Uygulama türü, içerik, marka, mağaza sayfası ve yayın; her biri ilerledikçe kontrol edilir.",
-    builds: "<b>Her derleme indirmeye hazır.</b> APK, App Bundle, iOS derlemesi, imzalama anahtarı ve mağaza görselleri.",
+    builds: "<b>Her derleme indirmeye hazır.</b> APK, App Bundle ve mağaza görselleri; iPhone uygulaması TestFlight'a gönderilir.",
     howInDetail: "Ayrıntılı olarak nasıl çalışır",
     compareFeatures: "Tüm özellikleri karşılaştırın",
     kindsLabel: "Uygulama türleri",
