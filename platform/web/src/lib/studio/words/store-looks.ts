@@ -8,7 +8,7 @@ import { typeWords } from "./words";
 export const STORE_LOOK_WORDS = typeWords({
   en: {
     lkShop: "Shop",
-    lkBag: "Bag",
+    lkBag: "Cart",
     lkNew: "Just in",
     lkCategories: "Shop by category",
     lkSabghaHero: "Pick a dye. The cloth drinks it.",
@@ -17,6 +17,7 @@ export const STORE_LOOK_WORDS = typeWords({
     lkBaytHero: "Make yourself at home",
     lkDolabHero: "What will you wear tomorrow?",
     lkKoshkHero: "Brand new",
+    lkKoshkPull: "Pull to open",
     lkMalaabHero: "You are the coach",
     lkMalaabNew: "New signings",
     lkTarziHero: "Cut to your size",
@@ -24,7 +25,7 @@ export const STORE_LOOK_WORDS = typeWords({
   },
   ar: {
     lkShop: "تسوّق",
-    lkBag: "الحقيبة",
+    lkBag: "السلة",
     lkNew: "وصل حديثًا",
     lkCategories: "تسوّق حسب القسم",
     lkSabghaHero: "اختر اللون، والقماش يشربه.",
@@ -33,6 +34,7 @@ export const STORE_LOOK_WORDS = typeWords({
     lkBaytHero: "البيت بيتك",
     lkDolabHero: "ماذا سترتدي غدًا؟",
     lkKoshkHero: "جديد تمامًا",
+    lkKoshkPull: "اسحب وافتح",
     lkMalaabHero: "أنت المدرب",
     lkMalaabNew: "الصفقات الجديدة",
     lkTarziHero: "على مقاسك",
@@ -49,6 +51,7 @@ export const STORE_LOOK_WORDS = typeWords({
     lkBaytHero: "Kendi evin gibi",
     lkDolabHero: "Yarın ne giyeceksin?",
     lkKoshkHero: "Yepyeni",
+    lkKoshkPull: "Çek ve aç",
     lkMalaabHero: "Teknik direktör sensin",
     lkMalaabNew: "Yeni transferler",
     lkTarziHero: "Tam bedenine göre",

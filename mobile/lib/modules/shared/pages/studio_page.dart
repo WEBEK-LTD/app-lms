@@ -369,7 +369,11 @@ class StudioPageView extends ConsumerWidget {
       builder: (context) => MediaQuery.removePadding(
         context: context,
         removeTop: true,
-        child: StudioScreenScope(hidesTitle: header != null, child: hosted),
+        child: StudioScreenScope(
+          hidesTitle: header != null,
+          named: (lookTop?.text ?? '').trim().isNotEmpty,
+          child: hosted,
+        ),
       ),
     );
     final Widget rest = over.children.isEmpty

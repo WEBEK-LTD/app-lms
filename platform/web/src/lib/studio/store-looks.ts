@@ -47,6 +47,8 @@ interface LookSpec {
   fresh: SectionWord;
   bar: TabBarStyle;
   variants: "chips" | "swatches" | "grid";
+  /** The home's header stands over its scene instead of lying on it, on this colour (the wardrobe's board, the kiosk's awning). */
+  board?: { day: string; night: string; ink: string; nightInk: string };
   /** Dark walls by day too: the app is always in its dark mode, so its own words read on them. */
   night?: true;
 }
@@ -73,13 +75,13 @@ export const STORE_LOOKS_SPEC: Record<StoreLook, LookSpec> = {
   dolab: {
     ink: { page: "#E9E0D1", darkPage: "#1E1915", surface: "#FAF5EA", darkSurface: "#2A241F", line: "#C9B99F", darkLine: "#4A4036", ink: "#2A2420", darkInk: "#F3EADB", muted: "#66594B", darkMuted: "#B9AB98", accent: "#A03324", darkAccent: "#E79A8C", onAccent: "#F7F0E3" },
     fill: "#2A2420", onFill: "#F7F0E3", darkFill: "#F3EADB", darkOnFill: "#2A2420", over: "#2A2420",
-    face: "Zain", text: "Zain", radius: 2, hero: "lkDolabHero", fresh: "lkNew", variants: "grid",
+    face: "Zain", text: "Zain", radius: 2, board: { day: "#E9E0D1", night: "#2A241F", ink: "#2A2420", nightInk: "#F3EADB" }, hero: "lkDolabHero", fresh: "lkNew", variants: "grid",
     bar: { design: "classic", radius: 0, margin: 0, labels: "always", background: "#FAF5EA", dark_background: "#2A241F", active: "#2A2420", dark_active: "#F3EADB", inactive: "#66594B", dark_inactive: "#B9AB98" },
   },
   koshk: {
     ink: { page: "#F6EFDF", darkPage: "#14110F", surface: "#FFFAF0", darkSurface: "#221D19", line: "#14110F", darkLine: "#5B5347", ink: "#14110F", darkInk: "#F6EFDF", muted: "#5B5347", darkMuted: "#BFB5A3", accent: "#2A3CFF", darkAccent: "#8C97FF", onAccent: "#FFFAF0" },
     fill: "#14110F", onFill: "#FFFAF0", darkFill: "#FFC400", darkOnFill: "#14110F", over: "#FFFAF0",
-    face: "Lalezar", text: "Baloo Bhaijaan 2", radius: 0, hero: "lkKoshkHero", fresh: "lkNew", variants: "chips",
+    face: "Lalezar", text: "Baloo Bhaijaan 2", radius: 0, board: { day: "#FFC400", night: "#FFC400", ink: "#14110F", nightInk: "#14110F" }, hero: "lkKoshkHero", fresh: "lkNew", variants: "chips",
     bar: { design: "pill", radius: 0, margin: 0, labels: "active", background: "#FFC400", dark_background: "#221D19", active: "#14110F", dark_active: "#FFC400", inactive: "#4A3A00", dark_inactive: "#BFB5A3" },
   },
   malaab: {
@@ -111,6 +113,8 @@ function scene(ctx: SectionContext, look: StoreLook, which: LookScene, word: Sec
     background: s.ink.page,
     dark_background: s.ink.darkPage,
     ...(word ? { text: ctx.w(word) } : {}),
+    // The kiosk's round sticker says how the wrap opens.
+    ...(look === "koshk" && which === "hero" ? { title: ctx.w("lkKoshkPull") } : {}),
   };
 }
 
@@ -130,7 +134,7 @@ export function storeLookHome(ctx: SectionContext, look: StoreLook): StudioPage 
   const s = STORE_LOOKS_SPEC[look];
   const { id } = kit(ctx, s.ink);
   return {
-    header: overScene(look, ["search", "cart"]),
+    header: s.board ? { type: "logo_actions", buttons: ["search", "cart"], background: s.board.day, color: s.board.ink, dark_background: s.board.night, dark_color: s.board.nightInk } : overScene(look, ["search", "cart"]),
     background: s.ink.page,
     dark_background: s.ink.darkPage,
     body: {

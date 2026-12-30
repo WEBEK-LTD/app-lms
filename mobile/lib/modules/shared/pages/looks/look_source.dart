@@ -225,6 +225,10 @@ class _StudioLookSceneState extends ConsumerState<StudioLookScene> {
             widget.node.height?.fixed ??
             (look.scene == 'hero'
                 ? (MediaQuery.sizeOf(context).height -
+                          // Under a header of its own, less by it.
+                          (widget.topInset > 0
+                              ? 0
+                              : MediaQuery.viewPaddingOf(context).top + 62) -
                           math.max(MediaQuery.paddingOf(context).bottom, 92))
                       .clamp(540.0, 1100.0)
                 : null),

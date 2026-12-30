@@ -20,6 +20,7 @@ import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/common.dart';
 import '../../../core/widgets/offer_widgets.dart';
 import '../../../core/widgets/rates_attribution.dart';
+import '../../../core/widgets/studio_screen_scope.dart';
 import '../../lms/data/lms_providers.dart' show ordersProvider;
 import '../data/cart_controller.dart';
 import '../data/store_providers.dart';
@@ -415,19 +416,23 @@ class _CartScreenState extends ConsumerState<CartScreen> {
       padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 12, 8),
       child: Row(
         children: [
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                context.l10n.tabCart,
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                  color: p.text,
+          // 311 Not again under a look's scene that says it.
+          if (StudioScreenScope.namedOf(context))
+            const Spacer()
+          else
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: Text(
+                  context.l10n.tabCart,
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    color: p.text,
+                  ),
                 ),
               ),
             ),
-          ),
           if (items.isNotEmpty)
             TextButton(onPressed: _clear, child: Text(context.l10n.emptyCart)),
         ],
