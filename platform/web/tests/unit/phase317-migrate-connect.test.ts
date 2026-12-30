@@ -1,6 +1,7 @@
 import { createServer, type AddressInfo, type Socket } from "node:net";
 import { spawn } from "node:child_process";
 import { describe, expect, it, vi } from "vitest";
+// @ts-expect-error a plain script, without type declarations
 import { connectWithTries } from "../../scripts/migrate-connect.mjs";
 
 /** 317.16 One connect that hangs or is refused no longer stops a deploy: the migration tries again. */
