@@ -240,7 +240,8 @@ They are not part of the theme, the demo import or any commit.
 - `stage3-app-en.jpg`, `stage3-app-ar.jpg`: the app panel.
   - The owner's title (default "Send flowers *from your phone*"). The lead
     and the perks are empty, so they are hidden.
-  - The store buttons are text buttons (no official badge is uploaded).
+  - The store buttons were text buttons when this picture was taken; since
+    1.4.0 they carry the App Store and Google Play logos.
   - The QR card points to the `/app` smart link.
   - The phone, tilted 7°, shows the sentence with the visitor's current
     answers and the real count, wrapped by the front ribbon, whose bow ties

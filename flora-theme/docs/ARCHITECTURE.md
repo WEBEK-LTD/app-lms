@@ -104,7 +104,7 @@ to `admin-post.php` (`action=yf_<module>_*`, nonce, `current_user_can`), and
 `yl-btn`, `yl-field`, `yl-f`, `yl-tbl`, `yf-item`, `yf-pill`, `yf-modal`…).
 
 Groups and suggested order: `store` (Delivery 10, Checkout 12, Currencies 14),
-`marketing` (Flash sales 20, Gifts 22, Offers 24, Popups 26), `site`
+`marketing` (Flash sales 20, Gifts 22, Offers 24, Popups 26, Email campaigns), `site`
 (Design 30, Header 32, Footer 34, Sections/Pages 36, Languages 38, SEO 40,
 Sign-in 42, Emails 44), `system` (General 90, Demo 95).
 
@@ -165,7 +165,7 @@ Sign-in 42, Emails 44), `system` (General 90, Demo 95).
 - Flash sales: `yf_flash_sale_active( $product )`, `yf_flash_sale_end( $product )`, `yf_flash_sale_products( $campaign_id = 0 )`, `yf_flash_campaigns()`.
 - Free gifts: rules from `yf_data( 'gifts' )`; shown on the product page and in the cart.
 - Offers: `yf_data( 'offers' )` (bundle, buy X get Y, quantity tiers, spend & save, free delivery over).
-- Popups: `yf_data( 'popups' )`, printed in `wp_footer`.
+- Popups: `yf_data( 'popups' )`, printed in `wp_footer`. Ready ones: `popup-starters.php`, art in `popup-art.php`; every one is off until switched on.
 
 ### Sections (module sections)
 - `yf_register_section( $id, $def )` with one schema of controls used by both editors; renders `template-parts/sections/<id>.php` through `yf_section( $id, $settings )`.
@@ -191,6 +191,13 @@ Sign-in 42, Emails 44), `system` (General 90, Demo 95).
 - `yf_mail( $to, $template_id, $vars = [], $lang = null )` sends a theme email in the recipient's language.
 - Templates registered with the `yf_mail_templates` filter (id => {title, vars, subject[lang], body[lang]}); auth registers `otp_code`, `magic_link`, `welcome`; delivery may register `recipient_delivered`.
 - Wraps WooCommerce emails in the theme's email design (`woocommerce/emails/*`), SMTP, log table `{$prefix}yf_mail_log`.
+
+### Email campaigns (module campaigns)
+- Screens `campaigns` (Emails, Designs, People, Settings), `campaign` (results) and `studio` (the editor). `yf_cmp_lib()` loads the design files; they are not loaded for visitors.
+- A design is JSON: rows of columns holding blocks (`design.php`), dressed by a look (`looks.php`). It is drawn twice, by `render.php` (what is sent) and by its line-by-line twin `assets/js/mail-render.js` (what the editor shows). Change both, then run `bin/check-mail-render.sh`.
+- Sending: `yf_cmp_launch( $id, $when )` fills the queue; `queue.php` sends it in batches on WordPress's cron, at most `cmp.per_hour` an hour. `track.php` counts opens and clicks, `unsubscribe.php` draws the goodbye page.
+- Ready designs: `starters.php`. Contacts share the newsletter table `{$prefix}yf_subscribers`, with the words agreed to and the confirmation date.
+- Moving countdowns are GIFs drawn by `gif.php` with the fonts in `assets/mail/digits/` (SIL Open Font License, see OFL.txt there).
 
 ### Occasions (module festive)
 Seasonal decorations that switch themselves on by date, drawn as modern light forms, petals, leaves, foil and snow (no heritage ornament: see PREMIUM-BAR.md, "Nothing traditional, at all"). Files: `inc/modules/festive/` (`settings.php` registry and defaults, `calendar.php` dates, `render.php` front end, `admin.php` Flora Admin › Marketing › Occasions, `hijri-table.php`), `assets/js/festive.js` (the engine, handle `yf-festive`), `assets/css/festive.css`, `assets/festive/*.svg` (self-drawn art), `assets/js/festive-admin.js` + `assets/css/festive-admin.css` (live previews).

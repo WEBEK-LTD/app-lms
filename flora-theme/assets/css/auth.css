@@ -77,6 +77,8 @@
 /* Password eye */
 .yf-auth__pw{position:relative}
 .yf-auth__pw .yf-input{padding-inline-end:52px}
+/* The panel has its own eye; WooCommerce's script adds a second one on the account page. */
+.yf-auth__pw .show-password-input{display:none!important}
 .yf-auth__eye{position:absolute;inset-block:0;inset-inline-end:0;width:48px;display:grid;place-items:center;background:none;border:0;color:var(--yf-ink-3);cursor:pointer;border-radius:var(--yf-radius-sm)}
 .yf-auth__eye[aria-pressed="true"]{color:var(--yf-rose)}
 .yf-auth__eye:focus-visible{outline:none;box-shadow:var(--yf-focus)}

@@ -3,7 +3,7 @@ Contributors: yallapp
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,9 @@ Yalla Flora is a theme and a ready-made shop in one. It needs WooCommerce for th
 * Several currencies with rates and rounding rules; prices are stored once in the base currency.
 * Sign-in with a WhatsApp code (Waabek) or an email code or link, as well as the classic WooCommerce password.
 * Email system: premium templates in three languages, a design editor, SMTP with an encrypted password, a send log, abandoned-cart and review-request emails, and WooCommerce emails styled to match.
-* Marketing: promotional and sale popups (timed, scroll, exit, add-to-cart), flash sales with a countdown on one or many products, free gifts added for a product, a category or the whole shop, and offers (quantity tiers, bundles, coupon tickets, banners, progress to free delivery).
+* Email campaigns: twelve ready designs and a full visual editor, sent to every member, to a list or to one person, now or on a date; contacts imported from CSV or Excel files with their consent, results per email and one-click unsubscribe.
+* App: a download section for iOS and Android on the home of every template, a page with a QR code, and a smart banner.
+* Marketing: promotional, sale, picture and sign-up popups (timed, scroll, exit, add-to-cart), ready-made and off until switched on, flash sales with a countdown on one or many products, free gifts added for a product, a category or the whole shop, and offers (quantity tiers, bundles, coupon tickets, banners, progress to free delivery).
 * SEO: titles and descriptions with tokens, schema.org graph (Florist, Product, Offer, Breadcrumb, FAQ), XML sitemaps per language, robots, redirects with a 404 log, IndexNow, image alt text and a site audit.
 * Header and footer builder, design settings (colours, type, shape), and 19 home sections that work the same in the Yalla Editor and in Elementor.
 * Flora Admin: one full-screen admin for every setting, in the Yalla LMS design.
@@ -50,6 +52,18 @@ Yes. Orders keep the same delivery, sender, recipient and gift-message fields, a
 Products, categories and pages have French and Arabic tabs in their edit screens. Theme texts are in languages/ (fr_FR and ar) and can be changed in Flora Admin › Languages › Strings.
 
 == Changelog ==
+
+= 1.4.0 =
+* New: Flora Admin › Email campaigns. Twelve ready designs in English, French and Arabic, and a full visual editor to change one or draw one from an empty page. Send to all members, customers, a list or one person, now or on a date in the shop's time. Import contacts from a CSV or Excel file. Results show opens, clicks and goodbyes; every email carries an unsubscribe link. It sends through the SMTP set in Flora Admin › Emails › Sending.
+* New: ready-made popups (offer, sale, coupon, newsletter, announcement, picture ad, app and more). Each is off until you switch it on, and its words, picture, timing and place can be changed. A popup opens exactly when it is set to.
+* New: an app section for the App Store and Google Play on the home of every template. It stays hidden from visitors until a store link is set or a store is marked "coming soon". Huawei's AppGallery is an option in Flora Admin › App, off by default.
+* Flora Admin opens first after signing in, in place of the WordPress dashboard.
+* Yalla Editor: changes made to an element that was saved with its default settings are kept.
+* Search: suggestions while typing find Arabic and French product names, and the words may come in any order.
+* SEO: sitemaps in French and Arabic are built at once instead of taking minutes on a full catalogue.
+* Herbier: the menu opens on phones, its search suggests products, links are no longer underlined by WordPress, and the shop's clock is back in shape.
+* Arabic: no space between joined letters in the shop and the admin, arrows point the reading way, and the admin turns right to left for a user whose own language is Arabic.
+* The occasion's pause button no longer covers the phone tab bar. Password fields on the account page show one eye. The home page's section list in Flora Admin fits the screen.
 
 = 1.3.1 =
 * Majorelle: headings breathe. Letters and words in the big condensed titles no longer run into each other, on every page, in the same typeface.

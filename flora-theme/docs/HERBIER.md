@@ -212,7 +212,7 @@ Recorded while building Herbier; each one can be revisited.
 - **Builder canvases.** When the theme's own `header.php`/`footer.php` are
   used (the Yalla Editor canvas, a plugin's template), Herbier's parts
   replace Atelier's through the part lookup (`layout/header`,
-  `layout/footer`, `layout/drawer`, `layout/search`, an empty
+  `layout/footer`, `layout/drawer`, an empty
   `layout/newsletter-band`), and the promise strip under the header steps
   aside for the living clock.
 - **Editors.** Every section type of the contract, plus the colour strip,
@@ -285,6 +285,8 @@ Recorded while building Herbier; each one can be revisited.
   header has the wordmark, the sun-clock and Shop · language · Menu · bag
   only. Below 1100 px the clock keeps the cut-off line, below 860 px it
   leaves the header (phones read it in the menu and on the home's sky).
+  Phones keep the wordmark, Menu and the bag; the menu's search suggests
+  products as one types (`[data-yf-suggest]` in `layout/menu.php`).
 - **One cut-out pipeline.** `inc/modules/herbier/cutout.php` is retired.
   `yf_hb_cutout()`, `yf_hb_product_cutout()`, `yf_hb_cutout_make()` and
   `yf_hb_cutout_rebuild()` wrap core (`inc/core/image-tools.php`); the demo
