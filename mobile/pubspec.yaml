@@ -83,6 +83,11 @@ flutter:
     - shaders/look_ripples.frag
     - shaders/look_dye.frag
     - shaders/look_bead.frag
+    - shaders/look_bayt.frag
+    - shaders/look_dolab.frag
+    - shaders/look_koshk.frag
+    - shaders/look_malaab.frag
+    - shaders/look_tarzi.frag
 
   fonts:
     # Variable fonts from github.com/google/fonts (SIL OFL 1.1, licence files

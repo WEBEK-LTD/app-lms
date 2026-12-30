@@ -57,7 +57,7 @@ class DyeBath extends StatefulWidget {
     this.top = 0,
     this.garment = true,
     this.beads = true,
-    this.wordInFront = true,
+    this.letters = true,
     this.gutter = 16,
     this.child,
   });
@@ -85,7 +85,9 @@ class DyeBath extends StatefulWidget {
   final double top;
   final bool garment;
   final bool beads;
-  final bool wordInFront;
+
+  /// Whether the word stands in the pool (not in the product page's tank).
+  final bool letters;
   final double gutter;
 
   /// What lies over the scene.
@@ -322,6 +324,7 @@ class _DyeBathState extends State<DyeBath> with SingleTickerProviderStateMixin {
                       wordNext: b,
                       wordLeft: (w - a.$1.painter.width) / 2,
                       wordNextLeft: (w - b.$1.painter.width) / 2,
+                      letters: widget.letters,
                       page: widget.page,
                       side: rtl ? -1 : 1,
                       beads: widget.beads
@@ -410,6 +413,7 @@ class _BathPainter extends CustomPainter {
     required this.wordNext,
     required this.wordLeft,
     required this.wordNextLeft,
+    required this.letters,
     required this.page,
     required this.side,
     required this.beads,
@@ -438,6 +442,7 @@ class _BathPainter extends CustomPainter {
   final (LookWord, ui.Image) wordNext;
   final double wordLeft;
   final double wordNextLeft;
+  final bool letters;
   final Color page;
   final double side;
   final List<_Bead> beads;
@@ -486,7 +491,7 @@ class _BathPainter extends CustomPainter {
     put([line, eye, 1.5, tail]);
     put([cut.left, cut.top, cut.width, cut.height]);
     put([cutNext.left, cutNext.top, cutNext.width, cutNext.height]);
-    put([wordLeft, _wordTop(word.$1), w.width, w.height]);
+    put([wordLeft, _wordTop(word.$1), letters ? w.width : 0, w.height]);
     final wet = next != null && age > 0 ? .10 * (1 - k) : .012;
     put([k, at.dx, wet, next != null && age > 0 ? 1.2 * (1 - k) : 0]);
     put([where.dx, where.dy, math.max(0, age), next != null && age > 0 ? 1 : 0]);
@@ -565,12 +570,14 @@ class _BathPainter extends CustomPainter {
       );
     }
     final (w, image) = word;
-    canvas.drawImageRect(
-      image,
-      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
-      Rect.fromLTWH(wordLeft, _wordTop(w), w.painter.width, w.painter.height),
-      Paint()..colorFilter = ColorFilter.mode(a.word, BlendMode.srcIn),
-    );
+    if (letters) {
+      canvas.drawImageRect(
+        image,
+        Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+        Rect.fromLTWH(wordLeft, _wordTop(w), w.painter.width, w.painter.height),
+        Paint()..colorFilter = ColorFilter.mode(a.word, BlendMode.srcIn),
+      );
+    }
     canvas.drawRect(sea, Paint()..color = a.shallow);
     for (final b in beads) {
       canvas.drawCircle(b.at, 15.5, Paint()..color = b.color);
@@ -589,4 +596,29 @@ class _BathPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_BathPainter old) => true;
+}
+
+/// 311 One of the shop's photos inside a scene, whole, over nothing: a
+/// cut-out stands on the scene itself.
+class LookPhoto extends StatelessWidget {
+  const LookPhoto(
+    this.url, {
+    super.key,
+    this.fit = BoxFit.contain,
+    this.alignment = Alignment.center,
+  });
+
+  final String url;
+  final BoxFit fit;
+  final Alignment alignment;
+
+  @override
+  Widget build(BuildContext context) => Image(
+    image: LookShaders.photo(url),
+    fit: fit,
+    alignment: alignment,
+    excludeFromSemantics: true,
+    gaplessPlayback: true,
+    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+  );
 }

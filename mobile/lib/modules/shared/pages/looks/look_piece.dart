@@ -46,3 +46,21 @@ class LookPiece {
   final List<LookDye> dyes;
   final List<LookSize> sizes;
 }
+
+/// 311 A list of the shop's products as a scene draws them: a name, a
+/// price, a photo.
+class LookItem {
+  const LookItem({
+    required this.id,
+    required this.name,
+    this.price,
+    this.wasPrice,
+    this.imageUrl,
+  });
+
+  final int id;
+  final String name;
+  final String? price;
+  final String? wasPrice;
+  final String? imageUrl;
+}
