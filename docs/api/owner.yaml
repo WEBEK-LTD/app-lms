@@ -267,6 +267,13 @@ tags:
       WhatsApp, calls, or asks for a call at a free time, which Yallapp
       confirms or moves. No outside calendar.
 
+  - name: Content
+    description: |
+      Roadmap 310. What each app type holds, described by the server and
+      drawn by the phone: lists, an entry in full, its form and its buttons.
+      Saving runs the dashboard's own checks; `errors` name the form's
+      fields. Texts are in the person's language.
+
 paths:
   /auth/sign-in:
     post:
@@ -1938,6 +1945,248 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/AccountNotActive' }
         '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/content:
+    get:
+      tags: [Content]
+      operationId: listContent
+      summary: What the app's type holds, for the person
+      description: |
+        Roadmap 310. Cars, hotels, homes, courses, dishes… and what customers
+        send (rentals, inquiries…). The phone draws any of them, so a new kind
+        needs no new version of the app. Only what the person's role allows.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      responses:
+        '200':
+          description: The collections, in the order to list them
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentMenu' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/content-pictures:
+    post:
+      tags: [Content]
+      operationId: sendContentPicture
+      summary: Send a photo for an entry
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentPictureUpload' }
+      responses:
+        '201':
+          description: Its ID, for `pictures.<field>.added` when the entry is saved; kept a day
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentPictureSent' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /apps/{app_id}/content/{collection}:
+    get:
+      tags: [Content]
+      operationId: listContentItems
+      summary: A collection's entries
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentParent'
+        - { name: q, in: query, schema: { type: string } }
+        - { name: filter, in: query, description: One of the list's `filters`., schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+      responses:
+        '200':
+          description: A page of them
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentPage' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [Content]
+      operationId: addContentItem
+      summary: Add an entry
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentSave' }
+      responses:
+        '201':
+          description: The new entry
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentSaved' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    put:
+      tags: [Content]
+      operationId: saveContentSettings
+      summary: Save a page of settings (`single`)
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentSave' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentSaved' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /apps/{app_id}/content/{collection}/form:
+    get:
+      tags: [Content]
+      operationId: contentForm
+      summary: The form of a new entry, of `item`, or a page of settings
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentParent'
+        - { name: item, in: query, description: The entry to change; without it a new one., schema: { type: string } }
+      responses:
+        '200':
+          description: Its fields with what is saved in them
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentForm' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/content/{collection}/items/{item}:
+    get:
+      tags: [Content]
+      operationId: getContentItem
+      summary: An entry in full
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentItem'
+        - $ref: '#/components/parameters/ContentParent'
+      responses:
+        '200':
+          description: Everything it says, and what can be done with it
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentItem' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Content]
+      operationId: changeContentItem
+      summary: Change an entry
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentItem'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentSave' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentSaved' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    delete:
+      tags: [Content]
+      operationId: deleteContentItem
+      summary: Delete an entry
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentItem'
+        - $ref: '#/components/parameters/ContentParent'
+      responses:
+        '204': { description: Deleted }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /apps/{app_id}/content/{collection}/items/{item}/move:
+    post:
+      tags: [Content]
+      operationId: moveContentItem
+      summary: Move an entry in its list
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentItem'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentMove' }
+      responses:
+        '204': { description: Moved }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/content/{collection}/items/{item}/actions/{action}:
+    post:
+      tags: [Content]
+      operationId: actOnContentItem
+      summary: One of the entry's buttons
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentItem'
+        - { name: action, in: path, required: true, description: One of the entry's `actions`., schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentSave' }
+      responses:
+        '200':
+          description: What was said, and the entry after it (null when it's gone)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentActed' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
 
   /apps/{app_id}/media:
     get:
@@ -6018,6 +6267,23 @@ components:
       required: true
       description: One of the signed-in client's apps (`Me.apps`).
       schema: { type: string, format: uuid }
+    ContentCollection:
+      name: collection
+      in: path
+      required: true
+      description: 310 One of `ContentMenu.items`, or of an entry's `children`.
+      schema: { type: string }
+    ContentItem:
+      name: item
+      in: path
+      required: true
+      description: 310 An entry's `id`.
+      schema: { type: string }
+    ContentParent:
+      name: parent
+      in: query
+      description: 310 The entry it belongs to (a room's hotel).
+      schema: { type: string }
     VendorId:
       name: vendor_id
       in: path
@@ -6254,6 +6520,198 @@ components:
             - type: 'null'
         created_at: { type: string, format: date-time }
         updated_at: { type: string, format: date-time }
+
+    ContentMenu:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required: [id, label, icon, group, single, can_add]
+            properties:
+              id: { type: string }
+              label: { type: string }
+              icon: { type: string, description: 'A name the phone has a picture for; another one gets a plain picture.' }
+              group: { type: string, enum: [content, requests, settings] }
+              single: { type: boolean, description: 'One form (a page of settings), no list.' }
+              can_add: { type: boolean }
+    ContentStatus:
+      type: [object, 'null']
+      required: [label, tone]
+      properties:
+        label: { type: string }
+        tone: { type: string, enum: [good, warn, bad, info, neutral] }
+    ContentOption:
+      type: object
+      required: [value, label]
+      properties: { value: { type: string }, label: { type: string } }
+    ContentPage:
+      type: object
+      required: [page, per_page, total, total_pages, label, add_label, empty, filters, can_search, can_move, items]
+      properties:
+        page: { type: integer }
+        per_page: { type: integer }
+        total: { type: integer }
+        total_pages: { type: integer }
+        label: { type: string }
+        add_label: { type: [string, 'null'], description: 'The button that adds one; null when they can''t.' }
+        empty: { type: [string, 'null'] }
+        filters:
+          type: array
+          items:
+            type: object
+            required: [value, label, count]
+            properties: { value: { type: string }, label: { type: string }, count: { type: [integer, 'null'] } }
+        can_search: { type: boolean }
+        can_move: { type: boolean }
+        items:
+          type: array
+          items:
+            type: object
+            required: [id, title, subtitle, image_url, status, meta, waiting]
+            properties:
+              id: { type: string }
+              title: { type: string }
+              subtitle: { type: [string, 'null'] }
+              image_url: { type: [string, 'null'] }
+              status: { $ref: '#/components/schemas/ContentStatus' }
+              meta: { type: array, items: { type: string } }
+              waiting: { type: boolean, description: 'Waits for the business.' }
+    ContentItem:
+      type: object
+      required: [id, title, subtitle, image_urls, status, link, sections, actions, children, can_edit, can_delete, delete_text]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        subtitle: { type: [string, 'null'] }
+        image_urls: { type: array, items: { type: string } }
+        status: { $ref: '#/components/schemas/ContentStatus' }
+        link: { type: [string, 'null'], description: 'Its page, to open, copy or share.' }
+        sections:
+          type: array
+          items:
+            type: object
+            required: [title, text, facts, lines]
+            properties:
+              title: { type: [string, 'null'] }
+              text: { type: [string, 'null'] }
+              facts:
+                type: array
+                items:
+                  type: object
+                  required: [label, value, kind]
+                  properties:
+                    label: { type: string }
+                    value: { type: string }
+                    kind: { type: string, enum: [text, phone, email, link, map, code] }
+              lines:
+                type: array
+                items:
+                  type: object
+                  required: [title, detail, amount, image_url]
+                  properties: { title: { type: string }, detail: { type: [string, 'null'] }, amount: { type: [string, 'null'] }, image_url: { type: [string, 'null'] } }
+        actions:
+          type: array
+          items:
+            type: object
+            required: [id, label, tone, confirm, fields, values]
+            properties:
+              id: { type: string }
+              label: { type: string }
+              tone: { type: string, enum: [primary, plain, danger] }
+              confirm: { type: [string, 'null'] }
+              fields: { type: array, items: { $ref: '#/components/schemas/ContentField' } }
+              values: { $ref: '#/components/schemas/ContentValues' }
+        children:
+          type: array
+          items:
+            type: object
+            required: [collection, label, count]
+            properties: { collection: { type: string }, label: { type: string }, count: { type: integer } }
+        can_edit: { type: boolean }
+        can_delete: { type: boolean }
+        delete_text: { type: [string, 'null'] }
+    ContentValues:
+      type: object
+      description: 'By field name, as text; a switch or a ticked box is "on" or "".'
+      additionalProperties: { type: string }
+    ContentField:
+      type: object
+      required: [name, type, label, hint, required, section, options, max, unit, when, ordered, fields]
+      properties:
+        name: { type: string }
+        type:
+          type: string
+          description: 'Draw one you don''t know as `text`. `checks`: each option''s value is a name of its own in `values`. `place`: `lat` and `lng`, or `<name>.lat` and `<name>.lng`. `rows`: a list of entries with `fields`.'
+          enum: [text, long, whole, decimal, money, url, phone, email, date, time, datetime, colour, select, switch, checks, place, pictures, rows]
+        label: { type: string }
+        hint: { type: [string, 'null'] }
+        required: { type: boolean }
+        section: { type: [string, 'null'], description: 'The title of the section it starts.' }
+        options: { type: [array, 'null'], items: { $ref: '#/components/schemas/ContentOption' } }
+        max: { type: [integer, 'null'] }
+        unit: { type: [string, 'null'] }
+        when:
+          type: [object, 'null']
+          description: 'Shown only while `field` has one of these values.'
+          required: [field, is]
+          properties: { field: { type: string }, is: { type: array, items: { type: string } } }
+        ordered: { type: boolean, description: 'The pictures'' order can change.' }
+        fields: { type: [array, 'null'], items: { $ref: '#/components/schemas/ContentField' } }
+    ContentForm:
+      type: object
+      required: [title, fields, values, rows, pictures]
+      properties:
+        title: { type: [string, 'null'] }
+        fields: { type: array, items: { $ref: '#/components/schemas/ContentField' } }
+        values: { $ref: '#/components/schemas/ContentValues' }
+        rows: { type: object, additionalProperties: { type: array, items: { $ref: '#/components/schemas/ContentValues' } } }
+        pictures:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: object
+              required: [id, url]
+              properties: { id: { type: string }, url: { type: [string, 'null'] } }
+    ContentSave:
+      type: object
+      properties:
+        values: { $ref: '#/components/schemas/ContentValues' }
+        rows: { type: object, additionalProperties: { type: array, items: { $ref: '#/components/schemas/ContentValues' } } }
+        pictures:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              kept: { type: array, items: { type: string }, description: 'The IDs of the form''s pictures to keep, in order.' }
+              added: { type: array, items: { type: string }, description: 'IDs from `/content-pictures`.' }
+        parent: { type: string, description: 'The entry it belongs to.' }
+    ContentSaved:
+      type: object
+      required: [id, message]
+      properties: { id: { type: [string, 'null'] }, message: { type: [string, 'null'] } }
+    ContentActed:
+      type: object
+      required: [message, item]
+      properties:
+        message: { type: [string, 'null'] }
+        item: { oneOf: [{ $ref: '#/components/schemas/ContentItem' }, { type: 'null' }] }
+    ContentMove:
+      type: object
+      required: [step]
+      properties: { step: { type: string, enum: [up, down] } }
+    ContentPictureUpload:
+      type: object
+      required: [content]
+      properties:
+        content: { type: string, description: 'The file in base64: PNG or JPEG, up to 3 MB. Make it smaller first.' }
+    ContentPictureSent:
+      type: object
+      required: [id]
+      properties: { id: { type: string } }
 
     Error:
       type: object

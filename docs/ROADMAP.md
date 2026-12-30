@@ -6355,3 +6355,38 @@ the frame to it and left every drag to the lesson.
 | [x] | 309.2 The premium and Studio lessons measure that area (they counted no bars, so a frame was taller than what is in view), with a strip of the lesson left to scroll by | `phase309_exam_in_lesson_test.dart` |
 | [x] | 309.3 Reaches the apps in the stores with `CLIENT_APP_RELEASE` 21, as the owner asked (every active app, 4 an hour) | `publish-for-all.test.ts` |
 | [ ] | 309.4 The exam tried on a real iPhone | the owner |
+
+## Phase 310: Yallapp Business for every app type, in full
+
+The owner (30 December): check every app type and category in Yallapp
+Business, Studio's too, for data that is missing or cut; every order, course,
+restaurant, booking, home and car shown whole with its link; adding, changing
+and deleting them from the phone; the screen turned sideways on a tablet or an
+iPad; Apple Watch and Wear OS; and for Yallapp's own admins all of the
+settings their role has.
+
+What the check found: hotels, flights, cars, homes, schools and communities
+had no screens at all; products, courses, articles and homes had a title and a
+price, no page of their own, and could not be added or deleted; services,
+teams, timetables, plans, events, campaigns, menus, couriers, vehicle types
+and settings were on the website only.
+
+How it works:
+
+- **One engine, not a screen for each type.** The server describes each kind
+  of entry (its list, its page, its form, its buttons: `lib/owner/content`),
+  and the phone draws it. A new kind needs no new version of the app.
+- **The dashboard's own rules.** Saving, deleting and every button run the
+  dashboard's server actions for the person the token signed in
+  (`lib/auth/acting.ts`), so limits, messages, roles and notifications are the
+  same in both places.
+
+| Status | Step | Checks |
+|---|---|---|
+| [x] | 310.1 The engine and its contract; photos from the phone; the car showroom as the first type | `owner-content-showroom.test.ts` |
+| [ ] | 310.2 Every other type: shops, restaurants' menus, academies, bookings, gyms, homes, news, events, charities, deliveries, food companies, marketplaces, rides, schools, travel | |
+| [ ] | 310.3 The app: the lists, an entry in full, forms with photos, the buttons; in every app's menu | |
+| [ ] | 310.4 What was cut in the screens there are (orders, bookings, events, donations, shipments, rides, food and marketplace orders) | |
+| [ ] | 310.5 The settings kept on the website, opened inside the app signed in, by role: the business's and the admin's | |
+| [ ] | 310.6 Sideways and on tablets: a side bar and two panes | |
+| [ ] | 310.7 Apple Watch and Wear OS | |

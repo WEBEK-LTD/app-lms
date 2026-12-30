@@ -12,6 +12,7 @@ import { adminRoleOf } from "../admin/team";
 import { ipFromHeaders } from "../http";
 import { appState, clientAccountState, type AccountState } from "../license/status";
 import { businessesOf, businessName } from "../team/service";
+import { actingNow } from "./acting";
 import { agencyBusinessFor, agencyRunBy } from "../agencies/access";
 import { OWNER_ACCESS, scopedApps, teamCan, type TeamAccess, type TeamPermission, type TeamRole } from "../team/permissions";
 import { randomToken, sha256Hex } from "../crypto/tokens";
@@ -136,7 +137,14 @@ export function isSuperAdmin(user: Pick<User, "email">): boolean {
  * user's session version unchanged (a password change, being removed from a
  * team, "Sign out of all devices").
  */
-export const getCurrentUser = cache(async (): Promise<User | null> => {
+export async function getCurrentUser(): Promise<User | null> {
+  // 310 A phone of Yallapp Business: the person its token signed in (lib/auth/acting.ts).
+  const acting = actingNow();
+  if (acting) return acting.kind === "admin" ? acting.user : actorOf(acting.context);
+  return currentUserOfCookies();
+}
+
+const currentUserOfCookies = cache(async (): Promise<User | null> => {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return null;
   const claims = await unsealSession(token, sessionSecret());
@@ -190,13 +198,25 @@ export async function teamTwoStepRequired(): Promise<boolean> {
 }
 
 /** 70 The signed-in person's two-step sign-in is on. Cached for one request. */
-export const currentHasTwoStep = cache(async (): Promise<boolean> => {
+export async function currentHasTwoStep(): Promise<boolean> {
+  if (!actingNow()) return hasTwoStepByCookies();
+  const user = await getCurrentUser();
+  return user ? hasTwoStep(await getStore(), user.id) : false;
+}
+
+const hasTwoStepByCookies = cache(async (): Promise<boolean> => {
   const user = await getCurrentUser();
   return user ? hasTwoStep(await getStore(), user.id) : false;
 });
 
 /** The signed-in user's role in the admin, or null when they aren't on the team. Cached for one request. */
-export const getAdminRole = cache(async (): Promise<AdminRole | null> => {
+export async function getAdminRole(): Promise<AdminRole | null> {
+  const acting = actingNow();
+  if (acting) return acting.kind === "admin" ? acting.role : null;
+  return adminRoleByCookies();
+}
+
+const adminRoleByCookies = cache(async (): Promise<AdminRole | null> => {
   const user = await getCurrentUser();
   return user ? adminRoleOf(await getStore(), user) : null;
 });
@@ -236,7 +256,11 @@ export interface ClientContext {
  * act as them, so they name both accounts and refuse what would act on the
  * wrong one.
  */
-export const getManagedAccount = cache(async (): Promise<{ client: Client; owner: User } | null> => {
+export async function getManagedAccount(): Promise<{ client: Client; owner: User } | null> {
+  return actingNow() ? null : managedAccountByCookies();
+}
+
+const managedAccountByCookies = cache(async (): Promise<{ client: Client; owner: User } | null> => {
   if (!(await getCurrentUser()) || !(await getAdminRole())) return null;
   const managed = (await cookies()).get(MANAGE_COOKIE)?.value;
   if (!managed || !/^[0-9a-f-]{36}$/i.test(managed)) return null;
@@ -254,7 +278,13 @@ export interface BusinessChoice {
   current: boolean;
 }
 
-export const getClientContext = cache(async (): Promise<ClientContext | null> => {
+export async function getClientContext(): Promise<ClientContext | null> {
+  const acting = actingNow();
+  if (acting) return acting.kind === "client" ? acting.context : null;
+  return clientContextByCookies();
+}
+
+const clientContextByCookies = cache(async (): Promise<ClientContext | null> => {
   const current = await getCurrentUser();
   if (!current) return null;
   const store = await getStore();

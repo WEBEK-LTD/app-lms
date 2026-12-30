@@ -26,6 +26,7 @@ import { runBuildRetention } from "@/lib/builds/retention";
 import { runChatRetention } from "@/lib/chat/retention";
 import { recordMilestonesFrom } from "@/lib/milestones/record";
 import { recordProductDay } from "@/lib/admin/product-days";
+import { purgeWaitingPictures } from "@/lib/owner/content/pictures";
 import { runStaffDaily } from "@/lib/staff/job";
 import { getStaffStore } from "@/lib/staff/store/server";
 import { recordJobRun } from "@/lib/watch/runs";
@@ -210,6 +211,8 @@ function dailySteps(store: DataStore, now: Date): DailyStep[] {
     // 58 Yallapp Business devices whose refresh token ended are forgotten.
     { name: "owner devices", run: async () => finished(await store.purgeOwnerDevices(now)) },
     // 301 The team's: phones whose session ended, email past the 90 days we keep, personal mailboxes of people who left.
+    // 310 Photos sent from Yallapp Business that no entry took.
+    { name: "phone photos", run: async () => finished(await logged("phone photos", purgeWaitingPictures(now))) },
     { name: "team phones and mailboxes", run: async () => finished(await logged("team", getStaffStore().then((staff) => runStaffDaily({ store, staff, now, account: null })))) },
     // 70 Website sessions whose 14 days are over.
     { name: "sessions", run: async () => finished(await store.deleteExpiredUserSessions(now)) },
