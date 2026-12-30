@@ -6,7 +6,7 @@ import { ThemeSwitch } from "@/components/theme-switch";
 import type { DashKey } from "@/i18n/dashboard";
 import { kindOf } from "@/lib/app/kinds";
 import type { App } from "@/lib/data/types";
-import { contextCan, type ClientContext } from "@/lib/auth/session";
+import { contextCan, sessionPhone, type ClientContext } from "@/lib/auth/session";
 import { ourPages, supportContact } from "@/lib/agencies/current";
 import type { DashboardText } from "@/lib/dashboard-words";
 import { studioJumpTargets, studioProjectNav } from "@/lib/studio/project-nav";
@@ -69,6 +69,19 @@ function ProjectSwitcher({ app, projects, text }: { app: App; projects: App[]; t
 export async function StudioConsole({ context, text, children, notice }: { context: ClientContext; text: DashboardText; children: ReactNode; notice?: ReactNode }) {
   const { t, k, lang, dir } = text;
   const project = context.app && isStudioProject(context.app) ? context.app : null;
+  // 315 Inside Yallapp Business: the page alone, the phone has the menu.
+  if (await sessionPhone())
+    return (
+      <div lang={lang} dir={dir} className="sc" data-site-theme="" data-studio-frame="" data-in-app="">
+        {project ? <StudioDashboardLinks /> : null}
+        <div className="sc-canvas">
+          <main id="main" tabIndex={-1} className="sc-body">
+            {notice}
+            {children}
+          </main>
+        </div>
+      </div>
+    );
   const projects = context.apps.filter(isStudioProject);
   // 92.8 A white-labelled agency's client asks its agency for help, 92.14 and isn't sent to our guide.
   const supportUrl = (await supportContact()).url;

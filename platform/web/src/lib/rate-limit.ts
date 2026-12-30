@@ -156,6 +156,10 @@ export const RATE_LIMITS = {
   // 51 Uploads an owner starts in the Media library, per app.
   mediaUploads: { name: "media-uploads:app", limit: 200, windowSeconds: 60 * 60 },
   // 58 Yallapp Business renewing its tokens (POST /api/owner/v1/auth/refresh), per IP. Signing in counts with the website's (signInIp, signInEmail).
+  // 315 The website's pages inside Yallapp Business: asked for, per person; a ticket, once; and tried, per IP.
+  inAppPages: { name: "in-app-pages:user", limit: 200, windowSeconds: 60 * 60 },
+  inAppTicket: { name: "in-app-ticket", limit: 1, windowSeconds: 10 * 60 },
+  inAppOpenIp: { name: "in-app-open:ip", limit: 300, windowSeconds: 10 * 60 },
   /** 315 Photos sent from Yallapp Business for an entry. */
   ownerPictures: { name: "owner-pictures:user", limit: 300, windowSeconds: 60 * 60 },
   ownerRefreshIp: { name: "owner-refresh:ip", limit: 60, windowSeconds: 10 * 60 },

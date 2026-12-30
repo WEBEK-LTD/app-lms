@@ -17,7 +17,7 @@ const CAR = { make: "Toyota", model: "Land Cruiser", year: "2024", price: "25000
 describe("315 the showroom's cars from the phone", () => {
   it("lists what the app has, in the person's language", async () => {
     const menu = await phone.call("GET", at);
-    expect(menu.body.items.map((i: { id: string }) => i.id)).toEqual(["vehicles", "rentals", "test-drives", "cars-offered", "showroom-inquiries", "showroom-settings"]);
+    expect(menu.body.items.map((i: { id: string }) => i.id)).toEqual(["vehicles", "rentals", "test-drives", "cars-offered", "showroom-inquiries", "showroom-settings", "stories"]);
     expect(menu.body.items[0]).toMatchObject({ label: "Cars", group: "content", can_add: true });
     phone = await phoneWith({ appType: "car_showroom", connector: { kind: "showroom" } }, "ar");
     const arabic = await phone.call("GET", `apps/${phone.app.id}/content`);

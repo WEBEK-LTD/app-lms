@@ -6,7 +6,7 @@ import Link from "next/link";
 import { AgencyMark } from "@/components/agency-mark";
 import { Logo } from "@/components/brand";
 import { Icon } from "@/components/icon";
-import { DashboardSidebar, type DashboardNavGroup } from "@/components/dashboard-nav";
+import { DashboardSidebar } from "@/components/dashboard-nav";
 import { DashboardI18n, DocumentLang } from "@/components/dashboard-i18n";
 import { DashboardLanguage } from "@/components/dashboard-language";
 import { ThemeSwitch } from "@/components/theme-switch";
@@ -20,12 +20,10 @@ import { AppSwitcher } from "@/components/app-switcher";
 import { SectionSwitch } from "@/components/section-switch";
 import { BusinessSwitcher } from "@/components/business-switcher";
 import { UpdatesBell } from "@/components/updates-bell";
-import { appLabel, licensePageName, MAX_APPS_PER_CLIENT } from "@/lib/app/label";
-import { appTypeName, contentNavOf, kindOf, usersLabelOf } from "@/lib/app/kinds";
-import { chatSessionKind } from "@/lib/chat/access";
-import { contextCan, requireClient } from "@/lib/auth/session";
+import { appLabel, MAX_APPS_PER_CLIENT } from "@/lib/app/label";
+import { appTypeName, kindOf } from "@/lib/app/kinds";
+import { contextCan, requireClient, sessionPhone } from "@/lib/auth/session";
 import { currentBrand, supportContact } from "@/lib/agencies/current";
-import { needsYallappSignIn, storeBillingSource } from "@/lib/store-billing/access";
 import { pathPermission } from "@/lib/team/permissions";
 import type { DashKey } from "@/i18n/dashboard";
 import { headers } from "next/headers";
@@ -35,6 +33,7 @@ import { bellWords, browserWords, dashboardText, frameHead } from "@/lib/dashboa
 import { getStore } from "@/lib/data";
 import { ShopSampleProvider } from "@/components/studio/shop-sample";
 import { shopSampleOf } from "@/lib/studio/shop-sample";
+import { dashboardNav } from "@/lib/dashboard/nav";
 import { currentRates } from "@/lib/money/rates";
 import { ACCOUNT_STATE_LABEL, appState } from "@/lib/license/status";
 import { loadUpdates } from "@/lib/updates";
@@ -67,6 +66,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const { t, k, lang, dir } = text;
   const now = new Date();
   // 57 The bell: counted on each load of the dashboard, for whoever is reading (our team member managing it has their own).
+  // 315 Inside Yallapp Business: the page alone, the phone has the menu.
+  const inApp = (await sessionPhone()) !== null;
   const bell = bellData(await loadUpdates(await getStore(), readerOf(context, lang), now), bellWords(text));
   // Every app of the account, each on its own plan: the switcher shows which one the dashboard works on.
   const switcherApps = apps.map((a) => ({
@@ -87,114 +88,13 @@ export default async function DashboardLayout({ children }: { children: React.Re
       }
     : null;
 
-  // Only what the current app uses: its content pages, and the app users pages on the hosted API (21 in the kind's words).
-  const nav = app ? contentNavOf(app) : null;
   // 272 A WordPress app whose website runs WooCommerce: its orders, read-only.
   const siteOrders = app?.backend === "wordpress" && contextCan(context, "orders") && (await siteShopApps(await getStore(), [app], licenses)).length > 0;
-  const content = nav && siteOrders ? { ...nav, items: [...nav.items, { href: "/dashboard/orders", label: t("orders.title"), icon: "receipt_long" as const }] } : nav;
-  // 134 A store's Payments: how its customers pay, and the owner's gateway.
-  const storePayments = app?.appType === "store" && contextCan(context, "settings") ? [{ href: "/dashboard/payments", label: t("gateways.page"), icon: "payments" as const }] : [];
   const problems = app && contextCan(context, "settings") ? await appProblems(app) : [];
   // 92.3 The way to the agency's own dashboard (apart from the editors), for its owner and managers in the agency's own account (and our team working in it).
   const ownAgency = !context.agency && context.access.role !== "staff" ? await (await getStore()).getAgencyByClient(client.id) : null;
   const agencyNav = ownAgency && ownAgency.status !== "ended" ? [{ label: t("agency.nav"), items: [{ href: "/agency", label: t("agency.frame"), icon: "business_center" as const }] }] : [];
-  const groups: DashboardNavGroup[] = [
-    {
-      items: [
-        {
-          href: "/dashboard",
-          label: t("nav.overview"),
-          icon: "dashboard",
-          exact: true,
-          // 93.3 The app's problems, for whoever may fix them.
-          ...(problems.length ? { badge: { count: problems.length, label: t("nav.problems", { count: problems.length }) } } : {}),
-        },
-        { href: "/dashboard/setup", label: t("nav.setup"), icon: "tune", prefix: "/dashboard/app-type" },
-        { href: "/dashboard/pages", label: t("nav.pages"), icon: "palette" },
-        // 165 The app's stories: the full-screen stories and story rings of its home.
-        ...(app ? [{ href: "/dashboard/stories", label: t("stories.nav"), icon: "auto_stories" as const }] : []),
-        // 51 The app's videos, pictures and PDFs, kept by Yallapp.
-        ...(app ? [{ href: "/dashboard/media", label: t("nav.media"), icon: "photo_library" as const }] : []),
-        // 235 A Community app's own community: its moderation, reports, members and settings.
-        ...(app && (app.appType as string) === "community" ? [{ href: "/dashboard/community", label: t("appCommunity.nav"), icon: "forum" as const }] : []),
-        // 77 The people using the app write to the business (apps whose people Yallapp knows).
-        ...(app && chatSessionKind(app) ? [{ href: "/dashboard/chat", label: t("chat.nav"), icon: "forum" as const }] : []),
-        // 43 The app's languages and every text in them.
-        { href: "/dashboard/languages", label: t("nav.languages"), icon: "language" },
-        // 53 Screenshots and screen recording in the app.
-        { href: "/dashboard/protection", label: t("nav.protection"), icon: "lock" },
-        { href: "/dashboard/preview", label: t("nav.preview"), icon: "visibility" },
-        // 44 How people use the app.
-        { href: "/dashboard/analytics", label: t("nav.analytics"), icon: "monitoring" },
-        // 80.1 Everything the app is connected to, with its state and a test.
-        ...(app ? [{ href: "/dashboard/integrations", label: t("integrations.title"), icon: "link" as const }] : []),
-        // 100.2 Courses and memberships sold through Google Play and the App Store (academies on the dashboard's courses or WordPress;
-        // 100.7 also Teachable, Thinkific and their own API, which first needs Yallapp's sign-in).
-        ...(app && (storeBillingSource(app) || needsYallappSignIn(app)) && contextCan(context, "settings") ? [{ href: "/dashboard/in-app-purchases", label: t("inapp.nav"), icon: "shopping_bag" as const }] : []),
-      ],
-    },
-    // 131 Every store app, whatever its source: delivery, gifts, card messages, flash sales and discount codes.
-    ...(content
-      ? [{ label: k(content.label), items: [...content.items.map((item) => ({ ...item, label: k(item.label) })), ...(app?.appType === "store" ? [{ href: "/dashboard/selling", label: t("selling.nav"), icon: "local_shipping" as const }, ...storePayments] : [])] }]
-      : app?.appType === "store"
-        ? [{ label: t("selling.nav"), items: [{ href: "/dashboard/selling", label: t("selling.nav"), icon: "local_shipping" as const }, ...storePayments] }]
-        : []),
-    ...(app?.backend === "hosted"
-      ? [
-          {
-            label: k(usersLabelOf(app)),
-            items: [
-              { href: "/dashboard/notifications", label: t("nav.appNotifications"), icon: "notifications" as const },
-              { href: "/dashboard/app-sign-in", label: t("nav.appSignIn"), icon: "login" as const },
-            ],
-          },
-        ]
-      : app?.backend === "wordpress" || app?.backend === "setup_requested" || app?.backend === "custom_api"
-        ? // 18 WordPress apps choose how people sign in, and the WhatsApp number that sends their codes (19: also while our team sets up the site).
-          // 19 Own API apps see how their API signs people in.
-          // 85.4 WordPress apps send campaigns through their site.
-          [
-            {
-              label: k(usersLabelOf(app)),
-              items: [
-                ...(app.backend === "wordpress" ? [{ href: "/dashboard/notifications/campaigns", label: t("campaigns.title"), icon: "campaign" as const }] : []),
-                { href: "/dashboard/app-sign-in", label: t("nav.appSignIn"), icon: "login" as const },
-              ],
-            },
-          ]
-        : []),
-    // 191 Studio Market lives in Studio (/studio/market): its templates are Studio designs, so the regular apps' menu has none of it.
-    {
-      label: t("nav.publish"),
-      items: [
-        { href: "/dashboard/builds", label: t("nav.builds"), icon: "build" },
-        { href: "/dashboard/publishing", label: t("nav.publishing"), icon: "publish" },
-        // 46 Crash-free sessions, the rating prompt and crash reports.
-        { href: "/dashboard/stability", label: t("nav.stability"), icon: "monitoring" },
-      ],
-    },
-    {
-      label: t("nav.account"),
-      items: [
-        { href: "/dashboard/license", label: k(licensePageName(app)), icon: "workspace_premium" },
-        // 133 Services, more of a limit, a feature, on top of the plan.
-        { href: "/dashboard/addons", label: t("addons.title"), icon: "widgets" },
-        // 238, 251 "Downloads and codes": Yalla LMS, Yalla Exams and the theme, their downloads and codes.
-        { href: "/dashboard/yalla", label: t("yalla.title"), icon: "download" },
-        // 252 Contracts with Yallapp: read, sign and download.
-        { href: "/dashboard/contracts", label: t("contracts.nav"), icon: "signature" },
-        // 60 The people who work with the owner.
-        { href: "/dashboard/team", label: t("team.nav"), icon: "groups" },
-        // 57 The full list behind the bell (the address stays).
-        { href: "/dashboard/announcements", label: t("nav.updates"), icon: "campaign" },
-        // 58 Phones signed in to Yallapp Business with this account.
-        { href: "/dashboard/phones", label: t("owner.nav"), icon: "smartphone" },
-        // 66 Who is signed in, and deleting the Yallapp account.
-        { href: "/dashboard/account", label: t("account.nav"), icon: "account_circle" },
-        { href: support.url, label: t("nav.support"), icon: "support_agent", external: true },
-      ],
-    },
-  ];
+  const groups = dashboardNav({ app, text, can: (permission) => contextCan(context, permission), siteOrders, problems: problems.length, supportUrl: support.url });
   // 92.3 The agency's group right after the app's first one.
   groups.splice(1, 0, ...agencyNav);
   // 60 Only what the signed-in person may open (lib/team/permissions.ts); a group left empty goes.
@@ -209,14 +109,14 @@ export default async function DashboardLayout({ children }: { children: React.Re
       <OurPagesProvider whiteLabel={brand !== null}>
       <DocumentLang lang={lang} />
       {/* 73 Light or dark like the website (globals.css). */}
-      <div lang={lang} dir={dir} data-site-theme="" className="flex min-h-screen flex-col bg-ivory md:flex-row">
+      <div lang={lang} dir={dir} data-site-theme="" data-in-app={inApp ? "" : undefined} className="flex min-h-screen flex-col bg-ivory md:flex-row">
         <a
           href="#main"
           className="sr-only z-50 rounded-[10px] bg-midnight px-4 py-2.5 font-semibold text-white focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:text-white"
         >
           {t("nav.skip")}
         </a>
-        <DashboardSidebar
+        {inApp ? null : <DashboardSidebar
           logo={
             <Link href="/dashboard" className="flex rounded-md" data-brand={brand ? "agency" : "yallapp"}>
               {brand ? <AgencyMark brand={brand} /> : <Logo height={28} adaptive alt={t("nav.logoAlt")} />}
@@ -267,12 +167,14 @@ export default async function DashboardLayout({ children }: { children: React.Re
               </SignOutButton>
             </div>
           }
-        />
+        />}
         <div className="flex min-w-0 flex-1 flex-col">
           {/* 103R.3 The regular apps and Yallapp Studio, switched from a dark bar like Studio's own, in both themes; 106 and Studio Market. */}
-          <header className="on-dark flex items-center gap-3 bg-midnight px-4 py-2.5 sm:px-8 lg:px-10">
-            <SectionSwitch label={t("studio.section")} words={{ regular: t("studio.regularApps"), studio: t("studio.title") }} />
-          </header>
+          {inApp ? null : (
+            <header className="on-dark flex items-center gap-3 bg-midnight px-4 py-2.5 sm:px-8 lg:px-10">
+              <SectionSwitch label={t("studio.section")} words={{ regular: t("studio.regularApps"), studio: t("studio.title") }} />
+            </header>
+          )}
           <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-4 pt-6 pb-16 outline-none sm:px-8 sm:pt-8 lg:px-10">
             <div className="mx-auto flex max-w-[1120px] flex-col gap-6">
               {/* 93.2 Help with this page: our guide on it, 92.14 or the client's agency under white label. */}

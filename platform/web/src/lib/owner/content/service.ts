@@ -4,6 +4,7 @@ import { assetLink } from "../catalog";
 import { bodyObject, invalid, notAllowed, notFound, type OwnerContext, type OwnerResult } from "../http";
 import { appScope } from "../sales";
 import { COLLECTIONS } from "./collections";
+import { collectionsOf } from "./has";
 import { forgetPictures, waitingPictures } from "./pictures";
 import { runAction } from "./run";
 import type { Action, Collection, Content, Detail, Field, Form, Row, Section, Sent } from "./types";
@@ -52,7 +53,9 @@ const canWrite = (c: Content) => c.app.movedAt === null || c.app.movedAt === und
 export async function listCollections(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {
   const { app } = appScope(ctx, params.app_id);
   const c = contentOf(ctx, app);
-  const items = COLLECTIONS.filter((x) => !x.parent && x.has(app) && teamCan(ctx.access, x.permission, app.id)).map((x) => ({ id: x.id, label: x.label(c), icon: x.icon, group: x.group, single: Boolean(x.single), can_add: canWrite(c) && Boolean(x.save && x.addLabel) }));
+  const theirs = COLLECTIONS.filter((x) => !x.parent && x.has(app) && teamCan(ctx.access, x.permission, app.id));
+  const shown = await Promise.all(theirs.map((x) => x.shown?.(c) ?? true));
+  const items = theirs.filter((_, i) => shown[i]).map((x) => ({ id: x.id, label: x.label(c), icon: x.icon, group: x.group, single: Boolean(x.single), can_add: canWrite(c) && Boolean(x.save && x.addLabel) }));
   return { status: 200, body: { items } };
 }
 
@@ -72,7 +75,7 @@ export async function listItems(ctx: OwnerContext, params: Record<string, string
   const { c, collection } = open(ctx, params);
   if (!collection.list && !collection.pages) throw notFound();
   const query = ctx.req.query;
-  const filters = collection.filters?.(c) ?? [];
+  const filters = (await collection.filters?.(c)) ?? [];
   const filter = query.get("filter");
   if (filter && !filters.some((f) => f.value === filter)) throw invalid({ filter: "The request isn't valid." });
   const page = Math.max(1, Math.min(10_000, Number(query.get("page") ?? 1) || 1));
@@ -178,6 +181,7 @@ export async function getForm(ctx: OwnerContext, params: Record<string, string>)
   return {
     status: 200,
     body: {
+      single: Boolean(collection.single),
       title: collection.single ? collection.label(c) : id ? null : (collection.addLabel?.(c) ?? null),
       fields: form.fields.map(fieldJson),
       values: form.values,
@@ -267,7 +271,12 @@ export async function deleteItem(ctx: OwnerContext, params: Record<string, strin
   data.set("id", params.item!);
   if (c.parent) data.set("parent", c.parent);
   // Only what is there can be deleted: the action says nothing when it isn't.
-  if (collection.detail && !(await collection.detail(c, params.item!))) throw notFound();
+  if (collection.detail) {
+    const there = await collection.detail(c, params.item!);
+    if (!there) throw notFound();
+    // Nor what the dashboard's page doesn't offer to delete.
+    if (there.canDelete === false) throw notAllowed();
+  }
   collection.remove.data?.(c, params.item!, data);
   await runAction(ctx, c.app, collection.remove.action, data);
   return { status: 204 };
@@ -300,6 +309,7 @@ export async function moveItem(ctx: OwnerContext, params: Record<string, string>
   data.set("id", params.item!);
   data.set("step", step);
   if (c.parent) data.set("parent", c.parent);
+  collection.move.data?.(c, params.item!, step, data);
   await runAction(ctx, c.app, collection.move.action, data);
   return { status: 204 };
 }

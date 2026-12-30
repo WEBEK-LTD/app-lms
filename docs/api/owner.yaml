@@ -1946,6 +1946,55 @@ paths:
         '403': { $ref: '#/components/responses/AccountNotActive' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /apps/{app_id}/pages:
+    get:
+      tags: [Content]
+      operationId: listWebPages
+      summary: 315 The dashboard's pages that open inside the app
+      description: |
+        The pages of the app's dashboard the person's role reaches, in the
+        dashboard's own groups, for the settings no screen of the phone has.
+        The plan and what is bought from Yallapp aren't among them.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WebPages' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/pages/open:
+    post:
+      tags: [Content]
+      operationId: openWebPage
+      summary: 315 A page of the dashboard, signed in inside the app
+      description: |
+        A ticket for one page, one phone and one minute, used once. The app
+        opens `url` in its own web view with the ticket in the header
+        `x-yallapp-ticket` (never in the address); the answer signs that
+        browser in and goes to the page. That session lasts 12 hours at most,
+        and ends when the phone signs out.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [path], properties: { path: { type: string, maxLength: 500 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WebPageTicket' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
   /apps/{app_id}/content:
     get:
       tags: [Content]
@@ -5381,6 +5430,40 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
 
+  /staff/pages:
+    get:
+      tags: [Yallapp team]
+      operationId: staffPages
+      summary: '315 Every page of the admin, with what waits there and whether the role changes anything on it'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WebPages' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /staff/pages/open:
+    post:
+      tags: [Yallapp team]
+      operationId: staffOpenPage
+      summary: '315 A page of the admin, signed in inside the app'
+      description: As `POST /apps/{app_id}/pages/open`, for the paths of `GET /staff/pages` and the admin's own links.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [path], properties: { path: { type: string, maxLength: 500 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WebPageTicket' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
   /staff/home:
     get:
       tags: [Yallapp team]
@@ -6521,6 +6604,39 @@ components:
         created_at: { type: string, format: date-time }
         updated_at: { type: string, format: date-time }
 
+    WebPages:
+      type: object
+      description: 315 Pages of the website that open inside the app, in their groups.
+      required: [groups]
+      properties:
+        groups:
+          type: array
+          items:
+            type: object
+            required: [label, items]
+            properties:
+              label: { type: [string, 'null'] }
+              items:
+                type: array
+                items:
+                  type: object
+                  required: [label, text, icon, path, count, read_only]
+                  properties:
+                    label: { type: string }
+                    text: { type: [string, 'null'] }
+                    icon: { type: string, description: A Material Symbols (Rounded) name; an unknown one gets a plain icon. }
+                    path: { type: string, example: /dashboard/languages }
+                    count: { type: [integer, 'null'], description: What waits there. }
+                    read_only: { type: boolean, description: The person's role reads the page and changes nothing on it. }
+
+    WebPageTicket:
+      type: object
+      description: 315 How the app's web view opens a page, signed in.
+      required: [url, ticket]
+      properties:
+        url: { type: string, format: uri }
+        ticket: { type: string, description: 'Sent once, in the header `x-yallapp-ticket`, within a minute.' }
+
     ContentMenu:
       type: object
       required: [items]
@@ -6662,8 +6778,9 @@ components:
         fields: { type: [array, 'null'], items: { $ref: '#/components/schemas/ContentField' } }
     ContentForm:
       type: object
-      required: [title, fields, values, rows, pictures]
+      required: [single, title, fields, values, rows, pictures]
       properties:
+        single: { type: boolean, description: A page of settings. }
         title: { type: [string, 'null'] }
         fields: { type: array, items: { $ref: '#/components/schemas/ContentField' } }
         values: { $ref: '#/components/schemas/ContentValues' }
@@ -6988,6 +7105,7 @@ components:
         orders: { type: boolean, description: "Catalog orders (shops, paid courses, memberships, tickets). 125: no longer true for delivery, food and ride apps, whose orders are `food_orders`, `shipments` and `rides` (their card payment links stay on the dashboard's Paid orders)." }
         site_orders: { type: boolean, description: "272 The website's WooCommerce orders (a WordPress app whose site runs WooCommerce), for the people with Orders: listed with `include=website`. Missing on older servers." }
         site_orders_status: { type: boolean, description: "272.8 The website's orders change status from here (`POST …/site-orders/{order_id}/status`): the site's plugin is 0.4.61 or later. Missing on older servers." }
+        content: { type: boolean, description: "315 The app holds something this person can manage from here (`GET /apps/{app_id}/content`). Missing on older servers." }
         kitchen: { type: boolean, description: A restaurant's orders move through the kitchen's steps. }
         appointments: { type: boolean }
         events: { type: boolean }

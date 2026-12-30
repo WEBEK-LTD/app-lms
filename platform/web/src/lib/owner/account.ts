@@ -21,6 +21,7 @@ import { allowedAreas, areasOf, teamCan } from "../team/permissions";
 import { changesSiteOrders, sellsOnSite } from "./site-orders";
 import { businessName } from "../team/service";
 import { isPrimeLicense, ownerAreas, primeGiftOf } from "./sales";
+import { collectionsOf } from "./content/has";
 import { primeGiftActive } from "../admin/prime-gift";
 import { accountManagerJson } from "./vip";
 import { pushSoundsJson, readPushSounds } from "./push-sounds";
@@ -104,6 +105,8 @@ export function appSummaryJson(ctx: OwnerContext, app: App, plans: Record<Plan, 
       school: areas.school,
       prime: areas.prime,
       vip: plan?.limits.accountManager === true,
+      // 315 Something of what the app holds can be managed from here (`/content`).
+      content: collectionsOf(ctx, app).length > 0,
     },
     // 132 Prime given by Yallapp as a gift (whatever the plan), while it lasts.
     prime_gift: (() => {

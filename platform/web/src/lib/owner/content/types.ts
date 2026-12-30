@@ -168,8 +168,8 @@ export interface PageQuery {
   perPage: number;
 }
 
-/** One of the dashboard's server actions, given the form it reads. */
-export type Runs = (data: FormData) => Promise<FormState | void>;
+/** One of the dashboard's server actions, given the form it reads (and, for one that says how it went in another way, who asks). */
+export type Runs = (data: FormData, owner: OwnerContext) => Promise<FormState | void>;
 
 /** The entry to act on; the dashboard's form names it `id`. */
 export interface Collection {
@@ -187,7 +187,9 @@ export interface Collection {
   addLabel?: (c: Content) => string;
   /** Said when there are none. */
   empty?: (c: Content) => string;
-  filters?: (c: Content) => Option[];
+  filters?: (c: Content) => Option[] | Promise<Option[]>;
+  /** Whether the menu has it, when that is in the data (the plan, a first request) and not in the app itself. */
+  shown?: (c: Content) => Promise<boolean>;
   /** A page of settings: one form, no list. */
   single?: boolean;
   /** Every one of them, in the dashboard's order: searched and paged here. */
@@ -202,7 +204,7 @@ export interface Collection {
   /** The buttons of `detail` by their ID. Without one, `act` isn't answered. */
   acts?: Record<string, { action: Runs; permission?: TeamPermission; data?: (c: Content, id: string, values: Record<string, string>, form: FormData) => void }>;
   /** Moves an entry in its list. */
-  move?: { action: Runs };
+  move?: { action: Runs; data?: (c: Content, id: string, step: "up" | "down", form: FormData) => void };
 }
 
 export type { DashKey };

@@ -29,6 +29,7 @@ import { getPlans } from "../settings/platform";
 import * as pause from "./pause";
 import { handleStaff } from "../staff/api/service";
 import { getDaySummary } from "./daily-summary";
+import { listOwnerPages, openOwnerPage } from "../in-app/pages";
 import * as content from "./content/service";
 import { uploadPicture } from "./content/pictures";
 import { setLiveActivity } from "./live-activity";
@@ -105,6 +106,9 @@ export const ROUTES: Route[] = [
   route("PATCH", "apps/:app_id/articles/:article_id", catalog.updateArticle),
   route("GET", "apps/:app_id/listings", catalog.listListings),
   route("PATCH", "apps/:app_id/listings/:listing_id", catalog.updateListing),
+  // 315 The dashboard's pages inside the app, signed in (lib/in-app).
+  route("GET", "apps/:app_id/pages", listOwnerPages),
+  route("POST", "apps/:app_id/pages/open", openOwnerPage),
   // 315 Everything the app's type holds: cars, hotels, homes, courses…, and what its people send.
   route("GET", "apps/:app_id/content", content.listCollections),
   route("POST", "apps/:app_id/content-pictures", uploadPicture),

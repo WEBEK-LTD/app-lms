@@ -1,6 +1,7 @@
 import { can } from "../../admin/permissions";
 import { errorBody, notFound, OwnerError, type OwnerDeps, type OwnerRequest, type OwnerResult } from "../../owner/http";
 import { acceptedLang, ownerLang } from "../../owner/lang";
+import { listAdminPages, openAdminPage } from "../../in-app/pages";
 import { roleRefuses, staffRoute, type StaffRoute } from "./http";
 import * as mail from "./mail";
 import * as session from "./session";
@@ -21,6 +22,10 @@ export const STAFF_ROUTES: StaffRoute[] = [
   staffRoute("DELETE", "push-token", session.deletePushToken),
   staffRoute("GET", "push-settings", session.getPushSettings),
   staffRoute("PUT", "push-settings", session.setPushSettings),
+
+  // 315 Every page of the admin, inside the app (lib/in-app).
+  staffRoute("GET", "pages", listAdminPages),
+  staffRoute("POST", "pages/open", openAdminPage),
 
   staffRoute("GET", "home", work.getHome),
   staffRoute("GET", "clients", work.listClients),

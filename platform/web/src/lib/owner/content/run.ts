@@ -45,7 +45,7 @@ export interface Ran {
 export async function runAction(owner: OwnerContext, app: App, action: Runs, data: FormData): Promise<Ran> {
   let state: FormState | void;
   try {
-    state = await actAs({ kind: "client", context: clientContextOf(owner, app) }, () => action(data));
+    state = await actAs({ kind: "client", context: clientContextOf(owner, app) }, () => action(data, owner));
   } catch (error) {
     const to = redirectedTo(error);
     if (to === null) throw error;
@@ -55,6 +55,11 @@ export async function runAction(owner: OwnerContext, app: App, action: Runs, dat
     if (/[?&]archived=1/.test(to)) throw new OwnerError(409, "app_moved", "This app moved to another account. It can be read here, not changed.");
     const refused = /[?&]refused=([a-z_]+)/.exec(to)?.[1];
     if (refused) throw new OwnerError(409, "refused", refused === "taken" ? "It isn't free on those days any more." : "It changed meanwhile. Look at it again.");
+    // The marketplace's forms say what is wrong in their page's address.
+    const wrong = /[?&]error=([^&#]+)/.exec(to)?.[1];
+    if (wrong) throw new OwnerError(409, "refused", decodeURIComponent(wrong));
+    // The community's page only says that it didn't work.
+    if (/[?&]failed=1/.test(to)) throw new OwnerError(409, "refused", "That didn't work. Please try again.");
     return { to, message: null };
   }
   if (!state) return { to: null, message: null };
