@@ -153,6 +153,8 @@ class AssembleTest(unittest.TestCase):
                 self.assertEqual((160, 13, 36), image.getpixel((0, 0)))
 
     def test_appstore_layout_and_review_details(self):
+        from PIL import Image
+
         env = {
             "YB_APP_REVIEW_FIRST_NAME": "Layla",
             "YB_APP_REVIEW_DEMO_USER": "review@example.com",
@@ -171,9 +173,14 @@ class AssembleTest(unittest.TestCase):
                 self.assertTrue((out / "metadata" / locale / "keywords.txt").is_file())
                 shots = sorted(p.name for p in (out / "screenshots" / locale).iterdir())
                 self.assertEqual(
-                    ["ipad_1.png", "ipad_2.png", "iphone-65_1.png", "iphone-65_2.png", "iphone_1.png", "iphone_2.png"],
+                    ["ipad_1.png", "ipad_2.png", "iphone-65_1.png", "iphone-65_2.png", "iphone_1.png", "iphone_2.png"]
+                    + [f"watch_{i}.png" for i in range(1, 5)],
                     shots,
                 )
+                # 318 The Apple Watch's, in the sizes the App Store takes (Ultra, then Series 10 and later).
+                for index, size in enumerate([(422, 514)] * 2 + [(416, 496)] * 2, 1):
+                    with Image.open(out / "screenshots" / locale / f"watch_{index}.png") as image:
+                        self.assertEqual((size, "RGB"), (image.size, image.mode))
             self.assertEqual("BUSINESS", store.read(out / "metadata" / "primary_category.txt"))
             review = json.loads((out / "review.json").read_text())
             self.assertEqual(0o600, (out / "review.json").stat().st_mode & 0o777)
