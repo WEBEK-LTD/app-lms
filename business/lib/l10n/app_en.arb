@@ -1430,7 +1430,7 @@
       }
     }
   },
-  "cancelFoodText": "The customer is told. A card payment is refunded.",
+  "cancelFoodText": "The customer is told. If they paid by card, the refund is yours to make.",
   "cancelConfirm": "Cancel it",
   "keepIt": "Keep it",
   "foodAccepted": "{reference} accepted · ready in {minutes}",
@@ -3682,6 +3682,546 @@
       }
     }
   },
+  "realtyClients": "Clients",
+  "realtyNewToday": "New clients today",
+  "realtyDay": "The day",
+  "realtyAll": "All clients",
+  "realtyLate": "Nobody has called",
+  "realtyVisits": "Visits",
+  "realtyDue": "To contact today",
+  "realtyNothing": "Nothing is waiting for you",
+  "realtyNothingText": "New clients, visits and whoever is due a call today appear here.",
+  "realtyNoClients": "No clients here",
+  "realtyOpen": "Open",
+  "realtyStageNew": "New",
+  "realtyStageContacted": "Contacted",
+  "realtyStageViewing": "Viewing",
+  "realtyStageNegotiation": "Negotiation",
+  "realtyStageWon": "Sold",
+  "realtyStageLost": "Lost",
+  "realtyAdd": "Add a client",
+  "realtyName": "Name",
+  "realtyPhone": "Phone",
+  "realtyFrom": "How they came",
+  "realtyFromPhone": "A call",
+  "realtyFromWalkIn": "Came to the office",
+  "realtyFromReferral": "Recommended",
+  "realtyFromAd": "An ad",
+  "realtyFromOther": "Other",
+  "realtyAsks": "What they ask for",
+  "realtyAdded": "{name} was added",
+  "@realtyAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "realtySaid": "What happened",
+  "realtyHow": "How did it go?",
+  "realtyInterested": "Interested",
+  "realtyThinking": "Thinking",
+  "realtyNoAnswer": "No answer",
+  "realtyNotInterested": "Not interested",
+  "realtyWhatSaid": "What was said",
+  "realtyNext": "Contact them next",
+  "realtyInHour": "In an hour",
+  "realtyTomorrow": "Tomorrow",
+  "realtyIn3Days": "In 3 days",
+  "realtyInWeek": "In a week",
+  "realtyPickTime": "Another time",
+  "realtyKept": "Saved to their history",
+  "realtyMoved": "{name}: {stage}",
+  "@realtyMoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyWonTitle": "Did {name} buy?",
+  "@realtyWonTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyWonText": "Their unit is marked as sold.",
+  "realtyLostTitle": "{name} won't go on?",
+  "@realtyLostTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyLostWhy": "Why? (optional)",
+  "realtyTheirUnit": "Their unit",
+  "realtyDropUnit": "Choose another",
+  "realtySuits": "Units that suit them",
+  "realtyPick": "Choose",
+  "realtyOver": "a little over the budget",
+  "realtyAddVisit": "Add a visit",
+  "realtyVisitWhat": "What they will see",
+  "realtyVisitWhen": "When",
+  "realtyVisitSave": "Confirm the visit",
+  "realtyVisitSaved": "The visit is confirmed",
+  "realtyConfirm": "Confirm",
+  "realtyCame": "They came",
+  "realtyMissed": "Didn't come",
+  "realtyCancelVisit": "Cancel the visit",
+  "realtyCancelVisitText": "The client is told in the app.",
+  "realtyWish": "What they look for",
+  "realtyContracts": "Contracts",
+  "realtyAgent": "Followed up by",
+  "realtyGive": "Give to someone else",
+  "realtyNote": "Write a note",
+  "realtyOffice": "The office",
+  "realtyProjects": "Projects",
+  "realtyProperties": "Separate properties",
+  "realtyEverything": "All",
+  "realtyFree": "Available",
+  "realtyHeld": "On hold",
+  "realtyReserved": "Reserved",
+  "realtySoldUnits": "Sold",
+  "realtyNoUnits": "No units here",
+  "realtyFindUnit": "Unit number or title",
+  "realtyNoContracts": "No contracts here",
+  "realtyDraft": "Draft",
+  "realtySent": "Sent",
+  "realtySigned": "Signed",
+  "realtyCancelled": "Cancelled",
+  "realtyDueSoon": "Due in {days} days",
+  "@realtyDueSoon": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyLateMoney": "Late",
+  "realtyPaymentsDue": "Payments due",
+  "realtyPayments": "Payments",
+  "realtyPaid": "Paid",
+  "realtyLeft": "Left",
+  "realtyCommission": "Commission",
+  "realtyCommissionsDue": "Commissions to pay",
+  "realtyClientPage": "Open the client",
+  "realtyTerms": "Terms",
+  "realtyReport": "Reports",
+  "realtyReportHelp": "Sales, the team and where clients come from",
+  "realtySeeApp": "See the app",
+  "realtyThisMonth": "This month",
+  "realtyLastMonth": "Last month",
+  "realtyQuarter": "3 months",
+  "realtyYear": "This year",
+  "realtyNewClients": "New clients",
+  "realtySoldFor": "Sold for",
+  "realtyTeam": "The team",
+  "realtySources": "Where clients came from",
+  "realtyBought": "{count} bought",
+  "@realtyBought": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyNoReport": "Nothing in this time yet",
+  "realtyAddProject": "Add a project",
+  "realtyAddProperty": "Add a property",
+  "realtyAddUnit": "Add a unit",
+  "realtyEditProject": "Change the project",
+  "realtyDetails": "Details and photos",
+  "realtyPrices": "Prices and payment",
+  "realtyModels": "Models",
+  "realtyUnits": "Units",
+  "realtyInApp": "Shown in the app",
+  "realtyInAppText": "People see it as soon as you turn this on.",
+  "realtyProjectName": "Project name",
+  "realtyCity": "City or district",
+  "realtyAddress": "Address",
+  "realtyHandover": "Handover",
+  "realtyReadyNow": "Ready now",
+  "realtyPickMonth": "Choose the month",
+  "realtyAbout": "Description",
+  "realtyFeatures": "Features",
+  "realtyFeaturesHint": "One on each line.",
+  "realtyPhotos": "Photos",
+  "realtyCover": "Cover",
+  "realtyAddPhotos": "Add photos",
+  "realtyMakeCover": "Make it the cover",
+  "realtyRemove": "Remove",
+  "realtyPerMetre": "Price of a metre ({currency})",
+  "@realtyPerMetre": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyPerFoot": "Price of a square foot ({currency})",
+  "@realtyPerFoot": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyFloorPercent": "Raise for each floor (%)",
+  "realtyPriceHelp": "Each unit is priced from its area and floor when you make the units. Leave it empty to write the prices yourself.",
+  "realtyInstalments": "In instalments",
+  "realtyCash": "All at once",
+  "realtyDownPercent": "Down payment (%)",
+  "realtyYears": "Over how many years",
+  "realtyEvery": "An instalment every",
+  "realtyMonth1": "Month",
+  "realtyMonths6": "6 months",
+  "realtyMonths12": "Year",
+  "realtyAddModel": "Add a model",
+  "realtyModelsHelp": "A model is a home that repeats in the project: its area, rooms and photos, described once.",
+  "realtyBedrooms": "Bedrooms",
+  "realtyBathrooms": "Bathrooms",
+  "realtyArea": "Area ({unit})",
+  "@realtyArea": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyMakeUnits": "Make the units",
+  "realtyMakeText": "Say how many floors and homes, and every unit is made with its number and price.",
+  "realtyBuildings": "Buildings",
+  "realtyBuildingN": "Building {letter}",
+  "@realtyBuildingN": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyAddBuilding": "Another building",
+  "realtyFloors": "Floors",
+  "realtyPerFloor": "Homes on each floor",
+  "realtyHomeN": "Home {n}",
+  "@realtyHomeN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyAddHome": "Another home",
+  "realtyNoModel": "No model",
+  "realtyGroundHomes": "There are homes on the ground floor",
+  "realtyRemake": "Make them again",
+  "realtyRemakeText": "The units it has are replaced, with whatever you changed on each.",
+  "realtyRemakeTaken": "Some units are reserved or sold, so they can't be made again. Change a unit from its page.",
+  "realtyDeleteProject": "Delete the project",
+  "realtyDeleteProjectText": "All its units are deleted with it. This can't be undone.",
+  "realtyDeleteTitle": "Delete {name}?",
+  "@realtyDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyNoUndo": "This can't be undone.",
+  "realtyDelete": "Delete",
+  "realtyUnitCode": "Unit number",
+  "realtyReference": "Reference",
+  "realtyTitle": "Title",
+  "realtyType": "Type",
+  "realtyPrice": "Price ({currency})",
+  "@realtyPrice": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyAskPrice": "Leave it empty to show “Ask for the price”.",
+  "realtyFloor": "Floor",
+  "realtyForSale": "For sale",
+  "realtyForRent": "For rent",
+  "realtyOfficeNote": "Your note",
+  "realtyOfficeNoteHint": "Only your team sees it.",
+  "realtyHoldUnit": "Put on hold",
+  "realtyFromModel": "What you leave empty is taken from the unit's model.",
+  "realtyEditClient": "Change their details",
+  "realtyEmail": "Email",
+  "realtyWants": "Wants to",
+  "realtyBuy": "Buy",
+  "realtyRent": "Rent",
+  "realtyBudgetFrom": "Budget from ({currency})",
+  "@realtyBudgetFrom": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyBudgetTo": "Budget up to ({currency})",
+  "@realtyBudgetTo": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyBedroomsLeast": "Bedrooms, at least",
+  "realtyAreaLeast": "Area, at least ({unit})",
+  "@realtyAreaLeast": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyAnythingElse": "Anything else",
+  "realtyDeleteClient": "Delete the client",
+  "realtyDeleteClientText": "Their whole history is deleted too. This can't be undone.",
+  "realtyWriteContract": "Write a contract",
+  "realtyAgreedPrice": "Price agreed ({currency})",
+  "@realtyAgreedPrice": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyDown": "Down payment ({currency})",
+  "@realtyDown": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyYearsHint": "0 when it is all paid at once.",
+  "realtyStarts": "First payment on",
+  "realtyCommissionPercent": "Commission (%)",
+  "realtyContractHelp": "The payments are worked out for you. Nobody sees it until you send it.",
+  "realtySendContract": "Send to the client's app",
+  "realtyContractSent": "Sent to the client",
+  "realtyNoApp": "This client hasn't signed in to your app, so it can't be sent to them. Have them sign on paper, or sign in with their phone number.",
+  "realtySignPaper": "Signed on paper",
+  "realtySignText": "The unit becomes sold.",
+  "realtyEditContract": "Change the contract",
+  "realtyEditSent": "The client has this one. Once you change it, send it again.",
+  "realtyCancelContract": "Cancel the contract",
+  "realtyCancelContractTitle": "Cancel contract {number}?",
+  "@realtyCancelContractTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyGotIt": "Mark as received",
+  "realtyNotGot": "It wasn't received",
+  "realtyPaidToThem": "Mark as paid to them",
+  "realtyNotPaid": "It wasn't paid",
+  "realtyLeaveTitle": "Leave without saving?",
+  "realtyLeave": "Leave",
+  "contractTitle": "Contract with Yallapp",
+  "contractCard": "Read your contract and agree to it",
+  "contractOverdue": "The week is over",
+  "contractWeekText": "Everything works as usual for a week. After that, the app opens once you agree to the contract.",
+  "contractBlockedText": "Agree to the contract to go on using the app. Your own app and your customers aren't affected.",
+  "contractLater": "Later",
+  "contractAgree": "Agree and sign",
+  "contractNone": "No contract yet",
+  "contractSigned": "Signed",
+  "contractOpenCopy": "Open the signed copy",
+  "contractCodeText": "To confirm it's you, a 6-digit code goes to {email}.",
+  "@contractCodeText": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "contractSendCode": "Send the code",
+  "contractCode": "The code",
+  "contractCodeAgain": "Send another code",
+  "contractConfirm": "Confirm",
+  "contractName": "Your full name",
+  "contractRole": "Your role in the business",
+  "contractRoleHint": "Like owner or manager.",
+  "contractSignature": "Your signature",
+  "contractSignHere": "Sign here with your finger.",
+  "contractRead": "I have read the contract and agree to it",
+  "contractNameMissing": "Write your full name.",
+  "contractRoleMissing": "Write your role.",
+  "contractAgreeMissing": "Tick this to agree.",
+  "contractSignatureMissing": "Draw your signature.",
+  "contractThanks": "Signed. A copy is on its way to your email.",
+  "tmContracts": "Contracts",
+  "tmContractLate": "Late",
+  "tmContractShown": "In their week",
+  "tmContractNotShown": "Not seen yet",
+  "tmContractNone": "No contract yet",
+  "tmContractSigned": "Agreed",
+  "tmContractSignedOn": "Signed on {date}",
+  "@tmContractSignedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tmContractUntil": "Due {date}",
+  "@tmContractUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "allDetails": "All details",
+  "allSettings": "All settings",
+  "allSettingsText": "Every page of your dashboard, here in the app.",
+  "adminPages": "The whole admin",
+  "adminPagesText": "Clients, money, content and settings, as your role allows.",
+  "viewOnly": "View only",
+  "closePage": "Close the page",
+  "okAction": "OK",
+  "manageText": "Add, change and delete what your app shows, and its settings.",
+  "manageTitle": "Manage",
+  "manageEmpty": "There is nothing to manage here yet.",
+  "manageContent": "In your app",
+  "manageRequests": "From your customers",
+  "addNew": "Add",
+  "changeOrder": "Change the order",
+  "orderDone": "Done",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "chooseFromList": "Choose one from the list to see it here.",
+  "nothingFound": "Nothing found",
+  "nothingYet": "Nothing here yet",
+  "filterAll": "All",
+  "deleteEntryTitle": "Delete {name}?",
+  "@deleteEntryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteEntryText": "It goes from your app at once and can't be brought back.",
+  "entryDeleted": "Deleted",
+  "webLink": "Its link",
+  "openLinkAction": "Open",
+  "emailAction": "Send an email",
+  "copyValue": "Copy",
+  "valueCopied": "Copied",
+  "photoOf": "Photo {n} of {total}",
+  "@photoOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "photosStillSending": "Wait a moment: the photos are still being sent.",
+  "photoNotSent": "A photo wasn't sent. Try it again or remove it.",
+  "checkFields": "Check the fields marked in red.",
+  "leaveFormTitle": "Leave without saving?",
+  "leaveFormText": "What you changed here will be lost.",
+  "leaveForm": "Leave",
+  "clearValue": "Clear",
+  "placeNotRead": "There is no location in this. Paste the numbers or a full Google Maps link.",
+  "placeHint": "In your maps app, press and hold the place, copy its numbers (like 30.0444, 31.2357) and paste them here.",
+  "openMaps": "Open the maps app",
+  "seeOnMap": "See it on the map",
+  "addRow": "Add another",
+  "removeRow": "Remove",
+  "addPhotos": "Add photos",
+  "removePhoto": "Remove the photo",
+  "mainPhoto": "Main photo",
+  "makeMainPhoto": "Make it the main photo",
+  "moreNotLoaded": "The other details didn't load. Try again",
+  "waybillField": "Waybill (number or link)",
+  "openWaybill": "Open the waybill",
+  "waybillLine": "Waybill: {waybill}",
+  "@waybillLine": {
+    "placeholders": {
+      "waybill": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentOverdue": "Not paid for more than a day",
+  "refundOutsideText": "Paid outside the app ({method}). Give the money back yourself, then note it here.",
+  "@refundOutsideText": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "refundThrough": "Send it back through {provider}",
+  "@refundThrough": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "refundInPanel": "I already refunded it in {provider}",
+  "@refundInPanel": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "whyOptional": "Why (optional)",
+  "whyCustomerSees": "The customer sees it.",
+  "openCourierJob": "The courier's delivery",
+  "shipOnTheWay": "On the way",
+  "shipBackToWaiting": "Back to waiting",
+  "deliveredByApp": "Delivered by your couriers",
+  "deliveredByPlace": "Delivered by the place itself",
+  "decisionTitle": "The decision",
+  "whoPaysForIt": "Who pays for it",
+  "thePlace": "The place",
+  "shareWithPlace": "Show the place your note",
+  "openTheOrder": "Open the order",
+  "freezesBetween": "Freezes on {from}, back on {back}",
+  "@freezesBetween": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "back": {
+        "type": "String"
+      }
+    }
+  },
+  "memberFrom": "from {date}",
+  "@memberFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "schoolAnswer": "Your answer",
+  "reportPeriod": "Period",
+  "refuseNeedsNote": "Write why you refuse it.",
+  "noteNeededRefuse": "Needed only when you refuse",
+  "roleTeacher": "Teacher",
   "minutesAgo": "{count} min ago",
   "@minutesAgo": {
     "placeholders": {
@@ -4170,6 +4710,54 @@
   },
   "tmAlertTimes": "{count, plural, =1{Seen once} other{Seen {count} times}}",
   "@tmAlertTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "needsRealtyLate": "{count, plural, =1{1 client nobody has called} other{{count} clients nobody has called}}",
+  "@needsRealtyLate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "needsRealtyVisits": "{count, plural, =1{1 visit waiting for your answer} other{{count} visits waiting for your answer}}",
+  "@needsRealtyVisits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "needsRealtyDue": "{count, plural, =1{1 client to contact today} other{{count} clients to contact today}}",
+  "@needsRealtyDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realtyWillMake": "{count, plural, one{{count} unit will be made} other{{count} units will be made}}",
+  "@realtyWillMake": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realtySendingPhotos": "{count, plural, one{Uploading {count} photo…} other{Uploading {count} photos…}}",
+  "@realtySendingPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysInAll": "{count, plural, =1{1 day} other{{count} days}}",
+  "@daysInAll": {
     "placeholders": {
       "count": {
         "type": "int"

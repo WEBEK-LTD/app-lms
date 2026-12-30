@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { kindById } from "@/lib/app/kinds";
 import { cardPlanOptions } from "@/lib/billing/card-plans";
-import { lowestPlanWith, PLAN_INFO, planFamily, planFitsSection, planOffered, plansOfFamily, plansWith, planSettingOf, hasFeature } from "@/lib/plans";
+import { lowestPlanWith, PLAN_INFO, planFamily, planFitsSection, planOffered, plansOfFamily, REALTY_PLAN, plansWith, planSettingOf, hasFeature } from "@/lib/plans";
 import { projectSource } from "@/lib/studio/projects";
 import { isStudioProject, licensePath, studioPathFor, studioSourcesFor } from "@/lib/studio/section";
 
@@ -11,7 +11,7 @@ describe("103R.3 Studio's own plans", () => {
   it("keeps the two families apart", () => {
     // 133 The four, then the ones the team can add.
     expect(plansOfFamily("regular")).toEqual(["starter", "growth", "pro", "business", "regular_5", "regular_6", "regular_7", "regular_8", "regular_9", "regular_10", "regular_11", "regular_12"]);
-    expect(plansOfFamily("studio")).toEqual(["studio_1", "studio_2", "studio_3", "studio_4", "studio_5", "studio_6", "studio_7", "studio_8"]);
+    expect(plansOfFamily("studio")).toEqual(["studio_1", "studio_2", "studio_3", "studio_4", "studio_5", "studio_6", "studio_7", "studio_8", "studio_9"]);
     expect(planFamily("pro")).toBe("regular");
     expect(planFamily("studio_2")).toBe("studio");
     expect(planFitsSection("growth", undefined)).toBe(true);
@@ -41,8 +41,8 @@ describe("103R.3 Studio's own plans", () => {
   });
 
   it("112.3 gives every Studio plan the couriers' and drivers' app unless the team unticks it", () => {
-    // Every Studio plan has it until the team saves it; no regular plan has it.
-    for (const id of plansOfFamily("studio")) expect(hasFeature(PLAN_INFO[id], "courier_app")).toBe(true);
+    // Every Studio plan has it until the team saves it; no regular plan has it, 310.8 nor the real estate company's own (it has no couriers).
+    for (const id of plansOfFamily("studio").filter((p) => p !== REALTY_PLAN)) expect(hasFeature(PLAN_INFO[id], "courier_app")).toBe(true);
     for (const id of plansOfFamily("regular")) expect(hasFeature(PLAN_INFO[id], "courier_app")).toBe(false);
     // Saved now by a team that unticked it: it stays off (the team decides).
     const off = { ...planSettingOf(PLAN_INFO.studio_1), features: [...PLAN_INFO.studio_1.features.filter((f) => f !== "courier_app"), "delivery" as const] };
@@ -98,8 +98,8 @@ describe("103R.3 Studio's own section", () => {
   it("has every dashboard page of an app in Studio's frame too", () => {
     const root = path.join(process.cwd(), "src/app/dashboard");
     const pages = (readdirSync(root, { recursive: true }) as string[]).filter((f) => f.endsWith("page.tsx")).map((f) => path.dirname(f)).filter((d) => d !== ".");
-    // The account's own pages (the app-builder guide makes a new app; 132.113 the owner's approval of a move), and the regular page editor (Studio has its own), stay in the dashboard.
-    const own = pages.filter((d) => !["app-type", "builder", "businesses", "account", "team", "open", "pages", "studio-market", "app-moves", "yalla", "contracts"].includes(d.split(path.sep)[0]!));
+    // The account's own pages (the app-builder guide makes a new app; 132.113 the owner's approval of a move), and the regular page editor (Studio has its own), stay in the dashboard; 315 so does where the plan's pages go inside Yallapp Business.
+    const own = pages.filter((d) => !["app-type", "builder", "businesses", "account", "team", "open", "pages", "studio-market", "app-moves", "yalla", "contracts", "on-the-website"].includes(d.split(path.sep)[0]!));
     expect(own.length).toBeGreaterThan(50);
     expect(own.filter((d) => !existsSync(path.join(process.cwd(), "src/app/studio/project", d, "page.tsx")))).toEqual([]);
   });

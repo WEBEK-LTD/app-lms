@@ -349,8 +349,8 @@ describe("299.11 /demo/studio", () => {
       for (const type of STUDIO_DEMO_TYPES) {
         const own = part(out, type);
         const fold = own.match(/<details class="group" data-more-looks="([a-z-]+)">([\s\S]*)<\/details>/);
-        // 278 Majd Motors has the one look.
-        if (type === "car_showroom") {
+        // 278 Majd Motors has the one look; 310.8 and Nasma.
+        if (type === "car_showroom" || type === "realty") {
           expect(fold, lang).toBeNull();
           continue;
         }

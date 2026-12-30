@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/models.dart';
 import '../../core/providers.dart';
+import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/paged_list.dart';
 import '../../core/widgets/states.dart';
@@ -20,6 +22,12 @@ class DonationsScreen extends ConsumerStatefulWidget {
 class _DonationsScreenState extends ConsumerState<DonationsScreen> {
   int? _campaign;
   List<CampaignTotals> _campaigns = const [];
+  int _version = 0;
+
+  /// Back from a donation: it may be given back now.
+  void _again() {
+    if (mounted) setState(() => _version++);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +37,7 @@ class _DonationsScreenState extends ConsumerState<DonationsScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.donations)),
       body: PagedList<Donation>(
-        key: ValueKey('$appId-$_campaign'),
+        key: ValueKey('$appId-$_campaign-$_version'),
         load: (page) async {
           final result = await api.donations(
             appId,
@@ -49,7 +57,8 @@ class _DonationsScreenState extends ConsumerState<DonationsScreen> {
           onSelect: (id) => setState(() => _campaign = id),
         ),
         empty: EmptyState(icon: AppIcons.donations, title: l10n.noDonations),
-        itemBuilder: (context, d) => _DonationTile(donation: d),
+        itemBuilder: (context, d) =>
+            _DonationTile(donation: d, onReturn: _again),
       ),
     );
   }
@@ -128,17 +137,29 @@ class _Campaigns extends StatelessWidget {
   }
 }
 
-class _DonationTile extends StatelessWidget {
-  const _DonationTile({required this.donation});
+class _DonationTile extends ConsumerWidget {
+  const _DonationTile({required this.donation, required this.onReturn});
 
   final Donation donation;
+  final VoidCallback onReturn;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final whole = ref.watch(currentAppProvider)?.features.content ?? false;
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final d = donation;
     return Panel(
+      // 315 The donation whole: who gave, how it was paid, its receipt.
+      onTap: whole
+          ? () async {
+              await openDetail(
+                context,
+                Paths.contentItem('more-donations', '${d.id}'),
+              );
+              onReturn();
+            }
+          : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -162,7 +183,7 @@ class _DonationTile extends StatelessWidget {
                 child: Text(
                   [
                     d.campaignTitle,
-                    if (d.paidAt != null) context.ago(d.paidAt!),
+                    if (d.paidAt != null) context.dateTime(d.paidAt!),
                   ].join(' · '),
                   style: theme.textTheme.bodySmall,
                 ),
@@ -174,6 +195,14 @@ class _DonationTile extends StatelessWidget {
           if (d.message != null) ...[
             const SizedBox(height: 6),
             Text('“${d.message}”', style: theme.textTheme.bodyMedium),
+          ],
+          // 315 Part of it went back: how much.
+          if (d.refunded != null && d.refunded!.amountCents > 0) ...[
+            const SizedBox(height: 6),
+            Text(
+              '${l10n.statusRefunded}: ${isolate(d.refunded!.formatted)}',
+              style: theme.textTheme.bodySmall,
+            ),
           ],
         ],
       ),

@@ -18,6 +18,8 @@ abstract final class Paths {
   static const chat = '/chat';
   static const stats = '/stats';
   static const more = '/more';
+  // 315 Everything the app holds.
+  static const manage = '/manage';
 
   // Full screens.
   static const updates = '/updates';
@@ -74,6 +76,8 @@ abstract final class Paths {
   static const foodOrders = '/food-orders';
   static const shipments = '/shipments';
   static const rides = '/rides';
+  static const realty = '/clients';
+  static const realtyOffice = '/office';
   static const market = '/market';
   static const school = '/school';
 
@@ -88,6 +92,18 @@ abstract final class Paths {
   static const couriers = '/couriers';
   static String ride(String id) => '/rides/${Uri.encodeComponent(id)}';
   static const drivers = '/drivers';
+  static String realtyClient(String id) =>
+      '/clients/${Uri.encodeComponent(id)}';
+  static String realtyContract(String id) =>
+      '/office/contracts/${Uri.encodeComponent(id)}';
+
+  static String realtyProject(String id) =>
+      '/office/projects/${Uri.encodeComponent(id)}';
+
+  /// A project's units, or (`none`) the properties outside projects.
+  static String realtyUnits(String project, String name) =>
+      '/office/units/${Uri.encodeComponent(project)}'
+      '?name=${Uri.encodeComponent(name)}';
   static String marketTab(String tab) => '/market?tab=$tab';
   static String marketOrder(String id) =>
       '/market/orders/${Uri.encodeComponent(id)}';
@@ -110,6 +126,35 @@ abstract final class Paths {
   static const primeReviews = '/prime-reviews';
   static const quickActions = '/prime-actions';
   static const vip = '/vip';
+
+  // 315 The contract with Yallapp, signing it, and when nothing else opens
+  // until it is signed.
+  static const contract = '/contract';
+  static const contractSign = '/contract/sign';
+  static const contractFirst = '/contract-first';
+
+  /// 315 Every page of the dashboard, and one inside the app.
+  static const allSettings = '/all-settings';
+  static String sitePage(String path, String title) => Uri(
+    path: '/site-page',
+    queryParameters: {'path': path, 'title': title},
+  ).toString();
+
+  // 315 The entries of a kind, one in full, its form (a new one without
+  // [item]), and a page of settings. [parent]: the entry they belong to.
+  static String contentList(String kind, {String? parent}) =>
+      _content(kind, '', {'parent': ?parent});
+  static String contentItem(String kind, String id, {String? parent}) =>
+      _content(kind, '/items/${Uri.encodeComponent(id)}', {'parent': ?parent});
+  static String contentForm(String kind, {String? item, String? parent}) =>
+      _content(kind, '/form', {'item': ?item, 'parent': ?parent});
+  static String contentSettings(String kind) => _content(kind, '/settings', {});
+
+  static String _content(String kind, String rest, Map<String, String> query) =>
+      Uri(
+        path: '/content/${Uri.encodeComponent(kind)}$rest',
+        queryParameters: query.isEmpty ? null : query,
+      ).toString();
 }
 
 /// 301 The screens of Yallapp's own team.
@@ -143,6 +188,14 @@ abstract final class TeamPaths {
       '/yallapp/publishing/${Uri.encodeComponent(id)}';
   static const alerts = '/yallapp/alerts';
   static const calls = '/yallapp/calls';
+  // 315 Who signed their contract and who didn't.
+  static const contracts = '/yallapp/contracts';
+  // 315 Every page of the admin, and one inside the app.
+  static const pages = '/yallapp/pages';
+  static String page(String path, String title) => Uri(
+    path: '/yallapp/page',
+    queryParameters: {'path': path, 'title': title},
+  ).toString();
   static const reviews = '/yallapp/reviews';
 
   static const tabs = {home, mail, clients, work, more};
@@ -163,10 +216,13 @@ const tabRoots = {
   Paths.chat,
   Paths.stats,
   Paths.more,
+  Paths.manage,
   // 125
   Paths.foodOrders,
   Paths.shipments,
   Paths.rides,
+  Paths.realty,
+  Paths.realtyOffice,
   Paths.market,
   Paths.school,
   Paths.notifyTab,

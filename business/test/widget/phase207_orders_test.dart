@@ -59,6 +59,11 @@ void main() {
     app.api.shippableOrders.add(3301);
     await app.pump(tester);
     await push(tester, app, '/orders/3301');
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('ship-order')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     // In the middle of the page, above its foot.
     await Scrollable.ensureVisible(
       tester.element(find.byKey(const ValueKey('ship-order'))),

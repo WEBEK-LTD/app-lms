@@ -3147,6 +3147,42 @@ class FakeApi implements YallappApi {
     );
   }
 
+  /// 310 Real estate requests, and what answers them ("GET
+  /// /realty/home").
+  final realtyRequests =
+      <
+        ({
+          String method,
+          String path,
+          Map<String, dynamic>? query,
+          Object? body,
+        })
+      >[];
+  Object? Function(
+    String method,
+    String path,
+    Map<String, dynamic>? query,
+    Object? body,
+  )?
+  realtyHandler;
+
+  @override
+  Future<dynamic> realty(
+    String method,
+    String path, {
+    Map<String, dynamic>? query,
+    Object? body,
+    bool signedIn = false,
+  }) {
+    realtyRequests.add((method: method, path: path, query: query, body: body));
+    return _answer(
+      'realty',
+      () =>
+          realtyHandler?.call(method, path, query, body) ??
+          const <String, dynamic>{},
+    );
+  }
+
   /// 260 Car showroom requests, and what answers them ("GET
   /// /showroom/vehicles").
   final showroomRequests =

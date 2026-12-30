@@ -49,7 +49,7 @@ describe("124 Admin › Occasions", () => {
     expect(result.ok).toBe(true);
     const coupon = await couponOf(store, bf.couponId);
     expect(coupon.discount).toEqual({ kind: "percent", percent: 40 });
-    expect(coupon.plans).toEqual(["studio_1", "studio_2", "studio_3", "studio_4", "studio_5", "studio_6", "studio_7", "studio_8"]);
+    expect(coupon.plans).toEqual(["studio_1", "studio_2", "studio_3", "studio_4", "studio_5", "studio_6", "studio_7", "studio_8", "studio_9"]);
     expect(coupon.validUntil?.toISOString()).toBe("2026-12-07T20:59:59.999Z");
     expect((await occasionsOf(store, { fresh: true }))[0]).toMatchObject({ endsOn: "2026-12-07", percent: 40, plans: "studio", couponId: bf.couponId });
     expect((await store.listCoupons()).length).toBe(1);

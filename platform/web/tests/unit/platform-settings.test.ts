@@ -93,7 +93,8 @@ describe("platform settings", () => {
 describe("plans from the admin", () => {
   it("keeps the defaults until the team edits a plan", async () => {
     const { PLAN_INFO, plansWith, planPrice, planSettingOf } = await import("@/lib/plans");
-    expect(plansWith(null)).toEqual(PLAN_INFO);
+    // 310.8 The real estate company's own plan has its lines written from its numbers.
+    expect(plansWith(null)).toEqual({ ...PLAN_INFO, studio_9: { ...PLAN_INFO.studio_9, highlights: expect.any(Array), translations: expect.any(Object) } });
     const plans = plansWith({
       pro: {
         version: 2,

@@ -29,6 +29,7 @@ import {
   STUDIO_ONLY_FEATURES,
   STUDIO_PLANS,
   STUDIO_PLANS_SHOWN,
+  REALTY_PLAN,
   SUPPORT_LABEL,
   SUPPORT_LEVELS,
   type Plan,
@@ -159,7 +160,7 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
                       className={`flex flex-col gap-1 rounded-2xl border px-4 py-3 text-ink no-underline hover:text-ink ${on ? "border-midnight bg-white shadow-sm" : "border-line bg-white/60 hover:border-line-strong"} ${plan.archived ? "opacity-70" : ""}`}
                     >
                       <span className="flex items-center justify-between gap-2">
-                        <span className="text-base font-bold text-ink">{edits?.value[id]?.name ? plan.name : `Studio plan ${STUDIO_PLANS.indexOf(id as (typeof STUDIO_PLANS)[number]) + 1}`}</span>
+                        <span className="text-base font-bold text-ink">{edits?.value[id]?.name || id === REALTY_PLAN ? plan.name : `Studio plan ${STUDIO_PLANS.indexOf(id as (typeof STUDIO_PLANS)[number]) + 1}`}</span>
                         <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${badge.tone}`}>{badge.label}</span>
                       </span>
                       <span className="text-sm text-ink-2">{priceOf(id).main}</span>

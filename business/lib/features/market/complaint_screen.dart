@@ -1,16 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/api/models.dart';
 import '../../core/providers.dart';
+import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/contact.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import '../../core/widgets/digits.dart';
+import '../../l10n/app_localizations.dart';
+import '../content/content_photos.dart';
+import '../content/more_details.dart';
 import '../food/food_sheets.dart';
 import '../orders/food_line_row.dart';
 import '../studio/status_words.dart';
@@ -109,12 +115,28 @@ class ComplaintScreen extends ConsumerStatefulWidget {
 
 class _ComplaintScreenState extends ConsumerState<ComplaintScreen> {
   final _reply = TextEditingController();
+  final _scroll = ScrollController();
   bool _busy = false;
 
   @override
   void dispose() {
     _reply.dispose();
+    _scroll.dispose();
     super.dispose();
+  }
+
+  /// The reply just sent is the last thing on the page: shown.
+  Future<void> _toEnd() async {
+    await ref.read(complaintProvider(widget.complaintId).future);
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted || !_scroll.hasClients) return;
+    _scroll.jumpTo(_scroll.position.maxScrollExtent);
+  }
+
+  void _changed() {
+    ref.invalidate(complaintProvider(widget.complaintId));
+    ref.invalidate(moreItemProvider(('market-complaints', widget.complaintId)));
+    detailChanged(context);
   }
 
   Future<void> _send() async {
@@ -128,7 +150,8 @@ class _ComplaintScreenState extends ConsumerState<ComplaintScreen> {
       if (!mounted) return;
       _reply.clear();
       showMessage(context, context.l10n.replySent);
-      ref.invalidate(complaintProvider(widget.complaintId));
+      _changed();
+      await _toEnd();
     } on Object catch (e) {
       if (mounted) showError(context, e);
     } finally {
@@ -137,7 +160,7 @@ class _ComplaintScreenState extends ConsumerState<ComplaintScreen> {
   }
 
   Future<void> _decide(ComplaintDetail detail, ComplaintDecision d) async {
-    final answer = await showFootSheet<(int?, String, String?)>(
+    final answer = await showFootSheet<_Decided>(
       context,
       (sheet) => _DecisionForm(detail: detail, decision: d),
     );
@@ -150,9 +173,11 @@ class _ComplaintScreenState extends ConsumerState<ComplaintScreen> {
             ref.read(appIdProvider),
             widget.complaintId,
             decision: d.id,
-            amountCents: answer.$1,
-            note: answer.$2,
-            to: answer.$3,
+            amountCents: answer.cents,
+            note: answer.note,
+            to: answer.to,
+            funder: answer.funder,
+            shareWithVendor: answer.share,
           );
       if (!mounted) return;
       showMessage(
@@ -165,7 +190,7 @@ class _ComplaintScreenState extends ConsumerState<ComplaintScreen> {
           ),
         ),
       );
-      ref.invalidate(complaintProvider(widget.complaintId));
+      _changed();
     } on Object catch (e) {
       if (mounted) showError(context, e);
     } finally {
@@ -181,7 +206,11 @@ class _ComplaintScreenState extends ConsumerState<ComplaintScreen> {
     final detail = value.value;
     final open = detail?.complaint.waitingFor != null;
     return Scaffold(
-      appBar: AppBar(title: Text(detail?.complaint.orderReference ?? '')),
+      appBar: AppBar(
+        title: Text(
+          detail?.complaint.reference ?? detail?.complaint.orderReference ?? '',
+        ),
+      ),
       bottomNavigationBar: detail == null || !open
           ? null
           : FootPanel(
@@ -233,6 +262,7 @@ class _ComplaintScreenState extends ConsumerState<ComplaintScreen> {
             onRefresh: () =>
                 ref.refresh(complaintProvider(widget.complaintId).future),
             child: ListView(
+              controller: _scroll,
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
               children: [
@@ -259,8 +289,26 @@ class _ComplaintScreenState extends ConsumerState<ComplaintScreen> {
                         ].map(isolate).join(' · '),
                         style: TextStyle(fontSize: 13, color: c.ink2),
                       ),
+                      const SizedBox(height: 4),
+                      Text(
+                        context.dateTime(k.createdAt),
+                        style: TextStyle(fontSize: 13, color: c.ink2),
+                      ),
+                      _Said(complaint: k),
+                      const SizedBox(height: 12),
+                      ActionPill(
+                        icon: AppIcons.orders,
+                        label: l10n.openTheOrder,
+                        onPressed: () =>
+                            context.push(Paths.marketOrder(k.orderId)),
+                      ),
                     ],
                   ),
+                ),
+                AllDetailsButton(
+                  kind: 'market-complaints',
+                  id: k.id,
+                  onReturn: _changed,
                 ),
                 const SizedBox(height: 12),
                 for (final m in d.messages)
@@ -268,11 +316,115 @@ class _ComplaintScreenState extends ConsumerState<ComplaintScreen> {
                     padding: const EdgeInsets.only(bottom: 10),
                     child: _Message(message: m),
                   ),
+                if (d.decidedLabel != null) _Decision(detail: d),
               ],
             ),
           );
         },
       ),
+    );
+  }
+}
+
+/// What a decision asks for: how much, the words, where the money goes, who
+/// pays for it and whether the place reads it.
+typedef _Decided = ({
+  int? cents,
+  String note,
+  String? to,
+  String funder,
+  bool share,
+});
+
+/// 315 What the customer wrote, whole, with their photos; its first words
+/// from a server without the page of everything.
+class _Said extends ConsumerWidget {
+  const _Said({required this.complaint});
+
+  final Complaint complaint;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final item = ref
+        .watch(moreItemProvider(('market-complaints', complaint.id)))
+        .value;
+    final first = complaint.excerpt.endsWith('…')
+        ? complaint.excerpt.substring(0, complaint.excerpt.length - 1)
+        : complaint.excerpt;
+    final whole = first.isEmpty
+        ? null
+        : item?.sections
+              .map((s) => s.text)
+              .whereType<String>()
+              .where((t) => t.startsWith(first))
+              .firstOrNull;
+    final photos = item?.imageUrls ?? const <String>[];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (first.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          OwnText(
+            whole ?? complaint.excerpt,
+            style: const TextStyle(fontSize: 15, height: 1.45),
+          ),
+        ],
+        if (photos.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          ContentPhotos(urls: photos),
+        ],
+      ],
+    );
+  }
+}
+
+String _goesTo(AppLocalizations l10n, String to) => switch (to) {
+  'payment' => l10n.toPayment,
+  'wallet' => l10n.toWallet,
+  'coupon' => l10n.toCoupon,
+  _ => to,
+};
+
+/// 315 What was decided: how much, where it went and when.
+class _Decision extends StatelessWidget {
+  const _Decision({required this.detail});
+
+  final ComplaintDetail detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final d = detail;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle(l10n.decisionTitle, start: 4),
+        Box(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                [
+                  d.decidedLabel!,
+                  if (d.decidedAmount != null)
+                    isolate(d.decidedAmount!.formatted),
+                ].join(' · '),
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Text(
+                [
+                  if (d.decidedTo != null) _goesTo(l10n, d.decidedTo!),
+                  if (d.decidedAt != null) context.dateTime(d.decidedAt!),
+                ].join(' · '),
+                style: TextStyle(fontSize: 13, color: context.yb.ink2),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
@@ -313,8 +465,8 @@ class _Message extends StatelessWidget {
             children: [
               Text(
                 support
-                    ? '${isolate(m.name)} · ${context.time(m.at)}'
-                    : '${isolate(m.name)} · $who · ${context.time(m.at)}',
+                    ? '${isolate(m.name)} · ${context.dateTime(m.at)}'
+                    : '${isolate(m.name)} · $who · ${context.dateTime(m.at)}',
                 style: TextStyle(
                   fontSize: 12,
                   color: support ? c.onInk : c.ink2,
@@ -352,6 +504,10 @@ class _DecisionFormState extends State<_DecisionForm> {
   );
   final _note = TextEditingController();
   late String? _to = widget.decision.to.firstOrNull;
+
+  /// 315 Who pays for it in the place's statement: owner or vendor.
+  String _funder = 'owner';
+  bool _share = false;
   String? _error;
   String? _noteError;
 
@@ -383,18 +539,17 @@ class _DecisionFormState extends State<_DecisionForm> {
       setState(() => _noteError = l10n.writeWhy);
       return;
     }
-    Navigator.pop(context, (cents, _note.text, _to));
+    final _Decided decided = (
+      cents: cents,
+      note: _note.text,
+      to: _to,
+      funder: _funder,
+      share: _share,
+    );
+    Navigator.pop(context, decided);
   }
 
-  String _toLabel(String to) {
-    final l10n = context.l10n;
-    return switch (to) {
-      'payment' => l10n.toPayment,
-      'wallet' => l10n.toWallet,
-      'coupon' => l10n.toCoupon,
-      _ => to,
-    };
-  }
+  String _toLabel(String to) => _goesTo(context.l10n, to);
 
   @override
   Widget build(BuildContext context) {
@@ -452,6 +607,37 @@ class _DecisionFormState extends State<_DecisionForm> {
           ),
           const SizedBox(height: 12),
         ],
+        if (d.id != 'no_refund') ...[
+          Text(
+            l10n.whoPaysForIt,
+            style: TextStyle(fontSize: 13, color: c.ink2),
+          ),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final (id, label) in [
+                ('owner', l10n.you),
+                ('vendor', l10n.thePlace),
+              ])
+                ChoiceChip(
+                  key: ValueKey('funder-$id'),
+                  label: Text(label),
+                  selected: _funder == id,
+                  onSelected: (_) => setState(() => _funder = id),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+        ],
+        SwitchListTile(
+          key: const ValueKey('share-with-place'),
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.shareWithPlace),
+          value: _share,
+          onChanged: (on) => setState(() => _share = on),
+        ),
         TextField(
           controller: _note,
           maxLength: 500,
@@ -569,7 +755,11 @@ class MarketOrderScreen extends ConsumerWidget {
                             ? l10n.fulfilmentPickup
                             : l10n.fulfilmentDelivery,
                         if (order.deliveryBy != null)
-                          l10n.deliveryBy(isolate(order.deliveryBy!)),
+                          switch (order.deliveryBy) {
+                            'app' => l10n.deliveredByApp,
+                            'vendor' => l10n.deliveredByPlace,
+                            final who => l10n.deliveryBy(isolate(who!)),
+                          },
                         context.dateTime(order.placedAt),
                       ].join(' · '),
                       style: TextStyle(fontSize: 13, color: c.ink2),
@@ -738,6 +928,7 @@ class MarketOrderScreen extends ConsumerWidget {
                 SectionTitle(l10n.ratingCardTitle),
                 RatingCard(source: 'market', id: d.order.id, rating: d.rating!),
               ],
+              MoreDetails(kind: 'more-market-orders', id: order.id, version: d),
             ],
           );
         },

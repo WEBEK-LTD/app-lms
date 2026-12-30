@@ -9,9 +9,11 @@ import '../../core/providers.dart';
 import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
+import '../../core/widgets/contact.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/paged_list.dart';
 import '../../core/widgets/states.dart';
+import '../content/more_details.dart';
 import 'member_check_in.dart';
 
 /// 63 Today's check-ins of the gym (Today's tile and the scanner count them).
@@ -158,6 +160,7 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
                 onCheckIn: () => _checkIn(m),
                 onFreeze: () => _freeze(m),
                 onUnfreeze: () => _unfreeze(m),
+                onReturn: () => setState(() => _version++),
               ),
             ),
           ),
@@ -195,7 +198,7 @@ class _Today extends StatelessWidget {
             else ...[
               Text(l10n.membersInCount(v.count)),
               const SizedBox(height: 6),
-              for (final visit in v.items.take(20))
+              for (final visit in v.items)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   child: Row(
@@ -231,12 +234,13 @@ class _Today extends StatelessWidget {
   }
 }
 
-class _MemberTile extends StatelessWidget {
+class _MemberTile extends ConsumerWidget {
   const _MemberTile({
     required this.member,
     required this.onCheckIn,
     required this.onFreeze,
     required this.onUnfreeze,
+    required this.onReturn,
   });
 
   final Member member;
@@ -244,8 +248,11 @@ class _MemberTile extends StatelessWidget {
   final VoidCallback onFreeze;
   final VoidCallback onUnfreeze;
 
+  /// Back from all of their membership.
+  final VoidCallback onReturn;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final m = member;
@@ -268,10 +275,15 @@ class _MemberTile extends StatelessWidget {
           const SizedBox(height: 2),
           Text(memberDetails(context, m), style: theme.textTheme.bodySmall),
           if (m.phone != null)
-            Text(
-              m.phone!,
-              textDirection: TextDirection.ltr,
-              style: theme.textTheme.bodySmall,
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: ValueKey('member-phone-${m.membershipId}'),
+                style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                onPressed: () => openLink(context, ref, telUrl(m.phone!)),
+                icon: const Icon(AppIcons.phone, size: 18),
+                label: Text(m.phone!, textDirection: TextDirection.ltr),
+              ),
             ),
           // 64 A freeze now or to come.
           if (freezeText(context, m) case final freeze?)
@@ -322,6 +334,11 @@ class _MemberTile extends StatelessWidget {
                   ),
                 ),
             ],
+          ),
+          AllDetailsButton(
+            kind: 'members',
+            id: '${m.membershipId}',
+            onReturn: onReturn,
           ),
         ],
       ),

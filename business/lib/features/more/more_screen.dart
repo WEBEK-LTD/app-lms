@@ -64,6 +64,22 @@ class MoreScreen extends ConsumerWidget {
     );
 
     final tools = [
+      // 315 Every page of the dashboard, inside the app.
+      if (f.content)
+        tile(
+          AppIcons.chatSettings,
+          l10n.allSettings,
+          () => context.push(Paths.allSettings),
+          subtitle: l10n.allSettingsText,
+        ),
+      // 315 Everything the app holds, when it isn't a tab.
+      if (f.content && !inTabs.contains(Paths.manage))
+        tile(
+          AppIcons.manage,
+          l10n.manageTitle,
+          () => context.go(Paths.manage),
+          subtitle: l10n.manageText,
+        ),
       // 125 Studio apps' tools that aren't tabs.
       if (f.foodOrders && !inTabs.contains(Paths.foodOrders))
         tile(
@@ -97,6 +113,18 @@ class MoreScreen extends ConsumerWidget {
         ),
       if (f.rides && !inTabs.contains(Paths.rides))
         tile(AppIcons.rides, l10n.ridesTitle, () => context.go(Paths.rides)),
+      if (f.realty && !inTabs.contains(Paths.realtyOffice))
+        tile(
+          AppIcons.listings,
+          l10n.realtyOffice,
+          () => context.go(Paths.realtyOffice),
+        ),
+      if (f.realty && !inTabs.contains(Paths.realty))
+        tile(
+          AppIcons.users,
+          l10n.realtyClients,
+          () => context.go(Paths.realty),
+        ),
       if (f.rides)
         tile(
           AppIcons.drivers,
@@ -265,6 +293,13 @@ class MoreScreen extends ConsumerWidget {
                 title: Text(l10n.planAndStorage),
                 subtitle: Text('${l10n.askOwner}. ${l10n.planOwnerOnly}'),
               ),
+            // 315 The contract with Yallapp, the owner's to read and sign.
+            if (me.role == TeamRole.owner)
+              tile(
+                AppIcons.contract,
+                l10n.contractTitle,
+                () => context.push(Paths.contract),
+              ),
             tile(
               AppIcons.bell,
               l10n.updatesTitle,
@@ -275,11 +310,13 @@ class MoreScreen extends ConsumerWidget {
           if (f.prime) ...[
             SectionTitle(l10n.primeTitle),
             group([
-              tile(
-                AppIcons.insights,
-                l10n.insightsTitle,
-                () => context.push(Paths.insights),
-              ),
+              // 310 A real estate office's are its reports (the Office tab).
+              if (!f.realty)
+                tile(
+                  AppIcons.insights,
+                  l10n.insightsTitle,
+                  () => context.push(Paths.insights),
+                ),
               tile(
                 AppIcons.smartAlerts,
                 l10n.smartAlerts,
@@ -291,12 +328,13 @@ class MoreScreen extends ConsumerWidget {
                 () => context.push(Paths.look),
               ),
               // 132 Prime's second set, where the app has each.
-              tile(
-                AppIcons.users,
-                l10n.customersInsights,
-                () => context.push(Paths.primeCustomers),
-                subtitle: l10n.primeMoreCustomersHelp,
-              ),
+              if (!f.realty)
+                tile(
+                  AppIcons.users,
+                  l10n.customersInsights,
+                  () => context.push(Paths.primeCustomers),
+                  subtitle: l10n.primeMoreCustomersHelp,
+                ),
               if (f.products)
                 tile(
                   AppIcons.products,

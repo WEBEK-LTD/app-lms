@@ -7,6 +7,7 @@ import '../../core/providers.dart';
 import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
+import '../../core/widgets/contact.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/paged_list.dart';
 import '../../core/widgets/states.dart';
@@ -81,6 +82,18 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
       ),
     );
   }
+}
+
+/// 315 "10:00–10:45": when it starts and ends, on the business's clock.
+String appointmentHours(Appointment a) {
+  final at = a.localTime.split(':').map(int.tryParse).toList();
+  final length = a.endAt.difference(a.startAt).inMinutes;
+  if (at.length < 2 || at[0] == null || at[1] == null || length <= 0) {
+    return a.localTime;
+  }
+  final end = (at[0]! * 60 + at[1]! + length) % (24 * 60);
+  String two(int n) => n.toString().padLeft(2, '0');
+  return '${a.localTime}–${two(end ~/ 60)}:${two(end % 60)}';
 }
 
 String appointmentStatusLabel(BuildContext context, Appointment a) {
@@ -161,6 +174,7 @@ class AppointmentCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final a = appointment;
     final forward = a.nextStatuses.where(
@@ -184,6 +198,11 @@ class AppointmentCard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(a.localTime, style: theme.textTheme.titleLarge),
+                    if (appointmentHours(a) != a.localTime)
+                      Text(
+                        isolate(appointmentHours(a)),
+                        style: theme.textTheme.bodySmall,
+                      ),
                     if (showDate)
                       Text(
                         context.day(a.localDate),
@@ -202,15 +221,32 @@ class AppointmentCard extends ConsumerWidget {
                       '${isolate(a.service)} · ${isolate(a.staff)}',
                       style: theme.textTheme.bodySmall,
                     ),
+                    // 315 Under them: beside a long name it left no room.
+                    const SizedBox(height: 6),
+                    StatusChip(
+                      appointmentStatusLabel(context, a),
+                      tone: StatusChip.toneOf(a.status),
+                    ),
                   ],
                 ),
               ),
-              StatusChip(
-                appointmentStatusLabel(context, a),
-                tone: StatusChip.toneOf(a.status),
-              ),
             ],
           ),
+          // 315 What they wrote is read before the day, not after a tap.
+          if (a.notes != null) ...[
+            const SizedBox(height: 10),
+            Text(
+              '${l10n.notes}: ${isolate(a.notes!)}',
+              style: theme.textTheme.bodyMedium,
+            ),
+          ],
+          if (a.answers.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              l10n.answersCount(a.answers.length),
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
           if (a.nextStatuses.isNotEmpty || a.canReschedule) ...[
             const SizedBox(height: 12),
             Wrap(
@@ -256,38 +292,36 @@ class AppointmentCard extends ConsumerWidget {
           shrinkWrap: true,
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
           children: [
-            Text(a.customerName, style: Theme.of(sheet).textTheme.titleLarge),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    a.service,
+                    style: Theme.of(sheet).textTheme.titleLarge,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                StatusChip(
+                  appointmentStatusLabel(context, a),
+                  tone: StatusChip.toneOf(a.status),
+                ),
+              ],
+            ),
             const SizedBox(height: 4),
             Text(
-              '${context.day(a.localDate)} · ${isolate(a.localTime)} · ${isolate(a.price.formatted)}',
+              '${context.day(a.localDate)} · ${isolate(appointmentHours(a))} · ${isolate(a.price.formatted)}',
             ),
-            Text(
-              '${isolate(a.service)} · ${isolate(a.staff)}',
-              style: Theme.of(sheet).textTheme.bodySmall,
+            Text(isolate(a.staff), style: Theme.of(sheet).textTheme.bodySmall),
+            const SizedBox(height: 16),
+            PersonCard(
+              name: a.customerName,
+              phone: a.customerPhone,
+              email: a.customerEmail,
             ),
-            const SizedBox(height: 8),
-            if (a.customerPhone != null)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(AppIcons.phone),
-                title: Text(a.customerPhone!, textDirection: TextDirection.ltr),
-                onTap: () => openLink(
-                  context,
-                  ref,
-                  'tel:${a.customerPhone!.replaceAll(' ', '')}',
-                ),
-              ),
-            if (a.customerEmail != null)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(AppIcons.email),
-                title: Text(a.customerEmail!),
-                onTap: () =>
-                    openLink(context, ref, 'mailto:${a.customerEmail}'),
-              ),
+            const SizedBox(height: 16),
             if (a.notes != null) ...[
               Text(l10n.notes, style: Theme.of(sheet).textTheme.titleSmall),
-              Text(a.notes!),
+              OwnText(a.notes!),
               const SizedBox(height: 8),
             ],
             for (final answer in a.answers)

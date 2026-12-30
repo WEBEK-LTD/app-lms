@@ -27,6 +27,7 @@ export function choiceLabels(lang: Lang): Record<string, { label: string; icon: 
     instructors: { label: m.choiceInstructors, icon: "groups" },
     school: { label: m.choiceSchool, icon: "school" },
     university: { label: m.choiceUniversity, icon: "apartment" },
+    realty: { label: m.choiceRealty, icon: "location_city" },
     studio_motion: { label: m.choiceMotion, icon: "touch_app" },
     studio_templates: { label: m.choiceTemplates, icon: "dashboard_customize" },
   };

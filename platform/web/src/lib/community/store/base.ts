@@ -32,8 +32,8 @@ export interface CommunityBaseStore {
   /** Adds to a member's points (negative takes away); the new total. */
   addPoints(id: string, points: number): Promise<number>;
   deleteMember(id: string): Promise<void>;
-  /** By name or username, active members only, best first (search, the admin). */
-  searchMembers(q: string, offset: number, limit: number): Promise<CommunityMember[]>;
+  /** By name or username, best first (search, the admin): active members only, unless the admin asks for the suspended ones (315). */
+  searchMembers(q: string, offset: number, limit: number, status?: "active" | "suspended"): Promise<CommunityMember[]>;
 
   // Apple and Google identities
   getIdentity(provider: CommunityIdentity["provider"], subject: string): Promise<CommunityIdentity | null>;

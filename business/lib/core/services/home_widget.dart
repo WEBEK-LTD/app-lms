@@ -6,10 +6,14 @@ import 'package:flutter/services.dart';
 /// language after signing in (a null token on signing out: the widget
 /// forgets the shop's figures), and asks it to read again when a new order
 /// comes. Builds without the channel: every call does nothing.
+///
+/// 315 [configure]'s `watch` is the watch's own token: the same channel hands
+/// it to an Apple Watch (WatchBridge.swift) or a Wear OS one (WatchLink.kt).
 abstract class HomeWidget {
   Future<void> configure({
     required String api,
     required String? token,
+    required String? watch,
     required String lang,
   });
 
@@ -34,8 +38,14 @@ class PlatformHomeWidget implements HomeWidget {
   Future<void> configure({
     required String api,
     required String? token,
+    required String? watch,
     required String lang,
-  }) => _call('configure', {'api': api, 'token': token, 'lang': lang});
+  }) => _call('configure', {
+    'api': api,
+    'token': token,
+    'watch': watch,
+    'lang': lang,
+  });
 
   @override
   Future<void> refresh() => _call('refresh');
@@ -48,6 +58,7 @@ class NoHomeWidget implements HomeWidget {
   Future<void> configure({
     required String api,
     required String? token,
+    required String? watch,
     required String lang,
   }) => Future.value();
 

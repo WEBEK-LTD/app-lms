@@ -8,6 +8,8 @@ import { vehicleTypePageItems } from "../../rides/page-items";
 import { schoolNewsPageItems } from "../../school/page-items";
 import { hotelPageItems } from "../../travel/page-items";
 import { showroomPageItems } from "../../showroom/page-items";
+import { realtyPageItems } from "../../realty/page-items";
+import { getRealtyStore } from "../../realty/store/get";
 import { registerItemSource } from "./items";
 
 /**
@@ -33,6 +35,8 @@ export function registerPlatformItemSources(): void {
   // 126 A travel company's hotels.
   registerItemSource("hotels", (ctx, query) => hotelPageItems(ctx.appId, query, { store: ctx.store }));
   // 260 A car showroom's cars, in the language the app asked for.
+  // 310 A real estate company's projects.
+  registerItemSource("realty_projects", async (ctx, query) => realtyPageItems(ctx.appId, query, { realty: await getRealtyStore(), app: await ctx.store.getAppById(ctx.appId), lang: ctx.lang }));
   registerItemSource("showroom_cars", (ctx, query) => showroomPageItems(ctx.appId, query, { store: ctx.store, lang: ctx.lang, now: ctx.now }));
 }
 

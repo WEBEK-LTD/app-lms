@@ -87,7 +87,11 @@ final showroomModule = AppModule(
     BuiltInScreen.communityQuestions ||
     BuiltInScreen.communityGroups ||
     BuiltInScreen.communityProfile ||
-    BuiltInScreen.communityMessages => null,
+    BuiltInScreen.communityMessages ||
+    BuiltInScreen.realtyHome ||
+    BuiltInScreen.realtySearch ||
+    BuiltInScreen.realtySaved ||
+    BuiltInScreen.myRealty => null,
   },
   routes: _pushedRoutes,
 );

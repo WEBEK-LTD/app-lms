@@ -121,14 +121,14 @@ export class MysqlCommunityBaseStore implements CommunityBaseStore {
     await this.db.delete(communityMembers).where(this.inTenant(eq(communityMembers.id, id)));
   }
 
-  async searchMembers(q: string, offset: number, limit: number): Promise<CommunityMember[]> {
+  async searchMembers(q: string, offset: number, limit: number, status: "active" | "suspended" = "active"): Promise<CommunityMember[]> {
     const wanted = q.trim().toLowerCase().replace(/^@/, "");
     const m = communityMembers;
     const match = wanted ? or(like(m.username, likeText(wanted)), like(m.displayName, likeText(wanted))) : undefined;
     const rows = await this.db
       .select()
       .from(m)
-      .where(this.inTenant(eq(m.status, "active"), match))
+      .where(this.inTenant(eq(m.status, status), match))
       .orderBy(
         sql`case when ${m.username} = ${wanted} then 0 when ${m.username} like ${`${wanted}%`} or ${m.displayName} like ${`${wanted}%`} then 1 else 2 end`,
         desc(m.points),

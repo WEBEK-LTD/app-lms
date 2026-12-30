@@ -2,6 +2,7 @@ import 'api_exception.dart';
 import 'models.dart';
 import 'staff_api.dart';
 import 'staff_models.dart';
+import 'web_page_models.dart';
 
 /// 301 The team's side in memory: the demo (`YB_DEMO=true`, signing in as
 /// [demoEmail]) and the widget tests. Every name in it is made up.
@@ -760,6 +761,96 @@ class FakeStaffApi implements StaffApi {
       for (final b in buildList)
         if (status == null || b.status == status) b,
     ];
+  }
+
+  @override
+  Future<Paged<StaffContract>> contracts({int page = 1, String? state}) async {
+    await _call('contracts');
+    final all = [
+      StaffContract(
+        state: 'late',
+        name: 'Layla Haddad',
+        email: 'layla@example.com',
+        clientId: 'c-1',
+        dueAt: now.subtract(const Duration(days: 2)),
+      ),
+      StaffContract(
+        state: 'shown',
+        name: 'Karim Said',
+        email: 'karim@example.com',
+        clientId: 'c-2',
+        dueAt: now.add(const Duration(days: 4)),
+      ),
+      const StaffContract(
+        state: 'no_contract',
+        name: 'Mina Adel',
+        email: 'mina@example.com',
+        clientId: 'c-3',
+      ),
+      StaffContract(
+        state: 'signed',
+        name: 'Hana Omar',
+        email: 'hana@example.com',
+        clientId: 'c-4',
+        signedAt: now.subtract(const Duration(days: 9)),
+      ),
+    ];
+    final items = [
+      for (final c in all)
+        if (state == null || c.state == state) c,
+    ];
+    return Paged(
+      items: items,
+      total: items.length,
+      counts: {
+        for (final s in StaffContract.states)
+          s: all.where((c) => c.state == s).length,
+      },
+    );
+  }
+
+  /// The admin's pages opened, by their address.
+  final openedPages = <String>[];
+
+  @override
+  Future<List<WebPageGroup>> adminPages() async {
+    await _call('adminPages');
+    final may = _permissions[role] ?? const [];
+    return [
+      WebPageGroup('Clients and apps', [
+        WebPageLink(
+          label: 'Clients',
+          path: '/admin/clients',
+          icon: 'groups',
+          readOnly: !may.contains('clients.edit'),
+        ),
+        WebPageLink(
+          label: 'Publishing',
+          path: '/admin/publishing',
+          icon: 'publish',
+          count: 2,
+          readOnly: !may.contains('publishing.manage'),
+        ),
+      ]),
+      WebPageGroup('Settings', [
+        WebPageLink(
+          label: 'Payments',
+          path: '/admin/settings/payments',
+          icon: 'credit_card',
+          readOnly: role != 'owner',
+        ),
+      ]),
+    ];
+  }
+
+  @override
+  Future<WebPageTicket> openAdminPage(String path) async {
+    await _call('openAdminPage');
+    openedPages.add(path);
+    return WebPageTicket(
+      'https://yallapp.com.tr/api/in-app/open',
+      'ticket-${openedPages.length}',
+    );
   }
 
   @override

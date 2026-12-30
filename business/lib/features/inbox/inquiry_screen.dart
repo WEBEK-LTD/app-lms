@@ -3,11 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/models.dart';
 import '../../core/providers.dart';
+import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
+import '../../core/widgets/contact.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
+import '../content/more_details.dart';
 
 final inquiryProvider = FutureProvider.autoDispose.family<InquiryDetail, int>(
   (ref, id) => ref.watch(apiProvider).inquiry(ref.watch(appIdProvider), id),
@@ -44,7 +48,9 @@ class _InquiryScreenState extends ConsumerState<InquiryScreen> {
           .replyInquiry(ref.read(appIdProvider), widget.inquiryId, text);
       _reply.clear();
       ref.invalidate(inquiryProvider(widget.inquiryId));
-      if (mounted) showMessage(context, context.l10n.replySent);
+      if (!mounted) return;
+      showMessage(context, context.l10n.replySent);
+      detailChanged(context);
     } on Object catch (e) {
       if (mounted) showError(context, e);
     } finally {
@@ -96,13 +102,10 @@ class _InquiryScreenState extends ConsumerState<InquiryScreen> {
                   padding: const EdgeInsets.all(16),
                   children: [
                     for (final m in d.messages.reversed) _Bubble(message: m),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: Text(
-                        l10n.aboutListing(d.inquiry.listingTitle),
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
+                    _About(
+                      detail: d,
+                      onReturn: () =>
+                          ref.invalidate(inquiryProvider(widget.inquiryId)),
                     ),
                   ],
                 ),
@@ -139,6 +142,68 @@ class _InquiryScreenState extends ConsumerState<InquiryScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// 315 Who asks and about what: whether it is open, the person with their
+/// phone and email, and the listing, a tap away.
+class _About extends ConsumerWidget {
+  const _About({required this.detail, required this.onReturn});
+
+  final InquiryDetail detail;
+  final VoidCallback onReturn;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final d = detail;
+    final about = Text(
+      l10n.aboutListing(d.inquiry.listingTitle),
+      style: Theme.of(context).textTheme.bodyMedium,
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Panel(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: d.inquiry.status == 'closed'
+                  ? StatusChip(l10n.inboxClosed)
+                  : StatusChip(l10n.inboxOpen, tone: Tone.good),
+            ),
+            const SizedBox(height: 10),
+            PersonCard(name: d.inquiry.person, phone: d.phone, email: d.email),
+            const SizedBox(height: 10),
+            if (hasWhole(ref, 'listings'))
+              InkWell(
+                key: const ValueKey('inquiry-listing'),
+                onTap: () => openDetail(
+                  context,
+                  Paths.contentItem('listings', '${d.inquiry.listingId}'),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Row(
+                    children: [
+                      Expanded(child: about),
+                      const DirectionalIcon(AppIcons.forward),
+                    ],
+                  ),
+                ),
+              )
+            else
+              about,
+            AllDetailsButton(
+              kind: 'listing-inquiries',
+              id: '${d.inquiry.id}',
+              onReturn: onReturn,
+            ),
+          ],
+        ),
       ),
     );
   }

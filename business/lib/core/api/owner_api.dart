@@ -1,9 +1,13 @@
 import 'dart:typed_data';
 
 import '../services/live_activity.dart';
+import 'content_models.dart';
+import 'contract_models.dart';
 import 'models.dart';
+import 'realty_models.dart';
 import 'shop_models.dart';
 import 'staff_models.dart';
+import 'web_page_models.dart';
 
 /// 59 Every call of the Owner API (docs/api/owner.yaml) that Yallapp
 /// Business makes. [HttpOwnerApi] talks to yallapp.com.tr; [FakeOwnerApi]
@@ -120,6 +124,10 @@ abstract class OwnerApi {
   /// 214 The home-screen widget's own token (read-only, `GET /widget` only),
   /// handed to the widget; null when the server has none to give.
   Future<String?> widgetToken();
+
+  /// 315 The watch's own token (`/watch` only: the day, an order and its next
+  /// step); null from a server from before it.
+  Future<String?> watchToken();
 
   /// 214 This iPhone's Live Activity push tokens (`PUT /me/live-activity`).
   Future<void> setLiveActivity(LiveTokens tokens);
@@ -463,6 +471,144 @@ abstract class OwnerApi {
   Future<RideDetail> cancelRide(String appId, String id, {String? note});
   Future<List<Driver>> drivers(String appId, {String? rideId});
 
+  // 310 A real estate office's agents.
+  Future<RealtyDay> realtyDay(String appId);
+
+  /// [stage]: one of them, `open` or `all`.
+  Future<Paged<RealtyClient>> realtyClients(
+    String appId, {
+    String stage = 'open',
+    String? query,
+    int page = 1,
+  });
+  Future<RealtyClientDetail> realtyClient(String appId, String id);
+  Future<RealtyClientDetail> addRealtyClient(
+    String appId, {
+    required String name,
+    required String phone,
+    required String source,
+    String? note,
+  });
+
+  /// What was said: [kind] call, whatsapp or note; [nextAt] when to talk
+  /// next (null: as it was).
+  Future<RealtyClientDetail> logRealtyContact(
+    String appId,
+    String id, {
+    required String kind,
+    String? result,
+    String? text,
+    DateTime? nextAt,
+  });
+  Future<RealtyClientDetail> moveRealtyClient(
+    String appId,
+    String id,
+    String stage, {
+    String? reason,
+  });
+
+  /// Null: no unit any more.
+  Future<RealtyClientDetail> chooseRealtyUnit(
+    String appId,
+    String id,
+    String? unitId,
+  );
+  Future<RealtyClientDetail> giveRealtyClient(
+    String appId,
+    String id,
+    String agentId,
+  );
+  Future<RealtyClientDetail> addRealtyVisit(
+    String appId,
+    String id, {
+    required DateTime at,
+    required RealtyPlace place,
+    String? note,
+  });
+  Future<RealtyProjects> realtyProjects(String appId);
+
+  /// [project]: its ID, or `none` for the properties outside projects;
+  /// [status]: all, available, held, reserved or sold.
+  Future<Paged<RealtyListUnit>> realtyUnits(
+    String appId, {
+    required String project,
+    String status = 'all',
+    String? query,
+    int page = 1,
+  });
+
+  /// [status]: all, draft, sent, signed or cancelled.
+  Future<RealtyContracts> realtyContracts(
+    String appId, {
+    String status = 'all',
+    int page = 1,
+  });
+  Future<RealtyContract> realtyContract(String appId, String id);
+
+  /// [period]: month, last, quarter or year. Only with the app's settings.
+  Future<RealtyReport> realtyReport(String appId, String period);
+  Future<RealtyVisit> answerRealtyVisit(String appId, String id, String status);
+
+  // 310.9 The office changed from the phone. Changes hold only what changed,
+  // by the Owner API's names.
+  Future<RealtyPicture> addRealtyPhoto(String appId, List<int> bytes);
+  Future<RealtyForm> realtyProject(String appId, String id);
+
+  /// [id] null: a new one.
+  Future<RealtyForm> saveRealtyProject(String appId, String? id, Json changes);
+  Future<void> deleteRealtyProject(String appId, String id);
+  Future<RealtyForm> showRealtyProject(
+    String appId,
+    String id, {
+    required bool shown,
+  });
+
+  /// Every model, in order; one left out is deleted.
+  Future<RealtyForm> saveRealtyModels(
+    String appId,
+    String id,
+    List<Json> models,
+  );
+  Future<RealtyForm> makeRealtyUnits(String appId, String id, Json layout);
+  Future<RealtyForm> realtyUnit(String appId, String id);
+  Future<RealtyForm> saveRealtyUnit(String appId, String? id, Json changes);
+  Future<void> deleteRealtyUnit(String appId, String id);
+  Future<RealtyForm> realtyClientForm(String appId, String id);
+  Future<RealtyClientDetail> saveRealtyClient(
+    String appId,
+    String id,
+    Json changes,
+  );
+  Future<void> deleteRealtyClient(String appId, String id);
+
+  /// What a new contract of this client's unit starts with.
+  Future<RealtyForm> realtyContractStart(String appId, String clientId);
+  Future<RealtyContract> writeRealtyContract(
+    String appId,
+    String clientId,
+    Json terms,
+  );
+  Future<RealtyForm> realtyContractForm(String appId, String id);
+  Future<RealtyContract> rewriteRealtyContract(
+    String appId,
+    String id,
+    Json terms,
+  );
+
+  /// [step]: send, sign, cancel, commission_paid or commission_unpaid.
+  Future<RealtyContract> stepRealtyContract(
+    String appId,
+    String id,
+    String step, {
+    String? name,
+  });
+  Future<RealtyContract> markRealtyPayment(
+    String appId,
+    String id,
+    String paymentId, {
+    required bool paid,
+  });
+
   // 125 The marketplace.
   Future<Paged<MarketOrder>> marketOrders(
     String appId, {
@@ -515,6 +661,84 @@ abstract class OwnerApi {
     int boutiqueId, {
     String? month,
   });
+
+  // 315 Everything the app holds, whatever its type
+  // (`/apps/{app_id}/content…`), changed with the dashboard's rules. An entry
+  // that belongs to another (a hotel's room) needs that one as [parent].
+
+  Future<List<ContentKind>> contentKinds(String appId);
+  Future<ContentPage> contentList(
+    String appId,
+    String kind, {
+    int page = 1,
+    String? filter,
+    String? search,
+    String? parent,
+  });
+  Future<ContentItem> contentItem(
+    String appId,
+    String kind,
+    String id, {
+    String? parent,
+  });
+
+  /// A new entry's form, [item]'s, or a page of settings.
+  Future<ContentForm> contentForm(
+    String appId,
+    String kind, {
+    String? item,
+    String? parent,
+  });
+
+  /// Adds one, changes [item], or saves a page of settings ([single]). Field
+  /// errors as [ApiException.fieldErrors], by the fields' names.
+  Future<ContentSaved> saveContent(
+    String appId,
+    String kind,
+    ContentInput input, {
+    String? item,
+    String? parent,
+    bool single = false,
+  });
+  Future<void> deleteContent(
+    String appId,
+    String kind,
+    String id, {
+    String? parent,
+  });
+
+  /// Up or down in its list.
+  Future<void> moveContent(
+    String appId,
+    String kind,
+    String id, {
+    required bool up,
+    String? parent,
+  });
+
+  /// Presses one of the entry's buttons.
+  Future<ContentActed> actOnContent(
+    String appId,
+    String kind,
+    String id,
+    String action, {
+    Map<String, String> values = const {},
+    String? parent,
+  });
+
+  /// Sends a photo for an entry; its ID goes with the form.
+  Future<String> uploadContentPicture(String appId, Uint8List bytes);
+
+  // 315 The contract with Yallapp, for the account's owner. Signing: a code
+  // to its email, the code's proof, then the signature.
+  Future<ContractState> contract();
+  Future<void> sendContractCode();
+  Future<String> checkContractCode(String code);
+  Future<ContractState> signContract(ContractSignature signature);
+
+  /// 315 The dashboard's pages that open inside the app, and a ticket for one.
+  Future<List<WebPageGroup>> webPages(String appId);
+  Future<WebPageTicket> openWebPage(String appId, String path);
 
   // 125 A school's day.
   Future<SchoolToday> schoolToday(String appId);

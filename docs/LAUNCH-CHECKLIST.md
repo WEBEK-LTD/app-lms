@@ -852,6 +852,22 @@ never in a chat or an issue.
       Media, and the app in Arabic. Add the App Store Connect app ID to
       `business/README.md` › Store listing ids.
 
+### The watches (Phase 315)
+
+- [ ] **Wear OS**: Play Console › Yallapp Business › Setup › Advanced settings
+      › Form factors › add **Wear OS** and accept its terms. Then run the
+      release with **wear** ticked: the watch's App Bundle goes to the
+      `wear:internal` track. Its listing wants one screenshot of a watch at
+      least (the Mobile workflow keeps them with `yallapp-business-apk`).
+- [ ] **Apple Watch**: nothing to turn on. The first release registers the App
+      IDs `tr.com.yallapp.business.watchkitapp` and
+      `tr.com.yallapp.business.watchkitapp.WatchWidget` and their profiles by
+      itself. App Review asks for screenshots of the watch: put the Mobile
+      workflow's pictures (`yallapp-business-apple-watch`) in
+      `business/store/watch/en`, `ar` and `tr`, named `1_….png`, `2_….png`. To
+      release without the watch, set the repository variable `BUSINESS_WATCH`
+      to `0`.
+
 ## 7l2. Yallapp Courier in the stores (Phase 104.8)
 
 Yallapp Courier, Yallapp's courier app for every delivery company, goes to the

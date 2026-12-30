@@ -312,6 +312,9 @@ class AppAccess {
   final TeamRole role;
   final List<String> areas;
 
+  /// Catalog & content: a real estate office's projects and units too.
+  bool get catalog => areas.contains('catalog');
+
   /// The plan, payments and storage packs: the owner only.
   final bool license;
   final bool team;
@@ -462,9 +465,11 @@ class AppFeatures {
     this.rides = false,
     this.market = false,
     this.school = false,
+    this.realty = false,
     this.prime = false,
     this.vip = false,
     this.siteOrders = false,
+    this.content = false,
   });
 
   factory AppFeatures.fromJson(Json json) => AppFeatures(
@@ -496,10 +501,16 @@ class AppFeatures {
     rides: boolean(json, 'rides'),
     market: boolean(json, 'market'),
     school: boolean(json, 'school'),
+    realty: boolean(json, 'realty'),
     prime: boolean(json, 'prime'),
     vip: boolean(json, 'vip'),
     siteOrders: boolean(json, 'site_orders'),
+    content: boolean(json, 'content'),
   );
+
+  /// 315 The person can manage something of what the app holds (Manage).
+  /// Missing on older servers: false.
+  final bool content;
 
   final bool orders;
   final bool kitchen;
@@ -553,6 +564,9 @@ class AppFeatures {
 
   /// 125 A school's day: check-in, excuses, reports, leave.
   final bool school;
+
+  /// 310 A real estate office's clients: the agent's day, calls and visits.
+  final bool realty;
 
   /// 125 Prime: the app is a Studio app (and the person has Analytics).
   final bool prime;
@@ -814,6 +828,7 @@ class TodayCounts {
     this.tickets,
     this.checkIns,
     this.memberCheckIns,
+    this.realtyClients,
     this.donations,
     this.newUsers,
     this.appOpens,
@@ -825,6 +840,7 @@ class TodayCounts {
     tickets: optInt(json, 'tickets'),
     checkIns: optInt(json, 'check_ins'),
     memberCheckIns: optInt(json, 'member_check_ins'),
+    realtyClients: optInt(json, 'realty_clients'),
     donations: optInt(json, 'donations'),
     newUsers: optInt(json, 'new_users'),
     appOpens: optInt(json, 'app_opens'),
@@ -837,6 +853,9 @@ class TodayCounts {
 
   /// 63 A gym's members who came in today.
   final int? memberCheckIns;
+
+  /// 310 Clients who came to a real estate office today.
+  final int? realtyClients;
   final int? donations;
   final int? newUsers;
 
@@ -862,7 +881,8 @@ class NeedsYou {
   /// orders_in_progress, appointments_to_confirm, unanswered_messages,
   /// questions_to_answer (63), notice; 125 food_orders_new,
   /// shipments_waiting, rides_searching, complaints_waiting,
-  /// school_excuses, school_reports, school_leave.
+  /// school_excuses, school_reports, school_leave; 310 realty_late,
+  /// realty_visits, realty_due.
   final String kind;
   final int count;
   final String title;
@@ -1439,6 +1459,7 @@ class OrderAmounts {
   const OrderAmounts({
     required this.subtotal,
     required this.total,
+    this.offers = const [],
     this.discount,
     this.couponCode,
     this.points,
@@ -1456,6 +1477,13 @@ class OrderAmounts {
     return OrderAmounts(
       subtotal: Money.fromJson(optObject(json, 'subtotal') ?? const {}),
       total: Money.fromJson(optObject(json, 'total') ?? const {}),
+      offers: [
+        for (final o in jsonList(json, 'offers'))
+          (
+            label: str(o, 'label'),
+            amount: Money.fromJson(optObject(o, 'amount') ?? const {}),
+          ),
+      ],
       discount: discount == null ? null : Money.opt(discount, 'amount'),
       couponCode: discount == null ? null : optStr(discount, 'code'),
       points: points == null ? null : Money.opt(points, 'amount'),
@@ -1469,6 +1497,9 @@ class OrderAmounts {
 
   final Money subtotal;
   final Money total;
+
+  /// 315 Each "Buy X, get Y" offer and what it took off, before the coupon.
+  final List<({String label, Money amount})> offers;
   final Money? discount;
   final String? couponCode;
   final Money? points;
@@ -1500,6 +1531,7 @@ class OrderShipment {
     this.carrier,
     this.trackingNumber,
     this.trackingUrl,
+    this.waybill,
     this.shippedAt,
   });
 
@@ -1507,12 +1539,16 @@ class OrderShipment {
     carrier: optStr(json, 'carrier'),
     trackingNumber: optStr(json, 'tracking_number'),
     trackingUrl: optStr(json, 'tracking_url'),
+    waybill: optStr(json, 'waybill'),
     shippedAt: optDate(json, 'shipped_at'),
   );
 
   final String? carrier;
   final String? trackingNumber;
   final String? trackingUrl;
+
+  /// 315 The waybill's number, or a link to it.
+  final String? waybill;
   final DateTime? shippedAt;
 }
 
@@ -1544,6 +1580,7 @@ class RefundOptions {
     required this.manual,
     this.why,
     this.provider,
+    this.paidOutside,
     this.reasons = const [],
     this.tickets = const [],
     this.courses = const [],
@@ -1556,6 +1593,7 @@ class RefundOptions {
       refundable: boolean(json, 'refundable'),
       why: optStr(json, 'why'),
       provider: optStr(json, 'provider'),
+      paidOutside: optStr(json, 'paid_outside'),
       left: Money.fromJson(optObject(json, 'left') ?? const {}),
       byApi: boolean(json, 'by_api'),
       manual: boolean(json, 'manual'),
@@ -1569,7 +1607,20 @@ class RefundOptions {
   final bool refundable;
   final String? why;
   final String? provider;
+
+  /// 315 "Bank transfer", or the owner's own method: paid back the same way.
+  final String? paidOutside;
   final Money left;
+
+  /// The gateway's name; null for one this version doesn't know.
+  String? get providerName => switch (provider) {
+    'iyzico' => 'iyzico',
+    'kashier' => 'Kashier',
+    'fawaterk' => 'Fawaterk',
+    'stripe' => 'Stripe',
+    'paypal' => 'PayPal',
+    _ => null,
+  };
   final bool byApi;
   final bool manual;
   final List<IdLabel> reasons;
@@ -1743,6 +1794,9 @@ class Order {
   /// is left, and from older servers.
   final Money? cancelRefund;
 
+  /// 315 To be paid by transfer or the owner's own method, and not paid yet.
+  bool get waitsForPayment => payOutside != null && status == 'pending';
+
   /// 132 The owner still has to pay the customer back.
   bool get needsRefund => refundDue?.status == 'needed';
 
@@ -1843,16 +1897,23 @@ class WebsiteOrder {
 /// 207 What marks an order shipped (`PUT …/orders/{id}/shipment`): the
 /// tracking link, the tracking number or the waybill, with the carrier.
 class ShipmentInput {
-  const ShipmentInput({this.carrier, this.trackingNumber, this.trackingUrl});
+  const ShipmentInput({
+    this.carrier,
+    this.trackingNumber,
+    this.trackingUrl,
+    this.waybill,
+  });
 
   final String? carrier;
   final String? trackingNumber;
   final String? trackingUrl;
+  final String? waybill;
 
   Json toJson() => {
     'carrier': ?carrier,
     'tracking_number': ?trackingNumber,
     'tracking_url': ?trackingUrl,
+    'waybill': ?waybill,
   };
 }
 
@@ -3573,6 +3634,7 @@ class Member {
     required this.planName,
     required this.status,
     this.phone,
+    this.startsAt,
     this.endsAt,
     this.creditsLeft,
     this.checkedInAt,
@@ -3588,6 +3650,7 @@ class Member {
       phone: optStr(json, 'phone'),
       planName: str(json, 'plan_name'),
       status: str(json, 'status', 'active'),
+      startsAt: optDate(json, 'starts_at'),
       endsAt: optDate(json, 'ends_at'),
       creditsLeft: optInt(json, 'credits_left'),
       checkedInAt: optDate(json, 'checked_in_at'),
@@ -3606,6 +3669,9 @@ class Member {
 
   /// active, frozen (64, now), expired or cancelled.
   final String status;
+
+  /// 315 The membership's first day.
+  final DateTime? startsAt;
   final DateTime? endsAt;
 
   /// 64 A freeze now or to come: from the start of a day; null: none.

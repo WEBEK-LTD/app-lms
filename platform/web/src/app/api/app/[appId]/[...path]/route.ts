@@ -40,6 +40,7 @@ import { isLanguageCode } from "@/lib/i18n/locales";
 import { stringPack } from "@/lib/i18n/packs";
 import { etagValues } from "@/lib/pages/plugin";
 import { receiveCrashReports } from "@/lib/crashes/service";
+import { tellRequest } from "@/lib/owner/requests-push";
 import { pushNewBooking, pushNewMessage, pushNewQuestion, pushNewReview, pushNewProductReview, pushReturnRequested } from "@/lib/owner/push";
 import { pushOwnerSafely } from "@/lib/owner/push-env";
 import { chatPushes } from "@/lib/chat/push-env";
@@ -128,6 +129,8 @@ async function answer(request: Request, { params }: RouteContext<"/api/app/[appI
       active: appIsActive(license, client, now),
       suspended: client?.status === "suspended",
       plan,
+      // 315 What customers send that had no push: the business's phones.
+      onRequest: (request) => tellRequest(store, app, request),
       onUsersCounted: async (count) => {
         // 16 Demo apps have no owner to tell.
         if (client && !app.demo) await checkAppUserNotices({ store, baseUrl: appUrl(), mail: sendTemplate, now }, { app, client, plan, plans, count });
@@ -211,6 +214,8 @@ async function answer(request: Request, { params }: RouteContext<"/api/app/[appI
         travel: hasFeature(plan, "travel") || app.demo === true,
         // 260 Car showrooms.
         showroom: hasFeature(plan, "car_showroom") || app.demo === true,
+        // 310 A real estate company (its own store, read only for its apps).
+        ...(app.connector?.kind === "realty" ? { realty: { ...(await import("@/lib/realty/hosted")).realtyHosted(store, client), on: hasFeature(plan, "realty") || app.demo === true } } : {}),
         // 289 A store's boutiques, on a plan with marketplaces.
         boutiques: boutiquesOn(app, plan),
         // 45 Lessons saved for offline viewing: offline mode in the plan and the owner's choice.
@@ -228,6 +233,7 @@ async function answer(request: Request, { params }: RouteContext<"/api/app/[appI
         onReturnRequested: async (order) => {
           await pushOwnerSafely((d) => pushReturnRequested(d, app, order));
         },
+        onRequest: (request) => tellRequest(store, app, request),
         onBooked: async (appointment: BookingAppointment) => {
           if (app.demo) return;
           const owner = client ? await store.getUserById(client.userId) : null;

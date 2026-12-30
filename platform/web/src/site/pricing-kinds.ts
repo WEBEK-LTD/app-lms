@@ -1,6 +1,6 @@
 import "server-only";
 import type { IconName } from "@/components/icon-names";
-import { KINDS, type KindInfo } from "@/lib/app/kinds";
+import { PUBLIC_KINDS, type KindInfo } from "@/lib/app/kinds";
 import { demoKind, FLOWER_SHOP_DEMO, STUDIO_DEMO_TYPES, type StudioDemoId } from "@/lib/demo/constants";
 import { allSolutionsFor, kindNameFor, type LocalizedSolution } from "@/lib/marketing-lang";
 import { STUDIO_ONLY_KINDS } from "@/lib/studio/section";
@@ -50,7 +50,7 @@ const DEMO_CHIPS: Partial<Record<StudioDemoId, { name: string; icon: IconName; p
 /** The kinds a product makes, as chips: the common ones first. */
 export function kindChips(lang: Lang, product: Product): KindChip[] {
   const solutions = allSolutionsFor(lang);
-  const kinds = product === "studio" ? KINDS : KINDS.filter((kind) => !STUDIO_ONLY_KINDS.has(kind.id));
+  const kinds = product === "studio" ? PUBLIC_KINDS : PUBLIC_KINDS.filter((kind) => !STUDIO_ONLY_KINDS.has(kind.id));
   const used = new Set<string>();
   const ownSolution = (kind: KindInfo): LocalizedSolution | undefined =>
     solutions.find((s) => s.kind === kind.id && s.id === kind.marketing.slug) ?? solutions.find((s) => s.kind === kind.id && !used.has(s.id));

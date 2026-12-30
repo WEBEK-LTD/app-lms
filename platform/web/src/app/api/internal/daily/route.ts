@@ -19,13 +19,18 @@ import { noticeEndedPacks } from "@/lib/media/usage";
 import { runAccountDeletions } from "@/lib/account/purge";
 import { purgeContractsOfDeletedAccounts } from "@/lib/contracts/service";
 import { requestDailyContractChecks } from "@/lib/contracts/auto";
+import { remindContracts } from "@/lib/contracts/remind";
+import { ownerPushDeps } from "@/lib/owner/push-env";
 import { contractDeps } from "@/lib/contracts/auto-env";
 import { runAppPurges } from "@/lib/apps/deletion";
 import { accountPurgeDeps, filesRemover, purgeDeps } from "@/lib/apps/purge-env";
 import { runBuildRetention } from "@/lib/builds/retention";
 import { runChatRetention } from "@/lib/chat/retention";
 import { recordMilestonesFrom } from "@/lib/milestones/record";
+import { remindRealtyPayments } from "@/lib/realty/reminders";
+import { getRealtyStore } from "@/lib/realty/store/server";
 import { recordProductDay } from "@/lib/admin/product-days";
+import { purgeWaitingPictures } from "@/lib/owner/content/pictures";
 import { runStaffDaily } from "@/lib/staff/job";
 import { getStaffStore } from "@/lib/staff/store/server";
 import { recordJobRun } from "@/lib/watch/runs";
@@ -210,6 +215,8 @@ function dailySteps(store: DataStore, now: Date): DailyStep[] {
     // 58 Yallapp Business devices whose refresh token ended are forgotten.
     { name: "owner devices", run: async () => finished(await store.purgeOwnerDevices(now)) },
     // 301 The team's: phones whose session ended, email past the 90 days we keep, personal mailboxes of people who left.
+    // 315 Photos sent from Yallapp Business that no entry took.
+    { name: "phone photos", run: async () => finished(await logged("phone photos", purgeWaitingPictures(now))) },
     { name: "team phones and mailboxes", run: async () => finished(await logged("team", getStaffStore().then((staff) => runStaffDaily({ store, staff, now, account: null })))) },
     // 70 Website sessions whose 14 days are over.
     { name: "sessions", run: async () => finished(await store.deleteExpiredUserSessions(now)) },
@@ -233,6 +240,8 @@ function dailySteps(store: DataStore, now: Date): DailyStep[] {
     { name: "deleted accounts", run: async () => finished(await runAccountDeletions(accountPurgeDeps(store, now))) },
     // 254 Every automatic contract checked against its account's services (a plan that changed or ended, an add-on gone).
     { name: "contract checks", run: async () => finished(await logged("contract checks", requestDailyContractChecks(contractDeps(store, now)))) },
+    // 315 The contract's week in Yallapp Business is about to end, or just did.
+    { name: "contract reminders", run: async () => finished(await logged("contract reminders", ownerPushDeps(now, store).then(remindContracts))) },
     // 252 Contracts of accounts deleted more than 90 days ago.
     { name: "contracts", run: async () => finished(await logged("contracts", purgeContractsOfDeletedAccounts(store, now))) },
     // 202 Old build files leave the files host: each app keeps its latest build's, until the store has it and the app is live there.
@@ -263,6 +272,8 @@ function dailySteps(store: DataStore, now: Date): DailyStep[] {
     // The website's live activity card: demo sign-ins kept 7 days.
     { name: "demo visits", run: async () => finished(await logged("demo visits", pruneDemoVisits(store, now))) },
     // 115 Marketplaces: the club's memberships that ended or renew, the vendors' old web sign-ins, orders for later due.
+    // 310 Whoever has an instalment of a home due in three days hears of it.
+    { name: "realty payments", run: async () => finished(await logged("realty payments", getRealtyStore().then((realty) => remindRealtyPayments({ store, realty, now })))) },
     { name: "marketplace", run: async () => finished(await logged("marketplace", runMarketDaily(store, now))) },
     // 106.2 Studio Market: reminders before a template's plan ends, and its end (lib/studio-market/daily.ts).
     {

@@ -2,15 +2,18 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../app.dart';
 import '../../core/api/models.dart';
 import '../../core/providers.dart';
+import '../../core/routing/paths.dart';
 import '../../core/services/screen_wake.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/contact.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import 'order_actions.dart';
@@ -192,18 +195,25 @@ class _KitchenScreenState extends ConsumerState<KitchenScreen>
   }
 }
 
-class _KitchenCard extends StatelessWidget {
+class _KitchenCard extends ConsumerWidget {
   const _KitchenCard({required this.order, required this.onChanged});
 
   final Order order;
   final void Function(Order) onChanged;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
     final isNew = order.kitchen?.step == 'received';
+    final phone = order.customer?.phone;
+    final to = order.deliverTo;
     return Panel(
+      // 315 Its own page, with everything about it.
+      onTap: () async {
+        await context.push(Paths.order(order.id));
+        onChanged(order);
+      },
       color: isNew ? context.yb.warningBg : null,
       padding: const EdgeInsets.all(18),
       child: Column(
@@ -223,8 +233,36 @@ class _KitchenCard extends StatelessWidget {
               ),
             ],
           ),
-          if (order.customer?.name != null)
-            Text(order.customer!.name!, style: theme.textTheme.bodyMedium),
+          Text(
+            order.kitchen?.scheduledFor == null
+                ? l10n.asSoonAsPossible
+                : context.dateTime(order.kitchen!.scheduledFor!),
+            style: theme.textTheme.titleSmall,
+          ),
+          if (order.customer?.name != null || phone != null)
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    [
+                      order.customer?.name,
+                      phone,
+                    ].whereType<String>().map(isolate).join(' · '),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ),
+                if (phone != null)
+                  IconButton(
+                    tooltip: l10n.call,
+                    icon: const Icon(AppIcons.phone),
+                    onPressed: () => openLink(context, ref, telUrl(phone)),
+                  ),
+              ],
+            ),
+          if (to != null && to.line.isNotEmpty)
+            Text(isolate(to.line), style: theme.textTheme.bodyMedium),
+          if (to?.notes case final notes?)
+            Text('“${isolate(notes)}”', style: theme.textTheme.bodyMedium),
           const SizedBox(height: 12),
           for (final line in order.lines)
             Padding(

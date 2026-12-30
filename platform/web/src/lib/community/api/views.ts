@@ -2,6 +2,7 @@ import { linkSuggestion } from "../base/yallapp-signin";
 import { t } from "../i18n";
 import { levelOf, type CommunityLevel } from "../levels";
 import { isYallappTeam } from "../staff";
+import { isManagement, managementName } from "../trust/management";
 import { communityRoleOf } from "../trust/roles";
 import type { CommunityMember } from "../types";
 import { linkedApps } from "../yallapp";
@@ -97,7 +98,11 @@ export async function memberSummaries(ctx: CommunityContext, ids: readonly strin
   return Promise.all(
     ids.map(async (id) => {
       const member = byId.get(id);
-      if (!member) return deletedMember(ctx, id);
+      if (!member) {
+        // 315 What the app itself decided or made, from its client's dashboard: its name, no profile.
+        const name = isManagement(ctx.deps.tenant, id) ? await managementName(ctx.deps.platform, id) : null;
+        return name === null ? deletedMember(ctx, id) : { ...deletedMember(ctx, id), display_name: name, deleted: false };
+      }
       const view = summaryOf(ctx, member, badges.get(id), await isYallappTeam(ctx.req, ctx.deps.platform, member));
       if (options.relationships) {
         const relationship = await relationshipWith(ctx, id);

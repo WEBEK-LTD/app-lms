@@ -40,6 +40,8 @@ const PICTURES: Record<string, string> = {
   showroom_layan: "/screens/showroom-layan-home.webp",
   showroom_majd: "/screens/showroom-majd-home.webp",
   showroom_raya: "/screens/showroom-raya-home.webp",
+  // 310.7 Nasma's home as the app draws it (mobile/test/screenshots/realty_screenshots_test.dart).
+  realty_nasma: "/screens/realty-nasma-home.webp",
   // 311 The seven store looks' (mobile/test/looks/look_app_shots.dart).
   ...Object.fromEntries(STORE_LOOKS.map((look) => [`clothes_${look}`, `/screens/look-${look}-home.webp`])),
 };

@@ -186,6 +186,8 @@ describe("132.40 an app from a demo on /start, in the owner's language", () => {
       expect(made.app.section).toBe("studio");
       const home = draft.pages.find((p) => p.slug === "home")!;
       const words = shown(home.studio).filter((s) => TEXT_KEYS.has(s.key));
+      // 310.8 Nasma's home is the app's own explore screen: its words are the app's.
+      if (demo === "realty") return expect(home.studio?.screen).toBe("realty_home");
       expect(words.length).toBeGreaterThan(3);
       if (lang === "ar") expect(words.some((s) => /[؀-ۿ]/.test(s.text))).toBe(true);
     }

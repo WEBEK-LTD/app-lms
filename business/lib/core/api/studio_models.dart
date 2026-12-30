@@ -864,6 +864,7 @@ class MarketOrderDetail {
 class Complaint {
   const Complaint({
     required this.id,
+    this.reference,
     required this.status,
     required this.statusLabel,
     required this.subject,
@@ -883,6 +884,7 @@ class Complaint {
     final order = optObject(json, 'order') ?? const {};
     return Complaint(
       id: str(json, 'id'),
+      reference: optStr(json, 'reference'),
       status: str(json, 'status'),
       statusLabel: str(json, 'status_label'),
       waitingFor: optStr(json, 'waiting_for'),
@@ -900,6 +902,9 @@ class Complaint {
   }
 
   final String id;
+
+  /// C-12.
+  final String? reference;
   final String status;
   final String statusLabel;
 
@@ -982,17 +987,23 @@ class ComplaintDetail {
     this.messages = const [],
     this.decisions = const [],
     this.decidedLabel,
+    this.decidedAmount,
+    this.decidedTo,
+    this.decidedAt,
   });
 
-  factory ComplaintDetail.fromJson(Json json) => ComplaintDetail(
-    complaint: Complaint.fromJson(json),
-    messages: listOf(json, 'messages', ComplaintMessage.fromJson),
-    decisions: listOf(json, 'decisions', ComplaintDecision.fromJson),
-    decidedLabel: switch (optObject(json, 'decision')) {
-      final Json d => optStr(d, 'label'),
-      null => null,
-    },
-  );
+  factory ComplaintDetail.fromJson(Json json) {
+    final decision = optObject(json, 'decision') ?? const {};
+    return ComplaintDetail(
+      complaint: Complaint.fromJson(json),
+      messages: listOf(json, 'messages', ComplaintMessage.fromJson),
+      decisions: listOf(json, 'decisions', ComplaintDecision.fromJson),
+      decidedLabel: optStr(decision, 'label'),
+      decidedAmount: Money.opt(decision, 'amount'),
+      decidedTo: optStr(decision, 'to'),
+      decidedAt: optDate(decision, 'at'),
+    );
+  }
 
   final Complaint complaint;
   final List<ComplaintMessage> messages;
@@ -1002,6 +1013,11 @@ class ComplaintDetail {
 
   /// The decision made ("Refunded ₺185.00").
   final String? decidedLabel;
+  final Money? decidedAmount;
+
+  /// payment, wallet or coupon.
+  final String? decidedTo;
+  final DateTime? decidedAt;
 }
 
 // 6. School
@@ -1211,6 +1227,8 @@ class SchoolReport {
     this.fields = const [],
     this.comments = const [],
     this.reviewable = true,
+    this.periodFrom,
+    this.periodTo,
   });
 
   factory SchoolReport.fromJson(Json json) => SchoolReport(
@@ -1240,6 +1258,14 @@ class SchoolReport {
     reviewable: json.containsKey('reviewable')
         ? boolean(json, 'reviewable')
         : str(json, 'status') == 'sent',
+    periodFrom: switch (optObject(json, 'period')) {
+      final Json p => optStr(p, 'from'),
+      null => null,
+    },
+    periodTo: switch (optObject(json, 'period')) {
+      final Json p => optStr(p, 'to'),
+      null => null,
+    },
   );
 
   final String id;
@@ -1267,6 +1293,10 @@ class SchoolReport {
 
   /// Sent and waiting for the school.
   final bool reviewable;
+
+  /// 315 The days it is about (YYYY-MM-DD), when it is about some.
+  final String? periodFrom;
+  final String? periodTo;
 }
 
 class LeaveRequest {

@@ -2332,7 +2332,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get cancelFoodText =>
-      'گاہک کو بتا دیا جاتا ہے۔ کارڈ کی ادائیگی ریفنڈ ہو جاتی ہے۔';
+      'گاہک کو بتا دیا جاتا ہے۔ اگر کارڈ سے ادائیگی ہوئی تو رقم آپ کو واپس کرنی ہے۔';
 
   @override
   String get cancelConfirm => 'منسوخ کریں';
@@ -5834,6 +5834,1048 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get realtyClients => 'گاہک';
+
+  @override
+  String get realtyNewToday => 'آج کے نئے گاہک';
+
+  @override
+  String get realtyDay => 'آج کا دن';
+
+  @override
+  String get realtyAll => 'تمام گاہک';
+
+  @override
+  String get realtyLate => 'ابھی کال نہیں ہوئی';
+
+  @override
+  String get realtyVisits => 'دورے';
+
+  @override
+  String get realtyDue => 'آج رابطہ کرنا ہے';
+
+  @override
+  String get realtyNothing => 'آپ کے لیے کچھ باقی نہیں';
+
+  @override
+  String get realtyNothingText =>
+      'نئے گاہک، دورے اور آج کی کالیں یہاں نظر آئیں گی۔';
+
+  @override
+  String get realtyNoClients => 'یہاں کوئی گاہک نہیں';
+
+  @override
+  String get realtyOpen => 'جاری';
+
+  @override
+  String get realtyStageNew => 'نیا';
+
+  @override
+  String get realtyStageContacted => 'رابطہ ہوا';
+
+  @override
+  String get realtyStageViewing => 'دورہ';
+
+  @override
+  String get realtyStageNegotiation => 'بات چیت';
+
+  @override
+  String get realtyStageWon => 'فروخت';
+
+  @override
+  String get realtyStageLost => 'کھو دیا';
+
+  @override
+  String get realtyAdd => 'گاہک شامل کریں';
+
+  @override
+  String get realtyName => 'نام';
+
+  @override
+  String get realtyPhone => 'فون';
+
+  @override
+  String get realtyFrom => 'کیسے آئے';
+
+  @override
+  String get realtyFromPhone => 'کال';
+
+  @override
+  String get realtyFromWalkIn => 'دفتر آئے';
+
+  @override
+  String get realtyFromReferral => 'سفارش';
+
+  @override
+  String get realtyFromAd => 'اشتہار';
+
+  @override
+  String get realtyFromOther => 'دیگر';
+
+  @override
+  String get realtyAsks => 'کیا چاہتے ہیں';
+
+  @override
+  String realtyAdded(String name) {
+    return '$name شامل ہو گئے';
+  }
+
+  @override
+  String get realtySaid => 'کیا ہوا';
+
+  @override
+  String get realtyHow => 'کیسا رہا؟';
+
+  @override
+  String get realtyInterested => 'دلچسپی ہے';
+
+  @override
+  String get realtyThinking => 'سوچ رہے ہیں';
+
+  @override
+  String get realtyNoAnswer => 'جواب نہیں ملا';
+
+  @override
+  String get realtyNotInterested => 'دلچسپی نہیں';
+
+  @override
+  String get realtyWhatSaid => 'کیا بات ہوئی';
+
+  @override
+  String get realtyNext => 'اگلا رابطہ';
+
+  @override
+  String get realtyInHour => 'ایک گھنٹے میں';
+
+  @override
+  String get realtyTomorrow => 'کل';
+
+  @override
+  String get realtyIn3Days => '3 دن میں';
+
+  @override
+  String get realtyInWeek => 'ایک ہفتے میں';
+
+  @override
+  String get realtyPickTime => 'کوئی اور وقت';
+
+  @override
+  String get realtyKept => 'ریکارڈ میں محفوظ ہو گیا';
+
+  @override
+  String realtyMoved(String name, String stage) {
+    return '$name: $stage';
+  }
+
+  @override
+  String realtyWonTitle(String name) {
+    return 'کیا $name نے خریدا؟';
+  }
+
+  @override
+  String get realtyWonText => 'ان کی یونٹ فروخت شدہ ہو جائے گی۔';
+
+  @override
+  String realtyLostTitle(String name) {
+    return '$name آگے نہیں بڑھیں گے؟';
+  }
+
+  @override
+  String get realtyLostWhy => 'کیوں؟ (اختیاری)';
+
+  @override
+  String get realtyTheirUnit => 'ان کی یونٹ';
+
+  @override
+  String get realtyDropUnit => 'دوسری چنیں';
+
+  @override
+  String get realtySuits => 'ان کے لیے موزوں یونٹس';
+
+  @override
+  String get realtyPick => 'چنیں';
+
+  @override
+  String get realtyOver => 'بجٹ سے تھوڑا اوپر';
+
+  @override
+  String get realtyAddVisit => 'دورہ شامل کریں';
+
+  @override
+  String get realtyVisitWhat => 'کیا دیکھیں گے';
+
+  @override
+  String get realtyVisitWhen => 'کب';
+
+  @override
+  String get realtyVisitSave => 'دورہ پکا کریں';
+
+  @override
+  String get realtyVisitSaved => 'دورہ پکا ہو گیا';
+
+  @override
+  String get realtyConfirm => 'پکا کریں';
+
+  @override
+  String get realtyCame => 'آئے';
+
+  @override
+  String get realtyMissed => 'نہیں آئے';
+
+  @override
+  String get realtyCancelVisit => 'دورہ منسوخ کریں';
+
+  @override
+  String get realtyCancelVisitText => 'گاہک کو ایپ میں بتا دیا جائے گا۔';
+
+  @override
+  String get realtyWish => 'کیا ڈھونڈ رہے ہیں';
+
+  @override
+  String get realtyContracts => 'معاہدے';
+
+  @override
+  String get realtyAgent => 'دیکھ بھال';
+
+  @override
+  String get realtyGive => 'کسی اور کو دیں';
+
+  @override
+  String get realtyNote => 'نوٹ لکھیں';
+
+  @override
+  String get realtyOffice => 'دفتر';
+
+  @override
+  String get realtyProjects => 'منصوبے';
+
+  @override
+  String get realtyProperties => 'الگ جائیدادیں';
+
+  @override
+  String get realtyEverything => 'سب';
+
+  @override
+  String get realtyFree => 'دستیاب';
+
+  @override
+  String get realtyHeld => 'ہولڈ پر';
+
+  @override
+  String get realtyReserved => 'محفوظ';
+
+  @override
+  String get realtySoldUnits => 'فروخت';
+
+  @override
+  String get realtyNoUnits => 'یہاں کوئی یونٹ نہیں';
+
+  @override
+  String get realtyFindUnit => 'یونٹ نمبر یا نام';
+
+  @override
+  String get realtyNoContracts => 'یہاں کوئی معاہدہ نہیں';
+
+  @override
+  String get realtyDraft => 'مسودہ';
+
+  @override
+  String get realtySent => 'بھیجا گیا';
+
+  @override
+  String get realtySigned => 'دستخط شدہ';
+
+  @override
+  String get realtyCancelled => 'منسوخ';
+
+  @override
+  String realtyDueSoon(String days) {
+    return '$days دن میں واجب';
+  }
+
+  @override
+  String get realtyLateMoney => 'تاخیر';
+
+  @override
+  String get realtyPaymentsDue => 'واجب ادائیگیاں';
+
+  @override
+  String get realtyPayments => 'ادائیگیاں';
+
+  @override
+  String get realtyPaid => 'ادا شدہ';
+
+  @override
+  String get realtyLeft => 'باقی';
+
+  @override
+  String get realtyCommission => 'کمیشن';
+
+  @override
+  String get realtyCommissionsDue => 'واجب الادا کمیشن';
+
+  @override
+  String get realtyClientPage => 'گاہک کھولیں';
+
+  @override
+  String get realtyTerms => 'شرائط';
+
+  @override
+  String get realtyReport => 'رپورٹس';
+
+  @override
+  String get realtyReportHelp => 'فروخت، ٹیم اور گاہکوں کا ذریعہ';
+
+  @override
+  String get realtySeeApp => 'ایپ دیکھیں';
+
+  @override
+  String get realtyThisMonth => 'اس مہینے';
+
+  @override
+  String get realtyLastMonth => 'پچھلے مہینے';
+
+  @override
+  String get realtyQuarter => '3 مہینے';
+
+  @override
+  String get realtyYear => 'اس سال';
+
+  @override
+  String get realtyNewClients => 'نئے گاہک';
+
+  @override
+  String get realtySoldFor => 'فروخت کی رقم';
+
+  @override
+  String get realtyTeam => 'ٹیم';
+
+  @override
+  String get realtySources => 'گاہک کہاں سے آئے';
+
+  @override
+  String realtyBought(String count) {
+    return '$count نے خریدا';
+  }
+
+  @override
+  String get realtyNoReport => 'اس مدت میں ابھی کچھ نہیں';
+
+  @override
+  String get realtyAddProject => 'پروجیکٹ شامل کریں';
+
+  @override
+  String get realtyAddProperty => 'جائیداد شامل کریں';
+
+  @override
+  String get realtyAddUnit => 'یونٹ شامل کریں';
+
+  @override
+  String get realtyEditProject => 'پروجیکٹ بدلیں';
+
+  @override
+  String get realtyDetails => 'تفصیلات اور تصاویر';
+
+  @override
+  String get realtyPrices => 'قیمت اور ادائیگی';
+
+  @override
+  String get realtyModels => 'ماڈل';
+
+  @override
+  String get realtyUnits => 'یونٹس';
+
+  @override
+  String get realtyInApp => 'ایپ میں نظر آتا ہے';
+
+  @override
+  String get realtyInAppText => 'آن کرتے ہی لوگ اسے دیکھ سکتے ہیں۔';
+
+  @override
+  String get realtyProjectName => 'پروجیکٹ کا نام';
+
+  @override
+  String get realtyCity => 'شہر یا علاقہ';
+
+  @override
+  String get realtyAddress => 'پتہ';
+
+  @override
+  String get realtyHandover => 'حوالگی';
+
+  @override
+  String get realtyReadyNow => 'ابھی تیار';
+
+  @override
+  String get realtyPickMonth => 'مہینہ چنیں';
+
+  @override
+  String get realtyAbout => 'تفصیل';
+
+  @override
+  String get realtyFeatures => 'خصوصیات';
+
+  @override
+  String get realtyFeaturesHint => 'ہر سطر میں ایک۔';
+
+  @override
+  String get realtyPhotos => 'تصاویر';
+
+  @override
+  String get realtyCover => 'سرورق';
+
+  @override
+  String get realtyAddPhotos => 'تصاویر شامل کریں';
+
+  @override
+  String get realtyMakeCover => 'سرورق بنائیں';
+
+  @override
+  String get realtyRemove => 'ہٹائیں';
+
+  @override
+  String realtyPerMetre(String currency) {
+    return 'فی مربع میٹر قیمت ($currency)';
+  }
+
+  @override
+  String realtyPerFoot(String currency) {
+    return 'فی مربع فٹ قیمت ($currency)';
+  }
+
+  @override
+  String get realtyFloorPercent => 'ہر منزل پر اضافہ (%)';
+
+  @override
+  String get realtyPriceHelp =>
+      'یونٹ بناتے وقت قیمت رقبے اور منزل سے نکلتی ہے۔ خود لکھنی ہو تو خالی چھوڑیں۔';
+
+  @override
+  String get realtyInstalments => 'قسطوں میں';
+
+  @override
+  String get realtyCash => 'یکمشت';
+
+  @override
+  String get realtyDownPercent => 'پیشگی (%)';
+
+  @override
+  String get realtyYears => 'کتنے سال میں';
+
+  @override
+  String get realtyEvery => 'قسط ہر';
+
+  @override
+  String get realtyMonth1 => '1 مہینہ';
+
+  @override
+  String get realtyMonths6 => '6 مہینے';
+
+  @override
+  String get realtyMonths12 => '1 سال';
+
+  @override
+  String get realtyAddModel => 'ماڈل شامل کریں';
+
+  @override
+  String get realtyModelsHelp =>
+      'ماڈل وہ گھر ہے جو بار بار آتا ہے: رقبہ، کمرے اور تصاویر، ایک بار لکھیں۔';
+
+  @override
+  String get realtyBedrooms => 'بیڈروم';
+
+  @override
+  String get realtyBathrooms => 'باتھ روم';
+
+  @override
+  String realtyArea(String unit) {
+    return 'رقبہ ($unit)';
+  }
+
+  @override
+  String get realtyMakeUnits => 'یونٹ بنائیں';
+
+  @override
+  String get realtyMakeText =>
+      'منزلیں اور گھر بتائیں، ہر یونٹ نمبر اور قیمت کے ساتھ بن جائے گا۔';
+
+  @override
+  String get realtyBuildings => 'عمارتیں';
+
+  @override
+  String realtyBuildingN(String letter) {
+    return 'عمارت $letter';
+  }
+
+  @override
+  String get realtyAddBuilding => 'ایک اور عمارت';
+
+  @override
+  String get realtyFloors => 'منزلیں';
+
+  @override
+  String get realtyPerFloor => 'ہر منزل پر گھر';
+
+  @override
+  String realtyHomeN(String n) {
+    return 'گھر $n';
+  }
+
+  @override
+  String get realtyAddHome => 'ایک اور گھر';
+
+  @override
+  String get realtyNoModel => 'کوئی ماڈل نہیں';
+
+  @override
+  String get realtyGroundHomes => 'گراؤنڈ فلور پر گھر ہیں';
+
+  @override
+  String get realtyRemake => 'دوبارہ بنائیں';
+
+  @override
+  String get realtyRemakeText =>
+      'موجودہ یونٹ آپ کی تبدیلیوں سمیت بدل دیے جائیں گے۔';
+
+  @override
+  String get realtyRemakeTaken =>
+      'کچھ یونٹ محفوظ یا فروخت ہو چکے ہیں، اس لیے دوبارہ نہیں بن سکتے۔ یونٹ کو اس کے صفحے سے بدلیں۔';
+
+  @override
+  String get realtyDeleteProject => 'پروجیکٹ حذف کریں';
+
+  @override
+  String get realtyDeleteProjectText =>
+      'اس کے تمام یونٹ بھی حذف ہو جائیں گے۔ یہ واپس نہیں ہوگا۔';
+
+  @override
+  String realtyDeleteTitle(String name) {
+    return '$name حذف کریں؟';
+  }
+
+  @override
+  String get realtyNoUndo => 'یہ واپس نہیں ہوگا۔';
+
+  @override
+  String get realtyDelete => 'حذف کریں';
+
+  @override
+  String get realtyUnitCode => 'یونٹ نمبر';
+
+  @override
+  String get realtyReference => 'حوالہ';
+
+  @override
+  String get realtyTitle => 'عنوان';
+
+  @override
+  String get realtyType => 'قسم';
+
+  @override
+  String realtyPrice(String currency) {
+    return 'قیمت ($currency)';
+  }
+
+  @override
+  String get realtyAskPrice => '“قیمت پوچھیں” دکھانے کے لیے خالی چھوڑیں۔';
+
+  @override
+  String get realtyFloor => 'منزل';
+
+  @override
+  String get realtyForSale => 'برائے فروخت';
+
+  @override
+  String get realtyForRent => 'برائے کرایہ';
+
+  @override
+  String get realtyOfficeNote => 'آپ کا نوٹ';
+
+  @override
+  String get realtyOfficeNoteHint => 'اسے صرف آپ کی ٹیم دیکھتی ہے۔';
+
+  @override
+  String get realtyHoldUnit => 'روک کر رکھیں';
+
+  @override
+  String get realtyFromModel =>
+      'جو خالی چھوڑیں گے وہ یونٹ کے ماڈل سے لیا جائے گا۔';
+
+  @override
+  String get realtyEditClient => 'تفصیلات بدلیں';
+
+  @override
+  String get realtyEmail => 'ای میل';
+
+  @override
+  String get realtyWants => 'چاہتے ہیں';
+
+  @override
+  String get realtyBuy => 'خریدنا';
+
+  @override
+  String get realtyRent => 'کرایے پر لینا';
+
+  @override
+  String realtyBudgetFrom(String currency) {
+    return 'بجٹ سے ($currency)';
+  }
+
+  @override
+  String realtyBudgetTo(String currency) {
+    return 'بجٹ تک ($currency)';
+  }
+
+  @override
+  String get realtyBedroomsLeast => 'بیڈروم، کم از کم';
+
+  @override
+  String realtyAreaLeast(String unit) {
+    return 'رقبہ، کم از کم ($unit)';
+  }
+
+  @override
+  String get realtyAnythingElse => 'اور کچھ';
+
+  @override
+  String get realtyDeleteClient => 'گاہک حذف کریں';
+
+  @override
+  String get realtyDeleteClientText =>
+      'ان کی پوری تاریخ بھی حذف ہو جائے گی۔ یہ واپس نہیں ہوگا۔';
+
+  @override
+  String get realtyWriteContract => 'معاہدہ لکھیں';
+
+  @override
+  String realtyAgreedPrice(String currency) {
+    return 'طے شدہ قیمت ($currency)';
+  }
+
+  @override
+  String realtyDown(String currency) {
+    return 'پیشگی ($currency)';
+  }
+
+  @override
+  String get realtyYearsHint => 'یکمشت ادائیگی ہو تو 0۔';
+
+  @override
+  String get realtyStarts => 'پہلی ادائیگی';
+
+  @override
+  String get realtyCommissionPercent => 'کمیشن (%)';
+
+  @override
+  String get realtyContractHelp =>
+      'ادائیگیاں خود بن جاتی ہیں۔ بھیجنے تک کوئی نہیں دیکھتا۔';
+
+  @override
+  String get realtySendContract => 'گاہک کی ایپ پر بھیجیں';
+
+  @override
+  String get realtyContractSent => 'گاہک کو بھیج دیا گیا';
+
+  @override
+  String get realtyNoApp =>
+      'یہ گاہک آپ کی ایپ میں سائن ان نہیں ہوا، اس لیے بھیجا نہیں جا سکتا۔ کاغذ پر دستخط کرائیں، یا فون نمبر سے سائن ان کرنے کو کہیں۔';
+
+  @override
+  String get realtySignPaper => 'کاغذ پر دستخط ہوئے';
+
+  @override
+  String get realtySignText => 'یونٹ فروخت شدہ ہو جائے گا۔';
+
+  @override
+  String get realtyEditContract => 'معاہدہ بدلیں';
+
+  @override
+  String get realtyEditSent => 'یہ گاہک کے پاس ہے۔ بدلنے کے بعد دوبارہ بھیجیں۔';
+
+  @override
+  String get realtyCancelContract => 'معاہدہ منسوخ کریں';
+
+  @override
+  String realtyCancelContractTitle(String number) {
+    return 'معاہدہ $number منسوخ کریں؟';
+  }
+
+  @override
+  String get realtyGotIt => 'وصول شدہ درج کریں';
+
+  @override
+  String get realtyNotGot => 'وصول نہیں ہوا تھا';
+
+  @override
+  String get realtyPaidToThem => 'ادا شدہ درج کریں';
+
+  @override
+  String get realtyNotPaid => 'ادا نہیں ہوا تھا';
+
+  @override
+  String get realtyLeaveTitle => 'محفوظ کیے بغیر جائیں؟';
+
+  @override
+  String get realtyLeave => 'جائیں';
+
+  @override
+  String get contractTitle => 'Yallapp کے ساتھ معاہدہ';
+
+  @override
+  String get contractCard => 'اپنا معاہدہ پڑھیں اور منظور کریں';
+
+  @override
+  String get contractOverdue => 'ایک ہفتہ مکمل ہو گیا';
+
+  @override
+  String get contractWeekText =>
+      'ایک ہفتے تک سب کچھ معمول کے مطابق چلے گا۔ اس کے بعد معاہدہ منظور کرنے پر ایپ کھلے گی۔';
+
+  @override
+  String get contractBlockedText =>
+      'ایپ کا استعمال جاری رکھنے کے لیے معاہدہ منظور کریں۔ آپ کی اپنی ایپ اور گاہک متاثر نہیں ہوتے۔';
+
+  @override
+  String get contractLater => 'بعد میں';
+
+  @override
+  String get contractAgree => 'منظور کریں اور دستخط کریں';
+
+  @override
+  String get contractNone => 'ابھی کوئی معاہدہ نہیں';
+
+  @override
+  String get contractSigned => 'دستخط شدہ';
+
+  @override
+  String get contractOpenCopy => 'دستخط شدہ کاپی کھولیں';
+
+  @override
+  String contractCodeText(String email) {
+    return 'تصدیق کے لیے $email پر 6 ہندسوں کا کوڈ بھیجا جائے گا۔';
+  }
+
+  @override
+  String get contractSendCode => 'کوڈ بھیجیں';
+
+  @override
+  String get contractCode => 'کوڈ';
+
+  @override
+  String get contractCodeAgain => 'دوسرا کوڈ بھیجیں';
+
+  @override
+  String get contractConfirm => 'تصدیق کریں';
+
+  @override
+  String get contractName => 'آپ کا پورا نام';
+
+  @override
+  String get contractRole => 'کاروبار میں آپ کا عہدہ';
+
+  @override
+  String get contractRoleHint => 'جیسے مالک یا مینیجر۔';
+
+  @override
+  String get contractSignature => 'آپ کے دستخط';
+
+  @override
+  String get contractSignHere => 'یہاں انگلی سے دستخط کریں۔';
+
+  @override
+  String get contractRead => 'میں نے معاہدہ پڑھ لیا ہے اور منظور کرتا/کرتی ہوں';
+
+  @override
+  String get contractNameMissing => 'اپنا پورا نام لکھیں۔';
+
+  @override
+  String get contractRoleMissing => 'اپنا عہدہ لکھیں۔';
+
+  @override
+  String get contractAgreeMissing => 'منظوری کے لیے نشان لگائیں۔';
+
+  @override
+  String get contractSignatureMissing => 'اپنے دستخط بنائیں۔';
+
+  @override
+  String get contractThanks =>
+      'دستخط ہو گئے۔ ایک کاپی آپ کی ای میل پر آ رہی ہے۔';
+
+  @override
+  String get tmContracts => 'معاہدے';
+
+  @override
+  String get tmContractLate => 'تاخیر';
+
+  @override
+  String get tmContractShown => 'مہلت میں';
+
+  @override
+  String get tmContractNotShown => 'ابھی نہیں دیکھا';
+
+  @override
+  String get tmContractNone => 'معاہدہ نہیں';
+
+  @override
+  String get tmContractSigned => 'منظور';
+
+  @override
+  String tmContractSignedOn(String date) {
+    return '$date کو دستخط';
+  }
+
+  @override
+  String tmContractUntil(String date) {
+    return 'آخری تاریخ $date';
+  }
+
+  @override
+  String get allDetails => 'تمام تفصیلات';
+
+  @override
+  String get allSettings => 'تمام ترتیبات';
+
+  @override
+  String get allSettingsText => 'آپ کے ڈیش بورڈ کے تمام صفحات، یہیں ایپ میں۔';
+
+  @override
+  String get adminPages => 'مکمل ایڈمن';
+
+  @override
+  String get adminPagesText =>
+      'گاہک، رقم، مواد اور ترتیبات، آپ کے کردار کے مطابق۔';
+
+  @override
+  String get viewOnly => 'صرف دیکھنا';
+
+  @override
+  String get closePage => 'صفحہ بند کریں';
+
+  @override
+  String get okAction => 'ٹھیک ہے';
+
+  @override
+  String get manageText =>
+      'ایپ کا مواد شامل کریں، بدلیں، حذف کریں اور ترتیبات کریں۔';
+
+  @override
+  String get manageTitle => 'انتظام';
+
+  @override
+  String get manageEmpty => 'یہاں ابھی انتظام کے لیے کچھ نہیں۔';
+
+  @override
+  String get manageContent => 'آپ کی ایپ میں';
+
+  @override
+  String get manageRequests => 'آپ کے گاہکوں کی طرف سے';
+
+  @override
+  String get addNew => 'شامل کریں';
+
+  @override
+  String get changeOrder => 'ترتیب بدلیں';
+
+  @override
+  String get orderDone => 'مکمل';
+
+  @override
+  String get moveUp => 'اوپر کریں';
+
+  @override
+  String get moveDown => 'نیچے کریں';
+
+  @override
+  String get chooseFromList => 'یہاں دیکھنے کے لیے فہرست سے چنیں۔';
+
+  @override
+  String get nothingFound => 'کچھ نہیں ملا';
+
+  @override
+  String get nothingYet => 'یہاں ابھی کچھ نہیں';
+
+  @override
+  String get filterAll => 'سب';
+
+  @override
+  String deleteEntryTitle(String name) {
+    return '$name حذف کریں؟';
+  }
+
+  @override
+  String get deleteEntryText =>
+      'یہ فوراً آپ کی ایپ سے ہٹ جائے گا اور واپس نہیں آ سکے گا۔';
+
+  @override
+  String get entryDeleted => 'حذف ہو گیا';
+
+  @override
+  String get webLink => 'اس کا لنک';
+
+  @override
+  String get openLinkAction => 'کھولیں';
+
+  @override
+  String get emailAction => 'ای میل بھیجیں';
+
+  @override
+  String get copyValue => 'کاپی کریں';
+
+  @override
+  String get valueCopied => 'کاپی ہو گیا';
+
+  @override
+  String photoOf(String n, String total) {
+    return 'تصویر $n از $total';
+  }
+
+  @override
+  String get photosStillSending => 'ایک لمحہ: تصاویر ابھی بھیجی جا رہی ہیں۔';
+
+  @override
+  String get photoNotSent => 'ایک تصویر نہیں گئی۔ دوبارہ کوشش کریں یا ہٹا دیں۔';
+
+  @override
+  String get checkFields => 'سرخ نشان والے خانے دیکھیں۔';
+
+  @override
+  String get leaveFormTitle => 'محفوظ کیے بغیر جائیں؟';
+
+  @override
+  String get leaveFormText => 'یہاں کی گئی تبدیلیاں ضائع ہو جائیں گی۔';
+
+  @override
+  String get leaveForm => 'جائیں';
+
+  @override
+  String get clearValue => 'صاف کریں';
+
+  @override
+  String get placeNotRead =>
+      'اس میں کوئی مقام نہیں۔ نمبر یا مکمل Google Maps لنک چسپاں کریں۔';
+
+  @override
+  String get placeHint =>
+      'نقشے کی ایپ میں جگہ کو دبا کر رکھیں، اس کے نمبر (جیسے 30.0444, 31.2357) کاپی کر کے یہاں چسپاں کریں۔';
+
+  @override
+  String get openMaps => 'نقشے کی ایپ کھولیں';
+
+  @override
+  String get seeOnMap => 'نقشے پر دیکھیں';
+
+  @override
+  String get addRow => 'ایک اور شامل کریں';
+
+  @override
+  String get removeRow => 'ہٹائیں';
+
+  @override
+  String get addPhotos => 'تصاویر شامل کریں';
+
+  @override
+  String get removePhoto => 'تصویر ہٹائیں';
+
+  @override
+  String get mainPhoto => 'مرکزی تصویر';
+
+  @override
+  String get makeMainPhoto => 'مرکزی تصویر بنائیں';
+
+  @override
+  String get moreNotLoaded => 'باقی تفصیل لوڈ نہیں ہوئی۔ دوبارہ کوشش کریں';
+
+  @override
+  String get waybillField => 'وے بل (نمبر یا لنک)';
+
+  @override
+  String get openWaybill => 'وے بل کھولیں';
+
+  @override
+  String waybillLine(String waybill) {
+    return 'وے بل: $waybill';
+  }
+
+  @override
+  String get paymentOverdue => 'ایک دن سے زیادہ سے ادائیگی نہیں ہوئی';
+
+  @override
+  String refundOutsideText(String method) {
+    return 'ایپ کے باہر ادائیگی ہوئی ($method)۔ رقم خود واپس کریں، پھر یہاں درج کریں۔';
+  }
+
+  @override
+  String refundThrough(String provider) {
+    return '$provider کے ذریعے واپس کریں';
+  }
+
+  @override
+  String refundInPanel(String provider) {
+    return 'میں $provider میں پہلے ہی واپس کر چکا ہوں';
+  }
+
+  @override
+  String get whyOptional => 'وجہ (اختیاری)';
+
+  @override
+  String get whyCustomerSees => 'گاہک اسے دیکھتا ہے۔';
+
+  @override
+  String get openCourierJob => 'کورئیر کی ڈیلیوری';
+
+  @override
+  String get shipOnTheWay => 'راستے میں';
+
+  @override
+  String get shipBackToWaiting => 'واپس انتظار میں';
+
+  @override
+  String get deliveredByApp => 'آپ کے کورئیر پہنچاتے ہیں';
+
+  @override
+  String get deliveredByPlace => 'دکان خود پہنچاتی ہے';
+
+  @override
+  String get decisionTitle => 'فیصلہ';
+
+  @override
+  String get whoPaysForIt => 'اس کا خرچ کون اٹھائے گا';
+
+  @override
+  String get thePlace => 'دکان';
+
+  @override
+  String get shareWithPlace => 'دکان کو اپنا نوٹ دکھائیں';
+
+  @override
+  String get openTheOrder => 'آرڈر کھولیں';
+
+  @override
+  String freezesBetween(String from, String back) {
+    return '$from سے منجمد، $back کو واپس';
+  }
+
+  @override
+  String memberFrom(String date) {
+    return '$date سے';
+  }
+
+  @override
+  String get schoolAnswer => 'آپ کا جواب';
+
+  @override
+  String get reportPeriod => 'مدت';
+
+  @override
+  String get refuseNeedsNote => 'لکھیں کہ آپ کیوں انکار کر رہے ہیں۔';
+
+  @override
+  String get noteNeededRefuse => 'صرف انکار پر ضروری';
+
+  @override
+  String get roleTeacher => 'استاد';
+
+  @override
   String minutesAgo(int count) {
     return '$count منٹ پہلے';
   }
@@ -6491,6 +7533,72 @@ class AppLocalizationsUr extends AppLocalizations {
       locale: localeName,
       other: '$count بار دیکھا گیا',
       one: '$count بار دیکھا گیا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count گاہکوں کو ابھی کال نہیں ہوئی',
+      one: '$count گاہک کو ابھی کال نہیں ہوئی',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyVisits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دورے آپ کے جواب کے منتظر',
+      one: '$count دورہ آپ کے جواب کا منتظر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'آج $count گاہکوں سے رابطہ کرنا ہے',
+      one: 'آج $count گاہک سے رابطہ کرنا ہے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyWillMake(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count یونٹ بنیں گے',
+      one: '$count یونٹ بنے گا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtySendingPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تصاویر اپ لوڈ ہو رہی ہیں…',
+      one: '$count تصویر اپ لوڈ ہو رہی ہے…',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysInAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دن',
+      one: '$count دن',
     );
     return '$_temp0';
   }

@@ -2337,7 +2337,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cancelFoodText =>
-      'Клиент получит уведомление. Оплата картой вернётся.';
+      'Клиент получит уведомление. Если оплата была картой, деньги возвращаете вы.';
 
   @override
   String get cancelConfirm => 'Отменить';
@@ -5852,6 +5852,1048 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get realtyClients => 'Клиенты';
+
+  @override
+  String get realtyNewToday => 'Новые клиенты сегодня';
+
+  @override
+  String get realtyDay => 'День';
+
+  @override
+  String get realtyAll => 'Все клиенты';
+
+  @override
+  String get realtyLate => 'Ещё не звонили';
+
+  @override
+  String get realtyVisits => 'Показы';
+
+  @override
+  String get realtyDue => 'Связаться сегодня';
+
+  @override
+  String get realtyNothing => 'Вас ничего не ждёт';
+
+  @override
+  String get realtyNothingText =>
+      'Здесь появятся новые клиенты, показы и звонки на сегодня.';
+
+  @override
+  String get realtyNoClients => 'Здесь нет клиентов';
+
+  @override
+  String get realtyOpen => 'В работе';
+
+  @override
+  String get realtyStageNew => 'Новый';
+
+  @override
+  String get realtyStageContacted => 'Связались';
+
+  @override
+  String get realtyStageViewing => 'Показ';
+
+  @override
+  String get realtyStageNegotiation => 'Переговоры';
+
+  @override
+  String get realtyStageWon => 'Продано';
+
+  @override
+  String get realtyStageLost => 'Потерян';
+
+  @override
+  String get realtyAdd => 'Добавить клиента';
+
+  @override
+  String get realtyName => 'Имя';
+
+  @override
+  String get realtyPhone => 'Телефон';
+
+  @override
+  String get realtyFrom => 'Откуда пришёл';
+
+  @override
+  String get realtyFromPhone => 'Звонок';
+
+  @override
+  String get realtyFromWalkIn => 'Пришёл в офис';
+
+  @override
+  String get realtyFromReferral => 'По рекомендации';
+
+  @override
+  String get realtyFromAd => 'Реклама';
+
+  @override
+  String get realtyFromOther => 'Другое';
+
+  @override
+  String get realtyAsks => 'Что ищет';
+
+  @override
+  String realtyAdded(String name) {
+    return '$name: добавлено';
+  }
+
+  @override
+  String get realtySaid => 'Что произошло';
+
+  @override
+  String get realtyHow => 'Как прошло?';
+
+  @override
+  String get realtyInterested => 'Заинтересован';
+
+  @override
+  String get realtyThinking => 'Думает';
+
+  @override
+  String get realtyNoAnswer => 'Не ответил';
+
+  @override
+  String get realtyNotInterested => 'Не интересно';
+
+  @override
+  String get realtyWhatSaid => 'О чём говорили';
+
+  @override
+  String get realtyNext => 'Следующий контакт';
+
+  @override
+  String get realtyInHour => 'Через час';
+
+  @override
+  String get realtyTomorrow => 'Завтра';
+
+  @override
+  String get realtyIn3Days => 'Через 3 дня';
+
+  @override
+  String get realtyInWeek => 'Через неделю';
+
+  @override
+  String get realtyPickTime => 'Другое время';
+
+  @override
+  String get realtyKept => 'Сохранено в истории';
+
+  @override
+  String realtyMoved(String name, String stage) {
+    return '$name: $stage';
+  }
+
+  @override
+  String realtyWonTitle(String name) {
+    return '$name: покупка состоялась?';
+  }
+
+  @override
+  String get realtyWonText => 'Его объект будет отмечен как проданный.';
+
+  @override
+  String realtyLostTitle(String name) {
+    return '$name не продолжит?';
+  }
+
+  @override
+  String get realtyLostWhy => 'Почему? (необязательно)';
+
+  @override
+  String get realtyTheirUnit => 'Его объект';
+
+  @override
+  String get realtyDropUnit => 'Выбрать другой';
+
+  @override
+  String get realtySuits => 'Подходящие объекты';
+
+  @override
+  String get realtyPick => 'Выбрать';
+
+  @override
+  String get realtyOver => 'чуть выше бюджета';
+
+  @override
+  String get realtyAddVisit => 'Добавить показ';
+
+  @override
+  String get realtyVisitWhat => 'Что смотрим';
+
+  @override
+  String get realtyVisitWhen => 'Когда';
+
+  @override
+  String get realtyVisitSave => 'Подтвердить показ';
+
+  @override
+  String get realtyVisitSaved => 'Показ подтверждён';
+
+  @override
+  String get realtyConfirm => 'Подтвердить';
+
+  @override
+  String get realtyCame => 'Пришёл';
+
+  @override
+  String get realtyMissed => 'Не пришёл';
+
+  @override
+  String get realtyCancelVisit => 'Отменить показ';
+
+  @override
+  String get realtyCancelVisitText => 'Клиент узнает об этом в приложении.';
+
+  @override
+  String get realtyWish => 'Что ищет';
+
+  @override
+  String get realtyContracts => 'Договоры';
+
+  @override
+  String get realtyAgent => 'Ведёт';
+
+  @override
+  String get realtyGive => 'Передать другому';
+
+  @override
+  String get realtyNote => 'Написать заметку';
+
+  @override
+  String get realtyOffice => 'Офис';
+
+  @override
+  String get realtyProjects => 'Проекты';
+
+  @override
+  String get realtyProperties => 'Отдельные объекты';
+
+  @override
+  String get realtyEverything => 'Все';
+
+  @override
+  String get realtyFree => 'Свободно';
+
+  @override
+  String get realtyHeld => 'Отложено';
+
+  @override
+  String get realtyReserved => 'Забронировано';
+
+  @override
+  String get realtySoldUnits => 'Продано';
+
+  @override
+  String get realtyNoUnits => 'Здесь нет объектов';
+
+  @override
+  String get realtyFindUnit => 'Номер или название объекта';
+
+  @override
+  String get realtyNoContracts => 'Здесь нет договоров';
+
+  @override
+  String get realtyDraft => 'Черновик';
+
+  @override
+  String get realtySent => 'Отправлен';
+
+  @override
+  String get realtySigned => 'Подписан';
+
+  @override
+  String get realtyCancelled => 'Отменён';
+
+  @override
+  String realtyDueSoon(String days) {
+    return 'К оплате за $days дн.';
+  }
+
+  @override
+  String get realtyLateMoney => 'Просрочено';
+
+  @override
+  String get realtyPaymentsDue => 'Ближайшие платежи';
+
+  @override
+  String get realtyPayments => 'Платежи';
+
+  @override
+  String get realtyPaid => 'Оплачено';
+
+  @override
+  String get realtyLeft => 'Осталось';
+
+  @override
+  String get realtyCommission => 'Комиссия';
+
+  @override
+  String get realtyCommissionsDue => 'Комиссии к выплате';
+
+  @override
+  String get realtyClientPage => 'Открыть клиента';
+
+  @override
+  String get realtyTerms => 'Условия';
+
+  @override
+  String get realtyReport => 'Отчёты';
+
+  @override
+  String get realtyReportHelp => 'Продажи, команда и источники клиентов';
+
+  @override
+  String get realtySeeApp => 'Открыть приложение';
+
+  @override
+  String get realtyThisMonth => 'Этот месяц';
+
+  @override
+  String get realtyLastMonth => 'Прошлый месяц';
+
+  @override
+  String get realtyQuarter => '3 месяца';
+
+  @override
+  String get realtyYear => 'Этот год';
+
+  @override
+  String get realtyNewClients => 'Новые клиенты';
+
+  @override
+  String get realtySoldFor => 'Сумма продаж';
+
+  @override
+  String get realtyTeam => 'Команда';
+
+  @override
+  String get realtySources => 'Откуда пришли клиенты';
+
+  @override
+  String realtyBought(String count) {
+    return '$count купили';
+  }
+
+  @override
+  String get realtyNoReport => 'За это время пока ничего нет';
+
+  @override
+  String get realtyAddProject => 'Добавить проект';
+
+  @override
+  String get realtyAddProperty => 'Добавить объект';
+
+  @override
+  String get realtyAddUnit => 'Добавить квартиру';
+
+  @override
+  String get realtyEditProject => 'Изменить проект';
+
+  @override
+  String get realtyDetails => 'Описание и фото';
+
+  @override
+  String get realtyPrices => 'Цены и оплата';
+
+  @override
+  String get realtyModels => 'Планировки';
+
+  @override
+  String get realtyUnits => 'Квартиры';
+
+  @override
+  String get realtyInApp => 'Показано в приложении';
+
+  @override
+  String get realtyInAppText => 'Люди увидят сразу после включения.';
+
+  @override
+  String get realtyProjectName => 'Название проекта';
+
+  @override
+  String get realtyCity => 'Город или район';
+
+  @override
+  String get realtyAddress => 'Адрес';
+
+  @override
+  String get realtyHandover => 'Сдача';
+
+  @override
+  String get realtyReadyNow => 'Уже готово';
+
+  @override
+  String get realtyPickMonth => 'Выбрать месяц';
+
+  @override
+  String get realtyAbout => 'Описание';
+
+  @override
+  String get realtyFeatures => 'Преимущества';
+
+  @override
+  String get realtyFeaturesHint => 'По одному в строке.';
+
+  @override
+  String get realtyPhotos => 'Фото';
+
+  @override
+  String get realtyCover => 'Обложка';
+
+  @override
+  String get realtyAddPhotos => 'Добавить фото';
+
+  @override
+  String get realtyMakeCover => 'Сделать обложкой';
+
+  @override
+  String get realtyRemove => 'Убрать';
+
+  @override
+  String realtyPerMetre(String currency) {
+    return 'Цена за м² ($currency)';
+  }
+
+  @override
+  String realtyPerFoot(String currency) {
+    return 'Цена за кв. фут ($currency)';
+  }
+
+  @override
+  String get realtyFloorPercent => 'Надбавка за этаж (%)';
+
+  @override
+  String get realtyPriceHelp =>
+      'При создании квартир цена считается по площади и этажу. Оставьте пустым, чтобы вписать цены самим.';
+
+  @override
+  String get realtyInstalments => 'В рассрочку';
+
+  @override
+  String get realtyCash => 'Сразу';
+
+  @override
+  String get realtyDownPercent => 'Первый взнос (%)';
+
+  @override
+  String get realtyYears => 'На сколько лет';
+
+  @override
+  String get realtyEvery => 'Платёж раз в';
+
+  @override
+  String get realtyMonth1 => '1 месяц';
+
+  @override
+  String get realtyMonths6 => '6 месяцев';
+
+  @override
+  String get realtyMonths12 => '1 год';
+
+  @override
+  String get realtyAddModel => 'Добавить планировку';
+
+  @override
+  String get realtyModelsHelp =>
+      'Планировка повторяется в проекте: площадь, комнаты и фото описываются один раз.';
+
+  @override
+  String get realtyBedrooms => 'Спальни';
+
+  @override
+  String get realtyBathrooms => 'Ванные';
+
+  @override
+  String realtyArea(String unit) {
+    return 'Площадь ($unit)';
+  }
+
+  @override
+  String get realtyMakeUnits => 'Создать квартиры';
+
+  @override
+  String get realtyMakeText =>
+      'Укажите этажи и квартиры, и все они появятся с номером и ценой.';
+
+  @override
+  String get realtyBuildings => 'Здания';
+
+  @override
+  String realtyBuildingN(String letter) {
+    return 'Корпус $letter';
+  }
+
+  @override
+  String get realtyAddBuilding => 'Ещё здание';
+
+  @override
+  String get realtyFloors => 'Этажи';
+
+  @override
+  String get realtyPerFloor => 'Квартиры на этаже';
+
+  @override
+  String realtyHomeN(String n) {
+    return 'Квартира $n';
+  }
+
+  @override
+  String get realtyAddHome => 'Ещё квартира';
+
+  @override
+  String get realtyNoModel => 'Без планировки';
+
+  @override
+  String get realtyGroundHomes => 'На первом (нулевом) этаже есть квартиры';
+
+  @override
+  String get realtyRemake => 'Создать заново';
+
+  @override
+  String get realtyRemakeText =>
+      'Текущие квартиры будут заменены вместе с вашими изменениями.';
+
+  @override
+  String get realtyRemakeTaken =>
+      'Часть квартир забронирована или продана, создать их заново нельзя. Меняйте квартиру на её странице.';
+
+  @override
+  String get realtyDeleteProject => 'Удалить проект';
+
+  @override
+  String get realtyDeleteProjectText =>
+      'Все его квартиры тоже удалятся. Отменить нельзя.';
+
+  @override
+  String realtyDeleteTitle(String name) {
+    return 'Удалить $name?';
+  }
+
+  @override
+  String get realtyNoUndo => 'Отменить нельзя.';
+
+  @override
+  String get realtyDelete => 'Удалить';
+
+  @override
+  String get realtyUnitCode => 'Номер квартиры';
+
+  @override
+  String get realtyReference => 'Код';
+
+  @override
+  String get realtyTitle => 'Название';
+
+  @override
+  String get realtyType => 'Тип';
+
+  @override
+  String realtyPrice(String currency) {
+    return 'Цена ($currency)';
+  }
+
+  @override
+  String get realtyAskPrice =>
+      'Оставьте пустым, чтобы показать «Цена по запросу».';
+
+  @override
+  String get realtyFloor => 'Этаж';
+
+  @override
+  String get realtyForSale => 'Продажа';
+
+  @override
+  String get realtyForRent => 'Аренда';
+
+  @override
+  String get realtyOfficeNote => 'Ваша заметка';
+
+  @override
+  String get realtyOfficeNoteHint => 'Видит только ваша команда.';
+
+  @override
+  String get realtyHoldUnit => 'Приостановить продажу';
+
+  @override
+  String get realtyFromModel => 'Пустые поля берутся из планировки.';
+
+  @override
+  String get realtyEditClient => 'Изменить данные';
+
+  @override
+  String get realtyEmail => 'Эл. почта';
+
+  @override
+  String get realtyWants => 'Хочет';
+
+  @override
+  String get realtyBuy => 'Купить';
+
+  @override
+  String get realtyRent => 'Снять';
+
+  @override
+  String realtyBudgetFrom(String currency) {
+    return 'Бюджет от ($currency)';
+  }
+
+  @override
+  String realtyBudgetTo(String currency) {
+    return 'Бюджет до ($currency)';
+  }
+
+  @override
+  String get realtyBedroomsLeast => 'Спален, не меньше';
+
+  @override
+  String realtyAreaLeast(String unit) {
+    return 'Площадь, не меньше ($unit)';
+  }
+
+  @override
+  String get realtyAnythingElse => 'Что-то ещё';
+
+  @override
+  String get realtyDeleteClient => 'Удалить клиента';
+
+  @override
+  String get realtyDeleteClientText =>
+      'Вся история тоже удалится. Отменить нельзя.';
+
+  @override
+  String get realtyWriteContract => 'Составить договор';
+
+  @override
+  String realtyAgreedPrice(String currency) {
+    return 'Согласованная цена ($currency)';
+  }
+
+  @override
+  String realtyDown(String currency) {
+    return 'Первый взнос ($currency)';
+  }
+
+  @override
+  String get realtyYearsHint => '0, если оплата сразу целиком.';
+
+  @override
+  String get realtyStarts => 'Первый платёж';
+
+  @override
+  String get realtyCommissionPercent => 'Комиссия (%)';
+
+  @override
+  String get realtyContractHelp =>
+      'Платежи рассчитаются сами. Никто не увидит, пока вы не отправите.';
+
+  @override
+  String get realtySendContract => 'Отправить клиенту в приложение';
+
+  @override
+  String get realtyContractSent => 'Отправлено клиенту';
+
+  @override
+  String get realtyNoApp =>
+      'Клиент не входил в ваше приложение, отправить нельзя. Подпишите на бумаге или попросите войти по номеру телефона.';
+
+  @override
+  String get realtySignPaper => 'Подписан на бумаге';
+
+  @override
+  String get realtySignText => 'Квартира станет проданной.';
+
+  @override
+  String get realtyEditContract => 'Изменить договор';
+
+  @override
+  String get realtyEditSent =>
+      'Он уже у клиента. После изменений отправьте снова.';
+
+  @override
+  String get realtyCancelContract => 'Отменить договор';
+
+  @override
+  String realtyCancelContractTitle(String number) {
+    return 'Отменить договор $number?';
+  }
+
+  @override
+  String get realtyGotIt => 'Отметить как полученный';
+
+  @override
+  String get realtyNotGot => 'Он не был получен';
+
+  @override
+  String get realtyPaidToThem => 'Отметить как выплаченную';
+
+  @override
+  String get realtyNotPaid => 'Она не была выплачена';
+
+  @override
+  String get realtyLeaveTitle => 'Выйти без сохранения?';
+
+  @override
+  String get realtyLeave => 'Выйти';
+
+  @override
+  String get contractTitle => 'Договор с Yallapp';
+
+  @override
+  String get contractCard => 'Прочитайте договор и примите его';
+
+  @override
+  String get contractOverdue => 'Неделя истекла';
+
+  @override
+  String get contractWeekText =>
+      'Неделю всё работает как обычно. Затем приложение откроется после принятия договора.';
+
+  @override
+  String get contractBlockedText =>
+      'Примите договор, чтобы пользоваться приложением дальше. Ваше собственное приложение и клиенты не затронуты.';
+
+  @override
+  String get contractLater => 'Позже';
+
+  @override
+  String get contractAgree => 'Принять и подписать';
+
+  @override
+  String get contractNone => 'Договора пока нет';
+
+  @override
+  String get contractSigned => 'Подписанные';
+
+  @override
+  String get contractOpenCopy => 'Открыть подписанный экземпляр';
+
+  @override
+  String contractCodeText(String email) {
+    return 'Чтобы подтвердить, что это вы, на $email придёт код из 6 цифр.';
+  }
+
+  @override
+  String get contractSendCode => 'Отправить код';
+
+  @override
+  String get contractCode => 'Код';
+
+  @override
+  String get contractCodeAgain => 'Отправить новый код';
+
+  @override
+  String get contractConfirm => 'Подтвердить';
+
+  @override
+  String get contractName => 'Ваше полное имя';
+
+  @override
+  String get contractRole => 'Ваша должность';
+
+  @override
+  String get contractRoleHint => 'Например, владелец или управляющий.';
+
+  @override
+  String get contractSignature => 'Ваша подпись';
+
+  @override
+  String get contractSignHere => 'Распишитесь здесь пальцем.';
+
+  @override
+  String get contractRead => 'Прочитано, с договором соглашаюсь';
+
+  @override
+  String get contractNameMissing => 'Напишите полное имя.';
+
+  @override
+  String get contractRoleMissing => 'Напишите должность.';
+
+  @override
+  String get contractAgreeMissing => 'Отметьте, чтобы согласиться.';
+
+  @override
+  String get contractSignatureMissing => 'Нарисуйте подпись.';
+
+  @override
+  String get contractThanks => 'Подписано. Копия придёт на почту.';
+
+  @override
+  String get tmContracts => 'Договоры';
+
+  @override
+  String get tmContractLate => 'Просрочен';
+
+  @override
+  String get tmContractShown => 'В течение недели';
+
+  @override
+  String get tmContractNotShown => 'Ещё не видел';
+
+  @override
+  String get tmContractNone => 'Без договора';
+
+  @override
+  String get tmContractSigned => 'Принят';
+
+  @override
+  String tmContractSignedOn(String date) {
+    return 'Подписан $date';
+  }
+
+  @override
+  String tmContractUntil(String date) {
+    return 'До $date';
+  }
+
+  @override
+  String get allDetails => 'Все данные';
+
+  @override
+  String get allSettings => 'Все настройки';
+
+  @override
+  String get allSettingsText => 'Все страницы панели — здесь, в приложении.';
+
+  @override
+  String get adminPages => 'Вся админка';
+
+  @override
+  String get adminPagesText =>
+      'Клиенты, деньги, контент и настройки — по вашей роли.';
+
+  @override
+  String get viewOnly => 'Только просмотр';
+
+  @override
+  String get closePage => 'Закрыть страницу';
+
+  @override
+  String get okAction => 'ОК';
+
+  @override
+  String get manageText =>
+      'Добавляйте, меняйте и удаляйте содержимое приложения и его настройки.';
+
+  @override
+  String get manageTitle => 'Управление';
+
+  @override
+  String get manageEmpty => 'Здесь пока нечем управлять.';
+
+  @override
+  String get manageContent => 'В вашем приложении';
+
+  @override
+  String get manageRequests => 'От ваших клиентов';
+
+  @override
+  String get addNew => 'Добавить';
+
+  @override
+  String get changeOrder => 'Изменить порядок';
+
+  @override
+  String get orderDone => 'Готово';
+
+  @override
+  String get moveUp => 'Выше';
+
+  @override
+  String get moveDown => 'Ниже';
+
+  @override
+  String get chooseFromList => 'Выберите из списка, чтобы увидеть здесь.';
+
+  @override
+  String get nothingFound => 'Ничего не найдено';
+
+  @override
+  String get nothingYet => 'Здесь пока пусто';
+
+  @override
+  String get filterAll => 'Все';
+
+  @override
+  String deleteEntryTitle(String name) {
+    return 'Удалить $name?';
+  }
+
+  @override
+  String get deleteEntryText => 'Сразу исчезнет из приложения, вернуть нельзя.';
+
+  @override
+  String get entryDeleted => 'Удалено';
+
+  @override
+  String get webLink => 'Ссылка';
+
+  @override
+  String get openLinkAction => 'Открыть';
+
+  @override
+  String get emailAction => 'Написать письмо';
+
+  @override
+  String get copyValue => 'Скопировать';
+
+  @override
+  String get valueCopied => 'Скопировано';
+
+  @override
+  String photoOf(String n, String total) {
+    return 'Фото $n из $total';
+  }
+
+  @override
+  String get photosStillSending => 'Подождите: фото ещё отправляются.';
+
+  @override
+  String get photoNotSent =>
+      'Одно фото не отправлено. Повторите или уберите его.';
+
+  @override
+  String get checkFields => 'Проверьте поля, отмеченные красным.';
+
+  @override
+  String get leaveFormTitle => 'Выйти без сохранения?';
+
+  @override
+  String get leaveFormText => 'Изменения будут потеряны.';
+
+  @override
+  String get leaveForm => 'Выйти';
+
+  @override
+  String get clearValue => 'Очистить';
+
+  @override
+  String get placeNotRead =>
+      'Здесь нет места. Вставьте числа или полную ссылку Google Карт.';
+
+  @override
+  String get placeHint =>
+      'В приложении карт удерживайте место, скопируйте числа (например, 30.0444, 31.2357) и вставьте сюда.';
+
+  @override
+  String get openMaps => 'Открыть карты';
+
+  @override
+  String get seeOnMap => 'Показать на карте';
+
+  @override
+  String get addRow => 'Добавить ещё';
+
+  @override
+  String get removeRow => 'Убрать';
+
+  @override
+  String get addPhotos => 'Добавить фото';
+
+  @override
+  String get removePhoto => 'Убрать фото';
+
+  @override
+  String get mainPhoto => 'Главное фото';
+
+  @override
+  String get makeMainPhoto => 'Сделать главным фото';
+
+  @override
+  String get moreNotLoaded => 'Остальные сведения не загрузились. Повторить';
+
+  @override
+  String get waybillField => 'Накладная (номер или ссылка)';
+
+  @override
+  String get openWaybill => 'Открыть накладную';
+
+  @override
+  String waybillLine(String waybill) {
+    return 'Накладная: $waybill';
+  }
+
+  @override
+  String get paymentOverdue => 'Не оплачен больше суток';
+
+  @override
+  String refundOutsideText(String method) {
+    return 'Оплачено вне приложения ($method). Верните деньги сами и отметьте это здесь.';
+  }
+
+  @override
+  String refundThrough(String provider) {
+    return 'Вернуть через $provider';
+  }
+
+  @override
+  String refundInPanel(String provider) {
+    return 'Уже возвращено в $provider';
+  }
+
+  @override
+  String get whyOptional => 'Причина (необязательно)';
+
+  @override
+  String get whyCustomerSees => 'Клиент её увидит.';
+
+  @override
+  String get openCourierJob => 'Доставка курьера';
+
+  @override
+  String get shipOnTheWay => 'В пути';
+
+  @override
+  String get shipBackToWaiting => 'Вернуть в ожидание';
+
+  @override
+  String get deliveredByApp => 'Доставляют ваши курьеры';
+
+  @override
+  String get deliveredByPlace => 'Доставляет само заведение';
+
+  @override
+  String get decisionTitle => 'Решение';
+
+  @override
+  String get whoPaysForIt => 'Кто платит';
+
+  @override
+  String get thePlace => 'Заведение';
+
+  @override
+  String get shareWithPlace => 'Показать заведению вашу заметку';
+
+  @override
+  String get openTheOrder => 'Открыть заказ';
+
+  @override
+  String freezesBetween(String from, String back) {
+    return 'Заморозка с $from, снова с $back';
+  }
+
+  @override
+  String memberFrom(String date) {
+    return 'с $date';
+  }
+
+  @override
+  String get schoolAnswer => 'Ваш ответ';
+
+  @override
+  String get reportPeriod => 'Период';
+
+  @override
+  String get refuseNeedsNote => 'Напишите, почему отказываете.';
+
+  @override
+  String get noteNeededRefuse => 'Нужна только при отказе';
+
+  @override
+  String get roleTeacher => 'Учитель';
+
+  @override
   String minutesAgo(int count) {
     return '$count мин назад';
   }
@@ -6629,6 +7671,84 @@ class AppLocalizationsRu extends AppLocalizations {
       many: 'Просмотрено $count раз',
       few: 'Просмотрено $count раза',
       one: 'Просмотрено $count раз',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count клиента ещё не звонили',
+      many: '$count клиентам ещё не звонили',
+      few: '$count клиентам ещё не звонили',
+      one: '$count клиенту ещё не звонили',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyVisits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count показа ждут вашего ответа',
+      many: '$count показов ждут вашего ответа',
+      few: '$count показа ждут вашего ответа',
+      one: '$count показ ждёт вашего ответа',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count клиента: связаться сегодня',
+      many: '$count клиентов: связаться сегодня',
+      few: '$count клиента: связаться сегодня',
+      one: '$count клиент: связаться сегодня',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyWillMake(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Будет создано $count квартиры',
+      many: 'Будет создано $count квартир',
+      few: 'Будет создано $count квартиры',
+      one: 'Будет создана $count квартира',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtySendingPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Загружаются $count фото…',
+      many: 'Загружаются $count фото…',
+      few: 'Загружаются $count фото…',
+      one: 'Загружается $count фото…',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysInAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня',
+      many: '$count дней',
+      few: '$count дня',
+      one: '$count день',
     );
     return '$_temp0';
   }

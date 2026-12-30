@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { LANGS } from "@/i18n/config";
 import { faqAnswer } from "@/lib/marketing-lang";
-import { PLAN_INFO, planSettingOf, plansForSale, plansWith, POUNDS_VIEW, STUDIO_DEFAULT_FEATURES, type PlanFeature, type PlanSetting } from "@/lib/plans";
+import { PLAN_INFO, planSettingOf, plansForSale, plansWith, REALTY_PLAN, POUNDS_VIEW, STUDIO_DEFAULT_FEATURES, type PlanFeature, type PlanSetting } from "@/lib/plans";
 import { StudioPlanCards } from "@/site/pricing-cards";
 import { studioPlanLine } from "@/site/studio-plan-line";
 
@@ -27,7 +27,7 @@ const setting = (id: "studio_1" | "studio_2" | "studio_3", features: PlanFeature
   features: [...BASE, ...features],
 });
 const sale = (one: PlanFeature[], two: PlanFeature[], three: PlanFeature[], tagline = "") =>
-  plansForSale(plansWith({ studio_1: setting("studio_1", one, tagline), studio_2: setting("studio_2", two), studio_3: setting("studio_3", three) }), "studio");
+  plansForSale(plansWith({ studio_1: setting("studio_1", one, tagline), studio_2: setting("studio_2", two), studio_3: setting("studio_3", three) }), "studio").filter((p) => p.id !== REALTY_PLAN);
 const lines = (lang: "en" | "ar" | "tr", plans: ReturnType<typeof sale>) => plans.map((plan, at) => studioPlanLine(lang, plan, plans[at - 1] ?? null));
 
 describe("299.18 a Studio plan's line: the kinds of app it is for", () => {

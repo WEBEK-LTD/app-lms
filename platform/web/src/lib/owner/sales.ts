@@ -1,4 +1,5 @@
-import { morningBriefJson } from "./prime-jobs";
+import { morningBriefJson, realtyBriefJson } from "./prime-jobs";
+import { getRealtyStore } from "../realty/store/get";
 import { moneyLang } from "./money-lang";
 import { deliverToJson, orderAmountsJson, orderCustomerJson, orderExtras, orderLinesJson, ownerDeliveryJson, type OrderExtras } from "./order-details";
 import { inAppFigures } from "../analytics/sales";
@@ -37,6 +38,7 @@ import { orderRefundOptions, readRefundForm, refundOrder, type RefundDeps } from
 import type { AccountState } from "../license/status";
 import { appStateOf, requireActive } from "./account";
 import { bodyObject, intParam, invalid, iso, notAllowed, notAvailable, notFound, OwnerError, pageJson, paging, type OwnerContext, type OwnerResult } from "./http";
+import { realtyWaits } from "./realty-desk";
 import { allowedAreas, APP_AREA_PERMISSION, teamCan } from "../team/permissions";
 import { currentPlanId } from "../billing/plan-change";
 import { isPlan, planFamily } from "../plans";
@@ -199,7 +201,7 @@ export async function today(ctx: OwnerContext, params: Record<string, string>): 
   const compare = areas.prime
     ? {
         compare: await todayCompare(ctx, sold, day),
-        morning_brief: await morningBriefJson(sold, day.zone, day.date, ctx.t),
+        morning_brief: areas.realty ? await realtyBriefJson(ctx.deps.realty ?? (await getRealtyStore()), app.id, day.zone, day.date, ctx.t) : await morningBriefJson(sold, day.zone, day.date, ctx.t),
         // 132 The person's sales goal and how far it is.
         goal: await todayGoalJson(ctx, app, sold, goal, day.zone),
       }
@@ -254,6 +256,13 @@ async function engineToday(
     await sold("market", "market_orders");
     const waiting = (await store.listMarketComplaints({ appId: app.id, statuses: ["open", "in_review"], limit: 0, offset: 0 })).total;
     need("complaints_waiting", waiting, ctx.t("owner.needs.complaints", { count: waiting }));
+  }
+  if (areas.realty) {
+    const waits = await realtyWaits(ctx, app);
+    out.counts.realty_clients = waits.today;
+    need("realty_late", waits.late, ctx.t("owner.needs.realtyLate", { count: waits.late }));
+    need("realty_visits", waits.visits, ctx.t("owner.needs.realtyVisits", { count: waits.visits }));
+    need("realty_due", waits.due, ctx.t("owner.needs.realtyDue", { count: waits.due }));
   }
   if (areas.school) {
     const [excuses, reports, leave] = await Promise.all([
@@ -311,7 +320,8 @@ function orderJson(ctx: OwnerContext, order: CatalogOrder, extras: OrderExtras, 
     // 175 What Cancel order offers to refund (the owner chooses: refund or not); null when nothing paid is left.
     cancel_refund: cancelRefundJson(order),
     // 96.2 To pay by bank transfer or the owner's own method: waiting (status pending) until marked paid.
-    pay_outside: order.manualPayment
+    // 315 Not once it is paid: the phone says it waits.
+    pay_outside: awaitingManualPayment(order) && order.manualPayment
       ? { method: order.manualPayment.method, name: order.manualPayment.method === "bank_transfer" ? ctx.k("Bank transfer") : order.manualPayment.name, due_at: order.manualPayment.dueAt }
       : null,
   };
@@ -423,7 +433,9 @@ export async function printOneOrder(ctx: OwnerContext, params: Record<string, st
   const { app, order } = await ownOrder(ctx, params);
   const [extras, found] = await Promise.all([orderExtras(ctx.deps.store, app.id, [order], ctx.lang), lineProducts(ctx.deps.store, app.id, [order], ctx.lang)]);
   const pictures = order.lines.map((l) => l.imageAssetId ?? (l.bundle ? null : (found.products.get(l.productId)?.imageAssetIds[0] ?? null)));
-  return printOrder(ctx, app, orderJson(ctx, order, extras, found), pictures);
+  // The sheet says how a paid one was paid too.
+  const outside = order.manualPayment ? { name: order.manualPayment.method === "bank_transfer" ? ctx.k("Bank transfer") : order.manualPayment.name } : null;
+  return printOrder(ctx, app, { ...orderJson(ctx, order, extras, found), pay_outside: outside }, pictures);
 }
 
 /** 306 The gift cards a shop prints, for its own orders and its website's. */

@@ -60,7 +60,11 @@ final schoolModule = AppModule(
     BuiltInScreen.showroomRent ||
     BuiltInScreen.showroomSell ||
     BuiltInScreen.showroomSaved ||
-    BuiltInScreen.myShowroom => null,
+    BuiltInScreen.myShowroom ||
+    BuiltInScreen.realtyHome ||
+    BuiltInScreen.realtySearch ||
+    BuiltInScreen.realtySaved ||
+    BuiltInScreen.myRealty => null,
     BuiltInScreen.account => Paths.account,
     BuiltInScreen.settings => Paths.settings,
     BuiltInScreen.notifications => Paths.notifications,

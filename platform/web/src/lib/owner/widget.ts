@@ -68,8 +68,6 @@ const LISTED: CatalogOrderStatus[] = ["processing", "completed", "cancelled", "r
 const FOOD_LISTED = FOOD_ORDER_STATUSES.filter((s) => s !== "awaiting_payment");
 const MARKET_LISTED = MARKET_ORDER_STATUSES.filter((s) => s !== "awaiting_payment");
 const SHIPMENT_LISTED = SHIPMENT_STATUSES.filter((s) => s !== "awaiting_payment");
-/** Shipments read for `recent`: a food company's courier jobs are left out (their food orders are there). */
-const SHIPMENT_READ = WIDGET_RECENT * 3;
 
 export async function widgetToken(ctx: OwnerContext): Promise<OwnerResult> {
   const { token, expiresAt } = createWidgetToken(ctx.device.id, widgetKey(ctx.deps.signingSecret), ctx.deps.now);
@@ -86,7 +84,7 @@ function widgetApps(ctx: OwnerContext) {
 }
 
 export async function widgetBody(deps: OwnerDeps, req: OwnerRequest): Promise<OwnerResult> {
-  const ctx = await authenticateRequest(deps, req, true);
+  const ctx = await authenticateRequest(deps, req, "widget");
   // Amounts as the person reads them (Latin digits in every language).
   return inMoneyLang(ctx.lang, () => widgetFor(ctx, deps, req));
 }
@@ -97,7 +95,8 @@ type Money = { amount_cents: number; currency: string; formatted: string };
 const siteCents = (order: Pick<SiteOrder, "totalMinor" | "refundedMinor" | "currency">) =>
   minorToCents(Math.max(0, order.totalMinor - order.refundedMinor), currencyDecimals(order.currency));
 
-async function widgetFor(ctx: OwnerContext, deps: OwnerDeps, req: OwnerRequest): Promise<OwnerResult> {
+/** The figures; `recentMax`: 315 the watch lists more of the latest orders. */
+export async function widgetFor(ctx: OwnerContext, deps: OwnerDeps, req: OwnerRequest, recentMax = WIDGET_RECENT): Promise<OwnerResult> {
   const apps = widgetApps(ctx);
   const wanted = req.query.get("app_id");
   const app = apps.find((a) => a.id === wanted) ?? apps[0];
@@ -122,7 +121,7 @@ async function widgetFor(ctx: OwnerContext, deps: OwnerDeps, req: OwnerRequest):
     ? await Promise.all([
         store.listSiteOrders({ appId: app.id, groups: SITE_SOLD, placedFrom: weekStart, placedBefore: end, offset: 0, limit: SITE_READ_MAX }),
         store.listSiteOrders({ appId: app.id, groups: ["processing"], offset: 0, limit: 1 }),
-        store.listSiteOrders({ appId: app.id, groups: ["processing", "completed", "cancelled", "refunded"], offset: 0, limit: WIDGET_RECENT }),
+        store.listSiteOrders({ appId: app.id, groups: ["processing", "completed", "cancelled", "refunded"], offset: 0, limit: recentMax }),
       ])
     : [null, null, null];
   const siteToday = (siteWeek?.items ?? []).filter((o) => o.placedAt.getTime() >= dayStart.getTime());
@@ -164,7 +163,7 @@ async function widgetFor(ctx: OwnerContext, deps: OwnerDeps, req: OwnerRequest):
         website: site ? { orders: siteToday.length, waiting: siteWaiting?.total ?? 0 } : null,
         other_currencies: otherCurrencies,
         converted: rates && (convertedToday || convertedWeek) ? { sales: convertedToday, week: convertedWeek, attribution: RATES_ATTRIBUTION.text, rates_date: rates.date } : null,
-        recent: await recentOrders(ctx, app, areas, siteRecent?.items ?? []),
+        recent: await recentOrders(ctx, app, areas, siteRecent?.items ?? [], recentMax),
         week: weekJson(day.date, zone, currency, own, siteWeek?.items ?? [], inShop, convertedWeek),
       },
       updated_at: deps.now.toISOString(),
@@ -205,14 +204,15 @@ interface RecentRow {
  * 275.8 with the Studio's (food, a marketplace's, shipments, rides) for those
  * who see them, newest first.
  */
-async function recentOrders(ctx: OwnerContext, app: App, areas: Areas, siteOrders: SiteOrder[]): Promise<RecentRow[]> {
+async function recentOrders(ctx: OwnerContext, app: App, areas: Areas, siteOrders: SiteOrder[], max: number): Promise<RecentRow[]> {
   const { store } = ctx.deps;
-  const newest = { order: "newest" as const, offset: 0, limit: WIDGET_RECENT };
+  const newest = { order: "newest" as const, offset: 0, limit: max };
   const [own, food, market, shipments, rides] = await Promise.all([
-    areas.orders ? store.listCatalogOrders({ appId: app.id, statuses: LISTED, awaitingManual: true, offset: 0, limit: WIDGET_RECENT }) : null,
+    areas.orders ? store.listCatalogOrders({ appId: app.id, statuses: LISTED, awaitingManual: true, offset: 0, limit: max }) : null,
     areas.foodOrders ? store.listFoodOrders({ appId: app.id, statuses: [...FOOD_LISTED], ...newest }) : null,
     areas.market ? store.listMarketOrders({ appId: app.id, statuses: [...MARKET_LISTED], ...newest }) : null,
-    areas.shipments ? store.listShipments({ appId: app.id, statuses: [...SHIPMENT_LISTED], ...newest, limit: SHIPMENT_READ }) : null,
+    // A food company's courier jobs are left out below (their food orders are there).
+    areas.shipments ? store.listShipments({ appId: app.id, statuses: [...SHIPMENT_LISTED], ...newest, limit: max * 3 }) : null,
     areas.rides ? store.listRides({ appId: app.id, ...newest }) : null,
   ]);
   const rows: RecentRow[] = [
@@ -223,7 +223,7 @@ async function recentOrders(ctx: OwnerContext, app: App, areas: Areas, siteOrder
     ...(shipments?.items ?? []).filter((s) => !s.foodOrderId).map((s) => shipmentRow(ctx, s)),
     ...(rides?.items ?? []).map((r) => rideRow(ctx, r)),
   ];
-  return rows.sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id).slice(0, WIDGET_RECENT);
+  return rows.sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id).slice(0, max);
 }
 
 /** The currency most of these are in (ties: alphabetical), or null with none. */

@@ -10,6 +10,7 @@ import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/paged_list.dart';
 import '../../core/widgets/states.dart';
@@ -451,7 +452,7 @@ class _ThreadRow extends ConsumerWidget {
         ),
     ];
     final row = InkWell(
-      onTap: () => context.push(TeamPaths.thread(t.id)),
+      onTap: () => openDetail(context, TeamPaths.thread(t.id)),
       child: Container(
         padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 16, 12),
         decoration: BoxDecoration(

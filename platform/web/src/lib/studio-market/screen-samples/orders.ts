@@ -108,6 +108,32 @@ export const SHOWROOM: Samples = {
   ],
 };
 
+export const REALTY: Samples = {
+  my_realty: ({ w, t, date }) => [
+    { kind: "title", text: t("Rawda Tower, home 701", "برج الروضة، وحدة 701", "Ravza Kule, 701 numara"), end: w("realtyContract", { number: "C-0007" }) },
+    { kind: "bar", value: 0.35 },
+    { kind: "stats", items: [{ value: "SAR 696,000", label: w("realtyPaid") }, { value: "SAR 1,293,000", label: w("realtyLeft") }] },
+    { kind: "text", text: w("realtyNextPayment", { amount: "SAR 58,000", date: date(12) }), icon: "event" },
+    { kind: "title", text: w("realtyVisits") },
+    { kind: "card", title: t("Waha Villas, villa 3", "فلل الواحة، فيلا 3", "Vaha Villaları, 3 numara"), sub: date(3), label: [w("realtyVisitConfirmed"), "good"], facts: [["schedule", "11:00"]] },
+  ],
+
+  realty_contract: ({ w, t, date }) => [
+    { kind: "heading", text: t("Rawda Tower, home 701", "برج الروضة، وحدة 701", "Ravza Kule, 701 numara"), sub: w("realtyContract", { number: "C-0007" }) },
+    {
+      kind: "rows",
+      rows: [
+        { icon: "check_circle", title: w("realtyDown"), sub: date(-90), end: "SAR 198,900" },
+        { icon: "check_circle", title: w("realtyInstalmentN", { n: "1" }), sub: date(-1), end: "SAR 55,900" },
+        { icon: "schedule", title: w("realtyInstalmentN", { n: "2" }), sub: date(90), end: "SAR 55,900" },
+      ],
+    },
+    { kind: "title", text: w("realtyTerms") },
+    { kind: "text", text: t("The buyer receives the home on the handover date above.", "يستلم المشتري الوحدة في موعد التسليم المذكور أعلاه.", "Alıcı evi yukarıdaki teslim tarihinde alır.") },
+    { kind: "buttons", items: [{ text: w("realtySign") }] },
+  ],
+};
+
 export const RIDES: Samples = {
   ride_follow: (say) => {
     const { w, t } = say;

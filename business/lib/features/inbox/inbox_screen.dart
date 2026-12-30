@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/api/models.dart';
 import '../../core/providers.dart';
@@ -8,6 +7,7 @@ import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/paged_list.dart';
 import '../../core/widgets/states.dart';
@@ -267,7 +267,7 @@ class _QuestionTile extends StatelessWidget {
     final q = question;
     return Panel(
       onTap: () async {
-        await context.push(Paths.question(q.id));
+        await openDetail(context, Paths.question(q.id));
         onReturn();
       },
       child: Column(
@@ -327,7 +327,7 @@ class _InquiryTile extends StatelessWidget {
     final unread = inquiry.unread > 0;
     return Panel(
       onTap: () async {
-        await context.push(Paths.inquiry(inquiry.id));
+        await openDetail(context, Paths.inquiry(inquiry.id));
         onReturn();
       },
       child: Row(

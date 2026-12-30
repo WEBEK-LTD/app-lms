@@ -1,5 +1,5 @@
 import { countryName } from "../account/country";
-import { KINDS, kindOf, publicKindName } from "../app/kinds";
+import { PUBLIC_KINDS, kindOf, publicKindName } from "../app/kinds";
 import type { DataStore } from "../data/store";
 import type { PublishingStore } from "../data/types";
 import { demoClientId } from "../demo/apps";
@@ -61,7 +61,7 @@ const STORE_OF: Record<PublishingStore, AppStore> = { android: "google_play", io
 /** The true counts the facts state, from the code: every kind of app the picker offers, every store Yallapp publishes to. */
 export function liveFacts(): Extract<LiveEvent, { kind: "fact" }>[] {
   return [
-    { kind: "fact", fact: "kinds", count: KINDS.length, at: null },
+    { kind: "fact", fact: "kinds", count: PUBLIC_KINDS.length, at: null },
     { kind: "fact", fact: "stores", count: APP_STORES.length, at: null },
   ];
 }

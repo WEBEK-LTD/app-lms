@@ -1,4 +1,5 @@
 import { randomInt } from "node:crypto";
+import type { NewRequest } from "../../owner/requests-push";
 import { paymentsSetUp } from "../../catalog/settings";
 import type { DataStore } from "../../data/store";
 import type { App, HostedUser, MediaFile, ShowroomSettings, ShowroomVehicle } from "../../data/types";
@@ -27,6 +28,8 @@ export interface ShowroomConnectorDeps {
   signingSecret?: string;
   /** Photos of cars offered to the showroom, into the app's Media library. */
   uploads?: { storage: MediaStorage; chunkBytes: number; limitBytes: () => Promise<number | null> };
+  /** 315 Told of what a customer sent (a push to the business); failures don't fail the request. */
+  onRequest?: (request: NewRequest) => Promise<void>;
 }
 
 /** Rentals, test drives, cars offered and inquiries a person may send, as the other hosted write routes. */
@@ -360,6 +363,7 @@ export class ShowroomConnector implements Connector {
       slotCheck({ startsAt: ask.startsAt, minutes }),
     );
     if (!made.ok) return error(409, "slot_taken", "Someone took that time a moment ago. Please choose another.");
+    await this.deps.onRequest?.({ testDrive: made.testDrive }).catch(() => undefined);
     return { status: 201, body: testDriveJson(made.testDrive, settings, this.deps.assetUrl, request.now) };
   }
 
@@ -423,6 +427,7 @@ export class ShowroomConnector implements Connector {
       createdAt: request.now,
       updatedAt: request.now,
     });
+    await this.deps.onRequest?.({ carOffered: made }).catch(() => undefined);
     return { status: 201, body: sellJson(made, this.photoUrl) };
   }
 
@@ -507,6 +512,7 @@ export class ShowroomConnector implements Connector {
       createdAt: request.now,
       updatedAt: request.now,
     });
+    await this.deps.onRequest?.({ showroomInquiry: made }).catch(() => undefined);
     return { status: 201, body: inquiryJson(made, this.deps.assetUrl) };
   }
 

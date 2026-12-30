@@ -4,21 +4,29 @@ import 'dart:typed_data';
 import '../widgets/digits.dart';
 import 'api_exception.dart';
 import '../services/live_activity.dart';
+import 'content_models.dart';
+import 'contract_models.dart';
 import 'fake_gift_cards.dart';
 import 'models.dart';
+import 'realty_models.dart';
 import 'shop_models.dart';
 import 'owner_api.dart';
 import 'fake_staff_api.dart';
 import 'staff_models.dart';
+import 'web_page_models.dart';
 
 part 'fake_boutiques_api.dart';
+part 'fake_content_api.dart';
+part 'fake_realty_api.dart';
 part 'fake_studio_api.dart';
 
 /// 59 The Owner API in memory: sample apps of every kind, with the rules the
 /// contract describes (features per app, next statuses, check-in outcomes,
 /// limits). The widget tests drive it, and `--dart-define=YB_DEMO=true` runs
 /// the app on it.
-class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
+class FakeOwnerApi
+    with _FakeStudio, _FakeBoutiques, _FakeContent, _FakeRealty
+    implements OwnerApi {
   FakeOwnerApi({DateTime? now, this.latency = Duration.zero})
     : now = now ?? DateTime.now() {
     _seed();
@@ -43,6 +51,7 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
   /// (each code once).
   String? twoStepCode;
   final _usedCodes = <String>{};
+  @override
   String? language;
 
   /// 132 Whether the fake's payments go back through their provider (else
@@ -138,11 +147,22 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
   static const marketId = _FakeStudio.marketId;
   static const deliveryId = _FakeStudio.deliveryId;
   static const ridesId = _FakeStudio.ridesId;
+
+  /// 310 A real estate office: beside the demo's apps while its type is
+  /// being built ([realtyApp]).
+  static const realtyId = _FakeRealty.realtyId;
+  static const realtyApp = _FakeRealty.realtyApp;
   static const schoolId = _FakeStudio.schoolId;
   // 132 A Studio store with the gift checkout.
   static const flowersId = _FakeStudio.flowersId;
   // 289 A clothes store with boutiques selling in it.
   static const maaradId = _FakeBoutiques.maaradId;
+  // 315 A car showroom and a travel company (addContentApps).
+  static const showroomId = _FakeContent.showroomId;
+  static const travelId = _FakeContent.travelId;
+
+  /// 315 The apps whose entries the server describes whole.
+  void addContentApps() => apps = [...apps, _showroom(), _travel()];
 
   @override
   List<AppSummary> get _appsForVip => apps;
@@ -1226,6 +1246,14 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
 
   String? _businessId;
 
+  /// 315 Every app says it answers what it holds (`features.content`).
+  bool everyContent = false;
+
+  void turnContentOn() {
+    everyContent = true;
+    joinAs(TeamRole.owner);
+  }
+
   /// Makes the signed-in person a Manager or Staff with [areas]: the apps say
   /// so (`access`) and lose what the role doesn't allow, as the server does.
   void joinAs(TeamRole role, {List<String> areas = const []}) {
@@ -1274,9 +1302,11 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
             rides: a.features.rides && has('orders'),
             market: a.features.market && has('orders'),
             school: a.features.school && settings,
+            realty: a.features.realty && has('messages'),
             prime: a.features.prime && has('analytics'),
             vip: a.features.vip,
             siteOrders: a.features.siteOrders && has('orders'),
+            content: (a.features.content || everyContent) && has('catalog'),
           ),
           access: AppAccess(
             role: role,
@@ -1638,6 +1668,7 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
     // 125 A Studio app counts its engine.
     final studio = _studioToday(app);
     if (studio != null) return studio;
+    if (app.features.realty) return _realtyToday();
     final f = app.features;
     final orders = _orders[appId] ?? const [];
     final processing = orders.where((o) => o.status == 'processing').length;
@@ -2198,6 +2229,12 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
     return 'yw1.demo-device.0.demo';
   }
 
+  @override
+  Future<String?> watchToken() async {
+    await _call('watchToken');
+    return 'yh1.demo-device.0.demo';
+  }
+
   /// 214 The Live Activity tokens the phone sent.
   LiveTokens? liveTokens;
 
@@ -2258,7 +2295,8 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
     }
     final number = shipment.trackingNumber?.trim() ?? '';
     final url = shipment.trackingUrl?.trim() ?? '';
-    if (number.isEmpty && url.isEmpty) {
+    final waybill = shipment.waybill?.trim() ?? '';
+    if (number.isEmpty && url.isEmpty && waybill.isEmpty) {
       throw const ApiException(
         code: 'invalid_shipment',
         message: 'Enter the tracking link, the tracking number or the waybill.',
@@ -2274,6 +2312,7 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
         carrier: shipment.carrier,
         trackingNumber: number.isEmpty ? null : number,
         trackingUrl: url.isEmpty ? null : url,
+        waybill: waybill.isEmpty ? null : waybill,
         shippedAt: DateTime.now(),
       ),
     );

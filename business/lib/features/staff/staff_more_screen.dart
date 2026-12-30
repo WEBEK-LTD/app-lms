@@ -69,6 +69,16 @@ class StaffMoreScreen extends ConsumerWidget {
                 subtitle: l10n.tmMyAppText,
               ),
           ]),
+          // 315 Every page of the admin, inside the app, as the role allows.
+          const SizedBox(height: 12),
+          group([
+            tile(
+              AppIcons.chatSettings,
+              l10n.adminPages,
+              () => context.push(TeamPaths.pages),
+              subtitle: l10n.adminPagesText,
+            ),
+          ]),
           SectionTitle(l10n.tmMail),
           group([
             tile(

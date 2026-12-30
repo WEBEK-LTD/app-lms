@@ -23,7 +23,7 @@ describe.skipIf(!url)("254 automatic contracts on MySQL", () => {
   }
 
   function contract(clientId: string): Contract {
-    return { id: newId(), number: `YC-${newId().slice(0, 6).toUpperCase()}`, clientId, companyName: "Acme", recipientEmail: "o@acme.test", lang: "en", templateId: null, status: "draft", currentVersion: 1, createdBy: "system", createdAt: at, updatedAt: at, cancelledAt: null, accountDeletedAt: null, autoClientId: clientId, note: "A note" };
+    return { id: newId(), number: `YC-${newId().slice(0, 6).toUpperCase()}`, clientId, companyName: "Acme", recipientEmail: "o@acme.test", lang: "en", templateId: null, status: "draft", currentVersion: 1, createdBy: "system", createdAt: at, updatedAt: at, cancelledAt: null, accountDeletedAt: null, appShownAt: null, autoClientId: clientId, note: "A note" };
   }
 
   function version(contractId: string): ContractVersion {
@@ -40,6 +40,11 @@ describe.skipIf(!url)("254 automatic contracts on MySQL", () => {
     expect((await store.getContractVersion(v.id))?.servicesKey).toBe("k".repeat(64));
     expect((await store.listContracts({ clientId: client.id, auto: true })).map((x) => x.id)).toEqual([c.id]);
     expect(await store.listContracts({ clientId: client.id, auto: false })).toEqual([]);
+    // 315 The first time the app showed it, and gone with the signature.
+    await store.updateContract(c.id, { appShownAt: at });
+    expect((await store.getContract(c.id))?.appShownAt).toEqual(at);
+    await store.updateContract(c.id, { appShownAt: null });
+    expect((await store.getContract(c.id))?.appShownAt).toBeNull();
     await store.updateContract(c.id, { note: null });
     expect((await store.getContract(c.id))?.note).toBeNull();
   });

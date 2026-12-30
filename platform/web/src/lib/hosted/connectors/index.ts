@@ -1,4 +1,5 @@
 import { decrypt, encrypt } from "../../crypto/encryption";
+import type { NewRequest } from "../../owner/requests-push";
 import type { DataStore } from "../../data/store";
 import type { App, ConnectorConfig } from "../../data/types";
 import type { BookingAppointment } from "../../data/types";
@@ -12,6 +13,7 @@ import { DeliveryConnector } from "./delivery";
 import { FoodConnector } from "./food";
 import { TaxiConnector } from "./taxi";
 import { TravelConnector } from "./travel";
+import { RealtyConnector, type RealtyConnectorDeps } from "./realty";
 import { ShowroomConnector } from "./showroom";
 import { serviceAccountOf } from "../notify";
 import { ListingsConnector, type ListingsDeps } from "./listings";
@@ -72,6 +74,8 @@ export function connectorFor(
     platformUrl: string;
     onBooked?: (appointment: BookingAppointment) => Promise<void>;
     onInquiry?: ListingsDeps["onInquiry"];
+    /** 315 What a customer sent: a test drive, a trip, a place in a class (pushes to the business's phones). */
+    onRequest?: (request: NewRequest) => Promise<void>;
     /** 63 A course question or review (pushes to the business's phones). */
     onQuestion?: CoursesDeps["onQuestion"];
     onReview?: CoursesDeps["onReview"];
@@ -96,6 +100,8 @@ export function connectorFor(
     travel?: boolean;
     /** 260 Car showrooms are in the app's plan. */
     showroom?: boolean;
+    /** 310 A real estate company's store, settings and team (lib/realty/hosted.ts); left out, its app has no content here. */
+    realty?: Pick<RealtyConnectorDeps, "realty" | "settings" | "people" | "onNews" | "on">;
     /** 289 A store's boutiques are in the app's plan (lib/market/plan.ts `boutiquesOn`). */
     boutiques?: boolean;
     /** 91.3 A customer asked to return an order. */
@@ -155,6 +161,8 @@ function sourceConnector(app: App, key: Buffer, deps: Parameters<typeof connecto
   if (app.connector?.kind === "travel") return new TravelConnector({ ...deps, app });
   // 260 A car showroom: its cars for sale and for rent, rentals, test drives, cars offered and inquiries.
   if (app.connector?.kind === "showroom") return new ShowroomConnector({ ...deps, app });
+  // 310 A real estate company: its projects and properties, visits, questions and contracts.
+  if (app.connector?.kind === "realty") return deps.realty ? new RealtyConnector({ store: deps.store, app, assetUrl: deps.assetUrl, ...deps.realty }) : null;
   if (app.connector?.kind === "platform") return platformConnector(app, key, deps, fetcher);
   if (app.connector?.kind === "shopify") {
     const token = shopifyToken(app, key);

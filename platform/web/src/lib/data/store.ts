@@ -2351,7 +2351,7 @@ export interface DataStore {
   /** Newest change first; at most `limit` (default 500). */
   listContracts(filter: ContractFilter): Promise<Contract[]>;
   /** The contract's state as the lists show it. */
-  updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note">>): Promise<void>;
+  updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note" | "appShownAt">>): Promise<void>;
   /** Oldest first. */
   listContractVersions(contractId: string): Promise<ContractVersion[]>;
   getContractVersion(id: string): Promise<ContractVersion | null>;

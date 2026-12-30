@@ -8,6 +8,7 @@ import type { MediaStorage } from "../media/storage";
 import type { ProviderUrls } from "../payments/provider";
 import type { ChatDeps } from "../chat/service";
 import type { sendPush } from "../hosted/push";
+import type { RealtyStore } from "../realty/store";
 import type { RefundDeps } from "../refunds/service";
 import type { WooSiteDeps } from "../selling/woo-paid-orders";
 import type { TeamAccess, TeamPermission } from "../team/permissions";
@@ -49,8 +50,12 @@ export interface OwnerDeps {
   refreshSites?: (appIds: string[]) => void;
   /** 272.8 How the WordPress sites are reached (tests: a fake fetch, or LICENSE_REFRESH_TEST_URL's site). */
   site?: WooSiteDeps["site"];
+  /** 315 The contracts' own emails (lib/contracts/service.ts), with their attachments. */
+  contractMail?: import("../contracts/service").Mail;
   /** 301 Yallapp's own team in Yallapp Business (lib/staff); without it the team is sent to the website. */
   staff?: StaffStore;
+  /** 310 The real estate company's store (tests: their own); without it, the process's. */
+  realty?: RealtyStore;
   /** 306 The shop's pictures as a printed page draws them (lib/owner/print-pictures.ts); none in tests. */
   printPictures?: PictureService;
   /** 301 Runs after the answer went out (Next's `after`); without it, before. */

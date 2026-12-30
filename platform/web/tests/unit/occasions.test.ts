@@ -28,7 +28,7 @@ describe("124 occasions", () => {
     const c = occasionCoupon(bf);
     expect(c).toMatchObject({ code: "BLACKFRIDAY50", discount: { kind: "percent", percent: 50 }, plans: null, periods: null, maxPerClient: 1, maxRedemptions: null, firstPaymentOnly: false, active: true });
     expect(c.validFrom).toEqual(occasionWindow(bf).start);
-    expect(occasionCoupon({ ...bf, plans: "studio" }).plans).toEqual(["studio_1", "studio_2", "studio_3", "studio_4", "studio_5", "studio_6", "studio_7", "studio_8"]);
+    expect(occasionCoupon({ ...bf, plans: "studio" }).plans).toEqual(["studio_1", "studio_2", "studio_3", "studio_4", "studio_5", "studio_6", "studio_7", "studio_8", "studio_9"]);
     expect(occasionCoversPlan({ plans: "regular" }, "growth")).toBe(true);
     expect(occasionCoversPlan({ plans: "regular" }, "studio_1")).toBe(false);
   });

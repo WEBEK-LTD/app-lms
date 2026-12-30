@@ -7,19 +7,13 @@ import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/widgets/l10n.dart';
-import '../../core/theme/theme.dart';
+import 'tabs_shell.dart';
 
-class NavTab {
-  const NavTab(this.path, this.icon, this.label);
-
-  final String path;
-  final IconData icon;
-  final String label;
-}
+export 'tabs_shell.dart' show NavTab;
 
 /// 59 The app's main tool, the second tab: what its owner does most. 125 A
-/// Studio app's engine first: food orders, the marketplace, rides, a
-/// school, then shipments.
+/// Studio app's engine first: food orders, the marketplace, rides, 310 an
+/// office's clients, a school, then shipments.
 NavTab? workTab(BuildContext context, AppSummary app) {
   final l10n = context.l10n;
   final f = app.features;
@@ -28,6 +22,9 @@ NavTab? workTab(BuildContext context, AppSummary app) {
   }
   if (f.market) return NavTab(Paths.market, AppIcons.store, l10n.marketTab);
   if (f.rides) return NavTab(Paths.rides, AppIcons.rides, l10n.ridesTitle);
+  if (f.realty) {
+    return NavTab(Paths.realty, AppIcons.users, l10n.realtyClients);
+  }
   if (f.school) return NavTab(Paths.school, AppIcons.school, l10n.schoolTitle);
   if (f.shipments) {
     return NavTab(Paths.shipments, AppIcons.shipments, l10n.shipmentsTitle);
@@ -77,24 +74,38 @@ List<NavTab> tabsFor(BuildContext context, AppSummary app) {
   final second = [
     if ((f.foodOrders || f.market) && f.shipments)
       NavTab(Paths.shipments, AppIcons.shipments, l10n.shipmentsTitle),
+    // 310 An office's projects, contracts and reports beside its clients.
+    if (f.realty)
+      NavTab(Paths.realtyOffice, AppIcons.listings, l10n.realtyOffice),
     if (f.school && f.notifications)
       NavTab(Paths.notifyTab, AppIcons.notify, l10n.actionNotify),
   ];
   final tabs = [
     NavTab(Paths.today, AppIcons.today, l10n.today),
     ?work,
+    // 315 Everything the app holds: a tab where there is room, else in More.
+    if (f.content && work == null) manageTab(context),
     ...second,
+    if (f.content && work != null) manageTab(context),
     // 77 The app's chat.
     if (f.chat && !f.school) NavTab(Paths.chat, AppIcons.chat, l10n.chat),
     // 63 Also course questions and reviews.
     if (f.inbox) NavTab(Paths.inbox, AppIcons.inbox, l10n.inbox),
     if (f.analytics) NavTab(Paths.stats, AppIcons.stats, l10n.stats),
   ];
+  final more = NavTab(Paths.more, AppIcons.more, l10n.more);
+  // 315 A side bar has room for all of them.
+  if (sideTabs(context)) return [...tabs, more];
   // 77 Five at most with More: Stats goes to More first, then the Inbox.
   if (tabs.length > 4) tabs.removeWhere((t) => t.path == Paths.stats);
   if (tabs.length > 4) tabs.removeWhere((t) => t.path == Paths.inbox);
-  return [...tabs, NavTab(Paths.more, AppIcons.more, l10n.more)];
+  if (tabs.length > 4) tabs.removeWhere((t) => t.path == Paths.manage);
+  return [...tabs, more];
 }
+
+/// 315 Everything the app holds, with adding and changing it.
+NavTab manageTab(BuildContext context) =>
+    NavTab(Paths.manage, AppIcons.manage, context.l10n.manageTitle);
 
 /// The bottom navigation: Today, the app's main tool, Chat, Inbox, Stats,
 /// More, each shown only when the app has it (Stats in More when there
@@ -115,36 +126,11 @@ class HomeShell extends ConsumerWidget {
     );
     // A tool opened from More keeps More lit.
     if (index < 0) index = tabs.length - 1;
-    return Scaffold(
-      body: child,
-      bottomNavigationBar: _navEdge(
-        context,
-        NavigationBar(
-          selectedIndex: index,
-          onDestinationSelected: (i) => context.go(tabs[i].path),
-          destinations: [
-            for (final tab in tabs)
-              NavigationDestination(
-                icon: Icon(tab.icon),
-                selectedIcon: Icon(tab.icon, fill: 1),
-                label: tab.label,
-              ),
-          ],
-        ),
-      ),
+    return TabsShell(
+      tabs: tabs,
+      index: index,
+      onSelected: context.go,
+      child: child,
     );
   }
-}
-
-/// 215 The Pharaonic theme: a metallic gold hairline along the nav's top.
-Widget _navEdge(BuildContext context, Widget nav) {
-  final o = context.ornaments;
-  if (o == null) return nav;
-  return DecoratedBox(
-    position: DecorationPosition.foreground,
-    decoration: BoxDecoration(
-      border: Border(top: BorderSide(color: o.metal[1].withValues(alpha: 0.7))),
-    ),
-    child: nav,
-  );
 }

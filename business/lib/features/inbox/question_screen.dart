@@ -6,6 +6,7 @@ import '../../core/providers.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 
@@ -44,6 +45,7 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen> {
           .answerQuestion(ref.read(appIdProvider), widget.questionId, text);
       _answer.clear();
       ref.invalidate(questionProvider(widget.questionId));
+      if (mounted) detailChanged(context);
       if (mounted) showMessage(context, context.l10n.answerSent);
     } on Object catch (e) {
       if (mounted) showError(context, e);
@@ -64,6 +66,7 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen> {
         await api.setAnswerHidden(appId, widget.questionId, answerId, hidden);
       }
       ref.invalidate(questionProvider(widget.questionId));
+      if (mounted) detailChanged(context);
       if (mounted) {
         showMessage(
           context,

@@ -13,7 +13,7 @@ import { cleanFirstName, maskedName, maskFullName } from "@/lib/live-activity/na
 import { normalizeLiveSetting, readLiveSetting } from "@/lib/live-activity/settings";
 import { liveOnPath, relativeTime } from "@/lib/live-activity/time";
 import { LIVE_DEFAULTS, LIVE_KINDS, type LiveActivityEntry, type LiveActivitySetting } from "@/lib/live-activity/types";
-import { KINDS } from "@/lib/app/kinds";
+import { PUBLIC_KINDS } from "@/lib/app/kinds";
 import { APP_STORES } from "@/lib/stores";
 import { PLAN_INFO } from "@/lib/plans";
 import { liveStoreSuite } from "./live-activity-store-suite";
@@ -261,7 +261,7 @@ describe("the settings are respected", () => {
     // Subscriptions not chosen: the facts, which are counted from the code.
     const facts = await collectLiveEvents(store, { ...ALL, kinds: ["demo", "fact"] }, NOW);
     expect(facts).toEqual(liveFacts());
-    expect(facts.map((f) => f.kind === "fact" && f.count)).toEqual([KINDS.length, APP_STORES.length]);
+    expect(facts.map((f) => f.kind === "fact" && f.count)).toEqual([PUBLIC_KINDS.length, APP_STORES.length]);
     expect(await collectLiveEvents(store, { ...ALL, kinds: ["demo"] }, NOW)).toEqual([]);
   });
 
@@ -312,7 +312,7 @@ describe("the card's words", () => {
   it("says the facts in every language", () => {
     for (const lang of ["en", "ar", "tr"] as const) {
       const [kinds, stores] = liveItems(liveFacts(), lang);
-      expect(kinds!.text.map((p) => p.text).join("")).toContain(String(KINDS.length));
+      expect(kinds!.text.map((p) => p.text).join("")).toContain(String(PUBLIC_KINDS.length));
       expect(stores!.text.map((p) => p.text).join("")).toContain(String(APP_STORES.length));
     }
   });

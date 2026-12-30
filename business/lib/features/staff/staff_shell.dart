@@ -7,7 +7,7 @@ import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/widgets/l10n.dart';
-import '../shell/home_shell.dart' show NavTab;
+import '../shell/tabs_shell.dart';
 import 'staff_data.dart';
 
 /// 301 The team's tabs: home, email with its unread, clients, the work, more.
@@ -39,27 +39,12 @@ class StaffShell extends ConsumerWidget {
       NavTab(TeamPaths.more, AppIcons.more, l10n.more),
     ];
     final index = tabs.indexWhere((t) => location.startsWith(t.path));
-    Widget icon(NavTab tab, {double fill = 0}) {
-      final icon = Icon(tab.icon, fill: fill);
-      return tab.path == TeamPaths.mail && unread > 0
-          ? Badge(label: Text(context.number(unread)), child: icon)
-          : icon;
-    }
-
-    return Scaffold(
-      body: child,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: index < 0 ? 0 : index,
-        onDestinationSelected: (i) => context.go(tabs[i].path),
-        destinations: [
-          for (final tab in tabs)
-            NavigationDestination(
-              icon: icon(tab),
-              selectedIcon: icon(tab, fill: 1),
-              label: tab.label,
-            ),
-        ],
-      ),
+    return TabsShell(
+      tabs: tabs,
+      index: index < 0 ? 0 : index,
+      onSelected: context.go,
+      badges: {if (unread > 0) TeamPaths.mail: context.number(unread)},
+      child: child,
     );
   }
 }

@@ -172,6 +172,8 @@ const DEMO_SAMPLES: Record<DemoId, Partial<Record<SampleList, DemoSeeder>>> = {
   taxi: { vehicle_types: vehicleTypes(true) },
   // 278 Majd Motors' cars are the showroom's sample cars (lib/showroom/samples.ts, 110.2's own for its list).
   car_showroom: {},
+  // 310.7 Nor Nasma's: its projects are the samples (lib/realty/samples.ts).
+  realty: {},
   // Its news are 110.2's school news, the ones the demo has, in the app's language.
   school: { school },
   instructors: {

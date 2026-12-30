@@ -30,7 +30,13 @@ String memberOutcomeTitle(BuildContext context, MemberCheckIn result) {
 String? freezeText(BuildContext context, Member m) {
   final l10n = context.l10n;
   if (!m.freezeSet) return null;
-  if (!m.frozen) return l10n.freezesOn(context.date(m.frozenFrom!));
+  if (!m.frozen) {
+    final from = context.date(m.frozenFrom!);
+    // 315 And the day it's back, when it is chosen.
+    return m.frozenUntil == null
+        ? l10n.freezesOn(from)
+        : l10n.freezesBetween(from, context.date(m.frozenUntil!));
+  }
   return m.frozenUntil != null
       ? l10n.frozenUntil(context.date(m.frozenUntil!))
       : l10n.frozenUntilUnfrozen;
@@ -41,6 +47,7 @@ String memberDetails(BuildContext context, Member m) {
   final l10n = context.l10n;
   return [
     m.planName,
+    if (m.startsAt != null) l10n.memberFrom(context.date(m.startsAt!)),
     if (m.endsAt != null) l10n.memberUntil(context.date(m.endsAt!)),
     if (m.creditsLeft == null)
       l10n.unlimitedClasses

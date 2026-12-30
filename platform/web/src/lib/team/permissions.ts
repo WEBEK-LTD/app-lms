@@ -97,6 +97,8 @@ export function teamCan(access: TeamAccess | null | undefined, permission: TeamP
  */
 export const DASHBOARD_PATHS: readonly (readonly [string, TeamPermission])[] = [
   ["/dashboard/team", "team"],
+  // 315 Where a page of the plan goes inside Yallapp Business.
+  ["/dashboard/on-the-website", "dashboard"],
   ["/dashboard/license", "billing"],
   ["/dashboard/invoices", "billing"],
   // 133.8 Add-ons are bought like the plan (the page asks for billing).
@@ -177,6 +179,13 @@ export const DASHBOARD_PATHS: readonly (readonly [string, TeamPermission])[] = [
   ["/dashboard/showroom/sell-requests", "messages"],
   ["/dashboard/showroom/inquiries", "messages"],
   ["/dashboard/showroom", "settings"],
+  // 310 A real estate company's clients are its messages; its projects and properties its catalog; the rest its settings.
+  ["/dashboard/realty/clients", "messages"],
+  ["/dashboard/realty/visits", "messages"],
+  ["/dashboard/realty/contracts", "messages"],
+  ["/dashboard/realty/projects", "catalog"],
+  ["/dashboard/realty/properties", "catalog"],
+  ["/dashboard/realty", "settings"],
   ["/dashboard/notifications", "notifications"],
   // 113.12 A school's salaries: only those given them (the owner and managers have every area).
   ["/dashboard/school/salaries", "salaries"],
@@ -247,6 +256,8 @@ export const APP_AREA_PERMISSION: Record<keyof AppAreas, TeamPermission> = {
   rides: "orders",
   market: "orders",
   school: "settings",
+  // 310 A real estate company's clients, as in the dashboard: only their own for someone without its settings.
+  realty: "messages",
   prime: "analytics",
 };
 

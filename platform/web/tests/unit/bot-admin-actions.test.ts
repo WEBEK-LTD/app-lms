@@ -108,7 +108,7 @@ describe("Admin › Bot dictionary actions", () => {
   it("has audit labels, and a place in the admin's menu with an icon of the set", () => {
     for (const action of ["bot.phrase_add", "bot.phrase_remove", "bot.phrase_switch", "bot.unmatched_map", "bot.unmatched_ignore"]) expect(AUDIT_ACTIONS).toHaveProperty([action]);
     expect(AUDIT_TARGETS).toMatchObject({ bot_phrase: "Bot phrase", bot_unmatched: "Unmatched bot phrase" });
-    const layout = readFileSync(path.join(process.cwd(), "src/app/admin/layout.tsx"), "utf8");
+    const layout = readFileSync(path.join(process.cwd(), "src/lib/admin/menu.ts"), "utf8");
     expect(layout).toContain('{ href: "/admin/bot", label: "Bot dictionary", icon: "forum" }');
     expect(ICON_NAMES).toContain("forum");
   });

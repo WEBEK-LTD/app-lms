@@ -9,6 +9,7 @@ import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/paged_list.dart';
 import '../../core/widgets/states.dart';
@@ -198,7 +199,8 @@ class OrderCard extends ConsumerWidget {
     return Panel(
       // 207 Back from the order: the list shows what changed there.
       onTap: () async {
-        await context.push(
+        await openDetail(
+          context,
           order.isWebsite ? Paths.siteOrder(order.id) : Paths.order(order.id),
         );
         onChanged(order);
@@ -277,7 +279,7 @@ class OrderCard extends ConsumerWidget {
                 ],
               ),
             ),
-          if (order.payOutside != null)
+          if (order.waitsForPayment)
             Padding(
               padding: const EdgeInsets.only(top: 2),
               child: Text(
@@ -286,12 +288,7 @@ class OrderCard extends ConsumerWidget {
               ),
             ),
           const SizedBox(height: 2),
-          Text(
-            orderSummary(context, order),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodySmall,
-          ),
+          Text(orderSummary(context, order), style: theme.textTheme.bodySmall),
           const SizedBox(height: 8),
           Text(order.total.formatted, style: theme.textTheme.titleSmall),
           // 132 A store order's next stage; its other stages on its page.

@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { framedBySelf, newNonce, noncePolicy, inlineScriptHashes } from "./lib/csp-nonce";
 import { agencyFile, agencyPage } from "./lib/agencies/host-pages";
+import { boughtPath, IN_APP_COOKIE, NOT_HERE } from "./lib/in-app/paths";
 import { FORWARDED_HOST, trustedForwardedHost } from "./lib/forwarded-host";
 
 export { FORWARDED_HOST };
@@ -68,6 +69,8 @@ const AGENCY_ICONS: Record<string, string> = { "/favicon.ico": "/api/agency-icon
  * client signs a contract.
  */
 export async function proxy(request: NextRequest): Promise<NextResponse> {
+  // 315 Inside Yallapp Business nothing is bought from Yallapp: those pages say where they are.
+  if (request.cookies.has(IN_APP_COOKIE) && boughtPath(request.nextUrl.pathname)) return NextResponse.redirect(new URL(NOT_HERE, request.url), 307);
   const nonced = noncePolicy(newNonce(), await inlineScriptHashes(), process.env.NODE_ENV === "development");
   // 281 The site editor's canvas is framed by the editor, on this origin only.
   const policy = request.nextUrl.pathname === "/site-editor-canvas" ? framedBySelf(nonced) : nonced;

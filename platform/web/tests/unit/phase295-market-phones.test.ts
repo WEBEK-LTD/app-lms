@@ -118,8 +118,8 @@ describe("295.9 the 68 templates' phones", () => {
           }
     }
     expect(wrong).toEqual([]);
-    // 313 And the flower shop's four more.
-    expect(houseVersions()).toHaveLength(72 + LOOKS.length);
+    // 313 And the flower shop's four more; 310.8 Nasma.
+    expect(houseVersions()).toHaveLength(73 + LOOKS.length);
     expect(drawn).toBeGreaterThan(72 * 11 * 6);
   }, 120_000);
 

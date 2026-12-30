@@ -89,6 +89,9 @@ describe("104 delivery prices", () => {
     // 112.3 Couriers always work in the courier app: no choice is read, and what was saved stays (`same` keeps the old customers' app's Courier tab).
     expect(parseDeliverySettings({ ...form, courierApp: "yallapp_courier" }, DEFAULT_DELIVERY_SETTINGS)).toMatchObject({ ok: true, value: { courierApp: "same" } });
     expect(parseDeliverySettings(form, { ...DEFAULT_DELIVERY_SETTINGS, courierApp: "bundle" })).toMatchObject({ ok: true, value: { courierApp: "bundle" } });
+    // 315 The marketplace's settings, kept in the same row, aren't this page's to change.
+    const market = { marketApp: { country: "EG" }, market: { pay: "x" } } as never as Partial<typeof DEFAULT_DELIVERY_SETTINGS>;
+    expect(parseDeliverySettings(form, { ...DEFAULT_DELIVERY_SETTINGS, ...market })).toMatchObject({ ok: true, value: market });
     // 104.6 Its own name, within the stores' limit; the iPhone Firebase file and (112.3) the icon stay as saved.
     expect(parseDeliverySettings({ ...form, courierAppName: " Speedy Riders " }, { ...DEFAULT_DELIVERY_SETTINGS, courierFirebaseIosAssetId: "plist-1", courierIconAssetId: "icon-1" })).toMatchObject({
       ok: true,

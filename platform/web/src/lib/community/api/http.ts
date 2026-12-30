@@ -66,7 +66,9 @@ export interface CommunityRequest {
   /**
    * 232–235 A client app's community is run from the client's dashboard:
    * its server code calls the engine in-process with this set, for the
-   * tenant's `auth: "admin"` routes. Never set from an HTTP request.
+   * tenant's `auth: "admin"` and `"moderator"` routes, where the app itself
+   * then acts (315: no member's token; lib/community/trust/management.ts).
+   * Never set from an HTTP request, and nothing in Yallapp Community.
    */
   tenantAdmin?: boolean;
 }
@@ -105,8 +107,8 @@ export interface CommunityRoute {
   method: CommunityMethod;
   /** After /api/community/v1, with `:name` for a part: "/qa/questions/:question_id". */
   path: string;
-  /** member (the default): a token is needed; public: read with or without one; admin: role admin. */
-  auth?: "member" | "public" | "admin";
+  /** member (the default): a token is needed; public: read with or without one; admin: role admin; moderator: a token, and the handler checks for a moderator or an admin. */
+  auth?: "member" | "public" | "admin" | "moderator";
   /** 232–235 Only in Yallapp Community (linking a Yallapp account, Continue with Yallapp): another tenant's community answers 404. */
   yallappOnly?: boolean;
   handler: (ctx: CommunityContext) => Promise<CommunityResult>;

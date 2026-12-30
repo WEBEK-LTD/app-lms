@@ -14339,4 +14339,358 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get flowerViewIndex => '索引';
+
+  @override
+  String get realtyTabHome => '探索';
+
+  @override
+  String get realtyTabMine => '我的家';
+
+  @override
+  String get realtyProjects => '项目';
+
+  @override
+  String get realtyProperties => '房源';
+
+  @override
+  String realtyFrom(String price) {
+    return '$price起';
+  }
+
+  @override
+  String get realtyAskPrice => '价格请咨询';
+
+  @override
+  String get realtyForSale => '出售';
+
+  @override
+  String get realtyForRent => '出租';
+
+  @override
+  String get realtyReadyNow => '现房';
+
+  @override
+  String realtyHandover(String date) {
+    return '$date交付';
+  }
+
+  @override
+  String realtyArea(String area) {
+    return '$area m²';
+  }
+
+  @override
+  String realtyAreaFeet(String area) {
+    return '$area ft²';
+  }
+
+  @override
+  String realtyFloor(String floor) {
+    return '$floor层';
+  }
+
+  @override
+  String get realtyGround => '底层';
+
+  @override
+  String realtyUnit(String code) {
+    return '$code号房';
+  }
+
+  @override
+  String get realtyAvailable => '可售';
+
+  @override
+  String get realtyReserved => '已预订';
+
+  @override
+  String get realtySold => '已售';
+
+  @override
+  String get realtySeeProject => '查看项目';
+
+  @override
+  String get realtyPickFloor => '点击楼层查看房源';
+
+  @override
+  String get realtyModels => '户型';
+
+  @override
+  String get realtyFeatures => '特色';
+
+  @override
+  String get realtyAbout => '介绍';
+
+  @override
+  String get realtyLocation => '位置';
+
+  @override
+  String get realtyOpenMap => '打开地图';
+
+  @override
+  String get realtyFloorPlan => '平面图';
+
+  @override
+  String get realtyTour => '走进室内';
+
+  @override
+  String get realtyTourHint => '拖动环顾四周';
+
+  @override
+  String get realtyVideo => '观看视频';
+
+  @override
+  String get realtyInstalments => '分期计算';
+
+  @override
+  String get realtyDown => '首付';
+
+  @override
+  String realtyOverYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count年',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get realtyEvery1 => '每月';
+
+  @override
+  String get realtyEvery3 => '每3个月';
+
+  @override
+  String get realtyEvery6 => '每6个月';
+
+  @override
+  String get realtyEvery12 => '每年';
+
+  @override
+  String get realtyPlanNote => '首付与分期之和等于总价。';
+
+  @override
+  String get realtyBookVisit => '预约看房';
+
+  @override
+  String get realtyAsk => '提问';
+
+  @override
+  String get realtyAskHint => '您想了解什么?';
+
+  @override
+  String get realtySend => '发送';
+
+  @override
+  String get realtyAsked => '已发送,我们会联系您。';
+
+  @override
+  String get realtyChooseDay => '选择日期';
+
+  @override
+  String get realtyChooseTime => '选择时间';
+
+  @override
+  String get realtyNote => '还有要补充的吗?(选填)';
+
+  @override
+  String get realtyVisitBooked => '看房已预约';
+
+  @override
+  String get realtyVisitBookedText => '我们会尽快确认。';
+
+  @override
+  String get realtyNoSlots => '暂无可预约时间,请联系我们。';
+
+  @override
+  String get realtyCall => '致电';
+
+  @override
+  String get realtySearchHint => '项目、区域或房号';
+
+  @override
+  String get realtyAny => '全部';
+
+  @override
+  String get realtyBudget => '预算';
+
+  @override
+  String realtyUpTo(String price) {
+    return '$price以内';
+  }
+
+  @override
+  String get realtyKind => '类型';
+
+  @override
+  String get realtyBedroomsLabel => '卧室';
+
+  @override
+  String get realtyBathroomsLabel => '浴室';
+
+  @override
+  String get realtyAreaLabel => '面积';
+
+  @override
+  String get realtyPriceLabel => '价格';
+
+  @override
+  String get realtyFloorLabel => '楼层';
+
+  @override
+  String realtyAtLeast(int count) {
+    return '$count+';
+  }
+
+  @override
+  String realtyShowHomes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '查看$count套房源',
+      zero: '暂无房源',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyAvailableCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count套可选',
+      zero: '已售罄',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyBedrooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count卧',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get realtyClear => '清除';
+
+  @override
+  String get realtyFilters => '筛选';
+
+  @override
+  String get realtySortArea => '面积从大到小';
+
+  @override
+  String get realtyNothing => '没有匹配结果';
+
+  @override
+  String get realtyNothingText => '调整搜索条件或咨询我们。';
+
+  @override
+  String get realtySavedEmpty => '还没有收藏';
+
+  @override
+  String get realtySavedEmptyText => '点按爱心即可收藏并比较。';
+
+  @override
+  String get realtyCompare => '比较';
+
+  @override
+  String get realtyCompareText => '选择两到三套进行比较。';
+
+  @override
+  String get realtySave => '收藏';
+
+  @override
+  String get realtyUnsave => '取消收藏';
+
+  @override
+  String get realtyVisits => '我的看房';
+
+  @override
+  String get realtyVisitRequested => '等待确认';
+
+  @override
+  String get realtyVisitConfirmed => '已确认';
+
+  @override
+  String get realtyVisitDone => '已看房';
+
+  @override
+  String get realtyVisitMissed => '未到访';
+
+  @override
+  String get realtyVisitCancelled => '已取消';
+
+  @override
+  String get realtyCancelVisit => '取消看房';
+
+  @override
+  String get realtyCancelVisitSure => '取消此次看房?';
+
+  @override
+  String realtyContract(String number) {
+    return '合同 $number';
+  }
+
+  @override
+  String get realtyContractRead => '阅读并同意';
+
+  @override
+  String get realtyPaid => '已付';
+
+  @override
+  String get realtyLeft => '剩余';
+
+  @override
+  String realtyNextPayment(String amount, String date) {
+    return '下次付款:$amount,$date';
+  }
+
+  @override
+  String get realtyLate => '已逾期';
+
+  @override
+  String get realtyPayments => '付款计划';
+
+  @override
+  String realtyInstalmentN(String n) {
+    return '第$n期';
+  }
+
+  @override
+  String get realtyTerms => '条款';
+
+  @override
+  String get realtyAgree => '我已阅读合同并同意。';
+
+  @override
+  String get realtyFullName => '您的全名';
+
+  @override
+  String get realtySign => '同意并签署';
+
+  @override
+  String realtySigned(String date, String name) {
+    return '$name签署于$date';
+  }
+
+  @override
+  String get realtySignedDone => '已签署,恭喜您的新家!';
+
+  @override
+  String get realtyMineEmpty => '您的看房与合同会显示在这里';
+
+  @override
+  String get realtySignInText => '登录后可查看看房、合同与付款。';
+
+  @override
+  String get realtyNoProjects => '首批项目即将上线';
+
+  @override
+  String get realtyOffice => '联系我们';
 }

@@ -6,12 +6,16 @@ import 'package:dio/dio.dart';
 import '../auth/token_manager.dart';
 import '../widgets/digits.dart';
 import 'api_exception.dart';
+import 'content_models.dart';
+import 'contract_models.dart';
 import 'json.dart';
 import '../services/live_activity.dart';
 import 'models.dart';
 import 'owner_api.dart';
+import 'realty_models.dart';
 import 'shop_models.dart';
 import 'staff_models.dart';
+import 'web_page_models.dart';
 
 const _publicKey = 'yb.public';
 const _retriedKey = 'yb.retried';
@@ -411,6 +415,16 @@ class HttpOwnerApi implements OwnerApi {
   Future<String?> widgetToken() async {
     final token = (await _post('/me/widget-token'))['token'];
     return token is String && token.isNotEmpty ? token : null;
+  }
+
+  @override
+  Future<String?> watchToken() async {
+    try {
+      final token = (await _post('/me/watch-token'))['token'];
+      return token is String && token.isNotEmpty ? token : null;
+    } on ApiException {
+      return null;
+    }
   }
 
   @override
@@ -1285,6 +1299,315 @@ class HttpOwnerApi implements OwnerApi {
     Driver.fromJson,
   );
 
+  // 310 A real estate office's agents.
+
+  String _realty(String appId, String path) => '${_app(appId)}/realty/$path';
+
+  Future<RealtyClientDetail> _realtyPost(
+    String appId,
+    String path,
+    Json body,
+  ) async =>
+      RealtyClientDetail.fromJson(await _post(_realty(appId, path), body));
+
+  @override
+  Future<RealtyDay> realtyDay(String appId) async =>
+      RealtyDay.fromJson(await _get(_realty(appId, 'day')));
+
+  @override
+  Future<Paged<RealtyClient>> realtyClients(
+    String appId, {
+    String stage = 'open',
+    String? query,
+    int page = 1,
+  }) async => Paged.fromJson(
+    await _get(
+      _realty(appId, 'clients'),
+      query: _listQuery('stage', stage, query, page),
+    ),
+    RealtyClient.fromJson,
+  );
+
+  @override
+  Future<RealtyClientDetail> realtyClient(String appId, String id) async =>
+      RealtyClientDetail.fromJson(
+        await _get(_realty(appId, 'clients/${_id(id)}')),
+      );
+
+  @override
+  Future<RealtyClientDetail> addRealtyClient(
+    String appId, {
+    required String name,
+    required String phone,
+    required String source,
+    String? note,
+  }) => _realtyPost(
+    appId,
+    'clients',
+    _withNote({
+      'name': name,
+      'phone': latinDigits(phone),
+      'source': source,
+    }, note),
+  );
+
+  @override
+  Future<RealtyClientDetail> logRealtyContact(
+    String appId,
+    String id, {
+    required String kind,
+    String? result,
+    String? text,
+    DateTime? nextAt,
+  }) => _realtyPost(appId, 'clients/${_id(id)}/contact', {
+    'kind': kind,
+    'result': ?result,
+    if (text != null && text.trim().isNotEmpty) 'text': text.trim(),
+    if (nextAt != null) 'next_at': nextAt.toUtc().toIso8601String(),
+  });
+
+  @override
+  Future<RealtyClientDetail> moveRealtyClient(
+    String appId,
+    String id,
+    String stage, {
+    String? reason,
+  }) => _realtyPost(appId, 'clients/${_id(id)}/stage', {
+    'stage': stage,
+    if (reason != null && reason.trim().isNotEmpty) 'reason': reason.trim(),
+  });
+
+  @override
+  Future<RealtyClientDetail> chooseRealtyUnit(
+    String appId,
+    String id,
+    String? unitId,
+  ) => _realtyPost(appId, 'clients/${_id(id)}/unit', {
+    'unit_id': unitId == null ? null : wireId(unitId),
+  });
+
+  @override
+  Future<RealtyClientDetail> giveRealtyClient(
+    String appId,
+    String id,
+    String agentId,
+  ) => _realtyPost(appId, 'clients/${_id(id)}/agent', {'agent_id': agentId});
+
+  @override
+  Future<RealtyClientDetail> addRealtyVisit(
+    String appId,
+    String id, {
+    required DateTime at,
+    required RealtyPlace place,
+    String? note,
+  }) => _realtyPost(
+    appId,
+    'clients/${_id(id)}/visits',
+    _withNote({
+      'at': at.toUtc().toIso8601String(),
+      'unit_id': place.unitId,
+      'project_id': place.projectId,
+    }, note),
+  );
+
+  @override
+  Future<RealtyProjects> realtyProjects(String appId) async =>
+      RealtyProjects.fromJson(await _get(_realty(appId, 'projects')));
+
+  @override
+  Future<Paged<RealtyListUnit>> realtyUnits(
+    String appId, {
+    required String project,
+    String status = 'all',
+    String? query,
+    int page = 1,
+  }) async => Paged.fromJson(
+    await _get(
+      _realty(appId, 'units'),
+      query: {..._listQuery('status', status, query, page), 'project': project},
+    ),
+    RealtyListUnit.fromJson,
+  );
+
+  @override
+  Future<RealtyContracts> realtyContracts(
+    String appId, {
+    String status = 'all',
+    int page = 1,
+  }) async => RealtyContracts.fromJson(
+    await _get(
+      _realty(appId, 'contracts'),
+      query: _listQuery('status', status, null, page),
+    ),
+  );
+
+  @override
+  Future<RealtyContract> realtyContract(String appId, String id) async =>
+      RealtyContract.fromJson(
+        await _get(_realty(appId, 'contracts/${_id(id)}')),
+      );
+
+  @override
+  Future<RealtyReport> realtyReport(String appId, String period) async =>
+      RealtyReport.fromJson(
+        await _get(_realty(appId, 'report'), query: {'period': period}),
+      );
+
+  @override
+  Future<RealtyVisit> answerRealtyVisit(
+    String appId,
+    String id,
+    String status,
+  ) async => RealtyVisit.fromJson(
+    await _post(_realty(appId, 'visits/${_id(id)}/status'), {'status': status}),
+  );
+
+  @override
+  Future<RealtyPicture> addRealtyPhoto(String appId, List<int> bytes) async =>
+      RealtyPicture.fromJson(
+        await _post(_realty(appId, 'photos'), {'content': base64Encode(bytes)}),
+      );
+
+  @override
+  Future<RealtyForm> realtyProject(String appId, String id) async =>
+      RealtyForm(await _get(_realty(appId, 'projects/${_id(id)}')));
+
+  @override
+  Future<RealtyForm> saveRealtyProject(
+    String appId,
+    String? id,
+    Json changes,
+  ) async => RealtyForm(
+    id == null
+        ? await _post(_realty(appId, 'projects'), changes)
+        : await _patch(_realty(appId, 'projects/${_id(id)}'), changes),
+  );
+
+  @override
+  Future<void> deleteRealtyProject(String appId, String id) =>
+      _delete(_realty(appId, 'projects/${_id(id)}'));
+
+  @override
+  Future<RealtyForm> showRealtyProject(
+    String appId,
+    String id, {
+    required bool shown,
+  }) async => RealtyForm(
+    await _post(_realty(appId, 'projects/${_id(id)}/status'), {
+      'status': shown ? 'published' : 'archived',
+    }),
+  );
+
+  @override
+  Future<RealtyForm> saveRealtyModels(
+    String appId,
+    String id,
+    List<Json> models,
+  ) async => RealtyForm(
+    await _put(_realty(appId, 'projects/${_id(id)}/models'), {
+      'models': models,
+    }),
+  );
+
+  @override
+  Future<RealtyForm> makeRealtyUnits(
+    String appId,
+    String id,
+    Json layout,
+  ) async => RealtyForm(
+    await _post(_realty(appId, 'projects/${_id(id)}/units'), layout),
+  );
+
+  @override
+  Future<RealtyForm> realtyUnit(String appId, String id) async =>
+      RealtyForm(await _get(_realty(appId, 'units/${_id(id)}')));
+
+  @override
+  Future<RealtyForm> saveRealtyUnit(
+    String appId,
+    String? id,
+    Json changes,
+  ) async => RealtyForm(
+    id == null
+        ? await _post(_realty(appId, 'units'), changes)
+        : await _patch(_realty(appId, 'units/${_id(id)}'), changes),
+  );
+
+  @override
+  Future<void> deleteRealtyUnit(String appId, String id) =>
+      _delete(_realty(appId, 'units/${_id(id)}'));
+
+  @override
+  Future<RealtyForm> realtyClientForm(String appId, String id) async =>
+      RealtyForm(await _get(_realty(appId, 'clients/${_id(id)}/form')));
+
+  @override
+  Future<RealtyClientDetail> saveRealtyClient(
+    String appId,
+    String id,
+    Json changes,
+  ) async => RealtyClientDetail.fromJson(
+    await _patch(_realty(appId, 'clients/${_id(id)}'), changes),
+  );
+
+  @override
+  Future<void> deleteRealtyClient(String appId, String id) =>
+      _delete(_realty(appId, 'clients/${_id(id)}'));
+
+  @override
+  Future<RealtyForm> realtyContractStart(String appId, String clientId) async =>
+      RealtyForm(
+        await _get(_realty(appId, 'clients/${_id(clientId)}/contract')),
+      );
+
+  @override
+  Future<RealtyContract> writeRealtyContract(
+    String appId,
+    String clientId,
+    Json terms,
+  ) async => RealtyContract.fromJson(
+    await _post(_realty(appId, 'clients/${_id(clientId)}/contract'), terms),
+  );
+
+  @override
+  Future<RealtyForm> realtyContractForm(String appId, String id) async =>
+      RealtyForm(await _get(_realty(appId, 'contracts/${_id(id)}/form')));
+
+  @override
+  Future<RealtyContract> rewriteRealtyContract(
+    String appId,
+    String id,
+    Json terms,
+  ) async => RealtyContract.fromJson(
+    await _patch(_realty(appId, 'contracts/${_id(id)}'), terms),
+  );
+
+  @override
+  Future<RealtyContract> stepRealtyContract(
+    String appId,
+    String id,
+    String step, {
+    String? name,
+  }) async => RealtyContract.fromJson(
+    await _post(_realty(appId, 'contracts/${_id(id)}/step'), {
+      'do': step,
+      'name': ?name,
+    }),
+  );
+
+  @override
+  Future<RealtyContract> markRealtyPayment(
+    String appId,
+    String id,
+    String paymentId, {
+    required bool paid,
+  }) async => RealtyContract.fromJson(
+    await _post(
+      _realty(appId, 'contracts/${_id(id)}/payments/${_id(paymentId)}'),
+      {'paid': paid},
+    ),
+  );
+
   // 125 The marketplace.
 
   @override
@@ -1402,6 +1725,147 @@ class HttpOwnerApi implements OwnerApi {
       query: {'month': ?month},
     ),
   );
+
+  // 315 Everything the app holds.
+
+  String _content(String appId, String kind, [String? item]) =>
+      '${_app(appId)}/content/${Uri.encodeComponent(kind)}'
+      '${item == null ? '' : '/items/${Uri.encodeComponent(item)}'}';
+
+  @override
+  Future<List<ContentKind>> contentKinds(String appId) async => listOf(
+    await _get('${_app(appId)}/content'),
+    'items',
+    ContentKind.fromJson,
+  );
+
+  @override
+  Future<ContentPage> contentList(
+    String appId,
+    String kind, {
+    int page = 1,
+    String? filter,
+    String? search,
+    String? parent,
+  }) async => ContentPage.fromJson(
+    await _get(
+      _content(appId, kind),
+      query: {
+        'page': page,
+        'filter': ?filter,
+        if (search != null && search.isNotEmpty) 'q': search,
+        'parent': ?parent,
+      },
+    ),
+  );
+
+  @override
+  Future<ContentItem> contentItem(
+    String appId,
+    String kind,
+    String id, {
+    String? parent,
+  }) async => ContentItem.fromJson(
+    await _get(_content(appId, kind, id), query: {'parent': ?parent}),
+  );
+
+  @override
+  Future<ContentForm> contentForm(
+    String appId,
+    String kind, {
+    String? item,
+    String? parent,
+  }) async => ContentForm.fromJson(
+    await _get(
+      '${_content(appId, kind)}/form',
+      query: {'item': ?item, 'parent': ?parent},
+    ),
+  );
+
+  @override
+  Future<ContentSaved> saveContent(
+    String appId,
+    String kind,
+    ContentInput input, {
+    String? item,
+    String? parent,
+    bool single = false,
+  }) async {
+    final body = {...input.toJson(), 'parent': ?parent};
+    final path = _content(appId, kind, item);
+    return ContentSaved.fromJson(
+      item != null || single ? await _put(path, body) : await _post(path, body),
+    );
+  }
+
+  @override
+  Future<void> deleteContent(
+    String appId,
+    String kind,
+    String id, {
+    String? parent,
+  }) => _send('DELETE', _content(appId, kind, id), query: {'parent': ?parent});
+
+  @override
+  Future<void> moveContent(
+    String appId,
+    String kind,
+    String id, {
+    required bool up,
+    String? parent,
+  }) => _post('${_content(appId, kind, id)}/move', {
+    'step': up ? 'up' : 'down',
+    'parent': ?parent,
+  });
+
+  @override
+  Future<ContentActed> actOnContent(
+    String appId,
+    String kind,
+    String id,
+    String action, {
+    Map<String, String> values = const {},
+    String? parent,
+  }) async => ContentActed.fromJson(
+    await _post(
+      '${_content(appId, kind, id)}/actions/${Uri.encodeComponent(action)}',
+      {'values': values, 'parent': ?parent},
+    ),
+  );
+
+  @override
+  Future<String> uploadContentPicture(String appId, Uint8List bytes) async =>
+      str(
+        await _post('${_app(appId)}/content-pictures', {
+          'content': base64Encode(bytes),
+        }),
+        'id',
+      );
+
+  @override
+  Future<ContractState> contract() async =>
+      ContractState.fromJson(await _get('/contract'));
+
+  @override
+  Future<void> sendContractCode() => _post('/contract/code');
+
+  @override
+  Future<String> checkContractCode(String code) async =>
+      str(await _post('/contract/verify', {'code': code}), 'proof');
+
+  @override
+  Future<ContractState> signContract(ContractSignature signature) async =>
+      ContractState.fromJson(await _post('/contract/sign', signature.toJson()));
+
+  @override
+  Future<List<WebPageGroup>> webPages(String appId) async =>
+      WebPageGroup.listFrom(await _get('${_app(appId)}/pages'));
+
+  @override
+  Future<WebPageTicket> openWebPage(String appId, String path) async =>
+      WebPageTicket.fromJson(
+        await _post('${_app(appId)}/pages/open', {'path': path}),
+      );
 
   // 125 A school's day.
 

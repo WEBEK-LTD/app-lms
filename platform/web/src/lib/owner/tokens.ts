@@ -63,6 +63,32 @@ export function readWidgetToken(token: string | null | undefined, key: string, n
   return deviceId;
 }
 
+// 315 The watch's token (Apple Watch, Wear OS): `yh1.` in the widget's shape with a key of its own, so each
+// opens only its own paths: the shop's day, an order of the list, and its next step (lib/owner/watch.ts).
+// The phone hands it to its watch, a new one each time the app opens; it dies with the phone's sign-in.
+
+export const WATCH_TTL_DAYS = 30;
+const WATCH = /^yh1\.([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.(\d{1,12})\.([A-Za-z0-9_-]{43})$/;
+
+export function watchKey(signingSecret: string): string {
+  return hmacSha256(signingSecret, "owner-watch-token");
+}
+
+export function createWatchToken(deviceId: string, key: string, now: Date): { token: string; expiresAt: Date } {
+  const expires = Math.floor(now.getTime() / 1000) + WATCH_TTL_DAYS * 86_400;
+  const payload = `yh1.${deviceId.toLowerCase()}.${expires}`;
+  return { token: `${payload}.${hmacSha256(key, `watch:${payload}`)}`, expiresAt: new Date(expires * 1000) };
+}
+
+export function readWatchToken(token: string | null | undefined, key: string, now: Date): string | null {
+  const match = WATCH.exec((token ?? "").trim());
+  if (!match) return null;
+  const [, deviceId, expires, signature] = match as unknown as [string, string, string, string];
+  if (!safeEqual(signature, hmacSha256(key, `watch:yh1.${deviceId}.${expires}`))) return null;
+  if (Number(expires) * 1000 <= now.getTime()) return null;
+  return deviceId;
+}
+
 export function newRefreshToken(now: Date): { token: string; hash: string; expiresAt: Date } {
   const token = `${REFRESH_PREFIX}${randomToken(32)}`;
   return { token, hash: refreshHash(token), expiresAt: new Date(now.getTime() + REFRESH_TTL_DAYS * 86_400_000) };

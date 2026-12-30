@@ -9,6 +9,7 @@ import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/paged_list.dart';
 import '../../core/widgets/states.dart';
@@ -321,7 +322,7 @@ class _FoodOrderCardState extends ConsumerState<FoodOrderCard> {
     return Box(
       // 207 Back from the order: the list shows what changed there.
       onTap: () async {
-        await context.push(Paths.foodOrder(o.id));
+        await openDetail(context, Paths.foodOrder(o.id));
         widget.onChanged();
       },
       child: Column(
@@ -356,12 +357,7 @@ class _FoodOrderCardState extends ConsumerState<FoodOrderCard> {
             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
-          Text(
-            o.summary,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 13, color: c.ink2),
-          ),
+          Text(o.summary, style: TextStyle(fontSize: 13, color: c.ink2)),
           const SizedBox(height: 8),
           Text.rich(
             TextSpan(

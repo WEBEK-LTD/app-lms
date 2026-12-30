@@ -45,8 +45,9 @@ export async function tenantReports(appId: string): Promise<Page<TenantReport>> 
   const r = await tenantAdmin<Page<TenantReport>>(appId, "GET", "/admin/reports?status=open&limit=50");
   return r.status === 200 ? r.body : empty;
 }
-export async function tenantMembers(appId: string, q?: string): Promise<Page<TenantMember>> {
-  const r = await tenantAdmin<Page<TenantMember>>(appId, "GET", `/admin/members?limit=50${q ? `&q=${encodeURIComponent(q)}` : ""}`);
+/** The active members, or the suspended ones (315: to restore them). */
+export async function tenantMembers(appId: string, q?: string, status: "active" | "suspended" = "active"): Promise<Page<TenantMember>> {
+  const r = await tenantAdmin<Page<TenantMember>>(appId, "GET", `/admin/members?limit=50&status=${status}${q ? `&q=${encodeURIComponent(q)}` : ""}`);
   return r.status === 200 ? r.body : empty;
 }
 export async function tenantSettings(appId: string): Promise<TenantSettings | null> {

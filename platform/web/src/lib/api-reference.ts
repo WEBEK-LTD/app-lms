@@ -109,10 +109,11 @@ function access(operation: Obj, defaultSecurity: unknown): ApiEndpoint["access"]
   return anonymous ? "optional" : "signed-in";
 }
 
+/** A tag marked `x-building` waits: its kind of app isn't offered yet (310). */
 export function buildApiReference(contract: unknown): ApiReference {
   const root = obj(contract);
   const info = obj(root.info);
-  const tags: ApiTag[] = (Array.isArray(root.tags) ? root.tags : []).map((t) => ({
+  const tags: ApiTag[] = (Array.isArray(root.tags) ? root.tags : []).filter((t) => obj(t)["x-building"] !== true).map((t) => ({
     name: str(obj(t).name),
     description: forDevelopers(tidy(str(obj(t).description))),
     endpoints: [],

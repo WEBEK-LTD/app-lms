@@ -42,6 +42,7 @@ import {
   plansWith,
   STUDIO_PLANS,
   STUDIO_PLANS_SHOWN,
+  REALTY_PLAN,
   SUPPORT_LEVELS,
   type Plan,
   type PlanFeature,
@@ -817,7 +818,7 @@ export async function addStudioPlanAction(): Promise<void> {
   const admin = await requireAdmin("plans.edit");
   const store = await getStore();
   const saved = (await platformSetting(store, "plans", { fresh: true }))?.value ?? {};
-  const next = STUDIO_PLANS.slice(STUDIO_PLANS_SHOWN).find((id) => !saved[id]);
+  const next = STUDIO_PLANS.slice(STUDIO_PLANS_SHOWN).find((id) => id !== REALTY_PLAN && !saved[id]);
   if (!next) return;
   const info = PLAN_INFO[next];
   const setting: PlanSetting = { ...planSettingOf(info), offered: false };

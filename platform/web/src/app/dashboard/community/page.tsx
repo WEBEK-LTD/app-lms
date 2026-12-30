@@ -6,7 +6,8 @@ import { KitSegments } from "@/components/studio-page/parts";
 import { appLabel } from "@/lib/app/label";
 import { requireClient } from "@/lib/auth/session";
 import { dashboardText } from "@/lib/dashboard-lang";
-import { decideModerationAction, decideReportAction, memberStatusAction, settingsAction } from "./actions";
+import { decideModerationAction, decideReportAction, settingsAction } from "./actions";
+import { MemberStatusForm } from "./member-form";
 import { tenantMembers, tenantModeration, tenantReports, tenantSettings } from "./source";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,7 +23,7 @@ type View = (typeof VIEWS)[number];
  * are the app's customers. The client moderates it, handles reports,
  * suspends members and sets who may create groups and the spam filter.
  */
-export default async function AppCommunityPage({ searchParams }: { searchParams: Promise<{ view?: string; q?: string; saved?: string; failed?: string }> }) {
+export default async function AppCommunityPage({ searchParams }: { searchParams: Promise<{ view?: string; q?: string; status?: string; saved?: string; failed?: string }> }) {
   const sp = await searchParams;
   const context = await requireClient("settings");
   const { app } = context;
@@ -109,11 +110,19 @@ export default async function AppCommunityPage({ searchParams }: { searchParams:
       </KitSection>
     );
   } else if (view === "members") {
-    const members = await tenantMembers(app.id, sp.q);
+    const status = sp.status === "suspended" ? "suspended" : "active";
+    const members = await tenantMembers(app.id, sp.q, status);
     body = (
       <KitSection title={t("appCommunity.members")} titleId="h-cm-members" description={t("appCommunity.membersIntro")}>
+        <div className="mb-4">
+          <KitSegments
+            label={t("appCommunity.members")}
+            items={(["active", "suspended"] as const).map((s) => ({ key: s, href: `/dashboard/community?view=members&status=${s}${sp.q ? `&q=${encodeURIComponent(sp.q)}` : ""}`, label: t(`appCommunity.${s}`), current: s === status }))}
+          />
+        </div>
         <form action="/dashboard/community" className="mb-4 flex gap-2">
           <input type="hidden" name="view" value="members" />
+          <input type="hidden" name="status" value={status} />
           <input type="search" name="q" defaultValue={sp.q ?? ""} placeholder={t("appCommunity.search")} aria-label={t("appCommunity.search")} className={kit.field} />
         </form>
         {members.items.length ? (
@@ -124,19 +133,12 @@ export default async function AppCommunityPage({ searchParams }: { searchParams:
                 media={<KitThumb src={m.avatar_url} icon="person" size={40} />}
                 title={m.display_name}
                 meta={`@${m.username}`}
-                actions={
-                  <form action={memberStatusAction} className="flex flex-wrap items-center gap-2">
-                    <input type="hidden" name="id" value={m.id} />
-                    <input name="reason" placeholder={t("appCommunity.reason")} aria-label={t("appCommunity.reason")} maxLength={1000} className={kit.field} />
-                    <button type="submit" name="status" value="suspended" className={kit.quiet}>{t("appCommunity.suspend")}</button>
-                    <button type="submit" name="status" value="active" className={kit.quiet}>{t("appCommunity.restore")}</button>
-                  </form>
-                }
+                actions={<MemberStatusForm id={m.id} name={m.display_name} suspended={status === "suspended"} />}
               />
             ))}
           </KitList>
         ) : (
-          <KitEmpty icon="group" title={t("appCommunity.noMembers")}>{t("appCommunity.noMembersText")}</KitEmpty>
+          <KitEmpty icon="group" title={status === "suspended" ? t("appCommunity.noSuspended") : sp.q ? t("appCommunity.noneFound") : t("appCommunity.noMembers")}>{status === "suspended" || sp.q ? null : t("appCommunity.noMembersText")}</KitEmpty>
         )}
       </KitSection>
     );

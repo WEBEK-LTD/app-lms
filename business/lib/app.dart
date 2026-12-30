@@ -14,6 +14,7 @@ import 'core/services/ringtones.dart';
 import 'core/session.dart';
 import 'core/theme/icons.dart';
 import 'core/theme/theme.dart';
+import 'features/contract/contract_data.dart';
 import 'features/auth/lock_screen.dart' show AppMark;
 import 'features/more/ringtones_screen.dart' show ringWords;
 import 'features/prime/prime_state.dart';
@@ -91,6 +92,11 @@ class _BusinessAppState extends ConsumerState<BusinessApp>
       session.settled();
       // 207 The app is open: a notification ringing in the background stops.
       unawaited(ref.read(ringNativeProvider).stopRinging());
+      // 315 The contract signed on the website, or its week over meanwhile.
+      if (_backgroundAt case final since?
+          when DateTime.now().difference(since) > const Duration(minutes: 10)) {
+        ref.invalidate(contractProvider);
+      }
       // 305 A ringtone chosen while offline goes now.
       unawaited(ref.read(ringSettingsProvider.notifier).sendToServer());
       final since = _backgroundAt;
@@ -263,7 +269,12 @@ class _BusinessAppState extends ConsumerState<BusinessApp>
         return Stack(
           fit: StackFit.expand,
           children: [
-            ?child,
+            // 315 Turned sideways, nothing under the camera at the side.
+            if (child != null)
+              ColoredBox(
+                color: Theme.of(context).scaffoldBackgroundColor,
+                child: SafeArea(top: false, bottom: false, child: child),
+              ),
             if (ringing != null)
               RingCard(
                 notice: ringing,

@@ -12,6 +12,7 @@ import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/contact.dart';
 import '../../core/widgets/digits.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/paged_list.dart';
 import '../../core/widgets/states.dart';
@@ -237,8 +238,6 @@ class _RequestTile extends StatelessWidget {
               Expanded(
                 child: Text(
                   requestWho(context, r),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.titleMedium,
                 ),
               ),
@@ -250,12 +249,7 @@ class _RequestTile extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 4),
-          Text(
-            line,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodyMedium,
-          ),
+          Text(line, style: theme.textTheme.bodyMedium),
           const SizedBox(height: 8),
           Row(
             children: [
@@ -356,6 +350,7 @@ class _RequestBodyState extends ConsumerState<_RequestBody> {
       ref
         ..invalidate(_requestProvider(r.id))
         ..invalidate(requestsSummaryProvider);
+      detailChanged(context);
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() => _errors = e.fieldErrors);

@@ -14,7 +14,7 @@ export function isStudioProject(app: Pick<App, "section"> | null | undefined): b
 /** Dashboard pages that belong to the account rather than one app (the guide makes a new app): a Studio project leaves them where they are. */
 /** 106 Studio Market's pages (the market, a template, My templates) belong to the account too: templates go on Studio projects (191 their old addresses open /studio/market). */
 // 238 Yalla LMS & theme are the account's, bought apart from any project.
-const ACCOUNT_PAGES = new Set(["app-type", "builder", "businesses", "account", "team", "open", "studio-market", "app-moves", "yalla", "contracts"]);
+const ACCOUNT_PAGES = new Set(["app-type", "builder", "businesses", "account", "team", "open", "studio-market", "app-moves", "yalla", "contracts", "on-the-website"]);
 
 /**
  * Where a dashboard address opens for a Studio project: the same page in
@@ -64,7 +64,7 @@ export type StudioSource = "catalog" | "wordpress" | "shopify" | "platform" | "c
 const SOURCE_ORDER: readonly StudioSource[] = ["catalog", "wordpress", "shopify", "platform", "custom_api"];
 
 /** Kinds only Studio offers (104 a delivery company, 105.1 food delivery, 105.2 ride hailing): their content is kept in Yallapp. */
-export const STUDIO_ONLY_KINDS: ReadonlySet<string> = new Set(["delivery", "food", "marketplace", "rides", "instructors", "school", "taxi", "travel", "community", "car_showroom"]);
+export const STUDIO_ONLY_KINDS: ReadonlySet<string> = new Set(["delivery", "food", "marketplace", "rides", "instructors", "school", "taxi", "travel", "community", "car_showroom", "realty"]);
 
 /** The content sources a kind's engine takes, content kept in Yallapp first. */
 export function studioSourcesFor(kind: Pick<KindInfo, "id" | "engine">): StudioSource[] {

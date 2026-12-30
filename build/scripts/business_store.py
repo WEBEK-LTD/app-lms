@@ -329,6 +329,12 @@ def cmd_appstore(out, shots):
             for index, shot in enumerate(found, 1):
                 copy_screenshot(shot, target / f"{device}_{index}.png")
             counts.append(f"{len(found)} {device}")
+        # 315 The Apple Watch's, kept in the repository (business/store/watch/<lang>, from the Mobile
+        # workflow's "yallapp-business-apple-watch" pictures): Apple asks for them once the app has a watch app.
+        watch = screenshots(STORE, "watch", lang)
+        for index, shot in enumerate(watch, 1):
+            copy_screenshot(shot, target / f"watch_{index}.png")
+        counts.append(f"{len(watch)} watch")
         print(f"App Store {locale}: listing, {', '.join(counts)} screenshots")
     review = review_information(os.environ)
     path = out / "review.json"

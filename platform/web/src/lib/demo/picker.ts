@@ -12,7 +12,9 @@ import { TEMPLATES, type TemplateInfo } from "../studio/sections";
 import { startLayout } from "../studio/start";
 import { mainLookOf, signatureDesign, signatureLooksOf } from "../studio/demo-designs";
 import type { SignatureLook } from "../studio/demo-designs/signature";
-import { DEMO_SLUGS, DEMO_TYPES, demoKind, demoTypeOfSlug, isStoreTemplateDemo, isStudioDemo, PREMIUM_ACADEMY_DEMO, PREMIUM_ACADEMY_TEMPLATE, SHOWROOM_DEMO, SHOWROOM_DEMO_TEMPLATE, STUDIO_DEMO_TYPES, type DemoId, type StudioDemoId } from "./constants";
+import { REALTY_SAMPLE_PROJECTS, REALTY_SAMPLE_PROPERTIES } from "../realty/samples";
+import { REALTY_TEMPLATE_ID } from "../studio/realty-template";
+import { DEMO_SLUGS, DEMO_TYPES, demoKind, demoTypeOfSlug, isStoreTemplateDemo, isStudioDemo, PREMIUM_ACADEMY_DEMO, PREMIUM_ACADEMY_TEMPLATE, REALTY_DEMO, SHOWROOM_DEMO, SHOWROOM_DEMO_TEMPLATE, STUDIO_DEMO_TYPES, type DemoId, type StudioDemoId } from "./constants";
 import { CLINIC_SERVICES, DEMO_ARTICLES, DEMO_BRANDS, DEMO_CAMPAIGNS, DEMO_DELIVERY_SERVICES, DEMO_DISHES, DEMO_EVENTS, DEMO_GUIDES, DEMO_LISTINGS, DEMO_PRODUCTS, DEMO_RESTAURANTS, DEMO_SERVICES, FITNESS_SERVICES, RIDES_DEMO_TYPES, TAXI_DEMO_TYPES } from "./content";
 import { demoCourseSeeds } from "./entries";
 import { demoDesign } from "./look";
@@ -93,6 +95,8 @@ const DEMO_BUSINESS: Partial<Record<DemoId, string>> = {
   travel: "travel",
   // 278 Majd Motors, a business of its own (the car showroom's).
   car_showroom: "car_showroom",
+  // 310.8 Nasma, a real estate company.
+  realty: "real_estate",
   // 131.20 Leqaa is a shop, with the store's own demo and Zad.
   flowers: "shop",
   // 208 Lujain, the clothes shop, too.
@@ -143,6 +147,8 @@ export function screensOf(id: DemoId): AppScreen[] {
 
 /** What the entries a demo brings are called. */
 export type ItemNoun =
+  // 310
+  | "projects"
   | "courses"
   | "products"
   | "dishes"
@@ -192,6 +198,8 @@ const DEMO_ITEMS: Record<DemoId, () => DemoItems> = {
   travel: () => ({ list: "hotels", noun: "hotels", count: TRAVEL_HOTELS.length }),
   // 278 Majd Motors: the showroom's cars, new and used for sale and for rent (the sample cars).
   car_showroom: () => ({ list: "showroom_cars", noun: "cars", count: SHOWROOM_SAMPLE_CARS.length }),
+  // 310.7 Nasma's projects and properties (the samples).
+  realty: () => ({ list: "realty_projects", noun: "projects", count: REALTY_SAMPLE_PROJECTS.length + REALTY_SAMPLE_PROPERTIES.length }),
   // 131.20 Leqaa: its bouquets and add-ons.
   flowers: () => ({ list: "products", noun: "products", count: FLOWER_PRODUCTS.length }),
   // 208 Lujain: its clothes, shoes, bags and accessories.
@@ -231,6 +239,8 @@ export function studioDemoTemplate(id: StudioDemoId, look?: SignatureLook): Temp
   // 131.20 Leqaa too (a template's demo, as the premium academy): its main look (223 C where it has one).
   // 278 Majd Motors is its template Majd's project, as the premium academy is its own.
   if (id === SHOWROOM_DEMO) return TEMPLATES.find((t) => t.id === SHOWROOM_DEMO_TEMPLATE)!;
+  // 310.7 And Nasma its template's.
+  if (id === REALTY_DEMO) return TEMPLATES.find((t) => t.id === REALTY_TEMPLATE_ID)!;
   const own = TEMPLATES.find((t) => t.demo === id && t.look === (look ?? (id === PREMIUM_ACADEMY_DEMO || isStoreTemplateDemo(id) ? mainLookOf(id) : undefined)));
   if (own) return own;
   return TEMPLATES.find((t) => t.demo === id && !t.look) ?? TEMPLATES.find((t) => t.id === PREMIUM_ACADEMY_TEMPLATE)!;

@@ -86,6 +86,8 @@ PushTarget pushTarget(Map<String, dynamic> data) {
   final ride = value('ride_id');
   final complaint = value('complaint_id');
   final marketOrder = value('market_order_id');
+  // 310 A real estate office's client.
+  final realtyClient = value('lead_id');
   final excuse = value('school_excuse_id');
   final report = value('school_report_id');
   final leave = value('leave_id');
@@ -93,7 +95,19 @@ PushTarget pushTarget(Map<String, dynamic> data) {
   final storeRequest = value('store_request_id');
   // 272 A website's WooCommerce order (kind new_site_order).
   final siteOrder = id('site_order_id');
-  final location = foodOrder != null
+  // 315 An entry of what the app holds (a test drive, a trip) opens itself.
+  final contentKind = value('content_kind');
+  final contentId = value('content_id');
+  // 315 The contract with Yallapp, whose week ends.
+  final location = value('open') == 'contract'
+      ? Paths.contract
+      : contentKind != null && contentId != null
+      ? Paths.contentItem(
+          contentKind,
+          contentId,
+          parent: value('content_parent'),
+        )
+      : foodOrder != null
       ? Paths.foodOrder(foodOrder)
       : shipment != null
       ? Paths.shipment(shipment)
@@ -103,6 +117,8 @@ PushTarget pushTarget(Map<String, dynamic> data) {
       ? Paths.complaint(complaint)
       : marketOrder != null
       ? Paths.marketOrder(marketOrder)
+      : realtyClient != null
+      ? Paths.realtyClient(realtyClient)
       : excuse != null
       ? Paths.schoolReview('excuses', excuse)
       : report != null

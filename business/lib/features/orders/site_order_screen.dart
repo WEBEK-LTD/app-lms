@@ -6,6 +6,7 @@ import '../../core/providers.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
+import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/contact.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
@@ -14,6 +15,7 @@ import '../studio/studio_widgets.dart' show IconLine;
 import 'order_screen.dart' show IconText, OrderLines, OrderPayment;
 import 'order_print.dart';
 import 'order_actions.dart' show OrderActions, orderStatusLabel, orderTone;
+import 'order_text.dart';
 
 final siteOrderProvider = FutureProvider.autoDispose.family<Order, int>(
   (ref, id) => ref.watch(apiProvider).siteOrder(ref.watch(appIdProvider), id),
@@ -58,7 +60,12 @@ class _SiteOrderScreenState extends ConsumerState<SiteOrderScreen> {
               ? l10n.order
               : l10n.websiteOrderTitle(isolate(loaded.label)),
         ),
-        actions: [if (loaded != null) OrderPrintButton(order: loaded)],
+        actions: [
+          if (loaded != null) ...[
+            OrderPrintButton(order: loaded),
+            OrderShareButton(order: loaded),
+          ],
+        ],
       ),
       bottomNavigationBar: editUrl == null && next.isEmpty
           ? null
@@ -73,8 +80,10 @@ class _SiteOrderScreenState extends ConsumerState<SiteOrderScreen> {
                     OrderActions(
                       key: const ValueKey('site-order-actions'),
                       order: loaded!,
-                      onChanged: (_) =>
-                          ref.invalidate(siteOrderProvider(widget.orderId)),
+                      onChanged: (_) {
+                        ref.invalidate(siteOrderProvider(widget.orderId));
+                        detailChanged(context);
+                      },
                     ),
                   if (next.isNotEmpty && editUrl != null)
                     const SizedBox(height: 10),
@@ -156,11 +165,14 @@ class _SiteOrderBody extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                order.paidAt == null
-                    ? l10n.placedAt(context.dateTime(order.createdAt))
-                    : l10n.paidAt(context.dateTime(order.paidAt!)),
+                l10n.placedAt(context.dateTime(order.createdAt)),
                 style: theme.textTheme.bodySmall,
               ),
+              if (order.paidAt != null)
+                Text(
+                  l10n.paidAt(context.dateTime(order.paidAt!)),
+                  style: theme.textTheme.bodySmall,
+                ),
               const SizedBox(height: 8),
               Text(
                 order.nextStatuses.isEmpty

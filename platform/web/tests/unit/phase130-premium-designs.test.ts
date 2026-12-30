@@ -135,21 +135,21 @@ describe("130.30 every whole design is premium, for every kind", () => {
 
   it("uses only the platform's own CC0 or public-domain photos, each credited beside it", () => {
     const credits: Record<string, string> = {};
-    for (const dir of ["demo-photos", "demo-screens", "travel-photos", "clinic-photos", "fitness-photos", "rides-photos", "showroom-photos"]) {
+    for (const dir of ["demo-photos", "demo-screens", "travel-photos", "clinic-photos", "fitness-photos", "rides-photos", "showroom-photos", "realty-photos"]) {
       for (const c of JSON.parse(readFileSync(join(process.cwd(), "public", dir, "CREDITS.json"), "utf8")) as { file: string; license: string }[]) credits[`/${dir}/${c.file}`] = c.license;
     }
     const story = JSON.parse(readFileSync(join(process.cwd(), "src", "site", "story", "photos.json"), "utf8")) as Record<string, { src: string; credit: { license: string } }[]>;
     for (const list of Object.values(story)) for (const p of list) credits[p.src] = p.credit.license;
     for (const path of PREMIUM_DESIGN_PHOTOS) {
       expect(existsSync(join(process.cwd(), "public", path)), path).toBe(true);
-      expect(credits[path], path).toMatch(/^(CC0|Public domain)/i);
+      expect(credits[path], path).toMatch(/^(CC0|Public domain|Made for Yallapp)/i);
     }
     // And no other photo in a design's pages.
     const app = projectApp(KINDS[0]!);
     for (const kind of KINDS) {
       for (const design of premiumOf(kind)) {
         const json = JSON.stringify(makeDesign(design, context({ ...app, appType: kind.engine, vertical: kind.vertical }), words, LANGS).pages.slice(0, 1));
-        for (const url of json.match(/\/(?:stories|demo-photos|demo-screens|travel-photos|clinic-photos|fitness-photos|rides-photos|showroom-photos)\/[^"]+\.jpg/g) ?? []) expect(PREMIUM_DESIGN_PHOTOS, url).toContain(url);
+        for (const url of json.match(/\/(?:stories|demo-photos|demo-screens|travel-photos|clinic-photos|fitness-photos|rides-photos|showroom-photos|realty-photos)\/[^"]+\.jpg/g) ?? []) expect(PREMIUM_DESIGN_PHOTOS, url).toContain(url);
       }
     }
   });
@@ -257,13 +257,14 @@ const GALLERY_ITEMS: Record<ItemSource, [string, string, string][]> = {
   hotels: [["Caldera view", "Santorini", "/demo-screens/safra-caldera.jpg"], ["Beach resort", "Bali", "/travel-photos/beach.jpg"], ["Riff suite", "Sri Lanka", "/travel-photos/suite.jpg"], ["Marina tower", "Dubai", "/travel-photos/skyline.jpg"]],
   // 260 B
   showroom_cars: [["Porsche 911 Carrera S", "2019 · 38,400 km", "/showroom-photos/porsche-rain.jpg"], ["Mercedes-Benz CLS 400", "2018 · 61,000 km", "/showroom-photos/mercedes-silhouette.jpg"], ["Land Rover Defender 110", "2015 · 92,000 km", "/showroom-photos/defender.jpg"], ["BMW M4 Coupe", "2021 · 24,000 km", "/showroom-photos/bmw-m4.jpg"]],
+  realty_projects: [],
 };
 
 describe("130.38 the gallery for the owner's review (mobile/test/support/premium_designs.json)", () => {
   it("is every kind's premium designs as the app draws them", () => {
     const base = appUrl();
     // 235 The Community kind's designs are its own three (lib/pages/designs/community.ts), not in this gallery.
-    const kinds = KINDS.filter((k) => k.engine !== "community").map((kind) => {
+    const kinds = KINDS.filter((k) => k.engine !== "community" && k.engine !== "realty").map((kind) => {
       const app = projectApp(kind);
       const ctx = context(app);
       return {

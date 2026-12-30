@@ -154,9 +154,11 @@ export function parseDeliverySettings(form: Record<string, string>, saved: Deliv
     foodValues = { cuisines: parsed.cuisines, foodCourierJob: foodCourierJob ?? "accepted", timezone: timezone ?? DEFAULT_FOOD_TIMEZONE };
   }
   if (Object.keys(errors).length || !currency || !pricing || !tracking || !assignment) return { ok: false, errors };
+  // 315 What other pages keep in the same row (a marketplace's settings and its couriers' terms, rides, maps) stays.
   return {
     ok: true,
     value: {
+      ...saved,
       currency,
       pricing,
       fixedCents,
