@@ -6576,4 +6576,4 @@ release; it goes to Google Play from there, and the phone app isn't touched.
 |---|---|---|
 | [x] | 319.1 The release workflow's `wear_run`: the bundle of a release from main to the watch's internal testing, then that build to production. In that file because Google's sign-in trusts no other (a workflow of its own was refused) | `test_send_for_review.py` |
 | [x] | 319.2 Google Play's pictures of the watch, in English, Arabic and Turkish | `StorePicturesTest.kt`, `test_business_store.py` |
-| [ ] | 319.3 1.0.10 on the watch's testing track, then Google's review | after the merge |
+| [x] | 319.3 1.0.10 (build 311) on the watch's testing track with its pictures, then sent to production for Google's review, 30 December | runs 52857593982, 52857829604 |
