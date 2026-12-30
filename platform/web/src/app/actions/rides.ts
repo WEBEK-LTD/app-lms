@@ -11,7 +11,7 @@ import { getStore } from "@/lib/data";
 import type { App, DriverDocument } from "@/lib/data/types";
 import { courierPlistProblem } from "@/lib/delivery/courier-app";
 import { deliverySettingsOf } from "@/lib/delivery/settings";
-import { formValues, type FormState } from "@/lib/forms";
+import { contactOf, formValues, type FormState } from "@/lib/forms";
 import { hostedSignInMethods } from "@/lib/hosted/sign-in-methods";
 import { imageType } from "@/lib/images";
 import { assignRide, cancelByCompany } from "@/lib/rides/flow";
@@ -211,7 +211,8 @@ export async function saveDriverAction(_: FormState, formData: FormData): Promis
     if (documents.length >= RIDES_LIMITS.documents) return { errors: { document: `A driver can have up to ${RIDES_LIMITS.documents} documents.` }, values };
     documents.push({ label, assetId: newPaper.assetId });
   }
-  const { name, phone, email, vehicleTypeId, carModel, carColor, plate, commissionBp } = parsed.value;
+  const { phone, email } = contactOf(formData, parsed.value, existing);
+  const { name, vehicleTypeId, carModel, carColor, plate, commissionBp } = parsed.value;
   const driver = { ...before, photoAssetId: photo.assetId ?? (formData.get("removePhoto") === "on" ? null : before.photoAssetId), vehicleTypeId, carModel, carColor, plate, commissionBp, documents };
   const vehicle = [carColor, carModel].filter(Boolean).join(" ") || null;
   if (existing) {

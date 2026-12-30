@@ -151,6 +151,8 @@ export function contentFor(content: PhoneContent, pages: readonly PhonePage[]): 
       list("courses", null, content.items.courses.length);
       if (!categories.has("courses")) categories.set("courses", "names");
     }
+    // 313 A flower look's shop shows its filters: the categories' names.
+    if (plain?.look === "cards" && plain.shop && !categories.has("products")) categories.set("products", "names");
     for (const { from, most } of plain ? plainScreenTakes(plain) : []) {
       if (isRows(from)) rows[from] = Math.max(rows[from] ?? 0, most);
       else list(from, null, most);

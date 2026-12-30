@@ -21,7 +21,7 @@ function ItemLink({ item, onFollow }: { item: BellItem; onFollow: () => void }) 
   if (!item.linkUrl || !item.linkLabel) return null;
   const className = "inline-flex items-center gap-1 self-start text-sm font-semibold";
   return item.linkUrl.startsWith("/") ? (
-    <Link href={item.linkUrl} onClick={onFollow} className={className}>
+    <Link href={item.linkUrl} prefetch={false} onClick={onFollow} className={className}>
       {item.linkLabel}
       <Icon name="arrow_forward" size={16} />
     </Link>

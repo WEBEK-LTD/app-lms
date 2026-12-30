@@ -1,14 +1,18 @@
 import { chooseApp, getClientContext } from "@/lib/auth/session";
 import { appUrl } from "@/lib/env";
 import { isPlan } from "@/lib/plans";
+import { isPrefetch, nothingAhead } from "@/lib/prefetch";
 import { isPeriodKey } from "@/lib/billing/periods";
 
 /**
  * GET /dashboard/open?app=<id>&to=renew|change-plan|subscription|renewals|users|app-sign-in|media|builds|chat|addons: the links in the
  * owner emails and dashboard notices (13.2, 13.4). Opens the dashboard on
  * that app (only one of the signed-in client's own) and goes to the page.
+ * 317.9 Not when a page that shows the link reads it ahead: the app being
+ * worked on would change by itself.
  */
 export async function GET(request: Request): Promise<Response> {
+  if (isPrefetch(request)) return nothingAhead();
   const url = new URL(request.url);
   const go = (path: string) => new Response(null, { status: 303, headers: { location: `${appUrl()}${path}` } });
   const context = await getClientContext();

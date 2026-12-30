@@ -11,7 +11,8 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import type { SchoolLeave, SchoolLeaveKind, SchoolLeaveStatus, SchoolPerson } from "@/lib/data/types";
 import { appPlan } from "@/lib/entitlements";
-import { mediaLink } from "@/lib/media/files";
+import { sentFileLinks } from "@/lib/media/files";
+import { getMediaStorage } from "@/lib/media/storage";
 import { checkinBoard } from "@/lib/school/checkin";
 import { schoolToday } from "@/lib/school/service";
 import { schoolSettingsOf } from "@/lib/school/settings";
@@ -37,7 +38,7 @@ function hoursLine(person: SchoolPerson, t: DashT): string | null {
   return t("school.workHoursLine", { days: days.join(", "), start: timeOf(hours.startMinute), end: timeOf(hours.endMinute) });
 }
 
-function LeaveItem({ leave, person, t, timezone }: { leave: SchoolLeave; person: SchoolPerson | undefined; t: DashT; timezone: string }) {
+function LeaveItem({ leave, person, openFile, t, timezone }: { leave: SchoolLeave; person: SchoolPerson | undefined; openFile: (id: string) => string; t: DashT; timezone: string }) {
   const answered = leave.answeredAt ? utcToLocal(leave.answeredAt, timezone).date : null;
   return (
     <li data-leave={leave.id} className="flex flex-col gap-3 border-t border-line-soft px-5 py-3.5 first:border-t-0 sm:px-6">
@@ -50,7 +51,7 @@ function LeaveItem({ leave, person, t, timezone }: { leave: SchoolLeave; person:
           </span>
           {leave.note ? <span className="text-[14px] whitespace-pre-line text-ink-4">{leave.note}</span> : null}
           {leave.file ? (
-            <a href={mediaLink(appUrl(), leave.file.fileId)} target="_blank" rel="noreferrer" className="text-[14px]">
+            <a href={openFile(leave.file.fileId)} target="_blank" rel="noreferrer" className="text-[14px]">
               {t("school.leaveDocument")}: {leave.file.name}
             </a>
           ) : null}
@@ -105,6 +106,7 @@ export default async function SchoolStaffPage() {
     appPlan(store, license, now),
   ]);
   const settings = schoolSettingsOf(saved, app);
+  const openFile = await sentFileLinks(store, getMediaStorage(), app.id, appUrl(), leave.map((l) => l.file));
   const board = new Map((await checkinBoard(store, app, schoolToday(settings, now), now)).map((b) => [b.person.id, b]));
   const workers = people.filter((p) => p.role === "teacher" || p.role === "staff");
   const byId = new Map(people.map((p) => [p.id, p]));
@@ -150,7 +152,7 @@ export default async function SchoolStaffPage() {
         ) : null}
         <ul className="m-0 flex list-none flex-col p-0">
           {ordered.map((l) => (
-            <LeaveItem key={l.id} leave={l} person={byId.get(l.personId)} t={t} timezone={settings.timezone} />
+            <LeaveItem key={l.id} leave={l} openFile={openFile} person={byId.get(l.personId)} t={t} timezone={settings.timezone} />
           ))}
         </ul>
       </Panel>

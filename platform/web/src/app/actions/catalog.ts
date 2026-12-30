@@ -32,7 +32,7 @@ import { parseVariants } from "@/lib/catalog/variants";
 import { getBoutique } from "@/lib/catalog/boutiques";
 import { parseDetailsForm } from "@/lib/catalog/details";
 import { readProductNumbers } from "@/lib/catalog/product-fields";
-import { readProductTranslations } from "@/lib/catalog/product-langs";
+import { keptWords, readProductTranslations } from "@/lib/catalog/product-langs";
 import { parseOptionGroups } from "@/lib/catalog/options";
 import { catalogSettings, encryptOwnPayment, isOwnPayment, ownPaymentInput } from "@/lib/catalog/settings";
 import { newId } from "@/lib/crypto/tokens";
@@ -282,15 +282,16 @@ export async function saveProductAction(_: FormState, formData: FormData): Promi
     categoryIds,
     imageAssetIds,
     stock,
-    digital: formData.get("digital") === "on",
+    // 317 What a dish's form doesn't ask for stays as it was.
+    digital: app.vertical === "restaurant" ? (existing?.digital ?? false) : formData.get("digital") === "on",
     featured: formData.get("featured") === "on",
     active: formData.get("active") === "on",
     sku: values.sku || null,
     // 131 Its weight, for shipping by weight.
     weightGrams: numbers.weightGrams,
     // 210 Its size in cm and the days it takes to make.
-    dimensions: sizeAndDays.dimensions,
-    makeDays: sizeAndDays.makeDays,
+    dimensions: formData.has("width") ? sizeAndDays.dimensions : (existing?.dimensions ?? null),
+    makeDays: formData.has("makeMin") ? sizeAndDays.makeDays : (existing?.makeDays ?? null),
     // 211 Its specifications; kept as they were when the form has no field for them.
     specs: formData.has("specs") ? (specs.ok ? specs.specs : null) : (existing?.specs ?? null),
     addon,
@@ -301,7 +302,7 @@ export async function saveProductAction(_: FormState, formData: FormData): Promi
     // 110.2 A sample product saved here is the owner's from now on.
     sample: false,
     brand: values.brand || null,
-    translations: readProductTranslations((field) => String(formData.get(field) ?? ""), langWords(formData)),
+    translations: keptWords(existing, langWords(formData), readProductTranslations((field) => String(formData.get(field) ?? ""), langWords(formData))),
     vendorId,
   };
   if (existing) await store.updateCatalogProduct(app.id, existing.id, input, now);

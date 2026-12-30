@@ -180,7 +180,8 @@ async function watchJobs(deps: WatchDeps): Promise<WatchReport> {
         detail:
           `Its last good run was ${s.last!.toISOString().slice(0, 16).replace("T", " ")} UTC. ` +
           (s.job === "pipeline"
-            ? "Look at GitHub › Actions › Build client apps (its secrets, BUILD_PIPELINE_TOKEN and PLATFORM_API_URL)."
+            ? (deps.dispatch ? "The platform starts it by itself after 3 quiet hours, so something stops its runs. " : "") +
+              "Look at GitHub › Actions › Build client apps (its secrets, BUILD_PIPELINE_TOKEN and PLATFORM_API_URL)."
             : "Look at Netlify › Functions (its log), and that INTERNAL_JOB_SECRET is set."),
         link: "/admin/watching",
       },

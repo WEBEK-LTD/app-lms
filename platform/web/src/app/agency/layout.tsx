@@ -45,7 +45,7 @@ export default async function AgencyLayout({ children }: { children: React.React
       label: t("agency.navAccount"),
       items: [
         // The agency's own account: its own apps, team and plan, in the regular dashboard.
-        { href: "/agency/own", label: t("agency.ownApps"), icon: "apps" },
+        { href: "/agency/own", label: t("agency.ownApps"), icon: "apps", prefetch: false },
         { href: contact.whatsappUrl, label: t("nav.support"), icon: "support_agent", external: true },
       ],
     },

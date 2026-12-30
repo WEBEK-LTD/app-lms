@@ -3,6 +3,7 @@ import type { Pickable, PickableEntry, ScreenRow, ScreenRows } from "@/lib/hoste
 import { isRtl } from "@/lib/i18n/locales";
 import type { ItemSource } from "@/lib/pages/types";
 import { listEntries } from "@/lib/studio/list-entries";
+import { FlowerShop } from "./flower-elements";
 import { rowsIcon, type PlainRows, type PlainScreen } from "@/lib/studio/plain-screens";
 import { ONE_LINE } from "./leading";
 import { mirrored } from "./mirrored";
@@ -127,6 +128,12 @@ export function PlainScreenDrawing({ screen, title, pickable, dark, background, 
       <span style={{ fontSize: 13, lineHeight: 1.5, color: soft, maxWidth: 250 }}>{words.own}</span>
     </span>
   );
+
+  // 313 A flower look's own shop.
+  if (screen.look === "cards" && screen.shop) {
+    const groups = (pickable.categories?.products ?? []).filter((c) => !c.parent_id).slice(0, 4).map((c) => c.name);
+    return <FlowerShop look={screen.shop} entries={rowsOf(pickable, screen.from, lang).slice(0, screen.most)} filters={groups} dark={night} lang={lang} brand={brand} search={search} top={top} />;
+  }
 
   const sample = screen.look === "own" && screen.id ? pickable.screens?.[screen.id] : undefined;
   if (screen.look === "own" && sample) {
