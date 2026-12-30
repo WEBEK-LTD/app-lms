@@ -346,7 +346,7 @@ export const CONTENT_PAGES: ContentPage[] = [
     title: "FAQ",
     path: "/faq",
     revalidate: { path: "/faq" },
-    fields: [...PAGE_HEADER, { name: "entries", label: "Questions and answers", kind: "markdown", max: 30_000, hint: `${FAQ_HINT} ${CONTACT_HINT}` }],
+    fields: [...PAGE_HEADER, { name: "entries", label: "Questions and answers", kind: "markdown", max: 30_000, hint: `${FAQ_HINT} ${CONTACT_HINT} The free trial's question comes after “How do I pay?” on its own, while Admin › Plans gives one.` }],
     defaults: {
       eyebrow: "FAQ",
       title: "Questions, answered",

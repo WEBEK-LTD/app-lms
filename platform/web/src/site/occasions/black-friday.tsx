@@ -21,6 +21,7 @@ import { allSolutionsFor, planFor, screenAltFor } from "@/lib/marketing-lang";
 import { linesBeside } from "@/lib/plan-highlights";
 import { hasFeature, plansForSale, type PlanInfo, type PriceView } from "@/lib/plans";
 import type { JsonLd } from "@/lib/seo";
+import { siteTrial, trialPeriod, trialText, type SiteTrial } from "@/lib/site-trial";
 import { yallappBilling } from "@/lib/settings/platform";
 import { LANGS } from "@/i18n/config";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
@@ -34,6 +35,7 @@ import "./black-friday.css";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 import { OccasionFrame } from "@/site/occasion-sections";
 import { TemplateBody } from "@/site/page-templates";
+import { TrialNote, TrialPrice } from "@/site/trial";
 
 /**
  * 124 Black Friday's page, /black-friday in every language, told as one
@@ -465,7 +467,7 @@ function PriceDrop({ lang, t, fill, price, percent }: { lang: Lang; t: OccasionT
   );
 }
 
-function PlanCard({ lang, t, plan, price, on, family, percent }: { lang: Lang; t: OccasionText; plan: PlanInfo; price: OccasionPlanPrice | null; on: boolean; family: "regular" | "studio"; percent: number }) {
+function PlanCard({ lang, t, plan, price, on, family, percent, view, trial }: { lang: Lang; t: OccasionText; plan: PlanInfo; price: OccasionPlanPrice | null; on: boolean; family: "regular" | "studio"; percent: number; view: PriceView; trial: SiteTrial | null }) {
   const m = messagesFor(lang).plans;
   const shown = planPriceFor(lang, plan, { display: price?.full.currency ?? "EGP", egpPerUsd: null });
   // 133 Any period.
@@ -474,6 +476,8 @@ function PlanCard({ lang, t, plan, price, on, family, percent }: { lang: Lang; t
   // 291.2 The card's prices in the visitor's currency (the price drop's scene above stays in dollars, as rendered).
   const saved = price?.offer ? <Price money={{ cents: price.full.cents - price.offer.cents, currency: price.full.currency }} lang={lang} /> : null;
   const featured = plan.featured === true;
+  // 320 The free trial comes before the first charge: with the code, the lowered one.
+  const trialLine = price ? <TrialPrice trial={trial} plan={plan} view={view} lang={lang} first={on ? price.offer : null} className="bf-plan-first bf-plan-trial" /> : null;
   const lines =
     family === "regular"
       ? planLimitLinesFor(lang, plan)
@@ -521,6 +525,7 @@ function PlanCard({ lang, t, plan, price, on, family, percent }: { lang: Lang; t
             </span>
             {saved ? <span className="bf-plan-save"><SaveLine lang={lang} t={t} saved={saved} /></span> : null}
             <span className="bf-plan-first">{withPrice(formatMessage(lang, t.plans.firstPayment, { price: "{price}", period: per ?? "" }), <Price money={price.full} lang={lang} />)}</span>
+            {trialLine}
           </div>
         ) : price ? (
           <div className="bf-plan-price">
@@ -530,6 +535,7 @@ function PlanCard({ lang, t, plan, price, on, family, percent }: { lang: Lang; t
               </span>
               <span className="bf-plan-per">{per}</span>
             </span>
+            {trialLine}
           </div>
         ) : (
           <div className="bf-plan-price">
@@ -565,24 +571,24 @@ function PlanCard({ lang, t, plan, price, on, family, percent }: { lang: Lang; t
           signedIn={formatMessage(lang, m.choose, { plan: plan.name })}
           className={`bf-btn ${featured ? "bf-btn-gold" : "bf-btn-line"} bf-plan-cta`}
         >
-          {formatMessage(lang, m.startWith, { plan: plan.name })}
+          {trial && trialPeriod(trial, plan, view, null) ? trialText(lang, trial, "start", { plan: plan.name }) : formatMessage(lang, m.startWith, { plan: plan.name })}
         </AccountLink>
       </div>
     </li>
   );
 }
 
-function PlanList({ lang, t, plans, prices, on, family, percent }: { lang: Lang; t: OccasionText; plans: PlanInfo[]; prices: Map<string, OccasionPlanPrice | null>; on: boolean; family: "regular" | "studio"; percent: number }) {
+function PlanList({ lang, t, plans, prices, on, family, percent, view, trial }: { lang: Lang; t: OccasionText; plans: PlanInfo[]; prices: Map<string, OccasionPlanPrice | null>; on: boolean; family: "regular" | "studio"; percent: number; view: PriceView; trial: SiteTrial | null }) {
   return (
     <ul className="bf-rack" data-plan-family={family}>
       {plans.map((plan) => (
-        <PlanCard key={plan.id} lang={lang} t={t} plan={plan} price={prices.get(plan.id) ?? null} on={on} family={family} percent={percent} />
+        <PlanCard key={plan.id} lang={lang} t={t} plan={plan} price={prices.get(plan.id) ?? null} on={on} family={family} percent={percent} view={view} trial={trial} />
       ))}
     </ul>
   );
 }
 
-export function Plans({ lang, t, view, fill, regular, studio, prices, contact }: { lang: Lang; t: OccasionText; view: OccasionView; fill: Fill; regular: PlanInfo[]; studio: PlanInfo[]; prices: Map<string, OccasionPlanPrice | null>; priceView: PriceView; contact: Contact }) {
+export function Plans({ lang, t, view, fill, regular, studio, prices, priceView, contact, trial }: { lang: Lang; t: OccasionText; view: OccasionView; fill: Fill; regular: PlanInfo[]; studio: PlanInfo[]; prices: Map<string, OccasionPlanPrice | null>; priceView: PriceView; contact: Contact; trial: SiteTrial | null }) {
   const plansOn = view.occasion.plans;
   // Studio first (the owner's rule for every page with prices): its tab, and its plan in the price drop.
   const families = (view.on ? (plansOn === "all" ? ["studio", "regular"] : [plansOn]) : ["studio", "regular"]) as ("regular" | "studio")[];
@@ -597,7 +603,7 @@ export function Plans({ lang, t, view, fill, regular, studio, prices, contact }:
         </WhatsAppLink>
       </p>
     ) : (
-      <PlanList lang={lang} t={t} plans={family === "studio" ? studio : regular} prices={prices} on={view.on} family={family} percent={view.occasion.percent} />
+      <PlanList lang={lang} t={t} plans={family === "studio" ? studio : regular} prices={prices} on={view.on} family={family} percent={view.occasion.percent} view={priceView} trial={trial} />
     );
   const tabs = families.map((f) => ({ id: f, label: f === "regular" ? t.plans.regular : t.plans.studio, icon: f === "regular" ? ("apps" as const) : ("dashboard_customize" as const), note: f === "regular" ? t.plans.regularText : t.plans.studioText }));
   return (
@@ -607,6 +613,7 @@ export function Plans({ lang, t, view, fill, regular, studio, prices, contact }:
         {view.on && !drop ? <SceneStory scene={t.plans.scene} fill={fill} /> : null}
         <SectionHead id="bf-plans" eyebrow={t.plans.eyebrow} title={fill(view.on ? t.plans.title : t.plans.titleOver)} text={view.on ? t.plans.text : t.plans.textOver} />
         {families.length > 1 ? <Tabs label={t.plans.switchLabel} items={tabs} panels={families.map(panel)} /> : panel(families[0]!)}
+        <TrialNote trial={trial} plans={families.flatMap((f) => (f === "studio" ? studio : regular))} view={priceView} lang={lang} className="bf-small" />
         <div className="bf-small">
           <CurrencyNote lang={lang} />
         </div>
@@ -929,13 +936,13 @@ export function Final({ lang, t, view, fill }: { lang: Lang; t: OccasionText; vi
 /** What the page needs from the store, read once per request. */
 async function pageData(lang: Lang, now: Date) {
   const store = await getStore();
-  const [occasion, all, priceView, billing, contact] = await Promise.all([blackFridayOccasion(now), effectivePlans(store), visitorPriceView(store), yallappBilling(store), getContact()]);
+  const [occasion, all, priceView, billing, contact, trial] = await Promise.all([blackFridayOccasion(now), effectivePlans(store), visitorPriceView(store), yallappBilling(store), getContact(), siteTrial()]);
   // 133 The plans for sale, in the team's order.
   const regular = plansForSale(all, "regular").map((plan) => planFor(lang, plan));
   const studio = plansForSale(all, "studio").map((plan) => planFor(lang, plan));
   const provider: PaymentProviderId = billing.planProvider;
   const prices = new Map([...regular, ...studio].map((plan) => [plan.id, occasionPlanPrice(plan, occasion, priceView, provider)] as const));
-  return { occasion, regular, studio, priceView, prices, contact };
+  return { occasion, regular, studio, priceView, prices, contact, trial };
 }
 
 /** 281 part 5: what the page shows, read once per render (its sections and frame, src/site/occasion-sections.tsx). */

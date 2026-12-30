@@ -3,6 +3,7 @@ import { cache } from "react";
 import Link from "next/link";
 import { plansForSale } from "@/lib/plans";
 import { StudioPlansBand } from "./studio-plans-band";
+import { cardTrial, TrialNote } from "./trial";
 import { BrowserFrame, DASHBOARD_PATHS, DeviceFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
 import { brandCaps } from "@/components/brand-caps";
@@ -14,6 +15,7 @@ import { APP_STORES } from "@/lib/stores";
 import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
 import { visitorPriceView } from "@/lib/billing/display";
+import { siteTrial } from "@/lib/site-trial";
 import { getContact } from "@/lib/contact";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { getSiteContent } from "@/lib/content/get";
@@ -87,12 +89,12 @@ export const homeData = cache(async (lang: Lang) => {
   // 32 The same plans as the pricing page.
   const store = await getStore();
   // 52 Prices in the visitor's currency: 291.2 dollars as rendered, converted in the browser.
-  const [all, view] = await Promise.all([effectivePlans(store), visitorPriceView(store)]);
+  const [all, view, trial] = await Promise.all([effectivePlans(store), visitorPriceView(store), siteTrial()]);
   // 133 The plans for sale, in the team's order.
   const plans = plansForSale(all, "regular").map((plan) => planFor(lang, plan));
   // 103R Yallapp Studio's own plans under the regular ones: the ones the team offers.
   const studioPlans = plansForSale(all, "studio").map((plan) => planFor(lang, plan));
-  return { contact, view, plans, studioPlans };
+  return { contact, view, plans, studioPlans, trial };
 });
 
 /**
@@ -531,21 +533,22 @@ export function HomeSteps({ lang, w }: HomeSectionProps) {
 
 /** 205 Studio's own plans as on the pricing page: compact cards on its night band; Studio's first, the owner's rule for every page with prices. */
 export async function HomeStudioPlans({ lang, w }: HomeSectionProps) {
-  const { studioPlans, view, contact } = await homeData(lang);
-  return <StudioPlansBand lang={lang} plans={studioPlans} view={view} contact={contact} head={{ title: w("title"), text: w("text") }} link={{ href: localePath(lang, "/yallapp-studio"), label: w("link") }} />;
+  const { studioPlans, view, contact, trial } = await homeData(lang);
+  return <StudioPlansBand lang={lang} plans={studioPlans} view={view} contact={contact} trial={trial} head={{ title: w("title"), text: w("text") }} link={{ href: localePath(lang, "/yallapp-studio"), label: w("link") }} />;
 }
 
 export async function HomePlans(props: HomeSectionProps) {
   const { lang, w } = props;
-  const { plans, view } = await homeData(lang);
+  const { plans, view, trial } = await homeData(lang);
   const lp = (path: string) => localePath(lang, path);
   return (
     <Section tinted id="plans">
       <SectionTitle title={w("title")} text={optional(props, "text")} />
       {/* The plans' limits count up as they come into view (StoryEffects). */}
       <div data-reveal="">
-        <PlanCards plans={plans} view={view} headingLevel={3} lang={lang} />
+        <PlanCards plans={plans} view={view} headingLevel={3} lang={lang} trialOf={cardTrial(trial, view, lang, "m-0 -mt-3 text-[14px] leading-snug font-semibold text-ink-2")} />
       </div>
+      <TrialNote trial={trial} plans={plans} view={view} lang={lang} className="m-0 max-w-[760px] text-[15px] leading-relaxed text-ink-4" />
       <div data-currency-note="" className="text-ink-4">
         <CurrencyNote lang={lang} />
       </div>
