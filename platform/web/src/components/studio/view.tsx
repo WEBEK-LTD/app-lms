@@ -1009,7 +1009,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         return <SpinWheelCanvas dark={dark} lang={lang} title={text || null} color={color} />;
       case "look_scene":
         // 311 A look's living scene: its place in the look's colours; the app draws it alive with the shop's own products.
-        return <LookSceneCanvas node={n} title={text || null} dark={dark} name={p.editing ? (n.name ?? null) : null} />;
+        return <LookSceneCanvas node={n} title={text || null} dark={dark} name={p.editing ? (n.name ?? null) : null} lang={lang} />;
       case "live_shopping":
         // 289.17 The shop's live shopping as the app's banner while a live is on: Live now, its title and Watch.
         return <LiveShoppingCanvas dark={dark} lang={lang} title={text || null} color={color} />;

@@ -184,7 +184,9 @@ function tabPage(look: StoreLook) {
     const which = page.screen === "search" ? (["shop", "lkShop"] as const) : page.screen === "cart" ? (["cart", "lkBag"] as const) : null;
     if (!which) return base;
     const { id } = kit(ctx, s.ink);
-    return { ...base, header: overScene(look, which[0] === "shop" ? ["search", "cart"] : ["search"]), body: { ...page.body, id: page.body.id || id(), children: [scene(ctx, look, which[0], which[1])] } };
+    // Its word in the app's other languages too, as the home's.
+    const { ctx: words, translate } = translating(ctx);
+    return { ...base, header: overScene(look, which[0] === "shop" ? ["search", "cart"] : ["search"]), body: { ...page.body, id: page.body.id || id(), children: [translate(scene(words, look, which[0], which[1]))] } };
   };
 }
 
@@ -237,6 +239,11 @@ export function storeLookProject(look: StoreLook): TemplateProject {
       return [{ slug: page.slug, ...sigTexts(ctx, { title: page.title }), studio: page.studio }];
     },
   };
+}
+
+/** The word each look's scene has as a template makes it; none: the scene has no word. */
+export function lookSceneWord(look: StoreLook, which: LookScene): SectionWord | null {
+  return which === "hero" ? STORE_LOOKS_SPEC[look].hero : which === "shop" ? "lkShop" : which === "cart" ? "lkBag" : null;
 }
 
 /** The looks as templates of the clothes shop (lib/studio/sections.ts TEMPLATES; lib/studio/shop-types.ts counts their projects as clothes shops). */

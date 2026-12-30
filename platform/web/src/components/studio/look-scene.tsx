@@ -1,12 +1,17 @@
 import { getImageProps } from "next/image";
-import { STORE_LOOKS_SPEC } from "@/lib/studio/store-looks";
+import { LOOK_SCENE_HEIGHTS } from "@/lib/studio/look-scene-heights";
+import { lookSceneWord, STORE_LOOKS_SPEC } from "@/lib/studio/store-looks";
+import { STORE_LOOK_WORDS } from "@/lib/studio/words/store-looks";
 import type { LookScene, StudioNode } from "@/lib/pages/types";
 
 /**
- * 311 Studio's canvas for a `look_scene`: its place, in the look's colours
- * and face, with its words and a garment in it. The scene itself is the app's own (its
- * water, its wardrobe, its film: mobile/lib/modules/shared/pages/looks) and
- * shows, alive, in the live preview and in the app.
+ * 311 Studio's canvas for a `look_scene`: a picture of the scene as the app
+ * draws it (public/looks-scenes, made by
+ * mobile/test/looks/look_scene_pictures.dart), while its words are the
+ * template's own, in the three languages it has pictures in. With other
+ * words, or in another language, its place in the look's colours and face
+ * with those words and a garment in it. Alive it shows in the live preview
+ * and in the app.
  */
 
 /** The scenes' own heights at 390 points wide, as the app gives them. */
@@ -22,9 +27,31 @@ const GARMENTS: Record<LookScene, readonly string[]> = {
   categories: ["polo-forest", "tee-white", "trousers-sand"],
 };
 
-export function LookSceneCanvas({ node, title, dark, name }: { node: StudioNode; title: string | null; dark: boolean; name: string | null }) {
+/** The scene's picture, when its words are the ones it was drawn with. */
+function pictureOf(node: StudioNode, title: string | null, dark: boolean, lang: string): { src: string; height: number } | null {
+  const s = node.look_scene;
+  if (!s || node.images?.length || !(lang === "en" || lang === "ar" || lang === "tr")) return null;
+  const words = STORE_LOOK_WORDS[lang] as Partial<Record<string, string>>;
+  const word = lookSceneWord(s.look, s.scene);
+  if ((word ? words[word] : null) !== (title || null)) return null;
+  const night = dark && !STORE_LOOKS_SPEC[s.look].night;
+  const file = `${s.look}-${s.scene}-${lang}${night ? "-night" : ""}`;
+  const height = LOOK_SCENE_HEIGHTS[`${s.look}-${s.scene}-${lang}`];
+  return height ? { src: `/looks-scenes/${file}.webp`, height } : null;
+}
+
+export function LookSceneCanvas({ node, title, dark, name, lang }: { node: StudioNode; title: string | null; dark: boolean; name: string | null; lang: string }) {
   const s = node.look_scene;
   if (!s) return null;
+  const picture = pictureOf(node, title, dark, lang);
+  if (picture) {
+    return (
+      <span data-look-scene={`${s.look}/${s.scene}`} style={{ display: "block", width: "100%", overflow: "hidden", ...(typeof node.height === "number" ? { height: node.height } : { aspectRatio: `390 / ${picture.height}` }) }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={getImageProps({ src: picture.src, alt: "", width: 320, height: 320 }).props.src} alt={title ?? name ?? ""} loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }} />
+      </span>
+    );
+  }
   const look = STORE_LOOKS_SPEC[s.look];
   const { ink: k } = look;
   const top = s.scene !== "products" && s.scene !== "categories";
