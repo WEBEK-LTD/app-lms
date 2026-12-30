@@ -173,7 +173,7 @@ void main() {
                   .first;
               tester.state<ScrollableState>(list).position.jumpTo(by);
             }
-            for (var i = 0; i < 80; i++) {
+            for (var i = 0; i < int.parse(env('PUMPS', '80')); i++) {
               await tester.pump(const Duration(milliseconds: 25));
             }
           },

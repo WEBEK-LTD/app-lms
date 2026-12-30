@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../../../../core/theme/app_theme.dart' show overlayStyleOn;
 import '../dye_bath.dart';
 import '../look_piece.dart';
 import '../look_scene.dart';
@@ -48,7 +50,7 @@ class _Bath extends StatelessWidget {
     final tall = hero
         ? (a.height ?? (screen - 92).clamp(560.0, 1100.0)) + 84
         : a.height ?? own!;
-    return DyeBath(
+    final bath = DyeBath(
       dyes: p.dyes,
       selected: dye,
       onSelect: (i) => a.onDye?.call(i),
@@ -64,6 +66,11 @@ class _Bath extends StatelessWidget {
       letters: !piece,
       beads: beads,
       child: hero ? _Edge(a, tones) : null,
+    );
+    // The phone's clock lies on the wall, whatever the page's own colour is.
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: overlayStyleOn(tones.wall),
+      child: bath,
     );
   }
 }

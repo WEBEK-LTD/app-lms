@@ -19,10 +19,17 @@ class LookWord {
       painter.computeDistanceToActualBaseline(TextBaseline.alphabetic);
 
   /// How high the word stands over the pool, so a last letter that hangs
-  /// under the line (ر, ز, و) is still read.
-  double get lift => text.isNotEmpty && 'رزو'.contains(text[text.length - 1])
-      ? (painter.text!.style!.fontSize! * 0.16)
-      : 0;
+  /// under the line (ر, ز, و), or a Latin one anywhere (g, y, ş), is still
+  /// read.
+  double get lift {
+    final size = painter.text!.style!.fontSize!;
+    if (_hangs.hasMatch(text)) return size * .23;
+    return text.isNotEmpty && 'رزو'.contains(text[text.length - 1])
+        ? size * .16
+        : 0;
+  }
+
+  static final _hangs = RegExp('[gjpqyQçşğÇŞ]');
 
   /// Arabic letters that never join the letter after them.
   static const _ends = 'اأإآدذرزوؤءةى';

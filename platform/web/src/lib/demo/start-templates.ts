@@ -4,7 +4,8 @@ import { TEMPLATES, type TemplateInfo } from "../studio/sections";
 import { SECTION_DEMOS, SHOP_SECTIONS, SHOP_TYPES, shopTypeOfDemo } from "../studio/shop-types";
 import type { SignatureLook } from "../studio/demo-designs/signature";
 import { demoKind, isStudioDemo, PREMIUM_ACADEMY_TEMPLATE, STUDIO_DEMO_TYPES, type DemoId, type StudioDemoId } from "./constants";
-import { demoPageCount, lookColour, lookShotName, pickerPath, pickerSections, startLooks, studioDemoTemplate } from "./picker";
+import { isStoreLook, LOOK_PIECES } from "../samples/looks";
+import { demoItems, demoPageCount, lookColour, lookShotName, pickerPath, pickerSections, startLooks, studioDemoTemplate, type DemoItems } from "./picker";
 
 /**
  * 295 Every template of Yallapp Studio on /start. The page showed each demo
@@ -98,6 +99,11 @@ export function templatePages(t: StartTemplate): number {
   const pages = pagesMade.get(t.id) ?? demoPageCount(t.demo, templateInfo(t));
   pagesMade.set(t.id, pages);
   return pages;
+}
+
+/** The sample entries an app from it gets: its demo's, or 311 a store look's own garments (lib/samples/looks.ts). */
+export function templateItems(t: StartTemplate): DemoItems {
+  return isStoreLook({ design: t.id }) ? { list: "products", noun: "products", count: LOOK_PIECES.length } : demoItems(t.demo);
 }
 
 /** Its home as the app draws it, by day. */

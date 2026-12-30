@@ -25,6 +25,8 @@ uniform sampler2D tWord;
 uniform sampler2D tWordNext;
 out vec4 o;
 
+// pow() of a negative is undefined: a square is a product.
+float sqr(float x) { return x * x; }
 vec3 rip(vec2 u) { return texture(tRip, fract(u)).rgb; }
 bool inside(vec2 g) { return g.x > 0. && g.x < 1. && g.y > 0. && g.y < 1.; }
 vec4 px(vec4 c) { vec3 k = c.rgb / max(c.a, .004); return vec4(k * k * c.a, c.a); }
@@ -34,7 +36,7 @@ float drunk(vec2 p) {
   float k = uMove.x;
   if (k <= 0.) return -1.;
   float h = uSize.y, l = uSet.x;
-  float g = l - k * (l * 1.32 + 12.) - k * (1. - k) * l * 1.5 * exp(-pow((p.x - uMove.y) / (h * .34), 2.))
+  float g = l - k * (l * 1.32 + 12.) - k * (1. - k) * l * 1.5 * exp(-sqr((p.x - uMove.y) / (h * .34)))
     + (rip(vec2(p.x / h * .6, .13)).b - .5) * h * .30 + (rip(vec2(p.x / h * 3.3, p.y / h * .22)).b - .5) * h * .12
     + (rip(vec2(p.x / h * 13., p.y / h * .6)).b - .5) * h * .055;
   return (p.y - g) / h;
@@ -43,7 +45,7 @@ vec3 wall(vec2 p, vec3 lit, vec3 mid, vec3 edge) {
   float k = max(uSize.x, uSize.y * .95);
   vec2 q = (p - vec2(uSize.x * (uPage.w > 0. ? .36 : .64), uSize.y * .24)) / k;
   float foot = uSet.y + (uSet.x - uSet.y) / uSet.z;
-  float a = exp(-dot(q, q) * 5.2) + exp(-pow((p.y - foot) / (uSize.y * .15), 2.)) * (.26 + .16 * sin(p.x / k * 3. - uTime * .21));
+  float a = exp(-dot(q, q) * 5.2) + exp(-sqr((p.y - foot) / (uSize.y * .15))) * (.26 + .16 * sin(p.x / k * 3. - uTime * .21));
   return mix(mix(edge, mid, smoothstep(-.05, .52, a)), lit, smoothstep(.42, 1.12, a));
 }
 vec3 back(vec2 p) {
@@ -136,7 +138,7 @@ vec3 pool(vec2 p, float d, float line) {
     near += ((rip(P / uSize.y * .7 + .3).b - .5) * 1.1 + (rip(P / uSize.y * 2.3).b - .5) * .45) * min(reach * .62, uSize.y * .34);
     float k = smoothstep(uSize.y * .05, -uSize.y * .05, near);
     thin = mix(thin, uN4, k); body = mix(body, uN5, k);
-    rim = exp(-pow(near / (uSize.y * .035), 2.)) * (1. - uMove.x);
+    rim = exp(-sqr(near / (uSize.y * .035))) * (1. - uMove.x);
   }
   body = mix(body, thin, clamp(.30 + s.x * 1.2 * uPage.w - s.y * 1.6 + .25 * smoothstep(.9, .4, d), 0., 1.)) * (1. - .35 * rim);
   vec3 h = normalize(vec3(-.32 * uPage.w, .62, .74) - vd);
@@ -156,8 +158,8 @@ void main() {
   float touch = p.y - line;
   if (abs(touch) < 8.) {
     float a = stand(vec2(p.x, line - 1.5), line).a;
-    c = mix(c, c * .45, a * exp(-pow((touch - 3.4) / 2.2, 2.)) * .8);
-    c += a * (uA0 * .5 + .5) * exp(-pow((touch - .3) / .85, 2.)) * .8 * (.35 + .9 * rip(vec2(p.x / uSize.y * 1.7 + uTime * .01, .61)).b);
+    c = mix(c, c * .45, a * exp(-sqr((touch - 3.4) / 2.2)) * .8);
+    c += a * (uA0 * .5 + .5) * exp(-sqr((touch - .3) / .85)) * .8 * (.35 + .9 * rip(vec2(p.x / uSize.y * 1.7 + uTime * .01, .61)).b);
   }
   c = mix(c, .84 + .16 * tanh((c - .84) / .16), step(vec3(.84), c));
   c = sqrt(max(c, 0.));

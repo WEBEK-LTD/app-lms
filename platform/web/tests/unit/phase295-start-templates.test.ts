@@ -17,6 +17,7 @@ import {
   templateColour,
   templateInfo,
   templateNightShot,
+  templateItems,
   templatePages,
   templatePath,
   templateScreens,
@@ -28,6 +29,11 @@ import { listBoutiques } from "@/lib/catalog/boutiques";
 import { countList, sampleTotal } from "@/lib/samples/lists";
 import { TEMPLATES } from "@/lib/studio/sections";
 import { allNodes } from "@/lib/studio/tree";
+import { STORE_LOOK_IDS } from "@/lib/studio/store-looks";
+import { STORE_LOOKS_OPEN } from "@/lib/studio/store-looks-open";
+
+/** 311 The seven store looks, once they are open. */
+const LOOKS: readonly string[] = STORE_LOOKS_OPEN ? STORE_LOOK_IDS : [];
 
 /**
  * 295 Yallapp Studio's templates on /start: every template for a whole app
@@ -71,7 +77,7 @@ describe("the templates the page shows", () => {
     }
     for (const id of DEMO_TYPES) expect(startTemplates(id), id).toEqual([]);
     expect(startTemplates("car_showroom").map((t) => t.id)).toEqual(["showroom_majd", "showroom_diwan", "showroom_mizan", "showroom_layan", "showroom_raya"]);
-    expect(startTemplates("clothes").at(-1)!.id).toBe("clothes_maarad");
+    expect(startTemplates("clothes").filter((t) => !t.look).map((t) => t.id)).toEqual(["clothes_maarad", ...LOOKS]);
   });
 
   it("are each in a group of what a business does, every group with templates, a type of two sections in both", () => {
@@ -167,7 +173,7 @@ describe("starting from a template", () => {
       }
     }
     // The entries the page counts.
-    const items = demoItems(t.demo);
+    const items = templateItems(t);
     expect(await sampleTotal(store, app)).toBeGreaterThan(0);
     if (t.demo !== "school") expect((await countList(store, app, items.list)).samples).toBeGreaterThanOrEqual(items.count);
     expect(startedFromDemo(app)).toBe(t.demo);

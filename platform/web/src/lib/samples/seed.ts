@@ -5,6 +5,8 @@ import { saveTravelPhoto } from "../demo/travel";
 import { makeShowroomSamples, saveShowroomPhoto } from "../showroom/samples";
 // 289 Maarad's boutiques and their pieces.
 import { isMaarad, makeMaaradSamples, saveMaaradLogo } from "./maarad";
+// 311 The store looks' cut-out garments.
+import { isStoreLook, makeLookSamples, saveLookPhoto } from "./looks";
 import { addDays, localToUtc, utcToLocal } from "../bookings/time";
 import { bookingSetup } from "../bookings/setup";
 import { catalogSettings } from "../catalog/settings";
@@ -240,6 +242,8 @@ async function seedProducts(s: Seeding): Promise<boolean> {
     const owner = { clientId: s.app.clientId, appId: s.app.id };
     return makeMaaradSamples({ store, now, lang: s.lang, picture: (name, size) => savePicture(s.deps, owner, name, size, "product_image"), logo: (key) => saveMaaradLogo(s.deps, owner, key, "product_image") }, s.app);
   }
+  // 311 A project started from one of the store looks: the garments its scenes are drawn with.
+  if (isStoreLook(s.app)) return makeLookSamples({ store, now, lang: s.lang, photo: (name) => saveLookPhoto(s.deps, { clientId: s.app.clientId, appId: s.app.id }, name, "product_image") }, s.app);
   const set = s.app.vertical === "restaurant" ? SAMPLE_MENU : SAMPLE_PRODUCTS;
   const currency = catalogSettings(s.app).currency;
   const existing = await store.listCatalogCategories(s.app.id);

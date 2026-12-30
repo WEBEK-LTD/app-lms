@@ -95,6 +95,8 @@ export interface StudioLook {
   accent?: string | null;
   /** 258 The look's page colours by day and by night; one left out, the app's own. */
   pageColours?: PageColours;
+  /** 311 The app is always in its dark mode (`onlyNight`): the canvas too, whatever it is asked. */
+  nightOnly?: boolean;
 }
 
 export interface StudioEditing {
@@ -297,7 +299,8 @@ function withSchoolData(props: ViewProps, news: readonly string[] | undefined, f
 /** 295.10 The app's cards, lines and words in this look, for the parts drawn without a design of their own. */
 const paletteOf = (look: StudioLook, dark: boolean) => appPalette(dark, look.brand, look.accent ?? null, look.pageColours);
 
-export function StudioView(givenProps: ViewProps) {
+export function StudioView(asked: ViewProps) {
+  const givenProps = asked.look.nightOnly && !asked.dark ? { ...asked, dark: true } : asked;
   // 165 The story elements from Dashboard › Stories show its stories, as the app does now.
   const storied = withDashboardStories(givenProps.page, givenProps.pickable?.stories, givenProps.lang, givenProps.defaultLang, new Date());
   const viewProps = storied === givenProps.page ? givenProps : { ...givenProps, page: storied };
@@ -1000,7 +1003,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         return <SpinWheelCanvas dark={dark} lang={lang} title={text || null} color={color} />;
       case "look_scene":
         // 311 A look's living scene: its place in the look's colours; the app draws it alive with the shop's own products.
-        return <LookSceneCanvas node={n} title={text || null} dark={dark} name={n.name ?? ""} />;
+        return <LookSceneCanvas node={n} title={text || null} dark={dark} name={p.editing ? (n.name ?? null) : null} />;
       case "live_shopping":
         // 289.17 The shop's live shopping as the app's banner while a live is on: Live now, its title and Watch.
         return <LiveShoppingCanvas dark={dark} lang={lang} title={text || null} color={color} />;

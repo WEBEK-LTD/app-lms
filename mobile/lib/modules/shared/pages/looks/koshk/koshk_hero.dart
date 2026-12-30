@@ -805,6 +805,10 @@ class PriceSticker extends StatelessWidget {
                     Text(
                       unit,
                       maxLines: 1,
+                      // "E£" reads the same way in an Arabic app.
+                      textDirection: RegExp('[\u0590-\u08FF]').hasMatch(unit)
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
                       style: TextStyle(
                         fontFamily: small,
                         fontSize: math.max(11, size * .15),

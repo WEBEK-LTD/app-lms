@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yallapp/modules/shared/pages/looks/koshk/koshk_hero.dart';
 import 'package:yallapp/modules/shared/pages/looks/look_piece.dart';
 import 'package:yallapp/modules/shared/pages/looks/look_scene.dart';
 
@@ -33,6 +34,30 @@ LookPiece _piece({required int dyes, bool sizes = true}) => LookPiece(
 /// 311 The look's scenes hold at every size, in both directions, with as
 /// little as a shop may have; and what is tapped is told.
 void main() {
+  testWidgets('the sticker reads the currency its own way round', (
+    tester,
+  ) async {
+    for (final (price, unit, way) in [
+      ('E£890', 'E£', TextDirection.ltr),
+      ('890 ر.س', 'ر.س', TextDirection.rtl),
+    ]) {
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.rtl,
+          child: PriceSticker(
+            price: price,
+            size: 90,
+            face: 'Lalezar',
+            small: 'Zain',
+            color: const Color(0xFFFFC400),
+          ),
+        ),
+      );
+      expect(find.text('890'), findsOneWidget);
+      expect(tester.widget<Text>(find.text(unit)).textDirection, way);
+    }
+  });
+
   Future<void> show(
     WidgetTester tester,
     String scene, {

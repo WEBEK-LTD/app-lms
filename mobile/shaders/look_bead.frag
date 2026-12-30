@@ -10,6 +10,8 @@ uniform vec3 uLit;
 uniform vec3 uMark;
 uniform vec2 uTimeSide;
 out vec4 o;
+// pow() of a negative is undefined: a square is a product.
+float sqr(float x) { return x * x; }
 vec4 ball(vec2 u, float aa) {
   float r = length(u), a = smoothstep(1. + aa, 1. - aa, r);
   if (a <= 0.) return vec4(0.);
@@ -36,7 +38,7 @@ void main() {
     vec4 g = q.y > e ? ball(vec2(m.x + sin(q.y * 7. + uTimeSide.x * 1.7) * .035 * (q.y - e), m.y), aa * 4.) * .46 * smoothstep(2.5, .7, q.y) : vec4(0.);
     float dark = w > .02 ? smoothstep(w * 1.65, w * .9, rim) * .38 * min(1., w * 3.) : 0.;
     c = g + vec4(0., 0., 0., dark) * (1. - g.a);
-    float neck = exp(-pow((rim - w * 1.04) / .075, 2.)) * step(e - .02, q.y) * .75;
+    float neck = exp(-sqr((rim - w * 1.04) / .075)) * step(e - .02, q.y) * .75;
     c += vec4((uLit * .5 + .5) * neck, 0.);
     c = b + c * (1. - b.a);
     if (uHow.z > 0.) {

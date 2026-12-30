@@ -7,6 +7,20 @@ import 'package:yallapp/modules/shared/pages/looks/look_word.dart';
 /// 311 The look Sabgha: every scene in both directions, narrow and wide,
 /// with little to show; what is chosen calls back; the word's join.
 void main() {
+  test('a word whose letters hang under the line stands higher', () {
+    double lift(String word) => LookWord.fit(
+      word,
+      const TextStyle(),
+      width: 360,
+      maxSize: 100,
+    ).lift;
+    expect(lift('Burgundy'), greaterThan(0));
+    expect(lift('Yeşil'), greaterThan(0));
+    expect(lift('أحمر'), greaterThan(0));
+    expect(lift('Black'), 0);
+    expect(lift('نبيتي'), 0);
+  });
+
   final told = <String>[];
 
   Future<void> show(

@@ -1,4 +1,5 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { newApp } from "@/lib/app/setup";
 import { detailsFormText, optionExtras, parseDetailsForm, valuePhoto } from "@/lib/catalog/details";
@@ -15,6 +16,16 @@ import { itemSourcesFor } from "@/lib/pages/sources";
 import { LOOK_SCENES, STORE_LOOKS, type StudioNode, type StudioPage } from "@/lib/pages/types";
 import { parseStudioPage } from "@/lib/pages/validate";
 import { APP_WORDS } from "@/lib/studio/app-words";
+import { LOOK_COLOURS, LOOK_PIECES, LOOK_SIZES, isStoreLook, makeLookSamples } from "@/lib/samples/looks";
+import type { SampleLang } from "@/lib/samples/content";
+import { sourcesIn } from "@/lib/samples/lists";
+import { onlyNight } from "@/lib/studio/page-colours";
+import { seedSamples } from "@/lib/samples/seed";
+import { removeAllSamples } from "@/lib/samples/remove";
+import { projectTemplatePicture } from "@/lib/studio/project-templates";
+import { ar } from "@/i18n/messages/ar";
+import { en } from "@/i18n/messages/en";
+import { tr } from "@/i18n/messages/tr";
 import { ELEMENTS, LOOK_SCENE_ELEMENT, newNode } from "@/lib/studio/elements";
 import { shopTypeOfDesign } from "@/lib/studio/shop-types";
 import { TEMPLATES, type SectionContext, type SectionWord } from "@/lib/studio/sections";
@@ -37,19 +48,9 @@ const BASE = "https://demo.yallapp.test";
 const APP_ID = "c0ffee31-9000-4311-8311-000000000311";
 const LANGS = { default: "ar" as const, available: ["en" as const, "ar" as const, "tr" as const] };
 const STORE_APP: Pick<App, "appType" | "backend" | "vertical"> = { appType: "store", backend: "hosted", vertical: null };
+/** The language the projects are made and served in (YALLAPP_LOOK_LANG, to draw them in another). */
+const SHOWN_LANG = (process.env.YALLAPP_LOOK_LANG ?? "ar") as SampleLang;
 const assetUrl = (id: string) => `${BASE}/looks/${id}.png`;
-
-const COLOURS: Record<string, [string, string]> = {
-  "نبيتي": ["burgundy", "#5B1622"],
-  "أخضر": ["forest", "#1C4032"],
-  "كحلي": ["navy", "#1C2747"],
-  "أسود": ["black", "#17171A"],
-  "رملي": ["sand", "#C4A986"],
-  "جملي": ["camel", "#A9743A"],
-  "إسبريسو": ["espresso", "#3B281E"],
-  "أبيض": ["white", "#F2F0EC"],
-};
-const SIZES = ["S", "M", "L", "XL", "2XL", "3XL"];
 
 function ctxOf(lang: "en" | "ar" | "tr"): SectionContext {
   let n = 0;
@@ -62,7 +63,8 @@ const all = (node: StudioNode, out: StudioNode[] = []): StudioNode[] => {
   return out;
 };
 
-async function shop(design: string): Promise<{ store: MemoryStore; app: App; polo: number }> {
+/** A project started from the look, with the samples it gets (lib/samples/looks.ts). */
+async function shop(design: string, lang: SampleLang): Promise<{ store: MemoryStore; app: App; polo: number }> {
   const { store } = await setupClient();
   const client = (await store.listClients({ filter: "all", now: NOW }))[0]!.client;
   const base = newApp(client.id, null, NOW, "store");
@@ -81,23 +83,8 @@ async function shop(design: string): Promise<{ store: MemoryStore; app: App; pol
     catalogSettings: { ...DEFAULT_CATALOG_SETTINGS, currency: "EGP", shippingCents: 6000, freeShippingOverCents: 150000, payment: encryptPaymentKeys(APP_ID, "sandbox-api", "sandbox-secret", true, KEY) },
   };
   await store.createApp(app);
-  const make = async (name: string, category: string, photos: string[], price: number, sale: number | null, extra: Record<string, unknown> = {}) => {
-    const c = await store.createCatalogCategory({ appId: app.id, name: category, now: NOW });
-    const input = { appId: app.id, name, description: "قطن مضلّع بياقة مفتوحة.", priceCents: price * 100, salePriceCents: sale === null ? null : sale * 100, stock: null, sku: null, categoryIds: [c.id], imageAssetIds: photos, featured: true, digital: false, active: true, options: null, variants: null, ...extra };
-    return store.createCatalogProduct(input as unknown as Parameters<MemoryStore["createCatalogProduct"]>[0], NOW);
-  };
-  const names = Object.keys(COLOURS);
-  const items = names.flatMap((c, ci) => SIZES.map((s, si) => ({ id: ci * 10 + si + 1, values: [s, c], priceCents: null, salePriceCents: null, stock: s === "2XL" && ci % 2 === 0 ? 0 : 5, sku: null, active: true })));
-  for (const [name, category, photo, price, sale] of [
-    ["تيشيرت ثقيل", "تيشيرتات", "tee-white", 520, null],
-    ["بولو بكم طويل", "كم طويل", "longsleeve-forest", 1050, null],
-    ["بنطلون مستقيم", "بناطيل", "trousers-sand", 980, null],
-    ["أوفرشيرت", "أوفرشيرت", "overshirt-camel", 1490, 1266],
-  ] as const) await make(name, category, [photo], price, sale);
-  const polo = await make("بولو مضلّع", "بولو", Object.values(COLOURS).map(([f]) => `polo-${f}`), 890, null, {
-    variants: { attributes: [{ name: "المقاس", values: SIZES }, { name: "اللون", values: names }], items },
-    details: { swatches: Object.fromEntries(names.map((n) => [n, COLOURS[n]![1]])), valuePhotos: Object.fromEntries(names.map((n, i) => [n, i + 1])), sizeWeights: { S: [58, 66], M: [66, 75], L: [75, 85], XL: [85, 95], "2XL": [95, 105], "3XL": [105, 115] } },
-  });
+  await makeLookSamples({ store, now: NOW, lang, photo: async (name) => name }, app);
+  const polo = (await store.listCatalogProducts(app.id)).find((p) => p.name === LOOK_PIECES[0]!.name[lang])!;
   return { store, app: (await store.getAppById(app.id))!, polo: polo.id };
 }
 
@@ -164,10 +151,17 @@ describe("311 the seven store looks", () => {
     }
   });
 
-  it("are offered nowhere until they open", () => {
-    expect(STORE_LOOKS_OPEN).toBe(false);
-    expect(ELEMENTS).not.toContain(LOOK_SCENE_ELEMENT);
-    expect(TEMPLATES.filter((t) => (STORE_LOOK_IDS as readonly string[]).includes(t.id))).toEqual([]);
+  it("are offered nowhere until they open, and everywhere then", () => {
+    expect(ELEMENTS.includes(LOOK_SCENE_ELEMENT)).toBe(STORE_LOOKS_OPEN);
+    expect(TEMPLATES.map((t) => t.id).filter((id) => (STORE_LOOK_IDS as readonly string[]).includes(id))).toEqual(STORE_LOOKS_OPEN ? [...STORE_LOOK_IDS] : []);
+  });
+
+  it("open by night alone where the look is, on the canvas and in the market too", () => {
+    for (const look of STORE_LOOKS) expect(onlyNight(storeLookProject(look).appearance), look).toBe(look === "bayt" || look === "malaab");
+  });
+
+  it("have their garments asked for by any page of theirs (seedForDesign)", () => {
+    for (const t of storeLookTemplates()) expect([...sourcesIn(t.make(ctxOf("en")))], t.id).toContain("products");
   });
 
   it("have words that read on their buttons and pages, by day and by night", () => {
@@ -187,9 +181,10 @@ describe("311 the seven store looks", () => {
       const parsed = parseStudioPage(template.make(ctxOf(lang)), STORE_APP, { ...LANGS, default: lang });
       expect(parsed.ok, JSON.stringify(parsed).slice(0, 300)).toBe(true);
     }
-    const { store, app, polo } = await shop(id);
-    const ctx: SectionContext = { ...ctxOf("ar"), app: app.appName!, source: itemSourcesFor(app)[0] ?? null };
-    const ready = { ...defaultLayout(app, BUILT_IN_APP_DEFAULTS, NOW), languages: LANGS };
+    const lang = SHOWN_LANG;
+    const { store, app, polo } = await shop(id, lang);
+    const ctx: SectionContext = { ...ctxOf(lang), app: app.appName!, source: itemSourcesFor(app)[0] ?? null };
+    const ready = { ...defaultLayout(app, BUILT_IN_APP_DEFAULTS, NOW), languages: { ...LANGS, default: lang } };
     const layout = startLayout(app, template, ready, NOW, ctx, null);
     const saved = await saveDraft(store, app, layout, NOW);
     expect(saved.ok, saved.ok ? "" : saved.errors.slice(0, 3).join("; ")).toBe(true);
@@ -198,13 +193,13 @@ describe("311 the seven store looks", () => {
     const call = async (method: string, route: string, options: { query?: Record<string, string>; param?: string } = {}) => {
       const path = options.param === undefined ? route : route.replace(/\{[^}]+\}/, options.param);
       const context: HostedContext = { store, app, active: true, now: NOW, ip: "203.0.113.9", secret: "test-hosted-secret", sender: new LogSender(), push: false, assetUrl, platformUrl: "https://yallapp.test", preview: { draft: true }, connector: new CatalogConnector({ store, app, assetUrl, platformUrl: "https://yallapp.test", boutiques: true }) };
-      const result = await handleHosted(context, { method, path: path.split("/").filter(Boolean), query: new URLSearchParams(options.query ?? {}), body: undefined, token: null, headers: new Headers({ "accept-language": "ar" }) });
+      const result = await handleHosted(context, { method, path: path.split("/").filter(Boolean), query: new URLSearchParams(options.query ?? {}), body: undefined, token: null, headers: new Headers({ "accept-language": lang }) });
       expectContract(method, route, result);
       expect(result.status, `${method} ${path}`).toBeLessThan(300);
       return result.body as Record<string, unknown>;
     };
     const product = await call("GET", "/store/products/{product_id}", { param: String(polo) });
-    const red = (product.variations as { attributes: Record<string, string>; image_url: string | null }[]).filter((v) => Object.values(v.attributes).includes("نبيتي"));
+    const red = (product.variations as { attributes: Record<string, string>; image_url: string | null }[]).filter((v) => Object.values(v.attributes).includes(LOOK_COLOURS[0]!.name[lang]));
     expect(red.length).toBeGreaterThan(0);
     for (const v of red) expect(v.image_url).toBe(assetUrl("polo-burgundy"));
     const query = { platform: "android" };
@@ -221,9 +216,65 @@ describe("311 the seven store looks", () => {
       categories: await call("GET", "/store/categories"),
       products: await call("GET", "/store/products", { query: { per_page: "20" } }),
       product_id: polo,
-      product: { [polo]: product },
+      product: Object.fromEntries(await Promise.all((await store.listCatalogProducts(app.id)).map(async (p) => [p.id, await call("GET", "/store/products/{product_id}", { param: String(p.id) })]))),
     };
     mkdirSync(folder, { recursive: true });
     writeFileSync(`${folder}/${look}.json`, JSON.stringify(out, null, 1));
+  });
+});
+
+describe("311 the looks' covers, market words and samples", () => {
+  const pub = (path: string) => join(process.cwd(), "public", path);
+
+  it("each has a light cover of its own and its words on the market in three languages", () => {
+    for (const t of storeLookTemplates()) {
+      const picture = projectTemplatePicture(t)!;
+      expect(picture, t.id).toBe(`/screens/look-${lookOfTemplate(t.id as (typeof STORE_LOOK_IDS)[number])}-home.webp`);
+      expect(existsSync(pub(picture)), picture).toBe(true);
+      expect(statSync(pub(picture)).size, picture).toBeLessThan(160_000);
+      for (const [lang, m] of Object.entries({ en, ar, tr })) {
+        const own = (m.marketHouse.own as Record<string, { app: string; name: string; text: string }>)[t.id];
+        expect(own?.name && own.text && own.app, `${t.id} ${lang}`).toBeTruthy();
+      }
+    }
+  });
+
+  it("has a photo of every piece in every colour", () => {
+    for (const p of LOOK_PIECES) for (const c of p.colours) expect(existsSync(pub(`looks-photos/${p.garment}-${c}.webp`)), `${p.garment}-${c}`).toBe(true);
+  });
+
+  it.each(["en", "ar", "tr"] as const)("a project started from one gets the pieces in its language (%s), and they all go again", async (lang) => {
+    const { store } = await setupClient();
+    const client = (await store.listClients({ filter: "all", now: NOW }))[0]!.client;
+    const app: App = { ...newApp(client.id, null, NOW, "store"), section: "studio", backend: "hosted", connector: { kind: "catalog" }, design: "clothes_sabgha", catalogSettings: { ...DEFAULT_CATALOG_SETTINGS, currency: "SAR" } };
+    expect(isStoreLook(app)).toBe(true);
+    expect(isStoreLook({ design: "clothes_maarad" })).toBe(false);
+    await store.createApp(app);
+    const blobs = new Map<string, string>();
+    const put = async (key: string, _data: Buffer, type: string) => void blobs.set(key, type);
+    expect(await seedSamples({ store, putBlob: put, now: NOW }, app.id, { sources: ["products"], lang })).toEqual(["products"]);
+    const products = await store.listCatalogProducts(app.id);
+    expect(products.map((p) => p.name).sort()).toEqual(LOOK_PIECES.map((p) => p.name[lang]).sort());
+    // The newest is the one the scenes open with, in eight colours, each with its photo and swatch.
+    const polo = products.reduce((a, b) => (a.createdAt > b.createdAt ? a : b));
+    expect(polo.name).toBe(LOOK_PIECES[0]!.name[lang]);
+    expect(new Set(polo.imageAssetIds).size).toBe(LOOK_COLOURS.length);
+    expect(polo.variants!.items).toHaveLength(LOOK_COLOURS.length * LOOK_SIZES.length);
+    expect(Object.keys(polo.details!.swatches!)).toEqual(LOOK_COLOURS.map((c) => c.name[lang]));
+    expect(Object.values(polo.details!.valuePhotos!)).toEqual(LOOK_COLOURS.map((_, i) => i + 1));
+    for (const p of products) {
+      expect(p.sample).toBe(true);
+      expect(p.priceCents).toBeGreaterThan(0);
+      expect(Object.keys(p.details!.sizeWeights!)).toEqual([...LOOK_SIZES]);
+    }
+    expect([...blobs.values()].every((t) => t === "image/webp")).toBe(true);
+    expect(blobs.size).toBe(12);
+    // Asked again: nothing doubled.
+    expect(await seedSamples({ store, putBlob: put, now: NOW }, app.id, { sources: ["products"], lang })).toEqual([]);
+    const gone: string[] = [];
+    expect(await removeAllSamples({ store, deleteBlob: async (k) => void gone.push(k), now: NOW }, app.id)).toBe(LOOK_PIECES.length);
+    expect(await store.listCatalogProducts(app.id)).toEqual([]);
+    expect(await store.listCatalogCategories(app.id)).toEqual([]);
+    expect(gone.sort()).toEqual([...blobs.keys()].sort());
   });
 });

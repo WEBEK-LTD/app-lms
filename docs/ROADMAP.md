@@ -6375,5 +6375,7 @@ the owner opens them: nothing in Studio, /start or the market changes before.
 | [x] | 311.4 A photo for each colour of a product and the weight each size is for (`ProductDetails.valuePhotos`, `sizeWeights`; Catalogue › the product); the tailor's tape finds a size by those weights only, and isn't there without them | `phase311-store-looks.test.ts`, `look_tarzi_test.dart` |
 | [x] | 311.5 The seven templates, whole projects, their words in the 13 languages | `phase311-store-looks.test.ts`, `languages-more.test.ts` |
 | [ ] | 311.6 On a real Android phone and a real iPhone: how smoothly each scene moves (the house and the kiosk are the heaviest), and what it asks of the battery | the owner |
-| [ ] | 311.7 Each template's cover and its words on the market, from photos the owner chooses, then `STORE_LOOKS_OPEN` | the owner |
+| [x] | 311.7 Each template's cover, its words on the market and its own content there; a project started from one gets five cut-out garments in its language (`public/looks-photos`, the owner's own photos), with colours, sizes and weights, and /start says that number | `phase311-store-looks.test.ts`, `phase295-start-templates.test.ts`, `phase295-market-phones.test.ts` (run with the looks open and closed) |
+| [x] | 311.9 To try in a browser before they open: `mobile/test/looks/demo_main.dart` | opened in Chromium at a phone's size |
+| [ ] | 311.10 Opening: `STORE_LOOKS_OPEN` in `lib/studio/store-looks-open.ts`, when the owner has tried them and says so | the owner |
 | [ ] | 311.8 The apps in the stores draw the scenes only from the next `CLIENT_APP_RELEASE` | the owner |
