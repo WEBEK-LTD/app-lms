@@ -1013,6 +1013,9 @@ function DesignTab(props: Props & { node: StudioNode }) {
           <Segments label={t("studio.giftPart")} value={node.gift_sentence?.part ?? "sentence"} onChange={(part) => onChange({ gift_sentence: { part } })} options={STUDIO_GIFT_SENTENCE_PARTS.map((value) => ({ value, label: t(`studio.giftPart_${value}`) }))} />
           <span className="text-xs font-normal" style={{ color: "var(--sf-muted)" }}>
             {t("studio.giftPartHint")}
+          </span>
+        </div>
+      ) : null}
       {/* 311 A look's living scene: which one, its words, how many. */}
       {node.type === "look_scene" && node.look_scene ? (
         <div className="flex flex-col gap-2" data-look-scene-controls="">
