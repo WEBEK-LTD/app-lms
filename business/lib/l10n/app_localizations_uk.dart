@@ -6190,6 +6190,363 @@ class AppLocalizationsUk extends AppLocalizations {
   String get realtyNoReport => 'За цей час поки нічого немає';
 
   @override
+  String get realtyAddProject => 'Додати проєкт';
+
+  @override
+  String get realtyAddProperty => 'Додати об’єкт';
+
+  @override
+  String get realtyAddUnit => 'Додати квартиру';
+
+  @override
+  String get realtyEditProject => 'Змінити проєкт';
+
+  @override
+  String get realtyDetails => 'Опис і фото';
+
+  @override
+  String get realtyPrices => 'Ціни та оплата';
+
+  @override
+  String get realtyModels => 'Планування';
+
+  @override
+  String get realtyUnits => 'Квартири';
+
+  @override
+  String get realtyInApp => 'Показано в застосунку';
+
+  @override
+  String get realtyInAppText => 'Люди побачать одразу після ввімкнення.';
+
+  @override
+  String get realtyProjectName => 'Назва проєкту';
+
+  @override
+  String get realtyCity => 'Місто або район';
+
+  @override
+  String get realtyAddress => 'Адреса';
+
+  @override
+  String get realtyHandover => 'Здача';
+
+  @override
+  String get realtyReadyNow => 'Вже готово';
+
+  @override
+  String get realtyPickMonth => 'Вибрати місяць';
+
+  @override
+  String get realtyAbout => 'Опис';
+
+  @override
+  String get realtyFeatures => 'Переваги';
+
+  @override
+  String get realtyFeaturesHint => 'По одному в рядку.';
+
+  @override
+  String get realtyPhotos => 'Фото';
+
+  @override
+  String get realtyCover => 'Обкладинка';
+
+  @override
+  String get realtyAddPhotos => 'Додати фото';
+
+  @override
+  String get realtyMakeCover => 'Зробити обкладинкою';
+
+  @override
+  String get realtyRemove => 'Прибрати';
+
+  @override
+  String realtyPerMetre(String currency) {
+    return 'Ціна за м² ($currency)';
+  }
+
+  @override
+  String realtyPerFoot(String currency) {
+    return 'Ціна за кв. фут ($currency)';
+  }
+
+  @override
+  String get realtyFloorPercent => 'Надбавка за поверх (%)';
+
+  @override
+  String get realtyPriceHelp =>
+      'Під час створення квартир ціна рахується за площею та поверхом. Залиште порожнім, щоб вписати ціни самостійно.';
+
+  @override
+  String get realtyInstalments => 'На виплат';
+
+  @override
+  String get realtyCash => 'Одразу';
+
+  @override
+  String get realtyDownPercent => 'Перший внесок (%)';
+
+  @override
+  String get realtyYears => 'На скільки років';
+
+  @override
+  String get realtyEvery => 'Платіж раз на';
+
+  @override
+  String get realtyMonth1 => '1 місяць';
+
+  @override
+  String get realtyMonths6 => '6 місяців';
+
+  @override
+  String get realtyMonths12 => '1 рік';
+
+  @override
+  String get realtyAddModel => 'Додати планування';
+
+  @override
+  String get realtyModelsHelp =>
+      'Планування повторюється в проєкті: площа, кімнати й фото описуються один раз.';
+
+  @override
+  String get realtyBedrooms => 'Спальні';
+
+  @override
+  String get realtyBathrooms => 'Ванні';
+
+  @override
+  String realtyArea(String unit) {
+    return 'Площа ($unit)';
+  }
+
+  @override
+  String get realtyMakeUnits => 'Створити квартири';
+
+  @override
+  String get realtyMakeText =>
+      'Вкажіть поверхи та квартири, і всі вони з’являться з номером і ціною.';
+
+  @override
+  String get realtyBuildings => 'Будівлі';
+
+  @override
+  String realtyBuildingN(String letter) {
+    return 'Корпус $letter';
+  }
+
+  @override
+  String get realtyAddBuilding => 'Ще будівля';
+
+  @override
+  String get realtyFloors => 'Поверхи';
+
+  @override
+  String get realtyPerFloor => 'Квартири на поверсі';
+
+  @override
+  String realtyHomeN(String n) {
+    return 'Квартира $n';
+  }
+
+  @override
+  String get realtyAddHome => 'Ще квартира';
+
+  @override
+  String get realtyNoModel => 'Без планування';
+
+  @override
+  String get realtyGroundHomes => 'На цокольному поверсі є квартири';
+
+  @override
+  String get realtyRemake => 'Створити заново';
+
+  @override
+  String get realtyRemakeText =>
+      'Поточні квартири буде замінено разом із вашими змінами.';
+
+  @override
+  String get realtyRemakeTaken =>
+      'Частину квартир заброньовано або продано, створити їх заново не можна. Змінюйте квартиру на її сторінці.';
+
+  @override
+  String get realtyDeleteProject => 'Видалити проєкт';
+
+  @override
+  String get realtyDeleteProjectText =>
+      'Усі його квартири також видаляться. Скасувати не можна.';
+
+  @override
+  String realtyDeleteTitle(String name) {
+    return 'Видалити $name?';
+  }
+
+  @override
+  String get realtyNoUndo => 'Скасувати не можна.';
+
+  @override
+  String get realtyDelete => 'Видалити';
+
+  @override
+  String get realtyUnitCode => 'Номер квартири';
+
+  @override
+  String get realtyReference => 'Код';
+
+  @override
+  String get realtyTitle => 'Назва';
+
+  @override
+  String get realtyType => 'Тип';
+
+  @override
+  String realtyPrice(String currency) {
+    return 'Ціна ($currency)';
+  }
+
+  @override
+  String get realtyAskPrice =>
+      'Залиште порожнім, щоб показати «Ціна за запитом».';
+
+  @override
+  String get realtyFloor => 'Поверх';
+
+  @override
+  String get realtyForSale => 'Продаж';
+
+  @override
+  String get realtyForRent => 'Оренда';
+
+  @override
+  String get realtyOfficeNote => 'Ваша нотатка';
+
+  @override
+  String get realtyOfficeNoteHint => 'Бачить лише ваша команда.';
+
+  @override
+  String get realtyHoldUnit => 'Призупинити продаж';
+
+  @override
+  String get realtyFromModel => 'Порожні поля беруться з планування.';
+
+  @override
+  String get realtyEditClient => 'Змінити дані';
+
+  @override
+  String get realtyEmail => 'Ел. пошта';
+
+  @override
+  String get realtyWants => 'Хоче';
+
+  @override
+  String get realtyBuy => 'Купити';
+
+  @override
+  String get realtyRent => 'Орендувати';
+
+  @override
+  String realtyBudgetFrom(String currency) {
+    return 'Бюджет від ($currency)';
+  }
+
+  @override
+  String realtyBudgetTo(String currency) {
+    return 'Бюджет до ($currency)';
+  }
+
+  @override
+  String get realtyBedroomsLeast => 'Спалень, не менше';
+
+  @override
+  String realtyAreaLeast(String unit) {
+    return 'Площа, не менше ($unit)';
+  }
+
+  @override
+  String get realtyAnythingElse => 'Щось іще';
+
+  @override
+  String get realtyDeleteClient => 'Видалити клієнта';
+
+  @override
+  String get realtyDeleteClientText =>
+      'Уся історія також видалиться. Скасувати не можна.';
+
+  @override
+  String get realtyWriteContract => 'Скласти договір';
+
+  @override
+  String realtyAgreedPrice(String currency) {
+    return 'Погоджена ціна ($currency)';
+  }
+
+  @override
+  String realtyDown(String currency) {
+    return 'Перший внесок ($currency)';
+  }
+
+  @override
+  String get realtyYearsHint => '0, якщо оплата одразу повністю.';
+
+  @override
+  String get realtyStarts => 'Перший платіж';
+
+  @override
+  String get realtyCommissionPercent => 'Комісія (%)';
+
+  @override
+  String get realtyContractHelp =>
+      'Платежі розрахуються самі. Ніхто не побачить, доки ви не надішлете.';
+
+  @override
+  String get realtySendContract => 'Надіслати клієнту в застосунок';
+
+  @override
+  String get realtyContractSent => 'Надіслано клієнту';
+
+  @override
+  String get realtyNoApp =>
+      'Клієнт не входив у ваш застосунок, надіслати не можна. Підпишіть на папері або попросіть увійти за номером телефону.';
+
+  @override
+  String get realtySignPaper => 'Підписано на папері';
+
+  @override
+  String get realtySignText => 'Квартира стане проданою.';
+
+  @override
+  String get realtyEditContract => 'Змінити договір';
+
+  @override
+  String get realtyEditSent => 'Він уже в клієнта. Після змін надішліть знову.';
+
+  @override
+  String get realtyCancelContract => 'Скасувати договір';
+
+  @override
+  String realtyCancelContractTitle(String number) {
+    return 'Скасувати договір $number?';
+  }
+
+  @override
+  String get realtyGotIt => 'Позначити як отриманий';
+
+  @override
+  String get realtyNotGot => 'Його не отримано';
+
+  @override
+  String get realtyPaidToThem => 'Позначити як виплачену';
+
+  @override
+  String get realtyNotPaid => 'Її не виплачено';
+
+  @override
+  String get realtyLeaveTitle => 'Вийти без збереження?';
+
+  @override
+  String get realtyLeave => 'Вийти';
+
+  @override
   String minutesAgo(int count) {
     return '$count хв тому';
   }
@@ -7002,6 +7359,32 @@ class AppLocalizationsUk extends AppLocalizations {
       many: '$count клієнтів: зв’язатися сьогодні',
       few: '$count клієнти: зв’язатися сьогодні',
       one: '$count клієнт: зв’язатися сьогодні',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyWillMake(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Буде створено $count квартири',
+      many: 'Буде створено $count квартир',
+      few: 'Буде створено $count квартири',
+      one: 'Буде створено $count квартиру',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtySendingPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Завантажуються $count фото…',
+      many: 'Завантажуються $count фото…',
+      few: 'Завантажуються $count фото…',
+      one: 'Завантажується $count фото…',
     );
     return '$_temp0';
   }

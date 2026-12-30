@@ -61,6 +61,7 @@ import '../../features/realty/client_screen.dart';
 import '../../features/realty/clients_screen.dart';
 import '../../features/realty/contract_screen.dart';
 import '../../features/realty/office_screen.dart';
+import '../../features/realty/project_screen.dart';
 import '../../features/realty/units_screen.dart';
 import '../../features/rides/ride_screen.dart';
 import '../../features/rides/rides_screen.dart';
@@ -346,6 +347,12 @@ final routerProvider = Provider<GoRouter>((ref) {
                 parentNavigatorKey: rootNavigatorKey,
                 builder: (_, s) =>
                     RealtyContractScreen(contractId: s.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: 'projects/:id',
+                parentNavigatorKey: rootNavigatorKey,
+                builder: (_, s) =>
+                    RealtyProjectScreen(projectId: s.pathParameters['id']!),
               ),
               GoRoute(
                 path: 'units/:id',

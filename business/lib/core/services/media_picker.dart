@@ -17,6 +17,9 @@ enum PickSource { cameraPhoto, cameraVideo, gallery }
 abstract class MediaPicker {
   Future<PickedFile?> pick(PickSource source);
 
+  /// Photos of the gallery, made small enough to send in one go.
+  Future<List<List<int>>> photos();
+
   /// The file of an upload that was left unfinished, if it's still there.
   Future<PickedFile?> reopen(String path, String name, int size, String type);
 }
@@ -80,6 +83,17 @@ class ImagePickerMediaPicker implements MediaPicker {
     final type = file.mimeType ?? mediaTypeOf(file.name) ?? '';
     return DiskFile(file.path, file.name, await file.length(), type);
   }
+
+  @override
+  Future<List<List<int>>> photos() async => [
+    for (final file in await _picker.pickMultiImage(
+      maxWidth: 2000,
+      maxHeight: 2000,
+      imageQuality: 85,
+      requestFullMetadata: false,
+    ))
+      await file.readAsBytes(),
+  ];
 
   @override
   Future<PickedFile?> reopen(

@@ -6217,6 +6217,365 @@ class AppLocalizationsFr extends AppLocalizations {
   String get realtyNoReport => 'Rien sur cette période';
 
   @override
+  String get realtyAddProject => 'Ajouter un projet';
+
+  @override
+  String get realtyAddProperty => 'Ajouter un bien';
+
+  @override
+  String get realtyAddUnit => 'Ajouter un lot';
+
+  @override
+  String get realtyEditProject => 'Modifier le projet';
+
+  @override
+  String get realtyDetails => 'Détails et photos';
+
+  @override
+  String get realtyPrices => 'Prix et paiement';
+
+  @override
+  String get realtyModels => 'Types';
+
+  @override
+  String get realtyUnits => 'Lots';
+
+  @override
+  String get realtyInApp => 'Visible dans l\'application';
+
+  @override
+  String get realtyInAppText => 'Visible par tous dès que vous l\'activez.';
+
+  @override
+  String get realtyProjectName => 'Nom du projet';
+
+  @override
+  String get realtyCity => 'Ville ou quartier';
+
+  @override
+  String get realtyAddress => 'Adresse';
+
+  @override
+  String get realtyHandover => 'Livraison';
+
+  @override
+  String get realtyReadyNow => 'Prêt maintenant';
+
+  @override
+  String get realtyPickMonth => 'Choisir le mois';
+
+  @override
+  String get realtyAbout => 'Description';
+
+  @override
+  String get realtyFeatures => 'Atouts';
+
+  @override
+  String get realtyFeaturesHint => 'Un par ligne.';
+
+  @override
+  String get realtyPhotos => 'Photos';
+
+  @override
+  String get realtyCover => 'Couverture';
+
+  @override
+  String get realtyAddPhotos => 'Ajouter des photos';
+
+  @override
+  String get realtyMakeCover => 'Mettre en couverture';
+
+  @override
+  String get realtyRemove => 'Retirer';
+
+  @override
+  String realtyPerMetre(String currency) {
+    return 'Prix du m² ($currency)';
+  }
+
+  @override
+  String realtyPerFoot(String currency) {
+    return 'Prix du pied carré ($currency)';
+  }
+
+  @override
+  String get realtyFloorPercent => 'Hausse par étage (%)';
+
+  @override
+  String get realtyPriceHelp =>
+      'Le prix de chaque lot est calculé d\'après sa surface et son étage à la création. Laissez vide pour saisir les prix vous-même.';
+
+  @override
+  String get realtyInstalments => 'En plusieurs fois';
+
+  @override
+  String get realtyCash => 'En une fois';
+
+  @override
+  String get realtyDownPercent => 'Acompte (%)';
+
+  @override
+  String get realtyYears => 'Sur combien d\'années';
+
+  @override
+  String get realtyEvery => 'Une échéance tous les';
+
+  @override
+  String get realtyMonth1 => '1 mois';
+
+  @override
+  String get realtyMonths6 => '6 mois';
+
+  @override
+  String get realtyMonths12 => '1 an';
+
+  @override
+  String get realtyAddModel => 'Ajouter un type';
+
+  @override
+  String get realtyModelsHelp =>
+      'Un type est un logement qui se répète : surface, pièces et photos, décrits une seule fois.';
+
+  @override
+  String get realtyBedrooms => 'Chambres';
+
+  @override
+  String get realtyBathrooms => 'Salles de bain';
+
+  @override
+  String realtyArea(String unit) {
+    return 'Surface ($unit)';
+  }
+
+  @override
+  String get realtyMakeUnits => 'Créer les lots';
+
+  @override
+  String get realtyMakeText =>
+      'Indiquez les étages et les logements : chaque lot est créé avec son numéro et son prix.';
+
+  @override
+  String get realtyBuildings => 'Bâtiments';
+
+  @override
+  String realtyBuildingN(String letter) {
+    return 'Bâtiment $letter';
+  }
+
+  @override
+  String get realtyAddBuilding => 'Un autre bâtiment';
+
+  @override
+  String get realtyFloors => 'Étages';
+
+  @override
+  String get realtyPerFloor => 'Logements par étage';
+
+  @override
+  String realtyHomeN(String n) {
+    return 'Logement $n';
+  }
+
+  @override
+  String get realtyAddHome => 'Un autre logement';
+
+  @override
+  String get realtyNoModel => 'Sans type';
+
+  @override
+  String get realtyGroundHomes => 'Il y a des logements au rez-de-chaussée';
+
+  @override
+  String get realtyRemake => 'Les recréer';
+
+  @override
+  String get realtyRemakeText =>
+      'Les lots actuels sont remplacés, avec tout ce que vous y aviez modifié.';
+
+  @override
+  String get realtyRemakeTaken =>
+      'Certains lots sont réservés ou vendus : ils ne peuvent pas être recréés. Modifiez un lot depuis sa page.';
+
+  @override
+  String get realtyDeleteProject => 'Supprimer le projet';
+
+  @override
+  String get realtyDeleteProjectText =>
+      'Tous ses lots sont supprimés aussi. C\'est définitif.';
+
+  @override
+  String realtyDeleteTitle(String name) {
+    return 'Supprimer $name ?';
+  }
+
+  @override
+  String get realtyNoUndo => 'C\'est définitif.';
+
+  @override
+  String get realtyDelete => 'Supprimer';
+
+  @override
+  String get realtyUnitCode => 'Numéro du lot';
+
+  @override
+  String get realtyReference => 'Référence';
+
+  @override
+  String get realtyTitle => 'Titre';
+
+  @override
+  String get realtyType => 'Type';
+
+  @override
+  String realtyPrice(String currency) {
+    return 'Prix ($currency)';
+  }
+
+  @override
+  String get realtyAskPrice =>
+      'Laissez vide pour afficher « Prix sur demande ».';
+
+  @override
+  String get realtyFloor => 'Étage';
+
+  @override
+  String get realtyForSale => 'À vendre';
+
+  @override
+  String get realtyForRent => 'À louer';
+
+  @override
+  String get realtyOfficeNote => 'Votre note';
+
+  @override
+  String get realtyOfficeNoteHint => 'Visible par votre équipe seulement.';
+
+  @override
+  String get realtyHoldUnit => 'Mettre en attente';
+
+  @override
+  String get realtyFromModel =>
+      'Ce que vous laissez vide vient du type du lot.';
+
+  @override
+  String get realtyEditClient => 'Modifier ses informations';
+
+  @override
+  String get realtyEmail => 'E-mail';
+
+  @override
+  String get realtyWants => 'Souhaite';
+
+  @override
+  String get realtyBuy => 'Acheter';
+
+  @override
+  String get realtyRent => 'Louer';
+
+  @override
+  String realtyBudgetFrom(String currency) {
+    return 'Budget minimum ($currency)';
+  }
+
+  @override
+  String realtyBudgetTo(String currency) {
+    return 'Budget maximum ($currency)';
+  }
+
+  @override
+  String get realtyBedroomsLeast => 'Chambres, au moins';
+
+  @override
+  String realtyAreaLeast(String unit) {
+    return 'Surface, au moins ($unit)';
+  }
+
+  @override
+  String get realtyAnythingElse => 'Autre chose';
+
+  @override
+  String get realtyDeleteClient => 'Supprimer le client';
+
+  @override
+  String get realtyDeleteClientText =>
+      'Tout son historique est supprimé aussi. C\'est définitif.';
+
+  @override
+  String get realtyWriteContract => 'Rédiger un contrat';
+
+  @override
+  String realtyAgreedPrice(String currency) {
+    return 'Prix convenu ($currency)';
+  }
+
+  @override
+  String realtyDown(String currency) {
+    return 'Acompte ($currency)';
+  }
+
+  @override
+  String get realtyYearsHint => '0 si tout est payé en une fois.';
+
+  @override
+  String get realtyStarts => 'Premier paiement le';
+
+  @override
+  String get realtyCommissionPercent => 'Commission (%)';
+
+  @override
+  String get realtyContractHelp =>
+      'Les échéances sont calculées pour vous. Personne ne le voit avant l\'envoi.';
+
+  @override
+  String get realtySendContract => 'Envoyer dans l\'application du client';
+
+  @override
+  String get realtyContractSent => 'Envoyé au client';
+
+  @override
+  String get realtyNoApp =>
+      'Ce client ne s\'est pas connecté à votre application : impossible de le lui envoyer. Faites-le signer sur papier, ou demandez-lui de se connecter avec son numéro.';
+
+  @override
+  String get realtySignPaper => 'Signé sur papier';
+
+  @override
+  String get realtySignText => 'Le lot devient vendu.';
+
+  @override
+  String get realtyEditContract => 'Modifier le contrat';
+
+  @override
+  String get realtyEditSent =>
+      'Le client a déjà celui-ci. Une fois modifié, renvoyez-le.';
+
+  @override
+  String get realtyCancelContract => 'Annuler le contrat';
+
+  @override
+  String realtyCancelContractTitle(String number) {
+    return 'Annuler le contrat $number ?';
+  }
+
+  @override
+  String get realtyGotIt => 'Marquer comme reçu';
+
+  @override
+  String get realtyNotGot => 'Il n\'a pas été reçu';
+
+  @override
+  String get realtyPaidToThem => 'Marquer comme versée';
+
+  @override
+  String get realtyNotPaid => 'Elle n\'a pas été versée';
+
+  @override
+  String get realtyLeaveTitle => 'Quitter sans enregistrer ?';
+
+  @override
+  String get realtyLeave => 'Quitter';
+
+  @override
   String minutesAgo(int count) {
     return 'il y a $count min';
   }
@@ -6909,6 +7268,28 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count clients à contacter aujourd\'hui',
       one: '$count client à contacter aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyWillMake(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lots seront créés',
+      one: '$count lot sera créé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtySendingPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Envoi de $count photos…',
+      one: 'Envoi de $count photo…',
     );
     return '$_temp0';
   }

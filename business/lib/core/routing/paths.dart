@@ -95,6 +95,9 @@ abstract final class Paths {
   static String realtyContract(String id) =>
       '/office/contracts/${Uri.encodeComponent(id)}';
 
+  static String realtyProject(String id) =>
+      '/office/projects/${Uri.encodeComponent(id)}';
+
   /// A project's units, or (`none`) the properties outside projects.
   static String realtyUnits(String project, String name) =>
       '/office/units/${Uri.encodeComponent(project)}'

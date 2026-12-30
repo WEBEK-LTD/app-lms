@@ -12,7 +12,9 @@ import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import '../food/food_sheets.dart';
 import '../studio/studio_widgets.dart';
+import 'client_forms.dart';
 import 'clients_screen.dart';
+import 'realty_fields.dart';
 import 'realty_sheets.dart';
 
 final realtyClientProvider = FutureProvider.autoDispose
@@ -101,6 +103,44 @@ class _RealtyClientScreenState extends ConsumerState<RealtyClientScreen> {
     );
   }
 
+  Future<void> _edit(RealtyClient c) async {
+    final l10n = context.l10n;
+    final end = await openForm<ClientEnd>(
+      context,
+      FormLoader(
+        title: l10n.realtyEditClient,
+        load: () => ref
+            .read(apiProvider)
+            .realtyClientForm(ref.read(appIdProvider), c.id),
+        builder: (form) => RealtyClientForm(id: c.id, client: form),
+      ),
+    );
+    if (end == null || !mounted) return;
+    if (end.client == null) {
+      context.pop();
+    } else {
+      setState(() => _now = end.client);
+      showMessage(context, l10n.saved);
+    }
+  }
+
+  Future<void> _write(RealtyClient c) async {
+    final made = await openForm<RealtyContract>(
+      context,
+      FormLoader(
+        title: context.l10n.realtyWriteContract,
+        load: () => ref
+            .read(apiProvider)
+            .realtyContractStart(ref.read(appIdProvider), c.id),
+        builder: (form) => RealtyTermsForm(terms: form, clientId: c.id),
+      ),
+    );
+    if (made == null || !mounted) return;
+    await context.push(Paths.realtyContract(made.id));
+    // It may have been sent, signed or cancelled there.
+    if (mounted) await pullToRefresh(context, _refresh)();
+  }
+
   Future<void> _unit(RealtyClient c, String? unitId) => _do(
     () => ref
         .read(apiProvider)
@@ -117,6 +157,12 @@ class _RealtyClientScreenState extends ConsumerState<RealtyClientScreen> {
       appBar: AppBar(
         title: Text(client?.name ?? ''),
         actions: [
+          if (client != null)
+            IconButton(
+              tooltip: l10n.realtyEditClient,
+              icon: const Icon(AppIcons.edit),
+              onPressed: () => _edit(client),
+            ),
           if (client != null)
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 16),
@@ -270,6 +316,15 @@ class _RealtyClientScreenState extends ConsumerState<RealtyClientScreen> {
           onAction: () => _unit(client, null),
         ),
         _UnitBox(unit),
+        if (d.canWriteContract)
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: BigButton(
+              label: l10n.realtyWriteContract,
+              icon: AppIcons.contract,
+              onPressed: () => _write(client),
+            ),
+          ),
       ],
       if (d.suits.isNotEmpty && client.stage != 'won') ...[
         _Head(l10n.realtySuits),
@@ -308,7 +363,10 @@ class _RealtyClientScreenState extends ConsumerState<RealtyClientScreen> {
             child: Box(
               onTap: k.id == null
                   ? null
-                  : () => context.push(Paths.realtyContract(k.id!)),
+                  : () async {
+                      await context.push(Paths.realtyContract(k.id!));
+                      if (mounted) await pullToRefresh(context, _refresh)();
+                    },
               child: Row(
                 children: [
                   Expanded(

@@ -9568,8 +9568,10 @@ components:
 
     RealtyProjects:
       type: object
-      required: [items, properties]
+      required: [items, properties, currency, area_unit]
       properties:
+        currency: { type: string }
+        area_unit: { type: string, enum: [m2, ft2] }
         items:
           type: array
           items:

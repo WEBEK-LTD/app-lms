@@ -6036,6 +6036,353 @@ class AppLocalizationsZh extends AppLocalizations {
   String get realtyNoReport => '此期间暂无数据';
 
   @override
+  String get realtyAddProject => '添加项目';
+
+  @override
+  String get realtyAddProperty => '添加房产';
+
+  @override
+  String get realtyAddUnit => '添加单元';
+
+  @override
+  String get realtyEditProject => '修改项目';
+
+  @override
+  String get realtyDetails => '详情和照片';
+
+  @override
+  String get realtyPrices => '价格和付款';
+
+  @override
+  String get realtyModels => '户型';
+
+  @override
+  String get realtyUnits => '单元';
+
+  @override
+  String get realtyInApp => '在应用中显示';
+
+  @override
+  String get realtyInAppText => '打开后，大家立即可以看到。';
+
+  @override
+  String get realtyProjectName => '项目名称';
+
+  @override
+  String get realtyCity => '城市或区域';
+
+  @override
+  String get realtyAddress => '地址';
+
+  @override
+  String get realtyHandover => '交付';
+
+  @override
+  String get realtyReadyNow => '现房';
+
+  @override
+  String get realtyPickMonth => '选择月份';
+
+  @override
+  String get realtyAbout => '描述';
+
+  @override
+  String get realtyFeatures => '特色';
+
+  @override
+  String get realtyFeaturesHint => '每行一个。';
+
+  @override
+  String get realtyPhotos => '照片';
+
+  @override
+  String get realtyCover => '封面';
+
+  @override
+  String get realtyAddPhotos => '添加照片';
+
+  @override
+  String get realtyMakeCover => '设为封面';
+
+  @override
+  String get realtyRemove => '移除';
+
+  @override
+  String realtyPerMetre(String currency) {
+    return '每平方米价格（$currency）';
+  }
+
+  @override
+  String realtyPerFoot(String currency) {
+    return '每平方英尺价格（$currency）';
+  }
+
+  @override
+  String get realtyFloorPercent => '每层加价（%）';
+
+  @override
+  String get realtyPriceHelp => '生成单元时按面积和楼层计算价格。如需自行填写，请留空。';
+
+  @override
+  String get realtyInstalments => '分期付款';
+
+  @override
+  String get realtyCash => '一次付清';
+
+  @override
+  String get realtyDownPercent => '首付（%）';
+
+  @override
+  String get realtyYears => '分几年';
+
+  @override
+  String get realtyEvery => '付款间隔';
+
+  @override
+  String get realtyMonth1 => '1个月';
+
+  @override
+  String get realtyMonths6 => '6个月';
+
+  @override
+  String get realtyMonths12 => '1年';
+
+  @override
+  String get realtyAddModel => '添加户型';
+
+  @override
+  String get realtyModelsHelp => '户型是项目中重复的住宅：面积、房间和照片只需填写一次。';
+
+  @override
+  String get realtyBedrooms => '卧室';
+
+  @override
+  String get realtyBathrooms => '卫生间';
+
+  @override
+  String realtyArea(String unit) {
+    return '面积（$unit）';
+  }
+
+  @override
+  String get realtyMakeUnits => '生成单元';
+
+  @override
+  String get realtyMakeText => '填写楼层数和每层户数，即可生成带编号和价格的单元。';
+
+  @override
+  String get realtyBuildings => '楼栋';
+
+  @override
+  String realtyBuildingN(String letter) {
+    return '$letter栋';
+  }
+
+  @override
+  String get realtyAddBuilding => '再加一栋';
+
+  @override
+  String get realtyFloors => '楼层数';
+
+  @override
+  String get realtyPerFloor => '每层住宅';
+
+  @override
+  String realtyHomeN(String n) {
+    return '第$n户';
+  }
+
+  @override
+  String get realtyAddHome => '再加一户';
+
+  @override
+  String get realtyNoModel => '无户型';
+
+  @override
+  String get realtyGroundHomes => '底层有住宅';
+
+  @override
+  String get realtyRemake => '重新生成';
+
+  @override
+  String get realtyRemakeText => '现有单元及您的修改都会被替换。';
+
+  @override
+  String get realtyRemakeTaken => '部分单元已预留或售出，无法重新生成。请在单元页面修改。';
+
+  @override
+  String get realtyDeleteProject => '删除项目';
+
+  @override
+  String get realtyDeleteProjectText => '其所有单元也会被删除，且无法恢复。';
+
+  @override
+  String realtyDeleteTitle(String name) {
+    return '删除$name？';
+  }
+
+  @override
+  String get realtyNoUndo => '此操作无法撤销。';
+
+  @override
+  String get realtyDelete => '删除';
+
+  @override
+  String get realtyUnitCode => '单元号';
+
+  @override
+  String get realtyReference => '编号';
+
+  @override
+  String get realtyTitle => '标题';
+
+  @override
+  String get realtyType => '类型';
+
+  @override
+  String realtyPrice(String currency) {
+    return '价格（$currency）';
+  }
+
+  @override
+  String get realtyAskPrice => '留空则显示“询价”。';
+
+  @override
+  String get realtyFloor => '楼层';
+
+  @override
+  String get realtyForSale => '出售';
+
+  @override
+  String get realtyForRent => '出租';
+
+  @override
+  String get realtyOfficeNote => '您的备注';
+
+  @override
+  String get realtyOfficeNoteHint => '仅您的团队可见。';
+
+  @override
+  String get realtyHoldUnit => '暂停销售';
+
+  @override
+  String get realtyFromModel => '留空的内容将取自户型。';
+
+  @override
+  String get realtyEditClient => '修改资料';
+
+  @override
+  String get realtyEmail => '邮箱';
+
+  @override
+  String get realtyWants => '想要';
+
+  @override
+  String get realtyBuy => '购买';
+
+  @override
+  String get realtyRent => '租赁';
+
+  @override
+  String realtyBudgetFrom(String currency) {
+    return '预算下限（$currency）';
+  }
+
+  @override
+  String realtyBudgetTo(String currency) {
+    return '预算上限（$currency）';
+  }
+
+  @override
+  String get realtyBedroomsLeast => '卧室，至少';
+
+  @override
+  String realtyAreaLeast(String unit) {
+    return '面积，至少（$unit）';
+  }
+
+  @override
+  String get realtyAnythingElse => '其他';
+
+  @override
+  String get realtyDeleteClient => '删除客户';
+
+  @override
+  String get realtyDeleteClientText => '其全部历史记录也会被删除，且无法恢复。';
+
+  @override
+  String get realtyWriteContract => '起草合同';
+
+  @override
+  String realtyAgreedPrice(String currency) {
+    return '成交价（$currency）';
+  }
+
+  @override
+  String realtyDown(String currency) {
+    return '首付（$currency）';
+  }
+
+  @override
+  String get realtyYearsHint => '一次付清请填0。';
+
+  @override
+  String get realtyStarts => '首次付款日';
+
+  @override
+  String get realtyCommissionPercent => '佣金（%）';
+
+  @override
+  String get realtyContractHelp => '付款计划会自动计算。发送前无人可见。';
+
+  @override
+  String get realtySendContract => '发送到客户的应用';
+
+  @override
+  String get realtyContractSent => '已发送给客户';
+
+  @override
+  String get realtyNoApp => '该客户尚未登录您的应用，无法发送。请让客户在纸上签字，或用手机号登录。';
+
+  @override
+  String get realtySignPaper => '已纸质签署';
+
+  @override
+  String get realtySignText => '该单元将标记为已售。';
+
+  @override
+  String get realtyEditContract => '修改合同';
+
+  @override
+  String get realtyEditSent => '客户已收到此合同。修改后请重新发送。';
+
+  @override
+  String get realtyCancelContract => '取消合同';
+
+  @override
+  String realtyCancelContractTitle(String number) {
+    return '取消合同$number？';
+  }
+
+  @override
+  String get realtyGotIt => '标记为已收款';
+
+  @override
+  String get realtyNotGot => '实际未收到';
+
+  @override
+  String get realtyPaidToThem => '标记为已支付';
+
+  @override
+  String get realtyNotPaid => '实际未支付';
+
+  @override
+  String get realtyLeaveTitle => '不保存就离开？';
+
+  @override
+  String get realtyLeave => '离开';
+
+  @override
   String minutesAgo(int count) {
     return '$count 分钟前';
   }
@@ -6664,6 +7011,26 @@ class AppLocalizationsZh extends AppLocalizations {
       count,
       locale: localeName,
       other: '今天需联系 $count 位客户',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyWillMake(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '将生成 $count 个单元',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtySendingPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '正在上传 $count 张照片…',
     );
     return '$_temp0';
   }

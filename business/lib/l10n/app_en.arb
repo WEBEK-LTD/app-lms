@@ -3832,6 +3832,204 @@
     }
   },
   "realtyNoReport": "Nothing in this time yet",
+  "realtyAddProject": "Add a project",
+  "realtyAddProperty": "Add a property",
+  "realtyAddUnit": "Add a unit",
+  "realtyEditProject": "Change the project",
+  "realtyDetails": "Details and photos",
+  "realtyPrices": "Prices and payment",
+  "realtyModels": "Models",
+  "realtyUnits": "Units",
+  "realtyInApp": "Shown in the app",
+  "realtyInAppText": "People see it as soon as you turn this on.",
+  "realtyProjectName": "Project name",
+  "realtyCity": "City or district",
+  "realtyAddress": "Address",
+  "realtyHandover": "Handover",
+  "realtyReadyNow": "Ready now",
+  "realtyPickMonth": "Choose the month",
+  "realtyAbout": "Description",
+  "realtyFeatures": "Features",
+  "realtyFeaturesHint": "One on each line.",
+  "realtyPhotos": "Photos",
+  "realtyCover": "Cover",
+  "realtyAddPhotos": "Add photos",
+  "realtyMakeCover": "Make it the cover",
+  "realtyRemove": "Remove",
+  "realtyPerMetre": "Price of a metre ({currency})",
+  "@realtyPerMetre": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyPerFoot": "Price of a square foot ({currency})",
+  "@realtyPerFoot": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyFloorPercent": "Raise for each floor (%)",
+  "realtyPriceHelp": "Each unit is priced from its area and floor when you make the units. Leave it empty to write the prices yourself.",
+  "realtyInstalments": "In instalments",
+  "realtyCash": "All at once",
+  "realtyDownPercent": "Down payment (%)",
+  "realtyYears": "Over how many years",
+  "realtyEvery": "An instalment every",
+  "realtyMonth1": "Month",
+  "realtyMonths6": "6 months",
+  "realtyMonths12": "Year",
+  "realtyAddModel": "Add a model",
+  "realtyModelsHelp": "A model is a home that repeats in the project: its area, rooms and photos, described once.",
+  "realtyBedrooms": "Bedrooms",
+  "realtyBathrooms": "Bathrooms",
+  "realtyArea": "Area ({unit})",
+  "@realtyArea": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyMakeUnits": "Make the units",
+  "realtyMakeText": "Say how many floors and homes, and every unit is made with its number and price.",
+  "realtyBuildings": "Buildings",
+  "realtyBuildingN": "Building {letter}",
+  "@realtyBuildingN": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyAddBuilding": "Another building",
+  "realtyFloors": "Floors",
+  "realtyPerFloor": "Homes on each floor",
+  "realtyHomeN": "Home {n}",
+  "@realtyHomeN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyAddHome": "Another home",
+  "realtyNoModel": "No model",
+  "realtyGroundHomes": "There are homes on the ground floor",
+  "realtyRemake": "Make them again",
+  "realtyRemakeText": "The units it has are replaced, with whatever you changed on each.",
+  "realtyRemakeTaken": "Some units are reserved or sold, so they can't be made again. Change a unit from its page.",
+  "realtyDeleteProject": "Delete the project",
+  "realtyDeleteProjectText": "All its units are deleted with it. This can't be undone.",
+  "realtyDeleteTitle": "Delete {name}?",
+  "@realtyDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyNoUndo": "This can't be undone.",
+  "realtyDelete": "Delete",
+  "realtyUnitCode": "Unit number",
+  "realtyReference": "Reference",
+  "realtyTitle": "Title",
+  "realtyType": "Type",
+  "realtyPrice": "Price ({currency})",
+  "@realtyPrice": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyAskPrice": "Leave it empty to show “Ask for the price”.",
+  "realtyFloor": "Floor",
+  "realtyForSale": "For sale",
+  "realtyForRent": "For rent",
+  "realtyOfficeNote": "Your note",
+  "realtyOfficeNoteHint": "Only your team sees it.",
+  "realtyHoldUnit": "Put on hold",
+  "realtyFromModel": "What you leave empty is taken from the unit's model.",
+  "realtyEditClient": "Change their details",
+  "realtyEmail": "Email",
+  "realtyWants": "Wants to",
+  "realtyBuy": "Buy",
+  "realtyRent": "Rent",
+  "realtyBudgetFrom": "Budget from ({currency})",
+  "@realtyBudgetFrom": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyBudgetTo": "Budget up to ({currency})",
+  "@realtyBudgetTo": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyBedroomsLeast": "Bedrooms, at least",
+  "realtyAreaLeast": "Area, at least ({unit})",
+  "@realtyAreaLeast": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyAnythingElse": "Anything else",
+  "realtyDeleteClient": "Delete the client",
+  "realtyDeleteClientText": "Their whole history is deleted too. This can't be undone.",
+  "realtyWriteContract": "Write a contract",
+  "realtyAgreedPrice": "Price agreed ({currency})",
+  "@realtyAgreedPrice": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyDown": "Down payment ({currency})",
+  "@realtyDown": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyYearsHint": "0 when it is all paid at once.",
+  "realtyStarts": "First payment on",
+  "realtyCommissionPercent": "Commission (%)",
+  "realtyContractHelp": "The payments are worked out for you. Nobody sees it until you send it.",
+  "realtySendContract": "Send to the client's app",
+  "realtyContractSent": "Sent to the client",
+  "realtyNoApp": "This client hasn't signed in to your app, so it can't be sent to them. Have them sign on paper, or sign in with their phone number.",
+  "realtySignPaper": "Signed on paper",
+  "realtySignText": "The unit becomes sold.",
+  "realtyEditContract": "Change the contract",
+  "realtyEditSent": "The client has this one. Once you change it, send it again.",
+  "realtyCancelContract": "Cancel the contract",
+  "realtyCancelContractTitle": "Cancel contract {number}?",
+  "@realtyCancelContractTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "realtyGotIt": "Mark as received",
+  "realtyNotGot": "It wasn't received",
+  "realtyPaidToThem": "Mark as paid to them",
+  "realtyNotPaid": "It wasn't paid",
+  "realtyLeaveTitle": "Leave without saving?",
+  "realtyLeave": "Leave",
   "minutesAgo": "{count} min ago",
   "@minutesAgo": {
     "placeholders": {
@@ -4344,6 +4542,22 @@
   },
   "needsRealtyDue": "{count, plural, =1{1 client to contact today} other{{count} clients to contact today}}",
   "@needsRealtyDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realtyWillMake": "{count, plural, one{{count} unit will be made} other{{count} units will be made}}",
+  "@realtyWillMake": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realtySendingPhotos": "{count, plural, one{Uploading {count} photo…} other{Uploading {count} photos…}}",
+  "@realtySendingPhotos": {
     "placeholders": {
       "count": {
         "type": "int"

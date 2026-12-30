@@ -11100,6 +11100,648 @@ abstract class AppLocalizations {
   /// **'Nothing in this time yet'**
   String get realtyNoReport;
 
+  /// No description provided for @realtyAddProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a project'**
+  String get realtyAddProject;
+
+  /// No description provided for @realtyAddProperty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a property'**
+  String get realtyAddProperty;
+
+  /// No description provided for @realtyAddUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a unit'**
+  String get realtyAddUnit;
+
+  /// No description provided for @realtyEditProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the project'**
+  String get realtyEditProject;
+
+  /// No description provided for @realtyDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details and photos'**
+  String get realtyDetails;
+
+  /// No description provided for @realtyPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices and payment'**
+  String get realtyPrices;
+
+  /// No description provided for @realtyModels.
+  ///
+  /// In en, this message translates to:
+  /// **'Models'**
+  String get realtyModels;
+
+  /// No description provided for @realtyUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Units'**
+  String get realtyUnits;
+
+  /// No description provided for @realtyInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in the app'**
+  String get realtyInApp;
+
+  /// No description provided for @realtyInAppText.
+  ///
+  /// In en, this message translates to:
+  /// **'People see it as soon as you turn this on.'**
+  String get realtyInAppText;
+
+  /// No description provided for @realtyProjectName.
+  ///
+  /// In en, this message translates to:
+  /// **'Project name'**
+  String get realtyProjectName;
+
+  /// No description provided for @realtyCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City or district'**
+  String get realtyCity;
+
+  /// No description provided for @realtyAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get realtyAddress;
+
+  /// No description provided for @realtyHandover.
+  ///
+  /// In en, this message translates to:
+  /// **'Handover'**
+  String get realtyHandover;
+
+  /// No description provided for @realtyReadyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready now'**
+  String get realtyReadyNow;
+
+  /// No description provided for @realtyPickMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the month'**
+  String get realtyPickMonth;
+
+  /// No description provided for @realtyAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get realtyAbout;
+
+  /// No description provided for @realtyFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Features'**
+  String get realtyFeatures;
+
+  /// No description provided for @realtyFeaturesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One on each line.'**
+  String get realtyFeaturesHint;
+
+  /// No description provided for @realtyPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get realtyPhotos;
+
+  /// No description provided for @realtyCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get realtyCover;
+
+  /// No description provided for @realtyAddPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get realtyAddPhotos;
+
+  /// No description provided for @realtyMakeCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it the cover'**
+  String get realtyMakeCover;
+
+  /// No description provided for @realtyRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get realtyRemove;
+
+  /// No description provided for @realtyPerMetre.
+  ///
+  /// In en, this message translates to:
+  /// **'Price of a metre ({currency})'**
+  String realtyPerMetre(String currency);
+
+  /// No description provided for @realtyPerFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Price of a square foot ({currency})'**
+  String realtyPerFoot(String currency);
+
+  /// No description provided for @realtyFloorPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise for each floor (%)'**
+  String get realtyFloorPercent;
+
+  /// No description provided for @realtyPriceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Each unit is priced from its area and floor when you make the units. Leave it empty to write the prices yourself.'**
+  String get realtyPriceHelp;
+
+  /// No description provided for @realtyInstalments.
+  ///
+  /// In en, this message translates to:
+  /// **'In instalments'**
+  String get realtyInstalments;
+
+  /// No description provided for @realtyCash.
+  ///
+  /// In en, this message translates to:
+  /// **'All at once'**
+  String get realtyCash;
+
+  /// No description provided for @realtyDownPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Down payment (%)'**
+  String get realtyDownPercent;
+
+  /// No description provided for @realtyYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Over how many years'**
+  String get realtyYears;
+
+  /// No description provided for @realtyEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'An instalment every'**
+  String get realtyEvery;
+
+  /// No description provided for @realtyMonth1.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get realtyMonth1;
+
+  /// No description provided for @realtyMonths6.
+  ///
+  /// In en, this message translates to:
+  /// **'6 months'**
+  String get realtyMonths6;
+
+  /// No description provided for @realtyMonths12.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get realtyMonths12;
+
+  /// No description provided for @realtyAddModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a model'**
+  String get realtyAddModel;
+
+  /// No description provided for @realtyModelsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A model is a home that repeats in the project: its area, rooms and photos, described once.'**
+  String get realtyModelsHelp;
+
+  /// No description provided for @realtyBedrooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedrooms'**
+  String get realtyBedrooms;
+
+  /// No description provided for @realtyBathrooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Bathrooms'**
+  String get realtyBathrooms;
+
+  /// No description provided for @realtyArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area ({unit})'**
+  String realtyArea(String unit);
+
+  /// No description provided for @realtyMakeUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the units'**
+  String get realtyMakeUnits;
+
+  /// No description provided for @realtyMakeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Say how many floors and homes, and every unit is made with its number and price.'**
+  String get realtyMakeText;
+
+  /// No description provided for @realtyBuildings.
+  ///
+  /// In en, this message translates to:
+  /// **'Buildings'**
+  String get realtyBuildings;
+
+  /// No description provided for @realtyBuildingN.
+  ///
+  /// In en, this message translates to:
+  /// **'Building {letter}'**
+  String realtyBuildingN(String letter);
+
+  /// No description provided for @realtyAddBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Another building'**
+  String get realtyAddBuilding;
+
+  /// No description provided for @realtyFloors.
+  ///
+  /// In en, this message translates to:
+  /// **'Floors'**
+  String get realtyFloors;
+
+  /// No description provided for @realtyPerFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Homes on each floor'**
+  String get realtyPerFloor;
+
+  /// No description provided for @realtyHomeN.
+  ///
+  /// In en, this message translates to:
+  /// **'Home {n}'**
+  String realtyHomeN(String n);
+
+  /// No description provided for @realtyAddHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Another home'**
+  String get realtyAddHome;
+
+  /// No description provided for @realtyNoModel.
+  ///
+  /// In en, this message translates to:
+  /// **'No model'**
+  String get realtyNoModel;
+
+  /// No description provided for @realtyGroundHomes.
+  ///
+  /// In en, this message translates to:
+  /// **'There are homes on the ground floor'**
+  String get realtyGroundHomes;
+
+  /// No description provided for @realtyRemake.
+  ///
+  /// In en, this message translates to:
+  /// **'Make them again'**
+  String get realtyRemake;
+
+  /// No description provided for @realtyRemakeText.
+  ///
+  /// In en, this message translates to:
+  /// **'The units it has are replaced, with whatever you changed on each.'**
+  String get realtyRemakeText;
+
+  /// No description provided for @realtyRemakeTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Some units are reserved or sold, so they can\'t be made again. Change a unit from its page.'**
+  String get realtyRemakeTaken;
+
+  /// No description provided for @realtyDeleteProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the project'**
+  String get realtyDeleteProject;
+
+  /// No description provided for @realtyDeleteProjectText.
+  ///
+  /// In en, this message translates to:
+  /// **'All its units are deleted with it. This can\'t be undone.'**
+  String get realtyDeleteProjectText;
+
+  /// No description provided for @realtyDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String realtyDeleteTitle(String name);
+
+  /// No description provided for @realtyNoUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be undone.'**
+  String get realtyNoUndo;
+
+  /// No description provided for @realtyDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get realtyDelete;
+
+  /// No description provided for @realtyUnitCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit number'**
+  String get realtyUnitCode;
+
+  /// No description provided for @realtyReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get realtyReference;
+
+  /// No description provided for @realtyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get realtyTitle;
+
+  /// No description provided for @realtyType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get realtyType;
+
+  /// No description provided for @realtyPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price ({currency})'**
+  String realtyPrice(String currency);
+
+  /// No description provided for @realtyAskPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it empty to show “Ask for the price”.'**
+  String get realtyAskPrice;
+
+  /// No description provided for @realtyFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor'**
+  String get realtyFloor;
+
+  /// No description provided for @realtyForSale.
+  ///
+  /// In en, this message translates to:
+  /// **'For sale'**
+  String get realtyForSale;
+
+  /// No description provided for @realtyForRent.
+  ///
+  /// In en, this message translates to:
+  /// **'For rent'**
+  String get realtyForRent;
+
+  /// No description provided for @realtyOfficeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your note'**
+  String get realtyOfficeNote;
+
+  /// No description provided for @realtyOfficeNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your team sees it.'**
+  String get realtyOfficeNoteHint;
+
+  /// No description provided for @realtyHoldUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Put on hold'**
+  String get realtyHoldUnit;
+
+  /// No description provided for @realtyFromModel.
+  ///
+  /// In en, this message translates to:
+  /// **'What you leave empty is taken from the unit\'s model.'**
+  String get realtyFromModel;
+
+  /// No description provided for @realtyEditClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Change their details'**
+  String get realtyEditClient;
+
+  /// No description provided for @realtyEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get realtyEmail;
+
+  /// No description provided for @realtyWants.
+  ///
+  /// In en, this message translates to:
+  /// **'Wants to'**
+  String get realtyWants;
+
+  /// No description provided for @realtyBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get realtyBuy;
+
+  /// No description provided for @realtyRent.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get realtyRent;
+
+  /// No description provided for @realtyBudgetFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget from ({currency})'**
+  String realtyBudgetFrom(String currency);
+
+  /// No description provided for @realtyBudgetTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget up to ({currency})'**
+  String realtyBudgetTo(String currency);
+
+  /// No description provided for @realtyBedroomsLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedrooms, at least'**
+  String get realtyBedroomsLeast;
+
+  /// No description provided for @realtyAreaLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Area, at least ({unit})'**
+  String realtyAreaLeast(String unit);
+
+  /// No description provided for @realtyAnythingElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else'**
+  String get realtyAnythingElse;
+
+  /// No description provided for @realtyDeleteClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the client'**
+  String get realtyDeleteClient;
+
+  /// No description provided for @realtyDeleteClientText.
+  ///
+  /// In en, this message translates to:
+  /// **'Their whole history is deleted too. This can\'t be undone.'**
+  String get realtyDeleteClientText;
+
+  /// No description provided for @realtyWriteContract.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a contract'**
+  String get realtyWriteContract;
+
+  /// No description provided for @realtyAgreedPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price agreed ({currency})'**
+  String realtyAgreedPrice(String currency);
+
+  /// No description provided for @realtyDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Down payment ({currency})'**
+  String realtyDown(String currency);
+
+  /// No description provided for @realtyYearsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'0 when it is all paid at once.'**
+  String get realtyYearsHint;
+
+  /// No description provided for @realtyStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'First payment on'**
+  String get realtyStarts;
+
+  /// No description provided for @realtyCommissionPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission (%)'**
+  String get realtyCommissionPercent;
+
+  /// No description provided for @realtyContractHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The payments are worked out for you. Nobody sees it until you send it.'**
+  String get realtyContractHelp;
+
+  /// No description provided for @realtySendContract.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to the client\'s app'**
+  String get realtySendContract;
+
+  /// No description provided for @realtyContractSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the client'**
+  String get realtyContractSent;
+
+  /// No description provided for @realtyNoApp.
+  ///
+  /// In en, this message translates to:
+  /// **'This client hasn\'t signed in to your app, so it can\'t be sent to them. Have them sign on paper, or sign in with their phone number.'**
+  String get realtyNoApp;
+
+  /// No description provided for @realtySignPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed on paper'**
+  String get realtySignPaper;
+
+  /// No description provided for @realtySignText.
+  ///
+  /// In en, this message translates to:
+  /// **'The unit becomes sold.'**
+  String get realtySignText;
+
+  /// No description provided for @realtyEditContract.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the contract'**
+  String get realtyEditContract;
+
+  /// No description provided for @realtyEditSent.
+  ///
+  /// In en, this message translates to:
+  /// **'The client has this one. Once you change it, send it again.'**
+  String get realtyEditSent;
+
+  /// No description provided for @realtyCancelContract.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the contract'**
+  String get realtyCancelContract;
+
+  /// No description provided for @realtyCancelContractTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel contract {number}?'**
+  String realtyCancelContractTitle(String number);
+
+  /// No description provided for @realtyGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as received'**
+  String get realtyGotIt;
+
+  /// No description provided for @realtyNotGot.
+  ///
+  /// In en, this message translates to:
+  /// **'It wasn\'t received'**
+  String get realtyNotGot;
+
+  /// No description provided for @realtyPaidToThem.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as paid to them'**
+  String get realtyPaidToThem;
+
+  /// No description provided for @realtyNotPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'It wasn\'t paid'**
+  String get realtyNotPaid;
+
+  /// No description provided for @realtyLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get realtyLeaveTitle;
+
+  /// No description provided for @realtyLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get realtyLeave;
+
   /// No description provided for @minutesAgo.
   ///
   /// In en, this message translates to:
@@ -11483,6 +12125,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 client to contact today} other{{count} clients to contact today}}'**
   String needsRealtyDue(int count);
+
+  /// No description provided for @realtyWillMake.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} unit will be made} other{{count} units will be made}}'**
+  String realtyWillMake(int count);
+
+  /// No description provided for @realtySendingPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Uploading {count} photo…} other{Uploading {count} photos…}}'**
+  String realtySendingPhotos(int count);
 }
 
 class _AppLocalizationsDelegate

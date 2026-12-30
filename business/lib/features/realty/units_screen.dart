@@ -13,6 +13,9 @@ import '../../core/widgets/paged_list.dart';
 import '../../core/widgets/states.dart';
 import '../studio/studio_widgets.dart';
 import 'office_screen.dart';
+import 'project_screen.dart';
+import 'realty_fields.dart';
+import 'unit_form.dart';
 
 /// 310 A project's units (or the properties outside projects): each one's
 /// price and state, and whose it is when that client is theirs to see.
@@ -36,6 +39,41 @@ class _RealtyUnitsScreenState extends ConsumerState<RealtyUnitsScreen> {
   bool _searching = false;
   String? _query;
   Map<String, int> _counts = const {};
+  final _list = GlobalKey<PagedListState<RealtyListUnit>>();
+
+  /// [unit] changed, or a new one when it is null.
+  Future<void> _edit(RealtyListUnit? unit) async {
+    final l10n = context.l10n;
+    final api = ref.read(apiProvider);
+    final appId = ref.read(appIdProvider);
+    final alone = widget.project == 'none';
+    RealtyUnitForm form(RealtyForm from) => RealtyUnitForm(
+      unit: unit == null ? null : from,
+      id: unit?.id,
+      project: alone ? null : widget.project,
+      clientId: unit?.clientId,
+      currency: from.text('currency'),
+      areaUnit: areaUnitOf(context, from),
+    );
+    final saved = await openForm<bool>(
+      context,
+      FormLoader(
+        title:
+            unit?.title ??
+            (alone ? l10n.realtyAddProperty : l10n.realtyAddUnit),
+        load: () => unit != null
+            ? api.realtyUnit(appId, unit.id)
+            : api.realtyProjects(appId).then((d) => d.money),
+        builder: form,
+      ),
+    );
+    if (saved != true || !mounted) return;
+    ref
+      ..invalidate(realtyProjectsProvider)
+      ..invalidate(realtyProjectProvider(widget.project));
+    showMessage(context, l10n.saved);
+    await _list.currentState?.reload();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +81,7 @@ class _RealtyUnitsScreenState extends ConsumerState<RealtyUnitsScreen> {
     final appId = ref.watch(appIdProvider);
     final api = ref.watch(apiProvider);
     final status = _statuses[_status];
+    final edits = ref.watch(currentAppProvider)?.access.catalog ?? false;
     String label(String text, String key) =>
         _counts.isEmpty ? text : '$text ${context.number(_counts[key] ?? 0)}';
     return Scaffold(
@@ -78,9 +117,24 @@ class _RealtyUnitsScreenState extends ConsumerState<RealtyUnitsScreen> {
             selected: _status,
             onSelected: (i) => setState(() => _status = i),
           ),
+          if (edits)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: SmallButton(
+                  label: widget.project == 'none'
+                      ? l10n.realtyAddProperty
+                      : l10n.realtyAddUnit,
+                  icon: AppIcons.add,
+                  onPressed: () => _edit(null),
+                ),
+              ),
+            ),
           Expanded(
             child: PagedList<RealtyListUnit>(
-              key: ValueKey('$appId-$status-$_query'),
+              key: _list,
+              filter: '$appId-$status-$_query',
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
               spacing: 10,
               load: (page) async {
@@ -98,7 +152,14 @@ class _RealtyUnitsScreenState extends ConsumerState<RealtyUnitsScreen> {
                 icon: AppIcons.listings,
                 title: l10n.realtyNoUnits,
               ),
-              itemBuilder: (context, u) => _UnitCard(u),
+              itemBuilder: (context, u) => _UnitCard(
+                u,
+                onTap: edits
+                    ? () => _edit(u)
+                    : u.clientId == null
+                    ? null
+                    : () => context.push(Paths.realtyClient(u.clientId!)),
+              ),
             ),
           ),
         ],
@@ -108,9 +169,10 @@ class _RealtyUnitsScreenState extends ConsumerState<RealtyUnitsScreen> {
 }
 
 class _UnitCard extends StatelessWidget {
-  const _UnitCard(this.unit);
+  const _UnitCard(this.unit, {this.onTap});
 
   final RealtyListUnit unit;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -118,9 +180,7 @@ class _UnitCard extends StatelessWidget {
     final u = unit;
     return Box(
       padding: const EdgeInsets.all(12),
-      onTap: u.clientId == null
-          ? null
-          : () => context.push(Paths.realtyClient(u.clientId!)),
+      onTap: onTap,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -1,10 +1,4 @@
-import 'dart:convert';
-import 'dart:io';
-import 'dart:ui' as ui;
-
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yallapp_business/core/api/fake_owner_api.dart';
 import 'package:yallapp_business/core/api/models.dart';
@@ -15,6 +9,7 @@ import 'package:yallapp_business/features/realty/realty_sheets.dart';
 import 'package:yallapp_business/features/studio/studio_widgets.dart';
 
 import '../support/nav.dart';
+import '../support/realty.dart';
 import '../support/test_app.dart';
 
 /// 310 A real estate office's agent: their day, a client, a call and what
@@ -23,77 +18,15 @@ import '../support/test_app.dart';
 /// `YB_SHOTS_DIR=<dir> flutter test test/widget/phase310_realty_test.dart`
 /// also writes the screens at 2x as `<dir>/<name>.png`.
 
-final _shots = Platform.environment['YB_SHOTS_DIR'] ?? '';
-const _frame = ValueKey('phase310-shot');
-
-Future<void> _loadFonts() async {
-  final manifest =
-      json.decode(await rootBundle.loadString('FontManifest.json')) as List;
-  for (final entry in manifest.cast<Map<String, dynamic>>()) {
-    final loader = FontLoader(entry['family'] as String);
-    for (final font in (entry['fonts'] as List).cast<Map<String, dynamic>>()) {
-      loader.addFont(rootBundle.load(font['asset'] as String));
-    }
-    await loader.load();
-  }
-}
-
-Future<void> _shot(WidgetTester tester, String name) async {
-  expect(tester.takeException(), isNull);
-  if (_shots.isEmpty) return;
-  final boundary = tester.renderObject<RenderRepaintBoundary>(
-    find.byKey(_frame),
-  );
-  await tester.runAsync(() async {
-    final image = await boundary.toImage(pixelRatio: 2);
-    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    final file = File('$_shots/$name.png');
-    await file.parent.create(recursive: true);
-    await file.writeAsBytes(bytes!.buffer.asUint8List());
-  });
-}
-
-Future<TestApp> _open(
-  WidgetTester tester, {
-  String language = 'en',
-  bool everyone = false,
-  FakePush? push,
-  Size size = const Size(400, 860),
-}) async {
-  final api = FakeOwnerApi()
-    ..language = language
-    ..realtyEveryone = everyone;
-  api.apps = [...api.apps, FakeOwnerApi.realtyApp];
-  final app = TestApp(
-    api: api,
-    appId: FakeOwnerApi.realtyId,
-    language: language,
-    push: push,
-  );
-  await app.pump(
-    tester,
-    size: size,
-    pixelRatio: 2,
-    wrap: (root) => RepaintBoundary(key: _frame, child: root),
-  );
-  return app;
-}
-
-Finder _down() => find
-    .byWidgetPredicate(
-      (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
-    )
-    .first;
-
 void main() {
   setUpAll(() async {
-    if (_shots.isNotEmpty) await _loadFonts();
+    if (shotsDir.isNotEmpty) await loadShotFonts();
   });
 
   testWidgets('the day: who nobody called, visits, who to talk to', (
     tester,
   ) async {
-    final app = await _open(tester);
+    final app = await openRealty(tester);
     // Today says it too, and opens the day.
     expect(find.text('1 client nobody has called'), findsOneWidget);
     expect(find.text('New clients today'), findsOneWidget);
@@ -104,13 +37,13 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Nour Hassan'),
       200,
-      scrollable: _down(),
+      scrollable: down(),
     );
     // Who comes today is under the visits only.
     await tester.scrollUntilVisible(
       find.widgetWithText(FilledButton, 'Confirm'),
       -100,
-      scrollable: _down(),
+      scrollable: down(),
     );
     await tapOn(tester, find.widgetWithText(FilledButton, 'Confirm'));
     expect(app.api.calls, contains('answerRealtyVisit:confirmed'));
@@ -120,7 +53,7 @@ void main() {
   testWidgets('a call, then what was said and when to talk next', (
     tester,
   ) async {
-    final app = await _open(tester);
+    final app = await openRealty(tester);
     await go(tester, app, Paths.realty);
     await tapOn(tester, find.widgetWithText(FilledButton, 'Call').first);
     expect(app.opened.last, 'tel:+201000000001');
@@ -139,14 +72,14 @@ void main() {
   testWidgets('a client: stage, a unit, a visit, their history', (
     tester,
   ) async {
-    final app = await _open(tester);
+    final app = await openRealty(tester);
     await push(tester, app, Paths.realtyClient('1'));
     expect(find.text('+201000000001'), findsOneWidget);
     // A unit that suits them.
     await tester.scrollUntilVisible(
       find.text('Unit A-904'),
       200,
-      scrollable: _down(),
+      scrollable: down(),
     );
     expect(find.textContaining('a little over the budget'), findsOneWidget);
     await tapOn(tester, find.widgetWithText(OutlinedButton, 'Choose').first);
@@ -154,20 +87,20 @@ void main() {
     await tester.scrollUntilVisible(
       find.widgetWithText(PickPill, 'Negotiation'),
       -200,
-      scrollable: _down(),
+      scrollable: down(),
     );
     await tapOn(tester, find.widgetWithText(PickPill, 'Negotiation'));
     expect(app.api.calls, contains('moveRealtyClient:negotiation'));
     await tester.scrollUntilVisible(
       find.text('Reserved for them.'),
       200,
-      scrollable: _down(),
+      scrollable: down(),
     );
     // Bought: asked first.
     await tester.scrollUntilVisible(
       find.widgetWithText(PickPill, 'Sold'),
       -200,
-      scrollable: _down(),
+      scrollable: down(),
     );
     await tapOn(tester, find.widgetWithText(PickPill, 'Sold'));
     expect(find.text('Their unit is marked as sold.'), findsOneWidget);
@@ -181,12 +114,12 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Bought elsewhere'),
       200,
-      scrollable: _down(),
+      scrollable: down(),
     );
   });
 
   testWidgets('a visit is agreed on the phone', (tester) async {
-    final app = await _open(tester);
+    final app = await openRealty(tester);
     await push(tester, app, Paths.realtyClient('3'));
     await tapOn(tester, find.text('Add a visit'));
     await tapOn(tester, find.widgetWithText(PickPill, 'The office'));
@@ -202,7 +135,7 @@ void main() {
   testWidgets('someone new: a wrong phone says so, then they open', (
     tester,
   ) async {
-    final app = await _open(tester);
+    final app = await openRealty(tester);
     await go(tester, app, Paths.realty);
     await tapOn(tester, find.byTooltip('Add a client'));
     await tester.enterText(find.byType(TextField).at(0), 'Hala Nabil');
@@ -219,7 +152,7 @@ void main() {
   });
 
   testWidgets('every client by stage and by name', (tester) async {
-    final app = await _open(tester);
+    final app = await openRealty(tester);
     await go(tester, app, Paths.realty);
     await tapOn(tester, find.text('All clients'));
     expect(find.text('Sara Adel'), findsOneWidget);
@@ -237,12 +170,12 @@ void main() {
   testWidgets('only whoever sees everyone gives a client to someone', (
     tester,
   ) async {
-    final app = await _open(tester, everyone: true);
+    final app = await openRealty(tester, everyone: true);
     await push(tester, app, Paths.realtyClient('1'));
     await tester.scrollUntilVisible(
       find.text('Give to someone else'),
       200,
-      scrollable: _down(),
+      scrollable: down(),
     );
     await tapOn(tester, find.text('Give to someone else'));
     await tapOn(tester, find.text('Salma'));
@@ -251,12 +184,12 @@ void main() {
   });
 
   testWidgets('an agent has nobody to give a client to', (tester) async {
-    final app = await _open(tester);
+    final app = await openRealty(tester);
     await push(tester, app, Paths.realtyClient('1'));
     await tester.scrollUntilVisible(
       find.text('History'),
       200,
-      scrollable: _down(),
+      scrollable: down(),
     );
     expect(find.text('Give to someone else'), findsNothing);
   });
@@ -264,7 +197,7 @@ void main() {
   testWidgets('the office: projects, units, contracts, payments, reports', (
     tester,
   ) async {
-    final app = await _open(tester, everyone: true);
+    final app = await openRealty(tester, everyone: true);
     await go(tester, app, Paths.realtyOffice);
     expect(find.text('Nasma New Cairo'), findsOneWidget);
     expect(find.text('18 Available'), findsOneWidget);
@@ -288,7 +221,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('EGP 152,500'),
       200,
-      scrollable: _down(),
+      scrollable: down(),
     );
 
     await go(tester, app, Paths.realtyOffice);
@@ -299,7 +232,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Commissions to pay'),
       200,
-      scrollable: _down(),
+      scrollable: down(),
     );
   });
 
@@ -350,58 +283,58 @@ void main() {
   });
 
   testWidgets('the screens in Arabic', (tester) async {
-    final app = await _open(tester, language: 'ar');
-    await _shot(tester, '0-today');
+    final app = await openRealty(tester, language: 'ar');
+    await shot(tester, '0-today');
     await go(tester, app, Paths.realty);
     expect(
       Directionality.of(tester.element(find.text('سارة عادل'))),
       TextDirection.rtl,
     );
-    await _shot(tester, '1-day');
+    await shot(tester, '1-day');
     await tapOn(tester, find.widgetWithText(FilledButton, 'اتصال').first);
     await tapOn(tester, find.widgetWithText(PickPill, 'مهتم'));
     await tester.enterText(find.byType(TextField), 'عايزة دور عالي وتقسيط');
     await tapOn(tester, find.widgetWithText(PickPill, 'بكرة'));
-    await _shot(tester, '2-said');
+    await shot(tester, '2-said');
     await tapOn(tester, find.text('حفظ'));
     await push(tester, app, Paths.realtyClient('2'));
-    await _shot(tester, '3-client');
-    await tester.drag(_down(), const Offset(0, -700));
+    await shot(tester, '3-client');
+    await tester.drag(down(), const Offset(0, -700));
     await settle(tester);
-    await _shot(tester, '4-client-more');
+    await shot(tester, '4-client-more');
     await go(tester, app, Paths.realty);
     await tapOn(tester, find.byTooltip('ضيف عميل'));
-    await _shot(tester, '5-add');
+    await shot(tester, '5-add');
     await go(tester, app, Paths.realtyOffice);
     await tester.tapAt(const Offset(10, 10));
     await settle(tester);
-    await _shot(tester, '6-projects');
+    await shot(tester, '6-projects');
     await tapOn(tester, find.text('نسمة القاهرة الجديدة'));
-    await _shot(tester, '7-units');
+    await shot(tester, '7-units');
     await go(tester, app, Paths.realtyOffice);
     await tapOn(tester, find.text('العقود'));
-    await _shot(tester, '8-contracts');
+    await shot(tester, '8-contracts');
     await push(tester, app, Paths.realtyContract('7'));
-    await _shot(tester, '9-contract');
+    await shot(tester, '9-contract');
     await go(tester, app, Paths.realtyOffice);
     await tapOn(tester, find.text('التقارير'));
-    await _shot(tester, '99-report');
+    await shot(tester, '99-report');
   });
 
   for (final language in ['en', 'de', 'ar']) {
     testWidgets('a small phone lays out ($language)', (tester) async {
-      final app = await _open(
+      final app = await openRealty(
         tester,
         language: language,
         everyone: true,
         size: const Size(320, 568),
       );
       await go(tester, app, Paths.realty);
-      await tester.drag(_down(), const Offset(0, -600));
+      await tester.drag(down(), const Offset(0, -600));
       await settle(tester);
       await push(tester, app, Paths.realtyClient('2'));
       for (var i = 0; i < 4; i++) {
-        await tester.drag(_down(), const Offset(0, -400));
+        await tester.drag(down(), const Offset(0, -400));
         await settle(tester);
       }
       await go(tester, app, Paths.realtyOffice);
@@ -410,7 +343,7 @@ void main() {
         Paths.realtyContract('7'),
       ]) {
         await push(tester, app, path);
-        await tester.drag(_down(), const Offset(0, -400));
+        await tester.drag(down(), const Offset(0, -400));
         await settle(tester);
       }
       await go(tester, app, Paths.realtyOffice);
@@ -424,7 +357,7 @@ void main() {
               )
               .at(i),
         );
-        await tester.drag(_down(), const Offset(0, -500));
+        await tester.drag(down(), const Offset(0, -500));
         await settle(tester);
       }
       expect(tester.takeException(), isNull);

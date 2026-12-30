@@ -6057,6 +6057,355 @@ class AppLocalizationsJa extends AppLocalizations {
   String get realtyNoReport => 'この期間はまだありません';
 
   @override
+  String get realtyAddProject => 'プロジェクトを追加';
+
+  @override
+  String get realtyAddProperty => '物件を追加';
+
+  @override
+  String get realtyAddUnit => '住戸を追加';
+
+  @override
+  String get realtyEditProject => 'プロジェクトを編集';
+
+  @override
+  String get realtyDetails => '詳細と写真';
+
+  @override
+  String get realtyPrices => '価格と支払い';
+
+  @override
+  String get realtyModels => '間取りタイプ';
+
+  @override
+  String get realtyUnits => '住戸';
+
+  @override
+  String get realtyInApp => 'アプリに表示';
+
+  @override
+  String get realtyInAppText => 'オンにするとすぐに公開されます。';
+
+  @override
+  String get realtyProjectName => 'プロジェクト名';
+
+  @override
+  String get realtyCity => '市区町村';
+
+  @override
+  String get realtyAddress => '住所';
+
+  @override
+  String get realtyHandover => '引き渡し';
+
+  @override
+  String get realtyReadyNow => '即入居可';
+
+  @override
+  String get realtyPickMonth => '月を選ぶ';
+
+  @override
+  String get realtyAbout => '説明';
+
+  @override
+  String get realtyFeatures => '特徴';
+
+  @override
+  String get realtyFeaturesHint => '1行に1つ。';
+
+  @override
+  String get realtyPhotos => '写真';
+
+  @override
+  String get realtyCover => 'カバー';
+
+  @override
+  String get realtyAddPhotos => '写真を追加';
+
+  @override
+  String get realtyMakeCover => 'カバーにする';
+
+  @override
+  String get realtyRemove => '外す';
+
+  @override
+  String realtyPerMetre(String currency) {
+    return '㎡単価（$currency）';
+  }
+
+  @override
+  String realtyPerFoot(String currency) {
+    return 'ft²単価（$currency）';
+  }
+
+  @override
+  String get realtyFloorPercent => '1階ごとの上乗せ（%）';
+
+  @override
+  String get realtyPriceHelp => '住戸の作成時に面積と階から価格を計算します。自分で入力する場合は空欄に。';
+
+  @override
+  String get realtyInstalments => '分割払い';
+
+  @override
+  String get realtyCash => '一括';
+
+  @override
+  String get realtyDownPercent => '頭金（%）';
+
+  @override
+  String get realtyYears => '何年で';
+
+  @override
+  String get realtyEvery => '支払い間隔';
+
+  @override
+  String get realtyMonth1 => '1か月';
+
+  @override
+  String get realtyMonths6 => '6か月';
+
+  @override
+  String get realtyMonths12 => '1年';
+
+  @override
+  String get realtyAddModel => 'タイプを追加';
+
+  @override
+  String get realtyModelsHelp => 'タイプは繰り返し使う住戸です。面積、部屋、写真を一度だけ登録します。';
+
+  @override
+  String get realtyBedrooms => '寝室';
+
+  @override
+  String get realtyBathrooms => '浴室';
+
+  @override
+  String realtyArea(String unit) {
+    return '面積（$unit）';
+  }
+
+  @override
+  String get realtyMakeUnits => '住戸を作成';
+
+  @override
+  String get realtyMakeText => '階数と戸数を入力すると、番号と価格付きで作成されます。';
+
+  @override
+  String get realtyBuildings => '建物';
+
+  @override
+  String realtyBuildingN(String letter) {
+    return '$letter棟';
+  }
+
+  @override
+  String get realtyAddBuilding => '建物を追加';
+
+  @override
+  String get realtyFloors => '階数';
+
+  @override
+  String get realtyPerFloor => '各階の住戸';
+
+  @override
+  String realtyHomeN(String n) {
+    return '住戸$n';
+  }
+
+  @override
+  String get realtyAddHome => '住戸を追加';
+
+  @override
+  String get realtyNoModel => 'タイプなし';
+
+  @override
+  String get realtyGroundHomes => '地上階に住戸がある';
+
+  @override
+  String get realtyRemake => '作り直す';
+
+  @override
+  String get realtyRemakeText => '今ある住戸は、変更内容も含めて置き換えられます。';
+
+  @override
+  String get realtyRemakeTaken =>
+      '予約済みまたは売却済みの住戸があるため作り直せません。各住戸のページで変更してください。';
+
+  @override
+  String get realtyDeleteProject => 'プロジェクトを削除';
+
+  @override
+  String get realtyDeleteProjectText => 'すべての住戸も削除され、元に戻せません。';
+
+  @override
+  String realtyDeleteTitle(String name) {
+    return '$nameを削除しますか？';
+  }
+
+  @override
+  String get realtyNoUndo => '元に戻せません。';
+
+  @override
+  String get realtyDelete => '削除';
+
+  @override
+  String get realtyUnitCode => '住戸番号';
+
+  @override
+  String get realtyReference => '管理番号';
+
+  @override
+  String get realtyTitle => 'タイトル';
+
+  @override
+  String get realtyType => '種類';
+
+  @override
+  String realtyPrice(String currency) {
+    return '価格（$currency）';
+  }
+
+  @override
+  String get realtyAskPrice => '空欄にすると「価格はお問い合わせ」と表示されます。';
+
+  @override
+  String get realtyFloor => '階';
+
+  @override
+  String get realtyForSale => '売買';
+
+  @override
+  String get realtyForRent => '賃貸';
+
+  @override
+  String get realtyOfficeNote => 'メモ';
+
+  @override
+  String get realtyOfficeNoteHint => 'チームだけに表示されます。';
+
+  @override
+  String get realtyHoldUnit => '販売を保留';
+
+  @override
+  String get realtyFromModel => '空欄の項目はタイプの内容になります。';
+
+  @override
+  String get realtyEditClient => '情報を編集';
+
+  @override
+  String get realtyEmail => 'メール';
+
+  @override
+  String get realtyWants => '希望';
+
+  @override
+  String get realtyBuy => '購入';
+
+  @override
+  String get realtyRent => '賃借';
+
+  @override
+  String realtyBudgetFrom(String currency) {
+    return '予算の下限（$currency）';
+  }
+
+  @override
+  String realtyBudgetTo(String currency) {
+    return '予算の上限（$currency）';
+  }
+
+  @override
+  String get realtyBedroomsLeast => '寝室（最低）';
+
+  @override
+  String realtyAreaLeast(String unit) {
+    return '面積（最低、$unit）';
+  }
+
+  @override
+  String get realtyAnythingElse => 'その他';
+
+  @override
+  String get realtyDeleteClient => '顧客を削除';
+
+  @override
+  String get realtyDeleteClientText => '履歴もすべて削除され、元に戻せません。';
+
+  @override
+  String get realtyWriteContract => '契約書を作成';
+
+  @override
+  String realtyAgreedPrice(String currency) {
+    return '合意価格（$currency）';
+  }
+
+  @override
+  String realtyDown(String currency) {
+    return '頭金（$currency）';
+  }
+
+  @override
+  String get realtyYearsHint => '一括払いの場合は0。';
+
+  @override
+  String get realtyStarts => '初回支払日';
+
+  @override
+  String get realtyCommissionPercent => '手数料（%）';
+
+  @override
+  String get realtyContractHelp => '支払いは自動計算されます。送信するまで誰にも見えません。';
+
+  @override
+  String get realtySendContract => '顧客のアプリに送る';
+
+  @override
+  String get realtyContractSent => '顧客に送信しました';
+
+  @override
+  String get realtyNoApp =>
+      'この顧客はアプリにログインしていないため送れません。紙に署名してもらうか、電話番号でログインしてもらってください。';
+
+  @override
+  String get realtySignPaper => '紙で署名済み';
+
+  @override
+  String get realtySignText => '住戸は売却済みになります。';
+
+  @override
+  String get realtyEditContract => '契約書を編集';
+
+  @override
+  String get realtyEditSent => '顧客に送信済みです。変更したら再送してください。';
+
+  @override
+  String get realtyCancelContract => '契約を取り消す';
+
+  @override
+  String realtyCancelContractTitle(String number) {
+    return '契約$numberを取り消しますか？';
+  }
+
+  @override
+  String get realtyGotIt => '受領済みにする';
+
+  @override
+  String get realtyNotGot => '受領を取り消す';
+
+  @override
+  String get realtyPaidToThem => '支払い済みにする';
+
+  @override
+  String get realtyNotPaid => '支払いを取り消す';
+
+  @override
+  String get realtyLeaveTitle => '保存せずに戻りますか？';
+
+  @override
+  String get realtyLeave => '戻る';
+
+  @override
   String minutesAgo(int count) {
     return '$count分前';
   }
@@ -6685,6 +7034,26 @@ class AppLocalizationsJa extends AppLocalizations {
       count,
       locale: localeName,
       other: '今日連絡する顧客$count人',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyWillMake(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count戸が作成されます',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtySendingPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '写真$count枚を送信中…',
     );
     return '$_temp0';
   }

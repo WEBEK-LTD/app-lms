@@ -542,6 +542,66 @@ abstract class OwnerApi {
   Future<RealtyReport> realtyReport(String appId, String period);
   Future<RealtyVisit> answerRealtyVisit(String appId, String id, String status);
 
+  // 310.9 The office changed from the phone. Changes hold only what changed,
+  // by the Owner API's names.
+  Future<RealtyPicture> addRealtyPhoto(String appId, List<int> bytes);
+  Future<RealtyForm> realtyProject(String appId, String id);
+
+  /// [id] null: a new one.
+  Future<RealtyForm> saveRealtyProject(String appId, String? id, Json changes);
+  Future<void> deleteRealtyProject(String appId, String id);
+  Future<RealtyForm> showRealtyProject(
+    String appId,
+    String id, {
+    required bool shown,
+  });
+
+  /// Every model, in order; one left out is deleted.
+  Future<RealtyForm> saveRealtyModels(
+    String appId,
+    String id,
+    List<Json> models,
+  );
+  Future<RealtyForm> makeRealtyUnits(String appId, String id, Json layout);
+  Future<RealtyForm> realtyUnit(String appId, String id);
+  Future<RealtyForm> saveRealtyUnit(String appId, String? id, Json changes);
+  Future<void> deleteRealtyUnit(String appId, String id);
+  Future<RealtyForm> realtyClientForm(String appId, String id);
+  Future<RealtyClientDetail> saveRealtyClient(
+    String appId,
+    String id,
+    Json changes,
+  );
+  Future<void> deleteRealtyClient(String appId, String id);
+
+  /// What a new contract of this client's unit starts with.
+  Future<RealtyForm> realtyContractStart(String appId, String clientId);
+  Future<RealtyContract> writeRealtyContract(
+    String appId,
+    String clientId,
+    Json terms,
+  );
+  Future<RealtyForm> realtyContractForm(String appId, String id);
+  Future<RealtyContract> rewriteRealtyContract(
+    String appId,
+    String id,
+    Json terms,
+  );
+
+  /// [step]: send, sign, cancel, commission_paid or commission_unpaid.
+  Future<RealtyContract> stepRealtyContract(
+    String appId,
+    String id,
+    String step, {
+    String? name,
+  });
+  Future<RealtyContract> markRealtyPayment(
+    String appId,
+    String id,
+    String paymentId, {
+    required bool paid,
+  });
+
   // 125 The marketplace.
   Future<Paged<MarketOrder>> marketOrders(
     String appId, {

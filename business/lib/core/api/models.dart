@@ -312,6 +312,9 @@ class AppAccess {
   final TeamRole role;
   final List<String> areas;
 
+  /// Catalog & content: a real estate office's projects and units too.
+  bool get catalog => areas.contains('catalog');
+
   /// The plan, payments and storage packs: the owner only.
   final bool license;
   final bool team;

@@ -253,6 +253,7 @@ class RealtyAgent {
 class RealtyClientDetail {
   const RealtyClientDetail({
     required this.client,
+    this.canWriteContract = false,
     this.email,
     this.lostReason,
     this.wish = const [],
@@ -269,6 +270,7 @@ class RealtyClientDetail {
     final unit = optObject(json, 'unit');
     return RealtyClientDetail(
       client: RealtyClient.fromJson(json),
+      canWriteContract: boolean(json, 'can_write_contract'),
       email: optStr(json, 'email'),
       lostReason: optStr(json, 'lost_reason'),
       wish: _texts(json['wish']),
@@ -283,6 +285,9 @@ class RealtyClientDetail {
   }
 
   final RealtyClient client;
+
+  /// Their unit is free for a contract, and has none yet.
+  final bool canWriteContract;
   final String? email;
   final String? lostReason;
   final List<String> wish;
@@ -358,17 +363,28 @@ class RealtyProject {
 }
 
 class RealtyProjects {
-  const RealtyProjects({required this.items, required this.properties});
+  const RealtyProjects({
+    required this.items,
+    required this.properties,
+    this.money = const RealtyForm({}),
+  });
 
   factory RealtyProjects.fromJson(Json json) => RealtyProjects(
     items: listOf(json, 'items', RealtyProject.fromJson),
     properties: RealtyUnitCounts.read(json, 'properties'),
+    money: RealtyForm({
+      'currency': json['currency'],
+      'area_unit': json['area_unit'],
+    }),
   );
 
   final List<RealtyProject> items;
 
   /// What is sold or rented one by one, outside the projects.
   final RealtyUnitCounts properties;
+
+  /// The office's `currency` and `area_unit`: a new unit's form needs them.
+  final RealtyForm money;
 }
 
 /// A unit in the office's list, with whose it is when they may see them.
@@ -512,6 +528,7 @@ class RealtyContracts {
 
 class RealtyPayment {
   const RealtyPayment({
+    required this.id,
     required this.label,
     required this.day,
     required this.amount,
@@ -520,6 +537,7 @@ class RealtyPayment {
   });
 
   factory RealtyPayment.fromJson(Json json) => RealtyPayment(
+    id: str(json, 'id'),
     label: str(json, 'label'),
     day: str(json, 'day'),
     amount: str(json, 'amount'),
@@ -527,6 +545,7 @@ class RealtyPayment {
     late: boolean(json, 'late'),
   );
 
+  final String id;
   final String label;
   final String day;
   final String amount;
@@ -536,6 +555,7 @@ class RealtyPayment {
 
 class RealtyContract {
   const RealtyContract({
+    required this.id,
     required this.number,
     required this.status,
     required this.statusLabel,
@@ -555,11 +575,13 @@ class RealtyContract {
     this.commission,
     this.commissionLine,
     this.terms,
+    this.can = const [],
   });
 
   factory RealtyContract.fromJson(Json json) {
     final c = optObject(json, 'commission');
     return RealtyContract(
+      id: str(json, 'id'),
       number: str(json, 'number'),
       status: str(json, 'status'),
       statusLabel: str(json, 'status_label'),
@@ -581,9 +603,11 @@ class RealtyContract {
           ? null
           : [?optStr(c, 'agent'), str(c, 'says')].join(' · '),
       terms: optStr(json, 'terms'),
+      can: strings(json, 'can'),
     );
   }
 
+  final String id;
   final String number;
   final String status;
   final String statusLabel;
@@ -607,6 +631,10 @@ class RealtyContract {
   final String? commission;
   final String? commissionLine;
   final String? terms;
+
+  /// edit, send, sign, cancel, pay, commission_paid, commission_unpaid: what
+  /// this person can do with it now.
+  final List<String> can;
 }
 
 class RealtyAgentLine {
@@ -704,4 +732,45 @@ class RealtyReport {
   final List<RealtyAgentLine> agents;
   final List<RealtySourceLine> sources;
   final List<RealtyCommission> commissions;
+}
+
+/// A photo already sent to the server.
+class RealtyPicture {
+  const RealtyPicture({required this.id, required this.url});
+
+  factory RealtyPicture.fromJson(Json json) =>
+      RealtyPicture(id: str(json, 'id'), url: str(json, 'url'));
+
+  final String id;
+  final String url;
+}
+
+/// 310.9 What a form of the office starts with: a project, a unit, a client,
+/// a contract's terms or a model, each value as people write it. Only what
+/// they change is sent back.
+class RealtyForm {
+  const RealtyForm(this._json);
+
+  final Json _json;
+
+  String text(String key) => optStr(_json, key) ?? '';
+  bool on(String key) => boolean(_json, key);
+  int count(String key) => integer(_json, key);
+  List<String> lines(String key) => strings(_json, key);
+
+  /// A part of it (`plan`, `price`, `wish`), or null without one.
+  RealtyForm? part(String key) {
+    final value = optObject(_json, key);
+    return value == null ? null : RealtyForm(value);
+  }
+
+  List<RealtyForm> parts(String key) => listOf(_json, key, RealtyForm.new);
+
+  List<RealtyPicture> get photos =>
+      listOf(_json, 'photos', RealtyPicture.fromJson);
+
+  /// Each home on a floor: its model's place, or null.
+  List<int?> get slots => [
+    for (final v in _json['slots'] as List? ?? const []) v as int?,
+  ];
 }

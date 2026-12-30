@@ -452,7 +452,11 @@ class MemoryFile implements PickedFile {
 
 class FakePicker implements MediaPicker {
   PickedFile? next;
+  List<List<int>> nextPhotos = const [];
   final sources = <PickSource>[];
+
+  @override
+  Future<List<List<int>>> photos() async => nextPhotos;
 
   @override
   Future<PickedFile?> pick(PickSource source) async {

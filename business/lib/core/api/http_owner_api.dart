@@ -1449,6 +1449,152 @@ class HttpOwnerApi implements OwnerApi {
     await _post(_realty(appId, 'visits/${_id(id)}/status'), {'status': status}),
   );
 
+  @override
+  Future<RealtyPicture> addRealtyPhoto(String appId, List<int> bytes) async =>
+      RealtyPicture.fromJson(
+        await _post(_realty(appId, 'photos'), {'content': base64Encode(bytes)}),
+      );
+
+  @override
+  Future<RealtyForm> realtyProject(String appId, String id) async =>
+      RealtyForm(await _get(_realty(appId, 'projects/${_id(id)}')));
+
+  @override
+  Future<RealtyForm> saveRealtyProject(
+    String appId,
+    String? id,
+    Json changes,
+  ) async => RealtyForm(
+    id == null
+        ? await _post(_realty(appId, 'projects'), changes)
+        : await _patch(_realty(appId, 'projects/${_id(id)}'), changes),
+  );
+
+  @override
+  Future<void> deleteRealtyProject(String appId, String id) =>
+      _delete(_realty(appId, 'projects/${_id(id)}'));
+
+  @override
+  Future<RealtyForm> showRealtyProject(
+    String appId,
+    String id, {
+    required bool shown,
+  }) async => RealtyForm(
+    await _post(_realty(appId, 'projects/${_id(id)}/status'), {
+      'status': shown ? 'published' : 'archived',
+    }),
+  );
+
+  @override
+  Future<RealtyForm> saveRealtyModels(
+    String appId,
+    String id,
+    List<Json> models,
+  ) async => RealtyForm(
+    await _put(_realty(appId, 'projects/${_id(id)}/models'), {
+      'models': models,
+    }),
+  );
+
+  @override
+  Future<RealtyForm> makeRealtyUnits(
+    String appId,
+    String id,
+    Json layout,
+  ) async => RealtyForm(
+    await _post(_realty(appId, 'projects/${_id(id)}/units'), layout),
+  );
+
+  @override
+  Future<RealtyForm> realtyUnit(String appId, String id) async =>
+      RealtyForm(await _get(_realty(appId, 'units/${_id(id)}')));
+
+  @override
+  Future<RealtyForm> saveRealtyUnit(
+    String appId,
+    String? id,
+    Json changes,
+  ) async => RealtyForm(
+    id == null
+        ? await _post(_realty(appId, 'units'), changes)
+        : await _patch(_realty(appId, 'units/${_id(id)}'), changes),
+  );
+
+  @override
+  Future<void> deleteRealtyUnit(String appId, String id) =>
+      _delete(_realty(appId, 'units/${_id(id)}'));
+
+  @override
+  Future<RealtyForm> realtyClientForm(String appId, String id) async =>
+      RealtyForm(await _get(_realty(appId, 'clients/${_id(id)}/form')));
+
+  @override
+  Future<RealtyClientDetail> saveRealtyClient(
+    String appId,
+    String id,
+    Json changes,
+  ) async => RealtyClientDetail.fromJson(
+    await _patch(_realty(appId, 'clients/${_id(id)}'), changes),
+  );
+
+  @override
+  Future<void> deleteRealtyClient(String appId, String id) =>
+      _delete(_realty(appId, 'clients/${_id(id)}'));
+
+  @override
+  Future<RealtyForm> realtyContractStart(String appId, String clientId) async =>
+      RealtyForm(
+        await _get(_realty(appId, 'clients/${_id(clientId)}/contract')),
+      );
+
+  @override
+  Future<RealtyContract> writeRealtyContract(
+    String appId,
+    String clientId,
+    Json terms,
+  ) async => RealtyContract.fromJson(
+    await _post(_realty(appId, 'clients/${_id(clientId)}/contract'), terms),
+  );
+
+  @override
+  Future<RealtyForm> realtyContractForm(String appId, String id) async =>
+      RealtyForm(await _get(_realty(appId, 'contracts/${_id(id)}/form')));
+
+  @override
+  Future<RealtyContract> rewriteRealtyContract(
+    String appId,
+    String id,
+    Json terms,
+  ) async => RealtyContract.fromJson(
+    await _patch(_realty(appId, 'contracts/${_id(id)}'), terms),
+  );
+
+  @override
+  Future<RealtyContract> stepRealtyContract(
+    String appId,
+    String id,
+    String step, {
+    String? name,
+  }) async => RealtyContract.fromJson(
+    await _post(_realty(appId, 'contracts/${_id(id)}/step'), {
+      'do': step,
+      'name': ?name,
+    }),
+  );
+
+  @override
+  Future<RealtyContract> markRealtyPayment(
+    String appId,
+    String id,
+    String paymentId, {
+    required bool paid,
+  }) async => RealtyContract.fromJson(
+    await _post(
+      _realty(appId, 'contracts/${_id(id)}/payments/${_id(paymentId)}'),
+      {'paid': paid},
+    ),
+  );
+
   // 125 The marketplace.
 
   @override

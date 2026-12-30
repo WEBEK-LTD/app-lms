@@ -11,6 +11,8 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import '../studio/studio_widgets.dart';
+import 'project_screen.dart';
+import 'realty_fields.dart';
 
 final realtyProjectsProvider = FutureProvider.autoDispose<RealtyProjects>(
   (ref) => ref.watch(apiProvider).realtyProjects(ref.watch(appIdProvider)),
@@ -37,9 +39,9 @@ Tone contractTone(String status) => switch (status) {
   _ => Tone.neutral,
 };
 
-/// 310 A real estate company on the phone, to read: its projects and what is
-/// free in them, its contracts and the money due, and its reports (for
-/// whoever has the app's settings).
+/// 310 A real estate company on the phone: its projects and what is free in
+/// them (changed by whoever keeps them), its contracts and the money due, and
+/// its reports (for whoever has the app's settings).
 class RealtyOfficeScreen extends ConsumerStatefulWidget {
   const RealtyOfficeScreen({super.key, this.initialTab});
 
@@ -212,9 +214,17 @@ class RealtyPhoto extends StatelessWidget {
 class _Projects extends ConsumerWidget {
   const _Projects();
 
+  Future<void> _addProject(BuildContext context, WidgetRef ref) async {
+    final made = await openForm<RealtyForm>(context, const RealtyProjectForm());
+    if (made == null || !context.mounted) return;
+    ref.invalidate(realtyProjectsProvider);
+    await context.push(Paths.realtyProject(made.text('id')));
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final edits = ref.watch(currentAppProvider)?.access.catalog ?? false;
     return AsyncBody(
       value: ref.watch(realtyProjectsProvider),
       onRetry: () => ref.invalidate(realtyProjectsProvider),
@@ -227,6 +237,18 @@ class _Projects extends ConsumerWidget {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
           children: [
+            if (edits)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: SmallButton(
+                    label: l10n.realtyAddProject,
+                    icon: AppIcons.add,
+                    onPressed: () => _addProject(context, ref),
+                  ),
+                ),
+              ),
             if (d.items.isEmpty && d.properties.total == 0)
               Padding(
                 padding: const EdgeInsets.only(top: 60),
@@ -255,11 +277,21 @@ class _Projects extends ConsumerWidget {
                       ),
                       const SizedBox(height: 12),
                       UnitsBar(p.units),
+                      if (edits)
+                        Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: TextButton.icon(
+                            onPressed: () =>
+                                context.push(Paths.realtyProject(p.id)),
+                            icon: const Icon(AppIcons.edit, size: 18),
+                            label: Text(l10n.realtyEditProject),
+                          ),
+                        ),
                     ],
                   ),
                 ),
               ),
-            if (d.properties.total > 0)
+            if (d.properties.total > 0 || edits)
               Box(
                 onTap: () => context.push(
                   Paths.realtyUnits('none', l10n.realtyProperties),
@@ -326,6 +358,12 @@ class _ContractsState extends ConsumerState<_Contracts> {
     });
   }
 
+  Future<void> _open(String id) async {
+    await context.push(Paths.realtyContract(id));
+    // Paid, signed or cancelled there.
+    if (mounted) await _load();
+  }
+
   Future<void> _next() async {
     setState(() => _busy = true);
     try {
@@ -387,8 +425,7 @@ class _ContractsState extends ConsumerState<_Contracts> {
                       for (final (i, p) in d.payments.indexed) ...[
                         if (i > 0) Divider(height: 21, color: c.line),
                         _TwoSides(
-                          onTap: () =>
-                              context.push(Paths.realtyContract(p.contractId)),
+                          onTap: () => _open(p.contractId),
                           title: p.client,
                           line: p.unit,
                           value: p.amount,
@@ -426,7 +463,7 @@ class _ContractsState extends ConsumerState<_Contracts> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                 child: Box(
-                  onTap: () => context.push(Paths.realtyContract(k.id)),
+                  onTap: () => _open(k.id),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

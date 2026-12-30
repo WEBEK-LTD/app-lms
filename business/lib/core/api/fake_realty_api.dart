@@ -179,6 +179,7 @@ mixin _FakeRealty implements OwnerApi {
     final own = c['unit'] as Json?;
     return RealtyClientDetail.fromJson({
       ...c,
+      'can_write_contract': own != null && _isOpen(c),
       'suits': [
         if (_isOpen(c))
           for (final u in [_unitA, _unitB])
@@ -514,6 +515,8 @@ mixin _FakeRealty implements OwnerApi {
           'units': {'available': 18, 'held': 1, 'reserved': 6, 'sold': 23},
         },
       ],
+      'currency': 'EGP',
+      'area_unit': 'm2',
       'properties': {'available': 3, 'held': 0, 'reserved': 0, 'sold': 1},
     });
   }
@@ -601,54 +604,442 @@ mixin _FakeRealty implements OwnerApi {
     });
   }
 
+  /// By ID: made as signed the first time it is read.
+  final _contracts = <String, Json>{};
+
+  Json _contract(String id, {String status = 'signed'}) =>
+      _contracts.putIfAbsent(
+        id,
+        () => {
+          'id': int.tryParse(id) ?? 1,
+          'number': 'C-000$id',
+          'status': status,
+          'client': _w('Mona Samir', 'منى سمير'),
+          'phone': '+201000000004',
+          'lead_id': 4,
+          'unit': _w('B-304 · Nasma New Cairo', 'B-304 · نسمة القاهرة الجديدة'),
+          'place': _w(
+            '90th Street, New Cairo',
+            'شارع التسعين، القاهرة الجديدة',
+          ),
+          'area': _w('160 m²', '160 م²'),
+          'price': _w('EGP 6,100,000', '6,100,000 ج.م.'),
+          'terms': _w('Handover in 2028.', 'التسليم في 2028.'),
+          'payments': <Json>[
+            {
+              'id': 1,
+              'label': _w('Down payment', 'المقدم'),
+              'day': _w('15 Sep 2026', '15 سبتمبر 2026'),
+              'amount': _w('EGP 800,000', '800,000 ج.م.'),
+              'paid': status == 'signed',
+              'late': false,
+            },
+            for (var i = 1; i <= 4; i++)
+              {
+                'id': i + 1,
+                'label': _w('Instalment $i', 'القسط $i'),
+                'day': _w('15 Dec 2026', '15 ديسمبر 2026'),
+                'amount': _w('EGP 265,000', '265,000 ج.م.'),
+                'paid': false,
+                'late': status == 'signed' && i == 1,
+              },
+          ],
+          'commission_paid': false,
+        },
+      );
+
+  RealtyContract _contractOf(Json c) {
+    final status = c['status'] as String;
+    final signed = status == 'signed';
+    final paid = c['commission_paid'] == true;
+    final open = status == 'draft' || status == 'sent';
+    return RealtyContract.fromJson({
+      ...c,
+      'status_label': switch (status) {
+        'draft' => _w('Draft', 'مسودة'),
+        'sent' => _w('Sent', 'اتبعت للعميل'),
+        'signed' => _w('Signed', 'اتوقّع'),
+        _ => _w('Cancelled', 'ملغي'),
+      },
+      'signed': signed
+          ? _w(
+              'Mona Samir agreed in the app, 15 September 2026',
+              'منى سمير وافقت من التطبيق، 15 سبتمبر 2026',
+            )
+          : null,
+      'paid': signed ? _w('EGP 800,000', '800,000 ج.م.') : null,
+      'left': signed ? _w('EGP 5,300,000', '5,300,000 ج.م.') : null,
+      'late': signed ? _w('EGP 265,000', '265,000 ج.م.') : null,
+      'paid_percent': signed ? 13 : 0,
+      'commission': {
+        'amount': _w('EGP 152,500', '152,500 ج.م.'),
+        'agent': _w('Karim', 'كريم'),
+        'paid': paid,
+        'says': paid ? _w('paid', 'اتدفعت') : _w('not paid yet', 'لسه متدفعتش'),
+      },
+      'can': [
+        if (open) ...['edit', 'sign', 'cancel'],
+        if (status == 'draft') 'send',
+        if (signed && realtyEveryone) ...[
+          'cancel',
+          'pay',
+          if (paid) 'commission_unpaid' else 'commission_paid',
+        ],
+      ],
+    });
+  }
+
   @override
   Future<RealtyContract> realtyContract(String appId, String id) async {
     await _call('realtyContract:$id');
     _app(appId, (f) => f.realty);
-    return RealtyContract.fromJson({
-      'number': 'C-000$id',
-      'status': 'signed',
-      'status_label': _w('Signed', 'اتوقّع'),
-      'client': _w('Mona Samir', 'منى سمير'),
-      'phone': '+201000000004',
-      'lead_id': 4,
-      'unit': _w('B-304 · Nasma New Cairo', 'B-304 · نسمة القاهرة الجديدة'),
-      'place': _w('90th Street, New Cairo', 'شارع التسعين، القاهرة الجديدة'),
-      'area': _w('160 m²', '160 م²'),
-      'price': _w('EGP 6,100,000', '6,100,000 ج.م.'),
-      'signed': _w(
-        'Mona Samir agreed in the app, 15 September 2026',
-        'منى سمير وافقت من التطبيق، 15 سبتمبر 2026',
-      ),
-      'paid': _w('EGP 800,000', '800,000 ج.م.'),
-      'left': _w('EGP 5,300,000', '5,300,000 ج.م.'),
-      'late': _w('EGP 265,000', '265,000 ج.م.'),
-      'paid_percent': 13,
-      'payments': [
+    return _contractOf(_contract(id));
+  }
+
+  // 310.9 The office changed from the phone.
+
+  /// What was saved last: a project's, a unit's, a client's or a contract's
+  /// changes.
+  final realtySaved = <Json>[];
+
+  late final Json _project = {
+    'id': 5,
+    'status': 'published',
+    'status_label': _w('In the app', 'ظاهر في التطبيق'),
+    'currency': 'EGP',
+    'area_unit': 'm2',
+    'name': _w('Nasma New Cairo', 'نسمة القاهرة الجديدة'),
+    'city': _w('New Cairo', 'القاهرة الجديدة'),
+    'address': _w('90th Street', 'شارع التسعين'),
+    'handover': '2028-06',
+    'description': _w('Homes around a lake.', 'بيوت حوالين بحيرة.'),
+    'features': [_w('Pool', 'حمام سباحة'), _w('Garden', 'حديقة')],
+    'photos': [
+      {'id': 'p1', 'url': 'https://yallapp.test/p1'},
+      {'id': 'p2', 'url': 'https://yallapp.test/p2'},
+    ],
+    'plan': {'down_percent': '10', 'years': '6', 'every': 3},
+    'price': {'per_metre': '33,000', 'floor_percent': '1'},
+    'models': [
+      for (final (i, area) in ['145', '160'].indexed)
         {
-          'label': _w('Down payment', 'المقدم'),
-          'day': _w('15 Sep 2026', '15 سبتمبر 2026'),
-          'amount': _w('EGP 800,000', '800,000 ج.م.'),
-          'paid': true,
-          'late': false,
+          'id': i + 1,
+          'name': _w('Model ${'AB'[i]}', 'نموذج ${'AB'[i]}'),
+          'area': area,
+          'bedrooms': '3',
+          'bathrooms': '2',
+          'description': '',
+          'photos': const <Json>[],
         },
-        for (var i = 1; i <= 4; i++)
-          {
-            'label': _w('Instalment $i', 'القسط $i'),
-            'day': _w('15 Dec 2026', '15 ديسمبر 2026'),
-            'amount': _w('EGP 265,000', '265,000 ج.م.'),
-            'paid': false,
-            'late': i == 1,
-          },
-      ],
-      'commission': {
-        'amount': _w('EGP 152,500', '152,500 ج.م.'),
-        'agent': _w('Karim', 'كريم'),
-        'paid': false,
-        'says': _w('not paid yet', 'لسه متدفعتش'),
-      },
-      'terms': _w('Handover in 2028.', 'التسليم في 2028.'),
+    ],
+    'buildings': [
+      {'name': _w('Building A', 'عمارة A'), 'floors': 12},
+    ],
+    'first_floor': 1,
+    'slots': [0, 0, 1, 1],
+    'units': 48,
+    'taken': 29,
+  };
+
+  late final Json _unitForm = {
+    'id': 702,
+    'project_id': 5,
+    'status': 'available',
+    'currency': 'EGP',
+    'area_unit': 'm2',
+    'code': 'A-702',
+    'title': '',
+    'type': '',
+    'purpose': 'sale',
+    'price': '4,800,000',
+    'area': '145',
+    'bedrooms': '3',
+    'bathrooms': '2',
+    'floor': '7',
+    'city': '',
+    'address': '',
+    'description': '',
+    'note': '',
+    'features': const <String>[],
+    'photos': const <Json>[],
+    'active': true,
+    'held': false,
+  };
+
+  /// By the server's rule, in a few words: what is needed is there.
+  void _needs(Json values, String key) {
+    if (values.containsKey(key) && '${values[key]}'.trim().isEmpty) {
+      throw ApiException(
+        code: ApiException.invalidRequest,
+        statusCode: 400,
+        message: _w('Something needs a look.', 'فيه حاجة محتاجة مراجعة.'),
+        fieldErrors: {key: _w('Needed.', 'مطلوب.')},
+      );
+    }
+  }
+
+  RealtyForm _saved(Json into, Json changes) {
+    realtySaved.add(changes);
+    return RealtyForm({
+      ...into,
+      ...changes,
+      if (changes['photos'] case final List<dynamic> ids)
+        'photos': [
+          for (final id in ids) {'id': id, 'url': 'https://yallapp.test/$id'},
+        ],
     });
+  }
+
+  @override
+  Future<RealtyPicture> addRealtyPhoto(String appId, List<int> bytes) async {
+    await _call('addRealtyPhoto:${bytes.length}');
+    return RealtyPicture(
+      id: 'new-${bytes.length}',
+      url: 'https://yallapp.test/new-${bytes.length}',
+    );
+  }
+
+  @override
+  Future<RealtyForm> realtyProject(String appId, String id) async {
+    await _call('realtyProject:$id');
+    return RealtyForm(
+      id == '5'
+          ? _project
+          : {
+              ..._project,
+              'id': int.parse(id),
+              'status': 'draft',
+              'status_label': _w('Draft', 'مسودة'),
+              'name': _w('Nile Towers', 'أبراج النيل'),
+              'photos': const <Json>[],
+              'plan': null,
+              'price': null,
+              'models': const <Json>[],
+              'buildings': const <Json>[],
+              'slots': const <int?>[],
+              'units': 0,
+              'taken': 0,
+            },
+    );
+  }
+
+  @override
+  Future<RealtyForm> saveRealtyProject(
+    String appId,
+    String? id,
+    Json changes,
+  ) async {
+    await _call('saveRealtyProject:$id');
+    _needs(id == null ? {'name': '', ...changes} : changes, 'name');
+    return _saved({..._project, 'id': int.parse(id ?? '6')}, changes);
+  }
+
+  @override
+  Future<void> deleteRealtyProject(String appId, String id) =>
+      _call('deleteRealtyProject:$id');
+
+  @override
+  Future<RealtyForm> showRealtyProject(
+    String appId,
+    String id, {
+    required bool shown,
+  }) async {
+    await _call('showRealtyProject:$id:$shown');
+    return RealtyForm({
+      ..._project,
+      'status': shown ? 'published' : 'archived',
+      'status_label': shown
+          ? _w('In the app', 'ظاهر في التطبيق')
+          : _w('Hidden', 'مخفي'),
+    });
+  }
+
+  @override
+  Future<RealtyForm> saveRealtyModels(
+    String appId,
+    String id,
+    List<Json> models,
+  ) async {
+    await _call('saveRealtyModels:$id');
+    realtySaved.add({'models': models});
+    return RealtyForm({
+      ..._project,
+      'models': [
+        for (final (i, m) in models.indexed)
+          {...m, 'id': m['id'] ?? 90 + i, 'photos': const <Json>[]},
+      ],
+    });
+  }
+
+  @override
+  Future<RealtyForm> makeRealtyUnits(
+    String appId,
+    String id,
+    Json layout,
+  ) async {
+    await _call('makeRealtyUnits:$id');
+    return _saved(_project, layout);
+  }
+
+  @override
+  Future<RealtyForm> realtyUnit(String appId, String id) async {
+    await _call('realtyUnit:$id');
+    return RealtyForm({
+      ..._unitForm,
+      if (id == '304') ...{'code': 'B-304', 'status': 'reserved'},
+    });
+  }
+
+  @override
+  Future<RealtyForm> saveRealtyUnit(
+    String appId,
+    String? id,
+    Json changes,
+  ) async {
+    await _call('saveRealtyUnit:$id');
+    _needs(id == null ? {'code': '', ...changes} : changes, 'code');
+    return _saved(_unitForm, changes);
+  }
+
+  @override
+  Future<void> deleteRealtyUnit(String appId, String id) =>
+      _call('deleteRealtyUnit:$id');
+
+  @override
+  Future<RealtyForm> realtyClientForm(String appId, String id) async {
+    await _call('realtyClientForm:$id');
+    final c = _officeClient(appId, id);
+    return RealtyForm({
+      'name': c['name'],
+      'phone': c['phone'],
+      'email': '',
+      'source': 'app',
+      'currency': 'EGP',
+      'area_unit': 'm2',
+      'wish': {
+        'purpose': 'sale',
+        'budget_min': '',
+        'budget_max': '5,200,000',
+        'bedrooms': '3',
+        'area_min': '',
+        'city': _w('New Cairo', 'القاهرة الجديدة'),
+        'note': '',
+      },
+      'can_delete': realtyEveryone,
+    });
+  }
+
+  @override
+  Future<RealtyClientDetail> saveRealtyClient(
+    String appId,
+    String id,
+    Json changes,
+  ) async {
+    await _call('saveRealtyClient:$id');
+    _needs(changes, 'name');
+    realtySaved.add(changes);
+    final c = _officeClient(appId, id);
+    for (final key in ['name', 'phone', 'email']) {
+      if (changes.containsKey(key)) c[key] = changes[key];
+    }
+    return _clientDetail(c);
+  }
+
+  @override
+  Future<void> deleteRealtyClient(String appId, String id) async {
+    await _call('deleteRealtyClient:$id');
+    _officeClients.removeWhere((c) => '${c['id']}' == id);
+  }
+
+  late final Json _terms = {
+    'currency': 'EGP',
+    'price': '4,800,000',
+    'down': '480,000',
+    'years': '6',
+    'every': 3,
+    'starts_on': '2027-01-10',
+    'commission_percent': '2.5',
+    'terms': _w('Handover in 2028.', 'التسليم في 2028.'),
+  };
+
+  @override
+  Future<RealtyForm> realtyContractStart(String appId, String clientId) async {
+    await _call('realtyContractStart:$clientId');
+    return RealtyForm(_terms);
+  }
+
+  @override
+  Future<RealtyContract> writeRealtyContract(
+    String appId,
+    String clientId,
+    Json terms,
+  ) async {
+    await _call('writeRealtyContract:$clientId');
+    realtySaved.add(terms);
+    final client = _officeClient(appId, clientId);
+    return _contractOf(
+      _contract('9', status: 'draft')
+        ..['client'] = client['name']
+        ..['lead_id'] = client['id'],
+    );
+  }
+
+  @override
+  Future<RealtyForm> realtyContractForm(String appId, String id) async {
+    await _call('realtyContractForm:$id');
+    return RealtyForm(_terms);
+  }
+
+  @override
+  Future<RealtyContract> rewriteRealtyContract(
+    String appId,
+    String id,
+    Json terms,
+  ) async {
+    await _call('rewriteRealtyContract:$id');
+    realtySaved.add(terms);
+    return _contractOf(_contract(id)..['status'] = 'draft');
+  }
+
+  @override
+  Future<RealtyContract> stepRealtyContract(
+    String appId,
+    String id,
+    String step, {
+    String? name,
+  }) async {
+    await _call('stepRealtyContract:$id:$step');
+    final c = _contract(id);
+    switch (step) {
+      case 'send':
+        c['status'] = 'sent';
+      case 'sign':
+        c['status'] = 'signed';
+      case 'cancel':
+        c['status'] = 'cancelled';
+      default:
+        c['commission_paid'] = step == 'commission_paid';
+    }
+    return _contractOf(c);
+  }
+
+  @override
+  Future<RealtyContract> markRealtyPayment(
+    String appId,
+    String id,
+    String paymentId, {
+    required bool paid,
+  }) async {
+    await _call('markRealtyPayment:$id:$paymentId:$paid');
+    final c = _contract(id);
+    for (final p in c['payments'] as List<Json>) {
+      if ('${p['id']}' == paymentId) {
+        p
+          ..['paid'] = paid
+          ..['late'] = false;
+      }
+    }
+    return _contractOf(c);
   }
 
   @override

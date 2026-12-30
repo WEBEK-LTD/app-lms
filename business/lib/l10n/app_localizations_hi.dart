@@ -6164,6 +6164,363 @@ class AppLocalizationsHi extends AppLocalizations {
   String get realtyNoReport => 'इस अवधि में अभी कुछ नहीं';
 
   @override
+  String get realtyAddProject => 'प्रोजेक्ट जोड़ें';
+
+  @override
+  String get realtyAddProperty => 'संपत्ति जोड़ें';
+
+  @override
+  String get realtyAddUnit => 'यूनिट जोड़ें';
+
+  @override
+  String get realtyEditProject => 'प्रोजेक्ट बदलें';
+
+  @override
+  String get realtyDetails => 'विवरण और फ़ोटो';
+
+  @override
+  String get realtyPrices => 'कीमत और भुगतान';
+
+  @override
+  String get realtyModels => 'मॉडल';
+
+  @override
+  String get realtyUnits => 'यूनिट';
+
+  @override
+  String get realtyInApp => 'ऐप में दिखता है';
+
+  @override
+  String get realtyInAppText => 'चालू करते ही लोग इसे देख सकते हैं।';
+
+  @override
+  String get realtyProjectName => 'प्रोजेक्ट का नाम';
+
+  @override
+  String get realtyCity => 'शहर या इलाका';
+
+  @override
+  String get realtyAddress => 'पता';
+
+  @override
+  String get realtyHandover => 'कब्ज़ा';
+
+  @override
+  String get realtyReadyNow => 'अभी तैयार';
+
+  @override
+  String get realtyPickMonth => 'महीना चुनें';
+
+  @override
+  String get realtyAbout => 'विवरण';
+
+  @override
+  String get realtyFeatures => 'खूबियाँ';
+
+  @override
+  String get realtyFeaturesHint => 'हर लाइन में एक।';
+
+  @override
+  String get realtyPhotos => 'फ़ोटो';
+
+  @override
+  String get realtyCover => 'कवर';
+
+  @override
+  String get realtyAddPhotos => 'फ़ोटो जोड़ें';
+
+  @override
+  String get realtyMakeCover => 'कवर बनाएँ';
+
+  @override
+  String get realtyRemove => 'हटाएँ';
+
+  @override
+  String realtyPerMetre(String currency) {
+    return 'प्रति वर्ग मीटर कीमत ($currency)';
+  }
+
+  @override
+  String realtyPerFoot(String currency) {
+    return 'प्रति वर्ग फुट कीमत ($currency)';
+  }
+
+  @override
+  String get realtyFloorPercent => 'हर मंज़िल पर बढ़ोतरी (%)';
+
+  @override
+  String get realtyPriceHelp =>
+      'यूनिट बनाते समय कीमत क्षेत्रफल और मंज़िल से निकलती है। खुद कीमत लिखनी हो तो खाली छोड़ें।';
+
+  @override
+  String get realtyInstalments => 'किस्तों में';
+
+  @override
+  String get realtyCash => 'एकमुश्त';
+
+  @override
+  String get realtyDownPercent => 'डाउन पेमेंट (%)';
+
+  @override
+  String get realtyYears => 'कितने साल में';
+
+  @override
+  String get realtyEvery => 'किस्त हर';
+
+  @override
+  String get realtyMonth1 => '1 महीना';
+
+  @override
+  String get realtyMonths6 => '6 महीने';
+
+  @override
+  String get realtyMonths12 => '1 साल';
+
+  @override
+  String get realtyAddModel => 'मॉडल जोड़ें';
+
+  @override
+  String get realtyModelsHelp =>
+      'मॉडल वह घर है जो बार-बार आता है: क्षेत्रफल, कमरे और फ़ोटो, एक बार लिखें।';
+
+  @override
+  String get realtyBedrooms => 'बेडरूम';
+
+  @override
+  String get realtyBathrooms => 'बाथरूम';
+
+  @override
+  String realtyArea(String unit) {
+    return 'क्षेत्रफल ($unit)';
+  }
+
+  @override
+  String get realtyMakeUnits => 'यूनिट बनाएँ';
+
+  @override
+  String get realtyMakeText =>
+      'मंज़िलें और घर बताएँ, हर यूनिट नंबर और कीमत के साथ बन जाएगी।';
+
+  @override
+  String get realtyBuildings => 'इमारतें';
+
+  @override
+  String realtyBuildingN(String letter) {
+    return 'इमारत $letter';
+  }
+
+  @override
+  String get realtyAddBuilding => 'एक और इमारत';
+
+  @override
+  String get realtyFloors => 'मंज़िलें';
+
+  @override
+  String get realtyPerFloor => 'हर मंज़िल पर घर';
+
+  @override
+  String realtyHomeN(String n) {
+    return 'घर $n';
+  }
+
+  @override
+  String get realtyAddHome => 'एक और घर';
+
+  @override
+  String get realtyNoModel => 'कोई मॉडल नहीं';
+
+  @override
+  String get realtyGroundHomes => 'भूतल पर घर हैं';
+
+  @override
+  String get realtyRemake => 'फिर से बनाएँ';
+
+  @override
+  String get realtyRemakeText =>
+      'मौजूदा यूनिट, आपके बदलावों सहित, बदल दी जाएँगी।';
+
+  @override
+  String get realtyRemakeTaken =>
+      'कुछ यूनिट आरक्षित या बिक चुकी हैं, इसलिए दोबारा नहीं बन सकतीं। यूनिट को उसके पेज से बदलें।';
+
+  @override
+  String get realtyDeleteProject => 'प्रोजेक्ट हटाएँ';
+
+  @override
+  String get realtyDeleteProjectText =>
+      'इसकी सभी यूनिट भी हट जाएँगी। यह वापस नहीं होगा।';
+
+  @override
+  String realtyDeleteTitle(String name) {
+    return '$name हटाएँ?';
+  }
+
+  @override
+  String get realtyNoUndo => 'यह वापस नहीं होगा।';
+
+  @override
+  String get realtyDelete => 'हटाएँ';
+
+  @override
+  String get realtyUnitCode => 'यूनिट नंबर';
+
+  @override
+  String get realtyReference => 'संदर्भ';
+
+  @override
+  String get realtyTitle => 'शीर्षक';
+
+  @override
+  String get realtyType => 'प्रकार';
+
+  @override
+  String realtyPrice(String currency) {
+    return 'कीमत ($currency)';
+  }
+
+  @override
+  String get realtyAskPrice => '“कीमत पूछें” दिखाने के लिए खाली छोड़ें।';
+
+  @override
+  String get realtyFloor => 'मंज़िल';
+
+  @override
+  String get realtyForSale => 'बिक्री के लिए';
+
+  @override
+  String get realtyForRent => 'किराए के लिए';
+
+  @override
+  String get realtyOfficeNote => 'आपका नोट';
+
+  @override
+  String get realtyOfficeNoteHint => 'इसे सिर्फ़ आपकी टीम देखती है।';
+
+  @override
+  String get realtyHoldUnit => 'रोककर रखें';
+
+  @override
+  String get realtyFromModel =>
+      'जो खाली छोड़ेंगे वह यूनिट के मॉडल से लिया जाएगा।';
+
+  @override
+  String get realtyEditClient => 'विवरण बदलें';
+
+  @override
+  String get realtyEmail => 'ईमेल';
+
+  @override
+  String get realtyWants => 'चाहते हैं';
+
+  @override
+  String get realtyBuy => 'खरीदना';
+
+  @override
+  String get realtyRent => 'किराए पर लेना';
+
+  @override
+  String realtyBudgetFrom(String currency) {
+    return 'बजट से ($currency)';
+  }
+
+  @override
+  String realtyBudgetTo(String currency) {
+    return 'बजट तक ($currency)';
+  }
+
+  @override
+  String get realtyBedroomsLeast => 'बेडरूम, कम से कम';
+
+  @override
+  String realtyAreaLeast(String unit) {
+    return 'क्षेत्रफल, कम से कम ($unit)';
+  }
+
+  @override
+  String get realtyAnythingElse => 'और कुछ';
+
+  @override
+  String get realtyDeleteClient => 'ग्राहक हटाएँ';
+
+  @override
+  String get realtyDeleteClientText =>
+      'उनका पूरा इतिहास भी हट जाएगा। यह वापस नहीं होगा।';
+
+  @override
+  String get realtyWriteContract => 'अनुबंध लिखें';
+
+  @override
+  String realtyAgreedPrice(String currency) {
+    return 'तय कीमत ($currency)';
+  }
+
+  @override
+  String realtyDown(String currency) {
+    return 'डाउन पेमेंट ($currency)';
+  }
+
+  @override
+  String get realtyYearsHint => 'एकमुश्त भुगतान हो तो 0।';
+
+  @override
+  String get realtyStarts => 'पहला भुगतान';
+
+  @override
+  String get realtyCommissionPercent => 'कमीशन (%)';
+
+  @override
+  String get realtyContractHelp =>
+      'भुगतान अपने आप निकलते हैं। भेजने तक कोई नहीं देखता।';
+
+  @override
+  String get realtySendContract => 'ग्राहक के ऐप पर भेजें';
+
+  @override
+  String get realtyContractSent => 'ग्राहक को भेजा गया';
+
+  @override
+  String get realtyNoApp =>
+      'इस ग्राहक ने आपके ऐप में साइन इन नहीं किया, इसलिए नहीं भेजा जा सकता। कागज़ पर हस्ताक्षर कराएँ, या फ़ोन नंबर से साइन इन करने को कहें।';
+
+  @override
+  String get realtySignPaper => 'कागज़ पर हस्ताक्षर हुए';
+
+  @override
+  String get realtySignText => 'यूनिट बिकी हुई मानी जाएगी।';
+
+  @override
+  String get realtyEditContract => 'अनुबंध बदलें';
+
+  @override
+  String get realtyEditSent => 'यह ग्राहक के पास है। बदलने के बाद फिर भेजें।';
+
+  @override
+  String get realtyCancelContract => 'अनुबंध रद्द करें';
+
+  @override
+  String realtyCancelContractTitle(String number) {
+    return 'अनुबंध $number रद्द करें?';
+  }
+
+  @override
+  String get realtyGotIt => 'मिला हुआ दर्ज करें';
+
+  @override
+  String get realtyNotGot => 'नहीं मिला था';
+
+  @override
+  String get realtyPaidToThem => 'भुगतान हुआ दर्ज करें';
+
+  @override
+  String get realtyNotPaid => 'भुगतान नहीं हुआ था';
+
+  @override
+  String get realtyLeaveTitle => 'सेव किए बिना जाएँ?';
+
+  @override
+  String get realtyLeave => 'जाएँ';
+
+  @override
   String minutesAgo(int count) {
     return '$count मिनट पहले';
   }
@@ -6854,6 +7211,28 @@ class AppLocalizationsHi extends AppLocalizations {
       locale: localeName,
       other: 'आज $count ग्राहकों से संपर्क करना है',
       one: 'आज $count ग्राहक से संपर्क करना है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyWillMake(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count यूनिट बनेंगी',
+      one: '$count यूनिट बनेगी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtySendingPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़ोटो अपलोड हो रही हैं…',
+      one: '$count फ़ोटो अपलोड हो रही है…',
     );
     return '$_temp0';
   }

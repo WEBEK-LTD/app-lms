@@ -415,6 +415,16 @@ class _VisitFormState extends ConsumerState<_VisitForm> {
   }
 }
 
+/// Where a client came from, as someone on the phone can say it.
+Map<String, String> clientSources(BuildContext context) => {
+  'phone': context.l10n.realtyFromPhone,
+  'walk_in': context.l10n.realtyFromWalkIn,
+  'whatsapp': context.l10n.whatsappAction,
+  'referral': context.l10n.realtyFromReferral,
+  'ad': context.l10n.realtyFromAd,
+  'other': context.l10n.realtyFromOther,
+};
+
 /// Someone who called or walked in.
 Future<RealtyClientDetail?> addClientSheet(BuildContext context) =>
     _sheet<RealtyClientDetail>(context, const _ClientForm());
@@ -479,14 +489,7 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final sources = {
-      'phone': l10n.realtyFromPhone,
-      'walk_in': l10n.realtyFromWalkIn,
-      'whatsapp': l10n.whatsappAction,
-      'referral': l10n.realtyFromReferral,
-      'ad': l10n.realtyFromAd,
-      'other': l10n.realtyFromOther,
-    };
+    final sources = clientSources(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,

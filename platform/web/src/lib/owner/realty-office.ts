@@ -49,7 +49,9 @@ export async function listProjects(ctx: OwnerContext, params: Record<string, str
         photo_url: picture(ctx, p.photos[0] ?? p.picture),
         units: count(units.filter((u) => u.projectId === p.id)),
       })),
-      // Whether this person adds and changes projects and units.
+      // For the form of a new unit.
+      currency: w.settings.currency,
+      area_unit: w.settings.areaUnit,
       // What is sold or rented one by one, outside the projects.
       properties: count(units.filter((u) => u.projectId === null)),
     },

@@ -6180,6 +6180,362 @@ class AppLocalizationsTr extends AppLocalizations {
   String get realtyNoReport => 'Bu dönemde henüz bir şey yok';
 
   @override
+  String get realtyAddProject => 'Proje ekle';
+
+  @override
+  String get realtyAddProperty => 'Mülk ekle';
+
+  @override
+  String get realtyAddUnit => 'Daire ekle';
+
+  @override
+  String get realtyEditProject => 'Projeyi düzenle';
+
+  @override
+  String get realtyDetails => 'Bilgiler ve fotoğraflar';
+
+  @override
+  String get realtyPrices => 'Fiyat ve ödeme';
+
+  @override
+  String get realtyModels => 'Daire tipleri';
+
+  @override
+  String get realtyUnits => 'Daireler';
+
+  @override
+  String get realtyInApp => 'Uygulamada görünür';
+
+  @override
+  String get realtyInAppText => 'Açtığınız anda herkes görür.';
+
+  @override
+  String get realtyProjectName => 'Proje adı';
+
+  @override
+  String get realtyCity => 'Şehir veya semt';
+
+  @override
+  String get realtyAddress => 'Adres';
+
+  @override
+  String get realtyHandover => 'Teslim';
+
+  @override
+  String get realtyReadyNow => 'Hemen teslim';
+
+  @override
+  String get realtyPickMonth => 'Ay seçin';
+
+  @override
+  String get realtyAbout => 'Açıklama';
+
+  @override
+  String get realtyFeatures => 'Özellikler';
+
+  @override
+  String get realtyFeaturesHint => 'Her satıra bir tane.';
+
+  @override
+  String get realtyPhotos => 'Fotoğraflar';
+
+  @override
+  String get realtyCover => 'Kapak';
+
+  @override
+  String get realtyAddPhotos => 'Fotoğraf ekle';
+
+  @override
+  String get realtyMakeCover => 'Kapak yap';
+
+  @override
+  String get realtyRemove => 'Kaldır';
+
+  @override
+  String realtyPerMetre(String currency) {
+    return 'Metrekare fiyatı ($currency)';
+  }
+
+  @override
+  String realtyPerFoot(String currency) {
+    return 'Fit kare fiyatı ($currency)';
+  }
+
+  @override
+  String get realtyFloorPercent => 'Her kat için artış (%)';
+
+  @override
+  String get realtyPriceHelp =>
+      'Daireleri oluşturduğunuzda fiyat, alan ve kata göre hesaplanır. Fiyatları kendiniz yazacaksanız boş bırakın.';
+
+  @override
+  String get realtyInstalments => 'Taksitle';
+
+  @override
+  String get realtyCash => 'Peşin';
+
+  @override
+  String get realtyDownPercent => 'Peşinat (%)';
+
+  @override
+  String get realtyYears => 'Kaç yılda';
+
+  @override
+  String get realtyEvery => 'Taksit aralığı';
+
+  @override
+  String get realtyMonth1 => '1 ay';
+
+  @override
+  String get realtyMonths6 => '6 ay';
+
+  @override
+  String get realtyMonths12 => '1 yıl';
+
+  @override
+  String get realtyAddModel => 'Tip ekle';
+
+  @override
+  String get realtyModelsHelp =>
+      'Tip, projede tekrarlanan dairedir: alanı, odaları ve fotoğrafları bir kez yazılır.';
+
+  @override
+  String get realtyBedrooms => 'Yatak odası';
+
+  @override
+  String get realtyBathrooms => 'Banyo';
+
+  @override
+  String realtyArea(String unit) {
+    return 'Alan ($unit)';
+  }
+
+  @override
+  String get realtyMakeUnits => 'Daireleri oluştur';
+
+  @override
+  String get realtyMakeText =>
+      'Kat ve daire sayısını yazın; hepsi numarası ve fiyatıyla oluşturulur.';
+
+  @override
+  String get realtyBuildings => 'Binalar';
+
+  @override
+  String realtyBuildingN(String letter) {
+    return '$letter Blok';
+  }
+
+  @override
+  String get realtyAddBuilding => 'Bir bina daha';
+
+  @override
+  String get realtyFloors => 'Kat sayısı';
+
+  @override
+  String get realtyPerFloor => 'Her kattaki daireler';
+
+  @override
+  String realtyHomeN(String n) {
+    return 'Daire $n';
+  }
+
+  @override
+  String get realtyAddHome => 'Bir daire daha';
+
+  @override
+  String get realtyNoModel => 'Tipsiz';
+
+  @override
+  String get realtyGroundHomes => 'Zemin katta daire var';
+
+  @override
+  String get realtyRemake => 'Yeniden oluştur';
+
+  @override
+  String get realtyRemakeText =>
+      'Mevcut daireler, yaptığınız değişikliklerle birlikte silinip yenilenir.';
+
+  @override
+  String get realtyRemakeTaken =>
+      'Bazı daireler rezerve veya satılmış; yeniden oluşturulamaz. Bir daireyi kendi sayfasından değiştirin.';
+
+  @override
+  String get realtyDeleteProject => 'Projeyi sil';
+
+  @override
+  String get realtyDeleteProjectText =>
+      'Tüm daireleri de silinir. Geri alınamaz.';
+
+  @override
+  String realtyDeleteTitle(String name) {
+    return '$name silinsin mi?';
+  }
+
+  @override
+  String get realtyNoUndo => 'Geri alınamaz.';
+
+  @override
+  String get realtyDelete => 'Sil';
+
+  @override
+  String get realtyUnitCode => 'Daire no';
+
+  @override
+  String get realtyReference => 'Kod';
+
+  @override
+  String get realtyTitle => 'Başlık';
+
+  @override
+  String get realtyType => 'Tür';
+
+  @override
+  String realtyPrice(String currency) {
+    return 'Fiyat ($currency)';
+  }
+
+  @override
+  String get realtyAskPrice => '“Fiyat sorun” görünsün isterseniz boş bırakın.';
+
+  @override
+  String get realtyFloor => 'Kat';
+
+  @override
+  String get realtyForSale => 'Satılık';
+
+  @override
+  String get realtyForRent => 'Kiralık';
+
+  @override
+  String get realtyOfficeNote => 'Notunuz';
+
+  @override
+  String get realtyOfficeNoteHint => 'Yalnızca ekibiniz görür.';
+
+  @override
+  String get realtyHoldUnit => 'Beklemeye al';
+
+  @override
+  String get realtyFromModel => 'Boş bıraktıklarınız daire tipinden alınır.';
+
+  @override
+  String get realtyEditClient => 'Bilgilerini düzenle';
+
+  @override
+  String get realtyEmail => 'E-posta';
+
+  @override
+  String get realtyWants => 'İsteği';
+
+  @override
+  String get realtyBuy => 'Satın almak';
+
+  @override
+  String get realtyRent => 'Kiralamak';
+
+  @override
+  String realtyBudgetFrom(String currency) {
+    return 'En az bütçe ($currency)';
+  }
+
+  @override
+  String realtyBudgetTo(String currency) {
+    return 'En çok bütçe ($currency)';
+  }
+
+  @override
+  String get realtyBedroomsLeast => 'En az yatak odası';
+
+  @override
+  String realtyAreaLeast(String unit) {
+    return 'En az alan ($unit)';
+  }
+
+  @override
+  String get realtyAnythingElse => 'Başka bir şey';
+
+  @override
+  String get realtyDeleteClient => 'Müşteriyi sil';
+
+  @override
+  String get realtyDeleteClientText => 'Tüm geçmişi de silinir. Geri alınamaz.';
+
+  @override
+  String get realtyWriteContract => 'Sözleşme yaz';
+
+  @override
+  String realtyAgreedPrice(String currency) {
+    return 'Anlaşılan fiyat ($currency)';
+  }
+
+  @override
+  String realtyDown(String currency) {
+    return 'Peşinat ($currency)';
+  }
+
+  @override
+  String get realtyYearsHint => 'Tamamı peşin ödenecekse 0.';
+
+  @override
+  String get realtyStarts => 'İlk ödeme günü';
+
+  @override
+  String get realtyCommissionPercent => 'Komisyon (%)';
+
+  @override
+  String get realtyContractHelp =>
+      'Ödemeler sizin için hesaplanır. Göndermeden kimse görmez.';
+
+  @override
+  String get realtySendContract => 'Müşterinin uygulamasına gönder';
+
+  @override
+  String get realtyContractSent => 'Müşteriye gönderildi';
+
+  @override
+  String get realtyNoApp =>
+      'Bu müşteri uygulamanıza giriş yapmadı, gönderilemez. Kâğıtta imzalatın veya telefon numarasıyla giriş yapmasını isteyin.';
+
+  @override
+  String get realtySignPaper => 'Kâğıtta imzalandı';
+
+  @override
+  String get realtySignText => 'Daire satılmış olarak işaretlenir.';
+
+  @override
+  String get realtyEditContract => 'Sözleşmeyi düzenle';
+
+  @override
+  String get realtyEditSent =>
+      'Bu sözleşme müşteride. Değiştirince yeniden gönderin.';
+
+  @override
+  String get realtyCancelContract => 'Sözleşmeyi iptal et';
+
+  @override
+  String realtyCancelContractTitle(String number) {
+    return '$number sözleşmesi iptal edilsin mi?';
+  }
+
+  @override
+  String get realtyGotIt => 'Alındı olarak işaretle';
+
+  @override
+  String get realtyNotGot => 'Alınmadı, geri al';
+
+  @override
+  String get realtyPaidToThem => 'Ödendi olarak işaretle';
+
+  @override
+  String get realtyNotPaid => 'Ödenmedi, geri al';
+
+  @override
+  String get realtyLeaveTitle => 'Kaydetmeden çıkılsın mı?';
+
+  @override
+  String get realtyLeave => 'Çık';
+
+  @override
   String minutesAgo(int count) {
     return '$count dk önce';
   }
@@ -6788,6 +7144,26 @@ class AppLocalizationsTr extends AppLocalizations {
       locale: localeName,
       other: 'Bugün aranacak $count müşteri',
       one: 'Bugün aranacak 1 müşteri',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyWillMake(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count daire oluşturulacak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtySendingPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotoğraf yükleniyor…',
     );
     return '$_temp0';
   }
