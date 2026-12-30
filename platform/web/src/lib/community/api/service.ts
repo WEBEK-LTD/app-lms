@@ -1,6 +1,7 @@
 import { YALLAPP_TENANT } from "../types";
 import { authenticate } from "../auth/sessions";
 import { isCommunityAdmin } from "../staff";
+import { managementMember } from "../trust/management";
 import { errorMessage, languageFromHeader, t } from "../i18n";
 import { BASE_ROUTES } from "./base-routes";
 import { CONNECT_ROUTES } from "./connect-routes";
@@ -91,6 +92,8 @@ export async function handleCommunity(deps: CommunityDeps, req: CommunityRequest
   try {
     const auth = route.auth ?? "member";
     if (auth !== "public") {
+      // 315 The client's own dashboard (or phone), in-process and without a member's token: the app itself acts, on the staff's routes alone.
+      if (!ctx.member && !req.token && req.tenantAdmin === true && deps.tenant !== YALLAPP_TENANT && (auth === "admin" || auth === "moderator")) ctx.member = await managementMember(deps.platform, deps.tenant, deps.now);
       if (!ctx.member) throw new CommunityError(401, "invalid_token");
       // A suspended member can still sign out and read their own account.
       const own = route.path === "/auth/log-out" || (route.path === "/me" && route.method === "GET");

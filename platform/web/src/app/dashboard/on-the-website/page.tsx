@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** 315 Where a page of the plan goes inside Yallapp Business (proxy.ts, lib/in-app/paths.ts). */
 export default async function OnTheWebsitePage() {
-  await requireClient();
+  await requireClient("dashboard");
   const { t } = await dashboardText();
   return (
     <div className="mx-auto flex max-w-[520px] flex-col items-center gap-3 py-16 text-center">

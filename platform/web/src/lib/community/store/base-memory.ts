@@ -114,7 +114,7 @@ export class MemoryCommunityBaseStore implements CommunityBaseStore {
     drop(this.reports, (v) => v.reporterId === id);
   }
 
-  async searchMembers(q: string, offset: number, limit: number): Promise<CommunityMember[]> {
+  async searchMembers(q: string, offset: number, limit: number, status: "active" | "suspended" = "active"): Promise<CommunityMember[]> {
     const wanted = q.trim().toLowerCase().replace(/^@/, "");
     const score = (m: CommunityMember) => {
       const name = m.displayName.toLowerCase();
@@ -123,7 +123,7 @@ export class MemoryCommunityBaseStore implements CommunityBaseStore {
       return 2;
     };
     return [...this.members.values()]
-      .filter((m) => m.status === "active" && (!wanted || m.username.includes(wanted) || m.displayName.toLowerCase().includes(wanted)))
+      .filter((m) => m.status === status && (!wanted || m.username.includes(wanted) || m.displayName.toLowerCase().includes(wanted)))
       .sort((a, b) => score(a) - score(b) || b.points - a.points || a.username.localeCompare(b.username))
       .slice(offset, offset + limit + 1)
       .map(copy);

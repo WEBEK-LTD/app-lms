@@ -2,10 +2,7 @@ import type { Strings } from "../types";
 
 /** 315 Yallapp Business: what the pages of travel, homes, communities and stories say on the phone and the dashboard doesn't. */
 export const en = {
-  known: {
-    tryAgain: "That didn't work. Please try again.",
-    giveReason: "Give a reason (3 to 1000 characters).",
-  },
+  known: {},
   // Shared
   shown: "Shown",
   when: "When",
@@ -121,10 +118,7 @@ export const en = {
 } as const;
 
 export const ar: Strings<typeof en> = {
-  known: {
-    tryAgain: "لم ينجح ذلك. حاول مرة أخرى.",
-    giveReason: "اكتب السبب (من 3 إلى 1000 حرف).",
-  },
+  known: {},
   shown: "ظاهر في التطبيق",
   when: "التواريخ",
   why: "سبب وجوده هنا",
@@ -235,10 +229,7 @@ export const ar: Strings<typeof en> = {
 };
 
 export const tr: Strings<typeof en> = {
-  known: {
-    tryAgain: "Bu işlem olmadı. Lütfen tekrar deneyin.",
-    giveReason: "Bir neden yazın (3 ile 1000 karakter arası).",
-  },
+  known: {},
   shown: "Gösteriliyor",
   when: "Tarihler",
   why: "Neden burada",

@@ -2,21 +2,8 @@ import { phoneWith, type Phone } from "./owner-content-kit";
 import { randomUUID } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-/**
- * The dashboard's community actions call the engine with `tenantAdmin` and no
- * token, and the engine answers 401 to that today: Dashboard › Community can
- * change nothing (found with 315, reported). `signedIn` gives those calls a
- * member's token, so the buttons are tested as they work once that is mended;
- * without it, the last test, they say that it didn't work.
- */
-const signedIn = { token: null as string | null };
 vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => ({ get: () => undefined }) }));
-vi.mock("@/lib/community/api/service", async (real) => {
-  const engine = await real<typeof import("@/lib/community/api/service")>();
-  return { ...engine, handleCommunity: (deps: Parameters<typeof engine.handleCommunity>[0], req: Parameters<typeof engine.handleCommunity>[1]) => engine.handleCommunity(deps, { ...req, token: req.token ?? signedIn.token }) };
-});
 
-import { openSession } from "@/lib/community/auth/sessions";
 import type { CommunityStore } from "@/lib/community/store";
 import { getCommunityStore } from "@/lib/community/store/server";
 import { settingsOf } from "@/lib/community/trust/settings";
@@ -24,7 +11,7 @@ import type { CommunityMember } from "@/lib/community/types";
 import { arabic, factOf, noKeys, saveSettings, sectionOf } from "./owner-content-stay-checks";
 import { NOW } from "./helpers";
 
-/** 315 A Community app in Yallapp Business: what waits for a look, the reports, the members and the settings. */
+/** 315 A Community app in Yallapp Business: what waits for a look, the reports, the members and the settings, through the dashboard's own actions and the community's engine, where the app itself acts (lib/community/trust/management.ts). */
 
 const COMMUNITY = { appType: "community", connector: { kind: "community" } } as unknown as Parameters<typeof phoneWith>[0];
 let phone: Phone;
@@ -34,8 +21,6 @@ async function start(language: "en" | "ar" = "en") {
   phone = await phoneWith(COMMUNITY, language);
   at = `apps/${phone.app.id}/content`;
   store = await getCommunityStore(phone.app.id);
-  const staff = await member("Office", store);
-  signedIn.token = (await openSession(store.base, staff, { name: "Dashboard", platform: "web" }, new Date())).accessToken;
 }
 beforeEach(() => start());
 const get = async (path: string, query: Record<string, string> = {}) => (await phone.call("GET", path ? `${at}/${path}` : at, { query })).body;
@@ -124,7 +109,7 @@ describe("315 a community from the phone", () => {
     expect(done.body.item).toMatchObject({ status: { label: "Suspended", tone: "bad" }, actions: [{ id: "restore" }] });
     expect(sectionOf(done.body.item, "Suspensions")!.lines[0]!.detail).toContain("Selling followers");
     expect((await store.base.getMember(m.id))!.status).toBe("suspended");
-    // The dashboard's list loses them there (it has the active ones only); here they are still found.
+    // No longer among the active ones, but found to be restored.
     expect((await get("community-members", { filter: "suspended" })).items).toMatchObject([{ id: m.id }]);
     expect((await act(`community-members/items/${m.id}`, "restore", { reason: "They said sorry" })).body.item.status.label).toBe("Active");
     expect((await store.base.getMember(m.id))!.status).toBe("active");
@@ -136,7 +121,7 @@ describe("315 a community from the phone", () => {
     const first = await get("community-members");
     expect(first).toMatchObject({ total_pages: 2 });
     expect(first.items).toHaveLength(30);
-    expect(await get("community-members", { page: "2" })).toMatchObject({ total: 35, total_pages: 2 });
+    expect(await get("community-members", { page: "2" })).toMatchObject({ total: 34, total_pages: 2 });
   });
 
   it("saves who may create groups and the spam filter, and keeps the settings it doesn't show", async () => {
@@ -151,10 +136,7 @@ describe("315 a community from the phone", () => {
   it("says so when a change didn't work, and changes nothing", async () => {
     const wrong = await saveSettings(phone, "community-settings", { blocked_domains: "not a site" });
     expect(wrong).toMatchObject({ status: 409, body: { message: "That didn't work. Please try again." } });
-    const { item } = await held();
-    signedIn.token = null;
-    expect((await act(`community-moderation/items/${item.id}`, "approve")).status).toBe(409);
-    expect((await store.trust.getModeration(item.id))!.status).toBe("open");
+    expect(settingsOf(await store.trust.getSettingsDoc()).spam_filter.blocked_domains).toEqual([]);
   });
 
   it("never shows another app's community", async () => {

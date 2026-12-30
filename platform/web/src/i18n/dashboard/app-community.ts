@@ -33,6 +33,8 @@ export const en = {
   noReports: "No open reports",
   noMembers: "No members yet",
   noMembersText: "Members join from your app.",
+  noSuspended: "No suspended members",
+  noneFound: "No members match",
   search: "Search members",
   groupsPolicy: "Who may create groups",
   groupsEveryone: "Every member",
@@ -48,6 +50,11 @@ export const en = {
   failed: "That didn't work. Please try again.",
   open: "Open",
   done: "Done",
+  // What the community answers, in English in the code.
+  known: {
+    failed: "That didn't work. Please try again.",
+    reason: "Give a reason (3 to 1000 characters).",
+  },
 };
 
 type Messages = Strings<typeof en>;
@@ -84,6 +91,8 @@ export const ar: Messages = {
   noReports: "لا بلاغات مفتوحة",
   noMembers: "لا أعضاء بعد",
   noMembersText: "ينضم الأعضاء من تطبيقك.",
+  noSuspended: "لا أعضاء موقوفين",
+  noneFound: "لا أعضاء يطابقون البحث",
   search: "ابحث في الأعضاء",
   groupsPolicy: "من يمكنه إنشاء المجموعات",
   groupsEveryone: "كل الأعضاء",
@@ -99,6 +108,11 @@ export const ar: Messages = {
   failed: "لم ينجح ذلك. حاول مرة أخرى.",
   open: "مفتوح",
   done: "تم",
+  // What the community answers, in English in the code.
+  known: {
+    failed: "لم ينجح ذلك. حاول مرة أخرى.",
+    reason: "اكتب السبب (من 3 إلى 1000 حرف).",
+  },
 };
 
 export const tr: Messages = {
@@ -133,6 +147,8 @@ export const tr: Messages = {
   noReports: "Açık bildirim yok",
   noMembers: "Henüz üye yok",
   noMembersText: "Üyeler uygulamandan katılır.",
+  noSuspended: "Askıya alınmış üye yok",
+  noneFound: "Eşleşen üye yok",
   search: "Üyelerde ara",
   groupsPolicy: "Kimler grup oluşturabilir",
   groupsEveryone: "Tüm üyeler",
@@ -148,4 +164,9 @@ export const tr: Messages = {
   failed: "Bu olmadı. Lütfen tekrar dene.",
   open: "Açık",
   done: "Tamam",
+  // What the community answers, in English in the code.
+  known: {
+    failed: "Bu olmadı. Lütfen tekrar dene.",
+    reason: "Bir neden yaz (3 ile 1000 karakter arası).",
+  },
 };

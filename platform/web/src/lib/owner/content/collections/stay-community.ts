@@ -5,12 +5,11 @@ import { communityDeps } from "../../../community/deps";
 import { t as communityText } from "../../../community/i18n";
 import { contentInfo } from "../../../community/qa/service";
 import { heldBadges } from "../../../community/trust/badges";
-import { parseReason } from "../../../community/trust/requests";
 import { settingsOf } from "../../../community/trust/settings";
 import type { CommunityMember, CommunityTargetType } from "../../../community/types";
 import type { App } from "../../../data/types";
-import { count, day, dayTime, fact, field, joined, section } from "../build";
-import type { Collection, Content, PageQuery, Runs, Section, Status } from "../types";
+import { count, day, dayTime, fact, field, joined, saves, section } from "../build";
+import type { Collection, Content, PageQuery, Section, Status } from "../types";
 
 /** 315 A Community app's own community (235): what waits for a look, the reports, the members and the settings, as Dashboard › Community has them. */
 
@@ -276,19 +275,6 @@ const memberRow = (c: Content, m: CommunityMember) => ({
   meta: [c.t("phoneStay.points", { count: m.points }), day(c, m.createdAt)],
 });
 
-/** The suspended ones: the store's search has the active members only, so they are found by the log of who was suspended. */
-async function suspended(at: Tenant): Promise<CommunityMember[]> {
-  const log = await every((offset) => at.store.trust.listAudit({ action: "member.suspend", offset, limit: 50 }));
-  const members = await at.store.base.getMembers([...new Set(log.flatMap((e) => (e.memberId ? [e.memberId] : [])))]);
-  return members.filter((m) => m.status === "suspended");
-}
-
-/** The engine refuses a change without a reason, which the dashboard's page only says didn't work: here its own message, by the box. */
-const withReason: Runs = async (data) => {
-  const reason = parseReason({ reason: data.get("reason") });
-  return reason.ok ? memberStatusAction(data) : { errors: { reason: reason.error } };
-};
-
 const members: Collection = {
   id: "community-members",
   icon: "group",
@@ -302,13 +288,8 @@ const members: Collection = {
   pages: async (c, q: PageQuery) => {
     const at = await tenantOf(c);
     const from = (q.page - 1) * q.perPage;
-    if (q.filter === "suspended") {
-      const word = q.search?.toLowerCase().replace(/^@/, "") ?? "";
-      const all = (await suspended(at)).filter((m) => !word || m.username.includes(word) || m.displayName.toLowerCase().includes(word));
-      return { total: all.length, rows: all.slice(from, from + q.perPage).map((m) => memberRow(c, m)) };
-    }
     // The store says only whether there are more: enough for the next page.
-    const found = await at.store.base.searchMembers(q.search ?? "", from, q.perPage);
+    const found = await at.store.base.searchMembers(q.search ?? "", from, q.perPage, q.filter === "suspended" ? "suspended" : "active");
     return { total: from + Math.min(found.length, q.perPage + 1), rows: found.slice(0, q.perPage).map((m) => memberRow(c, m)) };
   },
   detail: async (c, id) => {
@@ -352,8 +333,8 @@ const members: Collection = {
     };
   },
   acts: {
-    suspend: { action: withReason, data: (_c, _id, _v, data) => data.set("status", "suspended") },
-    restore: { action: withReason, data: (_c, _id, _v, data) => data.set("status", "active") },
+    suspend: { action: saves(memberStatusAction), data: (_c, _id, _v, data) => data.set("status", "suspended") },
+    restore: { action: saves(memberStatusAction), data: (_c, _id, _v, data) => data.set("status", "active") },
   },
 };
 
