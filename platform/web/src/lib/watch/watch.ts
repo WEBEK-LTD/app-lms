@@ -1,6 +1,6 @@
 import type { DataStore } from "../data/store";
 import type { App, Build, WatchedJob } from "../data/types";
-import { isStalled } from "../builds/view";
+import { isStalled, queuedSince } from "../builds/view";
 import { adminFailureDetail, noMacRunner } from "../builds/failures";
 import { closeAlerts, raiseAlert, type TeamMail } from "./alerts";
 import { watchPayments } from "./payments";
@@ -67,7 +67,7 @@ async function watchBuilds(deps: WatchDeps): Promise<WatchReport> {
       const key = `build_stalled:${b.id}`;
       open.push(key);
       const app = await appOf(b);
-      const since = b.status === "queued" ? b.createdAt : b.updatedAt;
+      const since = b.status === "queued" ? queuedSince(b) : b.updatedAt;
       await raiseAlert(
         store,
         {
@@ -81,11 +81,11 @@ async function watchBuilds(deps: WatchDeps): Promise<WatchReport> {
         deps.mail,
       );
       alerts++;
-    } else if (b.status === "queued" && now.getTime() - b.createdAt.getTime() > BUILD_WAITING_MS) {
+    } else if (b.status === "queued" && now.getTime() - queuedSince(b).getTime() > BUILD_WAITING_MS) {
       const key = `build_waiting:${b.id}`;
       open.push(key);
       const app = await appOf(b);
-      const minutes = Math.round((now.getTime() - b.createdAt.getTime()) / 60_000);
+      const minutes = Math.round((now.getTime() - queuedSince(b).getTime()) / 60_000);
       await raiseAlert(
         store,
         {
@@ -106,12 +106,12 @@ async function watchBuilds(deps: WatchDeps): Promise<WatchReport> {
     }
   }
   const stale = previous.filter((a) => (a.kind === "build_waiting" || a.kind === "build_stalled") && !open.includes(a.key)).map((a) => a.key);
-  // 151 An iOS job GitHub had no Mac for: its alert closes once a later build of the app made its iPhone app.
+  // 151 An iOS job GitHub had no Mac for: its alert closes once it, or a later build of the app, made its iPhone app.
   for (const alert of previous.filter((a) => a.kind === "build_no_mac")) {
     const built = await store.getBuild(alert.key.slice(NO_MAC_ALERT.length));
     if (!built) continue;
     const later = await store.listBuildsByApp(built.appId, 10, built.variant ?? "app");
-    if (later.some((b) => b.createdAt > built.createdAt && b.stages.ios === "done")) stale.push(alert.key);
+    if (later.some((b) => (b.id === built.id || b.createdAt > built.createdAt) && b.stages.ios === "done")) stale.push(alert.key);
   }
   return { alerts, closed: await closeAlerts(store, stale, now) };
 }
@@ -121,25 +121,37 @@ export const NO_MAC_ALERT = "build_no_mac:";
 
 /**
  * 151 GitHub had no Mac for a build's iOS job (cancelled in the queue before
- * any step ran): one alert for the team per build, emailed once, with the
- * run's link. Nothing retries it: the client was told to try again later
- * with iPhone only; the alert closes once a later build made the iPhone app.
+ * any step ran). 314 It's asked for again by itself, so the team hears of it
+ * only when that isn't enough: a build that has waited half a day (`waited`,
+ * lib/builds/mac-wait.ts), or one that can't be queued again (`refused`).
+ * One alert per build, emailed once, with the run's link; it closes once the
+ * iPhone app was made.
  */
-export async function alertNoMac(store: DataStore, build: Build, now: Date, mail?: TeamMail | null): Promise<boolean> {
-  if (!noMacRunner(build)) return false;
+export async function alertNoMac(store: DataStore, build: Build, now: Date, mail?: TeamMail | null, refused?: string): Promise<boolean> {
+  const wait = build.release?.macWait;
+  if (!wait && !noMacRunner(build)) return false;
   const app = await store.getAppById(build.appId);
   const name = `${app?.appName?.trim() || "An app"} #${build.number}`;
   const androidReady = build.status === "ready" && build.stages.android === "done";
+  const state = refused
+    ? `Its iPhone app couldn't go back to the queue by itself (${refused}): start it from the app's page once that's settled. It's tried again every hour.`
+    : wait
+      ? `Asked for ${wait.times} times since ${wait.since.slice(0, 16).replace("T", " ")} UTC, and it still asks by itself.`
+      : "";
   await raiseAlert(
     store,
     {
       kind: "build_no_mac",
       key: `${NO_MAC_ALERT}${build.id}`,
       title: `Build ${name}: GitHub had no Mac for the iPhone app`,
-      detail:
-        `${adminFailureDetail(build)} ` +
-        (androidReady ? "The Android app of this build is ready. " : "") +
-        (build.logUrl ? `Run: ${build.logUrl}` : "The run's link wasn't reported."),
+      detail: [
+        adminFailureDetail(noMacRunner(build) ? build : { failure: { code: "ios_no_mac_runner", stage: "ios" } }),
+        state,
+        androidReady ? "The Android app of this build is ready." : "",
+        build.logUrl ? `Run: ${build.logUrl}` : "The run's link wasn't reported.",
+      ]
+        .filter(Boolean)
+        .join(" "),
       link: `/admin/clients/${build.clientId}/apps/${build.appId}`,
     },
     now,

@@ -1351,6 +1351,17 @@ export class MysqlStore implements DataStore {
     });
   }
 
+  async listAppsWithoutMac(since: Date): Promise<string[]> {
+    const b = schema.builds;
+    const rows = await this.run((db) =>
+      db
+        .selectDistinct({ appId: b.appId })
+        .from(b)
+        .where(and(inArray(b.status, ["ready", "failed"]), gte(b.createdAt, since), sql`${b.failure} like ${'%"code":"ios_no_mac_runner"%'}`)),
+    );
+    return rows.map((row) => row.appId);
+  }
+
   async listBuilds(input: { status?: BuildStatus; limit: number; newestFirst?: boolean }): Promise<Build[]> {
     const rows = await this.run((db) =>
       db

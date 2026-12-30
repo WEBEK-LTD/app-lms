@@ -90,6 +90,9 @@ def queue_entry(build):
         "android": build.get("android") is not False,
         "ios": build.get("ios") is not False,
         "only": build.get("only") or "",
+        # 314 The runner its iOS job asks for: GitHub runs out of its two kinds of Mac apart, so
+        # the platform asks for the other each time none took the build.
+        "mac": build.get("mac") or "xcode-27",
         # The custom app this build makes (custom-apps/<slug>/, Admin › Custom apps), or "" for
         # the Yallapp app (mobile/). Builds from before custom apps say nothing: mobile/.
         "custom_app": build.get("custom_app") or "",

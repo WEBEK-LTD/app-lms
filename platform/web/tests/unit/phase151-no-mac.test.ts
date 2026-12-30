@@ -20,8 +20,9 @@ import { days, licenseOf, NOW, setupClient } from "./helpers";
  * 151 An iPhone build GitHub had no Mac for (the owner, 18 November): the iOS
  * job waited in the queue and GitHub cancelled it before any step ran. Not a
  * build failure: the client is told, without technical words, that it's a
- * temporary problem on our side and can try again with iPhone only; the team
- * gets one alert per build with the technical cause. Nothing retries it.
+ * temporary problem on our side; the team gets one alert per build with the
+ * technical cause. 314 (30 December) It's queued again by itself until it's
+ * built: phase314-mac-wait.test.ts.
  */
 
 const ROOT = path.join(__dirname, "../../../..");
@@ -88,7 +89,7 @@ async function noMacBuild(s: Awaited<ReturnType<typeof shop>>, versionName = "1.
 
 const iphoneOnlyFailed = (patch: Partial<Build> = {}): Pick<Build, "status" | "message" | "stages" | "failure"> => ({
   status: "failed",
-  message: "The iPhone app wasn't built this time because of a temporary problem on our side, not in your app. Our team has been told. Try again later with iPhone only.",
+  message: "The iPhone app wasn't built this time because of a temporary problem on our side, not in your app. We build it again by ourselves until it's done, so there's nothing you need to do.",
   stages: { queued: "done", android: "skipped", ios: "failed", upload_play: "skipped", upload_testflight: "pending" },
   failure: { code: "ios_no_mac_runner", stage: "ios" },
   ...patch,
@@ -118,9 +119,9 @@ describe("151 the reason the pipeline reports", () => {
 });
 
 describe("151 what the client reads", () => {
-  it("says it's on our side, in plain words, with iPhone only, in English, Arabic and Turkish", () => {
+  it("says it's on our side, in plain words, and that we build it again, in English, Arabic and Turkish", () => {
     const text = FAILURE_TEXT.ios_no_mac_runner.text;
-    expect(text).toBe("The iPhone app wasn't built this time because of a temporary problem on our side, not in your app. Our team has been told. Try again later with iPhone only.");
+    expect(text).toBe("The iPhone app wasn't built this time because of a temporary problem on our side, not in your app. We build it again by ourselves until it's done, so there's nothing you need to do.");
     expect(failureReason(iphoneOnlyFailed())).toBe(text);
     expect(failureReason(iphoneOnlyFailed({ message: null }))).toBe(text);
     for (const lang of ["en", "ar", "tr"] as const) {
@@ -128,8 +129,8 @@ describe("151 what the client reads", () => {
       if (lang !== "en") expect(words, lang).not.toBe(text);
       expect(words, lang).not.toMatch(TECHNICAL);
     }
-    expect(knownTranslator("ar")(text)).toContain("آيفون بس");
-    expect(knownTranslator("tr")(text)).toContain("Yalnızca iPhone");
+    expect(knownTranslator("ar")(text)).toContain("بنبنيه تاني لوحدنا");
+    expect(knownTranslator("tr")(text)).toContain("kendimiz yeniden derliyoruz");
   });
 
   it("never names GitHub, a Mac, a runner or the pipeline in any cause or iPhone message, in any language", () => {
@@ -180,7 +181,7 @@ describe("151 what the client reads", () => {
     expect(clientSeesFailureLog({ failure: { code: "android_signing", stage: "android" } })).toBe(false);
   });
 
-  it("offers iPhone only on a ready build when a build can start and the app has its iPhone app; never by itself", () => {
+  it("offers iPhone only on a ready build when a build can start and the app has its iPhone app", () => {
     const ready = { status: "ready" as const, failure: { code: "ios_no_mac_runner" as const, stage: "ios" as const } };
     expect(iphoneOnlyAgain(ready, { canStart: true, iosAvailable: true })).toBe(true);
     expect(iphoneOnlyAgain(ready, { canStart: false, iosAvailable: true })).toBe(false);
@@ -271,7 +272,7 @@ describe("151 what our team sees", () => {
   });
 });
 
-describe("151 nothing builds it again by itself", () => {
+describe("151 a save and a Yallapp release don't build it again", () => {
   it("an automatic build after a save, and a Yallapp release, see nothing new in it", async () => {
     const s = await shop();
     await noMacBuild(s, "1.0.0", NOW);

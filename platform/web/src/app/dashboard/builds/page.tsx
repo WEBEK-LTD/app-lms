@@ -20,6 +20,7 @@ import { requireClient } from "@/lib/auth/session";
 import {
   buildOnly,
   failureReason,
+  blocksNext,
   iphoneOnlyAgain,
   fileDescription,
   fileUnavailableReason,
@@ -307,7 +308,9 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
 
   // Each Download button opens a route that signs a fresh 15-minute link when clicked, so it never expires on an open page.
   // 142 Each file from the last ready build that made its app: one started for the other platform alone left it as it was.
-  const readyFor = (kind: ArtifactKind): Build | null => builds.find((b) => b.status === "ready" && buildOnly(b) !== (kind === "ipa" ? "android" : "ios")) ?? null;
+  // 314 And the second apps' files, whose iPhone app can come from a build of its own.
+  const readyOf = (list: Build[] | undefined, kind: ArtifactKind): Build | null => list?.find((b) => b.status === "ready" && buildOnly(b) !== (kind === "ipa" ? "android" : "ios")) ?? null;
+  const readyFor = (kind: ArtifactKind): Build | null => readyOf(builds, kind);
   const fileRow = (kind: ArtifactKind) => {
     const source = readyFor(kind);
     const url = source?.artifacts.find((a) => a.kind === kind)?.url;
@@ -323,7 +326,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
   const checks = currentPlan ? await preflightChecks(preflightDeps(store), app, { ios: hasFeature(currentPlan, "ios"), autoPublish: hasFeature(currentPlan, "auto_publish") }) : [];
   const setupDone = isSetupComplete(app, plan, effective);
   // 104.6 One build at a time for the app, its courier app's included.
-  const running = isInProgress((await store.listBuildsByApp(app.id, 1, "all"))[0] ?? null, now);
+  const running = blocksNext((await store.listBuildsByApp(app.id, 1, "all"))[0] ?? null, now);
   const stalled = current !== null && isStalled(current, now);
   const licenseName = k(licensePageName(app));
   const licenseProblem =
@@ -372,10 +375,11 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
   const vendorReady = vendorApp?.builds.find((b) => b.status === "ready") ?? null;
   const vendorStalled = vendorCurrent !== null && isStalled(vendorCurrent, now);
   const vendorFileRow = (kind: ArtifactKind) => {
-    const url = vendorReady?.artifacts.find((a) => a.kind === kind)?.url;
+    const source = readyOf(vendorApp?.builds, kind);
+    const url = source?.artifacts.find((a) => a.kind === kind)?.url;
     const link = url ? fileLink(url, now) : null;
-    const unavailable = fileUnavailableReason({ kind, build: vendorReady, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", filesRemoved: Boolean(vendorReady?.release?.filesRemovedAt) });
-    return { href: unavailable === null && vendorReady ? dashboardFileHref(vendorReady.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
+    const unavailable = fileUnavailableReason({ kind, build: source, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", filesRemoved: Boolean(source?.release?.filesRemovedAt) });
+    return { href: unavailable === null && source ? dashboardFileHref(source.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
   };
   // 116 A school's or academy's staff app, when the owner put the staff in an app of their own.
   const staffApp = hasStaffApp(app)
@@ -393,10 +397,11 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
   const staffReady = staffApp?.builds.find((b) => b.status === "ready") ?? null;
   const staffStalled = staffCurrent !== null && isStalled(staffCurrent, now);
   const staffFileRow = (kind: ArtifactKind) => {
-    const url = staffReady?.artifacts.find((a) => a.kind === kind)?.url;
+    const source = readyOf(staffApp?.builds, kind);
+    const url = source?.artifacts.find((a) => a.kind === kind)?.url;
     const link = url ? fileLink(url, now) : null;
-    const unavailable = fileUnavailableReason({ kind, build: staffReady, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", filesRemoved: Boolean(staffReady?.release?.filesRemovedAt) });
-    return { href: unavailable === null && staffReady ? dashboardFileHref(staffReady.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
+    const unavailable = fileUnavailableReason({ kind, build: source, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", filesRemoved: Boolean(source?.release?.filesRemovedAt) });
+    return { href: unavailable === null && source ? dashboardFileHref(source.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
   };
   const courierCurrent = courier?.builds[0] ?? null;
   const courierReady = courier?.builds.find((b) => b.status === "ready") ?? null;
@@ -404,10 +409,11 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
   const ck = (key: "Title" | "Text" | "Off" | "FirebaseAndroidOk" | "FirebaseAndroidMissing" | "FirebaseIosOk" | "FirebaseIosMissing" | "Latest" | "None" | "Files"): DashKey => `builds.${courier?.role ?? "courier"}${key}`;
   const courierStalled = courierCurrent !== null && isStalled(courierCurrent, now);
   const courierFileRow = (kind: ArtifactKind) => {
-    const url = courierReady?.artifacts.find((a) => a.kind === kind)?.url;
+    const source = readyOf(courier?.builds, kind);
+    const url = source?.artifacts.find((a) => a.kind === kind)?.url;
     const link = url ? fileLink(url, now) : null;
-    const unavailable = fileUnavailableReason({ kind, build: courierReady, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", filesRemoved: Boolean(courierReady?.release?.filesRemovedAt) });
-    return { href: unavailable === null && courierReady ? dashboardFileHref(courierReady.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
+    const unavailable = fileUnavailableReason({ kind, build: source, hasAppStoreKey: keys.appStore, iosOnPlan: currentPlan ? hasFeature(currentPlan, "ios") : true, linkProblem: link?.disabledReason ?? null, planActive: state === "active", filesRemoved: Boolean(source?.release?.filesRemovedAt) });
+    return { href: unavailable === null && source ? dashboardFileHref(source.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
   };
 
   // 132.141 The premium kit: the header with Start new build as its one main action; the latest build in one hero card (its
@@ -637,7 +643,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
               {k(current.message)}
             </KitCallout>
           ) : null}
-          {/* 151 GitHub had no Mac for the iPhone app: on our side, said without technical words; tried again only when the owner chooses. */}
+          {/* 151 GitHub had no Mac for the iPhone app: on our side, said without technical words; 314 it builds again by itself. */}
           {failed && noMacRunner(current) ? (
             <KitCallout tone="warn" icon="schedule" data-no-mac="">
               {k(failureReason(current))}

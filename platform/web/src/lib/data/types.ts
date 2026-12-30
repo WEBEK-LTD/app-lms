@@ -198,12 +198,16 @@ export interface BuildRelease {
   appReview?: AppReviewState | null;
   /** 138 The release of Yallapp's own app code it was made with (lib/builds/app-release.ts); missing: before 138. */
   appRelease?: number;
-  /** 138 Queued because Yallapp's own app changed, not by the owner. */
-  cause?: "app_release";
+  /** 138 Queued because Yallapp's own app changed, or 314 because GitHub had no Mac for the iPhone app of the build before; not by the owner. */
+  cause?: "app_release" | "no_mac";
   /** 138 The Yallapp release a rebuild of this one was last tried for, and when (it didn't queue). */
   appReleaseTried?: { release: number; at: string } | null;
   /** 142 Only this platform's app, when the owner started it alone (Builds › Android only / iPhone only); missing: both. */
   only?: BuildPlatform;
+  /** 314 GitHub had no Mac for this iPhone app: how many times, since when, and when it last went back to the queue (lib/builds/mac-wait.ts). */
+  macWait?: { times: number; since: string; last: string } | null;
+  /** 314 When queueing this build's iPhone app again was last refused. */
+  macWaitTried?: string | null;
   /** 202 When the daily job removed its folder from the files host (its `artifacts` are then empty: lib/builds/retention.ts); missing: its files are as reported. */
   filesRemovedAt?: string | null;
 }
@@ -1152,7 +1156,7 @@ export type BuildHead = Pick<Build, "id" | "appId" | "number" | "versionName" | 
  * 87.2 docs/api/pipeline.yaml FailureCode. 151 The iPhone app's: a bundle ID
  * another Apple account has, the account's distribution certificates all
  * used, no app in App Store Connect yet, and `ios_no_mac_runner`: GitHub had
- * no Mac for the iOS job on any of the run's tries (our side, not the app's).
+ * no Mac for the iOS job (our side, not the app's; 314 asked for again by itself).
  */
 export const FAILURE_CODES = [
   "icon",

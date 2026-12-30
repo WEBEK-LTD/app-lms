@@ -22,8 +22,8 @@ jobs:
     name: Take queued builds
     runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     if: vars.PLATFORM_API_URL != ''
-    # Two runs never take the same build. 314 Only this job, not the whole run: a run that waits for
-    # a Mac doesn't hold the other apps' builds.
+    # Two runs never take the same build. 314 Only this job, not the whole run: a run whose iPhone
+    # app waits for a Mac doesn't hold the other apps' builds.
     concurrency:
       group: build-apps-queue
       cancel-in-progress: false
@@ -135,14 +135,15 @@ jobs:
     needs: queue
     # 142 No Mac for a build without the iOS app: the report says why.
     if: needs.queue.outputs.ios != '[]' && needs.queue.outputs.ios != ''
-    runs-on: xcode-27
+    # 314 xcode-27, or macos-26 when GitHub had no xcode-27 for it the time before (lib/builds/mac-wait.ts).
+    runs-on: ${{ matrix.build.mac }}
     timeout-minutes: 90
     strategy:
       fail-fast: false
       max-parallel: 2
       matrix:
         build: ${{ fromJSON(needs.queue.outputs.ios) }}
-    env: &ios_env
+    env:
       AUTO_PUBLISH: ${{ matrix.build.auto_publish }}
       # 89.2 Apple's phased release, when the owner asked.
       IOS_PHASED: ${{ matrix.build.ios_phased }}
@@ -159,7 +160,7 @@ jobs:
       FASTLANE_XCODEBUILD_SETTINGS_RETRIES: '4'
       LC_ALL: en_US.UTF-8
       LANG: en_US.UTF-8
-    steps: &ios_steps
+    steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           # 87.3 A rebuild of an earlier build checks out the code it was made from.
@@ -184,14 +185,14 @@ jobs:
         run: python3 build/scripts/app_code.py env "$CUSTOM_APP" >> "$GITHUB_OUTPUT"
       # From April 2027 Apple takes only uploads built with the iOS 27 SDK
       # (ITMS-90725): use the newest released Xcode on the runner, 27 on GitHub's
-      # xcode-27; until then 26 is taken too (314, macos-26 when there is no xcode-27).
+      # xcode-27; until then 26 is taken too (314 macos-26 has no newer one).
       - if: steps.check.outputs.ios == 'yes'
         name: Use the newest Xcode
         run: |
           # The newest released Xcode on the runner (a beta or release candidate
           # never counts), and never older than Apple takes.
           least=27
-          [ "$(date -u +%Y%m%d)" -lt 20270401 ] && least=26
+          if [ "$(date -u +%Y%m%d)" -lt 20270401 ]; then least=26; fi
           xcode=$(ls -d /Applications/Xcode_[0-9]*.app 2>/dev/null | grep -Eiv 'beta|release_candidate' | sort -V | tail -n 1)
           major=$(basename "$xcode" .app | sed -E 's/^Xcode_([0-9]+).*/\1/')
           if [ -z "$xcode" ] || [ "${major:-0}" -lt "$least" ]; then
@@ -240,205 +241,14 @@ jobs:
           if-no-files-found: ignore
           retention-days: 3
 
-  # 314 GitHub cancels an iOS job no Mac took within 15 minutes. The run asks again by itself, eight
-  # times in all, the two kinds of Mac in turn (scripts/no_mac.py), and only for the builds no Mac
-  # took: a job that ran keeps its result. The same env and steps as the first try.
-  no_mac_1:
-    name: No Mac on try 1
-    needs: [queue, ios]
-    if: always() && needs.ios.result != 'success' && needs.ios.result != 'skipped'
-    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
-    permissions: &no_mac_permissions
-      contents: read
-      actions: read
-    outputs: &no_mac_outputs
-      ios: ${{ steps.left.outputs.ios }}
-      mac: ${{ steps.left.outputs.mac }}
-    env:
-      TRY: 1
-    steps: &no_mac_steps
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          sparse-checkout: build/scripts
-      - id: left
-        name: Which builds still wait
-        env:
-          BUILDS: ${{ needs.queue.outputs.ios }}
-          BUILD_PIPELINE_TOKEN: ${{ secrets.BUILD_PIPELINE_TOKEN }}
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python3 build/scripts/no_mac.py >> "$GITHUB_OUTPUT"
-
-  ios_2:
-    name: iOS ${{ matrix.build.id }} (try 2)
-    needs: [queue, no_mac_1]
-    if: always() && needs.no_mac_1.result == 'success' && needs.no_mac_1.outputs.ios != '[]'
-    runs-on: ${{ needs.no_mac_1.outputs.mac }}
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        build: ${{ fromJSON(needs.no_mac_1.outputs.ios) }}
-    env: *ios_env
-    steps: *ios_steps
-
-  no_mac_2:
-    name: No Mac on try 2
-    needs: [queue, ios_2]
-    if: always() && needs.ios_2.result != 'success' && needs.ios_2.result != 'skipped'
-    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
-    permissions: *no_mac_permissions
-    outputs: *no_mac_outputs
-    env:
-      TRY: 2
-    steps: *no_mac_steps
-
-  ios_3:
-    name: iOS ${{ matrix.build.id }} (try 3)
-    needs: [queue, no_mac_2]
-    if: always() && needs.no_mac_2.result == 'success' && needs.no_mac_2.outputs.ios != '[]'
-    runs-on: ${{ needs.no_mac_2.outputs.mac }}
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        build: ${{ fromJSON(needs.no_mac_2.outputs.ios) }}
-    env: *ios_env
-    steps: *ios_steps
-
-  no_mac_3:
-    name: No Mac on try 3
-    needs: [queue, ios_3]
-    if: always() && needs.ios_3.result != 'success' && needs.ios_3.result != 'skipped'
-    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
-    permissions: *no_mac_permissions
-    outputs: *no_mac_outputs
-    env:
-      TRY: 3
-    steps: *no_mac_steps
-
-  ios_4:
-    name: iOS ${{ matrix.build.id }} (try 4)
-    needs: [queue, no_mac_3]
-    if: always() && needs.no_mac_3.result == 'success' && needs.no_mac_3.outputs.ios != '[]'
-    runs-on: ${{ needs.no_mac_3.outputs.mac }}
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        build: ${{ fromJSON(needs.no_mac_3.outputs.ios) }}
-    env: *ios_env
-    steps: *ios_steps
-
-  no_mac_4:
-    name: No Mac on try 4
-    needs: [queue, ios_4]
-    if: always() && needs.ios_4.result != 'success' && needs.ios_4.result != 'skipped'
-    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
-    permissions: *no_mac_permissions
-    outputs: *no_mac_outputs
-    env:
-      TRY: 4
-    steps: *no_mac_steps
-
-  ios_5:
-    name: iOS ${{ matrix.build.id }} (try 5)
-    needs: [queue, no_mac_4]
-    if: always() && needs.no_mac_4.result == 'success' && needs.no_mac_4.outputs.ios != '[]'
-    runs-on: ${{ needs.no_mac_4.outputs.mac }}
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        build: ${{ fromJSON(needs.no_mac_4.outputs.ios) }}
-    env: *ios_env
-    steps: *ios_steps
-
-  no_mac_5:
-    name: No Mac on try 5
-    needs: [queue, ios_5]
-    if: always() && needs.ios_5.result != 'success' && needs.ios_5.result != 'skipped'
-    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
-    permissions: *no_mac_permissions
-    outputs: *no_mac_outputs
-    env:
-      TRY: 5
-    steps: *no_mac_steps
-
-  ios_6:
-    name: iOS ${{ matrix.build.id }} (try 6)
-    needs: [queue, no_mac_5]
-    if: always() && needs.no_mac_5.result == 'success' && needs.no_mac_5.outputs.ios != '[]'
-    runs-on: ${{ needs.no_mac_5.outputs.mac }}
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        build: ${{ fromJSON(needs.no_mac_5.outputs.ios) }}
-    env: *ios_env
-    steps: *ios_steps
-
-  no_mac_6:
-    name: No Mac on try 6
-    needs: [queue, ios_6]
-    if: always() && needs.ios_6.result != 'success' && needs.ios_6.result != 'skipped'
-    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
-    permissions: *no_mac_permissions
-    outputs: *no_mac_outputs
-    env:
-      TRY: 6
-    steps: *no_mac_steps
-
-  ios_7:
-    name: iOS ${{ matrix.build.id }} (try 7)
-    needs: [queue, no_mac_6]
-    if: always() && needs.no_mac_6.result == 'success' && needs.no_mac_6.outputs.ios != '[]'
-    runs-on: ${{ needs.no_mac_6.outputs.mac }}
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        build: ${{ fromJSON(needs.no_mac_6.outputs.ios) }}
-    env: *ios_env
-    steps: *ios_steps
-
-  no_mac_7:
-    name: No Mac on try 7
-    needs: [queue, ios_7]
-    if: always() && needs.ios_7.result != 'success' && needs.ios_7.result != 'skipped'
-    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
-    permissions: *no_mac_permissions
-    outputs: *no_mac_outputs
-    env:
-      TRY: 7
-    steps: *no_mac_steps
-
-  ios_8:
-    name: iOS ${{ matrix.build.id }} (try 8)
-    needs: [queue, no_mac_7]
-    if: always() && needs.no_mac_7.result == 'success' && needs.no_mac_7.outputs.ios != '[]'
-    runs-on: ${{ needs.no_mac_7.outputs.mac }}
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        build: ${{ fromJSON(needs.no_mac_7.outputs.ios) }}
-    env: *ios_env
-    steps: *ios_steps
-
   report:
     name: Report ${{ matrix.build.id }}
-    needs: [queue, android, ios, ios_2, ios_3, ios_4, ios_5, ios_6, ios_7, ios_8]
+    needs: [queue, android, ios]
     if: always() && needs.queue.outputs.builds != '[]' && needs.queue.outputs.builds != ''
     runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
-    # 151 Reads this run's jobs: an iOS app GitHub had no Mac for on any try (cancelled in the queue,
-    # before any step ran) can't report itself, so the report says why from here.
+    # 151 Reads this run's jobs: an iOS job GitHub had no Mac for (cancelled in the queue, before
+    # any step ran) can't report itself, so the report says why from here. 314 The platform then
+    # puts it back in the queue.
     permissions:
       contents: read
       actions: read

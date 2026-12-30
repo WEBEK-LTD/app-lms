@@ -3064,17 +3064,19 @@ app opens on the site's links (`<site>/a/page/<slug>`).
   151 The client's words never name GitHub, a Mac, a runner or the pipeline;
   the iPhone app's output is shown in the admin only (`BuildCause`, with the
   code and `adminFailureDetail`). An iOS job GitHub had no Mac for writes no
-  result: the report job reads the run's jobs and sends `ios_no_mac_runner`;
-  the status report raises the team's one alert for the build
-  (`lib/watch/watch.ts` `alertNoMac`). 314 Before that the run asks again by
-  itself: GitHub cancels a job no Mac took within 15 minutes, so
-  `build-apps.yml` has eight tries (`ios`, then `ios_2` to `ios_8`, the same
-  steps by a YAML anchor), and between two of them `scripts/no_mac.py` reads
-  the run's jobs and passes on only the builds no Mac took. The tries take
-  GitHub's two kinds of Mac in turn, `xcode-27` and `macos-26` (Xcode 26, which
-  Apple takes until the end of March 2027; from April only `xcode-27`), so the
-  apps' iPhone code has to compile with both until then. While it waits the
-  build says "Building" and is kept from closing as stopped.
+  result: the report job reads the run's jobs and sends `ios_no_mac_runner`.
+  314 Such an iPhone app is never given up (`lib/builds/mac-wait.ts`): a build
+  of the iPhone app alone goes back to the queue as it was (`release.macWait`:
+  how many times, since when), and `askPipelineAgain` starts the pipeline for
+  it on the next frequent job; a build of both apps ends with its Android app,
+  and the frequent job queues its iPhone app on its own (`cause: "no_mac"`).
+  Each time the pipeline asks for GitHub's other kind of Mac (`mac` in the
+  queue: `xcode-27`, `macos-26`), as GitHub runs out of them apart; macos-26
+  has Xcode 26, which Apple takes until the end of March 2027, so the app has
+  to compile with both until then. It holds nothing: the queue gives it last,
+  and a new build of the app takes its place (`blocksNext`, `madeRoom`). The
+  team's one alert (`lib/watch/watch.ts` `alertNoMac`) comes after half a day
+  of waiting, or when it can't be queued.
 - **Rebuild as it was** (87.3): the jobs report `source_commit`; a rebuild
   carries the earlier build's commit as `source_ref` (checked out instead of
   the workflow's commit), its config and listing, with a new version

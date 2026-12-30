@@ -622,6 +622,8 @@ export interface DataStore {
   listBuildFiles(which: { ids: readonly string[] } | { appIds: readonly string[]; variants: readonly BuildVariant[] }): Promise<BuildFiles[]>;
   /** 274.6 The newest builds of these apps in one read: up to `limit` for each app and variant, the newest first. */
   listNewestBuilds(appIds: readonly string[], limit: number): Promise<BuildHead[]>;
+  /** 314 The apps with a finished build since then whose iPhone app GitHub had no Mac for. */
+  listAppsWithoutMac(since: Date): Promise<string[]>;
   /** Oldest first (the pipeline's queue), or newest first with `newestFirst` (the admin's lists). */
   listBuilds(input: { status?: BuildStatus; limit: number; newestFirst?: boolean }): Promise<Build[]>;
   updateBuild(id: string, patch: BuildPatch, now: Date): Promise<void>;

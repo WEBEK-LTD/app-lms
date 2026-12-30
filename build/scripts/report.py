@@ -18,9 +18,8 @@ to read (its job didn't run).
 151 An iOS job GitHub had no Mac for (it waited in the queue, then GitHub
 cancelled it before any step ran: no runner, no steps) leaves no result
 either. Its own reason, `ios_no_mac_runner`, not a build failure: read from
-the run's jobs (GITHUB_TOKEN with `actions: read`). 314 The run asks for a Mac
-again by itself, up to eight times (no_mac.py): this is said once every try
-ended without one. After that the client starts the iPhone app again.
+the run's jobs (GITHUB_TOKEN with `actions: read`). 314 The platform
+puts the iPhone app back in the queue by itself until a Mac takes it.
 """
 import json
 import os
@@ -52,9 +51,9 @@ NOT_BUILT = {
 NO_IOS = "No iOS app in this build: add your App Store Connect key in App setup › Publishing, on a plan with the iOS app."
 
 # 151 GitHub had no Mac for the iOS job. The client's words never name GitHub, a Mac or a
-# runner: it's on our side (the platform explains it in the client's language, with iPhone only).
+# runner: it's on our side (the platform explains it in the client's language, and 314 queues it again).
 NO_MAC_CODE = "ios_no_mac_runner"
-NO_MAC = "The iPhone app wasn't built this time because of a temporary problem on our side, not in your app. Our team has been told. Try again later with iPhone only."
+NO_MAC = "The iPhone app wasn't built this time because of a temporary problem on our side, not in your app. We build it again by ourselves until it's done, so there's nothing you need to do."
 
 
 def read(results, platform, build_id):
@@ -75,17 +74,12 @@ def no_runner(job):
     return job.get("status") == "completed" and job.get("conclusion") in ("cancelled", "failure", "timed_out") and not job.get("runner_name") and not job.get("steps")
 
 
-def ios_tries(build_id, jobs):
-    """314 This build's iOS jobs in the order GitHub ran them: the first, then "(try 2)" and so on."""
-    name = f"iOS {build_id}"
-    mine = [job for job in jobs or [] if job.get("name") == name or str(job.get("name")).startswith(f"{name} (try ")]
-    return sorted(mine, key=lambda job: job.get("created_at") or "")
-
-
 def no_mac(build_id, jobs):
-    """151 The iOS jobs of this build when GitHub had no Mac for any of them: None otherwise or when the run's jobs can't be read."""
-    tries = ios_tries(build_id, jobs)
-    return tries if tries and all(no_runner(job) for job in tries) else None
+    """151 The iOS job of this build, when GitHub had no Mac for it: None otherwise or when the run's jobs can't be read."""
+    for job in jobs or []:
+        if job.get("name") == f"iOS {build_id}":
+            return job if no_runner(job) else None
+    return None
 
 
 def waited_minutes(job):
@@ -97,15 +91,14 @@ def waited_minutes(job):
     return max(0, round((end - start).total_seconds() / 60))
 
 
-def no_mac_result(tries):
-    """151 The iOS result of jobs GitHub had no Mac for: its own reason, the technical detail for our team (Admin) only."""
-    labels = " or ".join(dict.fromkeys(label for job in tries for label in job.get("labels") or [])) or "macOS"
-    waits = [waited_minutes(job) for job in tries]
-    waited = f" after {sum(waits)} minutes in the queue" if None not in waits else ""
-    asked = f"asked {len(tries)} times, " if len(tries) > 1 else ""
+def no_mac_result(job):
+    """151 The iOS result of a job GitHub had no Mac for: its own reason, the technical detail for our team (Admin) only."""
+    labels = ", ".join(job.get("labels") or []) or "macOS"
+    minutes = waited_minutes(job)
+    waited = f" after {minutes} minutes in the queue" if minutes is not None else ""
     detail = (
-        f"GitHub had no {labels} runner for the iOS job: {asked}it was {tries[-1].get('conclusion')}{waited} before any step ran "
-        f"(no runner assigned). Nothing is wrong with the app: the client starts it again with iPhone only."
+        f"GitHub had no {labels} runner for the iOS job: it was {job.get('conclusion')}{waited} before any step ran "
+        f"(no runner assigned). Nothing is wrong with the app: the platform queues it again by itself until a Mac takes it."
     )
     return {"stages": {"ios": "failed"}, "artifacts": [], "message": NO_MAC, "failure": {"code": NO_MAC_CODE, "stage": "ios", "log": detail}}
 
@@ -145,8 +138,8 @@ def results_for(results, build_id, only="", ios_built=True, jobs=None):
     else:
         ios = read(results, "ios", build_id)
         if ios is None:
-            tries = no_mac(build_id, jobs() if jobs else None)
-            ios = no_mac_result(tries) if tries else FAILED["ios"]
+            job = no_mac(build_id, jobs() if jobs else None)
+            ios = no_mac_result(job) if job else FAILED["ios"]
     return android, ios
 
 
@@ -162,7 +155,7 @@ def summarize(android, ios, only=""):
         if ios_failed:
             messages.append(ios.get("message") or IOS_FAILED)
     elif ios_failed and is_no_mac(ios):
-        # 151 Only the Android app's words: the platform says why the iPhone app wasn't built, with iPhone only.
+        # 151 Only the Android app's words: the platform says why the iPhone app wasn't built, and 314 queues it on its own.
         messages = [android.get("message")]
     elif ios_failed:
         messages = [

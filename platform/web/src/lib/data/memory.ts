@@ -1015,6 +1015,11 @@ export class MemoryStore implements DataStore {
       .map((b) => clone({ id: b.id, appId: b.appId, variant: b.variant ?? "app", number: b.number, versionName: b.versionName, versionCode: b.versionCode, status: b.status, release: b.release ?? null, createdAt: b.createdAt, updatedAt: b.updatedAt, finishedAt: b.finishedAt }));
   }
 
+  async listAppsWithoutMac(since: Date): Promise<string[]> {
+    const builds = [...this.builds.values()].filter((b) => (b.status === "ready" || b.status === "failed") && b.failure?.code === "ios_no_mac_runner" && b.createdAt >= since);
+    return [...new Set(builds.map((b) => b.appId))];
+  }
+
   async listBuilds(input: { status?: BuildStatus; limit: number; newestFirst?: boolean }): Promise<Build[]> {
     return [...this.builds.values()]
       .filter((b) => !input.status || b.status === input.status)
