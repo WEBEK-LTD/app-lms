@@ -412,7 +412,7 @@ describe("317.13 everyone with a plan gets theirs", () => {
     await give(s);
     await setContractNeeded(s.deps(), s.client.id, false, "a");
     const choice = async () => (await s.store.getClientById(s.client.id))!.contractChoice ?? null;
-    const last = async () => (await s.store.listPlanPayments({ clientId: s.client.id, limit: 10 })).sort((a, b) => b.paidAt!.getTime() - a.paidAt!.getTime())[0];
+    const last = async () => (await s.store.listPlanPayments({ clientId: s.client.id, limit: 10 })).sort((a, b) => b.paidAt!.getTime() - a.paidAt!.getTime())[0]!;
     expect(await neededOncePaid(s.store, s.client.id, { id: newId(), amountCents: 0 }, s.deps().now)).toBe(false);
     expect(await choice()).toBe("not_needed");
     s.at(DAY);
