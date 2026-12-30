@@ -6,7 +6,7 @@ import { getDashT, type DashKey } from "@/i18n/dashboard";
 import { MemoryStore } from "@/lib/data/memory";
 import { DEMO_TYPES, demoKind, STUDIO_DEMO_TYPES } from "@/lib/demo/constants";
 import { DEMO_BRANDS } from "@/lib/demo/content";
-import { demoFacts, demoItems, lookColour, slugOf, startLooks, studioDemoTemplate } from "@/lib/demo/picker";
+import { demoFacts, lookColour, slugOf, startLooks, studioDemoTemplate } from "@/lib/demo/picker";
 import { makeFromDemo, startedFromDemo, startedFromName } from "@/lib/demo/start";
 import {
   isDemoItself,
