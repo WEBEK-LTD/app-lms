@@ -1,7 +1,7 @@
 import type { IconName } from "@/components/icon-names";
 import type { DashKey, DashT } from "@/i18n/dashboard";
 import type { MarketDiscount, MarketPlanPeriod, MarketPlanPrice, MarketTemplate } from "../data/types";
-import { hasFeature, lowestPlanWith, STUDIO_PLAN_CHOICES, type Plan, type PlanFeature, type PlanInfo } from "../plans";
+import { hasFeature, lowestPlanWith, plansForNeeds, STUDIO_PLAN_CHOICES, type Plan, type PlanFeature, type PlanInfo } from "../plans";
 import { bestAutomatic } from "./discounts";
 import { formatUsd, ltr, offeredPlans, perMonthCents, type PriceTag } from "./plans";
 
@@ -97,5 +97,5 @@ function kindFeatures(kinds: readonly string[]): PlanFeature[] {
  */
 export function publishingPlan(plans: Record<Plan, PlanInfo>, template: Pick<MarketTemplate, "kinds">, pages: number): PlanInfo | null {
   const needs = kindFeatures(template.kinds);
-  return lowestPlanWith(plans, (plan) => pages <= (plan.limits.studioPages ?? Infinity) && needs.every((feature) => hasFeature(plan, feature)), null, "studio");
+  return lowestPlanWith(plans, (plan) => pages <= (plan.limits.studioPages ?? Infinity) && plansForNeeds([plan], needs).length > 0 && needs.every((feature) => hasFeature(plan, feature)), null, "studio");
 }

@@ -110,7 +110,7 @@ export const MONO_FONT = "JetBrains Mono";
 
 // ——— Each kind's photos, words, links and live card ———
 
-export type Pack = "Ac" | "In" | "St" | "Re" | "Bo" | "Cl" | "Fi" | "Se" | "Es" | "Ne" | "Ev" | "Ch" | "De" | "Fo" | "Ma" | "Ri" | "Ta" | "Sc" | "Tr" | "Cs" | "Ge";
+export type Pack = "Ac" | "In" | "St" | "Re" | "Bo" | "Cl" | "Fi" | "Se" | "Es" | "Ne" | "Ev" | "Ch" | "De" | "Fo" | "Ma" | "Ri" | "Ta" | "Sc" | "Tr" | "Cs" | "Rc" | "Ge";
 export type Field = "Kicker" | "Headline" | "Line" | "Cta" | "S1" | "S2" | "S3" | "S4" | "List" | "Ticker";
 type Live = "learning" | "school" | "food_order" | "market_order" | "shipment" | "ride" | "recent";
 
@@ -156,6 +156,8 @@ const PACKS: Record<Pack, KindPack> = {
   Tr: { pack: "Tr", photos: ["/demo-screens/safra-caldera.jpg", "/travel-photos/oia.jpg", "/travel-photos/beach.jpg", "/travel-photos/suite.jpg", "/travel-photos/skyline.jpg"], more: ["/travel-photos/room.jpg", "/travel-photos/city.jpg"], main: ["stays", "explore"], opens: ["stays", "flights", "trips", "saved"], icons: ["bed", "flight", "luggage", "bookmark"] },
   // 260 B A car showroom: its cars on the platform's CC0 photos (public/showroom-photos), the cars, the cars for rent, selling your car and the saved cars.
   Cs: { pack: "Cs", photos: ["/showroom-photos/porsche-rain.jpg", "/showroom-photos/mercedes-silhouette.jpg", "/showroom-photos/audi-allroad.jpg", "/showroom-photos/defender.jpg", "/showroom-photos/bmw-m4.jpg"], more: ["/showroom-photos/camaro.jpg", "/showroom-photos/porsche-964.jpg", "/showroom-photos/showroom-hall.jpg"], main: ["showroom_cars"], opens: ["showroom_cars", "showroom_rent", "showroom_sell", "showroom_saved"], icons: ["directions_car", "key", "sell", "favorite"] },
+  // 310 A real estate company: its projects on the pictures made for Yallapp (public/realty-photos), the projects, the search, the homes kept and the person's own.
+  Rc: { pack: "Rc", photos: ["/realty-photos/tower.jpg", "/realty-photos/compound.jpg", "/realty-photos/living.jpg", "/realty-photos/villa.jpg", "/realty-photos/balcony.jpg"], more: ["/realty-photos/villa-front.jpg", "/realty-photos/kitchen.jpg", "/realty-photos/bedroom.jpg"], main: ["realty_home"], opens: ["realty_home", "realty_search", "realty_saved", "my_realty"], icons: ["apartment", "search", "favorite", "key"] },
   Ge: { pack: "Ge", photos: ["/travel-photos/city.jpg", `${S}/multi-vendor/zad-cafe.jpg`, "/travel-photos/skyline.jpg", "/travel-photos/beach.jpg", "/travel-photos/oia.jpg"], main: [], opens: [null, null, null, null], icons: ["info", "category", "photo_library", "call"] },
 };
 
@@ -220,6 +222,8 @@ export function packOf(kind: ProjectKind | null): KindPack {
       return PACKS.Tr;
     case "car_showroom":
       return PACKS.Cs;
+    case "realty":
+      return PACKS.Rc;
     default:
       return PACKS.Ge;
   }

@@ -1,4 +1,4 @@
-import { KINDS } from "../app/kinds";
+import { PUBLIC_KINDS } from "../app/kinds";
 import { LOCALES } from "../i18n/locales";
 
 /**
@@ -48,13 +48,13 @@ export function isPhraseLang(value: unknown): value is PhraseLang {
 }
 
 /** Kinds of business: every kind of app (lib/app/kinds.ts), and a university (a school in university mode). */
-export const KIND_INTENTS = [...KINDS.map((k) => `kind.${k.id}`), "kind.university"] as const;
+export const KIND_INTENTS = [...PUBLIC_KINDS.map((k) => `kind.${k.id}`), "kind.university"] as const;
 
 /** What a kind intent makes: the kind, and for a university the school's university template. */
 export function kindOfIntent(intent: string): { kind: string; template: string | null } | null {
   if (intent === "kind.university") return { kind: "school", template: "university" };
   const id = intent.startsWith("kind.") ? intent.slice(5) : "";
-  return KINDS.some((k) => k.id === id) ? { kind: id, template: null } : null;
+  return PUBLIC_KINDS.some((k) => k.id === id) ? { kind: id, template: null } : null;
 }
 
 /** The features the bot can turn on or tell about (the plan decides: lib/bot/features.ts). */
@@ -123,7 +123,7 @@ export function isIntent(value: unknown): value is string {
 
 /** The intent in plain English, for the admin. */
 export function intentLabel(intent: string): string {
-  const kind = KINDS.find((k) => `kind.${k.id}` === intent);
+  const kind = PUBLIC_KINDS.find((k) => `kind.${k.id}` === intent);
   if (kind) return `Business: ${kind.name}`;
   if (intent === "kind.university") return "Business: University";
   if (intent.startsWith("feature.")) return `Feature: ${FEATURE_LABEL[intent.slice(8) as BotFeature] ?? intent.slice(8)}`;

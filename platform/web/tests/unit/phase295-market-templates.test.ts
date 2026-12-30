@@ -177,7 +177,7 @@ describe("295.7 the templates of their own", () => {
   });
 
   it("say what they are: the demo itself (Majd), or a template by its own name", () => {
-    expect(own.filter(isDemoItself).map((t) => t.id)).toEqual(["showroom_majd"]);
+    expect(own.filter(isDemoItself).map((t) => t.id)).toEqual(["showroom_majd", "realty_nasma"]);
     expect(houseTexts(template("showroom_majd"))!.en!.short).toBe("The Majd Motors demo itself: the whole design, free.");
     expect(houseTexts(template("showroom_raya"))!.en).toMatchObject({ title: "Raya Auto · The bold day", short: "The Raya Auto template: the whole design, free." });
     expect(houseTexts(template("showroom_raya"))!.en!.description).toContain("what a new project from this template starts with");
@@ -192,7 +192,7 @@ describe("295.7 the templates of their own", () => {
   });
 
   it("show under their kind: the showroom's under Car showroom, Maarad under Store", () => {
-    for (const t of own) expect(houseKinds(t), t.id).toEqual([t.id === "clothes_maarad" || OPEN_LOOKS.includes(t.id) ? "store" : "car_showroom"]);
+    for (const t of own) expect(houseKinds(t), t.id).toEqual([t.id === "clothes_maarad" || OPEN_LOOKS.includes(t.id) ? "store" : t.demo]);
   });
 });
 
@@ -246,7 +246,7 @@ describe("295.7 on the market", () => {
     }
   });
 
-  it("no page of any of the 67 writes an icon's name: each is drawn with the site's icon font, a courier's on its way too", () => {
+  it("no page of any of the 68 writes an icon's name: each is drawn with the site's icon font, a courier's on its way too", () => {
     const words = { price: "Price", addPicture: "Add a picture", addVideo: "Add a video", send: "Send", search: "Search", days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds", copy: "Copy" };
     const pickable = { items: {}, categories: {}, samples: sampleEntries(NOW) };
     const icons = new Set<string>(ICON_NAMES);

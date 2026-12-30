@@ -75,6 +75,8 @@ export const SCREENS: Record<AppType, readonly ScreenPlan[]> = {
   school: [HOME],
   travel: [HOME, list("/stays")],
   community: [HOME, list("/community")],
+  // 310 Home, the search and a home of the first ones found.
+  realty: [HOME, list("/find-home"), item("/realty/search", "/realty/home/{id}")],
   // 260 Home, the cars and a car (the showroom's first car for sale or rent).
   car_showroom: [HOME, list("/cars"), item("/showroom/vehicles", "/showroom/car/{id}")],
 };

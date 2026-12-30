@@ -92,6 +92,9 @@ enum NotificationType {
   /// changed.
   showroomUpdate,
 
+  /// 310 A real estate company's: a visit, a contract or an instalment.
+  realtyUpdate,
+
   /// 289.16 A group the customer joined completed (their order to pay),
   /// didn't complete, or its order was cancelled.
   groupUpdate,
@@ -130,6 +133,8 @@ class InboxNotification {
     this.testDriveId,
     this.sellRequestId,
     this.inquiryId,
+    this.viewingId,
+    this.contractId,
     this.groupId,
     this.groupEvent,
   });
@@ -166,6 +171,8 @@ class InboxNotification {
     testDriveId: optInt(json, 'test_drive_id'),
     sellRequestId: optInt(json, 'sell_request_id'),
     inquiryId: optInt(json, 'inquiry_id'),
+    viewingId: optInt(json, 'viewing_id'),
+    contractId: optInt(json, 'contract_id'),
     groupId: optInt(json, 'group_id'),
     groupEvent: optString(json, 'group_event'),
     createdAt: reqDate(json, 'created_at'),
@@ -236,6 +243,10 @@ class InboxNotification {
   final int? sellRequestId;
   final int? inquiryId;
 
+  /// 310 For a real estate company's update: the visit or the contract.
+  final int? viewingId;
+  final int? contractId;
+
   /// 289.16 For a group update: the group, and what happened (`ordered`
   /// when there is an order to pay).
   final int? groupId;
@@ -265,6 +276,8 @@ class InboxNotification {
     'test_drive_id': ?testDriveId,
     'sell_request_id': ?sellRequestId,
     'inquiry_id': ?inquiryId,
+    'viewing_id': ?viewingId,
+    'contract_id': ?contractId,
     'group_id': ?groupId,
     'group_event': ?groupEvent,
   };

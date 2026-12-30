@@ -5,6 +5,7 @@ import type { App, Asset } from "../data/types";
 import { extensionOf } from "../media/files";
 import type { MediaStorage } from "../media/storage";
 import { storageKeyOf } from "../media/signing";
+import type { RealtyStore } from "../realty/store";
 import { isSecretField } from "../admin/audit";
 import { APP_TABLES } from "./app-tables";
 import { freshAutoScreenshots } from "../app/auto-screenshots";
@@ -32,6 +33,8 @@ export interface CopyDeps {
   copyBlob: ((key: string) => Promise<string | null>) | null;
   /** The Media library's storage; null when media isn't set up (the files aren't copied then). */
   media: MediaStorage | null;
+  /** 310 The real estate company's own store; left out, its content isn't copied. */
+  realty?: RealtyStore;
 }
 
 export interface CopyTarget {
@@ -693,6 +696,41 @@ export const COPIERS: { tables: string[]; copy: Copier }[] = [
         const made = await store.createShowroomVehicle(u(ctx, { ...omit(v, "id", "createdAt", "updatedAt"), appId: ctx.to.id }), now);
         mapOf(ctx, "showroom_vehicles").set(v.id, made.id);
         count(ctx, "showroom_vehicles");
+      }
+    },
+  },
+  {
+    // 310 A real estate company's settings, projects and units, all free again (never its clients, nor who follows them up).
+    tables: ["realty_settings", "realty_projects", "realty_buildings", "realty_models", "realty_units"],
+    copy: async (ctx) => {
+      const { now } = ctx;
+      const realty = ctx.deps.realty;
+      if (!realty || ctx.from.appType !== "realty") return;
+      const [from, to] = [ctx.from.id, ctx.to.id];
+      const settings = await realty.getSettings(from);
+      if (settings) {
+        await realty.saveSettings(to, u(ctx, { ...settings, leads: { ...settings.leads, agents: [] } }), now);
+        count(ctx, "realty_settings");
+      }
+      const free = <T extends { status: string; leadId: number | null }>(unit: T) => ({ ...unit, leadId: null, status: unit.status === "held" ? ("held" as const) : ("available" as const) });
+      for (const p of await realty.listProjects(from)) {
+        const made = await realty.createProject(u(ctx, { ...omit(p, "id", "createdAt", "updatedAt"), appId: to }), now);
+        count(ctx, "realty_projects");
+        for (const m of await realty.listModels(from, p.id)) {
+          mapOf(ctx, "realty_models").set(m.id, (await realty.createModel(u(ctx, { ...omit(m, "id"), appId: to, projectId: made.id }))).id);
+          count(ctx, "realty_models");
+        }
+        const buildings = await realty.listBuildings(from, p.id);
+        const units = (await realty.listUnits({ appId: from, projectId: p.id })).map(({ buildingId, ...unit }) => {
+          const at = buildings.findIndex((b) => b.id === buildingId);
+          return u(ctx, { ...free(omit(unit, "id", "appId", "projectId", "createdAt", "updatedAt")), modelId: idIn(ctx, "realty_models", unit.modelId), building: at < 0 ? null : at });
+        });
+        await realty.replaceUnits(to, made.id, buildings.map((b) => omit(b, "id", "appId", "projectId")), units, now);
+        count(ctx, "realty_buildings", buildings.length);
+        count(ctx, "realty_units", units.length);
+      }
+      for (const unit of await realty.listUnits({ appId: from, projectId: null })) {
+        if (await realty.createUnit(u(ctx, { ...free(omit(unit, "id", "createdAt", "updatedAt")), appId: to, modelId: null, buildingId: null }), now)) count(ctx, "realty_units");
       }
     },
   },

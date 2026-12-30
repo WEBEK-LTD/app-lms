@@ -21,7 +21,7 @@ import type { Action, BlockType, ItemSource, LayoutBlock, LayoutTab, ScreenName 
 export const APP_VERTICALS = ["restaurant", "clinic", "fitness", "charity", "services", "instructors", "taxi", "marketplace"] as const satisfies readonly AppVertical[];
 
 /** Content the client manages in the dashboard, served by the hosted API (a connector kind). */
-export type OwnContentKind = Extract<ConnectorConfig["kind"], "catalog" | "courses" | "bookings" | "listings" | "articles" | "events" | "campaigns" | "deliveries" | "restaurants" | "rides" | "school" | "travel" | "community" | "showroom">;
+export type OwnContentKind = Extract<ConnectorConfig["kind"], "catalog" | "courses" | "bookings" | "listings" | "articles" | "events" | "campaigns" | "deliveries" | "restaurants" | "rides" | "school" | "travel" | "community" | "showroom" | "realty">;
 
 /** The Website step's choices: where the app's content comes from. */
 export type WebsiteChoice = "wordpress" | "custom_api" | "setup_requested" | "shopify" | "catalog" | "platform";
@@ -119,6 +119,8 @@ export interface KindInfo {
   icon: IconName;
   /** The picker's icon tile (Tailwind classes). */
   tile: string;
+  /** 310 Still being built: never named on the public pages, in the bot or in the prices, whatever its switch says. */
+  building?: true;
   /** The marketing site: /solutions/<slug>, and the icon on its cards and on /demo. */
   marketing: { slug: string; icon: IconName };
   /** Store categories, when they differ from the engine's. */
@@ -1074,6 +1076,71 @@ export const ENGINES: Record<AppType, EngineInfo> = {
     // 278 Its demo (Majd Motors), on /demo/studio only.
     demo: { slug: "car-showroom" },
   },
+  // 310 Real estate company: a brokerage office's projects, units and properties with its own CRM, set in the dashboard, on the hosted API only. Apart from `real_estate` (a list of properties). Admin › Switches app_type:realty is off until the team turns it on.
+  realty: {
+    id: "realty",
+    name: "Real estate company",
+    icon: "location_city",
+    homePath: "/realty/home",
+    configCheck: { label: "Config has the real estate settings", fix: "Add `realty` to /config.", key: "realty", in: "root", type: "object" },
+    websites: ["catalog"],
+    sitePlaceholder: "https://your-company.com",
+    platformChoice: { title: "Another platform", text: "Your projects come from another platform." },
+    platformPhoneNote: null,
+    ownContent: {
+      kind: "realty",
+      choice: {
+        title: "Projects and clients managed in Yallapp",
+        text: "Add your projects, their units and prices, and the properties you sell or rent one by one. Everyone who asks becomes a client your team follows up here, from the first call to the sale.",
+      },
+      next: "After this step, set how new clients go to your team on the **Office settings** page, then add your first project on the **Projects** page. Customers sign in to the app with",
+      switchLabel: "No website: a real estate company in the dashboard",
+      adminLabel: "Real estate company: projects, units and clients in the dashboard",
+      nav: {
+        label: "Your company",
+        items: [
+          { href: "/dashboard/realty/clients", label: "Clients", icon: "groups" },
+          { href: "/dashboard/realty/visits", label: "Home visits", icon: "event_available" },
+          { href: "/dashboard/realty/contracts", label: "Contracts", icon: "assignment" },
+          { href: "/dashboard/realty/projects", label: "Projects", icon: "apartment" },
+          { href: "/dashboard/realty/properties", label: "Properties", icon: "home_work" },
+          { href: "/dashboard/realty/reports", label: "Reports", icon: "monitoring" },
+          { href: "/dashboard/realty/settings", label: "Office settings", icon: "tune" },
+        ],
+      },
+    },
+    pages: {
+      // 310 The company's projects (each opens its page), its screens (mobile/lib/modules/realty) and its tabs: the search, the homes kept and the person's own visits and contract.
+      source: "realty_projects",
+      read: null,
+      blocks: [],
+      screens: ["realty_home", "realty_search", "realty_saved", "my_realty", "messages", "account", "settings", "notifications"],
+      aliases: { courses: "realty_home", search: "realty_search", favorites: "realty_saved", orders: "my_realty" },
+      tabs: [tab("search", "Search", "search", "realty_search"), tab("saved", "Saved", "favorite", "realty_saved"), tab("mine", "My home", "key", "my_realty")],
+      home: [
+        {
+          id: "projects",
+          type: "items",
+          visibility: "everyone",
+          title: "Our projects",
+          source: "realty_projects",
+          layout: "list",
+          see_all: { type: "screen", screen: "realty_home" },
+          query: newest(10),
+        },
+      ],
+    },
+    categories: { play: "House & Home", appStore: "Lifestyle" },
+    words: {
+      items: "projects and properties",
+      storeDescription: "Describe your company: the projects and properties you sell and rent, and how people ask about one or book a visit in the app.",
+      ratingExample: "For example: a real estate company's projects and properties. No violence, gambling or dating. People can message the company. No ads.",
+      iphone: null,
+      cardPayments: null,
+    },
+    // 310.7 Nasma (lib/demo/realty.ts), shown once the kind is.
+    demo: { slug: "real-estate-company" },
+  },
 };
 
 /** What the app type picker offers, in its order. The first kind of each engine is its default (vertical null). */
@@ -1490,7 +1557,23 @@ export const KINDS: readonly KindInfo[] = [
     reviewNote:
       "People browse the showroom's cars for sale and for rent, ask about a car, book a test drive and offer their own car; a car for rent is booked for some days and paid on the showroom's payment page. The review account sees the sample cars and can rent one and cancel it. No account is needed to browse.",
   },
+  {
+    // 310 The real estate company engine's one kind.
+    id: "realty",
+    engine: "realty",
+    vertical: null,
+    name: "Real estate company",
+    description: "People explore your projects and properties and book a visit. Everyone who asks becomes a client your team follows up, to the sale.",
+    requires: "No website needed: you add your projects here in the dashboard",
+    icon: "location_city",
+    tile: "bg-tile-1 text-[#24476B]",
+    marketing: { slug: "real-estate-company", icon: "location_city" },
+    reviewNote: "People explore the company's projects and properties, work out their instalments and ask for a visit. No account is needed to browse.",
+  },
 ];
+
+/** 310 The kinds Yallapp says it makes: all but one still being built. */
+export const PUBLIC_KINDS: readonly KindInfo[] = KINDS.filter((kind) => !kind.building);
 
 /** Every engine id, in order. */
 export const APP_TYPES = Object.keys(ENGINES) as AppType[];
@@ -1589,6 +1672,8 @@ const MAIN_SCREENS: Readonly<Record<string, ScreenName>> = {
   community: "community_feed",
   // 260 The showroom's cars.
   car_showroom: "showroom_cars",
+  // 310 The company's projects and homes.
+  realty: "realty_home",
   rides: "ride",
   taxi: "ride",
   school: "school",

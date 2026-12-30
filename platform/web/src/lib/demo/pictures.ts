@@ -1101,6 +1101,10 @@ export const PICTURES = {
     to: "#0B0A09",
     shapes: [r(-80, 80, 260, 24, 0, "#161411", 0.9), r(-40, 79, 240, 1.5, 0.75, "#C8A96A", 0.7), c(40, 30, 30, "#F1ECE3", 0.06), ...car("#F1ECE3", "#161411", 40, 8, 1.05)],
   },
+
+  // 310.7 Nasma, the real estate company's demo: a rounded tower with its terraces, in its quiet green by day.
+  "icon-realty": { from: "#35504B", to: "#35504B", shapes: [r(32, 22, 36, 58, 12, "#F3F6F5"), ...[34, 44, 54, 64].map((y) => r(32, y, 36, 3, 0, "#35504B")), r(18, 78, 64, 4, 2, "#A9C4BC")] },
+  "banner-realty": { from: "#DCE8EE", to: "#DCE8EE", shapes: [r(-80, 80, 260, 24, 0, "#A9C4BC"), r(66, 14, 30, 68, 12, "#FFFFFF"), ...[26, 36, 46, 56, 66].map((y) => r(66, y, 30, 2, 0, "#35504B", 0.55)), r(104, 44, 24, 38, 9, "#F3F6F5"), ...[54, 64].map((y) => r(104, y, 24, 2, 0, "#35504B", 0.4))] },
 } satisfies Record<string, Art>;
 
 /** 126 A plane seen from above, nose to the top right. */

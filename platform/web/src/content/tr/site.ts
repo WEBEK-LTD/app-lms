@@ -72,6 +72,11 @@ export const TR_SITE: SiteContentTranslation = {
     title: "Galeriniz, her müşterinin telefonunda açık",
     intro: "Satılık sıfır ve ikinci el araçlar, uygulamada ödenen kiralık araçlar, test sürüşleri ve size teklif edilen araçlar; hepsi Yallapp Studio'dan yönetilir.",
   },
+  "solution-real-estate-company": {
+    eyebrow: "Gayrimenkul şirketi uygulamaları",
+    title: "Projeleriniz insanların elinde, her müşteri sözleşmeye kadar takipte",
+    intro: "Kat kat projeler, 360° fotoğraflarla evler, taksitler, ziyaretler ve sözleşmeler kendi uygulamanızda; satış ekibiniz için bir CRM ile, hepsi Yallapp Studio'da yönetilir.",
+  },
   "solution-delivery": {
     eyebrow: "Teslimat uygulamaları",
     title: "Teslimat şirketiniz, müşterilerinizin cebinde",

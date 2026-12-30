@@ -15225,4 +15225,371 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get flowerViewIndex => 'فهرس';
+
+  @override
+  String get realtyTabHome => 'استكشف';
+
+  @override
+  String get realtyTabMine => 'منزلي';
+
+  @override
+  String get realtyProjects => 'المشاريع';
+
+  @override
+  String get realtyProperties => 'العقارات';
+
+  @override
+  String realtyFrom(String price) {
+    return 'من $price';
+  }
+
+  @override
+  String get realtyAskPrice => 'اسأل عن السعر';
+
+  @override
+  String get realtyForSale => 'للبيع';
+
+  @override
+  String get realtyForRent => 'للإيجار';
+
+  @override
+  String get realtyReadyNow => 'جاهز للسكن';
+
+  @override
+  String realtyHandover(String date) {
+    return 'التسليم $date';
+  }
+
+  @override
+  String realtyArea(String area) {
+    return '$area م²';
+  }
+
+  @override
+  String realtyAreaFeet(String area) {
+    return '$area قدم²';
+  }
+
+  @override
+  String realtyFloor(String floor) {
+    return 'الطابق $floor';
+  }
+
+  @override
+  String get realtyGround => 'الطابق الأرضي';
+
+  @override
+  String realtyUnit(String code) {
+    return 'الوحدة $code';
+  }
+
+  @override
+  String get realtyAvailable => 'متاحة';
+
+  @override
+  String get realtyReserved => 'محجوزة';
+
+  @override
+  String get realtySold => 'مباعة';
+
+  @override
+  String get realtySeeProject => 'استكشف المشروع';
+
+  @override
+  String get realtyPickFloor => 'اضغط على أي طابق لترى وحداته';
+
+  @override
+  String get realtyModels => 'نماذج الوحدات';
+
+  @override
+  String get realtyFeatures => 'المميزات';
+
+  @override
+  String get realtyAbout => 'نبذة';
+
+  @override
+  String get realtyLocation => 'الموقع';
+
+  @override
+  String get realtyOpenMap => 'افتح الخريطة';
+
+  @override
+  String get realtyFloorPlan => 'المخطط';
+
+  @override
+  String get realtyTour => 'تجول بالداخل';
+
+  @override
+  String get realtyTourHint => 'اسحب لتنظر حولك';
+
+  @override
+  String get realtyVideo => 'شاهد الفيديو';
+
+  @override
+  String get realtyInstalments => 'احسب أقساطك';
+
+  @override
+  String get realtyDown => 'المقدم';
+
+  @override
+  String realtyOverYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'على $count سنة',
+      few: 'على $count سنوات',
+      two: 'على سنتين',
+      one: 'على سنة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get realtyEvery1 => 'كل شهر';
+
+  @override
+  String get realtyEvery3 => 'كل 3 أشهر';
+
+  @override
+  String get realtyEvery6 => 'كل 6 أشهر';
+
+  @override
+  String get realtyEvery12 => 'كل سنة';
+
+  @override
+  String get realtyPlanNote => 'مجموع المقدم والأقساط يساوي سعر الوحدة.';
+
+  @override
+  String get realtyBookVisit => 'احجز معاينة';
+
+  @override
+  String get realtyAsk => 'اسأل سؤالًا';
+
+  @override
+  String get realtyAskHint => 'ماذا تود أن تعرف؟';
+
+  @override
+  String get realtySend => 'أرسل';
+
+  @override
+  String get realtyAsked => 'تم الإرسال. سيتواصل معك المكتب.';
+
+  @override
+  String get realtyChooseDay => 'اختر اليوم';
+
+  @override
+  String get realtyChooseTime => 'اختر الوقت';
+
+  @override
+  String get realtyNote => 'هل تود إضافة شيء؟ (اختياري)';
+
+  @override
+  String get realtyVisitBooked => 'تم حجز المعاينة';
+
+  @override
+  String get realtyVisitBookedText => 'سيؤكدها المكتب قريبًا.';
+
+  @override
+  String get realtyNoSlots => 'لا توجد مواعيد متاحة الآن. تواصل مع المكتب.';
+
+  @override
+  String get realtyCall => 'اتصل';
+
+  @override
+  String get realtySearchHint => 'مشروع أو منطقة أو رقم وحدة';
+
+  @override
+  String get realtyAny => 'الكل';
+
+  @override
+  String get realtyBudget => 'الميزانية';
+
+  @override
+  String realtyUpTo(String price) {
+    return 'حتى $price';
+  }
+
+  @override
+  String get realtyKind => 'النوع';
+
+  @override
+  String get realtyBedroomsLabel => 'غرف النوم';
+
+  @override
+  String get realtyBathroomsLabel => 'الحمامات';
+
+  @override
+  String get realtyAreaLabel => 'المساحة';
+
+  @override
+  String get realtyPriceLabel => 'السعر';
+
+  @override
+  String get realtyFloorLabel => 'الطابق';
+
+  @override
+  String realtyAtLeast(int count) {
+    return '$count+';
+  }
+
+  @override
+  String realtyShowHomes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'اعرض $count وحدة',
+      few: 'اعرض $count وحدات',
+      two: 'اعرض وحدتين',
+      one: 'اعرض وحدة واحدة',
+      zero: 'لا توجد وحدات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyAvailableCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count وحدة متاحة',
+      few: '$count وحدات متاحة',
+      two: 'وحدتان متاحتان',
+      one: 'وحدة واحدة متاحة',
+      zero: 'لا توجد وحدات متاحة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyBedrooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count غرفة نوم',
+      few: '$count غرف نوم',
+      two: 'غرفتا نوم',
+      one: 'غرفة نوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get realtyClear => 'مسح';
+
+  @override
+  String get realtyFilters => 'تصفية';
+
+  @override
+  String get realtySortArea => 'الأكبر مساحة';
+
+  @override
+  String get realtyNothing => 'لا توجد نتائج';
+
+  @override
+  String get realtyNothingText => 'غيّر ما تبحث عنه أو اسأل المكتب.';
+
+  @override
+  String get realtySavedEmpty => 'لم تحفظ شيئًا بعد';
+
+  @override
+  String get realtySavedEmptyText =>
+      'اضغط على القلب في أي وحدة لتحفظها هنا وتقارن بينها.';
+
+  @override
+  String get realtyCompare => 'قارن';
+
+  @override
+  String get realtyCompareText => 'اختر وحدتين أو ثلاثًا للمقارنة.';
+
+  @override
+  String get realtySave => 'احفظ';
+
+  @override
+  String get realtyUnsave => 'أزل من المحفوظات';
+
+  @override
+  String get realtyVisits => 'معايناتي';
+
+  @override
+  String get realtyVisitRequested => 'في انتظار التأكيد';
+
+  @override
+  String get realtyVisitConfirmed => 'مؤكدة';
+
+  @override
+  String get realtyVisitDone => 'تمت المعاينة';
+
+  @override
+  String get realtyVisitMissed => 'لم تتم';
+
+  @override
+  String get realtyVisitCancelled => 'ملغاة';
+
+  @override
+  String get realtyCancelVisit => 'ألغِ المعاينة';
+
+  @override
+  String get realtyCancelVisitSure => 'هل تريد إلغاء هذه المعاينة؟';
+
+  @override
+  String realtyContract(String number) {
+    return 'العقد $number';
+  }
+
+  @override
+  String get realtyContractRead => 'اقرأ ووافق';
+
+  @override
+  String get realtyPaid => 'المدفوع';
+
+  @override
+  String get realtyLeft => 'المتبقي';
+
+  @override
+  String realtyNextPayment(String amount, String date) {
+    return 'القسط القادم: $amount، $date';
+  }
+
+  @override
+  String get realtyLate => 'متأخر';
+
+  @override
+  String get realtyPayments => 'الدفعات';
+
+  @override
+  String realtyInstalmentN(String n) {
+    return 'القسط $n';
+  }
+
+  @override
+  String get realtyTerms => 'البنود';
+
+  @override
+  String get realtyAgree => 'قرأت العقد وأوافق عليه.';
+
+  @override
+  String get realtyFullName => 'اسمك بالكامل';
+
+  @override
+  String get realtySign => 'أوافق وأوقّع';
+
+  @override
+  String realtySigned(String date, String name) {
+    return 'وقّعه $name، $date';
+  }
+
+  @override
+  String get realtySignedDone => 'تم التوقيع. مبارك عليك منزلك الجديد!';
+
+  @override
+  String get realtyMineEmpty => 'ستجد هنا معايناتك وعقدك';
+
+  @override
+  String get realtySignInText => 'سجّل الدخول لمتابعة معايناتك وعقدك وأقساطك.';
+
+  @override
+  String get realtyNoProjects => 'المشاريع الأولى في الطريق';
+
+  @override
+  String get realtyOffice => 'تواصل معنا';
 }

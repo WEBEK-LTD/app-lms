@@ -2783,6 +2783,12 @@ export const STUDIO_TEXTS_FR: Record<string, string> = {
   "$134 a night": "134 $ la nuit",
   "Safra Old Town House": "Safra Old Town House",
   "$96 a night": "96 $ la nuit",
+  "Find the home\nthat suits you": "Trouvez le logement\nqui vous convient",
+  "New projects, homes for sale and for rent, and a visit booked in a minute.": "De nouveaux projets, des logements à vendre et à louer, et une visite réservée en une minute.",
+  "See the projects": "Voir les projets",
+  "Projects and homes\nPay in instalments\nBook a visit": "Projets et logements\nPayez en plusieurs fois\nRéservez une visite",
+  "Choose a home": "Choisissez un logement",
+  "Get your key": "Recevez votre clé",
   // 313 The flower shop's looks C to F.
   "Ready to be sent": "Prêtes à partir",
   "Or start with what you want to say": "Ou commencez par ce que vous voulez dire",

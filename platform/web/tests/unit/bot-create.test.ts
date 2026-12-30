@@ -1,7 +1,9 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+import type { RealtyStore } from "@/lib/realty/store";
+import { MemoryRealtyStore } from "@/lib/realty/store/memory";
 import { en as appEn } from "@/lib/studio/app-words";
 import { kindById } from "@/lib/app/kinds";
 import { readAnswers, websiteAddress, type BotAnswers } from "@/lib/bot/answers";
@@ -20,6 +22,12 @@ import type { LayoutContent, LayoutPage, StudioNode, StudioPage } from "@/lib/pa
 import { PLAN_INFO } from "@/lib/plans";
 import { sampleTotal } from "@/lib/samples/lists";
 import type { SectionWord } from "@/lib/studio/sections";
+
+const state = vi.hoisted(() => ({}) as { realty: RealtyStore });
+vi.mock("@/lib/realty/store/get", () => ({ getRealtyStore: async () => state.realty }));
+beforeEach(() => {
+  state.realty = new MemoryRealtyStore();
+});
 
 // The sample pictures go to a folder of their own.
 const BLOBS = mkdtempSync(join(tmpdir(), "bot-create-"));

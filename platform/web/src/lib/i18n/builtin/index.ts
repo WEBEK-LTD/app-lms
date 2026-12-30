@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
-import { PAGE_TEXTS_AR, SERVER_MESSAGES_AR } from "./ar";
-import { PAGE_TEXTS_FR, SERVER_MESSAGES_FR } from "./fr";
-import { PAGE_TEXTS_TR, SERVER_MESSAGES_TR } from "./tr";
 import { MORE_VERSION, moreWords } from "../more";
 import { isArabicScript, MORE_LANGS } from "../more/languages";
 import { arabicLines, keepSum } from "../sums";
+
+// 239.6 One copy of the dictionaries in the server's code, whatever route asks (./texts.ts).
+const { PAGE_TEXTS_AR, PAGE_TEXTS_FR, PAGE_TEXTS_TR, SERVER_MESSAGES_AR, SERVER_MESSAGES_FR, SERVER_MESSAGES_TR } = await import("./texts");
 
 /**
  * 43 Yallapp's own translations of the texts it writes in English, in the

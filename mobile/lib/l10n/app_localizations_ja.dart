@@ -14383,4 +14383,358 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get flowerViewIndex => '索引';
+
+  @override
+  String get realtyTabHome => 'さがす';
+
+  @override
+  String get realtyTabMine => 'マイホーム';
+
+  @override
+  String get realtyProjects => 'プロジェクト';
+
+  @override
+  String get realtyProperties => '物件';
+
+  @override
+  String realtyFrom(String price) {
+    return '$priceから';
+  }
+
+  @override
+  String get realtyAskPrice => '価格はお問い合わせ';
+
+  @override
+  String get realtyForSale => '売買';
+
+  @override
+  String get realtyForRent => '賃貸';
+
+  @override
+  String get realtyReadyNow => '即入居可';
+
+  @override
+  String realtyHandover(String date) {
+    return '$date 引き渡し';
+  }
+
+  @override
+  String realtyArea(String area) {
+    return '$area m²';
+  }
+
+  @override
+  String realtyAreaFeet(String area) {
+    return '$area ft²';
+  }
+
+  @override
+  String realtyFloor(String floor) {
+    return '$floor階';
+  }
+
+  @override
+  String get realtyGround => '1階';
+
+  @override
+  String realtyUnit(String code) {
+    return '$code号室';
+  }
+
+  @override
+  String get realtyAvailable => '空きあり';
+
+  @override
+  String get realtyReserved => '予約済み';
+
+  @override
+  String get realtySold => '売約済み';
+
+  @override
+  String get realtySeeProject => 'プロジェクトを見る';
+
+  @override
+  String get realtyPickFloor => '階をタップして部屋を見る';
+
+  @override
+  String get realtyModels => '間取りタイプ';
+
+  @override
+  String get realtyFeatures => '特長';
+
+  @override
+  String get realtyAbout => '概要';
+
+  @override
+  String get realtyLocation => '所在地';
+
+  @override
+  String get realtyOpenMap => '地図を開く';
+
+  @override
+  String get realtyFloorPlan => '間取り図';
+
+  @override
+  String get realtyTour => '室内を見て回る';
+
+  @override
+  String get realtyTourHint => 'ドラッグして見回す';
+
+  @override
+  String get realtyVideo => '動画を見る';
+
+  @override
+  String get realtyInstalments => '分割払いの計算';
+
+  @override
+  String get realtyDown => '頭金';
+
+  @override
+  String realtyOverYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count年',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get realtyEvery1 => '毎月';
+
+  @override
+  String get realtyEvery3 => '3か月ごと';
+
+  @override
+  String get realtyEvery6 => '6か月ごと';
+
+  @override
+  String get realtyEvery12 => '毎年';
+
+  @override
+  String get realtyPlanNote => '頭金と分割払いの合計が価格になります。';
+
+  @override
+  String get realtyBookVisit => '見学を予約';
+
+  @override
+  String get realtyAsk => '質問する';
+
+  @override
+  String get realtyAskHint => '何をお知りになりたいですか?';
+
+  @override
+  String get realtySend => '送信';
+
+  @override
+  String get realtyAsked => '送信しました。担当者よりご連絡します。';
+
+  @override
+  String get realtyChooseDay => '日にちを選ぶ';
+
+  @override
+  String get realtyChooseTime => '時間を選ぶ';
+
+  @override
+  String get realtyNote => '伝えておきたいことは?(任意)';
+
+  @override
+  String get realtyVisitBooked => '見学を予約しました';
+
+  @override
+  String get realtyVisitBookedText => 'まもなく担当者が確認します。';
+
+  @override
+  String get realtyNoSlots => '現在空き時間がありません。お問い合わせください。';
+
+  @override
+  String get realtyCall => '電話';
+
+  @override
+  String get realtySearchHint => 'プロジェクト・エリア・部屋番号';
+
+  @override
+  String get realtyAny => 'すべて';
+
+  @override
+  String get realtyBudget => '予算';
+
+  @override
+  String realtyUpTo(String price) {
+    return '$priceまで';
+  }
+
+  @override
+  String get realtyKind => '種類';
+
+  @override
+  String get realtyBedroomsLabel => '寝室';
+
+  @override
+  String get realtyBathroomsLabel => '浴室';
+
+  @override
+  String get realtyAreaLabel => '面積';
+
+  @override
+  String get realtyPriceLabel => '価格';
+
+  @override
+  String get realtyFloorLabel => '階';
+
+  @override
+  String realtyAtLeast(int count) {
+    return '$count+';
+  }
+
+  @override
+  String realtyShowHomes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件を表示',
+      zero: '該当なし',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyAvailableCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count戸 空きあり',
+      zero: '空きなし',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyBedrooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '寝室$count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get realtyClear => 'クリア';
+
+  @override
+  String get realtyFilters => '絞り込み';
+
+  @override
+  String get realtySortArea => '広い順';
+
+  @override
+  String get realtyNothing => '該当がありません';
+
+  @override
+  String get realtyNothingText => '条件を変えるか、お問い合わせください。';
+
+  @override
+  String get realtySavedEmpty => 'まだ保存がありません';
+
+  @override
+  String get realtySavedEmptyText => 'ハートをタップして保存・比較できます。';
+
+  @override
+  String get realtyCompare => '比較';
+
+  @override
+  String get realtyCompareText => '2~3件を選んで比較します。';
+
+  @override
+  String get realtySave => '保存';
+
+  @override
+  String get realtyUnsave => '保存を解除';
+
+  @override
+  String get realtyVisits => '見学の予約';
+
+  @override
+  String get realtyVisitRequested => '確認待ち';
+
+  @override
+  String get realtyVisitConfirmed => '確定';
+
+  @override
+  String get realtyVisitDone => '見学済み';
+
+  @override
+  String get realtyVisitMissed => '未訪問';
+
+  @override
+  String get realtyVisitCancelled => 'キャンセル済み';
+
+  @override
+  String get realtyCancelVisit => '見学をキャンセル';
+
+  @override
+  String get realtyCancelVisitSure => 'この見学をキャンセルしますか?';
+
+  @override
+  String realtyContract(String number) {
+    return '契約書 $number';
+  }
+
+  @override
+  String get realtyContractRead => '読んで同意する';
+
+  @override
+  String get realtyPaid => '支払い済み';
+
+  @override
+  String get realtyLeft => '残り';
+
+  @override
+  String realtyNextPayment(String amount, String date) {
+    return '次回のお支払い:$amount、$date';
+  }
+
+  @override
+  String get realtyLate => '期限超過';
+
+  @override
+  String get realtyPayments => 'お支払い';
+
+  @override
+  String realtyInstalmentN(String n) {
+    return '第$n回';
+  }
+
+  @override
+  String get realtyTerms => '契約条件';
+
+  @override
+  String get realtyAgree => '契約書を読み、同意します。';
+
+  @override
+  String get realtyFullName => 'お名前(フルネーム)';
+
+  @override
+  String get realtySign => '同意して署名';
+
+  @override
+  String realtySigned(String date, String name) {
+    return '$name 署名、$date';
+  }
+
+  @override
+  String get realtySignedDone => '署名しました。新しいお住まい、おめでとうございます!';
+
+  @override
+  String get realtyMineEmpty => '見学と契約書がここに表示されます';
+
+  @override
+  String get realtySignInText => 'ログインすると見学・契約・お支払いを確認できます。';
+
+  @override
+  String get realtyNoProjects => '最初のプロジェクトを準備中です';
+
+  @override
+  String get realtyOffice => 'お問い合わせ';
 }

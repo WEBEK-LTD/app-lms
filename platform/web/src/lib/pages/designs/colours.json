@@ -254,5 +254,17 @@
   "car-showroom-salon": {
     "primary": "#2B2622",
     "secondary": "#3B5563"
+  },
+  "realty-calm": {
+    "primary": "#35504B",
+    "secondary": "#7D9A92"
+  },
+  "realty-sand": {
+    "primary": "#5B4636",
+    "secondary": "#B07A52"
+  },
+  "realty-sea": {
+    "primary": "#1F4459",
+    "secondary": "#3F8FA8"
   }
 }

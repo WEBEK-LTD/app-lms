@@ -2,7 +2,7 @@ import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { deflateSync, inflateSync } from "node:zlib";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ar as startAr, en as startEn, tr as startTr } from "@/i18n/dashboard/start";
 import { en as appEn } from "@/lib/studio/app-words";
 import { BRAND_SWATCHES, dominantColour, encodeRgbPng, isDark, swatchesFor } from "@/lib/brand-colour";
@@ -13,6 +13,8 @@ import { demoDesign, demoDesignId } from "@/lib/demo/look";
 import { businessOf, demoFacts, hasLookShot, LOOK_SHOTS, lookOf, lookShotName, regularPageCount, demoItems, demoOfSlug, pickerPath, pickerSections, productOf, sameBusiness, screensOf, slugOf, startLooks } from "@/lib/demo/picker";
 import { mainLookOf, signatureDesign, signatureLooksOf } from "@/lib/studio/demo-designs";
 import { firstStepsView, makeFromDemo, shortNameOf, startedFromDemo, type DemoMaker } from "@/lib/demo/start";
+import type { RealtyStore } from "@/lib/realty/store";
+import { MemoryRealtyStore } from "@/lib/realty/store/memory";
 import { readPngInfo } from "@/lib/png";
 import { screenSrc } from "@/lib/marketing";
 import type { TabBarStyle } from "@/lib/pages/types";
@@ -28,6 +30,12 @@ import { DEMO_FACTS, withDemoFacts } from "@/lib/studio/demo-templates";
  * starting from one makes the whole demo, in its own product.
  */
 
+const state = vi.hoisted(() => ({}) as { realty: RealtyStore });
+vi.mock("@/lib/realty/store/get", () => ({ getRealtyStore: async () => state.realty }));
+beforeEach(() => {
+  state.realty = new MemoryRealtyStore();
+});
+
 const BLOBS = mkdtempSync(join(tmpdir(), "start-picker-"));
 process.env.YALLAPP_BLOBS_DIR = BLOBS;
 afterAll(() => rmSync(BLOBS, { recursive: true, force: true }));
@@ -39,8 +47,8 @@ function maker(_name: string, lang?: "en" | "ar" | "tr"): DemoMaker {
   return { clientId: "client-1", plan: null, ...(lang ? { lang } : {}) };
 }
 
-/** 278 The Studio demos with Signature looks: all but Majd Motors. */
-const LOOKED = STUDIO_DEMO_TYPES.filter((id) => id !== "car_showroom");
+/** 278 The Studio demos with Signature looks: all but Majd Motors and 310.7 Nasma. */
+const LOOKED = STUDIO_DEMO_TYPES.filter((id) => id !== "car_showroom" && id !== "realty");
 
 describe("the demos the page shows", () => {
   const { editor, studio } = pickerSections();
@@ -56,7 +64,7 @@ describe("the demos the page shows", () => {
     for (const id of all) expect(productOf(id)).toBe(isStudioDemo(id) ? "studio" : "editor");
   });
 
-  it("are the ten App editor demos and the twenty-one Studio demos (131.20 Leqaa, then 208 Lujain, 209 Velours, Toota and Toot, 210 Sakan, Ghurza and Rukn, then 211 Madar, Nova and Nawah, last; 278 Majd Motors after Safra, as the kinds are), by their names, in the approved order", () => {
+  it("are the ten App editor demos and the twenty-two Studio demos (131.20 Leqaa, then 208 Lujain, 209 Velours, Toota and Toot, 210 Sakan, Ghurza and Rukn, then 211 Madar, Nova and Nawah, last; 278 Majd Motors after Safra, as the kinds are), by their names, in the approved order", () => {
     expect(editor.map((id) => DEMO_BRANDS[id].appName)).toEqual([
       "Nour Academy",
       "Lale Flowers",
@@ -69,7 +77,7 @@ describe("the demos the page shows", () => {
       "Kuzey Culture Centre",
       "Bereket Food Bank",
     ]);
-    expect(studio.map((id) => DEMO_BRANDS[id].appName)).toEqual(["Ufuq Academy", "Rawaq Academy", "Sofra Eats", "Zad", "Sahm Express", "Masar Rides", "Lamha Taxi", "Nakhla School", "Safra", "Majd Motors", "Leqaa", "Lujain", "Velours", "Toota", "Toot", "Sakan", "Ghurza", "Rukn", "Madar", "Nova", "Nawah"]);
+    expect(studio.map((id) => DEMO_BRANDS[id].appName)).toEqual(["Ufuq Academy", "Rawaq Academy", "Sofra Eats", "Zad", "Sahm Express", "Masar Rides", "Lamha Taxi", "Nakhla School", "Safra", "Majd Motors", "Nasma", "Leqaa", "Lujain", "Velours", "Toota", "Toot", "Sakan", "Ghurza", "Rukn", "Madar", "Nova", "Nawah"]);
   });
 
   it("each have their own real screenshots, the first on their card", () => {
@@ -96,7 +104,7 @@ describe("the demos the page shows", () => {
 
   it("count them in each language", () => {
     expect(getDashT("en")("start.apps", { count: editor.length })).toBe("10 apps");
-    expect(getDashT("ar")("start.apps", { count: studio.length })).toBe("21 تطبيق");
+    expect(getDashT("ar")("start.apps", { count: studio.length })).toBe("22 تطبيق");
     expect(getDashT("tr")("start.apps", { count: 8 })).toBe("8 uygulama");
     expect(getDashT("en")("start.items.courses.count", { count: 6 })).toBe("6 courses with lessons");
     expect(getDashT("en")("start.comesPages", { count: 24 })).toBe("All 24 pages and tabs");

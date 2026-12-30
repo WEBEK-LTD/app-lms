@@ -61,7 +61,7 @@ info:
       same moments the dashboard and its emails learn of them. Each kind can be turned off per device. The data of
       each push: `type: owner`, `kind` (PushKind), `app_id` and the item's
       ID (`order_id`, `appointment_id`, `inquiry_id`, `question_id`,
-      `review_id`, `build_id`, `donation_id`, `update_key`, 77 `conversation_id`), and (roadmap 64)
+      `review_id`, `build_id`, `donation_id`, `update_key`, 310 `lead_id`, 77 `conversation_id`), and (roadmap 64)
       the business it is about: `business_id` and `business_name`.
     - **Yallapp's own team** (roadmap 301). The paths under `/staff` are for
       the people who run Yallapp, with tokens of their own: an owner's token
@@ -228,6 +228,13 @@ tags:
       Roadmap 125. A ride or taxi company's rides (`features.rides`; Orders &
       kitchen): give one to a driver, cancel it; the drivers ranked as the
       dashboard ranks them (online, of the ride's vehicle type, nearest).
+  - name: Realty
+    description: |
+      Roadmap 310. A real estate company's clients on its agents' phones
+      (`features.realty`; Messages): the day, a client, what was said after a
+      call, stages and visits, by the same rules as Dashboard › Clients.
+      Texts (`when`, `line`, `money`, labels) are ready to show, in the
+      person's language and on the office's clock.
   - name: Marketplace
     description: |
       Roadmap 125. A marketplace's orders (read only), complaints (reply,
@@ -4567,6 +4574,1024 @@ paths:
         '403': { $ref: '#/components/responses/AccountNotActive' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /apps/{app_id}/realty/day:
+    get:
+      tags: [Realty]
+      operationId: getRealtyDay
+      summary: An agent's day
+      description: |
+        Clients nobody has called in the office's time (the longest first), the
+        visits asked for and today's, and who to talk to by the end of the day.
+        Someone without the app's settings sees only the clients given to them
+        (`everyone` false), here and in every path below.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      responses:
+        '200':
+          description: The day
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyDay' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/realty/clients:
+    get:
+      tags: [Realty]
+      operationId: listRealtyClients
+      summary: The clients
+      description: |
+        The latest first. `stage`: one of them, `open` (still worked on) or
+        `all`. `q` is a name or a phone. `counts` are each stage's.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: stage
+          in: query
+          schema: { type: string, enum: [open, all, new, contacted, viewing, negotiation, won, lost], default: open }
+      responses:
+        '200':
+          description: Clients
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Page'
+                  - type: object
+                    required: [items, counts]
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: '#/components/schemas/RealtyClient' }
+                      counts:
+                        type: object
+                        required: [new, contacted, viewing, negotiation, won, lost]
+                        additionalProperties: { type: integer }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [Realty]
+      operationId: addRealtyClient
+      summary: Add a client
+      description: |
+        Someone who called or walked in, with a phone or an email. A phone the
+        office already follows is the same client (200, with `note` added to
+        their history); followed by someone else of the team: 409. Someone who
+        sees only their own clients keeps the ones they add.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string, maxLength: 120 }
+                phone: { type: [string, 'null'], description: "With its country's code, or without for the office's own country." }
+                email: { type: [string, 'null'] }
+                source: { type: string, enum: [app, whatsapp, phone, walk_in, website, ad, referral, import, other], default: phone }
+                note: { type: [string, 'null'], maxLength: 2000 }
+      responses:
+        '200':
+          description: The client as they are now
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyClientDetail' }
+        '201':
+          description: A new client
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyClientDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /apps/{app_id}/realty/clients/{lead_id}:
+    patch:
+      tags: [Realty]
+      operationId: editRealtyClient
+      summary: Change a client
+      description: |
+        Their details and what they look for; only what is sent changes.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/LeadId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RealtyClientInput'
+      responses:
+        '200':
+          description: Change a client
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyClientDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [Realty]
+      operationId: deleteRealtyClient
+      summary: A client deleted with their history
+      description: |
+        Only for whoever sees every client (403 otherwise).
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/LeadId'
+      responses:
+        '204':
+          description: A client deleted with their history
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    get:
+      tags: [Realty]
+      operationId: getRealtyClient
+      summary: One client
+      description: |
+        Their stage, unit, what they look for with the units that suit it, their
+        visits, contracts and history.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/LeadId'
+      responses:
+        '200':
+          description: The client
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyClientDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/realty/clients/{lead_id}/contact:
+    post:
+      tags: [Realty]
+      operationId: logRealtyContact
+      summary: What was said
+      description: |
+        Kept in their history. A new client who answered becomes a contacted
+        one. `next_at`: when to talk next; null: nothing planned; left out: as
+        it was. A note needs its text or a `next_at`.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/LeadId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kind]
+              properties:
+                kind: { type: string, enum: [call, whatsapp, note] }
+                result: { type: [string, 'null'], enum: [interested, thinking, no_answer, not_interested, null] }
+                text: { type: [string, 'null'], maxLength: 4000 }
+                next_at: { type: [string, 'null'], format: date-time }
+      responses:
+        '200':
+          description: The client as they are now
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyClientDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/realty/clients/{lead_id}/stage:
+    post:
+      tags: [Realty]
+      operationId: moveRealtyClient
+      summary: Move a client to a stage
+      description: |
+        Their unit follows: reserved in `negotiation`, sold when `won`, free
+        again otherwise. Another client has it: 409.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/LeadId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [stage]
+              properties:
+                stage: { type: string, enum: [new, contacted, viewing, negotiation, won, lost] }
+                reason: { type: [string, 'null'], maxLength: 500, description: Why they were lost. }
+      responses:
+        '200':
+          description: The client as they are now
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyClientDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /apps/{app_id}/realty/clients/{lead_id}/unit:
+    post:
+      tags: [Realty]
+      operationId: chooseRealtyUnit
+      summary: The unit they are taking
+      description: |
+        Null: none any more. Another client has it: 409.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/LeadId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [unit_id]
+              properties:
+                unit_id: { type: [integer, 'null'] }
+      responses:
+        '200':
+          description: The client as they are now
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyClientDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /apps/{app_id}/realty/clients/{lead_id}/agent:
+    post:
+      tags: [Realty]
+      operationId: giveRealtyClient
+      summary: Give a client to someone of the team
+      description: |
+        Only for whoever sees every client (403 otherwise).
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/LeadId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [agent_id]
+              properties:
+                agent_id: { type: string, description: 'One of `agents`.' }
+      responses:
+        '200':
+          description: The client as they are now
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyClientDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/realty/clients/{lead_id}/visits:
+    post:
+      tags: [Realty]
+      operationId: addRealtyVisit
+      summary: A visit agreed with a client
+      description: |
+        Confirmed already, and they are told in the app. One of the client's
+        `places`: a unit, a project, or neither (the office). A time that has
+        passed: 409.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/LeadId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [at]
+              properties:
+                at: { type: string, format: date-time }
+                unit_id: { type: [integer, 'null'] }
+                project_id: { type: [integer, 'null'] }
+                note: { type: [string, 'null'], maxLength: 1000 }
+      responses:
+        '200':
+          description: The client as they are now
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyClientDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /apps/{app_id}/realty/visits/{visit_id}/status:
+    post:
+      tags: [Realty]
+      operationId: answerRealtyVisit
+      summary: Answer a visit
+      description: |
+        One of its `answers`. The client is told when it is confirmed or
+        cancelled ahead of its time. `done` or `missed` before its time: 409.
+        Answered from somewhere else meanwhile: 200 with what it is now.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/VisitId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [confirmed, done, missed, cancelled] }
+      responses:
+        '200':
+          description: The visit as it is now
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyVisit' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /apps/{app_id}/realty/projects:
+    post:
+      tags: [Realty]
+      operationId: addRealtyProject
+      summary: A new project
+      description: |
+        A draft, on no app until `published`. Only what is sent is kept.
+        Catalog & content (403 otherwise).
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RealtyProjectInput'
+      responses:
+        '201':
+          description: A new project
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyProjectForm' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    get:
+      tags: [Realty]
+      operationId: listRealtyProjects
+      summary: The projects and how much of each is free
+      description: |
+        Whoever has Catalog & content sees every project; an agent, the ones the app shows.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      responses:
+        '200':
+          description: The projects and how much of each is free
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyProjects' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/realty/units:
+    post:
+      tags: [Realty]
+      operationId: addRealtyUnit
+      summary: A new unit or property
+      description: |
+        Of `project_id`, or (null) a property by itself. Catalog & content (403 otherwise).
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RealtyUnitInput'
+      responses:
+        '201':
+          description: A new unit or property
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyUnitForm' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    get:
+      tags: [Realty]
+      operationId: listRealtyUnits
+      summary: Units
+      description: |
+        A project's, or the properties outside projects (`none`), with whose
+        each is when that client is the person's to see.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: project
+          in: query
+          schema: { type: string, description: "A project's ID, or `none`." }
+        - name: status
+          in: query
+          schema: { type: string, enum: [all, available, held, reserved, sold], default: all }
+        - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: Units
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyUnits' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/realty/contracts:
+    get:
+      tags: [Realty]
+      operationId: listRealtyContracts
+      summary: Contracts and the money due on them
+      description: |
+        The latest first (`all` leaves the cancelled out). `payments`: the
+        unpaid of signed contracts, late or due in `due_days` days. An agent
+        sees only their own.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: status
+          in: query
+          schema: { type: string, enum: [all, draft, sent, signed, cancelled], default: all }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: Contracts and the money due on them
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyContracts' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/realty/contracts/{contract_id}:
+    patch:
+      tags: [Realty]
+      operationId: rewriteRealtyContract
+      summary: Change a contract that isn't signed
+      description: |
+        One that was sent is a draft again, to be sent again.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: contract_id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RealtyTermsInput'
+      responses:
+        '200':
+          description: Change a contract that isn't signed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyContract' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    get:
+      tags: [Realty]
+      operationId: getRealtyContract
+      summary: One contract with its payments
+      description: |
+        What was agreed, each payment, what was received and the commission.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: contract_id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: One contract with its payments
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyContract' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/realty/report:
+    get:
+      tags: [Realty]
+      operationId: getRealtyReport
+      summary: The office's report
+      description: |
+        Clients, visits, contracts and what was sold in a time, by team member
+        and by where clients came from, and the commissions still to pay. Only
+        for whoever has the app's settings (403 otherwise).
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: period
+          in: query
+          schema: { type: string, enum: [month, last, quarter, year], default: month }
+      responses:
+        '200':
+          description: The office's report
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyReport' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/realty/photos:
+    post:
+      tags: [Realty]
+      operationId: addRealtyPhoto
+      summary: A photo sent
+      description: |
+        PNG or JPEG in base64, up to 5 MB; the phone makes it smaller first.
+        Catalog & content (403 otherwise).
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content]
+              properties:
+                content: { type: string }
+      responses:
+        '201':
+          description: A photo sent
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyPhoto' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/realty/projects/{project_id}:
+    get:
+      tags: [Realty]
+      operationId: getRealtyProject
+      summary: A project to change
+      description: |
+        Its details, models and buildings, as the dashboard's form has them.
+        Catalog & content (403 otherwise).
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: project_id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: A project to change
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyProjectForm' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Realty]
+      operationId: editRealtyProject
+      summary: Change a project
+      description: |
+        Only what is sent changes. Catalog & content (403 otherwise).
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: project_id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RealtyProjectInput'
+      responses:
+        '200':
+          description: Change a project
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyProjectForm' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    delete:
+      tags: [Realty]
+      operationId: deleteRealtyProject
+      summary: A project deleted with its units
+      description: |
+        While a client has reserved one of its units: 409. Catalog & content (403 otherwise).
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: project_id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '204':
+          description: A project deleted with its units
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /apps/{app_id}/realty/projects/{project_id}/status:
+    post:
+      tags: [Realty]
+      operationId: setRealtyProjectStatus
+      summary: Show a project in the app, or hide it
+      description: |
+        Catalog & content (403 otherwise).
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: project_id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [draft, published, archived] }
+      responses:
+        '200':
+          description: Show a project in the app, or hide it
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyProjectForm' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/realty/projects/{project_id}/models:
+    put:
+      tags: [Realty]
+      operationId: saveRealtyModels
+      summary: The project's models
+      description: |
+        All of them, in order: one left out is deleted. Floor plans and 360°
+        rooms, set in the dashboard, stay. Catalog & content (403 otherwise).
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: project_id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [models]
+              properties:
+                models: { type: array, items: { $ref: '#/components/schemas/RealtyModelInput' } }
+      responses:
+        '200':
+          description: The project's models
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyProjectForm' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/realty/projects/{project_id}/units:
+    post:
+      tags: [Realty]
+      operationId: makeRealtyUnits
+      summary: The project's units made
+      description: |
+        In place of the ones it has: every home of every building, priced by its
+        area and floor. While a client has one: 409. Catalog & content (403 otherwise).
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: project_id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [buildings, slots, first_floor]
+              properties:
+                buildings: { type: array, items: { type: object, required: [name, floors], properties: { name: { type: string }, floors: { type: integer } } } }
+                slots: { type: array, items: { type: [integer, 'null'] }, description: "Each home on a floor: its model's place in `models`, or null." }
+                first_floor: { type: integer, enum: [0, 1] }
+                purpose: { type: string, enum: [sale, rent], default: sale }
+      responses:
+        '200':
+          description: The project's units made
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyProjectForm' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /apps/{app_id}/realty/units/{unit_id}:
+    get:
+      tags: [Realty]
+      operationId: getRealtyUnit
+      summary: A unit to change
+      description: |
+        Catalog & content (403 otherwise).
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: unit_id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: A unit to change
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyUnitForm' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Realty]
+      operationId: editRealtyUnit
+      summary: Change a unit
+      description: |
+        Only what is sent changes. Catalog & content (403 otherwise).
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: unit_id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RealtyUnitInput'
+      responses:
+        '200':
+          description: Change a unit
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyUnitForm' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    delete:
+      tags: [Realty]
+      operationId: deleteRealtyUnit
+      summary: A unit deleted
+      description: |
+        Reserved or sold: 409. Catalog & content (403 otherwise).
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: unit_id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '204':
+          description: A unit deleted
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /apps/{app_id}/realty/clients/{lead_id}/form:
+    get:
+      tags: [Realty]
+      operationId: getRealtyClientForm
+      summary: A client to change
+      description: |
+        Their details and what they look for, as the dashboard's form has them.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/LeadId'
+      responses:
+        '200':
+          description: A client to change
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyClientForm' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/realty/clients/{lead_id}/contract:
+    get:
+      tags: [Realty]
+      operationId: getRealtyContractStart
+      summary: What a new contract starts with
+      description: |
+        From their unit's price and its project's plan. Without a unit: 409.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/LeadId'
+      responses:
+        '200':
+          description: What a new contract starts with
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyTerms' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    post:
+      tags: [Realty]
+      operationId: writeRealtyContract
+      summary: A contract written for their unit
+      description: |
+        A draft. The unit has one already: 409. What isn't sent is as the new
+        contract starts.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/LeadId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RealtyTermsInput'
+      responses:
+        '201':
+          description: A contract written for their unit
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyContract' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /apps/{app_id}/realty/contracts/{contract_id}/form:
+    get:
+      tags: [Realty]
+      operationId: getRealtyContractForm
+      summary: A contract to change
+      description: |
+        Its terms, as the dashboard's form has them.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: contract_id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: A contract to change
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyTerms' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/realty/contracts/{contract_id}/step:
+    post:
+      tags: [Realty]
+      operationId: stepRealtyContract
+      summary: The contract's next step
+      description: |
+        One of its `can`: sent to the client's app, signed on paper, cancelled
+        (a signed one only by whoever sees every client), its commission paid.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: contract_id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [do]
+              properties:
+                do: { type: string, enum: [send, sign, cancel, commission_paid, commission_unpaid] }
+                name: { type: string, description: Who signed on paper; empty for the client. }
+      responses:
+        '200':
+          description: The contract's next step
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyContract' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /apps/{app_id}/realty/contracts/{contract_id}/payments/{payment_id}:
+    post:
+      tags: [Realty]
+      operationId: markRealtyPayment
+      summary: A payment received, or not after all
+      description: |
+        Only for whoever sees every client (403 otherwise).
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - name: contract_id
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: payment_id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [paid]
+              properties:
+                paid: { type: boolean }
+      responses:
+        '200':
+          description: A payment received, or not after all
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RealtyContract' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
   /apps/{app_id}/market/orders:
     get:
       tags: [Marketplace]
@@ -6790,6 +7815,16 @@ components:
       in: path
       required: true
       schema: { type: integer }
+    LeadId:
+      name: lead_id
+      in: path
+      required: true
+      schema: { type: integer }
+    VisitId:
+      name: visit_id
+      in: path
+      required: true
+      schema: { type: integer }
     MarketOrderId:
       name: market_order_id
       in: path
@@ -7544,6 +8579,7 @@ components:
         rides: { type: boolean, description: "125 A ride or taxi company's rides and drivers (Orders & kitchen). Missing on older servers: false." }
         market: { type: boolean, description: "125 A marketplace's orders, complaints and places (Orders & kitchen). Missing on older servers: false." }
         school: { type: boolean, description: "125 A school's day, excuses, teachers' reports and leave (the app's settings). Missing on older servers: false." }
+        realty: { type: boolean, description: "310 A real estate company's clients: the agent's day, calls and visits (Messages). Missing on older servers: false." }
         prime: { type: boolean, description: "125 Prime: the app is a Yallapp Studio app (its plan is a Studio plan), and the person has Analytics. Missing on older servers: false." }
         vip: { type: boolean, description: "125 VIP: the app's plan comes with an account manager (true before Yallapp chose one; `Me.account_manager` is then null). Missing on older servers: false." }
 
@@ -7789,6 +8825,7 @@ components:
             shipments: { type: integer, description: 125 Shipments sent today. }
             rides: { type: integer, description: 125 Rides completed today. }
             market_orders: { type: integer, description: 125 Marketplace orders placed today (not turned down or cancelled). }
+            realty_clients: { type: integer, description: '310 Clients who came to a real estate company today (only their own for an agent).' }
             new_users: { type: integer }
             app_opens: { type: [integer, 'null'], description: 'Sessions today, from Analytics (apps built before roadmap 44 send none).' }
         needs_you:
@@ -7820,7 +8857,7 @@ components:
       type: object
       required: [kind, count, title]
       properties:
-        kind: { type: string, enum: [orders_in_progress, orders_awaiting_payment, appointments_to_confirm, unanswered_messages, questions_to_answer, notice, food_orders_new, shipments_waiting, rides_searching, complaints_waiting, school_excuses, school_reports, school_leave], description: '125 adds the Studio apps'' lists: they open food orders (new), shipments (waiting), rides (now), complaints (waiting), and the school''s excuses, reports and leave. 132 `orders_awaiting_payment`: orders to be paid by bank transfer or the owner''s own method, to mark paid (Orders › In progress).' }
+        kind: { type: string, enum: [orders_in_progress, orders_awaiting_payment, appointments_to_confirm, unanswered_messages, questions_to_answer, notice, food_orders_new, shipments_waiting, rides_searching, complaints_waiting, school_excuses, school_reports, school_leave, realty_late, realty_visits, realty_due], description: '310 `realty_…` open a real estate company''s day. 125 adds the Studio apps'' lists: they open food orders (new), shipments (waiting), rides (now), complaints (waiting), and the school''s excuses, reports and leave. 132 `orders_awaiting_payment`: orders to be paid by bank transfer or the owner''s own method, to mark paid (Orders › In progress).' }
         count: { type: integer }
         title: { type: string, description: In the person's language. }
         notice_id: { type: [integer, 'null'] }
@@ -9377,6 +10414,461 @@ components:
         active_jobs: { type: integer }
         distance_km: { type: [number, 'null'] }
         state: { type: string, enum: [free, busy, off, paused] }
+
+    RealtyClient:
+      type: object
+      required: [id, name, phone, stage, stage_label, source_label, when, late, line, money, agent]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        phone: { type: [string, 'null'], example: '+201000000001' }
+        stage: { type: string, enum: [new, contacted, viewing, negotiation, won, lost] }
+        stage_label: { type: string }
+        source_label: { type: string, description: How they came. }
+        when: { type: string, description: 'When to talk next, how late they are, or the last word with them.', example: Today 11:00 }
+        late: { type: boolean }
+        line: { type: [string, 'null'], description: 'The unit they are taking, or what they look for.' }
+        money: { type: [string, 'null'], description: "The unit's price, or their budget." }
+        agent: { type: [string, 'null'], description: Who follows them; null for someone who sees only their own. }
+
+    RealtyVisit:
+      type: object
+      required: [id, lead_id, client, phone, what, at, when, status, status_label, note, answers]
+      properties:
+        id: { type: integer }
+        lead_id: { type: integer }
+        client: { type: string }
+        phone: { type: [string, 'null'] }
+        what: { type: string, description: What is visited. }
+        at: { type: string, format: date-time }
+        when: { type: string }
+        status: { type: string, enum: [requested, confirmed, done, missed, cancelled] }
+        status_label: { type: string }
+        note: { type: [string, 'null'] }
+        answers:
+          type: array
+          description: What it can be answered with now.
+          items: { type: string, enum: [confirmed, done, missed, cancelled] }
+
+    RealtyDay:
+      type: object
+      required: [everyone, counts, late, visits, due]
+      properties:
+        everyone: { type: boolean, description: Every client of the office; false for someone who sees only their own. }
+        counts:
+          type: object
+          required: [late, visits, due, open]
+          properties:
+            late: { type: integer }
+            visits: { type: integer }
+            due: { type: integer }
+            open: { type: integer, description: Clients still worked on. }
+        late: { type: array, items: { $ref: '#/components/schemas/RealtyClient' } }
+        visits: { type: array, items: { $ref: '#/components/schemas/RealtyVisit' } }
+        due: { type: array, items: { $ref: '#/components/schemas/RealtyClient' } }
+
+    RealtyUnit:
+      type: object
+      required: [id, code, title, line, price, status]
+      properties:
+        id: { type: integer }
+        code: { type: string, example: A-702 }
+        title: { type: string }
+        line: { type: string, description: 'Its project, area, bedrooms and floor.' }
+        price: { type: [string, 'null'] }
+        status: { type: string, enum: [available, held, reserved, sold] }
+        says: { type: string, description: The client's own unit only; whether it is held for them. }
+        over_budget: { type: boolean, description: Units that suit only; a little over the budget. }
+
+    RealtyClientDetail:
+      allOf:
+        - $ref: '#/components/schemas/RealtyClient'
+        - type: object
+          required: [email, can_write_contract, next_at, lost_reason, wish, unit, suits, visits, places, contracts, history, agents]
+          properties:
+            email: { type: [string, 'null'] }
+            can_write_contract: { type: boolean, description: A contract of their unit can be written now. }
+            next_at: { type: [string, 'null'], format: date-time }
+            lost_reason: { type: [string, 'null'] }
+            wish: { type: array, items: { type: string }, description: 'What they look for, a line each.' }
+            unit:
+              oneOf:
+                - $ref: '#/components/schemas/RealtyUnit'
+                - type: 'null'
+            suits: { type: array, items: { $ref: '#/components/schemas/RealtyUnit' } }
+            visits: { type: array, items: { $ref: '#/components/schemas/RealtyVisit' }, description: The ones still open. }
+            places:
+              type: array
+              description: Where a visit can be.
+              items:
+                type: object
+                required: [unit_id, project_id, label]
+                properties:
+                  unit_id: { type: [integer, 'null'] }
+                  project_id: { type: [integer, 'null'] }
+                  label: { type: string }
+            contracts:
+              type: array
+              items:
+                type: object
+                required: [id, number, unit, status, status_label, price]
+                properties:
+                  id: { type: [integer, 'null'], description: Null when it is someone else's of the team. }
+                  number: { type: string, example: C-0007 }
+                  unit: { type: string }
+                  status: { type: string, enum: [draft, sent, signed, cancelled] }
+                  status_label: { type: string }
+                  price: { type: string }
+            history:
+              type: array
+              description: The latest first, up to 100.
+              items:
+                type: object
+                required: [id, kind, line, text, next, by, when, at]
+                properties:
+                  id: { type: integer }
+                  kind: { type: string, enum: [created, asked, note, call, whatsapp, stage, assigned, followup, unit, viewing, contract] }
+                  line: { type: string }
+                  text: { type: [string, 'null'] }
+                  next: { type: [string, 'null'] }
+                  by: { type: [string, 'null'] }
+                  when: { type: string }
+                  at: { type: string, format: date-time }
+            agents:
+              type: array
+              description: Who it can be given to; empty for someone who sees only their own.
+              items:
+                type: object
+                required: [id, name, current]
+                properties:
+                  id: { type: string }
+                  name: { type: string }
+                  current: { type: boolean }
+
+    RealtyUnitCounts:
+      type: object
+      required: [available, held, reserved, sold]
+      properties:
+        available: { type: integer }
+        held: { type: integer }
+        reserved: { type: integer }
+        sold: { type: integer }
+
+    RealtyProjects:
+      type: object
+      required: [items, properties, currency, area_unit]
+      properties:
+        currency: { type: string }
+        area_unit: { type: string, enum: [m2, ft2] }
+        items:
+          type: array
+          items:
+            type: object
+            required: [id, name, city, status, status_label, photo_url, units]
+            properties:
+              id: { type: integer }
+              name: { type: string }
+              city: { type: [string, 'null'] }
+              status: { type: string, enum: [draft, published, archived] }
+              status_label: { type: string }
+              photo_url: { type: [string, 'null'] }
+              units: { $ref: '#/components/schemas/RealtyUnitCounts' }
+        properties: { $ref: '#/components/schemas/RealtyUnitCounts' }
+
+    RealtyUnits:
+      type: object
+      required: [page, per_page, total, total_pages, counts, items]
+      properties:
+        page: { type: integer }
+        per_page: { type: integer }
+        total: { type: integer }
+        total_pages: { type: integer }
+        counts: { $ref: '#/components/schemas/RealtyUnitCounts' }
+        items:
+          type: array
+          items:
+            type: object
+            required: [id, code, title, line, price, status, status_label, purpose_label, photo_url, client]
+            properties:
+              id: { type: integer }
+              code: { type: string }
+              title: { type: string }
+              line: { type: string }
+              price: { type: [string, 'null'] }
+              status: { type: string, enum: [available, held, reserved, sold] }
+              status_label: { type: string }
+              purpose_label: { type: string }
+              photo_url: { type: [string, 'null'] }
+              client: { type: [object, 'null'], required: [id, name], properties: { id: { type: integer }, name: { type: string } } }
+
+    RealtyContracts:
+      type: object
+      required: [page, per_page, total, total_pages, counts, due_soon, due_days, late, payments, items]
+      properties:
+        page: { type: integer }
+        per_page: { type: integer }
+        total: { type: integer }
+        total_pages: { type: integer }
+        counts: { type: object, required: [draft, sent, signed, cancelled], additionalProperties: { type: integer } }
+        due_soon: { type: string }
+        due_days: { type: integer }
+        late: { type: [string, 'null'] }
+        payments:
+          type: array
+          items:
+            type: object
+            required: [id, contract_id, client, unit, amount, day, late]
+            properties:
+              id: { type: integer }
+              contract_id: { type: integer }
+              client: { type: string }
+              unit: { type: string }
+              amount: { type: string }
+              day: { type: string }
+              late: { type: boolean }
+        items:
+          type: array
+          items:
+            type: object
+            required: [id, number, client, unit, price, status, status_label, agent]
+            properties:
+              id: { type: integer }
+              number: { type: string }
+              client: { type: string }
+              unit: { type: string }
+              price: { type: string }
+              status: { type: string, enum: [draft, sent, signed, cancelled] }
+              status_label: { type: string }
+              agent: { type: [string, 'null'] }
+
+    RealtyContract:
+      type: object
+      required: [id, number, status, status_label, client, phone, lead_id, unit, place, area, price, signed, paid, left, late, paid_percent, payments, commission, terms, can]
+      properties:
+        id: { type: integer }
+        number: { type: string }
+        status: { type: string, enum: [draft, sent, signed, cancelled] }
+        status_label: { type: string }
+        client: { type: string }
+        phone: { type: [string, 'null'] }
+        lead_id: { type: [integer, 'null'] }
+        unit: { type: string }
+        place: { type: [string, 'null'] }
+        area: { type: [string, 'null'] }
+        price: { type: string }
+        signed: { type: [string, 'null'] }
+        paid: { type: [string, 'null'] }
+        left: { type: [string, 'null'] }
+        late: { type: [string, 'null'] }
+        paid_percent: { type: integer }
+        payments:
+          type: array
+          items:
+            type: object
+            required: [id, label, day, amount, paid, late]
+            properties:
+              id: { type: integer }
+              label: { type: string }
+              day: { type: string }
+              amount: { type: string }
+              paid: { type: boolean }
+              late: { type: boolean }
+        commission: { type: [object, 'null'], required: [amount, agent, paid, says], properties: { amount: { type: string }, agent: { type: [string, 'null'] }, paid: { type: boolean }, says: { type: string } } }
+        terms: { type: [string, 'null'] }
+        can: { type: array, items: { type: string, enum: [edit, send, sign, cancel, pay, commission_paid, commission_unpaid] }, description: What this person can do with it now. }
+
+    RealtyReport:
+      type: object
+      required: [period, clients, visits, contracts, sold, agents, sources, commissions]
+      properties:
+        period: { type: string, enum: [month, last, quarter, year] }
+        clients: { type: integer }
+        visits: { type: integer }
+        contracts: { type: integer }
+        sold: { type: string }
+        agents:
+          type: array
+          items:
+            type: object
+            required: [name, clients, visits, contracts, sold, commission]
+            properties:
+              name: { type: string }
+              clients: { type: integer }
+              visits: { type: integer }
+              contracts: { type: integer }
+              sold: { type: string }
+              commission: { type: string }
+        sources:
+          type: array
+          items:
+            type: object
+            required: [source, label, clients, won]
+            properties:
+              source: { type: string }
+              label: { type: string }
+              clients: { type: integer }
+              won: { type: integer }
+        commissions:
+          type: array
+          items:
+            type: object
+            required: [contract_id, agent, about, amount]
+            properties:
+              contract_id: { type: integer }
+              agent: { type: string }
+              about: { type: string }
+              amount: { type: string }
+
+    RealtyPhoto:
+      type: object
+      required: [id, url]
+      properties:
+        id: { type: string }
+        url: { type: string }
+
+    RealtyModelInput:
+      type: object
+      properties:
+        id: { type: [integer, 'null'] }
+        name: { type: string }
+        area: { type: string }
+        bedrooms: { type: string }
+        bathrooms: { type: string }
+        description: { type: string }
+        photos: { type: array, items: { type: string }, description: IDs; the first is the cover. }
+
+    RealtyProjectInput:
+      type: object
+      properties:
+        name: { type: string }
+        city: { type: string }
+        address: { type: string }
+        handover: { type: string, description: '`2028-06`, or empty: ready now.' }
+        description: { type: string }
+        features: { type: array, items: { type: string } }
+        photos: { type: array, items: { type: string }, description: IDs; the first is the cover. }
+        plan: { type: [object, 'null'], required: [down_percent, years, every], properties: { down_percent: { type: string }, years: { type: string }, every: { type: integer, enum: [1, 3, 6, 12] } } }
+        price: { type: [object, 'null'], required: [per_metre, floor_percent], properties: { per_metre: { type: string }, floor_percent: { type: string } } }
+
+    RealtyProjectForm:
+      type: object
+      required: [id, status, status_label, currency, area_unit, name, city, address, handover, description, features, photos, plan, price, models, buildings, first_floor, slots, units, taken]
+      properties:
+        id: { type: integer }
+        status: { type: string, enum: [draft, published, archived] }
+        status_label: { type: string }
+        currency: { type: string }
+        area_unit: { type: string, enum: [m2, ft2] }
+        name: { type: string }
+        city: { type: string }
+        address: { type: string }
+        handover: { type: string, description: '`2028-06`, or empty: ready now.' }
+        description: { type: string }
+        features: { type: array, items: { type: string } }
+        photos: { type: array, items: { $ref: '#/components/schemas/RealtyPhoto' } }
+        plan: { type: [object, 'null'], required: [down_percent, years, every], properties: { down_percent: { type: string }, years: { type: string }, every: { type: integer, enum: [1, 3, 6, 12] } } }
+        price: { type: [object, 'null'], required: [per_metre, floor_percent], properties: { per_metre: { type: string }, floor_percent: { type: string } } }
+        models: { type: array, items: { type: object, required: [id, name, area, bedrooms, bathrooms, description, photos], properties: { id: { type: integer }, name: { type: string }, area: { type: string }, bedrooms: { type: string }, bathrooms: { type: string }, description: { type: string }, photos: { type: array, items: { $ref: '#/components/schemas/RealtyPhoto' } } } } }
+        buildings: { type: array, items: { type: object, required: [name, floors], properties: { name: { type: string }, floors: { type: integer } } } }
+        first_floor: { type: integer, enum: [0, 1] }
+        slots: { type: array, items: { type: [integer, 'null'] } }
+        units: { type: integer }
+        taken: { type: integer, description: Units a client has reserved or bought. }
+
+    RealtyUnitInput:
+      type: object
+      properties:
+        project_id: { type: [integer, 'null'], description: Only for a new one. }
+        code: { type: string }
+        title: { type: string }
+        type: { type: string }
+        purpose: { type: string, enum: [sale, rent] }
+        price: { type: string }
+        area: { type: string }
+        bedrooms: { type: string }
+        bathrooms: { type: string }
+        floor: { type: string }
+        city: { type: string }
+        address: { type: string }
+        description: { type: string }
+        note: { type: string }
+        features: { type: array, items: { type: string } }
+        photos: { type: array, items: { type: string }, description: IDs; the first is the cover. }
+        active: { type: boolean }
+        held: { type: boolean }
+
+    RealtyUnitForm:
+      type: object
+      required: [id, project_id, status, currency, area_unit, code, title, type, purpose, price, area, bedrooms, bathrooms, floor, city, address, description, note, features, photos, active, held]
+      properties:
+        id: { type: integer }
+        project_id: { type: [integer, 'null'] }
+        status: { type: string, enum: [available, held, reserved, sold] }
+        currency: { type: string }
+        area_unit: { type: string, enum: [m2, ft2] }
+        code: { type: string }
+        title: { type: string }
+        type: { type: string }
+        purpose: { type: string, enum: [sale, rent] }
+        price: { type: string }
+        area: { type: string }
+        bedrooms: { type: string }
+        bathrooms: { type: string }
+        floor: { type: string }
+        city: { type: string }
+        address: { type: string }
+        description: { type: string }
+        note: { type: string }
+        features: { type: array, items: { type: string } }
+        photos: { type: array, items: { $ref: '#/components/schemas/RealtyPhoto' } }
+        active: { type: boolean, description: Shown in the app. }
+        held: { type: boolean, description: Put aside by the office. }
+
+    RealtyClientInput:
+      type: object
+      properties:
+        name: { type: string }
+        phone: { type: string }
+        email: { type: string }
+        source: { type: string, enum: [app, whatsapp, phone, walk_in, website, ad, referral, import, other] }
+        wish: { type: object, properties: { purpose: { type: string }, budget_min: { type: string }, budget_max: { type: string }, bedrooms: { type: string }, area_min: { type: string }, city: { type: string }, note: { type: string } } }
+
+    RealtyClientForm:
+      type: object
+      required: [name, phone, email, source, currency, area_unit, wish, can_delete]
+      properties:
+        name: { type: string }
+        phone: { type: string }
+        email: { type: string }
+        source: { type: string, enum: [app, whatsapp, phone, walk_in, website, ad, referral, import, other] }
+        currency: { type: string }
+        area_unit: { type: string, enum: [m2, ft2] }
+        wish: { type: object, properties: { purpose: { type: string }, budget_min: { type: string }, budget_max: { type: string }, bedrooms: { type: string }, area_min: { type: string }, city: { type: string }, note: { type: string } } }
+        can_delete: { type: boolean }
+
+    RealtyTermsInput:
+      type: object
+      properties:
+        price: { type: string }
+        down: { type: string }
+        years: { type: string }
+        every: { type: integer, enum: [1, 3, 6, 12], description: Months between instalments. }
+        starts_on: { type: string, example: 2027-01-15 }
+        commission_percent: { type: string }
+        terms: { type: string }
+
+    RealtyTerms:
+      type: object
+      required: [currency, price, down, years, every, starts_on, commission_percent, terms]
+      properties:
+        currency: { type: string }
+        price: { type: string }
+        down: { type: string }
+        years: { type: string }
+        every: { type: integer, enum: [1, 3, 6, 12], description: Months between instalments. }
+        starts_on: { type: string, example: 2027-01-15 }
+        commission_percent: { type: string }
+        terms: { type: string }
 
     Ride:
       type: object

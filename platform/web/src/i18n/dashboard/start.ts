@@ -34,7 +34,7 @@ export const en = {
   templates: "{count, plural, one {{count} template} other {{count} templates}}",
   templatesFor: "Show the templates for",
   allTemplates: "All",
-  groups: { teaching: "Teaching", food: "Food & groceries", rides: "Delivery, rides & travel", cars: "Cars" },
+  groups: { teaching: "Teaching", food: "Food & groceries", rides: "Delivery, rides & travel", cars: "Cars", property: "Real estate" },
   badgeEditor: "App editor",
   badgeStudio: "STUDIO",
   notSureTitle: "Not sure, or something else?",
@@ -69,6 +69,8 @@ export const en = {
     travel: { name: "Hotels and flights", line: "Stays, your own flights and both as one trip" },
     // 278 Majd Motors.
     car_showroom: { name: "Car showroom", line: "Cars for sale and rent, test drives and a deposit in the app" },
+    // 310.8 Nasma.
+    realty: { name: "Real estate company", line: "Projects, units, instalments, visits and a CRM" },
     flowers: { name: "Flower shop", line: "Bouquets, delivery days and a gift checkout" },
     clothes: { name: "Clothes shop", line: "Sizes and colours, the category menu and complete the look" },
     // 209 Cosmetics
@@ -204,6 +206,7 @@ export const en = {
     hotels: { count: "{count, plural, one {{count} hotel with its rooms and flights} other {{count} hotels with their rooms and flights}}", inside: "{count, plural, one {hotel inside} other {hotels inside}}", own: "Put in your own hotels and flights", open: "Open my hotels", has: "{count, plural, one {{count} hotel} other {{count} hotels}}" },
     // 278 Majd Motors' cars.
     cars: { count: "{count, plural, one {{count} car for sale or rent} other {{count} cars for sale and for rent}}", inside: "{count, plural, one {car inside} other {cars inside}}", own: "Put in your own cars", open: "Open my cars", has: "{count, plural, one {{count} car} other {{count} cars}}" },
+    projects: { count: "{count, plural, one {{count} project or property} other {{count} projects and properties}}", inside: "{count, plural, one {project inside} other {projects inside}}", own: "Put in your own projects", open: "Open my projects", has: "{count, plural, one {{count} project} other {{count} projects}}" },
   },
   first: {
     title: "Your first steps",
@@ -257,7 +260,7 @@ export const ar: Messages = {
   templates: "{count, plural, one {تمبلت واحد} two {تمبلتين} few {{count} تمبلتات} many {{count} تمبلت} other {{count} تمبلت}}",
   templatesFor: "اعرض تمبلتات",
   allTemplates: "الكل",
-  groups: { teaching: "التعليم", food: "الأكل والبقالة", rides: "التوصيل والمشاوير والسفر", cars: "العربيات" },
+  groups: { teaching: "التعليم", food: "الأكل والبقالة", rides: "التوصيل والمشاوير والسفر", cars: "العربيات", property: "العقارات" },
   badgeEditor: "محرر التطبيق",
   badgeStudio: "STUDIO",
   notSureTitle: "مش متأكد، أو شغلك حاجة تانية؟",
@@ -291,6 +294,8 @@ export const ar: Messages = {
     school: { name: "مدرسة", line: "أولياء أمور ومدرسين وفصول ومصاريف والباص" },
     travel: { name: "فنادق وطيران", line: "إقامة وطياراتك وجوه رحلة واحدة" },
     car_showroom: { name: "معرض عربيات", line: "عربيات للبيع والإيجار وتجربة قيادة وعربون في التطبيق" },
+    // 310.8 Nasma.
+    realty: { name: "شركة عقارات", line: "مشاريع ووحدات وأقساط ومعاينات ونظام متابعة العملاء" },
     flowers: { name: "محل ورد", line: "بوكيهات ومواعيد توصيل ودفع كهدية" },
     clothes: { name: "محل هدوم", line: "مقاسات وألوان، وقايمة الأقسام، وكمّل الإطلالة" },
     // 209 Cosmetics
@@ -424,6 +429,7 @@ export const ar: Messages = {
     schoolClasses: { count: "{count, plural, one {فصل واحد بناسه} two {فصلين بناسهم} few {{count} فصول بناسها} many {{count} فصل بناسهم} other {{count} فصل بناسهم}}", inside: "{count, plural, one {فصل جاهز} two {فصلين جاهزين} few {فصول جاهزة} many {فصل جاهز} other {فصل جاهز}}", own: "حط مدرستك إنت", open: "افتح ناس مدرستي", has: "{count, plural, one {فصل واحد} two {فصلين} few {{count} فصول} many {{count} فصل} other {{count} فصل}}" },
     hotels: { count: "{count, plural, one {فندق واحد بأوضه ورحلاته} two {فندقين بأوضهم ورحلاتهم} few {{count} فنادق بأوضها ورحلاتها} many {{count} فندق بأوضهم ورحلاتهم} other {{count} فندق بأوضهم ورحلاتهم}}", inside: "{count, plural, one {فندق جاهز} two {فندقين جاهزين} few {فنادق جاهزة} many {فندق جاهز} other {فندق جاهز}}", own: "حط فنادقك ورحلاتك إنت", open: "افتح فنادقي", has: "{count, plural, one {فندق واحد} two {فندقين} few {{count} فنادق} many {{count} فندق} other {{count} فندق}}" },
     cars: { count: "{count, plural, one {عربية واحدة للبيع أو الإيجار} two {عربيتين للبيع والإيجار} few {{count} عربيات للبيع والإيجار} many {{count} عربية للبيع والإيجار} other {{count} عربية للبيع والإيجار}}", inside: "{count, plural, one {عربية جاهزة} two {عربيتين جاهزين} few {عربيات جاهزة} many {عربية جاهزة} other {عربية جاهزة}}", own: "حط عربياتك إنت", open: "افتح عربياتي", has: "{count, plural, one {عربية واحدة} two {عربيتين} few {{count} عربيات} many {{count} عربية} other {{count} عربية}}" },
+    projects: { count: "{count, plural, one {مشروع واحد} two {مشروعين} few {{count} مشاريع وعقارات} many {{count} مشروع وعقار} other {{count} مشروع وعقار}}", inside: "{count, plural, one {مشروع جاهز} two {مشروعين جاهزين} few {مشاريع جاهزة} many {مشروع جاهز} other {مشروع جاهز}}", own: "حط مشاريعك إنت", open: "افتح مشاريعي", has: "{count, plural, one {مشروع واحد} two {مشروعين} few {{count} مشاريع} many {{count} مشروع} other {{count} مشروع}}" },
   },
   first: {
     title: "أول خطواتك",
@@ -474,7 +480,7 @@ export const tr: Messages = {
   templates: "{count, plural, other {{count} şablon}}",
   templatesFor: "Şablonları göster",
   allTemplates: "Tümü",
-  groups: { teaching: "Eğitim", food: "Yemek ve market", rides: "Kurye, yolculuk ve seyahat", cars: "Otomobil" },
+  groups: { teaching: "Eğitim", food: "Yemek ve market", rides: "Kurye, yolculuk ve seyahat", cars: "Otomobil", property: "Gayrimenkul" },
   badgeEditor: "Uygulama düzenleyicisi",
   badgeStudio: "STUDIO",
   notSureTitle: "Emin değil misiniz, ya da başka bir iş mi?",
@@ -508,6 +514,8 @@ export const tr: Messages = {
     school: { name: "Okul", line: "Veliler, öğretmenler, sınıflar, ücretler ve servis" },
     travel: { name: "Otel ve uçuş", line: "Konaklama, kendi uçuşlarınız ve ikisi tek seyahatte" },
     car_showroom: { name: "Oto galerisi", line: "Satılık ve kiralık araçlar, test sürüşü ve uygulamada kapora" },
+    // 310.8 Nasma.
+    realty: { name: "Gayrimenkul şirketi", line: "Projeler, daireler, taksitler, ziyaretler ve CRM" },
     flowers: { name: "Çiçekçi", line: "Buketler, teslimat günleri ve hediye ödemesi" },
     clothes: { name: "Giyim mağazası", line: "Beden ve renkler, kategori menüsü ve görünümü tamamla" },
     // 209 Cosmetics
@@ -641,6 +649,7 @@ export const tr: Messages = {
     schoolClasses: { count: "{count, plural, other {insanlarıyla {count} sınıf}}", inside: "{count, plural, other {hazır sınıf}}", own: "Kendi okulunuzu koyun", open: "Okulumun kişilerini aç", has: "{count, plural, other {{count} sınıf}}" },
     hotels: { count: "{count, plural, other {odaları ve uçuşlarıyla {count} otel}}", inside: "{count, plural, other {hazır otel}}", own: "Kendi otellerinizi ve uçuşlarınızı koyun", open: "Otellerimi aç", has: "{count, plural, other {{count} otel}}" },
     cars: { count: "{count, plural, other {satılık ve kiralık {count} araç}}", inside: "{count, plural, other {hazır araç}}", own: "Kendi araçlarınızı koyun", open: "Araçlarımı aç", has: "{count, plural, other {{count} araç}}" },
+    projects: { count: "{count, plural, other {{count} proje ve gayrimenkul}}", inside: "{count, plural, other {hazır proje}}", own: "Kendi projelerinizi koyun", open: "Projelerimi aç", has: "{count, plural, other {{count} proje}}" },
   },
   first: {
     title: "İlk adımlarınız",

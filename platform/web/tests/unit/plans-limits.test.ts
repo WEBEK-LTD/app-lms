@@ -46,6 +46,8 @@ describe("13.1 plans", () => {
       "studio_6",
       "studio_7",
       "studio_8",
+      // 310.8 The real estate company's own.
+      "studio_9",
     ]);
     // 138 Every plan includes "We publish for you".
     expect(PLAN_INFO.starter.features).toEqual(["push", "page_editor_basic", "auto_publish"]);

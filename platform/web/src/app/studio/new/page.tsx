@@ -62,6 +62,7 @@ export default async function NewStudioProjectPage({ searchParams }: PageProps<"
   const travel = kindById("travel");
   const community = kindById("community");
   const showroom = kindById("car_showroom");
+  const realty = kindById("realty");
   const academy = kindById("academy");
   // 124.6 The premium academy: an academy with its template for the whole project already chosen (step 3 still offers the others).
   const premium = academy && offered.includes(academy) ? premiumAcademyChoice(choiceOf(academy), t("studio.tpl_academy_premium"), t("studio.kindPremiumAcademyText")) : null;
@@ -99,6 +100,8 @@ export default async function NewStudioProjectPage({ searchParams }: PageProps<"
       : { id: "travel", name: t("studio.kindTravel"), icon: "travel_explore", sources: [], text: t("studio.soon"), soon: true },
     // 235 Only while Admin › Switches has app_type:community on (it is off until then), so no "Soon" card either.
     ...(community && offered.includes(community) ? [{ ...choiceOf(community), name: t("studio.kindCommunity"), icon: "groups", text: t("studio.kindCommunityText"), soon: false }] : []),
+    // 310.8 The real estate company, launched: offered while app_type:realty is on (it is by default).
+    ...(realty && offered.includes(realty) ? [{ ...choiceOf(realty), name: t("studio.kindRealty"), icon: "location_city", text: t("studio.kindRealtyText"), soon: false }] : []),
     // 260.8 The car showroom, launched: offered while app_type:car_showroom is on (it is by default), else soon, as the others.
     showroom && offered.includes(showroom)
       ? { ...choiceOf(showroom), name: t("studio.kindShowroom"), icon: "directions_car", text: t("studio.kindShowroomText"), soon: false }

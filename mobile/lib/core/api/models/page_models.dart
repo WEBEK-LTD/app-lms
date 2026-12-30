@@ -481,6 +481,13 @@ enum BuiltInScreen {
   showroomSell,
   showroomSaved,
   myShowroom,
+
+  /// 310 A real estate company: exploring its projects, the search, the
+  /// saved homes, and the person's visits and contract.
+  realtyHome,
+  realtySearch,
+  realtySaved,
+  myRealty,
 }
 
 enum OpenIn { inApp, browser }
@@ -660,6 +667,9 @@ enum ItemSource {
 
   /// 260 A car showroom's cars (each opens the car's page).
   showroomCars,
+
+  /// 310 A real estate company's projects (each opens the project's page).
+  realtyProjects,
 }
 
 /// An entry from a list source, for `item` actions.

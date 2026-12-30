@@ -15150,4 +15150,369 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get flowerViewIndex => 'Указатель';
+
+  @override
+  String get realtyTabHome => 'Обзор';
+
+  @override
+  String get realtyTabMine => 'Мой дом';
+
+  @override
+  String get realtyProjects => 'Проекты';
+
+  @override
+  String get realtyProperties => 'Объекты';
+
+  @override
+  String realtyFrom(String price) {
+    return 'От $price';
+  }
+
+  @override
+  String get realtyAskPrice => 'Цена по запросу';
+
+  @override
+  String get realtyForSale => 'Продажа';
+
+  @override
+  String get realtyForRent => 'Аренда';
+
+  @override
+  String get realtyReadyNow => 'Готово к заселению';
+
+  @override
+  String realtyHandover(String date) {
+    return 'Сдача: $date';
+  }
+
+  @override
+  String realtyArea(String area) {
+    return '$area м²';
+  }
+
+  @override
+  String realtyAreaFeet(String area) {
+    return '$area фут²';
+  }
+
+  @override
+  String realtyFloor(String floor) {
+    return '$floor этаж';
+  }
+
+  @override
+  String get realtyGround => 'Первый этаж';
+
+  @override
+  String realtyUnit(String code) {
+    return 'Квартира $code';
+  }
+
+  @override
+  String get realtyAvailable => 'Свободна';
+
+  @override
+  String get realtyReserved => 'Забронирована';
+
+  @override
+  String get realtySold => 'Продана';
+
+  @override
+  String get realtySeeProject => 'Смотреть проект';
+
+  @override
+  String get realtyPickFloor => 'Нажмите на этаж, чтобы увидеть квартиры';
+
+  @override
+  String get realtyModels => 'Планировки';
+
+  @override
+  String get realtyFeatures => 'Преимущества';
+
+  @override
+  String get realtyAbout => 'Описание';
+
+  @override
+  String get realtyLocation => 'Расположение';
+
+  @override
+  String get realtyOpenMap => 'Открыть карту';
+
+  @override
+  String get realtyFloorPlan => 'План квартиры';
+
+  @override
+  String get realtyTour => 'Прогулка внутри';
+
+  @override
+  String get realtyTourHint => 'Проведите, чтобы осмотреться';
+
+  @override
+  String get realtyVideo => 'Смотреть видео';
+
+  @override
+  String get realtyInstalments => 'Ваша рассрочка';
+
+  @override
+  String get realtyDown => 'Первый взнос';
+
+  @override
+  String realtyOverYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'На $count лет',
+      few: 'На $count года',
+      one: 'На $count год',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get realtyEvery1 => 'в месяц';
+
+  @override
+  String get realtyEvery3 => 'раз в 3 месяца';
+
+  @override
+  String get realtyEvery6 => 'раз в 6 месяцев';
+
+  @override
+  String get realtyEvery12 => 'в год';
+
+  @override
+  String get realtyPlanNote => 'Взнос и платежи в сумме равны цене.';
+
+  @override
+  String get realtyBookVisit => 'Записаться на просмотр';
+
+  @override
+  String get realtyAsk => 'Задать вопрос';
+
+  @override
+  String get realtyAskHint => 'Что вы хотите узнать?';
+
+  @override
+  String get realtySend => 'Отправить';
+
+  @override
+  String get realtyAsked => 'Отправлено. Офис свяжется с вами.';
+
+  @override
+  String get realtyChooseDay => 'Выберите день';
+
+  @override
+  String get realtyChooseTime => 'Выберите время';
+
+  @override
+  String get realtyNote => 'Что-то добавить? (необязательно)';
+
+  @override
+  String get realtyVisitBooked => 'Вы записаны на просмотр';
+
+  @override
+  String get realtyVisitBookedText => 'Офис скоро подтвердит.';
+
+  @override
+  String get realtyNoSlots =>
+      'Сейчас нет свободного времени. Свяжитесь с офисом.';
+
+  @override
+  String get realtyCall => 'Позвонить';
+
+  @override
+  String get realtySearchHint => 'Проект, район или номер';
+
+  @override
+  String get realtyAny => 'Все';
+
+  @override
+  String get realtyBudget => 'Бюджет';
+
+  @override
+  String realtyUpTo(String price) {
+    return 'До $price';
+  }
+
+  @override
+  String get realtyKind => 'Тип';
+
+  @override
+  String get realtyBedroomsLabel => 'Спальни';
+
+  @override
+  String get realtyBathroomsLabel => 'Ванные';
+
+  @override
+  String get realtyAreaLabel => 'Площадь';
+
+  @override
+  String get realtyPriceLabel => 'Цена';
+
+  @override
+  String get realtyFloorLabel => 'Этаж';
+
+  @override
+  String realtyAtLeast(int count) {
+    return '$count+';
+  }
+
+  @override
+  String realtyShowHomes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Показать $count вариантов',
+      few: 'Показать $count варианта',
+      one: 'Показать $count вариант',
+      zero: 'Ничего нет',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyAvailableCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count квартир свободно',
+      few: '$count квартиры свободны',
+      one: '$count квартира свободна',
+      zero: 'Свободных нет',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyBedrooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count спален',
+      few: '$count спальни',
+      one: '$count спальня',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get realtyClear => 'Сбросить';
+
+  @override
+  String get realtyFilters => 'Фильтр';
+
+  @override
+  String get realtySortArea => 'Сначала большие';
+
+  @override
+  String get realtyNothing => 'Ничего не найдено';
+
+  @override
+  String get realtyNothingText => 'Измените поиск или спросите офис.';
+
+  @override
+  String get realtySavedEmpty => 'Пока ничего не сохранено';
+
+  @override
+  String get realtySavedEmptyText =>
+      'Нажмите на сердечко, чтобы сохранить и сравнить.';
+
+  @override
+  String get realtyCompare => 'Сравнить';
+
+  @override
+  String get realtyCompareText => 'Выберите два или три варианта.';
+
+  @override
+  String get realtySave => 'Сохранить';
+
+  @override
+  String get realtyUnsave => 'Убрать из сохранённых';
+
+  @override
+  String get realtyVisits => 'Мои просмотры';
+
+  @override
+  String get realtyVisitRequested => 'Ожидает подтверждения';
+
+  @override
+  String get realtyVisitConfirmed => 'Подтверждено';
+
+  @override
+  String get realtyVisitDone => 'Состоялся';
+
+  @override
+  String get realtyVisitMissed => 'Не состоялся';
+
+  @override
+  String get realtyVisitCancelled => 'Отменён';
+
+  @override
+  String get realtyCancelVisit => 'Отменить просмотр';
+
+  @override
+  String get realtyCancelVisitSure => 'Отменить этот просмотр?';
+
+  @override
+  String realtyContract(String number) {
+    return 'Договор $number';
+  }
+
+  @override
+  String get realtyContractRead => 'Прочитать и согласиться';
+
+  @override
+  String get realtyPaid => 'Оплачено';
+
+  @override
+  String get realtyLeft => 'Осталось';
+
+  @override
+  String realtyNextPayment(String amount, String date) {
+    return 'Следующий платёж: $amount, $date';
+  }
+
+  @override
+  String get realtyLate => 'Просрочен';
+
+  @override
+  String get realtyPayments => 'Платежи';
+
+  @override
+  String realtyInstalmentN(String n) {
+    return 'Платёж $n';
+  }
+
+  @override
+  String get realtyTerms => 'Условия';
+
+  @override
+  String get realtyAgree => 'Я прочитал(а) договор и согласен(на).';
+
+  @override
+  String get realtyFullName => 'Ваше полное имя';
+
+  @override
+  String get realtySign => 'Согласиться и подписать';
+
+  @override
+  String realtySigned(String date, String name) {
+    return 'Подписано: $name, $date';
+  }
+
+  @override
+  String get realtySignedDone => 'Подписано. Поздравляем с новым домом!';
+
+  @override
+  String get realtyMineEmpty => 'Здесь будут ваши просмотры и договор';
+
+  @override
+  String get realtySignInText =>
+      'Войдите, чтобы видеть просмотры, договор и платежи.';
+
+  @override
+  String get realtyNoProjects => 'Первые проекты скоро появятся';
+
+  @override
+  String get realtyOffice => 'Свяжитесь с нами';
 }

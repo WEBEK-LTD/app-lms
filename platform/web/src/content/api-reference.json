@@ -2529,6 +2529,116 @@
       ]
     },
     {
+      "name": "Realty",
+      "description": "Real estate company apps, on Yallapp's hosted API. The company enters its projects (their buildings, models and homes) and the properties it sells or rents one by one in the dashboard. People see them, look around a home's rooms, search, save homes, ask about one and book a visit in the office's hours; whoever asks or books becomes a client the company's team follows up. A home put on hold, reserved or sold says so without its price. A contract the office sends is read and agreed to in the app by the client's name, then shows what is paid and what is due next; nothing is paid in the app. The office's answers come as `realty_update` pushes. Messages with the office use the chat (`/chat`). Amounts are in hundredths of the office's currency.",
+      "endpoints": [
+        {
+          "id": "getRealtyHome",
+          "method": "GET",
+          "path": "/realty/home",
+          "summary": "The company's projects and properties",
+          "description": "Published projects, up to 12 free properties by themselves, and what the search offers.",
+          "access": "public"
+        },
+        {
+          "id": "getRealtyProject",
+          "method": "GET",
+          "path": "/realty/projects/{project_id}",
+          "summary": "One project, with every home of its buildings",
+          "description": null,
+          "access": "public"
+        },
+        {
+          "id": "getRealtyUnit",
+          "method": "GET",
+          "path": "/realty/units/{unit_id}",
+          "summary": "One home",
+          "description": null,
+          "access": "public"
+        },
+        {
+          "id": "searchRealty",
+          "method": "GET",
+          "path": "/realty/search",
+          "summary": "Search the free homes",
+          "description": "Words are found in any spelling, in the name, number, kind, project and place.",
+          "access": "public"
+        },
+        {
+          "id": "listRealtySlots",
+          "method": "GET",
+          "path": "/realty/slots",
+          "summary": "The days and times a visit can be booked",
+          "description": "No days when the office takes no visits in the app. Times are the office's.",
+          "access": "public"
+        },
+        {
+          "id": "getMyRealty",
+          "method": "GET",
+          "path": "/me/realty",
+          "summary": "The person's visits and contracts",
+          "description": "Contracts the office sent or that are signed; a draft is never here.",
+          "access": "signed-in"
+        },
+        {
+          "id": "listRealtySaved",
+          "method": "GET",
+          "path": "/me/realty/saved",
+          "summary": "The person's saved homes",
+          "description": "Homes no longer shown are left out.",
+          "access": "signed-in"
+        },
+        {
+          "id": "saveRealtyUnit",
+          "method": "PUT",
+          "path": "/me/realty/saved/{unit_id}",
+          "summary": "Save a home",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "unsaveRealtyUnit",
+          "method": "DELETE",
+          "path": "/me/realty/saved/{unit_id}",
+          "summary": "Stop saving a home",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "askRealty",
+          "method": "POST",
+          "path": "/me/realty/questions",
+          "summary": "Ask the office about a home, a project or itself",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "bookRealtyVisit",
+          "method": "POST",
+          "path": "/me/realty/viewings",
+          "summary": "Book a visit",
+          "description": "`requested` until the office confirms it (`realty_update` push). `409`: `slot_unavailable` (not a slot of that day), `slot_taken` (taken meanwhile), `too_many` (5 waiting already).",
+          "access": "signed-in"
+        },
+        {
+          "id": "cancelRealtyVisit",
+          "method": "POST",
+          "path": "/me/realty/viewings/{viewing_id}/cancel",
+          "summary": "Cancel a visit",
+          "description": "Before it starts. `409 not_cancellable` otherwise.",
+          "access": "signed-in"
+        },
+        {
+          "id": "signRealtyContract",
+          "method": "POST",
+          "path": "/me/realty/contracts/{contract_id}/sign",
+          "summary": "Agree to a contract",
+          "description": "`409 not_available` when the office changed it meanwhile. Signed already: answered as it is.",
+          "access": "signed-in"
+        }
+      ]
+    },
+    {
       "name": "Rides",
       "description": "Ride hailing, on Yallapp's hosted API. The rider sets the pickup and the drop-off, sees each of the company's vehicle types with its fare (`POST /rides/estimate`) and asks for a ride now or, when the company allows it, at a later time (`POST /rides`). The company's drivers get the request one at a time, nearest first, each with a few seconds to accept (`RidesConfig.matching`), or the company gives it to a driver from the dashboard. The rider follows the driver to the pickup and along the ride on the map, can share the ride with a link, call the company's emergency number, cancel (with the company's fee once the free minutes after a driver accepted are over), pay the fare in cash to the driver or by card on the company's payment page, and rate the driver. Fares, fees and the company's share are the company's: Yallapp sets none of them.",
       "endpoints": [

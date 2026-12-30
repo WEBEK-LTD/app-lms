@@ -25,6 +25,12 @@ import { handleHosted } from "@/lib/hosted/service";
 import type { OwnerDeps } from "@/lib/owner/http";
 import { COLLECTIONS } from "@/lib/owner/content/collections";
 import { handleOwner, ROUTES } from "@/lib/owner/service";
+import { sendContract, writeContract } from "@/lib/realty/contract-flow";
+import { addLead } from "@/lib/realty/leads";
+import { DEFAULT_REALTY_SETTINGS, EMPTY_PROJECT } from "@/lib/realty/settings";
+import { MemoryRealtyStore } from "@/lib/realty/store/memory";
+import { EMPTY_UNIT } from "@/lib/realty/units";
+import { bookViewing } from "@/lib/realty/viewings";
 import { inviteMember } from "@/lib/team/service";
 import { PLAN_INFO } from "@/lib/plans";
 import { teamInviteSchema } from "@/lib/validation";
@@ -92,7 +98,7 @@ function showroomCar(appId: string): ShowroomVehicleInput {
 }
 
 /** One app of each kind the Owner API serves. */
-type Kinds = Record<"shop" | "clinic" | "gym" | "school" | "news" | "estate" | "events" | "donations" | "delivery" | "food" | "rides" | "k12" | "taxi" | "travel" | "showroom", App>;
+type Kinds = Record<"shop" | "clinic" | "gym" | "school" | "news" | "estate" | "events" | "donations" | "delivery" | "food" | "rides" | "k12" | "taxi" | "travel" | "showroom" | "realty", App>;
 
 async function appsOf(store: MemoryStore, client: Client, name: string, courses: CourseSetup["courses"]): Promise<Kinds> {
   return {
@@ -125,11 +131,14 @@ async function appsOf(store: MemoryStore, client: Client, name: string, courses:
     travel: await addApp(store, client, { appType: "travel", appName: `${name} travel`, connector: { kind: "travel" }, catalogSettings: { ...DEFAULT_CATALOG_SETTINGS } }),
     // 260 A car showroom: cars for sale and for rent.
     showroom: await addApp(store, client, { appType: "car_showroom", appName: `${name} showroom`, connector: { kind: "showroom" }, catalogSettings: { ...DEFAULT_CATALOG_SETTINGS } }),
+    // 310 A real estate company: its projects, clients, visits and contracts (a store of its own).
+    realty: await addApp(store, client, { appType: "realty", appName: `${name} office`, connector: { kind: "realty" }, catalogSettings: { ...DEFAULT_CATALOG_SETTINGS } }),
   };
 }
 
 /** Which of the caller's apps a path is tried on, by its part after the app. */
 function kindFor(pattern: string[]): keyof Kinds {
+  if (pattern.includes("realty")) return "realty";
   const part = pattern[2] ?? "";
   if (part === "appointments") return "clinic";
   if (part === "members") return "gym";
@@ -145,9 +154,9 @@ function kindFor(pattern: string[]): keyof Kinds {
 }
 
 /** Every row of the store that names one of these IDs, as text: what the other client has. */
-function rowsOf(store: MemoryStore, ids: string[]): string {
+function rowsOf(stores: object[], ids: string[]): string {
   const rows: string[] = [];
-  const collections = Object.values(store as unknown as Record<string, unknown>);
+  const collections = stores.flatMap((store) => Object.values(store as Record<string, unknown>));
   for (const collection of collections) {
     const values = collection instanceof Map ? [...collection.values()] : Array.isArray(collection) ? collection : [];
     for (const row of values) {
@@ -161,6 +170,7 @@ function rowsOf(store: MemoryStore, ids: string[]): string {
 describe("79.3 one client never reaches another's data through the Owner API", () => {
   const store = new MemoryStore();
   world.store = store;
+  const realty = new MemoryRealtyStore();
   let mine: Kinds;
   let theirs: Kinds;
   let them: { user: User; client: Client };
@@ -173,6 +183,7 @@ describe("79.3 one client never reaches another's data through the Owner API", (
 
   const deps = (): OwnerDeps => ({
     store,
+    realty,
     now: NOW,
     ip: "198.51.100.7",
     signingSecret: SECRET,
@@ -769,6 +780,20 @@ describe("79.3 one client never reaches another's data through the Owner API", (
     );
     if (!theirDrive.ok) throw new Error("test drive");
     const theirOffer = await store.createShowroomSellRequest({ appId: showroomApp, userId: driver.id, status: "new", make: MARK, model: MARK, year: 2019, trim: null, mileageKm: 1, fuel: null, transmission: null, colour: null, askingCents: null, currency: "USD", notes: MARK, photos: [], contact: contactOf, offerCents: null, reply: null, lang: "en", createdAt: NOW, updatedAt: NOW });
+    // 310 Their project, homes, client, visit and contract.
+    const office = theirs.realty.id;
+    const theirProject = await realty.createProject({ ...EMPTY_PROJECT, appId: office, name: `${MARK} tower`, status: "published", position: 0, sample: false }, NOW);
+    const theirHome = (await realty.createUnit({ ...EMPTY_UNIT, appId: office, projectId: theirProject.id, buildingId: null, modelId: null, code: MARK, floor: 1, purpose: "sale", status: "available", priceCents: 1_000_000_00, leadId: null, active: true, position: 0, sample: false }, NOW))!;
+    const homeBuyer = (await store.createHostedUser({ appId: office, phone: "+201004447777", name: `${MARK} buyer`, email: null, city: null, now: NOW }))!;
+    const desk = { store: realty, now: NOW, by: them.user.id };
+    const { lead } = await addLead(desk, { appId: office, name: `${MARK} buyer`, phone: homeBuyer.phone, source: "app", userId: homeBuyer.id, agentId: them.user.id, note: MARK }, DEFAULT_REALTY_SETTINGS, new Set());
+    const theirVisit = await bookViewing(desk, lead, { unitId: theirHome.id, projectId: theirProject.id, what: MARK, at: new Date(NOW.getTime() + 86_400_000) }, DEFAULT_REALTY_SETTINGS);
+    if (typeof theirVisit === "string") throw new Error("visit");
+    const theirContract = (await writeContract(desk, lead, theirHome, { project: theirProject, area: null }, { priceCents: 1_000_000_00, downCents: 100_000_00, years: 1, every: 3, startsOn: "2026-11-01", commissionPercent: 2, terms: MARK }))!;
+    await sendContract(desk, theirContract);
+    const realtyIds = { project_id: String(theirProject.id), unit_id: String(theirHome.id), viewing_id: String(theirVisit.id), contract_id: String(theirContract.id) };
+    Object.assign(ids, { ...realtyIds, lead_id: String(lead.id), visit_id: realtyIds.viewing_id, payment_id: String((await realty.listInstalments({ appId: office, contractId: theirContract.id }))[0]!.id) });
+    Object.assign(hostedIds, realtyIds);
     Object.assign(hostedIds, {
       vehicle_id: String(theirCar.id),
       rental_id: String(theirRental.rental.id),
@@ -877,7 +902,7 @@ describe("79.3 one client never reaches another's data through the Owner API", (
   it("answers no path with the other client's objects, and changes none of them", async () => {
     const token = await signIn("mine@isolation.test");
     const theirIds = [them.client.id, them.user.id, ...Object.values(theirs).map((a) => a.id)];
-    const before = rowsOf(store, theirIds);
+    const before = rowsOf([store, realty], theirIds);
     let tried = 0;
     for (const route of ROUTES) {
       const names = route.pattern.filter((p) => p.startsWith(":")).map((p) => p.slice(1));
@@ -896,13 +921,13 @@ describe("79.3 one client never reaches another's data through the Owner API", (
       }
     }
     expect(tried).toBeGreaterThan(60);
-    expect(rowsOf(store, theirIds)).toBe(before);
+    expect(rowsOf([store, realty], theirIds)).toBe(before);
   });
 
   it("315 no entry of an app's content is the other client's, in any collection", async () => {
     const token = await signIn("mine@isolation.test");
     const theirIds = [them.client.id, them.user.id, ...Object.values(theirs).map((a) => a.id)];
-    const before = rowsOf(store, theirIds);
+    const before = rowsOf([store, realty], theirIds);
     const items = [...new Set(Object.values(ids))].filter((id) => /^[\w-]{1,40}$/.test(id));
     const seen = new Set<string>();
     const answered = new Set<string>();
@@ -924,7 +949,7 @@ describe("79.3 one client never reaches another's data through the Owner API", (
     // The ready messages of a gift card are the platform's, the same for everyone.
     expect([...answered]).toEqual(["card-messages"]);
     expect(seen.size).toBeGreaterThan(50);
-    expect(rowsOf(store, theirIds)).toBe(before);
+    expect(rowsOf([store, realty], theirIds)).toBe(before);
   }, 120_000);
 
   // The hosted API
@@ -946,6 +971,7 @@ describe("79.3 one client never reaches another's data through the Owner API", (
     if (/^\/taxi\//.test(route)) return "taxi";
     if (/^\/(travel|me\/travel)\//.test(route)) return "travel";
     if (/^\/(showroom|me\/showroom)\//.test(route)) return "showroom";
+    if (/^\/(realty|me\/realty)\//.test(route)) return "realty";
     return "shop";
   }
 
@@ -988,7 +1014,7 @@ describe("79.3 one client never reaches another's data through the Owner API", (
         assetUrl,
         platformUrl: "https://yallapp.test",
         // As the route gives them: the app's connector and its chat.
-        connector: connectorFor(app, KEY, { store, assetUrl, platformUrl: "https://yallapp.test", cardPayments: true, signingSecret: SECRET }),
+        connector: connectorFor(app, KEY, { store, assetUrl, platformUrl: "https://yallapp.test", cardPayments: true, signingSecret: SECRET, realty: { realty: async () => realty, settings: async () => DEFAULT_REALTY_SETTINGS, people: async () => new Set<string>() } }),
         chat: { storage: null, chunkBytes: 1024 },
       },
       { method, path: concrete.split("/").filter(Boolean), query: new URLSearchParams(), body, token },
@@ -1017,7 +1043,7 @@ describe("79.3 one client never reaches another's data through the Owner API", (
   });
 
   it("hosted: a customer of one client's app gets nothing with the other client's IDs", async () => {
-    const before = rowsOf(store, [them.client.id, ...Object.values(theirs).map((a) => a.id)]);
+    const before = rowsOf([store, realty], [them.client.id, ...Object.values(theirs).map((a) => a.id)]);
     let tried = 0;
     for (const op of hostedOperations()) {
       const app = mine[hostedKind(op.route)];
@@ -1025,17 +1051,17 @@ describe("79.3 one client never reaches another's data through the Owner API", (
       const where = `${op.method} ${op.route} on the caller's app`;
       // Taking something off the customer's own list: what isn't there is already off it.
       // 212 A store's wishlist, back in stock and the review of the caller: their own rows only, a no-op elsewhere.
-      if (op.method === "DELETE" && (/^\/me\/(favorites|wishlist|showroom\/saved)\//.test(op.route) || /^\/store\/(wishlist\/|products\/\{product_id\}\/(back-in-stock|reviews\/mine))/.test(op.route))) expect(result.status === 204 || result.status >= 400, where).toBe(true);
+      if (op.method === "DELETE" && (/^\/me\/(favorites|wishlist|showroom\/saved|realty\/saved)\//.test(op.route) || /^\/store\/(wishlist\/|products\/\{product_id\}\/(back-in-stock|reviews\/mine))/.test(op.route))) expect(result.status === 204 || result.status >= 400, where).toBe(true);
       else expect(result.status, where).toBeGreaterThanOrEqual(400);
       expect(JSON.stringify(result.body ?? null), where).not.toContain(MARK);
       tried++;
     }
     expect(tried).toBeGreaterThan(40);
-    expect(rowsOf(store, [them.client.id, ...Object.values(theirs).map((a) => a.id)])).toBe(before);
+    expect(rowsOf([store, realty], [them.client.id, ...Object.values(theirs).map((a) => a.id)])).toBe(before);
   });
 
   it("hosted: in the same app, one customer gets nothing of another's", async () => {
-    const before = rowsOf(store, theirCustomerIds);
+    const before = rowsOf([store, realty], theirCustomerIds);
     let tried = 0;
     for (const op of hostedOperations()) {
       // A customer's own things: devices, orders, appointments, inquiries, tickets and chat.
@@ -1050,7 +1076,7 @@ describe("79.3 one client never reaches another's data through the Owner API", (
       tried++;
     }
     expect(tried).toBeGreaterThan(10);
-    expect(rowsOf(store, theirCustomerIds)).toBe(before);
+    expect(rowsOf([store, realty], theirCustomerIds)).toBe(before);
   });
 
   it("hosted: a token of one app opens nothing in another", async () => {

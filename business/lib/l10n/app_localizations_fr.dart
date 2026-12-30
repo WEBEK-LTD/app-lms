@@ -5888,6 +5888,694 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get realtyClients => 'Clients';
+
+  @override
+  String get realtyNewToday => 'Nouveaux clients aujourd\'hui';
+
+  @override
+  String get realtyDay => 'La journée';
+
+  @override
+  String get realtyAll => 'Tous les clients';
+
+  @override
+  String get realtyLate => 'Pas encore appelés';
+
+  @override
+  String get realtyVisits => 'Visites';
+
+  @override
+  String get realtyDue => 'À contacter aujourd\'hui';
+
+  @override
+  String get realtyNothing => 'Rien ne vous attend';
+
+  @override
+  String get realtyNothingText =>
+      'Les nouveaux clients, les visites et les appels du jour apparaissent ici.';
+
+  @override
+  String get realtyNoClients => 'Aucun client ici';
+
+  @override
+  String get realtyOpen => 'En cours';
+
+  @override
+  String get realtyStageNew => 'Nouveau';
+
+  @override
+  String get realtyStageContacted => 'Contacté';
+
+  @override
+  String get realtyStageViewing => 'Visite';
+
+  @override
+  String get realtyStageNegotiation => 'Négociation';
+
+  @override
+  String get realtyStageWon => 'Vendu';
+
+  @override
+  String get realtyStageLost => 'Perdu';
+
+  @override
+  String get realtyAdd => 'Ajouter un client';
+
+  @override
+  String get realtyName => 'Nom';
+
+  @override
+  String get realtyPhone => 'Téléphone';
+
+  @override
+  String get realtyFrom => 'Comment il est venu';
+
+  @override
+  String get realtyFromPhone => 'Un appel';
+
+  @override
+  String get realtyFromWalkIn => 'Venu à l\'agence';
+
+  @override
+  String get realtyFromReferral => 'Recommandé';
+
+  @override
+  String get realtyFromAd => 'Une annonce';
+
+  @override
+  String get realtyFromOther => 'Autre';
+
+  @override
+  String get realtyAsks => 'Ce qu\'il demande';
+
+  @override
+  String realtyAdded(String name) {
+    return '$name a été ajouté';
+  }
+
+  @override
+  String get realtySaid => 'Ce qui s\'est passé';
+
+  @override
+  String get realtyHow => 'Comment cela s\'est-il passé ?';
+
+  @override
+  String get realtyInterested => 'Intéressé';
+
+  @override
+  String get realtyThinking => 'Il réfléchit';
+
+  @override
+  String get realtyNoAnswer => 'Pas de réponse';
+
+  @override
+  String get realtyNotInterested => 'Pas intéressé';
+
+  @override
+  String get realtyWhatSaid => 'Ce qui a été dit';
+
+  @override
+  String get realtyNext => 'Prochain contact';
+
+  @override
+  String get realtyInHour => 'Dans une heure';
+
+  @override
+  String get realtyTomorrow => 'Demain';
+
+  @override
+  String get realtyIn3Days => 'Dans 3 jours';
+
+  @override
+  String get realtyInWeek => 'Dans une semaine';
+
+  @override
+  String get realtyPickTime => 'Un autre moment';
+
+  @override
+  String get realtyKept => 'Enregistré dans son historique';
+
+  @override
+  String realtyMoved(String name, String stage) {
+    return '$name : $stage';
+  }
+
+  @override
+  String realtyWonTitle(String name) {
+    return '$name a acheté ?';
+  }
+
+  @override
+  String get realtyWonText => 'Son logement est marqué comme vendu.';
+
+  @override
+  String realtyLostTitle(String name) {
+    return '$name ne continue pas ?';
+  }
+
+  @override
+  String get realtyLostWhy => 'Pourquoi ? (facultatif)';
+
+  @override
+  String get realtyTheirUnit => 'Son logement';
+
+  @override
+  String get realtyDropUnit => 'En choisir un autre';
+
+  @override
+  String get realtySuits => 'Logements qui conviennent';
+
+  @override
+  String get realtyPick => 'Choisir';
+
+  @override
+  String get realtyOver => 'un peu au-dessus du budget';
+
+  @override
+  String get realtyAddVisit => 'Ajouter une visite';
+
+  @override
+  String get realtyVisitWhat => 'Ce qu\'il visitera';
+
+  @override
+  String get realtyVisitWhen => 'Quand';
+
+  @override
+  String get realtyVisitSave => 'Confirmer la visite';
+
+  @override
+  String get realtyVisitSaved => 'La visite est confirmée';
+
+  @override
+  String get realtyConfirm => 'Confirmer';
+
+  @override
+  String get realtyCame => 'Venu';
+
+  @override
+  String get realtyMissed => 'Pas venu';
+
+  @override
+  String get realtyCancelVisit => 'Annuler la visite';
+
+  @override
+  String get realtyCancelVisitText =>
+      'Le client est prévenu dans l\'application.';
+
+  @override
+  String get realtyWish => 'Ce qu\'il cherche';
+
+  @override
+  String get realtyContracts => 'Contrats';
+
+  @override
+  String get realtyAgent => 'Suivi par';
+
+  @override
+  String get realtyGive => 'Confier à quelqu\'un d\'autre';
+
+  @override
+  String get realtyNote => 'Écrire une note';
+
+  @override
+  String get realtyOffice => 'L\'agence';
+
+  @override
+  String get realtyProjects => 'Projets';
+
+  @override
+  String get realtyProperties => 'Biens séparés';
+
+  @override
+  String get realtyEverything => 'Tout';
+
+  @override
+  String get realtyFree => 'Disponible';
+
+  @override
+  String get realtyHeld => 'En attente';
+
+  @override
+  String get realtyReserved => 'Réservé';
+
+  @override
+  String get realtySoldUnits => 'Vendu';
+
+  @override
+  String get realtyNoUnits => 'Aucun logement ici';
+
+  @override
+  String get realtyFindUnit => 'Numéro ou nom du logement';
+
+  @override
+  String get realtyNoContracts => 'Aucun contrat ici';
+
+  @override
+  String get realtyDraft => 'Brouillon';
+
+  @override
+  String get realtySent => 'Envoyé';
+
+  @override
+  String get realtySigned => 'Signé';
+
+  @override
+  String get realtyCancelled => 'Annulé';
+
+  @override
+  String realtyDueSoon(String days) {
+    return 'À payer sous $days jours';
+  }
+
+  @override
+  String get realtyLateMoney => 'En retard';
+
+  @override
+  String get realtyPaymentsDue => 'Paiements dus';
+
+  @override
+  String get realtyPayments => 'Paiements';
+
+  @override
+  String get realtyPaid => 'Payé';
+
+  @override
+  String get realtyLeft => 'Reste';
+
+  @override
+  String get realtyCommission => 'Commission';
+
+  @override
+  String get realtyCommissionsDue => 'Commissions à payer';
+
+  @override
+  String get realtyClientPage => 'Ouvrir le client';
+
+  @override
+  String get realtyTerms => 'Conditions';
+
+  @override
+  String get realtyReport => 'Rapports';
+
+  @override
+  String get realtyReportHelp => 'Ventes, équipe et origine des clients';
+
+  @override
+  String get realtySeeApp => 'Voir l\'app';
+
+  @override
+  String get realtyThisMonth => 'Ce mois-ci';
+
+  @override
+  String get realtyLastMonth => 'Le mois dernier';
+
+  @override
+  String get realtyQuarter => '3 mois';
+
+  @override
+  String get realtyYear => 'Cette année';
+
+  @override
+  String get realtyNewClients => 'Nouveaux clients';
+
+  @override
+  String get realtySoldFor => 'Montant vendu';
+
+  @override
+  String get realtyTeam => 'L\'équipe';
+
+  @override
+  String get realtySources => 'Origine des clients';
+
+  @override
+  String realtyBought(String count) {
+    return '$count ont acheté';
+  }
+
+  @override
+  String get realtyNoReport => 'Rien sur cette période';
+
+  @override
+  String get realtyAddProject => 'Ajouter un projet';
+
+  @override
+  String get realtyAddProperty => 'Ajouter un bien';
+
+  @override
+  String get realtyAddUnit => 'Ajouter un lot';
+
+  @override
+  String get realtyEditProject => 'Modifier le projet';
+
+  @override
+  String get realtyDetails => 'Détails et photos';
+
+  @override
+  String get realtyPrices => 'Prix et paiement';
+
+  @override
+  String get realtyModels => 'Types';
+
+  @override
+  String get realtyUnits => 'Lots';
+
+  @override
+  String get realtyInApp => 'Visible dans l\'application';
+
+  @override
+  String get realtyInAppText => 'Visible par tous dès que vous l\'activez.';
+
+  @override
+  String get realtyProjectName => 'Nom du projet';
+
+  @override
+  String get realtyCity => 'Ville ou quartier';
+
+  @override
+  String get realtyAddress => 'Adresse';
+
+  @override
+  String get realtyHandover => 'Livraison';
+
+  @override
+  String get realtyReadyNow => 'Prêt maintenant';
+
+  @override
+  String get realtyPickMonth => 'Choisir le mois';
+
+  @override
+  String get realtyAbout => 'Description';
+
+  @override
+  String get realtyFeatures => 'Atouts';
+
+  @override
+  String get realtyFeaturesHint => 'Un par ligne.';
+
+  @override
+  String get realtyPhotos => 'Photos';
+
+  @override
+  String get realtyCover => 'Couverture';
+
+  @override
+  String get realtyAddPhotos => 'Ajouter des photos';
+
+  @override
+  String get realtyMakeCover => 'Mettre en couverture';
+
+  @override
+  String get realtyRemove => 'Retirer';
+
+  @override
+  String realtyPerMetre(String currency) {
+    return 'Prix du m² ($currency)';
+  }
+
+  @override
+  String realtyPerFoot(String currency) {
+    return 'Prix du pied carré ($currency)';
+  }
+
+  @override
+  String get realtyFloorPercent => 'Hausse par étage (%)';
+
+  @override
+  String get realtyPriceHelp =>
+      'Le prix de chaque lot est calculé d\'après sa surface et son étage à la création. Laissez vide pour saisir les prix vous-même.';
+
+  @override
+  String get realtyInstalments => 'En plusieurs fois';
+
+  @override
+  String get realtyCash => 'En une fois';
+
+  @override
+  String get realtyDownPercent => 'Acompte (%)';
+
+  @override
+  String get realtyYears => 'Sur combien d\'années';
+
+  @override
+  String get realtyEvery => 'Une échéance tous les';
+
+  @override
+  String get realtyMonth1 => '1 mois';
+
+  @override
+  String get realtyMonths6 => '6 mois';
+
+  @override
+  String get realtyMonths12 => '1 an';
+
+  @override
+  String get realtyAddModel => 'Ajouter un type';
+
+  @override
+  String get realtyModelsHelp =>
+      'Un type est un logement qui se répète : surface, pièces et photos, décrits une seule fois.';
+
+  @override
+  String get realtyBedrooms => 'Chambres';
+
+  @override
+  String get realtyBathrooms => 'Salles de bain';
+
+  @override
+  String realtyArea(String unit) {
+    return 'Surface ($unit)';
+  }
+
+  @override
+  String get realtyMakeUnits => 'Créer les lots';
+
+  @override
+  String get realtyMakeText =>
+      'Indiquez les étages et les logements : chaque lot est créé avec son numéro et son prix.';
+
+  @override
+  String get realtyBuildings => 'Bâtiments';
+
+  @override
+  String realtyBuildingN(String letter) {
+    return 'Bâtiment $letter';
+  }
+
+  @override
+  String get realtyAddBuilding => 'Un autre bâtiment';
+
+  @override
+  String get realtyFloors => 'Étages';
+
+  @override
+  String get realtyPerFloor => 'Logements par étage';
+
+  @override
+  String realtyHomeN(String n) {
+    return 'Logement $n';
+  }
+
+  @override
+  String get realtyAddHome => 'Un autre logement';
+
+  @override
+  String get realtyNoModel => 'Sans type';
+
+  @override
+  String get realtyGroundHomes => 'Il y a des logements au rez-de-chaussée';
+
+  @override
+  String get realtyRemake => 'Les recréer';
+
+  @override
+  String get realtyRemakeText =>
+      'Les lots actuels sont remplacés, avec tout ce que vous y aviez modifié.';
+
+  @override
+  String get realtyRemakeTaken =>
+      'Certains lots sont réservés ou vendus : ils ne peuvent pas être recréés. Modifiez un lot depuis sa page.';
+
+  @override
+  String get realtyDeleteProject => 'Supprimer le projet';
+
+  @override
+  String get realtyDeleteProjectText =>
+      'Tous ses lots sont supprimés aussi. C\'est définitif.';
+
+  @override
+  String realtyDeleteTitle(String name) {
+    return 'Supprimer $name ?';
+  }
+
+  @override
+  String get realtyNoUndo => 'C\'est définitif.';
+
+  @override
+  String get realtyDelete => 'Supprimer';
+
+  @override
+  String get realtyUnitCode => 'Numéro du lot';
+
+  @override
+  String get realtyReference => 'Référence';
+
+  @override
+  String get realtyTitle => 'Titre';
+
+  @override
+  String get realtyType => 'Type';
+
+  @override
+  String realtyPrice(String currency) {
+    return 'Prix ($currency)';
+  }
+
+  @override
+  String get realtyAskPrice =>
+      'Laissez vide pour afficher « Prix sur demande ».';
+
+  @override
+  String get realtyFloor => 'Étage';
+
+  @override
+  String get realtyForSale => 'À vendre';
+
+  @override
+  String get realtyForRent => 'À louer';
+
+  @override
+  String get realtyOfficeNote => 'Votre note';
+
+  @override
+  String get realtyOfficeNoteHint => 'Visible par votre équipe seulement.';
+
+  @override
+  String get realtyHoldUnit => 'Mettre en attente';
+
+  @override
+  String get realtyFromModel =>
+      'Ce que vous laissez vide vient du type du lot.';
+
+  @override
+  String get realtyEditClient => 'Modifier ses informations';
+
+  @override
+  String get realtyEmail => 'E-mail';
+
+  @override
+  String get realtyWants => 'Souhaite';
+
+  @override
+  String get realtyBuy => 'Acheter';
+
+  @override
+  String get realtyRent => 'Louer';
+
+  @override
+  String realtyBudgetFrom(String currency) {
+    return 'Budget minimum ($currency)';
+  }
+
+  @override
+  String realtyBudgetTo(String currency) {
+    return 'Budget maximum ($currency)';
+  }
+
+  @override
+  String get realtyBedroomsLeast => 'Chambres, au moins';
+
+  @override
+  String realtyAreaLeast(String unit) {
+    return 'Surface, au moins ($unit)';
+  }
+
+  @override
+  String get realtyAnythingElse => 'Autre chose';
+
+  @override
+  String get realtyDeleteClient => 'Supprimer le client';
+
+  @override
+  String get realtyDeleteClientText =>
+      'Tout son historique est supprimé aussi. C\'est définitif.';
+
+  @override
+  String get realtyWriteContract => 'Rédiger un contrat';
+
+  @override
+  String realtyAgreedPrice(String currency) {
+    return 'Prix convenu ($currency)';
+  }
+
+  @override
+  String realtyDown(String currency) {
+    return 'Acompte ($currency)';
+  }
+
+  @override
+  String get realtyYearsHint => '0 si tout est payé en une fois.';
+
+  @override
+  String get realtyStarts => 'Premier paiement le';
+
+  @override
+  String get realtyCommissionPercent => 'Commission (%)';
+
+  @override
+  String get realtyContractHelp =>
+      'Les échéances sont calculées pour vous. Personne ne le voit avant l\'envoi.';
+
+  @override
+  String get realtySendContract => 'Envoyer dans l\'application du client';
+
+  @override
+  String get realtyContractSent => 'Envoyé au client';
+
+  @override
+  String get realtyNoApp =>
+      'Ce client ne s\'est pas connecté à votre application : impossible de le lui envoyer. Faites-le signer sur papier, ou demandez-lui de se connecter avec son numéro.';
+
+  @override
+  String get realtySignPaper => 'Signé sur papier';
+
+  @override
+  String get realtySignText => 'Le lot devient vendu.';
+
+  @override
+  String get realtyEditContract => 'Modifier le contrat';
+
+  @override
+  String get realtyEditSent =>
+      'Le client a déjà celui-ci. Une fois modifié, renvoyez-le.';
+
+  @override
+  String get realtyCancelContract => 'Annuler le contrat';
+
+  @override
+  String realtyCancelContractTitle(String number) {
+    return 'Annuler le contrat $number ?';
+  }
+
+  @override
+  String get realtyGotIt => 'Marquer comme reçu';
+
+  @override
+  String get realtyNotGot => 'Il n\'a pas été reçu';
+
+  @override
+  String get realtyPaidToThem => 'Marquer comme versée';
+
+  @override
+  String get realtyNotPaid => 'Elle n\'a pas été versée';
+
+  @override
+  String get realtyLeaveTitle => 'Quitter sans enregistrer ?';
+
+  @override
+  String get realtyLeave => 'Quitter';
+
+  @override
   String get contractTitle => 'Contrat avec Yallapp';
 
   @override
@@ -6908,6 +7596,61 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Vu $count fois',
       one: 'Vu une fois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clients pas encore appelés',
+      one: '$count client pas encore appelé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyVisits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count visites attendent votre réponse',
+      one: '$count visite attend votre réponse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clients à contacter aujourd\'hui',
+      one: '$count client à contacter aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyWillMake(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lots seront créés',
+      one: '$count lot sera créé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtySendingPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Envoi de $count photos…',
+      one: 'Envoi de $count photo…',
     );
     return '$_temp0';
   }

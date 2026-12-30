@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { formatNumber } from "@/i18n/format";
-import { KINDS } from "@/lib/app/kinds";
+import { PUBLIC_KINDS } from "@/lib/app/kinds";
 import { integrationMark, WORKS_WITH_BRANDS } from "@/lib/brands";
 import { whatsappLines } from "@/lib/contact-lines";
 import { contentPage, faqMarkdown } from "@/lib/content/site";
@@ -84,11 +84,11 @@ describe("299.7 the features page counts what the app has", () => {
 
 describe("299.7 the kinds come from the registry, in every language", () => {
   it("each kind in how it works, those only Studio makes in the FAQ and on the Solutions page", async () => {
-    const studioOnly = KINDS.filter((kind) => STUDIO_ONLY_KINDS.has(kind.id));
+    const studioOnly = PUBLIC_KINDS.filter((kind) => STUDIO_ONLY_KINDS.has(kind.id));
     expect(studioOnly).toHaveLength(STUDIO_ONLY_KINDS.size);
     for (const lang of LANGS) {
       const line = stepsFor(lang)[1]!.details[0]!;
-      for (const kind of KINDS) expect(line, lang).toContain(kindNameFor(lang, kind.name));
+      for (const kind of PUBLIC_KINDS) expect(line, lang).toContain(kindNameFor(lang, kind.name));
       const answers = faqFor(lang)[1]!.items.map((item) => item.a);
       const solutions = await main(await SolutionsPage({ lang }));
       for (const kind of studioOnly) {

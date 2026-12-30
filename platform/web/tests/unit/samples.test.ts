@@ -13,7 +13,8 @@ import { previewConfigResult } from "@/lib/preview/service";
 import { createPreviewToken } from "@/lib/preview/token";
 import * as CONTENT from "@/lib/samples/content";
 import { SAMPLE_MENU, SAMPLE_PRODUCTS, sampleLang, type Tri } from "@/lib/samples/content";
-import { askAfterOwnEntry, canHaveSamples, countList, listsForSources, sampleListsOf, sampleTotal, samplesBlockedMessage, sourcesIn, type SampleList } from "@/lib/samples/lists";
+import { askAfterOwnEntry, canHaveSamples, countList, listsForSources, sampleListsOf, sampleTotal, samplesBlockedMessage, type SampleList } from "@/lib/samples/lists";
+import { sourcesIn } from "@/lib/samples/sources";
 import { roundPrice, samplePrice } from "@/lib/samples/money";
 import { removeSamples } from "@/lib/samples/remove";
 import { appMainLanguage, seedSamples } from "@/lib/samples/seed";
@@ -63,6 +64,8 @@ const EXPECTED: Record<SampleList, [number, number]> = {
   flights: [295, 320],
   // 260 B The showroom's eleven cars: nine for sale (new, used, two classics) and two for rent.
   showroom_cars: [11, 11],
+  // 310 Two projects (a tower and six villas) and three properties by themselves.
+  realty_projects: [5, 5],
 };
 
 /** The lists 110.2's samples fill: all but the school demo's own. */

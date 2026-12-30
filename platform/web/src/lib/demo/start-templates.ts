@@ -141,7 +141,7 @@ export function templateScreens(t: StartTemplate): readonly AppScreen[] {
 // ——— The page's sections ———
 
 /** What a business does, as the buttons over the templates say it: Studio's own kinds, then its shops' sections. */
-export const SHELF_GROUPS = ["teaching", "food", "rides", "cars", ...SHOP_SECTIONS] as const;
+export const SHELF_GROUPS = ["teaching", "food", "rides", "cars", "property", ...SHOP_SECTIONS] as const;
 export type ShelfGroup = (typeof SHELF_GROUPS)[number];
 
 /** The group of a demo that isn't a shop type. */
@@ -156,6 +156,7 @@ const DEMO_GROUP: Partial<Record<StudioDemoId, ShelfGroup>> = {
   taxi: "rides",
   travel: "rides",
   car_showroom: "cars",
+  realty: "property",
 };
 
 /** The groups a demo's templates are in, the first its own: a type in two sections (kids' clothes) shows in both. */

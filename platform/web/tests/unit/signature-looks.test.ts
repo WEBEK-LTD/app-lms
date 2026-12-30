@@ -43,7 +43,7 @@ const NOW = new Date("2026-11-13T18:00:00Z");
 const WORDS = { en: studioEn, ar: studioAr, tr: studioTr };
 
 /** 278 The Studio demos with Signature looks: all but Majd Motors, whose design is its template Majd (phase278-showroom-demo.test.ts). */
-const LOOKED_DEMOS = STUDIO_DEMO_TYPES.filter((demo) => demo !== "car_showroom");
+const LOOKED_DEMOS = STUDIO_DEMO_TYPES.filter((demo) => demo !== "car_showroom" && demo !== "realty");
 const LOOKS = LOOKED_DEMOS.flatMap((demo) => signatureLooksOf(demo).map((look) => [demo, look] as [StudioDemoId, SignatureLook]));
 
 function projectApp(id: StudioDemoId): App {
@@ -72,8 +72,8 @@ describe("130 the Signature looks: one registry, twenty looks", () => {
     // 208 Lujain's two looks too.
     // 209 And Velours's, Toota's and Toot's; 210 Sakan's, Ghurza's and Rukn's; 211 Madar's, Nova's and Nawah's: twenty demos, forty looks.
     // 223 And a shop type's templates C and D, in Studio's order: C, D, A, B.
-    // 278 Twenty-one Studio demos: Majd Motors has no Signature looks.
-    expect(STUDIO_DEMO_TYPES).toHaveLength(21);
+    // 278 Twenty-two Studio demos: Majd Motors has no Signature looks, 310.7 nor Nasma.
+    expect(STUDIO_DEMO_TYPES).toHaveLength(22);
     expect(signatureLooksOf("car_showroom")).toEqual([]);
     expect(LOOKED_DEMOS).toHaveLength(20);
     for (const demo of LOOKED_DEMOS) {

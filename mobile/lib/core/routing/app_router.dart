@@ -21,6 +21,7 @@ import '../../modules/school/data/school_providers.dart';
 import '../../modules/school/school_routes.dart';
 import '../../modules/news/news_routes.dart';
 import '../../modules/real_estate/real_estate_routes.dart';
+import '../../modules/realty/realty_routes.dart';
 import '../../modules/rides/data/rides_providers.dart';
 import '../../modules/rides/rides_routes.dart';
 import '../../modules/shared/shared_routes.dart';
@@ -106,6 +107,7 @@ final appModuleProvider = Provider<AppModule>(
           AppType.travel => travelModule,
           AppType.community => communityModule,
           AppType.carShowroom => showroomModule,
+          AppType.realty => realtyModule,
         },
 );
 

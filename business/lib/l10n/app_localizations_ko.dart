@@ -5737,6 +5737,682 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get realtyClients => '고객';
+
+  @override
+  String get realtyNewToday => '오늘 새 고객';
+
+  @override
+  String get realtyDay => '오늘';
+
+  @override
+  String get realtyAll => '모든 고객';
+
+  @override
+  String get realtyLate => '아직 연락 안 함';
+
+  @override
+  String get realtyVisits => '방문';
+
+  @override
+  String get realtyDue => '오늘 연락할 고객';
+
+  @override
+  String get realtyNothing => '기다리는 일이 없습니다';
+
+  @override
+  String get realtyNothingText => '새 고객, 방문, 오늘 걸 전화가 여기에 표시됩니다.';
+
+  @override
+  String get realtyNoClients => '고객이 없습니다';
+
+  @override
+  String get realtyOpen => '진행 중';
+
+  @override
+  String get realtyStageNew => '신규';
+
+  @override
+  String get realtyStageContacted => '연락함';
+
+  @override
+  String get realtyStageViewing => '방문';
+
+  @override
+  String get realtyStageNegotiation => '협상';
+
+  @override
+  String get realtyStageWon => '판매됨';
+
+  @override
+  String get realtyStageLost => '놓침';
+
+  @override
+  String get realtyAdd => '고객 추가';
+
+  @override
+  String get realtyName => '이름';
+
+  @override
+  String get realtyPhone => '전화번호';
+
+  @override
+  String get realtyFrom => '유입 경로';
+
+  @override
+  String get realtyFromPhone => '전화';
+
+  @override
+  String get realtyFromWalkIn => '사무실 방문';
+
+  @override
+  String get realtyFromReferral => '소개';
+
+  @override
+  String get realtyFromAd => '광고';
+
+  @override
+  String get realtyFromOther => '기타';
+
+  @override
+  String get realtyAsks => '원하는 것';
+
+  @override
+  String realtyAdded(String name) {
+    return '$name 추가됨';
+  }
+
+  @override
+  String get realtySaid => '있었던 일';
+
+  @override
+  String get realtyHow => '어땠나요?';
+
+  @override
+  String get realtyInterested => '관심 있음';
+
+  @override
+  String get realtyThinking => '고민 중';
+
+  @override
+  String get realtyNoAnswer => '응답 없음';
+
+  @override
+  String get realtyNotInterested => '관심 없음';
+
+  @override
+  String get realtyWhatSaid => '나눈 이야기';
+
+  @override
+  String get realtyNext => '다음 연락';
+
+  @override
+  String get realtyInHour => '1시간 후';
+
+  @override
+  String get realtyTomorrow => '내일';
+
+  @override
+  String get realtyIn3Days => '3일 후';
+
+  @override
+  String get realtyInWeek => '1주 후';
+
+  @override
+  String get realtyPickTime => '다른 시간';
+
+  @override
+  String get realtyKept => '기록에 저장됨';
+
+  @override
+  String realtyMoved(String name, String stage) {
+    return '$name: $stage';
+  }
+
+  @override
+  String realtyWonTitle(String name) {
+    return '$name 님이 구매했나요?';
+  }
+
+  @override
+  String get realtyWonText => '해당 세대가 판매됨으로 표시됩니다.';
+
+  @override
+  String realtyLostTitle(String name) {
+    return '$name 님은 진행하지 않나요?';
+  }
+
+  @override
+  String get realtyLostWhy => '이유 (선택)';
+
+  @override
+  String get realtyTheirUnit => '선택한 세대';
+
+  @override
+  String get realtyDropUnit => '다른 세대 선택';
+
+  @override
+  String get realtySuits => '맞는 세대';
+
+  @override
+  String get realtyPick => '선택';
+
+  @override
+  String get realtyOver => '예산보다 조금 높음';
+
+  @override
+  String get realtyAddVisit => '방문 추가';
+
+  @override
+  String get realtyVisitWhat => '방문할 곳';
+
+  @override
+  String get realtyVisitWhen => '언제';
+
+  @override
+  String get realtyVisitSave => '방문 확정';
+
+  @override
+  String get realtyVisitSaved => '방문이 확정되었습니다';
+
+  @override
+  String get realtyConfirm => '확정';
+
+  @override
+  String get realtyCame => '방문함';
+
+  @override
+  String get realtyMissed => '안 옴';
+
+  @override
+  String get realtyCancelVisit => '방문 취소';
+
+  @override
+  String get realtyCancelVisitText => '고객에게 앱으로 알립니다.';
+
+  @override
+  String get realtyWish => '찾는 조건';
+
+  @override
+  String get realtyContracts => '계약';
+
+  @override
+  String get realtyAgent => '담당자';
+
+  @override
+  String get realtyGive => '다른 사람에게 넘기기';
+
+  @override
+  String get realtyNote => '메모 쓰기';
+
+  @override
+  String get realtyOffice => '사무실';
+
+  @override
+  String get realtyProjects => '프로젝트';
+
+  @override
+  String get realtyProperties => '개별 매물';
+
+  @override
+  String get realtyEverything => '전체';
+
+  @override
+  String get realtyFree => '분양 가능';
+
+  @override
+  String get realtyHeld => '보류';
+
+  @override
+  String get realtyReserved => '예약됨';
+
+  @override
+  String get realtySoldUnits => '판매됨';
+
+  @override
+  String get realtyNoUnits => '세대가 없습니다';
+
+  @override
+  String get realtyFindUnit => '호수 또는 이름';
+
+  @override
+  String get realtyNoContracts => '계약이 없습니다';
+
+  @override
+  String get realtyDraft => '초안';
+
+  @override
+  String get realtySent => '보냄';
+
+  @override
+  String get realtySigned => '서명됨';
+
+  @override
+  String get realtyCancelled => '취소됨';
+
+  @override
+  String realtyDueSoon(String days) {
+    return '$days일 내 납부';
+  }
+
+  @override
+  String get realtyLateMoney => '연체';
+
+  @override
+  String get realtyPaymentsDue => '납부 예정';
+
+  @override
+  String get realtyPayments => '납부 내역';
+
+  @override
+  String get realtyPaid => '납부됨';
+
+  @override
+  String get realtyLeft => '남음';
+
+  @override
+  String get realtyCommission => '수수료';
+
+  @override
+  String get realtyCommissionsDue => '지급할 수수료';
+
+  @override
+  String get realtyClientPage => '고객 열기';
+
+  @override
+  String get realtyTerms => '조건';
+
+  @override
+  String get realtyReport => '보고서';
+
+  @override
+  String get realtyReportHelp => '판매, 팀, 고객 유입 경로';
+
+  @override
+  String get realtySeeApp => '앱 보기';
+
+  @override
+  String get realtyThisMonth => '이번 달';
+
+  @override
+  String get realtyLastMonth => '지난달';
+
+  @override
+  String get realtyQuarter => '3개월';
+
+  @override
+  String get realtyYear => '올해';
+
+  @override
+  String get realtyNewClients => '새 고객';
+
+  @override
+  String get realtySoldFor => '판매 금액';
+
+  @override
+  String get realtyTeam => '팀';
+
+  @override
+  String get realtySources => '고객 유입 경로';
+
+  @override
+  String realtyBought(String count) {
+    return '$count명 구매';
+  }
+
+  @override
+  String get realtyNoReport => '이 기간에는 아직 없습니다';
+
+  @override
+  String get realtyAddProject => '프로젝트 추가';
+
+  @override
+  String get realtyAddProperty => '매물 추가';
+
+  @override
+  String get realtyAddUnit => '세대 추가';
+
+  @override
+  String get realtyEditProject => '프로젝트 수정';
+
+  @override
+  String get realtyDetails => '세부 정보와 사진';
+
+  @override
+  String get realtyPrices => '가격과 결제';
+
+  @override
+  String get realtyModels => '타입';
+
+  @override
+  String get realtyUnits => '세대';
+
+  @override
+  String get realtyInApp => '앱에 표시됨';
+
+  @override
+  String get realtyInAppText => '켜는 즉시 사람들이 볼 수 있습니다.';
+
+  @override
+  String get realtyProjectName => '프로젝트 이름';
+
+  @override
+  String get realtyCity => '도시 또는 지역';
+
+  @override
+  String get realtyAddress => '주소';
+
+  @override
+  String get realtyHandover => '입주';
+
+  @override
+  String get realtyReadyNow => '즉시 입주';
+
+  @override
+  String get realtyPickMonth => '월 선택';
+
+  @override
+  String get realtyAbout => '설명';
+
+  @override
+  String get realtyFeatures => '특징';
+
+  @override
+  String get realtyFeaturesHint => '한 줄에 하나씩.';
+
+  @override
+  String get realtyPhotos => '사진';
+
+  @override
+  String get realtyCover => '표지';
+
+  @override
+  String get realtyAddPhotos => '사진 추가';
+
+  @override
+  String get realtyMakeCover => '표지로 설정';
+
+  @override
+  String get realtyRemove => '제거';
+
+  @override
+  String realtyPerMetre(String currency) {
+    return '㎡당 가격($currency)';
+  }
+
+  @override
+  String realtyPerFoot(String currency) {
+    return 'ft²당 가격($currency)';
+  }
+
+  @override
+  String get realtyFloorPercent => '층당 인상률(%)';
+
+  @override
+  String get realtyPriceHelp => '세대를 만들 때 면적과 층으로 가격이 계산됩니다. 직접 입력하려면 비워 두세요.';
+
+  @override
+  String get realtyInstalments => '분할 납부';
+
+  @override
+  String get realtyCash => '일시불';
+
+  @override
+  String get realtyDownPercent => '계약금(%)';
+
+  @override
+  String get realtyYears => '몇 년 동안';
+
+  @override
+  String get realtyEvery => '납부 간격';
+
+  @override
+  String get realtyMonth1 => '1개월';
+
+  @override
+  String get realtyMonths6 => '6개월';
+
+  @override
+  String get realtyMonths12 => '1년';
+
+  @override
+  String get realtyAddModel => '타입 추가';
+
+  @override
+  String get realtyModelsHelp => '타입은 프로젝트에서 반복되는 집입니다. 면적, 방, 사진을 한 번만 입력하세요.';
+
+  @override
+  String get realtyBedrooms => '침실';
+
+  @override
+  String get realtyBathrooms => '욕실';
+
+  @override
+  String realtyArea(String unit) {
+    return '면적($unit)';
+  }
+
+  @override
+  String get realtyMakeUnits => '세대 만들기';
+
+  @override
+  String get realtyMakeText => '층수와 세대 수를 입력하면 번호와 가격이 붙은 세대가 만들어집니다.';
+
+  @override
+  String get realtyBuildings => '건물';
+
+  @override
+  String realtyBuildingN(String letter) {
+    return '$letter동';
+  }
+
+  @override
+  String get realtyAddBuilding => '건물 추가';
+
+  @override
+  String get realtyFloors => '층수';
+
+  @override
+  String get realtyPerFloor => '층별 세대';
+
+  @override
+  String realtyHomeN(String n) {
+    return '$n호';
+  }
+
+  @override
+  String get realtyAddHome => '세대 추가';
+
+  @override
+  String get realtyNoModel => '타입 없음';
+
+  @override
+  String get realtyGroundHomes => '1층(지상층)에 세대 있음';
+
+  @override
+  String get realtyRemake => '다시 만들기';
+
+  @override
+  String get realtyRemakeText => '기존 세대와 변경한 내용이 모두 새로 바뀝니다.';
+
+  @override
+  String get realtyRemakeTaken =>
+      '예약되거나 판매된 세대가 있어 다시 만들 수 없습니다. 세대 페이지에서 수정하세요.';
+
+  @override
+  String get realtyDeleteProject => '프로젝트 삭제';
+
+  @override
+  String get realtyDeleteProjectText => '모든 세대가 함께 삭제되며 되돌릴 수 없습니다.';
+
+  @override
+  String realtyDeleteTitle(String name) {
+    return '$name 삭제할까요?';
+  }
+
+  @override
+  String get realtyNoUndo => '되돌릴 수 없습니다.';
+
+  @override
+  String get realtyDelete => '삭제';
+
+  @override
+  String get realtyUnitCode => '호수';
+
+  @override
+  String get realtyReference => '관리 번호';
+
+  @override
+  String get realtyTitle => '제목';
+
+  @override
+  String get realtyType => '유형';
+
+  @override
+  String realtyPrice(String currency) {
+    return '가격($currency)';
+  }
+
+  @override
+  String get realtyAskPrice => '비워 두면 ‘가격 문의’로 표시됩니다.';
+
+  @override
+  String get realtyFloor => '층';
+
+  @override
+  String get realtyForSale => '매매';
+
+  @override
+  String get realtyForRent => '임대';
+
+  @override
+  String get realtyOfficeNote => '메모';
+
+  @override
+  String get realtyOfficeNoteHint => '팀만 볼 수 있습니다.';
+
+  @override
+  String get realtyHoldUnit => '판매 보류';
+
+  @override
+  String get realtyFromModel => '비워 둔 항목은 세대 타입에서 가져옵니다.';
+
+  @override
+  String get realtyEditClient => '정보 수정';
+
+  @override
+  String get realtyEmail => '이메일';
+
+  @override
+  String get realtyWants => '원하는 것';
+
+  @override
+  String get realtyBuy => '매수';
+
+  @override
+  String get realtyRent => '임차';
+
+  @override
+  String realtyBudgetFrom(String currency) {
+    return '최소 예산($currency)';
+  }
+
+  @override
+  String realtyBudgetTo(String currency) {
+    return '최대 예산($currency)';
+  }
+
+  @override
+  String get realtyBedroomsLeast => '침실, 최소';
+
+  @override
+  String realtyAreaLeast(String unit) {
+    return '면적, 최소($unit)';
+  }
+
+  @override
+  String get realtyAnythingElse => '기타';
+
+  @override
+  String get realtyDeleteClient => '고객 삭제';
+
+  @override
+  String get realtyDeleteClientText => '모든 기록이 함께 삭제되며 되돌릴 수 없습니다.';
+
+  @override
+  String get realtyWriteContract => '계약서 작성';
+
+  @override
+  String realtyAgreedPrice(String currency) {
+    return '합의 가격($currency)';
+  }
+
+  @override
+  String realtyDown(String currency) {
+    return '계약금($currency)';
+  }
+
+  @override
+  String get realtyYearsHint => '일시불이면 0.';
+
+  @override
+  String get realtyStarts => '첫 납부일';
+
+  @override
+  String get realtyCommissionPercent => '수수료(%)';
+
+  @override
+  String get realtyContractHelp => '납부액은 자동으로 계산됩니다. 보내기 전에는 아무도 볼 수 없습니다.';
+
+  @override
+  String get realtySendContract => '고객 앱으로 보내기';
+
+  @override
+  String get realtyContractSent => '고객에게 보냄';
+
+  @override
+  String get realtyNoApp =>
+      '이 고객은 앱에 로그인하지 않아 보낼 수 없습니다. 종이에 서명받거나 전화번호로 로그인하도록 안내하세요.';
+
+  @override
+  String get realtySignPaper => '종이에 서명함';
+
+  @override
+  String get realtySignText => '세대가 판매됨으로 바뀝니다.';
+
+  @override
+  String get realtyEditContract => '계약서 수정';
+
+  @override
+  String get realtyEditSent => '고객이 이미 받은 계약서입니다. 수정 후 다시 보내세요.';
+
+  @override
+  String get realtyCancelContract => '계약 취소';
+
+  @override
+  String realtyCancelContractTitle(String number) {
+    return '계약 $number을(를) 취소할까요?';
+  }
+
+  @override
+  String get realtyGotIt => '받음으로 표시';
+
+  @override
+  String get realtyNotGot => '받지 않았음';
+
+  @override
+  String get realtyPaidToThem => '지급함으로 표시';
+
+  @override
+  String get realtyNotPaid => '지급하지 않았음';
+
+  @override
+  String get realtyLeaveTitle => '저장하지 않고 나갈까요?';
+
+  @override
+  String get realtyLeave => '나가기';
+
+  @override
   String get contractTitle => 'Yallapp 계약';
 
   @override
@@ -6687,6 +7363,56 @@ class AppLocalizationsKo extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count번 확인됨',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '아직 연락하지 않은 고객 $count명',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyVisits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '답변을 기다리는 방문 $count건',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '오늘 연락할 고객 $count명',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyWillMake(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '세대 $count개가 만들어집니다',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtySendingPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '사진 $count장 업로드 중…',
     );
     return '$_temp0';
   }

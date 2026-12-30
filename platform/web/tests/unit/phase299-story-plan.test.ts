@@ -5,7 +5,7 @@ import { storyCopyFor } from "@/content/stories";
 import { LANGS, type Lang } from "@/i18n/config";
 import { MemoryStore } from "@/lib/data/memory";
 import { startTemplates, templatePages } from "@/lib/demo/start-templates";
-import { PLAN_INFO, planSettingOf, plansForSale, plansWith, STUDIO_DEFAULT_FEATURES, type PlanFeature, type PlanSetting } from "@/lib/plans";
+import { PLAN_INFO, planSettingOf, plansForNeeds, plansForSale, plansWith, STUDIO_DEFAULT_FEATURES, type PlanFeature, type PlanSetting } from "@/lib/plans";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { storyPages, storyPlan } from "@/site/story/plan";
 import { STORIES } from "@/site/story/stories";
@@ -49,7 +49,7 @@ const SOLD = {
   studio_3: setting("studio_3", { name: "Large", features: [...BASE, ...EVERY_KIND, "courier_app"], pages: null, languages: null, priceCents: 1_500_000, usdCents: 30_300 }),
 };
 type Sold = Partial<Record<keyof typeof SOLD, PlanSetting>>;
-const onSale = (sold: Sold = SOLD) => plansForSale(plansWith(sold), "studio");
+const onSale = (sold: Sold = SOLD) => plansForNeeds(plansForSale(plansWith(sold), "studio"), []);
 const named = (found: ReturnType<typeof storyPlan>) => found && { needs: found.needs.name, any: found.any, plan: found.plan.name, languages: found.languages };
 
 async function sell(sold: Sold) {
