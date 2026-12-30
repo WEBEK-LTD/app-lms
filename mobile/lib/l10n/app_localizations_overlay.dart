@@ -10762,6 +10762,19 @@ class OverlayLocalizations extends AppLocalizations {
       base.studioSchoolBusRoute(route, stop);
 
   @override
+  String studioSchoolOnBus(String name) =>
+      overlay.format('studioSchoolOnBus', {'name': name}) ??
+      base.studioSchoolOnBus(name);
+
+  @override
+  String get studioSchoolFollowBus =>
+      overlay.text('studioSchoolFollowBus') ?? base.studioSchoolFollowBus;
+
+  @override
+  String get studioSchoolMinutes =>
+      overlay.text('studioSchoolMinutes') ?? base.studioSchoolMinutes;
+
+  @override
   String get studioSchoolDayOff =>
       overlay.text('studioSchoolDayOff') ?? base.studioSchoolDayOff;
 

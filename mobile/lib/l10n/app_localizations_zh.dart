@@ -9764,6 +9764,17 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String studioSchoolOnBus(String name) {
+    return '$name在校车上';
+  }
+
+  @override
+  String get studioSchoolFollowBus => '查看校车位置';
+
+  @override
+  String get studioSchoolMinutes => '分钟';
+
+  @override
   String get studioSchoolDayOff => '今天停课';
 
   @override

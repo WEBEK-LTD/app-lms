@@ -1,6 +1,7 @@
 import { DEMO_GUIDES } from "@/lib/demo/content";
 import { DEMO_SLUGS, demoTypeOfSlug, isStudioDemo, type DemoId, type StudioDemoId } from "@/lib/demo/constants";
 import { APP_SCREENS, type AppScreen } from "@/lib/marketing";
+import { mainLookOf, signatureLooksOf } from "@/lib/studio/demo-designs";
 import { SIGNATURE_LOOKS, type SignatureLook } from "@/lib/studio/demo-designs/signature";
 
 /**
@@ -24,9 +25,14 @@ export function lookScreen(id: StudioDemoId, key: LookShotKey): AppScreen | null
   return key === "a" ? (DEMO_GUIDES[id].screens[0] ?? null) : null;
 }
 
+/** 312 The looks' pictures in the order the demo's looks are listed in (the school's model first). */
+export function lookKeysOf(id: StudioDemoId): readonly LookShotKey[] {
+  return signatureLooksOf(id).flatMap((look) => [look, `${look}-dark` as const]);
+}
+
 /** 223 The looks' pictures after the demo's own home by day (its main look's, the first one shipped): what the demo's page shows beside it. */
 export function otherLookKeys(id: StudioDemoId): LookShotKey[] {
-  return LOOK_SHOT_KEYS.filter((key) => lookScreen(id, key)).slice(1);
+  return lookKeysOf(id).filter((key) => lookScreen(id, key) && key !== mainLookOf(id));
 }
 
 /** The Studio demo of a demo's address (a solution's `demoSlug`), if it is one. */

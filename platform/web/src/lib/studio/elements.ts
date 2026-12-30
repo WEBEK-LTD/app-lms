@@ -67,7 +67,7 @@ export const ELEMENTS: readonly ElementInfo[] = [
   // 123 The student's own cards: the course they are taking, their streak, their next live class, this week's learning.
   { type: "learning", group: "content", icon: "school", keywords: "learning continue course progress streak live class week time student", only: "academy" },
   // 128 The family's school day: the greeting with today's date, the children to switch between, today's card.
-  { type: "school", group: "content", icon: "family_restroom", keywords: "school family parent child children today check in class bus greeting", only: "school" },
+  { type: "school", group: "content", icon: "family_restroom", keywords: "school family parent child children today check in class bus greeting model 3d homework fees news", only: "school" },
   { type: "market", group: "content", icon: "storefront", keywords: "marketplace vendors restaurants supermarket shops offers club cuisines address reorder", only: "marketplace" },
   // 128 The person's order on its way (food delivery and marketplaces), from the app's own data.
   { type: "live_status", group: "content", icon: "two_wheeler", keywords: "live status order on its way tracking delivery minutes progress", only: "orders" },

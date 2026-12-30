@@ -6356,6 +6356,23 @@ the frame to it and left every drag to the lesson.
 | [x] | 309.3 Reaches the apps in the stores with `CLIENT_APP_RELEASE` 21, as the owner asked (every active app, 4 an hour) | `publish-for-all.test.ts` |
 | [ ] | 309.4 The exam tried on a real iPhone | the owner |
 
+## Phase 312: the school as a model, in real 3D
+
+The owner (30 December): a new look for the school's app, different from the
+others, in 3D, very realistic and premium, proposed as one picture; approved
+the same day ("حلو اوي ابدء اشتغل"), without black, then the plastic made
+metal and the glass real. It stands beside looks A, B and C, which stay as
+they are, and the demo stays look A.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 312.1 The scene, modelled and rendered from nothing (`design/school-3d`): a school of stone, glass and timber on a wooden base with a brass plaque, the bus in painted steel, a notebook, a metal card and a brass bell; its pictures in layers (`mobile/assets/school3d`), the credits in its README | `phase312_school_model_test.dart` (every picture there, their whole size) |
+| [x] | 312.2 The `school` element's new parts, in the app, Studio's canvas and inspector, the API's contract and the WordPress plugin: `date`, `model` (the school's name on the plaque, the child's bus on the road by the stops it passed), `now` (what the child is doing, the minutes, the bus on the map), `homework`, `fees`, `news` (what is painted on them in the app's main colour) | `phase312_school_model_test.dart` |
+| [x] | 312.3 Nakhla School's look D, "The model" (`nakhla-model-signature.ts`, template `school_signature_d`), by day and in a deep petrol night | `signature-looks.test.ts`, `studio-signature-learn.test.ts`, `studio-designs.test.ts` |
+| [ ] | 312.4 Tried on a real mid-range Android phone: the bus's movement and the first opening | |
+| [ ] | 312.5 Reaches the schools' apps with the next `CLIENT_APP_RELEASE`, when the owner says; an app before it leaves the new parts out | the owner |
+| [x] | 312.6 Shown first wherever the school's looks are listed (/start, Studio, the market, the school's story page), every look before it kept; the demo app stays look A (the owner, 30 December: "دا هيبقا الي بيتعرض الاول اه بس التاني يفضل موجود بردو") | `phase223-look-order.test.ts`, `signature-looks.test.ts`, `start-picker.test.ts` |
+
 ## Phase 314: an iPhone app never given up for want of a Mac
 
 The owner (30 December), after four builds of an app in a row ended without

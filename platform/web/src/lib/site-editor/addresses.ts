@@ -121,6 +121,7 @@ export const RESERVED_SLUGS: ReadonlySet<string> = new Set([
   "showroom-photos",
   "stories",
   "toys-photos",
+  "school-3d",
   "travel-photos",
   "videos",
   "yalla-lms-files",

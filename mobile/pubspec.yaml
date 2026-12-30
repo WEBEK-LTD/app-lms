@@ -78,6 +78,10 @@ flutter:
   # Interface strings: lib/l10n/app_*.arb (English is the template).
   generate: true
 
+  # 312 The school as a model: pictures rendered ahead of time (design/school-3d).
+  assets:
+    - assets/school3d/
+
   fonts:
     # Variable fonts from github.com/google/fonts (SIL OFL 1.1, licence files
     # next to each font). Bundled so the app never downloads fonts at runtime.
