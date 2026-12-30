@@ -4,6 +4,7 @@ import '../services/live_activity.dart';
 import 'content_models.dart';
 import 'contract_models.dart';
 import 'models.dart';
+import 'realty_models.dart';
 import 'shop_models.dart';
 import 'staff_models.dart';
 import 'web_page_models.dart';
@@ -469,6 +470,144 @@ abstract class OwnerApi {
   Future<RideDetail> assignRide(String appId, String id, String driverId);
   Future<RideDetail> cancelRide(String appId, String id, {String? note});
   Future<List<Driver>> drivers(String appId, {String? rideId});
+
+  // 310 A real estate office's agents.
+  Future<RealtyDay> realtyDay(String appId);
+
+  /// [stage]: one of them, `open` or `all`.
+  Future<Paged<RealtyClient>> realtyClients(
+    String appId, {
+    String stage = 'open',
+    String? query,
+    int page = 1,
+  });
+  Future<RealtyClientDetail> realtyClient(String appId, String id);
+  Future<RealtyClientDetail> addRealtyClient(
+    String appId, {
+    required String name,
+    required String phone,
+    required String source,
+    String? note,
+  });
+
+  /// What was said: [kind] call, whatsapp or note; [nextAt] when to talk
+  /// next (null: as it was).
+  Future<RealtyClientDetail> logRealtyContact(
+    String appId,
+    String id, {
+    required String kind,
+    String? result,
+    String? text,
+    DateTime? nextAt,
+  });
+  Future<RealtyClientDetail> moveRealtyClient(
+    String appId,
+    String id,
+    String stage, {
+    String? reason,
+  });
+
+  /// Null: no unit any more.
+  Future<RealtyClientDetail> chooseRealtyUnit(
+    String appId,
+    String id,
+    String? unitId,
+  );
+  Future<RealtyClientDetail> giveRealtyClient(
+    String appId,
+    String id,
+    String agentId,
+  );
+  Future<RealtyClientDetail> addRealtyVisit(
+    String appId,
+    String id, {
+    required DateTime at,
+    required RealtyPlace place,
+    String? note,
+  });
+  Future<RealtyProjects> realtyProjects(String appId);
+
+  /// [project]: its ID, or `none` for the properties outside projects;
+  /// [status]: all, available, held, reserved or sold.
+  Future<Paged<RealtyListUnit>> realtyUnits(
+    String appId, {
+    required String project,
+    String status = 'all',
+    String? query,
+    int page = 1,
+  });
+
+  /// [status]: all, draft, sent, signed or cancelled.
+  Future<RealtyContracts> realtyContracts(
+    String appId, {
+    String status = 'all',
+    int page = 1,
+  });
+  Future<RealtyContract> realtyContract(String appId, String id);
+
+  /// [period]: month, last, quarter or year. Only with the app's settings.
+  Future<RealtyReport> realtyReport(String appId, String period);
+  Future<RealtyVisit> answerRealtyVisit(String appId, String id, String status);
+
+  // 310.9 The office changed from the phone. Changes hold only what changed,
+  // by the Owner API's names.
+  Future<RealtyPicture> addRealtyPhoto(String appId, List<int> bytes);
+  Future<RealtyForm> realtyProject(String appId, String id);
+
+  /// [id] null: a new one.
+  Future<RealtyForm> saveRealtyProject(String appId, String? id, Json changes);
+  Future<void> deleteRealtyProject(String appId, String id);
+  Future<RealtyForm> showRealtyProject(
+    String appId,
+    String id, {
+    required bool shown,
+  });
+
+  /// Every model, in order; one left out is deleted.
+  Future<RealtyForm> saveRealtyModels(
+    String appId,
+    String id,
+    List<Json> models,
+  );
+  Future<RealtyForm> makeRealtyUnits(String appId, String id, Json layout);
+  Future<RealtyForm> realtyUnit(String appId, String id);
+  Future<RealtyForm> saveRealtyUnit(String appId, String? id, Json changes);
+  Future<void> deleteRealtyUnit(String appId, String id);
+  Future<RealtyForm> realtyClientForm(String appId, String id);
+  Future<RealtyClientDetail> saveRealtyClient(
+    String appId,
+    String id,
+    Json changes,
+  );
+  Future<void> deleteRealtyClient(String appId, String id);
+
+  /// What a new contract of this client's unit starts with.
+  Future<RealtyForm> realtyContractStart(String appId, String clientId);
+  Future<RealtyContract> writeRealtyContract(
+    String appId,
+    String clientId,
+    Json terms,
+  );
+  Future<RealtyForm> realtyContractForm(String appId, String id);
+  Future<RealtyContract> rewriteRealtyContract(
+    String appId,
+    String id,
+    Json terms,
+  );
+
+  /// [step]: send, sign, cancel, commission_paid or commission_unpaid.
+  Future<RealtyContract> stepRealtyContract(
+    String appId,
+    String id,
+    String step, {
+    String? name,
+  });
+  Future<RealtyContract> markRealtyPayment(
+    String appId,
+    String id,
+    String paymentId, {
+    required bool paid,
+  });
 
   // 125 The marketplace.
   Future<Paged<MarketOrder>> marketOrders(

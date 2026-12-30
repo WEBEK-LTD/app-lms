@@ -1,6 +1,6 @@
 import type { IconName } from "@/components/icon-names";
 import type { Lang } from "@/i18n/config";
-import { demoSlugOfKind, KINDS, kindById, publicKindName } from "./app/kinds";
+import { demoSlugOfKind, kindById, PUBLIC_KINDS, publicKindName } from "./app/kinds";
 import { LEGAL_COMPANY } from "./company";
 import { ALL_STORES_TEXT, MORE_ANDROID_STORES_TEXT, PUBLISHED_STORES_TEXT } from "./stores";
 import { STUDIO_ONLY_KINDS } from "./studio/section";
@@ -332,6 +332,10 @@ export const APP_SCREENS = [
   "showroom-raya-car",
   "showroom-raya-rent",
   "showroom-raya-home-ar",
+  // 310.7 Nasma, the real estate company: its home, the tower by floors and a home, in Arabic (mobile/test/screenshots/realty_screenshots_test.dart).
+  "realty-nasma-home",
+  "realty-nasma-project",
+  "realty-nasma-unit",
   // 289 Maarad, the multi-vendor clothes store: its home (whole, by night and in Arabic), a boutique, a piece, a cart from three boutiques and the boutiques.
   "maarad-home",
   "maarad-home-2",
@@ -370,6 +374,10 @@ export const WEBP_SCREENS: ReadonlySet<string> = new Set<AppScreen>([
   "showroom-raya-car",
   "showroom-raya-rent",
   "showroom-raya-home-ar",
+  // 310.7 Nasma's.
+  "realty-nasma-home",
+  "realty-nasma-project",
+  "realty-nasma-unit",
   // 289 Maarad's.
   "maarad-home",
   "maarad-home-2",
@@ -694,6 +702,9 @@ export const SCREEN_ALT: Record<AppScreen | DashboardScreen, string> = {
   "showroom-raya-car": "A BMW M4's page in Raya: its photos, price and specs, Ask and Book a test drive",
   "showroom-raya-rent": "Renting a Mercedes-Benz E 300 for three days in Raya: the rent and insurance, the deposit paid in the app and the rest at pick-up",
   "showroom-raya-home-ar": "Raya Auto in Arabic, right to left: the headline, new, used and for rent, and the cars sliding by",
+  "realty-nasma-home": "Nasma, a real estate company's app, in Arabic by daylight: a tower with terraces, its price from and Explore the project",
+  "realty-nasma-project": "A tower in Nasma whose floors are tapped on its picture, with the homes still available on each",
+  "realty-nasma-unit": "A home in Nasma: its living room, price, area, bedrooms and floor, and Book a visit",
   // 289 Maarad.
   "maarad-home": "A multi-vendor clothes app on the Maarad template: the offers running by on an ink band, the search, stories and the new season's covers",
   "maarad-home-2": "Further down Maarad's home: a numbered flash sale with its countdown and the stock going, then a 20% code to copy",
@@ -1947,6 +1958,86 @@ const STUDIO_SOLUTION_COPY: SolutionCopy[] = [
       },
     ],
   },
+  {
+    // 310.8 The real estate company: its pictures are the real app with the sample projects (public/screens/realty-nasma-*.webp).
+    kind: "realty",
+    summary: "Your projects and properties in your own app, visits, contracts and instalments, and a CRM your team follows clients in.",
+    audience: "Real estate developers, sales companies and brokers with a team of agents.",
+    screens: ["realty-nasma-home", "realty-nasma-project", "realty-nasma-unit"],
+    sources: ["No website: projects, units, clients and contracts managed in Yallapp Studio"],
+    highlights: [
+      {
+        icon: "location_city",
+        title: "Projects, floor by floor",
+        text: "Say how many buildings, floors and homes there are and every unit is made with its number and price. People tap a floor on the building's picture and see what is available on it.",
+      },
+      {
+        icon: "home_work",
+        title: "Inside the home",
+        text: "Photos, the floor plan and rooms in 360° photos people look around in, for a unit in a project or a property you sell or rent by itself.",
+      },
+      {
+        icon: "payments",
+        title: "Instalments worked out",
+        text: "People move the down payment and the years, and see what they pay each time. The contract's payments are worked out the same way.",
+      },
+      {
+        icon: "groups",
+        title: "A CRM of its own",
+        text: "Everyone who asks in the app becomes a client, given to one of your agents in turn. Each client has a stage, a history and the next time to talk, and a new one nobody has called stands out.",
+      },
+      {
+        icon: "event_available",
+        title: "Visits in your hours",
+        text: "People ask for a visit at a free time in your office's hours, your team confirms it, and they are told in the app.",
+      },
+      {
+        icon: "description",
+        title: "Contracts to the last instalment",
+        text: "Write a contract from the client's page. They read it and agree in the app, or sign on paper, and your office marks each payment it receives, sees what is late, and each agent's commission.",
+      },
+    ],
+    inTheApp: [
+      "Projects with their buildings, floors and available units",
+      "Properties for sale and for rent, with search and filters",
+      "Photos, floor plans and 360° rooms",
+      "An instalment calculator",
+      "Ask about a home, or ask for a visit at a free time",
+      "Saved homes",
+      "Contracts to read and agree to, with every payment and its day",
+    ],
+    forYou: [
+      "Projects, units and prices, with units brought from an Excel file",
+      "Clients by stage, each with their history and the units that suit them",
+      "New clients shared among your agents, who see only their own",
+      "Visits, contracts, payments due and commissions",
+      "Reports: where clients come from, and what each agent sold",
+      "All of it on the phone too, in Yallapp Business",
+    ],
+    docs: [{ href: "/docs/yallapp-studio", label: "Yallapp Studio" }],
+    faq: [
+      {
+        q: "How is this different from the real estate app?",
+        a: "The real estate app shows listings, one by one. This one is for a company: projects with their units, instalments, visits and contracts, and a CRM for the sales team.",
+      },
+      {
+        q: "Do buyers pay in the app?",
+        a: "No. They see their contract's payments and which are paid. Your office receives the money its usual way and marks each payment.",
+      },
+      {
+        q: "Can each agent see only their own clients?",
+        a: "Yes. An agent sees the clients given to them. The owner, and whoever may change the settings, sees them all.",
+      },
+      {
+        q: "Can I bring my units and clients from Excel?",
+        a: "Yes, your sheet as it is, with its headings. A unit you already have is updated, and a client you already follow isn't added twice.",
+      },
+      {
+        q: "Is a real estate company app a Yallapp Studio project?",
+        a: "Yes. It is made in Yallapp Studio and has a Studio plan of its own.",
+      },
+    ],
+  },
 ];
 
 function solutionFromCopy(copy: SolutionCopy): Solution {
@@ -2508,7 +2599,7 @@ export const STEPS: Step[] = [
     icon: "link",
     text: "Choose your app type and where its content comes from: your website, an online platform, your own API, or nothing at all.",
     details: [
-      listText(KINDS.map(publicKindName), "or"),
+      listText(PUBLIC_KINDS.map(publicKindName), "or"),
       "WordPress plugin, Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla, Zid, Teachable, Thinkific or SimplyBook.me",
       "No website? Add products, courses, services or listings in the dashboard",
     ],
@@ -2559,7 +2650,7 @@ export interface FaqGroup {
 /** Studio's kinds with their own solutions page (beyond the app editor's), named in the FAQ. */
 const STUDIO_KIND_NAMES = ALL_SOLUTIONS.filter((s) => !SOLUTIONS.some((t) => t.id === s.id)).map((s) => s.name);
 /** 299.7 Every kind only Studio makes, those without a page of their own too. */
-export const STUDIO_ONLY_NAMES = KINDS.filter((kind) => STUDIO_ONLY_KINDS.has(kind.id)).map(publicKindName);
+export const STUDIO_ONLY_NAMES = PUBLIC_KINDS.filter((kind) => STUDIO_ONLY_KINDS.has(kind.id)).map(publicKindName);
 
 export const FAQ: FaqGroup[] = [
   {

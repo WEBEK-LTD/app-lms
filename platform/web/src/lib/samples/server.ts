@@ -3,7 +3,8 @@ import { getBlobStore } from "../blobs";
 import type { DataStore } from "../data/store";
 import type { DemoId } from "../demo/constants";
 import { seedDemoSamples } from "./demo";
-import { sourcesIn, type SampleList } from "./lists";
+import type { SampleList } from "./lists";
+import { sourcesIn } from "./sources";
 import { seedSamples, type SampleDeps } from "./seed";
 
 /** 110.2 Seeding with the platform's file storage. */

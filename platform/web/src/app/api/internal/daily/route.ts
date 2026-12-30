@@ -27,6 +27,8 @@ import { accountPurgeDeps, filesRemover, purgeDeps } from "@/lib/apps/purge-env"
 import { runBuildRetention } from "@/lib/builds/retention";
 import { runChatRetention } from "@/lib/chat/retention";
 import { recordMilestonesFrom } from "@/lib/milestones/record";
+import { remindRealtyPayments } from "@/lib/realty/reminders";
+import { getRealtyStore } from "@/lib/realty/store/server";
 import { recordProductDay } from "@/lib/admin/product-days";
 import { purgeWaitingPictures } from "@/lib/owner/content/pictures";
 import { runStaffDaily } from "@/lib/staff/job";
@@ -270,6 +272,8 @@ function dailySteps(store: DataStore, now: Date): DailyStep[] {
     // The website's live activity card: demo sign-ins kept 7 days.
     { name: "demo visits", run: async () => finished(await logged("demo visits", pruneDemoVisits(store, now))) },
     // 115 Marketplaces: the club's memberships that ended or renew, the vendors' old web sign-ins, orders for later due.
+    // 310 Whoever has an instalment of a home due in three days hears of it.
+    { name: "realty payments", run: async () => finished(await logged("realty payments", getRealtyStore().then((realty) => remindRealtyPayments({ store, realty, now })))) },
     { name: "marketplace", run: async () => finished(await logged("marketplace", runMarketDaily(store, now))) },
     // 106.2 Studio Market: reminders before a template's plan ends, and its end (lib/studio-market/daily.ts).
     {

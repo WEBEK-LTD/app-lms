@@ -70,6 +70,10 @@ final deliveryModule = AppModule(
     BuiltInScreen.showroomSell ||
     BuiltInScreen.showroomSaved ||
     BuiltInScreen.myShowroom ||
+    BuiltInScreen.realtyHome ||
+    BuiltInScreen.realtySearch ||
+    BuiltInScreen.realtySaved ||
+    BuiltInScreen.myRealty ||
     BuiltInScreen.club ||
     BuiltInScreen.foodOrders ||
     BuiltInScreen.restaurant => null,

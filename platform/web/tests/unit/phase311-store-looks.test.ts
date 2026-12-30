@@ -18,7 +18,7 @@ import { parseStudioPage } from "@/lib/pages/validate";
 import { APP_WORDS } from "@/lib/studio/app-words";
 import { LOOK_COLOURS, LOOK_PIECES, LOOK_SIZES, isStoreLook, makeLookSamples } from "@/lib/samples/looks";
 import type { SampleLang } from "@/lib/samples/content";
-import { sourcesIn } from "@/lib/samples/lists";
+import { sourcesIn } from "@/lib/samples/sources";
 import { onlyNight } from "@/lib/studio/page-colours";
 import { seedSamples } from "@/lib/samples/seed";
 import { removeAllSamples } from "@/lib/samples/remove";

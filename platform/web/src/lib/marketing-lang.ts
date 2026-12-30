@@ -3,7 +3,7 @@ import { LOCALIZED } from "@/content/localized";
 import type { MarketingTranslation } from "@/content/translation-types";
 import type { Lang } from "@/i18n/config";
 import { formatList, formatMessage, formatNumber } from "@/i18n/format";
-import { KINDS, publicKindName } from "./app/kinds";
+import { KINDS, PUBLIC_KINDS, publicKindName } from "./app/kinds";
 import { DEMO_GUIDES, type DemoGuide } from "./demo/content";
 import type { DemoId } from "./demo/constants";
 import { fillIn } from "./i18n/sums";
@@ -164,7 +164,7 @@ export function stepsFor(lang: Lang): Step[] {
   const t = translation(lang);
   if (!t) return STEPS;
   // 299.7 Step 2 names every kind of the registry, as in English.
-  const kinds = formatList(lang, KINDS.map((kind) => kindNameFor(lang, kind.name)), "disjunction");
+  const kinds = formatList(lang, PUBLIC_KINDS.map((kind) => kindNameFor(lang, kind.name)), "disjunction");
   return STEPS.map((step, i) => {
     const own = { ...step, ...t.steps[i] };
     return { ...own, details: own.details.map((line) => fillIn(line, (name, all) => (name === "kinds" ? kinds : all))) };

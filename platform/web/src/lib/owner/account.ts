@@ -103,6 +103,8 @@ export function appSummaryJson(ctx: OwnerContext, app: App, plans: Record<Plan, 
       rides: areas.rides,
       market: areas.market,
       school: areas.school,
+      // 310 A real estate company's clients (Messages).
+      realty: areas.realty,
       prime: areas.prime,
       vip: plan?.limits.accountManager === true,
       // 315 Something of what the app holds can be managed from here (`/content`).

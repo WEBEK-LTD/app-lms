@@ -171,8 +171,8 @@ describe("124 Black Friday's page", () => {
         expect(existsSync(path.join(PUBLIC, screenSrc(screen))), screen).toBe(true);
         for (const lang of LANGS) expect(screenAltFor(lang)[screen], `${lang} ${screen}`).toBeTruthy();
       }
-      // 278 The car showroom's demo, Majd Motors, has no Signature looks: its own screens (below).
-      if (id === "car-showroom") continue;
+      // 278 The car showroom's demo, Majd Motors, has no Signature looks: its own screens (below); 310.7 nor Nasma.
+      if (id === "car-showroom" || id === "real-estate-company") continue;
       if (studioIds.has(id) && ALL_SOLUTIONS.find((s) => s.id === id)!.hasDemo) {
         expect(shot.front.dark, id).toMatch(/-sig-[ab]-home-dark$/);
         expect(shot.back, id).not.toBeNull();
@@ -329,7 +329,8 @@ describe("124 Black Friday's page", () => {
       expect(faq.mainEntity.map((q) => q.name)).toEqual(blackFridayFaq(lang, SAVED).map((q) => q.q));
       expect(JSON.stringify(faq)).toContain("BF2026");
       const offers = ld.filter((d) => d["@type"] === "Offer");
-      expect(offers.length).toBe(3);
+      // 310.8 The real estate company's own plan too.
+      expect(offers.length).toBe(4);
       for (const o of offers) {
         expect(o).toMatchObject({ validFrom: "2026-10-31T21:00:00.000Z", validThrough: "2026-11-30T20:59:59.999Z", priceValidUntil: "2026-11-30", priceCurrency: "USD", availability: "https://schema.org/InStock" });
         expect(o).not.toHaveProperty("aggregateRating");

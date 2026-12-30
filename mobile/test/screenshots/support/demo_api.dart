@@ -6,6 +6,7 @@ import 'package:yallapp/core/api/models/models.dart';
 import 'package:yallapp/core/api/yallapp_api.dart';
 import 'package:yallapp/core/format/dates.dart';
 
+import '../../support/realty_fixtures.dart';
 import '../../support/fake_api.dart';
 import '../../support/fixtures.dart';
 import '../../support/market_order_fixtures.dart';
@@ -2422,6 +2423,21 @@ class DemoApi extends FakeApi {
       if (path == '/me/showroom/saved') return {'items': <Object>[]};
       return none;
     };
+    return api;
+  }
+
+  /// 310 The real estate company Masaken, as the hosted API serves it
+  /// (test/support/realty_fixtures.dart).
+  factory DemoApi.realty(RealtyFixture data) {
+    final api = DemoApi._(
+      config: {
+        ...configJson(lms: null, languages: _languages),
+        'site': _site(data.data['app_name'] as String),
+        'realty': data.config,
+      },
+    );
+    api.me = {...userJson(), 'name': 'Layla Hassan'};
+    api.realtyHandler = data.answer;
     return api;
   }
 

@@ -4943,6 +4943,11 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "على تذكرة الرحلة: أين تتوقف الطائرة.",
     tr: "Yolculuk biletinde: uçağın aktarma yaptığı yer.",
   },
+  // 310 The real estate company's screens.
+  "310 A real estate company: its projects, homes, visits, contracts and payments.": {
+    ar: "شركة عقارية: مشاريعها ووحداتها والمعاينات والعقود والأقساط.",
+    tr: "Gayrimenkul şirketi: projeleri, evleri, ziyaretleri, sözleşmeleri ve ödemeleri.",
+  },
   // 260 The car showroom's screens.
   "260 The car showroom's tabs and the titles of their screens.": {
     ar: "تبويبات تطبيق معرض السيارات وعناوين شاشاتها.",

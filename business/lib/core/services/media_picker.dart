@@ -19,7 +19,7 @@ enum PickSource { cameraPhoto, cameraVideo, gallery }
 abstract class MediaPicker {
   Future<PickedFile?> pick(PickSource source);
 
-  /// 315 Photos for an entry (a product, a hotel), small enough to send:
+  /// 315 Photos for an entry (a product, a hotel, a home), small enough to send:
   /// one from the camera, or up to [max] from the gallery.
   Future<List<Uint8List>> photos({required bool camera, required int max});
 
@@ -109,6 +109,7 @@ class ImagePickerMediaPicker implements MediaPicker {
         maxHeight: _side,
         imageQuality: 85,
         limit: max,
+        requestFullMetadata: false,
       );
     }
     return [for (final f in files) await fitPhoto(await f.readAsBytes())];

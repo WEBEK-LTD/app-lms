@@ -5816,6 +5816,689 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get realtyClients => 'العملاء';
+
+  @override
+  String get realtyNewToday => 'عملاء جداد النهارده';
+
+  @override
+  String get realtyDay => 'النهارده';
+
+  @override
+  String get realtyAll => 'كل العملاء';
+
+  @override
+  String get realtyLate => 'لسه محدش كلمهم';
+
+  @override
+  String get realtyVisits => 'المعاينات';
+
+  @override
+  String get realtyDue => 'متابعة النهارده';
+
+  @override
+  String get realtyNothing => 'مفيش حاجة مستنياك';
+
+  @override
+  String get realtyNothingText =>
+      'العملاء الجداد والمعاينات واللي معاد مكالمتهم النهارده بيظهروا هنا.';
+
+  @override
+  String get realtyNoClients => 'مفيش عملاء هنا';
+
+  @override
+  String get realtyOpen => 'الحاليين';
+
+  @override
+  String get realtyStageNew => 'جديد';
+
+  @override
+  String get realtyStageContacted => 'اتكلمنا';
+
+  @override
+  String get realtyStageViewing => 'معاينة';
+
+  @override
+  String get realtyStageNegotiation => 'تفاوض';
+
+  @override
+  String get realtyStageWon => 'تم البيع';
+
+  @override
+  String get realtyStageLost => 'مكملش';
+
+  @override
+  String get realtyAdd => 'ضيف عميل';
+
+  @override
+  String get realtyName => 'الاسم';
+
+  @override
+  String get realtyPhone => 'الموبايل';
+
+  @override
+  String get realtyFrom => 'جه منين';
+
+  @override
+  String get realtyFromPhone => 'مكالمة';
+
+  @override
+  String get realtyFromWalkIn => 'جه المكتب';
+
+  @override
+  String get realtyFromReferral => 'ترشيح';
+
+  @override
+  String get realtyFromAd => 'إعلان';
+
+  @override
+  String get realtyFromOther => 'حاجة تانية';
+
+  @override
+  String get realtyAsks => 'عايز إيه';
+
+  @override
+  String realtyAdded(String name) {
+    return 'اتضاف $name';
+  }
+
+  @override
+  String get realtySaid => 'حصل إيه';
+
+  @override
+  String get realtyHow => 'رده إيه؟';
+
+  @override
+  String get realtyInterested => 'مهتم';
+
+  @override
+  String get realtyThinking => 'بيفكر';
+
+  @override
+  String get realtyNoAnswer => 'مردش';
+
+  @override
+  String get realtyNotInterested => 'مش مهتم';
+
+  @override
+  String get realtyWhatSaid => 'اتقال إيه';
+
+  @override
+  String get realtyNext => 'تكلمه تاني إمتى';
+
+  @override
+  String get realtyInHour => 'بعد ساعة';
+
+  @override
+  String get realtyTomorrow => 'بكرة';
+
+  @override
+  String get realtyIn3Days => 'بعد 3 أيام';
+
+  @override
+  String get realtyInWeek => 'بعد أسبوع';
+
+  @override
+  String get realtyPickTime => 'معاد تاني';
+
+  @override
+  String get realtyKept => 'اتحفظ في سجله';
+
+  @override
+  String realtyMoved(String name, String stage) {
+    return '$name: $stage';
+  }
+
+  @override
+  String realtyWonTitle(String name) {
+    return '$name اشترى؟';
+  }
+
+  @override
+  String get realtyWonText => 'وحدته هتتسجل مباعة.';
+
+  @override
+  String realtyLostTitle(String name) {
+    return '$name مش هيكمل؟';
+  }
+
+  @override
+  String get realtyLostWhy => 'ليه؟ (اختياري)';
+
+  @override
+  String get realtyTheirUnit => 'وحدته';
+
+  @override
+  String get realtyDropUnit => 'اختار غيرها';
+
+  @override
+  String get realtySuits => 'وحدات تناسبه';
+
+  @override
+  String get realtyPick => 'اختارها';
+
+  @override
+  String get realtyOver => 'أعلى من الميزانية شوية';
+
+  @override
+  String get realtyAddVisit => 'ضيف معاينة';
+
+  @override
+  String get realtyVisitWhat => 'هيعاين إيه';
+
+  @override
+  String get realtyVisitWhen => 'إمتى';
+
+  @override
+  String get realtyVisitSave => 'أكّد المعاينة';
+
+  @override
+  String get realtyVisitSaved => 'اتأكدت المعاينة';
+
+  @override
+  String get realtyConfirm => 'أكّد';
+
+  @override
+  String get realtyCame => 'جه';
+
+  @override
+  String get realtyMissed => 'مجاش';
+
+  @override
+  String get realtyCancelVisit => 'الغي المعاينة';
+
+  @override
+  String get realtyCancelVisitText => 'العميل هيوصله إشعار في التطبيق.';
+
+  @override
+  String get realtyWish => 'بيدوّر على إيه';
+
+  @override
+  String get realtyContracts => 'العقود';
+
+  @override
+  String get realtyAgent => 'متابعة';
+
+  @override
+  String get realtyGive => 'اديه لحد تاني';
+
+  @override
+  String get realtyNote => 'اكتب ملاحظة';
+
+  @override
+  String get realtyOffice => 'المكتب';
+
+  @override
+  String get realtyProjects => 'المشاريع';
+
+  @override
+  String get realtyProperties => 'عقارات منفردة';
+
+  @override
+  String get realtyEverything => 'الكل';
+
+  @override
+  String get realtyFree => 'متاحة';
+
+  @override
+  String get realtyHeld => 'موقوفة';
+
+  @override
+  String get realtyReserved => 'محجوزة';
+
+  @override
+  String get realtySoldUnits => 'اتباعت';
+
+  @override
+  String get realtyNoUnits => 'مفيش وحدات هنا';
+
+  @override
+  String get realtyFindUnit => 'رقم الوحدة أو اسمها';
+
+  @override
+  String get realtyNoContracts => 'مفيش عقود هنا';
+
+  @override
+  String get realtyDraft => 'مسودة';
+
+  @override
+  String get realtySent => 'اتبعت';
+
+  @override
+  String get realtySigned => 'اتوقّع';
+
+  @override
+  String get realtyCancelled => 'اتلغى';
+
+  @override
+  String realtyDueSoon(String days) {
+    return 'مستحق خلال $days يوم';
+  }
+
+  @override
+  String get realtyLateMoney => 'متأخر';
+
+  @override
+  String get realtyPaymentsDue => 'دفعات مستحقة';
+
+  @override
+  String get realtyPayments => 'الدفعات';
+
+  @override
+  String get realtyPaid => 'اتدفع';
+
+  @override
+  String get realtyLeft => 'باقي';
+
+  @override
+  String get realtyCommission => 'العمولة';
+
+  @override
+  String get realtyCommissionsDue => 'عمولات لسه متدفعتش';
+
+  @override
+  String get realtyClientPage => 'افتح صفحة العميل';
+
+  @override
+  String get realtyTerms => 'البنود';
+
+  @override
+  String get realtyReport => 'التقارير';
+
+  @override
+  String get realtyReportHelp => 'المبيعات والفريق والعملاء جم منين';
+
+  @override
+  String get realtySeeApp => 'شوف التطبيق';
+
+  @override
+  String get realtyThisMonth => 'الشهر ده';
+
+  @override
+  String get realtyLastMonth => 'الشهر اللي فات';
+
+  @override
+  String get realtyQuarter => '3 شهور';
+
+  @override
+  String get realtyYear => 'السنة دي';
+
+  @override
+  String get realtyNewClients => 'عملاء جداد';
+
+  @override
+  String get realtySoldFor => 'قيمة المبيعات';
+
+  @override
+  String get realtyTeam => 'الفريق';
+
+  @override
+  String get realtySources => 'العملاء جم منين';
+
+  @override
+  String realtyBought(String count) {
+    return '$count اشتروا';
+  }
+
+  @override
+  String get realtyNoReport => 'لسه مفيش حاجة في الفترة دي';
+
+  @override
+  String get realtyAddProject => 'ضيف مشروع';
+
+  @override
+  String get realtyAddProperty => 'ضيف عقار';
+
+  @override
+  String get realtyAddUnit => 'ضيف وحدة';
+
+  @override
+  String get realtyEditProject => 'عدّل المشروع';
+
+  @override
+  String get realtyDetails => 'التفاصيل والصور';
+
+  @override
+  String get realtyPrices => 'الأسعار وطريقة الدفع';
+
+  @override
+  String get realtyModels => 'النماذج';
+
+  @override
+  String get realtyUnits => 'الوحدات';
+
+  @override
+  String get realtyInApp => 'ظاهر في التطبيق';
+
+  @override
+  String get realtyInAppText => 'الناس بتشوفه أول ما تشغّل الزرار ده.';
+
+  @override
+  String get realtyProjectName => 'اسم المشروع';
+
+  @override
+  String get realtyCity => 'المدينة أو المنطقة';
+
+  @override
+  String get realtyAddress => 'العنوان بالتفصيل';
+
+  @override
+  String get realtyHandover => 'التسليم';
+
+  @override
+  String get realtyReadyNow => 'جاهز دلوقتي';
+
+  @override
+  String get realtyPickMonth => 'اختار الشهر';
+
+  @override
+  String get realtyAbout => 'الوصف';
+
+  @override
+  String get realtyFeatures => 'المميزات';
+
+  @override
+  String get realtyFeaturesHint => 'كل ميزة في سطر.';
+
+  @override
+  String get realtyPhotos => 'الصور';
+
+  @override
+  String get realtyCover => 'الغلاف';
+
+  @override
+  String get realtyAddPhotos => 'ضيف صور';
+
+  @override
+  String get realtyMakeCover => 'خليها الغلاف';
+
+  @override
+  String get realtyRemove => 'شيلها';
+
+  @override
+  String realtyPerMetre(String currency) {
+    return 'سعر المتر ($currency)';
+  }
+
+  @override
+  String realtyPerFoot(String currency) {
+    return 'سعر القدم المربع ($currency)';
+  }
+
+  @override
+  String get realtyFloorPercent => 'زيادة كل دور (%)';
+
+  @override
+  String get realtyPriceHelp =>
+      'كل وحدة بيتحسب سعرها من مساحتها ودورها لما تعمل الوحدات. سيبه فاضي لو هتكتب الأسعار بنفسك.';
+
+  @override
+  String get realtyInstalments => 'بالتقسيط';
+
+  @override
+  String get realtyCash => 'كاش';
+
+  @override
+  String get realtyDownPercent => 'المقدم (%)';
+
+  @override
+  String get realtyYears => 'على كام سنة';
+
+  @override
+  String get realtyEvery => 'قسط كل';
+
+  @override
+  String get realtyMonth1 => 'شهر';
+
+  @override
+  String get realtyMonths6 => '6 شهور';
+
+  @override
+  String get realtyMonths12 => 'سنة';
+
+  @override
+  String get realtyAddModel => 'ضيف نموذج';
+
+  @override
+  String get realtyModelsHelp =>
+      'النموذج هو شكل الشقة اللي بيتكرر في المشروع: مساحته وغرفه وصوره، بتوصفه مرة واحدة.';
+
+  @override
+  String get realtyBedrooms => 'غرف النوم';
+
+  @override
+  String get realtyBathrooms => 'الحمامات';
+
+  @override
+  String realtyArea(String unit) {
+    return 'المساحة ($unit)';
+  }
+
+  @override
+  String get realtyMakeUnits => 'اعمل الوحدات';
+
+  @override
+  String get realtyMakeText =>
+      'قول كام دور وكام شقة، وكل الوحدات هتتعمل بأرقامها وأسعارها.';
+
+  @override
+  String get realtyBuildings => 'العمارات';
+
+  @override
+  String realtyBuildingN(String letter) {
+    return 'عمارة $letter';
+  }
+
+  @override
+  String get realtyAddBuilding => 'عمارة كمان';
+
+  @override
+  String get realtyFloors => 'الأدوار';
+
+  @override
+  String get realtyPerFloor => 'الشقق في كل دور';
+
+  @override
+  String realtyHomeN(String n) {
+    return 'شقة $n';
+  }
+
+  @override
+  String get realtyAddHome => 'شقة كمان';
+
+  @override
+  String get realtyNoModel => 'من غير نموذج';
+
+  @override
+  String get realtyGroundHomes => 'الدور الأرضي فيه شقق';
+
+  @override
+  String get realtyRemake => 'اعملهم من جديد';
+
+  @override
+  String get realtyRemakeText =>
+      'الوحدات الموجودة هتتشال ويتعمل غيرها، ومعاها أي تعديل عملته على وحدة.';
+
+  @override
+  String get realtyRemakeTaken =>
+      'فيه وحدات محجوزة أو اتباعت، فمينفعش يتعملوا من جديد. عدّل أي وحدة من صفحتها.';
+
+  @override
+  String get realtyDeleteProject => 'امسح المشروع';
+
+  @override
+  String get realtyDeleteProjectText =>
+      'كل وحداته هتتمسح معاه، ومش هينفع يرجع.';
+
+  @override
+  String realtyDeleteTitle(String name) {
+    return 'تمسح $name؟';
+  }
+
+  @override
+  String get realtyNoUndo => 'مش هينفع يرجع.';
+
+  @override
+  String get realtyDelete => 'امسح';
+
+  @override
+  String get realtyUnitCode => 'رقم الوحدة';
+
+  @override
+  String get realtyReference => 'الكود';
+
+  @override
+  String get realtyTitle => 'العنوان';
+
+  @override
+  String get realtyType => 'النوع';
+
+  @override
+  String realtyPrice(String currency) {
+    return 'السعر ($currency)';
+  }
+
+  @override
+  String get realtyAskPrice => 'سيبه فاضي لو عايزه يبان «اسأل عن السعر».';
+
+  @override
+  String get realtyFloor => 'الدور';
+
+  @override
+  String get realtyForSale => 'للبيع';
+
+  @override
+  String get realtyForRent => 'للإيجار';
+
+  @override
+  String get realtyOfficeNote => 'ملاحظتك';
+
+  @override
+  String get realtyOfficeNoteHint => 'فريقك بس اللي بيشوفها.';
+
+  @override
+  String get realtyHoldUnit => 'أوقفها مؤقتًا';
+
+  @override
+  String get realtyFromModel => 'اللي تسيبه فاضي بيتاخد من نموذج الوحدة.';
+
+  @override
+  String get realtyEditClient => 'عدّل بياناته';
+
+  @override
+  String get realtyEmail => 'الإيميل';
+
+  @override
+  String get realtyWants => 'عايز';
+
+  @override
+  String get realtyBuy => 'يشتري';
+
+  @override
+  String get realtyRent => 'يأجر';
+
+  @override
+  String realtyBudgetFrom(String currency) {
+    return 'الميزانية من ($currency)';
+  }
+
+  @override
+  String realtyBudgetTo(String currency) {
+    return 'الميزانية لحد ($currency)';
+  }
+
+  @override
+  String get realtyBedroomsLeast => 'غرف النوم على الأقل';
+
+  @override
+  String realtyAreaLeast(String unit) {
+    return 'المساحة على الأقل ($unit)';
+  }
+
+  @override
+  String get realtyAnythingElse => 'أي حاجة تانية';
+
+  @override
+  String get realtyDeleteClient => 'امسح العميل';
+
+  @override
+  String get realtyDeleteClientText => 'سجله كله هيتمسح معاه، ومش هينفع يرجع.';
+
+  @override
+  String get realtyWriteContract => 'اكتب عقد';
+
+  @override
+  String realtyAgreedPrice(String currency) {
+    return 'السعر المتفق عليه ($currency)';
+  }
+
+  @override
+  String realtyDown(String currency) {
+    return 'المقدم ($currency)';
+  }
+
+  @override
+  String get realtyYearsHint => 'اكتب 0 لو هيتدفع كله مرة واحدة.';
+
+  @override
+  String get realtyStarts => 'أول دفعة يوم';
+
+  @override
+  String get realtyCommissionPercent => 'العمولة (%)';
+
+  @override
+  String get realtyContractHelp =>
+      'الدفعات بتتحسب لوحدها، ومحدش بيشوفه غير لما تبعته.';
+
+  @override
+  String get realtySendContract => 'ابعته لتطبيق العميل';
+
+  @override
+  String get realtyContractSent => 'اتبعت للعميل';
+
+  @override
+  String get realtyNoApp =>
+      'العميل ده لسه مدخلش تطبيقك، فمينفعش يتبعت له. خليه يوقّع على ورق، أو يدخل التطبيق برقم موبايله.';
+
+  @override
+  String get realtySignPaper => 'اتوقّع على ورق';
+
+  @override
+  String get realtySignText => 'الوحدة هتتسجل مباعة.';
+
+  @override
+  String get realtyEditContract => 'عدّل العقد';
+
+  @override
+  String get realtyEditSent => 'العقد ده عند العميل. لما تعدّله ابعته تاني.';
+
+  @override
+  String get realtyCancelContract => 'الغي العقد';
+
+  @override
+  String realtyCancelContractTitle(String number) {
+    return 'تلغي العقد $number؟';
+  }
+
+  @override
+  String get realtyGotIt => 'سجّل إنها اتدفعت';
+
+  @override
+  String get realtyNotGot => 'شيل التسجيل';
+
+  @override
+  String get realtyPaidToThem => 'سجّل إنها اتدفعت له';
+
+  @override
+  String get realtyNotPaid => 'شيل التسجيل';
+
+  @override
+  String get realtyLeaveTitle => 'تخرج من غير ما تحفظ؟';
+
+  @override
+  String get realtyLeave => 'اخرج';
+
+  @override
   String get contractTitle => 'العقد مع Yallapp';
 
   @override
@@ -7019,6 +7702,76 @@ class AppLocalizationsAr extends AppLocalizations {
       few: 'ظهر $count مرات',
       two: 'ظهر مرتين',
       one: 'ظهر مرة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عميل لسه محدش كلمهم',
+      many: '$count عميل لسه محدش كلمهم',
+      few: '$count عملاء لسه محدش كلمهم',
+      two: 'عميلين لسه محدش كلمهم',
+      one: 'عميل واحد لسه محدش كلمه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyVisits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count معاينة مستنية ردك',
+      many: '$count معاينة مستنية ردك',
+      few: '$count معاينات مستنية ردك',
+      two: 'معاينتين مستنيين ردك',
+      one: 'معاينة واحدة مستنية ردك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String needsRealtyDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عميل معاد متابعتهم النهارده',
+      many: '$count عميل معاد متابعتهم النهارده',
+      few: '$count عملاء معاد متابعتهم النهارده',
+      two: 'عميلين معاد متابعتهم النهارده',
+      one: 'عميل واحد معاد متابعته النهارده',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtyWillMake(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'هيتعمل $count وحدة',
+      many: 'هيتعمل $count وحدة',
+      few: 'هيتعمل $count وحدات',
+      two: 'هيتعمل وحدتين',
+      one: 'هيتعمل وحدة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realtySendingPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بترفع $count صورة…',
+      many: 'بترفع $count صورة…',
+      few: 'بترفع $count صور…',
+      two: 'بترفع صورتين…',
+      one: 'بترفع صورة…',
     );
     return '$_temp0';
   }

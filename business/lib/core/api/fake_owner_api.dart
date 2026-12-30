@@ -8,6 +8,7 @@ import 'content_models.dart';
 import 'contract_models.dart';
 import 'fake_gift_cards.dart';
 import 'models.dart';
+import 'realty_models.dart';
 import 'shop_models.dart';
 import 'owner_api.dart';
 import 'fake_staff_api.dart';
@@ -16,6 +17,7 @@ import 'web_page_models.dart';
 
 part 'fake_boutiques_api.dart';
 part 'fake_content_api.dart';
+part 'fake_realty_api.dart';
 part 'fake_studio_api.dart';
 
 /// 59 The Owner API in memory: sample apps of every kind, with the rules the
@@ -23,7 +25,7 @@ part 'fake_studio_api.dart';
 /// limits). The widget tests drive it, and `--dart-define=YB_DEMO=true` runs
 /// the app on it.
 class FakeOwnerApi
-    with _FakeStudio, _FakeBoutiques, _FakeContent
+    with _FakeStudio, _FakeBoutiques, _FakeContent, _FakeRealty
     implements OwnerApi {
   FakeOwnerApi({DateTime? now, this.latency = Duration.zero})
     : now = now ?? DateTime.now() {
@@ -49,6 +51,7 @@ class FakeOwnerApi
   /// (each code once).
   String? twoStepCode;
   final _usedCodes = <String>{};
+  @override
   String? language;
 
   /// 132 Whether the fake's payments go back through their provider (else
@@ -144,6 +147,11 @@ class FakeOwnerApi
   static const marketId = _FakeStudio.marketId;
   static const deliveryId = _FakeStudio.deliveryId;
   static const ridesId = _FakeStudio.ridesId;
+
+  /// 310 A real estate office: beside the demo's apps while its type is
+  /// being built ([realtyApp]).
+  static const realtyId = _FakeRealty.realtyId;
+  static const realtyApp = _FakeRealty.realtyApp;
   static const schoolId = _FakeStudio.schoolId;
   // 132 A Studio store with the gift checkout.
   static const flowersId = _FakeStudio.flowersId;
@@ -1294,6 +1302,7 @@ class FakeOwnerApi
             rides: a.features.rides && has('orders'),
             market: a.features.market && has('orders'),
             school: a.features.school && settings,
+            realty: a.features.realty && has('messages'),
             prime: a.features.prime && has('analytics'),
             vip: a.features.vip,
             siteOrders: a.features.siteOrders && has('orders'),
@@ -1659,6 +1668,7 @@ class FakeOwnerApi
     // 125 A Studio app counts its engine.
     final studio = _studioToday(app);
     if (studio != null) return studio;
+    if (app.features.realty) return _realtyToday();
     final f = app.features;
     final orders = _orders[appId] ?? const [];
     final processing = orders.where((o) => o.status == 'processing').length;

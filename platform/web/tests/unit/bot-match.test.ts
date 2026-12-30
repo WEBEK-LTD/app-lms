@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { KINDS } from "@/lib/app/kinds";
+import { PUBLIC_KINDS } from "@/lib/app/kinds";
 import { ALL_INTENTS, ARABIC_TAGS, PHRASE_LANGS, STEP_INTENTS, kindOfIntent, type PhraseLang } from "@/lib/bot/intents";
 import { compileDictionary, detectDialect, matchAll, matchOne, rankIntents } from "@/lib/bot/match";
 import { normalizeText } from "@/lib/bot/normalize";
@@ -44,7 +44,7 @@ describe("the bot's dictionary: the owner's decisions on \"I want\"", () => {
 
 describe("the bot's dictionary: coverage", () => {
   it("has an intent for every kind of app, and a university", () => {
-    for (const kind of KINDS) expect(STEP_INTENTS.kind).toContain(`kind.${kind.id}`);
+    for (const kind of PUBLIC_KINDS) expect(STEP_INTENTS.kind).toContain(`kind.${kind.id}`);
     expect(kindOfIntent("kind.university")).toEqual({ kind: "school", template: "university" });
     for (const intent of STEP_INTENTS.kind) expect(kindOfIntent(intent), intent).not.toBeNull();
   });

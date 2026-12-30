@@ -19,7 +19,7 @@
     "postbuild": "node scripts/trim-server.mjs",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "next typegen && node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit",
+    "typecheck": "next typegen && node --max-old-space-size=8192 node_modules/typescript/bin/tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",

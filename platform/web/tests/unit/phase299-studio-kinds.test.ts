@@ -5,7 +5,7 @@ import { storyCopyFor } from "@/content/stories";
 import { messagesFor } from "@/i18n";
 import { LANGS, type Lang } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
-import { KINDS } from "@/lib/app/kinds";
+import { PUBLIC_KINDS } from "@/lib/app/kinds";
 import { MemoryStore } from "@/lib/data/memory";
 import { DEMO_SLUGS, demoKind, STUDIO_DEMO_TYPES } from "@/lib/demo/constants";
 import { APP_SCREENS } from "@/lib/marketing";
@@ -43,7 +43,7 @@ const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g,
 
 describe("299.10 the kinds only Studio makes", () => {
   it("each have a card, in the registry's order: the live taxi map is told with rides, and the community waits for its switch", () => {
-    const kinds = KINDS.map((kind) => kind.id).filter((id) => STUDIO_ONLY_KINDS.has(id));
+    const kinds = PUBLIC_KINDS.map((kind) => kind.id).filter((id) => STUDIO_ONLY_KINDS.has(id));
     expect(kinds).toEqual(expect.arrayContaining(["taxi", "community"]));
     expect(DEFAULT_OFF_SWITCHES.has(switchKey("app_type", "community"))).toBe(true);
     for (const lang of LANGS) {

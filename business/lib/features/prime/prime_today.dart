@@ -308,15 +308,28 @@ class PrimeTiles extends ConsumerWidget {
     final l10n = context.l10n;
     final c = context.yb;
     final alerts = ref.watch(primeAlertsProvider).value;
+    // 310 A real estate office sells no orders: its own reports instead of
+    // the best sellers and who buys again.
+    final app = ref.watch(currentAppProvider);
+    final office = app?.features.realty ?? false;
     return TileGrid(
       tiles: [
-        InfoTile(
-          icon: AppIcons.insights,
-          iconColor: c.gold,
-          title: l10n.insightsTitle,
-          text: l10n.insightsTileText,
-          onTap: () => context.push(Paths.insights),
-        ),
+        if (office && app!.access.settings)
+          InfoTile(
+            icon: AppIcons.insights,
+            iconColor: c.gold,
+            title: l10n.realtyReport,
+            text: l10n.realtyReportHelp,
+            onTap: () => context.go('${Paths.realtyOffice}?tab=reports'),
+          ),
+        if (!office)
+          InfoTile(
+            icon: AppIcons.insights,
+            iconColor: c.gold,
+            title: l10n.insightsTitle,
+            text: l10n.insightsTileText,
+            onTap: () => context.push(Paths.insights),
+          ),
         InfoTile(
           icon: AppIcons.smartAlerts,
           iconColor: c.gold,
@@ -327,13 +340,14 @@ class PrimeTiles extends ConsumerWidget {
           onTap: () => context.push(Paths.smartAlerts),
         ),
         // 132 Who buys (the quick actions are in More).
-        InfoTile(
-          icon: AppIcons.users,
-          iconColor: c.gold,
-          title: l10n.customersInsights,
-          text: l10n.primeMoreCustomersHelp,
-          onTap: () => context.push(Paths.primeCustomers),
-        ),
+        if (!office)
+          InfoTile(
+            icon: AppIcons.users,
+            iconColor: c.gold,
+            title: l10n.customersInsights,
+            text: l10n.primeMoreCustomersHelp,
+            onTap: () => context.push(Paths.primeCustomers),
+          ),
       ],
     );
   }

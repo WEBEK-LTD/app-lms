@@ -45,6 +45,7 @@ BuildConfigData buildConfigFromJson(Map<String, dynamic> json) {
       'travel' => AppType.travel,
       'community' => AppType.community,
       'car_showroom' => AppType.carShowroom,
+      'realty' => AppType.realty,
       _ => AppType.lms,
     },
     vertical: AppVertical.fromWire(json['vertical']),

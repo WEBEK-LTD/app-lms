@@ -1,4 +1,5 @@
 // 208 A clothes shop's size chart.
+import { getRealtyStore } from "../../realty/store/get";
 import { fashionOf, sizeChartJson } from "../../selling/fashion";
 // 211 An electronics shop's trade-in and Build your PC.
 import { techOf, tradeInEstimate } from "../../selling/tech";
@@ -364,6 +365,10 @@ async function pickableOwn(
     // 126 A travel company's hotels.
     if (engine.source === "hotels") {
       out.items.hotels = (await deps.store.listTravelHotels(app.id)).filter((h) => h.active).map((h) => ({ id: String(h.id), title: h.name }));
+    }
+    // 310 A real estate company's published projects.
+    if (engine.source === "realty_projects") {
+      out.items.realty_projects = (await (await getRealtyStore()).listProjects(app.id)).filter((p) => p.status === "published").map((p) => ({ id: String(p.id), title: p.name }));
     }
     // 260 A car showroom's cars shown in the app.
     if (engine.source === "showroom_cars") {

@@ -23871,6 +23871,606 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Index'**
   String get flowerViewIndex;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get realtyTabHome;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'My home'**
+  String get realtyTabMine;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get realtyProjects;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Properties'**
+  String get realtyProperties;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'From {price}'**
+  String realtyFrom(String price);
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for the price'**
+  String get realtyAskPrice;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'For sale'**
+  String get realtyForSale;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'For rent'**
+  String get realtyForRent;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready now'**
+  String get realtyReadyNow;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Handover {date}'**
+  String realtyHandover(String date);
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'{area} m²'**
+  String realtyArea(String area);
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'{area} ft²'**
+  String realtyAreaFeet(String area);
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor {floor}'**
+  String realtyFloor(String floor);
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground floor'**
+  String get realtyGround;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Home {code}'**
+  String realtyUnit(String code);
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get realtyAvailable;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved'**
+  String get realtyReserved;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold'**
+  String get realtySold;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore the project'**
+  String get realtySeeProject;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a floor to see its homes'**
+  String get realtyPickFloor;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Kinds of home'**
+  String get realtyModels;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Features'**
+  String get realtyFeatures;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get realtyAbout;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get realtyLocation;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the map'**
+  String get realtyOpenMap;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor plan'**
+  String get realtyFloorPlan;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk through it'**
+  String get realtyTour;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to look around'**
+  String get realtyTourHint;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the video'**
+  String get realtyVideo;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Your instalments'**
+  String get realtyInstalments;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Down payment'**
+  String get realtyDown;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one {Over {count} year} other {Over {count} years}}'**
+  String realtyOverYears(int count);
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'every month'**
+  String get realtyEvery1;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'every 3 months'**
+  String get realtyEvery3;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'every 6 months'**
+  String get realtyEvery6;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'every year'**
+  String get realtyEvery12;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'The down payment and the instalments add up to the price.'**
+  String get realtyPlanNote;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a visit'**
+  String get realtyBookVisit;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question'**
+  String get realtyAsk;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to know?'**
+  String get realtyAskHint;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get realtySend;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent. The office will contact you.'**
+  String get realtyAsked;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the day'**
+  String get realtyChooseDay;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the time'**
+  String get realtyChooseTime;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything we should know? (optional)'**
+  String get realtyNote;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visit is booked'**
+  String get realtyVisitBooked;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'The office will confirm it soon.'**
+  String get realtyVisitBookedText;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'No times are open right now. Please contact the office.'**
+  String get realtyNoSlots;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get realtyCall;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Project, area or home number'**
+  String get realtySearchHint;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get realtyAny;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get realtyBudget;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {price}'**
+  String realtyUpTo(String price);
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get realtyKind;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedrooms'**
+  String get realtyBedroomsLabel;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Bathrooms'**
+  String get realtyBathroomsLabel;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get realtyAreaLabel;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get realtyPriceLabel;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor'**
+  String get realtyFloorLabel;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}+'**
+  String realtyAtLeast(int count);
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0 {No homes} one {Show {count} home} other {Show {count} homes}}'**
+  String realtyShowHomes(int count);
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0 {All taken} one {{count} home available} other {{count} homes available}}'**
+  String realtyAvailableCount(int count);
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one {{count} bedroom} other {{count} bedrooms}}'**
+  String realtyBedrooms(int count);
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get realtyClear;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get realtyFilters;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest first'**
+  String get realtySortArea;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches'**
+  String get realtyNothing;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Change what you look for, or ask the office.'**
+  String get realtyNothingText;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet'**
+  String get realtySavedEmpty;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart on a home to keep it here and compare.'**
+  String get realtySavedEmptyText;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get realtyCompare;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two or three homes to compare.'**
+  String get realtyCompareText;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get realtySave;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get realtyUnsave;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'My visits'**
+  String get realtyVisits;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for confirmation'**
+  String get realtyVisitRequested;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get realtyVisitConfirmed;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Visited'**
+  String get realtyVisitDone;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get realtyVisitMissed;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get realtyVisitCancelled;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the visit'**
+  String get realtyCancelVisit;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this visit?'**
+  String get realtyCancelVisitSure;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract {number}'**
+  String realtyContract(String number);
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and agree'**
+  String get realtyContractRead;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get realtyPaid;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get realtyLeft;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Next payment: {amount}, {date}'**
+  String realtyNextPayment(String amount, String date);
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get realtyLate;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get realtyPayments;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalment {n}'**
+  String realtyInstalmentN(String n);
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get realtyTerms;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read the contract and I agree to it.'**
+  String get realtyAgree;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Your full name'**
+  String get realtyFullName;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and sign'**
+  String get realtySign;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed by {name}, {date}'**
+  String realtySigned(String date, String name);
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed. Congratulations on your new home!'**
+  String get realtySignedDone;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visits and your contract will be here'**
+  String get realtyMineEmpty;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to follow your visits, your contract and your payments.'**
+  String get realtySignInText;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'The first projects are on their way'**
+  String get realtyNoProjects;
+
+  /// 310 A real estate company: its projects, homes, visits, contracts and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to us'**
+  String get realtyOffice;
 }
 
 class _AppLocalizationsDelegate

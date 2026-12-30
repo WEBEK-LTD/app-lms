@@ -718,6 +718,8 @@ async function config(ctx: HostedContext, req: HostedRequest): Promise<HostedRes
     ...(extra.travel ? { travel: extra.travel } : {}),
     // 260 A car showroom
     ...(extra.showroom ? { showroom: extra.showroom } : {}),
+    // 310 A real estate company
+    ...(extra.realty ? { realty: extra.realty } : {}),
     // 235 A community app: its community is the Community API under this app (/api/app/{app_id}/community/v1).
     ...(app.appType === "community" ? { community: {} } : {}),
     // 105.9 Live taxi on the map
@@ -1658,6 +1660,9 @@ export function notificationJson(n: HostedNotification, readAt: Date | null) {
     ...(n.data?.test_drive_id ? { test_drive_id: numberOf(n.data.test_drive_id) } : {}),
     ...(n.data?.sell_request_id ? { sell_request_id: numberOf(n.data.sell_request_id) } : {}),
     ...(n.data?.inquiry_id ? { inquiry_id: numberOf(n.data.inquiry_id) } : {}),
+    // 310 The visit or the contract a real estate company's update is about.
+    ...(n.data?.viewing_id ? { viewing_id: numberOf(n.data.viewing_id) } : {}),
+    ...(n.data?.contract_id ? { contract_id: numberOf(n.data.contract_id) } : {}),
     // 289.16 The group a group buying update is about, and what happened.
     ...(n.data?.group_id ? { group_id: numberOf(n.data.group_id) } : {}),
     ...(n.data?.group_event ? { group_event: n.data.group_event } : {}),

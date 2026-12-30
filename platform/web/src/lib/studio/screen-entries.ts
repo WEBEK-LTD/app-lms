@@ -21,6 +21,8 @@ const SCREEN_SOURCES: Partial<Record<string, ItemSource>> = {
   // 295.7 A car showroom's cars, and the ones a person saved of them.
   showroom_cars: "showroom_cars",
   showroom_saved: "showroom_cars",
+  // 310 A real estate company's projects.
+  realty_home: "realty_projects",
 };
 
 /** The entries the app's screen lists: the project's, else the samples in the language shown; none for a screen that lists none. */

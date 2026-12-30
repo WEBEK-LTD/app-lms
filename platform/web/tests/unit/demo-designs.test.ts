@@ -35,7 +35,7 @@ describe("templates = demos", () => {
     for (const id of DEMO_DESIGN_TYPES) expect(demoDesign(id).kind).toBe(demoKind(id).id);
     // 123 But the premium academy's: its design is its Studio template (tests/unit/studio-demo-templates.test.ts), never a design of pages offered to an academy.
     // 278 Nor Majd Motors': its design is its template Majd (tests/unit/phase278-showroom-demo.test.ts).
-    expect(DEMO_DESIGN_TYPES).toEqual(ALL_DEMO_TYPES.filter((id) => id !== "premium_academy" && id !== "car_showroom" && !isStoreTemplateDemo(id)));
+    expect(DEMO_DESIGN_TYPES).toEqual(ALL_DEMO_TYPES.filter((id) => id !== "premium_academy" && id !== "car_showroom" && id !== "realty" && !isStoreTemplateDemo(id)));
   });
 
   it.each(DEMO_DESIGN_TYPES)("the %s demo is exactly its design, with only how to sign in added", async (id) => {

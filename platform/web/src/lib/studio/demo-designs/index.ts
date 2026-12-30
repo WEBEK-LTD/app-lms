@@ -243,6 +243,8 @@ const SIGNATURE_DESIGNS: Record<StudioDemoId, Partial<Record<SignatureLook, Sign
   computers: { c: BATTLE_C, d: DESK_D, a: NAWAH_A, b: SILICA_B },
   // 278 Majd Motors has no Signature looks: it is the car showroom's template Majd, its five templates the kind's own (lib/studio/showroom-templates.ts, showroom-premium.ts).
   car_showroom: {},
+  // 310.7 Nor Nasma: it is its kind's template.
+  realty: {},
 };
 
 /** A look with its demo's own tabs when it has none of its own. */

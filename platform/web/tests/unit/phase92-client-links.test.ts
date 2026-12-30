@@ -97,8 +97,8 @@ describe("92.14 a client's pages", () => {
     expect([...new Set(used)].sort()).toEqual(Object.keys(NAMES).sort());
     for (const [use, guard] of Object.entries(NAMES)) expect(files.get(use.slice(0, use.lastIndexOf(" ")))!, use).toMatch(guard);
     const written = [...files].flatMap(([file, code]) => [...code.matchAll(/[\w.@-]*yallapp\.com\.tr[\w/.-]*|wa\.me\/[^"'`\s]*/g)].map((m) => `${file} ${m[0]}`));
-    // The browser drawn around a picture of the dashboard, on the website only (BrowserFrame above).
-    expect([...new Set(written)].sort()).toEqual(["components/device-frame.tsx yallapp.com.tr"]);
+    // The browser drawn around a picture of the dashboard, on the website only (BrowserFrame above). 310 A real estate office writes to its own client, on the client's number.
+    expect([...new Set(written)].sort()).toEqual(["app/dashboard/realty/clients/[id]/page.tsx wa.me/${whatsapp}", "components/device-frame.tsx yallapp.com.tr"]);
   });
 
   it("load and open nothing that an agency's address sends to signing in", () => {

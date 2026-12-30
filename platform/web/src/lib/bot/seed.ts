@@ -283,6 +283,19 @@ const SEED: Record<string, Words> = {
     "ar-sd": "معرض عربات|عربات مستعملة|إيجار عربات|بيع عربات",
   },
 
+  // 310.8 Apart from `kind.real_estate`, one by one listings: a company with projects and a sales team.
+  "kind.realty": {
+    en: "real estate company|real estate developer|property developer|housing projects|compound|off plan|real estate crm|sales company",
+    tr: "gayrimenkul şirketi|inşaat şirketi|müteahhit|konut projesi|konut projeleri|emlak crm",
+    ar: "شركة عقارات|شركة عقارية|مطور عقاري|تطوير عقاري|مشاريع سكنية|تسويق عقاري",
+    "ar-eg": "شركة عقارات|مطور عقاري|كمبوند|مشاريع عقارية|تسويق عقاري",
+    "ar-gulf": "شركة عقارات|مطور عقاري|مشاريع سكنية|بيع على الخارطة",
+    "ar-lev": "شركة عقارات|متعهد بناء|مشاريع سكنية",
+    "ar-iq": "شركة عقارات|مجمع سكني|مشاريع سكنية",
+    "ar-maghreb": "شركة عقارات|منعش عقاري|مشاريع سكنية",
+    "ar-sd": "شركة عقارات|مطور عقاري|مشاريع سكنية",
+  },
+
   // ——— Features ———
   "feature.chat": {
     en: "chat|live chat|messages|messaging|talk to customers|chat with customers|support chat|inbox",

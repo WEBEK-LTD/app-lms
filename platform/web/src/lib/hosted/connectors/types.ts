@@ -63,6 +63,8 @@ export interface Connector {
     travel?: unknown;
     /** 260 Config.showroom. */
     showroom?: unknown;
+    /** 310 Config.realty. */
+    realty?: unknown;
     features?: Record<string, unknown>;
     purchases?: { enroll_button: boolean; free_enrollment: boolean };
   }>;

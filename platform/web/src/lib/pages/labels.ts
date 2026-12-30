@@ -91,4 +91,8 @@ export const SCREEN_LABELS: Record<ScreenName, string> = {
   showroom_sell: "Sell your car",
   showroom_saved: "Saved cars",
   my_showroom: "My bookings",
+  realty_home: "Projects and homes",
+  realty_search: "Search homes",
+  realty_saved: "Saved homes",
+  my_realty: "My home",
 };

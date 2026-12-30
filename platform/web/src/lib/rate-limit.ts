@@ -65,6 +65,8 @@ export const RATE_LIMITS = {
   botText: { name: "bot-text:client", limit: 120, windowSeconds: 60 * 60 },
   // 81.4 Imports: each check and each import reads a file or a link.
   importRead: { name: "import:client", limit: 30, windowSeconds: 60 * 60 },
+  // 310.9 Photos of projects and homes sent from the phone.
+  realtyPhotos: { name: "realty-photos:user", limit: 300, windowSeconds: 60 * 60 },
   // 97.4 Figma files read from a link, and their frames brought in.
   figmaRead: { name: "figma:client", limit: 30, windowSeconds: 60 * 60 },
   // 108.2 Pictures of designs brought into Studio (a design file holds up to 120).

@@ -38,6 +38,7 @@ const LISTS: Partial<Record<AppType, ItemSource>> = {
   food: "restaurants",
   travel: "hotels",
   car_showroom: "showroom_cars",
+  realty: "realty_projects",
 };
 
 const rows = (from: PlainRows, most = 6): PlainScreen => ({ look: "rows", from, most });
@@ -160,6 +161,17 @@ const SCREENS: Record<string, PlainScreen> = {
   showroom_rental: one("showroom_cars"),
   showroom_sell: own("directions_car"),
   my_showroom: own("directions_car"),
+  // 310 A real estate company.
+  realty_home: cards("realty_projects", 4),
+  realty_search: cards("realty_projects"),
+  realty_saved: cards("realty_projects", 4),
+  realty_project: one("realty_projects"),
+  realty_unit: one("realty_projects"),
+  realty_tour: one("realty_projects"),
+  realty_visit: one("realty_projects"),
+  realty_compare: cards("realty_projects", 2),
+  realty_contract: own("description"),
+  my_realty: own("key"),
   // The other kinds a designer's template can be for.
   services: rows("services"),
   classes: rows("services"),
@@ -177,7 +189,7 @@ const SCREENS: Record<string, PlainScreen> = {
 export function plainScreen(screen: string, engine?: string | null): PlainScreen {
   const list = LISTS[(engine ?? "store") as AppType] ?? "products";
   // A shop's products and a showroom's cars two by two, the rest a row each.
-  const grid = list === "products" || list === "showroom_cars" || list === "hotels";
+  const grid = list === "products" || list === "showroom_cars" || list === "hotels" || list === "realty_projects";
   if (screen === "search") return { look: grid ? "cards" : "rows", from: list, most: 6, search: true };
   if (screen === "favorites") return { look: grid ? "cards" : "rows", from: list, most: grid ? 4 : 3 };
   if (screen === "cart") return rows(engine === "food" ? "dishes" : "products", 3);
@@ -202,6 +214,7 @@ const ICONS: Partial<Record<PlainRows, IconName>> = {
   dishes: "restaurant_menu",
   vehicle_types: "directions_car",
   showroom_cars: "directions_car",
+  realty_projects: "apartment",
   hotels: "hotel",
   rooms: "bed",
   flights: "flight_takeoff",

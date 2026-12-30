@@ -93,8 +93,9 @@ describe("291.16 the rate for prices saved with pounds only", () => {
     };
     // Before the first table: pounds, and not through Stripe.
     expect(await now()).toEqual({ shown: { cents: 3_499_900, currency: "EGP" }, byCard: ["pro"] });
+    // 310.8 With a rate, the real estate company's own plan has its pounds too.
     await dayTable(50);
-    expect(await now()).toEqual({ shown: { cents: 70_000, currency: "USD" }, byCard: ["growth", "pro"] });
+    expect(await now()).toEqual({ shown: { cents: 70_000, currency: "USD" }, byCard: ["growth", "pro", "studio_9"] });
     await typed(54);
     expect(await now()).toMatchObject({ shown: { cents: 64_800, currency: "USD" } });
   });

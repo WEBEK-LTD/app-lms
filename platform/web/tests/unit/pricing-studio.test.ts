@@ -9,7 +9,7 @@ import { planChangeFor } from "@/lib/billing/plan-change";
 import { planFor } from "@/lib/marketing-lang";
 import { PLAN_INFO, planFitsSection, planPayableFor, planSettingOf, plansForSale, plansWith, POUNDS_VIEW, type PlanSetting } from "@/lib/plans";
 import { messagesFor, type Lang } from "@/i18n";
-import { KINDS } from "@/lib/app/kinds";
+import { PUBLIC_KINDS } from "@/lib/app/kinds";
 import { STUDIO_DEMO_TYPES } from "@/lib/demo/constants";
 import { ALL_SOLUTIONS } from "@/lib/marketing";
 import { STUDIO_ONLY_KINDS } from "@/lib/studio/section";
@@ -68,7 +68,8 @@ describe("146 Studio's plans have the regular plans' billing periods", () => {
   it("offers one choice of period for both products: every period either one has", () => {
     const regular = plansForSale(plans, "regular");
     const studios = plansForSale(plans, "studio");
-    expect(studios.map((p) => p.id)).toEqual(["studio_2"]);
+    // 310.8 And the real estate company's own.
+    expect(studios.map((p) => p.id)).toEqual(["studio_2", "studio_9"]);
     expect(periodsAmong(studios, POUNDS_VIEW)).toEqual(["1", "12", "24", "36", "lifetime"]);
     expect(periodsAmong([...regular, ...studios], POUNDS_VIEW)).toEqual(["1", "6", "12", "24", "36", "lifetime"]);
     // The period asked for (?period=24), when either product has it.
@@ -290,9 +291,9 @@ describe("154 the pricing page by day and by night", () => {
       const app = kindChips(lang, "regular");
       const covered = (chips: typeof studio) => new Set(chips.flatMap((c) => c.covers));
       // Studio: every kind it offers on /studio/new, every /solutions page and every Studio demo.
-      for (const id of [...KINDS.map((k) => k.id), ...ALL_SOLUTIONS.map((s) => s.id), ...STUDIO_DEMO_TYPES]) expect(covered(studio).has(id), `${lang} studio ${id}`).toBe(true);
+      for (const id of [...PUBLIC_KINDS.map((k) => k.id), ...ALL_SOLUTIONS.map((s) => s.id), ...STUDIO_DEMO_TYPES]) expect(covered(studio).has(id), `${lang} studio ${id}`).toBe(true);
       // The app: every kind but Studio's own, and none of those.
-      for (const kind of KINDS) expect(covered(app).has(kind.id), `${lang} app ${kind.id}`).toBe(!STUDIO_ONLY_KINDS.has(kind.id));
+      for (const kind of PUBLIC_KINDS) expect(covered(app).has(kind.id), `${lang} app ${kind.id}`).toBe(!STUDIO_ONLY_KINDS.has(kind.id));
       for (const chips of [studio, app]) {
         expect(new Set(chips.map((c) => c.id)).size).toBe(chips.length);
         // Public pages never call the multi-vendor kind a marketplace (phase 72).

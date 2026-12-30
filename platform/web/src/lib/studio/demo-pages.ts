@@ -80,6 +80,8 @@ const TAB_WORDS: Record<string, SectionWord> = {
   Pieces: "gcPieces",
   // 295.7 A car showroom's cars.
   Cars: "srCars",
+  // 310 A real estate company's own tab.
+  "My home": "rnTabMine",
   // 313 The flower looks' tabs.
   Greenhouse: "flGreenhouse",
   Index: "flIndex",

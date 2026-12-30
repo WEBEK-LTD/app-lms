@@ -4,7 +4,8 @@ import type { PlatformSetting, PlatformSettingKey, PlatformSettingValues, Yallap
 import { otpSenderConfig, paymentApiUrls, smtpConfig, type OtpSenderConfig, type SmtpConfig } from "../env";
 import type { IyzicoKeys } from "../payments/iyzico";
 import { isYallappLocalProvider, isYallappProvider, type PaymentAccount, type PaymentProviderId, type YallappProviderId } from "../payments/provider";
-import { plansWith, type Plan, type PlanInfo } from "../plans";
+import { poundsAtRate } from "../billing/dollars-first";
+import { plansWith, REALTY_PLAN, type Plan, type PlanInfo } from "../plans";
 import { isPaymentTester } from "./payment-testers";
 
 /**
@@ -241,7 +242,13 @@ export async function yallappLocalAccount(store: DataStore, encryptionKey: Buffe
 
 /** The plans as the team set them in the admin. */
 export async function getPlans(store: DataStore): Promise<Record<Plan, PlanInfo>> {
-  return plansWith((await platformSetting(store, "plans"))?.value);
+  const saved = (await platformSetting(store, "plans"))?.value;
+  const plans = plansWith(saved);
+  const own = plans[REALTY_PLAN];
+  if (own.priceCents !== null || own.usdCents === null || saved?.[REALTY_PLAN]?.onRequest) return plans;
+  // 310.8 As when the team saves a price without its pounds: the dollars at the rate; without a rate it is "On request".
+  const priceCents = poundsAtRate(own.usdCents, (await yallappBilling(store)).egpPerUsd);
+  return priceCents ? { ...plans, [REALTY_PLAN]: { ...own, priceCents, onRequest: false, period: "year" } } : plans;
 }
 
 export type { PlatformSettingValues };

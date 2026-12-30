@@ -5,7 +5,7 @@ import { periodUnitFor, planAmounts, planPriceFor, Price, withPrice } from "@/co
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { storyCopyFor } from "@/content/stories";
 import { getContact } from "@/lib/contact";
-import { planPrice, type PriceView } from "@/lib/plans";
+import { planPrice, plansForNeeds, type PriceView } from "@/lib/plans";
 import { breadcrumbLd, siteUrl } from "@/lib/seo";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
@@ -106,7 +106,8 @@ export async function StoryPlans(props: PageSectionProps) {
   const data = await storyOf(props);
   if (!data) return null;
   const { lang, w } = props;
-  const { shape, ui, plans, view } = data;
+  const { shape, ui, view } = data;
+  const plans = plansForNeeds(data.plans, shape.needs);
   const needed = plans.length ? storyPlan(plans, shape.needs, await storyPages(shape)) : null;
   const note = optionalText(props, "note");
   return (

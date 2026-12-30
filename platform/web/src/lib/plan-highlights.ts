@@ -20,7 +20,7 @@ import type { PlanFeature, PlanLimits, SupportLevel } from "./plans";
 export type HighlightLang = "en" | "ar" | "tr";
 
 /** The project types a Studio plan may have, in the order they're named. */
-const KINDS = ["delivery", "food", "rides", "instructors", "school", "travel", "car_showroom"] as const satisfies readonly PlanFeature[];
+const KINDS = ["delivery", "food", "rides", "instructors", "school", "travel", "car_showroom", "realty"] as const satisfies readonly PlanFeature[];
 
 /** What a line says for a number, or without a limit. */
 type Counted = (n: number | null) => string;
@@ -60,7 +60,7 @@ const WORDS: Record<HighlightLang, Words> = {
     users: (n) => (n === null ? "Unlimited app users" : `Up to ${n.toLocaleString("en")} app users`),
     languages: (n) => (n === null ? "Every app language" : n === 1 ? "1 app language" : `${n} app languages`),
     kinds: "Projects: ",
-    kind: { delivery: "delivery", food: "food delivery", rides: "rides", instructors: "academies", school: "schools", travel: "travel", car_showroom: "car showrooms" },
+    kind: { delivery: "delivery", food: "food delivery", rides: "rides", instructors: "academies", school: "schools", travel: "travel", car_showroom: "car showrooms", realty: "real estate companies" },
     comma: ", ",
     and: " and ",
     ios: "Android and iOS apps",
@@ -84,7 +84,7 @@ const WORDS: Record<HighlightLang, Words> = {
     users: (n) => (n === null ? "مستخدمون بلا حد للتطبيق" : usersAr(n)),
     languages: (n) => (n === null ? "كل لغات التطبيق" : n === 1 ? "لغة واحدة للتطبيق" : n === 2 ? "لغتان للتطبيق" : `${ar(n, "لغات", "لغة")} للتطبيق`),
     kinds: "المشاريع: ",
-    kind: { delivery: "التوصيل", food: "توصيل الطعام", rides: "الرحلات", instructors: "الأكاديميات", school: "المدارس", travel: "السفر", car_showroom: "معارض السيارات" },
+    kind: { delivery: "التوصيل", food: "توصيل الطعام", rides: "الرحلات", instructors: "الأكاديميات", school: "المدارس", travel: "السفر", car_showroom: "معارض السيارات", realty: "شركات العقارات" },
     comma: "، ",
     and: " و",
     ios: "تطبيق Android وiOS",
@@ -108,7 +108,7 @@ const WORDS: Record<HighlightLang, Words> = {
     users: (n) => (n === null ? "Sınırsız uygulama kullanıcısı" : `${n.toLocaleString("tr")} uygulama kullanıcısına kadar`),
     languages: (n) => (n === null ? "Tüm uygulama dilleri" : `${n} uygulama dili`),
     kinds: "Projeler: ",
-    kind: { delivery: "teslimat", food: "yemek teslimatı", rides: "yolculuk", instructors: "akademiler", school: "okullar", travel: "seyahat", car_showroom: "otomobil galerileri" },
+    kind: { delivery: "teslimat", food: "yemek teslimatı", rides: "yolculuk", instructors: "akademiler", school: "okullar", travel: "seyahat", car_showroom: "otomobil galerileri", realty: "gayrimenkul şirketleri" },
     comma: ", ",
     and: " ve ",
     ios: "Android ve iOS uygulaması",

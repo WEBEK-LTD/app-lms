@@ -6356,6 +6356,27 @@ the frame to it and left every drag to the lesson.
 | [x] | 309.3 Reaches the apps in the stores with `CLIENT_APP_RELEASE` 21, as the owner asked (every active app, 4 an hour) | `publish-for-all.test.ts` |
 | [ ] | 309.4 The exam tried on a real iPhone | the owner |
 
+## Phase 310: A real estate company, with its own CRM (Studio)
+
+The owner (29 December): a new app type in Studio for real estate, a complete
+system with a CRM of its own, much further than the existing real estate app,
+which stays as it is. The look and the screens were agreed on a working
+prototype first. It begins as a brokerage office's, with projects and
+instalments from the first day; a developer's and a portal of several offices
+come later on the same ground. The new type is off until the owner turns it on.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 310.1 The ground (migration 0220): projects, buildings, models, units and properties; prices by the metre and the storey, instalments that add up to the price; units from the office's own Excel or CSV file, told line by line what can't be read; clients, their history, who gets the next one, who is late, and what suits them. A unit goes to one client, whoever is first | `phase310-realty.test.ts`, the same store suite on MariaDB in `phase310-realty-mysql.test.ts` |
+| [x] | 310.2 The type itself: in Studio's list, off (Admin › Switches), and named nowhere public while it is being built (`building`, `PUBLIC_KINDS`); copying an app takes its projects with every unit free, never its clients | `phase310-realty-desk.test.ts`, `app-tables.test.ts`, `kinds.test.ts` |
+| [x] | 310.3 The dashboard: the clients' board, moved by hand or from a card's menu; a client's page with what was said, the next follow-up, their unit and the ones that suit them; projects made in six steps, their units made at once or brought from a file, the building's storeys marked on its picture; properties; the office's settings. Someone of the team without the settings sees only the clients given to them | `phase310-realty-desk.test.ts`, and every page opened in a browser: Arabic, dark, a phone |
+| [x] | 310.8 A plan of its own at the owner's price, $3,999 a year (`REALTY_PLAN`, `studio_9` in lib/plans.ts: its pounds at the team's rate; the team can change it all in Admin › Plans), and the kind open to everyone: its switch on, /solutions/real-estate-company, /start with its loop, the Studio pages, the market's template and its phone, the bot's words and the API reference in three languages. `sourcesIn` moved out of samples/lists.ts, whose database import broke the production build. After the merge: Admin › Demo apps makes Nasma | `phase310-realty-plan.test.ts`, `phase310-realty-demo.test.ts` |
+| [x] | 310.4 The customer's app (`mobile/lib/modules/realty`): the agreed look (Zain, daylight photos, frosted glass, one green), the projects and a building whose storeys are tapped, a home with its rooms in 360 degrees and instalments worked out as they are moved, the search, saved homes side by side, booking a visit, and the contract agreed to by name; the hosted API behind it (tag Realty, `x-building` till it is offered), the template Nasma, three designs, sample projects with pictures made for Yallapp, everything in the thirteen languages | `phase310-realty-app.test.ts`, `phase310-realty-shots.test.ts`, `phase310_realty_test.dart`, `realty_screenshots_test.dart` |
+| [x] | 310.5 The agent's phone in Yallapp Business: their day (nobody has called, visits, who to contact today), their clients, a call or WhatsApp and then what was said, stages, units, visits and new clients; the office to read: projects and units, contracts with their payments, reports for whoever has the settings. An agent sees only their own clients and contracts. The first screen and the morning brief say the office's numbers, not sales. Owner API `/apps/{app_id}/realty/…` (`docs/api/owner.yaml`, tag Realty), strings in 13 languages (`business/tool/strings_p310.py`) | `phase310-realty-owner.test.ts`, `business/test/widget/phase310_realty_test.dart` |
+| [x] | 310.6 The office's deals: visits agreed to and what became of them, contracts written from a client's page, sent to their app or signed on paper and printed, instalments received and late, commissions, and reports of where clients came from and what each of the team sold; three days before an instalment its client hears of it (the daily job) | `phase310-realty-deals.test.ts`, `phase310-realty-mysql.test.ts` |
+| [x] | 310.7 The full demo app: Nasma (`lib/demo/realty.ts`), the project its template starts with the sample projects in Cairo; the demo number has an apartment it pays for, a contract to sign, a visit and two homes kept, put back every day. On none of our pages and made for nobody while the kind is being built (`BUILDING_DEMO_TYPES`): it appears with the kind | `phase310-realty-demo.test.ts` |
+| [x] | 310.9 The office changed from the phone (Yallapp Business), by the dashboard's own rules (`lib/realty/office.ts`): projects with photos, prices, models and units, properties, clients, contracts written, sent, signed and cancelled, and instalments and commissions marked as received | `phase310-realty-owner.test.ts`, `phase310_realty_edit_test.dart` |
+
 ## Phase 311: Seven store looks with living scenes
 
 The owner (30 December): the seven designs of their own shop theme (صبغة,

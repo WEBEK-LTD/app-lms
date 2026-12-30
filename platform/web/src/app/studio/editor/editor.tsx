@@ -62,7 +62,7 @@ import { seedSamplesAction } from "@/app/actions/samples";
 import { applyDemoScreensAction, applyDesignLookAction } from "@/app/actions/studio-screens";
 // 130.21 The system screens' look chosen here.
 import { saveSystemLookAction } from "@/app/actions/studio-screens";
-import { sourcesIn } from "@/lib/samples/lists";
+import { sourcesIn } from "@/lib/samples/sources";
 import { appShows, type SaveStatus } from "./publish-state";
 import { fitZoom, ZOOM_STEPS, zoomOf, type ZoomChoice } from "@/lib/studio/zoom";
 import { textColourFor, wordTranslations } from "@/lib/studio/new-text";

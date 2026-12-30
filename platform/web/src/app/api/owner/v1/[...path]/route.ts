@@ -18,10 +18,13 @@ const MAX_EMAIL = 5_700_000;
 const MAX_PICTURE = 4_300_000;
 /** 315 An entry with long texts (a course, an article). */
 const MAX_ENTRY = 1_000_000;
+/** 310.9 A photo of a real estate office's, in base64; the phone makes it smaller first. */
+const MAX_PHOTO = 5_000_000;
 
 function mostOf(path: string[]): number {
   if (path.join("/") === "staff/mail/send") return MAX_EMAIL;
   if (path[0] === "apps" && path[2] === "content-pictures") return MAX_PICTURE;
+  if (path[0] === "apps" && path.length === 4 && path[2] === "realty" && path[3] === "photos") return MAX_PHOTO;
   // 315 A contract with the signature drawn on it.
   if (path.join("/") === "contract/sign") return MAX_ENTRY;
   return path[0] === "apps" && path[2] === "content" ? MAX_ENTRY : MAX_BODY;
