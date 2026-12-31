@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { changeCardAction, resumeRenewingAction } from "@/app/actions/subscriptions";
 import { CancelSubscription } from "@/components/cancel-subscription";
 import { SubmitButton } from "@/components/form";
+import { StartPlan } from "@/components/start-plan";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { kit } from "@/components/studio-page";
@@ -21,8 +22,15 @@ import { PROVIDER_NAME } from "@/lib/payments/provider";
 type T = DashboardText["t"];
 type Day = (d: Date) => string;
 
+/** 320 The plan's free trial: the days left of it, what is charged first (less a coupon), and whether it holds the stores, the files to publish and the licence codes. */
+export interface PlanTrialView {
+  days: number;
+  cents: number;
+  held: boolean;
+}
+
 /** What a renewing plan or add-on can do: another card, and cancelling it. `back`: whether it could be brought back then (appRenewals). */
-export function SubscriptionActions({ subscription: s, item, until, back, staff, t, date }: { subscription: YallappSubscription; item: string; until: Date | null; back: boolean; staff: boolean; t: T; date: Day }) {
+export function SubscriptionActions({ subscription: s, item, until, back, staff, trial = false, t, date }: { subscription: YallappSubscription; item: string; until: Date | null; back: boolean; staff: boolean; trial?: boolean; t: T; date: Day }) {
   return (
     <>
       {/* The client's own card: our team, in their account, never enters one. */}
@@ -38,6 +46,7 @@ export function SubscriptionActions({ subscription: s, item, until, back, staff,
       <CancelSubscription
         id={s.id}
         item={item}
+        trial={trial}
         until={until ? date(until) : null}
         after={back && s.currentPeriodEnd ? t("license.cancelBack", { date: date(s.currentPeriodEnd) }) : t(s.provider === "paypal" ? "license.cancelAnew" : "license.cancelFinal")}
       />
@@ -90,6 +99,8 @@ export function PlanSubscription({
   payPath,
   renewPath,
   staff,
+  trial,
+  unpaid,
   supportUrl,
   t,
   date,
@@ -108,6 +119,10 @@ export function PlanSubscription({
   /** The plans, to pay for it again; null when nothing can be paid there. */
   renewPath: string | null;
   staff: boolean;
+  /** 320 Set while this plan is in its free trial. */
+  trial: PlanTrialView | null;
+  /** 320.8 The first charge after its free trial when the card was declined: the app stopped until it's paid. */
+  unpaid: string | null;
   supportUrl: string;
   t: T;
   date: Day;
@@ -126,13 +141,13 @@ export function PlanSubscription({
     }
     const s = standing.row.subscription;
     const provider = PROVIDER_NAME[s.provider];
-    const amount = formatAmount(s.amountCents, s.currency);
-    const manage = <SubscriptionActions subscription={s} item={item} until={until} back={again} staff={staff} t={t} date={date} />;
+    const amount = formatAmount(trial ? trial.cents : s.amountCents, s.currency);
+    const manage = <SubscriptionActions subscription={s} item={item} until={until} back={again} staff={staff} trial={trial !== null} t={t} date={date} />;
     if (standing.kind === "stopped") {
-      const text = t("license.cancelled", { date: date(standing.until) });
+      const text = t(trial ? "trial.cancelled" : "license.cancelled", { date: date(standing.until) });
       // A later charge is the client's to ask for: our team, in their account, doesn't.
       return again && s.currentPeriodEnd
-        ? ["event_busy", "warn", [text, t("license.bringBackText", { date: date(s.currentPeriodEnd), amount })], staff ? null : <BringBack key="back" id={s.id} main t={t} />]
+        ? ["event_busy", "warn", [text, t(trial ? "trial.bringBackText" : "license.bringBackText", { date: date(s.currentPeriodEnd), amount })], staff ? null : <BringBack key="back" id={s.id} main t={t} />]
         : ["event_busy", "warn", renewPath ? [text, t("license.subscribeAgainText")] : [text], renewPath ? <RenewLink key="renew" href={renewPath} label={t("license.subscribeAgain")} /> : ask];
     }
     if (standing.kind === "stopping") return ["schedule", "warn", [t("license.stopping", { provider })], null];
@@ -141,7 +156,7 @@ export function PlanSubscription({
       return [
         "warning",
         "warn",
-        [state.payUrl ? t("license.pastDue", { provider }) : t("license.pastDueHere")],
+        unpaid ? [t("trial.unpaid", { amount: unpaid }), t("trial.unpaidLater", { provider })] : [state.payUrl ? t("license.pastDue", { provider }) : t("license.pastDueHere")],
         <>
           <PayRenewal payUrl={state.payUrl} path={payPath} supportUrl={supportUrl} t={t} />
           {manage}
@@ -149,6 +164,18 @@ export function PlanSubscription({
       ];
     }
     const on = state.kind === "renews" ? state.on : null;
+    // 320 The days left, the first charge and its day, what waits for it, and starting the plan now (the client's own to ask for).
+    if (trial && on) {
+      return [
+        "event_available",
+        "plain",
+        [t("trial.left", { days: trial.days, amount, date: date(on), provider }), ...(trial.held ? [t("trial.held")] : [])],
+        <>
+          {staff ? null : <StartPlan key="start" id={s.id} amount={amount} cents={trial.cents} />}
+          {manage}
+        </>,
+      ];
+    }
     // A lower plan paid already renews in its own name; the one the app is on has its day in the facts above.
     if (!own) return ["sync", "plain", [<><b key="item">{item}</b>: {on ? t("license.renewsOn", { date: date(on), amount, provider }) : t("license.renewsEach", { amount, provider })}</>], manage];
     return ["sync", "plain", [on ? t("license.renewsUntilCancelled", { provider }) : t("license.renewsEach", { amount, provider })], manage];

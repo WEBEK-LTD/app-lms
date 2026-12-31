@@ -1,3 +1,4 @@
+import { trialTime } from "../billing/plan-change";
 import type { ClientRow, DataStore } from "../data/store";
 import type { Client, PlanPayment } from "../data/types";
 import { contractSyncDebounceMinutes } from "../env";
@@ -195,10 +196,18 @@ export function isSubscriber(row: Pick<ClientRow, "client" | "apps">, demoId: st
  * team marked "Not needed".
  */
 export async function accountsForContracts(store: DataStore, now: Date): Promise<{ missing: ClientRow[]; notNeeded: ClientRow[] }> {
-  const [rows, contracts, demoId] = await Promise.all([store.listClients({ filter: "all", now }), store.listContracts({ limit: 100_000 }), demoAccountId(store)]);
+  const [rows, contracts, demoId, trials] = await Promise.all([
+    store.listClients({ filter: "all", now }),
+    store.listContracts({ limit: 100_000 }),
+    demoAccountId(store),
+    store.listPlanPayments({ status: "paid", trial: true, deleted: "with", limit: 100_000 }),
+  ]);
+  // 320 In its free trial, where nothing was paid: its contract goes with the first charge.
+  const until = new Map(trials.map((p) => [`${p.clientId}:${p.appId ?? ""}`, trialTime(p)!.until.getTime()]));
+  const started = (row: ClientRow): ClientRow => (until.size ? { ...row, apps: row.apps.filter((a) => !a.license || a.license.expiresAt.getTime() > (until.get(`${row.client.id}:${a.license.appId ?? ""}`) ?? 0)) } : row);
   const have = new Set(contracts.filter(countsAsContract).map((c) => c.clientId));
   return {
-    missing: rows.filter((row) => !have.has(row.client.id) && isSubscriber(row, demoId, now)).reverse(),
+    missing: rows.filter((row) => !have.has(row.client.id) && isSubscriber(started(row), demoId, now)).reverse(),
     notNeeded: rows.filter((row) => row.client.contractChoice === "not_needed"),
   };
 }
@@ -224,7 +233,8 @@ export async function sendToCurrentSubscribers(deps: ContractDeps, budget = 10):
 export async function contractTick(store: DataStore, client: Client): Promise<boolean | null> {
   if (client.agencyId || client.id === (await demoAccountId(store))) return null;
   const paid = await store.listPlanPayments({ clientId: client.id, status: "paid", deleted: "with", limit: 1000 });
-  if (paid.some((p) => (p.purpose ?? "plan") === "plan" && !p.agencyId)) return null;
+  // 320 A free trial isn't a payment.
+  if (paid.some((p) => (p.purpose ?? "plan") === "plan" && !p.agencyId && !p.trialDays)) return null;
   return client.contractChoice !== "not_needed";
 }
 

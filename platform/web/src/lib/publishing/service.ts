@@ -1,6 +1,7 @@
 import "server-only";
 import { recordStaffChange } from "../admin/audit";
 import { appLabel } from "../app/label";
+import { trialHolds } from "../billing/trial";
 import { dashboardLink } from "../builds/notify";
 import { DEFAULT_CONTACT } from "../contact";
 import type { DataStore } from "../data/store";
@@ -156,7 +157,7 @@ export async function notePlayUpload(store: DataStore, build: Build, now: Date, 
   if (!wait || wait === "draft") return build;
   const [app, request] = await Promise.all([store.getAppById(build.appId), store.getPublishingRequest(build.appId)]);
   // 187 As with new requests: only while the app has a paid plan.
-  if (!app || !teamSendsPlay(app, request) || !(await appPlanActive(store, app, now))) return build;
+  if (!app || !teamSendsPlay(app, request) || !(await reachesTeam(store, app, now))) return build;
   const why = wait === "failed" ? "didn't reach Google Play (the upload failed)" : "is ready for Google Play";
   if (!(await notifyPublishingWork(store, app, `has a new version, ${build.versionName}, that ${why}: upload it by hand, its file is in Admin › Publishing`, send))) return build;
   const told = toldTeam(build);
@@ -215,7 +216,7 @@ export async function choosePublishingMode(
     await recordStaffChange(context, mode === "managed" ? "Chose “Publish it for me”" : "Chose “I'll publish it myself”", { publishingMode: before }, { publishingMode: mode });
   }
   // 187 Only an app with a paid plan: without one the request waits, and reaches the team once the plan is paid (publishingPlanPaid).
-  const paid = await appPlanActive(store, app, now);
+  const paid = await reachesTeam(store, app, now);
   if (newRequest && paid) {
     await notifyPublishingTeam(store, { user: context.user, client: context.client, app, event: "asked us to publish their app" });
   } else if (mode === "self" && before === "managed" && paid) {
@@ -224,10 +225,15 @@ export async function choosePublishingMode(
   return (await store.getPublishingRequest(app.id)) ?? request;
 }
 
+/** 187 Whether our team hears of this app's publishing now: while it has a plan, 320 past its free trial (or our team opened publishing during one). */
+export async function reachesTeam(store: DataStore, app: Pick<App, "id" | "clientId">, now: Date): Promise<boolean> {
+  return (await appPlanActive(store, app, now)) && !(await trialHolds(store, app));
+}
+
 /**
  * 187 The app's plan was just paid (lib/admin/clients.ts activateClient, for
- * an app that had none running): a request to publish it that waited for the
- * plan reaches the team now. Best effort: an activation never fails on it.
+ * an app that had none running), 320 or its free trial charged: a request to
+ * publish it that waited for the plan reaches the team now. Best effort: an activation never fails on it.
  */
 export async function publishingPlanPaid(store: DataStore, app: App): Promise<void> {
   try {

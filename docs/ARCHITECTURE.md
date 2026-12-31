@@ -1981,6 +1981,18 @@ active and the app's own license hasn't reached `expires_at`.
   not signed in asks the owner (the Contact button); our team can delete an
   app user from the client's page in the admin. `/delete-account` (Phase 66)
   is for Yallapp accounts.
+- **A free trial that is over** (Phase 320): the same stop, and the same
+  answers with `trial` added (`TrialEnded`: when the app stopped, and the
+  page its owner chooses a plan on) while nothing was ever paid for the app
+  (`trialEnded`, `lib/license/trial-ended.ts`). The hosted API adds it to its
+  503; a WordPress site gets it in its license status and passes it on
+  (plugin 0.4.64, `License_Client::trial_of`). An Android app put on the
+  phone from its file, all a trial gives, then says that the free trial has
+  ended, opens the page in the phone's browser ("Choose a plan") and asks
+  again when the person is back. An iPhone, an app that came from a store
+  and a company in Yallapp Courier show the common paused screen
+  (`_saysTrial`, `core/gate/gate_view.dart`): people who use a published app
+  never read of Yallapp, plans or payment.
 - **What stays**: the dashboard and Yallapp Business stay readable and
   editable for an expired app, as before (uploads to Media and notifications
   wait for the plan); nothing is deleted.
@@ -2413,6 +2425,27 @@ platform, its own API):
   past the paid period (`RENEWAL_GRACE_DAYS`), once and not added up: a
   gateway charges on the period's last day or some hours later, and tries a
   declined card again, while the app goes on working.
+- **The free trial (320, migration `0222`).** An account's first plan by
+  Stripe starts free for the team's days (`planTrial`, Admin › Plans › Free
+  trial; lib/billing/trial.ts). The trial is a plan payment of its own, paid
+  with 0 and marked `trial_days`; its subscription keeps the plan's price,
+  and what Stripe charges at the trial's end, or when the client starts the
+  plan early, is a renewal of it that gives the whole period from that
+  moment. Once per account: the store's `startPlanTrial` looks again, with
+  the account locked, when the trial's page is completed, and a second one's
+  subscription is stopped before it charges. Until the first charge
+  `trialHolds` keeps the app from the stores, every file but the Android APK
+  and a plan's licence codes closed, and nothing counts the trial as a
+  payment (`listPlanPayments({ trial })`).
+- **A trial has no grace (320.8).** The app stops when the trial is over, until
+  it's paid: at that minute when it was cancelled (`endTrial` in
+  lib/billing/subscriptions.ts, wherever the stop came from), and at once when
+  the first charge is declined, with an email of its own (`trial_unpaid`).
+  Stripe charges about an hour after the trial's end, so while nothing was
+  heard the license runs `TRIAL_CHARGE_HOURS` (12) past it and the hourly
+  check asks. A charge heard in those hours counts from the trial's end; one
+  paid after the app stopped gives its whole period from that day. A plan in
+  its trial isn't moved to another account or app.
 - **Stopping.** `stopRenewals` asks the gateway to stop at the end of the
   paid period, and never fails what asked for it: the client's button, a
   deleted, moved or suspended app or account, a plan paid another way or

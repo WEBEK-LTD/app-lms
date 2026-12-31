@@ -450,6 +450,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get trialEndedTitle => 'Die kostenlose Testphase ist beendet';
+
+  @override
+  String trialEndedMessage(String name) {
+    return '$name funktioniert wieder, sobald der Inhaber einen Tarif wählt und bezahlt.';
+  }
+
+  @override
+  String get trialEndedChoose => 'Tarif wählen';
+
+  @override
   String contactOwner(String name) {
     return '$name kontaktieren';
   }

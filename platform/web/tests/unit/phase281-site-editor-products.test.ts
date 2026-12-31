@@ -187,13 +187,14 @@ const AROUND: Record<string, (lang: L) => Promise<ReactNode> | ReactNode> = {
  * downloads and designer; the designer's new ids made the same), and the pages around them that share
  * their code. A later change to a page's own content changes these on purpose: print the new ones then.
  * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
+ * 320 Yallapp Studio's page again on 30 December 2026: only React's ids, after the free trial's place under the plans.
  * 302 The developers page counts one more endpoint, the courier's days.
  * 295.8 And for Studio's words about its demos' looks: some have more than two.
  * 312 And Nakhla School's look D among the school's: its only change.
  * 313 The Studio demos page shows the flower shop's looks C to F too, under its "More looks".
  */
 const BEFORE: Record<string, Record<L, string>> = {
-  "yallapp-studio": { en: "e6f5e8e2b9fb9621e32ea5f9ec0112496d9e89489aed5cbce67589973b546abd", ar: "2530aed8a15be39d6eded3a7f4602d0b168b523e5a546e57a495cd9d2e1d9b67", tr: "9a57e3b37692943c2f5b19b69c0a5c0de2a17601dd736a6f66177b90eac76c3e" },
+  "yallapp-studio": { en: "7efdf8a3b949a8aac668987844dad767019872819b7993a8c2f1c793b4976540", ar: "d9ed9ceb25c6d7ca63de39aeecdc1f7a50f80f8fbf0963c9e9343435560e20e7", tr: "37f28ee53f14a72062e547bb18396f90b2d2b4a8930325bf71b2e3856fc87f10" },
   "yallapp-courier": { en: "bd6969b44acba3fb5be9c99d79737bc8b82b7ee9f67128c357e24b98a722dc1e", ar: "0e427180a71a496ec11f14b8a03992e5e7ca2d2953630ea60952261ee82386f5", tr: "054cfee4fa799c4a7f3d49e52abe173a3f922a2456289acecacf276d707c1e62" },
   "yallapp-community": { en: "031d6b74f9ac6faf439244ec4042f3308fde41980d9c7e03c01c168ed8daaf38", ar: "ada76f42397c28bed7154c7ca8f5fd0e66326ec1d059d2fc5533a64e4cc0bea9", tr: "123640ef59e1591dd86b2956ededf96b9194a8a9f7df4239685cf2094af76d3c" },
   demo: { en: "c84e6d4e2b4a09ef4a4ed5a8dc6469cfa5c3253e2c2e5895f51e9b44921d9842", ar: "04ba2bdf717ecde0c9941cee72adb92480f3395be1367d52232bef4c333fd134", tr: "d3e603cb1e387ad54a48f4c695d9091bad8cc39fc2c50c9403dae367799f6a6f" },

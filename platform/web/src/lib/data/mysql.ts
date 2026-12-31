@@ -3983,6 +3983,32 @@ export class MysqlStore implements DataStore {
     return result.affectedRows === 1;
   }
 
+  async startPlanTrial(id: string, paymentId: string, now: Date): Promise<"started" | "used" | "settled"> {
+    const t = schema.planPayments;
+    const c = schema.clients;
+    const l = schema.licenses;
+    return this.run(async (db) => {
+      const [payment] = await db.select({ clientId: t.clientId, status: t.status }).from(t).where(eq(t.id, id)).limit(1);
+      if (payment?.status !== "pending") return "settled";
+      return db.transaction(async (tx) => {
+        // 320 One for an account: a second trial finishing at the same moment waits here for the first, then reads what it wrote.
+        await tx.select({ id: c.id }).from(c).where(eq(c.id, payment.clientId)).for("update");
+        const [paid] = await tx
+          .select({ id: t.id })
+          .from(t)
+          .where(and(eq(t.clientId, payment.clientId), eq(t.status, "paid"), ne(t.id, id), or(isNull(t.purpose), eq(t.purpose, "plan"))))
+          .limit(1);
+        const [license] = await tx.select({ id: l.id }).from(l).where(eq(l.clientId, payment.clientId)).limit(1);
+        if (paid || license) return "used";
+        const [result] = await tx
+          .update(t)
+          .set({ status: "paid", paymentId, paidAt: now, deletedAt: null, deletedBy: null, undeliveredSince: now })
+          .where(and(eq(t.id, id), eq(t.status, "pending")));
+        return result.affectedRows === 1 ? "started" : "settled";
+      });
+    });
+  }
+
   async claimPlanDelivery(id: string, now: Date, startedBefore: Date): Promise<boolean> {
     const t = schema.planPayments;
     const [result] = await this.run((db) =>
@@ -4092,21 +4118,25 @@ export class MysqlStore implements DataStore {
     )) as YallappSubscription[];
   }
 
-  async listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; raised?: boolean; limit: number }): Promise<YallappSubscription[]> {
+  async listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; raised?: boolean; trial?: boolean; limit: number }): Promise<YallappSubscription[]> {
     const t = schema.yallappSubscriptions;
     const first = schema.planPayments;
+    const used = schema.couponRedemptions;
+    const renewal = alias(schema.planPayments, "renewal");
+    // 320 In its free trial: started with one, and nothing charged for it yet.
+    const inTrial = sql`(EXISTS (SELECT 1 FROM ${first} WHERE ${first.id} = ${t.firstPaymentId} AND ${first.trialDays} IS NOT NULL) AND NOT EXISTS (SELECT 1 FROM ${schema.planPayments} AS renewal WHERE ${renewal.clientId} = ${t.clientId} AND ${renewal.renewalOf} = ${t.id}))`;
     // Its first period ends within its months (and a few days: a month has up to 31).
     const raised = input.raised
       ? and(
-          sql`${t.currentPeriodEnd} <= DATE_ADD(${t.createdAt}, INTERVAL (${t.months} * 31 + 3) DAY)`,
-          sql`EXISTS (SELECT 1 FROM ${first} WHERE ${first.id} = ${t.firstPaymentId} AND ${first.amountCents} < ${t.amountCents})`,
+          sql`${t.currentPeriodEnd} <= DATE_ADD(${t.createdAt}, INTERVAL (${t.months} * 31 + 3 + COALESCE((SELECT ${first.trialDays} FROM ${first} WHERE ${first.id} = ${t.firstPaymentId}), 0)) DAY)`,
+          sql`EXISTS (SELECT 1 FROM ${first} WHERE ${first.id} = ${t.firstPaymentId} AND ${first.amountCents} < ${t.amountCents} AND (${first.trialDays} IS NULL OR EXISTS (SELECT 1 FROM ${used} WHERE ${used.paymentId} = ${first.id})))`,
         )
       : undefined;
     return (await this.run((db) =>
       db
         .select()
         .from(t)
-        .where(and(eq(t.status, "active"), eq(t.cancelAtPeriodEnd, false), inArray(t.months, input.months as PeriodMonths[]), gt(t.currentPeriodEnd, input.from), lte(t.currentPeriodEnd, input.to), raised))
+        .where(and(eq(t.status, "active"), eq(t.cancelAtPeriodEnd, false), inArray(t.months, input.months as PeriodMonths[]), gt(t.currentPeriodEnd, input.from), lte(t.currentPeriodEnd, input.to), raised, input.trial === undefined ? undefined : input.trial ? inTrial : not(inTrial)))
         .orderBy(asc(t.currentPeriodEnd))
         .limit(input.limit),
     )) as YallappSubscription[];
@@ -4128,18 +4158,18 @@ export class MysqlStore implements DataStore {
     )) as YallappSubscription[];
   }
 
-  async countPlanPayments(input: { status?: PlanPaymentStatus; deleted?: boolean } = {}): Promise<number> {
+  async countPlanPayments(input: { status?: PlanPaymentStatus; deleted?: boolean; trial?: boolean } = {}): Promise<number> {
     const t = schema.planPayments;
     const [row] = await this.run((db) =>
       db
         .select({ n: count() })
         .from(t)
-        .where(and(input.deleted ? isNotNull(t.deletedAt) : isNull(t.deletedAt), input.status ? eq(t.status, input.status) : undefined)),
+        .where(and(input.deleted ? isNotNull(t.deletedAt) : isNull(t.deletedAt), input.status ? eq(t.status, input.status) : undefined, input.trial === undefined ? undefined : input.trial ? isNotNull(t.trialDays) : isNull(t.trialDays))),
     );
     return row?.n ?? 0;
   }
 
-  async setPlanPaymentsDeleted(input: { ids?: string[]; status?: PlanPaymentStatus; deleted: { at: Date; by: string } | null }): Promise<PlanPayment[]> {
+  async setPlanPaymentsDeleted(input: { ids?: string[]; status?: PlanPaymentStatus; trial?: boolean; deleted: { at: Date; by: string } | null }): Promise<PlanPayment[]> {
     if (input.ids?.length === 0) return [];
     const t = schema.planPayments;
     const mark = { deletedAt: input.deleted?.at ?? null, deletedBy: input.deleted?.by.slice(0, 191) ?? null };
@@ -4147,7 +4177,7 @@ export class MysqlStore implements DataStore {
       db
         .select()
         .from(t)
-        .where(and(input.deleted ? isNull(t.deletedAt) : isNotNull(t.deletedAt), input.ids ? inArray(t.id, input.ids) : undefined, input.status ? eq(t.status, input.status) : undefined)),
+        .where(and(input.deleted ? isNull(t.deletedAt) : isNotNull(t.deletedAt), input.ids ? inArray(t.id, input.ids) : undefined, input.status ? eq(t.status, input.status) : undefined, input.trial === undefined ? undefined : input.trial ? isNotNull(t.trialDays) : isNull(t.trialDays))),
     )) as PlanPayment[];
     for (let i = 0; i < rows.length; i += 500) {
       const ids = rows.slice(i, i + 500).map((r) => r.id);
@@ -4156,7 +4186,7 @@ export class MysqlStore implements DataStore {
     return rows.map((r) => ({ ...r, ...mark }));
   }
 
-  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; deleted?: "only" | "with"; limit: number }): Promise<PlanPayment[]> {
+  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; deleted?: "only" | "with"; trial?: boolean; limit: number }): Promise<PlanPayment[]> {
     return (await this.run((db) =>
       db
         .select()
@@ -4169,6 +4199,7 @@ export class MysqlStore implements DataStore {
             input.appId ? eq(schema.planPayments.appId, input.appId) : undefined,
             input.id ? eq(schema.planPayments.id, input.id) : undefined,
             input.status ? eq(schema.planPayments.status, input.status) : undefined,
+            input.trial === undefined ? undefined : input.trial ? isNotNull(schema.planPayments.trialDays) : isNull(schema.planPayments.trialDays),
           ),
         )
         .orderBy(desc(schema.planPayments.createdAt))
@@ -8376,7 +8407,7 @@ export class MysqlStore implements DataStore {
       db
         .select()
         .from(schema.planPayments)
-        .where(and(eq(schema.planPayments.status, "paid"), isNull(schema.planPayments.deletedAt), gte(schema.planPayments.paidAt, since))),
+        .where(and(eq(schema.planPayments.status, "paid"), isNull(schema.planPayments.deletedAt), isNull(schema.planPayments.trialDays), gte(schema.planPayments.paidAt, since))),
     );
   }
 
@@ -12207,7 +12238,7 @@ export class MysqlStore implements DataStore {
         db
           .select({
             id: t.id, clientId: t.clientId, appId: t.appId, agencyId: t.agencyId, purpose: t.purpose, plan: t.plan, months: t.months, amountCents: t.amountCents, currency: t.currency,
-            status: t.status, createdAt: t.createdAt, paidAt: t.paidAt, paymentProvider: t.paymentProvider, method: t.method, renewalOf: t.renewalOf, addon: t.addon,
+            status: t.status, createdAt: t.createdAt, paidAt: t.paidAt, paymentProvider: t.paymentProvider, method: t.method, renewalOf: t.renewalOf, addon: t.addon, trialDays: t.trialDays,
           })
           .from(t)
           .where(and(isNull(t.deletedAt), or(and(eq(t.status, "paid"), isNotNull(t.paidAt)), gte(t.createdAt, input.startedSince)))),

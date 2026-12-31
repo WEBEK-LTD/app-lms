@@ -7,6 +7,7 @@ import { Chip, FeatureIcon, MoreLink, Section, SectionTitle } from "@/components
 import { StudioDifferences } from "@/components/studio-marketing";
 import { StudioHeroVideo } from "@/components/studio-hero-video";
 import { visitorPriceView } from "@/lib/billing/display";
+import { siteTrial } from "@/lib/site-trial";
 import { getContact } from "@/lib/contact";
 import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
@@ -39,11 +40,11 @@ const secondary = "flex min-h-[50px] items-center py-2 leading-snug gap-2 rounde
 /** The buttons' look, for the Studio demo's page too. */
 export const STUDIO_BUTTONS = { primary, secondary };
 
-/** The Studio plans the team offers, in the page's language, and the visitor's price view. */
+/** The Studio plans the team offers, in the page's language, the visitor's price view and 320 the free trial, while there is one. */
 export async function studioPlans(lang: Lang) {
   const store = await getStore();
-  const [all, view] = await Promise.all([effectivePlans(store), visitorPriceView(store)]);
-  return { plans: plansForSale(all, "studio").map((plan) => planFor(lang, plan)), view };
+  const [all, view, trial] = await Promise.all([effectivePlans(store), visitorPriceView(store), siteTrial()]);
+  return { plans: plansForSale(all, "studio").map((plan) => planFor(lang, plan)), view, trial };
 }
 
 /** 130.49 "Apps made in Studio": the demos in their Signature looks, A and B, light and dark (public/screens). */
@@ -252,7 +253,7 @@ export function StudioDifferencesSection(props: PageSectionProps) {
 /** 217 The home page's night band, the same on every page that shows Studio's plans. */
 export async function StudioPlansSection(props: PageSectionProps) {
   const { lang, w } = props;
-  const [contact, { plans, view }] = await Promise.all([getContact(), studioPlans(lang)]);
+  const [contact, { plans, view, trial }] = await Promise.all([getContact(), studioPlans(lang)]);
   const note = optionalText(props, "note");
   return (
     <StudioPlansBand
@@ -260,6 +261,7 @@ export async function StudioPlansSection(props: PageSectionProps) {
       plans={plans}
       view={view}
       contact={contact}
+      trial={trial}
       id="plans"
       head={{ title: w("title"), text: w("text") }}
       link={{ href: localePath(lang, "/pricing"), label: w("link") }}

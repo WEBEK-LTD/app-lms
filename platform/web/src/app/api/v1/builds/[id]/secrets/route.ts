@@ -1,4 +1,5 @@
 import { buildHasIos } from "@/lib/app/setup";
+import { trialHolds } from "@/lib/billing/trial";
 import { buildSecrets, isBuilding } from "@/lib/builds/signing";
 import { encryptionKey } from "@/lib/env";
 import { errorResponse, json } from "@/lib/http";
@@ -28,5 +29,7 @@ export async function GET(request: Request, { params }: RouteContext<"/api/v1/bu
     const user = client ? await store.getUserById(client.userId) : null;
     appReview = (target, key) => appReviewSecret(target, key, { listingNotes: publishing?.listing.reviewNotes ?? null, client, user });
   }
-  return json(buildSecrets(app, encryptionKey(), { ios: buildHasIos(build), autoPublish: build.autoPublish, appReview }));
+  // 320 During the app's free trial, no key of the client's own stores: nothing is uploaded there.
+  const held = await trialHolds(store, app);
+  return json(buildSecrets(app, encryptionKey(), { ios: buildHasIos(build), autoPublish: build.autoPublish, held, appReview }));
 }

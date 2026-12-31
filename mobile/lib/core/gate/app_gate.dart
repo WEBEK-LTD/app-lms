@@ -50,10 +50,19 @@ class GateUpdateRequired extends GateState {
 /// (`license_inactive`) or their account is suspended (`account_suspended`).
 /// The owner can bring it back; [contact] says how to reach them.
 class GatePaused extends GateState {
-  const GatePaused(this.message, {this.contact, this.suspended = false});
+  const GatePaused(
+    this.message, {
+    this.contact,
+    this.suspended = false,
+    this.trial,
+  });
   final String? message;
   final OwnerContact? contact;
   final bool suspended;
+
+  /// 320 What ended is the app's free trial, never paid for; null for every
+  /// other plan.
+  final TrialEnded? trial;
 }
 
 class GateFailed extends GateState {
@@ -77,6 +86,7 @@ GateState? gateStateForError(ApiException error) => switch (error.code) {
     error.message,
     contact: error.contact,
     suspended: error.code == ApiException.accountSuspended,
+    trial: error.code == ApiException.licenseInactive ? error.trial : null,
   ),
   ApiException.updateRequired => const GateUpdateRequired(),
   _ => null,
@@ -88,6 +98,10 @@ final appGateProvider = NotifierProvider<AppGate, GateState>(AppGate.new);
 /// for maintenance, a forced update or a paused app, whenever the server
 /// reports one.
 class AppGate extends Notifier<GateState> {
+  /// 320 "Choose a plan" sent the person to the browser: back from it, the
+  /// app asks again at once, however soon (`resumeReloadProvider`).
+  bool planOpened = false;
+
   @override
   GateState build() {
     Future.microtask(load);

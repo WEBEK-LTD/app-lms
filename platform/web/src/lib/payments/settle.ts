@@ -2,7 +2,7 @@ import "server-only";
 import { pushOwnerSafely } from "../owner/push-env";
 import { pushDonation, pushNewOrder, pushPlanPayment } from "../owner/push";
 import { formatAmount } from "../billing/prices";
-import { sendPlanPaidMail } from "../billing/plan-mail";
+import { sendPlanPaidMail, sendTrialStartedMail } from "../billing/plan-mail";
 import { completePlanPayment, finishPlanPayment } from "../billing/plan-payment";
 import { sendStoragePaidMail } from "../media/mail";
 import { afterAddonPaid } from "../addons/notify";
@@ -111,6 +111,8 @@ export async function settlePlanRecord(store: DataStore, payment: PlanPayment, t
   const outcome = account ? await completePlanPayment({ ...deps, account }) : await finishPlanPayment({ ...deps, account });
   if (outcome.kind === "failed") return failed;
   if (outcome.kind === "pending") return { status: "pending", path: `${page}?payment=pending` };
+  // 320 A second free trial: nothing starts and nothing is charged; the page says to choose the plan again, paid now.
+  if (outcome.kind === "trial_used") return { status: "failed", path: `${page}?payment=trial_used` };
   // 92.5 What an agency paid reaches neither the client's email nor their phone: the agency bills them itself.
   if (payment.agencyId) {
     if (outcome.kind === "paid") refreshSitesSoon([outcome.activation.app?.id ?? payment.appId]);
@@ -119,7 +121,8 @@ export async function settlePlanRecord(store: DataStore, payment: PlanPayment, t
     return { status: outcome.kind === "already_paid" ? "already_paid" : "paid", path: `${page}?payment=paid`, paidApp: null };
   }
   // 58 Yallapp Business: the payment's receipt reaches the owner's phone too (not for one recorded without a gateway: the email only).
-  if (!recorded && (outcome.kind === "paid" || outcome.kind === "storage_paid")) {
+  // 320 Nor for a free trial: nothing was paid.
+  if (!recorded && !payment.trialDays && (outcome.kind === "paid" || outcome.kind === "storage_paid")) {
     const app = payment.appId ? await store.getAppById(payment.appId) : null;
     await pushOwnerSafely((d) => pushPlanPayment(d, client.id, app, formatAmount(payment.amountCents, payment.currency), payment.id));
   }
@@ -141,7 +144,7 @@ export async function settlePlanRecord(store: DataStore, payment: PlanPayment, t
     refreshSitesSoon([payment.appId]);
     return { status: "paid", path: "/dashboard/addons?payment=paid", paidApp: payment.appId };
   }
-  if (outcome.kind === "paid") await sendPlanPaidMail(store, client, outcome);
+  if (outcome.kind === "paid") await (payment.trialDays ? sendTrialStartedMail : sendPlanPaidMail)(store, client, outcome);
   // The dashboard opens on the app that was paid for.
   const paidApp = outcome.kind === "paid" ? (outcome.activation.app?.id ?? null) : payment.appId;
   // 31 A new plan's features reach the app's WordPress site at once.

@@ -72,6 +72,7 @@ const str = (formData: FormData, name: string) => String(formData.get(name) ?? "
 
 const SETTING_LABELS: Partial<Record<PlatformSettingKey, string>> = {
   yallaProducts: "Yalla LMS & theme prices and discounts",
+  planTrial: "the free trial",
   otp: "sign-in codes",
   smtp: "email server",
   iyzico: "Yallapp's iyzico account",

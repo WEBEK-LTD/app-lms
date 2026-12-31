@@ -17,6 +17,7 @@ import { SubmitButton } from "@/components/form";
 import { contextCan, getAdminRole, getClientContext, getCurrentUser, signInPath, teamOutsideClientPath } from "@/lib/auth/session";
 import { cardPlanOptions } from "@/lib/billing/card-plans";
 import { chooserPeriods, chooserPrices, chooserWay, planLines } from "@/lib/billing/plan-choices";
+import { planTrial, trialOffered } from "@/lib/billing/trial";
 import { getSwitches } from "@/lib/switches";
 import { getStore } from "@/lib/data";
 import { browserWords, dashboardText, pageHead } from "@/lib/dashboard-lang";
@@ -84,7 +85,10 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
   const viaAgency = context.client.agencyId ? (await store.getAgency(context.client.agencyId))?.status === "active" : false;
   const accounts = suspended || viaAgency || !contextCan(context, "billing") ? [] : await yallappPlanAccounts(store, encryptionKey(), context.user);
   const [plans, view, switches] = await Promise.all([getPlans(store), priceView(store, context.client), getSwitches(store)]);
-  const ways = accounts.map((a) => chooserWay(a.provider, cardPlanOptions(plans, switches, a.provider, view), text, { plans, view, now: new Date() })).filter((w) => Object.keys(w.offers).length);
+  // 320 The free days its first plan starts with, by Stripe.
+  const trial = accounts.some((a) => a.provider === "stripe") ? await trialOffered(store, context.client, "stripe") : 0;
+  const trialClosed = trial > 0 && !(await planTrial(store)).publishing;
+  const ways = accounts.map((a) => chooserWay(a.provider, cardPlanOptions(plans, switches, a.provider, view), text, { plans, view, now: new Date(), trial, trialClosed })).filter((w) => Object.keys(w.offers).length);
   const payable = ways.length > 0;
   const extras = payable ? ((await platformSetting(store, "planExtras"))?.value ?? null) : null;
   const effective = payable ? plansIn(lang, await effectivePlans(store)) : plans;
@@ -153,6 +157,12 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
             {payment === "failed" ? (
               <Notice tone="danger" icon="error" role="alert">
                 {t("overview.paymentFailed")}
+              </Notice>
+            ) : null}
+            {/* 320 A second trial of the same account: nothing was charged. */}
+            {payment === "trial_used" ? (
+              <Notice icon="info" role="status">
+                {t("trial.used")}
               </Notice>
             ) : null}
             {payment === "pending" ? (

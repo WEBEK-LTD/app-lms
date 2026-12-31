@@ -5,7 +5,8 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
  * 291.12 Yallapp's own Stripe and PayPal accounts behind local servers, for
  * yallapp-renewals.spec.ts: Checkout in subscription and setup mode with its
  * subscriptions, cards and invoices, 298 coupons that lower a first charge and
- * a stop taken back, and PayPal's products, plans and subscriptions with the
+ * a stop taken back, 320 a free trial (nothing paid at first, charged at its
+ * end or when it's asked to end), and PayPal's products, plans and subscriptions with the
  * payments it took, each with its hosted page (one button). As at Stripe, a
  * subscription is charged to its own card, and a
  * request sent again with the same idempotency key is answered as the first
@@ -97,7 +98,7 @@ interface StripeInvoice {
   id: string;
   subscription: string;
   status: "open" | "paid";
-  reason: "subscription_create" | "subscription_cycle";
+  reason: "subscription_create" | "subscription_cycle" | "subscription_update";
   cents: number;
   periodStart: Date;
   periodEnd: Date;
@@ -122,6 +123,8 @@ export async function startYallappStripe(port: number) {
   const full = (form: URLSearchParams) => Number(form.get("line_items[0][price_data][unit_amount]"));
   /** What is paid now: the price, less the session's coupon. */
   const total = (form: URLSearchParams) => full(form) - Number(coupons.get(form.get("discounts[0][coupon]") ?? "")?.get("amount_off") ?? 0);
+  /** 320 The days nothing is charged for. */
+  const trialDays = (form: URLSearchParams) => Number(form.get("subscription_data[trial_period_days]") ?? 0);
 
   const complete = (session: StripeSession) => {
     const { form } = session;
@@ -136,12 +139,13 @@ export async function startYallappStripe(port: number) {
     const interval = form.get("line_items[0][price_data][recurring][interval]");
     const count = Number(form.get("line_items[0][price_data][recurring][interval_count]"));
     const months = interval === "year" ? 12 * count : count;
+    const trial = trialDays(form);
     const subscription: StripeSubscription = {
       id: `sub_${n}fake`,
       customer: `cus_${n}fake`,
-      status: "active",
+      status: trial ? "trialing" : "active",
       stopping: false,
-      periodEnd: monthsLater(new Date(), months),
+      periodEnd: trial ? new Date(Date.now() + trial * 86_400_000) : monthsLater(new Date(), months),
       months,
       cents: full(form),
       reference: form.get("subscription_data[metadata][reference]") ?? "",
@@ -149,7 +153,7 @@ export async function startYallappStripe(port: number) {
       keepsCard: false,
     };
     subscriptions.set(subscription.id, subscription);
-    const invoice: StripeInvoice = { id: `in_first${n}fake`, subscription: subscription.id, status: "paid", reason: "subscription_create", cents: total(form), periodStart: new Date(), periodEnd: subscription.periodEnd };
+    const invoice: StripeInvoice = { id: `in_first${n}fake`, subscription: subscription.id, status: "paid", reason: "subscription_create", cents: trial ? 0 : total(form), periodStart: new Date(), periodEnd: subscription.periodEnd };
     invoices.set(invoice.id, invoice);
     Object.assign(session, { subscription: subscription.id, invoice: invoice.id, customer: subscription.customer });
   };
@@ -161,11 +165,11 @@ export async function startYallappStripe(port: number) {
       object: "checkout.session",
       mode,
       status: s.done ? "complete" : "open",
-      payment_status: mode === "setup" ? "no_payment_required" : s.done ? "paid" : "unpaid",
-      amount_total: mode === "setup" ? null : total(s.form),
+      payment_status: mode === "setup" || (s.done && trialDays(s.form)) ? "no_payment_required" : s.done ? "paid" : "unpaid",
+      amount_total: mode === "setup" ? null : trialDays(s.form) ? 0 : total(s.form),
       currency: mode === "setup" ? s.form.get("currency") : s.form.get("line_items[0][price_data][currency]"),
       // Adaptive Pricing: the client paid in their own currency; the amounts above stay what we asked for.
-      ...(mode !== "setup" && s.done ? { presentment_details: { presentment_amount: 1755, presentment_currency: "eur" } } : {}),
+      ...(mode !== "setup" && s.done && !trialDays(s.form) ? { presentment_details: { presentment_amount: 1755, presentment_currency: "eur" } } : {}),
       client_reference_id: s.form.get("client_reference_id"),
       customer: s.customer,
       subscription: s.subscription,
@@ -182,7 +186,9 @@ export async function startYallappStripe(port: number) {
     cancel_at_period_end: s.stopping,
     customer: s.customer,
     metadata: { reference: s.reference },
-    items: { data: [{ current_period_end: unix(s.periodEnd) }] },
+    // 320 What each period costs, whatever the first one was charged.
+    currency: "usd",
+    items: { data: [{ current_period_end: unix(s.periodEnd), quantity: 1, price: { unit_amount: s.cents, currency: "usd" } }] },
     default_payment_method: expanded ? { id: s.card, created: unix(cards.get(s.card)!) } : s.card,
   });
   const invoiceView = (i: StripeInvoice): Json => ({
@@ -228,6 +234,11 @@ export async function startYallappStripe(port: number) {
       if (method === "POST") {
         if (subscription.status === "canceled") return notFound;
         if (form.has("cancel_at_period_end")) subscription.stopping = form.get("cancel_at_period_end") === "true";
+        if (form.get("trial_end") === "now" && subscription.status === "trialing") {
+          // The first period starts, and is charged, now.
+          Object.assign(subscription, { status: "active", periodEnd: new Date() });
+          return ok({ ...subscriptionView(subscription, false), latest_invoice: nextInvoice(subscription.id, "paid", "subscription_update").id });
+        }
         if (form.get("default_payment_method")) subscription.card = form.get("default_payment_method")!;
         if (form.get("payment_settings[save_default_payment_method]") === "on_subscription") subscription.keepsCard = true;
       }
@@ -263,9 +274,11 @@ export async function startYallappStripe(port: number) {
           : {
               html: page(
                 "Stripe Checkout",
-                `Total ${(total(session.form) / 100).toFixed(2)}${full(session.form) > total(session.form) ? `, then ${(full(session.form) / 100).toFixed(2)} each ${session.form.get("line_items[0][price_data][recurring][interval]")}` : ""}`,
+                trialDays(session.form)
+                  ? `${trialDays(session.form)} days free, then ${(full(session.form) / 100).toFixed(2)} each ${session.form.get("line_items[0][price_data][recurring][interval]")}. Nothing is charged today.`
+                  : `Total ${(total(session.form) / 100).toFixed(2)}${full(session.form) > total(session.form) ? `, then ${(full(session.form) / 100).toFixed(2)} each ${session.form.get("line_items[0][price_data][recurring][interval]")}` : ""}`,
                 `/pay/${session.id}/done`,
-                "Pay with test card",
+                trialDays(session.form) ? "Start trial" : "Pay with test card",
               ),
             };
       }
@@ -275,11 +288,11 @@ export async function startYallappStripe(port: number) {
   );
 
   /** The period after the last one: Stripe names it on the subscription from its first minute, then charges it. */
-  const nextInvoice = (subscriptionId: string, status: StripeInvoice["status"]): StripeInvoice => {
+  const nextInvoice = (subscriptionId: string, status: StripeInvoice["status"], reason: StripeInvoice["reason"] = "subscription_cycle"): StripeInvoice => {
     const s = subscriptions.get(subscriptionId)!;
     const periodStart = s.periodEnd;
     s.periodEnd = monthsLater(periodStart, s.months);
-    const invoice: StripeInvoice = { id: `in_${invoices.size + 1}cycle`, subscription: s.id, status, reason: "subscription_cycle", cents: s.cents, periodStart, periodEnd: s.periodEnd };
+    const invoice: StripeInvoice = { id: `in_${invoices.size + 1}cycle`, subscription: s.id, status, reason, cents: s.cents, periodStart, periodEnd: s.periodEnd };
     invoices.set(invoice.id, invoice);
     return invoice;
   };
@@ -290,8 +303,11 @@ export async function startYallappStripe(port: number) {
     invoices,
     coupons,
     last: () => [...subscriptions.values()].at(-1)!,
-    /** Stripe charged the next period. */
-    renew: (subscriptionId: string) => nextInvoice(subscriptionId, "paid"),
+    /** Stripe charged the next period (320 after a trial: the first). */
+    renew(subscriptionId: string) {
+      subscriptions.get(subscriptionId)!.status = "active";
+      return nextInvoice(subscriptionId, "paid");
+    },
     /** The card was declined for the next period. */
     decline(subscriptionId: string) {
       subscriptions.get(subscriptionId)!.status = "past_due";

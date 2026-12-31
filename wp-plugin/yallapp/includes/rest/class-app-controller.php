@@ -63,7 +63,7 @@ class App_Controller extends Controller {
 		$gate     = new Gatekeeper( $this->plugin );
 		$blocked  = $gate->blocked_reason();
 		if ( $blocked && in_array( $blocked['code'], array( 'license_inactive', 'account_suspended' ), true ) ) {
-			return self::error( $blocked['code'], $blocked['message'], 503, array( 'contact' => $blocked['contact'] ) );
+			return self::error( $blocked['code'], $blocked['message'], 503, Gatekeeper::extras( $blocked ) );
 		}
 		$contact        = $gate->contact();
 		$license        = $this->plugin->license();

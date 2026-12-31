@@ -2,6 +2,7 @@ import { appLabel } from "../app/label";
 import { newId } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
 import type { App, ArtifactKind, BuildVariant, Client, FileRequest, FileRequestKind, User } from "../data/types";
+import { trialHolds } from "../billing/trial";
 import { closeAlerts, raiseAlert, type TeamMail } from "../watch/alerts";
 import type { Lang } from "@/i18n/config";
 
@@ -80,6 +81,7 @@ export const FILE_REQUEST_MESSAGES = {
   waiting: "You've already asked for this file. Our team will answer you by email.",
   open: "This file is already open for you: download it below.",
   answered: "This request was already answered.",
+  held: "This file opens with your plan's first payment, after the free trial.",
 } as const;
 
 export interface FileRequestDeps {
@@ -109,6 +111,8 @@ export async function askForFile(
   if (!onRequest(kind)) return { ok: false, field: "file", message: FILE_REQUEST_MESSAGES.choose };
   const note = input.note.trim();
   if (note.length > NOTE_MAX) return { ok: false, field: "note", message: FILE_REQUEST_MESSAGES.note };
+  // 320 Neither is handed out during the app's free trial, whatever our team would answer.
+  if (await trialHolds(store, asker.app)) return { ok: false, field: "file", message: FILE_REQUEST_MESSAGES.held };
   const builds = await store.listBuildsByApp(asker.app.id, 50, variant);
   if (!builds.some((b) => b.status === "ready" && b.artifacts.some((a) => a.kind === kind))) return { ok: false, field: "file", message: FILE_REQUEST_MESSAGES.missing };
   const earlier = await store.listAppFileRequests(asker.app.id, 50);

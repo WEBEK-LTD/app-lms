@@ -450,6 +450,17 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get trialEndedTitle => 'مفت آزمائشی مدت ختم ہو گئی ہے';
+
+  @override
+  String trialEndedMessage(String name) {
+    return 'جیسے ہی $name کے مالک کوئی پلان منتخب کر کے اس کی ادائیگی کریں گے، یہ دوبارہ کام کرنے لگے گا۔';
+  }
+
+  @override
+  String get trialEndedChoose => 'پلان منتخب کریں';
+
+  @override
   String contactOwner(String name) {
     return '$name سے رابطہ کریں';
   }

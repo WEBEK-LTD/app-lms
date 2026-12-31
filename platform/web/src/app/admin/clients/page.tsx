@@ -185,7 +185,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
     const last = (items: GroupedRow[]) =>
       sumCents(items.flatMap((i) => i.row.apps.flatMap((e) => {
         const p = e.license ? lastPaid.get(`${i.row.client.id}:${e.license.appId ?? ""}`) : undefined;
-        return p ? [{ [p.currency]: p.amountCents }] : [];
+        return p && !p.trialDays ? [{ [p.currency]: p.amountCents }] : [];
       })));
     if (g.id === "renew") {
       const due = money(last(g.items), revenue.main);

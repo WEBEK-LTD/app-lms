@@ -100,6 +100,7 @@ class TestApp {
     this.overrides = const [],
     this.analytics = false,
     this.build,
+    this.installStore,
     FakeDownloadBackend? downloads,
   }) : api = api ?? FakeApi(),
        downloads = downloads ?? FakeDownloadBackend();
@@ -112,6 +113,9 @@ class TestApp {
 
   /// 46 Changes to the build config (link addresses, crash reports).
   final BuildConfigData Function(BuildConfigData build)? build;
+
+  /// 320 The store the app came from (`google_play`…), `other` for a file.
+  final String? installStore;
 
   /// More provider overrides (for example sharing in News & blog apps).
   final List<Override> overrides;
@@ -171,6 +175,7 @@ class TestApp {
           deviceId: 'device-1',
           deviceName: 'Test phone',
           preview: preview,
+          installStore: installStore,
         ),
       ),
       yallappApiProvider.overrideWithValue(api),

@@ -1408,6 +1408,13 @@
       "when": 1798654541811,
       "tag": "0221_contract_choice",
       "breakpoints": true
+    },
+    {
+      "idx": 202,
+      "version": "5",
+      "when": 1798670983769,
+      "tag": "0222_plan_trial",
+      "breakpoints": true
     }
   ]
 }

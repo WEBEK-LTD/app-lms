@@ -302,7 +302,7 @@ test("each product explained with real screens, how they differ, every feature i
   await expect(faq.locator("details[data-faq]")).toHaveCount(7);
   // 299.18 First how to pay, what happens at the plan's end and how to cancel.
   await expect(faq.locator('details[data-faq="pay"]')).toHaveAttribute("open", "");
-  await expect(faq.locator('details[data-faq="pay"]')).toContainText("PayPal");
+  await expect(faq.locator('details[data-faq="pay"]')).toContainText("by card through Stripe");
   await expect(faq.locator('details[data-faq="ends"]')).toContainText("your app is paused");
   await expect(faq.locator('details[data-faq="cancel"] a[href="/refund"]')).toHaveCount(1);
   await expect(faq.locator('details[data-faq="lifetime"]')).toContainText("One payment keeps this plan active for as long as Yallapp runs the service");

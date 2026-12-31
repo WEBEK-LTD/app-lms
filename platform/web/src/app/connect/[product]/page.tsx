@@ -63,6 +63,14 @@ export default async function ConnectPage({ params, searchParams }: PageProps<"/
           {one("limit") ? <Line alert>{t("yalla.connectTooMany")}</Line> : null}
           {suspended ? (
             <Line alert>{t("yalla.connectSuspended")}</Line>
+          ) : !has && account.held.includes(request.product) ? (
+            // 320 The plan includes it, and its free trial holds it: not sold a second time.
+            <>
+              <Line alert>{t("trial.known.yallaHeld")}</Line>
+              <Link href="/dashboard/license#subscription" className={`${btn.primary} h-[50px]`}>
+                {t("yalla.licensePage")}
+              </Link>
+            </>
           ) : !has ? (
             <>
               <Line alert>{t("yalla.connectNeeds", { product: name })}</Line>

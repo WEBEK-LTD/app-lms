@@ -3064,6 +3064,15 @@ export class MemoryStore implements DataStore {
     return true;
   }
 
+  async startPlanTrial(id: string, paymentId: string, now: Date): Promise<"started" | "used" | "settled"> {
+    const payment = this.planPayments.get(id);
+    if (!payment || payment.status !== "pending") return "settled";
+    // 320 One for an account: a plan of it paid before (this trial's own payment aside), or one our team gave.
+    const paid = [...this.planPayments.values()].some((p) => p.id !== id && p.clientId === payment.clientId && p.status === "paid" && (p.purpose ?? "plan") === "plan");
+    if (paid || [...this.licenses.values()].some((l) => l.clientId === payment.clientId)) return "used";
+    return (await this.payPlanPayment(id, paymentId, now)) ? "started" : "settled";
+  }
+
   async claimPlanDelivery(id: string, now: Date, startedBefore: Date): Promise<boolean> {
     const payment = this.planPayments.get(id);
     if (payment?.status !== "paid" || !payment.undeliveredSince || payment.undeliveredSince.getTime() >= startedBefore.getTime()) return false;
@@ -3145,9 +3154,13 @@ export class MemoryStore implements DataStore {
       .map(clone);
   }
 
-  async listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; raised?: boolean; limit: number }): Promise<YallappSubscription[]> {
-    const raised = (s: YallappSubscription) =>
-      s.currentPeriodEnd!.getTime() <= s.createdAt.getTime() + (s.months * 31 + 3) * 86_400_000 && (this.planPayments.get(s.firstPaymentId)?.amountCents ?? s.amountCents) < s.amountCents;
+  async listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; raised?: boolean; trial?: boolean; limit: number }): Promise<YallappSubscription[]> {
+    const raised = (s: YallappSubscription) => {
+      const first = this.planPayments.get(s.firstPaymentId);
+      const days = s.months * 31 + 3 + (first?.trialDays ?? 0);
+      return s.currentPeriodEnd!.getTime() <= s.createdAt.getTime() + days * 86_400_000 && (first?.amountCents ?? s.amountCents) < s.amountCents && (!first?.trialDays || this.couponRedemptions.some((r) => r.paymentId === s.firstPaymentId));
+    };
+    const inTrial = (s: YallappSubscription) => Boolean(this.planPayments.get(s.firstPaymentId)?.trialDays) && ![...this.planPayments.values()].some((p) => p.renewalOf === s.id);
     return [...this.yallappSubscriptions.values()]
       .filter(
         (s) =>
@@ -3157,7 +3170,8 @@ export class MemoryStore implements DataStore {
           s.currentPeriodEnd !== null &&
           s.currentPeriodEnd.getTime() > input.from.getTime() &&
           s.currentPeriodEnd.getTime() <= input.to.getTime() &&
-          (!input.raised || raised(s)),
+          (!input.raised || raised(s)) &&
+          (input.trial === undefined || inTrial(s) === input.trial),
       )
       .sort((a, b) => a.currentPeriodEnd!.getTime() - b.currentPeriodEnd!.getTime())
       .slice(0, input.limit)
@@ -3172,13 +3186,13 @@ export class MemoryStore implements DataStore {
       .map(clone);
   }
 
-  async countPlanPayments(input: { status?: PlanPaymentStatus; deleted?: boolean } = {}): Promise<number> {
-    return [...this.planPayments.values()].filter((p) => Boolean(p.deletedAt) === (input.deleted ?? false) && (!input.status || p.status === input.status)).length;
+  async countPlanPayments(input: { status?: PlanPaymentStatus; deleted?: boolean; trial?: boolean } = {}): Promise<number> {
+    return [...this.planPayments.values()].filter((p) => Boolean(p.deletedAt) === (input.deleted ?? false) && (!input.status || p.status === input.status) && (input.trial === undefined || Boolean(p.trialDays) === input.trial)).length;
   }
 
-  async setPlanPaymentsDeleted(input: { ids?: string[]; status?: PlanPaymentStatus; deleted: { at: Date; by: string } | null }): Promise<PlanPayment[]> {
+  async setPlanPaymentsDeleted(input: { ids?: string[]; status?: PlanPaymentStatus; trial?: boolean; deleted: { at: Date; by: string } | null }): Promise<PlanPayment[]> {
     const changed = [...this.planPayments.values()].filter(
-      (p) => Boolean(p.deletedAt) === (input.deleted === null) && (!input.ids || input.ids.includes(p.id)) && (!input.status || p.status === input.status),
+      (p) => Boolean(p.deletedAt) === (input.deleted === null) && (!input.ids || input.ids.includes(p.id)) && (!input.status || p.status === input.status) && (input.trial === undefined || Boolean(p.trialDays) === input.trial),
     );
     return changed.map((p) => {
       const next = { ...p, deletedAt: input.deleted?.at ?? null, deletedBy: input.deleted?.by ?? null };
@@ -3187,7 +3201,7 @@ export class MemoryStore implements DataStore {
     });
   }
 
-  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; deleted?: "only" | "with"; limit: number }): Promise<PlanPayment[]> {
+  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; deleted?: "only" | "with"; trial?: boolean; limit: number }): Promise<PlanPayment[]> {
     return [...this.planPayments.values()]
       .filter(
         (p) =>
@@ -3196,7 +3210,8 @@ export class MemoryStore implements DataStore {
           (!input.clientId || p.clientId === input.clientId) &&
           (!input.appId || p.appId === input.appId) &&
           (!input.id || p.id === input.id) &&
-          (!input.status || p.status === input.status),
+          (!input.status || p.status === input.status) &&
+          (input.trial === undefined || Boolean(p.trialDays) === input.trial),
       )
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
       .slice(0, input.limit)
@@ -7069,7 +7084,7 @@ export class MemoryStore implements DataStore {
   }
 
   async listPaidPlanPaymentsSince(since: Date): Promise<PlanPayment[]> {
-    return [...this.planPayments.values()].filter((p) => p.status === "paid" && !p.deletedAt && p.paidAt && p.paidAt.getTime() >= since.getTime()).map(clone);
+    return [...this.planPayments.values()].filter((p) => p.status === "paid" && !p.deletedAt && !p.trialDays && p.paidAt && p.paidAt.getTime() >= since.getTime()).map(clone);
   }
 
   async listMarketplaceOrdersSince(since: Date): Promise<CatalogOrder[]> {

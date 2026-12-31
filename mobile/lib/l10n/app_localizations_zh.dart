@@ -441,6 +441,17 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get trialEndedTitle => '免费试用已结束';
+
+  @override
+  String trialEndedMessage(String name) {
+    return '$name的所有者选择套餐并付款后，即可立即恢复使用。';
+  }
+
+  @override
+  String get trialEndedChoose => '选择套餐';
+
+  @override
   String contactOwner(String name) {
     return '联系$name';
   }

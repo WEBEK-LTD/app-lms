@@ -3197,6 +3197,13 @@ export interface PlanPayment {
    * yet, or an agency's top-up (its balance's line is the mark).
    */
   givenAt?: Date | null;
+  /**
+   * 320 The account's free trial: the days its first plan starts with, paid
+   * by nothing (`amountCents` 0), before Stripe charges the plan's first
+   * period (that charge is a renewal of its subscription, `renewalOf`). Null
+   * or missing: any other payment.
+   */
+  trialDays?: number | null;
 }
 
 /** 95.2 "bank_transfer": the client paid into Yallapp's bank account and the team recorded it. */
@@ -7244,6 +7251,19 @@ export interface PlatformSettingValues {
   contractParty: ContractPartySetting;
   /** 317.13 Since when contracts go by themselves (ISO): the first time Yallapp's details were there to use (lib/contracts/auto.ts `contractsStart`). */
   contractsStart: { at: string };
+}
+
+/** 320 The free trial an account's first plan payment starts with (lib/billing/trial.ts). */
+export interface PlanTrialSetting {
+  /** Free days before the first charge; 0: no trial. */
+  days: number;
+  /** Whether sending to the stores, the apps' files and the licence codes are open during the trial; without it, from the first charge. */
+  publishing: boolean;
+}
+
+export interface PlatformSettingValues {
+  /** 320 The free trial (Admin › Plans); unset: 7 days, with the stores from the first charge. */
+  planTrial: PlanTrialSetting;
 }
 
 /** 70 The limits a coupon's use is claimed against (lib/billing/coupons.ts). */

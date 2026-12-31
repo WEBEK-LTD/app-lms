@@ -7,6 +7,7 @@ import { recordStaffChange } from "@/lib/admin/audit";
 import { readBilling } from "@/lib/billing/plan-payment";
 import { priceView } from "@/lib/billing/display";
 import { getStore } from "@/lib/data";
+import { effectivePlans } from "@/lib/entitlements";
 import { appUrl, encryptionKey, paymentApiUrls } from "@/lib/env";
 import type { FormState } from "@/lib/forms";
 import { PaymentError } from "@/lib/payments/errors";
@@ -17,13 +18,16 @@ import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 import { yallappPlanAccount } from "@/lib/settings/platform";
 import { revealLicenseKey } from "@/lib/admin/clients";
 import { yallaLmsCode } from "@/lib/license/service";
-import { accountYalla } from "@/lib/yalla/access";
+import { accountYalla, licenseProducts } from "@/lib/yalla/access";
 import { yallaCatalog } from "@/lib/yalla/catalog";
 import { releaseAllowance, releaseYallaSite, revealYallaCode } from "@/lib/yalla/codes";
 import { YALLA_PAGE } from "@/lib/yalla/notify";
 import { setYallaRenewal, startYallaPayment } from "@/lib/yalla/payment";
 import { yallaItemOffer } from "@/lib/yalla/prices";
 import { isYallaItem, isYallaProduct, productsOfItem, YALLA_ITEM_NAMES } from "@/lib/yalla/types";
+
+/** 320 What the plan includes and its free trial holds (lib/billing/trial.ts). */
+const HELD = "Your plan includes this. It opens with the plan's first payment, after the free trial.";
 
 /**
  * 238 Dashboard › Yalla LMS & theme: buying (or renewing) an item by card,
@@ -50,6 +54,8 @@ export async function buyYallaAction(_: FormState, formData: FormData): Promise<
   const products = productsOfItem(item, catalog.bundle);
   // What the plan already includes isn't sold; a bundle only when none of its products is included.
   if (products.some((p) => account.included[p])) return { message: "Your plan includes this already.", values };
+  // 320 Nor what it includes and opens with its first payment, after the free trial.
+  if (products.some((p) => account.held.includes(p))) return { message: HELD, values };
   // 251 Bought for good already: nothing more to buy.
   if (catalog.billing[item] === "once" && products.every((p) => account.owned[p] && account.owned[p]!.activeUntil.getUTCFullYear() >= 2900)) return { message: "You have this for good already.", values };
   const gateway = await yallappPlanAccount(store, encryptionKey(), context.user);
@@ -107,6 +113,10 @@ export async function revealYallaCodeAction(license?: string): Promise<RevealSta
     // An app's code: its licence key by another name, read from the licence (nothing is written).
     const found = context.licenses.find((l) => l.id === license);
     if (!found) return { error: "There's no code yet." };
+    // 320 An app's code opens what its plan includes: not during the plan's free trial.
+    const now = new Date();
+    const { included, held } = await licenseProducts(store, context.client, found, await effectivePlans(store), now);
+    if (held.length && !Object.keys(included).length && !Object.keys((await accountYalla(store, context.client, now)).owned).length) return { error: HELD };
     return { code: yallaLmsCode(revealLicenseKey(found, encryptionKey())) };
   }
   const code = await store.getYallaCodeOfClient(context.client.id);

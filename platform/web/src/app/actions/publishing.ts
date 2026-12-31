@@ -13,11 +13,10 @@ import { DEFAULT_HOSTED_SETTINGS, type App, type PublishingRequest } from "@/lib
 import { parseDownloadTexts } from "@/lib/download-page/page";
 import { DOWNLOAD_LANGS } from "@/lib/download-page/words";
 import { encryptionKey } from "@/lib/env";
-import { appPlanActive } from "@/lib/license/status";
 import type { FormState } from "@/lib/forms";
 import { encryptReviewAccount, parseReviewAccountForm, reviewSignInKind } from "@/lib/publishing/review-account";
 import { changePlayKey } from "@/lib/publishing/play-connect";
-import { choosePublishingMode, notifyPublishingTeam } from "@/lib/publishing/service";
+import { choosePublishingMode, notifyPublishingTeam, reachesTeam } from "@/lib/publishing/service";
 import { APP_STORE_CATEGORIES, applyChecklist, checklistProgress, PLAY_CATEGORIES } from "@/lib/publishing/steps";
 import { sampleTotal, samplesBlockedMessage } from "@/lib/samples/lists";
 
@@ -45,7 +44,7 @@ async function saveWithReadiness(store: DataStore, context: ClientContext & { ap
   const next: PublishingRequest = { ...request, readyAt: complete ? (request.readyAt ?? now) : null, updatedAt: now };
   await store.savePublishingRequest(next);
   // 187 Only an app with a paid plan: without one, the team hears of it once the plan is paid.
-  if (becameReady && next.mode === "managed" && (await appPlanActive(store, app, now))) {
+  if (becameReady && next.mode === "managed" && (await reachesTeam(store, app, now))) {
     await notifyPublishingTeam(store, { user: context.user, client: context.client, app, event: "finished the publishing checklist" });
   }
   return next;

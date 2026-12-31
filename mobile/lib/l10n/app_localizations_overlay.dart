@@ -456,6 +456,19 @@ class OverlayLocalizations extends AppLocalizations {
       base.appPausedMessage(name);
 
   @override
+  String get trialEndedTitle =>
+      overlay.text('trialEndedTitle') ?? base.trialEndedTitle;
+
+  @override
+  String trialEndedMessage(String name) =>
+      overlay.format('trialEndedMessage', {'name': name}) ??
+      base.trialEndedMessage(name);
+
+  @override
+  String get trialEndedChoose =>
+      overlay.text('trialEndedChoose') ?? base.trialEndedChoose;
+
+  @override
   String contactOwner(String name) =>
       overlay.format('contactOwner', {'name': name}) ?? base.contactOwner(name);
 
