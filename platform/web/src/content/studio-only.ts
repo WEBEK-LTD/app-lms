@@ -511,8 +511,24 @@ export const STUDIO_ONLY_CONTENT: Record<string, Record<Lang, readonly Passage[]
       ],
     ],
   },
+  "doc-restaurants": {
+    en: [["Choose **Restaurant & café** on the first page of **App setup**, then **I don't have a website** on the Website step.", "Choose **Restaurant & café** when you start a project in [Yallapp Studio](/docs/yallapp-studio), then **No website: everything from here** as its content source."]],
+    ar: [["اختر **مطعم ومقهى** في الصفحة الأولى من **إعداد التطبيق**، ثم **ليس لديّ موقع إلكتروني** في خطوة «الموقع الإلكتروني».", "اختر **مطعم ومقهى** عند بدء مشروع في [Yallapp Studio](/docs/yallapp-studio)، ثم **بدون موقع: كله من هنا** مصدرًا لمحتواه."]],
+    tr: [["**Uygulama kurulumu**'nun ilk sayfasında **Restoran ve kafe**'yi, ardından Web sitesi adımında **Web sitem yok**'u seçin.", "[Yallapp Studio](/docs/yallapp-studio)'da projenize başlarken **Restoran ve kafe**'yi, ardından içerik kaynağı olarak **Web sitesi yok: her şey buradan**'ı seçin."]],
+  },
+  "doc-clinics": {
+    en: [["Choose **Clinic** on the first page of **App setup**, then **I don't have a website** on the Website step.", "Choose **Clinic** when you start a project in [Yallapp Studio](/docs/yallapp-studio), then **No website: everything from here** as its content source."]],
+    ar: [["اختر **عيادة** في الصفحة الأولى من **إعداد التطبيق**، ثم **ليس لديّ موقع إلكتروني** في خطوة «الموقع الإلكتروني».", "اختر **عيادة** عند بدء مشروع في [Yallapp Studio](/docs/yallapp-studio)، ثم **بدون موقع: كله من هنا** مصدرًا لمحتواه."]],
+    tr: [["**Uygulama kurulumu**'nun ilk sayfasında **Klinik**'i, ardından Web sitesi adımında **Web sitem yok**'u seçin.", "[Yallapp Studio](/docs/yallapp-studio)'da projenize başlarken **Klinik**'i, ardından içerik kaynağı olarak **Web sitesi yok: her şey buradan**'ı seçin."]],
+  },
+  "doc-fitness": {
+    en: [["Choose **Gym & fitness** on the first page of **App setup**, then **I don't have a website** on the Website step.", "Choose **Gym & fitness** when you start a project in [Yallapp Studio](/docs/yallapp-studio), then **No website: everything from here** as its content source."]],
+    ar: [["اختر **صالة رياضية ولياقة** في الصفحة الأولى من **إعداد التطبيق**، ثم **ليس لديّ موقع إلكتروني** في خطوة «الموقع الإلكتروني».", "اختر **صالة رياضية ولياقة** عند بدء مشروع في [Yallapp Studio](/docs/yallapp-studio)، ثم **بدون موقع: كله من هنا** مصدرًا لمحتواه."]],
+    tr: [["**Uygulama kurulumu**'nun ilk sayfasında **Spor salonu ve fitness**'ı, ardından Web sitesi adımında **Web sitem yok**'u seçin.", "[Yallapp Studio](/docs/yallapp-studio)'da projenize başlarken **Spor salonu ve fitness**'ı, ardından içerik kaynağı olarak **Web sitesi yok: her şey buradan**'ı seçin."]],
+  },
   "doc-yallapp-studio": {
     en: [
+      ["**Studio projects only** come first, then every kind of app.", "the kinds **For bigger services** come first, then every other kind of app."],
       ["travel companies, and Studio's own plans.", "travel companies, and Studio's plans."],
       ["every kind of app Yallapp makes, and the project types only Studio offers, like delivery companies.", "every kind of app, from shops and academies to delivery companies."],
       ["A delivery company's project is made in Studio only.", "A delivery company's app is made in Studio too."],
@@ -531,6 +547,7 @@ export const STUDIO_ONLY_CONTENT: Record<string, Record<Lang, readonly Passage[]
       ["with the same pages as a regular app of its kind.", "with the pages its kind of app needs."],
     ],
     ar: [
+      ["تأتي **مشاريع Studio بس** أولًا، ثم كل أنواع التطبيقات.", "تأتي الأنواع **للأنشطة الكبيرة** أولًا، ثم كل الأنواع الأخرى."],
       ["وشركات السفر، وباقات Studio الخاصة.", "وشركات السفر، وباقات Studio."],
       ["كل أنواع التطبيقات التي يصنعها Yallapp، وأنواع المشاريع التي لا يقدّمها إلا Studio، مثل شركات التوصيل.", "كل أنواع التطبيقات، من المتاجر والأكاديميات إلى شركات التوصيل."],
       ["لا يُصنع مشروع شركة التوصيل إلا في Studio.", "يُصنع تطبيق شركة التوصيل في Studio أيضًا."],
@@ -549,6 +566,7 @@ export const STUDIO_ONLY_CONTENT: Record<string, Record<Lang, readonly Passage[]
       ["بالصفحات نفسها التي لتطبيق عادي من نوعه.", "بالصفحات التي يحتاجها نوعه."],
     ],
     tr: [
+      ["Önce **Yalnızca Studio projeleri**, ardından her uygulama türü gelir.", "Önce **Daha büyük hizmetler için** olan türler, ardından diğer tüm türler gelir."],
       ["seyahat şirketleri ve Studio'nun kendi paketleri.", "seyahat şirketleri ve Studio paketleri."],
       ["Studio, Yallapp'in yaptığı her uygulama türünü ve teslimat şirketleri gibi yalnızca Studio'nun sunduğu proje türlerini yapar.", "Studio, mağazalardan ve akademilerden teslimat şirketlerine kadar her uygulama türünü yapar."],
       ["Bir teslimat şirketinin projesi yalnızca Studio'da yapılır.", "Bir teslimat şirketinin uygulaması da Studio'da yapılır."],

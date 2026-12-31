@@ -95,7 +95,7 @@ test("open again: the four plans and the regular apps are back", async ({ page }
   await choose(true);
   await page.goto("/pricing");
   const plans = await plansOn(page);
-  for (const plan of REGULAR_PLANS) expect(plans).toContain(plan);
+  expect(plans).toEqual(expect.arrayContaining(["starter", "growth", "pro", "business"]));
   await own.goto("/start");
   await expect(own.locator("#other-types")).toHaveCount(1);
   await page.goto("/compare/regular-vs-studio");

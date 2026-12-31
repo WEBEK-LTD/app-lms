@@ -99,10 +99,11 @@ const said = (page: string) =>
 const OTHERS =
   /WABEK|ZENRA|starter kit|starter list|scarf starter|iPhone from its Pro plan|وiPhone بدءًا من باقة Pro|iPhone, Pro paketinden itibaren|Free and Pro:|النسختان المجانية وPro:|Ücretsiz ve Pro:|Paid Memberships Pro|"pro": false|Teachable school on the Growth|Teachable بباقة Growth|Growth veya üzeri pakette bir Teachable|Pages & look draft's strings/i;
 /** The regular plans' names as plans, and the regular editor's in each language. */
+// Tutor LMS has a Pro of its own, beside its Free.
 const NAMES: Record<Lang, RegExp> = {
-  en: /\bStarter\b|\bGrowth\b|\bPro\b(?! ?(quiz|tools))|regular (app|plan|editor)|page editor with|pages editor|Pages & look|app editor/i,
-  ar: /\bStarter\b|\bGrowth\b|\bPro\b|التطبيقات العادية|تطبيق عادي|المحرر العادي|محرر التطبيقات/,
-  tr: /\bStarter\b|\bGrowth\b|\bPro\b|normal uygulama|normal paket|uygulama düzenleyici/i,
+  en: /\bStarter\b|\bGrowth\b|(?<!Free and )\bPro\b(?! ?(quiz|tools))|regular (app|plan|editor)|page editor with|pages editor|Pages & look|app editor/i,
+  ar: /\bStarter\b|\bGrowth\b|(?<!المجانية و)\bPro\b|التطبيقات العادية|تطبيق عادي|المحرر العادي|محرر التطبيقات/,
+  tr: /\bStarter\b|\bGrowth\b|(?<!Free ve )\bPro\b|normal uygulama|normal paket|uygulama düzenleyici/i,
 };
 /** The regular editor's own guide. */
 const REGULAR_GUIDES = ["pages-and-look"];
@@ -206,7 +207,7 @@ describe("323 every public page while the regular editor is closed", () => {
   });
 });
 
-const ldOf = (page: string) => [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1]!) as Record<string, unknown> | Record<string, unknown>[]);
+const ldOf = (page: string) => [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap<Record<string, unknown>>((m) => JSON.parse(m[1]!) as Record<string, unknown> | Record<string, unknown>[]);
 const planNames = (ids: readonly (keyof typeof PLAN_INFO)[]) => ids.map((id) => PLAN_INFO[id].name);
 
 describe("323 what a visitor finds instead", () => {
@@ -256,7 +257,7 @@ describe("323 what a visitor finds instead", () => {
   it.each(LANGS)("the page of the two side by side leads to Studio's (%s), and is in no menu, map or llms.txt", async (lang) => {
     const to = localePath(lang, "/yallapp-studio");
     for (const go of [() => CompareOnePage({ lang, name: "regular-vs-studio" }), () => compareOneMetadata(lang, "regular-vs-studio")]) {
-      expect(((await Promise.resolve().then(go).catch((e: unknown) => e)) as Redirected).url).toBe(to);
+      expect(((await Promise.resolve().then<unknown>(go).catch((e: unknown) => e)) as Redirected).url).toBe(to);
     }
     const urls = (await sitemap()).map((e) => e.url);
     expect(urls.some((url) => url.includes("regular-vs-studio"))).toBe(false);

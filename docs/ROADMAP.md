@@ -6622,3 +6622,19 @@ The searches we follow, and what was read each time: `docs/SEO_KEYWORDS.md`.
 | [ ] | 322.6 Three times a week (Monday, Wednesday, Saturday): the live check, the searches against the other platforms, the assistants' visits, an improvement published by itself, and a short report | a scheduled task |
 | [ ] | 322.7 Google Search Console connected in Admin › SEO › Settings (the owner; with 269.7): the only source of our real places on Google | on the live site |
 | [x] | 322.8 Pages of ours that said two different things, found while writing the articles: an iPhone courier's app (the customers' app has no courier's screens since 112.3), and a discount code on a connected platform (Shopify's checkout opens with it; on the others the customer enters it there) | read against `connectors/shopify.ts`, `connectors/common.ts` |
+
+## Phase 323: new customers see Yallapp Studio only
+
+The owner (31 December): "we'll take the regular editor away from new people for now, and its prices too; only Studio
+shows, with its prices". One switch in Admin › Plans, closed until the team opens it; nothing is deleted. New is an
+account with no regular app and no regular plan, and every visitor. A customer who has one keeps the editor, the plan,
+its price and its renewals and can add another app; so do agencies and their clients.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 323.1 The rule in one place (`lib/regular-editor.ts`), and the server's own refusals: a regular app or plan asked for by an address, a form or a coupon is refused before anything is charged or saved | `phase323-account-rule.test.ts` |
+| [x] | 323.2 The switch: Admin › Plans › Regular apps, Open or Closed, with its audit entry; the plans' pages stay for the customers who keep them | `phase323-account-pages.test.ts`, `phase323-studio-only.spec.ts` |
+| [x] | 323.3 A new account: Studio's templates on /start, its plans on the plan's page, a menu without the regular apps; "Start from my website" and the builder's bot make Studio projects of every kind | `phase323-account-pages.test.ts`, `phase323-studio-only.spec.ts` |
+| [x] | 323.4 A Studio plan paid before the first project is that project's, and a regular one waits for the first regular app | `phase323-account-rule.test.ts`, `phase323-mysql.test.ts` on MariaDB |
+| [x] | 323.5 The website in three languages: prices, home, menus, footer, comparisons, demos, stories, questions, guides, offers, sitemap and /llms.txt; /compare/regular-vs-studio leads to /yallapp-studio. Each closed wording stands beside the open one (`content/studio-only.ts`), and a test fails when a text changes on one side only | `phase323-studio-only-pages.test.ts`, `phase323-studio-only-texts.test.ts`, `phase323-studio-only.spec.ts` |
+| [ ] | 323.6 Live: the pages as a visitor sees them, and a new account | after the owner's approval |
