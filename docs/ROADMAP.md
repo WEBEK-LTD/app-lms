@@ -6665,4 +6665,17 @@ the zip from main and hands it to the platform. Releasing still waits for the ow
 |---|---|---|
 | [x] | 324.1 The platform takes a release from our own workflow and from nothing else: a token GitHub signs for that file on main, run by hand on its own machines, for this address only. No password kept anywhere. The zip goes through the checks of the admin's form and leaves the same line in the audit log | `phase324-release-workflow.test.ts` |
 | [x] | 324.2 Actions › Publish plugins: builds what is named, reads its version, what it needs and its change notes from its own files, sends it in parts and publishes it, or leaves it a draft; a version there already is left alone | `build/tests/test_plugin_release.py` |
-| [ ] | 324.3 Yalla LMS 1.4.19, then the Yalla theme 1.6.0, published by it; the dashboard's Plugins & themes page gives them | on the live site |
+| [x] | 324.3 Yalla LMS 1.4.19, then the Yalla theme 1.6.0, published by it on 31 December. Sent a second time, the site answered that both were there already, published, with the same files. Not looked at: the Plugins & themes page from inside a client's account | on the live site |
+
+## Phase 325: the dollar first on our pages, wherever the visitor is
+
+The owner (31 December): "why is the Egyptian pound the main one on the payment pages? The dollar is the main one", then
+"it's fine for the client to pay in their own currency, but on the website the dollar comes first". A phone set to Egypt
+opened our prices in pounds: 291.2 guessed the first currency from the browser's region.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 325.1 Every page with our prices, the dashboard's plan page included, opens in dollars wherever the visitor is. Another currency is still one choice away and is remembered; choices made before today start again on dollars once. Stripe's page stays as it was: the client can pay in their own currency there | `phase291-visitor-currency.test.ts`, `yallapp-prices.spec.ts` |
+| [ ] | 325.2 On the live site: the prices from a phone set to Egypt | on the live site |
+
+Left as it is: an agency's balance and its top-up are in pounds (92.5), a decision for the owner.
