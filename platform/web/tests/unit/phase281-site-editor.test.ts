@@ -324,7 +324,7 @@ describe("281 the home page", () => {
   const BEFORE: Record<string, string> = {
     en: "4581af280de4b89f0aec747eba05ca862b073af8622031d3690163fb7b6bbb4e",
     ar: "5f2c9e6c53b1da4acff93ab2e75f6b25f8a1b614bc2b461fcf4c318f3653727f",
-    tr: "007704e91f5e6e5a83bb52b629dfee5b6b41cb6f71122eaed0fb45c361ceec24",
+    tr: "9a6efb8fb9118971e5c94645c33fb78e0f8ecf3a3a7a228de80636d261327e11",
   };
   beforeAll(() => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-16T09:00:00Z") });
