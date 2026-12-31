@@ -548,7 +548,7 @@ export async function HomePlans(props: HomeSectionProps) {
       <div data-reveal="">
         <PlanCards plans={plans} view={view} headingLevel={3} lang={lang} trialOf={cardTrial(trial, view, lang, "m-0 -mt-3 text-[14px] leading-snug font-semibold text-ink-2")} />
       </div>
-      <TrialNote trial={trial} plans={plans} view={view} lang={lang} className="m-0 max-w-[760px] text-[15px] leading-relaxed text-ink-4" />
+      <TrialNote trial={trial} plans={plans} view={view} lang={lang} className="m-0 max-w-[860px] text-[15px] leading-relaxed text-ink-4" />
       <div data-currency-note="" className="text-ink-4">
         <CurrencyNote lang={lang} />
       </div>

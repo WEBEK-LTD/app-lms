@@ -26,7 +26,7 @@ export function cardTrial(trial: SiteTrial | null, view: PriceView, lang: Lang, 
       : null;
 }
 
-/** 320 Under the plans, while a card says the trial: a card is needed, when it is charged, how to pay nothing, and what waits for the first charge. */
+/** 320 Under the plans, while a card says the trial: once per account, how to pay nothing, the one app file until the first charge, and that the app stops unless the plan is paid. */
 export function TrialNote({ trial, plans, view, lang, period = null, className }: { trial: SiteTrial | null; plans: PlanInfo[]; view: PriceView; lang: Lang; period?: PeriodKey | null; className?: string }) {
   if (!trial || !trialAmong(trial, plans, view, period)) return null;
   return (

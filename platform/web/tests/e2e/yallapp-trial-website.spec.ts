@@ -78,9 +78,9 @@ test("the team takes cards through Stripe, and prices a plan of each kind", asyn
 
 test("a visitor reads the trial on the cards, on their buttons, under them and in the questions", async ({ browser }) => {
   for (const [lang, address, line, button, note, question] of [
-    ["en", "/pricing", "7 days free, then $99 a year", "Try Growth free", "you add a card to start, and nothing is charged for 7 days", "How does the free trial work?"],
-    ["ar", "/ar/pricing", "7 أيام مجانًا، ثم $99 سنويًا", "جرّب Growth مجانًا", "ولا يُخصم منها أي مبلغ طوال 7 أيام", "كيف تعمل الفترة التجريبية المجانية؟"],
-    ["tr", "/tr/pricing", "7 gün ücretsiz, ardından yılda $99", "Growth ile ücretsiz başlayın", "7 gün boyunca hiçbir ücret alınmaz", "Ücretsiz deneme nasıl işler?"],
+    ["en", "/pricing", "7 days free, then $99 a year", "Try Growth free", "you get only the Android APK, to try the app. If the plan isn't paid then, the app stops until it is.", "How does the free trial work?"],
+    ["ar", "/ar/pricing", "7 أيام مجانًا، ثم $99 سنويًا", "جرّب Growth مجانًا", "وإن لم تُدفع الباقة حينها، يتوقف التطبيق حتى تُدفع.", "كيف تعمل الفترة التجريبية المجانية؟"],
+    ["tr", "/tr/pricing", "7 gün ücretsiz, ardından yılda $99", "Growth ile ücretsiz başlayın", "Paket ödenmezse uygulama, ödenene kadar durur.", "Ücretsiz deneme nasıl işler?"],
   ] as const) {
     const page = await pricing(browser, address, true);
     const growth = page.locator('#regular [data-plan="growth"]');
@@ -97,6 +97,15 @@ test("a visitor reads the trial on the cards, on their buttons, under them and i
     await expect(asked.locator("p").first(), lang).toBeVisible();
     // Nothing wider than the screen.
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), lang).toBe(true);
+    // On a desktop, two lines under the plans.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const id of ["#studio", "#regular"]) {
+      const lines = await page.locator(`${id} [data-trial-note]`).evaluate((el) => {
+        const style = getComputedStyle(el);
+        return Math.round((el.getBoundingClientRect().height - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)) / parseFloat(style.lineHeight));
+      });
+      expect(lines, `${lang} ${id}`).toBeLessThanOrEqual(2);
+    }
     await page.close();
   }
 });

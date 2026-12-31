@@ -94,7 +94,7 @@ describe("320 the pricing page", () => {
     // Near each product's plans.
     expect(notes(html)).toHaveLength(2);
     expect(notes(html)[0]).toBe(
-      "7 days free: you add a card to start, and nothing is charged for 7 days. Cancel before then and you pay nothing. It's once per account, on its first plan payment. Publishing to the stores opens with the first charge.",
+      "7 days free, once per account: add a card, and pay nothing if you cancel before the trial ends. Until the first charge, you get only the Android APK, to try the app. If the plan isn't paid then, the app stops until it is.",
     );
     expect(words(html)).toContain("Try Studio Start free");
     expect(html).toMatch(/data-faq="pay"[\s\S]*data-faq="trial"[\s\S]*data-faq="ends"/);
@@ -104,11 +104,11 @@ describe("320 the pricing page", () => {
   it("says it in Arabic and Turkish", async () => {
     const ar = await render(await PricingPage({ lang: "ar" }));
     expect(cardLines(ar)).toContain("7 أيام مجانًا، ثم $199 سنويًا");
-    expect(notes(ar)[0]).toMatch(/^7 أيام مجانًا: .*مرة واحدة لكل حساب.*النشر في المتاجر/);
+    expect(notes(ar)[0]).toMatch(/^7 أيام مجانًا، مرة واحدة لكل حساب: .*APK لنظام Android.*يتوقف التطبيق حتى تُدفع\.$/);
     expect(words(ar)).toContain("جرّب Studio Start مجانًا");
     const tr = await render(await PricingPage({ lang: "tr" }));
     expect(cardLines(tr)).toContain("7 gün ücretsiz, ardından yılda $199");
-    expect(notes(tr)[0]).toMatch(/^7 gün ücretsiz: .*Her hesap için bir kez.*ilk tahsilatla açılır/);
+    expect(notes(tr)[0]).toMatch(/^7 gün ücretsiz, her hesap için bir kez: .*yalnızca Android APK'sı verilir\. .*ödenene kadar durur\.$/);
   });
 
   it("follows the period chosen, and says nothing for the plans for life", async () => {
@@ -120,12 +120,13 @@ describe("320 the pricing page", () => {
     expect(words(life)).toContain("Start with Growth");
   });
 
-  it("follows the team's days, and leaves out the stores once they're open during it", async () => {
+  it("follows the team's days, and leaves out the APK and the stores once they're open during it, not that the app stops", async () => {
     await setUp({ trial: { days: 14, publishing: true } });
     const html = await render(await PricingPage({ lang: "en" }));
     expect(cardLines(html)).toContain("14 days free, then $199 a year");
-    expect(words(html)).not.toMatch(/7 days free|first charge\./);
-    expect(words(html)).not.toContain("open with the first charge");
+    expect(notes(html)[0]).toBe("14 days free, once per account: add a card, and pay nothing if you cancel before the trial ends. If the plan isn't paid then, the app stops until it is.");
+    expect(words(html)).not.toMatch(/7 days free|you get only the Android APK|its only file|opens with the first charge|TestFlight, publishing/);
+    expect(words(html)).toContain("the app stops working and shows that a plan has to be chosen and paid for");
   });
 
   it("says nothing at 0 days, in any language", async () => {
@@ -224,6 +225,29 @@ describe("320 the FAQ and the plans' guide", () => {
     }
   });
 
+  it("say the one app file until the first charge, and that the app stops when the plan isn't paid and works again once it is", async () => {
+    const said: Record<Lang, { file: RegExp; stops: RegExp }> = {
+      en: { file: /its only file is the Android (\*\*)?APK/, stops: /your app never stops\.[\s\S]*you cancelled or the card was declined, the app stops working[\s\S]*the same app works again/ },
+      ar: { file: /وملفه الوحيد هو (\*\*)?APK/, stops: /فلن يتوقف تطبيقك أبدًا\.[\s\S]*لأنك ألغيت أو لأن البطاقة رُفضت، يتوقف التطبيق عن العمل[\s\S]*يعود التطبيق نفسه إلى العمل/ },
+      tr: { file: /tek dosyası, bir telefonda denemeniz için Android (\*\*)?APK/, stops: /uygulamanız hiç durmaz\.[\s\S]*kart reddedildiği için[\s\S]*uygulama çalışmayı durdurur[\s\S]*aynı uygulama/ },
+    };
+    const texts = async (lang: Lang) => [trialQuestion(lang, (await siteTrialOf(store))!).a, (await getSiteContent("doc-plans-and-billing", lang)).body!];
+    for (const lang of LANGS) {
+      for (const text of await texts(lang)) {
+        expect(text, lang).toMatch(said[lang].file);
+        expect(text, lang).toMatch(said[lang].stops);
+      }
+    }
+    // The stores open during the trial too: only the first fact goes.
+    await setUp({ trial: { days: 7, publishing: true } });
+    for (const lang of LANGS) {
+      for (const text of await texts(lang)) {
+        expect(text, lang).not.toMatch(said[lang].file);
+        expect(text, lang).toMatch(said[lang].stops);
+      }
+    }
+  });
+
   it("are added once to a text the team saved, at the end when it has no question about paying", () => {
     const trial = { days: 7, publishing: false, withoutCard: [] };
     const own = "## Billing\n\n### What does it cost?\n\nSee the plans.\n";
@@ -249,11 +273,22 @@ describe("320 the trial's words", () => {
 
   it("count the days in each language", () => {
     const said = (lang: Lang, days: number) => trialNote(lang, { days, publishing: true, withoutCard: [] });
-    expect(said("en", 1)).toContain("<b>1 day free:</b>");
-    expect(said("ar", 1)).toContain("<b>يوم واحد مجانًا:</b>");
-    expect(said("ar", 2)).toContain("<b>يومين مجانًا:</b>");
-    expect(said("ar", 14)).toContain("<b>14 يومًا مجانًا:</b>");
-    expect(said("tr", 14)).toContain("<b>14 gün ücretsiz:</b>");
+    expect(said("en", 1)).toContain("<b>1 day free, once per account:</b>");
+    expect(said("ar", 1)).toContain("<b>يوم واحد مجانًا، مرة واحدة لكل حساب:</b>");
+    expect(said("ar", 2)).toContain("<b>يومين مجانًا، مرة واحدة لكل حساب:</b>");
+    expect(said("ar", 14)).toContain("<b>14 يومًا مجانًا، مرة واحدة لكل حساب:</b>");
+    expect(said("tr", 14)).toContain("<b>14 gün ücretsiz, her hesap için bir kez:</b>");
+  });
+
+  it("the terms say the APK, and that the app stops unless the plan is paid", () => {
+    for (const [body, stops] of [
+      [TERMS.body, "the app stops working"],
+      [AR_LEGAL.terms!.body, "يتوقف التطبيق عن العمل"],
+      [TR_LEGAL.terms!.body, "uygulama çalışmayı durdurur"],
+    ] as const) {
+      expect(body).toContain("APK");
+      expect(body).toContain(stops);
+    }
   });
 
   it("the terms and the refund policy say the days the trial has unless the team changes them", () => {

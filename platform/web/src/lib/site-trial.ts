@@ -65,18 +65,18 @@ export function trialText(lang: Lang, trial: SiteTrial, field: Exclude<keyof Tri
   return formatMessage(lang, words[field], { price: "{price}", ...values, days: formatMessage(lang, words.days, { count: trial.days }) });
 }
 
-/** A text and, while the stores wait for the first charge, what does; then what always follows. */
+/** A text's parts, those that don't apply left out. */
 const joined = (parts: (string | null)[], between: string) => parts.filter(Boolean).join(between);
 
 /** The line under the plans: how the trial works (`<b>` marked). */
 export function trialNote(lang: Lang, trial: SiteTrial): string {
-  return joined([trialText(lang, trial, "note"), trial.publishing ? null : trialText(lang, trial, "noteStores")], " ");
+  return joined([trialText(lang, trial, "note"), trial.publishing ? null : trialText(lang, trial, "noteStores"), trialText(lang, trial, "noteStops")], " ");
 }
 
 /** The question about the trial and its answer (Markdown), for the pricing and FAQ pages. */
 export function trialQuestion(lang: Lang, trial: SiteTrial): { q: string; a: string } {
   const text = (field: Parameters<typeof trialText>[2]) => trialText(lang, trial, field);
-  return { q: text("question"), a: joined([text("answer"), trial.publishing ? null : text("answerStores"), text("answerOnce")], "\n\n") };
+  return { q: text("question"), a: joined([text("answer"), trial.publishing ? null : text("answerStores"), text("answerStops"), text("answerOnce")], "\n\n") };
 }
 
 /** The question the trial's comes after, by its English words. */
@@ -108,7 +108,7 @@ export function faqWithTrial(lang: Lang, entries: string, trial: SiteTrial): str
 /** The plans' guide (Markdown) with its section on the trial. */
 export function guideWithTrial(lang: Lang, body: string, trial: SiteTrial): string {
   const text = (field: Parameters<typeof trialText>[2]) => trialText(lang, trial, field);
-  const section = joined([`## ${text("guideTitle")} {#free-trial}`, text("guide"), trial.publishing ? null : text("guideStores"), text("guideOnce")], "\n\n");
+  const section = joined([`## ${text("guideTitle")} {#free-trial}`, text("guide"), trial.publishing ? null : text("guideStores"), text("guideStops"), text("guideOnce")], "\n\n");
   const at = headingAt(body, `## ${GUIDE_BEFORE[lang]}`);
   return at < 0 ? `${body.trimEnd()}\n\n${section}\n` : `${body.slice(0, at)}${section}\n\n${body.slice(at)}`;
 }
