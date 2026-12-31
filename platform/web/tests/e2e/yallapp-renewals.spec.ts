@@ -1,4 +1,4 @@
-import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
+import { expect, test, type APIRequestContext, type Browser, type Page } from "@playwright/test";
 import { E2E } from "../../playwright.config";
 import { periodEnd } from "../../src/lib/billing/periods";
 import { LEGAL_COMPANY } from "../../src/lib/company";
@@ -12,7 +12,9 @@ import { expectReceiptAttached, mailsWithFiles } from "./receipts";
  * once, the card is changed, a declined renewal is paid, 298 the client
  * cancels the subscription, brings it back and cancels it again, then PayPal
  * renews it with a first month at a coupon's price until our team suspends
- * the account.
+ * the account. 320 Those pay from the first day (the free trial is turned off
+ * for them); then, with it on, one account starts its plan free, cancels,
+ * comes back and starts the plan early, and another is charged at its end.
  */
 test.describe.configure({ mode: "serial" });
 const extraHTTPHeaders = { "x-forwarded-for": "203.0.113.151" };
@@ -29,6 +31,63 @@ let own: Page;
 let couponUrl = "";
 
 const CODE = `FIRST${suffix.slice(-5).toUpperCase()}`;
+
+/** 320 Admin › Plans › Free trial. */
+async function trialOf(days: number) {
+  await admin.goto("/admin/plans?family=trial");
+  const form = admin.getByRole("form", { name: "Free trial" });
+  await form.getByLabel("Free days").fill(String(days));
+  await form.getByRole("button", { name: "Save the free trial" }).click();
+  await expect(form.getByText(days ? "Saved. New accounts' first plan starts with it" : "Saved. No plan starts with a free trial now")).toBeVisible();
+}
+
+async function signUp(who: { name: string; email: string; password: string }, phone: string) {
+  await own.goto("/sign-up");
+  await own.getByLabel("Full name").fill(who.name);
+  await own.getByLabel("Email").fill(who.email);
+  await own.getByLabel("WhatsApp number").fill(phone);
+  await own.getByLabel("Your website (optional)").fill(`https://${who.email.split("@")[0]}.yoga.test`);
+  await own.getByLabel("Password", { exact: true }).fill(who.password);
+  await own.getByRole("checkbox").check();
+  await own.getByRole("button", { name: "Create account" }).click();
+  await expect(own).toHaveURL(/\/start$/);
+}
+
+/** 320 Someone new, in a browser of their own, starts Growth with its free days; the day Stripe charges it first. */
+async function startTrial(browser: Browser, name: string, phone: string) {
+  await own.close();
+  own = await browser.newPage({ extraHTTPHeaders });
+  const who = { name, email: `${name.toLowerCase().replace(" ", "-")}-${suffix}@yoga.test`, password: "trial-strong-password-1" };
+  await signUp(who, phone);
+  await own.goto("/dashboard/license");
+  const plans = own.locator("[data-plan-chooser]");
+  await plans.getByRole("radio", { name: "Card, in US dollars" }).check();
+  const ends = day(new Date(Date.now() + 7 * 86_400_000));
+  await expect(chosen().locator("[data-plan-trial]")).toHaveText(`7 days free, then $20 every month. Cancel before ${ends} and pay nothing.`);
+  // PayPal has none: paid today, as ever.
+  await plans.getByRole("radio", { name: "PayPal, in US dollars" }).check();
+  await expect(chosen().locator("[data-plan-trial]")).toHaveCount(0);
+  await plans.getByRole("radio", { name: "Card, in US dollars" }).check();
+  await chosen().getByRole("button", { name: "Start 7 days free" }).click();
+  await expect(own.getByText("7 days free, then 20.00 each month. Nothing is charged today.")).toBeVisible();
+  await own.getByRole("button", { name: "Start trial" }).click();
+  await expect(own).toHaveURL(/\/dashboard\/license\?payment=paid$/);
+  await expect(own.getByRole("status").first()).toContainText(`Your free trial has started, and nothing was charged. $20 is charged on ${ends}`);
+  expect(stripe.last()).toMatchObject({ status: "trialing", stopping: false });
+  await expectTrial(ends);
+  return { who, ends };
+}
+
+/** The page while the trial runs: the first charge and its day, nothing paid yet, and the other plans without another. */
+async function expectTrial(ends: string) {
+  await expect(line()).toContainText(`7 days left of your free trial. $20 is charged on ${ends}, through Stripe, and the plan goes on. Cancel before then and pay nothing.`);
+  await expect(line()).toContainText("Until the first payment you have the app as an Android APK file only");
+  await expect(plan()).toContainText(new RegExp(`First charge\\s*${ends}`));
+  await expect(own.locator("[data-plan-trial]")).toHaveCount(0);
+  await expect(own.getByRole("link", { name: "Receipt" })).toHaveCount(0);
+}
+
+const mailsAbout = async (email: string, subject: RegExp) => (await mailsWithFiles(email)).filter((m) => subject.test(m.subject)).length;
 
 const day = (date: Date) => date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 /** 298 The plan at the top of its page: its facts, and its subscription's line. */
@@ -138,6 +197,8 @@ test("the team saves Yallapp's Stripe and PayPal accounts, and clients choose fr
   await growth.getByLabel("Billed").selectOption("1");
   await growth.getByRole("button", { name: "Save plan" }).click();
   await expect(growth.getByText("Growth saved.")).toBeVisible();
+  // 320 The first client below pays from its first day.
+  await trialOf(0);
 
   await admin.goto("/admin/coupons");
   await admin.getByRole("link", { name: "New coupon" }).click();
@@ -150,16 +211,7 @@ test("the team saves Yallapp's Stripe and PayPal accounts, and clients choose fr
 });
 
 test("a client pays a month by card, and the plan renews on its own", async () => {
-  await own.goto("/sign-up");
-  await own.getByLabel("Full name").fill(client.name);
-  await own.getByLabel("Email").fill(client.email);
-  await own.getByLabel("WhatsApp number").fill("+961 71 000 151");
-  await own.getByLabel("Your website (optional)").fill(`https://cedar-${suffix}.yoga.test`);
-  await own.getByLabel("Password", { exact: true }).fill(client.password);
-  await own.getByRole("checkbox").check();
-  await own.getByRole("button", { name: "Create account" }).click();
-  await expect(own).toHaveURL(/\/start$/);
-
+  await signUp(client, "+961 71 000 151");
   await payAMonth("Card, in US dollars");
   await expect(own.getByText("Total 20.00")).toBeVisible();
   await own.getByRole("button", { name: "Pay with test card" }).click();
@@ -310,6 +362,66 @@ test("a month through PayPal, 298 its first at a coupon's price, renews by PayPa
   // The renewals are in the invoices, by themselves.
   await admin.goto("/admin/invoices?method=renewal");
   await expect(admin.getByRole("main")).toContainText("Renewed on its own");
+});
+
+test("320 an account's first plan starts with 7 days free: shown, cancelled, brought back and started early", async ({ browser }) => {
+  await trialOf(7);
+  const { who, ends } = await startTrial(browser, "Olive Yoga", "+961 71 000 152");
+  const sub = stripe.last();
+  await expect.poll(() => mailsAbout(who.email, /free trial has started/)).toBe(1);
+
+  // Cancelled: nothing is ever charged.
+  await line().getByRole("button", { name: "Cancel subscription" }).click();
+  const asked = own.getByRole("dialog", { name: "Cancel the free trial?" });
+  await expect(asked).toContainText("Nothing is charged, today or later. The Growth plan works until the free trial ends on");
+  await asked.getByRole("button", { name: "Cancel subscription" }).click();
+  await expect(own).toHaveURL(/\/dashboard\/license\?renewal=stopped$/);
+  await expect(own.getByRole("status").first()).toContainText("the free trial is cancelled and nothing will be charged");
+  expect(sub).toMatchObject({ status: "trialing", stopping: true });
+  await expect(line()).toHaveAttribute("data-plan-subscription", "stopped");
+  await expect(line()).toContainText(`The free trial is cancelled: nothing is charged. It ends on ${ends}, and then the app stops until a plan is paid.`);
+  await expect(line().getByRole("button", { name: "Start the plan now" })).toHaveCount(0);
+
+  await line().getByRole("button", { name: "Bring the subscription back" }).click();
+  await expect(own).toHaveURL(/\/dashboard\/license\?renewal=resumed$/);
+  await expectTrial(ends);
+
+  // The plan now, not at the end of the trial: asked once, with the amount.
+  const start = async (answer: "Pay $20 now" | "Keep the free trial") => {
+    await line().getByRole("button", { name: "Start the plan now" }).click();
+    const dialog = own.getByRole("dialog", { name: "Start the plan now?" });
+    await expect(dialog).toContainText("The free trial ends now, and $20 is charged to your card today.");
+    await dialog.getByRole("button", { name: answer }).click();
+    await expect(dialog).toBeHidden();
+  };
+  await start("Keep the free trial");
+  expect(sub.status).toBe("trialing");
+  await start("Pay $20 now");
+  await expect(own).toHaveURL(/\/dashboard\/license\?renewal=start_started$/);
+  await expect(own.getByRole("status").first()).toContainText("Done: your plan has started");
+  expect(sub.status).toBe("active");
+  expect(day(sub.periodEnd)).toBe(day(periodEnd(null, 1, new Date())));
+  await expectRenews(sub.periodEnd, "Stripe");
+  await expect(own.getByRole("region", { name: "Payments" }).getByRole("link", { name: "Receipt" })).toHaveCount(1);
+});
+
+test("320 a trial left alone is charged at its end, once, and renews from there", async ({ browser, request }) => {
+  const { ends } = await startTrial(browser, "Palm Yoga", "+961 71 000 153");
+  // Our team reads it as a trial, not as a payment.
+  await admin.goto("/admin/payments");
+  await expect(admin.getByRole("main")).toContainText("free trial, 7 days");
+
+  const sub = stripe.last();
+  const invoice = stripe.renew(sub.id);
+  expect(day(invoice.periodStart)).toBe(ends);
+  expect(await (await stripeSays(request, "invoice.paid", { id: invoice.id })).json()).toEqual({ received: true, renewal: "renewed" });
+  expect(await (await stripeSays(request, "invoice.paid", { id: invoice.id })).json()).toEqual({ received: true, renewal: "already" });
+  // The whole month counts from the trial's end, not from today nor from the days after it.
+  expect(day(sub.periodEnd)).toBe(day(periodEnd(null, 1, invoice.periodStart)));
+  await own.goto("/dashboard/license");
+  await expectRenews(sub.periodEnd, "Stripe");
+  await expect(line()).not.toContainText("free trial");
+  await expect(own.getByRole("region", { name: "Payments" }).getByRole("link", { name: "Receipt" })).toHaveCount(1);
 });
 
 test("the team turns Stripe and PayPal off again", async () => {

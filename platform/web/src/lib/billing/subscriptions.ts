@@ -42,7 +42,7 @@ import { isLifetimeEnd, LIFETIME_MONTHS, PERIOD_MONTHS, periodMonthsBetween, REN
 import { currentPlanId, downgradeRefusal, lifetimeLocked, scheduledPlan, scheduleDowngrade, type ScheduleResult } from "./plan-change";
 import { formatAmount } from "./prices";
 import type { DeliveredPlanPayment } from "./plan-payment";
-import { moveTrialEnd } from "./trial";
+import { appTrial, moveTrialEnd } from "./trial";
 
 /**
  * 291.4 Yallapp's plans and add-ons renewed on their own. A period paid
@@ -570,9 +570,10 @@ export async function scheduleDowngradeOf(deps: RenewalStopDeps, license: Licens
   if (refusal) return { ok: false, error: refusal };
   const renewing = license.appId ? (await planRenewals(deps.store, license.clientId, license.appId)).filter(stillRenews) : [];
   await stopRenewals(deps, renewing, "a lower plan scheduled");
-  // 320.8 A trial stopped ends at its own end now, which is the day the lower plan waits for.
-  const now = renewing.length ? ((await deps.store.getLicenseForApp(license.clientId, license.appId ?? null)) ?? license) : license;
-  return { ...(await scheduleDowngrade(deps.store, now, to, deps.now)), stopped: renewing.length > 0 };
+  // 320.8 A trial stopped ends at its own end now, which is the day the lower plan waits for. Any other plan is as it was read, or it changed meanwhile.
+  const app = { id: license.appId ?? null, clientId: license.clientId };
+  const kept = renewing.length && (await appTrial(deps.store, app)) ? await deps.store.getLicenseForApp(app.clientId, app.id) : null;
+  return { ...(await scheduleDowngrade(deps.store, kept ?? license, to, deps.now)), stopped: renewing.length > 0 };
 }
 
 /** The first payment of a subscription, as the gateway's reference names it ("plan-<id>"). */
