@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import mysql from "mysql2/promise";
 import { connectWithTries, MIGRATE_CONNECT } from "./migrate-connect.mjs";
-import { MIGRATE_LOCK, note, runWithTries } from "./migrate-run.mjs";
+import { freeTable, MIGRATE_LOCK, note, runWithTries } from "./migrate-run.mjs";
 
 const url = process.env.DATABASE_URL;
 if (!url) {
@@ -41,8 +41,10 @@ if (ca && !ca.includes("-----BEGIN CERTIFICATE-----")) {
 
 // Where it is, for the note a failure leaves (scripts/migrate-run.mjs).
 let at = "connect";
+/** How many connections left behind were closed to free a table; undefined when none had to be. */
+let closed;
 const failed = async (error) => {
-  await note("failed", { at, code: error?.code ?? error?.name });
+  await note("failed", { at, code: error?.code ?? error?.name, closed });
   throw error;
 };
 
@@ -64,7 +66,7 @@ try {
   await connection.query("ALTER DATABASE CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
   const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
   await migrate(connection, path.join(root, "drizzle"));
-  await note("done", { at });
+  await note("done", { at, closed });
 } catch (error) {
   await failed(error);
 } finally {
@@ -104,7 +106,9 @@ async function migrate(connection, folder) {
     at = entry.tag;
     for (const statement of statements) {
       try {
-        await runWithTries(() => connection.query(statement));
+        await runWithTries(() => connection.query(statement), MIGRATE_LOCK, async () => {
+          closed = (closed ?? 0) + (await freeTable(connection));
+        });
       } catch (error) {
         if (!alreadyExists(error)) {
           console.error(`Migration ${entry.tag} failed (${error?.code ?? "unknown"}) on:\n${statement}`);
