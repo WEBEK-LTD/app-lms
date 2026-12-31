@@ -17,6 +17,8 @@ import { isPeriodKey, periodUnit, type PeriodKey } from "@/lib/billing/periods";
 import { platformSetting } from "@/lib/settings/platform";
 import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
+import { sitePaypal, withPaypal } from "@/lib/site-payments";
+import { siteTrial, trialQuestion } from "@/lib/site-trial";
 import { getContact } from "@/lib/contact";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { visitorPriceView } from "@/lib/billing/display";
@@ -28,7 +30,9 @@ import { formatMessage, formatNumber, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
 import { COMPARE_TEXT } from "@/lib/compare";
+import { TRIAL_WORDS } from "@/content/trial-words";
 import { periodHint, RegularPlanCards, StudioPlanCards } from "./pricing-cards";
+import { TrialNote } from "./trial";
 import { kindChips, KINDS_SHOWN, type KindChip } from "./pricing-kinds";
 import type { PageSection, PageSectionProps } from "./marketing-frame";
 
@@ -355,12 +359,13 @@ function answerOf(lang: Lang, text: string, tags: Record<string, (chunk: string)
 /**
  * What the pricing page's sections read, once per render: the contact
  * details, the plans for sale with their prices in the visitor's currency
- * (52), the billing periods (133) and the one the visitor chose (`?period=`).
+ * (52), the billing periods (133), the one the visitor chose (`?period=`)
+ * and the free trial (320), while there is one.
  */
 export const pricingData = cache(async (lang: Lang, asked: string | null) => {
   const contact = await getContact();
   const store = await getStore();
-  const [all, view, extras] = await Promise.all([effectivePlans(store), visitorPriceView(store), platformSetting(store, "planExtras")]);
+  const [all, view, extras, trial] = await Promise.all([effectivePlans(store), visitorPriceView(store), platformSetting(store, "planExtras"), siteTrial()]);
   // 133 The regular plans for sale, in the team's order (an archived or hidden one isn't).
   const plans = plansForSale(all, "regular").map((plan) => planFor(lang, plan));
   // 103R Yallapp Studio's own plans, apart: the ones the team offers, and only those (never a sample).
@@ -377,7 +382,7 @@ export const pricingData = cache(async (lang: Lang, asked: string | null) => {
   // 133 Lifetime on each product: its lowest price for life.
   const lifetimeFrom = { regular: lowestFor(plans, view, "lifetime"), studio: lowestFor(studioPlans, view, "lifetime") };
   const names: Record<Product, string> = { regular: messagesFor(lang).pricing.appName, studio: messagesFor(lang).studio.studio };
-  return { contact, view, extras, plans, studioPlans, rows, both, periods, period, shownPeriod, lifetime, from, lifetimeFrom, names };
+  return { contact, view, extras, trial, plans, studioPlans, rows, both, periods, period, shownPeriod, lifetime, from, lifetimeFrom, names };
 });
 
 /** The period the visitor chose (`?period=6`), from the page's address. */
@@ -408,7 +413,7 @@ export async function PricingHero({ lang, w, v, params }: PageSectionProps) {
 
 /** The plans: how long to pay for (133), lifetime, Studio's plans on a night band and the app's by day (154), with their notes. */
 export async function PricingPlans({ lang, w, params }: PageSectionProps) {
-  const { contact, view, plans, studioPlans, both, periods, period, shownPeriod, lifetime, lifetimeFrom, names, extras } = await pricingData(lang, askedPeriod(params));
+  const { contact, view, plans, studioPlans, both, periods, period, shownPeriod, lifetime, lifetimeFrom, names, extras, trial } = await pricingData(lang, askedPeriod(params));
   const pl = messagesFor(lang).plans;
   const periodName = (key: PeriodKey) => ({ "1": pl.period1, "6": pl.period6, "12": pl.period12, "24": pl.period24, "36": pl.period36, lifetime: pl.periodLifetime })[key];
   const m = messagesFor(lang).pricing;
@@ -533,7 +538,9 @@ export async function PricingPlans({ lang, w, params }: PageSectionProps) {
               {w("studioLink")}
             </Link>
           </div>
-          <StudioPlanCards plans={studioPlans} view={view} lang={lang} period={shownPeriod} contact={contact} />
+          <StudioPlanCards plans={studioPlans} view={view} lang={lang} period={shownPeriod} contact={contact} trial={trial} />
+          {/* 320 How the free trial works, near each product's plans that start with it. */}
+          <TrialNote trial={trial} plans={studioPlans} view={view} lang={lang} period={shownPeriod} className="pr-notes pr-trial-note" />
         </div>
       </section>
       {/* 103R The regular apps' plans, by day. */}
@@ -552,7 +559,8 @@ export async function PricingPlans({ lang, w, params }: PageSectionProps) {
               {w("compareLink")}
             </a>
           </div>
-          <RegularPlanCards plans={plans} view={view} lang={lang} period={shownPeriod} />
+          <RegularPlanCards plans={plans} view={view} lang={lang} period={shownPeriod} trial={trial} />
+          <TrialNote trial={trial} plans={plans} view={view} lang={lang} period={shownPeriod} className="pr-notes pr-trial-note" />
           <p className="pr-notes pr-studio-apart">
             <Icon name="dashboard_customize" size={18} />
             <span>{richText(s.pricingStudio, { link: (chunk) => <a href="#studio">{chunk}</a> })}</span>
@@ -715,10 +723,11 @@ const MONEY_QUESTIONS = [
  * 154 A few questions, answered with the page's own notes; lifetime's when a
  * plan is sold for life. 299.18 First how to pay, what happens when a plan
  * ends (it renews, or the app is paused) and how to cancel: nothing on the
- * page said it.
+ * page said it. 320 After paying, the free trial's, while there is one; and
+ * PayPal named only while plans can be paid with it.
  */
 export async function PricingFaq({ lang, w, params }: PageSectionProps) {
-  const { contact, extras, lifetime } = await pricingData(lang, askedPeriod(params));
+  const [{ contact, extras, lifetime, trial }, paypal] = await Promise.all([pricingData(lang, askedPeriod(params)), sitePaypal()]);
   const m = messagesFor(lang).pricing;
   const pl = messagesFor(lang).plans;
   const lp = (path: string) => localePath(lang, path);
@@ -726,8 +735,12 @@ export async function PricingFaq({ lang, w, params }: PageSectionProps) {
   const refund = (chunk: string) => <Link href={lp("/refund")}>{chunk}</Link>;
   const money = MONEY_QUESTIONS.flatMap(({ id, field, question }) => {
     const answer = faqAnswer(lang, question);
-    return answer ? [{ id, q: w(field), a: <MarkdownBlocks blocks={parseMarkdown(answer)} lang={lang} /> }] : [];
+    return answer ? [{ id, q: w(field), a: <MarkdownBlocks blocks={parseMarkdown(withPaypal(lang, answer, paypal))} lang={lang} /> }] : [];
   });
+  if (trial) {
+    const answer = <MarkdownBlocks blocks={parseMarkdown(trialQuestion(lang, trial).a)} lang={lang} />;
+    money.splice(money.findIndex((item) => item.id === "pay") + 1, 0, { id: "trial", q: w("qTrial"), a: answer });
+  }
   const note = (chunk: ReactNode) => <p>{chunk}</p>;
   const faq: { id: string; q: ReactNode; a: ReactNode }[] = [
     ...money,
@@ -797,7 +810,7 @@ export async function pricingWords(lang: Lang): Promise<Record<string, Record<st
     pricingPlans: { periodHint: m.periodHint, studioTitle: s.plansTitle, studioText: s.plansText, studioLink: s.homeLink, regularTitle: s.pricingRegular, regularText: s.pricingRegularText, compareLink: m.compareTitle },
     pricingAbout: { title: m.aboutTitle, text: m.aboutText, studioIntro: s.intro, studioSuits: m.studioWhoText, appIntro: m.appIntro, appSuits: m.appWhoText },
     pricingDifferences: { title: s.diffTitle, text: s.diffText, compareTitle: m.compareTitle, compareText: m.compareAllText },
-    pricingFaq: { eyebrow: all.nav.faq, title: all.nav.faqText, whatsapp: all.common.talkWhatsApp, qPay: m.faqPay, qEnds: m.faqEnds, qCancel: m.faqCancel, qLifetime: m.faqLifetime, qChange: m.faqChange, qFees: m.faqFees, qUsers: m.faqUsers },
+    pricingFaq: { eyebrow: all.nav.faq, title: all.nav.faqText, whatsapp: all.common.talkWhatsApp, qPay: m.faqPay, qTrial: TRIAL_WORDS[lang].question, qEnds: m.faqEnds, qCancel: m.faqCancel, qLifetime: m.faqLifetime, qChange: m.faqChange, qFees: m.faqFees, qUsers: m.faqUsers },
     pricingContact: { title: band.title ?? "", text: band.text ?? "" },
   };
 }

@@ -948,6 +948,13 @@ export interface DataStore {
    * it paid for is then to deliver (`undeliveredSince`), until finishPlanDelivery.
    */
   payPlanPayment(id: string, paymentId: string, now: Date): Promise<boolean>;
+  /**
+   * 320 A free trial's payment to paid, once for an account: "used" when the
+   * account had a plan or a trial before it (paid, deleted since, or given by
+   * hand), and the payment stays pending; "settled" when it was no longer
+   * pending. Two of them finished at once start one trial.
+   */
+  startPlanTrial(id: string, paymentId: string, now: Date): Promise<"started" | "used" | "settled">;
   /** 291.12 Takes up a paid payment's delivery that started before `startedBefore` and never finished: true for one caller, which delivers it now. */
   claimPlanDelivery(id: string, now: Date, startedBefore: Date): Promise<boolean>;
   /** 291.12 Everything the payment paid for was given. */
@@ -989,9 +996,10 @@ export interface DataStore {
    * 291 Active subscriptions not stopped, of these months, whose paid period
    * ends between `from` and `to`: soonest first. 298 `raised`: only the ones
    * in their first period that cost less than what they renew for (a coupon's
-   * price).
+   * price; 320 after a free trial, the first one charged). 320 `trial`: only
+   * the ones in their free trial, not charged yet, or (false) all but them.
    */
-  listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; raised?: boolean; limit: number }): Promise<YallappSubscription[]>;
+  listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; raised?: boolean; trial?: boolean; limit: number }): Promise<YallappSubscription[]>;
   /** Newest first; one client's, one app's, or everyone's. */
   listPlanPayments(input: {
     clientId?: string;
@@ -1004,16 +1012,18 @@ export interface DataStore {
     agencyId?: string;
     /** 291.11 The ones our team deleted: "only" them, or "with" the others (what a subscription renews is read whatever was deleted). Missing: left out. */
     deleted?: "only" | "with";
+    /** 320 Only the free trials (true), or all but them (false): a trial paid nothing. Missing: both. */
+    trial?: boolean;
     limit: number;
   }): Promise<PlanPayment[]>;
   /** 291.11 How many there are, of one status or all: not deleted, or (`deleted`) only the deleted ones. */
-  countPlanPayments(input?: { status?: PlanPaymentStatus; deleted?: boolean }): Promise<number>;
+  countPlanPayments(input?: { status?: PlanPaymentStatus; deleted?: boolean; /** 320 As in listPlanPayments. */ trial?: boolean }): Promise<number>;
   /**
    * 291.11 Deletes these payments (without `ids` every one, or every one of
    * `status`), or brings them back (`deleted` null). Their rows stay: see
    * PlanPayment.deletedAt. Returns the ones it changed, as they are now.
    */
-  setPlanPaymentsDeleted(input: { ids?: string[]; status?: PlanPaymentStatus; deleted: { at: Date; by: string } | null }): Promise<PlanPayment[]>;
+  setPlanPaymentsDeleted(input: { ids?: string[]; status?: PlanPaymentStatus; /** 320 As in listPlanPayments. */ trial?: boolean; deleted: { at: Date; by: string } | null }): Promise<PlanPayment[]>;
   listPlatformSettings(): Promise<PlatformSetting[]>;
   /** Saves a setting, or removes it (back to the Netlify variables) when `value` is null. */
   setPlatformSetting<K extends PlatformSettingKey>(key: K, value: PlatformSettingValues[K] | null, updatedBy: string, now: Date): Promise<void>;
@@ -2084,7 +2094,7 @@ export interface DataStore {
   listBuildsSince(since: Date): Promise<Build[]>;
   /** 301 Accounts made at or after `since`, newest first (the team's pushes). */
   listNewClients(since: Date): Promise<{ client: Client; user: User }[]>;
-  /** Plan payments paid at or after `since`. */
+  /** Plan payments paid at or after `since`: the money received, so 320 never a free trial. */
   listPaidPlanPaymentsSince(since: Date): Promise<PlanPayment[]>;
   /** Orders sold through Yallapp's account (with a commission) paid at or after `since`. */
   listMarketplaceOrdersSince(since: Date): Promise<CatalogOrder[]>;

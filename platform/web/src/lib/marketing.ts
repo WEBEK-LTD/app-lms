@@ -2878,7 +2878,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "How do I pay?",
-        a: "When a price is shown, in your dashboard: by card through Stripe or with PayPal, in US dollars. You can also arrange payment with our team on WhatsApp. Your plan starts as soon as the payment is confirmed; your account is open from the day you sign up.",
+        a: "When a price is shown, in your dashboard: by card through Stripe, in US dollars. You can also arrange payment with our team on WhatsApp. Your plan starts as soon as the payment is confirmed; your account is open from the day you sign up.",
       },
       {
         q: "Who do I pay?",
@@ -2902,7 +2902,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "What happens when my plan ends?",
-        a: "A plan paid by card, or monthly or yearly with PayPal, renews on its own each period until you cancel it in your dashboard; once cancelled, it runs to the end of what you paid for. Any other plan you renew from your dashboard: a payment adds its period to the end of your current plan, so no days are lost. If the plan isn't renewed, your app is paused: people who open it see that it's paused and how to reach you, and new builds stop. It comes back when you renew.",
+        a: "A plan paid by card renews on its own each period until you cancel it in your dashboard; once cancelled, it runs to the end of what you paid for. Any other plan you renew from your dashboard: a payment adds its period to the end of your current plan, so no days are lost. If the plan isn't renewed, your app is paused: people who open it see that it's paused and how to reach you, and new builds stop. It comes back when you renew.",
       },
       {
         q: "Can I leave Yallapp and keep my app?",
@@ -2914,7 +2914,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "Can I cancel?",
-        a: "You can stop a plan from renewing at any time in your dashboard, and it runs to the end of what you paid for. You can cancel within 3 days of your first plan payment for a full refund. Depending on your bank, refunds take 5 to 14 business days. See our [Refund policy](/refund).",
+        a: "You can stop a plan from renewing at any time in your dashboard, and it runs to the end of what you paid for. You can cancel within 3 days of your first plan charge for a full refund. Depending on your bank, refunds take 5 to 14 business days. See our [Refund policy](/refund).",
       },
     ],
   },

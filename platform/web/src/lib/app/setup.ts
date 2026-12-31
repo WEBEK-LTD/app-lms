@@ -17,6 +17,7 @@ import { lookFont } from "../fonts/look";
 import { buildConfigLinks } from "../links/app";
 import { hasFeature, isPlan, PLAN_INFO, type Plan, type PlanInfo } from "../plans";
 import { currentPlanId } from "../billing/plan-change";
+import { trialHolds } from "../billing/trial";
 import { effectivePlans } from "../entitlements";
 import { compareVersions } from "../semver";
 import { appUrl, signingSecret } from "../env";
@@ -281,9 +282,14 @@ export function buildConfigFor(
   };
 }
 
-/** The stages a new build starts with. Without iOS on the app's plan (13.1), the iOS stages are skipped from the start. */
-export function initialStages(autoPublish: boolean, app: App, ios = true, only?: BuildPlatform): BuildStages {
-  const keys = hasStoreKeys(app);
+/**
+ * The stages a new build starts with. Without iOS on the app's plan (13.1),
+ * the iOS stages are skipped from the start; 320 `held` (a free trial that
+ * keeps the app from the stores) skips every store.
+ */
+export function initialStages(autoPublish: boolean, app: App, ios = true, only?: BuildPlatform, held = false): BuildStages {
+  const saved = hasStoreKeys(app);
+  const keys = held ? { ...saved, galaxy: false, appGallery: false, xiaomi: false } : saved;
   // 142 A build of one platform's app only: the other's stages are skipped (Galaxy Store, AppGallery and GetApps take the Android app).
   const android = only !== "ios";
   const apple = ios && keys.appStore && only !== "android";
@@ -424,7 +430,9 @@ export async function queueBuild(
   if (input.from && (input.from.appId !== app.id || !input.from.sourceCommit || (input.from.variant ?? "app") !== variant)) return { ok: false, reason: "invalid_config" };
 
   // "We publish for you" and the iOS app come with the plan (and its switches, 11.5).
-  const autoPublish = hasFeature(plan, "auto_publish");
+  // 320 During the app's free trial a build goes to no store: the files are made and kept, and the app is tried on a phone.
+  const held = await trialHolds(store, app);
+  const autoPublish = hasFeature(plan, "auto_publish") && !held;
   const ios = hasFeature(plan, "ios");
   // 142 One platform's app alone: the main app only; an iPhone one needs iOS on the plan and the App Store Connect key.
   // 314 And the second apps' iPhone app, when GitHub had no Mac for it.
@@ -453,7 +461,7 @@ export async function queueBuild(
         variant,
         versionName: input.versionName,
         status: "queued",
-        stages: initialStages(autoPublish, app, ios, only),
+        stages: initialStages(autoPublish, app, ios, only, held),
         config: validation.config,
         storeListing,
         autoPublish,

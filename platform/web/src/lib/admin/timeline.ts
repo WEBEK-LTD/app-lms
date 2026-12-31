@@ -79,6 +79,11 @@ export function buildTimeline(input: TimelineInput, limit = 60): TimelineItem[] 
   for (const n of input.notices) items.push({ at: n.createdAt, kind: "notice", title: `Owner told: ${n.title}`, detail: null, app: name(n.appId), tone: n.tone === "warn" ? "bad" : "neutral" });
   for (const p of input.payments) {
     if (p.status !== "paid" || !p.paidAt) continue;
+    // 320 A free trial paid nothing: it's when it started.
+    if (p.trialDays) {
+      items.push({ at: p.paidAt, kind: "payment", title: `Free trial started: ${p.plan}`, detail: `${p.trialDays} ${p.trialDays === 1 ? "day" : "days"}, then the plan is charged`, app: name(p.appId), tone: "neutral" });
+      continue;
+    }
     items.push({
       at: p.paidAt,
       kind: "payment",

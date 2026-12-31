@@ -79,7 +79,7 @@ class Gatekeeper {
 		}
 		$reason = $this->blocked_reason();
 		if ( $reason && ! ( isset( $reason['contact'] ) && self::open_while_paused( $request->get_method(), $route ) ) ) {
-			return Controller::error( $reason['code'], $reason['message'], 503, isset( $reason['contact'] ) ? array( 'contact' => $reason['contact'] ) : array() );
+			return Controller::error( $reason['code'], $reason['message'], 503, self::extras( $reason ) );
 		}
 		return $result;
 	}
@@ -134,7 +134,7 @@ class Gatekeeper {
 	 * `account_suspended` when the owner's Yallapp account is suspended) names the app and
 	 * carries the owner's contact, so the app can say who can bring it back.
 	 *
-	 * @return array{code: string, message: string, contact?: array}|null
+	 * @return array{code: string, message: string, contact?: array, trial?: array}|null
 	 */
 	public function blocked_reason() {
 		$settings = $this->plugin->settings();
@@ -147,7 +147,7 @@ class Gatekeeper {
 		}
 		if ( ! $this->plugin->license()->allows_api() ) {
 			// 68 Where the license stands now: an ended plan is `expired` even before the platform says so.
-			return self::paused( $this->plugin->license()->state(), $this->contact() );
+			return self::paused( $this->plugin->license()->state(), $this->contact(), $this->plugin->license()->status()['trial'] );
 		}
 		return null;
 	}
@@ -155,18 +155,35 @@ class Gatekeeper {
 	/**
 	 * The error of a paused app: its plan isn't active (`license_inactive`), or the owner's
 	 * Yallapp account is suspended (`account_suspended`). Never says "academy": every app
-	 * type uses its own name.
+	 * type uses its own name. 320 `trial` only when what ended is the app's free trial, never
+	 * paid for: an app installed from its file then says that its owner chooses a plan.
 	 *
-	 * @param string $license_status The license status from the platform.
-	 * @param array  $contact        OwnerContact.
-	 * @return array{code: string, message: string, contact: array}
+	 * @param string     $license_status The license status from the platform.
+	 * @param array      $contact        OwnerContact.
+	 * @param array|null $trial          TrialEnded, as the platform sent it with the status.
+	 * @return array{code: string, message: string, contact: array, trial?: array}
 	 */
-	public static function paused( $license_status, array $contact ) {
-		return array(
+	public static function paused( $license_status, array $contact, $trial = null ) {
+		$paused = array(
 			'code'    => 'suspended' === $license_status ? 'account_suspended' : 'license_inactive',
 			/* translators: %1$s: the app's name. */
 			'message' => sprintf( __( '%1$s is paused right now. Please contact %1$s to bring it back.', 'yallapp' ), $contact['name'] ),
 			'contact' => $contact,
 		);
+		if ( 'expired' === $license_status && is_array( $trial ) ) {
+			$paused['trial'] = $trial;
+		}
+		return $paused;
+	}
+
+	/**
+	 * What a blocked answer carries beside its code and message: the owner's contact, and 320 the
+	 * free trial that ended. Pure.
+	 *
+	 * @param array $reason blocked_reason().
+	 * @return array
+	 */
+	public static function extras( array $reason ) {
+		return array_intersect_key( $reason, array_flip( array( 'contact', 'trial' ) ) );
 	}
 }

@@ -339,7 +339,7 @@ export const en = {
     stores:
       "<b>App stores:</b> every plan builds the Android app for Google Play, Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps; the iOS app for the App Store comes with Growth and up. On every plan we publish your app and every update on Google Play and the App Store for you; on Galaxy Store, AppGallery and GetApps you publish yourself with our guides, or add your keys there and every build uploads by itself.",
     fees:
-      "Google Play and the App Store charge their own developer account fees, paid directly to Google and Apple; Samsung, Huawei and Xiaomi accounts are free. You can cancel within 3 days of your first plan payment for a full refund. See our <link>Refund policy</link>.",
+      "Google Play and the App Store charge their own developer account fees, paid directly to Google and Apple; Samsung, Huawei and Xiaomi accounts are free. You can cancel within 3 days of your first plan charge for a full refund. See our <link>Refund policy</link>.",
     /** 146 The pricing page: the app and Studio side by side. */
     productsLabel: "Yallapp's two products",
     appName: "Yallapp app",
@@ -739,7 +739,7 @@ export const en = {
     whenTitle: "How long it takes",
     when: "We delete your account within {days} days of your request and email you when it's done. Until then you can cancel the request from your dashboard. Once deleted, it can't be brought back.",
     plans:
-      "Deleting your account ends your apps' plans. Plans that renew on their own by card or PayPal stop renewing as soon as you ask, so nothing more is charged. Payments already made are refunded only as the <refund>Refund policy</refund> says.",
+      "Deleting your account ends your apps' plans. Plans that renew on their own stop renewing as soon as you ask, so nothing more is charged. Payments already made are refunded only as the <refund>Refund policy</refund> says.",
     courierTitle: "Couriers on Yallapp Courier",
     courierIntro: "For couriers who sign in to the Yallapp Courier app with their mobile number or email.",
     courierApp:
@@ -788,7 +788,7 @@ export const en = {
     next2Title: "Design and try your app",
     next2Text: "Choose its kind and a design, and see it on your phone.",
     next3Title: "Choose a plan when you're ready",
-    next3Text: "By card, PayPal or with us on WhatsApp. We build your app and publish it in your name.",
+    next3Text: "Pay online or with us on WhatsApp. We build your app and publish it in your name.",
     forgotTitle: "Reset your password",
     forgotText: "Enter your account email and we’ll send you a link to choose a new password.",
     sendLink: "Send reset link",
@@ -1036,7 +1036,7 @@ export const en = {
     privacyTitle: "Privacy policy",
     privacyDescription: "What personal data Yallapp collects, why, who it's shared with, how long it's kept, and your rights.",
     refundTitle: "Refund policy",
-    refundDescription: "Cancel within 3 days of your first plan payment for a full refund. How refunds and renewals work.",
+    refundDescription: "Cancel within 3 days of your first plan charge for a full refund. How refunds and renewals work.",
     deleteAccountTitle: "Deleting your Yallapp account",
     deleteAccountDescription: "How to delete your Yallapp account and its apps' data, what we delete, what we keep and for how long.",
     notFoundTitle: "Page not found",

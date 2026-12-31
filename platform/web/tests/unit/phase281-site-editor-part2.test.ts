@@ -123,16 +123,17 @@ describe("281 the header and footer as documents", () => {
 describe("281 the pages with the header and footer", () => {
   // Each page's HTML with nothing published, as it was before part 2 (the same mocks and day); the home page's are part 1's.
   // 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
+  // 320 The home and FAQ pages again on 30 December 2026: React's ids after the free trial's place under the plans, and the refund's 3 days counted from the first charge; the FAQ's then for how plans are paid, with PayPal not named while it's off.
   const BEFORE: Record<string, string> = {
-    "home-en": "7627a884998db9959238aa1db7157023720a823108e1692aa370b6cd78eeb4a4",
-    "home-ar": "fcd21b9e7a74b40e16b5ce207241fb97668b4b24208a23d0618d5c34c47559f0",
-    "home-tr": "fc63d79ca6d2e2968ab865f012be85f76a5e9214f2034fcc45a2be7cae177221",
+    "home-en": "deafb069d4f519bca97d69332c6b4b2b47ae4f2afc1c253cf7c876c2169fa25a",
+    "home-ar": "747f7d2bb5fbc8962b331165f183244aa213ccfc60c875ae2ab53fa50bf502d7",
+    "home-tr": "524a1f70912e12effbf233aaa0e7b96ce10d4a5a9e463e0d34a5dd5185f680bb",
     "features-en": "6b61917b041e1dc019cc065de53fb4321e18db0f07f4579401905b6c57e8aeef",
     "features-ar": "0258e4fdaa2bc7005c817c4bcca98f19898729d8b2ca240809423bde8624cc5a",
     "features-tr": "20c561089dbb9262169e51f638b6034f837a7fda66a0bf2e420ab3e892a6a968",
-    "faq-en": "b6b60ba02fb0c81ce429693c1c601dd370ddcd847c7039abc5a30935025449f4",
-    "faq-ar": "dcc6a95a7dc70d84feff8a7457bf6bd17f2a3082df7f697d114cb4c17594bc7e",
-    "faq-tr": "90ca57625fb640c555f2b79d45d4c06bd9ab5d76b20b737be48b0de08c6e3fe5",
+    "faq-en": "85c18aef0bdc198eeb88b5197df092867fcb070107b8617b5790b99a0b75a5fa",
+    "faq-ar": "bab8a28d188fdb73099312d2776a6593cac0200edb41e4d50a2559e3883df4f1",
+    "faq-tr": "9b29534330bf809951194f700ca7ee5602d043524e9810a4e4e7913fe54df277",
     // The root's "page not found": the short footer.
     notFound: "10da23af745179e95ef0ab451ce5c65a2941aa885f3db774db3c2540005c8a05",
   };

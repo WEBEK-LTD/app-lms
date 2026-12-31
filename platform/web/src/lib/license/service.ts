@@ -24,6 +24,7 @@ import { hashLicenseKey, isWellFormedLicenseKey, normalizeLicenseKey } from "./k
 import { normalizeSiteUrl } from "./site-url";
 import { licenseState } from "./status";
 import { licenseUsesSite, NOT_FOR_SITE_MESSAGE } from "./site";
+import { trialEnded, type TrialEnded } from "./trial-ended";
 import { pushSetupOf, type PushSetup } from "./push-setup";
 import { appLinkTargetOf, LINK_PATH, MAX_LINK_PATHS } from "../links/app";
 import { licenseAppLinks } from "../links/well-known";
@@ -97,6 +98,8 @@ export interface LicenseStatusBody {
   /** 136.41 How the app's pushes are sent: "yallapp" (the site relays them through `POST /push/send`) or "own" (the site's own Firebase, the default). */
   push: PushSetup;
   expires_at: string | null;
+  /** 320 What ended is the app's free trial, never paid for: the plugin passes it on in its 503; null for any other status. */
+  trial: TrialEnded | null;
   checked_at: string;
   message: string | null;
 }
@@ -331,6 +334,7 @@ function statusBody(
   license: License | null,
   now: Date,
   message: string | null,
+  trial: TrialEnded | null = null,
 ): LicenseStatusBody {
   const plan = license ? plans[currentPlanId(license, now)] : null;
   return {
@@ -358,9 +362,15 @@ function statusBody(
     store_checkout: state === "active" && facts.app ? storeCheckoutStatus(facts.app) : null,
     push: pushSetupOf(facts.app),
     expires_at: license ? license.expiresAt.toISOString() : null,
+    trial,
     checked_at: now.toISOString(),
     message,
   };
+}
+
+/** 320 The free trial that ended with this license, never paid for; null for any other state. */
+async function trialOf(store: DataStore, { app }: AppFacts, state: LicenseState, license: License, now: Date): Promise<TrialEnded | null> {
+  return app && state === "expired" ? trialEnded(store, app, license, now, appUrl()) : null;
 }
 
 function inactiveMessage(state: LicenseState, license: License): string {
@@ -428,7 +438,7 @@ export async function activateLicense(store: DataStore, site: SiteInfo, now: Dat
   const facts = await appFactsOf(store, license);
   const state = licenseState(client, license, now);
   if (state !== "active") {
-    return { status: 200, body: statusBody(facts, plans, state, license, now, inactiveMessage(state, license)) };
+    return { status: 200, body: statusBody(facts, plans, state, license, now, inactiveMessage(state, license), await trialOf(store, facts, state, license, now)) };
   }
   if (!(await licenseUsesSite(store, license))) {
     return { status: 403, body: { code: "license_not_for_site", message: NOT_FOR_SITE_MESSAGE } };
@@ -478,7 +488,7 @@ export async function checkLicense(store: DataStore, site: SiteInfo, now: Date, 
   const facts = await appFactsOf(store, license);
   const state = licenseState(client, license, now);
   if (state !== "active") {
-    return { status: 200, body: statusBody(facts, plans, state, license, now, inactiveMessage(state, license)) };
+    return { status: 200, body: statusBody(facts, plans, state, license, now, inactiveMessage(state, license), await trialOf(store, facts, state, license, now)) };
   }
   if (!(await licenseUsesSite(store, license))) {
     return { status: 200, body: statusBody(facts, plans, "invalid", license, now, NOT_FOR_SITE_MESSAGE) };

@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderException;
 
-import 'models/config_models.dart' show OwnerContact;
+import 'models/config_models.dart' show OwnerContact, TrialEnded;
 import 'models/json.dart';
 import '../l10n/l10n.dart';
 
@@ -14,6 +14,7 @@ class ApiException implements Exception {
     this.retryAfterSeconds,
     this.details,
     this.contact,
+    this.trial,
   });
 
   /// Builds an exception from a Dio failure, reading the contract's `Error`
@@ -75,6 +76,7 @@ class ApiException implements Exception {
           contact: json['contact'] is Map
               ? OwnerContact.fromJson(asJson(json['contact']))
               : null,
+          trial: TrialEnded.fromJson(json['trial']),
         );
       }
     }
@@ -121,6 +123,9 @@ class ApiException implements Exception {
   /// How to reach the app's owner, with `license_inactive`,
   /// `account_suspended` and `app_user_limit`.
   final OwnerContact? contact;
+
+  /// 320 With `license_inactive`: the app's free trial is over, never paid.
+  final TrialEnded? trial;
 
   bool get isUnauthorized => statusCode == 401;
   bool get isOffline => code == networkError || code == timeout;

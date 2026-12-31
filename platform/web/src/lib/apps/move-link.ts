@@ -5,8 +5,8 @@ import { appUrl, signingSecret } from "../env";
 /**
  * 132.113 The signed link of a move's page (the email's "Review and
  * approve"), checked again on every approve or decline; and where the owner
- * goes back to after signing in (only a move's page, through a short cookie
- * the sign-in reads: never anywhere else).
+ * goes back to after signing in (only the pages below, through a short
+ * cookie the sign-in reads: never anywhere else).
  */
 
 export const NEXT_COOKIE = "yallapp_next";
@@ -23,9 +23,12 @@ const YALLA_PAGE = /^\/dashboard\/yalla(?:\?buy=(?:yalla_lms|yalla_theme|yalla_e
 /** 251 The connect page of Yalla LMS or Yalla Exams (lib/yalla/connect.ts), with its site, page to go back to and state. */
 const YALLA_CONNECT_PAGE = /^\/connect\/yalla-(?:lms|exams)\?site=[\w%.*~+-]{1,600}&return=[\w%.*~+-]{1,1200}&state=[\w-]{8,64}$/;
 
-/** A move's page (or 231 the community's link page, 238 the Yalla page) to go back to after signing in, or null. */
+/** 320.9 A page of one app (app/dashboard/open/[appId]), from the app itself or an email. */
+const APP_PAGE = /^\/dashboard\/open\/[0-9a-f-]{36}\?to=[a-z-]{1,20}$/;
+
+/** A move's page (or 231 the community's link page, 238 the Yalla page, 320.9 an app's page) to go back to after signing in, or null. */
 export function safeNext(value: string | null | undefined): string | null {
-  return value && (MOVE_PAGE.test(value) || COMMUNITY_LINK_PAGE.test(value) || COMMUNITY_SIGNIN_PAGE.test(value) || YALLA_PAGE.test(value) || YALLA_CONNECT_PAGE.test(value)) ? value : null;
+  return value && (MOVE_PAGE.test(value) || APP_PAGE.test(value) || COMMUNITY_LINK_PAGE.test(value) || COMMUNITY_SIGNIN_PAGE.test(value) || YALLA_PAGE.test(value) || YALLA_CONNECT_PAGE.test(value)) ? value : null;
 }
 
 /** The link's signature for the request's page: valid, expired or invalid. */

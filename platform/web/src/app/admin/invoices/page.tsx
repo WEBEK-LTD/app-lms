@@ -63,9 +63,10 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
   const now = new Date();
   const plans = await getPlans(store);
   const [all, count, deletedCount] = await Promise.all([
-    store.listPlanPayments({ status: "paid", limit: 500 }),
-    store.countPlanPayments({ status: "paid" }),
-    store.countPlanPayments({ status: "paid", deleted: true }),
+    // 320 A free trial paid nothing: it has no invoice.
+    store.listPlanPayments({ status: "paid", trial: false, limit: 500 }),
+    store.countPlanPayments({ status: "paid", trial: false }),
+    store.countPlanPayments({ status: "paid", trial: false, deleted: true }),
   ]);
   const deletedNow = typeof query.deleted === "string" && /^\d{1,9}$/.test(query.deleted) ? Number(query.deleted) : null;
   const invoices = all.filter((p) => shows(p, filter));

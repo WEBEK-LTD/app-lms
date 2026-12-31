@@ -54,6 +54,10 @@ export default async function SalesAnalyticsPage({ searchParams }: PageProps<"/a
         <Tile label="New plans" value={count(r.counts.newPlans)} icon="add_shopping_cart" now={r.counts.newPlans} before={r.before.newPlans} period={period} hint="An app's first paid plan" />
         <Tile label="Renewals" value={count(r.counts.renewals)} icon="refresh" now={r.counts.renewals} before={r.before.renewals} period={period} hint={`${count(r.counts.autoRenewals)} on their own`} />
         <Tile label="Plan changes" value={count(r.counts.changes)} icon="compare_arrows" now={r.counts.changes} before={r.before.changes} period={period} hint="Paid for another plan than before" />
+        {/* 320 The free trial an account's first plan starts with: no money yet. */}
+        {r.trials.now.started || r.trials.before.started || r.trials.running ? (
+          <Tile label="Free trials started" value={count(r.trials.now.started)} icon="event_available" now={r.trials.now.started} before={r.trials.before.started} period={period} hint={`${count(r.trials.now.charged)} charged since, ${count(r.trials.now.stopped)} stopped before. On one now: ${count(r.trials.running)}`} />
+        ) : null}
         <Tile label="Checkouts paid" value={shareText(c.now.rate)} icon="shopping_cart" hint={`${count(c.now.paid)} of ${count(c.now.started)} started. Before: ${shareText(c.before.rate)}`} />
       </Tiles>
 
@@ -195,7 +199,7 @@ export default async function SalesAnalyticsPage({ searchParams }: PageProps<"/a
           ) : (
             <EmptyRow icon="refresh">No plan that was paid for is running now.</EmptyRow>
           )}
-          <Note>{`Running and not in it: ${count(r.notMonthly.lifetime)} for life, ${count(r.notMonthly.given)} never paid for (given by our team, or paid in full by a coupon).`}</Note>
+          <Note>{`Running and not in it: ${count(r.notMonthly.lifetime)} for life, ${count(r.notMonthly.given)} never paid for (given by our team, or paid in full by a coupon)${r.trials.running ? `, ${count(r.trials.running)} on the free trial` : ""}.`}</Note>
         </Panel>
 
         <Panel id="subscriptions" title="Subscriptions, now" text="Plans and add-ons Stripe or PayPal charges again on their own. When one was stopped isn't kept, so stopped ones are counted since the start.">

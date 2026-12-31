@@ -763,6 +763,14 @@
   font-size: 13px;
   color: var(--color-muted);
 }
+/* 320 The free trial, then the price it becomes. */
+.pr-plan-trial {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--color-ink-2);
+}
 .pr-save {
   font-size: 12px;
   font-weight: 700;
@@ -888,7 +896,12 @@ details[open] > summary .pr-chev {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 46px;
+  /* 320 One line as a rule; a long plan name in a narrow card takes two. */
+  min-height: 46px;
+  padding: 6px 12px;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
   border-radius: 12px;
   font-size: 15px;
   font-weight: 700;
@@ -916,6 +929,11 @@ details[open] > summary .pr-chev {
 }
 .pr-notes p + p {
   margin-top: 6px;
+}
+.pr-trial-note {
+  max-width: 860px;
+  font-size: 15px;
+  line-height: 1.6;
 }
 .pr-studio-apart {
   display: flex;
@@ -970,6 +988,10 @@ details[open] > summary .pr-chev {
 .pr-night-band .pr-stores-line,
 .pr-night-band .pr-notes {
   color: #9a96a6;
+}
+.pr-night-band .pr-plan-trial,
+.pr-night-band .pr-trial-note {
+  color: #ddd8e8;
 }
 .pr-night-band .pr-lnk-u,
 .pr-night-band .pr-lnk-u:hover {

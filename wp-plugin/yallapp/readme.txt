@@ -163,6 +163,7 @@ under the Apache License 2.0, included as inline SVG.
 == Changelog ==
 
 = 0.4.64 =
+* When the free trial of an app you installed from its Android file ends without a plan, the app says so and opens the page where you choose one, then works again once it's paid. For any other plan that ends, the app shows that it is paused, as before.
 * For a flower shop designed in Yallapp Studio: the new looks Ruban, Majorelle, Herbier and Atelier, with the sentence that asks who the flowers are for, the card that writes itself, bouquets on a stage and the flower to turn.
 
 = 0.4.63 =

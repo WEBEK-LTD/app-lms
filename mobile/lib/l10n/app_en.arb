@@ -321,6 +321,22 @@
       }
     }
   },
+  "trialEndedTitle": "The free trial has ended",
+  "@trialEndedTitle": {
+    "description": "320 In an Android app installed from its file, once its owner's free trial of Yallapp is over: the app stops until they choose a plan."
+  },
+  "trialEndedMessage": "{name} works again as soon as its owner chooses a plan and pays for it.",
+  "@trialEndedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trialEndedChoose": "Choose a plan",
+  "@trialEndedChoose": {
+    "description": "Opens the page where the app's owner chooses a plan, in the phone's browser."
+  },
   "contactOwner": "Contact {name}",
   "@contactOwner": {
     "placeholders": {

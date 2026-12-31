@@ -66,8 +66,9 @@ describe("299.18 a Studio plan's line: the kinds of app it is for", () => {
 describe("299.18 the money questions on the pricing page", () => {
   it("are the FAQ's own answers in every language: how to pay, what happens at the end, how to cancel", () => {
     for (const lang of LANGS) {
-      expect(faqAnswer(lang, "How do I pay?"), lang).toMatch(/Stripe[\s\S]*PayPal/);
-      expect(faqAnswer(lang, "What happens when my plan ends?"), lang).toContain("PayPal");
+      // 320 PayPal's words come with it (tests/unit/site-paypal.test.ts).
+      expect(faqAnswer(lang, "How do I pay?"), lang).toContain("Stripe");
+      expect(faqAnswer(lang, "What happens when my plan ends?"), lang).not.toContain("PayPal");
       expect(faqAnswer(lang, "Can I cancel?"), lang).toContain("](/refund)");
     }
     expect(faqAnswer("en", "What happens when my plan ends?")).toContain("your app is paused");

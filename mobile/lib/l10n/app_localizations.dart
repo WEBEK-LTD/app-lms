@@ -828,6 +828,24 @@ abstract class AppLocalizations {
   /// **'The owner of {name} can bring it back. Contact them to find out more, or try again later.'**
   String appPausedMessage(String name);
 
+  /// 320 In an Android app installed from its file, once its owner's free trial of Yallapp is over: the app stops until they choose a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'The free trial has ended'**
+  String get trialEndedTitle;
+
+  /// No description provided for @trialEndedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} works again as soon as its owner chooses a plan and pays for it.'**
+  String trialEndedMessage(String name);
+
+  /// Opens the page where the app's owner chooses a plan, in the phone's browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a plan'**
+  String get trialEndedChoose;
+
   /// No description provided for @contactOwner.
   ///
   /// In en, this message translates to:

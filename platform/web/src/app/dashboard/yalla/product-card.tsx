@@ -29,7 +29,7 @@ export function ProductCard({
   ...data
 }: {
   shelf: ShelfProduct;
-  state: { tone: "success" | "neutral" | "warn"; words: string } | null;
+  state: { tone: "success" | "neutral" | "warn" | "info"; words: string } | null;
   release: PluginRelease | null;
   panel: ReactNode;
   action: ReactNode;

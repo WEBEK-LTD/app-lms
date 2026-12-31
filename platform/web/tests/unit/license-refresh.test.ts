@@ -234,6 +234,8 @@ describe("saves that change what the license status carries ask the site", () =>
       // 136.41 How pushes are sent (App setup › Publishing, "Yallapp sets up notifications"; savePublishingAction asks a WordPress site to check).
       "push",
       "expires_at",
+      // 320 A free trial that ended, never paid for: it goes as `expires_at` moves, with the plan paid or given.
+      "trial",
       "checked_at",
       "message",
     ]);

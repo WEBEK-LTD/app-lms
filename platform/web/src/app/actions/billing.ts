@@ -24,6 +24,7 @@ import { recordStaffChange } from "@/lib/admin/audit";
 import { licensePath } from "@/lib/studio/section";
 import { cancelScheduledPlan, currentPlanId, lifetimeLocked, NEXT_PLAN_PAID_ERROR, PLAN_CHANGED_ERROR, planPaymentRefusal } from "@/lib/billing/plan-change";
 import { scheduleDowngradeOf } from "@/lib/billing/subscriptions";
+import { licenseForCoupon, trialFor } from "@/lib/billing/trial";
 import { isPeriodKey, paymentMonthsOf } from "@/lib/billing/periods";
 import { isPlan, planFitsSection, planPayableFor, planPeriodOr, planPeriods, planPriceOf } from "@/lib/plans";
 
@@ -39,7 +40,7 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
   if (context.staff) return { message: TEAM_CANT_PAY };
   if (context.client.status === "suspended") return { message: "This account is suspended. Message us on WhatsApp." };
   const values: Record<string, string> = {};
-  for (const name of ["plan", "period", "city", "address", "coupon", "renewStorage", "showOnSite", "gateway"]) values[name] = String(formData.get(name) ?? "").trim();
+  for (const name of ["plan", "period", "city", "address", "coupon", "renewStorage", "showOnSite", "gateway", "trial"]) values[name] = String(formData.get(name) ?? "").trim();
   // The form names the app it was shown for: never pay for another app because the switcher changed in another tab.
   if (String(formData.get("appId") ?? "") !== (context.app?.id ?? "")) {
     return { message: "You switched to another app in the meantime. Reload the page and check which app you're paying for.", values };
@@ -88,7 +89,7 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
   // The price comes from the plan and the coupon here, never from the browser.
   let coupon: Extract<CouponCheck, { ok: true }> | undefined;
   if (values.coupon) {
-    const check = await findCoupon(store, { code: values.coupon, plan, months: paymentMonthsOf(period), charged: offer.charged, client: context.client, license: context.license, now });
+    const check = await findCoupon(store, { code: values.coupon, plan, months: paymentMonthsOf(period), charged: offer.charged, client: context.client, license: await licenseForCoupon(store, { id: context.app?.id ?? null, clientId: context.client.id }, context.license), now });
     if (!check.ok) return { errors: { coupon: check.error }, values };
     coupon = check;
   }
@@ -130,6 +131,13 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
     redirect(licensePath(context.app, `?payment=${outcome ? "paid" : "pending"}`));
   }
   if (coupon) offer = loweredOffer(offer, coupon.amountCents);
+  // 320 The account's first plan by Stripe: some days free, then this price. Not with storage packs, which are paid today.
+  const trialDays = storagePacks ? 0 : await trialFor(store, { client: context.client, period, provider: account.provider });
+  // The page offered free days the account had meanwhile (another tab, another app): drawn again with the price, never charged instead.
+  if (values.trial && !trialDays) {
+    revalidatePath("/dashboard", "layout");
+    return { message: "Your account already had its free trial, so this plan is paid now. Check the price, then press again.", values };
+  }
   let url: string;
   try {
     url = await startPlanPayment({
@@ -149,6 +157,7 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
       offer,
       storagePacks,
       showOnSite: values.showOnSite === "on",
+      trialDays,
     });
   } catch (e) {
     if (e instanceof PaymentError) return { message: `The payment couldn't start: ${explainPaymentError(account.provider, e, { whose: "yallapp" })}`, values };
@@ -200,6 +209,8 @@ export async function checkCouponAction(_: CouponState, formData: FormData): Pro
   const current = context.license ? currentPlanId(context.license, now) : null;
   const all = await getPlans(store);
   const plans = cardPlans(all, planProvider, view.egpPerUsd).filter((p) => planFitsSection(p.id, context.app?.section) && planPayableFor(p, current) && !planPaymentRefusal(context.license, p, all, now));
+  // 320 The app's trial isn't a payment.
+  const license = await licenseForCoupon(store, { id: context.app?.id ?? null, clientId: context.client.id }, context.license);
   const prices: NonNullable<CouponState["prices"]> = {};
   let firstError: string | undefined;
   // 133 Each period of each plan.
@@ -207,7 +218,7 @@ export async function checkCouponAction(_: CouponState, formData: FormData): Pro
     for (const { key, price } of planPeriods(plan)) {
       const offer = offerFor(price, view.display, planProvider, view.egpPerUsd);
       if (!offer) continue;
-      const check = await findCoupon(store, { code, plan, months: paymentMonthsOf(key), charged: offer.charged, client: context.client, license: context.license, now });
+      const check = await findCoupon(store, { code, plan, months: paymentMonthsOf(key), charged: offer.charged, client: context.client, license, now });
       if (!check.ok) {
         firstError ??= check.error;
         continue;

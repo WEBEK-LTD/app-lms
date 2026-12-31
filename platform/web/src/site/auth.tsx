@@ -18,6 +18,7 @@ import { brandHead } from "@/lib/agencies/head";
 import { agencyAddressDomain } from "@/lib/env";
 import { trustedForwardedHost } from "@/lib/forwarded-host";
 import { NO_INDEX } from "@/lib/seo";
+import { siteTrial, trialText } from "@/lib/site-trial";
 import { languageAlternates, localePath } from "@/i18n/paths";
 import { messagesFor, type Lang } from "@/i18n";
 
@@ -76,10 +77,12 @@ export async function SignUpPage({ lang }: { lang: Lang }) {
   const user = await getCurrentUser();
   if (user) redirect(await homeFor(user));
   const m = messagesFor(lang).auth;
+  const trial = await siteTrial();
   const steps = [
     { title: m.next1Title, text: m.next1Text },
     { title: m.next2Title, text: m.next2Text },
-    { title: m.next3Title, text: m.next3Text },
+    // 320 The step with the payment says the free trial, while there is one.
+    { title: m.next3Title, text: trial ? `${m.next3Text} ${trialText(lang, trial, "signUp")}` : m.next3Text },
   ];
   return (
     // 292.11 With the small footer too: who runs Yallapp, where the account is made. An agency's address never serves this page (host-pages.ts).

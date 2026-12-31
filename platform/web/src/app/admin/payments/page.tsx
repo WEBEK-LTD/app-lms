@@ -203,7 +203,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/admin/p
                         </>
                       )}
                       {/* 71 The receipt the client got, as a PDF. */}
-                      {p.status === "paid" && !deletedView ? (
+                      {p.status === "paid" && !p.trialDays && !deletedView ? (
                         <a href={`/admin/payments/${p.id}/pdf`} download className="mt-1 flex items-center gap-1 font-semibold">
                           <Icon name="download" size={16} />
                           Receipt PDF

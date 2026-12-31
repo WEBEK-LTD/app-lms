@@ -46,6 +46,23 @@ class GatekeeperTest extends TestCase {
 		$this->assertFalse( Gatekeeper::open_while_paused( 'GET', '/yallapp/v1/courses' ) );
 	}
 
+	/** 320 The free trial that ended goes with the paused answer, and with no other. */
+	public function test_a_free_trial_that_ended_says_so() {
+		$contact = array( 'name' => 'Rose Shop', 'whatsapp' => null, 'email' => null );
+		$trial   = array( 'ended_at' => '2027-01-06T10:00:00+00:00', 'plan_url' => 'https://platform.example/dashboard/open/app-1?to=license' );
+		$paused  = Gatekeeper::paused( 'expired', $contact, $trial );
+		$this->assertSame( 'license_inactive', $paused['code'] );
+		$this->assertSame( 'Rose Shop is paused right now. Please contact Rose Shop to bring it back.', $paused['message'] );
+		$this->assertSame( array( 'contact' => $contact, 'trial' => $trial ), Gatekeeper::extras( $paused ) );
+
+		$this->assertSame( array( 'contact' => $contact ), Gatekeeper::extras( Gatekeeper::paused( 'expired', $contact ) ) );
+		// A status kept from before, in another state now.
+		foreach ( array( 'suspended', 'invalid', 'none', 'unreachable' ) as $state ) {
+			$this->assertArrayNotHasKey( 'trial', Gatekeeper::paused( $state, $contact, $trial ) );
+		}
+		$this->assertSame( array(), Gatekeeper::extras( array( 'code' => 'maintenance', 'message' => 'm' ) ) );
+	}
+
 	public function test_a_suspended_account_has_its_own_code() {
 		$paused = Gatekeeper::paused( 'suspended', array( 'name' => 'Ada Academy', 'whatsapp' => null, 'email' => 'help@ada.test' ) );
 		$this->assertSame( 'account_suspended', $paused['code'] );

@@ -12,6 +12,7 @@ import { KitInspectorBody, KitInspectorHead } from "@/components/studio-page/par
 import { appLabel } from "@/lib/app/label";
 import { hasStoreKeys } from "@/lib/app/setup";
 import { requireClient } from "@/lib/auth/session";
+import { trialHolds } from "@/lib/billing/trial";
 import { getStore } from "@/lib/data";
 import { appPlan } from "@/lib/entitlements";
 import { hasFeature } from "@/lib/plans";
@@ -35,6 +36,7 @@ import {
   trackOf,
 } from "@/lib/publishing/steps";
 import { kindOf, suggestedCategories, wordsOf } from "@/lib/app/kinds";
+import { licensePath } from "@/lib/studio/section";
 import { reviewNotesFor, suggestedReviewNotes } from "@/lib/publishing/review-notes";
 import { ChecklistForm, ListingForm } from "./forms";
 import { PlayAuto } from "./play-auto";
@@ -127,6 +129,7 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
   const name = appLabel(app) === "Untitled app" ? k("Untitled app") : appLabel(app);
   const query = await searchParams;
   const store = await getStore();
+  const held = paid && (await trialHolds(store, app));
   const request = await store.getPublishingRequest(app.id);
   // 255 An app the team builds from a custom app says so; nothing else changes for the client.
   const customApp = await customAppOf(store, app);
@@ -169,7 +172,14 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
     </>
   );
 
-  const needsPlan = paid ? null : (
+  // 320 During the plan's free trial everything is prepared here, and nothing goes out.
+  const needsPlan = held ? (
+    <div data-trial-hold="publishing">
+      <KitCallout icon="lock" role="status">
+        {richText(t("trial.publishing"), { plan: (chunk) => <Link href={licensePath(app, "#subscription")}>{chunk}</Link> })}
+      </KitCallout>
+    </div>
+  ) : paid ? null : (
     <KitCallout tone="warn" icon="lock" role="status">
       {richText(t("publishing.needsPlan"), { plan: (chunk) => <Link href="/dashboard/license#change-plan">{chunk}</Link> })}
     </KitCallout>
@@ -235,6 +245,7 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
             {t("builds.title")}
           </Link>,
         )}
+        {held ? needsPlan : null}
         {query.chosen === "self" ? (
           <KitCallout tone="success" icon="check_circle" role="status">
             {t("publishing.savedSelf", { app: name })}
@@ -375,7 +386,7 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
           {t("publishing.editTexts")}
         </Link>,
       )}
-      {query.chosen === "managed" && paid ? (
+      {query.chosen === "managed" && paid && !held ? (
         <KitCallout tone="success" icon="check_circle" role="status">
           {t("publishing.thanks")}
         </KitCallout>

@@ -94,6 +94,11 @@ export type EmailTemplateKey =
   // 291 A yearly (or longer) renewal by Stripe or PayPal, 7 days before it is charged
   | "renewal_soon"
   | "subscription_cancelled"
+  // 320 A plan's free trial, and two days before its first charge
+  | "trial_started"
+  | "trial_ending"
+  // 320.8 Its first charge was declined: the app stopped
+  | "trial_unpaid"
   // 133 Add-ons
   | "addon_added"
   | "addon_ends_soon"
@@ -1001,6 +1006,67 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     body:
       "Hello {{name}},\n\n{{item}} of {{app_name}} won't renew again: nothing more is charged for it through {{provider}}.\n\n{{until_line}}" +
       "If you change your mind: {{plan_url}}" +
+      SIGNATURE,
+  },
+  // 320 A plan's free trial
+  {
+    key: "trial_started",
+    name: "Free trial started",
+    description: "To a client when their first plan starts with its free trial: until when it's free, what Stripe charges then and where it's cancelled.",
+    placeholders: [
+      NAME,
+      APP_NAME,
+      { name: "plan", description: "The plan's name", sample: "Pro" },
+      { name: "end_date", description: "The day the trial ends and the card is charged", sample: "6 Jan 2027" },
+      { name: "amount", description: "What is charged then, with its currency", sample: "$290" },
+      { name: "period", description: "How long that pays for", sample: "1 year" },
+      { name: "plan_url", description: "The app's Plan page, where the trial is cancelled or the plan started now", sample: "https://yallapp.com.tr/dashboard/license" },
+      { name: "hold_line", description: "What opens with the first payment only, and a blank line; empty when our team lets trials publish", sample: "Publishing to the stores opens with the first payment.\n\n" },
+      { name: "key_line", description: "The license key for an app on WordPress, and a blank line; empty for others", sample: "License key: YLP-0000-0000-0000\n\n" },
+      { name: "dashboard_url", description: "The client dashboard's address", sample: "https://yallapp.com.tr/dashboard" },
+    ],
+    subject: "{{app_name}}: your free trial has started",
+    body:
+      "Hello {{name}},\n\nThe {{plan}} plan of {{app_name}} is on, free until {{end_date}}. Nothing was charged today.\n\n" +
+      "On {{end_date}}, {{amount}} for {{period}} will be charged through Stripe and the plan goes on. To pay nothing, cancel before that day: {{plan_url}}\n\nWhen the free trial is over, the app stops until the plan is paid.\n\n" +
+      "{{hold_line}}{{key_line}}Set up your app and build it in your dashboard: {{dashboard_url}}" +
+      SIGNATURE,
+  },
+  {
+    key: "trial_ending",
+    name: "Free trial ends in 2 days",
+    description: "To a client 2 days before their free trial ends and Stripe charges the plan (once; never for a trial they cancelled).",
+    placeholders: [
+      NAME,
+      APP_NAME,
+      { name: "plan", description: "The plan's name", sample: "Pro" },
+      { name: "end_date", description: "The day the trial ends and the card is charged", sample: "6 Jan 2027" },
+      { name: "amount", description: "What is charged then, with its currency", sample: "$290" },
+      { name: "period", description: "How long that pays for", sample: "1 year" },
+      { name: "plan_url", description: "The app's Plan page, where the trial is cancelled or the card changed", sample: "https://yallapp.com.tr/dashboard/license" },
+    ],
+    subject: "{{app_name}}: your free trial ends on {{end_date}}",
+    body:
+      "Hello {{name}},\n\nThe free trial of the {{plan}} plan of {{app_name}} ends on {{end_date}}. {{amount}} for {{period}} will be charged through Stripe that day and the plan goes on. There's nothing to do to keep it.\n\n" +
+      "To cancel and pay nothing, or to change the card, before that day: {{plan_url}}\n\nWhen the free trial is over, the app stops until the plan is paid." +
+      SIGNATURE,
+  },
+  {
+    key: "trial_unpaid",
+    name: "Free trial over, card declined",
+    description: "To a client when their free trial is over and Stripe couldn't take the plan's first payment (once per failed payment): the app has stopped, and the link pays it now.",
+    placeholders: [
+      NAME,
+      APP_NAME,
+      { name: "item", description: "What is paid for", sample: "The Pro plan" },
+      { name: "amount", description: "What is charged, with its currency", sample: "$290" },
+      { name: "pay_url", description: "Where to pay it: Stripe's page for the invoice, or the app's Plan page", sample: "https://invoice.stripe.com/i/acct_1/test_0f8e" },
+      { name: "plan_url", description: "The app's Plan page, where the card or the plan is changed", sample: "https://yallapp.com.tr/dashboard/license" },
+    ],
+    subject: "{{app_name}} has stopped: the payment didn't go through",
+    body:
+      "Hello {{name}},\n\nThe free trial of {{app_name}} is over, and we couldn't take the payment of {{amount}} for {{item}}. Your card may have expired or been declined. The app has stopped until the plan is paid.\n\n" +
+      "Pay it now, with this card or another, and the app is back at once:\n{{pay_url}}\n\nWe'll also try the card again over the next few days. Your plan: {{plan_url}}" +
       SIGNATURE,
   },
   // 133 Add-ons

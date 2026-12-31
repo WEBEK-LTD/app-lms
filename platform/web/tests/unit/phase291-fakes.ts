@@ -21,6 +21,9 @@ import { days, KEY, NOW } from "./helpers";
  * count of cycles also goes up for one it gave up charging. 298 Stripe takes a
  * coupon off the first invoice only, and starts a renewal again that was to
  * stop at the period's end; PayPal's plan has a first cycle of its own price.
+ * 320 A free trial's session is complete with nothing to pay and an invoice of
+ * 0; its subscription is "trialing" until its first charge, or until it's
+ * asked to end the trial now, which a declined card leaves as it was (402).
  */
 
 export const STRIPE: Extract<PaymentAccount, { provider: "stripe" }> = { provider: "stripe", keys: { secretKey: "sk_test_yallapp", sandbox: true } };
@@ -44,6 +47,10 @@ export interface FakeSubscription {
   cancel_at_period_end: boolean;
   current_period_end: number;
   reference: string;
+  /** 320 Its price each period, in cents. */
+  price?: number;
+  /** 320.8 The last invoice made for it. */
+  latest_invoice?: string;
 }
 
 export interface FakeInvoice {
@@ -77,6 +84,10 @@ export function fakeStripeBilling() {
     down: false,
     /** 298 A restricted key without "Coupons: Write": Stripe answers 403. */
     noCoupons: false,
+    /** 320 The card is declined when a trial is asked to end now. */
+    declines: false,
+    /** 320 When it's now at Stripe: a trial starts, or is ended. */
+    now: NOW,
   };
   const customerOf = (id: string) => `cus_${id.split("_")[1]}`;
   const subscriptionJson = (id: string, s: FakeSubscription) => ({
@@ -85,7 +96,8 @@ export function fakeStripeBilling() {
     cancel_at_period_end: s.cancel_at_period_end,
     customer: customerOf(id),
     metadata: { reference: s.reference },
-    items: { data: [{ current_period_end: s.current_period_end }] },
+    items: { data: [{ current_period_end: s.current_period_end, price: { unit_amount: s.price ?? 2000, currency: "usd" } }] },
+    latest_invoice: s.latest_invoice ?? null,
   });
   const invoiceJson = (id: string, i: FakeInvoice) => {
     const of = i.subscription ?? "sub_1";
@@ -106,6 +118,13 @@ export function fakeStripeBilling() {
   };
   /** What a session charges now: its line, less its coupon. */
   const totalOf = (form: URLSearchParams) => Number(form.get("line_items[0][price_data][unit_amount]")) - Number(coupons.get(form.get("discounts[0][coupon]") ?? "")?.get("amount_off") ?? 0);
+  const trialDaysOf = (form: URLSearchParams) => Number(form.get("subscription_data[trial_period_days]") ?? 0);
+  /** 320 The end of a session's period, from a day. */
+  const periodAfter = (form: URLSearchParams, from: Date) => {
+    const end = new Date(from);
+    end.setUTCMonth(end.getUTCMonth() + Number(form.get("line_items[0][price_data][recurring][interval_count]")) * (form.get("line_items[0][price_data][recurring][interval]") === "year" ? 12 : 1));
+    return unix(end);
+  };
   const answer = (r: FakeRequest): FakeAnswer => {
     if (state.down) return { status: 500, json: { error: { message: "Stripe has a problem" } } };
     if (r.path.startsWith("/v1/coupons") && state.noCoupons) return { status: 403, json: { error: { type: "invalid_request_error", message: "The provided key 'rk_live_*********abcd' does not have the required permissions for this endpoint." } } };
@@ -125,8 +144,11 @@ export function fakeStripeBilling() {
       const n = sessions.size + 1;
       sessions.set(`cs_${n}`, { form, paid: false });
       const reference = form.get("subscription_data[metadata][reference]") ?? "";
-      if (n === 1) state.subscription.reference = reference;
-      else subscriptions.set(`sub_${n}`, { status: "active", cancel_at_period_end: false, current_period_end: PERIOD_END, reference });
+      const price = Number(form.get("line_items[0][price_data][unit_amount]"));
+      if (n === 1) Object.assign(state.subscription, { reference, price });
+      else subscriptions.set(`sub_${n}`, { status: "active", cancel_at_period_end: false, current_period_end: PERIOD_END, reference, price });
+      const trial = trialDaysOf(form);
+      if (trial) Object.assign(subscriptions.get(`sub_${n}`)!, { status: "trialing", current_period_end: unix(days(trial, state.now)) });
       return ok({ id: `cs_${n}`, url: `https://checkout.stripe.test/cs_${n}` });
     }
     const session = /^\/v1\/checkout\/sessions\/(cs_\d+)$/.exec(r.path);
@@ -137,8 +159,8 @@ export function fakeStripeBilling() {
       return ok({
         id: session[1],
         status: paid ? "complete" : "open",
-        payment_status: paid ? "paid" : "unpaid",
-        amount_total: totalOf(form),
+        payment_status: !paid ? "unpaid" : trialDaysOf(form) ? "no_payment_required" : "paid",
+        amount_total: trialDaysOf(form) ? 0 : totalOf(form),
         currency: form.get("line_items[0][price_data][currency]"),
         client_reference_id: form.get("client_reference_id"),
         ...(recurring ? { subscription: `sub_${n}`, invoice: n === "1" ? "in_first" : `in_first_${n}`, customer: `cus_${n}` } : { payment_intent: `pi_${n}` }),
@@ -151,6 +173,15 @@ export function fakeStripeBilling() {
       if (r.method === "GET") return ok(subscriptionJson(id, found));
       if (found.status === "canceled") return { status: 404, json: { error: { message: `No such subscription: '${id}'` } } };
       const atPeriodEnd = new URLSearchParams(r.body).get("cancel_at_period_end");
+      if (r.method === "POST" && new URLSearchParams(r.body).get("trial_end") === "now") {
+        if (state.declines) return { status: 402, json: { error: { type: "card_error", code: "card_declined", message: "Your card was declined." } } };
+        const n = id.split("_")[1]!;
+        const form = sessions.get(`cs_${n}`)!.form;
+        const end = periodAfter(form, state.now);
+        Object.assign(found, { status: "active", current_period_end: end });
+        state.invoices.set(`in_now_${n}`, { status: "paid", amount_paid: totalOf(form), billing_reason: "subscription_update", period_start: unix(state.now), period_end: end, subscription: id });
+        return ok({ ...subscriptionJson(id, found), latest_invoice: `in_now_${n}` });
+      }
       if (r.method === "DELETE") found.status = "canceled";
       else if (atPeriodEnd) found.cancel_at_period_end = atPeriodEnd === "true";
       return ok(subscriptionJson(id, found));
@@ -176,10 +207,15 @@ export function fakeStripeBilling() {
   };
   const asked = (which: (atPeriodEnd: string | null) => boolean) =>
     calls
-      .filter((c) => /^\/v1\/subscriptions\/sub_\d+$/.test(c.path) && c.method !== "GET" && which(new URLSearchParams(c.body).get("cancel_at_period_end")))
+      .filter((c) => /^\/v1\/subscriptions\/sub_\d+$/.test(c.path) && c.method !== "GET" && !c.body.includes("trial_end=") && which(new URLSearchParams(c.body).get("cancel_at_period_end")))
       .map((c) => `${c.method} ${c.path.split("/").at(-1)}`);
   /** The first period of a subscription, paid. */
-  const firstPaid = (n: string) => void state.invoices.set(n === "1" ? "in_first" : `in_first_${n}`, { status: "paid", amount_paid: sessions.has(`cs_${n}`) ? totalOf(sessions.get(`cs_${n}`)!.form) : 2000, billing_reason: "subscription_create", period_end: PERIOD_END, subscription: `sub_${n}` });
+  const firstPaid = (n: string) => {
+    const form = sessions.get(`cs_${n}`)?.form;
+    const trial = form ? trialDaysOf(form) : 0;
+    if (trial) return void state.invoices.set(n === "1" ? "in_first" : `in_first_${n}`, { status: "paid", amount_paid: 0, billing_reason: "subscription_create", period_start: unix(state.now), period_end: unix(days(trial, state.now)), subscription: `sub_${n}` });
+    return void state.invoices.set(n === "1" ? "in_first" : `in_first_${n}`, { status: "paid", amount_paid: sessions.has(`cs_${n}`) ? totalOf(sessions.get(`cs_${n}`)!.form) : 2000, billing_reason: "subscription_create", period_end: PERIOD_END, subscription: `sub_${n}` });
+  };
   return {
     calls,
     state,
@@ -199,10 +235,21 @@ export function fakeStripeBilling() {
       state.invoices.set(invoiceId, { status: "paid", amount_paid: 2000, billing_reason: "subscription_cycle", period_end: periodEnd, ...over });
       subscriptions.get(over.subscription ?? "sub_1")!.current_period_end = periodEnd;
     },
+    /** 320 A trial is over: Stripe charges its first period (or tries to), from that moment. */
+    chargeTrial(invoiceId = "in_charge", id = "sub_1", over: Partial<FakeInvoice> = {}) {
+      const found = subscriptions.get(id)!;
+      const form = sessions.get(`cs_${id.split("_")[1]}`)!.form;
+      const from = new Date(found.current_period_end * 1000);
+      const end = periodAfter(form, from);
+      Object.assign(found, { status: over.status === "open" ? "past_due" : "active", current_period_end: end, latest_invoice: invoiceId });
+      state.invoices.set(invoiceId, { status: "paid", amount_paid: over.status === "open" ? 0 : totalOf(form), billing_reason: "subscription_cycle", period_start: unix(from), period_end: end, subscription: id, ...over });
+    },
     /** The calls that asked Stripe to stop a subscription: at the period's end, or at once. */
     stops: () => asked((body) => body !== "false"),
     /** 298 The ones that asked it to renew again. */
     resumes: () => asked((body) => body === "false"),
+    /** 320 The ones that asked it to end a trial now. */
+    starts: () => calls.filter((c) => c.method === "POST" && c.body.includes("trial_end=now")).length,
   };
 }
 
@@ -331,7 +378,7 @@ export async function startPaying(
   buyer: Buyer,
   account: PaymentAccount,
   fetcher: typeof fetch,
-  input: { now?: Date; plan?: PlanInfo; period?: PeriodKey; appId?: string | null; offer?: typeof OFFER; coupon?: Parameters<typeof startPlanPayment>[0]["coupon"] } = {},
+  input: { now?: Date; plan?: PlanInfo; period?: PeriodKey; appId?: string | null; offer?: typeof OFFER; coupon?: Parameters<typeof startPlanPayment>[0]["coupon"]; trialDays?: number } = {},
 ): Promise<{ url: string; payment: PlanPayment }> {
   let token = "";
   const url = await startPlanPayment({
@@ -352,6 +399,7 @@ export async function startPaying(
     },
     offer: input.offer ?? OFFER,
     coupon: input.coupon,
+    ...(input.trialDays ? { trialDays: input.trialDays } : {}),
   });
   return { url, payment: (await buyer.store.getPlanPaymentByToken(sha256Hex(token)))! };
 }

@@ -51,6 +51,13 @@ info:
     the app's owner (`contact`) to delete their account. Everything comes back
     as it was once the plan is renewed.
 
+    An app whose free trial of Yallapp is over, and whose plan was never paid
+    for (roadmap 320), is paused the same way, and its 503 `license_inactive`
+    also carries `trial`: when it stopped, and the page where its owner
+    chooses a plan. An Android app installed from its file says so and opens
+    that page; one from a store, an iPhone and an older app show the paused
+    screen as for any plan that ended.
+
     A deleted app (roadmap 73): when the owner deletes the app in the Yallapp
     dashboard, the hosted API answers 404 `not_found` on every path at once
     (the app is gone for the app as for the dashboard), and a WordPress site
@@ -14588,7 +14595,9 @@ components:
         and `account_suspended` carry `contact`: the app shows that the app's
         owner can bring it back, with a way to reach them. Roadmap 68: a paused
         app answers this on every call except `POST /auth/refresh`, `POST
-        /auth/logout`, `DELETE /me` and `POST /license/refresh`.
+        /auth/logout`, `DELETE /me` and `POST /license/refresh`. Roadmap 320:
+        `license_inactive` also carries `trial` when what ended is the app's
+        free trial, never paid for.
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
@@ -14666,6 +14675,21 @@ components:
         contact:
           $ref: '#/components/schemas/OwnerContact'
           description: Sent with `license_inactive`, `account_suspended` and `app_user_limit`. How to reach the app's owner (the business behind the app), never Yallapp.
+        trial:
+          $ref: '#/components/schemas/TrialEnded'
+          description: Roadmap 320. Sent with `license_inactive` only, and only while the app is paused because its free trial of Yallapp is over and nothing was ever paid for it. Missing for every other plan that ended, a suspended account and an agency's client, and on older servers (the WordPress plugin before 0.4.64). An API of the client's own never sends it.
+
+    TrialEnded:
+      type: object
+      description: |
+        Roadmap 320. The app's free trial of Yallapp is over and nothing was
+        paid: it works again once its owner chooses a plan and pays. Only an
+        Android app installed from its file shows it (a trial gives no other,
+        and people who have an app from a store never read of plans).
+      required: [ended_at, plan_url]
+      properties:
+        ended_at: { type: string, format: date-time, description: When the app stopped. }
+        plan_url: { type: string, format: uri, description: 'The page where the app''s owner chooses its plan and pays, in the Yallapp dashboard (https). The app opens it in the phone''s browser.', example: 'https://yallapp.com.tr/dashboard/open/8f7c1a52-3f0e-4a55-9d3b-2f6f0a1c9b10?to=license' }
 
     OwnerContact:
       type: object

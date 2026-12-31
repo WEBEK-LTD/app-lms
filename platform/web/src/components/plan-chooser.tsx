@@ -82,6 +82,8 @@ export interface ChooserOffer {
   again: { on: string; ahead: boolean; price: ChooserMoney; withStorage: ChooserMoney | null } | null;
   /** 298 In the button's place: why this period isn't sold now. */
   wait: string | null;
+  /** 320 The account's free trial, when this period starts with it: its days, the day the price (a coupon's, when one is applied) is charged first, and 320.8 whether publishing is closed until then. */
+  trial: { days: number; ends: string; closed: boolean } | null;
 }
 
 /** 291.3 A way to pay the team turned on: its page is where the button leads. */
@@ -245,9 +247,11 @@ export function PlanChooser({
   // An answer that isn't one plan's ("our team doesn't pay in a client's name") shows on the card pressed too.
   const failed = state.message ?? state.errors?.plan ?? null;
   const failedPlan = (state.values?.plan as Plan | undefined) ?? pressed;
+  // 320 A plan of this period starts with free days: the button leads to where the card is entered, not to a payment.
+  const freeDays = way && period && !lifetime ? (Object.entries(way.offers).find(([key, offer]) => offer.trial && key.endsWith(`:${period}`))?.[1].trial ?? null) : null;
   const [title, text] = lifetime
     ? [t("license.lifetimeTitle"), t("license.lifetimeText")]
-    : [heading.title, heading.text ?? (way ? t("license.chooseText", { app: appName, provider: way.provider }) : t("license.chooseAskText", { app: appName }))];
+    : [heading.title, heading.text ?? (way ? `${t(freeDays ? "trial.chooseText" : "license.chooseText", { app: appName, provider: way.provider })}${freeDays?.closed ? ` ${t("trial.chooseHeld")}` : ""}` : t("license.chooseAskText", { app: appName }))];
 
   return (
     <section
@@ -389,7 +393,9 @@ export function PlanChooser({
           // 291.4 298 What follows this period, said before paying: the next charge and its day, or that nothing renews it (and that a subscription running now stops).
           const again = covered ? null : (offer?.again ?? null);
           const paidOnce = [t(free ? "license.couponCovers" : covered ? "license.couponPlanOnly" : "license.onceShort"), subscribed ? t("license.takesPlace") : ""].join(" ").trim();
-          const label = forLife ? plan.lifetimeLabel : plan.own && price && !same ? t("license.switchTo", { what: plan.own.period === price.key ? (way?.provider ?? "") : t(PERIOD_LABEL[price.key]) }) : plan.label;
+          // 320 The account's first plan starts with free days, unless a coupon takes the whole price.
+          const trial = covered || !again ? null : (offer?.trial ?? null);
+          const label = trial ? t("trial.button", { days: trial.days }) : forLife ? plan.lifetimeLabel : plan.own && price && !same ? t("license.switchTo", { what: plan.own.period === price.key ? (way?.provider ?? "") : t(PERIOD_LABEL[price.key]) }) : plan.label;
           return (
             <li
               key={plan.id}
@@ -496,6 +502,8 @@ export function PlanChooser({
                     <input type="hidden" name="address" value={address} />
                     <input type="hidden" name="showOnSite" value={showOnSite && !brand ? "on" : ""} />
                     <input type="hidden" name="renewStorage" value={offer.storage && storage ? "on" : ""} />
+                    {/* 320 What the page promised: the server says so when the account has no trial left. */}
+                    {trial ? <input type="hidden" name="trial" value={trial.days} /> : null}
                     {note ? (
                       <p className="m-0 text-[13px] leading-snug font-semibold text-ink-3" data-plan-note="">
                         {note}
@@ -508,6 +516,17 @@ export function PlanChooser({
                       </label>
                     ) : null}
                     {failed && failedPlan === plan.id ? <FormMessage message={failed} /> : null}
+                    {/* 320 The free days, what is charged after them, and until when it costs nothing to stop. */}
+                    {trial && again ? (
+                      <p className="m-0 text-[13px] leading-snug font-semibold text-balance text-ink-3" data-plan-trial="">
+                        <PerMonth
+                          message={t(lowered ? "trial.thenCoupon" : "trial.then", { days: trial.days, price: "{price}", full: "{full}", unit: price.unit, date: trial.ends })}
+                          money={lowered ? { usd: lowered.usd?.price ?? null, text: lowered.price } : again.price}
+                          full={again.price}
+                          about={about}
+                        />
+                      </p>
+                    ) : null}
                     <SubmitButton
                       variant={plan.quiet && !forLife ? "secondary" : "main"}
                       className="min-h-12 w-full px-3 py-2 text-[15px] leading-snug text-balance"
@@ -523,6 +542,7 @@ export function PlanChooser({
                       </span>
                     ) : null}
                     {/* 291.4 Whether it renews on its own, beside the button that starts it. */}
+                    {trial ? null : (
                     <span className="text-[12px] leading-snug text-balance text-muted" data-renews="">
                       {forLife ? (
                         t(free ? "license.couponCovers" : "license.noteLife")
@@ -536,6 +556,7 @@ export function PlanChooser({
                         paidOnce
                       )}
                     </span>
+                    )}
                   </form>
                 ) : (
                   <a href={supportUrl} className={`${btn.secondary} min-h-12 w-full px-3 py-2 text-[15px] leading-snug`}>
@@ -642,16 +663,13 @@ export function PlanChooser({
   );
 }
 
-/** "$83.25 a month", or 298 what is charged next, with the amount in the client's currency. */
-function PerMonth({ message, money, about }: { message: string; money: ChooserMoney; about: string }) {
-  const parts = message.split("{price}");
+/** "$83.25 a month", or 298 what is charged next, with the amount in the client's currency; 320 `full`: the price after a coupon's, where the message has `{full}`. */
+function PerMonth({ message, money, full = money, about }: { message: string; money: ChooserMoney; full?: ChooserMoney; about: string }) {
+  const parts = message.split(/(\{price\}|\{full\})/);
   return (
     <bdi>
       {parts.map((part, i) => (
-        <Fragment key={i}>
-          {i ? <Amount money={money} about={about} /> : null}
-          {part}
-        </Fragment>
+        <Fragment key={i}>{part === "{price}" ? <Amount money={money} about={about} /> : part === "{full}" ? <Amount money={full} about={about} /> : part}</Fragment>
       ))}
     </bdi>
   );
