@@ -3716,7 +3716,7 @@ export const yallaCodeSites = mysqlTable(
   (t) => [primaryKey({ columns: [t.codeId, t.product, t.siteUrl] })],
 );
 
-/** 251 Downloads from Dashboard › Downloads and codes (a signed link valid 5 minutes, for one account and one file). */
+/** 251 Downloads from Dashboard › Plugins & themes (a signed link valid 5 minutes, for one account and one file). */
 export const yallaDownloads = mysqlTable(
   "yalla_downloads",
   {

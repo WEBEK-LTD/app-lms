@@ -229,7 +229,7 @@ test("the member joins from the email, and sees only Orders", async ({ browser }
 
   const nav = member.getByRole("navigation", { name: "Dashboard" });
   await expect(nav.getByRole("link", { name: "Orders" })).toBeVisible();
-  for (const hidden of ["License & plugin", "Team", "Analytics", "Pages & look", "App setup", "Products", "Builds & downloads"]) {
+  for (const hidden of ["License & plan", "Team", "Analytics", "Pages & look", "App setup", "Products", "Builds & downloads"]) {
     await expect(nav.getByRole("link", { name: hidden, exact: true })).toHaveCount(0);
   }
   // Pages outside their role send them back to the overview, which says why.

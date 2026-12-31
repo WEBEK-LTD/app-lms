@@ -45,7 +45,7 @@ export const newYearEn = (by: ByChoices): NewYearText => ({
     },
     yalla: {
       title: "Yalla LMS, the Yalla theme and Yalla Exams",
-      text: "Included in Yallapp Studio {plan}, with their codes under Downloads and codes in your dashboard.",
+      text: "Included in Yallapp Studio {plan}, with their codes under Plugins & themes in your dashboard.",
       lms: "Yalla LMS, the WordPress plugin for your academy",
       theme: "The Yalla theme, with Yalla Editor",
       exams: "Yalla Exams",
@@ -181,7 +181,7 @@ export const newYearEn = (by: ByChoices): NewYearText => ({
         q: by("Can I use a code more than once?", "Can I use the code more than once?"),
         a: by("No. Each account can use one of the two codes, once. A yearly plan renews at the usual price.", "No, once per account. A yearly plan renews at the usual price.", "No, once per account."),
       },
-      { q: "Are Yalla LMS, the Yalla theme and Yalla Exams included?", a: "Yes, as Yallapp Studio {plan} includes them. Their codes and downloads are under Downloads and codes in your dashboard." },
+      { q: "Are Yalla LMS, the Yalla theme and Yalla Exams included?", a: "Yes, as Yallapp Studio {plan} includes them. Their codes and downloads are under Plugins & themes in your dashboard." },
     ],
   },
   final: {

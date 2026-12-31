@@ -103,7 +103,7 @@ export interface RevealState {
  * for the account's owner only (not a team member, not our team), through a
  * server action (CSRF-checked by origin).
  */
-export async function revealYallaCodeAction(license?: string): Promise<RevealState> {
+export async function revealYallaCodeAction(license?: string, as?: "key"): Promise<RevealState> {
   const context = await clientFor("billing");
   if (!context) return { error: "Sign in again." };
   if (context.staff || context.member) return { error: "Only the account's owner can see the code." };
@@ -113,11 +113,14 @@ export async function revealYallaCodeAction(license?: string): Promise<RevealSta
     // An app's code: its licence key by another name, read from the licence (nothing is written).
     const found = context.licenses.find((l) => l.id === license);
     if (!found) return { error: "There's no code yet." };
+    const key = revealLicenseKey(found, encryptionKey());
+    // 321 `as` "key": the licence key itself, for the plugin that connects the website.
+    if (as === "key") return { code: key };
     // 320 An app's code opens what its plan includes: not during the plan's free trial.
     const now = new Date();
     const { included, held } = await licenseProducts(store, context.client, found, await effectivePlans(store), now);
     if (held.length && !Object.keys(included).length && !Object.keys((await accountYalla(store, context.client, now)).owned).length) return { error: HELD };
-    return { code: yallaLmsCode(revealLicenseKey(found, encryptionKey())) };
+    return { code: yallaLmsCode(key) };
   }
   const code = await store.getYallaCodeOfClient(context.client.id);
   if (!code || code.status === "revoked") return { error: "There's no code yet." };

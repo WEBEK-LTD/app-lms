@@ -10,9 +10,11 @@ import { kit } from "@/components/studio-page/classes";
  * 238 The account's code, masked until its owner asks to see it (a server
  * action that answers the owner only), then copied with one tap. The code
  * is never in the page's HTML. 251 An app's code too (`license`: its
- * licence's id), read from the licence.
+ * licence's id), read from the licence. 321 On a product's card (`product`):
+ * smaller, and for the plugin that connects the website the licence key
+ * itself (`as`).
  */
-export function YallaCodeReveal({ masked, canReveal, license }: { masked: string; canReveal: boolean; license?: string }) {
+export function YallaCodeReveal({ masked, canReveal, license, as, product }: { masked: string; canReveal: boolean; license?: string; as?: "key"; product?: string }) {
   const t = useDashT();
   const [code, setCode] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -20,7 +22,7 @@ export function YallaCodeReveal({ masked, canReveal, license }: { masked: string
   const [pending, start] = useTransition();
   const show = () =>
     start(async () => {
-      const answer = await revealYallaCodeAction(license);
+      const answer = await revealYallaCodeAction(license, as);
       setCode(answer.code ?? null);
       setError(answer.error ?? null);
     });
@@ -36,13 +38,17 @@ export function YallaCodeReveal({ masked, canReveal, license }: { masked: string
   };
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center gap-2">
-        <code {...(license ? { "data-yalla-app-code": license } : { "data-yalla-code": "" })} dir="ltr" className="rounded-lg bg-(--sp-soft) px-3 py-2 font-mono text-[15px] font-semibold tracking-[0.5px] text-(--sp-ink)">
+      <div className={`flex flex-wrap items-center gap-2 ${product ? "justify-between" : ""}`}>
+        <code
+          {...(product ? { "data-product-code": product } : license ? { "data-yalla-app-code": license } : { "data-yalla-code": "" })}
+          dir="ltr"
+          className={product ? "font-mono text-[13px] font-semibold text-(--sp-ink)" : "rounded-lg bg-(--sp-soft) px-3 py-2 font-mono text-[15px] font-semibold tracking-[0.5px] text-(--sp-ink)"}
+        >
           {code ?? masked}
         </code>
         {canReveal ? (
           code ? (
-            <>
+            <span className="flex flex-wrap gap-2">
               <button type="button" onClick={copy} className={kit.row}>
                 <Icon name="content_copy" size={16} />
                 {copied ? t("yalla.copied") : t("yalla.copy")}
@@ -51,7 +57,7 @@ export function YallaCodeReveal({ masked, canReveal, license }: { masked: string
                 <Icon name="visibility_off" size={16} />
                 {t("yalla.hide")}
               </button>
-            </>
+            </span>
           ) : (
             <button type="button" onClick={show} disabled={pending} className={kit.row}>
               <Icon name="visibility" size={16} />

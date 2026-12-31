@@ -13,7 +13,7 @@ import type { App, Build, Coupon, User } from "@/lib/data/types";
 import { appState } from "@/lib/license/status";
 import type { OwnerContext } from "@/lib/owner/http";
 import type { Plan } from "@/lib/plans";
-import { clearPlatformSettingsCache } from "@/lib/settings/platform";
+import { clearPlatformSettingsCache, platformSetting } from "@/lib/settings/platform";
 import { OWNER_ACCESS } from "@/lib/team/permissions";
 import { getDashT } from "@/i18n/dashboard";
 import { days, KEY, licenseOf, NOW } from "./helpers";
@@ -78,6 +78,7 @@ vi.mock("react", async (importOriginal) => ({
 const { payPlanAction, checkCouponAction } = await import("@/app/actions/billing");
 const { resumeRenewingAction, startPlanNowAction, stopRenewingAction } = await import("@/app/actions/subscriptions");
 const { default: LicensePage } = await import("@/app/dashboard/license/page");
+const { default: YallaPage } = await import("@/app/dashboard/yalla/page");
 const { default: PendingPage } = await import("@/app/pending/page");
 const { default: InvoicesPage } = await import("@/app/dashboard/invoices/page");
 const { GET: buildFile } = await import("@/app/api/dashboard/builds/[id]/files/[kind]/route");
@@ -435,5 +436,25 @@ describe("320 the Business app's plan page", () => {
     expect(after.trial).toBeNull();
     expect(after.plan.name).toBe("Growth");
     expect(after.plan.expires_at).toBe((await licenseOf(who.store, who.client.id))!.expiresAt.toISOString());
+  });
+});
+
+describe("321 Plugins & themes during the trial", () => {
+  it("what the plan has says it opens with the first payment: no price, no Buy and no Download", async () => {
+    const who = await nour();
+    const plans = (await platformSetting(who.store, "plans"))!.value as Record<string, unknown>;
+    await who.store.setPlatformSetting("plans", { ...plans, business: plans.pro } as never, "admin", NOW);
+    await who.store.setPlatformSetting("yallaProducts", { prices: { yalla_lms: { usdCents: 4900, egpCents: null }, yalla_theme: { usdCents: 5900, egpCents: null }, yalla_exams: { usdCents: 2900, egpCents: null }, bundle: { usdCents: 9900, egpCents: null } } } as never, "admin", NOW);
+    clearPlatformSettingsCache();
+    const cardOf = (page: string, product: string) => page.split(`data-product="${product}"`)[1]?.split("</article>")[0] ?? "";
+    const before = cardOf(await html(YallaPage), "yalla_lms");
+    expect(before).toContain("?buy=yalla_lms");
+    await start(who, { plan: "business" });
+    const page = await html(YallaPage);
+    for (const product of ["yalla_lms", "yalla_theme"]) {
+      const card = cardOf(page, product);
+      expect(words(card), product).toContain("Opens with the first payment");
+      expect(card).not.toMatch(/\?buy=|\/api\/dashboard\/yalla\/link|\$/);
+    }
   });
 });

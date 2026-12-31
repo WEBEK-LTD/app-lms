@@ -56,7 +56,7 @@ export const en = {
   },
   empty: "Start from an empty app",
   emptyStudio: "Start an empty Studio project",
-  yallaOnly: "Only here for Yalla LMS, Yalla Exams or the theme? Go to Downloads and codes, no app needed",
+  yallaOnly: "Only here for Yalla LMS, Yalla Exams or the theme? Go to Plugins & themes, no app needed",
   signedIn: "Signed in as {email}",
   cards: {
     lms: { name: "Courses and teaching", line: "Courses, video lessons, quizzes and certificates" },
@@ -292,7 +292,7 @@ export const ar: Messages = {
   },
   empty: "ابدأ بتطبيق فاضي",
   emptyStudio: "ابدأ مشروع Studio فاضي",
-  yallaOnly: "جاي عشان Yalla LMS أو Yalla Exams أو الثيم بس؟ روح للتنزيلات والأكواد، من غير تطبيق",
+  yallaOnly: "جاي عشان Yalla LMS أو Yalla Exams أو الثيم بس؟ روح لصفحة الإضافات والثيمات، من غير تطبيق",
   signedIn: "داخل باسم {email}",
   cards: {
     lms: { name: "كورسات وتعليم", line: "كورسات ودروس فيديو واختبارات وشهادات" },
@@ -522,7 +522,7 @@ export const tr: Messages = {
   },
   empty: "Boş bir uygulamayla başla",
   emptyStudio: "Boş bir Studio projesiyle başla",
-  yallaOnly: "Yalnızca Yalla LMS, Yalla Exams ya da tema için mi geldiniz? Uygulama gerekmeden İndirmeler ve kodlar'a gidin",
+  yallaOnly: "Yalnızca Yalla LMS, Yalla Exams ya da tema için mi geldiniz? Uygulama gerekmeden Eklentiler ve temalar sayfasına gidin",
   signedIn: "{email} olarak giriş yapıldı",
   cards: {
     lms: { name: "Kurslar ve eğitim", line: "Kurslar, video dersler, sınavlar ve sertifikalar" },

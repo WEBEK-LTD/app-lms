@@ -2336,7 +2336,7 @@ export interface DataStore {
    * its next site, or none.
    */
   releaseYallaCodeSite(codeId: string, siteUrl: string, input: { releases: Date[] | null; now: Date }): Promise<boolean>;
-  /** 251 A download from Dashboard › Downloads and codes. */
+  /** 251 A download from Dashboard › Plugins & themes. */
   recordYallaDownload(download: YallaDownload): Promise<void>;
   /** 251 Downloads, newest first: an account's, or everyone's; at most `limit` (default 50). */
   listYallaDownloads(filter: { clientId?: string; limit?: number }): Promise<YallaDownload[]>;

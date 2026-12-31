@@ -75,8 +75,8 @@ describe("75 the license key works on a site only for WordPress apps", () => {
 
 describe("75 the dashboard and emails keep the key to WordPress apps", () => {
   it("names the page Plan and sends the activation email without the key", () => {
-    expect(licensePageName({ backend: "wordpress" })).toBe("License & plugin");
-    expect(licensePageName({ backend: "setup_requested" })).toBe("License & plugin");
+    expect(licensePageName({ backend: "wordpress" })).toBe("License & plan");
+    expect(licensePageName({ backend: "setup_requested" })).toBe("License & plan");
     expect(licensePageName({ backend: "hosted" })).toBe("Plan");
     expect(licensePageName({ backend: "custom_api" })).toBe("Plan");
     expect(activationEmail({ backend: "wordpress" })).toBe("account_activated");

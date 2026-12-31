@@ -516,7 +516,7 @@ export function WebsiteStep({
               <span className="flex items-start gap-2 text-[15px] text-warn">
                 <Icon name="warning" size={20} />
                 <span>
-                  {richText(t("setup.otherSite", { site: activatedSite ?? "", page: known("License & plugin") }), {
+                  {richText(t("setup.otherSite", { site: activatedSite ?? "", page: known("License & plan") }), {
                     b: (chunk) => <b dir="ltr">{chunk}</b>,
                     license: (chunk) => <Link href={here("/dashboard/license")}>{chunk}</Link>,
                   })}
@@ -526,7 +526,7 @@ export function WebsiteStep({
               <span className="flex items-start gap-2 text-[15px] text-ink-4">
                 <Icon name="link_off" size={20} className="text-muted" />
                 <span>
-                  {richText(t("setup.notConnected", { page: known("License & plugin") }), {
+                  {richText(t("setup.notConnected", { page: known("License & plan") }), {
                     // 92.14 The words stay without the link where our guide isn't shown.
                     install: (chunk) => (installGuide ? <Link href={installGuide}>{chunk}</Link> : chunk),
                     license: (chunk) => <Link href={here("/dashboard/license")}>{chunk}</Link>,

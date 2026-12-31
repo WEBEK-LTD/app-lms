@@ -97,7 +97,7 @@ export const ar: Messages = {
   startBusy: "مقدرناش نوصل لبوابة الدفع دلوقتي. بص على باقتك تاني بعد شوية قبل ما تجرّب مرة كمان.",
   builds: "في فترة التجربة المجانية التطبيق بيكون ملف APK للأندرويد بس: نزّله على موبايل وجرّبه. والمتاجر وباقي الملفات بتتفتح مع أول دفعة. ولما الباقة تتدفع، ابدأ إصدار جديد وهو هيوصل للمتاجر. <plan>شوف باقتك</plan>",
   publishing: "تقدر تجهّز كل حاجة هنا في فترة التجربة المجانية. النشر بيبدأ مع أول دفعة للباقة: لحد وقتها مفيش حاجة بتروح للمتاجر، وطلبك لسه ما وصلش لفريقنا. <plan>شوف باقتك</plan>",
-  yalla: "باقتك فيها {products}. التنزيلات والأكواد بتتفتح مع أول دفعة للباقة، بعد التجربة المجانية. <plan>شوف باقتك</plan>",
+  yalla: "باقتك فيها {products}. التنزيل والأكواد بيتفتحوا مع أول دفعة للباقة، بعد التجربة المجانية. <plan>شوف باقتك</plan>",
   opensLater: "بيتفتح مع أول دفعة",
   known: {
     fileHeld: "بيتفتح مع أول دفعة لباقتك، بعد التجربة المجانية",
@@ -146,7 +146,7 @@ export const tr: Messages = {
   startBusy: "Şu anda ödeme hizmetine ulaşamadık. Yeniden denemeden önce birazdan paketinize bir daha bakın.",
   builds: "Ücretsiz deneme sırasında uygulama yalnızca Android APK dosyasıdır: denemek için bir telefona yükleyin. Mağazalar ve diğer dosyalar ilk ödemeyle açılır. Paket ödendiğinde yeni bir derleme başlatın; mağazalara gider. <plan>Paketinizi görün</plan>",
   publishing: "Ücretsiz deneme sırasında burada her şeyi hazırlayabilirsiniz. Yayınlama, paketin ilk ödemesiyle başlar: o zamana kadar mağazalara hiçbir şey gönderilmez ve talebiniz ekibimize iletilmez. <plan>Paketinizi görün</plan>",
-  yalla: "Paketiniz şunları içerir: {products}. İndirmeler ve kodlar, ücretsiz denemeden sonra paketin ilk ödemesiyle açılır. <plan>Paketinizi görün</plan>",
+  yalla: "Paketiniz şunları içerir: {products}. İndirme ve kodlar, ücretsiz denemeden sonra paketin ilk ödemesiyle açılır. <plan>Paketinizi görün</plan>",
   opensLater: "İlk ödemeyle açılır",
   known: {
     fileHeld: "Ücretsiz denemeden sonra, paketinizin ilk ödemesiyle açılır",

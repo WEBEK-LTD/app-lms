@@ -6,7 +6,7 @@ import { accountYalla } from "./access";
 import { isYallaProduct } from "./types";
 
 /**
- * 251 Downloads from Dashboard › Downloads and codes: a link signed (the
+ * 251 Downloads from Dashboard › Plugins & themes: a link signed (the
  * same HMAC as the plugin's download links, lib/crypto/signed-url.ts) for
  * 5 minutes, for one account and one release. The download needs the same
  * account signed in, and that it still has the product; each one is logged.

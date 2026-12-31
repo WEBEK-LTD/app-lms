@@ -1101,10 +1101,10 @@ async function startBuild(
       setup_incomplete: "Finish every step of the app setup first.",
       license_inactive:
         context.state === "pending"
-          ? "This app isn't activated yet. Pay its plan on the License & plugin page, or message us on WhatsApp."
+          ? "This app isn't activated yet. Pay its plan on the License & plan page, or message us on WhatsApp."
           : context.state === "suspended"
             ? "This account is suspended, so new builds can't start. Message us on WhatsApp."
-            : "This app's plan has ended. Renew it on the License & plugin page, then start a new build.",
+            : "This app's plan has ended. Renew it on the License & plan page, then start a new build.",
       build_running: "A build is already in progress. You can start a new one when it finishes.",
       version_too_low: "Use the same or a higher app version than your last build.",
       invalid_config: "Some app details aren't valid. Check the app setup and try again.",

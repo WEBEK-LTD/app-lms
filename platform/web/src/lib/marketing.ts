@@ -2815,7 +2815,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "I use WordPress. What do I install?",
-        a: "The Yallapp plugin, from your dashboard's **License & plugin** page. It finds your LMS, WooCommerce or booking plugin and connects them to your app. We send the sign-in codes on WhatsApp, with your app's name. See [Install the WordPress plugin](/docs/wordpress-plugin).",
+        a: "The Yallapp plugin, from your dashboard's **License & plan** page. It finds your LMS, WooCommerce or booking plugin and connects them to your app. We send the sign-in codes on WhatsApp, with your app's name. See [Install the WordPress plugin](/docs/wordpress-plugin).",
       },
       {
         q: "Can people sign in with their email address?",

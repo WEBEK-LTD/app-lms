@@ -704,7 +704,7 @@ export function changelogToHtml(changelog: string): string {
 }
 
 /** 238 Unknown codes and products a code doesn't have get this same answer (and take as long), so codes can't be found by trying. */
-export const YALLA_NOT_FOR_SITE_MESSAGE = "This code doesn't hold this product for this site. Check the code and its site on your Yallapp dashboard (Downloads and codes).";
+export const YALLA_NOT_FOR_SITE_MESSAGE = "This code doesn't hold this product for this site. Check the code and its site on your Yallapp dashboard (Plugins & themes).";
 /** 238 The shortest time a Yalla licence answer takes (unknown code or not), so its timing tells nothing; tests pass 0. */
 export const YALLA_ANSWER_FLOOR_MS = 250;
 
@@ -718,7 +718,7 @@ function notForYallaSite(): ApiResult<never> {
 }
 
 /** 238 One code, one website: an activation from another site than the one the code is bound to (both products share the binding). */
-export const YALLA_IN_USE_MESSAGE = "This code is in use on as many websites as it may be. Release one from your Yallapp dashboard (Downloads and codes) first.";
+export const YALLA_IN_USE_MESSAGE = "This code is in use on as many websites as it may be. Release one from your Yallapp dashboard (Plugins & themes) first.";
 
 function yallaInUse(): ApiResult<never> {
   return { status: 403, body: { code: "license_in_use", message: YALLA_IN_USE_MESSAGE } };
@@ -804,7 +804,7 @@ async function appCodeAnswer(store: DataStore, license: License, client: Client,
     return { status: 200, body: { ...statusBody(facts, plans, state, license, now, inactiveMessage(state, license)), products } };
   }
   if (ended) {
-    const message = `Your ${productName(product)} licence ended on ${formatDate(ended.activeUntil)}. Renew it from your Yallapp dashboard (Downloads and codes).`;
+    const message = `Your ${productName(product)} licence ended on ${formatDate(ended.activeUntil)}. Renew it from your Yallapp dashboard (Plugins & themes).`;
     return { status: 200, body: { ...statusBody(facts, plans, "expired", license, now, message), products, expires_at: ended.activeUntil.toISOString() } };
   }
   void mode;
@@ -836,7 +836,7 @@ async function ownCodeAnswer(store: DataStore, code: YallaCode, product: YallaPr
     const ended = account.entitlements.find((e) => e.product === product);
     if (!ended) return notForYallaSite();
     // 251 Bought for good never ends; one that did end names its date.
-    return { status: 200, body: body("expired", `Your ${productName(product)} licence ended on ${formatDate(ended.activeUntil)}. Renew it from your Yallapp dashboard (Downloads and codes).`, ended.activeUntil) };
+    return { status: 200, body: body("expired", `Your ${productName(product)} licence ended on ${formatDate(ended.activeUntil)}. Renew it from your Yallapp dashboard (Plugins & themes).`, ended.activeUntil) };
   }
   if (!rows.some((r) => r.siteUrl === site.siteUrl && r.product === product)) {
     // Only an activation adds a site; a check from a site the code is on takes the product there too (one website for both, as in 238).

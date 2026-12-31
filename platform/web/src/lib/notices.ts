@@ -48,7 +48,7 @@ function formatDate(date: Date): string {
   return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
-/** The link that opens the dashboard on this app's License & plugin page. */
+/** The link that opens the dashboard on this app's License & plan page. */
 export function openAppUrl(baseUrl: string, appId: string, to: "renew" | "change-plan", plan?: Plan | null, period?: PeriodKey | null): string {
   const query = new URLSearchParams({ app: appId, to });
   if (plan) query.set("plan", plan);

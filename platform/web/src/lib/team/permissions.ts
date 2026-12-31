@@ -30,7 +30,7 @@ export const TEAM_AREAS = ["orders", "bookings", "events", "donations", "catalog
 export type TeamArea = (typeof TEAM_AREAS)[number];
 
 /**
- * Only the owner: `billing` (License & plugin, Yallapp's plans, storage packs
+ * Only the owner: `billing` (License & plan, Yallapp's plans, storage packs
  * and receipts, and where a shop's or charity's money goes: its own payment
  * keys and the marketplace payee), `team`, and `apps` (add or delete an app,
  * change its type or its content source).

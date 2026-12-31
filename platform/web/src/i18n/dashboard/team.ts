@@ -9,14 +9,14 @@ export const en = {
   nav: "Team",
   title: "Team",
   intro:
-    "Invite the people who work with you. Each one signs in with their own email and password and sees only what their role allows. Only you see License & plugin, pay for Yallapp, manage the team and change an app's type or where its content comes from.",
+    "Invite the people who work with you. Each one signs in with their own email and password and sees only what their role allows. Only you see License & plan, pay for Yallapp, manage the team and change an app's type or where its content comes from.",
   line: "The people who work with you, and what each one can do.",
   canDo: "What they can do",
   dates: "On the team",
   roles: { owner: "Owner", manager: "Manager", staff: "Staff" },
   roleText: {
-    owner: "Everything, with License & plugin, payments and the team.",
-    manager: "Everything except License & plugin, payments, the team, and changing an app's type or where its content comes from.",
+    owner: "Everything, with License & plan, payments and the team.",
+    manager: "Everything except License & plan, payments, the team, and changing an app's type or where its content comes from.",
     staff: "Only what you tick below. Never the app's settings.",
   },
   areas: {
@@ -179,14 +179,14 @@ export const ar: Messages = {
   nav: "الفريق",
   title: "الفريق",
   intro:
-    "ادعُ الأشخاص الذين يعملون معك. يسجّل كل منهم الدخول ببريده الإلكتروني وكلمة مروره، ولا يرى إلا ما يسمح به دوره. أنت وحدك ترى الترخيص والإضافة، وتدفع لـ Yallapp، وتدير الفريق، وتغيّر نوع التطبيق أو مصدر محتواه.",
+    "ادعُ الأشخاص الذين يعملون معك. يسجّل كل منهم الدخول ببريده الإلكتروني وكلمة مروره، ولا يرى إلا ما يسمح به دوره. أنت وحدك ترى الترخيص والباقة، وتدفع لـ Yallapp، وتدير الفريق، وتغيّر نوع التطبيق أو مصدر محتواه.",
   line: "الناس اللي شغالين معاك، وكل واحد يقدر يعمل إيه.",
   canDo: "يقدر يعمل إيه",
   dates: "في الفريق",
   roles: { owner: "المالك", manager: "مدير", staff: "موظف" },
   roleText: {
-    owner: "كل شيء، بما في ذلك الترخيص والإضافة والمدفوعات والفريق.",
-    manager: "كل شيء عدا الترخيص والإضافة والمدفوعات والفريق، وتغيير نوع التطبيق أو مصدر محتواه.",
+    owner: "كل شيء، بما في ذلك الترخيص والباقة والمدفوعات والفريق.",
+    manager: "كل شيء عدا الترخيص والباقة والمدفوعات والفريق، وتغيير نوع التطبيق أو مصدر محتواه.",
     staff: "ما تحدده أدناه فقط، وليس إعدادات التطبيق أبدًا.",
   },
   areas: {
@@ -347,14 +347,14 @@ export const tr: Messages = {
   nav: "Ekip",
   title: "Ekip",
   intro:
-    "Sizinle çalışan kişileri davet edin. Her biri kendi e-posta adresi ve parolasıyla giriş yapar ve yalnızca rolünün izin verdiklerini görür. Lisans ve eklentiyi görmek, Yallapp'e ödeme yapmak, ekibi yönetmek ve bir uygulamanın türünü ya da içeriğinin kaynağını değiştirmek yalnızca size aittir.",
+    "Sizinle çalışan kişileri davet edin. Her biri kendi e-posta adresi ve parolasıyla giriş yapar ve yalnızca rolünün izin verdiklerini görür. Lisans ve paketi görmek, Yallapp'e ödeme yapmak, ekibi yönetmek ve bir uygulamanın türünü ya da içeriğinin kaynağını değiştirmek yalnızca size aittir.",
   line: "Sizinle çalışan kişiler ve her birinin neler yapabileceği.",
   canDo: "Neler yapabilir",
   dates: "Ekipte",
   roles: { owner: "Sahip", manager: "Yönetici", staff: "Personel" },
   roleText: {
-    owner: "Lisans ve eklenti, ödemeler ve ekip dahil her şey.",
-    manager: "Lisans ve eklenti, ödemeler, ekip ve bir uygulamanın türünü ya da içeriğinin kaynağını değiştirmek dışında her şey.",
+    owner: "Lisans ve paket, ödemeler ve ekip dahil her şey.",
+    manager: "Lisans ve paket, ödemeler, ekip ve bir uygulamanın türünü ya da içeriğinin kaynağını değiştirmek dışında her şey.",
     staff: "Yalnızca aşağıda işaretledikleriniz. Uygulamanın ayarları asla.",
   },
   areas: {
