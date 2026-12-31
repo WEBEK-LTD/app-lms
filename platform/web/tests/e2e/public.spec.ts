@@ -4,23 +4,23 @@ import { companyNotice, LEGAL_COMPANY } from "../../src/lib/company";
 
 /** 292.11 "small": the footer of the sign-in, sign-up and password pages, without the company's registered office. */
 const PAGES: { path: string; heading: RegExp; footer: true | "small" }[] = [
-  { path: "/", heading: /Your business, as your own mobile app\./, footer: true },
+  { path: "/", heading: /Make a mobile app for your business/, footer: true },
   { path: "/solutions", heading: /An app for the way your business works/, footer: true },
-  { path: "/solutions/academy", heading: /Your academy, in your students' pockets/, footer: true },
-  { path: "/solutions/store", heading: /Your shop, one tap away/, footer: true },
+  { path: "/solutions/academy", heading: /A mobile app for your academy and online courses/, footer: true },
+  { path: "/solutions/store", heading: /Turn your online store into a mobile app/, footer: true },
   { path: "/solutions/bookings", heading: /Appointments, booked in your own app/, footer: true },
   { path: "/solutions/clinic", heading: /Your clinic, booked from your patients. phones/, footer: true },
   { path: "/docs/clinics", heading: /Clinics: doctors, visits and the intake form/, footer: true },
-  { path: "/solutions/restaurant", heading: /Your menu, ordered from your customers. phones/, footer: true },
+  { path: "/solutions/restaurant", heading: /Your own restaurant ordering app/, footer: true },
   { path: "/docs/restaurants", heading: /Restaurants and cafés: menu, delivery, kitchen/, footer: true },
   { path: "/solutions/fitness", heading: /Your classes, booked from your members. phones/, footer: true },
   { path: "/docs/fitness", heading: /Gyms and studios: timetable, classes and memberships/, footer: true },
   { path: "/solutions/real-estate", heading: /Your listings, with search, favorites and messages/, footer: true },
   { path: "/solutions/car-showroom", heading: /Your showroom, open on every customer.s phone/, footer: true },
   { path: "/features", heading: /Everything your app needs, built in/, footer: true },
-  { path: "/integrations", heading: /Your content, from wherever it lives/, footer: true },
+  { path: "/integrations", heading: /Turn your WordPress, Shopify or Wix site into an app/, footer: true },
   { path: "/how-it-works", heading: /From sign-up to the app stores in five steps/, footer: true },
-  { path: "/pricing", heading: /A plan for every app/, footer: true },
+  { path: "/pricing", heading: /What your mobile app costs, plan by plan/, footer: true },
   { path: "/yallapp-studio", heading: /Design your app your way, element by element/, footer: true },
   { path: "/demo/studio", heading: /See what a Studio project looks like/, footer: true },
   { path: "/docs/yallapp-studio", heading: /Yallapp Studio: design your app freely/, footer: true },
@@ -685,7 +685,7 @@ test("search engines get the sitemap, robots.txt, canonical addresses, link prev
 
   await page.goto("/pricing");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/pricing$/);
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Pricing: Android and iOS app builder plans · Yallapp");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "App pricing: what an Android and iOS app costs · Yallapp");
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", /\/pricing$/);
   await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", "Yallapp");
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "website");

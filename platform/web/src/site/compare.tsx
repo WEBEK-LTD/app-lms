@@ -57,7 +57,7 @@ export async function CompareOnePage({ lang, name }: { lang: Lang; name: string 
       current="compare"
       trail={[
         { name: m.nav, path: "/compare" },
-        { name: fill(lang, m.vsTitle, { name: c.name }), path: `/compare/${c.id}` },
+        { name: fill(lang, m.seeVs, { name: c.name }), path: `/compare/${c.id}` },
       ]}
       eyebrow={m.eyebrow}
       title={fill(lang, m.vsTitle, { name: c.name })}

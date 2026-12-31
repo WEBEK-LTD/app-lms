@@ -1,3 +1,4 @@
+import type { Lang } from "@/i18n/config";
 import type { IconName } from "@/components/icon-names";
 import { HOME_REUSABLE } from "./marketing";
 import type { WidgetField, WidgetInfo } from "./widgets";
@@ -58,6 +59,12 @@ export const TEMPLATE_ROUTES: Record<TemplateEditorPage, readonly string[]> = {
  */
 export function fillItem(text: string, values: Readonly<Record<string, string>>): string {
   return text.replace(/\{([A-Za-z]+)\}/g, (all, name: string) => (Object.hasOwn(values, name) ? values[name]! : all));
+}
+
+/** 322 English's "a" before `{app}`, as the kind's name asks for: "Try an academy app", "Try a university app". The other languages' texts stay as typed. */
+export function fillApp(lang: Lang, text: string, app: string): string {
+  const an = /^(?!uni|use|euro|one)[aeiou]/i.test(app);
+  return fillItem(lang === "en" ? text.replace(/\b([Aa])n? (?=\{app\})/g, an ? "$1n " : "$1 ") : text, { app });
 }
 
 /** What each page template's items are called in the editor's picker of the item it shows. */

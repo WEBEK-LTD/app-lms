@@ -57,8 +57,8 @@ Yallapp panelinizde **Uygulama kurulumu › Web sitesi**'ni açın, **Başka bir
 `,
   },
   ticimax: {
-    title: "Ticimax'i bağlayın",
-    description: "Ticimax mağazanızı bir web servis yetki koduyla Mağaza uygulamasına bağlayın.",
+    title: "Ticimax mağazanız için mobil uygulama: bağlama adımları",
+    description: "Ticimax mağazanızı kendi mobil uygulamanıza bağlayın: ürünler, fiyatlar ve stok Ticimax'ten gelir, sipariş mağazanızda tamamlanır. Adım adım rehber.",
     body: `Mağaza uygulamanız ürünlerini, fiyatlarını ve stokunu Ticimax mağazanızdan alabilir. Müşteriler siparişlerini mağazanızın web sitesinde tamamlar.
 
 ## Başlamadan önce

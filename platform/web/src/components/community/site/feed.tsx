@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { filterRel } from "@/lib/filter-links";
 import { Avatar } from "./avatar";
 import { ActiveBox, ChallengeBox, EventsBox, QuestionCard, QuestionPost, TutorialCard, WaitingBox } from "./cards";
 import { GoSelect } from "./client";
@@ -23,11 +24,14 @@ export function tabLabel(w: CmWords, tab: FeedTab): string {
 export function FeedTabs({ w, tab, section, sections, base }: { w: CmWords; tab: FeedTab; section?: string; sections: Section[]; base: (q: { tab?: string; section?: string }) => string }) {
   return (
     <div className="cm-tabs" role="tablist">
-      {FEED_TABS.map((t) => (
-        <Link key={t} href={base({ tab: t === "for_you" ? undefined : t, section })} className={t === tab ? "on" : ""} role="tab" aria-selected={t === tab}>
-          {tabLabel(w, t)}
-        </Link>
-      ))}
+      {FEED_TABS.map((t) => {
+        const href = base({ tab: t === "for_you" ? undefined : t, section });
+        return (
+          <Link key={t} href={href} rel={filterRel(href)} className={t === tab ? "on" : ""} role="tab" aria-selected={t === tab}>
+            {tabLabel(w, t)}
+          </Link>
+        );
+      })}
       <GoSelect
         label={w.allSections}
         value={section ?? ""}
@@ -49,7 +53,7 @@ export function Hero({ w, viewer, waitingCount, topSection, stats }: { w: CmWord
           <>
             <h2>{fill(w.heroHi, { name: viewer.name.split(" ")[0] ?? viewer.name })}</h2>
             <p>{waitingCount ? (topSection ? fill(w.heroWaiting, { n: waitingCount, section: topSection }) : fill(w.heroWaitingAny, { n: waitingCount })) : w.heroAllAnswered}</p>
-            <Link href={cmLinks.questions({ tab: "unanswered" })} className="btn"><span className="ms" style={{ fontSize: 20 }} aria-hidden="true">reply</span>{w.answerNow}</Link>
+            <Link href={cmLinks.questions({ tab: "unanswered" })} rel="nofollow" className="btn"><span className="ms" style={{ fontSize: 20 }} aria-hidden="true">reply</span>{w.answerNow}</Link>
           </>
         ) : (
           <>

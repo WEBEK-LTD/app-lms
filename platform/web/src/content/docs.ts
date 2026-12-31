@@ -335,7 +335,7 @@ Open the Website step again and choose another source. Your next build uses it. 
     slug: "wordpress-plugin",
     key: "guide-install-plugin",
     section: "Your content",
-    title: "Install the WordPress plugin",
+    title: "Connect your WordPress site to your app: install the plugin",
     description: "Install the Yallapp plugin that connects your WordPress website to your app, and choose its settings.",
     steps: true,
     body: `The Yallapp plugin connects your WordPress website to your app. It finds your course, shop or booking plugin and serves its content to your app, live. You install it once, and it updates like any other plugin.

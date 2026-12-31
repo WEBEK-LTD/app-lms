@@ -134,7 +134,7 @@ test("the team changes the home page's title and it shows on yallapp.com.tr", as
     await expect(admin.getByText("Back to the default text. The website shows it now.")).toBeVisible();
   }
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "Your business, as your own mobile app." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Make a mobile app for your business" })).toBeVisible();
 });
 
 test("the team edits an email, and the test email and the client's email use it", async ({ page }) => {

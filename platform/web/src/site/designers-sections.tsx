@@ -190,7 +190,7 @@ export async function DesignerTemplates({ lang, v, params, editing }: PageSectio
           ))}
         </div>
         {cards.length < page.cards.length ? (
-          <Link href={`${lp(MARKET_PATH)}?designer=${designer.slug}`} className="mk-btn mk-btn-ink mt-2 self-center" data-see-all="">
+          <Link href={`${lp(MARKET_PATH)}?designer=${designer.slug}`} rel="nofollow" className="mk-btn mk-btn-ink mt-2 self-center" data-see-all="">
             {fmt(lang, templatesText(lang).seeDesigner, { count: page.cards.length })}
             <Icon name="arrow_forward" size={20} />
           </Link>

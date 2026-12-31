@@ -143,6 +143,7 @@ export const tr: Messages = {
     international: "Diğer ülkeler",
   },
   home: {
+    heroHeading: "İşletmeniz için kendi mobil uygulamanız",
     publishTo: "Yayın yeri",
     tryDemo: "Telefonunuzda bir demo uygulama deneyin",
     appsGroup: "Yallapp uygulamaları",
@@ -983,19 +984,19 @@ export const tr: Messages = {
     },
   },
   meta: {
-    defaultTitle: "Yallapp: mağaza, okul ve kurye şirketleri için uygulama",
+    defaultTitle: "Yallapp: işletmeniz için mobil uygulama oluşturucu",
     defaultDescription: "Mağaza, okul, akademi, restoran, klinik, kurye ve taksi işletmeleri için markanızı taşıyan uygulama; Google Play, App Store, Galaxy Store ve AppGallery'de.",
     solutionsTitle: "Her işletme türü için uygulama çözümleri",
     solutionsDescription: "Yallapp uygulama oluşturucu: akademi, mağaza, restoran, klinik, spor salonu, emlak, haber, etkinlik ve yardım kuruluşları için markalı uygulamalar.",
     featuresTitle: "Uygulama oluşturucu özellikleri: sayfalar, ödeme, bildirim",
     featuresDescription: "Yallapp mobil uygulama oluşturucu özellikleri: markanız, sayfa düzenleyici, 80'den fazla dil, kodla giriş, bildirimler, kartla ödeme ve canlı harita.",
-    integrationsTitle: "Entegrasyonlar: WordPress, Shopify, Wix ve dahası",
+    integrationsTitle: "WordPress ve Ticimax sitenizi uygulamaya çevirin",
     integrationsDescription:
       "Tutor LMS, LearnPress, LifterLMS, MasterStudy, Sensei, Masteriyo, LearnDash, WooCommerce, Amelia, BookingPress ve LatePoint ile WordPress; Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla, Zid, Teachable, Thinkific, SimplyBook.me; kendi API'niz; ya da web sitesi olmadan.",
     howTitle: "Nasıl çalışır: kayıttan uygulama mağazalarına",
     howDescription:
       "Web sitenizle, bir çevrimiçi platformla, kendi API'nizle ya da hiç web sitesi olmadan; kayıttan Google Play, App Store, Galaxy Store, AppGallery ve GetApps'e {count} adımda.",
-    pricingTitle: "Fiyatlar: Android ve iOS uygulama paketleri",
+    pricingTitle: "Mobil uygulama fiyatları: Android ve iOS",
     pricingDescription: "Yallapp paketleri: Starter, Growth, Pro ve Business; beş uygulama mağazasında uygulamalar, bildirimler, kartla ödeme ve sizin için yayın.",
     demoTitle: "Telefonunuzda bir demo uygulama deneyin",
     demoDescription: "Android telefonunuza örnek içerikli gerçek bir Yallapp uygulaması kurun: akademi, mağaza, kafe, klinik, spor salonu, emlak, haber, etkinlik ya da yardım.",

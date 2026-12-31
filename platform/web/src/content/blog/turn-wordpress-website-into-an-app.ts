@@ -35,7 +35,7 @@ That depends on the plugin that holds your content. The Yallapp plugin reads the
 - **Courses** in Tutor LMS, LearnPress, LifterLMS, MasterStudy LMS, Sensei LMS, Masteriyo or LearnDash become an [academy app](/solutions/academy). We wrote a separate guide to the [Tutor LMS mobile app](/blog/tutor-lms-mobile-app).
 - **Products** in WooCommerce become a [store app](/solutions/store), with a cart, your own checkout and order updates. More in [WooCommerce mobile app](/blog/woocommerce-mobile-app).
 - **Appointments** in Amelia, BookingPress or LatePoint become a [bookings app](/solutions/bookings).
-- **Posts** become a [news and blog app](/solutions/news), with their pictures, categories and authors.
+- **Posts** become a [news and blog app](/solutions/news), with their pictures, categories and authors, free for everyone to read.
 
 Ordinary pages, such as About us, don't come across by themselves. You build the app's own pages from ready blocks: banners, lists of your products or courses, opening hours, contact buttons and more.
 
@@ -84,7 +84,7 @@ One thing follows from this: when the site is down, the app has nothing new to l
 
 Three things: the platform's plan or the developer's work, Google's one-time registration fee, and Apple's yearly fee if you want an iPhone app. The fees go straight to Google and Apple. Our plans are on the [pricing page](/pricing), and [what a mobile app costs](/blog/mobile-app-cost) goes through each part.
 
-The first plan an account pays for by card starts with 7 days free. In those days you get the Android APK, to try your app on a phone, and you pay nothing if you cancel before they end. To hold a finished app first, install one from the [demo page](/demo).`,
+The first plan an account pays for by card starts with 7 days free. In those days you get only the Android APK, to try your app on a phone, and you pay nothing if you cancel before they end. To see a finished app first, install one on an Android phone from the [demo page](/demo).`,
       faq: [
         {
           q: "Do I need to know how to code to turn my WordPress site into an app?",
@@ -99,8 +99,8 @@ The first plan an account pays for by card starts with 7 days free. In those day
           a: "No. Your content, your members and your checkout stay in WordPress, and the app reads them from there. The app's own pages and look are set in the Yallapp dashboard.",
         },
         {
-          q: "Can one WordPress site have both a shop app and a course app?",
-          a: "One account can hold several apps, and each has its own type, setup and plan. If the shop only sells your courses, you don't need two: WooCommerce can be the checkout for the paid courses of an academy app.",
+          q: "My site has both courses and a shop. Which kind of app do I choose?",
+          a: "Choose the one people come back for most: the kind of app decides its screens, and you can change it later. If the shop only sells your courses, choose an academy app, because WooCommerce can be the checkout for its paid courses.",
         },
         {
           q: "What if my site uses a plugin you don't support?",
@@ -119,13 +119,13 @@ The first plan an account pays for by card starts with 7 days free. In those day
 
 - **الموقع داخل تطبيق.** يفتح التطبيق موقعك داخل إطار (web view). هذه أقل الطرق جهدًا، وكل ما في الموقع يظهر كما هو. لكن المستخدم يشعر أنه ما زال في موقع، و[قد ترفض Apple التطبيقات التي تبدو كصفحة ويب داخل إطار](/docs/store-rejections).
 - **تطبيق يُكتب من الصفر.** يكتب المبرمج التطبيق ويربطه بموقعك. تحصل على الشاشات التي تطلبها بالضبط، وتحتاج إلى من يتابع التطبيق والربط ما دام التطبيق يعمل. اختر هذه الطريقة حين لا تشبه فكرتك أي نوع معروف من التطبيقات.
-- **منصة لها إضافة.** شاشات الدورات والمنتجات والمواعيد جاهزة. تربط موقعك وتضع اسمك وشعارك وألوانك. حريتك هنا أقل مما في الكود الخاص، فتأكد أولًا أن المنصة تدعم الإضافات التي يعمل بها موقعك.
+- **منصة لها إضافة.** شاشات الدورات والمنتجات والمواعيد جاهزة. تربط موقعك وتضع اسمك وشعارك وألوانك. حريتك هنا أقل مما يتيحه تطبيق يُكتب لك خصيصًا، فتأكد أولًا أن المنصة تدعم الإضافات التي يعمل بها موقعك.
 
-اختبار سريع: اكتب أكثر خمسة أشياء يفعلها الناس في موقعك. إن كانت شراءً أو حجزًا أو تعلّمًا أو قراءة، فالمنصة تكفيك. وإن كان بينها شيئان لا تجدهما في أي تطبيق آخر، فتحدّث مع مبرمج.
+اختبار سريع: اكتب الأشياء الخمسة التي يفعلها الناس في موقعك أكثر من غيرها. إن كانت شراءً أو حجزًا أو تعلّمًا أو قراءة، فالمنصة تكفيك. وإن كان بينها شيئان لا تجدهما في أي تطبيق آخر، فتحدّث مع مبرمج.
 
 ## هل يحتاج موقعك إلى تطبيق أصلًا؟
 
-التطبيق لمن يعود إليك: طالب في منتصف دورته، أو عميلة تطلب العطر نفسه كل شهرين من متجرك في الرياض، أو قارئ يفتح أخبارك كل صباح. تبقى أيقونتك على هاتفه، ويظل مسجّل الدخول، وتصله إشعاراتك.
+التطبيق لمن يعود إليك: طالب في منتصف دورته لدى مركز تدريب في القاهرة، أو عميلة تطلب العطر نفسه كل شهرين من متجرك في الرياض، أو قارئ يفتح أخبارك كل صباح. تبقى أيقونتك على هاتفه، ويظل مسجّل الدخول، وتصله إشعاراتك.
 
 أما إن كان معظم زوارك يأتون من البحث، ويقرؤون صفحة واحدة ثم يغادرون، فابدأ بتحسين الموقع. وفي الحالتين لا تستغنِ عن الموقع: منه يعرفك الناس لأول مرة، ومنه يأخذ التطبيق محتواه.
 
@@ -136,7 +136,7 @@ The first plan an account pays for by card starts with 7 days free. In those day
 - **الدورات** على Tutor LMS أو LearnPress أو LifterLMS أو MasterStudy LMS أو Sensei LMS أو Masteriyo أو LearnDash تصبح [تطبيق أكاديمية](/solutions/academy). ولدينا دليل مستقل عن [تطبيق Tutor LMS](/blog/tutor-lms-mobile-app).
 - **المنتجات** على ووكومرس (WooCommerce) تصبح [تطبيق متجر](/solutions/store) فيه السلة وصفحة الدفع الخاصة بك وإشعارات الطلبات. والتفاصيل في مقال [تطبيق متجر ووكومرس](/blog/woocommerce-mobile-app).
 - **المواعيد** على Amelia أو BookingPress أو LatePoint تصبح [تطبيق حجوزات](/solutions/bookings)، لعيادة أو صالون مثلًا.
-- **المقالات** تصبح [تطبيق أخبار ومدوّنة](/solutions/news)، بصورها وتصنيفاتها وأسماء كتّابها.
+- **المقالات** تصبح [تطبيق أخبار ومدوّنة](/solutions/news)، بصورها وتصنيفاتها وأسماء كتّابها، والقراءة فيه مجانية للجميع.
 
 الصفحات العادية، مثل «من نحن»، لا تنتقل وحدها. تبني صفحات التطبيق من كتل جاهزة: لافتات، وقوائم بمنتجاتك أو دوراتك، وساعات العمل، وأزرار التواصل وغيرها.
 
@@ -145,7 +145,7 @@ The first plan an account pays for by card starts with 7 days free. In those day
 - WordPress 6.0 أو أحدث، وPHP 7.4 أو أحدث، عبر https
 - إحدى الإضافات السابقة، محدّثة ومفعّلة
 - أيقونة التطبيق (صورة PNG مربعة، 1024 × 1024 بكسل) وشعارك
-- صفحة عامة لسياسة الخصوصية وبريد إلكتروني للدعم، فالمتجران يطلبانهما
+- صفحة عامة لسياسة الخصوصية وبريد إلكتروني للدعم، فمتجرا Google وApple يطلبانهما
 - حساب مطوّر على Google Play، وعضوية Apple Developer Program إن أردت تطبيق iPhone، وكلاهما باسمك
 
 ابدأ بفتح [حسابات المطوّرين](/docs/developer-accounts)، لأن مراجعة Google وApple لها قد تستغرق من يوم إلى بضعة أسابيع.
@@ -159,7 +159,7 @@ The first plan an account pays for by card starts with 7 days free. In those day
 1. أنشئ حسابًا واختر نوع التطبيق: أكاديمية أو متجر أو حجوزات أو أخبار.
 2. اختر باقة التطبيق. يصلك معها مفتاح ترخيص الإضافة.
 3. نزّل الإضافة من لوحة التحكم. ثم افتح في ووردبريس **Plugins › Add New Plugin › Upload Plugin**، وفعّلها، والصق المفتاح.
-4. راجع بطاقة **Compatibility status**: تعرض ما وجدته من إضافات الدورات والمتجر والحجز.
+4. راجع بطاقة **Compatibility status**: تعرض ما عثرت عليه إضافتنا من إضافات الدورات والمتجر والحجز على موقعك.
 5. في **إعداد التطبيق** اختر **موقعي على WordPress** وأدخل عنوانه، ثم أضف الاسم والأيقونة والألوان ونصوص المتجر.
 6. رتّب الصفحة الرئيسية والتبويبات السفلية، وافتح المعاينة في المتصفح أو على هاتفك.
 7. أكمل الإعداد، فيُبنى تطبيقك. وننشره نيابةً عنك تحت حساباتك أنت: على Google Play في كل الباقات، وعلى App Store بدءًا من باقة Growth.
@@ -172,7 +172,7 @@ The first plan an account pays for by card starts with 7 days free. In those day
 
 أما صفحات التطبيق ومظهره ولغاته فتضبطها من لوحة التحكم، وتظهر عند فتح التطبيق في المرة التالية. ولا تحتاج إلى إصدار جديد إلا لتغيير الاسم أو الأيقونة أو الشعار، أو حين تُضاف مزايا جديدة إلى التطبيق نفسه.
 
-ويترتب على ذلك أمر مهم: إن توقف موقعك، فلن يجد التطبيق ما يحمّله. لذلك تزداد أهمية الاستضافة الجيدة بعد إطلاق التطبيق.
+ويترتب على ذلك أمر مهم: إن توقف موقعك، فلن يجد التطبيق محتوى جديدًا يحمّله. لذلك تزداد أهمية الاستضافة الجيدة بعد إطلاق التطبيق.
 
 ## ما المشكلات المعتادة وكيف تتجنبها؟
 
@@ -185,7 +185,7 @@ The first plan an account pays for by card starts with 7 days free. In those day
 
 تتكوّن التكلفة من ثلاثة أشياء: باقة المنصة أو أجر المبرمج، ورسوم التسجيل لدى Google وتُدفع مرة واحدة، ورسوم Apple السنوية إن أردت تطبيق iPhone. وتدفع هذه الرسوم إلى Google وApple مباشرةً. تجد باقاتنا في [صفحة الأسعار](/pricing)، ويشرح مقال [تكلفة عمل تطبيق](/blog/mobile-app-cost) كل جزء منها.
 
-أول باقة يدفع حسابك مقابلها بالبطاقة تبدأ بـ 7 أيام مجانًا. تحصل خلالها على ملف APK لتجربة تطبيقك على هاتف Android، ولا تدفع شيئًا إن ألغيت قبل انتهائها. وإن أردت أن ترى تطبيقًا مكتملًا قبل ذلك، فثبّت أحد التطبيقات من [صفحة التجربة](/demo).`,
+أول باقة يدفع حسابك مقابلها بالبطاقة تبدأ بـ 7 أيام مجانًا. تحصل خلالها على ملف APK فقط، لتجربة تطبيقك على هاتف Android، ولا تدفع شيئًا إن ألغيت قبل انتهائها. وإن أردت أن ترى تطبيقًا مكتملًا قبل ذلك، فثبّت أحد تطبيقاتنا التجريبية على هاتف Android من [صفحة التجربة](/demo).`,
       faq: [
         {
           q: "هل أحتاج إلى البرمجة لتحويل موقع ووردبريس إلى تطبيق؟",
@@ -200,12 +200,12 @@ The first plan an account pays for by card starts with 7 days free. In those day
           a: "لا. يبقى محتواك وأعضاؤك وصفحة الدفع على ووردبريس، ويقرؤها التطبيق من هناك. أما صفحات التطبيق ومظهره فتُضبط في لوحة تحكم Yallapp.",
         },
         {
-          q: "هل يصلح موقع واحد لتطبيق متجر وتطبيق دورات معًا؟",
-          a: "يمكن لحساب واحد أن يضم عدة تطبيقات، لكل منها نوعه وإعداده وباقته. وإن كان متجرك يبيع الدورات فقط فلا تحتاج إلى تطبيقين، لأن ووكومرس يمكن أن يكون صفحة الدفع للدورات المدفوعة في تطبيق الأكاديمية.",
+          q: "في موقعي دورات ومتجر معًا، فأي نوع من التطبيقات أختار؟",
+          a: "اختر النوع الذي يعود الناس من أجله أكثر، فنوع التطبيق يحدد شاشاته، ويمكنك تغييره لاحقًا. وإن كان متجرك يبيع الدورات فقط فاختر تطبيق أكاديمية، لأن ووكومرس يمكن أن يكون صفحة الدفع لدوراتها المدفوعة.",
         },
         {
           q: "ماذا لو كان موقعي يستخدم إضافة لا تدعمونها؟",
-          a: "يمكن لمبرمج أن يقدّم واجهتنا البرمجية الموثّقة من موقعك، لتطبيقات الأكاديميات والمتاجر والحجوزات والأخبار. أو تدير محتوى التطبيق من لوحة تحكم Yallapp.",
+          a: "يمكن لمبرمج أن يربط موقعك عبر واجهتنا البرمجية الموثّقة، وذلك لتطبيقات الأكاديميات والمتاجر والحجوزات والأخبار. أو تدير محتوى التطبيق من لوحة تحكم Yallapp.",
         },
       ],
     },
@@ -215,14 +215,14 @@ The first plan an account pays for by card starts with 7 days free. In those day
       description: "WordPress sitesini Android ve iPhone uygulamasına çevirmenin üç yolu: sitenize hangisi uyar, neler hazırlanır, adımlar nelerdir ve en çok nerede takılınır.",
       keyword: "WordPress sitesini mobil uygulamaya çevirme",
       intro:
-        "WordPress sitesini mobil uygulamaya çevirme işi üç yoldan yapılır: siteyi olduğu gibi bir uygulamanın içinde göstermek, bir yazılımcıya sıfırdan uygulama yazdırmak ya da içeriğinizi bir eklentiyle okuyan bir platform kullanmak. Yallapp üçüncü gruptadır: eklentisi kurslarınızı, ürünlerinizi, randevularınızı veya yazılarınızı kendi adınızı taşıyan bir uygulamaya getirir, siteniz de bugünkü gibi çalışmaya devam eder.",
+        "WordPress sitesini mobil uygulamaya çevirmenin üç yolu vardır: siteyi olduğu gibi bir uygulamanın içinde göstermek, bir yazılımcıya sıfırdan uygulama yazdırmak ya da içeriğinizi bir eklentiyle okuyan bir platform kullanmak. Yallapp üçüncü gruptadır: eklentisi kurslarınızı, ürünlerinizi, randevularınızı veya yazılarınızı kendi adınızı taşıyan bir uygulamaya getirir, siteniz de bugünkü gibi çalışmaya devam eder.",
       body: `## Üç yoldan hangisi sitenize uyar?
 
 - **Uygulamanın içinde web sitesi.** Uygulama, sitenizi bir çerçevede (web görünümü) açar. En az iş isteyen yol budur ve sitedeki her şey oradadır. Ama kullanıcı hâlâ bir web sitesinde olduğunu hisseder; ayrıca [Apple, bir çerçevedeki web sayfasına benzeyen uygulamaları reddedebilir](/docs/store-rejections).
 - **Sıfırdan yazılan uygulama.** Yazılımcı hem uygulamayı hem de sitenizle bağlantısını yazar. İstediğiniz ekranları birebir alırsınız; karşılığında, uygulama yaşadığı sürece ikisine de bakacak birine ihtiyacınız olur. Fikriniz bilinen hiçbir uygulama türüne benzemiyorsa bunu seçin.
 - **Eklentisi olan bir platform.** Kurs, ürün ve randevu ekranları hazırdır. Sitenizi bağlar; adınızı, logonuzu ve renklerinizi eklersiniz. Kendi kodunuz kadar özgür değilsiniz, bu yüzden önce platformun sitenizdeki eklentileri desteklediğinden emin olun.
 
-Kısa bir sınama: insanların sitenizde en çok yaptığı beş şeyi yazın. Bunlar satın almak, randevu almak, ders izlemek veya okumaksa bir platform yeter. Beşinden ikisi başka hiçbir uygulamada yoksa bir yazılımcıyla görüşün.
+Kısa bir test: insanların sitenizde en çok yaptığı beş şeyi yazın. Bunlar satın almak, randevu almak, ders izlemek veya okumaksa bir platform yeter. Beşinden ikisi başka hiçbir uygulamada yoksa bir yazılımcıyla görüşün.
 
 ## Sitenizin gerçekten bir uygulamaya ihtiyacı var mı?
 
@@ -234,10 +234,10 @@ Ziyaretçilerinizin çoğu aramadan gelip tek sayfa okuyup çıkıyorsa önce si
 
 Bu, içeriğinizi tutan eklentiye bağlıdır. Yallapp eklentisi şunları okur:
 
-- Tutor LMS, LearnPress, LifterLMS, MasterStudy LMS, Sensei LMS, Masteriyo veya LearnDash'teki **kurslar** bir [akademi uygulaması](/solutions/academy) olur. [Tutor LMS mobil uygulama](/blog/tutor-lms-mobile-app) için ayrı bir rehberimiz var.
+- Tutor LMS, LearnPress, LifterLMS, MasterStudy LMS, Sensei LMS, Masteriyo veya LearnDash'teki **kurslar** bir [akademi uygulaması](/solutions/academy) olur. [Tutor LMS mobil uygulaması](/blog/tutor-lms-mobile-app) için ayrı bir rehberimiz var.
 - WooCommerce'teki **ürünler** bir [mağaza uygulaması](/solutions/store) olur: sepet, kendi ödeme sayfanız ve sipariş bildirimleriyle. Ayrıntılar [WooCommerce mobil uygulama](/blog/woocommerce-mobile-app) yazısında.
 - Amelia, BookingPress veya LatePoint'teki **randevular** bir [randevu uygulaması](/solutions/bookings) olur; örneğin bir kuaför veya klinik için.
-- **Yazılar**; görselleri, kategorileri ve yazarlarıyla bir [haber ve blog uygulaması](/solutions/news) olur.
+- **Yazılar**; görselleri, kategorileri ve yazarlarıyla herkesin ücretsiz okuduğu bir [haber ve blog uygulaması](/solutions/news) olur.
 
 "Hakkımızda" gibi sıradan sayfalar kendiliğinden gelmez. Uygulamanın sayfalarını hazır bloklarla kurarsınız: banner'lar, ürün veya kurs listeleri, çalışma saatleri, iletişim düğmeleri ve diğerleri.
 
@@ -263,7 +263,7 @@ Yallapp'te iş şöyle yürür. Hiçbir adımda kod yazmazsınız.
 4. **Compatibility status** kartına bakın: bulduğu kurs, mağaza ve randevu eklentilerini listeler.
 5. **Uygulama kurulumu**'nda **WordPress sitem**'i seçip adresini girin; ardından ad, simge, renkler ve mağaza metinlerini ekleyin.
 6. Ana sayfayı ve alt sekmeleri düzenleyin, önizlemeyi tarayıcınızda veya telefonunuzda açın.
-7. Kurulumu bitirin, uygulamanız derlensin. Onu kendi hesaplarınızda sizin için biz yayınlarız: her pakette Google Play'de, Growth ve üzerinde App Store'da da.
+7. Kurulumu bitirdiğinizde uygulamanız derlenir. Onu kendi hesaplarınızda sizin için biz yayınlarız: her pakette Google Play'de, Growth ve üzerinde App Store'da da.
 
 Bütün ayarlar [WordPress eklentisini kurun](/docs/wordpress-plugin) rehberinde anlatılır.
 
@@ -273,7 +273,7 @@ Bütün ayarlar [WordPress eklentisini kurun](/docs/wordpress-plugin) rehberinde
 
 Uygulamanın sayfalarını, görünümünü ve dillerini panelden ayarlarsınız; değişiklikler uygulama bir sonraki açılışında görünür. Yeni sürüm yalnızca ad, simge veya logo değişince ya da uygulamanın kendisine yeni özellikler gelince gerekir.
 
-Bunun bir sonucu var: site kapalıyken uygulamanın yükleyeceği yeni bir şey olmaz. Uygulamadan sonra iyi bir barındırma daha da önem kazanır.
+Bunun bir sonucu var: site kapalıyken uygulamanın yükleyeceği yeni bir şey olmaz. Uygulamadan sonra iyi bir barındırma hizmeti daha da önem kazanır.
 
 ## En çok nerede takılınır?
 
@@ -286,7 +286,7 @@ Bunun bir sonucu var: site kapalıyken uygulamanın yükleyeceği yeni bir şey 
 
 Maliyet üç parçadan oluşur: platformun paketi ya da yazılımcının ücreti, Google'ın tek seferlik kayıt ücreti ve iPhone uygulaması istiyorsanız Apple'ın yıllık ücreti. Son ikisini doğrudan Google'a ve Apple'a ödersiniz. Paketlerimiz [fiyatlar sayfasında](/pricing); [mobil uygulama yaptırma fiyatları](/blog/mobile-app-cost) yazısı da her parçayı tek tek anlatır.
 
-Bir hesabın kartla ödediği ilk paketin ilk 7 günü ücretsizdir. Bu sürede uygulamanızı telefonda denemeniz için Android APK'sını alırsınız; süre bitmeden iptal ederseniz hiçbir şey ödemezsiniz. Önce bitmiş bir uygulamayı görmek isterseniz [demo sayfasından](/demo) birini yükleyin.`,
+Bir hesabın kartla ödediği ilk paketin ilk 7 günü ücretsizdir. Bu sürede, uygulamanızı telefonda denemeniz için yalnızca Android APK'sını alırsınız; süre bitmeden iptal ederseniz hiçbir şey ödemezsiniz. Önce bitmiş bir uygulama görmek isterseniz [demo sayfasından](/demo) bir Android telefona demo uygulamalarımızdan birini yükleyin.`,
       faq: [
         {
           q: "WordPress sitemi uygulamaya çevirmek için kod bilmem gerekir mi?",
@@ -301,12 +301,12 @@ Bir hesabın kartla ödediği ilk paketin ilk 7 günü ücretsizdir. Bu sürede 
           a: "Hayır. İçeriğiniz, üyeleriniz ve ödeme sayfanız WordPress'te kalır, uygulama onları oradan okur. Uygulamanın kendi sayfaları ve görünümü Yallapp panelinde ayarlanır.",
         },
         {
-          q: "Tek bir site için hem mağaza hem kurs uygulaması olur mu?",
-          a: "Bir hesapta birden fazla uygulama olabilir; her birinin türü, kurulumu ve paketi ayrıdır. Mağazanız yalnızca kurs satıyorsa iki uygulama gerekmez: WooCommerce, akademi uygulamasındaki ücretli kursların ödeme sayfası olabilir.",
+          q: "Sitemde hem kurslar hem mağaza var. Hangi uygulama türünü seçmeliyim?",
+          a: "İnsanların en çok hangisi için geri geldiğine bakın: uygulama türü ekranları belirler ve sonradan değiştirilebilir. Mağazanız yalnızca kurs satıyorsa akademi uygulamasını seçin; WooCommerce, ücretli kursların ödeme sayfası olabilir.",
         },
         {
           q: "Sitem desteklemediğiniz bir eklenti kullanıyorsa ne olur?",
-          a: "Bir yazılımcı, belgeli API'mizi web sitenizden sunabilir; bu yol akademi, mağaza, randevu ve haber uygulamaları içindir. Ya da uygulamanın içeriğini Yallapp panelinden yönetirsiniz.",
+          a: "Bir yazılımcı, belgelerini yayınladığımız API ile sitenizi bağlayabilir; bu yol akademi, mağaza, randevu ve haber uygulamaları içindir. Ya da uygulamanın içeriğini Yallapp panelinden yönetirsiniz.",
         },
       ],
     },

@@ -83,6 +83,6 @@ test("Site editor: edit a heading on the page, add a widget, reorder, publish, a
   await again.getByRole("button", { name: "Publish" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Published. Visitors see version 2" })).toBeVisible();
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "Your business, as your own mobile app." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Make a mobile app for your business" })).toBeVisible();
   await expect(page.locator("main").getByText("Fresh from the site editor")).toHaveCount(0);
 });
