@@ -68,8 +68,8 @@ export function auditChanges(before: unknown, after: unknown): AuditChanges | nu
 }
 
 export interface AuditInput {
-  /** The team member who made the change. */
-  actor: Pick<User, "id" | "email">;
+  /** The team member who made the change; 324 without an id, what made it by itself, named in `email` ("GitHub: someone"). */
+  actor: Pick<User, "id" | "email"> | { id: null; email: string };
   action: AuditAction;
   target: { type: AuditTargetType; id?: string | number | null };
   /** The client the change concerns, so it shows on their page. */
