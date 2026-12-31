@@ -14,16 +14,17 @@ export interface ShelfProduct {
   icon: IconName;
   /** A theme's picture (public/), shown beside its card. */
   picture?: string;
-  name: "yalla.connectorName" | "yalla.lmsName" | "yalla.examsName" | "yalla.themeName";
-  text: "yalla.connectorCard" | "yalla.lmsCard" | "yalla.examsCard" | "yalla.themeCard";
+  name: "yalla.connectorName" | "yalla.lmsName" | "yalla.examsName" | "yalla.seasonsName" | "yalla.themeName";
+  text: "yalla.connectorCard" | "yalla.lmsCard" | "yalla.examsCard" | "yalla.seasonsCard" | "yalla.themeCard";
   /** The third step: where its code goes in WordPress. */
-  enterCode: "yalla.stepConnector" | "yalla.stepLms" | "yalla.stepExams" | "yalla.stepTheme";
+  enterCode: "yalla.stepConnector" | "yalla.stepLms" | "yalla.stepExams" | "yalla.stepSeasons" | "yalla.stepTheme";
 }
 
 export const SHELF: readonly ShelfProduct[] = [
   { product: "yallapp", kind: "plugin", icon: "link", name: "yalla.connectorName", text: "yalla.connectorCard", enterCode: "yalla.stepConnector" },
   { product: "yalla_lms", kind: "plugin", icon: "school", name: "yalla.lmsName", text: "yalla.lmsCard", enterCode: "yalla.stepLms" },
   { product: "yalla_exams", kind: "plugin", icon: "quiz", name: "yalla.examsName", text: "yalla.examsCard", enterCode: "yalla.stepExams" },
+  { product: "yalla_seasons", kind: "plugin", icon: "celebration", name: "yalla.seasonsName", text: "yalla.seasonsCard", enterCode: "yalla.stepSeasons" },
   { product: "yalla_theme", kind: "theme", icon: "palette", picture: "/brand/yalla-theme.webp", name: "yalla.themeName", text: "yalla.themeCard", enterCode: "yalla.stepTheme" },
 ];
 

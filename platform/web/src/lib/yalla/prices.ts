@@ -16,6 +16,8 @@ export const DEFAULT_YALLA_PRICES: Record<YallaItem, YallaItemPrice> = {
   yalla_theme: { usdCents: 30000, egpCents: null },
   // 251 Yalla Exams, seeded as the other products; the team sets its price.
   yalla_exams: { usdCents: 30000, egpCents: null },
+  // 321 Yalla Seasons comes with the others; no price (0) until the team sets one, and then it is sold on its own too.
+  yalla_seasons: { usdCents: 0, egpCents: null },
   bundle: { usdCents: 40000, egpCents: null },
 };
 
@@ -96,6 +98,8 @@ export function yallaPriceAsYallapp(price: YallaItemPrice, percent: number, egpP
 
 /** What a client sees and pays for an item with Yallapp's gateway; null when it can't be charged right now. */
 export function yallaItemOffer(price: YallaItemPrice, percent: number, display: DisplayCurrency, provider: PaymentProviderId, egpPerUsd: number | null | undefined): Offer | null {
+  // 321 No price set: it isn't sold.
+  if (price.usdCents <= 0) return null;
   // 291.13 Shown and charged in dollars (Stripe, PayPal, iyzico): sold without pounds or a rate.
   if (display === "USD" && chargeCurrencyFor(provider) === "USD") {
     const usd = { cents: discounted(price.usdCents, percent), currency: "USD" as const };

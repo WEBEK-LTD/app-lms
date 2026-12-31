@@ -17,6 +17,7 @@ const RELEASES = [
   ["yallapp", "yallapp/yallapp.php", "0.3.21"],
   ["yalla_lms", "yalla-lms/yalla-lms.php", "9.3.21"],
   ["yalla_exams", "yalla-exams/yalla-exams.php", "9.3.21"],
+  ["yalla_seasons", "yalla-seasons/yalla-seasons.php", "9.3.21"],
   ["yalla_theme", "yalla/style.css", "9.3.21"],
 ] as const;
 let admin: Page;
@@ -80,7 +81,7 @@ test("a Business client finds every product, downloads what is theirs and is off
   await expect(own.getByRole("heading", { name: "Plugins & themes", level: 1 })).toBeVisible();
 
   const plugins = own.getByRole("region", { name: "WordPress plugins" });
-  await expect(plugins.locator("[data-product]")).toHaveCount(3);
+  await expect(plugins.locator("[data-product]")).toHaveCount(4);
   await expect(own.getByRole("region", { name: "Themes" }).locator("[data-product]")).toHaveCount(1);
 
   // The plugin that connects the website: its version, the licence key for its owner, its zip.
@@ -92,8 +93,8 @@ test("a Business client finds every product, downloads what is theirs and is off
   const zipOf = async (href: string) => own.request.get(href);
   expect((await zipOf("/api/dashboard/plugin")).headers()["content-type"]).toBe("application/zip");
 
-  // The plan includes Yalla LMS and the theme.
-  for (const product of ["yalla_lms", "yalla_theme"]) {
+  // The plan includes Yalla LMS and the theme, and Yalla Seasons comes with them.
+  for (const product of ["yalla_lms", "yalla_theme", "yalla_seasons"]) {
     const card = own.locator(`[data-product="${product}"]`);
     await expect(card).toContainText("Included in your plan");
     const file = await zipOf((await card.getByRole("link", { name: "Download" }).getAttribute("href"))!);

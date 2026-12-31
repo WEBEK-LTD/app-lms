@@ -28,7 +28,7 @@ import { maskYallaCode, releaseAllowance, sitesOfCode } from "@/lib/yalla/codes"
 import { yallaOffer } from "@/lib/yalla/offer";
 import { yallaItemOffer } from "@/lib/yalla/prices";
 import { SHELF, type ShelfProduct } from "@/lib/yalla/shelf";
-import { isYallaItem, isYallaProduct, productsOfItem, YALLA_PRODUCTS, type YallaBilling, type YallaCodeStatus, type YallaItem, type YallaProduct } from "@/lib/yalla/types";
+import { holdingOf, isYallaItem, isYallaProduct, productsOfItem, YALLA_PRODUCTS, type YallaBilling, type YallaCodeStatus, type YallaItem, type YallaProduct } from "@/lib/yalla/types";
 import { releaseYallaSiteAction, setYallaRenewalAction } from "@/app/actions/yalla";
 import { YallaBuyForm } from "./buy-form";
 import { YallaCodeReveal } from "./code-reveal";
@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("yalla.title") };
 }
 
-const ITEM_NAME = { yalla_lms: "yalla.lmsName", yalla_theme: "yalla.themeName", yalla_exams: "yalla.examsName", bundle: "yalla.bundleName" } as const;
+const ITEM_NAME = { yalla_lms: "yalla.lmsName", yalla_theme: "yalla.themeName", yalla_exams: "yalla.examsName", yalla_seasons: "yalla.seasonsName", bundle: "yalla.bundleName" } as const;
 const PERIOD = { year: "yalla.perYear", month: "yalla.perMonth", once: "yalla.once" } as const satisfies Record<YallaBilling, string>;
 const BUY_TEXT = { year: "yalla.buyText", month: "yalla.buyTextMonth", once: "yalla.buyTextOnce" } as const satisfies Record<YallaBilling, string>;
 const SOURCE = { plan: "yalla.sourcePlan", addon: "yalla.sourceAddon", purchase: "yalla.sourcePurchase" } as const satisfies Record<YallaSource, string>;
@@ -80,11 +80,13 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
   const productNames = (products: readonly YallaProduct[]) => products.map((p) => t(ITEM_NAME[p])).join(" · ");
   const forGood = (p: YallaProduct) => Boolean(account.owned[p] && isLifetimeEnd(account.owned[p]!.activeUntil));
   // The products this page is about: those on sale, and any the account has or had.
-  const shownProducts = YALLA_PRODUCTS.filter((p) => catalog.items.includes(p) || account.included[p] || account.held.includes(p) || account.entitlements.some((e) => e.product === p));
-  const includedAll = shownProducts.every((p) => account.included[p]);
+  // 321 Yalla Seasons, which comes with any of them, once it has a release.
+  const companion = (p: YallaProduct) => p === "yalla_seasons" && Boolean(catalog.latest[p] && (holdingOf(account.included, p) || holdingOf(account.owned, p) || account.held.length));
+  const shownProducts = YALLA_PRODUCTS.filter((p) => catalog.items.includes(p) || companion(p) || account.included[p] || account.held.includes(p) || account.entitlements.some((e) => e.product === p));
+  const includedAll = shownProducts.every((p) => holdingOf(account.included, p));
   // 320 What the plan includes and its free trial holds isn't sold either: it opens with the plan's first payment.
-  const waits = (item: YallaItem) => productsOf(item).some((p) => account.held.includes(p));
-  const sellable = offer.items.filter((i) => !waits(i.item) && !productsOf(i.item).some((p) => account.included[p]));
+  const waits = (item: YallaItem) => productsOf(item).some((p) => account.held.includes(p) || (p === "yalla_seasons" && account.held.length > 0));
+  const sellable = offer.items.filter((i) => !waits(i.item) && !productsOf(i.item).some((p) => holdingOf(account.included, p)) && !(i.item === "yalla_seasons" && i.owned && !account.owned.yalla_seasons));
   const ownsAny = YALLA_PRODUCTS.some((p) => account.owned[p] || account.entitlements.some((e) => e.product === p));
   // 92.6b A client under an active agency buys Yalla LMS from its agency, at its prices (its plan page), never from Yallapp.
   const viaAgency = client.agencyId ? await store.getAgency(client.agencyId).then((a) => (a?.status === "active" ? a : null)) : null;
@@ -170,16 +172,21 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
     if (!isYallaProduct(shelf.product)) return connectorCard(shelf);
     const p = shelf.product;
     if (!shownProducts.includes(p)) return null;
-    const included = account.included[p];
-    const ent = account.entitlements.find((e) => e.product === p) ?? null;
-    const has = Boolean(included || account.owned[p]);
+    const included = holdingOf(account.included, p);
+    const own = account.entitlements.find((e) => e.product === p) ?? null;
+    // 321 Yalla Seasons comes with what the account has: no price, no Buy and no renewal of its own then.
+    const withOthers = !included && !account.owned[p] ? holdingOf(account.owned, p) : undefined;
+    const ent = withOthers ? null : own;
+    const has = Boolean(included || account.owned[p] || withOthers);
     // 320 The plan has it, and its free trial holds it: it opens with the first payment.
-    const waiting = account.held.includes(p);
+    const waiting = !has && waits(p);
     const lifetime = Boolean(ent && isLifetimeEnd(ent.activeUntil));
     const release = catalog.latest[p] ?? null;
     const item = offer.items.find((i) => i.item === p) ?? null;
     const state = included
       ? { tone: "success" as const, words: t("yalla.withPlan") }
+      : withOthers
+        ? { tone: "success" as const, words: t("yalla.withOthers") }
       : waiting
         ? { tone: "info" as const, words: t("trial.opensLater") }
         : !ent
@@ -196,7 +203,7 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
       <ProductCard
         key={p}
         data-yalla-item={p}
-        data-yalla-owned={included || ent ? p : undefined}
+        data-yalla-owned={included || ent || withOthers ? p : undefined}
         shelf={shelf}
         text={text}
         release={release}

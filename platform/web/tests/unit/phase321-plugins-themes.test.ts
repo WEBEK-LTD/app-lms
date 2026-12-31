@@ -1,12 +1,23 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { ar, en, tr } from "@/i18n/dashboard/yalla";
 import { ar as addonsAr, tr as addonsTr } from "@/i18n/dashboard/addons";
 import { licensePageName } from "@/lib/app/label";
 import { PLUGIN_PRODUCTS } from "@/lib/data/types";
 import { megabytes, SHELF } from "@/lib/yalla/shelf";
 import { YALLA_PAGE } from "@/lib/yalla/notify";
+import { parseSiteInfo, yallaLicense, yallaSeasonsUpdate } from "@/lib/license/service";
+import { clearPlatformSettingsCache } from "@/lib/settings/platform";
+import { accountYalla } from "@/lib/yalla/access";
+import { catalogOf } from "@/lib/yalla/catalog";
+import { revealYallaCode } from "@/lib/yalla/codes";
+import { checkYallaDownload, yallaDownloadUrl } from "@/lib/yalla/download";
+import { yallaOffer } from "@/lib/yalla/offer";
+import { giveYallaYear } from "@/lib/yalla/payment";
+import { DEFAULT_YALLA_PRICES, yallaItemOffer } from "@/lib/yalla/prices";
+import { holdingOf, type YallaItem, type YallaProduct } from "@/lib/yalla/types";
+import { days, KEY, NOW, paidRow, setupClient } from "./helpers";
 
 describe("321 Plugins & themes", () => {
   it("has a card for every product we release, once, with its words in every language and its picture", () => {
@@ -27,5 +38,66 @@ describe("321 Plugins & themes", () => {
 
   it("writes a zip's size in megabytes", () => {
     expect([0, 507_566, 10_903_895].map(megabytes)).toEqual(["0.1", "0.5", "10.4"]);
+  });
+});
+
+describe("321.5 Yalla Seasons", () => {
+  beforeEach(() => clearPlatformSettingsCache());
+  const NO_FLOOR = { floorMs: 0 };
+  const release = { id: "s1", product: "yalla_seasons" as const, version: "1.0.1", changelog: "- Seasons", requiresWp: "6.0", requiresPhp: "7.4", testedWp: "6.8", blobKey: "plugin/yalla-seasons-1.0.1.zip", size: 10, sha256: "x".repeat(64), published: true, createdAt: NOW };
+
+  async function has(item: YallaItem) {
+    const setup = await setupClient({ activate: false });
+    await giveYallaYear(setup.store, { clientId: setup.client.id, item, now: NOW, encryptionKey: KEY, payment: await paidRow(setup.store, setup.client.id, "pay-1", { purpose: "yalla" }) });
+    await setup.store.createRelease(release);
+    return { ...setup, plain: revealYallaCode((await setup.store.getYallaCodeOfClient(setup.client.id))!, KEY) };
+  }
+  function site(code: string, product: YallaProduct, url = "https://academy.test/") {
+    const parsed = parseSiteInfo({ license_key: code, product, site_url: url, plugin_version: "1.0.0" });
+    if (!parsed.ok) throw new Error(JSON.stringify(parsed.result));
+    return parsed.value;
+  }
+
+  it("comes with any other product: its licence, its updates and its download, until that one ends", async () => {
+    const { store, client, plain } = await has("yalla_theme");
+    const account = await accountYalla(store, client, NOW);
+    expect(Object.keys(account.owned)).toEqual(["yalla_theme"]);
+    expect(holdingOf(account.owned, "yalla_seasons")?.product).toBe("yalla_theme");
+    expect(await yallaLicense(store, site(plain, "yalla_seasons"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 200, body: { status: "active", source: "purchase", products: ["yalla_theme", "yalla_seasons"] } });
+    // The others' answers are as they were.
+    expect(await yallaLicense(store, site(plain, "yalla_theme"), NOW, "check", NO_FLOOR)).toMatchObject({ status: 200, body: { products: ["yalla_theme"] } });
+    expect(await yallaLicense(store, site(plain, "yalla_lms"), NOW, "check", NO_FLOOR)).toMatchObject({ status: 403 });
+    const query = (url: string) => new URLSearchParams({ license_key: plain, site_url: url, version: "1.0.0" });
+    expect(await yallaSeasonsUpdate(store, query("https://academy.test/"), NOW, (r) => `https://dl.test/${r.id}`, NO_FLOOR)).toMatchObject({ status: 200, body: { version: "1.0.1", download_url: "https://dl.test/s1" } });
+    expect(await yallaSeasonsUpdate(store, query("https://other.test/"), NOW, () => "x", NO_FLOOR)).toEqual({ status: 204 });
+    const url = new URL(yallaDownloadUrl("https://yallapp.test", client.id, "s1", "secret", NOW));
+    expect(await checkYallaDownload(store, url, client, "u1", "secret", NOW)).toMatchObject({ ok: true, release: { id: "s1" } });
+    // The theme's year over: neither.
+    const later = days(400);
+    expect(await yallaLicense(store, site(plain, "yalla_seasons"), later, "check", NO_FLOOR)).toMatchObject({ status: 200, body: { status: "expired" } });
+    expect(await checkYallaDownload(store, new URL(yallaDownloadUrl("https://yallapp.test", client.id, "s1", "secret", later)), client, "u1", "secret", later)).toMatchObject({ ok: false, reason: "not_yours" });
+  });
+
+  it("goes with a plan that includes any of them, and gives nothing the other way round", async () => {
+    const plan = await setupClient({ plan: "business" });
+    expect(holdingOf((await accountYalla(plan.store, plan.client, NOW)).included, "yalla_seasons")).toBeTruthy();
+    const none = await setupClient({ plan: "growth" });
+    const empty = await accountYalla(none.store, none.client, NOW);
+    expect(holdingOf(empty.included, "yalla_seasons") ?? holdingOf(empty.owned, "yalla_seasons")).toBeUndefined();
+    const alone = await has("yalla_seasons");
+    expect(await yallaLicense(alone.store, site(alone.plain, "yalla_seasons"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 200, body: { products: ["yalla_seasons"] } });
+    expect(await yallaLicense(alone.store, site(alone.plain, "yalla_theme"), NOW, "check", NO_FLOOR)).toMatchObject({ status: 403 });
+  });
+
+  it("is sold on its own only with a release and a price of the team's", async () => {
+    expect(catalogOf(null, [release]).items).not.toContain("yalla_seasons");
+    expect(yallaItemOffer(DEFAULT_YALLA_PRICES.yalla_seasons, 0, "USD", "stripe", 50)).toBeNull();
+    const priced = { prices: { yalla_seasons: { usdCents: 4900, egpCents: null } } };
+    expect(catalogOf(priced, []).items).not.toContain("yalla_seasons");
+    const catalog = catalogOf(priced, [release]);
+    expect(catalog.items).toEqual(["yalla_lms", "yalla_theme", "yalla_seasons", "bundle"]);
+    const { store, client } = await has("yalla_theme");
+    const offer = yallaOffer(await accountYalla(store, client, NOW), catalog.prices, "USD", 50, { items: catalog.items });
+    expect(offer.items.find((i) => i.item === "yalla_seasons")).toMatchObject({ owned: true, finalCents: 4900 });
   });
 });

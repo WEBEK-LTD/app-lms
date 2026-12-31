@@ -8,7 +8,7 @@ import { inflateRawSync } from "node:zlib";
  * and the main file's first bytes are read; nothing else is unpacked.
  */
 
-export type ReleaseProduct = "yallapp" | "yalla_lms" | "yalla_theme" | "yalla_exams";
+export type ReleaseProduct = "yallapp" | "yalla_lms" | "yalla_theme" | "yalla_exams" | "yalla_seasons";
 
 /** Each product's folder in its zip, and the file whose header holds its version (as WordPress reads it). */
 export const RELEASE_LAYOUT: Record<ReleaseProduct, { folder: string; main: string }> = {
@@ -17,6 +17,8 @@ export const RELEASE_LAYOUT: Record<ReleaseProduct, { folder: string; main: stri
   yalla_theme: { folder: "yalla", main: "yalla/style.css" },
   // 251 Yalla Exams, a plugin like Yalla LMS.
   yalla_exams: { folder: "yalla-exams", main: "yalla-exams/yalla-exams.php" },
+  // 321 Yalla Seasons, the occasions' decorations.
+  yalla_seasons: { folder: "yalla-seasons", main: "yalla-seasons/yalla-seasons.php" },
 };
 
 const LOCAL_FILE = 0x04034b50;

@@ -61,11 +61,14 @@ export async function saveYallaPricesAction(_: FormState, formData: FormData): P
     const period = (values[`${item}_billing`] = String(formData.get(`${item}_billing`) ?? "year").trim());
     const usdCents = readUsd(usd);
     const egpCents = readEgp(egp);
-    if (usdCents === null) errors[`${item}_usd`] = "Enter a price in dollars, from 1 to 100000.";
+    // 321 Yalla Seasons comes with the others: left empty, it has no price and isn't sold on its own.
+    const unsold = item === "yalla_seasons" && usd === "" && egp === "";
+    if (usdCents === null && !unsold) errors[`${item}_usd`] = "Enter a price in dollars, from 1 to 100000.";
     if (egpCents === undefined) errors[`${item}_egp`] = "Enter a price in pounds, or leave it empty for the dollars at the rate.";
     if (!isYallaBilling(period)) errors[`${item}_billing`] = "Choose a year, a month or once.";
     else billing[item] = period;
-    if (usdCents !== null && egpCents !== undefined) prices[item] = { usdCents, egpCents };
+    if (unsold) prices[item] = { usdCents: 0, egpCents: null };
+    else if (usdCents !== null && egpCents !== undefined) prices[item] = { usdCents, egpCents };
   }
   if (Object.keys(errors).length) return { errors, values, message: "Check the prices marked below. Nothing was saved." };
   const store = await getStore();

@@ -16,7 +16,7 @@ import { tabClass, tabsBox } from "@/app/admin/kit";
 export const metadata: Metadata = { title: "App & plugin versions" };
 
 /** 251 Each product's name in the list and its filter. */
-const PRODUCT_NAME: Record<PluginProduct, string> = { yallapp: "Yallapp plugin", yalla_lms: "Yalla LMS", yalla_theme: "Yalla theme", yalla_exams: "Yalla Exams" };
+const PRODUCT_NAME: Record<PluginProduct, string> = { yallapp: "Yallapp plugin", yalla_lms: "Yalla LMS", yalla_theme: "Yalla theme", yalla_exams: "Yalla Exams", yalla_seasons: "Yalla Seasons" };
 
 export default async function ReleasesPage({ searchParams }: PageProps<"/admin/releases">) {
   const { adminRole } = await requireAdmin();
@@ -27,6 +27,7 @@ export default async function ReleasesPage({ searchParams }: PageProps<"/admin/r
   const latestLms = latestRelease(all, "yalla_lms");
   const latestTheme = latestRelease(all, "yalla_theme");
   const latestExams = latestRelease(all, "yalla_exams");
+  const latestSeasons = latestRelease(all, "yalla_seasons");
   const latestIds = new Set(PLUGIN_PRODUCTS.map((p) => latestRelease(all, p)?.id).filter(Boolean));
   const only = PLUGIN_PRODUCTS.find((p) => p === query.product) ?? null;
   const releases = only ? all.filter((r) => (r.product ?? "yallapp") === only) : all;
@@ -41,6 +42,7 @@ export default async function ReleasesPage({ searchParams }: PageProps<"/admin/r
           {latestLms ? ` Yalla LMS: ${latestLms.version}.` : ""}
           {latestTheme ? ` Yalla theme: ${latestTheme.version}.` : ""}
           {latestExams ? ` Yalla Exams: ${latestExams.version}.` : ""}
+          {latestSeasons ? ` Yalla Seasons: ${latestSeasons.version}.` : ""}
         </span>
       </div>
 

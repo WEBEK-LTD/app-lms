@@ -1,7 +1,7 @@
 import type { DisplayCurrency } from "../billing/prices";
 import type { AccountYalla } from "./access";
 import { amountText, discounted, yallaPriceAsYallapp } from "./prices";
-import { DEFAULT_BUNDLE, productsOfItem, type YallaBilling, type YallaItem, type YallaItemPrice, type YallaProduct } from "./types";
+import { DEFAULT_BUNDLE, holdingOf, productsOfItem, type YallaBilling, type YallaItem, type YallaItemPrice, type YallaProduct, YALLA_PRODUCTS } from "./types";
 
 /** 238 One item of the offer, as GET /plugin/yalla-lms/offer and the dashboard show it. */
 export interface YallaOfferItem {
@@ -38,11 +38,13 @@ export const ITEMS_238: readonly YallaItem[] = ["yalla_lms", "yalla_theme", "bun
  * 251 The items on sale: Yalla LMS and the theme (sold since 238), Yalla
  * Exams once it has a published release (nothing to download before), and
  * the bundle when every product it gives is on sale. The order is 238's,
- * with Yalla Exams before the bundle.
+ * with Yalla Exams before the bundle. 321 Yalla Seasons needs a release and
+ * a price of the team's (`seasonsPriced`): until then it only comes with
+ * the others.
  */
-export function yallaItemsOnSale(released: readonly YallaProduct[], bundle: readonly YallaProduct[] = DEFAULT_BUNDLE): YallaItem[] {
-  const has = (p: YallaProduct) => p !== "yalla_exams" || released.includes(p);
-  const products: YallaItem[] = (["yalla_lms", "yalla_theme", "yalla_exams"] as const).filter(has);
+export function yallaItemsOnSale(released: readonly YallaProduct[], bundle: readonly YallaProduct[] = DEFAULT_BUNDLE, seasonsPriced = false): YallaItem[] {
+  const has = (p: YallaProduct) => (p !== "yalla_exams" && p !== "yalla_seasons") || released.includes(p);
+  const products: YallaItem[] = YALLA_PRODUCTS.filter((p) => has(p) && (p !== "yalla_seasons" || seasonsPriced));
   return bundle.every(has) ? [...products, "bundle"] : products;
 }
 
@@ -68,8 +70,8 @@ export function yallaOffer(account: OfferAccount | null, prices: Record<YallaIte
       const percent = account?.activePlan ? (account.discounts?.[item] ?? account.discountPercent) : 0;
       return {
         item,
-        owned: account ? products.every((p) => account.owned[p] !== undefined) : false,
-        included: account ? products.every((p) => account.included[p] !== undefined) : false,
+        owned: account ? products.every((p) => holdingOf(account.owned, p) !== undefined) : false,
+        included: account ? products.every((p) => holdingOf(account.included, p) !== undefined) : false,
         listCents: centsIn(prices[item], 0, currency, egpPerUsd),
         finalCents: centsIn(prices[item], percent, currency, egpPerUsd),
         discountPercent: percent,
