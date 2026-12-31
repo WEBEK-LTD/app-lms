@@ -7,6 +7,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
+if ( yalla_fl_active() ) {
+	yalla_fl_ticket( isset( $args['id'] ) ? (int) $args['id'] : get_the_ID(), isset( $args['heading'] ) ? (string) $args['heading'] : 'h3' );
+	return;
+}
+
 $yalla_c = yalla_theme_course( isset( $args['id'] ) ? (int) $args['id'] : get_the_ID() );
 if ( ! $yalla_c ) {
 	return;

@@ -45,7 +45,7 @@ function yalla_theme_tpl_all() {
 	static $all = null;
 	if ( null === $all ) {
 		$all = array();
-		foreach ( array( 'design', 'code', 'business', 'languages', 'photo', 'exams', 'yalla-academy' ) as $slug ) {
+		foreach ( array( 'design', 'code', 'business', 'languages', 'photo', 'exams', 'fluent', 'yalla-academy' ) as $slug ) {
 			$def = require YALLA_THEME_DIR . 'inc/templates/' . $slug . '.php';
 			if ( is_array( $def ) ) {
 				$all[ $slug ] = $def;
@@ -617,7 +617,7 @@ add_action( 'admin_post_yalla_tpl_manage', 'yalla_theme_tpl_post' );
 function yalla_theme_tpl_labels( array $t ) {
 	$d = isset( $t['design'] ) ? (array) $t['design'] : array();
 	return array(
-		'style' => isset( $d['style'] ) && 'yalla-academy' === $d['style'] ? 'Yalla Academy' : ( isset( $d['style'] ) && 'noir' === $d['style'] ? _x( 'Noir', 'theme style name', 'yalla' ) : _x( 'Academy', 'theme style name', 'yalla' ) ),
+		'style' => isset( $d['style'] ) && in_array( $d['style'], array( 'yalla-academy', 'fluent' ), true ) ? ( 'fluent' === $d['style'] ? 'Fluent' : 'Yalla Academy' ) : ( isset( $d['style'] ) && 'noir' === $d['style'] ? _x( 'Noir', 'theme style name', 'yalla' ) : _x( 'Academy', 'theme style name', 'yalla' ) ),
 		'mode'  => isset( $d['mode'] ) && 'dark' === $d['mode'] ? __( 'Dark', 'yalla' ) : __( 'Light', 'yalla' ),
 	);
 }
@@ -726,6 +726,7 @@ function yalla_theme_tpl_screen() {
 			<button type="button" class="ylt-chip" data-filter="academy" aria-pressed="false"><?php echo esc_html_x( 'Academy', 'theme style name', 'yalla' ); ?></button>
 			<button type="button" class="ylt-chip" data-filter="noir" aria-pressed="false"><?php esc_html_e( 'Noir', 'yalla' ); ?></button>
 			<button type="button" class="ylt-chip" data-filter="yalla-academy" aria-pressed="false">Yalla Academy</button>
+			<button type="button" class="ylt-chip" data-filter="fluent" aria-pressed="false">Fluent</button>
 			<button type="button" class="ylt-chip" data-filter="light" aria-pressed="false"><?php esc_html_e( 'Light', 'yalla' ); ?></button>
 			<button type="button" class="ylt-chip" data-filter="dark" aria-pressed="false"><?php esc_html_e( 'Dark', 'yalla' ); ?></button>
 		</div>
@@ -739,7 +740,7 @@ function yalla_theme_tpl_screen() {
 				$webp  = yalla_theme_tpl_image( $slug, 'card', 'webp' );
 				$using = ! empty( $cur['slug'] ) && $slug === $cur['slug'];
 				?>
-			<article class="ylt-card" data-slug="<?php echo esc_attr( $slug ); ?>" data-style="<?php echo esc_attr( in_array( $d['style'], array( 'noir', 'yalla-academy' ), true ) ? $d['style'] : 'academy' ); ?>" data-mode="<?php echo esc_attr( 'dark' === $d['mode'] ? 'dark' : 'light' ); ?>">
+			<article class="ylt-card" data-slug="<?php echo esc_attr( $slug ); ?>" data-style="<?php echo esc_attr( in_array( $d['style'], array( 'noir', 'yalla-academy', 'fluent' ), true ) ? $d['style'] : 'academy' ); ?>" data-mode="<?php echo esc_attr( 'dark' === $d['mode'] ? 'dark' : 'light' ); ?>">
 				<button type="button" class="ylt-shot" data-open="preview" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: template name */ __( 'Preview %s', 'yalla' ), $t['name'] ) ); ?>">
 					<?php if ( $jpg ) : ?>
 					<picture>
@@ -763,7 +764,7 @@ function yalla_theme_tpl_screen() {
 					<ul class="ylt-tags">
 						<li><?php echo esc_html( $lab['style'] ); ?></li>
 						<li><?php echo esc_html( $lab['mode'] ); ?></li>
-						<li><?php echo esc_html( $d['font_latin'] ); ?></li>
+						<li><?php echo esc_html( $d['font_latin'] ? $d['font_latin'] : 'Schibsted Grotesk' ); ?></li>
 					</ul>
 					<?php
 					$photos = $lms ? yalla_theme_tpl_photos_text( $t ) : '';

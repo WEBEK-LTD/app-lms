@@ -13,7 +13,8 @@ defined( 'ABSPATH' ) || exit;
  * @return string
  */
 function yalla_theme_fonts_url() {
-	if ( ! get_theme_mod( 'yalla_google_fonts', true ) ) {
+	// Fluent carries its fonts with it, unless another one was chosen.
+	if ( ! get_theme_mod( 'yalla_google_fonts', true ) || ( 'fluent' === yalla_theme_style() && ! get_theme_mod( 'yalla_font_latin', '' ) && ! get_theme_mod( 'yalla_font_arabic', '' ) ) ) {
 		return '';
 	}
 	$fonts = yalla_theme_fonts();
@@ -105,7 +106,7 @@ function yalla_theme_html_attributes( $output ) {
 		return $output;
 	}
 	$mode = yalla_theme_mode();
-	return $output . ' data-yl-style="' . esc_attr( yalla_theme_style() ) . '" data-yl-theme="' . esc_attr( $mode ) . '" data-yl-mode="' . esc_attr( 'auto' === $mode ? 'light' : $mode ) . '"';
+	return $output . ' data-yl-style="' . esc_attr( yalla_theme_base_style() ) . '"' . ( 'fluent' === yalla_theme_style() ? ' data-yl-look="fluent"' : '' ) . ' data-yl-theme="' . esc_attr( $mode ) . '" data-yl-mode="' . esc_attr( 'auto' === $mode ? 'light' : $mode ) . '"';
 }
 add_filter( 'language_attributes', 'yalla_theme_html_attributes' );
 

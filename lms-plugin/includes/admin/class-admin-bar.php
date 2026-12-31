@@ -124,6 +124,8 @@ final class Admin_Bar {
 				$panel = $mod ? $mod : '#0a2a47';
 			} elseif ( 'noir' === $style ) {
 				$panel = '#0b0b0c';
+			} elseif ( 'fluent' === $style ) {
+				$panel = '#141418';
 			} else {
 				$panel = function_exists( 'yalla_theme_panel' ) ? yalla_theme_panel() : '#0f3a32';
 			}

@@ -338,7 +338,7 @@ function yalla_editor_theme_widgets() {
 			'render'   => function ( array $s ) {
 				$media = ! empty( $s['image']['id'] ) ? (int) $s['image']['id'] : yalla_theme_hero_media();
 				$img   = $media && has_post_thumbnail( $media ) ? (int) get_post_thumbnail_id( $media ) : ( $media && wp_attachment_is_image( $media ) ? $media : 0 );
-				$noir  = 'noir' === yalla_theme_style();
+				$noir  = 'noir' === yalla_theme_base_style();
 				$out   = '<div class="yl-top yl-top--home yl-el-top' . ( $img ? ' has-media' : '' ) . '">';
 				if ( $img && $noir ) {
 					$out .= '<div class="yl-top-media" aria-hidden="true">' . wp_get_attachment_image(
@@ -662,7 +662,7 @@ function yalla_editor_theme_widgets() {
 
 	/* Why us */
 	$items = array();
-	foreach ( yalla_theme_why_items( 'noir' === yalla_theme_style() ) as $i => $it ) {
+	foreach ( yalla_theme_why_items( 'noir' === yalla_theme_base_style() ) as $i => $it ) {
 		$items[] = array(
 			'_id'   => 'w' . ( $i + 1 ),
 			'icon'  => $it[0],

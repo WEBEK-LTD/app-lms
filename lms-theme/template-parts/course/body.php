@@ -16,7 +16,7 @@ $yalla_c         = yalla_theme_course( $yalla_cid );
 $yalla_st        = yalla_theme_course_state( $yalla_cid );
 $yalla_s         = $yalla_st['s'];
 $yalla_f         = $yalla_st['feature'];
-$yalla_noir      = 'noir' === yalla_theme_style();
+$yalla_noir      = 'noir' === yalla_theme_base_style();
 $yalla_tree      = $yalla_st['tree'];
 $yalla_show_tree = $yalla_tree && ( ! $yalla_s['coming_soon'] || $yalla_s['curriculum_preview'] || 'publish' === get_post_status( $yalla_cid ) );
 $yalla_learn     = $yalla_f( 'benefits' ) ? Course::lines( $yalla_cid, 'benefits' ) : array();

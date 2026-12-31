@@ -8,7 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$yalla_noir  = 'noir' === yalla_theme_style();
+$yalla_noir  = 'noir' === yalla_theme_base_style();
 $yalla_f     = yalla_theme_course_filters();
 $yalla_term  = is_tax() ? get_queried_object() : null;
 $yalla_n     = yalla_theme_numbers();

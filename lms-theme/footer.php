@@ -13,10 +13,15 @@ if ( function_exists( 'yalla_ac_active' ) && yalla_ac_active() && is_readable( Y
 	require YALLA_AC_DIR . '/footer.php';
 	return;
 }
+// So does Fluent.
+if ( function_exists( 'yalla_fl_active' ) && yalla_fl_active() ) {
+	require YALLA_FL_DIR . '/footer.php';
+	return;
+}
 
 $yalla_cols  = yalla_theme_footer_columns();
 $yalla_langs = yalla_theme_languages();
-$yalla_noir  = 'noir' === yalla_theme_style();
+$yalla_noir  = 'noir' === yalla_theme_base_style();
 $yalla_copy  = get_theme_mod( 'yalla_copyright', '' );
 $yalla_copy  = $yalla_copy ? $yalla_copy : '© ' . gmdate( 'Y' ) . ' ' . get_bloginfo( 'name' );
 ?>

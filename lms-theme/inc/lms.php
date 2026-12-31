@@ -153,6 +153,12 @@ function yalla_theme_course( $id ) {
 		'coming'       => ! empty( $s['coming_soon'] ),
 		'subscription' => in_array( $s['purchase'], array( 'subscription', 'membership' ), true ),
 	);
+	/**
+	 * What the theme shows of a course.
+	 *
+	 * @param array $course Course data.
+	 */
+	$cache[ $id ] = (array) apply_filters( 'yalla_theme_course_data', $cache[ $id ] );
 	return $cache[ $id ];
 }
 
