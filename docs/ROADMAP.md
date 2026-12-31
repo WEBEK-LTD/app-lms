@@ -6665,4 +6665,4 @@ the zip from main and hands it to the platform. Releasing still waits for the ow
 |---|---|---|
 | [x] | 324.1 The platform takes a release from our own workflow and from nothing else: a token GitHub signs for that file on main, run by hand on its own machines, for this address only. No password kept anywhere. The zip goes through the checks of the admin's form and leaves the same line in the audit log | `phase324-release-workflow.test.ts` |
 | [x] | 324.2 Actions › Publish plugins: builds what is named, reads its version, what it needs and its change notes from its own files, sends it in parts and publishes it, or leaves it a draft; a version there already is left alone | `build/tests/test_plugin_release.py` |
-| [ ] | 324.3 Yalla LMS 1.4.19, then the Yalla theme 1.6.0, published by it; the dashboard's Plugins & themes page gives them | on the live site |
+| [x] | 324.3 Yalla LMS 1.4.19, then the Yalla theme 1.6.0, published by it on 31 December. Sent a second time, the site answered that both were there already, published, with the same files. Not looked at: the Plugins & themes page from inside a client's account | on the live site |
