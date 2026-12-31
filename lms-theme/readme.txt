@@ -7,7 +7,7 @@ Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-The companion theme for Yalla LMS: Academy and Noir styles, light and dark modes, Arabic right-to-left, WooCommerce and Elementor.
+The companion theme for Yalla LMS: Academy, Noir and Fluent styles, light and dark modes, Arabic right-to-left, WooCommerce and Elementor.
 
 == Description ==
 
