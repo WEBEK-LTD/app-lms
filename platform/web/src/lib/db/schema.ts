@@ -643,7 +643,7 @@ export const pluginReleases = mysqlTable(
   {
     id: id("id").primaryKey(),
     /** 237 The plugin the release is of: the Yallapp plugin, or Yalla LMS. */
-    product: varchar("product", { length: 32 }).$type<"yallapp" | "yalla_lms" | "yalla_theme" | "yalla_exams">().notNull().default("yallapp"),
+    product: varchar("product", { length: 32 }).$type<"yallapp" | "yalla_lms" | "yalla_theme" | "yalla_exams" | "yalla_seasons" | "yalla_editor" | "yalla_store">().notNull().default("yallapp"),
     version: varchar("version", { length: 32 }).notNull(),
     changelog: text("changelog").notNull(),
     requiresWp: varchar("requires_wp", { length: 16 }).notNull(),

@@ -24,7 +24,7 @@ import { releaseAllowance, releaseYallaSite, revealYallaCode } from "@/lib/yalla
 import { YALLA_PAGE } from "@/lib/yalla/notify";
 import { setYallaRenewal, startYallaPayment } from "@/lib/yalla/payment";
 import { yallaItemOffer } from "@/lib/yalla/prices";
-import { isYallaItem, isYallaProduct, productsOfItem, YALLA_ITEM_NAMES } from "@/lib/yalla/types";
+import { COMES_WITH, holdingOf, isYallaItem, isYallaProduct, productsOfItem, YALLA_ITEM_NAMES } from "@/lib/yalla/types";
 
 /** 320 What the plan includes and its free trial holds (lib/billing/trial.ts). */
 const HELD = "Your plan includes this. It opens with the plan's first payment, after the free trial.";
@@ -53,7 +53,9 @@ export async function buyYallaAction(_: FormState, formData: FormData): Promise<
   const account = await accountYalla(store, context.client, now);
   const products = productsOfItem(item, catalog.bundle);
   // What the plan already includes isn't sold; a bundle only when none of its products is included.
-  if (products.some((p) => account.included[p])) return { message: "Your plan includes this already.", values };
+  if (products.some((p) => holdingOf(account.included, p))) return { message: "Your plan includes this already.", values };
+  // 321 It comes with what the account has already.
+  if (item !== "bundle" && COMES_WITH[item] && !account.owned[item] && holdingOf(account.owned, item)) return { message: "You have this already: it comes with your other products.", values };
   // 320 Nor what it includes and opens with its first payment, after the free trial.
   if (products.some((p) => account.held.includes(p))) return { message: HELD, values };
   // 251 Bought for good already: nothing more to buy.

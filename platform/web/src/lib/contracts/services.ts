@@ -184,7 +184,7 @@ export async function servicesFields(store: DataStore, s: AccountServices, note:
     if (rows.length) details.push(t("contracts.auto.includes", { app: app(a), items: rows.join(list) }));
   }
   for (const a of s.addons) details.push(t("contracts.auto.addon", { app: a.appName, name: a.name, until: a.until ? until(a.until) : t("contracts.auto.once") }));
-  const productName = { yalla_lms: t("yalla.lmsName"), yalla_theme: t("yalla.themeName"), yalla_exams: t("yalla.examsName") } as const;
+  const productName = { yalla_lms: t("yalla.lmsName"), yalla_theme: t("yalla.themeName"), yalla_exams: t("yalla.examsName"), yalla_seasons: t("yalla.seasonsName"), yalla_editor: t("yalla.editorName"), yalla_store: t("yalla.storeName") } as const;
   for (const y of s.yalla) details.push(t("contracts.auto.yalla", { product: productName[y.product], until: until(y.until) }));
   if (note?.trim()) details.push(t("contracts.auto.note", { note: note.trim() }));
 

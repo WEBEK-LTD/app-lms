@@ -19,7 +19,7 @@ const COMMUNITY_LINK_PAGE = /^\/link-community\?state=[\w-]{20,100}&return=(?:we
 const COMMUNITY_SIGNIN_PAGE = /^\/link-community\?mode=signin&request=[\w-]{20,100}$/;
 
 /** 238 Dashboard › Yalla LMS & theme, from a buy link in WordPress (the offer's `buy_url`). */
-const YALLA_PAGE = /^\/dashboard\/yalla(?:\?buy=(?:yalla_lms|yalla_theme|yalla_exams|bundle))?$/;
+const YALLA_PAGE = /^\/dashboard\/yalla(?:\?buy=(?:yalla_lms|yalla_theme|yalla_exams|yalla_seasons|yalla_editor|yalla_store|bundle))?$/;
 /** 251 The connect page of Yalla LMS or Yalla Exams (lib/yalla/connect.ts), with its site, page to go back to and state. */
 const YALLA_CONNECT_PAGE = /^\/connect\/yalla-(?:lms|exams)\?site=[\w%.*~+-]{1,600}&return=[\w%.*~+-]{1,1200}&state=[\w-]{8,64}$/;
 
