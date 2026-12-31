@@ -102,6 +102,7 @@ export function builtInFooter(): SiteDocument {
     { id: "xiaomi", href: "/docs/xiaomi-getapps", label: (lang) => f(lang).getApps },
     { id: "developers", href: "/developers", label: (lang) => nav(lang).developers },
     { id: "faq", href: "/faq", label: (lang) => nav(lang).faq },
+    { id: "blog", href: "/blog", label: (lang) => nav(lang).blog },
     { id: "compare", href: "/compare", label: (lang) => COMPARE_TEXT[lang].nav },
     { id: "duo", href: "/compare/regular-vs-studio", label: (lang) => nav(lang).duo },
   ]);

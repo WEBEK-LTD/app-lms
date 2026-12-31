@@ -9,6 +9,7 @@ import { breadcrumbLd, faqLd, siteUrl } from "@/lib/seo";
 import { messagesFor, type Lang } from "@/i18n";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 import { redirectOrNotFound } from "@/lib/seo-bot/redirects";
+import { BlogAbout } from "./blog";
 import { FrameMain, FramePart, type FrameProps } from "./frame-parts";
 import { TemplateBody } from "./page-templates";
 
@@ -73,6 +74,8 @@ export async function SolutionPage({ lang, id }: { lang: Lang; id: string }) {
     <SolutionsFrame lang={lang}>
       {/* In code, the structured data comes after the title band. */}
       <TemplateBody page="solution" lang={lang} item={s.id} ld={ld} ldAt={1} />
+      {/* 322 The articles about it. */}
+      <BlogAbout lang={lang} path={`/solutions/${s.id}`} />
     </SolutionsFrame>
   );
 }

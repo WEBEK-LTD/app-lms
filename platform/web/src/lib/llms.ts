@@ -1,4 +1,5 @@
 import "server-only";
+import { BLOG_POSTS, blogPath } from "@/content/blog";
 import { DOCS } from "@/content/docs";
 import { LOCALIZED } from "@/content/localized";
 import type { Lang } from "@/i18n/config";
@@ -40,6 +41,8 @@ interface Copy {
     solutions: string;
     studio: string;
     docs: string;
+    /** 322 The blog's articles: the questions people ask before they make an app. */
+    blog: string;
     company: string;
     other: string;
   };
@@ -58,7 +61,7 @@ const COPY: Record<LlmsLang, Copy> = {
       "Yallapp Studio is for projects that need more: delivery companies, with Yallapp Courier for their couriers (on Google Play, and coming to the App Store), food delivery from many restaurants, rides and taxis on a live map, academies with many teachers, schools and universities.",
       `The ${COMPANY.name} team is in ${COMPANY_PLACE}. ${companyNotice("en")}`,
     ],
-    sections: { main: "Main pages", solutions: "Apps by kind of business", studio: "Yallapp Studio projects", docs: "Guides", company: "Company and policies", other: "Other languages" },
+    sections: { main: "Main pages", solutions: "Apps by kind of business", studio: "Yallapp Studio projects", docs: "Guides", blog: "Articles", company: "Company and policies", other: "Other languages" },
     pages: {
       "/": ["Home", "what Yallapp is and how it works"],
       "/features": ["Features", "what every app includes"],
@@ -92,7 +95,7 @@ const COPY: Record<LlmsLang, Copy> = {
       "أما Yallapp Studio فللمشاريع التي تحتاج إلى أكثر: شركات التوصيل مع تطبيق Yallapp Courier لمناديبها (متاح على Google Play، وقريبًا على App Store)، وتوصيل الطعام من مطاعم كثيرة، والمشاوير وسيارات الأجرة على خريطة حيّة، والأكاديميات متعددة المدرسين، والمدارس، والجامعات.",
       `فريق ${COMPANY.name} في القاهرة، مصر. ${companyNotice("ar")}`,
     ],
-    sections: { main: "الصفحات الرئيسية", solutions: "التطبيقات حسب نوع النشاط", studio: "مشاريع Yallapp Studio", docs: "الأدلة", company: "الشركة والسياسات", other: "لغات أخرى" },
+    sections: { main: "الصفحات الرئيسية", solutions: "التطبيقات حسب نوع النشاط", studio: "مشاريع Yallapp Studio", docs: "الأدلة", blog: "المقالات", company: "الشركة والسياسات", other: "لغات أخرى" },
     pages: {
       "/": ["الرئيسية", "ما هو Yallapp وكيف يعمل"],
       "/features": ["المزايا", "ما يتضمنه كل تطبيق"],
@@ -177,6 +180,7 @@ export function llmsText(lang: LlmsLang, base: string): string {
       return item(d.title, url(`/docs/${slug}`), d.description);
     }),
     "",
+    ...(BLOG_POSTS.length ? [`## ${copy.sections.blog}`, "", ...BLOG_POSTS.map((p) => item(p.text[lang].title, url(blogPath(p.slug)), p.text[lang].description)), ""] : []),
     `## ${copy.sections.company}`,
     "",
     ...COMPANY_PAGES.map(page),

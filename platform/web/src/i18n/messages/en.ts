@@ -32,6 +32,8 @@ export const en = {
     docsText: "Step-by-step guides",
     faq: "FAQ",
     faqText: "Questions, answered",
+    blog: "Blog",
+    blogText: "How to get an app for your business",
     compare: "Compare",
     compareText: "Yallapp beside other app builders",
     communityText: "Ask, answer and share ideas",

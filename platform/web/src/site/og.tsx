@@ -1,11 +1,13 @@
 import { ogImage } from "@/components/og-image";
 import { docSectionName } from "@/components/docs-shell";
+import { blogPost } from "@/content/blog";
 import { docBySlug } from "@/content/docs";
 import { getSiteContent } from "@/lib/content/get";
 import { solutionFor } from "@/lib/marketing-lang";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { storyCopyFor } from "@/content/stories";
 import { isStoryId } from "@/site/story/types";
+import { BLOG_WORDS } from "@/site/blog-text";
 import { blackFridayOgText } from "@/site/occasions/load";
 import { newYearOgText } from "@/site/occasions/new-year-load";
 import { getStore } from "@/lib/data";
@@ -55,6 +57,13 @@ export function featuresOgImage(lang: Lang) {
 export function faqOgImage(lang: Lang) {
   const m = messagesFor(lang);
   return ogImage({ eyebrow: m.nav.faq, title: m.og.faqTitle, text: m.og.faqText, lang });
+}
+
+/** 322 An article's share image: its title (an address that isn't an article: the blog's). */
+export function blogOgImage(lang: Lang, slug: string) {
+  const w = BLOG_WORDS[lang];
+  const t = blogPost(slug)?.text[lang];
+  return ogImage({ eyebrow: w.nav, title: t?.title ?? w.title, text: t?.description, lang });
 }
 
 /** The Studio story pages' share images: the story's title and its one line. */

@@ -27,6 +27,8 @@ export const ar: Messages = {
     docsText: "شروحات خطوة بخطوة",
     faq: "الأسئلة الشائعة",
     faqText: "إجابات عن أسئلتك",
+    blog: "المدونة",
+    blogText: "كيف تحصل على تطبيق لنشاطك",
     compare: "المقارنة",
     compareText: "Yallapp إلى جانب منصات التطبيقات الأخرى",
     communityText: "اسأل وأجب وشارك أفكارك",

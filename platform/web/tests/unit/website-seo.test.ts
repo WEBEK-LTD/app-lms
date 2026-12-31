@@ -28,7 +28,7 @@ import {
   websiteLd,
 } from "@/lib/seo";
 import { activeEntry, SITE_NAV } from "@/lib/site-nav";
-import { parseUpdated, PRIVATE_PATHS, robotsRules, sitemapEntries, siteSitemap } from "@/lib/sitemap";
+import { FILTERED_PATHS, parseUpdated, PRIVATE_PATHS, robotsRules, sitemapEntries, siteSitemap } from "@/lib/sitemap";
 import { deployRobotsHeaders, indexableContext } from "@/lib/indexing";
 import { getSiteContent } from "@/lib/content/get";
 import { solutionsFor } from "@/lib/marketing-lang";
@@ -78,7 +78,8 @@ describe("32 the website's menu", () => {
     const studio = SITE_NAV.find((e) => e.id === "studio");
     expect(studio?.kind === "group" && studio.items.filter((i) => i.heading).map((i) => i.id)).toEqual(["story-school"]);
     // 299.5 The comparisons and the Community were in the footer only.
-    expect(hrefs("resources")).toEqual(["/docs", "/faq", "/compare", "/yallapp-community", "/developers"]);
+    // 322 And the blog, after the questions.
+    expect(hrefs("resources")).toEqual(["/docs", "/faq", "/blog", "/compare", "/yallapp-community", "/developers"]);
   });
 
   it("marks the page's own link, or the list it's in", () => {
@@ -247,6 +248,9 @@ describe("32 search engines", () => {
     expect(rules).toMatchObject({ userAgent: "*", allow: "/" });
     for (const path of ["/dashboard", "/admin", "/api/", "/pay/", "/give/", "/receipts/", "/oauth/", "/shop/"]) expect(rules.disallow).toContain(path);
     expect(PRIVATE_PATHS).not.toContain("/docs");
+    // 322 The market's and the questions' filters are the same page again: the pages themselves stay open.
+    for (const path of FILTERED_PATHS) expect(rules.disallow).toContain(path);
+    for (const path of FILTERED_PATHS) expect(path).toContain("?");
   });
 
   it("give each public page a canonical address and its own link previews", () => {

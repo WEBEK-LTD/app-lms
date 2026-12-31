@@ -27,6 +27,8 @@ export const tr: Messages = {
     docsText: "Adım adım rehberler",
     faq: "SSS",
     faqText: "Sorular ve yanıtları",
+    blog: "Blog",
+    blogText: "İşletmeniz için nasıl uygulama yapılır",
     compare: "Karşılaştır",
     compareText: "Yallapp ve diğer uygulama oluşturucular",
     communityText: "Sorun, yanıtlayın, fikirlerinizi paylaşın",
