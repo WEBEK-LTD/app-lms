@@ -7266,6 +7266,16 @@ export interface PlatformSettingValues {
   planTrial: PlanTrialSetting;
 }
 
+/** 323 The regular editor for new customers (lib/regular-editor.ts). */
+export interface RegularEditorSetting {
+  open: boolean;
+}
+
+export interface PlatformSettingValues {
+  /** 323 Whether new customers may use the regular editor and its plans (Admin › Plans); unset: closed. */
+  regularEditor: RegularEditorSetting;
+}
+
 /** 70 The limits a coupon's use is claimed against (lib/billing/coupons.ts). */
 export interface CouponClaimLimits {
   maxRedemptions: number | null;
