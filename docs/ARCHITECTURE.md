@@ -2503,7 +2503,8 @@ that work:
 - **Updates from Yallapp (76.6).** `License_Client` adds a newer release to
   WordPress's update list (`pre_set_site_transient_update_plugins`) and to
   "View version details" (`plugins_api`) from `GET /api/v1/plugin/update`
-  (Admin › Plugin releases), only while the plan is active: the platform
+  (Admin › App & plugin versions; 324 sent there from main by the Publish
+  plugins workflow, `build/README.md`), only while the plan is active: the platform
   answers 204 otherwise and the plugin doesn't ask. The answer is cached for
   12 hours (`yallapp_release`) and dropped with every license check. 0.4.8
   to 0.4.17 had no updater, so those sites install 0.4.18 by hand once.
