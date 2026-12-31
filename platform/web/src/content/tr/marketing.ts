@@ -735,7 +735,7 @@ export const TR_MARKETING: MarketingTranslation = {
       faq: [
         { q: "Kurye takip uygulaması nasıl çalışır?", a: "Müşteri paketi uygulamanızdan gönderir, kurye işi kendi uygulamasında alır. Paket yoldayken ve kurye işi açık tutarken müşteri paketini haritada izler ve her adımda bildirim alır. Gönderileri, kuryeleri ve fiyatları tek panelden yönetirsiniz. Teslimatı içeren paketlerde bulunur: Fiyatlar sayfasına bakın." },
         { q: "Kuryelerimin kendilerine ait bir uygulamaya ihtiyacı var mı?", a: "Hayır. Yallapp'teki tüm şirketlerin kuryeleri için Yallapp'in uygulaması olan Yallapp Courier'ı ya da şirketinizin adıyla yapılan bir kurye uygulamasını kullanabilirler. Bunu Teslimat ayarları'nda, Kuryelerin çalıştığı yer bölümünden seçersiniz." },
-        { q: "Kuryeler Yallapp Courier'ı ne zaman indirebilir?", a: "Yallapp Courier şimdi Google Play'de, yakında App Store'da. O zamana kadar iPhone kullanan kuryeleriniz kendi uygulamanızın kurye modunda çalışabilir." },
+        { q: "Kuryeler Yallapp Courier'ı ne zaman indirebilir?", a: "Yallapp Courier şimdi Google Play'de, yakında App Store'da. O zamana kadar iPhone kullanan kuryeleriniz, şirketinizin adıyla hazırlanan bir kurye uygulamasında çalışabilir." },
         { q: "Müşteri kuryeyi her zaman görür mü?", a: "Yalnızca paketi yoldayken ve kurye işi açık tutarken. Son konum 10 dakika gösterilir ve kuryenin uygulaması kapalıyken hiçbir şey paylaşılmaz." },
         { q: "Müşteriler nasıl öder?", a: "Teslimat ayarları'nda seçtiğiniz gibi, kendi ödeme sayfanız üzerinden kartla ya da kuryeye nakit olarak." },
         { q: "Teslimat uygulaması bir Yallapp Studio projesi mi?", a: "Evet. Teslimat uygulamaları Yallapp Studio'da yapılır ve Studio'nun kendi paketleri vardır." },

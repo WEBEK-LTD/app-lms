@@ -457,7 +457,7 @@ Each sale shows as **On now**, when it starts, ended, or **Sold out**, with how 
 In the app, a product on sale shows the sale price with the price before it struck through, and the cards show the sale's countdown. A product's page has the sale's own box: the share off, the price, the countdown in hours, minutes and seconds, and the units left with a stock bar.
 
 - With products in Yallapp, the checkout charges the flash price while units are left.
-- On a connected platform, the app shows the sale but the platform's checkout charges its own price. Make the same discount on your platform as a code and write it in the sale's discount code field: the app passes it on, so customers pay the sale price.
+- On a connected platform, the app shows the sale but the platform's checkout charges its own price. Make the same discount on your platform as a code and write it in the sale's discount code field, so customers pay the sale price: Shopify's checkout opens with it, and on the other platforms customers enter it at checkout.
 
 ## Coupons
 
@@ -492,7 +492,7 @@ Guide: [Delivery days, gifts and flash sales](/docs/delivery-and-offers).`,
 وفي التطبيق، يعرض المنتج المخفّض سعر العرض مع السعر السابق مشطوبًا، وتعرض البطاقات العدّاد التنازلي للعرض. ولصفحة المنتج صندوق العرض الخاص: نسبة الخصم، والسعر، والعدّاد بالساعات والدقائق والثواني، والقطع المتبقية مع شريط المخزون.
 
 - مع المنتجات في Yallapp، تحتسب صفحة الدفع سعر العرض ما دامت هناك قطع متبقية.
-- مع منصة مربوطة، يعرض التطبيق العرض لكن صفحة الدفع في المنصة تحتسب سعرها الخاص. فأنشئ الخصم نفسه في منصتك ككود، واكتبه في حقل كود الخصم الخاص بالعرض: فيمرّره التطبيق، ويدفع العملاء سعر العرض.
+- مع منصة مربوطة، يعرض التطبيق العرض لكن صفحة الدفع في المنصة تحتسب سعرها الخاص. فأنشئ الخصم نفسه في منصتك ككود، واكتبه في حقل كود الخصم الخاص بالعرض، فيدفع العملاء سعر العرض: تفتح صفحة الدفع في Shopify والكود عليها، ويكتبه العميل عند الدفع على المنصات الأخرى.
 
 ## القسائم
 
@@ -527,7 +527,7 @@ Her indirim, kaç adet satıldığıyla birlikte **Şu an açık**, başlama tar
 Uygulamada indirimdeki bir ürün, önceki fiyatı üstü çizili olarak indirimli fiyatı gösterir; kartlar indirimin geri sayımını gösterir. Ürün sayfasında indirimin kendi kutusu vardır: indirim oranı, fiyat, saat, dakika ve saniye olarak geri sayım ve stok çubuğuyla kalan adet.
 
 - Ürünler Yallapp'tayken ödeme adımı, adet kaldıkça flaş fiyatı alır.
-- Bağlı bir platformda uygulama indirimi gösterir ama platformun ödeme sayfası kendi fiyatını alır. Aynı indirimi platformunuzda bir kod olarak oluşturun ve indirimin indirim kodu alanına yazın: uygulama onu iletir, böylece müşteriler indirimli fiyatı öder.
+- Bağlı bir platformda uygulama indirimi gösterir ama platformun ödeme sayfası kendi fiyatını alır. Aynı indirimi platformunuzda bir kod olarak oluşturun ve indirimin indirim kodu alanına yazın; müşteriler böylece indirimli fiyatı öder: Shopify'ın ödeme sayfası kodla açılır, diğer platformlarda müşteri kodu ödemede girer.
 
 ## Kuponlar
 

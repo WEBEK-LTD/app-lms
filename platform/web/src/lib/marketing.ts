@@ -1444,7 +1444,7 @@ const STUDIO_SOLUTION_COPY: SolutionCopy[] = [
       },
       {
         q: "When can couriers download Yallapp Courier?",
-        a: "Yallapp Courier is on Google Play now, and it's coming to the App Store. Until then, couriers with an iPhone can work in the courier mode of your own app.",
+        a: "Yallapp Courier is on Google Play now, and it's coming to the App Store. Until then, couriers with an iPhone can use a courier app built under your company's name.",
       },
       {
         q: "Does the customer see the courier all the time?",

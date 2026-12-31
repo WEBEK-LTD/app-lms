@@ -108,7 +108,7 @@ Her indirim **Şu an açık**, başlayacağı tarihle, **Bitti** ya da **Tükend
 Uygulamada indirimdeki bir ürün indirimli fiyatını, önceki fiyatın üstü çizili olarak gösterir ve kartlar indirimin geri sayımını gösterir. Ürün sayfasında flaş indirimin kendi kutusu vardır: indirim yüzdesi, fiyat, saat, dakika ve saniye olarak geri sayım ve stok çubuğuyla kalan adet; indirim bitince kaybolur. Studio'da **Flaş indirim** öğesi ve kartlardaki indirim etiketleri indirimlerinizi her sayfada gösterir (bkz. [Studio'nun premium öğeleri](/docs/studio-premium-elements)).
 
 - **Yallapp'taki ürünler**: ödeme, adet kaldıkça flaş fiyatı alır ve bir sipariş adetlerini ödendiğinde sayar.
-- **Bağlı bir platform**: uygulama indirimi gösterir ama platformun ödemesi kendi fiyatını alır. Aynı indirimi platformunuzda bir kod olarak yapın ve indirimin indirim kodu alanına yazın: uygulamanın ödemesi onu iletir, müşteriler indirimli fiyatı öder. Kod olmadan müşteriler indirimi uygulamada görür ama platformun fiyatını öder; panel de bunu söyler. Kalan adetler platformun siparişlerinden sayılmaz. Ürünün platformdaki kendi karşılaştırma fiyatı da onun indirimi olarak görünür.
+- **Bağlı bir platform**: uygulama indirimi gösterir ama platformun ödemesi kendi fiyatını alır. Aynı indirimi platformunuzda bir kod olarak yapın ve indirimin indirim kodu alanına yazın; müşteriler böylece indirimli fiyatı öder: Shopify mağazasında ödeme sayfası kod uygulanmış olarak açılır, diğer platformlarda sepet müşteriden kodu ödemede girmesini ister. Kod olmadan müşteriler indirimi uygulamada görür ama platformun fiyatını öder; panel de bunu söyler. Kalan adetler platformun siparişlerinden sayılmaz. Ürünün platformdaki kendi karşılaştırma fiyatı da onun indirimi olarak görünür.
 - **WordPress**: flaş indirim, eklentinin ayarlarında, WooCommerce'in kendi indirimli fiyatını ve zamanlamasını kullanır; aynı anda bir tane: onu bir sonrakiyle değiştirmek satılan adetleri sıfırdan başlatır.
 
 ## Uygulamadaki indirim kodları
@@ -116,7 +116,7 @@ Uygulamada indirimdeki bir ürün indirimli fiyatını, önceki fiyatın üstü 
 Bir indirim kodu uygulamada Studio'nun kupon öğesinde, kopyalama düğmesiyle görünebilir:
 
 - **Yallapp'taki ürünler**: kodlarınız **Ürünler** sayfasında **Kuponlar** altındadır (bkz. [Ürünler, siparişler ve kargo](/docs/store-orders)). Birini göstermek için **Uygulamada göster**'i açın.
-- **Bağlı bir platform**: platformunuzun ödemesi kendi kodlarını uygular, uygulama müşterinin yazdığı kodu iletir. **İndirim kodları** altında uygulamada göstereceğiniz kodları, platformunuzdaki şartlarıyla ekleyin.
+- **Bağlı bir platform**: platformunuzun ödemesi kendi kodlarını uygular. Uygulama, müşterinin yazdığı kodu Shopify mağazasının ödeme sayfasına gönderir; diğer platformlarda sepet müşteriden kodu orada girmesini ister. **İndirim kodları** altında uygulamada göstereceğiniz kodları, platformunuzdaki şartlarıyla ekleyin.
 - **WooCommerce**: WooCommerce'te bir kuponda **Show in the app**'i işaretleyin.
 
 Bir kod açıkken, başlamışken, bitmemişken ve kullanım hakkı dolmamışken görünür.
