@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { activateClient, revealLicenseKey } from "@/lib/admin/clients";
 import { trialOver } from "@/lib/billing/trial";
-import { stripeInvoicePaid } from "@/lib/billing/subscriptions";
+import { stopRenewals, stripeInvoicePaid } from "@/lib/billing/subscriptions";
 import type { MemoryStore } from "@/lib/data/memory";
 import type { App } from "@/lib/data/types";
 import { handleHosted, type HostedContext, type HostedRequest } from "@/lib/hosted/service";
@@ -107,6 +107,14 @@ describe("320 a free trial that is over", () => {
       expires_at: end.toISOString(),
       trial: { ended_at: end.toISOString(), plan_url: `${PLATFORM}/dashboard/open/${t.app.id}?to=license` },
     });
+  });
+
+  it("comes on the day the trial is over when it was cancelled", async () => {
+    const t = await trialing();
+    await stopRenewals({ store: t.store, now: days(2), encryptionKey: KEY, fetcher: t.stripe.fetcher }, [t.subscription], "asked by the client");
+    expect((await call(t, days(6))).status).toBe(200);
+    expect((await call(t, days(7))).body).toMatchObject({ code: "license_inactive", trial: { ended_at: days(7).toISOString() } });
+    expect(await check(t, days(7))).toMatchObject({ status: "expired", trial: { ended_at: days(7).toISOString() } });
   });
 
   it("is gone once the plan is paid", async () => {
