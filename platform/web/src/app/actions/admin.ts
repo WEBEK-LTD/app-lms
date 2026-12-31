@@ -2,7 +2,6 @@
 
 import { setContractNeeded } from "@/lib/contracts/auto";
 import { afterPaidForContract, contractDeps } from "@/lib/contracts/auto-env";
-import { releaseFileBase } from "@/lib/license/service";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { planFitsSection } from "@/lib/plans";
@@ -34,6 +33,7 @@ import { activateSchema, addClientSchema, clientDetailsSchema, releaseSchema } f
 import { parseCountry } from "@/lib/account/country";
 import { recordSignUp } from "@/lib/milestones/record";
 import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
+import { makeRelease } from "@/lib/releases/make";
 import { assembleUpload, discardUpload, PART_BYTES, putPart, startUpload } from "@/lib/releases/upload";
 
 /**
@@ -477,31 +477,7 @@ export async function finishReleaseUploadAction(formData: FormData): Promise<For
     await discardUpload(blobs, id);
     return { errors: { version: "This version already exists." }, values };
   }
-  const releaseId = newId();
-  const blobKey = `plugin/${releaseFileBase(parsed.data.product)}-${parsed.data.version}-${releaseId}.zip`;
-  await blobs.put(blobKey, joined.data, "application/zip");
-  const release = {
-    id: releaseId,
-    product: parsed.data.product,
-    version: parsed.data.version,
-    changelog: parsed.data.changelog,
-    requiresWp: parsed.data.requiresWp,
-    requiresPhp: parsed.data.requiresPhp,
-    testedWp: parsed.data.testedWp,
-    blobKey,
-    size: joined.data.length,
-    sha256: joined.sha256,
-    published: parsed.data.published,
-    createdAt: new Date(),
-  };
-  await store.createRelease(release);
-  await recordAudit({
-    actor: admin,
-    action: "release.upload",
-    target: { type: "release", id: releaseId },
-    summary: `Uploaded plugin ${release.version}${release.published ? " and published it" : " as a draft"}`,
-    after: { version: release.version, published: release.published, size: release.size, sha256: release.sha256 },
-  });
+  await makeRelease({ store, blobs, actor: admin }, { fields: parsed.data, data: joined.data, sha256: joined.sha256 });
   await discardUpload(blobs, id);
   revalidatePath("/admin/releases");
   return { ok: true, message: `Version ${parsed.data.version} uploaded${parsed.data.published ? " and published" : " as a draft"}.` };

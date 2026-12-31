@@ -6654,3 +6654,15 @@ its price and its renewals and can add another app; so do agencies and their cli
 | [x] | 323.5 The website in three languages: prices, home, menus, footer, comparisons, demos, stories, questions, guides, offers, sitemap and /llms.txt; /compare/regular-vs-studio leads to /yallapp-studio. Each closed wording stands beside the open one (`content/studio-only.ts`), and a test fails when a text changes on one side only | `phase323-studio-only-pages.test.ts`, `phase323-studio-only-texts.test.ts`, `phase323-studio-only.spec.ts` |
 | [ ] | 323.6 Live: the pages as a visitor sees them (checked 31 December in three languages: home, pricing, Studio, features, questions, comparisons, guides, blog; Studio's four plans only, the old comparison leads to Studio, no page with an error), and a new account (tried in the browser tests, not yet on the live site) | the new account |
 | [x] | 323.7 Admin › Plans refused every save of Studio App Real Estate while it's offered ("Give the plan its own name before offering it."): the name it came with is its own | `phase293-own-lines.test.ts` |
+
+## Phase 324: our plugins and theme published from the code
+
+The owner (31 December), about Yalla LMS 1.4.19 and the Yalla theme 1.6.0: "you upload them to the site and let's be
+done; I won't sit and download each time". A release no longer goes through anyone's phone: a workflow on GitHub builds
+the zip from main and hands it to the platform. Releasing still waits for the owner's word each time.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 324.1 The platform takes a release from our own workflow and from nothing else: a token GitHub signs for that file on main, run by hand on its own machines, for this address only. No password kept anywhere. The zip goes through the checks of the admin's form and leaves the same line in the audit log | `phase324-release-workflow.test.ts` |
+| [x] | 324.2 Actions › Publish plugins: builds what is named, reads its version, what it needs and its change notes from its own files, sends it in parts and publishes it, or leaves it a draft; a version there already is left alone | `build/tests/test_plugin_release.py` |
+| [ ] | 324.3 Yalla LMS 1.4.19, then the Yalla theme 1.6.0, published by it; the dashboard's Plugins & themes page gives them | on the live site |
