@@ -109,7 +109,7 @@ export default async function PaymentSettingsPage() {
       <Section
         id="h-stripe"
         title="Yallapp's Stripe account"
-        text="Yallapp's own Stripe account, for cards in US dollars. Stripe also shows each client the price in their own currency when Adaptive Pricing is on in its payment settings and US dollars are one of the account's settlement currencies. Only the webhook below is made in Stripe's Dashboard beforehand: each payment carries what it pays for. The webhook tells Yallapp of each renewal at once (the invoice is then read back from Stripe), and an hourly check catches any it missed."
+        text="Yallapp's own Stripe account, for cards in US dollars. Its page shows clients the price in dollars, even when Adaptive Pricing is on in Stripe's settings: that would open it in each client's own currency. Only the webhook below is made in Stripe's Dashboard beforehand: each payment carries what it pays for. The webhook tells Yallapp of each renewal at once (the invoice is then read back from Stripe), and an hourly check catches any it missed."
       >
         {stripe ? (
           <div className="flex flex-wrap items-center justify-between gap-3">

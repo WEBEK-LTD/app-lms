@@ -80,7 +80,7 @@ export function courseCheckoutGateway(platform: DataStore): (buyer: Buyer) => Pr
       account,
       accountFor: (provider) => yallappAccountFor(platform, provider, encryptionKey()),
       egpPerUsd: billing.egpPerUsd,
-      start: (a, request, options) => startCheckout(a, request, { urls, ...options }),
+      start: (a, request, options) => startCheckout(a, { ...request, ownCurrencyOnly: true }, { urls, ...options }),
       confirm: (a, expected, options) => confirmCheckout(a, expected, { urls, ...options }),
       callbackUrls: (provider, token) => callbackUrls(appUrl(), "course", provider, token),
     };

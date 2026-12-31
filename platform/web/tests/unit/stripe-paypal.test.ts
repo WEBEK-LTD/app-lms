@@ -107,6 +107,16 @@ describe("Stripe", () => {
     expect(expires - Date.now()).toBeGreaterThan(30 * 60_000);
     expect(stripe.calls[0]!.headers.authorization).toBe("Bearer sk_test_51Abcdefghijklmnop");
     expect(stripe.calls[0]!.headers["idempotency-key"]).toMatch(/^order-42-\d+$/);
+    // 325 An app's own shop: whether its customers see their own currency is its Stripe account's setting.
+    expect(session.form.has("adaptive_pricing[enabled]")).toBe(false);
+  });
+
+  it("325 keeps Yallapp's own prices in dollars on Stripe's page, whatever the account's setting", async () => {
+    const stripe = fakeStripe();
+    const started = await startCheckout(STRIPE, request({ ownCurrencyOnly: true }), { fetcher: stripe.fetcher });
+    const session = stripe.sessions.get(started.providerRef)!;
+    expect(session.form.get("adaptive_pricing[enabled]")).toBe("false");
+    expect(session.form.get("line_items[0][price_data][currency]")).toBe("usd");
   });
 
   it("confirms only a paid session of this reference, amount and currency", async () => {

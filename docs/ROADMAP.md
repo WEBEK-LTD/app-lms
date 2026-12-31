@@ -6666,3 +6666,19 @@ the zip from main and hands it to the platform. Releasing still waits for the ow
 | [x] | 324.1 The platform takes a release from our own workflow and from nothing else: a token GitHub signs for that file on main, run by hand on its own machines, for this address only. No password kept anywhere. The zip goes through the checks of the admin's form and leaves the same line in the audit log | `phase324-release-workflow.test.ts` |
 | [x] | 324.2 Actions › Publish plugins: builds what is named, reads its version, what it needs and its change notes from its own files, sends it in parts and publishes it, or leaves it a draft; a version there already is left alone | `build/tests/test_plugin_release.py` |
 | [x] | 324.3 Yalla LMS 1.4.19, then the Yalla theme 1.6.0, published by it on 31 December. Sent a second time, the site answered that both were there already, published, with the same files. Not looked at: the Plugins & themes page from inside a client's account | on the live site |
+
+## Phase 325: the dollar first wherever Yallapp is paid
+
+The owner (31 December): "why is the Egyptian pound the main one on the payment pages? The dollar is the main one." A
+phone set to Egypt opened our prices in pounds (291.2 guessed the first currency from the browser's region), and
+Stripe's page opened in the client's own currency (Adaptive Pricing), with the dollars behind it. This replaces 291's
+"Stripe converts at checkout".
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 325.1 Every page with our prices opens in dollars, wherever the visitor is. Another currency is still one choice away and is remembered; choices made before today start again on dollars once | `phase291-visitor-currency.test.ts`, `yallapp-prices.spec.ts` |
+| [x] | 325.2 Stripe's page shows and charges dollars alone for what Yallapp sells: plans, add-ons, storage, Yalla LMS, Studio Market's templates, Community courses. Stripe has no way to open in dollars with the other currency behind it. Clients' own shops keep their settings | `stripe-paypal.test.ts` |
+| [x] | 325.3 The lines that promised "your currency at checkout" say that the bank may convert the amount, in three languages | `phase291-visitor-currency.test.ts` |
+| [ ] | 325.4 On the live site: the prices from a phone set to Egypt, and Stripe's page (the owner sees it) | on the live site |
+
+Left as it is: an agency's balance and its top-up are in pounds (92.5), a decision for the owner.

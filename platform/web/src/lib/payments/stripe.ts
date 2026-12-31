@@ -247,6 +247,12 @@ export interface StripeSessionRequest {
   reference: string;
   amountCents: number;
   currency: string;
+  /**
+   * 325 Shown and charged in `currency` alone. Without it Stripe's page opens
+   * in the customer's own currency wherever the account has Adaptive Pricing
+   * on, with ours behind it; Stripe has no setting to open in ours first.
+   */
+  ownCurrencyOnly?: boolean;
   /** One line about what is paid, shown on Stripe's page. */
   description: string;
   customerEmail: string | null;
@@ -354,6 +360,7 @@ export async function createStripeSession(keys: StripeKeys, request: StripeSessi
       ...(request.customerEmail ? { customer_email: request.customerEmail } : {}),
       expires_at: Math.floor(expiresAt.getTime() / 1000),
       metadata: { reference: request.reference },
+      ...(request.ownCurrencyOnly ? { adaptive_pricing: { enabled: false } } : {}),
       // 291.4 A subscription keeps the reference too: each renewal's invoice is traced back to the payment that started it.
       ...(recurring
         ? {

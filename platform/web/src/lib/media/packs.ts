@@ -142,6 +142,7 @@ export async function startStoragePayment(deps: {
       reference: `plan-${payment.id}`,
       amountCents: payment.amountCents,
       currency: payment.currency,
+      ownCurrencyOnly: true,
       description: name,
       lines: [{ id: `storage-${offer.id}`, name, cents: payment.amountCents, category: "Subscription", digital: true }],
       customer: {

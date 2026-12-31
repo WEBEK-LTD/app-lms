@@ -72,6 +72,7 @@ export async function startYallaPayment(deps: {
       reference: `plan-${payment.id}`,
       amountCents: payment.amountCents,
       currency: payment.currency,
+      ownCurrencyOnly: true,
       description: name,
       lines: [{ id: `yalla-${paid.item}`, name, cents: payment.amountCents, category: "Subscription", digital: true }],
       customer: {

@@ -266,8 +266,8 @@ export const en = {
     /** 291.2 The visitor's currency: the select, "about" before a converted price, and the line under the select. */
     currencyLabel: "Currency",
     currencyAbout: "about",
-    currencyLineUsd: "Charged in US dollars. Stripe can show the amount in your currency at checkout.",
-    currencyLineOther: "About, at today's rate. Charged in US dollars; Stripe can show the amount in your currency at checkout.",
+    currencyLineUsd: "Charged in US dollars. Your bank may convert the amount at its own rate.",
+    currencyLineOther: "About, at today's rate. Charged in US dollars; your bank may convert the amount at its own rate.",
     /** 133 Billing periods and the lifetime offer. */
     periods: "Billing period",
     period1: "Monthly",

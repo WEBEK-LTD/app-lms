@@ -118,6 +118,8 @@ export interface CheckoutRequest {
   reference: string;
   amountCents: number;
   currency: CatalogCurrency;
+  /** 325 Yallapp's own prices: Stripe's page shows and charges them in dollars, never in the client's own currency first. */
+  ownCurrencyOnly?: boolean;
   /** One line about what is paid, for the provider's page. */
   description: string;
   /** They add up to `amountCents`. */
@@ -191,6 +193,7 @@ export async function startCheckout(account: PaymentAccount, request: CheckoutRe
         reference: request.reference,
         amountCents: request.amountCents,
         currency: request.currency,
+        ownCurrencyOnly: request.ownCurrencyOnly === true,
         description: request.description,
         customerEmail: request.customer.email || null,
         returnUrl: request.returnUrl,
