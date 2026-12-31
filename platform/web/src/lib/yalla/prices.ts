@@ -2,6 +2,7 @@ import { chargeCurrencyFor, offerFor, type DisplayCurrency, type Offer, type Yal
 import type { PaymentProviderId } from "../data/types";
 import type { PeriodMonths } from "../billing/periods";
 import type { YallaBilling, YallaItem, YallaItemPrice, YallaProduct, YallaProductsSetting } from "./types";
+import { perTemplate } from "./templates";
 import { DEFAULT_BUNDLE, isYallaBilling, isYallaProduct, YALLA_ITEMS, YALLA_PRODUCTS } from "./types";
 
 /**
@@ -16,6 +17,12 @@ export const DEFAULT_YALLA_PRICES: Record<YallaItem, YallaItemPrice> = {
   yalla_theme: { usdCents: 30000, egpCents: null },
   // 251 Yalla Exams, seeded as the other products; the team sets its price.
   yalla_exams: { usdCents: 30000, egpCents: null },
+  // 321 These come with others (COMES_WITH); no price (0) until the team sets one, and then they are sold on their own too.
+  yalla_seasons: { usdCents: 0, egpCents: null },
+  yalla_editor: { usdCents: 0, egpCents: null },
+  // 321 Yalla Store and the templates have no price until the team sets one, and aren't sold before.
+  yalla_store: { usdCents: 0, egpCents: null },
+  ...perTemplate(() => ({ usdCents: 0, egpCents: null })),
   bundle: { usdCents: 40000, egpCents: null },
 };
 
@@ -96,6 +103,8 @@ export function yallaPriceAsYallapp(price: YallaItemPrice, percent: number, egpP
 
 /** What a client sees and pays for an item with Yallapp's gateway; null when it can't be charged right now. */
 export function yallaItemOffer(price: YallaItemPrice, percent: number, display: DisplayCurrency, provider: PaymentProviderId, egpPerUsd: number | null | undefined): Offer | null {
+  // 321 No price set: it isn't sold.
+  if (price.usdCents <= 0) return null;
   // 291.13 Shown and charged in dollars (Stripe, PayPal, iyzico): sold without pounds or a rate.
   if (display === "USD" && chargeCurrencyFor(provider) === "USD") {
     const usd = { cents: discounted(price.usdCents, percent), currency: "USD" as const };

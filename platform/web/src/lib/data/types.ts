@@ -17,6 +17,7 @@ import type { LiveActivitySetting } from "../live-activity/types";
 import type { ReviewsSetting } from "../reviews/types";
 import type { YallappPrice } from "../billing/prices";
 import type { StudioScreens } from "../studio/screens";
+import { TEMPLATE_PRODUCTS, type YallaTemplate } from "../yalla/templates";
 
 export type ClientStatus = "pending" | "active" | "suspended";
 export type LicenseState = "active" | "expired" | "suspended" | "invalid";
@@ -1195,8 +1196,8 @@ export interface BuildFailure {
 
 /** 237 The WordPress plugins Yallapp releases: the Yallapp plugin and Yalla LMS. */
 /** What a release zip is: the Yallapp plugin, Yalla LMS, or 238 the Yalla theme. */
-export type PluginProduct = "yallapp" | "yalla_lms" | "yalla_theme" | "yalla_exams";
-export const PLUGIN_PRODUCTS: readonly PluginProduct[] = ["yallapp", "yalla_lms", "yalla_theme", "yalla_exams"];
+export type PluginProduct = "yallapp" | "yalla_lms" | "yalla_theme" | "yalla_exams" | "yalla_seasons" | "yalla_editor" | "yalla_store" | YallaTemplate;
+export const PLUGIN_PRODUCTS: readonly PluginProduct[] = ["yallapp", "yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "yalla_editor", "yalla_store", ...TEMPLATE_PRODUCTS];
 
 export interface PluginRelease {
   id: string;

@@ -12,11 +12,12 @@ import { PLUGIN_PRODUCTS, type PluginProduct } from "@/lib/data/types";
 import { ReleaseForm } from "../forms";
 import { AdminTitle } from "@/app/admin/title";
 import { tabClass, tabsBox } from "@/app/admin/kit";
+import { perTemplate, YALLA_TEMPLATES } from "@/lib/yalla/templates";
 
 export const metadata: Metadata = { title: "App & plugin versions" };
 
 /** 251 Each product's name in the list and its filter. */
-const PRODUCT_NAME: Record<PluginProduct, string> = { yallapp: "Yallapp plugin", yalla_lms: "Yalla LMS", yalla_theme: "Yalla theme", yalla_exams: "Yalla Exams" };
+const PRODUCT_NAME: Record<PluginProduct, string> = { yallapp: "Yallapp plugin", yalla_lms: "Yalla LMS", yalla_theme: "Yalla theme", yalla_exams: "Yalla Exams", yalla_seasons: "Yalla Seasons", yalla_editor: "Yalla Editor", yalla_store: "Yalla Store", ...perTemplate((t) => t.name) };
 
 export default async function ReleasesPage({ searchParams }: PageProps<"/admin/releases">) {
   const { adminRole } = await requireAdmin();
@@ -27,6 +28,9 @@ export default async function ReleasesPage({ searchParams }: PageProps<"/admin/r
   const latestLms = latestRelease(all, "yalla_lms");
   const latestTheme = latestRelease(all, "yalla_theme");
   const latestExams = latestRelease(all, "yalla_exams");
+  const latestSeasons = latestRelease(all, "yalla_seasons");
+  const latestEditor = latestRelease(all, "yalla_editor");
+  const latestStore = latestRelease(all, "yalla_store");
   const latestIds = new Set(PLUGIN_PRODUCTS.map((p) => latestRelease(all, p)?.id).filter(Boolean));
   const only = PLUGIN_PRODUCTS.find((p) => p === query.product) ?? null;
   const releases = only ? all.filter((r) => (r.product ?? "yallapp") === only) : all;
@@ -41,6 +45,13 @@ export default async function ReleasesPage({ searchParams }: PageProps<"/admin/r
           {latestLms ? ` Yalla LMS: ${latestLms.version}.` : ""}
           {latestTheme ? ` Yalla theme: ${latestTheme.version}.` : ""}
           {latestExams ? ` Yalla Exams: ${latestExams.version}.` : ""}
+          {latestSeasons ? ` Yalla Seasons: ${latestSeasons.version}.` : ""}
+          {latestEditor ? ` Yalla Editor: ${latestEditor.version}.` : ""}
+          {latestStore ? ` Yalla Store: ${latestStore.version}.` : ""}
+          {YALLA_TEMPLATES.map((t) => {
+            const last = latestRelease(all, t.product);
+            return last ? ` ${t.name}: ${last.version}.` : "";
+          })}
         </span>
       </div>
 

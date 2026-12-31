@@ -9,6 +9,7 @@ import { isHttpUrl } from "./license/site-url";
 import { normalizeShopDomain } from "./hosted/connectors/shopify";
 import { PLANS } from "./plans";
 import { VERSION_PATTERN } from "./semver";
+import { TEMPLATE_PRODUCTS } from "./yalla/templates";
 
 /**
  * Form rules. Wizard rules mirror docs/build-config.schema.json; the full
@@ -252,7 +253,7 @@ export const clientDetailsSchema = addClientSchema.omit({ email: true }).extend(
 
 export const releaseSchema = z.object({
   /** 237 The Yallapp plugin (by default) or Yalla LMS. */
-  product: z.enum(["yallapp", "yalla_lms", "yalla_theme", "yalla_exams"]).optional().transform((value) => value ?? "yallapp"),
+  product: z.enum(["yallapp", "yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "yalla_editor", "yalla_store", ...TEMPLATE_PRODUCTS]).optional().transform((value) => value ?? "yallapp"),
   version: z.string().trim().regex(VERSION_PATTERN, "Use a version like 0.2.0."),
   requiresWp: z.string().trim().regex(/^\d+\.\d+(\.\d+)?$/, "Use a version like 6.0."),
   requiresPhp: z.string().trim().regex(/^\d+\.\d+(\.\d+)?$/, "Use a version like 7.4."),

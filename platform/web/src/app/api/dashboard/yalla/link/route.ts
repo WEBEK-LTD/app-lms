@@ -7,7 +7,7 @@ import { accountYalla } from "@/lib/yalla/access";
 import { yallaCatalog } from "@/lib/yalla/catalog";
 import { yallaDownloadUrl } from "@/lib/yalla/download";
 import { YALLA_PAGE } from "@/lib/yalla/notify";
-import { isYallaProduct } from "@/lib/yalla/types";
+import { holdingOf, isYallaProduct } from "@/lib/yalla/types";
 
 /**
  * 251 GET /api/dashboard/yalla/link?product=…: a Download button on
@@ -27,7 +27,7 @@ export async function GET(request: Request): Promise<Response> {
   const now = new Date();
   const [account, catalog] = await Promise.all([accountYalla(store, context.client, now), yallaCatalog(store)]);
   const release = catalog.latest[product];
-  if (!release || (!account.owned[product] && !account.included[product])) return back("?download=failed");
+  if (!release || (!holdingOf(account.owned, product) && !holdingOf(account.included, product))) return back("?download=failed");
   const actor = context.staff ?? context.member ?? context.user;
   if (!(await hitRateLimit(store, RATE_LIMITS.yallaDownloadUser, actor.id, now)).allowed) return back("?download=limit");
   return new Response(null, { status: 303, headers: { location: yallaDownloadUrl(appUrl(), context.client.id, release.id, signingSecret(), now), "cache-control": "no-store" } });

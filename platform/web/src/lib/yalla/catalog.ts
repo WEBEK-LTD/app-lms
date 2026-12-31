@@ -34,14 +34,15 @@ export function catalogOf(setting: YallaProductsSetting | null | undefined, rele
     const r = latestOf(releases, p);
     if (r) latest[p] = r;
   }
+  const prices = yallaPricesOf(setting);
   return {
     setting: setting ?? null,
-    prices: yallaPricesOf(setting),
+    prices,
     billing: Object.fromEntries(YALLA_ITEMS.map((i) => [i, yallaBillingOf(setting, i)])) as Record<YallaItem, YallaBilling>,
     bundle,
     sites: Object.fromEntries(YALLA_PRODUCTS.map((p) => [p, yallaSitesOf(setting, p)])) as Record<YallaProduct, number>,
     latest,
-    items: yallaItemsOnSale(YALLA_PRODUCTS.filter((p) => latest[p]), bundle),
+    items: yallaItemsOnSale(YALLA_PRODUCTS.filter((p) => latest[p]), bundle, YALLA_PRODUCTS.filter((p) => prices[p].usdCents > 0)),
   };
 }
 

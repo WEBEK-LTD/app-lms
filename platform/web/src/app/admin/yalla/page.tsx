@@ -17,7 +17,7 @@ import { catalogOf } from "@/lib/yalla/catalog";
 import { hashYallaCode, maskYallaCode, releaseAllowance, sitesOfCode } from "@/lib/yalla/codes";
 import { yallaPriceAsYallapp } from "@/lib/yalla/prices";
 import { cleanYallaRule, ruleDiscount, yallaRuleOf } from "@/lib/yalla/rules";
-import { YALLA_ITEM_NAMES, YALLA_ITEMS, YALLA_PRODUCTS, yallaItemName } from "@/lib/yalla/types";
+import { COMES_WITH, YALLA_ITEM_NAMES, YALLA_ITEMS, YALLA_PRODUCTS, yallaItemName } from "@/lib/yalla/types";
 import { YallaCatalogForm, YallaPricesForm, YallaRulesForm } from "./forms";
 import { AdminTitle } from "@/app/admin/title";
 
@@ -76,7 +76,8 @@ export default async function YallaAdminPage({ searchParams }: PageProps<"/admin
   const ruleRows = rulePlans.map((plan) => ({
     plan,
     name: plans[plan].name,
-    saved: YALLA_ITEMS.every((item) => cleanYallaRule(setting?.value?.rules?.[plan]?.[item]) !== null),
+    // 321 Rows saved before the products that come with others are saved still.
+    saved: YALLA_ITEMS.every((item) => (item !== "bundle" && COMES_WITH[item] !== undefined) || cleanYallaRule(setting?.value?.rules?.[plan]?.[item]) !== null),
     cells: YALLA_ITEMS.map((item) => {
       const rule = yallaRuleOf(setting?.value, plans, plan, item);
       return { item, kind: rule.kind, percent: ruleDiscount(rule) };
@@ -109,7 +110,7 @@ export default async function YallaAdminPage({ searchParams }: PageProps<"/admin
             </h2>
             <p className="m-0 text-[13px] text-muted">
               Clients see the dollars and are charged them by card (Stripe) or PayPal. The pounds are what Kashier or Fawaterk charge: the ones set here, else the dollars at the team&apos;s rate, as for add-ons. A month adds a month from the end; once is for good, with no renewal or reminder. Yalla Exams is sold once it has a published release
-              {catalog.latest.yalla_exams ? ` (now ${catalog.latest.yalla_exams.version})` : " (none yet)"}.
+              {catalog.latest.yalla_exams ? ` (now ${catalog.latest.yalla_exams.version})` : " (none yet)"}. Yalla Seasons comes with each of the others, and Yalla Editor with the theme: give one a price to sell it on its own too (once it has a release), or leave it empty. Yalla Store and the templates are sold once they have a price and a release.
             </p>
           </div>
           <YallaPricesForm
@@ -118,10 +119,10 @@ export default async function YallaAdminPage({ searchParams }: PageProps<"/admin
               return {
                 item,
                 name: itemName(item),
-                usd: String(catalog.prices[item].usdCents / 100),
+                usd: catalog.prices[item].usdCents ? String(catalog.prices[item].usdCents / 100) : "",
                 egp: catalog.prices[item].egpCents === null ? "" : String(catalog.prices[item].egpCents! / 100),
                 billing: catalog.billing[item],
-                egpAtRate: atRate ? formatMoney({ cents: atRate.egpCents, currency: "EGP" }) : null,
+                egpAtRate: atRate && catalog.prices[item].usdCents ? formatMoney({ cents: atRate.egpCents, currency: "EGP" }) : null,
               };
             })}
           />
