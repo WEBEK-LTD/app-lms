@@ -6676,6 +6676,6 @@ opened our prices in pounds: 291.2 guessed the first currency from the browser's
 | | Step | Checks |
 |---|---|---|
 | [x] | 325.1 Every page with our prices, the dashboard's plan page included, opens in dollars wherever the visitor is. Another currency is still one choice away and is remembered; choices made before today start again on dollars once. Stripe's page stays as it was: the client can pay in their own currency there | `phase291-visitor-currency.test.ts`, `yallapp-prices.spec.ts` |
-| [ ] | 325.2 On the live site: the prices from a phone set to Egypt | on the live site |
+| [x] | 325.2 On the live site: the prices from a phone set to Egypt open in dollars, in three languages (31 December, 19:57 UTC) | on the live site |
 
 Left as it is: an agency's balance and its top-up are in pounds (92.5), a decision for the owner.
