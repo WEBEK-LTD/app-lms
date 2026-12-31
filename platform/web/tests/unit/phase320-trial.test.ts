@@ -157,6 +157,14 @@ describe("320 a trial at Stripe", () => {
     const expected = { reference: `plan-${payment.id}`, amountCents: 0, currency: "USD" as const, providerRef: "cs_1" };
     expect(await confirmCheckout(STRIPE, expected as never, { fetcher: stripe.fetcher })).toEqual({ paid: false, reason: "unpaid" });
     expect(await confirmCheckout(STRIPE, { ...expected, trial: true } as never, { fetcher: stripe.fetcher })).toMatchObject({ paid: true, subscription: { id: "sub_1" } });
+    // Whatever total Stripe shows on it: nothing is due, so there is no amount to compare. Another payment's session is still refused.
+    const shown: typeof stripe.fetcher = async (...args) => {
+      const answer = await stripe.fetcher(...args);
+      const text = await answer.text();
+      return new Response(text.replace('"amount_total":0', '"amount_total":2000'), { status: answer.status, headers: answer.headers });
+    };
+    expect(await confirmCheckout(STRIPE, { ...expected, trial: true } as never, { fetcher: shown })).toMatchObject({ paid: true });
+    expect(await confirmCheckout(STRIPE, { ...expected, trial: true, reference: "plan-other" } as never, { fetcher: shown })).toEqual({ paid: false, reason: "mismatch" });
     // Nor while the client is still on Stripe's page.
     const open = await startPaying(who, STRIPE, stripe.fetcher, { appId: who.app.id, trialDays: 7 });
     expect((await settle(who, STRIPE, stripe.fetcher, open.payment)).kind).toBe("pending");
