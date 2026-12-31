@@ -22,6 +22,7 @@ import { linesBeside } from "@/lib/plan-highlights";
 import { hasFeature, plansForSale, type PlanInfo, type PriceView } from "@/lib/plans";
 import type { JsonLd } from "@/lib/seo";
 import { siteTrial, trialPeriod, trialText, type SiteTrial } from "@/lib/site-trial";
+import { siteTexts, textsFor } from "@/lib/studio-only";
 import { yallappBilling } from "@/lib/settings/platform";
 import { LANGS } from "@/i18n/config";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
@@ -35,6 +36,7 @@ import "./black-friday.css";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 import { OccasionFrame } from "@/site/occasion-sections";
 import { TemplateBody } from "@/site/page-templates";
+import { shownDemoSlug } from "@/site/demo-of-kind";
 import { TrialNote, TrialPrice } from "@/site/trial";
 
 /**
@@ -69,8 +71,7 @@ function plansLine(occasion: OccasionRecord, words: { plansAll: string; plansReg
  * The page's questions and answers, with the occasion's numbers in them (the page and its FAQPage data).
  * Once the offer is over, the ones that name its code are left out: the code no longer works.
  */
-export function blackFridayFaq(lang: Lang, occasion: OccasionRecord, on = true): { q: string; a: string }[] {
-  const t = blackFridayCopyFor(lang);
+export function blackFridayFaq(lang: Lang, occasion: OccasionRecord, on = true, t: OccasionText = blackFridayCopyFor(lang)): { q: string; a: string }[] {
   const fill = filler(lang, occasion);
   const plansAnswer = fill(plansLine(occasion, t.faq));
   return t.faq.items
@@ -81,7 +82,7 @@ export function blackFridayFaq(lang: Lang, occasion: OccasionRecord, on = true):
 
 export async function blackFridayMetadata(lang: Lang, now: Date = new Date()): Promise<Metadata> {
   const view = occasionView(await blackFridayOccasion(now), now);
-  const t = blackFridayCopyFor(lang);
+  const t = (await siteTexts(lang)).say(blackFridayCopyFor(lang));
   const fill = filler(lang, view.occasion);
   const title = fill(view.on ? t.meta.title : t.meta.titleOver);
   const description = fill(view.state === "live" ? t.meta.description : view.state === "upcoming" ? t.meta.descriptionUpcoming : t.meta.descriptionOver);
@@ -588,10 +589,11 @@ function PlanList({ lang, t, plans, prices, on, family, percent, view, trial }: 
   );
 }
 
-export function Plans({ lang, t, view, fill, regular, studio, prices, priceView, contact, trial }: { lang: Lang; t: OccasionText; view: OccasionView; fill: Fill; regular: PlanInfo[]; studio: PlanInfo[]; prices: Map<string, OccasionPlanPrice | null>; priceView: PriceView; contact: Contact; trial: SiteTrial | null }) {
+export function Plans({ lang, t, view, fill, regular, studio, prices, priceView, contact, trial, open = true }: { lang: Lang; t: OccasionText; view: OccasionView; fill: Fill; regular: PlanInfo[]; studio: PlanInfo[]; prices: Map<string, OccasionPlanPrice | null>; priceView: PriceView; contact: Contact; trial: SiteTrial | null; open?: boolean }) {
   const plansOn = view.occasion.plans;
   // Studio first (the owner's rule for every page with prices): its tab, and its plan in the price drop.
-  const families = (view.on ? (plansOn === "all" ? ["studio", "regular"] : [plansOn]) : ["studio", "regular"]) as ("regular" | "studio")[];
+  // 323 Studio's alone while the regular editor isn't offered to visitors.
+  const families = (!open ? ["studio"] : view.on ? (plansOn === "all" ? ["studio", "regular"] : [plansOn]) : ["studio", "regular"]) as ("regular" | "studio")[];
   const drop = view.on ? dropPrice(prices, families.flatMap((f) => (f === "studio" ? studio : regular))) : null;
   const panel = (family: "regular" | "studio"): ReactNode =>
     family === "studio" && !studio.length ? (
@@ -630,10 +632,11 @@ function capitalize(lang: Lang, text: string): string {
   return lang === "ar" ? text : text.charAt(0).toLocaleUpperCase(lang) + text.slice(1);
 }
 
-export function Kinds({ lang, t, view }: { lang: Lang; t: OccasionText; view: OccasionView }) {
+/** 323 `open`: whether the regular editor is offered to visitors; while it isn't, every kind is made in Studio. */
+export function Kinds({ lang, t, view, open = true }: { lang: Lang; t: OccasionText; view: OccasionView; open?: boolean }) {
   const studioIds = new Set(STUDIO_SOLUTIONS.map((s) => s.id));
   const lp = (path: string) => localePath(lang, path);
-  const solutions = shopWindowKinds(allSolutionsFor(lang), studioIds);
+  const solutions = textsFor(lang, open).say(shopWindowKinds(allSolutionsFor(lang), studioIds));
   // 130.50 Each kind's display shows its app (./shape.ts shelfShots), with the descriptions in the page's language.
   const shots = shelfShots(shopWindowKinds(ALL_SOLUTIONS, studioIds), studioIds);
   const alt = screenAltFor(lang);
@@ -650,6 +653,7 @@ export function Kinds({ lang, t, view }: { lang: Lang; t: OccasionText; view: Oc
         <ul className="bf-shelf-list">
           {solutions.map((s, i) => {
             const studio = studioIds.has(s.id);
+            const inStudio = studio || !open;
             const shot = shots.get(s.id);
             return (
               <li key={s.id} className="bf-shelf-item">
@@ -664,9 +668,9 @@ export function Kinds({ lang, t, view }: { lang: Lang; t: OccasionText; view: Oc
                     ) : null}
                   </div>
                   <div className="bf-display-body">
-                    <span className={`bf-chip ${studio ? "bf-chip-hot" : ""}`}>
-                      <Icon name={studio ? "dashboard_customize" : "apps"} size={16} />
-                      {studio ? t.kinds.inStudio : t.kinds.regularApp}
+                    <span className={`bf-chip ${inStudio ? "bf-chip-hot" : ""}`}>
+                      <Icon name={inStudio ? "dashboard_customize" : "apps"} size={16} />
+                      {inStudio ? t.kinds.inStudio : t.kinds.regularApp}
                     </span>
                     <h3 id={`bf-kind-${s.id}`}>{s.appsTitle}</h3>
                     <p>{s.summary}</p>
@@ -692,7 +696,7 @@ export function Kinds({ lang, t, view }: { lang: Lang; t: OccasionText; view: Oc
                         {capitalize(lang, formatMessage(lang, t.kinds.solution, { apps: s.apps }))}
                         <Icon name="arrow_forward" size={18} />
                       </Link>
-                      <Link href={`${lp(studio ? "/demo/studio" : "/demo")}#${s.demoSlug}`} className="bf-btn bf-btn-small bf-btn-line">
+                      <Link href={`${lp(studio ? "/demo/studio" : "/demo")}#${open ? s.demoSlug : shownDemoSlug(s.demoSlug)}`} className="bf-btn bf-btn-small bf-btn-line">
                         <Icon name="smartphone" size={18} />
                         {t.kinds.demo}
                       </Link>
@@ -936,13 +940,13 @@ export function Final({ lang, t, view, fill }: { lang: Lang; t: OccasionText; vi
 /** What the page needs from the store, read once per request. */
 async function pageData(lang: Lang, now: Date) {
   const store = await getStore();
-  const [occasion, all, priceView, billing, contact, trial] = await Promise.all([blackFridayOccasion(now), effectivePlans(store), visitorPriceView(store), yallappBilling(store), getContact(), siteTrial()]);
-  // 133 The plans for sale, in the team's order.
-  const regular = plansForSale(all, "regular").map((plan) => planFor(lang, plan));
+  const [occasion, all, priceView, billing, contact, trial, { open, say }] = await Promise.all([blackFridayOccasion(now), effectivePlans(store), visitorPriceView(store), yallappBilling(store), getContact(), siteTrial(), siteTexts(lang)]);
+  // 133 The plans for sale, in the team's order; 323 Studio's alone while the regular editor isn't offered.
+  const regular = open ? plansForSale(all, "regular").map((plan) => planFor(lang, plan)) : [];
   const studio = plansForSale(all, "studio").map((plan) => planFor(lang, plan));
   const provider: PaymentProviderId = billing.planProvider;
   const prices = new Map([...regular, ...studio].map((plan) => [plan.id, occasionPlanPrice(plan, occasion, priceView, provider)] as const));
-  return { occasion, regular, studio, priceView, prices, contact, trial };
+  return { open, t: say(blackFridayCopyFor(lang)), occasion, regular, studio, priceView, prices, contact, trial };
 }
 
 /** 281 part 5: what the page shows, read once per render (its sections and frame, src/site/occasion-sections.tsx). */
@@ -950,7 +954,7 @@ export const blackFridayData = cache(async (lang: Lang, at: number) => {
   const now = new Date(at);
   const data = await pageData(lang, now);
   const view = occasionView(data.occasion, now);
-  return { ...data, now, view, t: blackFridayCopyFor(lang), fill: filler(lang, data.occasion), faq: blackFridayFaq(lang, data.occasion, view.on) };
+  return { ...data, now, view, fill: filler(lang, data.occasion), faq: blackFridayFaq(lang, data.occasion, view.on, data.t) };
 });
 
 export async function BlackFridayPage({ lang, now = new Date() }: { lang: Lang; now?: Date }) {

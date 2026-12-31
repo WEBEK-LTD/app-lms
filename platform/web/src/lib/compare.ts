@@ -486,14 +486,50 @@ export function cellOf(row: Row, id: CompetitorId): Cell {
   return row.them[id] ?? nl;
 }
 
+/*
+ * 323 While the regular editor is closed to new customers (lib/studio-only.ts),
+ * every app is made in Yallapp Studio: the same rows, with what Studio has and
+ * the plans it comes on (its plans' names and prices are the admin's, so none
+ * is named).
+ */
+const ON_ITS_PLANS: L = { en: "On the plans that include it", ar: "في الباقات التي تتضمّنه", tr: "İçeren paketlerde" };
+const ON_EVERY_PLAN: L = { en: "On every plan", ar: "في كل باقة", tr: "Her pakette" };
+const STUDIO_ROWS: Record<string, Partial<Pick<Row, "label" | "yallapp">>> = {
+  appstore: { yallapp: y(ON_ITS_PLANS) },
+  publish: {
+    yallapp: y({
+      en: "To Google Play on every plan, to the App Store on the plans that include it",
+      ar: "على Google Play في كل باقة، وعلى App Store في الباقات التي تتضمّنه",
+      tr: "Her pakette Google Play'e, içeren paketlerde App Store'a",
+    }),
+  },
+  editor: {
+    label: { en: "Page editor", ar: "محرّر الصفحات", tr: "Sayfa düzenleyici" },
+    yallapp: y({ en: "Visual: every element, its size, place and colors", ar: "مرئي: كل عنصر وحجمه ومكانه وألوانه", tr: "Görsel: her öğe, boyutu, yeri ve renkleri" }),
+  },
+  chat: { yallapp: y(ON_EVERY_PLAN) },
+  cards: { yallapp: y(ON_EVERY_PLAN) },
+  "regional-gw": { yallapp: y(ON_EVERY_PLAN) },
+  iap: { yallapp: y(ON_EVERY_PLAN) },
+  loyalty: { yallapp: y(ON_EVERY_PLAN) },
+  roles: { yallapp: yes },
+};
+const REGULAR_TABLE_IN_STUDIO: Category[] = REGULAR_TABLE.map((category) => ({ ...category, rows: category.rows.map((row) => ({ ...row, ...STUDIO_ROWS[row.id] })) }));
+
+/** A table's categories. 323 `regular`: whether the regular editor is offered; else Yallapp's answers are Studio's. */
+export function tableRows(table: "regular" | "studio", regular = true): Category[] {
+  if (table === "studio") return STUDIO_TABLE;
+  return regular ? REGULAR_TABLE : REGULAR_TABLE_IN_STUDIO;
+}
+
 /** The categories of the table(s) a competitor is in, with only the rows that compare (both tables for one in both). */
-export function tablesFor(c: Competitor): { table: "regular" | "studio"; categories: Category[] }[] {
-  return c.tables.map((table) => ({ table, categories: table === "regular" ? REGULAR_TABLE : STUDIO_TABLE }));
+export function tablesFor(c: Competitor, regular = true): { table: "regular" | "studio"; categories: Category[] }[] {
+  return c.tables.map((table) => ({ table, categories: tableRows(table, regular) }));
 }
 
 /** The rows a competitor's page leads with: what Yallapp has and their site doesn't list. 299.9 "With limits" is listed, so it isn't one. */
-export function leadRows(c: Competitor): { id: string; label: L }[] {
-  return tablesFor(c).flatMap(({ categories }) =>
+export function leadRows(c: Competitor, regular = true): { id: string; label: L }[] {
+  return tablesFor(c, regular).flatMap(({ categories }) =>
     categories.flatMap((cat) => cat.rows.filter((row) => row.yallapp.mark === "yes" && cellOf(row, c.id).mark === "notListed").map((row) => ({ id: `${cat.id}-${row.id}`, label: row.label }))),
   );
 }
@@ -815,6 +851,7 @@ export const DUO_TEXT: Record<Lang, { title: string; intro: string; metaTitle: s
 
 /** The address of the regular apps and Studio comparison: /compare/regular-vs-studio. */
 export const DUO_SLUG = "regular-vs-studio";
+export const DUO_PATH = `/compare/${DUO_SLUG}`;
 
 /** Every /compare/<name> page: one per competitor, and regular apps vs Studio. */
 export function compareParams(): { name: string }[] {

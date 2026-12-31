@@ -8,6 +8,8 @@ import { ownerLang } from "@/lib/app/owner-lang";
 import { startDraftIn, startLanguages, wordsLangOf } from "@/lib/app/start-language";
 import { inMainLanguage } from "@/lib/pages/builtin";
 import { STUDIO_ONLY_KINDS, isStudioProject, studioPathFor } from "@/lib/studio/section";
+import { makeStudioFromSite, studioSourceOf } from "@/lib/studio/from-site";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
 import { applyProjectTemplate, leaveProjectTemplate, projectTemplateOf } from "@/lib/studio/project-templates";
 import { appWords } from "@/lib/studio/app-words";
 import { dashboardText } from "@/lib/dashboard-lang";
@@ -18,7 +20,7 @@ import { changeRollout, FIRST_SHARES, RolloutError, type RolloutAction } from "@
 import { restoreFromBuild } from "@/lib/builds/go-back";
 import { apiCheckSignIn } from "@/lib/hosted/test-token";
 import { readApnsKeyForm } from "@/lib/integrations/apns-key";
-import { appTypeName, connectorFits, ENGINES, hostedOnly, isAppType, kindById, defaultKind, ownContentTitle } from "@/lib/app/kinds";
+import { appTypeName, connectorFits, ENGINES, hostedOnly, isAppType, kindById, kindOf, defaultKind, ownContentTitle } from "@/lib/app/kinds";
 import { isSetupComplete, newApp, queueBuild, STEP_LABEL, type SetupStep } from "@/lib/app/setup";
 import { currentPlanId } from "@/lib/billing/plan-change";
 import { effectivePlans } from "@/lib/entitlements";
@@ -153,8 +155,8 @@ async function afterStep(context: ClientContext & { app: App }, step: SetupStep)
 export async function switchAppAction(formData: FormData): Promise<void> {
   const context = await requireActiveClient("dashboard");
   const appId = String(formData.get("appId") ?? "");
-  // 127 A new app is chosen from our demos.
-  if (appId === "new") redirect("/start?new=1&for=editor");
+  // 127 A new app is chosen from our demos; 323 Studio's alone for an account that makes Studio projects only.
+  if (appId === "new") redirect((await mayUseRegularEditor(await getStore(), context.client, context.apps)) ? "/start?new=1&for=editor" : "/start?new=1");
   // Only one of this client's own apps can be chosen.
   const app = context.apps.find((a) => a.id === appId);
   if (app) await chooseApp(app.id);
@@ -177,6 +179,8 @@ export async function chooseAppTypeAction(formData: FormData): Promise<void> {
   const adding = formData.get("new") === "1";
   const current = adding ? null : context.app;
   const back = adding ? "/dashboard/app-type?new=1" : "/dashboard/app-type";
+  // 323 The regular editor closed: such an account has no regular app to change, and starts Studio projects only.
+  if (!(await mayUseRegularEditor(await getStore(), context.client, context.apps))) redirect(context.apps.length ? "/start?new=1" : "/start");
   // 20 The picker sends a kind (an engine with a vertical); a bare engine id means its default kind.
   const rawType = formData.get("appType");
   const kind = kindById(formData.get("kind")) ?? (isAppType(rawType) ? defaultKind(rawType) : null);
@@ -237,19 +241,23 @@ export async function chooseAppTypeAction(formData: FormData): Promise<void> {
  * its type, name, colours, font and logo, a design for its kind and the
  * site's menu as pages and tabs in the Pages & look draft, which opens
  * next, with its preview. Nothing is published; the setup steps go on as
- * for any app (the Website step connects the site).
+ * for any app (the Website step connects the site). 323 An account that
+ * makes Studio projects only gets one from its website
+ * (lib/studio/from-site.ts), and is told on /start what went wrong.
  */
 export async function startFromWebsiteAction(formData: FormData): Promise<void> {
   const context = await requireActiveClient("apps");
-  const adding = formData.get("new") === "1";
-  const back = adding ? "/dashboard/app-type?new=1" : "/dashboard/app-type";
+  const store = await getStore();
+  const regular = await mayUseRegularEditor(store, context.client, context.apps);
+  const adding = regular ? formData.get("new") === "1" : context.apps.length > 0;
+  const start = regular ? "/dashboard/app-type" : "/start";
+  const back = adding ? `${start}?new=1` : start;
   const join = adding ? "&" : "?";
   const address = String(formData.get("site") ?? "").trim().slice(0, 300);
-  const fail = (code: string): never => redirect(`${back}${join}site_error=${code}&site=${encodeURIComponent(address)}`);
+  const fail = (code: string): never => redirect(`${back}${join}site_error=${code}&site=${encodeURIComponent(address)}${regular ? "" : "#not-sure"}`);
   // A new app only: one made already keeps its own look and pages.
   if (!adding && context.app) redirect(back);
   if (context.apps.length >= MAX_APPS_PER_CLIENT) redirect(`${back}${join}limit=1`);
-  const store = await getStore();
   if (!(await hitRateLimit(store, RATE_LIMITS.siteScan, context.client.id)).allowed) fail("too_many");
   const deps = siteScanDeps();
   let scan: SiteScan | null = null;
@@ -261,12 +269,24 @@ export async function startFromWebsiteAction(formData: FormData): Promise<void> 
   }
   if (!scan) return fail("unreachable");
   // 11.5 A type the team switched off isn't offered; a new app has no plan yet.
-  if (!appTypeOn(await getSwitches(store), scan.appType, null)) fail("unavailable");
+  const switches = await getSwitches(store);
+  if (!appTypeOn(switches, scan.appType, null)) fail("unavailable");
   const now = new Date();
   // 132.40 In the owner's language, unless the site says its own (lib/scan/draft.ts).
   const defaults = await appDefaults(store);
   const draft = draftFromScan(scan, { ...defaults, languages: startLanguages(await ownerLang(context), defaults.languages) }, now);
   const images = await siteImages(scan, deps);
+  const logoAssetId = images.logo ? await saveAsset(context.client.id, "logo", images.logo.data, images.logo.contentType, images.logo.extension) : null;
+  const iconAssetId = images.icon ? await saveAsset(context.client.id, "icon", images.icon.data, images.icon.contentType, images.icon.extension) : null;
+  if (!regular) {
+    const source = studioSourceOf(scan.platform.id, kindOf(draft), switches);
+    const project = await makeStudioFromSite(store, { clientId: context.client.id, draft, source, logoAssetId, iconAssetId }, now);
+    await chooseApp(project.id);
+    await recordStaffChange({ ...context, app: project }, `Started a Studio project from ${new URL(draft.details.siteUrl).hostname} (${appTypeName(project)})`, { appType: null }, { appType: project.appType, vertical: project.vertical, section: "studio" });
+    revalidatePath("/studio", "layout");
+    // As after /studio/new: a website, or the platform it's on, is connected next; content kept in Yallapp is ready to edit.
+    redirect(source === "catalog" ? "/studio/editor" : `/studio/project/setup?step=website&source=${source}`);
+  }
   const base = newApp(context.client.id, draft.details.siteUrl, now, draft.appType, draft.vertical);
   const ownContent = ENGINES[base.appType].websites.includes("catalog") && (scan.platform.id !== "wordpress" || hostedOnly(base.appType));
   const app: App = {
@@ -282,8 +302,8 @@ export async function startFromWebsiteAction(formData: FormData): Promise<void> 
     design: draft.design?.id ?? null,
   };
   if (draft.details.template) app.template = draft.details.template;
-  if (images.logo) app.logoAssetId = await saveAsset(context.client.id, "logo", images.logo.data, images.logo.contentType, images.logo.extension);
-  if (images.icon) app.iconAssetId = await saveAsset(context.client.id, "icon", images.icon.data, images.icon.contentType, images.icon.extension);
+  if (logoAssetId) app.logoAssetId = logoAssetId;
+  if (iconAssetId) app.iconAssetId = iconAssetId;
   // 136 Yallapp sets up its notifications when its Firebase is set up here and has room.
   if (await pushSetupForNewApp(store, app)) app.pushSetup = "yallapp";
   await store.createApp(app);

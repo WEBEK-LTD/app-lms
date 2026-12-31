@@ -1,9 +1,11 @@
 import "server-only";
 import { cache } from "react";
 import { getStore } from "../data";
+import { siteRegularOpen } from "../studio-only";
 import type { DataStore } from "../data/store";
 import { checkSiteDocument } from "./document";
 import { isCustomPageKey } from "./pages";
+import { withoutRegularEditor } from "./studio-only";
 import type { SiteDocument } from "./types";
 
 /**
@@ -65,11 +67,17 @@ export async function publishedSitePages(options: { store?: () => Promise<DataSt
   }
 }
 
+/** 323 A document as visitors see it now: without the regular editor's sections and links while it's closed to new customers. */
+const asOffered = async (doc: SiteDocument): Promise<SiteDocument> => ((await siteRegularOpen()) ? doc : withoutRegularEditor(doc));
+
 /** A page's published document for this render (read once per render), or null: the page as the site's code makes it. */
-export const publishedSitePage = cache(async (key: string): Promise<SiteDocument | null> => (await publishedSitePages()).get(key) ?? null);
+export const publishedSitePage = cache(async (key: string): Promise<SiteDocument | null> => {
+  const doc = (await publishedSitePages()).get(key);
+  return doc ? asOffered(doc) : null;
+});
 
 /** 281 The page made from scratch in the site editor that is published at this address ("summer-offer"), or null. */
 export async function publishedCustomPage(slug: string): Promise<{ key: string; doc: SiteDocument } | null> {
-  for (const [key, doc] of await publishedSitePages()) if (isCustomPageKey(key) && doc.meta?.slug === slug) return { key, doc };
+  for (const [key, doc] of await publishedSitePages()) if (isCustomPageKey(key) && doc.meta?.slug === slug) return { key, doc: await asOffered(doc) };
   return null;
 }

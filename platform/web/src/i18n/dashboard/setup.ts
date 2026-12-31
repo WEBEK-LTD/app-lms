@@ -142,6 +142,8 @@ export const en = {
   design: "Design",
   designHint:
     "Start from a ready-made design for your kind of app: its home page, tabs and look go to your draft in Pages & look, where you change anything you like. Your published pages stay until you publish.",
+  // 323 For an account that makes Studio projects only: Studio's editor, by no other name.
+  designHintStudio: "Start from a ready-made design for your kind of app: its home page, tabs and look go to your draft in the editor, where you change anything you like. Your published pages stay until you publish.",
   keepPages: "Keep my pages",
   keepPagesText: "Your pages and tabs stay as they are.",
   // 99.2
@@ -450,6 +452,7 @@ export const ar: Messages = {
   design: "التصميم",
   designHint:
     "ابدأ من تصميم جاهز لنوع تطبيقك: صفحته الرئيسية والتابات والشكل هيتنقلوا على مسودتك في «الصفحات والمظهر»، وهناك تغيّر اللي إنت عايزه. صفحاتك المنشورة هتفضل زي ما هي لحد ما تنشر.",
+  designHintStudio: "ابدأ من تصميم جاهز لنوع تطبيقك: صفحته الرئيسية والتابات والشكل هيتنقلوا على مسودتك في المحرر، وهناك تغيّر اللي إنت عايزه. صفحاتك المنشورة هتفضل زي ما هي لحد ما تنشر.",
   keepPages: "سيب صفحاتي زي ما هي",
   keepPagesText: "صفحاتك والتابات هيفضلوا زي ما هما.",
   // 99.2
@@ -749,6 +752,7 @@ export const tr: Messages = {
   design: "Tasarım",
   designHint:
     "Uygulama türünüze uygun hazır bir tasarımla başlayın: ana sayfası, sekmeleri ve görünümü Sayfalar ve görünüm'deki taslağınıza gider; orada istediğinizi değiştirirsiniz. Yayındaki sayfalarınız siz yayınlayana kadar aynı kalır.",
+  designHintStudio: "Uygulama türünüze uygun hazır bir tasarımla başlayın: ana sayfası, sekmeleri ve görünümü düzenleyicideki taslağınıza gider; orada istediğinizi değiştirirsiniz. Yayındaki sayfalarınız siz yayınlayana kadar aynı kalır.",
   keepPages: "Sayfalarımı koru",
   keepPagesText: "Sayfalarınız ve sekmeleriniz olduğu gibi kalır.",
   // 99.2

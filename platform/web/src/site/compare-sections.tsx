@@ -4,9 +4,11 @@ import { brandCaps } from "@/components/brand-caps";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { Section } from "@/components/marketing";
+import { STUDIO_ONLY_COMPARE } from "@/content/studio-only";
 import { APP_STORES } from "@/lib/stores";
-import { CHECKED_ON, COMPARE_TEXT, COMPETITORS, DUO_SLUG, DUO_TEXT, REGULAR_TABLE, STUDIO_TABLE, cellOf, type Category, type Cell, type Competitor } from "@/lib/compare";
+import { CHECKED_ON, COMPARE_TEXT, COMPETITORS, DUO_SLUG, DUO_TEXT, cellOf, tableRows, type Category, type Cell, type CompareText, type Competitor } from "@/lib/compare";
 import { ALL_SOLUTIONS, INTEGRATION_COUNTS } from "@/lib/marketing";
+import { siteRegularOpen } from "@/lib/studio-only";
 import { formatMessage, formatNumber, LANGS, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { PageTitleBand, type PageSection, type PageSectionProps } from "./marketing-frame";
@@ -19,8 +21,16 @@ import { SwipeBox } from "./swipe-box";
  * own: the page in code shows them in their order with their built-in
  * texts, and the site editor's widgets are these same sections, their texts
  * changed where the team changed them (lib/site-editor/products.ts). The
- * tables, the app builders and the sources stay the comparison's data.
+ * tables, the app builders and the sources stay the comparison's data. 323
+ * `regular`: whether the regular editor is offered to visitors; while it
+ * isn't, Yallapp's answers are Studio's and nothing names the regular apps.
  */
+
+/** The comparison's own words in a language, as they are said now. */
+export function compareText(lang: Lang, regular: boolean): CompareText {
+  const m = COMPARE_TEXT[lang];
+  return regular ? m : { ...m, ...STUDIO_ONLY_COMPARE[lang] };
+}
 
 export const fill = (lang: Lang, text: string, values: Record<string, string | number>) => formatMessage(lang, text, values);
 
@@ -214,11 +224,11 @@ export function Hero({ lang, words }: { lang: Lang; words?: { stores: ReactNode;
 }
 
 /** 281 `title`: its heading from the site editor; the site's own when left out. */
-export function OthersNav({ lang, current, title }: { lang: Lang; current?: string; title?: { text: string; shown: ReactNode } }) {
+export function OthersNav({ lang, current, title, regular = true }: { lang: Lang; current?: string; title?: { text: string; shown: ReactNode }; regular?: boolean }) {
   const m = COMPARE_TEXT[lang];
   const links = [
     ...COMPETITORS.map((c) => ({ id: c.id, label: fill(lang, m.seeVs, { name: c.name }) })),
-    { id: DUO_SLUG, label: DUO_TEXT[lang].metaTitle },
+    ...(regular ? [{ id: DUO_SLUG, label: DUO_TEXT[lang].metaTitle }] : []),
   ];
   return (
     <nav aria-label={title ? title.text : m.others} className="flex flex-col gap-3">
@@ -293,10 +303,10 @@ export function Ctas({ lang, words }: { lang: Lang; words?: { tryDemo: ReactNode
 }
 
 /** 281 `words`: its texts from the site editor; the site's own when left out. */
-export function TableSection({ lang, table, competitors, words }: { lang: Lang; table: "regular" | "studio"; competitors: Competitor[]; words?: { eyebrow: ReactNode; title: ReactNode; text: ReactNode } }) {
-  const m = COMPARE_TEXT[lang];
+export function TableSection({ lang, table, competitors, words, regular = true }: { lang: Lang; table: "regular" | "studio"; competitors: Competitor[]; words?: { eyebrow: ReactNode; title: ReactNode; text: ReactNode }; regular?: boolean }) {
+  const m = compareText(lang, regular);
   const t = words ?? { eyebrow: table === "studio" ? m.studio : m.regular, title: table === "studio" ? m.studio : m.regular, text: table === "studio" ? m.studioText : m.regularText };
-  const categories = table === "regular" ? REGULAR_TABLE : STUDIO_TABLE;
+  const categories = tableRows(table, regular);
   const columns = competitors.filter((c) => c.tables.includes(table));
   if (columns.length === 0) return null;
   return (
@@ -328,17 +338,17 @@ export function CompareStats({ lang, w }: PageSectionProps) {
   return <Hero lang={lang} words={{ stores: w("stores"), languages: w("languages"), kinds: w("kinds"), sources: w("sources") }} />;
 }
 
-export function CompareOthers({ lang, w, v }: PageSectionProps) {
+export async function CompareOthers({ lang, w, v }: PageSectionProps) {
   return (
     <Section>
-      <OthersNav lang={lang} title={{ text: v("title"), shown: w("title") }} />
+      <OthersNav lang={lang} title={{ text: v("title"), shown: w("title") }} regular={await siteRegularOpen()} />
     </Section>
   );
 }
 
 function table(which: "regular" | "studio"): PageSection {
-  function CompareTableSection({ lang, w }: PageSectionProps) {
-    return <TableSection lang={lang} table={which} competitors={COMPETITORS} words={{ eyebrow: w("eyebrow"), title: w("title"), text: w("text") }} />;
+  async function CompareTableSection({ lang, w }: PageSectionProps) {
+    return <TableSection lang={lang} table={which} competitors={COMPETITORS} regular={await siteRegularOpen()} words={{ eyebrow: w("eyebrow"), title: w("title"), text: w("text") }} />;
   }
   return CompareTableSection;
 }
@@ -368,7 +378,7 @@ export const COMPARE_SECTION_COMPONENTS: Record<string, PageSection> = {
 
 /** /compare's built-in texts in a language, by widget and field: the comparison's own words. */
 export async function compareWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
-  const m = COMPARE_TEXT[lang];
+  const m = compareText(lang, await siteRegularOpen());
   return {
     compareTitle: { eyebrow: m.eyebrow, title: m.title, intro: m.intro },
     compareStats: { stores: m.statStores, languages: m.statLanguages, kinds: m.statKinds, sources: m.statSources },

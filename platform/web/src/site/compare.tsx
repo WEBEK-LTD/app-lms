@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Icon } from "@/components/icon";
 import { MarketingPage, Section } from "@/components/marketing";
 import { DUO_SLUG, COMPARE_TEXT, DUO_TABLE, DUO_TEXT, competitor, leadOver, leadRows } from "@/lib/compare";
 import { formatNumber, type Lang } from "@/i18n";
+import { localePath } from "@/i18n/paths";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 import { redirectOrNotFound } from "@/lib/seo-bot/redirects";
-import { Ctas, fill, Hero, OthersNav, PairTable, Sources, TableSection } from "./compare-sections";
+import { siteRegularOpen } from "@/lib/studio-only";
+import { compareText, Ctas, fill, Hero, OthersNav, PairTable, Sources, TableSection } from "./compare-sections";
 import { ProductPageView } from "./product-frame";
 
 /**
  * The comparison pages: /compare (every competitor, regular apps and
  * Studio), /compare/<competitor> and /compare/regular-vs-studio, from
- * lib/compare.ts, in every language.
+ * lib/compare.ts, in every language. 323 While the regular editor is closed
+ * to new customers, the last one leads to Yallapp Studio's page (for now:
+ * 307) and the others compare with what Studio has.
  */
 
 export { compareParams, DUO_SLUG } from "@/lib/compare";
@@ -22,14 +27,16 @@ export async function compareMetadata(lang: Lang): Promise<Metadata> {
 }
 
 export async function compareOneMetadata(lang: Lang, name: string): Promise<Metadata> {
+  const regular = await siteRegularOpen();
   if (name === DUO_SLUG) {
+    if (!regular) redirect(localePath(lang, "/yallapp-studio"));
     const d = DUO_TEXT[lang];
     return seoPageMetadata(lang, { title: d.metaTitle, description: d.metaDescription, path: `/compare/${DUO_SLUG}` });
   }
   const c = competitor(name);
   // 277 An old address: its redirect (Admin › SEO › Redirects), else not found.
   if (!c) return redirectOrNotFound(lang, `/compare/${name}`, { kept: true });
-  const m = COMPARE_TEXT[lang];
+  const m = compareText(lang, regular);
   return seoPageMetadata(lang, { title: fill(lang, m.vsMetaTitle, { name: c.name }), description: fill(lang, m.vsMetaDescription, { name: c.name }), path: `/compare/${c.id}` });
 }
 
@@ -46,12 +53,16 @@ export async function ComparePage({ lang }: { lang: Lang }) {
 
 /** /compare/<competitor> and /compare/regular-vs-studio. */
 export async function CompareOnePage({ lang, name }: { lang: Lang; name: string }) {
-  if (name === DUO_SLUG) return <DuoPage lang={lang} />;
+  const regular = await siteRegularOpen();
+  if (name === DUO_SLUG) {
+    if (!regular) redirect(localePath(lang, "/yallapp-studio"));
+    return <DuoPage lang={lang} />;
+  }
   const c = competitor(name);
   if (!c) return redirectOrNotFound(lang, `/compare/${name}`, { kept: true });
-  const m = COMPARE_TEXT[lang];
+  const m = compareText(lang, regular);
   const lead = leadOver(c);
-  const list = leadRows(c);
+  const list = leadRows(c, regular);
   return (
     <MarketingPage
       current="compare"
@@ -89,11 +100,11 @@ export async function CompareOnePage({ lang, name }: { lang: Lang; name: string 
         </div>
       </Section>
       {c.tables.map((table) => (
-        <TableSection key={table} lang={lang} table={table} competitors={[c]} />
+        <TableSection key={table} lang={lang} table={table} competitors={[c]} regular={regular} />
       ))}
       <Section>
         <div className="flex flex-col gap-8">
-          <OthersNav lang={lang} current={c.id} />
+          <OthersNav lang={lang} current={c.id} regular={regular} />
           <Sources lang={lang} competitors={[c]} />
           <Ctas lang={lang} />
         </div>

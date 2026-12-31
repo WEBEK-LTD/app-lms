@@ -34,6 +34,7 @@ import { getStore } from "@/lib/data";
 import { ShopSampleProvider } from "@/components/studio/shop-sample";
 import { shopSampleOf } from "@/lib/studio/shop-sample";
 import { dashboardNav } from "@/lib/dashboard/nav";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
 import { currentRates } from "@/lib/money/rates";
 import { ACCOUNT_STATE_LABEL, appState } from "@/lib/license/status";
 import { loadUpdates } from "@/lib/updates";
@@ -94,7 +95,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
   // 92.3 The way to the agency's own dashboard (apart from the editors), for its owner and managers in the agency's own account (and our team working in it).
   const ownAgency = !context.agency && context.access.role !== "staff" ? await (await getStore()).getAgencyByClient(client.id) : null;
   const agencyNav = ownAgency && ownAgency.status !== "ended" ? [{ label: t("agency.nav"), items: [{ href: "/agency", label: t("agency.frame"), icon: "business_center" as const }] }] : [];
-  const groups = dashboardNav({ app, text, can: (permission) => contextCan(context, permission), siteOrders, problems: problems.length, supportUrl: support.url });
+  // 323 The regular editor closed to this account: nothing here names it.
+  const studioOnly = !(await mayUseRegularEditor(await getStore(), client, context.apps));
+  const groups = dashboardNav({ app, text, can: (permission) => contextCan(context, permission), siteOrders, problems: problems.length, supportUrl: support.url, studioOnly });
   // 92.3 The agency's group right after the app's first one.
   groups.splice(1, 0, ...agencyNav);
   // 60 Only what the signed-in person may open (lib/team/permissions.ts); a group left empty goes.
@@ -172,7 +175,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           {/* 103R.3 The regular apps and Yallapp Studio, switched from a dark bar like Studio's own, in both themes; 106 and Studio Market. */}
           {inApp ? null : (
             <header className="on-dark flex items-center gap-3 bg-midnight px-4 py-2.5 sm:px-8 lg:px-10">
-              <SectionSwitch label={t("studio.section")} words={{ regular: t("studio.regularApps"), studio: t("studio.title") }} />
+              <SectionSwitch label={t("studio.section")} words={{ regular: studioOnly ? null : t("studio.regularApps"), studio: t("studio.title") }} />
             </header>
           )}
           <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-4 pt-6 pb-16 outline-none sm:px-8 sm:pt-8 lg:px-10">

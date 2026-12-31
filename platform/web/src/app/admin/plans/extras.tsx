@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { savePlanExtrasAction, savePlanTrialAction } from "@/app/actions/admin-plans";
+import { savePlanExtrasAction, savePlanTrialAction, saveRegularEditorAction } from "@/app/actions/admin-plans";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { btn } from "@/components/ui";
 import { initialFormState } from "@/lib/forms";
@@ -119,6 +119,45 @@ export function PlanTrialForm({ days, publishing, most }: { days: number; publis
         <SubmitButton className="h-10" pendingText="Saving…">
           Save the free trial
         </SubmitButton>
+      </div>
+    </form>
+  );
+}
+
+/** 323 Admin › Plans › Regular apps: whether new customers get the regular editor and its plans. */
+export function RegularEditorForm({ open }: { open: boolean }) {
+  const [state, action] = useActionState(saveRegularEditorAction, initialFormState);
+  return (
+    <form action={action} noValidate className="flex max-w-[860px] flex-col gap-4 rounded-2xl border border-line bg-white p-5" aria-labelledby="h-regular-editor" data-regular-editor={open ? "open" : "closed"}>
+      <FormMessage message={state.message} ok={state.ok} />
+      <div className="flex flex-col gap-1">
+        <h2 id="h-regular-editor" className="m-0 text-lg font-bold">
+          The regular editor for new customers
+        </h2>
+        <p className="m-0 text-sm leading-relaxed text-muted">
+          Closed: the website and a new account show Yallapp Studio and its plans only. Customers who already have a regular app or plan keep the editor, their plans and
+          prices and can add another app, and so do agencies and their clients. Nothing is deleted: opening it brings everything back at once.
+        </p>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <fieldset className="m-0 flex flex-wrap gap-2 border-0 p-0">
+          <legend className="sr-only">The regular editor for new customers</legend>
+          {(
+            [
+              ["yes", "Open", open],
+              ["no", "Closed", !open],
+            ] as const
+          ).map(([value, label, on]) => (
+            <label key={`${value}-${String(open)}`} className="flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-line px-4 text-sm font-semibold has-checked:border-midnight">
+              <input type="radio" name="open" value={value} defaultChecked={on} className="h-4 w-4 accent-midnight" />
+              {label}
+            </label>
+          ))}
+        </fieldset>
+        <SubmitButton className="h-10" pendingText="Saving…">
+          Save
+        </SubmitButton>
+        <FieldError id="regular-editor-error" error={state.errors?.open} />
       </div>
     </form>
   );

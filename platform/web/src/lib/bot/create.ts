@@ -16,7 +16,7 @@ import type { Languages } from "../pages/types";
 import { planFitsSection, type PlanInfo } from "../plans";
 import { seedForDesign } from "../samples/server";
 import { makeStudioProject } from "../studio/new-project";
-import { STUDIO_ONLY_KINDS } from "../studio/section";
+import { STUDIO_ONLY_KINDS, studioSourcesFor } from "../studio/section";
 import { appWords } from "../studio/app-words";
 import { templatesFor, TEMPLATES, type SectionWord } from "../studio/sections";
 import type { BotAnswers } from "./answers";
@@ -30,7 +30,8 @@ import { pushSetupForNewApp } from "../firebase/env";
  * (lib/studio/new-project.ts, lib/studio/start.ts: the whole demo); any
  * other kind a regular app, its content kept in Yallapp unless it has a
  * website, on its demo's design ("Like our demo", lib/demo/look.ts) with the
- * demo's own sample entries. Then the editor opens.
+ * demo's own sample entries. 323 For an account that makes Studio projects
+ * only, every kind is one. Then the editor opens.
  */
 
 export interface BotMaker {
@@ -40,6 +41,8 @@ export interface BotMaker {
   /** Studio's template words in the dashboard's language. */
   words: (word: SectionWord) => string;
   lang: "en" | "ar" | "tr";
+  /** 323 The account makes Studio projects only: every kind is one (lib/regular-editor.ts). */
+  studioOnly?: boolean;
 }
 
 export interface BotMade {
@@ -59,7 +62,7 @@ function languagesOf(answers: BotAnswers, plan: PlanInfo | null): Languages {
 }
 
 export async function makeFromAnswers(store: DataStore, maker: BotMaker, answers: BotAnswers, kind: KindInfo, now: Date): Promise<BotMade> {
-  if (isStudioKind(kind)) return makeStudio(store, maker, answers, kind, now);
+  if (maker.studioOnly || isStudioKind(kind)) return makeStudio(store, maker, answers, kind, now);
   return makeRegular(store, maker, answers, kind, now);
 }
 
@@ -73,13 +76,15 @@ async function makeStudio(store: DataStore, maker: BotMaker, answers: BotAnswers
   // 132.40 The template's words in the app's main language (the first one chosen) when Studio has words in it, else the dashboard's.
   const languages = languagesOf(answers, plan);
   const lang = wordsLangOf(languages, maker.lang);
+  // 323 A website is connected on the Website step, where what it's made with is chosen, as for a regular app.
+  const source = (answers.website ? studioSourcesFor(kind).find((s) => s !== "catalog") : null) ?? "catalog";
   const app = await makeStudioProject(
     store,
     {
       clientId: maker.clientId,
       name: answers.name,
       kind,
-      source: "catalog",
+      source,
       template,
       words: lang === maker.lang ? maker.words : appWords(lang, answers.name),
       lang,
@@ -93,7 +98,12 @@ async function makeStudio(store: DataStore, maker: BotMaker, answers: BotAnswers
     },
     now,
   );
-  return { app, open: "/studio/editor" };
+  // 323 Loyalty points, for a shop kept in Yallapp whose plan has them: its settings are there once it's made.
+  const { catalogSettings } = featureSettings(app, answers.features, plan);
+  if (source !== "catalog" || catalogSettings) {
+    await store.updateApp(app.id, { ...(source === "catalog" ? {} : { siteUrl: answers.website }), ...(catalogSettings ? { catalogSettings } : {}) }, now);
+  }
+  return { app: (await store.getAppById(app.id)) ?? app, open: "/studio/editor" };
 }
 
 async function makeRegular(store: DataStore, maker: BotMaker, answers: BotAnswers, kind: KindInfo, now: Date): Promise<BotMade> {

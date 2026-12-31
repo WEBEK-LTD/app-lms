@@ -21,8 +21,10 @@ import { allSolutionsFor, demoGuideFor, kindNameFor, screenAltFor, solutionFor }
 import { publishedSitePage } from "@/lib/site-editor/published";
 import { fillItem } from "@/lib/site-editor/templates";
 import { signatureLooksOf } from "@/lib/studio/demo-designs";
+import { siteRegularOpen, siteTexts } from "@/lib/studio-only";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
+import { shownDemo } from "./demo-of-kind";
 import { otherLookKeys, StudioLooks } from "./studio-looks";
 import { optionalText, PageTitleBand, type PageSection, type PageSectionProps } from "./marketing-frame";
 import { STORIES } from "./story/stories";
@@ -259,10 +261,11 @@ export function DemoAppSection({ type, lang, ready, tinted, secondReady = false,
 
 /* ===== /demo ===== */
 
-export function DemoTitle({ lang, w, v }: PageSectionProps) {
+export async function DemoTitle({ lang, w, v }: PageSectionProps) {
   const m = messagesFor(lang).demo;
   const alt = screenAltFor(lang);
-  const screen = screenFor("academy-home", lang);
+  // 323 Studio's own academy while the regular editor isn't offered.
+  const screen = screenFor((await siteRegularOpen()) ? "academy-home" : "premium-home", lang);
   // 299.7 Near the top: what a visitor with an iPhone does, and Studio's demos.
   const links = (
     <>
@@ -291,10 +294,13 @@ export const DemoSignInSection = signIn;
 
 const appWords = (w: PageSectionProps["w"]): DemoAppWords => ({ whatToTry: w("whatToTry"), download: w("download"), scan: w("scan"), install: w("install"), comingSoon: w("comingSoon"), onItsWay: w("onItsWay") });
 
-/** The regular apps' demos, each with its download (Admin › Demo apps); 299.7 those that can be downloaded first. */
+/**
+ * The regular apps' demos, each with its download (Admin › Demo apps); 299.7 those that can be downloaded first.
+ * 323 While the regular editor isn't offered, one of each kind: Studio's own where it has one (./demo-of-kind.ts).
+ */
 export async function DemoApps({ lang, w }: PageSectionProps) {
-  const ready = await downloads();
-  const types = [...DEMO_TYPES].sort((a, b) => Number(ready[b] ?? false) - Number(ready[a] ?? false));
+  const [ready, regular] = await Promise.all([downloads(), siteRegularOpen()]);
+  const types = (regular ? [...DEMO_TYPES] : DEMO_TYPES.map(shownDemo)).sort((a, b) => Number(ready[b] ?? false) - Number(ready[a] ?? false));
   return types.map((type, index) => <DemoAppSection key={type} type={type} lang={lang} ready={ready[type] ?? false} tinted={index % 2 === 0} words={appWords(w)} />);
 }
 
@@ -433,7 +439,7 @@ function iphoneWords(lang: Lang) {
 
 /** /demo's built-in texts in a language, by widget and field: the site's own words. */
 export async function demoWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
-  const m = messagesFor(lang).demo;
+  const m = (await siteTexts(lang)).m.demo;
   return {
     demoTitle: { eyebrow: m.eyebrow, title: m.title, intro: formatMessage(lang, m.intro, { studio: STUDIO_DEMO_TYPES.length }) },
     demoSignIn: signInWords(lang),
@@ -444,7 +450,7 @@ export async function demoWords(lang: Lang): Promise<Record<string, Record<strin
 
 /** /demo/studio's built-in texts in a language, by widget and field: the site's own words. */
 export async function demoStudioWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
-  const all = messagesFor(lang);
+  const { m: all } = await siteTexts(lang);
   const m = all.studio;
   // 299.11 Counted, so another demo needs no new words.
   const count = STUDIO_DEMO_TYPES.length;

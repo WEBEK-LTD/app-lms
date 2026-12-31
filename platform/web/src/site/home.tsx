@@ -29,10 +29,11 @@ async function BuiltInHome({ lang }: { lang: Lang }) {
  * team publishes it in the site editor (Admin › Site editor), its sections
  * are the published document's; until then (or while the database can't
  * be read), the page as it is in code. Its title and description stay the
- * SEO system's (269, 277, 280).
+ * SEO system's (269, 277, 280). 323 While the regular editor is closed to
+ * new customers its plans aren't here, nor in its structured data.
  */
 export async function HomePage({ lang }: { lang: Lang }) {
-  const [{ contact, plans, view }, doc] = await Promise.all([homeData(lang), publishedSitePage("home")]);
+  const [{ open, contact, plans, studioPlans, view }, doc] = await Promise.all([homeData(lang), publishedSitePage("home")]);
   const base = siteUrl();
   return (
     <div className="bg-white" data-home="">
@@ -41,7 +42,7 @@ export async function HomePage({ lang }: { lang: Lang }) {
         data={[
           organizationLd(base, contact),
           websiteLd(base, lang),
-          softwareLd(base, plans, view, lang === "en" ? undefined : lang),
+          softwareLd(base, open ? plans : studioPlans, view, lang === "en" ? undefined : lang),
         ]}
       />
       <main>{doc ? <SiteSections doc={doc} lang={lang} page="home" /> : <BuiltInHome lang={lang} />}</main>

@@ -26,7 +26,8 @@ import { cancelScheduledPlan, currentPlanId, lifetimeLocked, NEXT_PLAN_PAID_ERRO
 import { scheduleDowngradeOf } from "@/lib/billing/subscriptions";
 import { licenseForCoupon, trialFor } from "@/lib/billing/trial";
 import { isPeriodKey, paymentMonthsOf } from "@/lib/billing/periods";
-import { isPlan, planFitsSection, planPayableFor, planPeriodOr, planPeriods, planPriceOf } from "@/lib/plans";
+import { isPlan, planFamily, planFitsSection, planPayableFor, planPeriodOr, planPeriods, planPriceOf } from "@/lib/plans";
+import { mayUseRegularEditor, planFamilyFor, REGULAR_PLAN_CLOSED, RegularPlanClosedError } from "@/lib/regular-editor";
 
 /**
  * The client pays the current app's plan by card: off to the provider's payment
@@ -62,7 +63,10 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
   if (lifetimeLocked(context.license)) return { message: "Your plan is for life. Message us on WhatsApp to change it.", values };
   // 103R A Studio project is paid on a Studio plan the team offers, a regular app on a regular plan; 133 an archived plan only by the apps on it.
   const current = context.license ? currentPlanId(context.license, new Date()) : null;
-  if (!planFitsSection(plan.id, context.app?.section) || !planPayableFor(plan, current)) return { errors: { plan: "Choose a plan." }, values };
+  // 323 Before the first app: a regular plan, or Studio's for an account that makes Studio projects only.
+  const family = await planFamilyFor(store, context);
+  if (family === "studio" && planFamily(plan.id) === "regular" && !(await mayUseRegularEditor(store, context.client, context.apps))) return { errors: { plan: REGULAR_PLAN_CLOSED }, values };
+  if (!planFitsSection(plan.id, family) || !planPayableFor(plan, current)) return { errors: { plan: "Choose a plan." }, values };
   // 291.12 Nor a third plan while a lower one, already paid, waits for its day.
   const refusal = planPaymentRefusal(context.license, plan, plans, new Date());
   if (refusal) return { errors: { plan: refusal }, values };
@@ -124,6 +128,7 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
     } catch (e) {
       // 70 Its last use went to another payment a moment ago.
       if (e instanceof CouponUsedUpError) return { errors: { coupon: e.message }, values };
+      if (e instanceof RegularPlanClosedError) return { errors: { plan: e.message }, values };
       throw e;
     }
     // 291.12 Recorded and not given yet: the frequent job goes on with it and tells the client then.
@@ -162,6 +167,7 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
   } catch (e) {
     if (e instanceof PaymentError) return { message: `The payment couldn't start: ${explainPaymentError(account.provider, e, { whose: "yallapp" })}`, values };
     if (e instanceof CouponUsedUpError) return { errors: { coupon: e.message }, values };
+    if (e instanceof RegularPlanClosedError) return { errors: { plan: e.message }, values };
     throw e;
   }
   redirect(url);
@@ -205,10 +211,11 @@ export async function checkCouponAction(_: CouponState, formData: FormData): Pro
     yallappPlanAccount(store, encryptionKey(), context.user, gatewayOf(String(formData.get("gateway") ?? ""))),
   ]);
   const planProvider = chosenAccount?.provider ?? defaultProvider;
-  // 103R The plans of the app's family the clients may see (a regular app's before the first app).
+  // 103R The plans of the app's family the clients may see (a regular app's before the first app, 323 or Studio's when it's all the account may have).
+  const family = await planFamilyFor(store, context);
   const current = context.license ? currentPlanId(context.license, now) : null;
   const all = await getPlans(store);
-  const plans = cardPlans(all, planProvider, view.egpPerUsd).filter((p) => planFitsSection(p.id, context.app?.section) && planPayableFor(p, current) && !planPaymentRefusal(context.license, p, all, now));
+  const plans = cardPlans(all, planProvider, view.egpPerUsd).filter((p) => planFitsSection(p.id, family) && planPayableFor(p, current) && !planPaymentRefusal(context.license, p, all, now));
   // 320 The app's trial isn't a payment.
   const license = await licenseForCoupon(store, { id: context.app?.id ?? null, clientId: context.client.id }, context.license);
   const prices: NonNullable<CouponState["prices"]> = {};
@@ -260,8 +267,8 @@ export async function scheduleDowngradeAction(formData: FormData): Promise<void>
   const context = await contextFor(formData);
   const to = String(formData.get("plan") ?? "");
   if (!context.license || !isPlan(to) || context.client.status === "suspended") redirect(licensePath(context.app, "#change-plan"));
-  if (!planFitsSection(to, context.app?.section)) redirect(licensePath(context.app, "?plan_change=refused#change-plan"));
   const store = await getStore();
+  if (!planFitsSection(to, await planFamilyFor(store, context))) redirect(licensePath(context.app, "?plan_change=refused#change-plan"));
   const result = await scheduleDowngradeOf({ store, now: new Date(), encryptionKey: encryptionKey(), urls: paymentApiUrls() }, context.license, to);
   if (result.ok) {
     const plans = await getPlans(store);

@@ -24,6 +24,7 @@ import type { Money } from "@/lib/billing/prices";
 import { faqLd } from "@/lib/seo";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 import { APP_STORES } from "@/lib/stores";
+import { siteTexts } from "@/lib/studio-only";
 import { APP_BUILDER, LIFETIME, type QA } from "./app-builder-text";
 import { pricingData } from "./pricing-sections";
 import { shownScreen, STORIES } from "./story/stories";
@@ -37,19 +38,22 @@ import { storyCopyFor } from "@/content/stories";
  * app screens (app-builder.css draws it and every motion). The first page
  * is the same for everyone; the second shows each plan sold for life at its
  * price in the visitor's currency (as the pricing page does), so it is
- * made per request.
+ * made per request. 323 While the regular editor is closed to new customers
+ * (lib/studio-only.ts), Yallapp Studio's plans alone.
  */
 
 export const APP_BUILDER_PATH = "/app-builder";
 export const LIFETIME_PATH = "/lifetime-app-builder";
 
 export async function appBuilderMetadata(lang: Lang): Promise<Metadata> {
-  const w = APP_BUILDER[lang];
+  const { say } = await siteTexts(lang);
+  const w = say(APP_BUILDER[lang]);
   return seoPageMetadata(lang, { title: w.metaTitle, description: w.metaDescription, path: APP_BUILDER_PATH });
 }
 
 export async function lifetimeMetadata(lang: Lang): Promise<Metadata> {
-  const w = LIFETIME[lang];
+  const { say } = await siteTexts(lang);
+  const w = say(LIFETIME[lang]);
   return seoPageMetadata(lang, { title: w.metaTitle, description: w.metaDescription, path: LIFETIME_PATH });
 }
 
@@ -124,8 +128,9 @@ function studioApps(lang: Lang) {
 }
 
 /** /app-builder: what the app builder makes, from what, how, and the way to the lifetime page and the comparisons. */
-export function AppBuilderPage({ lang }: { lang: Lang }) {
-  const w = APP_BUILDER[lang];
+export async function AppBuilderPage({ lang }: { lang: Lang }) {
+  const { say } = await siteTexts(lang);
+  const w = say(APP_BUILDER[lang]);
   const lp = (path: string) => localePath(lang, path);
   const kinds = studioApps(lang);
   const thisYear = new Date().getFullYear();
@@ -380,7 +385,8 @@ const WHY_ICONS: IconName[] = ["payments", "smartphone", "verified", "dashboard_
 
 /** /lifetime-app-builder: each plan sold for life at its price, what lifetime covers, and the questions. */
 export async function LifetimePage({ lang }: { lang: Lang }) {
-  const w = LIFETIME[lang];
+  const { say } = await siteTexts(lang);
+  const w = say(LIFETIME[lang]);
   const lp = (path: string) => localePath(lang, path);
   const { plans, studioPlans, view, extras, names } = await pricingData(lang, "lifetime");
   // Studio first: the owner's rule for every page with prices.

@@ -25,6 +25,7 @@ import { encryptionKey } from "@/lib/env";
 import { effectivePlans } from "@/lib/entitlements";
 import { plansIn } from "@/lib/marketing-lang";
 import { cleanLimitDefs, lifetimeNoteOf, planOffered, planPrice, plansInOrder, plansOfFamily } from "@/lib/plans";
+import { planFamilyFor } from "@/lib/regular-editor";
 import { getPlans, platformSetting, yallappPlanAccounts } from "@/lib/settings/platform";
 import { priceView } from "@/lib/billing/display";
 import { currentBrand, ourPages, supportContact } from "@/lib/agencies/current";
@@ -85,14 +86,16 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
   const viaAgency = context.client.agencyId ? (await store.getAgency(context.client.agencyId))?.status === "active" : false;
   const accounts = suspended || viaAgency || !contextCan(context, "billing") ? [] : await yallappPlanAccounts(store, encryptionKey(), context.user);
   const [plans, view, switches] = await Promise.all([getPlans(store), priceView(store, context.client), getSwitches(store)]);
+  // 323 Its app's plans; before the first one, Studio's for an account that makes Studio projects only.
+  const family = await planFamilyFor(store, context);
   // 320 The free days its first plan starts with, by Stripe.
   const trial = accounts.some((a) => a.provider === "stripe") ? await trialOffered(store, context.client, "stripe") : 0;
   const trialClosed = trial > 0 && !(await planTrial(store)).publishing;
-  const ways = accounts.map((a) => chooserWay(a.provider, cardPlanOptions(plans, switches, a.provider, view), text, { plans, view, now: new Date(), trial, trialClosed })).filter((w) => Object.keys(w.offers).length);
+  const ways = accounts.map((a) => chooserWay(a.provider, cardPlanOptions(plans, switches, a.provider, view, family), text, { plans, view, now: new Date(), trial, trialClosed })).filter((w) => Object.keys(w.offers).length);
   const payable = ways.length > 0;
   const extras = payable ? ((await platformSetting(store, "planExtras"))?.value ?? null) : null;
   const effective = payable ? plansIn(lang, await effectivePlans(store)) : plans;
-  const offered = plansInOrder(plansOfFamily("regular"), plans).filter((id) => planOffered(plans[id]));
+  const offered = plansInOrder(plansOfFamily(family), plans).filter((id) => planOffered(plans[id]));
   const { periods, start } = chooserPeriods(
     offered.map((id) => plans[id]),
     view,
@@ -236,7 +239,7 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
                 about={siteWords.currencyAbout}
                 currency={<CurrencyNote lang={lang} />}
                 lifetimeNote={lifetimeNoteOf(extras, lang) ?? t("license.lifetimeNote")}
-                compareHref={ours("/pricing")}
+                compareHref={family === "regular" ? ours("/pricing") : null}
                 supportUrl={ask}
               />
             </div>

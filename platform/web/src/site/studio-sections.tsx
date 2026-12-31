@@ -8,7 +8,9 @@ import { StudioDifferences } from "@/components/studio-marketing";
 import { StudioHeroVideo } from "@/components/studio-hero-video";
 import { visitorPriceView } from "@/lib/billing/display";
 import { siteTrial } from "@/lib/site-trial";
+import { siteRegularOpen, siteTexts } from "@/lib/studio-only";
 import { getContact } from "@/lib/contact";
+import { DUO_PATH } from "@/lib/compare";
 import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
 import { planFor, screenAltFor, solutionsFor } from "@/lib/marketing-lang";
@@ -239,13 +241,15 @@ export function StudioStories(props: PageSectionProps) {
   );
 }
 
-export function StudioDifferencesSection(props: PageSectionProps) {
+/** 323 Nothing while visitors are offered Studio only. */
+export async function StudioDifferencesSection(props: PageSectionProps) {
   const { lang, w } = props;
+  if (!(await siteRegularOpen())) return null;
   return (
     <Section id="differences">
       <SectionTitle title={w("title")} text={optionalText(props, "text")} />
       <StudioDifferences lang={lang} />
-      <MoreLink href={localePath(lang, "/compare/regular-vs-studio")}>{w("link")}</MoreLink>
+      <MoreLink href={localePath(lang, DUO_PATH)}>{w("link")}</MoreLink>
     </Section>
   );
 }
@@ -283,8 +287,9 @@ export const STUDIO_SECTION_COMPONENTS: Record<string, PageSection> = {
 
 /** The page's built-in texts in a language, by widget and field: the site's own words. */
 export async function studioWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
-  const m = messagesFor(lang).studio;
-  const ui = storyCopyFor(lang).ui;
+  const { m: all, say } = await siteTexts(lang);
+  const m = all.studio;
+  const ui = say(storyCopyFor(lang).ui);
   return {
     studioTitle: { eyebrow: m.eyebrow, title: m.title, intro: m.intro, start: m.start, seeDemo: m.seeDemo, note: ui.designFirst },
     studioEditor: { title: m.editorTitle, text: m.editorText, elementsTitle: m.elementsTitle, el1: m.el1, el2: m.el2, el3: m.el3, el4: m.el4, el5: m.el5, el6: m.el6, el7: m.el7, el8: m.el8 },

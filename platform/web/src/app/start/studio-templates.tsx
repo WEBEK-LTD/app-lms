@@ -30,7 +30,7 @@ const SIDE: Record<number, string> = {
  * shelf, under the buttons of what a business does. The first of a shelf is
  * the demo itself (`data-demo`). A template opens its page with it chosen.
  */
-export function StudioTemplates({ text, adding }: { text: DashboardText; adding: boolean }) {
+export function StudioTemplates({ text, adding, only = false }: { text: DashboardText; adding: boolean; /** 323 Studio is all this account sees: its words compare it with nothing. */ only?: boolean }) {
   const { t } = text;
   const shelves = templateShelves();
   const count = (of: readonly TemplateShelf[]) => of.reduce((sum, s) => sum + s.templates.length, 0);
@@ -47,7 +47,7 @@ export function StudioTemplates({ text, adding }: { text: DashboardText; adding:
             <span className="flex h-[26px] items-center rounded-[13px] bg-[#E6C26E] px-2.5 text-xs font-extrabold text-[#0E0D24]">{t("start.badgeStudio")}</span>
           </div>
           <p className="m-0 mt-1 text-[15px]" style={{ color: STUDIO.muted }}>
-            {t("start.studioText")}
+            {t(only ? "start.studioTextOnly" : "start.studioText")}
           </p>
         </div>
         <span className="flex h-8 items-center rounded-2xl px-3.5 text-[13px] font-bold" style={{ border: `1px solid ${STUDIO.goldLine}`, color: STUDIO.gold }} data-template-count={count(shelves)}>

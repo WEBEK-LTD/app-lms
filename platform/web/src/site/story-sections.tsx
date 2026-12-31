@@ -4,9 +4,11 @@ import { JsonLdScript } from "@/components/json-ld";
 import { periodUnitFor, planAmounts, planPriceFor, Price, withPrice } from "@/components/plan-cards";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { storyCopyFor } from "@/content/stories";
+import { DUO_PATH } from "@/lib/compare";
 import { getContact } from "@/lib/contact";
 import { planPrice, plansForNeeds, type PriceView } from "@/lib/plans";
 import { breadcrumbLd, siteUrl } from "@/lib/seo";
+import { siteTexts } from "@/lib/studio-only";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { StoryEffects } from "@/site/story/effects";
@@ -33,10 +35,10 @@ import { optionalText, type PageSection, type PageSectionProps } from "./marketi
 export const storyData = cache(async (lang: Lang, id: string) => {
   if (!isStoryId(id)) return null;
   const shape = STORIES[id];
+  const [contact, { plans, view, trial }, { open: regular, say }] = await Promise.all([getContact(), studioPlans(lang), siteTexts(lang)]);
   const copy = storyCopyFor(lang);
-  const [contact, { plans, view, trial }] = await Promise.all([getContact(), studioPlans(lang)]);
   const published = plans.some((plan) => planPriceFor(lang, plan, view).period !== null);
-  return { id, shape, t: copy.stories[id], ui: copy.ui, contact, plans, view, trial, published, demo: storyDemoHref(lang, shape) };
+  return { id, shape, t: say(copy.stories[id]), ui: say(copy.ui), contact, plans, view, trial, regular, published, demo: storyDemoHref(lang, shape) };
 });
 
 /** The section's story, or none (the page itself says "not found"). */
@@ -129,9 +131,9 @@ export async function StoryPlans(props: PageSectionProps) {
             </BandNote>
           ) : null}
           {note ? <BandNote icon="dashboard_customize">{note}</BandNote> : null}
-          {alsoRegular(shape) ? (
+          {data.regular && alsoRegular(shape) ? (
             <BandNote icon="compare">
-              <Link href={localePath(lang, "/compare/regular-vs-studio")}>{ui.compareKinds}</Link>
+              <Link href={localePath(lang, DUO_PATH)}>{ui.compareKinds}</Link>
             </BandNote>
           ) : null}
         </>
@@ -213,7 +215,8 @@ export const STORY_SECTION_COMPONENTS: Record<string, PageSection> = {
 
 /** The words every story's page shares, by widget and field. */
 export async function storyWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
-  const ui = storyCopyFor(lang).ui;
+  const { say } = await siteTexts(lang);
+  const ui = say(storyCopyFor(lang).ui);
   return {
     storyHero: { seePlans: ui.seePlans, note: ui.designFirst },
     storySystems: { eyebrow: ui.everything },

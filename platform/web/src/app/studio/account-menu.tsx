@@ -10,7 +10,9 @@ import { pathPermission } from "@/lib/team/permissions";
 import { CloseOnNavigate } from "./close-on-navigate";
 import { StudioHelpLink } from "./help-link";
 import { contextCan, getClientContext } from "@/lib/auth/session";
+import { getStore } from "@/lib/data";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
 import { Glyph, STUDIO_COLORS as C } from "./editor/shared";
 
 /**
@@ -28,6 +30,8 @@ export async function StudioAccountMenu({ look = "bar" }: { look?: "bar" | "avat
   if (!context) return null;
   const { t, lang } = await dashboardText();
   const me = context.member ?? context.user;
+  // 323 No way to the regular apps for an account that makes Studio projects only.
+  const regular = await mayUseRegularEditor(await getStore(), context.client, context.apps);
   const item = "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm no-underline hover:bg-[var(--sf-soft,#F4EFE6)]";
   // 132.3 The account's pages that are a project's (its plan and invoices) or shown in its frame.
   const project = context.app && isStudioProject(context.app);
@@ -100,12 +104,14 @@ export async function StudioAccountMenu({ look = "bar" }: { look?: "bar" | "avat
             {m.label}
           </Link>
         ))}
-        <form action={openRegularAppsAction}>
-          <button type="submit" className={`${item} w-full cursor-pointer border-0 bg-transparent text-start`} style={{ color: ink, fontFamily: "inherit" }}>
-            <Glyph name="apps" size={18} />
-            {t("studio.regularApps")}
-          </button>
-        </form>
+        {regular ? (
+          <form action={openRegularAppsAction}>
+            <button type="submit" className={`${item} w-full cursor-pointer border-0 bg-transparent text-start`} style={{ color: ink, fontFamily: "inherit" }}>
+              <Glyph name="apps" size={18} />
+              {t("studio.regularApps")}
+            </button>
+          </form>
+        ) : null}
         <StudioHelpLink className={item} style={{ color: ink }} />
         {/* 203 Yallapp Business on the App Store and Google Play (lib/business-app.ts). */}
         <div className="mt-0.5 flex flex-col gap-1.5 px-3 pt-2 pb-1.5" style={{ borderTop: line }} data-studio-business-app="">

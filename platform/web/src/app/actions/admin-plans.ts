@@ -25,6 +25,7 @@ import {
   type PlanSetting,
 } from "@/lib/plans";
 import { MAX_TRIAL_DAYS, planTrial } from "@/lib/billing/trial";
+import { regularEditorOpen } from "@/lib/regular-editor";
 import { refreshPlanSitesSoon } from "@/lib/license/refresh-soon";
 import { planFor } from "@/lib/marketing-lang";
 import { clearPlatformSettingsCache, platformSetting } from "@/lib/settings/platform";
@@ -261,4 +262,33 @@ export async function savePlanTrialAction(_: FormState, formData: FormData): Pro
   // Beside the plans' prices, the website says the trial among its questions and in the plans' guide.
   revalidatePath("/", "layout");
   return { ok: true, values, message: days ? "Saved. New accounts' first plan starts with it; a trial already running keeps its days." : "Saved. No plan starts with a free trial now; one already running keeps its days." };
+}
+
+// 323 The regular editor for new customers
+
+/**
+ * Admin › Plans › Regular apps: whether new customers get the regular editor
+ * and its plans (lib/regular-editor.ts). Customers who have it keep it
+ * either way.
+ */
+export async function saveRegularEditorAction(_: FormState, formData: FormData): Promise<FormState> {
+  const admin = await requireAdmin("plans.edit");
+  const wanted = str(formData, "open");
+  if (wanted !== "yes" && wanted !== "no") return { errors: { open: "Choose Open or Closed." }, message: "Nothing was saved." };
+  const store = await getStore();
+  const before = { open: await regularEditorOpen(store, { fresh: true }) };
+  const after = { open: wanted === "yes" };
+  await store.setPlatformSetting("regularEditor", after, admin.email, new Date());
+  clearPlatformSettingsCache();
+  await recordAudit({
+    actor: admin,
+    action: "plan.regular_editor",
+    target: { type: "setting", id: "regularEditor" },
+    summary: after.open ? "Regular editor open to new customers" : "Regular editor closed to new customers: they see Yallapp Studio only",
+    before,
+    after,
+  });
+  // The whole website and the dashboard say what new customers can choose.
+  revalidatePath("/", "layout");
+  return { ok: true, values: { open: wanted }, message: after.open ? "Saved. New customers see the regular editor and its plans again." : "Saved. New customers see Yallapp Studio and its plans only." };
 }

@@ -18,7 +18,8 @@ import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
 import { encryptionKey } from "@/lib/env";
 import { latestRelease, yallaLmsCode } from "@/lib/license/service";
 import { ACCOUNT_STATE_LABEL, appState } from "@/lib/license/status";
-import { cleanLimitDefs, comparePlans, hasFeature, isPlan, lifetimeNoteOf, lowestPlanWith, planFeaturesFor, planFitsSection, planName, planOffered, planPrice, plansInOrder, plansOfFamily, STUDIO_ONLY_FEATURES, type Plan, type PlanInfo } from "@/lib/plans";
+import { cleanLimitDefs, comparePlans, hasFeature, isPlan, lifetimeNoteOf, lowestPlanWith, planFamily, planFeaturesFor, planFitsSection, planName, planOffered, planPrice, plansInOrder, plansOfFamily, STUDIO_ONLY_FEATURES, type Plan, type PlanInfo } from "@/lib/plans";
+import { planFamilyFor } from "@/lib/regular-editor";
 import { isLifetimeEnd, isPeriodKey, nextCharge, paymentMonthsOf, periodOfMonths, periodUnit, type PeriodKey } from "@/lib/billing/periods";
 import { packOffers, renewablePacks } from "@/lib/media/packs";
 import { cardPlanOptions } from "@/lib/billing/card-plans";
@@ -71,7 +72,10 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const now = new Date();
   // 299.18 The plan pressed on the website before signing up, its period and its offer's code: chosen already, until the account has a plan or a link asks for another.
   const before = license || licenses.length || linkPlan || linkPeriod || linkCoupon ? null : await chosenPlan(store, client.id, now);
-  const beforeFits = before && planFitsSection(before.plan, app?.section) ? before : null;
+  // 103R A Studio project is on a Studio plan, a regular app on a regular one: each sees its own family's plans and features. 323 Before the
+  // first app, the plan waiting for it says which; without one, Studio's for an account that makes Studio projects only.
+  const family = !app && license ? planFamily(license.plan) : await planFamilyFor(store, { client, app, apps });
+  const beforeFits = before && planFitsSection(before.plan, family) ? before : null;
   const wanted = beforeFits?.plan ?? linkPlan;
   const wantedPeriod = beforeFits?.period ?? linkPeriod;
   const wantedCoupon = beforeFits?.coupon ?? linkCoupon;
@@ -101,8 +105,6 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
         return planUsage({ plan: currentPlan, hosted, appUsers: users, languages, storage, pages });
       })()
     : [];
-  // 103R A Studio project is on a Studio plan, a regular app on a regular one: each sees its own family's plans and features.
-  const family = app?.section === "studio" ? "studio" : "regular";
   const features = app ? planFeaturesFor(wordsOf(app).cardPayments).filter((f) => family === "studio" || !STUDIO_ONLY_FEATURES.includes(f.id)) : [];
   // 52 Paid into Yallapp's account with the gateway the team chose for plans (Kashier, in pounds); prices in the client's currency.
   // 291.3 The client chooses among the ways the team turned on: card (Stripe) and PayPal in dollars, or the local gateway; the first is the default.

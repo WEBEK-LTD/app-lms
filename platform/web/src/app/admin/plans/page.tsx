@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { addStudioPlanAction, resetPlanAction } from "@/app/actions/admin-settings";
 import { addPlanAction, archivePlanAction, duplicatePlanAction, movePlanAction, removePlanAction } from "@/app/actions/admin-plans";
-import { PlanExtrasForm, PlanTrialForm } from "./extras";
+import { PlanExtrasForm, PlanTrialForm, RegularEditorForm } from "./extras";
 import { SubmitButton } from "@/components/form";
 import { ReadOnly } from "@/components/read-only";
 import { can } from "@/lib/admin/permissions";
@@ -38,6 +38,7 @@ import {
 } from "@/lib/plans";
 import { periodLabel, PERIOD_KEYS } from "@/lib/billing/periods";
 import { MAX_TRIAL_DAYS, planTrial } from "@/lib/billing/trial";
+import { regularEditorOpen } from "@/lib/regular-editor";
 import { encryptionKey } from "@/lib/env";
 import { getPlans, platformSetting, yallappAccountFor, yallappBilling } from "@/lib/settings/platform";
 import { formatMoney, usdCentsOf } from "@/lib/billing/prices";
@@ -72,6 +73,8 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
   // 320 The free trial, and whether clients can pay with Stripe, which is what starts one.
   const trial = await planTrial(store, { fresh: true });
   const stripeReady = family !== "trial" || (billing.methods?.includes("stripe") === true && (await yallappAccountFor(store, "stripe", encryptionKey()).catch(() => null)) !== null);
+  // 323 Whether new customers get the regular editor and these plans.
+  const regularOpen = await regularEditorOpen(store, { fresh: true });
   // 103R The Studio plans: the first three, and those the team added (each saved once added); 133 the regular ones the same way, in the team's order.
   const studioShown = plansInOrder(plansShown("studio", edits?.value), plans);
   const regularShown = plansInOrder(plansShown("regular", edits?.value), plans);
@@ -275,6 +278,12 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
           </section>
         ) : (
           <>
+            <RegularEditorForm open={regularOpen} />
+            {regularOpen ? null : (
+              <p role="status" className="m-0 rounded-xl bg-warn-bg px-4 py-3 text-sm font-semibold text-warn">
+                New customers don&apos;t see these plans now. They&apos;re sold only to the customers who keep the regular editor, and your changes here still count for them.
+              </p>
+            )}
             <nav aria-label="Regular plans" className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))]">
               {regularShown.map((id) => {
                 const on = id === selected;
