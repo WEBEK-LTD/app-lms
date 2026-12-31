@@ -21,6 +21,7 @@ const RELEASES = [
   ["yalla_editor", "yalla-editor/yalla-editor.php", "9.3.21"],
   ["yalla_store", "yalla-store/yalla-store.php", "9.3.21"],
   ["yalla_theme", "yalla/style.css", "9.3.21"],
+  ["yalla_home", "yalla-home/style.css", "9.3.21"],
 ] as const;
 let admin: Page;
 let own: Page;

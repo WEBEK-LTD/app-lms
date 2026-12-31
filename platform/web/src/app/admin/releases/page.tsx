@@ -12,11 +12,12 @@ import { PLUGIN_PRODUCTS, type PluginProduct } from "@/lib/data/types";
 import { ReleaseForm } from "../forms";
 import { AdminTitle } from "@/app/admin/title";
 import { tabClass, tabsBox } from "@/app/admin/kit";
+import { perTemplate, YALLA_TEMPLATES } from "@/lib/yalla/templates";
 
 export const metadata: Metadata = { title: "App & plugin versions" };
 
 /** 251 Each product's name in the list and its filter. */
-const PRODUCT_NAME: Record<PluginProduct, string> = { yallapp: "Yallapp plugin", yalla_lms: "Yalla LMS", yalla_theme: "Yalla theme", yalla_exams: "Yalla Exams", yalla_seasons: "Yalla Seasons", yalla_editor: "Yalla Editor", yalla_store: "Yalla Store" };
+const PRODUCT_NAME: Record<PluginProduct, string> = { yallapp: "Yallapp plugin", yalla_lms: "Yalla LMS", yalla_theme: "Yalla theme", yalla_exams: "Yalla Exams", yalla_seasons: "Yalla Seasons", yalla_editor: "Yalla Editor", yalla_store: "Yalla Store", ...perTemplate((t) => t.name) };
 
 export default async function ReleasesPage({ searchParams }: PageProps<"/admin/releases">) {
   const { adminRole } = await requireAdmin();
@@ -47,6 +48,10 @@ export default async function ReleasesPage({ searchParams }: PageProps<"/admin/r
           {latestSeasons ? ` Yalla Seasons: ${latestSeasons.version}.` : ""}
           {latestEditor ? ` Yalla Editor: ${latestEditor.version}.` : ""}
           {latestStore ? ` Yalla Store: ${latestStore.version}.` : ""}
+          {YALLA_TEMPLATES.map((t) => {
+            const last = latestRelease(all, t.product);
+            return last ? ` ${t.name}: ${last.version}.` : "";
+          })}
         </span>
       </div>
 

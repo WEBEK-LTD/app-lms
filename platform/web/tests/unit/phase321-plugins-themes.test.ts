@@ -7,7 +7,7 @@ import { licensePageName } from "@/lib/app/label";
 import { PLUGIN_PRODUCTS } from "@/lib/data/types";
 import { megabytes, SHELF } from "@/lib/yalla/shelf";
 import { YALLA_PAGE } from "@/lib/yalla/notify";
-import { parseSiteInfo, yallaLicense, yallaEditorUpdate, yallaSeasonsUpdate, yallaStoreUpdate } from "@/lib/license/service";
+import { parseSiteInfo, yallaLicense, yallaEditorUpdate, yallaSeasonsUpdate, yallaStoreUpdate, yallaTemplateUpdate } from "@/lib/license/service";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { accountYalla } from "@/lib/yalla/access";
 import { catalogOf } from "@/lib/yalla/catalog";
@@ -15,8 +15,11 @@ import { revealYallaCode } from "@/lib/yalla/codes";
 import { checkYallaDownload, yallaDownloadUrl } from "@/lib/yalla/download";
 import { yallaOffer } from "@/lib/yalla/offer";
 import { giveYallaYear } from "@/lib/yalla/payment";
+import { checkReleaseZip } from "@/lib/releases/zip";
+import { TEMPLATE_PRODUCTS, templateOfSlug, YALLA_TEMPLATES } from "@/lib/yalla/templates";
 import { DEFAULT_YALLA_PRICES, yallaItemOffer } from "@/lib/yalla/prices";
 import { holdingOf, type YallaItem, type YallaProduct } from "@/lib/yalla/types";
+import { zip } from "../e2e/zip";
 import { days, KEY, NOW, paidRow, setupClient } from "./helpers";
 
 describe("321 Plugins & themes", () => {
@@ -130,5 +133,34 @@ describe("321.5 Yalla Seasons", () => {
     expect(await checkYallaDownload(theme.store, new URL(yallaDownloadUrl("https://yallapp.test", theme.client.id, "st1", "secret", NOW)), theme.client, "u1", "secret", NOW)).toMatchObject({ ok: false, reason: "not_yours" });
     expect(catalogOf(null, [shop]).items).not.toContain("yalla_store");
     expect(catalogOf({ prices: { yalla_store: { usdCents: 9900, egpCents: null } } }, [shop]).items).toContain("yalla_store");
+  });
+
+  it.each(YALLA_TEMPLATES)("321.8 sells $name on its own: its licence, its updates, its download, and Yalla Seasons with it", async ({ product, slug }) => {
+    expect(product.length).toBeLessThanOrEqual(16);
+    const row = { ...release, id: "tp1", product, blobKey: `plugin/${slug}-1.0.1.zip` };
+    const own = await has(product);
+    await own.store.createRelease(row);
+    expect(await yallaLicense(own.store, site(own.plain, product), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 200, body: { status: "active", products: [product] } });
+    expect(await yallaLicense(own.store, site(own.plain, "yalla_seasons"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 200, body: { status: "active" } });
+    const query = new URLSearchParams({ license_key: own.plain, site_url: "https://academy.test/", version: "1.0.0" });
+    const link = (r: { id: string }) => `https://dl.test/${r.id}`;
+    expect(await yallaTemplateUpdate(own.store, templateOfSlug(slug)!, query, NOW, link, NO_FLOOR)).toMatchObject({ status: 200, body: { download_url: "https://dl.test/tp1" } });
+    expect(templateOfSlug("yalla")).toBeNull();
+    // Another template's code opens nothing here.
+    const other = await has(TEMPLATE_PRODUCTS.find((p) => p !== product)!);
+    await other.store.createRelease(row);
+    expect(await yallaLicense(other.store, site(other.plain, product), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 403 });
+    expect(await yallaTemplateUpdate(other.store, product, new URLSearchParams({ license_key: other.plain, site_url: "https://academy.test/", version: "1.0.0" }), NOW, link, NO_FLOOR)).not.toMatchObject({ status: 200 });
+    expect(await checkYallaDownload(other.store, new URL(yallaDownloadUrl("https://yallapp.test", other.client.id, "tp1", "secret", NOW)), other.client, "u1", "secret", NOW)).toMatchObject({ ok: false, reason: "not_yours" });
+    // No price, no sale.
+    expect(catalogOf(null, [row]).items).not.toContain(product);
+    expect(catalogOf({ prices: { [product]: { usdCents: 9900, egpCents: null } } }, []).items).not.toContain(product);
+    expect(catalogOf({ prices: { [product]: { usdCents: 9900, egpCents: null } } }, [row]).items).toContain(product);
+  });
+
+  it("321.8 takes a template's zip only in the folder of its name", () => {
+    const css = (slug: string) => Buffer.from(zip({ [`${slug}/style.css`]: "/*\nTheme Name: T\nVersion: 1.2.3\n*/\n" }));
+    expect(checkReleaseZip(css("yalla-home"), "yalla_home")).toMatchObject({ ok: true, version: "1.2.3" });
+    expect(checkReleaseZip(css("yalla-photo"), "yalla_home")).toMatchObject({ ok: false });
   });
 });

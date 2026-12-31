@@ -1,4 +1,5 @@
 import { inflateRawSync } from "node:zlib";
+import { perTemplate, type YallaTemplate } from "../yalla/templates";
 
 /**
  * 239 What a release .zip must be before it's offered to sites: a plain zip
@@ -8,7 +9,7 @@ import { inflateRawSync } from "node:zlib";
  * and the main file's first bytes are read; nothing else is unpacked.
  */
 
-export type ReleaseProduct = "yallapp" | "yalla_lms" | "yalla_theme" | "yalla_exams" | "yalla_seasons" | "yalla_editor" | "yalla_store";
+export type ReleaseProduct = "yallapp" | "yalla_lms" | "yalla_theme" | "yalla_exams" | "yalla_seasons" | "yalla_editor" | "yalla_store" | YallaTemplate;
 
 /** Each product's folder in its zip, and the file whose header holds its version (as WordPress reads it). */
 export const RELEASE_LAYOUT: Record<ReleaseProduct, { folder: string; main: string }> = {
@@ -23,6 +24,8 @@ export const RELEASE_LAYOUT: Record<ReleaseProduct, { folder: string; main: stri
   yalla_editor: { folder: "yalla-editor", main: "yalla-editor/yalla-editor.php" },
   // 321 Yalla Store, a whole shop for any theme.
   yalla_store: { folder: "yalla-store", main: "yalla-store/yalla-store.php" },
+  // 321 The templates, each in the folder of its name.
+  ...perTemplate((t) => ({ folder: t.slug, main: `${t.slug}/style.css` })),
 };
 
 const LOCAL_FILE = 0x04034b50;

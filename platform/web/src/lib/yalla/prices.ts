@@ -2,6 +2,7 @@ import { chargeCurrencyFor, offerFor, type DisplayCurrency, type Offer, type Yal
 import type { PaymentProviderId } from "../data/types";
 import type { PeriodMonths } from "../billing/periods";
 import type { YallaBilling, YallaItem, YallaItemPrice, YallaProduct, YallaProductsSetting } from "./types";
+import { perTemplate } from "./templates";
 import { DEFAULT_BUNDLE, isYallaBilling, isYallaProduct, YALLA_ITEMS, YALLA_PRODUCTS } from "./types";
 
 /**
@@ -19,8 +20,9 @@ export const DEFAULT_YALLA_PRICES: Record<YallaItem, YallaItemPrice> = {
   // 321 These come with others (COMES_WITH); no price (0) until the team sets one, and then they are sold on their own too.
   yalla_seasons: { usdCents: 0, egpCents: null },
   yalla_editor: { usdCents: 0, egpCents: null },
-  // 321 Yalla Store has no price until the team sets one, and isn't sold before.
+  // 321 Yalla Store and the templates have no price until the team sets one, and aren't sold before.
   yalla_store: { usdCents: 0, egpCents: null },
+  ...perTemplate(() => ({ usdCents: 0, egpCents: null })),
   bundle: { usdCents: 40000, egpCents: null },
 };
 

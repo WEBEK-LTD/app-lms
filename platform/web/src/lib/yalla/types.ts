@@ -1,3 +1,5 @@
+import { perTemplate, TEMPLATE_PRODUCTS, type YallaTemplate } from "./templates";
+
 /**
  * 238 Yalla LMS & theme, sold on their own: the WordPress plugin (Yalla LMS)
  * and the Yalla theme, each a yearly licence, or both as a bundle. An
@@ -8,18 +10,18 @@
  */
 
 /** What the licence API is asked about (`product` in /licenses/{activate,check,deactivate}); 251 Yalla Exams and 321 Yalla Seasons too. */
-export type YallaProduct = "yalla_lms" | "yalla_theme" | "yalla_exams" | "yalla_seasons" | "yalla_editor" | "yalla_store";
-export const YALLA_PRODUCTS: readonly YallaProduct[] = ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "yalla_editor", "yalla_store"];
+export type YallaProduct = "yalla_lms" | "yalla_theme" | "yalla_exams" | "yalla_seasons" | "yalla_editor" | "yalla_store" | YallaTemplate;
+export const YALLA_PRODUCTS: readonly YallaProduct[] = ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "yalla_editor", "yalla_store", ...TEMPLATE_PRODUCTS];
 
 /** What can be bought: one product, or the bundle (251 its products are the team's choice, DEFAULT_BUNDLE until then). */
 export type YallaItem = YallaProduct | "bundle";
-export const YALLA_ITEMS: readonly YallaItem[] = ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "yalla_editor", "yalla_store", "bundle"];
+export const YALLA_ITEMS: readonly YallaItem[] = [...YALLA_PRODUCTS, "bundle"];
 
 /** 251 What the bundle gives until the team chooses (Admin › Yalla LMS & theme): Yalla LMS and the theme, as in 238. */
 export const DEFAULT_BUNDLE: readonly YallaProduct[] = ["yalla_lms", "yalla_theme"];
 
 export function isYallaProduct(value: unknown): value is YallaProduct {
-  return value === "yalla_lms" || value === "yalla_theme" || value === "yalla_exams" || value === "yalla_seasons" || value === "yalla_editor" || value === "yalla_store";
+  return (YALLA_PRODUCTS as readonly unknown[]).includes(value);
 }
 
 /**
@@ -27,12 +29,14 @@ export function isYallaProduct(value: unknown): value is YallaProduct {
  * Editor with the Yalla theme (which has it inside; the plugin is for its
  * holder's other theme). They have no price of their own until the team
  * sets one; then they are sold alone too, once released. Yalla Store is
- * here with nothing to come with: it waits for its price the same way.
+ * and the templates are here with nothing to come with: they wait for
+ * their price the same way.
  */
 export const COMES_WITH: Partial<Record<YallaProduct, readonly YallaProduct[]>> = {
-  yalla_seasons: ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_editor", "yalla_store"],
+  yalla_seasons: ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_editor", "yalla_store", ...TEMPLATE_PRODUCTS],
   yalla_editor: ["yalla_theme"],
   yalla_store: [],
+  ...perTemplate(() => []),
 };
 
 /** 321 Whether a product comes with one of these. */
@@ -64,6 +68,7 @@ export const YALLA_ITEM_NAMES: Record<YallaItem, string> = {
   yalla_seasons: "Yalla Seasons",
   yalla_editor: "Yalla Editor",
   yalla_store: "Yalla Store",
+  ...perTemplate((t) => t.name),
   bundle: "Yalla LMS and the Yalla theme",
 };
 
