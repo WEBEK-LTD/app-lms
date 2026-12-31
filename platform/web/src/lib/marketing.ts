@@ -903,7 +903,7 @@ const SOLUTION_COPY: SolutionCopy[] = [
     faq: [
       {
         q: "How do I make a mobile app for my online store?",
-        a: "Create your account, choose the Store type and connect your shop: WooCommerce with the Yallapp plugin, or Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla or Zid on the Website step. Add your name, icon and colors, then build your app. On every plan we publish it for you on Google Play, and on the App Store when your plan includes the iPhone app.",
+        a: "Create your account, start a Store project and connect your shop as its content source: WooCommerce with the Yallapp plugin, or Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla or Zid. Add your name, icon and colors, then build your app. On every plan we publish it for you on Google Play, and on the App Store when your plan includes the iPhone app.",
       },
       {
         q: "Does my WooCommerce or Shopify store stay as it is?",
@@ -911,7 +911,7 @@ const SOLUTION_COPY: SolutionCopy[] = [
       },
       {
         q: "Can I have a store app without a website?",
-        a: "Yes. Choose \"I don't have a website\", then add your products, photos, prices and stock in the dashboard. Customers pay by card on a secure page of your provider: iyzico, Kashier, Fawaterk, Stripe or PayPal. Each paid order reaches you by email and on the Orders page.",
+        a: "Yes. Start your project without a website, then add your products, photos, prices and stock in its dashboard. Customers pay by card on a secure page of your provider: iyzico, Kashier, Fawaterk, Stripe or PayPal. Each paid order reaches you by email and on the Orders page.",
       },
       {
         q: "Can customers follow their orders in the app?",
@@ -971,7 +971,7 @@ const SOLUTION_COPY: SolutionCopy[] = [
     faq: [
       {
         q: "How do I get an ordering app for my restaurant?",
-        a: "Create your account, choose Restaurant & café, then \"I don't have a website\". Add your dishes with their options and prices, set your opening hours, pickup and delivery, and build your app. On every plan we publish it for you on Google Play, and on the App Store when your plan includes the iPhone app.",
+        a: "Create your account and start a Restaurant & café project; you don't need a website. Add your dishes with their options and prices, set your opening hours, pickup and delivery, and build your app. On every plan we publish it for you on Google Play, and on the App Store when your plan includes the iPhone app.",
       },
       {
         q: "Can customers order pickup and delivery from the same app?",

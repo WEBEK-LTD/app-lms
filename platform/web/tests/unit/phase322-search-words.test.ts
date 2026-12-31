@@ -48,7 +48,8 @@ beforeEach(() => {
 
 const BRAND = " · Yallapp";
 const HARD_WORDS = /marketplace|سوق إلكتروني|pazaryeri|—/i;
-const REGULAR_PLANS = /\b(Starter|Growth)\b/;
+/** The regular apps' plans and their setup's own names (Studio's is the project's content source). */
+const REGULAR_ONLY = /\b(Starter|Growth)\b|Website step|I don't have a website|«الموقع الإلكتروني»|ليس لديّ موقع|Web sitesi adım|Web sitem yok”/;
 
 /** What people type: at least one of each group is in the page's title and heading together, and one of the first in each of the two. */
 const WORDS: Record<string, Record<Lang, RegExp[]>> = {
@@ -129,8 +130,8 @@ describe("322 the six pages that sell", () => {
         const text = [(await getSiteContent(s.contentKey, lang)).intro, s.audience, ...s.sources, ...s.faq!.flatMap((f) => [f.q, f.a])].join("\n");
         for (const words of BODY[id]![lang]) expect(text, at).toMatch(words);
         expect(text, at).not.toMatch(HARD_WORDS);
-        // Studio is what new customers see: a question says "the plans that include it", never a regular plan's name.
-        expect(s.faq!.map((f) => f.a).join("\n"), at).not.toMatch(REGULAR_PLANS);
+        // Studio is what new customers see: a question says "the plans that include it", never a regular plan's name or step.
+        expect(s.faq!.map((f) => f.a).join("\n"), at).not.toMatch(REGULAR_ONLY);
       }
     }
   });
