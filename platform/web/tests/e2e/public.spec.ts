@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { BLOG_POSTS } from "../../src/content/blog";
 import { DOCS } from "../../src/content/docs";
 import { companyNotice, LEGAL_COMPANY } from "../../src/lib/company";
 
@@ -27,6 +28,8 @@ const PAGES: { path: string; heading: RegExp; footer: true | "small" }[] = [
   { path: "/faq", heading: /Questions, answered/, footer: true },
   { path: "/contact", heading: /Talk to us/, footer: true },
   { path: "/docs", heading: /Yallapp documentation/, footer: true },
+  { path: "/blog", heading: /How to get a mobile app for your business/, footer: true },
+  { path: "/blog/turn-wordpress-website-into-an-app", heading: /How to turn your WordPress website into a mobile app/, footer: true },
   { path: "/docs/getting-started", heading: /Welcome to Yallapp/, footer: true },
   { path: "/docs/google-play", heading: /Publish on Google Play/, footer: true },
   { path: "/docs/push-notifications", heading: /Push notifications with Firebase/, footer: true },
@@ -916,4 +919,23 @@ test("the dashboard needs a signed-in user", async ({ page }) => {
   await expect(page).toHaveURL(/\/sign-in$/);
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/sign-in$/);
+});
+
+test("322 the blog, from the footer to an article and back from a guide, in Arabic", async ({ page }) => {
+  await page.goto("/ar");
+  await page.getByRole("contentinfo").locator('a[href="/ar/blog"]').click();
+  await expect(page).toHaveURL(/\/ar\/blog$/);
+  const cards = page.locator("[data-blog-card]");
+  await expect(cards).toHaveCount(BLOG_POSTS.length);
+  await cards.first().getByRole("link").first().click();
+  await expect(page).toHaveURL(new RegExp(`/ar/blog/${BLOG_POSTS[0]!.slug}$`));
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(BLOG_POSTS[0]!.text.ar.title);
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  // Every page of ours the article leads to answers.
+  const links = await page.getByRole("main").locator('a[href^="/ar"]').evaluateAll((all) => [...new Set(all.map((a) => (a as HTMLAnchorElement).pathname))]);
+  expect(links.length).toBeGreaterThan(5);
+  for (const link of links) expect((await page.request.get(link)).status(), link).toBe(200);
+  // The guide it names leads back to it.
+  await page.goto("/ar/docs/wordpress-plugin");
+  await expect(page.getByRole("main").locator(`a[href="/ar/blog/${BLOG_POSTS[0]!.slug}"]`).first()).toBeVisible();
 });
