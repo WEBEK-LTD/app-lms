@@ -6572,6 +6572,18 @@ The owner (30 December), once 1.0.9 was on both stores: "ابعت 1.0.10 للم�
 | [x] | 318.4 Google Play: internal testing (build 311, from `main`), then production, for review (30 December) | runs 52810971900, 52814014783 |
 | [x] | 318.5 Five faults seen in the templates' previews. The chips not chosen in the trade-in block (Nova's look C) had near-white words on white by day: the theme's page colour showed under a clear chip. The clothes looks' painted words had no font behind the look's own, so Arabic was empty boxes until it was downloaded, and for good without it: all seven looks name them now, and draw the words again once the font is there. Madar's best seller had a light strip of its own under the app's dark glass, across the middle of the photo: clear, at its foot. A card on a product page whose elements have nothing to show (no specifications, no reviews) is gone, with its heading and its space. A Studio form speaks the app's languages, its choices too (`option_labels`); the shop still gets the choice in its own, and the Translations page has them all | `phase318-template-faults.test.ts`, `phase318-form-languages.test.ts`, `phase318_look_letters_test.dart`, `phase211_tech_test.dart`, `phase228_product_page_test.dart`, `phase99_blocks_test.dart`, `PageBlocks994Test.php` |
 
+## Phase 319: Yallapp Business for Wear OS, sent on its own
+
+The owner turned Wear OS on in Play Console (30 December) once 1.0.10 was
+with the stores' reviews. The watch's App Bundle was built and signed in that
+release; it goes to Google Play from there, and the phone app isn't touched.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 319.1 The release workflow's `wear_run`: the bundle of a release from main to the watch's internal testing, then that build to production. In that file because Google's sign-in trusts no other (a workflow of its own was refused) | `test_send_for_review.py` |
+| [x] | 319.2 Google Play's pictures of the watch, in English, Arabic and Turkish | `StorePicturesTest.kt`, `test_business_store.py` |
+| [x] | 319.3 1.0.10 (build 311) on the watch's testing track with its pictures, then sent to production for Google's review, 30 December | runs 52857593982, 52857829604 |
+
 ## Phase 320: a free trial on an account's first plan payment
 
 The owner (30 December): 7 days free, at the first payment only; Stripe is the
