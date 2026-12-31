@@ -81,6 +81,26 @@ export function blogPostingLd(post: BlogPost, lang: Lang, base: string): JsonLd 
   };
 }
 
+/** The blog's own page for them: its name and its articles, in the page's order. */
+export function blogLd(lang: Lang, base: string): JsonLd {
+  const w = BLOG_WORDS[lang];
+  const url = `${base}${localePath(lang, BLOG_PATH)}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${url}#blog`,
+    name: w.title,
+    description: w.metaDescription,
+    inLanguage: lang,
+    url,
+    publisher: { "@id": `${base}/#organization` },
+    blogPost: BLOG_POSTS.map((post) => {
+      const at = `${base}${localePath(lang, blogPath(post.slug))}`;
+      return { "@type": "BlogPosting", "@id": `${at}#article`, headline: post.text[lang].title, url: at, datePublished: post.published, dateModified: post.updated ?? post.published };
+    }),
+  };
+}
+
 /** A page of the site named in an article's list: its name in the reader's language, by its English address. */
 export function relatedLabel(lang: Lang, path: string): string | null {
   const m = messagesFor(lang);
@@ -172,6 +192,7 @@ export function BlogIndexPage({ lang }: { lang: Lang }) {
   const w = BLOG_WORDS[lang];
   return (
     <MarketingPage current="blog" eyebrow={w.nav} title={w.title} intro={w.intro} lang={lang}>
+      <JsonLdScript data={blogLd(lang, siteUrl())} />
       <Section>
         <ul className={GRID} data-blog-list="">
           {BLOG_POSTS.map((post) => (
