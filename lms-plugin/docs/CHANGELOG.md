@@ -3,6 +3,7 @@
 ## 1.4.19
 
 - **Sample content for the Fluent template** (Yalla theme 1.6.0), in English and Arabic: a language school with seven courses, six teachers, a check at the end of the B1 course, a marked essay, a learning path, three articles, and the About and Questions pages. Its photos are downloaded from Yallapp during the import, as for the other templates.
+- The letter in the logo mark, the tick on finished lessons and the certificate page's main buttons take the ink that reads on the site's brand colour (white on a dark blue, for example) instead of always black.
 
 ## 1.4.18
 

@@ -96,7 +96,7 @@ html[dir=rtl] .yl-bar>i{inset:0 0 0 auto}
 .yl-ltopic li.locked a{cursor:not-allowed;opacity:.55}
 .yl-ltopic li .st{width:22px;height:22px;flex:none;margin-top:1px;border-radius:50%;border:2px solid var(--faint);display:grid;place-items:center;color:var(--pri-ink)}
 .yl-ltopic li.on .st{border-color:var(--brand)}
-.yl-ltopic li.done .st{background:var(--brand);border-color:var(--brand);color:#06140e}
+.yl-ltopic li.done .st{background:var(--brand);border-color:var(--brand);color:var(--yl-brand-ink,#06140e)}
 .yl-ltopic li.locked .st{border:0;color:var(--mut)}
 .yl-ltopic li .t{display:grid;gap:3px;min-width:0}
 .yl-ltopic li .t b{font-weight:500;font-size:15px;line-height:1.35}
