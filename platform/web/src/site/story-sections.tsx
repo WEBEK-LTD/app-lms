@@ -34,9 +34,9 @@ export const storyData = cache(async (lang: Lang, id: string) => {
   if (!isStoryId(id)) return null;
   const shape = STORIES[id];
   const copy = storyCopyFor(lang);
-  const [contact, { plans, view }] = await Promise.all([getContact(), studioPlans(lang)]);
+  const [contact, { plans, view, trial }] = await Promise.all([getContact(), studioPlans(lang)]);
   const published = plans.some((plan) => planPriceFor(lang, plan, view).period !== null);
-  return { id, shape, t: copy.stories[id], ui: copy.ui, contact, plans, view, published, demo: storyDemoHref(lang, shape) };
+  return { id, shape, t: copy.stories[id], ui: copy.ui, contact, plans, view, trial, published, demo: storyDemoHref(lang, shape) };
 });
 
 /** The section's story, or none (the page itself says "not found"). */
@@ -116,6 +116,7 @@ export async function StoryPlans(props: PageSectionProps) {
       plans={plans}
       view={view}
       contact={data.contact}
+      trial={data.trial}
       id="plans"
       head={{ title: w("title"), text: w("text") }}
       link={{ href: localePath(lang, "/pricing"), label: w("link") }}
