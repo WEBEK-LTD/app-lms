@@ -10,6 +10,7 @@ import { startLanguages, wordsLangOf } from "@/lib/app/start-language";
 import { chooseApp, clientFor, mayUseDashboard } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { appDefaults } from "@/lib/pages/layout";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
 import { makeStudioProject } from "@/lib/studio/new-project";
 import { liabilityDue, withAcceptance } from "@/lib/studio/liability";
 import { templatesFor, TEMPLATES } from "@/lib/studio/sections";
@@ -37,11 +38,12 @@ export async function openStudioProjectAction(formData: FormData): Promise<void>
   redirect(formData.get("to") === "editor" ? "/studio/editor" : "/studio/project");
 }
 
-/** Back to the regular apps: the dashboard on the first of them, or a new one. */
+/** Back to the regular apps: the dashboard on the first of them, or a new one (323 while this account may have one). */
 export async function openRegularAppsAction(): Promise<void> {
   const context = await requireClientFor("dashboard");
   const regular = context.apps.find((a) => a.section !== "studio");
   if (!regular) {
+    if (!(await mayUseRegularEditor(await getStore(), context.client, context.apps))) redirect("/studio");
     await chooseApp(null);
     redirect("/dashboard/app-type?new=1");
   }

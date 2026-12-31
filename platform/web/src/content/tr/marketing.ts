@@ -1773,7 +1773,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "WordPress kullanıyorum. Ne kurmalıyım?",
-          a: "Panelinizin **Lisans ve eklenti** sayfasından Yallapp eklentisini. Eklenti LMS'inizi, WooCommerce'i veya randevu eklentinizi bulur ve uygulamanıza bağlar. Giriş kodlarını uygulamanızın adıyla WhatsApp'tan göndeririz. [WordPress eklentisini kurun](/docs/wordpress-plugin) rehberine bakın.",
+          a: "Panelinizin **Lisans ve paket** sayfasından Yallapp eklentisini. Eklenti LMS'inizi, WooCommerce'i veya randevu eklentinizi bulur ve uygulamanıza bağlar. Giriş kodlarını uygulamanızın adıyla WhatsApp'tan göndeririz. [WordPress eklentisini kurun](/docs/wordpress-plugin) rehberine bakın.",
         },
         {
           q: "İnsanlar e-posta adresleriyle giriş yapabilir mi?",

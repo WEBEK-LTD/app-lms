@@ -10,7 +10,7 @@ import { CheckList, ContactBand, MoreLink } from "@/components/marketing";
 import { MarkdownBlocks } from "@/components/markdown";
 import { getSiteContent } from "@/lib/content/get";
 import { studioPlanChoices } from "@/components/studio-marketing";
-import { cleanLimitDefs, lifetimeNoteOf, planPriceOf, plansForSale, type ComparisonValue, type PlanInfo, type PriceView } from "@/lib/plans";
+import { cleanLimitDefs, lifetimeNoteOf, planPriceOf, plansForSale, type ComparisonRow, type ComparisonValue, type PlanInfo, type PriceView } from "@/lib/plans";
 import type { Money } from "@/lib/billing/prices";
 import { periodPrices, periodsAmong, startPeriod } from "@/lib/billing/period-prices";
 import { isPeriodKey, periodUnit, type PeriodKey } from "@/lib/billing/periods";
@@ -25,6 +25,7 @@ import { visitorPriceView } from "@/lib/billing/display";
 import { faqAnswer, planFor, screenAltFor } from "@/lib/marketing-lang";
 import { parseMarkdown } from "@/lib/content/markdown";
 import { comparisonRowsFor } from "@/lib/plan-rows";
+import { siteTexts, studioOnlyContent } from "@/lib/studio-only";
 import { dashboardSrc, screenFor, screenSrc, type AppScreen } from "@/lib/marketing";
 import { formatMessage, formatNumber, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
@@ -34,6 +35,7 @@ import { TRIAL_WORDS } from "@/content/trial-words";
 import { periodHint, RegularPlanCards, StudioPlanCards } from "./pricing-cards";
 import { TrialNote } from "./trial";
 import { kindChips, KINDS_SHOWN, type KindChip } from "./pricing-kinds";
+import { studioRowsFor } from "./studio-plan-rows";
 import type { PageSection, PageSectionProps } from "./marketing-frame";
 
 /**
@@ -42,6 +44,11 @@ import type { PageSection, PageSectionProps } from "./marketing-frame";
  * the site editor's widgets are these same sections, their texts changed
  * where the team changed them (lib/site-editor/marketing.ts). Plans,
  * prices, periods and the table of every feature stay Admin › Plans'.
+ *
+ * 323 While the regular editor is closed to new customers
+ * (lib/studio-only.ts) the page is Yallapp Studio's alone: its card, its
+ * plans, its details, and its plans side by side in place of how the two
+ * products differ.
  */
 
 function Cell({ value, plan, lang }: { value: ComparisonValue; plan: string; lang: Lang }) {
@@ -360,18 +367,19 @@ function answerOf(lang: Lang, text: string, tags: Record<string, (chunk: string)
  * What the pricing page's sections read, once per render: the contact
  * details, the plans for sale with their prices in the visitor's currency
  * (52), the billing periods (133), the one the visitor chose (`?period=`)
- * and the free trial (320), while there is one.
+ * and the free trial (320), while there is one. 323 `open`: whether the
+ * regular plans are offered; closed, there are none here.
  */
 export const pricingData = cache(async (lang: Lang, asked: string | null) => {
   const contact = await getContact();
   const store = await getStore();
-  const [all, view, extras, trial] = await Promise.all([effectivePlans(store), visitorPriceView(store), platformSetting(store, "planExtras"), siteTrial()]);
+  const [all, view, extras, trial, { open, m }] = await Promise.all([effectivePlans(store), visitorPriceView(store), platformSetting(store, "planExtras"), siteTrial(), siteTexts(lang)]);
   // 133 The regular plans for sale, in the team's order (an archived or hidden one isn't).
-  const plans = plansForSale(all, "regular").map((plan) => planFor(lang, plan));
+  const plans = open ? plansForSale(all, "regular").map((plan) => planFor(lang, plan)) : [];
   // 103R Yallapp Studio's own plans, apart: the ones the team offers, and only those (never a sample).
   const studioPlans = plansForSale(all, "studio").map((plan) => planFor(lang, plan));
   const limitDefs = cleanLimitDefs(extras?.value);
-  const rows = comparisonRowsFor(lang, all, plans, limitDefs);
+  const rows = open ? comparisonRowsFor(lang, all, plans, limitDefs) : studioRowsFor(lang, all, studioPlans, limitDefs);
   // 133 The billing periods the plans offer, and the one the visitor looks at; 146 one choice for both products.
   const both = [...plans, ...studioPlans];
   const periods = periodsAmong(both, view);
@@ -381,8 +389,8 @@ export const pricingData = cache(async (lang: Lang, asked: string | null) => {
   const from = { regular: fromPrice(plans, view, shownPeriod), studio: fromPrice(studioPlans, view, shownPeriod) };
   // 133 Lifetime on each product: its lowest price for life.
   const lifetimeFrom = { regular: lowestFor(plans, view, "lifetime"), studio: lowestFor(studioPlans, view, "lifetime") };
-  const names: Record<Product, string> = { regular: messagesFor(lang).pricing.appName, studio: messagesFor(lang).studio.studio };
-  return { contact, view, extras, trial, plans, studioPlans, rows, both, periods, period, shownPeriod, lifetime, from, lifetimeFrom, names };
+  const names: Record<Product, string> = { regular: m.pricing.appName, studio: m.studio.studio };
+  return { open, contact, view, extras, trial, plans, studioPlans, rows, both, periods, period, shownPeriod, lifetime, from, lifetimeFrom, names };
 });
 
 /** The period the visitor chose (`?period=6`), from the page's address. */
@@ -390,7 +398,7 @@ const askedPeriod = (params: PageSectionProps["params"]) => params?.period ?? nu
 
 /** 146 The night hero: the page's title, and the two products side by side and alike (the app by day, Studio by night). */
 export async function PricingHero({ lang, w, v, params }: PageSectionProps) {
-  const { from, names } = await pricingData(lang, askedPeriod(params));
+  const { open, from, names } = await pricingData(lang, askedPeriod(params));
   const m = messagesFor(lang).pricing;
   return (
     <section className="pr-night" data-pricing-hero="">
@@ -402,10 +410,10 @@ export async function PricingHero({ lang, w, v, params }: PageSectionProps) {
         <p className="pr-lead">{w("intro")}</p>
       </div>
       {/* 146 The two products, side by side and alike: the app by day, Studio by night. */}
-      <div className="pr-wrap pr-products" role="group" aria-label={m.productsLabel} data-products="">
+      <div className={`pr-wrap pr-products${open ? "" : " is-one"}`} role={open ? "group" : undefined} aria-label={open ? m.productsLabel : undefined} data-products="">
         {/* Studio first: the owner's rule for every page with prices. */}
         <ProductChoice product="studio" lang={lang} name={names.studio} who={w("studioWho")} tag={w("studioTag")} from={from.studio} see={w("seePlans")} how={w("howItWorks")} />
-        <ProductChoice product="regular" lang={lang} name={names.regular} who={w("appWho")} tag={w("appTag")} from={from.regular} see={w("seePlans")} how={w("howItWorks")} />
+        {open ? <ProductChoice product="regular" lang={lang} name={names.regular} who={w("appWho")} tag={w("appTag")} from={from.regular} see={w("seePlans")} how={w("howItWorks")} /> : null}
       </div>
     </section>
   );
@@ -413,11 +421,12 @@ export async function PricingHero({ lang, w, v, params }: PageSectionProps) {
 
 /** The plans: how long to pay for (133), lifetime, Studio's plans on a night band and the app's by day (154), with their notes. */
 export async function PricingPlans({ lang, w, params }: PageSectionProps) {
-  const { contact, view, plans, studioPlans, both, periods, period, shownPeriod, lifetime, lifetimeFrom, names, extras, trial } = await pricingData(lang, askedPeriod(params));
-  const pl = messagesFor(lang).plans;
+  const { open, contact, view, plans, studioPlans, both, periods, period, shownPeriod, lifetime, lifetimeFrom, names, extras, trial } = await pricingData(lang, askedPeriod(params));
+  const texts = (await siteTexts(lang)).m;
+  const pl = texts.plans;
   const periodName = (key: PeriodKey) => ({ "1": pl.period1, "6": pl.period6, "12": pl.period12, "24": pl.period24, "36": pl.period36, lifetime: pl.periodLifetime })[key];
-  const m = messagesFor(lang).pricing;
-  const s = messagesFor(lang).studio;
+  const m = texts.pricing;
+  const s = texts.studio;
   const lp = (path: string) => localePath(lang, path);
   const wa = (chunk: string) => (
     <WhatsAppLink lines={contact.lines}>
@@ -425,6 +434,13 @@ export async function PricingPlans({ lang, w, params }: PageSectionProps) {
     </WhatsAppLink>
   );
   const refund = (chunk: string) => <Link href={lp("/refund")}>{chunk}</Link>;
+  const notes = (
+    <div className="pr-notes" data-pricing-notes="">
+      <CurrencyNote lang={lang} />
+      <p>{richText(m.eachApp, { link: wa })}</p>
+      <p data-fees="">{richText(m.fees, { link: refund })}</p>
+    </div>
+  );
   return (
     <section id="plans" aria-label={pl.list} className="pr-plans">
       {/* 133 How long to pay for: each card shows that period's price, per month and the saving. 146 One choice for both products; 154 floating over the hero's edge, kept in sight on computers while the plans scroll by. */}
@@ -528,61 +544,64 @@ export async function PricingPlans({ lang, w, params }: PageSectionProps) {
           <div className="pr-sec-head">
             <div>
               <span className="pr-kicker">
-                <span className="pr-n">01</span>
+                {open ? <span className="pr-n">01</span> : null}
                 {s.studio}
               </span>
               <h2 id="studio-title">{w("studioTitle")}</h2>
               <p>{w("studioText")}</p>
             </div>
-            <Link href={lp("/yallapp-studio")} className="pr-lnk-u">
-              {w("studioLink")}
-            </Link>
+            {open || !studioPlans.length ? (
+              <Link href={lp("/yallapp-studio")} className="pr-lnk-u">
+                {w("studioLink")}
+              </Link>
+            ) : (
+              <a href="#compare" className="pr-lnk-u">
+                {w("compareLink")}
+              </a>
+            )}
           </div>
-          <StudioPlanCards plans={studioPlans} view={view} lang={lang} period={shownPeriod} contact={contact} trial={trial} />
+          <StudioPlanCards plans={studioPlans} view={view} lang={lang} period={shownPeriod} contact={contact} label={s.plansTitle} trial={trial} />
           {/* 320 How the free trial works, near each product's plans that start with it. */}
           <TrialNote trial={trial} plans={studioPlans} view={view} lang={lang} period={shownPeriod} className="pr-notes pr-trial-note" />
+          {/* 323 The notes on every plan, here while these are the page's only ones. */}
+          {open ? null : notes}
         </div>
       </section>
       {/* 103R The regular apps' plans, by day. */}
-      <section id="regular" aria-labelledby="regular-title" className="pr-day" data-product-plans="regular">
-        <div className="pr-wrap">
-          <div className="pr-sec-head">
-            <div>
-              <span className="pr-kicker">
-                <span className="pr-n">02</span>
-                {m.appName}
-              </span>
-              <h2 id="regular-title">{w("regularTitle")}</h2>
-              <p>{w("regularText")}</p>
+      {open ? (
+        <section id="regular" aria-labelledby="regular-title" className="pr-day" data-product-plans="regular">
+          <div className="pr-wrap">
+            <div className="pr-sec-head">
+              <div>
+                <span className="pr-kicker">
+                  <span className="pr-n">02</span>
+                  {m.appName}
+                </span>
+                <h2 id="regular-title">{w("regularTitle")}</h2>
+                <p>{w("regularText")}</p>
+              </div>
+              <a href="#compare" className="pr-lnk-u">
+                {w("compareLink")}
+              </a>
             </div>
-            <a href="#compare" className="pr-lnk-u">
-              {w("compareLink")}
-            </a>
+            <RegularPlanCards plans={plans} view={view} lang={lang} period={shownPeriod} trial={trial} />
+            <TrialNote trial={trial} plans={plans} view={view} lang={lang} period={shownPeriod} className="pr-notes pr-trial-note" />
+            <p className="pr-notes pr-studio-apart">
+              <Icon name="dashboard_customize" size={18} />
+              <span>{richText(s.pricingStudio, { link: (chunk) => <a href="#studio">{chunk}</a> })}</span>
+            </p>
+            {notes}
           </div>
-          <RegularPlanCards plans={plans} view={view} lang={lang} period={shownPeriod} trial={trial} />
-          <TrialNote trial={trial} plans={plans} view={view} lang={lang} period={shownPeriod} className="pr-notes pr-trial-note" />
-          <p className="pr-notes pr-studio-apart">
-            <Icon name="dashboard_customize" size={18} />
-            <span>{richText(s.pricingStudio, { link: (chunk) => <a href="#studio">{chunk}</a> })}</span>
-          </p>
-          <div className="pr-notes" data-pricing-notes="">
-            <CurrencyNote lang={lang} />
-            <p>{richText(m.eachApp, { link: wa })}</p>
-            <p data-fees="">{richText(m.fees, { link: refund })}</p>
-          </div>
-        </div>
-      </section>
-
+        </section>
+      ) : null}
     </section>
   );
 }
 
 /** 146 Each product in detail, with real screens of apps made with it; 154 Studio's with its real editor, and every kind of app each makes. */
-export function PricingAbout({ lang, w }: PageSectionProps) {
-  const s = messagesFor(lang).studio;
-  const pl = messagesFor(lang).plans;
-  const m = messagesFor(lang).pricing;
-  const h = messagesFor(lang).home;
+export async function PricingAbout({ lang, w }: PageSectionProps) {
+  const { open, m: texts } = await siteTexts(lang);
+  const { studio: s, plans: pl, pricing: m, home: h } = texts;
   const lp = (path: string) => localePath(lang, path);
   const names: Record<Product, string> = { regular: m.appName, studio: s.studio };
   return (
@@ -591,7 +610,7 @@ export function PricingAbout({ lang, w }: PageSectionProps) {
         <h2 id="about-title">{w("title")}</h2>
         <p>{w("text")}</p>
       </div>
-      <div className="pr-about-grid">
+      <div className={`pr-about-grid${open ? "" : " is-one"}`}>
         <ProductDetail
           product="studio"
           lang={lang}
@@ -624,34 +643,98 @@ export function PricingAbout({ lang, w }: PageSectionProps) {
             </>
           }
         />
-        <ProductDetail
-          product="regular"
-          lang={lang}
-          name={names.regular}
-          intro={w("appIntro")}
-          get={<CheckList items={[m.appGet1, m.appGet2, m.appGet3, m.appGet4, m.appGet5, pl.weePublishPlayApple]} />}
-          steps={[m.appStep1, m.appStep2, m.appStep3]}
-          suits={w("appSuits")}
-          chips={kindChips(lang, "regular")}
-          links={
-            <>
-              <MoreLink href={lp("/how-it-works")}>{h.howInDetail}</MoreLink>
-              <MoreLink href={lp("/demo")}>{h.tryDemo}</MoreLink>
-            </>
-          }
-        />
+        {open ? (
+          <ProductDetail
+            product="regular"
+            lang={lang}
+            name={names.regular}
+            intro={w("appIntro")}
+            get={<CheckList items={[m.appGet1, m.appGet2, m.appGet3, m.appGet4, m.appGet5, pl.weePublishPlayApple]} />}
+            steps={[m.appStep1, m.appStep2, m.appStep3]}
+            suits={w("appSuits")}
+            chips={kindChips(lang, "regular")}
+            links={
+              <>
+                <MoreLink href={lp("/how-it-works")}>{h.howInDetail}</MoreLink>
+                <MoreLink href={lp("/demo")}>{h.tryDemo}</MoreLink>
+              </>
+            }
+          />
+        ) : null}
       </div>
     </section>
   );
 }
 
+/** Every feature and limit of these plans, side by side. */
+function PlansTable({ plans, rows, lang }: { plans: PlanInfo[]; rows: ComparisonRow[]; lang: Lang }) {
+  const m = messagesFor(lang).pricing;
+  return (
+    <div className="pr-ct-wrap" data-pricing-table="">
+      <table className="pr-ct">
+        <caption className="sr-only">{m.caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{m.whatYouGet}</th>
+            {plans.map((plan) => (
+              <th key={plan.id} scope="col" className={plan.featured ? "is-feat" : undefined}>
+                <bdi>{plan.name}</bdi>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.label}>
+              <th scope="row">{row.store ? <StoreName id={row.store} /> : row.label}</th>
+              {plans.map((plan) => (
+                <td key={plan.id} className={plan.featured ? "is-feat" : undefined}>
+                  <Cell value={row.values[plan.id] ?? false} plan={plan.name} lang={lang} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /** 103R How the two differ; 146 then every feature of the app's plans, folded so the page stays short. */
 export async function PricingDifferences({ lang, w, params }: PageSectionProps) {
-  const { plans, rows } = await pricingData(lang, askedPeriod(params));
-  const s = messagesFor(lang).studio;
-  const m = messagesFor(lang).pricing;
+  const { open, plans, studioPlans, rows } = await pricingData(lang, askedPeriod(params));
+  const { studio: s, pricing: m } = (await siteTexts(lang)).m;
   const lp = (path: string) => localePath(lang, path);
   const strong = { b: (chunk: string) => <strong>{chunk}</strong> };
+  const table = <PlansTable plans={open ? plans : studioPlans} rows={rows} lang={lang} />;
+  const notes = (
+    <div className="pr-ct-notes">
+      <p>{richText(m.users, strong)}</p>
+      <p>{richText(m.platforms, strong)}</p>
+      <p>{richText(m.changing, strong)}</p>
+      <p>{richText(m.stores, strong)}</p>
+    </div>
+  );
+  const links = (
+    <div className="pr-diff-links">
+      <MoreLink href={lp("/yallapp-studio")}>{s.homeLink}</MoreLink>
+      <MoreLink href={lp("/compare")}>{COMPARE_TEXT[lang].title}</MoreLink>
+    </div>
+  );
+  // 323 One product: its plans side by side, open (with none offered yet there is nothing to compare).
+  if (!open) {
+    return studioPlans.length ? (
+      <section id="differences" aria-labelledby="compare" className="pr-wrap pr-diff" data-compare-all="">
+        <div className="pr-sec-title">
+          <h2 id="compare">{w("compareTitle")}</h2>
+          <p>{w("compareText")}</p>
+        </div>
+        {table}
+        {notes}
+        {links}
+      </section>
+    ) : null;
+  }
   return (
     <section id="differences" aria-labelledby="differences-title" className="pr-wrap pr-diff">
       <div className="pr-sec-title">
@@ -669,45 +752,11 @@ export async function PricingDifferences({ lang, w, params }: PageSectionProps) 
           <Icon name="expand_more" size={22} className="pr-chev" />
         </summary>
         <div className="pr-fold-body">
-          <div className="pr-ct-wrap" data-pricing-table="">
-            <table className="pr-ct">
-              <caption className="sr-only">{m.caption}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{m.whatYouGet}</th>
-                  {plans.map((plan) => (
-                    <th key={plan.id} scope="col" className={plan.featured ? "is-feat" : undefined}>
-                      <bdi>{plan.name}</bdi>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row">{row.store ? <StoreName id={row.store} /> : row.label}</th>
-                    {plans.map((plan) => (
-                      <td key={plan.id} className={plan.featured ? "is-feat" : undefined}>
-                        <Cell value={row.values[plan.id] ?? false} plan={plan.name} lang={lang} />
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div className="pr-ct-notes">
-            <p>{richText(m.users, strong)}</p>
-            <p>{richText(m.platforms, strong)}</p>
-            <p>{richText(m.changing, strong)}</p>
-            <p>{richText(m.stores, strong)}</p>
-          </div>
+          {table}
+          {notes}
         </div>
       </details>
-      <div className="pr-diff-links">
-        <MoreLink href={lp("/yallapp-studio")}>{s.homeLink}</MoreLink>
-        <MoreLink href={lp("/compare")}>{COMPARE_TEXT[lang].title}</MoreLink>
-      </div>
+      {links}
     </section>
   );
 }
@@ -727,14 +776,15 @@ const MONEY_QUESTIONS = [
  * PayPal named only while plans can be paid with it.
  */
 export async function PricingFaq({ lang, w, params }: PageSectionProps) {
-  const [{ contact, extras, lifetime, trial }, paypal] = await Promise.all([pricingData(lang, askedPeriod(params)), sitePaypal()]);
+  const [{ open, contact, extras, lifetime, trial }, paypal] = await Promise.all([pricingData(lang, askedPeriod(params)), sitePaypal()]);
   const m = messagesFor(lang).pricing;
   const pl = messagesFor(lang).plans;
   const lp = (path: string) => localePath(lang, path);
   const strong = { b: (chunk: string) => <strong>{chunk}</strong> };
   const refund = (chunk: string) => <Link href={lp("/refund")}>{chunk}</Link>;
   const money = MONEY_QUESTIONS.flatMap(({ id, field, question }) => {
-    const answer = faqAnswer(lang, question);
+    const written = faqAnswer(lang, question);
+    const answer = written === null || open ? written : studioOnlyContent("faq", lang, { answer: written }).answer!;
     return answer ? [{ id, q: w(field), a: <MarkdownBlocks blocks={parseMarkdown(withPaypal(lang, answer, paypal))} lang={lang} /> }] : [];
   });
   if (trial) {
@@ -791,8 +841,7 @@ export const PRICING_SECTION_COMPONENTS: Record<string, PageSection> = {
 
 /** The pricing page's built-in texts in a language, by widget and field: Admin › Website content's (with its translations) and the site's own words. */
 export async function pricingWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
-  const [text, band] = await Promise.all([getSiteContent("pricing", lang), getSiteContent("contact-band", lang)]);
-  const all = messagesFor(lang);
+  const [text, band, { m: all }] = await Promise.all([getSiteContent("pricing", lang), getSiteContent("contact-band", lang), siteTexts(lang)]);
   const m = all.pricing;
   const s = all.studio;
   return {

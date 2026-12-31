@@ -348,7 +348,10 @@ export function WebsiteStep({
   emailOnlyUsers = 0,
   hostedWithoutSource = false,
   staff = false,
+  studioOnly = false,
 }: {
+  /** 323 The account makes Studio projects only: their kind is chosen when they're made, and there is no App type page to change it on. */
+  studioOnly?: boolean;
   /** 25 A team member manages this dashboard: says what the team must set for platforms not available yet. */
   staff?: boolean;
   /** Choices the team switched off (11.5); the app's own choice is never in it. */
@@ -507,13 +510,13 @@ export function WebsiteStep({
                   <Icon name="check_circle" size={20} filled />
                   {pluginVersion ? t("setup.connectedPlugin", { version: pluginVersion }) : t("setup.connected")}
                 </span>
-                <SiteMatchNote match={site} words={{ k: known, changeType: t("overview.changeType") }} />
+                <SiteMatchNote match={site} changeType={!studioOnly} words={{ k: known, changeType: t("overview.changeType") }} />
               </>
             ) : plugin === "other" ? (
               <span className="flex items-start gap-2 text-[15px] text-warn">
                 <Icon name="warning" size={20} />
                 <span>
-                  {richText(t("setup.otherSite", { site: activatedSite ?? "", page: known("License & plugin") }), {
+                  {richText(t("setup.otherSite", { site: activatedSite ?? "", page: known("License & plan") }), {
                     b: (chunk) => <b dir="ltr">{chunk}</b>,
                     license: (chunk) => <Link href={here("/dashboard/license")}>{chunk}</Link>,
                   })}
@@ -523,7 +526,7 @@ export function WebsiteStep({
               <span className="flex items-start gap-2 text-[15px] text-ink-4">
                 <Icon name="link_off" size={20} className="text-muted" />
                 <span>
-                  {richText(t("setup.notConnected", { page: known("License & plugin") }), {
+                  {richText(t("setup.notConnected", { page: known("License & plan") }), {
                     // 92.14 The words stay without the link where our guide isn't shown.
                     install: (chunk) => (installGuide ? <Link href={installGuide}>{chunk}</Link> : chunk),
                     license: (chunk) => <Link href={here("/dashboard/license")}>{chunk}</Link>,
@@ -782,6 +785,7 @@ export function BrandingStep({
   logo,
   fontCount,
   appLang,
+  studioOnly = false,
   ...designs
 }: {
   values: { appName: string; shortName: string; primaryColor: string; splashColor: string; template: string; font: string };
@@ -791,6 +795,8 @@ export function BrandingStep({
   fontCount: number;
   /** 299.14 The app's main language: the live preview reads in it. */
   appLang: string;
+  /** 323 Studio is all this account sees. */
+  studioOnly?: boolean;
 } & BrandingDesigns) {
   const t = useDashT();
   const app = authWords(appLang);
@@ -917,7 +923,7 @@ export function BrandingStep({
         <fieldset className="m-0 flex min-w-0 flex-col gap-2.5 border-0 p-0" aria-describedby="f-design-hint">
           <legend className="mb-1 p-0 text-sm font-semibold">{t("setup.design")}</legend>
           <p id="f-design-hint" className="m-0 text-[13px] leading-normal text-muted">
-            {t("setup.designHint")}
+            {t(studioOnly ? "setup.designHintStudio" : "setup.designHint")}
           </p>
           <div className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3">
             {[

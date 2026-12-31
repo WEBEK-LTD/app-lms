@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { recordStaffChange } from "@/lib/admin/audit";
-import { clientFor, mayUseDashboard } from "@/lib/auth/session";
+import { clientFor, mayUseDashboard, type ClientContext } from "@/lib/auth/session";
 import { usesPlugin } from "@/lib/app/label";
 import { getStore } from "@/lib/data";
 import { refreshSitesSoon } from "@/lib/license/refresh-soon";
@@ -12,6 +12,7 @@ import type { FormState } from "@/lib/forms";
 import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 import { appUrl, encryptionKey } from "@/lib/env";
 import { resendWebhook } from "@/lib/hosted/api-webhooks";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
 import { LISTED_SOURCES, planHasStoreBilling, storeBillingSource } from "@/lib/store-billing/access";
 import { checkStoreKeys } from "@/lib/store-billing/check";
 import { ITEM_CURRENCIES, itemOf, parseItem, productIdTaken, reconcileListedItems, schoolCourses } from "@/lib/store-billing/items";
@@ -40,9 +41,14 @@ async function context_() {
   return { context, app: context.app, store, now, plan };
 }
 
+/** 323 No regular plan is named to an account that makes Studio projects only. */
+async function planNeeded({ client, apps }: Pick<ClientContext, "client" | "apps">): Promise<string> {
+  return (await mayUseRegularEditor(await getStore(), client, apps)) ? "In-app purchases come with every plan but Starter." : "In-app purchases don't come with your plan.";
+}
+
 export async function saveStoreBillingAction(_: FormState, formData: FormData): Promise<FormState> {
   const { context, app, store, now, plan } = await context_();
-  if (!planHasStoreBilling(plan)) return { ok: false, message: "In-app purchases come with every plan but Starter." };
+  if (!planHasStoreBilling(plan)) return { ok: false, message: await planNeeded(context) };
   if (!storeBillingSource(app)) return { ok: false, message: "This app can't sell through the stores." };
   const enabled = formData.get("enabled") === "on";
   await store.updateApp(app.id, { storeBilling: { ...app.storeBilling, enabled } }, now);
@@ -55,7 +61,7 @@ export async function saveStoreBillingAction(_: FormState, formData: FormData): 
 
 export async function saveStorePriceAction(_: FormState, formData: FormData): Promise<FormState> {
   const { context, app, store, now, plan } = await context_();
-  if (!planHasStoreBilling(plan)) return { ok: false, message: "In-app purchases come with every plan but Starter." };
+  if (!planHasStoreBilling(plan)) return { ok: false, message: await planNeeded(context) };
   const productId = String(formData.get("product") ?? "");
   const product = productId ? await store.getStoreProduct(app.id, productId) : null;
   if (!product) return { ok: false, message: "This product isn't in your list." };
@@ -72,7 +78,7 @@ export async function saveStorePriceAction(_: FormState, formData: FormData): Pr
 
 export async function checkStoresAction(): Promise<FormState> {
   const { context, app, store, now, plan } = await context_();
-  if (!planHasStoreBilling(plan)) return { ok: false, message: "In-app purchases come with every plan but Starter." };
+  if (!planHasStoreBilling(plan)) return { ok: false, message: await planNeeded(context) };
   const stores = storesOf(app);
   if (!stores.google && !stores.apple) return { ok: false, message: "Add your Google Play or App Store key on the Publishing step first." };
   const limited = await hitRateLimit(store, RATE_LIMITS.apiCheck, context.client.id);
@@ -84,7 +90,7 @@ export async function checkStoresAction(): Promise<FormState> {
 
 export async function syncStoresNowAction(): Promise<FormState> {
   const { context, app, store, now, plan } = await context_();
-  if (!planHasStoreBilling(plan)) return { ok: false, message: "In-app purchases come with every plan but Starter." };
+  if (!planHasStoreBilling(plan)) return { ok: false, message: await planNeeded(context) };
   const stores = storesOf(app);
   if (!stores.google && !stores.apple) return { ok: false, message: "Add your Google Play or App Store key on the Publishing step first." };
   const limited = await hitRateLimit(store, RATE_LIMITS.apiCheck, context.client.id);
@@ -102,7 +108,7 @@ export async function syncStoresNowAction(): Promise<FormState> {
 /** 100.7 Adds a course or plan to the owner's list, or changes one (its kind, ID and a plan's period stay). */
 export async function saveStoreItemAction(_: FormState, formData: FormData): Promise<FormState> {
   const { context, app, store, now, plan } = await context_();
-  if (!planHasStoreBilling(plan)) return { ok: false, message: "In-app purchases come with every plan but Starter." };
+  if (!planHasStoreBilling(plan)) return { ok: false, message: await planNeeded(context) };
   if (!LISTED_SOURCES.includes(storeBillingSource(app)!)) return { ok: false, message: "This app's products come from its courses, not from a list." };
   const field = (name: string) => String(formData.get(name) ?? "");
   // What the owner typed stays in the form when it can't be saved.
@@ -122,7 +128,7 @@ export async function saveStoreItemAction(_: FormState, formData: FormData): Pro
 /** 100.7 Stops selling a listed course or plan (or a school's course), or sells it again. Its product is stopped, never deleted. */
 export async function setStoreItemActiveAction(_: FormState, formData: FormData): Promise<FormState> {
   const { context, app, store, now, plan } = await context_();
-  if (!planHasStoreBilling(plan)) return { ok: false, message: "In-app purchases come with every plan but Starter." };
+  if (!planHasStoreBilling(plan)) return { ok: false, message: await planNeeded(context) };
   const source = storeBillingSource(app);
   if (!LISTED_SOURCES.includes(source!)) return { ok: false, message: "This app's products come from its courses, not from a list." };
   const kind = formData.get("kind") === "membership" ? "membership" : "course";

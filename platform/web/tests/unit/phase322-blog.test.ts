@@ -4,7 +4,7 @@ vi.mock("server-only", () => ({}));
 
 const { BLOG_POSTS, blogPath } = await import("@/content/blog");
 const { BLOG_WORDS } = await import("@/site/blog-text");
-const { blogPostingLd, readingMinutes, relatedLabel } = await import("@/site/blog");
+const { blogLd, blogPostingLd, readingMinutes, relatedLabel } = await import("@/site/blog");
 const { parseGuide } = await import("@/lib/content/site");
 const { parseMarkdown } = await import("@/lib/content/markdown");
 const { siteSitemap, robotsRules } = await import("@/lib/sitemap");
@@ -116,6 +116,16 @@ describe("322 the blog for search and answer engines", () => {
   it("names each article, its dates, its language and Yallapp as its writer", () => {
     const ld = blogPostingLd(BLOG_POSTS[0]!, "ar", BASE);
     expect(ld).toMatchObject({ "@type": "BlogPosting", inLanguage: "ar", datePublished: BLOG_POSTS[0]!.published, author: { "@id": `${BASE}/#organization` }, mainEntityOfPage: `${BASE}/ar${blogPath(BLOG_POSTS[0]!.slug)}` });
+  });
+
+  it("322.9 and its first page tells search engines what it lists, in its own language", () => {
+    for (const lang of LANGS) {
+      const ld = blogLd(lang, BASE) as { url: string; inLanguage: string; blogPost: { headline: string; url: string; "@id": string }[] };
+      expect(ld).toMatchObject({ "@type": "Blog", inLanguage: lang, url: `${BASE}${lang === "en" ? "" : `/${lang}`}/blog` });
+      expect(ld.blogPost.map((p) => p.headline)).toEqual(BLOG_POSTS.map((p) => p.text[lang].title));
+      // Each one the article's own page describes, by the same name.
+      expect(ld.blogPost.map((p) => p["@id"])).toEqual(BLOG_POSTS.map((p) => blogPostingLd(p, lang, BASE)["@id"]));
+    }
   });
 
   it("is in the summary for assistants, and no assistant's reader is kept out", () => {

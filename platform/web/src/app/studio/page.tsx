@@ -6,6 +6,7 @@ import { currentBrand } from "@/lib/agencies/current";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
 import { studioProjectCard } from "@/lib/studio/projects";
 import { phonesFor } from "@/lib/studio-market/phones";
 import { MarketPhones } from "@/components/studio-market/phone";
@@ -29,6 +30,7 @@ export default async function StudioHomePage() {
   const { t, k, lang, dir } = await dashboardText();
   const store = await getStore();
   const now = new Date();
+  const regular = await mayUseRegularEditor(store, context.client, context.apps);
   const plans = await effectivePlans(store);
   const projects = context.apps.filter(isStudioProject);
   const sourceWord = (card: Awaited<ReturnType<typeof studioProjectCard>>) =>
@@ -55,12 +57,15 @@ export default async function StudioHomePage() {
     <StudioScreen dir={dir} lang={lang}>
       <StudioBar>
         <nav aria-label={t("studio.section")} className="flex items-center gap-1 rounded-[10px] p-1" style={{ background: C.barSoft }}>
-          <form action={openRegularAppsAction}>
-            <button type="submit" className="flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border-0 bg-transparent px-3 text-[13px]" style={{ color: C.barMuted, fontFamily: "inherit" }}>
-              <Glyph name="apps" size={18} />
-              {t("studio.regularApps")}
-            </button>
-          </form>
+          {/* 323 Only for an account that may have them. */}
+          {regular ? (
+            <form action={openRegularAppsAction}>
+              <button type="submit" className="flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border-0 bg-transparent px-3 text-[13px]" style={{ color: C.barMuted, fontFamily: "inherit" }}>
+                <Glyph name="apps" size={18} />
+                {t("studio.regularApps")}
+              </button>
+            </form>
+          ) : null}
           <Link href="/studio" aria-current="page" className="flex h-8 items-center gap-1.5 rounded-lg px-3 text-[13px] font-bold no-underline" style={{ background: C.barText, color: C.bar }}>
             <Glyph name="draw" size={18} />
             {t("studio.studioSection")}
@@ -102,7 +107,7 @@ export default async function StudioHomePage() {
               {t("studio.plansTitle")}
             </h2>
             <p className="m-0 text-sm" style={{ color: "#C9C6DD" }}>
-              {t("studio.plansText")}
+              {t(regular ? "studio.plansText" : "studio.plansTextOnly")}
             </p>
           </div>
           <Link

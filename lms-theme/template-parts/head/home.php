@@ -11,7 +11,7 @@ $yalla_a     = isset( $args ) ? (array) $args : array();
 $yalla_v     = function ( $key ) use ( $yalla_a ) {
 	return isset( $yalla_a[ $key ] ) ? (string) $yalla_a[ $key ] : yalla_theme_copy( 'hero_' . $key );
 };
-$yalla_noir  = 'noir' === yalla_theme_style();
+$yalla_noir  = 'noir' === yalla_theme_base_style();
 $yalla_media = isset( $yalla_a['media'] ) ? (int) $yalla_a['media'] : 0;
 $yalla_stats = ! isset( $yalla_a['stats'] ) || $yalla_a['stats'] ? yalla_theme_hero_stats() : array();
 $yalla_b1    = ! empty( $yalla_a['btn1_url'] ) ? $yalla_a['btn1_url'] : get_theme_mod( 'yalla_hero_btn1_url', '' );

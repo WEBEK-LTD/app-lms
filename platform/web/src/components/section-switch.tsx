@@ -7,9 +7,10 @@ import type { IconName } from "./icon-names";
 /**
  * 103R.3 The dark bar's switch between the regular apps and Yallapp
  * Studio. 191 Studio Market is Studio's (Studio's bar and menu have it), not
- * the regular apps' dashboard's.
+ * the regular apps' dashboard's. 323 No `regular`: an account that makes
+ * Studio projects only, on one of the account's own pages.
  */
-export function SectionSwitch({ label, words }: { label: string; words: { regular: string; studio: string } }) {
+export function SectionSwitch({ label, words }: { label: string; words: { regular: string | null; studio: string } }) {
   const item = (href: string, icon: IconName, text: string, current: boolean) => (
     <Link
       href={href}
@@ -22,7 +23,7 @@ export function SectionSwitch({ label, words }: { label: string; words: { regula
   );
   return (
     <nav aria-label={label} className="flex items-center gap-1 overflow-x-auto rounded-[10px] bg-night-2 p-1">
-      {item("/dashboard", "apps", words.regular, true)}
+      {words.regular !== null ? item("/dashboard", "apps", words.regular, true) : null}
       {item("/studio", "draw", words.studio, false)}
     </nav>
   );

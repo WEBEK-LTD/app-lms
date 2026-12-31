@@ -995,7 +995,7 @@ Rehberler: [Kartla ödemeler](/docs/card-payments), [Uygulama içi satın alma](
 - WordPress 6.0 or later, with PHP 7.4 or later, on https.
 - One of the supported plugins: Tutor LMS, LearnPress, LifterLMS, MasterStudy LMS, Sensei LMS, Masteriyo or LearnDash for courses; WooCommerce for a shop; Amelia, BookingPress or LatePoint for bookings.
 - Nothing for sign-in: the one-time codes are sent on WhatsApp. Digits is optional.
-- An active Yallapp account, with access to **License & plugin**.
+- An active Yallapp account, with access to **License & plan**.
 
 ## 2. Choose your app type
 
@@ -1005,7 +1005,7 @@ In your dashboard, open **App setup**. The first page asks **What kind of app do
 
 ## 3. Download the plugin
 
-Open **License & plugin** and select **Download plugin**. You get a .zip file: don't unzip it.
+Open **Plugins & themes** and select **Download** under **Yallapp plugin**. You get a .zip file: don't unzip it.
 
 ## 4. Upload it to WordPress
 
@@ -1013,7 +1013,7 @@ In WordPress admin, go to Plugins › Add New Plugin › Upload Plugin, choose t
 
 ## 5. Activate your license
 
-A Yallapp item appears in the WordPress admin menu. Copy your key from **License & plugin** (it looks like YALL-XXXX-XXXX-XXXX), paste it there and select Activate. The plugin shows Active with your plan and renewal date, and your dashboard shows the connected website. One license works on one website at a time: to move to a new domain, deactivate it on the old site, or release it from **License & plugin**, then activate it on the new one.
+A Yallapp item appears in the WordPress admin menu. Copy your key from **License & plan** (it looks like YALL-XXXX-XXXX-XXXX), paste it there and select Activate. The plugin shows Active with your plan and renewal date, and your dashboard shows the connected website. One license works on one website at a time: to move to a new domain, deactivate it on the old site, or release it from **License & plan**, then activate it on the new one.
 
 ## 6. Check what the plugin found
 
@@ -1049,7 +1049,7 @@ Guides: [Install the WordPress plugin](/docs/wordpress-plugin), [Activate your l
 - WordPress 6.0 أو أحدث، مع PHP 7.4 أو أحدث، عبر https.
 - إحدى الإضافات المدعومة: Tutor LMS أو LearnPress أو LifterLMS أو MasterStudy LMS أو Sensei LMS أو Masteriyo أو LearnDash للدورات؛ أو WooCommerce للمتجر؛ أو Amelia أو BookingPress أو LatePoint للحجوزات.
 - لا شيء لتسجيل الدخول: تُرسل الرموز لمرة واحدة على WhatsApp. وDigits اختيارية.
-- حساب Yallapp نشط، مع إمكانية الوصول إلى **الترخيص والإضافة**.
+- حساب Yallapp نشط، مع إمكانية الوصول إلى **الترخيص والباقة**.
 
 ## 2. اختر نوع تطبيقك
 
@@ -1059,7 +1059,7 @@ Guides: [Install the WordPress plugin](/docs/wordpress-plugin), [Activate your l
 
 ## 3. نزّل الإضافة
 
-افتح **الترخيص والإضافة** واختر **نزّل الإضافة**. ستحصل على ملف .zip: لا تفك ضغطه.
+افتح **الإضافات والثيمات** واختر **تنزيل** تحت **إضافة Yallapp**. ستحصل على ملف .zip: لا تفك ضغطه.
 
 ## 4. ارفعها إلى WordPress
 
@@ -1067,7 +1067,7 @@ Guides: [Install the WordPress plugin](/docs/wordpress-plugin), [Activate your l
 
 ## 5. فعّل ترخيصك
 
-يظهر عنصر Yallapp في قائمة إدارة WordPress. انسخ مفتاحك من **الترخيص والإضافة** (يبدو هكذا: YALL-XXXX-XXXX-XXXX)، والصقه هناك واختر Activate. تُظهر الإضافة حالة Active مع باقتك وتاريخ تجديدها، وتُظهر لوحة التحكم الموقع المتصل. ويعمل الترخيص الواحد على موقع واحد في كل مرة: للانتقال إلى نطاق جديد، ألغِ تفعيله في الموقع القديم، أو حرّره من **الترخيص والإضافة**، ثم فعّله في الموقع الجديد.
+يظهر عنصر Yallapp في قائمة إدارة WordPress. انسخ مفتاحك من **الترخيص والباقة** (يبدو هكذا: YALL-XXXX-XXXX-XXXX)، والصقه هناك واختر Activate. تُظهر الإضافة حالة Active مع باقتك وتاريخ تجديدها، وتُظهر لوحة التحكم الموقع المتصل. ويعمل الترخيص الواحد على موقع واحد في كل مرة: للانتقال إلى نطاق جديد، ألغِ تفعيله في الموقع القديم، أو حرّره من **الترخيص والباقة**، ثم فعّله في الموقع الجديد.
 
 ## 6. تحقّق مما وجدته الإضافة
 
@@ -1103,7 +1103,7 @@ Guides: [Install the WordPress plugin](/docs/wordpress-plugin), [Activate your l
 - https üzerinde, PHP 7.4 veya üstüyle WordPress 6.0 veya üstü.
 - Desteklenen eklentilerden biri: kurslar için Tutor LMS, LearnPress, LifterLMS, MasterStudy LMS, Sensei LMS, Masteriyo veya LearnDash; mağaza için WooCommerce; rezervasyonlar için Amelia, BookingPress veya LatePoint.
 - Giriş için hiçbir şey: tek kullanımlık kodlar WhatsApp'tan gönderilir. Digits isteğe bağlıdır.
-- **Lisans ve eklenti**'ye erişimi olan etkin bir Yallapp hesabı.
+- **Lisans ve paket**'e erişimi olan etkin bir Yallapp hesabı.
 
 ## 2. Uygulama türünüzü seçin
 
@@ -1113,7 +1113,7 @@ Panelinizde **Uygulama kurulumu**'nu açın. İlk sayfa **Normal uygulamalar** a
 
 ## 3. Eklentiyi indirin
 
-**Lisans ve eklenti**'yi açın ve **Eklentiyi indir**'i seçin. Bir .zip dosyası alırsınız: açmayın.
+**Eklentiler ve temalar** sayfasını açın ve **Yallapp eklentisi** altında **İndirin**'i seçin. Bir .zip dosyası alırsınız: açmayın.
 
 ## 4. WordPress'e yükleyin
 
@@ -1121,7 +1121,7 @@ WordPress yönetiminde Plugins › Add New Plugin › Upload Plugin'e gidin, .zi
 
 ## 5. Lisansınızı etkinleştirin
 
-WordPress yönetim menüsünde bir Yallapp öğesi belirir. Anahtarınızı **Lisans ve eklenti**'den kopyalayın (YALL-XXXX-XXXX-XXXX gibi görünür), oraya yapıştırın ve Activate'i seçin. Eklenti paketiniz ve yenileme tarihinizle Active gösterir; paneliniz de bağlı web sitesini gösterir. Bir lisans aynı anda bir web sitesinde çalışır: yeni bir alan adına geçmek için lisansı eski sitede devre dışı bırakın ya da **Lisans ve eklenti**'den serbest bırakın, sonra yeni sitede etkinleştirin.
+WordPress yönetim menüsünde bir Yallapp öğesi belirir. Anahtarınızı **Lisans ve paket**'ten kopyalayın (YALL-XXXX-XXXX-XXXX gibi görünür), oraya yapıştırın ve Activate'i seçin. Eklenti paketiniz ve yenileme tarihinizle Active gösterir; paneliniz de bağlı web sitesini gösterir. Bir lisans aynı anda bir web sitesinde çalışır: yeni bir alan adına geçmek için lisansı eski sitede devre dışı bırakın ya da **Lisans ve paket**'ten serbest bırakın, sonra yeni sitede etkinleştirin.
 
 ## 6. Eklentinin bulduklarını kontrol edin
 

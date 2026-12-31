@@ -15,6 +15,7 @@ import { linesBeside } from "@/lib/plan-highlights";
 import { hasFeature, type PlanInfo, type PriceView, type SupportLevel } from "@/lib/plans";
 import type { JsonLd } from "@/lib/seo";
 import { siteTrial, type SiteTrial } from "@/lib/site-trial";
+import { siteTexts } from "@/lib/studio-only";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { CopyCode, NewYearCountdown } from "./new-year-client";
@@ -69,7 +70,8 @@ export function newYearFaq(t: NewYearText, fill: Fill, on = true): { q: string; 
 export async function newYearMetadata(lang: Lang, now: Date = new Date()): Promise<Metadata> {
   const { occasion, plan, planName } = await newYearOccasion(now);
   const view = occasionView(occasion, now);
-  const t = newYearCopyFor(lang, await newYearShown(occasion, plan, view.on));
+  const { say } = await siteTexts(lang);
+  const t = say(newYearCopyFor(lang, await newYearShown(occasion, plan, view.on)));
   const fill = filler(lang, occasion, planName);
   return seoPageMetadata(lang, {
     title: fill(view.on ? t.meta.title : t.meta.titleOver),
@@ -851,9 +853,9 @@ async function pageData(lang: Lang, now: Date) {
 /** 281 part 5: what the page shows, read once per render (its sections and frame, src/site/occasion-sections.tsx). */
 export const newYearData = cache(async (lang: Lang, at: number) => {
   const now = new Date(at);
-  const data = await pageData(lang, now);
+  const [data, { say }] = await Promise.all([pageData(lang, now), siteTexts(lang)]);
   const view = occasionView(data.occasion, now);
-  const t = newYearCopyFor(lang, shownChoices(data.prices));
+  const t = say(newYearCopyFor(lang, shownChoices(data.prices)));
   const fill = filler(lang, data.occasion, data.planName);
   return { data, now, view, t, fill, faq: newYearFaq(t, fill, view.on) };
 });

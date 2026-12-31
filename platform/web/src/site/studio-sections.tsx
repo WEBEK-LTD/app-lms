@@ -8,7 +8,9 @@ import { StudioDifferences } from "@/components/studio-marketing";
 import { StudioHeroVideo } from "@/components/studio-hero-video";
 import { visitorPriceView } from "@/lib/billing/display";
 import { siteTrial } from "@/lib/site-trial";
+import { siteRegularOpen, siteTexts } from "@/lib/studio-only";
 import { getContact } from "@/lib/contact";
+import { DUO_PATH } from "@/lib/compare";
 import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
 import { planFor, screenAltFor, solutionsFor } from "@/lib/marketing-lang";
@@ -166,10 +168,12 @@ export function StudioKinds(props: PageSectionProps) {
         {studioKindCards(lang).map((kind) => (
           <div key={kind.id} className="flex flex-wrap gap-6 rounded-[20px] border border-line bg-white p-6 sm:p-7" data-studio-only={kind.id}>
             <div className="flex min-w-0 flex-[1_1_240px] flex-col gap-3">
-              <span className="flex items-center gap-1.5 self-start rounded-full bg-midnight px-3 py-1 text-xs font-bold text-white">
-                <Icon name="star" size={14} filled className="text-ember" />
-                {w("badge")}
-              </span>
+              {v("badge") ? (
+                <span className="flex items-center gap-1.5 self-start rounded-full bg-midnight px-3 py-1 text-xs font-bold text-white">
+                  <Icon name="star" size={14} filled className="text-ember" />
+                  {w("badge")}
+                </span>
+              ) : null}
               <span className="flex items-center gap-3">
                 <FeatureIcon name={kind.icon} />
                 <h3 className="m-0 text-xl font-bold">{kind.title}</h3>
@@ -239,13 +243,15 @@ export function StudioStories(props: PageSectionProps) {
   );
 }
 
-export function StudioDifferencesSection(props: PageSectionProps) {
+/** 323 Nothing while visitors are offered Studio only. */
+export async function StudioDifferencesSection(props: PageSectionProps) {
   const { lang, w } = props;
+  if (!(await siteRegularOpen())) return null;
   return (
     <Section id="differences">
       <SectionTitle title={w("title")} text={optionalText(props, "text")} />
       <StudioDifferences lang={lang} />
-      <MoreLink href={localePath(lang, "/compare/regular-vs-studio")}>{w("link")}</MoreLink>
+      <MoreLink href={localePath(lang, DUO_PATH)}>{w("link")}</MoreLink>
     </Section>
   );
 }
@@ -263,6 +269,7 @@ export async function StudioPlansSection(props: PageSectionProps) {
       contact={contact}
       trial={trial}
       id="plans"
+      label={(await siteTexts(lang)).m.studio.plansTitle}
       head={{ title: w("title"), text: w("text") }}
       link={{ href: localePath(lang, "/pricing"), label: w("link") }}
       notes={note ? <BandNote icon="dashboard_customize">{note}</BandNote> : null}
@@ -283,8 +290,9 @@ export const STUDIO_SECTION_COMPONENTS: Record<string, PageSection> = {
 
 /** The page's built-in texts in a language, by widget and field: the site's own words. */
 export async function studioWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
-  const m = messagesFor(lang).studio;
-  const ui = storyCopyFor(lang).ui;
+  const { m: all, say } = await siteTexts(lang);
+  const m = all.studio;
+  const ui = say(storyCopyFor(lang).ui);
   return {
     studioTitle: { eyebrow: m.eyebrow, title: m.title, intro: m.intro, start: m.start, seeDemo: m.seeDemo, note: ui.designFirst },
     studioEditor: { title: m.editorTitle, text: m.editorText, elementsTitle: m.elementsTitle, el1: m.el1, el2: m.el2, el3: m.el3, el4: m.el4, el5: m.el5, el6: m.el6, el7: m.el7, el8: m.el8 },

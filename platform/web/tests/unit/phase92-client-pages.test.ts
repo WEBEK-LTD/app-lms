@@ -157,7 +157,8 @@ describe("92.14 a client's pages, drawn whole", () => {
 
   it("the plan page sells the agency's plans to its clients, and sends only ours to our prices", async () => {
     const page = { path: "/dashboard/license", load: () => import("@/app/dashboard/license/page") };
-    const plugin = ["/docs/plans-and-billing", "/docs/wordpress-license", "/docs/wordpress-plugin"];
+    // 321 The plugin's guides went with its download, to Plugins & themes.
+    const plugin = ["/docs/plans-and-billing"];
     await world("website", "ours");
     expect(website(await draw(page))).toEqual([...plugin, "/pricing"]);
     await world("website", "agency");

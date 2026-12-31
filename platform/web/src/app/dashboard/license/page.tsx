@@ -6,8 +6,7 @@ import { releaseSiteAction } from "@/app/actions/dashboard";
 import { CopyButton } from "@/components/copy-button";
 import { Icon } from "@/components/icon";
 import { SubmitButton } from "@/components/form";
-import { pagesText } from "@/components/pages-text";
-import { btn, formatDate, formatDateTime } from "@/components/ui";
+import { formatDate, formatDateTime } from "@/components/ui";
 import { KitCallout, KitFact, KitFacts, KitHeader, KitHero, KitList, KitNext, KitPage, KitRow, KitSection, KitSettingRow, KitSettings, KitStatus, KitThumb, kit } from "@/components/studio-page";
 import { messagesFor } from "@/i18n";
 import { richText } from "@/i18n/rich";
@@ -16,9 +15,9 @@ import { requireClient } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
 import { encryptionKey } from "@/lib/env";
-import { latestRelease, yallaLmsCode } from "@/lib/license/service";
 import { ACCOUNT_STATE_LABEL, appState } from "@/lib/license/status";
-import { cleanLimitDefs, comparePlans, hasFeature, isPlan, lifetimeNoteOf, lowestPlanWith, planFeaturesFor, planFitsSection, planName, planOffered, planPrice, plansInOrder, plansOfFamily, STUDIO_ONLY_FEATURES, type Plan, type PlanInfo } from "@/lib/plans";
+import { cleanLimitDefs, comparePlans, hasFeature, isPlan, lifetimeNoteOf, lowestPlanWith, planFamily, planFeaturesFor, planFitsSection, planName, planOffered, planPrice, plansInOrder, plansOfFamily, STUDIO_ONLY_FEATURES, type Plan, type PlanInfo } from "@/lib/plans";
+import { planFamilyFor } from "@/lib/regular-editor";
 import { isLifetimeEnd, isPeriodKey, nextCharge, paymentMonthsOf, periodOfMonths, periodUnit, type PeriodKey } from "@/lib/billing/periods";
 import { packOffers, renewablePacks } from "@/lib/media/packs";
 import { cardPlanOptions } from "@/lib/billing/card-plans";
@@ -71,7 +70,10 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const now = new Date();
   // 299.18 The plan pressed on the website before signing up, its period and its offer's code: chosen already, until the account has a plan or a link asks for another.
   const before = license || licenses.length || linkPlan || linkPeriod || linkCoupon ? null : await chosenPlan(store, client.id, now);
-  const beforeFits = before && planFitsSection(before.plan, app?.section) ? before : null;
+  // 103R A Studio project is on a Studio plan, a regular app on a regular one: each sees its own family's plans and features. 323 Before the
+  // first app, the plan waiting for it says which; without one, Studio's for an account that makes Studio projects only.
+  const family = !app && license ? planFamily(license.plan) : await planFamilyFor(store, { client, app, apps });
+  const beforeFits = before && planFitsSection(before.plan, family) ? before : null;
   const wanted = beforeFits?.plan ?? linkPlan;
   const wantedPeriod = beforeFits?.period ?? linkPeriod;
   const wantedCoupon = beforeFits?.coupon ?? linkCoupon;
@@ -101,8 +103,6 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
         return planUsage({ plan: currentPlan, hosted, appUsers: users, languages, storage, pages });
       })()
     : [];
-  // 103R A Studio project is on a Studio plan, a regular app on a regular one: each sees its own family's plans and features.
-  const family = app?.section === "studio" ? "studio" : "regular";
   const features = app ? planFeaturesFor(wordsOf(app).cardPayments).filter((f) => family === "studio" || !STUDIO_ONLY_FEATURES.includes(f.id)) : [];
   // 52 Paid into Yallapp's account with the gateway the team chose for plans (Kashier, in pounds); prices in the client's currency.
   // 291.3 The client chooses among the ways the team turned on: card (Stripe) and PayPal in dollars, or the local gateway; the first is the default.
@@ -316,14 +316,11 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
     };
   });
   const activation = license ? await store.getActivation(license.id) : null;
-  const release = latestRelease(await store.listReleases());
   // Apps on the hosted API or their own API have no plugin: no website activation or plugin download to show,
   // and (75) no license key: only an app on WordPress uses it.
   const plugin = usesPlugin(app);
   const key = license && plugin ? revealLicenseKey(license, encryptionKey()) : null;
-  // 237 Yalla LMS's code, when the plan or an add-on has it: the same license, by another name.
-  // 320 Not during the plan's free trial: it opens with the first payment.
-  const lmsCode = key && !held && currentPlan && hasFeature(currentPlan, "yalla_lms") ? yallaLmsCode(key) : null;
+  // 321 Yalla LMS's code (the same licence, by another name) is on its card in Plugins & themes.
   const active = state === "active";
   // 30 What the site runs, as its plugin reports it.
   const site = activation && app ? siteMatch(app, activation) : null;
@@ -511,15 +508,6 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
               {key}
             </code>
             <CopyButton value={key} label={t("license.copyKey")} copiedLabel={t("common.copied")} />
-          </div>
-        ) : null}
-        {lmsCode ? (
-          <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-(--sp-soft) px-4 py-3" data-yalla-lms-code="">
-            <span className="w-full text-[13px] font-semibold text-(--sp-muted)">{t("license.yallaLmsCode")}</span>
-            <code dir="ltr" className="min-w-0 flex-1 font-mono text-lg font-bold tracking-wider break-all" aria-label={t("license.yallaLmsCode")}>
-              {lmsCode}
-            </code>
-            <CopyButton value={lmsCode} label={t("license.copyYallaLmsCode")} copiedLabel={t("common.copied")} />
           </div>
         ) : null}
         <KitFacts columns>
@@ -719,9 +707,23 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
         </KitSection>
       ) : null}
 
-      {/* 133 Add-ons for the app, 71 the payments with their receipts, and the plugin: short rows. */}
-      {app && license ? (
+      {/* 133 Add-ons for the app, 321 where the plugin (and every plugin and theme) is downloaded, 71 the payments with their receipts: short rows. */}
+      {plugin || (app && license) ? (
         <KitSettings>
+          {plugin ? (
+            <KitSettingRow
+              titleId="h-plugin"
+              icon="download"
+              title={t("yalla.title")}
+              description={t("license.pluginMoved")}
+              action={
+                <Link href="/dashboard/yalla" className={kit.quiet}>
+                  {t("license.openPlugins")}
+                </Link>
+              }
+            />
+          ) : null}
+          {app && license ? (
           <KitSettingRow
             titleId="h-addons-link"
             icon="widgets"
@@ -733,6 +735,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
               </Link>
             }
           />
+          ) : null}
         </KitSettings>
       ) : null}
 
@@ -768,30 +771,6 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
         </KitSection>
       ) : null}
 
-      {plugin ? (
-        <KitSection titleId="h-plugin" title={t("license.plugin")} help={pagesText(t("license.pluginUpdates"), { install: ours("/docs/wordpress-plugin"), activate: ours("/docs/wordpress-license") })} helpLabel={t("studioPage.helpSection")}>
-          {release ? (
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-col gap-0.5">
-                <span className="text-[15px] font-bold">{t("license.pluginVersion", { version: release.version })}</span>
-                <span className="text-[13px] text-(--sp-muted)">{t("license.requires", { wp: release.requiresWp, php: release.requiresPhp, date: date(release.createdAt) })}</span>
-              </div>
-              {state === "active" ? (
-                // A file download from an API route, not a page.
-                // eslint-disable-next-line @next/next/no-html-link-for-pages
-                <a href="/api/dashboard/plugin" className={`${btn.primary} h-11`}>
-                  <Icon name="download" size={20} />
-                  {t("license.downloadPlugin")}
-                </a>
-              ) : (
-                <span className="text-sm text-(--sp-muted)">{t("license.needsActive")}</span>
-              )}
-            </div>
-          ) : (
-            <p className="m-0 text-[15px] text-(--sp-muted)">{t("license.pluginSoon")}</p>
-          )}
-        </KitSection>
-      ) : null}
     </KitPage>
   );
 }

@@ -85,6 +85,7 @@ export const AUDIT_ACTIONS = {
   "plan.unarchive": "Plan brought back",
   "plan.extras": "Plans' own limits or lifetime note changed",
   "plan.trial": "Free trial changed",
+  "plan.regular_editor": "Regular editor opened or closed to new customers",
   "addon.save": "Add-on saved",
   "addon.delete": "Add-on removed",
   "addon.top": "Top plans for add-ons changed",

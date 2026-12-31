@@ -10,10 +10,11 @@ import { getStore } from "@/lib/data";
 import { DEFAULT_HOSTED_SETTINGS } from "@/lib/data/types";
 import { demoKind } from "@/lib/demo/constants";
 import { DEMO_BRANDS } from "@/lib/demo/content";
-import { demoOfSlug, lookColour, pickerPath } from "@/lib/demo/picker";
+import { demoOfSlug, lookColour, pickerPath, productOf } from "@/lib/demo/picker";
 import { DEMO_NAME_MAX, firstStepsOf, makeFromDemo } from "@/lib/demo/start";
 import { isDemoItself, startTemplateOf, templateColour, templatePath } from "@/lib/demo/start-templates";
 import { appPlan } from "@/lib/entitlements";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
 import { appTypeOn, getSwitches } from "@/lib/switches";
 
 /**
@@ -43,6 +44,8 @@ export async function startFromDemoAction(formData: FormData): Promise<void> {
   const demo = demoOfSlug(String(formData.get("demo") ?? ""));
   if (!demo) redirect(pickerPath({ adding: context.apps.length > 0 }));
   const adding = context.apps.length > 0;
+  // 323 A demo of the App editor makes a regular app: not for an account that gets Yallapp Studio only.
+  if (productOf(demo) === "editor" && !(await mayUseRegularEditor(await getStore(), context.client, context.apps))) redirect(pickerPath({ adding }));
   // 130 A Studio demo's chosen look (223 any of its Signature looks), or 295 another of its templates; missing, the demo itself.
   const chosen = startTemplateOf(demo, { look: formData.get("look"), template: formData.get("template") });
   const step = chosen ? templatePath(chosen, { make: true, adding }) : pickerPath({ demo, make: true, adding });

@@ -162,8 +162,11 @@ export function activeEntry(current: SitePage | undefined, nav: readonly SiteNav
   return nav.find((entry) => entry.kind === "group" && entry.items.some((item) => item.id === current))?.id ?? null;
 }
 
-/** 55 The menu in a language: its labels from the catalog (nav), its links to that language's pages. */
-export function siteNavFor(lang: Lang, m: Messages["nav"]): SiteNavEntry[] {
+/**
+ * 55 The menu in a language: its labels from the catalog (nav), its links to that language's pages.
+ * 323 `regular`: whether the regular editor is offered (lib/studio-only.ts); else without "Regular or Studio?".
+ */
+export function siteNavFor(lang: Lang, m: Messages["nav"], regular = true): SiteNavEntry[] {
   const label: Record<string, [string, string?]> = {
     home: [m.home],
     product: [m.product],
@@ -215,7 +218,7 @@ export function siteNavFor(lang: Lang, m: Messages["nav"]): SiteNavEntry[] {
   });
   return SITE_NAV.map((entry) =>
     entry.kind === "group"
-      ? { ...entry, label: entry.id === "studio" ? m.studioShort : label[entry.id]![0], items: entry.items.map(link), ...(entry.badge ? { badge: m.newBadge } : {}) }
+      ? { ...entry, label: entry.id === "studio" ? m.studioShort : label[entry.id]![0], items: entry.items.filter((item) => regular || item.id !== "duo").map(link), ...(entry.badge ? { badge: m.newBadge } : {}) }
       : { kind: "link" as const, ...link(entry), ...(entry.badge ? { badge: m.newBadge } : {}) },
   );
 }

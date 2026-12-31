@@ -26,7 +26,7 @@ $yalla_a     = wp_parse_args(
 );
 $yalla_items = is_array( $yalla_a['items'] ) ? array_values( $yalla_a['items'] ) : null;
 // As the theme style, unless the tiles given are too few for the bento.
-$yalla_bento = 'bento' === $yalla_a['layout'] || ( '' === $yalla_a['layout'] && 'noir' === yalla_theme_style() && ( null === $yalla_items || count( $yalla_items ) > 2 ) );
+$yalla_bento = 'bento' === $yalla_a['layout'] || ( '' === $yalla_a['layout'] && 'noir' === yalla_theme_base_style() && ( null === $yalla_items || count( $yalla_items ) > 2 ) );
 $yalla_items = null === $yalla_items ? yalla_theme_why_items( $yalla_bento ) : $yalla_items;
 $yalla_img   = (int) $yalla_a['image'];
 $yalla_img   = $yalla_img ? $yalla_img : (int) get_theme_mod( 'yalla_why_image', 0 );

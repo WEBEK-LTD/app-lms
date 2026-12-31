@@ -83,7 +83,7 @@ function yalla_theme_copy( $key ) {
  * @return array<string,string>
  */
 function yalla_theme_copy_defaults() {
-	$noir = 'noir' === yalla_theme_style();
+	$noir = 'noir' === yalla_theme_base_style();
 	return array(
 		'hero_chip_tag'        => $noir ? '' : __( 'New', 'yalla' ),
 		'hero_chip'            => __( 'A new cohort is now enrolling', 'yalla' ),

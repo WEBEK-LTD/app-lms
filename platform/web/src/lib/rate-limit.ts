@@ -89,7 +89,7 @@ export const RATE_LIMITS = {
   // 251 The connect page's approvals, per signed-in person, and the claims of its grants, per IP.
   yallaConnectUser: { name: "yalla-connect:user", limit: 20, windowSeconds: 60 * 60 },
   yallaClaimIp: { name: "yalla-claim:ip", limit: 20, windowSeconds: 60 },
-  // 251 Download links from Dashboard › Downloads and codes, per signed-in person.
+  // 251 Download links from Dashboard › Plugins & themes, per signed-in person.
   yallaDownloadUser: { name: "yalla-download:user", limit: 60, windowSeconds: 60 * 60 },
   // 252 Contracts: email codes per version (each is an email to the signer) and per IP; codes tried and signatures sent per IP.
   contractCodeVersion: { name: "contract-code:version", limit: 5, windowSeconds: 60 * 60 },

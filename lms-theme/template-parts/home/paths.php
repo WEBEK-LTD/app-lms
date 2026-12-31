@@ -22,7 +22,7 @@ $yalla_a     = wp_parse_args(
 		'uid'     => '',
 	)
 );
-$yalla_cards = 'cards' === $yalla_a['layout'] || ( 'tabs' !== $yalla_a['layout'] && 'noir' === yalla_theme_style() );
+$yalla_cards = 'cards' === $yalla_a['layout'] || ( 'tabs' !== $yalla_a['layout'] && 'noir' === yalla_theme_base_style() );
 $yalla_ids   = yalla_theme_path_ids( $yalla_a['count'] ? (int) $yalla_a['count'] : ( $yalla_cards ? 3 : 4 ) );
 if ( ! $yalla_ids ) {
 	return;

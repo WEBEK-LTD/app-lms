@@ -27,6 +27,7 @@ import type {
 } from "./types";
 // 106.12 Studio Market discounts
 import type { CatalogOrderLine } from "./types";
+import { planFitsSection, type Plan } from "../plans";
 import { cancelledVendors } from "./vendor-parts";
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
 import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencyPerson, AgencySale, Client as AgencyClient } from "./types";
@@ -808,7 +809,7 @@ export class MemoryStore implements DataStore {
       } else {
         const { create } = change;
         if ([...this.licenses.values()].some((l) => (create.appId ? l.appId === create.appId : l.appId === null && l.clientId === create.clientId))) return false;
-        if (create.appId === null && this.appsOf(create.clientId).some((a) => a.section !== "studio")) return false;
+        if (create.appId === null && this.appsOf(create.clientId).some((a) => planFitsSection(create.plan, a.section))) return false;
         this.addLicense(create);
       }
       this.writePacks(change.packs ?? []);
@@ -905,20 +906,26 @@ export class MemoryStore implements DataStore {
 
   async createApp(app: App): Promise<void> {
     if (this.apps.has(app.id) || this.deletedApps.has(app.id)) throw new Error("Duplicate app ID");
-    // 103R.3 A Studio project is on Studio's own plans: only the first regular app takes what came before it.
-    const first = app.section !== "studio" && this.appsOf(app.clientId).every((a) => a.section === "studio");
+    // 103R.3 A Studio project is on Studio's own plans: the first regular app takes what came before it, 323 but a Studio plan is the first project's.
+    const first = this.appsOf(app.clientId).every((a) => (a.section === "studio") !== (app.section === "studio"));
     this.apps.set(app.id, clone(app));
     if (!first) return;
+    const its = (row: { clientId: string; appId: string | null; plan?: Plan | null }) =>
+      row.clientId === app.clientId && row.appId === null && (row.plan ? planFitsSection(row.plan, app.section) : app.section !== "studio");
     // The account's first app takes what was paid and given before it existed.
+    let waited = app.section !== "studio";
     for (const [id, license] of this.licenses) {
-      if (license.clientId === app.clientId && license.appId === null) this.licenses.set(id, { ...license, appId: app.id });
+      if (!its(license)) continue;
+      this.licenses.set(id, { ...license, appId: app.id });
+      waited = true;
     }
     for (const [id, payment] of this.planPayments) {
-      if (payment.clientId === app.clientId && payment.appId === null) this.planPayments.set(id, { ...payment, appId: app.id });
+      // 323 With no Studio plan waiting, what is paid and given was a deleted project's: it stays without one.
+      if (its(payment) && (waited || payment.status === "pending" || payment.undeliveredSince)) this.planPayments.set(id, { ...payment, appId: app.id });
     }
     // 291.12 And what renews it: shown on the app's page, stopped with it.
     for (const [id, s] of this.yallappSubscriptions) {
-      if (s.clientId === app.clientId && s.appId === null) this.yallappSubscriptions.set(id, { ...s, appId: app.id });
+      if (its(s)) this.yallappSubscriptions.set(id, { ...s, appId: app.id });
     }
   }
 

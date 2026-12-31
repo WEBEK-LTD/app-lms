@@ -17,6 +17,7 @@ import { appZone } from "@/lib/analytics/zone";
 import { failedApiCheck } from "@/lib/app/api-check-notice";
 import { appLabel, licensePageName, usesPlugin } from "@/lib/app/label";
 import { requireClient } from "@/lib/auth/session";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
 import {
   buildOnly,
   failureReason,
@@ -345,7 +346,7 @@ function SecondApp({
 }
 
 export default async function BuildsPage({ searchParams }: PageProps<"/dashboard/builds">) {
-  const { app, license, state } = await requireClient("settings");
+  const { app, apps, client, license, state } = await requireClient("settings");
   if (!app) redirect("/dashboard/app-type");
   const { started, download, queued, back, pages, asked } = await searchParams;
   const text = await dashboardText();
@@ -358,6 +359,8 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
     return href ? [{ href, label }] : [];
   });
   const store = await getStore();
+  // 323 An account that makes Studio projects only: no other editor or plan is named.
+  const studioOnly = !(await mayUseRegularEditor(store, client, apps));
   const plans = plansIn(text.lang, await getPlans(store));
   const builds = await store.listBuildsByApp(app.id, 50);
   const current = builds[0] ?? null;
@@ -697,7 +700,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
         <KitCallout tone="success" icon="check_circle" role="status">
           {t("builds.buildQueued", { number: queued })}
           {/* 89.3 Gone back to an earlier build. */}
-          {typeof back === "string" && /^\d+$/.test(back) ? ` ${t(pages ? "builds.wentBackPages" : "builds.wentBack", { number: back })}` : ""}
+          {typeof back === "string" && /^\d+$/.test(back) ? ` ${t(!pages ? "builds.wentBack" : studioOnly ? "builds.wentBackPagesStudio" : "builds.wentBackPages", { number: back })}` : ""}
         </KitCallout>
       ) : null}
 

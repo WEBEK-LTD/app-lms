@@ -13,12 +13,17 @@ if ( function_exists( 'yalla_ac_active' ) && yalla_ac_active() && is_readable( Y
 	require YALLA_AC_DIR . '/header.php';
 	return;
 }
+// So does Fluent.
+if ( function_exists( 'yalla_fl_active' ) && yalla_fl_active() ) {
+	require YALLA_FL_DIR . '/header.php';
+	return;
+}
 
 $yalla_args  = isset( $args ) && is_array( $args ) ? $args : array();
 $yalla_head  = isset( $yalla_args['head'] ) ? sanitize_key( $yalla_args['head'] ) : '';
 $yalla_media = isset( $yalla_args['media'] ) ? (int) $yalla_args['media'] : 0;
 $yalla_class = 'yl-top' . ( $yalla_head ? ' yl-top--' . $yalla_head : ' yl-top--bare' ) . ( $yalla_media ? ' has-media' : '' );
-$yalla_noir  = 'noir' === yalla_theme_style();
+$yalla_noir  = 'noir' === yalla_theme_base_style();
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>

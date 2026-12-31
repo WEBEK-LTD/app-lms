@@ -36,7 +36,7 @@ describe("email templates", () => {
       text:
         "Hello Ada,\n\nYour Yallapp account is active.\n\nApp: Ada Academy\nPlan: Pro\nActive until: 1 Jan 2027\nLicense key: YALL-1\n\n" +
         "Next steps:\n1. Install the Yallapp plugin on your WordPress site and paste your license key.\n" +
-        "2. Set up your app in your dashboard: https://x.test/dashboard\n\nYou can always find your license key on the License & plugin page." +
+        "2. Set up your app in your dashboard: https://x.test/dashboard\n\nYou can always find your license key on the License & plan page." +
         SIGNATURE,
     });
     expect(renderTemplate(t("plan_renewed"), { name: "Ada", app_name: "Ada Academy", plan: "Pro", active_until: "1 Jan 2027", dashboard_url: "https://x.test/dashboard", ...WHATSAPP })).toMatchObject({

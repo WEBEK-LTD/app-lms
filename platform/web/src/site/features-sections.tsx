@@ -11,7 +11,8 @@ import { comparisonFor, featureGroupsFor, integrationGroupsFor, requirementsFor,
 import { BLOCK_TYPES } from "@/lib/pages/types";
 import { APP_STORES } from "@/lib/stores";
 import { FEATURE_GROUP_WIDGETS, INTEGRATION_GROUP_WIDGETS } from "@/lib/site-editor/marketing";
-import { formatList, formatMessage, messagesFor, type Lang } from "@/i18n";
+import { siteTexts } from "@/lib/studio-only";
+import { formatList, formatMessage, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { optionalText, PageTitleBand, titleWords, type PageSection, type PageSectionProps } from "./marketing-frame";
 
@@ -34,8 +35,17 @@ const COUNTS = { blocks: BLOCK_TYPES.length, languages: LOCALES.length };
 /** A group with its fonts counted too: a large list, and every page reaches this file, so only a group's own section loads it. */
 async function countedGroup(lang: Lang, id: string): Promise<FeatureGroup | undefined> {
   const { ARABIC_FONT_COUNT, FREE_FONT_COUNT } = await import("@/lib/fonts/catalog");
-  return featureGroupsFor(lang, { ...COUNTS, fonts: FREE_FONT_COUNT, arabicFonts: ARABIC_FONT_COUNT }).find((g) => g.id === id);
+  const { open, say } = await siteTexts(lang);
+  const group = featureGroupsFor(lang, { ...COUNTS, fonts: FREE_FONT_COUNT, arabicFonts: ARABIC_FONT_COUNT }).find((g) => g.id === id);
+  return group && !open ? { ...say(group), screens: STUDIO_SCREENS[id] ?? group.screens } : group;
 }
+
+/** 323 The screens of the groups that show the regular apps' own looks and page editor, as Studio has them: for while the regular editor isn't offered. */
+const STUDIO_SCREENS: Record<string, FeatureGroup["screens"]> = {
+  brand: ["clothes-sig-c-home", "furniture-sig-c-home", "premium-home"],
+  pages: ["studio-editor"],
+  builds: ["studio-project"],
+};
 
 export function FeaturesTitle({ lang, w, v }: PageSectionProps) {
   const alt = screenAltFor(lang);
@@ -43,9 +53,10 @@ export function FeaturesTitle({ lang, w, v }: PageSectionProps) {
 }
 
 /** The feature groups at a glance, each a link to its section. */
-export function FeaturesNav({ lang }: PageSectionProps) {
-  const m = messagesFor(lang).features;
-  const groups = featureGroupsFor(lang, COUNTS);
+export async function FeaturesNav({ lang }: PageSectionProps) {
+  const { m: all, say } = await siteTexts(lang);
+  const m = all.features;
+  const groups = say(featureGroupsFor(lang, COUNTS));
   return (
     <section aria-label={m.atGlance} className="bg-white">
       <div className="mx-auto max-w-[1160px] px-4 pt-12 sm:px-6">
@@ -137,9 +148,9 @@ export function HowTitle({ w, v }: PageSectionProps) {
 }
 
 /** The steps, one by one (the site's list), and 103R the note on Studio projects. */
-export function HowSteps({ lang, w }: PageSectionProps) {
-  const m = messagesFor(lang);
-  const steps = stepsFor(lang);
+export async function HowSteps({ lang, w }: PageSectionProps) {
+  const { m, say } = await siteTexts(lang);
+  const steps = say(stepsFor(lang));
   return (
     <Section>
       <ol className="m-0 flex list-none flex-col gap-5 p-0">
@@ -169,12 +180,13 @@ export function HowSteps({ lang, w }: PageSectionProps) {
   );
 }
 
-export function HowDashboard(props: PageSectionProps) {
+export async function HowDashboard(props: PageSectionProps) {
   const { lang, w } = props;
+  const screen = (await siteTexts(lang)).open ? "dashboard-setup" : "studio-project";
   return (
     <Section tinted>
       <SectionTitle title={w("title")} text={optionalText(props, "text")} />
-      <BrowserFrame screen="dashboard-setup" lang={lang} path={DASHBOARD_PATHS["dashboard-setup"]} alt={screenAltFor(lang)["dashboard-setup"]} />
+      <BrowserFrame screen={screen} lang={lang} path={DASHBOARD_PATHS[screen]} alt={screenAltFor(lang)[screen]} />
       <MoreLink href={localePath(lang, "/docs/setup-steps")}>{w("link")}</MoreLink>
     </Section>
   );
@@ -206,10 +218,11 @@ export function IntegrationsTitle({ w, v }: PageSectionProps) {
 
 /** An integration group's section (lib/marketing.ts INTEGRATION_GROUPS): its title and text from the editor, its integrations from the list. */
 function integrationGroup(id: string, index: number): PageSection {
-  function IntegrationGroupSection(props: PageSectionProps) {
+  async function IntegrationGroupSection(props: PageSectionProps) {
     const { lang, w } = props;
-    const t = messagesFor(lang).integrations;
-    const group = integrationGroupsFor(lang).find((g) => g.id === id);
+    const { m, say } = await siteTexts(lang);
+    const t = m.integrations;
+    const group = say(integrationGroupsFor(lang)).find((g) => g.id === id);
     if (!group) return null;
     return (
       <Section id={group.id} tinted={index % 2 === 1}>
@@ -291,9 +304,8 @@ export const FEATURES_SECTION_COMPONENTS: Record<string, PageSection> = {
 
 /** The Features page's built-in texts in a language, by widget and field: Admin › Website content's (with its translations) and the site's own words. */
 export async function featuresWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
-  const text = await getSiteContent("features", lang);
-  const m = messagesFor(lang);
-  const groups = featureGroupsFor(lang, COUNTS);
+  const [text, { m, say }] = await Promise.all([getSiteContent("features", lang), siteTexts(lang)]);
+  const groups = say(featureGroupsFor(lang, COUNTS));
   return {
     featuresTitle: titleWords(text),
     featuresWorksWith: { eyebrow: m.worksWith.eyebrow, title: m.worksWith.title },
@@ -308,8 +320,7 @@ export async function featuresWords(lang: Lang): Promise<Record<string, Record<s
 }
 
 export async function howWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
-  const text = await getSiteContent("how-it-works", lang);
-  const m = messagesFor(lang);
+  const [text, { m }] = await Promise.all([getSiteContent("how-it-works", lang), siteTexts(lang)]);
   return {
     howTitle: titleWords(text),
     howSteps: { studioTitle: m.studio.howTitle, studioText: m.studio.howText, studioLink: m.studio.homeLink },
@@ -319,10 +330,9 @@ export async function howWords(lang: Lang): Promise<Record<string, Record<string
 }
 
 export async function integrationsWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
-  const text = await getSiteContent("integrations", lang);
-  const m = messagesFor(lang);
+  const [text, { m, say }] = await Promise.all([getSiteContent("integrations", lang), siteTexts(lang)]);
   const t = m.integrations;
-  const groups = integrationGroupsFor(lang);
+  const groups = say(integrationGroupsFor(lang));
   return {
     integrationsTitle: titleWords(text),
     ...Object.fromEntries(

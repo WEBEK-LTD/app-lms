@@ -279,6 +279,18 @@ describe("293.8 what the team saved is never lost", () => {
     expect(answer.errors ?? {}).toEqual({});
     expect((await plan("studio_1")).highlights).toEqual(["Up to 20 pages per project", "Our own words", "Up to 2,000 app users"]);
   });
+
+  it("323.7 Studio App Real Estate is saved under the name it came with; a slot still called \"Studio plan 2\" isn't offered", async () => {
+    const realty = await plan("studio_9");
+    const offered = { offered: "on", pricing: "price", studioPages: "" };
+    const answer = await saveStudioPlanAction(initialFormState, form({ ...texts(realty), ...limits(realty, realty.features), ...offered, usdPrice: "3500", egpPrice: "175000" }));
+    expect(answer.errors ?? {}).toEqual({});
+    expect(await plan("studio_9")).toMatchObject({ name: "Studio App Real Estate", offered: true, usdCents: 3500_00 });
+    const slot = await plan("studio_2");
+    const refused = await saveStudioPlanAction(initialFormState, form({ ...texts(slot), ...limits(slot, slot.features), ...offered, tagline: "Ours", usdPrice: "100", egpPrice: "5000" }));
+    expect(refused.errors?.name).toBe("Give the plan its own name before offering it.");
+    expect(await saved("studio_2")).toBeUndefined();
+  });
 });
 
 describe("293.8 a feature the team switched off", () => {

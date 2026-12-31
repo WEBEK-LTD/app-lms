@@ -92,7 +92,7 @@ export interface YallaCodeSite {
 /** 251 Binding a site for a product: bound now, already there, or no room (no new site, or no room for the product). */
 export type YallaSiteBind = "bound" | "already" | "no_site_room" | "no_product_room";
 
-/** 251 A download from Dashboard › Downloads and codes, kept for the team. */
+/** 251 A download from Dashboard › Plugins & themes, kept for the team. */
 export interface YallaDownload {
   id: string;
   clientId: string;

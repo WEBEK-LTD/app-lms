@@ -4,6 +4,7 @@ import type { Lang } from "@/i18n/config";
 import { getStore } from "../data";
 import { sitePaypal, withPaypal } from "../site-payments";
 import { saysPaying, siteTrial, withTrial } from "../site-trial";
+import { siteRegularOpen, studioOnlyContent } from "../studio-only";
 import { contentPage, contentWith } from "./site";
 import { contentInLang, langContentKey } from "./site-lang";
 
@@ -26,6 +27,8 @@ function asPaid(key: string, lang: Lang, fields: Record<string, string>, { paypa
  * 55 In Arabic and Turkish: the team's edit in that language, the built-in
  * translation, then the English text (lib/content/site-lang.ts).
  * 320 Where a page explains how plans are paid, as they are today (`asPaid`).
+ * 323 While the regular editor is closed to new customers, without it
+ * (lib/studio-only.ts): the passages the team hasn't rewritten.
  */
 export const getSiteContent = cache(async (key: string, lang: Lang = "en"): Promise<Record<string, string>> => {
   const page = contentPage(key);
@@ -39,7 +42,8 @@ export const getSiteContent = cache(async (key: string, lang: Lang = "en"): Prom
   } catch {
     english = { ...page.defaults };
   }
-  const text = lang === "en" ? english : contentInLang(page, lang, english, saved);
+  const written = lang === "en" ? english : contentInLang(page, lang, english, saved);
+  const text = (await siteRegularOpen()) ? written : studioOnlyContent(key, lang, written);
   return saysPaying(key) ? asPaid(key, lang, text, await paying()) : text;
 });
 
@@ -69,6 +73,7 @@ export async function getSiteContents(keys: readonly string[], lang: Lang = "en"
     saved = null;
   }
   const today = keys.some(saysPaying) ? await paying() : null;
+  const regular = await siteRegularOpen();
   const texts = pages.map((page, i) => {
     // The database can't be read (as while the pages are built): the defaults, in the page's language as getSiteContent gives them.
     if (!saved) return lang === "en" ? { ...page.defaults } : contentInLang(page, lang, { ...page.defaults }, null);
@@ -76,5 +81,9 @@ export async function getSiteContents(keys: readonly string[], lang: Lang = "en"
     const english = contentWith(page, saved.get(key));
     return lang === "en" ? english : contentInLang(page, lang, english, saved.get(langContentKey(key, lang)) ?? null);
   });
-  return texts.map((text, i) => (today && saysPaying(keys[i]!) ? asPaid(keys[i]!, lang, text, today) : text));
+  return texts.map((written, i) => {
+    const key = keys[i]!;
+    const text = regular ? written : studioOnlyContent(key, lang, written);
+    return today && saysPaying(key) ? asPaid(key, lang, text, today) : text;
+  });
 }

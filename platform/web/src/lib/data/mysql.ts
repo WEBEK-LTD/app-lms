@@ -37,7 +37,7 @@ import type { YallappSubscription } from "./types";
 import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupPlace, StoreGroupStatus } from "./types";
 import { cancelledVendors } from "./vendor-parts";
 import { createHash } from "node:crypto";
-import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, notInArray, or, sql, type SQL } from "drizzle-orm";
 import type { PeriodMonths } from "../billing/periods";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
 import { alias, getTableConfig, MySqlTable as MySqlTableClass, type AnyMySqlColumn, type MySqlTable } from "drizzle-orm/mysql-core";
@@ -51,6 +51,7 @@ import { clientAccountState, longestLicense } from "../license/status";
 import type { BuildConfig } from "../build-config/types";
 import * as realtySchema from "../db/realty-schema";
 import * as schema from "../db/schema";
+import { planFamily, STUDIO_PLANS } from "../plans";
 import type { AnalyticsDailyRecord, AnalyticsDailyRow, AnalyticsEventRow, AnalyticsMetric } from "../analytics/types";
 import { keptPaymentFact, paymentFact, type AppFact, type BuildFact, type ClientFact, type CommissionFact, type CrashRuns, type MailHour, type MailTotals, type NoticeMailHour, type PaymentFact, type ProductDayCounts, type PublishingFact, type UsageByApp, type UsageByDay, type UsageByKey, type UsageQuery } from "./business-types";
 import { websiteOf } from "../app/website";
@@ -1093,7 +1094,11 @@ export class MysqlStore implements DataStore {
         const a = schema.apps;
         await tx.select({ id: schema.clients.id }).from(schema.clients).where(eq(schema.clients.id, create.clientId)).for("update");
         const [had] = await tx.select({ id: t.id }).from(t).where(and(eq(t.clientId, create.clientId), isNull(t.appId))).limit(1);
-        const [app] = await tx.select({ id: a.id }).from(a).where(and(eq(a.clientId, create.clientId), ne(a.section, "studio"), liveApp())).limit(1);
+        const [app] = await tx
+          .select({ id: a.id })
+          .from(a)
+          .where(and(eq(a.clientId, create.clientId), planFamily(create.plan) === "studio" ? eq(a.section, "studio") : ne(a.section, "studio"), liveApp()))
+          .limit(1);
         if (had || app) return false;
       }
       await tx.insert(t).values(create);
@@ -1196,25 +1201,38 @@ export class MysqlStore implements DataStore {
       db.transaction(async (tx) => {
         // Locks the account's row, so two apps created at once can't both be "the first".
         await tx.select({ id: schema.clients.id }).from(schema.clients).where(eq(schema.clients.id, app.clientId)).for("update");
-        // 103R.3 A Studio project is on Studio's own plans: only the first regular app takes what came before it.
+        // 103R.3 A Studio project is on Studio's own plans: the first regular app takes what came before it, 323 but a Studio plan is the first project's.
         // 291.12 An app being deleted (its row waits 7 days) isn't there any more: what is paid after it is for the next one.
-        const [existing] = await tx.select({ n: count() }).from(schema.apps).where(and(eq(schema.apps.clientId, app.clientId), ne(schema.apps.section, "studio"), liveApp()));
+        const studio = app.section === "studio";
+        const [existing] = await tx
+          .select({ n: count() })
+          .from(schema.apps)
+          .where(and(eq(schema.apps.clientId, app.clientId), studio ? eq(schema.apps.section, "studio") : ne(schema.apps.section, "studio"), liveApp()));
         await tx.insert(schema.apps).values(app);
-        if (app.section === "studio" || Number(existing?.n ?? 0) > 0) return;
+        if (Number(existing?.n ?? 0) > 0) return;
         // The account's first app takes what was paid and given before it existed.
-        await tx
+        const [taken] = await tx
           .update(schema.licenses)
           .set({ appId: app.id })
-          .where(and(eq(schema.licenses.clientId, app.clientId), isNull(schema.licenses.appId)));
+          .where(and(eq(schema.licenses.clientId, app.clientId), isNull(schema.licenses.appId), onItsPlans(schema.licenses.plan, app.section)));
+        const p = schema.planPayments;
         await tx
-          .update(schema.planPayments)
+          .update(p)
           .set({ appId: app.id })
-          .where(and(eq(schema.planPayments.clientId, app.clientId), isNull(schema.planPayments.appId)));
+          .where(
+            and(
+              eq(p.clientId, app.clientId),
+              isNull(p.appId),
+              onItsPlans(p.plan, app.section),
+              // 323 With no Studio plan waiting, what is paid and given was a deleted project's: it stays without one.
+              studio && taken.affectedRows === 0 ? or(eq(p.status, "pending"), isNotNull(p.undeliveredSince)) : undefined,
+            ),
+          );
         // 291.12 And what renews it: shown on the app's page, stopped with it.
         await tx
           .update(schema.yallappSubscriptions)
           .set({ appId: app.id })
-          .where(and(eq(schema.yallappSubscriptions.clientId, app.clientId), isNull(schema.yallappSubscriptions.appId)));
+          .where(and(eq(schema.yallappSubscriptions.clientId, app.clientId), isNull(schema.yallappSubscriptions.appId), onItsPlans(schema.yallappSubscriptions.plan, app.section)));
       }),
     );
   }
@@ -15064,6 +15082,12 @@ function callSlot(call: Pick<AccountManagerCall, "managerId" | "date" | "time" |
 function managerCallOf({ slot: _slot, ...row }: typeof schema.accountManagerCalls.$inferSelect): AccountManagerCall {
   void _slot;
   return row;
+}
+
+/** 323 Rows of the plans an app of this section is on; what isn't a plan's (its `plan` is null) goes with the regular ones. */
+function onItsPlans(plan: AnyMySqlColumn, section: App["section"]): SQL | undefined {
+  const studio = [...STUDIO_PLANS];
+  return section === "studio" ? inArray(plan, studio) : or(isNull(plan), notInArray(plan, studio));
 }
 
 /** 73 Apps that aren't deleted. */

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { numberWordFor, stepsFor } from "@/lib/marketing-lang";
 import { publishedSitePage } from "@/lib/site-editor/published";
-import { formatMessage, messagesFor, type Lang } from "@/i18n";
+import { siteTexts } from "@/lib/studio-only";
+import { formatMessage, type Lang } from "@/i18n";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 import { SiteSections } from "./editor/render";
 import { MarketingFrame } from "./marketing-frame";
@@ -17,7 +18,7 @@ import { BuiltInSections } from "./page-sections";
  */
 
 export async function featuresMetadata(lang: Lang): Promise<Metadata> {
-  const m = messagesFor(lang).meta;
+  const m = (await siteTexts(lang)).m.meta;
   return seoPageMetadata(lang, { title: m.featuresTitle, description: m.featuresDescription, path: "/features", image: "/features/opengraph-image" });
 }
 
@@ -27,7 +28,7 @@ export async function FeaturesPage({ lang }: { lang: Lang }) {
 }
 
 export async function integrationsMetadata(lang: Lang): Promise<Metadata> {
-  const m = messagesFor(lang).meta;
+  const m = (await siteTexts(lang)).m.meta;
   return seoPageMetadata(lang, { title: m.integrationsTitle, description: m.integrationsDescription, path: "/integrations" });
 }
 
@@ -37,7 +38,7 @@ export async function IntegrationsPage({ lang }: { lang: Lang }) {
 }
 
 export async function howMetadata(lang: Lang): Promise<Metadata> {
-  const m = messagesFor(lang).meta;
+  const m = (await siteTexts(lang)).m.meta;
   return seoPageMetadata(lang, { title: m.howTitle, description: formatMessage(lang, m.howDescription, { count: numberWordFor(lang, stepsFor(lang).length) }), path: "/how-it-works" });
 }
 

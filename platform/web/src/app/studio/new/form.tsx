@@ -34,7 +34,7 @@ export interface ShopSectionChoice {
 }
 
 /** 103R.3 The new project's three steps, with its summary beside them. */
-export function NewProjectForm({ studioKinds, kinds, error, samples, shopSections = [] }: { studioKinds: StudioKind[]; kinds: KindChoice[]; error: string | null; /** The samples the templates' lists show (lib/studio/sample-entries.ts). */ samples?: Pickable["samples"]; /** 208 Studio's shop types by section. */ shopSections?: ShopSectionChoice[] }) {
+export function NewProjectForm({ studioKinds, heading, kinds, error, samples, shopSections = [] }: { studioKinds: StudioKind[]; /** What their list is called. */ heading: string; kinds: KindChoice[]; error: string | null; /** The samples the templates' lists show (lib/studio/sample-entries.ts). */ samples?: Pickable["samples"]; /** 208 Studio's shop types by section. */ shopSections?: ShopSectionChoice[] }) {
   const t = useDashT();
   const lang = useDashLang();
   const all = [...studioKinds.filter((k) => !k.soon), ...shopSections.flatMap((s) => s.types.filter((k) => !k.soon)), ...kinds];
@@ -203,7 +203,7 @@ export function NewProjectForm({ studioKinds, kinds, error, samples, shopSection
             </h1>
             <div className="flex items-center gap-2 text-[13px] font-bold" style={{ color: "var(--color-accent)" }}>
               <Glyph name="auto_awesome" size={18} />
-              {t("studio.studioOnly")}
+              {heading}
             </div>
             <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))" }}>
               {studioKinds.map((k) => studioCard(k, "studio"))}

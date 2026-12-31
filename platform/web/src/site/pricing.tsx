@@ -3,7 +3,8 @@ import "./pricing.css";
 import { JsonLdScript } from "@/components/json-ld";
 import { siteUrl, softwareLd } from "@/lib/seo";
 import { publishedSitePage } from "@/lib/site-editor/published";
-import { messagesFor, type Lang } from "@/i18n";
+import type { Lang } from "@/i18n";
+import { siteTexts } from "@/lib/studio-only";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 import { SiteSections } from "./editor/render";
 import { MarketingFrame } from "./marketing-frame";
@@ -12,7 +13,7 @@ import { OpenOnHash } from "./pricing-open";
 import { pricingData } from "./pricing-sections";
 
 export async function pricingMetadata(lang: Lang): Promise<Metadata> {
-  const m = messagesFor(lang).meta;
+  const m = (await siteTexts(lang)).m.meta;
   return seoPageMetadata(lang, { title: m.pricingTitle, description: m.pricingDescription, path: "/pricing", image: "/pricing/opengraph-image" });
 }
 
@@ -36,14 +37,15 @@ export async function pricingMetadata(lang: Lang): Promise<Metadata> {
  * published document's, on the page's ivory; until then (or while the
  * database can't be read), the page as it is in code. Its title,
  * description and structured data (the plans' offers) stay the SEO
- * system's.
+ * system's. 323 While the regular editor is closed to new customers it is
+ * Yallapp Studio's page alone, its offers too (lib/studio-only.ts).
  */
 export async function PricingPage({ lang, period: asked = null }: { lang: Lang; period?: string | null }) {
-  const [{ plans, view }, doc] = await Promise.all([pricingData(lang, asked), publishedSitePage("pricing")]);
+  const [{ open, plans, studioPlans, view }, doc] = await Promise.all([pricingData(lang, asked), publishedSitePage("pricing")]);
   const params = asked ? { period: asked } : undefined;
   const head = (
     <>
-      <JsonLdScript data={softwareLd(siteUrl(), plans, view, lang === "en" ? undefined : lang)} />
+      <JsonLdScript data={softwareLd(siteUrl(), open ? plans : studioPlans, view, lang === "en" ? undefined : lang)} />
       <OpenOnHash ids={["compare"]} />
     </>
   );

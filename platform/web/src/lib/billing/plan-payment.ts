@@ -8,7 +8,7 @@ import { noteMilestones } from "../milestones/record";
 import { PaymentError } from "../payments/errors";
 import { confirmCheckout, needsBillingAddress, PROVIDER_NAME, providerTakes, startCheckout, type PaymentAccount, type ProviderUrls } from "../payments/provider";
 import { getStripeSubscription, type StripeSubscription } from "../payments/stripe-subscriptions";
-import { mainPeriodOf, planPriceOf, type Plan, type PlanInfo } from "../plans";
+import { mainPeriodOf, planFitsSection, planPriceOf, type Plan, type PlanInfo } from "../plans";
 import { paymentMonthsOf, periodLabel, type PeriodKey } from "./periods";
 import { applyPaidAddon } from "../addons/payment";
 import type { AppAddon } from "../addons/types";
@@ -23,6 +23,7 @@ import { recordedPayment, takeUpDelivery } from "./delivery";
 import { afterPlanPaid, couponRenewal, readNewSubscription, recordSubscription, renewsBy, secondTrial, stopReplacedAddonRenewals, stopReplacedPlanRenewals } from "./subscriptions";
 import { planTrial } from "./trial";
 import { paypalPlanFor } from "./paypal-plans";
+import { requirePlanOpen } from "../regular-editor";
 import type { Agency } from "../data/types";
 
 /**
@@ -119,6 +120,8 @@ export async function startPlanPayment(
   const period = deps.period ?? mainPeriodOf(plan);
   if (!planPriceOf(plan, period)) throw new Error("This plan has no card price for this period");
   if (coupon && offer.charged.cents !== coupon.amountCents) throw new Error("The offer isn't the coupon's price");
+  // 323 No regular plan is sold to an account that gets Yallapp Studio only.
+  await requirePlanOpen(deps.store, client, [], plan.id);
   const packs = deps.storagePacks?.lines ?? [];
   // 51 The packs' charges (and shown prices) add to the plan's.
   const total = deps.storagePacks ? sumOffers([{ ...offer, line: null }, deps.storagePacks.offer]) : offer;
@@ -409,7 +412,7 @@ export interface DeliveryDeps {
  * the payment's row), or for the only one the account has; null while there
  * is none (the license waits for it).
  */
-async function appOfPayment(store: DataStore, payment: Pick<PlanPayment, "clientId" | "appId" | "tokenHash">): Promise<App | null> {
+async function appOfPayment(store: DataStore, payment: Pick<PlanPayment, "clientId" | "appId" | "tokenHash" | "plan">): Promise<App | null> {
   const apps = await store.listAppsByClient(payment.clientId);
   const appId = payment.appId ?? (await store.getPlanPaymentByToken(payment.tokenHash))?.appId ?? null;
   if (appId) {
@@ -417,10 +420,10 @@ async function appOfPayment(store: DataStore, payment: Pick<PlanPayment, "client
     if (!app) throw new Error("The app this payment pays isn't in the account any more");
     return app;
   }
-  // 103R.3 A Studio project is on Studio's own plans, paid for one by one.
-  const regular = apps.filter((a) => a.section !== "studio");
-  if (regular.length > 1) throw new Error("The account has several apps: our team chooses which one this payment pays");
-  return regular[0] ?? null;
+  // 103R.3 A Studio project is on Studio's own plans: a regular plan is for the regular app, 323 a Studio one paid before the first project for that project.
+  const fits = apps.filter((a) => planFitsSection(payment.plan ?? "starter", a.section));
+  if (fits.length > 1) throw new Error("The account has several apps: our team chooses which one this payment pays");
+  return fits[0] ?? null;
 }
 
 /** How a plan was paid, as our team reads it in the client's payment notes. */
@@ -563,6 +566,8 @@ export async function activateWithFreeCoupon(
 ): Promise<Extract<PlanPaymentOutcome, { kind: "paid" }> | null> {
   const { store, client, plan, coupon, now, charged } = deps;
   if (coupon.amountCents !== 0) throw new Error("This coupon doesn't take the whole price");
+  // 323 Nor given for free with a coupon.
+  await requirePlanOpen(store, client, [], plan.id);
   const payment: PlanPayment = {
     ...recordedPayment(client.id, deps.app?.id ?? null, now),
     plan: plan.id,

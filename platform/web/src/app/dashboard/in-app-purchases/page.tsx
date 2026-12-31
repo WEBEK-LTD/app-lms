@@ -18,6 +18,7 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { appPlan, effectivePlans } from "@/lib/entitlements";
 import { plansIn } from "@/lib/marketing-lang";
 import { hasFeature, lowestPlanWith } from "@/lib/plans";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
 import { isStudioProject } from "@/lib/studio/section";
 import { LISTED_SOURCES, needsYallappSignIn, planHasStoreBilling, storeBillingSource } from "@/lib/store-billing/access";
 import { billingBaseUrl } from "@/lib/store-billing/config";
@@ -68,15 +69,17 @@ export default async function InAppPurchasesPage() {
     const plans = plansIn(lang, await effectivePlans(store));
     // 132.59 A Studio project is offered Studio's plans, never the regular ones.
     const to = lowestPlanWith(plans, (p) => hasFeature(p, "store_billing"), plan?.id ?? null, isStudioProject(app) ? "studio" : undefined);
+    // 323 No regular plan is named to an account that makes Studio projects only.
+    const upgradeText = t((await mayUseRegularEditor(store, context.client, context.apps)) ? "inapp.upgrade" : "inapp.upgradeStudio");
     return (
       <div className="flex flex-col gap-6">
         {header}
         {to ? (
           <UpgradeHint title={t("inapp.title")} to={{ id: to.id, name: to.name }} cta={t("overview.upgradeTo", { plan: to.name })}>
-            {t("inapp.upgrade")}
+            {upgradeText}
           </UpgradeHint>
         ) : (
-          <Notice icon="info">{t("inapp.upgrade")}</Notice>
+          <Notice icon="info">{upgradeText}</Notice>
         )}
       </div>
     );

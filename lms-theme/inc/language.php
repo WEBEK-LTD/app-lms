@@ -426,7 +426,12 @@ function yalla_theme_translatable_mods() {
 	for ( $i = 1; $i <= 4; $i++ ) {
 		$out[ 'yalla_stat' . $i . '_label' ] = false;
 	}
-	return $out;
+	/**
+	 * Customizer texts for translation plugins.
+	 *
+	 * @param array<string,bool> $out Theme mod => several lines.
+	 */
+	return (array) apply_filters( 'yalla_theme_translatable_mods', $out );
 }
 
 /**

@@ -18,7 +18,7 @@ $yalla_st   = yalla_theme_course_state( $yalla_cid );
 $yalla_s    = $yalla_st['s'];
 $yalla_row  = $yalla_st['row'];
 $yalla_f    = $yalla_st['feature'];
-$yalla_noir = 'noir' === yalla_theme_style();
+$yalla_noir = 'noir' === yalla_theme_base_style();
 ?>
 <aside class="yl-buy yl-card" id="enrol" aria-label="<?php esc_attr_e( 'Enrolment', 'yalla' ); ?>">
 	<div class="yl-buy-pv">

@@ -6559,7 +6559,7 @@ Found on 30 December while Yallapp Business got the dashboard's pages (315), eac
 | [x] | 317.14 The site's hosting kept one answer for every query: the live activity's cards reached English and Turkish visitors in Arabic (whoever came first chose the language for a minute), and the dashboard's font search gave one search's fonts for every search, for an hour (both seen on the live site, 30 December). Such an address now names the parts of its query (`varyByQuery`), the store badge too; the Academy certificate's PDF is kept by the browser only | `public-answers.test.ts` |
 | [x] | 317.15 The car showroom's photo (`porsche-rain.jpg`) no longer shows a real car's number: the plate is empty, the rest of the photo is as it was | looked at |
 | [x] | 317.16 The deploy's migration opens its connection up to eight times: two deploys of 30 December stopped on Netlify after 85 and 87 seconds, about when the migration connects, while the same commit migrates and builds on GitHub and here. That guess was wrong: the deploy with it (#707, 31 December) stopped after 82 seconds, sooner than one failed round of connects takes. It stays, since the site's own first connects are known to hang now and then (284) | `phase317-migrate-connect.test.ts` |
-| [ ] | 317.17 A migration whose table another connection holds waits 6 seconds, lets the site's own reads through and tries again, up to eight times; after the third, the site's own connections asleep for 2 minutes or more are closed (a server function stopped in the middle of a transaction leaves its connection behind, holding what it held). A production deploy notes where its migration ended (`/robots.txt?migration=done|failed&at=…&code=…&closed=…`, in Netlify's request log), since a failed build's own log can only be read in Netlify's dashboard. Known: a build of the same code without the migration passes on Netlify, so the migration stopped the three deploys; not known yet: why. They have one migration, `0221_contract_choice` | `phase317-migrate-run.test.ts`, and the migration on MariaDB with its table held for 14 seconds, then for good; the next deploy |
+| [x] | 317.17 A migration whose table another connection holds waits 6 seconds, lets the site's own reads through and tries again, up to eight times; after the third, the site's own connections asleep for 2 minutes or more are closed (a server function stopped in the middle of a transaction leaves its connection behind, holding what it held). A production deploy notes where its migration ended (`/robots.txt?migration=done|failed&at=…&code=…&closed=…`, in Netlify's request log), since a failed build's own log can only be read in Netlify's dashboard. Known: a build of the same code without the migration passes on Netlify, so the migration stopped the three deploys; not known yet: why. They have one migration, `0221_contract_choice` | `phase317-migrate-run.test.ts`, and the migration on MariaDB with its table held for 14 seconds, then for good; the next deploy |
 
 ## Phase 318: Yallapp Business 1.0.10, sent for review
 
@@ -6585,6 +6585,20 @@ release; it goes to Google Play from there, and the phone app isn't touched.
 | [x] | 319.1 The release workflow's `wear_run`: the bundle of a release from main to the watch's internal testing, then that build to production. In that file because Google's sign-in trusts no other (a workflow of its own was refused) | `test_send_for_review.py` |
 | [x] | 319.2 Google Play's pictures of the watch, in English, Arabic and Turkish | `StorePicturesTest.kt`, `test_business_store.py` |
 | [x] | 319.3 1.0.10 (build 311) on the watch's testing track with its pictures, then sent to production for Google's review, 30 December | runs 52857593982, 52857829604 |
+
+## Phase 321: Plugins & themes, one page
+
+The owner (31 December): every plugin and theme, with what belongs to each,
+on one full page of its own, apart from the WordPress licence, so nothing is
+mixed up and a person sees what there is, downloads it and installs it.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 321.1 Dashboard › Plugins & themes, at the address "Downloads and codes" had (`/dashboard/yalla`, so every link, email and the plugins' own links keep working): a card for each product (`lib/yalla/shelf.ts`, one row for a new one), plugins and themes in their own groups; its state, what it does, its version, date and size, its code (its owner only) or its price, one big Download or Buy, three steps to install it and what's new. The codes with their sites and the receipts fold under them. Who may download, the signed links and the agencies' rules are as they were | `phase321-plugins-themes.test.ts`, `phase251-security.test.ts`, `phase92-client-pages.test.ts`, e2e `phase321-plugins-themes.spec.ts`, `phase251-licences.spec.ts`, `yalla-sell.spec.ts` |
+| [x] | 321.2 The plugin that connects the website moved there from the plan's page, with Yalla LMS's code; the plan's page has one line that leads there | the same |
+| [x] | 321.3 Names: "License & plugin" is "License & plan"; Add-ons, the same word as plugins in Arabic and Turkish, are «زوّد باقتك» and "Paket ekleri" there; the guides say where the plugin is downloaded now | `phase321-plugins-themes.test.ts`, `phase75.test.ts` |
+| [x] | 321.4 With the free trial (320): a product the plan has and its trial holds says "opens with your plan's first payment" on its card, with no price, no Buy and no Download | `phase320-plan-page.test.ts` |
+| [ ] | 321.5 More products: Yalla Seasons, then the themes, the editor and the store | — |
 
 ## Phase 320: a free trial on an account's first plan payment
 
@@ -6622,3 +6636,21 @@ The searches we follow, and what was read each time: `docs/SEO_KEYWORDS.md`.
 | [ ] | 322.6 Three times a week (Monday, Wednesday, Saturday): the live check, the searches against the other platforms, the assistants' visits, an improvement published by itself, and a short report | a scheduled task |
 | [ ] | 322.7 Google Search Console connected in Admin › SEO › Settings (the owner; with 269.7): the only source of our real places on Google | on the live site |
 | [x] | 322.8 Pages of ours that said two different things, found while writing the articles: an iPhone courier's app (the customers' app has no courier's screens since 112.3), and a discount code on a connected platform (Shopify's checkout opens with it; on the others the customer enters it there) | read against `connectors/shopify.ts`, `connectors/common.ts` |
+| [x] | 322.9 The blog's first page describes itself and its articles to search engines, as each article does (the live check of 31 December: the three pages without it) | `phase322-blog.test.ts` |
+
+## Phase 323: new customers see Yallapp Studio only
+
+The owner (31 December): "we'll take the regular editor away from new people for now, and its prices too; only Studio
+shows, with its prices". One switch in Admin › Plans, closed until the team opens it; nothing is deleted. New is an
+account with no regular app and no regular plan, and every visitor. A customer who has one keeps the editor, the plan,
+its price and its renewals and can add another app; so do agencies and their clients.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 323.1 The rule in one place (`lib/regular-editor.ts`), and the server's own refusals: a regular app or plan asked for by an address, a form or a coupon is refused before anything is charged or saved | `phase323-account-rule.test.ts` |
+| [x] | 323.2 The switch: Admin › Plans › Regular apps, Open or Closed, with its audit entry; the plans' pages stay for the customers who keep them | `phase323-account-pages.test.ts`, `phase323-studio-only.spec.ts` |
+| [x] | 323.3 A new account: Studio's templates on /start, its plans on the plan's page, a menu without the regular apps; "Start from my website" and the builder's bot make Studio projects of every kind | `phase323-account-pages.test.ts`, `phase323-studio-only.spec.ts` |
+| [x] | 323.4 A Studio plan paid before the first project is that project's, and a regular one waits for the first regular app | `phase323-account-rule.test.ts`, `phase323-mysql.test.ts` on MariaDB |
+| [x] | 323.5 The website in three languages: prices, home, menus, footer, comparisons, demos, stories, questions, guides, offers, sitemap and /llms.txt; /compare/regular-vs-studio leads to /yallapp-studio. Each closed wording stands beside the open one (`content/studio-only.ts`), and a test fails when a text changes on one side only | `phase323-studio-only-pages.test.ts`, `phase323-studio-only-texts.test.ts`, `phase323-studio-only.spec.ts` |
+| [ ] | 323.6 Live: the pages as a visitor sees them, and a new account | after the owner's approval |
+| [x] | 323.7 Admin › Plans refused every save of Studio App Real Estate while it's offered ("Give the plan its own name before offering it."): the name it came with is its own | `phase293-own-lines.test.ts` |

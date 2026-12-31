@@ -16,6 +16,7 @@ import { appLanguageName } from "@/lib/i18n/language-names";
 import { LOCALES } from "@/lib/i18n/locales";
 import { plansIn } from "@/lib/marketing-lang";
 import { planFitsSection, type PlanFamily } from "@/lib/plans";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
 import { appTypeOn, getSwitches } from "@/lib/switches";
 import { Builder, type BuilderKind } from "./builder";
 
@@ -62,6 +63,8 @@ export default async function BuilderPage() {
   // The account's first app may have its plan already; an added app has none until it's paid.
   const license = context.apps.length ? null : context.license;
   const switches = await getSwitches(store);
+  // 323 For an account that makes Studio projects only, every kind is one, and only Studio's plans are named.
+  const regular = await mayUseRegularEditor(store, context.client, context.apps);
   const plans = plansIn(lang, await effectivePlans(store));
   const plan = await appPlan(store, license, now);
   const planFor = (family: PlanFamily) => (plan && planFitsSection(plan.id, family) ? plans[plan.id] : null);
@@ -75,7 +78,7 @@ export default async function BuilderPage() {
     intent: `kind.${kind.id}`,
     name: k(kind.name),
     icon: kind.icon,
-    studio: isStudioKind(kind),
+    studio: !regular || isStudioKind(kind),
     website: asksForWebsite(kind),
     features: featuresFor(kind),
     university: false,
@@ -90,7 +93,7 @@ export default async function BuilderPage() {
         kinds={kinds}
         colours={(Object.keys(COLOURS) as BotColour[]).map((c) => ({ id: c, intent: `color.${c}`, hex: COLOURS[c], name: t(colourKey(c)) }))}
         languages={{ names: languageNames, offered: [...new Set([lang, "en", "ar", "tr"])] }}
-        features={FEATURES.map((f) => ({ id: f, intent: `feature.${f}`, name: t(FEATURE_KEY[f]), regular: statusText(f, "regular"), studio: statusText(f, "studio") }))}
+        features={FEATURES.map((f) => ({ id: f, intent: `feature.${f}`, name: t(FEATURE_KEY[f]), regular: statusText(f, regular ? "regular" : "studio"), studio: statusText(f, "studio") }))}
       />
     </div>
   );

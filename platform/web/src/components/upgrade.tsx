@@ -5,7 +5,7 @@ import type { Plan } from "@/lib/plans";
 import { Icon } from "./icon";
 import { btn } from "./ui";
 
-/** Where "Upgrade" goes: the License & plugin page with the plan chosen. */
+/** Where "Upgrade" goes: the License & plan page with the plan chosen. */
 export function upgradeHref(plan: Plan): string {
   return `/dashboard/license?plan=${plan}#change-plan`;
 }

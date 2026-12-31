@@ -9,20 +9,31 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Active style: academy (light editorial), noir (cinematic dark) or
- * yalla-academy (its own complete look, in yalla-academy/).
+ * Active style: academy (light editorial), noir (cinematic dark), or a complete
+ * look of its own: yalla-academy (in yalla-academy/) and fluent (in yalla-fluent/).
  *
  * @return string
  */
 function yalla_theme_style() {
 	$style = get_theme_mod( 'yalla_style', 'academy' );
-	$style = in_array( $style, array( 'academy', 'noir', 'yalla-academy' ), true ) ? $style : 'academy';
+	$style = in_array( $style, array( 'academy', 'noir', 'yalla-academy', 'fluent' ), true ) ? $style : 'academy';
 	/**
 	 * Active theme style.
 	 *
-	 * @param string $style academy | noir | yalla-academy (a complete look of its own, in yalla-academy/).
+	 * @param string $style academy | noir | yalla-academy | fluent.
 	 */
 	return (string) apply_filters( 'yalla_theme_style', $style );
+}
+
+/**
+ * The style whose markup and base styles a screen uses: fluent dresses the
+ * noir ones.
+ *
+ * @return string
+ */
+function yalla_theme_base_style() {
+	$style = yalla_theme_style();
+	return 'fluent' === $style ? 'noir' : $style;
 }
 
 /**
@@ -31,6 +42,10 @@ function yalla_theme_style() {
  * @return string
  */
 function yalla_theme_mode() {
+	// Fluent is a light look.
+	if ( 'fluent' === yalla_theme_style() ) {
+		return 'light';
+	}
 	$mode = (string) get_theme_mod( 'yalla_mode', '' );
 	if ( '' === $mode ) {
 		$saved = yalla_theme_lms_saved( 'design.default_theme' );
@@ -50,7 +65,7 @@ function yalla_theme_mode() {
  * @return bool
  */
 function yalla_theme_mode_switch() {
-	return (bool) get_theme_mod( 'yalla_mode_toggle', true ) && (bool) yalla_theme_lms_setting( 'design.let_learners_switch_theme', true );
+	return 'fluent' !== yalla_theme_style() && (bool) get_theme_mod( 'yalla_mode_toggle', true ) && (bool) yalla_theme_lms_setting( 'design.let_learners_switch_theme', true );
 }
 
 /**
@@ -60,6 +75,9 @@ function yalla_theme_mode_switch() {
  * @return string
  */
 function yalla_theme_default_brand( $style ) {
+	if ( 'fluent' === $style ) {
+		return '#2b3de0';
+	}
 	return 'noir' === $style ? '#3ddc97' : '#c2561c';
 }
 

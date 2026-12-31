@@ -140,7 +140,7 @@ There is nothing to wait for: right after **Create account** you choose what to 
 
 ## Choose a plan for each app
 
-Each app has its own plan, which it needs to be built and to run. Pay it by card on the app's **Plan** page (**License & plugin** for apps on a WordPress site), or message us on WhatsApp to arrange it with our team. See [Plans, billing and coupons](/docs/plans-and-billing).
+Each app has its own plan, which it needs to be built and to run. Pay it by card on the app's **Plan** page (**License & plan** for apps on a WordPress site), or message us on WhatsApp to arrange it with our team. See [Plans, billing and coupons](/docs/plans-and-billing).
 
 ## Sign in to your dashboard
 
@@ -345,11 +345,11 @@ Open the Website step again and choose another source. Your next build uses it. 
 - WordPress 6.0 or later, with PHP 7.4 or later, on https
 - One of the supported plugins: Tutor LMS, LearnPress, LifterLMS, MasterStudy LMS, Sensei LMS, Masteriyo or LearnDash for courses; WooCommerce for a shop; Amelia, BookingPress or LatePoint for bookings
 - Nothing for sign-in: we send the one-time codes on WhatsApp. Digits is optional (see [Sign-in codes](#sign-in-codes) below)
-- An active Yallapp account, with access to [License & plugin](/dashboard/license)
+- An active Yallapp account, with access to [License & plan](/dashboard/license)
 
 ## Download the plugin
 
-In your dashboard, open **License & plugin** and choose **Download plugin**. You get a .zip file. Don’t unzip it.
+In your dashboard, open **Plugins & themes** and choose **Download** under **Yallapp plugin**. You get a .zip file. Don’t unzip it.
 
 ## Upload it to WordPress
 
@@ -436,7 +436,7 @@ Customers can turn order updates off in the app's settings. Yallapp plugin 0.4.1
 
 ## Copy your license key
 
-Open [License & plugin](/dashboard/license) in your dashboard and copy your key. It looks like **YALL-XXXX-XXXX-XXXX**. We also sent it to you by email when your app's plan started.
+Open [License & plan](/dashboard/license) in your dashboard and copy your key. It looks like **YALL-XXXX-XXXX-XXXX**. We also sent it to you by email when your app's plan started.
 
 ## Paste it in the plugin
 
@@ -446,7 +446,7 @@ In WordPress admin, open **Yallapp**, paste the key into the license field and s
 
 The plugin shows **Active** with your plan and renewal date, and your dashboard shows the connected website. The plugin checks the license every 12 hours, and within a minute of a change in your dashboard (your app type, how people sign in, your plan or your published pages) when your website can be reached. If it can’t reach us for a while, your app keeps working for 72 hours.
 
-> Moving to a new domain? Deactivate the license in the plugin on the old site, or release it from **License & plugin** in your dashboard. Then activate it on the new site. A website at a different folder of the same domain counts as a different site.
+> Moving to a new domain? Deactivate the license in the plugin on the old site, or release it from **License & plan** in your dashboard. Then activate it on the new site. A website at a different folder of the same domain counts as a different site.
 `,
   }),
   doc({
@@ -1712,7 +1712,7 @@ People can turn off **Share usage statistics** in the app's **Settings**. The ap
 
 ## How long it's kept
 
-What the app sends (each app open, screen or search) is kept for 90 days on every plan. The daily totals made from it are kept as long as your plan says: 3 months on Starter, 1 year on Growth, 2 years on Pro and 3 years on Business (your plan's details on **License & plugin** and the [pricing page](/pricing) say how long), and the Analytics page goes back no further. Everything is deleted when your app is deleted. Your app's privacy policy should say you use first-party usage statistics: see the store answers in [Publish on Google Play](/docs/google-play) and [Publish on the App Store](/docs/app-store).
+What the app sends (each app open, screen or search) is kept for 90 days on every plan. The daily totals made from it are kept as long as your plan says: 3 months on Starter, 1 year on Growth, 2 years on Pro and 3 years on Business (your plan's details on **License & plan** and the [pricing page](/pricing) say how long), and the Analytics page goes back no further. Everything is deleted when your app is deleted. Your app's privacy policy should say you use first-party usage statistics: see the store answers in [Publish on Google Play](/docs/google-play) and [Publish on the App Store](/docs/app-store).
 
 ---
 
@@ -3435,7 +3435,7 @@ These four plans are for regular apps. Projects made in Yallapp Studio are paid 
 
 ## Changing plans
 
-On **License & plugin** (called **Plan** for apps without a WordPress site), choose another plan for the current app. A higher plan starts at once, paid by card, and the days left on your current plan are credited. A lower plan starts when your paid period ends, and you can still keep your current plan until you pay for the lower one. Once it's paid, it starts on its day: to stay on your current plan longer, pay for that plan again, and the lower one starts after it with all its time. If your current plan renews on its own, choosing a lower one stops that renewal: pay for the lower plan by the day it starts, or the app pauses until you do.
+On **License & plan** (called **Plan** for apps without a WordPress site), choose another plan for the current app. A higher plan starts at once, paid by card, and the days left on your current plan are credited. A lower plan starts when your paid period ends, and you can still keep your current plan until you pay for the lower one. Once it's paid, it starts on its day: to stay on your current plan longer, pay for that plan again, and the lower one starts after it with all its time. If your current plan renews on its own, choosing a lower one stops that renewal: pay for the lower plan by the day it starts, or the app pauses until you do.
 
 ## Reminders
 
@@ -3443,7 +3443,7 @@ We email you, and show a notice on your dashboard, 7 days and 1 day before an ap
 
 ## How to pay
 
-You pay on your app's **License & plugin** page (or **Plan**), for its first period and to renew. Choose the period, then press your plan: its button opens Stripe's secure page, where you pay by card in US dollars. You get an email when the payment is confirmed, and a receipt for each payment under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
+You pay on your app's **License & plan** page (or **Plan**), for its first period and to renew. Choose the period, then press your plan: its button opens Stripe's secure page, where you pay by card in US dollars. You get an email when the payment is confirmed, and a receipt for each payment under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
 
 Prices are in US dollars. To see an approximate price in another currency at today's rate, choose it on the pricing page or in your dashboard: the charge is still in US dollars, and Stripe can show the amount in your currency at checkout. The receipt shows the amount charged.
 
@@ -3453,11 +3453,11 @@ Have a coupon code? Open **Have a coupon code?** under the plans, enter it and s
 
 ## Renewals
 
-A plan paid by card renews on its own at the end of each period (1, 6, 12, 24 or 36 months) until you cancel it. A lifetime plan is paid once and doesn't renew. At the top of **License & plugin** (or **Plan**), you see when your plan renews and for how much, with **Cancel subscription** and, for a card, **Change the card**. The add-ons that renew are further down the page, under **Renewing on their own**. A plan or add-on of 12, 24 or 36 months: we email you 7 days before it renews. We do the same before the first renewal at the full price after a coupon. If a renewal doesn't go through, we email you a link to pay it.
+A plan paid by card renews on its own at the end of each period (1, 6, 12, 24 or 36 months) until you cancel it. A lifetime plan is paid once and doesn't renew. At the top of **License & plan** (or **Plan**), you see when your plan renews and for how much, with **Cancel subscription** and, for a card, **Change the card**. The add-ons that renew are further down the page, under **Renewing on their own**. A plan or add-on of 12, 24 or 36 months: we email you 7 days before it renews. We do the same before the first renewal at the full price after a coupon. If a renewal doesn't go through, we email you a link to pay it.
 
 ## Cancelling
 
-Press **Cancel subscription** at the top of **License & plugin** (or **Plan**). Nothing more is charged, and the plan runs to the end of what you paid for. If you change your mind before that day, press **Bring the subscription back**: nothing is charged then, and the plan renews as before. If that button isn't there, press **Subscribe again** instead: the new period starts when the current one ends.
+Press **Cancel subscription** at the top of **License & plan** (or **Plan**). Nothing more is charged, and the plan runs to the end of what you paid for. If you change your mind before that day, press **Bring the subscription back**: nothing is charged then, and the plan renews as before. If that button isn't there, press **Subscribe again** instead: the new period starts when the current one ends.
 
 ## Paying early
 
@@ -3540,8 +3540,8 @@ Send us a screenshot and the step you're on, and we'll answer you directly.
 
 ## Roles
 
-- **Owner**: you. Everything, with **License & plugin** (called **Plan** for apps without a WordPress site), payments and the team.
-- **Manager**: everything except **License & plugin**, payments, the team, and changing an app's type or where its content comes from. Managers also can't add or delete apps, buy storage packs, or change the payment keys your shop or charity is paid through.
+- **Owner**: you. Everything, with **License & plan** (called **Plan** for apps without a WordPress site), payments and the team.
+- **Manager**: everything except **License & plan**, payments, the team, and changing an app's type or where its content comes from. Managers also can't add or delete apps, buy storage packs, or change the payment keys your shop or charity is paid through.
 - **Staff**: only what you tick. Never the app's settings: **App setup**, **Pages & look**, **Languages**, **Screen protection**, **App sign-in**, **Builds & downloads**, **Publishing** and the other settings pages stay closed to them.
 
 Everyone on the team sees the **Overview**, **Preview your app**, **Updates from Yallapp**, **Your phones** and **Your account**. The sidebar shows only the pages each person may open. If they open another page's address, they're sent to the overview with "Your role here doesn't include that page."
@@ -3648,7 +3648,7 @@ If you'll ever update the app on Google Play again, ask us for the Android uploa
 
 **Delete your Yallapp account**, on **Your account**, deletes your account with all its apps and their data. Type your email address and your password, say why you're leaving if you like, and select **Delete my account**. Every phone signed in to Yallapp Business with your account is signed out at once.
 
-Plans and add-ons that renew on their own stop renewing as soon as you ask, so nothing more is charged. Your account is deleted 7 days after you ask, and we email you when it's done. Until then, **Cancel the request** on the same page keeps it as it is (renew your plans on **License & plugin** when they end, as they no longer renew on their own). Your team loses access. Your apps stay in the stores until you remove them there, and we keep only the billing records the law requires and a record of your request.
+Plans and add-ons that renew on their own stop renewing as soon as you ask, so nothing more is charged. Your account is deleted 7 days after you ask, and we email you when it's done. Until then, **Cancel the request** on the same page keeps it as it is (renew your plans on **License & plan** when they end, as they no longer renew on their own). Your team loses access. Your apps stay in the stores until you remove them there, and we keep only the billing records the law requires and a record of your request.
 
 Only the owner can delete the account. Someone on your team asks you to remove them from the team; to delete their own sign-in as well, they follow [Delete your account](/delete-account).
 `,

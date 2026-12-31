@@ -5,7 +5,8 @@ import { getContact } from "@/lib/contact";
 import { whatsappList } from "@/lib/contact-lines";
 import { companyNotice, legalLine } from "@/lib/company";
 import { PRODUCT_LINKS, siteNavFor, storyLinksFor, type SitePage } from "@/lib/site-nav";
-import { COMPARE_TEXT } from "@/lib/compare";
+import { COMPARE_TEXT, DUO_PATH } from "@/lib/compare";
+import { siteRegularOpen } from "@/lib/studio-only";
 import { APP_STORES } from "@/lib/stores";
 import { DEFAULT_LANG, formatMessage, messagesFor, type Lang, type Messages } from "@/i18n";
 import { localePath } from "@/i18n/paths";
@@ -74,7 +75,7 @@ export function SiteHeader({
 async function HeaderNav({ current, lang, doc }: { current?: SitePage; lang: Lang; doc?: SiteDocument }) {
   const m = messagesFor(lang).nav;
   const published = doc ?? (await publishedSitePage("header"));
-  if (!published) return <SiteNav current={current} lang={lang} nav={siteNavFor(lang, m)} labels={m} languages={languageLabels(lang)} />;
+  if (!published) return <SiteNav current={current} lang={lang} nav={siteNavFor(lang, m, await siteRegularOpen())} labels={m} languages={languageLabels(lang)} />;
   const editing = Boolean(doc);
   const buttons = headerButtonsFromDoc(published, lang);
   return (
@@ -160,7 +161,7 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { f
   // 281 The footer published in the site editor (Admin › Site editor › Footer), else the footer in code.
   const published = doc ?? (await publishedSitePage("footer"));
   if (published) return <FooterFromDoc doc={published} full={full} lang={lang} editing={Boolean(doc)} />;
-  const [contact, blackFriday, newYear] = await Promise.all([getContact(), blackFridayLink(lang), newYearLink(lang)]);
+  const [contact, blackFriday, newYear, regular] = await Promise.all([getContact(), blackFridayLink(lang), newYearLink(lang), siteRegularOpen()]);
   // 253 The offers on now or about to start: Black Friday's, New Year's.
   const offers = [blackFriday, newYear].filter((o): o is NonNullable<typeof o> => o !== null);
   const m = messagesFor(lang);
@@ -230,8 +231,8 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { f
               <Link href={lp("/faq")} className={footerLink}>{m.nav.faq}</Link>
               <Link href={lp("/blog")} className={footerLink}>{m.nav.blog}</Link>
               <Link href={lp("/compare")} className={footerLink}>{COMPARE_TEXT[lang].nav}</Link>
-              {/* 299.5 Which of the two kinds of app to pick: the page was in no menu. */}
-              <Link href={lp("/compare/regular-vs-studio")} className={footerLink}>{m.nav.duo}</Link>
+              {/* 299.5 Which of the two kinds of app to pick: the page was in no menu. 323 While there are two. */}
+              {regular ? <Link href={lp(DUO_PATH)} className={footerLink}>{m.nav.duo}</Link> : null}
             </nav>
             <nav aria-label={lang === "en" ? "Account" : f.account} className={footerTop.column}>
               <FooterHeading>{f.account}</FooterHeading>

@@ -16,6 +16,9 @@ import { pickerPath, pickerSections } from "@/lib/demo/picker";
 import { effectivePlans } from "@/lib/entitlements";
 import { planFor } from "@/lib/marketing-lang";
 import { planFamily, planOffered } from "@/lib/plans";
+import { mayUseRegularEditor } from "@/lib/regular-editor";
+import { SITE_ERRORS, type SiteError } from "@/lib/scan/errors";
+import { AppDeletedNotice } from "@/components/app-deletion";
 import { cardWords, demoScreens, Phone, PickerShell, ProductBadge, tintStyle } from "./parts";
 import { StudioTemplates } from "./studio-templates";
 import { Icon } from "@/components/icon";
@@ -34,6 +37,9 @@ export async function generateMetadata(): Promise<Metadata> {
  * (`new=1&for=editor`) and in Studio (`new=1&for=studio`) open it too, the
  * product's switch chosen. Someone who already has an app and didn't ask
  * for a new one goes to it; a suspended account to the page that says so.
+ * 323 While the regular editor is closed to new customers, an account that
+ * gets Yallapp Studio only sees Studio's templates and what ends in a Studio
+ * project (lib/regular-editor.ts); nothing here names the rest.
  * 128.9 Each card's phone plays the demo's short loop while in view
  * (public/loops, scripts/demo-loops.sh), its screenshot the poster.
  */
@@ -49,10 +55,13 @@ export default async function StartPage({ searchParams }: PageProps<"/start">) {
   if (context.apps.length && !adding) redirect(context.app?.section === "studio" ? "/studio" : "/dashboard");
   const text = await dashboardText();
   const { t, k } = text;
+  const store = await getStore();
+  const regular = await mayUseRegularEditor(store, context.client, context.apps);
   // 299.18 The plan pressed on the website before signing up, while it's still sold: said here, and chosen on the Plan page.
-  const chosen = context.apps.length || context.staff ? null : await chosenPlan(await getStore(), context.client.id, new Date());
-  const chosenInfo = chosen ? planFor(text.lang, (await effectivePlans(await getStore()))[chosen.plan]) : null;
-  const plan = chosen && chosenInfo && planOffered(chosenInfo) ? { ...chosen, name: chosenInfo.name } : null;
+  const chosen = context.apps.length || context.staff ? null : await chosenPlan(store, context.client.id, new Date());
+  const chosenInfo = chosen ? planFor(text.lang, (await effectivePlans(store))[chosen.plan]) : null;
+  // 323 Only one this account may have.
+  const plan = chosen && chosenInfo && planOffered(chosenInfo) && (regular || planFamily(chosen.plan) === "studio") ? { ...chosen, name: chosenInfo.name } : null;
   // Studio first, always; the app editor's types open by themselves only for its own "New app", and for someone who chose one of its plans.
   const classicOpen = query.for === "editor" || (plan !== null && planFamily(plan.plan) === "regular");
   const editor = pickerSections().editor;
@@ -60,7 +69,8 @@ export default async function StartPage({ searchParams }: PageProps<"/start">) {
   const first = (context.user.name ?? "").trim().split(/\s+/)[0] ?? "";
   const full = adding && context.apps.length >= MAX_APPS_PER_CLIENT;
   // 92.3 Someone who runs an agency, in its own account without apps yet ("Your own apps"): the way back to its dashboard.
-  const agency = context.staff ? null : await agencyRunBy(await getStore(), user);
+  const agency = context.staff ? null : await agencyRunBy(store, user);
+  const siteError = SITE_ERRORS.find((code) => code === query.site_error) ?? null;
   return (
     <PickerShell step={1} gap="gap-9">
       <div className="flex max-w-[760px] flex-col gap-3.5">
@@ -77,28 +87,34 @@ export default async function StartPage({ searchParams }: PageProps<"/start">) {
           <a href="#not-sure" className="text-[var(--pk-ink2)] underline-offset-2 hover:underline">
             {t("start.notSureTitle")}
           </a>
-          <a href="#other-types" className="text-[var(--pk-ink2)] underline-offset-2 hover:underline">
-            {t("start.otherTypes")}
-          </a>
+          {regular ? (
+            <a href="#other-types" className="text-[var(--pk-ink2)] underline-offset-2 hover:underline">
+              {t("start.otherTypes")}
+            </a>
+          ) : null}
         </div>
       </div>
+      {/* 73 The account's last project just deleted. */}
+      <AppDeletedNotice context={context} id={typeof query.deleted === "string" ? query.deleted : null} />
       {full ? (
         <p role="alert" className="m-0 rounded-2xl bg-[var(--pk-surface)] px-4 py-3 text-[15px] font-semibold">
           {t("setup.maxApps", { max: MAX_APPS_PER_CLIENT })}
         </p>
       ) : null}
-      <StudioTemplates text={text} adding={adding} />
+      <StudioTemplates text={text} adding={adding} only={!regular} />
       {/* The app editor's types stay, smaller and folded under a quiet link below Studio. */}
-      <details id="other-types" className="group flex scroll-mt-6 flex-col" data-classic="" open={classicOpen}>
-        <summary className="flex cursor-pointer list-none items-center gap-1.5 self-start text-[15px] font-semibold text-[var(--pk-ink2)] underline-offset-2 hover:underline [&::-webkit-details-marker]:hidden">
-          <Icon name="expand_more" size={20} className="transition-transform group-open:rotate-180" />
-          {t("start.otherTypes")}
-        </summary>
-        <div className="mt-4">
-          <EditorSection text={text} ids={editor} adding={adding} />
-        </div>
-      </details>
-      <NotSure text={text} adding={adding} />
+      {regular ? (
+        <details id="other-types" className="group flex scroll-mt-6 flex-col" data-classic="" open={classicOpen}>
+          <summary className="flex cursor-pointer list-none items-center gap-1.5 self-start text-[15px] font-semibold text-[var(--pk-ink2)] underline-offset-2 hover:underline [&::-webkit-details-marker]:hidden">
+            <Icon name="expand_more" size={20} className="transition-transform group-open:rotate-180" />
+            {t("start.otherTypes")}
+          </summary>
+          <div className="mt-4">
+            <EditorSection text={text} ids={editor} adding={adding} />
+          </div>
+        </details>
+      ) : null}
+      <NotSure text={text} adding={adding} error={siteError} site={typeof query.site === "string" ? query.site : null} />
       {/* A div, not a p: the sign-out button is a form, which can't be inside a p (a full load wouldn't hydrate). */}
       <div className="m-0 flex flex-wrap items-center gap-1 text-sm text-[var(--pk-ink2)]">
         <span className="break-all" dir="ltr">
@@ -165,8 +181,8 @@ function EditorSection({ text, ids, adding }: { text: DashboardText; ids: readon
   );
 }
 
-/** The bot, the website, and today's empty start. */
-function NotSure({ text, adding }: { text: DashboardText; adding: boolean }) {
+/** The bot, the website (323 with why the last address couldn't start one), and today's empty start. */
+function NotSure({ text, adding, error, site }: { text: DashboardText; adding: boolean; error: SiteError | null; site: string | null }) {
   const { t } = text;
   return (
     <div id="not-sure" className="flex scroll-mt-6 flex-wrap items-center gap-3.5 rounded-[22px] border border-dashed border-[var(--pk-line)] px-[22px] py-[18px]">
@@ -177,13 +193,18 @@ function NotSure({ text, adding }: { text: DashboardText; adding: boolean }) {
       <Link href="/dashboard/builder" className="flex h-12 items-center rounded-[14px] border border-[var(--pk-ink)] px-5 text-[15px] font-semibold text-[var(--pk-ink)] no-underline">
         {t("start.describe")}
       </Link>
-      <details className="group">
+      <details className="group" open={error !== null}>
         <summary className="flex h-12 cursor-pointer list-none items-center rounded-[14px] border border-[var(--pk-line)] px-5 text-[15px] font-semibold text-[var(--pk-ink)] [&::-webkit-details-marker]:hidden">{t("start.useWebsite")}</summary>
         <form action={startFromWebsiteAction} className="mt-3 flex flex-wrap items-end gap-2">
+          {error ? (
+            <p id="site-error" role="alert" className="m-0 basis-full rounded-2xl bg-[var(--pk-surface)] px-4 py-3 text-[15px] font-semibold">
+              {t(`start.siteErrors.${error}`)}
+            </p>
+          ) : null}
           {adding ? <input type="hidden" name="new" value="1" /> : null}
           <label className="flex min-w-0 flex-[1_1_220px] flex-col gap-1 text-sm font-semibold">
             {t("start.websiteLabel")}
-            <input name="site" type="text" inputMode="url" autoComplete="url" required maxLength={300} dir="ltr" className="h-12 rounded-[14px] border border-[var(--pk-line)] bg-[var(--pk-surface)] px-4 text-[15px] text-[var(--pk-ink)]" />
+            <input name="site" type="text" defaultValue={site ?? undefined} aria-describedby={error ? "site-error" : undefined} inputMode="url" autoComplete="url" required maxLength={300} dir="ltr" className="h-12 rounded-[14px] border border-[var(--pk-line)] bg-[var(--pk-surface)] px-4 text-[15px] text-[var(--pk-ink)]" />
           </label>
           <button type="submit" className="h-12 cursor-pointer rounded-[14px] border-0 bg-[var(--pk-ink)] px-5 font-[inherit] text-[15px] font-bold text-[var(--pk-on-ink)]">
             {t("start.websiteStart")}

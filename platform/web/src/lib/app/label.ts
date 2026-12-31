@@ -16,11 +16,11 @@ export function activationEmail(app: { backend: App["backend"] } | null | undefi
 }
 
 /**
- * The name of the dashboard's license page for this app: "License & plugin"
+ * The name of the dashboard's license page for this app: "License & plan"
  * when the app uses the plugin, "Plan" otherwise (75: no plugin and no license key to show).
  */
 export function licensePageName(app: { backend: App["backend"] } | null | undefined): string {
-  return usesPlugin(app) ? "License & plugin" : "Plan";
+  return usesPlugin(app) ? "License & plan" : "Plan";
 }
 
 /** At most this many apps per account. */

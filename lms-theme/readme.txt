@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.5.5
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,11 +63,19 @@ Material Symbols (Rounded, weight 400), Copyright Google LLC
 License: Apache License, Version 2.0 (assets/icons/LICENSE-material-symbols.txt)
 Source: https://github.com/google/material-design-icons and the @material-symbols/svg-400 package
 
+The Fluent look: Schibsted Grotesk, Figtree and IBM Plex Sans Arabic, SIL Open Font License 1.1 (yalla-fluent/assets/fonts, with their licences); social and payment marks from Simple Icons, CC0 1.0 (each mark belongs to its company).
+
 Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded from Google Fonts under the SIL Open Font License; they can be turned off in the Customizer.
 
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.6.0 =
+* Fluent, a new look and template for language schools and English courses: its own header, front page and footer; a placement test on the page, short on the front page and from A1 to C2 on its own page (or an exam of Yalla Exams or Yalla LMS, placed in that page); the levels from A1 to C2; courses as tickets to slide and filter; a week's timetable; teachers, results, plans, a certificate, articles and questions. Every text, list and number is in Customizer › Fluent, and each section can be hidden or moved.
+* A course can carry its level (A1 to C2), length, days, group and a small label on its ticket, and a teacher a hello and tags on their card.
+* Fluent in English, Arabic (right to left) and Turkish, with fonts from the theme's own files. Movement stops for visitors who asked their device for less of it.
+* The template comes with sample content: seven courses, six teachers, articles and pages. The sample numbers, quotes and prices show only while that sample content is on the site.
 
 = 1.5.5 =
 * The contact button's settings moved into Yalla Admin (Site › Contact button) and use Yalla Admin's look, light and dark. The live preview, groups of links, WhatsApp and the pages where it's hidden work as before; the settings are kept. The old Appearance › Contact button address now opens the new screen. Without Yalla LMS, the screen stays under Appearance.

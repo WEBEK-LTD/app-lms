@@ -48,7 +48,7 @@ export const dynamic = "force-dynamic";
  * what it is, so what's seen is what the app starts as.
  */
 export default async function PickPage({ params, searchParams }: PageProps<"/start/[demo]">) {
-  const { demo, adding, context } = await pickerContext((await params).demo);
+  const { demo, adding, context, regular } = await pickerContext((await params).demo);
   const text = await dashboardText();
   const { t, lang } = text;
   const studio = productOf(demo) === "studio";
@@ -68,7 +68,8 @@ export default async function PickPage({ params, searchParams }: PageProps<"/sta
   const offered = appTypeOn(await getSwitches(store), demoKind(demo).engine, license?.plan ?? null);
   // The live app is the demo's own: another template has its pictures.
   const live = other ? null : await liveApp(store, demo, lang, t("start.liveFrame", { app: brand.appName }));
-  const others = sameBusiness(demo);
+  // 323 The App editor's demos only for an account that may take them.
+  const others = sameBusiness(demo).filter((id) => regular || productOf(id) === "studio");
   const business = businessName(text, demo);
   const side = "h-[150px] w-[68px] rounded-[14px] border-[4px] md:h-[368px] md:w-[170px] md:rounded-[28px] md:border-[6px] translate-y-[18px]";
   // 128.9 The live phone: its height is the app's (360 × 780) at the frame's width.
@@ -138,11 +139,13 @@ export default async function PickPage({ params, searchParams }: PageProps<"/sta
           </div>
         </div>
       </div>
-      {others.length ? <Others text={text} ids={others} business={business} adding={adding} /> : null}
-      <div className="flex items-start gap-3 rounded-[18px] bg-[var(--pk-soft)] px-[18px] py-4 text-sm leading-normal">
-        <Icon name="info" size={22} />
-        <span>{richText(t("start.whichOne"), { b: (chunk) => <b>{chunk}</b> })}</span>
-      </div>
+      {others.length ? <Others text={text} ids={others} business={business} adding={adding} only={!regular} /> : null}
+      {regular ? (
+        <div className="flex items-start gap-3 rounded-[18px] bg-[var(--pk-soft)] px-[18px] py-4 text-sm leading-normal">
+          <Icon name="info" size={22} />
+          <span>{richText(t("start.whichOne"), { b: (chunk) => <b>{chunk}</b> })}</span>
+        </div>
+      ) : null}
     </PickerShell>
   );
 }
@@ -289,7 +292,7 @@ async function TryOnPhone({ text, demo, ready }: { text: DashboardText; demo: De
 }
 
 /** The other demos of the same business, each in its product's look: Studio's dark with gold, the App editor's light. */
-function Others({ text, ids, business, adding }: { text: DashboardText; ids: DemoId[]; business: string; adding: boolean }) {
+function Others({ text, ids, business, adding, only }: { text: DashboardText; ids: DemoId[]; business: string; adding: boolean; /** 323 Studio is all this account sees. */ only: boolean }) {
   const { t } = text;
   const studio = ids.filter((id) => productOf(id) === "studio");
   const editor = ids.filter((id) => productOf(id) === "editor");
@@ -332,7 +335,7 @@ function Others({ text, ids, business, adding }: { text: DashboardText; ids: Dem
             </h2>
             <span className="flex h-6 items-center rounded-xl bg-[#E6C26E] px-2.5 text-xs font-extrabold text-[#0E0D24]">{t("start.badgeStudio")}</span>
             <span className="text-sm" style={{ color: STUDIO.muted }}>
-              {t("start.moreStudioText")}
+              {t(only ? "start.moreStudioTextOnly" : "start.moreStudioText")}
             </span>
           </div>
           <ul className="m-0 grid list-none gap-[18px] p-0 [grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))]">{studio.map((id) => card(id, true))}</ul>

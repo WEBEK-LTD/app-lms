@@ -5,7 +5,7 @@
 .yd-menu-btn{display:none;width:42px;height:42px;border-radius:calc(12px*var(--yl-k,1));border:1px solid var(--line);background:none;color:var(--ink);place-items:center;cursor:pointer}
 .yd-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .yd-brand b{font-size:21px;letter-spacing:-.04em;font-weight:800}
-.yd-logo{width:34px;height:34px;border-radius:calc(9px*var(--yl-k,1));display:grid;place-items:center;background:var(--brand);color:#06140e;font-weight:800;overflow:hidden}
+.yd-logo{width:34px;height:34px;border-radius:calc(9px*var(--yl-k,1));display:grid;place-items:center;background:var(--brand);color:var(--yl-brand-ink,#06140e);font-weight:800;overflow:hidden}
 .yd-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
 .yd-nav{display:flex;gap:24px}
 .yd-nav a{color:var(--mut);text-decoration:none;font-size:16px}

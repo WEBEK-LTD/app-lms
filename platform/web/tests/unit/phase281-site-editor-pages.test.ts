@@ -72,7 +72,7 @@ const BEFORE: Record<string, Record<L, string>> = {
   "how-it-works": { en: "4cdf5ced69284441caa9637528db65b2910322728bf46d24c55e3c384de3f736", ar: "6d36622bfdd9268db20f28023c015676427df7eb6d753c4d17b5a250e621441f", tr: "5323637e284bfa3634d89c711db367b67d6ddc856ea908b971f815cae3ea30ce" },
   integrations: { en: "d467c53dbd56182ce14e8ddcc0dc8643da9bf5dde1602e64c94f832e84ddada1", ar: "e229f45ac04e5b8e6e4993312dc28b3f572581d6f007169a2277903107272f3f", tr: "ebf77d241d73e1ea809967f618024440ee1b57f53e5d2083c01fc82ec76ee18f" },
   contact: { en: "0bf89ad095aa01f173239ff943f358551163c642ffc9e0e920392e249f2d4bf1", ar: "da3aa3a9a4f6598c95351e17ace4f4e82a76289b7567b9d1bcd4ffb4211d2bad", tr: "e467292f73dca33281d7b4bc579c77a0e7f1762e3e61c40008b798a0edc27621" },
-  faq: { en: "d21f02245861568dba452be7dd55eaccb7d407f04116d06137266ab33ba8f52f", ar: "ed6d2b8ced7edf1d403717233691b2e8cdd9cae2c60510d144a4ac8d061873c3", tr: "738e6bce4d6b5ef67b3d728adae55e8bb817d5ef639cb7fb630bdfbc80248f0f" },
+  faq: { en: "8ee667350d82446d8e5a06e92487cebe475409cd16f0512f04b73353faeb642d", ar: "054751bb00d2d4f9de20562e6d7b4e5af75441afbb5afed954856db891dffb0e", tr: "a994fd780d9ae577185b163a081fabdf125606c38a436e28f2ab54c3960c3d35" },
   // The pricing page with every period and lifetime on sale (`?period=` none, 12 and lifetime).
   // 293 Taken again on 24 December 2026: the Studio plan's card says its app users, languages and support, and its missing choice as it is ("Pages saved as your own templates"), are their only changes.
   "periods-": { en: "44ae6320e073147005ec31cc21c27cf7ec5e63b9f70d5dd64492fff4f6e66c3b", ar: "912d26d615fab7780285dce592dc4028bf4389ac6abcdfbfcccc14b9adad5744", tr: "8582e5b5fc5bf5181cb0c666355581a31318e1d2876b093e254ccf40350a3881" },

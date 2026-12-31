@@ -7,6 +7,7 @@ import { LANGS, messagesFor, type Lang } from "@/i18n";
 import { companyNotice, legalLine } from "@/lib/company";
 import { getContact } from "@/lib/contact";
 import { siteNavFor } from "@/lib/site-nav";
+import { siteRegularOpen } from "@/lib/studio-only";
 
 /**
  * 55 "Page not found" under /ar and /tr, and in English for any other first
@@ -14,14 +15,14 @@ import { siteNavFor } from "@/lib/site-nav";
  * language's few words go to the page, which shows the one of its address.
  */
 export default async function NotFound() {
-  const { lines } = await getContact();
+  const [{ lines }, regular] = await Promise.all([getContact(), siteRegularOpen()]);
   const texts = Object.fromEntries(
     LANGS.map((lang): [Lang, NotFoundText] => {
       const m = messagesFor(lang);
       return [
         lang,
         {
-          nav: siteNavFor(lang, m.nav),
+          nav: siteNavFor(lang, m.nav, regular),
           labels: m.nav,
           languages: languageLabels(lang),
           title: m.notFound.title,
