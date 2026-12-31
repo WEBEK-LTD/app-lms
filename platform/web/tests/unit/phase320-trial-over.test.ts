@@ -60,6 +60,7 @@ async function check({ store, app }: Owned, now: Date) {
   if (!site.ok) throw new Error("The site's report isn't valid");
   const result = await checkLicense(store, site.value, now);
   expectPlatformContract("POST", "/licenses/check", result);
+  if (result.status !== 200) throw new Error(`The license check answered ${result.status}`);
   return result.body;
 }
 
