@@ -28,6 +28,12 @@ return array(
 		'size'   => 2465270,
 		'photos' => 13,
 	),
+	'fluent'        => array(
+		'file'   => 'yalla-lms-template-photos-fluent.zip',
+		'sha256' => '4f7e9b67f455d746f134a6e576ed1a2567de202cfc960bacf5edfac27a2bb2a8',
+		'size'   => 2849173,
+		'photos' => 16,
+	),
 	'languages'     => array(
 		'file'   => 'yalla-lms-template-photos-languages.zip',
 		'sha256' => 'fdaf4eebe014f707761dc7606f209f6ee6ad6d3cd8610d060c56ee8c450f1f5a',

@@ -7,6 +7,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
+if ( yalla_fl_active() ) {
+	yalla_fl_post( isset( $args['id'] ) ? (int) $args['id'] : get_the_ID() );
+	return;
+}
+
 $yalla_id  = isset( $args['id'] ) ? (int) $args['id'] : get_the_ID();
 $yalla_cat = get_the_category( $yalla_id );
 $yalla_tag = $yalla_cat ? '<span class="yl-tag">' . esc_html( $yalla_cat[0]->name ) . '</span>' : '';

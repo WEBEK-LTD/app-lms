@@ -106,7 +106,7 @@ class Yalla_Theme_Widget_Hero extends Yalla_Theme_Widget {
 		$s     = $this->get_settings_for_display();
 		$media = ! empty( $s['image']['id'] ) ? (int) $s['image']['id'] : yalla_theme_hero_media();
 		$img   = $media && has_post_thumbnail( $media ) ? (int) get_post_thumbnail_id( $media ) : ( $media && wp_attachment_is_image( $media ) ? $media : 0 );
-		$noir  = 'noir' === yalla_theme_style();
+		$noir  = 'noir' === yalla_theme_base_style();
 		echo '<div class="yl-top yl-top--home yl-el-top' . ( $img ? ' has-media' : '' ) . '">';
 		if ( $img && $noir ) {
 			echo '<div class="yl-top-media" aria-hidden="true">' . wp_get_attachment_image(

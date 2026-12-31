@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$yalla_noir = 'noir' === yalla_theme_style();
+$yalla_noir = 'noir' === yalla_theme_base_style();
 $yalla_a    = wp_parse_args(
 	isset( $args ) ? (array) $args : array(),
 	array(

@@ -8,6 +8,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
+if ( yalla_fl_active() ) {
+	yalla_fl_teacher( isset( $args['id'] ) ? (int) $args['id'] : 0 );
+	return;
+}
+
 $yalla_uid = isset( $args['id'] ) ? (int) $args['id'] : 0;
 $yalla_u   = get_userdata( $yalla_uid );
 if ( ! $yalla_u ) {

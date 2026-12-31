@@ -43,7 +43,7 @@ class Yalla_Theme_Widget_Why extends Yalla_Theme_Widget {
 	 * Controls.
 	 */
 	protected function register_controls() {
-		$bento = 'noir' === yalla_theme_style();
+		$bento = 'noir' === yalla_theme_base_style();
 		$this->start_controls_section( 'content', array( 'label' => __( 'Why us', 'yalla' ) ) );
 		$this->heading_controls( yalla_theme_copy( 'why_eyebrow' ), yalla_theme_copy( 'why_title' ) );
 		$this->text_controls( array( 'lead' => array( __( 'Intro', 'yalla' ), yalla_theme_copy( 'why_lead' ), \Elementor\Controls_Manager::TEXTAREA ) ) );

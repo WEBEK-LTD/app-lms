@@ -65,7 +65,7 @@ if ( $yalla_cat ) {
 		</nav>
 	</div>
 	<?php endif; ?>
-	<?php if ( $yalla_ids && class_exists( '\\YallaLMS\\Courses\\Profiles' ) ) : ?>
+	<?php if ( $yalla_ids && class_exists( '\\YallaLMS\\Courses\\Profiles' ) && ! yalla_fl_active() ) : ?>
 		<?php echo \YallaLMS\Courses\Profiles::render_list( $yalla_ids ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by Yalla LMS (Settings › Design › Instructor List Layout). ?>
 	<?php elseif ( $yalla_ids ) : ?>
 	<div class="yl-grid g3">

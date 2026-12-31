@@ -207,7 +207,7 @@ function yalla_theme_account_url() {
  * @param string $context header | drawer.
  */
 function yalla_theme_header_actions( $context = 'header' ) {
-	$noir = 'noir' === yalla_theme_style();
+	$noir = 'noir' === yalla_theme_base_style();
 	echo '<div class="yl-acts">';
 	// The drawer carries a search form of its own.
 	if ( $noir && 'drawer' !== $context ) {
