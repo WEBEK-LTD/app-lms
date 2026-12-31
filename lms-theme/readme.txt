@@ -76,6 +76,7 @@ screenshot.png shows the theme's own front page with placeholder content.
 * A course can carry its level (A1 to C2), length, days, group and a small label on its ticket, and a teacher a hello and tags on their card.
 * Fluent in English, Arabic (right to left) and Turkish, with fonts from the theme's own files. Movement stops for visitors who asked their device for less of it.
 * The template comes with sample content: seven courses, six teachers, articles and pages. The sample numbers, quotes and prices show only while that sample content is on the site.
+* The product page of a course: "Add to cart" is as wide as what is around it. The block checkout on a phone: its lines stay inside the card, and its lists look like its fields.
 
 = 1.5.5 =
 * The contact button's settings moved into Yalla Admin (Site › Contact button) and use Yalla Admin's look, light and dark. The live preview, groups of links, WhatsApp and the pages where it's hidden work as before; the settings are kept. The old Appearance › Contact button address now opens the new screen. Without Yalla LMS, the screen stays under Appearance.
