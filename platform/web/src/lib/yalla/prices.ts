@@ -16,8 +16,9 @@ export const DEFAULT_YALLA_PRICES: Record<YallaItem, YallaItemPrice> = {
   yalla_theme: { usdCents: 30000, egpCents: null },
   // 251 Yalla Exams, seeded as the other products; the team sets its price.
   yalla_exams: { usdCents: 30000, egpCents: null },
-  // 321 Yalla Seasons comes with the others; no price (0) until the team sets one, and then it is sold on its own too.
+  // 321 These come with others (COMES_WITH); no price (0) until the team sets one, and then they are sold on their own too.
   yalla_seasons: { usdCents: 0, egpCents: null },
+  yalla_editor: { usdCents: 0, egpCents: null },
   bundle: { usdCents: 40000, egpCents: null },
 };
 

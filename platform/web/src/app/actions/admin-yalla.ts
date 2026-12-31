@@ -14,7 +14,7 @@ import { ensureYallaCode } from "@/lib/yalla/codes";
 import { giveYallaYear } from "@/lib/yalla/payment";
 import { DEFAULT_YALLA_PRICES, MAX_YALLA_DISCOUNT, MAX_YALLA_SITES, yallaBillingOf, yallaBundleOf, yallaPricesOf, yallaSitesOf } from "@/lib/yalla/prices";
 import { featuresWithYallaRules, planIncludedProducts, yallaRuleOf, yallaRuleWord } from "@/lib/yalla/rules";
-import { isYallaBilling, isYallaItem, isYallaProduct, YALLA_ITEM_NAMES, YALLA_ITEMS, YALLA_PRODUCTS, type YallaBilling, type YallaItem, type YallaItemPrice, type YallaProduct, type YallaProductsSetting, type YallaRule } from "@/lib/yalla/types";
+import { COMES_WITH, isYallaBilling, isYallaItem, isYallaProduct, YALLA_ITEM_NAMES, YALLA_ITEMS, YALLA_PRODUCTS, type YallaBilling, type YallaItem, type YallaItemPrice, type YallaProduct, type YallaProductsSetting, type YallaRule } from "@/lib/yalla/types";
 
 /**
  * 238 Admin › Yalla LMS & theme: the prices, and the team's actions on an
@@ -61,8 +61,8 @@ export async function saveYallaPricesAction(_: FormState, formData: FormData): P
     const period = (values[`${item}_billing`] = String(formData.get(`${item}_billing`) ?? "year").trim());
     const usdCents = readUsd(usd);
     const egpCents = readEgp(egp);
-    // 321 Yalla Seasons comes with the others: left empty, it has no price and isn't sold on its own.
-    const unsold = item === "yalla_seasons" && usd === "" && egp === "";
+    // 321 One that comes with others: left empty, it has no price and isn't sold on its own.
+    const unsold = item !== "bundle" && COMES_WITH[item] !== undefined && usd === "" && egp === "";
     if (usdCents === null && !unsold) errors[`${item}_usd`] = "Enter a price in dollars, from 1 to 100000.";
     if (egpCents === undefined) errors[`${item}_egp`] = "Enter a price in pounds, or leave it empty for the dollars at the rate.";
     if (!isYallaBilling(period)) errors[`${item}_billing`] = "Choose a year, a month or once.";

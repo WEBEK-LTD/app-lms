@@ -8,29 +8,46 @@
  */
 
 /** What the licence API is asked about (`product` in /licenses/{activate,check,deactivate}); 251 Yalla Exams and 321 Yalla Seasons too. */
-export type YallaProduct = "yalla_lms" | "yalla_theme" | "yalla_exams" | "yalla_seasons";
-export const YALLA_PRODUCTS: readonly YallaProduct[] = ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons"];
+export type YallaProduct = "yalla_lms" | "yalla_theme" | "yalla_exams" | "yalla_seasons" | "yalla_editor";
+export const YALLA_PRODUCTS: readonly YallaProduct[] = ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "yalla_editor"];
 
 /** What can be bought: one product, or the bundle (251 its products are the team's choice, DEFAULT_BUNDLE until then). */
 export type YallaItem = YallaProduct | "bundle";
-export const YALLA_ITEMS: readonly YallaItem[] = ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "bundle"];
+export const YALLA_ITEMS: readonly YallaItem[] = ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "yalla_editor", "bundle"];
 
 /** 251 What the bundle gives until the team chooses (Admin › Yalla LMS & theme): Yalla LMS and the theme, as in 238. */
 export const DEFAULT_BUNDLE: readonly YallaProduct[] = ["yalla_lms", "yalla_theme"];
 
 export function isYallaProduct(value: unknown): value is YallaProduct {
-  return value === "yalla_lms" || value === "yalla_theme" || value === "yalla_exams" || value === "yalla_seasons";
+  return value === "yalla_lms" || value === "yalla_theme" || value === "yalla_exams" || value === "yalla_seasons" || value === "yalla_editor";
 }
 
 /**
- * 321 Yalla Seasons comes with any other product of ours: an account that
- * has one (`holdings`: bought, or included by its plan) has it too, for as
- * long as the one that runs longest. Every other product: its own holding.
+ * 321 Products that come with others: Yalla Seasons with any of them, Yalla
+ * Editor with the Yalla theme (which has it inside; the plugin is for its
+ * holder's other theme). They have no price of their own until the team
+ * sets one; then they are sold alone too, once released.
+ */
+export const COMES_WITH: Partial<Record<YallaProduct, readonly YallaProduct[]>> = {
+  yalla_seasons: ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_editor"],
+  yalla_editor: ["yalla_theme"],
+};
+
+/** 321 Whether a product comes with one of these. */
+export function comesWith(product: YallaItem, products: readonly YallaProduct[]): boolean {
+  return product !== "bundle" && (COMES_WITH[product] ?? []).some((p) => products.includes(p));
+}
+
+/**
+ * 321 What an account has of a product (`holdings`: bought, or included by
+ * its plan): for one that comes with others, the holding that runs longest,
+ * its own or one of theirs. Every other product: its own holding.
  */
 export function holdingOf<T extends { until: Date } | { activeUntil: Date }>(holdings: Partial<Record<YallaProduct, T>>, product: YallaProduct): T | undefined {
-  if (product !== "yalla_seasons") return holdings[product];
+  const others = COMES_WITH[product];
+  if (!others) return holdings[product];
   const end = (h: T) => ("until" in h ? h.until : h.activeUntil).getTime();
-  return YALLA_PRODUCTS.map((p) => holdings[p]).reduce<T | undefined>((best, h) => (h && (!best || end(h) > end(best)) ? h : best), undefined);
+  return [product, ...others].map((p) => holdings[p]).reduce<T | undefined>((best, h) => (h && (!best || end(h) > end(best)) ? h : best), undefined);
 }
 
 export function isYallaItem(value: unknown): value is YallaItem {
@@ -43,6 +60,7 @@ export const YALLA_ITEM_NAMES: Record<YallaItem, string> = {
   yalla_theme: "Yalla theme",
   yalla_exams: "Yalla Exams",
   yalla_seasons: "Yalla Seasons",
+  yalla_editor: "Yalla Editor",
   bundle: "Yalla LMS and the Yalla theme",
 };
 

@@ -1195,8 +1195,8 @@ export interface BuildFailure {
 
 /** 237 The WordPress plugins Yallapp releases: the Yallapp plugin and Yalla LMS. */
 /** What a release zip is: the Yallapp plugin, Yalla LMS, or 238 the Yalla theme. */
-export type PluginProduct = "yallapp" | "yalla_lms" | "yalla_theme" | "yalla_exams" | "yalla_seasons";
-export const PLUGIN_PRODUCTS: readonly PluginProduct[] = ["yallapp", "yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons"];
+export type PluginProduct = "yallapp" | "yalla_lms" | "yalla_theme" | "yalla_exams" | "yalla_seasons" | "yalla_editor";
+export const PLUGIN_PRODUCTS: readonly PluginProduct[] = ["yallapp", "yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "yalla_editor"];
 
 export interface PluginRelease {
   id: string;

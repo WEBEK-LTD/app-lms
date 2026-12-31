@@ -6599,7 +6599,8 @@ mixed up and a person sees what there is, downloads it and installs it.
 | [x] | 321.3 Names: "License & plugin" is "License & plan"; Add-ons, the same word as plugins in Arabic and Turkish, are «زوّد باقتك» and "Paket ekleri" there; the guides say where the plugin is downloaded now | `phase321-plugins-themes.test.ts`, `phase75.test.ts` |
 | [x] | 321.4 With the free trial (320): a product the plan has and its trial holds says "opens with your plan's first payment" on its card, with no price, no Buy and no Download | `phase320-plan-page.test.ts` |
 | [x] | 321.5 Yalla Seasons (`yalla_seasons`), the occasions' decorations: it comes with any other product of ours the account has (its licence, its updates at `/plugin/yalla-seasons/info`, its download and its card), for as long as that one runs and on the same sites; sold on its own too once it has a release and the team gives it a price in Admin › Yalla LMS & theme (empty until then) | `phase321-plugins-themes.test.ts`, `phase251-licences.test.ts` |
-| [ ] | 321.6 More products: the themes, the editor and the store | — |
+| [x] | 321.6 Yalla Editor (`yalla_editor`), the theme's page builder as a plugin for any theme: it comes with the Yalla theme (which has it inside), the same way as 321.5 (`COMES_WITH` in `lib/yalla/types.ts` says what comes with what), and is sold on its own once it has a release and a price of the team's | `phase321-plugins-themes.test.ts` |
+| [ ] | 321.7 More products: the themes and the store | — |
 
 ## Phase 320: a free trial on an account's first plan payment
 

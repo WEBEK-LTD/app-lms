@@ -1,7 +1,7 @@
 import type { DisplayCurrency } from "../billing/prices";
 import type { AccountYalla } from "./access";
 import { amountText, discounted, yallaPriceAsYallapp } from "./prices";
-import { DEFAULT_BUNDLE, holdingOf, productsOfItem, type YallaBilling, type YallaItem, type YallaItemPrice, type YallaProduct, YALLA_PRODUCTS } from "./types";
+import { COMES_WITH, DEFAULT_BUNDLE, holdingOf, productsOfItem, type YallaBilling, type YallaItem, type YallaItemPrice, type YallaProduct, YALLA_PRODUCTS } from "./types";
 
 /** 238 One item of the offer, as GET /plugin/yalla-lms/offer and the dashboard show it. */
 export interface YallaOfferItem {
@@ -38,13 +38,13 @@ export const ITEMS_238: readonly YallaItem[] = ["yalla_lms", "yalla_theme", "bun
  * 251 The items on sale: Yalla LMS and the theme (sold since 238), Yalla
  * Exams once it has a published release (nothing to download before), and
  * the bundle when every product it gives is on sale. The order is 238's,
- * with Yalla Exams before the bundle. 321 Yalla Seasons needs a release and
- * a price of the team's (`seasonsPriced`): until then it only comes with
- * the others.
+ * with Yalla Exams before the bundle. 321 A product that comes with others
+ * needs a release and a price of the team's (`priced`): until then it only
+ * comes with them.
  */
-export function yallaItemsOnSale(released: readonly YallaProduct[], bundle: readonly YallaProduct[] = DEFAULT_BUNDLE, seasonsPriced = false): YallaItem[] {
-  const has = (p: YallaProduct) => (p !== "yalla_exams" && p !== "yalla_seasons") || released.includes(p);
-  const products: YallaItem[] = YALLA_PRODUCTS.filter((p) => has(p) && (p !== "yalla_seasons" || seasonsPriced));
+export function yallaItemsOnSale(released: readonly YallaProduct[], bundle: readonly YallaProduct[] = DEFAULT_BUNDLE, priced: readonly YallaProduct[] = []): YallaItem[] {
+  const has = (p: YallaProduct) => (p !== "yalla_exams" && !COMES_WITH[p]) || released.includes(p);
+  const products: YallaItem[] = YALLA_PRODUCTS.filter((p) => has(p) && (!COMES_WITH[p] || priced.includes(p)));
   return bundle.every(has) ? [...products, "bundle"] : products;
 }
 

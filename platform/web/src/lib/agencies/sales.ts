@@ -22,7 +22,7 @@ import { isStudioProject } from "../studio/section";
 import { accountYalla } from "../yalla/access";
 import { yallaCatalog } from "../yalla/catalog";
 import { BILLING_MONTHS, yallaPriceAsYallapp } from "../yalla/prices";
-import { holdingOf, isYallaItem, productsOfItem, yallaItemName, type YallaItem } from "../yalla/types";
+import { COMES_WITH, holdingOf, isYallaItem, productsOfItem, yallaItemName, type YallaItem } from "../yalla/types";
 import { agencyBilling, discountFor, payPlanFromBalance, type AgencyPayRefusal } from "./billing";
 import { BALANCE_CURRENCY, ledgerEntry } from "./ledger";
 import { wholesaleCents } from "./tiers";
@@ -248,8 +248,8 @@ export async function agencyOffersFor(
       const products = productsOfItem(item, catalog.bundle);
       // What a plan includes isn't sold; nor what the account has for good.
       if (products.some((p) => holdingOf(account.included, p))) continue;
-      // 321 Yalla Seasons comes with what the account has already.
-      if (item === "yalla_seasons" && !account.owned.yalla_seasons && holdingOf(account.owned, item)) continue;
+      // 321 It comes with what the account has already.
+      if (item !== "bundle" && COMES_WITH[item] && !account.owned[item] && holdingOf(account.owned, item)) continue;
       if (catalog.billing[item] === "once" && products.every((p) => account.owned[p] && isLifetimeEnd(account.owned[p]!.activeUntil))) continue;
       extra({ key: extraKey.yalla(item), kind: "yalla", period: catalog.billing[item], item, renews: null, name: yallaItemName(item, catalog.bundle), addon: null });
     }

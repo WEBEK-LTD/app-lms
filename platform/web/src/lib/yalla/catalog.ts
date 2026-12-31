@@ -42,7 +42,7 @@ export function catalogOf(setting: YallaProductsSetting | null | undefined, rele
     bundle,
     sites: Object.fromEntries(YALLA_PRODUCTS.map((p) => [p, yallaSitesOf(setting, p)])) as Record<YallaProduct, number>,
     latest,
-    items: yallaItemsOnSale(YALLA_PRODUCTS.filter((p) => latest[p]), bundle, prices.yalla_seasons.usdCents > 0),
+    items: yallaItemsOnSale(YALLA_PRODUCTS.filter((p) => latest[p]), bundle, YALLA_PRODUCTS.filter((p) => prices[p].usdCents > 0)),
   };
 }
 

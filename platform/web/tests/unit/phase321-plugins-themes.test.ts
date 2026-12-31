@@ -7,7 +7,7 @@ import { licensePageName } from "@/lib/app/label";
 import { PLUGIN_PRODUCTS } from "@/lib/data/types";
 import { megabytes, SHELF } from "@/lib/yalla/shelf";
 import { YALLA_PAGE } from "@/lib/yalla/notify";
-import { parseSiteInfo, yallaLicense, yallaSeasonsUpdate } from "@/lib/license/service";
+import { parseSiteInfo, yallaLicense, yallaEditorUpdate, yallaSeasonsUpdate } from "@/lib/license/service";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { accountYalla } from "@/lib/yalla/access";
 import { catalogOf } from "@/lib/yalla/catalog";
@@ -99,5 +99,20 @@ describe("321.5 Yalla Seasons", () => {
     const { store, client } = await has("yalla_theme");
     const offer = yallaOffer(await accountYalla(store, client, NOW), catalog.prices, "USD", 50, { items: catalog.items });
     expect(offer.items.find((i) => i.item === "yalla_seasons")).toMatchObject({ owned: true, finalCents: 4900 });
+  });
+
+  it("321.6 gives Yalla Editor with the theme, and not with Yalla LMS", async () => {
+    const editor = { ...release, id: "ed1", product: "yalla_editor" as const, blobKey: "plugin/yalla-editor-1.0.1.zip" };
+    const theme = await has("yalla_theme");
+    await theme.store.createRelease(editor);
+    expect(await yallaLicense(theme.store, site(theme.plain, "yalla_editor"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 200, body: { status: "active", products: ["yalla_theme", "yalla_editor"] } });
+    const query = new URLSearchParams({ license_key: theme.plain, site_url: "https://academy.test/", version: "1.0.0" });
+    expect(await yallaEditorUpdate(theme.store, query, NOW, (r) => `https://dl.test/${r.id}`, NO_FLOOR)).toMatchObject({ status: 200, body: { download_url: "https://dl.test/ed1" } });
+    const lms = await has("yalla_lms");
+    await lms.store.createRelease(editor);
+    expect(await yallaLicense(lms.store, site(lms.plain, "yalla_editor"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 403 });
+    expect(await checkYallaDownload(lms.store, new URL(yallaDownloadUrl("https://yallapp.test", lms.client.id, "ed1", "secret", NOW)), lms.client, "u1", "secret", NOW)).toMatchObject({ ok: false, reason: "not_yours" });
+    expect(catalogOf({ prices: { yalla_editor: { usdCents: 5900, egpCents: null } } }, [editor]).items).toContain("yalla_editor");
+    expect(catalogOf(null, [editor]).items).not.toContain("yalla_editor");
   });
 });

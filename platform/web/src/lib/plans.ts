@@ -130,10 +130,10 @@ export function plansForSale(plans: Record<Plan, PlanInfo>, family: PlanFamily):
  * unticks it. 237 `yalla_lms`: the Yalla LMS WordPress plugin (lms-plugin), included on the plans that have it.
  * 238 `yalla_theme`: the Yalla theme, the same way. Business has both; anyone else buys them, with or without a
  * plan, on Dashboard › Yalla LMS & theme (lib/yalla), with the plan's discount (Admin › Plans).
- * 251 `yalla_exams`: Yalla Exams, the same way. 321 `yalla_seasons`: Yalla Seasons, which comes with any of them. What a plan includes of these is set in Admin › Yalla LMS &
+ * 251 `yalla_exams`: Yalla Exams, the same way. 321 `yalla_seasons`: Yalla Seasons, which comes with any of them; `yalla_editor`: Yalla Editor, which comes with the theme. What a plan includes of these is set in Admin › Yalla LMS &
  * theme's rule table, which keeps these features in step (lib/yalla/rules.ts); the plans' forms no longer tick them.
  */
-export const PLAN_FEATURE_IDS = ["ios", "push", "offline_downloads", "page_editor", "page_editor_basic", "card_payments", "auto_rebuild", "auto_publish", "chat", "loyalty", "store_billing", "studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "rides", "instructors", "school", "taxi", "university", "market", "travel", "car_showroom", "realty", "yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons"] as const;
+export const PLAN_FEATURE_IDS = ["ios", "push", "offline_downloads", "page_editor", "page_editor_basic", "card_payments", "auto_rebuild", "auto_publish", "chat", "loyalty", "store_billing", "studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "rides", "instructors", "school", "taxi", "university", "market", "travel", "car_showroom", "realty", "yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "yalla_editor"] as const;
 export type PlanFeature = (typeof PLAN_FEATURE_IDS)[number];
 
 /** 103R Features only Studio plans have, so the regular plans' editor leaves them out (104 delivery companies are Studio projects). */
@@ -692,6 +692,12 @@ export const PLAN_FEATURES: PlanFeatureDef[] = [
     label: "Yalla Seasons",
     description: "Yalla Seasons, our WordPress plugin for the occasions' decorations, with its updates. It comes with each of the others.",
     enforced: "The license API's answer for Yalla Seasons (product yalla_seasons) and its updates (/plugin/yalla-seasons/info): active with the feature, or with any other Yalla product.",
+  },
+  {
+    id: "yalla_editor",
+    label: "Yalla Editor",
+    description: "Yalla Editor, our WordPress page builder for any theme, with its updates. It comes with the Yalla theme.",
+    enforced: "The license API's answer for Yalla Editor (product yalla_editor) and its updates (/plugin/yalla-editor/info): active with the feature, or with the Yalla theme.",
   },
   // 113.9
   {

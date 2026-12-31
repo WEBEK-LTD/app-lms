@@ -37,7 +37,7 @@ import { yallaSitesOf } from "../yalla/prices";
 import { planIncludedProducts } from "../yalla/rules";
 import { platformSetting } from "../settings/platform";
 import { isLifetimeEnd } from "../billing/periods";
-import { holdingOf, isYallaProduct, YALLA_PRODUCTS, type YallaCode, type YallaEntitlement, type YallaProduct } from "../yalla/types";
+import { COMES_WITH, comesWith, holdingOf, isYallaProduct, YALLA_PRODUCTS, type YallaCode, type YallaEntitlement, type YallaProduct } from "../yalla/types";
 
 /**
  * The license and update API from docs/api/platform.yaml, independent of HTTP
@@ -270,7 +270,7 @@ export function parseSiteInfo(body: unknown): { ok: true; value: SiteInfo } | { 
   const input = body as Record<string, unknown>;
   const { site_url: siteUrlRaw, plugin_version: pluginVersion } = input;
   // 237 Yalla LMS (238 and the Yalla theme) send their product and a YLMS- code: an app's license key by another name, or 238 an account's own code.
-  if (input.product !== undefined && !isYallaProduct(input.product)) return { ok: false, result: bad("product must be yalla_lms, yalla_theme, yalla_exams, yalla_seasons or left out.") };
+  if (input.product !== undefined && !isYallaProduct(input.product)) return { ok: false, result: bad("product must be yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor or left out.") };
   const product = isYallaProduct(input.product) ? input.product : undefined;
   const sent = input.license_key;
   if (typeof sent !== "string" || !sent.trim()) return { ok: false, result: bad("license_key is required.") };
@@ -635,7 +635,7 @@ export function parseUpdateQuery(params: URLSearchParams): { ok: true; value: Up
 /** The newest published release, by version number. */
 /** 238 A release zip's file name: yallapp-…, yalla-lms-… or yalla-… (the theme, as WordPress names its folder). */
 export function releaseFileBase(product: PluginProduct | null | undefined): string {
-  return product === "yalla_lms" ? "yalla-lms" : product === "yalla_theme" ? "yalla" : product === "yalla_exams" ? "yalla-exams" : product === "yalla_seasons" ? "yalla-seasons" : "yallapp";
+  return product === "yalla_lms" ? "yalla-lms" : product === "yalla_theme" ? "yalla" : product === "yalla_exams" ? "yalla-exams" : product === "yalla_seasons" ? "yalla-seasons" : product === "yalla_editor" ? "yalla-editor" : "yallapp";
 }
 
 export function latestRelease(releases: PluginRelease[], product: PluginProduct = "yallapp"): PluginRelease | null {
@@ -741,9 +741,9 @@ function productsOf(...holdings: Partial<Record<YallaProduct, unknown>>[]): Yall
   return YALLA_PRODUCTS.filter((p) => holdings.some((h) => h[p] !== undefined));
 }
 
-/** 321 The products an answer names: Yalla Seasons, which comes with any of them, only when it's what was asked about (so the others' answers are as they were). */
+/** 321 The products an answer names: one that comes with others (Yalla Seasons, Yalla Editor) only when it's what was asked about (so the others' answers are as they were). */
 function withAsked(products: YallaProduct[], asked: YallaProduct): YallaProduct[] {
-  return asked === "yalla_seasons" && products.length && !products.includes(asked) ? [...products, asked] : products;
+  return comesWith(asked, products) && !products.includes(asked) ? [...products, asked] : products;
 }
 
 /**
@@ -784,7 +784,7 @@ export async function yallaLicense(store: DataStore, site: SiteInfo, now: Date, 
 /** 237 The earlier name, for Yalla LMS. */
 export const yallaLmsLicense = yallaLicense;
 
-/** What the account had of a product, for the answer once it ended (321 Yalla Seasons: of any product, the last to end). */
+/** What the account had of a product, for the answer once it ended (321 one that comes with others: of any of them, the last to end). */
 function endedOf(entitlements: readonly YallaEntitlement[], product: YallaProduct): YallaEntitlement | undefined {
   return holdingOf(Object.fromEntries(entitlements.map((e) => [e.product, e])), product);
 }
@@ -811,7 +811,7 @@ async function appCodeAnswer(store: DataStore, license: License, client: Client,
   const ended = endedOf(entitlements, product);
   // 251 The plan's rule (its features until the team saves one) says whether it includes the product.
   const byPlan = planIncludedProducts(setting?.value, all, id);
-  if (state !== "active" && (byPlan.includes(product) || (product === "yalla_seasons" && byPlan.length > 0))) {
+  if (state !== "active" && (byPlan.includes(product) || comesWith(product, byPlan))) {
     return { status: 200, body: { ...statusBody(facts, plans, state, license, now, inactiveMessage(state, license)), products } };
   }
   if (ended) {
@@ -836,8 +836,8 @@ async function ownCodeAnswer(store: DataStore, code: YallaCode, product: YallaPr
   // and how many this product may be on. With 1 and 1, one website for every product, as in 238.
   const held = productsOf(account.included, account.owned);
   const maxSites = Math.max(1, ...held.map((p) => yallaSitesOf(setting?.value, p)));
-  // 321 Yalla Seasons goes wherever the products it comes with go.
-  const maxProductSites = product === "yalla_seasons" ? maxSites : yallaSitesOf(setting?.value, product);
+  // 321 One that comes with others goes wherever they go.
+  const maxProductSites = COMES_WITH[product] ? maxSites : yallaSitesOf(setting?.value, product);
   const onSite = rows.some((r) => r.siteUrl === site.siteUrl);
   // Another site, when the code has no room for one more: only a release frees one.
   if (!onSite && new Set(rows.map((r) => r.siteUrl)).size >= maxSites) return otherSite(mode);
@@ -874,7 +874,7 @@ export async function yallaClientOfCode(store: DataStore, code: string): Promise
 }
 
 function productName(product: YallaProduct): string {
-  return product === "yalla_theme" ? "Yalla theme" : product === "yalla_exams" ? "Yalla Exams" : product === "yalla_seasons" ? "Yalla Seasons" : "Yalla LMS";
+  return product === "yalla_theme" ? "Yalla theme" : product === "yalla_exams" ? "Yalla Exams" : product === "yalla_seasons" ? "Yalla Seasons" : product === "yalla_editor" ? "Yalla Editor" : "Yalla LMS";
 }
 
 /**
@@ -928,6 +928,11 @@ export function yallaExamsUpdate(store: DataStore, params: URLSearchParams, now:
 /** 321 GET /plugin/yalla-seasons/info: the same for Yalla Seasons (product yalla_seasons, which comes with any of the others). */
 export function yallaSeasonsUpdate(store: DataStore, params: URLSearchParams, now: Date, downloadUrl: (release: PluginRelease) => string, options: YallaAnswerOptions = {}): Promise<ApiResult<PluginReleaseBody>> {
   return yallaLmsUpdate(store, params, now, downloadUrl, { ...options, product: "yalla_seasons" });
+}
+
+/** 321 GET /plugin/yalla-editor/info: the same for Yalla Editor (product yalla_editor, which comes with the Yalla theme). */
+export function yallaEditorUpdate(store: DataStore, params: URLSearchParams, now: Date, downloadUrl: (release: PluginRelease) => string, options: YallaAnswerOptions = {}): Promise<ApiResult<PluginReleaseBody>> {
+  return yallaLmsUpdate(store, params, now, downloadUrl, { ...options, product: "yalla_editor" });
 }
 
 /**
