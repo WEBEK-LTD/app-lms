@@ -57,6 +57,26 @@ class LicenseStateTest extends TestCase {
 		$this->assertSame( 'expired', License_Client::state_of( self::status( array( 'expires_at' => '2026-10-01T09:00:00.000Z' ) ), strtotime( '2026-10-01T09:00:01Z' ) ) );
 	}
 
+	/** 320 The status keeps the free trial that ended, never paid for, and nothing the app wouldn't open. */
+	public function test_a_free_trial_that_ended_is_kept_with_its_page() {
+		$url    = 'https://platform.example/dashboard/open/app-1?to=license';
+		$status = array(
+			'status' => 'expired',
+			'trial'  => array( 'ended_at' => '2027-01-06T10:00:00.000Z', 'plan_url' => $url ),
+		);
+		$this->assertSame( array( 'ended_at' => '2027-01-06T10:00:00+00:00', 'plan_url' => $url ), License_Client::trial_of( $status ) );
+		// Any other plan that ended, an older platform, and every other status.
+		$this->assertNull( License_Client::trial_of( array( 'status' => 'expired', 'trial' => null ) ) );
+		$this->assertNull( License_Client::trial_of( array( 'status' => 'expired' ) ) );
+		foreach ( array( 'active', 'suspended', 'invalid' ) as $state ) {
+			$this->assertNull( License_Client::trial_of( array_merge( $status, array( 'status' => $state ) ) ) );
+		}
+		foreach ( array( 'http://platform.example/plans', 'javascript:alert(1)', 'https://', '', null, array() ) as $page ) {
+			$this->assertNull( License_Client::trial_of( array( 'status' => 'expired', 'trial' => array( 'ended_at' => '2027-01-06T10:00:00.000Z', 'plan_url' => $page ) ) ) );
+		}
+		$this->assertNull( License_Client::trial_of( array( 'status' => 'expired', 'trial' => array( 'ended_at' => 'soon', 'plan_url' => $url ) ) ) );
+	}
+
 	public function test_the_grace_covers_network_failures_before_the_end_only() {
 		$quiet = self::status( array( 'contacted_at' => self::NOW - 2 * 86400 ) );
 		$this->assertSame( 'active', License_Client::state_of( $quiet, self::NOW ) );

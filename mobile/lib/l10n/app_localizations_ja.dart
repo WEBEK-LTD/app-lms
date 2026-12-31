@@ -441,6 +441,17 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get trialEndedTitle => '無料トライアルは終了しました';
+
+  @override
+  String trialEndedMessage(String name) {
+    return '$nameの運営者がプランを選んで支払いを済ませると、すぐにまたご利用いただけます。';
+  }
+
+  @override
+  String get trialEndedChoose => 'プランを選ぶ';
+
+  @override
   String contactOwner(String name) {
     return '$nameに問い合わせる';
   }

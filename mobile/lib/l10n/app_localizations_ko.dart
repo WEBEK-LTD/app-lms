@@ -441,6 +441,17 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get trialEndedTitle => '무료 체험이 종료되었어요';
+
+  @override
+  String trialEndedMessage(String name) {
+    return '$name의 운영자가 요금제를 선택하고 결제하면 바로 다시 사용할 수 있어요.';
+  }
+
+  @override
+  String get trialEndedChoose => '요금제 선택';
+
+  @override
   String contactOwner(String name) {
     return '$name에 문의';
   }

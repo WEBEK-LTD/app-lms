@@ -1981,6 +1981,18 @@ active and the app's own license hasn't reached `expires_at`.
   not signed in asks the owner (the Contact button); our team can delete an
   app user from the client's page in the admin. `/delete-account` (Phase 66)
   is for Yallapp accounts.
+- **A free trial that is over** (Phase 320): the same stop, and the same
+  answers with `trial` added (`TrialEnded`: when the app stopped, and the
+  page its owner chooses a plan on) while nothing was ever paid for the app
+  (`trialEnded`, `lib/license/trial-ended.ts`). The hosted API adds it to its
+  503; a WordPress site gets it in its license status and passes it on
+  (plugin 0.4.64, `License_Client::trial_of`). An Android app put on the
+  phone from its file, all a trial gives, then says that the free trial has
+  ended, opens the page in the phone's browser ("Choose a plan") and asks
+  again when the person is back. An iPhone, an app that came from a store
+  and a company in Yallapp Courier show the common paused screen
+  (`_saysTrial`, `core/gate/gate_view.dart`): people who use a published app
+  never read of Yallapp, plans or payment.
 - **What stays**: the dashboard and Yallapp Business stay readable and
   editable for an expired app, as before (uploads to Media and notifications
   wait for the plan); nothing is deleted.
