@@ -19,6 +19,7 @@ const RELEASES = [
   ["yalla_exams", "yalla-exams/yalla-exams.php", "9.3.21"],
   ["yalla_seasons", "yalla-seasons/yalla-seasons.php", "9.3.21"],
   ["yalla_editor", "yalla-editor/yalla-editor.php", "9.3.21"],
+  ["yalla_store", "yalla-store/yalla-store.php", "9.3.21"],
   ["yalla_theme", "yalla/style.css", "9.3.21"],
 ] as const;
 let admin: Page;

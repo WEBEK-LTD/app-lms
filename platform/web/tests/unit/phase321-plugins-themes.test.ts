@@ -7,7 +7,7 @@ import { licensePageName } from "@/lib/app/label";
 import { PLUGIN_PRODUCTS } from "@/lib/data/types";
 import { megabytes, SHELF } from "@/lib/yalla/shelf";
 import { YALLA_PAGE } from "@/lib/yalla/notify";
-import { parseSiteInfo, yallaLicense, yallaEditorUpdate, yallaSeasonsUpdate } from "@/lib/license/service";
+import { parseSiteInfo, yallaLicense, yallaEditorUpdate, yallaSeasonsUpdate, yallaStoreUpdate } from "@/lib/license/service";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { accountYalla } from "@/lib/yalla/access";
 import { catalogOf } from "@/lib/yalla/catalog";
@@ -114,5 +114,21 @@ describe("321.5 Yalla Seasons", () => {
     expect(await checkYallaDownload(lms.store, new URL(yallaDownloadUrl("https://yallapp.test", lms.client.id, "ed1", "secret", NOW)), lms.client, "u1", "secret", NOW)).toMatchObject({ ok: false, reason: "not_yours" });
     expect(catalogOf({ prices: { yalla_editor: { usdCents: 5900, egpCents: null } } }, [editor]).items).toContain("yalla_editor");
     expect(catalogOf(null, [editor]).items).not.toContain("yalla_editor");
+  });
+
+  it("321.7 gives Yalla Store only to who has it, and Yalla Seasons with it", async () => {
+    const shop = { ...release, id: "st1", product: "yalla_store" as const, blobKey: "plugin/yalla-store-1.0.1.zip" };
+    const own = await has("yalla_store");
+    await own.store.createRelease(shop);
+    expect(await yallaLicense(own.store, site(own.plain, "yalla_store"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 200, body: { status: "active", products: ["yalla_store"] } });
+    expect(await yallaLicense(own.store, site(own.plain, "yalla_seasons"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 200, body: { status: "active" } });
+    const query = new URLSearchParams({ license_key: own.plain, site_url: "https://academy.test/", version: "1.0.0" });
+    expect(await yallaStoreUpdate(own.store, query, NOW, (r) => `https://dl.test/${r.id}`, NO_FLOOR)).toMatchObject({ status: 200, body: { download_url: "https://dl.test/st1" } });
+    const theme = await has("yalla_theme");
+    await theme.store.createRelease(shop);
+    expect(await yallaLicense(theme.store, site(theme.plain, "yalla_store"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 403 });
+    expect(await checkYallaDownload(theme.store, new URL(yallaDownloadUrl("https://yallapp.test", theme.client.id, "st1", "secret", NOW)), theme.client, "u1", "secret", NOW)).toMatchObject({ ok: false, reason: "not_yours" });
+    expect(catalogOf(null, [shop]).items).not.toContain("yalla_store");
+    expect(catalogOf({ prices: { yalla_store: { usdCents: 9900, egpCents: null } } }, [shop]).items).toContain("yalla_store");
   });
 });

@@ -19,6 +19,8 @@ export const DEFAULT_YALLA_PRICES: Record<YallaItem, YallaItemPrice> = {
   // 321 These come with others (COMES_WITH); no price (0) until the team sets one, and then they are sold on their own too.
   yalla_seasons: { usdCents: 0, egpCents: null },
   yalla_editor: { usdCents: 0, egpCents: null },
+  // 321 Yalla Store has no price until the team sets one, and isn't sold before.
+  yalla_store: { usdCents: 0, egpCents: null },
   bundle: { usdCents: 40000, egpCents: null },
 };
 

@@ -270,7 +270,7 @@ export function parseSiteInfo(body: unknown): { ok: true; value: SiteInfo } | { 
   const input = body as Record<string, unknown>;
   const { site_url: siteUrlRaw, plugin_version: pluginVersion } = input;
   // 237 Yalla LMS (238 and the Yalla theme) send their product and a YLMS- code: an app's license key by another name, or 238 an account's own code.
-  if (input.product !== undefined && !isYallaProduct(input.product)) return { ok: false, result: bad("product must be yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor or left out.") };
+  if (input.product !== undefined && !isYallaProduct(input.product)) return { ok: false, result: bad("product must be yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store or left out.") };
   const product = isYallaProduct(input.product) ? input.product : undefined;
   const sent = input.license_key;
   if (typeof sent !== "string" || !sent.trim()) return { ok: false, result: bad("license_key is required.") };
@@ -635,7 +635,7 @@ export function parseUpdateQuery(params: URLSearchParams): { ok: true; value: Up
 /** The newest published release, by version number. */
 /** 238 A release zip's file name: yallapp-…, yalla-lms-… or yalla-… (the theme, as WordPress names its folder). */
 export function releaseFileBase(product: PluginProduct | null | undefined): string {
-  return product === "yalla_lms" ? "yalla-lms" : product === "yalla_theme" ? "yalla" : product === "yalla_exams" ? "yalla-exams" : product === "yalla_seasons" ? "yalla-seasons" : product === "yalla_editor" ? "yalla-editor" : "yallapp";
+  return product === "yalla_lms" ? "yalla-lms" : product === "yalla_theme" ? "yalla" : product === "yalla_exams" ? "yalla-exams" : product === "yalla_seasons" ? "yalla-seasons" : product === "yalla_editor" ? "yalla-editor" : product === "yalla_store" ? "yalla-store" : "yallapp";
 }
 
 export function latestRelease(releases: PluginRelease[], product: PluginProduct = "yallapp"): PluginRelease | null {
@@ -837,7 +837,7 @@ async function ownCodeAnswer(store: DataStore, code: YallaCode, product: YallaPr
   const held = productsOf(account.included, account.owned);
   const maxSites = Math.max(1, ...held.map((p) => yallaSitesOf(setting?.value, p)));
   // 321 One that comes with others goes wherever they go.
-  const maxProductSites = COMES_WITH[product] ? maxSites : yallaSitesOf(setting?.value, product);
+  const maxProductSites = COMES_WITH[product]?.length ? maxSites : yallaSitesOf(setting?.value, product);
   const onSite = rows.some((r) => r.siteUrl === site.siteUrl);
   // Another site, when the code has no room for one more: only a release frees one.
   if (!onSite && new Set(rows.map((r) => r.siteUrl)).size >= maxSites) return otherSite(mode);
@@ -874,7 +874,7 @@ export async function yallaClientOfCode(store: DataStore, code: string): Promise
 }
 
 function productName(product: YallaProduct): string {
-  return product === "yalla_theme" ? "Yalla theme" : product === "yalla_exams" ? "Yalla Exams" : product === "yalla_seasons" ? "Yalla Seasons" : product === "yalla_editor" ? "Yalla Editor" : "Yalla LMS";
+  return product === "yalla_theme" ? "Yalla theme" : product === "yalla_exams" ? "Yalla Exams" : product === "yalla_seasons" ? "Yalla Seasons" : product === "yalla_editor" ? "Yalla Editor" : product === "yalla_store" ? "Yalla Store" : "Yalla LMS";
 }
 
 /**
@@ -933,6 +933,11 @@ export function yallaSeasonsUpdate(store: DataStore, params: URLSearchParams, no
 /** 321 GET /plugin/yalla-editor/info: the same for Yalla Editor (product yalla_editor, which comes with the Yalla theme). */
 export function yallaEditorUpdate(store: DataStore, params: URLSearchParams, now: Date, downloadUrl: (release: PluginRelease) => string, options: YallaAnswerOptions = {}): Promise<ApiResult<PluginReleaseBody>> {
   return yallaLmsUpdate(store, params, now, downloadUrl, { ...options, product: "yalla_editor" });
+}
+
+/** 321 GET /plugin/yalla-store/info: the same for Yalla Store (product yalla_store). */
+export function yallaStoreUpdate(store: DataStore, params: URLSearchParams, now: Date, downloadUrl: (release: PluginRelease) => string, options: YallaAnswerOptions = {}): Promise<ApiResult<PluginReleaseBody>> {
+  return yallaLmsUpdate(store, params, now, downloadUrl, { ...options, product: "yalla_store" });
 }
 
 /**
