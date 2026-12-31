@@ -100,7 +100,9 @@ html[dir=rtl] .yl-theme div.product .product_title{letter-spacing:0;line-height:
 .yl-theme div.product .summary .price{display:block;font-size:34px;font-weight:800;letter-spacing:-.04em;margin:18px 0 6px;color:var(--ink)}
 .yl-theme div.product .summary .price del{font-size:16px}
 .yl-theme div.product .woocommerce-product-details__short-description{color:var(--mut);margin:14px 0 22px;font-size:15.5px}
-.yl-theme div.product form.cart{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}
+.yl-theme div.product form.cart{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+/* One at a time (a course): no quantity box, so no gap for it either. */
+.yl-theme div.product form.cart .quantity:has(> input[type="hidden"]){display:none}
 .yl-theme div.product form.cart .single_add_to_cart_button{flex:1;min-height:50px;font-size:15px}
 .yl-theme div.product form.cart.variations_form{display:block}
 .yl-theme div.product table.variations{margin-bottom:16px;width:100%}
@@ -291,6 +293,9 @@ html[dir=rtl] .yl-theme div.product .product_title{letter-spacing:0;line-height:
 .yl-theme .wc-block-components-radio-control-accordion-option,.yl-theme .wc-block-components-radio-control__option{border-radius:14px}
 .yl-theme .wc-block-cart-items__row{border-color:var(--line)}
 .yl-theme .wc-block-components-product-name{font-weight:700;color:var(--ink);text-decoration:none}
+/* The block checkout on a phone: its lines stop at the card's edges; its lists look like its fields. */
+.yl-theme .wc-block-checkout__main{overflow-x:clip}
+.yl-theme .wc-blocks-components-select__container{border-color:transparent!important;border-radius:var(--r-sm);background:var(--soft)}
 .yl-theme .wc-block-components-checkout-step__title{font-weight:700;letter-spacing:-.02em}
 
 /* ------------------------------------------------------------ responsive */
