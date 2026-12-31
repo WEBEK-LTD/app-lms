@@ -12,7 +12,7 @@ import { kit } from "./studio-page/classes";
  * charged today, then Stripe ends the trial and charges it. The amount shown
  * goes with it, and the server charges nothing when it isn't that any more.
  */
-export function StartPlan({ id, amount, cents, className = `${kit.main} h-10` }: {
+export function StartPlan({ id, amount, cents, className = `${kit.main} h-10 max-sm:basis-full` }: {
   /** Our subscription's ID. */
   id: string;
   /** What is charged now, as it's written: "$200". */

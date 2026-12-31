@@ -365,7 +365,9 @@ export async function confirmCheckout(account: PaymentAccount, expected: Expecte
     // 320 A free trial of ours: complete, nothing due, and a subscription that charges later.
     if (expected.trial && !session.subscription) return { paid: false, reason: "unpaid" };
     if (!session.paid && !(expected.trial && session.nothingDue)) return { paid: false, reason: "unpaid" };
-    if (session.reference !== expected.reference || session.amountCents !== expected.amountCents || session.currency !== expected.currency) return { paid: false, reason: "mismatch" };
+    // 320 With nothing due there is no amount to compare, whatever total its session shows (what the plan costs is read from the subscription).
+    const free = Boolean(expected.trial && session.nothingDue);
+    if (session.reference !== expected.reference || (!free && session.amountCents !== expected.amountCents) || session.currency !== expected.currency) return { paid: false, reason: "mismatch" };
     // 291.4 A subscription's session: its first invoice is the payment (each renewal's invoice is another one).
     if (session.subscription) {
       return { paid: true, paymentId: (session.invoice ?? session.subscription).slice(0, 64), transactionIds: [], subscription: { id: session.subscription, customer: session.customer ?? null } };
