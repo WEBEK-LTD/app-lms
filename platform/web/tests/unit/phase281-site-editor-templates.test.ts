@@ -108,11 +108,11 @@ const BEFORE: Record<string, Record<L, string>> = {
   "doc:create-account": { en: "d3fa62c6039c71b267a0c6f4e4c899e88e0915e91ec5f728fae3efdbc03ac2db", ar: "a3eda8add8210a577a6ac5d72f70074726594db428272496f26387ca191fa73e", tr: "b3689bc9258e8006b0e1ed52517a077d3ab091db8f6e1dbce47e8f9d76fa21bc" },
   "doc:yallapp-business": { en: "3d11f181fa1ad20180bfd39bc742539f14e9493678f31120efe2bc427fbe8688", ar: "f6ca1c87811a07bd5626a5fa3005595ee9b39a6c157ccda0402949d437d8d552", tr: "202b218d15a870b1d5dfc1221da8af9b063ab96e4025522083071505d193d922" },
   "doc:yallapp-studio": { en: "55635f20b5053762269e1fbf32ccb21ca243a289a690d00cb8c81eaacb70802d", ar: "93504fffe88aa08363e0bb1dfd7e149583d67e1814fb1a66b3ad493901664ee2", tr: "0edbfd807ae9fb9c44f93387f6075dfb91d92e6e57a6d94f5813e962b2d8c1bc" },
-  "occasion:black-friday": { en: "18501fbf55377062bec0dad0862c08ff05f9bf5c789fdd711fc2025f1a02f7c1", ar: "f11176c62b1b31dfc28a2fd094661875858c09cd6cf29d9452157b478feca8d7", tr: "38035654aed9855d6c85a46d2009f0ac3112b474dd30a3f4a34064b69f454c5d" },
-  "occasion:black-friday@live": { en: "7ee636da14180ae01008be3c23271b9056ed8db78b0ce294a51c3d9e8ff555f6", ar: "dfbf22e6faaf1299feef294b76b7b54b3543cbfc0797dd22f5aff6b057043bb2", tr: "9580b17dceeab4ec79b5d5adea018cf39e9421c5aaf5b8d5b13127a307566cb7" },
+  "occasion:black-friday": { en: "44cef9740c86bdfccd07a25dfbc65b71c37e5c07445988047678f459a156ae77", ar: "9ea23b43829db8b6483068fdcecfddcbeed46784766ba3461637e05f662c2c93", tr: "e64826c4b2fc2f3f36e1e63dabddbeb97909b803791e42314ea95a8fcd4cb17b" },
+  "occasion:black-friday@live": { en: "f30a5d2d7a81e795336bb1fa7435f16ed4d07a1605ec138ada22405c65b45246", ar: "2d46e7c0e2f441a4dbece4859414feca5d971f266aed4474fed7801a5b23de78", tr: "00fbd630e78b2e0f8d357c0ee4c58aa5ca657c15265ffcbf7f4ee3574df63abd" },
   "occasion:new-year": { en: "20a2390d0669f8c04bac0abe5fbacdbfbe0ca6886eb1f2087897cc368bca358b", ar: "847e0ad2c4303f6ebb31b6029754bb392e702855818c277321d9367dab6a62c3", tr: "5432e6f8e05819cd36138ca4ba357bdc54113a9c8b7483fdb56cd1ce23d97cc9" },
   "occasion:new-year@upcoming": { en: "20a2390d0669f8c04bac0abe5fbacdbfbe0ca6886eb1f2087897cc368bca358b", ar: "847e0ad2c4303f6ebb31b6029754bb392e702855818c277321d9367dab6a62c3", tr: "5432e6f8e05819cd36138ca4ba357bdc54113a9c8b7483fdb56cd1ce23d97cc9" },
-  "occasion:new-year@live": { en: "6c08d598c8082fb64f80afe0cf413cc36cf6bc0e1c013098d0e2bf175f460a3d", ar: "e5c71257e314a3e4146da73bb55cd3eca850acd4fe171e827e015f606176ad16", tr: "8c3dd0843d86ed5574eb2e725fdbd85fe681b4c3d3118d90ad49e8e6550f05f9" },
+  "occasion:new-year@live": { en: "10e67658a2d07402753c17ce1e3c7107930beeef19639bea1998dbad89e739d8", ar: "46fd659032e4d89eba5edca9f0bcba8da6c325d2edc347a57f7b0514c3ec066a", tr: "0a98cd909385de217f01846a2b58eed010d9a3e42c939928a669fe95bde55a1d" },
 };
 
 const section = (type: string, patch: Partial<SiteSection> = {}): SiteSection => ({ ...newSection(type), ...patch });

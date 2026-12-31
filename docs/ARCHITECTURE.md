@@ -2385,10 +2385,10 @@ platform, its own API):
 - **What is charged.** Dollars, through Yallapp's own Stripe or PayPal
   account (platform settings `stripe` and `paypal`, secrets encrypted), and
   pounds through Kashier or Fawaterk where the team offers them
-  (`chargeCurrencyFor`, lib/billing/prices.ts). 325 Every price opens in
-  dollars, and Stripe's page stays in them (`ownCurrencyOnly`: no Adaptive
-  Pricing); a visitor may still look at another currency on our own pages.
-  A client's own shop keeps its currencies. Nothing is made in Stripe's
+  (`chargeCurrencyFor`, lib/billing/prices.ts). 325 Every price on our
+  pages opens in dollars, wherever the visitor is; they may choose another
+  currency to look at, and Stripe's page may show them theirs (Adaptive
+  Pricing). Nothing is made in Stripe's
   or PayPal's dashboards beforehand: a payment carries what is bought.
 - **What renews.** A period of 1, 6, 12, 24 or 36 months paid by card is a
   Stripe subscription; 1 or 12 months with PayPal a PayPal one (`renewsBy`,

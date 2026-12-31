@@ -105,8 +105,7 @@ describe("291.2 the pages render dollars, one copy for everyone", () => {
       expect(html).toMatch(/<option value="USD" selected="">USD<\/option>/);
       expect(html).toContain(m.currencyLabel);
       expect(html).toContain(m.currencyLineUsd.replace(/'/g, "&#x27;"));
-      // 325 Stripe's page is in dollars too: nothing says it may be in the visitor's own currency.
-      expect(`${m.currencyLineUsd} ${m.currencyLineOther}`).not.toContain("Stripe");
+      expect(m.currencyLineUsd).toContain("Stripe");
       expect(m.currencyAbout.length).toBeGreaterThan(0);
     }
   });

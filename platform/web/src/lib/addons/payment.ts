@@ -143,7 +143,6 @@ export async function startAddonPayment(deps: {
       reference: `plan-${payment.id}`,
       amountCents: payment.amountCents,
       currency: payment.currency,
-      ownCurrencyOnly: true,
       description: name,
       lines: [{ id: `addon-${addon.id}`, name, cents: payment.amountCents, category: addonEnds(deps.billing) ? "Subscription" : "Service", digital: true }],
       customer: {

@@ -104,7 +104,7 @@ test("291.2 the pricing page shows dollars for everyone, Egypt included, and eac
   await expect(cards.locator('[data-plan="pro"]')).toContainText("On request");
   const picker = egypt.locator("[data-currency-picker]").first();
   await expect(picker.getByRole("combobox")).toHaveValue("USD");
-  await expect(picker).toContainText("Charged in US dollars. Your bank may convert the amount at its own rate.");
+  await expect(picker).toContainText("Charged in US dollars. Stripe can show the amount in your currency at checkout.");
   expect((await egypt.locator('script[type="application/ld+json"]').allTextContents()).join("")).toContain('"priceCurrency":"USD"');
   // 291.10 Pounds chosen: the dollars at the day's rate, "about", like any currency (never the team's own pounds), and remembered.
   await egypt.route("**/api/rates/EGP", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ currency: "EGP", perDollar: 48.5, date: "2026-12-22" }) }));

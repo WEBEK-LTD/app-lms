@@ -258,7 +258,7 @@ Bir uygulamanın paketi bitmeden 7 gün ve 1 gün önce ve bittiği gün, kartla
 
 İlk dönem için de yenilemek için de uygulamanızın **Lisans ve paket** (veya **Paket**) sayfasında ödersiniz. Dönemi seçin, ardından paketinize basın: düğmesi, ABD doları olarak kartla ödeyeceğiniz güvenli Stripe sayfasını açar. Ödeme onaylandığında bir e-posta alırsınız; her ödemenin makbuzu aynı sayfada **Ödemeler** altında yer alır. Ödemenizi WhatsApp'tan ekibimizle de ayarlayabilirsiniz.
 
-Fiyatlar ABD dolarıdır. Günün kuruyla başka bir para biriminde yaklaşık fiyatı görmek için onu fiyatlar sayfasında veya panelinizde seçin: tahsilat yine ABD doları olarak yapılır ve bankanız tutarı kendi kuruyla çevirebilir. Makbuz tahsil edilen tutarı gösterir.
+Fiyatlar ABD dolarıdır. Günün kuruyla başka bir para biriminde yaklaşık fiyatı görmek için onu fiyatlar sayfasında veya panelinizde seçin: tahsilat yine ABD doları olarak yapılır ve Stripe ödeme sırasında tutarı kendi para biriminizde gösterebilir. Makbuz tahsil edilen tutarı gösterir.
 
 ## Kuponlar
 

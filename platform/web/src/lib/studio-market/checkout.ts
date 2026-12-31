@@ -206,7 +206,6 @@ export async function startTemplateCheckout(deps: CheckoutDeps, input: TemplateC
         reference: `tpl-${order.id}`,
         amountCents: order.amountCents,
         currency: order.currency as "EGP" | "USD",
-        ownCurrencyOnly: true,
         description: name,
         lines: [{ id: `template-${template.id}`, name, cents: order.amountCents, category: "Design", digital: true }],
         customer: {

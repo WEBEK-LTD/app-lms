@@ -3445,7 +3445,7 @@ We email you, and show a notice on your dashboard, 7 days and 1 day before an ap
 
 You pay on your app's **License & plan** page (or **Plan**), for its first period and to renew. Choose the period, then press your plan: its button opens Stripe's secure page, where you pay by card in US dollars. You get an email when the payment is confirmed, and a receipt for each payment under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
 
-Prices are in US dollars. To see an approximate price in another currency at today's rate, choose it on the pricing page or in your dashboard: the charge is still in US dollars, and your bank may convert it at its own rate. The receipt shows the amount charged.
+Prices are in US dollars. To see an approximate price in another currency at today's rate, choose it on the pricing page or in your dashboard: the charge is still in US dollars, and Stripe can show the amount in your currency at checkout. The receipt shows the amount charged.
 
 ## Coupons
 

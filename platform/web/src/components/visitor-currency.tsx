@@ -108,7 +108,7 @@ export function VisitorPrice({ usd, about, className }: { usd: number; about: st
 export interface CurrencyWords {
   /** "Currency". */
   label: string;
-  /** "Charged in US dollars. Your bank may convert the amount at its own rate." */
+  /** "Charged in US dollars. Stripe can show the amount in your currency at checkout." */
   usd: string;
   /** "About, at today's rate. …": any other currency, pounds included. */
   other: string;
@@ -116,8 +116,8 @@ export interface CurrencyWords {
 
 /**
  * The currency select and one line under it, in the colours of the text
- * around it (light and dark bands alike): the charge is in dollars, and a
- * bank may convert it. `lang`: the currencies' names in the page's language.
+ * around it (light and dark bands alike): the charge is in dollars and
+ * Stripe shows the visitor's currency at checkout. `lang`: the currencies' names in the page's language.
  */
 export function CurrencyPicker({ lang, words, className = "" }: { lang: string; words: CurrencyWords; className?: string }) {
   const { currency, rate } = useVisitorCurrency();

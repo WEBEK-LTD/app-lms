@@ -66,8 +66,6 @@ describe("291.4 Stripe renews Yallapp's plans", () => {
     expect(url).toBe("https://checkout.stripe.test/cs_1");
     const form = stripe.state.session!.form;
     expect(form.get("mode")).toBe("subscription");
-    // 325 In dollars on Stripe's page too, whatever its Adaptive Pricing setting says.
-    expect(form.get("adaptive_pricing[enabled]")).toBe("false");
     expect(form.get("line_items[0][price_data][recurring][interval]")).toBe("month");
     expect(form.get("line_items[0][price_data][recurring][interval_count]")).toBe("1");
     expect(form.get("line_items[0][price_data][unit_amount]")).toBe("2000");

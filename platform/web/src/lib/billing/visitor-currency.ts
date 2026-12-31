@@ -7,8 +7,9 @@ import { centsStep, isCurrencyCode, PREFERRED_CURRENCIES, roundToCurrency } from
  * December: "the dollar is the base"; before, the first one was guessed from
  * the browser's region). A choice is remembered, and each price is then shown
  * as "about €27": the dollars at the day's rate (lib/money/rates.ts, read from
- * /api/rates/<code>). The charge is in dollars, on Stripe's page too
- * (payments/provider.ts `ownCurrencyOnly`). 291.10 Pounds are no exception: the team's own price for paying in pounds isn't shown here. No
+ * /api/rates/<code>). The charge stays in dollars, and Stripe shows the
+ * amount in the visitor's currency at checkout. 291.10 Pounds are no
+ * exception: the team's own price for paying in pounds isn't shown here. No
  * server code: client components (components/visitor-currency.tsx) read it.
  */
 

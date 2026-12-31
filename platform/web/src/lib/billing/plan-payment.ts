@@ -181,7 +181,6 @@ export async function startPlanPayment(
       reference: `plan-${payment.id}`,
       amountCents: payment.amountCents,
       currency: payment.currency,
-      ownCurrencyOnly: true,
       description: name,
       lines: [
         { id: `plan-${plan.id}`, name, cents: planCents, category: "Subscription", digital: true },
@@ -612,7 +611,6 @@ export async function startTopUpPayment(
       reference: `plan-${payment.id}`,
       amountCents: payment.amountCents,
       currency: payment.currency,
-      ownCurrencyOnly: true,
       description: name,
       lines: [{ id: "agency-topup", name, cents: payment.amountCents, category: "Subscription", digital: true }],
       customer: {

@@ -71,8 +71,8 @@ export function shownPrice(price: YallappPrice, display: DisplayCurrency, egpPer
 
 /**
  * What each of Yallapp's gateways charges in: Kashier and Fawaterk in
- * pounds; 291.3 Stripe and PayPal in dollars (`usdCentsOf`; 325 Stripe's page
- * shows dollars too, not the client's own currency);
+ * pounds; 291.3 Stripe and PayPal in dollars (`usdCentsOf`: Stripe shows the
+ * client their own currency at checkout where its Adaptive Pricing applies);
  * iyzico (no pounds) in dollars.
  */
 export function chargeCurrencyFor(provider: PaymentProviderId): DisplayCurrency {

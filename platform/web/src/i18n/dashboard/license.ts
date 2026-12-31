@@ -8,7 +8,7 @@ export const en = {
   // 291.3 How to pay: card (Stripe) or PayPal in dollars, or pounds; 291.6 what renews on its own.
   payWith: "Pay with",
   gatewayStripe: "Card, in US dollars",
-  gatewayStripeHint: "Through Stripe, in US dollars. Your bank may convert the amount at its own rate.",
+  gatewayStripeHint: "Through Stripe, which can show the price in your own currency at checkout.",
   gatewayPaypal: "PayPal, in US dollars",
   gatewayPaypalHint: "Your PayPal balance or the cards in your PayPal account.",
   gatewayPounds: "Egyptian pounds",
@@ -386,7 +386,7 @@ export const ar: Messages = {
   // 291.3 طريقة الدفع؛ 291.6 اللي بيتجدد لوحده.
   payWith: "طريقة الدفع",
   gatewayStripe: "كارت، بالدولار الأمريكي",
-  gatewayStripeHint: "عن طريق Stripe بالدولار، والبنك ممكن يحوّل المبلغ لعملتك بسعره.",
+  gatewayStripeHint: "عن طريق Stripe، وممكن يعرضلك السعر بعملتك وقت الدفع.",
   gatewayPaypal: "PayPal، بالدولار الأمريكي",
   gatewayPaypalHint: "رصيدك في PayPal أو الكروت اللي على حسابك فيه.",
   gatewayPounds: "الجنيه المصري",
@@ -735,7 +735,7 @@ export const tr: Messages = {
   // 291.3 Ödeme yöntemi; 291.6 kendiliğinden yenilenenler.
   payWith: "Ödeme yöntemi",
   gatewayStripe: "Kart, ABD doları ile",
-  gatewayStripeHint: "Stripe üzerinden, ABD doları olarak. Bankanız tutarı kendi kuruyla çevirebilir.",
+  gatewayStripeHint: "Stripe üzerinden; ödeme sırasında fiyatı kendi para biriminizde gösterebilir.",
   gatewayPaypal: "PayPal, ABD doları ile",
   gatewayPaypalHint: "PayPal bakiyeniz veya PayPal hesabınızdaki kartlar.",
   gatewayPounds: "Mısır lirası",
