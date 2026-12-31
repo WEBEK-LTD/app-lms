@@ -17,7 +17,7 @@ import { ProductPageView } from "./product-frame";
 const COURIER_SEO_TITLE: Record<Lang, string> = {
   en: "Yallapp Courier: the app for delivery couriers",
   ar: "Yallapp Courier: تطبيق المندوبين لشركات التوصيل",
-  tr: "Yallapp Courier: teslimat kuryeleri için uygulama",
+  tr: "Yallapp Courier: firmanız için kurye uygulaması",
 };
 
 export async function courierPageMetadata(lang: Lang): Promise<Metadata> {

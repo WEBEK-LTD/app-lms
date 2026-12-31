@@ -540,7 +540,7 @@ export function leadOver(c: Competitor): { ours: number; total: number } {
   return { ours: leadRows(c).length, total };
 }
 
-/** The pages' own words, in every language. */
+/** The pages' own words, in every language. 322 A competitor's page is titled with the search it answers ("AppMySite alternative"). */
 export interface CompareText {
   nav: string;
   eyebrow: string;
@@ -588,9 +588,9 @@ export const COMPARE_TEXT: Record<Lang, CompareText> = {
       "Every feature of Yallapp's regular apps and Yallapp Studio projects next to AppMySite, MobiLoud, Appy Pie, GoodBarber, FlutterFlow and Adalo, from their own websites.",
     metaTitle: "Yallapp vs other app builders",
     metaDescription: "Yallapp compared with AppMySite, MobiLoud, Appy Pie, GoodBarber, FlutterFlow and Adalo: stores, WordPress, LMS, Arabic, delivery, taxi and schools.",
-    vsTitle: "Yallapp vs {name}",
+    vsTitle: "{name} alternative: Yallapp vs {name}",
     vsIntro: "{what} Here is every Yallapp feature next to what {name}'s own website lists.",
-    vsMetaTitle: "Yallapp vs {name}",
+    vsMetaTitle: "{name} alternative: features side by side",
     vsMetaDescription: "Yallapp vs {name}, feature by feature: app stores, publishing, content sources, Arabic and Turkish, payments, chat, analytics and Studio projects.",
     regular: "Regular apps",
     regularText: "Apps for a business, from its website, a platform or no website at all.",
@@ -626,9 +626,9 @@ export const COMPARE_TEXT: Record<Lang, CompareText> = {
       "كل ميزة في تطبيقات Yallapp العادية ومشاريع Yallapp Studio بجانب AppMySite وMobiLoud وAppy Pie وGoodBarber وFlutterFlow وAdalo، من مواقعهم نفسها.",
     metaTitle: "Yallapp مقارنةً بمنشئي التطبيقات الآخرين",
     metaDescription: "مقارنة Yallapp بـ AppMySite وMobiLoud وAppy Pie وGoodBarber وFlutterFlow وAdalo: المتاجر وWordPress والتعليم والعربية والتوصيل والتاكسي والمدارس.",
-    vsTitle: "Yallapp مقابل {name}",
+    vsTitle: "بديل {name}: مقارنة بين Yallapp و{name}",
     vsIntro: "{what} هذه كل ميزة في Yallapp بجانب ما يذكره موقع {name} نفسه.",
-    vsMetaTitle: "Yallapp مقابل {name}",
+    vsMetaTitle: "بديل {name}: مقارنة ميزة بميزة",
     vsMetaDescription: "Yallapp مقابل {name} ميزةً بميزة: متاجر التطبيقات والنشر ومصادر المحتوى والعربية والتركية والدفع والمحادثة والتحليلات ومشاريع Studio.",
     regular: "التطبيقات العادية",
     regularText: "تطبيقات لنشاط تجاري، من موقعه أو منصة أو بلا موقع.",
@@ -664,9 +664,9 @@ export const COMPARE_TEXT: Record<Lang, CompareText> = {
       "Yallapp'in normal uygulamalarının ve Yallapp Studio projelerinin tüm özellikleri; AppMySite, MobiLoud, Appy Pie, GoodBarber, FlutterFlow ve Adalo'nun kendi siteleriyle yan yana.",
     metaTitle: "Yallapp ve diğer uygulama oluşturucular",
     metaDescription: "Yallapp; AppMySite, MobiLoud, Appy Pie, GoodBarber, FlutterFlow ve Adalo ile: mağazalar, WordPress, LMS, Arapça, teslimat, taksi ve okullar.",
-    vsTitle: "Yallapp ve {name}",
+    vsTitle: "{name} alternatifi: Yallapp ve {name}",
     vsIntro: "{what} Yallapp'in her özelliği, {name} sitesinin kendi listesiyle yan yana.",
-    vsMetaTitle: "Yallapp ve {name}",
+    vsMetaTitle: "{name} alternatifi: özellik karşılaştırması",
     vsMetaDescription: "Yallapp ve {name}, özellik özellik: uygulama mağazaları, yayın, içerik kaynakları, Arapça ve Türkçe, ödeme, sohbet, analiz ve Studio projeleri.",
     regular: "Normal uygulamalar",
     regularText: "Bir işletme için; web sitesinden, bir platformdan ya da sitesiz uygulamalar.",

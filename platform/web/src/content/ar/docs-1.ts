@@ -159,7 +159,7 @@ export const AR_DOCS_1: Record<string, DocTranslation> = {
 `,
   },
   "wordpress-plugin": {
-    title: "تثبيت إضافة WordPress",
+    title: "تثبيت إضافة ووردبريس (WordPress) وربط موقعك بتطبيقك",
     description: "ثبّت إضافة Yallapp التي تربط موقع WordPress الخاص بك بتطبيقك، واختر إعداداتها.",
     body: `تربط إضافة Yallapp موقع WordPress الخاص بك بتطبيقك. تتعرّف على إضافة الدورات أو المتجر أو الحجز لديك وتقدّم محتواها لتطبيقك مباشرةً. تثبّتها مرة واحدة، وتتحدّث كأي إضافة أخرى.
 

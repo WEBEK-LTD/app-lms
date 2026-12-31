@@ -159,7 +159,7 @@ Web sitesi adımını yeniden açıp başka bir kaynak seçin. Bir sonraki derle
 `,
   },
   "wordpress-plugin": {
-    title: "WordPress eklentisini kurun",
+    title: "WordPress eklentisini kurun ve sitenizi uygulamanıza bağlayın",
     description: "WordPress web sitenizi uygulamanıza bağlayan Yallapp eklentisini kurun ve ayarlarını seçin.",
     body: `Yallapp eklentisi WordPress web sitenizi uygulamanıza bağlar. Kurs, mağaza veya randevu eklentinizi bulur ve içeriğini uygulamanıza canlı olarak sunar. Onu bir kez kurarsınız ve diğer eklentiler gibi güncellenir.
 

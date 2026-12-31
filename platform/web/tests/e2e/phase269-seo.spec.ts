@@ -1,11 +1,15 @@
 import { expect, test, type Page } from "@playwright/test";
 import { E2E } from "../../playwright.config";
+import { DOCS } from "../../src/content/docs";
 
 /**
  * 269 Admin › SEO: the SEO bot's pages. The bot reads no competitor page
  * here (its page budget is set to 0 first), and Search Console isn't set up
  * on the e2e server, so nothing leaves the machine.
  */
+
+/** A guide whose own title is the one search engines show (lib/search-titles.ts has the others'), and which no other test reads by its title. */
+const GUIDE = DOCS.find((d) => d.slug === "several-apps")!;
 
 async function signIn(page: Page) {
   await page.goto("/sign-in");
@@ -71,6 +75,13 @@ test("Admin › SEO: settings, competitors, pause, a run, its changes and an und
   await tabs.getByRole("link", { name: "Keywords" }).click();
   await expect(page.getByText("Search Console isn't set up on the server yet")).toBeVisible();
 
+  // The site's own texts leave it nothing to fix (322): the team makes a guide's title too long to show whole.
+  await page.goto(`/admin/content/${encodeURIComponent(GUIDE.key)}`);
+  await page.getByLabel("Title", { exact: true }).fill("Everything there is to know about the documents Google Play and the App Store ask every new app for");
+  await page.getByRole("button", { name: "Save and publish" }).click();
+  await expect(page.getByText(/ saved\. It shows on the website now\./)).toBeVisible();
+  await page.goto("/admin/seo");
+
   // Working again, a run fixes titles and descriptions and logs each change.
   await tabs.getByRole("link", { name: "Overview" }).click();
   await page.getByRole("button", { name: "Resume the bot" }).click();
@@ -92,6 +103,10 @@ test("Admin › SEO: settings, competitors, pause, a run, its changes and an und
 
   // The page that was changed answers with its text.
   expect((await request.get(path)).ok()).toBe(true);
+  // The guide's own title again, as the other checks expect it.
+  await page.goto(`/admin/content/${encodeURIComponent(GUIDE.key)}`);
+  await page.getByRole("button", { name: "Back to the default text" }).click();
+  await expect(page.getByText("Back to the default text. The website shows it now.")).toBeVisible();
 
   // The search palette finds the SEO pages.
   await page.goto("/admin/watching");

@@ -49,13 +49,13 @@ export const TR_SITE: SiteContentTranslation = {
   },
   "solution-rides": {
     eyebrow: "Yolculuk ve taksi uygulamaları",
-    title: "Yolculuklarınız ve taksileriniz, yolcularınızın haritasında",
-    intro: "Yolcular haritada yolculuk ister ve sürücüyü canlı takip eder; sürücüleriniz kendi uygulamalarında yolculuk alır, hepsi Yallapp Studio'dan yönetilir.",
+    title: "Firmanızın adını taşıyan taksi çağırma uygulaması",
+    intro: "Yolculuklarınız ve taksileriniz, yolcularınızın haritasında: yolcular yolculuk ister ve sürücüyü canlı takip eder; sürücüleriniz kendi uygulamalarında yolculuk alır, hepsi Yallapp Studio'dan yönetilir.",
   },
   "solution-school": {
     eyebrow: "Okul uygulamaları",
-    title: "Okulunuzun günü, her ailenin cebinde",
-    intro: "Öğrenciler ve veliler okulunuzun uygulamasında, öğretmenler ve personel personel uygulamasında: ders programı, ödevler, kapıda giriş, servis, kütüphane ve veli alanı, hepsi Yallapp Studio'dan yönetilir.",
+    title: "Okulunuzun adını taşıyan veli ve öğrenci uygulaması",
+    intro: "Okulunuzun günü, her ailenin cebinde: öğrenciler ve veliler okulunuzun uygulamasında, öğretmenler ve personel personel uygulamasında; ders programı, ödevler, kapıda giriş, servis, kütüphane ve veli alanı, hepsi Yallapp Studio'dan yönetilir.",
   },
   "solution-university": {
     eyebrow: "Üniversite uygulamaları",
@@ -79,24 +79,24 @@ export const TR_SITE: SiteContentTranslation = {
   },
   "solution-delivery": {
     eyebrow: "Teslimat uygulamaları",
-    title: "Teslimat şirketiniz, müşterilerinizin cebinde",
-    intro: "Müşteriler paket gönderir ve haritada canlı takip eder; kuryeleriniz Yallapp Courier'da ya da adınızı taşıyan bir uygulamada iş alır ve nakit tahsil eder, hepsi Yallapp Studio'dan yönetilir.",
+    title: "Kurye firmaları için kurye ve teslimat uygulaması",
+    intro: "Teslimat şirketiniz, müşterilerinizin cebinde: müşteriler paket gönderir ve haritada canlı takip eder; kuryeleriniz Yallapp Courier'da ya da adınızı taşıyan bir uygulamada iş alır ve nakit tahsil eder, hepsi Yallapp Studio'dan yönetilir.",
   },
   "solution-academy": {
     eyebrow: "Akademi uygulamaları",
-    title: "Akademiniz, öğrencilerinizin cebinde",
-    intro: "Kurslar, korumalı dersler, sınavlar ve ilerleme kendi uygulamanızda; WordPress LMS'inizden, Teachable, Thinkific, kendi API'nizden ya da panelden eklediğiniz kurslardan.",
+    title: "Akademiniz ve online kurslarınız için mobil uygulama",
+    intro: "Akademiniz, öğrencilerinizin cebinde: kurslar, korumalı dersler, sınavlar ve ilerleme kendi uygulamanızda; WordPress LMS'inizden, Teachable, Thinkific, kendi API'nizden ya da panelden eklediğiniz kurslardan.",
   },
   "solution-store": {
     eyebrow: "Mağaza uygulamaları",
-    title: "Mağazanız bir dokunuş uzağınızda",
+    title: "E-ticaret siteniz için mobil uygulama",
     intro:
-      "Markanızı taşıyan bir uygulamada ürünler, sepet ve kendi ödeme sayfanız; WooCommerce, Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla, Zid, kendi API'nizden ya da panelden kartla ödemeyle eklediğiniz ürünlerden.",
+      "Mağazanız bir dokunuş uzağınızda: markanızı taşıyan bir mobil uygulamada ürünler, sepet ve kendi ödeme sayfanız; WooCommerce, Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla, Zid, kendi API'nizden ya da panelden kartla ödemeyle eklediğiniz ürünlerden.",
   },
   "solution-restaurant": {
     eyebrow: "Restoran ve kafe uygulamaları",
-    title: "Menünüz, müşterilerinizin telefonlarından sipariş ediliyor",
-    intro: "Seçenekleriyle yemekler, gel-al veya teslimat, şimdi ya da sonra, kartla ödeme ve müşterilere siparişlerinin nerede olduğunu söyleyen bir mutfak ekranı; restoranınızın adını taşıyan bir uygulamada.",
+    title: "Restoranınızın kendi sipariş uygulaması",
+    intro: "Menünüz, müşterilerinizin telefonlarından sipariş ediliyor: seçenekleriyle yemekler, gel-al veya teslimat, şimdi ya da sonra, kartla ödeme ve müşterilere siparişlerinin nerede olduğunu söyleyen bir mutfak ekranı; restoranınızın adını taşıyan bir uygulamada.",
   },
   "solution-bookings": {
     eyebrow: "Randevu uygulamaları",
@@ -145,8 +145,8 @@ export const TR_SITE: SiteContentTranslation = {
   },
   integrations: {
     eyebrow: "Entegrasyonlar",
-    title: "İçeriğiniz, nerede olursa olsun",
-    intro: "{plugins} desteklenen eklentiyle WordPress, {platforms} çevrimiçi platform, RSS akışları, kendi API'niz ya da hiç web sitesi olmadan. İçeriğiniz olduğu yerde kalır, uygulamanız onu canlı okur.",
+    title: "WordPress, Ticimax veya Shopify sitenizi uygulamaya çevirin",
+    intro: "İçeriğiniz, nerede olursa olsun: {plugins} desteklenen eklentiyle WordPress, {platforms} çevrimiçi platform, RSS akışları, kendi API'niz ya da hiç web sitesi olmadan. İçeriğiniz olduğu yerde kalır, uygulamanız onu canlı okur.",
   },
   "how-it-works": {
     eyebrow: "Nasıl çalışır",
@@ -155,7 +155,7 @@ export const TR_SITE: SiteContentTranslation = {
   },
   pricing: {
     eyebrow: "Fiyatlar",
-    title: "Her uygulama için bir paket",
+    title: "Mobil uygulama fiyatları, paket paket",
     intro: "Android ile başlayın, iOS'a geçin; her pakette yayını sizin için biz yaparız. Her uygulamanın kendi paketi vardır. Panelinizden kartla ödeyin ya da WhatsApp'tan ekibimizle ayarlayın.",
   },
   faq: {

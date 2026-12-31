@@ -438,7 +438,7 @@ export const TR_MARKETING: MarketingTranslation = {
       demo: "yolculuk demosunu",
       demoApp: "yolculuk demo uygulamamızı",
       summary: "Yolcular haritada yolculuk ister, sürücüler alır ve ikisi de canlı takip eder.",
-      audience: "Yolcu taşıma ve taksi şirketleri için.",
+      audience: "Kendi adını taşıyan bir uygulama isteyen taksi ve yolcu taşıma firmaları için.",
       sources: ["Web sitesi olmadan: araç türleri, ücretler, sürücüler ve yolculuklar Yallapp Studio'da yönetilir"],
       highlights: [
         { title: "Harita ana sayfadır", text: "Yolcular \"Nereye?\" ile başlar, alış noktasını haritada taşır ve istemeden önce rotayı ve her araç türünün ücretini görür." },
@@ -466,6 +466,7 @@ export const TR_MARKETING: MarketingTranslation = {
         "Yallapp Studio",
       ],
       faq: [
+        { q: "Firmam için taksi uygulaması nasıl yaptırırım?", a: "Yallapp Studio'da, firmanızın adı, simgesi ve renkleriyle: yolcularınız için bir uygulama ve sürücüleriniz için ayrı bir uygulama. Araç türlerini, ücretleri ve bölgeleri belirleyin, sürücülerinizi onaylayın, ardından iki uygulamayı da oluşturun. Yolculukları içeren paketlerde bulunur: Fiyatlar sayfasına bakın." },
         { q: "Sürücüler ayrı bir uygulama mı kullanır?", a: "Evet. Sürücülerinizin şirketinizin adını taşıyan, teklifleri, yolculukları ve kazançlarıyla kendi uygulaması vardır." },
         { q: "Sürücünün konumu her zaman paylaşılır mı?", a: "Hayır. Sürücünün konumu, çevrimiçiyken ve uygulamanın ekranı açıkken gönderilir." },
         { q: "Ücretler nasıl belirlenir?", a: "Her araç türünün ücretini Araç türleri ve ücretler'de, bölgeleriniz ve promosyon kodlarınızla siz belirlersiniz. Yolcular istemeden önce ücreti görür." },
@@ -510,6 +511,7 @@ export const TR_MARKETING: MarketingTranslation = {
         "Yallapp Studio",
       ],
       faq: [
+        { q: "Özel okulumuz için veli bilgilendirme uygulaması yaptırabilir miyiz?", a: "Evet, okulunuzun adıyla. Veliler her çocuğun ders programını, ödevlerini, notlarını, yoklamasını, ücretlerini ve servisini takip eder, öğrenciler kendi gününü görür, öğretmenler ve çalışanlar personel uygulamasını kullanır. Okulları içeren paketlerde bulunur: Fiyatlar sayfasına bakın." },
         { q: "Birden fazla çocuğu olan veliler tek hesap kullanabilir mi?", a: "Evet. Veli uygulamada çocukları arasında geçiş yapar ve her birinin gününü görür." },
         { q: "Kapıda giriş nasıl çalışır?", a: "Kapı her 30 saniyede bir değişen bir kod gösterir. Öğrenciler, öğretmenler ve personel bunu uygulamada tarar ya da yazar; eski bir kod çalışmaz." },
         { q: "Veliler öğretmenlere mesaj gönderebilir mi?", a: "Okul izin verdiğinde: veli yalnızca çocuklarının öğretmenleriyle, öğrenci yalnızca kendi öğretmenleriyle." },
@@ -702,7 +704,7 @@ export const TR_MARKETING: MarketingTranslation = {
       demo: "teslimat demosunu",
       demoApp: "teslimat demo uygulamamızı",
       summary: "Gönderilen, haritada canlı izlenen ve teslim edilen paketler; kuryeleriniz için bir uygulamayla.",
-      audience: "Teslimat ve kurye şirketleri ile kendi siparişlerini teslim eden mağazalar için.",
+      audience: "Kurye, kargo ve teslimat firmaları ile kendi siparişlerini teslim eden mağazalar için.",
       sources: ["Web sitesi olmadan: hizmetler, fiyatlar, kuryeler ve gönderiler Yallapp Studio'da yönetilir"],
       highlights: [
         { title: "Kuryeleriniz için Yallapp Courier", text: "Kuryeleriniz, onları ekleyen her şirket için tek uygulama olan Yallapp Courier'da ya da şirketinizin adını taşıyan bir kurye uygulamasında çalışır. Yallapp Courier Google Play'de, yakında App Store'da." },
@@ -731,8 +733,9 @@ export const TR_MARKETING: MarketingTranslation = {
         "Yallapp Studio",
       ],
       faq: [
+        { q: "Kurye takip uygulaması nasıl çalışır?", a: "Müşteri paketi uygulamanızdan gönderir, kurye işi kendi uygulamasında alır. Paket yoldayken ve kurye işi açık tutarken müşteri paketini haritada izler ve her adımda bildirim alır. Gönderileri, kuryeleri ve fiyatları tek panelden yönetirsiniz. Teslimatı içeren paketlerde bulunur: Fiyatlar sayfasına bakın." },
         { q: "Kuryelerimin kendilerine ait bir uygulamaya ihtiyacı var mı?", a: "Hayır. Yallapp'teki tüm şirketlerin kuryeleri için Yallapp'in uygulaması olan Yallapp Courier'ı ya da şirketinizin adıyla yapılan bir kurye uygulamasını kullanabilirler. Bunu Teslimat ayarları'nda, Kuryelerin çalıştığı yer bölümünden seçersiniz." },
-        { q: "Kuryeler Yallapp Courier'ı ne zaman indirebilir?", a: "Yallapp Courier şimdi Google Play'de, yakında App Store'da. O zamana kadar iPhone kullanan kuryeleriniz kendi uygulamanızın kurye modunda çalışabilir." },
+        { q: "Kuryeler Yallapp Courier'ı ne zaman indirebilir?", a: "Yallapp Courier şimdi Google Play'de, yakında App Store'da. O zamana kadar iPhone kullanan kuryeleriniz, şirketinizin adıyla hazırlanan bir kurye uygulamasında çalışabilir." },
         { q: "Müşteri kuryeyi her zaman görür mü?", a: "Yalnızca paketi yoldayken ve kurye işi açık tutarken. Son konum 10 dakika gösterilir ve kuryenin uygulaması kapalıyken hiçbir şey paylaşılmaz." },
         { q: "Müşteriler nasıl öder?", a: "Teslimat ayarları'nda seçtiğiniz gibi, kendi ödeme sayfanız üzerinden kartla ya da kuryeye nakit olarak." },
         { q: "Teslimat uygulaması bir Yallapp Studio projesi mi?", a: "Evet. Teslimat uygulamaları Yallapp Studio'da yapılır ve Studio'nun kendi paketleri vardır." },
@@ -746,7 +749,7 @@ export const TR_MARKETING: MarketingTranslation = {
       demo: "akademi demosunu",
       demoApp: "akademi demo uygulamamızı",
       summary: "Kurslar, dersler, sınavlar, ilerleme ve sertifikalar.",
-      audience: "Çevrimiçi akademiler, eğitim merkezleri, koçlar ve okullar için.",
+      audience: "Online kurslarına kendi adını taşıyan bir uygulama isteyen akademiler, eğitim merkezleri, koçlar ve okullar için.",
       sources: [
         "Tutor LMS, LearnPress, LifterLMS, MasterStudy LMS, Sensei LMS, Masteriyo veya LearnDash ile WordPress",
         "Teachable",
@@ -787,6 +790,12 @@ export const TR_MARKETING: MarketingTranslation = {
         "Öğrencilerinize anlık bildirim gönderin",
       ],
       docs: ["WordPress eklentisini kurun", "Teachable'ı bağlayın", "Thinkific'i bağlayın", "Web sitesi olmadan kurslar"],
+      faq: [
+        { q: "Online kurslarımı mobil uygulamaya nasıl dönüştürürüm?", a: "Akademi türünü seçin ve kullandığınız sistemi bağlayın: WordPress'te Tutor LMS, LearnDash, LearnPress ve diğer kurs eklentileri için Yallapp eklentisi, Teachable veya Thinkific için bir API anahtarı. Kurslarınız, dersleriniz ve öğrencilerinizin ilerlemesi akademinizin adını taşıyan uygulamada görünür." },
+        { q: "Web sitem olmadan kurs uygulaması yapabilir miyim?", a: "Evet. Kurslarınızı, bölümlerini, derslerini ve sınavlarını panelin Kurslar sayfasından ekleyin. Dersin videosu Medya kitaplığınızdan, YouTube'dan, Vimeo'dan ya da bir video dosyasının adresinden gelir; sertifikayı açarsanız kursu bitiren öğrenciler sertifika alır." },
+        { q: "Video derslerim korunuyor mu?", a: "Yüklenen videolar süresi dolan bağlantılardan, öğrencinin numarasıyla filigranlı oynatılır. Android'de ekran görüntüsü ve ekran kaydı engellenir; iPhone'da ekran kaydedilirken video gizlenir." },
+        { q: "Öğrenciler uygulamadan kurs satın alabilir mi?", a: "Evet. Uygulama içi satın almayla, bunu içeren paketlerde (Fiyatlar sayfasına bakın), ücretli kurslarınızı Google Play ve App Store üzerinden alırlar. Onsuz, Apple kurallarının gerektirdiği gibi ücretli kurslar yalnızca Android'de satın alınır. Ücretsiz kurslara ikisinde de tek dokunuşla kaydolunur." },
+      ],
     },
     store: {
       name: "Mağaza",
@@ -796,7 +805,7 @@ export const TR_MARKETING: MarketingTranslation = {
       demo: "mağaza demosunu",
       demoApp: "mağaza demo uygulamamızı",
       summary: "Ürünler, sepet, ödeme ve siparişler.",
-      audience: "Fiziksel veya dijital ürün satan mağazalar, çiçekçiler, butikler ve markalar için.",
+      audience: "Fiziksel veya dijital ürünlerini kendi mobil uygulamasında satmak isteyen e-ticaret siteleri, çiçekçiler, butikler ve markalar için.",
       sources: [
         "WooCommerce ile WordPress",
         "Shopify",
@@ -852,6 +861,12 @@ export const TR_MARKETING: MarketingTranslation = {
         "Teslimat günleri, hediyeler ve flaş indirimler",
         "iyzico, Kashier, Fawaterk, Stripe veya PayPal ile kartla ödeme",
       ],
+      faq: [
+        { q: "E-ticaret sitem için mobil uygulama nasıl yaptırırım?", a: "Hesabınızı oluşturun, Mağaza türünde bir proje başlatın ve mağazanızı içerik kaynağı olarak bağlayın: Yallapp eklentisiyle WooCommerce ya da Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla veya Zid. Adınızı, simgenizi ve renklerinizi ekleyin, ardından uygulamanızı oluşturun. Her pakette Google Play'de, paketiniz iPhone uygulamasını içeriyorsa App Store'da da sizin için biz yayınlarız." },
+        { q: "WooCommerce veya Ticimax mağazam olduğu gibi kalır mı?", a: "Evet. Mağazanızı bugün nerede yönetiyorsanız orada yönetmeye devam edersiniz; uygulama ürünlerini, fiyatlarını ve stokunu canlı okur. Müşteriler mağazanızın kendi ödeme sayfasında öder." },
+        { q: "Web sitem olmadan mağaza uygulaması yapabilir miyim?", a: "Evet. Projenize web sitesi olmadan başlayın, ardından ürünlerinizi, fotoğraflarını, fiyatlarını ve stokunu panelden ekleyin. Müşteriler sağlayıcınızın güvenli sayfasında kartla öder: iyzico, Kashier, Fawaterk, Stripe veya PayPal. Ödenen her sipariş e-postayla ve Siparişler sayfasında size ulaşır." },
+        { q: "Müşteriler siparişlerini uygulamada takip edebilir mi?", a: "Siparişlerini uygulamada görürler. WooCommerce'te ya da Yallapp'te yönetilen ürünlerde, sipariş tamamlandığında veya iptal edildiğinde ve kargo takibi eklendiğinde bildirim de alırlar." },
+      ],
     },
     restaurant: {
       name: "Restoran ve kafe",
@@ -861,7 +876,7 @@ export const TR_MARKETING: MarketingTranslation = {
       demo: "kafe demosunu",
       demoApp: "kafe demo uygulamamızı",
       summary: "Seçenekli bir menü, gel-al veya teslimat ve sipariş takibi.",
-      audience: "Gel-al veya teslimat siparişi alan restoranlar, kafeler, fırınlar ve mutfaklar için.",
+      audience: "Gel-al veya teslimat siparişlerini kendi uygulamasından almak isteyen restoranlar, kafeler, fırınlar ve mutfaklar için.",
       sources: [
         "Web sitesi yok: menü, çalışma saatleri, gel-al ve teslimat Yallapp panelinden yönetilir",
         "WooCommerce ile WordPress (seçenekler varyasyonlardan; gel-al, teslimat ve mutfak şimdilik yalnızca panelde)",
@@ -899,6 +914,12 @@ export const TR_MARKETING: MarketingTranslation = {
         "Müşteriler doğrudan kendi ödeme hesabınıza öder",
       ],
       docs: ["Restoranlar ve kafeler: menü, gel-al, teslimat ve mutfak", "iyzico, Kashier, Fawaterk, Stripe veya PayPal ile kartla ödeme"],
+      faq: [
+        { q: "Restoranım için sipariş uygulaması nasıl yaptırırım?", a: "Hesabınızı oluşturun ve Restoran ve kafe türünde bir proje başlatın; web siteniz olması gerekmez. Yemeklerinizi seçenekleri ve fiyatlarıyla ekleyin, çalışma saatlerinizi, gel-al ve teslimatı ayarlayın ve uygulamanızı oluşturun. Her pakette Google Play'de, paketiniz iPhone uygulamasını içeriyorsa App Store'da da sizin için biz yayınlarız." },
+        { q: "Müşteriler aynı uygulamadan gel-al ve teslimat siparişi verebilir mi?", a: "Evet, sizin ayarladığınız gibi: adresinizle gel-al; ücreti, en az sipariş tutarı ve teslimat yaptığınız semtler ya da posta kodlarıyla teslimat. Kapalıyken uygulama ne zaman açılacağınızı söyler ve sonraki saatler için sipariş alabilir." },
+        { q: "Siparişler mutfağa nasıl ulaşır?", a: "Ödenen siparişler seçilenlerle, gel-al mı teslimat mı olduğuyla, saati ve adresiyle Mutfak sayfasında görünür; her biri için bir e-posta da alırsınız. Siparişi tek düğmeyle ilerletirsiniz: hazırlanıyor, hazır, yolda, tamamlandı. Müşteri her adımda bildirim alır." },
+        { q: "Müşteriler nasıl öder, para nereye gider?", a: "Android ve iPhone'da, sağlayıcınızın güvenli sayfasında kartla: iyzico, Kashier, Fawaterk, Stripe veya PayPal. Para doğrudan kendi ödeme hesabınıza gelir." },
+      ],
     },
     bookings: {
       name: "Randevu",

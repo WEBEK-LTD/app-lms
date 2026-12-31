@@ -127,7 +127,7 @@ async function signUpUser(request: APIRequestContext, phone: string) {
 
 test("the pricing page shows the four plans and compares every feature", async ({ page }) => {
   await page.goto("/pricing");
-  await expect(page.getByRole("heading", { name: "A plan for every app" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What your mobile app costs, plan by plan" })).toBeVisible();
   for (const name of ["Starter", "Growth", "Pro", "Business"]) await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
   // 146 Every feature is folded under the plans, so the page stays short: it opens with a click.
   const table = page.getByRole("table", { name: "Everything each plan includes" });

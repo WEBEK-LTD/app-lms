@@ -137,7 +137,7 @@ export default async function QuestionPage({ params, searchParams }: Props) {
             <div className="tg">
               <Link href={cmLinks.questions({ section: q.section.slug })} className="pill p-or">{q.section.name}</Link>
               {q.tags.map((t) => (
-                <Link key={t.slug} href={cmLinks.questions({ tag: t.slug })} className="pill p-gy">{t.name}</Link>
+                <Link key={t.slug} href={cmLinks.questions({ tag: t.slug })} rel="nofollow" className="pill p-gy">{t.name}</Link>
               ))}
             </div>
           </div>

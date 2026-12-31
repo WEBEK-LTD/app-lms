@@ -6615,9 +6615,10 @@ The searches we follow, and what was read each time: `docs/SEO_KEYWORDS.md`.
 | | Step | Checks |
 |---|---|---|
 | [x] | 322.1 The review: 35 searches in three languages (we were in none of them), who is there and with what kind of page, what our pages say against what people type, and a week of the crawlers' visits | `docs/SEO_KEYWORDS.md` |
-| [ ] | 322.2 The blog, /blog in three languages: articles that answer what people search before they look for a product, each with its short answer first, its questions, its structured data and the pages of ours it leads to; in the sitemap, the menu, the footer and /llms.txt | `phase322-blog.test.ts`, `public.spec.ts` |
-| [ ] | 322.3 The main pages' titles, headings and descriptions in the words people search for, in three languages; the slogans stay under them | `phase322-search-words.test.ts` |
-| [ ] | 322.4 Crawlers stay off the market's and the questions' filters, which took about 40 of Google's 100 most read addresses in a week; a template's title says what it is a template of, and shows whole | `website-seo.test.ts`, `phase322-search-words.test.ts` |
-| [ ] | 322.5 The guides and the solutions lead to the articles about them | `public.spec.ts` |
+| [x] | 322.2 The blog, /blog in three languages: articles that answer what people search before they look for a product, each with its short answer first, its questions, its structured data and the pages of ours it leads to; in the sitemap, the menu, the footer and /llms.txt | `phase322-blog.test.ts`, `public.spec.ts` |
+| [x] | 322.3 The main pages' titles, headings and descriptions in the words people search for, in three languages; the slogans stay under them | `phase322-search-words.test.ts` |
+| [x] | 322.4 Crawlers stay off the market's and the questions' filters, which took about 40 of Google's 100 most read addresses in a week; a template's title says what it is a template of, and shows whole | `website-seo.test.ts`, `phase322-search-words.test.ts` |
+| [x] | 322.5 The guides and the solutions lead to the articles about them | `public.spec.ts` |
 | [ ] | 322.6 Three times a week (Monday, Wednesday, Saturday): the live check, the searches against the other platforms, the assistants' visits, an improvement published by itself, and a short report | a scheduled task |
 | [ ] | 322.7 Google Search Console connected in Admin › SEO › Settings (the owner; with 269.7): the only source of our real places on Google | on the live site |
+| [x] | 322.8 Pages of ours that said two different things, found while writing the articles: an iPhone courier's app (the customers' app has no courier's screens since 112.3), and a discount code on a connected platform (Shopify's checkout opens with it; on the others the customer enters it there) | read against `connectors/shopify.ts`, `connectors/common.ts` |

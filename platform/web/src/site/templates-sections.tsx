@@ -18,6 +18,7 @@ import { localePath } from "@/i18n/paths";
 import { getBlobStore } from "@/lib/blobs";
 import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
+import { filterRel } from "@/lib/filter-links";
 import { kindNameFor, planFor } from "@/lib/marketing-lang";
 import { breadcrumbLd, siteUrl } from "@/lib/seo";
 import { fillItem } from "@/lib/site-editor/templates";
@@ -247,13 +248,13 @@ export async function TemplatesFilters(props: PageSectionProps) {
     <section className="mk-sec pt-7 md:pt-10" aria-label={x.kindsLabel}>
       <div className="mk-in flex flex-col gap-4">
         <nav aria-label={x.kindsLabel} className="-mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
-          <Link href={href({ kind: null })} aria-current={!query.kind ? "page" : undefined} className="mk-chip">
+          <Link href={href({ kind: null })} rel={filterRel(href({ kind: null }))} aria-current={!query.kind ? "page" : undefined} className="mk-chip">
             <Icon name="apps" size={19} />
             {x.kindAll}
             <span className="mk-c">{cards.length}</span>
           </Link>
           {kinds.map(([id, kind]) => (
-            <Link key={id} href={href({ kind: id })} aria-current={query.kind === id ? "page" : undefined} className="mk-chip">
+            <Link key={id} href={href({ kind: id })} rel={filterRel(href({ kind: id }))} aria-current={query.kind === id ? "page" : undefined} className="mk-chip">
               <Icon name={kind.icon as IconName} size={19} />
               {kind.name}
               <span className="mk-c">{kind.count}</span>
@@ -264,7 +265,7 @@ export async function TemplatesFilters(props: PageSectionProps) {
           {prices ? (
             <nav aria-label={x.priceLabel} className="mk-seg">
               {(["all", "free", "paid"] as const).map((price) => (
-                <Link key={price} href={href({ price })} aria-current={query.price === price ? "page" : undefined}>
+                <Link key={price} href={href({ price })} rel={filterRel(href({ price }))} aria-current={query.price === price ? "page" : undefined}>
                   {price === "all" ? x.priceAll : price === "free" ? x.priceFree : x.pricePaid}
                 </Link>
               ))}
@@ -279,7 +280,7 @@ export async function TemplatesFilters(props: PageSectionProps) {
             <ul className="mk-panel absolute end-0 z-20 m-0 mt-2 flex min-w-[220px] list-none flex-col p-1.5">
               {(["popular", "newest", "name"] as const).map((sort) => (
                 <li key={sort}>
-                  <Link href={href({ sort })} aria-current={query.sort === sort ? "true" : undefined} className={`flex h-10 items-center rounded-xl px-3 text-sm text-[var(--mk-ink)] no-underline hover:text-[var(--mk-ink)] ${query.sort === sort ? "font-bold" : "opacity-75"}`}>
+                  <Link href={href({ sort })} rel={filterRel(href({ sort }))} aria-current={query.sort === sort ? "true" : undefined} className={`flex h-10 items-center rounded-xl px-3 text-sm text-[var(--mk-ink)] no-underline hover:text-[var(--mk-ink)] ${query.sort === sort ? "font-bold" : "opacity-75"}`}>
                     {sortName[sort]}
                   </Link>
                 </li>
@@ -489,7 +490,7 @@ export async function TemplatesDesigners(props: PageSectionProps) {
       <ul className="m-0 flex list-none flex-wrap gap-3 p-0" data-top-designers>
         {catalog.designers.slice(0, 6).map((d) => (
           <li key={d.id}>
-            <Link href={d.page ? lp(designerPath(d.slug)) : `${lp(MARKET_PATH)}?designer=${d.slug}`} className="mk-panel flex items-center gap-3 rounded-full py-2.5 ps-2.5 pe-5 text-[var(--mk-ink)] no-underline hover:text-[var(--mk-ink)]">
+            <Link href={d.page ? lp(designerPath(d.slug)) : `${lp(MARKET_PATH)}?designer=${d.slug}`} rel={d.page ? undefined : "nofollow"} className="mk-panel flex items-center gap-3 rounded-full py-2.5 ps-2.5 pe-5 text-[var(--mk-ink)] no-underline hover:text-[var(--mk-ink)]">
               <DesignerAvatar designer={d} size="md" />
               <span className="flex flex-col">
                 <b dir="auto" className="text-[15px]">
@@ -511,7 +512,7 @@ export async function TemplatesEvery(props: PageSectionProps) {
   if (!m) return null;
   // 299.11 On a phone they are a row that is swiped: the link opens them as a list.
   const list = (
-    <Link href={m.href({ sort: m.query.sort })} className="mk-link flex-none md:hidden" data-see-all="">
+    <Link href={m.href({ sort: m.query.sort })} rel={filterRel(m.href({ sort: m.query.sort }))} className="mk-link flex-none md:hidden" data-see-all="">
       {fmt(props.lang, m.x.seeAll, { count: m.cards.length })}
       <Icon name="arrow_forward" size={18} />
     </Link>
@@ -640,7 +641,7 @@ export async function TemplateHero(props: PageSectionProps) {
       {kinds[0] ? (
         <>
           <span className="hidden opacity-40 sm:inline">/</span>
-          <Link href={`${lp(MARKET_PATH)}?kind=${kinds[0].id}`} className="hidden text-[var(--mk-ink)] no-underline opacity-80 hover:text-[var(--mk-ink)] hover:opacity-100 sm:inline">
+          <Link href={`${lp(MARKET_PATH)}?kind=${kinds[0].id}`} rel="nofollow" className="hidden text-[var(--mk-ink)] no-underline opacity-80 hover:text-[var(--mk-ink)] hover:opacity-100 sm:inline">
             {kinds[0].name}
           </Link>
         </>
@@ -656,7 +657,7 @@ export async function TemplateHero(props: PageSectionProps) {
       </h1>
       <div className="flex flex-wrap items-center gap-2.5 text-[15px]">
         <DesignerAvatar designer={chip} size="sm" />
-        <Link href={designerHref} dir="auto" data-designer-link={designer.slug} className="font-bold text-[var(--mk-ink)] hover:text-[var(--mk-ink)]">
+        <Link href={designerHref} rel={filterRel(designerHref)} dir="auto" data-designer-link={designer.slug} className="font-bold text-[var(--mk-ink)] hover:text-[var(--mk-ink)]">
           {designer.name}
         </Link>
         {used || isNew ? (
@@ -873,7 +874,7 @@ export async function TemplateDetails(props: PageSectionProps) {
                     </Link>
                   );
                 })}
-                <Link href={designerHref} className="mk-link text-sm">
+                <Link href={designerHref} rel={filterRel(designerHref)} className="mk-link text-sm">
                   {fmt(lang, x.seeDesigner, { count: designerTemplates.length })}
                   <Icon name="arrow_forward" size={16} />
                 </Link>

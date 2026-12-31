@@ -5,7 +5,7 @@ export const woocommerceMobileApp: BlogPost = {
   slug: "woocommerce-mobile-app",
   published: "2026-12-31",
   screen: "store-product",
-  related: ["/solutions/store", "/docs/wordpress-plugin", "/docs/delivery-and-offers", "/yallapp-studio/flowers", "/pricing", "/demo"],
+  related: ["/solutions/store", "/docs/wordpress-plugin", "/docs/yallapp-studio", "/yallapp-studio/flowers", "/pricing", "/demo/studio"],
   text: {
     en: {
       title: "How to choose a WooCommerce mobile app builder for your store",
@@ -13,12 +13,12 @@ export const woocommerceMobileApp: BlogPost = {
       description: "What a WooCommerce mobile app builder takes from your store, where customers pay, how delivery and orders work, what Apple limits, and how to connect yours.",
       keyword: "WooCommerce mobile app builder",
       intro:
-        "A WooCommerce mobile app builder turns the store you already run into an Android and iPhone app under your own name. The app reads products, prices and stock from your website, and customers pay on your own checkout. With Yallapp, you connect the store with a WordPress plugin and design the app in a dashboard; we publish it on Google Play and, from the Growth plan up, on the App Store.",
+        "A WooCommerce mobile app builder turns the store you already run into an Android and iPhone app under your own name. The app reads products, prices and stock from your website, and customers pay on your own checkout. With Yallapp, you connect the store with a WordPress plugin and design the app in a dashboard; we publish it on Google Play and, on the plans that include the iPhone app, on the App Store.",
       body: `## What does a WooCommerce mobile app builder do?
 
-Your website stays the place where you run the store. You keep adding products, changing prices and handling orders in WooCommerce, as you do now. The app is a second door into the same store: it shows what the website has and sends the orders back to it.
+You keep adding products, changing prices and handling orders in WooCommerce, as you do now. The app is a second door into the same store: it shows what the website has and sends the orders back to it.
 
-Two different things turn up in the same search, so check which one you're looking at:
+The same search brings up two different things:
 
 - **An app for the store owner.** WooCommerce has its own app for this. You manage the store with it, and your customers never see it.
 - **An app for your customers.** It has your store's name and icon, people find it in the app stores, and they shop in it. This article is about that one.
@@ -27,7 +27,7 @@ Two different things turn up in the same search, so check which one you're looki
 
 An app helps most when the same people come back: flowers for every birthday, coffee beans every month, a clothes shop with new arrivals each week. They open the store from an icon on their phone, and you can reach them with a notification.
 
-If most of your customers find you in a search, buy once and leave, improve your mobile website first. The app doesn't replace the website in any case. It works beside it, with the same products.
+If most of your customers find you in a search, buy once and leave, improve your mobile website first. Either way, the app works beside the website and doesn't replace it.
 
 ## What comes from your store, and what doesn't?
 
@@ -40,9 +40,9 @@ With Yallapp, the app takes these from WooCommerce:
 - shipment tracking, if you add it with WooCommerce Shipment Tracking or Advanced Shipment Tracking
 - returns, if you allow them: customers ask in the app, and you answer on the order in WooCommerce
 
-The look doesn't come from your theme. You build the app's home page, tabs and colours in the dashboard, from a ready design or [block by block](/docs/pages-and-look).
+The look doesn't come from your theme. You design the app in [Yallapp Studio](/docs/yallapp-studio): place pictures, buttons and lists of your products where you want them, with colours for light and dark mode.
 
-Features added by other plugins don't come by themselves either, whichever app builder you choose. List the plugins your customers actually touch, such as delivery dates, points or product add-ons, and ask about each one by name before you pay. An example from our side: Yallapp's own loyalty points are for shops whose products are kept in Yallapp, not for WooCommerce stores.
+Features added by other plugins don't come by themselves either, whichever app builder you choose. List the plugins your customers actually touch, such as delivery dates, points or product add-ons, and ask about each one by name before you pay. For example, Yallapp's own loyalty points are for shops whose products are kept in Yallapp, not for WooCommerce stores.
 
 ## Where do customers pay?
 
@@ -62,35 +62,35 @@ Yes. These are in the Yallapp plugin's settings on your website (plugin 0.4.44 o
 - a gift checkout: who it's from, who it's for, when, and the message on the card
 - a flash sale with a countdown, one at a time
 
-The day, the time, the recipient and the card are on the order in WooCommerce, where your team already works. The guide to [delivery days, gifts and flash sales](/docs/delivery-and-offers) explains each setting, and [the story of a flower shop's app](/yallapp-studio/flowers) shows them in use.
+The day, the time, the recipient and the card are on the order in WooCommerce, where your team already works. The guide to [delivery days, gifts and flash sales](/docs/delivery-and-offers) explains each setting, and [the story of a flower shop's app](/yallapp-studio/flowers), designed in Studio, shows them in use.
 
 ## How do you connect a WooCommerce store to Yallapp?
 
 You need WordPress 6.0 or later, PHP 7.4 or later, a website on https and WooCommerce switched on. Then:
 
-1. Create an account and choose **Store** as your app's type.
+1. Create an account, open **Yallapp Studio** and select **New project**. Choose **Store**, WordPress as the source of its content, then a template or a blank page.
 2. Download the Yallapp plugin from your dashboard, upload it in WordPress under **Plugins** and paste your license key.
 3. Look at the plugin's **Compatibility status** card. It should show WooCommerce with its version.
-4. In your dashboard, open **App setup › Website**, choose **My WordPress site** and enter your address.
-5. Add the app's name, icon, logo and colours, then build its pages.
-6. Set a review number with a fixed code, so that the people who check apps at Google and Apple can sign in.
+4. In the project's dashboard, open **App setup › Website**, choose **My WordPress site** and enter your address.
+5. Add the app's name, icon, logo and colours, then design its pages in the Studio editor.
+6. Set a review number with a fixed code, so that Google's and Apple's reviewers can sign in.
 7. Start the build, try the Android file on a phone and place a real order.
 
-The preview shows your own products once the plugin is connected and the app's plan is active. An account's first plan, paid by card, starts with 7 days free. During the trial you get the Android file to test with; publishing opens with the first charge. The [plugin guide](/docs/wordpress-plugin) has every step. If your website is more than a store, read [how a WordPress website becomes an app](/blog/turn-wordpress-website-into-an-app).
+You can design and try the app before you choose a plan. The preview shows your own products once the plugin is connected and the project's plan is active. An account's first plan, paid by card, starts with 7 days free. During the trial you get the Android file to test with; publishing opens with the first charge. The [plugin guide](/docs/wordpress-plugin) has every step. If your website is more than a store, read [how a WordPress website becomes an app](/blog/turn-wordpress-website-into-an-app).
 
 ## What happens at the app stores, and after?
 
 The app is published under your own name, so the [developer accounts](/docs/developer-accounts) are yours, and their fees are paid to Google and Apple. Open them early: their checks can take from a day to a few weeks. We upload the app and every new version for you.
 
-After launch, a new product, price or page shows the next time the app opens, with no new version. Order updates are sent on their own. For an offer, you write a notification in the plugin or send a campaign from the dashboard. On WordPress a campaign goes to everyone who uses the app; you can't pick a group of customers.
+After launch, a new product or price shows the next time the app opens, with no new version. So does a page you change, once you select **Publish** in Studio. Order updates are sent on their own. For an offer, you write a notification in the plugin or send a campaign from the dashboard. On WordPress a campaign goes to everyone who uses the app; you can't pick a group of customers.
 
-To see how it feels, install the store app from our [demo page](/demo). The plans are on the [pricing page](/pricing), and [what an app costs](/blog/mobile-app-cost) explains what to count besides the plan.`,
+To see how it feels, install a shop from our [Studio demos](/demo/studio) on an Android phone; for an iPhone, ask us on WhatsApp. The plans, and which of them include the iPhone app, are on the [pricing page](/pricing), and [what an app costs](/blog/mobile-app-cost) explains what to count besides the plan.`,
       faq: [
         { q: "Is this the same as the WooCommerce app in the app stores?", a: "No. WooCommerce's own app is for the person who runs the store. A customer app has your store's name and icon, and people browse and buy in it." },
         { q: "Do I have to move my products to Yallapp?", a: "No. They stay in WooCommerce, and the app reads them live. You keep changing prices, stock and photos on your website." },
         { q: "Do my customers need a new account?", a: "No. They use the same account as on your website, and by default they sign in with a one-time code sent on WhatsApp. They can also order as a guest if your store allows it." },
         { q: "Can I sell digital products in the iPhone app?", a: "No. Because of Apple's rules, digital products sell only in the Android app. Physical products sell on both." },
-        { q: "Can the app be in Arabic or Turkish?", a: "Yes. The app comes in English, Arabic and Turkish, and turns right to left in Arabic. Product names and descriptions show as they are written on your website." },
+        { q: "Can the app be in Arabic or Turkish?", a: "Yes. Yallapp translates the app into both, and the whole app turns right to left in Arabic. Product names and descriptions show as they are written on your website, and your plan decides how many languages one app can have." },
       ],
     },
     ar: {
@@ -99,7 +99,7 @@ To see how it feels, install the store app from our [demo page](/demo). The plan
       description: "كيف يعمل تطبيق متجر ووكومرس: ما الذي يأتي من موقعك، وأين يدفع العميل، ومواعيد التوصيل والهدايا، وما لا يُباع على iPhone، وخطوات الربط والنشر.",
       keyword: "تطبيق متجر ووكومرس",
       intro:
-        "تطبيق متجر ووكومرس (WooCommerce) هو تطبيق لعملائك على Android وiPhone يحمل اسم متجرك: يعرض منتجات موقعك بأسعارها ومخزونها، ويدفع العميل عبر صفحة الدفع التي في متجرك اليوم. ومع Yallapp تثبّت إضافة على موقعك في ووردبريس (WordPress)، وتصمّم التطبيق من لوحة التحكم، وننشره نحن على Google Play، وعلى App Store ابتداءً من باقة Growth.",
+        "تطبيق متجر ووكومرس (WooCommerce) هو تطبيق لعملائك على Android وiPhone يحمل اسم متجرك: يعرض منتجات موقعك بأسعارها ومخزونها، ويدفع العميل عبر صفحة الدفع التي في متجرك اليوم. ومع Yallapp تثبّت إضافة على موقعك في ووردبريس (WordPress)، وتصمّم التطبيق من لوحة التحكم، وننشره نحن على Google Play، وعلى App Store في الباقات التي تتضمن تطبيق iPhone.",
       body: `## ما هو تطبيق متجر ووكومرس؟
 
 يبقى موقعك هو المكان الذي تدير منه المتجر. تضيف المنتج، وتغيّر السعر، وتتابع الطلب في ووكومرس كما تفعل الآن. أما التطبيق فباب آخر إلى المتجر نفسه: يعرض ما في الموقع، وتصل طلباته إلى الموقع.
@@ -113,7 +113,7 @@ To see how it feels, install the store app from our [demo page](/demo). The plan
 
 يفيد التطبيق أكثر حين يعود العميل نفسه: محل زهور في الرياض يطلب منه الناس في كل مناسبة، أو متجر قهوة في القاهرة يشتري منه العميل كل شهر، أو متجر عبايات في الكويت تصله تشكيلة جديدة كل أسبوع. يفتح العميل متجرك من أيقونة على هاتفه، وتستطيع أن تراسله بإشعار.
 
-أما إن كان معظم عملائك يصلون من البحث ويشترون مرة واحدة، فابدأ بتحسين موقعك على شاشة الجوّال. والتطبيق في كل الأحوال لا يحلّ محل الموقع، بل يعمل بجانبه وبالمنتجات نفسها.
+أما إن كان معظم عملائك يصلون من البحث ويشترون مرة واحدة، فابدأ بتحسين موقعك على شاشة الجوال. والتطبيق في كل الأحوال لا يحلّ محل الموقع، بل يعمل بجانبه وبالمنتجات نفسها.
 
 ## ما الذي يأتي من متجرك، وما الذي لا يأتي؟
 
@@ -126,9 +126,9 @@ To see how it feels, install the store app from our [demo page](/demo). The plan
 - تتبّع الشحنة، إن كنت تضيفه عبر WooCommerce Shipment Tracking أو Advanced Shipment Tracking
 - الإرجاع إن سمحت به: يطلبه العميل من التطبيق، وتردّ عليه من الطلب نفسه في ووكومرس
 
-أما الشكل فلا يأتي من قالب موقعك. تبني الصفحة الرئيسية والتبويبات والألوان من لوحة التحكم، من تصميم جاهز أو [كتلة بعد كتلة](/docs/pages-and-look).
+أما الشكل فلا يأتي من قالب موقعك. تصمّم التطبيق في [Yallapp Studio](/docs/yallapp-studio): تبدأ من قالب جاهز أو من صفحة فارغة، ثم تضع الصور والأزرار وقوائم منتجاتك حيث تريد، بألوان للوضعين الفاتح والداكن.
 
-والوظائف التي تضيفها إضافات أخرى إلى موقعك لا تنتقل إلى التطبيق وحدها، أيًّا كانت المنصة التي تختارها. اكتب قائمة بالإضافات التي يستخدمها عملاؤك فعلًا، مثل تاريخ التوصيل أو النقاط أو الإضافات على المنتج، واسأل عن كل واحدة باسمها قبل أن تدفع. ومثال ذلك عندنا: نقاط الولاء في Yallapp للمتاجر التي تُحفظ منتجاتها في Yallapp، لا لمتاجر ووكومرس.
+والوظائف التي تضيفها إضافات أخرى إلى موقعك لا تنتقل إلى التطبيق وحدها، أيًّا كانت المنصة التي تختارها. اكتب قائمة بالإضافات التي يستخدمها عملاؤك فعلًا، مثل تاريخ التوصيل أو النقاط أو الخيارات المدفوعة على المنتج، واسأل عن كل واحدة باسمها قبل أن تدفع. ومثال ذلك عندنا: نقاط الولاء في Yallapp للمتاجر التي تُحفظ منتجاتها في Yallapp، لا لمتاجر ووكومرس.
 
 ## أين يدفع العميل؟
 
@@ -148,35 +148,35 @@ To see how it feels, install the store app from our [demo page](/demo). The plan
 - إتمام طلب الهدايا: ممّن الهدية، ولمن، ومتى تصل، وما يُكتب على البطاقة
 - عرض خاطف بعدّاد تنازلي، عرض واحد في كل مرة
 
-ويظهر اليوم والموعد والمستلم والبطاقة على الطلب في ووكومرس، حيث يعمل فريقك أصلًا. ويشرح دليل [أيام التوصيل والهدايا والعروض الخاطفة](/docs/delivery-and-offers) كل إعداد، وترى ذلك مطبّقًا في [قصة تطبيق محل زهور](/yallapp-studio/flowers).
+ويظهر اليوم والموعد والمستلم والبطاقة على الطلب في ووكومرس، حيث يعمل فريقك أصلًا. ويشرح دليل [أيام التوصيل والهدايا والعروض الخاطفة](/docs/delivery-and-offers) كل إعداد، وترى ذلك مطبّقًا في [قصة تطبيق محل زهور](/yallapp-studio/flowers) صُمّم في Studio.
 
 ## كيف تربط متجر ووكومرس بتطبيقك في Yallapp؟
 
 تحتاج إلى WordPress 6.0 أو أحدث، وPHP 7.4 أو أحدث، وموقع يعمل عبر https، وإضافة WooCommerce مفعّلة. ثم:
 
-1. أنشئ حسابًا واختر **متجر** نوعًا لتطبيقك.
+1. أنشئ حسابًا، وافتح **Yallapp Studio**، واختر **مشروع جديد**. حدّد **متجر** نوعًا للمشروع، وWordPress مصدرًا لمحتواه، ثم ابدأ من قالب أو من صفحة فارغة.
 2. نزّل إضافة Yallapp من لوحة التحكم، وارفعها إلى ووردبريس من صفحة الإضافات، والصق مفتاح الترخيص.
 3. انظر إلى بطاقة **Compatibility status** في الإضافة: يجب أن يظهر فيها WooCommerce مع إصداره.
-4. في لوحة التحكم، افتح **إعداد التطبيق › الموقع الإلكتروني**، واختر **موقعي على WordPress**، وأدخل عنوان موقعك.
-5. أضف اسم التطبيق وأيقونته وشعاره وألوانه، ثم ابنِ صفحاته.
+4. في لوحة تحكم المشروع، افتح **إعداد التطبيق › الموقع الإلكتروني**، واختر **موقعي على WordPress**، وأدخل عنوان موقعك.
+5. أضف اسم التطبيق وأيقونته وشعاره وألوانه، ثم صمّم صفحاته في محرر Studio.
 6. حدّد رقمًا للمراجعة برمز ثابت، ليتمكن مراجعو Google وApple من تسجيل الدخول.
-7. ابدأ البناء، وجرّب ملف Android على هاتف، واطلب طلبًا حقيقيًا.
+7. ابدأ البناء، وجرّب ملف Android على هاتف، ونفّذ طلبًا حقيقيًا من البداية إلى النهاية.
 
-وتعرض المعاينة منتجاتك أنت بعد ربط الإضافة وتفعيل باقة التطبيق. وأول باقة يدفعها حسابك بالبطاقة تبدأ بـ 7 أيام مجانًا، تحصل خلالها على ملف Android لتجربة التطبيق، ويُتاح النشر بعد تحصيل أول دفعة. وتجد كل خطوة في [دليل الإضافة](/docs/wordpress-plugin). وإن كان في موقعك أكثر من متجر، فاقرأ [كيف يتحوّل موقع ووردبريس إلى تطبيق](/blog/turn-wordpress-website-into-an-app).
+ويمكنك أن تصمّم التطبيق وتجرّبه قبل أن تختار باقة، وتعرض المعاينة منتجاتك أنت بعد ربط الإضافة وتفعيل باقة المشروع. وأول باقة يدفعها حسابك بالبطاقة تبدأ بـ 7 أيام مجانًا، تحصل خلالها على ملف Android لتجربة التطبيق، ويُتاح النشر بعد تحصيل أول دفعة. وتجد كل خطوة في [دليل الإضافة](/docs/wordpress-plugin). وإن كان في موقعك أكثر من متجر، فاقرأ [كيف يتحوّل موقع ووردبريس إلى تطبيق](/blog/turn-wordpress-website-into-an-app).
 
 ## ماذا يحدث عند النشر وبعده؟
 
 يُنشر التطبيق باسمك، لذلك تكون [حسابات المطوّرين](/docs/developer-accounts) ملكك، وتُدفع رسومها إلى Google وApple. افتحها مبكرًا، فقد تستغرق مراجعتهما من يوم إلى بضعة أسابيع. ونرفع نحن التطبيق وكل إصدار جديد نيابةً عنك.
 
-وبعد النشر، يظهر المنتج الجديد أو السعر الجديد أو الصفحة الجديدة عند فتح التطبيق في المرة التالية، من دون إصدار جديد. وتُرسل تحديثات الطلبات تلقائيًا. وللعروض تكتب إشعارًا من إعدادات الإضافة، أو ترسل حملة من لوحة التحكم. والحملة في تطبيقات ووردبريس تذهب إلى كل مستخدمي التطبيق، ولا يمكنك اختيار فئة من العملاء.
+وبعد النشر، يظهر المنتج الجديد أو السعر الجديد عند فتح التطبيق في المرة التالية، من دون إصدار جديد. وكذلك الصفحة التي تعدّلها، بعد أن تختار **نشر** في Studio. وتُرسل تحديثات الطلبات تلقائيًا. وللإعلان عن عرض تكتب إشعارًا من إعدادات الإضافة، أو ترسل حملة من لوحة التحكم. والحملة في تطبيقات ووردبريس تذهب إلى كل مستخدمي التطبيق، ولا يمكنك اختيار فئة من العملاء.
 
-لتعرف كيف يبدو ذلك، ثبّت تطبيق المتجر التجريبي من [صفحة التجربة](/demo). والباقات في [صفحة الأسعار](/pricing)، ويشرح مقال [تكلفة عمل تطبيق](/blog/mobile-app-cost) ما الذي تحسبه غير الباقة.`,
+لتعرف كيف يبدو ذلك، ثبّت أحد المتاجر من [تطبيقات Studio التجريبية](/demo/studio) على هاتف Android، أو راسلنا على WhatsApp إن كان هاتفك iPhone. وتجد الباقات، وأيّها يتضمن تطبيق iPhone، في [صفحة الأسعار](/pricing)، ويشرح مقال [تكلفة عمل تطبيق](/blog/mobile-app-cost) ما الذي تحسبه غير الباقة.`,
       faq: [
         { q: "هل هو نفسه تطبيق WooCommerce الموجود في متاجر التطبيقات؟", a: "لا. تطبيق WooCommerce الخاص مصمّم لمن يدير المتجر. أما تطبيق العملاء فيحمل اسم متجرك وأيقونته، ويتصفّح فيه الناس ويشترون." },
         { q: "هل أنقل منتجاتي إلى Yallapp؟", a: "لا. تبقى المنتجات في ووكومرس ويقرؤها التطبيق مباشرةً. وتواصل تغيير الأسعار والمخزون والصور من موقعك." },
         { q: "هل يحتاج عملائي إلى حساب جديد؟", a: "لا. يستخدمون حسابهم نفسه على موقعك، ويسجّلون الدخول افتراضيًا برمز لمرة واحدة يصلهم على WhatsApp. ويمكنهم الطلب كزوّار إن سمح متجرك بذلك." },
         { q: "هل أبيع المنتجات الرقمية في تطبيق iPhone؟", a: "لا. بسبب قواعد Apple تُباع المنتجات الرقمية في تطبيق Android فقط، أما المنتجات المادية فتُباع على الاثنين." },
-        { q: "هل يعرض التطبيق متجري بالعربية من اليمين إلى اليسار؟", a: "نعم. يعمل التطبيق بالعربية والإنجليزية والتركية، ويتحوّل كله إلى اليمين عند اختيار العربية. وتظهر أسماء المنتجات وأوصافها كما كتبتها في موقعك." },
+        { q: "هل يعرض التطبيق متجري بالعربية من اليمين إلى اليسار؟", a: "نعم. يترجم Yallapp التطبيق إلى العربية، ويتحوّل كله إلى الاتجاه من اليمين إلى اليسار عند اختيارها. وتظهر أسماء المنتجات وأوصافها كما كتبتها في موقعك، ويعتمد عدد لغات التطبيق على باقتك." },
       ],
     },
     tr: {
@@ -185,7 +185,7 @@ To see how it feels, install the store app from our [demo page](/demo). The plan
       description: "WooCommerce mobil uygulama nasıl çalışır: mağazanızdan neler gelir, müşteri nerede öder, teslimat günü ve hediye, iPhone'daki sınırlar ve bağlantı adımları.",
       keyword: "WooCommerce mobil uygulama",
       intro:
-        "WooCommerce mobil uygulama ile müşterileriniz, mağazanızdan sizin adınızı taşıyan bir Android ve iPhone uygulamasında alışveriş yapar. Ürünler, fiyatlar ve stok web sitenizden gelir; ödeme kendi ödeme sayfanızda yapılır. Yallapp'te mağazanızı bir WordPress eklentisiyle bağlar, uygulamayı panelden tasarlarsınız. Google Play'de, Growth paketinden itibaren App Store'da da yayını biz yaparız.",
+        "WooCommerce mobil uygulama ile müşterileriniz, mağazanızdan sizin adınızı taşıyan bir Android ve iPhone uygulamasında alışveriş yapar. Ürünler, fiyatlar ve stok web sitenizden gelir; ödeme kendi ödeme sayfanızda yapılır. Yallapp'te mağazanızı bir WordPress eklentisiyle bağlar, uygulamayı panelden tasarlarsınız. Yayını biz yaparız: Google Play'de, iPhone uygulamasını içeren paketlerde App Store'da da.",
       body: `## WooCommerce mobil uygulama tam olarak nedir?
 
 Mağazanızı yönettiğiniz yer yine web siteniz olur. Ürünü, fiyatı ve siparişi bugünkü gibi WooCommerce'te yönetirsiniz. Uygulama aynı mağazanın ikinci kapısıdır: sitede ne varsa onu gösterir, siparişler de sitenize düşer.
@@ -212,9 +212,9 @@ Yallapp'te uygulama WooCommerce'ten şunları alır:
 - kargo takibi, WooCommerce Shipment Tracking veya Advanced Shipment Tracking ile ekliyorsanız
 - iade talepleri, izin verirseniz: müşteri uygulamadan ister, siz WooCommerce'teki siparişten yanıtlarsınız
 
-Görünüm ise temanızdan gelmez. Ana sayfayı, sekmeleri ve renkleri panelde, hazır bir tasarımdan ya da [blok blok](/docs/pages-and-look) kurarsınız.
+Görünüm ise temanızdan gelmez. Uygulamayı [Yallapp Studio](/docs/yallapp-studio)'da tasarlarsınız: bir şablonla ya da boş bir sayfayla başlar; resimleri, düğmeleri ve ürün listelerinizi istediğiniz yere koyar, açık ve karanlık mod için renkleri seçersiniz.
 
-Başka eklentilerin sitenize kattığı özellikler de, hangi hizmeti seçerseniz seçin, uygulamaya kendiliğinden geçmez. Müşterilerinizin gerçekten kullandığı eklentileri yazın (teslimat tarihi, puan, ürün ekstraları gibi) ve ödeme yapmadan önce her birini adıyla sorun. Bizden bir örnek: Yallapp'in kendi sadakat puanları, ürünleri Yallapp'te tutulan mağazalar içindir; WooCommerce mağazalarında çalışmaz.
+Başka eklentilerin sitenize kattığı özellikler de, hangi hizmeti seçerseniz seçin, uygulamaya kendiliğinden geçmez. Müşterilerinizin gerçekten kullandığı eklentileri yazın (teslimat tarihi, puan, ürün ekstraları gibi) ve ödeme yapmadan önce her birini adıyla sorun. Bizden bir örnek: Yallapp'in kendi sadakat puanları, ürünleri Yallapp'te tutulan mağazalar içindir, WooCommerce mağazaları için değildir.
 
 ## Müşteri nerede öder?
 
@@ -234,35 +234,35 @@ Evet. Bu ayarlar sitenizdeki Yallapp eklentisindedir (0.4.44 veya üzeri). En ç
 - hediye ödemesi: kimden, kime, ne zaman ve kartta ne yazacağı
 - geri sayımlı flaş indirim, aynı anda bir tane
 
-Gün, saat, alıcı ve kart, ekibinizin zaten çalıştığı yerde, WooCommerce'teki siparişin üzerinde görünür. Her ayar [teslimat günleri, hediyeler ve flaş indirimler](/docs/delivery-and-offers) rehberinde anlatılır; kullanımını da [bir çiçekçi uygulamasının hikâyesinde](/yallapp-studio/flowers) görebilirsiniz.
+Gün, saat, alıcı ve kart, ekibinizin zaten çalıştığı yerde, WooCommerce'teki siparişin üzerinde görünür. Her ayar [teslimat günleri, hediyeler ve flaş indirimler](/docs/delivery-and-offers) rehberinde anlatılır; kullanımını da Studio'da tasarlanmış [bir çiçekçi uygulamasının hikâyesinde](/yallapp-studio/flowers) görebilirsiniz.
 
 ## WooCommerce mağazası Yallapp'e nasıl bağlanır?
 
 WordPress 6.0 veya üzeri, PHP 7.4 veya üzeri, https ile açılan bir site ve etkin bir WooCommerce gerekir. Sonra:
 
-1. Hesap açın ve uygulama türü olarak **Mağaza**'yı seçin.
+1. Hesap açın, **Yallapp Studio**'ya girin ve **Yeni proje**'yi seçin. Proje türü olarak **Mağaza**'yı, içerik kaynağı olarak WordPress'i, sonra bir şablonu ya da boş sayfayı seçin.
 2. Yallapp eklentisini panelinizden indirin, WordPress'te eklentiler bölümünden yükleyin ve lisans anahtarınızı yapıştırın.
 3. Eklentideki **Compatibility status** kartına bakın: WooCommerce, sürümüyle birlikte görünmelidir.
-4. Panelde **Uygulama kurulumu › Web sitesi**'ni açın, **WordPress sitem**'i seçin ve adresinizi girin.
-5. Uygulamanın adını, simgesini, logosunu ve renklerini ekleyin, sonra sayfalarını kurun.
+4. Projenin panelinde **Uygulama kurulumu › Web sitesi**'ni açın, **WordPress sitem**'i seçin ve adresinizi girin.
+5. Uygulamanın adını, simgesini, logosunu ve renklerini ekleyin, sonra sayfalarını Studio düzenleyicisinde tasarlayın.
 6. Google ve Apple'ın inceleme ekipleri giriş yapabilsin diye sabit kodlu bir inceleme numarası belirleyin.
 7. Derlemeyi başlatın, Android dosyasını bir telefonda deneyin ve gerçek bir sipariş verin.
 
-Önizleme, eklenti bağlandığında ve uygulamanın paketi etkin olduğunda kendi ürünlerinizi gösterir. Hesabınızın kartla ödenen ilk paketi 7 gün ücretsiz başlar. Bu sürede denemeniz için Android dosyasını alırsınız; yayınlama ilk tahsilatla açılır. Bütün adımlar [eklenti rehberinde](/docs/wordpress-plugin). Sitenizde mağazadan fazlası varsa [WordPress sitesi nasıl uygulamaya dönüşür](/blog/turn-wordpress-website-into-an-app) yazısını okuyun.
+Paket seçmeden önce uygulamayı tasarlayıp deneyebilirsiniz. Önizleme, eklenti bağlandığında ve projenin paketi etkin olduğunda kendi ürünlerinizi gösterir. Hesabınızın kartla ödenen ilk paketi 7 gün ücretsiz başlar. Bu sürede denemeniz için Android dosyasını alırsınız; yayınlama ilk tahsilatla açılır. Bütün adımlar [eklenti rehberinde](/docs/wordpress-plugin). Sitenizde mağazadan fazlası varsa [WordPress sitesi nasıl uygulamaya dönüşür](/blog/turn-wordpress-website-into-an-app) yazısını okuyun.
 
 ## Yayında ve sonrasında ne olur?
 
 Uygulama sizin adınızla yayınlanır; bu yüzden [geliştirici hesapları](/docs/developer-accounts) sizindir ve ücretleri Google'a ve Apple'a ödenir. Hesapları erken açın, kontrolleri bir günden birkaç haftaya kadar sürebilir. Uygulamayı ve her yeni sürümü sizin için biz yükleriz.
 
-Yayından sonra yeni bir ürün, fiyat ya da sayfa, yeni sürüm gerekmeden uygulamanın bir sonraki açılışında görünür. Sipariş bildirimleri kendiliğinden gider. Bir fırsat duyurmak için eklentinin ayarlarından bildirim yazar ya da panelden kampanya gönderirsiniz. WordPress uygulamalarında kampanya uygulamayı kullanan herkese gider; belirli bir müşteri grubunu seçemezsiniz.
+Yayından sonra yeni bir ürün ya da fiyat, yeni sürüm gerekmeden uygulamanın bir sonraki açılışında görünür. Değiştirdiğiniz bir sayfa da Studio'da **Yayınla**'yı seçtiğinizde aynı şekilde gelir. Sipariş bildirimleri kendiliğinden gider. Bir fırsat duyurmak için eklentinin ayarlarından bildirim yazar ya da panelden kampanya gönderirsiniz. WordPress uygulamalarında kampanya uygulamayı kullanan herkese gider; belirli bir müşteri grubunu seçemezsiniz.
 
-Nasıl göründüğünü anlamak için [demo sayfasından](/demo) mağaza uygulamasını yükleyin. Paketler [fiyatlar sayfasında](/pricing). Paketin dışında neleri hesaba katacağınızı [mobil uygulama yaptırma fiyatları](/blog/mobile-app-cost) yazısı anlatır.`,
+Nasıl göründüğünü anlamak için [Studio demolarındaki](/demo/studio) mağazalardan birini Android telefonunuza yükleyin; iPhone için bize WhatsApp'tan yazın. Paketler ve hangilerinin iPhone uygulamasını içerdiği [fiyatlar sayfasında](/pricing). Paketin dışında neleri hesaba katacağınızı [mobil uygulama yaptırma fiyatları](/blog/mobile-app-cost) yazısı anlatır.`,
       faq: [
         { q: "Bu, uygulama mağazalarındaki WooCommerce uygulamasıyla aynı mı?", a: "Hayır. WooCommerce'in kendi uygulaması mağazayı yöneten kişi içindir. Müşteri uygulaması ise mağazanızın adını ve simgesini taşır; insanlar içinde gezer ve alışveriş yapar." },
         { q: "Ürünlerimi Yallapp'e taşımam gerekir mi?", a: "Hayır. Ürünler WooCommerce'te kalır, uygulama onları canlı okur. Fiyatı, stoku ve fotoğrafları sitenizden değiştirmeye devam edersiniz." },
         { q: "Müşterilerimin yeni hesap açması gerekir mi?", a: "Hayır. Sitenizdeki hesaplarını kullanırlar; varsayılan olarak WhatsApp'tan gelen tek kullanımlık kodla giriş yaparlar. Mağazanız izin veriyorsa misafir olarak da sipariş verebilirler." },
         { q: "iPhone uygulamasında dijital ürün satabilir miyim?", a: "Hayır. Apple'ın kuralları nedeniyle dijital ürünler yalnızca Android uygulamasında satılır. Fiziksel ürünler ikisinde de satılır." },
-        { q: "WooCommerce mobil uygulama için kod bilmem gerekir mi?", a: "Hayır. Eklentiyi kurar, uygulamayı panelde düzenlersiniz; derlemeyi ve Google Play ile App Store'da yayını biz yaparız. iPhone uygulaması Growth ve üzeri paketlerdedir." },
+        { q: "WooCommerce mobil uygulama için kod bilmem gerekir mi?", a: "Hayır. Eklentiyi kurar, uygulamayı Studio'da öğeleri sürükleyip bırakarak tasarlarsınız. Derlemeyi ve yayını biz yaparız: Google Play'de, paketiniz iPhone uygulamasını içeriyorsa App Store'da da." },
       ],
     },
   },

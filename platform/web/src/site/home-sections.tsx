@@ -163,23 +163,26 @@ export async function HomeHero({ lang, w, v, editing }: HomeSectionProps) {
             <span aria-hidden="true" className="hero-ping relative h-[22px] w-[22px] flex-none rounded-full bg-ember" />
             {w("badge")}
           </span>
-          <h1
-            id="hero-title"
-            className="hero-title m-0 font-extrabold text-balance text-midnight"
-            style={titleParts ? ({ "--hero-chars": Math.max(...titleParts.words.map((word) => word.length), 10) } as CSSProperties) : undefined}
-          >
-            {titleParts ? (
-              <>
-                <span className="sr-only">{title}</span>
-                <span aria-hidden="true">
-                  {titleParts.lead} <RotatingWord words={titleParts.words} />
-                  <span className="block">{titleParts.rest}</span>
-                </span>
-              </>
-            ) : (
-              w("title")
-            )}
-          </h1>
+          {titleParts ? (
+            <>
+              {/* 322 One sentence for screen readers and search engines, with the words people search for (the team's own title as it is); the title with its turning word is drawn beside it, for the eye only. */}
+              <h1 id="hero-title" className="sr-only">
+                {title === defaults.title ? h.heroHeading : title}
+              </h1>
+              <div
+                aria-hidden="true"
+                className="hero-title m-0 font-extrabold text-balance text-midnight"
+                style={{ "--hero-chars": Math.max(...titleParts.words.map((word) => word.length), 10) } as CSSProperties}
+              >
+                {titleParts.lead} <RotatingWord words={titleParts.words} />
+                <span className="block">{titleParts.rest}</span>
+              </div>
+            </>
+          ) : (
+            <h1 id="hero-title" className="hero-title m-0 font-extrabold text-balance text-midnight">
+              {w("title")}
+            </h1>
+          )}
           <p className="m-0 max-w-[34em] text-[17px] leading-[1.7] text-ink-4 sm:text-[19px]">{w("intro")}</p>
           <div className="flex flex-wrap gap-3">
             <WhatsAppLink
