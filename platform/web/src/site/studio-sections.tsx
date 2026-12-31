@@ -168,10 +168,12 @@ export function StudioKinds(props: PageSectionProps) {
         {studioKindCards(lang).map((kind) => (
           <div key={kind.id} className="flex flex-wrap gap-6 rounded-[20px] border border-line bg-white p-6 sm:p-7" data-studio-only={kind.id}>
             <div className="flex min-w-0 flex-[1_1_240px] flex-col gap-3">
-              <span className="flex items-center gap-1.5 self-start rounded-full bg-midnight px-3 py-1 text-xs font-bold text-white">
-                <Icon name="star" size={14} filled className="text-ember" />
-                {w("badge")}
-              </span>
+              {v("badge") ? (
+                <span className="flex items-center gap-1.5 self-start rounded-full bg-midnight px-3 py-1 text-xs font-bold text-white">
+                  <Icon name="star" size={14} filled className="text-ember" />
+                  {w("badge")}
+                </span>
+              ) : null}
               <span className="flex items-center gap-3">
                 <FeatureIcon name={kind.icon} />
                 <h3 className="m-0 text-xl font-bold">{kind.title}</h3>
@@ -267,6 +269,7 @@ export async function StudioPlansSection(props: PageSectionProps) {
       contact={contact}
       trial={trial}
       id="plans"
+      label={(await siteTexts(lang)).m.studio.plansTitle}
       head={{ title: w("title"), text: w("text") }}
       link={{ href: localePath(lang, "/pricing"), label: w("link") }}
       notes={note ? <BandNote icon="dashboard_customize">{note}</BandNote> : null}

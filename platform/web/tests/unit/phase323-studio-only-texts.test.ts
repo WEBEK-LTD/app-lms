@@ -54,8 +54,8 @@ const NOT_SHOWN_TEXTS = (lang: Lang) => {
   return new Set([hero.offAll, hero.offRegular, plans.regular, plans.regularText, kinds.regularApp, terms.plansAll, terms.plansRegular, faq.plansAll, faq.plansRegular, storyCopyFor(lang).ui.compareKinds]);
 };
 
-/** Not the plans: WABEK's Business plan, a phone called Pro and a shop's starter kit. */
-const OTHERS = /WABEK|ZENRA|starter kit|starter list|scarf starter/i;
+/** Not the plans: WABEK's Business plan, a phone called Pro, a shop's starter kit, a WordPress plugin, Teachable's own plan and a field of the API. */
+const OTHERS = /WABEK|ZENRA|starter kit|starter list|scarf starter|Paid Memberships Pro|Teachable (school on the|بباقة) \*\*Growth|\*\*Growth\*\* veya üzeri pakette bir Teachable|"pro": false/i;
 
 /** The regular plans' names as plans, and the regular editor's in each language. */
 const NAMES: Record<Lang, RegExp> = {
@@ -99,7 +99,7 @@ describe("the closed wordings", () => {
   it.each(LANGS)("leave none in the answers and the guides, but in the regular editor's own guide (%s)", (lang) => {
     const named = Object.keys(STUDIO_ONLY_CONTENT)
       .filter((key) => key !== "doc-pages-and-look")
-      .flatMap((key) => Object.values(studioOnlyContent(key, lang, content(key, lang))).flatMap((text) => text.split("\n").filter((line) => NAMES[lang].test(line)).map((line) => `${key}: ${line}`)));
+      .flatMap((key) => Object.values(studioOnlyContent(key, lang, content(key, lang))).flatMap((text) => text.split("\n").filter((line) => NAMES[lang].test(line) && !OTHERS.test(line)).map((line) => `${key}: ${line}`)));
     expect(named).toEqual([]);
   });
 });

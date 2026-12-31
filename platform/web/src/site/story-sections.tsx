@@ -120,6 +120,7 @@ export async function StoryPlans(props: PageSectionProps) {
       contact={data.contact}
       trial={data.trial}
       id="plans"
+      label={(await siteTexts(lang)).m.studio.plansTitle}
       head={{ title: w("title"), text: w("text") }}
       link={{ href: localePath(lang, "/pricing"), label: w("link") }}
       mark={needed ? { plan: needed.plan.id, label: ui.planMark } : undefined}

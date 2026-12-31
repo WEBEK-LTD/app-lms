@@ -38,6 +38,7 @@ export const STUDIO_ONLY_MESSAGES: Record<Lang, Part<Messages>> = {
       compareAllText: "Every feature and limit of the plans, side by side.",
     },
     studio: {
+      onlyStudio: "",
       everyKind: "And every other kind of app",
       plansTitle: "Yallapp Studio's plans",
       plansText: "Each plan says what it includes.",
@@ -69,6 +70,7 @@ export const STUDIO_ONLY_MESSAGES: Record<Lang, Part<Messages>> = {
       compareAllText: "كل ميزات الباقات وحدودها، جنبًا إلى جنب.",
     },
     studio: {
+      onlyStudio: "",
       everyKind: "وكل أنواع التطبيقات الأخرى",
       plansTitle: "باقات Yallapp Studio",
       plansText: "كل باقة توضّح ما تتضمّنه.",
@@ -100,6 +102,7 @@ export const STUDIO_ONLY_MESSAGES: Record<Lang, Part<Messages>> = {
       compareAllText: "Paketlerin tüm özellikleri ve limitleri, yan yana.",
     },
     studio: {
+      onlyStudio: "",
       everyKind: "Ve diğer tüm uygulama türleri",
       plansTitle: "Yallapp Studio paketleri",
       plansText: "Her paket neleri içerdiğini söyler.",
@@ -159,6 +162,13 @@ export const STUDIO_ONLY_LLMS: Record<"en" | "ar", { studio: string; compare: st
  */
 export const STUDIO_ONLY_TEXTS: Record<Lang, readonly Passage[]> = {
   en: [
+    // With Studio alone there is nothing to set its kinds apart from.
+    ["and project types only Studio makes: delivery companies", "and apps for bigger services too: delivery companies"],
+    ["It also makes apps only Studio offers:", "It also makes apps for bigger services:"],
+    ["Every kind of app Yallapp makes, and project types only Studio offers.", "Every kind of app, from shops and academies to delivery companies and schools."],
+    ["For projects designed freely in the Studio editor, and the kinds only Studio makes.", "For every kind of app, designed freely in the Studio editor."],
+    ["For apps that need more than a template: you design every screen, and Studio makes kinds of app nothing else here does.", "You design every screen, and Studio makes every kind of app, from shops and academies to delivery companies and schools."],
+    ["Projects only Studio makes", "Apps for bigger services"],
     // The catalog (i18n/messages/en.ts).
     [
       "the iOS app for the App Store comes with Growth and up. On every plan we publish your app and every update on Google Play and the App Store for you;",
@@ -226,6 +236,13 @@ export const STUDIO_ONLY_TEXTS: Record<Lang, readonly Passage[]> = {
     ["The regular apps' plans and Yallapp Studio's other plans aren't part of it,", "Yallapp Studio's other plans aren't part of it,"],
   ],
   ar: [
+    // With Studio alone there is nothing to set its kinds apart from.
+    ["وأنواع مشاريع لا يصنعها إلا Studio: شركات التوصيل", "وتطبيقات للخدمات الأكبر أيضًا: شركات التوصيل"],
+    ["ويصنع أيضًا تطبيقات لا يقدّمها إلا Studio:", "ويصنع أيضًا تطبيقات للخدمات الأكبر:"],
+    ["كل أنواع التطبيقات التي يصنعها Yallapp، وأنواع مشاريع لا يقدّمها إلا Studio.", "كل أنواع التطبيقات، من المتاجر والأكاديميات إلى شركات التوصيل والمدارس."],
+    ["للمشاريع المصمَّمة بحرية في محرر Studio، وللأنواع التي لا يصنعها إلا Studio.", "لكل أنواع التطبيقات، بتصميم حرّ في محرر Studio."],
+    ["للتطبيقات التي تحتاج إلى أكثر من قالب: تصمّم كل شاشة بنفسك، ويصنع Studio أنواعًا من التطبيقات لا تتوفر إلا فيه.", "تصمّم كل شاشة بنفسك، ويصنع Studio كل أنواع التطبيقات، من المتاجر والأكاديميات إلى شركات التوصيل والمدارس."],
+    ["مشاريع لا يصنعها إلا Studio", "تطبيقات للخدمات الأكبر"],
     [
       "ويأتي تطبيق iOS لمتجر App Store مع باقة Growth وما فوقها. وفي كل باقة ننشر تطبيقك وكل تحديث له على Google Play وApp Store نيابةً عنك؛",
       "ويأتي تطبيق iOS لمتجر App Store مع الباقات التي تتضمّنه. وفي كل باقة ننشر تطبيقك وكل تحديث له على Google Play نيابةً عنك، وعلى App Store مع تطبيق iOS؛",
@@ -289,6 +306,13 @@ export const STUDIO_ONLY_TEXTS: Record<Lang, readonly Passage[]> = {
     ["لا يشمل باقات التطبيقات العادية ولا باقات Yallapp Studio الأخرى،", "لا يشمل باقات Yallapp Studio الأخرى،"],
   ],
   tr: [
+    // With Studio alone there is nothing to set its kinds apart from.
+    ["yalnızca Studio'nun yaptığı proje türleri: kuryeleri", "daha büyük hizmetler için de uygulamalar: kuryeleri"],
+    ["Yalnızca Studio'nun sunduğu uygulamaları da yapar:", "Daha büyük hizmetler için uygulamalar da yapar:"],
+    ["Yallapp'in yaptığı her uygulama türü ve yalnızca Studio'nun sunduğu proje türleri.", "Mağazalardan ve akademilerden teslimat şirketlerine ve okullara kadar her uygulama türü."],
+    ["Studio düzenleyicisinde özgürce tasarlanan projeler ve yalnızca Studio'nun yaptığı türler için.", "Studio düzenleyicisinde özgürce tasarlanan her uygulama türü için."],
+    ["Bir şablondan fazlasına ihtiyaç duyan uygulamalar için: her ekranı siz tasarlarsınız ve Studio, yalnızca kendisinde bulunan uygulama türlerini yapar.", "Her ekranı siz tasarlarsınız; Studio, mağazalardan ve akademilerden teslimat şirketlerine ve okullara kadar her uygulama türünü yapar."],
+    ["Yalnızca Studio'nun yaptığı projeler", "Daha büyük hizmetler için uygulamalar"],
     [
       "App Store için iOS uygulaması Growth ve üzeri paketlerde gelir. Her pakette uygulamanızı ve her güncellemesini Google Play ve App Store'da sizin için biz yayınlıyoruz;",
       "App Store için iOS uygulaması, onu içeren paketlerde gelir. Her pakette uygulamanızı ve her güncellemesini Google Play'de, iOS uygulaması varsa App Store'da da sizin için biz yayınlıyoruz;",
@@ -360,6 +384,18 @@ const IOS_PLANS = {
 } as const;
 
 /**
+ * Where a project says where its content comes from: **Content source** in a
+ * Studio project's menu (lib/studio/project-nav.ts, `studio.navSource`),
+ * which opens the setup's Website step. The step stays named, so the guide
+ * reads right to someone whose app was made with the regular editor too.
+ */
+const CONTENT_SOURCE: Record<Lang, readonly Passage[]> = {
+  en: [["In your Yallapp dashboard, open **App setup › Website**", "In your project's menu in Yallapp Studio, open **Content source** (the **Website** step of App setup)"]],
+  ar: [["في لوحة تحكم Yallapp، افتح **إعداد التطبيق › الموقع الإلكتروني**", "في قائمة مشروعك في Yallapp Studio، افتح **مصدر المحتوى** (خطوة **الموقع الإلكتروني** من إعداد التطبيق)"]],
+  tr: [["Yallapp panelinizde **Uygulama kurulumu › Web sitesi**'ni açın", "Yallapp Studio'da projenizin menüsünden **İçerik kaynağı**'nı (Uygulama kurulumunun **Web sitesi** adımı) açın"]],
+};
+
+/**
  * Passages of the texts the team can edit, by their key (lib/content/site.ts):
  * the FAQ's Markdown and the guides'. A guide that is for apps made with the
  * regular editor stays as it is, and says so first.
@@ -367,6 +403,7 @@ const IOS_PLANS = {
 export const STUDIO_ONLY_CONTENT: Record<string, Record<Lang, readonly Passage[]>> = {
   faq: {
     en: [
+      ["Every kind of app Yallapp makes, and the kinds only Studio offers:", "Every kind of app, like shops, restaurants, clinics and academies, and for bigger services:"],
       [". In Yallapp Studio, ", ". Then "],
       ["### How are Studio plans different from the regular plans?", "### What do Yallapp Studio's plans include?"],
       ["They're separate. A Studio project is paid on one of Studio's own plans, and a regular app on a regular plan (Starter, Growth, Pro or Business). Every Studio plan has", "Every plan has"],
@@ -386,6 +423,7 @@ export const STUDIO_ONLY_CONTENT: Record<string, Record<Lang, readonly Passage[]
       ["Yes, from the Growth plan up. Starter is the Android app only. For a Studio project, the [pricing page](/pricing) says which plans include it.", "Yes, on the plans that include it: the [pricing page](/pricing) says which."],
     ],
     ar: [
+      ["كل أنواع التطبيقات التي يصنعها Yallapp، والأنواع التي لا يقدّمها إلا Studio:", "كل أنواع التطبيقات، مثل المتاجر والمطاعم والعيادات والأكاديميات، وللخدمات الأكبر:"],
       [". وفي Yallapp Studio ", ". ثم "],
       ["### ما الفرق بين باقات Studio والباقات العادية؟", "### ماذا تتضمّن باقات Yallapp Studio؟"],
       ["هي منفصلة. مشروع Studio يُدفع على إحدى باقات Studio الخاصة، والتطبيق العادي على باقة عادية (Starter أو Growth أو Pro أو Business). تتضمّن كل باقات Studio محرر", "تتضمّن كل الباقات محرر"],
@@ -405,6 +443,7 @@ export const STUDIO_ONLY_CONTENT: Record<string, Record<Lang, readonly Passage[]
       ["نعم، من باقة Growth فما فوق. أما Starter فتطبيق Android فقط. ولمشاريع Studio توضح [صفحة الأسعار](/pricing) الباقات التي تتضمنه.", "نعم، في الباقات التي تتضمّنه: توضّحها [صفحة الأسعار](/pricing)."],
     ],
     tr: [
+      ["Yallapp'in yaptığı her uygulama türünü ve yalnızca Studio'nun sunduğu türleri:", "Mağaza, restoran, klinik ve akademi gibi her uygulama türünü ve daha büyük hizmetler için şunları:"],
       [". Yallapp Studio'da ", ". Ayrıca "],
       ["### Studio paketleri normal paketlerden nasıl farklı?", "### Yallapp Studio paketleri neler içerir?"],
       ["Ayrıdırlar. Bir Studio projesi Studio'nun kendi paketlerinden biriyle, normal bir uygulama ise normal bir paketle (Starter, Growth, Pro ya da Business) ödenir. Her Studio paketinde", "Her pakette"],
@@ -474,6 +513,10 @@ export const STUDIO_ONLY_CONTENT: Record<string, Record<Lang, readonly Passage[]
   },
   "doc-yallapp-studio": {
     en: [
+      ["travel companies, and Studio's own plans.", "travel companies, and Studio's plans."],
+      ["every kind of app Yallapp makes, and the project types only Studio offers, like delivery companies.", "every kind of app, from shops and academies to delivery companies."],
+      ["A delivery company's project is made in Studio only.", "A delivery company's app is made in Studio too."],
+      ["the project types only Studio offers (such as", "the project types for bigger services (such as"],
       ["how its projects differ from regular apps, making", "what it makes, making"],
       ["lists your Studio projects, apart from your regular apps.", "lists your projects."],
       ["## Regular apps and Studio projects", "## What Studio makes"],
@@ -488,6 +531,10 @@ export const STUDIO_ONLY_CONTENT: Record<string, Record<Lang, readonly Passage[]
       ["with the same pages as a regular app of its kind.", "with the pages its kind of app needs."],
     ],
     ar: [
+      ["وشركات السفر، وباقات Studio الخاصة.", "وشركات السفر، وباقات Studio."],
+      ["كل أنواع التطبيقات التي يصنعها Yallapp، وأنواع المشاريع التي لا يقدّمها إلا Studio، مثل شركات التوصيل.", "كل أنواع التطبيقات، من المتاجر والأكاديميات إلى شركات التوصيل."],
+      ["لا يُصنع مشروع شركة التوصيل إلا في Studio.", "يُصنع تطبيق شركة التوصيل في Studio أيضًا."],
+      ["وأنواع المشاريع التي لا يقدّمها إلا Studio (مثل", "وأنواع المشاريع للخدمات الأكبر (مثل"],
       ["وكيف تختلف مشاريعه عن التطبيقات العادية، وإنشاء", "وما يصنعه، وإنشاء"],
       ["مشاريع Studio الخاصة بك منفصلةً عن تطبيقاتك العادية.", "كل مشاريعك."],
       ["## التطبيقات العادية ومشاريع Studio", "## ما يصنعه Studio"],
@@ -502,6 +549,10 @@ export const STUDIO_ONLY_CONTENT: Record<string, Record<Lang, readonly Passage[]
       ["بالصفحات نفسها التي لتطبيق عادي من نوعه.", "بالصفحات التي يحتاجها نوعه."],
     ],
     tr: [
+      ["seyahat şirketleri ve Studio'nun kendi paketleri.", "seyahat şirketleri ve Studio paketleri."],
+      ["Studio, Yallapp'in yaptığı her uygulama türünü ve teslimat şirketleri gibi yalnızca Studio'nun sunduğu proje türlerini yapar.", "Studio, mağazalardan ve akademilerden teslimat şirketlerine kadar her uygulama türünü yapar."],
+      ["Bir teslimat şirketinin projesi yalnızca Studio'da yapılır.", "Bir teslimat şirketinin uygulaması da Studio'da yapılır."],
+      ["yalnızca Studio'nun sunduğu proje türleri (teslimat", "daha büyük hizmetler için proje türleri (teslimat"],
       ["projeleri normal uygulamalardan nasıl ayrılır, proje", "neler yapar, proje"],
       ["Studio projelerinizi normal uygulamalarınızdan ayrı olarak listeler.", "projelerinizi listeler."],
       ["## Normal uygulamalar ve Studio projeleri", "## Studio neler yapar"],
@@ -516,10 +567,49 @@ export const STUDIO_ONLY_CONTENT: Record<string, Record<Lang, readonly Passage[]
       ["Projenin paneli, kendi türündeki normal bir uygulamayla aynı sayfalarla açılır.", "Projenin paneli, türünün ihtiyaç duyduğu sayfalarla açılır."],
     ],
   },
+  "guide-install-plugin": CONTENT_SOURCE,
+  "doc-shopify": CONTENT_SOURCE,
+  "doc-ikas": CONTENT_SOURCE,
+  "doc-ticimax": CONTENT_SOURCE,
+  "doc-ideasoft": CONTENT_SOURCE,
+  "doc-wix": CONTENT_SOURCE,
+  "doc-salla": CONTENT_SOURCE,
+  "doc-zid": CONTENT_SOURCE,
+  "doc-teachable": CONTENT_SOURCE,
+  "doc-thinkific": CONTENT_SOURCE,
+  "doc-simplybook": CONTENT_SOURCE,
+  "doc-content-sources": {
+    en: [["On the **Website** step of App setup you choose", "On your project's **Content source** page in Yallapp Studio (the **Website** step of App setup) you choose"]],
+    ar: [["في خطوة **الموقع الإلكتروني** من إعداد التطبيق، تختار", "في صفحة **مصدر المحتوى** لمشروعك في Yallapp Studio (خطوة **الموقع الإلكتروني** من إعداد التطبيق)، تختار"]],
+    tr: [["Uygulama kurulumunun **Web sitesi** adımında, uygulamanızın", "Projenizin Yallapp Studio'daki **İçerik kaynağı** sayfasında (Uygulama kurulumunun **Web sitesi** adımı), uygulamanızın"]],
+  },
+  "guide-custom-api": {
+    en: [
+      ["The **Pages & look** editor in the Yallapp dashboard doesn't reach", "The Studio editor doesn't reach"],
+      ["In your Yallapp dashboard, open **App setup** and the **Website** step.", "In your project's menu in Yallapp Studio, open **Content source** (the **Website** step of App setup)."],
+    ],
+    ar: [
+      ["ولا يصل محرر **الصفحات والمظهر** في لوحة تحكم Yallapp إلى", "ولا يصل محرر Studio إلى"],
+      ["في لوحة تحكم Yallapp، افتح **إعداد التطبيق** وخطوة **الموقع الإلكتروني**.", "في قائمة مشروعك في Yallapp Studio، افتح **مصدر المحتوى** (خطوة **الموقع الإلكتروني** من إعداد التطبيق)."],
+    ],
+    tr: [
+      ["Yallapp panelindeki **Sayfalar ve görünüm** düzenleyicisi kendi", "Studio düzenleyicisi kendi"],
+      ["Yallapp panelinizde **Uygulama kurulumu**'nu ve **Web sitesi** adımını açın.", "Yallapp Studio'da projenizin menüsünden **İçerik kaynağı**'nı (Uygulama kurulumunun **Web sitesi** adımı) açın."],
+    ],
+  },
   "doc-setup-steps": {
-    en: [["Your pages, the secondary color, corners and cards are set later in [Pages and look](/docs/pages-and-look).", "Your pages are designed later, in [the Studio editor](/docs/studio-elements)."]],
-    ar: [["أما صفحاتك واللون الثانوي والزوايا والبطاقات فتُضبط لاحقًا في [الصفحات والمظهر](/docs/pages-and-look).", "أما صفحاتك فتُصمَّم لاحقًا في [محرر Studio](/docs/studio-elements)."]],
-    tr: [["Sayfalarınız, ikincil renk, köşeler ve kartlar daha sonra [Sayfalar ve görünüm](/docs/pages-and-look) bölümünde ayarlanır.", "Sayfalarınız daha sonra [Studio düzenleyicisinde](/docs/studio-elements) tasarlanır."]],
+    en: [
+      ["**App setup** in your dashboard takes you through five steps.", "**App setup**, under **Settings** in your project's menu in Yallapp Studio, takes you through five steps."],
+      ["Your pages, the secondary color, corners and cards are set later in [Pages and look](/docs/pages-and-look).", "Your pages are designed later, in [the Studio editor](/docs/studio-elements)."],
+    ],
+    ar: [
+      ["يأخذك **إعداد التطبيق** في لوحة التحكم عبر خمس خطوات.", "يأخذك **إعداد التطبيق** عبر خمس خطوات، وتجده في **الإعدادات** في قائمة مشروعك في Yallapp Studio."],
+      ["أما صفحاتك واللون الثانوي والزوايا والبطاقات فتُضبط لاحقًا في [الصفحات والمظهر](/docs/pages-and-look).", "أما صفحاتك فتُصمَّم لاحقًا في [محرر Studio](/docs/studio-elements)."],
+    ],
+    tr: [
+      ["Panelinizdeki **Uygulama kurulumu** sizi beş adımdan geçirir.", "**Uygulama kurulumu** sizi beş adımdan geçirir; Yallapp Studio'da projenizin menüsündeki **Ayarlar** onu açar."],
+      ["Sayfalarınız, ikincil renk, köşeler ve kartlar daha sonra [Sayfalar ve görünüm](/docs/pages-and-look) bölümünde ayarlanır.", "Sayfalarınız daha sonra [Studio düzenleyicisinde](/docs/studio-elements) tasarlanır."],
+    ],
   },
   "doc-pages-and-look": {
     en: [
@@ -660,7 +750,7 @@ export const STUDIO_ONLY_CONTENT: Record<string, Record<Lang, readonly Passage[]
         "- **Every plan**: the Studio editor, the Android app for Google Play, Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps, push notifications, card payments in the app, chat, loyalty points, offline mode and automatic rebuilds.",
       ],
       ["- **Growth**: adds the iOS app for the App Store, more app users and languages, card payments in the app, offline mode and automatic rebuilds.", "- **On the plans that include it**: the iOS app for the App Store."],
-      ["- **Pro**: adds unlimited app users, every language and chat, with priority support.", "- **By plan**: the kinds of projects only Studio makes, like delivery companies and schools, and motion and Studio's templates."],
+      ["- **Pro**: adds unlimited app users, every language and chat, with priority support.", "- **By plan**: the kinds of projects, like delivery companies and schools, and motion and Studio's templates."],
       ["- **Business**: everything in Pro, with a dedicated account manager and custom features on request.", "- **Limits by plan**: Studio pages, app users, languages and media storage."],
       ["on Google Play, and on the App Store from Growth up.", "on Google Play and, with an iOS app, on the App Store."],
       [
@@ -676,7 +766,7 @@ export const STUDIO_ONLY_CONTENT: Record<string, Record<Lang, readonly Passage[]
         "- **كل باقة**: محرر Studio، وتطبيق Android لمتاجر Google Play وSamsung Galaxy Store وHuawei AppGallery وXiaomi GetApps، والإشعارات الفورية، والدفع بالبطاقة في التطبيق، والمحادثات، ونقاط الولاء، ووضع العمل دون اتصال، وإعادة البناء التلقائية.",
       ],
       ["- **Growth**: تضيف تطبيق iOS لمتجر App Store، ومستخدمين ولغات أكثر، والدفع بالبطاقة في التطبيق، ووضع العمل دون اتصال، وإعادة البناء التلقائية.", "- **في الباقات التي تتضمّنه**: تطبيق iOS لمتجر App Store."],
-      ["- **Pro**: تضيف عددًا غير محدود من مستخدمي التطبيق، وكل اللغات، والمحادثات، مع دعم ذي أولوية.", "- **حسب الباقة**: أنواع المشاريع التي لا يصنعها إلا Studio، مثل شركات التوصيل والمدارس، والحركة وقوالب Studio."],
+      ["- **Pro**: تضيف عددًا غير محدود من مستخدمي التطبيق، وكل اللغات، والمحادثات، مع دعم ذي أولوية.", "- **حسب الباقة**: أنواع المشاريع، مثل شركات التوصيل والمدارس، والحركة وقوالب Studio."],
       ["- **Business**: كل ما في Pro، مع مدير حساب مخصّص وميزات خاصة عند الطلب.", "- **حدود كل باقة**: صفحات Studio، ومستخدمو التطبيق، واللغات، ومساحة الوسائط."],
       ["على Google Play، وعلى App Store ابتداءً من Growth.", "على Google Play، وعلى App Store مع تطبيق iOS."],
       [
@@ -692,7 +782,7 @@ export const STUDIO_ONLY_CONTENT: Record<string, Record<Lang, readonly Passage[]
         "- **Her pakette**: Studio düzenleyicisi, Google Play, Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps için Android uygulaması, anlık bildirimler, uygulamada kartla ödemeler, sohbet, sadakat puanları, çevrimdışı mod ve otomatik yeniden derlemeler.",
       ],
       ["- **Growth**: App Store için iOS uygulaması, daha fazla uygulama kullanıcısı ve dil, uygulamada kartla ödemeler, çevrimdışı mod ve otomatik yeniden derlemeler ekler.", "- **Onu içeren paketlerde**: App Store için iOS uygulaması."],
-      ["- **Pro**: sınırsız uygulama kullanıcısı, tüm diller ve sohbet ekler; öncelikli destekle.", "- **Pakete göre**: teslimat şirketleri ve okullar gibi yalnızca Studio'nun yaptığı proje türleri, hareket ve Studio şablonları."],
+      ["- **Pro**: sınırsız uygulama kullanıcısı, tüm diller ve sohbet ekler; öncelikli destekle.", "- **Pakete göre**: teslimat şirketleri ve okullar gibi proje türleri, hareket ve Studio şablonları."],
       ["- **Business**: Pro'daki her şey, size özel bir hesap yöneticisi ve istek üzerine özel özelliklerle.", "- **Pakete göre sınırlar**: Studio sayfaları, uygulama kullanıcıları, diller ve medya alanı."],
       ["Google Play'de, Growth'tan itibaren App Store'da da biz yayınlarız.", "Google Play'de, iOS uygulaması varsa App Store'da da biz yayınlarız."],
       [
@@ -700,6 +790,11 @@ export const STUDIO_ONLY_CONTENT: Record<string, Record<Lang, readonly Passage[]
         "Bizimle zaten bir uygulamanız varsa paketi ve fiyatı aynı kalır: ikisi de uygulamanın **Paket** sayfasındadır.",
       ],
     ],
+  },
+  "doc-multi-vendor": {
+    en: [["project, on Studio's own plans.", "project, on one of Studio's plans."]],
+    ar: [["على باقات Studio الخاصة.", "على إحدى باقات Studio."]],
+    tr: [["projesidir ve Studio'nun kendi paketlerindedir.", "projesidir ve Studio paketlerinden biriyle ödenir."]],
   },
   "doc-several-apps": {
     en: [["You can have one app on Starter and another on Pro.", "Two apps can be on two different plans."]],

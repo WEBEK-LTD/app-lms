@@ -259,7 +259,7 @@ export function RegularPlanCards({ plans, view, lang, period, trial = null }: { 
 }
 
 /** Studio's own plans on the night band, or on request; then what every Studio plan has, widened to fill the row. 299.10 `mark`: the plan a story's app needs, marked and first on a phone. */
-export function StudioPlanCards({ plans, view, lang, period, contact, mark, trial = null }: { plans: PlanInfo[]; view: PriceView; lang: Lang; period: PeriodKey | null; contact: Contact; mark?: PlanMark; trial?: SiteTrial | null }) {
+export function StudioPlanCards({ plans, view, lang, period, contact, mark, label, trial = null }: { plans: PlanInfo[]; view: PriceView; lang: Lang; period: PeriodKey | null; contact: Contact; mark?: PlanMark; /** 323 What the list is called, as the page says it now. */ label?: string; trial?: SiteTrial | null }) {
   const s = messagesFor(lang).studio;
   const wa = (chunk: string): ReactNode => (
     <WhatsAppLink lines={contact.lines}>
@@ -268,7 +268,7 @@ export function StudioPlanCards({ plans, view, lang, period, contact, mark, tria
   );
   return (
     <div data-studio-plans="">
-      <ul aria-label={s.plansTitle} className="pr-grid">
+      <ul aria-label={label ?? s.plansTitle} className="pr-grid">
         {plans.map((plan, at) => (
           <PlanCard key={plan.id} plan={plan} family="studio" view={view} lang={lang} period={period} trial={trial} lower={plans[at - 1]} mark={mark?.plan === plan.id ? mark.label : undefined} quiet={Boolean(mark)} />
         ))}

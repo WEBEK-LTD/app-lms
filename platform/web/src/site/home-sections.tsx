@@ -486,11 +486,12 @@ export async function HomeDashboard(props: HomeSectionProps) {
       <BrowserFrame screen={screen} lang={lang} path={DASHBOARD_PATHS[screen]} alt={alt[screen]} />
       <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]" data-reveal-group="">
         <div className="flex flex-col gap-3">
-          <BrowserFrame screen="dashboard-setup" lang={lang} path={DASHBOARD_PATHS["dashboard-setup"]} alt={alt["dashboard-setup"]} />
+          {/* 323 These two pictures are of the regular apps' dashboard, its menu and plan in sight. */}
+          {open ? <BrowserFrame screen="dashboard-setup" lang={lang} path={DASHBOARD_PATHS["dashboard-setup"]} alt={alt["dashboard-setup"]} /> : null}
           <p className="m-0 text-[15px] text-ink-4">{richText(h.setup, bold)}</p>
         </div>
         <div className="flex flex-col gap-3">
-          <BrowserFrame screen="dashboard-builds" lang={lang} path={DASHBOARD_PATHS["dashboard-builds"]} alt={alt["dashboard-builds"]} />
+          {open ? <BrowserFrame screen="dashboard-builds" lang={lang} path={DASHBOARD_PATHS["dashboard-builds"]} alt={alt["dashboard-builds"]} /> : null}
           <p className="m-0 text-[15px] text-ink-4">{richText(h.builds, bold)}</p>
         </div>
       </div>
@@ -554,7 +555,7 @@ export async function HomeSteps({ lang, w }: HomeSectionProps) {
 /** 205 Studio's own plans as on the pricing page: compact cards on its night band; Studio's first, the owner's rule for every page with prices. */
 export async function HomeStudioPlans({ lang, w }: HomeSectionProps) {
   const { studioPlans, view, contact, trial } = await homeData(lang);
-  return <StudioPlansBand lang={lang} plans={studioPlans} view={view} contact={contact} trial={trial} head={{ title: w("title"), text: w("text") }} link={{ href: localePath(lang, "/yallapp-studio"), label: w("link") }} />;
+  return <StudioPlansBand lang={lang} plans={studioPlans} view={view} contact={contact} trial={trial} label={(await siteTexts(lang)).m.studio.plansTitle} head={{ title: w("title"), text: w("text") }} link={{ href: localePath(lang, "/yallapp-studio"), label: w("link") }} />;
 }
 
 /** The regular apps' plans; 323 nothing while they aren't offered: Studio's band says its own (HomeStudioPlans). */

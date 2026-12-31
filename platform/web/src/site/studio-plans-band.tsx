@@ -34,6 +34,7 @@ export function StudioPlansBand({
   link,
   notes,
   mark,
+  label,
   trial = null,
 }: {
   lang: Lang;
@@ -50,6 +51,8 @@ export function StudioPlansBand({
   notes?: ReactNode;
   /** 299.10 The plan a story's app needs, marked. */
   mark?: PlanMark;
+  /** 323 What the list of plans is called, as the page says it now. */
+  label?: string;
   /** 320 The free trial of an account's first plan, while there is one (lib/site-trial.ts). */
   trial?: SiteTrial | null;
 }) {
@@ -69,7 +72,7 @@ export function StudioPlansBand({
           </Link>
         </div>
         {notes ? <div className="pr-band-notes">{notes}</div> : null}
-        <StudioPlanCards plans={plans} view={view} lang={lang} period={null} contact={contact} mark={mark} trial={trial} />
+        <StudioPlanCards plans={plans} view={view} lang={lang} period={null} contact={contact} mark={mark} label={label} trial={trial} />
         {plans.length ? (
           <div className="pr-notes" data-currency-note="">
             <TrialNote trial={trial} plans={plans} view={view} lang={lang} className="pr-trial-note" />

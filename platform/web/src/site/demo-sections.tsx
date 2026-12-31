@@ -363,15 +363,17 @@ export async function DemoStudioApps({ lang, w, v }: PageSectionProps) {
   ));
 }
 
-export function DemoStudioEditor(props: PageSectionProps) {
+export async function DemoStudioEditor(props: PageSectionProps) {
   const { lang, w } = props;
+  const { open } = await siteTexts(lang);
   const alt = screenAltFor(lang);
   return (
     <Section tinted id="editor">
       <SectionTitle title={w("title")} text={optionalText(props, "text")} />
       <BrowserFrame screen="studio-editor" lang={lang} path={DASHBOARD_PATHS["studio-editor"]} alt={alt["studio-editor"]} />
       <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
-        <BrowserFrame screen="studio-home" lang={lang} path={DASHBOARD_PATHS["studio-home"]} alt={alt["studio-home"]} />
+        {/* 323 In its picture Studio's home stands beside the regular apps, with a line on their plans. */}
+        {open ? <BrowserFrame screen="studio-home" lang={lang} path={DASHBOARD_PATHS["studio-home"]} alt={alt["studio-home"]} /> : null}
         <BrowserFrame screen="studio-project" lang={lang} path={DASHBOARD_PATHS["studio-project"]} alt={alt["studio-project"]} />
       </div>
     </Section>

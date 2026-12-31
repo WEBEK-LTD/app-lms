@@ -4,6 +4,7 @@ import { DOCS } from "@/content/docs";
 import { LANGS, type Lang } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
 import { COMPETITORS } from "@/lib/compare";
+import { dashboardTextFor } from "@/lib/dashboard-words";
 import { MemoryStore } from "@/lib/data/memory";
 import { DEMO_BRANDS } from "@/lib/demo/content";
 import { ALL_SOLUTIONS } from "@/lib/marketing";
@@ -103,18 +104,27 @@ const NAMES: Record<Lang, RegExp> = {
   ar: /\bStarter\b|\bGrowth\b|\bPro\b|التطبيقات العادية|تطبيق عادي|المحرر العادي|محرر التطبيقات/,
   tr: /\bStarter\b|\bGrowth\b|\bPro\b|normal uygulama|normal paket|uygulama düzenleyici/i,
 };
-/** The regular editor's own guide, and the developers' note on what its editor doesn't reach. */
-const REGULAR_GUIDES = ["pages-and-look", "my-own-api"];
+/** The regular editor's own guide. */
+const REGULAR_GUIDES = ["pages-and-look"];
 const GUIDE_NOTE: Record<Lang, string> = { en: "This guide is for apps made with the regular editor.", ar: "هذا الدليل للتطبيقات المصنوعة بالمحرر العادي.", tr: "Bu rehber" };
+
+/** With Studio alone there is nothing to set its kinds or its plans apart from. */
+const APART: Record<Lang, RegExp> = {
+  en: /only Studio (makes|offers)|(only in|in) Studio only|Only in Studio|Studio's own plans|nothing else here/,
+  ar: /إلا Studio|إلا في Studio|في Studio فقط|باقات Studio الخاصة/,
+  tr: /[Yy]alnızca Studio'(nun (yaptığı|sunduğu)|da)|Studio'nun kendi paket/,
+};
 
 const named = (lang: Lang, page: string) => [
   ...new Set(
     said(page)
       .split("\n")
-      .filter((line) => NAMES[lang].test(line.replace(/Studio App \w+/g, "")) && !OTHERS.test(line))
+      .filter((line) => (NAMES[lang].test(line.replace(/Studio App \w+/g, "")) && !OTHERS.test(line)) || APART[lang].test(line.replace(/&#x27;/g, "'")))
       .map((line) => line.trim().slice(0, 220)),
   ),
   ...[...page.matchAll(/href="([^"]*regular-vs-studio[^"]*)"/g)].map((m) => m[1]!),
+  // The pictures of the dashboard with the regular apps' menu, plan or switch in them.
+  ...new Set(page.match(/dashboard-(pages|setup|builds)(-ar|-tr)?\.webp|studio-home(-ar|-tr)?\.webp/g) ?? []),
 ];
 
 async function setOpen(open: boolean) {
@@ -175,6 +185,16 @@ describe("323 every public page while the regular editor is closed", () => {
     for (const doc of DOCS.filter((d) => !REGULAR_GUIDES.includes(d.slug))) found.push(...named(lang, await html(DocPage({ lang, slug: doc.slug }))).map((line) => `${doc.slug}: ${line}`));
     expect(found).toEqual([]);
     expect(said(await html(DocPage({ lang, slug: "pages-and-look" })))).toContain(GUIDE_NOTE[lang]);
+  });
+
+  it.each(LANGS)("and the guides that connect a site or a store name the page of a Studio project's menu (%s)", async (lang) => {
+    const { t } = dashboardTextFor(lang);
+    for (const slug of ["wordpress-plugin", "shopify", "ikas", "ticimax", "ideasoft", "wix", "salla", "zid", "teachable", "thinkific", "simplybook", "content-sources", "my-own-api"]) {
+      const page = await html(DocPage({ lang, slug }));
+      expect(page, slug).toContain(`<b>${t("studio.navSource")}</b>`);
+      expect(page, slug).not.toMatch(/App setup › Website|إعداد التطبيق › الموقع|Uygulama kurulumu › Web/);
+    }
+    expect(await html(DocPage({ lang, slug: "setup-steps" }))).toContain(`<b>${t("studio.navSettings")}</b>`);
   });
 
   it.each(LANGS)("nor do the pages' titles and descriptions, the ones changed for it kept short (%s)", async (lang) => {

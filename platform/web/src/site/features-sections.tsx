@@ -44,6 +44,7 @@ async function countedGroup(lang: Lang, id: string): Promise<FeatureGroup | unde
 const STUDIO_SCREENS: Record<string, FeatureGroup["screens"]> = {
   brand: ["clothes-sig-c-home", "furniture-sig-c-home", "premium-home"],
   pages: ["studio-editor"],
+  builds: ["studio-project"],
 };
 
 export function FeaturesTitle({ lang, w, v }: PageSectionProps) {
@@ -179,12 +180,13 @@ export async function HowSteps({ lang, w }: PageSectionProps) {
   );
 }
 
-export function HowDashboard(props: PageSectionProps) {
+export async function HowDashboard(props: PageSectionProps) {
   const { lang, w } = props;
+  const screen = (await siteTexts(lang)).open ? "dashboard-setup" : "studio-project";
   return (
     <Section tinted>
       <SectionTitle title={w("title")} text={optionalText(props, "text")} />
-      <BrowserFrame screen="dashboard-setup" lang={lang} path={DASHBOARD_PATHS["dashboard-setup"]} alt={screenAltFor(lang)["dashboard-setup"]} />
+      <BrowserFrame screen={screen} lang={lang} path={DASHBOARD_PATHS[screen]} alt={screenAltFor(lang)[screen]} />
       <MoreLink href={localePath(lang, "/docs/setup-steps")}>{w("link")}</MoreLink>
     </Section>
   );

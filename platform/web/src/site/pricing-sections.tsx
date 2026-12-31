@@ -560,7 +560,7 @@ export async function PricingPlans({ lang, w, params }: PageSectionProps) {
               </a>
             )}
           </div>
-          <StudioPlanCards plans={studioPlans} view={view} lang={lang} period={shownPeriod} contact={contact} trial={trial} />
+          <StudioPlanCards plans={studioPlans} view={view} lang={lang} period={shownPeriod} contact={contact} label={s.plansTitle} trial={trial} />
           {/* 320 How the free trial works, near each product's plans that start with it. */}
           <TrialNote trial={trial} plans={studioPlans} view={view} lang={lang} period={shownPeriod} className="pr-notes pr-trial-note" />
           {/* 323 The notes on every plan, here while these are the page's only ones. */}
