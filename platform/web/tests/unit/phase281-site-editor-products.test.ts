@@ -194,7 +194,7 @@ const AROUND: Record<string, (lang: L) => Promise<ReactNode> | ReactNode> = {
  * 313 The Studio demos page shows the flower shop's looks C to F too, under its "More looks".
  */
 const BEFORE: Record<string, Record<L, string>> = {
-  "yallapp-studio": { en: "f5e7f44093df4254cc5f32c9417dc242ba9727050f35d1169b446688bb11eea0", ar: "fc34172dffd0a92fbee10f556756c83a0f0e38706a5002735f362d34b2205ac7", tr: "f7759ea42cc0b4cd27913c21b8f1d4536b248fe95822c46fe98b5adb57175b97" },
+  "yallapp-studio": { en: "a790d455caf3b83cc5dd43e3139ded6aaace383eba5b1f96be519a50a733f275", ar: "21505bbbe9a03892bd5c5c6812f920e469dfd3f8a3c440685480edbcef5153d3", tr: "aa783befbb7e064a3ee681029ad09355b57e72828445c9c9c44b578c0fb1a283" },
   "yallapp-courier": { en: "faa72f3622d69bff5167734fdc1f9112e6da1b698deefb87790b3f91affba3e1", ar: "600b6b4ea4a8dd968a4e8d4d763d2d759aa590155b0f755fa72cc1b84cd550ee", tr: "74b331786bff59ad18cb2d8ca152c7c93eda9bfc5531b75d54bf2958c7320e10" },
   "yallapp-community": { en: "4b7a76e4dfdaf672e4d96824c677e33cdeef552e458d032db27e084ed6f86a92", ar: "e03678949265205e41f39e31748d87c06a73baf76188f8ed374c36d85aecadd7", tr: "71848d5b47263658f16e2ae02c8891b3fa3f2d735c3133ea067fa62cba247710" },
   demo: { en: "84baaaa604dde7b61669a4476fe222fafb2533a150c61e61a033716db1671d55", ar: "3fab0742b3526fb8409b5bbe3d14c5e57d4c08a56a6a497490966fa7e35d5f98", tr: "ed7a4252664093cb68d8315e2c289a9a00f2f8e64e7b3cdae49416e345ffab9b" },

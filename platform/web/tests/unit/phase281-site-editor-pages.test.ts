@@ -67,17 +67,17 @@ const PAGES: Record<MarketingPage, (lang: L) => Promise<ReactNode>> = {
  * 320 The pricing and FAQ pages again on 30 December 2026: the refund's 3 days count from the first charge (no trial here: tests/unit/site-trial.test.ts); then how plans are paid, with PayPal not named while it's off (as here: tests/unit/site-paypal.test.ts).
  */
 const BEFORE: Record<string, Record<L, string>> = {
-  pricing: { en: "11d25ce706c992afd146dbdb3aea95b2eb4350fb7876a86048acf900961896ee", ar: "a68698bfd33fc24e8a2740df219de177b109fb1c7eaa3e85316d6f8f3dea7c25", tr: "168c0ed35d59ae83e8690db9be408cd9dadc8c61113cb74ebbe437f2e11e082b" },
+  pricing: { en: "a24d8f9e9baf2cbfb71ea8fb1ac97d8b1846431c0fcc48f943e50ed8598b5c2b", ar: "df35000688bd2746cf71cc7f31046cce09dd372a3791255327954d5fc4f284f9", tr: "adb9f805c5f04f12c8daae209f0a78261ead7cac3420f84d7f143617f29f5b78" },
   features: { en: "a382652ad5b8b5835d0e610a395761e801f7451493ed0039ff09611513c28aa8", ar: "a87f6e62abb00bd03bc90d7da02ef2f3457ad18b023182b7a0e71938e168c725", tr: "004a3197e023abc588dcbab5b099e020d1b2ac96d202456a153c0f65528ae554" },
   "how-it-works": { en: "4cdf5ced69284441caa9637528db65b2910322728bf46d24c55e3c384de3f736", ar: "6d36622bfdd9268db20f28023c015676427df7eb6d753c4d17b5a250e621441f", tr: "5323637e284bfa3634d89c711db367b67d6ddc856ea908b971f815cae3ea30ce" },
   integrations: { en: "d467c53dbd56182ce14e8ddcc0dc8643da9bf5dde1602e64c94f832e84ddada1", ar: "e229f45ac04e5b8e6e4993312dc28b3f572581d6f007169a2277903107272f3f", tr: "ebf77d241d73e1ea809967f618024440ee1b57f53e5d2083c01fc82ec76ee18f" },
   contact: { en: "0bf89ad095aa01f173239ff943f358551163c642ffc9e0e920392e249f2d4bf1", ar: "da3aa3a9a4f6598c95351e17ace4f4e82a76289b7567b9d1bcd4ffb4211d2bad", tr: "e467292f73dca33281d7b4bc579c77a0e7f1762e3e61c40008b798a0edc27621" },
-  faq: { en: "8ee667350d82446d8e5a06e92487cebe475409cd16f0512f04b73353faeb642d", ar: "054751bb00d2d4f9de20562e6d7b4e5af75441afbb5afed954856db891dffb0e", tr: "a994fd780d9ae577185b163a081fabdf125606c38a436e28f2ab54c3960c3d35" },
+  faq: { en: "a9699cd21a4061e3939f8fe1911d94e106a016e3739d5e4b93338559c095043d", ar: "2ad687cd098b708790aa5419e9ac69cfb7206fbe7240ced77d5be35fbdf37699", tr: "49a2ab5a51312dd2d434cdb31e46588dde115fe310ca50f0f50ab6de2b562541" },
   // The pricing page with every period and lifetime on sale (`?period=` none, 12 and lifetime).
   // 293 Taken again on 24 December 2026: the Studio plan's card says its app users, languages and support, and its missing choice as it is ("Pages saved as your own templates"), are their only changes.
-  "periods-": { en: "44ae6320e073147005ec31cc21c27cf7ec5e63b9f70d5dd64492fff4f6e66c3b", ar: "912d26d615fab7780285dce592dc4028bf4389ac6abcdfbfcccc14b9adad5744", tr: "8582e5b5fc5bf5181cb0c666355581a31318e1d2876b093e254ccf40350a3881" },
-  "periods-12": { en: "5aac94b0c9dbfe88295b36722cd5ee93ea64c255b32871154f3e541b0144b4c5", ar: "20203fe9450f5aa0f96f09ac7e804b684eb3aa254d6bab037afa582e5d045e3e", tr: "32e6f2441362af1a43dcf254e09a6b01605c04004ce03090530bcd62ff5109fa" },
-  "periods-lifetime": { en: "6b88a9a43af56a46ec7b1201fd12703ceb0fd3872e84cc6f14e157915b48559c", ar: "e8c7110ecf883a09ef4ebd27b2fb301fac4cdb8ca47c8f5d67d30dbafb0a493f", tr: "10b130c511b1760535a3612cccde394fb4ad3becd4c15a3b639880b1b12a3d1b" },
+  "periods-": { en: "903c4606a445d2da8e9f8fe0f09a4029e8bf1ceef5b5fd85aee40ecdbbdaf7f8", ar: "b4072de5204fb1ff3374bb98b19842b81b4bf9d73a22ecb19702b11f81a4e8f0", tr: "45d0608fa935743175e0150247f7896c453952fb37f337c561eae1cf0136c021" },
+  "periods-12": { en: "b83dd7a63deb4ba2b86d93e7268a873c0661ea706ad0662c8ec6a28c9f2986ca", ar: "bf43fd35e82fb270fed6f981385e3fada6d5c6f29cde325b331f581a65b1b1c2", tr: "49df3e30124f5cd6744ff40426fd0f7b749df55a4d805e40196b63f7cd784b6b" },
+  "periods-lifetime": { en: "12c6559d034f38ce7e079903fcd2b912468c3b3eedded8f3a9959681686a985b", ar: "66f41196b2b75f4d10cba31eb1def718774c82f056b1bd26fcf21ce9d440564d", tr: "03c5c391da0fbe228639732a0d5b6d0130851540a415b70253b1febb2a3c238b" },
 };
 
 /** Plans with every period and lifetime, typed as the team would in Admin › Plans (none of them Yallapp's prices). */

@@ -125,15 +125,15 @@ describe("281 the pages with the header and footer", () => {
   // 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
   // 320 The home and FAQ pages again on 30 December 2026: React's ids after the free trial's place under the plans, and the refund's 3 days counted from the first charge; the FAQ's then for how plans are paid, with PayPal not named while it's off.
   const BEFORE: Record<string, string> = {
-    "home-en": "4681fe3fead1b69c1cb3193633dffe942b801c48b5d1f6965b7c0f490b29e0a6",
-    "home-ar": "21f0a11b46d5b8480ceae128e5573708d51b235a0090a2698fc1988521f1175d",
-    "home-tr": "007704e91f5e6e5a83bb52b629dfee5b6b41cb6f71122eaed0fb45c361ceec24",
+    "home-en": "4581af280de4b89f0aec747eba05ca862b073af8622031d3690163fb7b6bbb4e",
+    "home-ar": "5f2c9e6c53b1da4acff93ab2e75f6b25f8a1b614bc2b461fcf4c318f3653727f",
+    "home-tr": "9a6efb8fb9118971e5c94645c33fb78e0f8ecf3a3a7a228de80636d261327e11",
     "features-en": "a382652ad5b8b5835d0e610a395761e801f7451493ed0039ff09611513c28aa8",
     "features-ar": "a87f6e62abb00bd03bc90d7da02ef2f3457ad18b023182b7a0e71938e168c725",
     "features-tr": "004a3197e023abc588dcbab5b099e020d1b2ac96d202456a153c0f65528ae554",
-    "faq-en": "8ee667350d82446d8e5a06e92487cebe475409cd16f0512f04b73353faeb642d",
-    "faq-ar": "054751bb00d2d4f9de20562e6d7b4e5af75441afbb5afed954856db891dffb0e",
-    "faq-tr": "a994fd780d9ae577185b163a081fabdf125606c38a436e28f2ab54c3960c3d35",
+    "faq-en": "a9699cd21a4061e3939f8fe1911d94e106a016e3739d5e4b93338559c095043d",
+    "faq-ar": "2ad687cd098b708790aa5419e9ac69cfb7206fbe7240ced77d5be35fbdf37699",
+    "faq-tr": "49a2ab5a51312dd2d434cdb31e46588dde115fe310ca50f0f50ab6de2b562541",
     // The root's "page not found": the short footer.
     notFound: "119e4f27907cbc52775fc303f5b806abe60da97683bbc03f5d4665a73d54d54d",
   };

@@ -115,6 +115,8 @@ describe("320 a trial at Stripe", () => {
     const form = stripe.state.session!.form;
     expect(form.get("mode")).toBe("subscription");
     expect(form.get("subscription_data[trial_period_days]")).toBe("7");
+    // 325 In dollars on Stripe's page too, whatever its Adaptive Pricing setting says.
+    expect(form.get("adaptive_pricing[enabled]")).toBe("false");
     expect(form.get("subscription_data[trial_settings][end_behavior][missing_payment_method]")).toBe("cancel");
     expect(form.get("payment_method_collection")).toBe("always");
     expect(form.get("line_items[0][price_data][unit_amount]")).toBe("2000");
