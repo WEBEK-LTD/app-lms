@@ -335,7 +335,7 @@ Open the Website step again and choose another source. Your next build uses it. 
     slug: "wordpress-plugin",
     key: "guide-install-plugin",
     section: "Your content",
-    title: "Install the WordPress plugin",
+    title: "Connect your WordPress site to your app: install the plugin",
     description: "Install the Yallapp plugin that connects your WordPress website to your app, and choose its settings.",
     steps: true,
     body: `The Yallapp plugin connects your WordPress website to your app. It finds your course, shop or booking plugin and serves its content to your app, live. You install it once, and it updates like any other plugin.
@@ -2715,7 +2715,7 @@ Each sale shows as **On now**, **Starts** with its date, **Ended** or **Sold out
 In the app, a product on sale shows the sale price with the price before it struck through, and the cards show the sale's countdown. A product's page has the flash sale's own box: the share off, the price, the countdown in hours, minutes and seconds, and the units left with a stock bar, gone once the sale ends. In Studio, the **Flash sale** element and the cards' sale badges show your sales on any page (see [Premium elements in Studio](/docs/studio-premium-elements)).
 
 - **Products in Yallapp**: the checkout charges the flash price while units are left, and an order counts its units once it's paid.
-- **A connected platform**: the app shows the sale, but the platform's checkout charges its own price. Make the same discount on your platform as a code and write it in the sale's discount code field: the app's checkout passes it on, so customers pay the sale price. Without it, customers see the sale in the app but pay the platform's price, and the dashboard says so. The units left aren't counted from the platform's orders. A product's own compare-at price on the platform shows as its sale too.
+- **A connected platform**: the app shows the sale, but the platform's checkout charges its own price. Make the same discount on your platform as a code and write it in the sale's discount code field, so customers pay the sale price: a Shopify shop's checkout opens with the code already on it, and on the other platforms the cart asks customers to enter it at checkout. Without a code, customers see the sale in the app but pay the platform's price, and the dashboard says so. The units left aren't counted from the platform's orders. A product's own compare-at price on the platform shows as its sale too.
 - **WordPress**: the flash sale uses WooCommerce's own sale price and schedule, in the plugin's settings, one at a time: changing it for the next starts its units sold again from zero.
 
 ## Discount codes in the app
@@ -2723,7 +2723,7 @@ In the app, a product on sale shows the sale price with the price before it stru
 A discount code can show in the app on Studio's coupon element, with a button to copy it:
 
 - **Products in Yallapp**: your codes are under **Coupons** on the **Products** page (see [Products, orders and shipping](/docs/store-orders)). Turn on **Show in the app** to show one.
-- **A connected platform**: your platform's checkout applies its own codes, and the app passes on the code the customer types. Under **Discount codes**, add the codes to show in the app, with the same terms as on your platform.
+- **A connected platform**: your platform's checkout applies its own codes. The app sends the code the customer types to a Shopify shop's checkout; on the other platforms the cart asks the customer to enter it there. Under **Discount codes**, add the codes to show in the app, with the same terms as on your platform.
 - **WooCommerce**: tick **Show in the app** on a coupon in WooCommerce.
 
 A code shows while it's on, has started, hasn't ended and isn't used up.

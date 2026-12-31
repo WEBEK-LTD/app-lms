@@ -7,6 +7,7 @@ import { PhoneFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { storyCopyFor } from "@/content/stories";
+import { filterRel } from "@/lib/filter-links";
 import { screenSrc, type AppScreen } from "@/lib/marketing";
 import { screenAltFor, solutionFor } from "@/lib/marketing-lang";
 import { formatMessage, type Lang } from "@/i18n";
@@ -562,7 +563,7 @@ function TemplateLinks({ shape, ui, lang }: { shape: StoryShape; ui: StoryUiShow
     <ul className="m-0 flex list-none flex-col gap-2.5 p-0" data-story-templates="">
       {links.map((link) => (
         <li key={link.href}>
-          <Link href={link.href} className="inline-flex items-start gap-2 text-[16px] leading-snug font-semibold text-white underline decoration-white/40 underline-offset-4 hover:text-white hover:decoration-white">
+          <Link href={link.href} rel={filterRel(link.href)} className="inline-flex items-start gap-2 text-[16px] leading-snug font-semibold text-white underline decoration-white/40 underline-offset-4 hover:text-white hover:decoration-white">
             <Icon name="palette" size={20} className="flex-none text-[var(--accent)]" />
             {link.label}
           </Link>

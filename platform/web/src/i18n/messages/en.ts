@@ -32,6 +32,8 @@ export const en = {
     docsText: "Step-by-step guides",
     faq: "FAQ",
     faqText: "Questions, answered",
+    blog: "Blog",
+    blogText: "How to get an app for your business",
     compare: "Compare",
     compareText: "Yallapp beside other app builders",
     communityText: "Ask, answer and share ideas",
@@ -148,6 +150,8 @@ export const en = {
     international: "International",
   },
   home: {
+    // 322 The page's heading for search engines and screen readers, while the title on screen is the built-in one with its turning word.
+    heroHeading: "Make a mobile app for your business",
     publishTo: "Publish to",
     tryDemo: "Try a demo app on your phone",
     appsGroup: "Yallapp apps",
@@ -1009,7 +1013,7 @@ export const en = {
     },
   },
   meta: {
-    defaultTitle: "Yallapp: an app for your shop, school or delivery company",
+    defaultTitle: "Yallapp: mobile app builder for shops and companies",
     defaultDescription: "Branded apps for shops, schools, academies, restaurants, clinics, delivery and taxis, on Google Play, the App Store, Galaxy Store, AppGallery and GetApps.",
     solutionsTitle: "App builder solutions for every kind of business",
     solutionsDescription: "Yallapp app builder for academies, shops, restaurants, clinics, gyms, real estate, news, events and charities, with or without a website.",
@@ -1021,7 +1025,7 @@ export const en = {
     howTitle: "How it works: from sign-up to the app stores",
     howDescription:
       "From sign-up to Google Play, the App Store, Galaxy Store, AppGallery and GetApps in {count} steps, with your website, an online platform, your own API or no website at all.",
-    pricingTitle: "Pricing: Android and iOS app builder plans",
+    pricingTitle: "App pricing: what an Android and iOS app costs",
     pricingDescription: "Yallapp plans: Starter, Growth, Pro and Business, with apps on all five app stores, push notifications, card payments and publishing done for you.",
     demoTitle: "Try a demo app on your phone",
     demoDescription: "Try a real Yallapp app on your Android phone with sample content: an academy, a shop, a café, a clinic, a gym, real estate, news, events or a charity.",

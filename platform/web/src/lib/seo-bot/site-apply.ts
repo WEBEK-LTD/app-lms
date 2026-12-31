@@ -4,7 +4,7 @@ import { localePath } from "@/i18n/paths";
 import { COMPANY } from "../company";
 import { fitDescription, type JsonLd } from "../seo";
 import { fillTemplate } from "./site-template";
-import { PRIVATE_PATHS, robotsRules } from "../sitemap";
+import { FILTERED_PATHS, PRIVATE_PATHS, robotsRules } from "../sitemap";
 import {
   DEFAULT_BRAND,
   DEFAULT_SEPARATOR,
@@ -205,7 +205,7 @@ export function siteRobots(base: string, robots: SeoRobotsSetting): MetadataRout
     {
       userAgent: "*",
       allow: robots.allow.length ? ["/", ...robots.allow] : "/",
-      disallow: [...PRIVATE_PATHS, ...robots.disallow.filter((p) => !PRIVATE_PATHS.includes(p))],
+      disallow: [...new Set([...PRIVATE_PATHS, ...FILTERED_PATHS, ...robots.disallow])],
     },
   ];
   if (robots.blockCrawlers.length) rules.push({ userAgent: [...robots.blockCrawlers], disallow: "/" });

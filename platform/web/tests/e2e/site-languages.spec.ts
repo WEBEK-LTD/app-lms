@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 import { E2E } from "../../playwright.config";
-import { AR_SITE } from "../../src/content/ar/site";
 import { TR_SITE } from "../../src/content/tr/site";
 import { messagesFor } from "../../src/i18n";
 
@@ -26,7 +25,7 @@ test("the Arabic home page reads right to left", async ({ page }) => {
   await page.goto("/ar");
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(AR_SITE.home!.title!.slice(0, 12));
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(ar.home.heroHeading);
   await expect(page.getByRole("navigation", { name: ar.nav.main })).toBeVisible();
   // The page doesn't scroll sideways.
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -37,7 +36,7 @@ test("the Turkish home page is in Turkish, and English stays without a prefix", 
   await page.goto("/tr");
   await expect(page.locator("html")).toHaveAttribute("lang", "tr");
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(TR_SITE.home!.title!);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(messagesFor("tr").home.heroHeading);
 
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -158,15 +157,15 @@ test("the team edits the Turkish home page, and the English one stays", async ({
   await page.goto("/tr");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Akademiniz, öğrencilerinizin cebinde.");
   await page.goto("/");
-  // The title as it is, read by assistive technology; its coloured words take turns only on screen.
-  await expect(page.getByRole("heading", { level: 1, name: "Your business, as your own mobile app." })).toBeVisible();
+  // 322 The built-in title's heading, read by assistive technology; the title itself, whose coloured words take turns, is only on screen.
+  await expect(page.getByRole("heading", { level: 1, name: "Make a mobile app for your business" })).toBeVisible();
 
   // Back to the built-in translation, as the other checks expect it.
   await admin.goto("/admin/content/home?lang=tr");
   await admin.getByRole("button", { name: "Back to the default text" }).click();
   await expect(admin.getByText("Back to the default text. The website shows it now.")).toBeVisible();
   await page.goto("/tr");
-  await expect(page.getByRole("heading", { level: 1, name: TR_SITE.home!.title! })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: messagesFor("tr").home.heroHeading })).toBeVisible();
   await admin.close();
 });
 

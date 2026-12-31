@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { STORY_IDS, storyPath } from "@/site/story/types";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { BLOG_POSTS } from "@/content/blog";
 import { DOCS } from "@/content/docs";
 import { PRIVACY, REFUND, TERMS } from "@/content/legal";
 import { LEGAL_COMPANY, legalLine } from "@/lib/company";
@@ -28,7 +29,7 @@ import {
   websiteLd,
 } from "@/lib/seo";
 import { activeEntry, SITE_NAV } from "@/lib/site-nav";
-import { parseUpdated, PRIVATE_PATHS, robotsRules, sitemapEntries, siteSitemap } from "@/lib/sitemap";
+import { FILTERED_PATHS, parseUpdated, PRIVATE_PATHS, robotsRules, sitemapEntries, siteSitemap } from "@/lib/sitemap";
 import { deployRobotsHeaders, indexableContext } from "@/lib/indexing";
 import { getSiteContent } from "@/lib/content/get";
 import { solutionsFor } from "@/lib/marketing-lang";
@@ -78,7 +79,8 @@ describe("32 the website's menu", () => {
     const studio = SITE_NAV.find((e) => e.id === "studio");
     expect(studio?.kind === "group" && studio.items.filter((i) => i.heading).map((i) => i.id)).toEqual(["story-school"]);
     // 299.5 The comparisons and the Community were in the footer only.
-    expect(hrefs("resources")).toEqual(["/docs", "/faq", "/compare", "/yallapp-community", "/developers"]);
+    // 322 And the blog, after the questions.
+    expect(hrefs("resources")).toEqual(["/docs", "/faq", "/blog", "/compare", "/yallapp-community", "/developers"]);
   });
 
   it("marks the page's own link, or the list it's in", () => {
@@ -218,7 +220,10 @@ describe("32 search engines", () => {
     // 106.13 With /templates (its templates come from the store: tests/unit/studio-market-public.test.ts).
     expect(urls).toContain(`${BASE}/templates`);
     // 253 With New Year's page; 288 the app builder's and the lifetime app builder's; 92.11 the resellers page.
-    expect(urls).toHaveLength(26 + compareParams().length + ALL_SOLUTIONS.length + DOCS.length + STORY_IDS.length);
+    // 322 The blog's page and its articles.
+    expect(urls).toContain(`${BASE}/blog`);
+    for (const post of BLOG_POSTS) expect(urls).toContain(`${BASE}/blog/${post.slug}`);
+    expect(urls).toHaveLength(27 + compareParams().length + ALL_SOLUTIONS.length + DOCS.length + STORY_IDS.length + BLOG_POSTS.length);
     expect(new Set(urls).size).toBe(urls.length);
     for (const url of urls) {
       expect(url.startsWith(BASE)).toBe(true);
@@ -247,6 +252,9 @@ describe("32 search engines", () => {
     expect(rules).toMatchObject({ userAgent: "*", allow: "/" });
     for (const path of ["/dashboard", "/admin", "/api/", "/pay/", "/give/", "/receipts/", "/oauth/", "/shop/"]) expect(rules.disallow).toContain(path);
     expect(PRIVATE_PATHS).not.toContain("/docs");
+    // 322 The market's and the questions' filters are the same page again: the pages themselves stay open.
+    for (const path of FILTERED_PATHS) expect(rules.disallow).toContain(path);
+    for (const path of FILTERED_PATHS) expect(path).toContain("?");
   });
 
   it("give each public page a canonical address and its own link previews", () => {
@@ -263,8 +271,8 @@ describe("32 search engines", () => {
     expect(own.openGraph!.images).toEqual([{ url: "/docs/shopify/opengraph-image", width: 1200, height: 630, alt: "Connect Shopify · Yallapp" }]);
     expect(own.twitter!.images).toEqual(own.openGraph!.images);
     expect(pageMetadata({ description: "Home.", path: "/" })).toMatchObject({
-      title: { absolute: "Yallapp: an app for your shop, school or delivery company" },
-      openGraph: { title: "Yallapp: an app for your shop, school or delivery company" },
+      title: { absolute: "Yallapp: mobile app builder for shops and companies" },
+      openGraph: { title: "Yallapp: mobile app builder for shops and companies" },
     });
   });
 });
@@ -500,6 +508,7 @@ describe("67 Google: the favicon, and every public page indexed", () => {
     const expected = english.flatMap((r) => {
       if (r === "/solutions/[id]") return ALL_SOLUTIONS.map((s) => `/solutions/${s.id}`);
       if (r === "/docs/[slug]") return DOCS.map((d) => `/docs/${d.slug}`);
+      if (r === "/blog/[slug]") return BLOG_POSTS.map((p) => `/blog/${p.slug}`);
       if (r === "/compare/[name]") return compareParams().map((c) => `/compare/${c.name}`);
       if (r === "/yallapp-studio/[story]") return STORY_IDS.map(storyPath);
       // 106.13 The published templates are listed by app/sitemap.ts from the store (tests/unit/studio-market-public.test.ts).

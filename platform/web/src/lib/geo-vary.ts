@@ -98,6 +98,8 @@ export function cachedPageHeaders(): { key: string; value: string }[] {
  */
 const KEPT_PATHS = [
   "/app-builder",
+  "/blog",
+  "/blog/:slug",
   "/compare",
   "/compare/:name",
   "/contact",

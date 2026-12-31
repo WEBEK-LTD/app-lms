@@ -548,7 +548,7 @@ export const STORIES_TR: StoryCopy = {
         {
           name: "Kurye uygulaması",
           title: "İşler, adımlar ve tahsil edilecek nakit",
-          text: "Kuryeler şirketin adıyla kendi uygulamalarında ya da ana uygulamanın kurye modunda çalışır.",
+          text: "Kuryeler şirketin adıyla kendi uygulamalarında ya da Yallapp'in kurye uygulaması Yallapp Courier'da çalışır.",
           features: [
             ["Görevde ve görev dışı", "Tek düğme; bekleyen işler yalnızca görevdeki kuryelere gelir."],
             ["İşlerim", "Kendi işleri, alınmayı bekleyenler ve bitenler."],

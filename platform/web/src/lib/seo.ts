@@ -16,7 +16,7 @@ import { searchTitle } from "./search-titles";
 
 export const SITE_NAME = COMPANY.name;
 // 285 At most 60 characters, the length search results show.
-export const DEFAULT_TITLE = "Yallapp: an app for your shop, school or delivery company";
+export const DEFAULT_TITLE = "Yallapp: mobile app builder for shops and companies";
 /**
  * What Yallapp is, in the words people search for (the competitors' terms
  * too): the product's keywords and what it does, for the Organization and

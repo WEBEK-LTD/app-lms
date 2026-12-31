@@ -8,7 +8,7 @@ import { getSiteContent } from "@/lib/content/get";
 import { capitalise } from "@/lib/seo-bot/text";
 import { screenFor, screensFor, STUDIO_SOLUTIONS } from "@/lib/marketing";
 import { allSolutionsFor, comparisonFor, screenAltFor, solutionFor, solutionsFor, studioOnlyText } from "@/lib/marketing-lang";
-import { fillItem } from "@/lib/site-editor/templates";
+import { fillApp, fillItem } from "@/lib/site-editor/templates";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { storyCopyFor } from "@/content/stories";
@@ -348,7 +348,7 @@ export async function SolutionDemo(props: PageSectionProps) {
     <Section>
       <div className="flex flex-wrap items-center justify-between gap-6 rounded-[20px] bg-peach-soft p-6 sm:p-8">
         <div className="flex max-w-[620px] flex-col gap-2">
-          <h2 className="m-0 text-[26px] font-extrabold tracking-[-0.5px]">{fillItem(v("title"), { app: s.app })}</h2>
+          <h2 className="m-0 text-[26px] font-extrabold tracking-[-0.5px]">{fillApp(lang, v("title"), s.app)}</h2>
           <p className="m-0 text-[16px] leading-relaxed text-ink-4">{fillItem(v("text"), { demoApp: s.demoApp })}</p>
         </div>
         <Link

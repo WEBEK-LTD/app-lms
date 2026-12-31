@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BLOG_POSTS, blogPath } from "@/content/blog";
 import { DOCS } from "@/content/docs";
 import { LANGS } from "@/i18n/config";
 import { languageAlternates, localePath } from "@/i18n/paths";
@@ -38,6 +39,14 @@ export const PRIVATE_PATHS = [
   // 92 An agency's own dashboard.
   "/agency",
 ];
+
+/**
+ * 322 The market's and the questions' filters and sorts: the same page again,
+ * hundreds of times. They say noindex, yet a week of Google's log (24 to 31
+ * December) had about 40 of them among its 100 most read addresses, in place
+ * of the pages that sell. The templates and the questions are in the sitemaps.
+ */
+export const FILTERED_PATHS = ["/templates?", "/ar/templates?", "/tr/templates?", "/community/questions?*tab=", "/community/questions?*tag="];
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 
@@ -87,6 +96,9 @@ export function sitemapEntries(base: string, updated: Record<string, string | un
     entry("/templates", 0.8),
     entry("/docs", 0.7),
     ...DOCS.map((d) => entry(`/docs/${d.slug}`, 0.6)),
+    // 322 The blog's articles, each with the day its text last changed.
+    ...(BLOG_POSTS.length ? [entry("/blog", 0.7)] : []),
+    ...BLOG_POSTS.map((p) => ({ ...entry(blogPath(p.slug), 0.7), lastModified: new Date(`${p.updated ?? p.published}T00:00:00Z`) })),
     entry("/developers", 0.5),
     entry("/faq", 0.6),
     entry("/contact", 0.6),
@@ -114,7 +126,7 @@ export function siteSitemap(base: string, updated: Record<string, string | undef
 
 export function robotsRules(base: string): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: PRIVATE_PATHS }],
+    rules: [{ userAgent: "*", allow: "/", disallow: [...PRIVATE_PATHS, ...FILTERED_PATHS] }],
     // 232 The Community site lists its own pages (app/community/sitemap.ts).
     sitemap: [`${base}/sitemap.xml`, `${base}/community/sitemap.xml`],
     host: base,

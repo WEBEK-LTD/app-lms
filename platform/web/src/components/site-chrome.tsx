@@ -228,6 +228,7 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { f
               <Link href={lp("/docs/xiaomi-getapps")} className={footerLink}>{f.getApps}</Link>
               <Link href={lp("/developers")} className={footerLink}>{m.nav.developers}</Link>
               <Link href={lp("/faq")} className={footerLink}>{m.nav.faq}</Link>
+              <Link href={lp("/blog")} className={footerLink}>{m.nav.blog}</Link>
               <Link href={lp("/compare")} className={footerLink}>{COMPARE_TEXT[lang].nav}</Link>
               {/* 299.5 Which of the two kinds of app to pick: the page was in no menu. */}
               <Link href={lp("/compare/regular-vs-studio")} className={footerLink}>{m.nav.duo}</Link>

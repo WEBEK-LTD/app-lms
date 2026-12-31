@@ -27,6 +27,8 @@ export type SitePage =
   // 299.5 The comparisons and the Community's page, in the Resources list; the regular apps beside Studio, in Studio's.
   | "compare"
   | "community"
+  // 322 The blog and its articles, in the Resources list.
+  | "blog"
   | "duo"
   | "contact"
   | "studio-demo"
@@ -123,6 +125,7 @@ export const STUDIO_LINKS: SiteLink[] = [
 export const RESOURCE_LINKS: SiteLink[] = [
   { id: "docs", href: "/docs", label: "Docs", description: "Step-by-step guides", icon: "menu_book" },
   { id: "faq", href: "/faq", label: "FAQ", description: "Questions, answered", icon: "help" },
+  { id: "blog", href: "/blog", label: "Blog", description: "How to get an app for your business", icon: "edit_note" },
   { id: "compare", href: "/compare", label: "Compare", description: "Yallapp beside other app builders", icon: "compare_arrows" },
   { id: "community", href: "/yallapp-community", label: "Community", description: "Ask, answer and share ideas", icon: "forum" },
   { id: "developers", href: "/developers", label: "API reference", description: "For developers", icon: "code" },
@@ -197,6 +200,7 @@ export function siteNavFor(lang: Lang, m: Messages["nav"]): SiteNavEntry[] {
     how: [m.how, m.howText],
     docs: [m.docs, m.docsText],
     faq: [m.faq, m.faqText],
+    blog: [m.blog, m.blogText],
     compare: [m.compare, m.compareText],
     duo: [m.duo, m.duoText],
     community: [m.community, m.communityText],
