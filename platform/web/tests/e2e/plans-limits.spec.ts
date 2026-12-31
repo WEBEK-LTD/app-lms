@@ -11,7 +11,7 @@ import { solidPng } from "./png";
  * four plans; the team changes what a plan includes; a Starter app on the
  * hosted API gets the simple page editor, one language and a users limit; the
  * owner sees the usage, the notices and the Upgrade buttons, changes plans
- * on License & plugin, and gets the plan-ending reminder from the daily job.
+ * on License & plan, and gets the plan-ending reminder from the daily job.
  */
 test.describe.configure({ mode: "serial" });
 

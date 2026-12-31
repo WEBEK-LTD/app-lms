@@ -1,0 +1,33 @@
+import type { IconName } from "@/components/icon-names";
+import type { PluginProduct } from "../data/types";
+
+/**
+ * 321 Dashboard › Plugins & themes: how each of our WordPress products is
+ * shown, plugins and themes in their own groups, in this order. A new
+ * product takes a row here (and its words in i18n/dashboard/yalla.ts); who
+ * may download it is decided elsewhere (lib/yalla/download.ts, and
+ * /api/dashboard/plugin for the plugin that connects the website).
+ */
+export interface ShelfProduct {
+  product: PluginProduct;
+  kind: "plugin" | "theme";
+  icon: IconName;
+  /** A theme's picture (public/), shown beside its card. */
+  picture?: string;
+  name: "yalla.connectorName" | "yalla.lmsName" | "yalla.examsName" | "yalla.themeName";
+  text: "yalla.connectorCard" | "yalla.lmsCard" | "yalla.examsCard" | "yalla.themeCard";
+  /** The third step: where its code goes in WordPress. */
+  enterCode: "yalla.stepConnector" | "yalla.stepLms" | "yalla.stepExams" | "yalla.stepTheme";
+}
+
+export const SHELF: readonly ShelfProduct[] = [
+  { product: "yallapp", kind: "plugin", icon: "link", name: "yalla.connectorName", text: "yalla.connectorCard", enterCode: "yalla.stepConnector" },
+  { product: "yalla_lms", kind: "plugin", icon: "school", name: "yalla.lmsName", text: "yalla.lmsCard", enterCode: "yalla.stepLms" },
+  { product: "yalla_exams", kind: "plugin", icon: "quiz", name: "yalla.examsName", text: "yalla.examsCard", enterCode: "yalla.stepExams" },
+  { product: "yalla_theme", kind: "theme", icon: "palette", picture: "/brand/yalla-theme.webp", name: "yalla.themeName", text: "yalla.themeCard", enterCode: "yalla.stepTheme" },
+];
+
+/** A zip's size in megabytes, to one decimal (never "0"). */
+export function megabytes(bytes: number): string {
+  return Math.max(0.1, bytes / (1024 * 1024)).toFixed(1);
+}

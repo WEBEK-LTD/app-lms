@@ -29,7 +29,7 @@ const DONE: Record<string, string> = {
   restored: "The code is restored.",
   revoked: "The code is revoked for good: it answers as an unknown code. Issue the account a new one if it needs one.",
   revoked_code: "This account's code is revoked. Nothing changed.",
-  issued: "A code was issued. The account's owner sees it on Downloads and codes. It's in the audit log.",
+  issued: "A code was issued. The account's owner sees it on Plugins & themes. It's in the audit log.",
   kept: "The account already had a code: it was kept. Anything you gave is in the audit log.",
   granted: "It was given. It's in the audit log.",
   invalid: "That client, code or item wasn't found. Nothing changed.",
@@ -92,7 +92,7 @@ export default async function YallaAdminPage({ searchParams }: PageProps<"/admin
       <div className="flex flex-col gap-1.5">
         <AdminTitle>Yalla LMS &amp; theme</AdminTitle>
         <span className="text-[15px] text-muted">
-          Our WordPress plugins (Yalla LMS, Yalla Exams) and theme, sold with or without a Yallapp plan (Dashboard › Downloads and codes). What each plan includes or takes off is in the rule table below; everyone else pays the list price.
+          Our WordPress plugins (Yalla LMS, Yalla Exams) and theme, sold with or without a Yallapp plan (Dashboard › Plugins & themes). What each plan includes or takes off is in the rule table below; everyone else pays the list price.
         </span>
       </div>
       {done ? (

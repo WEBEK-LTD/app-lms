@@ -50,7 +50,7 @@ export const en = {
   edit: "Edit<sr> “{title}”</sr>",
   cancelScheduled: "Cancel<sr> “{title}”</sr>",
   saveChanges: "Save changes",
-  // 68 After "The app's plan has ended…": the link to License & plugin.
+  // 68 After "The app's plan has ended…": the link to License & plan.
   renewPlan: "Renew the plan",
   known: {
     enterTitle: "Enter a title.",

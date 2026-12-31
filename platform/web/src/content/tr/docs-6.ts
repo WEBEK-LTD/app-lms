@@ -248,7 +248,7 @@ Bu dört paket normal uygulamalar içindir. Yallapp Studio'da yapılan projeler 
 
 ## Paket değiştirme
 
-**Lisans ve eklenti**'de (WordPress sitesi olmayan uygulamalarda adı **Paket**'tir) mevcut uygulama için başka bir paket seçin. Daha yüksek bir paket hemen başlar, kartla ödenir ve mevcut paketinizde kalan günler hesabınıza yansıtılır. Daha düşük bir paket ödenmiş döneminiz bittiğinde başlar; onu ödemediğiniz sürece mevcut paketinizi koruyabilirsiniz. Ödendikten sonra gününde başlar: mevcut paketinizde daha uzun kalmak için o paketi yeniden ödeyin, daha düşük paket ondan sonra tüm süresiyle başlar. Mevcut paketiniz kendiliğinden yenileniyorsa daha düşük bir paket seçmek bu yenilemeyi durdurur: daha düşük paketi en geç başlayacağı gün ödeyin, yoksa uygulama siz ödeyene kadar duraklatılır.
+**Lisans ve paket**'te (WordPress sitesi olmayan uygulamalarda adı **Paket**'tir) mevcut uygulama için başka bir paket seçin. Daha yüksek bir paket hemen başlar, kartla ödenir ve mevcut paketinizde kalan günler hesabınıza yansıtılır. Daha düşük bir paket ödenmiş döneminiz bittiğinde başlar; onu ödemediğiniz sürece mevcut paketinizi koruyabilirsiniz. Ödendikten sonra gününde başlar: mevcut paketinizde daha uzun kalmak için o paketi yeniden ödeyin, daha düşük paket ondan sonra tüm süresiyle başlar. Mevcut paketiniz kendiliğinden yenileniyorsa daha düşük bir paket seçmek bu yenilemeyi durdurur: daha düşük paketi en geç başlayacağı gün ödeyin, yoksa uygulama siz ödeyene kadar duraklatılır.
 
 ## Hatırlatmalar
 
@@ -256,7 +256,7 @@ Bir uygulamanın paketi bitmeden 7 gün ve 1 gün önce ve bittiği gün, kartla
 
 ## Kartla veya PayPal ile ödeme
 
-İlk dönem için de yenilemek için de uygulamanızın **Lisans ve eklenti** (veya **Paket**) sayfasında ödersiniz. Dönemi ve ödeme yönteminizi seçin: ABD doları olarak Stripe üzerinden kartla veya PayPal ile. Ardından paketinize basın: düğmesi, ödeyeceğiniz sağlayıcının güvenli sayfasını açar. Ödeme onaylandığında bir e-posta alırsınız; her ödemenin makbuzu aynı sayfada **Ödemeler** altında yer alır. Ödemenizi WhatsApp'tan ekibimizle de ayarlayabilirsiniz.
+İlk dönem için de yenilemek için de uygulamanızın **Lisans ve paket** (veya **Paket**) sayfasında ödersiniz. Dönemi ve ödeme yönteminizi seçin: ABD doları olarak Stripe üzerinden kartla veya PayPal ile. Ardından paketinize basın: düğmesi, ödeyeceğiniz sağlayıcının güvenli sayfasını açar. Ödeme onaylandığında bir e-posta alırsınız; her ödemenin makbuzu aynı sayfada **Ödemeler** altında yer alır. Ödemenizi WhatsApp'tan ekibimizle de ayarlayabilirsiniz.
 
 Fiyatlar ABD dolarıdır. Günün kuruyla başka bir para biriminde yaklaşık fiyatı görmek için onu fiyatlar sayfasında veya panelinizde seçin: tahsilat yine ABD doları olarak yapılır ve Stripe ödeme sırasında tutarı kendi para biriminizde gösterebilir. Makbuz tahsil edilen tutarı gösterir.
 
@@ -266,11 +266,11 @@ Bir kupon kodunuz mu var? Paketlerin altındaki **Kupon kodunuz var mı?** böl�
 
 ## Yenilemeler
 
-Kartla ödenen bir paket, siz iptal edene kadar her dönemin sonunda (1, 6, 12, 24 veya 36 ay) kendiliğinden yenilenir. PayPal'da aylık ve yıllık paketler kendiliğinden yenilenir; diğer dönemler bir kez ödenir. Ömür boyu paket bir kez ödenir ve yenilenmez. **Lisans ve eklenti**'nin (veya **Paket**'in) en üstünde paketinizin ne zaman ve hangi tutarla yenileneceğini, **Aboneliği iptal et** ve kartla ödenenlerde **Kartı değiştir** ile birlikte görürsünüz. Yenilenen eklentiler aynı sayfada aşağıda, **Kendiliğinden yenilenenler** altındadır. 12, 24 veya 36 aylık bir paket ya da eklenti yenilenmeden 7 gün önce size e-posta göndeririz. Kupondan sonra tam fiyatla yapılacak ilk yenilemeden önce de aynısını yaparız. Bir yenileme gerçekleşmezse ödemeniz için bir bağlantıyla size e-posta göndeririz.
+Kartla ödenen bir paket, siz iptal edene kadar her dönemin sonunda (1, 6, 12, 24 veya 36 ay) kendiliğinden yenilenir. PayPal'da aylık ve yıllık paketler kendiliğinden yenilenir; diğer dönemler bir kez ödenir. Ömür boyu paket bir kez ödenir ve yenilenmez. **Lisans ve paket**'in (veya **Paket**'in) en üstünde paketinizin ne zaman ve hangi tutarla yenileneceğini, **Aboneliği iptal et** ve kartla ödenenlerde **Kartı değiştir** ile birlikte görürsünüz. Yenilenen eklentiler aynı sayfada aşağıda, **Kendiliğinden yenilenenler** altındadır. 12, 24 veya 36 aylık bir paket ya da eklenti yenilenmeden 7 gün önce size e-posta göndeririz. Kupondan sonra tam fiyatla yapılacak ilk yenilemeden önce de aynısını yaparız. Bir yenileme gerçekleşmezse ödemeniz için bir bağlantıyla size e-posta göndeririz.
 
 ## Aboneliği iptal etme
 
-**Lisans ve eklenti**'nin (veya **Paket**'in) en üstünde **Aboneliği iptal et**'e basın. Başka bir ücret alınmaz ve paket ödediğiniz sürenin sonuna kadar devam eder. O günden önce fikrinizi değiştirirseniz **Aboneliği geri getir**'e basın: o anda ücret alınmaz ve paket eskisi gibi yenilenir. PayPal iptal edilen bir aboneliği yeniden açmaz: bunun yerine **Yeniden abone ol**'a basın; yeni dönem mevcut dönem bitince başlar.
+**Lisans ve paket**'in (veya **Paket**'in) en üstünde **Aboneliği iptal et**'e basın. Başka bir ücret alınmaz ve paket ödediğiniz sürenin sonuna kadar devam eder. O günden önce fikrinizi değiştirirseniz **Aboneliği geri getir**'e basın: o anda ücret alınmaz ve paket eskisi gibi yenilenir. PayPal iptal edilen bir aboneliği yeniden açmaz: bunun yerine **Yeniden abone ol**'a basın; yeni dönem mevcut dönem bitince başlar.
 
 ## Erken ödeme
 

@@ -216,7 +216,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
       "Hello {{name}},\n\nYour Yallapp account is active.\n\nApp: {{app_name}}\nPlan: {{plan}}\nActive until: {{active_until}}\nLicense key: {{license_key}}\n\n{{payment_line}}" +
       "Next steps:\n1. Install the Yallapp plugin on your WordPress site and paste your license key.\n" +
       "2. Set up your app in your dashboard: {{dashboard_url}}\n\n" +
-      "You can always find your license key on the License & plugin page." +
+      "You can always find your license key on the License & plan page." +
       SIGNATURE,
   },
   {

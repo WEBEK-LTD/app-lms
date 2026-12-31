@@ -94,7 +94,7 @@ const AR: Record<ClientEmailKey, TemplateText> = {
       "مرحبًا {{name}}،\n\nحسابك في Yallapp مفعّل.\n\nالتطبيق: {{app_name}}\nالخطة: {{plan}}\nمفعّل حتى: {{active_until}}\nمفتاح الترخيص: {{license_key}}\n\n{{payment_line}}" +
       "الخطوات التالية:\n1. ثبّت إضافة Yallapp على موقع WordPress الخاص بك والصق مفتاح الترخيص.\n" +
       "2. أعدّ تطبيقك من لوحة التحكم: {{dashboard_url}}\n\n" +
-      "تجد مفتاح الترخيص دائمًا في صفحة «الترخيص والإضافة»." +
+      "تجد مفتاح الترخيص دائمًا في صفحة «الترخيص والباقة»." +
       SIGNATURE_AR,
   },
   app_activated: {
@@ -229,7 +229,7 @@ const AR: Record<ClientEmailKey, TemplateText> = {
   },
   addon_ends_soon: {
     subject: "{{app_name}}: ينتهي {{addon}} في {{end_date}}",
-    body: "مرحبًا {{name}}،\n\nينتهي {{addon}} الخاص بتطبيق {{app_name}} في {{end_date}}. للإبقاء عليه، جدّده من صفحة الإضافات:\n{{addons_url}}" + SIGNATURE_AR,
+    body: "مرحبًا {{name}}،\n\nينتهي {{addon}} الخاص بتطبيق {{app_name}} في {{end_date}}. للإبقاء عليه، جدّده من صفحة «زوّد باقتك»:\n{{addons_url}}" + SIGNATURE_AR,
   },
   storage_pack_added: {
     subject: "{{app_name}}: أُضيفت مساحة تخزين {{pack}}",
@@ -444,7 +444,7 @@ const TR: Record<ClientEmailKey, TemplateText> = {
       "Merhaba {{name}},\n\nYallapp hesabınız etkin.\n\nUygulama: {{app_name}}\nPlan: {{plan}}\nBitiş tarihi: {{active_until}}\nLisans anahtarı: {{license_key}}\n\n{{payment_line}}" +
       "Sonraki adımlar:\n1. Yallapp eklentisini WordPress sitenize kurun ve lisans anahtarınızı yapıştırın.\n" +
       "2. Uygulamanızı panelinizden ayarlayın: {{dashboard_url}}\n\n" +
-      "Lisans anahtarınızı her zaman Lisans ve eklenti sayfasında bulabilirsiniz." +
+      "Lisans anahtarınızı her zaman Lisans ve paket sayfasında bulabilirsiniz." +
       SIGNATURE_TR,
   },
   app_activated: {
@@ -579,7 +579,7 @@ const TR: Record<ClientEmailKey, TemplateText> = {
   },
   addon_ends_soon: {
     subject: "{{app_name}}: {{addon}} {{end_date}} tarihinde bitiyor",
-    body: "Merhaba {{name}},\n\n{{app_name}} uygulamasının {{addon}} eklentisi {{end_date}} tarihinde bitiyor. Devam etmesi için Eklentiler sayfanızdan yenileyin:\n{{addons_url}}" + SIGNATURE_TR,
+    body: "Merhaba {{name}},\n\n{{app_name}} uygulamasının {{addon}} eklentisi {{end_date}} tarihinde bitiyor. Devam etmesi için Paket ekleri sayfanızdan yenileyin:\n{{addons_url}}" + SIGNATURE_TR,
   },
   storage_pack_added: {
     subject: "{{app_name}}: {{pack}} depolama alanı eklendi",

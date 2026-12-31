@@ -11,7 +11,7 @@ import { isYallaProduct } from "@/lib/yalla/types";
 
 /**
  * 251 GET /api/dashboard/yalla/link?product=…: a Download button on
- * Dashboard › Downloads and codes. For whoever may open the page, when the
+ * Dashboard › Plugins & themes. For whoever may open the page, when the
  * account has the product now: a 303 to its newest release, signed at this
  * moment for 5 minutes, for this account and this file (so a page left open
  * never hands out an old link, and no link is in the page).

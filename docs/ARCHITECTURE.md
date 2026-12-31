@@ -458,7 +458,7 @@ mobile/
     on by default for courses managed in Yallapp; on WordPress null leaves the
     plugin's "Allow offline downloads", sent as `LicenseStatus.offline_downloads`).
 
-  Changing plans (License & plugin, `#change-plan`): an upgrade is paid by
+  Changing plans (License & plan, `#change-plan`): an upgrade is paid by
   card and starts at once; the days left on the old plan are credited at
   their value (list prices in the same currency; otherwise one for one). A
   lower plan never loses days: chosen without paying it is scheduled
@@ -604,7 +604,7 @@ mobile/
 - Plans paid by card (`plan_payments`): when Yallapp's account with the
   chosen provider is set (37 iyzico, Kashier or Fawaterk; only plans
   priced in a currency it takes) and a plan has a card price, pending clients see "Pay by card" on the
-  waiting page and active clients on License & plugin, for the current app
+  waiting page and active clients on License & plan, for the current app
   (pending, active or expired). The client
   picks a plan and gives a billing city and address; iyzico's page takes the
   card into Yallapp's merchant account. iyzico calls back to
@@ -1676,7 +1676,7 @@ API and in Yallapp Business. The admin stays as it was (Yallapp's team).
   client's own user is the **Owner**: everything. A **Manager** has every
   area and the app's settings (`settings`: setup, pages, languages, builds,
   publishing, app sign-in, protection, stability) but not what is the
-  owner's (`billing`: License & plugin, Yallapp's plans, storage packs,
+  owner's (`billing`: License & plan, Yallapp's plans, storage packs,
   receipts, and where a shop's or charity's money goes; `team`; `apps`:
   adding or deleting apps, an app's type and content source). **Staff** have
   only the areas the owner ticked (`orders`, `bookings`, `events`,
@@ -2318,7 +2318,7 @@ platform, its own API):
   its next check, 403 `license_inactive` for layouts, media links and
   sign-in codes, and no plugin updates. Moving the app back to WordPress
   makes the same activation work again;
-- the dashboard page is **Plan** (not License & plugin) and shows no key;
+- the dashboard page is **Plan** (not License & plan) and shows no key;
   its notices don't mention the key or the plugin;
 - the activation email is `app_activated` (English, Arabic, Turkish): the
   app, plan and end date and the next step, without the key. The admin's

@@ -1,6 +1,6 @@
 import type { Strings } from "../types";
 
-/** 56 License & plugin (or, 75, Plan), the plan payment form, payments and receipts. */
+/** 56 License & plan (or, 75, Plan), the plan payment form, payments and receipts. */
 export const en = {
   manyApps: "The plan and license of <b>{app}</b>. Each app has its own plan, license key and website.",
   pluginText: "Your license connects the Yallapp plugin on your website to your plan.",
@@ -104,8 +104,6 @@ export const en = {
   app: "App: <b>{app}</b>",
   licenseKey: "License key",
   copyKey: "Copy key",
-  yallaLmsCode: "Yalla LMS activation code",
-  copyYallaLmsCode: "Copy the Yalla LMS code",
   plan: "Plan",
   movesTo: "Moves to {plan} on {date}",
   // 94.1 What you pay for: the plan's limits and what this app uses of them, and every app of the account.
@@ -200,13 +198,9 @@ export const en = {
   groupPaid: "Payments and downloads",
   paidOn: "Paid on {date}",
   receipt: "Receipt",
-  plugin: "WordPress plugin",
-  pluginVersion: "Yallapp plugin {version}",
-  requires: "Requires WordPress {wp} and PHP {php} · released {date}",
-  downloadPlugin: "Download plugin",
+  pluginMoved: "The Yallapp plugin, Yalla LMS, Yalla Exams and the themes: download them there.",
+  openPlugins: "Open plugins & themes",
   needsActive: "Downloads need an active plan.",
-  pluginSoon: "The plugin download appears here as soon as it's published.",
-  pluginUpdates: "After you install it, the plugin updates itself from WordPress like any other plugin. See <install>Install the plugin</install> and <activate>Activate your license</activate>.",
   noteUpgrade: "Upgrade: starts today. Active until {date}.",
   noteUpgradeCredit: "Upgrade: starts today, with {days, plural, one{{days} day} other{{days} days}} credited for your current plan. Active until {date}.",
   // 291.12 The lower plan already paid is credited too, or starts after the current one.
@@ -477,8 +471,6 @@ export const ar: Messages = {
   app: "التطبيق: <b>{app}</b>",
   licenseKey: "مفتاح الترخيص",
   copyKey: "انسخ المفتاح",
-  yallaLmsCode: "كود تفعيل Yalla LMS",
-  copyYallaLmsCode: "انسخ كود Yalla LMS",
   plan: "الباقة",
   movesTo: "هتنتقل لـ {plan} يوم {date}",
   // 94.1 What you pay for: the plan's limits and what this app uses of them, and every app of the account.
@@ -570,13 +562,9 @@ export const ar: Messages = {
   groupPaid: "المدفوعات والتنزيلات",
   paidOn: "اتدفعت يوم {date}",
   receipt: "الإيصال",
-  plugin: "إضافة WordPress",
-  pluginVersion: "إضافة Yallapp {version}",
-  requires: "تتطلب WordPress {wp} وPHP {php} · صدرت في {date}",
-  downloadPlugin: "نزّل الإضافة",
+  pluginMoved: "إضافة Yallapp وYalla LMS وYalla Exams والثيمات: نزّلهم من هناك.",
+  openPlugins: "افتح الإضافات والثيمات",
   needsActive: "التنزيل محتاج باقة شغالة.",
-  pluginSoon: "لينك تنزيل الإضافة هيظهر هنا أول ما تتنشر.",
-  pluginUpdates: "بعد ما تثبّتها، الإضافة بتحدّث نفسها من WordPress زي أي إضافة. شوف <install>تثبيت الإضافة</install> و<activate>تفعيل ترخيصك</activate>.",
   noteUpgrade: "ترقية: بتبدأ النهارده. شغالة لحد {date}.",
   noteUpgradeCredit: "ترقية: بتبدأ النهارده، وبيتحسبلك {days, plural, zero{{days} يوم} one{يوم واحد} two{يومين} few{{days} أيام} many{{days} يوم} other{{days} يوم}} من باقتك الحالية. شغالة لحد {date}.",
   noteUpgradeCreditBoth: "ترقية: بتبدأ النهارده، وبيتحسبلك {days, plural, zero{{days} يوم} one{يوم واحد} two{يومين} few{{days} أيام} many{{days} يوم} other{{days} يوم}} عن اللي فاضل من {plan} و{next}. شغالة لحد {date}.",
@@ -831,8 +819,6 @@ export const tr: Messages = {
   app: "Uygulama: <b>{app}</b>",
   licenseKey: "Lisans anahtarı",
   copyKey: "Anahtarı kopyala",
-  yallaLmsCode: "Yalla LMS etkinleştirme kodu",
-  copyYallaLmsCode: "Yalla LMS kodunu kopyala",
   plan: "Paket",
   movesTo: "{date} tarihinde {plan} paketine geçiyor",
   // 94.1 What you pay for: the plan's limits and what this app uses of them, and every app of the account.
@@ -924,13 +910,9 @@ export const tr: Messages = {
   groupPaid: "Ödemeler ve indirmeler",
   paidOn: "{date} tarihinde ödendi",
   receipt: "Makbuz",
-  plugin: "WordPress eklentisi",
-  pluginVersion: "Yallapp eklentisi {version}",
-  requires: "WordPress {wp} ve PHP {php} gerektirir · {date} tarihinde yayınlandı",
-  downloadPlugin: "Eklentiyi indir",
+  pluginMoved: "Yallapp eklentisi, Yalla LMS, Yalla Exams ve temalar: oradan indirin.",
+  openPlugins: "Eklentileri ve temaları açın",
   needsActive: "İndirmek için etkin bir paket gerekir.",
-  pluginSoon: "Eklenti yayınlandığında indirme bağlantısı burada görünür.",
-  pluginUpdates: "Kurduktan sonra eklenti, diğer eklentiler gibi kendini WordPress üzerinden günceller. <install>Eklentiyi kurun</install> ve <activate>Lisansınızı etkinleştirin</activate> rehberlerine bakın.",
   noteUpgrade: "Yükseltme: bugün başlar. {date} tarihine kadar etkin.",
   noteUpgradeCredit: "Yükseltme: bugün başlar, mevcut paketiniz için {days} gün mahsup edilir. {date} tarihine kadar etkin.",
   noteUpgradeCreditBoth: "Yükseltme: bugün başlar, {plan} ve {next} paketlerinden kalan süre için {days} gün mahsup edilir. {date} tarihine kadar etkin.",

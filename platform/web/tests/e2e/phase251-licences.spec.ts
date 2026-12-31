@@ -6,7 +6,7 @@ import { E2E } from "../../playwright.config";
  * Admin › Yalla LMS & theme (a year each, one site, the rule table from the
  * plans' features and discounts) and saves Growth's rules (20% off) and
  * the sites per code. Someone signs up and goes from the start page to
- * Downloads and codes with no app; a Business holder sees both products
+ * Plugins & themes with no app; a Business holder sees both products
  * included; a Growth holder sees the list price struck through and "20% off
  * with your plan". A signed-out visitor gets no code or link. With
  * LICENCE_SHOTS_DIR set, each page is kept as a JPEG at 2x, in English and
@@ -60,10 +60,10 @@ async function signUp(page: Page, who: { name: string; email: string; password: 
 async function bothLanguages(page: Page, name: string) {
   await shot(page, `${name}-en`);
   await page.locator("[data-dashboard-languages]").getByRole("button", { name: "العربية" }).click();
-  await expect(page.getByRole("heading", { name: "التنزيلات والأكواد", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "الإضافات والثيمات", level: 1 })).toBeVisible();
   await shot(page, `${name}-ar`);
   await page.locator("[data-dashboard-languages]").getByRole("button", { name: "English" }).click();
-  await expect(page.getByRole("heading", { name: "Downloads and codes", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Plugins & themes", level: 1 })).toBeVisible();
 }
 
 test.beforeAll(async ({ browser }) => {
@@ -119,19 +119,19 @@ test("the team sees 238's defaults, then saves Growth's rules and the sites per 
   await shot(admin, "admin-releases");
 });
 
-test("someone signs up with no app and finds Downloads and codes from the start page", async ({ browser }) => {
+test("someone signs up with no app and finds Plugins & themes from the start page", async ({ browser }) => {
   const page = await newPage(browser);
   await signUp(page, accounts.free);
   await page.locator("[data-start-yalla]").click();
   await expect(page).toHaveURL(/\/dashboard\/yalla$/);
-  await expect(page.getByRole("heading", { name: "Downloads and codes", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Plugins & themes", level: 1 })).toBeVisible();
   await expect(page.locator('[data-yalla-item="yalla_lms"]')).toContainText(/\$300\D* a year/);
   await expect(page.locator('[data-yalla-item="bundle"]')).toContainText(/\$400\D* a year/);
   await expect(page.locator('[data-yalla-item="bundle"]').getByRole("link", { name: "Buy" })).toBeVisible();
   // Yalla Exams has no release: not on sale.
   await expect(page.locator('[data-yalla-item="yalla_exams"]')).toHaveCount(0);
-  await expect(page.getByText("What you buy, or your plan includes, can be downloaded here.")).toBeVisible();
-  await expect(page.getByText("Your code appears here after your first purchase.")).toBeVisible();
+  // 321 Nothing to download, and no code, before the first purchase.
+  await expect(page.locator("[data-yalla-download], [data-yalla-codes]")).toHaveCount(0);
   await bothLanguages(page, "downloads-no-app");
   // Buying needs no app either.
   await page.goto("/dashboard/yalla?buy=yalla_lms");
@@ -153,9 +153,10 @@ test("a Business holder sees both included, a Growth holder the plan's 20% off",
 
   const business = pages.business;
   await business.goto("/dashboard/yalla");
-  await expect(business.getByText("Your plan includes Yalla LMS and the Yalla theme")).toBeVisible();
   await expect(business.locator('[data-yalla-owned="yalla_lms"]')).toContainText("Included in your plan");
-  await expect(business.locator('[data-yalla-download="yalla_lms"]')).toBeVisible();
+  // 321 No release yet, no button.
+  await expect(business.locator('[data-yalla-owned="yalla_lms"]')).toContainText("No version to download yet.");
+  await business.getByRole("button", { name: /Your codes/ }).click();
   await expect(business.getByRole("heading", { name: "Your Business plan's code" })).toBeVisible();
   await expect(business.locator("[data-yalla-app-code]")).toHaveText(/^YLMS-••••-••••-[2-9A-Z]{4}$/);
   await bothLanguages(business, "downloads-plan-included");
@@ -209,14 +210,15 @@ test("the team issues a code by hand, finds it, and the owner sees it masked", a
   await shot(admin, "admin-licences", "section:has(#h-codes)");
   const owner = await newPage(browser);
   await signIn(owner, accounts.free.email, accounts.free.password);
-  // With Yalla LMS and no app, the dashboard's home is Downloads and codes.
+  // With Yalla LMS and no app, the dashboard's home is Plugins & themes.
   await owner.goto("/dashboard");
   await expect(owner).toHaveURL(/\/dashboard\/yalla$/);
   await expect(owner.locator("[data-yalla-code]")).toHaveText(/^YLMS-••••-••••-[2-9A-Z]{4}$/);
   await expect(owner.locator("[data-yalla-site]")).toContainText("0 of 2 sites used");
   // The pictures show the code masked, as anyone but its owner sees it.
   await bothLanguages(owner, "downloads-no-app-with-code");
-  await owner.getByRole("button", { name: "Show" }).click();
+  await owner.getByRole("button", { name: /Your codes/ }).click();
+  await owner.locator("[data-yalla-codes]").getByRole("button", { name: "Show" }).click();
   await expect(owner.locator("[data-yalla-code]")).toHaveText(/^YLMS-[2-9A-Z]{4}-[2-9A-Z]{4}-[2-9A-Z]{4}$/);
   await owner.context().close();
   // The rules go back to 238's for the other specs: Growth without a discount.

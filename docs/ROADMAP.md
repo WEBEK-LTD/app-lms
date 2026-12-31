@@ -6584,3 +6584,17 @@ release; it goes to Google Play from there, and the phone app isn't touched.
 | [x] | 319.1 The release workflow's `wear_run`: the bundle of a release from main to the watch's internal testing, then that build to production. In that file because Google's sign-in trusts no other (a workflow of its own was refused) | `test_send_for_review.py` |
 | [x] | 319.2 Google Play's pictures of the watch, in English, Arabic and Turkish | `StorePicturesTest.kt`, `test_business_store.py` |
 | [x] | 319.3 1.0.10 (build 311) on the watch's testing track with its pictures, then sent to production for Google's review, 30 December | runs 52857593982, 52857829604 |
+
+## Phase 321: Plugins & themes, one page
+
+The owner (31 December): every plugin and theme, with what belongs to each,
+on one full page of its own, apart from the WordPress licence, so nothing is
+mixed up and a person sees what there is, downloads it and installs it.
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 321.1 Dashboard › Plugins & themes, at the address "Downloads and codes" had (`/dashboard/yalla`, so every link, email and the plugins' own links keep working): a card for each product (`lib/yalla/shelf.ts`, one row for a new one), plugins and themes in their own groups; its state, what it does, its version, date and size, its code (its owner only) or its price, one big Download or Buy, three steps to install it and what's new. The codes with their sites and the receipts fold under them. Who may download, the signed links and the agencies' rules are as they were | `phase321-plugins-themes.test.ts`, `phase251-security.test.ts`, `phase92-client-pages.test.ts`, e2e `phase321-plugins-themes.spec.ts`, `phase251-licences.spec.ts`, `yalla-sell.spec.ts` |
+| [x] | 321.2 The plugin that connects the website moved there from the plan's page, with Yalla LMS's code; the plan's page has one line that leads there | the same |
+| [x] | 321.3 Names: "License & plugin" is "License & plan"; Add-ons, the same word as plugins in Arabic and Turkish, are «زوّد باقتك» and "Paket ekleri" there; the guides say where the plugin is downloaded now | `phase321-plugins-themes.test.ts`, `phase75.test.ts` |
+| [ ] | 321.4 With the free trial (320) merged: "opens with your plan's first payment" on the cards of an account in its trial | — |
+| [ ] | 321.5 More products: Yalla Seasons, then the themes, the editor and the store | — |

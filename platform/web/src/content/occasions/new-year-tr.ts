@@ -45,7 +45,7 @@ export const newYearTr = (by: ByChoices): NewYearText => ({
     },
     yalla: {
       title: "Yalla LMS, Yalla teması ve Yalla Exams",
-      text: "Yallapp Studio {plan} içinde; kodları panelinizdeki İndirmeler ve kodlar sayfasında.",
+      text: "Yallapp Studio {plan} içinde; kodları panelinizdeki Eklentiler ve temalar sayfasında.",
       lms: "Yalla LMS, akademiniz için WordPress eklentisi",
       theme: "Yalla Editor ile Yalla teması",
       exams: "Yalla Exams",
@@ -181,7 +181,7 @@ export const newYearTr = (by: ByChoices): NewYearText => ({
         q: by("Bir kodu birden fazla kullanabilir miyim?", "Kodu birden fazla kullanabilir miyim?"),
         a: by("Hayır. Her hesap iki koddan birini, bir kez kullanabilir. Yıllık paket normal fiyatla yenilenir.", "Hayır, hesap başına bir kez. Yıllık paket normal fiyatla yenilenir.", "Hayır, hesap başına bir kez."),
       },
-      { q: "Yalla LMS, Yalla teması ve Yalla Exams dahil mi?", a: "Evet, Yallapp Studio {plan} içerdiği gibi. Kodları ve indirmeleri panelinizdeki İndirmeler ve kodlar sayfasında." },
+      { q: "Yalla LMS, Yalla teması ve Yalla Exams dahil mi?", a: "Evet, Yallapp Studio {plan} içerdiği gibi. Kodları ve indirmeleri panelinizdeki Eklentiler ve temalar sayfasında." },
     ],
   },
   final: {
