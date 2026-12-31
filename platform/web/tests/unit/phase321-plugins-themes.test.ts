@@ -17,7 +17,7 @@ import { yallaOffer } from "@/lib/yalla/offer";
 import { giveYallaYear } from "@/lib/yalla/payment";
 import { checkReleaseZip } from "@/lib/releases/zip";
 import { TEMPLATE_PRODUCTS, templateOfSlug, YALLA_TEMPLATES } from "@/lib/yalla/templates";
-import { DEFAULT_YALLA_PRICES, yallaItemOffer } from "@/lib/yalla/prices";
+import { DEFAULT_YALLA_PRICES, yallaItemOffer, yallaPricesOf } from "@/lib/yalla/prices";
 import { holdingOf, type YallaItem, type YallaProduct } from "@/lib/yalla/types";
 import { zip } from "../e2e/zip";
 import { days, KEY, NOW, paidRow, setupClient } from "./helpers";
@@ -92,9 +92,15 @@ describe("321.5 Yalla Seasons", () => {
     expect(await yallaLicense(alone.store, site(alone.plain, "yalla_theme"), NOW, "check", NO_FLOOR)).toMatchObject({ status: 403 });
   });
 
-  it("is sold on its own only with a release and a price of the team's", async () => {
-    expect(catalogOf(null, [release]).items).not.toContain("yalla_seasons");
-    expect(yallaItemOffer(DEFAULT_YALLA_PRICES.yalla_seasons, 0, "USD", "stripe", 50)).toBeNull();
+  it("is sold on its own only with a release and a price, which the team may leave empty", async () => {
+    // 326 Its price is there from the start; an empty one saved in the admin takes it off sale.
+    expect(catalogOf(null, []).items).not.toContain("yalla_seasons");
+    expect(catalogOf(null, [release]).items).toContain("yalla_seasons");
+    expect(catalogOf({ prices: { yalla_seasons: { usdCents: 0, egpCents: null } } }, [release]).items).not.toContain("yalla_seasons");
+    expect(yallaItemOffer({ usdCents: 0, egpCents: null }, 0, "USD", "stripe", 50)).toBeNull();
+    // Never 0 for one that must have a price, nor for the bundle.
+    const zero = { usdCents: 0, egpCents: null };
+    expect(yallaPricesOf({ prices: { yalla_theme: zero, bundle: zero } })).toEqual(DEFAULT_YALLA_PRICES);
     const priced = { prices: { yalla_seasons: { usdCents: 4900, egpCents: null } } };
     expect(catalogOf(priced, []).items).not.toContain("yalla_seasons");
     const catalog = catalogOf(priced, [release]);
@@ -116,7 +122,7 @@ describe("321.5 Yalla Seasons", () => {
     expect(await yallaLicense(lms.store, site(lms.plain, "yalla_editor"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 403 });
     expect(await checkYallaDownload(lms.store, new URL(yallaDownloadUrl("https://yallapp.test", lms.client.id, "ed1", "secret", NOW)), lms.client, "u1", "secret", NOW)).toMatchObject({ ok: false, reason: "not_yours" });
     expect(catalogOf({ prices: { yalla_editor: { usdCents: 5900, egpCents: null } } }, [editor]).items).toContain("yalla_editor");
-    expect(catalogOf(null, [editor]).items).not.toContain("yalla_editor");
+    expect(catalogOf({ prices: { yalla_editor: { usdCents: 0, egpCents: null } } }, [editor]).items).not.toContain("yalla_editor");
   });
 
   it("321.7 gives Yalla Store only to who has it, and Yalla Seasons with it", async () => {
@@ -131,11 +137,11 @@ describe("321.5 Yalla Seasons", () => {
     await theme.store.createRelease(shop);
     expect(await yallaLicense(theme.store, site(theme.plain, "yalla_store"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 403 });
     expect(await checkYallaDownload(theme.store, new URL(yallaDownloadUrl("https://yallapp.test", theme.client.id, "st1", "secret", NOW)), theme.client, "u1", "secret", NOW)).toMatchObject({ ok: false, reason: "not_yours" });
-    expect(catalogOf(null, [shop]).items).not.toContain("yalla_store");
+    expect(catalogOf({ prices: { yalla_store: { usdCents: 0, egpCents: null } } }, [shop]).items).not.toContain("yalla_store");
     expect(catalogOf({ prices: { yalla_store: { usdCents: 9900, egpCents: null } } }, [shop]).items).toContain("yalla_store");
   });
 
-  it.each(YALLA_TEMPLATES)("321.8 sells $name on its own: its licence, its updates, its download, and Yalla Seasons with it", async ({ product, slug }) => {
+  it.each(YALLA_TEMPLATES)("321.8 sells $name on its own: its licence, its updates, its download, and Yalla Seasons with it", async ({ product, slug, usdCents }) => {
     expect(product.length).toBeLessThanOrEqual(16);
     const row = { ...release, id: "tp1", product, blobKey: `plugin/${slug}-1.0.1.zip` };
     const own = await has(product);
@@ -152,10 +158,11 @@ describe("321.5 Yalla Seasons", () => {
     expect(await yallaLicense(other.store, site(other.plain, product), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 403 });
     expect(await yallaTemplateUpdate(other.store, product, new URLSearchParams({ license_key: other.plain, site_url: "https://academy.test/", version: "1.0.0" }), NOW, link, NO_FLOOR)).not.toMatchObject({ status: 200 });
     expect(await checkYallaDownload(other.store, new URL(yallaDownloadUrl("https://yallapp.test", other.client.id, "tp1", "secret", NOW)), other.client, "u1", "secret", NOW)).toMatchObject({ ok: false, reason: "not_yours" });
-    // No price, no sale.
-    expect(catalogOf(null, [row]).items).not.toContain(product);
-    expect(catalogOf({ prices: { [product]: { usdCents: 9900, egpCents: null } } }, []).items).not.toContain(product);
-    expect(catalogOf({ prices: { [product]: { usdCents: 9900, egpCents: null } } }, [row]).items).toContain(product);
+    // 326 At its own price once it's released; the team's instead when it has one, and off sale when that is empty.
+    expect(catalogOf(null, []).items).not.toContain(product);
+    expect(catalogOf(null, [row])).toMatchObject({ items: expect.arrayContaining([product]), prices: { [product]: { usdCents, egpCents: null } } });
+    expect(catalogOf({ prices: { [product]: { usdCents: 5500, egpCents: null } } }, [row])).toMatchObject({ items: expect.arrayContaining([product]), prices: { [product]: { usdCents: 5500 } } });
+    expect(catalogOf({ prices: { [product]: { usdCents: 0, egpCents: null } } }, [row]).items).not.toContain(product);
   });
 
   it("321.8 takes a template's zip only in the folder of its name", () => {

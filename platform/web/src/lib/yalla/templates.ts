@@ -2,16 +2,16 @@
  * 321 The WordPress templates: each a theme for one kind of business, with
  * its own plugin inside its zip and one licence for both. A new one takes a
  * row here, its words in i18n/dashboard/yalla.ts and its place on the shelf
- * (shelf.ts); its price is the team's (Admin › Yalla LMS & theme), and it's
- * sold once it has a price and a release.
+ * (shelf.ts). `usdCents` is its price a year for one site until the team
+ * sets another (Admin › Yalla LMS & theme); it's sold once it has a release.
  */
 export const YALLA_TEMPLATES = [
-  { product: "yalla_agency", slug: "yalla-agency", name: "Yalla Agency" },
-  { product: "yalla_photo", slug: "yalla-photo", name: "Yalla Photo" },
-  { product: "yalla_home", slug: "yalla-home", name: "Yalla Home" },
-  { product: "yalla_boards", slug: "yalla-boards", name: "Yalla Boards" },
-  { product: "yalla_fashion", slug: "yalla-fashion", name: "Yalla Fashion" },
-  { product: "yalla_flora", slug: "yalla-flora", name: "Yalla Flora" },
+  { product: "yalla_agency", slug: "yalla-agency", name: "Yalla Agency", usdCents: 14900 },
+  { product: "yalla_photo", slug: "yalla-photo", name: "Yalla Photo", usdCents: 7900 },
+  { product: "yalla_home", slug: "yalla-home", name: "Yalla Home", usdCents: 12900 },
+  { product: "yalla_boards", slug: "yalla-boards", name: "Yalla Boards", usdCents: 9900 },
+  { product: "yalla_fashion", slug: "yalla-fashion", name: "Yalla Fashion", usdCents: 14900 },
+  { product: "yalla_flora", slug: "yalla-flora", name: "Yalla Flora", usdCents: 7900 },
 ] as const;
 
 export type YallaTemplate = (typeof YALLA_TEMPLATES)[number]["product"];

@@ -204,6 +204,11 @@ check. "Draft" leaves the last step to the team in the admin.
   (`platform/web/src/lib/releases/workflow.ts`). Each release is in the audit
   log with who ran it.
 
+The products whose code isn't public (Yalla Seasons, Yalla Editor, Yalla
+Store and the six templates) are published the same way from their own private
+repository (326): it has the same workflow, and the platform takes from each
+repository its own products only (`RELEASE_SENDERS`).
+
 ## What clients do once
 
 Clients who chose "Publish it for me" (dashboard › Publishing) do none of

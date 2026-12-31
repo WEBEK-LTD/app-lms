@@ -27,10 +27,9 @@ export function isYallaProduct(value: unknown): value is YallaProduct {
 /**
  * 321 Products that come with others: Yalla Seasons with any of them, Yalla
  * Editor with the Yalla theme (which has it inside; the plugin is for its
- * holder's other theme). They have no price of their own until the team
- * sets one; then they are sold alone too, once released. Yalla Store is
- * and the templates are here with nothing to come with: they wait for
- * their price the same way.
+ * holder's other theme). They are sold alone too, once released, unless the
+ * team leaves their price empty. Yalla Store and the templates are here with
+ * nothing to come with: they wait for a release the same way.
  */
 export const COMES_WITH: Partial<Record<YallaProduct, readonly YallaProduct[]>> = {
   yalla_seasons: ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_editor", "yalla_store", ...TEMPLATE_PRODUCTS],

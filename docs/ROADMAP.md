@@ -6682,3 +6682,17 @@ opened our prices in pounds: 291.2 guessed the first currency from the browser's
 | [x] | 325.2 On the live site: the prices from a phone set to Egypt open in dollars, in three languages (31 December, 19:57 UTC) | on the live site |
 
 Left as it is: an agency's balance and its top-up are in pounds (92.5), a decision for the owner.
+
+## Phase 326: nine new products, priced and published by us
+
+The owner, 31 December: put the new plugins and templates on the site
+ourselves, at prices we choose from the market's. Theirs, looked up that day:
+shop plugins $199 a year for one site, page builders $59 to $60, flower and
+shop themes $69 to $79 once, a client portal $199 a year, snow plugins $7 to
+$20.
+
+| Done | Item | Checked by |
+|---|---|---|
+| [x] | 326.1 Prices a year for one site, until the team sets others in Admin › Yalla LMS & theme: Yalla Seasons $19, Yalla Editor $59, Yalla Store $149, Yalla Agency $149, Yalla Photo $79, Yalla Home $129, Yalla Boards $99, Yalla Fashion $149, Yalla Flora $79. One is on sale once it has a release; an empty price takes it off sale | `phase321-plugins-themes.test.ts` |
+| [x] | 326.2 The platform takes releases from the private repository's workflow too, each repository for its own products only | `phase324-release-workflow.test.ts` |
+| [ ] | 326.3 The nine published on the live site, and their updates answered there | on the live site |

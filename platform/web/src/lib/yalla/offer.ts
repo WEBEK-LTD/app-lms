@@ -39,8 +39,8 @@ export const ITEMS_238: readonly YallaItem[] = ["yalla_lms", "yalla_theme", "bun
  * Exams once it has a published release (nothing to download before), and
  * the bundle when every product it gives is on sale. The order is 238's,
  * with Yalla Exams before the bundle. 321 A product that comes with others
- * needs a release and a price of the team's (`priced`): until then it only
- * comes with them.
+ * needs a release and a price (`priced`; the team may leave it empty):
+ * without both it only comes with them.
  */
 export function yallaItemsOnSale(released: readonly YallaProduct[], bundle: readonly YallaProduct[] = DEFAULT_BUNDLE, priced: readonly YallaProduct[] = []): YallaItem[] {
   const has = (p: YallaProduct) => (p !== "yalla_exams" && !COMES_WITH[p]) || released.includes(p);
