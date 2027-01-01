@@ -2,8 +2,8 @@ import { can, type AdminPermission } from "../../admin/permissions";
 import { assetLink } from "../../owner/catalog";
 import * as engine from "../../owner/content/engine";
 import { forgetUploads, keepFile, keepPicture, waitingUploads, type Place } from "../../owner/content/pictures";
-import type { OwnerResult } from "../../owner/http";
-import type { StaffContext } from "../api/http";
+import { OwnerError, type OwnerResult } from "../../owner/http";
+import { roleRefuses, type StaffContext } from "../api/http";
 import { ADMIN_COLLECTIONS, ADMIN_SAYS } from "./collections";
 import { ADMIN_GROUPS } from "./groups";
 import { runAdminAction } from "./run";
@@ -50,7 +50,17 @@ function hostOf(ctx: StaffContext): AdminHost {
   };
 }
 
-const on = (run: (h: AdminHost, params: Record<string, string>) => Promise<OwnerResult>) => (ctx: StaffContext, params: Record<string, string>) => run(hostOf(ctx), params);
+const on = (run: (h: AdminHost, params: Record<string, string>) => Promise<OwnerResult>) => async (ctx: StaffContext, params: Record<string, string>) => {
+  const h = hostOf(ctx);
+  try {
+    return await run(h, params);
+  } catch (error) {
+    if (!(error instanceof OwnerError)) throw error;
+    // The team's own words for it, and the admin's in the person's language.
+    if (error.code === "not_allowed") throw roleRefuses();
+    throw new OwnerError(error.status, error.code, h.c.k(error.english), { ...error.extra, ...(error.extra.errors ? { errors: Object.fromEntries(Object.entries(error.extra.errors).map(([name, text]) => [name, h.c.k(text)])) } : {}) });
+  }
+};
 
 /** The admin's menu, in its groups. */
 export const listCollections = on(async (h) => {

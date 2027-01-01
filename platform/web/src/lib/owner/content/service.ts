@@ -2,6 +2,7 @@ import type { OwnerContext, OwnerResult } from "../http";
 import type { App } from "../../data/types";
 import type { TeamPermission } from "../../team/permissions";
 import { teamCan } from "../../team/permissions";
+import { usersLabelOf } from "../../app/kinds";
 import { assetLink } from "../catalog";
 import { appScope } from "../sales";
 import { COLLECTIONS } from "./collections";
@@ -54,7 +55,21 @@ function hostOf(owner: OwnerContext, app: App): OwnerHost {
 const on = (run: (h: OwnerHost, params: Record<string, string>) => Promise<OwnerResult>) => (ctx: OwnerContext, params: Record<string, string>) => run(hostOf(ctx, appScope(ctx, params.app_id).app), params);
 
 /** What the app has, for the person: the phone's menu. */
-export const listCollections = on(async (h) => ({ status: 200, body: { items: await engine.menuOf(h, collectionsOf(h.who, h.c.app)) } }));
+export const listCollections = on(async (h) => {
+  const items = await engine.menuOf(h, collectionsOf(h.who, h.c.app));
+  const { c } = h;
+  // 326 The dashboard's own groups; the phone has words of its own for the first three (an app from before knows only those).
+  const groups = [
+    { id: "content", label: "" },
+    { id: "requests", label: "" },
+    { id: "settings", label: "" },
+    { id: "app", label: c.t("studio.groupApp") },
+    { id: "people", label: c.k(usersLabelOf(c.app)) },
+    { id: "publishing", label: c.t("studio.groupPublish") },
+    { id: "account", label: c.t("nav.account") },
+  ];
+  return { status: 200, body: { groups: groups.filter((g) => items.some((i) => i.group === g.id)), items } };
+});
 export const listItems = on(engine.listItems);
 export const getItem = on(engine.getItem);
 export const getForm = on(engine.getForm);

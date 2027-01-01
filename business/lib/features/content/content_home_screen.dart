@@ -103,7 +103,13 @@ class _ContentHomeScreenState extends ConsumerState<ContentHomeScreen> {
                 else
                   for (final group in menu.groups)
                     ..._group(
-                      group.label,
+                      group.label.isNotEmpty
+                          ? group.label
+                          : switch (group.id) {
+                              'content' => l10n.manageContent,
+                              'requests' => l10n.manageRequests,
+                              _ => l10n.settings,
+                            },
                       shown.where((k) => k.groupId == group.id),
                     ),
               ],
