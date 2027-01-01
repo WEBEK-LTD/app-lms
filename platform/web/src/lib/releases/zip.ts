@@ -1,5 +1,5 @@
 import { inflateRawSync } from "node:zlib";
-import { perTemplate, type YallaTemplate } from "../yalla/templates";
+import { isWebsite, perTemplate, type YallaTemplate } from "../yalla/templates";
 
 /**
  * 239 What a release .zip must be before it's offered to sites: a plain zip
@@ -24,8 +24,8 @@ export const RELEASE_LAYOUT: Record<ReleaseProduct, { folder: string; main: stri
   yalla_editor: { folder: "yalla-editor", main: "yalla-editor/yalla-editor.php" },
   // 321 Yalla Store, a whole shop for any theme.
   yalla_store: { folder: "yalla-store", main: "yalla-store/yalla-store.php" },
-  // 321 The templates, each in the folder of its name.
-  ...perTemplate((t) => ({ folder: t.slug, main: `${t.slug}/style.css` })),
+  // 321 The templates, each in the folder of its name; 327 a website says its version in VERSION.txt.
+  ...perTemplate((t) => ({ folder: t.slug, main: `${t.slug}/${isWebsite(t.product) ? "VERSION.txt" : "style.css"}` })),
 };
 
 const LOCAL_FILE = 0x04034b50;

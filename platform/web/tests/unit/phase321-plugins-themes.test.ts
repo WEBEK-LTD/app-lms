@@ -16,7 +16,7 @@ import { checkYallaDownload, yallaDownloadUrl } from "@/lib/yalla/download";
 import { yallaOffer } from "@/lib/yalla/offer";
 import { giveYallaYear } from "@/lib/yalla/payment";
 import { checkReleaseZip } from "@/lib/releases/zip";
-import { TEMPLATE_PRODUCTS, templateOfSlug, YALLA_TEMPLATES } from "@/lib/yalla/templates";
+import { isWebsite, TEMPLATE_PRODUCTS, templateOfSlug, YALLA_TEMPLATES } from "@/lib/yalla/templates";
 import { DEFAULT_YALLA_PRICES, yallaItemOffer, yallaPricesOf } from "@/lib/yalla/prices";
 import { holdingOf, type YallaItem, type YallaProduct } from "@/lib/yalla/types";
 import { zip } from "../e2e/zip";
@@ -141,13 +141,14 @@ describe("321.5 Yalla Seasons", () => {
     expect(catalogOf({ prices: { yalla_store: { usdCents: 9900, egpCents: null } } }, [shop]).items).toContain("yalla_store");
   });
 
-  it.each(YALLA_TEMPLATES)("321.8 sells $name on its own: its licence, its updates, its download, and Yalla Seasons with it", async ({ product, slug, usdCents }) => {
+  it.each(YALLA_TEMPLATES)("321.8 sells $name on its own: its licence, its updates, its download, and Yalla Seasons with a theme", async ({ product, slug, usdCents }) => {
     expect(product.length).toBeLessThanOrEqual(16);
     const row = { ...release, id: "tp1", product, blobKey: `plugin/${slug}-1.0.1.zip` };
     const own = await has(product);
     await own.store.createRelease(row);
     expect(await yallaLicense(own.store, site(own.plain, product), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 200, body: { status: "active", products: [product] } });
-    expect(await yallaLicense(own.store, site(own.plain, "yalla_seasons"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 200, body: { status: "active" } });
+    // 327 A website isn't WordPress: our plugins don't come with it.
+    expect(await yallaLicense(own.store, site(own.plain, "yalla_seasons"), NOW, "activate", NO_FLOOR)).toMatchObject(isWebsite(product) ? { status: 403 } : { status: 200, body: { status: "active" } });
     const query = new URLSearchParams({ license_key: own.plain, site_url: "https://academy.test/", version: "1.0.0" });
     const link = (r: { id: string }) => `https://dl.test/${r.id}`;
     expect(await yallaTemplateUpdate(own.store, templateOfSlug(slug)!, query, NOW, link, NO_FLOOR)).toMatchObject({ status: 200, body: { download_url: "https://dl.test/tp1" } });
@@ -169,6 +170,16 @@ describe("321.5 Yalla Seasons", () => {
     const css = (slug: string) => Buffer.from(zip({ [`${slug}/style.css`]: "/*\nTheme Name: T\nVersion: 1.2.3\n*/\n" }));
     expect(checkReleaseZip(css("yalla-home"), "yalla_home")).toMatchObject({ ok: true, version: "1.2.3" });
     expect(checkReleaseZip(css("yalla-photo"), "yalla_home")).toMatchObject({ ok: false });
+  });
+
+  it("327 reads a website's version from its VERSION.txt, and sells it apart from the theme of the same design", async () => {
+    const txt = (version: string) => Buffer.from(zip({ "yalla-menswear-next/VERSION.txt": `Yalla Menswear Next\nVersion: ${version}\nNode: 22.18\n`, "yalla-menswear-next/package.json": "{}" }));
+    expect(checkReleaseZip(txt("1.0.0"), "yalla_mens_next")).toMatchObject({ ok: true, version: "1.0.0" });
+    expect(checkReleaseZip(Buffer.from(zip({ "yalla-menswear-next/style.css": "/*\nVersion: 1.0.0\n*/" })), "yalla_mens_next")).toMatchObject({ ok: false });
+    const theme = await has("yalla_menswear");
+    expect(await yallaLicense(theme.store, site(theme.plain, "yalla_mens_next"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 403 });
+    const website = await has("yalla_mens_next");
+    for (const product of ["yalla_menswear", "yalla_store", "yalla_editor"] as const) expect(await yallaLicense(website.store, site(website.plain, product), NOW, "activate", NO_FLOOR), product).toMatchObject({ status: 403 });
   });
 
   it("321 gives Yalla Store and Yalla Editor with Yalla Menswear, which has them inside and costs no less than the store", async () => {

@@ -4,6 +4,7 @@ import { formatDate } from "@/components/ui";
 import { kit, KitStatus } from "@/components/studio-page";
 import type { PluginRelease } from "@/lib/data/types";
 import type { DashboardText } from "@/lib/dashboard-lang";
+import { isWebsite } from "@/lib/yalla/templates";
 import { megabytes, type ShelfProduct } from "@/lib/yalla/shelf";
 
 /** The card's one big button: the download, or buying. */
@@ -38,7 +39,7 @@ export function ProductCard({
 } & { [key: `data-${string}`]: string | undefined }) {
   const { t, lang } = text;
   const theme = shelf.kind === "theme";
-  const steps = [t("yalla.stepDownload"), t(theme ? "yalla.stepUploadTheme" : "yalla.stepUploadPlugin"), t(shelf.enterCode)];
+  const steps = isWebsite(shelf.product) ? [t("yalla.stepUnzip"), t("yalla.stepPutOnline"), t(shelf.enterCode)] : [t("yalla.stepDownload"), t(theme ? "yalla.stepUploadTheme" : "yalla.stepUploadPlugin"), t(shelf.enterCode)];
   const summary = "flex min-h-11 cursor-pointer list-none items-center gap-1 text-[13.5px] font-semibold text-(--sp-muted) hover:text-(--sp-ink) [&::-webkit-details-marker]:hidden";
   const chevron = <Icon name="expand_more" size={18} className="shrink-0 transition-transform duration-200 group-open:rotate-180" />;
   return (

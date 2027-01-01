@@ -5,7 +5,7 @@ import { suggestedPrice } from "./billing/suggested-prices";
 import { APP_STORES, MORE_STORES_AUTO_TEXT, PUBLISHED_STORES, PUBLISHED_STORES_TEXT, STORE_FACTS, storesFor, type AppStore } from "./stores";
 import { RAW_RETENTION_DAYS } from "./analytics/types";
 import { linesNow, planHighlights, writtenByCode, type HighlightLang } from "./plan-highlights";
-import { YALLA_TEMPLATES } from "./yalla/templates";
+import { isWebsite, YALLA_TEMPLATES } from "./yalla/templates";
 
 /**
  * Yallapp's plans (roadmap 9.2 and 13.1): four tiers, each with features and
@@ -710,7 +710,7 @@ export const PLAN_FEATURES: PlanFeatureDef[] = [
   ...YALLA_TEMPLATES.map((t) => ({
     id: t.product,
     label: t.name,
-    description: `${t.name}, one of our WordPress templates, with the plugin inside it and its updates.`,
+    description: `${t.name}, ${isWebsite(t.product) ? "a shop as a website of its own, without WordPress," : "one of our WordPress templates, with the plugin inside it"} and its updates.`,
     enforced: `The license API's answer for ${t.name} (product ${t.product}) and its updates (/theme/${t.slug}/info): active only with the feature, or with a purchase.`,
   })),
   // 113.9
