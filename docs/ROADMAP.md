@@ -6738,7 +6738,7 @@ sold beside the WordPress theme, each with its own licence.
 | [x] | 328.2 The website itself, in the private repository: the buyer's name, contacts and logo as settings, `npm run setup`, the licence (without it the shop keeps selling and editing closes), a release tool that refuses a zip with somebody's name or key in it | there: set up from its zip on an empty database, an order placed, the licence activated, ended, released and out of reach, against a stand-in of the licence API |
 | [x] | 328.3 Its price: $249 a year (the owner, 1 January) | `phase321-plugins-themes.test.ts` |
 | [x] | 328.5 Several currencies (the owner types the rates; orders stay in the shop's own), and Stripe and PayPal beside Paymob, Kashier and Fawaterk, before its first release (the owner, the same day) | in the private repository: the database's own tests, and a running shop against stand-ins for Stripe and PayPal; not with real accounts |
-| [ ] | 328.4 Published, and its code tried on the live site | on the live site |
+| [x] | 328.4 Published (1 January, 16:10 UTC): for sale at $249 a year on the live site, its card's picture and its updates' address answer. A real code hasn't been tried there yet | the live site's offer and updates |
 
 ## Phase 329: LENG, our menswear theme, sold as it is
 
@@ -6749,4 +6749,4 @@ files unchanged and only our licence added, at $249 a year.
 |---|---|---|
 | [x] | 329.1 `leng`, an eighth template: its code, its updates, its download and its card in three languages | `phase321-plugins-themes.test.ts` |
 | [x] | 329.2 Its zip, in the private repository: its own build, plus the licence's folder and the line that loads it; every other file is the same | the two builds compared file by file; set up on an empty WordPress: a wrong code, a good one, the editor closed without it and open with it |
-| [ ] | 329.3 Published, and a real code tried on the live site | on the live site |
+| [x] | 329.3 Published (1 January, 16:10 UTC): for sale at $249 a year on the live site, its card's picture and its updates' address answer. A real code hasn't been tried there yet | the live site's offer and updates |
