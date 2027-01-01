@@ -6700,3 +6700,15 @@ $20.
 | [x] | 326.4 The six templates' cards are screens of the sold copies with their own free pictures and drawings: they showed grey circles | looked at |
 | [x] | 326.5 Yalla Menswear goes out with them (the owner, 1 January: "معاهم وخلي الجلسة yallapp الاساسية تحط السعر"): $199 a year, as Yalla Store ($149) and Yalla Editor ($59) come with it | `phase321-plugins-themes.test.ts` |
 | [x] | 326.6 The site's build fits the memory of Netlify's machine. The deploy of 326 stopped 54 seconds into `next build`, and the site stayed on the version before. Turbopack takes about 20 seconds to give its memory back, and Next.js makes the pages meanwhile with one worker per core: 8 GB at the highest here, and killed at that same point when held to 7.4 GB. One worker makes the pages now (`experimental.cpus`), and the build writes no source maps, which nothing read (`turbopackSourceMaps`): 5 to 6 GB. Netlify's own log wasn't read, so the cause there is inferred; the three deploys of 30 December that stopped after as long (317.17) may have had the same one | `phase326-build-memory.test.ts`, builds held to 7.4 and 6.4 GB; the next deploy |
+
+## Phase 328: Yalla Menswear Next, the shop as a website of its own
+
+The owner, 1 January, of the original the theme was made from: "تتباع". It is
+sold beside the WordPress theme, each with its own licence.
+
+| Done | Item | Checked by |
+|---|---|---|
+| [x] | 328.1 `yalla_mens_next`, the first product of ours that isn't WordPress (`website` in `lib/yalla/templates.ts`): its own steps on its card, its version read from `VERSION.txt`, "Node" and "PostgreSQL" in Admin › App & plugin versions, and our WordPress plugins don't come with it | `phase321-plugins-themes.test.ts` |
+| [x] | 328.2 The website itself, in the private repository: the buyer's name, contacts and logo as settings, `npm run setup`, the licence (without it the shop keeps selling and editing closes), a release tool that refuses a zip with somebody's name or key in it | there: set up from its zip on an empty database, an order placed, the licence activated, ended, released and out of reach, against a stand-in of the licence API |
+| [ ] | 328.3 Its price: $249 a year, the main session's choice; final with the owner's word | |
+| [ ] | 328.4 Published, and its code tried on the live site | on the live site |

@@ -22,6 +22,7 @@ const RELEASES = [
   ["yalla_store", "yalla-store/yalla-store.php", "9.3.21"],
   ["yalla_theme", "yalla/style.css", "9.3.21"],
   ["yalla_home", "yalla-home/style.css", "9.3.21"],
+  ["yalla_mens_next", "yalla-menswear-next/VERSION.txt", "9.3.21"],
 ] as const;
 let admin: Page;
 let own: Page;
@@ -47,7 +48,7 @@ test.afterAll(async () => {
 
 test("the team publishes a release of each product", async () => {
   for (const [product, file, version] of RELEASES) {
-    const body = file.endsWith(".css") ? `/*\nTheme Name: Yalla\nVersion: ${version}\n*/\n` : `<?php\n/**\n * Plugin Name: ${product}\n * Version: ${version}\n */\n`;
+    const body = file.endsWith(".txt") ? `Yalla Menswear Next\nVersion: ${version}\n` : file.endsWith(".css") ? `/*\nTheme Name: Yalla\nVersion: ${version}\n*/\n` : `<?php\n/**\n * Plugin Name: ${product}\n * Version: ${version}\n */\n`;
     await admin.goto("/admin/releases");
     await admin.getByLabel("Plugin", { exact: true }).selectOption(product);
     await admin.getByLabel("Plugin .zip").setInputFiles({ name: `${product}.zip`, mimeType: "application/zip", buffer: Buffer.from(zip({ [file]: body })) });
@@ -85,7 +86,7 @@ test("a Business client finds every product, downloads what is theirs and is off
 
   const plugins = own.getByRole("region", { name: "WordPress plugins" });
   await expect(plugins.locator("[data-product]")).toHaveCount(6);
-  await expect(own.getByRole("region", { name: "Themes" }).locator("[data-product]")).toHaveCount(2);
+  await expect(own.getByRole("region", { name: "Themes" }).locator("[data-product]")).toHaveCount(3);
 
   // The plugin that connects the website: its version, the licence key for its owner, its zip.
   const connector = own.locator('[data-product="yallapp"]');
@@ -115,6 +116,13 @@ test("a Business client finds every product, downloads what is theirs and is off
     await expect(card.getByRole("link", { name: "Buy" })).toBeVisible();
     await expect(card.getByRole("link", { name: "Download" })).toHaveCount(0);
   }
+
+  // 328 A website isn't installed in WordPress: its steps are its own.
+  const website = own.locator('[data-product="yalla_mens_next"]');
+  await expect(website).toContainText("without WordPress");
+  await expect(website.getByRole("link", { name: "Buy" })).toBeVisible();
+  await website.getByText("How to install").click();
+  await expect(website.getByText("put it on Netlify")).toBeVisible();
 
   // Yalla Exams isn't in it: a price and Buy, and no download, by its address either.
   const exams = own.locator('[data-product="yalla_exams"]');

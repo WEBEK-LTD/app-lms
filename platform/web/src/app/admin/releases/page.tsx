@@ -12,7 +12,7 @@ import { PLUGIN_PRODUCTS, type PluginProduct } from "@/lib/data/types";
 import { ReleaseForm } from "../forms";
 import { AdminTitle } from "@/app/admin/title";
 import { tabClass, tabsBox } from "@/app/admin/kit";
-import { perTemplate, YALLA_TEMPLATES } from "@/lib/yalla/templates";
+import { isWebsite, perTemplate, YALLA_TEMPLATES } from "@/lib/yalla/templates";
 
 export const metadata: Metadata = { title: "App & plugin versions" };
 
@@ -97,7 +97,7 @@ export default async function ReleasesPage({ searchParams }: PageProps<"/admin/r
                       {latestIds.has(release.id) ? <Badge tone="info">Latest</Badge> : null}
                     </span>
                     <span className="text-[13px] text-muted">
-                      WordPress {release.requiresWp}+ · PHP {release.requiresPhp}+ · tested {release.testedWp} · {(release.size / 1024).toFixed(0)} KB ·{" "}
+                      {isWebsite(release.product) ? "Node" : "WordPress"} {release.requiresWp}+ · {isWebsite(release.product) ? "PostgreSQL" : "PHP"} {release.requiresPhp}+ · tested {release.testedWp} · {(release.size / 1024).toFixed(0)} KB ·{" "}
                       {formatDate(release.createdAt)}
                     </span>
                     <span className="font-mono text-[11px] break-all text-muted">sha256 {release.sha256}</span>
