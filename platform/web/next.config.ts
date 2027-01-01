@@ -57,7 +57,7 @@ const nextConfig: NextConfig = {
     // 326.6 The build fits Netlify's machine. Turbopack takes about 20 seconds to give its memory
     // back, and the pages are made meanwhile, with one worker per core: 8 GB at the highest here,
     // and the build was killed there when held to 7.4 GB. One worker, and no source maps (nothing
-    // reads them: the server never turns them on, browsers never got them): 5.1 GB.
+    // reads them: the server never turns them on, browsers never got them): 5 to 6 GB.
     cpus: 1,
     turbopackSourceMaps: false,
     serverActions: {

@@ -6,7 +6,7 @@ describe("326.6 the build fits the memory of Netlify's machine", () => {
     expect(nextConfig.experimental?.cpus).toBe(1);
   });
 
-  it("writes no source maps: nothing reads them, and they took about 2 GB to make", () => {
+  it("writes no source maps: nothing reads them, and they took a GB or more to make", () => {
     expect(nextConfig.experimental?.turbopackSourceMaps).toBe(false);
   });
 });
