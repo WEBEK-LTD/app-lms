@@ -1,11 +1,11 @@
-import { decompress as zstd } from "fzstd";
+import { Decompress } from "fzstd";
 import type { DesignFilePicture } from "../design-file";
 import { figmaFrame, withFigmaPictures, type FigmaNeeds } from "./figma";
 import type { DesignFrame } from "./frame";
 import { decodeMessage, decodeSchema } from "./kiwi";
 import { fontFromPostScript, pictureType, type DesignRead } from "./sketch";
 import type { SvgVector } from "./svg";
-import { isZip, openZip } from "./zip";
+import { inflateRaw, isZip, MAX_ENTRY_BYTES, openZip } from "./zip";
 
 /**
  * 108.5 Figma's own file (`.fig`), read on a best effort: Figma doesn't
@@ -29,10 +29,49 @@ const hex = (bytes: unknown) => (bytes instanceof Uint8Array ? [...bytes].map((b
 
 export type FigError = "not_fig" | "newer";
 
-async function inflate(data: Uint8Array): Promise<Uint8Array> {
-  if (data[0] === 0x28 && data[1] === 0xb5 && data[2] === 0x2f && data[3] === 0xfd) return zstd(data);
-  const stream = new Blob([data as Uint8Array<ArrayBuffer>]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+/** The memory a Zstandard frame asks for before anything is read: its window, or its whole size when it is one piece. */
+function zstdWindow(data: Uint8Array): number {
+  const flags = data[4]!;
+  if (!(flags & 0x20)) {
+    const base = 2 ** (10 + (data[5]! >> 3));
+    return base + (base / 8) * (data[5]! & 7);
+  }
+  const at = 5 + [0, 1, 2, 4][flags & 3]!;
+  const size = [1, 2, 4, 8][flags >> 6]!;
+  let total = size === 2 ? 256 : 0;
+  for (let i = 0; i < size; i += 1) total += data[at + i]! * 2 ** (8 * i);
+  return total;
+}
+
+/** A Zstandard frame's bytes, block by block: it stops at `most`, however little it was made from. */
+function unzstd(data: Uint8Array, most: number): Uint8Array {
+  if (data.length < 9 || zstdWindow(data) > most) throw new Error("too big");
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  const stream = new Decompress((part) => {
+    size += part.length;
+    if (size > most) throw new Error("too big");
+    // The reader's own buffer is written again with the next block.
+    parts.push(part.slice());
+  });
+  const read = stream.push;
+  // What follows the frame is its checksum: Figma writes one frame, and another's window wasn't looked at.
+  stream.push = (rest) => {
+    if (rest.length > 4) throw new Error("more than one frame");
+  };
+  read.call(stream, data, true);
+  const out = new Uint8Array(size);
+  let at = 0;
+  for (const part of parts) {
+    out.set(part, at);
+    at += part.length;
+  }
+  return out;
+}
+
+async function inflate(data: Uint8Array, most: number): Promise<Uint8Array> {
+  if (data[0] === 0x28 && data[1] === 0xb5 && data[2] === 0x2f && data[3] === 0xfd) return unzstd(data, most);
+  return inflateRaw(data, most);
 }
 
 /** The Kiwi file's schema and message chunks. */
@@ -225,11 +264,11 @@ function findNode(root: Node, id: string): Node | null {
 }
 
 /** The file's screens (the frames on its pages), or why it can't be read. */
-export async function readFig(bytes: Uint8Array, toBase64: (b: Uint8Array) => string): Promise<{ ok: true; read: DesignRead } | { ok: false; error: FigError }> {
+export async function readFig(bytes: Uint8Array, toBase64: (b: Uint8Array) => string, most = MAX_ENTRY_BYTES, all = Infinity): Promise<{ ok: true; read: DesignRead } | { ok: false; error: FigError }> {
   let canvas = bytes;
   const images = new Map<string, DesignFilePicture>();
   if (isZip(bytes)) {
-    const zip = openZip(bytes);
+    const zip = openZip(bytes, most, all);
     const inner = zip ? await zip.read("canvas.fig") : null;
     if (!zip || !inner) return { ok: false, error: "not_fig" };
     canvas = inner;
@@ -244,8 +283,8 @@ export async function readFig(bytes: Uint8Array, toBase64: (b: Uint8Array) => st
   if (!parts) return { ok: false, error: "not_fig" };
   let message: Record<string, unknown>;
   try {
-    const schema = decodeSchema(await inflate(parts[0]!));
-    message = decodeMessage(schema, await inflate(parts[1]!));
+    const schema = decodeSchema(await inflate(parts[0]!, most));
+    message = decodeMessage(schema, await inflate(parts[1]!, most));
   } catch {
     return { ok: false, error: "newer" };
   }

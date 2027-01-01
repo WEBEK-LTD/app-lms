@@ -2183,6 +2183,7 @@ class HttpContentSource implements ContentSource {
   };
 
   Json _body(String? parent, Map<String, String> picks) => {
+    'v': 2,
     'parent': ?parent,
     if (picks.isNotEmpty) 'picks': picks,
   };

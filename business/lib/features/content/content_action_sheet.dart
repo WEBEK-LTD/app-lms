@@ -43,6 +43,7 @@ class _ActionSheetState extends State<_ActionSheet> {
       values: widget.action.values,
       rows: widget.action.rows,
       pictures: widget.action.pictures,
+      mark: widget.action.mark,
     ),
   );
   bool _busy = false;

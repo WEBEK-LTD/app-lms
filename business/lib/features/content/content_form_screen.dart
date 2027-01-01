@@ -172,6 +172,7 @@ class _ContentFormScreenState extends ConsumerState<ContentFormScreen>
           widget.kind,
           action.id,
           input: ContentInput(
+            mark: typed.mark,
             values: {...typed.values, ...input.values},
             rows: {...typed.rows, ...input.rows},
             pictures: {...typed.pictures, ...input.pictures},

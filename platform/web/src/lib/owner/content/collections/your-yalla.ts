@@ -3,6 +3,7 @@ import { pluginDownloadUrl } from "../../../api";
 import { appLabel, usesPlugin } from "../../../app/label";
 import { isLifetimeEnd } from "../../../billing/periods";
 import { getBlobStore } from "../../../blobs";
+import { newId } from "../../../crypto/tokens";
 import type { License, PluginRelease } from "../../../data/types";
 import { effectivePlans } from "../../../entitlements";
 import type { FormState } from "../../../forms";
@@ -164,6 +165,8 @@ const products: Collection = {
       // As the dashboard's download: so many in an hour for each person.
       if (!(await hitRateLimit(c.store, RATE_LIMITS.yallaDownloadUser, c.owner.user.id, c.now)).allowed) return null;
       const file = await getBlobStore().get(x.release.blobKey);
+      // Each is in the account's log, as the website's.
+      if (file && isYallaProduct(x.release.product)) await c.store.recordYallaDownload({ id: newId(), clientId: c.owner.client.id, userId: (c.owner.staff ?? c.owner.user).id, product: x.release.product, releaseId: x.release.id, version: x.release.version, createdAt: c.now });
       return file && { name: fileName(x.release), type: "application/zip", content: file.data };
     },
   },

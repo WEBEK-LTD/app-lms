@@ -6720,7 +6720,8 @@ short", and "the Pharaonic theme lags badly".
 | [x] | 327.7 Every page the server's tests answer, drawn on a small phone in Arabic and English, light and dark | `phase326_every_page_test.dart` |
 | [x] | 327.8 The same on the production build: the whole admin, and a demo app of every kind opened by the team, page by page | `phase326-business-content.spec.ts` |
 | [x] | 327.9 The server function stays under its 230 MB: with the phone's pages it was 235.7 (main 228.3), and leaving out files it never loads (the sizes of every Google font, PDFKit's copies for a browser) makes it 227.8. The trimmed server was started on its own: pages, a share image, a PDF and the Owner API answer | `scripts/handler-size.mjs`, `scripts/netlify-unused.mjs` |
-| [ ] | 327.10 On real phones: an iPhone and an Android, both looks, and version 1.0.11 in the stores | the owner |
+| [x] | 327.10 What the review before the merge found. Version 1.0.10 keeps its six imports, with their check, and opens private papers as it did; a design file read on the server has limits (what it may grow to, how many drawings, how many in an hour); our team on a client's app isn't offered what only the client may ask for, and any page they open is in the log; a form left open while the draft was changed by somebody else is refused instead of writing over it; the approved upload key, the iPhone file and the plugins are counted as on the website; a restaurant's staff is read by who has the catalog | `phase327-review.test.ts`, `studio-import-files.test.ts`, `admin-content-as-client.test.ts`, `content_mark_test.dart` |
+| [ ] | 327.11 On real phones: an iPhone and an Android, both looks, and version 1.0.11 in the stores | the owner |
 
 Not on the phone, and why: buying a plan, an add-on, storage or a template (the stores' rules; what the account has is
 shown); Studio's free canvas (its elements are edited as a list, with move, wrap, copy and every setting). The server

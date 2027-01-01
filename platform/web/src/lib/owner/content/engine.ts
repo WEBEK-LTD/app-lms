@@ -36,6 +36,8 @@ interface Opened<C extends Base, P, W> {
   c: C;
   x: Collection<C, P, W>;
   picks: Pick[];
+  /** 326 Where what it changes stands now (`mark`), for what is read. */
+  mark: string | null;
 }
 
 async function open<C extends Base, P, W>(h: Host<C, P, W>, id: string | undefined, item?: string): Promise<Opened<C, P, W>> {
@@ -57,7 +59,8 @@ async function open<C extends Base, P, W>(h: Host<C, P, W>, id: string | undefin
     const good = value !== undefined && (p.type === "date" ? value === "" || /^\d{4}-\d{2}-\d{2}$/.test(value) : p.options?.some((o) => o.value === value));
     return good ? { ...p, value } : p;
   });
-  return { h, x, picks, c: { ...c, picked: Object.fromEntries(picks.map((p) => [p.name, p.value])) } };
+  const chosen = { ...c, picked: Object.fromEntries(picks.map((p) => [p.name, p.value])) };
+  return { h, x, picks, c: chosen, mark: h.req.method === "GET" ? ((await x.mark?.(chosen)) ?? null) : null };
 }
 
 const mayChange = <C extends Base, P, W>({ h, x }: { h: Host<C, P, W>; x: Collection<C, P, W> }, act?: Act<C, P, W>) => !h.closed && h.may(act?.permission ?? x.change ?? x.permission);
@@ -150,7 +153,7 @@ const startsWith = (fields: readonly Field[], values: Record<string, string>) =>
   const secret = fields.filter((f) => f.type === "secret" && values[f.name]);
   return secret.length ? { ...values, ...Object.fromEntries(secret.map((f) => [f.name, ""])) } : values;
 };
-const actionJson = (toJson: Finds) => (a: Action) => ({ id: a.id, label: a.label, tone: a.tone ?? "plain", confirm: a.confirm ?? null, fields: (a.fields ?? []).map(fieldJson(toJson)), values: startsWith(a.fields ?? [], a.values ?? {}), ...some({ rows: a.rows, pictures: a.pictures, with_form: a.withForm || null }) });
+const actionJson = <C extends Base, P, W>({ h, mark }: Opened<C, P, W>, toJson: Finds = finds(h)) => (a: Action) => ({ id: a.id, label: a.label, tone: a.tone ?? "plain", confirm: a.confirm ?? null, fields: (a.fields ?? []).map(fieldJson(toJson)), values: startsWith(a.fields ?? [], a.values ?? {}), ...some({ rows: a.rows, pictures: a.pictures, with_form: a.withForm || null, mark: a.fields?.length ? mark : null }) });
 
 const pickJson = (p: Pick) => ({ name: p.name, label: p.label, type: p.type ?? "select", options: p.options ?? [], value: p.value });
 
@@ -173,7 +176,7 @@ const fieldJson = (toJson: Finds) => (f: Field): Record<string, unknown> => ({
 /** The buttons there is work behind, and that the person may press. */
 const allowed = <C extends Base, P, W>(o: Opened<C, P, W>, list: Action[]) => list.filter((a) => o.x.acts?.[a.id] && mayChange(o, o.x.acts[a.id]));
 const toolsOf = async <C extends Base, P, W>(o: Opened<C, P, W>) => allowed(o, kept(await o.x.tools?.(o.c)));
-const drawn = <C extends Base, P, W>(o: Opened<C, P, W>, sections: Section[]) => sections.map((s) => sectionJson(s, finds(o.h), o.c.link, (list) => allowed(o, list).map(actionJson(finds(o.h))))).filter(says);
+const drawn = <C extends Base, P, W>(o: Opened<C, P, W>, sections: Section[]) => sections.map((s) => sectionJson(s, finds(o.h), o.c.link, (list) => allowed(o, list).map(actionJson(o)))).filter(says);
 
 const fold = (s: string) => s.normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u0652]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase();
 
@@ -198,8 +201,8 @@ export async function listItems<C extends Base, P, W>(h: Host<C, P, W>, params: 
       picks: o.picks.map(pickJson),
       head: page === 1 && x.head ? drawn(o, await x.head(c)) : [],
       // What works on a form's words belongs to the form.
-      tools: page === 1 ? (await toolsOf(o)).filter((a) => !a.withForm).map(actionJson(finds(h))) : [],
-      bulk: allowed(o, x.bulk?.(c) ?? []).map(actionJson(finds(h))),
+      tools: page === 1 ? (await toolsOf(o)).filter((a) => !a.withForm).map(actionJson(o)) : [],
+      bulk: allowed(o, x.bulk?.(c) ?? []).map(actionJson(o)),
     }),
   };
   if (x.pages) {
@@ -245,7 +248,7 @@ async function detailJson<C extends Base, P, W>(o: Opened<C, P, W>, id: string) 
     link: found.link || null,
     ...some({ picks: x.picksOn === "list" ? [] : o.picks.map(pickJson) }),
     sections: drawn(o, found.sections),
-    actions: allowed(o, found.actions ?? []).map(actionJson(finds(o.h))),
+    actions: allowed(o, found.actions ?? []).map(actionJson(o)),
     children: (found.children ?? []).flatMap((child) => {
       const to = finds(o.h)(child.to ?? { collection: child.collection, parent: id });
       if (!to) return [];
@@ -288,7 +291,8 @@ export async function getForm<C extends Base, P, W>(h: Host<C, P, W>, params: Re
       single: Boolean(x.single),
       title: x.single ? x.label(c) : id ? null : (x.addLabel?.(c) ?? null),
       can_save: mayChange(o),
-      ...some({ picks: x.single ? o.picks.map(pickJson) : [], head, tools: x.single || x.tools ? (await toolsOf(o)).filter((a) => x.single || a.withForm).map(actionJson(finds(h))) : [] }),
+      ...some({ picks: x.single ? o.picks.map(pickJson) : [], head, tools: x.single || x.tools ? (await toolsOf(o)).filter((a) => x.single || a.withForm).map(actionJson(o)) : [] }),
+      ...some({ mark: o.mark }),
       fields: form.fields.filter((f) => !h.old || !MODERN_FIELDS.has(f.type)).map(fieldJson(finds(h))),
       values: startsWith(form.fields, form.values),
       rows: form.rows ?? {},
@@ -328,7 +332,7 @@ async function sentOf<C extends Base, P, W>(h: Host<C, P, W>, form: Form): Promi
     }
     return out;
   };
-  const sent: Sent = { values: read(form.fields, values), rows: {}, pictures: {}, files: {}, many: {} };
+  const sent: Sent = { values: read(form.fields, values), rows: {}, pictures: {}, files: {}, many: {}, mark: typeof body.mark === "string" && body.mark ? body.mark.slice(0, 60) : null };
   const uploads: string[] = [];
   for (const f of form.fields) {
     if (f.type === "rows") sent.rows[f.name] = (Array.isArray(rows[f.name]) ? (rows[f.name] as unknown[]) : []).slice(0, f.max ?? 200).map((r) => ({ ...(typeof (r as { id?: unknown })?.id === "string" ? { id: (r as { id: string }).id } : {}), ...read(f.fields ?? [], bodyObject(r)) }));
@@ -431,7 +435,8 @@ export async function act<C extends Base, P, W>(h: Host<C, P, W>, params: Record
   const ran = await h.run(one.action, data);
   // A test or a count keeps what the form still has to send.
   if (!shown.withForm) await h.forget(uploads);
-  const after = { ...o, c: await h.fresh(c) };
+  const fresh = await h.fresh(c);
+  const after = { ...o, c: fresh, mark: (await x.mark?.(fresh)) ?? null };
   const still = params.item ? await x.detail?.(after.c, params.item) : null;
   const shows = one.shows ? drawn(after, await one.shows(after.c, ran.state, params.item ?? "")) : [];
   return { status: 200, body: { message: said(c, ran), ...some({ shows }), item: still ? await detailJson(after, params.item!) : null } };

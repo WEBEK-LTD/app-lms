@@ -87,10 +87,9 @@ export function importPage(page: Pick<Collection, "id" | "icon"> & Partial<Pick<
     ...SCHOOL_PAGE,
     ...rest,
     group: "settings",
-    modern: true,
     single: true,
     label: (c) => c.t(label),
-    form: async (c) => ({ values: { rows: "" }, fields: [field.file("file", c.t("school.csvFile"), { accept: [".csv"], max: 2, hint: `${c.t(intro)}\n\n${example}` }), field.long("rows", c.t("phoneSchool.rows"), { max: 200_000 })] }),
+    form: async (c) => ({ values: { rows: "" }, fields: [field.file("file", c.t("school.csvFile"), { accept: [".csv"], max: 2, hint: `${c.t(intro)}\n\n${example}` }), field.long("rows", c.t("phoneSchool.rows"), { max: 200_000, ...(c.old ? { required: true, hint: `${c.t(intro)}\n\n${example}` } : {}) })] }),
     save: {
       action: async (data, owner) => {
         const chosen = data.get("file");

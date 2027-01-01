@@ -43,6 +43,9 @@ export interface Draft {
 const drafts = new WeakMap<OwnerContext, Promise<Draft>>();
 export const forgetDraft = (c: Content) => void drafts.delete(c.owner);
 
+/** When the draft was last saved: a form left open while it changed is refused. */
+export const draftMark = async (c: Content): Promise<string> => (await draftOf(c)).savedAt;
+
 async function readDraft(c: Pick<Content, "store" | "now">, app: App): Promise<Draft> {
   const record = await loadLayout(c.store, app, c.now);
   const layout = withoutStaleDraftTranslations(withoutStrings(record.draft), app);
@@ -101,7 +104,7 @@ export const keep = {
 };
 
 const asks = new WeakMap<FormData, Ask>();
-const NOTHING: Sent = { values: {}, rows: {}, pictures: {}, files: {}, many: {} };
+const NOTHING: Sent = { values: {}, rows: {}, pictures: {}, files: {}, many: {}, mark: null };
 
 /** One of the phone's buttons, with what it was given; a `Refused` is its answer. */
 export function doing(run: (ask: Ask, owner: OwnerContext) => Promise<FormState | void>): Pick<Act, "action" | "data"> {
@@ -133,7 +136,7 @@ export async function saved(ask: Ask, change: Change): Promise<FormState> {
   if (made.layout === draft.layout) return { ok: true, message: made.message ?? c.t("phoneStudio.saved") };
   // A translation the owner wrote is theirs; the template's of a text they changed go, as in the editor.
   const next = editedTranslations(draft.layout, made.layout, { appName: c.app.appName });
-  const r = await saveLayoutDraftAction(JSON.stringify(next), { appId: c.app.id, savedAt: draft.savedAt });
+  const r = await saveLayoutDraftAction(JSON.stringify(next), { appId: c.app.id, savedAt: ask.sent.mark ?? draft.savedAt });
   drafts.delete(c.owner);
   if (!r.ok) return refusal(c, r);
   await addStep(c, draft, r.savedAt, describeStep(draft.layout, next), made.looks);

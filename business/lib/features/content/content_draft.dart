@@ -150,6 +150,7 @@ class ContentDraft extends ChangeNotifier {
       .firstOrNull;
 
   ContentInput input() => ContentInput(
+    mark: form.mark,
     values: _root.sent,
     rows: {
       for (final e in _rows.entries) e.key: [for (final r in e.value) r.sent],

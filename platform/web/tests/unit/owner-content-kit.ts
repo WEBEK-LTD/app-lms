@@ -47,7 +47,7 @@ export interface Phone {
 }
 
 /** An owner signed in to Yallapp Business with one app of this kind. */
-export async function phoneWith(app: Partial<App> & Pick<App, "appType">, language: "en" | "ar" | "tr" = "en"): Promise<Phone> {
+export async function phoneWith(app: Partial<App> & Pick<App, "appType">, language: "en" | "ar" | "tr" = "en", version = "1.1.0"): Promise<Phone> {
   world.store = new MemoryStore();
   world.blobs = new Map();
   const store = world.store;
@@ -73,7 +73,7 @@ export async function phoneWith(app: Partial<App> & Pick<App, "appType">, langua
     return result as { status: number; body: never };
   };
   let auth = "";
-  auth = (await call("POST", "auth/sign-in", { body: { email: "leyla@shop.test", password: PASSWORD, device: { name: "Pixel 8", platform: "android", app_version: "1.1.0" } } })).body.access_token;
+  auth = (await call("POST", "auth/sign-in", { body: { email: "leyla@shop.test", password: PASSWORD, device: { name: "Pixel 8", platform: "android", app_version: version } } })).body.access_token;
   expect(auth).toBeTruthy();
   const at = `apps/${full.id}/content`;
   return {
@@ -89,7 +89,7 @@ export async function phoneWith(app: Partial<App> & Pick<App, "appType">, langua
       // A value for a field the form doesn't have would be dropped in silence.
       for (const name of Object.keys(values)) expect(names, `${collection} has the field ${name}`).toContain(name);
       const kept = Object.fromEntries(Object.entries(form.body.pictures as Record<string, { id: string }[]>).map(([name, list]) => [name, { kept: list.map((p) => p.id), added: [] as string[] }]));
-      const body = { values: { ...form.body.values, ...values }, rows: { ...form.body.rows, ...rows }, pictures: { ...kept, ...pictures }, ...(parent ? { parent } : {}) };
+      const body = { ...(form.body.mark ? { mark: form.body.mark } : {}), values: { ...form.body.values, ...values }, rows: { ...form.body.rows, ...rows }, pictures: { ...kept, ...pictures }, ...(parent ? { parent } : {}) };
       return item ? call("PUT", `${at}/${collection}/items/${item}`, { body }) : call(form.body.single ? "PUT" : "POST", `${at}/${collection}`, { body });
     },
     picture: async () => (await call("POST", `apps/${full.id}/content-pictures`, { body: { content: PNG } })).body.id,

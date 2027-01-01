@@ -105,7 +105,8 @@ function renewalActions(c: Content, r: Renewals, row: RenewalRow, trial = false)
   const x = row.subscription;
   if (row.state.kind === "stopping") return [];
   if (row.state.kind === "stopped") {
-    if (!r.back.has(x.id)) return [];
+    // A charge is the client's to ask for: the action refuses our team working in their account.
+    if (!r.back.has(x.id) || c.owner.staff) return [];
     const amount = plainSum(c, x.amountCents, x.currency);
     return [{ id: "resume", label: c.t("license.bringBack"), tone: "primary", confirm: c.t(trial ? "trial.bringBackText" : "license.bringBackText", { date: day(c, x.currentPeriodEnd) ?? "", amount }) }];
   }
@@ -124,7 +125,8 @@ const RENEWED: Record<string, { ok: boolean; text: DashKey }> = {
 const renewed = (action: Parameters<typeof says>[0]) =>
   says(action, (to, who) => {
     const said = RENEWED[inQuery(to, "renewal") ?? ""];
-    return said ? { ...(said.ok ? { ok: true } : {}), message: who.t(said.text) } : null;
+    // Back to the page with nothing said: it wasn't done.
+    return said ? { ...(said.ok ? { ok: true } : {}), message: who.t(said.text) } : { message: who.t("license.changedMeanwhile") };
   });
 
 const renewals: Collection = {
@@ -227,7 +229,7 @@ async function agencyOf(c: Content): Promise<{ name: string; sections: Section[]
               title: c.t("phoneAccount.transfer"),
               text: c.t("agency.clientWaitingTransfer", { amount: formatCents(transfer.amountCents, transfer.currency, c.lang, { exact: true }), plan: `${title} · ${salePeriodText(transfer.kind, transfer.period, c)}`, agency: agency.name }),
               facts: [fact(c.t("phoneAccount.bank"), salesOf(agency)?.bank, "code")],
-              actions: [{ id: "transfer-back", label: c.t("agency.clientTakeBack"), tone: "danger" as const }],
+              actions: c.owner.staff ? [] : [{ id: "transfer-back", label: c.t("agency.clientTakeBack"), tone: "danger" as const }],
             },
           ]
         : []),

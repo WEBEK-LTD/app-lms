@@ -73,7 +73,7 @@ export const AS_CLIENT_ROUTES: StaffRoute[] = CONTENT_ROUTES.map(([method, rest,
       await runAdminAction(ctx, async () => void (await requireAdmin("clients.edit")), new FormData());
       const { owner, app } = await clientOf(ctx, params.app_id!);
       if (params.collection && OWN.has(params.collection)) throw notFound();
-      if (rest === "content") await noteOpened(ctx, app);
+      await noteOpened(ctx, app);
       const result = await handler(owner, params);
       if (rest !== "content") return result;
       const body = result.body as { items: { id: string }[] };

@@ -261,7 +261,7 @@ const restaurants: Collection = {
         ...(productsKept(r) ? [{ collection: "vendor-products", label: c.t("phoneMove.products"), count: products }] : []),
         ...(!productsKept(r) || menu.sections.length ? [{ collection: "menu-sections", label: c.t("food.menu"), count: menu.sections.length }] : []),
         { collection: "days-off", label: c.t("food.daysOff"), count: daysOff.length },
-        ...(may(c, "orders") ? [{ collection: "restaurant-staff", label: c.t("food.staff"), count: staff.length }] : []),
+        ...(may(c, "catalog") ? [{ collection: "restaurant-staff", label: c.t("food.staff"), count: staff.length }] : []),
       ],
       actions: [
         ...(edit ? [{ id: "undo_change", label: c.t("food.undoPlaceChange"), tone: "primary" as const }, { id: "keep_change", label: c.t("food.keepPlaceChange") }] : []),
@@ -576,7 +576,9 @@ const staff: Collection = {
   id: "restaurant-staff",
   icon: "groups",
   group: "content",
-  permission: "orders",
+  // Read where the restaurant is (Catalog & content), changed by who has the orders.
+  permission: "catalog",
+  change: "orders",
   parent: "restaurants",
   has: isFood,
   label: (c) => c.t("food.staff"),

@@ -82,6 +82,9 @@ export const entriesOf = (c: Pick<Content, "store" | "app" | "now">): Promise<Pi
 
 // ——— A change to the draft ———
 
+/** When the draft was last saved: a form left open while it changed is refused. */
+export const draftMark = async (c: Content): Promise<string> => (await loadLayout(c.store, c.app, c.now)).draftUpdatedAt.toISOString();
+
 export interface Typed {
   values: Record<string, string>;
   rows: Record<string, Record<string, string>[]>;
@@ -92,6 +95,7 @@ export interface Typed {
 export function send(c: Content, data: FormData, sent?: Sent): void {
   data.set("app", c.app.id);
   data.set("item_parent", c.parent ?? "");
+  if (sent?.mark) data.set("draft_mark", sent.mark);
   if (sent) data.set("typed", JSON.stringify({ values: sent.values, rows: sent.rows, many: sent.many } satisfies Typed));
 }
 export const sends = { data: (c: Content, id: string, _values: unknown, data: FormData, more: { sent: Sent; items: string[] }) => (send(c, data, more.sent), data.set("items", JSON.stringify(more.items)), void (id && data.set("id", id))) };
@@ -155,7 +159,7 @@ export async function saveChanged(x: Change, change: (draft: LayoutContent) => L
   const next = await change(withoutStrings(record.draft));
   const parsed = parseLayoutContent(next, { app, now: c.now, ownFonts: await ownFontNames(c.store, app.id) });
   if (!parsed.ok) throw refuse(c, parsed.errors, fieldOf);
-  return withUndo(x, async () => ended(c, await saveLayoutDraftAction(JSON.stringify(next), { appId: app.id, savedAt: record.draftUpdatedAt.toISOString() }), said));
+  return withUndo(x, async () => ended(c, await saveLayoutDraftAction(JSON.stringify(next), { appId: app.id, savedAt: String(x.data.get("draft_mark") ?? "") || record.draftUpdatedAt.toISOString() }), said));
 }
 
 /** One of the editor's answers, as a form's. */

@@ -165,6 +165,8 @@ export const RATE_LIMITS = {
   inAppTicket: { name: "in-app-ticket", limit: 1, windowSeconds: 10 * 60 },
   inAppOpenIp: { name: "in-app-open:ip", limit: 300, windowSeconds: 10 * 60 },
   /** 315 Photos sent from Yallapp Business for an entry. */
+  // 326 A design file read on the server for the phone (the website reads it in the browser), per person.
+  studioImports: { name: "studio-imports:user", limit: 30, windowSeconds: 60 * 60 },
   ownerPictures: { name: "owner-pictures:user", limit: 300, windowSeconds: 60 * 60 },
   ownerRefreshIp: { name: "owner-refresh:ip", limit: 60, windowSeconds: 10 * 60 },
   // 301 The team's mailboxes, per person: testing a connection signs in to a mail server, a refresh too, and what is sent.

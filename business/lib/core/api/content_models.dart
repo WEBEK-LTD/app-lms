@@ -516,6 +516,7 @@ class ContentAction {
     this.rows = const {},
     this.pictures = const {},
     this.withForm = false,
+    this.mark,
   });
 
   factory ContentAction.fromJson(Json json) => ContentAction(
@@ -528,6 +529,7 @@ class ContentAction {
     rows: _rows(json),
     pictures: _pictures(json),
     withForm: boolean(json, 'with_form'),
+    mark: optStr(json, 'mark'),
   );
 
   final String id;
@@ -545,6 +547,9 @@ class ContentAction {
 
   /// 326 On a form: what is typed in it goes along, and nothing is saved.
   final bool withForm;
+
+  /// 327 As [ContentForm.mark], for what it asks.
+  final String? mark;
 }
 
 /// The entries an entry has of its own (a hotel's rooms).
@@ -779,6 +784,7 @@ class ContentForm {
     this.head = const [],
     this.tools = const [],
     this.picks = const [],
+    this.mark,
   });
 
   factory ContentForm.fromJson(Json json) => ContentForm(
@@ -791,6 +797,7 @@ class ContentForm {
     head: listOf(json, 'head', ContentSection.fromJson),
     tools: listOf(json, 'tools', ContentAction.fromJson),
     picks: listOf(json, 'picks', ContentPick.fromJson),
+    mark: optStr(json, 'mark'),
   );
 
   final String? title;
@@ -806,6 +813,10 @@ class ContentForm {
   /// Its other buttons: a test, a count, back to the start.
   final List<ContentAction> tools;
   final List<ContentPick> picks;
+
+  /// Where what it changes stood when it was opened; sent back with it, so
+  /// a change somebody else saved since isn't written over.
+  final String? mark;
 }
 
 /// What a form sends: the pictures kept (in order) and the new uploads.
@@ -814,13 +825,18 @@ class ContentInput {
     this.values = const {},
     this.rows = const {},
     this.pictures = const {},
+    this.mark,
   });
 
   final Map<String, String> values;
   final Map<String, List<Map<String, String>>> rows;
+
+  /// 327 [ContentForm.mark], as it came.
+  final String? mark;
   final Map<String, ({List<String> kept, List<String> added})> pictures;
 
   Json toJson() => {
+    'mark': ?mark,
     'values': values,
     'rows': rows,
     'pictures': {
