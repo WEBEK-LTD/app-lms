@@ -8,7 +8,7 @@ import { E2E } from "../../playwright.config";
  * nothing of ours fails. (What a file marked for the browser gives the
  * server differs there from the unit tests.)
  */
-const extraHTTPHeaders = { "x-forwarded-for": "203.0.113.226" };
+const extraHTTPHeaders = { "x-forwarded-for": "192.0.2.226" };
 test.use({ extraHTTPHeaders });
 
 const api = `${E2E.baseURL}/api/owner/v1`;
@@ -86,18 +86,23 @@ test("every page of the admin and of an app of each kind opens", async ({ page, 
   apps.push(...(await idsHere()));
   expect(new Set(apps).size).toBeGreaterThan(15);
 
-  const signedIn = await request.post(`${api}/auth/sign-in`, { data: { email: E2E.demosAdminEmail, password: E2E.adminPassword, staff: true, device: { name: "Pixel 8", platform: "android", app_version: "1.0.11" } } });
-  expect(signedIn.status()).toBe(200);
-  const headers = { authorization: `Bearer ${(await signedIn.json()).staff.access_token}`, "accept-language": "en" };
+  // The token lives 10 minutes. Signing in again only when it is nearly over: 8 times in a quarter of an hour
+  // is all an email may, 30 an address, and a phone's 11th session ends its first.
+  let signedInAt = 0;
+  let headers: Record<string, string> = {};
+  const phone = async () => {
+    if (Date.now() - signedInAt < 8 * 60_000) return headers;
+    const signedIn = await request.post(`${api}/auth/sign-in`, { data: { email: E2E.demosAdminEmail, password: E2E.adminPassword, staff: true, device: { name: "Pixel 8", platform: "android", app_version: "1.0.11" } } });
+    expect(signedIn.status(), await signedIn.text()).toBe(200);
+    signedInAt = Date.now();
+    return (headers = { authorization: `Bearer ${(await signedIn.json()).staff.access_token}`, "accept-language": "en" });
+  };
   const wrong: string[] = [];
-  const admin = await walk(request, `${api}/staff`, headers);
+  const admin = await walk(request, `${api}/staff`, await phone());
   console.log(`[326] the admin: ${admin.opened} pages`);
   wrong.push(...admin.wrong.map((w) => `admin ${w}`));
   for (const app of new Set(apps)) {
-    // The token lives 10 minutes.
-    const again = await request.post(`${api}/auth/sign-in`, { data: { email: E2E.demosAdminEmail, password: E2E.adminPassword, staff: true, device: { name: "Pixel 8", platform: "android", app_version: "1.0.11" } } });
-    const fresh = again.ok() ? { ...headers, authorization: `Bearer ${(await again.json()).staff.access_token}` } : headers;
-    const r = await walk(request, `${api}/staff/apps/${app}`, fresh);
+    const r = await walk(request, `${api}/staff/apps/${app}`, await phone());
     console.log(`[326] ${app}: ${r.opened} pages`);
     wrong.push(...r.wrong.map((w) => `${app} ${w}`));
   }

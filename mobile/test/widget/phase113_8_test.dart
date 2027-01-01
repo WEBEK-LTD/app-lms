@@ -176,6 +176,10 @@ void main() {
       expect(find.text('Science fair'), findsOneWidget);
       expect(find.text('Mid-term break'), findsOneWidget);
       expect(find.text('No school'), findsOneWidget);
+      // A month of six weeks (January 2027) leaves the last of them below the
+      // edge of the screen.
+      await tester.drag(find.text('Science fair'), const Offset(0, -200));
+      await TestApp.settle(tester);
       expect(find.text('Mathematics'), findsOneWidget);
       await tapKey(tester, 'calendar-next');
       expect(find.byKey(const ValueKey('calendar-day-empty')), findsOneWidget);

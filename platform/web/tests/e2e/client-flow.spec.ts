@@ -99,7 +99,7 @@ test("the client completes the setup wizard and the first build is queued", asyn
   await page.getByRole("button", { name: "Continue" }).click();
 
   // Website
-  await expect(page.getByRole("heading", { name: "Website" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Website", exact: true })).toBeVisible();
   await expect(page.getByLabel("Your WordPress website")).toHaveValue(client.site);
   await expect(page.getByText("Not connected yet.")).toBeVisible();
   await page.getByRole("button", { name: "Save & continue" }).click();
@@ -323,7 +323,7 @@ test("the plugin activates and checks the license through the API", async ({ req
   await page.goto("/dashboard/app-type");
   await page.getByText("Store", { exact: true }).click();
   await page.getByRole("button", { name: "Continue" }).click();
-  await expect(page.getByRole("heading", { name: "Website" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Website", exact: true })).toBeVisible();
   await expect(website).toContainText("Your website runs: Tutor LMS");
   const warning = website.getByRole("alert");
   await expect(warning).toContainText("Your website has no shop plugin the app can read. Install WooCommerce, or change the app type.");
@@ -335,7 +335,7 @@ test("the plugin activates and checks the license through the API", async ({ req
   await expect(page).toHaveURL(/\/dashboard\/app-type$/);
   await page.getByText("Academy", { exact: true }).click();
   await page.getByRole("button", { name: "Continue" }).click();
-  await expect(page.getByRole("heading", { name: "Website" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Website", exact: true })).toBeVisible();
   await expect(website).toContainText("Your website runs: Tutor LMS");
   await expect(website.getByRole("alert")).toHaveCount(0);
 

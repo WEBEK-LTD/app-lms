@@ -89,7 +89,7 @@ test("our team moves a Store app to the hosted API", async ({ page }) => {
   await expect(page).toHaveURL(/\/dashboard\/app-type$/);
   await page.getByText("Store", { exact: true }).click();
   await page.getByRole("button", { name: "Continue" }).click();
-  await expect(page.getByRole("heading", { name: "Website" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Website", exact: true })).toBeVisible();
 
   await openClientAsAdmin(page, "Manage");
   await page.getByRole("complementary").getByRole("button", { name: "Use the hosted API" }).click();

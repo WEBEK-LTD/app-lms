@@ -168,7 +168,7 @@ test("through the reverse proxy: link a Yallapp account, and the profile shows i
   await page.goto((await page.locator('[data-classic] a[href^="/dashboard/app-type"]').getAttribute("href"))!); // the app editor's empty start, under "Other app types"
   await expect(page).toHaveURL(/\/dashboard\/app-type$/);
   await page.getByRole("button", { name: "Continue" }).click();
-  await expect(page.getByRole("heading", { name: "Website" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Website", exact: true })).toBeVisible();
   await page.goto(`${COMMUNITY}/u/${handle}`);
   await expect(apps.locator(".cm-apps")).toContainText("App");
   await expect(apps.getByText("has no apps yet")).toHaveCount(0);

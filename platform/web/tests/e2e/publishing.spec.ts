@@ -107,7 +107,7 @@ test("the client sets up the app and asks us to publish it", async ({ request })
   await own.goto("/dashboard/app-type");
   await expect(own).toHaveURL(/\/dashboard\/app-type$/);
   await own.getByRole("button", { name: "Continue" }).click();
-  await expect(own.getByRole("heading", { name: "Website" })).toBeVisible();
+  await expect(own.getByRole("heading", { name: "Website", exact: true })).toBeVisible();
   await own.getByRole("button", { name: "Save & continue" }).click();
   await own.getByLabel("App name").fill("Franklin Lab");
   await own.getByLabel("Name under the app icon").fill("Lab");
