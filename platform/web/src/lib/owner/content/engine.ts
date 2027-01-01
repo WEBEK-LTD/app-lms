@@ -250,8 +250,9 @@ async function detailJson<C extends Base, P, W>(o: Opened<C, P, W>, id: string) 
       const to = finds(o.h)(child.to ?? { collection: child.collection, parent: id });
       if (!to) return [];
       // Its own list under this entry goes without saying.
-      const more = child.to || to.as !== "list" ? { icon: o.h.collections.find((one) => one.id === child.collection)?.icon, to } : {};
-      return [{ collection: child.collection, label: child.label, count: child.count ?? null, ...some({ detail: child.detail, ...more }) }];
+      const more = child.to || to.as !== "list" ? { to } : {};
+      const icon = o.h.collections.find((one) => one.id === child.collection)?.icon;
+      return [{ collection: child.collection, label: child.label, count: child.count ?? null, ...some({ detail: child.detail, icon, ...more }) }];
     }),
     can_edit: write && Boolean(x.save && x.form) && !x.page && found.canEdit !== false,
     can_delete: write && Boolean(x.remove) && found.canDelete !== false,

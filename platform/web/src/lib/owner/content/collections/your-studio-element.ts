@@ -1,4 +1,4 @@
-import { MAP_COLORS } from "@/components/studio/covers";
+import { MAP_COLORS } from "../../../studio/map-colors";
 import { SPEC_KEYS, SPEC_NAMES } from "../../../selling/specs";
 import { appZone } from "../../../analytics/zone";
 import { localToUtc, utcToLocal } from "../../../bookings/time";

@@ -150,7 +150,7 @@ describe("315 products from the phone", () => {
     const [group] = (await product(id)).optionGroups!;
     expect(group).toMatchObject({ id: made.body.id, name: "Size", min: 1, max: 1, options: [{ name: "Regular", priceDeltaCents: 0 }, { name: "Large", priceDeltaCents: 3_500, weightGrams: 200 }] });
     const page = await item("products", id);
-    expect(page.children).toEqual([{ collection: "product-options", label: "Options", count: 1 }]);
+    expect(page.children).toEqual([{ collection: "product-options", label: "Options", count: 1, icon: expect.any(String) }]);
     expect(textsOf(page.sections)).toEqual(expect.arrayContaining(["Large", "Mild"]));
 
     // The options' own IDs stay, so carts still match.

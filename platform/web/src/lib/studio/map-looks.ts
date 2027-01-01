@@ -113,7 +113,7 @@ export function mapPalette(style: StudioMapStyle | null | undefined, dark: boole
         ? { land: land ?? "#10172B", water: "#0C1F3A", park: "#122223", road: "#1D2742", casing: "#1D2742", major: "#2A3760", majorCasing: "#2A3760", label: "#8D96B0", ...glassNight, edge: "#0A0F1E" }
         : { land: land ?? "#EBEDF2", water: "#D3DCEA", park: "#DDE6D6", road: "#D2D7E2", casing: "#D2D7E2", major: "#B3BBCD", majorCasing: "#B3BBCD", label: "#4A5268", ...glassDay, edge: "#1C2541" };
     default:
-      // The plain map's own colours (components/studio/covers.tsx MAP_COLORS).
+      // The plain map's own colours (map-colors.ts).
       return dark
         ? { land: land ?? "#151B2B", water: "#1F3550", park: "#1B2A26", road: "#262E44", casing: "#262E44", major: "#262E44", majorCasing: "#262E44", label: "#8C93A8", ...glassNight, edge: "#151B2B" }
         : { land: land ?? "#ECE8DF", water: "#BCD7E2", park: "#D7E4CB", road: "#FFFFFF", casing: "#FFFFFF", major: "#FFFFFF", majorCasing: "#FFFFFF", label: "#6B6A60", ...glassDay, edge: "#ECE8DF" };

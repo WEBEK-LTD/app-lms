@@ -670,10 +670,9 @@ class ContentRowTile extends StatelessWidget {
                   if (row.subtitle != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
-                      child: Text(
+                      child: PartsText(
                         row.subtitle!,
                         maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 14,
                           height: 1.35,

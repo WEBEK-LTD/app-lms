@@ -81,7 +81,7 @@ export const ROUTES: Route[] = [
   route("POST", "updates/read", account.markUpdates),
   route("GET", "apps/:app_id", async (ctx, params) => {
     const { app } = sales.appScope(ctx, params.app_id);
-    return { status: 200, body: account.appSummaryJson(ctx, app, await getPlans(ctx.deps.store)) };
+    return { status: 200, body: account.appSummaryJson(ctx, app, await getPlans(ctx.deps.store), (await import("./content/has")).collectionsOf) };
   }),
   route("GET", "apps/:app_id/today", sales.today),
   route("GET", "apps/:app_id/orders", sales.listOrders),

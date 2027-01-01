@@ -82,7 +82,7 @@ export const mailTemplates: AdminCollection = {
       subtitle: ready ? joined(c, [word(c, KINDS, ready.category), templateAbout(c, ready)]) : joined(c, [langCodes(saved!.contents), saved!.createdBy, dayTime(c, saved!.updatedAt)]),
       images: ready ? [pictureOf(c, ready)] : [],
       canDelete: Boolean(saved),
-      deleteText: c.w(`Delete “${saved?.name}”?`, `هل تريد حذف «${saved?.name}»؟`, `“${saved?.name}” silinsin mi?`),
+      deleteText: saved ? c.w(`Delete “${saved.name}”?`, `هل تريد حذف «${saved.name}»؟`, `“${saved.name}” silinsin mi?`) : undefined,
       sections: [{ title: c.w("The email it makes", "الرسالة الناتجة", "Oluşturduğu e-posta"), html: previewMail(found.content, found.lang, c.link("")) }],
       actions: [button("use", c.w("Use this design", "استخدام هذا التصميم", "Bu tasarımı kullan"), { tone: "primary" })],
     };

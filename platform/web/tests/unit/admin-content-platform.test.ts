@@ -217,7 +217,7 @@ describe("326 the platform's pages", () => {
     await team.save("mailboxes", { whose: "team", preset: "cpanel", address: "info@example.com", password: "right", imap_host: "mail.example.com" });
     await team.act("account", "start", { id: "page" });
     await walk(team, ["switches", "team", "mailboxes", "account"], {
-      names: [/^(Yallapp Studio|WhatsApp|Gmail|Yandex|Zoho Mail|Shopify|IdeaSoft|ikas|Teachable|Thinkific|SimplyBook\.me|Ticimax|Wix|Salla|Zid|Yalla (LMS|Exams|Seasons|Editor|Store))$/, /^UTC/],
+      names: [/^(Yallapp Studio|WhatsApp|Gmail|Yandex|Zoho Mail|Shopify|IdeaSoft|ikas|Teachable|Thinkific|SimplyBook\.me|Ticimax|Wix|Salla|Zid|Yalla (LMS|Exams|Seasons|Editor|Store|Agency|Photo|Home|Boards|Fashion|Flora|Menswear))$/, /^UTC/],
     });
   });
 });

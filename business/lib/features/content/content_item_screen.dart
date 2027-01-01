@@ -314,7 +314,7 @@ class _Body extends StatelessWidget {
                     if (item.subtitle != null)
                       Padding(
                         padding: const EdgeInsets.only(top: 4),
-                        child: Text(
+                        child: PartsText(
                           item.subtitle!,
                           style: TextStyle(
                             fontSize: 16,
@@ -364,7 +364,7 @@ class _Body extends StatelessWidget {
                             title: Text(child.label),
                             subtitle: child.detail == null
                                 ? null
-                                : Text(child.detail!),
+                                : PartsText(child.detail!),
                             trailing: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [

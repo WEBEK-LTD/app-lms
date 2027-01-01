@@ -189,7 +189,7 @@ describe("315 the academy's courses from the phone", () => {
     expect((await phone.save("course-sections", { title: "" }, { parent: c })).body.errors.title).toBe("Enter a title of up to 120 characters.");
     await phone.call("POST", `${at}/course-sections/items/${b}/move`, { body: { step: "up", parent: c } });
     expect((await course(c)).topics.map((t) => t.title)).toEqual(["Two", "First"]);
-    expect((await get(`course-sections/items/${a}`, { parent: c })).children).toEqual([{ collection: "section-items", label: "What is in the section", count: 0 }]);
+    expect((await get(`course-sections/items/${a}`, { parent: c })).children).toEqual([{ collection: "section-items", label: "What is in the section", count: 0, icon: expect.any(String) }]);
     expect((await remove(`course-sections/items/${b}`, c)).status).toBe(204);
     expect((await course(c)).topics.map((t) => t.title)).toEqual(["First"]);
 

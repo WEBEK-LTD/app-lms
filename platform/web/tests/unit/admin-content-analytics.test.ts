@@ -146,7 +146,8 @@ describe("326 the business's analytics on the phone", () => {
     expect(sales.picks.find((p) => p.name === "cur")).toMatchObject({ value: "USD", options: [{ value: "USD" }, { value: "EGP" }] });
     expect(cellsOf(part(sales, "New, renewed or changed"))[0]).toEqual(["Plan renewed on its own", "$30", "100%", "1", "$30"]);
     expect(part(sales, "Biggest clients").table!.rows[0]).toMatchObject({ cells: ["Nile Shop", "$30", "100%", "1", "$60"], to: { collection: "clients", item: business.nile.id } });
-    expect(textsOf(sales).join(" ")).not.toMatch(/777|NaN|undefined/);
+    // Random IDs can have any digits in them.
+    expect(textsOf(sales).join(" ").replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, "")).not.toMatch(/777|NaN|undefined/);
     const pounds = await page("analytics-sales", { cur: "EGP" });
     expect(pounds.picks.find((p) => p.name === "cur")!.value).toBe("EGP");
     expect(part(pounds, "By how it was paid").table!.rows[0]!.cells[0]).toBe("Bank transfer");

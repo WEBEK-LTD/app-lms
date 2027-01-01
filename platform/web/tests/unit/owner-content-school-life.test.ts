@@ -49,7 +49,7 @@ describe("315 a school's days from the phone", () => {
     expect(sheet.text).not.toContain("Mona Adel");
     // Another day's board.
     const day = await item("checkin-dates", "2026-10-11");
-    expect(day.children).toEqual([{ collection: "checkin", label: "Everyone on this day", count: 3 }]);
+    expect(day.children).toEqual([{ collection: "checkin", label: "Everyone on this day", count: 3, icon: expect.any(String) }]);
     expect(ids(await list("checkin", { parent: "2026-10-11" }))).toContain(`${omar}_2026-10-11`);
     expect((await phone.call("GET", `${at}/checkin/items/${omar}_2026-10-13`)).status).toBe(404);
   });

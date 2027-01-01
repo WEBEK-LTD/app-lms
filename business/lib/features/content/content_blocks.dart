@@ -604,7 +604,7 @@ class _FactLineState extends ConsumerState<FactLine> {
                           textDirection: TextDirection.ltr,
                           style: style,
                         )
-                      : OwnText(fact.shown ?? value, style: style),
+                      : PartsText(fact.shown ?? value, style: style),
                 ],
               ),
             ),
@@ -662,12 +662,12 @@ class _LineView extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  OwnText(
+                  PartsText(
                     line.title,
                     style: const TextStyle(fontSize: 15, height: 1.4),
                   ),
                   if (line.detail != null)
-                    OwnText(
+                    PartsText(
                       line.detail!,
                       style: TextStyle(
                         fontSize: 13,

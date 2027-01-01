@@ -3,6 +3,7 @@ import type { StudioNode } from "@/lib/pages/types";
 import { scrimCss, toneStyle } from "@/lib/studio/scrim";
 // 129.21–129.24 The map's premium looks (a living map, a horizon, two inks, a lens; pins, words and a route).
 import { MapLooks, hasMapLooks } from "./map-looks";
+import { MAP_COLORS } from "@/lib/studio/map-colors";
 
 /**
  * 128 The cover layouts as the app draws them (mobile/lib/modules/shared/
@@ -18,12 +19,6 @@ function alpha(hex: string, opacity: number): string {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${Math.max(0, Math.min(1, opacity))})`;
 }
-
-/** The drawn map's colours by day and by night (the land is the element's background when it has one). */
-export const MAP_COLORS = {
-  light: { land: "#ECE8DF", water: "#BCD7E2", road: "#FFFFFF", park: "#D7E4CB" },
-  dark: { land: "#151B2B", water: "#1F3550", road: "#262E44", park: "#1B2A26" },
-} as const;
 
 /** The default markers' colour and tile: taxi gold on navy. */
 export const MAP_MARKER = { accent: "#F5B700", chip: "#1C2541" } as const;

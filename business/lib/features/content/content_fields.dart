@@ -240,7 +240,8 @@ class _TypedState extends State<_Typed> {
         secret ||
         f.kind == FieldKind.url ||
         f.kind == FieldKind.phone ||
-        f.kind == FieldKind.email;
+        f.kind == FieldKind.email ||
+        f.kind == FieldKind.colour;
     final max = f.max;
     final counted = long && max != null && max <= 5000;
     return TextField(
