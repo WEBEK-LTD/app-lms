@@ -38,6 +38,7 @@ import { planIncludedProducts } from "../yalla/rules";
 import { platformSetting } from "../settings/platform";
 import { isLifetimeEnd } from "../billing/periods";
 import { COMES_WITH, comesWith, holdingOf, isYallaProduct, YALLA_PRODUCTS, type YallaCode, type YallaEntitlement, type YallaProduct } from "../yalla/types";
+import { templateOf, type YallaTemplate } from "../yalla/templates";
 
 /**
  * The license and update API from docs/api/platform.yaml, independent of HTTP
@@ -270,7 +271,7 @@ export function parseSiteInfo(body: unknown): { ok: true; value: SiteInfo } | { 
   const input = body as Record<string, unknown>;
   const { site_url: siteUrlRaw, plugin_version: pluginVersion } = input;
   // 237 Yalla LMS (238 and the Yalla theme) send their product and a YLMS- code: an app's license key by another name, or 238 an account's own code.
-  if (input.product !== undefined && !isYallaProduct(input.product)) return { ok: false, result: bad("product must be yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store or left out.") };
+  if (input.product !== undefined && !isYallaProduct(input.product)) return { ok: false, result: bad("product must be one of ours (yalla_lms, yalla_theme, …) or left out.") };
   const product = isYallaProduct(input.product) ? input.product : undefined;
   const sent = input.license_key;
   if (typeof sent !== "string" || !sent.trim()) return { ok: false, result: bad("license_key is required.") };
@@ -635,6 +636,8 @@ export function parseUpdateQuery(params: URLSearchParams): { ok: true; value: Up
 /** The newest published release, by version number. */
 /** 238 A release zip's file name: yallapp-…, yalla-lms-… or yalla-… (the theme, as WordPress names its folder). */
 export function releaseFileBase(product: PluginProduct | null | undefined): string {
+  const template = templateOf(product);
+  if (template) return template.slug;
   return product === "yalla_lms" ? "yalla-lms" : product === "yalla_theme" ? "yalla" : product === "yalla_exams" ? "yalla-exams" : product === "yalla_seasons" ? "yalla-seasons" : product === "yalla_editor" ? "yalla-editor" : product === "yalla_store" ? "yalla-store" : "yallapp";
 }
 
@@ -874,6 +877,8 @@ export async function yallaClientOfCode(store: DataStore, code: string): Promise
 }
 
 function productName(product: YallaProduct): string {
+  const template = templateOf(product);
+  if (template) return template.name;
   return product === "yalla_theme" ? "Yalla theme" : product === "yalla_exams" ? "Yalla Exams" : product === "yalla_seasons" ? "Yalla Seasons" : product === "yalla_editor" ? "Yalla Editor" : product === "yalla_store" ? "Yalla Store" : "Yalla LMS";
 }
 
@@ -938,6 +943,11 @@ export function yallaEditorUpdate(store: DataStore, params: URLSearchParams, now
 /** 321 GET /plugin/yalla-store/info: the same for Yalla Store (product yalla_store). */
 export function yallaStoreUpdate(store: DataStore, params: URLSearchParams, now: Date, downloadUrl: (release: PluginRelease) => string, options: YallaAnswerOptions = {}): Promise<ApiResult<PluginReleaseBody>> {
   return yallaLmsUpdate(store, params, now, downloadUrl, { ...options, product: "yalla_store" });
+}
+
+/** 321 GET /theme/{slug}/info: the same for each of the templates (lib/yalla/templates.ts), whose folder's name is the address. */
+export function yallaTemplateUpdate(store: DataStore, product: YallaTemplate, params: URLSearchParams, now: Date, downloadUrl: (release: PluginRelease) => string, options: YallaAnswerOptions = {}): Promise<ApiResult<PluginReleaseBody>> {
+  return yallaLmsUpdate(store, params, now, downloadUrl, { ...options, product });
 }
 
 /**

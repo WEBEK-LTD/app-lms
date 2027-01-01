@@ -110,7 +110,7 @@ export default async function YallaAdminPage({ searchParams }: PageProps<"/admin
             </h2>
             <p className="m-0 text-[13px] text-muted">
               Clients see the dollars and are charged them by card (Stripe) or PayPal. The pounds are what Kashier or Fawaterk charge: the ones set here, else the dollars at the team&apos;s rate, as for add-ons. A month adds a month from the end; once is for good, with no renewal or reminder. Yalla Exams is sold once it has a published release
-              {catalog.latest.yalla_exams ? ` (now ${catalog.latest.yalla_exams.version})` : " (none yet)"}. Yalla Seasons comes with each of the others, and Yalla Editor with the theme: give one a price to sell it on its own too (once it has a release), or leave it empty. Yalla Store is sold once it has a price and a release.
+              {catalog.latest.yalla_exams ? ` (now ${catalog.latest.yalla_exams.version})` : " (none yet)"}. Yalla Seasons comes with each of the others, and Yalla Editor with the theme: each is sold on its own too. Those two, Yalla Store and the templates are sold once they have a release; leave a price empty to stop selling one.
             </p>
           </div>
           <YallaPricesForm

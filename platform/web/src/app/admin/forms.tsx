@@ -9,6 +9,7 @@ import { RELEASE_MAX_BYTES } from "@/lib/releases/limits";
 import { Icon } from "@/components/icon";
 import { btn } from "@/components/ui";
 import { plansOfFamily, type Plan, type PlanFamily } from "@/lib/plans";
+import { YALLA_TEMPLATES } from "@/lib/yalla/templates";
 
 /** Activates or extends one app's plan (each app of an account has its own). */
 export function ActivateForm({
@@ -301,6 +302,11 @@ export function ReleaseForm() {
           <option value="yalla_seasons">Yalla Seasons</option>
           <option value="yalla_editor">Yalla Editor</option>
           <option value="yalla_store">Yalla Store</option>
+          {YALLA_TEMPLATES.map((t) => (
+            <option key={t.product} value={t.product}>
+              {t.name}
+            </option>
+          ))}
         </DefaultSelect>
       </div>
       <div className="flex flex-col gap-1.5">

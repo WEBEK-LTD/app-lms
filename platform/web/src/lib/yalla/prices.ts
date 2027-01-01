@@ -2,7 +2,8 @@ import { chargeCurrencyFor, offerFor, type DisplayCurrency, type Offer, type Yal
 import type { PaymentProviderId } from "../data/types";
 import type { PeriodMonths } from "../billing/periods";
 import type { YallaBilling, YallaItem, YallaItemPrice, YallaProduct, YallaProductsSetting } from "./types";
-import { DEFAULT_BUNDLE, isYallaBilling, isYallaProduct, YALLA_ITEMS, YALLA_PRODUCTS } from "./types";
+import { perTemplate } from "./templates";
+import { COMES_WITH, DEFAULT_BUNDLE, isYallaBilling, isYallaProduct, YALLA_ITEMS, YALLA_PRODUCTS } from "./types";
 
 /**
  * 238 Yalla LMS & theme prices: a year each, set by the team in dollars
@@ -16,11 +17,11 @@ export const DEFAULT_YALLA_PRICES: Record<YallaItem, YallaItemPrice> = {
   yalla_theme: { usdCents: 30000, egpCents: null },
   // 251 Yalla Exams, seeded as the other products; the team sets its price.
   yalla_exams: { usdCents: 30000, egpCents: null },
-  // 321 These come with others (COMES_WITH); no price (0) until the team sets one, and then they are sold on their own too.
-  yalla_seasons: { usdCents: 0, egpCents: null },
-  yalla_editor: { usdCents: 0, egpCents: null },
-  // 321 Yalla Store has no price until the team sets one, and isn't sold before.
-  yalla_store: { usdCents: 0, egpCents: null },
+  // 326 These come with others (COMES_WITH), and are sold on their own too. A price the team leaves empty stops that.
+  yalla_seasons: { usdCents: 1900, egpCents: null },
+  yalla_editor: { usdCents: 5900, egpCents: null },
+  yalla_store: { usdCents: 14900, egpCents: null },
+  ...perTemplate((t) => ({ usdCents: t.usdCents, egpCents: null })),
   bundle: { usdCents: 40000, egpCents: null },
 };
 
@@ -70,13 +71,14 @@ function cleanCents(value: unknown, max: number): number | null {
   return typeof value === "number" && Number.isInteger(value) && value > 0 && value <= max ? value : null;
 }
 
-/** The team's prices, each item falling back to its default when unset or not a valid price. */
+/** The team's prices, each item falling back to its default when unset or not a valid price; 0 is "not sold", for one that may be left empty. */
 export function yallaPricesOf(setting: YallaProductsSetting | null | undefined): Record<YallaItem, YallaItemPrice> {
   const out = { ...DEFAULT_YALLA_PRICES };
   for (const item of YALLA_ITEMS) {
     const saved = setting?.prices?.[item];
     const usd = cleanCents(saved?.usdCents, MAX_USD_CENTS);
     if (usd !== null) out[item] = { usdCents: usd, egpCents: cleanCents(saved?.egpCents, MAX_USD_CENTS * 1000) };
+    else if (saved?.usdCents === 0 && item !== "bundle" && COMES_WITH[item]) out[item] = { usdCents: 0, egpCents: null };
   }
   return out;
 }

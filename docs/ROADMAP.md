@@ -6601,7 +6601,8 @@ mixed up and a person sees what there is, downloads it and installs it.
 | [x] | 321.5 Yalla Seasons (`yalla_seasons`), the occasions' decorations: it comes with any other product of ours the account has (its licence, its updates at `/plugin/yalla-seasons/info`, its download and its card), for as long as that one runs and on the same sites; sold on its own too once it has a release and the team gives it a price in Admin › Yalla LMS & theme (empty until then) | `phase321-plugins-themes.test.ts`, `phase251-licences.test.ts` |
 | [x] | 321.6 Yalla Editor (`yalla_editor`), the theme's page builder as a plugin for any theme: it comes with the Yalla theme (which has it inside), the same way as 321.5 (`COMES_WITH` in `lib/yalla/types.ts` says what comes with what), and is sold on its own once it has a release and a price of the team's | `phase321-plugins-themes.test.ts` |
 | [x] | 321.7 Yalla Store (`yalla_store`), a whole shop for any theme, on its own tables: its licence, its updates at `/plugin/yalla-store/info`, its download and its card. Sold once it has a release and the team gives it a price in Admin › Yalla LMS & theme (empty until then); Yalla Seasons comes with it too | `phase321-plugins-themes.test.ts` |
-| [ ] | 321.8 More products: the themes | — |
+| [x] | 321.8 Six templates, each a theme for one kind of business with its plugin inside its zip: Yalla Agency, Yalla Photo, Yalla Home, Yalla Boards, Yalla Fashion and Yalla Flora (`lib/yalla/templates.ts`, one row for a new one): one licence each, updates at `/theme/{slug}/info`, a card with its picture. Sold once each has a release and a price of the team's, as 321.7; Yalla Seasons comes with them too | `phase321-plugins-themes.test.ts`, e2e `phase321-plugins-themes.spec.ts` |
+| [x] | 321.9 Yalla Menswear (`yalla_menswear`), a seventh template: a menswear shop on Yalla Store, which is inside it with Yalla Editor and comes with it (`COMES_WITH`) | `phase321-plugins-themes.test.ts` |
 
 ## Phase 320: a free trial on an account's first plan payment
 
@@ -6679,6 +6680,22 @@ opened our prices in pounds: 291.2 guessed the first currency from the browser's
 | | Step | Checks |
 |---|---|---|
 | [x] | 325.1 Every page with our prices, the dashboard's plan page included, opens in dollars wherever the visitor is. Another currency is still one choice away and is remembered; choices made before today start again on dollars once. Stripe's page stays as it was: the client can pay in their own currency there | `phase291-visitor-currency.test.ts`, `yallapp-prices.spec.ts` |
-| [ ] | 325.2 On the live site: the prices from a phone set to Egypt | on the live site |
+| [x] | 325.2 On the live site: the prices from a phone set to Egypt open in dollars, in three languages (31 December, 19:57 UTC) | on the live site |
 
 Left as it is: an agency's balance and its top-up are in pounds (92.5), a decision for the owner.
+
+## Phase 326: nine new products, priced and published by us
+
+The owner, 31 December: put the new plugins and templates on the site
+ourselves, at prices we choose from the market's. Theirs, looked up that day:
+shop plugins $199 a year for one site, page builders $59 to $60, flower and
+shop themes $69 to $79 once, a client portal $199 a year, snow plugins $7 to
+$20.
+
+| Done | Item | Checked by |
+|---|---|---|
+| [x] | 326.1 Prices a year for one site, until the team sets others in Admin › Yalla LMS & theme: Yalla Seasons $19, Yalla Editor $59, Yalla Store $149, Yalla Agency $149, Yalla Photo $79, Yalla Home $129, Yalla Boards $99, Yalla Fashion $149, Yalla Flora $79, Yalla Menswear $199 (Yalla Store and Yalla Editor are inside it). One is on sale once it has a release; an empty price takes it off sale | `phase321-plugins-themes.test.ts` |
+| [x] | 326.2 The platform takes releases from the private repository's workflow too, each repository for its own products only | `phase324-release-workflow.test.ts` |
+| [ ] | 326.3 The ten published on the live site, and their updates answered there | on the live site |
+| [x] | 326.4 The six templates' cards are screens of the sold copies with their own free pictures and drawings: they showed grey circles | looked at |
+| [x] | 326.5 Yalla Menswear goes out with them (the owner, 1 January: "معاهم وخلي الجلسة yallapp الاساسية تحط السعر"): $199 a year, as Yalla Store ($149) and Yalla Editor ($59) come with it | `phase321-plugins-themes.test.ts` |

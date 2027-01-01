@@ -51,17 +51,20 @@ async function authorize(request: Request): Promise<{ store: DataStore; run: Rel
   return { store, run };
 }
 
-/** The release's fields, checked as the admin's form checks them. */
-async function readFields(request: Request) {
+/** The release's fields, checked as the admin's form checks them, and that its product is one this run may send. */
+async function readFields(request: Request, run: ReleaseRun) {
   const body = bodySchema.safeParse(await readJson(request, 64_000));
   const fields = body.success ? releaseSchema.safeParse(body.data) : null;
+  if (body.success && fields?.success && !run.products.includes(fields.data.product)) {
+    return { response: errorResponse(403, "forbidden", `This workflow doesn't send ${fields.data.product}: its code is in another repository.`) };
+  }
   if (body.success && fields?.success) return { fields: fields.data, size: body.data.size ?? 0, sha256: body.data.sha256 ?? "" };
   const issue = (body.success ? fields!.error : body.error)!.issues[0];
   return { response: errorResponse(400, "invalid_request", issue ? `${issue.path.join(".") || "body"}: ${issue.message}` : "Invalid release.") };
 }
 
 async function open(request: Request, store: DataStore, run: ReleaseRun): Promise<Response> {
-  const read = await readFields(request);
+  const read = await readFields(request, run);
   if ("response" in read) return read.response!;
   const { fields, size, sha256 } = read;
   const there = await store.getReleaseByVersion(fields.version, fields.product);
@@ -84,7 +87,7 @@ async function open(request: Request, store: DataStore, run: ReleaseRun): Promis
 }
 
 async function finish(request: Request, store: DataStore, run: ReleaseRun, id: string): Promise<Response> {
-  const read = await readFields(request);
+  const read = await readFields(request, run);
   if ("response" in read) return read.response!;
   const { fields } = read;
   const blobs = getBlobStore();
