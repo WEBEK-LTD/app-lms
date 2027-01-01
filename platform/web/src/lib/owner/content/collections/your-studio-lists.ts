@@ -97,7 +97,7 @@ function newEntry(kind: string, w: Words): StudioEntry {
   }
 }
 
-function entryControls(k: Kit, kind: string, node: Node, entry: StudioEntry): (Control<StudioEntry> | false)[] {
+function entryControls(k: Kit, kind: string, node: Node): (Control<StudioEntry> | false)[] {
   const spec = ENTRIES[kind]!;
   const { c } = k;
   const { t } = c;
@@ -146,7 +146,7 @@ const numbered = (k: Kit, name: string, index: number) => name.trim() || k.c.t("
 const entryList = (kind: (node: Node) => string, over: Partial<List<StudioEntry>> & Pick<List<StudioEntry>, "has" | "get" | "set" | "label">) =>
   list<StudioEntry>({
     make: (k, node) => newEntry(kind(node), words(k)),
-    controls: (k, node, entry) => entryControls(k, kind(node), node, entry),
+    controls: (k, node) => entryControls(k, kind(node), node),
     title: (k, e, i) => numbered(k, inLang(k, e, "title") || inLang(k, e, "text"), i),
     subtitle: (k, e, node) => (kind(node) === "stats" ? [e.prefix, e.value, e.suffix].filter((x) => x !== null && x !== undefined).join("") : inLang(k, e, "text") || inLang(k, e, "subtitle")) || null,
     image: (e) => e.image_url,

@@ -90,8 +90,10 @@ export async function teamWith(role: AdminRole = "owner", now = new Date()): Pro
   const call: Team["call"] = async (method, path, { body, query = {} } = {}) => {
     const token = createStaffAccess(id, SECRET, now);
     const result = await handleOwner(deps(), { method, path: `staff/${path}`.split("/").map(decodeURIComponent), query: new URLSearchParams(query), body: body === undefined ? undefined : JSON.parse(JSON.stringify(body)), token: token.token, acceptLanguage: lang });
-    const parts = path.split("/").map((p, i, all) => (all[0] !== "content" ? p : i === 1 ? "{collection}" : i === 3 ? (all[2] === "items" ? "{item}" : all[2] === "actions" ? "{action}" : "{file}") : i === 5 ? (all[4] === "actions" ? "{action}" : "{file}") : p));
-    if (parts[0]!.startsWith("content") && !result.file) expectOwnerContract(method, `/staff/${parts.join("/")}`, result);
+    // A client's app has the same paths under its own address.
+    const inApp = /^apps\/[^/]+\/(content.*)$/.exec(path)?.[1];
+    const parts = (inApp ?? path).split("/").map((p, i, all) => (all[0] !== "content" ? p : i === 1 ? "{collection}" : i === 3 ? (all[2] === "items" ? "{item}" : all[2] === "actions" ? "{action}" : "{file}") : i === 5 ? (all[4] === "actions" ? "{action}" : "{file}") : p));
+    if (parts[0]!.startsWith("content") && !result.file) expectOwnerContract(method, `/staff/${inApp ? "apps/{app_id}/" : ""}${parts.join("/")}`, result);
     dumpPage("team", lang, method, path, query, result);
     return { status: result.status, body: result.body as any, file: result.file };
   };

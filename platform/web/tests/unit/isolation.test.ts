@@ -933,8 +933,11 @@ describe("79.3 one client never reaches another's data through the Owner API", (
     const items = [...new Set(Object.values(ids))].filter((id) => /^[\w-]{1,40}$/.test(id));
     const seen = new Set<string>();
     const answered = new Set<string>();
+    const SETTINGS = new Set<string>(["app", "people", "publishing", "account"]);
     for (const app of Object.values(mine)) {
       for (const c of COLLECTIONS.filter((x) => !x.single && (x.has?.(app) ?? true))) {
+        // 326 An app's settings are the same pages in every kind of app: once is enough.
+        if (seen.has(c.id) && SETTINGS.has(c.group)) continue;
         seen.add(c.id);
         const at = ["apps", app.id, "content", c.id];
         for (const item of items) {

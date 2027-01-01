@@ -91,6 +91,7 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen>
   }
 
   String get _icon =>
+      _first?.icon ??
       ref
           .read(contentKindsOf(ContentScope.of(context)))
           .value
@@ -473,7 +474,7 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen>
           return ContentRowTile(
             key: ValueKey('row-${row.id}'),
             row: row,
-            icon: _icon,
+            icon: row.icon ?? _icon,
             selected:
                 (wide && row.id == _open) ||
                 (_chosen?.contains(row.id) ?? false),

@@ -100,7 +100,7 @@ const rowJson = (toJson: Finds) => (r: Row) => ({
   status: r.status ?? null,
   meta: (r.meta ?? []).filter((m): m is string => Boolean(m)),
   waiting: Boolean(r.waiting),
-  ...some({ to: toJson(r.to) }),
+  ...some({ to: toJson(r.to), icon: r.icon }),
 });
 
 const kept = <T>(list: (T | null | undefined | false)[] | undefined): T[] => (list ?? []).filter((x): x is T => Boolean(x));
@@ -186,6 +186,7 @@ export async function listItems<C extends Base, P, W>(h: Host<C, P, W>, params: 
     page,
     per_page: PER_PAGE,
     label: x.label(c),
+    icon: x.icon,
     add_label: write && x.save && x.addLabel ? x.addLabel(c) : null,
     empty: x.empty?.(c) ?? null,
     ...some({

@@ -139,7 +139,10 @@ void main() {
     void walk(Object? x) {
       if (x is Map) {
         if (x['icon'] case final String icon) names.add(icon);
-        x.values.forEach(walk);
+        // What a form holds are an app's own choices, not pictures of the page.
+        for (final MapEntry(:key, :value) in x.entries) {
+          if (key != 'values' && key != 'rows') walk(value);
+        }
       } else if (x is List) {
         x.forEach(walk);
       }

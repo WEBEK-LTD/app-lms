@@ -4,7 +4,7 @@ import { appUrl } from "../../../env";
 import { parseMediaLink } from "../../../media/files";
 import { newBlockId } from "../../../pages/defaults";
 import { blockTexts } from "../../../pages/designs/texts";
-import { BLOCK_GROUPS, BLOCK_HINTS, BLOCK_LABELS, SOCIAL_LABELS } from "../../../pages/labels";
+import { BLOCK_GROUPS, BLOCK_HINTS, BLOCK_ICONS, BLOCK_LABELS, SOCIAL_LABELS } from "../../../pages/labels";
 import { designSamples } from "../../../pages/layout";
 import { duplicatePage, moveById, newBlock, pageLinks, renamePageLinks, samplePictures, uniqueSlug } from "../../../pages/model";
 import { appVersionsInUse, devicesWithout } from "../../../pages/reach";
@@ -268,6 +268,7 @@ const blocks: Collection = {
         id: b.id,
         title: nameOf(c, b),
         image: pictureOf(b),
+        icon: BLOCK_ICONS[b.type],
         status: problem ? { label: c.t("pages.needsFix"), tone: "warn" } : samples[`${page.slug}/${b.id}`] === blockTexts(b) ? { label: c.t("pages.sample"), tone: "neutral" } : null,
         meta: [b.visibility === "signed_in" ? c.t("pages.signedIn") : b.visibility === "signed_out" ? c.t("pages.signedOut") : null, b.show ? c.t("phoneLook.sometimes") : null, behind > 0 && c.t("pages.behind", { count: behind })],
       };
@@ -447,7 +448,7 @@ function bar(kind: "tabs" | "menu"): Collection {
       const d = await designOf(c);
       return listOf(d.draft).map((entry) => {
         const opens = tapWords(c, d, entry.target);
-        return { id: entry.id, title: entry.label, subtitle: opens?.text, image: entry.icon_url ?? null, status: opens?.problem ? { label: c.t("pages.needsFix"), tone: "warn" } : null };
+        return { id: entry.id, title: entry.label, subtitle: opens?.text, image: entry.icon_url ?? null, icon: entry.icon, status: opens?.problem ? { label: c.t("pages.needsFix"), tone: "warn" } : null };
       });
     },
     detail: async (c, id) => {

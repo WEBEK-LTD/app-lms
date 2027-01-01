@@ -182,6 +182,7 @@ class ContentRow {
     this.status,
     this.meta = const [],
     this.waiting = false,
+    this.icon,
     this.to,
   });
 
@@ -193,6 +194,7 @@ class ContentRow {
     status: ContentStatus.of(json, 'status'),
     meta: strings(json, 'meta'),
     waiting: boolean(json, 'waiting'),
+    icon: optStr(json, 'icon'),
     to: ContentTo.of(json, 'to'),
   );
 
@@ -200,6 +202,9 @@ class ContentRow {
   final String title;
   final String? subtitle;
   final String? imageUrl;
+
+  /// 326 Its own icon where it has no picture.
+  final String? icon;
   final ContentStatus? status;
   final List<String> meta;
 
@@ -232,6 +237,7 @@ class ContentPage {
     this.total = 0,
     this.totalPages = 1,
     this.label = '',
+    this.icon,
     this.addLabel,
     this.empty,
     this.filters = const [],
@@ -249,6 +255,7 @@ class ContentPage {
     total: integer(json, 'total'),
     totalPages: integer(json, 'total_pages', 1),
     label: str(json, 'label'),
+    icon: optStr(json, 'icon'),
     addLabel: optStr(json, 'add_label'),
     empty: optStr(json, 'empty'),
     filters: listOf(json, 'filters', ContentFilter.fromJson),
@@ -267,6 +274,9 @@ class ContentPage {
   final String label;
 
   /// "Add a car"; null when one can't be added here.
+
+  /// 326 The collection's icon (the menu doesn't list every one).
+  final String? icon;
   final String? addLabel;
   final String? empty;
   final List<ContentFilter> filters;

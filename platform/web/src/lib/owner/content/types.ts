@@ -40,6 +40,8 @@ export interface Row {
   title: string;
   subtitle?: string | null;
   image?: string | null;
+  /** 326 Its own icon where it has no picture, instead of the collection's. */
+  icon?: string | null;
   status?: Status | null;
   /** Short facts under it: a price, a date, how many. */
   meta?: (string | null | undefined | false)[];

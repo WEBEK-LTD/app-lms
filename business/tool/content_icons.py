@@ -20,6 +20,10 @@ ALIAS = {
     "task": "task_alt", "bundle": "inventory_2", "class": "school", "play": "play_arrow",
 }
 names = set()
+# 326 The icons an app's tabs and links can have, and Studio's elements'.
+names |= set(re.findall(r'^  "([a-z0-9_]+)",$', (web / "components" / "icon-names.ts").read_text(encoding="utf-8"), re.M))
+for f in ("studio/elements.ts", "studio/premium-motion.ts", "pages/blocks.ts"):
+    names |= set(re.findall(r'icon: "([a-z0-9_]+)"', (web / "lib" / f).read_text(encoding="utf-8")))
 for f in files:
     text = f.read_text(encoding="utf-8")
     names |= set(re.findall(r'icon: (?:[^",}]*\? )?"([a-z0-9_]+)"', text))

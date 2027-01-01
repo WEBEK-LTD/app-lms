@@ -1,6 +1,7 @@
 import { applyDesignLookAction, saveSystemLookAction } from "@/app/actions/studio-screens";
 import { appLanguageName } from "../../../i18n/language-names";
 import { pageScreenOptionsFor } from "../../../pages/sources";
+import { iconLabel } from "../../../pages/icon-labels";
 import { moreLabel } from "../../../pages/tab-bar";
 import { uniqueSlug } from "../../../pages/model";
 import * as P from "../../../pages/types";
@@ -384,7 +385,7 @@ export const tabs: Collection = {
   list: async (c) => {
     const k = await kitOf(c);
     const many = k.layout.tabs.length > P.LAYOUT_LIMITS.shownTabs;
-    return k.layout.tabs.map((tab, i) => ({ id: tab.id, title: tab.translations?.[k.place.lang]?.label || tab.label, subtitle: c.t("studio.opens", { target: opensName(k, tab.target) }), image: shownUrl(c, tab.icon_url), meta: [many && i >= P.LAYOUT_LIMITS.shownTabs - 1 ? c.t("studio.tabInMore") : null, k.layout.tab_bar?.center === tab.id ? c.t("studio.tabCenter") : null] }));
+    return k.layout.tabs.map((tab, i) => ({ id: tab.id, title: tab.translations?.[k.place.lang]?.label || tab.label, subtitle: c.t("studio.opens", { target: opensName(k, tab.target) }), image: shownUrl(c, tab.icon_url), icon: tab.icon, meta: [many && i >= P.LAYOUT_LIMITS.shownTabs - 1 ? c.t("studio.tabInMore") : null, k.layout.tab_bar?.center === tab.id ? c.t("studio.tabCenter") : null] }));
   },
   detail: async (c, id) => {
     const k = await kitOf(c);
@@ -393,7 +394,7 @@ export const tabs: Collection = {
     return {
       title: tab.translations?.[k.place.lang]?.label || tab.label,
       images: [shownUrl(c, tab.icon_url)],
-      sections: [{ title: null, facts: [{ label: c.t("phoneStudio.tabOpens"), value: opensName(k, tab.target) }, { label: c.t("studio.tabIcon"), value: tab.icon }], actions: [{ id: "change", label: c.t("phoneStudio.change"), tone: "primary", ...formOf<LayoutTab>(tab, tabControls(k)) }] }],
+      sections: [{ title: null, facts: [{ label: c.t("phoneStudio.tabOpens"), value: opensName(k, tab.target) }, { label: c.t("studio.tabIcon"), value: iconLabel(tab.icon, (key) => c.t(key)) }], actions: [{ id: "change", label: c.t("phoneStudio.change"), tone: "primary", ...formOf<LayoutTab>(tab, tabControls(k)) }] }],
       canEdit: false,
       canDelete: k.layout.tabs.length > P.LAYOUT_LIMITS.minTabs,
     };

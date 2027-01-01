@@ -6,7 +6,7 @@ import { isTemplateNewsTicker } from "../../../school/news-ticker";
 import { forPaste, readCopied, readStyle, styleOf, stylePatch } from "../../../studio/clipboard";
 import { automaticSize, backToAutomatic, byHand as sizeByHand, sizedByHand } from "../../../studio/auto-size";
 import { duplicateNode, holdsChildren, insertNode, isInside, moveNode, placeOf, removeNode, updateNode, wrapNode } from "../../../studio/edit";
-import { ELEMENTS, newNode, newNodeId, offeredToShop, type ElementInfo, type ElementPreset, type NewText } from "../../../studio/elements";
+import { elementInfo, ELEMENTS, newNode, newNodeId, offeredToShop, type ElementInfo, type ElementPreset, type NewText } from "../../../studio/elements";
 import { textColourFor, wordTranslations } from "../../../studio/new-text";
 import { PREMIUM_MAPS } from "../../../studio/premium-maps";
 import { sectionsFor } from "../../../studio/sections";
@@ -63,6 +63,7 @@ const rowOf = (c: Content, node: StudioNode): Row => {
     title: name,
     subtitle: summaryOf(node) || null,
     image: shownUrl(c, pictureOf(node)),
+    icon: elementInfo(node.type).icon,
     status: node.hidden ? { label: c.t("studio.hiddenInApp"), tone: "neutral" } : null,
     meta: [name.startsWith(kind) ? null : kind, inside ? c.t("phoneStudio.insideCount", { count: inside }) : null],
     words: wordsOf(node, true),

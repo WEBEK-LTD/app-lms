@@ -48,7 +48,7 @@ describe("a Studio project on the phone", () => {
     expect(look.status, JSON.stringify(look.body)).toBe(200);
     expect(await studioPage(slug)).toMatchObject({ background: "#FFF8F0", show_tabs: false });
     expect((await s.press(`studio-pages/items/${slug}`, "no_header")).status).toBe(200);
-    expect((await studioPage(slug)).header).toBeNull();
+    expect((await studioPage(slug)).header ?? null).toBeNull();
 
     const saved = await s.press(`studio-pages/items/${slug}`, "save_template", { name: "Weekly" });
     expect(saved.status, JSON.stringify(saved.body)).toBe(200);

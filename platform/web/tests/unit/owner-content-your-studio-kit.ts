@@ -2,7 +2,8 @@ import { expect } from "vitest";
 import type { App } from "@/lib/data/types";
 import { loadLayout, saveDraft } from "@/lib/pages/layout";
 import { phoneWith, world, type Phone } from "./owner-content-kit";
-import { NOW } from "./helpers";
+import { activateClient } from "@/lib/admin/clients";
+import { KEY, NOW, days } from "./helpers";
 
 /** 326 A Studio project on the phone, for the tests of its pages (your-studio*.ts). */
 
@@ -37,6 +38,8 @@ const withParts = (parent?: string, picks?: Record<string, string>) => ({ ...(pa
 
 export async function studioWith(app: Partial<App> & Pick<App, "appType">, language: (typeof LANGS)[number] = "en"): Promise<Studio> {
   const phone = await phoneWith({ section: "studio", appName: "Gulizar", primaryColor: "#8A1538", brandingDoneAt: NOW, ...app } as Partial<App> & Pick<App, "appType">, language);
+  // A Studio plan with own templates and designs, and motion in the app.
+  await activateClient(world.store, { clientId: phone.client.id, appId: phone.app.id, plan: "studio_9", activeUntil: days(365), paymentNote: "" }, KEY, NOW);
   const at = `apps/${phone.app.id}/content`;
   const get: Studio["get"] = async (path, query = {}) => {
     const r = await phone.call("GET", `${at}/${path}`, { query });

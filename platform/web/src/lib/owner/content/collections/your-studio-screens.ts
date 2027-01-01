@@ -4,6 +4,7 @@ import { formatList } from "@/i18n/format";
 import { screenTextForms } from "../../../demo/screen-text-forms";
 import type { FormState } from "../../../forms";
 import { appLanguageName } from "../../../i18n/language-names";
+import { iconLabel } from "../../../pages/icon-labels";
 import { screenTextState, screenWordsIn } from "../../../pages/template-translations";
 import type { CheckoutLook } from "../../../studio/checkout-look";
 import * as CS from "../../../studio/course-screens";
@@ -584,7 +585,7 @@ export const menu: Collection = {
   list: async (c) => {
     const h = await hereOf(c);
     const items = itemsOf(h);
-    return items.map((e, i) => ({ id: entryId(items, i), title: entryName(h, e), subtitle: Object.values(clean(e.section))[0] ?? null, status: isRequired(e) ? { label: c.t("studio.alwaysShown"), tone: "neutral" } : e.hidden ? { label: c.t("studio.hiddenInApp"), tone: "warn" } : null, meta: [e.key === "link" ? e.url || e.page_slug : null] }));
+    return items.map((e, i) => ({ id: entryId(items, i), title: entryName(h, e), subtitle: Object.values(clean(e.section))[0] ?? null, icon: e.icon, status: isRequired(e) ? { label: c.t("studio.alwaysShown"), tone: "neutral" } : e.hidden ? { label: c.t("studio.hiddenInApp"), tone: "warn" } : null, meta: [e.key === "link" ? e.url || e.page_slug : null] }));
   },
   detail: async (c, id) => {
     const h = await hereOf(c);
@@ -593,7 +594,7 @@ export const menu: Collection = {
     return {
       title: entryName(h, e),
       status: e.hidden ? { label: c.t("studio.hiddenInApp"), tone: "warn" } : null,
-      sections: [{ title: null, text: isRequired(e) ? c.t("studio.alwaysShown") : null, facts: [textFact(c.t("phoneStudio.name"), e.label), textFact(c.t("phoneStudio.groupHeading"), e.section), e.icon ? { label: c.t("studio.itemIcon"), value: e.icon } : null, e.url ? { label: c.t("phoneStudio.opens"), value: e.url, kind: "link" } : e.page_slug ? { label: c.t("phoneStudio.opens"), value: e.page_slug, to: { collection: "studio-pages", item: e.page_slug } } : null] }],
+      sections: [{ title: null, text: isRequired(e) ? c.t("studio.alwaysShown") : null, facts: [textFact(c.t("phoneStudio.name"), e.label), textFact(c.t("phoneStudio.groupHeading"), e.section), e.icon ? { label: c.t("studio.itemIcon"), value: iconLabel(e.icon, (key) => c.t(key)) } : null, e.url ? { label: c.t("phoneStudio.opens"), value: e.url, kind: "link" } : e.page_slug ? { label: c.t("phoneStudio.opens"), value: e.page_slug, to: { collection: "studio-pages", item: e.page_slug } } : null] }],
       actions: isRequired(e) ? [] : [{ id: e.hidden ? "show" : "hide", label: c.t(e.hidden ? "studio.showItem" : "studio.hideItem") }],
       canDelete: e.key === "link",
       deleteText: c.t("studio.removeEntry"),

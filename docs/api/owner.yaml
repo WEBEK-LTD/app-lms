@@ -7148,6 +7148,322 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
 
+  /staff/apps/{app_id}/content:
+    parameters: [{ name: app_id, in: path, required: true, schema: { type: string, format: uuid } }]
+    get:
+      tags: [Yallapp team]
+      operationId: staffClientListContent
+      summary: "326 As `/apps/{app_id}/content`, on a client's app opened by the team"
+      parameters:
+        - { name: v, in: query, description: '326 2 from an app that draws pages, charts and files; without it those collections are left out.', schema: { type: integer } }
+      responses:
+        '200':
+          description: The collections, in the order to list them
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentMenu' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleNotAllowed' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/apps/{app_id}/content-pictures:
+    parameters: [{ name: app_id, in: path, required: true, schema: { type: string, format: uuid } }]
+    post:
+      tags: [Yallapp team]
+      operationId: staffClientSendContentPicture
+      summary: "326 As `/apps/{app_id}/content-pictures`, on a client's app opened by the team"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentPictureUpload' }
+      responses:
+        '201':
+          description: Its ID, for `pictures.<field>.added` when the entry is saved; kept a day
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentPictureSent' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleNotAllowed' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /staff/apps/{app_id}/content/{collection}:
+    parameters: [{ name: app_id, in: path, required: true, schema: { type: string, format: uuid } }]
+    get:
+      tags: [Yallapp team]
+      operationId: staffClientListContentItems
+      summary: "326 As `/apps/{app_id}/content/{collection}`, on a client's app opened by the team"
+      parameters:
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentParent'
+        - { name: q, in: query, schema: { type: string } }
+        - { name: filter, in: query, description: One of the list's `filters`., schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+      responses:
+        '200':
+          description: A page of them
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentPage' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleNotAllowed' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [Yallapp team]
+      operationId: staffClientAddContentItem
+      summary: "326 As `/apps/{app_id}/content/{collection}`, on a client's app opened by the team"
+      parameters:
+        - $ref: '#/components/parameters/ContentCollection'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentSave' }
+      responses:
+        '201':
+          description: The new entry
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentSaved' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleNotAllowed' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    put:
+      tags: [Yallapp team]
+      operationId: staffClientSaveContentSettings
+      summary: "326 As `/apps/{app_id}/content/{collection}`, on a client's app opened by the team"
+      parameters:
+        - $ref: '#/components/parameters/ContentCollection'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentSave' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentSaved' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleNotAllowed' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /staff/apps/{app_id}/content/{collection}/form:
+    parameters: [{ name: app_id, in: path, required: true, schema: { type: string, format: uuid } }]
+    get:
+      tags: [Yallapp team]
+      operationId: staffClientContentForm
+      summary: "326 As `/apps/{app_id}/content/{collection}/form`, on a client's app opened by the team"
+      parameters:
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentParent'
+        - { name: item, in: query, description: The entry to change; without it a new one., schema: { type: string } }
+      responses:
+        '200':
+          description: Its fields with what is saved in them
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentForm' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleNotAllowed' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/apps/{app_id}/content/{collection}/items/{item}:
+    parameters: [{ name: app_id, in: path, required: true, schema: { type: string, format: uuid } }]
+    get:
+      tags: [Yallapp team]
+      operationId: staffClientGetContentItem
+      summary: "326 As `/apps/{app_id}/content/{collection}/items/{item}`, on a client's app opened by the team"
+      parameters:
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentItem'
+        - $ref: '#/components/parameters/ContentParent'
+      responses:
+        '200':
+          description: Everything it says, and what can be done with it
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentItem' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleNotAllowed' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Yallapp team]
+      operationId: staffClientChangeContentItem
+      summary: "326 As `/apps/{app_id}/content/{collection}/items/{item}`, on a client's app opened by the team"
+      parameters:
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentItem'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentSave' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentSaved' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleNotAllowed' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+    delete:
+      tags: [Yallapp team]
+      operationId: staffClientDeleteContentItem
+      summary: "326 As `/apps/{app_id}/content/{collection}/items/{item}`, on a client's app opened by the team"
+      parameters:
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentItem'
+        - $ref: '#/components/parameters/ContentParent'
+      responses:
+        '204': { description: Deleted }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleNotAllowed' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /staff/apps/{app_id}/content/{collection}/items/{item}/move:
+    parameters: [{ name: app_id, in: path, required: true, schema: { type: string, format: uuid } }]
+    post:
+      tags: [Yallapp team]
+      operationId: staffClientMoveContentItem
+      summary: "326 As `/apps/{app_id}/content/{collection}/items/{item}/move`, on a client's app opened by the team"
+      parameters:
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentItem'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentMove' }
+      responses:
+        '204': { description: Moved }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleNotAllowed' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/apps/{app_id}/content/{collection}/items/{item}/actions/{action}:
+    parameters: [{ name: app_id, in: path, required: true, schema: { type: string, format: uuid } }]
+    post:
+      tags: [Yallapp team]
+      operationId: staffClientActOnContentItem
+      summary: "326 As `/apps/{app_id}/content/{collection}/items/{item}/actions/{action}`, on a client's app opened by the team"
+      parameters:
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentItem'
+        - { name: action, in: path, required: true, description: One of the entry's `actions`., schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentSave' }
+      responses:
+        '200':
+          description: What was said, and the entry after it (null when it's gone)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentActed' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleNotAllowed' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /staff/apps/{app_id}/content/{collection}/actions/{action}:
+    parameters: [{ name: app_id, in: path, required: true, schema: { type: string, format: uuid } }]
+    post:
+      tags: [Yallapp team]
+      operationId: staffClientActOnContent
+      summary: "326 As `/apps/{app_id}/content/{collection}/actions/{action}`, on a client's app opened by the team"
+      parameters:
+        - $ref: '#/components/parameters/ContentCollection'
+        - { name: action, in: path, required: true, description: 'One of `tools`, `bulk` or a `head` section''s `actions`.', schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentSave' }
+      responses:
+        '200':
+          description: What was said
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentActed' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleNotAllowed' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /staff/apps/{app_id}/content/{collection}/files/{file}:
+    parameters: [{ name: app_id, in: path, required: true, schema: { type: string, format: uuid } }]
+    get:
+      tags: [Yallapp team]
+      operationId: staffClientContentFile
+      summary: "326 As `/apps/{app_id}/content/{collection}/files/{file}`, on a client's app opened by the team"
+      parameters:
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentFile'
+        - $ref: '#/components/parameters/ContentParent'
+      responses:
+        '200': { $ref: '#/components/responses/ContentFile' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleNotAllowed' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/apps/{app_id}/content/{collection}/items/{item}/files/{file}:
+    parameters: [{ name: app_id, in: path, required: true, schema: { type: string, format: uuid } }]
+    get:
+      tags: [Yallapp team]
+      operationId: staffClientContentItemFile
+      summary: "326 As `/apps/{app_id}/content/{collection}/items/{item}/files/{file}`, on a client's app opened by the team"
+      parameters:
+        - $ref: '#/components/parameters/ContentCollection'
+        - $ref: '#/components/parameters/ContentItem'
+        - $ref: '#/components/parameters/ContentFile'
+        - $ref: '#/components/parameters/ContentParent'
+      responses:
+        '200': { $ref: '#/components/responses/ContentFile' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleNotAllowed' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /staff/apps/{app_id}/content-files:
+    parameters: [{ name: app_id, in: path, required: true, schema: { type: string, format: uuid } }]
+    post:
+      tags: [Yallapp team]
+      operationId: staffClientSendContentFile
+      summary: "326 As `/apps/{app_id}/content-files`, on a client's app opened by the team"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContentFileUpload' }
+      responses:
+        '201':
+          description: Its ID, the value of the form's `file` field; kept a day
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentPictureSent' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/RoleNotAllowed' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
   /staff/pages:
     get:
       tags: [Yallapp team]
@@ -8598,6 +8914,7 @@ components:
         total: { type: integer }
         total_pages: { type: integer }
         label: { type: string }
+        icon: { type: string, description: '326 The collection''s icon.' }
         add_label: { type: [string, 'null'], description: 'The button that adds one; null when they can''t.' }
         empty: { type: [string, 'null'] }
         filters:
@@ -8621,6 +8938,7 @@ components:
               status: { $ref: '#/components/schemas/ContentStatus' }
               meta: { type: array, items: { type: string } }
               waiting: { type: boolean, description: 'Waits for the business.' }
+              icon: { type: string, description: '326 Its own icon where it has no picture.' }
               to: { $ref: '#/components/schemas/ContentTo' }
         picks: { type: array, items: { $ref: '#/components/schemas/ContentPick' } }
         head: { type: array, description: '326 Above the list, with its first page.', items: { $ref: '#/components/schemas/ContentSection' } }
