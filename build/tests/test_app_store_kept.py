@@ -44,6 +44,28 @@ class Workflows(unittest.TestCase):
             self.assertIn("TESTFLIGHT_ONLY: ${{ inputs.testflight_only }}", text)
             self.assertRegex(text, re.compile(r'testflight_only:"\$TESTFLIGHT_ONLY" kept:"\$RUNNER_TEMP/y[bc]-listing-kept\.txt"'))
 
+    def test_the_courier_can_keep_what_app_review_was_told(self):
+        text = (ROOT / ".github" / "workflows" / "courier-release.yml").read_text()
+        self.assertRegex(text, r"\n      keep_review_details:\n        description: [^\n]+\n        type: boolean\n        default: false\n")
+        self.assertIn("KEEP_REVIEW_DETAILS: ${{ inputs.keep_review_details }}", text)
+        self.assertIn('keep_review:"$KEEP_REVIEW_DETAILS"', text)
+        lane = FASTFILE[FASTFILE.index("lane :business_appstore"):]
+        self.assertLess(lane.index("review = nil if asked_to_keep"), lane.index("app_review_information: review"))
+
+    def test_the_courier_page_alone_builds_nothing(self):
+        text = (ROOT / ".github" / "workflows" / "courier-release.yml").read_text()
+        page = text[text.index("\n  app-store-page:\n"):]
+        self.assertIn("if: ${{ inputs.listing_build != '' &&", page)
+        self.assertNotIn("xcode", page)
+        self.assertNotIn("business_testflight", page)
+        self.assertNotIn("submit:", page)
+        # The lane is called with the same words in both jobs.
+        call = re.compile(r"bundle exec fastlane ios business_appstore app:courier .*?\n\n", re.S)
+        self.assertEqual(len(set(call.findall(text))), 1)
+        self.assertEqual(len(call.findall(text)), 2)
+        mac = text[text.index("\n  ios:\n"):text.index("\n  app-store-page:\n")]
+        self.assertIn("inputs.listing_build == ''", mac)
+
     def test_the_lane_looks_before_it_changes_anything(self):
         lane = FASTFILE[FASTFILE.index("lane :business_appstore"):]
         self.assertLess(lane.index("app_store_listing_kept(states"), lane.index("create_app_store_review_detail"))

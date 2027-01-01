@@ -779,7 +779,8 @@ platform :ios do
   # options: asc, store (business_store.py appstore's folder), version, build, app (as business_play), submit,
   #          testflight_only (303 "true": nothing changes in the App Store), kept (303 a file that says why
   #          the listing stayed as it was), replace_review (308 "true": a version waiting for App Review is
-  #          taken back first, and this one goes in its place)
+  #          taken back first, and this one goes in its place), keep_review (303.6 "true": App Review's
+  #          details stay as they are)
   lane :business_appstore do |options|
     submit = options[:submit].to_s == "true"
     app_id = release_app(options)[:id]
@@ -806,8 +807,9 @@ platform :ios do
       release_notes = Dir[File.join(store, "release_notes", "*.txt")].to_h { |path| [File.basename(path, ".txt"), File.read(path).strip] }
     end
     review = JSON.parse(File.read(File.join(store, "review.json")))
-    review = nil if review["demo_user"].to_s.empty? || review["demo_password"].to_s.empty?
-    UI.important("App Review's details are kept as they are in App Store Connect (no demo account given).") unless review
+    asked_to_keep = options[:keep_review].to_s == "true"
+    review = nil if asked_to_keep || review["demo_user"].to_s.empty? || review["demo_password"].to_s.empty?
+    UI.important("App Review's details are kept as they are in App Store Connect (#{asked_to_keep ? "as asked" : "no demo account given"}).") unless review
 
     # deliver reads App Review's details even when it sends none, and a new app's version has
     # none yet ("No data"): start them empty, to fill in App Store Connect.

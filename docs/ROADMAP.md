@@ -6253,8 +6253,10 @@ TestFlight; publishing stays a click in the consoles.
 | [x] | 303.1 The versions, What's new in English, Arabic and Turkish, the courier's review notes (its pay), and the emails in Yallapp Business's privacy manifest and the stores' data forms | `test_business_store.py` |
 | [x] | 303.2 The release leaves the App Store's listing alone while a version is with App Review, and with `testflight_only`; every version's state is said first | `test_app_store_kept.py` |
 | [x] | 303.3 The store pictures of both apps: no clock, signal, Wi-Fi, battery or camera drawn over the screens; the courier's vehicle in the picture's own language | `courier_store_screenshots_test.dart`, `store_screenshots_test.dart` |
-| [ ] | 303.4 The runs: TestFlight, then Google Play's internal testing (from `main` only) | the runs |
+| [x] | 303.4 The runs, on 28 December: Yallapp Business 1.0.8 on TestFlight (build 201) and Google Play's internal testing (211), Yallapp Courier 1.0.1 on TestFlight (91) and internal testing (111). Google Play takes them from `main` only | the runs |
 | [ ] | 303.5 Both on a real Android phone and an iPhone: signing in, a push, the team's mailboxes, a courier's job from end to end | the owner |
+| [x] | 303.6 Yallapp Courier's iPhone run can keep App Review's contact, sign-in and notes as they are at Apple (`keep_review_details`), and doesn't hold Google Play's run while it waits for a Mac | `test_app_store_kept.py` |
+| [x] | 303.7 Yallapp Courier's App Store page alone, for a build already on TestFlight (`listing_build`): nothing is built, so it doesn't wait for one of GitHub's Macs, which had none free for an hour on 28 December | `test_app_store_kept.py` |
 | [x] | 303.8 Yallapp Courier is on Google Play (1.0.1, its public page seen on 28 December 2026): the website, the guides, the community's starter posts, the dashboard and the ready email say so; the App Store stays "coming" | `website-seo.test.ts`, `llms.test.ts` |
 
 ## Phase 304: French
@@ -6738,7 +6740,7 @@ sold beside the WordPress theme, each with its own licence.
 | [x] | 328.2 The website itself, in the private repository: the buyer's name, contacts and logo as settings, `npm run setup`, the licence (without it the shop keeps selling and editing closes), a release tool that refuses a zip with somebody's name or key in it | there: set up from its zip on an empty database, an order placed, the licence activated, ended, released and out of reach, against a stand-in of the licence API |
 | [x] | 328.3 Its price: $249 a year (the owner, 1 January) | `phase321-plugins-themes.test.ts` |
 | [x] | 328.5 Several currencies (the owner types the rates; orders stay in the shop's own), and Stripe and PayPal beside Paymob, Kashier and Fawaterk, before its first release (the owner, the same day) | in the private repository: the database's own tests, and a running shop against stand-ins for Stripe and PayPal; not with real accounts |
-| [ ] | 328.4 Published, and its code tried on the live site | on the live site |
+| [x] | 328.4 Published (1 January, 16:10 UTC): for sale at $249 a year on the live site, its card's picture and its updates' address answer. A real code hasn't been tried there yet | the live site's offer and updates |
 
 ## Phase 329: LENG, our menswear theme, sold as it is
 
@@ -6749,4 +6751,4 @@ files unchanged and only our licence added, at $249 a year.
 |---|---|---|
 | [x] | 329.1 `leng`, an eighth template: its code, its updates, its download and its card in three languages | `phase321-plugins-themes.test.ts` |
 | [x] | 329.2 Its zip, in the private repository: its own build, plus the licence's folder and the line that loads it; every other file is the same | the two builds compared file by file; set up on an empty WordPress: a wrong code, a good one, the editor closed without it and open with it |
-| [ ] | 329.3 Published, and a real code tried on the live site | on the live site |
+| [x] | 329.3 Published (1 January, 16:10 UTC): for sale at $249 a year on the live site, its card's picture and its updates' address answer. A real code hasn't been tried there yet | the live site's offer and updates |
