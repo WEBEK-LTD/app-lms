@@ -6701,6 +6701,30 @@ $20.
 | [x] | 326.5 Yalla Menswear goes out with them (the owner, 1 January: "معاهم وخلي الجلسة yallapp الاساسية تحط السعر"): $199 a year, as Yalla Store ($149) and Yalla Editor ($59) come with it | `phase321-plugins-themes.test.ts` |
 | [x] | 326.6 The site's build fits the memory of Netlify's machine. The deploy of 326 stopped 54 seconds into `next build`, and the site stayed on the version before. Turbopack takes about 20 seconds to give its memory back, and Next.js makes the pages meanwhile with one worker per core: 8 GB at the highest here, and killed at that same point when held to 7.4 GB. One worker makes the pages now (`experimental.cpus`), and the build writes no source maps, which nothing read (`turbopackSourceMaps`): 5 to 6 GB. Netlify's own log wasn't read, so the cause there is inferred; the three deploys of 30 December that stopped after as long (317.17) may have had the same one | `phase326-build-memory.test.ts`, builds held to 7.4 and 6.4 GB; the next deploy |
 
+## Phase 327: Yallapp Business without a web view
+
+In the code and its tests this one is written 326: two phases took the number on the same day.
+
+The owner (1 January 2027), with a recording of the phone: "every setting opens as if it were in a browser, not from the
+app itself; I want every setting and every page built into the app, no web view at all, nothing missing, broken or cut
+short", and "the Pharaonic theme lags badly".
+
+| | Step | Checks |
+|---|---|---|
+| [x] | 327.1 The engine of 315 draws pages of figures, charts, tables, files, long texts, choices from a list and buttons for several entries at once; the phone draws whatever the server describes | `content-*.test.ts`, `phase326_admin_test.dart` |
+| [x] | 327.2 The whole admin, by the role of the person: every page of the website's admin has its screen, and a test fails when a page or an action is added there without one | `admin-content-coverage.test.ts`, `admin-content-*.test.ts` |
+| [x] | 327.3 The rest of an owner's settings: the app's look, pages, languages and setup, sign-in, connections, stores, builds, analytics, reports, the plan, the team, media, help, the terms, the account | `owner-content-your-*.test.ts` |
+| [x] | 327.4 A Studio project: its pages and elements, look, tabs, screens, designs, versions, imports from a file or Figma, and the market's templates it already has | `owner-content-your-studio*.test.ts` |
+| [x] | 327.5 A client's app opened by the team as the client has it, each change under the team member's name | `admin-content-as-client.test.ts`, `phase326_as_client_test.dart` |
+| [x] | 327.6 The Pharaonic look drawn once and kept, not again at each step of a scroll | `phase326_smooth_test.dart` |
+| [x] | 327.7 Every page the server's tests answer, drawn on a small phone in Arabic and English, light and dark | `phase326_every_page_test.dart` |
+| [x] | 327.8 The same on the production build: the whole admin, and a demo app of every kind opened by the team, page by page | `phase326-business-content.spec.ts` |
+| [ ] | 327.9 On real phones: an iPhone and an Android, both looks, and version 1.0.11 in the stores | the owner |
+
+Not on the phone, and why: buying a plan, an add-on, storage or a template (the stores' rules; what the account has is
+shown); Studio's free canvas (its elements are edited as a list, with move, wrap, copy and every setting). The server
+still answers the signed-in pages of 315 for versions up to 1.0.10.
+
 ## Phase 328: Yalla Menswear Next, the shop as a website of its own
 
 The owner, 1 January, of the original the theme was made from: "تتباع". It is

@@ -1,5 +1,5 @@
 import { assignBusRidersAction, deleteBusRouteAction, deleteBusStopAction, moveBusStopAction, removeBusRiderAction, saveBusRouteAction, saveBusStopAction } from "@/app/actions/school-bus";
-import { addCopiesAction, deleteBookAction, deleteCopyAction, importBooksAction, lendBookAction, returnLoanAction, saveBookAction } from "@/app/actions/school-library";
+import { addCopiesAction, deleteBookAction, deleteCopyAction, importBooksAction, lendBookAction, returnBookAction, returnLoanAction, saveBookAction } from "@/app/actions/school-library";
 import type { DashKey } from "@/i18n/dashboard";
 import type { SchoolBookHold, SchoolBookLoan, SchoolBusMark, SchoolBusMarkStatus, SchoolBusRider, SchoolBusTrip } from "../../../data/types";
 import { SCHOOL_BUS_TRIPS } from "../../../data/types";
@@ -561,7 +561,9 @@ const loansOf = (whose: "personId" | "bookId"): Omit<Collection, "id"> => ({
     };
   },
   save: { action: saves(lendBookAction) },
-  acts: { returned: { action: returnLoanAction } },
+  // A copy brought back to the desk, by its own code.
+  tools: (c) => (c.parent ? [] : [{ id: "return", label: c.t("library.return"), fields: [field.text("copy", c.t("library.copyCode"), { required: true })] }]),
+  acts: { returned: { action: returnLoanAction }, return: { action: saves(returnBookAction) } },
 });
 const loans: Collection = { ...loansOf("personId"), id: "library-loans" };
 const bookLoans: Collection = { ...loansOf("bookId"), id: "library-book-loans", parent: "library-books", label: (c) => c.t("library.loansOfBook"), empty: (c) => c.t("library.noLoans") };

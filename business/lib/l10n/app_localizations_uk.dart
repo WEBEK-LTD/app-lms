@@ -822,6 +822,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get unfeature => 'Не виділяти';
 
   @override
+  String get manageOnWebsiteText =>
+      'Поновити, змінити тариф чи додати обсяг можна на yallapp.com.tr.';
+
+  @override
   String get upload => 'Завантажити';
 
   @override
@@ -1113,9 +1117,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get noBuilds => 'Збірок ще немає.';
 
   @override
-  String get buildsOnDashboard => 'Нові збірки запускаються з панелі.';
-
-  @override
   String startedAt(String date) {
     return 'Розпочато $date';
   }
@@ -1282,10 +1283,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String nextPlan(String plan, String date) {
     return '$plan почнеться $date';
   }
-
-  @override
-  String get manageOnWebsiteText =>
-      'Поновити, змінити тариф чи додати обсяг можна на yallapp.com.tr.';
 
   @override
   String goodMorning(String name) {
@@ -5108,9 +5105,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tmWait_deleted_apps => 'Видалені застосунки';
 
   @override
-  String get tmOnWebsite => 'Відкривається на сайті';
-
-  @override
   String get tmLatest => 'Останнє';
 
   @override
@@ -5195,9 +5189,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get tmTeamNote => 'Примітка команди';
-
-  @override
-  String get tmOpenAdmin => 'Відкрити в адмінці';
 
   @override
   String get tmOpenSite => 'Сайт';
@@ -6676,9 +6667,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get viewOnly => 'Лише перегляд';
 
   @override
-  String get closePage => 'Закрити сторінку';
-
-  @override
   String get okAction => 'ОК';
 
   @override
@@ -6902,6 +6890,53 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get roleTeacher => 'Учитель';
+
+  @override
+  String get manageBuilds => 'Запуск збірок і керування';
+
+  @override
+  String get manageStores => 'Google Play та App Store';
+
+  @override
+  String get seeEmail => 'Відкрити попередній перегляд';
+
+  @override
+  String get resetHint =>
+      'Ми надішлемо на пошту посилання, щоб вибрати новий пароль.';
+
+  @override
+  String get resetSend => 'Надіслати посилання';
+
+  @override
+  String get chooseSeveral => 'Вибрати кілька';
+
+  @override
+  String get chooseAll => 'Вибрати всі';
+
+  @override
+  String get chooseNone => 'Зняти вибір';
+
+  @override
+  String chosenCount(String n) {
+    return 'Вибрано: $n';
+  }
+
+  @override
+  String get viewOnlyText =>
+      'Ваша роль дозволяє переглядати, але не змінювати.';
+
+  @override
+  String get chooseFile => 'Вибрати файл';
+
+  @override
+  String fileEndings(String kinds) {
+    return 'Підходять лише такі файли: $kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return 'Файл завеликий: не більше $size МБ.';
+  }
 
   @override
   String minutesAgo(int count) {

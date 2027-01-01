@@ -10,6 +10,7 @@ import { refreshRental, rentalSteps } from "../../../showroom/rentals";
 import { SHOWROOM_LIMITS, showroomSettingsOf } from "../../../showroom/settings";
 import { count, day, dayTime, fact, field, idOf, joined, options, person, pictures, price, removedPhotos, saves, section } from "../build";
 import type { Collection, Content, PageQuery, Tone } from "../types";
+import { samplesIn, samplesOut } from "./papers";
 
 /** 315 The car showroom (260): its cars, and what customers ask for, as Dashboard › Showroom has them. */
 
@@ -34,6 +35,7 @@ const vehicles: Collection = {
   label: (c) => c.t("showroom.vehicles"),
   addLabel: (c) => c.t("showroom.addVehicle"),
   empty: (c) => c.t("showroom.noVehiclesText"),
+  head: (c) => samplesIn(c, "showroom_cars"),
   filters: (c) => [
     { value: "sale", label: c.t("showroom.filterSale") },
     { value: "rent", label: c.t("showroom.filterRent") },
@@ -176,7 +178,7 @@ const vehicles: Collection = {
   },
   remove: { action: deleteShowroomVehicleAction },
   move: { action: moveShowroomVehicleAction },
-  acts: Object.fromEntries(SHOWROOM_VEHICLE_STATUSES.map((status) => [status, { action: setShowroomVehicleStatusAction, data: (_c: Content, _id: string, _v: unknown, data: FormData) => data.set("status", status) }])),
+  acts: { ...samplesOut("showroom_cars"), ...Object.fromEntries(SHOWROOM_VEHICLE_STATUSES.map((status) => [status, { action: setShowroomVehicleStatusAction, data: (_c: Content, _id: string, _v: unknown, data: FormData) => data.set("status", status) }])) },
 };
 
 const RENTAL_FILTERS: { value: string; key: string; statuses?: ShowroomRentalStatus[]; refundDue?: boolean }[] = [

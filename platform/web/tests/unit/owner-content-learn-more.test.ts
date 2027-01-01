@@ -38,7 +38,7 @@ describe("315 questions and reviews of courses from the phone", () => {
     expect((await act(item, "answer", { text: " " })).body.errors.text).toBe("Write your answer.");
     const answered = (await act(item, "answer", { text: "A soft one" })).body;
     expect(answered).toMatchObject({ message: "Your answer is in the app. The student was told.", item: { status: { label: "Answered" } } });
-    expect(answered.item.children).toEqual([{ collection: "question-answers", label: "Hide or delete answers", count: 2 }]);
+    expect(answered.item.children).toEqual([{ collection: "question-answers", label: "Hide or delete answers", count: 2, icon: expect.any(String) }]);
     expect((await act(item, "pin")).body.item.actions.map((x: { id: string }) => x.id)).toEqual(["answer", "unpin", "hide"]);
     expect((await act(item, "hide")).body.item.status.label).toBe("Hidden from others");
     expect(await world.store.getCourseQuestion(phone.app.id, q.id)).toMatchObject({ pinned: true, hidden: true, status: "answered" });

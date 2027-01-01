@@ -1638,6 +1638,12 @@ abstract class AppLocalizations {
   /// **'Stop featuring'**
   String get unfeature;
 
+  /// No description provided for @manageOnWebsiteText.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewing, changing plans and adding storage are done on yallapp.com.tr.'**
+  String get manageOnWebsiteText;
+
   /// No description provided for @upload.
   ///
   /// In en, this message translates to:
@@ -2154,12 +2160,6 @@ abstract class AppLocalizations {
   /// **'No builds yet.'**
   String get noBuilds;
 
-  /// No description provided for @buildsOnDashboard.
-  ///
-  /// In en, this message translates to:
-  /// **'New builds are started on the dashboard.'**
-  String get buildsOnDashboard;
-
   /// No description provided for @startedAt.
   ///
   /// In en, this message translates to:
@@ -2453,12 +2453,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{plan} starts on {date}'**
   String nextPlan(String plan, String date);
-
-  /// No description provided for @manageOnWebsiteText.
-  ///
-  /// In en, this message translates to:
-  /// **'Renewing, changing plans and adding storage are done on yallapp.com.tr.'**
-  String get manageOnWebsiteText;
 
   /// No description provided for @goodMorning.
   ///
@@ -9084,12 +9078,6 @@ abstract class AppLocalizations {
   /// **'Deleted apps'**
   String get tmWait_deleted_apps;
 
-  /// No description provided for @tmOnWebsite.
-  ///
-  /// In en, this message translates to:
-  /// **'Opens on the website'**
-  String get tmOnWebsite;
-
   /// No description provided for @tmLatest.
   ///
   /// In en, this message translates to:
@@ -9245,12 +9233,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The team\'s note'**
   String get tmTeamNote;
-
-  /// No description provided for @tmOpenAdmin.
-  ///
-  /// In en, this message translates to:
-  /// **'Open in the admin'**
-  String get tmOpenAdmin;
 
   /// No description provided for @tmOpenSite.
   ///
@@ -11982,12 +11964,6 @@ abstract class AppLocalizations {
   /// **'View only'**
   String get viewOnly;
 
-  /// No description provided for @closePage.
-  ///
-  /// In en, this message translates to:
-  /// **'Close the page'**
-  String get closePage;
-
   /// No description provided for @okAction.
   ///
   /// In en, this message translates to:
@@ -12395,6 +12371,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Teacher'**
   String get roleTeacher;
+
+  /// No description provided for @manageBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'Start and manage builds'**
+  String get manageBuilds;
+
+  /// No description provided for @manageStores.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play and App Store'**
+  String get manageStores;
+
+  /// No description provided for @seeEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the preview'**
+  String get seeEmail;
+
+  /// No description provided for @resetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll email you a link to choose a new password.'**
+  String get resetHint;
+
+  /// No description provided for @resetSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the link'**
+  String get resetSend;
+
+  /// No description provided for @chooseSeveral.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose several'**
+  String get chooseSeveral;
+
+  /// No description provided for @chooseAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose all'**
+  String get chooseAll;
+
+  /// No description provided for @chooseNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose none'**
+  String get chooseNone;
+
+  /// No description provided for @chosenCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen: {n}'**
+  String chosenCount(String n);
+
+  /// No description provided for @viewOnlyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role sees this and can\'t change it.'**
+  String get viewOnlyText;
+
+  /// No description provided for @chooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get chooseFile;
+
+  /// No description provided for @fileEndings.
+  ///
+  /// In en, this message translates to:
+  /// **'The file must be one of these: {kinds}'**
+  String fileEndings(String kinds);
+
+  /// No description provided for @fileTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is too large: {size} MB at most.'**
+  String fileTooLarge(String size);
 
   /// No description provided for @minutesAgo.
   ///

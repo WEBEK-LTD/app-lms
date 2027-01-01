@@ -22,10 +22,9 @@ import { appIsActive } from "@/lib/license/status";
 import { isStudioProject } from "@/lib/studio/section";
 import { AutoNotificationsForm, EditScheduledForm, ServiceAccountForm, SendNotificationForm } from "./forms";
 import { autoKindsFor, autoOn } from "@/lib/hosted/auto-notifications";
-import { refreshVisitedDays } from "@/lib/analytics/aggregate";
-import { dayOf } from "@/lib/analytics/days";
 import { appZone, zoneLabel } from "@/lib/analytics/zone";
 import { utcToLocal } from "@/lib/bookings/time";
+import { notificationNumbers } from "@/lib/hosted/notification-numbers";
 import { LISTED_STATUSES, localSendAt } from "@/lib/hosted/scheduled-notifications";
 import { UpgradeHint } from "@/components/upgrade";
 import { currentPlanId } from "@/lib/billing/plan-change";
@@ -110,25 +109,8 @@ export default async function NotificationsPage() {
   const ended = !appIsActive(license, client, now);
   // 85.3 The automatic ones: on or off, and the last 30 days' people and opens.
   const kinds = autoKindsFor(app);
-  const counts = new Map<string, number>();
   // 132.160 What went out in the last 30 days and how many opened it: the phones each one reached, and the phones that opened it (Analytics' numbers).
-  const pushed = new Map<string, number>();
-  const opens = new Map<string, number>();
-  const add = (map: Map<string, number>, key: string, value: number) => map.set(key, (map.get(key) ?? 0) + value);
-  const day = (ago: number) => dayOf(new Date(now.getTime() - ago * 86_400_000), zone);
-  const wentOut = await store.listAnalyticsDaily(app.id, day(90), day(0), ["push_sent", "auto_sent"]);
-  for (const row of wentOut) {
-    if (row.metric === "push_sent") add(pushed, row.key, row.value);
-    else if (row.day >= day(30)) add(counts, `sent:${row.key}`, row.value);
-  }
-  if (sent.length || wentOut.length) {
-    // 92.15 The opens are counted from the app's visits: up to now, not up to last night's count.
-    await refreshVisitedDays(store, app.id, now, zone);
-    for (const row of await store.listAnalyticsDaily(app.id, day(90), day(0), ["push_open"])) {
-      if (row.key.startsWith("id:")) add(opens, row.key.slice(3), row.value);
-      else if (row.day >= day(30)) add(counts, row.key, row.value);
-    }
-  }
+  const { pushed, opens, auto: counts } = await notificationNumbers(store, app.id, now, zone, sent.length > 0);
 
   const onCount = kinds.filter((kind) => autoOn(app, kind)).length;
   // 136 Its own key, or Yallapp's Firebase (no key to add or remove here).

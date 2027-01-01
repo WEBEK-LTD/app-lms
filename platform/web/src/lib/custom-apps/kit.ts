@@ -82,6 +82,15 @@ export function effectiveKit(defaults: CustomAppKit | undefined, changes: Custom
   };
 }
 
+/** A file name for an image, for downloads and the zip (store/art/… as in the repository). */
+export function kitFileName(key: string, url: string): string {
+  const ext = /\.jpe?g($|\?)/i.test(url) ? "jpg" : "png";
+  if (key === "featureGraphic") return `google-play-feature-graphic-1024x500.${ext}`;
+  if (key === "iosIcon") return `app-store-icon-1024.${ext}`;
+  if (key === "playIcon") return `google-play-icon-512.${ext}`;
+  return `${key.replace(/^shot\//, "screenshots/")}.${ext}`;
+}
+
 /** A size's screenshots in one language, in their order. */
 export function kitShots(kit: CustomAppKit, size: KitShotSize, lang: KitLang): { key: string; url: string }[] {
   const prefix = `shot/${size}/${lang}/`;

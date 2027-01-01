@@ -1,4 +1,4 @@
-import { defaultLaunchBackground, LAUNCH_DEFAULT_BACKGROUND, LAUNCH_DEFAULT_OVERLAY, type LaunchBackground, type LaunchDirection, type LaunchLook } from "./screens";
+import { defaultLaunchBackground, LAUNCH_DEFAULT_BACKGROUND, LAUNCH_DEFAULT_LOADER, LAUNCH_DEFAULT_OVERLAY, type LaunchBackground, type LaunchDirection, type LaunchLook, type LaunchStyle } from "./screens";
 
 /**
  * 124.15 The launch screen's colours, as the app works them out
@@ -102,6 +102,37 @@ export function glow(hex: string): string {
   const m = l2 - c / 2;
   const [r1, g1, b1] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
   return toHex([(r1 + m) * 255, (g1 + m) * 255, (b1 + m) * 255]);
+}
+
+/** 124.15 A new launch screen: the Signature look, everything its own. */
+export function newLaunch(look: LaunchStyle = "signature"): LaunchLook {
+  return {
+    look,
+    background: defaultLaunchBackground(look),
+    background_dark: null,
+    logo: "logo",
+    logo_url: null,
+    logo_size: "l",
+    logo_shape: "rounded",
+    title: {},
+    subtitle: {},
+    loader: LAUNCH_DEFAULT_LOADER[look],
+    theme: "system",
+    main_color: null,
+    second_color: null,
+  };
+}
+
+/** A look chosen: the loading sign and the background follow it while they are the last look's own. */
+export function withLook(launch: LaunchLook, look: LaunchStyle): LaunchLook {
+  const before = launch.look;
+  const bgOwn = (b: LaunchBackground) => b.type === LAUNCH_DEFAULT_BACKGROUND[before] && !b.color && !b.from && !b.to && !b.image_url && b.overlay === null && !b.text_color;
+  return {
+    ...launch,
+    look,
+    loader: launch.loader === LAUNCH_DEFAULT_LOADER[before] ? LAUNCH_DEFAULT_LOADER[look] : launch.loader,
+    background: bgOwn(launch.background) ? defaultLaunchBackground(look) : launch.background,
+  };
 }
 
 /** The background shown in dark: the owner's, else the look's dark colours (a photo stays, darker). */

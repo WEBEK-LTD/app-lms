@@ -5,7 +5,9 @@ import '../widgets/digits.dart';
 import 'api_exception.dart';
 import '../services/live_activity.dart';
 import 'content_models.dart';
+import 'content_source.dart';
 import 'contract_models.dart';
+import 'fake_content_source.dart';
 import 'fake_gift_cards.dart';
 import 'models.dart';
 import 'realty_models.dart';
@@ -13,7 +15,6 @@ import 'shop_models.dart';
 import 'owner_api.dart';
 import 'fake_staff_api.dart';
 import 'staff_models.dart';
-import 'web_page_models.dart';
 
 part 'fake_boutiques_api.dart';
 part 'fake_content_api.dart';
@@ -1142,6 +1143,13 @@ class FakeOwnerApi
   Future<String> passwordResetLink() async {
     await _call('passwordResetLink', needsActive: false);
     return 'https://yallapp.com.tr/forgot-password';
+  }
+
+  @override
+  Future<String> askPasswordReset(String email) async {
+    await _call('askPasswordReset:$email', needsActive: false);
+    return "If there's an account for this email, we've sent a link to reset "
+        'the password. It expires in 1 hour.';
   }
 
   // Account

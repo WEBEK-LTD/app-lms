@@ -1,6 +1,6 @@
 import type { Lang } from "@/i18n/config";
 import { phrasesOf, saysKeyword, stem } from "./keywords";
-import type { SeoCompetitorPage } from "./types";
+import type { SeoCompetitorPage, SeoKeywordData, SeoKeywordMap } from "./types";
 
 /**
  * 277 One keyword, our page and the competitors' side by side: the
@@ -59,4 +59,18 @@ export function compareKeyword(keyword: string, lang: Lang, ours: { title: strin
     gap,
     oursSays: { title: Boolean(ours && saysKeyword(ours.title, keyword, lang)), description: Boolean(ours && saysKeyword(ours.description, keyword, lang)) },
   };
+}
+
+/** The keywords that can be compared: those with a page of ours, once each in a language, the first 80. */
+export function comparableKeywords(data: Pick<SeoKeywordData, "mapped">): SeoKeywordMap[] {
+  const seen = new Set<string>();
+  return data.mapped
+    .filter((m) => m.path && m.source !== "suggest")
+    .filter((m) => {
+      const key = `${m.lang}|${m.keyword}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, 80);
 }

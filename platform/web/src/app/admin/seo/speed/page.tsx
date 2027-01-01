@@ -9,7 +9,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { siteUrl } from "@/lib/seo";
 import { seoBotSetting } from "@/lib/seo-bot/settings";
-import { rate, shownVitals, speedCheckable } from "@/lib/seo-bot/speed";
+import { rate, shownVitals, speedCheckable, worstFirst } from "@/lib/seo-bot/speed";
 import type { SeoSpeed, SeoSpeedStrategy } from "@/lib/seo-bot/types";
 import { clsText, editHref, LangTag, msText, PillNav, RatedValue, ScoreChip, seconds, Stat } from "../kit";
 import { figureGrid } from "../shared";
@@ -19,12 +19,6 @@ export const dynamic = "force-dynamic";
 
 const MORE = 50;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
-
-/** The worst first: no score last, then the lowest score, then the slowest LCP. */
-function worstFirst(a: SeoSpeed, b: SeoSpeed): number {
-  if ((a.score === null) !== (b.score === null)) return a.score === null ? 1 : -1;
-  return (a.score ?? 0) - (b.score ?? 0) || (shownVitals(b).lcpMs ?? 0) - (shownVitals(a).lcpMs ?? 0) || a.path.localeCompare(b.path);
-}
 
 const share = (rows: readonly SeoSpeed[], test: (row: SeoSpeed) => boolean) => rows.filter(test).length;
 

@@ -8,6 +8,8 @@ import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
+import '../content/content_common.dart';
+import '../content/more_details.dart' show hasWhole;
 
 final buildsProvider = FutureProvider.autoDispose<Builds>(
   (ref) => ref.watch(apiProvider).builds(ref.watch(appIdProvider)),
@@ -23,7 +25,6 @@ class BuildsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final builds = ref.watch(buildsProvider);
-    final me = ref.watch(meProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.buildsTitle)),
       body: RefreshIndicator(
@@ -74,17 +75,24 @@ class BuildsScreen extends ConsumerWidget {
                     child: _BuildCard(item: build),
                   ),
               const SizedBox(height: 8),
-              Text(
-                l10n.buildsOnDashboard,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              if (me != null)
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TextButton.icon(
-                    onPressed: () => openLink(context, ref, me.links.dashboard),
-                    icon: const DirectionalIcon(AppIcons.web, size: 18),
-                    label: Text(l10n.openDashboard),
+              // 326 Starting one, its versions and the stores' own settings.
+              if (hasWhole(ref, 'app-builds'))
+                Panel(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Column(
+                    children: [
+                      for (final (icon, label, kind) in [
+                        (AppIcons.builds, l10n.manageBuilds, 'app-builds'),
+                        (AppIcons.store, l10n.manageStores, 'store-checklist'),
+                      ])
+                        ListTile(
+                          key: ValueKey('open-$kind'),
+                          leading: Icon(icon),
+                          title: Text(label),
+                          trailing: const DirectionalIcon(AppIcons.forward),
+                          onTap: () => openKind(context, ref, kind),
+                        ),
+                    ],
                   ),
                 ),
             ],

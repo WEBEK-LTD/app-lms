@@ -41,6 +41,7 @@ import { count, day, dayTime, fact, field, idOf, joined, options, section } from
 import type { Action, Collection, Content, Fact, Row, Runs, Section, Tone } from "../types";
 import { areaFields } from "./move-food";
 import { bare, hoursFacts, isFood, minor, monthName, months, onOff, pageOf, place, plain, settingsOf, yes } from "./move-parts";
+import { paperFact, paperFiles } from "./papers";
 
 /** 315 The marketplace's pages (Dashboard › Marketplace): complaints, joining, offers and the club, statements, settings. */
 
@@ -218,12 +219,18 @@ const complaints: Collection = {
 
 const APPLICATION: Record<MarketApplicationStatus, Tone> = { new: "warn", more_info: "info", accepted: "good", rejected: "neutral" };
 
-/** One answer, in the shape its question has: words, a place, hours or files (papers open at the dashboard's private address). */
-function answerFacts(c: Content, q: ApplicationField, value: unknown): (Fact | null)[] {
+/** The papers an application came with, in the order of its questions. */
+const papersOf = (fields: readonly ApplicationField[], answers: Record<string, unknown>) =>
+  fields.filter((q) => FILE_KINDS.includes(q.kind) && q.kind !== "logo").flatMap((q) => {
+    const ids = [answers[q.key]].flat().filter((id): id is string => typeof id === "string" && id !== "");
+    return ids.map((assetId, i) => ({ key: q.key, label: ids.length > 1 ? `${q.label} · ${i + 1}` : q.label, assetId }));
+  });
+
+/** One answer, in the shape its question has: words, a place, hours or files. */
+function answerFacts(c: Content, q: ApplicationField, value: unknown, papers: readonly { key: string; fact: Fact | null }[]): (Fact | null)[] {
   if (value === undefined || value === null || value === "") return [fact(q.label, "—")];
   if (FILE_KINDS.includes(q.kind)) {
-    const ids = Array.isArray(value) ? value.map(String) : [String(value)];
-    return ids.map((id, i) => fact(ids.length > 1 ? `${q.label} · ${i + 1}` : q.label, q.kind === "logo" ? c.asset(id) : documentLink(c, id), "link"));
+    return q.kind === "logo" ? [fact(q.label, c.asset(String(value)), "link")] : papers.filter((p) => p.key === q.key).map((p) => p.fact);
   }
   if (q.kind === "yes_no") return [fact(q.label, c.t(value ? "market.yes" : "market.no"))];
   if (q.kind === "place") {
@@ -232,9 +239,6 @@ function answerFacts(c: Content, q: ApplicationField, value: unknown): (Fact | n
   }
   return [fact(q.label, String(value), q.kind === "phone" ? "phone" : q.kind === "email" ? "email" : undefined)];
 }
-
-/** A private paper (a licence, a register): the dashboard gives it to the signed-in team only. */
-export const documentLink = (c: Content, id: string) => `${c.owner.deps.baseUrl}/dashboard/drivers/documents/${id}`;
 
 const applications: Collection = {
   id: "join-applications",
@@ -270,6 +274,7 @@ const applications: Collection = {
     const zone = marketTimezone(settings);
     const waiting = a.status === "new" || a.status === "more_info";
     const fields = form?.fields ?? [];
+    const papers = await Promise.all(papersOf(fields, a.answers).map(async (p, i) => ({ key: p.key, fact: await paperFact(c, p.label, p.assetId, `paper${i}`) })));
     const message = (required: boolean) => [field.long("message", c.t(required ? "market.askMoreHint" : "market.turnDownHint"), { required, max: 2000, hint: c.t("market.decideAppHint") })];
     return {
       title: a.businessName,
@@ -290,7 +295,7 @@ const applications: Collection = {
             a.decidedAt && fact(c.t("phoneMove.answeredBy"), joined(c, [a.decidedBy, dayTime(c, a.decidedAt, zone)])),
           ],
         },
-        { title: c.t("market.answers"), facts: fields.filter((q) => q.kind !== "hours").flatMap((q) => answerFacts(c, q, a.answers[q.key])) },
+        { title: c.t("market.answers"), facts: fields.filter((q) => q.kind !== "hours").flatMap((q) => answerFacts(c, q, a.answers[q.key], papers)) },
         ...fields.filter((q) => q.kind === "hours" && Array.isArray(a.answers[q.key])).map((q): Section => ({ title: q.label, facts: hoursFacts(c, a.answers[q.key] as OpeningPeriod[]) })),
       ],
       actions: waiting
@@ -302,6 +307,10 @@ const applications: Collection = {
         : [],
     };
   },
+  files: paperFiles("paper", 60, "driver_document", async (c, id) => {
+    const a = idOf(id) ? await c.store.getMarketApplication(c.app.id, idOf(id)!) : null;
+    return a ? papersOf((await c.store.getMarketApplicationForm(c.app.id, a.formId))?.fields ?? [], a.answers) : [];
+  }),
   acts: Object.fromEntries((["accept", "more_info", "rejected"] as const).map((decision) => [decision, { action: decideApplicationAction, data: (_c: Content, _id: string, _v: unknown, data: FormData) => data.set("decision", decision) }])),
 };
 

@@ -12,6 +12,7 @@ import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
+import '../content/content_common.dart';
 import 'chat_screen.dart';
 
 /// A `client_id` for a reply: sending it again never sends it twice.
@@ -611,7 +612,7 @@ class _Bubble extends ConsumerWidget {
               else ...[
                 if (a != null)
                   InkWell(
-                    onTap: () => openLink(context, ref, a.url),
+                    onTap: () => openFileAt(context, ref, a.url, a.name),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Row(

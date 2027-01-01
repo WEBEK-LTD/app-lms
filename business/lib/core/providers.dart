@@ -19,6 +19,7 @@ import 'auth/token_manager.dart';
 import 'auth/token_store.dart';
 import 'config.dart';
 import 'services/biometrics.dart';
+import 'services/file_desk.dart';
 import 'services/chime.dart';
 import 'services/device.dart';
 import 'services/home_widget.dart';
@@ -160,6 +161,9 @@ final ringSettingsProvider =
 
 /// 61 Kitchen mode keeps the screen on.
 final screenWakeProvider = Provider<ScreenWake>((ref) => WakelockScreenWake());
+
+/// 326 Files chosen for a form and files opened.
+final fileDeskProvider = Provider<FileDesk>((ref) => PhoneFileDesk());
 
 final mediaPickerProvider = Provider<MediaPicker>(
   (ref) => ImagePickerMediaPicker(),

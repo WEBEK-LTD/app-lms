@@ -10,43 +10,15 @@ import { getStore } from "@/lib/data";
 import { FIXABLE, ISSUE_LABEL } from "@/lib/seo-bot/audit";
 import { hasOwnText } from "@/lib/seo-bot/fields";
 import { DESC_MAX, DESC_MIN, textLength, TITLE_MAX, TITLE_MIN } from "@/lib/seo-bot/text";
-import { KIND_LABEL, pagesData, type PageRow } from "../data";
+import { ISSUE_FILTERS, KIND_LABEL, matchesIssues, matchesState, pagesData, STATES, type IssueFilter, type State } from "../data";
 import { editHref, LangTag, ScoreChip } from "../kit";
 
 export const metadata: Metadata = { title: "SEO pages" };
 export const dynamic = "force-dynamic";
 
 const PER_PAGE = 50;
-const STATES = { edited: "Text set", team: "Team's text", locked: "Locked", hidden: "Hidden from search", unlisted: "Out of the sitemap" } as const;
-type State = keyof typeof STATES;
-const ISSUE_FILTERS = { any: "With issues", fixable: "The bot can fix", team: "For the team", none: "No issues" } as const;
-type IssueFilter = keyof typeof ISSUE_FILTERS;
-
 const isLang = (v: unknown): v is Lang => typeof v === "string" && (LANGS as readonly string[]).includes(v);
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
-
-function matchesState(row: PageRow, state: State): boolean {
-  const o = row.override;
-  switch (state) {
-    case "edited":
-      return hasOwnText(o);
-    case "team":
-      return o?.source === "team" && hasOwnText(o);
-    case "locked":
-      return Boolean(o?.locked);
-    case "hidden":
-      return Boolean(o?.noindex);
-    case "unlisted":
-      return Boolean(o?.noSitemap);
-  }
-}
-
-function matchesIssues(row: PageRow, filter: IssueFilter): boolean {
-  if (filter === "none") return row.issues.length === 0;
-  if (filter === "fixable") return row.issues.some((i) => FIXABLE.has(i.type));
-  if (filter === "team") return row.issues.some((i) => !FIXABLE.has(i.type));
-  return row.issues.length > 0;
-}
 
 function Length({ n, min, max }: { n: number; min: number; max: number }) {
   const off = n < min || n > max;

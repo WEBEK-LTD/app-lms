@@ -6,6 +6,7 @@ import { appUrl, encryptionKey, sessionSecret } from "@/lib/env";
 import { readOAuthState } from "@/lib/hosted/connectors/partner-apps";
 import { encryptSetting } from "@/lib/settings/platform";
 import { exchangeCode, gscClient, gscRedirectUri, listProperties, pickProperty } from "@/lib/seo-bot/gsc";
+import { GSC_PHONE, gscPhonePage, gscPhonePerson } from "@/lib/seo-bot/gsc-phone";
 import { saveGscSetting } from "@/lib/seo-bot/settings";
 import { siteUrl } from "@/lib/seo";
 
@@ -17,13 +18,17 @@ import { siteUrl } from "@/lib/seo";
  */
 export const dynamic = "force-dynamic";
 
-const done = (note: string) => NextResponse.redirect(new URL(`/admin/seo/settings?note=${note}`, appUrl()), 303);
+const onPage = (note: string) => NextResponse.redirect(new URL(`/admin/seo/settings?note=${note}`, appUrl()), 303);
 
 export async function GET(request: Request): Promise<Response> {
-  const admin = await requireAdmin("seo.manage");
   const query = new URL(request.url).searchParams;
   const state = readOAuthState(query.get("state") ?? "", sessionSecret(), new Date());
-  if (!state || state.platform !== "seo-gsc" || state.appId !== admin.id) return done("gsc_state");
+  // 326 Begun in Yallapp Business: the phone's browser has no session, the state's own word says who (lib/seo-bot/gsc-phone.ts).
+  const phone = state?.platform === GSC_PHONE;
+  const admin = phone ? await gscPhonePerson(await getStore(), state.appId) : await requireAdmin("seo.manage");
+  if (!admin) return gscPhonePage("failed");
+  const done = (note: string) => (phone ? gscPhonePage(note === "gsc_connected" ? "ok" : note === "gsc_no_property" ? "none" : "failed") : onPage(note));
+  if (!state || (!phone && (state.platform !== "seo-gsc" || state.appId !== admin.id))) return done("gsc_state");
   if (query.get("error")) return done("gsc_denied");
   const code = query.get("code");
   const client = gscClient();

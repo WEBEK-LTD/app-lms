@@ -11,16 +11,16 @@ The demo account in the sign-in details belongs to a test business with sample a
 - Inbox > Questions and Reviews (an academy app): answer, or hide a question, an answer or a review.
 - Today > Notify sends a push to the users of the business's own app, now or later. Today > Upload adds a picture or video to its Media.
 
-NEW IN 1.0.10
-- Manage: add, edit and delete the business's own content (products, courses, articles...).
-- More > All settings opens the business's own settings pages of yallapp.com.tr in the app, signed in. The plan and everything bought from Yallapp are left out.
+NEW IN 1.0.11
+- More > All settings: every setting of the business is a screen of the app now; nothing of our website opens inside the app. The plan is shown read-only, and everything bought from Yallapp is left out.
+- Files the business uses (a list, a document, a font) are chosen with the iPhone's own file picker.
 - An account's owner may be asked to read and sign Yallapp's service contract with a code sent by email. No payment; "Later" puts it off.
 - Apple Watch: today's sales and the latest orders, once the iPhone is signed in.
 
 YALLAPP'S OWN TEAM
 The few people who run Yallapp itself sign in on the same screen. Only their accounts open a second part: Yallapp's clients, payments, builds, and the company's email. The demo account doesn't open it, as it shows other people's data. It sells and unlocks nothing. We can send a video of it on request.
 
-More > Delete my account opens yallapp.com.tr/delete-account: the request is made on the website (Dashboard > Your account), and the account and its data are deleted within 30 days; until then it can be cancelled there. Sign out is at the end of More.
+More > Delete my account asks for it in the app, with the account's password: the account and its data are deleted within 30 days; until then it can be cancelled in the same place. Sign out is at the end of More.
 
 The camera, microphone and photos are asked for only when the person scans a ticket or takes or picks a picture or video. Face ID is optional and only locks the app on the phone. Notifications are about the business's own orders, bookings and messages.
 

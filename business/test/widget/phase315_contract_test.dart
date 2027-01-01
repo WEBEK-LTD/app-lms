@@ -63,7 +63,7 @@ void main() {
     expect(key('contract-card'), findsNothing);
     await push(t, app, Paths.contract);
     await tapOn(t, find.text('Open the signed copy'));
-    expect(app.opened.single, contains('/api/in-app/contract'));
+    expect(app.desk.opened.keys, ['YC-7Q2K9D.pdf']);
   });
 
   testWidgets('after the week the app opens only to it, until signed', (

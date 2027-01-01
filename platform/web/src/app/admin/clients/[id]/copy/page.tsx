@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/app/admin/link";
 import { ReadOnly } from "@/components/read-only";
 import { appLabel } from "@/lib/app/label";
+import { COPIED, NOT_COPIED } from "@/lib/admin/client-page";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { accountOf, AccountSearch, AppLine, clientAndApp, DialogBox } from "../app-parts";
@@ -9,24 +10,6 @@ import { CopyAppForm } from "../app-forms";
 
 export const metadata: Metadata = { title: "Copy an app · Clients" };
 export const dynamic = "force-dynamic";
-
-/** 132.114 What a copy takes and what it never takes, as the dialog lists them. */
-const COPIED = [
-  "The design, the Studio project, its pages and screens",
-  "Products, categories, options and add-ons",
-  "Courses with their sections, lessons, quizzes and certificates' settings",
-  "Services, events and their tickets' definitions, listings, articles",
-  "Food menus and restaurants' menus, delivery zones and slots, card messages",
-  "Coupons' definitions (counts start at zero)",
-  "Media, fonts, languages and settings",
-];
-const NOT_COPIED = [
-  "Secrets: payment gateway keys, signing keys, push credentials, API tokens",
-  "Customers and users, members, students and their progress",
-  "Orders, bookings, payments and messages",
-  "Builds and store listings",
-  "The plan or license: the copy starts the way a new app starts",
-];
 
 /**
  * 132.114 Copying a client's app: into this account (the default) or

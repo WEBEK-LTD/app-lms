@@ -826,6 +826,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get unfeature => 'Nicht mehr hervorheben';
 
   @override
+  String get manageOnWebsiteText =>
+      'Verlängern, Tarif wechseln und Speicher erweitern geht auf yallapp.com.tr.';
+
+  @override
   String get upload => 'Hochladen';
 
   @override
@@ -1116,9 +1120,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get noBuilds => 'Noch keine Builds.';
 
   @override
-  String get buildsOnDashboard => 'Neue Builds starten Sie im Dashboard.';
-
-  @override
   String startedAt(String date) {
     return 'Gestartet $date';
   }
@@ -1285,10 +1286,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String nextPlan(String plan, String date) {
     return '$plan beginnt am $date';
   }
-
-  @override
-  String get manageOnWebsiteText =>
-      'Verlängern, Tarif wechseln und Speicher erweitern geht auf yallapp.com.tr.';
 
   @override
   String goodMorning(String name) {
@@ -5116,9 +5113,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tmWait_deleted_apps => 'Gelöschte Apps';
 
   @override
-  String get tmOnWebsite => 'Öffnet auf der Website';
-
-  @override
   String get tmLatest => 'Neueste';
 
   @override
@@ -5203,9 +5197,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tmTeamNote => 'Notiz des Teams';
-
-  @override
-  String get tmOpenAdmin => 'Im Admin öffnen';
 
   @override
   String get tmOpenSite => 'Website';
@@ -6687,9 +6678,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get viewOnly => 'Nur ansehen';
 
   @override
-  String get closePage => 'Seite schließen';
-
-  @override
   String get okAction => 'OK';
 
   @override
@@ -6916,6 +6904,52 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get roleTeacher => 'Lehrkraft';
+
+  @override
+  String get manageBuilds => 'Builds starten und verwalten';
+
+  @override
+  String get manageStores => 'Google Play und App Store';
+
+  @override
+  String get seeEmail => 'Vorschau öffnen';
+
+  @override
+  String get resetHint =>
+      'Wir senden dir per E-Mail einen Link, um ein neues Passwort zu wählen.';
+
+  @override
+  String get resetSend => 'Link senden';
+
+  @override
+  String get chooseSeveral => 'Mehrere auswählen';
+
+  @override
+  String get chooseAll => 'Alle auswählen';
+
+  @override
+  String get chooseNone => 'Auswahl aufheben';
+
+  @override
+  String chosenCount(String n) {
+    return 'Ausgewählt: $n';
+  }
+
+  @override
+  String get viewOnlyText => 'Deine Rolle darf das sehen, aber nicht ändern.';
+
+  @override
+  String get chooseFile => 'Datei auswählen';
+
+  @override
+  String fileEndings(String kinds) {
+    return 'Die Datei muss eine von diesen sein: $kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return 'Die Datei ist zu groß: höchstens $size MB.';
+  }
 
   @override
   String minutesAgo(int count) {

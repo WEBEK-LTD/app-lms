@@ -1,6 +1,5 @@
 "use server";
 
-import { pictureLibrary, type LibraryPicture } from "@/lib/pages/picture-library";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { recordStaffChange } from "@/lib/admin/audit";
@@ -11,13 +10,13 @@ import type { TeamPermission } from "@/lib/team/permissions";
 import { readBilling } from "@/lib/billing/plan-payment";
 import { planHasGraceDays } from "@/lib/billing/subscriptions";
 import { getStore } from "@/lib/data";
-import type { App, MediaFile, MediaKind } from "@/lib/data/types";
+import type { App, MediaKind } from "@/lib/data/types";
 import { effectivePlans } from "@/lib/entitlements";
 import { appUrl, encryptionKey, paymentApiUrls } from "@/lib/env";
 import type { FormState } from "@/lib/forms";
-import { cleanName, completeUpload, deleteMedia, fileUrl, isMediaId, isPublic, mediaLink, uploadUrl } from "@/lib/media/files";
+import { cleanName, completeUpload, deleteMedia, isMediaId, uploadUrl } from "@/lib/media/files";
+import { mediaChoices, type MediaChoices } from "@/lib/media/choices";
 import { cannotBuy, cardOffers, packOffers, startStoragePayment } from "@/lib/media/packs";
-import { formatBytes } from "@/lib/media/quota";
 import { MEDIA_CHUNK_BYTES } from "@/lib/media/signing";
 import { getMediaStorage } from "@/lib/media/storage";
 import { startAppUpload } from "@/lib/media/start";
@@ -138,46 +137,14 @@ export async function setMediaPublicAction(formData: FormData): Promise<void> {
   revalidatePath("/dashboard/media");
 }
 
-export interface PickableMedia {
-  id: string;
-  name: string;
-  kind: MediaKind;
-  size: string;
-  link: string;
-  /** A picture's small preview (a signed link for an hour). */
-  thumbUrl: string | null;
-  public: boolean;
-}
+export type PickableMedia = MediaChoices["items"][number];
 
 /** The app's ready files for a picker (lesson videos, pictures in pages, products and listings). */
-export async function listMediaAction(input: { kind: MediaKind; library?: boolean }): Promise<{ items: PickableMedia[]; available: boolean; library: LibraryPicture[]; figma: { name: string; url: string }[]; products: { name: string; url: string }[] } | EditorRefused> {
+export async function listMediaAction(input: { kind: MediaKind; library?: boolean }): Promise<MediaChoices | EditorRefused> {
   // 258 Also the Studio editor's pictures: why the person can't is an answer, never a redirect.
   const access = await editorSession(["media", "catalog", "settings"]);
   if (!access.ok) return access;
-  const context = access.context;
-  const storage = getMediaStorage();
-  const store = await getStore();
-  const files = await store.listMediaFiles(context.app.id, { kind: input.kind, status: "ready", limit: 300 });
-  // 84.2 Yallapp's pictures for the designs, for pictures on pages.
-  const library = input.kind === "image" && input.library ? pictureLibrary(appUrl()) : [];
-  // 97.3 The pictures of the draft's Figma look, for pictures on pages.
-  const figmaLook = input.kind === "image" && input.library ? (await store.getAppLayout(context.app.id))?.draft.figma_look : undefined;
-  const figma = (figmaLook?.pictures ?? []).map((p) => ({ name: p.name, url: `${appUrl()}/api/v1/assets/${p.asset_id}` }));
-  // 174 The photos of the shop's own products (kept in Yallapp), for pictures on pages.
-  const products = input.kind === "image" && input.library && context.app.appType === "store" ? (await store.listCatalogProducts(context.app.id)).flatMap((p) => p.imageAssetIds.map((id, i) => ({ name: p.imageAssetIds.length > 1 ? `${p.name} · ${i + 1}` : p.name, url: `${appUrl()}/api/v1/assets/${id}` }))).slice(0, 120) : [];
-  return { items: files.map((f) => pickable(f, storage)), available: storage !== null, library, figma, products };
-}
-
-function pickable(file: MediaFile, storage: ReturnType<typeof getMediaStorage>): PickableMedia {
-  return {
-    id: file.id,
-    name: file.name,
-    kind: file.kind,
-    size: formatBytes(file.sizeBytes),
-    link: mediaLink(appUrl(), file.id),
-    thumbUrl: file.kind === "image" && storage ? fileUrl(storage, file, { ttlSeconds: 3600 }).url : null,
-    public: isPublic(file),
-  };
+  return mediaChoices(await getStore(), access.context.app, getMediaStorage(), input);
 }
 
 /** A video picked for a page block: anyone with the app may watch it, so its link opens for everyone. */

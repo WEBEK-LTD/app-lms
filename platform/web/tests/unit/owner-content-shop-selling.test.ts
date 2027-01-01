@@ -1,4 +1,4 @@
-import { phoneWith, textsOf, world, type Phone } from "./owner-content-kit";
+import { openedFile, phoneWith, textsOf, world, type Phone } from "./owner-content-kit";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { App, CatalogProduct } from "@/lib/data/types";
 
@@ -216,6 +216,10 @@ describe("315 boutiques from the phone", () => {
     const months = await list("boutique-statements", { parent });
     expect(months).toHaveLength(12);
     expect(textsOf(await item("boutique-statements", months[0]!.id, { parent }))).toContain("No paid orders this month.");
+    const sheet = await openedFile(phone, `boutique-statements/items/${months[0]!.id}/files/csv`, { parent });
+    expect(sheet).toMatchObject({ status: 200, type: "text/csv", name: expect.stringContaining(months[0]!.id) });
+    expect(sheet.text).toContain("Rosa & Co");
+    expect((await openedFile(phone, "boutique-statements/items/1999-01/files/csv", { parent })).status).toBe(404);
 
     expect((await remove("boutiques", parent)).status).toBe(204);
     expect(await world.store.getCatalogProduct(phone.app.id, p.id)).not.toBeNull();

@@ -13,7 +13,7 @@ export function clientContextOf(owner: OwnerContext, app: App): ClientContext {
   const business = owner.businesses.find((b) => b.client.id === owner.client.id)!;
   return {
     user: business.owner,
-    staff: null,
+    staff: owner.staff ?? null,
     member: business.member ? owner.user : null,
     access: owner.access,
     businesses: [],
@@ -40,6 +40,8 @@ export interface Ran {
   /** Where the dashboard would have gone (a new entry's page). */
   to: string | null;
   message: string | null;
+  /** 326 What the action returned, for what is shown after it. */
+  state: FormState | void;
 }
 
 export async function runAction(owner: OwnerContext, app: App, action: Runs, data: FormData): Promise<Ran> {
@@ -60,10 +62,15 @@ export async function runAction(owner: OwnerContext, app: App, action: Runs, dat
     if (wrong) throw new OwnerError(409, "refused", decodeURIComponent(wrong));
     // The community's page only says that it didn't work.
     if (/[?&]failed=1/.test(to)) throw new OwnerError(409, "refused", "That didn't work. Please try again.");
-    return { to, message: null };
+    return { to, message: null, state: undefined };
   }
-  if (!state) return { to: null, message: null };
+  return endOf(state);
+}
+
+/** How an action's form state reads: its errors by field, a refusal, or what it says. */
+export function endOf(state: FormState | void): Ran {
+  if (!state) return { to: null, message: null, state: undefined };
   if (state.errors && Object.keys(state.errors).length) throw invalid(state.errors, state.message ?? Object.values(state.errors)[0]);
   if (state.message && state.ok !== true) throw new OwnerError(409, "refused", state.message);
-  return { to: null, message: state.message ?? null };
+  return { to: null, message: state.message ?? null, state };
 }

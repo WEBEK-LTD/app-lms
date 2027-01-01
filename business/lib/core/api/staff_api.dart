@@ -1,13 +1,19 @@
 import 'dart:convert';
 
+import 'content_source.dart';
 import 'http_owner_api.dart';
 import 'json.dart';
 import 'models.dart';
 import 'staff_models.dart';
-import 'web_page_models.dart';
 
 /// 301 The team's side of the Owner API (`/staff/…`).
 abstract class StaffApi {
+  /// 326 The whole admin, page by page.
+  ContentSource get content;
+
+  /// 326 A client's app, as the client has it.
+  ContentSource clientContent(String appId);
+
   Future<Session> refresh(String refreshToken);
   Future<void> signOut();
   Future<StaffMe> me();
@@ -52,10 +58,6 @@ abstract class StaffApi {
   Future<Paged<StaffContract>> contracts({int page = 1, String? state});
   Future<List<StaffReview>> reviews();
   Future<List<StaffReview>> hideReview(String id, {required bool hidden});
-
-  /// 315 Every page of the admin, and a ticket that opens one in the app.
-  Future<List<WebPageGroup>> adminPages();
-  Future<WebPageTicket> openAdminPage(String path);
 
   Future<Mailboxes> mailboxes();
   Future<ManagedMailboxes> managedMailboxes();
@@ -113,20 +115,17 @@ class HttpStaffApi implements StaffApi {
   final HttpOwnerApi _http;
 
   @override
+  late final ContentSource content = HttpContentSource(_http, '/staff');
+
+  @override
+  ContentSource clientContent(String appId) =>
+      HttpContentSource(_http, '/staff/apps/${Uri.encodeComponent(appId)}');
+
+  @override
   Future<Paged<StaffContract>> contracts({int page = 1, String? state}) async =>
       Paged.fromJson(
         await _ask('GET', 'contracts', query: {'page': page, 'state': ?state}),
         StaffContract.fromJson,
-      );
-
-  @override
-  Future<List<WebPageGroup>> adminPages() async =>
-      WebPageGroup.listFrom(await _ask('GET', 'pages'));
-
-  @override
-  Future<WebPageTicket> openAdminPage(String path) async =>
-      WebPageTicket.fromJson(
-        await _ask('POST', 'pages/open', body: {'path': path}),
       );
 
   Future<Json> _ask(

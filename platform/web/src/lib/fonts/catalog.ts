@@ -38,6 +38,9 @@ export const FREE_FONT_COUNT = FAMILIES.length;
 /** 299.7 Those that draw Arabic. */
 export const ARABIC_FONT_COUNT = FAMILIES.filter((f) => f.arabic).length;
 
+/** 326 Every family, for a list that is searched elsewhere (Yallapp Business). */
+export const freeFonts = (): readonly FreeFont[] => FAMILIES;
+
 /** The family by its exact name, any case. */
 export function freeFont(family: string | null | undefined): FreeFont | null {
   return family ? (BY_NAME.get(family.trim().toLowerCase()) ?? null) : null;

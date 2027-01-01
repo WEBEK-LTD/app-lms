@@ -9,7 +9,7 @@ import { appLabel } from "@/lib/app/label";
 import { contextCan, requireClient } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { appUrl, encryptionKey, googlePubSubTopic } from "@/lib/env";
-import type { ApiWebhook, StoreBillingItem, StoreProduct, StoreProductSync } from "@/lib/data/types";
+import type { ApiWebhook, StoreBillingItem, StoreProduct } from "@/lib/data/types";
 import { REPLACED, webhookStateText, webhookUrl } from "@/lib/hosted/api-webhooks";
 import { richText } from "@/i18n/rich";
 import { ourPages } from "@/lib/agencies/current";
@@ -23,17 +23,17 @@ import { isStudioProject } from "@/lib/studio/section";
 import { LISTED_SOURCES, needsYallappSignIn, planHasStoreBilling, storeBillingSource } from "@/lib/store-billing/access";
 import { billingBaseUrl } from "@/lib/store-billing/config";
 import { ITEM_CURRENCIES, schoolCourses, type PlatformCourse } from "@/lib/store-billing/items";
+import { listedRows, storeErrorKey as errorKey, storeStateOf, type StoreState } from "@/lib/store-billing/listed";
 import { storesOf } from "@/lib/store-billing/products";
 import { reconcileSource } from "@/lib/store-billing/sync";
-import { CheckStoresForm, ResendNoticeForm, StoreBillingForm, StoreItemActiveForm, StoreItemForm, StorePriceForm, SyncStoresForm, type ItemValues } from "./forms";
+import { CheckStoresForm, ResendNoticeForm, StoreBillingForm, StoreItemActiveForm, StoreItemForm, StorePriceForm, SyncStoresForm } from "./forms";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("inapp.title") };
 }
 export const dynamic = "force-dynamic";
 
-type State = "waiting" | "synced" | "failed" | "stopped" | "no_key";
-const TONE: Record<State, "success" | "warn" | "danger" | "neutral" | "info"> = { waiting: "info", synced: "success", failed: "danger", stopped: "neutral", no_key: "neutral" };
+const TONE: Record<StoreState, "success" | "warn" | "danger" | "neutral" | "info"> = { waiting: "info", synced: "success", failed: "danger", stopped: "neutral", no_key: "neutral" };
 
 /**
  * 100.2 Dashboard › In-app purchases: selling paid courses and memberships
@@ -105,16 +105,9 @@ export default async function InAppPurchasesPage() {
       return `${value} ${currency}`;
     }
   };
-  const stateOf = (product: StoreProduct, sync: StoreProductSync | null, hasKey: boolean): State => {
-    if (!hasKey) return "no_key";
-    if (!product.active) return sync?.status === "stopped" || !sync ? "stopped" : "waiting";
-    if (!sync) return "waiting";
-    if (sync.status === "failed") return "failed";
-    return product.updatedAt.getTime() > Date.parse(sync.at) ? "waiting" : "synced";
-  };
   const cell = (product: StoreProduct, which: "google" | "apple") => {
     const sync = product[which];
-    const state = stateOf(product, sync, which === "google" ? keys.google : keys.apple);
+    const state = storeStateOf(product, sync, which === "google" ? keys.google : keys.apple);
     return (
       <div className="flex flex-col items-start gap-1" data-store={which} data-state={state}>
         <Badge tone={TONE[state]}>{t(`inapp.states.${state}`)}</Badge>
@@ -167,7 +160,7 @@ export default async function InAppPurchasesPage() {
     );
   };
 
-  const synced = (which: "google" | "apple") => products.filter((p) => stateOf(p, p[which], which === "google" ? keys.google : keys.apple) === "synced").length;
+  const synced = (which: "google" | "apple") => products.filter((p) => storeStateOf(p, p[which], which === "google" ? keys.google : keys.apple) === "synced").length;
   return (
     <div className="flex flex-col gap-6">
       {/* The page kit: the header, the numbers, then selling, the stores, the list and the products. */}
@@ -270,43 +263,6 @@ export default async function InAppPurchasesPage() {
 type T = Awaited<ReturnType<typeof dashboardText>>["t"];
 type K = Awaited<ReturnType<typeof dashboardText>>["k"];
 type DateText = Awaited<ReturnType<typeof dashboardText>>["date"];
-
-/** 100.7 One line of the app's list: a school's course (with the owner's change, if any) or a course or plan the owner listed. */
-interface ListedRow {
-  values: ItemValues;
-  /** The price on the site, null when the school gives none. */
-  sitePrice: string | null;
-  fromSchool: boolean;
-  state: "sold" | "stopped" | "no_price";
-  /** The owner listed it (a change of a school's course too). */
-  listed: boolean;
-}
-
-const priced = (price: string | null | undefined) => Boolean(price && Number(price) > 0);
-
-function listedRows(items: StoreBillingItem[], school: PlatformCourse[] | null, defaultCurrency: string): ListedRow[] {
-  const valuesOf = (i: StoreBillingItem): ItemValues => ({ kind: i.kind, itemId: i.itemId, title: i.title, price: priced(i.price) ? i.price : "", currency: i.currency, period: i.period, courseIds: i.courseIds });
-  const rows: ListedRow[] = [];
-  const seen = new Set<string>();
-  for (const course of school ?? []) {
-    const item = items.find((i) => i.kind === "course" && i.itemId === String(course.id)) ?? null;
-    seen.add(`course:${course.id}`);
-    const own = item && priced(item.price) ? item : null;
-    const sitePrice = own ? own.price : course.price;
-    rows.push({
-      values: own ? valuesOf(own) : { kind: "course", itemId: String(course.id), title: course.title, price: course.price ?? "", currency: course.currency ?? item?.currency ?? defaultCurrency, period: null, courseIds: [course.id] },
-      sitePrice,
-      fromSchool: true,
-      state: item && !item.active ? "stopped" : priced(sitePrice) ? "sold" : "no_price",
-      listed: Boolean(item),
-    });
-  }
-  for (const item of items) {
-    if (seen.has(`${item.kind}:${item.itemId}`)) continue;
-    rows.push({ values: valuesOf(item), sitePrice: priced(item.price) ? item.price : null, fromSchool: false, state: item.active ? "sold" : "stopped", listed: true });
-  }
-  return rows;
-}
 
 /** 100.7 What the app sells: the school's courses and the owner's list, with adding, changing and stopping. */
 function ListedItems({
@@ -483,12 +439,4 @@ function ForYourDeveloper({ text, apiBaseUrl, billingUrl, guide, notices }: { te
       </div>
     </Section>
   );
-}
-
-const ERROR_CODES = ["google_key", "google_refused", "google_not_found", "google_failed", "google_invalid", "apple_refused", "apple_not_found", "apple_no_app", "apple_failed", "apple_invalid", "unreadable"] as const;
-
-/** A store error code as a key of its text; an unknown one reads as the store not answering. */
-function errorKey(code: string, which: "google" | "apple") {
-  const known = (ERROR_CODES as readonly string[]).includes(code) ? (code as (typeof ERROR_CODES)[number]) : which === "google" ? "google_failed" : "apple_failed";
-  return `inapp.known.errors.${known}` as const;
 }

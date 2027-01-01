@@ -1,5 +1,6 @@
 # 59 Part 3: media, inbox, users, stats, notifications, preview, builds, More.
 S = [
+("manageOnWebsiteText", "Renewing, changing plans and adding storage are done on yallapp.com.tr.", "يتم التجديد وتغيير الباقة وإضافة مساحة التخزين من yallapp.com.tr.", "Yenileme, paket değiştirme ve depolama ekleme yallapp.com.tr'de yapılır."),
 ("upload", "Upload", "رفع", "Yükle"),
 ("uploading", "Uploading", "جارٍ الرفع", "Yükleniyor"),
 ("storage", "Storage", "مساحة التخزين", "Depolama"),
@@ -91,7 +92,6 @@ S = [
 ("publishManaged", "We publish for you", "ننشر التطبيق نيابة عنك", "Sizin için yayınlıyoruz"),
 ("publishSelf", "You publish on your own store accounts", "تنشر التطبيق على حسابات المتاجر الخاصة بك", "Kendi mağaza hesaplarınızda yayınlıyorsunuz"),
 ("noBuilds", "No builds yet.", "لا إصدارات بعد.", "Henüz derleme yok."),
-("buildsOnDashboard", "New builds are started on the dashboard.", "تبدأ الإصدارات الجديدة من لوحة التحكم.", "Yeni derlemeler panelden başlatılır."),
 ("startedAt", "Started {date}", "بدأ في {date}", "Başladı: {date}"),
 ("finishedAt", "Finished {date}", "انتهى في {date}", "Bitti: {date}"),
 # More, settings
@@ -142,7 +142,6 @@ S = [
 ("noPlan", "No plan", "لا توجد باقة", "Paket yok"),
 ("planEnded", "Ended on {date}", "انتهت في {date}", "{date} tarihinde sona erdi"),
 ("nextPlan", "{plan} starts on {date}", "تبدأ باقة {plan} في {date}", "{plan} paketi {date} tarihinde başlar"),
-("manageOnWebsiteText", "Renewing, changing plans and adding storage are done on yallapp.com.tr.", "يتم التجديد وتغيير الباقة وإضافة مساحة التخزين من yallapp.com.tr.", "Yenileme, paket değiştirme ve depolama ekleme yallapp.com.tr'de yapılır."),
 ("goodMorning", "Good morning, {name}", "صباح الخير يا {name}", "Günaydın {name}"),
 ("goodAfternoon", "Good afternoon, {name}", "مساء الخير يا {name}", "İyi günler {name}"),
 ("goodEvening", "Good evening, {name}", "مساء الخير يا {name}", "İyi akşamlar {name}"),

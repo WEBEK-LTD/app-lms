@@ -1,12 +1,13 @@
 import { cancelTicketAction, deleteEventAction, deleteTicketTypeAction, saveEventAction, saveEventSettingsAction, saveTicketTypeAction, setEventStatusAction } from "@/app/actions/events";
 import { centsToDecimal } from "../../../catalog/money";
 import type { App, EventRecord } from "../../../data/types";
-import { attendeesOf, type AttendeeRow } from "../../../events/attendees";
+import { attendeesCsv, attendeesOf, type AttendeeRow } from "../../../events/attendees";
 import { EVENT_ADDRESS_MAX, EVENT_CATEGORY_MAX, EVENT_DESCRIPTION_MAX, EVENT_IMAGES_MAX, EVENT_ORGANISER_MAX, EVENT_TITLE_MAX, EVENT_VENUE_MAX, localDateTimeValue, TICKET_TYPE_NAME_MAX } from "../../../events/forms";
 import { eventSettingsOf, loadEvents, onlineOnly, phaseOf, placesLeft, type EventsData } from "../../../events/service";
 import { count, dayTime, fact, field, idOf, joined, person, pictures, price, saves, section } from "../build";
 import type { Collection, Content, Runs, Status, Tone } from "../types";
 import { currencies, landing, onlyIf, paragraphs, removedImages, sampleBadge, sampleFact, webLink, when, zones } from "./book-shared";
+import { csvFile, samplesIn, samplesOut, sheetFact, slug } from "./papers";
 
 /** 315 Events & tickets (28): events with their ticket types and attendees, and the event settings, as Dashboard › Events has them. */
 
@@ -48,6 +49,7 @@ export const events: Collection = {
   label: (c) => c.t("events.title"),
   addLabel: (c) => c.t("events.add"),
   empty: (c) => c.t("events.noEvents"),
+  head: (c) => samplesIn(c, "events"),
   filters: (c) => [
     { value: "upcoming", label: c.t("events.comingUp") },
     { value: "draft", label: c.t("events.drafts") },
@@ -102,6 +104,7 @@ export const events: Collection = {
             fact(c.t("events.statLeft"), left.event === null ? c.t("events.noLimit") : count(c, left.event)),
             fact(c.t("events.statSales"), revenue ? price(c, revenue, currency) : c.t("common.free")),
             sampleFact(c, e),
+            attendees.length > 0 && sheetFact(c, `attendees-${slug(e.title, "event")}.csv`, "attendees"),
           ],
         },
         { title: c.t("events.when"), facts: [fact(c.t("events.starts"), dayTime(c, e.startAt, timeZone)), fact(c.t("events.ends"), dayTime(c, e.endAt, timeZone)), fact(c.t("phoneBook.timeZone"), timeZone)] },
@@ -143,6 +146,12 @@ export const events: Collection = {
       canDelete: e.status !== "cancelled" && counted.length === 0 && !attendees.some((a) => a.ticket.orderId !== null),
       deleteText: c.t("phoneBook.deleteNamed", { name: e.title }),
     };
+  },
+  files: {
+    attendees: async (c, id) => {
+      const e = eventOf(await load(c), id);
+      return e && csvFile(`attendees-${slug(e.title, "event")}.csv`, await attendeesCsv(c.store, c.app, e, c.k));
+    },
   },
   form: async (c, id) => {
     const data = await load(c);
@@ -201,7 +210,7 @@ export const events: Collection = {
     },
   },
   remove: { action: answered(deleteEventAction) },
-  acts: Object.fromEntries(["published", "draft", "cancelled"].map((status) => [status, { action: answered(setEventStatusAction), data: (_c: Content, _id: string, _v: unknown, data: FormData) => data.set("status", status) }])),
+  acts: { ...samplesOut("events"), ...Object.fromEntries(["published", "draft", "cancelled"].map((status) => [status, { action: answered(setEventStatusAction), data: (_c: Content, _id: string, _v: unknown, data: FormData) => data.set("status", status) }])) },
 };
 
 const typePrice = (c: Content, data: EventsData, cents: number) => (cents ? price(c, cents, data.settings.currency)! : c.t("common.free"));

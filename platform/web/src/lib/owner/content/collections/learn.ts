@@ -6,6 +6,7 @@ import { courseReportPages, courses, coursesToReview } from "./learn-courses";
 import { courseBank, courseSections, sectionItems } from "./learn-sections";
 import { courseCohorts, courseLeaderboard, courseStudents, courseSubmissions, submissions } from "./learn-students";
 import { applicationsSetting, teacherApplications, teachers, teacherStatements } from "./learn-teachers";
+import { importOf } from "./imports";
 
 /** 315 Academies (also with many teachers) and the articles written in Yallapp. */
 export const LEARN: readonly Collection[] = [
@@ -19,6 +20,7 @@ export const LEARN: readonly Collection[] = [
   courseLeaderboard,
   courseCohorts,
   courseCategories,
+  importOf("courses-import", "courses", "catalog"),
   courseBundles,
   learningPaths,
   courseCoupons,

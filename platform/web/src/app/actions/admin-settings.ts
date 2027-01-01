@@ -1,12 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
 import { recordAudit, type AuditInput } from "@/lib/admin/audit";
 import { requireAdmin, type AdminUser } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import type { CourierHubSetting, OtpSetting, PlatformSettingKey, PlatformSettingValues, SmtpSetting, StoragePackOffer } from "@/lib/data/types";
-import { decrypt, encrypt } from "@/lib/crypto/encryption";
 import { appUrl, encryptionKey, iyzicoApiUrl, mediaBaseUrl, mediaSigningSecret, paymentApiUrls, sessionSecret, WAABEK_API_URL } from "@/lib/env";
 import { initialFormState, type FormState } from "@/lib/forms";
 import { sendMail } from "@/lib/mail";
@@ -14,7 +12,8 @@ import { parsePrice } from "@/lib/catalog/money";
 import { isCurrencyCode } from "@/lib/money/currencies";
 import { refreshRates } from "@/lib/money/rates";
 import { otpSenderFrom } from "@/lib/hosted/otp-sender";
-import { checkTestCode, OTP_TEST_TTL_SECONDS, sendTestCode, type OtpTestTicket } from "@/lib/hosted/otp-test";
+import { checkTestCode, sendTestCode, type OtpTestTicket } from "@/lib/hosted/otp-test";
+import { forgetTestTicket, keepTestTicket, readTestTicket } from "@/lib/hosted/otp-test-ticket";
 import { parseAnyPhone } from "@/lib/hosted/phone";
 import { checkIyzicoKeys } from "@/lib/payments/iyzico";
 import { validKashierMerchantId } from "@/lib/payments/kashier";
@@ -1042,8 +1041,6 @@ export async function savePublishingSettingAction(_: FormState, formData: FormDa
 
 // The sign-in code test: a real code to the admin's own number, then checked like the hosted API does.
 
-const OTP_TEST_COOKIE = "yallapp_otp_test";
-
 async function otpTestSender() {
   const store = await getStore();
   return otpSenderFrom(await resolvedOtpSenderConfig(store, encryptionKey()));
@@ -1067,31 +1064,18 @@ export async function sendTestCodeAction(_: FormState, formData: FormData): Prom
   } catch (e) {
     return { message: `The code wasn't sent: ${e instanceof Error ? e.message : "unknown error"}`, values };
   }
-  (await cookies()).set(OTP_TEST_COOKIE, encrypt(JSON.stringify(ticket), encryptionKey(), "otp-test"), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production" && appUrl().startsWith("https:"),
-    sameSite: "strict",
-    path: "/admin",
-    maxAge: OTP_TEST_TTL_SECONDS,
-  });
+  await keepTestTicket(ticket);
   return { ok: true, message: `Test code sent to ${phone.e164}. Type it below when it arrives.`, values };
 }
 
 export async function checkTestCodeAction(_: FormState, formData: FormData): Promise<FormState> {
   await requireAdmin("settings.edit");
   const code = str(formData, "code");
-  const jar = await cookies();
-  let ticket: OtpTestTicket | null = null;
-  try {
-    const raw = jar.get(OTP_TEST_COOKIE)?.value;
-    ticket = raw ? (JSON.parse(decrypt(raw, encryptionKey(), "otp-test")) as OtpTestTicket) : null;
-  } catch {
-    ticket = null;
-  }
+  const ticket = await readTestTicket();
   if (!ticket) return { message: "Send a test code first." };
   const result = checkTestCode(ticket, code, sessionSecret(), new Date());
   if (result === "wrong") return { errors: { code: "That code isn't right." }, values: { code } };
-  jar.delete({ name: OTP_TEST_COOKIE, path: "/admin" });
+  await forgetTestTicket();
   if (result === "expired") return { message: "The test code expired. Send a new one." };
   return { ok: true, message: `The code is right: sign-in codes work. ${ticket.phone} got it and it was checked.` };
 }

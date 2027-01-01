@@ -10,6 +10,8 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import '../account/apps_screen.dart';
+import '../content/content_common.dart';
+import '../content/more_details.dart' show hasWhole;
 
 final licenseProvider = FutureProvider.autoDispose<License>(
   (ref) => ref.watch(apiProvider).license(ref.watch(appIdProvider)),
@@ -137,6 +139,15 @@ class PlanScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 20),
+                // 326 The rest of it in the app: its dates, its limits, renewing.
+                if (hasWhole(ref, 'your-plan')) ...[
+                  OutlinedButton(
+                    key: const ValueKey('whole-plan'),
+                    onPressed: () => openKind(context, ref, 'your-plan'),
+                    child: Text(l10n.allDetails),
+                  ),
+                  const SizedBox(height: 16),
+                ],
                 // 65 iOS shows no way to pay or manage the plan outside the
                 // App Store (App Review 3.1.1, 3.1.3): read-only, no link.
                 if (defaultTargetPlatform == TargetPlatform.iOS)

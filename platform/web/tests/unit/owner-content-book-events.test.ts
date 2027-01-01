@@ -1,4 +1,4 @@
-import { phoneWith, textsOf, world, type Phone } from "./owner-content-kit";
+import { openedFile, phoneWith, textsOf, world, type Phone } from "./owner-content-kit";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { sha256Hex } from "@/lib/crypto/tokens";
 import { NOW } from "./helpers";
@@ -99,6 +99,12 @@ describe("315 events from the phone", () => {
     expect((await phone.call("DELETE", `${at}/events/items/${id}`))).toMatchObject({ status: 409, body: { message: "People have tickets to this event: cancel it instead." } });
 
     expect((await get("attendees", { parent: id })).items).toMatchObject([{ id: "K7QM4XP2HD9W", title: "Deniz K", status: { label: "Valid" }, meta: ["K7QM-4XP2-HD9W", "Deniz"] }]);
+    // 326 The same people as a spreadsheet, as the event's page exports them.
+    expect(page.sections.flatMap((s: { facts: object[] }) => s.facts)).toContainEqual({ label: "Download CSV", value: "attendees-jazz-night.csv", kind: "file", file: "attendees" });
+    const sheet = await openedFile(phone, `events/items/${id}/files/attendees`);
+    expect(sheet).toMatchObject({ status: 200, name: "attendees-jazz-night.csv", type: "text/csv" });
+    expect(sheet.text).toMatch(/Deniz K[\s\S]*deniz@mail\.test/);
+    expect((await openedFile(phone, "events/items/999/files/attendees")).status).toBe(404);
     const ticket = await get("attendees/items/K7QM4XP2HD9W", { parent: id });
     expect(texts(ticket)).toMatch(/Standard[\s\S]*K7QM-4XP2-HD9W[\s\S]*150[\s\S]*\+905551112233[\s\S]*deniz@mail\.test/);
     // The tickets of another event aren't this one's.
@@ -178,10 +184,10 @@ describe("315 campaigns from the phone", () => {
   beforeEach(() => open("campaigns"));
 
   /** A paid donation to the campaign. */
-  async function give(campaignId: number, email: string, amountCents: number, over: object = {}) {
+  async function give(campaignId: number, email: string, amountCents: number, over: object = {}, paid = true) {
     const user = (await world.store.createHostedUser({ appId: phone.app.id, phone: null, name: email, email: `${campaignId}-${amountCents}-${email}`, city: null, now: NOW }))!;
     const d = await world.store.createDonation({ appId: phone.app.id, campaignId, campaignTitle: "Food parcels", tokenHash: sha256Hex(`${email}${amountCents}`), receiptCode: `receipt-${amountCents}`, userId: user.id, amountCents, currency: "TRY", recurring: "none", anonymous: false, message: null, donorName: "Nour", donorEmail: email, donorPhone: "+201001234567", status: "pending", paymentId: null, createdAt: NOW, paidAt: null, updatedAt: NOW, ...over });
-    await world.store.payDonation(phone.app.id, d.id, "p", NOW);
+    if (paid) await world.store.payDonation(phone.app.id, d.id, "p", NOW);
     return d;
   }
 
@@ -236,6 +242,15 @@ describe("315 campaigns from the phone", () => {
     const donors = await get("donors");
     expect(donors.items.map((i: { title: string }) => i.title)).toEqual(["Nour", "Omar"]);
     expect((await get("donors", { q: "omar@" })).total).toBe(1);
+    // 326 Who gave to one campaign, those who paid, and everyone, as spreadsheets.
+    expect(donors.head[0].facts.map((f: { file: string }) => f.file)).toEqual(["paid", "all"]);
+    await give(id, "late@mail.test", 7000, { donorName: "Late" }, false);
+    for (const path of [`campaigns/items/${id}/files/donations`, "donors/files/paid"]) {
+      const { text } = await openedFile(phone, path);
+      expect(text).toContain("omar@mail.test");
+      expect(text).not.toContain("late@mail.test");
+    }
+    expect((await openedFile(phone, "donors/files/all")).text).toContain("late@mail.test");
     const nour = await get(`donors/items/${donors.items[0].id}`);
     expect(texts(nour)).toMatch(/nour@mail\.test[\s\S]*Donations\n2[\s\S]*Food parcels/);
     expect(nour.sections[0].facts).toContainEqual({ label: "Phone", value: "+201001234567", kind: "phone" });

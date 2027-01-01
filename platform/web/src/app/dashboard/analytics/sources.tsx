@@ -4,34 +4,12 @@ import { QrCode } from "@/components/qr-code";
 import { btn } from "@/components/ui";
 import { relabel } from "@/lib/analytics/localize";
 import type { SourcesReport } from "@/lib/analytics/report";
+import { CAMPAIGN_NAME, qrSvg, shareLinks } from "@/lib/analytics/share-links";
 import type { DashboardText } from "@/lib/dashboard-lang";
-import type { App } from "@/lib/data/types";
-import { siteLinkBase, yallappLinkBase } from "@/lib/links/table";
-import { encodeQr, qrSvgPath } from "@/lib/qr";
 
-/** 86.2 A campaign name as links carry it (`utm_campaign`), the same rule the app and the contract keep. */
-export const CAMPAIGN_NAME = /^[a-z0-9][a-z0-9._-]{0,39}$/;
+export { CAMPAIGN_NAME, shareLinks };
 
-/**
- * The app's link to share (its home page, on the website's own links for a
- * WordPress app), with the campaign; the QR code's says it came from one.
- */
-export function shareLinks(app: Pick<App, "id" | "backend" | "siteUrl">, platformUrl: string, campaign: string | null): { link: string; qr: string } {
-  const base = (app.backend === "wordpress" ? siteLinkBase(app.siteUrl) : null) ?? yallappLinkBase(platformUrl, app.id);
-  const home = `${base}/page/home`;
-  const query = (params: Record<string, string>) => `${home}?${new URLSearchParams(params)}`;
-  return {
-    link: campaign ? query({ utm_campaign: campaign }) : home,
-    qr: query({ utm_medium: "qr", ...(campaign ? { utm_campaign: campaign } : {}) }),
-  };
-}
-
-/** The QR code as an SVG file to download (drawn here, like the one on the page). */
-function qrFile(value: string): string {
-  const { path, side } = qrSvgPath(encodeQr(value));
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 ${side} ${side}" shape-rendering="crispEdges"><rect width="${side}" height="${side}" fill="#FFFFFF"/><path d="${path}" fill="#0E0D24"/></svg>`;
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-}
+const qrFile = (value: string): string => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(qrSvg(value))}`;
 
 function Names({ rows, head, caption, text }: { rows: { name: string; opens: number }[]; head: string; caption: string; text: DashboardText }) {
   return <DataTable caption={caption} head={[head, text.t("analytics.linkOpens")]} rows={rows.map((r) => [r.name, text.num(r.opens)])} />;

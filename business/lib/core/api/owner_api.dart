@@ -1,13 +1,12 @@
 import 'dart:typed_data';
 
 import '../services/live_activity.dart';
-import 'content_models.dart';
+import 'content_source.dart';
 import 'contract_models.dart';
 import 'models.dart';
 import 'realty_models.dart';
 import 'shop_models.dart';
 import 'staff_models.dart';
-import 'web_page_models.dart';
 
 /// 59 Every call of the Owner API (docs/api/owner.yaml) that Yallapp
 /// Business makes. [HttpOwnerApi] talks to yallapp.com.tr; [FakeOwnerApi]
@@ -29,6 +28,10 @@ abstract class OwnerApi {
   Future<void> signOut();
   Future<void> signOutAll();
   Future<String> passwordResetLink();
+
+  /// 326 Asks for the email with a link to a new password; what to tell the
+  /// person, the same whoever asks.
+  Future<String> askPasswordReset(String email);
 
   // Account
   Future<Me> me();
@@ -662,72 +665,9 @@ abstract class OwnerApi {
     String? month,
   });
 
-  // 315 Everything the app holds, whatever its type
-  // (`/apps/{app_id}/content…`), changed with the dashboard's rules. An entry
-  // that belongs to another (a hotel's room) needs that one as [parent].
-
-  Future<List<ContentKind>> contentKinds(String appId);
-  Future<ContentPage> contentList(
-    String appId,
-    String kind, {
-    int page = 1,
-    String? filter,
-    String? search,
-    String? parent,
-  });
-  Future<ContentItem> contentItem(
-    String appId,
-    String kind,
-    String id, {
-    String? parent,
-  });
-
-  /// A new entry's form, [item]'s, or a page of settings.
-  Future<ContentForm> contentForm(
-    String appId,
-    String kind, {
-    String? item,
-    String? parent,
-  });
-
-  /// Adds one, changes [item], or saves a page of settings ([single]). Field
-  /// errors as [ApiException.fieldErrors], by the fields' names.
-  Future<ContentSaved> saveContent(
-    String appId,
-    String kind,
-    ContentInput input, {
-    String? item,
-    String? parent,
-    bool single = false,
-  });
-  Future<void> deleteContent(
-    String appId,
-    String kind,
-    String id, {
-    String? parent,
-  });
-
-  /// Up or down in its list.
-  Future<void> moveContent(
-    String appId,
-    String kind,
-    String id, {
-    required bool up,
-    String? parent,
-  });
-
-  /// Presses one of the entry's buttons.
-  Future<ContentActed> actOnContent(
-    String appId,
-    String kind,
-    String id,
-    String action, {
-    Map<String, String> values = const {},
-    String? parent,
-  });
-
-  /// Sends a photo for an entry; its ID goes with the form.
-  Future<String> uploadContentPicture(String appId, Uint8List bytes);
+  /// 315 Everything the app holds, whatever its type, changed with the
+  /// dashboard's rules.
+  ContentSource content(String appId);
 
   // 315 The contract with Yallapp, for the account's owner. Signing: a code
   // to its email, the code's proof, then the signature.
@@ -735,10 +675,6 @@ abstract class OwnerApi {
   Future<void> sendContractCode();
   Future<String> checkContractCode(String code);
   Future<ContractState> signContract(ContractSignature signature);
-
-  /// 315 The dashboard's pages that open inside the app, and a ticket for one.
-  Future<List<WebPageGroup>> webPages(String appId);
-  Future<WebPageTicket> openWebPage(String appId, String path);
 
   // 125 A school's day.
   Future<SchoolToday> schoolToday(String appId);

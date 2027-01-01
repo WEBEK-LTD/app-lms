@@ -5,9 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/api/content_models.dart';
-import '../../core/providers.dart';
 import '../../core/routing/paths.dart';
-import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/adaptive.dart';
@@ -15,9 +13,11 @@ import '../../core/widgets/contact.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import '../studio/studio_widgets.dart';
-import 'content_action_sheet.dart';
+import 'content_blocks.dart';
 import 'content_common.dart';
+import 'content_icons.dart';
 import 'content_photos.dart';
+import 'content_runner.dart';
 
 /// 315 An entry in full: its photos, its page on the web, everything it
 /// holds, what belongs to it (a hotel's rooms) and the dashboard's buttons.
@@ -27,12 +27,16 @@ class ContentItemScreen extends ConsumerStatefulWidget {
     required this.kind,
     required this.id,
     this.parent,
+    this.picks = const {},
     this.onGone,
   });
 
   final String kind;
   final String id;
   final String? parent;
+
+  /// 326 Chosen on the page before it (a period).
+  final Map<String, String> picks;
 
   /// Beside its list (no way back of its own): called when it is deleted.
   final VoidCallback? onGone;
@@ -41,10 +45,24 @@ class ContentItemScreen extends ConsumerStatefulWidget {
   ConsumerState<ContentItemScreen> createState() => _ContentItemScreenState();
 }
 
-class _ContentItemScreenState extends ConsumerState<ContentItemScreen> {
+class _ContentItemScreenState extends ConsumerState<ContentItemScreen>
+    with ContentRunner {
+  @override
+  OpenFile get files => contentFileOpener(
+    context,
+    ref,
+    widget.kind,
+    id: widget.id,
+    parent: widget.parent,
+    picks: _picks,
+  );
+
   ContentItem? _item;
   Object? _error;
-  String? _busy;
+  late Map<String, String> _picks = {...widget.picks};
+
+  /// Another choice was made: the page stays while it reads.
+  bool _reading = false;
 
   /// This page made the change itself and has the answer already.
   bool _mine = false;
@@ -57,14 +75,10 @@ class _ContentItemScreenState extends ConsumerState<ContentItemScreen> {
 
   Future<void> _load() async {
     try {
-      final item = await ref
-          .read(apiProvider)
-          .contentItem(
-            ref.read(appIdProvider),
-            widget.kind,
-            widget.id,
-            parent: widget.parent,
-          );
+      final item = await contentSource(
+        context,
+        ref,
+      ).item(widget.kind, widget.id, parent: widget.parent, picks: _picks);
       if (mounted) {
         setState(() {
           _item = item;
@@ -97,53 +111,21 @@ class _ContentItemScreenState extends ConsumerState<ContentItemScreen> {
   }
 
   Future<void> _act(ContentAction action) async {
-    var values = action.values;
-    if (action.fields.isNotEmpty) {
-      final acted = await showContentAction(
-        context,
-        action,
-        (values) => _send(action, values),
-      );
-      if (acted == null || !mounted) return;
-      return _done(acted);
-    }
-    if (action.confirm != null) {
-      final ok = await confirm(
-        context,
-        title: action.label,
-        text: action.confirm,
-        action: action.label,
-        destructive: action.tone == 'danger',
-      );
-      if (!ok || !mounted) return;
-    }
-    setState(() => _busy = action.id);
-    try {
-      final acted = await _send(action, values);
-      if (mounted) _done(acted);
-    } on Object catch (e) {
-      if (mounted) showError(context, e);
-    } finally {
-      if (mounted) setState(() => _busy = null);
-    }
+    final acted = await press(
+      action,
+      (input) => contentSource(context, ref).act(
+        widget.kind,
+        action.id,
+        id: widget.id,
+        input: input,
+        parent: widget.parent,
+        picks: _picks,
+      ),
+    );
+    if (acted != null && mounted) _done(acted);
   }
 
-  Future<ContentActed> _send(
-    ContentAction action,
-    Map<String, String> values,
-  ) => ref
-      .read(apiProvider)
-      .actOnContent(
-        ref.read(appIdProvider),
-        widget.kind,
-        widget.id,
-        action.id,
-        values: values,
-        parent: widget.parent,
-      );
-
   void _done(ContentActed acted) {
-    showMessage(context, acted.message ?? context.l10n.saved);
     if (acted.item != null) setState(() => _item = acted.item);
     _changed();
     if (acted.item == null) _gone();
@@ -159,16 +141,12 @@ class _ContentItemScreenState extends ConsumerState<ContentItemScreen> {
       destructive: true,
     );
     if (!ok || !mounted) return;
-    setState(() => _busy = 'delete');
+    setState(() => busy = 'delete');
     try {
-      await ref
-          .read(apiProvider)
-          .deleteContent(
-            ref.read(appIdProvider),
-            widget.kind,
-            item.id,
-            parent: widget.parent,
-          );
+      await contentSource(
+        context,
+        ref,
+      ).delete(widget.kind, item.id, parent: widget.parent);
       if (!mounted) return;
       showMessage(context, l10n.entryDeleted);
       _changed();
@@ -176,7 +154,7 @@ class _ContentItemScreenState extends ConsumerState<ContentItemScreen> {
     } on Object catch (e) {
       if (mounted) showError(context, e);
     } finally {
-      if (mounted) setState(() => _busy = null);
+      if (mounted) setState(() => busy = null);
     }
   }
 
@@ -185,7 +163,7 @@ class _ContentItemScreenState extends ConsumerState<ContentItemScreen> {
     final l10n = context.l10n;
     final item = _item;
     final kind = ref
-        .watch(contentKindsProvider)
+        .watch(contentKindsOf(ContentScope.of(context)))
         .value
         ?.where((k) => k.id == widget.kind)
         .firstOrNull;
@@ -195,7 +173,7 @@ class _ContentItemScreenState extends ConsumerState<ContentItemScreen> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: widget.onGone == null,
-        title: Text(kind?.label ?? item?.title ?? ''),
+        title: Text(item?.label ?? kind?.label ?? item?.title ?? ''),
         actions: [
           if (item?.canEdit ?? false)
             IconButton(
@@ -203,10 +181,11 @@ class _ContentItemScreenState extends ConsumerState<ContentItemScreen> {
               tooltip: l10n.edit,
               icon: const Icon(AppIcons.edit),
               onPressed: () => context.push(
-                Paths.contentForm(
+                Paths.contentFormOf(
                   widget.kind,
                   item: widget.id,
                   parent: widget.parent,
+                  root: contentRoot(context, ref),
                 ),
               ),
             ),
@@ -215,35 +194,67 @@ class _ContentItemScreenState extends ConsumerState<ContentItemScreen> {
               key: const ValueKey('content-delete'),
               tooltip: l10n.delete,
               icon: const Icon(AppIcons.delete),
-              onPressed: _busy != null ? null : () => _delete(item!),
+              onPressed: busy != null ? null : () => _delete(item!),
             ),
         ],
       ),
-      body: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 200),
-        child: item != null
-            ? RefreshIndicator(
-                onRefresh: _load,
-                child: _Body(
-                  item: item,
-                  busy: _busy,
-                  onAction: _act,
-                  onChild: (child) => context.push(
-                    Paths.contentList(child.collection, parent: widget.id),
-                  ),
-                ),
-              )
-            : _error != null
-            ? ErrorState(
-                error: _error!,
-                onRetry: () {
-                  setState(() => _error = null);
-                  unawaited(_load());
-                },
-              )
-            : const LoadingState(),
+      body: Stack(
+        children: [
+          Positioned.fill(child: _shown(item)),
+          if (_reading)
+            const Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: LinearProgressIndicator(minHeight: 2),
+            ),
+        ],
       ),
     );
+  }
+
+  Widget _shown(ContentItem? item) => AnimatedSwitcher(
+    duration: const Duration(milliseconds: 200),
+    child: item != null
+        ? RefreshIndicator(
+            onRefresh: _load,
+            child: _Body(
+              item: item,
+              busy: busy,
+              onAction: _act,
+              onPick: _pick,
+              onFile: files,
+              onChild: (child) => unawaited(
+                openContent(
+                  context,
+                  ref,
+                  child.to ?? ContentTo(child.collection, parent: widget.id),
+                ),
+              ),
+            ),
+          )
+        : _error != null
+        ? ErrorState(
+            error: _error!,
+            onRetry: () {
+              setState(() => _error = null);
+              unawaited(_load());
+            },
+          )
+        : const LoadingState(),
+  );
+
+  Future<void> _pick(String name, String value) async {
+    final item = _item;
+    setState(() {
+      _picks = {
+        for (final p in item?.picks ?? const <ContentPick>[]) p.name: p.value,
+        name: value,
+      };
+      _reading = true;
+    });
+    await _load();
+    if (mounted) setState(() => _reading = false);
   }
 }
 
@@ -253,12 +264,16 @@ class _Body extends StatelessWidget {
     required this.busy,
     required this.onAction,
     required this.onChild,
+    required this.onPick,
+    required this.onFile,
   });
 
   final ContentItem item;
   final String? busy;
   final ValueChanged<ContentAction> onAction;
   final ValueChanged<ContentChild> onChild;
+  final void Function(String name, String value) onPick;
+  final OpenFile onFile;
 
   @override
   Widget build(BuildContext context) {
@@ -272,6 +287,8 @@ class _Body extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (item.picks.isNotEmpty)
+                ContentPicks(picks: item.picks, onChanged: onPick),
               if (item.imageUrls.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
@@ -297,7 +314,7 @@ class _Body extends StatelessWidget {
                     if (item.subtitle != null)
                       Padding(
                         padding: const EdgeInsets.only(top: 4),
-                        child: Text(
+                        child: PartsText(
                           item.subtitle!,
                           style: TextStyle(
                             fontSize: 16,
@@ -330,17 +347,35 @@ class _Body extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     child: Column(
                       children: [
-                        for (final child in item.children)
+                        for (final (i, child) in item.children.indexed)
                           ListTile(
-                            key: ValueKey('child-${child.collection}'),
+                            // The same kind may be there twice, with other choices.
+                            key: ValueKey(
+                              item.children.indexWhere(
+                                        (x) => x.collection == child.collection,
+                                      ) ==
+                                      i
+                                  ? 'child-${child.collection}'
+                                  : 'child-${child.collection}-$i',
+                            ),
+                            leading: child.icon == null
+                                ? null
+                                : Icon(contentIcon(child.icon!)),
                             title: Text(child.label),
+                            subtitle: child.detail == null
+                                ? null
+                                : PartsText(child.detail!),
                             trailing: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Text(
-                                  context.number(child.count),
-                                  style: TextStyle(fontSize: 15, color: c.ink2),
-                                ),
+                                if (child.count != null)
+                                  Text(
+                                    context.number(child.count!),
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      color: c.ink2,
+                                    ),
+                                  ),
                                 const SizedBox(width: 6),
                                 DirectionalIcon(
                                   AppIcons.forward,
@@ -356,7 +391,12 @@ class _Body extends StatelessWidget {
                   ),
                 ),
               for (final section in item.sections)
-                ContentSectionView(section: section),
+                ContentSectionView(
+                  section: section,
+                  busy: busy,
+                  onAction: onAction,
+                  onFile: onFile,
+                ),
             ],
           ),
         ),
@@ -403,285 +443,6 @@ class _LinkCard extends ConsumerWidget {
               ),
             ],
           ),
-        ],
-      ),
-    );
-  }
-}
-
-/// The dashboard's buttons for an entry.
-class ContentButtons extends StatelessWidget {
-  const ContentButtons({
-    super.key,
-    required this.actions,
-    required this.busy,
-    required this.onAction,
-  });
-
-  final List<ContentAction> actions;
-  final String? busy;
-  final ValueChanged<ContentAction> onAction;
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final half = (box.maxWidth - 10) / 2;
-      return Wrap(
-        spacing: 10,
-        runSpacing: 10,
-        children: [
-          for (final a in actions)
-            SizedBox(
-              // The main one, or a long name, takes the line.
-              width:
-                  actions.length == 1 ||
-                      a.tone == 'primary' ||
-                      a.label.length > half / 10
-                  ? box.maxWidth
-                  : half,
-              child: BigButton(
-                key: ValueKey('act-${a.id}'),
-                label: a.label,
-                filled: a.tone == 'primary',
-                danger: a.tone == 'danger',
-                busy: busy == a.id,
-                onPressed: busy != null ? null : () => onAction(a),
-              ),
-            ),
-        ],
-      );
-    },
-  );
-}
-
-/// A titled group of an entry's facts, text and lines.
-class ContentSectionView extends StatelessWidget {
-  const ContentSectionView({
-    super.key,
-    required this.section,
-    this.padded = false,
-  });
-
-  final ContentSection section;
-
-  /// Inside a list with its own padding.
-  final bool padded;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.yb;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (section.title != null)
-          SectionTitle(section.title!, start: padded ? 4 : 20)
-        else
-          const SizedBox(height: 16),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: padded ? 0 : 16),
-          child: Panel(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (section.text != null)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    child: OwnText(
-                      section.text!,
-                      style: const TextStyle(fontSize: 15, height: 1.5),
-                    ),
-                  ),
-                for (final fact in section.facts) FactLine(fact: fact),
-                for (final (i, line) in section.lines.indexed) ...[
-                  if (i > 0 || section.facts.isNotEmpty || section.text != null)
-                    Divider(
-                      height: 1,
-                      indent: 16,
-                      endIndent: 16,
-                      color: c.line,
-                    ),
-                  _LineView(line: line),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-final _pin = RegExp(
-  r'^\s*(-?\d{1,3}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$',
-);
-
-/// A page or a file of the dashboard needs its session: it opens in the app,
-/// signed in. Null for any other address.
-String? dashboardPageOf(String api, String value) {
-  final url = Uri.tryParse(value);
-  if (url == null || url.scheme != 'https') return null;
-  if (url.host != Uri.parse(api).host) return null;
-  final first = url.pathSegments.firstOrNull;
-  if (first != 'dashboard' && first != 'studio') return null;
-  return '${url.path}${url.hasQuery ? '?${url.query}' : ''}';
-}
-
-/// A fact, and what a touch does with it: a call, a letter, a map, a copy.
-class FactLine extends ConsumerWidget {
-  const FactLine({super.key, required this.fact});
-
-  final ContentFact fact;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final c = context.yb;
-    final l10n = context.l10n;
-    final value = fact.value;
-    final ltr = fact.kind != FactKind.text && fact.kind != FactKind.map;
-
-    void copy() => copyText(context, value, l10n.valueCopied);
-    String map() {
-      final pin = _pin.firstMatch(value);
-      final platform = Theme.of(context).platform;
-      return pin == null
-          ? mapsUrl(platform, query: value)
-          : mapsUrl(
-              platform,
-              lat: double.parse(pin.group(1)!),
-              lng: double.parse(pin.group(2)!),
-            );
-    }
-
-    final buttons = switch (fact.kind) {
-      FactKind.phone => [
-        (
-          AppIcons.phone,
-          l10n.call,
-          () => openLink(context, ref, telUrl(value)),
-        ),
-        (
-          AppIcons.whatsapp,
-          l10n.whatsappAction,
-          () => openLink(context, ref, whatsappUrl(value)),
-        ),
-      ],
-      FactKind.email => [
-        (
-          AppIcons.email,
-          l10n.emailAction,
-          () => openLink(context, ref, 'mailto:$value'),
-        ),
-      ],
-      FactKind.link => [
-        (
-          AppIcons.web,
-          l10n.openLinkAction,
-          () {
-            final page = dashboardPageOf(
-              ref.read(configProvider).apiBaseUrl,
-              value,
-            );
-            if (page == null) {
-              openLink(context, ref, value);
-            } else {
-              context.push(Paths.sitePage(page, fact.label));
-            }
-          },
-        ),
-      ],
-      FactKind.map => [
-        (AppIcons.map, l10n.openInMaps, () => openLink(context, ref, map())),
-      ],
-      FactKind.code => [(AppIcons.copy, l10n.copyValue, copy)],
-      FactKind.text => const <(IconData, String, VoidCallback)>[],
-    };
-    return InkWell(
-      onLongPress: copy,
-      onTap: buttons.isEmpty ? null : buttons.first.$3,
-      child: Padding(
-        padding: EdgeInsetsDirectional.fromSTEB(
-          16,
-          buttons.isEmpty ? 8 : 2,
-          buttons.isEmpty ? 16 : 4,
-          buttons.isEmpty ? 8 : 2,
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    fact.label,
-                    style: TextStyle(fontSize: 13, color: c.ink2),
-                  ),
-                  const SizedBox(height: 2),
-                  ltr
-                      ? Text(
-                          value,
-                          textDirection: TextDirection.ltr,
-                          style: const TextStyle(fontSize: 15, height: 1.4),
-                        )
-                      : OwnText(
-                          value,
-                          style: const TextStyle(fontSize: 15, height: 1.4),
-                        ),
-                ],
-              ),
-            ),
-            for (final (icon, label, run) in buttons)
-              IconButton(tooltip: label, icon: Icon(icon), onPressed: run),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _LineView extends StatelessWidget {
-  const _LineView({required this.line});
-
-  final ContentLine line;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.yb;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (line.imageUrl != null) ...[
-            ContentThumb(url: line.imageUrl, icon: '', size: 44),
-            const SizedBox(width: 12),
-          ],
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                OwnText(
-                  line.title,
-                  style: const TextStyle(fontSize: 15, height: 1.4),
-                ),
-                if (line.detail != null)
-                  OwnText(
-                    line.detail!,
-                    style: TextStyle(fontSize: 13, height: 1.4, color: c.ink2),
-                  ),
-              ],
-            ),
-          ),
-          if (line.amount != null) ...[
-            const SizedBox(width: 12),
-            Text(
-              isolate(line.amount!),
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
-            ),
-          ],
         ],
       ),
     );

@@ -37,6 +37,27 @@ class OwnText extends StatelessWidget {
   );
 }
 
+/// 327 Short parts on one line ("Nour Hadi · 12/10/2026"), each kept whole, in
+/// the screen's order; anything else as [OwnText].
+class PartsText extends StatelessWidget {
+  const PartsText(this.text, {super.key, this.style, this.maxLines});
+
+  final String text;
+  final TextStyle? style;
+  final int? maxLines;
+
+  @override
+  Widget build(BuildContext context) =>
+      text.contains(' · ') && !text.contains('\n')
+      ? Text(
+          text.split(' · ').map(isolate).join(' · '),
+          maxLines: maxLines,
+          overflow: maxLines == null ? null : TextOverflow.ellipsis,
+          style: style,
+        )
+      : OwnText(text, style: style, maxLines: maxLines);
+}
+
 extension L10nContext on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
   String get lang => Localizations.localeOf(this).languageCode;

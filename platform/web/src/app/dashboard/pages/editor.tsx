@@ -15,6 +15,7 @@ import { BLOCK_GROUPS, BLOCK_HINTS, BLOCK_ICONS, BLOCK_LABELS, CARD_LABELS, CORN
 import { duplicatePage, moveById, moveItem, newBlock, pageLinks, rebased, renamePageLinks, switchDefaultLanguage, uniqueSlug } from "@/lib/pages/model";
 import { DraftSaves } from "@/lib/pages/draft-saves";
 import { parkedBlocks, withParked } from "@/lib/pages/parked";
+import { layoutProblem } from "@/lib/pages/problem";
 import type { BlockIssue } from "@/lib/pages/validate";
 import { actionProblem, blockProblem, type ScreenOption } from "@/lib/pages/sources";
 import { translated } from "@/lib/pages/translate";
@@ -59,7 +60,7 @@ import { appLanguageName } from "@/lib/i18n/language-names";
 import { useDashFormat, useDashLang, useDashT, useKnownText } from "@/components/dashboard-i18n";
 import { formatList } from "@/i18n/format";
 import { richText } from "@/i18n/rich";
-import type { DashKey, DashT } from "@/i18n/dashboard";
+import type { DashKey } from "@/i18n/dashboard";
 import { SOURCE_NAMES } from "@/lib/pages/sources";
 import { LanguageList } from "../languages/language-list";
 import type { Plan } from "@/lib/plans";
@@ -107,24 +108,6 @@ const HEADER_ICON_TEXT: Record<HeaderIcon, DashKey> = {
   chat: "pages.headerIconChat",
   account: "pages.headerIconAccount",
 };
-
-/**
- * 56 A problem the layout's check found ("Page "Home", block 2 (Banner): The
- * heading can have at most 200 characters."): where it is and what it is, each
- * in the dashboard's language when the words are known.
- */
-function layoutProblem(text: string, t: DashT, known: (english: string) => string): string {
-  const match = text.match(/^(.*): ([A-Z][^:]*)$/);
-  if (!match) return known(text);
-  const where = match[1]!
-    .replace(/Page "(.*?)"/g, (_, name: string) => t("pages.wherePage", { name }))
-    .replace(/Page (\d+)/g, (_, n: string) => t("pages.wherePageN", { n }))
-    .replace(/block (\d+)/g, (_, n: string) => t("pages.whereBlock", { n }))
-    .replace(/Tab (\d+)/g, (_, n: string) => t("pages.whereTab", { n }))
-    .replace(/\(([^)]+)\)/g, (_, name: string) => `(${known(name)})`)
-    .replace(/^(Look|Languages|Tabs)$/, (name) => known(name));
-  return `${where}: ${known(match[2]!)}`;
-}
 
 const AUTOSAVE_MS = 1200;
 /** 82.4 A save that didn't reach the server is sent again this much later. */

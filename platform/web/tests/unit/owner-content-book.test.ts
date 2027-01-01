@@ -122,6 +122,15 @@ describe("315 bookings from the phone", () => {
     expect((await saved()).services[0]!.sample).toBe(false);
   });
 
+  it("brings services in from a table, and takes the samples out at once", async () => {
+    await open(null, { ...SETUP, services: SETUP.services.map((s) => ({ ...s, sample: s.id === 3 })) });
+    expect((await settings("services-import", { table: "name,price,duration\nHaircut,200,30" })).body.message).toMatch(/^Imported: 1 added/);
+    expect((await saved()).services.map((s) => s.name)).toEqual(["Yoga", "Spin", "Haircut"]);
+    expect((await get("services")).head[0].actions[0].id).toBe("samples_out");
+    expect((await act("services", "samples_out")).status).toBe(200);
+    expect((await saved()).services.map((s) => s.name)).toEqual(["Yoga", "Haircut"]);
+  });
+
   it("adds a doctor with their services, week and days off", async () => {
     await open("clinic");
     const form = await get("team/form");

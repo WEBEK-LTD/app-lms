@@ -10,6 +10,7 @@ import { LANG_INFO } from "@/i18n/config";
 import { count, day, fact, field, idOf, joined, person, pictures, price, saves, section } from "../build";
 import type { Collection, Content, Detail, Line } from "../types";
 import { onePicture, sampleMark, setupOf, usersOf, zoneDay, zoneOf } from "./learn-kit";
+import { samplesIn, samplesOut } from "./papers";
 
 /** 315 An academy with many teachers (105.3): its teachers, who applied to teach, and what each is owed. */
 
@@ -32,6 +33,7 @@ export const teachers: Collection = {
   label: (c) => c.t("teachers.title"),
   addLabel: (c) => c.t("teachers.add"),
   empty: (c) => c.t("teachers.noneYet"),
+  head: (c) => samplesIn(c, "teachers"),
   filters: (c) => [
     { value: "active", label: c.t("teachers.active") },
     { value: "suspended", label: c.t("teachers.suspended") },
@@ -128,6 +130,7 @@ export const teachers: Collection = {
   },
   remove: { action: deleteTeacherAction },
   acts: {
+    ...samplesOut("teachers"),
     suspend: { action: setTeacherStatusAction, data: (_c, _id, _v, data) => data.set("active", "false") },
     allow: { action: setTeacherStatusAction, data: (_c, _id, _v, data) => data.set("active", "true") },
   },

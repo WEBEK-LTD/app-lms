@@ -7,7 +7,7 @@ import { getDashT, type DashKey } from "@/i18n/dashboard";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { customAppKit } from "@/lib/custom-apps";
-import { KIT_ART, KIT_DRAFT_FIELDS, KIT_LANGS, KIT_MANUAL_FIELDS, KIT_SHOT_SIZES, KIT_TEXT_FIELDS, KIT_TEXT_LIMITS, KIT_URL_FIELDS, kitShots, type KitLang } from "@/lib/custom-apps/kit";
+import { KIT_ART, KIT_DRAFT_FIELDS, KIT_LANGS, KIT_MANUAL_FIELDS, KIT_SHOT_SIZES, KIT_TEXT_FIELDS, KIT_TEXT_LIMITS, KIT_URL_FIELDS, kitFileName, kitShots, type KitLang } from "@/lib/custom-apps/kit";
 import { getStore } from "@/lib/data";
 import { DownloadAll, KitImage, KitTextsForm, type KitGroup } from "./kit-forms";
 import { AdminTitle } from "@/app/admin/title";
@@ -19,15 +19,6 @@ const t = getDashT("en");
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const SIZE_LABEL = { "iphone-6.9": "customApps.sizeIphone69", "iphone-6.5": "customApps.sizeIphone65", "android-phone": "customApps.sizeAndroid" } as const satisfies Record<string, DashKey>;
 const LANG_LABEL = { en: "customApps.langEn", ar: "customApps.langAr" } as const satisfies Record<KitLang, DashKey>;
-
-/** A file name for an image, for downloads and the zip (store/art/… as in the repository). */
-function fileOf(key: string, url: string): string {
-  const ext = /\.jpe?g($|\?)/i.test(url) ? "jpg" : "png";
-  if (key === "featureGraphic") return `google-play-feature-graphic-1024x500.${ext}`;
-  if (key === "iosIcon") return `app-store-icon-1024.${ext}`;
-  if (key === "playIcon") return `google-play-icon-512.${ext}`;
-  return `${key.replace(/^shot\//, "screenshots/")}.${ext}`;
-}
 
 /**
  * 255 Admin › Custom apps › Store kit: a custom app's screenshots of every
@@ -44,7 +35,7 @@ export default async function CustomAppKitPage({ params }: PageProps<"/admin/cus
   const kit = customAppKit(customApp);
   const replaced = new Set(Object.keys(customApp.kit?.images ?? {}));
   const imageText = { download: t("customApps.download"), replace: t("customApps.replace"), replaced: t("customApps.replaced"), backToOriginal: t("customApps.backToOriginal") };
-  const allFiles = Object.entries(kit.images).map(([key, url]) => ({ url, name: fileOf(key, url) }));
+  const allFiles = Object.entries(kit.images).map(([key, url]) => ({ url, name: kitFileName(key, url) }));
 
   const groups: KitGroup[] = [
     ...KIT_LANGS.map((lang) => ({
@@ -95,7 +86,7 @@ export default async function CustomAppKitPage({ params }: PageProps<"/admin/cus
           </h2>
           <div className="flex flex-wrap gap-4">
             {KIT_ART.filter((key) => kit.images[key]).map((key) => (
-              <KitImage key={key} customAppId={customApp.id} imageKey={key} url={kit.images[key]!} label={t(`customApps.${key}` as DashKey)} fileName={fileOf(key, kit.images[key]!)} replaced={replaced.has(key)} text={imageText} />
+              <KitImage key={key} customAppId={customApp.id} imageKey={key} url={kit.images[key]!} label={t(`customApps.${key}` as DashKey)} fileName={kitFileName(key, kit.images[key]!)} replaced={replaced.has(key)} text={imageText} />
             ))}
           </div>
         </section>
@@ -120,7 +111,7 @@ export default async function CustomAppKitPage({ params }: PageProps<"/admin/cus
                         imageKey={shot.key}
                         url={shot.url}
                         label={shot.key.split("/").pop()!}
-                        fileName={fileOf(shot.key, shot.url).split("/").join("-")}
+                        fileName={kitFileName(shot.key, shot.url).split("/").join("-")}
                         replaced={replaced.has(shot.key)}
                         text={imageText}
                       />

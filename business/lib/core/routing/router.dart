@@ -20,6 +20,7 @@ import '../../features/chat/chat_screen.dart';
 import '../../features/contract/contract_data.dart';
 import '../../features/contract/contract_screen.dart';
 import '../../features/contract/contract_sign_screen.dart';
+import '../../features/content/content_common.dart';
 import '../../features/content/content_form_screen.dart';
 import '../../features/content/content_home_screen.dart';
 import '../../features/content/content_item_screen.dart';
@@ -87,8 +88,6 @@ import '../../features/staff/staff_home_screen.dart';
 import '../../features/staff/staff_more_screen.dart';
 import '../../features/staff/staff_shell.dart';
 import '../../features/staff/staff_work.dart';
-import '../../features/web/site_page_screen.dart';
-import '../../features/web/site_pages_screen.dart';
 import '../../features/vip/vip_screen.dart';
 import '../api/models.dart';
 import '../session.dart';
@@ -499,7 +498,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           // 315 Everything the app holds.
           GoRoute(
             path: Paths.manage,
-            builder: (_, _) => const ContentHomeScreen(),
+            builder: (_, _) => const ContentHomeScreen(settings: false),
           ),
           GoRoute(
             path: Paths.more,
@@ -663,61 +662,104 @@ final routerProvider = Provider<GoRouter>((ref) {
       full(Paths.contractSign, (_) => const ContractSignScreen()),
       full(Paths.contractFirst, (_) => const ContractScreen(blocking: true)),
       full(TeamPaths.contracts, (_) => const StaffContractsScreen()),
-      // 315 The website's own pages, inside the app.
-      full(Paths.allSettings, (_) => const SitePagesScreen(), wide: true),
-      full(
-        '/site-page',
-        (s) => SitePageScreen(
-          path: s.uri.queryParameters['path'] ?? '',
-          title: s.uri.queryParameters['title'],
+      // 315 Everything the app holds; 326 and the whole admin, for the team.
+      GoRoute(
+        path: TeamPaths.admin,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, _) =>
+            WidePage(child: ContentHomeScreen(title: context.l10n.adminPages)),
+      ),
+      GoRoute(
+        path: Paths.allSettings,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, _) => WidePage(
+          child: ContentHomeScreen(
+            title: context.l10n.allSettings,
+            settings: true,
+          ),
         ),
-        wide: true,
       ),
-      full(TeamPaths.pages, (_) => const SitePagesScreen(team: true)),
-      full(
-        '/yallapp/page',
-        (s) => SitePageScreen(
-          path: s.uri.queryParameters['path'] ?? '',
-          title: s.uri.queryParameters['title'],
-          team: true,
+      GoRoute(
+        path: '/yallapp/as/:app',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (_, s) => WidePage(
+          child: ContentScope(
+            app: s.pathParameters['app'],
+            child: const ContentHomeScreen(),
+          ),
         ),
-        wide: true,
       ),
-      // 315 Everything the app holds.
-      full(
-        '/content/:kind',
-        (s) => ContentListScreen(
-          key: ValueKey(s.uri.toString()),
-          kind: s.pathParameters['kind']!,
-          parent: s.uri.queryParameters['parent'],
+      for (final root in const [
+        '/content',
+        '/yallapp/content',
+        '/yallapp/as/:app/content',
+      ]) ...[
+        full(
+          '$root/:kind',
+          (s) => _scoped(
+            s,
+            ContentListScreen(
+              key: ValueKey(s.uri.toString()),
+              kind: s.pathParameters['kind']!,
+              parent: s.uri.queryParameters['parent'],
+              filter: s.uri.queryParameters['filter'],
+              picks: _picks(s.uri),
+            ),
+          ),
+          wide: true,
         ),
-        wide: true,
-      ),
-      full(
-        '/content/:kind/form',
-        (s) => ContentFormScreen(
-          kind: s.pathParameters['kind']!,
-          item: s.uri.queryParameters['item'],
-          parent: s.uri.queryParameters['parent'],
+        full(
+          '$root/:kind/form',
+          (s) => _scoped(
+            s,
+            ContentFormScreen(
+              kind: s.pathParameters['kind']!,
+              item: s.uri.queryParameters['item'],
+              parent: s.uri.queryParameters['parent'],
+            ),
+          ),
+          wide: true,
         ),
-        wide: true,
-      ),
-      full(
-        '/content/:kind/settings',
-        (s) => ContentFormScreen(kind: s.pathParameters['kind']!, single: true),
-      ),
-      full(
-        '/content/:kind/items/:id',
-        (s) => ContentItemScreen(
-          key: ValueKey(s.uri.toString()),
-          kind: s.pathParameters['kind']!,
-          id: s.pathParameters['id']!,
-          parent: s.uri.queryParameters['parent'],
+        full(
+          '$root/:kind/settings',
+          (s) => _scoped(
+            s,
+            ContentFormScreen(
+              key: ValueKey(s.uri.toString()),
+              kind: s.pathParameters['kind']!,
+              parent: s.uri.queryParameters['parent'],
+              picks: _picks(s.uri),
+              single: true,
+            ),
+          ),
         ),
-        wide: true,
-      ),
+        full(
+          '$root/:kind/items/:id',
+          (s) => _scoped(
+            s,
+            ContentItemScreen(
+              key: ValueKey(s.uri.toString()),
+              kind: s.pathParameters['kind']!,
+              id: s.pathParameters['id']!,
+              parent: s.uri.queryParameters['parent'],
+              picks: _picks(s.uri),
+            ),
+          ),
+          wide: true,
+        ),
+      ],
     ],
   );
   ref.onDispose(router.dispose);
   return router;
 });
+
+/// 326 What was chosen on the page before (a period), from its address.
+Map<String, String> _picks(Uri uri) => {
+  for (final e in uri.queryParameters.entries)
+    if (e.key.startsWith('pick.')) e.key.substring(5): e.value,
+};
+
+/// 326 On a client's app when the address has one.
+Widget _scoped(GoRouterState s, Widget child) =>
+    ContentScope(app: s.pathParameters['app'], child: child);

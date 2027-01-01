@@ -39,7 +39,6 @@ S = [
 ("tmWait_payouts", "Payouts and checks", "تحويلات ومراجعات", "Ödemeler ve kontroller"),
 ("tmWait_deletions", "Account deletion requests", "طلبات حذف حسابات", "Hesap silme talepleri"),
 ("tmWait_deleted_apps", "Deleted apps", "تطبيقات محذوفة", "Silinen uygulamalar"),
-("tmOnWebsite", "Opens on the website", "يفتح على الموقع", "Web sitesinde açılır"),
 ("tmLatest", "Latest", "آخر الأخبار", "Son gelişmeler"),
 ("tmNews_client", "New client", "عميل جديد", "Yeni müşteri"),
 ("tmNews_payment", "Payment", "دفعة", "Ödeme"),
@@ -67,7 +66,6 @@ S = [
 ("tmNoPayments", "No payments", "لا مدفوعات", "Ödeme yok"),
 ("tmHappened", "What happened", "ما الذي حدث", "Olanlar"),
 ("tmTeamNote", "The team's note", "ملاحظة الفريق", "Ekibin notu"),
-("tmOpenAdmin", "Open in the admin", "افتح في لوحة الإدارة", "Yönetim panelinde aç"),
 ("tmOpenSite", "Website", "الموقع", "Web sitesi"),
 # Work
 ("tmPay_paid", "Paid", "مدفوعة", "Ödendi"),

@@ -1,5 +1,5 @@
 import { act, add, at, item, list, openSchool, phone, remove, school } from "./owner-content-school-kit";
-import { PASSWORD, textsOf, world } from "./owner-content-kit";
+import { openedFile, PASSWORD, textsOf, world } from "./owner-content-kit";
 import { beforeEach, describe, expect, it } from "vitest";
 import { hashPassword } from "@/lib/auth/password";
 import { NOW } from "./helpers";
@@ -45,6 +45,9 @@ describe("315 a school's money from the phone", () => {
     expect(given).toMatchObject({ amountCents: 100000, instalmentCents: 25000, given: { method: "cash", paidOn: "2026-10-12", receiptAssetId: expect.any(String) } });
     // The receipt is the dashboard's to show: no address of it here.
     expect(JSON.stringify(await item("salary-advances", advance, teacher))).not.toContain(given.given.receiptAssetId);
+    // 326 It opens as a file, for whoever may see the salaries.
+    expect((await item("salary-advances", advance, teacher)).sections.flatMap((s: { facts: object[] }) => s.facts)).toContainEqual({ label: "Receipt", value: "Receipt.png", kind: "file", file: "receipt" });
+    expect(await openedFile(phone, `salary-advances/items/${advance}/files/receipt`, { parent: teacher })).toMatchObject({ status: 200, name: "Receipt.png", type: "image/png" });
     expect((await phone.save("salary-advances", { instalment: "500" }, { item: advance, parent: teacher })).status).toBe(200);
     expect((await world.store.getSchoolSalaryAdvance(phone.app.id, Number(advance)))!.instalmentCents).toBe(50000);
     expect((await phone.save("advance-repayments", { amount: "5000" }, { parent: advance })).body.errors.amount).toMatch(/^That is more than is left/);
@@ -78,6 +81,10 @@ describe("315 a school's money from the phone", () => {
     const page = await item("payslips", id);
     expect(page).toMatchObject({ can_delete: false, actions: [], status: { label: "Partly paid" } });
     expect(textsOf(page)).toEqual(expect.arrayContaining(["Exam supervision", "Well done"]));
+    const pdf = await openedFile(phone, `payslips/items/${id}/files/pdf`);
+    expect(pdf).toMatchObject({ status: 200, type: "application/pdf", name: expect.stringMatching(/\.pdf$/) });
+    expect(pdf.text.startsWith("%PDF")).toBe(true);
+    expect(await openedFile(phone, "salary-months/items/2026-10/files/csv")).toMatchObject({ name: "salaries-2026-10.csv", text: expect.stringContaining("Mona Adel") });
     expect((await remove("payslip-payments", payment, id)).status).toBe(204);
     expect((await world.store.getSchoolPayslip(phone.app.id, sheet!.id))!.paidCents).toBe(0);
     expect((await act("salary-months", "2026-10", "lock")).status).toBe(200);
@@ -122,7 +129,7 @@ describe("315 a university from the phone", () => {
 
   it("shows its pages once the school is one, and keeps each: changed and deleted", async () => {
     const u = await university();
-    expect((await phone.call("GET", at)).body.items.map((i: { id: string }) => i.id)).toEqual(expect.arrayContaining(["uni-faculties", "uni-programs", "uni-courses", "uni-students", "uni-terms", "uni-registrations", "uni-courses-import"]));
+    expect((await phone.call("GET", at, { query: { v: "2" } })).body.items.map((i: { id: string }) => i.id)).toEqual(expect.arrayContaining(["uni-faculties", "uni-programs", "uni-courses", "uni-students", "uni-terms", "uni-registrations", "uni-courses-import"]));
     expect((await item("uni-programs", u.program))).toMatchObject({ title: "BSc Computer science", subtitle: "Computing" });
     expect(textsOf(await item("uni-programs", u.program))).toEqual(expect.arrayContaining(["CS101 Programming"]));
     expect(textsOf(await item("uni-terms", u.term))).toEqual(expect.arrayContaining(["CS101-01", "09:00–10:30"]));

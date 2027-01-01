@@ -11,6 +11,7 @@ import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/contact.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
+import '../content/content_common.dart';
 import '../more/more_screen.dart' show showBusinessSwitcher;
 import '../studio/studio_widgets.dart';
 import 'contract_data.dart';
@@ -247,7 +248,8 @@ class _Signed extends ConsumerWidget {
           ActionPill(
             icon: AppIcons.download,
             label: context.l10n.contractOpenCopy,
-            onPressed: () => openLink(context, ref, signed.pdfUrl),
+            onPressed: () =>
+                openFileAt(context, ref, signed.pdfUrl, '${signed.number}.pdf'),
           ),
         ],
       ),

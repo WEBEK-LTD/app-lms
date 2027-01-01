@@ -1,3 +1,5 @@
+import '../api/content_models.dart';
+
 /// 59 Every screen's address. Pushes and the Today screen's links use them.
 abstract final class Paths {
   static const splash = '/';
@@ -133,12 +135,8 @@ abstract final class Paths {
   static const contractSign = '/contract/sign';
   static const contractFirst = '/contract-first';
 
-  /// 315 Every page of the dashboard, and one inside the app.
+  /// 326 The app's look, publishing and account, beside what it holds.
   static const allSettings = '/all-settings';
-  static String sitePage(String path, String title) => Uri(
-    path: '/site-page',
-    queryParameters: {'path': path, 'title': title},
-  ).toString();
 
   // 315 The entries of a kind, one in full, its form (a new one without
   // [item]), and a page of settings. [parent]: the entry they belong to.
@@ -150,11 +148,44 @@ abstract final class Paths {
       _content(kind, '/form', {'item': ?item, 'parent': ?parent});
   static String contentSettings(String kind) => _content(kind, '/settings', {});
 
-  static String _content(String kind, String rest, Map<String, String> query) =>
-      Uri(
-        path: '/content/${Uri.encodeComponent(kind)}$rest',
-        queryParameters: query.isEmpty ? null : query,
-      ).toString();
+  /// 326 A page of the content, whatever it is; [root]: the admin's, or a
+  /// client's app.
+  static String contentTo(ContentTo to, {String root = ''}) {
+    final query = {
+      'parent': ?to.parent,
+      for (final e in to.picks.entries) 'pick.${e.key}': e.value,
+    };
+    return switch (to.as) {
+      ContentAs.list => _content(to.kind, '', {
+        ...query,
+        'filter': ?to.filter,
+      }, root: root),
+      ContentAs.item => _content(
+        to.kind,
+        '/items/${Uri.encodeComponent(to.item ?? ContentTo.whole)}',
+        query,
+        root: root,
+      ),
+      ContentAs.single => _content(to.kind, '/settings', query, root: root),
+    };
+  }
+
+  static String contentFormOf(
+    String kind, {
+    String? item,
+    String? parent,
+    required String root,
+  }) => _content(kind, '/form', {'item': ?item, 'parent': ?parent}, root: root);
+
+  static String _content(
+    String kind,
+    String rest,
+    Map<String, String> query, {
+    String root = '',
+  }) => Uri(
+    path: '$root/content/${Uri.encodeComponent(kind)}$rest',
+    queryParameters: query.isEmpty ? null : query,
+  ).toString();
 }
 
 /// 301 The screens of Yallapp's own team.
@@ -190,12 +221,15 @@ abstract final class TeamPaths {
   static const calls = '/yallapp/calls';
   // 315 Who signed their contract and who didn't.
   static const contracts = '/yallapp/contracts';
-  // 315 Every page of the admin, and one inside the app.
-  static const pages = '/yallapp/pages';
-  static String page(String path, String title) => Uri(
-    path: '/yallapp/page',
-    queryParameters: {'path': path, 'title': title},
-  ).toString();
+
+  /// 326 The whole admin.
+  static const admin = '/yallapp/admin';
+  static const root = '/yallapp';
+
+  /// 326 A client's app, as the client has it: its menu, and the content
+  /// under it.
+  static String asClient(String app) =>
+      '/yallapp/as/${Uri.encodeComponent(app)}';
   static const reviews = '/yallapp/reviews';
 
   static const tabs = {home, mail, clients, work, more};

@@ -363,7 +363,7 @@ void main() {
       await app.pump(tester);
       await push(tester, app, TeamPaths.thread('c-3'));
       await tapOn(tester, find.textContaining('invoice-december.pdf'));
-      expect(app.opened.single, contains('/staff/file'));
+      expect(app.desk.opened.keys.single, contains('invoice-december.pdf'));
       await tapOn(tester, find.text('See as designed'));
       expect(find.byKey(const ValueKey('mail-page')), findsOneWidget);
       await tapOn(tester, find.text('Show pictures'));

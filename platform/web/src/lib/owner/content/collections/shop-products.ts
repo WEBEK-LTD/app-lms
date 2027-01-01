@@ -1,5 +1,4 @@
 import { bulkProductsAction, deleteProductAction, saveProductAction, setProductFeaturedAction } from "@/app/actions/catalog";
-import { importAction } from "@/app/actions/import";
 import { removeSamplesAction } from "@/app/actions/samples";
 import type { DashKey } from "@/i18n/dashboard";
 import { detailsFormText, productDetails } from "../../../catalog/details";
@@ -19,6 +18,8 @@ import { specsText } from "../../../selling/specs";
 import { count, dayTime, fact, field, idOf, joined, options, pictures, saves, section } from "../build";
 import type { Collection, Content, Field, Option, Runs, Sent } from "../types";
 import { actingApp, boutiquesOf, boxes, byId, currencyOf, isCatalog, isRestaurant, isShop, kindOf, languageName, money, on, pictureOf, priceOf, productsOf, saidAt, sendTicked, state, ticked } from "./shop-common";
+import { importOf } from "./imports";
+import { samplesIn, samplesOut } from "./papers";
 
 /** 315 Products, a restaurant's Menu (26): each with all it has, its options and variations as entries of its own, and what is done to many at once. */
 
@@ -133,6 +134,7 @@ const products: Collection = {
   label: (c) => labelled(c, "shop.page"),
   addLabel: (c) => labelled(c, "shop.add"),
   empty: (c) => labelled(c, "shop.noneText"),
+  head: (c) => samplesIn(c, "products"),
   filters: async (c) => {
     const [categories, boutiques] = await Promise.all([c.store.listCatalogCategories(c.app.id), boutiquesOf(c)]);
     return [
@@ -393,6 +395,7 @@ const products: Collection = {
   },
   remove: { action: deleteProductAction },
   acts: {
+    ...samplesOut("products"),
     show: { action: (data, owner) => bulk(data, owner), data: (_c, id, _v, data) => bulkOf(data, "publish", [id]) },
     hide: { action: (data, owner) => bulk(data, owner), data: (_c, id, _v, data) => bulkOf(data, "hide", [id]) },
     price: { action: (data, owner) => bulk(data, owner), data: (_c, id, _v, data) => bulkOf(data, "price", [id]) },
@@ -623,46 +626,4 @@ const many: Collection = {
   },
 };
 
-const imported: Collection = {
-  id: "products-import",
-  icon: "upload",
-  group: "content",
-  permission: "catalog",
-  has: isCatalog,
-  single: true,
-  label: (c) => c.t(isRestaurant(c.app) ? "imports.titleMenu" : "imports.titleProducts"),
-  form: async (c) => ({
-    values: { intent: "check", link: "", table: "" },
-    fields: [
-      field.select("intent", c.t("phoneShop.importWhat"), [{ value: "check", label: c.t("imports.check") }, { value: "import", label: c.t("phoneShop.importNow") }], { hint: `${c.t("imports.columnsProducts")} ${c.t("imports.columnsLanguages")}` }),
-      field.url("link", c.t("phoneShop.importLink")),
-      field.long("table", c.t("phoneShop.importTable"), { hint: c.t("phoneShop.importTableHint") }),
-    ],
-  }),
-  save: {
-    action: async (data, owner) => {
-      const { t } = owner;
-      const done = await importAction({ step: "start" }, data);
-      if (done.step === "start") return { message: done.error };
-      if (done.step === "done") {
-        const { added, updated, skipped, pictures: p } = done.report;
-        return { ok: true, message: [t("imports.done", { added, updated }), skipped ? t("imports.skipped", { count: skipped }) : null, p.missed ? t("imports.picturesMissed", { count: p.missed }) : null].filter(Boolean).join("\n") };
-      }
-      const { ready, total, missing, problems, sample } = done.preview;
-      const lines = [
-        t("imports.ready", { ready, total }),
-        missing.length ? t("imports.missing", { fields: missing.map((f) => t(`imports.fields.${f}` as DashKey)).join(", ") }) : null,
-        ...sample.map((r) => [r.name, r.price, r.category].filter(Boolean).join(" · ")),
-        ...(problems.length ? [t("imports.problems"), ...problems.map((r) => `${t("imports.row", { row: r.row })} ${r.name}: ${r.errors.map(owner.k).join(" ")}`)] : []),
-      ];
-      return { ok: true, message: lines.filter(Boolean).join("\n") };
-    },
-    data: (_c, sent, _id, data) => {
-      data.delete("table");
-      const table = sent.values.table?.trim();
-      if (table) data.set("file", new File([table], "products.csv", { type: "text/csv" }));
-    },
-  },
-};
-
-export const PRODUCTS: Collection[] = [products, optionGroups, variants, many, imported];
+export const PRODUCTS: Collection[] = [products, optionGroups, variants, many, importOf("products-import", "products", "catalog")];

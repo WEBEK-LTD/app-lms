@@ -7,6 +7,7 @@ import '../auth/token_manager.dart';
 import '../widgets/digits.dart';
 import 'api_exception.dart';
 import 'content_models.dart';
+import 'content_source.dart';
 import 'contract_models.dart';
 import 'json.dart';
 import '../services/live_activity.dart';
@@ -15,7 +16,6 @@ import 'owner_api.dart';
 import 'realty_models.dart';
 import 'shop_models.dart';
 import 'staff_models.dart';
-import 'web_page_models.dart';
 
 const _publicKey = 'yb.public';
 const _retriedKey = 'yb.retried';
@@ -186,6 +186,17 @@ class HttpOwnerApi implements OwnerApi {
   @override
   Future<String> passwordResetLink() async =>
       str(await _send('GET', '/auth/password-reset', public: true), 'url');
+
+  @override
+  Future<String> askPasswordReset(String email) async => str(
+    await _send(
+      'POST',
+      '/auth/password-reset',
+      body: {'email': email},
+      public: true,
+    ),
+    'message',
+  );
 
   // Account
 
@@ -1727,120 +1738,8 @@ class HttpOwnerApi implements OwnerApi {
   );
 
   // 315 Everything the app holds.
-
-  String _content(String appId, String kind, [String? item]) =>
-      '${_app(appId)}/content/${Uri.encodeComponent(kind)}'
-      '${item == null ? '' : '/items/${Uri.encodeComponent(item)}'}';
-
   @override
-  Future<List<ContentKind>> contentKinds(String appId) async => listOf(
-    await _get('${_app(appId)}/content'),
-    'items',
-    ContentKind.fromJson,
-  );
-
-  @override
-  Future<ContentPage> contentList(
-    String appId,
-    String kind, {
-    int page = 1,
-    String? filter,
-    String? search,
-    String? parent,
-  }) async => ContentPage.fromJson(
-    await _get(
-      _content(appId, kind),
-      query: {
-        'page': page,
-        'filter': ?filter,
-        if (search != null && search.isNotEmpty) 'q': search,
-        'parent': ?parent,
-      },
-    ),
-  );
-
-  @override
-  Future<ContentItem> contentItem(
-    String appId,
-    String kind,
-    String id, {
-    String? parent,
-  }) async => ContentItem.fromJson(
-    await _get(_content(appId, kind, id), query: {'parent': ?parent}),
-  );
-
-  @override
-  Future<ContentForm> contentForm(
-    String appId,
-    String kind, {
-    String? item,
-    String? parent,
-  }) async => ContentForm.fromJson(
-    await _get(
-      '${_content(appId, kind)}/form',
-      query: {'item': ?item, 'parent': ?parent},
-    ),
-  );
-
-  @override
-  Future<ContentSaved> saveContent(
-    String appId,
-    String kind,
-    ContentInput input, {
-    String? item,
-    String? parent,
-    bool single = false,
-  }) async {
-    final body = {...input.toJson(), 'parent': ?parent};
-    final path = _content(appId, kind, item);
-    return ContentSaved.fromJson(
-      item != null || single ? await _put(path, body) : await _post(path, body),
-    );
-  }
-
-  @override
-  Future<void> deleteContent(
-    String appId,
-    String kind,
-    String id, {
-    String? parent,
-  }) => _send('DELETE', _content(appId, kind, id), query: {'parent': ?parent});
-
-  @override
-  Future<void> moveContent(
-    String appId,
-    String kind,
-    String id, {
-    required bool up,
-    String? parent,
-  }) => _post('${_content(appId, kind, id)}/move', {
-    'step': up ? 'up' : 'down',
-    'parent': ?parent,
-  });
-
-  @override
-  Future<ContentActed> actOnContent(
-    String appId,
-    String kind,
-    String id,
-    String action, {
-    Map<String, String> values = const {},
-    String? parent,
-  }) async => ContentActed.fromJson(
-    await _post(
-      '${_content(appId, kind, id)}/actions/${Uri.encodeComponent(action)}',
-      {'values': values, 'parent': ?parent},
-    ),
-  );
-
-  @override
-  Future<String> uploadContentPicture(String appId, Uint8List bytes) async =>
-      str(
-        await _post('${_app(appId)}/content-pictures', {
-          'content': base64Encode(bytes),
-        }),
-        'id',
-      );
+  ContentSource content(String appId) => HttpContentSource(this, _app(appId));
 
   @override
   Future<ContractState> contract() async =>
@@ -1856,16 +1755,6 @@ class HttpOwnerApi implements OwnerApi {
   @override
   Future<ContractState> signContract(ContractSignature signature) async =>
       ContractState.fromJson(await _post('/contract/sign', signature.toJson()));
-
-  @override
-  Future<List<WebPageGroup>> webPages(String appId) async =>
-      WebPageGroup.listFrom(await _get('${_app(appId)}/pages'));
-
-  @override
-  Future<WebPageTicket> openWebPage(String appId, String path) async =>
-      WebPageTicket.fromJson(
-        await _post('${_app(appId)}/pages/open', {'path': path}),
-      );
 
   // 125 A school's day.
 
@@ -2270,4 +2159,179 @@ class HttpUploadTransport implements UploadTransport {
     if (at == null) throw ApiException.fromGate(response.statusCode);
     return at;
   }
+}
+
+/// 326 The content of an app, or of the admin, under [_root].
+class HttpContentSource implements ContentSource {
+  HttpContentSource(this._http, this._root);
+
+  final HttpOwnerApi _http;
+  final String _root;
+
+  /// What one part of a file may weigh (the site takes requests up to 6 MB).
+  static const partSize = 3 * 1024 * 1024;
+
+  String _path(String kind, [String? item]) =>
+      '$_root/content/${Uri.encodeComponent(kind)}'
+      '${item == null ? '' : '/items/${Uri.encodeComponent(item)}'}';
+
+  Map<String, dynamic> _query(String? parent, Map<String, String> picks) => {
+    // What this app draws: every kind of field.
+    'v': 2,
+    'parent': ?parent,
+    for (final e in picks.entries) 'pick.${e.key}': e.value,
+  };
+
+  Json _body(String? parent, Map<String, String> picks) => {
+    'parent': ?parent,
+    if (picks.isNotEmpty) 'picks': picks,
+  };
+
+  @override
+  Future<ContentMenu> menu() async =>
+      ContentMenu.fromJson(await _http._get('$_root/content', query: {'v': 2}));
+
+  @override
+  Future<ContentPage> list(
+    String kind, {
+    int page = 1,
+    String? filter,
+    String? search,
+    String? parent,
+    Map<String, String> picks = const {},
+  }) async => ContentPage.fromJson(
+    await _http._get(
+      _path(kind),
+      query: {
+        'page': page,
+        'filter': ?filter,
+        if (search != null && search.isNotEmpty) 'q': search,
+        ..._query(parent, picks),
+      },
+    ),
+  );
+
+  @override
+  Future<ContentItem> item(
+    String kind,
+    String id, {
+    String? parent,
+    Map<String, String> picks = const {},
+  }) async => ContentItem.fromJson(
+    await _http._get(_path(kind, id), query: _query(parent, picks)),
+  );
+
+  @override
+  Future<ContentForm> form(
+    String kind, {
+    String? item,
+    String? parent,
+    Map<String, String> picks = const {},
+  }) async => ContentForm.fromJson(
+    await _http._get(
+      '${_path(kind)}/form',
+      query: {'item': ?item, ..._query(parent, picks)},
+    ),
+  );
+
+  @override
+  Future<ContentSaved> save(
+    String kind,
+    ContentInput input, {
+    String? item,
+    String? parent,
+    bool single = false,
+    Map<String, String> picks = const {},
+  }) async {
+    final body = {...input.toJson(), ..._body(parent, picks)};
+    final path = _path(kind, item);
+    return ContentSaved.fromJson(
+      item != null || single
+          ? await _http._put(path, body)
+          : await _http._post(path, body),
+    );
+  }
+
+  @override
+  Future<void> delete(String kind, String id, {String? parent}) =>
+      _http._send('DELETE', _path(kind, id), query: {'parent': ?parent});
+
+  @override
+  Future<void> move(
+    String kind,
+    String id, {
+    required bool up,
+    String? parent,
+  }) => _http._post('${_path(kind, id)}/move', {
+    'step': up ? 'up' : 'down',
+    'parent': ?parent,
+  });
+
+  @override
+  Future<ContentActed> act(
+    String kind,
+    String action, {
+    String? id,
+    ContentInput input = const ContentInput(),
+    List<String> items = const [],
+    String? of,
+    String? parent,
+    Map<String, String> picks = const {},
+  }) async => ContentActed.fromJson(
+    await _http._post(
+      '${_path(kind, id)}/actions/${Uri.encodeComponent(action)}',
+      {
+        ...input.toJson(),
+        if (items.isNotEmpty) 'items': items,
+        'of': ?of,
+        ..._body(parent, picks),
+      },
+    ),
+  );
+
+  @override
+  Future<String> uploadPicture(Uint8List bytes) async => str(
+    await _http._post('$_root/content-pictures', {
+      'content': base64Encode(bytes),
+    }),
+    'id',
+  );
+
+  @override
+  Future<String> uploadFile(String name, Uint8List bytes) async {
+    final parts = (bytes.length / partSize).ceil().clamp(1, 1000);
+    String? id;
+    for (var n = 0; n < parts; n++) {
+      final end = (n + 1) * partSize;
+      id = str(
+        await _http._post('$_root/content-files', {
+          'name': name,
+          'part': n,
+          'parts': parts,
+          'id': ?id,
+          'content': base64Encode(
+            Uint8List.sublistView(
+              bytes,
+              n * partSize,
+              end > bytes.length ? bytes.length : end,
+            ),
+          ),
+        }),
+        'id',
+      );
+    }
+    return id!;
+  }
+
+  @override
+  Future<Uint8List> file(
+    String kind,
+    String file, {
+    String? id,
+    String? parent,
+    Map<String, String> picks = const {},
+  }) => _http._bytes(
+    '${_path(kind, id)}/files/${Uri.encodeComponent(file)}',
+    query: _query(parent, picks),
+  );
 }

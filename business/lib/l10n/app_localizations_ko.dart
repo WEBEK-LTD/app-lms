@@ -809,6 +809,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get unfeature => '추천 해제';
 
   @override
+  String get manageOnWebsiteText =>
+      '갱신, 요금제 변경, 저장 공간 추가는 yallapp.com.tr에서 할 수 있어요.';
+
+  @override
   String get upload => '업로드';
 
   @override
@@ -1094,9 +1098,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get noBuilds => '아직 빌드가 없어요.';
 
   @override
-  String get buildsOnDashboard => '새 빌드는 대시보드에서 시작해요.';
-
-  @override
   String startedAt(String date) {
     return '$date 시작';
   }
@@ -1257,10 +1258,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String nextPlan(String plan, String date) {
     return '$plan $date 시작';
   }
-
-  @override
-  String get manageOnWebsiteText =>
-      '갱신, 요금제 변경, 저장 공간 추가는 yallapp.com.tr에서 할 수 있어요.';
 
   @override
   String goodMorning(String name) {
@@ -4994,9 +4991,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tmWait_deleted_apps => '삭제된 앱';
 
   @override
-  String get tmOnWebsite => '웹사이트에서 열림';
-
-  @override
   String get tmLatest => '최신';
 
   @override
@@ -5081,9 +5075,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tmTeamNote => '팀 메모';
-
-  @override
-  String get tmOpenAdmin => '관리자 페이지에서 열기';
 
   @override
   String get tmOpenSite => '웹사이트';
@@ -6541,9 +6532,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get viewOnly => '보기 전용';
 
   @override
-  String get closePage => '페이지 닫기';
-
-  @override
   String get okAction => '확인';
 
   @override
@@ -6763,6 +6751,51 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get roleTeacher => '교사';
+
+  @override
+  String get manageBuilds => '빌드 시작 및 관리';
+
+  @override
+  String get manageStores => 'Google Play 및 App Store';
+
+  @override
+  String get seeEmail => '미리보기 열기';
+
+  @override
+  String get resetHint => '새 비밀번호를 설정할 수 있는 링크를 이메일로 보내 드립니다.';
+
+  @override
+  String get resetSend => '링크 보내기';
+
+  @override
+  String get chooseSeveral => '여러 개 선택';
+
+  @override
+  String get chooseAll => '모두 선택';
+
+  @override
+  String get chooseNone => '선택 해제';
+
+  @override
+  String chosenCount(String n) {
+    return '선택됨: $n';
+  }
+
+  @override
+  String get viewOnlyText => '현재 역할은 보기만 할 수 있습니다.';
+
+  @override
+  String get chooseFile => '파일 선택';
+
+  @override
+  String fileEndings(String kinds) {
+    return '다음 형식의 파일만 가능합니다: $kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return '파일이 너무 큽니다. 최대 ${size}MB입니다.';
+  }
 
   @override
   String minutesAgo(int count) {

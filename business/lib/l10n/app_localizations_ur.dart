@@ -820,6 +820,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get unfeature => 'نمایاں سے ہٹائیں';
 
   @override
+  String get manageOnWebsiteText =>
+      'تجدید، پلان بدلنا اور اسٹوریج بڑھانا yallapp.com.tr پر ہوتا ہے۔';
+
+  @override
   String get upload => 'اپ لوڈ کریں';
 
   @override
@@ -1109,9 +1113,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get noBuilds => 'ابھی کوئی بلڈ نہیں۔';
 
   @override
-  String get buildsOnDashboard => 'نئی بلڈز ڈیش بورڈ سے شروع ہوتی ہیں۔';
-
-  @override
   String startedAt(String date) {
     return 'شروع ہوئی $date';
   }
@@ -1277,10 +1278,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String nextPlan(String plan, String date) {
     return '$plan $date سے شروع ہو گا';
   }
-
-  @override
-  String get manageOnWebsiteText =>
-      'تجدید، پلان بدلنا اور اسٹوریج بڑھانا yallapp.com.tr پر ہوتا ہے۔';
 
   @override
   String goodMorning(String name) {
@@ -5081,9 +5078,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get tmWait_deleted_apps => 'حذف شدہ ایپس';
 
   @override
-  String get tmOnWebsite => 'ویب سائٹ پر کھلتا ہے';
-
-  @override
   String get tmLatest => 'تازہ ترین';
 
   @override
@@ -5168,9 +5162,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get tmTeamNote => 'ٹیم کا نوٹ';
-
-  @override
-  String get tmOpenAdmin => 'ایڈمن میں کھولیں';
 
   @override
   String get tmOpenSite => 'ویب سائٹ';
@@ -6649,9 +6640,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get viewOnly => 'صرف دیکھنا';
 
   @override
-  String get closePage => 'صفحہ بند کریں';
-
-  @override
   String get okAction => 'ٹھیک ہے';
 
   @override
@@ -6874,6 +6862,52 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get roleTeacher => 'استاد';
+
+  @override
+  String get manageBuilds => 'بلڈ شروع کریں اور سنبھالیں';
+
+  @override
+  String get manageStores => 'Google Play اور App Store';
+
+  @override
+  String get seeEmail => 'پیش نظارہ کھولیں';
+
+  @override
+  String get resetHint =>
+      'ہم آپ کو نیا پاس ورڈ منتخب کرنے کا لنک ای میل کریں گے۔';
+
+  @override
+  String get resetSend => 'لنک بھیجیں';
+
+  @override
+  String get chooseSeveral => 'کئی منتخب کریں';
+
+  @override
+  String get chooseAll => 'سب منتخب کریں';
+
+  @override
+  String get chooseNone => 'انتخاب ہٹائیں';
+
+  @override
+  String chosenCount(String n) {
+    return 'منتخب: $n';
+  }
+
+  @override
+  String get viewOnlyText => 'آپ کا کردار اسے دیکھ سکتا ہے، بدل نہیں سکتا۔';
+
+  @override
+  String get chooseFile => 'فائل منتخب کریں';
+
+  @override
+  String fileEndings(String kinds) {
+    return 'فائل ان میں سے ایک ہونی چاہیے: $kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return 'فائل بہت بڑی ہے: زیادہ سے زیادہ $size MB۔';
+  }
 
   @override
   String minutesAgo(int count) {

@@ -14,7 +14,8 @@ import { formatMoney } from "@/lib/billing/prices";
 import { plansInOrder, plansShown } from "@/lib/plans";
 import { platformSetting, yallappBilling } from "@/lib/settings/platform";
 import { catalogOf } from "@/lib/yalla/catalog";
-import { hashYallaCode, maskYallaCode, releaseAllowance, sitesOfCode } from "@/lib/yalla/codes";
+import { yallaCodeRows } from "@/lib/yalla/admin-codes";
+import { maskYallaCode, releaseAllowance } from "@/lib/yalla/codes";
 import { yallaPriceAsYallapp } from "@/lib/yalla/prices";
 import { cleanYallaRule, ruleDiscount, yallaRuleOf } from "@/lib/yalla/rules";
 import { COMES_WITH, YALLA_ITEM_NAMES, YALLA_ITEMS, YALLA_PRODUCTS, yallaItemName } from "@/lib/yalla/types";
@@ -50,28 +51,17 @@ export default async function YallaAdminPage({ searchParams }: PageProps<"/admin
   const query = await searchParams;
   const store = await getStore();
   const now = new Date();
-  const [setting, billing, codes, plans, edits, releases] = await Promise.all([
+  const q = typeof query.q === "string" ? query.q.trim().slice(0, 120) : "";
+  const [setting, billing, found, plans, edits, releases] = await Promise.all([
     platformSetting(store, "yallaProducts", { fresh: true }),
     yallappBilling(store),
-    store.listYallaCodes({ limit: 1000 }),
+    yallaCodeRows(store, q),
     effectivePlans(store),
     platformSetting(store, "plans", { fresh: true }),
     store.listReleases(),
   ]);
   const catalog = catalogOf(setting?.value, releases);
-  const q = typeof query.q === "string" ? query.q.trim().slice(0, 120) : "";
-  const byHash = q && /^YLMS-/i.test(q) ? await store.getYallaCodeByHash(hashYallaCode(q)) : null;
-  const all = await Promise.all(
-    codes.map(async (code) => {
-      const [client, entitlements, sites, downloads] = await Promise.all([store.getClientById(code.clientId), store.listYallaEntitlements({ clientId: code.clientId }), store.listYallaCodeSites(code.id), store.listYallaDownloads({ clientId: code.clientId, limit: 1 })]);
-      const user = client ? await store.getUserById(client.userId) : null;
-      return { code, client, user, entitlements, sites: sitesOfCode(sites), lastDownload: downloads[0] ?? null };
-    }),
-  );
-  const needle = q.toLowerCase();
-  const rows = q
-    ? all.filter(({ code, user, client }) => code.id === byHash?.id || code.codeLast4.toLowerCase() === needle.replace(/^ylms-[•.\-\s]*/i, "") || code.clientId === q || (user && (user.email.toLowerCase().includes(needle) || user.name.toLowerCase().includes(needle))) || client?.id === q)
-    : all.slice(0, 200);
+  const rows = q ? found.rows : found.rows.slice(0, 200);
   const rulePlans = [...plansInOrder(plansShown("regular", edits?.value), plans), ...plansInOrder(plansShown("studio", edits?.value), plans)];
   const ruleRows = rulePlans.map((plan) => ({
     plan,
@@ -155,7 +145,7 @@ export default async function YallaAdminPage({ searchParams }: PageProps<"/admin
       <section aria-labelledby="h-codes" className="flex flex-col gap-0 rounded-2xl border border-line bg-white">
         <div className="flex flex-col gap-3 border-b border-line-soft px-5 py-4">
           <h2 id="h-codes" className="m-0 text-[19px] font-bold">
-            Licences ({q ? `${rows.length} of ${codes.length}` : codes.length})
+            Licences ({q ? `${rows.length} of ${found.total}` : found.total})
           </h2>
           <p className="m-0 text-[13px] text-muted">Accounts&apos; own codes. Plan holders also use their app&apos;s code (its licence key renamed), which counts their purchases too: see the client&apos;s licence.</p>
           <form method="get" action="/admin/yalla" role="search" className="flex flex-wrap items-end gap-2">

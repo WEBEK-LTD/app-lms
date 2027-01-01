@@ -70,7 +70,17 @@ void main() {
     await tapOn(tester, find.byTooltip('Show password'));
     expect(password().obscureText, isFalse);
     await tapOn(tester, find.text('Forgot password?'));
-    expect(app.opened, ['https://yallapp.com.tr/forgot-password']);
+    // 326 Asked for in the app.
+    await tapOn(tester, find.byKey(const ValueKey('reset-send')));
+    expect(find.text('Enter your email address.'), findsOneWidget);
+    await tester.enterText(
+      find.byKey(const ValueKey('reset-email')),
+      'leyla@cafe.test',
+    );
+    await tapOn(tester, find.byKey(const ValueKey('reset-send')));
+    expect(app.api.calls, contains('askPasswordReset:leyla@cafe.test'));
+    expect(find.textContaining('sent a link'), findsOneWidget);
+    expect(app.opened, isEmpty);
   });
 
   testWidgets(

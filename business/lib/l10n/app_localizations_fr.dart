@@ -826,6 +826,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get unfeature => 'Retirer de la une';
 
   @override
+  String get manageOnWebsiteText =>
+      'Le renouvellement, le changement de formule et l\'ajout de stockage se font sur yallapp.com.tr.';
+
+  @override
   String get upload => 'Importer';
 
   @override
@@ -1117,10 +1121,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noBuilds => 'Aucune version pour l\'instant.';
 
   @override
-  String get buildsOnDashboard =>
-      'Les nouvelles versions se lancent depuis le tableau de bord.';
-
-  @override
   String startedAt(String date) {
     return 'Lancée le $date';
   }
@@ -1287,10 +1287,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String nextPlan(String plan, String date) {
     return '$plan commence le $date';
   }
-
-  @override
-  String get manageOnWebsiteText =>
-      'Le renouvellement, le changement de formule et l\'ajout de stockage se font sur yallapp.com.tr.';
 
   @override
   String goodMorning(String name) {
@@ -5129,9 +5125,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tmWait_deleted_apps => 'Applis supprimées';
 
   @override
-  String get tmOnWebsite => 'S\'ouvre sur le site';
-
-  @override
   String get tmLatest => 'Récent';
 
   @override
@@ -5216,9 +5209,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tmTeamNote => 'Note de l\'équipe';
-
-  @override
-  String get tmOpenAdmin => 'Ouvrir dans l\'admin';
 
   @override
   String get tmOpenSite => 'Site web';
@@ -6706,9 +6696,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get viewOnly => 'Lecture seule';
 
   @override
-  String get closePage => 'Fermer la page';
-
-  @override
   String get okAction => 'OK';
 
   @override
@@ -6935,6 +6922,53 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get roleTeacher => 'Enseignant';
+
+  @override
+  String get manageBuilds => 'Lancer et gérer les versions';
+
+  @override
+  String get manageStores => 'Google Play et App Store';
+
+  @override
+  String get seeEmail => 'Ouvrir l\'aperçu';
+
+  @override
+  String get resetHint =>
+      'Nous vous enverrons par e-mail un lien pour choisir un nouveau mot de passe.';
+
+  @override
+  String get resetSend => 'Envoyer le lien';
+
+  @override
+  String get chooseSeveral => 'En choisir plusieurs';
+
+  @override
+  String get chooseAll => 'Tout choisir';
+
+  @override
+  String get chooseNone => 'Ne rien choisir';
+
+  @override
+  String chosenCount(String n) {
+    return 'Choisis : $n';
+  }
+
+  @override
+  String get viewOnlyText =>
+      'Votre rôle permet de voir cette page, pas de la modifier.';
+
+  @override
+  String get chooseFile => 'Choisir un fichier';
+
+  @override
+  String fileEndings(String kinds) {
+    return 'Le fichier doit être de l\'un de ces types : $kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return 'Le fichier est trop lourd : $size Mo au maximum.';
+  }
 
   @override
   String minutesAgo(int count) {

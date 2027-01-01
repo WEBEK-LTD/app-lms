@@ -14,6 +14,7 @@ import { hasFeature } from "../../../plans";
 import { day, dayTime, fact, field, idOf, joined, pictures, price, saves, section } from "../build";
 import type { Collection, Content, Field, Runs, Status } from "../types";
 import { amountIn, bare, choice, currencies, emailOnly, filled, isDelivery, isFood, keepContact, onePhoto, onOff, place, plain, sampleAct, sampleAction, settingsOf, wordsIn, zones } from "./move-parts";
+import { samplesIn, samplesOut } from "./papers";
 
 /** 315 A delivery company's services, couriers and settings (a food company's couriers and settings too), as Dashboard › Couriers and Delivery settings have them. */
 
@@ -29,6 +30,7 @@ const services: Collection = {
   label: (c) => c.t("delivery.services"),
   addLabel: (c) => c.t("delivery.addService"),
   empty: (c) => c.t("delivery.noServices"),
+  head: (c) => samplesIn(c, "delivery_services"),
   list: async (c) => {
     const [all, { currency }] = await Promise.all([c.store.listDeliveryServices(c.app.id), settingsOf(c)]);
     return all.map((s) => ({
@@ -77,7 +79,7 @@ const services: Collection = {
   save: { action: saves(saveDeliveryServiceAction), data: (_c, sent, _id, data) => onePhoto(sent, data, "image", "removeImage") },
   remove: { action: deleteDeliveryServiceAction },
   move: { action: moveDeliveryServiceAction },
-  acts: sampleAct("delivery_services"),
+  acts: { ...sampleAct("delivery_services"), ...samplesOut("delivery_services") },
 };
 
 const courierStatus = (c: Content, x: Courier): Status => (x.active ? { label: c.t(x.onDuty ? "delivery.activeNow" : "delivery.offNow"), tone: x.onDuty ? "good" : "neutral" } : { label: c.t("delivery.paused"), tone: "warn" });
