@@ -240,7 +240,7 @@ describe("315 the shop's entries are its own", () => {
     expect((await phone.save("products", {}, { item: String(p.id) })).status).toBe(404);
     expect((await phone.call("GET", `${at}/product-variants/form`, { query: { parent: String(p.id) } })).status).toBe(404);
     expect(await world.store.getCatalogProduct(other, p.id)).not.toBeNull();
-    const ids = COLLECTIONS.filter((c) => c.has(phone.app)).map((c) => c.id);
+    const ids = COLLECTIONS.filter((c) => (c.has?.(phone.app) ?? true)).map((c) => c.id);
     expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
   });
 });

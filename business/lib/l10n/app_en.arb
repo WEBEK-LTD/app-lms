@@ -4222,6 +4222,36 @@
   "refuseNeedsNote": "Write why you refuse it.",
   "noteNeededRefuse": "Needed only when you refuse",
   "roleTeacher": "Teacher",
+  "seeEmail": "See the email",
+  "chooseSeveral": "Choose several",
+  "chooseAll": "Choose all",
+  "chooseNone": "Choose none",
+  "chosenCount": "Chosen: {n}",
+  "@chosenCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "viewOnlyText": "Your role sees this and can't change it.",
+  "chooseFile": "Choose a file",
+  "fileEndings": "The file must be one of these: {kinds}",
+  "@fileEndings": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "fileTooLarge": "The file is too large: {size} MB at most.",
+  "@fileTooLarge": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "minutesAgo": "{count} min ago",
   "@minutesAgo": {
     "placeholders": {

@@ -2112,5 +2112,14 @@
   "realtyLeaveTitle": "不保存就离开？",
   "realtyLeave": "离开",
   "realtyWillMake": "{count, plural, other{将生成 {count} 个单元}}",
-  "realtySendingPhotos": "{count, plural, other{正在上传 {count} 张照片…}}"
+  "realtySendingPhotos": "{count, plural, other{正在上传 {count} 张照片…}}",
+  "seeEmail": "查看邮件",
+  "chooseSeveral": "选择多项",
+  "chooseAll": "全选",
+  "chooseNone": "取消全选",
+  "chosenCount": "已选择：{n}",
+  "viewOnlyText": "您的角色只能查看，不能更改。",
+  "chooseFile": "选择文件",
+  "fileEndings": "文件必须是以下类型之一：{kinds}",
+  "fileTooLarge": "文件过大：最大 {size} MB。"
 }

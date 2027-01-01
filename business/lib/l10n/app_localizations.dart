@@ -12396,6 +12396,60 @@ abstract class AppLocalizations {
   /// **'Teacher'**
   String get roleTeacher;
 
+  /// No description provided for @seeEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'See the email'**
+  String get seeEmail;
+
+  /// No description provided for @chooseSeveral.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose several'**
+  String get chooseSeveral;
+
+  /// No description provided for @chooseAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose all'**
+  String get chooseAll;
+
+  /// No description provided for @chooseNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose none'**
+  String get chooseNone;
+
+  /// No description provided for @chosenCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen: {n}'**
+  String chosenCount(String n);
+
+  /// No description provided for @viewOnlyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role sees this and can\'t change it.'**
+  String get viewOnlyText;
+
+  /// No description provided for @chooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get chooseFile;
+
+  /// No description provided for @fileEndings.
+  ///
+  /// In en, this message translates to:
+  /// **'The file must be one of these: {kinds}'**
+  String fileEndings(String kinds);
+
+  /// No description provided for @fileTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is too large: {size} MB at most.'**
+  String fileTooLarge(String size);
+
   /// No description provided for @minutesAgo.
   ///
   /// In en, this message translates to:

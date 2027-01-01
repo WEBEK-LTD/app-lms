@@ -2112,5 +2112,14 @@
   "realtyLeaveTitle": "Ohne Speichern verlassen?",
   "realtyLeave": "Verlassen",
   "realtyWillMake": "{count, plural, one{{count} Einheit wird angelegt} other{{count} Einheiten werden angelegt}}",
-  "realtySendingPhotos": "{count, plural, one{{count} Foto wird hochgeladen …} other{{count} Fotos werden hochgeladen …}}"
+  "realtySendingPhotos": "{count, plural, one{{count} Foto wird hochgeladen …} other{{count} Fotos werden hochgeladen …}}",
+  "seeEmail": "E-Mail ansehen",
+  "chooseSeveral": "Mehrere auswählen",
+  "chooseAll": "Alle auswählen",
+  "chooseNone": "Auswahl aufheben",
+  "chosenCount": "Ausgewählt: {n}",
+  "viewOnlyText": "Deine Rolle darf das sehen, aber nicht ändern.",
+  "chooseFile": "Datei auswählen",
+  "fileEndings": "Die Datei muss eine von diesen sein: {kinds}",
+  "fileTooLarge": "Die Datei ist zu groß: höchstens {size} MB."
 }

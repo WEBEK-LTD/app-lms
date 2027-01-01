@@ -6894,6 +6894,39 @@ class AppLocalizationsRu extends AppLocalizations {
   String get roleTeacher => 'Учитель';
 
   @override
+  String get seeEmail => 'Посмотреть письмо';
+
+  @override
+  String get chooseSeveral => 'Выбрать несколько';
+
+  @override
+  String get chooseAll => 'Выбрать все';
+
+  @override
+  String get chooseNone => 'Снять выбор';
+
+  @override
+  String chosenCount(String n) {
+    return 'Выбрано: $n';
+  }
+
+  @override
+  String get viewOnlyText => 'Ваша роль позволяет смотреть, но не менять.';
+
+  @override
+  String get chooseFile => 'Выбрать файл';
+
+  @override
+  String fileEndings(String kinds) {
+    return 'Подходят только такие файлы: $kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return 'Файл слишком большой: не больше $size МБ.';
+  }
+
+  @override
   String minutesAgo(int count) {
     return '$count мин назад';
   }

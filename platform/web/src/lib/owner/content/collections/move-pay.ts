@@ -41,8 +41,8 @@ export const PAYMENTS: readonly Collection[] = [
           if (app) data.set("currency", await currencyOf(owner.deps.store, app));
           return testing.action(data, owner);
         },
-        data: (c, id, values, data) => {
-          testing.data?.(c, id, values, data);
+        data: (c, id, values, data, more) => {
+          testing.data?.(c, id, values, data, more);
           data.set("app", c.app.id);
         },
       },

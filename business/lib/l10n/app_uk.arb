@@ -2112,5 +2112,14 @@
   "realtyLeaveTitle": "Вийти без збереження?",
   "realtyLeave": "Вийти",
   "realtyWillMake": "{count, plural, one{Буде створено {count} квартиру} few{Буде створено {count} квартири} many{Буде створено {count} квартир} other{Буде створено {count} квартири}}",
-  "realtySendingPhotos": "{count, plural, one{Завантажується {count} фото…} few{Завантажуються {count} фото…} many{Завантажуються {count} фото…} other{Завантажуються {count} фото…}}"
+  "realtySendingPhotos": "{count, plural, one{Завантажується {count} фото…} few{Завантажуються {count} фото…} many{Завантажуються {count} фото…} other{Завантажуються {count} фото…}}",
+  "seeEmail": "Переглянути лист",
+  "chooseSeveral": "Вибрати кілька",
+  "chooseAll": "Вибрати всі",
+  "chooseNone": "Зняти вибір",
+  "chosenCount": "Вибрано: {n}",
+  "viewOnlyText": "Ваша роль дозволяє переглядати, але не змінювати.",
+  "chooseFile": "Вибрати файл",
+  "fileEndings": "Підходять лише такі файли: {kinds}",
+  "fileTooLarge": "Файл завеликий: не більше {size} МБ."
 }

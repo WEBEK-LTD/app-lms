@@ -19,6 +19,9 @@ mixin _FakeContent implements OwnerApi {
   ContentInput? lastContent;
   int _nextContentId = 100;
 
+  @override
+  ContentSource content(String appId) => _FakeAppContent(this, appId);
+
   FakeKind _kind(String appId, String kind) {
     _app(appId, (f) => f.content);
     return contentKindsOf[appId]?.where((k) => k.id == kind).firstOrNull ??
@@ -32,7 +35,6 @@ mixin _FakeContent implements OwnerApi {
       kind.entries.where((e) => e.id == id && e.parent == parent).firstOrNull ??
       (throw const ApiException(code: ApiException.notFound, statusCode: 404));
 
-  @override
   Future<List<ContentKind>> contentKinds(String appId) async {
     await _call('contentKinds');
     _app(appId, (f) => f.content);
@@ -50,7 +52,6 @@ mixin _FakeContent implements OwnerApi {
     ];
   }
 
-  @override
   Future<ContentPage> contentList(
     String appId,
     String kind, {
@@ -187,7 +188,6 @@ mixin _FakeContent implements OwnerApi {
     );
   }
 
-  @override
   Future<ContentItem> contentItem(
     String appId,
     String kind,
@@ -199,7 +199,6 @@ mixin _FakeContent implements OwnerApi {
     return _entryPage(appId, k, _entry(k, id, parent));
   }
 
-  @override
   Future<ContentForm> contentForm(
     String appId,
     String kind, {
@@ -222,7 +221,6 @@ mixin _FakeContent implements OwnerApi {
     );
   }
 
-  @override
   Future<ContentSaved> saveContent(
     String appId,
     String kind,
@@ -274,7 +272,6 @@ mixin _FakeContent implements OwnerApi {
     return ContentSaved(id: single ? null : e.id);
   }
 
-  @override
   Future<void> deleteContent(
     String appId,
     String kind,
@@ -286,7 +283,6 @@ mixin _FakeContent implements OwnerApi {
     k.entries.remove(_entry(k, id, parent));
   }
 
-  @override
   Future<void> moveContent(
     String appId,
     String kind,
@@ -304,7 +300,6 @@ mixin _FakeContent implements OwnerApi {
       ..insert(to, e);
   }
 
-  @override
   Future<ContentActed> actOnContent(
     String appId,
     String kind,
@@ -334,7 +329,6 @@ mixin _FakeContent implements OwnerApi {
     return ContentActed(message: a.said, item: _entryPage(appId, k, e));
   }
 
-  @override
   Future<String> uploadContentPicture(String appId, Uint8List bytes) async {
     await _call('uploadContentPicture');
     final id = 'picture-${contentPictures.length + 1}';
@@ -407,41 +401,6 @@ mixin _FakeContent implements OwnerApi {
           pdfUrl: 'https://yallapp.com.tr/api/in-app/contract?t=1',
         ),
       ],
-    );
-  }
-
-  /// The pages opened, by their address.
-  final openedPages = <String>[];
-
-  @override
-  Future<List<WebPageGroup>> webPages(String appId) async {
-    await _call('webPages');
-    return const [
-      WebPageGroup(null, [
-        WebPageLink(label: 'Setup', path: '/dashboard/setup', icon: 'tune'),
-        WebPageLink(
-          label: 'Languages',
-          path: '/dashboard/languages',
-          icon: 'language',
-        ),
-      ]),
-      WebPageGroup('Publish', [
-        WebPageLink(
-          label: 'Publishing',
-          path: '/dashboard/publishing',
-          icon: 'publish',
-        ),
-      ]),
-    ];
-  }
-
-  @override
-  Future<WebPageTicket> openWebPage(String appId, String path) async {
-    await _call('openWebPage');
-    openedPages.add(path);
-    return WebPageTicket(
-      'https://yallapp.com.tr/api/in-app/open',
-      'ticket-${openedPages.length}',
     );
   }
 
@@ -780,4 +739,101 @@ class FakeEntry {
   final values = <String, String>{};
   final rows = <String, List<Map<String, String>>>{};
   final pictures = <String, List<ContentPicture>>{};
+}
+
+/// 326 One app's content of the fake API.
+class _FakeAppContent extends FakeContentSource {
+  _FakeAppContent(this._api, this._app);
+
+  final _FakeContent _api;
+  final String _app;
+
+  @override
+  Future<ContentMenu> menu() async =>
+      ContentMenu(kinds: await _api.contentKinds(_app));
+
+  @override
+  Future<ContentPage> list(
+    String kind, {
+    int page = 1,
+    String? filter,
+    String? search,
+    String? parent,
+    Map<String, String> picks = const {},
+  }) => _api.contentList(
+    _app,
+    kind,
+    page: page,
+    filter: filter,
+    search: search,
+    parent: parent,
+  );
+
+  @override
+  Future<ContentItem> item(
+    String kind,
+    String id, {
+    String? parent,
+    Map<String, String> picks = const {},
+  }) => _api.contentItem(_app, kind, id, parent: parent);
+
+  @override
+  Future<ContentForm> form(
+    String kind, {
+    String? item,
+    String? parent,
+    Map<String, String> picks = const {},
+  }) => _api.contentForm(_app, kind, item: item, parent: parent);
+
+  @override
+  Future<ContentSaved> save(
+    String kind,
+    ContentInput input, {
+    String? item,
+    String? parent,
+    bool single = false,
+    Map<String, String> picks = const {},
+  }) => _api.saveContent(
+    _app,
+    kind,
+    input,
+    item: item,
+    parent: parent,
+    single: single,
+  );
+
+  @override
+  Future<void> delete(String kind, String id, {String? parent}) =>
+      _api.deleteContent(_app, kind, id, parent: parent);
+
+  @override
+  Future<void> move(
+    String kind,
+    String id, {
+    required bool up,
+    String? parent,
+  }) => _api.moveContent(_app, kind, id, up: up, parent: parent);
+
+  @override
+  Future<ContentActed> act(
+    String kind,
+    String action, {
+    String? id,
+    ContentInput input = const ContentInput(),
+    List<String> items = const [],
+    String? of,
+    String? parent,
+    Map<String, String> picks = const {},
+  }) => _api.actOnContent(
+    _app,
+    kind,
+    id ?? '',
+    action,
+    values: input.values,
+    parent: parent,
+  );
+
+  @override
+  Future<String> uploadPicture(Uint8List bytes) =>
+      _api.uploadContentPicture(_app, bytes);
 }

@@ -3,6 +3,7 @@ import { errorBody, notFound, OwnerError, type OwnerDeps, type OwnerRequest, typ
 import { acceptedLang, ownerLang } from "../../owner/lang";
 import { listAdminPages, openAdminPage } from "../../in-app/pages";
 import { roleRefuses, staffRoute, type StaffRoute } from "./http";
+import * as content from "../content/service";
 import { listContracts } from "./contracts";
 import * as mail from "./mail";
 import * as session from "./session";
@@ -27,6 +28,23 @@ export const STAFF_ROUTES: StaffRoute[] = [
   // 315 Every page of the admin, inside the app (lib/in-app).
   staffRoute("GET", "pages", listAdminPages),
   staffRoute("POST", "pages/open", openAdminPage),
+
+  // 326 The whole admin with the phone's own screens (lib/staff/content): each collection asks for its page's permission.
+  staffRoute("GET", "content", content.listCollections),
+  staffRoute("POST", "content-pictures", content.uploadPicture),
+  staffRoute("POST", "content-files", content.uploadFile),
+  staffRoute("GET", "content/:collection", content.listItems),
+  staffRoute("POST", "content/:collection", content.createItem),
+  staffRoute("PUT", "content/:collection", content.saveSingle),
+  staffRoute("GET", "content/:collection/form", content.getForm),
+  staffRoute("POST", "content/:collection/actions/:action", content.act),
+  staffRoute("GET", "content/:collection/files/:file", content.getFile),
+  staffRoute("GET", "content/:collection/items/:item", content.getItem),
+  staffRoute("PUT", "content/:collection/items/:item", content.updateItem),
+  staffRoute("DELETE", "content/:collection/items/:item", content.deleteItem),
+  staffRoute("POST", "content/:collection/items/:item/move", content.moveItem),
+  staffRoute("POST", "content/:collection/items/:item/actions/:action", content.act),
+  staffRoute("GET", "content/:collection/items/:item/files/:file", content.getFile),
 
   staffRoute("GET", "home", work.getHome),
   staffRoute("GET", "clients", work.listClients),

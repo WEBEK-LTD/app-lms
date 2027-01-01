@@ -2112,5 +2112,14 @@
   "realtyLeaveTitle": "सेव किए बिना जाएँ?",
   "realtyLeave": "जाएँ",
   "realtyWillMake": "{count, plural, one{{count} यूनिट बनेगी} other{{count} यूनिट बनेंगी}}",
-  "realtySendingPhotos": "{count, plural, one{{count} फ़ोटो अपलोड हो रही है…} other{{count} फ़ोटो अपलोड हो रही हैं…}}"
+  "realtySendingPhotos": "{count, plural, one{{count} फ़ोटो अपलोड हो रही है…} other{{count} फ़ोटो अपलोड हो रही हैं…}}",
+  "seeEmail": "ईमेल देखें",
+  "chooseSeveral": "कई चुनें",
+  "chooseAll": "सभी चुनें",
+  "chooseNone": "कोई न चुनें",
+  "chosenCount": "चुने गए: {n}",
+  "viewOnlyText": "आपकी भूमिका इसे देख सकती है, बदल नहीं सकती।",
+  "chooseFile": "फ़ाइल चुनें",
+  "fileEndings": "फ़ाइल इनमें से एक होनी चाहिए: {kinds}",
+  "fileTooLarge": "फ़ाइल बहुत बड़ी है: अधिकतम {size} MB।"
 }

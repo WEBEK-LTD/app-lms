@@ -2112,5 +2112,14 @@
   "realtyLeaveTitle": "Выйти без сохранения?",
   "realtyLeave": "Выйти",
   "realtyWillMake": "{count, plural, one{Будет создана {count} квартира} few{Будет создано {count} квартиры} many{Будет создано {count} квартир} other{Будет создано {count} квартиры}}",
-  "realtySendingPhotos": "{count, plural, one{Загружается {count} фото…} few{Загружаются {count} фото…} many{Загружаются {count} фото…} other{Загружаются {count} фото…}}"
+  "realtySendingPhotos": "{count, plural, one{Загружается {count} фото…} few{Загружаются {count} фото…} many{Загружаются {count} фото…} other{Загружаются {count} фото…}}",
+  "seeEmail": "Посмотреть письмо",
+  "chooseSeveral": "Выбрать несколько",
+  "chooseAll": "Выбрать все",
+  "chooseNone": "Снять выбор",
+  "chosenCount": "Выбрано: {n}",
+  "viewOnlyText": "Ваша роль позволяет смотреть, но не менять.",
+  "chooseFile": "Выбрать файл",
+  "fileEndings": "Подходят только такие файлы: {kinds}",
+  "fileTooLarge": "Файл слишком большой: не больше {size} МБ."
 }

@@ -75,7 +75,7 @@ class StaffMoreScreen extends ConsumerWidget {
             tile(
               AppIcons.chatSettings,
               l10n.adminPages,
-              () => context.push(TeamPaths.pages),
+              () => context.push(TeamPaths.admin),
               subtitle: l10n.adminPagesText,
             ),
           ]),

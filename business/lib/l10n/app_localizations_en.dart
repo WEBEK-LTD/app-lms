@@ -6889,6 +6889,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roleTeacher => 'Teacher';
 
   @override
+  String get seeEmail => 'See the email';
+
+  @override
+  String get chooseSeveral => 'Choose several';
+
+  @override
+  String get chooseAll => 'Choose all';
+
+  @override
+  String get chooseNone => 'Choose none';
+
+  @override
+  String chosenCount(String n) {
+    return 'Chosen: $n';
+  }
+
+  @override
+  String get viewOnlyText => 'Your role sees this and can\'t change it.';
+
+  @override
+  String get chooseFile => 'Choose a file';
+
+  @override
+  String fileEndings(String kinds) {
+    return 'The file must be one of these: $kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return 'The file is too large: $size MB at most.';
+  }
+
+  @override
   String minutesAgo(int count) {
     return '$count min ago';
   }

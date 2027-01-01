@@ -2112,5 +2112,14 @@
   "realtyLeaveTitle": "Quitter sans enregistrer ?",
   "realtyLeave": "Quitter",
   "realtyWillMake": "{count, plural, one{{count} lot sera créé} other{{count} lots seront créés}}",
-  "realtySendingPhotos": "{count, plural, one{Envoi de {count} photo…} other{Envoi de {count} photos…}}"
+  "realtySendingPhotos": "{count, plural, one{Envoi de {count} photo…} other{Envoi de {count} photos…}}",
+  "seeEmail": "Voir l'e-mail",
+  "chooseSeveral": "En choisir plusieurs",
+  "chooseAll": "Tout choisir",
+  "chooseNone": "Ne rien choisir",
+  "chosenCount": "Choisis : {n}",
+  "viewOnlyText": "Votre rôle permet de voir cette page, pas de la modifier.",
+  "chooseFile": "Choisir un fichier",
+  "fileEndings": "Le fichier doit être de l'un de ces types : {kinds}",
+  "fileTooLarge": "Le fichier est trop lourd : {size} Mo au maximum."
 }

@@ -890,6 +890,8 @@ describe("79.3 one client never reaches another's data through the Owner API", (
       collection: "more-orders",
       item: ids.order_id!,
       action: "refund",
+      // 326 A file of an entry.
+      file: "csv",
     });
     theirCustomerIds = [customerDevice, conversation.id];
   });
@@ -932,7 +934,7 @@ describe("79.3 one client never reaches another's data through the Owner API", (
     const seen = new Set<string>();
     const answered = new Set<string>();
     for (const app of Object.values(mine)) {
-      for (const c of COLLECTIONS.filter((x) => !x.single && x.has(app))) {
+      for (const c of COLLECTIONS.filter((x) => !x.single && (x.has?.(app) ?? true))) {
         seen.add(c.id);
         const at = ["apps", app.id, "content", c.id];
         for (const item of items) {

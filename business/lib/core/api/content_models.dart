@@ -14,8 +14,12 @@ class ContentKind {
     required this.label,
     required this.icon,
     this.group = ContentGroup.content,
+    this.groupId = '',
     this.single = false,
+    this.page = false,
     this.canAdd = false,
+    this.count = 0,
+    this.readOnly = false,
   });
 
   factory ContentKind.fromJson(Json json) => ContentKind(
@@ -27,8 +31,12 @@ class ContentKind {
       'settings' => ContentGroup.settings,
       _ => ContentGroup.content,
     },
+    groupId: str(json, 'group'),
     single: boolean(json, 'single'),
+    page: boolean(json, 'page'),
     canAdd: boolean(json, 'can_add'),
+    count: integer(json, 'count'),
+    readOnly: boolean(json, 'read_only'),
   );
 
   final String id;
@@ -36,9 +44,110 @@ class ContentKind {
   final String icon;
   final ContentGroup group;
 
+  /// 326 The team's groups are the server's ([ContentMenu.groups]).
+  final String groupId;
+
   /// A page of settings: one form, no list.
   final bool single;
+
+  /// 326 One page, no list.
+  final bool page;
   final bool canAdd;
+
+  /// What waits there.
+  final int count;
+
+  /// The person's role reads it and changes nothing.
+  final bool readOnly;
+
+  ContentTo get to => ContentTo(
+    id,
+    as: single
+        ? ContentAs.single
+        : page
+        ? ContentAs.item
+        : ContentAs.list,
+    item: page ? ContentTo.whole : null,
+  );
+}
+
+/// 326 Everything the person reaches, in its groups.
+class ContentMenu {
+  const ContentMenu({this.groups = const [], this.kinds = const []});
+
+  factory ContentMenu.fromJson(Json json) => ContentMenu(
+    groups: [
+      for (final g in listOf(json, 'groups', (g) => g))
+        (id: str(g, 'id'), label: str(g, 'label')),
+    ],
+    kinds: listOf(json, 'items', ContentKind.fromJson),
+  );
+
+  final List<({String id, String label})> groups;
+  final List<ContentKind> kinds;
+}
+
+enum ContentAs { list, item, single }
+
+/// 326 A page of the app that something opens.
+class ContentTo {
+  const ContentTo(
+    this.kind, {
+    this.as = ContentAs.list,
+    this.item,
+    this.parent,
+    this.picks = const {},
+    this.filter,
+  });
+
+  /// The one page of a kind without a list.
+  static const whole = 'page';
+
+  static ContentTo? of(Json json, String key) {
+    final to = optObject(json, key);
+    return to == null
+        ? null
+        : ContentTo(
+            str(to, 'collection'),
+            as: ContentAs.values.asNameMap()[str(to, 'as')] ?? ContentAs.list,
+            item: optStr(to, 'item'),
+            parent: optStr(to, 'parent'),
+            picks: _texts(to, 'picks'),
+            filter: optStr(to, 'filter'),
+          );
+  }
+
+  final String kind;
+  final ContentAs as;
+  final String? item;
+  final String? parent;
+  final Map<String, String> picks;
+  final String? filter;
+}
+
+/// 326 A choice above a list or a page: a period, a kind, a day.
+class ContentPick {
+  const ContentPick({
+    required this.name,
+    required this.label,
+    required this.value,
+    this.date = false,
+    this.options = const [],
+  });
+
+  factory ContentPick.fromJson(Json json) => ContentPick(
+    name: str(json, 'name'),
+    label: str(json, 'label'),
+    value: str(json, 'value'),
+    date: str(json, 'type') == 'date',
+    options: listOf(json, 'options', ContentOption.fromJson),
+  );
+
+  final String name;
+  final String label;
+  final String value;
+  final bool date;
+  final List<ContentOption> options;
 }
 
 class ContentStatus {
@@ -66,6 +175,7 @@ class ContentRow {
     this.status,
     this.meta = const [],
     this.waiting = false,
+    this.to,
   });
 
   factory ContentRow.fromJson(Json json) => ContentRow(
@@ -76,6 +186,7 @@ class ContentRow {
     status: ContentStatus.of(json, 'status'),
     meta: strings(json, 'meta'),
     waiting: boolean(json, 'waiting'),
+    to: ContentTo.of(json, 'to'),
   );
 
   final String id;
@@ -87,6 +198,9 @@ class ContentRow {
 
   /// Waits for the business.
   final bool waiting;
+
+  /// What it opens, when that isn't its own page.
+  final ContentTo? to;
 }
 
 class ContentFilter {
@@ -116,6 +230,10 @@ class ContentPage {
     this.filters = const [],
     this.canSearch = false,
     this.canMove = false,
+    this.picks = const [],
+    this.head = const [],
+    this.tools = const [],
+    this.bulk = const [],
   });
 
   factory ContentPage.fromJson(Json json) => ContentPage(
@@ -129,6 +247,10 @@ class ContentPage {
     filters: listOf(json, 'filters', ContentFilter.fromJson),
     canSearch: boolean(json, 'can_search'),
     canMove: boolean(json, 'can_move'),
+    picks: listOf(json, 'picks', ContentPick.fromJson),
+    head: listOf(json, 'head', ContentSection.fromJson),
+    tools: listOf(json, 'tools', ContentAction.fromJson),
+    bulk: listOf(json, 'bulk', ContentAction.fromJson),
   );
 
   final List<ContentRow> items;
@@ -143,40 +265,170 @@ class ContentPage {
   final List<ContentFilter> filters;
   final bool canSearch;
   final bool canMove;
+  final List<ContentPick> picks;
+
+  /// Above the list (with its first page): its numbers, a note.
+  final List<ContentSection> head;
+
+  /// Buttons of the list as a whole (with its first page).
+  final List<ContentAction> tools;
+
+  /// Buttons for the chosen lines.
+  final List<ContentAction> bulk;
 
   bool get hasMore => page < totalPages;
 }
 
-enum FactKind { text, phone, email, link, map, code }
+enum FactKind { text, phone, email, link, map, code, file }
 
 class ContentFact {
-  const ContentFact(this.label, this.value, [this.kind = FactKind.text]);
+  const ContentFact(
+    this.label,
+    this.value, [
+    this.kind = FactKind.text,
+    this.to,
+    this.file,
+    this.tone,
+  ]);
 
   factory ContentFact.fromJson(Json json) => ContentFact(
     str(json, 'label'),
     str(json, 'value'),
     FactKind.values.asNameMap()[str(json, 'kind')] ?? FactKind.text,
+    ContentTo.of(json, 'to'),
+    optStr(json, 'file'),
+    optStr(json, 'tone'),
   );
 
   final String label;
   final String value;
   final FactKind kind;
+  final ContentTo? to;
+
+  /// The file it opens; [value] is its name.
+  final String? file;
+  final String? tone;
 }
 
 class ContentLine {
-  const ContentLine(this.title, {this.detail, this.amount, this.imageUrl});
+  const ContentLine(
+    this.title, {
+    this.detail,
+    this.amount,
+    this.imageUrl,
+    this.status,
+    this.to,
+  });
 
   factory ContentLine.fromJson(Json json) => ContentLine(
     str(json, 'title'),
     detail: optStr(json, 'detail'),
     amount: optStr(json, 'amount'),
     imageUrl: optStr(json, 'image_url'),
+    status: ContentStatus.of(json, 'status'),
+    to: ContentTo.of(json, 'to'),
   );
 
   final String title;
   final String? detail;
   final String? amount;
   final String? imageUrl;
+  final ContentStatus? status;
+  final ContentTo? to;
+}
+
+/// 326 A number that matters, and how it moved.
+class ContentTile {
+  const ContentTile(
+    this.label,
+    this.value, {
+    this.detail,
+    this.change,
+    this.tone,
+    this.to,
+  });
+
+  factory ContentTile.fromJson(Json json) => ContentTile(
+    str(json, 'label'),
+    str(json, 'value'),
+    detail: optStr(json, 'detail'),
+    change: optStr(json, 'change'),
+    tone: optStr(json, 'tone'),
+    to: ContentTo.of(json, 'to'),
+  );
+
+  final String label;
+  final String value;
+  final String? detail;
+  final String? change;
+  final String? tone;
+  final ContentTo? to;
+}
+
+enum ChartKind { line, columns, bars, share }
+
+class ContentSeries {
+  const ContentSeries(this.name, this.values, [this.texts]);
+
+  factory ContentSeries.fromJson(Json json) =>
+      ContentSeries(str(json, 'name'), [
+        for (final v
+            in json['values'] is List ? json['values'] as List : const [])
+          v is num ? v.toDouble() : 0,
+      ], json['texts'] is List ? strings(json, 'texts') : null);
+
+  final String name;
+  final List<double> values;
+
+  /// Each value as it is written; null: the number.
+  final List<String>? texts;
+}
+
+/// 326 Numbers as a picture.
+class ContentChart {
+  const ContentChart(this.kind, this.labels, this.series);
+
+  static ContentChart? of(Json json, String key) {
+    final chart = optObject(json, key);
+    return chart == null
+        ? null
+        : ContentChart(
+            ChartKind.values.asNameMap()[str(chart, 'kind')] ?? ChartKind.bars,
+            strings(chart, 'labels'),
+            listOf(chart, 'series', ContentSeries.fromJson),
+          );
+  }
+
+  final ChartKind kind;
+  final List<String> labels;
+  final List<ContentSeries> series;
+}
+
+class ContentTable {
+  const ContentTable(this.columns, this.rows);
+
+  static ContentTable? of(Json json, String key) {
+    final table = optObject(json, key);
+    return table == null
+        ? null
+        : ContentTable(
+            [
+              for (final x in listOf(table, 'columns', (x) => x))
+                (label: str(x, 'label'), number: boolean(x, 'number')),
+            ],
+            [
+              for (final x in listOf(table, 'rows', (x) => x))
+                (
+                  cells: strings(x, 'cells'),
+                  tone: optStr(x, 'tone'),
+                  to: ContentTo.of(x, 'to'),
+                ),
+            ],
+          );
+  }
+
+  final List<({String label, bool number})> columns;
+  final List<({List<String> cells, String? tone, ContentTo? to})> rows;
 }
 
 class ContentSection {
@@ -185,6 +437,13 @@ class ContentSection {
     this.text,
     this.facts = const [],
     this.lines = const [],
+    this.tone,
+    this.tiles = const [],
+    this.chart,
+    this.table,
+    this.html,
+    this.imageUrls = const [],
+    this.actions = const [],
   });
 
   factory ContentSection.fromJson(Json json) => ContentSection(
@@ -192,12 +451,30 @@ class ContentSection {
     text: optStr(json, 'text'),
     facts: listOf(json, 'facts', ContentFact.fromJson),
     lines: listOf(json, 'lines', ContentLine.fromJson),
+    tone: optStr(json, 'tone'),
+    tiles: listOf(json, 'tiles', ContentTile.fromJson),
+    chart: ContentChart.of(json, 'chart'),
+    table: ContentTable.of(json, 'table'),
+    html: optStr(json, 'html'),
+    imageUrls: strings(json, 'image_urls'),
+    actions: listOf(json, 'actions', ContentAction.fromJson),
   );
 
   final String? title;
   final String? text;
   final List<ContentFact> facts;
   final List<ContentLine> lines;
+
+  /// 326 A note in its tone.
+  final String? tone;
+  final List<ContentTile> tiles;
+  final ContentChart? chart;
+  final ContentTable? table;
+
+  /// An email on its own paper.
+  final String? html;
+  final List<String> imageUrls;
+  final List<ContentAction> actions;
 }
 
 /// A button of an entry's page.
@@ -209,6 +486,9 @@ class ContentAction {
     this.confirm,
     this.fields = const [],
     this.values = const {},
+    this.rows = const {},
+    this.pictures = const {},
+    this.withForm = false,
   });
 
   factory ContentAction.fromJson(Json json) => ContentAction(
@@ -218,6 +498,9 @@ class ContentAction {
     confirm: optStr(json, 'confirm'),
     fields: listOf(json, 'fields', ContentField.fromJson),
     values: _texts(json, 'values'),
+    rows: _rows(json),
+    pictures: _pictures(json),
+    withForm: boolean(json, 'with_form'),
   );
 
   final String id;
@@ -230,21 +513,41 @@ class ContentAction {
   /// Asked for with it (a reason, an answer).
   final List<ContentField> fields;
   final Map<String, String> values;
+  final Map<String, List<Map<String, String>>> rows;
+  final Map<String, List<ContentPicture>> pictures;
+
+  /// 326 On a form: what is typed in it goes along, and nothing is saved.
+  final bool withForm;
 }
 
 /// The entries an entry has of its own (a hotel's rooms).
 class ContentChild {
-  const ContentChild(this.collection, this.label, this.count);
+  const ContentChild(
+    this.collection,
+    this.label,
+    this.count, {
+    this.detail,
+    this.icon,
+    this.to,
+  });
 
   factory ContentChild.fromJson(Json json) => ContentChild(
     str(json, 'collection'),
     str(json, 'label'),
-    integer(json, 'count'),
+    optInt(json, 'count'),
+    detail: optStr(json, 'detail'),
+    icon: optStr(json, 'icon'),
+    to: ContentTo.of(json, 'to'),
   );
 
   final String collection;
   final String label;
-  final int count;
+  final int? count;
+  final String? detail;
+  final String? icon;
+
+  /// Where it opens; null: its list, under this entry.
+  final ContentTo? to;
 }
 
 class ContentItem {
@@ -261,6 +564,8 @@ class ContentItem {
     this.canEdit = false,
     this.canDelete = false,
     this.deleteText,
+    this.label,
+    this.picks = const [],
   });
 
   factory ContentItem.fromJson(Json json) => ContentItem(
@@ -276,6 +581,8 @@ class ContentItem {
     canEdit: boolean(json, 'can_edit'),
     canDelete: boolean(json, 'can_delete'),
     deleteText: optStr(json, 'delete_text'),
+    label: optStr(json, 'label'),
+    picks: listOf(json, 'picks', ContentPick.fromJson),
   );
 
   final String id;
@@ -292,6 +599,10 @@ class ContentItem {
   final bool canEdit;
   final bool canDelete;
   final String? deleteText;
+
+  /// Its kind's name, over its page.
+  final String? label;
+  final List<ContentPick> picks;
 }
 
 enum FieldKind {
@@ -313,6 +624,11 @@ enum FieldKind {
   place,
   pictures,
   rows,
+  secret,
+  file,
+  find,
+  many,
+  info,
 }
 
 class ContentOption {
@@ -340,6 +656,8 @@ class ContentField {
     this.whenIs = const [],
     this.ordered = false,
     this.fields = const [],
+    this.from,
+    this.accept = const [],
   });
 
   factory ContentField.fromJson(Json json) {
@@ -361,6 +679,8 @@ class ContentField {
       whenIs: when == null ? const [] : strings(when, 'is'),
       ordered: boolean(json, 'ordered'),
       fields: listOf(json, 'fields', ContentField.fromJson),
+      from: ContentTo.of(json, 'from'),
+      accept: strings(json, 'accept'),
     );
   }
 
@@ -388,6 +708,12 @@ class ContentField {
   /// Rows: the fields of each one.
   final List<ContentField> fields;
 
+  /// 326 `find` and `many`: whose entries are searched.
+  final ContentTo? from;
+
+  /// 326 `file`: the endings it may have.
+  final List<String> accept;
+
   /// A place's two values: `lat` and `lng`, after its own name if it has one.
   String get latName => name.isEmpty ? 'lat' : '$name.lat';
   String get lngName => name.isEmpty ? 'lng' : '$name.lng';
@@ -396,7 +722,7 @@ class ContentField {
   List<String> get names => switch (kind) {
     FieldKind.checks => [for (final o in options) o.value],
     FieldKind.place => [latName, lngName],
-    FieldKind.pictures || FieldKind.rows => const [],
+    FieldKind.pictures || FieldKind.rows || FieldKind.info => const [],
     _ => [name],
   };
 
@@ -422,27 +748,22 @@ class ContentForm {
     this.values = const {},
     this.rows = const {},
     this.pictures = const {},
+    this.canSave = true,
+    this.head = const [],
+    this.tools = const [],
+    this.picks = const [],
   });
 
   factory ContentForm.fromJson(Json json) => ContentForm(
     title: optStr(json, 'title'),
     fields: listOf(json, 'fields', ContentField.fromJson),
     values: _texts(json, 'values'),
-    rows: {
-      for (final e in (optObject(json, 'rows') ?? const {}).entries)
-        e.key: [
-          for (final row in e.value is List ? e.value as List : const [])
-            if (row is Map)
-              row.map((k, v) => MapEntry('$k', v == null ? '' : '$v')),
-        ],
-    },
-    pictures: {
-      for (final e in (optObject(json, 'pictures') ?? const {}).entries)
-        e.key: [
-          for (final p in e.value is List ? e.value as List : const [])
-            if (p is Map) ContentPicture.fromJson(asJson(p)),
-        ],
-    },
+    rows: _rows(json),
+    pictures: _pictures(json),
+    canSave: boolean(json, 'can_save', true),
+    head: listOf(json, 'head', ContentSection.fromJson),
+    tools: listOf(json, 'tools', ContentAction.fromJson),
+    picks: listOf(json, 'picks', ContentPick.fromJson),
   );
 
   final String? title;
@@ -450,6 +771,14 @@ class ContentForm {
   final Map<String, String> values;
   final Map<String, List<Map<String, String>>> rows;
   final Map<String, List<ContentPicture>> pictures;
+
+  /// 326 The person's role reads it only.
+  final bool canSave;
+  final List<ContentSection> head;
+
+  /// Its other buttons: a test, a count, back to the start.
+  final List<ContentAction> tools;
+  final List<ContentPick> picks;
 }
 
 /// What a form sends: the pictures kept (in order) and the new uploads.
@@ -488,21 +817,42 @@ class ContentSaved {
 
 /// What a button did: the entry after it, null when it is gone.
 class ContentActed {
-  const ContentActed({this.message, this.item});
+  const ContentActed({this.message, this.item, this.shows = const []});
 
   factory ContentActed.fromJson(Json json) {
     final item = optObject(json, 'item');
     return ContentActed(
       message: optStr(json, 'message'),
       item: item == null ? null : ContentItem.fromJson(item),
+      shows: listOf(json, 'shows', ContentSection.fromJson),
     );
   }
 
   final String? message;
   final ContentItem? item;
+
+  /// 326 What it answers beside that: a new key, a count, a preview.
+  final List<ContentSection> shows;
 }
 
 Map<String, String> _texts(Json json, String key) => {
   for (final e in (optObject(json, key) ?? const {}).entries)
     e.key: e.value == null ? '' : '${e.value}',
+};
+
+Map<String, List<Map<String, String>>> _rows(Json json) => {
+  for (final e in (optObject(json, 'rows') ?? const {}).entries)
+    e.key: [
+      for (final row in e.value is List ? e.value as List : const [])
+        if (row is Map)
+          row.map((k, v) => MapEntry('$k', v == null ? '' : '$v')),
+    ],
+};
+
+Map<String, List<ContentPicture>> _pictures(Json json) => {
+  for (final e in (optObject(json, 'pictures') ?? const {}).entries)
+    e.key: [
+      for (final p in e.value is List ? e.value as List : const [])
+        if (p is Map) ContentPicture.fromJson(asJson(p)),
+    ],
 };

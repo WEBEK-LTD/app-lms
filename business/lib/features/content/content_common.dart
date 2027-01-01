@@ -1,17 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/api/content_models.dart';
+import '../../core/api/content_source.dart';
 import '../../core/providers.dart';
+import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/states.dart';
 import 'content_icons.dart';
 
+/// 326 The team's side reads the whole admin, an owner's the chosen app.
+final contentSourceProvider = Provider.autoDispose<ContentSource>(
+  (ref) => ref.watch(staffMeProvider.select((me) => me != null))
+      ? ref.watch(staffApiProvider).content
+      : ref.watch(apiProvider).content(ref.watch(appIdProvider)),
+);
+
+final contentMenuProvider = FutureProvider.autoDispose<ContentMenu>(
+  (ref) => ref.watch(contentSourceProvider).menu(),
+);
+
 /// 315 What the app holds, by kind (cars, hotels, courses, dishes…): the
 /// screens here draw whatever the server describes.
 final contentKindsProvider = FutureProvider.autoDispose<List<ContentKind>>(
-  (ref) => ref.watch(apiProvider).contentKinds(ref.watch(appIdProvider)),
+  (ref) async => (await ref.watch(contentMenuProvider.future)).kinds,
 );
 
 /// Counts the changes made here, so the lists and pages open under a form
@@ -28,6 +42,13 @@ final contentChangesProvider = NotifierProvider<ContentChanges, int>(
 );
 
 Tone contentTone(String tone) => Tone.values.asNameMap()[tone] ?? Tone.neutral;
+
+/// 326 The address of a page of the content, on the side the person is on.
+String contentPath(WidgetRef ref, ContentTo to) =>
+    Paths.contentTo(to, team: ref.read(staffMeProvider) != null);
+
+Future<void> openContent(BuildContext context, WidgetRef ref, ContentTo to) =>
+    context.push(contentPath(ref, to));
 
 /// An entry's photo in a list, or its kind's icon on a quiet square.
 class ContentThumb extends StatelessWidget {

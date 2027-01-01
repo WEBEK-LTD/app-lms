@@ -13,6 +13,8 @@ import '../../core/widgets/digits.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import 'content_draft.dart';
+import 'content_blocks.dart';
+import 'content_choose_fields.dart';
 import 'content_picture_field.dart';
 
 /// 315 The fields of a form the server describes, in its sections; those
@@ -93,6 +95,11 @@ class ContentFields extends StatelessWidget {
   Widget _field(ContentField f) => switch (f.kind) {
     FieldKind.pictures => ContentPictureField(draft: draft, field: f),
     FieldKind.rows => _RowsField(draft: draft, field: f),
+    FieldKind.file => ContentFileField(draft: draft, field: f),
+    FieldKind.info => ContentNote(
+      text: f.hint == null ? f.label : '${f.label}\n${f.hint}',
+      tone: Tone.info,
+    ),
     _ => ContentFieldInput(
       key: ValueKey('field-${f.name}'),
       draft: draft,
@@ -161,6 +168,18 @@ class ContentFieldInput extends StatelessWidget {
         error: error(f.name),
         onChanged: set,
       ),
+      FieldKind.find => ContentFindField(
+        field: f,
+        value: where[f.name],
+        error: error(f.name),
+        onChanged: set,
+      ),
+      FieldKind.many => ContentManyField(
+        field: f,
+        value: where[f.name],
+        error: error(f.name),
+        onChanged: set,
+      ),
       FieldKind.place => _Place(
         draft: draft,
         where: where,
@@ -199,6 +218,7 @@ class _Typed extends StatefulWidget {
 
 class _TypedState extends State<_Typed> {
   late final _text = TextEditingController(text: widget.value);
+  late bool _hidden = widget.field.kind == FieldKind.secret;
 
   @override
   void dispose() {
@@ -209,6 +229,7 @@ class _TypedState extends State<_Typed> {
   @override
   Widget build(BuildContext context) {
     final f = widget.field;
+    final secret = f.kind == FieldKind.secret;
     final long = f.kind == FieldKind.long;
     final number =
         f.kind == FieldKind.whole ||
@@ -216,6 +237,7 @@ class _TypedState extends State<_Typed> {
         f.kind == FieldKind.money;
     final ltr =
         number ||
+        secret ||
         f.kind == FieldKind.url ||
         f.kind == FieldKind.phone ||
         f.kind == FieldKind.email;
@@ -236,6 +258,8 @@ class _TypedState extends State<_Typed> {
         FieldKind.email => TextInputType.emailAddress,
         _ => TextInputType.text,
       },
+      obscureText: _hidden,
+      enableSuggestions: !secret,
       autocorrect: !ltr,
       textCapitalization: ltr
           ? TextCapitalization.none
@@ -255,6 +279,15 @@ class _TypedState extends State<_Typed> {
         helperMaxLines: 5,
         errorText: widget.error,
         errorMaxLines: 4,
+        suffixIcon: secret
+            ? IconButton(
+                tooltip: _hidden
+                    ? context.l10n.showPassword
+                    : context.l10n.hidePassword,
+                icon: Icon(_hidden ? AppIcons.visible : AppIcons.hidden),
+                onPressed: () => setState(() => _hidden = !_hidden),
+              )
+            : null,
       ),
     );
   }
@@ -290,8 +323,9 @@ class _Toggle extends StatelessWidget {
 }
 
 /// A field that opens something to choose from: it looks like the typed ones.
-class _Chosen extends StatelessWidget {
-  const _Chosen({
+class ContentChosen extends StatelessWidget {
+  const ContentChosen({
+    super.key,
     required this.field,
     required this.text,
     required this.error,
@@ -356,95 +390,20 @@ class _Select extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final chosen = field.options.where((o) => o.value == value).firstOrNull;
-    return _Chosen(
+    return ContentChosen(
       field: field,
       text: chosen?.label ?? value,
       error: error,
       icon: AppIcons.expand,
       onTap: () async {
-        final picked = await showModalBottomSheet<String>(
-          context: context,
-          showDragHandle: true,
-          isScrollControlled: true,
-          useSafeArea: true,
-          constraints: const BoxConstraints(maxWidth: 560),
-          builder: (_) => _Options(field: field, value: value),
+        final picked = await showContentOptions(
+          context,
+          title: field.label,
+          options: field.options,
+          value: value,
         );
         if (picked != null) onChanged(picked);
       },
-    );
-  }
-}
-
-class _Options extends StatefulWidget {
-  const _Options({required this.field, required this.value});
-
-  final ContentField field;
-  final String value;
-
-  @override
-  State<_Options> createState() => _OptionsState();
-}
-
-class _OptionsState extends State<_Options> {
-  String _query = '';
-
-  @override
-  Widget build(BuildContext context) {
-    final all = widget.field.options;
-    final q = _query.trim().toLowerCase();
-    final shown = q.isEmpty
-        ? all
-        : all.where((o) => o.label.toLowerCase().contains(q)).toList();
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxHeight: MediaQuery.sizeOf(context).height * 0.75,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-              child: Text(
-                widget.field.label,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-            ),
-            if (all.length > 12)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: TextField(
-                  onChanged: (text) => setState(() => _query = text),
-                  decoration: InputDecoration(
-                    hintText: context.l10n.searchAction,
-                    prefixIcon: const Icon(AppIcons.search),
-                  ),
-                ),
-              ),
-            Flexible(
-              child: ListView(
-                shrinkWrap: true,
-                padding: const EdgeInsets.only(bottom: 16),
-                children: [
-                  for (final o in shown)
-                    ListTile(
-                      key: ValueKey('option-${o.value}'),
-                      title: Text(o.label),
-                      selected: o.value == widget.value,
-                      trailing: o.value == widget.value
-                          ? const Icon(AppIcons.check)
-                          : null,
-                      onTap: () => Navigator.of(context).pop(o.value),
-                    ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -582,7 +541,7 @@ class _Moment extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => _Chosen(
+  Widget build(BuildContext context) => ContentChosen(
     field: field,
     text: _shown(context),
     error: error,

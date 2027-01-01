@@ -35,7 +35,7 @@ import { getDaySummary } from "./daily-summary";
 import { listOwnerPages, openOwnerPage } from "../in-app/pages";
 import * as contract from "./contract";
 import * as content from "./content/service";
-import { uploadPicture } from "./content/pictures";
+import { uploadFile, uploadPicture } from "./content/pictures";
 import { setLiveActivity } from "./live-activity";
 import { handleWatch, watchToken } from "./watch";
 import { widgetBody, widgetToken } from "./widget";
@@ -133,6 +133,11 @@ export const ROUTES: Route[] = [
   route("DELETE", "apps/:app_id/content/:collection/items/:item", content.deleteItem),
   route("POST", "apps/:app_id/content/:collection/items/:item/move", content.moveItem),
   route("POST", "apps/:app_id/content/:collection/items/:item/actions/:action", content.actOnItem),
+  // 326 A list's or a form's own buttons, and files.
+  route("POST", "apps/:app_id/content/:collection/actions/:action", content.actOnItem),
+  route("GET", "apps/:app_id/content/:collection/items/:item/files/:file", content.getFile),
+  route("GET", "apps/:app_id/content/:collection/files/:file", content.getFile),
+  route("POST", "apps/:app_id/content-files", uploadFile),
   route("GET", "apps/:app_id/media", library.listMedia),
   route("POST", "apps/:app_id/media/uploads", library.startMediaUpload),
   route("POST", "apps/:app_id/media/uploads/:media_id/resume", library.resumeMediaUpload),

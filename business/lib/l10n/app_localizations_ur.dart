@@ -6876,6 +6876,39 @@ class AppLocalizationsUr extends AppLocalizations {
   String get roleTeacher => 'استاد';
 
   @override
+  String get seeEmail => 'ای میل دیکھیں';
+
+  @override
+  String get chooseSeveral => 'کئی منتخب کریں';
+
+  @override
+  String get chooseAll => 'سب منتخب کریں';
+
+  @override
+  String get chooseNone => 'انتخاب ہٹائیں';
+
+  @override
+  String chosenCount(String n) {
+    return 'منتخب: $n';
+  }
+
+  @override
+  String get viewOnlyText => 'آپ کا کردار اسے دیکھ سکتا ہے، بدل نہیں سکتا۔';
+
+  @override
+  String get chooseFile => 'فائل منتخب کریں';
+
+  @override
+  String fileEndings(String kinds) {
+    return 'فائل ان میں سے ایک ہونی چاہیے: $kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return 'فائل بہت بڑی ہے: زیادہ سے زیادہ $size MB۔';
+  }
+
+  @override
   String minutesAgo(int count) {
     return '$count منٹ پہلے';
   }

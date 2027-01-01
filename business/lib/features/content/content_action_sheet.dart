@@ -14,7 +14,7 @@ import 'content_fields.dart';
 Future<ContentActed?> showContentAction(
   BuildContext context,
   ContentAction action,
-  Future<ContentActed> Function(Map<String, String> values) send,
+  Future<ContentActed> Function(ContentInput input) send,
 ) => showModalBottomSheet<ContentActed>(
   context: context,
   showDragHandle: true,
@@ -28,7 +28,7 @@ class _ActionSheet extends StatefulWidget {
   const _ActionSheet({required this.action, required this.send});
 
   final ContentAction action;
-  final Future<ContentActed> Function(Map<String, String> values) send;
+  final Future<ContentActed> Function(ContentInput input) send;
 
   @override
   State<_ActionSheet> createState() => _ActionSheetState();
@@ -36,7 +36,12 @@ class _ActionSheet extends StatefulWidget {
 
 class _ActionSheetState extends State<_ActionSheet> {
   late final _draft = ContentDraft(
-    ContentForm(fields: widget.action.fields, values: widget.action.values),
+    ContentForm(
+      fields: widget.action.fields,
+      values: widget.action.values,
+      rows: widget.action.rows,
+      pictures: widget.action.pictures,
+    ),
   );
   bool _busy = false;
 
@@ -47,10 +52,13 @@ class _ActionSheetState extends State<_ActionSheet> {
   }
 
   Future<void> _send() async {
+    final l10n = context.l10n;
+    if (_draft.uploading) return showMessage(context, l10n.photosStillSending);
+    if (_draft.failedPicture) return showMessage(context, l10n.photoNotSent);
     setState(() => _busy = true);
     _draft.setErrors(const {});
     try {
-      final acted = await widget.send(_draft.input().values);
+      final acted = await widget.send(_draft.input());
       if (mounted) Navigator.of(context).pop(acted);
     } on ApiException catch (e) {
       if (!mounted) return;

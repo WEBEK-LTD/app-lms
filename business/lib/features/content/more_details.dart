@@ -5,26 +5,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_exception.dart';
 import '../../core/api/content_models.dart';
-import '../../core/providers.dart';
 import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
-import '../../core/widgets/states.dart';
-import 'content_action_sheet.dart';
+import 'content_blocks.dart';
 import 'content_common.dart';
-import 'content_item_screen.dart';
 import 'content_photos.dart';
+import 'content_runner.dart';
 
 /// What the server describes of the entry (kind, ID); null when it has none
 /// for this person: an older server, or another role.
 final moreItemProvider = FutureProvider.autoDispose
     .family<ContentItem?, (String, String)>((ref, of) async {
       try {
-        return await ref
-            .watch(apiProvider)
-            .contentItem(ref.watch(appIdProvider), of.$1, of.$2);
+        return await ref.watch(contentSourceProvider).item(of.$1, of.$2);
       } on ApiException catch (e) {
         if (const {403, 404}.contains(e.statusCode)) return null;
         rethrow;
@@ -58,9 +54,7 @@ class MoreDetails extends ConsumerStatefulWidget {
 }
 
 class _MoreDetailsState extends ConsumerState<MoreDetails>
-    with AutomaticKeepAliveClientMixin {
-  String? _busy;
-
+    with AutomaticKeepAliveClientMixin, ContentRunner {
   /// The change was made here, and what it left is read already.
   bool _mine = false;
 
@@ -84,49 +78,14 @@ class _MoreDetailsState extends ConsumerState<MoreDetails>
     }
   }
 
-  Future<ContentActed> _send(
-    ContentAction action,
-    Map<String, String> values,
-  ) => ref
-      .read(apiProvider)
-      .actOnContent(
-        ref.read(appIdProvider),
-        widget.kind,
-        widget.id,
-        action.id,
-        values: values,
-      );
-
   Future<void> _act(ContentAction action) async {
-    ContentActed? acted;
-    if (action.fields.isNotEmpty) {
-      acted = await showContentAction(
-        context,
-        action,
-        (values) => _send(action, values),
-      );
-    } else {
-      if (action.confirm != null) {
-        final ok = await confirm(
-          context,
-          title: action.label,
-          text: action.confirm,
-          action: action.label,
-          destructive: action.tone == 'danger',
-        );
-        if (!ok || !mounted) return;
-      }
-      setState(() => _busy = action.id);
-      try {
-        acted = await _send(action, action.values);
-      } on Object catch (e) {
-        if (mounted) showError(context, e);
-      } finally {
-        if (mounted) setState(() => _busy = null);
-      }
-    }
+    final acted = await press(
+      action,
+      (input) => ref
+          .read(contentSourceProvider)
+          .act(widget.kind, action.id, id: widget.id, input: input),
+    );
     if (acted == null || !mounted) return;
-    showMessage(context, acted.message ?? context.l10n.saved);
     ref.invalidate(moreItemProvider(_of));
     _mine = widget.onChanged != null && widget.version != null;
     widget.onChanged?.call();
@@ -157,7 +116,7 @@ class _MoreDetailsState extends ConsumerState<MoreDetails>
             padding: const EdgeInsets.only(top: 12),
             child: ContentButtons(
               actions: item.actions,
-              busy: _busy,
+              busy: busy,
               onAction: _act,
             ),
           );
@@ -166,7 +125,13 @@ class _MoreDetailsState extends ConsumerState<MoreDetails>
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final (i, section) in item.sections.indexed) ...[
-          ContentSectionView(section: section, padded: true),
+          ContentSectionView(
+            section: section,
+            padded: true,
+            busy: busy,
+            onAction: _act,
+            onFile: contentFileOpener(ref, widget.kind, id: widget.id),
+          ),
           // They are about the first part (the return, the payment).
           if (i == 0) ?buttons,
         ],

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/api/content_models.dart';
 import '../../core/api/staff_models.dart';
 import '../../core/routing/paths.dart';
 import '../../core/session.dart';
@@ -77,17 +78,16 @@ class _Home extends ConsumerWidget {
       'publishing': TeamPaths.publishing,
       'calls': TeamPaths.calls,
       'failed_builds': TeamPaths.builds('failed'),
-      // 315 Who signed and who didn't; the rest is the admin's own page,
-      // inside the app.
+      // 315 Who signed and who didn't; 326 the rest is the admin's.
       'contracts': TeamPaths.contracts,
-      for (final (key, page) in const [
-        ('deletions', '/admin/account-deletion'),
-        ('deleted_apps', '/admin/deleted-apps'),
-        ('market_reviews', '/admin/market'),
-        ('addon_tasks', '/admin/addons'),
-        ('payouts', '/admin/market/payouts'),
+      for (final (key, kind) in const [
+        ('deletions', 'account-deletion'),
+        ('deleted_apps', 'deleted-apps'),
+        ('market_reviews', 'market'),
+        ('addon_tasks', 'addon-tasks'),
+        ('payouts', 'payouts'),
       ])
-        key: TeamPaths.page(page, waitingItem(context, key).label),
+        key: Paths.contentTo(ContentTo(kind), team: true),
     };
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),

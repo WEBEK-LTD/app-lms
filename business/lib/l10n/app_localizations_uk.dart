@@ -6904,6 +6904,40 @@ class AppLocalizationsUk extends AppLocalizations {
   String get roleTeacher => 'Учитель';
 
   @override
+  String get seeEmail => 'Переглянути лист';
+
+  @override
+  String get chooseSeveral => 'Вибрати кілька';
+
+  @override
+  String get chooseAll => 'Вибрати всі';
+
+  @override
+  String get chooseNone => 'Зняти вибір';
+
+  @override
+  String chosenCount(String n) {
+    return 'Вибрано: $n';
+  }
+
+  @override
+  String get viewOnlyText =>
+      'Ваша роль дозволяє переглядати, але не змінювати.';
+
+  @override
+  String get chooseFile => 'Вибрати файл';
+
+  @override
+  String fileEndings(String kinds) {
+    return 'Підходять лише такі файли: $kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return 'Файл завеликий: не більше $size МБ.';
+  }
+
+  @override
   String minutesAgo(int count) {
     return '$count хв тому';
   }

@@ -6893,6 +6893,39 @@ class AppLocalizationsTr extends AppLocalizations {
   String get roleTeacher => 'Öğretmen';
 
   @override
+  String get seeEmail => 'E-postayı gör';
+
+  @override
+  String get chooseSeveral => 'Birkaçını seç';
+
+  @override
+  String get chooseAll => 'Tümünü seç';
+
+  @override
+  String get chooseNone => 'Seçimi kaldır';
+
+  @override
+  String chosenCount(String n) {
+    return 'Seçilen: $n';
+  }
+
+  @override
+  String get viewOnlyText => 'Rolünüz bunu görür, değiştiremez.';
+
+  @override
+  String get chooseFile => 'Dosya seç';
+
+  @override
+  String fileEndings(String kinds) {
+    return 'Dosya şu türlerden biri olmalı: $kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return 'Dosya çok büyük: en fazla $size MB.';
+  }
+
+  @override
   String minutesAgo(int count) {
     return '$count dk önce';
   }

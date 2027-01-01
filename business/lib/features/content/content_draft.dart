@@ -27,6 +27,9 @@ class ContentDraft extends ChangeNotifier {
   final DraftValues _root;
   final Map<String, List<DraftValues>> _rows;
   final Map<String, List<DraftPicture>> _pictures;
+
+  /// 326 The file chosen for each `file` field; its ID is the field's value.
+  final files = <String, DraftFile>{};
   Map<String, String> _errors = const {};
   bool _dirty = false;
 
@@ -37,8 +40,10 @@ class ContentDraft extends ChangeNotifier {
   /// Something was changed and isn't saved.
   bool get dirty => _dirty;
   bool get uploading =>
+      files.values.any((f) => f.uploading) ||
       _pictures.values.any((list) => list.any((p) => p.uploading));
   bool get failedPicture =>
+      files.values.any((f) => f.failed) ||
       _pictures.values.any((list) => list.any((p) => p.failed));
 
   void touch() {
@@ -187,5 +192,14 @@ class DraftPicture {
   final Uint8List? bytes;
   String? upload;
   bool uploading;
+  bool failed = false;
+}
+
+class DraftFile {
+  DraftFile(this.name, this.size);
+
+  final String name;
+  final int size;
+  bool uploading = true;
   bool failed = false;
 }

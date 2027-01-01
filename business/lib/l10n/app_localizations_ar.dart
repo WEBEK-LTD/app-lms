@@ -6853,6 +6853,39 @@ class AppLocalizationsAr extends AppLocalizations {
   String get roleTeacher => 'معلّم';
 
   @override
+  String get seeEmail => 'عرض الرسالة';
+
+  @override
+  String get chooseSeveral => 'اختيار عدة عناصر';
+
+  @override
+  String get chooseAll => 'اختيار الكل';
+
+  @override
+  String get chooseNone => 'إلغاء الاختيار';
+
+  @override
+  String chosenCount(String n) {
+    return 'المختار: $n';
+  }
+
+  @override
+  String get viewOnlyText => 'دورك يعرض هذه الصفحة ولا يغيّرها.';
+
+  @override
+  String get chooseFile => 'اختيار ملف';
+
+  @override
+  String fileEndings(String kinds) {
+    return 'يجب أن يكون الملف من هذه الأنواع: $kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return 'الملف كبير جدًا، الحد الأقصى $size ميجابايت.';
+  }
+
+  @override
   String minutesAgo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

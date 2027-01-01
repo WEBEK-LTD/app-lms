@@ -2112,5 +2112,14 @@
   "realtyLeaveTitle": "保存せずに戻りますか？",
   "realtyLeave": "戻る",
   "realtyWillMake": "{count, plural, other{{count}戸が作成されます}}",
-  "realtySendingPhotos": "{count, plural, other{写真{count}枚を送信中…}}"
+  "realtySendingPhotos": "{count, plural, other{写真{count}枚を送信中…}}",
+  "seeEmail": "メールを見る",
+  "chooseSeveral": "複数選択",
+  "chooseAll": "すべて選択",
+  "chooseNone": "選択を解除",
+  "chosenCount": "選択中: {n}",
+  "viewOnlyText": "あなたの役割では閲覧のみできます。",
+  "chooseFile": "ファイルを選択",
+  "fileEndings": "使えるファイルの種類: {kinds}",
+  "fileTooLarge": "ファイルが大きすぎます。{size} MB までです。"
 }

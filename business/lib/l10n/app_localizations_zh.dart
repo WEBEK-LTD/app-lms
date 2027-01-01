@@ -6732,6 +6732,39 @@ class AppLocalizationsZh extends AppLocalizations {
   String get roleTeacher => '教师';
 
   @override
+  String get seeEmail => '查看邮件';
+
+  @override
+  String get chooseSeveral => '选择多项';
+
+  @override
+  String get chooseAll => '全选';
+
+  @override
+  String get chooseNone => '取消全选';
+
+  @override
+  String chosenCount(String n) {
+    return '已选择：$n';
+  }
+
+  @override
+  String get viewOnlyText => '您的角色只能查看，不能更改。';
+
+  @override
+  String get chooseFile => '选择文件';
+
+  @override
+  String fileEndings(String kinds) {
+    return '文件必须是以下类型之一：$kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return '文件过大：最大 $size MB。';
+  }
+
+  @override
   String minutesAgo(int count) {
     return '$count 分钟前';
   }

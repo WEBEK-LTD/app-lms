@@ -2112,5 +2112,14 @@
   "realtyLeaveTitle": "¿Salir sin guardar?",
   "realtyLeave": "Salir",
   "realtyWillMake": "{count, plural, one{Se creará {count} unidad} other{Se crearán {count} unidades}}",
-  "realtySendingPhotos": "{count, plural, one{Subiendo {count} foto…} other{Subiendo {count} fotos…}}"
+  "realtySendingPhotos": "{count, plural, one{Subiendo {count} foto…} other{Subiendo {count} fotos…}}",
+  "seeEmail": "Ver el correo",
+  "chooseSeveral": "Elegir varios",
+  "chooseAll": "Elegir todos",
+  "chooseNone": "No elegir ninguno",
+  "chosenCount": "Elegidos: {n}",
+  "viewOnlyText": "Tu rol puede ver esto, pero no cambiarlo.",
+  "chooseFile": "Elegir un archivo",
+  "fileEndings": "El archivo debe ser de uno de estos tipos: {kinds}",
+  "fileTooLarge": "El archivo es demasiado grande: {size} MB como máximo."
 }

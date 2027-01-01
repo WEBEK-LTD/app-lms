@@ -6765,6 +6765,39 @@ class AppLocalizationsKo extends AppLocalizations {
   String get roleTeacher => '교사';
 
   @override
+  String get seeEmail => '이메일 보기';
+
+  @override
+  String get chooseSeveral => '여러 개 선택';
+
+  @override
+  String get chooseAll => '모두 선택';
+
+  @override
+  String get chooseNone => '선택 해제';
+
+  @override
+  String chosenCount(String n) {
+    return '선택됨: $n';
+  }
+
+  @override
+  String get viewOnlyText => '현재 역할은 보기만 할 수 있습니다.';
+
+  @override
+  String get chooseFile => '파일 선택';
+
+  @override
+  String fileEndings(String kinds) {
+    return '다음 형식의 파일만 가능합니다: $kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return '파일이 너무 큽니다. 최대 ${size}MB입니다.';
+  }
+
+  @override
   String minutesAgo(int count) {
     return '$count분 전';
   }

@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/api/content_models.dart';
-import '../../core/providers.dart';
 import '../../core/routing/paths.dart';
 import '../../core/session.dart';
 import '../../core/theme/icons.dart';
@@ -14,16 +13,28 @@ import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import '../studio/studio_widgets.dart';
+import 'content_blocks.dart';
 import 'content_common.dart';
 import 'content_icons.dart';
 import 'content_item_screen.dart';
+import 'content_runner.dart';
 
 /// 315 The entries of one kind: searched, filtered, put in order, added to.
 /// On a wide screen the chosen one opens beside the list.
 class ContentListScreen extends ConsumerStatefulWidget {
-  const ContentListScreen({super.key, required this.kind, this.parent});
+  const ContentListScreen({
+    super.key,
+    required this.kind,
+    this.parent,
+    this.filter,
+    this.picks = const {},
+  });
 
   final String kind;
+
+  /// 326 What it opens with (a link from another page).
+  final String? filter;
+  final Map<String, String> picks;
 
   /// The entry they belong to (a hotel's rooms).
   final String? parent;
@@ -32,12 +43,20 @@ class ContentListScreen extends ConsumerStatefulWidget {
   ConsumerState<ContentListScreen> createState() => _ContentListScreenState();
 }
 
-class _ContentListScreenState extends ConsumerState<ContentListScreen> {
+class _ContentListScreenState extends ConsumerState<ContentListScreen>
+    with ContentRunner {
   final _rows = <ContentRow>[];
   final _search = TextEditingController();
   ContentPage? _last;
+
+  /// 326 The first page's: what stands above the list and its buttons.
+  ContentPage? _first;
+  late Map<String, String> _picks = {...widget.picks};
+
+  /// 326 The lines chosen, for the buttons that take several.
+  Set<String>? _chosen;
   Object? _error;
-  String? _filter;
+  late String? _filter = widget.filter;
   String _query = '';
   Timer? _typing;
   bool _loading = true;
@@ -73,14 +92,14 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen> {
       '';
 
   Future<ContentPage> _page(int page) => ref
-      .read(apiProvider)
-      .contentList(
-        ref.read(appIdProvider),
+      .read(contentSourceProvider)
+      .list(
         widget.kind,
         page: page,
         filter: _filter,
         search: _query,
         parent: widget.parent,
+        picks: _picks,
       );
 
   /// Reads from the start, as many pages as were on screen.
@@ -94,8 +113,10 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen> {
     try {
       final rows = <ContentRow>[];
       late ContentPage last;
+      late ContentPage first;
       for (var n = 1; n <= pages; n++) {
         last = await _page(n);
+        if (n == 1) first = last;
         rows.addAll(last.items);
         if (!last.hasMore) break;
       }
@@ -105,6 +126,8 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen> {
           ..clear()
           ..addAll(rows);
         _last = last;
+        _first = first;
+        _chosen = null;
         _loading = false;
         if (!last.canMove) _ordering = false;
       });
@@ -159,14 +182,8 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen> {
     });
     try {
       await ref
-          .read(apiProvider)
-          .moveContent(
-            ref.read(appIdProvider),
-            widget.kind,
-            row.id,
-            up: up,
-            parent: widget.parent,
-          );
+          .read(contentSourceProvider)
+          .move(widget.kind, row.id, up: up, parent: widget.parent);
     } on Object catch (e) {
       if (mounted) {
         showError(context, e);
@@ -177,13 +194,56 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen> {
     }
   }
 
+  /// A button of the whole list, or for the chosen lines.
+  Future<void> _act(
+    ContentAction action, {
+    List<String> items = const [],
+  }) async {
+    final acted = await press(
+      action,
+      (input) => ref
+          .read(contentSourceProvider)
+          .act(
+            widget.kind,
+            action.id,
+            input: input,
+            items: items,
+            parent: widget.parent,
+            picks: _picks,
+          ),
+    );
+    if (acted != null && mounted) {
+      ref.read(contentChangesProvider.notifier).add();
+    }
+  }
+
   void _openRow(ContentRow row, bool wide) {
+    if (_chosen case final chosen?) {
+      setState(
+        () => chosen.contains(row.id)
+            ? chosen.remove(row.id)
+            : chosen.add(row.id),
+      );
+      return;
+    }
+    if (row.to case final to?) {
+      unawaited(openContent(context, ref, to));
+      return;
+    }
     if (wide) {
       setState(() => _open = row.id);
     } else {
       unawaited(
-        context.push(
-          Paths.contentItem(widget.kind, row.id, parent: widget.parent),
+        openContent(
+          context,
+          ref,
+          ContentTo(
+            widget.kind,
+            as: ContentAs.item,
+            item: row.id,
+            parent: widget.parent,
+            picks: _picks,
+          ),
         ),
       );
     }
@@ -195,7 +255,9 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen> {
     final last = _last;
     ref.watch(contentKindsProvider);
     ref.listen(contentChangesProvider, (_, _) => _load(keep: true));
-    final add = last?.addLabel;
+    final add = _chosen == null ? last?.addLabel : null;
+    final bulk = last?.bulk ?? const <ContentAction>[];
+    final tools = _first?.tools ?? const <ContentAction>[];
     return TwoPanes(
       list: (wide) => Scaffold(
         appBar: AppBar(
@@ -207,6 +269,16 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen> {
                 tooltip: l10n.searchAction,
                 icon: const Icon(AppIcons.search),
                 onPressed: () => setState(() => _searching = true),
+              ),
+            if (bulk.isNotEmpty && _rows.isNotEmpty)
+              IconButton(
+                key: const ValueKey('content-choose'),
+                tooltip: _chosen == null ? l10n.chooseSeveral : l10n.orderDone,
+                icon: Icon(
+                  _chosen == null ? AppIcons.checklist : AppIcons.close,
+                ),
+                onPressed: () =>
+                    setState(() => _chosen = _chosen == null ? {} : null),
               ),
             if (last?.canMove ?? false)
               IconButton(
@@ -223,10 +295,28 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen> {
                 key: const ValueKey('content-add'),
                 heroTag: 'content-add-${widget.kind}-${widget.parent}',
                 onPressed: () => context.push(
-                  Paths.contentForm(widget.kind, parent: widget.parent),
+                  Paths.contentFormOf(
+                    widget.kind,
+                    parent: widget.parent,
+                    team: ref.read(staffMeProvider) != null,
+                  ),
                 ),
                 icon: const Icon(AppIcons.add),
                 label: Text(add),
+              ),
+        bottomNavigationBar: _chosen == null
+            ? null
+            : _ChosenBar(
+                count: _chosen!.length,
+                all: _chosen!.length == _rows.length,
+                actions: bulk,
+                busy: busy,
+                onAll: () => setState(
+                  () => _chosen = _chosen!.length == _rows.length
+                      ? {}
+                      : {for (final r in _rows) r.id},
+                ),
+                onAction: (a) => _act(a, items: [..._chosen!]),
               ),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -255,6 +345,17 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen> {
                   ),
                 ),
               ),
+            if (last != null && last.picks.isNotEmpty)
+              ContentPicks(
+                picks: last.picks,
+                onChanged: (name, value) {
+                  _picks = {
+                    for (final p in last.picks) p.name: p.value,
+                    name: value,
+                  };
+                  unawaited(_load());
+                },
+              ),
             if (last != null && last.filters.isNotEmpty)
               _Filters(
                 filters: last.filters,
@@ -267,7 +368,7 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen> {
             Expanded(
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 200),
-                child: _body(wide),
+                child: _body(wide, tools),
               ),
             ),
           ],
@@ -280,25 +381,73 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen> {
               kind: widget.kind,
               id: _open!,
               parent: widget.parent,
+              picks: _picks,
               onGone: () => setState(() => _open = null),
             ),
       empty: EmptyState(icon: contentIcon(_icon), title: l10n.chooseFromList),
     );
   }
 
-  Widget _body(bool wide) {
+  /// What stands above the lines: the list's numbers, its own buttons.
+  List<Widget> _above(List<ContentAction> tools) => [
+    for (final section in _first?.head ?? const <ContentSection>[])
+      ContentSectionView(
+        section: section,
+        padded: true,
+        busy: busy,
+        onAction: _act,
+        onFile: contentFileOpener(
+          ref,
+          widget.kind,
+          parent: widget.parent,
+          picks: _picks,
+        ),
+      ),
+    if (tools.isNotEmpty)
+      Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: ContentButtons(actions: tools, busy: busy, onAction: _act),
+      ),
+  ];
+
+  Widget _body(bool wide, List<ContentAction> tools) {
     final last = _last;
+    final above = _searching || _loading ? const <Widget>[] : _above(tools);
     if (_loading) return const LoadingState();
     if (_error != null) return ErrorState(error: _error!, onRetry: _load);
     if (_rows.isEmpty) {
       final asked = _query.isNotEmpty || _filter != null;
       return RefreshIndicator(
         onRefresh: () => _load(keep: true),
-        child: EmptyState(
-          icon: contentIcon(_icon),
-          title: asked ? context.l10n.nothingFound : context.l10n.nothingYet,
-          text: asked ? null : last?.empty,
-        ),
+        child: above.isEmpty
+            ? EmptyState(
+                icon: contentIcon(_icon),
+                title: asked
+                    ? context.l10n.nothingFound
+                    : context.l10n.nothingYet,
+                text: asked ? null : last?.empty,
+              )
+            : ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
+                children: [
+                  ...above,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 40),
+                    child: Text(
+                      asked
+                          ? context.l10n.nothingFound
+                          : last?.empty ?? context.l10n.nothingYet,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 15,
+                        height: 1.5,
+                        color: context.yb.ink2,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
       );
     }
     final hasMore = last?.hasMore ?? false;
@@ -307,9 +456,16 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen> {
       child: ListView.separated(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
-        itemCount: _rows.length + (hasMore ? 1 : 0),
+        itemCount: _rows.length + (hasMore ? 1 : 0) + (above.isEmpty ? 0 : 1),
         separatorBuilder: (_, _) => const SizedBox(height: 10),
-        itemBuilder: (context, i) {
+        itemBuilder: (context, at) {
+          if (above.isNotEmpty && at == 0) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [...above, const SizedBox(height: 8)],
+            );
+          }
+          final i = above.isEmpty ? at : at - 1;
           if (i == _rows.length) {
             return LoadMore(onPressed: _loadMore, busy: _more);
           }
@@ -318,9 +474,20 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen> {
             key: ValueKey('row-${row.id}'),
             row: row,
             icon: _icon,
-            selected: wide && row.id == _open,
+            selected:
+                (wide && row.id == _open) ||
+                (_chosen?.contains(row.id) ?? false),
             onTap: () => _openRow(row, wide),
-            trailing: _ordering
+            trailing: _chosen != null
+                ? Icon(
+                    _chosen!.contains(row.id)
+                        ? AppIcons.checked
+                        : AppIcons.unchecked,
+                    color: _chosen!.contains(row.id)
+                        ? context.yb.ink
+                        : context.yb.ink2,
+                  )
+                : _ordering
                 ? Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -376,6 +543,60 @@ class _Filters extends StatelessWidget {
       onSelected: (i) => onSelected(i == 0 ? null : filters[i - 1].value),
     );
   }
+}
+
+/// 326 What can be done with the lines chosen.
+class _ChosenBar extends StatelessWidget {
+  const _ChosenBar({
+    required this.count,
+    required this.all,
+    required this.actions,
+    required this.busy,
+    required this.onAll,
+    required this.onAction,
+  });
+
+  final int count;
+  final bool all;
+  final List<ContentAction> actions;
+  final String? busy;
+  final VoidCallback onAll;
+  final ValueChanged<ContentAction> onAction;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: context.yb.background,
+    child: SafeArea(
+      minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  context.l10n.chosenCount(context.number(count)),
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              TextButton(
+                onPressed: onAll,
+                child: Text(
+                  all ? context.l10n.chooseNone : context.l10n.chooseAll,
+                ),
+              ),
+            ],
+          ),
+          if (count > 0)
+            ContentButtons(actions: actions, busy: busy, onAction: onAction),
+        ],
+      ),
+    ),
+  );
 }
 
 /// An entry in its list: its photo, name, facts and state.

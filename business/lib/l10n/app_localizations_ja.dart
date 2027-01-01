@@ -6757,6 +6757,39 @@ class AppLocalizationsJa extends AppLocalizations {
   String get roleTeacher => '教師';
 
   @override
+  String get seeEmail => 'メールを見る';
+
+  @override
+  String get chooseSeveral => '複数選択';
+
+  @override
+  String get chooseAll => 'すべて選択';
+
+  @override
+  String get chooseNone => '選択を解除';
+
+  @override
+  String chosenCount(String n) {
+    return '選択中: $n';
+  }
+
+  @override
+  String get viewOnlyText => 'あなたの役割では閲覧のみできます。';
+
+  @override
+  String get chooseFile => 'ファイルを選択';
+
+  @override
+  String fileEndings(String kinds) {
+    return '使えるファイルの種類: $kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return 'ファイルが大きすぎます。$size MB までです。';
+  }
+
+  @override
   String minutesAgo(int count) {
     return '$count分前';
   }
