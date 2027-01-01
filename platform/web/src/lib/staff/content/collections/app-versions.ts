@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { deleteReleaseAction, finishReleaseUploadAction, startReleaseUploadAction, toggleReleaseAction, uploadReleasePartAction } from "@/app/actions/admin";
 import { PLUGIN_PRODUCTS, type PluginProduct } from "../../../data/types";
+import { perTemplate } from "../../../yalla/templates";
 import type { FormState } from "../../../forms";
 import { latestRelease } from "../../../license/service";
 import { day, fact, field } from "../../../owner/content/build";
@@ -13,7 +14,7 @@ import { given } from "./market-kit";
 /** 326 Admin › App & plugin versions: the releases our WordPress plugins and theme update to. */
 
 /** Each product's name in the list and its filter. */
-const PRODUCTS: Record<PluginProduct, string> = { yallapp: "Yallapp plugin", yalla_lms: "Yalla LMS", yalla_theme: "Yalla theme", yalla_exams: "Yalla Exams", yalla_seasons: "Yalla Seasons", yalla_editor: "Yalla Editor", yalla_store: "Yalla Store" };
+const PRODUCTS: Record<PluginProduct, string> = { yallapp: "Yallapp plugin", yalla_lms: "Yalla LMS", yalla_theme: "Yalla theme", yalla_exams: "Yalla Exams", yalla_seasons: "Yalla Seasons", yalla_editor: "Yalla Editor", yalla_store: "Yalla Store", ...perTemplate((t) => t.name) };
 const nameOf = (c: AdminContent, p: PluginProduct) => (p === "yallapp" ? c.w("Yallapp plugin", "إضافة Yallapp", "Yallapp eklentisi") : p === "yalla_theme" ? c.w("Yalla theme", "قالب Yalla", "Yalla teması") : PRODUCTS[p]);
 
 /** 239 The page sends the zip in parts through three actions; here the file is whole already, and goes through the same three. */

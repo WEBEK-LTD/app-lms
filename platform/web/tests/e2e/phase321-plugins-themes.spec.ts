@@ -21,6 +21,7 @@ const RELEASES = [
   ["yalla_editor", "yalla-editor/yalla-editor.php", "9.3.21"],
   ["yalla_store", "yalla-store/yalla-store.php", "9.3.21"],
   ["yalla_theme", "yalla/style.css", "9.3.21"],
+  ["yalla_home", "yalla-home/style.css", "9.3.21"],
 ] as const;
 let admin: Page;
 let own: Page;
@@ -83,8 +84,8 @@ test("a Business client finds every product, downloads what is theirs and is off
   await expect(own.getByRole("heading", { name: "Plugins & themes", level: 1 })).toBeVisible();
 
   const plugins = own.getByRole("region", { name: "WordPress plugins" });
-  await expect(plugins.locator("[data-product]")).toHaveCount(5);
-  await expect(own.getByRole("region", { name: "Themes" }).locator("[data-product]")).toHaveCount(1);
+  await expect(plugins.locator("[data-product]")).toHaveCount(6);
+  await expect(own.getByRole("region", { name: "Themes" }).locator("[data-product]")).toHaveCount(2);
 
   // The plugin that connects the website: its version, the licence key for its owner, its zip.
   const connector = own.locator('[data-product="yallapp"]');
@@ -105,6 +106,15 @@ test("a Business client finds every product, downloads what is theirs and is off
   }
   await own.locator('[data-product="yalla_lms"]').getByRole("button", { name: "Show" }).click();
   await expect(own.locator('[data-product="yalla_lms"] [data-product-code]')).toHaveText(/^YLMS-[2-9A-Z]{4}-[2-9A-Z]{4}-[2-9A-Z]{4}$/);
+
+  // 326 Yalla Store and a template are on sale at their own price from their release on.
+  for (const [product, price] of [["yalla_store", /\$149\D* a year/], ["yalla_home", /\$129\D* a year/]] as const) {
+    const card = own.locator(`[data-product="${product}"]`);
+    await expect(card).toContainText("Not yours yet");
+    await expect(card).toContainText(price);
+    await expect(card.getByRole("link", { name: "Buy" })).toBeVisible();
+    await expect(card.getByRole("link", { name: "Download" })).toHaveCount(0);
+  }
 
   // Yalla Exams isn't in it: a price and Buy, and no download, by its address either.
   const exams = own.locator('[data-product="yalla_exams"]');

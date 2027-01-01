@@ -290,7 +290,7 @@ version; `content_icons.dart` holds the icons it may name
 week the router opens nothing else. `lib/core/widgets/adaptive.dart`: a side
 bar from 720 and two panes from 840 wide.
 
-Roadmap 326: every setting and every page is the app's own screens, none of
+Roadmap 327: every setting and every page is the app's own screens, none of
 the website's in a web view (strings in `tool/strings_p326.py`). The same
 engine draws the rest of an owner's settings (More › All settings), the whole
 admin for the team (`/yallapp/admin`, `GET /staff/content…`) and a client's

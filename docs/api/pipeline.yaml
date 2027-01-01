@@ -390,6 +390,7 @@ paths:
                   part_bytes: { type: integer, description: Every part but the last has exactly this many bytes. }
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/NotItsRelease' }
         '409': { $ref: '#/components/responses/ReleaseRefused' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
   /releases/{id}/{index}:
@@ -453,6 +454,7 @@ paths:
               schema: { $ref: '#/components/schemas/ReleaseMade' }
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/NotItsRelease' }
         '409': { $ref: '#/components/responses/ReleaseRefused' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
 
@@ -465,7 +467,8 @@ components:
       description: >-
         The token GitHub signs for the run (OpenID Connect), made for
         `https://yallapp.com.tr/api/v1/releases`. Taken only from plugin-release.yml on main,
-        run by hand on GitHub's own machines (`lib/releases/workflow.ts`).
+        run by hand on GitHub's own machines (`lib/releases/workflow.ts`): this repository's, or
+        326 the private one's, each for the products whose code it has (403 for another's).
     bearerAuth:
       type: http
       scheme: bearer
@@ -492,6 +495,11 @@ components:
       schema: { $ref: '#/components/schemas/ScreenshotRunId' }
 
   responses:
+    NotItsRelease:
+      description: 326 The product's code isn't in the repository this run is of
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
     ReleaseRefused:
       description: 324 The version exists with another file, or what was sent doesn't match what was announced.
       content:

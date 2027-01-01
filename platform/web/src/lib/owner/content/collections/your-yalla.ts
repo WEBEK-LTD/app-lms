@@ -25,7 +25,7 @@ import { inQuery, line, linkTo, note, pill, says, steps } from "./your-parts";
  * have isn't offered here.
  */
 
-const NAME = { yalla_lms: "yalla.lmsName", yalla_theme: "yalla.themeName", yalla_exams: "yalla.examsName", yalla_seasons: "yalla.seasonsName", yalla_editor: "yalla.editorName", yalla_store: "yalla.storeName" } as const satisfies Record<YallaProduct, string>;
+const NAME = { yalla_lms: "yalla.lmsName", yalla_theme: "yalla.themeName", yalla_exams: "yalla.examsName", yalla_seasons: "yalla.seasonsName", yalla_editor: "yalla.editorName", yalla_store: "yalla.storeName", yalla_agency: "yalla.agencyName", yalla_photo: "yalla.photoName", yalla_home: "yalla.homeName", yalla_boards: "yalla.boardsName", yalla_fashion: "yalla.fashionName", yalla_flora: "yalla.floraName", yalla_menswear: "yalla.menswearName" } as const satisfies Record<YallaProduct, string>;
 const SOURCE = { plan: "yalla.sourcePlan", addon: "yalla.sourceAddon", purchase: "yalla.sourcePurchase" } as const satisfies Record<YallaSource, string>;
 const names = (c: Content, products: readonly YallaProduct[]) => products.map((p) => c.t(NAME[p])).join(" · ");
 const CHANGELOG_MAX = 2000;

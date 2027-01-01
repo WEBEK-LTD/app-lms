@@ -6601,7 +6601,8 @@ mixed up and a person sees what there is, downloads it and installs it.
 | [x] | 321.5 Yalla Seasons (`yalla_seasons`), the occasions' decorations: it comes with any other product of ours the account has (its licence, its updates at `/plugin/yalla-seasons/info`, its download and its card), for as long as that one runs and on the same sites; sold on its own too once it has a release and the team gives it a price in Admin › Yalla LMS & theme (empty until then) | `phase321-plugins-themes.test.ts`, `phase251-licences.test.ts` |
 | [x] | 321.6 Yalla Editor (`yalla_editor`), the theme's page builder as a plugin for any theme: it comes with the Yalla theme (which has it inside), the same way as 321.5 (`COMES_WITH` in `lib/yalla/types.ts` says what comes with what), and is sold on its own once it has a release and a price of the team's | `phase321-plugins-themes.test.ts` |
 | [x] | 321.7 Yalla Store (`yalla_store`), a whole shop for any theme, on its own tables: its licence, its updates at `/plugin/yalla-store/info`, its download and its card. Sold once it has a release and the team gives it a price in Admin › Yalla LMS & theme (empty until then); Yalla Seasons comes with it too | `phase321-plugins-themes.test.ts` |
-| [ ] | 321.8 More products: the themes | — |
+| [x] | 321.8 Six templates, each a theme for one kind of business with its plugin inside its zip: Yalla Agency, Yalla Photo, Yalla Home, Yalla Boards, Yalla Fashion and Yalla Flora (`lib/yalla/templates.ts`, one row for a new one): one licence each, updates at `/theme/{slug}/info`, a card with its picture. Sold once each has a release and a price of the team's, as 321.7; Yalla Seasons comes with them too | `phase321-plugins-themes.test.ts`, e2e `phase321-plugins-themes.spec.ts` |
+| [x] | 321.9 Yalla Menswear (`yalla_menswear`), a seventh template: a menswear shop on Yalla Store, which is inside it with Yalla Editor and comes with it (`COMES_WITH`) | `phase321-plugins-themes.test.ts` |
 
 ## Phase 320: a free trial on an account's first plan payment
 
@@ -6679,11 +6680,29 @@ opened our prices in pounds: 291.2 guessed the first currency from the browser's
 | | Step | Checks |
 |---|---|---|
 | [x] | 325.1 Every page with our prices, the dashboard's plan page included, opens in dollars wherever the visitor is. Another currency is still one choice away and is remembered; choices made before today start again on dollars once. Stripe's page stays as it was: the client can pay in their own currency there | `phase291-visitor-currency.test.ts`, `yallapp-prices.spec.ts` |
-| [ ] | 325.2 On the live site: the prices from a phone set to Egypt | on the live site |
+| [x] | 325.2 On the live site: the prices from a phone set to Egypt open in dollars, in three languages (31 December, 19:57 UTC) | on the live site |
 
 Left as it is: an agency's balance and its top-up are in pounds (92.5), a decision for the owner.
 
-## Phase 326: Yallapp Business without a web view
+## Phase 326: nine new products, priced and published by us
+
+The owner, 31 December: put the new plugins and templates on the site
+ourselves, at prices we choose from the market's. Theirs, looked up that day:
+shop plugins $199 a year for one site, page builders $59 to $60, flower and
+shop themes $69 to $79 once, a client portal $199 a year, snow plugins $7 to
+$20.
+
+| Done | Item | Checked by |
+|---|---|---|
+| [x] | 326.1 Prices a year for one site, until the team sets others in Admin › Yalla LMS & theme: Yalla Seasons $19, Yalla Editor $59, Yalla Store $149, Yalla Agency $149, Yalla Photo $79, Yalla Home $129, Yalla Boards $99, Yalla Fashion $149, Yalla Flora $79, Yalla Menswear $199 (Yalla Store and Yalla Editor are inside it). One is on sale once it has a release; an empty price takes it off sale | `phase321-plugins-themes.test.ts` |
+| [x] | 326.2 The platform takes releases from the private repository's workflow too, each repository for its own products only | `phase324-release-workflow.test.ts` |
+| [ ] | 326.3 The ten published on the live site, and their updates answered there | on the live site |
+| [x] | 326.4 The six templates' cards are screens of the sold copies with their own free pictures and drawings: they showed grey circles | looked at |
+| [x] | 326.5 Yalla Menswear goes out with them (the owner, 1 January: "معاهم وخلي الجلسة yallapp الاساسية تحط السعر"): $199 a year, as Yalla Store ($149) and Yalla Editor ($59) come with it | `phase321-plugins-themes.test.ts` |
+
+## Phase 327: Yallapp Business without a web view
+
+In the code and its tests this one is written 326: two phases took the number on the same day.
 
 The owner (1 January 2027), with a recording of the phone: "every setting opens as if it were in a browser, not from the
 app itself; I want every setting and every page built into the app, no web view at all, nothing missing, broken or cut
@@ -6691,14 +6710,14 @@ short", and "the Pharaonic theme lags badly".
 
 | | Step | Checks |
 |---|---|---|
-| [x] | 326.1 The engine of 315 draws pages of figures, charts, tables, files, long texts, choices from a list and buttons for several entries at once; the phone draws whatever the server describes | `content-*.test.ts`, `phase326_admin_test.dart` |
-| [x] | 326.2 The whole admin, by the role of the person: every page of the website's admin has its screen, and a test fails when a page or an action is added there without one | `admin-content-coverage.test.ts`, `admin-content-*.test.ts` |
-| [x] | 326.3 The rest of an owner's settings: the app's look, pages, languages and setup, sign-in, connections, stores, builds, analytics, reports, the plan, the team, media, help, the terms, the account | `owner-content-your-*.test.ts` |
-| [x] | 326.4 A Studio project: its pages and elements, look, tabs, screens, designs, versions, imports from a file or Figma, and the market's templates it already has | `owner-content-your-studio*.test.ts` |
-| [x] | 326.5 A client's app opened by the team as the client has it, each change under the team member's name | `admin-content-as-client.test.ts`, `phase326_as_client_test.dart` |
-| [x] | 326.6 The Pharaonic look drawn once and kept, not again at each step of a scroll | `phase326_smooth_test.dart` |
-| [x] | 326.7 Every page the server's tests answer, drawn on a small phone in Arabic and English, light and dark | `phase326_every_page_test.dart` |
-| [ ] | 326.8 On real phones: an iPhone and an Android, both looks, and version 1.0.11 in the stores | the owner |
+| [x] | 327.1 The engine of 315 draws pages of figures, charts, tables, files, long texts, choices from a list and buttons for several entries at once; the phone draws whatever the server describes | `content-*.test.ts`, `phase326_admin_test.dart` |
+| [x] | 327.2 The whole admin, by the role of the person: every page of the website's admin has its screen, and a test fails when a page or an action is added there without one | `admin-content-coverage.test.ts`, `admin-content-*.test.ts` |
+| [x] | 327.3 The rest of an owner's settings: the app's look, pages, languages and setup, sign-in, connections, stores, builds, analytics, reports, the plan, the team, media, help, the terms, the account | `owner-content-your-*.test.ts` |
+| [x] | 327.4 A Studio project: its pages and elements, look, tabs, screens, designs, versions, imports from a file or Figma, and the market's templates it already has | `owner-content-your-studio*.test.ts` |
+| [x] | 327.5 A client's app opened by the team as the client has it, each change under the team member's name | `admin-content-as-client.test.ts`, `phase326_as_client_test.dart` |
+| [x] | 327.6 The Pharaonic look drawn once and kept, not again at each step of a scroll | `phase326_smooth_test.dart` |
+| [x] | 327.7 Every page the server's tests answer, drawn on a small phone in Arabic and English, light and dark | `phase326_every_page_test.dart` |
+| [ ] | 327.8 On real phones: an iPhone and an Android, both looks, and version 1.0.11 in the stores | the owner |
 
 Not on the phone, and why: buying a plan, an add-on, storage or a template (the stores' rules; what the account has is
 shown); Studio's free canvas (its elements are edited as a list, with move, wrap, copy and every setting). The server

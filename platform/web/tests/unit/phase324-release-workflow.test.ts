@@ -4,9 +4,11 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST, PUT } from "@/app/api/v1/releases/[[...step]]/route";
 import type { ListableBlobStore } from "@/lib/blobs";
 import { MemoryStore } from "@/lib/data/memory";
+import { PLUGIN_PRODUCTS } from "@/lib/data/types";
 import { latestRelease } from "@/lib/license/service";
 import { PART_BYTES } from "@/lib/releases/limits";
-import { GITHUB_ISSUER, RELEASE_AUDIENCE, RELEASE_CLAIMS, releaseRun } from "@/lib/releases/workflow";
+import { GITHUB_ISSUER, RELEASE_AUDIENCE, RELEASE_SENDERS, releaseRun } from "@/lib/releases/workflow";
+import { TEMPLATE_PRODUCTS } from "@/lib/yalla/templates";
 import { zip } from "../e2e/zip";
 
 /**
@@ -27,6 +29,7 @@ vi.mock("@/lib/data", async (original) => ({ ...(await original<object>()), getS
 vi.mock("@/lib/blobs", async (original) => ({ ...(await original<object>()), getBlobStore: () => at.blobs }));
 vi.mock("jose", async (original) => ({ ...(await original<object>()), createRemoteJWKSet: () => (...args: unknown[]) => (at.keys as (...a: unknown[]) => unknown)(...args) }));
 
+const [OURS, PRIVATE] = RELEASE_SENDERS;
 let github: CryptoKey;
 let stranger: CryptoKey;
 let store: MemoryStore;
@@ -46,7 +49,7 @@ beforeEach(() => {
 /** A token as GitHub makes it for the workflow, with some of it changed. */
 async function token(changes: Record<string, unknown> = {}, options: { key?: CryptoKey; issuer?: string; audience?: string; age?: number } = {}) {
   const now = Math.floor(Date.now() / 1000) - (options.age ?? 0);
-  return new SignJWT({ ...RELEASE_CLAIMS, actor: "someone", run_id: "77", ...changes })
+  return new SignJWT({ ...OURS!.claims, actor: "someone", run_id: "77", ...changes })
     .setProtectedHeader({ alg: "RS256", kid: "k1" })
     .setIssuer(options.issuer ?? GITHUB_ISSUER)
     .setAudience(options.audience ?? RELEASE_AUDIENCE)
@@ -94,7 +97,23 @@ async function send(version: string, data: Buffer, more: object = {}, signed?: s
 
 describe("who may send a release", () => {
   it("takes the token of our workflow's run on main", async () => {
-    expect(await releaseRun(await token())).toEqual({ actor: "someone", runId: "77" });
+    expect(await releaseRun(await token())).toEqual({ actor: "someone", runId: "77", products: ["yallapp", "yalla_lms", "yalla_theme", "yalla_exams"] });
+  });
+
+  it("326 takes the private repository's too, each for its own products only", async () => {
+    const theirs = await token(PRIVATE!.claims);
+    expect((await releaseRun(theirs))?.products).toEqual(["yalla_seasons", "yalla_editor", "yalla_store", ...TEMPLATE_PRODUCTS]);
+    // Every product of ours has one sender, and one alone.
+    expect(RELEASE_SENDERS.flatMap((s) => s.products).sort()).toEqual([...PLUGIN_PRODUCTS].sort());
+    // One's name with the other's number, or its workflow, is neither.
+    expect(await releaseRun(await token({ ...PRIVATE!.claims, repository_id: OURS!.claims.repository_id }))).toBeNull();
+    expect(await releaseRun(await token({ ...PRIVATE!.claims, workflow_ref: OURS!.claims.workflow_ref }))).toBeNull();
+    expect(await call("POST", [], fields("1.6.0", theme("1.6.0")), theirs)).toMatchObject({ status: 403, body: { code: "forbidden" } });
+    expect(await call("POST", [], fields("1.0.0", theme("1.0.0"), { product: "yalla_flora" }), await token())).toMatchObject({ status: 403 });
+    expect(await store.listReleases()).toEqual([]);
+    const flora = Buffer.from(zip({ "yalla-flora/style.css": "/*\nTheme Name: Yalla Flora\nVersion: 1.4.1\n*/\n", "yalla-flora/x.bin": randomBytes(500) }));
+    expect(await send("1.4.1", flora, { product: "yalla_flora" }, theirs)).toMatchObject({ status: 201, body: { status: "published" } });
+    expect(latestRelease(await store.listReleases(), "yalla_flora")).toMatchObject({ version: "1.4.1", published: true });
   });
 
   it.each([
