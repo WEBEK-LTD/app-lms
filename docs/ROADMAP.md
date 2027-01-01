@@ -6719,7 +6719,8 @@ short", and "the Pharaonic theme lags badly".
 | [x] | 327.6 The Pharaonic look drawn once and kept, not again at each step of a scroll | `phase326_smooth_test.dart` |
 | [x] | 327.7 Every page the server's tests answer, drawn on a small phone in Arabic and English, light and dark | `phase326_every_page_test.dart` |
 | [x] | 327.8 The same on the production build: the whole admin, and a demo app of every kind opened by the team, page by page | `phase326-business-content.spec.ts` |
-| [ ] | 327.9 On real phones: an iPhone and an Android, both looks, and version 1.0.11 in the stores | the owner |
+| [x] | 327.9 The server function stays under its 230 MB: with the phone's pages it was 235.7 (main 228.3), and leaving out files it never loads (the sizes of every Google font, PDFKit's copies for a browser) makes it 227.8. The trimmed server was started on its own: pages, a share image, a PDF and the Owner API answer | `scripts/handler-size.mjs`, `scripts/netlify-unused.mjs` |
+| [ ] | 327.10 On real phones: an iPhone and an Android, both looks, and version 1.0.11 in the stores | the owner |
 
 Not on the phone, and why: buying a plan, an add-on, storage or a template (the stores' rules; what the account has is
 shown); Studio's free canvas (its elements are edited as a list, with move, wrap, copy and every setting). The server
@@ -6734,7 +6735,8 @@ sold beside the WordPress theme, each with its own licence.
 |---|---|---|
 | [x] | 328.1 `yalla_mens_next`, the first product of ours that isn't WordPress (`website` in `lib/yalla/templates.ts`): its own steps on its card, its version read from `VERSION.txt`, "Node" and "PostgreSQL" in Admin › App & plugin versions, and our WordPress plugins don't come with it | `phase321-plugins-themes.test.ts` |
 | [x] | 328.2 The website itself, in the private repository: the buyer's name, contacts and logo as settings, `npm run setup`, the licence (without it the shop keeps selling and editing closes), a release tool that refuses a zip with somebody's name or key in it | there: set up from its zip on an empty database, an order placed, the licence activated, ended, released and out of reach, against a stand-in of the licence API |
-| [ ] | 328.3 Its price: $249 a year, the main session's choice; final with the owner's word | |
+| [x] | 328.3 Its price: $249 a year (the owner, 1 January) | `phase321-plugins-themes.test.ts` |
+| [ ] | 328.5 Several currencies, and Stripe and PayPal beside Paymob, Kashier and Fawaterk, before its first release (the owner, the same day) | in the private repository |
 | [ ] | 328.4 Published, and its code tried on the live site | on the live site |
 
 ## Phase 329: LENG, our menswear theme, sold as it is
