@@ -349,7 +349,7 @@ describe("105.9 live taxi apps on the hosted API", () => {
     expect(taxi.map).toEqual({
       provider: "google",
       tiles_url: `https://tile.googleapis.com/v1/2dtiles/{z}/{x}/{y}?session=sess-1&key=${GOOGLE_KEY}`,
-      attribution: "Map data ©2026 Google",
+      attribution: `Map data ©${new Date().getUTCFullYear()} Google`, // the app's settings are asked for by the real clock
       search: true,
       routes: true,
     });
