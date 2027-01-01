@@ -38,7 +38,7 @@ async function account(name = "Ada") {
 }
 
 /** What stays in Latin letters: product names, gateways and technical names. */
-const NAMES = [/^(Starter|Growth|Pro|Business|Shopify|IdeaSoft|ikas|Teachable|Thinkific|SimplyBook\.me|Ticimax|Wix|Salla|Zid|Yallapp Studio|IBAN)/, /^Studio /, /^Yalla /, /^[a-z0-9 ]+$/, /^Builds per month$/];
+const NAMES = [/^(Starter|Growth|Pro|Business|Shopify|IdeaSoft|ikas|Teachable|Thinkific|SimplyBook\.me|Ticimax|Wix|Salla|Zid|Yallapp Studio|IBAN|LENG)/, /^Studio /, /^Yalla /, /^[a-z0-9 ]+$/, /^Builds per month$/];
 
 describe("326 plans from the phone", () => {
   it("shows each family's plans with their prices and state", async () => {

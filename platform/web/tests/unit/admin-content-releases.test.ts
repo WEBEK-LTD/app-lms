@@ -43,7 +43,7 @@ describe("326 the plugins' versions from the phone", () => {
     const list = await team.list("releases", { filter: "yalla_lms" });
     expect(list.items[0]).toMatchObject({ title: "Yalla LMS 1.4.2", status: { label: "Latest" } });
     expect(list.head[0].tiles).toEqual([expect.objectContaining({ label: "Yalla LMS", value: "1.4.2" })]);
-    await walk(team, ["releases"], { names: [/^Yalla/, "SHA-256"] });
+    await walk(team, ["releases"], { names: [/^Yalla/, "LENG", "SHA-256"] });
     await team.act("releases", "unpublish", { id });
     expect((await team.remove("releases", id)).status).toBe(204);
     expect(await team.store.getRelease(id)).toBeNull();
