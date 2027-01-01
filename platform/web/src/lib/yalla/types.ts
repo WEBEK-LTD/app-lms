@@ -33,8 +33,9 @@ export function isYallaProduct(value: unknown): value is YallaProduct {
  */
 export const COMES_WITH: Partial<Record<YallaProduct, readonly YallaProduct[]>> = {
   yalla_seasons: ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_editor", "yalla_store", ...TEMPLATE_PRODUCTS],
-  yalla_editor: ["yalla_theme"],
-  yalla_store: [],
+  yalla_editor: ["yalla_theme", "yalla_menswear"],
+  // Yalla Menswear is a theme on Yalla Store, which is inside it.
+  yalla_store: ["yalla_menswear"],
   ...perTemplate(() => []),
 };
 

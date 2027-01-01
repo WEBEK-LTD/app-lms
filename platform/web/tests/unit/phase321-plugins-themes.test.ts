@@ -160,7 +160,8 @@ describe("321.5 Yalla Seasons", () => {
     expect(await checkYallaDownload(other.store, new URL(yallaDownloadUrl("https://yallapp.test", other.client.id, "tp1", "secret", NOW)), other.client, "u1", "secret", NOW)).toMatchObject({ ok: false, reason: "not_yours" });
     // 326 At its own price once it's released; the team's instead when it has one, and off sale when that is empty.
     expect(catalogOf(null, []).items).not.toContain(product);
-    expect(catalogOf(null, [row])).toMatchObject({ items: expect.arrayContaining([product]), prices: { [product]: { usdCents, egpCents: null } } });
+    if (!usdCents) expect(catalogOf(null, [row]).items).not.toContain(product);
+    else expect(catalogOf(null, [row])).toMatchObject({ items: expect.arrayContaining([product]), prices: { [product]: { usdCents, egpCents: null } } });
     expect(catalogOf({ prices: { [product]: { usdCents: 5500, egpCents: null } } }, [row])).toMatchObject({ items: expect.arrayContaining([product]), prices: { [product]: { usdCents: 5500 } } });
     expect(catalogOf({ prices: { [product]: { usdCents: 0, egpCents: null } } }, [row]).items).not.toContain(product);
   });
@@ -169,5 +170,15 @@ describe("321.5 Yalla Seasons", () => {
     const css = (slug: string) => Buffer.from(zip({ [`${slug}/style.css`]: "/*\nTheme Name: T\nVersion: 1.2.3\n*/\n" }));
     expect(checkReleaseZip(css("yalla-home"), "yalla_home")).toMatchObject({ ok: true, version: "1.2.3" });
     expect(checkReleaseZip(css("yalla-photo"), "yalla_home")).toMatchObject({ ok: false });
+  });
+
+  it("321 gives Yalla Store and Yalla Editor with Yalla Menswear, which has them inside, and sells it only once it's priced", async () => {
+    const own = await has("yalla_menswear");
+    for (const product of ["yalla_store", "yalla_editor", "yalla_seasons"] as const) expect(await yallaLicense(own.store, site(own.plain, product), NOW, "activate", NO_FLOOR), product).toMatchObject({ status: 200, body: { status: "active" } });
+    const shop = await has("yalla_store");
+    expect(await yallaLicense(shop.store, site(shop.plain, "yalla_menswear"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 403 });
+    const row = { ...release, id: "mw1", product: "yalla_menswear" as const, blobKey: "plugin/yalla-menswear-1.0.0.zip" };
+    expect(catalogOf(null, [row]).items).not.toContain("yalla_menswear");
+    expect(catalogOf({ prices: { yalla_menswear: { usdCents: 9900, egpCents: null } } }, [row]).items).toContain("yalla_menswear");
   });
 });
