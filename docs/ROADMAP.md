@@ -6736,7 +6736,8 @@ sold beside the WordPress theme, each with its own licence.
 |---|---|---|
 | [x] | 328.1 `yalla_mens_next`, the first product of ours that isn't WordPress (`website` in `lib/yalla/templates.ts`): its own steps on its card, its version read from `VERSION.txt`, "Node" and "PostgreSQL" in Admin › App & plugin versions, and our WordPress plugins don't come with it | `phase321-plugins-themes.test.ts` |
 | [x] | 328.2 The website itself, in the private repository: the buyer's name, contacts and logo as settings, `npm run setup`, the licence (without it the shop keeps selling and editing closes), a release tool that refuses a zip with somebody's name or key in it | there: set up from its zip on an empty database, an order placed, the licence activated, ended, released and out of reach, against a stand-in of the licence API |
-| [ ] | 328.3 Its price: $249 a year, the main session's choice; final with the owner's word | |
+| [x] | 328.3 Its price: $249 a year (the owner, 1 January) | `phase321-plugins-themes.test.ts` |
+| [x] | 328.5 Several currencies (the owner types the rates; orders stay in the shop's own), and Stripe and PayPal beside Paymob, Kashier and Fawaterk, before its first release (the owner, the same day) | in the private repository: the database's own tests, and a running shop against stand-ins for Stripe and PayPal; not with real accounts |
 | [ ] | 328.4 Published, and its code tried on the live site | on the live site |
 
 ## Phase 329: LENG, our menswear theme, sold as it is
