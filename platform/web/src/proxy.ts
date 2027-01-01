@@ -102,13 +102,11 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 
 export const config = {
   matcher: [
+    // 330 Pages read ahead too (no `missing` for next-router-prefetch): without x-yallapp-path their layouts took them for
+    // another page, and the browser kept that redirect for the click. "Plugins & themes" led a Studio project to its overview.
     {
       source:
         "/((?:ar/|tr/)?(?:dashboard|agency|studio|admin|sign-in|sign-up|reset-password|pending|start|team/join)(?:/.*)?|link-community|connect/yalla-(?:lms|exams)|contracts/sign/.*|site-editor-canvas)",
-      missing: [
-        { type: "header", key: "next-router-prefetch" },
-        { type: "header", key: "purpose", value: "prefetch" },
-      ],
     },
     // 231 Every page on the community's host (not its API, nor Next's files); its sitemap.xml is its own (app/community/sitemap.ts).
     {

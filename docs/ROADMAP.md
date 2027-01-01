@@ -6723,7 +6723,7 @@ short", and "the Pharaonic theme lags badly".
 | [x] | 327.8 The same on the production build: the whole admin, and a demo app of every kind opened by the team, page by page | `phase326-business-content.spec.ts` |
 | [x] | 327.9 The server function stays under its 230 MB: with the phone's pages it was 235.7 (main 228.3), and leaving out files it never loads (the sizes of every Google font, PDFKit's copies for a browser) makes it 227.8. The trimmed server was started on its own: pages, a share image, a PDF and the Owner API answer | `scripts/handler-size.mjs`, `scripts/netlify-unused.mjs` |
 | [x] | 327.10 What the review before the merge found. Version 1.0.10 keeps its six imports, with their check, and opens private papers as it did; a design file read on the server has limits (what it may grow to, how many drawings, how many in an hour); our team on a client's app isn't offered what only the client may ask for, and any page they open is in the log; a form left open while the draft was changed by somebody else is refused instead of writing over it; the approved upload key, the iPhone file and the plugins are counted as on the website; a restaurant's staff is read by who has the catalog | `phase327-review.test.ts`, `studio-import-files.test.ts`, `admin-content-as-client.test.ts`, `content_mark_test.dart` |
-| [ ] | 327.11 On real phones: an iPhone and an Android, both looks, and version 1.0.11 in the stores | the owner |
+| [ ] | 327.11 On real phones: an iPhone and an Android, both looks. Version 1.0.11 is with both stores for review since 1 January (Google Play build 351, 19:49 UTC; App Store build 361, 20:25 UTC); the watch app stays 1.0.10 | the owner; "Yallapp Business release" runs 37 and 38 |
 
 Not on the phone, and why: buying a plan, an add-on, storage or a template (the stores' rules; what the account has is
 shown); Studio's free canvas (its elements are edited as a list, with move, wrap, copy and every setting). The server
@@ -6752,3 +6752,14 @@ files unchanged and only our licence added, at $249 a year.
 | [x] | 329.1 `leng`, an eighth template: its code, its updates, its download and its card in three languages | `phase321-plugins-themes.test.ts` |
 | [x] | 329.2 Its zip, in the private repository: its own build, plus the licence's folder and the line that loads it; every other file is the same | the two builds compared file by file; set up on an empty WordPress: a wrong code, a good one, the editor closed without it and open with it |
 | [x] | 329.3 Published (1 January, 16:10 UTC): for sale at $249 a year on the live site, its card's picture and its updates' address answer. A real code hasn't been tried there yet | the live site's offer and updates |
+
+## Phase 330: "Open plugins & themes" opens that page from Studio
+
+The owner, 1 January, by a screen recording: on a Studio project's plan page
+the button led to the project's overview. The browser reads links ahead, and
+those requests went past the proxy, so the dashboard's layout didn't know which
+page was asked for and redirected to the project; the click followed that.
+
+| Done | Item | Checked by |
+|---|---|---|
+| [x] | 330.1 The proxy runs for the signed-in pages when they are read ahead too, so every one is told its own address (the same held for the other account pages opened from Studio) | `phase330-prefetch-path.test.ts`; `studio-plugins-link.spec.ts`, which fails on the build before it and passes on this one |
