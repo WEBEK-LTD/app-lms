@@ -6696,3 +6696,4 @@ $20.
 | [x] | 326.1 Prices a year for one site, until the team sets others in Admin › Yalla LMS & theme: Yalla Seasons $19, Yalla Editor $59, Yalla Store $149, Yalla Agency $149, Yalla Photo $79, Yalla Home $129, Yalla Boards $99, Yalla Fashion $149, Yalla Flora $79. One is on sale once it has a release; an empty price takes it off sale | `phase321-plugins-themes.test.ts` |
 | [x] | 326.2 The platform takes releases from the private repository's workflow too, each repository for its own products only | `phase324-release-workflow.test.ts` |
 | [ ] | 326.3 The nine published on the live site, and their updates answered there | on the live site |
+| [x] | 326.4 The six templates' cards are screens of the sold copies with their own free pictures and drawings: they showed grey circles | looked at |
