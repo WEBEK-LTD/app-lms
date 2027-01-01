@@ -224,6 +224,8 @@ export interface Sent {
   files: Record<string, File>;
   /** 326 The chosen of `many` fields. */
   many: Record<string, string[]>;
+  /** 326 The collection's `mark` when the form was opened; null from a phone that sent none. */
+  mark: string | null;
 }
 
 /** What every collection is given, the owner's (`Content`) and the team's (`AdminContent`, lib/staff/content). */
@@ -248,6 +250,8 @@ export interface Content extends Base {
   t: DashT;
   /** A text of the dashboard whose key is put together from a value. */
   tk: (key: string) => string;
+  /** 326 The phone has 1.0.10 or older: no `file` of an entry or a form, and no buttons of a page of settings. */
+  old?: boolean;
 }
 
 /** 326 A choice above a list or a page (a period, a kind, a day); `value`: where it starts. */
@@ -314,6 +318,12 @@ export interface Collection<C extends Base = Content, P = TeamPermission, W = Ow
   page?: boolean;
   /** 326 Uses what an app from before it can't draw (a `file`, `find`, `many` or `secret` field, charts): it isn't in that one's menu. */
   modern?: boolean;
+  /**
+   * 326 Where what it changes stood (the draft's last save). A form, and a
+   * button that asks for something, carry it and send it back (`sent.mark`),
+   * so one left open while somebody else saved is refused.
+   */
+  mark?: (c: C) => Promise<string | null>;
   /** 326 Choices above it, and `c.picked` has them. */
   picks?: (c: C) => Pick[] | Promise<Pick[]>;
   /** 326 The choices are the list's alone: an entry's own page doesn't show them. */

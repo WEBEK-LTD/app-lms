@@ -6696,7 +6696,7 @@ $20.
 |---|---|---|
 | [x] | 326.1 Prices a year for one site, until the team sets others in Admin › Yalla LMS & theme: Yalla Seasons $19, Yalla Editor $59, Yalla Store $149, Yalla Agency $149, Yalla Photo $79, Yalla Home $129, Yalla Boards $99, Yalla Fashion $149, Yalla Flora $79, Yalla Menswear $199 (Yalla Store and Yalla Editor are inside it). One is on sale once it has a release; an empty price takes it off sale | `phase321-plugins-themes.test.ts` |
 | [x] | 326.2 The platform takes releases from the private repository's workflow too, each repository for its own products only | `phase324-release-workflow.test.ts` |
-| [ ] | 326.3 The ten published on the live site, and their updates answered there | on the live site |
+| [x] | 326.3 The ten published on the live site (1 January, 05:38 UTC): Yalla Seasons 1.0.1, Yalla Editor 1.0.0, Yalla Store 1.0.1, Yalla Agency 1.1.2, Yalla Photo 1.3.9, Yalla Home 1.2.2, Yalla Boards 1.0.1, Yalla Fashion 1.1.2, Yalla Flora 1.4.2, Yalla Menswear 1.0.0. The public offer lists each with its price, and a site with a made-up code is told nothing about updates. A real code's activation and update aren't tried on the live site yet | on the live site |
 | [x] | 326.4 The six templates' cards are screens of the sold copies with their own free pictures and drawings: they showed grey circles | looked at |
 | [x] | 326.5 Yalla Menswear goes out with them (the owner, 1 January: "معاهم وخلي الجلسة yallapp الاساسية تحط السعر"): $199 a year, as Yalla Store ($149) and Yalla Editor ($59) come with it | `phase321-plugins-themes.test.ts` |
 | [x] | 326.6 The site's build fits the memory of Netlify's machine. The deploy of 326 stopped 54 seconds into `next build`, and the site stayed on the version before. Turbopack takes about 20 seconds to give its memory back, and Next.js makes the pages meanwhile with one worker per core: 8 GB at the highest here, and killed at that same point when held to 7.4 GB. One worker makes the pages now (`experimental.cpus`), and the build writes no source maps, which nothing read (`turbopackSourceMaps`): 5 to 6 GB. Netlify's own log wasn't read, so the cause there is inferred; the three deploys of 30 December that stopped after as long (317.17) may have had the same one | `phase326-build-memory.test.ts`, builds held to 7.4 and 6.4 GB; the next deploy |
@@ -6720,8 +6720,32 @@ short", and "the Pharaonic theme lags badly".
 | [x] | 327.7 Every page the server's tests answer, drawn on a small phone in Arabic and English, light and dark | `phase326_every_page_test.dart` |
 | [x] | 327.8 The same on the production build: the whole admin, and a demo app of every kind opened by the team, page by page | `phase326-business-content.spec.ts` |
 | [x] | 327.9 The server function stays under its 230 MB: with the phone's pages it was 235.7 (main 228.3), and leaving out files it never loads (the sizes of every Google font, PDFKit's copies for a browser) makes it 227.8. The trimmed server was started on its own: pages, a share image, a PDF and the Owner API answer | `scripts/handler-size.mjs`, `scripts/netlify-unused.mjs` |
-| [ ] | 327.10 On real phones: an iPhone and an Android, both looks, and version 1.0.11 in the stores | the owner |
+| [x] | 327.10 What the review before the merge found. Version 1.0.10 keeps its six imports, with their check, and opens private papers as it did; a design file read on the server has limits (what it may grow to, how many drawings, how many in an hour); our team on a client's app isn't offered what only the client may ask for, and any page they open is in the log; a form left open while the draft was changed by somebody else is refused instead of writing over it; the approved upload key, the iPhone file and the plugins are counted as on the website; a restaurant's staff is read by who has the catalog | `phase327-review.test.ts`, `studio-import-files.test.ts`, `admin-content-as-client.test.ts`, `content_mark_test.dart` |
+| [ ] | 327.11 On real phones: an iPhone and an Android, both looks, and version 1.0.11 in the stores | the owner |
 
 Not on the phone, and why: buying a plan, an add-on, storage or a template (the stores' rules; what the account has is
 shown); Studio's free canvas (its elements are edited as a list, with move, wrap, copy and every setting). The server
 still answers the signed-in pages of 315 for versions up to 1.0.10.
+
+## Phase 328: Yalla Menswear Next, the shop as a website of its own
+
+The owner, 1 January, of the original the theme was made from: "تتباع". It is
+sold beside the WordPress theme, each with its own licence.
+
+| Done | Item | Checked by |
+|---|---|---|
+| [x] | 328.1 `yalla_mens_next`, the first product of ours that isn't WordPress (`website` in `lib/yalla/templates.ts`): its own steps on its card, its version read from `VERSION.txt`, "Node" and "PostgreSQL" in Admin › App & plugin versions, and our WordPress plugins don't come with it | `phase321-plugins-themes.test.ts` |
+| [x] | 328.2 The website itself, in the private repository: the buyer's name, contacts and logo as settings, `npm run setup`, the licence (without it the shop keeps selling and editing closes), a release tool that refuses a zip with somebody's name or key in it | there: set up from its zip on an empty database, an order placed, the licence activated, ended, released and out of reach, against a stand-in of the licence API |
+| [ ] | 328.3 Its price: $249 a year, the main session's choice; final with the owner's word | |
+| [ ] | 328.4 Published, and its code tried on the live site | on the live site |
+
+## Phase 329: LENG, our menswear theme, sold as it is
+
+The owner, 1 January: beside Yalla Menswear, with its own name, pictures and
+files unchanged and only our licence added, at $249 a year.
+
+| Done | Item | Checked by |
+|---|---|---|
+| [x] | 329.1 `leng`, an eighth template: its code, its updates, its download and its card in three languages | `phase321-plugins-themes.test.ts` |
+| [x] | 329.2 Its zip, in the private repository: its own build, plus the licence's folder and the line that loads it; every other file is the same | the two builds compared file by file; set up on an empty WordPress: a wrong code, a good one, the editor closed without it and open with it |
+| [ ] | 329.3 Published, and a real code tried on the live site | on the live site |

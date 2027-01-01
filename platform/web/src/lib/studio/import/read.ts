@@ -67,8 +67,9 @@ function extensionOf(name: string): string {
 const baseName = (name: string) => name.replace(/\.[a-z0-9]+$/i, "");
 
 /** What the files hold, or why they can't be read. */
-export async function readImport(files: readonly ImportFile[], ctx: { languages: Languages; draw: DrawVector }): Promise<{ ok: true; read: ImportRead } | { ok: false; error: ImportError }> {
+export async function readImport(files: readonly ImportFile[], ctx: { languages: Languages; draw: DrawVector; /** 326 The most a file's part may grow to, on the server. */ most?: number }): Promise<{ ok: true; read: ImportRead } | { ok: false; error: ImportError }> {
   if (!files.length) return { ok: false, error: "empty" };
+  const all = ctx.most === undefined ? undefined : ctx.most * 2;
   if (files.reduce((sum, f) => sum + f.size, 0) > DESIGN_FILE_LIMITS.bytes) return { ok: false, error: "too_big" };
   const extensions = new Set(files.map((f) => extensionOf(f.name)));
   const shown = files.length > 1 ? `${files[0]!.name} +${files.length - 1}` : files[0]!.name;
@@ -95,11 +96,11 @@ export async function readImport(files: readonly ImportFile[], ctx: { languages:
   const screens = async (read: DesignRead | null): Promise<{ ok: true; read: ImportRead } | { ok: false; error: ImportError }> =>
     read && read.frames.length ? { ok: true, read: await fromScreens(read, file.name, ctx) } : { ok: false, error: read ? "empty" : "broken" };
   if (extension === ".fig") {
-    const read = await readFig(new Uint8Array(await file.arrayBuffer()), base64);
+    const read = await readFig(new Uint8Array(await file.arrayBuffer()), base64, ctx.most, all);
     return read.ok ? screens(read.read) : { ok: false, error: "fig" };
   }
   if (extension === ".sketch" || extension === ".penpot") {
-    const zip = openZip(new Uint8Array(await file.arrayBuffer()));
+    const zip = openZip(new Uint8Array(await file.arrayBuffer()), ctx.most, all);
     if (!zip) return { ok: false, error: "broken" };
     return screens(extension === ".sketch" ? await readSketch(zip, base64) : await readPenpot(zip, base64));
   }

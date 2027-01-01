@@ -22,9 +22,14 @@ export async function privateFile(c: Content, assetId: string | null | undefined
 }
 const fileName = (name: string, type: string) => `${name.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").trim().slice(0, 80) || "file"}.${ENDINGS[type] ?? "pdf"}`;
 
+/** A private paper's address on the dashboard, which gives it to the signed-in team only. */
+export const documentLink = (c: Content, id: string) => `${c.owner.deps.baseUrl}/dashboard/drivers/documents/${id}`;
+
 /** The fact that opens it: its value is the file's own name, which says what it is. */
 export async function paperFact(c: Content, label: string, assetId: string | null | undefined, file: string, name = label): Promise<Fact | null> {
   const asset = assetId ? await c.store.getAsset(assetId) : null;
+  // 1.0.10 opens it at the dashboard's private address.
+  if (asset && c.old) return { label, value: documentLink(c, asset.id), kind: "link" };
   return asset ? { label, value: fileName(name, asset.contentType), file } : null;
 }
 

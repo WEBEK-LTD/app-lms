@@ -8856,6 +8856,7 @@ components:
         rows: { type: object, additionalProperties: { type: array, items: { $ref: '#/components/schemas/ContentValues' } } }
         pictures: { $ref: '#/components/schemas/ContentPictures' }
         with_form: { type: boolean, description: '326 What is typed in the form goes along, with `of` its entry, and nothing is saved.' }
+        mark: { type: string, description: '326 Sent back with what is typed: refused when what it changes was saved by somebody else since.' }
     ContentPictures:
       type: object
       additionalProperties:
@@ -9032,6 +9033,7 @@ components:
         rows: { type: object, additionalProperties: { type: array, items: { $ref: '#/components/schemas/ContentValues' } } }
         pictures: { $ref: '#/components/schemas/ContentPictures' }
         can_save: { type: boolean }
+        mark: { type: string, description: '326 Sent back with what is typed: refused when what it changes was saved by somebody else since.' }
         picks: { type: array, items: { $ref: '#/components/schemas/ContentPick' } }
         head: { type: array, items: { $ref: '#/components/schemas/ContentSection' } }
         tools: { type: array, items: { $ref: '#/components/schemas/ContentAction' } }
@@ -9051,6 +9053,8 @@ components:
         picks: { type: object, additionalProperties: { type: string } }
         items: { type: array, items: { type: string }, description: '326 The lines chosen, for a `bulk` button.' }
         of: { type: string, description: '326 The entry whose form a `with_form` button reads.' }
+        mark: { type: string, description: '327 The `mark` of the form or the button, as it came.' }
+        v: { type: integer, description: '327 As the query''s `v`.' }
     ContentSaved:
       type: object
       required: [id, message]

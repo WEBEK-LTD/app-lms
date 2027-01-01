@@ -4,6 +4,7 @@ import type { FigmaFrame } from "../../../figma/api";
 import { freeFont } from "../../../fonts/catalog";
 import type { FormState } from "../../../forms";
 import { formatBytes } from "../../../media/quota";
+import { hitRateLimit, RATE_LIMITS } from "../../../rate-limit";
 import { isEditorRefused, type EditorRefused } from "../../../pages/editor-access";
 import type { LayoutContent, StudioPage } from "../../../pages/types";
 import { designPages, designSection, fontsIn, picturesIn, withoutFonts, withPictures, type DesignFile, type DesignFilePicture, type DesignPlace } from "../../../studio/design-file";
@@ -33,6 +34,8 @@ import { designedHere } from "./your-studio-pages";
 
 const READ = "studio-import";
 const FIGMA = "studio-figma";
+/** What was read, and how many of its drawings the server didn't draw. */
+type Kept = ImportRead & { left?: number };
 interface Figma {
   link: string;
   file: string;
@@ -43,11 +46,25 @@ const ERRORS: Record<ImportError, DashKey> = { format: "studio.importNotOurs", n
 const FIGMA_ERRORS: Record<FigmaLinkError, DashKey> = { link: "pages.figmaErrLink", token: "pages.figmaErrToken", not_found: "pages.figmaErrNotFound", limit: "pages.figmaErrLimit", unreachable: "pages.figmaErrUnreachable", too_big: "pages.figmaErrTooBig", empty: "pages.figmaErrEmpty", busy: "pages.figmaErrBusy" };
 const PLACES: Record<DesignPlace, DashKey> = { whole_project: "studio.importWholeProject", new_pages: "studio.importNewPages", this_page: "phoneStudio.importThisPage", section: "phoneStudio.importSection", keep_mine: "studio.importKeepMine" };
 
-/** A file's drawing as a picture, twice as sharp (the browser draws it on the website). */
-async function drawn(vector: SvgVector): Promise<DesignFilePicture | null> {
-  const width = Math.max(1, Math.ceil(vector.w * 2));
-  const height = Math.max(1, Math.ceil(vector.h * 2));
-  if (width * height > 4096 * 4096) return null;
+/** What one reading may cost the server, which does here what the browser does on the website. */
+const MOST = { bytes: 80 * 1024 * 1024, drawings: 60, side: 2048, pixels: 24_000_000 };
+
+/** Draws a file's drawings as pictures, twice as sharp, as many as `MOST` allows; the others are counted in `left`. */
+function drawer() {
+  const room = { drawings: MOST.drawings, pixels: MOST.pixels, left: 0 };
+  const draw = async (vector: SvgVector): Promise<DesignFilePicture | null> => {
+    const sharp = Math.min(2, MOST.side / Math.max(vector.w, vector.h, 1));
+    const width = Math.max(1, Math.ceil(vector.w * sharp));
+    const height = Math.max(1, Math.ceil(vector.h * sharp));
+    if (room.drawings < 1 || width * height > room.pixels) return ((room.left += 1), null);
+    room.drawings -= 1;
+    room.pixels -= width * height;
+    return drawn(vector, width, height);
+  };
+  return { draw, room };
+}
+
+async function drawn(vector: SvgVector, width: number, height: number): Promise<DesignFilePicture | null> {
   try {
     const [{ ImageResponse }, { createElement }] = await Promise.all([import("next/og"), import("react")]);
     const src = `data:image/svg+xml;base64,${Buffer.from(vector.svg).toString("base64")}`;
@@ -76,7 +93,7 @@ const placesOf = (read: ImportRead, hasPage: boolean): DesignPlace[] => {
   return [...(whole ? (["whole_project"] as const) : []), "new_pages", ...(hasPage ? (["this_page", "section"] as const) : []), "keep_mine"];
 };
 
-async function found(c: Content, read: ImportRead): Promise<Section[]> {
+async function found(c: Content, read: Kept): Promise<Section[]> {
   const { design, file } = read;
   const k = await kitOf(c);
   const fonts = await fontsOf(c, read);
@@ -103,6 +120,7 @@ async function found(c: Content, read: ImportRead): Promise<Section[]> {
       actions: [bring, { id: "forget", label: c.t("phoneStudio.forgetImport"), tone: "danger" }],
     },
     ...(read.missing ? [{ title: null, tone: "warn" as const, text: c.t("studio.importFigmaMissing", { count: read.missing }) }] : []),
+    ...(read.left ? [{ title: null, tone: "warn" as const, text: c.t("phoneStudio.drawingsLeft", { count: read.left }) }] : []),
     ...(read.cut ? [{ title: null, tone: "warn" as const, text: c.t("studio.importCut", { count: read.cut }) }] : []),
     ...(fonts.length
       ? [{ title: c.t("studio.importFonts"), text: fonts.some((f) => f.state === "missing") ? c.t("phoneStudio.fontMissing") : null, facts: fonts.map((f) => ({ label: f.family, value: c.t(FONT_STATES[f.state]), ...(f.state === "missing" ? { tone: "warn" as const, to: { collection: "studio-fonts" } } : {}) })) }]
@@ -169,7 +187,7 @@ function settled(file: DesignFile, moved: ReadonlyMap<string, string>): DesignFi
 
 const bring = doing(async (ask): Promise<FormState> => {
   const { c, sent } = ask;
-  const read = await kept<ImportRead>(c, c.app, READ);
+  const read = await kept<Kept>(c, c.app, READ);
   if (!read) throw gone(c);
   const layout = (await draftOf(c)).layout;
   const place = sent.values.place as DesignPlace;
@@ -240,7 +258,7 @@ export const importing: Collection = {
   shown: designedHere,
   label: (c) => c.t("studio.importTitle"),
   detail: async (c): Promise<Detail> => {
-    const [read, figma] = await Promise.all([kept<ImportRead>(c, c.app, READ), kept<Figma>(c, c.app, FIGMA)]);
+    const [read, figma] = await Promise.all([kept<Kept>(c, c.app, READ), kept<Figma>(c, c.app, FIGMA)]);
     const frames = figma?.frames ?? [];
     const first = frames.filter((f) => !/logo|brand|mark/i.test(f.name)).slice(0, 1).map((f) => f.id);
     return {
@@ -277,9 +295,11 @@ export const importing: Collection = {
     read: doing(async ({ c, sent }) => {
       const files = ["file", ...MORE_FILES].flatMap((name) => sent.files[name] ?? []);
       if (!files.length) throw wrong("file", c.t("phoneStudio.choose"));
-      const r = await readImport(files, { languages: (await draftOf(c)).layout.languages, draw: drawn });
+      if (!(await hitRateLimit(c.store, RATE_LIMITS.studioImports, (c.owner.staff ?? c.owner.user).id, c.now)).allowed) return { message: c.t("phoneStudio.importBusy") };
+      const { draw, room } = drawer();
+      const r = await readImport(files, { languages: (await draftOf(c)).layout.languages, draw, most: MOST.bytes });
       if (!r.ok) throw wrong("file", c.t(ERRORS[r.error], { formats: IMPORT_FORMATS.join(", ") }));
-      await keepHere(c, c.app, READ, r.read);
+      await keepHere(c, c.app, READ, { ...r.read, ...(room.left ? { left: room.left } : {}) } satisfies Kept);
       return { ok: true, message: c.t("phoneStudio.importRead") };
     }),
     forget: doing(async ({ c }) => {

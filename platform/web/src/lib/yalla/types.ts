@@ -1,4 +1,4 @@
-import { perTemplate, TEMPLATE_PRODUCTS, type YallaTemplate } from "./templates";
+import { perTemplate, TEMPLATE_PRODUCTS, THEME_TEMPLATES, type YallaTemplate } from "./templates";
 
 /**
  * 238 Yalla LMS & theme, sold on their own: the WordPress plugin (Yalla LMS)
@@ -32,7 +32,7 @@ export function isYallaProduct(value: unknown): value is YallaProduct {
  * nothing to come with: they wait for a release the same way.
  */
 export const COMES_WITH: Partial<Record<YallaProduct, readonly YallaProduct[]>> = {
-  yalla_seasons: ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_editor", "yalla_store", ...TEMPLATE_PRODUCTS],
+  yalla_seasons: ["yalla_lms", "yalla_theme", "yalla_exams", "yalla_editor", "yalla_store", ...THEME_TEMPLATES],
   yalla_editor: ["yalla_theme", "yalla_menswear"],
   // Yalla Menswear is a theme on Yalla Store, which is inside it.
   yalla_store: ["yalla_menswear"],

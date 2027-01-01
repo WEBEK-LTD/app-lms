@@ -28,6 +28,9 @@ function before326(version: string | null): boolean {
 }
 
 function hostOf(owner: OwnerContext, app: App): OwnerHost {
+  const body = owner.req.body && typeof owner.req.body === "object" ? (owner.req.body as { v?: unknown }) : {};
+  // What it sends says it in the body.
+  const old = owner.req.query.get("v") === null && body.v === undefined && before326(owner.device.appVersion);
   const c: Content = {
     owner,
     app,
@@ -41,6 +44,7 @@ function hostOf(owner: OwnerContext, app: App): OwnerHost {
     asset: (id) => assetLink(owner.deps.baseUrl, id),
     link: (path) => `${owner.deps.baseUrl}${path}`,
     picked: {},
+    old,
   };
   const place = ownerPlace(owner);
   return {
@@ -49,7 +53,7 @@ function hostOf(owner: OwnerContext, app: App): OwnerHost {
     c,
     collections: COLLECTIONS.filter((x) => x.has?.(app) ?? true),
     may: (permission) => teamCan(owner.access, permission, app.id),
-    old: owner.req.query.get("v") === null && before326(owner.device.appVersion),
+    old,
     closed: app.movedAt !== null && app.movedAt !== undefined,
     run: (action, data) => runAction(owner, app, action, data),
     waiting: (ids) => waitingUploads(place, ids),

@@ -5,7 +5,7 @@ import { suggestedPrice } from "./billing/suggested-prices";
 import { APP_STORES, MORE_STORES_AUTO_TEXT, PUBLISHED_STORES, PUBLISHED_STORES_TEXT, STORE_FACTS, storesFor, type AppStore } from "./stores";
 import { RAW_RETENTION_DAYS } from "./analytics/types";
 import { linesNow, planHighlights, writtenByCode, type HighlightLang } from "./plan-highlights";
-import { YALLA_TEMPLATES } from "./yalla/templates";
+import { isWebsite, YALLA_TEMPLATES } from "./yalla/templates";
 
 /**
  * Yallapp's plans (roadmap 9.2 and 13.1): four tiers, each with features and
@@ -134,7 +134,7 @@ export function plansForSale(plans: Record<Plan, PlanInfo>, family: PlanFamily):
  * 251 `yalla_exams`: Yalla Exams, the same way. 321 `yalla_seasons`: Yalla Seasons, which comes with any of them; `yalla_editor`: Yalla Editor, which comes with the theme; `yalla_store`: Yalla Store, and the templates (lib/yalla/templates.ts), each on its own. What a plan includes of these is set in Admin › Yalla LMS &
  * theme's rule table, which keeps these features in step (lib/yalla/rules.ts); the plans' forms no longer tick them.
  */
-export const PLAN_FEATURE_IDS = ["ios", "push", "offline_downloads", "page_editor", "page_editor_basic", "card_payments", "auto_rebuild", "auto_publish", "chat", "loyalty", "store_billing", "studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "rides", "instructors", "school", "taxi", "university", "market", "travel", "car_showroom", "realty", "yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "yalla_editor", "yalla_store", "yalla_agency", "yalla_photo", "yalla_home", "yalla_boards", "yalla_fashion", "yalla_flora", "yalla_menswear"] as const;
+export const PLAN_FEATURE_IDS = ["ios", "push", "offline_downloads", "page_editor", "page_editor_basic", "card_payments", "auto_rebuild", "auto_publish", "chat", "loyalty", "store_billing", "studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "rides", "instructors", "school", "taxi", "university", "market", "travel", "car_showroom", "realty", "yalla_lms", "yalla_theme", "yalla_exams", "yalla_seasons", "yalla_editor", "yalla_store", "yalla_agency", "yalla_photo", "yalla_home", "yalla_boards", "yalla_fashion", "yalla_flora", "yalla_menswear", "yalla_mens_next", "leng"] as const;
 export type PlanFeature = (typeof PLAN_FEATURE_IDS)[number];
 
 /** 103R Features only Studio plans have, so the regular plans' editor leaves them out (104 delivery companies are Studio projects). */
@@ -710,7 +710,7 @@ export const PLAN_FEATURES: PlanFeatureDef[] = [
   ...YALLA_TEMPLATES.map((t) => ({
     id: t.product,
     label: t.name,
-    description: `${t.name}, one of our WordPress templates, with the plugin inside it and its updates.`,
+    description: `${t.name}, ${isWebsite(t.product) ? "a shop as a website of its own, without WordPress," : "one of our WordPress templates, with the plugin inside it"} and its updates.`,
     enforced: `The license API's answer for ${t.name} (product ${t.product}) and its updates (/theme/${t.slug}/info): active only with the feature, or with a purchase.`,
   })),
   // 113.9

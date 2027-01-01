@@ -49,6 +49,14 @@ describe("326 a client's app, opened by the team", () => {
     expect(JSON.stringify(rows)).toContain(team.user.email);
   });
 
+  it("327 is in the log however it is opened: a page asked for directly, once in an hour", async () => {
+    expect((await team.call("GET", at("/products"))).status).toBe(200);
+    expect((await team.call("GET", at("/shop-settings/form"))).status).toBe(200);
+    await team.settle();
+    const rows = (await team.store.listAuditEntries({ offset: 0, limit: 50 })).items;
+    expect(rows.filter((r) => r.action === "client.manage_app")).toMatchObject([{ clientId: client.id }]);
+  });
+
   it("is refused to a role that only reads, and for an app that isn't there", async () => {
     expect((await team.call("GET", `apps/${client.id}/content`)).status).toBe(404);
     await seed("viewer");

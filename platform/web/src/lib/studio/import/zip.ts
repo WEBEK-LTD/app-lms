@@ -21,13 +21,13 @@ export interface Zip {
 }
 
 /** The most an entry may grow to once inflated. */
-const MAX_ENTRY_BYTES = 200 * 1024 * 1024;
+export const MAX_ENTRY_BYTES = 200 * 1024 * 1024;
 
 export function isZip(bytes: Uint8Array): boolean {
   return bytes.length > 4 && bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04;
 }
 
-async function inflateRaw(data: Uint8Array, limit: number): Promise<Uint8Array> {
+export async function inflateRaw(data: Uint8Array, limit: number): Promise<Uint8Array> {
   const stream = new Blob([data as Uint8Array<ArrayBuffer>]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
   const reader = stream.getReader();
   const parts: Uint8Array[] = [];
@@ -51,8 +51,8 @@ async function inflateRaw(data: Uint8Array, limit: number): Promise<Uint8Array> 
   return out;
 }
 
-/** The archive's entries, or null when it isn't a ZIP file this can read. */
-export function openZip(bytes: Uint8Array): Zip | null {
+/** The archive's entries, or null when it isn't a ZIP file this can read. `most`: what an entry may grow to; `all`: what all those read may. */
+export function openZip(bytes: Uint8Array, most = MAX_ENTRY_BYTES, all = Infinity): Zip | null {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   // The end of central directory record, within the last 64 KB.
   let end = -1;
@@ -80,6 +80,7 @@ export function openZip(bytes: Uint8Array): Zip | null {
     if (!name.endsWith("/")) entries.set(name, { name, method, compressedSize, size, offset });
     at += 46 + nameLength + extraLength + commentLength;
   }
+  let room = all;
   const read = async (name: string): Promise<Uint8Array | null> => {
     const entry = entries.get(name);
     if (!entry || entry.offset + 30 > bytes.length || view.getUint32(entry.offset, true) !== 0x04034b50) return null;
@@ -87,7 +88,11 @@ export function openZip(bytes: Uint8Array): Zip | null {
     const data = bytes.subarray(start, start + entry.compressedSize);
     try {
       if (entry.method === 0) return data;
-      if (entry.method === 8) return await inflateRaw(data, Math.min(MAX_ENTRY_BYTES, Math.max(entry.size, 1) * 2 + 1024));
+      if (entry.method === 8) {
+        const inflated = await inflateRaw(data, Math.min(most, room, Math.max(entry.size, 1) * 2 + 1024));
+        room -= inflated.byteLength;
+        return inflated;
+      }
     } catch {
       return null;
     }

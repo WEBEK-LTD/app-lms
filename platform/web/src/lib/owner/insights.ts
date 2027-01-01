@@ -7,7 +7,8 @@ import { formatAmount } from "../billing/prices";
 import { renewsItself } from "../billing/renewal-rows";
 import { nextChargeOf } from "../billing/subscriptions";
 import { appTrial, trialDaysLeft, trialHolds } from "../billing/trial";
-import { filesWithoutAsking } from "../builds/file-requests";
+import { filesWithoutAsking, onRequest } from "../builds/file-requests";
+import { requestedFileUrl } from "../builds/requested-file";
 import { BUILD_STATUS_LABEL, heldInTrial } from "../builds/view";
 import { appPlan, effectivePlans } from "../entitlements";
 import { artifactLinks } from "../files";
@@ -179,7 +180,7 @@ export async function builds(ctx: OwnerContext, params: Record<string, string>):
         message: b.message,
         created_at: b.createdAt.toISOString(),
         finished_at: b.finishedAt?.toISOString() ?? null,
-        files: b.status === "ready" ? artifactLinks(filesWithoutAsking(b.artifacts, fileRequests, app, b.variant, now).filter((f) => !held || !heldInTrial(f.kind)), now).map((f) => ({ kind: f.kind, label: ctx.k(f.label), url: f.href })) : [],
+        files: b.status === "ready" ? artifactLinks(filesWithoutAsking(b.artifacts, fileRequests, app, b.variant, now).filter((f) => !held || !heldInTrial(f.kind)), now).map((f) => ({ kind: f.kind, label: ctx.k(f.label), url: f.href && onRequest(f.kind) ? requestedFileUrl(ctx.deps.baseUrl, b, f.kind, ctx.deps.signingSecret, now) : f.href })) : [],
       })),
       publishing: {
         mode: app.publishingMode ?? "self",

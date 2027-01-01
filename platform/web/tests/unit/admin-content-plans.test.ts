@@ -8,6 +8,7 @@ import { planTrial } from "@/lib/billing/trial";
 import { clearPlatformSettingsCache, getPlans, platformSetting } from "@/lib/settings/platform";
 import { regularEditorOpen } from "@/lib/regular-editor";
 import type { Plan } from "@/lib/plans";
+import { YALLA_ITEM_NAMES } from "@/lib/yalla/types";
 
 /** 326 Admin › Plans, Add-ons and Yalla LMS & theme in Yallapp Business. */
 
@@ -38,7 +39,7 @@ async function account(name = "Ada") {
 }
 
 /** What stays in Latin letters: product names, gateways and technical names. */
-const NAMES = [/^(Starter|Growth|Pro|Business|Shopify|IdeaSoft|ikas|Teachable|Thinkific|SimplyBook\.me|Ticimax|Wix|Salla|Zid|Yallapp Studio|IBAN)/, /^Studio /, /^Yalla /, /^[a-z0-9 ]+$/, /^Builds per month$/];
+const NAMES = [/^(Starter|Growth|Pro|Business|Shopify|IdeaSoft|ikas|Teachable|Thinkific|SimplyBook\.me|Ticimax|Wix|Salla|Zid|Yallapp Studio|IBAN)/, /^Studio /, /^Yalla /, /^[a-z0-9 ]+$/, /^Builds per month$/, ...Object.values(YALLA_ITEM_NAMES).map((name) => new RegExp(`^${name}$`))];
 
 describe("326 plans from the phone", () => {
   it("shows each family's plans with their prices and state", async () => {

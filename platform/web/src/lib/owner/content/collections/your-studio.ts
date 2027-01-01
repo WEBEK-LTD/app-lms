@@ -1,7 +1,7 @@
 import type { Collection } from "../types";
 import { blocks } from "./your-studio-blocks";
 import { designs, owned } from "./your-studio-designs";
-import { steps } from "./your-studio-draft";
+import { draftMark, steps } from "./your-studio-draft";
 import { fonts, pictures } from "./your-studio-files";
 import { importing } from "./your-studio-import";
 import { parts } from "./your-studio-lists";
@@ -11,4 +11,4 @@ import { alerts, menu, screens } from "./your-studio-screens";
 import { versions } from "./your-studio-versions";
 
 /** 326 A Studio project's screens and designs, in Yallapp Business. */
-export const YOUR_STUDIO: readonly Collection[] = [project, custom, customOrder, pages, blocks, parts, tabs, look, fonts, pictures, screens, menu, alerts, designs, owned, importing, versions, steps];
+export const YOUR_STUDIO: readonly Collection[] = [project, custom, customOrder, pages, blocks, parts, tabs, look, fonts, pictures, screens, menu, alerts, designs, owned, importing, versions, steps].map((x) => ({ ...x, mark: draftMark }));

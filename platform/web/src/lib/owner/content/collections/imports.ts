@@ -26,15 +26,28 @@ const run = (data: FormData, intent: "check" | "import"): Promise<ImportState> =
   return importAction({ step: "start" }, data);
 };
 
-async function bring(data: FormData, { t }: OwnerContext): Promise<FormState> {
-  const done = await run(data, "import");
+async function bring(data: FormData, { t, k }: OwnerContext): Promise<FormState> {
+  // 1.0.10 chooses in the form itself; a newer app has a button of its own for the check.
+  const done = await run(data, data.get("intent") === "check" ? "check" : "import");
   if (done.step === "start") return { message: done.error };
-  if (done.step === "checked") return { ok: false, message: t("imports.ready", { ready: done.preview.ready, total: done.preview.total }) };
+  if (done.step === "checked") return { ok: true, message: inWords(done.preview, t, k) };
   const { added, updated, skipped, pictures } = done.report;
   return {
     ok: true,
     message: [t("imports.done", { added, updated }), skipped ? t("imports.skipped", { count: skipped }) : null, pictures.missed ? t("imports.picturesMissed", { count: pictures.missed }) : null, pictures.missed && done.wix ? t("imports.picturesAgain") : null].filter(Boolean).join("\n"),
   };
+}
+
+/** The same in one text, as 1.0.10 shows it. */
+function inWords({ ready, total, missing, problems, sample }: ImportPreview, t: OwnerContext["t"], k: OwnerContext["k"]): string {
+  return [
+    t("imports.ready", { ready, total }),
+    missing.length ? t("imports.missing", { fields: missing.map((f) => t(`imports.fields.${f}`)).join(", ") }) : null,
+    ...sample.map((r) => [r.name, r.price, r.category].filter(Boolean).join(" · ")),
+    ...(problems.length ? [t("imports.problems"), ...problems.map((r) => `${t("imports.row", { row: r.row })} ${r.name}: ${r.errors.map(k).join(" ")}`)] : []),
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
 /** What the file holds, before anything is brought in. */
@@ -63,14 +76,16 @@ export const importOf = (id: string, kind: Kind, permission: TeamPermission): Co
   icon: "upload",
   group: "content",
   permission,
-  modern: true,
+  // 1.0.10 had the products' alone.
+  modern: kind !== "products",
   has: (app) => importKindOf(app) === kind,
   single: true,
   label: (c) => c.t(kind === "products" && isRestaurant(c.app) ? "imports.titleMenu" : TITLE[kind]),
   head: async (c) => [{ title: null, text: [c.t("imports.intro"), `${c.t(COLUMNS[kind])} ${c.t("imports.columnsLanguages")}`, kind === "products" ? c.t("imports.wixHelp") : null].filter(Boolean).join("\n\n") }],
   form: async (c) => ({
-    values: { link: "", table: "" },
+    values: { ...(c.old ? { intent: "check" } : {}), link: "", table: "" },
     fields: [
+      ...(c.old ? [field.select("intent", c.t("phoneShop.importWhat"), [{ value: "check", label: c.t("imports.check") }, { value: "import", label: c.t("phoneShop.importNow") }], { hint: `${c.t(COLUMNS[kind])} ${c.t("imports.columnsLanguages")}` })] : []),
       field.file("file", c.t("imports.file"), { accept: [".csv", ".tsv", ".txt", ".xml"], max: IMPORT_MAX_BYTES / 1024 / 1024 }),
       field.url("link", c.t("imports.link")),
       field.long("table", c.t("phoneShop.importTable"), { hint: c.t("phoneShop.importTableHint") }),

@@ -6,7 +6,8 @@ import { firebaseListsCourierApp, firebaseListsStaffApp, firebaseListsVendorApp,
 import { usesPlugin } from "../../../app/label";
 import { clientSeesFailureLog, failureExplanation } from "../../../builds/failures";
 import { buildHistory, PLATFORMS, resultFor } from "../../../builds/history";
-import { FILE_NAME, NOTE_MAX, shownRequests } from "../../../builds/file-requests";
+import { FILE_NAME, NOTE_MAX, onRequest, shownRequests } from "../../../builds/file-requests";
+import { requestedFileUrl } from "../../../builds/requested-file";
 import { preflightChecks, renderCheck } from "../../../builds/preflight";
 import { preflightDeps } from "../../../builds/preflight-env";
 import { liveStoreLinks, storeLinkFor } from "../../../builds/retention";
@@ -194,6 +195,8 @@ function fileOf(c: Content, desk: Desk, list: Build[], kind: ArtifactKind): { ur
   const ios = desk.s.info ? hasFeature(desk.s.info, "ios") : true;
   if (kind === "ipa" && !ios && source && !url) return { url: null, why: c.t("phonePublish.iosNotInPlan") };
   const why = fileUnavailableReason({ kind, build: source, hasAppStoreKey: hasStoreKeys(c.app).appStore, iosOnPlan: ios, linkProblem: link?.disabledReason ?? null, planActive: desk.s.state === "active", held: desk.s.held, filesRemoved: Boolean(source?.release?.filesRemovedAt) });
+  // Our team's approval opens it: each download is counted, but our own team's.
+  if (why === null && onRequest(kind) && !c.owner.staff) return { url: requestedFileUrl(c.owner.deps.baseUrl, source!, kind, c.owner.deps.signingSecret, c.now), why: null };
   return why === null ? { url: link!.href, why: null } : { url: null, why: c.k(why) };
 }
 
