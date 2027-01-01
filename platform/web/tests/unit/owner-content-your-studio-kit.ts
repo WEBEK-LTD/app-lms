@@ -79,6 +79,8 @@ export function expectWords(body: Body, where: string): void {
 
 /** The whole draft replaced, as another editor would save it. */
 export const saveLayout = async (s: Studio, change: (draft: Awaited<ReturnType<Studio["draft"]>>) => Awaited<ReturnType<Studio["draft"]>>) => {
+  // A draft is told from the one before by when it was saved, to the millisecond.
+  await new Promise((done) => setTimeout(done, 2));
   const r = await saveDraft(world.store, await s.now(), change(await s.draft()), new Date());
   expect(r.ok, JSON.stringify(r).slice(0, 400)).toBe(true);
 };
