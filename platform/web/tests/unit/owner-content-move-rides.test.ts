@@ -1,4 +1,4 @@
-import { phoneWith, textsOf, world, type Phone } from "./owner-content-kit";
+import { openedFile, type Phone, phoneWith, textsOf, uploadedFile, world } from "./owner-content-kit";
 import { describe, expect, it } from "vitest";
 import { deliverySettingsOf } from "@/lib/delivery/settings";
 import { ridesSettingsOf } from "@/lib/rides/settings";
@@ -151,7 +151,14 @@ describe("315 a ride company", () => {
     const paper = (await world.store.getCourier(phone.app.id, Number(id)))!.driver!.documents[0]!;
     const page = (await get(`drivers/items/${id}`)).body;
     expect(page.image_urls).toHaveLength(1);
-    expect(factsOf(page)).toMatchObject({ "Vehicle type": "Economy", Car: "Kia Rio", Colour: "White", Plate: "ABC 123", "Your share of their fares": "15%", "Driving licence": `https://yallapp.test/dashboard/drivers/documents/${paper.assetId}` });
+    expect(factsOf(page)).toMatchObject({ "Vehicle type": "Economy", Car: "Kia Rio", Colour: "White", Plate: "ABC 123", "Your share of their fares": "15%", "Driving licence": "Driving licence.png" });
+    // 326 The paper opens in the app, for the driver it is of.
+    expect(await openedFile(phone, `drivers/items/${id}/files/document0`)).toMatchObject({ status: 200, name: "Driving licence.png", type: "image/png" });
+    expect((await openedFile(phone, `drivers/items/${id}/files/document1`)).status).toBe(404);
+    expect((await phone.save("drivers", { documentLabel: "Insurance", documentFile: await uploadedFile(phone, "insurance.pdf", "%PDF-1.4\n%%EOF") }, { item: id })).status).toBe(200);
+    expect(await openedFile(phone, `drivers/items/${id}/files/document1`)).toMatchObject({ status: 200, name: "Insurance.pdf", type: "application/pdf" });
+    const insurance = (await world.store.getCourier(phone.app.id, Number(id)))!.driver!.documents[1]!;
+    expect((await phone.save("drivers", { [`removeDocument-${insurance.assetId}`]: true }, { item: id })).status).toBe(200);
     // A paper without its name says so; a ticked one goes, the rest stays.
     const unnamed = await phone.save("drivers", {}, { item: id, pictures: { document: { added: [await phone.picture()] } } });
     expect(unnamed.body.errors.documentLabel).toBe("Name the document, like Driving licence.");

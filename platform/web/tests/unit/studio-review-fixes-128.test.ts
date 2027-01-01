@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { StudioView, coverUnderBar, startsWithCover, textGivingWay } from "@/components/studio/view";
-import { MAP_COLORS } from "@/components/studio/covers";
+import { MAP_COLORS } from "@/lib/studio/map-colors";
 import { newApp } from "@/lib/app/setup";
 import { courseItem } from "@/lib/hosted/pages/index";
 import type { StudioNode, StudioPage } from "@/lib/pages/types";

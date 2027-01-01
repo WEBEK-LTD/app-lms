@@ -27,6 +27,7 @@ import { MemoryStore } from "@/lib/data/memory";
 import type { App, Client, User } from "@/lib/data/types";
 import { handleOwner } from "@/lib/owner/service";
 import { expectOwnerContract } from "./owner-contract";
+import { dumpPage } from "./content-dump";
 import { KEY, NOW, days } from "./helpers";
 
 const SECRET = "test-signing-secret-0123456789abcdef0123456789";
@@ -46,7 +47,7 @@ export interface Phone {
 }
 
 /** An owner signed in to Yallapp Business with one app of this kind. */
-export async function phoneWith(app: Partial<App> & Pick<App, "appType">, language: "en" | "ar" | "tr" = "en"): Promise<Phone> {
+export async function phoneWith(app: Partial<App> & Pick<App, "appType">, language: "en" | "ar" | "tr" = "en", version = "1.1.0"): Promise<Phone> {
   world.store = new MemoryStore();
   world.blobs = new Map();
   const store = world.store;
@@ -62,15 +63,17 @@ export async function phoneWith(app: Partial<App> & Pick<App, "appType">, langua
       { method, path: path.split("/"), query: new URLSearchParams(query), body, token: token ?? auth, acceptLanguage: language },
     );
     const at = /^apps\/[^/]+\/(content.*)$/.exec(path)?.[1];
-    if (at) {
+    // 326 A file isn't JSON.
+    if (at && !result.file) {
       const parts = at.split("/");
-      const route = `/apps/{app_id}/${parts.map((p, i) => (parts[0] !== "content" ? p : i === 1 ? "{collection}" : i === 3 ? "{item}" : i === 5 ? "{action}" : p)).join("/")}`;
+      const route = `/apps/{app_id}/${parts.map((p, i) => (parts[0] !== "content" ? p : i === 1 ? "{collection}" : i === 3 || i === 5 ? { items: "{item}", actions: "{action}", files: "{file}" }[parts[i - 1]!] : p)).join("/")}`;
       expectOwnerContract(method.toLowerCase(), route, result);
     }
+    if (at) dumpPage("owner", language, method, at, query, result);
     return result as { status: number; body: never };
   };
   let auth = "";
-  auth = (await call("POST", "auth/sign-in", { body: { email: "leyla@shop.test", password: PASSWORD, device: { name: "Pixel 8", platform: "android", app_version: "1.1.0" } } })).body.access_token;
+  auth = (await call("POST", "auth/sign-in", { body: { email: "leyla@shop.test", password: PASSWORD, device: { name: "Pixel 8", platform: "android", app_version: version } } })).body.access_token;
   expect(auth).toBeTruthy();
   const at = `apps/${full.id}/content`;
   return {
@@ -86,12 +89,20 @@ export async function phoneWith(app: Partial<App> & Pick<App, "appType">, langua
       // A value for a field the form doesn't have would be dropped in silence.
       for (const name of Object.keys(values)) expect(names, `${collection} has the field ${name}`).toContain(name);
       const kept = Object.fromEntries(Object.entries(form.body.pictures as Record<string, { id: string }[]>).map(([name, list]) => [name, { kept: list.map((p) => p.id), added: [] as string[] }]));
-      const body = { values: { ...form.body.values, ...values }, rows: { ...form.body.rows, ...rows }, pictures: { ...kept, ...pictures }, ...(parent ? { parent } : {}) };
+      const body = { ...(form.body.mark ? { mark: form.body.mark } : {}), values: { ...form.body.values, ...values }, rows: { ...form.body.rows, ...rows }, pictures: { ...kept, ...pictures }, ...(parent ? { parent } : {}) };
       return item ? call("PUT", `${at}/${collection}/items/${item}`, { body }) : call(form.body.single ? "PUT" : "POST", `${at}/${collection}`, { body });
     },
     picture: async () => (await call("POST", `apps/${full.id}/content-pictures`, { body: { content: PNG } })).body.id,
   };
 }
+
+/** 326 A file the phone opens (`path` under the app's content, to its name), as text, and the name it is given. */
+export async function openedFile(phone: Phone, path: string, query: Record<string, string> = {}): Promise<{ status: number; name: string; type: string; text: string }> {
+  const r = (await phone.call("GET", `apps/${phone.app.id}/content/${path}`, { query })) as unknown as { status: number; file?: { name: string; type: string; content: Buffer } };
+  return { status: r.status, name: r.file?.name ?? "", type: r.file?.type ?? "", text: r.file?.content.toString("utf8") ?? "" };
+}
+/** 326 A file chosen on the phone: its ID, for a `file` field. */
+export const uploadedFile = async (phone: Phone, name: string, content: string): Promise<string> => (await phone.call("POST", `apps/${phone.app.id}/content-files`, { body: { name, content: Buffer.from(content).toString("base64") } })).body.id;
 
 /** Every text a screen would show, to look for keys of the dictionary that aren't there or words left in English. */
 export const textsOf = (body: unknown): string[] => (typeof body === "string" ? [body] : Array.isArray(body) ? body.flatMap(textsOf) : body && typeof body === "object" ? Object.values(body).flatMap(textsOf) : []);

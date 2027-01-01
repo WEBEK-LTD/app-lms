@@ -822,6 +822,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get unfeature => 'إلغاء التمييز';
 
   @override
+  String get manageOnWebsiteText =>
+      'يتم التجديد وتغيير الباقة وإضافة مساحة التخزين من yallapp.com.tr.';
+
+  @override
   String get upload => 'رفع';
 
   @override
@@ -1111,9 +1115,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noBuilds => 'لا إصدارات بعد.';
 
   @override
-  String get buildsOnDashboard => 'تبدأ الإصدارات الجديدة من لوحة التحكم.';
-
-  @override
   String startedAt(String date) {
     return 'بدأ في $date';
   }
@@ -1279,10 +1280,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String nextPlan(String plan, String date) {
     return 'تبدأ باقة $plan في $date';
   }
-
-  @override
-  String get manageOnWebsiteText =>
-      'يتم التجديد وتغيير الباقة وإضافة مساحة التخزين من yallapp.com.tr.';
 
   @override
   String goodMorning(String name) {
@@ -5066,9 +5063,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tmWait_deleted_apps => 'تطبيقات محذوفة';
 
   @override
-  String get tmOnWebsite => 'يفتح على الموقع';
-
-  @override
   String get tmLatest => 'آخر الأخبار';
 
   @override
@@ -5153,9 +5147,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tmTeamNote => 'ملاحظة الفريق';
-
-  @override
-  String get tmOpenAdmin => 'افتح في لوحة الإدارة';
 
   @override
   String get tmOpenSite => 'الموقع';
@@ -6628,9 +6619,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viewOnly => 'للعرض فقط';
 
   @override
-  String get closePage => 'إغلاق الصفحة';
-
-  @override
   String get okAction => 'حسنًا';
 
   @override
@@ -6851,6 +6839,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get roleTeacher => 'معلّم';
+
+  @override
+  String get manageBuilds => 'إنشاء النسخ وإدارتها';
+
+  @override
+  String get manageStores => 'Google Play وApp Store';
+
+  @override
+  String get seeEmail => 'فتح المعاينة';
+
+  @override
+  String get resetHint => 'سنرسل إليك رابطًا بالبريد لاختيار كلمة مرور جديدة.';
+
+  @override
+  String get resetSend => 'إرسال الرابط';
+
+  @override
+  String get chooseSeveral => 'اختيار عدة عناصر';
+
+  @override
+  String get chooseAll => 'اختيار الكل';
+
+  @override
+  String get chooseNone => 'إلغاء الاختيار';
+
+  @override
+  String chosenCount(String n) {
+    return 'المختار: $n';
+  }
+
+  @override
+  String get viewOnlyText => 'دورك يعرض هذه الصفحة ولا يغيّرها.';
+
+  @override
+  String get chooseFile => 'اختيار ملف';
+
+  @override
+  String fileEndings(String kinds) {
+    return 'يجب أن يكون الملف من هذه الأنواع: $kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return 'الملف كبير جدًا، الحد الأقصى $size ميجابايت.';
+  }
 
   @override
   String minutesAgo(int count) {

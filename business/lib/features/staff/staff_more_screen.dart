@@ -75,7 +75,7 @@ class StaffMoreScreen extends ConsumerWidget {
             tile(
               AppIcons.chatSettings,
               l10n.adminPages,
-              () => context.push(TeamPaths.pages),
+              () => context.push(TeamPaths.admin),
               subtitle: l10n.adminPagesText,
             ),
           ]),
@@ -123,12 +123,6 @@ class StaffMoreScreen extends ConsumerWidget {
               AppIcons.devices,
               l10n.signedInDevices,
               () => context.push(TeamPaths.devices),
-            ),
-            tile(
-              AppIcons.web,
-              l10n.tmOpenAdmin,
-              () => openLink(context, ref, me.website),
-              external: true,
             ),
           ]),
           const SizedBox(height: 24),

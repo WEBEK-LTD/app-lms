@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import 'once.dart';
 import 'pharaonic_art.dart';
 import 'theme.dart';
 
@@ -20,22 +22,33 @@ class PharaonicBackdrop extends StatelessWidget {
     final o = context.ornaments;
     if (o == null) return child;
     final c = context.yb;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: c.background,
-        image: o.dark
-            ? null
-            : const DecorationImage(
-                image: AssetImage('assets/images/pharaonic/papyrus.jpg'),
-                repeat: ImageRepeat.repeat,
-                scale: 1,
-                alignment: Alignment.topLeft,
+    // 326 The ground stands still on its own layer, drawn once (Once):
+    // what moves above it never draws it again.
+    return Stack(
+      fit: StackFit.passthrough,
+      children: [
+        Positioned.fill(
+          child: RepaintBoundary(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: c.background,
+                image: o.dark
+                    ? null
+                    : const DecorationImage(
+                        image: AssetImage(
+                          'assets/images/pharaonic/papyrus.jpg',
+                        ),
+                        repeat: ImageRepeat.repeat,
+                        scale: 1,
+                        alignment: Alignment.topLeft,
+                      ),
               ),
-      ),
-      child: CustomPaint(
-        painter: _GroundPainter(o, c.background),
-        child: child,
-      ),
+              child: CustomPaint(painter: _GroundPainter(o, c.background)),
+            ),
+          ),
+        ),
+        child,
+      ],
     );
   }
 }
@@ -60,7 +73,13 @@ class _GroundPainter extends CustomPainter {
   }();
 
   @override
-  void paint(Canvas canvas, Size size) {
+  void paint(Canvas canvas, Size size) => Once.paint(canvas, size, (
+    'ground',
+    o,
+    background,
+  ), (canvas) => _draw(canvas, size));
+
+  void _draw(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
     if (o.dark) {
       // The glow behind the header.
@@ -218,7 +237,15 @@ class KhekerPainter extends CustomPainter {
   final YbOrnaments o;
 
   @override
-  void paint(Canvas canvas, Size size) {
+  void paint(Canvas canvas, Size size) => Once.paint(
+    canvas,
+    size,
+    ('kheker', o),
+    (canvas) => _draw(canvas, size),
+    bleed: 2,
+  );
+
+  void _draw(Canvas canvas, Size size) {
     const unit = Size(11, 18.9); // 14 × 24 at 0.79
     final count = (size.width / unit.width).floor();
     final step = size.width / count;
@@ -340,7 +367,15 @@ class _CornicePainter extends CustomPainter {
   final YbOrnaments o;
 
   @override
-  void paint(Canvas canvas, Size size) {
+  void paint(Canvas canvas, Size size) => Once.paint(
+    canvas,
+    size,
+    ('cornice', o),
+    (canvas) => _draw(canvas, size),
+    bleed: 2,
+  );
+
+  void _draw(Canvas canvas, Size size) {
     const unit = Size(8, 14.7); // 12 × 22 at 2/3
     final count = (size.width / unit.width).floor();
     final step = size.width / count;
@@ -471,7 +506,15 @@ class _SunPainter extends CustomPainter {
   final YbOrnaments o;
 
   @override
-  void paint(Canvas canvas, Size size) {
+  void paint(Canvas canvas, Size size) => Once.paint(
+    canvas,
+    size,
+    ('sun', o),
+    (canvas) => _draw(canvas, size),
+    bleed: 2,
+  );
+
+  void _draw(Canvas canvas, Size size) {
     canvas.save();
     canvas.scale(size.width / 240);
     const box = Rect.fromLTWH(0, 0, 240, 64);
@@ -538,7 +581,10 @@ class _PylonPainter extends CustomPainter {
   final YbOrnaments o;
 
   @override
-  void paint(Canvas canvas, Size size) {
+  void paint(Canvas canvas, Size size) =>
+      Once.paint(canvas, size, ('pylon', o), (canvas) => _draw(canvas, size));
+
+  void _draw(Canvas canvas, Size size) {
     canvas.save();
     canvas.clipRect(Offset.zero & size);
     canvas.scale(size.width / 300);
@@ -590,7 +636,10 @@ class _ColumnPainter extends CustomPainter {
   final YbOrnaments o;
 
   @override
-  void paint(Canvas canvas, Size size) {
+  void paint(Canvas canvas, Size size) =>
+      Once.paint(canvas, size, ('column', o), (canvas) => _draw(canvas, size));
+
+  void _draw(Canvas canvas, Size size) {
     final scale = size.width / 18;
     final paint = _metal(o, Offset.zero & size)
       ..style = PaintingStyle.stroke
@@ -638,7 +687,15 @@ class _LotusPainter extends CustomPainter {
   final YbOrnaments o;
 
   @override
-  void paint(Canvas canvas, Size size) {
+  void paint(Canvas canvas, Size size) => Once.paint(
+    canvas,
+    size,
+    ('lotus', o),
+    (canvas) => _draw(canvas, size),
+    bleed: 2,
+  );
+
+  void _draw(Canvas canvas, Size size) {
     final count = (size.width / 40).floor();
     final scale = size.width / (count * 40);
     final metal = _metal(o, Offset.zero & size);
@@ -691,7 +748,15 @@ class _MotifPainter extends CustomPainter {
   final Motif motif;
 
   @override
-  void paint(Canvas canvas, Size size) {
+  void paint(Canvas canvas, Size size) => Once.paint(
+    canvas,
+    size,
+    ('motif', o, motif),
+    (canvas) => _draw(canvas, size),
+    bleed: 2,
+  );
+
+  void _draw(Canvas canvas, Size size) {
     canvas.save();
     canvas.scale(size.width / 24);
     const box = Rect.fromLTWH(0, 0, 24, 24);
@@ -888,8 +953,17 @@ class Shimmer extends StatefulWidget {
 class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
   late final _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 4500),
-  );
+    duration: const Duration(milliseconds: 1600),
+  )..addStatusListener(_rest);
+  Timer? _next;
+
+  /// 326 Between two sweeps nothing runs: the screen draws no frame.
+  void _rest(AnimationStatus status) {
+    if (status != AnimationStatus.completed) return;
+    _next = Timer(const Duration(milliseconds: 2900), () {
+      if (mounted && _moving) _controller.forward(from: 0);
+    });
+  }
 
   bool get _moving =>
       widget.active && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
@@ -907,22 +981,24 @@ class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
   }
 
   void _sync() {
-    if (_moving && !_controller.isAnimating) {
-      _controller.repeat();
-    } else if (!_moving && _controller.isAnimating) {
+    if (_moving && !moving) {
+      _controller.forward(from: 0);
+    } else if (!_moving && moving) {
+      _next?.cancel();
       _controller.stop();
     }
   }
 
   @override
   void dispose() {
+    _next?.cancel();
     _controller.dispose();
     super.dispose();
   }
 
-  /// Whether the light is moving (tests).
+  /// Whether the light sweeps, or rests before its next sweep.
   @visibleForTesting
-  bool get moving => _controller.isAnimating;
+  bool get moving => _controller.isAnimating || (_next?.isActive ?? false);
 
   @override
   Widget build(BuildContext context) {
@@ -931,42 +1007,41 @@ class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return AnimatedBuilder(
       animation: _controller,
-      child: widget.child,
+      child: RepaintBoundary(child: widget.child),
       builder: (context, child) {
-        // The sweep takes the first 1.6 s of each 4.5 s.
-        final t = (_controller.value * 4.5 / 1.6).clamp(0.0, 1.0);
-        if (t >= 1) return child!;
+        final t = _controller.value;
         final p = Curves.easeInOut.transform(t);
         final x = rtl ? 1.4 - 2.8 * p : -1.4 + 2.8 * p;
         return Stack(
           children: [
             child!,
-            Positioned.fill(
-              child: IgnorePointer(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(18),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment(x - 0.4, -0.3),
-                        end: Alignment(x + 0.4, 0.3),
-                        colors: o.dark
-                            ? const [
-                                Color(0x00FFECB4),
-                                Color(0x21FFF4D2),
-                                Color(0x00FFECB4),
-                              ]
-                            : const [
-                                Color(0x00FFFFFF),
-                                Color(0x59FFFFFF),
-                                Color(0x00FFFFFF),
-                              ],
+            if (t < 1)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment(x - 0.4, -0.3),
+                          end: Alignment(x + 0.4, 0.3),
+                          colors: o.dark
+                              ? const [
+                                  Color(0x00FFECB4),
+                                  Color(0x21FFF4D2),
+                                  Color(0x00FFECB4),
+                                ]
+                              : const [
+                                  Color(0x00FFFFFF),
+                                  Color(0x59FFFFFF),
+                                  Color(0x00FFFFFF),
+                                ],
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
           ],
         );
       },
@@ -1002,7 +1077,15 @@ class _MedallionPainter extends CustomPainter {
   final YbColors c;
 
   @override
-  void paint(Canvas canvas, Size size) {
+  void paint(Canvas canvas, Size size) => Once.paint(
+    canvas,
+    size,
+    ('medallion', o, c),
+    (canvas) => _draw(canvas, size),
+    bleed: 1,
+  );
+
+  void _draw(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
     final r = size.width / 2 - 22;
     final rect = Rect.fromCircle(center: center, radius: r);

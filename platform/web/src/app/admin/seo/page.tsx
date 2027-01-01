@@ -12,32 +12,15 @@ import { getStore } from "@/lib/data";
 import { FIXABLE, ISSUE_LABEL } from "@/lib/seo-bot/audit";
 import { FIELD_LABEL } from "@/lib/seo-bot/fields";
 import { gscClient } from "@/lib/seo-bot/gsc";
-import { addDays } from "@/lib/seo-bot/rankings";
 import { gscSetting, seoBotSetting } from "@/lib/seo-bot/settings";
-import type { SeoIssueType, SeoRunListItem, SeoWeeklyReport } from "@/lib/seo-bot/types";
-import { pagesData } from "./data";
+import type { SeoIssueType, SeoWeeklyReport } from "@/lib/seo-bot/types";
+import { pagesData, scoreTrend } from "./data";
 import { Bar, CardHead, editHref, LangTag, ScoreChip, Stat } from "./kit";
 import { RefreshWhileRunning } from "./live";
 import { PauseButton, RunNowButton, STAGE_LABEL, STATUS_LABEL, TRIGGER_LABEL } from "./shared";
 
 export const metadata: Metadata = { title: "SEO" };
 export const dynamic = "force-dynamic";
-
-const scoreOf = (run: SeoRunListItem) => run.summary.scoreAfter ?? run.summary.scoreBefore;
-
-/** The health score each day (the day's last run), from the first run to the last. */
-function scoreTrend(runs: readonly SeoRunListItem[]): { days: string[]; values: (number | null)[] } {
-  const byDay = new Map<string, number>();
-  for (const run of [...runs].sort((a, b) => a.startedAt.getTime() - b.startedAt.getTime())) {
-    const score = scoreOf(run);
-    if (score !== null) byDay.set(run.startedAt.toISOString().slice(0, 10), score);
-  }
-  const known = [...byDay.keys()].sort();
-  if (!known.length) return { days: [], values: [] };
-  const days: string[] = [];
-  for (let day = known[0]!; day <= known[known.length - 1]!; day = addDays(day, 1)) days.push(day);
-  return { days, values: days.map((d) => byDay.get(d) ?? null) };
-}
 
 function Delta({ before, after, better = "up", unit = "" }: { before: number | null; after: number | null; better?: "up" | "down"; unit?: string }) {
   if (before === null || after === null || before === after) return null;

@@ -150,7 +150,7 @@ describe("315 products from the phone", () => {
     const [group] = (await product(id)).optionGroups!;
     expect(group).toMatchObject({ id: made.body.id, name: "Size", min: 1, max: 1, options: [{ name: "Regular", priceDeltaCents: 0 }, { name: "Large", priceDeltaCents: 3_500, weightGrams: 200 }] });
     const page = await item("products", id);
-    expect(page.children).toEqual([{ collection: "product-options", label: "Options", count: 1 }]);
+    expect(page.children).toEqual([{ collection: "product-options", label: "Options", count: 1, icon: expect.any(String) }]);
     expect(textsOf(page.sections)).toEqual(expect.arrayContaining(["Large", "Mild"]));
 
     // The options' own IDs stay, so carts still match.
@@ -198,13 +198,19 @@ describe("315 products from the phone", () => {
 
   it("imports a table pasted on the phone, after checking it", async () => {
     const table = "name,price,category\nLily,75,Flowers\nBad,,Flowers";
-    const checked = await settle("products-import", { intent: "check", table });
-    expect(checked.body.message).toMatch(/^Rows that can be imported: 1 of 2\./);
-    expect(checked.body.message).toContain("Row 3 Bad");
+    const check = async (values: Record<string, string>) => phone.call("POST", `${at}/products-import/actions/check`, { body: { values } });
+    const checked = (await check({ link: "", table })).body.shows;
+    expect(checked[0].text).toBe("Rows that can be imported: 1 of 2.");
+    expect(checked.find((x: { title: string }) => x.title === "Columns found").table.rows.map((r: { cells: string[] }) => r.cells[1])).toEqual(["name", "price", "category"]);
+    expect(checked.find((x: { title: string }) => x.title === "The first rows").table.rows[0].cells).toEqual(["Lily", "75", "Flowers", "No"]);
+    expect(checked.find((x: { title: string }) => x.title === "Rows that will be left out").lines[0].title).toBe("Row 3 · Bad");
     expect(await world.store.listCatalogProducts(phone.app.id)).toEqual([]);
-    expect((await settle("products-import", { intent: "import", table })).body.message).toMatch(/^Imported: 1 added, 0 updated\./);
+    expect((await settle("products-import", { table })).body.message).toMatch(/^Imported: 1 added, 0 updated\./);
     expect(await world.store.listCatalogProducts(phone.app.id)).toMatchObject([{ name: "Lily", priceCents: 7_500 }]);
-    expect((await settle("products-import", { intent: "check" })).body.message).toBe("Choose a file, or enter a link.");
+    expect((await settle("products-import", {})).body.message).toBe("Choose a file, or enter a link.");
+    // The same from a file of the phone.
+    const file = (await phone.call("POST", `apps/${phone.app.id}/content-files`, { body: { name: "flowers.csv", content: Buffer.from("name,price\nRose,20").toString("base64") } })).body.id;
+    expect((await settle("products-import", { file })).body.message).toMatch(/^Imported: 1 added/);
   });
 });
 
@@ -240,7 +246,7 @@ describe("315 the shop's entries are its own", () => {
     expect((await phone.save("products", {}, { item: String(p.id) })).status).toBe(404);
     expect((await phone.call("GET", `${at}/product-variants/form`, { query: { parent: String(p.id) } })).status).toBe(404);
     expect(await world.store.getCatalogProduct(other, p.id)).not.toBeNull();
-    const ids = COLLECTIONS.filter((c) => c.has(phone.app)).map((c) => c.id);
+    const ids = COLLECTIONS.filter((c) => (c.has?.(phone.app) ?? true)).map((c) => c.id);
     expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
   });
 });

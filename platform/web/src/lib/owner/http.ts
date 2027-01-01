@@ -40,6 +40,8 @@ export interface OwnerDeps {
   guestMail?: GuestMailer;
   /** 60 The `team_invitation` email (lib/email/send.ts sendTemplate). */
   teamMail?: TeamMail;
+  /** 326 The email of a forgotten password. */
+  accountMail?: Parameters<typeof import("../auth/ask-reset").askForReset>[2];
   /** 125 The `account_manager_call` email to the account manager (Yallapp's team, English). */
   staffMail?: (to: string, values: Record<string, string>) => Promise<unknown>;
   /** Pushes to the app's own users (the kitchen's steps, inquiry replies, notifications); tests pass a fake. */
@@ -86,6 +88,8 @@ export interface OwnerContext {
   deps: OwnerDeps;
   req: OwnerRequest;
   user: User;
+  /** 326 Yallapp's own person working on the client's app; `user` is the client's owner then. */
+  staff?: User;
   client: Client;
   device: OwnerDevice;
   /** 60 What the person may do on this business (the owner's, or their role on its team). */

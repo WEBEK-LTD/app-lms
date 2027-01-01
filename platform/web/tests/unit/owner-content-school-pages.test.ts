@@ -106,12 +106,22 @@ describe("315 every page of a school", () => {
   it.each(["ar", "tr"] as const)("opens with nothing left in English (%s)", async (language) => {
     await openSchool(language);
     await everything();
-    const menu = (await phone.call("GET", at)).body.items as { id: string; single: boolean }[];
+    const menu = (await phone.call("GET", at, { query: { v: "2" } })).body.items as { id: string; single: boolean; page?: boolean }[];
     const own = new Set(SCHOOL.map((x) => x.id));
     const seen = new Map<string, unknown[]>();
     for (const m of menu.filter((x) => own.has(x.id))) {
       if (m.single) seen.set(m.id, [(await phone.call("GET", `${at}/${m.id}/form`)).body]);
-      else await crawl(m.id, null, seen);
+      else if (m.page) {
+        const page = await phone.call("GET", `${at}/${m.id}/items/page`);
+        expect(page.status, m.id).toBe(200);
+        seen.set(m.id, [page.body]);
+      } else await crawl(m.id, null, seen);
+    }
+    // Reached from another page, not from the menu.
+    for (const id of ["gradebook", "checkin-sheet"]) {
+      const page = await phone.call("GET", `${at}/${id}/items/page`);
+      expect(page.status, id).toBe(200);
+      seen.set(id, [page.body]);
     }
     // Every collection of a school was opened, and had something in it.
     expect([...own].filter((id) => !seen.has(id))).toEqual([]);

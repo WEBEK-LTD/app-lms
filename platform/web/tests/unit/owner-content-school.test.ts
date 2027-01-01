@@ -1,5 +1,5 @@
 import { act, add, at, item, list, openSchool, phone, remove, school } from "./owner-content-school-kit";
-import { textsOf, world } from "./owner-content-kit";
+import { openedFile, textsOf, uploadedFile, world } from "./owner-content-kit";
 import { beforeEach, describe, expect, it } from "vitest";
 import { SCHOOL } from "@/lib/owner/content/collections/school";
 import { NOW } from "./helpers";
@@ -10,7 +10,7 @@ beforeEach(() => openSchool());
 
 describe("315 a school from the phone", () => {
   it("has a menu in the person's language, and every form in it without a key left", async () => {
-    const menu = await phone.call("GET", at);
+    const menu = await phone.call("GET", at, { query: { v: "2" } });
     const ids = menu.body.items.map((i: { id: string }) => i.id);
     expect(ids).toEqual(expect.arrayContaining(["school-classes", "school-people", "timetable", "attendance", "homework", "grades", "exams", "report-cards", "school-calendar", "checkin", "school-news", "fees", "behaviour", "slips", "excuses", "syllabus", "teacher-reports", "bus-routes", "library-books", "salaries", "school-settings", "university-settings"]));
     // A school that isn't a university has only its switch.
@@ -19,7 +19,7 @@ describe("315 a school from the phone", () => {
       await openSchool(language);
       await world.store.saveUniSettings(phone.app.id, { enabled: true, scale: [], currentTermId: null, waitlist: false });
       const own = new Set(SCHOOL.map((x) => x.id));
-      const items = ((await phone.call("GET", at)).body.items as { id: string; label: string; single: boolean; can_add: boolean }[]).filter((i) => own.has(i.id));
+      const items = ((await phone.call("GET", at, { query: { v: "2" } })).body.items as { id: string; label: string; single: boolean; can_add: boolean }[]).filter((i) => own.has(i.id));
       expect(items.length).toBeGreaterThan(50);
       expect(items.map((i) => i.label).filter((label, n, all) => all.indexOf(label) !== n)).toEqual([]);
       for (const i of items) {
@@ -143,6 +143,12 @@ describe("315 a school from the phone", () => {
     const cards = await list("report-cards");
     expect(cards.items.find((i: { id: string }) => i.id === omar)).toMatchObject({ subtitle: "Overall 90% · 0 present · 0 absent · 0 late", meta: ["Grade 5 A", "Mathematics 90%"] });
     expect(textsOf(await item("report-cards", omar))).toEqual(expect.arrayContaining(["Midterm 18/20", "90%"]));
+    // 326 The class's whole gradebook of the period, and its spreadsheet.
+    const book = await item("gradebook", "page");
+    expect(book.sections[0].table.rows.find((r: { cells: string[] }) => r.cells[0] === "Omar Hassan").cells.slice(1, 3)).toEqual(["90%", "90%"]);
+    const sheet = await openedFile(phone, "gradebook/items/page/files/csv", { "pick.klass": klass });
+    expect(sheet.name).toMatch(/^grades-grade-5-a-.*\.csv$/);
+    expect(sheet.text).toContain("Omar Hassan");
     expect((await list("report-card-periods", { parent: omar })).items).toHaveLength(13);
     expect(textsOf(await item("report-card-periods", "2026-09", omar))).toEqual(expect.arrayContaining(["—"]));
     expect((await remove("grades", id)).status).toBe(204);
@@ -188,6 +194,15 @@ describe("315 a school from the phone", () => {
     expect((await world.store.listSchoolPeople(phone.app.id)).map((p) => p.name).sort()).toEqual(["Hassan Ali", "Omar Hassan"]);
     expect((await phone.save("people-import", { rows: "" })).body.errors.rows).toMatch(/^Paste the rows first/);
     expect((await phone.save("people-import", { rows: "a,b\n1,2" })).body.errors.rows).toBe("The file needs the columns role, name, and phone or email.");
+    // 326 Or from the sheet's own file.
+    const file = async (text: string) => phone.save("people-import", { file: await uploadedFile(phone, "people.csv", text) });
+    expect((await file("role,name,phone,email,class,code,children\nstudent,Lina Samy,+201001234568,,Grade 5 A,1024,")).body.message).toBe("Imported: 1 added, 0 updated.");
+    expect((await file("a,b\n1,2")).body.errors.file).toBe("The file needs the columns role, name, and phone or email.");
+  });
+
+  it("has the school's own card payments", async () => {
+    expect((await phone.call("GET", at, { query: { v: "2" } })).body.items.map((i: { id: string }) => i.id)).toContain("card-gateway");
+    expect((await list("card-gateway")).items.length).toBeGreaterThan(0);
   });
 
   it("keeps each to their own: another school's class, a person of another app", async () => {

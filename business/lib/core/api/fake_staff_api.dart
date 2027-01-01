@@ -2,7 +2,9 @@ import 'api_exception.dart';
 import 'models.dart';
 import 'staff_api.dart';
 import 'staff_models.dart';
-import 'web_page_models.dart';
+import 'content_source.dart';
+import 'fake_admin_content.dart';
+import 'fake_owner_api.dart';
 
 /// 301 The team's side in memory: the demo (`YB_DEMO=true`, signing in as
 /// [demoEmail]) and the widget tests. Every name in it is made up.
@@ -809,49 +811,22 @@ class FakeStaffApi implements StaffApi {
     );
   }
 
-  /// The admin's pages opened, by their address.
-  final openedPages = <String>[];
+  /// 326 The clients' apps opened, in order.
+  final clientApps = <String>[];
 
   @override
-  Future<List<WebPageGroup>> adminPages() async {
-    await _call('adminPages');
-    final may = _permissions[role] ?? const [];
-    return [
-      WebPageGroup('Clients and apps', [
-        WebPageLink(
-          label: 'Clients',
-          path: '/admin/clients',
-          icon: 'groups',
-          readOnly: !may.contains('clients.edit'),
-        ),
-        WebPageLink(
-          label: 'Publishing',
-          path: '/admin/publishing',
-          icon: 'publish',
-          count: 2,
-          readOnly: !may.contains('publishing.manage'),
-        ),
-      ]),
-      WebPageGroup('Settings', [
-        WebPageLink(
-          label: 'Payments',
-          path: '/admin/settings/payments',
-          icon: 'credit_card',
-          readOnly: role != 'owner',
-        ),
-      ]),
-    ];
+  ContentSource clientContent(String appId) {
+    clientApps.add(appId);
+    return _clients.content(FakeOwnerApi.showroomId);
   }
 
+  final _clients = FakeOwnerApi()..addContentApps();
+
   @override
-  Future<WebPageTicket> openAdminPage(String path) async {
-    await _call('openAdminPage');
-    openedPages.add(path);
-    return WebPageTicket(
-      'https://yallapp.com.tr/api/in-app/open',
-      'ticket-${openedPages.length}',
-    );
-  }
+  late final FakeAdminContent content = FakeAdminContent(
+    _call,
+    () => _permissions[role] ?? const [],
+  );
 
   @override
   Future<void> closeBuild(String id) async {

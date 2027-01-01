@@ -5,11 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/content_models.dart';
 import '../../core/providers.dart';
-import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
+import 'content_common.dart';
 import 'content_draft.dart';
 import 'content_fields.dart';
 
@@ -73,9 +73,10 @@ class ContentPictureField extends ConsumerWidget {
       ..uploading = true
       ..failed = false;
     try {
-      picture.upload = await ref
-          .read(apiProvider)
-          .uploadContentPicture(ref.read(appIdProvider), picture.bytes!);
+      picture.upload = await contentSource(
+        ref.context,
+        ref,
+      ).uploadPicture(picture.bytes!);
     } on Object {
       picture.failed = true;
     }

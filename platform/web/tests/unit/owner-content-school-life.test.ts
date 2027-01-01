@@ -1,5 +1,5 @@
 import { act, add, at, item, list, openSchool, phone, remove, school } from "./owner-content-school-kit";
-import { textsOf, world } from "./owner-content-kit";
+import { openedFile, textsOf, world } from "./owner-content-kit";
 import { beforeEach, describe, expect, it } from "vitest";
 import { NOW } from "./helpers";
 
@@ -40,9 +40,16 @@ describe("315 a school's days from the phone", () => {
     expect(ids(await list("checkin-days", { parent: omar }))).toContain(id);
     expect(textsOf(await item("checkin-report", `${omar}_2026-10`))).toEqual(expect.arrayContaining(["In 07:40 · office"]));
     expect((await list("checkin-report", { q: "omar" })).items).toHaveLength(1);
+    // 326 The month as a table and a spreadsheet, for everyone or one kind of them.
+    const month = await item("checkin-sheet", "page");
+    expect(month.sections[0].table.rows.map((r: { cells: string[] }) => r.cells[0])).toEqual(expect.arrayContaining(["Omar Hassan", "Mona Adel"]));
+    const sheet = await openedFile(phone, "checkin-sheet/items/page/files/csv", { "pick.role": "student" });
+    expect(sheet.name).toBe("check-ins-2026-10-student.csv");
+    expect(sheet.text).toContain("Omar Hassan");
+    expect(sheet.text).not.toContain("Mona Adel");
     // Another day's board.
     const day = await item("checkin-dates", "2026-10-11");
-    expect(day.children).toEqual([{ collection: "checkin", label: "Everyone on this day", count: 3 }]);
+    expect(day.children).toEqual([{ collection: "checkin", label: "Everyone on this day", count: 3, icon: expect.any(String) }]);
     expect(ids(await list("checkin", { parent: "2026-10-11" }))).toContain(`${omar}_2026-10-11`);
     expect((await phone.call("GET", `${at}/checkin/items/${omar}_2026-10-13`)).status).toBe(404);
   });
@@ -230,6 +237,12 @@ describe("315 a school's days from the phone", () => {
     expect((await item("library-copies", copy, book)).can_delete).toBe(false);
     expect((await act("library-loans", loan, "returned")).body.item.actions).toEqual([]);
     expect((await world.store.listSchoolBookLoans(phone.app.id))[0]!.returnedAt).toEqual(NOW);
+    // 326 Brought back to the desk: by the copy's own code.
+    await add("library-loans", { who: "1023", copy: "LP-1" });
+    const back = (copy: string) => phone.call("POST", `${at}/library-loans/actions/return`, { body: { values: { copy } } });
+    expect((await back("nothing")).body.errors.copy).toBeTruthy();
+    expect((await back("lp-1")).status).toBe(200);
+    expect((await world.store.listSchoolBookLoans(phone.app.id)).every((l) => l.returnedAt)).toBe(true);
     const person = (await world.store.listSchoolPeople(phone.app.id, { role: "student" }))[0]!;
     await world.store.createSchoolBookHold({ appId: phone.app.id, bookId: Number(book), personId: person.id, status: "waiting", copyId: null, readyAt: null, expiresAt: null, createdAt: NOW, updatedAt: NOW });
     expect((await list("library-holds")).items[0]).toMatchObject({ title: "The Little Prince", subtitle: person.name });

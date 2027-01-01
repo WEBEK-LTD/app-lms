@@ -1,7 +1,7 @@
 import { deleteCampaignAction, saveCampaignAction, saveDonationSettingsAction, sendCampaignUpdateAction, setCampaignFeaturedAction, setCampaignStatusAction } from "@/app/actions/donations";
 import { centsToDecimal } from "../../../catalog/money";
 import type { App, Campaign, Donation, DonationStatus } from "../../../data/types";
-import { CAMPAIGN_IMAGES_MAX, CAMPAIGN_STORY_MAX, CAMPAIGN_SUMMARY_MAX, CAMPAIGN_TITLE_MAX, donorsOf, endDateValue } from "../../../donations/forms";
+import { CAMPAIGN_IMAGES_MAX, CAMPAIGN_STORY_MAX, CAMPAIGN_SUMMARY_MAX, CAMPAIGN_TITLE_MAX, donationsCsv, donorsOf, endDateValue } from "../../../donations/forms";
 import { raisedLine } from "../../../donations/page-items";
 import { donationReference, donationSettingsOf, progressOf, publicStatus, receiptUrl } from "../../../donations/service";
 import { NOTIFICATION_BODY_MAX, NOTIFICATION_TITLE_MAX, pushConfigured } from "../../../hosted/notify";
@@ -9,6 +9,7 @@ import { itemWords } from "../../../hosted/pages/item-words";
 import { count, day, dayTime, fact, field, idOf, joined, person, pictures, price, saves, section } from "../build";
 import type { Collection, Content, Runs, Status } from "../types";
 import { currencies, landing, paragraphs, removedImages, sampleBadge, sampleFact, webLink } from "./book-shared";
+import { csvFile, samplesIn, samplesOut, sheetFact } from "./papers";
 
 /** 315 Charity & donations (29): campaigns, the people who gave and how the app takes donations, as Dashboard › Campaigns and Donors have them. */
 
@@ -54,6 +55,7 @@ export const campaigns: Collection = {
   label: (c) => c.t("donations.campaigns"),
   addLabel: (c) => c.t("donations.addCampaign"),
   empty: (c) => c.t("donations.noCampaigns"),
+  head: (c) => samplesIn(c, "campaigns"),
   filters: (c) => [
     { value: "open", label: c.t("donations.open") },
     { value: "draft", label: c.t("donations.draft") },
@@ -109,6 +111,7 @@ export const campaigns: Collection = {
         },
         { title: c.t("articles.summary"), text: x.summary },
         { title: c.t("donations.story"), text: paragraphs(x.story) },
+        ...(given.total ? [{ title: null, facts: [sheetFact(c, `donations-${x.id}-${today(c)}.csv`, "donations")] }] : []),
         { title: c.t("phoneBook.latestDonations"), lines: given.items.map((d) => donationLine(c, d, d.anonymous ? `${d.donorName ?? c.t("donations.notGiven")} (${c.t("donations.anonymous")})` : (d.donorName ?? c.t("donations.notGiven")))) },
       ],
       actions: [
@@ -134,6 +137,9 @@ export const campaigns: Collection = {
       canDelete: given.total === 0,
       deleteText: c.t("phoneBook.deleteNamed", { name: x.title }),
     };
+  },
+  files: {
+    donations: async (c, id) => (idOf(id) && (await c.store.getCampaign(c.app.id, idOf(id)!)) ? exported(c, { campaignId: idOf(id)!, statuses: ["paid"] }, `donations-${id}-${today(c)}.csv`) : null),
   },
   form: async (c, id) => {
     const x = id === null ? null : idOf(id) ? ((await c.store.getCampaign(c.app.id, idOf(id)!)) ?? undefined) : undefined;
@@ -180,6 +186,7 @@ export const campaigns: Collection = {
   },
   remove: { action: answered(deleteCampaignAction) },
   acts: {
+    ...samplesOut("campaigns"),
     ...Object.fromEntries(["open", "closed", "draft"].map((status) => [status, { action: answered(setCampaignStatusAction), data: (_c: Content, _id: string, _v: unknown, data: FormData) => data.set("status", status) }])),
     feature: { action: answered(setCampaignFeaturedAction), data: (_c, _id, _v, data) => data.set("featured", "on") },
     unfeature: { action: answered(setCampaignFeaturedAction), data: (_c, _id, _v, data) => data.set("featured", "off") },
@@ -193,6 +200,12 @@ const gifts = async (c: Content) => (await c.store.listDonations({ appId: c.app.
 /** An email address as the ID of its page. */
 const donorId = (email: string) => Buffer.from(email).toString("base64url");
 
+/** Donations as a spreadsheet, as the Donations page exports them. */
+const today = (c: Content) => c.now.toISOString().slice(0, 10);
+const DONATIONS_EXPORTED = 50_000;
+const exported = async (c: Content, which: { campaignId?: number; statuses?: DonationStatus[] }, name: string) =>
+  csvFile(name, donationsCsv((await c.store.listDonations({ appId: c.app.id, ...which, offset: 0, limit: DONATIONS_EXPORTED })).items, c.k));
+
 export const donors: Collection = {
   id: "donors",
   icon: "groups",
@@ -201,6 +214,14 @@ export const donors: Collection = {
   has,
   label: (c) => c.t("donations.donorsTitle"),
   empty: (c) => c.t("donations.noDonors"),
+  head: async (c) => {
+    const { total } = await c.store.listDonations({ appId: c.app.id, offset: 0, limit: 1 });
+    return total ? [{ title: null, facts: [sheetFact(c, `donations-${today(c)}.csv`, "paid", `${c.t("school.downloadCsv")}: ${c.t("donations.known.paid")}`), sheetFact(c, `donations-all-${today(c)}.csv`, "all", `${c.t("school.downloadCsv")}: ${c.t("common.all")}`)] }] : [];
+  },
+  files: {
+    paid: (c) => exported(c, { statuses: ["paid"] }, `donations-${today(c)}.csv`),
+    all: (c) => exported(c, {}, `donations-all-${today(c)}.csv`),
+  },
   list: async (c) => {
     const [all, { currency }] = await Promise.all([gifts(c), settingsOf(c)]);
     return donorsOf(all).map((d) => ({

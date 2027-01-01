@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/api/content_models.dart';
 import '../../core/api/staff_models.dart';
 import '../../core/routing/paths.dart';
 import '../../core/session.dart';
@@ -69,25 +70,23 @@ class _Home extends ConsumerWidget {
       for (final e in home.waiting.entries)
         if (e.value > 0) e,
     ];
-    final website = ref.watch(staffMeProvider)?.website;
-    // What the phone has a screen for; the rest opens on the website.
+    // What the phone has a screen for; the rest is in the admin's menu.
     final paths = {
       'clients': TeamPaths.clientGroup('waiting'),
       'alerts': TeamPaths.alerts,
       'publishing': TeamPaths.publishing,
       'calls': TeamPaths.calls,
       'failed_builds': TeamPaths.builds('failed'),
-      // 315 Who signed and who didn't; the rest is the admin's own page,
-      // inside the app.
+      // 315 Who signed and who didn't; 326 the rest is the admin's.
       'contracts': TeamPaths.contracts,
-      for (final (key, page) in const [
-        ('deletions', '/admin/account-deletion'),
-        ('deleted_apps', '/admin/deleted-apps'),
-        ('market_reviews', '/admin/market'),
-        ('addon_tasks', '/admin/addons'),
-        ('payouts', '/admin/market/payouts'),
+      for (final (key, kind) in const [
+        ('deletions', 'account-deletion'),
+        ('deleted_apps', 'deleted-apps'),
+        ('market_reviews', 'market'),
+        ('addon_tasks', 'addon-tasks'),
+        ('payouts', 'payouts'),
       ])
-        key: TeamPaths.page(page, waitingItem(context, key).label),
+        key: Paths.contentTo(ContentTo(kind), root: TeamPaths.root),
     };
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
@@ -164,11 +163,10 @@ class _Home extends ConsumerWidget {
                       Builder(
                         builder: (context) {
                           final item = waitingItem(context, e.key);
-                          final path = paths[e.key];
+                          final path = paths[e.key] ?? TeamPaths.admin;
                           return StaffRow(
                             leading: RoundIcon(item.icon),
                             title: item.label,
-                            subtitle: path == null ? l10n.tmOnWebsite : null,
                             trailing: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -177,17 +175,14 @@ class _Home extends ConsumerWidget {
                                   tone: Tone.accent,
                                 ),
                                 const SizedBox(width: 4),
-                                DirectionalIcon(
-                                  path == null
-                                      ? AppIcons.web
-                                      : AppIcons.forward,
+                                const DirectionalIcon(
+                                  AppIcons.forward,
                                   size: 20,
                                 ),
                               ],
                             ),
-                            onTap: () => path == null
-                                ? openLink(context, ref, website)
-                                : TeamPaths.tabs.contains(Uri.parse(path).path)
+                            onTap: () =>
+                                TeamPaths.tabs.contains(Uri.parse(path).path)
                                 ? context.go(path)
                                 : context.push(path),
                           );

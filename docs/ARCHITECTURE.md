@@ -4487,3 +4487,32 @@ Where the documentation lives, for whoever brings it up to date next:
   client and the demo account.
 - **The watch** (`lib/owner/watch.ts`): a token of its own (`yh1.`), its orders
   read and moved by the phone's handlers.
+
+## Yallapp Business without a web view (Phase 327)
+
+- **One engine, three sides.** `lib/owner/content/engine.ts` answers for a
+  `Host`: an owner's app (`lib/owner/content/service.ts`), the admin
+  (`lib/staff/content/service.ts`, `/staff/content…`) and a client's app
+  opened by the team (`lib/staff/content/as-client.ts`,
+  `/staff/apps/{app_id}/content…`). The host says who asks, what they may do
+  and how the website's action is run as them.
+- **What a page can hold** (`lib/owner/content/types.ts`): sections with
+  facts, tiles, a chart, a table, lines, notes, text written in Markdown and
+  buttons of their own; forms with files, secrets that never come back, and
+  choices found by typing; buttons for several entries. An app older than
+  these (without `v=2`) isn't sent them.
+- **The admin's pages** are in `lib/staff/content/collections`, an area each
+  with its words (`says`: the admin answers in English, the phone in the
+  person's language) and the website's pages it covers.
+  `tests/unit/admin-content-coverage.test.ts` fails when a page or an action
+  of `app/admin` has no place there and no reason in `ELSEWHERE`.
+- **The team on a client's app** needs `clients.edit`, as the website's button
+  does. What is the client's own (their details, password, sessions and
+  deleting the account) isn't there; each change is in the audit log under
+  the person of the team, and the opening once an hour.
+- **Files** go up in parts (`/content-files`, 30 MB at most), wait a day for
+  the form that uses them and are only their sender's. A file to read is asked
+  for with the token like any page, never by a public link.
+- **Search Console from the phone** (`lib/seo-bot/gsc-phone.ts`): Google signs
+  in only in a browser, so the signed `state` names who began it with a word
+  that works once.

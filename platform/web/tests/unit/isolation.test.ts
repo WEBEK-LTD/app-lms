@@ -37,6 +37,8 @@ import { teamInviteSchema } from "@/lib/validation";
 import { uniSettingsOf } from "@/lib/university/settings";
 import { KEY, NOW, days } from "./helpers";
 import { flightInput, hotelInput, roomInput } from "./travel-fixtures";
+// The collections are read when first asked for: here before the tests, not on the first one's time.
+import "@/lib/owner/content/service";
 
 /**
  * 79.3 Isolation between clients, route by route: every Owner API path that
@@ -890,6 +892,8 @@ describe("79.3 one client never reaches another's data through the Owner API", (
       collection: "more-orders",
       item: ids.order_id!,
       action: "refund",
+      // 326 A file of an entry.
+      file: "csv",
     });
     theirCustomerIds = [customerDevice, conversation.id];
   });
@@ -931,8 +935,11 @@ describe("79.3 one client never reaches another's data through the Owner API", (
     const items = [...new Set(Object.values(ids))].filter((id) => /^[\w-]{1,40}$/.test(id));
     const seen = new Set<string>();
     const answered = new Set<string>();
+    const SETTINGS = new Set<string>(["app", "people", "publishing", "account"]);
     for (const app of Object.values(mine)) {
-      for (const c of COLLECTIONS.filter((x) => !x.single && x.has(app))) {
+      for (const c of COLLECTIONS.filter((x) => !x.single && (x.has?.(app) ?? true))) {
+        // 326 An app's settings are the same pages in every kind of app: once is enough.
+        if (seen.has(c.id) && SETTINGS.has(c.group)) continue;
         seen.add(c.id);
         const at = ["apps", app.id, "content", c.id];
         for (const item of items) {
@@ -946,8 +953,8 @@ describe("79.3 one client never reaches another's data through the Owner API", (
         }
       }
     }
-    // The ready messages of a gift card are the platform's, the same for everyone.
-    expect([...answered]).toEqual(["card-messages"]);
+    // The ready messages of a gift card are the platform's, the same for everyone; a share link's ID is a word the person made up, and the link is their own app's.
+    expect([...answered].sort()).toEqual(["card-messages", "share-links"]);
     expect(seen.size).toBeGreaterThan(50);
     expect(rowsOf([store, realty], theirIds)).toBe(before);
   }, 120_000);

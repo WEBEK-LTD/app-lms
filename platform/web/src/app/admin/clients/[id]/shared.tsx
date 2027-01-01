@@ -5,45 +5,8 @@ import type { AccountState } from "@/lib/license/status";
 
 /** Shared by a client's page and an app's page in the admin (Admin › Clients). */
 
-export const DONE: Record<string, string> = {
-  // 132.112–132.115 Apps moved and copied, plans moved.
-  moved: "The app moved into this account. Both accounts were emailed and the move is in both audit logs.",
-  "plan-moved": "The plan moved. Both accounts were emailed and the move is in both audit logs.",
-  copied: "The app was copied into this account. It starts without a plan, like a new app.",
-  "copied-media": "The app was copied into this account, but some Media files couldn't be copied: the audit log names them.",
-  // 125 VIP
-  manager: "Account manager saved.",
-  call: "Call saved.",
-  // 51 Storage packs added or removed by the team.
-  "storage-added": "Storage pack added.",
-  "storage-removed": "Storage pack removed.",
-  "storage-removed-renews": "Storage pack removed. The plan renews on its own with this pack in its price, so it's charged and given again with the next period: to end it, stop that renewal under Payments.",
-  "storage-refused": "The storage pack wasn't changed: check the pack and the date.",
-  activated: "Activated. The license key was emailed to the client.",
-  renewed: "Saved. The client was emailed the new date.",
-  suspended: "Suspended. The plugin now reports the license as suspended.",
-  reinstated: "Reinstated.",
-  regenerated: "New license key created. The old key no longer works.",
-  released: "The license was released from its website.",
-  hosted: "The app now uses the hosted API. The client chooses where its content comes from on their Website step; its next build signs customers in through Yallapp.",
-  "wordpress-ready": "The app now gets its content from the client's new WordPress site. The client was emailed and sees a notice on their dashboard.",
-  unhosted: "The app no longer uses the hosted API. The client chooses a website on their Website step.",
-  rerun: "The build is queued again.",
-  "signed-out": "The app user was signed out of every device.",
-  "user-deleted": "The app user was deleted with their devices and notifications.",
-  "license-sent": "The activation email was sent again.",
-  "password-sent": "A password link was emailed to the client.",
-};
-
-export const RERUN_FAILED: Record<string, string> = {
-  setup_incomplete: "The build can't run: the app setup isn't complete.",
-  license_inactive: "The build can't run: the app's plan isn't active.",
-  build_running: "The build can't run: another build is in progress.",
-  version_too_low: "The build can't run: a newer version was built since.",
-  invalid_config: "The build can't run: some app details aren't valid.",
-  // 110.2
-  samples: "The build can't run: the app still has sample entries. The client removes them, or edits them to make them theirs, before it goes to the stores.",
-};
+// What its actions did (`done`), said by both pages.
+export { DONE, RERUN_FAILED } from "@/lib/admin/client-page";
 
 export const USERS_PER_PAGE = 10;
 

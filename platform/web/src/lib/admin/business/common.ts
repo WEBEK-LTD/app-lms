@@ -152,6 +152,9 @@ export interface CsvTable {
 /** Money in a CSV: the amount in units ("1234.50") in its own column, its currency in another. */
 export const csvMoney = (cents: number, currency: string) => centsToDecimal(cents, currency as CatalogCurrency);
 
+/** What a page's CSV is called. */
+export const businessCsvName = (name: string, period: Period) => `yallapp-analytics-${name}-${period.from}-to-${period.to}.csv`;
+
 /** A page's tables one after the other, each under its title, with an empty line between them; what period it is, first. */
 export function businessCsv(page: string, period: Period, tables: CsvTable[]): string {
   const lines = [[page], ["From", period.from], ["To", period.to], ["Compared with", `${period.before.from} to ${period.before.to}`], ["Days and hours", REPORT_ZONE]].map((row) => row.map(csvCell).join(","));

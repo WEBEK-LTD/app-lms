@@ -1,4 +1,4 @@
-import { deflateRawSync } from "node:zlib";
+import { deflateRawSync, zstdCompressSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import type { StudioNode } from "@/lib/pages/types";
 import { figPath, readFig } from "@/lib/studio/import/fig";
@@ -141,6 +141,29 @@ describe("108.5–108.6 design files from other tools", () => {
     expect(await readFig(new Uint8Array([1, 2, 3, 4]), b64)).toEqual({ ok: false, error: "not_fig" });
     expect(figPath(new Uint8Array([0]), 0, 0)).toBe("Z");
   });
+
+  it("327 reads Figma's Zstandard, and stops a file that grows past what is allowed", async () => {
+    const plain = await readFig(figFile(), b64);
+    const packed = await readFig(figFile((data) => zstdCompressSync(data)), b64);
+    expect(packed.ok && packed.read.frames).toEqual(plain.ok && plain.read.frames);
+    expect(packed.ok && packed.read.frames.length).toBeGreaterThan(0);
+    // 300 MB of nothing in a few KB, both ways.
+    const nothing = Buffer.alloc(300 * 1024 * 1024);
+    for (const pack of [deflateRawSync, zstdCompressSync]) {
+      const bomb = pack(nothing);
+      expect(bomb.length).toBeLessThan(400_000);
+      const before = process.memoryUsage().arrayBuffers;
+      expect(await readFig(figFile(() => bomb), b64, 8 * 1024 * 1024)).toEqual({ ok: false, error: "newer" });
+      expect(process.memoryUsage().arrayBuffers - before).toBeLessThan(64 * 1024 * 1024);
+    }
+    // A second frame isn't read: nobody looked at what it asks for.
+    const two = Buffer.concat([zstdCompressSync(Buffer.from("one frame of a file, long enough")), zstdCompressSync(nothing)]);
+    expect(await readFig(figFile(() => two), b64)).toEqual({ ok: false, error: "newer" });
+    // The pictures of a file together, not only each.
+    const heavy = openZip(zip({ a: Buffer.alloc(900_000), b: Buffer.alloc(900_000) }), 1_000_000, 1_500_000)!;
+    expect((await heavy.read("a"))!.length).toBe(900_000);
+    expect(await heavy.read("b")).toBeNull();
+  });
 });
 
 function varFloat(value: number): number[] {
@@ -152,7 +175,7 @@ function varFloat(value: number): number[] {
 }
 
 /** A small `canvas.fig`: Figma's Kiwi schema (the parts read) and a document with one frame. */
-function figFile(): Uint8Array {
+function figFile(pack: (data: Buffer) => Buffer = deflateRawSync): Uint8Array {
   const T = { bool: -1, byte: -2, uint: -4, float: -5, string: -6 };
   const defs: KiwiDefinition[] = [];
   const def = (name: string, kind: number, fields: [string, number, boolean?][]) => {
@@ -341,7 +364,7 @@ function figFile(): Uint8Array {
   uint(0);
 
   const schema = deflateRawSync(Buffer.from(encodeSchema(defs)));
-  const data = deflateRawSync(Buffer.from(out));
+  const data = pack(Buffer.from(out));
   const head = Buffer.alloc(12);
   head.write("fig-kiwi", 0, "latin1");
   head.writeUInt32LE(15, 8);

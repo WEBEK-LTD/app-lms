@@ -6,7 +6,7 @@ import type { DashKey } from "@/i18n/dashboard";
 import { IconPicker } from "@/app/dashboard/pages/controls";
 import { STUDIO_TRACKING_DEFAULTS, STUDIO_TRACKING_KINDS, STUDIO_TRACKING_STYLES, type StudioMapDrawing, type StudioNode } from "@/lib/pages/types";
 import { RangeField } from "./controls";
-import { MAP_COLORS } from "@/components/studio/covers";
+import { MAP_COLORS } from "@/lib/studio/map-colors";
 // 129.21–129.24 The map's premium looks.
 import { MapLooksControls } from "./map-looks-controls";
 // 130 The live cards' premium looks.

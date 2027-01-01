@@ -1,4 +1,4 @@
-import { phoneWith, textsOf, world, type Phone } from "./owner-content-kit";
+import { openedFile, type Phone, phoneWith, textsOf, world } from "./owner-content-kit";
 import { describe, expect, it, vi } from "vitest";
 import { restaurantState } from "@/lib/food/service";
 import { priceOrder } from "@/lib/market/money";
@@ -287,10 +287,14 @@ describe("315 a food company and a marketplace on the phone", () => {
     const fields = (await saved())!.fields;
     const answers = { [fields[0]!.key]: "Omar", [fields[1]!.key]: "Grill", [fields[2]!.key]: "paper-1" };
     const apply = (businessName: string) => world.store.createMarketApplication({ appId: phone.app.id, formId: Number(id), status: "new", businessName, kind: "restaurant", email: "omar@grill.test", answers, fileAssetIds: ["paper-1"], message: null, vendorId: null, decidedBy: null, decidedAt: null, createdAt: NOW, updatedAt: NOW });
+    await world.store.createAsset({ id: "paper-1", clientId: phone.client.id, kind: "driver_document", blobKey: "papers/1", contentType: "application/pdf", size: 6, createdAt: NOW });
+    world.blobs.set("papers/1", { data: Buffer.from("%PDF-1"), contentType: "application/pdf" });
     const [a, b] = [await apply("Omar Grill"), await apply("Second")];
     expect((await get("join-applications", { filter: "waiting" })).body.items).toHaveLength(2);
     const app = (await get(`join-applications/items/${a.id}`)).body;
-    expect(factsOf(app)).toMatchObject({ "اسم المدير": "Omar", "Your cuisine": "Grill", Licence: "https://yallapp.test/dashboard/drivers/documents/paper-1" });
+    expect(factsOf(app)).toMatchObject({ "اسم المدير": "Omar", "Your cuisine": "Grill", Licence: "Licence.pdf" });
+    expect(await openedFile(phone, `join-applications/items/${a.id}/files/paper0`)).toMatchObject({ status: 200, name: "Licence.pdf", type: "application/pdf", text: "%PDF-1" });
+    expect((await openedFile(phone, `join-applications/items/${a.id}/files/paper1`)).status).toBe(404);
     expect((await act(`join-applications/${a.id}`, "accept", { area_kind: "km", area_km: "" })).status).toBe(409);
     const accepted = await act(`join-applications/${a.id}`, "accept", { area_kind: "km", area_km: "6" });
     expect(accepted.body.item).toMatchObject({ status: { label: "Accepted" }, actions: [] });

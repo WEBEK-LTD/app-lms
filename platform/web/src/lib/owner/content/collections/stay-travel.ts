@@ -9,6 +9,7 @@ import { dueCents, today } from "../../../travel/pricing";
 import { TRAVEL_LIMITS, travelSettingsOf } from "../../../travel/settings";
 import { count, day, dayTime, fact, field, idOf, joined, options, person, pictures, price, removedPhotos, saves, section } from "../build";
 import type { Collection, Content, Field, Tone } from "../types";
+import { samplesIn, samplesOut } from "./papers";
 
 /** 315 Travel (126): the hotels with their rooms and reviews, the flights, the bookings and the settings, as Dashboard › Hotels, Flights, Bookings and Travel settings have them. */
 
@@ -34,6 +35,7 @@ const hotels: Collection = {
   label: (c) => c.t("travel.hotels"),
   addLabel: (c) => c.t("travel.addHotel"),
   empty: (c) => `${c.t("travel.noHotels")}. ${c.t("travel.addHotelHint")}`,
+  head: (c) => samplesIn(c, "hotels"),
   filters: (c) => [
     { value: "featured", label: c.t("travel.featured") },
     { value: "hidden", label: c.t("travel.hidden") },
@@ -148,6 +150,7 @@ const hotels: Collection = {
   },
   remove: { action: deleteTravelHotelAction },
   move: { action: moveTravelHotelAction },
+  acts: samplesOut("hotels"),
 };
 
 /** The hotel a room or a review is reached through, when it is this app's. */
@@ -416,6 +419,7 @@ const flights: Collection = {
   label: (c) => c.t("travel.flights"),
   addLabel: (c) => c.t("travel.addFlight"),
   empty: (c) => c.t("travel.noFlights"),
+  head: (c) => samplesIn(c, "flights"),
   filters: (c) => [
     { value: "upcoming", label: c.t("travel.upcoming") },
     { value: "past", label: c.t("travel.past") },
@@ -623,7 +627,7 @@ const flights: Collection = {
   },
   save: { action: saves(saveTravelFlightAction) },
   remove: { action: deleteTravelFlightAction },
-  acts: { status: { action: saves(saveFlightStatusAction) } },
+  acts: { ...samplesOut("flights"), status: { action: saves(saveFlightStatusAction) } },
 };
 
 // Bookings

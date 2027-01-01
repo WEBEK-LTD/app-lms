@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/api/content_models.dart';
 import '../../core/api/models.dart' show Paged;
 import '../../core/api/staff_models.dart';
 import '../../core/providers.dart';
@@ -14,6 +15,7 @@ import '../../core/widgets/paged_list.dart';
 import '../../core/widgets/states.dart';
 import 'staff_data.dart';
 import 'staff_words.dart';
+import '../content/content_common.dart';
 
 /// 301 The team's work: payments, builds, publishing, alerts, calls and
 /// reviews, each with what waits in it.
@@ -469,9 +471,13 @@ class StaffPublishingAppScreen extends ConsumerWidget {
                 spacing: 8,
                 children: [
                   OutlinedButton.icon(
-                    onPressed: () => openLink(context, ref, p.website),
-                    icon: const Icon(AppIcons.web, size: 18),
-                    label: Text(l10n.tmOpenAdmin),
+                    onPressed: () => openContent(
+                      context,
+                      ref,
+                      ContentTo('publishing', as: ContentAs.item, item: appId),
+                    ),
+                    icon: const Icon(AppIcons.edit, size: 18),
+                    label: Text(l10n.allDetails),
                   ),
                   OutlinedButton(
                     onPressed: () => context.push(TeamPaths.client(p.clientId)),

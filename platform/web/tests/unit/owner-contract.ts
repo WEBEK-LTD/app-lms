@@ -4,6 +4,8 @@ import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { expect } from "vitest";
 import { parse } from "yaml";
+// The collections are read when first asked for: here before the tests, not on the first one's time.
+import "@/lib/owner/content/service";
 
 // 58 Responses of the Owner API checked against docs/api/owner.yaml, as Yallapp Business reads them.
 const contract = parse(readFileSync(path.join(__dirname, "../../../../docs/api/owner.yaml"), "utf8")) as {

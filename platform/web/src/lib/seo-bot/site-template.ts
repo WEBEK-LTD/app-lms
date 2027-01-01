@@ -54,6 +54,32 @@ export function titleFrom(
   return fillTemplate(template, { title, sep: settings.separator || DEFAULT_SEPARATOR, brand: settings.brand || DEFAULT_BRAND, kind: kindName });
 }
 
+/** An example page for the preview: its own title, without the brand. */
+export interface TitleSample {
+  kind: SeoKind;
+  lang: Lang;
+  title: string;
+  description: string;
+}
+export type TitleLangFields = { separator: string; template: string; brand: string; defaultDescription: string; homeTitle: string; homeDescription: string };
+export type TitleKindFields = { title: string; description: string };
+
+/** A page of a kind and a language with the titles' settings as typed: what Google would show of it. `home`: the home page's own texts. */
+export function titlesPreview(input: { lang: Lang; kind: SeoKind; own: TitleLangFields; kindFields: TitleKindFields | undefined; samples: readonly TitleSample[]; home: { title: string; description: string } }): { sample: TitleSample; home: boolean; title: string; description: string } {
+  const { lang, kind, own, kindFields, samples } = input;
+  const sample = samples.find((s) => s.kind === kind && s.lang === lang) ?? samples.find((s) => s.kind === kind) ?? { kind, lang, title: KIND_NAMES[kind].en, description: "" };
+  const kindName = KIND_NAMES[kind][lang];
+  const home = kind === "home";
+  const title = home
+    ? own.homeTitle.trim() || input.home.title
+    : titleFrom({ separator: own.separator.trim() || null, template: own.template.trim() || null, brand: own.brand.trim() || null, kindTemplate: kindFields?.title.trim() || null }, sample.title, kindName);
+  const template = kindFields?.description.trim();
+  const base = home ? own.homeDescription.trim() || input.home.description : sample.description || own.defaultDescription.trim();
+  const description =
+    !home && template ? fillTemplate(template, { description: base, title: sample.title, sep: own.separator.trim() || DEFAULT_SEPARATOR, brand: own.brand.trim() || DEFAULT_BRAND, kind: kindName }) : base;
+  return { sample, home, title, description };
+}
+
 // ---------------------------------------------------------------------------
 // A page's focus keyword
 

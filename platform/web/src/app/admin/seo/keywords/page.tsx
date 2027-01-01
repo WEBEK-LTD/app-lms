@@ -7,7 +7,7 @@ import { LANG_INFO, type Lang } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
-import { compareKeyword } from "@/lib/seo-bot/compare-keyword";
+import { comparableKeywords, compareKeyword } from "@/lib/seo-bot/compare-keyword";
 import { gscClient } from "@/lib/seo-bot/gsc";
 import { gscSetting } from "@/lib/seo-bot/settings";
 import type { SeoKeywordData, SeoPageFacts } from "@/lib/seo-bot/types";
@@ -22,16 +22,7 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 
 /** 277 One keyword: our page's title and description next to the competitor pages the bot read that say it, and the words they use that we don't. */
 function UsAndThem({ data, facts, pick }: { data: SeoKeywordData; facts: readonly SeoPageFacts[]; pick: string }) {
-  const seen = new Set<string>();
-  const choices = data.mapped
-    .filter((m) => m.path && m.source !== "suggest")
-    .filter((m) => {
-      const key = `${m.lang}|${m.keyword}`;
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    })
-    .slice(0, 80);
+  const choices = comparableKeywords(data);
   if (!choices.length) return null;
   const chosen = choices.find((c) => `${c.lang}|${c.keyword}` === pick) ?? choices[0]!;
   const lang: Lang = chosen.lang;

@@ -23,7 +23,11 @@ const MAX_PHOTO = 5_000_000;
 
 function mostOf(path: string[]): number {
   if (path.join("/") === "staff/mail/send") return MAX_EMAIL;
-  if (path[0] === "apps" && path[2] === "content-pictures") return MAX_PICTURE;
+  if (path[0] === "apps" && (path[2] === "content-pictures" || path[2] === "content-files")) return MAX_PICTURE;
+  // 326 The same for the team's.
+  if (path[0] === "staff" && (path[1] === "content-pictures" || path[1] === "content-files")) return MAX_PICTURE;
+  if (path[0] === "staff" && path[1] === "content") return MAX_ENTRY;
+  if (path[0] === "staff" && path[1] === "apps") return mostOf(path.slice(1));
   if (path[0] === "apps" && path.length === 4 && path[2] === "realty" && path[3] === "photos") return MAX_PHOTO;
   // 315 A contract with the signature drawn on it.
   if (path.join("/") === "contract/sign") return MAX_ENTRY;
@@ -60,6 +64,7 @@ async function handle(request: Request, { params }: RouteContext<"/api/owner/v1/
       paymentUrls: paymentApiUrls(),
       media: getMediaStorage(),
       mail: (key, to, values, app) => sendTemplate(key, to, values, { app }),
+      accountMail: sendTemplate,
       guestMail: async (app, to, mail) => sendAppMail(await getStore(), app, { to, ...mail }),
       teamMail: (to, values, lang, brand) => sendTemplate("team_invitation", to, values, { lang, brand }),
       staffMail: (to, values) => sendTemplate("account_manager_call", to, values),

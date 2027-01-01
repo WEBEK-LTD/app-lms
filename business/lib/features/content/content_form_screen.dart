@@ -5,18 +5,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/api/api_exception.dart';
-import '../../core/providers.dart';
-import '../../core/routing/paths.dart';
-import '../../core/session.dart';
+import '../../core/api/content_models.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import '../studio/studio_widgets.dart';
+import 'content_blocks.dart';
 import 'content_common.dart';
 import 'content_draft.dart';
 import 'content_fields.dart';
+import 'content_runner.dart';
 
 /// 315 Adding an entry, changing one, or a page of settings, with the
 /// dashboard's own fields, limits and messages.
@@ -26,6 +26,7 @@ class ContentFormScreen extends ConsumerStatefulWidget {
     required this.kind,
     this.item,
     this.parent,
+    this.picks = const {},
     this.single = false,
   });
 
@@ -34,6 +35,7 @@ class ContentFormScreen extends ConsumerStatefulWidget {
   /// The entry changed; null: a new one.
   final String? item;
   final String? parent;
+  final Map<String, String> picks;
 
   /// A page of settings: it stays open after saving.
   final bool single;
@@ -42,10 +44,21 @@ class ContentFormScreen extends ConsumerStatefulWidget {
   ConsumerState<ContentFormScreen> createState() => _ContentFormScreenState();
 }
 
-class _ContentFormScreenState extends ConsumerState<ContentFormScreen> {
+class _ContentFormScreenState extends ConsumerState<ContentFormScreen>
+    with ContentRunner {
+  @override
+  OpenFile get files => contentFileOpener(
+    context,
+    ref,
+    widget.kind,
+    parent: widget.parent,
+    picks: _picks,
+  );
+
   ContentDraft? _draft;
   Object? _error;
   bool _busy = false;
+  late Map<String, String> _picks = {...widget.picks};
   final _keys = <String, GlobalKey>{};
 
   @override
@@ -63,14 +76,12 @@ class _ContentFormScreenState extends ConsumerState<ContentFormScreen> {
   Future<void> _load() async {
     setState(() => _error = null);
     try {
-      final form = await ref
-          .read(apiProvider)
-          .contentForm(
-            ref.read(appIdProvider),
-            widget.kind,
-            item: widget.item,
-            parent: widget.parent,
-          );
+      final form = await contentSource(context, ref).form(
+        widget.kind,
+        item: widget.item,
+        parent: widget.parent,
+        picks: _picks,
+      );
       if (!mounted) return;
       setState(() {
         _draft?.dispose();
@@ -91,16 +102,14 @@ class _ContentFormScreenState extends ConsumerState<ContentFormScreen> {
     draft.setErrors(const {});
     setState(() => _busy = true);
     try {
-      final saved = await ref
-          .read(apiProvider)
-          .saveContent(
-            ref.read(appIdProvider),
-            widget.kind,
-            draft.input(),
-            item: widget.item,
-            parent: widget.parent,
-            single: widget.single,
-          );
+      final saved = await contentSource(context, ref).save(
+        widget.kind,
+        draft.input(),
+        item: widget.item,
+        parent: widget.parent,
+        single: widget.single,
+        picks: _picks,
+      );
       if (!mounted) return;
       draft.saved();
       ref.read(contentChangesProvider.notifier).add();
@@ -110,7 +119,16 @@ class _ContentFormScreenState extends ConsumerState<ContentFormScreen> {
         await _load();
       } else if (widget.item == null && saved.id != null) {
         context.pushReplacement(
-          Paths.contentItem(widget.kind, saved.id!, parent: widget.parent),
+          contentPath(
+            context,
+            ref,
+            ContentTo(
+              widget.kind,
+              as: ContentAs.item,
+              item: saved.id,
+              parent: widget.parent,
+            ),
+          ),
         );
       } else {
         context.pop();
@@ -129,6 +147,69 @@ class _ContentFormScreenState extends ConsumerState<ContentFormScreen> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// A button under the form: a test or a count with what is typed in it, or
+  /// one that changes what is saved (back to the start), which is read again.
+  Future<void> _tool(ContentAction action) async {
+    final draft = _draft!;
+    FocusScope.of(context).unfocus();
+    if (action.withForm) draft.setErrors(const {});
+    final acted = await press(action, (input) async {
+      if (!action.withForm) {
+        return contentSource(context, ref).act(
+          widget.kind,
+          action.id,
+          input: input,
+          of: widget.item,
+          parent: widget.parent,
+          picks: _picks,
+        );
+      }
+      final typed = draft.input();
+      try {
+        return await contentSource(context, ref).act(
+          widget.kind,
+          action.id,
+          input: ContentInput(
+            mark: typed.mark,
+            values: {...typed.values, ...input.values},
+            rows: {...typed.rows, ...input.rows},
+            pictures: {...typed.pictures, ...input.pictures},
+          ),
+          of: widget.item,
+          parent: widget.parent,
+          picks: _picks,
+        );
+      } on ApiException catch (e) {
+        draft.setErrors(e.fieldErrors);
+        if (draft.showsErrors) _showFirst(draft.firstWrong);
+        rethrow;
+      }
+    });
+    if (acted == null || !mounted || action.withForm) return;
+    ref.read(contentChangesProvider.notifier).add();
+    await _load();
+  }
+
+  Future<void> _pick(String name, String value) async {
+    if ((_draft?.dirty ?? false) &&
+        !await confirm(
+          context,
+          title: context.l10n.leaveFormTitle,
+          text: context.l10n.leaveFormText,
+          action: context.l10n.leaveForm,
+          destructive: true,
+        )) {
+      return;
+    }
+    if (!mounted) return;
+    _picks = {
+      for (final p in _draft?.form.picks ?? const <ContentPick>[])
+        p.name: p.value,
+      name: value,
+    };
+    await _load();
   }
 
   void _showFirst(String? field) {
@@ -183,29 +264,56 @@ class _ContentFormScreenState extends ConsumerState<ContentFormScreen> {
         },
         child: Scaffold(
           appBar: AppBar(title: Text(draft.form.title ?? l10n.edit)),
-          bottomNavigationBar: Material(
-            color: context.yb.background,
-            child: SafeArea(
-              minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-              child: ReadingWidth(
-                child: SizedBox(
-                  width: double.infinity,
-                  child: BigButton(
-                    key: const ValueKey('content-save'),
-                    label: l10n.save,
-                    busy: _busy,
-                    onPressed: _save,
+          bottomNavigationBar: !draft.form.canSave || draft.form.fields.isEmpty
+              ? null
+              : Material(
+                  color: context.yb.background,
+                  child: SafeArea(
+                    minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                    child: ReadingWidth(
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: BigButton(
+                          key: const ValueKey('content-save'),
+                          label: l10n.save,
+                          busy: _busy,
+                          onPressed: _save,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-          ),
           body: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
             child: ReadingWidth(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  if (draft.form.picks.isNotEmpty)
+                    ContentPicks(
+                      picks: draft.form.picks,
+                      padding: const EdgeInsets.only(bottom: 12),
+                      onChanged: (name, value) => unawaited(_pick(name, value)),
+                    ),
+                  if (!draft.form.canSave)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: ContentNote(
+                        text: l10n.viewOnlyText,
+                        tone: Tone.info,
+                      ),
+                    ),
+                  for (final section in draft.form.head)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: ContentSectionView(
+                        section: section,
+                        padded: true,
+                        busy: busy,
+                        onAction: _tool,
+                        onFile: files,
+                      ),
+                    ),
                   for (final message in draft.otherErrors)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 12),
@@ -227,7 +335,18 @@ class _ContentFormScreenState extends ConsumerState<ContentFormScreen> {
                         ],
                       ),
                     ),
-                  ContentFields(draft: draft, enabled: !_busy, keys: _keys),
+                  if (draft.form.fields.isNotEmpty || draft.form.head.isEmpty)
+                    ContentFields(
+                      draft: draft,
+                      enabled: !_busy && draft.form.canSave,
+                      keys: _keys,
+                    ),
+                  if (draft.form.tools.isNotEmpty)
+                    ContentButtons(
+                      actions: draft.form.tools,
+                      busy: busy,
+                      onAction: _tool,
+                    ),
                 ],
               ),
             ),

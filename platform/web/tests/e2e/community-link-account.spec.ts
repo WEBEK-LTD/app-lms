@@ -27,7 +27,7 @@ test("the link page names the account; working in a client's account it can't li
   await expect(own).toHaveURL(/\/start$/);
   await own.goto((await own.locator('[data-classic] a[href^="/dashboard/app-type"]').getAttribute("href"))!);
   await own.getByRole("button", { name: "Continue" }).click();
-  await expect(own.getByRole("heading", { name: "Website" })).toBeVisible();
+  await expect(own.getByRole("heading", { name: "Website", exact: true })).toBeVisible();
   await own.context().close();
 
   // Our team member signs in to the admin and works in the client's account.

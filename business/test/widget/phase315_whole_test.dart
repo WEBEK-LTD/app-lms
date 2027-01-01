@@ -490,7 +490,7 @@ void main() {
     expect(find.text('Teacher'), findsOneWidget);
     expect(find.textContaining('3 days'), findsOneWidget);
     await tapOn(t, find.text('doctor.pdf'));
-    expect(app.opened, ['https://example.com/doctor.pdf']);
+    expect(app.desk.opened.keys, ['doctor.pdf']);
     await tapOn(t, find.text('Refuse'));
     expect(find.text('Write why you refuse it.'), findsOneWidget);
     expect(api.calls.where((c) => c.startsWith('answerLeave')), isEmpty);

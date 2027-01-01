@@ -279,7 +279,7 @@ test("the team publishes an announcement; the client sees it, gets the email and
   await own.goto((await own.locator('[data-classic] a[href^="/dashboard/app-type"]').getAttribute("href"))!); // the app editor's empty start, under "Other app types"
   await expect(own).toHaveURL(/\/dashboard\/app-type$/);
   await own.getByRole("button", { name: "Continue" }).click();
-  await expect(own.getByRole("heading", { name: "Website" })).toBeVisible();
+  await expect(own.getByRole("heading", { name: "Website", exact: true })).toBeVisible();
 
   const title = `Planned maintenance ${suffix}`;
   await admin.goto("/admin/announcements");

@@ -77,8 +77,8 @@ export const packed = (text: string): string => Buffer.from(text, "utf8").toStri
 export const unpacked = (text: string): string => Buffer.from(text, "base64url").toString("utf8");
 
 /**
- * Entries from a sheet: the rows pasted on the phone go to the dashboard's
- * own import as the file it reads. Lines it couldn't take are said under
+ * Entries from a sheet: its file, or the rows pasted on the phone, which go
+ * to the dashboard's own import as the file it reads. Lines it couldn't take are said under
  * what was added, as the dashboard lists them.
  */
 export function importPage(page: Pick<Collection, "id" | "icon"> & Partial<Pick<Collection, "shown">> & { label: DashKey; intro: DashKey; example: string; action: (previous: FormState, data: FormData) => Promise<FormState> }): Collection {
@@ -89,18 +89,19 @@ export function importPage(page: Pick<Collection, "id" | "icon"> & Partial<Pick<
     group: "settings",
     single: true,
     label: (c) => c.t(label),
-    form: async (c) => ({ values: { rows: "" }, fields: [field.long("rows", c.t("phoneSchool.rows"), { required: true, max: 200_000, hint: `${c.t(intro)}\n\n${example}` })] }),
+    form: async (c) => ({ values: { rows: "" }, fields: [field.file("file", c.t("school.csvFile"), { accept: [".csv"], max: 2, hint: `${c.t(intro)}\n\n${example}` }), field.long("rows", c.t("phoneSchool.rows"), { max: 200_000, ...(c.old ? { required: true, hint: `${c.t(intro)}\n\n${example}` } : {}) })] }),
     save: {
       action: async (data, owner) => {
+        const chosen = data.get("file");
         const rows = String(data.get("rows") ?? "").trim();
-        if (!rows) return { errors: { rows: "Paste the rows first, with the names of the columns above them." } };
+        if (!(chosen instanceof File) && !rows) return { errors: { rows: "Paste the rows first, with the names of the columns above them." } };
         const sheet = new FormData();
-        sheet.set("file", new File([rows], "rows.csv", { type: "text/csv" }));
+        sheet.set("file", chosen instanceof File ? chosen : new File([rows], "rows.csv", { type: "text/csv" }));
         const state = await action({}, sheet);
         const problems = Object.entries(state.errors ?? {});
         if (state.ok && problems.length) return { ok: true, message: [state.message ?? "", ...problems.map(([, text]) => text)].map((text) => owner.k(text)).join("\n") };
-        if (state.errors?.file) return { errors: { rows: state.errors.file } };
-        return state.ok || !problems.length ? state : { errors: { rows: problems.map(([, text]) => owner.k(text)).join("\n") } };
+        if (state.errors?.file) return { errors: { [chosen instanceof File ? "file" : "rows"]: state.errors.file } };
+        return state.ok || !problems.length ? state : { errors: { [chosen instanceof File ? "file" : "rows"]: problems.map(([, text]) => owner.k(text)).join("\n") } };
       },
     },
   };

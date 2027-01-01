@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { EmptyRow, Legend } from "@/app/admin/kit";
 import { ColumnChart, TrendChart } from "@/components/analytics-charts";
-import { businessCsv, HOURS, todayThere, WEEKDAYS, WEEKDAY_SHORT, type CsvTable, type Slots } from "@/lib/admin/business/common";
+import { businessCsv, businessCsvName, HOURS, todayThere, WEEKDAYS, WEEKDAY_SHORT, type CsvTable, type Slots } from "@/lib/admin/business/common";
 import { SERIES_COLORS } from "@/lib/analytics/chart-colors";
 import { formatCents } from "@/lib/catalog/money";
 import type { CatalogCurrency } from "@/lib/data/types";
@@ -102,7 +102,7 @@ export function csvAnswer(name: string, title: string, period: Period, tables: C
   return new Response(businessCsv(title, period, tables), {
     headers: {
       "content-type": "text/csv; charset=utf-8",
-      "content-disposition": `attachment; filename="yallapp-analytics-${name}-${period.from}-to-${period.to}.csv"`,
+      "content-disposition": `attachment; filename="${businessCsvName(name, period)}"`,
       "cache-control": "no-store",
       "x-robots-tag": "noindex",
     },

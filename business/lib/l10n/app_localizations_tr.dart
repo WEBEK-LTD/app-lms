@@ -824,6 +824,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get unfeature => 'Öne çıkarmayı bırak';
 
   @override
+  String get manageOnWebsiteText =>
+      'Yenileme, paket değiştirme ve depolama ekleme yallapp.com.tr\'de yapılır.';
+
+  @override
   String get upload => 'Yükle';
 
   @override
@@ -1113,9 +1117,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noBuilds => 'Henüz derleme yok.';
 
   @override
-  String get buildsOnDashboard => 'Yeni derlemeler panelden başlatılır.';
-
-  @override
   String startedAt(String date) {
     return 'Başladı: $date';
   }
@@ -1283,10 +1284,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String nextPlan(String plan, String date) {
     return '$plan paketi $date tarihinde başlar';
   }
-
-  @override
-  String get manageOnWebsiteText =>
-      'Yenileme, paket değiştirme ve depolama ekleme yallapp.com.tr\'de yapılır.';
 
   @override
   String goodMorning(String name) {
@@ -5099,9 +5096,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tmWait_deleted_apps => 'Silinen uygulamalar';
 
   @override
-  String get tmOnWebsite => 'Web sitesinde açılır';
-
-  @override
   String get tmLatest => 'Son gelişmeler';
 
   @override
@@ -5186,9 +5180,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tmTeamNote => 'Ekibin notu';
-
-  @override
-  String get tmOpenAdmin => 'Yönetim panelinde aç';
 
   @override
   String get tmOpenSite => 'Web sitesi';
@@ -6665,9 +6656,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get viewOnly => 'Yalnızca görüntüleme';
 
   @override
-  String get closePage => 'Sayfayı kapat';
-
-  @override
   String get okAction => 'Tamam';
 
   @override
@@ -6891,6 +6879,52 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get roleTeacher => 'Öğretmen';
+
+  @override
+  String get manageBuilds => 'Derleme başlat ve yönet';
+
+  @override
+  String get manageStores => 'Google Play ve App Store';
+
+  @override
+  String get seeEmail => 'Önizlemeyi aç';
+
+  @override
+  String get resetHint =>
+      'Yeni bir parola seçmeniz için size e-postayla bir bağlantı göndereceğiz.';
+
+  @override
+  String get resetSend => 'Bağlantıyı gönder';
+
+  @override
+  String get chooseSeveral => 'Birkaçını seç';
+
+  @override
+  String get chooseAll => 'Tümünü seç';
+
+  @override
+  String get chooseNone => 'Seçimi kaldır';
+
+  @override
+  String chosenCount(String n) {
+    return 'Seçilen: $n';
+  }
+
+  @override
+  String get viewOnlyText => 'Rolünüz bunu görür, değiştiremez.';
+
+  @override
+  String get chooseFile => 'Dosya seç';
+
+  @override
+  String fileEndings(String kinds) {
+    return 'Dosya şu türlerden biri olmalı: $kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return 'Dosya çok büyük: en fazla $size MB.';
+  }
 
   @override
   String minutesAgo(int count) {

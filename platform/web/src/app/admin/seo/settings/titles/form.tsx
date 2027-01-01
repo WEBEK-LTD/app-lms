@@ -12,13 +12,15 @@ import {
   DEFAULT_SEPARATOR,
   DEFAULT_TITLE_TEMPLATE,
   DESCRIPTION_VARIABLES,
-  fillTemplate,
   KIND_NAMES,
   SEO_KINDS,
   SEPARATORS,
-  titleFrom,
   TITLE_VARIABLES,
+  titlesPreview,
   type SeoKind,
+  type TitleKindFields,
+  type TitleLangFields,
+  type TitleSample,
 } from "@/lib/seo-bot/site-template";
 
 /**
@@ -28,23 +30,15 @@ import {
  * chosen kind in Google's results.
  */
 
-type LangFields = { separator: string; template: string; brand: string; defaultDescription: string; homeTitle: string; homeDescription: string };
-type KindFields = { title: string; description: string };
-
-export interface Sample {
-  kind: SeoKind;
-  lang: Lang;
-  /** The page's own title, without the brand. */
-  title: string;
-  description: string;
-}
+type LangFields = TitleLangFields;
+type KindFields = TitleKindFields;
 
 export interface TitlesFormProps {
   from: string;
   edit: boolean;
   langs: Record<Lang, LangFields>;
   kinds: Record<string, KindFields>;
-  samples: Sample[];
+  samples: TitleSample[];
   /** The home page's own title and description in each language (when nothing is set). */
   home: Record<Lang, { title: string; description: string }>;
 }
@@ -84,17 +78,7 @@ export function TitlesForm(props: TitlesFormProps) {
   const setKindField = (k: string, key: keyof KindFields, value: string) => setKinds((all) => ({ ...all, [k]: { ...(all[k] ?? { title: "", description: "" }), [key]: value } }));
 
   const own = langs[lang];
-  const sample = props.samples.find((s) => s.kind === kind && s.lang === lang) ?? props.samples.find((s) => s.kind === kind) ?? { kind, lang, title: KIND_NAMES[kind].en, description: "" };
-  const kindName = KIND_NAMES[kind][lang];
-  const home = kind === "home";
-  const shownTitle = home
-    ? own.homeTitle.trim() || props.home[lang].title
-    : titleFrom({ separator: own.separator.trim() || null, template: own.template.trim() || null, brand: own.brand.trim() || null, kindTemplate: kinds[kind]?.title.trim() || null }, sample.title, kindName);
-  const sep = own.separator.trim() || DEFAULT_SEPARATOR;
-  const brand = own.brand.trim() || DEFAULT_BRAND;
-  const descTemplate = kinds[kind]?.description.trim();
-  const baseDescription = home ? own.homeDescription.trim() || props.home[lang].description : sample.description || own.defaultDescription.trim();
-  const shownDescription = !home && descTemplate ? fillTemplate(descTemplate, { description: baseDescription, title: sample.title, sep, brand, kind: kindName }) : baseDescription;
+  const { sample, home, title: shownTitle, description: shownDescription } = titlesPreview({ lang, kind, own, kindFields: kinds[kind], samples: props.samples, home: props.home[lang] });
   const dir = LANG_INFO[lang].dir;
 
   return (

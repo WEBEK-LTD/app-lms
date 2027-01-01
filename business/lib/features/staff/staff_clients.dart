@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/api/content_models.dart';
 import '../../core/api/staff_models.dart';
 import '../../core/providers.dart';
 import '../../core/routing/paths.dart';
@@ -17,6 +18,7 @@ import '../../core/widgets/states.dart';
 import 'staff_data.dart';
 import 'staff_work.dart' show PaymentRow;
 import 'staff_words.dart';
+import '../content/content_common.dart';
 
 const _groups = ['waiting', 'renew', 'expired', 'live', 'suspended'];
 
@@ -188,9 +190,14 @@ class StaffClientScreen extends ConsumerWidget {
         actions: [
           if (detail.value != null)
             IconButton(
-              tooltip: l10n.tmOpenAdmin,
-              icon: const Icon(AppIcons.web),
-              onPressed: () => openLink(context, ref, detail.value!.website),
+              key: const ValueKey('client-whole'),
+              tooltip: l10n.allDetails,
+              icon: const Icon(AppIcons.edit),
+              onPressed: () => openContent(
+                context,
+                ref,
+                ContentTo('clients', as: ContentAs.item, item: clientId),
+              ),
             ),
         ],
       ),

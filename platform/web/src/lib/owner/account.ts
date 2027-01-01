@@ -21,7 +21,7 @@ import { allowedAreas, areasOf, teamCan } from "../team/permissions";
 import { changesSiteOrders, sellsOnSite } from "./site-orders";
 import { businessName } from "../team/service";
 import { isPrimeLicense, ownerAreas, primeGiftOf } from "./sales";
-import { collectionsOf } from "./content/has";
+import type { Collection } from "./content/types";
 import { primeGiftActive } from "../admin/prime-gift";
 import { accountManagerJson } from "./vip";
 import { pushSoundsJson, readPushSounds } from "./push-sounds";
@@ -51,7 +51,7 @@ export function appStateOf(ctx: OwnerContext, app: App): AccountState {
 }
 
 /** `AppSummary` in docs/api/owner.yaml. */
-export function appSummaryJson(ctx: OwnerContext, app: App, plans: Record<Plan, PlanInfo>) {
+export function appSummaryJson(ctx: OwnerContext, app: App, plans: Record<Plan, PlanInfo>, collectionsOf: (ctx: OwnerContext, app: App) => Collection[]) {
   // 60 What the app has and the person's role allows.
   const areas = allowedAreas(ownerAreas(ctx, app), ctx.access, app.id);
   const plan = planOfLicense(plans, ctx.licenses.find((l) => l.appId === app.id) ?? null, ctx.deps.now);
@@ -150,7 +150,7 @@ async function businessesJson(ctx: OwnerContext, plans: Record<Plan, PlanInfo>) 
 export async function meJson(ctx: OwnerContext) {
   const { store, baseUrl } = ctx.deps;
   const active = ctx.client.status === "active";
-  const [plans, contact] = await Promise.all([getPlans(store), platformSetting(store, "contact")]);
+  const [plans, contact, { collectionsOf }] = await Promise.all([getPlans(store), platformSetting(store, "contact"), import("./content/has")]);
   // 72, 294 The number for the account's country (Egypt's in Egypt, Türkiye's in Türkiye), and all of them for the help screen, which puts that one first.
   const support = contactFrom(contact?.value ?? DEFAULT_CONTACT, accountCountry(ctx.client));
   const businesses = await businessesJson(ctx, plans);
@@ -164,7 +164,7 @@ export async function meJson(ctx: OwnerContext) {
       state: ctx.state,
       message: ctx.client.status === "suspended" ? ctx.k("Your account is suspended. Message Yallapp on WhatsApp.") : ctx.client.status === "pending" ? ctx.k("Your account is waiting for activation. We'll tell you as soon as it's active.") : null,
     },
-    apps: active ? ctx.apps.map((app) => appSummaryJson(ctx, app, plans)) : [],
+    apps: active ? ctx.apps.map((app) => appSummaryJson(ctx, app, plans, collectionsOf)) : [],
     links: {
       dashboard: `${baseUrl}/dashboard`,
       support_whatsapp: support.whatsappUrl,

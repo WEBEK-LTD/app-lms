@@ -65,7 +65,7 @@ test("Links to your app: the fingerprint, the Team ID and Check links", async ({
   // Wait for the app to be made: the app-type page's own "Start from your website" heading also matches "Website",
   // and going to the listing step before the action has saved the app sends it back to /dashboard/app-type.
   await expect(page).toHaveURL(/\/dashboard\/setup\?step=website$/);
-  await expect(page.getByRole("heading", { name: "Website" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Website", exact: true })).toBeVisible();
   await page.goto("/dashboard/setup?step=listing");
   await page.getByLabel("Android package name").fill(pkg);
   await page.getByLabel("iOS bundle ID").fill(pkg);

@@ -46,6 +46,10 @@ abstract final class AppIcons {
   static const lock = Symbols.lock_rounded;
   static const check = Symbols.check_rounded;
   static const checkCircle = Symbols.check_circle_rounded;
+  // 326 Choosing several lines of a list.
+  static const checklist = Symbols.checklist_rounded;
+  static const checked = Symbols.check_box_rounded;
+  static const unchecked = Symbols.check_box_outline_blank_rounded;
   static const close = Symbols.close_rounded;
   static const error = Symbols.error_rounded;
   static const warning = Symbols.warning_rounded;

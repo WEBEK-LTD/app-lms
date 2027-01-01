@@ -15,6 +15,7 @@ import 'package:yallapp_business/core/config.dart';
 import 'package:yallapp_business/core/providers.dart';
 import 'package:yallapp_business/core/services/biometrics.dart';
 import 'package:yallapp_business/core/services/chime.dart';
+import 'package:yallapp_business/core/services/file_desk.dart';
 import 'package:yallapp_business/core/services/home_widget.dart';
 import 'package:yallapp_business/core/services/live_activity.dart';
 import 'package:yallapp_business/core/services/media_picker.dart';
@@ -28,7 +29,6 @@ import 'package:yallapp_business/features/launch/opening_screen.dart';
 import 'package:yallapp_business/features/media/uploads.dart';
 import 'package:yallapp_business/features/preview/preview_screen.dart';
 import 'package:yallapp_business/features/staff/mail_thread_screen.dart';
-import 'package:yallapp_business/features/web/site_page_view.dart';
 
 /// 59 Runs Yallapp Business on the fake API, with every phone service faked.
 class TestApp {
@@ -81,9 +81,7 @@ class TestApp {
   final picker = FakePicker();
   final scanner = FakeScanner();
   late ProviderContainer container;
-  SitePageEvents? siteEvents;
-  bool sitePageBack = false;
-  int siteForgotten = 0;
+  final desk = FakeFileDesk();
 
   static final session = Session(
     accessToken: 'access-0',
@@ -135,13 +133,7 @@ class TestApp {
     webPageProvider.overrideWithValue(
       (url) => Container(key: ValueKey('web:$url'), color: Colors.grey),
     ),
-    // 315 A page of the website: what it was given, and what it says.
-    sitePageProvider.overrideWithValue((ticket, events, onReady) {
-      siteEvents = events;
-      onReady(() async => sitePageBack);
-      return Container(key: ValueKey('site:${ticket.ticket}'));
-    }),
-    forgetSitePagesProvider.overrideWithValue(() async => siteForgotten += 1),
+    fileDeskProvider.overrideWithValue(desk),
     deviceInfoProvider.overrideWithValue(
       () async => const DeviceInfo(
         name: 'Pixel 8',
@@ -561,3 +553,21 @@ AppSummary expire(AppSummary a) => AppSummary(
   vertical: a.vertical,
   backend: a.backend,
 );
+
+/// 326 The phone's files: the next one chosen, and those opened.
+class FakeFileDesk implements FileDesk {
+  ({String name, Uint8List bytes})? next;
+  final opened = <String, Uint8List>{};
+
+  @override
+  Future<({String name, Uint8List bytes})?> choose(
+    List<String> endings,
+  ) async => next;
+
+  @override
+  Future<void> openAt(String url, String name) async =>
+      opened[name] = Uint8List(0);
+
+  @override
+  Future<void> open(String name, Uint8List bytes) async => opened[name] = bytes;
+}

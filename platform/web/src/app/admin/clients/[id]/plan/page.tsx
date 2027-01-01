@@ -4,6 +4,7 @@ import { ReadOnly } from "@/components/read-only";
 import { formatDate, Notice } from "@/components/ui";
 import { appLabel } from "@/lib/app/label";
 import { moveWaiting, MOVE_MAX_ATTEMPTS, MOVE_REFUSALS, planMoveRefusal } from "@/lib/apps/move";
+import { MOVE_CLOSED } from "@/lib/admin/client-page";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { stillRenews } from "@/lib/billing/subscriptions";
@@ -14,13 +15,6 @@ import { MoveCodeForm, PlanMoveForm } from "../app-forms";
 
 export const metadata: Metadata = { title: "Move a plan · Clients" };
 export const dynamic = "force-dynamic";
-
-const CLOSED: Record<string, string> = {
-  cancelled: "The request was cancelled: the code no longer works.",
-  expired: "The code expired after 15 minutes. Send a new one.",
-  attempts: `The request was closed after ${MOVE_MAX_ATTEMPTS} wrong codes. Send a new one.`,
-  closed: "This request isn't waiting any more (approved, declined, cancelled or expired).",
-};
 
 /**
  * 132.115 Moving only an app's plan to another app, of this account or
@@ -48,7 +42,7 @@ export default async function MovePlanPage({ params, searchParams }: PageProps<"
   const waiting = open && open.kind === "plan" && moveWaiting(open, new Date()) ? open : null;
   const waitingTo = waiting?.toAppId ? await store.getAppById(waiting.toAppId) : null;
   const q = typeof query.q === "string" ? query.q : "";
-  const closed = typeof query.closed === "string" ? CLOSED[query.closed] : undefined;
+  const closed = typeof query.closed === "string" ? MOVE_CLOSED[query.closed] : undefined;
   const here = (extra: string) => `/admin/clients/${client.id}/plan?app=${app.id}${account.client.id !== client.id ? `&to=${account.client.id}` : ""}${extra}`;
   return (
     <ReadOnly when={!can(adminRole, "apps.transfer")} what="move clients' plans">

@@ -391,6 +391,7 @@
   "archive": "Archive",
   "feature": "Feature",
   "unfeature": "Stop featuring",
+  "manageOnWebsiteText": "Renewing, changing plans and adding storage are done on yallapp.com.tr.",
   "upload": "Upload",
   "uploading": "Uploading",
   "storage": "Storage",
@@ -576,7 +577,6 @@
   "publishManaged": "We publish for you",
   "publishSelf": "You publish on your own store accounts",
   "noBuilds": "No builds yet.",
-  "buildsOnDashboard": "New builds are started on the dashboard.",
   "startedAt": "Started {date}",
   "@startedAt": {
     "placeholders": {
@@ -678,7 +678,6 @@
       }
     }
   },
-  "manageOnWebsiteText": "Renewing, changing plans and adding storage are done on yallapp.com.tr.",
   "goodMorning": "Good morning, {name}",
   "@goodMorning": {
     "placeholders": {
@@ -3284,7 +3283,6 @@
   "tmWait_payouts": "Payouts and checks",
   "tmWait_deletions": "Account deletion requests",
   "tmWait_deleted_apps": "Deleted apps",
-  "tmOnWebsite": "Opens on the website",
   "tmLatest": "Latest",
   "tmNews_client": "New client",
   "tmNews_payment": "Payment",
@@ -3339,7 +3337,6 @@
   "tmNoPayments": "No payments",
   "tmHappened": "What happened",
   "tmTeamNote": "The team's note",
-  "tmOpenAdmin": "Open in the admin",
   "tmOpenSite": "Website",
   "tmPay_paid": "Paid",
   "tmPay_pending": "Not finished",
@@ -4091,7 +4088,6 @@
   "adminPages": "The whole admin",
   "adminPagesText": "Clients, money, content and settings, as your role allows.",
   "viewOnly": "View only",
-  "closePage": "Close the page",
   "okAction": "OK",
   "manageText": "Add, change and delete what your app shows, and its settings.",
   "manageTitle": "Manage",
@@ -4222,6 +4218,40 @@
   "refuseNeedsNote": "Write why you refuse it.",
   "noteNeededRefuse": "Needed only when you refuse",
   "roleTeacher": "Teacher",
+  "manageBuilds": "Start and manage builds",
+  "manageStores": "Google Play and App Store",
+  "seeEmail": "Open the preview",
+  "resetHint": "We'll email you a link to choose a new password.",
+  "resetSend": "Send the link",
+  "chooseSeveral": "Choose several",
+  "chooseAll": "Choose all",
+  "chooseNone": "Choose none",
+  "chosenCount": "Chosen: {n}",
+  "@chosenCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "viewOnlyText": "Your role sees this and can't change it.",
+  "chooseFile": "Choose a file",
+  "fileEndings": "The file must be one of these: {kinds}",
+  "@fileEndings": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "fileTooLarge": "The file is too large: {size} MB at most.",
+  "@fileTooLarge": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "minutesAgo": "{count} min ago",
   "@minutesAgo": {
     "placeholders": {

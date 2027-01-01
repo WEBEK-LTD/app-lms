@@ -2,7 +2,7 @@ name: yallapp_business
 description: "Yallapp Business: the app for the people who run an app on Yallapp."
 publish_to: 'none'
 
-version: 1.0.10+9
+version: 1.0.11+10
 
 environment:
   sdk: ^3.13.4
@@ -17,6 +17,8 @@ dependencies:
   audioplayers: 6.7.1
   device_info_plus: 13.2.0
   dio: ^5.11.1
+  # 326 A file chosen for a form (a CSV, a PDF, a key).
+  file_selector: 1.1.0
   firebase_core: ^4.15.0
   firebase_messaging: ^16.7.0
   flutter_riverpod: ^3.4.3
@@ -30,7 +32,10 @@ dependencies:
   material_symbols_icons: ^4.2960.0
   # 59 The ticket scanner.
   mobile_scanner: 7.4.2
+  # 326 A file the server gives, opened as the phone opens its kind.
+  open_filex: 5.0.0
   package_info_plus: 10.2.1
+  path_provider: ^2.1.5
   shared_preferences: 2.5.5
   url_launcher: 6.3.2
   webview_flutter: ^4.14.1

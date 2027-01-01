@@ -805,6 +805,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get unfeature => '取消精选';
 
   @override
+  String get manageOnWebsiteText => '续订、更换套餐和增加存储请在 yallapp.com.tr 操作。';
+
+  @override
   String get upload => '上传';
 
   @override
@@ -1089,9 +1092,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noBuilds => '还没有构建版本。';
 
   @override
-  String get buildsOnDashboard => '请在管理后台发起新的构建。';
-
-  @override
   String startedAt(String date) {
     return '$date 开始';
   }
@@ -1251,9 +1251,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String nextPlan(String plan, String date) {
     return '$plan将于 $date 开始';
   }
-
-  @override
-  String get manageOnWebsiteText => '续订、更换套餐和增加存储请在 yallapp.com.tr 操作。';
 
   @override
   String goodMorning(String name) {
@@ -4968,9 +4965,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tmWait_deleted_apps => '已删除的应用';
 
   @override
-  String get tmOnWebsite => '在网站上打开';
-
-  @override
   String get tmLatest => '最新动态';
 
   @override
@@ -5055,9 +5049,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tmTeamNote => '团队备注';
-
-  @override
-  String get tmOpenAdmin => '在管理后台打开';
 
   @override
   String get tmOpenSite => '网站';
@@ -6509,9 +6500,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get viewOnly => '仅可查看';
 
   @override
-  String get closePage => '关闭页面';
-
-  @override
   String get okAction => '好';
 
   @override
@@ -6730,6 +6718,51 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get roleTeacher => '教师';
+
+  @override
+  String get manageBuilds => '启动和管理构建';
+
+  @override
+  String get manageStores => 'Google Play 和 App Store';
+
+  @override
+  String get seeEmail => '打开预览';
+
+  @override
+  String get resetHint => '我们会通过邮件发送链接，供您设置新密码。';
+
+  @override
+  String get resetSend => '发送链接';
+
+  @override
+  String get chooseSeveral => '选择多项';
+
+  @override
+  String get chooseAll => '全选';
+
+  @override
+  String get chooseNone => '取消全选';
+
+  @override
+  String chosenCount(String n) {
+    return '已选择：$n';
+  }
+
+  @override
+  String get viewOnlyText => '您的角色只能查看，不能更改。';
+
+  @override
+  String get chooseFile => '选择文件';
+
+  @override
+  String fileEndings(String kinds) {
+    return '文件必须是以下类型之一：$kinds';
+  }
+
+  @override
+  String fileTooLarge(String size) {
+    return '文件过大：最大 $size MB。';
+  }
 
   @override
   String minutesAgo(int count) {
