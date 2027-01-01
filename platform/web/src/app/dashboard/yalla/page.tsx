@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("yalla.title") };
 }
 
-const ITEM_NAME = { yalla_lms: "yalla.lmsName", yalla_theme: "yalla.themeName", yalla_exams: "yalla.examsName", yalla_seasons: "yalla.seasonsName", yalla_editor: "yalla.editorName", yalla_store: "yalla.storeName", yalla_agency: "yalla.agencyName", yalla_photo: "yalla.photoName", yalla_home: "yalla.homeName", yalla_boards: "yalla.boardsName", yalla_fashion: "yalla.fashionName", yalla_flora: "yalla.floraName", yalla_menswear: "yalla.menswearName", yalla_mens_next: "yalla.mensNextName", bundle: "yalla.bundleName" } as const;
+const ITEM_NAME = { yalla_lms: "yalla.lmsName", yalla_theme: "yalla.themeName", yalla_exams: "yalla.examsName", yalla_seasons: "yalla.seasonsName", yalla_editor: "yalla.editorName", yalla_store: "yalla.storeName", yalla_agency: "yalla.agencyName", yalla_photo: "yalla.photoName", yalla_home: "yalla.homeName", yalla_boards: "yalla.boardsName", yalla_fashion: "yalla.fashionName", yalla_flora: "yalla.floraName", yalla_menswear: "yalla.menswearName", yalla_mens_next: "yalla.mensNextName", leng: "yalla.lengName", bundle: "yalla.bundleName" } as const;
 const PERIOD = { year: "yalla.perYear", month: "yalla.perMonth", once: "yalla.once" } as const satisfies Record<YallaBilling, string>;
 const BUY_TEXT = { year: "yalla.buyText", month: "yalla.buyTextMonth", once: "yalla.buyTextOnce" } as const satisfies Record<YallaBilling, string>;
 const SOURCE = { plan: "yalla.sourcePlan", addon: "yalla.sourceAddon", purchase: "yalla.sourcePurchase" } as const satisfies Record<YallaSource, string>;
