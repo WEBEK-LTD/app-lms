@@ -114,6 +114,8 @@ export interface Section {
   tiles?: Tile[];
   chart?: Chart | null;
   table?: Table | null;
+  /** A longer text in the site's small Markdown (lib/content/markdown.ts): headings, lists, links. */
+  markdown?: string | null;
   /** An email as it arrives: drawn on its own paper, with no scripts. */
   html?: string | null;
   images?: (string | null)[];

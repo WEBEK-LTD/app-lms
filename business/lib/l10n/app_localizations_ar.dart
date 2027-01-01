@@ -822,6 +822,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get unfeature => 'إلغاء التمييز';
 
   @override
+  String get manageOnWebsiteText =>
+      'يتم التجديد وتغيير الباقة وإضافة مساحة التخزين من yallapp.com.tr.';
+
+  @override
   String get upload => 'رفع';
 
   @override
@@ -1111,9 +1115,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noBuilds => 'لا إصدارات بعد.';
 
   @override
-  String get buildsOnDashboard => 'تبدأ الإصدارات الجديدة من لوحة التحكم.';
-
-  @override
   String startedAt(String date) {
     return 'بدأ في $date';
   }
@@ -1279,10 +1280,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String nextPlan(String plan, String date) {
     return 'تبدأ باقة $plan في $date';
   }
-
-  @override
-  String get manageOnWebsiteText =>
-      'يتم التجديد وتغيير الباقة وإضافة مساحة التخزين من yallapp.com.tr.';
 
   @override
   String goodMorning(String name) {
@@ -5155,9 +5152,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tmTeamNote => 'ملاحظة الفريق';
 
   @override
-  String get tmOpenAdmin => 'افتح في لوحة الإدارة';
-
-  @override
   String get tmOpenSite => 'الموقع';
 
   @override
@@ -6628,9 +6622,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viewOnly => 'للعرض فقط';
 
   @override
-  String get closePage => 'إغلاق الصفحة';
-
-  @override
   String get okAction => 'حسنًا';
 
   @override
@@ -6851,6 +6842,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get roleTeacher => 'معلّم';
+
+  @override
+  String get manageBuilds => 'إنشاء النسخ وإدارتها';
+
+  @override
+  String get manageStores => 'Google Play وApp Store';
 
   @override
   String get seeEmail => 'عرض الرسالة';

@@ -339,7 +339,6 @@
   "publishManaged": "Мы публикуем за вас",
   "publishSelf": "Вы публикуете в своих аккаунтах магазинов",
   "noBuilds": "Сборок пока нет.",
-  "buildsOnDashboard": "Новые сборки запускаются в панели управления.",
   "startedAt": "Начата {date}",
   "finishedAt": "Завершена {date}",
   "yourAppTools": "Ваше приложение",
@@ -389,7 +388,6 @@
   "noPlan": "Нет тарифа",
   "planEnded": "Закончился {date}",
   "nextPlan": "{plan} начнётся {date}",
-  "manageOnWebsiteText": "Продление, смена тарифа и покупка места — на yallapp.com.tr.",
   "goodMorning": "Доброе утро, {name}",
   "goodAfternoon": "Добрый день, {name}",
   "goodEvening": "Добрый вечер, {name}",
@@ -1521,7 +1519,6 @@
   "tmNoPayments": "Платежей нет",
   "tmHappened": "История",
   "tmTeamNote": "Заметка команды",
-  "tmOpenAdmin": "Открыть в админке",
   "tmOpenSite": "Сайт",
   "tmPay_paid": "Платные",
   "tmPay_pending": "Не завершено",
@@ -1831,7 +1828,6 @@
   "adminPages": "Вся админка",
   "adminPagesText": "Клиенты, деньги, контент и настройки — по вашей роли.",
   "viewOnly": "Только просмотр",
-  "closePage": "Закрыть страницу",
   "okAction": "ОК",
   "allDetails": "Все данные",
   "moreNotLoaded": "Остальные сведения не загрузились. Повторить",
@@ -2121,5 +2117,8 @@
   "viewOnlyText": "Ваша роль позволяет смотреть, но не менять.",
   "chooseFile": "Выбрать файл",
   "fileEndings": "Подходят только такие файлы: {kinds}",
-  "fileTooLarge": "Файл слишком большой: не больше {size} МБ."
+  "fileTooLarge": "Файл слишком большой: не больше {size} МБ.",
+  "manageBuilds": "Запуск сборок и управление",
+  "manageStores": "Google Play и App Store",
+  "manageOnWebsiteText": "Продление, смена тарифа и покупка места — на yallapp.com.tr."
 }

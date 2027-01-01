@@ -820,6 +820,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get unfeature => 'نمایاں سے ہٹائیں';
 
   @override
+  String get manageOnWebsiteText =>
+      'تجدید، پلان بدلنا اور اسٹوریج بڑھانا yallapp.com.tr پر ہوتا ہے۔';
+
+  @override
   String get upload => 'اپ لوڈ کریں';
 
   @override
@@ -1109,9 +1113,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get noBuilds => 'ابھی کوئی بلڈ نہیں۔';
 
   @override
-  String get buildsOnDashboard => 'نئی بلڈز ڈیش بورڈ سے شروع ہوتی ہیں۔';
-
-  @override
   String startedAt(String date) {
     return 'شروع ہوئی $date';
   }
@@ -1277,10 +1278,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String nextPlan(String plan, String date) {
     return '$plan $date سے شروع ہو گا';
   }
-
-  @override
-  String get manageOnWebsiteText =>
-      'تجدید، پلان بدلنا اور اسٹوریج بڑھانا yallapp.com.tr پر ہوتا ہے۔';
 
   @override
   String goodMorning(String name) {
@@ -5170,9 +5167,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get tmTeamNote => 'ٹیم کا نوٹ';
 
   @override
-  String get tmOpenAdmin => 'ایڈمن میں کھولیں';
-
-  @override
   String get tmOpenSite => 'ویب سائٹ';
 
   @override
@@ -6649,9 +6643,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get viewOnly => 'صرف دیکھنا';
 
   @override
-  String get closePage => 'صفحہ بند کریں';
-
-  @override
   String get okAction => 'ٹھیک ہے';
 
   @override
@@ -6874,6 +6865,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get roleTeacher => 'استاد';
+
+  @override
+  String get manageBuilds => 'بلڈ شروع کریں اور سنبھالیں';
+
+  @override
+  String get manageStores => 'Google Play اور App Store';
 
   @override
   String get seeEmail => 'ای میل دیکھیں';

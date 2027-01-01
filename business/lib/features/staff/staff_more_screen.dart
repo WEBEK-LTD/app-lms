@@ -124,12 +124,6 @@ class StaffMoreScreen extends ConsumerWidget {
               l10n.signedInDevices,
               () => context.push(TeamPaths.devices),
             ),
-            tile(
-              AppIcons.web,
-              l10n.tmOpenAdmin,
-              () => openLink(context, ref, me.website),
-              external: true,
-            ),
           ]),
           const SizedBox(height: 24),
           Padding(

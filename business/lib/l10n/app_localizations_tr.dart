@@ -824,6 +824,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get unfeature => 'Öne çıkarmayı bırak';
 
   @override
+  String get manageOnWebsiteText =>
+      'Yenileme, paket değiştirme ve depolama ekleme yallapp.com.tr\'de yapılır.';
+
+  @override
   String get upload => 'Yükle';
 
   @override
@@ -1113,9 +1117,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noBuilds => 'Henüz derleme yok.';
 
   @override
-  String get buildsOnDashboard => 'Yeni derlemeler panelden başlatılır.';
-
-  @override
   String startedAt(String date) {
     return 'Başladı: $date';
   }
@@ -1283,10 +1284,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String nextPlan(String plan, String date) {
     return '$plan paketi $date tarihinde başlar';
   }
-
-  @override
-  String get manageOnWebsiteText =>
-      'Yenileme, paket değiştirme ve depolama ekleme yallapp.com.tr\'de yapılır.';
 
   @override
   String goodMorning(String name) {
@@ -5188,9 +5185,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tmTeamNote => 'Ekibin notu';
 
   @override
-  String get tmOpenAdmin => 'Yönetim panelinde aç';
-
-  @override
   String get tmOpenSite => 'Web sitesi';
 
   @override
@@ -6665,9 +6659,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get viewOnly => 'Yalnızca görüntüleme';
 
   @override
-  String get closePage => 'Sayfayı kapat';
-
-  @override
   String get okAction => 'Tamam';
 
   @override
@@ -6891,6 +6882,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get roleTeacher => 'Öğretmen';
+
+  @override
+  String get manageBuilds => 'Derleme başlat ve yönet';
+
+  @override
+  String get manageStores => 'Google Play ve App Store';
 
   @override
   String get seeEmail => 'E-postayı gör';

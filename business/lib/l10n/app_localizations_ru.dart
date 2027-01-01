@@ -821,6 +821,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get unfeature => 'Не выделять';
 
   @override
+  String get manageOnWebsiteText =>
+      'Продление, смена тарифа и покупка места — на yallapp.com.tr.';
+
+  @override
   String get upload => 'Загрузить';
 
   @override
@@ -1111,10 +1115,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noBuilds => 'Сборок пока нет.';
 
   @override
-  String get buildsOnDashboard =>
-      'Новые сборки запускаются в панели управления.';
-
-  @override
   String startedAt(String date) {
     return 'Начата $date';
   }
@@ -1280,10 +1280,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String nextPlan(String plan, String date) {
     return '$plan начнётся $date';
   }
-
-  @override
-  String get manageOnWebsiteText =>
-      'Продление, смена тарифа и покупка места — на yallapp.com.tr.';
 
   @override
   String goodMorning(String name) {
@@ -5186,9 +5182,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tmTeamNote => 'Заметка команды';
 
   @override
-  String get tmOpenAdmin => 'Открыть в админке';
-
-  @override
   String get tmOpenSite => 'Сайт';
 
   @override
@@ -6667,9 +6660,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get viewOnly => 'Только просмотр';
 
   @override
-  String get closePage => 'Закрыть страницу';
-
-  @override
   String get okAction => 'ОК';
 
   @override
@@ -6892,6 +6882,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get roleTeacher => 'Учитель';
+
+  @override
+  String get manageBuilds => 'Запуск сборок и управление';
+
+  @override
+  String get manageStores => 'Google Play и App Store';
 
   @override
   String get seeEmail => 'Посмотреть письмо';

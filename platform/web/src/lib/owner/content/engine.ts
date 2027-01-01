@@ -1,4 +1,5 @@
 import { bodyObject, invalid, notAllowed, notFound, type OwnerRequest, type OwnerResult } from "../http";
+import { parseMarkdown, type Block, type Inline } from "../../content/markdown";
 import type { Ran } from "./run";
 import type { Act, Action, Base, Collection, Detail, Field, Form, Pick, Row, Runs, Section, Sent, To } from "./types";
 
@@ -100,7 +101,28 @@ const rowJson = (toJson: Finds) => (r: Row) => ({
 
 const kept = <T>(list: (T | null | undefined | false)[] | undefined): T[] => (list ?? []).filter((x): x is T => Boolean(x));
 
-const sectionJson = (s: Section, toJson: Finds, actions: (list: Action[]) => unknown[]) => ({
+/** The blocks of a Markdown text, its links made for the phone: `content:<collection>/<item>` stays in the app. */
+function richOf(source: string, toJson: Finds, link: (path: string) => string): Block[] {
+  const at = (href: string): string | null => {
+    if (href.startsWith("#")) return null;
+    if (!href.startsWith("/")) return href;
+    const [, doc] = /^\/(?:ar\/|tr\/)?docs\/([a-z0-9-]+)/.exec(href) ?? [];
+    const page = doc ? "help" : /^\/(?:ar\/|tr\/)?(terms|privacy|refund)(?:[?#]|$)/.exec(href)?.[1];
+    return page && toJson({ collection: page }) ? `content:${page}/${doc ?? WHOLE}` : link(href);
+  };
+  const inline = (list: Inline[]): Inline[] =>
+    list.flatMap((n): Inline[] => {
+      if (n.t === "link") {
+        const href = at(n.href);
+        return href ? [{ ...n, href, c: inline(n.c) }] : inline(n.c);
+      }
+      return ["c" in n ? { ...n, c: inline(n.c) } : n];
+    });
+  const block = (b: Block): Block => (b.t === "p" || b.t === "h" ? { ...b, c: inline(b.c) } : b.t === "ul" || b.t === "ol" ? { ...b, items: b.items.map(inline) } : b.t === "quote" ? { ...b, blocks: b.blocks.map(block) } : b);
+  return parseMarkdown(source).map(block);
+}
+
+const sectionJson = (s: Section, toJson: Finds, link: (path: string) => string, actions: (list: Action[]) => unknown[]) => ({
   title: s.title,
   text: s.text || null,
   facts: kept(s.facts).flatMap((f) => (f.value.trim() ? [{ label: f.label, value: f.value, kind: f.file ? "file" : (f.kind ?? "text"), ...some({ to: toJson(f.to), file: f.file, tone: f.tone }) }] : [])),
@@ -110,13 +132,14 @@ const sectionJson = (s: Section, toJson: Finds, actions: (list: Action[]) => unk
     tiles: (s.tiles ?? []).map((t) => ({ label: t.label, value: t.value, ...some({ detail: t.detail || null, change: t.change || null, tone: t.tone, to: toJson(t.to) }) })),
     chart: s.chart && s.chart.labels.length ? { kind: s.chart.kind, labels: s.chart.labels, series: s.chart.series.map((x) => ({ name: x.name, values: x.values, ...some({ texts: x.texts }) })) } : null,
     table: s.table && s.table.rows.length ? { columns: s.table.columns.map((x) => ({ label: x.label, number: Boolean(x.number) })), rows: s.table.rows.map((r) => ({ cells: r.cells.map((cell) => cell ?? ""), ...some({ tone: r.tone, to: toJson(r.to) }) })) } : null,
+    rich: s.markdown ? richOf(s.markdown, toJson, link) : null,
     html: s.html || null,
     image_urls: kept(s.images),
     actions: actions(kept(s.actions)),
   }),
 });
 
-const says = (s: ReturnType<typeof sectionJson>) => Boolean(s.text || s.facts.length || s.lines.length || s.tiles || s.chart || s.table || s.html || s.image_urls || s.actions);
+const says = (s: ReturnType<typeof sectionJson>) => Boolean(s.text || s.facts.length || s.lines.length || s.tiles || s.chart || s.table || s.rich || s.html || s.image_urls || s.actions);
 
 const actionJson = (toJson: Finds) => (a: Action) => ({ id: a.id, label: a.label, tone: a.tone ?? "plain", confirm: a.confirm ?? null, fields: (a.fields ?? []).map(fieldJson(toJson)), values: a.values ?? {}, ...some({ rows: a.rows, pictures: a.pictures, with_form: a.withForm || null }) });
 
@@ -141,7 +164,7 @@ const fieldJson = (toJson: Finds) => (f: Field): Record<string, unknown> => ({
 /** The buttons there is work behind, and that the person may press. */
 const allowed = <C extends Base, P, W>(o: Opened<C, P, W>, list: Action[]) => list.filter((a) => o.x.acts?.[a.id] && mayChange(o, o.x.acts[a.id]));
 const toolsOf = async <C extends Base, P, W>(o: Opened<C, P, W>) => allowed(o, kept(await o.x.tools?.(o.c)));
-const drawn = <C extends Base, P, W>(o: Opened<C, P, W>, sections: Section[]) => sections.map((s) => sectionJson(s, finds(o.h), (list) => allowed(o, list).map(actionJson(finds(o.h))))).filter(says);
+const drawn = <C extends Base, P, W>(o: Opened<C, P, W>, sections: Section[]) => sections.map((s) => sectionJson(s, finds(o.h), o.c.link, (list) => allowed(o, list).map(actionJson(finds(o.h))))).filter(says);
 
 const fold = (s: string) => s.normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u0652]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase();
 

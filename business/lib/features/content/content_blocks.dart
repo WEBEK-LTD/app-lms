@@ -10,6 +10,7 @@ import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/contact.dart';
 import '../../core/widgets/l10n.dart';
+import '../../core/widgets/rich_blocks.dart';
 import '../../core/widgets/states.dart';
 import '../staff/mail_thread_screen.dart' show mailPageProvider;
 import '../studio/studio_widgets.dart';
@@ -111,6 +112,14 @@ class ContentSectionView extends ConsumerWidget {
           Padding(
             padding: EdgeInsets.fromLTRB(side, 0, side, 10),
             child: ContentPhotos(urls: s.imageUrls),
+          ),
+        if (s.rich.isNotEmpty)
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: padded ? 4 : 20),
+            child: RichBlocks(
+              blocks: s.rich,
+              onLink: (href) => openAnyLink(context, ref, href),
+            ),
           ),
         if (panel.isNotEmpty)
           Padding(

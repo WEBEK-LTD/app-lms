@@ -441,6 +441,7 @@ class ContentSection {
     this.tiles = const [],
     this.chart,
     this.table,
+    this.rich = const [],
     this.html,
     this.imageUrls = const [],
     this.actions = const [],
@@ -455,6 +456,7 @@ class ContentSection {
     tiles: listOf(json, 'tiles', ContentTile.fromJson),
     chart: ContentChart.of(json, 'chart'),
     table: ContentTable.of(json, 'table'),
+    rich: listOf(json, 'rich', (block) => block),
     html: optStr(json, 'html'),
     imageUrls: strings(json, 'image_urls'),
     actions: listOf(json, 'actions', ContentAction.fromJson),
@@ -470,6 +472,9 @@ class ContentSection {
   final List<ContentTile> tiles;
   final ContentChart? chart;
   final ContentTable? table;
+
+  /// A longer text in blocks (`RichBlocks`).
+  final List<Json> rich;
 
   /// An email on its own paper.
   final String? html;

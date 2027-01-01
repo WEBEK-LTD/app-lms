@@ -1638,6 +1638,12 @@ abstract class AppLocalizations {
   /// **'Stop featuring'**
   String get unfeature;
 
+  /// No description provided for @manageOnWebsiteText.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewing, changing plans and adding storage are done on yallapp.com.tr.'**
+  String get manageOnWebsiteText;
+
   /// No description provided for @upload.
   ///
   /// In en, this message translates to:
@@ -2154,12 +2160,6 @@ abstract class AppLocalizations {
   /// **'No builds yet.'**
   String get noBuilds;
 
-  /// No description provided for @buildsOnDashboard.
-  ///
-  /// In en, this message translates to:
-  /// **'New builds are started on the dashboard.'**
-  String get buildsOnDashboard;
-
   /// No description provided for @startedAt.
   ///
   /// In en, this message translates to:
@@ -2453,12 +2453,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{plan} starts on {date}'**
   String nextPlan(String plan, String date);
-
-  /// No description provided for @manageOnWebsiteText.
-  ///
-  /// In en, this message translates to:
-  /// **'Renewing, changing plans and adding storage are done on yallapp.com.tr.'**
-  String get manageOnWebsiteText;
 
   /// No description provided for @goodMorning.
   ///
@@ -9246,12 +9240,6 @@ abstract class AppLocalizations {
   /// **'The team\'s note'**
   String get tmTeamNote;
 
-  /// No description provided for @tmOpenAdmin.
-  ///
-  /// In en, this message translates to:
-  /// **'Open in the admin'**
-  String get tmOpenAdmin;
-
   /// No description provided for @tmOpenSite.
   ///
   /// In en, this message translates to:
@@ -11982,12 +11970,6 @@ abstract class AppLocalizations {
   /// **'View only'**
   String get viewOnly;
 
-  /// No description provided for @closePage.
-  ///
-  /// In en, this message translates to:
-  /// **'Close the page'**
-  String get closePage;
-
   /// No description provided for @okAction.
   ///
   /// In en, this message translates to:
@@ -12395,6 +12377,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Teacher'**
   String get roleTeacher;
+
+  /// No description provided for @manageBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'Start and manage builds'**
+  String get manageBuilds;
+
+  /// No description provided for @manageStores.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play and App Store'**
+  String get manageStores;
 
   /// No description provided for @seeEmail.
   ///

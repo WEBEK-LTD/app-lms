@@ -339,7 +339,6 @@
   "publishManaged": "Nous publions pour vous",
   "publishSelf": "Vous publiez avec vos propres comptes de boutique d'applis",
   "noBuilds": "Aucune version pour l'instant.",
-  "buildsOnDashboard": "Les nouvelles versions se lancent depuis le tableau de bord.",
   "startedAt": "Lancée le {date}",
   "finishedAt": "Terminée le {date}",
   "yourAppTools": "Votre appli",
@@ -389,7 +388,6 @@
   "noPlan": "Aucune formule",
   "planEnded": "Terminée le {date}",
   "nextPlan": "{plan} commence le {date}",
-  "manageOnWebsiteText": "Le renouvellement, le changement de formule et l'ajout de stockage se font sur yallapp.com.tr.",
   "goodMorning": "Bonjour, {name}",
   "goodAfternoon": "Bon après-midi, {name}",
   "goodEvening": "Bonsoir, {name}",
@@ -1521,7 +1519,6 @@
   "tmNoPayments": "Aucun paiement",
   "tmHappened": "Historique",
   "tmTeamNote": "Note de l'équipe",
-  "tmOpenAdmin": "Ouvrir dans l'admin",
   "tmOpenSite": "Site web",
   "tmPay_paid": "Payé",
   "tmPay_pending": "Non terminé",
@@ -1831,7 +1828,6 @@
   "adminPages": "Toute l'administration",
   "adminPagesText": "Clients, argent, contenu et réglages, selon votre rôle.",
   "viewOnly": "Lecture seule",
-  "closePage": "Fermer la page",
   "okAction": "OK",
   "allDetails": "Tous les détails",
   "moreNotLoaded": "Les autres détails n'ont pas été chargés. Réessayer",
@@ -2121,5 +2117,8 @@
   "viewOnlyText": "Votre rôle permet de voir cette page, pas de la modifier.",
   "chooseFile": "Choisir un fichier",
   "fileEndings": "Le fichier doit être de l'un de ces types : {kinds}",
-  "fileTooLarge": "Le fichier est trop lourd : {size} Mo au maximum."
+  "fileTooLarge": "Le fichier est trop lourd : {size} Mo au maximum.",
+  "manageBuilds": "Lancer et gérer les versions",
+  "manageStores": "Google Play et App Store",
+  "manageOnWebsiteText": "Le renouvellement, le changement de formule et l'ajout de stockage se font sur yallapp.com.tr."
 }

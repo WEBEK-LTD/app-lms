@@ -339,7 +339,6 @@
   "publishManaged": "हम आपके लिए पब्लिश करते हैं",
   "publishSelf": "आप अपने स्टोर अकाउंट पर पब्लिश करते हैं",
   "noBuilds": "अभी कोई बिल्ड नहीं।",
-  "buildsOnDashboard": "नए बिल्ड डैशबोर्ड पर शुरू होते हैं।",
   "startedAt": "{date} को शुरू हुआ",
   "finishedAt": "{date} को पूरा हुआ",
   "yourAppTools": "आपका ऐप",
@@ -389,7 +388,6 @@
   "noPlan": "कोई प्लान नहीं",
   "planEnded": "{date} को खत्म हुआ",
   "nextPlan": "{plan} {date} से शुरू होगा",
-  "manageOnWebsiteText": "रिन्यू करना, प्लान बदलना और स्टोरेज बढ़ाना yallapp.com.tr पर होता है।",
   "goodMorning": "सुप्रभात, {name}",
   "goodAfternoon": "नमस्कार, {name}",
   "goodEvening": "शुभ संध्या, {name}",
@@ -1521,7 +1519,6 @@
   "tmNoPayments": "कोई पेमेंट नहीं",
   "tmHappened": "क्या-क्या हुआ",
   "tmTeamNote": "टीम का नोट",
-  "tmOpenAdmin": "एडमिन में खोलें",
   "tmOpenSite": "वेबसाइट",
   "tmPay_paid": "पेड",
   "tmPay_pending": "पूरा नहीं",
@@ -1831,7 +1828,6 @@
   "adminPages": "पूरा एडमिन",
   "adminPagesText": "ग्राहक, पैसा, सामग्री और सेटिंग, आपकी भूमिका के अनुसार।",
   "viewOnly": "केवल देखना",
-  "closePage": "पेज बंद करें",
   "okAction": "ठीक है",
   "allDetails": "सभी विवरण",
   "moreNotLoaded": "बाकी जानकारी लोड नहीं हुई। फिर से कोशिश करें",
@@ -2121,5 +2117,8 @@
   "viewOnlyText": "आपकी भूमिका इसे देख सकती है, बदल नहीं सकती।",
   "chooseFile": "फ़ाइल चुनें",
   "fileEndings": "फ़ाइल इनमें से एक होनी चाहिए: {kinds}",
-  "fileTooLarge": "फ़ाइल बहुत बड़ी है: अधिकतम {size} MB।"
+  "fileTooLarge": "फ़ाइल बहुत बड़ी है: अधिकतम {size} MB।",
+  "manageBuilds": "बिल्ड शुरू करें और सँभालें",
+  "manageStores": "Google Play और App Store",
+  "manageOnWebsiteText": "रिन्यू करना, प्लान बदलना और स्टोरेज बढ़ाना yallapp.com.tr पर होता है।"
 }

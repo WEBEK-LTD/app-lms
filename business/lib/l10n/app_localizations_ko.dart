@@ -809,6 +809,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get unfeature => '추천 해제';
 
   @override
+  String get manageOnWebsiteText =>
+      '갱신, 요금제 변경, 저장 공간 추가는 yallapp.com.tr에서 할 수 있어요.';
+
+  @override
   String get upload => '업로드';
 
   @override
@@ -1094,9 +1098,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get noBuilds => '아직 빌드가 없어요.';
 
   @override
-  String get buildsOnDashboard => '새 빌드는 대시보드에서 시작해요.';
-
-  @override
   String startedAt(String date) {
     return '$date 시작';
   }
@@ -1257,10 +1258,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String nextPlan(String plan, String date) {
     return '$plan $date 시작';
   }
-
-  @override
-  String get manageOnWebsiteText =>
-      '갱신, 요금제 변경, 저장 공간 추가는 yallapp.com.tr에서 할 수 있어요.';
 
   @override
   String goodMorning(String name) {
@@ -5083,9 +5080,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tmTeamNote => '팀 메모';
 
   @override
-  String get tmOpenAdmin => '관리자 페이지에서 열기';
-
-  @override
   String get tmOpenSite => '웹사이트';
 
   @override
@@ -6541,9 +6535,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get viewOnly => '보기 전용';
 
   @override
-  String get closePage => '페이지 닫기';
-
-  @override
   String get okAction => '확인';
 
   @override
@@ -6763,6 +6754,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get roleTeacher => '교사';
+
+  @override
+  String get manageBuilds => '빌드 시작 및 관리';
+
+  @override
+  String get manageStores => 'Google Play 및 App Store';
 
   @override
   String get seeEmail => '이메일 보기';

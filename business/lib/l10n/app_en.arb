@@ -391,6 +391,7 @@
   "archive": "Archive",
   "feature": "Feature",
   "unfeature": "Stop featuring",
+  "manageOnWebsiteText": "Renewing, changing plans and adding storage are done on yallapp.com.tr.",
   "upload": "Upload",
   "uploading": "Uploading",
   "storage": "Storage",
@@ -576,7 +577,6 @@
   "publishManaged": "We publish for you",
   "publishSelf": "You publish on your own store accounts",
   "noBuilds": "No builds yet.",
-  "buildsOnDashboard": "New builds are started on the dashboard.",
   "startedAt": "Started {date}",
   "@startedAt": {
     "placeholders": {
@@ -678,7 +678,6 @@
       }
     }
   },
-  "manageOnWebsiteText": "Renewing, changing plans and adding storage are done on yallapp.com.tr.",
   "goodMorning": "Good morning, {name}",
   "@goodMorning": {
     "placeholders": {
@@ -3339,7 +3338,6 @@
   "tmNoPayments": "No payments",
   "tmHappened": "What happened",
   "tmTeamNote": "The team's note",
-  "tmOpenAdmin": "Open in the admin",
   "tmOpenSite": "Website",
   "tmPay_paid": "Paid",
   "tmPay_pending": "Not finished",
@@ -4091,7 +4089,6 @@
   "adminPages": "The whole admin",
   "adminPagesText": "Clients, money, content and settings, as your role allows.",
   "viewOnly": "View only",
-  "closePage": "Close the page",
   "okAction": "OK",
   "manageText": "Add, change and delete what your app shows, and its settings.",
   "manageTitle": "Manage",
@@ -4222,6 +4219,8 @@
   "refuseNeedsNote": "Write why you refuse it.",
   "noteNeededRefuse": "Needed only when you refuse",
   "roleTeacher": "Teacher",
+  "manageBuilds": "Start and manage builds",
+  "manageStores": "Google Play and App Store",
   "seeEmail": "See the email",
   "chooseSeveral": "Choose several",
   "chooseAll": "Choose all",

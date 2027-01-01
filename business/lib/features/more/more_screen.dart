@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/api/content_models.dart';
 import '../../core/providers.dart';
 import '../../core/routing/paths.dart';
 import '../../core/services/biometrics.dart';
@@ -17,6 +18,7 @@ import '../account/apps_screen.dart';
 import '../team/team_screen.dart';
 import '../shell/home_shell.dart';
 import 'ringtones_screen.dart';
+import '../content/content_common.dart';
 
 /// 59 More: the app's other tools, the account, settings, help and legal.
 /// Nothing here buys anything: the plan and storage are read-only, managed
@@ -446,17 +448,11 @@ class MoreScreen extends ConsumerWidget {
                 subtitle: me.links.supportEmail,
                 external: true,
               ),
-            tile(
-              AppIcons.web,
-              l10n.openDashboard,
-              () => openLink(context, ref, me.links.dashboard),
-              external: true,
-            ),
+            // 326 The help centre and the legal pages, in the app.
             tile(
               AppIcons.help,
               l10n.helpCenter,
-              () => openLink(context, ref, config.websitePage('/docs', lang)),
-              external: true,
+              () => openContent(context, ref, const ContentTo('help')),
             ),
           ]),
           SectionTitle(l10n.legal),
@@ -464,15 +460,20 @@ class MoreScreen extends ConsumerWidget {
             tile(
               AppIcons.legal,
               l10n.terms,
-              () => openLink(context, ref, config.websitePage('/terms', lang)),
-              external: true,
+              () => openContent(
+                context,
+                ref,
+                const ContentTo('terms', as: ContentAs.item),
+              ),
             ),
             tile(
               AppIcons.privacy,
               l10n.privacy,
-              () =>
-                  openLink(context, ref, config.websitePage('/privacy', lang)),
-              external: true,
+              () => openContent(
+                context,
+                ref,
+                const ContentTo('privacy', as: ContentAs.item),
+              ),
             ),
             // 66 What deleting the account means and how to ask, on the website.
             tile(

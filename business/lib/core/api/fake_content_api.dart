@@ -760,14 +760,28 @@ class _FakeAppContent extends FakeContentSource {
     String? search,
     String? parent,
     Map<String, String> picks = const {},
-  }) => _api.contentList(
-    _app,
-    kind,
-    page: page,
-    filter: filter,
-    search: search,
-    parent: parent,
-  );
+  }) async => kind == 'help'
+      ? const ContentPage(
+          label: 'Documentation',
+          canSearch: true,
+          total: 1,
+          items: [
+            ContentRow(
+              id: 'welcome',
+              title: 'Welcome to Yallapp',
+              subtitle:
+                  'How your app, its dashboard and this app fit together.',
+            ),
+          ],
+        )
+      : _api.contentList(
+          _app,
+          kind,
+          page: page,
+          filter: filter,
+          search: search,
+          parent: parent,
+        );
 
   @override
   Future<ContentItem> item(
@@ -775,7 +789,43 @@ class _FakeAppContent extends FakeContentSource {
     String id, {
     String? parent,
     Map<String, String> picks = const {},
-  }) => _api.contentItem(_app, kind, id, parent: parent);
+  }) async => const {'help', 'terms', 'privacy'}.contains(kind)
+      ? ContentItem(
+          id: id,
+          title: switch (kind) {
+            'terms' => 'Terms of service',
+            'privacy' => 'Privacy policy',
+            _ => 'Welcome to Yallapp',
+          },
+          sections: const [
+            ContentSection(
+              rich: [
+                {
+                  't': 'h',
+                  'level': 2,
+                  'c': [
+                    {'t': 'text', 'v': 'In short'},
+                  ],
+                },
+                {
+                  't': 'p',
+                  'c': [
+                    {'t': 'text', 'v': 'Read the '},
+                    {
+                      't': 'link',
+                      'href': 'content:privacy/page',
+                      'c': [
+                        {'t': 'text', 'v': 'privacy policy'},
+                      ],
+                    },
+                    {'t': 'text', 'v': ' too.'},
+                  ],
+                },
+              ],
+            ),
+          ],
+        )
+      : _api.contentItem(_app, kind, id, parent: parent);
 
   @override
   Future<ContentForm> form(

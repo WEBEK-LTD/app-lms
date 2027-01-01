@@ -1,6 +1,8 @@
 """326 The whole admin and every setting with the app's own screens (features/content)."""
 
 S = [
+("manageBuilds", "Start and manage builds", "إنشاء النسخ وإدارتها", "Derleme başlat ve yönet"),
+("manageStores", "Google Play and App Store", "Google Play وApp Store", "Google Play ve App Store"),
 ("seeEmail", "See the email", "عرض الرسالة", "E-postayı gör"),
 ("chooseSeveral", "Choose several", "اختيار عدة عناصر", "Birkaçını seç"),
 ("chooseAll", "Choose all", "اختيار الكل", "Tümünü seç"),

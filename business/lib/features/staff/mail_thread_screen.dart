@@ -14,6 +14,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
+import '../content/content_common.dart';
 import 'compose_screen.dart';
 import 'staff_data.dart';
 
@@ -491,7 +492,7 @@ class _AttachmentState extends ConsumerState<_Attachment> {
       final url = await ref
           .read(staffApiProvider)
           .attachmentLink(widget.message.id, widget.file.part);
-      if (mounted) await openLink(context, ref, url);
+      if (mounted) await openFileAt(context, ref, url, widget.file.name);
     } on Object catch (e) {
       if (mounted) showError(context, e);
     } finally {

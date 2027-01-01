@@ -805,6 +805,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get unfeature => '取消精选';
 
   @override
+  String get manageOnWebsiteText => '续订、更换套餐和增加存储请在 yallapp.com.tr 操作。';
+
+  @override
   String get upload => '上传';
 
   @override
@@ -1089,9 +1092,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noBuilds => '还没有构建版本。';
 
   @override
-  String get buildsOnDashboard => '请在管理后台发起新的构建。';
-
-  @override
   String startedAt(String date) {
     return '$date 开始';
   }
@@ -1251,9 +1251,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String nextPlan(String plan, String date) {
     return '$plan将于 $date 开始';
   }
-
-  @override
-  String get manageOnWebsiteText => '续订、更换套餐和增加存储请在 yallapp.com.tr 操作。';
 
   @override
   String goodMorning(String name) {
@@ -5057,9 +5054,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tmTeamNote => '团队备注';
 
   @override
-  String get tmOpenAdmin => '在管理后台打开';
-
-  @override
   String get tmOpenSite => '网站';
 
   @override
@@ -6509,9 +6503,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get viewOnly => '仅可查看';
 
   @override
-  String get closePage => '关闭页面';
-
-  @override
   String get okAction => '好';
 
   @override
@@ -6730,6 +6721,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get roleTeacher => '教师';
+
+  @override
+  String get manageBuilds => '启动和管理构建';
+
+  @override
+  String get manageStores => 'Google Play 和 App Store';
 
   @override
   String get seeEmail => '查看邮件';

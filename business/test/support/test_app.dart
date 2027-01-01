@@ -565,5 +565,9 @@ class FakeFileDesk implements FileDesk {
   ) async => next;
 
   @override
+  Future<void> openAt(String url, String name) async =>
+      opened[name] = Uint8List(0);
+
+  @override
   Future<void> open(String name, Uint8List bytes) async => opened[name] = bytes;
 }

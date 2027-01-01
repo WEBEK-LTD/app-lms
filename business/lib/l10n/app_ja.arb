@@ -339,7 +339,6 @@
   "publishManaged": "当社が公開代行",
   "publishSelf": "ご自身のストアアカウントで公開",
   "noBuilds": "ビルドはまだありません。",
-  "buildsOnDashboard": "新しいビルドはダッシュボードから開始します。",
   "startedAt": "開始：{date}",
   "finishedAt": "完了：{date}",
   "yourAppTools": "あなたのアプリ",
@@ -389,7 +388,6 @@
   "noPlan": "プランなし",
   "planEnded": "{date}に終了",
   "nextPlan": "{plan}は{date}に開始",
-  "manageOnWebsiteText": "更新、プラン変更、ストレージ追加はyallapp.com.trで行います。",
   "goodMorning": "おはよう、{name}さん",
   "goodAfternoon": "こんにちは、{name}さん",
   "goodEvening": "こんばんは、{name}さん",
@@ -1521,7 +1519,6 @@
   "tmNoPayments": "支払いはありません",
   "tmHappened": "履歴",
   "tmTeamNote": "チームのメモ",
-  "tmOpenAdmin": "管理画面で開く",
   "tmOpenSite": "ウェブサイト",
   "tmPay_paid": "有料",
   "tmPay_pending": "未完了",
@@ -1831,7 +1828,6 @@
   "adminPages": "管理画面のすべて",
   "adminPagesText": "役割に応じて、顧客・お金・コンテンツ・設定を管理します。",
   "viewOnly": "閲覧のみ",
-  "closePage": "ページを閉じる",
   "okAction": "OK",
   "allDetails": "すべての詳細",
   "moreNotLoaded": "残りの詳細を読み込めませんでした。もう一度試す",
@@ -2121,5 +2117,8 @@
   "viewOnlyText": "あなたの役割では閲覧のみできます。",
   "chooseFile": "ファイルを選択",
   "fileEndings": "使えるファイルの種類: {kinds}",
-  "fileTooLarge": "ファイルが大きすぎます。{size} MB までです。"
+  "fileTooLarge": "ファイルが大きすぎます。{size} MB までです。",
+  "manageBuilds": "ビルドの開始と管理",
+  "manageStores": "Google Play と App Store",
+  "manageOnWebsiteText": "更新、プラン変更、ストレージ追加はyallapp.com.trで行います。"
 }

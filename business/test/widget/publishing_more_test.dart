@@ -103,7 +103,10 @@ void main() {
     }
     await tester.scrollUntilVisible(find.text('Privacy policy'), 200);
     await tapOn(tester, find.text('Privacy policy'));
-    expect(app.opened.last, 'https://yallapp.com.tr/privacy');
+    // 326 Read in the app.
+    expect(find.text('In short'), findsOneWidget);
+    await tester.pageBack();
+    await settle(tester);
     await tester.scrollUntilVisible(find.text('Delete my account'), 200);
     await tapOn(tester, find.text('Delete my account'));
     expect(app.opened.last, 'https://yallapp.com.tr/delete-account');
@@ -178,13 +181,19 @@ void main() {
     expect(find.text('À traiter maintenant'), findsOneWidget);
   });
 
-  testWidgets('Legal links follow the language', (tester) async {
+  testWidgets('326 help and the terms are read in the app, links too', (
+    tester,
+  ) async {
     final app = TestApp(language: 'ar');
     await app.pump(tester);
     await go(tester, app, '/more');
     await tester.scrollUntilVisible(find.text('شروط الخدمة'), 200);
     await tapOn(tester, find.text('شروط الخدمة'));
-    expect(app.opened.last, 'https://yallapp.com.tr/ar/terms');
+    expect(find.text('Terms of service'), findsOneWidget);
+    await tester.tapOnText(find.textRange.ofSubstring('privacy policy'));
+    await settle(tester);
+    expect(find.text('Privacy policy'), findsOneWidget);
+    expect(app.opened, isEmpty);
   });
 
   testWidgets('Notifications: one switch per kind', (tester) async {

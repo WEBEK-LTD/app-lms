@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -49,6 +51,48 @@ String contentPath(WidgetRef ref, ContentTo to) =>
 
 Future<void> openContent(BuildContext context, WidgetRef ref, ContentTo to) =>
     context.push(contentPath(ref, to));
+
+/// 326 Opens a kind as it is: its list, its page or its form.
+void openKind(BuildContext context, WidgetRef ref, String id) {
+  final kind = ref
+      .read(contentKindsProvider)
+      .value
+      ?.where((k) => k.id == id)
+      .firstOrNull;
+  unawaited(openContent(context, ref, kind?.to ?? ContentTo(id)));
+}
+
+/// 326 A link of a text: `content:<kind>/<item>` stays in the app.
+void openAnyLink(BuildContext context, WidgetRef ref, String href) {
+  final at = RegExp(r'^content:([^/]+)/(.+)$').firstMatch(href);
+  if (at == null) {
+    unawaited(openLink(context, ref, href));
+  } else {
+    unawaited(
+      openContent(
+        context,
+        ref,
+        ContentTo(at.group(1)!, as: ContentAs.item, item: at.group(2)),
+      ),
+    );
+  }
+}
+
+/// 326 A file at an address of its own (a signed contract, an attachment):
+/// read, then opened on the phone.
+Future<void> openFileAt(
+  BuildContext context,
+  WidgetRef ref,
+  String? url,
+  String name,
+) async {
+  if (url == null || url.isEmpty) return;
+  try {
+    await ref.read(fileDeskProvider).openAt(url, name);
+  } on Object catch (e) {
+    if (context.mounted) showError(context, e);
+  }
+}
 
 /// An entry's photo in a list, or its kind's icon on a quiet square.
 class ContentThumb extends StatelessWidget {

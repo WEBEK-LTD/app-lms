@@ -823,6 +823,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unfeature => 'Stop featuring';
 
   @override
+  String get manageOnWebsiteText =>
+      'Renewing, changing plans and adding storage are done on yallapp.com.tr.';
+
+  @override
   String get upload => 'Upload';
 
   @override
@@ -1113,9 +1117,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noBuilds => 'No builds yet.';
 
   @override
-  String get buildsOnDashboard => 'New builds are started on the dashboard.';
-
-  @override
   String startedAt(String date) {
     return 'Started $date';
   }
@@ -1282,10 +1283,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String nextPlan(String plan, String date) {
     return '$plan starts on $date';
   }
-
-  @override
-  String get manageOnWebsiteText =>
-      'Renewing, changing plans and adding storage are done on yallapp.com.tr.';
 
   @override
   String goodMorning(String name) {
@@ -5181,9 +5178,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tmTeamNote => 'The team\'s note';
 
   @override
-  String get tmOpenAdmin => 'Open in the admin';
-
-  @override
   String get tmOpenSite => 'Website';
 
   @override
@@ -6661,9 +6655,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewOnly => 'View only';
 
   @override
-  String get closePage => 'Close the page';
-
-  @override
   String get okAction => 'OK';
 
   @override
@@ -6887,6 +6878,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleTeacher => 'Teacher';
+
+  @override
+  String get manageBuilds => 'Start and manage builds';
+
+  @override
+  String get manageStores => 'Google Play and App Store';
 
   @override
   String get seeEmail => 'See the email';

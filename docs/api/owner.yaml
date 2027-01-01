@@ -8569,6 +8569,7 @@ components:
           properties:
             columns: { type: array, items: { type: object, required: [label, number], properties: { label: { type: string }, number: { type: boolean } } } }
             rows: { type: array, items: { type: object, required: [cells], properties: { cells: { type: array, items: { type: string } }, tone: { type: string }, to: { $ref: '#/components/schemas/ContentTo' } } } }
+        rich: { type: array, description: '326 A longer text in blocks (`t`: p, h, ul, ol, quote, pre, hr), each with its words (`c`: text, strong, em, code, link, br). A link `content:<collection>/<item>` opens in the app.', items: { type: object, required: [t], properties: { t: { type: string } } } }
         html: { type: string, description: '326 An email as it arrives, to draw with nothing in it running.' }
         image_urls: { type: array, items: { type: string } }
         actions: { type: array, description: 326 Its own buttons., items: { $ref: '#/components/schemas/ContentAction' } }

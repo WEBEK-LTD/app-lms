@@ -339,7 +339,6 @@
   "publishManaged": "Wir veröffentlichen für Sie",
   "publishSelf": "Sie veröffentlichen mit eigenen Store-Konten",
   "noBuilds": "Noch keine Builds.",
-  "buildsOnDashboard": "Neue Builds starten Sie im Dashboard.",
   "startedAt": "Gestartet {date}",
   "finishedAt": "Fertig {date}",
   "yourAppTools": "Ihre App",
@@ -389,7 +388,6 @@
   "noPlan": "Kein Tarif",
   "planEnded": "Abgelaufen am {date}",
   "nextPlan": "{plan} beginnt am {date}",
-  "manageOnWebsiteText": "Verlängern, Tarif wechseln und Speicher erweitern geht auf yallapp.com.tr.",
   "goodMorning": "Guten Morgen, {name}",
   "goodAfternoon": "Guten Tag, {name}",
   "goodEvening": "Guten Abend, {name}",
@@ -1521,7 +1519,6 @@
   "tmNoPayments": "Keine Zahlungen",
   "tmHappened": "Was passiert ist",
   "tmTeamNote": "Notiz des Teams",
-  "tmOpenAdmin": "Im Admin öffnen",
   "tmOpenSite": "Website",
   "tmPay_paid": "Kostenpflichtig",
   "tmPay_pending": "Nicht fertig",
@@ -1831,7 +1828,6 @@
   "adminPages": "Die ganze Verwaltung",
   "adminPagesText": "Kunden, Geld, Inhalte und Einstellungen, soweit deine Rolle es erlaubt.",
   "viewOnly": "Nur ansehen",
-  "closePage": "Seite schließen",
   "okAction": "OK",
   "allDetails": "Alle Details",
   "moreNotLoaded": "Die übrigen Angaben wurden nicht geladen. Erneut versuchen",
@@ -2121,5 +2117,8 @@
   "viewOnlyText": "Deine Rolle darf das sehen, aber nicht ändern.",
   "chooseFile": "Datei auswählen",
   "fileEndings": "Die Datei muss eine von diesen sein: {kinds}",
-  "fileTooLarge": "Die Datei ist zu groß: höchstens {size} MB."
+  "fileTooLarge": "Die Datei ist zu groß: höchstens {size} MB.",
+  "manageBuilds": "Builds starten und verwalten",
+  "manageStores": "Google Play und App Store",
+  "manageOnWebsiteText": "Verlängern, Tarif wechseln und Speicher erweitern geht auf yallapp.com.tr."
 }

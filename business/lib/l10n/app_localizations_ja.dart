@@ -809,6 +809,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get unfeature => '注目を解除';
 
   @override
+  String get manageOnWebsiteText => '更新、プラン変更、ストレージ追加はyallapp.com.trで行います。';
+
+  @override
   String get upload => 'アップロード';
 
   @override
@@ -1094,9 +1097,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get noBuilds => 'ビルドはまだありません。';
 
   @override
-  String get buildsOnDashboard => '新しいビルドはダッシュボードから開始します。';
-
-  @override
   String startedAt(String date) {
     return '開始：$date';
   }
@@ -1256,9 +1256,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String nextPlan(String plan, String date) {
     return '$planは$dateに開始';
   }
-
-  @override
-  String get manageOnWebsiteText => '更新、プラン変更、ストレージ追加はyallapp.com.trで行います。';
 
   @override
   String goodMorning(String name) {
@@ -5075,9 +5072,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tmTeamNote => 'チームのメモ';
 
   @override
-  String get tmOpenAdmin => '管理画面で開く';
-
-  @override
   String get tmOpenSite => 'ウェブサイト';
 
   @override
@@ -6533,9 +6527,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get viewOnly => '閲覧のみ';
 
   @override
-  String get closePage => 'ページを閉じる';
-
-  @override
   String get okAction => 'OK';
 
   @override
@@ -6755,6 +6746,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get roleTeacher => '教師';
+
+  @override
+  String get manageBuilds => 'ビルドの開始と管理';
+
+  @override
+  String get manageStores => 'Google Play と App Store';
 
   @override
   String get seeEmail => 'メールを見る';

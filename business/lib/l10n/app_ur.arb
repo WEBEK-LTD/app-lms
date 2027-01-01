@@ -339,7 +339,6 @@
   "publishManaged": "آپ کی طرف سے ہم شائع کرتے ہیں",
   "publishSelf": "آپ اپنے اسٹور اکاؤنٹس پر خود شائع کرتے ہیں",
   "noBuilds": "ابھی کوئی بلڈ نہیں۔",
-  "buildsOnDashboard": "نئی بلڈز ڈیش بورڈ سے شروع ہوتی ہیں۔",
   "startedAt": "شروع ہوئی {date}",
   "finishedAt": "مکمل ہوئی {date}",
   "yourAppTools": "آپ کی ایپ",
@@ -389,7 +388,6 @@
   "noPlan": "کوئی پلان نہیں",
   "planEnded": "{date} کو ختم ہوا",
   "nextPlan": "{plan} {date} سے شروع ہو گا",
-  "manageOnWebsiteText": "تجدید، پلان بدلنا اور اسٹوریج بڑھانا yallapp.com.tr پر ہوتا ہے۔",
   "goodMorning": "صبح بخیر، {name}",
   "goodAfternoon": "دوپہر بخیر، {name}",
   "goodEvening": "شام بخیر، {name}",
@@ -1521,7 +1519,6 @@
   "tmNoPayments": "کوئی ادائیگی نہیں",
   "tmHappened": "کیا ہوا",
   "tmTeamNote": "ٹیم کا نوٹ",
-  "tmOpenAdmin": "ایڈمن میں کھولیں",
   "tmOpenSite": "ویب سائٹ",
   "tmPay_paid": "ادا شدہ",
   "tmPay_pending": "مکمل نہیں",
@@ -1831,7 +1828,6 @@
   "adminPages": "مکمل ایڈمن",
   "adminPagesText": "گاہک، رقم، مواد اور ترتیبات، آپ کے کردار کے مطابق۔",
   "viewOnly": "صرف دیکھنا",
-  "closePage": "صفحہ بند کریں",
   "okAction": "ٹھیک ہے",
   "allDetails": "تمام تفصیلات",
   "moreNotLoaded": "باقی تفصیل لوڈ نہیں ہوئی۔ دوبارہ کوشش کریں",
@@ -2121,5 +2117,8 @@
   "viewOnlyText": "آپ کا کردار اسے دیکھ سکتا ہے، بدل نہیں سکتا۔",
   "chooseFile": "فائل منتخب کریں",
   "fileEndings": "فائل ان میں سے ایک ہونی چاہیے: {kinds}",
-  "fileTooLarge": "فائل بہت بڑی ہے: زیادہ سے زیادہ {size} MB۔"
+  "fileTooLarge": "فائل بہت بڑی ہے: زیادہ سے زیادہ {size} MB۔",
+  "manageBuilds": "بلڈ شروع کریں اور سنبھالیں",
+  "manageStores": "Google Play اور App Store",
+  "manageOnWebsiteText": "تجدید، پلان بدلنا اور اسٹوریج بڑھانا yallapp.com.tr پر ہوتا ہے۔"
 }

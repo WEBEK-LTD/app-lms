@@ -67,7 +67,6 @@ S = [
 ("tmNoPayments", "No payments", "لا مدفوعات", "Ödeme yok"),
 ("tmHappened", "What happened", "ما الذي حدث", "Olanlar"),
 ("tmTeamNote", "The team's note", "ملاحظة الفريق", "Ekibin notu"),
-("tmOpenAdmin", "Open in the admin", "افتح في لوحة الإدارة", "Yönetim panelinde aç"),
 ("tmOpenSite", "Website", "الموقع", "Web sitesi"),
 # Work
 ("tmPay_paid", "Paid", "مدفوعة", "Ödendi"),

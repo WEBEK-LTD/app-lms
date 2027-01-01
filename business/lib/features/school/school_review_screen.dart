@@ -9,6 +9,7 @@ import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
+import '../content/content_common.dart';
 import '../media/media_screen.dart' show formatBytes;
 import '../studio/studio_widgets.dart';
 import '../content/more_details.dart';
@@ -529,7 +530,7 @@ class _File extends ConsumerWidget {
           ),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
-            onTap: () => openLink(context, ref, file.url),
+            onTap: () => openFileAt(context, ref, file.url, file.name),
             child: Padding(
               padding: const EdgeInsets.all(10),
               child: Row(

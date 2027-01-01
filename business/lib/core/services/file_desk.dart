@@ -1,9 +1,12 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:dio/dio.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
+
+import '../api/api_exception.dart';
 
 /// 326 The phone's own files: one chosen for a form (a CSV, a PDF, a key),
 /// and one the server gives, opened as the phone opens its kind.
@@ -12,9 +15,25 @@ abstract class FileDesk {
   Future<({String name, Uint8List bytes})?> choose(List<String> endings);
 
   Future<void> open(String name, Uint8List bytes);
+
+  /// The file at a public (or signed) address.
+  Future<void> openAt(String url, String name);
 }
 
 class PhoneFileDesk implements FileDesk {
+  @override
+  Future<void> openAt(String url, String name) async {
+    try {
+      final response = await Dio().get<List<int>>(
+        url,
+        options: Options(responseType: ResponseType.bytes),
+      );
+      await open(name, Uint8List.fromList(response.data ?? const []));
+    } on DioException catch (e) {
+      throw ApiException.fromDio(e);
+    }
+  }
+
   @override
   Future<({String name, Uint8List bytes})?> choose(List<String> endings) async {
     final plain = [for (final e in endings) e.replaceFirst('.', '')];
