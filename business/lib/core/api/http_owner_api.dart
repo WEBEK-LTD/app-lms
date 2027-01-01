@@ -187,6 +187,17 @@ class HttpOwnerApi implements OwnerApi {
   Future<String> passwordResetLink() async =>
       str(await _send('GET', '/auth/password-reset', public: true), 'url');
 
+  @override
+  Future<String> askPasswordReset(String email) async => str(
+    await _send(
+      'POST',
+      '/auth/password-reset',
+      body: {'email': email},
+      public: true,
+    ),
+    'message',
+  );
+
   // Account
 
   @override

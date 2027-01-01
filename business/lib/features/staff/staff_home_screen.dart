@@ -70,8 +70,7 @@ class _Home extends ConsumerWidget {
       for (final e in home.waiting.entries)
         if (e.value > 0) e,
     ];
-    final website = ref.watch(staffMeProvider)?.website;
-    // What the phone has a screen for; the rest opens on the website.
+    // What the phone has a screen for; the rest is in the admin's menu.
     final paths = {
       'clients': TeamPaths.clientGroup('waiting'),
       'alerts': TeamPaths.alerts,
@@ -164,11 +163,10 @@ class _Home extends ConsumerWidget {
                       Builder(
                         builder: (context) {
                           final item = waitingItem(context, e.key);
-                          final path = paths[e.key];
+                          final path = paths[e.key] ?? TeamPaths.admin;
                           return StaffRow(
                             leading: RoundIcon(item.icon),
                             title: item.label,
-                            subtitle: path == null ? l10n.tmOnWebsite : null,
                             trailing: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -177,17 +175,14 @@ class _Home extends ConsumerWidget {
                                   tone: Tone.accent,
                                 ),
                                 const SizedBox(width: 4),
-                                DirectionalIcon(
-                                  path == null
-                                      ? AppIcons.web
-                                      : AppIcons.forward,
+                                const DirectionalIcon(
+                                  AppIcons.forward,
                                   size: 20,
                                 ),
                               ],
                             ),
-                            onTap: () => path == null
-                                ? openLink(context, ref, website)
-                                : TeamPaths.tabs.contains(Uri.parse(path).path)
+                            onTap: () =>
+                                TeamPaths.tabs.contains(Uri.parse(path).path)
                                 ? context.go(path)
                                 : context.push(path),
                           );

@@ -29,6 +29,10 @@ abstract class OwnerApi {
   Future<void> signOutAll();
   Future<String> passwordResetLink();
 
+  /// 326 Asks for the email with a link to a new password; what to tell the
+  /// person, the same whoever asks.
+  Future<String> askPasswordReset(String email);
+
   // Account
   Future<Me> me();
   Future<Me> setLanguage(String? language);

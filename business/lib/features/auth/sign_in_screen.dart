@@ -78,15 +78,15 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     }
   }
 
+  /// 326 The email with the link is asked for here.
   Future<void> _forgot() async {
-    final config = ref.read(configProvider);
-    var url = config.websitePage('/forgot-password', context.lang);
-    try {
-      url = await ref.read(apiProvider).passwordResetLink();
-    } on ApiException {
-      // The website's page in the app's language.
-    }
-    if (mounted) await openLink(context, ref, url);
+    final said = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _ForgotSheet(email: _email.text.trim()),
+    );
+    if (said != null && mounted) showMessage(context, said);
   }
 
   @override
@@ -517,6 +517,98 @@ class LanguageMenu extends ConsumerWidget {
             const Icon(AppIcons.language, size: 20),
             const SizedBox(width: 6),
             Text(names[current] ?? 'English'),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 326 A forgotten password: the email its link goes to.
+class _ForgotSheet extends ConsumerStatefulWidget {
+  const _ForgotSheet({required this.email});
+
+  final String email;
+
+  @override
+  ConsumerState<_ForgotSheet> createState() => _ForgotSheetState();
+}
+
+class _ForgotSheetState extends ConsumerState<_ForgotSheet> {
+  late final _email = TextEditingController(text: widget.email);
+  bool _busy = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _email.dispose();
+    super.dispose();
+  }
+
+  Future<void> _send() async {
+    if (_busy) return;
+    final email = _email.text.trim();
+    if (!email.contains('@')) {
+      setState(() => _error = context.l10n.emailInvalid);
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final said = await ref.read(apiProvider).askPasswordReset(email);
+      if (mounted) Navigator.pop(context, said);
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = errorMessage(context, e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          24,
+          0,
+          24,
+          24 + MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l10n.forgotPassword,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 8),
+            Text(l10n.resetHint, style: TextStyle(color: context.yb.ink2)),
+            const SizedBox(height: 20),
+            TextField(
+              key: const ValueKey('reset-email'),
+              controller: _email,
+              autofocus: widget.email.isEmpty,
+              keyboardType: TextInputType.emailAddress,
+              autofillHints: const [AutofillHints.email],
+              textInputAction: TextInputAction.send,
+              autocorrect: false,
+              onSubmitted: (_) => _send(),
+              decoration: InputDecoration(
+                labelText: l10n.email,
+                errorText: _error,
+                errorMaxLines: 3,
+              ),
+            ),
+            const SizedBox(height: 20),
+            FilledButton(
+              key: const ValueKey('reset-send'),
+              onPressed: _busy ? null : _send,
+              child: Text(l10n.resetSend),
+            ),
           ],
         ),
       ),

@@ -3,7 +3,9 @@
 S = [
 ("manageBuilds", "Start and manage builds", "إنشاء النسخ وإدارتها", "Derleme başlat ve yönet"),
 ("manageStores", "Google Play and App Store", "Google Play وApp Store", "Google Play ve App Store"),
-("seeEmail", "See the email", "عرض الرسالة", "E-postayı gör"),
+("seeEmail", "Open the preview", "فتح المعاينة", "Önizlemeyi aç"),
+("resetHint", "We'll email you a link to choose a new password.", "سنرسل إليك رابطًا بالبريد لاختيار كلمة مرور جديدة.", "Yeni bir parola seçmeniz için size e-postayla bir bağlantı göndereceğiz."),
+("resetSend", "Send the link", "إرسال الرابط", "Bağlantıyı gönder"),
 ("chooseSeveral", "Choose several", "اختيار عدة عناصر", "Birkaçını seç"),
 ("chooseAll", "Choose all", "اختيار الكل", "Tümünü seç"),
 ("chooseNone", "Choose none", "إلغاء الاختيار", "Seçimi kaldır"),

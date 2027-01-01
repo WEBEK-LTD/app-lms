@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../content/content_common.dart';
 import '../../core/api/models.dart';
 import '../../core/providers.dart';
 import '../../core/theme/icons.dart';
@@ -158,13 +159,13 @@ class _UpdateCard extends ConsumerWidget {
           MarkdownText(
             update.body,
             style: theme.textTheme.bodyMedium?.copyWith(color: context.yb.ink2),
-            onLink: (url) => openLink(context, ref, url),
+            onLink: (url) => openPage(context, ref, url),
           ),
           if (update.link != null)
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
-                onPressed: () => openLink(context, ref, update.link),
+                onPressed: () => openPage(context, ref, update.link),
                 icon: const DirectionalIcon(AppIcons.web, size: 18),
                 label: Text(update.linkLabel ?? l10n.learnMore),
               ),

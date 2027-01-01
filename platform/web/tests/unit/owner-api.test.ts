@@ -371,6 +371,22 @@ describe("58 the Owner API", () => {
     it("links to the website's password reset in the request's language", async () => {
       expect((await call("GET", "/auth/password-reset", { lang: "tr" })).body).toEqual({ url: "https://yallapp.test/tr/forgot-password" });
     });
+
+    it("326 emails the link asked for in the app, and says the same for an email without an account", async () => {
+      const sent: unknown[][] = [];
+      const ask = (body: unknown, lang = "ar") =>
+        handleOwner({ ...deps(), accountMail: async (...mail) => void sent.push(mail) }, { method: "POST", path: ["auth", "password-reset"], query: new URLSearchParams(), body, token: null, acceptLanguage: lang });
+      const mine = await ask({ email: "leyla@cafe.test" });
+      expectOwnerContract("POST", "/auth/password-reset", mine);
+      expect(mine.status).toBe(200);
+      expect(JSON.stringify(mine.body)).toMatch(/[\u0600-\u06ff]/);
+      expect((await ask({ email: "nobody@nowhere.test" })).body).toEqual(mine.body);
+      expect(sent).toHaveLength(1);
+      expect(sent[0]).toMatchObject(["password_reset", "leyla@cafe.test", { link: expect.stringContaining("/reset-password?token=") }, {}]);
+      expect((await ask({ email: "not an email" })).status).toBe(400);
+      for (let i = 0; i < 40; i += 1) await ask({ email: `n${i}@nowhere.test` });
+      expect((await ask({ email: "leyla@cafe.test" })).status).toBe(429);
+    });
   });
 
   describe("scope", () => {

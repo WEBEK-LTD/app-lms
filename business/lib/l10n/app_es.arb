@@ -1492,7 +1492,6 @@
   "tmWait_payouts": "Pagos y verificaciones",
   "tmWait_deletions": "Solicitudes de eliminación de cuenta",
   "tmWait_deleted_apps": "Apps eliminadas",
-  "tmOnWebsite": "Se abre en el sitio web",
   "tmLatest": "Lo último",
   "tmNews_client": "Cliente nuevo",
   "tmNews_payment": "Pago",
@@ -2109,7 +2108,7 @@
   "realtyLeave": "Salir",
   "realtyWillMake": "{count, plural, one{Se creará {count} unidad} other{Se crearán {count} unidades}}",
   "realtySendingPhotos": "{count, plural, one{Subiendo {count} foto…} other{Subiendo {count} fotos…}}",
-  "seeEmail": "Ver el correo",
+  "seeEmail": "Abrir la vista previa",
   "chooseSeveral": "Elegir varios",
   "chooseAll": "Elegir todos",
   "chooseNone": "No elegir ninguno",
@@ -2120,5 +2119,7 @@
   "fileTooLarge": "El archivo es demasiado grande: {size} MB como máximo.",
   "manageBuilds": "Iniciar y gestionar compilaciones",
   "manageStores": "Google Play y App Store",
-  "manageOnWebsiteText": "La renovación, el cambio de plan y el almacenamiento adicional se gestionan en yallapp.com.tr."
+  "manageOnWebsiteText": "La renovación, el cambio de plan y el almacenamiento adicional se gestionan en yallapp.com.tr.",
+  "resetHint": "Te enviaremos por correo un enlace para elegir una contraseña nueva.",
+  "resetSend": "Enviar el enlace"
 }

@@ -1492,7 +1492,6 @@
   "tmWait_payouts": "支払いと小切手",
   "tmWait_deletions": "アカウント削除依頼",
   "tmWait_deleted_apps": "削除されたアプリ",
-  "tmOnWebsite": "ウェブサイトで開きます",
   "tmLatest": "最新",
   "tmNews_client": "新規顧客",
   "tmNews_payment": "支払い",
@@ -2109,7 +2108,7 @@
   "realtyLeave": "戻る",
   "realtyWillMake": "{count, plural, other{{count}戸が作成されます}}",
   "realtySendingPhotos": "{count, plural, other{写真{count}枚を送信中…}}",
-  "seeEmail": "メールを見る",
+  "seeEmail": "プレビューを開く",
   "chooseSeveral": "複数選択",
   "chooseAll": "すべて選択",
   "chooseNone": "選択を解除",
@@ -2120,5 +2119,7 @@
   "fileTooLarge": "ファイルが大きすぎます。{size} MB までです。",
   "manageBuilds": "ビルドの開始と管理",
   "manageStores": "Google Play と App Store",
-  "manageOnWebsiteText": "更新、プラン変更、ストレージ追加はyallapp.com.trで行います。"
+  "manageOnWebsiteText": "更新、プラン変更、ストレージ追加はyallapp.com.trで行います。",
+  "resetHint": "新しいパスワードを設定するためのリンクをメールでお送りします。",
+  "resetSend": "リンクを送信"
 }

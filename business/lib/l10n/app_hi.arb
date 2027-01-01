@@ -1492,7 +1492,6 @@
   "tmWait_payouts": "भुगतान और चेक",
   "tmWait_deletions": "अकाउंट डिलीट करने की रिक्वेस्ट",
   "tmWait_deleted_apps": "डिलीट किए ऐप",
-  "tmOnWebsite": "वेबसाइट पर खुलता है",
   "tmLatest": "सबसे नया",
   "tmNews_client": "नया क्लाइंट",
   "tmNews_payment": "पेमेंट",
@@ -2109,7 +2108,7 @@
   "realtyLeave": "जाएँ",
   "realtyWillMake": "{count, plural, one{{count} यूनिट बनेगी} other{{count} यूनिट बनेंगी}}",
   "realtySendingPhotos": "{count, plural, one{{count} फ़ोटो अपलोड हो रही है…} other{{count} फ़ोटो अपलोड हो रही हैं…}}",
-  "seeEmail": "ईमेल देखें",
+  "seeEmail": "पूर्वावलोकन खोलें",
   "chooseSeveral": "कई चुनें",
   "chooseAll": "सभी चुनें",
   "chooseNone": "कोई न चुनें",
@@ -2120,5 +2119,7 @@
   "fileTooLarge": "फ़ाइल बहुत बड़ी है: अधिकतम {size} MB।",
   "manageBuilds": "बिल्ड शुरू करें और सँभालें",
   "manageStores": "Google Play और App Store",
-  "manageOnWebsiteText": "रिन्यू करना, प्लान बदलना और स्टोरेज बढ़ाना yallapp.com.tr पर होता है।"
+  "manageOnWebsiteText": "रिन्यू करना, प्लान बदलना और स्टोरेज बढ़ाना yallapp.com.tr पर होता है।",
+  "resetHint": "हम आपको नया पासवर्ड चुनने का लिंक ईमेल करेंगे।",
+  "resetSend": "लिंक भेजें"
 }

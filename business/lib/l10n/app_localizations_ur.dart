@@ -5078,9 +5078,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get tmWait_deleted_apps => 'حذف شدہ ایپس';
 
   @override
-  String get tmOnWebsite => 'ویب سائٹ پر کھلتا ہے';
-
-  @override
   String get tmLatest => 'تازہ ترین';
 
   @override
@@ -6873,7 +6870,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String get manageStores => 'Google Play اور App Store';
 
   @override
-  String get seeEmail => 'ای میل دیکھیں';
+  String get seeEmail => 'پیش نظارہ کھولیں';
+
+  @override
+  String get resetHint =>
+      'ہم آپ کو نیا پاس ورڈ منتخب کرنے کا لنک ای میل کریں گے۔';
+
+  @override
+  String get resetSend => 'لنک بھیجیں';
 
   @override
   String get chooseSeveral => 'کئی منتخب کریں';

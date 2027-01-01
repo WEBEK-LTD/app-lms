@@ -4983,9 +4983,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tmWait_deleted_apps => '削除されたアプリ';
 
   @override
-  String get tmOnWebsite => 'ウェブサイトで開きます';
-
-  @override
   String get tmLatest => '最新';
 
   @override
@@ -6754,7 +6751,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get manageStores => 'Google Play と App Store';
 
   @override
-  String get seeEmail => 'メールを見る';
+  String get seeEmail => 'プレビューを開く';
+
+  @override
+  String get resetHint => '新しいパスワードを設定するためのリンクをメールでお送りします。';
+
+  @override
+  String get resetSend => 'リンクを送信';
 
   @override
   String get chooseSeveral => '複数選択';

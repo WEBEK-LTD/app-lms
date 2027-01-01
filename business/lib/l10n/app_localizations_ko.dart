@@ -4991,9 +4991,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tmWait_deleted_apps => '삭제된 앱';
 
   @override
-  String get tmOnWebsite => '웹사이트에서 열림';
-
-  @override
   String get tmLatest => '최신';
 
   @override
@@ -6762,7 +6759,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get manageStores => 'Google Play 및 App Store';
 
   @override
-  String get seeEmail => '이메일 보기';
+  String get seeEmail => '미리보기 열기';
+
+  @override
+  String get resetHint => '새 비밀번호를 설정할 수 있는 링크를 이메일로 보내 드립니다.';
+
+  @override
+  String get resetSend => '링크 보내기';
 
   @override
   String get chooseSeveral => '여러 개 선택';

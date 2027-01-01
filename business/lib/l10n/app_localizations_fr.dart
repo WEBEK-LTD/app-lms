@@ -5125,9 +5125,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tmWait_deleted_apps => 'Applis supprimées';
 
   @override
-  String get tmOnWebsite => 'S\'ouvre sur le site';
-
-  @override
   String get tmLatest => 'Récent';
 
   @override
@@ -6933,7 +6930,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get manageStores => 'Google Play et App Store';
 
   @override
-  String get seeEmail => 'Voir l\'e-mail';
+  String get seeEmail => 'Ouvrir l\'aperçu';
+
+  @override
+  String get resetHint =>
+      'Nous vous enverrons par e-mail un lien pour choisir un nouveau mot de passe.';
+
+  @override
+  String get resetSend => 'Envoyer le lien';
 
   @override
   String get chooseSeveral => 'En choisir plusieurs';

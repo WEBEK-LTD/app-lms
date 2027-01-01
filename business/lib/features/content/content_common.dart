@@ -8,6 +8,7 @@ import '../../core/api/content_models.dart';
 import '../../core/api/content_source.dart';
 import '../../core/providers.dart';
 import '../../core/routing/paths.dart';
+import '../../core/services/site_pages.dart';
 import '../../core/session.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/states.dart';
@@ -104,7 +105,7 @@ void openKind(BuildContext context, WidgetRef ref, String id) {
 void openAnyLink(BuildContext context, WidgetRef ref, String href) {
   final at = RegExp(r'^content:([^/]+)/(.+)$').firstMatch(href);
   if (at == null) {
-    unawaited(openLink(context, ref, href));
+    unawaited(openPage(context, ref, href));
   } else {
     unawaited(
       openContent(
@@ -113,6 +114,33 @@ void openAnyLink(BuildContext context, WidgetRef ref, String href) {
         ContentTo(at.group(1)!, as: ContentAs.item, item: at.group(2)),
       ),
     );
+  }
+}
+
+/// 326 A link of Yallapp's: a page of the dashboard or a guide opens as the
+/// app's own screen, on the app it is about; anything else in the browser.
+Future<void> openPage(BuildContext context, WidgetRef ref, String? url) async {
+  final website = ref.read(configProvider).websiteUrl;
+  final screen = screenOfPage(url, website);
+  final client = ContentScope.of(context) != null;
+  if (screen == null || (ref.read(staffMeProvider) != null && !client)) {
+    return openLink(context, ref, url);
+  }
+  if (client) {
+    // A client's app opened by the team has its content here, not its tabs.
+    if (!screen.startsWith('/content/')) return openLink(context, ref, url);
+    await context.push('${contentRoot(context, ref)}$screen');
+    return;
+  }
+  final app = appOfPage(url, website);
+  if (app != null &&
+      (ref.read(meProvider)?.apps ?? []).any((a) => a.id == app)) {
+    ref.read(selectedAppProvider.notifier).select(app);
+  }
+  if (tabRoots.contains(Uri.parse(screen).path)) {
+    context.go(screen);
+  } else {
+    await context.push(screen);
   }
 }
 

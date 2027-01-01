@@ -5063,9 +5063,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tmWait_deleted_apps => 'تطبيقات محذوفة';
 
   @override
-  String get tmOnWebsite => 'يفتح على الموقع';
-
-  @override
   String get tmLatest => 'آخر الأخبار';
 
   @override
@@ -6850,7 +6847,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get manageStores => 'Google Play وApp Store';
 
   @override
-  String get seeEmail => 'عرض الرسالة';
+  String get seeEmail => 'فتح المعاينة';
+
+  @override
+  String get resetHint => 'سنرسل إليك رابطًا بالبريد لاختيار كلمة مرور جديدة.';
+
+  @override
+  String get resetSend => 'إرسال الرابط';
 
   @override
   String get chooseSeveral => 'اختيار عدة عناصر';

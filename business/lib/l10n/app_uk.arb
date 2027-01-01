@@ -1492,7 +1492,6 @@
   "tmWait_payouts": "Виплати та перевірки",
   "tmWait_deletions": "Запити на видалення акаунтів",
   "tmWait_deleted_apps": "Видалені застосунки",
-  "tmOnWebsite": "Відкривається на сайті",
   "tmLatest": "Останнє",
   "tmNews_client": "Новий клієнт",
   "tmNews_payment": "Оплата",
@@ -2109,7 +2108,7 @@
   "realtyLeave": "Вийти",
   "realtyWillMake": "{count, plural, one{Буде створено {count} квартиру} few{Буде створено {count} квартири} many{Буде створено {count} квартир} other{Буде створено {count} квартири}}",
   "realtySendingPhotos": "{count, plural, one{Завантажується {count} фото…} few{Завантажуються {count} фото…} many{Завантажуються {count} фото…} other{Завантажуються {count} фото…}}",
-  "seeEmail": "Переглянути лист",
+  "seeEmail": "Відкрити попередній перегляд",
   "chooseSeveral": "Вибрати кілька",
   "chooseAll": "Вибрати всі",
   "chooseNone": "Зняти вибір",
@@ -2120,5 +2119,7 @@
   "fileTooLarge": "Файл завеликий: не більше {size} МБ.",
   "manageBuilds": "Запуск збірок і керування",
   "manageStores": "Google Play та App Store",
-  "manageOnWebsiteText": "Поновити, змінити тариф чи додати обсяг можна на yallapp.com.tr."
+  "manageOnWebsiteText": "Поновити, змінити тариф чи додати обсяг можна на yallapp.com.tr.",
+  "resetHint": "Ми надішлемо на пошту посилання, щоб вибрати новий пароль.",
+  "resetSend": "Надіслати посилання"
 }

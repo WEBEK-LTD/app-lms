@@ -6,7 +6,8 @@ import { countryOfNumber } from "@/lib/account/country";
 import { NEXT_COOKIE, safeNext } from "@/lib/apps/move-link";
 import { authenticate, registerClient } from "@/lib/auth/accounts";
 import { hashPassword } from "@/lib/auth/password";
-import { completePasswordReset, createPasswordReset } from "@/lib/auth/reset";
+import { askForReset, RESET_SENT } from "@/lib/auth/ask-reset";
+import { completePasswordReset } from "@/lib/auth/reset";
 import { endSession, homeFor, pendingTwoStep, requestIp, startSession } from "@/lib/auth/session";
 import { afterPassword } from "@/lib/auth/sign-in";
 import { checkSecondStep } from "@/lib/auth/two-step";
@@ -188,31 +189,8 @@ async function forgotPassword(formData: FormData): Promise<FormState> {
   const parsed = forgotSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { errors: fieldErrors(parsed.error), values };
 
-  const store = await getStore();
-  const now = new Date();
-  const sent: FormState = {
-    ok: true,
-    message: "If there's an account for this email, we've sent a link to reset the password. It expires in 1 hour.",
-  };
-  const [byIp, byEmail] = await Promise.all([
-    hitRateLimit(store, RATE_LIMITS.resetIp, await requestIp(), now),
-    hitRateLimit(store, RATE_LIMITS.resetEmail, parsed.data.email, now),
-  ]);
-  if (!byIp.allowed) return { message: TOO_MANY, values };
-  // Same answer whether or not the account exists, and when one email is asked too often.
-  if (!byEmail.allowed) return sent;
-
-  const request = await createPasswordReset(store, parsed.data.email, now, { adminEmails: superAdminEmails() });
-  if (request) {
-    // 56 In the language they chose for the dashboard, else the one of the page they asked on.
-    const lang = isLang(request.user.language) ? request.user.language : formLang(formData);
-    const link = `${appUrl()}${localePath(lang, `/reset-password?token=${encodeURIComponent(request.token)}`)}`;
-    // Answer the same way even if sending fails, so the page doesn't reveal which emails have accounts.
-    await sendTemplate(request.isNewAccount ? "password_set" : "password_reset", request.user.email, { name: request.user.name, link }, { lang }).catch((error: unknown) =>
-      console.error("[mail] reset email failed", error),
-    );
-  }
-  return sent;
+  const asked = await askForReset(await getStore(), { email: parsed.data.email, ip: await requestIp(), lang: formLang(formData), now: new Date() }, sendTemplate);
+  return asked ? { ok: true, message: RESET_SENT } : { message: TOO_MANY, values };
 }
 
 export async function resetPasswordAction(_: FormState, formData: FormData): Promise<FormState> {

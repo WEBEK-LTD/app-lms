@@ -64,6 +64,7 @@ async function handle(request: Request, { params }: RouteContext<"/api/owner/v1/
       paymentUrls: paymentApiUrls(),
       media: getMediaStorage(),
       mail: (key, to, values, app) => sendTemplate(key, to, values, { app }),
+      accountMail: sendTemplate,
       guestMail: async (app, to, mail) => sendAppMail(await getStore(), app, { to, ...mail }),
       teamMail: (to, values, lang, brand) => sendTemplate("team_invitation", to, values, { lang, brand }),
       staffMail: (to, values) => sendTemplate("account_manager_call", to, values),

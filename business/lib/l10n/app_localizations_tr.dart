@@ -5096,9 +5096,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tmWait_deleted_apps => 'Silinen uygulamalar';
 
   @override
-  String get tmOnWebsite => 'Web sitesinde açılır';
-
-  @override
   String get tmLatest => 'Son gelişmeler';
 
   @override
@@ -6890,7 +6887,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get manageStores => 'Google Play ve App Store';
 
   @override
-  String get seeEmail => 'E-postayı gör';
+  String get seeEmail => 'Önizlemeyi aç';
+
+  @override
+  String get resetHint =>
+      'Yeni bir parola seçmeniz için size e-postayla bir bağlantı göndereceğiz.';
+
+  @override
+  String get resetSend => 'Bağlantıyı gönder';
 
   @override
   String get chooseSeveral => 'Birkaçını seç';

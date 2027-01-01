@@ -5105,9 +5105,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tmWait_deleted_apps => 'Видалені застосунки';
 
   @override
-  String get tmOnWebsite => 'Відкривається на сайті';
-
-  @override
   String get tmLatest => 'Останнє';
 
   @override
@@ -6901,7 +6898,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get manageStores => 'Google Play та App Store';
 
   @override
-  String get seeEmail => 'Переглянути лист';
+  String get seeEmail => 'Відкрити попередній перегляд';
+
+  @override
+  String get resetHint =>
+      'Ми надішлемо на пошту посилання, щоб вибрати новий пароль.';
+
+  @override
+  String get resetSend => 'Надіслати посилання';
 
   @override
   String get chooseSeveral => 'Вибрати кілька';

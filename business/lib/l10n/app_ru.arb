@@ -1492,7 +1492,6 @@
   "tmWait_payouts": "Выплаты и чеки",
   "tmWait_deletions": "Запросы на удаление аккаунта",
   "tmWait_deleted_apps": "Удалённые приложения",
-  "tmOnWebsite": "Откроется на сайте",
   "tmLatest": "Последнее",
   "tmNews_client": "Новый клиент",
   "tmNews_payment": "Оплата",
@@ -2109,7 +2108,7 @@
   "realtyLeave": "Выйти",
   "realtyWillMake": "{count, plural, one{Будет создана {count} квартира} few{Будет создано {count} квартиры} many{Будет создано {count} квартир} other{Будет создано {count} квартиры}}",
   "realtySendingPhotos": "{count, plural, one{Загружается {count} фото…} few{Загружаются {count} фото…} many{Загружаются {count} фото…} other{Загружаются {count} фото…}}",
-  "seeEmail": "Посмотреть письмо",
+  "seeEmail": "Открыть предпросмотр",
   "chooseSeveral": "Выбрать несколько",
   "chooseAll": "Выбрать все",
   "chooseNone": "Снять выбор",
@@ -2120,5 +2119,7 @@
   "fileTooLarge": "Файл слишком большой: не больше {size} МБ.",
   "manageBuilds": "Запуск сборок и управление",
   "manageStores": "Google Play и App Store",
-  "manageOnWebsiteText": "Продление, смена тарифа и покупка места — на yallapp.com.tr."
+  "manageOnWebsiteText": "Продление, смена тарифа и покупка места — на yallapp.com.tr.",
+  "resetHint": "Мы отправим на почту ссылку, чтобы выбрать новый пароль.",
+  "resetSend": "Отправить ссылку"
 }

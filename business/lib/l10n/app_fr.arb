@@ -1492,7 +1492,6 @@
   "tmWait_payouts": "Versements et chèques",
   "tmWait_deletions": "Demandes de suppression de compte",
   "tmWait_deleted_apps": "Applis supprimées",
-  "tmOnWebsite": "S'ouvre sur le site",
   "tmLatest": "Récent",
   "tmNews_client": "Nouveau client",
   "tmNews_payment": "Paiement",
@@ -2109,7 +2108,7 @@
   "realtyLeave": "Quitter",
   "realtyWillMake": "{count, plural, one{{count} lot sera créé} other{{count} lots seront créés}}",
   "realtySendingPhotos": "{count, plural, one{Envoi de {count} photo…} other{Envoi de {count} photos…}}",
-  "seeEmail": "Voir l'e-mail",
+  "seeEmail": "Ouvrir l'aperçu",
   "chooseSeveral": "En choisir plusieurs",
   "chooseAll": "Tout choisir",
   "chooseNone": "Ne rien choisir",
@@ -2120,5 +2119,7 @@
   "fileTooLarge": "Le fichier est trop lourd : {size} Mo au maximum.",
   "manageBuilds": "Lancer et gérer les versions",
   "manageStores": "Google Play et App Store",
-  "manageOnWebsiteText": "Le renouvellement, le changement de formule et l'ajout de stockage se font sur yallapp.com.tr."
+  "manageOnWebsiteText": "Le renouvellement, le changement de formule et l'ajout de stockage se font sur yallapp.com.tr.",
+  "resetHint": "Nous vous enverrons par e-mail un lien pour choisir un nouveau mot de passe.",
+  "resetSend": "Envoyer le lien"
 }

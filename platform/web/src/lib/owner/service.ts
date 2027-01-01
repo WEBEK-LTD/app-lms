@@ -1,3 +1,4 @@
+import { translateKnown } from "@/i18n";
 import { knownTranslator } from "@/i18n/dashboard";
 import { inMoneyLang } from "./money-lang";
 import { localePath } from "@/i18n/paths";
@@ -6,7 +7,7 @@ import * as account from "./account";
 import { authenticateRequest, refresh, signIn } from "./auth";
 import * as catalog from "./catalog";
 import * as chat from "./chat";
-import { errorBody, match, notAllowed, notFound, OwnerError, route, type OwnerDeps, type OwnerRequest, type OwnerResult, type Route } from "./http";
+import { bodyObject, errorBody, invalid, match, notAllowed, notFound, OwnerError, rateLimited, route, type OwnerDeps, type OwnerRequest, type OwnerResult, type Route } from "./http";
 import * as insights from "./insights";
 import { acceptedLang, ownerLang } from "./lang";
 import * as library from "./library";
@@ -27,7 +28,11 @@ import * as prime from "./prime";
 import * as primePlus from "./prime-plus";
 import * as school from "./school";
 import * as vip from "./vip";
+import { askForReset, RESET_SENT } from "../auth/ask-reset";
+import { fieldErrors } from "../forms";
+import { RATE_LIMITS } from "../rate-limit";
 import { teamCan } from "../team/permissions";
+import { forgotSchema } from "../validation";
 import { getPlans } from "../settings/platform";
 import * as pause from "./pause";
 import { handleStaff } from "../staff/api/service";
@@ -298,6 +303,15 @@ async function open(deps: OwnerDeps, req: OwnerRequest): Promise<OwnerResult | n
   if (path === "auth/refresh" && req.method === "POST") return refresh(deps, req);
   if (path === "auth/password-reset" && req.method === "GET") {
     return { status: 200, body: { url: `${deps.baseUrl}${localePath(ownerLang(null, acceptedLang(req.acceptLanguage)), "/forgot-password")}` } };
+  }
+  // 326 Asked for in the app: the website's own email, and the same answer whoever asks.
+  if (path === "auth/password-reset" && req.method === "POST") {
+    const lang = ownerLang(null, acceptedLang(req.acceptLanguage));
+    const asked = forgotSchema.safeParse(bodyObject(req.body));
+    if (!asked.success) throw invalid(Object.fromEntries(Object.entries(fieldErrors(asked.error)).map(([name, text]) => [name, translateKnown(lang, "formErrors", text)])));
+    const sent = await askForReset(deps.store, { email: asked.data.email, ip: deps.ip, lang, now: deps.now }, deps.accountMail ?? (async () => undefined));
+    if (!sent) throw rateLimited(RATE_LIMITS.resetIp.windowSeconds);
+    return { status: 200, body: { message: translateKnown(lang, "formErrors", RESET_SENT) } };
   }
   if (path === "auth/sign-in" || path === "auth/refresh" || path === "auth/password-reset") throw new OwnerError(405, "method_not_allowed", "The request isn't valid.");
   // 214 The home-screen widget, with its own token.

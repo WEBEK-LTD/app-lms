@@ -39,7 +39,6 @@ S = [
 ("tmWait_payouts", "Payouts and checks", "تحويلات ومراجعات", "Ödemeler ve kontroller"),
 ("tmWait_deletions", "Account deletion requests", "طلبات حذف حسابات", "Hesap silme talepleri"),
 ("tmWait_deleted_apps", "Deleted apps", "تطبيقات محذوفة", "Silinen uygulamalar"),
-("tmOnWebsite", "Opens on the website", "يفتح على الموقع", "Web sitesinde açılır"),
 ("tmLatest", "Latest", "آخر الأخبار", "Son gelişmeler"),
 ("tmNews_client", "New client", "عميل جديد", "Yeni müşteri"),
 ("tmNews_payment", "Payment", "دفعة", "Ödeme"),

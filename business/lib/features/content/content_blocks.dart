@@ -553,7 +553,7 @@ class _FactLineState extends ConsumerState<FactLine> {
         (
           AppIcons.web,
           l10n.openLinkAction,
-          () => openLink(context, ref, value),
+          () => openPage(context, ref, value),
         ),
       ],
       FactKind.map => [

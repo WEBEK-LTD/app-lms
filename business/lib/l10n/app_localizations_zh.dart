@@ -4965,9 +4965,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tmWait_deleted_apps => '已删除的应用';
 
   @override
-  String get tmOnWebsite => '在网站上打开';
-
-  @override
   String get tmLatest => '最新动态';
 
   @override
@@ -6729,7 +6726,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get manageStores => 'Google Play 和 App Store';
 
   @override
-  String get seeEmail => '查看邮件';
+  String get seeEmail => '打开预览';
+
+  @override
+  String get resetHint => '我们会通过邮件发送链接，供您设置新密码。';
+
+  @override
+  String get resetSend => '发送链接';
 
   @override
   String get chooseSeveral => '选择多项';

@@ -5079,9 +5079,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tmWait_deleted_apps => 'डिलीट किए ऐप';
 
   @override
-  String get tmOnWebsite => 'वेबसाइट पर खुलता है';
-
-  @override
   String get tmLatest => 'सबसे नया';
 
   @override
@@ -6876,7 +6873,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get manageStores => 'Google Play और App Store';
 
   @override
-  String get seeEmail => 'ईमेल देखें';
+  String get seeEmail => 'पूर्वावलोकन खोलें';
+
+  @override
+  String get resetHint => 'हम आपको नया पासवर्ड चुनने का लिंक ईमेल करेंगे।';
+
+  @override
+  String get resetSend => 'लिंक भेजें';
 
   @override
   String get chooseSeveral => 'कई चुनें';

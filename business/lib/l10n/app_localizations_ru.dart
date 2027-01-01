@@ -5093,9 +5093,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tmWait_deleted_apps => 'Удалённые приложения';
 
   @override
-  String get tmOnWebsite => 'Откроется на сайте';
-
-  @override
   String get tmLatest => 'Последнее';
 
   @override
@@ -6890,7 +6887,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get manageStores => 'Google Play и App Store';
 
   @override
-  String get seeEmail => 'Посмотреть письмо';
+  String get seeEmail => 'Открыть предпросмотр';
+
+  @override
+  String get resetHint =>
+      'Мы отправим на почту ссылку, чтобы выбрать новый пароль.';
+
+  @override
+  String get resetSend => 'Отправить ссылку';
 
   @override
   String get chooseSeveral => 'Выбрать несколько';

@@ -5089,9 +5089,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tmWait_deleted_apps => 'Deleted apps';
 
   @override
-  String get tmOnWebsite => 'Opens on the website';
-
-  @override
   String get tmLatest => 'Latest';
 
   @override
@@ -6886,7 +6883,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manageStores => 'Google Play and App Store';
 
   @override
-  String get seeEmail => 'See the email';
+  String get seeEmail => 'Open the preview';
+
+  @override
+  String get resetHint => 'We\'ll email you a link to choose a new password.';
+
+  @override
+  String get resetSend => 'Send the link';
 
   @override
   String get chooseSeveral => 'Choose several';

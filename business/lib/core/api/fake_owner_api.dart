@@ -1145,6 +1145,13 @@ class FakeOwnerApi
     return 'https://yallapp.com.tr/forgot-password';
   }
 
+  @override
+  Future<String> askPasswordReset(String email) async {
+    await _call('askPasswordReset:$email', needsActive: false);
+    return "If there's an account for this email, we've sent a link to reset "
+        'the password. It expires in 1 hour.';
+  }
+
   // Account
 
   @override

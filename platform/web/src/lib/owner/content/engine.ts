@@ -145,7 +145,12 @@ const sectionJson = (s: Section, toJson: Finds, link: (path: string) => string, 
 
 const says = (s: ReturnType<typeof sectionJson>) => Boolean(s.text || s.facts.length || s.lines.length || s.tiles || s.chart || s.table || s.rich || s.html || s.image_urls || s.actions);
 
-const actionJson = (toJson: Finds) => (a: Action) => ({ id: a.id, label: a.label, tone: a.tone ?? "plain", confirm: a.confirm ?? null, fields: (a.fields ?? []).map(fieldJson(toJson)), values: a.values ?? {}, ...some({ rows: a.rows, pictures: a.pictures, with_form: a.withForm || null }) });
+/** What a form starts with, whatever a collection put there: a secret is typed, never shown again. */
+const startsWith = (fields: readonly Field[], values: Record<string, string>) => {
+  const secret = fields.filter((f) => f.type === "secret" && values[f.name]);
+  return secret.length ? { ...values, ...Object.fromEntries(secret.map((f) => [f.name, ""])) } : values;
+};
+const actionJson = (toJson: Finds) => (a: Action) => ({ id: a.id, label: a.label, tone: a.tone ?? "plain", confirm: a.confirm ?? null, fields: (a.fields ?? []).map(fieldJson(toJson)), values: startsWith(a.fields ?? [], a.values ?? {}), ...some({ rows: a.rows, pictures: a.pictures, with_form: a.withForm || null }) });
 
 const pickJson = (p: Pick) => ({ name: p.name, label: p.label, type: p.type ?? "select", options: p.options ?? [], value: p.value });
 
@@ -284,7 +289,7 @@ export async function getForm<C extends Base, P, W>(h: Host<C, P, W>, params: Re
       can_save: mayChange(o),
       ...some({ picks: x.single ? o.picks.map(pickJson) : [], head, tools: x.single || x.tools ? (await toolsOf(o)).filter((a) => x.single || a.withForm).map(actionJson(finds(h))) : [] }),
       fields: form.fields.filter((f) => !h.old || !MODERN_FIELDS.has(f.type)).map(fieldJson(finds(h))),
-      values: form.values,
+      values: startsWith(form.fields, form.values),
       rows: form.rows ?? {},
       pictures: form.pictures ?? {},
     },
@@ -450,7 +455,8 @@ export async function moveItem<C extends Base, P, W>(h: Host<C, P, W>, params: R
 /** 326 A file of an entry, or of the whole (`item` left out): an export, a paper. */
 export async function getFile<C extends Base, P, W>(h: Host<C, P, W>, params: Record<string, string>): Promise<OwnerResult> {
   const { c, x } = await open(h, params.collection, params.item);
-  const file = await x.files?.[params.file!]?.(c, params.item ?? "");
+  const read = x.files && Object.hasOwn(x.files, params.file!) ? x.files[params.file!] : null;
+  const file = await read?.(c, params.item ?? "");
   if (!file) throw notFound();
   return { status: 200, file };
 }

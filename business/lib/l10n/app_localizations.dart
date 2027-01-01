@@ -9078,12 +9078,6 @@ abstract class AppLocalizations {
   /// **'Deleted apps'**
   String get tmWait_deleted_apps;
 
-  /// No description provided for @tmOnWebsite.
-  ///
-  /// In en, this message translates to:
-  /// **'Opens on the website'**
-  String get tmOnWebsite;
-
   /// No description provided for @tmLatest.
   ///
   /// In en, this message translates to:
@@ -12393,8 +12387,20 @@ abstract class AppLocalizations {
   /// No description provided for @seeEmail.
   ///
   /// In en, this message translates to:
-  /// **'See the email'**
+  /// **'Open the preview'**
   String get seeEmail;
+
+  /// No description provided for @resetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll email you a link to choose a new password.'**
+  String get resetHint;
+
+  /// No description provided for @resetSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the link'**
+  String get resetSend;
 
   /// No description provided for @chooseSeveral.
   ///

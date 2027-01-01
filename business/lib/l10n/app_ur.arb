@@ -1492,7 +1492,6 @@
   "tmWait_payouts": "ادائیگیاں اور چیک",
   "tmWait_deletions": "اکاؤنٹ حذف کرنے کی درخواستیں",
   "tmWait_deleted_apps": "حذف شدہ ایپس",
-  "tmOnWebsite": "ویب سائٹ پر کھلتا ہے",
   "tmLatest": "تازہ ترین",
   "tmNews_client": "نیا کلائنٹ",
   "tmNews_payment": "ادائیگی",
@@ -2109,7 +2108,7 @@
   "realtyLeave": "جائیں",
   "realtyWillMake": "{count, plural, one{{count} یونٹ بنے گا} other{{count} یونٹ بنیں گے}}",
   "realtySendingPhotos": "{count, plural, one{{count} تصویر اپ لوڈ ہو رہی ہے…} other{{count} تصاویر اپ لوڈ ہو رہی ہیں…}}",
-  "seeEmail": "ای میل دیکھیں",
+  "seeEmail": "پیش نظارہ کھولیں",
   "chooseSeveral": "کئی منتخب کریں",
   "chooseAll": "سب منتخب کریں",
   "chooseNone": "انتخاب ہٹائیں",
@@ -2120,5 +2119,7 @@
   "fileTooLarge": "فائل بہت بڑی ہے: زیادہ سے زیادہ {size} MB۔",
   "manageBuilds": "بلڈ شروع کریں اور سنبھالیں",
   "manageStores": "Google Play اور App Store",
-  "manageOnWebsiteText": "تجدید، پلان بدلنا اور اسٹوریج بڑھانا yallapp.com.tr پر ہوتا ہے۔"
+  "manageOnWebsiteText": "تجدید، پلان بدلنا اور اسٹوریج بڑھانا yallapp.com.tr پر ہوتا ہے۔",
+  "resetHint": "ہم آپ کو نیا پاس ورڈ منتخب کرنے کا لنک ای میل کریں گے۔",
+  "resetSend": "لنک بھیجیں"
 }
