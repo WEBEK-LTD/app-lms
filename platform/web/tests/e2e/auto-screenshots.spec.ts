@@ -92,7 +92,7 @@ test.beforeAll(async ({ browser }) => {
   await page.goto((await page.locator('[data-classic] a[href^="/dashboard/app-type"]').getAttribute("href"))!); // the app editor's empty start, under "Other app types"
   await page.getByText("Store", { exact: true }).click();
   await page.getByRole("button", { name: "Continue" }).click();
-  await expect(page.getByRole("heading", { name: "Website" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Website", exact: true })).toBeVisible();
   // Its products kept in Yallapp: the preview shows them.
   await page.getByText("I don't have a website").click();
   await page.getByRole("button", { name: "Save & continue" }).click();
