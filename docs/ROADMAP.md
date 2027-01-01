@@ -6752,3 +6752,14 @@ files unchanged and only our licence added, at $249 a year.
 | [x] | 329.1 `leng`, an eighth template: its code, its updates, its download and its card in three languages | `phase321-plugins-themes.test.ts` |
 | [x] | 329.2 Its zip, in the private repository: its own build, plus the licence's folder and the line that loads it; every other file is the same | the two builds compared file by file; set up on an empty WordPress: a wrong code, a good one, the editor closed without it and open with it |
 | [x] | 329.3 Published (1 January, 16:10 UTC): for sale at $249 a year on the live site, its card's picture and its updates' address answer. A real code hasn't been tried there yet | the live site's offer and updates |
+
+## Phase 330: "Open plugins & themes" opens that page from Studio
+
+The owner, 1 January, by a screen recording: on a Studio project's plan page
+the button led to the project's overview. The browser reads links ahead, and
+those requests went past the proxy, so the dashboard's layout didn't know which
+page was asked for and redirected to the project; the click followed that.
+
+| Done | Item | Checked by |
+|---|---|---|
+| [x] | 330.1 The proxy runs for the signed-in pages when they are read ahead too, so every one is told its own address (the same held for the other account pages opened from Studio) | `phase330-prefetch-path.test.ts`; `studio-plugins-link.spec.ts`, which fails on the build before it and passes on this one |
