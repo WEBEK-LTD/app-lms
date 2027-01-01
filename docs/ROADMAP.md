@@ -6253,8 +6253,10 @@ TestFlight; publishing stays a click in the consoles.
 | [x] | 303.1 The versions, What's new in English, Arabic and Turkish, the courier's review notes (its pay), and the emails in Yallapp Business's privacy manifest and the stores' data forms | `test_business_store.py` |
 | [x] | 303.2 The release leaves the App Store's listing alone while a version is with App Review, and with `testflight_only`; every version's state is said first | `test_app_store_kept.py` |
 | [x] | 303.3 The store pictures of both apps: no clock, signal, Wi-Fi, battery or camera drawn over the screens; the courier's vehicle in the picture's own language | `courier_store_screenshots_test.dart`, `store_screenshots_test.dart` |
-| [ ] | 303.4 The runs: TestFlight, then Google Play's internal testing (from `main` only) | the runs |
+| [x] | 303.4 The runs, on 28 December: Yallapp Business 1.0.8 on TestFlight (build 201) and Google Play's internal testing (211), Yallapp Courier 1.0.1 on TestFlight (91) and internal testing (111). Google Play takes them from `main` only | the runs |
 | [ ] | 303.5 Both on a real Android phone and an iPhone: signing in, a push, the team's mailboxes, a courier's job from end to end | the owner |
+| [x] | 303.6 Yallapp Courier's iPhone run can keep App Review's contact, sign-in and notes as they are at Apple (`keep_review_details`), and doesn't hold Google Play's run while it waits for a Mac | `test_app_store_kept.py` |
+| [x] | 303.7 Yallapp Courier's App Store page alone, for a build already on TestFlight (`listing_build`): nothing is built, so it doesn't wait for one of GitHub's Macs, which had none free for an hour on 28 December | `test_app_store_kept.py` |
 | [x] | 303.8 Yallapp Courier is on Google Play (1.0.1, its public page seen on 28 December 2026): the website, the guides, the community's starter posts, the dashboard and the ready email say so; the App Store stays "coming" | `website-seo.test.ts`, `llms.test.ts` |
 
 ## Phase 304: French
