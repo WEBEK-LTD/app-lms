@@ -54,6 +54,12 @@ const nextConfig: NextConfig = {
     // Turbopack's build cache stores a snapshot of the environment, secrets included.
     // Builds are fast enough without it, and no secret is ever written to disk.
     turbopackFileSystemCacheForBuild: false,
+    // 326.6 The build fits Netlify's machine. Turbopack takes about 20 seconds to give its memory
+    // back, and the pages are made meanwhile, with one worker per core: 8 GB at the highest here,
+    // and the build was killed there when held to 7.4 GB. One worker, and no source maps (nothing
+    // reads them: the server never turns them on, browsers never got them): 5.1 GB.
+    cpus: 1,
+    turbopackSourceMaps: false,
     serverActions: {
       // yallapp.com.tr is served through a reverse proxy on host.webek.org, so the
       // browser's origin differs from the host Netlify sees (deploy/apache-proxy.conf).
