@@ -24,7 +24,7 @@ export const RELEASE_LAYOUT: Record<ReleaseProduct, { folder: string; main: stri
   yalla_editor: { folder: "yalla-editor", main: "yalla-editor/yalla-editor.php" },
   // 321 Yalla Store, a whole shop for any theme.
   yalla_store: { folder: "yalla-store", main: "yalla-store/yalla-store.php" },
-  // 321 The templates, each in the folder of its name; 327 a website says its version in VERSION.txt.
+  // 321 The templates, each in the folder of its name; 328 a website says its version in VERSION.txt.
   ...perTemplate((t) => ({ folder: t.slug, main: `${t.slug}/${isWebsite(t.product) ? "VERSION.txt" : "style.css"}` })),
 };
 

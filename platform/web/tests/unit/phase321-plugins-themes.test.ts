@@ -147,7 +147,7 @@ describe("321.5 Yalla Seasons", () => {
     const own = await has(product);
     await own.store.createRelease(row);
     expect(await yallaLicense(own.store, site(own.plain, product), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 200, body: { status: "active", products: [product] } });
-    // 327 A website isn't WordPress: our plugins don't come with it.
+    // 328 A website isn't WordPress: our plugins don't come with it.
     expect(await yallaLicense(own.store, site(own.plain, "yalla_seasons"), NOW, "activate", NO_FLOOR)).toMatchObject(isWebsite(product) ? { status: 403 } : { status: 200, body: { status: "active" } });
     const query = new URLSearchParams({ license_key: own.plain, site_url: "https://academy.test/", version: "1.0.0" });
     const link = (r: { id: string }) => `https://dl.test/${r.id}`;
@@ -172,7 +172,7 @@ describe("321.5 Yalla Seasons", () => {
     expect(checkReleaseZip(css("yalla-photo"), "yalla_home")).toMatchObject({ ok: false });
   });
 
-  it("327 reads a website's version from its VERSION.txt, and sells it apart from the theme of the same design", async () => {
+  it("328 reads a website's version from its VERSION.txt, and sells it apart from the theme of the same design", async () => {
     const txt = (version: string) => Buffer.from(zip({ "yalla-menswear-next/VERSION.txt": `Yalla Menswear Next\nVersion: ${version}\nNode: 22.18\n`, "yalla-menswear-next/package.json": "{}" }));
     expect(checkReleaseZip(txt("1.0.0"), "yalla_mens_next")).toMatchObject({ ok: true, version: "1.0.0" });
     expect(checkReleaseZip(Buffer.from(zip({ "yalla-menswear-next/style.css": "/*\nVersion: 1.0.0\n*/" })), "yalla_mens_next")).toMatchObject({ ok: false });

@@ -14,14 +14,14 @@ export const YALLA_TEMPLATES = [
   { product: "yalla_flora", slug: "yalla-flora", name: "Yalla Flora", usdCents: 7900 },
   // Yalla Store and Yalla Editor are inside it, so it isn't cheaper than the store.
   { product: "yalla_menswear", slug: "yalla-menswear", name: "Yalla Menswear", usdCents: 19900 },
-  // 327 Yalla Menswear as a website of its own (`website`): Next.js and Supabase, no WordPress.
+  // 328 Yalla Menswear as a website of its own (`website`): Next.js and Supabase, no WordPress.
   { product: "yalla_mens_next", slug: "yalla-menswear-next", name: "Yalla Menswear Next", usdCents: 24900, website: true },
 ] as const;
 
 export type YallaTemplate = (typeof YALLA_TEMPLATES)[number]["product"];
 export const TEMPLATE_PRODUCTS: readonly YallaTemplate[] = YALLA_TEMPLATES.map((t) => t.product);
 
-/** 327 A template that is a whole website, not a WordPress theme: its zip, its steps and what it runs on are its own. */
+/** 328 A template that is a whole website, not a WordPress theme: its zip, its steps and what it runs on are its own. */
 export function isWebsite(product: unknown): boolean {
   return YALLA_TEMPLATES.some((t) => t.product === product && "website" in t);
 }

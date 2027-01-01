@@ -117,7 +117,7 @@ test("a Business client finds every product, downloads what is theirs and is off
     await expect(card.getByRole("link", { name: "Download" })).toHaveCount(0);
   }
 
-  // 327 A website isn't installed in WordPress: its steps are its own.
+  // 328 A website isn't installed in WordPress: its steps are its own.
   const website = own.locator('[data-product="yalla_mens_next"]');
   await expect(website).toContainText("without WordPress");
   await expect(website.getByRole("link", { name: "Buy" })).toBeVisible();
