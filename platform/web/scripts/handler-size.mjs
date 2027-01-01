@@ -42,12 +42,12 @@ function* walk(dir) {
 
 const dotNext = path.join(standalone, ".next");
 // What trim-server.mjs removes on Netlify, left out here too (in CI, NETLIFY isn't set).
-const trimmed = NETLIFY_UNUSED.map((name) => path.join(standalone, "node_modules", name) + path.sep);
+const trimmed = NETLIFY_UNUSED.map((name) => path.join(standalone, "node_modules", name));
 const files = [];
 for (const entry of readdirSync(standalone, { withFileTypes: true })) {
   const full = path.join(standalone, entry.name);
   if (entry.name === ".next") continue;
-  if (entry.isDirectory()) files.push(...[...walk(full)].filter((file) => !trimmed.some((dir) => file.startsWith(dir))));
+  if (entry.isDirectory()) files.push(...[...walk(full)].filter((file) => !trimmed.some((one) => file === one || file.startsWith(one + path.sep))));
   else files.push(full);
 }
 for (const file of walk(dotNext)) {

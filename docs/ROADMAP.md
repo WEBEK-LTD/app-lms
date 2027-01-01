@@ -6699,6 +6699,7 @@ $20.
 | [ ] | 326.3 The ten published on the live site, and their updates answered there | on the live site |
 | [x] | 326.4 The six templates' cards are screens of the sold copies with their own free pictures and drawings: they showed grey circles | looked at |
 | [x] | 326.5 Yalla Menswear goes out with them (the owner, 1 January: "معاهم وخلي الجلسة yallapp الاساسية تحط السعر"): $199 a year, as Yalla Store ($149) and Yalla Editor ($59) come with it | `phase321-plugins-themes.test.ts` |
+| [x] | 326.6 The site's build fits the memory of Netlify's machine. The deploy of 326 stopped 54 seconds into `next build`, and the site stayed on the version before. Turbopack takes about 20 seconds to give its memory back, and Next.js makes the pages meanwhile with one worker per core: 8 GB at the highest here, and killed at that same point when held to 7.4 GB. One worker makes the pages now (`experimental.cpus`), and the build writes no source maps, which nothing read (`turbopackSourceMaps`): 5 to 6 GB. Netlify's own log wasn't read, so the cause there is inferred; the three deploys of 30 December that stopped after as long (317.17) may have had the same one | `phase326-build-memory.test.ts`, builds held to 7.4 and 6.4 GB; the next deploy |
 
 ## Phase 327: Yallapp Business without a web view
 
@@ -6718,7 +6719,8 @@ short", and "the Pharaonic theme lags badly".
 | [x] | 327.6 The Pharaonic look drawn once and kept, not again at each step of a scroll | `phase326_smooth_test.dart` |
 | [x] | 327.7 Every page the server's tests answer, drawn on a small phone in Arabic and English, light and dark | `phase326_every_page_test.dart` |
 | [x] | 327.8 The same on the production build: the whole admin, and a demo app of every kind opened by the team, page by page | `phase326-business-content.spec.ts` |
-| [ ] | 327.9 On real phones: an iPhone and an Android, both looks, and version 1.0.11 in the stores | the owner |
+| [x] | 327.9 The server function stays under its 230 MB: with the phone's pages it was 235.7 (main 228.3), and leaving out files it never loads (the sizes of every Google font, PDFKit's copies for a browser) makes it 227.8. The trimmed server was started on its own: pages, a share image, a PDF and the Owner API answer | `scripts/handler-size.mjs`, `scripts/netlify-unused.mjs` |
+| [ ] | 327.10 On real phones: an iPhone and an Android, both looks, and version 1.0.11 in the stores | the owner |
 
 Not on the phone, and why: buying a plan, an add-on, storage or a template (the stores' rules; what the account has is
 shown); Studio's free canvas (its elements are edited as a list, with move, wrap, copy and every setting). The server
