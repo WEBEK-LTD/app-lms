@@ -285,11 +285,28 @@ describes (`GET /apps/{id}/content…`): the lists, an entry with its photos and
 page on the web, its form and its buttons, so a new kind of entry needs no new
 version; `content_icons.dart` holds the icons it may name
 (`python3 tool/content_icons.py`). The orders' own screens end with
-`MoreDetails`, the rest of the order from the same engine. `lib/features/web/`
-opens the dashboard's and the admin's pages in the app, signed in.
+`MoreDetails`, the rest of the order from the same engine.
 `lib/features/contract/` reads and signs the contract with Yallapp; past its
 week the router opens nothing else. `lib/core/widgets/adaptive.dart`: a side
 bar from 720 and two panes from 840 wide.
+
+Roadmap 326: every setting and every page is the app's own screens, none of
+the website's in a web view (strings in `tool/strings_p326.py`). The same
+engine draws the rest of an owner's settings (More › All settings), the whole
+admin for the team (`/yallapp/admin`, `GET /staff/content…`) and a client's
+app opened by the team (`/yallapp/as/:app`); a `ContentSource` is where a
+screen reads and writes, `ContentScope` says on whose app. `content_blocks.dart`
+draws a section: figures, a chart, a table, notes, text, its own buttons;
+`FileDesk` takes the phone's files and opens what the server gives. What still
+opens the phone's browser: a company's own sign-in (Google, Salla, Zid), its
+store pages, and a build's file. The design of an email and a preview of the
+app are drawings, so they stay in a view of their own.
+`test/widget/phase326_every_page_test.dart` draws every page the site's tests
+wrote (`YB_DUMP_DIR` there, `YB_PAGES_DIR` and `YB_SHOTS_DIR` here).
+
+The Pharaonic look: what stands still (the ground, the ornaments) is drawn once
+and kept as a picture (`lib/core/theme/once.dart`); nothing behind a scrolling
+page is painted again.
 
 ### Watches
 
