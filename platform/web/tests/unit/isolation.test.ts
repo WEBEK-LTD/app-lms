@@ -37,6 +37,8 @@ import { teamInviteSchema } from "@/lib/validation";
 import { uniSettingsOf } from "@/lib/university/settings";
 import { KEY, NOW, days } from "./helpers";
 import { flightInput, hotelInput, roomInput } from "./travel-fixtures";
+// The collections are read when first asked for: here before the tests, not on the first one's time.
+import "@/lib/owner/content/service";
 
 /**
  * 79.3 Isolation between clients, route by route: every Owner API path that

@@ -9,6 +9,8 @@ import type { OwnerDevice } from "@/lib/data/types";
 import type { OwnerDeps } from "@/lib/owner/http";
 import { handleOwner } from "@/lib/owner/service";
 import { KEY } from "./helpers";
+// The collections are read when first asked for: here before the tests, not on the first one's time.
+import "@/lib/owner/content/service";
 
 /**
  * 58 Yallapp Business on MySQL or MariaDB (`owner_devices`, migration 0043):

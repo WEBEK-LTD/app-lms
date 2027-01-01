@@ -38,6 +38,8 @@ import { MemoryStaffStore } from "@/lib/staff/store/memory";
 import { dumpPage } from "./content-dump";
 import { KEY } from "./helpers";
 import { expectOwnerContract } from "./owner-contract";
+// The collections are read when first asked for: here before the tests, not on the first one's time.
+import "@/lib/staff/content/service";
 
 const SECRET = "test-signing-secret-0123456789abcdef0123456789";
 type Lang = "en" | "ar" | "tr" | "de";

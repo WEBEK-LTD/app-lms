@@ -13,6 +13,8 @@ import { salesOf, salesWithin, type SaleKind } from "@/lib/owner/prime";
 import { handleOwner } from "@/lib/owner/service";
 import type { Plan } from "@/lib/plans";
 import { KEY, NOW, days } from "./helpers";
+// The collections are read when first asked for: here before the tests, not on the first one's time.
+import "@/lib/owner/content/service";
 
 /**
  * 274.7 Yallapp Business opens fast: a function has one connection to the

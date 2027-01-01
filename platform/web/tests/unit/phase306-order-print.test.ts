@@ -12,6 +12,8 @@ import { DEFAULT_CATALOG_SETTINGS, type App, type CatalogOrder, type CatalogProd
 import { sitePictures, type PictureService } from "@/lib/owner/print-pictures";
 import { handleOwner } from "@/lib/owner/service";
 import { KEY, NOW, days } from "./helpers";
+// The collections are read when first asked for: here before the tests, not on the first one's time.
+import "@/lib/owner/content/service";
 
 /**
  * 306 An order on paper (the owner, 28 December: "the order's full
