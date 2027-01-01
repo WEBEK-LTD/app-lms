@@ -254,7 +254,7 @@ paths:
                 site_url: { type: string, format: uri }
                 product:
                   type: string
-                  enum: [yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store, yalla_agency, yalla_photo, yalla_home, yalla_boards, yalla_fashion, yalla_flora, yalla_menswear]
+                  enum: [yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store, yalla_agency, yalla_photo, yalla_home, yalla_boards, yalla_fashion, yalla_flora, yalla_menswear, leng]
                   description: |
                     Roadmap 238. With a `YLMS-` code: an account's own code
                     used on this site lets it go, for every product
@@ -588,7 +588,7 @@ paths:
           in: path
           required: true
           description: The template's folder in WordPress.
-          schema: { type: string, enum: [yalla-agency, yalla-photo, yalla-home, yalla-boards, yalla-fashion, yalla-flora, yalla-menswear] }
+          schema: { type: string, enum: [yalla-agency, yalla-photo, yalla-home, yalla-boards, yalla-fashion, yalla-flora, yalla-menswear, leng] }
         - name: license_key
           in: query
           required: true
@@ -1832,7 +1832,7 @@ components:
         license_key: { type: string, description: 'The license key; with `product: yalla_lms`, the app''s Yalla LMS code (YLMS-…).', example: YALL-7K2D-9QWE-4MNB }
         product:
           type: string
-          enum: [yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store, yalla_agency, yalla_photo, yalla_home, yalla_boards, yalla_fashion, yalla_flora, yalla_menswear]
+          enum: [yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store, yalla_agency, yalla_photo, yalla_home, yalla_boards, yalla_fashion, yalla_flora, yalla_menswear, leng]
           description: |
             Roadmap 237. Set by the Yalla LMS plugin (`yalla_lms`), 238 the
             Yalla theme (`yalla_theme`), 251 Yalla Exams (`yalla_exams`) and 321 Yalla Seasons (`yalla_seasons`) and Yalla Editor (`yalla_editor`) and Yalla Store (`yalla_store`) and the templates (`yalla_agency` and the rest), with a `YLMS-` code as `license_key`;
@@ -2106,7 +2106,7 @@ components:
         products:
           type: array
           description: Roadmap 238. With a `product`, every product the code has now (whatever was asked); 251 a bundle code lists each product of its bundle. 321 Yalla Seasons comes with any of them and Yalla Editor with the theme, listed that way only when it is the product asked about.
-          items: { type: string, enum: [yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store, yalla_agency, yalla_photo, yalla_home, yalla_boards, yalla_fashion, yalla_flora, yalla_menswear] }
+          items: { type: string, enum: [yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store, yalla_agency, yalla_photo, yalla_home, yalla_boards, yalla_fashion, yalla_flora, yalla_menswear, leng] }
         plan: { type: [string, 'null'], enum: [starter, growth, pro, business, null], description: "The app's plan. Plans before Phase 13 were starter and pro; the old Starter became Growth." }
         features:
           type: array
@@ -2139,7 +2139,7 @@ components:
             `market`: food apps grown into marketplaces (the hosted API
             only). Unknown values are
             ignored.
-          items: { type: string, enum: [push, offline_downloads, auto_publish, ios, page_editor, page_editor_basic, card_payments, auto_rebuild, chat, loyalty, store_billing, studio, delivery, courier_app, food, rides, instructors, school, taxi, university, market, travel, studio_motion, studio_templates, yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store, yalla_agency, yalla_photo, yalla_home, yalla_boards, yalla_fashion, yalla_flora, yalla_menswear] }
+          items: { type: string, enum: [push, offline_downloads, auto_publish, ios, page_editor, page_editor_basic, card_payments, auto_rebuild, chat, loyalty, store_billing, studio, delivery, courier_app, food, rides, instructors, school, taxi, university, market, travel, studio_motion, studio_templates, yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store, yalla_agency, yalla_photo, yalla_home, yalla_boards, yalla_fashion, yalla_flora, yalla_menswear, leng] }
         chat:
           type: [object, 'null']
           description: |
@@ -2409,7 +2409,7 @@ components:
             additionalProperties: false
             required: [product, owned, included, price, discount, final, buy_url]
             properties:
-              product: { type: string, enum: [yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store, yalla_agency, yalla_photo, yalla_home, yalla_boards, yalla_fashion, yalla_flora, yalla_menswear, bundle] }
+              product: { type: string, enum: [yalla_lms, yalla_theme, yalla_exams, yalla_seasons, yalla_editor, yalla_store, yalla_agency, yalla_photo, yalla_home, yalla_boards, yalla_fashion, yalla_flora, yalla_menswear, leng, bundle] }
               owned: { type: boolean, description: 'Bought and running (the bundle: both).' }
               included: { type: boolean, description: 'Included by the plan, or an add-on (the bundle: both).' }
               price:

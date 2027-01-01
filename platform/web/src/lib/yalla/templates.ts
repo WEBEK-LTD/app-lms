@@ -14,6 +14,8 @@ export const YALLA_TEMPLATES = [
   { product: "yalla_flora", slug: "yalla-flora", name: "Yalla Flora", usdCents: 7900 },
   // Yalla Store and Yalla Editor are inside it, so it isn't cheaper than the store.
   { product: "yalla_menswear", slug: "yalla-menswear", name: "Yalla Menswear", usdCents: 19900 },
+  // 328 The owner's price.
+  { product: "leng", slug: "leng", name: "LENG", usdCents: 24900 },
 ] as const;
 
 export type YallaTemplate = (typeof YALLA_TEMPLATES)[number]["product"];

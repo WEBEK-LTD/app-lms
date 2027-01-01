@@ -6700,3 +6700,14 @@ $20.
 | [x] | 326.4 The six templates' cards are screens of the sold copies with their own free pictures and drawings: they showed grey circles | looked at |
 | [x] | 326.5 Yalla Menswear goes out with them (the owner, 1 January: "معاهم وخلي الجلسة yallapp الاساسية تحط السعر"): $199 a year, as Yalla Store ($149) and Yalla Editor ($59) come with it | `phase321-plugins-themes.test.ts` |
 | [x] | 326.6 The site's build fits the memory of Netlify's machine. The deploy of 326 stopped 54 seconds into `next build`, and the site stayed on the version before. Turbopack takes about 20 seconds to give its memory back, and Next.js makes the pages meanwhile with one worker per core: 8 GB at the highest here, and killed at that same point when held to 7.4 GB. One worker makes the pages now (`experimental.cpus`), and the build writes no source maps, which nothing read (`turbopackSourceMaps`): 5 to 6 GB. Netlify's own log wasn't read, so the cause there is inferred; the three deploys of 30 December that stopped after as long (317.17) may have had the same one | `phase326-build-memory.test.ts`, builds held to 7.4 and 6.4 GB; the next deploy |
+
+## Phase 328: LENG, our menswear theme, sold as it is
+
+The owner, 1 January: beside Yalla Menswear, with its own name, pictures and
+files unchanged and only our licence added, at $249 a year.
+
+| Done | Item | Checked by |
+|---|---|---|
+| [x] | 328.1 `leng`, an eighth template: its code, its updates, its download and its card in three languages | `phase321-plugins-themes.test.ts` |
+| [x] | 328.2 Its zip, in the private repository: its own build, plus the licence's folder and the line that loads it; every other file is the same | the two builds compared file by file; set up on an empty WordPress: a wrong code, a good one, the editor closed without it and open with it |
+| [ ] | 328.3 Published, and a real code tried on the live site | on the live site |

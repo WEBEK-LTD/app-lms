@@ -14,10 +14,10 @@ export interface ShelfProduct {
   icon: IconName;
   /** A theme's picture (public/), shown beside its card. */
   picture?: string;
-  name: "yalla.connectorName" | "yalla.lmsName" | "yalla.examsName" | "yalla.seasonsName" | "yalla.editorName" | "yalla.storeName" | "yalla.themeName" | "yalla.agencyName" | "yalla.photoName" | "yalla.homeName" | "yalla.boardsName" | "yalla.fashionName" | "yalla.floraName" | "yalla.menswearName";
-  text: "yalla.connectorCard" | "yalla.lmsCard" | "yalla.examsCard" | "yalla.seasonsCard" | "yalla.editorCard" | "yalla.storeCard" | "yalla.themeCard" | "yalla.agencyCard" | "yalla.photoCard" | "yalla.homeCard" | "yalla.boardsCard" | "yalla.fashionCard" | "yalla.floraCard" | "yalla.menswearCard";
+  name: "yalla.connectorName" | "yalla.lmsName" | "yalla.examsName" | "yalla.seasonsName" | "yalla.editorName" | "yalla.storeName" | "yalla.themeName" | "yalla.agencyName" | "yalla.photoName" | "yalla.homeName" | "yalla.boardsName" | "yalla.fashionName" | "yalla.floraName" | "yalla.menswearName" | "yalla.lengName";
+  text: "yalla.connectorCard" | "yalla.lmsCard" | "yalla.examsCard" | "yalla.seasonsCard" | "yalla.editorCard" | "yalla.storeCard" | "yalla.themeCard" | "yalla.agencyCard" | "yalla.photoCard" | "yalla.homeCard" | "yalla.boardsCard" | "yalla.fashionCard" | "yalla.floraCard" | "yalla.menswearCard" | "yalla.lengCard";
   /** The third step: where its code goes in WordPress. */
-  enterCode: "yalla.stepConnector" | "yalla.stepLms" | "yalla.stepExams" | "yalla.stepSeasons" | "yalla.stepEditor" | "yalla.stepStore" | "yalla.stepTheme" | "yalla.stepTemplate";
+  enterCode: "yalla.stepConnector" | "yalla.stepLms" | "yalla.stepExams" | "yalla.stepSeasons" | "yalla.stepEditor" | "yalla.stepStore" | "yalla.stepTheme" | "yalla.stepTemplate" | "yalla.stepReady";
 }
 
 export const SHELF: readonly ShelfProduct[] = [
@@ -35,6 +35,7 @@ export const SHELF: readonly ShelfProduct[] = [
   { product: "yalla_fashion", kind: "theme", icon: "checkroom", picture: "/brand/yalla-fashion.webp", name: "yalla.fashionName", text: "yalla.fashionCard", enterCode: "yalla.stepTemplate" },
   { product: "yalla_flora", kind: "theme", icon: "local_florist", picture: "/brand/yalla-flora.webp", name: "yalla.floraName", text: "yalla.floraCard", enterCode: "yalla.stepTemplate" },
   { product: "yalla_menswear", kind: "theme", icon: "apparel", picture: "/brand/yalla-menswear.webp", name: "yalla.menswearName", text: "yalla.menswearCard", enterCode: "yalla.stepTemplate" },
+  { product: "leng", kind: "theme", icon: "checkroom", picture: "/brand/leng.webp", name: "yalla.lengName", text: "yalla.lengCard", enterCode: "yalla.stepReady" },
 ];
 
 /** A zip's size in megabytes, to one decimal (never "0"). */
