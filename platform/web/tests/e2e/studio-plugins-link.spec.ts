@@ -10,7 +10,7 @@ import { E2E } from "../../playwright.config";
 const suffix = Date.now().toString(36);
 const client = { name: "Dina Plugins", email: `studio-plugins-${suffix}@studio.test`, password: "dina-plugins-strong-password-1" };
 /** Its own address, so this spec's sign-up and sign-in don't count against the other specs' per-IP limits. */
-const extraHTTPHeaders = { "x-forwarded-for": "198.51.100.230" };
+const extraHTTPHeaders = { "x-forwarded-for": "192.0.2.230" };
 let own: Page;
 
 test.beforeAll(async ({ browser }) => {
