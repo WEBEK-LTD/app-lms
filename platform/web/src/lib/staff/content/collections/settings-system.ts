@@ -253,7 +253,7 @@ export const settingsFirebase: AdminCollection = {
               text: parent
                 ? c.w("The platform makes the next project by itself when the pool runs low. You can start it now.", "تنشئ المنصة المشروع التالي بنفسها عندما يقل المكان. يمكنك بدء ذلك الآن.", "Havuz azaldığında platform sıradaki projeyi kendisi oluşturur. Şimdi de başlatabilirsiniz.")
                 : c.w("Set where new projects are made, below, so the platform can make them by itself.", "حدد أدناه أين تُنشأ المشاريع الجديدة لتستطيع المنصة إنشاءها بنفسها.", "Platformun kendisi oluşturabilmesi için aşağıda yeni projelerin nerede oluşturulacağını belirleyin."),
-              actions: [parent && { id: "next", label: c.w("Make the next project now", "أنشئ المشروع التالي الآن", "Sıradaki projeyi şimdi oluştur") }],
+              actions: [Boolean(parent) && { id: "next", label: c.w("Make the next project now", "أنشئ المشروع التالي الآن", "Sıradaki projeyi şimdi oluştur") }],
             },
           ]
         : []),
@@ -355,7 +355,7 @@ export const settingsFirebase: AdminCollection = {
         field.text("apiKeyId", c.w("API key ID", "معرّف مفتاح API", "API anahtarı kimliği"), { required: true, hint: c.w("Its uid from gcloud services api-keys list: the ID, never the key string.", "الـ uid الخاص به من الأمر gcloud services api-keys list: المعرّف وليس المفتاح نفسه.", "gcloud services api-keys list çıktısındaki uid: anahtarın kendisi değil, kimliği.") }),
         most,
       ],
-      values: {},
+      values: {} as Record<string, string>,
     };
   },
   save: { action: told((data) => saves(data.has("id") ? updateFirebaseProjectAction : addFirebaseProjectAction)(data)), data: (_c, _sent, id, form) => void (id && form.set("projectId", id)) },

@@ -13,7 +13,7 @@ const KIND = {
   "301": ["301 · for good", "301 · دائم", "301 · kalıcı"],
   "302": ["302 · for now", "302 · مؤقت", "302 · geçici"],
 } as const;
-const kindOf = (c: AdminContent, code: "301" | "302") => c.w(...KIND[code]);
+const kindOf = (c: AdminContent, code: "301" | "302") => c.w(KIND[code][0], KIND[code][1], KIND[code][2]);
 const way = (c: AdminContent, r: Pick<SeoRedirect, "fromPath" | "toPath" | "lang">) => ltr(c, `${langAddress(r.lang, r.fromPath)} → ${langAddress(r.lang, r.toPath)}`);
 
 const suggestionId = (s: Pick<SeoRedirectSuggestion, "lang" | "fromPath">) => `${s.lang}.${idOfText(s.fromPath)}`;

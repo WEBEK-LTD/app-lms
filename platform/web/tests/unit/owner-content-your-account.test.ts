@@ -31,7 +31,7 @@ const start = async (more: Partial<App> = {}) => {
 const ids = (page: unknown) => buttonsOf(page).map((b) => b.id);
 /** The website's clock is the real one: what should still be open there ends well after it. */
 const LATER = new Date(Date.now() + 90 * 86_400_000);
-const MINE = /^(?:Leyla Kaya|leyla@|Nile|Atlas|Omar|omar@|https?:|WordPress$|Yalla |Stripe|PayPal|IBAN|\+10 pages|[A-Z0-9]{4}(?: |-)|[•*]|YLMS|YALL|USD|\$)/;
+const MINE = /^(?:Read more|It ends in|Faster lessons|Leyla Kaya|leyla@|Nile|Atlas|Omar|omar@|https?:|WordPress$|Yalla |Stripe|PayPal|IBAN|\+10 pages|[A-Z0-9]{4}(?: |-)|[•*]|YLMS|YALL|USD|\$)/;
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -54,7 +54,7 @@ describe("326 the person's account from the phone", () => {
   it("turns two-step sign-in on with its codes, and off with the password", async () => {
     await start();
     const user = phone.user.id;
-    const now = () => totpCode(secret, totpStep(new Date()));
+    const now = (ahead = 0) => totpCode(secret, totpStep(new Date()) + ahead);
     expect(ids(await hand.page("account-security"))).toEqual(["start", "everywhere"]);
     expect((await hand.onPage("account-security", "start")).status).toBe(200);
     expect((await hand.onPage("account-security", "leave")).status).toBe(200);
@@ -73,8 +73,9 @@ describe("326 the person's account from the phone", () => {
     expect(codes.length).toBeGreaterThan(5);
     expect(ids(await hand.page("account-security"))).toEqual(["codes", "off", "everywhere"]);
     await openAll(phone, ["account-security"], MINE);
-    // A code works once: the next ones are the recovery codes just given.
-    const again = await hand.onPage("account-security", "codes", { code: codes[0] });
+    // A code works once: the app's next one makes new recovery codes.
+    expect((await hand.onPage("account-security", "codes", { code: codes[0] })).body.errors.code).toBeTruthy();
+    const again = await hand.onPage("account-security", "codes", { code: now(1) });
     expect(again.status, JSON.stringify(again.body)).toBe(200);
     const fresh = factOf({ sections: again.body.shows }, /recovery/i).value.split("\n");
     expect(fresh).not.toContain(codes[1]);
@@ -155,7 +156,7 @@ describe("326 the person's account from the phone", () => {
   it("reads Yallapp's updates, and closes its notices and banners", async () => {
     await start();
     const store = world.store;
-    const notice = await store.createOwnerNotice({ clientId: phone.client.id, appId: phone.app.id, kind: "plan_ends" as never, dedupeKey: "n1", title: "Your plan ends soon", body: "It ends in 7 days.", linkUrl: "/dashboard/license", linkLabel: "See your plan", tone: "warn", createdAt: NOW, emailedAt: null, dismissedAt: null, resolvedAt: null });
+    const notice = await store.createOwnerNotice({ clientId: phone.client.id, appId: phone.app.id, kind: "plan_ends_7", dedupeKey: "n1", title: "Your plan ends soon", body: "It ends in 7 days.", linkUrl: "/dashboard/license", linkLabel: "See your plan", tone: "warn", createdAt: new Date(), emailedAt: null, dismissedAt: null, resolvedAt: null });
     const id = newId();
     await store.createAnnouncement({ id, title: "New fonts", body: "## Fonts\n**Twelve** [new ones](https://example.com/fonts)", audience: { kind: "all" }, severity: "info", kind: "update", showAsBanner: true, titleAr: "خطوط جديدة", bodyAr: "اثنا عشر خطًا", titleTr: null, bodyTr: null, linkUrl: "https://example.com/fonts", linkLabel: "Read more", startsAt: NOW, endsAt: null, emailedAt: null, emailedCount: 0, createdAt: NOW, updatedAt: NOW, createdBy: "team@yallapp.test" });
     const list = await hand.list("your-updates");
@@ -170,8 +171,7 @@ describe("326 the person's account from the phone", () => {
     expect(await store.listDismissedAnnouncementIds(phone.client.id)).toEqual([id]);
     expect((await hand.press("your-updates", "close-notice", { item: `notice.${notice!.id}` })).status).toBe(200);
     expect(await store.listOwnerNotices({ clientId: phone.client.id, open: true, limit: 10 })).toEqual([]);
-    const all = await hand.press("your-updates", "read-all");
-    expect([200, 404]).toContain(all.status);
+    expect((await hand.press("your-updates", "read-all")).status).toBe(200);
     expect(buttonsOf(await hand.list("your-updates"))).toEqual([]);
   });
 });
@@ -245,6 +245,8 @@ describe("326 the plan from the phone", () => {
     expect((await hand.onPage("your-plan", "transfer-back")).status).toBe(200);
     expect((await store.getAgencySale("sale-1"))!.status).not.toBe("pending");
     expect(ids(await hand.page("your-plan"))).not.toContain("transfer-back");
+    await store.createAgencySale({ id: "sale-2", agencyId: agency.id, clientId: phone.client.id, appId: phone.app.id, kind: "plan", plan: "pro", item: null, period: "12", renews: null, amountCents: 25_000, currency: "USD", method: "bank", status: "paid", tokenHash: null, providerRef: null, paymentId: "TR-2", confirmedBy: "boss@nile.test", planPaymentId: null, createdAt: NOW, paidAt: NOW, startedAt: null });
+    expect(saysOf(await hand.page("your-plan"))).toContain("as soon as Nile Studio completes it");
   });
 
   it("lists the invoices with their PDF, and the add-ons the app has", async () => {

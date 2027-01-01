@@ -32,7 +32,7 @@ async function buyer(couponId: string, code: string) {
   await team.store.createApp(newApp(client.id, null, NOW, "store"));
   const paymentId = randomUUID();
   await team.store.createPlanPayment({ id: paymentId, clientId: client.id, appId: null, plan: "studio_3", months: 12, amountCents: 8000, currency: "USD", status: "paid", tokenHash: randomUUID(), paymentId: "in_1", createdAt: NOW, paidAt: NOW, paymentProvider: "stripe" });
-  await team.store.createCouponRedemption({ id: randomUUID(), couponId, code, clientId: client.id, paymentId, plan: "studio_3", fullCents: 10_000, discountCents: 2000, currency: "USD", status: "redeemed", createdAt: NOW, redeemedAt: NOW });
+  await team.store.createCouponRedemption({ couponId, code, clientId: client.id, paymentId, plan: "studio_3", fullCents: 10_000, discountCents: 2000, currency: "USD", status: "redeemed", createdAt: NOW, redeemedAt: NOW });
   return paymentId;
 }
 

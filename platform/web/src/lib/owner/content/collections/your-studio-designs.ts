@@ -25,7 +25,7 @@ import { shopDemoOf } from "../../../studio/shop-types";
 import { teamCan } from "../../../team/permissions";
 import { redirectedTo } from "../run";
 import { day, fact, field } from "../build";
-import type { Collection, Content, Row, Status } from "../types";
+import type { Collection, Content, Detail, Row, Status } from "../types";
 import { changes, doing, draftActs, draftOf, draftState, draftTools, gone, looksOf, pageOf, removesBy, studioOnly, type Ask, type Draft } from "./your-studio-draft";
 import { designedHere } from "./your-studio-pages";
 import { designFile, filePages, projectLook } from "./your-studio-export";
@@ -155,7 +155,7 @@ export const designs: Collection = {
       ...templates.map((t): Row => ({ id: `t:${t.id}`, title: t.name, subtitle: summaryOf(t.page.body) || null, image: shownUrl(c, pictureOf(t.page.body)), meta: [c.t("studio.myTemplates")], filters: ["templates"] })),
     ];
   },
-  detail: async (c, id) => {
+  detail: async (c, id): Promise<Detail | null> => {
     const k = await kitOf(c);
     const projectPages = k.layout.pages.filter((p) => p.studio).map((p) => ({ value: p.slug, label: pageTitle(c, p, k.draft.main) }));
     if (id.startsWith("t:")) {

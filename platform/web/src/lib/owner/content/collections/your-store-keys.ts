@@ -357,7 +357,7 @@ const more: Collection = {
       ],
     };
   },
-  form: async (c, id) => (isMore(id) ? { fields: moreFields(c, id), values: id === "xiaomi" ? { xiaomiReleaseNotes: c.app.xiaomiReleaseNotes ?? "" } : {} } : null),
+  form: async (c, id) => (isMore(id) ? { fields: moreFields(c, id), values: id === "xiaomi" ? { xiaomiReleaseNotes: c.app.xiaomiReleaseNotes ?? "" } : ({} as Record<string, string>) } : null),
   save: {
     action: async (data) => {
       const id = String(data.get("id"));

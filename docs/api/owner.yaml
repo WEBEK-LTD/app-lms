@@ -8461,6 +8461,11 @@ components:
             type: object
             required: [id, label]
             properties: { id: { type: string }, label: { type: string } }
+        app:
+          type: object
+          description: '326 The client''s app, when Yallapp''s team has it open.'
+          required: [id, name, client]
+          properties: { id: { type: string }, name: { type: string }, client: { type: string } }
         items:
           type: array
           items:
@@ -8535,6 +8540,7 @@ components:
               kind: { type: string, enum: [text, phone, email, link, map, code, file] }
               to: { $ref: '#/components/schemas/ContentTo' }
               file: { type: string, description: '326 The file it opens; `value` is its name.' }
+              shown: { type: string, description: '326 What a link says instead of its address.' }
               tone: { type: string }
         lines:
           type: array

@@ -13,22 +13,47 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/states.dart';
 import 'content_icons.dart';
 
-/// 326 The team's side reads the whole admin, an owner's the chosen app.
-final contentSourceProvider = Provider.autoDispose<ContentSource>(
-  (ref) => ref.watch(staffMeProvider.select((me) => me != null))
+/// 326 The screens under it work on a client's app, opened by Yallapp's
+/// team, and not on the admin.
+class ContentScope extends InheritedWidget {
+  const ContentScope({super.key, required this.app, required super.child});
+
+  /// The client's app; null: the person's own side.
+  final String? app;
+
+  static String? of(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<ContentScope>()?.app;
+
+  @override
+  bool updateShouldNotify(ContentScope old) => old.app != app;
+}
+
+/// 326 Where the content is, by [ContentScope.app]: a client's app, the whole
+/// admin on the team's side, or an owner's chosen app.
+final contentSources = Provider.autoDispose.family<ContentSource, String?>(
+  (ref, app) => app != null
+      ? ref.watch(staffApiProvider).clientContent(app)
+      : ref.watch(staffMeProvider.select((me) => me != null))
       ? ref.watch(staffApiProvider).content
       : ref.watch(apiProvider).content(ref.watch(appIdProvider)),
 );
 
-final contentMenuProvider = FutureProvider.autoDispose<ContentMenu>(
-  (ref) => ref.watch(contentSourceProvider).menu(),
+ContentSource contentSource(BuildContext context, WidgetRef ref) =>
+    ref.read(contentSources(ContentScope.of(context)));
+
+final contentMenus = FutureProvider.autoDispose.family<ContentMenu, String?>(
+  (ref, app) => ref.watch(contentSources(app)).menu(),
 );
 
 /// 315 What the app holds, by kind (cars, hotels, courses, dishes…): the
 /// screens here draw whatever the server describes.
-final contentKindsProvider = FutureProvider.autoDispose<List<ContentKind>>(
-  (ref) async => (await ref.watch(contentMenuProvider.future)).kinds,
-);
+final contentKindsOf = FutureProvider.autoDispose
+    .family<List<ContentKind>, String?>(
+      (ref, app) async => (await ref.watch(contentMenus(app).future)).kinds,
+    );
+
+/// Of the person's own side.
+final contentKindsProvider = contentKindsOf(null);
 
 /// Counts the changes made here, so the lists and pages open under a form
 /// read again.
@@ -46,16 +71,29 @@ final contentChangesProvider = NotifierProvider<ContentChanges, int>(
 Tone contentTone(String tone) => Tone.values.asNameMap()[tone] ?? Tone.neutral;
 
 /// 326 The address of a page of the content, on the side the person is on.
-String contentPath(WidgetRef ref, ContentTo to) =>
-    Paths.contentTo(to, team: ref.read(staffMeProvider) != null);
+String contentPath(BuildContext context, WidgetRef ref, ContentTo to) =>
+    // A client's app has a menu of its own.
+    to.kind == 'as-client' && to.item != null
+    ? TeamPaths.asClient(to.item!)
+    : Paths.contentTo(to, root: contentRoot(context, ref));
+
+String contentRoot(BuildContext context, WidgetRef ref) =>
+    switch (ContentScope.of(context)) {
+      final String app => TeamPaths.asClient(app),
+      null => ref.read(staffMeProvider) != null ? TeamPaths.root : '',
+    };
+
+/// 326 A sheet over a content screen works where the screen does.
+Widget sameContent(BuildContext from, Widget child) =>
+    ContentScope(app: ContentScope.of(from), child: child);
 
 Future<void> openContent(BuildContext context, WidgetRef ref, ContentTo to) =>
-    context.push(contentPath(ref, to));
+    context.push(contentPath(context, ref, to));
 
 /// 326 Opens a kind as it is: its list, its page or its form.
 void openKind(BuildContext context, WidgetRef ref, String id) {
   final kind = ref
-      .read(contentKindsProvider)
+      .read(contentKindsOf(ContentScope.of(context)))
       .value
       ?.where((k) => k.id == id)
       .firstOrNull;

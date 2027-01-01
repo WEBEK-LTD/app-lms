@@ -27,6 +27,7 @@ import { MemoryStore } from "@/lib/data/memory";
 import type { App, Client, User } from "@/lib/data/types";
 import { handleOwner } from "@/lib/owner/service";
 import { expectOwnerContract } from "./owner-contract";
+import { dumpPage } from "./content-dump";
 import { KEY, NOW, days } from "./helpers";
 
 const SECRET = "test-signing-secret-0123456789abcdef0123456789";
@@ -68,6 +69,7 @@ export async function phoneWith(app: Partial<App> & Pick<App, "appType">, langua
       const route = `/apps/{app_id}/${parts.map((p, i) => (parts[0] !== "content" ? p : i === 1 ? "{collection}" : i === 3 || i === 5 ? { items: "{item}", actions: "{action}", files: "{file}" }[parts[i - 1]!] : p)).join("/")}`;
       expectOwnerContract(method.toLowerCase(), route, result);
     }
+    if (at) dumpPage("owner", language, method, at, query, result);
     return result as { status: number; body: never };
   };
   let auth = "";

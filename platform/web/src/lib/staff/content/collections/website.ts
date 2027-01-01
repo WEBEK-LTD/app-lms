@@ -9,7 +9,7 @@ import { CONTENT_PAGES, contentPage, contentWith, type ContentGroup, type Conten
 import { langContentKey, translatedDefaults } from "../../../content/site-lang";
 import type { SiteContentRecord } from "../../../data/types";
 import { dayTime, field, joined } from "../../../owner/content/build";
-import type { Field, Section } from "../../../owner/content/types";
+import type { Field, Form, Section } from "../../../owner/content/types";
 import { editablePage } from "../../../site-editor/pages";
 import { button, choices, status, word, type Words } from "../build";
 import type { AdminArea, AdminCollection, AdminContent, Says } from "../types";
@@ -299,7 +299,7 @@ export const websiteTexts: AdminCollection = {
     };
   },
   tools: (c) => [button("preview", c.w("Preview", "معاينة", "Önizle"), { withForm: true })],
-  form: async (c, id) => {
+  form: async (c, id): Promise<Form | null> => {
     const o = await opened(c, id);
     if (!o) return null;
     const note = o.lang === "en" ? null : c.w("A field you leave empty shows the built-in translation, or the English text where there is none.", "الحقل الذي تتركه فارغًا يعرض الترجمة الأصلية، أو النص الإنجليزي إن لم توجد.", "Boş bıraktığınız alan yerleşik çeviriyi, yoksa İngilizce metni gösterir.");

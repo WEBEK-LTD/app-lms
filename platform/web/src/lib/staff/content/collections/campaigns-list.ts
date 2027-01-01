@@ -21,7 +21,7 @@ import { previewMail } from "../../../mailing/preview";
 import { MAIL_TEMPLATES } from "../../../mailing/templates";
 import { DEFAULT_MAIL_PER_MINUTE, MAIL_LANGS, MAX_MAIL_PER_MINUTE, type MailCampaign, type MailCampaignStatus, type MailLang, type MailRecipientStatus } from "../../../mailing/types";
 import { count, dayTime, fact, field, joined, section } from "../../../owner/content/build";
-import type { Detail, Field, Option, Section } from "../../../owner/content/types";
+import type { Detail, Field, Form, Option, Section } from "../../../owner/content/types";
 import { zoneOptions } from "../../../time/zones";
 import { asStaff } from "../run";
 import { button, choices, on, status, word } from "../build";
@@ -343,7 +343,7 @@ export const emailCampaigns: AdminCollection = {
     const x = await c.store.getMailCampaign(id);
     return x ? (openCampaign(x) ? review(c, x) : report(c, x)) : null;
   },
-  form: async (c, id) => {
+  form: async (c, id): Promise<Form | null> => {
     if (!id) {
       return {
         fields: [

@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/api/content_models.dart';
 import '../../core/routing/paths.dart';
-import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/adaptive.dart';
@@ -45,6 +44,15 @@ class ContentListScreen extends ConsumerStatefulWidget {
 
 class _ContentListScreenState extends ConsumerState<ContentListScreen>
     with ContentRunner {
+  @override
+  OpenFile get files => contentFileOpener(
+    context,
+    ref,
+    widget.kind,
+    parent: widget.parent,
+    picks: _picks,
+  );
+
   final _rows = <ContentRow>[];
   final _search = TextEditingController();
   ContentPage? _last;
@@ -84,23 +92,21 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen>
 
   String get _icon =>
       ref
-          .read(contentKindsProvider)
+          .read(contentKindsOf(ContentScope.of(context)))
           .value
           ?.where((k) => k.id == widget.kind)
           .firstOrNull
           ?.icon ??
       '';
 
-  Future<ContentPage> _page(int page) => ref
-      .read(contentSourceProvider)
-      .list(
-        widget.kind,
-        page: page,
-        filter: _filter,
-        search: _query,
-        parent: widget.parent,
-        picks: _picks,
-      );
+  Future<ContentPage> _page(int page) => contentSource(context, ref).list(
+    widget.kind,
+    page: page,
+    filter: _filter,
+    search: _query,
+    parent: widget.parent,
+    picks: _picks,
+  );
 
   /// Reads from the start, as many pages as were on screen.
   Future<void> _load({bool keep = false}) async {
@@ -181,9 +187,10 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen>
         ..insert(to, row);
     });
     try {
-      await ref
-          .read(contentSourceProvider)
-          .move(widget.kind, row.id, up: up, parent: widget.parent);
+      await contentSource(
+        context,
+        ref,
+      ).move(widget.kind, row.id, up: up, parent: widget.parent);
     } on Object catch (e) {
       if (mounted) {
         showError(context, e);
@@ -201,16 +208,14 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen>
   }) async {
     final acted = await press(
       action,
-      (input) => ref
-          .read(contentSourceProvider)
-          .act(
-            widget.kind,
-            action.id,
-            input: input,
-            items: items,
-            parent: widget.parent,
-            picks: _picks,
-          ),
+      (input) => contentSource(context, ref).act(
+        widget.kind,
+        action.id,
+        input: input,
+        items: items,
+        parent: widget.parent,
+        picks: _picks,
+      ),
     );
     if (acted != null && mounted) {
       ref.read(contentChangesProvider.notifier).add();
@@ -253,7 +258,7 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen>
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final last = _last;
-    ref.watch(contentKindsProvider);
+    ref.watch(contentKindsOf(ContentScope.of(context)));
     ref.listen(contentChangesProvider, (_, _) => _load(keep: true));
     final add = _chosen == null ? last?.addLabel : null;
     final bulk = last?.bulk ?? const <ContentAction>[];
@@ -298,7 +303,7 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen>
                   Paths.contentFormOf(
                     widget.kind,
                     parent: widget.parent,
-                    team: ref.read(staffMeProvider) != null,
+                    root: contentRoot(context, ref),
                   ),
                 ),
                 icon: const Icon(AppIcons.add),
@@ -396,12 +401,7 @@ class _ContentListScreenState extends ConsumerState<ContentListScreen>
         padded: true,
         busy: busy,
         onAction: _act,
-        onFile: contentFileOpener(
-          ref,
-          widget.kind,
-          parent: widget.parent,
-          picks: _picks,
-        ),
+        onFile: files,
       ),
     if (tools.isNotEmpty)
       Padding(

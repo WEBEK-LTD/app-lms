@@ -34,8 +34,7 @@ import { handleStaff } from "../staff/api/service";
 import { getDaySummary } from "./daily-summary";
 import { listOwnerPages, openOwnerPage } from "../in-app/pages";
 import * as contract from "./contract";
-import * as content from "./content/service";
-import { uploadFile, uploadPicture } from "./content/pictures";
+import { CONTENT_ROUTES } from "./content/routes";
 import { setLiveActivity } from "./live-activity";
 import { handleWatch, watchToken } from "./watch";
 import { widgetBody, widgetToken } from "./widget";
@@ -122,22 +121,8 @@ export const ROUTES: Route[] = [
   route("GET", "apps/:app_id/pages", listOwnerPages),
   route("POST", "apps/:app_id/pages/open", openOwnerPage),
   // 315 Everything the app's type holds: cars, hotels, homes, courses…, and what its people send.
-  route("GET", "apps/:app_id/content", content.listCollections),
-  route("POST", "apps/:app_id/content-pictures", uploadPicture),
-  route("GET", "apps/:app_id/content/:collection", content.listItems),
-  route("POST", "apps/:app_id/content/:collection", content.createItem),
-  route("PUT", "apps/:app_id/content/:collection", content.saveSingle),
-  route("GET", "apps/:app_id/content/:collection/form", content.getForm),
-  route("GET", "apps/:app_id/content/:collection/items/:item", content.getItem),
-  route("PUT", "apps/:app_id/content/:collection/items/:item", content.updateItem),
-  route("DELETE", "apps/:app_id/content/:collection/items/:item", content.deleteItem),
-  route("POST", "apps/:app_id/content/:collection/items/:item/move", content.moveItem),
-  route("POST", "apps/:app_id/content/:collection/items/:item/actions/:action", content.actOnItem),
-  // 326 A list's or a form's own buttons, and files.
-  route("POST", "apps/:app_id/content/:collection/actions/:action", content.actOnItem),
-  route("GET", "apps/:app_id/content/:collection/items/:item/files/:file", content.getFile),
-  route("GET", "apps/:app_id/content/:collection/files/:file", content.getFile),
-  route("POST", "apps/:app_id/content-files", uploadFile),
+  // 326 The same paths are the team's on a client's app (content/routes.ts).
+  ...CONTENT_ROUTES.map(([method, path, handler]) => route(method, `apps/:app_id/${path}`, handler)),
   route("GET", "apps/:app_id/media", library.listMedia),
   route("POST", "apps/:app_id/media/uploads", library.startMediaUpload),
   route("POST", "apps/:app_id/media/uploads/:media_id/resume", library.resumeMediaUpload),

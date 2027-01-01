@@ -27,6 +27,7 @@ function mostOf(path: string[]): number {
   // 326 The same for the team's.
   if (path[0] === "staff" && (path[1] === "content-pictures" || path[1] === "content-files")) return MAX_PICTURE;
   if (path[0] === "staff" && path[1] === "content") return MAX_ENTRY;
+  if (path[0] === "staff" && path[1] === "apps") return mostOf(path.slice(1));
   if (path[0] === "apps" && path.length === 4 && path[2] === "realty" && path[3] === "photos") return MAX_PHOTO;
   // 315 A contract with the signature drawn on it.
   if (path.join("/") === "contract/sign") return MAX_ENTRY;

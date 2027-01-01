@@ -60,6 +60,8 @@ export interface Fact {
   kind?: "text" | "phone" | "email" | "link" | "map" | "code";
   /** 326 The page of the app it opens. */
   to?: To;
+  /** 326 What a link says instead of its address ("Android app, 42 MB"). */
+  shown?: string;
   /** 326 A file to open (`files` of the collection); `value` is its name. */
   file?: string;
   tone?: Tone;

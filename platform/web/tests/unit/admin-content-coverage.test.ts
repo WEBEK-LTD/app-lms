@@ -14,7 +14,11 @@ import { ADMIN_GROUPS } from "@/lib/staff/content/groups";
 const files = (dir: string): string[] => readdirSync(dir).flatMap((name) => (statSync(join(dir, name)).isDirectory() ? files(join(dir, name)) : [join(dir, name)]));
 
 /** Actions the phone does in another way. */
-const ELSEWHERE: Record<string, string> = {};
+const ELSEWHERE: Record<string, string> = {
+  searchClientsAction: "the website's search palette: the clients' list searches with the same function and choices",
+  manageClientAction: "switches the browser to the client's dashboard: the phone opens the app itself (lib/staff/content/as-client.ts)",
+  stopManagingAction: "and back: the phone's own way back does it",
+};
 
 describe("326 the admin on the phone", () => {
   it("has every page of the admin", () => {

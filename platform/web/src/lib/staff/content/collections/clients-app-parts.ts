@@ -79,7 +79,7 @@ export const appBuilds: AdminCollection = {
         {
           title: c.w("Files", "الملفات", "Dosyalar"),
           text: links.length ? (links.some((l) => !l.href) ? c.w("Downloads aren't configured yet", "لم يُضبط تنزيل الملفات بعد", "İndirmeler henüz ayarlanmadı") : c.w("Each link works for 15 minutes.", "يعمل كل رابط لمدة 15 دقيقة.", "Her bağlantı 15 dakika çalışır.")) : none_(c),
-          facts: [...links.map((l) => (l.href ? fact(c.k(l.label), l.href, "link") : fact(c.k(l.label), c.w("Not available", "غير متاح", "Kullanılamıyor")))), fact(c.w("Build log", "سجل البناء", "Derleme günlüğü"), b.logUrl, "link")],
+          facts: [...links.map((l) => (l.href ? { label: c.k(l.label), value: l.href, kind: "link" as const, shown: c.w("Download", "تنزيل", "İndir") } : fact(c.k(l.label), c.w("Not available", "غير متاح", "Kullanılamıyor")))), fact(c.w("Build log", "سجل البناء", "Derleme günlüğü"), b.logUrl, "link")],
         },
       ],
     };

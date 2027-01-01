@@ -8,12 +8,16 @@ import '../../core/widgets/states.dart';
 import '../studio/studio_widgets.dart';
 import 'content_action_sheet.dart';
 import 'content_blocks.dart';
+import 'content_common.dart';
 
 /// 326 Pressing a button the server describes, wherever it is: what it asks
 /// for first, its question, and what it answers.
 mixin ContentRunner<T extends ConsumerStatefulWidget> on ConsumerState<T> {
   /// The button being pressed.
   String? busy;
+
+  /// Opens a file of what this screen shows.
+  OpenFile get files;
 
   /// Null: the person changed their mind, or it was refused (and said).
   Future<ContentActed?> press(
@@ -45,7 +49,7 @@ mixin ContentRunner<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     }
     if (acted == null || !mounted) return acted;
     if (acted.shows.isNotEmpty) {
-      await showContentAnswer(context, action.label, acted);
+      await showContentAnswer(context, action.label, acted, onFile: files);
     } else if (!action.withForm || acted.message != null) {
       showMessage(context, acted.message ?? context.l10n.saved);
     }
@@ -57,14 +61,27 @@ mixin ContentRunner<T extends ConsumerStatefulWidget> on ConsumerState<T> {
 Future<void> showContentAnswer(
   BuildContext context,
   String title,
-  ContentActed acted,
-) => showModalBottomSheet<void>(
+  ContentActed acted, {
+  OpenFile? onFile,
+}) => showModalBottomSheet<void>(
   context: context,
   showDragHandle: true,
   isScrollControlled: true,
   useSafeArea: true,
   constraints: const BoxConstraints(maxWidth: readingWidth),
-  builder: (context) => SingleChildScrollView(
+  builder: (_) =>
+      sameContent(context, _Answer(title: title, acted: acted, onFile: onFile)),
+);
+
+class _Answer extends StatelessWidget {
+  const _Answer({required this.title, required this.acted, this.onFile});
+
+  final String title;
+  final ContentActed acted;
+  final OpenFile? onFile;
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
     padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -80,7 +97,7 @@ Future<void> showContentAnswer(
             ),
           ),
         for (final section in acted.shows)
-          ContentSectionView(section: section, padded: true),
+          ContentSectionView(section: section, padded: true, onFile: onFile),
         const SizedBox(height: 20),
         BigButton(
           key: const ValueKey('content-answer-close'),
@@ -89,8 +106,8 @@ Future<void> showContentAnswer(
         ),
       ],
     ),
-  ),
-);
+  );
+}
 
 /// The dashboard's buttons, two beside each other where they fit.
 class ContentButtons extends StatelessWidget {

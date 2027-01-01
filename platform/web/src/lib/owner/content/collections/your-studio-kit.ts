@@ -202,7 +202,7 @@ export function tapControl<K extends string, T extends WithAction<K>>(k: Kit, ke
         field.info(at("about"), c.t("studio.webHint"), { when: { field: key, is: ["url"] } }),
         ...urlOnly(web).fields(a ?? { type: "url" }).map((f) => ({ ...f, name: at(f.name), when: { field: key, is: ["url"] } })),
         ...sources.map((s) => entry(s, a)),
-        ...(a?.type === "item" && a.item && !sources.includes(a.item.source) ? [entry(a.item.source, a)] : []),
+        ...(a?.type === "item" && a.item && !(sources as readonly ItemSource[]).includes(a.item.source) ? [entry(a.item.source, a)] : []),
         field.select(at("category"), c.t("studio.tapCategory"), withSaved(categories.map((x) => ({ value: x.id, label: x.name })), a?.category_id), { when: { field: key, is: ["category"] } }),
         ...(courses.length || a?.type === "course" ? [field.select(at("course"), c.t("studio.tapCourse"), withSaved(courses.map((x) => ({ value: x.id, label: x.title })), a?.course_id ? String(a.course_id) : null), { when: { field: key, is: ["course"] } })] : []),
       ];

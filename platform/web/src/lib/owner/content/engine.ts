@@ -19,6 +19,8 @@ export interface Host<C extends Base, P, W> {
   c: C;
   collections: Collection<C, P, W>[];
   may: (permission: P) => boolean;
+  /** An app from before 326: a field it can't draw would be an empty box for text. */
+  old?: boolean;
   /** Nothing can be changed there (an app that moved to another account). */
   closed: boolean;
   run: (action: Runs<W>, data: FormData) => Promise<Ran>;
@@ -36,10 +38,12 @@ interface Opened<C extends Base, P, W> {
   picks: Pick[];
 }
 
-async function open<C extends Base, P, W>(h: Host<C, P, W>, id: string | undefined): Promise<Opened<C, P, W>> {
+async function open<C extends Base, P, W>(h: Host<C, P, W>, id: string | undefined, item?: string): Promise<Opened<C, P, W>> {
   const x = h.collections.find((one) => one.id === id);
   if (!x) throw notFound();
   if (!h.may(x.permission)) throw notAllowed();
+  // A page is the only one of its kind.
+  if (x.page && item !== undefined && item !== WHOLE) throw notFound();
   const body = h.req.body && typeof h.req.body === "object" && !Array.isArray(h.req.body) ? (h.req.body as Record<string, unknown>) : {};
   const parent = h.req.query.get("parent") ?? (typeof body.parent === "string" ? body.parent : null);
   const sent = bodyObject(body.picks);
@@ -125,7 +129,7 @@ function richOf(source: string, toJson: Finds, link: (path: string) => string): 
 const sectionJson = (s: Section, toJson: Finds, link: (path: string) => string, actions: (list: Action[]) => unknown[]) => ({
   title: s.title,
   text: s.text || null,
-  facts: kept(s.facts).flatMap((f) => (f.value.trim() ? [{ label: f.label, value: f.value, kind: f.file ? "file" : (f.kind ?? "text"), ...some({ to: toJson(f.to), file: f.file, tone: f.tone }) }] : [])),
+  facts: kept(s.facts).flatMap((f) => (f.value.trim() ? [{ label: f.label, value: f.value, kind: f.file ? "file" : (f.kind ?? "text"), ...some({ to: toJson(f.to), file: f.file, shown: f.shown, tone: f.tone }) }] : [])),
   lines: (s.lines ?? []).map((l) => ({ title: l.title, detail: l.detail || null, amount: l.amount || null, image_url: l.image ?? null, ...some({ status: l.status, to: toJson(l.to) }) })),
   ...some({
     tone: s.tone,
@@ -169,7 +173,7 @@ const drawn = <C extends Base, P, W>(o: Opened<C, P, W>, sections: Section[]) =>
 const fold = (s: string) => s.normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u0652]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase();
 
 export async function listItems<C extends Base, P, W>(h: Host<C, P, W>, params: Record<string, string>): Promise<OwnerResult> {
-  const o = await open(h, params.collection);
+  const o = await open(h, params.collection, params.item);
   const { c, x } = o;
   if (!x.list && !x.pages) throw notFound();
   const query = h.req.query;
@@ -250,10 +254,11 @@ async function detailJson<C extends Base, P, W>(o: Opened<C, P, W>, id: string) 
 }
 
 export async function getItem<C extends Base, P, W>(h: Host<C, P, W>, params: Record<string, string>): Promise<OwnerResult> {
-  const o = await open(h, params.collection);
-  if (o.x.page && params.item !== WHOLE) throw notFound();
+  const o = await open(h, params.collection, params.item);
   return { status: 200, body: await detailJson(o, params.item!) };
 }
+
+const MODERN_FIELDS = new Set<Field["type"]>(["file", "find", "many", "info"]);
 
 async function formOf<C extends Base, P, W>({ c, x }: Opened<C, P, W>, id: string | null): Promise<Form> {
   const form = x.save ? await x.form?.(c, id) : null;
@@ -263,7 +268,7 @@ async function formOf<C extends Base, P, W>({ c, x }: Opened<C, P, W>, id: strin
 
 /** The form of a new entry, of one there (`item`), or a page of settings, with what is saved in it. */
 export async function getForm<C extends Base, P, W>(h: Host<C, P, W>, params: Record<string, string>): Promise<OwnerResult> {
-  const o = await open(h, params.collection);
+  const o = await open(h, params.collection, params.item);
   const { c, x } = o;
   const id = x.single ? null : h.req.query.get("item");
   if (!id && !x.single && !x.addLabel) throw notFound();
@@ -277,7 +282,7 @@ export async function getForm<C extends Base, P, W>(h: Host<C, P, W>, params: Re
       title: x.single ? x.label(c) : id ? null : (x.addLabel?.(c) ?? null),
       can_save: mayChange(o),
       ...some({ picks: x.single ? o.picks.map(pickJson) : [], head, tools: x.single || x.tools ? (await toolsOf(o)).filter((a) => x.single || a.withForm).map(actionJson(finds(h))) : [] }),
-      fields: form.fields.map(fieldJson(finds(h))),
+      fields: form.fields.filter((f) => !h.old || !MODERN_FIELDS.has(f.type)).map(fieldJson(finds(h))),
       values: form.values,
       rows: form.rows ?? {},
       pictures: form.pictures ?? {},
@@ -310,7 +315,7 @@ async function sentOf<C extends Base, P, W>(h: Host<C, P, W>, form: Form): Promi
       for (const name of names) {
         const value = from[name];
         const text = value === true ? "on" : typeof value === "string" ? value : typeof value === "number" ? String(value) : "";
-        if (text.length > 200_000) throw invalid({ [name]: "The request is too large." });
+        if (text.length > 400_000) throw invalid({ [name]: "The request is too large." });
         out[name] = text;
       }
     }
@@ -359,7 +364,7 @@ function dataOf(form: Form, sent: Sent, id: string | null, parent: string | null
 const said = (c: Base, ran: Ran) => (ran.message ? c.k(ran.message) : null);
 
 async function saved<C extends Base, P, W>(h: Host<C, P, W>, params: Record<string, string>, id: string | null, single = false): Promise<OwnerResult> {
-  const o = await open(h, params.collection);
+  const o = await open(h, params.collection, params.item);
   const { c, x } = o;
   if (!x.save || (single && !x.single)) throw notFound();
   if (!h.closed && !mayChange(o)) throw notAllowed();
@@ -384,7 +389,7 @@ export const updateItem = <C extends Base, P, W>(h: Host<C, P, W>, params: Recor
 export const saveSingle = <C extends Base, P, W>(h: Host<C, P, W>, params: Record<string, string>) => saved(h, params, null, true);
 
 export async function deleteItem<C extends Base, P, W>(h: Host<C, P, W>, params: Record<string, string>): Promise<OwnerResult> {
-  const o = await open(h, params.collection);
+  const o = await open(h, params.collection, params.item);
   const { c, x } = o;
   if (!x.remove) throw notFound();
   if (!h.closed && !mayChange(o)) throw notAllowed();
@@ -400,7 +405,7 @@ export async function deleteItem<C extends Base, P, W>(h: Host<C, P, W>, params:
 
 /** One of an entry's buttons, of a list's or a form's (`item` left out), or of lines chosen in a list (`items`). */
 export async function act<C extends Base, P, W>(h: Host<C, P, W>, params: Record<string, string>): Promise<OwnerResult> {
-  const o = await open(h, params.collection);
+  const o = await open(h, params.collection, params.item);
   const { c, x } = o;
   const body = bodyObject(h.req.body);
   const one = x.acts?.[params.action!];
@@ -426,7 +431,7 @@ export async function act<C extends Base, P, W>(h: Host<C, P, W>, params: Record
 }
 
 export async function moveItem<C extends Base, P, W>(h: Host<C, P, W>, params: Record<string, string>): Promise<OwnerResult> {
-  const o = await open(h, params.collection);
+  const o = await open(h, params.collection, params.item);
   const { c, x } = o;
   const step = bodyObject(h.req.body).step;
   if (!x.move) throw notFound();
@@ -443,7 +448,7 @@ export async function moveItem<C extends Base, P, W>(h: Host<C, P, W>, params: R
 
 /** 326 A file of an entry, or of the whole (`item` left out): an export, a paper. */
 export async function getFile<C extends Base, P, W>(h: Host<C, P, W>, params: Record<string, string>): Promise<OwnerResult> {
-  const { c, x } = await open(h, params.collection);
+  const { c, x } = await open(h, params.collection, params.item);
   const file = await x.files?.[params.file!]?.(c, params.item ?? "");
   if (!file) throw notFound();
   return { status: 200, file };

@@ -73,9 +73,10 @@ class ContentPictureField extends ConsumerWidget {
       ..uploading = true
       ..failed = false;
     try {
-      picture.upload = await ref
-          .read(contentSourceProvider)
-          .uploadPicture(picture.bytes!);
+      picture.upload = await contentSource(
+        ref.context,
+        ref,
+      ).uploadPicture(picture.bytes!);
     } on Object {
       picture.failed = true;
     }

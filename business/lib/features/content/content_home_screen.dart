@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/api/content_models.dart';
 import '../../core/routing/paths.dart';
-import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/l10n.dart';
@@ -43,16 +42,32 @@ class _ContentHomeScreenState extends ConsumerState<ContentHomeScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final q = _query.trim().toLowerCase();
+    final app = ContentScope.of(context);
+    final menus = ref.watch(contentMenus(app));
+    final client = menus.value?.app;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title ?? l10n.manageTitle)),
+      appBar: AppBar(
+        title: client == null
+            ? Text(widget.title ?? l10n.manageTitle)
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(isolate(client.name)),
+                  Text(
+                    isolate(client.client),
+                    style: TextStyle(fontSize: 13, color: context.yb.ink2),
+                  ),
+                ],
+              ),
+      ),
       body: RefreshIndicator(
         onRefresh: pullToRefresh(
           context,
-          () => ref.refresh(contentMenuProvider.future),
+          () => ref.refresh(contentMenus(app).future),
         ),
         child: AsyncBody(
-          value: ref.watch(contentMenuProvider),
-          onRetry: () => ref.invalidate(contentMenuProvider),
+          value: menus,
+          onRetry: () => ref.invalidate(contentMenus(app)),
           builder: (all) {
             final menu = ContentMenu(
               groups: all.groups,
@@ -206,7 +221,7 @@ class ContentKindTile extends ConsumerWidget {
                   onPressed: () => context.push(
                     Paths.contentFormOf(
                       kind.id,
-                      team: ref.read(staffMeProvider) != null,
+                      root: contentRoot(context, ref),
                     ),
                   ),
                 )

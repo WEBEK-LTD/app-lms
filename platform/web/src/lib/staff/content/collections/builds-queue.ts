@@ -56,7 +56,7 @@ export function buildFiles(c: AdminContent, build: Pick<Build, "artifacts">): Se
       : open.length < links.length
         ? c.w("Downloads aren't configured yet (FILES_SIGNING_SECRET).", "التنزيل غير مُعدّ بعد (FILES_SIGNING_SECRET).", "İndirmeler henüz ayarlanmadı (FILES_SIGNING_SECRET).")
         : c.w("Each link works for 15 minutes. Pull the page down for new ones.", "يعمل كل رابط 15 دقيقة. اسحب الصفحة لأسفل للحصول على روابط جديدة.", "Her bağlantı 15 dakika çalışır. Yenileri için sayfayı aşağı çekin."),
-    facts: links.map((l): Fact => (l.href ? { label: word(c, FILE_NAMES, l.kind), value: l.href, kind: "link" } : { label: word(c, FILE_NAMES, l.kind), value: c.w("Not available", "غير متاح", "Kullanılamıyor") })),
+    facts: links.map((l): Fact => (l.href ? { label: word(c, FILE_NAMES, l.kind), value: l.href, kind: "link", shown: c.w("Download", "تنزيل", "İndir") } : { label: word(c, FILE_NAMES, l.kind), value: c.w("Not available", "غير متاح", "Kullanılamıyor") })),
   };
 }
 

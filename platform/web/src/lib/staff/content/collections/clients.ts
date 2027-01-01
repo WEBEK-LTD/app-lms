@@ -635,8 +635,18 @@ function giftSaid(action: (data: FormData) => Promise<void>) {
   );
 }
 
+/** A client's app opened as they have it (lib/staff/content/as-client.ts): the phone knows this one and opens that app's own menu. */
+const asClient: AdminCollection = {
+  id: "as-client",
+  icon: "manage_accounts",
+  group: "clients",
+  permission: "clients.edit",
+  listed: false,
+  label: (c) => c.w("The client's app", "تطبيق العميل", "Müşterinin uygulaması"),
+};
+
 export const clientsArea: AdminArea = {
-  collections: [clients, clientApps, appBuilds, appUsers, appNotifications, appAnalytics, appMove, appCopy, planMove, ...clientParts],
+  collections: [clients, clientApps, appBuilds, appUsers, appNotifications, appAnalytics, appMove, appCopy, planMove, asClient, ...clientParts],
   says: CLIENT_SAYS,
   pages: {
     clients: "clients",

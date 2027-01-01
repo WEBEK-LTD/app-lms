@@ -948,8 +948,8 @@ describe("79.3 one client never reaches another's data through the Owner API", (
         }
       }
     }
-    // The ready messages of a gift card are the platform's, the same for everyone.
-    expect([...answered]).toEqual(["card-messages"]);
+    // The ready messages of a gift card are the platform's, the same for everyone; a share link's ID is a word the person made up, and the link is their own app's.
+    expect([...answered].sort()).toEqual(["card-messages", "share-links"]);
     expect(seen.size).toBeGreaterThan(50);
     expect(rowsOf([store, realty], theirIds)).toBe(before);
   }, 120_000);

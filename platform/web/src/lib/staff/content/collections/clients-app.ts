@@ -242,6 +242,7 @@ async function appDetail(c: AdminContent, id: string) {
     status: accountStatus(c, appState(client, license, c.now)),
     sections,
     children: [
+      ...(c.may("clients.edit") ? [{ collection: "as-client", label: c.w("Open the app as the client", "فتح التطبيق كما يراه العميل", "Uygulamayı müşteri gibi aç"), detail: c.w("Its content, look, sign-in, builds and stores", "محتواه ومظهره وتسجيل الدخول والنسخ والمتاجر", "İçeriği, görünümü, girişi, derlemeleri ve mağazaları"), to: { collection: "as-client", item: app.id } }] : []),
       { collection: "client-app-builds", label: c.w("Builds", "النسخ", "Derlemeler"), count: builds.length },
       ...(app.backend === "hosted"
         ? [

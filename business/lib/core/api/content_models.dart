@@ -73,7 +73,7 @@ class ContentKind {
 
 /// 326 Everything the person reaches, in its groups.
 class ContentMenu {
-  const ContentMenu({this.groups = const [], this.kinds = const []});
+  const ContentMenu({this.groups = const [], this.kinds = const [], this.app});
 
   factory ContentMenu.fromJson(Json json) => ContentMenu(
     groups: [
@@ -81,10 +81,17 @@ class ContentMenu {
         (id: str(g, 'id'), label: str(g, 'label')),
     ],
     kinds: listOf(json, 'items', ContentKind.fromJson),
+    app: switch (optObject(json, 'app')) {
+      final Json app => (name: str(app, 'name'), client: str(app, 'client')),
+      null => null,
+    },
   );
 
   final List<({String id, String label})> groups;
   final List<ContentKind> kinds;
+
+  /// A client's app opened by Yallapp's team.
+  final ({String name, String client})? app;
 }
 
 enum ContentAs { list, item, single }
@@ -289,6 +296,7 @@ class ContentFact {
     this.to,
     this.file,
     this.tone,
+    this.shown,
   ]);
 
   factory ContentFact.fromJson(Json json) => ContentFact(
@@ -298,6 +306,7 @@ class ContentFact {
     ContentTo.of(json, 'to'),
     optStr(json, 'file'),
     optStr(json, 'tone'),
+    optStr(json, 'shown'),
   );
 
   final String label;
@@ -308,6 +317,9 @@ class ContentFact {
   /// The file it opens; [value] is its name.
   final String? file;
   final String? tone;
+
+  /// What a link says instead of its address.
+  final String? shown;
 }
 
 class ContentLine {

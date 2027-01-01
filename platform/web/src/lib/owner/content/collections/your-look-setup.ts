@@ -1,13 +1,14 @@
-import { checkApiAction, connectPlatformAction, disconnectPlatformAction, releaseSiteAction, saveBrandingAction, saveWebsiteAction, uploadAssetAction } from "@/app/actions/dashboard";
+import { checkApiAction, chooseAppTypeAction, connectPlatformAction, disconnectPlatformAction, releaseSiteAction, saveBrandingAction, saveWebsiteAction, uploadAssetAction } from "@/app/actions/dashboard";
 import { saveStaffAppAction } from "@/app/actions/staff-app";
 import type { DashKey } from "@/i18n/dashboard";
 import { failedApiCheck } from "../../../app/api-check-notice";
 import { appLabel, licensePageName } from "../../../app/label";
-import { ENGINES, ownContentTitle, ownContentWords, type WebsiteChoice } from "../../../app/kinds";
+import { ENGINES, kindOf, KINDS, ownContentTitle, ownContentWords, type WebsiteChoice } from "../../../app/kinds";
 import { SETUP_STEPS, STEP_LABEL, stepStatus } from "../../../app/setup";
 import { siteMatch, siteRunsLine } from "../../../app/site-match";
 import { wordsLangOf } from "../../../app/start-language";
 import { RULES } from "../../../build-config/types";
+import { customAppOf } from "../../../custom-apps";
 import type { App } from "../../../data/types";
 import { appUrl, encryptionKey } from "../../../env";
 import { FREE_FONT_COUNT } from "../../../fonts/catalog";
@@ -24,8 +25,9 @@ import { staffAppKindOf, staffAppNameOf, staffAppOnPlan, staffAppPlaceOf } from 
 import { platformSetting } from "../../../settings/platform";
 import { appWords } from "../../../studio/app-words";
 import { chosenProjectDesign, projectDesignId, projectTemplateLayout, projectTemplateOf, projectTemplatePicture, projectTemplatesFor } from "../../../studio/project-templates";
-import { isStudioProject } from "../../../studio/section";
-import { getSwitches, noWebsiteFor, websiteOf, websiteOn } from "../../../switches";
+import { isStudioProject, STUDIO_ONLY_KINDS } from "../../../studio/section";
+import { mayUseRegularEditor } from "../../../regular-editor";
+import { appTypeOn, getSwitches, noWebsiteFor, websiteOf, websiteOn } from "../../../switches";
 import { teamCan } from "../../../team/permissions";
 import { day, fact, field, section } from "../build";
 import type { Act, Action, Collection, Content, Field, Option, Runs, Section, To } from "../types";
@@ -44,12 +46,13 @@ async function setupHead(c: Content): Promise<Section[]> {
   const s = await standingOf(c);
   const status = stepStatus(c.app, s.plan, s.plans);
   const complete = Object.values(status).every(Boolean);
-  const builds = await c.store.listBuildsByApp(c.app.id, 1);
+  const [builds, custom] = await Promise.all([c.store.listBuildsByApp(c.app.id, 1), customAppOf(c.store, c.app)]);
   return [
+    ...(custom ? [note(c.t("customApps.usesOwnLine"), "info", c.t("customApps.usesOwn", { name: custom.name }))] : []),
     ...(s.state === "expired" ? [note(c.t("phoneLook.planEnded"), "warn")] : s.state === "pending" && c.owner.client.status === "active" ? [note(c.t("phoneLook.waiting", { app: appName(c) }), "warn")] : []),
     {
       title: c.t("setup.steps"),
-      text: c.t(complete ? (builds.length ? "setup.completeBuilds" : "setup.complete") : "setup.firstBuild"),
+      text: `${c.t("setup.planLine", { app: appName(c), plan: s.info ? c.k(s.info.name) : c.t("overview.noPlan") })}\n${c.t(complete ? (builds.length ? "setup.completeBuilds" : "setup.complete") : "setup.firstBuild")}`,
       lines: SETUP_STEPS.filter((step) => step !== "app-type").map((step) => ({ title: c.k(STEP_LABEL[step]), ...(status[step] ? {} : { detail: c.t(COMING[step]!) }), status: status[step] ? pill(c.t("phoneLook.done"), "success") : pill(c.t("phoneLook.toDo"), "neutral"), to: STEP_AT[step] })),
     },
   ];
@@ -78,6 +81,32 @@ async function staffHead(c: Content): Promise<Section[]> {
             field.info("same", c.t("builds.staffChoiceSameHint"), { when: { field: "staffApp", is: ["same"] } }),
           ],
           values: { staffApp: place },
+        },
+      ],
+    },
+  ];
+}
+
+/** What the app is made for: another kind for a regular app, as the App type step has it. A Studio project's is chosen when it's made. */
+async function typeHead(c: Content): Promise<Section[]> {
+  const now = kindOf(c.app);
+  const may = !isStudioProject(c.app) && mayChoose(c) && (await mayUseRegularEditor(c.store, c.owner.client, c.owner.apps));
+  const [switches, { plan }] = await Promise.all([getSwitches(c.store), standingOf(c)]);
+  const kinds = may ? KINDS.filter((k) => !STUDIO_ONLY_KINDS.has(k.id) && (k.engine === c.app.appType || appTypeOn(switches, k.engine, plan))) : [];
+  return [
+    {
+      title: c.t("setup.appType"),
+      facts: [fact(c.t("setup.appType"), c.k(now.name))],
+      actions: [
+        kinds.length > 1 && {
+          id: "app-type",
+          label: c.t("overview.changeType"),
+          confirm: c.t("phoneLook.changeTypeAsk"),
+          fields: [
+            field.select("kind", c.t("setup.whatKind"), kinds.map((k) => ({ value: k.id, label: c.k(k.name) })), { required: true, hint: c.t("setup.whatKindText") }),
+            ...kinds.map((k) => field.info(`about_${k.id}`, `${c.k(k.description)}\n${c.k(k.requires)}`, { when: { field: "kind", is: [k.id] } })),
+          ],
+          values: { kind: now.id },
         },
       ],
     },
@@ -146,6 +175,7 @@ const source: Collection = {
     const failed = await failedApiCheck(c.store, c.app);
     return [
       ...(await setupHead(c)),
+      ...(await typeHead(c)),
       ...(switchedOff ? [note(c.t("setup.switchedOff"), "warn")] : []),
       ...(c.app.backend === "hosted" && !c.app.connector ? [note(c.t("setup.movedHosted"))] : []),
       ...(failed ? [note(c.k(failed.body), "warn", c.k(failed.title))] : []),
@@ -248,6 +278,7 @@ const source: Collection = {
     },
   },
   acts: {
+    "app-type": { action: says(async (data) => chooseAppTypeAction(data), (to, who) => (/unavailable=1/.test(to) ? { ok: false, message: who.t("setup.unavailable") } : { ok: true, message: who.t("phoneLook.typeSaved") })) },
     release: { action: says(async () => releaseSiteAction(), (_to, who) => ({ ok: true, message: who.t("license.released") })), permission: "billing" },
     "staff-app": { action: says(async (data) => saveStaffAppAction(data), (_to, who) => ({ ok: true, message: who.t("builds.staffSaved") })), permission: "settings" },
     "check-api": {

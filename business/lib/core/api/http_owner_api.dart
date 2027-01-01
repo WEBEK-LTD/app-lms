@@ -2165,6 +2165,8 @@ class HttpContentSource implements ContentSource {
       '${item == null ? '' : '/items/${Uri.encodeComponent(item)}'}';
 
   Map<String, dynamic> _query(String? parent, Map<String, String> picks) => {
+    // What this app draws: every kind of field.
+    'v': 2,
     'parent': ?parent,
     for (final e in picks.entries) 'pick.${e.key}': e.value,
   };

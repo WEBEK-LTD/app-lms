@@ -4,7 +4,7 @@ import { MAX_SPACE, newSection, ownText, untranslated } from "../../../site-edit
 import { ALIGNS, BACKGROUNDS, DEVICES, LEVELS, MOTIONS, WIDTHS, type Align, type Background, type Device, type Level, type Motion, type PerDevice, type SectionItem, type SiteDocument, type SiteSection, type Width } from "../../../site-editor/types";
 import { ITEM_ICONS, newSectionId, widgetInfo, widgetsFor, type WidgetField, type WidgetInfo } from "../../../site-editor/widgets";
 import { fact, field, joined, section as group } from "../../../owner/content/build";
-import type { Field, FormValues, Option, Section } from "../../../owner/content/types";
+import type { Field, Form, FormValues, Option, Section } from "../../../owner/content/types";
 import { button, choices, on, status, word, type Words } from "../build";
 import type { AdminCollection, AdminContent } from "../types";
 import { carried, carry, hashOf, hidden, pictureFields, pictureOf, said, shownPicture, wholeIn, type Answer, type Carried } from "./content-editing";
@@ -41,6 +41,29 @@ const ICONS: Words = {
   workspace_premium: ["Medal", "وسام", "Madalya"],
   lock: ["Lock", "قفل", "Kilit"],
   link: ["Link", "رابط", "Bağlantı"],
+  grid_view: ["Grid", "شبكة", "Izgara"],
+  tune: ["Settings sliders", "أدوات ضبط", "Ayar sürgüleri"],
+  task_alt: ["Task done", "مهمة منجزة", "Tamamlanan görev"],
+  dashboard_customize: ["Arrange a board", "تخصيص لوحة", "Pano düzenleme"],
+  play_circle: ["Play", "تشغيل", "Oynat"],
+  compare: ["Before and after", "قبل وبعد", "Önce ve sonra"],
+  local_taxi: ["Taxi", "سيارة أجرة", "Taksi"],
+  local_shipping: ["Delivery truck", "شاحنة توصيل", "Teslimat kamyonu"],
+  local_florist: ["Flower", "زهرة", "Çiçek"],
+  checkroom: ["Clothes", "ملابس", "Giyim"],
+  spa: ["Beauty and spa", "تجميل وسبا", "Güzellik ve spa"],
+  child_care: ["Baby care", "رعاية الأطفال", "Bebek bakımı"],
+  toys: ["Toys", "ألعاب", "Oyuncaklar"],
+  chair: ["Furniture", "أثاث", "Mobilya"],
+  living: ["Living room", "غرفة معيشة", "Oturma odası"],
+  devices: ["Devices", "أجهزة", "Cihazlar"],
+  computer: ["Computer", "كمبيوتر", "Bilgisayar"],
+  directions_car: ["Car", "سيارة", "Araba"],
+  menu_book: ["Book", "كتاب", "Kitap"],
+  help: ["Help", "مساعدة", "Yardım"],
+  edit_note: ["Writing", "كتابة", "Yazı"],
+  compare_arrows: ["Comparison arrows", "سهما مقارنة", "Karşılaştırma okları"],
+  code: ["Code", "أكواد", "Kod"],
 };
 const PICTURES = [".png", ".jpg", ".jpeg", ".webp"];
 const GONE: Answer = { ok: false, error: "This section isn't on the page any more." };
@@ -346,7 +369,6 @@ export const siteSections: AdminCollection = {
       ],
       actions: [
         ...(info.single ? [] : [button("duplicate", c.w("Duplicate", "نسخ", "Kopyala"))]),
-        // The header's and footer's parts show on every device: they have no such settings on the website.
         ...DEVICES.map((d) => button(`show-${d}`, advanced.show[d] ? c.w(`Hide on: ${word(c, DEVICE_WORDS, d)}`, `إخفاء على ${word(c, DEVICE_WORDS, d)}`, `Gizle: ${word(c, DEVICE_WORDS, d)}`) : c.w(`Show on: ${word(c, DEVICE_WORDS, d)}`, `إظهار على ${word(c, DEVICE_WORDS, d)}`, `Göster: ${word(c, DEVICE_WORDS, d)}`))),
         ...(info.items && s.items.length && s.items.length < info.items.max
           ? [button("copy-item", c.w(`Duplicate a ${info.items.noun}`, `نسخ ${noun!.one[1]} من القائمة`, `Bir ${noun!.one[2]} kopyala`), { fields: [field.select("item", c.w("Which", "أي واحد", "Hangisi"), s.items.map((item, i) => ({ value: item.id, label: `${i + 1}. ${readText(item.content, lang, info.items!.fields.find((f) => f.kind === "line" || f.kind === "text")!)}` })), { required: true })], values: { item: s.items[0]!.id } })]
@@ -354,7 +376,7 @@ export const siteSections: AdminCollection = {
       ],
     };
   },
-  form: async (c, id) => {
+  form: async (c, id): Promise<Form | null> => {
     const o = await openPage(c.store, c.parent);
     if (!o) return null;
     if (!id) {

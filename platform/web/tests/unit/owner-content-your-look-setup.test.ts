@@ -1,7 +1,6 @@
 import { phoneWith, PASSWORD, textsOf, world, type Phone } from "./owner-content-kit";
 import { buttonOf, handed, lineOf, pngOf, readyShop, saysOf, type Handed } from "./owner-content-your-kit";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { newId } from "@/lib/crypto/tokens";
 import { hashPassword } from "@/lib/auth/password";
 import { clearPlatformSettingsCache, encryptSetting } from "@/lib/settings/platform";
 import { shopifyToken } from "@/lib/hosted/connectors";
@@ -135,9 +134,9 @@ describe("326 Where the app's content comes from", () => {
   });
 
   it("warns before people who sign in by email only are left out", async () => {
-    await world.store.createAppUser({ id: newId(), appId: phone.app.id, email: "sara@people.test", phone: null, name: "Sara", createdAt: NOW, updatedAt: NOW } as never);
+    await world.store.createHostedUser({ appId: phone.app.id, phone: null, name: "Sara", email: "sara@people.test", city: null, now: NOW });
     const form = await hand.form("app-source");
-    if (!field(form, "confirmEmailOff")) return expect.fail("no warning");
+    expect(field(form, "confirmEmailOff").when.is).toContain("shopify");
     const refused = await hand.settle("app-source", { choice: "shopify", siteUrl: "https://atlas.test", shopDomain: "atlas.myshopify.com", storefrontToken: "x" });
     expect(Object.keys(refused.body.errors)).toEqual(["confirmEmailOff"]);
   });
@@ -152,6 +151,18 @@ describe("326 Where the app's content comes from", () => {
     const moved = await hand.press("app-source", "staff-app", { values: { staffApp: to } });
     expect(moved.status, JSON.stringify(moved.body)).toBe(200);
     expect(buttonOf(await hand.form("app-source"), "staff-app").values.staffApp).toBe(to);
+  });
+
+  it("changes what a regular app is made for, as the App type step does", async () => {
+    const button = buttonOf(await hand.form("app-source"), "app-type");
+    expect(button.values.kind).toBe("store");
+    expect(button.fields[0].options.map((o: Json) => o.value)).not.toContain("school");
+    const moved = await hand.press("app-source", "app-type", { values: { kind: "events" } });
+    expect(moved.status, JSON.stringify(moved.body)).toBe(200);
+    expect(await app()).toMatchObject({ appType: "events", websiteDoneAt: null });
+    expect((await hand.form("app-source")).fields[0].options.map((o: Json) => o.value)).not.toContain("shopify");
+    await shop({ section: "studio" });
+    expect(buttonOf(await hand.form("app-source"), "app-type")).toBeUndefined();
   });
 
   it("is only shown, not changed, by someone of the team", async () => {
@@ -207,7 +218,7 @@ describe("326 The app's name, icon, logo, colours and design", () => {
 
   it("is said whole in Arabic and Turkish, for a WordPress site and a Studio project too", async () => {
     for (const language of ["ar", "tr"] as const) {
-      for (const more of [{}, { backend: "wordpress", connector: null, siteUrl: "https://atlas.test" }, { appType: "school", section: "studio" }, { appType: "courses", backend: "setup_requested", setupRequestedAt: days(-1), connector: null }] as never[]) {
+      for (const more of [{}, { backend: "wordpress", connector: null, siteUrl: "https://atlas.test" }, { appType: "school", section: "studio" }, { appType: "lms", backend: "setup_requested", setupRequestedAt: days(-1), connector: null }] as never[]) {
         await shop(more, language);
         for (const id of ["app-source", "app-identity"]) {
           const body = await hand.form(id);

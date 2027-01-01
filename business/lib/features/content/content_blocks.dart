@@ -598,13 +598,13 @@ class _FactLineState extends ConsumerState<FactLine> {
                     style: TextStyle(fontSize: 13, color: c.ink2),
                   ),
                   const SizedBox(height: 2),
-                  ltr
+                  ltr && fact.shown == null
                       ? Text(
                           value,
                           textDirection: TextDirection.ltr,
                           style: style,
                         )
-                      : OwnText(value, style: style),
+                      : OwnText(fact.shown ?? value, style: style),
                 ],
               ),
             ),
@@ -902,14 +902,16 @@ class _OptionsState extends State<_Options> {
 /// 326 Reads a file of an entry (or of its whole kind) and opens it on the
 /// phone.
 OpenFile contentFileOpener(
+  BuildContext context,
   WidgetRef ref,
   String kind, {
   String? id,
   String? parent,
   Map<String, String> picks = const {},
 }) => (file, name) async {
-  final bytes = await ref
-      .read(contentSourceProvider)
-      .file(kind, file, id: id, parent: parent, picks: picks);
+  final bytes = await contentSource(
+    context,
+    ref,
+  ).file(kind, file, id: id, parent: parent, picks: picks);
   await ref.read(fileDeskProvider).open(name, bytes);
 };

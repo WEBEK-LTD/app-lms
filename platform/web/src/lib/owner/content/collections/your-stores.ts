@@ -90,7 +90,7 @@ const nextPages = (c: Content): Section => ({
   lines: [
     line(c.t("publishing.reviewTitle"), null, { to: { collection: "store-review" } }),
     line(c.t("phonePublish.playKey"), c.t("publishing.auto.title"), { to: { collection: "store-accounts" } }),
-    line(c.t("publishing.moreStores"), null, { to: { collection: "more-stores" } }),
+    line(c.t("publishing.moreStores"), c.t("publishing.moreStoresYours"), { to: { collection: "more-stores" } }),
     line(c.t("publishing.links"), null, { to: { collection: "app-links" } }),
     line(c.t("downloadPage.title"), null, { to: { collection: "download-page" } }),
   ],

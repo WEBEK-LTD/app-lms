@@ -21,6 +21,12 @@ import type { Content } from "./types";
 
 type OwnerHost = engine.Host<Content, TeamPermission, OwnerContext>;
 
+/** 1.0.10 and older. The version is the one it signed in with: an app that says `v` is newer whatever it was. */
+function before326(version: string | null): boolean {
+  const [major = 0, minor = 0, patch = 0] = (version ?? "").split(".").map((n) => Number.parseInt(n, 10) || 0);
+  return version !== null && (major * 1_000_000 + minor * 1000 + patch) < 1_000_011;
+}
+
 function hostOf(owner: OwnerContext, app: App): OwnerHost {
   const c: Content = {
     owner,
@@ -43,6 +49,7 @@ function hostOf(owner: OwnerContext, app: App): OwnerHost {
     c,
     collections: COLLECTIONS.filter((x) => x.has?.(app) ?? true),
     may: (permission) => teamCan(owner.access, permission, app.id),
+    old: owner.req.query.get("v") === null && before326(owner.device.appVersion),
     closed: app.movedAt !== null && app.movedAt !== undefined,
     run: (action, data) => runAction(owner, app, action, data),
     waiting: (ids) => waitingUploads(place, ids),

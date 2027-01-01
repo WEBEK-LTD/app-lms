@@ -3,7 +3,7 @@ import { countryName, countryOptions } from "../../../account/country";
 import { audienceIsEveryone, audiencePeople, cleanAudience, resolveAudience } from "../../../mailing/audience";
 import type { MailAudience, MailCampaign } from "../../../mailing/types";
 import { count, day, dayTime, field, section } from "../../../owner/content/build";
-import type { Field, Section } from "../../../owner/content/types";
+import type { Field, Form, Section } from "../../../owner/content/types";
 import { PLANS } from "../../../plans";
 import { getPlans } from "../../../settings/platform";
 import { APP_TYPE_SWITCHES } from "../../../switches";
@@ -321,7 +321,7 @@ export const mailAudiences: AdminCollection = {
       sections: [{ title: c.w("Filters", "التصفية", "Filtreler"), text: describeAudience(c, s.audience) }, countSection(c, await reachOf(c, s.audience), audiencePeople(s.audience))],
     };
   },
-  form: async (c, id) => {
+  form: async (c, id): Promise<Form | null> => {
     const s = id ? (await c.store.listMailSegments()).find((x) => x.id === id) : null;
     if (id && !s) return null;
     const audience = s?.audience ?? {};

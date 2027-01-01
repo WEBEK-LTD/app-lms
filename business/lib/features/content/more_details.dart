@@ -20,7 +20,7 @@ import 'content_runner.dart';
 final moreItemProvider = FutureProvider.autoDispose
     .family<ContentItem?, (String, String)>((ref, of) async {
       try {
-        return await ref.watch(contentSourceProvider).item(of.$1, of.$2);
+        return await ref.watch(contentSources(null)).item(of.$1, of.$2);
       } on ApiException catch (e) {
         if (const {403, 404}.contains(e.statusCode)) return null;
         rethrow;
@@ -55,6 +55,10 @@ class MoreDetails extends ConsumerStatefulWidget {
 
 class _MoreDetailsState extends ConsumerState<MoreDetails>
     with AutomaticKeepAliveClientMixin, ContentRunner {
+  @override
+  OpenFile get files =>
+      contentFileOpener(context, ref, widget.kind, id: widget.id);
+
   /// The change was made here, and what it left is read already.
   bool _mine = false;
 
@@ -81,9 +85,10 @@ class _MoreDetailsState extends ConsumerState<MoreDetails>
   Future<void> _act(ContentAction action) async {
     final acted = await press(
       action,
-      (input) => ref
-          .read(contentSourceProvider)
-          .act(widget.kind, action.id, id: widget.id, input: input),
+      (input) => contentSource(
+        context,
+        ref,
+      ).act(widget.kind, action.id, id: widget.id, input: input),
     );
     if (acted == null || !mounted) return;
     ref.invalidate(moreItemProvider(_of));
@@ -130,7 +135,7 @@ class _MoreDetailsState extends ConsumerState<MoreDetails>
             padded: true,
             busy: busy,
             onAction: _act,
-            onFile: contentFileOpener(ref, widget.kind, id: widget.id),
+            onFile: files,
           ),
           // They are about the first part (the return, the payment).
           if (i == 0) ?buttons,

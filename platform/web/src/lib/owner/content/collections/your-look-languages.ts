@@ -69,7 +69,7 @@ const languages: Collection = {
     return [
       {
         title: null,
-        text: c.t("languages.orderText"),
+        text: [c.t("languages.listText"), c.t("languages.orderText"), now.available.length >= MAX_LANGUAGES ? c.t("languages.atMax", { max: MAX_LANGUAGES }) : null].filter(Boolean).join("\n"),
         tiles: [
           { label: c.t("languages.statTranslatedShare"), value: `${count(c, totals.total ? Math.floor((totals.done / totals.total) * 100) : 100)}%`, detail: c.t("languages.textsDone", { done: count(c, totals.done), total: count(c, totals.total) }) },
           { label: c.t("languages.inApp"), value: count(c, now.available.length), detail: limit ? `${info?.name}: ${count(c, limit)}` : null },

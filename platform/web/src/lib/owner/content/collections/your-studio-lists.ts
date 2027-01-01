@@ -178,7 +178,7 @@ const isMap = (node: Node) => node.type === "map_header";
 
 export const LISTS = {
   entries: entryList((node) => node.type, {
-    has: (node) => node.type !== "quiz_questions" && node.type in ENTRIES,
+    has: (node) => node.type in ENTRIES,
     label: (k, node) => k.c.tk(`studio.pm_entries_${node.type}`),
     get: (node) => node.entries ?? [],
     set: (_node, entries) => ({ entries }),

@@ -87,7 +87,7 @@ class _Home extends ConsumerWidget {
         ('addon_tasks', 'addon-tasks'),
         ('payouts', 'payouts'),
       ])
-        key: Paths.contentTo(ContentTo(kind), team: true),
+        key: Paths.contentTo(ContentTo(kind), root: TeamPaths.root),
     };
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),

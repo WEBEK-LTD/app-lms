@@ -34,11 +34,9 @@ class MoreScreen extends ConsumerWidget {
     final app = ref.watch(currentAppProvider);
     // Signing out: the screen goes as the router moves on.
     if (me == null || app == null) return const SizedBox.shrink();
-    final config = ref.watch(configProvider);
     final version = ref.watch(appVersionProvider).value;
     final f = app.features;
     final inTabs = tabsFor(context, app).map((t) => t.path).toSet();
-    final lang = context.lang;
 
     Widget tile(
       IconData icon,
@@ -479,12 +477,11 @@ class MoreScreen extends ConsumerWidget {
             tile(
               AppIcons.deleteAccount,
               l10n.deleteAccount,
-              () => openLink(
+              () => openContent(
                 context,
                 ref,
-                config.websitePage('/delete-account', lang),
+                const ContentTo('delete-account', as: ContentAs.item),
               ),
-              external: true,
             ),
           ]),
           const SizedBox(height: 24),

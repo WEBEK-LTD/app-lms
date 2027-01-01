@@ -16,7 +16,7 @@ import { pageColoursOf } from "../../../studio/page-colours";
 import { launchPictures, withLaunchPictures } from "../../../studio/screens";
 import { appLabel } from "../../../app/label";
 import { field } from "../build";
-import type { Action, Collection, Content, Field, Section } from "../types";
+import type { Action, Collection, Content, Detail, Field, Section } from "../types";
 import { keep as keepHere, kept } from "./your-look-kit";
 import { applyFile, keepDesign, refusedText } from "./your-studio-designs";
 import { doing, draftOf, draftState, draftTools, gone, keep, pageOf, Refused, saved, studioOnly, wrong, draftActs } from "./your-studio-draft";
@@ -239,7 +239,7 @@ export const importing: Collection = {
   has: studioOnly,
   shown: designedHere,
   label: (c) => c.t("studio.importTitle"),
-  detail: async (c) => {
+  detail: async (c): Promise<Detail> => {
     const [read, figma] = await Promise.all([kept<ImportRead>(c, c.app, READ), kept<Figma>(c, c.app, FIGMA)]);
     const frames = figma?.frames ?? [];
     const first = frames.filter((f) => !/logo|brand|mark/i.test(f.name)).slice(0, 1).map((f) => f.id);

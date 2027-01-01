@@ -6,7 +6,7 @@ import { getMediaStorage } from "../../../media/storage";
 import { isEditorRefused } from "../../../pages/editor-access";
 import { SHAPE_NAMES } from "../../../pages/picture-library";
 import { fact, field } from "../build";
-import type { Collection, Content, Row } from "../types";
+import type { Collection, Content, Detail, Row } from "../types";
 import { removesBy, savesBy, studioOnly } from "./your-studio-draft";
 
 /** 326 What a Studio project's forms choose from: its pictures and videos, and the fonts of its own. */
@@ -60,9 +60,10 @@ export const fonts: Collection = {
   empty: (c) => c.t("phoneStudio.noFonts"),
   head: async (c) => [{ title: null, text: c.t("pages.ownFontsIntro") }],
   list: async (c) => (await ownFonts(c)).map((f) => ({ id: f.id, title: f.family, subtitle: weightsOf(c, f.weights), meta: [formatBytes(f.sizeBytes)] })),
-  detail: async (c, id) => {
+  detail: async (c, id): Promise<Detail | null> => {
     const font = (await ownFonts(c)).find((f) => f.id === id);
-    return font && { title: font.family, subtitle: weightsOf(c, font.weights), sections: [{ title: null, facts: [fact(c.t("media.size"), formatBytes(font.sizeBytes))] }], canEdit: false, deleteText: c.t("phoneStudio.deleteFont") };
+    if (!font) return null;
+    return { title: font.family, subtitle: weightsOf(c, font.weights), sections: [{ title: null, facts: [fact(c.t("media.size"), formatBytes(font.sizeBytes))] }], canEdit: false, deleteText: c.t("phoneStudio.deleteFont") };
   },
   form: async (c, id) =>
     id

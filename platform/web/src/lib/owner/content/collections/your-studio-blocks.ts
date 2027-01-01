@@ -19,7 +19,7 @@ import { appWord, type AppWord } from "../../../studio/app-words";
 import { field } from "../build";
 import type { Action, Act, Collection, Content, Option, Row, Section } from "../types";
 import { Answers, applied, formOf, shownUrl, when, controlsOf, type Control } from "./your-studio-controls";
-import { changes, doing, draftActs, draftOf, draftTools, gone, moves, onPage, pageOf, planOf, Refused, removes, savesDraft, studioOnly, wrong, type Ask } from "./your-studio-draft";
+import { changes, doing, draftActs, draftOf, draftTools, gone, keep, moves, onPage, pageOf, planOf, Refused, removes, savesDraft, studioOnly, wrong, type Ask } from "./your-studio-draft";
 import { byHand, colourControls, contentControls, firstByHand, fromStoriesPage, holderName, motionControls, placeControls, shapeControls, showControls, sizeControls, sizeOf, tapControls, textControls, type Spot } from "./your-studio-element";
 import { designWords, devicePick, fitOf, kitOf, languagePick, opensName, premiumWords, type Kit } from "./your-studio-kit";
 import { listsOf, partsParent } from "./your-studio-lists";
@@ -93,7 +93,10 @@ const formAct = (group: Group, first?: (k: Kit, s: Spot) => Partial<StudioNode>)
     const k = await kitOf(c);
     const s = here ? spotOf(k, here.page, id) : null;
     if (!here || !s) throw gone(c);
-    const patch = await changed(k, s, await group(k, s), new Answers(c, sent), first?.(k, s));
+    const controls = await group(k, s);
+    // A size sent back as it was shown stays automatic.
+    if (first && Object.entries(formOf(s.shown, controls).values).every(([name, value]) => (sent.values[name] ?? "") === value)) return layout;
+    const patch = await changed(k, s, controls, new Answers(c, sent), first?.(k, s));
     return onPage(layout, here.slug, c, (page) => (Object.keys(patch).length ? updateNode(page, id, patch) : page));
   });
 
@@ -128,10 +131,11 @@ const clip = async (c: Content, change: Clip) => getBlobStore().put(clipKey(c), 
 
 // What can be added
 
-function offered(k: Kit, e: Pick<ElementInfo, "only" | "shops">): boolean {
+function offered(k: Kit, e: Pick<ElementInfo, "only" | "shops"> & { type?: string }): boolean {
   const { type, vertical } = k.kind;
   const mine = { marketplace: vertical === "marketplace", academy: type === "lms", orders: type === "food", trips: type === "delivery" || type === "rides", school: type === "school", store: k.source === "products" };
-  return (!e.only || mine[e.only]) && offeredToShop(e, shopElementsOf(k.c.app));
+  // A list of categories the app doesn't have can never be filled in.
+  return (!e.only || mine[e.only]) && offeredToShop(e, shopElementsOf(k.c.app)) && (e.type !== "categories" || k.categorySources.length > 0);
 }
 
 /** Everything the editor's side panel offers: its elements, the premium maps and the ready sections, each under its group's name. */
@@ -182,8 +186,52 @@ function made(k: Kit, kind: string): StudioNode | null {
   const info = ELEMENTS.find((e) => e.type === id && e.preset === preset && offered(k, e));
   if (!info) return null;
   const node = newNode(info.type, { source: info.type === "categories" ? (k.categorySources[0] ?? null) : k.source, brand: c.app.primaryColor, text: (key) => appWord(main, NEW_WORDS[key], app), orders: k.kind.vertical === "marketplace" ? "market_order" : "food_order", preset: info.preset, premiumWords: premium.motion, premium: premium.content });
+  // An entry of it that opens a screen this app doesn't have opens nothing yet.
+  const screens = k.screens.map((x) => x.value);
+  if (node.entries?.some((e) => e.action?.type === "screen" && !screens.includes(e.action.screen!))) return { ...node, entries: node.entries.map((e) => (e.action?.type === "screen" && !screens.includes(e.action.screen!) ? { ...e, action: null } : e)) };
   const translations = info.type === "text" ? wordTranslations("newText", main, languages, app) : undefined;
   return translations ? { ...node, translations } : node;
+}
+
+/** What some elements can't be without: asked for as they are added (the editor keeps them unsaved until then). */
+interface Needed {
+  picture?: string;
+  before?: string;
+  after?: string;
+  video?: string;
+}
+const NEEDS = { "new:image": ["picture"], "new:gallery": ["photos"], "new:before_after": ["before", "after"], "new:video": ["video"] } as const;
+const PHOTOS_AT_ONCE = 10;
+function neededBy(k: Kit): Control<Needed>[] {
+  const { c } = k;
+  const f = controlsOf<Needed>(c, k.place);
+  return [
+    ...when<Needed>("kind", ["new:image"], [f.photo("picture", c.t("studio.picture"))]),
+    ...when<Needed>("kind", ["new:gallery"], [{ fields: () => [field.pictures("photos", c.t("studio.pmPhotos"), PHOTOS_AT_ONCE), field.many("photos.pick", c.t("phoneStudio.pickPicture"), [], { from: { collection: "studio-pictures", picks: { kind: "image" } }, hint: c.t("phoneStudio.pickPictureHint") })], values: () => ({ "photos.pick": "[]" }), pictures: () => ({ photos: [] }) }]),
+    ...when<Needed>("kind", ["new:before_after"], [f.photo("before", c.t("studio.pmBefore")), f.photo("after", c.t("studio.pmAfter"))]),
+    ...when<Needed>("kind", ["new:video"], [f.photo("video", c.t("studio.videoUrl"), { kind: "video" })]),
+  ];
+}
+
+async function withNeeded(k: Kit, kind: string, node: StudioNode, v: Answers): Promise<StudioNode> {
+  const { c } = k;
+  const names = NEEDS[kind as keyof typeof NEEDS] as readonly string[] | undefined;
+  if (!names) return node;
+  if (kind === "new:gallery") {
+    const photos: string[] = [];
+    for (const file of v.picture("photos").added) photos.push(await keep.picture(c, file));
+    for (const id of v.many("photos.pick").slice(0, PHOTOS_AT_ONCE)) {
+      const url = await keep.chosen(id);
+      if (url) photos.push(url);
+    }
+    if (!photos.length) throw wrong("photos", c.t("phoneStudio.needsPicture"));
+    return { ...node, images: photos.map((image_url) => ({ image_url, caption: null })) };
+  }
+  const given = await applied<Needed>({}, neededBy(k), v);
+  const missing = names.find((name) => !given[name as keyof Needed]);
+  if (missing) throw wrong(missing, c.t(missing === "video" ? "phoneStudio.needsVideo" : "phoneStudio.needsPicture"));
+  if (kind === "new:before_after") return { ...node, images: [given.before!, given.after!].map((image_url, i) => ({ caption: null, ...node.images?.[i], image_url })) };
+  return kind === "new:video" ? { ...node, video_url: given.video } : { ...node, image_url: given.picture };
 }
 
 /** Where something goes in what the list is of. */
@@ -284,7 +332,7 @@ async function detailOf(c: Content, id: string) {
     { title: t("studio.motion"), text: motionOff ? t("phoneStudio.motionOff") : null, actions: [await action("motion", t("phoneStudio.changeMotion"))] },
     { title: t("phoneStudio.whereShown"), facts: [{ label: t("studio.whoSees"), value: t(node.visibility === "signed_in" ? "studio.signedIn" : node.visibility === "signed_out" ? "studio.signedOut" : "studio.everyone") }, node.platforms ? { label: t("studio.showsOn"), value: node.platforms.map((p) => t(`studio.${p}`)).join(" · ") } : null], actions: [await action("shows", t("phoneStudio.changeShows"))] },
   ].filter((x) => !("facts" in x) || x.title !== t("studio.whenTapped") || x.actions?.some(Boolean));
-  const actions: (Action | null)[] = [
+  const actions: (Action | null | false)[] = [
     !root && { id: node.hidden ? "show" : "hide", label: t(node.hidden ? "studio.showInApp" : "studio.hideInApp") },
     inList && { id: "duplicate", label: t("studio.duplicate") },
     inList && { id: "move_to", label: t("phoneStudio.moveTo"), fields: [field.select("into", t("phoneStudio.into"), holders(c, s.page, id), { required: true }), field.select("at", t("phoneStudio.at"), [{ value: "end", label: t("phoneStudio.atEnd") }, { value: "start", label: t("phoneStudio.atStart") }])], values: { into: s.parent!.id, at: "end" } },
@@ -294,7 +342,7 @@ async function detailOf(c: Content, id: string) {
     { id: "copy_style", label: t("studio.copyStyle") },
     copied.style ? { id: "paste_style", label: t("studio.pasteStyle") } : null,
     { id: "save_template", label: t("studio.saveAsTemplate"), fields: [field.text("name", t("studio.templateName"), { required: true, max: 60 })], values: {} },
-  ].map((a) => a || null);
+  ];
   return {
     title: elementName(c, node),
     subtitle: root ? t("phoneStudio.thePage") : t("studio.inside", { parent: !s.parent || s.parent.id === s.page.body.id ? t("studio.pageRoot") : holderName(k, s) }),
@@ -363,8 +411,7 @@ export const blocks: Collection = {
     const here = await opened(c);
     if (!here || id || !holdsChildren(here.holder)) return null;
     const k = await kitOf(c);
-    const picture = when<{ picture?: string }>("kind", ["new:image"], [controlsOf<{ picture?: string }>(c, k.place).photo("picture", c.t("studio.picture"))]);
-    const shown = formOf<{ picture?: string }>({}, picture);
+    const shown = formOf<Needed>({}, neededBy(k));
     return { fields: [field.select("kind", c.t("phoneStudio.kind"), kindsOf(k), { required: true, hint: c.t("phoneStudio.kindHint") }), ...shown.fields, field.select("at", c.t("phoneStudio.at"), places(c, here.holder))], values: { kind: "new:text", at: "end", ...shown.values }, pictures: shown.pictures };
   },
   save: savesDraft(async ({ c, sent }, layout) => {
@@ -374,11 +421,7 @@ export const blocks: Collection = {
     const v = new Answers(c, sent);
     let node = made(k, v.text("kind"));
     if (!node) throw wrong("kind", c.t("phoneStudio.choose"));
-    if (v.text("kind") === "new:image") {
-      const [control] = [controlsOf<{ picture?: string }>(c, k.place).photo("picture", "")];
-      const { picture } = await control.apply!({}, v);
-      if (picture) node = { ...node, image_url: picture };
-    }
+    node = await withNeeded(k, v.text("kind"), node, v);
     if (node.type === "text" && !node.color && v.text("kind") === "new:text") node = { ...node, ...textColourFor(here.page.body, here.holder.id) };
     return onPage(layout, here.slug, c, (page) => insertNode(page, here.holder.id, node, indexFor(here.holder, v.text("at"))));
   }),

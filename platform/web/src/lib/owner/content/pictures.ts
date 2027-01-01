@@ -31,7 +31,7 @@ export interface Place {
   store: DataStore;
   now: Date;
 }
-export const ownerPlace = (ctx: OwnerContext): Place => ({ key: ctx.client.id, who: ctx.user.id, store: ctx.deps.store, now: ctx.deps.now });
+export const ownerPlace = (ctx: OwnerContext): Place => ({ key: ctx.client.id, who: (ctx.staff ?? ctx.user).id, store: ctx.deps.store, now: ctx.deps.now });
 
 const keyOf = (place: Place, id: string) => `${PREFIX}${id.slice(0, 8)}/${place.key}/${id}`;
 const newUpload = (place: Place) => `${place.now.toISOString().slice(0, 10).replace(/-/g, "")}-${newId()}`;

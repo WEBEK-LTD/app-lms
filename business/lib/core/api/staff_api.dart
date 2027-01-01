@@ -11,6 +11,9 @@ abstract class StaffApi {
   /// 326 The whole admin, page by page.
   ContentSource get content;
 
+  /// 326 A client's app, as the client has it.
+  ContentSource clientContent(String appId);
+
   Future<Session> refresh(String refreshToken);
   Future<void> signOut();
   Future<StaffMe> me();
@@ -113,6 +116,10 @@ class HttpStaffApi implements StaffApi {
 
   @override
   late final ContentSource content = HttpContentSource(_http, '/staff');
+
+  @override
+  ContentSource clientContent(String appId) =>
+      HttpContentSource(_http, '/staff/apps/${Uri.encodeComponent(appId)}');
 
   @override
   Future<Paged<StaffContract>> contracts({int page = 1, String? state}) async =>

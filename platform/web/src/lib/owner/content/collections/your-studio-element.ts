@@ -746,6 +746,11 @@ function dataControls(k: Kit, node: Node): Controls {
   const sort = query.choose("sort", t("studio.sort"), P.ITEMS_SORTS.map((value) => ({ value, label: c.tk(`studio.${sorts[value]}`) })), { start: "newest", keepStart: true });
   const limit = query.number("limit", t("studio.howMany"), { min: 1, max: 30, fallback: 4, whole: true, unit: t("studio.unitItems") });
   const showcase = controlsOf<StudioShowcase>(c, k.place);
+  const showcaseFields: Control<StudioShowcase>[] = [
+    showcase.choose("button", t("studio.showcaseButton"), [{ value: "", label: t("studio.showcaseButton_none") }, ...words(k, "showcaseButton_", P.STUDIO_SHOWCASE_BUTTONS)]),
+    showcase.flag("facts", t("studio.showcaseFacts")),
+    showcase.flag("petals", t("studio.showcasePetals"), { on: undefined, off: false, start: true }),
+  ];
   const badge = controlsOf<NonNullable<Node["sale_badge"]>>(c, k.place);
   const category = (is?: string[]): Control<Node> => ({
     fields: (n) => [field.select("query.category_id", t("studio.category"), [{ value: "", label: t("studio.anyCategory") }, ...(q(n).category_id && !categories.some((x) => x.value === q(n).category_id) ? [{ value: q(n).category_id!, label: q(n).category_id! }] : []), ...categories], is ? { when: { field: "query.shows", is } } : {})],

@@ -20,6 +20,7 @@ import '../../features/chat/chat_screen.dart';
 import '../../features/contract/contract_data.dart';
 import '../../features/contract/contract_screen.dart';
 import '../../features/contract/contract_sign_screen.dart';
+import '../../features/content/content_common.dart';
 import '../../features/content/content_form_screen.dart';
 import '../../features/content/content_home_screen.dart';
 import '../../features/content/content_item_screen.dart';
@@ -678,45 +679,71 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ),
       ),
-      for (final root in const ['/content', '/yallapp/content']) ...[
+      GoRoute(
+        path: '/yallapp/as/:app',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (_, s) => WidePage(
+          child: ContentScope(
+            app: s.pathParameters['app'],
+            child: const ContentHomeScreen(),
+          ),
+        ),
+      ),
+      for (final root in const [
+        '/content',
+        '/yallapp/content',
+        '/yallapp/as/:app/content',
+      ]) ...[
         full(
           '$root/:kind',
-          (s) => ContentListScreen(
-            key: ValueKey(s.uri.toString()),
-            kind: s.pathParameters['kind']!,
-            parent: s.uri.queryParameters['parent'],
-            filter: s.uri.queryParameters['filter'],
-            picks: _picks(s.uri),
+          (s) => _scoped(
+            s,
+            ContentListScreen(
+              key: ValueKey(s.uri.toString()),
+              kind: s.pathParameters['kind']!,
+              parent: s.uri.queryParameters['parent'],
+              filter: s.uri.queryParameters['filter'],
+              picks: _picks(s.uri),
+            ),
           ),
           wide: true,
         ),
         full(
           '$root/:kind/form',
-          (s) => ContentFormScreen(
-            kind: s.pathParameters['kind']!,
-            item: s.uri.queryParameters['item'],
-            parent: s.uri.queryParameters['parent'],
+          (s) => _scoped(
+            s,
+            ContentFormScreen(
+              kind: s.pathParameters['kind']!,
+              item: s.uri.queryParameters['item'],
+              parent: s.uri.queryParameters['parent'],
+            ),
           ),
           wide: true,
         ),
         full(
           '$root/:kind/settings',
-          (s) => ContentFormScreen(
-            key: ValueKey(s.uri.toString()),
-            kind: s.pathParameters['kind']!,
-            parent: s.uri.queryParameters['parent'],
-            picks: _picks(s.uri),
-            single: true,
+          (s) => _scoped(
+            s,
+            ContentFormScreen(
+              key: ValueKey(s.uri.toString()),
+              kind: s.pathParameters['kind']!,
+              parent: s.uri.queryParameters['parent'],
+              picks: _picks(s.uri),
+              single: true,
+            ),
           ),
         ),
         full(
           '$root/:kind/items/:id',
-          (s) => ContentItemScreen(
-            key: ValueKey(s.uri.toString()),
-            kind: s.pathParameters['kind']!,
-            id: s.pathParameters['id']!,
-            parent: s.uri.queryParameters['parent'],
-            picks: _picks(s.uri),
+          (s) => _scoped(
+            s,
+            ContentItemScreen(
+              key: ValueKey(s.uri.toString()),
+              kind: s.pathParameters['kind']!,
+              id: s.pathParameters['id']!,
+              parent: s.uri.queryParameters['parent'],
+              picks: _picks(s.uri),
+            ),
           ),
           wide: true,
         ),
@@ -732,3 +759,7 @@ Map<String, String> _picks(Uri uri) => {
   for (final e in uri.queryParameters.entries)
     if (e.key.startsWith('pick.')) e.key.substring(5): e.value,
 };
+
+/// 326 On a client's app when the address has one.
+Widget _scoped(GoRouterState s, Widget child) =>
+    ContentScope(app: s.pathParameters['app'], child: child);

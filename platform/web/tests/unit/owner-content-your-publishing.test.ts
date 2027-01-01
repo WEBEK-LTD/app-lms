@@ -1,13 +1,14 @@
 import { world, type Phone } from "./owner-content-kit";
 import { generateKeyPairSync } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { activateClient } from "@/lib/admin/clients";
 import { keyContext } from "@/lib/builds/signing";
 import { encrypt } from "@/lib/crypto/encryption";
 import { newId } from "@/lib/crypto/tokens";
 import type { App, AutoScreenshots } from "@/lib/data/types";
 import { deliverySettingsOf } from "@/lib/delivery/settings";
-import { days, KEY, NOW } from "./helpers";
+import { PLAN_INFO, planSettingOf } from "@/lib/plans";
+import { clearPlatformSettingsCache } from "@/lib/settings/platform";
+import { KEY, NOW } from "./helpers";
 import { buildOf, buttonOf, buttonsOf, factOf, lineOf, openAll, pngOf, readyShop, saysOf, stores, type Handed } from "./owner-content-your-kit";
 
 const signals = vi.hoisted(() => {
@@ -29,7 +30,10 @@ beforeEach(() => {
   signals.pipeline = 0;
   signals.shots = 0;
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  clearPlatformSettingsCache();
+});
 
 describe("326 builds from the phone", () => {
   it("starts one with its version, and says why none can start", async () => {
@@ -129,8 +133,8 @@ describe("326 builds from the phone", () => {
     expect(saysOf(page)).toContain("isn't on your plan");
     expect((await hand.press("app-second-apps", "start", { item: "courier", values: { versionName: "1.0.0" } })).status).toBe(404);
     await openAll(phone, ["app-builds", "app-second-apps"], /^(?:Atlas|com\.atlas)/);
-    await activateClient(world.store, { clientId: phone.client.id, appId: phone.app.id, plan: "studio", activeUntil: days(365), paymentNote: "" }, KEY, NOW);
-    expect(saysOf((await hand.item("app-second-apps", "courier")).body)).toBe("?");
+    await world.store.setPlatformSetting("plans", { pro: { ...planSettingOf(PLAN_INFO.pro), features: [...PLAN_INFO.pro.features, "delivery", "courier_app"], courierAppKnown: true } } as never, "admin", NOW);
+    clearPlatformSettingsCache();
     const started = await hand.press("app-second-apps", "start", { item: "courier", values: { versionName: "1.0.0" } });
     expect(started.status, JSON.stringify(started.body)).toBe(200);
     expect((await builds())[0]).toMatchObject({ variant: "courier", versionName: "1.0.0" });

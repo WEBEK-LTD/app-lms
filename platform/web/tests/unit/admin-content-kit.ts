@@ -35,6 +35,7 @@ import { handleOwner } from "@/lib/owner/service";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { createStaffAccess } from "@/lib/staff/tokens";
 import { MemoryStaffStore } from "@/lib/staff/store/memory";
+import { dumpPage } from "./content-dump";
 import { KEY } from "./helpers";
 import { expectOwnerContract } from "./owner-contract";
 
@@ -91,6 +92,7 @@ export async function teamWith(role: AdminRole = "owner", now = new Date()): Pro
     const result = await handleOwner(deps(), { method, path: `staff/${path}`.split("/").map(decodeURIComponent), query: new URLSearchParams(query), body: body === undefined ? undefined : JSON.parse(JSON.stringify(body)), token: token.token, acceptLanguage: lang });
     const parts = path.split("/").map((p, i, all) => (all[0] !== "content" ? p : i === 1 ? "{collection}" : i === 3 ? (all[2] === "items" ? "{item}" : all[2] === "actions" ? "{action}" : "{file}") : i === 5 ? (all[4] === "actions" ? "{action}" : "{file}") : p));
     if (parts[0]!.startsWith("content") && !result.file) expectOwnerContract(method, `/staff/${parts.join("/")}`, result);
+    dumpPage("team", lang, method, path, query, result);
     return { status: result.status, body: result.body as any, file: result.file };
   };
   const good = async (path: string, query?: Record<string, string>) => {

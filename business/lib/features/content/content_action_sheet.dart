@@ -6,6 +6,7 @@ import '../../core/widgets/adaptive.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import '../studio/studio_widgets.dart';
+import 'content_common.dart';
 import 'content_draft.dart';
 import 'content_fields.dart';
 
@@ -21,7 +22,8 @@ Future<ContentActed?> showContentAction(
   isScrollControlled: true,
   useSafeArea: true,
   constraints: const BoxConstraints(maxWidth: readingWidth),
-  builder: (_) => _ActionSheet(action: action, send: send),
+  builder: (_) =>
+      sameContent(context, _ActionSheet(action: action, send: send)),
 );
 
 class _ActionSheet extends StatefulWidget {

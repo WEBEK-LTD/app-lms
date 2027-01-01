@@ -8,6 +8,10 @@ import { KEY } from "./helpers";
 
 /** 326 Every page of the admin's settings in Yallapp Business. */
 
+/** Made up, in the shape Stripe's have. */
+const TEST_KEY = ["sk", "test", "0123456789abcdefghijklmn"].join("_");
+const LIVE_KEY = ["sk", "live", "0123456789abcdefghijklmn"].join("_");
+
 let team: Team;
 let asked: { url: string; body: string }[] = [];
 /** What the outside services answer, by a part of their address. */
@@ -70,16 +74,16 @@ describe("326 settings from the phone: money", () => {
       ["/notifications/webhooks/", json({ name: "RESOURCE_NOT_FOUND" }, 404)],
     ];
     team.speak("ar");
-    const first = await team.act("settings-payment-accounts", "stripe", { id: "stripe", values: { secretKey: "sk_test_yallapp_made_up", webhookSecret: "whsec_0123456789abcdefghijklmnop" } });
+    const first = await team.act("settings-payment-accounts", "stripe", { id: "stripe", values: { secretKey: TEST_KEY, webhookSecret: "whsec_0123456789abcdefghijklmnop" } });
     expect(first.status, JSON.stringify(first.body)).toBe(200);
     expect(first.body.message).toContain("تم حفظ حساب Stripe (وضع الاختبار).");
     expect(first.body.message).toContain("لا يوجد في Stripe عنوان webhook");
     expect(first.body.message).not.toMatch(/[a-z]{3,} [a-z]{3,} [a-z]{3,}/);
     team.speak("en");
     const kept = (await setting("stripe"))!.webhookSecretEncrypted;
-    await team.act("settings-payment-accounts", "stripe", { id: "stripe", values: { secretKey: "sk_test_yallapp_made_up" } });
+    await team.act("settings-payment-accounts", "stripe", { id: "stripe", values: { secretKey: TEST_KEY } });
     expect((await setting("stripe"))!.webhookSecretEncrypted).toBe(kept);
-    expect(await everything("settings-payment-accounts", "stripe")).not.toMatch(/sk_test_yallapp|whsec_0123|Encrypted/);
+    expect(await everything("settings-payment-accounts", "stripe")).not.toMatch(/sk_test_0123|whsec_0123|Encrypted/);
 
     const paypal = await team.act("settings-payment-accounts", "paypal", { id: "paypal", values: { clientId: "client-id-123456", secret: "paypal-secret-1", webhookId: "8PT597110X687430L", sandbox: "on" } });
     expect(paypal.body.message).toContain("PayPal has no webhook 8PT597110X687430L on this app");
@@ -92,12 +96,12 @@ describe("326 settings from the phone: money", () => {
 
   it("refuses keys that don't know the renewals going, unless told to", async () => {
     answers = [["/webhook_endpoints", json({ object: "list", data: [] })], ["api.stripe.com", json({ object: "balance" })]];
-    await team.store.setPlatformSetting("stripe", { secretKeyEncrypted: encryptSetting("stripe", "sk_live_yallapp_made_up", KEY), webhookSecretEncrypted: null, sandbox: false }, "boss@yallapp.test", new Date());
+    await team.store.setPlatformSetting("stripe", { secretKeyEncrypted: encryptSetting("stripe", LIVE_KEY, KEY), webhookSecretEncrypted: null, sandbox: false }, "boss@yallapp.test", new Date());
     vi.spyOn(team.store, "listYallappSubscriptions").mockResolvedValue([{ id: "s1", clientId: "c1", provider: "stripe", providerRef: "sub_1", status: "active", sandbox: false } as unknown as YallappSubscription]);
     const page = await team.item("settings-payment-accounts", "stripe");
     expect(page.actions[0].fields.map((f: { name: string }) => f.name)).toContain("anyway");
     expect(page.actions.find((a: { id: string }) => a.id === "remove").confirm).toContain("1 client has an automatic renewal");
-    const values = { secretKey: "sk_test_yallapp_made_up" };
+    const values = { secretKey: TEST_KEY };
     const no = await team.act("settings-payment-accounts", "stripe", { id: "stripe", values });
     expect(no.status).toBe(400);
     expect(no.body.errors.anyway).toContain("Nothing was saved.");

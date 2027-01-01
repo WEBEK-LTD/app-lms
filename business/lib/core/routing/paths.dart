@@ -148,8 +148,9 @@ abstract final class Paths {
       _content(kind, '/form', {'item': ?item, 'parent': ?parent});
   static String contentSettings(String kind) => _content(kind, '/settings', {});
 
-  /// 326 A page of the content, whatever it is: [team]'s are the admin's.
-  static String contentTo(ContentTo to, {bool team = false}) {
+  /// 326 A page of the content, whatever it is; [root]: the admin's, or a
+  /// client's app.
+  static String contentTo(ContentTo to, {String root = ''}) {
     final query = {
       'parent': ?to.parent,
       for (final e in to.picks.entries) 'pick.${e.key}': e.value,
@@ -158,14 +159,14 @@ abstract final class Paths {
       ContentAs.list => _content(to.kind, '', {
         ...query,
         'filter': ?to.filter,
-      }, team: team),
+      }, root: root),
       ContentAs.item => _content(
         to.kind,
         '/items/${Uri.encodeComponent(to.item ?? ContentTo.whole)}',
         query,
-        team: team,
+        root: root,
       ),
-      ContentAs.single => _content(to.kind, '/settings', query, team: team),
+      ContentAs.single => _content(to.kind, '/settings', query, root: root),
     };
   }
 
@@ -173,16 +174,16 @@ abstract final class Paths {
     String kind, {
     String? item,
     String? parent,
-    required bool team,
-  }) => _content(kind, '/form', {'item': ?item, 'parent': ?parent}, team: team);
+    required String root,
+  }) => _content(kind, '/form', {'item': ?item, 'parent': ?parent}, root: root);
 
   static String _content(
     String kind,
     String rest,
     Map<String, String> query, {
-    bool team = false,
+    String root = '',
   }) => Uri(
-    path: '${team ? '/yallapp' : ''}/content/${Uri.encodeComponent(kind)}$rest',
+    path: '$root/content/${Uri.encodeComponent(kind)}$rest',
     queryParameters: query.isEmpty ? null : query,
   ).toString();
 }
@@ -223,6 +224,12 @@ abstract final class TeamPaths {
 
   /// 326 The whole admin.
   static const admin = '/yallapp/admin';
+  static const root = '/yallapp';
+
+  /// 326 A client's app, as the client has it: its menu, and the content
+  /// under it.
+  static String asClient(String app) =>
+      '/yallapp/as/${Uri.encodeComponent(app)}';
   static const reviews = '/yallapp/reviews';
 
   static const tabs = {home, mail, clients, work, more};

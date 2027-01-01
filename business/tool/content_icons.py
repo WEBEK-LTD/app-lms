@@ -7,6 +7,7 @@ root = pathlib.Path(__file__).resolve().parent.parent.parent
 web = root / "platform" / "web" / "src"
 files = [
     *(web / "lib" / "owner" / "content" / "collections").glob("*.ts"),
+    *(web / "lib" / "staff" / "content" / "collections").glob("*.ts"),
     web / "lib" / "app" / "kinds.ts",
     web / "lib" / "dashboard" / "nav.ts",
     web / "lib" / "admin" / "menu.ts",

@@ -14,7 +14,7 @@ import { exportMailContacts } from "../../../mailing/contacts-export";
 import type { ContactImportRow, ContactMailStatus, ContactRowStatus } from "../../../mailing/contacts";
 import type { MailContact, MailSuppressionReason } from "../../../mailing/types";
 import { count, day, dayTime, fact, field, joined, section } from "../../../owner/content/build";
-import type { Field, FileOut, Section } from "../../../owner/content/types";
+import type { Field, FileOut, Form, Section } from "../../../owner/content/types";
 import { asStaff } from "../run";
 import { button, choices, status, word } from "../build";
 import type { AdminCollection, AdminContent } from "../types";
@@ -148,7 +148,7 @@ export const mailContacts: AdminCollection = {
       ],
     };
   },
-  form: async (c, id) => {
+  form: async (c, id): Promise<Form | null> => {
     const x = id ? await c.store.getMailContact(id) : null;
     if (id && !x) return null;
     return {

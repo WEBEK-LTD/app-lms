@@ -86,6 +86,8 @@ export interface OwnerContext {
   deps: OwnerDeps;
   req: OwnerRequest;
   user: User;
+  /** 326 Yallapp's own person working on the client's app; `user` is the client's owner then. */
+  staff?: User;
   client: Client;
   device: OwnerDevice;
   /** 60 What the person may do on this business (the owner's, or their role on its team). */

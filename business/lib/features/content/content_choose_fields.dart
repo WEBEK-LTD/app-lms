@@ -43,9 +43,10 @@ class ContentFileField extends ConsumerWidget {
     draft.files[field.name] = file;
     draft.touch();
     try {
-      final id = await ref
-          .read(contentSourceProvider)
-          .uploadFile(name, chosen.bytes);
+      final id = await contentSource(
+        context,
+        ref,
+      ).uploadFile(name, chosen.bytes);
       draft.values.values[field.name] = id;
     } on Object catch (e) {
       file.failed = true;
@@ -283,7 +284,8 @@ Future<ContentRow?> showContentFinder(
   isScrollControlled: true,
   useSafeArea: true,
   constraints: const BoxConstraints(maxWidth: 560),
-  builder: (_) => _Finder(title: field.label, from: field.from!),
+  builder: (_) =>
+      sameContent(context, _Finder(title: field.label, from: field.from!)),
 );
 
 class _Finder extends ConsumerStatefulWidget {
@@ -317,15 +319,13 @@ class _FinderState extends ConsumerState<_Finder> {
   Future<void> _find(String text) async {
     final asked = ++_asked;
     try {
-      final page = await ref
-          .read(contentSourceProvider)
-          .list(
-            widget.from.kind,
-            search: text.trim(),
-            filter: widget.from.filter,
-            parent: widget.from.parent,
-            picks: widget.from.picks,
-          );
+      final page = await contentSource(context, ref).list(
+        widget.from.kind,
+        search: text.trim(),
+        filter: widget.from.filter,
+        parent: widget.from.parent,
+        picks: widget.from.picks,
+      );
       if (mounted && asked == _asked) {
         setState(() {
           _page = page;

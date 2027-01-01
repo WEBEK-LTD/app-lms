@@ -13,7 +13,7 @@ export function clientContextOf(owner: OwnerContext, app: App): ClientContext {
   const business = owner.businesses.find((b) => b.client.id === owner.client.id)!;
   return {
     user: business.owner,
-    staff: null,
+    staff: owner.staff ?? null,
     member: business.member ? owner.user : null,
     access: owner.access,
     businesses: [],

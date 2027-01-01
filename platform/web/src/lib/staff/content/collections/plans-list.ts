@@ -62,7 +62,7 @@ function priceOf(c: AdminContent, plan: PlanInfo, egpPerUsd: number | null) {
   const periods = planPeriods(plan).map((p) => periodWord(c, p.key));
   const suggested = PERIOD_KEYS.filter((k) => periodIsSuggested(plan, k)).length;
   return {
-    main: price ? `${money(c, price.egpCents, "EGP")} / ${c.w(...UNITS[mainPeriodOf(plan)])}` : plan.price,
+    main: price ? `${money(c, price.egpCents, "EGP")} / ${c.w(UNITS[mainPeriodOf(plan)][0], UNITS[mainPeriodOf(plan)][1], UNITS[mainPeriodOf(plan)][2])}` : plan.price,
     usd: usd === null ? null : plan.usdCents === null ? c.w(`${money(c, usd, "USD")} at the rate (pounds only saved)`, `${money(c, usd, "USD")} حسب سعر الصرف (محفوظ بالجنيه فقط)`, `kurla ${money(c, usd, "USD")} (yalnızca EGP kayıtlı)`) : money(c, usd, "USD"),
     periods: periods.length > 1 ? `${periods.join(" · ")}${suggested ? c.w(` (${suggested} at a suggested price)`, ` (منها ${suggested} بسعر مقترح)`, ` (${suggested} tanesi önerilen fiyatla)`) : ""}` : null,
   };

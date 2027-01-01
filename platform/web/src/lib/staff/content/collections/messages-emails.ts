@@ -4,7 +4,7 @@ import { contactValues, templateText } from "../../../email/send";
 import { allowedPlaceholders, EMAIL_TEMPLATES, emailTemplate, GLOBAL_PLACEHOLDERS, placeholderErrors, renderTemplate, sampleValues, type EmailTemplateDefinition } from "../../../email/templates";
 import { localizedDefault } from "../../../email/templates-lang";
 import { dayTime, field } from "../../../owner/content/build";
-import type { Section } from "../../../owner/content/types";
+import type { Form, Section } from "../../../owner/content/types";
 import { platformSetting } from "../../../settings/platform";
 import { button, status } from "../build";
 import type { AdminCollection, AdminContent, Says } from "../types";
@@ -116,7 +116,7 @@ export const emails: AdminCollection = {
     };
   },
   tools: (c) => [button("preview", c.w("Preview with sample values", "معاينة ببيانات تجريبية", "Örnek değerlerle önizle"), { withForm: true })],
-  form: async (c, id) => {
+  form: async (c, id): Promise<Form | null> => {
     const t = id ? emailTemplate(id) : null;
     if (!t) return null;
     const text = await templateText(c.store, t.key);

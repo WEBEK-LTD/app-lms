@@ -44,7 +44,7 @@ async function seeded() {
   const bank = await pay(noor, { method: "bank_transfer", bankReference: "FT-77", recordedBy: "boss@yallapp.test", currency: "EGP", amountCents: 150_000, paymentProvider: null, createdAt: ago(3) });
   const trial = await pay(noor, { trialDays: 7, amountCents: 0, createdAt: ago(4) });
   const late = await pay(noor, { undeliveredSince: ago(48), paidAt: ago(48), createdAt: ago(48) });
-  const redemption: CouponRedemption = { id: randomUUID(), couponId: randomUUID(), code: "WELCOME20", clientId: ada.client.id, paymentId: card.id, plan: "growth", fullCents: 2900, discountCents: 580, currency: "USD", status: "redeemed", createdAt: NOW, redeemedAt: NOW };
+  const redemption: CouponRedemption = { couponId: randomUUID(), code: "WELCOME20", clientId: ada.client.id, paymentId: card.id, plan: "growth", fullCents: 2900, discountCents: 580, currency: "USD", status: "redeemed", createdAt: NOW, redeemedAt: NOW };
   await team.store.createCouponRedemption(redemption);
   return { ada, noor, card, left, bank, trial, late };
 }

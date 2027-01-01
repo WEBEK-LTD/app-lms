@@ -3,6 +3,7 @@ import { errorBody, notFound, OwnerError, type OwnerDeps, type OwnerRequest, typ
 import { acceptedLang, ownerLang } from "../../owner/lang";
 import { listAdminPages, openAdminPage } from "../../in-app/pages";
 import { roleRefuses, staffRoute, type StaffRoute } from "./http";
+import { AS_CLIENT_ROUTES } from "../content/as-client";
 import * as content from "../content/service";
 import { listContracts } from "./contracts";
 import * as mail from "./mail";
@@ -45,6 +46,9 @@ export const STAFF_ROUTES: StaffRoute[] = [
   staffRoute("POST", "content/:collection/items/:item/move", content.moveItem),
   staffRoute("POST", "content/:collection/items/:item/actions/:action", content.act),
   staffRoute("GET", "content/:collection/items/:item/files/:file", content.getFile),
+
+  // 326 A client's app, as the client has it.
+  ...AS_CLIENT_ROUTES,
 
   staffRoute("GET", "home", work.getHome),
   staffRoute("GET", "clients", work.listClients),

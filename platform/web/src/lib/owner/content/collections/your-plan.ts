@@ -11,7 +11,7 @@ import { addonTotals } from "../../../addons/effects";
 import { addonRetired, addonRunning } from "../../../addons/rules";
 import type { AppAddon } from "../../../addons/types";
 import { revealLicenseKey } from "../../../admin/clients";
-import { salesOf, saleTitles } from "../../../agencies/sales";
+import { salesOf, saleState, saleTitles } from "../../../agencies/sales";
 import { clientSeesPayment } from "../../../agencies/seen";
 import { appLabel, licensePageName, usesPlugin } from "../../../app/label";
 import { wordsOf } from "../../../app/kinds";
@@ -210,13 +210,17 @@ async function agencyOf(c: Content): Promise<{ name: string; sections: Section[]
   const { client } = c.owner;
   const agency = client.agencyId ? await c.store.getAgency(client.agencyId) : null;
   if (agency?.status !== "active") return null;
-  const transfer = (await c.store.listAgencySales({ clientId: client.id, limit: 30 })).find((x) => x.agencyId === agency.id && x.method === "bank" && x.status === "pending") ?? null;
+  const sales = (await c.store.listAgencySales({ clientId: client.id, limit: 30 })).filter((x) => x.agencyId === agency.id);
+  const transfer = sales.find((x) => x.method === "bank" && x.status === "pending") ?? null;
+  // Paid to the agency, and not given by it yet.
+  const paid = sales.some((x) => (x.appId === null || x.appId === c.app.id) && saleState(x) === "waiting");
   const title = transfer ? ((await saleTitles(c.store, [transfer], c.lang)).get(transfer.id) ?? "") : "";
   return {
     name: agency.name,
     transfer: transfer?.id ?? null,
     sections: [
       note(c.t("phoneAccount.agencyPlan", { agency: agency.name })),
+      ...(paid ? [note(c.t("agency.clientPaidWaiting", { agency: agency.name }))] : []),
       ...(transfer
         ? [
             {

@@ -150,7 +150,7 @@ describe("326 the stores' keys from the phone", () => {
 
   it("lets Yallapp set up the notifications, with the iPhone key Apple accepted", async () => {
     signals.firebase = true;
-    await start({ publishingMode: "managed", pushSetup: "own" });
+    await start({ publishingMode: "managed", pushSetup: null });
     expect((await hand.onPage("store-accounts", "push-who", { pushSetup: "yallapp" })).status).toBe(200);
     expect((await hand.app()).pushSetup).toBe("yallapp");
     const empty = await hand.onPage("store-accounts", "apns-save", { apnsKeyId: "", apnsTeamId: "TEAM123456" });

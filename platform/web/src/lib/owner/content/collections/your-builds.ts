@@ -200,7 +200,7 @@ function fileOf(c: Content, desk: Desk, list: Build[], kind: ArtifactKind): { ur
 const fileFact = (c: Content, desk: Desk, list: Build[], kind: ArtifactKind): Fact => {
   const { url, why } = fileOf(c, desk, list, kind);
   const label = `${c.k(ARTIFACT_LABEL[kind])}: ${c.k(fileDescription(kind, desk.autoPublish))}`;
-  return url ? { label, value: url, kind: "link" } : { label, value: why! };
+  return url ? { label, value: url, kind: "link", shown: c.t("common.download") } : { label, value: why! };
 };
 
 /** What can be asked of our team: the upload key, and the iPhone file of each app once it was built. */

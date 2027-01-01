@@ -5,7 +5,7 @@ import { escapeHtml, markdownToHtml } from "../../../content/markdown";
 import type { Announcement, AnnouncementAudience } from "../../../data/types";
 import { count, dayTime, fact, field, joined, section } from "../../../owner/content/build";
 import { redirectedTo } from "../../../owner/content/run";
-import type { Field, Section } from "../../../owner/content/types";
+import type { Field, Form, Section } from "../../../owner/content/types";
 import { planNamesOf } from "../../../plans";
 import { getPlans } from "../../../settings/platform";
 import { button, choices, many, status, word, type Words } from "../build";
@@ -130,7 +130,7 @@ export const announcements: AdminCollection = {
     };
   },
   tools: (c) => [button("preview", c.w("Preview the message", "معاينة الرسالة", "Mesajı önizle"), { withForm: true })],
-  form: async (c, id) => {
+  form: async (c, id): Promise<Form | null> => {
     const saved = id ? await c.store.getAnnouncement(id) : null;
     if (id && !saved) return null;
     const [plans, quiet] = await Promise.all([getPlans(c.store), quietAgencyIds(c.store)]);

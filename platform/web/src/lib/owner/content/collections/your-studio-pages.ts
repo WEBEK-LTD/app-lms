@@ -333,11 +333,13 @@ function barControls(k: Kit): Control<TabBarStyle>[] {
       f.number("margin", t("studio.tabBarMargin"), { min: 0, max: 24, fallback: 0, drop: true, whole: true, unit: "px" }),
       f.font("font", t("studio.tabBarFont")),
       f.choose("labels", t("studio.tabLabels"), P.TAB_LABELS.map((value) => ({ value, label: c.tk(`studio.tabLabels_${value}`) })), { start: "always" }),
-      middle && {
-        fields: () => [field.switch("center", t("studio.tabCenter"), { hint: t("studio.tabCenterHint") })],
-        values: (s) => ({ center: s.center === middle.id ? "on" : "" }),
-        apply: (s, v) => (v.on("center") === (s.center === middle.id) ? s : put(s, "center", v.on("center") ? middle.id : undefined)),
-      },
+      middle
+        ? {
+            fields: () => [field.switch("center", t("studio.tabCenter"), { hint: t("studio.tabCenterHint") })],
+            values: (s) => ({ center: s.center === middle.id ? "on" : "" }),
+            apply: (s, v) => (v.on("center") === (s.center === middle.id) ? s : put(s, "center", v.on("center") ? middle.id : undefined)),
+          }
+        : null,
       f.flag("avatar", t("studio.tabAvatar")),
     ]),
     ...titled<TabBarStyle>(t("studio.colors"), [f.colour("background", t("studio.background")), f.colour("active", t("studio.tabActive")), f.colour("inactive", t("studio.tabInactive")), ...when<TabBarStyle>("design", ["ledger"], [f.colour("indicator", t("studio.tabIndicator"))])]),

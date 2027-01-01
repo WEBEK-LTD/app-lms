@@ -2,7 +2,9 @@ import 'api_exception.dart';
 import 'models.dart';
 import 'staff_api.dart';
 import 'staff_models.dart';
+import 'content_source.dart';
 import 'fake_admin_content.dart';
+import 'fake_owner_api.dart';
 
 /// 301 The team's side in memory: the demo (`YB_DEMO=true`, signing in as
 /// [demoEmail]) and the widget tests. Every name in it is made up.
@@ -808,6 +810,17 @@ class FakeStaffApi implements StaffApi {
       },
     );
   }
+
+  /// 326 The clients' apps opened, in order.
+  final clientApps = <String>[];
+
+  @override
+  ContentSource clientContent(String appId) {
+    clientApps.add(appId);
+    return _clients.content(FakeOwnerApi.showroomId);
+  }
+
+  final _clients = FakeOwnerApi()..addContentApps();
 
   @override
   late final FakeAdminContent content = FakeAdminContent(

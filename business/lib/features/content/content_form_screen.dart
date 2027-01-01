@@ -46,6 +46,15 @@ class ContentFormScreen extends ConsumerStatefulWidget {
 
 class _ContentFormScreenState extends ConsumerState<ContentFormScreen>
     with ContentRunner {
+  @override
+  OpenFile get files => contentFileOpener(
+    context,
+    ref,
+    widget.kind,
+    parent: widget.parent,
+    picks: _picks,
+  );
+
   ContentDraft? _draft;
   Object? _error;
   bool _busy = false;
@@ -67,14 +76,12 @@ class _ContentFormScreenState extends ConsumerState<ContentFormScreen>
   Future<void> _load() async {
     setState(() => _error = null);
     try {
-      final form = await ref
-          .read(contentSourceProvider)
-          .form(
-            widget.kind,
-            item: widget.item,
-            parent: widget.parent,
-            picks: _picks,
-          );
+      final form = await contentSource(context, ref).form(
+        widget.kind,
+        item: widget.item,
+        parent: widget.parent,
+        picks: _picks,
+      );
       if (!mounted) return;
       setState(() {
         _draft?.dispose();
@@ -95,16 +102,14 @@ class _ContentFormScreenState extends ConsumerState<ContentFormScreen>
     draft.setErrors(const {});
     setState(() => _busy = true);
     try {
-      final saved = await ref
-          .read(contentSourceProvider)
-          .save(
-            widget.kind,
-            draft.input(),
-            item: widget.item,
-            parent: widget.parent,
-            single: widget.single,
-            picks: _picks,
-          );
+      final saved = await contentSource(context, ref).save(
+        widget.kind,
+        draft.input(),
+        item: widget.item,
+        parent: widget.parent,
+        single: widget.single,
+        picks: _picks,
+      );
       if (!mounted) return;
       draft.saved();
       ref.read(contentChangesProvider.notifier).add();
@@ -115,6 +120,7 @@ class _ContentFormScreenState extends ConsumerState<ContentFormScreen>
       } else if (widget.item == null && saved.id != null) {
         context.pushReplacement(
           contentPath(
+            context,
             ref,
             ContentTo(
               widget.kind,
@@ -151,33 +157,29 @@ class _ContentFormScreenState extends ConsumerState<ContentFormScreen>
     if (action.withForm) draft.setErrors(const {});
     final acted = await press(action, (input) async {
       if (!action.withForm) {
-        return ref
-            .read(contentSourceProvider)
-            .act(
-              widget.kind,
-              action.id,
-              input: input,
-              of: widget.item,
-              parent: widget.parent,
-              picks: _picks,
-            );
+        return contentSource(context, ref).act(
+          widget.kind,
+          action.id,
+          input: input,
+          of: widget.item,
+          parent: widget.parent,
+          picks: _picks,
+        );
       }
       final typed = draft.input();
       try {
-        return await ref
-            .read(contentSourceProvider)
-            .act(
-              widget.kind,
-              action.id,
-              input: ContentInput(
-                values: {...typed.values, ...input.values},
-                rows: {...typed.rows, ...input.rows},
-                pictures: {...typed.pictures, ...input.pictures},
-              ),
-              of: widget.item,
-              parent: widget.parent,
-              picks: _picks,
-            );
+        return await contentSource(context, ref).act(
+          widget.kind,
+          action.id,
+          input: ContentInput(
+            values: {...typed.values, ...input.values},
+            rows: {...typed.rows, ...input.rows},
+            pictures: {...typed.pictures, ...input.pictures},
+          ),
+          of: widget.item,
+          parent: widget.parent,
+          picks: _picks,
+        );
       } on ApiException catch (e) {
         draft.setErrors(e.fieldErrors);
         if (draft.showsErrors) _showFirst(draft.firstWrong);
@@ -308,12 +310,7 @@ class _ContentFormScreenState extends ConsumerState<ContentFormScreen>
                         padded: true,
                         busy: busy,
                         onAction: _tool,
-                        onFile: contentFileOpener(
-                          ref,
-                          widget.kind,
-                          parent: widget.parent,
-                          picks: _picks,
-                        ),
+                        onFile: files,
                       ),
                     ),
                   for (final message in draft.otherErrors)

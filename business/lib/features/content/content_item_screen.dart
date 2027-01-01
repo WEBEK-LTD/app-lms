@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/api/content_models.dart';
 import '../../core/routing/paths.dart';
-import '../../core/session.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/adaptive.dart';
@@ -48,6 +47,16 @@ class ContentItemScreen extends ConsumerStatefulWidget {
 
 class _ContentItemScreenState extends ConsumerState<ContentItemScreen>
     with ContentRunner {
+  @override
+  OpenFile get files => contentFileOpener(
+    context,
+    ref,
+    widget.kind,
+    id: widget.id,
+    parent: widget.parent,
+    picks: _picks,
+  );
+
   ContentItem? _item;
   Object? _error;
   late Map<String, String> _picks = {...widget.picks};
@@ -66,9 +75,10 @@ class _ContentItemScreenState extends ConsumerState<ContentItemScreen>
 
   Future<void> _load() async {
     try {
-      final item = await ref
-          .read(contentSourceProvider)
-          .item(widget.kind, widget.id, parent: widget.parent, picks: _picks);
+      final item = await contentSource(
+        context,
+        ref,
+      ).item(widget.kind, widget.id, parent: widget.parent, picks: _picks);
       if (mounted) {
         setState(() {
           _item = item;
@@ -103,16 +113,14 @@ class _ContentItemScreenState extends ConsumerState<ContentItemScreen>
   Future<void> _act(ContentAction action) async {
     final acted = await press(
       action,
-      (input) => ref
-          .read(contentSourceProvider)
-          .act(
-            widget.kind,
-            action.id,
-            id: widget.id,
-            input: input,
-            parent: widget.parent,
-            picks: _picks,
-          ),
+      (input) => contentSource(context, ref).act(
+        widget.kind,
+        action.id,
+        id: widget.id,
+        input: input,
+        parent: widget.parent,
+        picks: _picks,
+      ),
     );
     if (acted != null && mounted) _done(acted);
   }
@@ -135,9 +143,10 @@ class _ContentItemScreenState extends ConsumerState<ContentItemScreen>
     if (!ok || !mounted) return;
     setState(() => busy = 'delete');
     try {
-      await ref
-          .read(contentSourceProvider)
-          .delete(widget.kind, item.id, parent: widget.parent);
+      await contentSource(
+        context,
+        ref,
+      ).delete(widget.kind, item.id, parent: widget.parent);
       if (!mounted) return;
       showMessage(context, l10n.entryDeleted);
       _changed();
@@ -154,7 +163,7 @@ class _ContentItemScreenState extends ConsumerState<ContentItemScreen>
     final l10n = context.l10n;
     final item = _item;
     final kind = ref
-        .watch(contentKindsProvider)
+        .watch(contentKindsOf(ContentScope.of(context)))
         .value
         ?.where((k) => k.id == widget.kind)
         .firstOrNull;
@@ -176,7 +185,7 @@ class _ContentItemScreenState extends ConsumerState<ContentItemScreen>
                   widget.kind,
                   item: widget.id,
                   parent: widget.parent,
-                  team: ref.read(staffMeProvider) != null,
+                  root: contentRoot(context, ref),
                 ),
               ),
             ),
@@ -214,13 +223,7 @@ class _ContentItemScreenState extends ConsumerState<ContentItemScreen>
               busy: busy,
               onAction: _act,
               onPick: _pick,
-              onFile: contentFileOpener(
-                ref,
-                widget.kind,
-                id: widget.id,
-                parent: widget.parent,
-                picks: _picks,
-              ),
+              onFile: files,
               onChild: (child) => unawaited(
                 openContent(
                   context,
@@ -344,9 +347,17 @@ class _Body extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     child: Column(
                       children: [
-                        for (final child in item.children)
+                        for (final (i, child) in item.children.indexed)
                           ListTile(
-                            key: ValueKey('child-${child.collection}'),
+                            // The same kind may be there twice, with other choices.
+                            key: ValueKey(
+                              item.children.indexWhere(
+                                        (x) => x.collection == child.collection,
+                                      ) ==
+                                      i
+                                  ? 'child-${child.collection}'
+                                  : 'child-${child.collection}-$i',
+                            ),
                             leading: child.icon == null
                                 ? null
                                 : Icon(contentIcon(child.icon!)),

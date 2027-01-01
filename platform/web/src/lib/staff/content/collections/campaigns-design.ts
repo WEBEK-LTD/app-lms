@@ -6,7 +6,7 @@ import { previewMail } from "../../../mailing/preview";
 import { htmlSizeKb, renderBlockForCanvas, renderContent, renderDoc } from "../../../mailing/render";
 import { MAIL_LANGS, type MailBlock, type MailBlockType, type MailCampaign, type MailContent, type MailContents, type MailDoc, type MailFont, type MailLang, type MailTheme } from "../../../mailing/types";
 import { count, fact, field, joined, section } from "../../../owner/content/build";
-import type { Option, Section } from "../../../owner/content/types";
+import type { Form, Option, Section } from "../../../owner/content/types";
 import type { StaffContext } from "../../api/http";
 import { button, choices, status } from "../build";
 import type { AdminCollection, AdminContent } from "../types";
@@ -188,7 +188,7 @@ export const mailDesign: AdminCollection = {
         : [],
     };
   },
-  form: async (c, id) => {
+  form: async (c, id): Promise<Form | null> => {
     const x = c.parent ? await c.store.getMailCampaign(c.parent) : null;
     if (!x || !openCampaign(x)) return null;
     if (!id) {
@@ -418,7 +418,7 @@ export const mailBlocks: AdminCollection = {
       actions: open ? [button("duplicate", c.w("Duplicate", "نسخ", "Kopyala"))] : [],
     };
   },
-  form: async (c, id) => {
+  form: async (c, id): Promise<Form | null> => {
     const o = await opened(c);
     if (!o || !openCampaign(o.campaign)) return null;
     if (!id) {
