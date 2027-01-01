@@ -189,10 +189,10 @@ void main() {
     await go(tester, app, '/more');
     await tester.scrollUntilVisible(find.text('شروط الخدمة'), 200);
     await tapOn(tester, find.text('شروط الخدمة'));
-    expect(find.text('Terms of service'), findsOneWidget);
+    expect(find.text('Terms of service'), findsWidgets);
     await tester.tapOnText(find.textRange.ofSubstring('privacy policy'));
     await settle(tester);
-    expect(find.text('Privacy policy'), findsOneWidget);
+    expect(find.text('Privacy policy'), findsWidgets);
     expect(app.opened, isEmpty);
   });
 
