@@ -10,6 +10,7 @@ import { fact, field, idOf, pictures, saves, section } from "../build";
 import { redirectedTo } from "../run";
 import type { Collection, Content, Field, Runs } from "../types";
 import { boxes, onePicture, sampleMark, sendBoxes, ticked, webLink, zoneTime, zoneOf } from "./learn-kit";
+import { samplesIn, samplesOut } from "./papers";
 
 /** 315 The articles written in Yallapp (news apps, and beside the posts of a WordPress site), their sections and how they show. */
 
@@ -62,6 +63,7 @@ export const articles: Collection = {
   label: (c) => c.t("articles.title"),
   addLabel: (c) => c.t("articles.write"),
   empty: (c) => c.t("phoneLearn.noArticles"),
+  head: (c) => samplesIn(c, "articles"),
   filters: (c) => [
     { value: "published", label: c.t("articles.publishedFilter") },
     { value: "draft", label: c.t("articles.drafts") },
@@ -160,6 +162,7 @@ export const articles: Collection = {
   },
   remove: { action: deleteArticleAction },
   acts: {
+    ...samplesOut("articles"),
     publish: { action: saysBreaking(setArticleStatusAction), data: (_c, _id, _v, data) => data.set("status", "published") },
     unpublish: { action: setArticleStatusAction, data: (_c, _id, _v, data) => data.set("status", "draft") },
     top: { action: setArticleFeaturedAction, data: (_c, _id, _v, data) => data.set("featured", "on") },

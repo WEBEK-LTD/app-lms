@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/app/admin/link";
 import { EmptyRow } from "@/app/admin/kit";
 import { demoClientId } from "@/lib/demo/apps";
-import { accountSteps, journeysBySource, SETUP_STEPS, signUpsIn, type JourneyStep } from "@/lib/site-analytics/journey";
+import { accountSteps, journeysBySource, SETUP_STEPS, signUpsIn, visitSteps, type JourneyStep } from "@/lib/site-analytics/journey";
 import { change, count, percent, sinceOf } from "@/lib/site-analytics/period";
 import { siteReport } from "../common";
 import { Pair, Panel, RankTable } from "../kit";
@@ -46,16 +46,8 @@ function Steps({ steps, before, unit }: { steps: JourneyStep[]; before: JourneyS
 /** 300 The way from a visit to a payment, and where people stop on it. */
 export default async function FunnelPage({ searchParams }: PageProps<"/admin/analytics/funnel">) {
   const { store, period, filters, filter, since } = await siteReport(searchParams);
-  const site = { ...filter, path: undefined };
-  const visitSteps = async (days: { from: string; to: string }): Promise<JourneyStep[]> => {
-    const all = await store.siteTotals(days, site);
-    const pricing = await store.siteTotals(days, { ...site, path: "/pricing" });
-    const signUp = await store.siteTotals(days, { ...site, path: "/sign-up" });
-    const step = (key: string, label: string, text: string, n: number): JourneyStep => ({ key, label, text, count: n, days: null });
-    return [step("visit", "Visited the site", "Each person once a day", all.visitors), step("pricing", "Saw the prices", "Opened the pricing page", pricing.visitors), step("form", "Opened the sign-up form", "With or without seeing the prices first", signUp.visitors), step("account", "Made an account", "In the same visit", all.signUps)];
-  };
-  const visits = await visitSteps(period);
-  const visitsBefore = await visitSteps(period.before);
+  const visits = await visitSteps(store, period, filter);
+  const visitsBefore = await visitSteps(store, period.before, filter);
   const milestones = await store.listMilestones({});
   const demoId = await demoClientId(store);
   const signUps = signUpsIn(milestones, period, demoId);

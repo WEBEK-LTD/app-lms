@@ -11,7 +11,7 @@ import { signingSecret } from "../../../env";
 import { mediaLink } from "../../../media/files";
 import { BEHAVIOUR_LIMITS, behaviourCategories, behaviourTotals } from "../../../school/behaviour";
 import { CALENDAR_LIMITS, eventFormValues } from "../../../school/calendar-forms";
-import { checkinBoard, checkinSettingsOf, GATE_SECONDS, gateCodes, gateSecret, isCheckinRole, monthReport, usesCode, type BoardRow, type CheckinState } from "../../../school/checkin";
+import { checkinBoard, checkinSettingsOf, GATE_SECONDS, gateCodes, gateSecret, isCheckinRole, monthCsv, monthReport, usesCode, type BoardRow, type CheckinState } from "../../../school/checkin";
 import { SCHOOL_LIMITS } from "../../../school/forms";
 import { PARENT_LIMITS, slipAudienceValue, slipCounts, slipFor, slipForName, slipOpen } from "../../../school/parent";
 import { isoWeekday } from "../../../school/service";
@@ -20,6 +20,7 @@ import { count, day, dayTime, fact, field, idOf, joined, saves } from "../build"
 import type { Action, Collection, Content, Detail, Option, Row, Section, Status, Tone } from "../types";
 import { activeStudents, audienceLabel, audienceOptions, byId, clock, fileFact, minute, monthName, monthsBack, named, names, SCHOOL_PAGE, settingsOf, todayOf, weekday, withEmpty } from "./school-common";
 import { EXCUSE_KEYS, EXCUSE_TONES, STATE_KEYS, STATE_TONES } from "./school-people";
+import { csvFile, samplesIn, samplesOut, sheetFact } from "./papers";
 
 /** 315 A school's days: its calendar, who came in at the gate, behaviour, slips to sign, excuses and news. */
 
@@ -299,6 +300,7 @@ const checkinReport: Collection = {
   icon: "monitoring",
   group: "content",
   label: (c) => c.t("phoneSchool.checkinMonth"),
+  head: async (c) => [{ title: null, facts: [{ label: c.t("school.downloadCsv"), value: c.t("phoneSchool.checkinMonth"), to: { collection: "checkin-sheet" } }] }],
   empty: (c) => c.t("school.noDays"),
   filters: monthFilters,
   searches: true,
@@ -330,7 +332,53 @@ const checkinReport: Collection = {
   },
 };
 
-/** The gate's six digits now and next: the screen with the moving code is the dashboard's page for a tablet at the gate. */
+/** The month as a table, and as a spreadsheet: everyone, or the students, the teachers or the staff alone. */
+async function checkinSheetOf(c: Content) {
+  const { month = "", role = "" } = c.picked;
+  const [report, classes] = await Promise.all([monthReport(c.store, c.app, month, c.now, isCheckinRole(role) ? { roles: [role] } : undefined), c.store.listSchoolClasses(c.app.id)]);
+  return { month, role: isCheckinRole(role) ? role : null, rows: report.rows, classes: names(classes) };
+}
+const checkinSheet: Collection = {
+  ...SCHOOL_PAGE,
+  id: "checkin-sheet",
+  icon: "monitoring",
+  group: "content",
+  modern: true,
+  listed: false,
+  page: true,
+  label: (c) => c.t("phoneSchool.checkinMonth"),
+  picks: async (c) => {
+    const months = await monthFilters(c);
+    return [
+      { name: "month", label: c.t("boutiques.month"), options: months, value: months[0]!.value },
+      { name: "role", label: c.t("phoneSchool.role"), options: [{ value: "all", label: c.t("phoneSchool.everyone") }, { value: "student", label: c.t("school.students") }, { value: "teacher", label: c.t("school.teachers") }, { value: "staff", label: c.t("school.staff") }], value: "all" },
+    ];
+  },
+  detail: async (c) => {
+    const { month, role, rows, classes } = await checkinSheetOf(c);
+    return {
+      title: c.t("phoneSchool.checkinMonth"),
+      subtitle: monthName(c, month),
+      sections: [
+        {
+          title: monthName(c, month),
+          text: rows.length ? null : c.t("school.noDays"),
+          facts: rows.length ? [sheetFact(c, checkinFile(month, role))] : [],
+          table: { columns: [{ label: c.t("common.name") }, { label: c.t("phoneSchool.role") }, ...MONTH_COLUMNS.map(([, label]) => ({ label: c.t(label), number: true }))], rows: rows.map((r) => ({ cells: [r.person.name, jobOf(c, r, classes), ...MONTH_COLUMNS.map(([k]) => count(c, r[k]))], to: { collection: "checkin-report", item: `${r.person.id}_${month}` } })) },
+        },
+      ],
+    };
+  },
+  files: {
+    csv: async (c) => {
+      const { month, role, rows, classes } = await checkinSheetOf(c);
+      return csvFile(checkinFile(month, role), monthCsv(rows, (r) => (r.role === "student" ? (r.person.classId ? (classes.get(r.person.classId) ?? "") : "") : [r.person.jobTitle, r.person.department].filter(Boolean).join(" · ")), c.k));
+    },
+  },
+};
+const checkinFile = (month: string, role: string | null) => `check-ins-${month}${role ? `-${role}` : ""}.csv`;
+
+/** The gate's six digits now and next; the moving QR code is for a screen that stays at the gate. */
 const checkinGate: Collection = {
   ...SCHOOL_PAGE,
   id: "checkin-gate",
@@ -708,6 +756,7 @@ const news: Collection = {
   label: (c) => c.t("school.news"),
   addLabel: (c) => c.t("school.postNews"),
   empty: (c) => c.t("school.noNews"),
+  head: (c) => samplesIn(c, "school_news"),
   filters: (c) => [
     { value: "school", label: c.t("school.everyone") },
     { value: "class", label: c.t("school.statForClasses") },
@@ -761,11 +810,11 @@ const news: Collection = {
   },
   save: { action: saves(postSchoolNewsAction) },
   remove: { action: deleteSchoolNewsAction },
-  acts: { removeSamples: { action: removeSamplesAction, data: (_c, _id, _v, data) => data.set("list", "school_news") } },
+  acts: { ...samplesOut("school_news"), removeSamples: { action: removeSamplesAction, data: (_c, _id, _v, data) => data.set("list", "school_news") } },
 };
 
 export const SCHOOL_CALENDAR: readonly Collection[] = [calendar];
-export const SCHOOL_CHECKIN: readonly Collection[] = [checkin, checkinDates, checkinDays, checkinReport, checkinGate];
+export const SCHOOL_CHECKIN: readonly Collection[] = [checkin, checkinDates, checkinDays, checkinReport, checkinSheet, checkinGate];
 export const SCHOOL_BEHAVIOUR: readonly Collection[] = [behaviour, behaviourKinds, behaviourReport];
 export const SCHOOL_FAMILIES: readonly Collection[] = [slips, excuses];
 export const SCHOOL_NEWS: readonly Collection[] = [news];

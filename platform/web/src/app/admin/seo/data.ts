@@ -1,11 +1,13 @@
 import "server-only";
 import type { Lang } from "@/i18n/config";
 import type { DataStore } from "@/lib/data/store";
-import { ISSUE_WEIGHT } from "@/lib/seo-bot/audit";
+import { FIXABLE, ISSUE_WEIGHT } from "@/lib/seo-bot/audit";
+import { hasOwnText } from "@/lib/seo-bot/fields";
 import { pageKind, sitemapPages } from "@/lib/seo-bot/pages";
 import { withOverrides } from "@/lib/seo-bot/plan";
+import { addDays } from "@/lib/seo-bot/rankings";
 import { siteUrl } from "@/lib/seo";
-import type { SeoIssue, SeoOverride, SeoPageFacts, SeoRun, SeoSpeed } from "@/lib/seo-bot/types";
+import type { SeoIssue, SeoOverride, SeoPageFacts, SeoRun, SeoRunListItem, SeoSpeed } from "@/lib/seo-bot/types";
 
 /** 277 What Admin › SEO's Pages, Overview and Speed read: the latest audit's pages with their overrides, issues and speed. */
 
@@ -85,3 +87,48 @@ export const KIND_LABEL: Record<string, string> = {
   demo: "Demo",
   legal: "Legal",
 };
+
+const scoreOf = (run: SeoRunListItem) => run.summary.scoreAfter ?? run.summary.scoreBefore;
+
+/** The health score each day (the day's last run), from the first run to the last. */
+export function scoreTrend(runs: readonly SeoRunListItem[]): { days: string[]; values: (number | null)[] } {
+  const byDay = new Map<string, number>();
+  for (const run of [...runs].sort((a, b) => a.startedAt.getTime() - b.startedAt.getTime())) {
+    const score = scoreOf(run);
+    if (score !== null) byDay.set(run.startedAt.toISOString().slice(0, 10), score);
+  }
+  const known = [...byDay.keys()].sort();
+  if (!known.length) return { days: [], values: [] };
+  const days: string[] = [];
+  for (let day = known[0]!; day <= known[known.length - 1]!; day = addDays(day, 1)) days.push(day);
+  return { days, values: days.map((d) => byDay.get(d) ?? null) };
+}
+
+/** The Pages list's filters. */
+export const STATES = { edited: "Text set", team: "Team's text", locked: "Locked", hidden: "Hidden from search", unlisted: "Out of the sitemap" } as const;
+export type State = keyof typeof STATES;
+export const ISSUE_FILTERS = { any: "With issues", fixable: "The bot can fix", team: "For the team", none: "No issues" } as const;
+export type IssueFilter = keyof typeof ISSUE_FILTERS;
+
+export function matchesState(row: PageRow, state: State): boolean {
+  const o = row.override;
+  switch (state) {
+    case "edited":
+      return hasOwnText(o);
+    case "team":
+      return o?.source === "team" && hasOwnText(o);
+    case "locked":
+      return Boolean(o?.locked);
+    case "hidden":
+      return Boolean(o?.noindex);
+    case "unlisted":
+      return Boolean(o?.noSitemap);
+  }
+}
+
+export function matchesIssues(row: PageRow, filter: IssueFilter): boolean {
+  if (filter === "none") return row.issues.length === 0;
+  if (filter === "fixable") return row.issues.some((i) => FIXABLE.has(i.type));
+  if (filter === "team") return row.issues.some((i) => !FIXABLE.has(i.type));
+  return row.issues.length > 0;
+}

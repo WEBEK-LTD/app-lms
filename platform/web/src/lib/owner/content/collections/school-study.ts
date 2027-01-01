@@ -7,11 +7,12 @@ import { addDays, isDate } from "../../../bookings/time";
 import { CALENDAR_LIMITS, examFormValues } from "../../../school/calendar-forms";
 import { periodFormValues, SCHOOL_LIMITS } from "../../../school/forms";
 import { trimScore } from "../../../school/flow";
-import { classGradebook, reportPeriod, type Gradebook, type Period, type ReportRow } from "../../../school/report-cards";
+import { classGradebook, gradebookCsv, reportPeriod, type Gradebook, type Period, type ReportRow } from "../../../school/report-cards";
 import { isoWeekday } from "../../../school/service";
 import { count, day, dayTime, fact, field, idOf, joined, options, saves, section } from "../build";
 import type { Collection, Content, Detail, Form, Status } from "../types";
 import { activeStudents, audienceLabel, audienceOptions, fileFact, monthName, monthsBack, named, names, SCHOOL_PAGE, settingsOf, span, todayOf, weekday, WEEKDAYS, withEmpty } from "./school-common";
+import { csvFile, sheetFact, slug } from "./papers";
 
 /** 315 A school's week and work: the timetable, attendance, homework, exams, quizzes and their scores, the exams' timetable and report cards. */
 
@@ -573,6 +574,7 @@ const reportCards: Collection = {
   icon: "description",
   group: "content",
   label: (c) => c.t("lms.reportCards"),
+  head: async (c) => (c.parent || !(await c.store.listSchoolClasses(c.app.id)).length ? [] : [{ title: null, facts: [{ label: c.t("school.downloadCsv"), value: c.t("phoneSchool.gradebook"), to: { collection: "gradebook" } }] }]),
   empty: (c) => c.t("lms.noScores"),
   filters: classFilters,
   searches: true,
@@ -613,4 +615,58 @@ const reportCardPeriods: Collection = {
   detail: (c, id) => (id === "term" || /^\d{4}-(0[1-9]|1[0-2])$/.test(id) ? reportCard(c, idOf(c.parent), id === "term" ? null : id) : Promise.resolve(null)),
 };
 
-export const SCHOOL_STUDY: readonly Collection[] = [timetable, attendance, attendanceDays, homework, grades, exams, reportCards, reportCardPeriods];
+/** A class's gradebook over a period, as a table and as a spreadsheet. */
+async function gradebookOf(c: Content) {
+  const { klass: id, from, to } = c.picked;
+  const [klass, settings, today] = await Promise.all([classOf(c, id ?? null), settingsOf(c), todayOf(c)]);
+  if (!klass) return null;
+  const period = reportPeriod(settings, { from, to }, today);
+  return { klass, period, book: await classGradebook(c.store, c.app, klass.id, period), file: `grades-${slug(klass.name, "class")}-${period.from}-${period.to}.csv` };
+}
+const gradebook: Collection = {
+  ...SCHOOL_PAGE,
+  id: "gradebook",
+  icon: "description",
+  group: "content",
+  modern: true,
+  listed: false,
+  page: true,
+  label: (c) => c.t("phoneSchool.gradebook"),
+  picks: async (c) => {
+    const [classes, settings, today] = await Promise.all([c.store.listSchoolClasses(c.app.id), settingsOf(c), todayOf(c)]);
+    const usual = reportPeriod(settings, {}, today);
+    return [
+      { name: "klass", label: c.t("school.class"), options: named(classes), value: String(classes[0]?.id ?? "") },
+      { name: "from", label: c.t("lms.periodFrom"), type: "date", value: usual.from },
+      { name: "to", label: c.t("lms.periodTo"), type: "date", value: usual.to },
+    ];
+  },
+  detail: async (c) => {
+    const found = await gradebookOf(c);
+    if (!found) return { title: c.t("phoneSchool.gradebook"), sections: [{ title: null, text: c.t("school.classesFirst") }] };
+    const { klass, period, book, file } = found;
+    return {
+      title: klass.name,
+      subtitle: periodLine(c, period),
+      sections: [
+        {
+          title: c.t("phoneSchool.gradebook"),
+          text: book.rows.length ? null : c.t("school.studentsFirst"),
+          facts: book.rows.length ? [sheetFact(c, file)] : [],
+          table: {
+            columns: [{ label: c.t("courses.student") }, ...book.subjects.map((s) => ({ label: s.name, number: true })), { label: c.t("lms.overall"), number: true }, { label: c.t("lms.attendanceShort") }],
+            rows: book.rows.map((r) => ({ cells: [r.student.name, ...r.subjects.map((s) => percent(s.percent)), percent(r.overall), c.t("lms.attendanceCounts", { present: r.attendance.present, absent: r.attendance.absent, late: r.attendance.late })], to: { collection: "report-cards", item: String(r.student.id) } })),
+          },
+        },
+      ],
+    };
+  },
+  files: {
+    csv: async (c) => {
+      const found = await gradebookOf(c);
+      return found && csvFile(found.file, gradebookCsv(found.book, c.k));
+    },
+  },
+};
+
+export const SCHOOL_STUDY: readonly Collection[] = [timetable, attendance, attendanceDays, homework, grades, exams, reportCards, reportCardPeriods, gradebook];

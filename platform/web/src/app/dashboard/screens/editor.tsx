@@ -44,7 +44,8 @@ import {
 } from "@/lib/studio/screens";
 import { MoreScreensSection } from "./more-screens-section";
 import type { LaunchBrand } from "./launch-preview";
-import { LaunchSection, newLaunch } from "./launch-section";
+import { LaunchSection } from "./launch-section";
+import { newLaunch } from "@/lib/studio/launch";
 // 130.21 The system screens' premium look.
 import { LOOK_NAMES, SystemSection } from "./system-section";
 // 132.6 Sign-in, the code and a new account as the app draws them; the account in the system screens' look.

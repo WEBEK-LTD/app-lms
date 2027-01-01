@@ -172,3 +172,9 @@ export function shownVitals(row: SeoSpeed): { lcpMs: number | null; cls: number 
   const field = row.fieldSource !== null && (row.fieldLcpMs !== null || row.fieldCls !== null);
   return { lcpMs: field ? row.fieldLcpMs : row.labLcpMs, cls: field ? row.fieldCls : row.labCls, inpMs: row.fieldInpMs, field };
 }
+
+/** The worst first: no score last, then the lowest score, then the slowest LCP. */
+export function worstFirst(a: SeoSpeed, b: SeoSpeed): number {
+  if ((a.score === null) !== (b.score === null)) return a.score === null ? 1 : -1;
+  return (a.score ?? 0) - (b.score ?? 0) || (shownVitals(b).lcpMs ?? 0) - (shownVitals(a).lcpMs ?? 0) || a.path.localeCompare(b.path);
+}

@@ -1,4 +1,5 @@
-import { getDashT, type DashKey } from "@/i18n/dashboard";
+import type { Lang } from "@/i18n/config";
+import { getDashT, knownTranslator, type DashKey } from "@/i18n/dashboard";
 import { KINDS, type KindInfo } from "@/lib/app/kinds";
 import { ALL_DEMO_TYPES, DEMO_TYPES, demoKind, isStudioDemo, type DemoId } from "@/lib/demo/constants";
 import { DEMO_BRANDS } from "@/lib/demo/content";
@@ -22,21 +23,22 @@ export interface StartGroup {
   options: { value: string; label: string }[];
 }
 
-/** Its groups for the select, in the admin's English; `on` says which engines new apps may have. */
-export function startGroups(on: (engine: KindInfo["engine"]) => boolean): StartGroup[] {
-  const t = getDashT("en");
+/** Its groups for the select, in the admin's English or 326 the team member's language on their phone; `on` says which engines new apps may have. */
+export function startGroups(on: (engine: KindInfo["engine"]) => boolean, lang: Lang = "en"): StartGroup[] {
+  const t = getDashT(lang);
+  const known = knownTranslator(lang);
   // "Lujain (Clothes)": the demo's name and what its business is.
   const named = (id: DemoId) => {
     const type = isStudioDemo(id) ? shopTypeOfDemo(id) : null;
-    return `${DEMO_BRANDS[id].appName} (${type ? t(`shopTypes.type_${type.id}` as DashKey) : demoKind(id).name})`;
+    return `${DEMO_BRANDS[id].appName} (${type ? t(`shopTypes.type_${type.id}` as DashKey) : known(demoKind(id).name)})`;
   };
   return [
     { label: "App editor demos", options: DEMO_TYPES.filter((d) => on(demoKind(d).engine)).map((d) => ({ value: `demo:${d}`, label: named(d) })) },
     ...templateShelves()
       .filter((s) => on(demoKind(s.demo).engine))
       .map((s) => ({ label: `Yallapp Studio: ${named(s.demo)}`, options: s.templates.map((x) => ({ value: `template:${x.id}`, label: t(`studio.tpl_${x.id}` as DashKey) })) })),
-    { label: "Empty app", options: KINDS.filter((k) => !STUDIO_ONLY_KINDS.has(k.id) && on(k.engine)).map((k) => ({ value: `kind:${k.id}`, label: k.name })) },
-    { label: "Empty Studio project", options: KINDS.filter((k) => on(k.engine)).map((k) => ({ value: `studio:${k.id}`, label: k.name })) },
+    { label: "Empty app", options: KINDS.filter((k) => !STUDIO_ONLY_KINDS.has(k.id) && on(k.engine)).map((k) => ({ value: `kind:${k.id}`, label: known(k.name) })) },
+    { label: "Empty Studio project", options: KINDS.filter((k) => on(k.engine)).map((k) => ({ value: `studio:${k.id}`, label: known(k.name) })) },
   ].filter((g) => g.options.length);
 }
 

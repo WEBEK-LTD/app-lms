@@ -11,17 +11,17 @@ import { auditActionLabel } from "@/lib/admin/audit-actions";
 import { AVATAR_TILE } from "@/lib/admin/avatar-tiles";
 import { avatarTone, initials } from "@/lib/admin/command-centre";
 import { can, type AdminPermission } from "@/lib/admin/permissions";
+import { APP_STANDING, appStanding, clientGlance } from "@/lib/admin/client-page";
 import { callRows } from "@/lib/admin/calls";
 import { buildTimeline } from "@/lib/admin/timeline";
 import { appLabel } from "@/lib/app/label";
 import { appTypeName, kindOf } from "@/lib/app/kinds";
 import { requireAdmin } from "@/lib/auth/session";
 import { isLifetimeEnd } from "@/lib/billing/periods";
-import { trialTime } from "@/lib/billing/plan-change";
 import { formatAmount } from "@/lib/billing/prices";
 import { paymentWhat } from "@/lib/billing/receipt";
 import { getStore } from "@/lib/data";
-import type { App, Build, License } from "@/lib/data/types";
+import type { Build } from "@/lib/data/types";
 import { planOfLicense } from "@/lib/entitlements";
 import { ACCOUNT_STATE_LABEL, appState, clientAccountState } from "@/lib/license/status";
 import { isPrimeLicense } from "@/lib/owner/sales";
@@ -75,17 +75,6 @@ function money(cents: Record<string, number>): string {
 function tint(colour: string | null | undefined, share = 30): string {
   const c = colour && /^#[0-9a-f]{3,8}$/i.test(colour) ? colour : "#c9c6dc";
   return `color-mix(in srgb, ${c} ${share}%, #ffffff)`;
-}
-
-/** What an app's tile says: needs us, building, live, or not running. */
-function appStatus(app: App, license: License | null, build: Build | null, clientStatus: Parameters<typeof appState>[0], now: Date): Pick<AppTile, "status" | "tone"> {
-  const state = appState(clientStatus, license, now);
-  if (state === "suspended") return { status: "Suspended", tone: "muted" };
-  if (build?.status === "failed") return { status: "Needs you", tone: "bad" };
-  if (state === "expired") return { status: "Expired", tone: "bad" };
-  if (build?.status === "building" || build?.status === "queued") return { status: "Building", tone: "info" };
-  if (state === "pending") return { status: app.movedAt ? "Moved" : "No plan yet", tone: "muted" };
-  return { status: "Live", tone: "ok" };
 }
 
 /** Everything about one client (roadmap 11.2): a column about them and tabs, the apps as cards with one app's panel. */
@@ -164,32 +153,10 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
     safe("account manager", loads.manager, null),
     Promise.all(apps.map(async (a) => [a.id, ((await buildsOf.get(a.id)!.catch(() => [])) as Build[])[0] ?? null] as const)).then((l) => new Map(l)),
   ]);
-  // 320 Not a free trial, which paid nothing.
-  const paid = payments.filter((p) => p.status === "paid" && !p.trialDays);
-  const onTrial = !paid.some((p) => !p.purpose || p.purpose === "plan") && payments.some((p) => p.status === "paid" && p.trialDays && trialTime(p)!.until.getTime() > now.getTime());
-  const paidTotal: Record<string, number> = {};
-  for (const p of paid) paidTotal[p.currency] = (paidTotal[p.currency] ?? 0) + p.amountCents;
-  const firstPaid = paid.reduce<Date | null>((first, p) => {
-    const at = p.paidAt ?? p.createdAt;
-    return !first || at < first ? at : first;
-  }, null);
-  const liveApps = apps.filter((a) => !a.movedAt);
-  const upcoming = licenses
-    .filter((l) => l.expiresAt.getTime() > now.getTime() && !isLifetimeEnd(l.expiresAt))
-    .sort((a, b) => a.expiresAt.getTime() - b.expiresAt.getTime())[0];
-  const lastPaidFor = (appId: string | null) => paid.filter((p) => p.appId === appId && (!p.purpose || p.purpose === "plan")).sort((a, b) => (b.paidAt ?? b.createdAt).getTime() - (a.paidAt ?? a.createdAt).getTime())[0];
-  const usersTotal = [...users.values()].reduce<number>((n, v) => n + (v ?? 0), 0);
-  const hostedLive = [...users.values()].filter((v) => v !== null).length;
-  const needs: string[] = [];
-  for (const a of liveApps) {
-    const build = latestBuilds.get(a.id);
-    if (build?.status === "failed") needs.push(`${appLabel(a)} build failed`);
-    const state = appState(client, licenseOf(a.id), now);
-    if (state === "pending" && client.status !== "suspended") needs.push(`${appLabel(a)} waits for a plan`);
-    if (state === "expired") needs.push(`${appLabel(a)} plan ended`);
-    if (a.backend === "setup_requested") needs.push(`${appLabel(a)} waits for its WordPress site`);
-  }
-  if (errors.length) needs.push(`${errors.length} ${errors.length === 1 ? "error" : "errors"} in ${APP_ERROR_DAYS} days`);
+  const { paid, paidTotal, firstPaid, onTrial, upcoming, lastPaid, forLife, users: appUsers, needs: waiting } = clientGlance({ client, apps, licenses, payments, errors, users, builds: latestBuilds }, now);
+  const needs = waiting.map((n) =>
+    n.kind === "errors" ? `${n.count} ${n.count === 1 ? "error" : "errors"} in ${APP_ERROR_DAYS} days` : `${n.app} ${{ "build-failed": "build failed", "waits-plan": "waits for a plan", "plan-ended": "plan ended", "waits-wordpress": "waits for its WordPress site" }[n.kind]}`,
+  );
 
   const since =
     account === "active" && onTrial
@@ -207,6 +174,7 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
 
   const tiles: AppTile[] = apps.map((a) => {
     const kind = kindOf(a);
+    const standing = APP_STANDING[appStanding(a, licenseOf(a.id), latestBuilds.get(a.id) ?? null, client, now)];
     return {
       id: a.id,
       name: appLabel(a),
@@ -214,7 +182,8 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
       icon: kind.icon,
       colour: tint(a.primaryColor),
       studio: a.section === "studio",
-      ...appStatus(a, licenseOf(a.id), latestBuilds.get(a.id) ?? null, client, now),
+      status: standing.label,
+      tone: standing.tone,
     };
   });
   const countOf = (status: string) => tiles.filter((t) => t.status === status).length;
@@ -239,12 +208,12 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
       label: "Next renewal",
       value: upcoming ? formatDate(upcoming.expiresAt) : "None",
       note: upcoming
-        ? `${upcoming.appId ? (appNames.get(upcoming.appId) ?? "An app") : "The account"}${lastPaidFor(upcoming.appId) ? ` · ${formatAmount(lastPaidFor(upcoming.appId)!.amountCents, lastPaidFor(upcoming.appId)!.currency)} last time` : ""}`
-        : licenses.some((l) => isLifetimeEnd(l.expiresAt))
+        ? `${upcoming.appId ? (appNames.get(upcoming.appId) ?? "An app") : "The account"}${lastPaid ? ` · ${formatAmount(lastPaid.amountCents, lastPaid.currency)} last time` : ""}`
+        : forLife
           ? "Plans for life"
           : "No plan running",
     },
-    { label: "App users", value: hostedLive ? usersTotal.toLocaleString("en-US") : "—", note: hostedLive ? `across ${hostedLive} hosted ${hostedLive === 1 ? "app" : "apps"}` : "Kept on their websites" },
+    { label: "App users", value: appUsers ? appUsers.total.toLocaleString("en-US") : "—", note: appUsers ? `across ${appUsers.apps} hosted ${appUsers.apps === 1 ? "app" : "apps"}` : "Kept on their websites" },
     { label: "Needs you", value: String(needs.length), note: needs[0] ?? "Nothing waiting", tone: needs.length ? "bad" : "ok" },
   ];
 

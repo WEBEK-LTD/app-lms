@@ -17,8 +17,8 @@ import { isTaxiApp, TAXI_LIMITS, taxiSettingsOf } from "../../../taxi/settings";
 import { count, day, dayTime, fact, field, idOf, joined, pictures, saves, section } from "../build";
 import type { Collection, Content, Field, Row, Runs, Section, Status } from "../types";
 import { secondAppFields } from "./move-delivery";
-import { documentLink } from "./move-market";
 import { amountIn, bare, choice, currencies, emailOnly, filled, isRides, keepContact, monthName, months, onePhoto, onOff, pageOf, place, plain, sampleAct, sampleAction, settingsOf, wordsIn, zones } from "./move-parts";
+import { paperFact, paperFiles, samplesIn, samplesOut } from "./papers";
 
 /** 315 A ride or taxi company's drivers, vehicle types, settings and statements, as Dashboard › Drivers, Vehicle types, Ride settings, Statements and Maps & live have them. */
 
@@ -34,6 +34,7 @@ const types: Collection = {
   label: (c) => c.t("rides.vehicleTypes"),
   addLabel: (c) => c.t("rides.addVehicleType"),
   empty: (c) => c.t("rides.noVehicleTypes"),
+  head: (c) => samplesIn(c, "vehicle_types"),
   list: async (c) => {
     const [all, { currency }] = await Promise.all([c.store.listVehicleTypes(c.app.id), settingsOf(c)]);
     const offered = new Set(offeredTypes(all).map((v) => v.id));
@@ -102,7 +103,7 @@ const types: Collection = {
   save: { action: saves(saveVehicleTypeAction), data: (_c, sent, _id, data) => onePhoto(sent, data, "image", "removeImage") },
   remove: { action: deleteVehicleTypeAction },
   move: { action: moveVehicleTypeAction },
-  acts: sampleAct("vehicle_types"),
+  acts: { ...sampleAct("vehicle_types"), ...samplesOut("vehicle_types") },
 };
 
 const iconName = (c: Content, icon: string) => ((VEHICLE_ICONS as readonly string[]).includes(icon) ? c.tk(`phoneMove.icon_${icon}`) : icon);
@@ -167,7 +168,7 @@ const drivers: Collection = {
             fact(bare(c.t("rides.driverShare")), `${shareText(d.commissionBp ?? ridesSettingsOf(settings).commissionBp) || "0"}%`),
           ],
         },
-        { title: c.t("rides.documents"), text: c.t("rides.documentsHint"), facts: d.documents.map((doc) => fact(doc.label, documentLink(c, doc.assetId), "link")) },
+        { title: c.t("rides.documents"), text: c.t("rides.documentsHint"), facts: await Promise.all(d.documents.map((doc, i) => paperFact(c, doc.label, doc.assetId, `document${i}`))) },
         ...(x.onDuty && x.lat !== null && x.locatedAt ? [{ title: c.t("rides.lastSeen", { time: dayTime(c, x.locatedAt, zone)! }), facts: [place(c.t("food.map"), x)] }] : []),
         {
           title: c.t("taxi.ridesNow"),
@@ -204,6 +205,7 @@ const drivers: Collection = {
           d?.documents.length ? field.checks("removeDocuments", c.t("phoneMove.removeDocuments"), d.documents.map((doc) => ({ value: `removeDocument-${doc.assetId}`, label: c.t("rides.removeDocument", { label: doc.label }) }))) : null,
           field.text("documentLabel", c.t("phoneMove.newDocument"), { max: RIDES_LIMITS.documentLabel, hint: c.t("rides.documentLabelPlaceholder") }),
           field.pictures("document", c.t("phoneMove.documentPhoto"), 1, { hint: c.t("phoneMove.documentPhotoHint") }),
+          field.file("documentFile", c.t("phoneMove.documentPdf"), { accept: [".pdf"], max: 5 }),
         ]),
       ],
     };
@@ -214,11 +216,16 @@ const drivers: Collection = {
       const x = idOf(id) ? await c.store.getCourier(c.app.id, idOf(id)!) : null;
       if (x) keepContact(c, x, data);
       onePhoto(sent, data, "photo", "removePhoto");
-      const paper = sent.pictures.document?.added[0];
+      const paper = sent.pictures.document?.added[0] ?? sent.files.documentFile;
+      data.delete("documentFile");
       if (paper) data.set("document", paper);
     },
   },
   remove: { action: deleteDriverAction },
+  files: paperFiles("document", RIDES_LIMITS.documents, "driver_document", async (c, id) => {
+    const x = idOf(id) ? await c.store.getCourier(c.app.id, idOf(id)!) : null;
+    return x ? driverOf(x).documents : [];
+  }),
   acts: onOff(setDriverActiveAction, "approve", "suspend", (_c, _id, data, active) => data.set("active", String(active))),
 };
 

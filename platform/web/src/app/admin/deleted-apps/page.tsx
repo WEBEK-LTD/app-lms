@@ -4,6 +4,7 @@ import { purgeDeletedAppAction, restoreDeletedAppAction } from "@/app/actions/ad
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { Badge, formatDateTime, Notice } from "@/components/ui";
+import { DELETED_APP_DONE } from "@/lib/admin/client-page";
 import { APP_RESTORE_DAYS } from "@/lib/apps/deletion";
 import { adminCan, requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
@@ -24,14 +25,6 @@ const TABS = [
 const STATUS_LABEL: Record<AppDeletionStatus, string> = { waiting: "Waiting", purged: "Deleted for good", restored: "Restored" };
 const STATUS_TONE = { waiting: "warn", purged: "neutral", restored: "success" } as const;
 
-const DONE: Record<string, { tone: "success" | "warn"; text: string }> = {
-  restored: { tone: "success", text: "The app is back, as it was: its owner sees it in their dashboard, and its API and license work again." },
-  purged: { tone: "success", text: "The app was deleted for good: its rows, its Media files, its build folders and the images only it used." },
-  not_waiting: { tone: "warn", text: "That app isn't waiting any more: it was restored or deleted meanwhile." },
-  failed: { tone: "warn", text: "Its files couldn't be deleted (the media server didn't answer), so nothing was deleted. Try again later; the daily job does too." },
-  confirm: { tone: "warn", text: "Tick the box to confirm, then press Delete now." },
-};
-
 /**
  * 73 Apps their owners deleted from the dashboard (Setup › Delete this
  * app), newest first. Each waits `APP_RESTORE_DAYS` days: "Restore" brings
@@ -44,7 +37,7 @@ export default async function DeletedAppsPage({ searchParams }: PageProps<"/admi
   const tab = TABS.find((t) => t.id === query.show)?.id ?? "waiting";
   const store = await getStore();
   const [deletions, mayChange] = await Promise.all([store.listAppDeletions({ statuses: tab === "all" ? [] : [tab], limit: 200 }), adminCan("clients.suspend")]);
-  const done = typeof query.done === "string" ? DONE[query.done] : undefined;
+  const done = typeof query.done === "string" ? DELETED_APP_DONE[query.done] : undefined;
   return (
     <>
       <div className="flex flex-col gap-1.5">

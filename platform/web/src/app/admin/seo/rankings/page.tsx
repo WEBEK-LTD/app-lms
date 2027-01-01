@@ -9,7 +9,7 @@ import { SERIES_COLORS } from "@/lib/analytics/chart-colors";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { gscClient } from "@/lib/seo-bot/gsc";
-import { addDays, dailySeries, latestDay, pagesForQueries, rankMoves, sumByQuery } from "@/lib/seo-bot/rankings";
+import { addDays, dailySeries, latestDay, pagesForQueries, positionByDay, rankMoves, sumByQuery } from "@/lib/seo-bot/rankings";
 import { gscSetting } from "@/lib/seo-bot/settings";
 import type { SeoRankMove } from "@/lib/seo-bot/types";
 import { CardHead, editHref, LangTag, PillNav, Stat } from "../kit";
@@ -133,23 +133,9 @@ export default async function SeoRankingsPage({ searchParams }: PageProps<"/admi
   const moves = rankMoves(weekRows, { max: 8 });
   const byQuery = pagesForQueries(queryRows);
   const shownQueries = all ? byQuery : byQuery.slice(0, PER_LIST);
-  const focus = q ? sumByQuery(queryRows.filter((r) => r.query === q && (!qLang || r.lang === qLang))) : [];
-  const focusDays = q
-    ? (() => {
-        const rows = queryRows.filter((r) => r.query === q && (!qLang || r.lang === qLang));
-        const byDay = new Map<string, { weighted: number; weight: number }>();
-        for (const r of rows) {
-          const d = byDay.get(r.day) ?? { weighted: 0, weight: 0 };
-          d.weighted += r.position * Math.max(1, r.impressions);
-          d.weight += Math.max(1, r.impressions);
-          byDay.set(r.day, d);
-        }
-        return series.days.map((day) => {
-          const d = byDay.get(day);
-          return d ? Math.round((d.weighted / d.weight) * 10) / 10 : null;
-        });
-      })()
-    : null;
+  const focusRows = q ? queryRows.filter((r) => r.query === q && (!qLang || r.lang === qLang)) : [];
+  const focus = sumByQuery(focusRows);
+  const focusDays = q ? positionByDay(focusRows, series.days) : null;
   const href = (patch: { range?: Range; all?: boolean; q?: string | null }) => {
     const p = new URLSearchParams();
     const r = patch.range ?? range;

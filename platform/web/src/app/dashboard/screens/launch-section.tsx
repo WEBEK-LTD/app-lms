@@ -7,12 +7,9 @@ import { btn } from "@/components/ui";
 import type { DashKey } from "@/i18n/dashboard";
 import { RTL_CODES } from "@/lib/i18n/locales";
 import { keepChoice } from "@/lib/keep-choice";
-import { darkBackground, launchColors } from "@/lib/studio/launch";
+import { darkBackground, launchColors, withLook } from "@/lib/studio/launch";
 import {
-  defaultLaunchBackground,
   LAUNCH_BACKGROUNDS,
-  LAUNCH_DEFAULT_BACKGROUND,
-  LAUNCH_DEFAULT_LOADER,
   LAUNCH_DEFAULT_OVERLAY,
   LAUNCH_DIRECTIONS,
   LAUNCH_LIMITS,
@@ -24,41 +21,9 @@ import {
   LAUNCH_THEMES,
   type LaunchBackground,
   type LaunchLook,
-  type LaunchStyle,
 } from "@/lib/studio/screens";
 import { LaunchPreview, type LaunchBrand } from "./launch-preview";
 import { ScreenTextState } from "./screen-text-state";
-
-/** 124.15 A new launch screen: the Signature look, everything its own. */
-export function newLaunch(look: LaunchStyle = "signature"): LaunchLook {
-  return {
-    look,
-    background: defaultLaunchBackground(look),
-    background_dark: null,
-    logo: "logo",
-    logo_url: null,
-    logo_size: "l",
-    logo_shape: "rounded",
-    title: {},
-    subtitle: {},
-    loader: LAUNCH_DEFAULT_LOADER[look],
-    theme: "system",
-    main_color: null,
-    second_color: null,
-  };
-}
-
-/** A look chosen: the loading sign and the background follow it while they are the last look's own. */
-export function withLook(launch: LaunchLook, look: LaunchStyle): LaunchLook {
-  const before = launch.look;
-  const bgOwn = (b: LaunchBackground) => b.type === LAUNCH_DEFAULT_BACKGROUND[before] && !b.color && !b.from && !b.to && !b.image_url && b.overlay === null && !b.text_color;
-  return {
-    ...launch,
-    look,
-    loader: launch.loader === LAUNCH_DEFAULT_LOADER[before] ? LAUNCH_DEFAULT_LOADER[look] : launch.loader,
-    background: bgOwn(launch.background) ? defaultLaunchBackground(look) : launch.background,
-  };
-}
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 

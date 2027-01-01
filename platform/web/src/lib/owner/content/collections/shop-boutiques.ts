@@ -10,6 +10,8 @@ import { clientContextOf } from "../run";
 import { count, day, dayTime, fact, field, idOf, joined, options, pictures, saves, section } from "../build";
 import type { Collection, Content } from "../types";
 import { currencyOf, isShop, money, on, productLine, productsOf, state } from "./shop-common";
+import { boutiqueStatementCsv, boutiqueStatementFilename, ownerStatementWords } from "../../../catalog/boutique-statement-csv";
+import { csvFile, sheetFact } from "./papers";
 
 /** 315 Boutiques (289): the shops selling in the store, their staff and what each is owed a month. */
 
@@ -202,7 +204,7 @@ const statements: Collection = {
     return {
       title: `${b.name} · ${id}`,
       sections: [
-        { title: null, text: c.t("boutiques.statementHint"), facts: [fact(c.t("boutiques.orders"), count(c, s.orders)), fact(c.t("boutiques.sales"), money(c, s.salesCents)), fact(c.t("boutiques.yourCommission"), money(c, s.commissionCents)), fact(c.t("boutiques.net"), money(c, s.netCents))] },
+        { title: null, text: c.t("boutiques.statementHint"), facts: [fact(c.t("boutiques.orders"), count(c, s.orders)), fact(c.t("boutiques.sales"), money(c, s.salesCents)), fact(c.t("boutiques.yourCommission"), money(c, s.commissionCents)), fact(c.t("boutiques.net"), money(c, s.netCents)), sheetFact(c, boutiqueStatementFilename(b, id))] },
         {
           title: c.t("boutiques.orders"),
           text: s.rows.length ? null : c.t("boutiques.noOrders"),
@@ -210,6 +212,15 @@ const statements: Collection = {
         },
       ],
     };
+  },
+  files: {
+    csv: async (c, id) => {
+      const b = await boutiqueIn(c, c.parent);
+      if (!b || !statementMonths(c.now).includes(id)) return null;
+      const { from, to } = monthBounds(id, c.now);
+      const statement = await loadBoutiqueStatement(c.store, c.app.id, b.id, from, to);
+      return csvFile(boutiqueStatementFilename(b, id), boutiqueStatementCsv(statement, { store: c.app.appName ?? "", boutique: b.name, month: id, currency: currencyOf(c) }, ownerStatementWords(c.t)));
+    },
   },
 };
 

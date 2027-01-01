@@ -3,9 +3,8 @@ import { newApp } from "@/lib/app/setup";
 import type { App } from "@/lib/data/types";
 import { LogSender } from "@/lib/hosted/otp-sender";
 import { handleHosted, type HostedContext } from "@/lib/hosted/service";
-import { contrast, darkBackground, glow, launchColors } from "@/lib/studio/launch";
+import { contrast, darkBackground, glow, launchColors, withLook } from "@/lib/studio/launch";
 import { launchPictures, parseLaunchLook, parseStudioScreens, screensConfig, withLaunchPictures } from "@/lib/studio/screens";
-import { withLook } from "@/app/dashboard/screens/launch-section";
 import { expectContract } from "./contract";
 import { NOW, setupClient } from "./helpers";
 

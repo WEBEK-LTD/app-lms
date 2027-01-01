@@ -1,4 +1,4 @@
-import { phoneWith, textsOf, world, type Phone } from "./owner-content-kit";
+import { openedFile, phoneWith, textsOf, uploadedFile, world, type Phone } from "./owner-content-kit";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { openFile, openLink } from "@/lib/owner/content/collections/learn-kit";
 import type { Course, CourseSetup } from "@/lib/data/types";
@@ -166,6 +166,22 @@ describe("315 the academy's courses from the phone", () => {
     expect(await openLink(c, "https://files.test/a.pdf")).toBe("https://files.test/a.pdf");
   });
 
+  it("brings courses in from a file, checked first, and takes the samples out at once", async () => {
+    const check = async (table: string) => phone.call("POST", `${at}/courses-import/actions/check`, { body: { values: { link: "", table } } });
+    expect((await phone.call("GET", at, { query: { v: "2" } })).body.items.map((i: { id: string }) => i.id)).toContain("courses-import");
+    expect((await check("title,price\nDrawing,50")).body.shows[0].text).toBe("Rows that can be imported: 1 of 1.");
+    const done = await settings("courses-import", { file: await uploadedFile(phone, "courses.csv", "title,price\nDrawing,50\nPainting,70") });
+    expect(done.body.message).toMatch(/^Imported: 2 added/);
+    expect((await setup()).courses.map((x) => x.title)).toEqual(expect.arrayContaining(["Drawing", "Painting"]));
+    expect((await get("courses")).head ?? []).toEqual([]);
+    const app = (await world.store.getAppById(phone.app.id))!;
+    await world.store.updateApp(app.id, { courseSetup: { ...app.courseSetup!, courses: app.courseSetup!.courses.map((x) => (x.title === "Painting" ? { ...x, sample: true } : x)) } } as never, NOW);
+    const [note] = (await get("courses")).head;
+    expect(note).toMatchObject({ tone: "info", actions: [{ id: "samples_out", tone: "danger" }] });
+    expect((await act("courses", "samples_out")).status).toBe(200);
+    expect((await setup()).courses.map((x) => x.title)).toEqual(["Drawing"]);
+  });
+
   it("renames, orders and deletes sections, and keeps the question bank", async () => {
     const c = await newCourse("Logos");
     const [a, b] = [await newSection(c, "One"), await newSection(c, "Two")];
@@ -212,6 +228,9 @@ describe("315 the academy's courses from the phone", () => {
     expect(textsOf(await get(`course-cohorts/items/${cohort}`, { parent: c }))).toEqual(expect.arrayContaining(["Omar", "Mona"]));
 
     const glance = await get("course-report/items/glance", { parent: c });
+    const sheet = await openedFile(phone, `courses/items/${c}/files/students`);
+    expect(sheet.name).toBe("students-logos.csv");
+    expect(sheet.text).toMatch(/Omar[\s\S]*Mona|Mona[\s\S]*Omar/);
     expect(textsOf(glance)).toEqual(expect.arrayContaining(["Finished", "50%"]));
     expect((await get("course-report", { parent: c })).items.map((i: { id: string }) => i.id)).toEqual(["glance", "lessons"]);
     await settings("course-points", { gamification: "on" });

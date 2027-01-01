@@ -8,6 +8,7 @@ import { htmlToText } from "../../../mailing/sanitize";
 import { AREA_UNITS, areaSymbol, isPropertyType, LISTING_CURRENCIES, listingSettingsFor, PROPERTY_TYPES } from "../../../listings/types";
 import { count, dayTime, fact, field, idOf, joined, orderedPhotos, person, pictures, price, saves, section } from "../build";
 import type { Collection, Content, Tone } from "../types";
+import { samplesIn, samplesOut } from "./papers";
 
 /** 315 Real estate (10.7): the homes, the inquiries about them and the office's settings, as Dashboard › Listings and Inquiries have them. */
 
@@ -52,6 +53,7 @@ const listings: Collection = {
   label: (c) => c.t("listings.title"),
   addLabel: (c) => c.t("listings.add"),
   empty: (c) => c.t("phoneStay.noListings"),
+  head: (c) => samplesIn(c, "listings"),
   filters: (c) => [
     { value: "published", label: c.t("listings.filterPublished") },
     { value: "draft", label: c.t("listings.filterDrafts") },
@@ -233,6 +235,7 @@ const listings: Collection = {
     },
   },
   acts: {
+    ...samplesOut("listings"),
     ...Object.fromEntries((["draft", "published", "archived"] as const).map((status) => [status, { action: setListingStatusAction, data: (_c: Content, _id: string, _v: unknown, data: FormData) => data.set("status", status) }])),
     feature: { action: setListingFeaturedAction, data: (_c, _id, _v, data) => data.set("featured", "on") },
     unfeature: { action: setListingFeaturedAction, data: (_c, _id, _v, data) => data.set("featured", "off") },

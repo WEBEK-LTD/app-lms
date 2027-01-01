@@ -4,7 +4,7 @@ import * as engine from "../../owner/content/engine";
 import { forgetUploads, keepFile, keepPicture, waitingUploads, type Place } from "../../owner/content/pictures";
 import { OwnerError, type OwnerResult } from "../../owner/http";
 import { roleRefuses, type StaffContext } from "../api/http";
-import { ADMIN_COLLECTIONS, ADMIN_SAYS } from "./collections";
+import { ADMIN_AREAS, ADMIN_COLLECTIONS, ADMIN_SAYS } from "./collections";
 import { ADMIN_GROUPS } from "./groups";
 import { runAdminAction } from "./run";
 import { sayer } from "./says";
@@ -17,7 +17,7 @@ type AdminHost = engine.Host<AdminContent, AdminPermission, StaffContext>;
 /** Never another person's upload. */
 const placeOf = (ctx: StaffContext): Place => ({ key: `team-${ctx.user.id}`, who: ctx.user.id, store: ctx.deps.store, now: ctx.deps.now });
 
-export function adminContent(ctx: StaffContext): AdminContent {
+export function adminContent(ctx: StaffContext, collection?: string): AdminContent {
   return {
     staff: ctx,
     role: ctx.role,
@@ -25,7 +25,8 @@ export function adminContent(ctx: StaffContext): AdminContent {
     store: ctx.deps.store,
     now: ctx.deps.now,
     lang: ctx.lang,
-    k: sayer(ctx.lang, ADMIN_SAYS, ctx.k),
+    // Its own area's words for it first.
+    k: sayer(ctx.lang, ADMIN_AREAS.find((a) => a.collections.some((x) => x.id === collection))?.says ?? [], sayer(ctx.lang, ADMIN_SAYS, ctx.k)),
     w: (english, arabic, turkish) => (ctx.lang === "ar" ? arabic : ctx.lang === "tr" ? turkish : english),
     parent: null,
     asset: (id) => assetLink(ctx.deps.baseUrl, id),
@@ -34,12 +35,12 @@ export function adminContent(ctx: StaffContext): AdminContent {
   };
 }
 
-function hostOf(ctx: StaffContext): AdminHost {
+function hostOf(ctx: StaffContext, collection?: string): AdminHost {
   const place = placeOf(ctx);
   return {
     who: ctx,
     req: ctx.req,
-    c: adminContent(ctx),
+    c: adminContent(ctx, collection),
     collections: ADMIN_COLLECTIONS,
     may: (permission) => can(ctx.role, permission),
     closed: false,
@@ -51,7 +52,7 @@ function hostOf(ctx: StaffContext): AdminHost {
 }
 
 const on = (run: (h: AdminHost, params: Record<string, string>) => Promise<OwnerResult>) => async (ctx: StaffContext, params: Record<string, string>) => {
-  const h = hostOf(ctx);
+  const h = hostOf(ctx, params.collection);
   try {
     return await run(h, params);
   } catch (error) {

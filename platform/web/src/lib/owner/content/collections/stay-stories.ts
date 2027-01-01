@@ -134,7 +134,7 @@ function answer(owner: OwnerContext, r: StoriesResult, main = "en"): FormState {
 const NO_UPLOAD = "Uploads aren't available right now.";
 
 /** A photo from the phone into the app's Media, the way the dashboard's uploader sends it there. */
-async function toMedia(appId: string, file: File, name: string): Promise<{ ok: true; id: string } | { ok: false; message: string }> {
+export async function toMedia(appId: string, file: File, name: string): Promise<{ ok: true; id: string } | { ok: false; message: string }> {
   const started = await startMediaUploadAction({ appId, name, size: file.size, type: file.type });
   if (!started.ok) return started;
   // A photo of the phone (3 MB at most) is one chunk.

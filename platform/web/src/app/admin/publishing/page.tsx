@@ -6,22 +6,18 @@ import { Icon } from "@/components/icon";
 import { Badge, btn, formatDate, formatDateTime } from "@/components/ui";
 import { appLabel } from "@/lib/app/label";
 import { appTypeName } from "@/lib/app/kinds";
+import { appReviewNotes, publishingQueue, type WaitingVersion } from "@/lib/admin/publishing-queue";
 import { adminCan, requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { smtpConfigured } from "@/lib/mail";
 import { reviewNotesFor } from "@/lib/publishing/review-notes";
 import { reviewSignIn } from "@/lib/publishing/review-account";
 import { reviewSignInNotes } from "@/lib/publishing/review-mode";
-import { reviewNotes } from "@/lib/delivery/review";
 import { courierHubSetting, hubReviewCompany, hubReviewNotes, hubReviewWho } from "@/lib/courier-hub/review";
-import { schoolReviewNotes } from "@/lib/school/review";
-import { loadUniSettings } from "@/lib/university/settings";
-import { hasCourierJobs } from "@/lib/delivery/courier-app";
-import { deliverySettingsOf } from "@/lib/delivery/settings";
 import { encryptionKey } from "@/lib/env";
 import { REJECTION_GUIDELINE } from "@/lib/publishing/review";
 import { REJECTION_REASONS, type CourierHubSetting, type PublishingStore, type App, type Client, type PublishingEvent, type PublishingRequest, type User } from "@/lib/data/types";
-import { publishingTeamEmail, reachesTeam } from "@/lib/publishing/service";
+import { publishingTeamEmail } from "@/lib/publishing/service";
 import { accountCounts, appAccountId, readAccounts } from "@/lib/publishing/accounts";
 import { ACCOUNT_STEP_TEXT, accountSteps } from "@/lib/publishing/account-steps";
 import type { Build, PublishingAccount } from "@/lib/data/types";
@@ -46,7 +42,6 @@ import { PlayKeyForm, PlaySentForm, TeamNotesForm, TrackForm } from "./forms";
 import { causeText } from "@/lib/builds/failures";
 import { adminFileHref } from "@/lib/files";
 import { onGooglePlay, PLAY_CHECK_TEXT, playKeyWait } from "@/lib/publishing/play-auto";
-import { teamSendsPlay, versionsWaiting, type PlayWait } from "@/lib/publishing/play-uploads";
 import { usesYallappFirebase } from "@/lib/firebase/mode";
 import { AdminTitle } from "@/app/admin/title";
 import { EmptyRow, tabClass, tabsBox } from "@/app/admin/kit";
@@ -71,8 +66,7 @@ export default async function PublishingQueuePage({ searchParams }: PageProps<"/
   const query = await searchParams;
   const tab = TABS.find((t) => t.id === query.show)?.id ?? "open";
   const store = await getStore();
-  const [all, mayManage, teamEmail, smtp, courierHub, hubCompany, accounts, everyApp] = await Promise.all([
-    store.listManagedPublishingRequests(),
+  const [mayManage, teamEmail, smtp, courierHub, hubCompany, accounts, everyApp] = await Promise.all([
     adminCan("publishing.manage"),
     publishingTeamEmail(store),
     smtpConfigured(store),
@@ -84,24 +78,9 @@ export default async function PublishingQueuePage({ searchParams }: PageProps<"/
   ]);
   const appsPerAccount = accountCounts(everyApp);
   const accountOf = (app: App | null) => (app ? (accounts.find((a) => a.id === appAccountId(app)) ?? null) : null);
-  // 187 Which requests' apps have a paid plan running now; the others wait for it, apart from the queue (320 so do those in a free trial).
-  const now = new Date();
-  const paidApps = new Set((await Promise.all(all.map(async (r) => ((await reachesTeam(store, { id: r.appId, clientId: r.clientId }, now)) ? r.appId : null)))).filter((id): id is string => id !== null));
-  const waiting = (r: PublishingRequest) => !paidApps.has(r.appId) && !isLiveEverywhere(r);
-  const inProgress = (r: PublishingRequest) => !isLiveEverywhere(r) && !waiting(r);
-  // 283.11 The versions that need the team's hands on Google Play, the longest waiting first.
-  const appOf = new Map(everyApp.map((app) => [app.id, app]));
-  const byHand: WaitingVersion[] = (
-    await Promise.all(
-      all.map(async (request) => {
-        const app = appOf.get(request.appId);
-        if (!app || !paidApps.has(app.id) || !teamSendsPlay(app, request)) return [];
-        return versionsWaiting(await store.listBuildsByApp(app.id, 20, "all")).map(({ build, wait }) => ({ app, build, wait }));
-      }),
-    )
-  )
-    .flat()
-    .sort((a, b) => (a.build.finishedAt ?? a.build.createdAt).getTime() - (b.build.finishedAt ?? b.build.createdAt).getTime());
+  const { all, tabOf, byHand } = await publishingQueue(store, everyApp, new Date());
+  const waiting = (r: PublishingRequest) => tabOf(r) === "unpaid";
+  const inProgress = (r: PublishingRequest) => tabOf(r) === "open";
   const requests = all.filter((r) => (tab === "all" ? true : tab === "live" ? isLiveEverywhere(r) : tab === "unpaid" ? waiting(r) : inProgress(r)));
   const rows = await Promise.all(
     requests.map(async (request) => {
@@ -111,10 +90,7 @@ export default async function PublishingQueuePage({ searchParams }: PageProps<"/
         store.listPublishingEvents(request.appId),
       ]);
       const user = client ? await store.getUserById(client.userId) : null;
-      // 104.7 A delivery app's notes for the reviewers of both apps.
-      const school = app?.connector?.kind === "school" ? schoolReviewNotes(app, { university: (await loadUniSettings(store, app.id)).enabled }) : null;
-      // 105.4.7b A school's notes for the reviewers: one sign-in, each role.
-      const deliveryNotes = app && hasCourierJobs(app) ? reviewNotes(app, deliverySettingsOf(await store.getDeliverySettings(app.id))) : school ? { customer: school, courier: null } : null;
+      const deliveryNotes = await appReviewNotes(store, app);
       return { request, client, user, app, events, deliveryNotes, account: accountOf(app) };
     }),
   );
@@ -265,12 +241,6 @@ export default async function PublishingQueuePage({ searchParams }: PageProps<"/
       <YallappCourierListing setting={courierHub} company={hubCompany?.appName?.trim() || null} />
     </>
   );
-}
-
-interface WaitingVersion {
-  app: App;
-  build: Build;
-  wait: PlayWait;
 }
 
 /** 283.11 The versions that need the team on Google Play: why, how the client wants it out, its file, and one press once it's sent. */

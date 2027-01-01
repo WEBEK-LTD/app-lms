@@ -191,7 +191,7 @@ export interface Field {
    * ones. `many` without `from` chooses among its `options`.
    */
   from?: To;
-  /** 326 `file`: what it may be (".csv", ".pdf"), and the largest in MB (up to 25). */
+  /** 326 `file`: what it may be (".csv", ".pdf"), and the largest in MB (up to 30). */
   accept?: string[];
 }
 
@@ -312,6 +312,8 @@ export interface Collection<C extends Base = Content, P = TeamPermission, W = Ow
   modern?: boolean;
   /** 326 Choices above it, and `c.picked` has them. */
   picks?: (c: C) => Pick[] | Promise<Pick[]>;
+  /** 326 The choices are the list's alone: an entry's own page doesn't show them. */
+  picksOn?: "list";
   /** 326 Above the list: its numbers, a note. */
   head?: (c: C) => Promise<Section[]>;
   /** 326 Buttons of the list (or the form) as a whole, run by `acts` with no ID. */

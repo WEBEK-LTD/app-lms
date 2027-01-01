@@ -13,6 +13,7 @@ import { daysBetween, STAFF_LIMITS, workFormValues } from "../../../school/staff
 import { count, day, dayTime, fact, field, idOf, joined, saves } from "../build";
 import type { Collection, Content, Field, Line, Tone } from "../types";
 import { activeStudents, byId, dayBoxes, fileFact, importPage, named, names, REPORT_PERIODS, SCHOOL_PAGE, settingsOf, span, todayOf, weekday, withEmpty } from "./school-common";
+import { samplesIn, samplesOut } from "./papers";
 
 /** 315 A school's classes and subjects, its students, parents, teachers and staff with who belongs to whom, who picks a child up, and leave requests. */
 
@@ -148,6 +149,7 @@ const people: Collection = {
   label: (c) => c.t("school.people"),
   addLabel: (c) => c.t("phoneSchool.addPerson"),
   empty: (c) => c.t("school.noPeople"),
+  head: (c) => samplesIn(c, "school"),
   filters: (c) => [...SCHOOL_ROLES.map((r) => ({ value: r, label: c.t(ROLE_KEYS[r]) })), { value: "app", label: c.t("school.usesApp") }, { value: "inactive", label: c.t("school.inactive") }],
   list: async (c) => {
     const [all, klasses, family] = await Promise.all([c.store.listSchoolPeople(c.app.id), c.store.listSchoolClasses(c.app.id), c.store.listSchoolFamily(c.app.id, {})]);
@@ -278,7 +280,7 @@ const people: Collection = {
     },
   },
   remove: { action: deleteSchoolPersonAction },
-  acts: { removeSamples: { action: removeSamplesAction, data: (_c, _id, _v, data) => data.set("list", "school") } },
+  acts: { ...samplesOut("school"), removeSamples: { action: removeSamplesAction, data: (_c, _id, _v, data) => data.set("list", "school") } },
 };
 
 /** "Remove all samples", on an entry that is one. */

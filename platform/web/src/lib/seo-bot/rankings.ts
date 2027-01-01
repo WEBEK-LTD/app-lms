@@ -156,3 +156,18 @@ export function dailySeries(rows: readonly SeoRankDay[], from: string, to: strin
     position: days.map((d) => byDay.get(d)?.position ?? null),
   };
 }
+
+/** One search's average position each day, over the pages that showed for it; null for a day without it. */
+export function positionByDay(rows: readonly SeoRankDay[], days: readonly string[]): (number | null)[] {
+  const byDay = new Map<string, { weighted: number; weight: number }>();
+  for (const r of rows) {
+    const d = byDay.get(r.day) ?? { weighted: 0, weight: 0 };
+    d.weighted += r.position * Math.max(1, r.impressions);
+    d.weight += Math.max(1, r.impressions);
+    byDay.set(r.day, d);
+  }
+  return days.map((day) => {
+    const d = byDay.get(day);
+    return d ? Math.round((d.weighted / d.weight) * 10) / 10 : null;
+  });
+}

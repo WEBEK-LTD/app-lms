@@ -18,8 +18,8 @@ import { appScope } from "../sales";
 /** The dashboard's forms take up to 3 MB each; the phone makes them smaller first. */
 export const PICTURE_MAX = 3 * 1024 * 1024;
 /** 326 A file, in parts of up to 3 MB. */
-export const FILE_MAX = 25 * 1024 * 1024;
-const PARTS_MAX = 9;
+export const FILE_MAX = 30 * 1024 * 1024;
+const PARTS_MAX = 10;
 const PREFIX = "owner-pictures/";
 const ID = /^(\d{8})-[0-9a-f-]{36}$/;
 

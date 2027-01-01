@@ -34,6 +34,7 @@ import { activeDelay, upcomingClosedDates } from "../../../market/vendor-control
 import { count, day, dayTime, fact, field, idOf, joined, pictures, price, saves, section } from "../build";
 import type { Action, Collection, Content, Field, Runs, Section, Sent, Status } from "../types";
 import { amountIn, bare, emailOnly, filled, hoursFacts, isFood, may, minor, numbersOf, onePhoto, onOff, place, sampleAct, sampleAction, settingsOf, wordsIn, yes } from "./move-parts";
+import { samplesIn, samplesOut } from "./papers";
 
 /** 315 A food company's restaurants or a marketplace's vendors, as Dashboard › Restaurants has them: details, hours, days off, menu and staff. */
 
@@ -139,6 +140,7 @@ const restaurants: Collection = {
   label: (c) => c.t(market(c) ? "food.vendors" : "food.restaurants"),
   addLabel: (c) => c.t(market(c) ? "food.addVendor" : "food.addRestaurant"),
   empty: (c) => c.t(market(c) ? "food.noVendors" : "food.noRestaurants"),
+  head: (c) => samplesIn(c, "restaurants"),
   filters: (c) => (Object.keys(STATE) as State[]).map((value) => ({ value, label: c.t(STATE[value].key) })),
   list: async (c) => {
     const [all, staff, settings] = await Promise.all([c.store.listRestaurants(c.app.id), c.store.listRestaurantStaff(c.app.id), settingsOf(c)]);
@@ -338,6 +340,7 @@ const restaurants: Collection = {
   },
   remove: { action: deleteRestaurantAction, data: (_c, id, data) => data.set("restaurant", id) },
   acts: {
+    ...samplesOut("restaurants"),
     undo_change: { action: undoPlaceChangeAction, data: withRestaurant },
     keep_change: { action: keepPlaceChangeAction, data: withRestaurant },
     reopen: { action: openRestaurantAction, permission: "orders", data: withRestaurant },

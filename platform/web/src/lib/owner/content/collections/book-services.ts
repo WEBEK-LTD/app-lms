@@ -6,6 +6,7 @@ import type { App, BookingService, BookingStaff } from "../../../data/types";
 import { count, day, fact, field, idOf, joined, price, saves, section } from "../build";
 import type { Collection, Content, Status } from "../types";
 import { currencies, kind, kindOf, onlyIf, plain, sampleBadge, sampleFact, setupOf, webLink, weekday, zones } from "./book-shared";
+import { samplesIn, samplesOut } from "./papers";
 
 /** 315 Bookings without a website: services, the team, categories, the questions asked and the booking rules, as Dashboard › Services has them. */
 
@@ -30,6 +31,7 @@ export const services: Collection = {
   label: (c) => c.t("phoneBook.services", kind(c)),
   addLabel: (c) => c.t("phoneBook.addService", kind(c)),
   empty: (c) => c.t("phoneBook.noServices", kind(c)),
+  head: (c) => samplesIn(c, "services"),
   filters: (c) => [...setupOf(c).categories.map((x) => ({ value: String(x.id), label: x.name })), { value: "hidden", label: c.t("common.hidden") }],
   list: async (c) => {
     const setup = setupOf(c);
@@ -107,6 +109,7 @@ export const services: Collection = {
   },
   save: { action: saves(saveBookingServiceAction) },
   remove: { action: deleteBookingServiceAction },
+  acts: samplesOut("services"),
 };
 
 const hoursOf = (s: BookingStaff, d: number) => (s.hours[d] ?? []).map((h) => `${h.start}–${h.end}`).join(", ");
@@ -120,6 +123,7 @@ export const staff: Collection = {
   label: (c) => c.t("bookings.team", kind(c)),
   addLabel: (c) => c.t("bookings.addMember", kind(c)),
   empty: (c) => c.t("phoneBook.noTeam", kind(c)),
+  head: (c) => samplesIn(c, "staff"),
   filters: (c) => [{ value: "hidden", label: c.t("bookings.notBookable") }],
   list: async (c) =>
     setupOf(c).staff.map((s) => ({
@@ -217,6 +221,7 @@ export const staff: Collection = {
     },
   },
   remove: { action: deleteBookingStaffAction },
+  acts: samplesOut("staff"),
 };
 
 /** Added and deleted, not renamed, as in the dashboard. */

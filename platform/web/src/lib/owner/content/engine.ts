@@ -187,7 +187,8 @@ export async function listItems<C extends Base, P, W>(h: Host<C, P, W>, params: 
     ...some({
       picks: o.picks.map(pickJson),
       head: page === 1 && x.head ? drawn(o, await x.head(c)) : [],
-      tools: page === 1 ? (await toolsOf(o)).map(actionJson(finds(h))) : [],
+      // What works on a form's words belongs to the form.
+      tools: page === 1 ? (await toolsOf(o)).filter((a) => !a.withForm).map(actionJson(finds(h))) : [],
       bulk: allowed(o, x.bulk?.(c) ?? []).map(actionJson(finds(h))),
     }),
   };
@@ -232,7 +233,7 @@ async function detailJson<C extends Base, P, W>(o: Opened<C, P, W>, id: string) 
     image_urls: kept(found.images),
     status: found.status ?? null,
     link: found.link || null,
-    ...some({ picks: o.picks.map(pickJson) }),
+    ...some({ picks: x.picksOn === "list" ? [] : o.picks.map(pickJson) }),
     sections: drawn(o, found.sections),
     actions: allowed(o, found.actions ?? []).map(actionJson(finds(o.h))),
     children: (found.children ?? []).flatMap((child) => {

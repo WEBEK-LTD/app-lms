@@ -7,6 +7,7 @@ import { useDashT } from "@/components/dashboard-i18n";
 import { DefaultSelect } from "@/components/default-select";
 import { initialFormState } from "@/lib/forms";
 import { keepChoice } from "@/lib/keep-choice";
+import type { ItemValues } from "@/lib/store-billing/listed";
 
 /** 100.2 Selling in the app on or off. */
 export function StoreBillingForm({ enabled }: { enabled: boolean }) {
@@ -76,17 +77,6 @@ export function StorePriceForm({ productId, ownPrice, sitePrice, label }: { prod
       <FormMessage message={state.message} ok={state.ok} />
     </form>
   );
-}
-
-/** 100.7 What a listed course or plan holds, for its forms. */
-export interface ItemValues {
-  kind: "course" | "membership";
-  itemId: string;
-  title: string;
-  price: string;
-  currency: string;
-  period: "month" | "year" | null;
-  courseIds: number[];
 }
 
 /**

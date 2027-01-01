@@ -2593,7 +2593,7 @@ paths:
     post:
       tags: [Content]
       operationId: sendContentFile
-      summary: 326 Send a file for a form, in parts of up to 3 MB (25 MB together)
+      summary: 326 Send a file for a form, in parts of up to 3 MB (30 MB together)
       parameters:
         - $ref: '#/components/parameters/AppId'
       requestBody:
@@ -8724,7 +8724,7 @@ components:
         name: { type: string, maxLength: 150 }
         content: { type: string, description: 'Base64, up to 3 MB.' }
         part: { type: integer, minimum: 0 }
-        parts: { type: integer, minimum: 1, maximum: 9 }
+        parts: { type: integer, minimum: 1, maximum: 10 }
         id: { type: string, description: 'The first part''s answer, with the others.' }
     ContentPictureUpload:
       type: object

@@ -5,13 +5,14 @@ import { centsToDecimal } from "../../../catalog/money";
 import { ratingSummary } from "../../../courses/community";
 import { courseInsights } from "../../../courses/insights";
 import { assignmentsOf, topicItems } from "../../../courses/learning";
-import { assignmentSummaries, courseReport, quizSummaries, type StudentProgress } from "../../../courses/report";
+import { assignmentSummaries, courseReport, courseReportCsv, quizSummaries, type StudentProgress } from "../../../courses/report";
 import { lessonsOf } from "../../../courses/setup";
 import type { Course } from "../../../data/types";
 import { courseStage, isTeachersApp, type CourseStage } from "../../../teachers/service";
 import { count, fact, field, joined, pictures, price, saves, section } from "../build";
 import type { Action, Collection, Content, Detail, Line, Row, Runs, Status, Tone } from "../types";
 import { boxes, courseOf, hasCourses, onePicture, parentCourse, sampleMark, sendBoxes, setupOf, ticked, webLink, zoneDay, zoneOf } from "./learn-kit";
+import { csvFile, samplesIn, samplesOut, sheetFact, slug } from "./papers";
 
 /** 315 An academy's courses, as Dashboard › Courses has them, and (105.3) its teachers' courses to review. */
 
@@ -95,6 +96,7 @@ async function courseDetail(c: Content, id: string): Promise<Detail | null> {
           fact(c.t("community.reviews"), rating.rating === null ? null : c.t("community.average", { rating: count(c, rating.rating), count: rating.count })),
           fact(c.t("phoneLearn.madeOn"), zoneDay(c, course.createdAt, zone)),
           course.sample === true && fact(c.t("samples.badge"), "✓"),
+          enrollments.length > 0 && sheetFact(c, `students-${slug(course.title, "course")}.csv`, "students"),
         ],
       },
       {
@@ -168,6 +170,7 @@ export const courses: Collection = {
   label: (c) => c.t("courses.title"),
   addLabel: (c) => c.t("courses.addCourse"),
   empty: (c) => c.t("manage.noCoursesTitle"),
+  head: (c) => samplesIn(c, "courses"),
   filters: (c) => [
     { value: "published", label: c.t("courses.statPublished") },
     ...(isTeachersApp(c.app) ? [{ value: "in_review", label: c.t("teachers.stage_in_review") }] : []),
@@ -177,6 +180,12 @@ export const courses: Collection = {
   // The newest first, as the dashboard's list opens.
   list: (c) => rowsOf(c, [...setupOf(c).courses].sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0) || b.id - a.id)),
   detail: courseDetail,
+  files: {
+    students: async (c, id) => {
+      const course = courseOf(c, id);
+      return course ? csvFile(`students-${slug(course.title, "course")}.csv`, courseReportCsv(course, await courseReport(c.store, c.app, course), c.k)) : null;
+    },
+  },
   form: async (c, id) => {
     const course = id === null ? null : courseOf(c, id);
     if (id !== null && !course) return null;
@@ -243,6 +252,7 @@ export const courses: Collection = {
   },
   remove: { action: deleteCourseAction },
   acts: {
+    ...samplesOut("courses"),
     ...reviewActs,
     students: { action: addMany, data: (_c, id, _v, data) => data.set("courseId", id) },
     teacher: { action: setCourseTeacherAction, data: (_c, id, _v, data) => data.set("courseId", id) },

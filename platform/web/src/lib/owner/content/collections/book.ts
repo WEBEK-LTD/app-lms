@@ -4,11 +4,13 @@ import { classBookings, comingClasses, members, membershipRules, plans, timetabl
 import { attendees, events, eventSettings, ticketTypes } from "./book-events";
 import { bookPayments } from "./book-pay";
 import { categories, intake, rules, services, staff } from "./book-services";
+import { importOf } from "./imports";
 
 /** 315 Bookings of every kind (clinics, gyms, salons…), events & tickets, and charities. */
 export const BOOK: readonly Collection[] = [
   services,
   staff,
+  importOf("services-import", "services", "bookings"),
   categories,
   intake,
   timetable,

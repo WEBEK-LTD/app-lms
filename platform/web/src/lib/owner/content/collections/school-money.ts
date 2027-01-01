@@ -21,13 +21,15 @@ import type { DashKey } from "@/i18n/dashboard";
 import type { SchoolFeeStatus, SchoolPayRecord, SchoolPayslip, SchoolPayslipLine, SchoolPerson, SchoolSalaryAdvance } from "../../../data/types";
 import { CATALOG_CURRENCIES, priceInput } from "../../../catalog/money";
 import type { FormState } from "../../../forms";
-import { advanceBalance, allowancesOf, isMonth, isWorkerRole, leftToPay, monthBefore, monthOpenForSheets, monthTotals, paidState, payslipNumber, payslipTotals, SALARY_LIMITS } from "../../../school/salaries";
+import { advanceBalance, allowancesOf, isMonth, isWorkerRole, leftToPay, monthBefore, monthOpenForSheets, monthTotals, paidState, payslipNumber, payslipsCsv, payslipTotals, SALARY_LIMITS } from "../../../school/salaries";
+import { payslipPdfResponse } from "../../../school/salary-pdf";
 import { salaryFormValues } from "../../../school/salary-forms";
 import { feeReceiptUrl, feeReference } from "../../../school/service";
 import { schoolCurrency } from "../../../school/settings";
 import { count, day, dayTime, fact, field, idOf, joined, price, saves, section } from "../build";
 import type { Action, Collection, Content, Field, Line, Sent, Status, Tone } from "../types";
 import { activeStudents, isSchool, monthName, names, SCHOOL_PAGE, settingsOf, todayOf, withEmpty } from "./school-common";
+import { csvFile, fileOf, paperFact, privateFile, sheetFact } from "./papers";
 
 /** 315 A school's money: the fees asked of families, and salaries as they are written down by hand (only for those given them in the team). */
 
@@ -153,17 +155,20 @@ const receiptOf = (sent: Sent, data: FormData) => {
   const file = sent.pictures.receipt?.added[0];
   if (file) data.set("receipt", file);
 };
-const recordFacts = (c: Content, r: SchoolPayRecord, currency: string, timeZone: string) => [
+/** What was paid, and how; its receipt opens with the collection's own file "receipt". */
+const recordFacts = async (c: Content, r: SchoolPayRecord, currency: string, timeZone: string) => [
   fact(c.t("salaries.amount"), price(c, r.cents, currency)),
   fact(c.t("salaries.method"), c.t(r.method === "cash" ? "salaries.cash" : "salaries.bank")),
   fact(c.t("salaries.paidOn"), day(c, r.paidOn)),
   fact(c.t("school.note"), r.note),
   fact(c.t("phoneSchool.recordedBy"), joined(c, [r.by, dayTime(c, r.at, timeZone)])),
-  r.receiptAssetId !== null && fact(c.t("school.receipt"), c.t("phoneSchool.receiptKept")),
+  await paperFact(c, c.t("school.receipt"), r.receiptAssetId, "receipt"),
 ];
+/** The receipt of the money an entry is about, for those given the salaries. */
+const receiptFile = (find: (c: Content, id: string) => Promise<SchoolPayRecord | null | undefined>): NonNullable<Collection["files"]> => ({ receipt: async (c, id) => privateFile(c, (await find(c, id))?.receiptAssetId, "salary_receipt", c.t("school.receipt")) });
 const recordLine = (c: Content, r: SchoolPayRecord, currency: string): Line => ({
   title: joined(c, [day(c, r.paidOn), c.t(r.method === "cash" ? "salaries.cash" : "salaries.bank")]),
-  detail: joined(c, [c.t("salaries.recordedBy", { by: r.by }), r.note, r.receiptAssetId && c.t("phoneSchool.receiptKept")]),
+  detail: joined(c, [c.t("salaries.recordedBy", { by: r.by }), r.note, r.receiptAssetId && c.t("school.receipt")]),
   amount: price(c, r.cents, currency),
 });
 
@@ -304,7 +309,7 @@ const advances: Collection = {
       subtitle: a.personName,
       status: b.left > 0 ? { label: `${c.t("phoneSchool.left")} ${money(b.left)}`, tone: "warn" } : { label: c.t("salaries.paid"), tone: "good" },
       sections: [
-        { title: c.t("phoneSchool.given"), facts: recordFacts(c, a.given, a.currency, timezone) },
+        { title: c.t("phoneSchool.given"), facts: await recordFacts(c, a.given, a.currency, timezone) },
         { title: c.t("salaries.instalment"), facts: [fact(c.t("salaries.instalment"), money(a.instalmentCents)), fact(c.t("salaries.startsMonth"), monthName(c, a.startsMonth)), fact(c.t("salaries.advance"), money(b.fromPayslips)), fact(c.t("salaries.repay"), money(b.repaid)), fact(c.t("phoneSchool.left"), money(b.left))] },
         { title: c.t("salaries.repay"), lines: a.repayments.map((r) => recordLine(c, r, a.currency)) },
       ],
@@ -332,6 +337,7 @@ const advances: Collection = {
       receiptOf(sent, data);
     },
   },
+  files: receiptFile(async (c, id) => (idOf(id) ? await c.store.getSchoolSalaryAdvance(c.app.id, idOf(id)!) : null)?.given),
   remove: { action: saves(deleteAdvanceAction) },
 };
 
@@ -350,8 +356,9 @@ const repayments: Collection = {
   detail: async (c, id) => {
     const a = idOf(c.parent) ? await c.store.getSchoolSalaryAdvance(c.app.id, idOf(c.parent)!) : null;
     const r = a?.repayments.find((x) => x.id === id);
-    return a && r ? { title: price(c, r.cents, a.currency)!, subtitle: a.personName, sections: [{ title: null, facts: recordFacts(c, r, a.currency, (await settingsOf(c)).timezone) }], canEdit: false } : null;
+    return a && r ? { title: price(c, r.cents, a.currency)!, subtitle: a.personName, sections: [{ title: null, facts: await recordFacts(c, r, a.currency, (await settingsOf(c)).timezone) }], canEdit: false } : null;
   },
+  files: receiptFile(async (c, id) => (idOf(c.parent) ? await c.store.getSchoolSalaryAdvance(c.app.id, idOf(c.parent)!) : null)?.repayments.find((x) => x.id === id)),
   form: async (c, id) => {
     const a = id === null && idOf(c.parent) ? await c.store.getSchoolSalaryAdvance(c.app.id, idOf(c.parent)!) : null;
     if (!a) return null;
@@ -409,6 +416,7 @@ const salaryMonths: Collection = {
           const money = (cents: number) => price(c, cents, t.currency);
           return { title: t.currency, facts: [fact(c.t("salaries.people"), count(c, t.people)), fact(c.t("salaries.gross"), money(t.gross)), fact(c.t("salaries.deductions"), money(t.deductions + t.advances)), fact(c.t("salaries.net"), money(t.net)), fact(c.t("salaries.colPaid"), money(t.paid)), fact(c.t("salaries.statLeft"), money(t.left))] };
         }),
+        ...(sheets.length ? [{ title: null, facts: [sheetFact(c, `salaries-${id}.csv`)] }] : []),
         { title: c.t("salaries.payslips"), lines: sheets.map((p) => ({ title: p.personName, detail: joined(c, [jobLine(c, p), sheetStatus(c, p).label]), amount: price(c, p.netCents, p.currency) })) },
       ],
       actions: [
@@ -418,6 +426,7 @@ const salaryMonths: Collection = {
       children: [{ collection: "payslips", label: c.t("salaries.payslips"), count: sheets.length }],
     };
   },
+  files: { csv: async (c, id) => (isMonth(id) ? csvFile(`salaries-${id}.csv`, payslipsCsv(await c.store.listSchoolPayslips(c.app.id, { month: id }), c.k)) : null) },
   acts: Object.fromEntries(
     (
       [
@@ -495,7 +504,7 @@ const payslips: Collection = {
         { title: null, facts: [fact(c.t("salaries.gross"), money(totals.gross)), fact(c.t("salaries.deductions"), `−${money(totals.deductions + totals.advances)}`), fact(c.t("salaries.net"), money(p.netCents)), fact(c.t("salaries.colPaid"), money(p.paidCents)), fact(c.t("salaries.statLeft"), money(left))] },
         { title: c.t("school.note"), text: p.note },
         { title: c.t("salaries.payments"), text: p.payments.length ? null : c.t("salaries.noPayments"), lines: p.payments.map((r) => recordLine(c, r, p.currency)) },
-        { title: null, facts: [fact(c.t("phoneSchool.madeOn"), dayTime(c, p.createdAt, timezone))] },
+        { title: null, facts: [fact(c.t("phoneSchool.madeOn"), dayTime(c, p.createdAt, timezone)), sheetFact(c, `${payslipNumber(p)}.pdf`, "pdf", c.t("salaries.payslips"))] },
       ],
       actions: editable
         ? [
@@ -511,6 +520,12 @@ const payslips: Collection = {
       canDelete: editable,
       deleteText: c.t("salaries.deleteDraft"),
     };
+  },
+  files: {
+    pdf: async (c, id) => {
+      const p = await payslipOf(c, id);
+      return p && fileOf(await payslipPdfResponse({ lang: c.lang, app: c.app, payslip: p }, "attachment"));
+    },
   },
   remove: { action: saves(deleteDraftAction) },
   acts: { finalise: { action: saves(finalisePayslipAction) }, note: { action: saves(savePayslipNoteAction) } },
@@ -604,8 +619,9 @@ const payslipPayments: Collection = {
   detail: async (c, id) => {
     const p = await payslipOf(c, c.parent);
     const r = p?.payments.find((x) => x.id === id);
-    return p && r ? { title: price(c, r.cents, p.currency)!, subtitle: joined(c, [p.personName, monthName(c, p.month)]), sections: [{ title: null, facts: recordFacts(c, r, p.currency, (await settingsOf(c)).timezone) }], canEdit: false, deleteText: c.t("phoneSchool.removePayment") } : null;
+    return p && r ? { title: price(c, r.cents, p.currency)!, subtitle: joined(c, [p.personName, monthName(c, p.month)]), sections: [{ title: null, facts: await recordFacts(c, r, p.currency, (await settingsOf(c)).timezone) }], canEdit: false, deleteText: c.t("phoneSchool.removePayment") } : null;
   },
+  files: receiptFile(async (c, id) => (await payslipOf(c, c.parent))?.payments.find((x) => x.id === id)),
   form: async (c, id) => {
     const p = id === null ? await payslipOf(c, c.parent) : null;
     if (!p) return null;

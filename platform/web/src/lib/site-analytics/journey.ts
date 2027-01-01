@@ -1,7 +1,8 @@
 import { firstsByClient, FUNNEL, FUNNEL_LABEL, median, sourceLabel, type FunnelStep } from "../admin/product";
+import type { DataStore } from "../data/store";
 import type { ClientMilestone, MilestoneKind } from "../data/types";
 import { inDays } from "./period";
-import type { DayRange } from "./types";
+import type { DayRange, VisitFilter } from "./types";
 
 /**
  * 300 The way from a visit to a payment. The website's part is counted in
@@ -28,6 +29,16 @@ const TEXT: Record<FunnelStep, string> = {
   paid: "Paid for a plan",
   renewed: "Paid for a second period",
 };
+
+/** The website's part, in visitors. */
+export async function visitSteps(store: Pick<DataStore, "siteTotals">, days: DayRange, filter: VisitFilter): Promise<JourneyStep[]> {
+  const site = { ...filter, path: undefined };
+  const all = await store.siteTotals(days, site);
+  const pricing = await store.siteTotals(days, { ...site, path: "/pricing" });
+  const signUp = await store.siteTotals(days, { ...site, path: "/sign-up" });
+  const step = (key: string, label: string, text: string, n: number): JourneyStep => ({ key, label, text, count: n, days: null });
+  return [step("visit", "Visited the site", "Each person once a day", all.visitors), step("pricing", "Saw the prices", "Opened the pricing page", pricing.visitors), step("form", "Opened the sign-up form", "With or without seeing the prices first", signUp.visitors), step("account", "Made an account", "In the same visit", all.signUps)];
+}
 
 export interface SignUp {
   clientId: string;
